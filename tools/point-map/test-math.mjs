@@ -198,7 +198,18 @@ for (const seed of [3, 11, 29]) {
     const stripLadder = (lc) => lc && lc.rungs ? { ...lc, rungs: lc.rungs.map((r) => Object.fromEntries(Object.entries(r).filter(([k]) => !ADD_RUNG_FIELDS.has(k) && k !== "prompt"))) } : lc;
     const DROP = new Set([...ADD_RUNG_FIELDS, "prompt"]); // rung-only additive keys + the prompt text (gained two sentences); never numbers
     const stripAny = (v) => { if (!v || typeof v !== "object") return v; if (Array.isArray(v)) return v.map(stripAny); return Object.fromEntries(Object.entries(v).filter(([k]) => !DROP.has(k)).map(([k, x]) => [k, stripAny(x)])); };
-    OLD_FIELDS.forEach(f => deepEq((f === "ladder_candidates" || f === "nss") ? stripAny(b[f]) : b[f], (f === "ladder_candidates" || f === "nss") ? stripAny(a[f]) : a[f], "field drifted: " + f));
+    for (const field of OLD_FIELDS) {
+      if (field === "compass") {
+        const { relaxation_steps, ...legacyCompass } = b.compass;
+        assert.ok(relaxation_steps === null || (Number.isFinite(relaxation_steps) && relaxation_steps >= 1),
+          "expected a relaxation time in steps or null for an unresolved gap");
+        deepEq(legacyCompass, a.compass, "field drifted: compass");
+      } else if (field === "ladder_candidates" || field === "nss") {
+        deepEq(stripAny(b[field]), stripAny(a[field]), "field drifted: " + field);
+      } else {
+        deepEq(b[field], a[field], "field drifted: " + field);
+      }
+    }
     // prompt text is compared separately: the historical prompt must be a prefix-compatible subset of the new one
     for (const [i, r] of a.ladder_candidates.rungs.entries()) { const nb = b.ladder_candidates.rungs[i]; assert.ok(nb.prompt.startsWith(r.prompt.split("]")[0] + "]"), "prompt head drifted"); assert.ok(nb.prompt.includes("Inspect the actual content of those files"), "guardrail text dropped"); }
     assert.strictEqual(Object.keys(a).every(k => k in b), true);
