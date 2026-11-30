@@ -220,3 +220,20 @@ The run embedded the 658-type Schema.org bank live; the sandbox hash matches com
 - **The packing dimension is chart-dependent.** The slope of $\log N$ against $\log(1/\varepsilon)$ is 2.84 native and 1.32 lensed. Any Einstein test in question 7 must therefore measure $D$, $d_w$ and $d_s$ on one frozen chart.
 
 **Next (question 7a):** reference $k$-NN graph on the lensed chart → $d_s$ (Laplacian eigenvalue counting) and $d_w$ (pinned walk ladder) with the spectral-standard conventions, $D$ from this ladder, and the Einstein gate. Then (7b): run the same per root family under a label-shuffle null, and run the production oracle's mapped-corpus form on these classes.
+
+### Results for question 7: graph exponents and the Einstein gate (live, 2026-11-30)
+
+Run: `tools/rbf-field/graphdim.mjs`, parameters frozen in commits `5e3864f` and `ee735fb` before the run. The walk ladder was cut to `[1,2,3,4,6,9,13,20]` before any live data, because the image ladder would sit past saturation on a graph this small. Live in the Cloudflare sandbox on the 658-type Schema.org bank (`bge-m3`, CLS pooling). The function hash `27986bd9…` matches `sandbox.mjs --hashes graph`. Output: [`live-schema-graphdim-2026-11-30.json`](live-schema-graphdim-2026-11-30.json).
+
+| Graph (lensed chart, $k=8$) | nodes | diameter | $d_l$ (ball growth) | $d_w$ (walks) | $d_s$ (eigenvalue counting) | Einstein gate |
+|---|---|---|---|---|---|---|
+| All 404 references | 404 | 5 | not fittable (2 radii) | 1.51 ($r^2$ 0.987, 4 points) | 4.72 ($r^2$ 0.999) | insufficient |
+| Six root families | 21–153 | 2–4 | not fittable (0–2 radii) | 1.56–7.58 where fittable (3 of 6; only CreativeWork reaches $r^2$ 0.98) | 4.38–4.95 | insufficient (all) |
+| Gasket gold (spectral-standard) | — | — | 1.585 | 2.322 | 1.365 | consistent |
+
+- **The graph is small-world, so there is no scaling window.** Half of the 404 references are within two hops of any start. Ball growth gives two radii before saturation, too few for a slope. The walks saturate by about step 9, so the fitted $d_w$ of 1.51 describes the approach to saturation, not diffusion. Only eigenvalue counting yields a clean line, and its $d_s\approx4.7$ is far from the gasket's 1.37. It looks the same in every family (4.38–4.95).
+- **Packing $D$ in the gate, as the plan said.** Using the lensed packing dimension from question 8 ($D=1.32$) gives $2D/d_w=1.74$, against $d_s=4.72$. That misses the tolerance of 0.10 by about 3. The comparison also mixes a chordal dimension with hop exponents, so it is reported but not leaned on.
+- **Recognition (b).** The per-family spread test came out degenerate, so it is not a result: $d_l$ is missing everywhere and $d_w$ is missing in some shuffled draws. The one exponent available in every family, $d_s$, varies by only about 0.6 across them.
+- **Production oracle.** The mapped-corpus form of `POST /api/jev/corpus/oracle` needs the bearer key and D1 `map_classes` ids for these banks. This session has neither, so it was not run. That remains the one open item for question 7.
+
+**Verdict, under the kill condition set in the plan:** on this embedding, the Sierpinski/Einstein measurements do not identify the hierarchy. The gate cannot be passed because the $k$-NN graph has no scale range, and the exponents that can be measured do not separate the root families. Record them as fill detectors only and keep them out of the hierarchy endpoint. The hierarchy is identified by the kernel and packing measurements (questions 6 and 8): label-shuffle z of 12–26, depth 3 resolved, 150 of 254 full held-out paths placed.
