@@ -2,8 +2,11 @@
 // spectral-standard identify the hierarchy when applied to the embedding itself?
 // Frozen before the live run (this commit): lensed chart; reference k-NN graph with k = 8,
 // symmetrized, unweighted; largest component; spectral-standard conventions where they exist
-// (64 walkers, spread start rule, step ladder [4,6,9,13,20,29,43,64] x 4, r2 gate 0.98,
-// Einstein tolerance 0.10, series counting window ranks [n/8, n/2] on an 8-point log lattice).
+// (64 walkers, spread start rule, r2 gate 0.98, Einstein tolerance 0.10, series counting window
+// ranks [n/8, n/2] on an 8-point log lattice). The walk ladder is the spectral-standard base
+// ladder divided by 4 ([1,2,3,4,6,9,13,20] after rounding the first three steps to 1,2,3),
+// because a k-NN graph of a few hundred references has a diameter of a few hops, and the
+// image ladder (16..256 steps) would sit entirely beyond saturation; changed before any run.
 // All three exponents use the graph's own (chemical) metric, so the Einstein relation
 // d_s = 2 d_l / d_w is self-consistent: d_l from ball growth, d_w from hop MSD of random
 // walks (fit where the RMS hop distance stays within half the diameter), d_s from Laplacian
@@ -66,7 +69,7 @@ export function graphExponents(adj, seed, withSpectrum) {
   }
   const dl = fit(ball);
   // Walk dimension: hop MSD of simple random walks on the pinned ladder.
-  const ladder = [4, 6, 9, 13, 20, 29, 43, 64].map((s) => s * 4);
+  const ladder = [1, 2, 3, 4, 6, 9, 13, 20];
   const rnd = mulberry32(seed), msd = ladder.map(() => 0);
   starts.forEach((s, w) => {
     let v = s, t = 0;
