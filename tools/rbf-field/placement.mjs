@@ -22,10 +22,13 @@ export function placementScorers(X, ref) {
   for (const [name, K] of Object.entries(kernels)) {
     scorers[name] = (q, mem) => { let s = 0; for (const r of mem) s += K[q][r]; return s / mem.length; };
   }
+  // The centroid norm depends only on the member set, so it is computed once per set.
+  const norms = new WeakMap();
   scorers["centroid cosine"] = (q, mem) => {
-    let s = 0, w = 0;
-    for (const r of mem) { s += G[q][r]; for (const t of mem) w += G[r][t]; }
-    return s / mem.length / Math.sqrt(w / (mem.length * mem.length));
+    if (!norms.has(mem)) { let w = 0; for (const r of mem) for (const t of mem) w += G[r][t]; norms.set(mem, Math.sqrt(w) / mem.length); }
+    let s = 0;
+    for (const r of mem) s += G[q][r];
+    return s / mem.length / norms.get(mem);
   };
   return { scorers, kernels, lens_power: L.s, lens_norm_error: L.normError, median_gamma: { native: gn, powered: gp } };
 }
