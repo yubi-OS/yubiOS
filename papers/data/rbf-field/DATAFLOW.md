@@ -161,3 +161,42 @@ Every scorer at levels 1–3 sits at the permutation floor ($p=0.005$ after max-
 Its pipeline contains no kernel mathematics, null model or hierarchy test. Its certification step plays the role that admission plays here.
 
 **drC's Onto-Explorer** curates 165 terms from 12 vocabularies, 10 cross-vocabulary concept groups and 42 overlap, complement and step-up relations between vocabularies. Its own matcher is keyword-based ("finds words, not meaning"). Embedding its definitions supplies the meaning-based counterpart measured above.
+
+## Next: two more questions (plan, 2026-11-30)
+
+### 7. Are we using the Sierpinski-triangle measurements to identify the hierarchy?
+
+**Partly, in production; not in this data flow.**
+
+- **The instruments.** The Sierpinski gasket and the solid triangle are the gold references of three tools:
+  - `tools/edge-standard`: the box-counting dimension $D$ of traced contours, the source of the taste `fractal_band` axis.
+  - `tools/spectral-standard`: the walk dimension $d_w$ from random walks, the spectral dimension $d_s$ from Laplacian eigenvalue counting, the Einstein gate $d_s=2D/d_w$, and a log-periodic staircase check. Its gold is the merged gasket graph, $V=(3^{n+1}+3)/2$.
+  - `tools/lens-standard`: aberration estimation and correction on gasket and triangle renders.
+- **How they reach a map.** The production hierarchy oracle (`POST /api/jev/corpus/oracle`) composes $D$, $d_w$ and the Einstein gate. Its mapped-corpus form rasterizes the $S^2$ centroids of D1 `map_classes` onto a 64 × 64 stereographic grid.
+- **What is missing.** Its own documentation calls these "hierarchy/fill detectors, not order detectors (order-blind at matched extent)". Nothing in the five-paper flow feeds the oracle, and nothing checks the oracle's verdict against a known ontology.
+
+**Plan.**
+
+- **(a) Scale exponents of the embedding itself.** Build the reference $k$-nearest-neighbour graph in the ambient space (frozen $k$ and bandwidth). Measure $d_s$ by the spectral-standard series mode (eigenvalue counting of the graph Laplacian) and $d_w$ by its walk mode on the same pinned step ladder. Measure $D$ as the slope of the packing ladder in (b), then apply the Einstein gate. A self-similar hierarchy predicts a consistent triple and a log-periodic residual whose period matches the branching factor. The gasket triple is $D=\log3/\log2$, $d_w=\log5/\log2$, $d_s=2\log3/\log5$.
+- **(b) Recognition.** Compute the same exponents on each ontology subtree with enough references, and test whether they separate subtrees, under a null that shuffles subtree labels. Run the production oracle's mapped-corpus form on these banks' classes, before and after the lens, and report its verdict beside the ontology result.
+- **Kill condition.** If the Einstein gate fails or the exponents carry no subtree information beyond the null, the gasket measurements are recorded as fill detectors only and stay out of the hierarchy endpoint.
+
+### 8. Are we using the packing algorithms?
+
+**Yes, as resolution counts; not to identify the hierarchy.** Greedy maximal packing at a chord $\varepsilon$ is used in four places:
+
+- **Paper IV:** $N(\varepsilon,n)$ and the four sizes, and the lens scan that chooses $s^\star$ by maximizing $N(0.095)$ (`point-map/lib/focal-point.mjs`).
+- **The deployed map:** `lensed_sphere_class`, from centres at chord 0.095.
+- **Paper V and PR #340:** fixed-chord against chart-relative packing (`occupancy`, `ontology-field/measure.py` `centers`).
+- **The radius diagnostics.**
+
+All of these use a single $\varepsilon$ or compare two. None reads a hierarchy from the ladder of packings.
+
+**Plan: the packing ladder.**
+
+- **The ladder.** Greedy packings at a geometric ladder of chords $\varepsilon_1>\dots>\varepsilon_m$, centres fitted on references in a fixed order, give a coarse-to-fine sequence of partitions: each item goes to its nearest centre.
+- **Level matching.** For each ontology level $L$, choose $\varepsilon_L$ on references alone as the chord whose packing count is closest to the number of level-$L$ nodes. Score field items by the NMI between their packing cell and their level-$L$ ancestor, against a label-permutation null. Also score them by placement, using the majority reference label of the cell.
+- **Two readouts.** The slope of $\log N(\varepsilon)$ against $\log(1/\varepsilon)$ over the ladder gives the box-counting (packing) dimension for (7a). Whether the packing cells nest across the ladder measures how hierarchical the packing itself is: the fraction of cells at $\varepsilon_{j+1}$ whose members fall in a single cell at $\varepsilon_j$.
+- **Comparison and controls.** Run it on the native and lensed charts, compare with the centroid scorer of question 6, and repeat the lexical-leak control.
+
+Order: (8) first, because it reuses the core functions and supplies $D$; then (7a); then (7b).
