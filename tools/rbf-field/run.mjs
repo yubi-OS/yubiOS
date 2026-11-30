@@ -5,13 +5,14 @@
 // --drift FILE.npy compares today's schema vectors with an existing float32 bank (e.g. PR #340's).
 import fs from "node:fs";
 import { analyze, summarize } from "./core.mjs";
-import { MODEL, embedAll, ontoBank, ontoSpec, schemaBank, schemaSpec, sha256 } from "./sources.mjs";
+import { analyzeTree } from "./hierarchy.mjs";
+import { MODEL, embedAll, ontoBank, ontoSpec, schemaBank, schemaSpec, schemaTreeBank, sha256, treeSpec } from "./sources.mjs";
 
 const args = process.argv.slice(2);
 const which = args[0];
 const opt = (k) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : null; };
-if (!["schema", "onto"].includes(which)) {
-  console.error("usage: run.mjs schema|onto [--out FILE] [--drift FILE.npy] [--B N]");
+if (!["schema", "onto", "tree"].includes(which)) {
+  console.error("usage: run.mjs schema|onto|tree [--out FILE] [--drift FILE.npy] [--B N]");
   process.exit(2);
 }
 const account = process.env.CLOUDFLARE_ACCOUNT_ID, token = process.env.CLOUDFLARE_API_TOKEN;
@@ -47,11 +48,11 @@ export function readNpyFloat32(path) {
 }
 
 const started = new Date().toISOString();
-const bank = which === "schema" ? await schemaBank(getText) : await ontoBank(getText);
+const bank = which === "schema" ? await schemaBank(getText) : which === "onto" ? await ontoBank(getText) : await schemaTreeBank(getText);
 const { X, meta } = await embedAll(bank.texts, embedBatch);
-const spec = which === "schema" ? schemaSpec(bank, X) : ontoSpec(bank, X);
+const spec = which === "schema" ? schemaSpec(bank, X) : which === "onto" ? ontoSpec(bank, X) : treeSpec(bank, X);
 if (opt("--B")) spec.B = Number(opt("--B"));
-const report = analyze(spec);
+const report = which === "tree" ? analyzeTree(spec) : analyze(spec);
 report.bank = bank.name;
 report.provenance = { ...bank.provenance, model: MODEL, embedded_utc: started, batches: meta, texts_sha256: await sha256(JSON.stringify(bank.texts)) };
 if (opt("--drift")) {

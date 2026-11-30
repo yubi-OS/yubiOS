@@ -212,3 +212,56 @@ export function ontoSpec(b, X) {
     nearest: { idx: inConcept, labels: { concept: b.concept, vocabulary: b.vocab } },
   };
 }
+
+// Schema.org definition text as PR #340's prepare.py builds it: strip tags, decode entities,
+// fold whitespace. The decoder covers the entities that occur in the pinned release.
+export function cleanComment(c) {
+  const named = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: String.fromCharCode(160) };
+  return c.replace(/<[^>]+>/g, " ")
+    .replace(/&(#x[0-9a-fA-F]+|#[0-9]+|[a-z]+);/g, (m, e) => (e[0] === "#" ? String.fromCodePoint(e[1] === "x" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10)) : named[e] ?? m))
+    .split(/\s+/).filter(Boolean).join(" ");
+}
+
+// Bank 3: every eligible Schema.org 30.1 type below the six root families, for the hierarchy
+// study. Eligible as in PR #340 (not a root, not superseded, not an enumeration, 24-1500
+// characters, unique text), but at any depth >= 2 and with the root read from the primary path.
+// leak marks definitions that name an ancestor (root through parent) in either spelling.
+export async function schemaTreeBank(getText) {
+  const csv = unwrapPre(await getText(URLS.schemaCsv));
+  const csvHash = await sha256(csv);
+  if (csvHash !== SCHEMA_CSV_SHA256) throw new Error("Schema.org CSV differs from the frozen release: " + csvHash);
+  const rows = parseCsv(csv), pathOf = schemaPaths(rows);
+  const roots = new Set(["Action", "CreativeWork", "Event", "Intangible", "Organization", "Place"]);
+  const seen = new Set(), items = [];
+  for (const r of rows) {
+    const term = r.id.split("/").pop();
+    if (roots.has(term) || term === "Thing" || r.supersededBy || r.enumerationtype) continue;
+    const text = cleanComment(r.comment);
+    if (text.length < 24 || text.length > 1500) continue;
+    const path = pathOf(term);
+    if (path.length < 3 || !roots.has(path[1])) continue;
+    const h = await sha256(text);
+    if (seen.has(h)) continue;
+    seen.add(h);
+    const low = text.toLowerCase();
+    const leak = path.slice(1, -1).some((a) => low.includes(a.toLowerCase()) || low.includes(a.replace(/(?<!^)(?=[A-Z])/g, " ").toLowerCase()));
+    items.push({ term, path, text, leak, key: await sha256("rbf-field-tree-v1/" + term) });
+  }
+  items.sort((a, b) => (a.key < b.key ? -1 : 1));
+  const count = new Map();
+  for (const it of items) { const k = it.path[2]; const c = count.get(k) || 0; it.split = c % 2 === 0 ? "reference" : "field"; count.set(k, c + 1); }
+  return {
+    name: "schema.org 30.1 type hierarchy (all eligible types below the six roots)",
+    provenance: { csv_sha256: csvHash, url: URLS.schemaCsv, items: items.length, input_sha256: await sha256(JSON.stringify(items.map((it) => [it.term, it.text]))) },
+    texts: items.map((it) => it.text),
+    names: items.map((it) => it.term),
+    paths: items.map((it) => it.path),
+    leak: items.map((it) => it.leak),
+    split: items.map((it) => it.split),
+  };
+}
+
+export function treeSpec(b, X) {
+  const ref = b.split.map((s, i) => (s === "reference" ? i : -1)).filter((i) => i >= 0);
+  return { X, ref, paths: b.paths, leak: b.leak, names: b.names };
+}

@@ -1,36 +1,66 @@
 #!/usr/bin/env node
 // Emit one self-contained async arrow function that runs the live data flow inside the
 // Cloudflare API sandbox (the Cloudflare MCP `execute` tool): Browser Rendering fetches the
-// public sources, Workers AI embeds them, analyze() measures, and only the report is returned.
-// The sandbox forbids eval, so the function sources are pasted verbatim. The report carries a
-// SHA-256 of every function's source text; `--hashes` prints the same digests from this
-// checkout, so a reader can confirm the sandbox ran exactly this commit's code.
-//   node tools/rbf-field/sandbox.mjs schema|onto|both [B] > /tmp/sandbox.js
-//   node tools/rbf-field/sandbox.mjs --hashes
+// public sources, Workers AI embeds them, the analysis runs, and only the report is returned.
+// The sandbox forbids eval, so the function sources are pasted verbatim, and only the top-level
+// declarations a mode needs are emitted. The report carries a SHA-256 of every emitted
+// function's source text; `--hashes MODE` prints the same digests from this checkout, so a
+// reader can confirm the sandbox ran exactly this commit's code.
+//   node tools/rbf-field/sandbox.mjs schema|onto|both|tree [B] > /tmp/sandbox.js
+//   node tools/rbf-field/sandbox.mjs --hashes schema|onto|both|tree
 import fs from "node:fs";
 
-const strip = (f) => fs.readFileSync(new URL(f, import.meta.url), "utf8")
-  .replace(/^import .*$/gm, "").replace(/^export (?=(async )?function|const)/gm, "");
-const body = strip("core.mjs") + "\n" + strip("sources.mjs");
-const fns = [...body.matchAll(/^(?:async )?function (\w+)/gm)].map((m) => m[1]);
+const read = (f) => fs.readFileSync(new URL(f, import.meta.url), "utf8")
+  .replace(/^import [\s\S]*?;\n/gm, "").replace(/^export (?=(async )?function|const)/gm, "");
+// Top-level chunks: a blank line followed by an unindented line starts a new chunk.
+const chunks = [];
+for (const f of ["core.mjs", "hierarchy.mjs", "sources.mjs"]) {
+  for (const part of read(f).split(/\n\n(?=\S)/)) {
+    const decls = [...part.matchAll(/^(?:async )?function (\w+)|^const (\w+)/gm)];
+    if (decls.length) chunks.push({ names: decls.map((m) => m[1] || m[2]), fns: decls.filter((m) => m[1]).map((m) => m[1]), text: part.trimEnd() });
+  }
+}
+const byName = new Map(chunks.flatMap((c) => c.names.map((n) => [n, c])));
+// Close the dependency set over identifiers that name another chunk.
+function closure(roots) {
+  const keep = new Set(), stack = [...roots];
+  while (stack.length) {
+    const n = stack.pop();
+    if (keep.has(n) || !byName.has(n)) continue;
+    for (const m of byName.get(n).names) keep.add(m);
+    for (const id of byName.get(n).text.match(/[A-Za-z_$][\w$]*/g)) if (byName.has(id) && !keep.has(id)) stack.push(id);
+  }
+  return chunks.filter((c) => c.names.some((m) => keep.has(m)));
+}
+const ROOTS = {
+  schema: ["analyze", "summarize", "schemaBank", "schemaSpec", "embedAll", "sha256", "MODEL"],
+  onto: ["analyze", "summarize", "ontoBank", "ontoSpec", "embedAll", "sha256", "MODEL"],
+  both: ["analyze", "summarize", "schemaBank", "schemaSpec", "ontoBank", "ontoSpec", "embedAll", "sha256", "MODEL"],
+  tree: ["analyzeTree", "summarize", "schemaTreeBank", "treeSpec", "embedAll", "sha256", "MODEL"],
+};
+const mode = process.argv[2] === "--hashes" ? process.argv[3] : process.argv[2];
+if (!ROOTS[mode]) { console.error("usage: sandbox.mjs schema|onto|both|tree [B] | --hashes MODE"); process.exit(2); }
+const kept = closure(ROOTS[mode]);
+const body = kept.map((c) => c.text).join("\n\n");
+const fns = kept.flatMap((c) => c.fns);
 
 if (process.argv[2] === "--hashes") {
   const path = "/tmp/rbf-field-hashes-" + process.pid + ".mjs";
-  fs.writeFileSync(path, body + `\nexport const fns = { ${fns.join(", ")} };\nexport { sha256 };\n`);
+  fs.writeFileSync(path, body + `\nexport const fns = { ${fns.join(", ")} };\n`);
   const m = await import(path);
   fs.unlinkSync(path);
   const out = {};
-  for (const [k, f] of Object.entries(m.fns)) out[k] = (await m.sha256(String(f))).slice(0, 16);
-  out.all = await m.sha256(Object.values(m.fns).map(String).join("\n"));
+  for (const [k, f] of Object.entries(m.fns)) out[k] = (await m.fns.sha256(String(f))).slice(0, 16);
+  out.all = await m.fns.sha256(Object.values(m.fns).map(String).join("\n"));
   process.stdout.write(JSON.stringify(out, null, 1) + "\n");
   process.exit(0);
 }
 
-const which = process.argv[2], B = Number(process.argv[3] || 999);
-if (!["schema", "onto", "both"].includes(which)) { console.error("usage: sandbox.mjs schema|onto|both [B] | --hashes"); process.exit(2); }
-const banks = which === "both" ? ["schema", "onto"] : [which];
+const B = Number(process.argv[3] || (mode === "tree" ? 499 : 999));
+const banks = mode === "both" ? ["schema", "onto"] : [mode];
 process.stdout.write(`async () => {
 ${body}
+
 const getText = async (url) => {
   const r = await cloudflare.request({ method: "POST", path: \`/accounts/\${accountId}/browser-rendering/content\`, body: { url } });
   if (!r.success) throw new Error("browser rendering failed for " + url);
@@ -44,17 +74,18 @@ function_sha256.all = await sha256(Object.values(fns).map(String).join("\\n"));
 const out = { function_sha256 };
 for (const which of ${JSON.stringify(banks)}) {
   const started = new Date().toISOString();
-  const bank = which === "schema" ? await schemaBank(getText) : await ontoBank(getText);
+  ${mode === "tree" ? `const bank = await schemaTreeBank(getText);
+  const { X, meta } = await embedAll(bank.texts, embedBatch);
+  const spec = treeSpec(bank, X);
+  spec.B = ${B};
+  const report = analyzeTree(spec);` : `const bank = which === "schema" ? await schemaBank(getText) : await ontoBank(getText);
   const { X, meta } = await embedAll(bank.texts, embedBatch);
   const spec = which === "schema" ? schemaSpec(bank, X) : ontoSpec(bank, X);
   spec.B = ${B};
   const report = analyze(spec);
-  delete report.kernel_names;
+  delete report.kernel_names;`}
   report.bank = bank.name;
-  report.provenance = { ...bank.provenance, model: MODEL, embedded_utc: started, batches: meta, texts_sha256: await sha256(JSON.stringify(bank.texts)) };
-  // Drift probes against any earlier bank: each row's first coordinate and each adjacent-row cosine.
-  if (which === "schema") report.drift_probe = { first_coordinate: X.map((x) => +x[0].toFixed(6)),
-    adjacent_cosine: X.slice(1).map((x, i) => +(dot(x, X[i]) / Math.sqrt(dot(x, x) * dot(X[i], X[i]))).toFixed(6)) };
+  report.provenance = { ...bank.provenance, model: MODEL, embedded_utc: started, batches: meta.length, pooling: [...new Set(meta.map((b) => b.pooling))], texts_sha256: await sha256(JSON.stringify(bank.texts)) };
   out[which] = summarize(report);
 }
 return out;
