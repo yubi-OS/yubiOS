@@ -1,0 +1,42 @@
+# rbf-field
+
+The five-paper data flow with RBF kernels at each stage, measured on live embeddings only. [Data flow](../../papers/data/rbf-field/DATAFLOW.md) · [RBF mathematics](../../papers/data/rbf-field/RBF.md) · [Results](../../papers/data/rbf-field/README.md)
+
+Every run fetches its sources and embeds them with Cloudflare Workers AI (`@cf/baai/bge-m3`) at run time. Nothing is cached: no vectors, Gram matrices or model responses are written. There are no fixtures and no synthetic inputs. The checks below run on the live vectors.
+
+| File | Role |
+|---|---|
+| `core.mjs` | Pure, dependency-free mathematics: exact reference PCA, the Paper V lens, chordal RBF kernels with frozen median-heuristic bandwidths, kernel group tests with label-shuffle nulls and max-z adjustment, hierarchy alignment, effective dimension, the focal ladder, the point-map placement and atom (chordal, kernel and MMD readings), and an extrinsic curve on $S^{D-1}$. |
+| `sources.mjs` | Live sources and bank builders: PR #340's Schema.org manifest (hash-checked) with primary-parent paths from the pinned Schema.org 30.1 CSV (hash-checked), and the Onto-Explorer curated terms read from the page without evaluating its code. |
+| `run.mjs` | Node runner with your own Workers AI credentials. |
+| `sandbox.mjs` | Emits the same code as one function for the Cloudflare API sandbox (the Cloudflare MCP `execute` tool), which fetches through Browser Rendering and embeds on the connected account. |
+
+## Run
+
+With an account ID and an API token that can call Workers AI:
+
+```sh
+CLOUDFLARE_ACCOUNT_ID=... CLOUDFLARE_API_TOKEN=... node tools/rbf-field/run.mjs schema --out /tmp/schema.json
+CLOUDFLARE_ACCOUNT_ID=... CLOUDFLARE_API_TOKEN=... node tools/rbf-field/run.mjs onto --out /tmp/onto.json
+```
+
+`--drift papers/data/ontology-field/vectors.npy` (schema only) compares today's vectors with PR #340's bank.
+
+Without a token, from a session connected to the Cloudflare MCP server:
+
+```sh
+node tools/rbf-field/sandbox.mjs both 999 > /tmp/sandbox.js   # paste as the execute tool's code
+node tools/rbf-field/sandbox.mjs --hashes                     # digests the sandbox must report
+```
+
+The sandbox forbids `eval`, so the function sources are pasted verbatim. Its report includes `function_sha256`, the SHA-256 of every function's source text. A run counts as this commit's code only when `function_sha256.all` equals the `--hashes` output. Write `\u` escapes as plain code (for example `String.fromCharCode(160)`): an escaped character can be decoded in transit and change the hash without changing behaviour. That happened once during this study, and the run was repeated.
+
+## What the checks are
+
+- Lens: every lensed vector has unit norm (largest error is reported).
+- Frame: largest eigen-residual of the Jacobi decomposition.
+- Kernel equivalences: the squared-distance statistic equals twice the cosine statistic on the unit sphere; the kernel argmax atom equals the chordal argmin atom; the minimum kernel delta is zero.
+- Composition: the joint MMD reduction is reported beside the sum of single-item reductions.
+- Provenance: manifest text hashes, the Schema.org CSV hash, the Onto-Explorer content hash, batch shapes and pooling, and the embedding time.
+
+The Onto-Explorer definitions belong to that site and the Schema.org definitions are CC BY-SA 3.0. Neither text is stored here; only hashes and measurements are.

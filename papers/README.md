@@ -190,3 +190,9 @@ Paper V carries the angular and binary spectra into a held-out recognition exper
 ### Paper V field instrument — handwritten and spoken digits
 
 The [multimodal occupancy instrument](../tools/multimodal-occupancy/README.md) evaluates 480 public observations from UCI Optdigits and FSDD using Cloudflare BGE-M3. The [field report](data/multimodal-digits/STUDY.md) compares four held-out recognition directions, fixed-scale packing, class amounts and signed Walsh degrees against raw measurement baselines.
+
+## The data flow, formalized, and where an RBF kernel belongs (2026-11-30)
+
+[Data flow and the six questions](data/rbf-field/DATAFLOW.md) · [RBF mathematics](data/rbf-field/RBF.md) · [Live results](data/rbf-field/README.md) · [Instrument](../tools/rbf-field/README.md)
+
+Every stage of Papers I–V, from source text to verdict, as a typed map with its code and production route. Paper V's Gibbs weight is already a chordal Gaussian RBF at $\gamma=1/(2\tau)$, and its bandwidth is the README's heat time at $t=1/(2\kappa)$. Two live Cloudflare BGE-M3 banks (PR #340's Schema.org manifest and 165 Onto-Explorer terms), embedded and measured in the Cloudflare sandbox without storing vectors, show three things. The kernel atom delta reproduces every chordal atom decision while the distributional (MMD) delta does not compose. Schema.org's hierarchy is resolved to depth 2. The lens amplifies vocabulary register more than shared meaning.
