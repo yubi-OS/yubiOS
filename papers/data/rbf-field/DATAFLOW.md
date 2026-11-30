@@ -1,0 +1,109 @@
+# The five-paper data flow, start to finish
+
+Each stage below is a typed map with the paper that defines it, the repository code that implements it, and the production route that serves it (routes from `tools/point-map/ENDPOINTS.md` and `AGENT.md`). Live results are from [live-schema-2026-11-30.json](live-schema-2026-11-30.json) (S) and [live-onto-explorer-2026-11-30.json](live-onto-explorer-2026-11-30.json) (O). The RBF mathematics is in [RBF.md](RBF.md).
+
+```mermaid
+flowchart TD
+  S0[S0 Acquire: text, provenance hash, labels held apart] --> S1[S1 Embed: BGE-M3 CLS, unit sphere S^1023]
+  S1 --> S2[S2 Frame: references only, mean, PCA axes, median thresholds, frame_id]
+  S2 --> S3[S3 Focus: bit prefix ladder, n*, V2 gate, structure z]
+  S2 --> S4[S4 Lens: ambient L_s at RMS power; Mobius chart on S^2]
+  S3 --> S5[S5 Charts: bits to PCA-2 to stereographic S^2; PCA planes and spheres]
+  S4 --> S5
+  S5 --> S6[S6 Curve: Fourier or harmonic ridge curve, gate PC1+PC2 >= 0.40]
+  S5 --> S7[S7 Atom: single-bit flip toward the ideal pole, Delta >= 0]
+  S3 --> S8[S8 Nulls: curveball fixed margins, label shuffle, dBc level]
+  S5 --> S9[S9 Spectra: angular power, heat factor, Walsh degrees]
+  S5 --> S10[S10 Classes: focal_prefix, bit, lensed_sphere, then ontology compile]
+  S10 --> S11[S11 Occupancy: Gibbs allocation, conserved amounts, held-out recognition]
+  S8 --> S12[S12 Verdict: exclusion-only, admission]
+  S9 --> S12
+  S11 --> S12
+```
+
+## The stages
+
+| Stage | Map | Defined in | Code | Route |
+|---|---|---|---|---|
+| **S0 Acquire** | source → $(\mathrm{id}_i,\ \mathrm{text}_i)$ plus labels $y_i$ kept outside the payload, with SHA-256 provenance | II (membership condition), V, PR #340 protocol | `ontology-field/prepare.py`, `multimodal-occupancy/prepare.py`, `rbf-field/sources.mjs` | — |
+| **S1 Embed** | $\mathrm{text}\mapsto x=e/\lVert e\rVert\in S^{1023}$, $e$ = BGE-M3 CLS. Legacy path: section scoring → $c\in\{0,1\}^9$ | I §4 (coverage), IV (map #598), V | `ontology-field/acquire.py`, `occupancy/reembed.py`, `rbf-field/run.mjs` | `POST /api/jev/map/embed` |
+| **S2 Frame** | references $R$ → $(\mu, A_d, \theta, \texttt{frame\_id})$; rule R0: frozen top-$d$ PCA, $b_{ij}=[s_{ij}>\theta_j]$ | IV §3 | `point-map/pointmap.js` `buildFrame` | `POST /api/jev/map` |
+| **S3 Focus** | prefix ladder $N_d$, gains $\Delta D_0(d)$, $n^\star=\max\{n:\Delta D_0(n')\ge\tfrac12\ \forall n'\le n\}$; refreeze at $d=n^\star$; $d_{\rm focus}$ from $\hat r=2/V_2\le5$; structure $z$ vs curveball at the same prefix | IV §4, §7; `FocalBounds.lean` | `point-map/lib/focal-point.mjs` | `POST /api/jev/map/focal` |
+| **S4 Lens** | ambient $L_s$ about the reference pole, $s$ = RMS (V eq. lens); Möbius $\varphi_\theta\in\mathrm{PSL}(2,\mathbb C)$ on $S^2$ (I §3, III Addendum) | I, III, IV §6, V §3 | `occupancy/ambient.py`, `ontology-field/measure.py` `project`, `papers/scripts/gapD_lens_power.py` | `POST /api/jev/corpus/lens` |
+| **S5 Charts** | bits → z-score → PCA-2 → stereographic lift to $S^2$ at power $0.9/\max r$ (deployed) or RMS (recommended); PCA planes and normalized PCA spheres | I §4, IV §6, PR #340 | `point-map/pointmap.js` `frameOps`, `ontology-field/measure.py` | `POST /api/jev/map` |
+| **S6 Curve** | $z(t)=C\phi(t)$ with $t$ from PC1, ridge $C^\star$; $\gamma(x)=b+\sum a_{\ell m}Y_{\ell m}(\varphi_\theta(x))$; gate PC1+PC2 ≥ 0.40 | I §2–3, II §2 | `ontology-field/measure.py` `curve`, `spectral-decomposer` | — |
+| **S7 Atom** | flip $i^\star=\arg\min_i d(\sigma(c+e_i),p^\star)$; $\Delta\ge0$; $\Delta_{\rm corpus}=\sum\Delta_f$ | I §4; `CurvedCorpus.lean` §1 | `rsi-descent`, `point-map` atoms | `POST /api/jev/corpus/atom` |
+| **S8 Nulls** | curveball (row and column sums fixed), label shuffle; $z$, $L=20\log_{10}\lvert z\rvert$ dBc, $(1+b)/(B+1)$ tails | II §3, III; `CurvedCorpus.lean` §8–12 | `corpus-auditor`, `corpus-sonometer`, `point-map/lib/admission.mjs` | `POST /api/jev/corpus/audit`, `POST /api/jev/map/admission` |
+| **S9 Spectra** | angular power $P_\ell$, heat factor $e^{-\ell(\ell+1)t}$, Walsh degrees on the cube | III §5, README F9, V §4 | `spectral-defocus`, `spectral-decomposer`, `phonon-dispersion`, `occupancy/spectral.py` | `POST /api/jev/corpus/spherical/swsft` |
+| **S10 Classes** | `focal_prefix_class`, `bit_class`, `lensed_sphere_class` → D1 `map_classes` → 4-layer ontology and 3-level hierarchy | IV, ENDPOINTS (Layered Ontology Engine) | `jev-ontology.js` (SOS mirror) | `GET /api/jev/map/classes`, `POST /api/jev/map/classes/sync`, `GET /api/jev/ontology/mapped-classes`, `POST /api/jev/corpus/oracle` |
+| **S11 Occupancy** | $p_c(q)\propto(\pi_c/n_c)\sum_{r\in R_c}e^{-E(q,r)/\tau}$; $\sum_cA_c=\sum_qa_q$; held-out recognition | V §2–5; `OccupancyBounds.lean` | `occupancy`, `multimodal-occupancy` | — |
+| **S12 Verdict** | exclusion-only $\mathcal V$; admission requires a non-degenerate null | II §6, IV §7 | `point-map/lib/admission.mjs` | `POST /api/jev/map/admission` |
+
+Two invariants hold across the whole flow. Every fitted quantity (frame, thresholds, pole, lens power, bandwidth) is fitted on references and frozen before held-out items are measured. No label enters the payload or the fit. The second rule is what makes every label-shuffle null exact here, even when items are scored on the same charts that were fitted without labels.
+
+## The six questions
+
+### 1. Are we fitting the embeddings to a curve on the hypersphere?
+
+**Not on the embedding hypersphere.** Paper I's flat curve maps $t\in[0,1]$ into ambient $\mathbb R^D$ with no unit-norm constraint. Its hyperspherical variant uses $S^2$ as the *domain* of the curve and maps into $\mathbb R^D$. PR #340's harmonic ridge curve targets the normalized PC1–3 sphere, which is $S^2$ in a three-dimensional projection, and renormalizes its predictions. No stage fits a curve on $S^{1023}$, where the embeddings live.
+
+**Added:** an extrinsic RBF kernel curve on $S^{1023}$ (RBF.md §6). On held-out items its residual beat the rank-1 PCA geodesic by at most 0.008 chord (S: 0.704 against 0.712; on O the best kernel curve, 0.680, was slightly worse than the geodesic, 0.678). On these banks the leading ordering carries little curvature beyond PC1. It stays descriptive until it passes an ordering null.
+
+### 2. Are we determining the most useful, focused dimension?
+
+**Yes, as a number of leading axes, not as a single best axis.** Paper IV's focal point $n^\star$ (half-bit rule) and focus dimension $d_{\rm focus}$ ($V_2$ gate) are implemented and deployed (`/api/jev/map/focal`). Paper IV records two caveats. On 1024-D maps the selected $n^\star$ is not separable from the curveball null. For continuous embeddings the lattice scale must be replaced by an estimated one. Live reference ladders: S 1, 2, 4, 8, 16, 27, 39 and O 1, 2, 4, 8, 16, 30, 48, both giving $n^\star=6$ under the point-map median convention. (PR #340 used `np.median` and reported 38 and $n^\star=5$ on the same bank; its own report notes the point map gives 39.)
+
+**Added:** the RBF effective dimension $D_\gamma(\lambda)$ as a continuous dial beside $n^\star$. It runs about 2 (S) and 3 (O) dimensions below a column-shuffle null at the median bandwidth.
+
+### 3. Are we using the proposed atomic delta as a measure through an RBF kernel?
+
+**No, before this PR.** $\Delta$ is a chordal distance difference to the ideal pole. The only RBF in the flow is Paper V's Gibbs weight, which is an RBF at $\gamma=1/(2\tau)$ (RBF.md §1) but scores class allocation, not $\Delta$.
+
+**Added and measured:**
+
+- **Pole-kernel delta $\Delta_k$.** It selects the same flip as $\Delta$ (48/48 S, 80/80 O at every bandwidth), stays non-negative, and keeps Theorem 1's linear composition. It adds saturation and a bandwidth-set zone of influence.
+- **Distributional delta (MMD² to the pole).** It does not compose linearly. The sum of single-item reductions overstated the joint reduction by 51% (S) and 48% (O) at ×¼, with negative pair interactions at every bandwidth.
+
+Use $\Delta_k$ for the additive ledger, and MMD only as a jointly recomputed corpus readout.
+
+### 4. Are we resolving the classes and patterns of the ontology of the knowledge space, pre and post lensing, at the focused dimension, through the mapping and the curve fit?
+
+**Partly.** Classes are extracted at three levels (`focal_prefix_class`, `bit_class`, `lensed_sphere_class`) and compiled into the layered ontology (`/api/jev/ontology/mapped-classes`). That compiled hierarchy is built from the map itself; nothing tests it against an independent ontology. PR #340 measured pre and post lensing at the root-family level on four charts. The curve fit is not connected to classes anywhere: only its residual is reported.
+
+**Added:** pre and post lens × ambient, plane and sphere × five bandwidths, with the cosine and squared-distance kernels as references, tested at the root level and conditionally at each depth of the Schema.org primary-parent tree, and on Onto-Explorer's vocabulary, class/property and concept partitions. Selected results:
+
+| Partition | Cosine $z$ | RBF ×4 native → lensed $z$ | PC1–3 sphere ×4 native → lensed $z$ |
+|---|---|---|---|
+| S root family (field, 48) | 12.09 | 12.72 → 12.67 | 6.65 → 9.43 |
+| S depth 2 within depth 1 (all, 720 pairs) | 6.20 | 8.15 → 10.29 | 3.56 → 2.78 |
+| S depth 3 within depth 2 (47 pairs) | 1.63 | 1.68 → 1.92 | −0.41 → −0.24 |
+| O vocabulary (165) | 22.06 | 25.84 → 40.56 | 19.45 → 16.86 |
+| O class vs property within vocabulary | 3.70 | 3.93 → 5.16 | 7.92 → 7.26 |
+| O concept group (37 concept members) | 9.77 | 10.20 → 11.54 | 7.49 → 6.82 |
+| O vocabulary among the same 37 | 0.89 | 1.47 → 3.89 | 2.55 → 3.05 |
+
+Every $z$ uses 999 label shuffles; adjusted $p$ values (max-$z$ over 28 kernels) are in the JSON. In the ambient space the lens leaves the root-family separation unchanged and strengthens every other partition, vocabulary register most. The PCA sphere loses depth-2 resolution that the ambient space keeps.
+
+### 5. Are the fitted or mapped embeddings projected down to the 3-D sphere and the 2-D PCA plane?
+
+**The mapped embeddings are; the curve-fitted ones are not.** The deployed placement lifts bit codes through PCA-2 to $S^2$. PR #340 and this PR project raw and lensed embeddings to PC1–2 and PC3–4 planes and to normalized PC1–3 and PC4–6 spheres. What gets projected is always the embedding, never the curve's fitted value. The projections keep part of the ambient kernel structure: centered alignment with the ambient RBF at the median bandwidth was 0.63 (S) and 0.53 (O) on PC1–2, and 0.64 and 0.59 on the PC1–3 sphere, falling to 0.34–0.48 at ×16.
+
+### 6. Are we determining the resolution, and the recognition of the hierarchy of the self-ordered data, using the ontology?
+
+**Resolution, yes. Flat recognition, yes. Hierarchy recognition, not before this PR.** Paper IV gives four sizes of a corpus and certified class counts. Paper V separates fixed-chord from chart-relative packing and runs held-out recognition of six flat classes. Nothing in the flow tested whether the data recover the *depth* structure of a known ontology.
+
+**Added:** conditional depth-by-depth resolution and lowest-common-ancestor alignment. On the live Schema.org sample the resolved depth is **2** (root families, then sub-families within each family, adjusted $p\le0.002$). Depth 3 is not resolved ($z\le2.40$, adjusted $p\ge0.09$, 8 within-parent pairs). This is a sample-size limit, not evidence that depth 3 is absent. Alignment with LCA depth: 0.615 cosine, 0.648 at RBF ×4 ($z=30$). On Onto-Explorer, a term's nearest neighbour shares its concept group in 11 of 37 cases and its vocabulary in 14. Within the 37 concept members, 22 nearest neighbours share a concept group (null mean 3.2, $p=0.001$) and 10 share a vocabulary (null mean 4.3, $p=0.015$).
+
+**Next, for "self-ordered":** the focal prefix codes already form a binary tree, because each added bit refines the previous classes (`prefix_count_mono`). Aligning the common-prefix depth of two items with their ontology LCA depth, under the item-relabelling null used here, would test whether the data's own ordering recognizes the ontology's hierarchy. It needs no new geometry.
+
+## Prior art read for this PR
+
+**NVIDIA auto-ontology** (`db106c3b`, 30 Nov 2026) builds a governed semantic layer over SQL catalogs. A model proposes terms, foreign keys and SQL measures from profiled schema, humans certify them, and an agent answers through retrieve, run-SQL and submit tools. Embeddings (pgvector, `halfvec_cosine_ops` HNSW) serve retrieval and the merging of duplicate concepts. Merging is single-link clustering at cosine ≥ 0.90, gated by word containment of the names. Its own comment records why: at 0.85 nineteen technologies collapsed into one node, at 0.95 nothing merged, and short names of one type "embed close together because the embedding encodes the register… far more strongly than the identity." Three lessons carry over:
+
+1. A hand-set cosine threshold is a bandwidth chosen without a null. The replacement here is a reference-frozen median bandwidth with a permutation test.
+2. The register effect is measurable. On Onto-Explorer definitions, shared meaning dominates shared vocabulary at the cosine (concept $z=9.8$ against vocabulary $z=0.9$ among concept members), but the lens amplifies register ($0.9\to3.9$). Auto-ontology embeds names alone; these banks embed definitions.
+3. "Keep the embedding model the same for ingestion and queries" is the frame-freezing rule. The drift probe added here measures it: the PR #340 texts re-embedded today differ from the committed bank by at most $1.8\times10^{-4}$ per coordinate probe and $3.9\times10^{-4}$ in adjacent-pair cosine.
+
+Its pipeline contains no kernel mathematics, null model or hierarchy test. Its certification step plays the role that admission plays here.
+
+**drC's Onto-Explorer** curates 165 terms from 12 vocabularies, 10 cross-vocabulary concept groups and 42 overlap, complement and step-up relations between vocabularies. Its own matcher is keyword-based ("finds words, not meaning"). Embedding its definitions supplies the meaning-based counterpart measured above.
