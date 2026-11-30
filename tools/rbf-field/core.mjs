@@ -544,7 +544,8 @@ export function analyze(bank) {
       res.sqdist = res.kernels[1];
       res.rbf = res.kernels.slice(2).map((r, k) => ({ kernel: kernelNames[k], ...r }));
       delete res.kernels;
-      res.gap_decomposition_native_ambient = gapDecomposition(X, p.labels, idx);
+      // The centroid/dispersion split is defined for the unstratified gap only.
+      if (!p.strata) res.gap_decomposition_native_ambient = gapDecomposition(X, p.labels, idx);
     }
     report.partitions[p.name] = res;
   }

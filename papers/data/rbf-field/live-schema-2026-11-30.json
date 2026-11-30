@@ -484,11 +484,12 @@
      "p_max_adjusted": 0.002
     }
    ],
-   "gap_decomposition_native_ambient": {
+   "gap_decomposition_native_ambient_unstratified": {
     "gap": 0.2249,
     "centroid_term": 0.73894,
     "dispersion_term": -0.51403
-   }
+   },
+   "note": "The decomposition ignores the strata: it is the unstratified gap over the same items, so it differs from sqdist.T, which counts only pairs inside one stratum."
   },
   "depth 3 within depth 2 (all items)": {
    "pairs": 47,
@@ -717,11 +718,12 @@
      "p_max_adjusted": 0.09
     }
    ],
-   "gap_decomposition_native_ambient": {
+   "gap_decomposition_native_ambient_unstratified": {
     "gap": 0.39919,
     "centroid_term": 0.94173,
     "dispersion_term": -0.54253
-   }
+   },
+   "note": "The decomposition ignores the strata: it is the unstratified gap over the same items, so it differs from sqdist.T, which counts only pairs inside one stratum."
   },
   "depth 4 within depth 3 (all items)": {
    "status": "no within or no between pairs"

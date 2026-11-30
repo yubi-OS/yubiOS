@@ -484,11 +484,12 @@
      "p_max_adjusted": 0.347
     }
    ],
-   "gap_decomposition_native_ambient": {
+   "gap_decomposition_native_ambient_unstratified": {
     "gap": 0.027662,
     "centroid_term": 0.047973,
     "dispersion_term": -0.020311
-   }
+   },
+   "note": "The decomposition ignores the strata: it is the unstratified gap over the same items, so it differs from sqdist.T, which counts only pairs inside one stratum."
   },
   "concept group (concept members)": {
    "pairs": 666,
