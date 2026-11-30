@@ -1,6 +1,6 @@
 # The five-paper data flow, start to finish
 
-Each stage below is a typed map with the paper that defines it, the repository code that implements it, and the production route that serves it (routes from `tools/point-map/ENDPOINTS.md` and `AGENT.md`). Live results are from [live-schema-2026-11-30.json](live-schema-2026-11-30.json) (S) and [live-onto-explorer-2026-11-30.json](live-onto-explorer-2026-11-30.json) (O). The RBF mathematics is in [RBF.md](RBF.md).
+Each stage below is a typed map with the paper that defines it, the repository code that implements it, and the production route that serves it (routes from `tools/point-map/ENDPOINTS.md` and `AGENT.md`). Live results are from [live-schema-2026-11-30.json](live-schema-2026-11-30.json) (S), [live-onto-explorer-2026-11-30.json](live-onto-explorer-2026-11-30.json) (O) and [live-schema-hierarchy-2026-11-30.json](live-schema-hierarchy-2026-11-30.json) (H). The RBF mathematics is in [RBF.md](RBF.md).
 
 ```mermaid
 flowchart TD
@@ -90,11 +90,40 @@ Every $z$ uses 999 label shuffles; adjusted $p$ values (max-$z$ over 28 kernels)
 
 ### 6. Are we determining the resolution, and the recognition of the hierarchy of the self-ordered data, using the ontology?
 
-**Resolution, yes. Flat recognition, yes. Hierarchy recognition, not before this PR.** Paper IV gives four sizes of a corpus and certified class counts. Paper V separates fixed-chord from chart-relative packing and runs held-out recognition of six flat classes. Nothing in the flow tested whether the data recover the *depth* structure of a known ontology.
+**Before this work: resolution and flat recognition, not hierarchy.** Paper IV gives four sizes of a corpus and certified class counts. Paper V separates fixed-chord from chart-relative packing and runs held-out recognition of six flat classes. Nothing tested whether the data recover the depth structure of a known ontology.
 
-**Added:** conditional depth-by-depth resolution and lowest-common-ancestor alignment. On the live Schema.org sample the resolved depth is **2** (root families, then sub-families within each family, adjusted $p\le0.002$). Depth 3 is not resolved ($z\le2.40$, adjusted $p\ge0.09$, 8 within-parent pairs). This is a sample-size limit, not evidence that depth 3 is absent. Alignment with LCA depth: 0.615 cosine, 0.648 at RBF ×4 ($z=30$). On Onto-Explorer, a term's nearest neighbour shares its concept group in 11 of 37 cases and its vocabulary in 14. Within the 37 concept members, 22 nearest neighbours share a concept group (null mean 3.2, $p=0.001$) and 10 share a vocabulary (null mean 4.3, $p=0.015$).
+**Now measured on the whole eligible Schema.org 30.1 hierarchy**, live: 658 types below the six root families, embedded today, with primary-parent paths to depth 5 ([live-schema-hierarchy-2026-11-30.json](live-schema-hierarchy-2026-11-30.json)). The frame, lens and bandwidths are fitted on 404 references, and every test runs on all 658 items. Nothing that is fitted sees a label, so each permutation null is exact.
 
-**Next, for "self-ordered":** the focal prefix codes already form a binary tree, because each added bit refines the previous classes (`prefix_count_mono`). Aligning the common-prefix depth of two items with their ontology LCA depth, under the item-relabelling null used here, would test whether the data's own ordering recognizes the ontology's hierarchy. It needs no new geometry.
+**Resolution, depth by depth.** Labels at depth $L$ are shuffled only within their depth-$(L-1)$ parent, and only pairs that share that parent are scored.
+
+| Level | Items | Within-parent pairs | Cosine $z$ | RBF ×4 $z$ | Lensed RBF ×4 $z$ | Adjusted $p$ (best) |
+|---|---|---|---|---|---|---|
+| depth 1 (root family) | 658 | 53,770 | 18.7 | 22.7 | 106.5 | 0.002 |
+| depth 2 within depth 1 | 658 | 7,432 | 7.7 | 13.5 | 40.6 | 0.002 |
+| depth 3 within depth 2 | 468 | 507 | 15.1 | 15.8 | 16.6 | 0.002 |
+| depth 4 within depth 3 | 154 | 20 | 1.8 | 1.3 | 1.6 | 0.074 |
+| depth 5 within depth 4 | 15 | 0 | — | — | — | — |
+
+**The resolved depth is 3.** The 96-item sample reached only depth 2 because it had too few pairs per parent. Depth 4 is not resolved, with 20 within-parent pairs, and depth 5 has none: these are sample limits of the vocabulary, not evidence that the levels are absent. The 0.002 entries sit at the permutation floor (499 draws), and the very large $z$ values come from very narrow nulls.
+
+**Recognition by the data's own trees.** Each tree is built without labels and compared with the ontology tree (lowest-common-ancestor depth) by the Pearson correlation over item pairs. The null permutes items, within each root family for the within-family test.
+
+| Data tree | All pairs $r$ | Within root family $r$ (null mean) | Within-family $z$ |
+|---|---|---|---|
+| Focal prefix code, $d=n^\star=8$ | 0.128 | 0.099 (−0.004) | 12.7 |
+| Focal prefix code, $d=12$ | 0.132 | 0.107 (−0.005) | 14.1 |
+| Average-linkage tree, cosine | 0.141 | 0.126 (−0.013) | 15.1 |
+| Average-linkage tree, RBF ×1 | 0.151 | 0.139 (−0.013) | 17.4 |
+| Average-linkage tree, RBF ×4 | 0.173 | 0.164 (−0.014) | 25.5 |
+| Average-linkage tree, lensed RBF ×4 | **0.286** | **0.248** (−0.008) | 42.5 |
+
+All twelve correlations reach the permutation floor ($p=0.005$, 199 draws). The deployed prefix tree recognizes the hierarchy below the root as well as across roots. A kernel tree recognizes more of it, and the lensed RBF tree recognizes the most: within root families its correlation is 2.5 times the prefix tree's.
+
+**Which data depth carries which ontology level.** The excess NMI of each focal prefix depth $d$ over a label-permutation null peaks at $d=5$ for depth 1 (0.215), at $d=3$ for depth 2 (0.134), at $d=3$ for depth 3 (0.052), and at $d=3$ for depth 4 (0.013). The leading bits carry the hierarchy, and later bits do not specialise in deeper levels. **The prefix order is not depth-aligned**: the frame's axes sort by variance, not by taxonomic depth. That is why a kernel tree recognizes more than the prefix tree does.
+
+**Lexical control.** 242 of the 658 definitions name an ancestor ("A type of CreativeWork…"). Without them (416 items), depth 3 is still resolved ($z=12.2$–$14.3$, adjusted $p=0.002$) and depth 4 still is not. The within-family recognition stays significant: $r=0.091$ for the prefix tree and $0.144$ for the RBF ×4 tree ($z=8.8$ and $19.8$). Shared wording contributes to the effect but does not produce it.
+
+**What stays open.** Depth 4 needs a vocabulary with more siblings at that level. A held-out version of recognition remains to be done: build the trees on references, place field items, and score placement against their ontology parents. The data are labelled with first-listed parents only; the 42 multi-parent types are scored against that single tree.
 
 ## Prior art read for this PR
 

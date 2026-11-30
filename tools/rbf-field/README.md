@@ -6,6 +6,7 @@ Every run fetches its sources and embeds them with Cloudflare Workers AI (`@cf/b
 
 | File | Role |
 |---|---|
+| `hierarchy.mjs` | Question 6: block-subspace reference frame, depth-by-depth resolution within parents, the data's own trees (focal prefix code and RBF average linkage) against the ontology's LCA tree, a prefix-depth × ontology-level NMI map, and a lexical-leakage control. |
 | `core.mjs` | Pure, dependency-free mathematics: exact reference PCA, the Paper V lens, chordal RBF kernels with frozen median-heuristic bandwidths, kernel group tests with label-shuffle nulls and max-z adjustment, hierarchy alignment, effective dimension, the focal ladder, the point-map placement and atom (chordal, kernel and MMD readings), and an extrinsic curve on $S^{D-1}$. |
 | `sources.mjs` | Live sources and bank builders: PR #340's Schema.org manifest (hash-checked) with primary-parent paths from the pinned Schema.org 30.1 CSV (hash-checked), and the Onto-Explorer curated terms read from the page without evaluating its code. |
 | `run.mjs` | Node runner with your own Workers AI credentials. |
@@ -18,6 +19,7 @@ With an account ID and an API token that can call Workers AI:
 ```sh
 CLOUDFLARE_ACCOUNT_ID=... CLOUDFLARE_API_TOKEN=... node tools/rbf-field/run.mjs schema --out /tmp/schema.json
 CLOUDFLARE_ACCOUNT_ID=... CLOUDFLARE_API_TOKEN=... node tools/rbf-field/run.mjs onto --out /tmp/onto.json
+CLOUDFLARE_ACCOUNT_ID=... CLOUDFLARE_API_TOKEN=... node tools/rbf-field/run.mjs tree --out /tmp/tree.json
 ```
 
 `--drift papers/data/ontology-field/vectors.npy` (schema only) compares today's vectors with PR #340's bank.
@@ -25,8 +27,8 @@ CLOUDFLARE_ACCOUNT_ID=... CLOUDFLARE_API_TOKEN=... node tools/rbf-field/run.mjs 
 Without a token, from a session connected to the Cloudflare MCP server:
 
 ```sh
-node tools/rbf-field/sandbox.mjs both 999 > /tmp/sandbox.js   # paste as the execute tool's code
-node tools/rbf-field/sandbox.mjs --hashes                     # digests the sandbox must report
+node tools/rbf-field/sandbox.mjs tree 499 > /tmp/sandbox.js   # or schema|onto|both; paste as the execute tool's code
+node tools/rbf-field/sandbox.mjs --hashes tree                # digests the sandbox must report
 ```
 
 The sandbox forbids `eval`, so the function sources are pasted verbatim. Its report includes `function_sha256`, the SHA-256 of every function's source text. A run counts as this commit's code only when `function_sha256.all` equals the `--hashes` output. Write `\u` escapes as plain code (for example `String.fromCharCode(160)`): an escaped character can be decoded in transit and change the hash without changing behaviour. That happened once during this study, and the run was repeated.
