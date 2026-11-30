@@ -177,7 +177,8 @@ export function medianGamma(D2, ref) {
 
 // Kernel group statistic T = mean K over same-label pairs - mean K over different-label pairs,
 // restricted to pairs inside one stratum when strata are given. With K = -|x - y|^2 this is
-// PR #340's gap; with a characteristic kernel (Gaussian RBF) it compares whole distributions.
+// PR #340's gap. With an RBF kernel this measures similarity separation at a bandwidth.
+// Pair-count weighting and the upper tail do not make this an omnibus k-sample test.
 // Null: labels shuffled (within strata). Multiplicity: max standardized statistic over kernels.
 export function groupTest(Ks, labels, idx, B, seed, strata) {
   const n = idx.length, I = [], J = [];

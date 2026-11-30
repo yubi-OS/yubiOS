@@ -7,7 +7,7 @@ Every run fetches its sources and embeds them with Cloudflare Workers AI (`@cf/b
 | File | Role |
 |---|---|
 | `hierarchy.mjs` | Question 6: block-subspace reference frame, depth-by-depth resolution within parents, the data's own trees (focal prefix code and RBF average linkage) against the ontology's LCA tree, a prefix-depth × ontology-level NMI map, and a lexical-leakage control. |
-| `placement.mjs` | Held-out placement per [PLACEMENT-PROTOCOL.md](../../papers/data/rbf-field/PLACEMENT-PROTOCOL.md): level-wise placement given the true parent, greedy end-to-end paths, and descent through label-free reference trees against the flat nearest reference. |
+| `placement.mjs` | Held-out placement per [PLACEMENT-PROTOCOL.md](../../papers/data/rbf-field/PLACEMENT-PROTOCOL.md): level-wise placement given the true parent, known-depth greedy paths, and descent through label-free reference trees against the flat nearest reference. |
 | `core.mjs` | Pure, dependency-free mathematics: exact reference PCA, the Paper V lens, chordal RBF kernels with frozen median-heuristic bandwidths, kernel group tests with label-shuffle nulls and max-z adjustment, hierarchy alignment, effective dimension, the focal ladder, the point-map placement and atom (chordal, kernel and MMD readings), and an extrinsic curve on $S^{D-1}$. |
 | `sources.mjs` | Live sources and bank builders: PR #340's Schema.org manifest (hash-checked) with primary-parent paths from the pinned Schema.org 30.1 CSV (hash-checked), and the Onto-Explorer curated terms read from the page without evaluating its code. |
 | `run.mjs` | Node runner with your own Workers AI credentials. |
@@ -33,7 +33,7 @@ node tools/rbf-field/sandbox.mjs tree 499 > /tmp/sandbox.js   # or schema|onto|b
 node tools/rbf-field/sandbox.mjs --hashes tree                # digests the sandbox must report
 ```
 
-The sandbox forbids `eval`, so the function sources are pasted verbatim. Its report includes `function_sha256`, the SHA-256 of every function's source text. A run counts as this commit's code only when `function_sha256.all` equals the `--hashes` output. Write `\u` escapes as plain code (for example `String.fromCharCode(160)`): an escaped character can be decoded in transit and change the hash without changing behaviour. That happened once during this study, and the run was repeated.
+The sandbox forbids `eval`, so the function sources are pasted verbatim. Its report includes `function_sha256`, the SHA-256 of every function's source text. The per-function display digests are shortened; `function_sha256.all` is a full function-text digest, not a run identity. For new runs verify `payload_sha256` against the emitted inner `payload` arrow function, starting at `async () => {` just after `const payload = ` and ending at its closing brace. This covers constants, input/model routing and the embedded run arguments, but does not identify the hosted model revision or certify provider responses. The receipt also records mode, permutation count, default seed and source/input digests. Write `\u` escapes as plain code (for example `String.fromCharCode(160)`): an escaped character can be decoded in transit and change the hash without changing behaviour. That happened once during this study, and the run was repeated.
 
 ## What the checks are
 

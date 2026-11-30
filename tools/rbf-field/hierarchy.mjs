@@ -218,7 +218,7 @@ export function analyzeTree(spec) {
     resolution: resolution(all),
     recognition: recognition(all, null),
     depth_map: depthMap(bits, levels, dmax, Lmax, Bmap, seed + 21),
-    control_without_lexical_leak: { resolution: resolution(clean), recognition: recognition(clean, [Object.keys(trees)[0], "UPGMA on native rbf x4"]) },
+    control_without_lexical_leak: { resolution: resolution(clean), recognition: recognition(clean, [Object.keys(trees)[0], "UPGMA on native rbf x4", "UPGMA on powered rbf x4"]) },
     items: all.map((i) => [spec.names[i], spec.paths[i].join(">"), ref.includes(i) ? "R" : "F", spec.leak[i] ? 1 : 0, bits[i]]),
   };
 }

@@ -112,7 +112,7 @@ export function greedyPaths(scorers, paths, ref, field) {
     }
     chanceFull += pr;
   }
-  const out = { items: items.length, chance_full_path: chanceFull, chance_root: chanceLevel1.reduce((a, b) => a + b, 0), scorers: {} };
+  const out = { depth_input: "true ancestor depth", items: items.length, chance_full_path: chanceFull, chance_root: chanceLevel1.reduce((a, b) => a + b, 0), scorers: {} };
   const predicted = {};
   for (const [name, f] of Object.entries(scorers)) {
     let levels = 0, right = 0, full = 0, root = 0;

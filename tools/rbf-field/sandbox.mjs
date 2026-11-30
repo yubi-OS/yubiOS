@@ -61,7 +61,9 @@ if (process.argv[2] === "--hashes") {
 
 const B = Number(process.argv[3] || (mode === "tree" ? 499 : mode === "place" || mode === "pack" ? 199 : mode === "graph" ? 19 : 999));
 const banks = mode === "both" ? ["schema", "onto"] : [mode];
+if (!Number.isSafeInteger(B) || B < 2) throw new RangeError("B must be an integer >= 2");
 process.stdout.write(`async () => {
+const payload = async () => {
 ${body}
 
 const getText = async (url) => {
@@ -74,7 +76,7 @@ const fns = { ${fns.join(", ")} };
 const function_sha256 = {};
 for (const [k, f] of Object.entries(fns)) function_sha256[k] = (await sha256(String(f))).slice(0, 16);
 function_sha256.all = await sha256(Object.values(fns).map(String).join("\\n"));
-const out = { function_sha256 };
+const out = { function_sha256, run_config: { mode: ${JSON.stringify(mode)}, B: ${B}, default_seed: 20261130 } };
 for (const which of ${JSON.stringify(banks)}) {
   const started = new Date().toISOString();
   ${mode === "tree" || mode === "place" || mode === "pack" || mode === "graph" ? `const bank = await schemaTreeBank(getText);
@@ -92,5 +94,10 @@ for (const which of ${JSON.stringify(banks)}) {
   out[which] = summarize(report);
 }
 return out;
+};
+const bytes = new TextEncoder().encode(String(payload));
+const hash = await crypto.subtle.digest("SHA-256", bytes);
+const payload_sha256 = Array.from(new Uint8Array(hash), (x) => x.toString(16).padStart(2, "0")).join("");
+return { ...await payload(), payload_sha256 };
 }
 `);

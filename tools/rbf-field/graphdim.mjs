@@ -97,7 +97,7 @@ export function graphExponents(adj, seed, withSpectrum) {
 
 export function einstein(ds, dl, dw, r2s) {
   if (![ds, dl, dw].every((v) => v !== null && Number.isFinite(v))) return { verdict: "insufficient", reason: "missing exponent" };
-  const low = Object.entries(r2s).filter(([, v]) => v === null || v < 0.98).map(([k]) => k);
+  const low = Object.entries(r2s).filter(([, v]) => !Number.isFinite(v) || v < 0.98).map(([k]) => k);
   const two = (2 * dl) / dw, delta = ds - two;
   return { two_d_l_over_d_w: two, delta, verdict: low.length ? "insufficient" : Math.abs(delta) <= 0.1 ? "consistent" : "inconsistent", low_confidence: low };
 }
@@ -120,15 +120,30 @@ export function analyzeGraphDim(spec) {
     }
     return res;
   };
-  const sd = (fam, key) => { const v = Object.values(fam).map((x) => x[key]).filter((x) => x !== null); const m = v.reduce((s, x) => s + x, 0) / v.length; return Math.sqrt(v.reduce((s, x) => s + (x - m) ** 2, 0) / (v.length - 1)); };
+  const sd = (fam, key) => {
+    const v = Object.values(fam).map((x) => x[key]);
+    if (v.length < 2 || !v.every(Number.isFinite)) return null;
+    const m = v.reduce((s, x) => s + x, 0) / v.length;
+    return Math.sqrt(v.reduce((s, x) => s + (x - m) ** 2, 0) / (v.length - 1));
+  };
   out.families = families(root, true);
-  const obs = { d_l: sd(out.families, "d_l"), d_w: sd(out.families, "d_w") };
+  const keys = ["d_l", "d_w"];
+  const obs = Object.fromEntries(keys.map((key) => [key, sd(out.families, key)]));
   const rnd = mulberry32(seed + 7), draws = [];
-  for (let b = 0; b < B; b++) { const f = families(shuffleIn(root.slice(), rnd), false); draws.push({ d_l: sd(f, "d_l"), d_w: sd(f, "d_w") }); }
-  out.family_spread = {};
-  for (const key of ["d_l", "d_w"]) {
-    const v = draws.map((d) => d[key]), m = v.reduce((s, x) => s + x, 0) / B, s2 = Math.sqrt(v.reduce((s, x) => s + (x - m) ** 2, 0) / (B - 1));
-    out.family_spread[key] = { observed_sd: obs[key], null_mean: m, z: (obs[key] - m) / s2, p: (1 + v.filter((x) => x >= obs[key]).length) / (B + 1) };
+  for (let b = 0; b < B; b++) {
+    const f = families(shuffleIn(root.slice(), rnd), false);
+    draws.push(Object.fromEntries(keys.map((key) => [key, sd(f, key)])));
+  }
+  out.family_spread = { d_s: { status: "not_tested" } };
+  for (const key of keys) {
+    const v = draws.map((d) => d[key]).filter(Number.isFinite);
+    const base = { observed_sd: obs[key], valid_draws: v.length, requested_draws: B };
+    if (obs[key] === null || v.length !== B || B < 2) {
+      out.family_spread[key] = { ...base, status: "unscorable", null_mean: null, z: null, p: null };
+      continue;
+    }
+    const m = v.reduce((s, x) => s + x, 0) / B, s2 = Math.sqrt(v.reduce((s, x) => s + (x - m) ** 2, 0) / (B - 1));
+    out.family_spread[key] = { ...base, status: "scored", null_mean: m, z: s2 > 0 ? (obs[key] - m) / s2 : null, p: (1 + v.filter((x) => x >= obs[key]).length) / (B + 1) };
   }
   return out;
 }

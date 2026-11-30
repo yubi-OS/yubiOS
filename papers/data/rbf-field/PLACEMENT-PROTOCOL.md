@@ -7,7 +7,7 @@ Committed before any placement was computed (2026-11-30). It continues question 
 - **Bank.** The same bank as [live-schema-hierarchy-2026-11-30.json](live-schema-hierarchy-2026-11-30.json): all 658 eligible Schema.org 30.1 types, embedded live by Workers AI BGE-M3 at run time.
 - **Split.** The frozen reference/field split of that bank: 404 references and 254 field items. Labels are first-listed primary-parent paths, $\text{Thing}=$ depth 0 and the root family at depth 1.
 - **What references supply.** Every fitted quantity comes from references only: the lens pole and power, the median-heuristic bandwidth, and every reference tree. Reference labels define the candidate subtrees.
-- **What field items supply.** Only their embedding enters the placement. Their labels are used for scoring alone.
+- **What field items supply (review clarification).** The primary endpoint supplies the true parent; the greedy secondary supplies true depth to stop the descent. Only the label-free reference-tree placement selects its reference from the embedding without either input. The original scoring rules and split are unchanged.
 
 ## Scorers (fixed)
 
@@ -29,7 +29,7 @@ A field item $q$ is scored against a candidate subtree $c$ with the class score 
 - **Null.** 199 draws that permute the references' level-$L$ labels within each level-$(L-1)$ parent. This keeps the tree's shape and the parent-level information and breaks only the child-level assignment.
 - **Reported per cell.** $z$, the one-sided tail $(1+b)/(B+1)$, and a max-$z$ adjustment over the six scorers within each level. Analytic chance is the mean of $1/\#\text{candidates}$.
 
-**Secondary 1: end-to-end greedy path.** Descend from Thing, choosing at each level the best-scoring candidate child of the *predicted* node, until the item's ancestor depth is reached. Reported: the mean fraction of ancestor levels correct and the number of items whose full ancestor path is correct. Chance for each item is the product of $1/\#\text{candidates}$ along its true path.
+**Secondary 1: known-depth greedy path.** Descend from Thing, choosing at each level the best-scoring candidate child of the *predicted* node, until the item's true ancestor depth is reached. The stopping depth is supplied, not inferred. Reported: the mean fraction of ancestor levels correct and the number of items whose full ancestor path is correct. Chance for each item is the product of $1/\#\text{candidates}$ along its true path.
 
 **Secondary 2: label-free reference tree.**
 
