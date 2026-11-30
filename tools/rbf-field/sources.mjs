@@ -5,11 +5,12 @@
 
 export const URLS = {
   // PR #340's frozen 96-definition Schema.org manifest (labels kept separate from the text).
-  pr340: "https://raw.githubusercontent.com/yubi-OS/yubiOS/main/papers/data/ontology-field/definitions.jsonl",
+  pr340: "https://raw.githubusercontent.com/yubi-OS/yubiOS/e7953eb2be84782a64acd1bd7c8faeeb16afc83b/papers/data/ontology-field/definitions.jsonl",
   // The Schema.org 30.1 release CSV at the commit PR #340 froze; its SHA-256 is checked.
   schemaCsv: "https://raw.githubusercontent.com/schemaorg/schemaorg/b997b3eafe57ecf1ffafee06ab64287732668dcf/data/releases/30.1/schemaorg-current-https-types.csv",
   onto: "https://onto-explorer.codesupreme.ai/",
 };
+export const PR340_MANIFEST_SHA256 = "df4f2ff6b35395912f7bc70a59f695850b259bce8db281bafd97508ed85b284d";
 export const SCHEMA_CSV_SHA256 = "27c98363f5a79c269f936f15d2d02eaaf1808750d96e9ed2f3e583f6845760d0";
 export const MODEL = "@cf/baai/bge-m3";
 
@@ -70,11 +71,13 @@ export function readLiteral(src, name) {
   const at = src.indexOf("const " + name);
   if (at < 0) throw new Error("missing " + name);
   let i = src.indexOf("=", at) + 1;
-  const ws = () => { while (/\s/.test(src[i]) || src.startsWith("//", i)) { if (src[i] === "/") i = src.indexOf("\n", i); else i++; } };
+  if (!i) throw new Error("missing assignment for " + name);
+  const ws = () => { while (/\s/.test(src[i]) || src.startsWith("//", i)) { if (src.startsWith("//", i)) { const end = src.indexOf("\n", i); i = end < 0 ? src.length : end + 1; } else i++; } };
   const str = () => {
     const qch = src[i++];
     let s = "";
     while (src[i] !== qch) {
+      if (i >= src.length) throw new Error("unterminated string in " + name);
       if (qch === "`" && src[i] === "$" && src[i + 1] === "{") throw new Error("template substitution");
       if (src[i] === "\\") {
         const e = src[i + 1]; i += 2;
@@ -115,6 +118,8 @@ export function readLiteral(src, name) {
 // primary-parent paths (hierarchy) and the six root families (PR #340's labels).
 export async function schemaBank(getText) {
   const manifest = unwrapPre(await getText(URLS.pr340));
+  const manifestHash = await sha256(manifest);
+  if (manifestHash !== PR340_MANIFEST_SHA256) throw new Error("PR #340 manifest differs from the frozen split: " + manifestHash);
   const rows = manifest.trim().split("\n").map((l) => JSON.parse(l));
   for (const r of rows) if ((await sha256(r.text)) !== r.input_sha256) throw new Error("manifest text hash mismatch: " + r.term);
   const csv = unwrapPre(await getText(URLS.schemaCsv));
@@ -124,7 +129,7 @@ export async function schemaBank(getText) {
   const paths = rows.map((r) => pathOf(r.term));
   return {
     name: "schema.org (PR #340 manifest)",
-    provenance: { manifest_sha256: await sha256(manifest), csv_sha256: csvHash, urls: [URLS.pr340, URLS.schemaCsv] },
+    provenance: { manifest_sha256: manifestHash, csv_sha256: csvHash, urls: [URLS.pr340, URLS.schemaCsv] },
     texts: rows.map((r) => r.text),
     terms: rows.map((r) => r.term),
     family: rows.map((r) => r.family),
@@ -168,11 +173,19 @@ export async function ontoBank(getText) {
 }
 
 export async function embedAll(texts, embedBatch, size = 24) {
+  if (!Number.isSafeInteger(size) || size < 1) throw new RangeError("invalid embedding batch size");
   const X = [], meta = [];
+  let width = null;
   for (let s = 0; s < texts.length; s += size) {
     const r = await embedBatch(texts.slice(s, s + size));
     if (!r || !Array.isArray(r.data) || r.data.length !== Math.min(size, texts.length - s)) throw new Error("bad embedding batch at " + s);
-    X.push(...r.data);
+    for (const row of r.data) {
+      if (!Array.isArray(row) || row.length === 0 || (width !== null && row.length !== width) ||
+          !row.every(Number.isFinite) || !row.some((v) => v !== 0)) throw new Error("invalid embedding vector at " + X.length);
+      width = row.length;
+      X.push(row);
+    }
+    if (r.shape && (r.shape.length !== 2 || r.shape[0] !== r.data.length || r.shape[1] !== width)) throw new Error("invalid embedding shape at " + s);
     meta.push({ start: s, shape: r.shape, pooling: r.pooling ?? null });
   }
   return { X, meta };

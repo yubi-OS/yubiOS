@@ -592,10 +592,10 @@ export function analyze(bank) {
   return report;
 }
 
-// Round every number to five significant digits and drop null standard deviations, so the
+// Preserve integer counts and seeds; round nonintegers to five significant digits, so the
 // returned report stays small enough to read and commit. z already carries the spread.
 export function summarize(x) {
-  if (typeof x === "number") return Number.isFinite(x) ? Number(x.toPrecision(5)) : null;
+  if (typeof x === "number") return Number.isSafeInteger(x) ? x : Number.isFinite(x) ? Number(x.toPrecision(5)) : null;
   if (Array.isArray(x)) return x.map(summarize);
   if (x && typeof x === "object") {
     const o = {};

@@ -6,6 +6,7 @@ Every run fetches its sources and embeds them with Cloudflare Workers AI (`@cf/b
 
 | File | Role |
 |---|---|
+| `scaling.mjs` | Exploratory graph sensitivity grid, exact component diameter, stationary MSD, and matched normalized-Laplacian heat trace. Use `sandbox.mjs scale` or `run.mjs scale`. |
 | `hierarchy.mjs` | Question 6: block-subspace reference frame, depth-by-depth resolution within parents, the data's own trees (focal prefix code and RBF average linkage) against the ontology's LCA tree, a prefix-depth × ontology-level NMI map, and a lexical-leakage control. |
 | `placement.mjs` | Held-out placement per [PLACEMENT-PROTOCOL.md](../../papers/data/rbf-field/PLACEMENT-PROTOCOL.md): level-wise placement given the true parent, known-depth greedy paths, and descent through label-free reference trees against the flat nearest reference. |
 | `core.mjs` | Pure, dependency-free mathematics: exact reference PCA, the Paper V lens, chordal RBF kernels with frozen median-heuristic bandwidths, kernel group tests with label-shuffle nulls and max-z adjustment, hierarchy alignment, effective dimension, the focal ladder, the point-map placement and atom (chordal, kernel and MMD readings), and an extrinsic curve on $S^{D-1}$. |
