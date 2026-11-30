@@ -7,6 +7,7 @@ Every run fetches its sources and embeds them with Cloudflare Workers AI (`@cf/b
 | File | Role |
 |---|---|
 | `hierarchy.mjs` | Question 6: block-subspace reference frame, depth-by-depth resolution within parents, the data's own trees (focal prefix code and RBF average linkage) against the ontology's LCA tree, a prefix-depth × ontology-level NMI map, and a lexical-leakage control. |
+| `placement.mjs` | Held-out placement per [PLACEMENT-PROTOCOL.md](../../papers/data/rbf-field/PLACEMENT-PROTOCOL.md): level-wise placement given the true parent, greedy end-to-end paths, and descent through label-free reference trees against the flat nearest reference. |
 | `core.mjs` | Pure, dependency-free mathematics: exact reference PCA, the Paper V lens, chordal RBF kernels with frozen median-heuristic bandwidths, kernel group tests with label-shuffle nulls and max-z adjustment, hierarchy alignment, effective dimension, the focal ladder, the point-map placement and atom (chordal, kernel and MMD readings), and an extrinsic curve on $S^{D-1}$. |
 | `sources.mjs` | Live sources and bank builders: PR #340's Schema.org manifest (hash-checked) with primary-parent paths from the pinned Schema.org 30.1 CSV (hash-checked), and the Onto-Explorer curated terms read from the page without evaluating its code. |
 | `run.mjs` | Node runner with your own Workers AI credentials. |
@@ -20,6 +21,7 @@ With an account ID and an API token that can call Workers AI:
 CLOUDFLARE_ACCOUNT_ID=... CLOUDFLARE_API_TOKEN=... node tools/rbf-field/run.mjs schema --out /tmp/schema.json
 CLOUDFLARE_ACCOUNT_ID=... CLOUDFLARE_API_TOKEN=... node tools/rbf-field/run.mjs onto --out /tmp/onto.json
 CLOUDFLARE_ACCOUNT_ID=... CLOUDFLARE_API_TOKEN=... node tools/rbf-field/run.mjs tree --out /tmp/tree.json
+CLOUDFLARE_ACCOUNT_ID=... CLOUDFLARE_API_TOKEN=... node tools/rbf-field/run.mjs place --out /tmp/place.json
 ```
 
 `--drift papers/data/ontology-field/vectors.npy` (schema only) compares today's vectors with PR #340's bank.
@@ -27,7 +29,7 @@ CLOUDFLARE_ACCOUNT_ID=... CLOUDFLARE_API_TOKEN=... node tools/rbf-field/run.mjs 
 Without a token, from a session connected to the Cloudflare MCP server:
 
 ```sh
-node tools/rbf-field/sandbox.mjs tree 499 > /tmp/sandbox.js   # or schema|onto|both; paste as the execute tool's code
+node tools/rbf-field/sandbox.mjs tree 499 > /tmp/sandbox.js   # or schema|onto|both|place; paste as the execute tool's code
 node tools/rbf-field/sandbox.mjs --hashes tree                # digests the sandbox must report
 ```
 

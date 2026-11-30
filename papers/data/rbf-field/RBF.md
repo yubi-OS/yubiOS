@@ -14,7 +14,7 @@ Paper V scores a query with $e^{-E(q,r)/\tau}$ and $E=1-q^\top r=\lVert q-r\rVer
 
 $$s_c(q)=\frac{\pi_c}{n_c}\sum_{r\in R_c}k_\gamma(q,r)=\pi_c\,\langle\varphi(q),\mu_c\rangle_{\mathcal H},\qquad \mu_c=\frac1{n_c}\sum_{r\in R_c}\varphi(r),$$
 
-is the class's kernel mean embedding evaluated at the query, a Parzen classifier. **The program already uses an RBF kernel at stage S11.** It was not named as one, and its bandwidth was set by hand.
+is the class's kernel mean embedding evaluated at the query, a Parzen classifier. **The program already uses an RBF kernel at stage S11.** It was not named as one, and its bandwidth was set by hand. The score is unnormalized: it grows with $\lVert\mu_c\rVert_{\mathcal H}$, so tight classes win regardless of the query. In held-out placement on the Schema.org hierarchy, normalizing the linear-kernel mean (the centroid cosine) raised level-2 accuracy from 82 to 163 of 222 ([DATAFLOW.md](DATAFLOW.md), question 6). The normalized form $\overline k(q,R_c)/\sqrt{\overline k(R_c,R_c)}$ is the RKHS centroid cosine.
 
 **Positive definiteness.** $k_\gamma$ restricted to any subset of $\mathbb R^D$ is positive definite for every $\gamma>0$, so the chordal RBF is a valid kernel on the sphere. The *geodesic* Gaussian $e^{-\gamma\theta^2}$, $\theta=\arccos x^\top y$, is not: it is positive definite for all $\gamma$ only on flat spaces, while the geodesic Laplacian $e^{-\gamma\theta}$ stays positive definite on spheres ([Feragen, Lauze & Hauberg, CVPR 2015](https://arxiv.org/abs/1411.0296)). **Use the chordal form** (or the geodesic Laplacian). Never use a Gaussian in arc length.
 

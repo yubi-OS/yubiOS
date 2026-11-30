@@ -123,7 +123,32 @@ All twelve correlations reach the permutation floor ($p=0.005$, 199 draws). The 
 
 **Lexical control.** 242 of the 658 definitions name an ancestor ("A type of CreativeWork…"). Without them (416 items), depth 3 is still resolved ($z=12.2$–$14.3$, adjusted $p=0.002$) and depth 4 still is not. The within-family recognition stays significant: $r=0.091$ for the prefix tree and $0.144$ for the RBF ×4 tree ($z=8.8$ and $19.8$). Shared wording contributes to the effect but does not produce it.
 
-**What stays open.** Depth 4 needs a vocabulary with more siblings at that level. A held-out version of recognition remains to be done: build the trees on references, place field items, and score placement against their ontology parents. The data are labelled with first-listed parents only; the 42 multi-parent types are scored against that single tree.
+**Held-out placement.** The recognition above is correlational. To make it a prediction, the protocol was frozen first ([PLACEMENT-PROTOCOL.md](PLACEMENT-PROTOCOL.md), commit `a016691`) and then run live ([live-schema-placement-2026-11-30.json](live-schema-placement-2026-11-30.json)). The 254 field items were placed using only reference labels and geometry. Each candidate subtree is scored by Paper V's class score, the mean kernel to its references, or by the native centroid cosine.
+
+*Level by level, given the true parent* (primary endpoint; null: reference labels permuted within each parent, 199 draws):
+
+| Level | Scored | Chance | Centroid cosine | RBF τ = 0.05 | Lensed RBF ×4 | RBF ×4 | Cosine mean |
+|---|---|---|---|---|---|---|---|
+| 1 (root family) | 254 | 16.7% | **80.7%** | 77.6% | 67.3% | 64.6% | 62.2% |
+| 2 within 1 | 222 | 3.7% | **73.4%** | 50.5% | 39.2% | 37.4% | 36.9% |
+| 3 within 2 | 67 | 16.0% | **88.1%** | 77.6% | 70.1% | 71.6% | 68.7% |
+| 4 within 3 | 3 | 27.8% | 2 of 3 | 2 of 3 | 2 of 3 | 2 of 3 | 2 of 3 |
+
+Every scorer at levels 1–3 sits at the permutation floor ($p=0.005$ after max-adjustment over the six scorers). Level 3 lost 9 items whose true subtree holds no reference and 1 with a single candidate. Level 4 has 3 scorable items and is not testable, as the protocol anticipated.
+
+*End to end, with no oracle parent:* the centroid scorer places 150 of 254 items under their full true ancestor path, against 6.3 expected by chance. The RBF at Paper V's τ places 117, the lensed RBF ×4 80, and the cosine mean 72.
+
+*Label-free reference trees:* descending the average-linkage tree built on references alone puts 128 of 254 items under their true parent with the lensed RBF ×4 tree. The native RBF ×4 tree places 96 and the cosine tree 84 (null about 15). The flat nearest reference does better than any tree descent: 156 with the lensed RBF and 155 with the native kernels.
+
+*Lexical control:* on the 154 field items whose definitions name no ancestor, the rates hold. Centroid accuracy is 81.8%, 67.9% and 87.2% at levels 1–3, 87 of 154 full paths are correct, and the lensed tree puts 84 under their true parent.
+
+**What placement adds.**
+
+1. **The hierarchy is recoverable for unseen items through depth 3.** About three items in four reach the right child at each level.
+2. **Normalization is what separates the scorers.** The cosine mean $\frac1{n_c}\sum_r q^\top r=q^\top\mu_c$ and the centroid cosine $q^\top\mu_c/\lVert\mu_c\rVert$ point the same way; dividing by $\lVert\mu_c\rVert$ alone moves level 2 from 82 to 163 correct. An unnormalized mean kernel rewards tight subtrees whatever the query is. A sharp RBF (Paper V's τ = 0.05) partly compensates, because the mean is then dominated by the nearest members. The RKHS version of the centroid cosine is the normalized mean embedding, $\langle\varphi(q),\mu_c\rangle/\lVert\mu_c\rVert_{\mathcal H}=\overline{k}(q,R_c)/\sqrt{\overline{k}(R_c,R_c)}$. It was not pre-registered here and is the next endpoint to freeze. Paper V's Gibbs scorer has the same unnormalized form.
+3. **Among label-free trees the lens helps**, consistent with the correlational result, but greedy descent through a binary tree loses to the flat nearest reference.
+
+**What stays open.** Depth 4 needs a vocabulary with more siblings at that level. The 42 multi-parent types are scored against their first-listed parent only. References and field items share one vocabulary's authorship.
 
 ## Prior art read for this PR
 
