@@ -6,15 +6,15 @@
 // declarations a mode needs are emitted. The report carries a SHA-256 of every emitted
 // function's source text; `--hashes MODE` prints the same digests from this checkout, so a
 // reader can confirm the sandbox ran exactly this commit's code.
-//   node tools/rbf-field/sandbox.mjs schema|onto|both|tree|place|pack [B] > /tmp/sandbox.js
-//   node tools/rbf-field/sandbox.mjs --hashes schema|onto|both|tree|place|pack
+//   node tools/rbf-field/sandbox.mjs schema|onto|both|tree|place|pack|graph [B] > /tmp/sandbox.js
+//   node tools/rbf-field/sandbox.mjs --hashes schema|onto|both|tree|place|pack|graph
 import fs from "node:fs";
 
 const read = (f) => fs.readFileSync(new URL(f, import.meta.url), "utf8")
   .replace(/^import [\s\S]*?;\n/gm, "").replace(/^export (?=(async )?function|const)/gm, "");
 // Top-level chunks: a blank line followed by an unindented line starts a new chunk.
 const chunks = [];
-for (const f of ["core.mjs", "hierarchy.mjs", "placement.mjs", "packing.mjs", "sources.mjs"]) {
+for (const f of ["core.mjs", "hierarchy.mjs", "placement.mjs", "packing.mjs", "graphdim.mjs", "sources.mjs"]) {
   for (const part of read(f).split(/\n\n(?=\S)/)) {
     const decls = [...part.matchAll(/^(?:async )?function (\w+)|^const (\w+)/gm)];
     if (decls.length) chunks.push({ names: decls.map((m) => m[1] || m[2]), fns: decls.filter((m) => m[1]).map((m) => m[1]), text: part.trimEnd() });
@@ -37,11 +37,12 @@ const ROOTS = {
   onto: ["analyze", "summarize", "ontoBank", "ontoSpec", "embedAll", "sha256", "MODEL"],
   both: ["analyze", "summarize", "schemaBank", "schemaSpec", "ontoBank", "ontoSpec", "embedAll", "sha256", "MODEL"],
   tree: ["analyzeTree", "summarize", "schemaTreeBank", "treeSpec", "embedAll", "sha256", "MODEL"],
+  graph: ["analyzeGraphDim", "summarize", "schemaTreeBank", "treeSpec", "embedAll", "sha256", "MODEL"],
   pack: ["analyzePacking", "summarize", "schemaTreeBank", "treeSpec", "embedAll", "sha256", "MODEL"],
   place: ["analyzePlacement", "summarize", "schemaTreeBank", "treeSpec", "embedAll", "sha256", "MODEL"],
 };
 const mode = process.argv[2] === "--hashes" ? process.argv[3] : process.argv[2];
-if (!ROOTS[mode]) { console.error("usage: sandbox.mjs schema|onto|both|tree|place|pack [B] | --hashes MODE"); process.exit(2); }
+if (!ROOTS[mode]) { console.error("usage: sandbox.mjs schema|onto|both|tree|place|pack|graph [B] | --hashes MODE"); process.exit(2); }
 const kept = closure(ROOTS[mode]);
 const body = kept.map((c) => c.text).join("\n\n");
 const fns = kept.flatMap((c) => c.fns);
@@ -58,7 +59,7 @@ if (process.argv[2] === "--hashes") {
   process.exit(0);
 }
 
-const B = Number(process.argv[3] || (mode === "tree" ? 499 : mode === "place" || mode === "pack" ? 199 : 999));
+const B = Number(process.argv[3] || (mode === "tree" ? 499 : mode === "place" || mode === "pack" ? 199 : mode === "graph" ? 19 : 999));
 const banks = mode === "both" ? ["schema", "onto"] : [mode];
 process.stdout.write(`async () => {
 ${body}
@@ -76,11 +77,11 @@ function_sha256.all = await sha256(Object.values(fns).map(String).join("\\n"));
 const out = { function_sha256 };
 for (const which of ${JSON.stringify(banks)}) {
   const started = new Date().toISOString();
-  ${mode === "tree" || mode === "place" || mode === "pack" ? `const bank = await schemaTreeBank(getText);
+  ${mode === "tree" || mode === "place" || mode === "pack" || mode === "graph" ? `const bank = await schemaTreeBank(getText);
   const { X, meta } = await embedAll(bank.texts, embedBatch);
   const spec = treeSpec(bank, X);
   spec.B = ${B};
-  const report = ${mode === "tree" ? "analyzeTree" : mode === "pack" ? "analyzePacking" : "analyzePlacement"}(spec);` : `const bank = which === "schema" ? await schemaBank(getText) : await ontoBank(getText);
+  const report = ${mode === "tree" ? "analyzeTree" : mode === "pack" ? "analyzePacking" : mode === "graph" ? "analyzeGraphDim" : "analyzePlacement"}(spec);` : `const bank = which === "schema" ? await schemaBank(getText) : await ontoBank(getText);
   const { X, meta } = await embedAll(bank.texts, embedBatch);
   const spec = which === "schema" ? schemaSpec(bank, X) : ontoSpec(bank, X);
   spec.B = ${B};
