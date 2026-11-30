@@ -256,18 +256,26 @@ def atom(gammas=(0.25, 1.0, 4.0, 16.0), seed=SEED):
         Q = place(cand)
         d = np.linalg.norm(Q - pole, axis=1)
         j = int(np.argmin(d)); r = int(rng.integers(len(miss)))
-        chosen[i], randoms[i] = Q[j], Q[r]
-        d_pre.append(np.linalg.norm(P[i] - pole)); d_post.append(d[j]); d_rand.append(d[r])
+        pre = np.linalg.norm(P[i] - pole)
+        # Lemma 1 needs the null action among the candidates: if no flip moves toward the
+        # pole in the frozen frame, the atom is a skip (rsi-descent applies a flip only if Delta > eps)
+        if d[j] >= pre:
+            chosen[i], post = P[i], pre
+        else:
+            chosen[i], post = Q[j], d[j]
+        randoms[i] = Q[r]
+        d_pre.append(pre); d_post.append(post); d_rand.append(d[r])
     d_pre, d_post, d_rand = map(np.array, (d_pre, d_post, d_rand))
     chordal = d_pre - d_post
     out = dict(rows=N, incomplete=len(incomplete), distinct_rows=int(len(np.unique(M, axis=0))), seed=seed,
-               chordal=dict(mean=float(chordal.mean()), negative=int(np.sum(chordal < -1e-12)), zero=int(np.sum(np.abs(chordal) <= 1e-12)),
-                            random_mean=float((d_pre - d_rand).mean())),
+               chordal=dict(mean=float(chordal.mean()), negative=int(np.sum(chordal < 0)), skips=int(np.sum(chordal == 0)),
+                            random_flip_mean=float((d_pre - d_rand).mean()), random_flip_negative=int(np.sum(d_pre - d_rand < 0))),
                gammas={})
     for g in gammas:
         dk = np.exp(-g * d_post ** 2) - np.exp(-g * d_pre ** 2)
         dk_r = np.exp(-g * d_rand ** 2) - np.exp(-g * d_pre ** 2)
-        sign_agree = int(np.sum(np.sign(np.round(dk, 15)) == np.sign(np.round(chordal, 15))))
+        sign_agree = int(np.sum(np.sign(dk) == np.sign(chordal)))
+        underflow = int(np.sum((dk == 0) & (chordal != 0)))
         # MMD to the pole, every incomplete row's atom read against the whole corpus
         mmd, mmd_r, length = [], [], []
         for t, i in enumerate(incomplete):
@@ -285,7 +293,7 @@ def atom(gammas=(0.25, 1.0, 4.0, 16.0), seed=SEED):
         rank = spearman(chordal, mmd)
         diff = mmd - mmd_r
         out["gammas"][str(g)] = dict(
-            kernel_delta_mean=float(dk.mean()), kernel_delta_negative=int(np.sum(dk < -1e-15)), sign_agreement=f"{sign_agree}/{len(chordal)}",
+            kernel_delta_mean=float(dk.mean()), kernel_delta_negative=int(np.sum(dk < 0)), sign_agreement=f"{sign_agree}/{len(chordal)}", kernel_underflow=underflow,
             kernel_vs_random_z=float((dk - dk_r).mean() / ((dk - dk_r).std(ddof=1) / np.sqrt(len(dk)))),
             mmd_delta_mean=float(mmd.mean()), mmd_delta_negative=int(np.sum(mmd < 0)), mmd_negative_while_chordal_positive=int(np.sum((mmd < 0) & (chordal > 1e-12))),
             pole_term_mean=float(pole_part.mean()), crowding_term_mean=float(crowd.mean()),
