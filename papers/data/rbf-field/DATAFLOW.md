@@ -200,3 +200,23 @@ All of these use a single $\varepsilon$ or compare two. None reads a hierarchy f
 - **Comparison and controls.** Run it on the native and lensed charts, compare with the centroid scorer of question 6, and repeat the lexical-leak control.
 
 Order: (8) first, because it reuses the core functions and supplies $D$; then (7a); then (7b).
+
+### Results for question 8: the packing ladder (live, 2026-11-30)
+
+The run embedded the 658-type Schema.org bank live; the sandbox hash matches commit `82932f9` ([live-schema-packing-2026-11-30.json](live-schema-packing-2026-11-30.json)). Greedy packings of the 404 references at 16 chords from 1.4 down to 0.29 were measured on the native and lensed charts. Each field item is assigned to its nearest centre.
+
+- **The packing ladder carries the hierarchy.** At the chord whose centre count best matches each ontology level, packing cells share information with the field items' true ancestors beyond a label-permutation null at levels 1–3 on both charts:
+  - native $z=26.2$, $18.7$ and $13.9$;
+  - lensed $z=24.7$, $22.4$ and $16.8$;
+  - all at the floor $p=0.005$; level 4 has 5 items and is untestable.
+  - It holds without the definitions that name an ancestor: lensed $z=15.1$, $12.7$ and $7.9$.
+- **The lens makes the packing hierarchical.** Nesting is the share of finer cells whose references sit in a single coarser cell.
+  - Lensed chart: 0.76, then 0.96 and above, below chord 1.26.
+  - Native chart: 0.27, 0.32 and 0.66 through the coarse chords 1.13 to 0.83.
+  - Under the lens, coarse-to-fine packings form a near-tree.
+- **Majority-vote placement from packing cells trails the centroid scorer.** Lensed packing cells give 148/254 correct at level 1 and 131/222 at level 2, with no oracle parent. The centroid scorer reaches 205 and 163 given the true parent (question 6).
+  - The coarse end of the ladder is too sparse to match 6 root families: native jumps from 2 to 11 centres.
+  - Many depth-2 "nodes" are leaf types that count as their own node, which inflates the level-2 target (192).
+- **The packing dimension is chart-dependent.** The slope of $\log N$ against $\log(1/\varepsilon)$ is 2.84 native and 1.32 lensed. Any Einstein test in question 7 must therefore measure $D$, $d_w$ and $d_s$ on one frozen chart.
+
+**Next (question 7a):** reference $k$-NN graph on the lensed chart → $d_s$ (Laplacian eigenvalue counting) and $d_w$ (pinned walk ladder) with the spectral-standard conventions, $D$ from this ladder, and the Einstein gate. Then (7b): run the same per root family under a label-shuffle null, and run the production oracle's mapped-corpus form on these classes.
