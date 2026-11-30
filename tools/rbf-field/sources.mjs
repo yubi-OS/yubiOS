@@ -139,7 +139,8 @@ export async function ontoBank(getText) {
   const html = await getText(URLS.onto);
   const vocabs = readLiteral(html, "VOCABS"), concepts = readLiteral(html, "CONCEPTS");
   const conceptOf = new Map();
-  for (const [name, members] of concepts) for (const m of members) conceptOf.set(m, name);
+  // Each concept row is [name, question, [[prefixed term, note], ...]].
+  for (const [name, , members] of concepts) for (const [m] of members) conceptOf.set(m, name);
   const items = [];
   for (const v of vocabs) for (const t of v.terms) items.push({ id: v.p + ":" + t[0], vocab: v.p, kind: t[1], text: t[2] });
   // Balanced split: within each vocabulary, order by SHA-256 of a salted id, alternate ref/field.
