@@ -14,7 +14,7 @@ permissions:
 
 env:
   BUILDKIT_IMAGE: docker.io/moby/buildkit:v0.35.0@sha256:aa632b921ef07411d2cb77292cd34213d4f7b384001d6fceef1e1f25bf9752bb # v0.35.0
-  FEDORA_BOOTC_IMAGE: quay.io/fedora/fedora-bootc@sha256:28d699682aa6f6b48c96864032717c596020d5d9890f83f488454e0d72f955b7 # 45 (45.20261127.0)
+  FEDORA_BOOTC_IMAGE: quay.io/fedora/fedora-bootc@sha256:9c71e5850c7cc5f2c249c48809294b96dff2a4dfa7cd99557f6e384ed5d98e40 # 45 (45.20261127.0)
 
 jobs:
   uki-composefs-matrix:
