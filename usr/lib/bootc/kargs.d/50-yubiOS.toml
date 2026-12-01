@@ -6,6 +6,7 @@ kargs = [
   # so bootc-root-setup's bind-mounts of state/deploy/<digest>/etc -> /etc and
   # state/deploy/<digest>/var -> /var are writable (while composefs EROFS / and
   # /sysroot remain read-only).
+  "root=LABEL=yubiOS-root",
   "rw",
   "fsck.repair=yes",
   # Disable SELinux enforcing on the composefs rootfs (yubiOS enforces BPF-LSM
