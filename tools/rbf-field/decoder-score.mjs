@@ -32,7 +32,7 @@ export function scoreDecoder(rows, embeddings, referenceTexts) {
       exact:Number(source===pred)};
   }
   const metrics={};
-  for(const mode of ["direct","realized"])for(const shift of [0,1]){
+  for(const mode of ["direct","compressed","realized"])for(const shift of [0,1]){
     const scores=rows.map((r,i)=>{
       const j=(i+shift)%rows.length;
       return {...lexical(r.gold,rows[j][mode]),cosine:cosine(embeddings.gold[i],embeddings[mode][j])};

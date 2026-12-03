@@ -114,6 +114,22 @@ def experiment(x, rows, checkpoint="decoder-checkpoint.pt"):
     scale=(y[ref]-center).dot(basis).std(0)
     basis=basis/scale
     z=((y-center)@basis).astype("float32")
+    # Question 9 instrument: the frozen RBF values determine 64 dot products.
+    # Lift their minimum-norm residual around the reference mean into prefix PCs.
+    a=y[ref]
+    d2=np.maximum(0,2-2*(a@a.T))
+    gamma=1/(2*np.median(d2[np.triu_indices(len(a),1)]))
+    kept=[0]
+    closest=d2[0].copy()
+    while len(kept)<64:
+        k=int(np.argmax(closest))
+        kept.append(k)
+        closest=np.minimum(closest,d2[k])
+    landmarks=a[kept]
+    profile_basis=np.linalg.pinv(landmarks).T @ basis
+    profile_center=center @ landmarks.T
+    readings=np.exp(-gamma*np.maximum(0,2-2*(y@landmarks.T)))
+    profile_z=((1+np.log(readings)/(2*gamma)-profile_center)@profile_basis).astype("float32")
     docs=[words(rows[i]["text"]) for i in ref]
     df=Counter(w for doc in docs for w in set(doc))
     vocab=SPECIAL+sorted(df)
@@ -161,19 +177,27 @@ def experiment(x, rows, checkpoint="decoder-checkpoint.pt"):
     if checkpoint:
         torch.save(dict(model=model.state_dict(),vocab=vocab,topics=topics,
                         pole=torch.tensor(pole),power=float(power),center=torch.tensor(center),
-                        basis=torch.tensor(basis),ridge=torch.tensor(ridge),prior=torch.tensor(prior)), checkpoint)
+                        basis=torch.tensor(basis),gamma=float(gamma),landmark_terms=[rows[ref[k]]["term"] for k in kept],
+                        profile_basis=torch.tensor(profile_basis),profile_center=torch.tensor(profile_center),ridge=torch.tensor(ridge),prior=torch.tensor(prior)), checkpoint)
     sample=field[:32]
     direct=generate(model,torch.tensor(z[sample]),vocab)
+    compressed=generate(model,torch.tensor(profile_z[sample]),vocab)
     outline=outlines(z[sample],ridge,prior,vocab)
-    return [dict(term=rows[i]["term"],gold=rows[i]["text"],direct=d,outline=o) for i,d,o in zip(sample,direct,outline)]
+    return [dict(term=rows[i]["term"],gold=rows[i]["text"],direct=d,compressed=c,outline=o) for i,d,c,o in zip(sample,direct,compressed,outline)]
 
 
-def decode(checkpoint, vector):
+def decode(checkpoint, vector, profile=False):
     ck=torch.load(checkpoint,map_location="cpu",weights_only=True)
-    x=np.asarray(vector,float).reshape(1,1024)
-    if not np.isfinite(x).all() or not np.linalg.norm(x)>0:
-        raise ValueError("expected one finite nonzero embedding")
-    z=((lift(x,ck["pole"].numpy(),ck["power"])-ck["center"].numpy())@ck["basis"].numpy()).astype("float32")
+    if profile:
+        k=np.asarray(vector,float).reshape(1,64)
+        if not np.isfinite(k).all() or np.any((k<=0)|(k>1)):
+            raise ValueError("expected the 64 ordered Q9 kernel readings in (0,1]")
+        z=((1+np.log(k)/(2*ck["gamma"])-ck["profile_center"].numpy())@ck["profile_basis"].numpy()).astype("float32")
+    else:
+        x=np.asarray(vector,float).reshape(1,1024)
+        if not np.isfinite(x).all() or not np.linalg.norm(x)>0:
+            raise ValueError("expected one finite nonzero embedding")
+        z=((lift(x,ck["pole"].numpy(),ck["power"])-ck["center"].numpy())@ck["basis"].numpy()).astype("float32")
     model=Decoder(len(ck["vocab"]),len(ck["topics"]))
     model.load_state_dict(ck["model"])
     return dict(direct=generate(model,torch.tensor(z),ck["vocab"])[0],
@@ -182,12 +206,12 @@ def decode(checkpoint, vector):
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode",choices=["train","decode"])
+    parser.add_argument("mode",choices=["train","decode","decode-profile"])
     parser.add_argument("checkpoint",type=Path)
     args=parser.parse_args()
     payload=json.load(sys.stdin)
     if args.mode=="train":
         result=experiment(np.asarray(payload["vectors"]),payload["rows"],args.checkpoint)
     else:
-        result=decode(args.checkpoint,payload)
+        result=decode(args.checkpoint,payload,args.mode=="decode-profile")
     print(json.dumps(result))
