@@ -14,7 +14,7 @@ const read = (f) => fs.readFileSync(new URL(f, import.meta.url), "utf8")
   .replace(/^import [\s\S]*?;\n/gm, "").replace(/^export (?=(async )?function|const)/gm, "");
 // Top-level chunks: a blank line followed by an unindented line starts a new chunk.
 const chunks = [];
-for (const f of ["core.mjs", "hierarchy.mjs", "placement.mjs", "packing.mjs", "graphdim.mjs", "scaling.mjs", "sources.mjs"]) {
+for (const f of ["core.mjs", "hierarchy.mjs", "placement.mjs", "packing.mjs", "graphdim.mjs", "scaling.mjs", "readout.mjs", "sources.mjs"]) {
   for (const part of read(f).split(/\n\n(?=\S)/)) {
     const decls = [...part.matchAll(/^(?:async )?function (\w+)|^const (\w+)/gm)];
     if (decls.length) chunks.push({ names: decls.map((m) => m[1] || m[2]), fns: decls.filter((m) => m[1]).map((m) => m[1]), text: part.trimEnd() });
@@ -33,6 +33,7 @@ function closure(roots) {
   return chunks.filter((c) => c.names.some((m) => keep.has(m)));
 }
 const ROOTS = {
+  readout: ["analyzeReadout", "summarize", "schemaTreeBank", "treeSpec", "embedAll", "sha256", "MODEL"],
   schema: ["analyze", "summarize", "schemaBank", "schemaSpec", "embedAll", "sha256", "MODEL"],
   onto: ["analyze", "summarize", "ontoBank", "ontoSpec", "embedAll", "sha256", "MODEL"],
   both: ["analyze", "summarize", "schemaBank", "schemaSpec", "ontoBank", "ontoSpec", "embedAll", "sha256", "MODEL"],
@@ -80,16 +81,17 @@ function_sha256.all = await sha256(Object.values(fns).map(String).join("\\n"));
 const out = { function_sha256, run_config: { mode: ${JSON.stringify(mode)}, B: ${mode === "scale" ? "null" : B}, default_seed: 20261130 } };
 for (const which of ${JSON.stringify(banks)}) {
   const started = new Date().toISOString();
-  ${mode === "tree" || mode === "place" || mode === "pack" || mode === "graph" || mode === "scale" ? `const bank = await schemaTreeBank(getText);
+  ${mode === "readout" || mode === "tree" || mode === "place" || mode === "pack" || mode === "graph" || mode === "scale" ? `const bank = await schemaTreeBank(getText);
   const { X, meta } = await embedAll(bank.texts, embedBatch);
   const spec = treeSpec(bank, X);
   spec.B = ${B};
-  const report = ${mode === "tree" ? "analyzeTree" : mode === "pack" ? "analyzePacking" : mode === "graph" ? "analyzeGraphDim" : mode === "scale" ? "analyzeScaling" : "analyzePlacement"}(spec);` : `const bank = which === "schema" ? await schemaBank(getText) : await ontoBank(getText);
+  const report = ${mode === "readout" ? "analyzeReadout" : mode === "tree" ? "analyzeTree" : mode === "pack" ? "analyzePacking" : mode === "graph" ? "analyzeGraphDim" : mode === "scale" ? "analyzeScaling" : "analyzePlacement"}(spec);` : `const bank = which === "schema" ? await schemaBank(getText) : await ontoBank(getText);
   const { X, meta } = await embedAll(bank.texts, embedBatch);
   const spec = which === "schema" ? schemaSpec(bank, X) : ontoSpec(bank, X);
   spec.B = ${B};
   const report = analyze(spec);
   delete report.kernel_names;`}
+  if (which === "readout") report.text_sha256 = await Promise.all(bank.texts.map(sha256));
   report.bank = bank.name;
   report.provenance = { ...bank.provenance, model: MODEL, embedded_utc: started, batches: meta.length, pooling: [...new Set(meta.map((b) => b.pooling))], texts_sha256: await sha256(JSON.stringify(bank.texts)) };
   out[which] = summarize(report);

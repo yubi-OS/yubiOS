@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { analyzeReadout } from "./readout.mjs";
 // Live run: fetch the bank, embed it with Workers AI now, run the data flow, print the report.
 //   CLOUDFLARE_ACCOUNT_ID=... CLOUDFLARE_API_TOKEN=... node tools/rbf-field/run.mjs schema|onto [--out report.json]
 // Nothing is cached: no vectors, Gram matrices or responses are written anywhere.
@@ -15,7 +16,7 @@ import { MODEL, embedAll, ontoBank, ontoSpec, schemaBank, schemaSpec, schemaTree
 const args = process.argv.slice(2);
 const which = args[0];
 const opt = (k) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : null; };
-if (!["schema", "onto", "tree", "place", "pack", "graph", "scale"].includes(which)) {
+if (!["schema", "onto", "tree", "place", "pack", "graph", "scale", "readout"].includes(which)) {
   console.error("usage: run.mjs schema|onto|tree|place|pack|graph|scale [--out FILE] [--drift FILE.npy] [--B N]");
   process.exit(2);
 }
@@ -56,7 +57,8 @@ const bank = which === "schema" ? await schemaBank(getText) : which === "onto" ?
 const { X, meta } = await embedAll(bank.texts, embedBatch);
 const spec = which === "schema" ? schemaSpec(bank, X) : which === "onto" ? ontoSpec(bank, X) : treeSpec(bank, X);
 if (opt("--B")) spec.B = Number(opt("--B"));
-const report = which === "tree" ? analyzeTree(spec) : which === "place" ? analyzePlacement(spec) : which === "pack" ? analyzePacking(spec) : which === "graph" ? analyzeGraphDim(spec) : which === "scale" ? analyzeScaling(spec) : analyze(spec);
+const report = which === "readout" ? analyzeReadout(spec) : which === "tree" ? analyzeTree(spec) : which === "place" ? analyzePlacement(spec) : which === "pack" ? analyzePacking(spec) : which === "graph" ? analyzeGraphDim(spec) : which === "scale" ? analyzeScaling(spec) : analyze(spec);
+if (which === "readout") report.text_sha256 = await Promise.all(bank.texts.map(sha256));
 report.bank = bank.name;
 report.provenance = { ...bank.provenance, model: MODEL, embedded_utc: started, batches: meta, texts_sha256: await sha256(JSON.stringify(bank.texts)) };
 if (opt("--drift")) {
