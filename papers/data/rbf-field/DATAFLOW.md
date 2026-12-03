@@ -19,6 +19,8 @@ flowchart TD
   S8 --> S12[S12 Verdict: exclusion-only, admission]
   S9 --> S12
   S11 --> S12
+  S4 --> S13[Post-RBF pattern catalogue and source retrieval]
+  S10 --> S13
 ```
 
 ## The stages
@@ -38,10 +40,11 @@ flowchart TD
 | **S10 Classes** | `focal_prefix_class`, `bit_class`, `lensed_sphere_class` → D1 `map_classes` → 4-layer ontology and 3-level hierarchy | IV, ENDPOINTS (Layered Ontology Engine) | `jev-ontology.js` (SOS mirror) | `GET /api/jev/map/classes`, `POST /api/jev/map/classes/sync`, `GET /api/jev/ontology/mapped-classes`, `POST /api/jev/corpus/oracle` |
 | **S11 Occupancy** | $p_c(q)\propto(\pi_c/n_c)\sum_{r\in R_c}e^{-E(q,r)/\tau}$; $\sum_cA_c=\sum_qa_q$; held-out recognition | V §2–5; `OccupancyBounds.lean` | `occupancy`, `multimodal-occupancy` | — |
 | **S12 Verdict** | exclusion-only $\mathcal V$; admission requires a non-degenerate null | II §6, IV §7 | `point-map/lib/admission.mjs` | `POST /api/jev/map/admission` |
+| **S13 Readout** | Frozen reference landmarks → native/lensed pattern membership, reference-voted label, exact and profile nearest reference, source ID and digest | Question 9 | `rbf-field/readout.mjs`, `resolve.mjs` | research runner |
 
 Two invariants hold across the whole flow. Every fitted quantity (frame, thresholds, pole, lens power, bandwidth) is fitted on references and frozen before held-out items are measured. No label enters the payload or the fit. The second rule is what makes every label-shuffle null exact here, even when items are scored on the same charts that were fitted without labels.
 
-## The six questions
+## Research questions
 
 ### 1. Are we fitting the embeddings to a curve on the hypersphere?
 
@@ -239,3 +242,11 @@ Run: `tools/rbf-field/graphdim.mjs`, parameters frozen in commits `5e3864f` and 
 **Production oracle.** The mapped-corpus form of `POST /api/jev/corpus/oracle` needs the bearer key and D1 `map_classes` ids for these banks. This session has neither, so it was not run. That remains the one open item for question 7.
 
 **Verdict, under the kill condition set in the plan:** on this embedding, the Sierpinski/Einstein measurements do not identify the hierarchy. The gate is insufficient on this graph because there is no usable scaling window. Family separation is not established or ruled out. Record them as fill detectors only and keep them out of the hierarchy endpoint. The hierarchy is identified by the kernel and packing measurements (questions 6 and 8): label-shuffle z of 12–26, depth 3 resolved, 150 of 254 full held-out paths placed with true depth supplied.
+
+### 9. Can we export the post-lens patterns, keep their labels and recover the source?
+
+S10 already defines focal, bit and lensed-sphere classes. Question 8 recomputes packing assignments after lensing and summarizes their hierarchy signal. It does not return those assignments as a source-addressable inventory. S13 now exports paired native and lensed inventories with reference votes, held-out memberships, source ontology paths and nearest-reference IDs.
+
+The live test found 217 lensed patterns across all 658 definitions. The 254 held-out terms occupied 114 patterns and 151 received the correct reference-voted root family. The native figures were 120 and 145. Some labels improved and others regressed. Exact source recovery requires the source index. A 64-response profile recovered the exact lensed reference neighbour in 134/254 cases.
+
+[Measurement and interpretation](READOUT.md) · [Named post-lens pattern list](post-lens-patterns.jsonl) · [Paired native/lensed catalogue and run provenance](live-schema-readout.json)

@@ -45,3 +45,5 @@ The sandbox forbids `eval`, so the function sources are pasted verbatim. Its rep
 - Provenance: manifest text hashes, the Schema.org CSV hash, the Onto-Explorer content hash, batch shapes and pooling, and the embedding time.
 
 The Onto-Explorer definitions belong to that site and the Schema.org definitions are CC BY-SA 3.0. Neither text is stored here; only hashes and measurements are.
+
+Question 9 adds the `readout` mode to both runners. It emits the native and powered class inventories and compares exact and compressed nearest-reference retrieval. The [readout guide](../../papers/data/rbf-field/READOUT.md) includes commands for exporting named memberships, finding gained or lost labels, and resolving original definitions by verified source ID.
