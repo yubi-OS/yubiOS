@@ -256,3 +256,7 @@ The live test found 217 lensed patterns across all 658 definitions. The 254 held
 The [decoder experiment](DECODER.md) takes either a full embedding or its 64 calibrated lensed kernel readings, projects it to a learned continuous prefix and generates tokens with a causal transformer. The two-stage alternative predicts ordered vocabulary and sends only those hints to a Workers AI language model. Held-out source text and IDs are withheld from both generators.
 
 Across the first 32 held-out definitions, direct decoding reached mean BGE-M3 cosine 0.670 with its source, compared with 0.480 after shifting the input assignments. The 64-reading decoder reached 0.598 against 0.477. Neither recovered any source definition verbatim. Each exported description carries its source ID and a separate question 9 record with the original ontology path, post-lens pattern and reference-voted family. A generated phrase can change the identity even when its structure is recognizable. [Per-definition generations and aggregate measurements](live-decoder.json)
+
+### 11. Does applying the lens improve direct decoding?
+
+The [paired native and lensed decoder experiment](DECODER-ABLATION.md) holds the source vectors, reference split, training budget and decoder architecture fixed. It measures the change in held-out text reconstruction when the powered lens precedes the reference PCA.

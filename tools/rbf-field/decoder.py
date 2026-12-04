@@ -95,9 +95,9 @@ def outlines(z, weight, prior, vocab):
     return outputs
 
 
-def experiment(x, rows, checkpoint="decoder-checkpoint.pt"):
+def experiment(x, rows, checkpoint="decoder-checkpoint.pt", *, seed=SEED, native=False, all_direct=False):
     torch.set_num_threads(2)
-    torch.manual_seed(SEED)
+    torch.manual_seed(seed)
     ref=np.array([i for i,r in enumerate(rows) if r["split"]=="reference"])
     field=np.array([i for i,r in enumerate(rows) if r["split"]=="field"])
     if (len(ref),len(field),x.shape)!=(404,254,(658,1024)):
@@ -107,8 +107,8 @@ def experiment(x, rows, checkpoint="decoder-checkpoint.pt"):
     pole=x[ref].mean(0)
     pole/=np.linalg.norm(pole)
     h=x[ref]@pole
-    power=np.mean((1-h)/(1+h))**-.5
-    y=lift(x,pole,power)
+    power=1.0 if native else np.mean((1-h)/(1+h))**-.5
+    y=x if native else lift(x,pole,power)
     center=y[ref].mean(0)
     basis=np.linalg.svd(y[ref]-center,full_matrices=False)[2][:WIDTH].T
     scale=(y[ref]-center).dot(basis).std(0)
@@ -179,6 +179,13 @@ def experiment(x, rows, checkpoint="decoder-checkpoint.pt"):
                         pole=torch.tensor(pole),power=float(power),center=torch.tensor(center),
                         basis=torch.tensor(basis),gamma=float(gamma),landmark_terms=[rows[ref[k]]["term"] for k in kept],
                         profile_basis=torch.tensor(profile_basis),profile_center=torch.tensor(profile_center),ridge=torch.tensor(ridge),prior=torch.tensor(prior)), checkpoint)
+    if all_direct:
+        outputs = []
+        for start in range(0, len(field), 32):
+            batch = field[start:start+32]
+            texts = generate(model, torch.tensor(z[batch]), vocab)
+            outputs.extend(dict(term=rows[i]["term"], text=text) for i, text in zip(batch, texts))
+        return outputs
     sample=field[:32]
     direct=generate(model,torch.tensor(z[sample]),vocab)
     compressed=generate(model,torch.tensor(profile_z[sample]),vocab)
