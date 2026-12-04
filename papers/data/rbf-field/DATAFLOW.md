@@ -250,3 +250,7 @@ S10 already defines focal, bit and lensed-sphere classes. Question 8 recomputes 
 The live test found 217 lensed patterns across all 658 definitions. The 254 held-out terms occupied 114 patterns and 151 received the correct reference-voted root family. The native figures were 120 and 145. Some labels improved and others regressed. Exact source recovery requires the source index. A 64-response profile recovered the exact lensed reference neighbour in 134/254 cases.
 
 [Measurement and interpretation](READOUT.md) · [Named post-lens pattern list](post-lens-patterns.jsonl) · [Paired native/lensed catalogue and run provenance](live-schema-readout.json)
+
+### 10. Can we generate a definition from the embedding alone?
+
+The [decoder experiment](DECODER.md) takes either a full embedding or its 64 calibrated lensed kernel readings, projects it to a learned continuous prefix and generates tokens with a causal transformer. The two-stage alternative predicts ordered vocabulary and sends only those hints to a Workers AI language model. Held-out source text and IDs are withheld from both generators.

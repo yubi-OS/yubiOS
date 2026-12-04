@@ -31,11 +31,12 @@ export function scoreDecoder(rows, embeddings, referenceTexts) {
       rareRecall:recall(rare),identifierRecall:recall(identifiers),lengthError:Math.abs(a.length-b.length),
       exact:Number(source===pred)};
   }
+  const trainingStrings=new Set(referenceTexts.map(t=>tokens(t).join(" ")));
   const metrics={};
   for(const mode of ["direct","compressed","realized"])for(const shift of [0,1]){
     const scores=rows.map((r,i)=>{
       const j=(i+shift)%rows.length;
-      return {...lexical(r.gold,rows[j][mode]),cosine:cosine(embeddings.gold[i],embeddings[mode][j])};
+      return {...lexical(r.gold,rows[j][mode]),trainingCopy:Number(trainingStrings.has(tokens(rows[j][mode]).join(" "))),cosine:cosine(embeddings.gold[i],embeddings[mode][j])};
     });
     metrics[mode+(shift?"_shuffled":"")]=Object.fromEntries(Object.keys(scores[0]).map(k=>{
       const v=scores.map(s=>s[k]).filter(Number.isFinite);
