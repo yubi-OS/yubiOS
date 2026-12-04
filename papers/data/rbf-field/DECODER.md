@@ -51,3 +51,5 @@ node tools/rbf-field/decode-one.mjs papers/data/rbf-field/decoder-checkpoint.pt 
 ```
 
 The profile was checked by independently re-embedding the source and the 64 public landmark definitions with BGE-M3, then recomputing the powered-sphere kernel. A separate fresh full-vector decode reproduced the same row's direct text and all three keyword groups. Both checks used the published checkpoint. Its SHA-256 is `994a41786ee224beb508ae80796cfd52276e56b0638ef7779f5c7aec27a3a91f`.
+
+The [native-versus-lensed decoder comparison](DECODER-ABLATION.md) evaluates the direct path on all 254 held-out terms with three paired seeds.

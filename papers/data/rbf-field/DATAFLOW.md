@@ -260,3 +260,5 @@ Across the first 32 held-out definitions, direct decoding reached mean BGE-M3 co
 ### 11. Does applying the lens improve direct decoding?
 
 The [paired native and lensed decoder experiment](DECODER-ABLATION.md) holds the source vectors, reference split, training budget and decoder architecture fixed. It measures the change in held-out text reconstruction when the powered lens precedes the reference PCA.
+
+Across three paired seeds and all 254 held-out definitions, the powered lens raised mean source-to-generation cosine by 0.00673 (native 0.66633, lensed 0.67307). The paired 95% interval spans −0.00018 to +0.01360. A semantic decoding advantage remains unresolved. [Measured results](decoder-ablation-summary.json)
