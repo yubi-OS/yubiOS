@@ -2,7 +2,7 @@
 
 ## Held-out result
 
-The direct decoder retained the most source-specific information on the 32 scored Schema.org definitions. A 64-value RBF reading still carried enough information to generate text closer to its own definition than to the cyclic control on average. All three paths missed the exact source wording on all 32 cases. Question 9 remains the way to export the original label and ontology path alongside the generated description.
+The direct decoder retained the most source-specific information on the 32 scored Schema.org definitions. A 64-value RBF reading still carried enough information to generate text closer to its own definition than to the cyclic control on average. All three paths missed the exact source wording on all 32 cases. Each generation record includes its original ontology path, coarse and fine lensed pattern names and reference-voted family in `q9_readout`. This joins the question 9 catalogue by held-out term after generation and scoring. All 32 source paths were retained. The inherited pattern vote agreed with the source family for 22/32. This measures the existing pattern vote, independently of the words the decoder generated.
 
 | Decoder input and output | Matched cosine | Wrong-input cosine | Token F1 | Ordered token F1 | Mean identifier recall | Outputs matching a training definition |
 |---|---:|---:|---:|---:|---:|---:|

@@ -235,7 +235,19 @@
         ]
       ],
       "realized": "A prediction refers to a process that begins with the design and modeling of various possibilities, often guided by medical instructions or studies, and ultimately leads to an enumerated result, helping individuals achieve a desired outcome.",
-      "gold_sha256": "5046ec6b5ac24abc9ff6222fbaee748a4e19d96fbb060921cefca210d262c0b1"
+      "gold_sha256": "5046ec6b5ac24abc9ff6222fbaee748a4e19d96fbb060921cefca210d262c0b1",
+      "q9_readout": {
+        "source_path": [
+          "Thing",
+          "Intangible",
+          "Enumeration",
+          "MedicalEnumeration",
+          "MedicalEvidenceLevel"
+        ],
+        "lensed_coarse": "HealthPlanCostSharingSpecification",
+        "lensed_fine": "HealthPlanCostSharingSpecification",
+        "reference_voted_family": "Intangible"
+      }
     },
     {
       "term": "MediaReview",
@@ -259,7 +271,18 @@
         ]
       ],
       "realized": "Noisy predictions refer to uncertain or unreliable forecasts, possibly based on incomplete information, that may describe a product or outcome in a review or article, but are not a definitive guide.",
-      "gold_sha256": "8a1622297a3d65cd2a3b49fdedd79fa407f4756b20a816b38ee7c7735e60699a"
+      "gold_sha256": "8a1622297a3d65cd2a3b49fdedd79fa407f4756b20a816b38ee7c7735e60699a",
+      "q9_readout": {
+        "source_path": [
+          "Thing",
+          "CreativeWork",
+          "Review",
+          "MediaReview"
+        ],
+        "lensed_coarse": "MediaObject",
+        "lensed_fine": "ClaimReview",
+        "reference_voted_family": "CreativeWork"
+      }
     },
     {
       "term": "VacationRental",
@@ -283,7 +306,19 @@
         ]
       ],
       "realized": "A business function or organization that provides accommodations, often in a single place such as a hotel, and may involve various forms or operations.",
-      "gold_sha256": "d3cdf5cc0c5b3cd65b1460a76bb5c3dde3ee66f61334fb60d0b106654c3fb913"
+      "gold_sha256": "d3cdf5cc0c5b3cd65b1460a76bb5c3dde3ee66f61334fb60d0b106654c3fb913",
+      "q9_readout": {
+        "source_path": [
+          "Thing",
+          "Organization",
+          "LocalBusiness",
+          "LodgingBusiness",
+          "VacationRental"
+        ],
+        "lensed_coarse": "OfferForLease",
+        "lensed_fine": "LodgingBusiness",
+        "reference_voted_family": "Organization"
+      }
     },
     {
       "term": "ShippingConditions",
@@ -307,7 +342,18 @@
         ]
       ],
       "realized": "A prediction refers to an estimate or forecast, often based on incomplete information, comprising pieces of data, and presented in a set of pages or pieces about a particular topic, such as the delivery or offer, including details on shipping and available at specific times.",
-      "gold_sha256": "e48698c43654cb819e61df4992f445aca89fb856e8f6780c36c565e96c057713"
+      "gold_sha256": "e48698c43654cb819e61df4992f445aca89fb856e8f6780c36c565e96c057713",
+      "q9_readout": {
+        "source_path": [
+          "Thing",
+          "Intangible",
+          "StructuredValue",
+          "ShippingConditions"
+        ],
+        "lensed_coarse": "DefinedRegion",
+        "lensed_fine": "DefinedRegion",
+        "reference_voted_family": "Intangible"
+      }
     },
     {
       "term": "DrawAction",
@@ -331,7 +377,18 @@
         ]
       ],
       "realized": "Noisy predictions refer to imperfect or inaccurate forecasts, especially those related to creative processes, such as capturing images or producing art, rather than precise outcomes.",
-      "gold_sha256": "85a75ad6ea98b01cce61e42e77c717e4d7b1f1a7a6ad0480e3cdc9534d2be5ea"
+      "gold_sha256": "85a75ad6ea98b01cce61e42e77c717e4d7b1f1a7a6ad0480e3cdc9534d2be5ea",
+      "q9_readout": {
+        "source_path": [
+          "Thing",
+          "Action",
+          "CreateAction",
+          "DrawAction"
+        ],
+        "lensed_coarse": "Poster",
+        "lensed_fine": "ViewAction",
+        "reference_voted_family": "Action"
+      }
     },
     {
       "term": "ITNonprofitType",
@@ -355,7 +412,19 @@
         ]
       ],
       "realized": "A grant is an organization typically originating from various types, often not represented by a single entity, such as the ERC in the Netherlands.",
-      "gold_sha256": "7d48721ee291ab703139821970ea636988658ab354035c9ee672ea962ddcc8ad"
+      "gold_sha256": "7d48721ee291ab703139821970ea636988658ab354035c9ee672ea962ddcc8ad",
+      "q9_readout": {
+        "source_path": [
+          "Thing",
+          "Intangible",
+          "Enumeration",
+          "NonprofitType",
+          "ITNonprofitType"
+        ],
+        "lensed_coarse": "Attorney",
+        "lensed_fine": "EUEnergyEfficiencyEnumeration",
+        "reference_voted_family": null
+      }
     },
     {
       "term": "Volcano",
@@ -379,7 +448,18 @@
         ]
       ],
       "realized": "A prediction is an uncertain or probable forecast, such as an act or opening move, that may mount in likelihood, much like a challenging ascent up a mountain, but is not necessarily reciprocal or guaranteed, and can be as lofty as comparing two prominent peaks like Whitney and Everest.",
-      "gold_sha256": "91dfcca5e82b224c5522cc8fdfce154c07934514a75b9ef377a0f826b9a8fba8"
+      "gold_sha256": "91dfcca5e82b224c5522cc8fdfce154c07934514a75b9ef377a0f826b9a8fba8",
+      "q9_readout": {
+        "source_path": [
+          "Thing",
+          "Place",
+          "Landform",
+          "Volcano"
+        ],
+        "lensed_coarse": "TouristInformationCenter",
+        "lensed_fine": "TouristInformationCenter",
+        "reference_voted_family": "Organization"
+      }
     },
     {
       "term": "RadioSeries",
@@ -403,7 +483,18 @@
         ]
       ],
       "realized": "A broadcast refers to the transmission of audio or video content to a wide audience through various media, including online platforms, cable, or satellite services, often as part of a dedicated series or season, and typically associated with a specific delivery method.",
-      "gold_sha256": "76703abe4643c8fc57c1bf278b03b4d99b7b751ef5d4723cdd97e9e1c61699a1"
+      "gold_sha256": "76703abe4643c8fc57c1bf278b03b4d99b7b751ef5d4723cdd97e9e1c61699a1",
+      "q9_readout": {
+        "source_path": [
+          "Thing",
+          "CreativeWork",
+          "CreativeWorkSeries",
+          "RadioSeries"
+        ],
+        "lensed_coarse": "RadioEpisode",
+        "lensed_fine": "RadioEpisode",
+        "reference_voted_family": "CreativeWork"
+      }
     },
     {
       "term": "SizeGroupEnumeration",
@@ -427,7 +518,18 @@
         ]
       ],
       "realized": "A prediction refers to a forecast or estimation that is often based on incomplete or uncertain data, and can be influenced by various factors, including common patterns or trends, to compose a possible outcome or product.",
-      "gold_sha256": "4946e21c315d23b7eb4a00e0653b748cc9abb25458f0a52c97374c476b6b3480"
+      "gold_sha256": "4946e21c315d23b7eb4a00e0653b748cc9abb25458f0a52c97374c476b6b3480",
+      "q9_readout": {
+        "source_path": [
+          "Thing",
+          "Intangible",
+          "Enumeration",
+          "SizeGroupEnumeration"
+        ],
+        "lensed_coarse": "WearableSizeGroupEnumeration",
+        "lensed_fine": "WearableSizeGroupEnumeration",
+        "reference_voted_family": "Intangible"
+      }
     },
     {
       "term": "LodgingReservation",
@@ -451,7 +553,18 @@
         ]
       ],
       "realized": "A confirmation is a formal notice or acknowledgment, often received through emails or notes, that a reservation or arrangement, such as travel tickets, has been successfully made and can be used to access a service or offer.",
-      "gold_sha256": "aca911104a816d883524fdb9df2612b374ae6bb72d07def05c5afbaa30b9f7cd"
+      "gold_sha256": "aca911104a816d883524fdb9df2612b374ae6bb72d07def05c5afbaa30b9f7cd",
+      "q9_readout": {
+        "source_path": [
+          "Thing",
+          "Intangible",
+          "Reservation",
+          "LodgingReservation"
+        ],
+        "lensed_coarse": "OfferForLease",
+        "lensed_fine": "LodgingBusiness",
+        "reference_voted_family": "Organization"
+      }
     },
     {
       "term": "CommunicateAction",
@@ -475,7 +588,18 @@
         ]
       ],
       "realized": "A noisy prediction refers to an uncertain or ambiguous forecast or statement, often involving an initial expression or act, a central object or agent with favorable connections, and ultimately involving various participants, a proposed idea, and a unifying theme.",
-      "gold_sha256": "d46ac0b6e6947f3bb2c03039f0a447cbdc7b8271879970f8da2b7066209c4465"
+      "gold_sha256": "d46ac0b6e6947f3bb2c03039f0a447cbdc7b8271879970f8da2b7066209c4465",
+      "q9_readout": {
+        "source_path": [
+          "Thing",
+          "Action",
+          "InteractAction",
+          "CommunicateAction"
+        ],
+        "lensed_coarse": "OrderAction",
+        "lensed_fine": "ServiceChannel",
+        "reference_voted_family": "Intangible"
+      }
     },
     {
       "term": "VideoObjectSnapshot",
@@ -499,7 +623,19 @@
         ]
       ],
       "realized": "Noisy predictions refer to forecasted outcomes that have identical or exact initial conditions but may differ in their middle stages due to varying facts, and are ultimately represented in a way that can affect the perception of the creator.",
-      "gold_sha256": "dd5fcb02dbdb9fa937b409f0f0b4d5a578310be260713c619bb9a2335ddf2b19"
+      "gold_sha256": "dd5fcb02dbdb9fa937b409f0f0b4d5a578310be260713c619bb9a2335ddf2b19",
+      "q9_readout": {
+        "source_path": [
+          "Thing",
+          "CreativeWork",
+          "MediaObject",
+          "VideoObject",
+          "VideoObjectSnapshot"
+        ],
+        "lensed_coarse": "MediaObject",
+        "lensed_fine": "MediaObject",
+        "reference_voted_family": "CreativeWork"
+      }
     },
     {
       "term": "ShippingService",
@@ -523,7 +659,18 @@
         ]
       ],
       "realized": "Noisy predictions refer to uncertain or unreliable forecasts that provide pieces of information, often through a service or broadcast, and may offer some value at various times, but can be inconsistent or imprecise in their delivery.",
-      "gold_sha256": "b192378ccde7d574e8427a81b1a6d7cbf46ce21a2a95eed13f44b1fd9df918ff"
+      "gold_sha256": "b192378ccde7d574e8427a81b1a6d7cbf46ce21a2a95eed13f44b1fd9df918ff",
+      "q9_readout": {
+        "source_path": [
+          "Thing",
+          "Intangible",
+          "StructuredValue",
+          "ShippingService"
+        ],
+        "lensed_coarse": "OfferForLease",
+        "lensed_fine": "OfferForLease",
+        "reference_voted_family": "Intangible"
+      }
     },
     {
       "term": "EventAttendanceModeEnumeration",
@@ -547,7 +694,18 @@
         ]
       ],
       "realized": "A range or sequence that begins with an initial event or value that enumerates possibilities, extends through a location or position where more options may be available, and concludes by excluding or negating certain values or organizations.",
-      "gold_sha256": "d8cf83fd8c3b45d315763c4a09a9a3f3446d7ff100960516392a5cb3e428c496"
+      "gold_sha256": "d8cf83fd8c3b45d315763c4a09a9a3f3446d7ff100960516392a5cb3e428c496",
+      "q9_readout": {
+        "source_path": [
+          "Thing",
+          "Intangible",
+          "Enumeration",
+          "EventAttendanceModeEnumeration"
+        ],
+        "lensed_coarse": "ExhibitionEvent",
+        "lensed_fine": "EndorsementRating",
+        "reference_voted_family": null
+      }
     },
     {
       "term": "FoodEstablishment",
@@ -571,7 +729,18 @@
         ]
       ],
       "realized": "Noisy predictions refer to disorganized or inaccurate forecasts, especially those related to consumer choices, such as food and drink items on a menu, that may lead to swallowing incorrect information or making poorly informed decisions in business or personal matters.",
-      "gold_sha256": "c28412182ac2f6122020f14ecfe6c37e69a6e33e9477ec1b35328363afb882ac"
+      "gold_sha256": "c28412182ac2f6122020f14ecfe6c37e69a6e33e9477ec1b35328363afb882ac",
+      "q9_readout": {
+        "source_path": [
+          "Thing",
+          "Organization",
+          "LocalBusiness",
+          "FoodEstablishment"
+        ],
+        "lensed_coarse": "TouristInformationCenter",
+        "lensed_fine": "TouristInformationCenter",
+        "reference_voted_family": "Organization"
+      }
     },
     {
       "term": "Campground",
@@ -595,7 +764,18 @@
         ]
       ],
       "realized": "A place or facility, such as a hotel or camping site, that provides accommodations according to a particular schema or use, often in the form of caravans or other temporary dwellings.",
-      "gold_sha256": "9e8edc6252450f3b94f0e416115b5d08bd7a4c5b586dd7921a267a8664250686"
+      "gold_sha256": "9e8edc6252450f3b94f0e416115b5d08bd7a4c5b586dd7921a267a8664250686",
+      "q9_readout": {
+        "source_path": [
+          "Thing",
+          "Place",
+          "CivicStructure",
+          "Campground"
+        ],
+        "lensed_coarse": "OfferForLease",
+        "lensed_fine": "CampingPitch",
+        "reference_voted_family": "Place"
+      }
     },
     {
       "term": "AddAction",
@@ -619,7 +799,18 @@
         ]
       ],
       "realized": "A sequence: a series of actions or objects, often involving an initial step, a process of modification or substitution, and a final, organized arrangement.",
-      "gold_sha256": "b8150b08cd07fee270aee1be12fb5562ec2d9f67aed2bd3d85f9e52591d48bdf"
+      "gold_sha256": "b8150b08cd07fee270aee1be12fb5562ec2d9f67aed2bd3d85f9e52591d48bdf",
+      "q9_readout": {
+        "source_path": [
+          "Thing",
+          "Action",
+          "UpdateAction",
+          "AddAction"
+        ],
+        "lensed_coarse": "AchieveAction",
+        "lensed_fine": "AchieveAction",
+        "reference_voted_family": "Action"
+      }
     },
     {
       "term": "MedicalProcedureType",
@@ -643,7 +834,19 @@
         ]
       ],
       "realized": "A noisy prediction refers to an imperfect or uncertain estimation, often presented in a list or enumeration, used for various purposes including medical applications, and resulting in an enumerated outcome that can be mapped or networked.",
-      "gold_sha256": "338f9179d0f74335d4b08dc51d9bd57e98acc6d580438d3f5a1ceb93f618d798"
+      "gold_sha256": "338f9179d0f74335d4b08dc51d9bd57e98acc6d580438d3f5a1ceb93f618d798",
+      "q9_readout": {
+        "source_path": [
+          "Thing",
+          "Intangible",
+          "Enumeration",
+          "MedicalEnumeration",
+          "MedicalProcedureType"
+        ],
+        "lensed_coarse": "HealthPlanCostSharingSpecification",
+        "lensed_fine": "HealthPlanCostSharingSpecification",
+        "reference_voted_family": "Intangible"
+      }
     },
     {
       "term": "EmergencyService",
@@ -667,7 +870,18 @@
         ]
       ],
       "realized": "A facility: a place providing various services, possibly including offices or accommodations, and offering a range of amenities or care options.",
-      "gold_sha256": "d23fb340f6a568eebd044da6aa1174989195f2b12fe17de97bb1ebefec916a44"
+      "gold_sha256": "d23fb340f6a568eebd044da6aa1174989195f2b12fe17de97bb1ebefec916a44",
+      "q9_readout": {
+        "source_path": [
+          "Thing",
+          "Organization",
+          "LocalBusiness",
+          "EmergencyService"
+        ],
+        "lensed_coarse": "RadioEpisode",
+        "lensed_fine": "LodgingBusiness",
+        "reference_voted_family": null
+      }
     },
     {
       "term": "AuthorizeAction",
@@ -691,7 +905,19 @@
         ]
       ],
       "realized": "A gateway or entrance, often requiring permission to access an object or system, and typically involving a reciprocal process of opening, using, and then closing, such as a file.",
-      "gold_sha256": "2dae857b0c69cf52c7ad77d93fa493a3bcb68279ef587da856facc952eeee2e6"
+      "gold_sha256": "2dae857b0c69cf52c7ad77d93fa493a3bcb68279ef587da856facc952eeee2e6",
+      "q9_readout": {
+        "source_path": [
+          "Thing",
+          "Action",
+          "OrganizeAction",
+          "AllocateAction",
+          "AuthorizeAction"
+        ],
+        "lensed_coarse": "OrderAction",
+        "lensed_fine": "OrderAction",
+        "reference_voted_family": "Action"
+      }
     },
     {
       "term": "OnDemandEvent",
@@ -715,7 +941,18 @@
         ]
       ],
       "realized": "A release: the dissemination of information to the public through various media channels, from initial announcement to widespread broadcast and final publication.",
-      "gold_sha256": "ff9bacf038310715c39d217e241ca1d6631840d1230bdf988abadb319b2e7f40"
+      "gold_sha256": "ff9bacf038310715c39d217e241ca1d6631840d1230bdf988abadb319b2e7f40",
+      "q9_readout": {
+        "source_path": [
+          "Thing",
+          "Event",
+          "PublicationEvent",
+          "OnDemandEvent"
+        ],
+        "lensed_coarse": "RadioEpisode",
+        "lensed_fine": "RadioEpisode",
+        "reference_voted_family": "CreativeWork"
+      }
     },
     {
       "term": "BodyOfWater",
@@ -739,7 +976,18 @@
         ]
       ],
       "realized": "A landform refers to a natural feature of the earth's surface, including lakes, mountains, and bays, as well as other notable basins and great geographical features.",
-      "gold_sha256": "a59c41a6ff630d5c61a0c3d4e7c81f1f35f23dd9c04ecf0ca4e1e60fd3e5d514"
+      "gold_sha256": "a59c41a6ff630d5c61a0c3d4e7c81f1f35f23dd9c04ecf0ca4e1e60fd3e5d514",
+      "q9_readout": {
+        "source_path": [
+          "Thing",
+          "Place",
+          "Landform",
+          "BodyOfWater"
+        ],
+        "lensed_coarse": "OrderAction",
+        "lensed_fine": "Continent",
+        "reference_voted_family": null
+      }
     },
     {
       "term": "UKNonprofitType",
@@ -763,7 +1011,19 @@
         ]
       ],
       "realized": "A nonprofit organization typically originating from grant-based initiatives, with various types and examples, often addressing a specific social issue.",
-      "gold_sha256": "77de3c62a019cf2dd75daa8d8067e52f97c62b77d9384dfb5985fb84e2959e8a"
+      "gold_sha256": "77de3c62a019cf2dd75daa8d8067e52f97c62b77d9384dfb5985fb84e2959e8a",
+      "q9_readout": {
+        "source_path": [
+          "Thing",
+          "Intangible",
+          "Enumeration",
+          "NonprofitType",
+          "UKNonprofitType"
+        ],
+        "lensed_coarse": "Attorney",
+        "lensed_fine": "RsvpResponseType",
+        "reference_voted_family": "Intangible"
+      }
     },
     {
       "term": "DENonprofitType",
@@ -787,7 +1047,19 @@
         ]
       ],
       "realized": "A grant is typically an organization that enumerates types of funding, often originating from entities such as the ERC in the Netherlands.",
-      "gold_sha256": "e0cf108e82e4e42d673454ed23e6cbfb0fa168e3d1e9b43bda215479756b8cb3"
+      "gold_sha256": "e0cf108e82e4e42d673454ed23e6cbfb0fa168e3d1e9b43bda215479756b8cb3",
+      "q9_readout": {
+        "source_path": [
+          "Thing",
+          "Intangible",
+          "Enumeration",
+          "NonprofitType",
+          "DENonprofitType"
+        ],
+        "lensed_coarse": "DefinedRegion",
+        "lensed_fine": "EUEnergyEfficiencyEnumeration",
+        "reference_voted_family": "Intangible"
+      }
     },
     {
       "term": "3DModel",
@@ -811,7 +1083,18 @@
         ]
       ],
       "realized": "Noisy predictions refer to forecasts or guesses that are accompanied by or include unnecessary or distracting information, such as irrelevant media, including audio or video, which may be represented in various forms but do not necessarily enhance the accuracy of the prediction.",
-      "gold_sha256": "ab56f7e14107e4deb28b07f9e8550a1dd1f9deeffd743080bd6360d30e909c61"
+      "gold_sha256": "ab56f7e14107e4deb28b07f9e8550a1dd1f9deeffd743080bd6360d30e909c61",
+      "q9_readout": {
+        "source_path": [
+          "Thing",
+          "CreativeWork",
+          "MediaObject",
+          "3DModel"
+        ],
+        "lensed_coarse": "MediaObject",
+        "lensed_fine": "MediaObject",
+        "reference_voted_family": "CreativeWork"
+      }
     },
     {
       "term": "AgreeAction",
@@ -835,7 +1118,19 @@
         ]
       ],
       "realized": "A prediction is a statement or assertion, often made by an agent, expressing an opinion or proposition about a particular object, theme, or subject, which may involve various participants and is typically presented in a clear and structured manner, including an introduction, a main body, and a conclusion.",
-      "gold_sha256": "5f72b8d0a4789ff1d3ddb57677fe29930bee29059f8f475a2611243f0066c4ee"
+      "gold_sha256": "5f72b8d0a4789ff1d3ddb57677fe29930bee29059f8f475a2611243f0066c4ee",
+      "q9_readout": {
+        "source_path": [
+          "Thing",
+          "Action",
+          "AssessAction",
+          "ReactAction",
+          "AgreeAction"
+        ],
+        "lensed_coarse": "OrderAction",
+        "lensed_fine": "DislikeAction",
+        "reference_voted_family": "Action"
+      }
     },
     {
       "term": "MonetaryAmountDistribution",
@@ -859,7 +1154,19 @@
         ]
       ],
       "realized": "A grant refers to a sum of money provided for a specific purpose, such as financial support or medical assistance, often in the form of a payment or salary, and may be recommended based on certain criteria or value.",
-      "gold_sha256": "07f76bc4db044026898915b4bd8e1b189d3a47990481fe8d55dbe996a3d4ca46"
+      "gold_sha256": "07f76bc4db044026898915b4bd8e1b189d3a47990481fe8d55dbe996a3d4ca46",
+      "q9_readout": {
+        "source_path": [
+          "Thing",
+          "Intangible",
+          "StructuredValue",
+          "QuantitativeValueDistribution",
+          "MonetaryAmountDistribution"
+        ],
+        "lensed_coarse": "TouristInformationCenter",
+        "lensed_fine": "ComicCoverArt",
+        "reference_voted_family": "CreativeWork"
+      }
     },
     {
       "term": "MeasurementMethodEnum",
@@ -883,7 +1190,18 @@
         ]
       ],
       "realized": "A noisy prediction refers to an initial listing of common dimensions that outlines a medical schema, describing certain elements, but ultimately results in an enumerated conclusion that does not necessarily involve physical components like screws.",
-      "gold_sha256": "a77bebf40583514591e55aee8a9432525f261e4e0ed8f85ae7a392afad627706"
+      "gold_sha256": "a77bebf40583514591e55aee8a9432525f261e4e0ed8f85ae7a392afad627706",
+      "q9_readout": {
+        "source_path": [
+          "Thing",
+          "Intangible",
+          "Enumeration",
+          "MeasurementMethodEnum"
+        ],
+        "lensed_coarse": "WearableSizeGroupEnumeration",
+        "lensed_fine": "WearableSizeGroupEnumeration",
+        "reference_voted_family": "Intangible"
+      }
     },
     {
       "term": "DonateAction",
@@ -907,7 +1225,18 @@
         ]
       ],
       "realized": "A grant refers to an act of providing financial money to a beneficiary, typically involving a monetary grant, and is often formally recognized upon payment being rendered.",
-      "gold_sha256": "d7d0910a88a9ff8e36fa3032a6c32101e5b5753fe10f4080d936244d485707a5"
+      "gold_sha256": "d7d0910a88a9ff8e36fa3032a6c32101e5b5753fe10f4080d936244d485707a5",
+      "q9_readout": {
+        "source_path": [
+          "Thing",
+          "Action",
+          "TransferAction",
+          "DonateAction"
+        ],
+        "lensed_coarse": "AchieveAction",
+        "lensed_fine": "AchieveAction",
+        "reference_voted_family": "Action"
+      }
     },
     {
       "term": "DeclarationOfConformity",
@@ -931,7 +1260,18 @@
         ]
       ],
       "realized": "Noisy predictions refer to uncertain or imprecise forecasts made about a particular product or issue, often by a person who may have a certain level of knowledge, and are evaluated based on their content, efficiency, and relevant accreditations.",
-      "gold_sha256": "571f5755bf6be89552677f5128d0dbeb6b25dfff96daac2910f82bd0bb6ac13b"
+      "gold_sha256": "571f5755bf6be89552677f5128d0dbeb6b25dfff96daac2910f82bd0bb6ac13b",
+      "q9_readout": {
+        "source_path": [
+          "Thing",
+          "CreativeWork",
+          "Certification",
+          "DeclarationOfConformity"
+        ],
+        "lensed_coarse": "Credential",
+        "lensed_fine": "Credential",
+        "reference_voted_family": "CreativeWork"
+      }
     },
     {
       "term": "ActionStatusType",
@@ -955,7 +1295,19 @@
         ]
       ],
       "realized": "A prediction is an educated guess or forecast, often made by an agent or act, based on related actions or values, and distinguished from other possibilities, rather than a game of chance.",
-      "gold_sha256": "d87aa94c559dbf6391fa9afa315c6320bfa3a13980700c542a2b121146e4f7ac"
+      "gold_sha256": "d87aa94c559dbf6391fa9afa315c6320bfa3a13980700c542a2b121146e4f7ac",
+      "q9_readout": {
+        "source_path": [
+          "Thing",
+          "Intangible",
+          "Enumeration",
+          "StatusEnumeration",
+          "ActionStatusType"
+        ],
+        "lensed_coarse": "AchieveAction",
+        "lensed_fine": "LegalForceStatus",
+        "reference_voted_family": null
+      }
     },
     {
       "term": "RsvpAction",
@@ -979,7 +1331,20 @@
         ]
       ],
       "realized": "A noisy prediction refers to an initial act or event that expresses information, often involving an agent or object, and may be communicated through various means such as emails, ultimately leading to a conclusion that involves multiple participants and potentially includes tickets or an offer.",
-      "gold_sha256": "2d7dbf2b5837b945b069bc28e9966a369b105bf4ec1c2ab14db86483ce911e51"
+      "gold_sha256": "2d7dbf2b5837b945b069bc28e9966a369b105bf4ec1c2ab14db86483ce911e51",
+      "q9_readout": {
+        "source_path": [
+          "Thing",
+          "Action",
+          "InteractAction",
+          "CommunicateAction",
+          "InformAction",
+          "RsvpAction"
+        ],
+        "lensed_coarse": "OrderAction",
+        "lensed_fine": "OrderAction",
+        "reference_voted_family": "Action"
+      }
     }
   ]
 }

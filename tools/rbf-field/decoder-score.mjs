@@ -45,3 +45,24 @@ export function scoreDecoder(rows, embeddings, referenceTexts) {
   }
   return metrics;
 }
+
+// Join the frozen Q9 catalogue only after text generation and scoring.
+export function attachReadout(predictions, patterns) {
+  const byTerm = new Map();
+  for (const pattern of patterns) {
+    for (const member of pattern.field) {
+      if (byTerm.has(member.term)) throw Error("duplicate Q9 field term: " + member.term);
+      byTerm.set(member.term, {
+        source_path: member.source_path,
+        lensed_coarse: pattern.coarse,
+        lensed_fine: pattern.fine,
+        reference_voted_family: pattern.label,
+      });
+    }
+  }
+  return predictions.map(prediction => {
+    const readout = byTerm.get(prediction.term);
+    if (!readout) throw Error("missing Q9 field term: " + prediction.term);
+    return {...prediction, q9_readout: readout};
+  });
+}

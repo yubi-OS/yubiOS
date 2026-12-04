@@ -4,7 +4,7 @@ import {createHash} from "node:crypto";
 import {spawnSync} from "node:child_process";
 import {fileURLToPath} from "node:url";
 import {MODEL, schemaTreeBank, embedAll, sha256} from "./sources.mjs";
-import {WRITER,writerInput,scoreDecoder} from "./decoder-score.mjs";
+import {WRITER,writerInput,scoreDecoder,attachReadout} from "./decoder-score.mjs";
 const [checkpoint,output]=process.argv.slice(2);
 if(!checkpoint||!output)throw Error("usage: node decoder-run.mjs CHECKPOINT REPORT");
 const {CLOUDFLARE_API_TOKEN:token,CLOUDFLARE_ACCOUNT_ID:account}=process.env;
@@ -32,6 +32,8 @@ const embeddings={};
 for(const name of ["gold","direct","compressed","realized"])embeddings[name]=(await embed(samples.map(r=>r[name]))).X;
 const metrics=scoreDecoder(samples,embeddings,rows.filter(r=>r.split==="reference").map(r=>r.text));
 const predictions=await Promise.all(samples.map(async({gold,...r})=>({...r,gold_sha256:await sha256(gold)})));
+const catalogue = new URL("../../papers/data/rbf-field/post-lens-patterns.jsonl", import.meta.url);
+const patterns = fs.readFileSync(catalogue, "utf8").trim().split("\n").map(line => JSON.parse(line));
 const report = {
   source_csv_sha256: bank.provenance.csv_sha256,
   encoder: MODEL,
@@ -41,6 +43,6 @@ const report = {
   scored: predictions.length,
   checkpoint_sha256: createHash("sha256").update(fs.readFileSync(checkpoint)).digest("hex"),
   metrics,
-  predictions,
+  predictions: attachReadout(predictions, patterns),
 };
 fs.writeFileSync(output, JSON.stringify(report, null, 2) + "\n");
