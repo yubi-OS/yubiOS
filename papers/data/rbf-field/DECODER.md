@@ -40,3 +40,14 @@ node tools/rbf-field/decoder-run.mjs /tmp/new-decoder.pt /tmp/new-evaluation.jso
 ```
 
 The checkpoint includes the learned weights, vocabulary, lens/PCA parameters, and landmark IDs, bandwidth and projection for profile decoding. It contains no table of source definitions. Training may still memorize sentences. The test reports exact training-string matches after token normalization to quantify this. Source definitions come from [Schema.org 30.1](SOURCES.md), licensed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+
+### Replay a measured profile
+
+The [example profile](decoder-example-profile.json) contains 64 numeric readings for the held-out MedicalEvidenceLevel definition, in checkpoint landmark order. From the repository root, this command reproduces the `compressed` text for that row. It needs neither a source index nor Cloudflare credentials.
+
+```sh
+node tools/rbf-field/decode-one.mjs papers/data/rbf-field/decoder-checkpoint.pt --profile \
+  < papers/data/rbf-field/decoder-example-profile.json
+```
+
+The profile was checked by independently re-embedding the source and the 64 public landmark definitions with BGE-M3, then recomputing the powered-sphere kernel. A separate fresh full-vector decode reproduced the same row's direct text and all three keyword groups. Both checks used the published checkpoint. Its SHA-256 is `994a41786ee224beb508ae80796cfd52276e56b0638ef7779f5c7aec27a3a91f`.
