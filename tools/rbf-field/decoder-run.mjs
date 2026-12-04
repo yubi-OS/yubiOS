@@ -1,5 +1,6 @@
 // End-to-end training, generation, independent re-embedding and scoring.
 import fs from "node:fs";
+import {createHash} from "node:crypto";
 import {spawnSync} from "node:child_process";
 import {fileURLToPath} from "node:url";
 import {MODEL, schemaTreeBank, embedAll, sha256} from "./sources.mjs";
@@ -31,4 +32,15 @@ const embeddings={};
 for(const name of ["gold","direct","compressed","realized"])embeddings[name]=(await embed(samples.map(r=>r[name]))).X;
 const metrics=scoreDecoder(samples,embeddings,rows.filter(r=>r.split==="reference").map(r=>r.text));
 const predictions=await Promise.all(samples.map(async({gold,...r})=>({...r,gold_sha256:await sha256(gold)})));
-fs.writeFileSync(output,JSON.stringify({source:bank.provenance,encoder:MODEL,writer:WRITER,metrics,predictions},null,2)+"\n");
+const report = {
+  source_csv_sha256: bank.provenance.csv_sha256,
+  encoder: MODEL,
+  writer: WRITER,
+  train: rows.filter(r => r.split === "reference").length,
+  holdout: rows.filter(r => r.split === "field").length,
+  scored: predictions.length,
+  checkpoint_sha256: createHash("sha256").update(fs.readFileSync(checkpoint)).digest("hex"),
+  metrics,
+  predictions,
+};
+fs.writeFileSync(output, JSON.stringify(report, null, 2) + "\n");

@@ -1,10 +1,26 @@
 # Question 10 · Can embedding readings generate a definition?
 
+## Held-out result
+
+The direct decoder retained the most source-specific information on the 32 scored Schema.org definitions. A 64-value RBF reading still carried enough information to generate text closer to its own definition than to the cyclic control on average. All three paths missed the exact source wording on all 32 cases. Question 9 remains the way to export the original label and ontology path alongside the generated description.
+
+| Decoder input and output | Matched cosine | Wrong-input cosine | Token F1 | Ordered token F1 | Mean identifier recall | Outputs matching a training definition |
+|---|---:|---:|---:|---:|---:|---:|
+| Full embedding → prefix → text | 0.670 | 0.480 | 0.327 | 0.315 | 0.188 | 9/32 |
+| 64 lensed RBF readings → prefix → text | 0.598 | 0.477 | 0.227 | 0.208 | 0.063 | 3/32 |
+| Full embedding → ordered hints → hosted writer | 0.595 | 0.483 | 0.186 | 0.134 | 0.000 | 0/32 |
+
+These are per-definition means. Sixteen definitions contain a CamelCase identifier or acronym eligible for the identifier measure. Training-copy counts ignore case and punctuation. Wrong-input cosine pairs each definition with the next vector's generated output. This single fixed shift is a descriptive control. It supplies no significance threshold. The full-vector and profile paths share a lens and a decoder, so their comparison measures the cost of using the 64 readings. It does not estimate a benefit of lensing over native embeddings.
+
+For **RadioSeries**, the direct decoder reproduced the broadcast-definition structure but changed *radio* to *TV*. For **Volcano**, it generated “a waterfall, like niagara.” The outline writer often interpreted its instructions as the subject of the definition. Seventeen of its 32 outputs contained *prediction*, *predictions*, *forecast* or *forecasts*. Fluency, cosine and correct ontology identity are separate outcomes here. The training topic head supplies supervision. This experiment does not establish generated-text family accuracy or recovery of long-document section order.
+
+[All generations, predicted outline groups, gold text hashes and metrics](live-decoder.json) · [Trained checkpoint](decoder-checkpoint.pt) · [Source-index and label experiment](READOUT.md)
+
 ## Frozen experiment
 
-Use question 9's 404 references for training and the 254 field definitions for evaluation. Only reference text constructs the tokenizer, token weights and topic targets. Project the full reference-fitted lensed vector into continuous prefix tokens of a small causal transformer trained to predict the next reference token. Add training heads for root family, definition length and content vocabulary. Generate from a start token with no term, family label, source text, neighbour or index at inference. Run the same trained decoder with permuted field vectors as a conditioning control.
+Use question 9's 404 references for training and the 254 field definitions for evaluation. Only reference text constructs the tokenizer, token weights and topic targets. Project the full reference-fitted lensed vector into continuous prefix tokens of a small causal transformer trained to predict the next reference token. Add training heads for root family, definition length and content vocabulary. Generate from a start token with no term, family label, source text, neighbour or index at inference. Pair each source with the output generated from the next held-out vector, wrapping at row 32, as a wrong-input control.
 
-In a second path, predict ordered content words for the opening, middle and closing thirds with a supervised linear projection from the embedding trained on references alone. Give only that outline to a hosted Cloudflare language model to realize it as text. Evaluate the first 32 field rows in frozen source order for all paths. Use fresh Cloudflare BGE-M3 embeddings of generated text to score paired cosine, alongside token overlap, rare content-word recall and length. Include shuffled-conditioning controls. These are pilot semantic and lexical endpoints. No exact reconstruction guarantee follows from cosine. Model training is local; inference services are Workers AI.
+In a second path, predict ordered content words for the opening, middle and closing thirds with a supervised linear projection from the embedding trained on references alone. Give only that outline to a hosted Cloudflare language model to realize it as text. Evaluate the first 32 field rows in frozen source order for all paths. Use fresh Cloudflare BGE-M3 embeddings of generated text to score paired cosine, alongside token overlap, rare content-word recall and length. Use the same cyclic shift for all three paths. These are pilot semantic and lexical endpoints. No exact reconstruction guarantee follows from cosine. Model training is local; inference services are Workers AI.
 
 Before training, a supplementary input was added to connect directly to question 9. Decode from only the 64 ordered lensed-landmark responses using the same trained transformer. Recover dot products from log responses, project the minimum-norm residual about the reference mean into the decoder PCs, then generate tokens. The 64 landmarks are recalibrated on this run. Historical profile values require their original calibrated frame.
 
