@@ -32,3 +32,9 @@ Plan committed before any measurement (2026-11-30). Supersedes the closed PR #34
 4. Trace the meaning of the three requested scale values and the spherical harmonic indices. Measure signed angular structure separately from class recognition.
 5. Audit target length with the decoder tokenizer, support longer training and generation with checkpoint compatibility, and record what a longer budget actually changes.
 6. Publish each stage and link the observed evidence from DATAFLOW.md. Keep numerical and exact, train and held-out, and original-index and generated-text claims distinct.
+
+### Checkpoint and outcome
+
+The [full-circle report](FULL-CIRCLE.md) links every measurement and replay command. All 254 terms completed the source-sphere readout, 40/256-token comparison, generated-text return and matched PC-sphere decoder comparison. The 256-token checkpoint replays offline. The source catalog is indexed under [papers/citations](../../citations/README.md).
+
+The primary joint criterion did not pass. Returning generated text preserved the large fixed-chord packing count, while the returned powered family vote was correct for 127 terms against 129 native. The tested PC triples also scored below the 48-coordinate decoder baseline. Generalization across ontologies, an optimal decoder width and high-order angular recognition remain open. These experiments establish no production deployment.
