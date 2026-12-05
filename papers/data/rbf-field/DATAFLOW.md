@@ -272,3 +272,5 @@ Across three paired seeds and all 254 held-out definitions, the powered lens rai
 ### 12. What survives the full trip from the hypersphere through the decoder and back?
 
 Read the [criteria, equations and measured results](FULL-CIRCLE.md) alongside the [Papers I–V citation catalog](../../citations/README.md). S3 retains the paying focal prefix. S6 fits an item-addressed curve. S5 and S9 expose the PC spheres and signed lobe probes. S14 generates text and S15 measures that text in the original reference frame. Joint recovery requires a gain in fixed-chord resolution and a paired held-out recognition gain whose interval clears zero. Source-label lookup alone cannot satisfy that endpoint.
+
+On the original held-out bank, ambient fixed-chord packing rises from 13 to 187 and correct family votes from 145 to 151. After generating text and sending it back through BGE-M3, packing rises from 11 to 188 but correct votes go from 129 to 127. The returned powered readout recovers 60 of 254 original patterns. This closes the loop with a measured negative result for the joint criterion. [Round-trip evidence](returned-sphere.json)

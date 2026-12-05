@@ -2,6 +2,19 @@
 
 The reference bank contains 404 Schema.org definitions and the field contains 254. Cloudflare BGE-M3 produced the same 1,024 input coordinates for both arms of each comparison. The original family, reference-voted family, source pattern and regenerated pattern have distinct meanings. Read definitions and votes by term in the [source readout](full-circle-terms.jsonl).
 
+## Does the gain come back through text?
+
+**The fixed-chord packing gain survives regeneration. A family-recognition gain does not.** We generated a definition for each of the 254 field vectors with the 256-token lensed decoder. Cloudflare BGE-M3 independently embedded those strings. Both readouts received the same returned vectors. The source reference pole, lens, reference landmarks, votes and distance threshold were frozen. This tests the readout after a single decoder. Q11 separately compared training a native decoder with training a lensed decoder.
+
+| Quantity | Original native | Original powered | Returned native | Returned powered |
+|---|---:|---:|---:|---:|
+| Fixed-chord packing | 13 | 187 | 11 | 188 |
+| Held-out occupied patterns | 120 | 114 | 130 | 127 |
+| Correct family votes / 254 | 145 | 151 | 129 | 127 |
+| Abstentions | 55 | 59 | 56 | 69 |
+
+The returned accuracy difference is −0.79 percentage points (paired 95% interval −7.09 to +5.91). Of the 42 items that became correct only after applying the lens to the original vectors, 23 still have the correct powered vote after returning through text. Only 11 retain an advantage over their returned native vote. The powered readout recovers exactly the original powered pattern for 60/254 items and the original nearest reference for 61/254. Nearest lookup among the 254 original field vectors retrieves the originating source ID for 62/254. Source IDs used for evaluation and joins stay outside the decoder. At each arm's own median reference distance the returned packing is 11 native and 4 powered. A large count at a fixed distance does not establish preservation of the individuals occupying those cells. [Round-trip summary](returned-sphere.json) · [Original and returned votes, patterns and source lookups by term](returned-sphere-terms.jsonl)
+
 ## Focal prefix, learned curve and zero
 
 Paper IV's half-bit rule starts with one occupied empty prefix and retains consecutive gains $\log_2(N_d/N_{d-1})\geq 1/2$. Refreezing at the chosen depth is idempotent. It does not send the depth to zero. Here both ladders stop at **eight**. The native references occupy 181 cells at eight bits, the lensed references 170. At zero bits both occupy one cell. Its reference-majority label is correct for 99/254 field terms. The arithmetic $n^0=1$ for positive $n$ captures one possible empty code. A finite set may also have asymptotic box dimension zero while its finite-scale packing count exceeds one. These statements concern different measurements.
@@ -40,7 +53,7 @@ The original Q10 checkpoint truncates reference targets to 40 corpus-tokenizer t
 | 40 tokens | 87 | 0 | 13.5 | 40 | 0.292 |
 | 256 tokens | 0 | 32 | 13 | 210 | 0.298 |
 
-The larger budget removes target truncation on this corpus. Most generations still end early. With 404 reference definitions and one matched seed this establishes capacity and a small observed lexical change. It does not establish faithful long-document reconstruction. [Length measurements](decoder-budget.json) · [Paired generated texts](decoder-budget-outputs.jsonl)
+The larger budget removes target truncation on this corpus. Most generations still end early. With 404 reference definitions and one matched seed this establishes capacity and a small observed lexical change. It does not establish faithful long-document reconstruction. [Trained 256-token checkpoint](decoder-256.pt) · [Length measurements](decoder-budget.json) · [Paired generated texts](decoder-budget-outputs.jsonl)
 
 ## Replay
 
