@@ -21,6 +21,10 @@ flowchart TD
   S11 --> S12
   S4 --> S13[Post-RBF pattern catalogue and source retrieval]
   S10 --> S13
+  S4 --> S14[Generate text from the embedding or its RBF readings]
+  S14 --> S15[Re-embed text and apply the frozen sphere and pattern votes]
+  S13 --> S15
+  S15 --> S12
 ```
 
 ## The stages
@@ -41,8 +45,10 @@ flowchart TD
 | **S11 Occupancy** | $p_c(q)\propto(\pi_c/n_c)\sum_{r\in R_c}e^{-E(q,r)/\tau}$; $\sum_cA_c=\sum_qa_q$; held-out recognition | V §2–5; `OccupancyBounds.lean` | `occupancy`, `multimodal-occupancy` | — |
 | **S12 Verdict** | exclusion-only $\mathcal V$; admission requires a non-degenerate null | II §6, IV §7 | `point-map/lib/admission.mjs` | `POST /api/jev/map/admission` |
 | **S13 Readout** | Frozen reference landmarks → native/lensed pattern membership, reference-voted label, exact and profile nearest reference, source ID and digest | Question 9 | `rbf-field/readout.mjs`, `resolve.mjs` | research runner |
+| **S14 Decode** | Full lensed embedding or ordered RBF readings → prefix → generated tokens | Questions 10–12 | `rbf-field/decoder.py` | research runner |
+| **S15 Return** | Generated text → BGE-M3 → original frame and reference landmarks → pattern ID, family vote and nearest reference | Question 12 | `rbf-field/returned-sphere.py` | Workers AI for embedding, research runner for scoring |
 
-Two invariants hold across the whole flow. Every fitted quantity (frame, thresholds, pole, lens power, bandwidth) is fitted on references and frozen before held-out items are measured. No label enters the payload or the fit. The second rule is what makes every label-shuffle null exact here, even when items are scored on the same charts that were fitted without labels.
+Geometry, thresholds, bandwidths and landmark selection use references. Reference family labels enter the pattern vote and the decoder's auxiliary topic loss. Held-out labels stay out of fitting and generation and enter scoring afterward. The inherited source label and the family predicted from regenerated text have separate fields. The Monte Carlo label nulls report their draw counts.
 
 ## Research questions
 
@@ -262,3 +268,7 @@ Across the first 32 held-out definitions, direct decoding reached mean BGE-M3 co
 The [paired native and lensed decoder experiment](DECODER-ABLATION.md) holds the source vectors, reference split, training budget and decoder architecture fixed. It measures the change in held-out text reconstruction when the powered lens precedes the reference PCA.
 
 Across three paired seeds and all 254 held-out definitions, the powered lens raised mean source-to-generation cosine by 0.00673 (native 0.66633, lensed 0.67307). The paired 95% interval spans −0.00018 to +0.01360. A semantic decoding advantage remains unresolved. [Measured results](decoder-ablation-summary.json)
+
+### 12. What survives the full trip from the hypersphere through the decoder and back?
+
+Read the [criteria, equations and measured results](FULL-CIRCLE.md) alongside the [Papers I–V citation catalog](../../citations/README.md). S3 retains the paying focal prefix. S6 fits an item-addressed curve. S5 and S9 expose the PC spheres and signed lobe probes. S14 generates text and S15 measures that text in the original reference frame. Joint recovery requires a gain in fixed-chord resolution and a paired held-out recognition gain whose interval clears zero. Source-label lookup alone cannot satisfy that endpoint.
