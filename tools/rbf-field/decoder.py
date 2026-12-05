@@ -98,7 +98,7 @@ def outlines(z, weight, prior, vocab):
     return outputs
 
 
-def experiment(x, rows, checkpoint="decoder-checkpoint.pt", *, seed=SEED, native=False, all_direct=False, token_limit=LIMIT):
+def experiment(x, rows, checkpoint="decoder-checkpoint.pt", *, seed=SEED, native=False, all_direct=False, token_limit=LIMIT, chart_coordinates=None):
     if not 4 <= token_limit <= 1024:
         raise ValueError("token_limit must be from 4 through 1024")
     torch.set_num_threads(2)
@@ -119,6 +119,14 @@ def experiment(x, rows, checkpoint="decoder-checkpoint.pt", *, seed=SEED, native
     scale=(y[ref]-center).dot(basis).std(0)
     basis=basis/scale
     z=((y-center)@basis).astype("float32")
+    if chart_coordinates is not None:
+        if checkpoint or not all_direct:
+            raise ValueError("alternative charts require a direct-only evaluation fit")
+        chart = np.asarray(chart_coordinates, dtype=float)
+        if chart.shape != (len(rows), 3) or not np.isfinite(chart).all():
+            raise ValueError("expected one finite PC-sphere triple per row")
+        z = np.zeros_like(z)
+        z[:, :3] = (chart-chart[ref].mean(0))/chart[ref].std(0)
     # Question 9 instrument: the frozen RBF values determine 64 dot products.
     # Lift their minimum-norm residual around the reference mean into prefix PCs.
     a=y[ref]
