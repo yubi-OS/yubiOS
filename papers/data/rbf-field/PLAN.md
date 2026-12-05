@@ -23,3 +23,12 @@ Plan committed before any measurement (2026-11-30). Supersedes the closed PR #34
 2. `RBF.md`: the mathematics of an RBF kernel on the ambient sphere, the lensed sphere, PCA planes and spheres and the binary cube; the atomic delta as a kernel measure; class and hierarchy resolution.
 3. `tools/rbf-field/`: one dependency-free JavaScript core that runs unchanged in Node and inside the Cloudflare API sandbox, plus a live fetch-and-embed driver.
 4. Live measurements on two banks: the PR #340 Schema.org definitions re-embedded today, and the Onto-Explorer terms embedded today. The committed PR #340 bank is used once, as a drift reference for today's re-embedding.
+
+## Full-circle recovery criteria (question 12)
+
+1. Index the attached Papers I–V bibliography and source manifest under `papers/citations/`. Trace each mathematical quantity to its paper and implementation.
+2. Test the distinction between individual coordinates, the focal or DC limit, and the record needed to reverse a learned transform.
+3. Compare native and lensed full-sphere readings with reference-fit PC sphere projections and the 48-coordinate decoder input on the same held-out definitions. Use equal rules in both arms. Report finite-scale packing and held-out family recognition separately, including a paired uncertainty interval for the recognition change. Require both to improve to claim joint recovery.
+4. Trace the meaning of the three requested scale values and the spherical harmonic indices. Measure signed angular structure separately from class recognition.
+5. Audit target length with the decoder tokenizer, support longer training and generation with checkpoint compatibility, and record what a longer budget actually changes.
+6. Publish each stage and link the observed evidence from DATAFLOW.md. Keep numerical and exact, train and held-out, and original-index and generated-text claims distinct.
