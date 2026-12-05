@@ -30,3 +30,34 @@ $Y_3^3$ is a function on the chart sphere $S^2$. The embedding sphere is $S^{102
 We additionally evaluated $K\sin^3\theta\cos(m\phi)$ for azimuthal frequencies 128, 256 and 384 on both PC spheres, before and after lensing. They are custom Fourier probes. The Paper I grid $m=3k$, $k=1,\ldots,128$, gives **128 frequencies** with maximum 384. The pair $(128,256)$ lies outside the standard harmonic indices. $(256,128)$ is admissible but its harmonic needs the associated Legendre polar factor. Paper II found the legacy $(384,3)$ variant could pass its gate even for iid input. For this run azimuth comes from the vector's PC coordinates, independent of corpus order.
 
 The [probe measurements](full-circle.json) give signed means, mean-square amplitudes and held-out family predictions from the nearest reference family mean of each signed probe. One shared set of 999 field-label permutations controls the maximum correct count across all 16 tests. The smallest adjusted $p$ is 0.497. No individual probe established class recognition here. Sampling 254 field angles also does not establish a resolved continuous 384-cycle field. [Paper II](../../is-this-x-2026-08-12-Final.tex) · [NIST DLMF §14.30](https://dlmf.nist.gov/14.30)
+
+## How much text can the decoder see and emit?
+
+The original Q10 checkpoint truncates reference targets to 40 corpus-tokenizer tokens and can emit at most 40. EOS can stop earlier. At that limit 87/404 training definitions are truncated and 42/254 held-out sources exceed the budget. Reference and field maxima are 213 and 215. New training defaults to **256** and records the budget in the checkpoint. The historical checkpoint still uses 40. For historical training replay pass 40 explicitly. The optional hosted outline writer has its own model tokenizer and output ceiling. Its pilot used 90, and new runs accept `RBF_WRITER_MAX_TOKENS`. The direct checks here use the locally trained transformer.
+
+| Lensed decoder, one seed | Clipped training targets | Outputs longer than 40 | Median output | Longest output | Held-out token F1 |
+|---|---:|---:|---:|---:|---:|
+| 40 tokens | 87 | 0 | 13.5 | 40 | 0.292 |
+| 256 tokens | 0 | 32 | 13 | 210 | 0.298 |
+
+The larger budget removes target truncation on this corpus. Most generations still end early. With 404 reference definitions and one matched seed this establishes capacity and a small observed lexical change. It does not establish faithful long-document reconstruction. [Length measurements](decoder-budget.json) · [Paired generated texts](decoder-budget-outputs.jsonl)
+
+## Replay
+
+Use Node.js, NumPy, SciPy and CPU PyTorch. The two acquisition commands and chart scoring use CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN. Run from the repository root. The first command validates the pinned Schema.org source and writes the input bank to the specified work directory. The second acquisition embeds the 256-token decoder outputs in field order after checking their term IDs.
+
+```sh
+work=/tmp/q12-input
+out=/tmp/q12-results
+tools=tools/rbf-field
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+node "$tools/full-circle.mjs" "$work"
+python "$tools/full_circle.py" "$work" "$out"
+python "$tools/decoder-budget.py" "$work" "$out"
+node "$tools/full-circle.mjs" "$work" "$out"
+python "$tools/returned-sphere.py" "$work" "$out"
+python "$tools/decoder-charts.py" "$work" "$out"
+node "$tools/decoder-chart-score.mjs" "$work" "$out"
+```
+
+Individual-input decoding uses `node tools/rbf-field/decode-one.mjs CHECKPOINT < embedding.json`. Use the calibrated landmark order in that checkpoint for `--profile`. [Verified source catalog](../../citations/README.md)

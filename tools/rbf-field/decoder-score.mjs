@@ -1,6 +1,7 @@
 export const WRITER = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
-export function writerInput(outline) {
-  return {temperature:0,max_tokens:90,messages:[
+export function writerInput(outline, maxTokens=90) {
+  if (!Number.isSafeInteger(maxTokens) || maxTokens < 1) throw Error("writer token budget must be a positive integer");
+  return {temperature:0,max_tokens:maxTokens,messages:[
     {role:"system",content:"Write one short dictionary definition based only on the ordered keyword groups. The words are noisy predictions. Use coherent meanings and avoid unsupported specifics. Return only the definition."},
     {role:"user",content:JSON.stringify({opening:outline[0],middle:outline[1],closing:outline[2]})}
   ]};

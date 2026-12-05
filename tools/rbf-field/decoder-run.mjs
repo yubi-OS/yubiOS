@@ -25,7 +25,7 @@ const training=spawnSync(process.env.PYTHON||"python3",[fileURLToPath(new URL(".
 if(training.status!==0)throw Error(training.stderr||"training failed");
 const samples=JSON.parse(training.stdout);
 for(const row of samples){
-  row.realized=(await infer(WRITER,writerInput(row.outline))).response;
+  row.realized=(await infer(WRITER,writerInput(row.outline,Number(process.env.RBF_WRITER_MAX_TOKENS ?? budget)))).response;
   if(!row.realized?.trim())throw Error("empty definition");
 }
 const embeddings={};
@@ -39,6 +39,7 @@ const report = {
   encoder: MODEL,
   max_tokens: Number(budget),
   writer: WRITER,
+  writer_max_tokens: Number(process.env.RBF_WRITER_MAX_TOKENS ?? budget),
   train: rows.filter(r => r.split === "reference").length,
   holdout: rows.filter(r => r.split === "field").length,
   scored: predictions.length,

@@ -16,7 +16,7 @@ if(flags.includes("--realize")){
   if(!id||!token)throw Error("Workers AI credentials required for outline realization");
   const res=await fetch("https://api.cloudflare.com/client/v4/accounts/"+id+"/ai/run/"+WRITER,{
     method:"POST",headers:{authorization:"Bearer "+token,"content-type":"application/json"},
-    body:JSON.stringify(writerInput(result.outline))
+    body:JSON.stringify(writerInput(result.outline,Number(process.env.RBF_WRITER_MAX_TOKENS ?? 256)))
   });
   if(!res.ok)throw Error("Workers AI HTTP "+res.status);
   const envelope=await res.json();
