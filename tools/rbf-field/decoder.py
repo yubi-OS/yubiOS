@@ -32,11 +32,12 @@ def lift(x, pole, power):
 
 
 class Decoder(nn.Module):
-    def __init__(self, count, topics):
+    def __init__(self, count, topics, token_limit=LIMIT):
         super().__init__()
+        self.token_limit = token_limit
         self.prefix = nn.Linear(WIDTH, PREFIX*WIDTH)
         self.tokens = nn.Embedding(count, WIDTH)
-        self.position = nn.Embedding(LIMIT+PREFIX+2, WIDTH)
+        self.position = nn.Embedding(token_limit+PREFIX+2, WIDTH)
         layer = nn.TransformerEncoderLayer(WIDTH, 4, 128, dropout=.1, batch_first=True)
         self.transformer = nn.TransformerEncoder(layer, 2, enable_nested_tensor=False)
         self.head = nn.Linear(WIDTH, count)
@@ -57,7 +58,7 @@ def generate(model, cond, vocab):
     model.eval()
     with torch.no_grad():
         seq = torch.ones((len(cond),1),dtype=torch.long)
-        for j in range(LIMIT):
+        for j in range(model.token_limit):
             scores = model(cond,seq)[0][:,-1].clone()
             scores[:,[0,1,3]] = -torch.inf
             if j < 3:
@@ -68,6 +69,8 @@ def generate(model, cond, vocab):
                     if prior[k:k+2] == prior[-2:]:
                         scores[i,prior[k+2]] = -torch.inf
             seq = torch.cat((seq,scores.argmax(-1)[:,None]),1)
+            if (seq == 2).any(dim=1).all():
+                break
     outputs = []
     for ids in seq[:,1:].tolist():
         ids = ids[:ids.index(2)] if 2 in ids else ids
@@ -95,7 +98,9 @@ def outlines(z, weight, prior, vocab):
     return outputs
 
 
-def experiment(x, rows, checkpoint="decoder-checkpoint.pt", *, seed=SEED, native=False, all_direct=False):
+def experiment(x, rows, checkpoint="decoder-checkpoint.pt", *, seed=SEED, native=False, all_direct=False, token_limit=LIMIT):
+    if not 4 <= token_limit <= 1024:
+        raise ValueError("token_limit must be from 4 through 1024")
     torch.set_num_threads(2)
     torch.manual_seed(seed)
     ref=np.array([i for i,r in enumerate(rows) if r["split"]=="reference"])
@@ -134,11 +139,11 @@ def experiment(x, rows, checkpoint="decoder-checkpoint.pt", *, seed=SEED, native
     df=Counter(w for doc in docs for w in set(doc))
     vocab=SPECIAL+sorted(df)
     index={w:i for i,w in enumerate(vocab)}
-    ids=np.zeros((len(ref),LIMIT+2),dtype="int64")
+    ids=np.zeros((len(ref),token_limit+2),dtype="int64")
     bag=np.zeros((len(ref),len(vocab)),dtype="float32")
     thirds=np.zeros((len(ref),3,len(vocab)),dtype="float32")
     for i,doc in enumerate(docs):
-        seq=[index[w] for w in doc[:LIMIT]]
+        seq=[index[w] for w in doc[:token_limit]]
         ids[i,:len(seq)+2]=[1]+seq+[2]
         for j,w in enumerate(doc):
             k=index[w]
@@ -156,12 +161,15 @@ def experiment(x, rows, checkpoint="decoder-checkpoint.pt", *, seed=SEED, native
     lengths=torch.tensor([np.log1p(len(doc))/4 for doc in docs],dtype=torch.float32)
     weights=torch.tensor([1+float(w.isalnum() and df.get(w,999)<=4) for w in vocab])
     ids,bag,train=map(torch.from_numpy,(ids,bag,train))
-    model=Decoder(len(vocab),len(topics))
+    model=Decoder(len(vocab),len(topics),token_limit)
     opt=torch.optim.AdamW(model.parameters(),lr=.002)
     for epoch in range(50):
         for batch in torch.randperm(len(ref)).split(32):
-            t=ids[batch,1:]
-            logits,ctx=model(train[batch],ids[batch,:-1])
+            sequence = ids[batch]
+            if token_limit > LIMIT:
+                sequence = sequence[:, :int(sequence.ne(0).sum(dim=1).max())]
+            t=sequence[:,1:]
+            logits,ctx=model(train[batch],sequence[:,:-1])
             ce=F.cross_entropy(logits.flatten(0,1),t.flatten(),weight=weights,ignore_index=0)
             mask=t.ne(0)
             pred_bag=(logits.softmax(-1)*mask[:,:,None]).sum(1)/mask.sum(1)[:,None]
@@ -175,7 +183,7 @@ def experiment(x, rows, checkpoint="decoder-checkpoint.pt", *, seed=SEED, native
             nn.utils.clip_grad_norm_(model.parameters(),1.)
             opt.step()
     if checkpoint:
-        torch.save(dict(model=model.state_dict(),vocab=vocab,topics=topics,
+        torch.save(dict(token_limit=token_limit,model=model.state_dict(),vocab=vocab,topics=topics,
                         pole=torch.tensor(pole),power=float(power),center=torch.tensor(center),
                         basis=torch.tensor(basis),gamma=float(gamma),landmark_terms=[rows[ref[k]]["term"] for k in kept],
                         profile_basis=torch.tensor(profile_basis),profile_center=torch.tensor(profile_center),ridge=torch.tensor(ridge),prior=torch.tensor(prior)), checkpoint)
@@ -205,7 +213,7 @@ def decode(checkpoint, vector, profile=False):
         if not np.isfinite(x).all() or not np.linalg.norm(x)>0:
             raise ValueError("expected one finite nonzero embedding")
         z=((lift(x,ck["pole"].numpy(),ck["power"])-ck["center"].numpy())@ck["basis"].numpy()).astype("float32")
-    model=Decoder(len(ck["vocab"]),len(ck["topics"]))
+    model=Decoder(len(ck["vocab"]),len(ck["topics"]),ck.get("token_limit",LIMIT))
     model.load_state_dict(ck["model"])
     return dict(direct=generate(model,torch.tensor(z),ck["vocab"])[0],
                 outline=outlines(z,ck["ridge"].numpy(),ck["prior"].numpy(),ck["vocab"])[0])
@@ -215,10 +223,11 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode",choices=["train","decode","decode-profile"])
     parser.add_argument("checkpoint",type=Path)
+    parser.add_argument("--max-tokens", type=int, default=256, help="target and generation budget for a new fit")
     args=parser.parse_args()
     payload=json.load(sys.stdin)
     if args.mode=="train":
-        result=experiment(np.asarray(payload["vectors"]),payload["rows"],args.checkpoint)
+        result=experiment(np.asarray(payload["vectors"]),payload["rows"],args.checkpoint,token_limit=args.max_tokens)
     else:
         result=decode(args.checkpoint,payload,args.mode=="decode-profile")
     print(json.dumps(result))

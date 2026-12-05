@@ -5,8 +5,8 @@ import {spawnSync} from "node:child_process";
 import {fileURLToPath} from "node:url";
 import {MODEL, schemaTreeBank, embedAll, sha256} from "./sources.mjs";
 import {WRITER,writerInput,scoreDecoder,attachReadout} from "./decoder-score.mjs";
-const [checkpoint,output]=process.argv.slice(2);
-if(!checkpoint||!output)throw Error("usage: node decoder-run.mjs CHECKPOINT REPORT");
+const [checkpoint,output,budget="256"]=process.argv.slice(2);
+if(!checkpoint||!output)throw Error("usage: node decoder-run.mjs CHECKPOINT REPORT [MAX_TOKENS]");
 const {CLOUDFLARE_API_TOKEN:token,CLOUDFLARE_ACCOUNT_ID:account}=process.env;
 if(!token||!account)throw Error("Cloudflare Workers AI credentials required");
 async function infer(model,body){
@@ -20,7 +20,7 @@ const bank=await schemaTreeBank(async url=>{const r=await fetch(url);if(!r.ok)th
 const embed=texts=>embedAll(texts,text=>infer(MODEL,{text}));
 const {X}=await embed(bank.texts);
 const rows=bank.texts.map((text,i)=>({text,term:bank.names[i],family:bank.paths[i][1],split:bank.split[i]}));
-const training=spawnSync(process.env.PYTHON||"python3",[fileURLToPath(new URL("./decoder.py",import.meta.url)),"train",checkpoint],
+const training=spawnSync(process.env.PYTHON||"python3",[fileURLToPath(new URL("./decoder.py",import.meta.url)),"train",checkpoint,"--max-tokens",budget],
   {input:JSON.stringify({rows,vectors:X}),encoding:"utf8",maxBuffer:64*1024*1024});
 if(training.status!==0)throw Error(training.stderr||"training failed");
 const samples=JSON.parse(training.stdout);
@@ -37,6 +37,7 @@ const patterns = fs.readFileSync(catalogue, "utf8").trim().split("\n").map(line 
 const report = {
   source_csv_sha256: bank.provenance.csv_sha256,
   encoder: MODEL,
+  max_tokens: Number(budget),
   writer: WRITER,
   train: rows.filter(r => r.split === "reference").length,
   holdout: rows.filter(r => r.split === "field").length,
