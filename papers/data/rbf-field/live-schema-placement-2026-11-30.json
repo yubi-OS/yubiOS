@@ -1,0 +1,2887 @@
+{
+ "n": 658,
+ "references": 404,
+ "field": 254,
+ "control_field": 154,
+ "lens_power": 2.4242,
+ "identities": {
+  "lens_unit_norm_max_error": 1.8874e-15
+ },
+ "median_gamma": {
+  "native": 0.50022,
+  "powered": 0.2465
+ },
+ "main": {
+  "field_items": 254,
+  "level_placement": [
+   {
+    "level": 1,
+    "eligible": 254,
+    "scored": 254,
+    "unreachable": 0,
+    "single_candidate": 0,
+    "chance_correct": 42.333,
+    "scorers": [
+     {
+      "scorer": "cosine",
+      "correct": 158,
+      "null_mean": 32.407,
+      "z": 9.1158,
+      "p": 0.005,
+      "p_max_adjusted": 0.005
+     },
+     {
+      "scorer": "rbf x1",
+      "correct": 159,
+      "null_mean": 32.613,
+      "z": 9.2796,
+      "p": 0.005,
+      "p_max_adjusted": 0.005
+     },
+     {
+      "scorer": "rbf x4",
+      "correct": 164,
+      "null_mean": 33.673,
+      "z": 9.9861,
+      "p": 0.005,
+      "p_max_adjusted": 0.005
+     },
+     {
+      "scorer": "rbf Paper V tau=0.05",
+      "correct": 197,
+      "null_mean": 46.563,
+      "z": 14.597,
+      "p": 0.005,
+      "p_max_adjusted": 0.005
+     },
+     {
+      "scorer": "lensed rbf x4",
+      "correct": 171,
+      "null_mean": 34.246,
+      "z": 10.332,
+      "p": 0.005,
+      "p_max_adjusted": 0.005
+     },
+     {
+      "scorer": "centroid cosine",
+      "correct": 205,
+      "null_mean": 50.563,
+      "z": 9.2817,
+      "p": 0.005,
+      "p_max_adjusted": 0.005
+     }
+    ]
+   },
+   {
+    "level": 2,
+    "eligible": 222,
+    "scored": 222,
+    "unreachable": 0,
+    "single_candidate": 0,
+    "chance_correct": 8.1855,
+    "scorers": [
+     {
+      "scorer": "cosine",
+      "correct": 82,
+      "null_mean": 2.5678,
+      "z": 46.946,
+      "p": 0.005,
+      "p_max_adjusted": 0.005
+     },
+     {
+      "scorer": "rbf x1",
+      "correct": 82,
+      "null_mean": 2.6633,
+      "z": 46.417,
+      "p": 0.005,
+      "p_max_adjusted": 0.005
+     },
+     {
+      "scorer": "rbf x4",
+      "correct": 83,
+      "null_mean": 3.3819,
+      "z": 41.551,
+      "p": 0.005,
+      "p_max_adjusted": 0.005
+     },
+     {
+      "scorer": "rbf Paper V tau=0.05",
+      "correct": 112,
+      "null_mean": 8.8492,
+      "z": 29.363,
+      "p": 0.005,
+      "p_max_adjusted": 0.005
+     },
+     {
+      "scorer": "lensed rbf x4",
+      "correct": 87,
+      "null_mean": 3.4271,
+      "z": 43.866,
+      "p": 0.005,
+      "p_max_adjusted": 0.005
+     },
+     {
+      "scorer": "centroid cosine",
+      "correct": 163,
+      "null_mean": 41.754,
+      "z": 16.982,
+      "p": 0.005,
+      "p_max_adjusted": 0.005
+     }
+    ]
+   },
+   {
+    "level": 3,
+    "eligible": 77,
+    "scored": 67,
+    "unreachable": 9,
+    "single_candidate": 1,
+    "chance_correct": 10.717,
+    "scorers": [
+     {
+      "scorer": "cosine",
+      "correct": 46,
+      "null_mean": 9.3819,
+      "z": 10.65,
+      "p": 0.005,
+      "p_max_adjusted": 0.005
+     },
+     {
+      "scorer": "rbf x1",
+      "correct": 46,
+      "null_mean": 9.9045,
+      "z": 10.331,
+      "p": 0.005,
+      "p_max_adjusted": 0.005
+     },
+     {
+      "scorer": "rbf x4",
+      "correct": 48,
+      "null_mean": 10.975,
+      "z": 10.435,
+      "p": 0.005,
+      "p_max_adjusted": 0.005
+     },
+     {
+      "scorer": "rbf Paper V tau=0.05",
+      "correct": 52,
+      "null_mean": 14.457,
+      "z": 9.907,
+      "p": 0.005,
+      "p_max_adjusted": 0.005
+     },
+     {
+      "scorer": "lensed rbf x4",
+      "correct": 47,
+      "null_mean": 10.518,
+      "z": 10.931,
+      "p": 0.005,
+      "p_max_adjusted": 0.005
+     },
+     {
+      "scorer": "centroid cosine",
+      "correct": 59,
+      "null_mean": 24.196,
+      "z": 9.3298,
+      "p": 0.005,
+      "p_max_adjusted": 0.005
+     }
+    ]
+   },
+   {
+    "level": 4,
+    "eligible": 5,
+    "scored": 3,
+    "unreachable": 2,
+    "single_candidate": 0,
+    "chance_correct": 0.83333,
+    "scorers": [
+     {
+      "scorer": "cosine",
+      "correct": 2,
+      "null_mean": 0.72362,
+      "z": 1.6836,
+      "p": 0.15,
+      "p_max_adjusted": 0.215
+     },
+     {
+      "scorer": "rbf x1",
+      "correct": 2,
+      "null_mean": 0.75377,
+      "z": 1.5816,
+      "p": 0.17,
+      "p_max_adjusted": 0.215
+     },
+     {
+      "scorer": "rbf x4",
+      "correct": 2,
+      "null_mean": 0.75377,
+      "z": 1.5816,
+      "p": 0.17,
+      "p_max_adjusted": 0.215
+     },
+     {
+      "scorer": "rbf Paper V tau=0.05",
+      "correct": 2,
+      "null_mean": 0.75377,
+      "z": 1.5816,
+      "p": 0.17,
+      "p_max_adjusted": 0.215
+     },
+     {
+      "scorer": "lensed rbf x4",
+      "correct": 2,
+      "null_mean": 0.8191,
+      "z": 1.5201,
+      "p": 0.19,
+      "p_max_adjusted": 0.23
+     },
+     {
+      "scorer": "centroid cosine",
+      "correct": 2,
+      "null_mean": 1.2965,
+      "z": 0.70799,
+      "p": 0.405,
+      "p_max_adjusted": 0.41
+     }
+    ]
+   }
+  ],
+  "greedy_path": {
+   "items": 254,
+   "chance_full_path": 6.2881,
+   "chance_root": 42.333,
+   "scorers": {
+    "cosine": {
+     "fraction_of_ancestor_levels_correct": 0.39785,
+     "full_path_correct": 72,
+     "root_correct": 158
+    },
+    "rbf x1": {
+     "fraction_of_ancestor_levels_correct": 0.40143,
+     "full_path_correct": 73,
+     "root_correct": 159
+    },
+    "rbf x4": {
+     "fraction_of_ancestor_levels_correct": 0.41577,
+     "full_path_correct": 73,
+     "root_correct": 164
+    },
+    "rbf Paper V tau=0.05": {
+     "fraction_of_ancestor_levels_correct": 0.58065,
+     "full_path_correct": 117,
+     "root_correct": 197
+    },
+    "lensed rbf x4": {
+     "fraction_of_ancestor_levels_correct": 0.43728,
+     "full_path_correct": 80,
+     "root_correct": 171
+    },
+    "centroid cosine": {
+     "fraction_of_ancestor_levels_correct": 0.66846,
+     "full_path_correct": 150,
+     "root_correct": 205
+    }
+   }
+  },
+  "reference_tree": {
+   "lensed rbf x4": {
+    "field": 254,
+    "tree descent": {
+     "mean_lca_depth": {
+      "observed": 1.4409,
+      "null_mean": 0.30331,
+      "z": 32.729,
+      "p": 0.005
+     },
+     "root_correct": {
+      "observed": 196,
+      "null_mean": 64.241,
+      "z": 18.877,
+      "p": 0.005
+     },
+     "under_true_parent": {
+      "observed": 128,
+      "null_mean": 15.045,
+      "z": 31.797,
+      "p": 0.005
+     }
+    },
+    "nearest reference": {
+     "mean_lca_depth": {
+      "observed": 1.7126,
+      "null_mean": 0.29848,
+      "z": 42.304,
+      "p": 0.005
+     },
+     "root_correct": {
+      "observed": 221,
+      "null_mean": 63.332,
+      "z": 23.252,
+      "p": 0.005
+     },
+     "under_true_parent": {
+      "observed": 156,
+      "null_mean": 14.533,
+      "z": 43.116,
+      "p": 0.005
+     }
+    }
+   },
+   "rbf x4": {
+    "field": 254,
+    "tree descent": {
+     "mean_lca_depth": {
+      "observed": 1.185,
+      "null_mean": 0.31077,
+      "z": 27.452,
+      "p": 0.005
+     },
+     "root_correct": {
+      "observed": 180,
+      "null_mean": 64.749,
+      "z": 19.313,
+      "p": 0.005
+     },
+     "under_true_parent": {
+      "observed": 96,
+      "null_mean": 14.899,
+      "z": 23.018,
+      "p": 0.005
+     }
+    },
+    "nearest reference": {
+     "mean_lca_depth": {
+      "observed": 1.6772,
+      "null_mean": 0.29162,
+      "z": 41.538,
+      "p": 0.005
+     },
+     "root_correct": {
+      "observed": 216,
+      "null_mean": 62.06,
+      "z": 22.594,
+      "p": 0.005
+     },
+     "under_true_parent": {
+      "observed": 155,
+      "null_mean": 14.402,
+      "z": 42.728,
+      "p": 0.005
+     }
+    }
+   },
+   "cosine": {
+    "field": 254,
+    "tree descent": {
+     "mean_lca_depth": {
+      "observed": 1.0709,
+      "null_mean": 0.3026,
+      "z": 24.152,
+      "p": 0.005
+     },
+     "root_correct": {
+      "observed": 166,
+      "null_mean": 64.563,
+      "z": 16.099,
+      "p": 0.005
+     },
+     "under_true_parent": {
+      "observed": 84,
+      "null_mean": 13.955,
+      "z": 20.46,
+      "p": 0.005
+     }
+    },
+    "nearest reference": {
+     "mean_lca_depth": {
+      "observed": 1.6772,
+      "null_mean": 0.29162,
+      "z": 41.538,
+      "p": 0.005
+     },
+     "root_correct": {
+      "observed": 216,
+      "null_mean": 62.06,
+      "z": 22.594,
+      "p": 0.005
+     },
+     "under_true_parent": {
+      "observed": 155,
+      "null_mean": 14.402,
+      "z": 42.728,
+      "p": 0.005
+     }
+    }
+   }
+  }
+ },
+ "control_without_lexical_leak": {
+  "field_items": 154,
+  "level_placement": [
+   {
+    "level": 1,
+    "eligible": 154,
+    "scored": 154,
+    "unreachable": 0,
+    "single_candidate": 0,
+    "chance_correct": 25.667,
+    "scorers": [
+     {
+      "scorer": "cosine",
+      "correct": 98,
+      "null_mean": 19.538,
+      "z": 8.2712,
+      "p": 0.005,
+      "p_max_adjusted": 0.005
+     },
+     {
+      "scorer": "rbf x1",
+      "correct": 98,
+      "null_mean": 19.628,
+      "z": 8.3467,
+      "p": 0.005,
+      "p_max_adjusted": 0.005
+     },
+     {
+      "scorer": "rbf x4",
+      "correct": 101,
+      "null_mean": 20.211,
+      "z": 8.7135,
+      "p": 0.005,
+      "p_max_adjusted": 0.005
+     },
+     {
+      "scorer": "rbf Paper V tau=0.05",
+      "correct": 115,
+      "null_mean": 28.186,
+      "z": 11.695,
+      "p": 0.005,
+      "p_max_adjusted": 0.005
+     },
+     {
+      "scorer": "lensed rbf x4",
+      "correct": 106,
+      "null_mean": 20.653,
+      "z": 9.2448,
+      "p": 0.005,
+      "p_max_adjusted": 0.005
+     },
+     {
+      "scorer": "centroid cosine",
+      "correct": 126,
+      "null_mean": 30.422,
+      "z": 8.2011,
+      "p": 0.005,
+      "p_max_adjusted": 0.005
+     }
+    ]
+   },
+   {
+    "level": 2,
+    "eligible": 131,
+    "scored": 131,
+    "unreachable": 0,
+    "single_candidate": 0,
+    "chance_correct": 5.2584,
+    "scorers": [
+     {
+      "scorer": "cosine",
+      "correct": 43,
+      "null_mean": 1.7136,
+      "z": 27.612,
+      "p": 0.005,
+      "p_max_adjusted": 0.005
+     },
+     {
+      "scorer": "rbf x1",
+      "correct": 43,
+      "null_mean": 1.7487,
+      "z": 27.081,
+      "p": 0.005,
+      "p_max_adjusted": 0.005
+     },
+     {
+      "scorer": "rbf x4",
+      "correct": 43,
+      "null_mean": 2.0704,
+      "z": 26.26,
+      "p": 0.005,
+      "p_max_adjusted": 0.005
+     },
+     {
+      "scorer": "rbf Paper V tau=0.05",
+      "correct": 61,
+      "null_mean": 5.0854,
+      "z": 20.318,
+      "p": 0.005,
+      "p_max_adjusted": 0.005
+     },
+     {
+      "scorer": "lensed rbf x4",
+      "correct": 46,
+      "null_mean": 2.1407,
+      "z": 27.822,
+      "p": 0.005,
+      "p_max_adjusted": 0.005
+     },
+     {
+      "scorer": "centroid cosine",
+      "correct": 89,
+      "null_mean": 29.08,
+      "z": 10.786,
+      "p": 0.005,
+      "p_max_adjusted": 0.005
+     }
+    ]
+   },
+   {
+    "level": 3,
+    "eligible": 45,
+    "scored": 39,
+    "unreachable": 5,
+    "single_candidate": 1,
+    "chance_correct": 5.8396,
+    "scorers": [
+     {
+      "scorer": "cosine",
+      "correct": 26,
+      "null_mean": 5.1759,
+      "z": 8.7213,
+      "p": 0.005,
+      "p_max_adjusted": 0.005
+     },
+     {
+      "scorer": "rbf x1",
+      "correct": 26,
+      "null_mean": 5.4724,
+      "z": 8.5341,
+      "p": 0.005,
+      "p_max_adjusted": 0.005
+     },
+     {
+      "scorer": "rbf x4",
+      "correct": 27,
+      "null_mean": 5.9598,
+      "z": 8.8164,
+      "p": 0.005,
+      "p_max_adjusted": 0.005
+     },
+     {
+      "scorer": "rbf Paper V tau=0.05",
+      "correct": 28,
+      "null_mean": 7.0955,
+      "z": 7.9035,
+      "p": 0.005,
+      "p_max_adjusted": 0.005
+     },
+     {
+      "scorer": "lensed rbf x4",
+      "correct": 28,
+      "null_mean": 5.8844,
+      "z": 9.9798,
+      "p": 0.005,
+      "p_max_adjusted": 0.005
+     },
+     {
+      "scorer": "centroid cosine",
+      "correct": 34,
+      "null_mean": 13.508,
+      "z": 7.5628,
+      "p": 0.005,
+      "p_max_adjusted": 0.005
+     }
+    ]
+   },
+   {
+    "level": 4,
+    "eligible": 2,
+    "scored": 1,
+    "unreachable": 1,
+    "single_candidate": 0,
+    "chance_correct": 0.25,
+    "scorers": [
+     {
+      "scorer": "cosine",
+      "correct": 1,
+      "null_mean": 0.21608,
+      "z": 1.8999,
+      "p": 0.22,
+      "p_max_adjusted": 0.23
+     },
+     {
+      "scorer": "rbf x1",
+      "correct": 1,
+      "null_mean": 0.21608,
+      "z": 1.8999,
+      "p": 0.22,
+      "p_max_adjusted": 0.23
+     },
+     {
+      "scorer": "rbf x4",
+      "correct": 1,
+      "null_mean": 0.21608,
+      "z": 1.8999,
+      "p": 0.22,
+      "p_max_adjusted": 0.23
+     },
+     {
+      "scorer": "rbf Paper V tau=0.05",
+      "correct": 1,
+      "null_mean": 0.21608,
+      "z": 1.8999,
+      "p": 0.22,
+      "p_max_adjusted": 0.23
+     },
+     {
+      "scorer": "lensed rbf x4",
+      "correct": 1,
+      "null_mean": 0.21608,
+      "z": 1.8999,
+      "p": 0.22,
+      "p_max_adjusted": 0.23
+     },
+     {
+      "scorer": "centroid cosine",
+      "correct": 1,
+      "null_mean": 0.48241,
+      "z": 1.0332,
+      "p": 0.485,
+      "p_max_adjusted": 0.5
+     }
+    ]
+   }
+  ],
+  "greedy_path": {
+   "items": 154,
+   "chance_full_path": 4.4635,
+   "chance_root": 25.667,
+   "scorers": {
+    "cosine": {
+     "fraction_of_ancestor_levels_correct": 0.41265,
+     "full_path_correct": 46,
+     "root_correct": 98
+    },
+    "rbf x1": {
+     "fraction_of_ancestor_levels_correct": 0.41265,
+     "full_path_correct": 46,
+     "root_correct": 98
+    },
+    "rbf x4": {
+     "fraction_of_ancestor_levels_correct": 0.42169,
+     "full_path_correct": 45,
+     "root_correct": 101
+    },
+    "rbf Paper V tau=0.05": {
+     "fraction_of_ancestor_levels_correct": 0.54217,
+     "full_path_correct": 66,
+     "root_correct": 115
+    },
+    "lensed rbf x4": {
+     "fraction_of_ancestor_levels_correct": 0.43976,
+     "full_path_correct": 48,
+     "root_correct": 106
+    },
+    "centroid cosine": {
+     "fraction_of_ancestor_levels_correct": 0.65361,
+     "full_path_correct": 87,
+     "root_correct": 126
+    }
+   }
+  },
+  "reference_tree": {
+   "lensed rbf x4": {
+    "field": 154,
+    "tree descent": {
+     "mean_lca_depth": {
+      "observed": 1.4675,
+      "null_mean": 0.31126,
+      "z": 23.035,
+      "p": 0.005
+     },
+     "root_correct": {
+      "observed": 120,
+      "null_mean": 37.794,
+      "z": 14.21,
+      "p": 0.005
+     },
+     "under_true_parent": {
+      "observed": 84,
+      "null_mean": 11.503,
+      "z": 24.935,
+      "p": 0.005
+     }
+    },
+    "nearest reference": {
+     "mean_lca_depth": {
+      "observed": 1.6494,
+      "null_mean": 0.31123,
+      "z": 28.181,
+      "p": 0.005
+     },
+     "root_correct": {
+      "observed": 131,
+      "null_mean": 37.884,
+      "z": 17.127,
+      "p": 0.005
+     },
+     "under_true_parent": {
+      "observed": 92,
+      "null_mean": 11.633,
+      "z": 27.704,
+      "p": 0.005
+     }
+    }
+   },
+   "rbf x4": {
+    "field": 154,
+    "tree descent": {
+     "mean_lca_depth": {
+      "observed": 1.1104,
+      "null_mean": 0.32076,
+      "z": 18.652,
+      "p": 0.005
+     },
+     "root_correct": {
+      "observed": 107,
+      "null_mean": 39.472,
+      "z": 13.337,
+      "p": 0.005
+     },
+     "under_true_parent": {
+      "observed": 54,
+      "null_mean": 11.131,
+      "z": 15.572,
+      "p": 0.005
+     }
+    },
+    "nearest reference": {
+     "mean_lca_depth": {
+      "observed": 1.5779,
+      "null_mean": 0.30108,
+      "z": 27.399,
+      "p": 0.005
+     },
+     "root_correct": {
+      "observed": 126,
+      "null_mean": 36.804,
+      "z": 16.599,
+      "p": 0.005
+     },
+     "under_true_parent": {
+      "observed": 89,
+      "null_mean": 11.312,
+      "z": 26.232,
+      "p": 0.005
+     }
+    }
+   },
+   "cosine": {
+    "field": 154,
+    "tree descent": {
+     "mean_lca_depth": {
+      "observed": 1.0325,
+      "null_mean": 0.31218,
+      "z": 16.296,
+      "p": 0.005
+     },
+     "root_correct": {
+      "observed": 99,
+      "null_mean": 38.638,
+      "z": 11.856,
+      "p": 0.005
+     },
+     "under_true_parent": {
+      "observed": 48,
+      "null_mean": 10.93,
+      "z": 13.297,
+      "p": 0.005
+     }
+    },
+    "nearest reference": {
+     "mean_lca_depth": {
+      "observed": 1.5779,
+      "null_mean": 0.30108,
+      "z": 27.399,
+      "p": 0.005
+     },
+     "root_correct": {
+      "observed": 126,
+      "null_mean": 36.804,
+      "z": 16.599,
+      "p": 0.005
+     },
+     "under_true_parent": {
+      "observed": 89,
+      "null_mean": 11.312,
+      "z": 26.232,
+      "p": 0.005
+     }
+    }
+   }
+  }
+ },
+ "items_columns": [
+  "term",
+  "true path",
+  "definition names an ancestor",
+  "greedy path, rbf x4",
+  "greedy path, centroid cosine",
+  "tree-descent placement, lensed rbf x4"
+ ],
+ "items": [
+  [
+   "MedicalEvidenceLevel",
+   "Thing>Intangible>Enumeration>MedicalEnumeration>MedicalEvidenceLevel",
+   0,
+   "Intangible>HealthPlanCostSharingSpecification",
+   "Intangible>Enumeration>MedicalEnumeration",
+   "MedicalObservationalStudyDesign"
+  ],
+  [
+   "MediaReview",
+   "Thing>CreativeWork>Review>MediaReview",
+   1,
+   "CreativeWork>MediaReviewItem",
+   "CreativeWork>Review",
+   "MediaReviewItem"
+  ],
+  [
+   "VacationRental",
+   "Thing>Organization>LocalBusiness>LodgingBusiness>VacationRental",
+   1,
+   "Organization>Airline",
+   "Organization>LocalBusiness>LodgingBusiness",
+   "BoardingPolicyType"
+  ],
+  [
+   "ShippingConditions",
+   "Thing>Intangible>StructuredValue>ShippingConditions",
+   0,
+   "Intangible>FinancialIncentive",
+   "Intangible>StructuredValue",
+   "ShippingRateSettings"
+  ],
+  [
+   "DrawAction",
+   "Thing>Action>CreateAction>DrawAction",
+   0,
+   "Action>CreateAction",
+   "Action>CreateAction",
+   "FilmAction"
+  ],
+  [
+   "ITNonprofitType",
+   "Thing>Intangible>Enumeration>NonprofitType>ITNonprofitType",
+   1,
+   "Organization>FundingScheme",
+   "Organization>LocalBusiness>ProfessionalService",
+   "NLNonprofitType"
+  ],
+  [
+   "Volcano",
+   "Thing>Place>Landform>Volcano",
+   0,
+   "Place>Landform",
+   "Place>Landform",
+   "Mountain"
+  ],
+  [
+   "RadioSeries",
+   "Thing>CreativeWork>CreativeWorkSeries>RadioSeries",
+   1,
+   "CreativeWork>TVSeries",
+   "CreativeWork>TVSeries",
+   "MobileApplication"
+  ],
+  [
+   "SizeGroupEnumeration",
+   "Thing>Intangible>Enumeration>SizeGroupEnumeration",
+   0,
+   "Intangible>DataFeedItem",
+   "Intangible>Enumeration",
+   "WearableSizeGroupEnumeration"
+  ],
+  [
+   "LodgingReservation",
+   "Thing>Intangible>Reservation>LodgingReservation",
+   1,
+   "Place>Accommodation",
+   "Intangible>Reservation",
+   "FlightReservation"
+  ],
+  [
+   "CommunicateAction",
+   "Thing>Action>InteractAction>CommunicateAction",
+   0,
+   "Action>AssessAction",
+   "Action>AssessAction",
+   "MarryAction"
+  ],
+  [
+   "VideoObjectSnapshot",
+   "Thing>CreativeWork>MediaObject>VideoObject>VideoObjectSnapshot",
+   1,
+   "CreativeWork>MediaObject>AudioObject",
+   "CreativeWork>MediaObject>AudioObject",
+   "AudioObjectSnapshot"
+  ],
+  [
+   "ShippingService",
+   "Thing>Intangible>StructuredValue>ShippingService",
+   0,
+   "Intangible>ParcelDelivery",
+   "Intangible>StructuredValue",
+   "ShippingRateSettings"
+  ],
+  [
+   "EventAttendanceModeEnumeration",
+   "Thing>Intangible>Enumeration>EventAttendanceModeEnumeration",
+   1,
+   "Event>PublicationEvent",
+   "Intangible>Enumeration",
+   "Schedule"
+  ],
+  [
+   "FoodEstablishment",
+   "Thing>Organization>LocalBusiness>FoodEstablishment",
+   0,
+   "Organization>OnlineBusiness",
+   "Organization>LocalBusiness",
+   "FinancialService"
+  ],
+  [
+   "Campground",
+   "Thing>Place>CivicStructure>Campground",
+   1,
+   "Place>Accommodation",
+   "Place>Accommodation",
+   "CampingPitch"
+  ],
+  [
+   "AddAction",
+   "Thing>Action>UpdateAction>AddAction",
+   0,
+   "Action>UpdateAction",
+   "Action>UpdateAction",
+   "ReplaceAction"
+  ],
+  [
+   "MedicalProcedureType",
+   "Thing>Intangible>Enumeration>MedicalEnumeration>MedicalProcedureType",
+   1,
+   "Intangible>HealthPlanCostSharingSpecification",
+   "Intangible>Enumeration>MedicalEnumeration",
+   "MedicalImagingTechnique"
+  ],
+  [
+   "EmergencyService",
+   "Thing>Organization>LocalBusiness>EmergencyService",
+   0,
+   "Organization>MedicalOrganization",
+   "Organization>LocalBusiness",
+   "Mountain"
+  ],
+  [
+   "AuthorizeAction",
+   "Thing>Action>OrganizeAction>AllocateAction>AuthorizeAction",
+   0,
+   "Action>UpdateAction>ReplaceAction",
+   "Action>ConsumeAction>UseAction",
+   "UseAction"
+  ],
+  [
+   "OnDemandEvent",
+   "Thing>Event>PublicationEvent>OnDemandEvent",
+   1,
+   "Event>PublicationEvent",
+   "CreativeWork>Episode",
+   "BroadcastEvent"
+  ],
+  [
+   "BodyOfWater",
+   "Thing>Place>Landform>BodyOfWater",
+   0,
+   "Place>Landform",
+   "Place>Landform",
+   "SeaBodyOfWater"
+  ],
+  [
+   "UKNonprofitType",
+   "Thing>Intangible>Enumeration>NonprofitType>UKNonprofitType",
+   1,
+   "Organization>NGO",
+   "Organization>NGO",
+   "NLNonprofitType"
+  ],
+  [
+   "DENonprofitType",
+   "Thing>Intangible>Enumeration>NonprofitType>DENonprofitType",
+   1,
+   "Organization>NGO",
+   "Intangible>Enumeration>NonprofitType",
+   "NLNonprofitType"
+  ],
+  [
+   "3DModel",
+   "Thing>CreativeWork>MediaObject>3DModel",
+   1,
+   "CreativeWork>HyperToc",
+   "CreativeWork>MediaObject",
+   "MediaObject"
+  ],
+  [
+   "AgreeAction",
+   "Thing>Action>AssessAction>ReactAction>AgreeAction",
+   0,
+   "Action>AssessAction>ReviewAction",
+   "Action>AssessAction>ReactAction",
+   "ReviewAction"
+  ],
+  [
+   "MonetaryAmountDistribution",
+   "Thing>Intangible>StructuredValue>QuantitativeValueDistribution>MonetaryAmountDistribution",
+   0,
+   "Event>DanceEvent",
+   "Intangible>Enumeration>StatusEnumeration",
+   "Canal"
+  ],
+  [
+   "MeasurementMethodEnum",
+   "Thing>Intangible>Enumeration>MeasurementMethodEnum",
+   1,
+   "Intangible>PropertyValueSpecification",
+   "Intangible>Enumeration",
+   "MeasurementTypeEnumeration"
+  ],
+  [
+   "DonateAction",
+   "Thing>Action>TransferAction>DonateAction",
+   0,
+   "Action>TradeAction",
+   "Action>TradeAction",
+   "TipAction"
+  ],
+  [
+   "DeclarationOfConformity",
+   "Thing>CreativeWork>Certification>DeclarationOfConformity",
+   0,
+   "CreativeWork>Certification",
+   "CreativeWork>Certification",
+   "DigitalProductPassport"
+  ],
+  [
+   "ActionStatusType",
+   "Thing>Intangible>Enumeration>StatusEnumeration>ActionStatusType",
+   0,
+   "Action>PlayAction>PerformAction",
+   "Action>ConsumeAction>UseAction",
+   "PoliticalParty"
+  ],
+  [
+   "RsvpAction",
+   "Thing>Action>InteractAction>CommunicateAction>InformAction>RsvpAction",
+   0,
+   "Action>PlayAction>PerformAction",
+   "Action>OrganizeAction>PlanAction>CancelAction",
+   "ReactAction"
+  ],
+  [
+   "PerformanceRole",
+   "Thing>Intangible>Role>PerformanceRole",
+   1,
+   "Action>PlayAction",
+   "Intangible>Role",
+   "Play"
+  ],
+  [
+   "House",
+   "Thing>Place>Accommodation>House",
+   0,
+   "Place>Accommodation",
+   "Place>Accommodation",
+   "Room"
+  ],
+  [
+   "ConsumeAction",
+   "Thing>Action>ConsumeAction",
+   0,
+   "Action",
+   "Action",
+   "EatAction"
+  ],
+  [
+   "ReserveAction",
+   "Thing>Action>OrganizeAction>PlanAction>ReserveAction",
+   1,
+   "Action>SearchAction",
+   "Action>OrganizeAction>PlanAction",
+   "TaxiReservation"
+  ],
+  [
+   "IncentiveQualifiedExpenseType",
+   "Thing>Intangible>Enumeration>IncentiveQualifiedExpenseType",
+   0,
+   "Intangible>FinancialIncentive",
+   "Intangible>FinancialIncentive",
+   "Grant"
+  ],
+  [
+   "ChooseAction",
+   "Thing>Action>AssessAction>ChooseAction",
+   0,
+   "Action>AssessAction",
+   "Action>AssessAction",
+   "AchieveAction"
+  ],
+  [
+   "SuspendAction",
+   "Thing>Action>ControlAction>SuspendAction",
+   0,
+   "Action>ControlAction",
+   "Action>ControlAction",
+   "DeactivateAction"
+  ],
+  [
+   "PodcastEpisode",
+   "Thing>CreativeWork>Episode>PodcastEpisode",
+   1,
+   "Event>ScreeningEvent",
+   "CreativeWork>Clip",
+   "MovieClip"
+  ],
+  [
+   "OpinionNewsArticle",
+   "Thing>CreativeWork>Article>NewsArticle>OpinionNewsArticle",
+   1,
+   "CreativeWork>Article>NewsArticle",
+   "CreativeWork>Article>NewsArticle",
+   "ReportageNewsArticle"
+  ],
+  [
+   "ParentAudience",
+   "Thing>Intangible>Audience>PeopleAudience>ParentAudience",
+   0,
+   "CreativeWork>AmpStory",
+   "CreativeWork>CreativeWorkSeries>MovieSeries",
+   "AmpStory"
+  ],
+  [
+   "PodcastSeries",
+   "Thing>CreativeWork>CreativeWorkSeries>PodcastSeries",
+   0,
+   "CreativeWork>Episode",
+   "CreativeWork>CreativeWorkSeason",
+   "RadioEpisode"
+  ],
+  [
+   "ScheduleAction",
+   "Thing>Action>OrganizeAction>PlanAction>ScheduleAction",
+   1,
+   "Action>SearchAction",
+   "Action>OrganizeAction>PlanAction",
+   "VirtualLocation"
+  ],
+  [
+   "FindAction",
+   "Thing>Action>FindAction",
+   1,
+   "Action",
+   "Action",
+   "SearchAction"
+  ],
+  [
+   "FollowAction",
+   "Thing>Action>InteractAction>FollowAction",
+   1,
+   "Action>FindAction",
+   "Action>InteractAction",
+   "TrackAction"
+  ],
+  [
+   "DigitalDocumentPermissionType",
+   "Thing>Intangible>Enumeration>DigitalDocumentPermissionType",
+   0,
+   "CreativeWork>DigitalDocument",
+   "CreativeWork>DigitalDocument",
+   "DigitalDocumentPermission"
+  ],
+  [
+   "State",
+   "Thing>Place>AdministrativeArea>State",
+   0,
+   "Place>AdministrativeArea",
+   "Place>CivicStructure",
+   "PaintAction"
+  ],
+  [
+   "CivicStructure",
+   "Thing>Place>CivicStructure",
+   0,
+   "Place",
+   "Place",
+   "RVPark"
+  ],
+  [
+   "IndividualPhysician",
+   "Thing>Organization>LocalBusiness>MedicalBusiness>Physician>IndividualPhysician",
+   1,
+   "Organization>MedicalOrganization",
+   "Organization>LocalBusiness>MedicalBusiness>Physician",
+   "Role"
+  ],
+  [
+   "UpdateAction",
+   "Thing>Action>UpdateAction",
+   0,
+   "Action",
+   "Action",
+   "ReplaceAction"
+  ],
+  [
+   "RiverBodyOfWater",
+   "Thing>Place>Landform>BodyOfWater>RiverBodyOfWater",
+   0,
+   "Place>Landform>BodyOfWater",
+   "Place>Landform>BodyOfWater",
+   "Canal"
+  ],
+  [
+   "CreateAction",
+   "Thing>Action>CreateAction",
+   0,
+   "Action",
+   "Action",
+   "ReactAction"
+  ],
+  [
+   "Resort",
+   "Thing>Organization>LocalBusiness>LodgingBusiness>Resort",
+   0,
+   "Place>TouristDestination",
+   "Place>Accommodation>Room",
+   "Hotel"
+  ],
+  [
+   "PlaceOfWorship",
+   "Thing>Place>CivicStructure>PlaceOfWorship",
+   1,
+   "Place>LandmarksOrHistoricalBuildings",
+   "Place>CivicStructure",
+   "Mountain"
+  ],
+  [
+   "WearableMeasurementTypeEnumeration",
+   "Thing>Intangible>Enumeration>MeasurementTypeEnumeration>WearableMeasurementTypeEnumeration",
+   0,
+   "Intangible>Enumeration>SizeGroupEnumeration",
+   "Intangible>Enumeration>SizeGroupEnumeration",
+   "WearableSizeGroupEnumeration"
+  ],
+  [
+   "GeoShape",
+   "Thing>Intangible>StructuredValue>GeoShape",
+   0,
+   "Place>TouristAttraction",
+   "Place>Accommodation",
+   "GeoCircle"
+  ],
+  [
+   "ResumeAction",
+   "Thing>Action>ControlAction>ResumeAction",
+   0,
+   "Action>ControlAction",
+   "Action>ControlAction",
+   "DeactivateAction"
+  ],
+  [
+   "CorrectionComment",
+   "Thing>CreativeWork>Comment>CorrectionComment",
+   1,
+   "Action>UpdateAction",
+   "CreativeWork>VisualArtwork",
+   "WPFooter"
+  ],
+  [
+   "OceanBodyOfWater",
+   "Thing>Place>Landform>BodyOfWater>OceanBodyOfWater",
+   0,
+   "Place>Landform>BodyOfWater",
+   "Place>Landform>BodyOfWater",
+   "SeaBodyOfWater"
+  ],
+  [
+   "InsertAction",
+   "Thing>Action>UpdateAction>AddAction>InsertAction",
+   0,
+   "Action>UpdateAction>AddAction",
+   "Action>UpdateAction>AddAction",
+   "AppendAction"
+  ],
+  [
+   "JoinAction",
+   "Thing>Action>InteractAction>JoinAction",
+   1,
+   "Action>InteractAction",
+   "Action>InteractAction",
+   "TrackAction"
+  ],
+  [
+   "PaymentService",
+   "Thing>Intangible>Service>FinancialProduct>PaymentService",
+   1,
+   "Action>TradeAction>TipAction",
+   "Action>TradeAction>TipAction",
+   "TipAction"
+  ],
+  [
+   "FAQPage",
+   "Thing>CreativeWork>WebPage>FAQPage",
+   1,
+   "CreativeWork>Comment",
+   "CreativeWork>Comment",
+   "CompleteDataFeed"
+  ],
+  [
+   "CurrencyConversionService",
+   "Thing>Intangible>Service>FinancialProduct>CurrencyConversionService",
+   1,
+   "Action>TradeAction>TipAction",
+   "Organization>LocalBusiness>FinancialService",
+   "TipAction"
+  ],
+  [
+   "GovernmentBenefitsType",
+   "Thing>Intangible>Enumeration>GovernmentBenefitsType",
+   0,
+   "Intangible>FinancialIncentive",
+   "Intangible>Enumeration",
+   "NonprofitType"
+  ],
+  [
+   "UnitPriceSpecification",
+   "Thing>Intangible>StructuredValue>PriceSpecification>UnitPriceSpecification",
+   0,
+   "Action>TradeAction>QuoteAction",
+   "Intangible>Service>FinancialProduct",
+   "DeliveryChargeSpecification"
+  ],
+  [
+   "InvestmentFund",
+   "Thing>Intangible>Service>FinancialProduct>InvestmentOrDeposit>InvestmentFund",
+   0,
+   "Organization>Cooperative",
+   "Organization>Cooperative",
+   "BrokerageAccount"
+  ],
+  [
+   "Dataset",
+   "Thing>CreativeWork>Dataset",
+   0,
+   "CreativeWork",
+   "CreativeWork",
+   "Question"
+  ],
+  [
+   "AcceptAction",
+   "Thing>Action>OrganizeAction>AllocateAction>AcceptAction",
+   1,
+   "Action>OrganizeAction>AllocateAction",
+   "Action>OrganizeAction>AllocateAction",
+   "RejectAction"
+  ],
+  [
+   "VideoGame",
+   "Thing>CreativeWork>Game>VideoGame",
+   1,
+   "Action>ControlAction",
+   "CreativeWork>Game",
+   "PlayGameAction"
+  ],
+  [
+   "MediaGallery",
+   "Thing>CreativeWork>WebPage>CollectionPage>MediaGallery",
+   1,
+   "CreativeWork>WebPage>CollectionPage",
+   "CreativeWork>WebPage>CollectionPage",
+   "HealthTopicContent"
+  ],
+  [
+   "GenderType",
+   "Thing>Intangible>Enumeration>GenderType",
+   1,
+   "Event>DanceEvent",
+   "Intangible>Enumeration",
+   "WPHeader"
+  ],
+  [
+   "CheckInAction",
+   "Thing>Action>InteractAction>CommunicateAction>CheckInAction",
+   1,
+   "Action>InteractAction>RegisterAction",
+   "Action>InteractAction>CommunicateAction",
+   "CheckOutAction"
+  ],
+  [
+   "BuyAction",
+   "Thing>Action>TradeAction>BuyAction",
+   1,
+   "Action>TransferAction",
+   "Action>TradeAction",
+   "RentAction"
+  ],
+  [
+   "OfferForPurchase",
+   "Thing>Intangible>Offer>OfferForPurchase",
+   1,
+   "Intangible>Offer",
+   "Intangible>Offer",
+   "Reservation"
+  ],
+  [
+   "PostalCodeRangeSpecification",
+   "Thing>Intangible>StructuredValue>PostalCodeRangeSpecification",
+   0,
+   "Intangible>DefinedTerm",
+   "Intangible>StructuredValue",
+   "MonetaryAmount"
+  ],
+  [
+   "EntertainmentBusiness",
+   "Thing>Organization>LocalBusiness>EntertainmentBusiness",
+   0,
+   "Event>TheaterEvent",
+   "Organization>LocalBusiness",
+   "AdultEntertainment"
+  ],
+  [
+   "LoginAction",
+   "Thing>Action>ControlAction>LoginAction",
+   1,
+   "Action>ControlAction",
+   "Action>ControlAction",
+   "AuthenticateAction"
+  ],
+  [
+   "ItemAvailability",
+   "Thing>Intangible>Enumeration>ItemAvailability",
+   0,
+   "Intangible>MenuItem",
+   "Intangible>Enumeration",
+   "OfferItemCondition"
+  ],
+  [
+   "Reservoir",
+   "Thing>Place>Landform>BodyOfWater>Reservoir",
+   0,
+   "Place>Landform>BodyOfWater",
+   "Place>Landform>BodyOfWater",
+   "Canal"
+  ],
+  [
+   "MedicalCode",
+   "Thing>Intangible>DefinedTerm>CategoryCode>MedicalCode",
+   0,
+   "Organization>MedicalOrganization",
+   "Organization>MedicalOrganization",
+   "PhysiciansOffice"
+  ],
+  [
+   "ReturnAction",
+   "Thing>Action>TransferAction>ReturnAction",
+   0,
+   "Action>UpdateAction",
+   "Action>TransferAction",
+   "ReplaceAction"
+  ],
+  [
+   "DrugPrescriptionStatus",
+   "Thing>Intangible>Enumeration>MedicalEnumeration>DrugPrescriptionStatus",
+   0,
+   "Intangible>HealthPlanFormulary",
+   "Intangible>Enumeration>MedicalEnumeration",
+   "HealthPlanFormulary"
+  ],
+  [
+   "AMRadioChannel",
+   "Thing>Intangible>BroadcastChannel>RadioChannel>AMRadioChannel",
+   1,
+   "Event>MusicEvent",
+   "Organization>LocalBusiness>SelfStorage",
+   "FMRadioChannel"
+  ],
+  [
+   "WebPage",
+   "Thing>CreativeWork>WebPage",
+   0,
+   "CreativeWork",
+   "CreativeWork",
+   "HealthTopicContent"
+  ],
+  [
+   "Newspaper",
+   "Thing>CreativeWork>CreativeWorkSeries>Periodical>Newspaper",
+   0,
+   "CreativeWork>PublicationIssue",
+   "CreativeWork>Article>NewsArticle",
+   "Periodical"
+  ],
+  [
+   "ReturnMethodEnumeration",
+   "Thing>Intangible>Enumeration>ReturnMethodEnumeration",
+   0,
+   "Intangible>MerchantReturnPolicy",
+   "Intangible>Enumeration",
+   "RefundTypeEnumeration"
+  ],
+  [
+   "Audience",
+   "Thing>Intangible>Audience",
+   0,
+   "Action",
+   "CreativeWork",
+   "ReviewAction"
+  ],
+  [
+   "WriteAction",
+   "Thing>Action>CreateAction>WriteAction",
+   0,
+   "Action>PlayAction",
+   "Action>CreateAction",
+   "ShareAction"
+  ],
+  [
+   "ComicIssue",
+   "Thing>CreativeWork>PublicationIssue>ComicIssue",
+   0,
+   "CreativeWork>PublicationVolume",
+   "CreativeWork>CreativeWorkSeries",
+   "ComicSeries"
+  ],
+  [
+   "OfficeEquipmentStore",
+   "Thing>Organization>LocalBusiness>Store>OfficeEquipmentStore",
+   1,
+   "Organization>OnlineBusiness>OnlineStore",
+   "Organization>LocalBusiness>SelfStorage",
+   "SelfStorage"
+  ],
+  [
+   "BoatReservation",
+   "Thing>Intangible>Reservation>BoatReservation",
+   1,
+   "Intangible>Reservation",
+   "Intangible>Reservation",
+   "BusReservation"
+  ],
+  [
+   "CommentAction",
+   "Thing>Action>InteractAction>CommunicateAction>CommentAction",
+   0,
+   "Action>AssessAction>ReviewAction",
+   "Action>AssessAction>ReactAction",
+   "ShareAction"
+  ],
+  [
+   "OrganizeAction",
+   "Thing>Action>OrganizeAction",
+   0,
+   "Action",
+   "Action",
+   "AssignAction"
+  ],
+  [
+   "EventStatusType",
+   "Thing>Intangible>Enumeration>StatusEnumeration>EventStatusType",
+   1,
+   "Event>ExhibitionEvent",
+   "Intangible>Enumeration>RsvpResponseType",
+   "StatusEnumeration"
+  ],
+  [
+   "VoteAction",
+   "Thing>Action>AssessAction>ChooseAction>VoteAction",
+   0,
+   "Action>AssessAction>ReactAction",
+   "Action>AssessAction>ReactAction",
+   "AchieveAction"
+  ],
+  [
+   "TypeAndQuantityNode",
+   "Thing>Intangible>StructuredValue>TypeAndQuantityNode",
+   1,
+   "Intangible>FinancialIncentive",
+   "Intangible>StructuredValue",
+   "WarrantyPromise"
+  ],
+  [
+   "TravelAction",
+   "Thing>Action>MoveAction>TravelAction",
+   0,
+   "Action>MoveAction",
+   "Action>MoveAction",
+   "DepartAction"
+  ],
+  [
+   "EnvironmentalProductDeclaration",
+   "Thing>CreativeWork>Certification>EnvironmentalProductDeclaration",
+   0,
+   "CreativeWork>Certification",
+   "Intangible>StructuredValue",
+   "EnergyConsumptionDetails"
+  ],
+  [
+   "AutomotiveBusiness",
+   "Thing>Organization>LocalBusiness>AutomotiveBusiness",
+   0,
+   "Organization>OnlineBusiness",
+   "Organization>LocalBusiness",
+   "MotorcycleRepair"
+  ],
+  [
+   "OpeningHoursSpecification",
+   "Thing>Intangible>StructuredValue>OpeningHoursSpecification",
+   1,
+   "Intangible>Schedule",
+   "Intangible>StructuredValue",
+   "LocationFeatureSpecification"
+  ],
+  [
+   "EducationalOrganization",
+   "Thing>Place>CivicStructure>EducationalOrganization",
+   0,
+   "Organization>Corporation",
+   "Organization>Corporation",
+   "SearchRescueOrganization"
+  ],
+  [
+   "QAPage",
+   "Thing>CreativeWork>WebPage>QAPage",
+   1,
+   "CreativeWork>Comment",
+   "CreativeWork>Comment",
+   "HealthTopicContent"
+  ],
+  [
+   "DeliveryMethod",
+   "Thing>Intangible>Enumeration>DeliveryMethod",
+   0,
+   "Intangible>PaymentMethod",
+   "Intangible>PaymentMethod",
+   "BusinessFunction"
+  ],
+  [
+   "AnalysisNewsArticle",
+   "Thing>CreativeWork>Article>NewsArticle>AnalysisNewsArticle",
+   1,
+   "CreativeWork>Article>NewsArticle",
+   "CreativeWork>Article>NewsArticle",
+   "ReportageNewsArticle"
+  ],
+  [
+   "Specialty",
+   "Thing>Intangible>Enumeration>Specialty",
+   0,
+   "Action>AchieveAction",
+   "CreativeWork>Comment",
+   "Occupation"
+  ],
+  [
+   "SportsActivityLocation",
+   "Thing>Organization>LocalBusiness>SportsActivityLocation",
+   0,
+   "Place>LandmarksOrHistoricalBuildings",
+   "Place>CivicStructure",
+   "Waterfall"
+  ],
+  [
+   "RadioClip",
+   "Thing>CreativeWork>Clip>RadioClip",
+   0,
+   "Event>MusicEvent",
+   "CreativeWork>Clip",
+   "Clip"
+  ],
+  [
+   "OperatingSystem",
+   "Thing>CreativeWork>SoftwareApplication>OperatingSystem",
+   0,
+   "Organization>LibrarySystem",
+   "Intangible>Service",
+   "HealthPlanFormulary"
+  ],
+  [
+   "SearchResultsPage",
+   "Thing>CreativeWork>WebPage>SearchResultsPage",
+   1,
+   "Event>ConferenceEvent",
+   "Event>ConferenceEvent",
+   "ProfilePage"
+  ],
+  [
+   "MedicalAudienceType",
+   "Thing>Intangible>Enumeration>MedicalEnumeration>MedicalAudienceType",
+   0,
+   "CreativeWork>WebPage>MedicalWebPage",
+   "Intangible>Enumeration>MedicalEnumeration",
+   "MedicalObservationalStudyDesign"
+  ],
+  [
+   "CriticReview",
+   "Thing>CreativeWork>Review>CriticReview",
+   1,
+   "CreativeWork>MediaReviewItem",
+   "CreativeWork>Review",
+   "MediaReviewItem"
+  ],
+  [
+   "OrderItem",
+   "Thing>Intangible>StructuredValue>OrderItem",
+   0,
+   "Intangible>Order",
+   "Intangible>Order",
+   "WarrantyPromise"
+  ],
+  [
+   "GovernmentService",
+   "Thing>Intangible>Service>GovernmentService",
+   1,
+   "Organization>GovernmentOrganization",
+   "Organization>GovernmentOrganization",
+   "GovernmentOrganization"
+  ],
+  [
+   "RadioChannel",
+   "Thing>Intangible>BroadcastChannel>RadioChannel",
+   0,
+   "Event>CourseInstance",
+   "CreativeWork>Episode",
+   "BroadcastChannel"
+  ],
+  [
+   "DigitalPlatformEnumeration",
+   "Thing>Intangible>Enumeration>DigitalPlatformEnumeration",
+   0,
+   "Intangible>ConstraintNode",
+   "Intangible>Enumeration",
+   "MediaEnumeration"
+  ],
+  [
+   "Rating",
+   "Thing>Intangible>Rating",
+   0,
+   "CreativeWork",
+   "Intangible",
+   "MemberProgramTier"
+  ],
+  [
+   "ItemListOrderType",
+   "Thing>Intangible>Enumeration>ItemListOrderType",
+   0,
+   "Intangible>ItemList",
+   "Intangible>Enumeration",
+   "BookSeries"
+  ],
+  [
+   "ApartmentComplex",
+   "Thing>Place>Residence>ApartmentComplex",
+   1,
+   "Event>SocialEvent",
+   "Place>Residence",
+   "SingleFamilyResidence"
+  ],
+  [
+   "AccountingService",
+   "Thing>Organization>LocalBusiness>FinancialService>AccountingService",
+   1,
+   "Organization>Corporation",
+   "Intangible>Service>FinancialProduct",
+   "ProfessionalService"
+  ],
+  [
+   "SportsTeam",
+   "Thing>Organization>SportsOrganization>SportsTeam",
+   1,
+   "Event>SportsEvent",
+   "Organization>Corporation",
+   "Corporation"
+  ],
+  [
+   "ArchiveOrganization",
+   "Thing>Organization>LocalBusiness>ArchiveOrganization",
+   1,
+   "Organization>NewsMediaOrganization",
+   "Organization>NewsMediaOrganization",
+   "AdministrativeArea"
+  ],
+  [
+   "PaymentChargeSpecification",
+   "Thing>Intangible>StructuredValue>PriceSpecification>PaymentChargeSpecification",
+   0,
+   "Intangible>PaymentMethod",
+   "Intangible>PaymentMethod",
+   "PaymentCard"
+  ],
+  [
+   "LegalValueLevel",
+   "Thing>Intangible>Enumeration>LegalValueLevel",
+   0,
+   "Intangible>ActionAccessSpecification",
+   "Intangible>Enumeration",
+   "LegalForceStatus"
+  ],
+  [
+   "FireStation",
+   "Thing>Place>CivicStructure>FireStation",
+   0,
+   "Organization>SearchRescueOrganization",
+   "Organization>SearchRescueOrganization",
+   "SearchRescueOrganization"
+  ],
+  [
+   "WebPageElement",
+   "Thing>CreativeWork>WebPageElement",
+   0,
+   "CreativeWork",
+   "CreativeWork",
+   "MedicalWebPage"
+  ],
+  [
+   "DanceGroup",
+   "Thing>Organization>PerformingGroup>DanceGroup",
+   0,
+   "Event>DanceEvent",
+   "Place>CivicStructure",
+   "Waterfall"
+  ],
+  [
+   "VisualArtwork",
+   "Thing>CreativeWork>VisualArtwork",
+   0,
+   "Event",
+   "CreativeWork",
+   "CoverArt"
+  ],
+  [
+   "ResetPasswordAction",
+   "Thing>Action>ControlAction>ResetPasswordAction",
+   1,
+   "Action>ControlAction",
+   "Action>ControlAction",
+   "AuthenticateAction"
+  ],
+  [
+   "BusTrip",
+   "Thing>Intangible>Trip>BusTrip",
+   1,
+   "Event>BusinessEvent",
+   "Organization>LocalBusiness",
+   "TrainTrip"
+  ],
+  [
+   "FoodEstablishmentReservation",
+   "Thing>Intangible>Reservation>FoodEstablishmentReservation",
+   1,
+   "Intangible>Reservation",
+   "Intangible>Reservation",
+   "Reservation"
+  ],
+  [
+   "Apartment",
+   "Thing>Place>Accommodation>Apartment",
+   0,
+   "Place>Accommodation",
+   "Place>Accommodation",
+   "FloorPlan"
+  ],
+  [
+   "ReviewNewsArticle",
+   "Thing>CreativeWork>Review>CriticReview>ReviewNewsArticle",
+   1,
+   "CreativeWork>MediaReviewItem",
+   "CreativeWork>Article>NewsArticle",
+   "NewsArticle"
+  ],
+  [
+   "LiquorStore",
+   "Thing>Organization>LocalBusiness>Store>LiquorStore",
+   0,
+   "Organization>OnlineBusiness>OnlineStore",
+   "Organization>LocalBusiness>Store",
+   "BoatTerminal"
+  ],
+  [
+   "MusicRelease",
+   "Thing>CreativeWork>MusicPlaylist>MusicRelease",
+   0,
+   "Event>MusicEvent",
+   "CreativeWork>MusicRecording",
+   "MusicAlbumReleaseType"
+  ],
+  [
+   "RadioBroadcastService",
+   "Thing>Intangible>Service>BroadcastService>RadioBroadcastService",
+   1,
+   "Event>DeliveryEvent",
+   "CreativeWork>Episode>RadioEpisode",
+   "TVSeason"
+  ],
+  [
+   "TVEpisode",
+   "Thing>CreativeWork>Episode>TVEpisode",
+   1,
+   "Event>DeliveryEvent",
+   "CreativeWork>Episode",
+   "RadioEpisode"
+  ],
+  [
+   "IgnoreAction",
+   "Thing>Action>AssessAction>IgnoreAction",
+   0,
+   "Action>AssessAction",
+   "Action>AssessAction",
+   "DislikeAction"
+  ],
+  [
+   "ConfirmAction",
+   "Thing>Action>InteractAction>CommunicateAction>InformAction>ConfirmAction",
+   1,
+   "Action>OrganizeAction>PlanAction>CancelAction",
+   "Action>OrganizeAction>PlanAction>CancelAction",
+   "CancelAction"
+  ],
+  [
+   "MedicalSpecialty",
+   "Thing>Intangible>Enumeration>MedicalEnumeration>MedicalSpecialty",
+   0,
+   "Organization>MedicalOrganization",
+   "Intangible>Enumeration>MedicalEnumeration",
+   "InfectiousAgentClass"
+  ],
+  [
+   "Quiz",
+   "Thing>CreativeWork>LearningResource>Quiz",
+   0,
+   "Event>EducationEvent",
+   "CreativeWork>Comment",
+   "Corporation"
+  ],
+  [
+   "ListenAction",
+   "Thing>Action>ConsumeAction>ListenAction",
+   0,
+   "Action>ConsumeAction",
+   "Action>ConsumeAction",
+   "FMRadioChannel"
+  ],
+  [
+   "ListItem",
+   "Thing>Intangible>ListItem",
+   0,
+   "CreativeWork",
+   "CreativeWork",
+   "Enumeration"
+  ],
+  [
+   "DiagnosticLab",
+   "Thing>Organization>MedicalOrganization>DiagnosticLab",
+   0,
+   "Organization>MedicalOrganization",
+   "Organization>LocalBusiness",
+   "MedicalClinic"
+  ],
+  [
+   "ExchangeRateSpecification",
+   "Thing>Intangible>StructuredValue>ExchangeRateSpecification",
+   1,
+   "Intangible>PropertyValueSpecification",
+   "Intangible>StructuredValue",
+   "ReservationStatusType"
+  ],
+  [
+   "MiddleSchool",
+   "Thing>Place>CivicStructure>EducationalOrganization>MiddleSchool",
+   0,
+   "Event>ChildrensEvent",
+   "Place>AdministrativeArea>SchoolDistrict",
+   "Continent"
+  ],
+  [
+   "WPAdBlock",
+   "Thing>CreativeWork>WebPageElement>WPAdBlock",
+   0,
+   "Event>SaleEvent",
+   "CreativeWork>WebPageElement",
+   "WPHeader"
+  ],
+  [
+   "LegalService",
+   "Thing>Organization>LocalBusiness>LegalService",
+   1,
+   "Organization>WorkersUnion",
+   "Organization>LocalBusiness",
+   "GeospatialGeometry"
+  ],
+  [
+   "EnergyStarEnergyEfficiencyEnumeration",
+   "Thing>Intangible>Enumeration>EnergyEfficiencyEnumeration>EnergyStarEnergyEfficiencyEnumeration",
+   0,
+   "Intangible>EnergyConsumptionDetails",
+   "Intangible>Enumeration>EnergyEfficiencyEnumeration",
+   "ProgramMembership"
+  ],
+  [
+   "MedicalAudience",
+   "Thing>Intangible>Audience>MedicalAudience",
+   1,
+   "Organization>OnlineBusiness",
+   "CreativeWork>WebPage",
+   "MedicalWebPage"
+  ],
+  [
+   "PhysicalActivityCategory",
+   "Thing>Intangible>Enumeration>PhysicalActivityCategory",
+   0,
+   "Event>SportsEvent",
+   "Intangible>Enumeration",
+   "MedicalDevicePurpose"
+  ],
+  [
+   "RepaymentSpecification",
+   "Thing>Intangible>StructuredValue>RepaymentSpecification",
+   1,
+   "Intangible>PropertyValueSpecification",
+   "Intangible>StructuredValue",
+   "FinancialService"
+  ],
+  [
+   "Report",
+   "Thing>CreativeWork>Article>Report",
+   0,
+   "Organization>GovernmentOrganization",
+   "Organization>GovernmentOrganization",
+   "Manuscript"
+  ],
+  [
+   "DefinedTermSet",
+   "Thing>CreativeWork>DefinedTermSet",
+   0,
+   "Intangible",
+   "Intangible",
+   "AlignmentObject"
+  ],
+  [
+   "BankAccount",
+   "Thing>Intangible>Service>FinancialProduct>BankAccount",
+   1,
+   "Action>TradeAction>TipAction",
+   "Intangible>Service>FinancialProduct",
+   "DepositAccount"
+  ],
+  [
+   "ComicStory",
+   "Thing>CreativeWork>ComicStory",
+   0,
+   "CreativeWork",
+   "CreativeWork",
+   "ShortStory"
+  ],
+  [
+   "BedType",
+   "Thing>Intangible>Enumeration>QualitativeValue>BedType",
+   0,
+   "Place>Accommodation>Suite",
+   "Intangible>BedDetails",
+   "BedDetails"
+  ],
+  [
+   "RentalCarReservation",
+   "Thing>Intangible>Reservation>RentalCarReservation",
+   1,
+   "Intangible>Reservation",
+   "Intangible>Reservation",
+   "TaxiReservation"
+  ],
+  [
+   "AggregateRating",
+   "Thing>Intangible>Rating>AggregateRating",
+   1,
+   "CreativeWork>DataCatalog",
+   "Intangible>Rating",
+   "ReservationPackage"
+  ],
+  [
+   "TaxiService",
+   "Thing>Intangible>Service>TaxiService",
+   1,
+   "Organization>Airline",
+   "Intangible>Service",
+   "CarUsageType"
+  ],
+  [
+   "WinAction",
+   "Thing>Action>AchieveAction>WinAction",
+   0,
+   "Action>AchieveAction",
+   "Action>AchieveAction",
+   "LoseAction"
+  ],
+  [
+   "NightClub",
+   "Thing>Organization>LocalBusiness>EntertainmentBusiness>NightClub",
+   0,
+   "Event>DanceEvent",
+   "Organization>LocalBusiness>EntertainmentBusiness",
+   "AdultEntertainment"
+  ],
+  [
+   "MedicalScholarlyArticle",
+   "Thing>CreativeWork>Article>ScholarlyArticle>MedicalScholarlyArticle",
+   1,
+   "Organization>MedicalOrganization",
+   "CreativeWork>WebPageElement>WPHeader",
+   "MedicalWebPage"
+  ],
+  [
+   "ItemList",
+   "Thing>Intangible>ItemList",
+   0,
+   "CreativeWork",
+   "CreativeWork",
+   "HealthTopicContent"
+  ],
+  [
+   "QualitativeValue",
+   "Thing>Intangible>Enumeration>QualitativeValue",
+   0,
+   "Intangible>PropertyValueSpecification",
+   "Intangible>StructuredValue",
+   "BodyMeasurementTypeEnumeration"
+  ],
+  [
+   "Optician",
+   "Thing>Organization>LocalBusiness>MedicalBusiness>Optician",
+   0,
+   "Organization>OnlineBusiness>OnlineStore",
+   "Organization>LocalBusiness>Store",
+   "Pharmacy"
+  ],
+  [
+   "EndorseAction",
+   "Thing>Action>AssessAction>ReactAction>EndorseAction",
+   0,
+   "Action>FindAction>CheckAction",
+   "Action>TradeAction>OrderAction",
+   "ControlAction"
+  ],
+  [
+   "AllocateAction",
+   "Thing>Action>OrganizeAction>AllocateAction",
+   0,
+   "Action>PlayAction",
+   "Action>OrganizeAction",
+   "AssignAction"
+  ],
+  [
+   "PaymentStatusType",
+   "Thing>Intangible>Enumeration>StatusEnumeration>PaymentStatusType",
+   0,
+   "Intangible>Invoice",
+   "Intangible>StructuredValue>PriceSpecification",
+   "PaymentMethod"
+  ],
+  [
+   "HousePainter",
+   "Thing>Organization>LocalBusiness>HomeAndConstructionBusiness>HousePainter",
+   0,
+   "Organization>Corporation",
+   "Organization>LocalBusiness>DryCleaningOrLaundry",
+   "DryCleaningOrLaundry"
+  ],
+  [
+   "EventReservation",
+   "Thing>Intangible>Reservation>EventReservation",
+   1,
+   "Event>PerformingArtsEvent",
+   "Intangible>Reservation",
+   "Reservation"
+  ],
+  [
+   "ContactPage",
+   "Thing>CreativeWork>WebPage>ContactPage",
+   1,
+   "Event>ConferenceEvent",
+   "Event>ConferenceEvent",
+   "CheckoutPage"
+  ],
+  [
+   "TradeAction",
+   "Thing>Action>TradeAction",
+   0,
+   "Action",
+   "Action",
+   "RentAction"
+  ],
+  [
+   "MusicReleaseFormatType",
+   "Thing>Intangible>Enumeration>MusicReleaseFormatType",
+   0,
+   "Event>MusicEvent",
+   "CreativeWork>MusicRecording",
+   "MusicAlbumReleaseType"
+  ],
+  [
+   "WearAction",
+   "Thing>Action>ConsumeAction>UseAction>WearAction",
+   0,
+   "Action>PlayAction>PerformAction",
+   "Action>ConsumeAction>UseAction",
+   "Residence"
+  ],
+  [
+   "ShoppingCenter",
+   "Thing>Organization>LocalBusiness>ShoppingCenter",
+   0,
+   "Organization>OnlineBusiness",
+   "Organization>LocalBusiness",
+   "Pharmacy"
+  ],
+  [
+   "TouristTrip",
+   "Thing>Intangible>Trip>TouristTrip",
+   1,
+   "Place>TouristDestination",
+   "Place>TouristDestination",
+   "Reservation"
+  ],
+  [
+   "BroadcastService",
+   "Thing>Intangible>Service>BroadcastService",
+   1,
+   "Event>DeliveryEvent",
+   "CreativeWork>TVSeason",
+   "TVSeason"
+  ],
+  [
+   "HotelRoom",
+   "Thing>Place>Accommodation>Room>HotelRoom",
+   1,
+   "Place>Accommodation>Room",
+   "Place>Accommodation>Room",
+   "Room"
+  ],
+  [
+   "PhysicalExam",
+   "Thing>Intangible>Enumeration>MedicalEnumeration>PhysicalExam",
+   0,
+   "Organization>MedicalOrganization",
+   "Organization>LocalBusiness>MedicalBusiness",
+   "Patient"
+  ],
+  [
+   "CreativeWorkSeries",
+   "Thing>CreativeWork>CreativeWorkSeries",
+   1,
+   "CreativeWork",
+   "CreativeWork",
+   "HyperToc"
+  ],
+  [
+   "GiveAction",
+   "Thing>Action>TransferAction>GiveAction",
+   1,
+   "Action>TransferAction",
+   "Action>TransferAction",
+   "SendAction"
+  ],
+  [
+   "WPSideBar",
+   "Thing>CreativeWork>WebPageElement>WPSideBar",
+   0,
+   "CreativeWork>WebPageElement",
+   "CreativeWork>WebPageElement",
+   "WPHeader"
+  ],
+  [
+   "MobilePhoneStore",
+   "Thing>Organization>LocalBusiness>Store>MobilePhoneStore",
+   1,
+   "Organization>OnlineBusiness>OnlineStore",
+   "Organization>LocalBusiness>Store",
+   "MotorcycleRepair"
+  ],
+  [
+   "BookFormatType",
+   "Thing>Intangible>Enumeration>BookFormatType",
+   0,
+   "Event>LiteraryEvent",
+   "CreativeWork>WebPageElement",
+   "WPHeader"
+  ],
+  [
+   "Project",
+   "Thing>Organization>Project",
+   1,
+   "Organization",
+   "Intangible",
+   "BusinessEntityType"
+  ],
+  [
+   "TVClip",
+   "Thing>CreativeWork>Clip>TVClip",
+   0,
+   "Event>ScreeningEvent",
+   "CreativeWork>Clip",
+   "Clip"
+  ],
+  [
+   "TheaterGroup",
+   "Thing>Organization>PerformingGroup>TheaterGroup",
+   0,
+   "Organization>PerformingGroup",
+   "Organization>PerformingGroup",
+   "PerformingGroup"
+  ],
+  [
+   "OfferShippingDetails",
+   "Thing>Intangible>StructuredValue>OfferShippingDetails",
+   0,
+   "Intangible>Demand",
+   "Intangible>StructuredValue",
+   "ShippingDeliveryTime"
+  ],
+  [
+   "AskAction",
+   "Thing>Action>InteractAction>CommunicateAction>AskAction",
+   1,
+   "Action>SearchAction",
+   "Action>InteractAction>CommunicateAction",
+   "ReplyAction"
+  ],
+  [
+   "GeoCoordinates",
+   "Thing>Intangible>StructuredValue>GeoCoordinates",
+   0,
+   "Place>LandmarksOrHistoricalBuildings",
+   "Place>CivicStructure",
+   "SeaBodyOfWater"
+  ],
+  [
+   "HowToSupply",
+   "Thing>Intangible>ListItem>HowToItem>HowToSupply",
+   0,
+   "Action>ConsumeAction>UseAction",
+   "Action>ConsumeAction>UseAction",
+   "ActionAccessSpecification"
+  ],
+  [
+   "FulfillmentTypeEnumeration",
+   "Thing>Intangible>Enumeration>FulfillmentTypeEnumeration",
+   0,
+   "Event>DeliveryEvent",
+   "Intangible>Service",
+   "OnlineMarketplace"
+  ],
+  [
+   "OrganizationRole",
+   "Thing>Intangible>Role>OrganizationRole",
+   1,
+   "Action>ControlAction",
+   "Intangible>Role",
+   "Role"
+  ],
+  [
+   "BackgroundNewsArticle",
+   "Thing>CreativeWork>Article>NewsArticle>BackgroundNewsArticle",
+   1,
+   "CreativeWork>Article>NewsArticle",
+   "CreativeWork>Article>NewsArticle",
+   "NewsArticle"
+  ],
+  [
+   "ReadAction",
+   "Thing>Action>ConsumeAction>ReadAction",
+   0,
+   "Action>ConsumeAction",
+   "Action>ConsumeAction",
+   "DrinkAction"
+  ],
+  [
+   "Review",
+   "Thing>CreativeWork>Review",
+   0,
+   "Event",
+   "CreativeWork",
+   "ContactPoint"
+  ],
+  [
+   "DrugPregnancyCategory",
+   "Thing>Intangible>Enumeration>MedicalEnumeration>DrugPregnancyCategory",
+   0,
+   "Intangible>HealthPlanFormulary",
+   "Intangible>Enumeration>MedicalEnumeration",
+   "MedicalDevicePurpose"
+  ],
+  [
+   "TextDigitalDocument",
+   "Thing>CreativeWork>DigitalDocument>TextDigitalDocument",
+   0,
+   "CreativeWork>DigitalDocument",
+   "CreativeWork>DigitalDocument",
+   "Manuscript"
+  ],
+  [
+   "EducationalOccupationalCredential",
+   "Thing>CreativeWork>Credential>EducationalOccupationalCredential",
+   1,
+   "CreativeWork>Credential",
+   "Intangible>Service",
+   "Chapter"
+  ],
+  [
+   "Offer",
+   "Thing>Intangible>Offer",
+   0,
+   "Intangible",
+   "Intangible",
+   "Reservation"
+  ],
+  [
+   "SellAction",
+   "Thing>Action>TradeAction>SellAction",
+   1,
+   "Action>TradeAction",
+   "Action>TradeAction",
+   "RentAction"
+  ],
+  [
+   "DataDownload",
+   "Thing>CreativeWork>MediaObject>DataDownload",
+   0,
+   "CreativeWork>DataCatalog",
+   "CreativeWork>DataCatalog",
+   "DataCatalog"
+  ],
+  [
+   "MediaManipulationRatingEnumeration",
+   "Thing>Intangible>Enumeration>MediaManipulationRatingEnumeration",
+   0,
+   "CreativeWork>MediaReviewItem",
+   "CreativeWork>MediaObject",
+   "IPTCDigitalSourceEnumeration"
+  ],
+  [
+   "CertificationStatusEnumeration",
+   "Thing>Intangible>Enumeration>CertificationStatusEnumeration",
+   0,
+   "Intangible>FinancialIncentive",
+   "Intangible>Enumeration",
+   "StatusEnumeration"
+  ],
+  [
+   "RadioSeason",
+   "Thing>CreativeWork>CreativeWorkSeason>RadioSeason",
+   0,
+   "Event>PublicationEvent",
+   "CreativeWork>TVSeason",
+   "TVSeason"
+  ],
+  [
+   "QuantitativeValueDistribution",
+   "Thing>Intangible>StructuredValue>QuantitativeValueDistribution",
+   0,
+   "Event>SocialEvent",
+   "Intangible>Enumeration",
+   "PoliticalParty"
+  ],
+  [
+   "LocalBusiness",
+   "Thing>Organization>LocalBusiness",
+   1,
+   "Organization",
+   "Organization",
+   "RealEstateListing"
+  ],
+  [
+   "FoodService",
+   "Thing>Intangible>Service>FoodService",
+   1,
+   "Organization>NewsMediaOrganization",
+   "Organization>LocalBusiness",
+   "Mountain"
+  ],
+  [
+   "PlayAction",
+   "Thing>Action>PlayAction",
+   1,
+   "Action",
+   "Action",
+   "RegisterAction"
+  ],
+  [
+   "DiscoverAction",
+   "Thing>Action>FindAction>DiscoverAction",
+   0,
+   "Action>ConsumeAction",
+   "Action>ConsumeAction",
+   "MarryAction"
+  ],
+  [
+   "InformAction",
+   "Thing>Action>InteractAction>CommunicateAction>InformAction",
+   0,
+   "Action>AssessAction>ReactAction",
+   "Action>OrganizeAction>AllocateAction",
+   "InstantaneousEvent"
+  ],
+  [
+   "GameServerStatus",
+   "Thing>Intangible>Enumeration>StatusEnumeration>GameServerStatus",
+   0,
+   "Event>TheaterEvent",
+   "Organization>LocalBusiness>SelfStorage",
+   "OnlineMarketplace"
+  ],
+  [
+   "Comment",
+   "Thing>CreativeWork>Comment",
+   1,
+   "CreativeWork",
+   "CreativeWork",
+   "InteractionCounter"
+  ],
+  [
+   "AboutPage",
+   "Thing>CreativeWork>WebPage>AboutPage",
+   1,
+   "Event>BusinessEvent",
+   "CreativeWork>WebPage",
+   "ProfilePage"
+  ],
+  [
+   "HVACBusiness",
+   "Thing>Organization>LocalBusiness>HomeAndConstructionBusiness>HVACBusiness",
+   0,
+   "Organization>Corporation",
+   "Organization>LocalBusiness>FinancialService",
+   "FinancialService"
+  ],
+  [
+   "SizeSpecification",
+   "Thing>Intangible>Enumeration>QualitativeValue>SizeSpecification",
+   0,
+   "Intangible>DefinedTerm",
+   "Intangible>StructuredValue>PriceSpecification",
+   "WearableSizeGroupEnumeration"
+  ],
+  [
+   "OwnershipInfo",
+   "Thing>Intangible>StructuredValue>OwnershipInfo",
+   1,
+   "Intangible>Property",
+   "Intangible>StructuredValue",
+   "WarrantyPromise"
+  ],
+  [
+   "TechArticle",
+   "Thing>CreativeWork>Article>TechArticle",
+   1,
+   "CreativeWork>HowToTip",
+   "CreativeWork>Article",
+   "Recipe"
+  ],
+  [
+   "StatisticalVariable",
+   "Thing>Intangible>ConstraintNode>StatisticalVariable",
+   1,
+   "Intangible>StatisticalPopulation",
+   "Intangible>StatisticalPopulation",
+   "StatisticalPopulation"
+  ],
+  [
+   "MoneyTransfer",
+   "Thing>Action>TransferAction>MoneyTransfer",
+   0,
+   "Action>MoveAction",
+   "Action>TransferAction",
+   "RentAction"
+  ],
+  [
+   "EducationalOccupationalProgram",
+   "Thing>Intangible>EducationalOccupationalProgram",
+   0,
+   "CreativeWork",
+   "Intangible",
+   "Play"
+  ],
+  [
+   "MedicalStudyStatus",
+   "Thing>Intangible>Enumeration>MedicalEnumeration>MedicalStudyStatus",
+   0,
+   "Event>EducationEvent",
+   "Intangible>Enumeration>MedicalEnumeration",
+   "MedicalObservationalStudyDesign"
+  ],
+  [
+   "OnlineBusiness",
+   "Thing>Organization>OnlineBusiness",
+   1,
+   "Organization",
+   "Intangible",
+   "VirtualLocation"
+  ],
+  [
+   "PreOrderAction",
+   "Thing>Action>TradeAction>PreOrderAction",
+   0,
+   "Action>TradeAction",
+   "Action>TradeAction",
+   "OrderAction"
+  ],
+  [
+   "LakeBodyOfWater",
+   "Thing>Place>Landform>BodyOfWater>LakeBodyOfWater",
+   0,
+   "Place>Landform>BodyOfWater",
+   "Place>Landform>BodyOfWater",
+   "SeaBodyOfWater"
+  ],
+  [
+   "AssessAction",
+   "Thing>Action>AssessAction",
+   1,
+   "Action",
+   "Action",
+   "ReactAction"
+  ],
+  [
+   "OrderStatus",
+   "Thing>Intangible>Enumeration>StatusEnumeration>OrderStatus",
+   0,
+   "Intangible>PropertyValueSpecification",
+   "Intangible>Enumeration>StatusEnumeration",
+   "ReservationStatusType"
+  ],
+  [
+   "TakeAction",
+   "Thing>Action>TransferAction>TakeAction",
+   1,
+   "Action>TransferAction",
+   "Action>TransferAction",
+   "ReceiveAction"
+  ],
+  [
+   "TieAction",
+   "Thing>Action>AchieveAction>TieAction",
+   0,
+   "Action>AchieveAction",
+   "Action>AchieveAction",
+   "LoseAction"
+  ],
+  [
+   "WatchAction",
+   "Thing>Action>ConsumeAction>WatchAction",
+   0,
+   "Action>ConsumeAction",
+   "Action>ConsumeAction",
+   "AmpStory"
+  ],
+  [
+   "CDCPMDRecord",
+   "Thing>Intangible>StructuredValue>CDCPMDRecord",
+   0,
+   "CreativeWork>WebContent",
+   "Intangible>StructuredValue",
+   "HealthTopicContent"
+  ],
+  [
+   "PublicToilet",
+   "Thing>Place>CivicStructure>PublicToilet",
+   0,
+   "Place>Accommodation",
+   "Place>Accommodation",
+   "CampingPitch"
+  ],
+  [
+   "ContactPointOption",
+   "Thing>Intangible>Enumeration>ContactPointOption",
+   0,
+   "Intangible>EntryPoint",
+   "Intangible>Enumeration",
+   "MapCategoryType"
+  ],
+  [
+   "PurchaseType",
+   "Thing>Intangible>Enumeration>PurchaseType",
+   0,
+   "Event>SaleEvent",
+   "Intangible>Enumeration",
+   "MapCategoryType"
+  ],
+  [
+   "DiscussionForumPosting",
+   "Thing>CreativeWork>Article>SocialMediaPosting>DiscussionForumPosting",
+   0,
+   "Event>SocialEvent",
+   "CreativeWork>WebPageElement>WPHeader",
+   "OnlineMarketplace"
+  ],
+  [
+   "NoteDigitalDocument",
+   "Thing>CreativeWork>DigitalDocument>NoteDigitalDocument",
+   0,
+   "CreativeWork>DigitalDocument",
+   "CreativeWork>DigitalDocument",
+   "Manuscript"
+  ],
+  [
+   "MeetingRoom",
+   "Thing>Place>Accommodation>Room>MeetingRoom",
+   1,
+   "Place>Accommodation>Room",
+   "Place>Accommodation>Room",
+   "Room"
+  ],
+  [
+   "USNonprofitType",
+   "Thing>Intangible>Enumeration>NonprofitType>USNonprofitType",
+   1,
+   "Organization>NGO",
+   "Organization>NGO",
+   "NLNonprofitType"
+  ],
+  [
+   "GovernmentPermit",
+   "Thing>Intangible>Permit>GovernmentPermit",
+   1,
+   "Organization>GovernmentOrganization",
+   "Organization>GovernmentOrganization",
+   "Airline"
+  ],
+  [
+   "Article",
+   "Thing>CreativeWork>Article",
+   0,
+   "CreativeWork",
+   "CreativeWork",
+   "Blog"
+  ],
+  [
+   "CreditCard",
+   "Thing>Intangible>Service>FinancialProduct>LoanOrCredit>CreditCard",
+   1,
+   "Intangible>PaymentMethod",
+   "Intangible>PaymentMethod",
+   "PaymentCard"
+  ],
+  [
+   "HealthAspectEnumeration",
+   "Thing>Intangible>Enumeration>HealthAspectEnumeration",
+   1,
+   "CreativeWork>WebContent",
+   "Intangible>Enumeration",
+   "MedicalEnumeration"
+  ],
+  [
+   "HomeAndConstructionBusiness",
+   "Thing>Organization>LocalBusiness>HomeAndConstructionBusiness",
+   1,
+   "Organization>Corporation",
+   "Organization>LocalBusiness",
+   "RealEstateListing"
+  ],
+  [
+   "TextObject",
+   "Thing>CreativeWork>MediaObject>TextObject",
+   0,
+   "CreativeWork>DigitalDocument",
+   "CreativeWork>DigitalDocument",
+   "MediaObject"
+  ],
+  [
+   "InteractAction",
+   "Thing>Action>InteractAction",
+   0,
+   "Action",
+   "Action",
+   "MarryAction"
+  ],
+  [
+   "WearableSizeSystemEnumeration",
+   "Thing>Intangible>Enumeration>SizeSystemEnumeration>WearableSizeSystemEnumeration",
+   0,
+   "Intangible>DataFeedItem",
+   "Intangible>Enumeration>SizeGroupEnumeration",
+   "WearableSizeGroupEnumeration"
+  ],
+  [
+   "LegislationObject",
+   "Thing>CreativeWork>Legislation>LegislationObject",
+   1,
+   "CreativeWork>Legislation",
+   "CreativeWork>Legislation",
+   "ImageObjectSnapshot"
+  ],
+  [
+   "WebContent",
+   "Thing>CreativeWork>WebContent",
+   0,
+   "CreativeWork",
+   "CreativeWork",
+   "HealthTopicContent"
+  ],
+  [
+   "Collection",
+   "Thing>CreativeWork>Collection",
+   1,
+   "Action",
+   "CreativeWork",
+   "PaintAction"
+  ],
+  [
+   "RestrictedDiet",
+   "Thing>Intangible>Enumeration>RestrictedDiet",
+   0,
+   "Event>CourseInstance",
+   "CreativeWork>Diet",
+   "Diet"
+  ],
+  [
+   "ArriveAction",
+   "Thing>Action>MoveAction>ArriveAction",
+   0,
+   "Action>MoveAction",
+   "Action>MoveAction",
+   "DepartAction"
+  ],
+  [
+   "HowTo",
+   "Thing>CreativeWork>HowTo",
+   0,
+   "Action",
+   "CreativeWork",
+   "HowToDirection"
+  ]
+ ],
+ "bank": "schema.org 30.1 type hierarchy (all eligible types below the six roots)",
+ "provenance": {
+  "csv_sha256": "27c98363f5a79c269f936f15d2d02eaaf1808750d96e9ed2f3e583f6845760d0",
+  "url": "https://raw.githubusercontent.com/schemaorg/schemaorg/b997b3eafe57ecf1ffafee06ab64287732668dcf/data/releases/30.1/schemaorg-current-https-types.csv",
+  "items": 658,
+  "input_sha256": "1fc728832ad0884b69d7f0a2e16dd9f6661a51f5288f3eba682a7e033de63749",
+  "model": "@cf/baai/bge-m3",
+  "embedded_utc": "2026-11-30T17:44:48.394Z",
+  "batches": 28,
+  "pooling": [
+   "cls"
+  ],
+  "texts_sha256": "6d0aeecb410da7716ea98e0f5d7cfb63f16234d1e4a45402a91f82f80f7c7518",
+  "code": {
+   "commit": "1c81e65",
+   "function_sha256_all": "dd90e2ba1f1c39fe12de53626bf0d04e752d0d18515e7adb94f6bc39e1771224",
+   "runner": "Cloudflare API sandbox (tools/rbf-field/sandbox.mjs place 199)",
+   "protocol": "papers/data/rbf-field/PLACEMENT-PROTOCOL.md (commit a016691, before any placement was computed)"
+  },
+  "nulls": "199 draws per test; permutation floor 0.005"
+ }
+}

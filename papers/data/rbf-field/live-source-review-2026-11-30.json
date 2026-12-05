@@ -1,0 +1,255 @@
+{
+  "payload_sha256": "18fe8f2da9d26a6fa329588263b3fef55693b83eac58d80aeff16c1dae17a45f",
+  "run_config": {
+    "mode": "both",
+    "B": 999,
+    "default_seed": 20261130
+  },
+  "schema": {
+    "rows": 96,
+    "provenance": {
+      "manifest_sha256": "df4f2ff6b35395912f7bc70a59f695850b259bce8db281bafd97508ed85b284d",
+      "csv_sha256": "27c98363f5a79c269f936f15d2d02eaaf1808750d96e9ed2f3e583f6845760d0",
+      "urls": [
+        "https://raw.githubusercontent.com/yubi-OS/yubiOS/e7953eb2be84782a64acd1bd7c8faeeb16afc83b/papers/data/ontology-field/definitions.jsonl",
+        "https://raw.githubusercontent.com/schemaorg/schemaorg/b997b3eafe57ecf1ffafee06ab64287732668dcf/data/releases/30.1/schemaorg-current-https-types.csv"
+      ],
+      "model": "@cf/baai/bge-m3",
+      "embedded_utc": "2026-11-30T18:53:48.054Z",
+      "batches": 4,
+      "pooling": [
+        "cls"
+      ],
+      "texts_sha256": "188e850371482fceb9ab7442283674613c4320e0a3c1fdcd83ae585fbe99f600"
+    }
+  },
+  "onto": {
+    "rows": 165,
+    "provenance": {
+      "url": "https://onto-explorer.codesupreme.ai/",
+      "content_sha256": "f23a1debb1e974a27751b0a24aaffe2050acabe54069f1285ec01e5efe16ffd6",
+      "vocabularies": 12,
+      "terms": 165,
+      "concept_groups": 10,
+      "vocab_relations": [
+        [
+          "schema",
+          "foaf",
+          "overlap"
+        ],
+        [
+          "schema",
+          "dcterms",
+          "overlap"
+        ],
+        [
+          "schema",
+          "skos",
+          "complement"
+        ],
+        [
+          "schema",
+          "geo",
+          "stepup"
+        ],
+        [
+          "schema",
+          "qudt",
+          "stepup"
+        ],
+        [
+          "foaf",
+          "schema",
+          "overlap"
+        ],
+        [
+          "foaf",
+          "sioc",
+          "complement"
+        ],
+        [
+          "foaf",
+          "org",
+          "stepup"
+        ],
+        [
+          "foaf",
+          "prov",
+          "complement"
+        ],
+        [
+          "org",
+          "foaf",
+          "complement"
+        ],
+        [
+          "org",
+          "schema",
+          "overlap"
+        ],
+        [
+          "org",
+          "time",
+          "complement"
+        ],
+        [
+          "skos",
+          "dcterms",
+          "complement"
+        ],
+        [
+          "skos",
+          "dcat",
+          "complement"
+        ],
+        [
+          "skos",
+          "schema",
+          "complement"
+        ],
+        [
+          "dcterms",
+          "skos",
+          "complement"
+        ],
+        [
+          "dcterms",
+          "prov",
+          "stepup"
+        ],
+        [
+          "dcterms",
+          "odrl",
+          "stepup"
+        ],
+        [
+          "dcterms",
+          "schema",
+          "overlap"
+        ],
+        [
+          "prov",
+          "dcterms",
+          "overlap"
+        ],
+        [
+          "prov",
+          "foaf",
+          "complement"
+        ],
+        [
+          "prov",
+          "time",
+          "complement"
+        ],
+        [
+          "time",
+          "schema",
+          "overlap"
+        ],
+        [
+          "time",
+          "prov",
+          "complement"
+        ],
+        [
+          "time",
+          "org",
+          "complement"
+        ],
+        [
+          "geo",
+          "schema",
+          "overlap"
+        ],
+        [
+          "geo",
+          "dcat",
+          "complement"
+        ],
+        [
+          "geo",
+          "qudt",
+          "complement"
+        ],
+        [
+          "dcat",
+          "dcterms",
+          "complement"
+        ],
+        [
+          "dcat",
+          "skos",
+          "complement"
+        ],
+        [
+          "dcat",
+          "prov",
+          "complement"
+        ],
+        [
+          "dcat",
+          "schema",
+          "overlap"
+        ],
+        [
+          "odrl",
+          "dcterms",
+          "overlap"
+        ],
+        [
+          "odrl",
+          "schema",
+          "overlap"
+        ],
+        [
+          "odrl",
+          "foaf",
+          "complement"
+        ],
+        [
+          "qudt",
+          "schema",
+          "overlap"
+        ],
+        [
+          "qudt",
+          "prov",
+          "complement"
+        ],
+        [
+          "qudt",
+          "dcat",
+          "complement"
+        ],
+        [
+          "sioc",
+          "foaf",
+          "complement"
+        ],
+        [
+          "sioc",
+          "skos",
+          "complement"
+        ],
+        [
+          "sioc",
+          "odrl",
+          "stepup"
+        ],
+        [
+          "sioc",
+          "schema",
+          "overlap"
+        ]
+      ],
+      "model": "@cf/baai/bge-m3",
+      "embedded_utc": "2026-11-30T18:53:56.578Z",
+      "batches": 7,
+      "pooling": [
+        "cls"
+      ],
+      "texts_sha256": "ecf0d5b74ca6f0b3885aa26590e2c8ca700ae8694ad80b7e2818993d5df7ac6a"
+    }
+  }
+}
