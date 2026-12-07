@@ -337,6 +337,16 @@
       "description": "An ask-vs-infer discipline for agent decisions. Default toward inference: proceed when the choice is documented anywhere (conventions, defaults, prior artifacts, prior answers, workspace memory). Only ask the user when the choice is genuinely undocumented AND the cost of being wrong exceeds the cost of interrupting. The inverse of interview-me. Maximizes inference, minimizes prompting. Use when the user has signaled low tolerance for over-questioning, when working in a non-interactive context, when the agent's job is to ship, when the user invokes 'don't ask me', 'just decide', 'use your judgment', 'infer it', 'stop asking', 'no need to confirm', 'you decide', or any time the cost of asking exceeds the cost of being slightly wrong."
     },
     {
+      "path": "humanizer/SKILL.md",
+      "name": "humanizer",
+      "description": "Rewrite AI-sounding text so it reads like the writer without changing what it says. Detects and removes 26 ranked AI writing patterns across six structural classes: staging contrasts (not-X-but-Y, dramatic one-line closers, pseudo-profound sayings, staged run-ups, straw-man defenses), rhythm by rule (forced triads, repeated openings, clause dashes and post-ban comma flattening, stacked qualifiers, post-noun hyphens, agentless passive), inflation and borrowed authority (overused AI words, legacy puffery, vague associations, shallow -ing tails, sales language, unnamed experts, copula avoidance), decorative formatting (bold-colon lists, title-case or emoji headings, curly-quote drift), chat/search/draft leftovers (wrappers, unfilled placeholders, leaked oaicite or utm_source tokens, mid-2026 corrective source hedges, procedural PR or edit narration), and wrong-reader context rebuilds. Triggers on: humanizer, humanize, de-AI, AI tells, AI writing patterns, remove chatbot tone, polish prose.",
+      "license": "MIT",
+      "metadata": {
+        "short-description": "Remove 26 ranked AI writing patterns and restore direct, voice-matched prose without losing facts",
+        "version": "4.1.0"
+      }
+    },
+    {
       "path": "hyperspherical-harmonic-curve/SKILL.md",
       "name": "hyperspherical-harmonic-curve",
       "description": "Hyperspherical-harmonic basis (default S^2, gated S^N) with learned Möbius reparameterization for corpus audit. Variant of curve-guided-rsi using sphere geometry instead of flat 2-D Fourier — gives fewer parameters and a measured delta at both Phase 1 and Phase 2 of the fitness test."
