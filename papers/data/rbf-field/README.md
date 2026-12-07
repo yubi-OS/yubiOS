@@ -1,6 +1,8 @@
 # RBF field study: the five-paper data flow on live embeddings
 
-30 November 2026. [Plan](PLAN.md) · [Data flow and the six questions](DATAFLOW.md) · [RBF mathematics](RBF.md) · [Sources](SOURCES.md) · [Instrument](../../../tools/rbf-field/README.md)
+30 November 2026. [Plan](PLAN.md) · [Data flow and all 15 questions](DATAFLOW.md) · [RBF mathematics](RBF.md) · [Sources](SOURCES.md) · [Instrument](../../../tools/rbf-field/README.md)
+
+The [final visual report](final-report.html) follows the five-paper experiment from the source embeddings through text generation and back to the sphere. The [question audit](QUESTION-AUDIT.md) links the evidence for each answer.
 
 Three banks were fetched and embedded live (the third twice: once for the hierarchy study, once for held-out placement) by Cloudflare Workers AI (`@cf/baai/bge-m3`, CLS pooling, 1024-D) and measured inside the Cloudflare API sandbox. Historical runs record function-only hashes, not full executable payload identities. The review validation reruns below record full analysis-payload digests. No vectors were stored.
 
