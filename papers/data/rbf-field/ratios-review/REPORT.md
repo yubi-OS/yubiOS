@@ -86,3 +86,5 @@ After extracting the source bank as above, run the command below to fit locally 
 ```sh
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python tools/rbf-field/replay-profile.py "$out/bank" "$out/fit"
 ```
+
+The [published checkpoint and integrity checks](checkpoint/README.md) reproduce this exact numeric profile without training.
