@@ -1,5 +1,6 @@
 // Acquire the frozen bank once. Re-embed generated texts only after fitting the decoder.
 import fs from "node:fs";
+import {widthReceipt} from "./width-receipt.mjs";
 import path from "node:path";
 import {MODEL, schemaTreeBank, embedAll} from "./sources.mjs";
 const [work, results, width] = process.argv.slice(2);
@@ -19,6 +20,7 @@ async function saveVectors(texts, name) {
   const data = Buffer.alloc(4096*X.length);
   X.forEach((row,i)=>row.forEach((v,j)=>data.writeFloatLE(v,4096*i+4*j)));
   fs.writeFileSync(path.join(work,name),data);
+  return data;
 }
 fs.mkdirSync(work,{recursive:true});
 if (results) {
@@ -26,10 +28,16 @@ if (results) {
   const predictions = width
     ? JSON.parse(fs.readFileSync(path.join(results, "width-"+width+".json")))
     : fs.readFileSync(path.join(results,"decoder-budget-outputs.jsonl"),"utf8").trim().split("\n").map(line=>JSON.parse(line));
-  const field = JSON.parse(fs.readFileSync(path.join(work,"rows.json"))).filter(r=>r.split==="field");
+  const rows = fs.readFileSync(path.join(work,"rows.json"));
+  const bank = width ? fs.readFileSync(path.join(work,"vectors.f32")) : null;
+  const field = JSON.parse(rows).filter(r=>r.split==="field");
   if (predictions.length!==field.length || predictions.some((r,i)=>r.term!==field[i].term)) throw Error("held-out order mismatch");
   const texts = predictions.map(r => width ? r.text : r["256"].text);
-  await saveVectors(texts, width ? "returned-"+width+".f32" : "returned.f32");
+  const returned = await saveVectors(texts, width ? "returned-"+width+".f32" : "returned.f32");
+  if (width) {
+    const receipt = widthReceipt(width,predictions,bank,rows,returned);
+    fs.writeFileSync(path.join(work,"returned-"+width+".receipt.json"),JSON.stringify(receipt,null,2)+"\n");
+  }
 } else {
   const bank = await schemaTreeBank(async url=>{
     const r=await fetch(url);

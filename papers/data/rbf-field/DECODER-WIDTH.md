@@ -2,7 +2,7 @@
 
 The frozen comparison tests 48, 96 and 192 principal coordinates, all nonzero reference principal coordinates, and all 1,024 original embedding channels after applying the lens. The transformer retains four width-48 prefix tokens, a 256-token generation budget and the Q12 loss. The increased input width changes the learned linear projection and the space used by the auxiliary semantic loss.
 
-The original Q12 bank had 403 nonzero centered reference directions. The first 48 captured 65.4% of centered reference energy and 54.3% of held-out energy. The corresponding held-out fractions at 96, 192 and 403 were 67.9%, 81.0% and 91.8%. The full ambient representation retains 100% before the learned prefix projection. The [archived baseline](width/archived-48.json) preserves the original 254 Q12 predictions. Its reuse requires identical input bytes and held-out order. The new bank differed from Q12. All five models, including the control, were fitted on the same new bank (SHA-256 of the raw float32 input: `5b7b4f109c2b0cdf7ca75e94f137b83e4b12853d0fd97405baae64ac4f87639d`).
+The archived Q13 bank had 403 nonzero centered reference directions. The first 48 captured 65.4% of centered reference energy and 54.3% of held-out energy. The corresponding held-out fractions at 96, 192 and 403 were 67.9%, 81.0% and 91.8%. The full ambient representation retains 100% before the learned prefix projection. The [archived baseline](width/archived-48.json) preserves the original 254 Q12 predictions. Its reuse requires identical input bytes and held-out order. The new bank differed from Q12. All five models, including the control, were fitted on the same new bank (SHA-256 of the raw float32 input: `5b7b4f109c2b0cdf7ca75e94f137b83e4b12853d0fd97405baae64ac4f87639d`).
 
 ## Results
 
@@ -51,3 +51,5 @@ for width in 48 96 192 rank ambient compare; do
   python tools/rbf-field/decoder-width-score.py "$work" "$out" "$width"
 done
 ```
+
+New acquisitions write a receipt beside each returned vector file. Keep the receipt with the vectors. It identifies the model, arm, source rows and vectors, the ordered term/text pairs sent for embedding, and the returned vector bytes. Exact historical replay uses the [retrospective archive manifest](width/archive-receipts.json). Its digests establish file consistency from commit 6735903 onward.

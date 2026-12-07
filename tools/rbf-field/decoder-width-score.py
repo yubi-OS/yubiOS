@@ -18,8 +18,28 @@ def write_json(path, value):
     tmp.replace(path)
 
 
+def verify_receipt(work, arm, predictions, original, returned, row_bytes):
+    pairs = [[r["term"], r["text"]] for r in predictions]
+    encoded = json.dumps(pairs, ensure_ascii=False, separators=(",", ":")).encode()
+    digest = lambda data: hashlib.sha256(data).hexdigest()
+    expected = dict(format="q13-return-v1", model="@cf/baai/bge-m3", arm=arm,
+                    count=len(pairs), dimension=1024, rows_sha256=digest(row_bytes),
+                    bank_sha256=digest(original.tobytes()), ordered_term_text_sha256=digest(encoded),
+                    returned_sha256=digest(returned.tobytes()))
+    path = work/f"returned-{arm}.receipt.json"
+    if path.exists():
+        actual = json.loads(path.read_text())
+    else:
+        # Only the exact historical bundle is eligible for retrospective verification.
+        archive = Path(__file__).resolve().parents[2]/"papers/data/rbf-field/width/archive-receipts.json"
+        actual = json.loads(archive.read_text())["arms"][arm]
+    if actual != expected:
+        raise ValueError(f"Q13 receipt mismatch for {arm}: verify the bank, ordered text and returned vectors")
+
+
 def score(work, output, arm):
-    rows = json.loads((work/"rows.json").read_text())
+    row_bytes = (work/"rows.json").read_bytes()
+    rows = json.loads(row_bytes)
     names = [r["term"] for r in rows]
     labels = np.array([r["family"] for r in rows])
     refs = np.array([i for i,r in enumerate(rows) if r["split"] == "reference"])
@@ -31,6 +51,7 @@ def score(work, output, arm):
     returned = np.fromfile(work/f"returned-{arm}.f32", dtype="<f4").reshape(-1, 1024)
     if original.shape != (658,1024) or returned.shape != (254,1024) or len(refs) != 404:
         raise ValueError("incorrect bank dimensions")
+    verify_receipt(work, arm, preds, original, returned, row_bytes)
     vectors = np.vstack((original, returned)).astype(float)
     if not np.isfinite(vectors).all() or not np.all(np.linalg.norm(vectors,axis=1)>0):
         raise ValueError("invalid vector")
