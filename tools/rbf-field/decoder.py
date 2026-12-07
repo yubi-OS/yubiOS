@@ -32,10 +32,10 @@ def lift(x, pole, power):
 
 
 class Decoder(nn.Module):
-    def __init__(self, count, topics, token_limit=LIMIT):
+    def __init__(self, count, topics, token_limit=LIMIT, input_width=WIDTH):
         super().__init__()
         self.token_limit = token_limit
-        self.prefix = nn.Linear(WIDTH, PREFIX*WIDTH)
+        self.prefix = nn.Linear(input_width, PREFIX*WIDTH)
         self.tokens = nn.Embedding(count, WIDTH)
         self.position = nn.Embedding(token_limit+PREFIX+2, WIDTH)
         layer = nn.TransformerEncoderLayer(WIDTH, 4, 128, dropout=.1, batch_first=True)
@@ -98,7 +98,24 @@ def outlines(z, weight, prior, vocab):
     return outputs
 
 
-def experiment(x, rows, checkpoint="decoder-checkpoint.pt", *, seed=SEED, native=False, all_direct=False, token_limit=LIMIT, chart_coordinates=None):
+def input_basis(reference_residuals, coordinates):
+    """Map centered lensed vectors to reference-standardized measuring coordinates."""
+    if coordinates == "ambient":
+        scale = reference_residuals.std(0)
+        if np.any(scale == 0):
+            raise ValueError("a reference ambient coordinate has zero variance")
+        return np.diag(1 / scale)
+    _, singular, axes = np.linalg.svd(reference_residuals, full_matrices=False)
+    tolerance = max(reference_residuals.shape) * np.finfo(singular.dtype).eps * singular[0]
+    rank = int(np.sum(singular > tolerance))
+    count = rank if coordinates == "rank" else int(coordinates)
+    if not 1 <= count <= rank:
+        raise ValueError(f"PCA input width must be between 1 and {rank}, or use ambient")
+    basis = axes[:count].T
+    return basis / (reference_residuals @ basis).std(0)
+
+
+def experiment(x, rows, checkpoint="decoder-checkpoint.pt", *, seed=SEED, native=False, all_direct=False, token_limit=LIMIT, chart_coordinates=None, coordinates=WIDTH):
     if not 4 <= token_limit <= 1024:
         raise ValueError("token_limit must be from 4 through 1024")
     torch.set_num_threads(2)
@@ -115,9 +132,7 @@ def experiment(x, rows, checkpoint="decoder-checkpoint.pt", *, seed=SEED, native
     power=1.0 if native else np.mean((1-h)/(1+h))**-.5
     y=x if native else lift(x,pole,power)
     center=y[ref].mean(0)
-    basis=np.linalg.svd(y[ref]-center,full_matrices=False)[2][:WIDTH].T
-    scale=(y[ref]-center).dot(basis).std(0)
-    basis=basis/scale
+    basis=input_basis(y[ref]-center, coordinates)
     z=((y-center)@basis).astype("float32")
     if chart_coordinates is not None:
         if checkpoint or not all_direct:
@@ -160,7 +175,7 @@ def experiment(x, rows, checkpoint="decoder-checkpoint.pt", *, seed=SEED, native
     train=z[ref]
     target=thirds.reshape(len(ref),-1)
     prior=target.mean(0)
-    ridge=np.linalg.solve(train.T@train+65*np.eye(WIDTH),train.T@(target-prior)).astype("float32")
+    ridge=np.linalg.solve(train.T@train+65*np.eye(train.shape[1]),train.T@(target-prior)).astype("float32")
     # Frozen reference-fitted linear surrogate from token frequencies to embedding PCs.
     freq=np.stack([np.bincount([index[w] for w in doc],minlength=len(vocab))/len(doc) for doc in docs]).astype("float32")
     semantic=torch.tensor(freq.T @ np.linalg.solve(freq@freq.T+.05*np.eye(len(ref)),train),dtype=torch.float32)
@@ -169,7 +184,7 @@ def experiment(x, rows, checkpoint="decoder-checkpoint.pt", *, seed=SEED, native
     lengths=torch.tensor([np.log1p(len(doc))/4 for doc in docs],dtype=torch.float32)
     weights=torch.tensor([1+float(w.isalnum() and df.get(w,999)<=4) for w in vocab])
     ids,bag,train=map(torch.from_numpy,(ids,bag,train))
-    model=Decoder(len(vocab),len(topics),token_limit)
+    model=Decoder(len(vocab),len(topics),token_limit,train.shape[1])
     opt=torch.optim.AdamW(model.parameters(),lr=.002)
     for epoch in range(50):
         for batch in torch.randperm(len(ref)).split(32):
@@ -191,7 +206,7 @@ def experiment(x, rows, checkpoint="decoder-checkpoint.pt", *, seed=SEED, native
             nn.utils.clip_grad_norm_(model.parameters(),1.)
             opt.step()
     if checkpoint:
-        torch.save(dict(token_limit=token_limit,model=model.state_dict(),vocab=vocab,topics=topics,
+        torch.save(dict(coordinates=str(coordinates),token_limit=token_limit,model=model.state_dict(),vocab=vocab,topics=topics,
                         pole=torch.tensor(pole),power=float(power),center=torch.tensor(center),
                         basis=torch.tensor(basis),gamma=float(gamma),landmark_terms=[rows[ref[k]]["term"] for k in kept],
                         profile_basis=torch.tensor(profile_basis),profile_center=torch.tensor(profile_center),ridge=torch.tensor(ridge),prior=torch.tensor(prior)), checkpoint)
@@ -221,7 +236,7 @@ def decode(checkpoint, vector, profile=False):
         if not np.isfinite(x).all() or not np.linalg.norm(x)>0:
             raise ValueError("expected one finite nonzero embedding")
         z=((lift(x,ck["pole"].numpy(),ck["power"])-ck["center"].numpy())@ck["basis"].numpy()).astype("float32")
-    model=Decoder(len(ck["vocab"]),len(ck["topics"]),ck.get("token_limit",LIMIT))
+    model=Decoder(len(ck["vocab"]),len(ck["topics"]),ck.get("token_limit",LIMIT),ck["basis"].shape[1])
     model.load_state_dict(ck["model"])
     return dict(direct=generate(model,torch.tensor(z),ck["vocab"])[0],
                 outline=outlines(z,ck["ridge"].numpy(),ck["prior"].numpy(),ck["vocab"])[0])
@@ -232,10 +247,11 @@ if __name__=="__main__":
     parser.add_argument("mode",choices=["train","decode","decode-profile"])
     parser.add_argument("checkpoint",type=Path)
     parser.add_argument("--max-tokens", type=int, default=256, help="target and generation budget for a new fit")
+    parser.add_argument("--coordinates", default=str(WIDTH), help="PCA count, rank, or ambient for a new fit")
     args=parser.parse_args()
     payload=json.load(sys.stdin)
     if args.mode=="train":
-        result=experiment(np.asarray(payload["vectors"]),payload["rows"],args.checkpoint,token_limit=args.max_tokens)
+        result=experiment(np.asarray(payload["vectors"]),payload["rows"],args.checkpoint,token_limit=args.max_tokens,coordinates=args.coordinates)
     else:
         result=decode(args.checkpoint,payload,args.mode=="decode-profile")
     print(json.dumps(result))
