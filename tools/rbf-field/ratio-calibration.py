@@ -60,6 +60,15 @@ def run(book, out):
         sheets[k] = dict(rows=len(points), constant_A=str(next(iter(fixed))) if len(fixed)==1 else None,
                          constant_B_over_A=str(next(iter(m))) if len(m)==1 else None,
                          B=[str(b) for a,b in points])
+    for i, factor in enumerate((8,24,12), 1):
+        assert all(b == factor*a for a,b in ladders[f"Set {i}"])
+        assert all(a == factor for a,b in ladders[f"Set {i+3}"])
+    doubles = ladders["Set 7"]
+    assert all(b == 4*a for a,b in doubles)
+    assert all((c,d) == (2*a,2*b) for (a,b),(c,d) in zip(doubles,doubles[1:]))
+    pairs = {(a,b) for _,_,a,b in rows}
+    assert {(1,8),(8,1)} <= pairs
+    swapped = [(math.log2(a*b),math.log2(b/a)) for a,b in [(1,8),(8,1)]]
     features = {"B_only":lambda a,b:(b,), "scale":lambda a,b:(a*b,), "balance":lambda a,b:(b/a,),
                 "scale_and_balance":lambda a,b:(a*b,b/a), "original_log_axes":lambda a,b:(a,b)}
     signs = [(b>a)-(b<a) for _,_,a,b in rows]
@@ -103,6 +112,7 @@ def run(book, out):
         max_error=max(max_error,abs(2**((s-r)/2)/float(a)-1),abs(2**((s+r)/2)/float(b)-1))
     report=dict(workbook_sha256=hashlib.sha256(book.read_bytes()).hexdigest(),rungs=len(rows),sheets=sheets,
                 cached_values_checked=caches,rounded_inputs=rounded,paired_B_schedules=schedule_matches,
+                swapped_pair_scale_balance=swapped, verified_doubling_transitions=len(doubles)-1,
                 distinct_B=len({b for _,_,_,b in rows}),views=views,known_sheet_and_B_recovered_A=law_hits,
                 max_relative_inverse_error=max_error,raw_unique_pairs=len({(a,b) for _,_,a,b in rows}))
     out.mkdir(parents=True,exist_ok=True)
