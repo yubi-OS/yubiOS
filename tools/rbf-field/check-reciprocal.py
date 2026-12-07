@@ -40,13 +40,13 @@ def check_question_index():
 
 def check(folder):
     check_question_index()
-    for name in ["generations.json","measurements.json","paired-assignment.json","geometry.json","curve-terms.jsonl","placement.json"]:
+    for name in ["generations.json","measurements.json","paired-assignment.json","geometry.json","curve-terms.jsonl","placement.json","oracle/inputs.json","oracle/verdicts.json"]:
         def read(p):
             if name.endswith(".jsonl"):
                 return [json.loads(line) for line in p.read_text().splitlines()]
             return json.loads(p.read_bytes())
         compare(read(folder/name),read(DATA/name),name)
-    print("Reproduced the 70 numeric controls, 14 generated texts, both return paths, 254 curve projections, spectral null and normalized placement.")
+    print("Reproduced the 70 numeric controls, 14 generated texts, both return paths, 254 curve projections, spectral null, normalized placement and eight local oracle measurements.")
 
 
 if __name__=="__main__":

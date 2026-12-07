@@ -48,6 +48,8 @@ Both address-association tests gave p = 0.001 with 999 permutations, or 0.002 af
 
 For Q7 we measured the spread of the six root-family spectral exponents on the powered Q13 reference bank. The observed standard deviation was 0.226 versus a mean of 0.510 over 199 family-label shuffles (one-sided p = 0.93 for larger spread). Three of six fits had R² below 0.98. There is no evidence of excess between-family spectral spread on this test, and the missing graph scaling window still prevents an Einstein-gate admission. [Per-family estimates and null](geometry.json) · [Original graph study](../GRAPH-SCALING.md)
 
+The [offline Q7 oracle](LOCAL-ORACLE.md) measured the actual class rasters at two display scales. All eight walk and spectral fits were flagged as low confidence.
+
 ## The next Q6 endpoint: normalized kernel placement
 
 Score a candidate subtree by its mean RBF similarity to the query, then divide by the length of that subtree’s mean feature vector. The denominator includes every ordered reference pair in that subtree, including self-pairs. The bandwidth and eligibility rules are identical to those for the corresponding unnormalized scorer. This was [frozen before scoring](PLACEMENT.md).
@@ -78,6 +80,8 @@ python tools/rbf-field/reciprocal.py "$out/model.pt" "$out"
 python tools/rbf-field/reciprocal-pairs.py "$out/model.pt" "$out/paired-assignment.json"
 python tools/rbf-field/curve-audit.py "$out/bank" "$out"
 node tools/rbf-field/normalized-placement.mjs "$out/bank" "$out/placement.json"
+python tools/rbf-field/oracle-input.py "$out/bank" "$out/oracle"
+node tools/rbf-field/local-oracle.mjs "$out/oracle" "$out/oracle/verdicts.json"
 python tools/rbf-field/check-reciprocal.py "$out"
 ```
 

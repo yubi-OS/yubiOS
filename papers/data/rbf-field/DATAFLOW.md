@@ -27,7 +27,9 @@ flowchart TD
   S15 --> S12
 ```
 
-[Question-by-question evidence and remaining production dependency](QUESTION-AUDIT.md)
+[Question-by-question evidence](QUESTION-AUDIT.md)
+
+The route column identifies deployment counterparts. Research replay uses the local tools. External inference on this PR is limited to Cloudflare embeddings and Clef/Clairic itself. The Q10 hosted writer results below are historical.
 
 ## The stages
 
@@ -177,19 +179,19 @@ Its pipeline contains no kernel mathematics, null model or hierarchy test. Its c
 
 ### 7. Are we using the Sierpinski-triangle measurements to identify the hierarchy?
 
-**The research flow tested these measurements and the Einstein gate was insufficient.** The deployed mapped-corpus oracle is a separate route whose bank-specific status is recorded below.
+**The research flow tested these measurements and the Einstein gate was insufficient.** The repository image oracle also runs locally on the archived research classes. Its fit quality is reported below.
 
 - **The instruments.** The Sierpinski gasket and the solid triangle are the gold references of three tools:
   - `tools/edge-standard`: the box-counting dimension $D$ of traced contours, the source of the taste `fractal_band` axis.
   - `tools/spectral-standard`: the walk dimension $d_w$ from random walks, the spectral dimension $d_s$ from Laplacian eigenvalue counting, the Einstein gate $d_s=2D/d_w$, and a log-periodic staircase check. Its gold is the merged gasket graph, $V=(3^{n+1}+3)/2$.
   - `tools/lens-standard`: aberration estimation and correction on gasket and triangle renders.
 - **How they reach a map.** The production hierarchy oracle (`POST /api/jev/corpus/oracle`) composes $D$, $d_w$ and the Einstein gate. Its mapped-corpus form rasterizes the $S^2$ centroids of D1 `map_classes` onto a 64 × 64 stereographic grid.
-- **What is missing.** Its own documentation calls these "hierarchy/fill detectors, not order detectors (order-blind at matched extent)". Nothing in the five-paper flow feeds the oracle, and nothing checks the oracle's verdict against a known ontology.
+- **What is missing.** Its own documentation calls these "hierarchy/fill detectors, not order detectors (order-blind at matched extent)". The local replay now supplies research class-centroid rasters to that measurement. Family-label evidence comes from the separate graph and placement tests.
 
 **Plan.**
 
 - **(a) Scale exponents of the embedding itself.** Build the reference $k$-nearest-neighbour graph in the ambient space (frozen $k$ and bandwidth). Measure $d_s$ by the spectral-standard series mode (eigenvalue counting of the graph Laplacian) and $d_w$ by its walk mode on the same pinned step ladder. Measure $D$ as the slope of the packing ladder in (b), then apply the Einstein gate. A self-similar hierarchy predicts a consistent triple and a log-periodic residual whose period matches the branching factor. The gasket triple is $D=\log3/\log2$, $d_w=\log5/\log2$, $d_s=2\log3/\log5$.
-- **(b) Recognition.** Compute the same exponents on each ontology subtree with enough references, and test whether they separate subtrees, under a null that shuffles subtree labels. Run the production oracle's mapped-corpus form on these banks' classes, before and after the lens, and report its verdict beside the ontology result.
+- **(b) Recognition.** Compute the same exponents on each ontology subtree with enough references, and test whether they separate subtrees, under a null that shuffles subtree labels. Run the checked-in image oracle on the research classes before and after the ambient lens and report its verdict beside the ontology result.
 - **Kill condition.** If the Einstein gate fails or the exponents carry no subtree information beyond the null, the gasket measurements are recorded as fill detectors only and stay out of the hierarchy endpoint.
 
 ### 8. Are we using the packing algorithms?
@@ -247,7 +249,7 @@ Run: `tools/rbf-field/graphdim.mjs`, parameters frozen in commits `5e3864f` and 
 - **Recognition (b).** The per-family spread tests for $d_l$ and $d_w$ are unscorable; invalid draws are not counted as non-exceedances. The original report’s observed $d_s$ range of 4.38–4.95 is descriptive; no family null was run for $d_s$.
 - **Exploratory follow-up.** The [graph scaling study](GRAPH-SCALING.md) compares a fixed grid of neighbor graphs, computes exact diameter, and matches the spectral diffusion generator to the walk. Its screening result does not change admission to the hierarchy endpoint.
 
-**Production oracle.** A read-only inventory on 2026-12-07 found three stored maps and zero with either 404 or 658 rows. The deployed mapped-corpus route needs an authenticated JEV runtime and the matching map with stored classes. Its pre/post verdict is outstanding. The offline scientific gate remains insufficient. [Inventory and exact dependency](reciprocal/oracle-status.json)
+**Local image oracle.** The repository’s `tools/spectral-standard/jev-spectral.js` composes edge-standard box counting, centroid walks and the Einstein comparison. The offline replay fed it eight rasters from the 404 Q13 references. Two were numerically consistent, four inconsistent and two insufficient. All eight carried low-confidence walk and spectral fits. Changing only the display zoom changed some verdicts; none of these images establishes hierarchy recognition. [Methods, exact code and replay](reciprocal/LOCAL-ORACLE.md) · [Raw verdicts](reciprocal/oracle/verdicts.json)
 
 **Family spectral null.** On the separate Q13 bank, the six-family standard deviation of the spectral exponent was 0.226 versus a shuffled mean of 0.510 (199 draws, upper-tail p = 0.93). This completes the missing spread test; low-quality fits and the absent scaling window still limit interpretation. [Estimates](reciprocal/geometry.json)
 

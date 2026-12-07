@@ -22,4 +22,4 @@ The [source recheck](live-source-review-2026-11-30.json) separately reran the 96
 
 1. Do not tune k, time windows, or tolerance to obtain a passing statistic on this bank. If exploring larger banks, freeze the window and test the same construction across corpus sizes and an independent source before making a scaling claim. Use exact walk probabilities or repeated-seed uncertainty, matched stationary diagnostics, and a matched-size geometric control.
 2. For held-out ontology prediction, freeze an embedding-only stopping rule and compare normalized RBF class means with centroid cosine and flat nearest reference, reporting coverage and wrong-depth errors. Use a new held-out source rather than selecting a new scorer on these 254 field items. Open English WordNet is a candidate independent vocabulary, not yet measured here.
-3. The deployed mapped-corpus oracle remains a separate endpoint. This follow-up makes no claim about its runtime behavior or about physical/geometric hierarchy beyond the supplied bank.
+3. The [local image-oracle replay](reciprocal/LOCAL-ORACLE.md) measures class-centroid rasters separately from the graph exponents.

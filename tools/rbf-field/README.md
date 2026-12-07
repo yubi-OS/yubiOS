@@ -14,7 +14,11 @@ The original live runs acquire embeddings from Cloudflare Workers AI. Q13 also s
 | `run.mjs` | Node runner with your own Workers AI credentials. |
 | `sandbox.mjs` | Emits the same code as one function for the Cloudflare API sandbox (the Cloudflare MCP `execute` tool), which fetches through Browser Rendering and embeds on the connected account. |
 
-## Run
+## Current research replay
+
+Run the [offline Q7 oracle](../../papers/data/rbf-field/reciprocal/LOCAL-ORACLE.md) and [full PR replay](../../papers/data/rbf-field/reciprocal/REPORT.md) from the archived bank. Live inference is limited to Cloudflare embeddings and Clef/Clairic. Earlier acquisition and hosted-writer drivers document the historical experiments.
+
+## Historical acquisition commands
 
 With an account ID and an API token that can call Workers AI:
 

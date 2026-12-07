@@ -5,6 +5,8 @@ on:
     paths:
       - '.github/workflows/rbf-field-replay.yml'
       - 'tools/rbf-field/**'
+      - 'tools/edge-standard/**'
+      - 'tools/spectral-standard/**'
       - 'tools/ontology-field/measure.py'
       - 'tools/corpus-auditor/**'
       - 'tools/occupancy/**'
@@ -45,4 +47,6 @@ jobs:
           /usr/bin/python3 tools/rbf-field/reciprocal-pairs.py "$out/model.pt" "$out/paired-assignment.json"
           /usr/bin/python3 tools/rbf-field/curve-audit.py "$out/bank" "$out"
           node tools/rbf-field/normalized-placement.mjs "$out/bank" "$out/placement.json"
+          /usr/bin/python3 tools/rbf-field/oracle-input.py "$out/bank" "$out/oracle"
+          node tools/rbf-field/local-oracle.mjs "$out/oracle" "$out/oracle/verdicts.json"
           /usr/bin/python3 tools/rbf-field/check-reciprocal.py "$out"
