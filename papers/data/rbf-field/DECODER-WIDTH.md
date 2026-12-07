@@ -18,3 +18,5 @@ for width in 48 96 192 rank ambient; do
   node tools/rbf-field/full-circle.mjs "$work" "$out" "$width"
 done
 ```
+
+After re-embedding each arm, run `python tools/rbf-field/decoder-width-score.py "$work" "$out" "$width"`. After all five arms run it once with `compare` as the final argument. Source cosine is measured in native BGE-M3 coordinates. The reference pattern and family endpoints use the frozen powered Q9 frame. Each score file includes the input and returned-vector digests, the generation filename's arm, and all term-level measurements.
