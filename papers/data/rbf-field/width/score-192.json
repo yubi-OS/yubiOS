@@ -1,0 +1,3577 @@
+{
+  "summary": {
+    "arm": "192",
+    "width": 192,
+    "reference_rank": 403,
+    "seed": 34210,
+    "test_terms": 254,
+    "bank_sha256": "5b7b4f109c2b0cdf7ca75e94f137b83e4b12853d0fd97405baae64ac4f87639d",
+    "q12_bank_match": false,
+    "generated_vectors_sha256": "d36be84c3748b1d26b981f6513dfbd2195d261591803c962aa364360c18e3fdd",
+    "prefix_parameters": 37056,
+    "reference_energy": 0.9531499063793402,
+    "field_energy": 0.8098224236000331,
+    "cosine": 0.6051199798812519,
+    "family_correct": 106,
+    "pattern_matches": 41,
+    "fixed_chord_packing": 207
+  },
+  "terms": [
+    {
+      "term": "MedicalEvidenceLevel",
+      "cosine": 0.5959724575764673,
+      "family": "Intangible",
+      "vote": "Intangible",
+      "source_pattern": [
+        "HealthPlanCostSharingSpecification",
+        "HealthPlanCostSharingSpecification"
+      ],
+      "returned_pattern": [
+        "WearableSizeGroupEnumeration",
+        "WearableSizeGroupEnumeration"
+      ]
+    },
+    {
+      "term": "MediaReview",
+      "cosine": 0.5748491609658298,
+      "family": "CreativeWork",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "MediaObject",
+        "ClaimReview"
+      ],
+      "returned_pattern": [
+        "MenuSection",
+        "ClaimReview"
+      ]
+    },
+    {
+      "term": "VacationRental",
+      "cosine": 0.6064749604732835,
+      "family": "Organization",
+      "vote": "Organization",
+      "source_pattern": [
+        "OfferForLease",
+        "LodgingBusiness"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "TouristInformationCenter"
+      ]
+    },
+    {
+      "term": "ShippingConditions",
+      "cosine": 0.5033966579202963,
+      "family": "Intangible",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "DefinedRegion",
+        "DefinedRegion"
+      ],
+      "returned_pattern": [
+        "MediaObject",
+        "MediaObject"
+      ]
+    },
+    {
+      "term": "DrawAction",
+      "cosine": 0.6495362044905234,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "Poster",
+        "ViewAction"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "AchieveAction"
+      ]
+    },
+    {
+      "term": "ITNonprofitType",
+      "cosine": 0.5847377098536439,
+      "family": "Intangible",
+      "vote": null,
+      "source_pattern": [
+        "Attorney",
+        "EUEnergyEfficiencyEnumeration"
+      ],
+      "returned_pattern": [
+        "Credential",
+        "SingleFamilyResidence"
+      ]
+    },
+    {
+      "term": "Volcano",
+      "cosine": 0.524459678716421,
+      "family": "Place",
+      "vote": null,
+      "source_pattern": [
+        "TouristInformationCenter",
+        "TouristInformationCenter"
+      ],
+      "returned_pattern": [
+        "WearableSizeGroupEnumeration",
+        "GeospatialGeometry"
+      ]
+    },
+    {
+      "term": "RadioSeries",
+      "cosine": 0.8343644190491692,
+      "family": "CreativeWork",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "RadioEpisode",
+        "RadioEpisode"
+      ],
+      "returned_pattern": [
+        "RadioEpisode",
+        "RadioEpisode"
+      ]
+    },
+    {
+      "term": "SizeGroupEnumeration",
+      "cosine": 0.867053598392565,
+      "family": "Intangible",
+      "vote": "Intangible",
+      "source_pattern": [
+        "WearableSizeGroupEnumeration",
+        "WearableSizeGroupEnumeration"
+      ],
+      "returned_pattern": [
+        "WearableSizeGroupEnumeration",
+        "WearableSizeGroupEnumeration"
+      ]
+    },
+    {
+      "term": "LodgingReservation",
+      "cosine": 0.7769978126542576,
+      "family": "Intangible",
+      "vote": "Organization",
+      "source_pattern": [
+        "OfferForLease",
+        "LodgingBusiness"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "LodgingBusiness"
+      ]
+    },
+    {
+      "term": "CommunicateAction",
+      "cosine": 0.5921818002863354,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "OrderAction",
+        "ServiceChannel"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "AchieveAction"
+      ]
+    },
+    {
+      "term": "VideoObjectSnapshot",
+      "cosine": 0.8613480166378988,
+      "family": "CreativeWork",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "MediaObject",
+        "MediaObject"
+      ],
+      "returned_pattern": [
+        "MediaObject",
+        "MediaObject"
+      ]
+    },
+    {
+      "term": "ShippingService",
+      "cosine": 0.5263049364963854,
+      "family": "Intangible",
+      "vote": null,
+      "source_pattern": [
+        "OfferForLease",
+        "OfferForLease"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "ReservationPackage"
+      ]
+    },
+    {
+      "term": "EventAttendanceModeEnumeration",
+      "cosine": 0.47261001288648397,
+      "family": "Intangible",
+      "vote": null,
+      "source_pattern": [
+        "ExhibitionEvent",
+        "EndorsementRating"
+      ],
+      "returned_pattern": [
+        "OrderAction",
+        "MerchantReturnPolicy"
+      ]
+    },
+    {
+      "term": "FoodEstablishment",
+      "cosine": 0.707236332474497,
+      "family": "Organization",
+      "vote": "Organization",
+      "source_pattern": [
+        "TouristInformationCenter",
+        "TouristInformationCenter"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "TouristInformationCenter"
+      ]
+    },
+    {
+      "term": "Campground",
+      "cosine": 0.80697251943547,
+      "family": "Place",
+      "vote": "Place",
+      "source_pattern": [
+        "OfferForLease",
+        "CampingPitch"
+      ],
+      "returned_pattern": [
+        "OfferForLease",
+        "CampingPitch"
+      ]
+    },
+    {
+      "term": "AddAction",
+      "cosine": 0.8252649990712041,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "AchieveAction",
+        "AchieveAction"
+      ],
+      "returned_pattern": [
+        "OrderAction",
+        "OrderAction"
+      ]
+    },
+    {
+      "term": "MedicalProcedureType",
+      "cosine": 0.5502506433349257,
+      "family": "Intangible",
+      "vote": "Intangible",
+      "source_pattern": [
+        "HealthPlanCostSharingSpecification",
+        "HealthPlanCostSharingSpecification"
+      ],
+      "returned_pattern": [
+        "HealthPlanCostSharingSpecification",
+        "HealthPlanCostSharingSpecification"
+      ]
+    },
+    {
+      "term": "EmergencyService",
+      "cosine": 0.5816636521025238,
+      "family": "Organization",
+      "vote": null,
+      "source_pattern": [
+        "RadioEpisode",
+        "LodgingBusiness"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "DriveWheelConfigurationValue"
+      ]
+    },
+    {
+      "term": "AuthorizeAction",
+      "cosine": 0.7784021020389087,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "OrderAction",
+        "OrderAction"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "AchieveAction"
+      ]
+    },
+    {
+      "term": "OnDemandEvent",
+      "cosine": 0.7154019490455049,
+      "family": "Event",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "RadioEpisode",
+        "RadioEpisode"
+      ],
+      "returned_pattern": [
+        "RadioEpisode",
+        "RadioEpisode"
+      ]
+    },
+    {
+      "term": "BodyOfWater",
+      "cosine": 0.6744953205493361,
+      "family": "Place",
+      "vote": null,
+      "source_pattern": [
+        "OrderAction",
+        "Continent"
+      ],
+      "returned_pattern": [
+        "MediaObject",
+        "SportsOrganization"
+      ]
+    },
+    {
+      "term": "UKNonprofitType",
+      "cosine": 0.6664081332080539,
+      "family": "Intangible",
+      "vote": "Intangible",
+      "source_pattern": [
+        "Attorney",
+        "RsvpResponseType"
+      ],
+      "returned_pattern": [
+        "Attorney",
+        "RsvpResponseType"
+      ]
+    },
+    {
+      "term": "DENonprofitType",
+      "cosine": 0.3780319884145086,
+      "family": "Intangible",
+      "vote": null,
+      "source_pattern": [
+        "DefinedRegion",
+        "EUEnergyEfficiencyEnumeration"
+      ],
+      "returned_pattern": [
+        "MobileApplication",
+        "DataFeedItem"
+      ]
+    },
+    {
+      "term": "3DModel",
+      "cosine": 0.47103131180690816,
+      "family": "CreativeWork",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "MediaObject",
+        "MediaObject"
+      ],
+      "returned_pattern": [
+        "MenuSection",
+        "MenuSection"
+      ]
+    },
+    {
+      "term": "AgreeAction",
+      "cosine": 0.7126836754856567,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "OrderAction",
+        "DislikeAction"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "DislikeAction"
+      ]
+    },
+    {
+      "term": "MonetaryAmountDistribution",
+      "cosine": 0.5046200415499635,
+      "family": "Intangible",
+      "vote": null,
+      "source_pattern": [
+        "TouristInformationCenter",
+        "ComicCoverArt"
+      ],
+      "returned_pattern": [
+        "WearableSizeGroupEnumeration",
+        "SeekToAction"
+      ]
+    },
+    {
+      "term": "MeasurementMethodEnum",
+      "cosine": 0.4374646584813783,
+      "family": "Intangible",
+      "vote": "Action",
+      "source_pattern": [
+        "WearableSizeGroupEnumeration",
+        "WearableSizeGroupEnumeration"
+      ],
+      "returned_pattern": [
+        "OrderAction",
+        "OrderAction"
+      ]
+    },
+    {
+      "term": "DonateAction",
+      "cosine": 0.6996948980123362,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "AchieveAction",
+        "AchieveAction"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "MortgageLoan"
+      ]
+    },
+    {
+      "term": "DeclarationOfConformity",
+      "cosine": 0.5083578582821002,
+      "family": "CreativeWork",
+      "vote": "Intangible",
+      "source_pattern": [
+        "Credential",
+        "Credential"
+      ],
+      "returned_pattern": [
+        "HealthPlanCostSharingSpecification",
+        "EmployeeRole"
+      ]
+    },
+    {
+      "term": "ActionStatusType",
+      "cosine": 0.7456567637829941,
+      "family": "Intangible",
+      "vote": null,
+      "source_pattern": [
+        "AchieveAction",
+        "LegalForceStatus"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "ComicCoverArt"
+      ]
+    },
+    {
+      "term": "RsvpAction",
+      "cosine": 0.544016924242174,
+      "family": "Action",
+      "vote": null,
+      "source_pattern": [
+        "OrderAction",
+        "OrderAction"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "LegalForceStatus"
+      ]
+    },
+    {
+      "term": "PerformanceRole",
+      "cosine": 0.6658476361423141,
+      "family": "Intangible",
+      "vote": null,
+      "source_pattern": [
+        "OfferForLease",
+        "EmployeeRole"
+      ],
+      "returned_pattern": [
+        "OfferForLease",
+        "GameAvailabilityEnumeration"
+      ]
+    },
+    {
+      "term": "House",
+      "cosine": 0.5098953213458421,
+      "family": "Place",
+      "vote": "Intangible",
+      "source_pattern": [
+        "OfferForLease",
+        "CampingPitch"
+      ],
+      "returned_pattern": [
+        "OrderAction",
+        "LodgingBusiness"
+      ]
+    },
+    {
+      "term": "ConsumeAction",
+      "cosine": 0.8141812675656861,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "AchieveAction",
+        "ViewAction"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "ViewAction"
+      ]
+    },
+    {
+      "term": "ReserveAction",
+      "cosine": 0.6217504856839706,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "OfferForLease",
+        "RegisterAction"
+      ],
+      "returned_pattern": [
+        "Attorney",
+        "RegisterAction"
+      ]
+    },
+    {
+      "term": "IncentiveQualifiedExpenseType",
+      "cosine": 0.47540868075214504,
+      "family": "Intangible",
+      "vote": "Intangible",
+      "source_pattern": [
+        "OfferForLease",
+        "PaymentMethodType"
+      ],
+      "returned_pattern": [
+        "HealthPlanCostSharingSpecification",
+        "HealthPlanCostSharingSpecification"
+      ]
+    },
+    {
+      "term": "ChooseAction",
+      "cosine": 0.581291296108267,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "AchieveAction",
+        "AchieveAction"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "AchieveAction"
+      ]
+    },
+    {
+      "term": "SuspendAction",
+      "cosine": 0.573306788494927,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "AchieveAction",
+        "ViewAction"
+      ],
+      "returned_pattern": [
+        "Poster",
+        "ViewAction"
+      ]
+    },
+    {
+      "term": "PodcastEpisode",
+      "cosine": 0.6987220905127569,
+      "family": "CreativeWork",
+      "vote": null,
+      "source_pattern": [
+        "RadioEpisode",
+        "RadioEpisode"
+      ],
+      "returned_pattern": [
+        "GamePlayMode",
+        "DataFeedItem"
+      ]
+    },
+    {
+      "term": "OpinionNewsArticle",
+      "cosine": 0.4291451005263389,
+      "family": "CreativeWork",
+      "vote": null,
+      "source_pattern": [
+        "MediaObject",
+        "LiveBlogPosting"
+      ],
+      "returned_pattern": [
+        "RadioEpisode",
+        "CampingPitch"
+      ]
+    },
+    {
+      "term": "ParentAudience",
+      "cosine": 0.5184788130618161,
+      "family": "Intangible",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "RadioEpisode",
+        "PeopleAudience"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "SheetMusic"
+      ]
+    },
+    {
+      "term": "PodcastSeries",
+      "cosine": 0.4635583697181344,
+      "family": "CreativeWork",
+      "vote": null,
+      "source_pattern": [
+        "RadioEpisode",
+        "RadioEpisode"
+      ],
+      "returned_pattern": [
+        "RadioEpisode",
+        "SingleFamilyResidence"
+      ]
+    },
+    {
+      "term": "ScheduleAction",
+      "cosine": 0.5318599331826146,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "OfferForLease",
+        "RegisterAction"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "ViewAction"
+      ]
+    },
+    {
+      "term": "FindAction",
+      "cosine": 0.7681470943396675,
+      "family": "Action",
+      "vote": null,
+      "source_pattern": [
+        "AchieveAction",
+        "RegisterAction"
+      ],
+      "returned_pattern": [
+        "Poster",
+        "Answer"
+      ]
+    },
+    {
+      "term": "FollowAction",
+      "cosine": 0.6426338485912843,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "AchieveAction",
+        "RegisterAction"
+      ],
+      "returned_pattern": [
+        "OrderAction",
+        "DislikeAction"
+      ]
+    },
+    {
+      "term": "DigitalDocumentPermissionType",
+      "cosine": 0.5328708962923618,
+      "family": "Intangible",
+      "vote": null,
+      "source_pattern": [
+        "Credential",
+        "ServiceChannel"
+      ],
+      "returned_pattern": [
+        "RadioEpisode",
+        "Seat"
+      ]
+    },
+    {
+      "term": "State",
+      "cosine": 0.594979633610442,
+      "family": "Place",
+      "vote": null,
+      "source_pattern": [
+        "DefinedRegion",
+        "DefinedRegion"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "Seat"
+      ]
+    },
+    {
+      "term": "CivicStructure",
+      "cosine": 0.5870224197992154,
+      "family": "Place",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "Poster",
+        "LodgingBusiness"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "ItemPage"
+      ]
+    },
+    {
+      "term": "IndividualPhysician",
+      "cosine": 0.38602788902802454,
+      "family": "Organization",
+      "vote": null,
+      "source_pattern": [
+        "Attorney",
+        "CovidTestingFacility"
+      ],
+      "returned_pattern": [
+        "OfferForLease",
+        "RsvpResponseType"
+      ]
+    },
+    {
+      "term": "UpdateAction",
+      "cosine": 0.7919429286605979,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "AchieveAction",
+        "AchieveAction"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "AchieveAction"
+      ]
+    },
+    {
+      "term": "RiverBodyOfWater",
+      "cosine": 0.6224457479836873,
+      "family": "Place",
+      "vote": "Organization",
+      "source_pattern": [
+        "TouristInformationCenter",
+        "Continent"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "TouristInformationCenter"
+      ]
+    },
+    {
+      "term": "CreateAction",
+      "cosine": 0.7098566189802853,
+      "family": "Action",
+      "vote": null,
+      "source_pattern": [
+        "AchieveAction",
+        "AchieveAction"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "Answer"
+      ]
+    },
+    {
+      "term": "Resort",
+      "cosine": 0.6185997671728767,
+      "family": "Organization",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "OfferForLease",
+        "LodgingBusiness"
+      ],
+      "returned_pattern": [
+        "MenuSection",
+        "MenuSection"
+      ]
+    },
+    {
+      "term": "PlaceOfWorship",
+      "cosine": 0.45213539442311396,
+      "family": "Place",
+      "vote": null,
+      "source_pattern": [
+        "TouristInformationCenter",
+        "LodgingBusiness"
+      ],
+      "returned_pattern": [
+        "GamePlayMode",
+        "SingleFamilyResidence"
+      ]
+    },
+    {
+      "term": "WearableMeasurementTypeEnumeration",
+      "cosine": 0.5361642235553741,
+      "family": "Intangible",
+      "vote": "Intangible",
+      "source_pattern": [
+        "WearableSizeGroupEnumeration",
+        "WearableSizeGroupEnumeration"
+      ],
+      "returned_pattern": [
+        "WearableSizeGroupEnumeration",
+        "WearableSizeGroupEnumeration"
+      ]
+    },
+    {
+      "term": "GeoShape",
+      "cosine": 0.441350353590824,
+      "family": "Intangible",
+      "vote": "Intangible",
+      "source_pattern": [
+        "DefinedRegion",
+        "GeospatialGeometry"
+      ],
+      "returned_pattern": [
+        "WearableSizeGroupEnumeration",
+        "LegalForceStatus"
+      ]
+    },
+    {
+      "term": "ResumeAction",
+      "cosine": 0.5596637403648419,
+      "family": "Action",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "AchieveAction",
+        "AchieveAction"
+      ],
+      "returned_pattern": [
+        "Poster",
+        "Poster"
+      ]
+    },
+    {
+      "term": "CorrectionComment",
+      "cosine": 0.44148123160404884,
+      "family": "CreativeWork",
+      "vote": "Organization",
+      "source_pattern": [
+        "TouristInformationCenter",
+        "ClaimReview"
+      ],
+      "returned_pattern": [
+        "Attorney",
+        "Attorney"
+      ]
+    },
+    {
+      "term": "OceanBodyOfWater",
+      "cosine": 0.5701088335203108,
+      "family": "Place",
+      "vote": "Intangible",
+      "source_pattern": [
+        "TouristInformationCenter",
+        "Continent"
+      ],
+      "returned_pattern": [
+        "WearableSizeGroupEnumeration",
+        "WearableSizeGroupEnumeration"
+      ]
+    },
+    {
+      "term": "InsertAction",
+      "cosine": 0.7452465387533527,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "AchieveAction",
+        "AchieveAction"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "AchieveAction"
+      ]
+    },
+    {
+      "term": "JoinAction",
+      "cosine": 0.7652293351728305,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "Attorney",
+        "RegisterAction"
+      ],
+      "returned_pattern": [
+        "OrderAction",
+        "RegisterAction"
+      ]
+    },
+    {
+      "term": "PaymentService",
+      "cosine": 0.6234695379557168,
+      "family": "Intangible",
+      "vote": "Organization",
+      "source_pattern": [
+        "OrderAction",
+        "DepositAccount"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "TouristInformationCenter"
+      ]
+    },
+    {
+      "term": "FAQPage",
+      "cosine": 0.429837864290765,
+      "family": "CreativeWork",
+      "vote": null,
+      "source_pattern": [
+        "Attorney",
+        "CovidTestingFacility"
+      ],
+      "returned_pattern": [
+        "MediaObject",
+        "ViewAction"
+      ]
+    },
+    {
+      "term": "CurrencyConversionService",
+      "cosine": 0.5381970829262804,
+      "family": "Intangible",
+      "vote": "Intangible",
+      "source_pattern": [
+        "OrderAction",
+        "DepositAccount"
+      ],
+      "returned_pattern": [
+        "OrderAction",
+        "LodgingBusiness"
+      ]
+    },
+    {
+      "term": "GovernmentBenefitsType",
+      "cosine": 0.6198499641837727,
+      "family": "Intangible",
+      "vote": null,
+      "source_pattern": [
+        "ExhibitionEvent",
+        "CovidTestingFacility"
+      ],
+      "returned_pattern": [
+        "WearableSizeGroupEnumeration",
+        "Grant"
+      ]
+    },
+    {
+      "term": "UnitPriceSpecification",
+      "cosine": 0.6702423510732359,
+      "family": "Intangible",
+      "vote": "Action",
+      "source_pattern": [
+        "HealthPlanCostSharingSpecification",
+        "HealthPlanCostSharingSpecification"
+      ],
+      "returned_pattern": [
+        "OrderAction",
+        "OrderAction"
+      ]
+    },
+    {
+      "term": "InvestmentFund",
+      "cosine": 0.4336342405527932,
+      "family": "Intangible",
+      "vote": "Organization",
+      "source_pattern": [
+        "AchieveAction",
+        "DepositAccount"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "TouristInformationCenter"
+      ]
+    },
+    {
+      "term": "Dataset",
+      "cosine": 0.5568770208530345,
+      "family": "CreativeWork",
+      "vote": "Organization",
+      "source_pattern": [
+        "Poster",
+        "Syllabus"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "TouristInformationCenter"
+      ]
+    },
+    {
+      "term": "AcceptAction",
+      "cosine": 0.9210648950499087,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "AchieveAction",
+        "DislikeAction"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "DislikeAction"
+      ]
+    },
+    {
+      "term": "VideoGame",
+      "cosine": 0.6255970217988926,
+      "family": "CreativeWork",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "GamePlayMode",
+        "GameAvailabilityEnumeration"
+      ],
+      "returned_pattern": [
+        "MenuSection",
+        "MenuSection"
+      ]
+    },
+    {
+      "term": "MediaGallery",
+      "cosine": 0.6448267049579066,
+      "family": "CreativeWork",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "MediaObject",
+        "MediaObject"
+      ],
+      "returned_pattern": [
+        "MediaObject",
+        "MediaObject"
+      ]
+    },
+    {
+      "term": "GenderType",
+      "cosine": 0.6724404309310449,
+      "family": "Intangible",
+      "vote": null,
+      "source_pattern": [
+        "WearableSizeGroupEnumeration",
+        "LegalForceStatus"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "JobPosting"
+      ]
+    },
+    {
+      "term": "CheckInAction",
+      "cosine": 0.6587486577814672,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "OrderAction",
+        "RegisterAction"
+      ],
+      "returned_pattern": [
+        "Attorney",
+        "RegisterAction"
+      ]
+    },
+    {
+      "term": "BuyAction",
+      "cosine": 0.6274655149742053,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "OrderAction",
+        "OrderAction"
+      ],
+      "returned_pattern": [
+        "OrderAction",
+        "OrderAction"
+      ]
+    },
+    {
+      "term": "OfferForPurchase",
+      "cosine": 0.7050403610729938,
+      "family": "Intangible",
+      "vote": "Intangible",
+      "source_pattern": [
+        "OfferForLease",
+        "OfferForLease"
+      ],
+      "returned_pattern": [
+        "OfferForLease",
+        "OfferForLease"
+      ]
+    },
+    {
+      "term": "PostalCodeRangeSpecification",
+      "cosine": 0.45795995463496525,
+      "family": "Intangible",
+      "vote": "Intangible",
+      "source_pattern": [
+        "DefinedRegion",
+        "DefinedRegion"
+      ],
+      "returned_pattern": [
+        "HealthPlanCostSharingSpecification",
+        "HealthPlanCostSharingSpecification"
+      ]
+    },
+    {
+      "term": "EntertainmentBusiness",
+      "cosine": 0.5159449257691121,
+      "family": "Organization",
+      "vote": "Action",
+      "source_pattern": [
+        "TouristInformationCenter",
+        "TouristInformationCenter"
+      ],
+      "returned_pattern": [
+        "OrderAction",
+        "OrderAction"
+      ]
+    },
+    {
+      "term": "LoginAction",
+      "cosine": 0.7163565167101482,
+      "family": "Action",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "MobileApplication",
+        "MobileApplication"
+      ],
+      "returned_pattern": [
+        "Credential",
+        "Credential"
+      ]
+    },
+    {
+      "term": "ItemAvailability",
+      "cosine": 0.5805378337742785,
+      "family": "Intangible",
+      "vote": null,
+      "source_pattern": [
+        "WearableSizeGroupEnumeration",
+        "LegalForceStatus"
+      ],
+      "returned_pattern": [
+        "OrderAction",
+        "ClaimReview"
+      ]
+    },
+    {
+      "term": "Reservoir",
+      "cosine": 0.5063160833785857,
+      "family": "Place",
+      "vote": "Place",
+      "source_pattern": [
+        "AchieveAction",
+        "ReservationPackage"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "CampingPitch"
+      ]
+    },
+    {
+      "term": "MedicalCode",
+      "cosine": 0.580801365328318,
+      "family": "Intangible",
+      "vote": null,
+      "source_pattern": [
+        "HealthPlanCostSharingSpecification",
+        "HealthPlanCostSharingSpecification"
+      ],
+      "returned_pattern": [
+        "OrderAction",
+        "DataFeedItem"
+      ]
+    },
+    {
+      "term": "ReturnAction",
+      "cosine": 0.6285703257422741,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "AchieveAction",
+        "AchieveAction"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "ViewAction"
+      ]
+    },
+    {
+      "term": "DrugPrescriptionStatus",
+      "cosine": 0.5255634651536596,
+      "family": "Intangible",
+      "vote": "Intangible",
+      "source_pattern": [
+        "HealthPlanCostSharingSpecification",
+        "HealthPlanCostSharingSpecification"
+      ],
+      "returned_pattern": [
+        "GamePlayMode",
+        "GamePlayMode"
+      ]
+    },
+    {
+      "term": "AMRadioChannel",
+      "cosine": 0.598724600737476,
+      "family": "Intangible",
+      "vote": null,
+      "source_pattern": [
+        "RadioEpisode",
+        "RadioEpisode"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "Seat"
+      ]
+    },
+    {
+      "term": "WebPage",
+      "cosine": 0.4834071038454576,
+      "family": "CreativeWork",
+      "vote": null,
+      "source_pattern": [
+        "MediaObject",
+        "EndorsementRating"
+      ],
+      "returned_pattern": [
+        "OrderAction",
+        "Seat"
+      ]
+    },
+    {
+      "term": "Newspaper",
+      "cosine": 0.6577270584093156,
+      "family": "CreativeWork",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "Poster",
+        "Poster"
+      ],
+      "returned_pattern": [
+        "Credential",
+        "Credential"
+      ]
+    },
+    {
+      "term": "ReturnMethodEnumeration",
+      "cosine": 0.9012436062793642,
+      "family": "Intangible",
+      "vote": "Intangible",
+      "source_pattern": [
+        "WearableSizeGroupEnumeration",
+        "MerchantReturnPolicy"
+      ],
+      "returned_pattern": [
+        "WearableSizeGroupEnumeration",
+        "MerchantReturnPolicy"
+      ]
+    },
+    {
+      "term": "Audience",
+      "cosine": 0.4618033721051968,
+      "family": "Intangible",
+      "vote": "Organization",
+      "source_pattern": [
+        "WearableSizeGroupEnumeration",
+        "PeopleAudience"
+      ],
+      "returned_pattern": [
+        "Attorney",
+        "Attorney"
+      ]
+    },
+    {
+      "term": "WriteAction",
+      "cosine": 0.7758433557430023,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "AchieveAction",
+        "ClaimReview"
+      ],
+      "returned_pattern": [
+        "OrderAction",
+        "OrderAction"
+      ]
+    },
+    {
+      "term": "ComicIssue",
+      "cosine": 0.5362442992236465,
+      "family": "CreativeWork",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "RadioEpisode",
+        "ComicCoverArt"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "ComicCoverArt"
+      ]
+    },
+    {
+      "term": "OfficeEquipmentStore",
+      "cosine": 0.6571535367755315,
+      "family": "Organization",
+      "vote": "Organization",
+      "source_pattern": [
+        "TouristInformationCenter",
+        "TouristInformationCenter"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "TouristInformationCenter"
+      ]
+    },
+    {
+      "term": "BoatReservation",
+      "cosine": 0.7780701971934971,
+      "family": "Intangible",
+      "vote": null,
+      "source_pattern": [
+        "OfferForLease",
+        "Seat"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "Seat"
+      ]
+    },
+    {
+      "term": "CommentAction",
+      "cosine": 0.8243766609638927,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "AchieveAction",
+        "ClaimReview"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "DislikeAction"
+      ]
+    },
+    {
+      "term": "OrganizeAction",
+      "cosine": 0.6275545448206978,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "AchieveAction",
+        "AchieveAction"
+      ],
+      "returned_pattern": [
+        "OrderAction",
+        "OrderAction"
+      ]
+    },
+    {
+      "term": "EventStatusType",
+      "cosine": 0.6616820598361546,
+      "family": "Intangible",
+      "vote": "Event",
+      "source_pattern": [
+        "ExhibitionEvent",
+        "RsvpResponseType"
+      ],
+      "returned_pattern": [
+        "ExhibitionEvent",
+        "ExhibitionEvent"
+      ]
+    },
+    {
+      "term": "VoteAction",
+      "cosine": 0.5574619276168704,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "AchieveAction",
+        "AchieveAction"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "ViewAction"
+      ]
+    },
+    {
+      "term": "TypeAndQuantityNode",
+      "cosine": 0.5376846239193959,
+      "family": "Intangible",
+      "vote": "Organization",
+      "source_pattern": [
+        "HealthPlanCostSharingSpecification",
+        "StructuredValue"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "TouristInformationCenter"
+      ]
+    },
+    {
+      "term": "TravelAction",
+      "cosine": 0.7375851873533184,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "AchieveAction",
+        "Trip"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "AchieveAction"
+      ]
+    },
+    {
+      "term": "EnvironmentalProductDeclaration",
+      "cosine": 0.37324598026979955,
+      "family": "CreativeWork",
+      "vote": "Organization",
+      "source_pattern": [
+        "Credential",
+        "EngineSpecification"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "TouristInformationCenter"
+      ]
+    },
+    {
+      "term": "AutomotiveBusiness",
+      "cosine": 0.6647498798053939,
+      "family": "Organization",
+      "vote": "Organization",
+      "source_pattern": [
+        "RadioEpisode",
+        "DriveWheelConfigurationValue"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "TouristInformationCenter"
+      ]
+    },
+    {
+      "term": "OpeningHoursSpecification",
+      "cosine": 0.5120456272489096,
+      "family": "Intangible",
+      "vote": "Action",
+      "source_pattern": [
+        "OfferForLease",
+        "StructuredValue"
+      ],
+      "returned_pattern": [
+        "OrderAction",
+        "OrderAction"
+      ]
+    },
+    {
+      "term": "EducationalOrganization",
+      "cosine": 0.6715707430893105,
+      "family": "Place",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "TouristInformationCenter",
+        "ResearchOrganization"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "DataFeedItem"
+      ]
+    },
+    {
+      "term": "QAPage",
+      "cosine": 0.551250676269008,
+      "family": "CreativeWork",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "MediaObject",
+        "ItemPage"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "ComicCoverArt"
+      ]
+    },
+    {
+      "term": "DeliveryMethod",
+      "cosine": 0.5634857099347222,
+      "family": "Intangible",
+      "vote": "Intangible",
+      "source_pattern": [
+        "OrderAction",
+        "PaymentMethodType"
+      ],
+      "returned_pattern": [
+        "HealthPlanCostSharingSpecification",
+        "HealthPlanCostSharingSpecification"
+      ]
+    },
+    {
+      "term": "AnalysisNewsArticle",
+      "cosine": 0.5481575858430165,
+      "family": "CreativeWork",
+      "vote": null,
+      "source_pattern": [
+        "MediaObject",
+        "LiveBlogPosting"
+      ],
+      "returned_pattern": [
+        "GamePlayMode",
+        "DataFeedItem"
+      ]
+    },
+    {
+      "term": "Specialty",
+      "cosine": 0.39862654405310244,
+      "family": "Intangible",
+      "vote": null,
+      "source_pattern": [
+        "AchieveAction",
+        "AchieveAction"
+      ],
+      "returned_pattern": [
+        "Attorney",
+        "DriveWheelConfigurationValue"
+      ]
+    },
+    {
+      "term": "SportsActivityLocation",
+      "cosine": 0.5011695229965315,
+      "family": "Organization",
+      "vote": null,
+      "source_pattern": [
+        "TouristInformationCenter",
+        "TouristInformationCenter"
+      ],
+      "returned_pattern": [
+        "WearableSizeGroupEnumeration",
+        "DriveWheelConfigurationValue"
+      ]
+    },
+    {
+      "term": "RadioClip",
+      "cosine": 0.8512986808222204,
+      "family": "CreativeWork",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "RadioEpisode",
+        "RadioEpisode"
+      ],
+      "returned_pattern": [
+        "RadioEpisode",
+        "RadioEpisode"
+      ]
+    },
+    {
+      "term": "OperatingSystem",
+      "cosine": 0.4379726203900737,
+      "family": "CreativeWork",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "MobileApplication",
+        "MobileApplication"
+      ],
+      "returned_pattern": [
+        "GamePlayMode",
+        "ComicCoverArt"
+      ]
+    },
+    {
+      "term": "SearchResultsPage",
+      "cosine": 0.7362693194657339,
+      "family": "CreativeWork",
+      "vote": "Event",
+      "source_pattern": [
+        "ExhibitionEvent",
+        "SingleFamilyResidence"
+      ],
+      "returned_pattern": [
+        "ExhibitionEvent",
+        "ExhibitionEvent"
+      ]
+    },
+    {
+      "term": "MedicalAudienceType",
+      "cosine": 0.4900547958698849,
+      "family": "Intangible",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "WearableSizeGroupEnumeration",
+        "WearableSizeGroupEnumeration"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "DataFeedItem"
+      ]
+    },
+    {
+      "term": "CriticReview",
+      "cosine": 0.5853546083235553,
+      "family": "CreativeWork",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "Attorney",
+        "ClaimReview"
+      ],
+      "returned_pattern": [
+        "Attorney",
+        "ClaimReview"
+      ]
+    },
+    {
+      "term": "OrderItem",
+      "cosine": 0.5992217944573273,
+      "family": "Intangible",
+      "vote": "Action",
+      "source_pattern": [
+        "OrderAction",
+        "OrderAction"
+      ],
+      "returned_pattern": [
+        "OrderAction",
+        "OrderAction"
+      ]
+    },
+    {
+      "term": "GovernmentService",
+      "cosine": 0.5571696977524521,
+      "family": "Intangible",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "OrderAction",
+        "ServiceChannel"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "ItemPage"
+      ]
+    },
+    {
+      "term": "RadioChannel",
+      "cosine": 0.9427098812887185,
+      "family": "Intangible",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "RadioEpisode",
+        "RadioEpisode"
+      ],
+      "returned_pattern": [
+        "RadioEpisode",
+        "RadioEpisode"
+      ]
+    },
+    {
+      "term": "DigitalPlatformEnumeration",
+      "cosine": 0.5154593444269232,
+      "family": "Intangible",
+      "vote": "Intangible",
+      "source_pattern": [
+        "WearableSizeGroupEnumeration",
+        "EndorsementRating"
+      ],
+      "returned_pattern": [
+        "WearableSizeGroupEnumeration",
+        "LegalForceStatus"
+      ]
+    },
+    {
+      "term": "Rating",
+      "cosine": 0.5327909705998845,
+      "family": "Intangible",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "MenuSection",
+        "EndorsementRating"
+      ],
+      "returned_pattern": [
+        "Credential",
+        "Credential"
+      ]
+    },
+    {
+      "term": "ItemListOrderType",
+      "cosine": 0.5788271155311369,
+      "family": "Intangible",
+      "vote": "Action",
+      "source_pattern": [
+        "WearableSizeGroupEnumeration",
+        "EndorsementRating"
+      ],
+      "returned_pattern": [
+        "OrderAction",
+        "OrderAction"
+      ]
+    },
+    {
+      "term": "ApartmentComplex",
+      "cosine": 0.44476082122703464,
+      "family": "Place",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "TouristInformationCenter",
+        "SingleFamilyResidence"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "ItemPage"
+      ]
+    },
+    {
+      "term": "AccountingService",
+      "cosine": 0.6976501757223527,
+      "family": "Organization",
+      "vote": null,
+      "source_pattern": [
+        "Attorney",
+        "Attorney"
+      ],
+      "returned_pattern": [
+        "Attorney",
+        "JobPosting"
+      ]
+    },
+    {
+      "term": "SportsTeam",
+      "cosine": 0.6166146444004565,
+      "family": "Organization",
+      "vote": null,
+      "source_pattern": [
+        "TouristInformationCenter",
+        "SportsOrganization"
+      ],
+      "returned_pattern": [
+        "ExhibitionEvent",
+        "ResearchOrganization"
+      ]
+    },
+    {
+      "term": "ArchiveOrganization",
+      "cosine": 0.5533295736289006,
+      "family": "Organization",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "Poster",
+        "ServiceChannel"
+      ],
+      "returned_pattern": [
+        "OfferForLease",
+        "ClaimReview"
+      ]
+    },
+    {
+      "term": "PaymentChargeSpecification",
+      "cosine": 0.6179570395558851,
+      "family": "Intangible",
+      "vote": "Intangible",
+      "source_pattern": [
+        "HealthPlanCostSharingSpecification",
+        "PaymentMethodType"
+      ],
+      "returned_pattern": [
+        "WearableSizeGroupEnumeration",
+        "MerchantReturnPolicy"
+      ]
+    },
+    {
+      "term": "LegalValueLevel",
+      "cosine": 0.5924595795268801,
+      "family": "Intangible",
+      "vote": null,
+      "source_pattern": [
+        "HealthPlanCostSharingSpecification",
+        "LegalForceStatus"
+      ],
+      "returned_pattern": [
+        "MenuSection",
+        "LegalForceStatus"
+      ]
+    },
+    {
+      "term": "FireStation",
+      "cosine": 0.4114889100747109,
+      "family": "Place",
+      "vote": "Intangible",
+      "source_pattern": [
+        "TouristInformationCenter",
+        "TouristInformationCenter"
+      ],
+      "returned_pattern": [
+        "WearableSizeGroupEnumeration",
+        "ReservationPackage"
+      ]
+    },
+    {
+      "term": "WebPageElement",
+      "cosine": 0.5990926888896149,
+      "family": "CreativeWork",
+      "vote": null,
+      "source_pattern": [
+        "MediaObject",
+        "ItemPage"
+      ],
+      "returned_pattern": [
+        "RadioEpisode",
+        "ViewAction"
+      ]
+    },
+    {
+      "term": "DanceGroup",
+      "cosine": 0.581946963330758,
+      "family": "Organization",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "TouristInformationCenter",
+        "LibrarySystem"
+      ],
+      "returned_pattern": [
+        "RadioEpisode",
+        "RadioEpisode"
+      ]
+    },
+    {
+      "term": "VisualArtwork",
+      "cosine": 0.7608895832605161,
+      "family": "CreativeWork",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "GamePlayMode",
+        "ComicCoverArt"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "ComicCoverArt"
+      ]
+    },
+    {
+      "term": "ResetPasswordAction",
+      "cosine": 0.7584514054598825,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "MobileApplication",
+        "MobileApplication"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "RegisterAction"
+      ]
+    },
+    {
+      "term": "BusTrip",
+      "cosine": 0.5748273644587001,
+      "family": "Intangible",
+      "vote": null,
+      "source_pattern": [
+        "TouristInformationCenter",
+        "TouristInformationCenter"
+      ],
+      "returned_pattern": [
+        "Attorney",
+        "LodgingBusiness"
+      ]
+    },
+    {
+      "term": "FoodEstablishmentReservation",
+      "cosine": 0.6322856160723349,
+      "family": "Intangible",
+      "vote": "Organization",
+      "source_pattern": [
+        "MenuSection",
+        "MenuSection"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "TouristInformationCenter"
+      ]
+    },
+    {
+      "term": "Apartment",
+      "cosine": 0.45122005199730825,
+      "family": "Place",
+      "vote": "Place",
+      "source_pattern": [
+        "OfferForLease",
+        "CampingPitch"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "CampingPitch"
+      ]
+    },
+    {
+      "term": "ReviewNewsArticle",
+      "cosine": 0.486371872144966,
+      "family": "CreativeWork",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "Attorney",
+        "ClaimReview"
+      ],
+      "returned_pattern": [
+        "RadioEpisode",
+        "RadioEpisode"
+      ]
+    },
+    {
+      "term": "LiquorStore",
+      "cosine": 0.4010140590321697,
+      "family": "Organization",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "TouristInformationCenter",
+        "LodgingBusiness"
+      ],
+      "returned_pattern": [
+        "RadioEpisode",
+        "RadioEpisode"
+      ]
+    },
+    {
+      "term": "MusicRelease",
+      "cosine": 0.5512642184748656,
+      "family": "CreativeWork",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "RadioEpisode",
+        "SheetMusic"
+      ],
+      "returned_pattern": [
+        "RadioEpisode",
+        "RadioEpisode"
+      ]
+    },
+    {
+      "term": "RadioBroadcastService",
+      "cosine": 0.5176219040038967,
+      "family": "Intangible",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "RadioEpisode",
+        "RadioEpisode"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "SheetMusic"
+      ]
+    },
+    {
+      "term": "TVEpisode",
+      "cosine": 0.7694658205032955,
+      "family": "CreativeWork",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "RadioEpisode",
+        "RadioEpisode"
+      ],
+      "returned_pattern": [
+        "RadioEpisode",
+        "RadioEpisode"
+      ]
+    },
+    {
+      "term": "IgnoreAction",
+      "cosine": 0.6962141294415167,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "AchieveAction",
+        "DislikeAction"
+      ],
+      "returned_pattern": [
+        "OrderAction",
+        "OrderAction"
+      ]
+    },
+    {
+      "term": "ConfirmAction",
+      "cosine": 0.7518835467758157,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "AchieveAction",
+        "RegisterAction"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "RegisterAction"
+      ]
+    },
+    {
+      "term": "MedicalSpecialty",
+      "cosine": 0.5244051708146941,
+      "family": "Intangible",
+      "vote": "Organization",
+      "source_pattern": [
+        "MenuSection",
+        "ExercisePlan"
+      ],
+      "returned_pattern": [
+        "HealthPlanCostSharingSpecification",
+        "ResearchOrganization"
+      ]
+    },
+    {
+      "term": "Quiz",
+      "cosine": 0.5802150070856724,
+      "family": "CreativeWork",
+      "vote": null,
+      "source_pattern": [
+        "TouristInformationCenter",
+        "Answer"
+      ],
+      "returned_pattern": [
+        "GamePlayMode",
+        "DataFeedItem"
+      ]
+    },
+    {
+      "term": "ListenAction",
+      "cosine": 0.6733046791551528,
+      "family": "Action",
+      "vote": null,
+      "source_pattern": [
+        "RadioEpisode",
+        "ViewAction"
+      ],
+      "returned_pattern": [
+        "RadioEpisode",
+        "ViewAction"
+      ]
+    },
+    {
+      "term": "ListItem",
+      "cosine": 0.630706337112221,
+      "family": "Intangible",
+      "vote": null,
+      "source_pattern": [
+        "MenuSection",
+        "JobPosting"
+      ],
+      "returned_pattern": [
+        "RadioEpisode",
+        "ViewAction"
+      ]
+    },
+    {
+      "term": "DiagnosticLab",
+      "cosine": 0.44814977199194356,
+      "family": "Organization",
+      "vote": "Action",
+      "source_pattern": [
+        "HealthPlanCostSharingSpecification",
+        "CovidTestingFacility"
+      ],
+      "returned_pattern": [
+        "OrderAction",
+        "ViewAction"
+      ]
+    },
+    {
+      "term": "ExchangeRateSpecification",
+      "cosine": 0.5850243453028579,
+      "family": "Intangible",
+      "vote": null,
+      "source_pattern": [
+        "HealthPlanCostSharingSpecification",
+        "StructuredValue"
+      ],
+      "returned_pattern": [
+        "HealthPlanCostSharingSpecification",
+        "DataFeedItem"
+      ]
+    },
+    {
+      "term": "MiddleSchool",
+      "cosine": 0.5836294666366042,
+      "family": "Place",
+      "vote": null,
+      "source_pattern": [
+        "Attorney",
+        "SingleFamilyResidence"
+      ],
+      "returned_pattern": [
+        "GamePlayMode",
+        "SingleFamilyResidence"
+      ]
+    },
+    {
+      "term": "WPAdBlock",
+      "cosine": 0.5545139170876618,
+      "family": "CreativeWork",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "TouristInformationCenter",
+        "ComicCoverArt"
+      ],
+      "returned_pattern": [
+        "RadioEpisode",
+        "Answer"
+      ]
+    },
+    {
+      "term": "LegalService",
+      "cosine": 0.4634869799347375,
+      "family": "Organization",
+      "vote": "Place",
+      "source_pattern": [
+        "Attorney",
+        "Attorney"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "CampingPitch"
+      ]
+    },
+    {
+      "term": "EnergyStarEnergyEfficiencyEnumeration",
+      "cosine": 0.46663405179418277,
+      "family": "Intangible",
+      "vote": "Intangible",
+      "source_pattern": [
+        "Credential",
+        "EUEnergyEfficiencyEnumeration"
+      ],
+      "returned_pattern": [
+        "GamePlayMode",
+        "EngineSpecification"
+      ]
+    },
+    {
+      "term": "MedicalAudience",
+      "cosine": 0.6211671628123899,
+      "family": "Intangible",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "HealthPlanCostSharingSpecification",
+        "HealthPlanCostSharingSpecification"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "ItemPage"
+      ]
+    },
+    {
+      "term": "PhysicalActivityCategory",
+      "cosine": 0.4061320428480265,
+      "family": "Intangible",
+      "vote": null,
+      "source_pattern": [
+        "WearableSizeGroupEnumeration",
+        "ExercisePlan"
+      ],
+      "returned_pattern": [
+        "GamePlayMode",
+        "SheetMusic"
+      ]
+    },
+    {
+      "term": "RepaymentSpecification",
+      "cosine": 0.5760767468892236,
+      "family": "Intangible",
+      "vote": null,
+      "source_pattern": [
+        "HealthPlanCostSharingSpecification",
+        "StructuredValue"
+      ],
+      "returned_pattern": [
+        "OrderAction",
+        "DriveWheelConfigurationValue"
+      ]
+    },
+    {
+      "term": "Report",
+      "cosine": 0.4831786778923578,
+      "family": "CreativeWork",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "HealthPlanCostSharingSpecification",
+        "ResearchOrganization"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "ComicCoverArt"
+      ]
+    },
+    {
+      "term": "DefinedTermSet",
+      "cosine": 0.639350886842317,
+      "family": "CreativeWork",
+      "vote": "Action",
+      "source_pattern": [
+        "MenuSection",
+        "PeopleAudience"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "RegisterAction"
+      ]
+    },
+    {
+      "term": "BankAccount",
+      "cosine": 0.6157141164468773,
+      "family": "Intangible",
+      "vote": "Organization",
+      "source_pattern": [
+        "OrderAction",
+        "DepositAccount"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "LodgingBusiness"
+      ]
+    },
+    {
+      "term": "ComicStory",
+      "cosine": 0.4235313532357401,
+      "family": "CreativeWork",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "RadioEpisode",
+        "ComicCoverArt"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "ComicCoverArt"
+      ]
+    },
+    {
+      "term": "BedType",
+      "cosine": 0.4704689215628791,
+      "family": "Intangible",
+      "vote": null,
+      "source_pattern": [
+        "OfferForLease",
+        "Seat"
+      ],
+      "returned_pattern": [
+        "WearableSizeGroupEnumeration",
+        "JobPosting"
+      ]
+    },
+    {
+      "term": "RentalCarReservation",
+      "cosine": 0.881708287659026,
+      "family": "Intangible",
+      "vote": "Intangible",
+      "source_pattern": [
+        "OfferForLease",
+        "Seat"
+      ],
+      "returned_pattern": [
+        "OfferForLease",
+        "Seat"
+      ]
+    },
+    {
+      "term": "AggregateRating",
+      "cosine": 0.5809097883102327,
+      "family": "Intangible",
+      "vote": null,
+      "source_pattern": [
+        "GamePlayMode",
+        "EndorsementRating"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "Trip"
+      ]
+    },
+    {
+      "term": "TaxiService",
+      "cosine": 0.5446279152682665,
+      "family": "Intangible",
+      "vote": "Place",
+      "source_pattern": [
+        "OfferForLease",
+        "OfferForLease"
+      ],
+      "returned_pattern": [
+        "OfferForLease",
+        "CampingPitch"
+      ]
+    },
+    {
+      "term": "WinAction",
+      "cosine": 0.670212976557411,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "AchieveAction",
+        "AchieveAction"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "AchieveAction"
+      ]
+    },
+    {
+      "term": "NightClub",
+      "cosine": 0.5555368378289511,
+      "family": "Organization",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "TouristInformationCenter",
+        "TouristInformationCenter"
+      ],
+      "returned_pattern": [
+        "RadioEpisode",
+        "SheetMusic"
+      ]
+    },
+    {
+      "term": "MedicalScholarlyArticle",
+      "cosine": 0.50543625903295,
+      "family": "CreativeWork",
+      "vote": null,
+      "source_pattern": [
+        "HealthPlanCostSharingSpecification",
+        "ComicCoverArt"
+      ],
+      "returned_pattern": [
+        "MediaObject",
+        "ViewAction"
+      ]
+    },
+    {
+      "term": "ItemList",
+      "cosine": 0.5982942090931402,
+      "family": "Intangible",
+      "vote": "Intangible",
+      "source_pattern": [
+        "MenuSection",
+        "MenuSection"
+      ],
+      "returned_pattern": [
+        "WearableSizeGroupEnumeration",
+        "PeopleAudience"
+      ]
+    },
+    {
+      "term": "QualitativeValue",
+      "cosine": 0.5501007894975544,
+      "family": "Intangible",
+      "vote": "Place",
+      "source_pattern": [
+        "WearableSizeGroupEnumeration",
+        "WearableSizeGroupEnumeration"
+      ],
+      "returned_pattern": [
+        "DefinedRegion",
+        "Language"
+      ]
+    },
+    {
+      "term": "Optician",
+      "cosine": 0.5032189012169868,
+      "family": "Organization",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "TouristInformationCenter",
+        "TouristInformationCenter"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "ComicCoverArt"
+      ]
+    },
+    {
+      "term": "EndorseAction",
+      "cosine": 0.6465372250445099,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "OrderAction",
+        "OrderAction"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "DislikeAction"
+      ]
+    },
+    {
+      "term": "AllocateAction",
+      "cosine": 0.7160236032787624,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "AchieveAction",
+        "AchieveAction"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "AchieveAction"
+      ]
+    },
+    {
+      "term": "PaymentStatusType",
+      "cosine": 0.5932720178544819,
+      "family": "Intangible",
+      "vote": "Action",
+      "source_pattern": [
+        "HealthPlanCostSharingSpecification",
+        "PaymentMethodType"
+      ],
+      "returned_pattern": [
+        "OrderAction",
+        "OrderAction"
+      ]
+    },
+    {
+      "term": "HousePainter",
+      "cosine": 0.46728164235041514,
+      "family": "Organization",
+      "vote": null,
+      "source_pattern": [
+        "TouristInformationCenter",
+        "ComicCoverArt"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "DataFeedItem"
+      ]
+    },
+    {
+      "term": "EventReservation",
+      "cosine": 0.738036147291363,
+      "family": "Intangible",
+      "vote": null,
+      "source_pattern": [
+        "OfferForLease",
+        "Seat"
+      ],
+      "returned_pattern": [
+        "ExhibitionEvent",
+        "Seat"
+      ]
+    },
+    {
+      "term": "ContactPage",
+      "cosine": 0.8143148571378547,
+      "family": "CreativeWork",
+      "vote": "Event",
+      "source_pattern": [
+        "TouristInformationCenter",
+        "SingleFamilyResidence"
+      ],
+      "returned_pattern": [
+        "ExhibitionEvent",
+        "ExhibitionEvent"
+      ]
+    },
+    {
+      "term": "TradeAction",
+      "cosine": 0.5969266245552204,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "OrderAction",
+        "OrderAction"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "ViewAction"
+      ]
+    },
+    {
+      "term": "MusicReleaseFormatType",
+      "cosine": 0.5193307945817671,
+      "family": "Intangible",
+      "vote": "Intangible",
+      "source_pattern": [
+        "MediaObject",
+        "SheetMusic"
+      ],
+      "returned_pattern": [
+        "HealthPlanCostSharingSpecification",
+        "HealthPlanCostSharingSpecification"
+      ]
+    },
+    {
+      "term": "WearAction",
+      "cosine": 0.7177939510607907,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "AchieveAction",
+        "ViewAction"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "AchieveAction"
+      ]
+    },
+    {
+      "term": "ShoppingCenter",
+      "cosine": 0.5355843255846885,
+      "family": "Organization",
+      "vote": null,
+      "source_pattern": [
+        "TouristInformationCenter",
+        "TouristInformationCenter"
+      ],
+      "returned_pattern": [
+        "RadioEpisode",
+        "ViewAction"
+      ]
+    },
+    {
+      "term": "TouristTrip",
+      "cosine": 0.7383238119509463,
+      "family": "Intangible",
+      "vote": "Organization",
+      "source_pattern": [
+        "TouristInformationCenter",
+        "Trip"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "TouristInformationCenter"
+      ]
+    },
+    {
+      "term": "BroadcastService",
+      "cosine": 0.5143746114106917,
+      "family": "Intangible",
+      "vote": "Intangible",
+      "source_pattern": [
+        "OrderAction",
+        "OrderAction"
+      ],
+      "returned_pattern": [
+        "GamePlayMode",
+        "EmployeeRole"
+      ]
+    },
+    {
+      "term": "HotelRoom",
+      "cosine": 0.4385533406796574,
+      "family": "Place",
+      "vote": null,
+      "source_pattern": [
+        "OfferForLease",
+        "CampingPitch"
+      ],
+      "returned_pattern": [
+        "WearableSizeGroupEnumeration",
+        "StructuredValue"
+      ]
+    },
+    {
+      "term": "PhysicalExam",
+      "cosine": 0.5616600604932609,
+      "family": "Intangible",
+      "vote": null,
+      "source_pattern": [
+        "HealthPlanCostSharingSpecification",
+        "ExercisePlan"
+      ],
+      "returned_pattern": [
+        "OrderAction",
+        "MemberProgramTier"
+      ]
+    },
+    {
+      "term": "CreativeWorkSeries",
+      "cosine": 0.6054327396240959,
+      "family": "CreativeWork",
+      "vote": null,
+      "source_pattern": [
+        "MediaObject",
+        "MediaObject"
+      ],
+      "returned_pattern": [
+        "HealthPlanCostSharingSpecification",
+        "PeopleAudience"
+      ]
+    },
+    {
+      "term": "GiveAction",
+      "cosine": 0.8124813726997181,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "AchieveAction",
+        "RegisterAction"
+      ],
+      "returned_pattern": [
+        "OrderAction",
+        "OrderAction"
+      ]
+    },
+    {
+      "term": "WPSideBar",
+      "cosine": 0.5994311963898793,
+      "family": "CreativeWork",
+      "vote": "Organization",
+      "source_pattern": [
+        "TouristInformationCenter",
+        "ComicCoverArt"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "TouristInformationCenter"
+      ]
+    },
+    {
+      "term": "MobilePhoneStore",
+      "cosine": 0.5422960101204523,
+      "family": "Organization",
+      "vote": null,
+      "source_pattern": [
+        "MobileApplication",
+        "MobileApplication"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "JobPosting"
+      ]
+    },
+    {
+      "term": "BookFormatType",
+      "cosine": 0.6104214097247492,
+      "family": "Intangible",
+      "vote": null,
+      "source_pattern": [
+        "TouristInformationCenter",
+        "ComicCoverArt"
+      ],
+      "returned_pattern": [
+        "MobileApplication",
+        "DataFeedItem"
+      ]
+    },
+    {
+      "term": "Project",
+      "cosine": 0.5448937095469144,
+      "family": "Organization",
+      "vote": null,
+      "source_pattern": [
+        "AchieveAction",
+        "GeospatialGeometry"
+      ],
+      "returned_pattern": [
+        "OrderAction",
+        "DataFeedItem"
+      ]
+    },
+    {
+      "term": "TVClip",
+      "cosine": 0.9789054718884647,
+      "family": "CreativeWork",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "RadioEpisode",
+        "RadioEpisode"
+      ],
+      "returned_pattern": [
+        "RadioEpisode",
+        "RadioEpisode"
+      ]
+    },
+    {
+      "term": "TheaterGroup",
+      "cosine": 0.5840390159241462,
+      "family": "Organization",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "RadioEpisode",
+        "ResearchOrganization"
+      ],
+      "returned_pattern": [
+        "RadioEpisode",
+        "RadioEpisode"
+      ]
+    },
+    {
+      "term": "OfferShippingDetails",
+      "cosine": 0.44128713635857,
+      "family": "Intangible",
+      "vote": "Event",
+      "source_pattern": [
+        "DefinedRegion",
+        "DefinedRegion"
+      ],
+      "returned_pattern": [
+        "ExhibitionEvent",
+        "ExhibitionEvent"
+      ]
+    },
+    {
+      "term": "AskAction",
+      "cosine": 0.6159587108288234,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "AchieveAction",
+        "RegisterAction"
+      ],
+      "returned_pattern": [
+        "OrderAction",
+        "OrderAction"
+      ]
+    },
+    {
+      "term": "GeoCoordinates",
+      "cosine": 0.5673176612957018,
+      "family": "Intangible",
+      "vote": "Organization",
+      "source_pattern": [
+        "TouristInformationCenter",
+        "Trip"
+      ],
+      "returned_pattern": [
+        "OrderAction",
+        "ResearchOrganization"
+      ]
+    },
+    {
+      "term": "HowToSupply",
+      "cosine": 0.6231628941954174,
+      "family": "Intangible",
+      "vote": "Action",
+      "source_pattern": [
+        "OrderAction",
+        "OrderAction"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "AchieveAction"
+      ]
+    },
+    {
+      "term": "FulfillmentTypeEnumeration",
+      "cosine": 0.7270349576412646,
+      "family": "Intangible",
+      "vote": "Organization",
+      "source_pattern": [
+        "OrderAction",
+        "OrderAction"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "TouristInformationCenter"
+      ]
+    },
+    {
+      "term": "OrganizationRole",
+      "cosine": 0.8726671780283337,
+      "family": "Intangible",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "MenuSection",
+        "EmployeeRole"
+      ],
+      "returned_pattern": [
+        "OfferForLease",
+        "EmployeeRole"
+      ]
+    },
+    {
+      "term": "BackgroundNewsArticle",
+      "cosine": 0.6702548662368983,
+      "family": "CreativeWork",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "MediaObject",
+        "LiveBlogPosting"
+      ],
+      "returned_pattern": [
+        "MediaObject",
+        "MediaObject"
+      ]
+    },
+    {
+      "term": "ReadAction",
+      "cosine": 0.8279064878101687,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "AchieveAction",
+        "ViewAction"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "ViewAction"
+      ]
+    },
+    {
+      "term": "Review",
+      "cosine": 0.757843557995154,
+      "family": "CreativeWork",
+      "vote": null,
+      "source_pattern": [
+        "MenuSection",
+        "ItemPage"
+      ],
+      "returned_pattern": [
+        "Poster",
+        "ClaimReview"
+      ]
+    },
+    {
+      "term": "DrugPregnancyCategory",
+      "cosine": 0.4137460016587159,
+      "family": "Intangible",
+      "vote": "Organization",
+      "source_pattern": [
+        "HealthPlanCostSharingSpecification",
+        "HealthPlanCostSharingSpecification"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "TouristInformationCenter"
+      ]
+    },
+    {
+      "term": "TextDigitalDocument",
+      "cosine": 0.5691523292517748,
+      "family": "CreativeWork",
+      "vote": null,
+      "source_pattern": [
+        "MediaObject",
+        "SheetMusic"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "ComicCoverArt"
+      ]
+    },
+    {
+      "term": "EducationalOccupationalCredential",
+      "cosine": 0.4550963755557305,
+      "family": "CreativeWork",
+      "vote": null,
+      "source_pattern": [
+        "Credential",
+        "Credential"
+      ],
+      "returned_pattern": [
+        "WearableSizeGroupEnumeration",
+        "ComicCoverArt"
+      ]
+    },
+    {
+      "term": "Offer",
+      "cosine": 0.4779603256014973,
+      "family": "Intangible",
+      "vote": "Intangible",
+      "source_pattern": [
+        "OfferForLease",
+        "OfferForLease"
+      ],
+      "returned_pattern": [
+        "HealthPlanCostSharingSpecification",
+        "StructuredValue"
+      ]
+    },
+    {
+      "term": "SellAction",
+      "cosine": 0.5849751334572622,
+      "family": "Action",
+      "vote": null,
+      "source_pattern": [
+        "OrderAction",
+        "OrderAction"
+      ],
+      "returned_pattern": [
+        "OrderAction",
+        "ComicCoverArt"
+      ]
+    },
+    {
+      "term": "DataDownload",
+      "cosine": 0.5555687697502343,
+      "family": "CreativeWork",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "MediaObject",
+        "DataFeedItem"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "DataFeedItem"
+      ]
+    },
+    {
+      "term": "MediaManipulationRatingEnumeration",
+      "cosine": 0.5446652221390571,
+      "family": "Intangible",
+      "vote": null,
+      "source_pattern": [
+        "MediaObject",
+        "ClaimReview"
+      ],
+      "returned_pattern": [
+        "Credential",
+        "Conversation"
+      ]
+    },
+    {
+      "term": "CertificationStatusEnumeration",
+      "cosine": 0.5045208585736249,
+      "family": "Intangible",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "Credential",
+        "LegalForceStatus"
+      ],
+      "returned_pattern": [
+        "MobileApplication",
+        "MobileApplication"
+      ]
+    },
+    {
+      "term": "RadioSeason",
+      "cosine": 0.9353512951051358,
+      "family": "CreativeWork",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "RadioEpisode",
+        "RadioEpisode"
+      ],
+      "returned_pattern": [
+        "RadioEpisode",
+        "RadioEpisode"
+      ]
+    },
+    {
+      "term": "QuantitativeValueDistribution",
+      "cosine": 0.6349208732970055,
+      "family": "Intangible",
+      "vote": "Organization",
+      "source_pattern": [
+        "TouristInformationCenter",
+        "DataFeedItem"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "TouristInformationCenter"
+      ]
+    },
+    {
+      "term": "LocalBusiness",
+      "cosine": 0.6385436940786308,
+      "family": "Organization",
+      "vote": null,
+      "source_pattern": [
+        "MenuSection",
+        "MenuSection"
+      ],
+      "returned_pattern": [
+        "OrderAction",
+        "ItemPage"
+      ]
+    },
+    {
+      "term": "FoodService",
+      "cosine": 0.4556588836228089,
+      "family": "Intangible",
+      "vote": null,
+      "source_pattern": [
+        "MenuSection",
+        "LodgingBusiness"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "EUEnergyEfficiencyEnumeration"
+      ]
+    },
+    {
+      "term": "PlayAction",
+      "cosine": 0.5896935084024615,
+      "family": "Action",
+      "vote": null,
+      "source_pattern": [
+        "AchieveAction",
+        "RegisterAction"
+      ],
+      "returned_pattern": [
+        "OfferForLease",
+        "RegisterAction"
+      ]
+    },
+    {
+      "term": "DiscoverAction",
+      "cosine": 0.6401883372915765,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "AchieveAction",
+        "AchieveAction"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "AchieveAction"
+      ]
+    },
+    {
+      "term": "InformAction",
+      "cosine": 0.4917190041875922,
+      "family": "Action",
+      "vote": null,
+      "source_pattern": [
+        "AchieveAction",
+        "DislikeAction"
+      ],
+      "returned_pattern": [
+        "GamePlayMode",
+        "CampingPitch"
+      ]
+    },
+    {
+      "term": "GameServerStatus",
+      "cosine": 0.7397519956570777,
+      "family": "Intangible",
+      "vote": "Intangible",
+      "source_pattern": [
+        "GamePlayMode",
+        "GamePlayMode"
+      ],
+      "returned_pattern": [
+        "GamePlayMode",
+        "GamePlayMode"
+      ]
+    },
+    {
+      "term": "Comment",
+      "cosine": 0.40715628697246753,
+      "family": "CreativeWork",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "MediaObject",
+        "ClaimReview"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "SheetMusic"
+      ]
+    },
+    {
+      "term": "AboutPage",
+      "cosine": 0.8475406787889663,
+      "family": "CreativeWork",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "TouristInformationCenter",
+        "SingleFamilyResidence"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "SingleFamilyResidence"
+      ]
+    },
+    {
+      "term": "HVACBusiness",
+      "cosine": 0.5424932588970132,
+      "family": "Organization",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "TouristInformationCenter",
+        "LodgingBusiness"
+      ],
+      "returned_pattern": [
+        "MobileApplication",
+        "MobileApplication"
+      ]
+    },
+    {
+      "term": "SizeSpecification",
+      "cosine": 0.4062189414928854,
+      "family": "Intangible",
+      "vote": "Organization",
+      "source_pattern": [
+        "WearableSizeGroupEnumeration",
+        "WearableSizeGroupEnumeration"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "TouristInformationCenter"
+      ]
+    },
+    {
+      "term": "OwnershipInfo",
+      "cosine": 0.5382344915150852,
+      "family": "Intangible",
+      "vote": "Action",
+      "source_pattern": [
+        "HealthPlanCostSharingSpecification",
+        "StructuredValue"
+      ],
+      "returned_pattern": [
+        "OrderAction",
+        "OrderAction"
+      ]
+    },
+    {
+      "term": "TechArticle",
+      "cosine": 0.48859657984823435,
+      "family": "CreativeWork",
+      "vote": null,
+      "source_pattern": [
+        "WearableSizeGroupEnumeration",
+        "APIReference"
+      ],
+      "returned_pattern": [
+        "RadioEpisode",
+        "DriveWheelConfigurationValue"
+      ]
+    },
+    {
+      "term": "StatisticalVariable",
+      "cosine": 0.426862733008049,
+      "family": "Intangible",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "DefinedRegion",
+        "StructuredValue"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "ComicCoverArt"
+      ]
+    },
+    {
+      "term": "MoneyTransfer",
+      "cosine": 0.6406799739852744,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "AchieveAction",
+        "DepositAccount"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "AchieveAction"
+      ]
+    },
+    {
+      "term": "EducationalOccupationalProgram",
+      "cosine": 0.6153028669416203,
+      "family": "Intangible",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "Credential",
+        "Syllabus"
+      ],
+      "returned_pattern": [
+        "RadioEpisode",
+        "RadioEpisode"
+      ]
+    },
+    {
+      "term": "MedicalStudyStatus",
+      "cosine": 0.5899263150890778,
+      "family": "Intangible",
+      "vote": "Organization",
+      "source_pattern": [
+        "HealthPlanCostSharingSpecification",
+        "LegalForceStatus"
+      ],
+      "returned_pattern": [
+        "HealthPlanCostSharingSpecification",
+        "ResearchOrganization"
+      ]
+    },
+    {
+      "term": "OnlineBusiness",
+      "cosine": 0.5909814163737027,
+      "family": "Organization",
+      "vote": "Organization",
+      "source_pattern": [
+        "MenuSection",
+        "MenuSection"
+      ],
+      "returned_pattern": [
+        "Attorney",
+        "Attorney"
+      ]
+    },
+    {
+      "term": "PreOrderAction",
+      "cosine": 0.8297539950658669,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "OrderAction",
+        "OrderAction"
+      ],
+      "returned_pattern": [
+        "OrderAction",
+        "OrderAction"
+      ]
+    },
+    {
+      "term": "LakeBodyOfWater",
+      "cosine": 0.6002365407122598,
+      "family": "Place",
+      "vote": "Intangible",
+      "source_pattern": [
+        "TouristInformationCenter",
+        "Continent"
+      ],
+      "returned_pattern": [
+        "WearableSizeGroupEnumeration",
+        "WearableSizeGroupEnumeration"
+      ]
+    },
+    {
+      "term": "AssessAction",
+      "cosine": 0.7458629243860376,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "AchieveAction",
+        "Answer"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "AchieveAction"
+      ]
+    },
+    {
+      "term": "OrderStatus",
+      "cosine": 0.5915954165538608,
+      "family": "Intangible",
+      "vote": "Intangible",
+      "source_pattern": [
+        "OrderAction",
+        "LegalForceStatus"
+      ],
+      "returned_pattern": [
+        "HealthPlanCostSharingSpecification",
+        "HealthPlanCostSharingSpecification"
+      ]
+    },
+    {
+      "term": "TakeAction",
+      "cosine": 0.602165539099484,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "AchieveAction",
+        "RegisterAction"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "ViewAction"
+      ]
+    },
+    {
+      "term": "TieAction",
+      "cosine": 0.3610236030374069,
+      "family": "Action",
+      "vote": null,
+      "source_pattern": [
+        "AchieveAction",
+        "AchieveAction"
+      ],
+      "returned_pattern": [
+        "WearableSizeGroupEnumeration",
+        "CovidTestingFacility"
+      ]
+    },
+    {
+      "term": "WatchAction",
+      "cosine": 0.8797078211188699,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "AchieveAction",
+        "ViewAction"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "ViewAction"
+      ]
+    },
+    {
+      "term": "CDCPMDRecord",
+      "cosine": 0.4656893414409814,
+      "family": "Intangible",
+      "vote": null,
+      "source_pattern": [
+        "MediaObject",
+        "CovidTestingFacility"
+      ],
+      "returned_pattern": [
+        "GamePlayMode",
+        "CampingPitch"
+      ]
+    },
+    {
+      "term": "PublicToilet",
+      "cosine": 0.5287482603869484,
+      "family": "Place",
+      "vote": "Organization",
+      "source_pattern": [
+        "Poster",
+        "CampingPitch"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "TouristInformationCenter"
+      ]
+    },
+    {
+      "term": "ContactPointOption",
+      "cosine": 0.4468812376285647,
+      "family": "Intangible",
+      "vote": "Organization",
+      "source_pattern": [
+        "TouristInformationCenter",
+        "TouristInformationCenter"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "TouristInformationCenter"
+      ]
+    },
+    {
+      "term": "PurchaseType",
+      "cosine": 0.6209482877283565,
+      "family": "Intangible",
+      "vote": null,
+      "source_pattern": [
+        "WearableSizeGroupEnumeration",
+        "WearableSizeGroupEnumeration"
+      ],
+      "returned_pattern": [
+        "OrderAction",
+        "MerchantReturnPolicy"
+      ]
+    },
+    {
+      "term": "DiscussionForumPosting",
+      "cosine": 0.6395760330637644,
+      "family": "CreativeWork",
+      "vote": null,
+      "source_pattern": [
+        "TouristInformationCenter",
+        "ComicCoverArt"
+      ],
+      "returned_pattern": [
+        "OrderAction",
+        "Answer"
+      ]
+    },
+    {
+      "term": "NoteDigitalDocument",
+      "cosine": 0.5701154820183971,
+      "family": "CreativeWork",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "Poster",
+        "SheetMusic"
+      ],
+      "returned_pattern": [
+        "MenuSection",
+        "MenuSection"
+      ]
+    },
+    {
+      "term": "MeetingRoom",
+      "cosine": 0.5843092192159249,
+      "family": "Place",
+      "vote": null,
+      "source_pattern": [
+        "OfferForLease",
+        "Seat"
+      ],
+      "returned_pattern": [
+        "Attorney",
+        "CovidTestingFacility"
+      ]
+    },
+    {
+      "term": "USNonprofitType",
+      "cosine": 0.8151432220980921,
+      "family": "Intangible",
+      "vote": null,
+      "source_pattern": [
+        "Attorney",
+        "RsvpResponseType"
+      ],
+      "returned_pattern": [
+        "ExhibitionEvent",
+        "RsvpResponseType"
+      ]
+    },
+    {
+      "term": "GovernmentPermit",
+      "cosine": 0.7211137560903641,
+      "family": "Intangible",
+      "vote": null,
+      "source_pattern": [
+        "Credential",
+        "Credential"
+      ],
+      "returned_pattern": [
+        "Credential",
+        "GeospatialGeometry"
+      ]
+    },
+    {
+      "term": "Article",
+      "cosine": 0.7052235532627714,
+      "family": "CreativeWork",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "MediaObject",
+        "LiveBlogPosting"
+      ],
+      "returned_pattern": [
+        "Poster",
+        "Poster"
+      ]
+    },
+    {
+      "term": "CreditCard",
+      "cosine": 0.6311777078817188,
+      "family": "Intangible",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "MenuSection",
+        "PaymentMethodType"
+      ],
+      "returned_pattern": [
+        "MenuSection",
+        "MenuSection"
+      ]
+    },
+    {
+      "term": "HealthAspectEnumeration",
+      "cosine": 0.5505727576773269,
+      "family": "Intangible",
+      "vote": "Intangible",
+      "source_pattern": [
+        "HealthPlanCostSharingSpecification",
+        "CovidTestingFacility"
+      ],
+      "returned_pattern": [
+        "GamePlayMode",
+        "GamePlayMode"
+      ]
+    },
+    {
+      "term": "HomeAndConstructionBusiness",
+      "cosine": 0.5005065945834836,
+      "family": "Organization",
+      "vote": "Action",
+      "source_pattern": [
+        "OfferForLease",
+        "OfferForLease"
+      ],
+      "returned_pattern": [
+        "OrderAction",
+        "OrderAction"
+      ]
+    },
+    {
+      "term": "TextObject",
+      "cosine": 0.6100658985786604,
+      "family": "CreativeWork",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "MediaObject",
+        "MediaObject"
+      ],
+      "returned_pattern": [
+        "MediaObject",
+        "MediaObject"
+      ]
+    },
+    {
+      "term": "InteractAction",
+      "cosine": 0.7476180227162437,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "AchieveAction",
+        "AchieveAction"
+      ],
+      "returned_pattern": [
+        "AchieveAction",
+        "AchieveAction"
+      ]
+    },
+    {
+      "term": "WearableSizeSystemEnumeration",
+      "cosine": 0.6590222359889876,
+      "family": "Intangible",
+      "vote": "Intangible",
+      "source_pattern": [
+        "WearableSizeGroupEnumeration",
+        "WearableSizeGroupEnumeration"
+      ],
+      "returned_pattern": [
+        "WearableSizeGroupEnumeration",
+        "WearableSizeGroupEnumeration"
+      ]
+    },
+    {
+      "term": "LegislationObject",
+      "cosine": 0.5415998256589802,
+      "family": "CreativeWork",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "MediaObject",
+        "MediaObject"
+      ],
+      "returned_pattern": [
+        "Poster",
+        "LiveBlogPosting"
+      ]
+    },
+    {
+      "term": "WebContent",
+      "cosine": 0.5087566851247023,
+      "family": "CreativeWork",
+      "vote": "CreativeWork",
+      "source_pattern": [
+        "MediaObject",
+        "MediaObject"
+      ],
+      "returned_pattern": [
+        "Poster",
+        "Poster"
+      ]
+    },
+    {
+      "term": "Collection",
+      "cosine": 0.7543807816869649,
+      "family": "CreativeWork",
+      "vote": "Intangible",
+      "source_pattern": [
+        "Poster",
+        "PeopleAudience"
+      ],
+      "returned_pattern": [
+        "WearableSizeGroupEnumeration",
+        "ItemPage"
+      ]
+    },
+    {
+      "term": "RestrictedDiet",
+      "cosine": 0.5942056849501332,
+      "family": "Intangible",
+      "vote": "Organization",
+      "source_pattern": [
+        "MenuSection",
+        "MenuSection"
+      ],
+      "returned_pattern": [
+        "OrderAction",
+        "MortgageLoan"
+      ]
+    },
+    {
+      "term": "ArriveAction",
+      "cosine": 0.720240024821903,
+      "family": "Action",
+      "vote": "Action",
+      "source_pattern": [
+        "OrderAction",
+        "OrderAction"
+      ],
+      "returned_pattern": [
+        "OrderAction",
+        "DislikeAction"
+      ]
+    },
+    {
+      "term": "HowTo",
+      "cosine": 0.6922065008334368,
+      "family": "CreativeWork",
+      "vote": null,
+      "source_pattern": [
+        "AchieveAction",
+        "Syllabus"
+      ],
+      "returned_pattern": [
+        "TouristInformationCenter",
+        "Trip"
+      ]
+    }
+  ]
+}

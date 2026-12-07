@@ -280,3 +280,5 @@ At a matched 40-token budget, each PC sphere alone gave lower text-reconstructio
 ### 13. Does a wider decoder input improve the returned text?
 
 The [width experiment](DECODER-WIDTH.md) compares the existing 48 reference PCs with 96, 192, every numerically supported PC, and all 1,024 ambient channels. It uses the Q12 powered lens and 256-token decoder. The [run artifacts](width/) contain the actual generated definitions and term-level measurements as each arm finishes.
+
+All 1,024 powered ambient channels gave mean held-out source cosine 0.6448, versus 0.6603 with 48 PCs (paired difference -0.0155, 95% interval [-0.0283, -0.0028]). Full-input mean cosine was lower on this split. Returned powered family recognition was 116/254 versus 126/254. [Complete width sweep](width/summary.json)
