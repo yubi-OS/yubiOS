@@ -110,14 +110,22 @@ RUN install -d /usr/lib/systemd/system/getty.target.wants && \
     ln -sf ../serial-getty@.service \
       /usr/lib/systemd/system/getty.target.wants/serial-getty@ttyAMA0.service && \
     ln -sf ../serial-getty@.service \
-      /usr/lib/systemd/system/getty.target.wants/serial-getty@ttyS0.service
+      /usr/lib/systemd/system/getty.target.wants/serial-getty@ttyS0.service && \
+    ln -sf ../serial-getty@.service \
+      /usr/lib/systemd/system/getty.target.wants/serial-getty@ttyS2.service && \
+    sed -i '/^[[:space:]]*"\(splash\|quiet\)",$/d; s|"audit=0",|"audit=0",\n  "earlycon",\n  "loglevel=7",\n  "plymouth.enable=0",\n  "rd.plymouth=0",|' \
+      /usr/lib/bootc/kargs.d/50-yubiOS.toml
 
 # Fail the build if the drop-ins did not land where systemd will read them.
 RUN test -s /usr/lib/systemd/system/serial-getty@.service.d/10-yubiOS-test-autologin.conf && \
     test -s /usr/lib/systemd/system/getty@.service.d/10-yubiOS-test-autologin.conf && \
     grep -q -- "--autologin root" \
       /usr/lib/systemd/system/serial-getty@.service.d/10-yubiOS-test-autologin.conf && \
-    test -L /usr/lib/systemd/system/getty.target.wants/serial-getty@ttyAMA0.service
+    test -L /usr/lib/systemd/system/getty.target.wants/serial-getty@ttyAMA0.service && \
+    test -L /usr/lib/systemd/system/getty.target.wants/serial-getty@ttyS2.service && \
+    grep -Fq '"earlycon",' /usr/lib/bootc/kargs.d/50-yubiOS.toml && \
+    grep -Fq '"plymouth.enable=0",' /usr/lib/bootc/kargs.d/50-yubiOS.toml && \
+    ! grep -Eq '"(quiet|splash)"' /usr/lib/bootc/kargs.d/50-yubiOS.toml
 
 # ADR-031 rule 1: default yubiOS images ship virtio-gpu only. devtmpfs
 # re-creates /dev/vfio from the kernel device tree after the tmpfiles
@@ -189,7 +197,15 @@ ARG SOURCE_DATE_EPOCH
 RUN --mount=type=bind,from=rootfs,target=/target set -- /target/usr/lib/modules/*/ && \
     kver="$(basename "$1")" && \
     mkdir -p /out && \
-    bootc container ukify --rootfs /target -- --splash /target/usr/share/yubiOS/splash/yubios-owner-orbit.bmp --output "/out/${kver}.efi" && \
+    set -- --splash /target/usr/share/yubiOS/splash/yubios-owner-orbit.bmp --output "/out/${kver}.efi" && \
+    if [ "$(uname -m)" = "aarch64" ]; then \
+      rk3399_dtb="/target/usr/lib/modules/${kver}/dtb/rockchip/rk3399-rockpro64.dtb" && \
+      rk3588_dtb="/target/usr/lib/modules/${kver}/dtb/rockchip/rk3588-rock-5b.dtb" && \
+      test -s "$rk3399_dtb" && \
+      test -s "$rk3588_dtb" && \
+      set -- --devicetree-auto="$rk3399_dtb" --devicetree-auto="$rk3588_dtb" "$@"; \
+    fi && \
+    bootc container ukify --rootfs /target -- "$@" && \
     if [ -f /target/usr/lib/yubiOS/secureboot/ci-sb-db.key ] && [ -f /target/usr/lib/yubiOS/secureboot/db.crt ]; then \
       LD_PRELOAD=/target/usr/lib/yubiOS/uki/libfaketime_sb.so sbsign \
         --key /target/usr/lib/yubiOS/secureboot/ci-sb-db.key \

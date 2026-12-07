@@ -580,6 +580,7 @@ jobs:
           cat > u-boot/yubios_ftpm.config <<'EOF'
           CONFIG_TEE=y
           CONFIG_OPTEE=y
+          CONFIG_OPTEE_LIB=y
           CONFIG_TPM=y
           CONFIG_TPM_V2=y
           CONFIG_TPM2_FTPM_TEE=y
@@ -675,6 +676,7 @@ jobs:
             optee_args+=(
               CFG_DRAM_BASE=0x00200000
               CFG_DRAM_SIZE=0xf7e00000
+              CFG_EARLY_CONSOLE=y
               CFG_8250_UART_FLUSH_TIMEOUT=y
             )
           elif [ "$OPTEE_FLAVOR" = "rk3568" ]; then
@@ -759,6 +761,7 @@ jobs:
             optee_args+=(
               CFG_DRAM_BASE=0x00200000
               CFG_DRAM_SIZE=0xf7e00000
+              CFG_EARLY_CONSOLE=y
               CFG_8250_UART_FLUSH_TIMEOUT=y
             )
           elif [ "$OPTEE_FLAVOR" = "rk3568" ]; then
@@ -959,6 +962,7 @@ jobs:
           make -C u-boot CROSS_COMPILE="${AARCH64_PREFIX}" ARCH=arm "$UBOOT_DEFCONFIG"
           ./u-boot/scripts/kconfig/merge_config.sh -m -O u-boot u-boot/.config u-boot/yubios_ftpm.config
           make -C u-boot CROSS_COMPILE="${AARCH64_PREFIX}" ARCH=arm olddefconfig
+          grep -qx 'CONFIG_OPTEE_LIB=y' u-boot/.config
           grep -E 'CONFIG_ROCKCHIP_RK(3399|3568|3588)=y|CONFIG_ROCKCHIP_EXTERNAL_TPL=y|CONFIG_TPL=y|CONFIG_RAM_ROCKCHIP_LPDDR4=y|CONFIG_SPL_ATF=y|CONFIG_TPM2_FTPM_TEE=y' \
             u-boot/.config | tee u-boot-config-summary.txt
           make -C u-boot -j"$(nproc)" CROSS_COMPILE="${AARCH64_PREFIX}" ARCH=arm u-boot.bin

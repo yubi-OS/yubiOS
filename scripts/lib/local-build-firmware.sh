@@ -150,6 +150,7 @@ stage_local_uboot_source() {
     cat > "$FW_BUILD_ROOT/u-boot/yubios_ftpm.config" <<'EOF'
 CONFIG_TEE=y
 CONFIG_OPTEE=y
+CONFIG_OPTEE_LIB=y
 CONFIG_TPM=y
 CONFIG_TPM_V2=y
 CONFIG_TPM2_FTPM_TEE=y
@@ -189,6 +190,14 @@ build_local_optee_stack() {
     optee_args=(PLATFORM="$FW_OPTEE_PLATFORM")
     if [[ -n "$FW_OPTEE_FLAVOR" ]]; then
         optee_args+=(PLATFORM_FLAVOR="$FW_OPTEE_FLAVOR")
+    fi
+    if [[ "$FW_OPTEE_FLAVOR" == rk3399 ]]; then
+        optee_args+=(
+            CFG_DRAM_BASE=0x00200000
+            CFG_DRAM_SIZE=0xf7e00000
+            CFG_EARLY_CONSOLE=y
+            CFG_8250_UART_FLUSH_TIMEOUT=y
+        )
     fi
     make -C "$FW_BUILD_ROOT/optee_os" -j"$(nproc)" \
         "${optee_args[@]}" \
@@ -317,6 +326,7 @@ build_local_rockchip_uboot() {
         "$FW_BUILD_ROOT/u-boot/yubios_ftpm.config"
     make -C "$FW_BUILD_ROOT/u-boot" \
         CROSS_COMPILE="$FW_AARCH64_PREFIX" ARCH=arm olddefconfig
+    grep -qx 'CONFIG_OPTEE_LIB=y' "$FW_BUILD_ROOT/u-boot/.config"
     grep -E 'CONFIG_ROCKCHIP_RK(3399|3588)=y|CONFIG_ROCKCHIP_EXTERNAL_TPL=y|CONFIG_SPL_ATF=y|CONFIG_TPM2_FTPM_TEE=y' \
         "$FW_BUILD_ROOT/u-boot/.config" | tee "$FW_BUILD_ROOT/u-boot-config-summary.txt"
     make -C "$FW_BUILD_ROOT/u-boot" -j"$(nproc)" \

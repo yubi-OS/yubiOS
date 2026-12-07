@@ -155,7 +155,7 @@ ensure_initramfs_same_fs() {
 
 collect_kargs() {
   local cfs_digest="$1"
-  local pre_drivers="tee,optee,tpm_ftpm_tee,rockchipdrm,dw_hdmi_qp,phy_rockchip_samsung_hdptx,analogix_dp"
+  local pre_drivers="tee,optee,tpm_ftpm_tee"
   if [ "$(uname -m)" = "x86_64" ]; then
     pre_drivers="tpm_tis,tpm_crb"
   fi
@@ -174,10 +174,22 @@ build_uki_for_kver() {
   ensure_initramfs_same_fs "$kver"
 
   local splash_bmp="${YUBIOS_SPLASH_BMP:-/usr/share/yubiOS/splash/yubios-owner-orbit.bmp}"
+  local -a dtb_ukify=()
+  if [ "$(uname -m)" = "aarch64" ]; then
+    local dtb_root="$mod_dir"
+    if [ -n "${YUBIOS_ROOTFS_FOR_UKIFY:-}" ] && [ -d "${YUBIOS_ROOTFS_FOR_UKIFY}/usr/lib/modules/$kver" ]; then
+      dtb_root="${YUBIOS_ROOTFS_FOR_UKIFY}/usr/lib/modules/$kver"
+    fi
+    local dtb_cand
+    for dtb_cand in "$dtb_root/dtb/rockchip/rk3399-rockpro64.dtb" "$dtb_root/dtb/rockchip/rk3588-rock-5b.dtb"; do
+      [ -s "$dtb_cand" ] && dtb_ukify+=("--devicetree-auto=$dtb_cand")
+    done
+  fi
   if [ -n "${YUBIOS_ROOTFS_FOR_UKIFY:-}" ] && [ -d "${YUBIOS_ROOTFS_FOR_UKIFY}" ] && command -v bootc >/dev/null 2>&1; then
     local -a extra_ukify=()
+    [ "${#dtb_ukify[@]}" -gt 0 ] && extra_ukify+=("${dtb_ukify[@]}")
     [ -f "$splash_bmp" ] && extra_ukify+=(--splash "$splash_bmp")
-    if bootc container ukify --rootfs "${YUBIOS_ROOTFS_FOR_UKIFY}" -- "${extra_ukify[@]}" --output "$out_uki" 2>/dev/null; then
+    if bootc container ukify --rootfs "${YUBIOS_ROOTFS_FOR_UKIFY}" -- ${extra_ukify[@]+"${extra_ukify[@]}"} --output "$out_uki" 2>/dev/null; then
       return 0
     fi
   fi
@@ -185,7 +197,9 @@ build_uki_for_kver() {
   if command -v ukify >/dev/null 2>&1 && [ -f "$vmlinuz" ] && [ -f "$initrd" ]; then
     local kargs
     kargs="$(collect_kargs "$cfs_digest")"
-    local -a ukify_args=(build --linux "$vmlinuz" --initrd "$initrd" --cmdline "$kargs" --uname "$kver" --output "$out_uki")
+    local -a ukify_args=(build --linux "$vmlinuz" --initrd "$initrd")
+    [ "${#dtb_ukify[@]}" -gt 0 ] && ukify_args+=("${dtb_ukify[@]}")
+    ukify_args+=(--cmdline "$kargs" --uname "$kver" --output "$out_uki")
     [ -f "$OS_RELEASE" ] && ukify_args+=(--os-release "@$OS_RELEASE")
     [ -f "$splash_bmp" ] && ukify_args+=(--splash "$splash_bmp")
     ukify "${ukify_args[@]}"

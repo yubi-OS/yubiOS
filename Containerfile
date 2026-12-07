@@ -272,7 +272,7 @@ RUN mkdir -p /etc/ssh/sshd_config.d && \
       /etc/ssh/sshd_config.d/10-yubiOS-bcvk-root-key.conf
 
 # ── Permissions for enrollment and first-boot scripts + staged Secure Boot keys ──
-RUN chmod +x /usr/lib/yubiOS/*.sh /usr/lib/yubiOS/chipsec/*.sh /usr/lib/yubiOS/uki/*.sh /usr/lib/kernel/install.d/*.install \
+RUN chmod +x /usr/lib/yubiOS/*.sh /usr/lib/yubiOS/chipsec/*.sh /usr/lib/yubiOS/uki/*.sh /usr/lib/yubiOS/uki/*.py /usr/lib/kernel/install.d/*.install \
       /usr/lib/yubiOS/ima/stage-ima-policy.sh /usr/lib/dracut/modules.d/99yubios-ima/*.sh && \
     mkdir -p /etc/kernel/install.d /etc/ostree /usr/lib/yubiOS/secureboot /boot/EFI/yubiOS/secureboot /boot/EFI/yubiOS/keys && \
     printf '#include <time.h>\ntime_t time(time_t *t){time_t v=1767225600;if(t)*t=v;return v;}\n' > /tmp/faketime_sb.c && \
@@ -401,7 +401,14 @@ RUN mkdir -p /etc/yubico && touch /etc/yubico/u2f_keys && chmod 600 /etc/yubico/
 RUN install -d -m 0755 /usr/lib/systemd/system/serial-getty@.service.d && \
     printf "[Service]\nExecStart=\nExecStart=-/sbin/agetty -o '-p -- \\\\\\\\u' --keep-baud 115200,57600,38400,9600 - \$TERM\n" \
       > /usr/lib/systemd/system/serial-getty@.service.d/05-yubiOS-baud.conf && \
-    python3 -c 'import glob; [open(p, "wb").write(d.replace(b"serial2:1500000n8\x00", b"serial2:115200n8\x00\x00")) for p in glob.glob("/usr/lib/modules/*/dtb/rockchip/*.dtb") for d in [open(p, "rb").read()] if b"serial2:1500000n8\x00" in d]'
+    python3 -c 'import glob; [open(p, "wb").write(d.replace(b"serial2:1500000n8\x00", b"serial2:115200n8\x00\x00")) for p in glob.glob("/usr/lib/modules/*/dtb/rockchip/*.dtb") for d in [open(p, "rb").read()] if b"serial2:1500000n8\x00" in d]' && \
+    if [ "$(uname -m)" = "aarch64" ]; then \
+      set -- /usr/lib/modules/*/ && \
+      kver="$(basename "$1")" && \
+      PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 python3 /usr/lib/yubiOS/uki/patch-rockchip-dtb-optee.py \
+        "/usr/lib/modules/${kver}/dtb/rockchip/rk3399-rockpro64.dtb" \
+        "/usr/lib/modules/${kver}/dtb/rockchip/rk3588-rock-5b.dtb"; \
+    fi
 
 # ── Regenerate the shipped initramfs so usr/lib/dracut.conf.d/* actually applies ──
 # COPY usr/ above lands dracut.conf.d fragments (fido2, composefs, and the
@@ -534,7 +541,15 @@ ARG SOURCE_DATE_EPOCH
 RUN --mount=type=bind,from=rootfs,target=/target set -- /target/usr/lib/modules/*/ && \
     kver="$(basename "$1")" && \
     mkdir -p /out && \
-    bootc container ukify --rootfs /target -- --splash /target/usr/share/yubiOS/splash/yubios-owner-orbit.bmp --output "/out/${kver}.efi" && \
+    set -- --splash /target/usr/share/yubiOS/splash/yubios-owner-orbit.bmp --output "/out/${kver}.efi" && \
+    if [ "$(uname -m)" = "aarch64" ]; then \
+      rk3399_dtb="/target/usr/lib/modules/${kver}/dtb/rockchip/rk3399-rockpro64.dtb" && \
+      rk3588_dtb="/target/usr/lib/modules/${kver}/dtb/rockchip/rk3588-rock-5b.dtb" && \
+      test -s "$rk3399_dtb" && \
+      test -s "$rk3588_dtb" && \
+      set -- --devicetree-auto="$rk3399_dtb" --devicetree-auto="$rk3588_dtb" "$@"; \
+    fi && \
+    bootc container ukify --rootfs /target -- "$@" && \
     if [ -f /target/usr/lib/yubiOS/secureboot/ci-sb-db.key ] && [ -f /target/usr/lib/yubiOS/secureboot/db.crt ]; then \
       LD_PRELOAD=/target/usr/lib/yubiOS/uki/libfaketime_sb.so sbsign \
         --key /target/usr/lib/yubiOS/secureboot/ci-sb-db.key \
