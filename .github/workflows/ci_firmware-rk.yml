@@ -932,7 +932,7 @@ jobs:
         if: matrix.build_kind == 'rockchip' && (matrix.board == 'rockpro64-rk3399' || matrix.board == 'pinetab2-rk3566')
         env:
           RK_OPTEE_PATCH_SRC: firmware/u-boot/0002-rockpro64-pinetab2-add-optee-firmware-node.patch
-          RK_OPTEE_PATCH_SHA256: 3e10946444cb5674981a3ac8b96540e1e026ece7fcbcc2072bac462f37e1374e
+          RK_OPTEE_PATCH_SHA256: 89a937262a1e1163edf33d397223e4c78d6ab7580ed703a8eac87d67026bde08
           GIT_COMMITTER_NAME: yubiOS CI
           GIT_COMMITTER_EMAIL: ci@yubi-os.invalid
           GIT_COMMITTER_DATE: 2026-10-10T00:00:00Z
