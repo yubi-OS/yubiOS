@@ -1,0 +1,44 @@
+name: RBF reciprocal and curve replay
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/rbf-field-replay.yml'
+      - 'tools/rbf-field/**'
+      - 'tools/ontology-field/measure.py'
+      - 'tools/corpus-auditor/**'
+      - 'tools/occupancy/**'
+      - 'tools/phonon-dispersion/**'
+      - 'tools/spectral-decomposer/**'
+      - 'papers/ratios-of-ratios.xlsx'
+      - 'papers/data/rbf-field/reciprocal/**'
+      - 'papers/data/rbf-field/width/**'
+      - 'papers/data/rbf-field/ratios-review/checkpoint/**'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Install offline replay dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y python3-numpy python3-scipy python3-openpyxl python3-torch
+      - name: Replay the frozen decoder and geometry
+        shell: bash
+        run: |
+          data=papers/data/rbf-field
+          out="$RUNNER_TEMP/reciprocal"
+          mkdir -p "$out"
+          unzip -oq "$data/width/bge-m3-bank.zip" -d "$out/bank"
+          (cd "$data/ratios-review/checkpoint" && sha256sum -c SHA256SUMS)
+          cat "$data"/ratios-review/checkpoint/q14-profile-ambient.pt.gz.[0-9][0-9] | gzip -dc > "$out/model.pt"
+          /usr/bin/python3 tools/rbf-field/reciprocal.py "$out/model.pt" "$out"
+          /usr/bin/python3 tools/rbf-field/reciprocal-pairs.py "$out/model.pt" "$out/paired-assignment.json"
+          /usr/bin/python3 tools/rbf-field/curve-audit.py "$out/bank" "$out"
+          /usr/bin/python3 tools/rbf-field/check-reciprocal.py "$out"
