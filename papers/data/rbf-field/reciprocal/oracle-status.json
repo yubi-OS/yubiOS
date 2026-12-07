@@ -1,0 +1,10 @@
+{
+  "checked_on": "2026-12-07",
+  "route": "POST /api/jev/corpus/oracle",
+  "form": "mapped-corpus",
+  "status": "not_run",
+  "source": "read-only query of the connected production D1 maps table",
+  "sql": "SELECT COUNT(*) AS total_maps, SUM(CASE WHEN n IN (404,658) THEN 1 ELSE 0 END) AS candidate_sizes, SUM(CASE WHEN lower(coalesce(corpus,'')||' '||coalesce(source,'')) LIKE '%schema.org%' THEN 1 ELSE 0 END) AS schema_named FROM maps",
+  "results": {"total_maps": 3, "candidate_sizes": 0, "schema_named": 0},
+  "required": "A persisted map corresponding to the exact research bank with map_classes, and an authenticated JEV runtime to submit its map_id before and after the oracle lens."
+}

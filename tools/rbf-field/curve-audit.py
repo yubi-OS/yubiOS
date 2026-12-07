@@ -37,7 +37,7 @@ def prefix_votes(train, test, labels):
 
 def fitted(points, refs, field, labels, chart_center, chart_axes):
     center=points[refs].mean(0)
-    _,_,axes=np.linalg.svd(points[refs]-center,full_matrices=False)
+    _,singular,axes=np.linalg.svd(points[refs]-center,full_matrices=False)
     pc=(points-center)@axes[:48].T
     t=pc[:,0]
     u=(t-t[refs].min())/np.ptp(t[refs])
@@ -72,7 +72,8 @@ def fitted(points, refs, field, labels, chart_center, chart_axes):
         details.append(dict(source_family=labels[i],original_vote=actual[j],curve_vote=generated[j],
                            original_prefix_vote=votes[j],curve_prefix_vote=votes[j+len(field)],
                            curve_charts={k:v[0][j].tolist() for k,v in projections.items()}))
-    summary=dict(held_out=len(field),rbf_chord=float(chord(fit)),rank_one_chord=float(chord(baseline)),
+    summary=dict(held_out=len(field),pc1_pc2_variance_share=float(sum(singular[:2]**2)/sum(singular**2)),
+                 rbf_chord=float(chord(fit)),rank_one_chord=float(chord(baseline)),
                  permuted_mean_chord=float(null.mean()),address_p=order_p,p_adjusted=min(1,2*order_p),
                  original_family_correct=sum(a==b for a,b in zip(actual,labels[field])),
                  curve_family_correct=sum(a==b for a,b in zip(generated,labels[field])),

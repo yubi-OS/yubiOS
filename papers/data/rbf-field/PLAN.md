@@ -2,7 +2,9 @@
 
 Plan committed before any measurement (2026-11-30). Supersedes the closed PR #341, which committed a stored vector bank and used the out-of-date 2286 × 9 master matrix. Neither is used here.
 
-## Rules for this branch
+## Original live-run protocol (Q1–Q8)
+
+The rules below describe the initial acquisition. Q13 added a licensed vector archive for replay; Q14–Q15 use the workbook as a known-answer control. Their evidence and scope are recorded alongside the later questions.
 
 1. **No stored replays.** No vector bank, Gram matrix, coordinate table or response cache is written to the repository. The instrument fetches its inputs and embeds them on every run. Results files hold measured statistics, input hashes and provenance only.
 2. **No synthetic data and no mock tests.** Every number comes from real text embedded by Cloudflare Workers AI (`@cf/baai/bge-m3`). Identities are checked on those real vectors, not on planted fixtures.
@@ -46,3 +48,5 @@ Freeze the Q12 lensed Cloudflare input bank, 404 references, 254 field definitio
 Q13 completed across all five widths. The 1,024-channel fit bypassed PCA and generated 254 held-out definitions. It recovered 116 family labels and 46 original patterns, with mean native-space cosine 0.6448. The paired difference from the 48-PC control was −0.0155 [−0.0283, −0.0028]. All input widths, term-level outputs, readouts and the replay bank are indexed in [DECODER-WIDTH.md](DECODER-WIDTH.md).
 
 Question 14 checks the seven-tab ratio workbook, Q13 provenance and held-out defining facts. [Frozen protocol](ratios-review/PLAN.md) · [Results and reproduction](ratios-review/REPORT.md)
+
+Question 15 and the final question audit are in the [reciprocal protocol](reciprocal/PLAN.md), [measured results](reciprocal/REPORT.md) and [evidence index](QUESTION-AUDIT.md).

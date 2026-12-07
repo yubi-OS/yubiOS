@@ -3,6 +3,7 @@
   "curve": {
     "native": {
       "held_out": 254,
+      "pc1_pc2_variance_share": 0.11985355869964523,
       "rbf_chord": 0.7286104887622172,
       "rank_one_chord": 0.7318345785653085,
       "permuted_mean_chord": 0.7831462062048794,
@@ -23,6 +24,7 @@
     },
     "powered": {
       "held_out": 254,
+      "pc1_pc2_variance_share": 0.12020284346099673,
       "rbf_chord": 1.228384703435977,
       "rank_one_chord": 1.2463261716369507,
       "permuted_mean_chord": 1.4013093470743605,

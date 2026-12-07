@@ -27,6 +27,8 @@ flowchart TD
   S15 --> S12
 ```
 
+[Question-by-question evidence and remaining production dependency](QUESTION-AUDIT.md)
+
 ## The stages
 
 | Stage | Map | Defined in | Code | Route |
@@ -45,8 +47,8 @@ flowchart TD
 | **S11 Occupancy** | $p_c(q)\propto(\pi_c/n_c)\sum_{r\in R_c}e^{-E(q,r)/\tau}$; $\sum_cA_c=\sum_qa_q$; held-out recognition | V §2–5; `OccupancyBounds.lean` | `occupancy`, `multimodal-occupancy` | — |
 | **S12 Verdict** | exclusion-only $\mathcal V$; admission requires a non-degenerate null | II §6, IV §7 | `point-map/lib/admission.mjs` | `POST /api/jev/map/admission` |
 | **S13 Readout** | Frozen reference landmarks → native/lensed pattern membership, reference-voted label, exact and profile nearest reference, source ID and digest | Question 9 | `rbf-field/readout.mjs`, `resolve.mjs` | research runner |
-| **S14 Decode** | Full lensed embedding or ordered RBF readings → prefix → generated tokens | Questions 10–12 | `rbf-field/decoder.py` | research runner |
-| **S15 Return** | Generated text → BGE-M3 → original frame and reference landmarks → pattern ID, family vote and nearest reference | Question 12 | `rbf-field/returned-sphere.py` | Workers AI for embedding, research runner for scoring |
+| **S14 Decode** | Full lensed embedding or ordered RBF readings → prefix → generated tokens | Questions 10–15 | `rbf-field/decoder.py` | research runner |
+| **S15 Return** | Generated text → BGE-M3 → original frame and reference landmarks → pattern ID, family vote and nearest reference | Questions 12, 13 and 15 | `rbf-field/returned-sphere.py`, `rbf-field/reciprocal.py` | Workers AI for embedding, research runner for scoring |
 
 Geometry, thresholds, bandwidths and landmark selection use references. Reference family labels enter the pattern vote and the decoder's auxiliary topic loss. Held-out labels stay out of fitting and generation and enter scoring afterward. The inherited source label and the family predicted from regenerated text have separate fields. The Monte Carlo label nulls report their draw counts.
 
@@ -54,9 +56,9 @@ Geometry, thresholds, bandwidths and landmark selection use references. Referenc
 
 ### 1. Are we fitting the embeddings to a curve on the hypersphere?
 
-**Not on the embedding hypersphere.** Paper I's flat curve maps $t\in[0,1]$ into ambient $\mathbb R^D$ with no unit-norm constraint. Its hyperspherical variant uses $S^2$ as the *domain* of the curve and maps into $\mathbb R^D$. PR #340's harmonic ridge curve targets the normalized PC1–3 sphere, which is $S^2$ in a three-dimensional projection, and renormalizes its predictions. No stage fits a curve on $S^{1023}$, where the embeddings live.
+**Before the PR**, the fitted curves used a flat target or a projected sphere. Paper I's flat curve maps $t\in[0,1]$ into ambient $\mathbb R^D$ with no unit-norm constraint. Its hyperspherical variant uses $S^2$ as the *domain* of the curve and maps into $\mathbb R^D$. PR #340's harmonic ridge curve targets the normalized PC1–3 sphere, which is $S^2$ in a three-dimensional projection, and renormalizes its predictions. At that point no stage fitted a curve on $S^{1023}$, where the embeddings live.
 
-**Added:** an extrinsic RBF kernel curve on $S^{1023}$ (RBF.md §6). On held-out items its residual beat the rank-1 PCA geodesic by at most 0.008 chord (S: 0.704 against 0.712; on O the best kernel curve, 0.680, was slightly worse than the geodesic, 0.678). On these banks the leading ordering carries little curvature beyond PC1. It stays descriptive until it passes an ordering null.
+**Added:** an extrinsic RBF kernel curve on $S^{1023}$ (RBF.md §6). On held-out items its residual beat the rank-1 PCA geodesic by at most 0.008 chord (S: 0.704 against 0.712; on O the best kernel curve, 0.680, was slightly worse than the geodesic, 0.678). On these banks the leading ordering carries little curvature beyond PC1. On the separate Q13 archive, correctly assigned held-out PC1 addresses beat shuffled assignments on both native and powered curves (adjusted p = 0.002 in each arm). The small rank-one residual differences are descriptive; the existing curve admission gate still fails. [Ordering null](reciprocal/geometry.json)
 
 ### 2. Are we determining the most useful, focused dimension?
 
@@ -77,7 +79,7 @@ Use $\Delta_k$ for the additive ledger, and MMD only as a jointly recomputed cor
 
 ### 4. Are we resolving the classes and patterns of the ontology of the knowledge space, pre and post lensing, at the focused dimension, through the mapping and the curve fit?
 
-**Partly.** Classes are extracted at three levels (`focal_prefix_class`, `bit_class`, `lensed_sphere_class`) and compiled into the layered ontology (`/api/jev/ontology/mapped-classes`). That compiled hierarchy is built from the map itself; nothing tests it against an independent ontology. PR #340 measured pre and post lensing at the root-family level on four charts. The curve fit is not connected to classes anywhere: only its residual is reported.
+**In the original mapping flow**, classes are extracted at three levels (`focal_prefix_class`, `bit_class`, `lensed_sphere_class`) and compiled into the layered ontology (`/api/jev/ontology/mapped-classes`). That compiled hierarchy is built from the map itself; the subsequent tests below compare the maps to external labels. PR #340 measured pre and post lensing at the root-family level on four charts. The original run reported the curve residual. The follow-up now routes fitted vectors through unchanged reference landmarks and focal-prefix cells. Powered family votes fell from 151/254 to 88/254 at the landmarks and from 137/254 to 51/254 at the eight-bit prefix. [Fitted-point readout](reciprocal/geometry.json)
 
 **Added:** pre and post lens × ambient, plane and sphere × five bandwidths, with the cosine and squared-distance kernels as references, tested at the root level and conditionally at each depth of the Schema.org primary-parent tree, and on Onto-Explorer's vocabulary, class/property and concept partitions. Selected results:
 
@@ -95,13 +97,13 @@ Every $z$ uses 999 label shuffles; adjusted $p$ values (max-$z$ over 28 kernels)
 
 ### 5. Are the fitted or mapped embeddings projected down to the 3-D sphere and the 2-D PCA plane?
 
-**The mapped embeddings are; the curve-fitted ones are not.** The deployed placement lifts bit codes through PCA-2 to $S^2$. PR #340 and this PR project raw and lensed embeddings to PC1–2 and PC3–4 planes and to normalized PC1–3 and PC4–6 spheres. What gets projected is always the embedding, never the curve's fitted value. The projections keep part of the ambient kernel structure: centered alignment with the ambient RBF at the median bandwidth was 0.63 (S) and 0.53 (O) on PC1–2, and 0.64 and 0.59 on the PC1–3 sphere, falling to 0.34–0.48 at ×16.
+**Yes for both.** The follow-up projects each fitted extrinsic RBF value on both planes and both spheres in the same native-reference frame. [254 fitted field rows](reciprocal/curve-terms.jsonl) The deployed placement lifts bit codes through PCA-2 to $S^2$. PR #340 and this PR project raw and lensed embeddings to PC1–2 and PC3–4 planes and to normalized PC1–3 and PC4–6 spheres. The following historical alignment measurements describe the embedding projections. The projections keep part of the ambient kernel structure: centered alignment with the ambient RBF at the median bandwidth was 0.63 (S) and 0.53 (O) on PC1–2, and 0.64 and 0.59 on the PC1–3 sphere, falling to 0.34–0.48 at ×16.
 
 ### 6. Are we determining the resolution, and the recognition of the hierarchy of the self-ordered data, using the ontology?
 
 **Before this work: resolution and flat recognition, not hierarchy.** Paper IV gives four sizes of a corpus and certified class counts. Paper V separates fixed-chord from chart-relative packing and runs held-out recognition of six flat classes. Nothing tested whether the data recover the depth structure of a known ontology.
 
-**Now measured on the whole eligible Schema.org 30.1 hierarchy**, live: 658 types below the six root families, embedded today, with primary-parent paths to depth 5 ([live-schema-hierarchy-2026-11-30.json](live-schema-hierarchy-2026-11-30.json)). The frame, lens and bandwidths are fitted on 404 references, and every test runs on all 658 items. Nothing that is fitted sees a label, so each permutation null is exact.
+**Now measured on the whole eligible Schema.org 30.1 hierarchy**, live: 658 types below the six root families, embedded in the 2026-11-30 run, with primary-parent paths to depth 5 ([live-schema-hierarchy-2026-11-30.json](live-schema-hierarchy-2026-11-30.json)). The frame, lens and bandwidths are fitted on 404 references, and every test runs on all 658 items. Geometry is fitted without labels. Each reported Monte Carlo tail uses the stated restricted label-shuffle scheme and finite draw count.
 
 **Resolution, depth by depth.** Labels at depth $L$ are shuffled only within their depth-$(L-1)$ parent, and only pairs that share that parent are scored.
 
@@ -171,7 +173,7 @@ Its pipeline contains no kernel mathematics, null model or hierarchy test. Its c
 
 **drC's Onto-Explorer** curates 165 terms from 12 vocabularies, 10 cross-vocabulary concept groups and 42 overlap, complement and step-up relations between vocabularies. Its own matcher is keyword-based ("finds words, not meaning"). Embedding its definitions supplies the meaning-based counterpart measured above.
 
-## Next: two more questions (plan, 2026-11-30)
+## Questions 7 and 8 and their original protocol (2026-11-30)
 
 ### 7. Are we using the Sierpinski-triangle measurements to identify the hierarchy?
 
@@ -228,7 +230,7 @@ The run embedded the 658-type Schema.org bank live; the sandbox hash matches com
   - Many depth-2 "nodes" are leaf types that count as their own node, which inflates the level-2 target (192).
 - **The packing dimension is chart-dependent.** The slope of $\log N$ against $\log(1/\varepsilon)$ is 2.84 native and 1.32 lensed. Any Einstein test in question 7 must therefore measure $D$, $d_w$ and $d_s$ on one frozen chart.
 
-**Next (question 7a):** reference $k$-NN graph on the lensed chart → $d_s$ (Laplacian eigenvalue counting) and $d_w$ (pinned walk ladder) with the spectral-standard conventions, $D$ from this ladder, and the Einstein gate. Then (7b): run the same per root family under a label-shuffle null, and run the production oracle's mapped-corpus form on these classes.
+Question 7 used this packing ladder and the graph measurements below. The [follow-up](reciprocal/geometry.json) supplies the family spectral-exponent null.
 
 ### Results for question 7: graph exponents and the Einstein gate (live, 2026-11-30)
 
@@ -245,7 +247,9 @@ Run: `tools/rbf-field/graphdim.mjs`, parameters frozen in commits `5e3864f` and 
 - **Recognition (b).** The per-family spread tests for $d_l$ and $d_w$ are unscorable; invalid draws are not counted as non-exceedances. The original report’s observed $d_s$ range of 4.38–4.95 is descriptive; no family null was run for $d_s$.
 - **Exploratory follow-up.** The [graph scaling study](GRAPH-SCALING.md) compares a fixed grid of neighbor graphs, computes exact diameter, and matches the spectral diffusion generator to the walk. Its screening result does not change admission to the hierarchy endpoint.
 
-**Production oracle.** The mapped-corpus form of `POST /api/jev/corpus/oracle` needs the bearer key and D1 `map_classes` ids for these banks. This session has neither, so it was not run. That remains the one open item for question 7.
+**Production oracle.** A read-only inventory on 2026-12-07 found three stored maps and zero with either 404 or 658 rows. The deployed mapped-corpus route needs an authenticated JEV runtime and the matching map with stored classes. Its pre/post verdict is outstanding. The offline scientific gate remains insufficient. [Inventory and exact dependency](reciprocal/oracle-status.json)
+
+**Family spectral null.** On the separate Q13 bank, the six-family standard deviation of the spectral exponent was 0.226 versus a shuffled mean of 0.510 (199 draws, upper-tail p = 0.93). This completes the missing spread test; low-quality fits and the absent scaling window still limit interpretation. [Estimates](reciprocal/geometry.json)
 
 **Verdict, under the kill condition set in the plan:** on this embedding, the Sierpinski/Einstein measurements do not identify the hierarchy. The gate is insufficient on this graph because there is no usable scaling window. Family separation is not established or ruled out. Record them as fill detectors only and keep them out of the hierarchy endpoint. The hierarchy is identified by the kernel and packing measurements (questions 6 and 8): label-shuffle z of 12–26, depth 3 resolved, 150 of 254 full held-out paths placed with true depth supplied.
 
@@ -286,3 +290,7 @@ All 1,024 powered ambient channels gave mean held-out source cosine 0.6448, vers
 ### 14. Which relationship survives a change of coordinates?
 
 The seven-tab ratio workbook supplies a known-answer control for S13–S15. Signed log balance recovered dominance on 70/70 withheld rows, while the invertible scale-and-balance readout retained all 70 distinct inputs and correctly predicted dominance from a neighbor on 64/70. For actual returned text, all 1,024 channels produced fewer copies of other training definitions than 48 PCs (10/254 versus 33/254). Neither arm reproduced the complete defining proposition in the 24-term audit. Measure the relation of interest separately from geometric resolution. [Calibration, semantic audit and replay](ratios-review/REPORT.md)
+
+### 15. Do the 8, 12 and 24 reciprocal directions survive the lens and decoder?
+
+The calibrated numeric chart recovered the ratio in both orientations at every strength. With fresh Cloudflare BGE-M3 text embeddings, each powered single-query readout recovered the magnitude but assigned the same orientation to both partners. When given both partners and their common strength, the paired cosine comparison recovered the correct orientation at all three strengths before text generation. Neither the all-coordinate decoder nor its 64-reading path emitted an explicit comparison on any of the seven probes, including equality. After re-embedding those outputs, each path recovered zero of three complete paired assignments. [Evidence by strength and stage](reciprocal/REPORT.md)

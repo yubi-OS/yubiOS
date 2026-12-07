@@ -49,3 +49,5 @@ The Onto-Explorer definitions belong to that site and the Schema.org definitions
 Question 9 adds the `readout` mode to both runners. It emits the native and powered class inventories and compares exact and compressed nearest-reference retrieval. The [readout guide](../../papers/data/rbf-field/READOUT.md) includes commands for exporting named memberships, finding gained or lost labels, and resolving original definitions by verified source ID.
 
 Question 10 adds a trained [prefix decoder and outline generator](../../papers/data/rbf-field/DECODER.md). Single-input inference accepts a JSON array of 1,024 embedding coordinates or 64 calibrated kernel readings. Evaluation re-embeds generated strings and compares them with the matching and cyclically reassigned sources.
+
+[Q15 reciprocal live acquisition, offline decoder replay and curve checks](../../papers/data/rbf-field/reciprocal/REPORT.md) · [Answers and evidence for all 15 questions](../../papers/data/rbf-field/QUESTION-AUDIT.md)
