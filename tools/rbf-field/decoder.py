@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 import json
+import hashlib
 from pathlib import Path
 import re
 import sys
@@ -209,7 +210,7 @@ def experiment(x, rows, checkpoint="decoder-checkpoint.pt", *, seed=SEED, native
         torch.save(dict(coordinates=str(coordinates),token_limit=token_limit,model=model.state_dict(),vocab=vocab,topics=topics,
                         pole=torch.tensor(pole),power=float(power),center=torch.tensor(center),
                         basis=torch.tensor(basis),gamma=float(gamma),landmark_terms=[rows[ref[k]]["term"] for k in kept],
-                        profile_basis=torch.tensor(profile_basis),profile_center=torch.tensor(profile_center),ridge=torch.tensor(ridge),prior=torch.tensor(prior)), checkpoint)
+                        landmarks=torch.tensor(landmarks),profile_basis=torch.tensor(profile_basis),profile_center=torch.tensor(profile_center),ridge=torch.tensor(ridge),prior=torch.tensor(prior)), checkpoint)
     if all_direct:
         outputs = []
         for start in range(0, len(field), 32):
@@ -224,12 +225,47 @@ def experiment(x, rows, checkpoint="decoder-checkpoint.pt", *, seed=SEED, native
     return [dict(term=rows[i]["term"],gold=rows[i]["text"],direct=d,compressed=c,outline=o) for i,d,c,o in zip(sample,direct,compressed,outline)]
 
 
+def checkpoint_frame(checkpoint, ck):
+    return dict(format="q9-rbf-profile-v1",
+                checkpoint_sha256=hashlib.sha256(Path(checkpoint).read_bytes()).hexdigest(),
+                gamma=ck["gamma"], landmark_terms=ck["landmark_terms"])
+
+
+def seal_profile(checkpoint, ck, readings):
+    content = dict(**checkpoint_frame(checkpoint, ck), readings=readings)
+    encoded = json.dumps(content, allow_nan=False, sort_keys=True, separators=(",", ":")).encode()
+    return dict(**content, payload_sha256=hashlib.sha256(encoded).hexdigest())
+
+
+def checked_readings(checkpoint, ck, profile):
+    if not isinstance(profile, dict) or "readings" not in profile:
+        raise ValueError("expected a checkpoint-bound numeric profile")
+    k = np.asarray(profile["readings"])
+    if k.shape != (64,) or k.dtype.kind not in "ifu" or not np.isfinite(k).all() or np.any((k<=0)|(k>1)):
+        raise ValueError("expected 64 finite ordered kernel readings in (0,1]")
+    if profile != seal_profile(checkpoint, ck, profile["readings"]):
+        raise ValueError("profile checkpoint, landmark order, bandwidth or payload checksum mismatch")
+    return k.reshape(1,64)
+
+
+def export_profile(checkpoint, vector):
+    ck = torch.load(checkpoint, map_location="cpu", weights_only=True)
+    if "landmarks" not in ck:
+        raise ValueError("export needs a checkpoint fitted with stored landmark coordinates")
+    x = np.asarray(vector, dtype=float)
+    if x.shape != (1024,) or not np.isfinite(x).all() or np.linalg.norm(x) == 0:
+        raise ValueError("expected one finite nonzero 1024-coordinate embedding")
+    y = lift(x[None], ck["pole"].numpy(), ck["power"])
+    readings = np.exp(-ck["gamma"] * np.maximum(0, 2-2*(y @ ck["landmarks"].numpy().T)))[0]
+    profile = seal_profile(checkpoint, ck, readings.tolist())
+    checked_readings(checkpoint, ck, profile)
+    return profile
+
+
 def decode(checkpoint, vector, profile=False):
     ck=torch.load(checkpoint,map_location="cpu",weights_only=True)
     if profile:
-        k=np.asarray(vector,float).reshape(1,64)
-        if not np.isfinite(k).all() or np.any((k<=0)|(k>1)):
-            raise ValueError("expected the 64 ordered Q9 kernel readings in (0,1]")
+        k=checked_readings(checkpoint, ck, vector)
         z=((1+np.log(k)/(2*ck["gamma"])-ck["profile_center"].numpy())@ck["profile_basis"].numpy()).astype("float32")
     else:
         x=np.asarray(vector,float).reshape(1,1024)
@@ -244,7 +280,7 @@ def decode(checkpoint, vector, profile=False):
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode",choices=["train","decode","decode-profile"])
+    parser.add_argument("mode",choices=["train","decode","decode-profile","export-profile"])
     parser.add_argument("checkpoint",type=Path)
     parser.add_argument("--max-tokens", type=int, default=256, help="target and generation budget for a new fit")
     parser.add_argument("--coordinates", default=str(WIDTH), help="PCA count, rank, or ambient for a new fit")
@@ -252,6 +288,8 @@ if __name__=="__main__":
     payload=json.load(sys.stdin)
     if args.mode=="train":
         result=experiment(np.asarray(payload["vectors"]),payload["rows"],args.checkpoint,token_limit=args.max_tokens,coordinates=args.coordinates)
+    elif args.mode=="export-profile":
+        result=export_profile(args.checkpoint,payload)
     else:
         result=decode(args.checkpoint,payload,args.mode=="decode-profile")
     print(json.dumps(result))

@@ -30,7 +30,7 @@ A reference-fitted ambient lens maps each unit embedding to the powered sphere. 
 
 The compressed path recovers landmark dot products as 1 + log(k)/(2γ), then uses a pseudoinverse to recover the observable part of the vector about the reference mean. The unobserved component is filled with its reference prior. The outline path uses ridge regression to predict IDF-weighted words in each third of the reference definitions. The hosted Llama writer sees only three distinct hints from each third. Source text, term IDs, reference examples and family labels never enter its prompt.
 
-From the repository root, use Python with PyTorch and NumPy, and Node.js. Direct inference works offline. Add `--profile` for a 64-value JSON array from this checkpoint's landmark order and bandwidth, or `--realize` to send the predicted outline to Workers AI. Fresh training and outline realization read CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN from the environment.
+From the repository root, use Python with PyTorch and NumPy, and Node.js. Direct inference works offline. Add `--profile` for a numeric profile envelope carrying this checkpoint’s SHA-256, ordered landmark terms, bandwidth, 64 readings and payload checksum, or `--realize` to send the predicted outline to Workers AI. Fresh training and outline realization read CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN from the environment.
 
 ```sh
 model=papers/data/rbf-field/decoder-checkpoint.pt
@@ -43,7 +43,7 @@ The checkpoint includes the learned weights, vocabulary, lens/PCA parameters, an
 
 ### Replay a measured profile
 
-The [example profile](decoder-example-profile.json) contains 64 numeric readings for the held-out MedicalEvidenceLevel definition, in checkpoint landmark order. From the repository root, this command reproduces the `compressed` text for that row. It needs neither a source index nor Cloudflare credentials.
+The [example profile](decoder-example-profile.json) contains the checkpoint-bound envelope with 64 numeric readings for the held-out MedicalEvidenceLevel definition, in checkpoint landmark order. From the repository root, this command reproduces the `compressed` text for that row. It needs neither a source index nor Cloudflare credentials.
 
 ```sh
 node tools/rbf-field/decode-one.mjs papers/data/rbf-field/decoder-checkpoint.pt --profile \
@@ -55,3 +55,17 @@ The profile was checked by independently re-embedding the source and the 64 publ
 The [native-versus-lensed decoder comparison](DECODER-ABLATION.md) evaluates the direct path on all 254 held-out terms with three paired seeds.
 
 The published Q10 checkpoint and tables use 40 tokens. For an exact budget replay of the training recipe, pass `40` as the third argument to `decoder-run.mjs` and set `RBF_WRITER_MAX_TOKENS=90`. The new training default is 256. [Q12 token coverage and measured output lengths](FULL-CIRCLE.md)
+
+### Export numeric readings for a named Q9 term
+
+The published catalogue describes membership in Q9. To measure one of its terms in the decoder’s calibration, unpack the Q13 source bank and supply a newly fitted checkpoint with stored landmark vectors. The exporter verifies the archived vector and row hashes, then checks the term’s cleaned definition against Q9. Only its vector enters the numeric calculation. The consumer verifies the checkpoint, landmark order, bandwidth and payload checksum before generating tokens. The checksum detects accidental edits. The checkpoint and receipt must come from a trusted source.
+
+```sh
+data=papers/data/rbf-field
+unzip -o "$data/width/bge-m3-bank.zip" -d /tmp/q13-bank
+python tools/rbf-field/q9-profile.py "$data/live-schema-readout.json" /tmp/q13-bank \
+  /tmp/new-decoder.pt MedicalEvidenceLevel > /tmp/profile.json
+node tools/rbf-field/decode-one.mjs /tmp/new-decoder.pt --profile < /tmp/profile.json
+```
+
+For an arbitrary BGE-M3 embedding, use `python tools/rbf-field/decoder.py export-profile /tmp/new-decoder.pt < embedding.json`. Older checkpoints can decode a bound numeric envelope. New exports require a checkpoint with stored landmark coordinates. The originally measured Q10 vector is preserved inside the example envelope. Anonymous arrays do not identify a calibration.
