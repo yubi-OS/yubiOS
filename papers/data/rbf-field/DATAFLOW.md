@@ -276,3 +276,7 @@ Read the [criteria, equations and measured results](FULL-CIRCLE.md) alongside th
 On the original held-out bank, ambient fixed-chord packing rises from 13 to 187 and correct family votes from 145 to 151. After generating text and sending it back through BGE-M3, packing rises from 11 to 188 but correct votes go from 129 to 127. The returned powered readout recovers 60 of 254 original patterns. This closes the loop with a measured negative result for the joint criterion. [Round-trip evidence](returned-sphere.json)
 
 At a matched 40-token budget, each PC sphere alone gave lower text-reconstruction cosine than the 48-coordinate decoder (0.579 for PC1–3 and 0.558 for PC4–6, against 0.669). Use the PC spheres as angular readouts and keep the 48-coordinate value identified as a decoder design choice. The 256-token fit covers all reference targets in this bank. [Chart comparison](decoder-chart-scores.json) · [Token coverage](decoder-budget.json)
+
+### 13. Does a wider decoder input improve the returned text?
+
+The [width experiment](DECODER-WIDTH.md) compares the existing 48 reference PCs with 96, 192, every numerically supported PC, and all 1,024 ambient channels. It uses the Q12 powered lens and 256-token decoder. The [run artifacts](width/) contain the actual generated definitions and term-level measurements as each arm finishes.
