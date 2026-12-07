@@ -2,9 +2,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import {MODEL, schemaTreeBank, embedAll} from "./sources.mjs";
-const [work, results] = process.argv.slice(2);
+const [work, results, width] = process.argv.slice(2);
 const {CLOUDFLARE_ACCOUNT_ID: account, CLOUDFLARE_API_TOKEN: token} = process.env;
-if (!work || !account || !token) throw Error("usage: full-circle.mjs WORK [RESULTS]; provide Workers AI credentials");
+if (!work || !account || !token) throw Error("usage: full-circle.mjs WORK [RESULTS [WIDTH]]; provide Workers AI credentials");
 async function saveVectors(texts, name) {
   const {X} = await embedAll(texts, async text => {
     const r = await fetch("https://api.cloudflare.com/client/v4/accounts/"+account+"/ai/run/"+MODEL, {
@@ -22,10 +22,14 @@ async function saveVectors(texts, name) {
 }
 fs.mkdirSync(work,{recursive:true});
 if (results) {
-  const predictions = fs.readFileSync(path.join(results,"decoder-budget-outputs.jsonl"),"utf8").trim().split("\n").map(line=>JSON.parse(line));
+  if (width && !["48","96","192","rank","ambient"].includes(width)) throw Error("unknown width");
+  const predictions = width
+    ? JSON.parse(fs.readFileSync(path.join(results, "width-"+width+".json")))
+    : fs.readFileSync(path.join(results,"decoder-budget-outputs.jsonl"),"utf8").trim().split("\n").map(line=>JSON.parse(line));
   const field = JSON.parse(fs.readFileSync(path.join(work,"rows.json"))).filter(r=>r.split==="field");
   if (predictions.length!==field.length || predictions.some((r,i)=>r.term!==field[i].term)) throw Error("held-out order mismatch");
-  await saveVectors(predictions.map(r=>r["256"].text),"returned.f32");
+  const texts = predictions.map(r => width ? r.text : r["256"].text);
+  await saveVectors(texts, width ? "returned-"+width+".f32" : "returned.f32");
 } else {
   const bank = await schemaTreeBank(async url=>{
     const r=await fetch(url);
