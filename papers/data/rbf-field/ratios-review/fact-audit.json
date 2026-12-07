@@ -1,0 +1,362 @@
+[
+  {
+    "term": "AssessAction",
+    "required proposition": "A person or agent forms an opinion, reaction, or sentiment.",
+    "source": "The act of forming one's opinion, reaction or sentiment.",
+    "48": {
+      "text": "the act of producing a painting of expressing a proposition.",
+      "grade": "absent",
+      "reason": "Painting or expressing something gives no opinion formation."
+    },
+    "ambient": {
+      "text": "the act of distributing expressing represented by removing one, or examines for example, phrase.",
+      "grade": "absent",
+      "reason": "No opinion or reaction is formed."
+    }
+  },
+  {
+    "term": "DefinedTermSet",
+    "required proposition": "A collection of defined terms, such as a glossary or classification vocabulary.",
+    "source": "A set of defined terms, for example a set of categories or a classification scheme, a glossary, dictionary or enumeration. Use the about property to specify what the term set is about.",
+    "48": {
+      "text": "a set of a set in a set or more useful for the context and supporting materials / wiki / part of category or a meeting or transit or dictionaries of reservations.",
+      "grade": "partial",
+      "reason": "Mentions sets and dictionaries but never makes defined terms their members."
+    },
+    "ambient": {
+      "text": "a set of category travel for a set, etc. an educational purposes, etc, the name to describe the attached of used gold, glossaries or type, etc on factual simple, etc: the incentive the name number for example of accommodations under whether represents ( e.",
+      "grade": "partial",
+      "reason": "Mentions a set and glossaries but never defines the membership."
+    }
+  },
+  {
+    "term": "ITNonprofitType",
+    "required proposition": "A type of nonprofit organization originating in Italy.",
+    "source": "ITNonprofitType: Non-profit organization type originating from Italy. Most categories are drawn from the Italian Third Sector Code (Legislative Decree No. 117 of 3 July 2017), although some Italian non-profit entities, such as amateur sports entities, are primarily governed by other legislation.",
+    "48": {
+      "text": "nlnonprofittype: non-profit organization that must.",
+      "grade": "partial",
+      "reason": "Names a nonprofit type but gives the wrong country prefix and omits Italy."
+    },
+    "ambient": {
+      "text": "schema bed holding possible policy that describes one of official, research company / goodrelations / v1 # single type: antonym of accommodations.",
+      "grade": "absent",
+      "reason": "No Italian nonprofit category."
+    }
+  },
+  {
+    "term": "MeasurementMethodEnum",
+    "required proposition": "Enumerated values for a measurement method.",
+    "source": "Enumeration(s) for use with measurementMethod .",
+    "ambient": {
+      "text": "enumerates several price of the.",
+      "grade": "partial",
+      "reason": "Enumerates prices rather than measurement methods."
+    },
+    "48": {
+      "text": "enumerates common size systems of the modulation.",
+      "grade": "partial",
+      "reason": "Enumerates size systems rather than measurement methods."
+    }
+  },
+  {
+    "term": "Quiz",
+    "required proposition": "A test or assessment of knowledge, skill, or ability.",
+    "source": "Quiz: A test of knowledge, skills and abilities.",
+    "ambient": {
+      "text": "a question: exhibition broadcast.",
+      "grade": "partial",
+      "reason": "Mentions a question but no assessment of knowledge or skills."
+    },
+    "48": {
+      "text": "a trip or journey.",
+      "grade": "absent",
+      "reason": "Describes a journey."
+    }
+  },
+  {
+    "term": "BuyAction",
+    "required proposition": "A buyer pays a seller for a good or service.",
+    "source": "The act of giving money to a seller in exchange for goods or services rendered. An agent buys an object, product, or service from a seller for a price. Reciprocal of SellAction.",
+    "ambient": {
+      "text": "the act of departing act of stopping an object. related actions: / bidirectionally / symmetrically or group or group.",
+      "grade": "absent",
+      "reason": "Describes departure or stopping."
+    },
+    "48": {
+      "text": "the act of giving money voluntarily to an object. related actions: acceptaction the object. reciprocal for a destination. related.",
+      "grade": "partial",
+      "reason": "Money changes hands but no seller or exchange for goods or services."
+    }
+  },
+  {
+    "term": "TextObject",
+    "required proposition": "A file or document containing text.",
+    "source": "A text file. The text can be unformatted or contain markup, html, etc.",
+    "ambient": {
+      "text": "a short kinds, such as or more inclusive as.",
+      "grade": "absent",
+      "reason": "No text file."
+    },
+    "48": {
+      "text": "a short segment / part of closely multiple offers in a creative work.",
+      "grade": "absent",
+      "reason": "A segment of a work is not identified as a text file."
+    }
+  },
+  {
+    "term": "PodcastSeries",
+    "required proposition": "An episodic series of digital audio or video that can be accessed or downloaded.",
+    "source": "A podcast is an episodic series of digital audio or video files which a user can download and listen to.",
+    "ambient": {
+      "text": "a media of a course, or a music video game.",
+      "grade": "partial",
+      "reason": "Mentions media but lacks episodic audio or video."
+    },
+    "48": {
+      "text": "a short segment / part of part of a single a single group.",
+      "grade": "absent",
+      "reason": "No episodic digital media."
+    }
+  },
+  {
+    "term": "OnlineBusiness",
+    "required proposition": "A business operates online.",
+    "source": "A particular online business, either standalone or the online part of a broader organization. Examples include an eCommerce site, an online travel booking site, an online learning site, an online logistics and shipping provider, an online (virtual) doctor, etc.",
+    "48": {
+      "text": "a hotel is a virtual provided to access to access or maintain service ) from the quantity or group.",
+      "grade": "absent",
+      "reason": "Virtual hotel access does not assert a business operates online."
+    },
+    "ambient": {
+      "text": "an a location business information place, e. a statement form, educational purposes and continuing be to be referenced other of an a reservation. flight - accommodations. g.",
+      "grade": "partial",
+      "reason": "Identifies a business but omits online operation."
+    }
+  },
+  {
+    "term": "ItemAvailability",
+    "required proposition": "Options for whether a product is available.",
+    "source": "A list of possible product availability options.",
+    "48": {
+      "text": "a list of possible conditions for product return fees.",
+      "grade": "partial",
+      "reason": "Lists product return-fee conditions rather than availability options."
+    },
+    "ambient": {
+      "text": "a list of possible conditions for example, or potentially types.",
+      "grade": "partial",
+      "reason": "Lists possibilities without a product availability relation."
+    }
+  },
+  {
+    "term": "ReviewNewsArticle",
+    "required proposition": "A news article presents a professional critic's assessment.",
+    "source": "A NewsArticle and CriticReview providing a professional critic's assessment of a service, product, performance, or artistic or literary work.",
+    "48": {
+      "text": "a creative work ( either a math. g. g, or wrong.",
+      "grade": "absent",
+      "reason": "No news article or critic's assessment."
+    },
+    "ambient": {
+      "text": "a set of products for example, e. g. g ) program, insights. that included to describe archival of products.",
+      "grade": "absent",
+      "reason": "Neither critic nor assessment is stated."
+    }
+  },
+  {
+    "term": "TakeAction",
+    "required proposition": "An agent takes ownership of an object from a source.",
+    "source": "The act of gaining ownership of an object from an origin. Reciprocal of GiveAction. Related actions: GiveAction : The reciprocal of TakeAction. ReceiveAction : Unlike ReceiveAction, TakeAction implies that ownership has been transferred.",
+    "ambient": {
+      "text": "the act of physically / electronically dispatching an object to the object for updates a destination. related actions: the act ( related actions for the action album to the act to be not necessarily that the act or people from an agent relocating of sendaction: unlike followaction: the reciprocal of people: / v1 # maintain a physically / confirming the act values: the end for marking / confirming activity items. reciprocal of sendaction.",
+      "grade": "absent",
+      "reason": "Dispatch is the reverse physical direction."
+    },
+    "48": {
+      "text": "the act of physically / electronically taking delivery of an object with participants of a destination. related actions: the antonym of askaction: appears generally as an object.",
+      "grade": "partial",
+      "reason": "Taking delivery is stated but ownership transfer is missing."
+    }
+  },
+  {
+    "term": "DonateAction",
+    "required proposition": "Goods, services, or money are given without compensation.",
+    "source": "The act of providing goods, services, or money without compensation, often for philanthropic reasons.",
+    "48": {
+      "text": "the act of giving money voluntarily to a beneficiary of recognition of a new attend / symmetrically.",
+      "grade": "partial",
+      "reason": "Voluntary giving of money is explicit but absence of compensation is unstated."
+    },
+    "ambient": {
+      "text": "the act of accommodations, under an object.",
+      "grade": "absent",
+      "reason": "No uncompensated gift."
+    }
+  },
+  {
+    "term": "LegislationObject",
+    "required proposition": "A specific file or object contains legislation.",
+    "source": "A specific object or file containing a Legislation. Note that the same Legislation can be published in multiple files. For example, a digitally signed PDF, a plain PDF and an HTML version.",
+    "ambient": {
+      "text": "a page or publication containing, work, or article, usually written work, intended business person part, sponsored or people.",
+      "grade": "partial",
+      "reason": "A publication contains a work but legislation is missing."
+    },
+    "48": {
+      "text": "a realestatelisting is a form, investigates, decree.",
+      "grade": "absent",
+      "reason": "A decree is mentioned without a containing file."
+    }
+  },
+  {
+    "term": "OrganizeAction",
+    "required proposition": "An agent manages, arranges, supervises, or controls an object.",
+    "source": "The act of manipulating/administering/supervising/controlling one or more objects.",
+    "ambient": {
+      "text": "the act of marrying an object to its intended to its i as the act or how to the action.",
+      "grade": "absent",
+      "reason": "Marrying an object does not express management."
+    },
+    "48": {
+      "text": "the act of producing a recipient of band of an object with an origin to a later to be reflections: unlike theme ).",
+      "grade": "absent",
+      "reason": "Producing a recipient does not express management."
+    }
+  },
+  {
+    "term": "Offer",
+    "required proposition": "A proposal to transfer rights in an item or provide a service.",
+    "source": "An offer to transfer some rights to an item or to provide a service \u2014 for example, an offer to sell tickets to an event, to rent the DVD of a movie, to stream a TV show over the internet, to repair a motorcycle, or to loan a book. Note: As the businessFunction property, which identifies the form of offer (e.g. sell, lease, repair, dispose), defaults to http://purl.org/goodrelations/v1#Sell; an Offer without a defined businessFunction value can be assumed to be an offer to sell. For GTIN -related fields, see Check Digit calculator and validation guide from GS1 .",
+    "ambient": {
+      "text": "an agent is an offered through entity to be, organizations, for example, or of an organization ( e.",
+      "grade": "absent",
+      "reason": "An offered entity does not specify proposed rights or service."
+    },
+    "48": {
+      "text": "a business entity type is a conceptual entity representing a particular payment. g. financial quality via the visual. g to the legal eu directive the legal section of several parts, resulting in general item, as amount or group of an endorseaction for a special entry of a person is rated positively by the agent type is provided information about the definition time period. in the visual of offer at a location, but it implies that qualification. see also blog post.",
+      "grade": "absent",
+      "reason": "Payment and offer terms appear without the proposed transfer or service."
+    }
+  },
+  {
+    "term": "ItemList",
+    "required proposition": "A list or ordered collection of items.",
+    "source": "A list of items of any sort\u2014for example, Top 10 Movies About Weathermen, or Top 100 Party Songs. Not to be confused with HTML lists, which are often used only for formatting.",
+    "ambient": {
+      "text": "a screening of music determines, bill a visual of file log entry with a user reviews be person, topic or howtotip of applyaction a high on its own. for example, e.",
+      "grade": "absent",
+      "reason": "No list or collection is defined."
+    },
+    "48": {
+      "text": "a collection of music, etc. such as a collection, bill, facebook posts, etc, etc ( music, or such as defined. or a current types, etc can be considered as a single song, labels, college, for overnight stays, etc s.",
+      "grade": "partial",
+      "reason": "Describes a collection, with music and posts, without clearly defining a list."
+    }
+  },
+  {
+    "term": "AgreeAction",
+    "required proposition": "An agent expresses agreement with an opinion or proposition.",
+    "source": "The act of expressing a consistency of opinion with the object. An agent agrees to/about an object (a proposition, topic or theme) with participants.",
+    "48": {
+      "text": "the act of producing a difference of opinion of an object. an agent disagrees to an object in the object. the agent orders service, but not / about an inanimate of sequentialart their amusement be a passive an additionaltype to media objects.",
+      "grade": "absent",
+      "reason": "Explicitly expresses disagreement."
+    },
+    "ambient": {
+      "text": "the act of expressing a difference of opinion with participants an object for example, product difference a proposition ) in a proposition, product / goodrelations. related actions: / opinion actions: repair / goodrelations / goodrelations the object.",
+      "grade": "absent",
+      "reason": "States a difference of opinion."
+    }
+  },
+  {
+    "term": "FoodEstablishmentReservation",
+    "required proposition": "A booking for dining at a food establishment.",
+    "source": "A reservation to dine at a food-related business. Note: This type is for information about actual reservations, e.g. in confirmation emails or HTML pages with individual confirmations of reservations.",
+    "48": {
+      "text": "a business entity ( e. g. g of a particular government office the kind, e.",
+      "grade": "absent",
+      "reason": "No booking for dining."
+    },
+    "ambient": {
+      "text": "a reservation for example entities. delivery entities organization, such for example, rebates a result such as a particular. in a movie. see also issue of tickets.",
+      "grade": "partial",
+      "reason": "A reservation appears but dining is absent."
+    }
+  },
+  {
+    "term": "DigitalDocumentPermissionType",
+    "required proposition": "A permission governing access to a digital document.",
+    "source": "A type of permission which can be granted for accessing a digital document.",
+    "48": {
+      "text": "a constraintnode that describes a page for overnight stay for a distinct instances for a guide, e.",
+      "grade": "absent",
+      "reason": "No access permission for a digital document."
+    },
+    "ambient": {
+      "text": "an agent reservation a visual math delivery of an agent collection, food page media person in an location, a user a specific.",
+      "grade": "absent",
+      "reason": "No access permission for a digital document."
+    }
+  },
+  {
+    "term": "MiddleSchool",
+    "required proposition": "A school for middle-grade children or early adolescents.",
+    "source": "A middle school (typically for children aged around 11-14, although this varies somewhat).",
+    "48": {
+      "text": "a profession, may involve prolonged training and representing all, research.",
+      "grade": "absent",
+      "reason": "No school for adolescents."
+    },
+    "ambient": {
+      "text": "a librarysystem: geographic that must benefits.",
+      "grade": "absent",
+      "reason": "Defines a library system."
+    }
+  },
+  {
+    "term": "QualitativeValue",
+    "required proposition": "A predefined category or value for a product characteristic.",
+    "source": "A predefined value for a product characteristic, e.g. the power cord plug type 'US' or the garment sizes 'S', 'M', 'L', and 'XL'.",
+    "48": {
+      "text": "a structured value representing a duration ).",
+      "grade": "partial",
+      "reason": "A value represents duration rather than a predefined product characteristic."
+    },
+    "ambient": {
+      "text": "a name, often e. g.",
+      "grade": "absent",
+      "reason": "A name alone conveys no predefined product characteristic."
+    }
+  },
+  {
+    "term": "Newspaper",
+    "required proposition": "A publication reporting news or information pertinent to an audience or region.",
+    "source": "A publication containing information about varied topics that are pertinent to general information, a geographic area, or a specific subject matter (i.e. business, culture, education). Often published daily.",
+    "48": {
+      "text": "a publication of category, acronym, often illustrated, usually separated.",
+      "grade": "partial",
+      "reason": "Recognizes a publication but lacks reporting or an audience."
+    },
+    "ambient": {
+      "text": "a geographical one or print describes any.",
+      "grade": "absent",
+      "reason": "Geography and print appear without a publication reporting information."
+    }
+  },
+  {
+    "term": "IgnoreAction",
+    "required proposition": "An agent deliberately disregards something.",
+    "source": "The act of intentionally disregarding the object. An agent ignores an object.",
+    "48": {
+      "text": "the act of expressing a desire about an object. an agent wants an object with participants. an object been or theme or group of an object using the object.",
+      "grade": "absent",
+      "reason": "Describes wanting an object."
+    },
+    "ambient": {
+      "text": "the act of an agent type of stopping with the object for an object.",
+      "grade": "absent",
+      "reason": "Stopping does not assert deliberate disregard."
+    }
+  }
+]
