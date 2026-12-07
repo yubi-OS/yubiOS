@@ -156,7 +156,7 @@ Every scorer at levels 1–3 sits at the permutation floor ($p=0.005$ after max-
 **What placement adds.**
 
 1. **The hierarchy is recoverable for unseen items through depth 3.** About three scorable items in four reach the right child at each level when the true parent is supplied; this is not unconditional full-path accuracy.
-2. **Normalization is what separates the scorers.** The cosine mean $\frac1{n_c}\sum_r q^\top r=q^\top\mu_c$ and the centroid cosine $q^\top\mu_c/\lVert\mu_c\rVert$ point the same way; dividing by $\lVert\mu_c\rVert$ alone moves level 2 from 82 to 163 correct. An unnormalized mean kernel rewards tight subtrees whatever the query is. A sharp RBF (Paper V's τ = 0.05) partly compensates, because the mean is then dominated by the nearest members. The RKHS version of the centroid cosine is the normalized mean embedding, $\langle\varphi(q),\mu_c\rangle/\lVert\mu_c\rVert_{\mathcal H}=\overline{k}(q,R_c)/\sqrt{\overline{k}(R_c,R_c)}$. It was not pre-registered here and is the next endpoint to freeze. Paper V's Gibbs scorer has the same unnormalized form.
+2. **Normalization is what separates the scorers.** The cosine mean $\frac1{n_c}\sum_r q^\top r=q^\top\mu_c$ and the centroid cosine $q^\top\mu_c/\lVert\mu_c\rVert$ point the same way; dividing by $\lVert\mu_c\rVert$ alone moves level 2 from 82 to 163 correct. An unnormalized mean kernel rewards tight subtrees whatever the query is. A sharp RBF (Paper V's τ = 0.05) partly compensates, because the mean is then dominated by the nearest members. The RKHS version of the centroid cosine is the normalized mean embedding, $\langle\varphi(q),\mu_c\rangle/\lVert\mu_c\rVert_{\mathcal H}=\overline{k}(q,R_c)/\sqrt{\overline{k}(R_c,R_c)}$. The [follow-up protocol](reciprocal/PLACEMENT.md) froze this endpoint before scoring it on the Q13 bank. For known-depth paths the normalized powered RBF placed 159/254, the unnormalized powered RBF 80/254, and the native centroid 150/254. The normalized powered scorer won 15 and lost 6 relative to the centroid. [Per-level tests and paired outcomes](reciprocal/placement.json) Paper V's Gibbs scorer has the same unnormalized form.
 3. **Among label-free trees the lens helps**, consistent with the correlational result, but greedy descent through a binary tree loses to the flat nearest reference.
 
 **What stays open.** Depth 4 needs a vocabulary with more siblings at that level. The 42 multi-parent types are scored against their first-listed parent only. References and field items share one vocabulary's authorship.
@@ -177,7 +177,7 @@ Its pipeline contains no kernel mathematics, null model or hierarchy test. Its c
 
 ### 7. Are we using the Sierpinski-triangle measurements to identify the hierarchy?
 
-**Partly, in production; not in this data flow.**
+**The research flow tested these measurements and the Einstein gate was insufficient.** The deployed mapped-corpus oracle is a separate route whose bank-specific status is recorded below.
 
 - **The instruments.** The Sierpinski gasket and the solid triangle are the gold references of three tools:
   - `tools/edge-standard`: the box-counting dimension $D$ of traced contours, the source of the taste `fractal_band` axis.
@@ -194,7 +194,7 @@ Its pipeline contains no kernel mathematics, null model or hierarchy test. Its c
 
 ### 8. Are we using the packing algorithms?
 
-**Yes, as resolution counts; not to identify the hierarchy.** Greedy maximal packing at a chord $\varepsilon$ is used in four places:
+**Yes.** The original tools supplied resolution counts. The packing-ladder experiment below subsequently tested their hierarchy signal. Greedy maximal packing at a chord $\varepsilon$ is used in four places:
 
 - **Paper IV:** $N(\varepsilon,n)$ and the four sizes, and the lens scan that chooses $s^\star$ by maximizing $N(0.095)$ (`point-map/lib/focal-point.mjs`).
 - **The deployed map:** `lensed_sphere_class`, from centres at chord 0.095.

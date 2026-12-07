@@ -48,6 +48,20 @@ Both address-association tests gave p = 0.001 with 999 permutations, or 0.002 af
 
 For Q7 we measured the spread of the six root-family spectral exponents on the powered Q13 reference bank. The observed standard deviation was 0.226 versus a mean of 0.510 over 199 family-label shuffles (one-sided p = 0.93 for larger spread). Three of six fits had R² below 0.98. There is no evidence of excess between-family spectral spread on this test, and the missing graph scaling window still prevents an Einstein-gate admission. [Per-family estimates and null](geometry.json) · [Original graph study](../GRAPH-SCALING.md)
 
+## The next Q6 endpoint: normalized kernel placement
+
+Score a candidate subtree by its mean RBF similarity to the query, then divide by the length of that subtree’s mean feature vector. The denominator includes every ordered reference pair in that subtree, including self-pairs. The bandwidth and eligibility rules are identical to those for the corresponding unnormalized scorer. This was [frozen before scoring](PLACEMENT.md).
+
+| Correct placements | Native centroid | Native RBF | Normalized native RBF | Powered RBF | Normalized powered RBF |
+|---|---:|---:|---:|---:|---:|
+| Level 1 given true parent / 254 | 205 | 164 | **210** | 171 | 207 |
+| Level 2 given true parent / 222 | 163 | 83 | 172 | 87 | **176** |
+| Level 3 given true parent / 67 | 59 | 48 | 59 | 47 | 59 |
+| Level 4 given true parent / 3 | 2 | 2 | 2 | 2 | 2 |
+| Complete path, supplied depth / 254 | 150 | 73 | 157 | 80 | **159** |
+
+The normalized powered scorer uniquely recovered 15 complete paths relative to the centroid and lost six that the centroid got right. Against the five-scorer within-level label null, all five reached the resolution floor p = 0.005 on levels 1–3. Those p-values test association with labels. They do not compare the normalized scorer head to head with the centroid. Level 4 has only three eligible queries. The result supports testing normalized placement on a second ontology. It applies to embedding-based class placement; the text comparison results above remain unchanged. [Placement scores and paired counts](placement.json)
+
 ## Replay from the PR
 
 Use Python with NumPy, SciPy, openpyxl and CPU PyTorch, and Node.js. The recorded inputs and returns support offline replay. Extract the pinned source bank and assemble the checkpoint as shown below. The stored output hashes bind source and returned texts to their own ordered vectors. [Checkpoint integrity manifest](../ratios-review/checkpoint/README.md)
@@ -63,6 +77,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 python tools/rbf-field/reciprocal.py "$out/model.pt" "$out"
 python tools/rbf-field/reciprocal-pairs.py "$out/model.pt" "$out/paired-assignment.json"
 python tools/rbf-field/curve-audit.py "$out/bank" "$out"
+node tools/rbf-field/normalized-placement.mjs "$out/bank" "$out/placement.json"
 python tools/rbf-field/check-reciprocal.py "$out"
 ```
 

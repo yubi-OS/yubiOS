@@ -1,6 +1,7 @@
 """Compare a fresh offline replay with the committed Q15 measurements."""
 import argparse
 import json
+import re
 from math import isclose
 from pathlib import Path
 
@@ -25,14 +26,27 @@ def compare(a,b,location):
         raise ValueError(f"{location}: {a!r} differs from {b!r}")
 
 
+def check_question_index():
+    flow=(DATA.parent/"DATAFLOW.md").read_text()
+    audit=(DATA.parent/"QUESTION-AUDIT.md").read_text()
+    questions=re.findall(r"^### (\d+)\.",flow,re.MULTILINE)
+    indexed=re.findall(r"^\| (\d+)\.",audit,re.MULTILINE)
+    if indexed!=questions or list(map(int,questions))!=list(range(1,len(questions)+1)):
+        raise ValueError("DATAFLOW questions and evidence index disagree")
+    for target in re.findall(r"\]\(([^)]+)\)",audit):
+        if not (DATA.parent/target).is_file():
+            raise ValueError(f"missing question evidence: {target}")
+
+
 def check(folder):
-    for name in ["generations.json","measurements.json","paired-assignment.json","geometry.json","curve-terms.jsonl"]:
+    check_question_index()
+    for name in ["generations.json","measurements.json","paired-assignment.json","geometry.json","curve-terms.jsonl","placement.json"]:
         def read(p):
             if name.endswith(".jsonl"):
                 return [json.loads(line) for line in p.read_text().splitlines()]
             return json.loads(p.read_bytes())
         compare(read(folder/name),read(DATA/name),name)
-    print("Reproduced the 70 numeric controls, 14 generated texts, both return paths, 254 curve projections and spectral null.")
+    print("Reproduced the 70 numeric controls, 14 generated texts, both return paths, 254 curve projections, spectral null and normalized placement.")
 
 
 if __name__=="__main__":

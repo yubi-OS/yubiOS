@@ -11,6 +11,9 @@ on:
       - 'tools/phonon-dispersion/**'
       - 'tools/spectral-decomposer/**'
       - 'papers/ratios-of-ratios.xlsx'
+      - 'papers/data/rbf-field/DATAFLOW.md'
+      - 'papers/data/rbf-field/QUESTION-AUDIT.md'
+      - 'papers/data/rbf-field/live-schema-readout.json'
       - 'papers/data/rbf-field/reciprocal/**'
       - 'papers/data/rbf-field/width/**'
       - 'papers/data/rbf-field/ratios-review/checkpoint/**'
@@ -41,4 +44,5 @@ jobs:
           /usr/bin/python3 tools/rbf-field/reciprocal.py "$out/model.pt" "$out"
           /usr/bin/python3 tools/rbf-field/reciprocal-pairs.py "$out/model.pt" "$out/paired-assignment.json"
           /usr/bin/python3 tools/rbf-field/curve-audit.py "$out/bank" "$out"
+          node tools/rbf-field/normalized-placement.mjs "$out/bank" "$out/placement.json"
           /usr/bin/python3 tools/rbf-field/check-reciprocal.py "$out"
