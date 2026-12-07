@@ -36,3 +36,18 @@ done
 ```
 
 After re-embedding each arm, run `python tools/rbf-field/decoder-width-score.py "$work" "$out" "$width"`. After all five arms run it once with `compare` as the final argument. Source cosine is measured in native BGE-M3 coordinates. The reference pattern and family endpoints use the frozen powered Q9 frame. Each score file includes the input and returned-vector digests, the generation filename's arm, and all term-level measurements.
+
+For an exact score replay without model training or network access, use the [input archive](width/bge-m3-bank.zip) and [returned-vector archive](width/returned-vectors.zip). The ambient fit consumes all 1,024 standardized lensed channels, with PCA bypassed. Its prefix projection emits 192 scalars (four tokens of width 48). The 100% retained-energy figure refers to the input to that learned projection.
+
+```sh
+work=$(mktemp -d)
+out=$(mktemp -d)
+archive=papers/data/rbf-field/width
+unzip -q "$archive/bge-m3-bank.zip" -d "$work"
+unzip -q "$archive/returned-vectors.zip" -d "$work"
+cp "$archive"/width-*.json "$out/"
+export OPENBLAS_NUM_THREADS=1
+for width in 48 96 192 rank ambient compare; do
+  python tools/rbf-field/decoder-width-score.py "$work" "$out" "$width"
+done
+```
