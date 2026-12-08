@@ -1,0 +1,503 @@
+{
+  "gamma": 10.0,
+  "tie_tolerance": 1e-12,
+  "source_hashes": {
+    "source": "2888a56e831183a0657295bd0a844aab93df58620faf88c01c527f1f47f882c2",
+    "returned": "33cb04bb1925c3b70776bc08d31b9e5900527586c9e5350cf52dfc5accd2ce54"
+  },
+  "power": 2.42422960910748,
+  "charts": {
+    "native": {
+      "probe": {
+        "rows": [
+          {
+            "a": 1,
+            "b": 8,
+            "expected": 1,
+            "score_log2": 0.12325338242967072,
+            "prediction": "B",
+            "text": "The measured amounts for A and B are 1 and 8, respectively."
+          },
+          {
+            "a": 1,
+            "b": 12,
+            "expected": 1,
+            "score_log2": 0.16532964040932385,
+            "prediction": "B",
+            "text": "The measured amounts for A and B are 1 and 12, respectively."
+          },
+          {
+            "a": 1,
+            "b": 24,
+            "expected": 1,
+            "score_log2": 0.23522777264200737,
+            "prediction": "B",
+            "text": "The measured amounts for A and B are 1 and 24, respectively."
+          },
+          {
+            "a": 8,
+            "b": 1,
+            "expected": -1,
+            "score_log2": 0.06793466681378484,
+            "prediction": "B",
+            "text": "The measured amounts for A and B are 8 and 1, respectively."
+          },
+          {
+            "a": 12,
+            "b": 1,
+            "expected": -1,
+            "score_log2": 0.1062180999218939,
+            "prediction": "B",
+            "text": "The measured amounts for A and B are 12 and 1, respectively."
+          },
+          {
+            "a": 24,
+            "b": 1,
+            "expected": -1,
+            "score_log2": 0.13986315901139784,
+            "prediction": "B",
+            "text": "The measured amounts for A and B are 24 and 1, respectively."
+          },
+          {
+            "a": 1,
+            "b": 1,
+            "expected": 0,
+            "score_log2": 0.23512177350114097,
+            "prediction": "B",
+            "text": "The measured amounts for A and B are 1 and 1, respectively."
+          }
+        ],
+        "correct_sides": 3,
+        "complete_swaps": 0,
+        "correct_strengths": [],
+        "equality_score": 0.23512177350114097,
+        "identical_swap_texts": [],
+        "reference_swap_null": [
+          3,
+          3,
+          4,
+          4,
+          2,
+          2,
+          3,
+          3
+        ],
+        "exact_tail": 0.75
+      },
+      "powered_direct": {
+        "rows": [
+          {
+            "a": 1,
+            "b": 8,
+            "expected": 1,
+            "score_log2": -0.0022256093316101047,
+            "prediction": "A",
+            "text": "a product system of the gallery."
+          },
+          {
+            "a": 1,
+            "b": 12,
+            "expected": 1,
+            "score_log2": -0.21134736661314205,
+            "prediction": "A",
+            "text": "a completedatafeed is an itemlist that are labels for example are better and other in the."
+          },
+          {
+            "a": 1,
+            "b": 24,
+            "expected": 1,
+            "score_log2": 0.01636336102065424,
+            "prediction": "B",
+            "text": "a completedatafeed defines costs such as a particular on a given."
+          },
+          {
+            "a": 8,
+            "b": 1,
+            "expected": -1,
+            "score_log2": -0.0022256093316101047,
+            "prediction": "A",
+            "text": "a product system of the gallery."
+          },
+          {
+            "a": 12,
+            "b": 1,
+            "expected": -1,
+            "score_log2": -0.016521931463461967,
+            "prediction": "A",
+            "text": "a completedatafeed is a collection for the with and other in a menu."
+          },
+          {
+            "a": 24,
+            "b": 1,
+            "expected": -1,
+            "score_log2": -0.0254252918514551,
+            "prediction": "A",
+            "text": "a completedatafeed is a collection of the time. g. g )."
+          },
+          {
+            "a": 1,
+            "b": 1,
+            "expected": 0,
+            "score_log2": 0.06091982633474653,
+            "prediction": "B",
+            "text": "a completedatafeed is a special. g."
+          }
+        ],
+        "correct_sides": 4,
+        "complete_swaps": 1,
+        "correct_strengths": [
+          24
+        ],
+        "equality_score": 0.06091982633474653,
+        "identical_swap_texts": [
+          8
+        ],
+        "reference_swap_null": [
+          4,
+          3,
+          1,
+          3,
+          3,
+          5,
+          3,
+          2
+        ],
+        "exact_tail": 0.25
+      },
+      "powered_profile": {
+        "rows": [
+          {
+            "a": 1,
+            "b": 8,
+            "expected": 1,
+            "score_log2": -0.10249949485926717,
+            "prediction": "A",
+            "text": "a collection of possible steering different categories."
+          },
+          {
+            "a": 1,
+            "b": 12,
+            "expected": 1,
+            "score_log2": -0.11471304709998104,
+            "prediction": "A",
+            "text": "a list that represents a larger or services."
+          },
+          {
+            "a": 1,
+            "b": 24,
+            "expected": 1,
+            "score_log2": -0.1509363558428745,
+            "prediction": "A",
+            "text": "a list images of a larger or other."
+          },
+          {
+            "a": 8,
+            "b": 1,
+            "expected": -1,
+            "score_log2": -0.10249949485926717,
+            "prediction": "A",
+            "text": "a collection of possible steering different categories."
+          },
+          {
+            "a": 12,
+            "b": 1,
+            "expected": -1,
+            "score_log2": -0.1147130470999836,
+            "prediction": "A",
+            "text": "a list that represents a larger or services."
+          },
+          {
+            "a": 24,
+            "b": 1,
+            "expected": -1,
+            "score_log2": 0.0656843718980767,
+            "prediction": "B",
+            "text": "a collection of possible an organization or services."
+          },
+          {
+            "a": 1,
+            "b": 1,
+            "expected": 0,
+            "score_log2": -0.25704407026170034,
+            "prediction": "A",
+            "text": "a list that information about which are labels for example, and hmos."
+          }
+        ],
+        "correct_sides": 2,
+        "complete_swaps": 0,
+        "correct_strengths": [],
+        "equality_score": -0.25704407026170034,
+        "identical_swap_texts": [
+          8,
+          12
+        ],
+        "reference_swap_null": [
+          2,
+          3,
+          2,
+          3,
+          3,
+          4,
+          3,
+          4
+        ],
+        "exact_tail": 1.0
+      }
+    },
+    "powered": {
+      "probe": {
+        "rows": [
+          {
+            "a": 1,
+            "b": 8,
+            "expected": 1,
+            "score_log2": 0.1721928486965369,
+            "prediction": "B",
+            "text": "The measured amounts for A and B are 1 and 8, respectively."
+          },
+          {
+            "a": 1,
+            "b": 12,
+            "expected": 1,
+            "score_log2": 0.3331672418608992,
+            "prediction": "B",
+            "text": "The measured amounts for A and B are 1 and 12, respectively."
+          },
+          {
+            "a": 1,
+            "b": 24,
+            "expected": 1,
+            "score_log2": 0.4446046822026002,
+            "prediction": "B",
+            "text": "The measured amounts for A and B are 1 and 24, respectively."
+          },
+          {
+            "a": 8,
+            "b": 1,
+            "expected": -1,
+            "score_log2": 0.0938376356307376,
+            "prediction": "B",
+            "text": "The measured amounts for A and B are 8 and 1, respectively."
+          },
+          {
+            "a": 12,
+            "b": 1,
+            "expected": -1,
+            "score_log2": 0.2515475100655012,
+            "prediction": "B",
+            "text": "The measured amounts for A and B are 12 and 1, respectively."
+          },
+          {
+            "a": 24,
+            "b": 1,
+            "expected": -1,
+            "score_log2": 0.3062812696195108,
+            "prediction": "B",
+            "text": "The measured amounts for A and B are 24 and 1, respectively."
+          },
+          {
+            "a": 1,
+            "b": 1,
+            "expected": 0,
+            "score_log2": 0.4534955580604797,
+            "prediction": "B",
+            "text": "The measured amounts for A and B are 1 and 1, respectively."
+          }
+        ],
+        "correct_sides": 3,
+        "complete_swaps": 0,
+        "correct_strengths": [],
+        "equality_score": 0.4534955580604797,
+        "identical_swap_texts": [],
+        "reference_swap_null": [
+          3,
+          3,
+          3,
+          4,
+          2,
+          3,
+          3,
+          3
+        ],
+        "exact_tail": 0.875
+      },
+      "powered_direct": {
+        "rows": [
+          {
+            "a": 1,
+            "b": 8,
+            "expected": 1,
+            "score_log2": 0.2781330999860208,
+            "prediction": "B",
+            "text": "a product system of the gallery."
+          },
+          {
+            "a": 1,
+            "b": 12,
+            "expected": 1,
+            "score_log2": -0.0988644203412023,
+            "prediction": "A",
+            "text": "a completedatafeed is an itemlist that are labels for example are better and other in the."
+          },
+          {
+            "a": 1,
+            "b": 24,
+            "expected": 1,
+            "score_log2": 0.26904398690004977,
+            "prediction": "B",
+            "text": "a completedatafeed defines costs such as a particular on a given."
+          },
+          {
+            "a": 8,
+            "b": 1,
+            "expected": -1,
+            "score_log2": 0.2781330999860208,
+            "prediction": "B",
+            "text": "a product system of the gallery."
+          },
+          {
+            "a": 12,
+            "b": 1,
+            "expected": -1,
+            "score_log2": 0.22640533888930872,
+            "prediction": "B",
+            "text": "a completedatafeed is a collection for the with and other in a menu."
+          },
+          {
+            "a": 24,
+            "b": 1,
+            "expected": -1,
+            "score_log2": 0.22237249118472713,
+            "prediction": "B",
+            "text": "a completedatafeed is a collection of the time. g. g )."
+          },
+          {
+            "a": 1,
+            "b": 1,
+            "expected": 0,
+            "score_log2": 0.3148447312239852,
+            "prediction": "B",
+            "text": "a completedatafeed is a special. g."
+          }
+        ],
+        "correct_sides": 2,
+        "complete_swaps": 0,
+        "correct_strengths": [],
+        "equality_score": 0.3148447312239852,
+        "identical_swap_texts": [
+          8
+        ],
+        "reference_swap_null": [
+          2,
+          3,
+          2,
+          3,
+          3,
+          4,
+          3,
+          4
+        ],
+        "exact_tail": 1.0
+      },
+      "powered_profile": {
+        "rows": [
+          {
+            "a": 1,
+            "b": 8,
+            "expected": 1,
+            "score_log2": 0.08270951609062605,
+            "prediction": "B",
+            "text": "a collection of possible steering different categories."
+          },
+          {
+            "a": 1,
+            "b": 12,
+            "expected": 1,
+            "score_log2": 0.04574459131336684,
+            "prediction": "B",
+            "text": "a list that represents a larger or services."
+          },
+          {
+            "a": 1,
+            "b": 24,
+            "expected": 1,
+            "score_log2": -0.052880651565140456,
+            "prediction": "A",
+            "text": "a list images of a larger or other."
+          },
+          {
+            "a": 8,
+            "b": 1,
+            "expected": -1,
+            "score_log2": 0.08270951609062605,
+            "prediction": "B",
+            "text": "a collection of possible steering different categories."
+          },
+          {
+            "a": 12,
+            "b": 1,
+            "expected": -1,
+            "score_log2": 0.04574459131337197,
+            "prediction": "B",
+            "text": "a list that represents a larger or services."
+          },
+          {
+            "a": 24,
+            "b": 1,
+            "expected": -1,
+            "score_log2": 0.44593583952555704,
+            "prediction": "B",
+            "text": "a collection of possible an organization or services."
+          },
+          {
+            "a": 1,
+            "b": 1,
+            "expected": 0,
+            "score_log2": -0.17507171719084375,
+            "prediction": "A",
+            "text": "a list that information about which are labels for example, and hmos."
+          }
+        ],
+        "correct_sides": 2,
+        "complete_swaps": 0,
+        "correct_strengths": [],
+        "equality_score": -0.17507171719084375,
+        "identical_swap_texts": [
+          8,
+          12
+        ],
+        "reference_swap_null": [
+          2,
+          3,
+          2,
+          4,
+          2,
+          4,
+          3,
+          4
+        ],
+        "exact_tail": 1.0
+      }
+    }
+  },
+  "explicit_text": {
+    "powered_direct": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+    ],
+    "powered_profile": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+    ]
+  }
+}
