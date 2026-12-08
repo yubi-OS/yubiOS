@@ -4,6 +4,8 @@
 
 ## The six workbook rows and an equality control
 
+The projective-line reflection $q\mapsto 1/q$ exchanges $0$ and $\infty$ and fixes $+1$ and $-1$. Coxeter gives the harmonic-set construction, and Goldman describes the associated projective reflection. On the workbook’s positive inputs, swapping $A$ and $B$ takes $q=B/A$ to $A/B=1/q$. Thus $\log_2(B/A)$ changes sign, while $\log_2(AB)$ stays fixed. Equality ($q=1$) supplies the fixed-point control. This symmetry defines the expected answer for each probe. The embedding experiment measures whether the readout recovers that answer after chart dilation and after text generation. [Coxeter, *Projective Geometry*, 2nd ed., §2.5, “Harmonic sets”](https://link.springer.com/book/9780387406237) · [Goldman, *Geometric Structures on Manifolds*, §2.5.1, “1-dimensional reflections”](https://www.math.tau.ac.il/~barakw/translation_surfaces/goldman_geometric_structures.pdf#page=88)
+
 Each source pair has the same product in both directions. The review was right about the rows in the original workbook. The Q14 executable asserted the swapped example at 8 and checked all 70 rows; it did not send the three reciprocal pairs through a trained decoder. Q15 runs that experiment with a seventh case, (1,1). [Workbook](../../../ratios-of-ratios.xlsx) · [Frozen protocol](PLAN.md)
 
 | Strength | Workbook locations, forward / swapped | Numeric B/A measured after lens, forward / swapped | Single-probe post-lens orientation, correct / 2 | Paired comparison before text | Direct text explicitly correct / 2 | 64-reading text explicitly correct / 2 |

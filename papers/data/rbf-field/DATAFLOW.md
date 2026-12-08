@@ -7,7 +7,7 @@ flowchart TD
   S0[S0 Acquire: text, provenance hash, labels held apart] --> S1[S1 Embed: BGE-M3 CLS, unit sphere S^1023]
   S1 --> S2[S2 Frame: references only, mean, PCA axes, median thresholds, frame_id]
   S2 --> S3[S3 Focus: bit prefix ladder, n*, V2 gate, structure z]
-  S2 --> S4[S4 Lens: ambient L_s at RMS power; Mobius chart on S^2]
+  S2 --> S4["S4 Lens: project, dilate by s, lift to sphere"]
   S3 --> S5[S5 Charts: bits to PCA-2 to stereographic S^2; PCA planes and spheres]
   S4 --> S5
   S5 --> S6[S6 Curve: Fourier or harmonic ridge curve, gate PC1+PC2 >= 0.40]
@@ -19,10 +19,12 @@ flowchart TD
   S8 --> S12[S12 Verdict: exclusion-only, admission]
   S9 --> S12
   S11 --> S12
+  S4 -->|Powered chord to RBF weight| S11
   S4 --> S13[Post-RBF pattern catalogue and source retrieval]
   S10 --> S13
   S4 --> S14[Generate text from the embedding or its RBF readings]
   S14 --> S15[Re-embed text and apply the frozen sphere and pattern votes]
+  S0 -.->|Q15 expected sign for scoring| S12
   S13 --> S15
   S15 --> S12
 ```
@@ -39,7 +41,7 @@ The route column identifies deployment counterparts. Research replay uses the lo
 | **S1 Embed** | $\mathrm{text}\mapsto x=e/\lVert e\rVert\in S^{1023}$, $e$ = BGE-M3 CLS. Legacy path: section scoring → $c\in\{0,1\}^9$ | I §4 (coverage), IV (map #598), V | `ontology-field/acquire.py`, `occupancy/reembed.py`, `rbf-field/run.mjs` | `POST /api/jev/map/embed` |
 | **S2 Frame** | references $R$ → $(\mu, A_d, \theta, \texttt{frame\_id})$; rule R0: frozen top-$d$ PCA, $b_{ij}=[s_{ij}>\theta_j]$ | IV §3 | `point-map/pointmap.js` `buildFrame` | `POST /api/jev/map` |
 | **S3 Focus** | prefix ladder $N_d$, gains $\Delta D_0(d)$, $n^\star=\max\{n:\Delta D_0(n')\ge\tfrac12\ \forall n'\le n\}$; refreeze at $d=n^\star$; $d_{\rm focus}$ from $\hat r=2/V_2\le5$; structure $z$ vs curveball at the same prefix | IV §4, §7; `FocalBounds.lean` | `point-map/lib/focal-point.mjs` | `POST /api/jev/map/focal` |
-| **S4 Lens** | ambient $L_s$ about the reference pole, $s$ = RMS (V eq. lens); Möbius $\varphi_\theta\in\mathrm{PSL}(2,\mathbb C)$ on $S^2$ (I §3, III Addendum) | I, III, IV §6, V §3 | `occupancy/ambient.py`, `ontology-field/measure.py` `project`, `papers/scripts/gapD_lens_power.py` | `POST /api/jev/corpus/lens` |
+| **S4 Lens** | ambient $L_s=\sigma_p^{-1}\circ(s\,\cdot)\circ\sigma_p$ about the reference pole, with $s$ the inverse RMS reference chart radius ([worked flow](#from-the-chart-to-a-class-weight)); Möbius $\varphi_\theta\in\mathrm{PSL}(2,\mathbb C)$ on $S^2$ (I §3, III Addendum) | I, III, IV §6, V §3 | `occupancy/ambient.py`, `ontology-field/measure.py` `project`, `papers/scripts/gapD_lens_power.py` | `POST /api/jev/corpus/lens` |
 | **S5 Charts** | bits → z-score → PCA-2 → stereographic lift to $S^2$ at power $0.9/\max r$ (deployed) or RMS (recommended); PCA planes and normalized PCA spheres | I §4, IV §6, PR #340 | `point-map/pointmap.js` `frameOps`, `ontology-field/measure.py` | `POST /api/jev/map` |
 | **S6 Curve** | $z(t)=C\phi(t)$ with $t$ from PC1, ridge $C^\star$; $\gamma(x)=b+\sum a_{\ell m}Y_{\ell m}(\varphi_\theta(x))$; gate PC1+PC2 ≥ 0.40 | I §2–3, II §2 | `ontology-field/measure.py` `curve`, `spectral-decomposer` | — |
 | **S7 Atom** | flip $i^\star=\arg\min_i d(\sigma(c+e_i),p^\star)$; $\Delta\ge0$; $\Delta_{\rm corpus}=\sum\Delta_f$ | I §4; `CurvedCorpus.lean` §1 | `rsi-descent`, `point-map` atoms | `POST /api/jev/corpus/atom` |
@@ -53,6 +55,16 @@ The route column identifies deployment counterparts. Research replay uses the lo
 | **S15 Return** | Generated text → BGE-M3 → original frame and reference landmarks → pattern ID, family vote and nearest reference | Questions 12, 13 and 15 | `rbf-field/returned-sphere.py`, `rbf-field/reciprocal.py` | Workers AI for embedding, research runner for scoring |
 
 Geometry, thresholds, bandwidths and landmark selection use references. Reference family labels enter the pattern vote and the decoder's auxiliary topic loss. Held-out labels stay out of fitting and generation and enter scoring afterward. The inherited source label and the family predicted from regenerated text have separate fields. The Monte Carlo label nulls report their draw counts.
+
+## From the chart to a class weight
+
+**S2 → S4.** Freeze the reference pole $p$ and positive power $s$. For a unit vector $x\ne-p$, the chart gives $u=\sigma_p(x)=(x-(p^\top x)p)/(1+p^\top x)$ in the tangent vector space $p^\perp$. Scale $u$ to $su$, then apply the inverse chart to obtain $L_s x$ on the sphere. The reference pole has chart coordinate zero and stays fixed. Applying $L_{1/s}$ reverses this dilation. Ahlfors gives the classical sphere–plane correspondence and chord formula on $S^2$. Paper V defines the reference-calibrated map used here on $S^{1023}$. [Ahlfors, *Complex Analysis*, pp. 19–20](https://mccuan.math.gatech.edu/courses/6321/lars-ahlfors-complex-analysis-third-edition-mcgraw-hill-science_engineering_math-1979.pdf#page=34) · [Paper V, lens equation](../../conserved-occupancy-2026-11-25.tex) · [Implementation](../../../tools/rbf-field/core.mjs)
+
+**S4 → S11 and S13.** For a reference $y$ with chart coordinate $v=\sigma_p(y)$, the powered squared chord is
+
+$$d_s^2(x,y)=\frac{4s^2\lVert u-v\rVert^2}{(1+s^2\lVert u\rVert^2)(1+s^2\lVert v\rVert^2)}.$$
+
+At fixed $\gamma>0$, the pair’s weight becomes $k_s(x,y)=\exp(-\gamma d_s^2(x,y))$. A shorter chord raises its weight and a longer chord lowers it. The two radial denominators make this change pair-dependent. At $s=1$ the native weight returns. S11 aggregates reference weights by class and normalizes the resulting scores to allocate each query’s amount. S13 keeps ordered landmark readings for the profile readout. The held-out vote tests whether the new weights improve recognition. The frozen threshold separately measures packing. [Pairwise derivation and scale-matched comparison](RBF.md#2-the-lensed-sphere-stage-s4) · [Readout](READOUT.md)
 
 ## Research questions
 
@@ -295,4 +307,12 @@ The seven-tab ratio workbook supplies a known-answer control for S13–S15. Sign
 
 ### 15. Do the 8, 12 and 24 reciprocal directions survive the lens and decoder?
 
-The calibrated numeric chart recovered the ratio in both orientations at every strength. With fresh Cloudflare BGE-M3 text embeddings, each powered single-query readout recovered the magnitude but assigned the same orientation to both partners. When given both partners and their common strength, the paired cosine comparison recovered the correct orientation at all three strengths before text generation. Neither the all-coordinate decoder nor its 64-reading path emitted an explicit comparison on any of the seven probes, including equality. After re-embedding those outputs, each path recovered zero of three complete paired assignments. [Evidence by strength and stage](reciprocal/REPORT.md)
+**S0 supplies the target.** On the real projective line, exchanging homogeneous coordinates $[A:B]\mapsto[B:A]$ exchanges zero and infinity and fixes $q=\pm1$. The workbook uses $A,B>0$ and $q=B/A$. A swap therefore changes $r=\log_2 q$ to $-r$ and preserves $\log_2(AB)$. For $(1,8)\leftrightarrow(8,1)$ the expected readings are $+3$ and $-3$. The equality probe $(1,1)$ stays at zero. This projective reflection specifies the answer used at scoring time. The transformation applied to each embedding at S4 is the chart dilation above. [Coxeter, *Projective Geometry*, §2.5](https://link.springer.com/book/9780387406237) · [Goldman, *Geometric Structures on Manifolds*, §2.5.1](https://www.math.tau.ac.il/~barakw/translation_surfaces/goldman_geometric_structures.pdf#page=88)
+
+| Stage | What passes to the next stage | What Q15 measured |
+|---|---|---|
+| S4 numeric control | Encode $\log_2 A$ and $\log_2 B$ on two known chart axes, apply the checkpoint lens, undo its known power and take their difference in the order $B-A$ in log coordinates. | All 70 workbook signs recovered, including equality. This control has calibrated axes. |
+| S1 → S4 → S13 | Independently embed the two wordings, then read each probe against frozen references. The paired follow-up additionally supplies both swapped partners and their common strength. | Independent powered queries recovered magnitude on 6/6 non-equal probes and direction on 3/6. Joint assignment recovered the swap at all three strengths in both native and powered space. |
+| S14 → S15 → S12 | Generate text from the full vector or the 64 landmark readings. Score its explicit comparison, then re-embed and score the paired assignment again. | Each arm emitted 0/7 explicit comparisons and recovered 0/3 complete paired assignments on return. |
+
+The signed comparison was readable before generation when the paired readout had both partners. The projective identity defines that comparison exactly. Its persistence in language is an empirical question answered by the generated strings and returned-vector assignments. [Per-strength measurements](reciprocal/REPORT.md) · [Paired assignment margins](reciprocal/paired-assignment.json) · [Verbatim generations](reciprocal/generations.json)

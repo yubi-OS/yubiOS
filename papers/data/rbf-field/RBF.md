@@ -43,6 +43,8 @@ The identification is good to under 4% for $\kappa\ge8$ through degree 3 and fai
 
 ## 2. The lensed sphere (stage S4)
 
+Ahlfors constructs stereographic projection between the unit sphere and the extended complex plane and gives the spherical chord distance in plane coordinates (eq. 28). Paper V uses the same construction in higher dimension. Its chart takes values in the tangent vector space $p^\perp$. The point $-p$ projects to infinity. The lens scales each finite chart vector by $s$ and lifts it back to the unit sphere. Substitution into the chord formula below gives the distance used by the powered RBF. [Ahlfors, *Complex Analysis*, 3rd ed., Ch. 1, §2.4, pp. 19–20](https://mccuan.math.gatech.edu/courses/6321/lars-ahlfors-complex-analysis-third-edition-mcgraw-hill-science_engineering_math-1979.pdf#page=34) · [Paper V, “Curvature, scale and resolution”](../../conserved-occupancy-2026-11-25.tex)
+
 The ambient lens of Paper V is $L_s=\sigma_p^{-1}\circ(s\,\cdot)\circ\sigma_p$, with $\sigma_p(x)=w(x)=(x-(p^\top x)p)/(1+p^\top x)$. Because $\sigma_p^{-1}(u)=\big(2u+(1-\lVert u\rVert^2)p\big)/(1+\lVert u\rVert^2)$, the chord between lensed points is
 
 $$\lVert L_sx-L_sy\rVert^2=\frac{4s^2\lVert w(x)-w(y)\rVert^2}{\big(1+s^2\lVert w(x)\rVert^2\big)\big(1+s^2\lVert w(y)\rVert^2\big)} .$$
