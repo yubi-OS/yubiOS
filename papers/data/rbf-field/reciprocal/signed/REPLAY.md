@@ -17,10 +17,11 @@ python tools/rbf-field/signed-reciprocal.py "$out/powered.pt" "$out/historical-s
 
 ## Replay the two exact decoders on the recorded source vectors
 
-The native checkpoint was fitted for this experiment. Download PR342-signed-native-checkpoint.pt.gz from the companion Outputs and set NATIVE_CHECKPOINT_GZ to its path. Verify its uncompressed SHA-256 against the model receipt before decoding. Replay both arms on the same recorded float32 probes and compare all generated strings, including the profile path.
+The native checkpoint was fitted for this experiment. The numbered files under `signed/checkpoint/` contain one gzip stream in order. Verify the parts and concatenate them from the checkout. Verify its uncompressed SHA-256 against the model receipt before decoding. Replay both arms on the same recorded float32 probes and compare all generated strings, including the profile path.
 
 ```sh
-gzip -dc "$NATIVE_CHECKPOINT_GZ" > "$out/native.pt"
+(cd "$src/signed/checkpoint" && sha256sum -c SHA256SUMS)
+cat "$src"/signed/checkpoint/native.pt.gz.[0-9][0-9] | gzip -dc > "$out/native.pt"
 echo 'fd722e9779b7aaeb50c85299d45cf5c61454bb40b1799d0988aef6df464ea7ad  native.pt' | (cd "$out" && sha256sum -c -)
 cp "$src/signed/source.f32" "$src/signed/source-receipt.json" "$out/"
 for arm in native powered; do

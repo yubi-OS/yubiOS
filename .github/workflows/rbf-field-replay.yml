@@ -50,6 +50,16 @@ jobs:
           /usr/bin/python3 tools/rbf-field/oracle-input.py "$out/bank" "$out/oracle"
           node tools/rbf-field/local-oracle.mjs "$out/oracle" "$out/oracle/verdicts.json"
           mkdir -p "$out/signed"
+          signed="$data/reciprocal/signed"
+          (cd "$signed/checkpoint" && sha256sum -c SHA256SUMS)
+          cat "$signed"/checkpoint/native.pt.gz.[0-9][0-9] | gzip -dc > "$out/native.pt"
+          echo 'fd722e9779b7aaeb50c85299d45cf5c61454bb40b1799d0988aef6df464ea7ad  native.pt' | (cd "$out" && sha256sum -c -)
+          cp "$signed/source.f32" "$signed/source-receipt.json" "$out/signed/"
+          /usr/bin/python3 tools/rbf-field/signed-decode.py native "$out/native.pt" --folder "$out/signed"
+          /usr/bin/python3 tools/rbf-field/signed-decode.py powered "$out/model.pt" --folder "$out/signed"
+          for arm in native powered; do
+            cmp "$signed/$arm-generations.json" "$out/signed/$arm-generations.json"
+          done
           /usr/bin/python3 tools/rbf-field/signed-reciprocal.py "$out/model.pt" "$out/signed/scores.json"
           /usr/bin/python3 tools/rbf-field/signed-reciprocal.py "$out/model.pt" "$out/signed/historical-scores.json" --folder "$data/reciprocal" --historical
           /usr/bin/python3 tools/rbf-field/check-reciprocal.py "$out" --signed
