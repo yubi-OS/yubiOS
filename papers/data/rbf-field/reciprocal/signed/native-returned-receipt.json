@@ -1,0 +1,27 @@
+{
+  "model": "@cf/baai/bge-m3",
+  "texts": [
+    "a of multiple under but and other offered on the position or chronological. the subject, but multiple reciprocal.",
+    "enumerates art related of the position of the.",
+    "enumerates enumerates enumerates the week and other different times of multiple for example is typically financial and landmarksorhistoricalbuildings of consumption.",
+    "a of multiple under but not necessarily some and administration of a \" by the subject, sustainability of a mediareview.",
+    "enumerates act of the outer surface of the object.",
+    "a shippingratesettings topic of the gallery in the force.",
+    "a order related of the position.",
+    "a same are used for example, in the kind of a fictional.",
+    "a same take to all \" for example, e.",
+    "a same element specification in the essential by the kind of a few ordinary event are offeredby.",
+    "a same are used for example, in the kind of a fictional.",
+    "a same take to all multiple offers when.",
+    "a same take to all multiple offers when the kind of a few may be part of shoes.",
+    "a same take to all multiple offers when."
+  ],
+  "shape": [
+    14,
+    1024
+  ],
+  "pooling": "cls",
+  "sha256": "be766ceab16035043602bca5adfbee3c457dd7df6f7f9af426b0b9fbe4d88a4d",
+  "encoding": "row-major little-endian float32",
+  "service": "Cloudflare Workers AI"
+}
