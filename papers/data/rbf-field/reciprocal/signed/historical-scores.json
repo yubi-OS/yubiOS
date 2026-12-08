@@ -5,6 +5,19 @@
     "source": "2888a56e831183a0657295bd0a844aab93df58620faf88c01c527f1f47f882c2",
     "returned": "33cb04bb1925c3b70776bc08d31b9e5900527586c9e5350cf52dfc5accd2ce54"
   },
+  "best_return_control": {
+    "max_correct_by_reference_swap": [
+      4,
+      3,
+      2,
+      4,
+      3,
+      5,
+      3,
+      4
+    ],
+    "tail": 0.5
+  },
   "power": 2.42422960910748,
   "charts": {
     "native": {

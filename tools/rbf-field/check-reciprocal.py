@@ -38,7 +38,7 @@ def check_question_index():
             raise ValueError(f"missing question evidence: {target}")
 
 
-def check(folder):
+def check(folder, signed=False):
     check_question_index()
     for name in ["generations.json","measurements.json","paired-assignment.json","geometry.json","curve-terms.jsonl","placement.json","oracle/inputs.json","oracle/verdicts.json"]:
         def read(p):
@@ -46,10 +46,17 @@ def check(folder):
                 return [json.loads(line) for line in p.read_text().splitlines()]
             return json.loads(p.read_bytes())
         compare(read(folder/name),read(DATA/name),name)
+    if signed:
+        for name in ("scores.json", "historical-scores.json"):
+            compare(json.loads((folder / "signed" / name).read_bytes()),
+                    json.loads((DATA / "signed" / name).read_bytes()), name)
+        print("Reproduced Q16 signed RBF readings and exact swap-null counts for both acquisitions.")
     print("Reproduced the 70 numeric controls, 14 generated texts, both return paths, 254 curve projections, spectral null, normalized placement and eight local oracle measurements.")
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("results",type=Path)
-    check(p.parse_args().results)
+    p.add_argument("--signed", action="store_true")
+    args = p.parse_args()
+    check(args.results, signed=args.signed)

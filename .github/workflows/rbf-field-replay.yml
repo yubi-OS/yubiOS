@@ -49,4 +49,7 @@ jobs:
           node tools/rbf-field/normalized-placement.mjs "$out/bank" "$out/placement.json"
           /usr/bin/python3 tools/rbf-field/oracle-input.py "$out/bank" "$out/oracle"
           node tools/rbf-field/local-oracle.mjs "$out/oracle" "$out/oracle/verdicts.json"
-          /usr/bin/python3 tools/rbf-field/check-reciprocal.py "$out"
+          mkdir -p "$out/signed"
+          /usr/bin/python3 tools/rbf-field/signed-reciprocal.py "$out/model.pt" "$out/signed/scores.json"
+          /usr/bin/python3 tools/rbf-field/signed-reciprocal.py "$out/model.pt" "$out/signed/historical-scores.json" --folder "$data/reciprocal" --historical
+          /usr/bin/python3 tools/rbf-field/check-reciprocal.py "$out" --signed

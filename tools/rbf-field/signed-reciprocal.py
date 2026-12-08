@@ -86,7 +86,13 @@ def measure(root, checkpoint, historical):
         references = chart(source[:n])
         charts[name] = {stage: evaluate(references, chart(x), cases, texts)
                         for stage,(x,texts) in stages.items()}
-    return dict(gamma=GAMMA, tie_tolerance=TIE, source_hashes=digests,
+    # Use the same three label flips across all returned arms and both readout charts.
+    returned_nulls = [result["reference_swap_null"] for arms in charts.values()
+                      for stage, result in arms.items() if stage != "probe"]
+    max_counts = np.max(returned_nulls, axis=0).tolist()
+    selection = dict(max_correct_by_reference_swap=max_counts,
+                     tail=sum(k >= max_counts[0] for k in max_counts) / len(max_counts))
+    return dict(gamma=GAMMA, tie_tolerance=TIE, source_hashes=digests, best_return_control=selection,
                 power=ck["power"], charts=charts, explicit_text=text_outcomes)
 
 
