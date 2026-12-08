@@ -66,6 +66,8 @@ $$d_s^2(x,y)=\frac{4s^2\lVert u-v\rVert^2}{(1+s^2\lVert u\rVert^2)(1+s^2\lVert v
 
 At fixed $\gamma>0$, the pair’s weight becomes $k_s(x,y)=\exp(-\gamma d_s^2(x,y))$. A shorter chord raises its weight and a longer chord lowers it. The two radial denominators make this change pair-dependent. At $s=1$ the native weight returns. S11 aggregates reference weights by class and normalizes the resulting scores to allocate each query’s amount. S13 keeps ordered landmark readings for the profile readout. The held-out vote tests whether the new weights improve recognition. The frozen threshold separately measures packing. [Pairwise derivation and scale-matched comparison](RBF.md#2-the-lensed-sphere-stage-s4) · [Readout](READOUT.md)
 
+**A worked S4 pair comparison.** Take chart coordinates along one unit tangent direction. Increasing $s$ from 1 to 2 sends the squared chord for coordinates $(0,1)$ from $2$ to $16/5$, so its RBF weight falls. For $(1,2)$ the squared chord goes from $2/5$ to $16/85$, so its weight rises at the same $\gamma$. This exact example explains how a single chart dilation can reorder the balance of weights entering a class score. The observed class votes are reported separately in Q6 and Q12.
+
 ## Research questions
 
 ### 1. Are we fitting the embeddings to a curve on the hypersphere?
@@ -311,7 +313,7 @@ The seven-tab ratio workbook supplies a known-answer control for S13–S15. Sign
 
 | Stage | What passes to the next stage | What Q15 measured |
 |---|---|---|
-| S4 numeric control | Encode $\log_2 A$ and $\log_2 B$ on two known chart axes, apply the checkpoint lens, undo its known power and take their difference in the order $B-A$ in log coordinates. | All 70 workbook signs recovered, including equality. This control has calibrated axes. |
+| S4 numeric control | Encode $\log_2 A$ and $\log_2 B$ on two known chart axes, apply the checkpoint lens, undo its known power and read $\log_2 B-\log_2 A$ on those axes. | All 70 workbook signs recovered, including equality. This control has calibrated axes. |
 | S1 → S4 → S13 | Independently embed the two wordings, then read each probe against frozen references. The paired follow-up additionally supplies both swapped partners and their common strength. | Independent powered queries recovered magnitude on 6/6 non-equal probes and direction on 3/6. Joint assignment recovered the swap at all three strengths in both native and powered space. |
 | S14 → S15 → S12 | Generate text from the full vector or the 64 landmark readings. Score its explicit comparison, then re-embed and score the paired assignment again. | Each arm emitted 0/7 explicit comparisons and recovered 0/3 complete paired assignments on return. |
 
