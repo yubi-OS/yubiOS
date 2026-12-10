@@ -765,7 +765,7 @@ See [refs/technical-preview-entry-criteria-2026-11-12.md](../refs/technical-prev
 
 ## ADR-029: Pairwise Rockchip Board Paths -- ROCK 5B (RK3588), RockPro64 (RK3399), PineTab2 (RK3566); First to a Full Open-Source Stack Becomes the Reference Flagship
 
-**Date:** 2026-07-16 (amended 2026-11-12)
+**Date:** 2026-07-16 (amended 2026-11-12; RockPro64 hardware evidence added 2026-12-09)
 **Status:** Accepted (amended 2026-11-12, OMN-83: pairwise framing replaces primary/secondary; PineTab2 added)
 
 **Context:** ADR-023 established ARM64 as the primary yubiOS platform direction but left the first concrete production-root board open. The original 2026-07-16 decision named Radxa ROCK 5B (RK3588) as the primary Path A board and ROCKPro64 (RK3399) as a supported secondary. Since then the evidence has shifted: ROCK 5B boots CI-built firmware to OP-TEE and fTPM but still depends on a proprietary Rockchip DDR blob, RockPro64 builds blob-free from source, and on 2026-11-05 PineTab2 (RK3566) gained a blob-free open-source DRAM init path verified in CI. A fixed primary/secondary hierarchy no longer describes which board is closest to the yubiOS goal of owner-owned trust below the UKI on a fully open-source stack.
@@ -775,7 +775,7 @@ See [refs/technical-preview-entry-criteria-2026-11-12.md](../refs/technical-prev
 | Variant | Board | SoC | DRAM init | Firmware tag family |
 |---|---|---|---|---|
 | `rock5b-rk3588` | Radxa ROCK 5B | RK3588 (4x A76 + 4x A55) | Proprietary `rkbin` DDR/TPL blob, checksum-pinned at `3e288fe8` (PR #310) | `firmware-rock5b-rk3588[-<sha>]` |
-| `rockpro64-rk3399` | Pine64 RockPro64 | RK3399 (2x A72 + 4x A53) | Open-source U-Boot TPL (`sdram_rk3399.c`, `requires_rockchip_tpl: false`) | `firmware-rockpro64-rk3399[-<sha>]` |
+| `rockpro64-rk3399` | Pine64 RockPro64 | RK3399 (2x A72 + 4x A53) | Open-source U-Boot TPL (`sdram_rk3399.c`, `requires_rockchip_tpl: false`); hardware boot, enrollment Steps 1-4, and owner-Secure-Boot second boot verified 2026-12-09 (`fvf45`) | `firmware-rockpro64-rk3399[-<sha>]` |
 | `pinetab2-rk3566` | Pine64 PineTab2 | RK3566 (4x A55) | Open-source U-Boot TPL LPDDR4 driver, `1056 MHz` cap (`requires_rockchip_tpl: false`) | `firmware-pinetab2-rk3566[-<sha>]` |
 
 **Governing rule:** The three boards compete and complement each other pairwise. No board is permanently primary. Whichever path is first to achieve a full open-source stack supporting the complete yubiOS architecture becomes the reference flagship. "Full open-source stack" means: source-built DRAM init (no `rkbin` TPL), mainline TF-A BL31 with TBB flags, OP-TEE BL32 with the fTPM TA and StandaloneMM, U-Boot UEFI BL33, a signed UKI enrolled under the owner PIV slot `9a` chain (ADR-002), the sealed composefs digest, and an attended boot to userspace captured on UART. Path B (ADR-019) is enough to claim flagship status for Technical Preview; Path A evidence is needed before the flagship carries a production hardware-root claim.
@@ -786,13 +786,19 @@ See [refs/technical-preview-entry-criteria-2026-11-12.md](../refs/technical-prev
 - Paired with OP-TEE `rk3568`/`rk3566` platform support in `yubi-OS/optee_os` (`b619831e8a`).
 - Verified in `ci_firmware-rk.yml` (`3d46182203`), run `42124835234`: two-build reproducible, `requires_rockchip_tpl: false`.
 
+**RockPro64 (`rockpro64-rk3399`) hardware evidence (2026-12-09, `fvf45-479505b5.new` at `c96a669e537c`):**
+- `fvf44` (`8455f1e3d4e5`) hung in `dracut-initqueue` waiting on `LABEL=yubiOS-root`; `c96a669e537c` dropped the Rockchip DRM preloads from `rd.driver.pre` (now `tee,optee,tpm_ftpm_tee`), shipped Secure-Boot-signed `.dtbauto` UKI sections with `/reserved-memory/optee@30000000` and `/firmware/optee`, and set `CONFIG_OPTEE_LIB=y`.
+- RockPro64 v2.1 booted TF-A `v2.15.0` -> OP-TEE 4.11 (`462e8e6793b988c5`, fTPM `/dev/tpm0` + `/dev/tpmrm0`, StMM EFI variables) -> U-Boot UEFI -> signed UKI -> Fedora 45 `7.3.8-300.fc45.aarch64` -> composefs -> GDM (L1940-L5039).
+- `yubiOS-enroll` Steps 1-4 passed on hardware (owner `PK`/`KEK`/`db` from PIV slot `9a` via StandaloneMM, LUKS2 FIDO2, `systemd-homed`, `ed25519-sk`); the second boot enforced owner UEFI Secure Boot (L7378), unlocked LUKS2 with the FIDO2 PIN (L8701-L8754), and logged `yubios` in through FIDO2 `systemd-homed` at GDM (L9109).
+- Step 5/5 PAM U2F failed on a WAL-mode `rpmdb.sqlite` under read-only composefs `/usr`; the rollback-mode rpmdb conversion and the `check_pam_u2f_version()` fix are pending a hardware re-verify. Sacrificial OTP fuse and eMMC RPMB write-lock proofs remain open. See [refs/rockpro64-rk3399-bringup-and-rpmdb-wal-2026-12-09.md](../refs/rockpro64-rk3399-bringup-and-rpmdb-wal-2026-12-09.md).
+
 **Pairwise Comparison Matrix:**
 
 1. **`RK3566` (PineTab2) vs `RK3588` (ROCK 5B).** `RK3566` has a 100% open-source boot chain from the reset vector (`requires_rockchip_tpl: false`, open-source U-Boot TPL DRAM init merged and CI-verified), whereas `RK3588` currently requires the checksum-pinned proprietary `rkbin` DDR blob (`3e288fe8`, PR #310) until mainline RK3588 DRAM init matures. Conversely, `RK3588` has the higher compute ceiling (8-core A76/A55, up to 16 GB RAM) and the deeper hardware evidence: OP-TEE + fTPM on the board (`YUBIOS_TPM_OK`, 2026-10-11) and a 59.5 GB SD `bootc install` (`INSTALL_RC=0`, 2026-10-21). PineTab2 leads on openness; ROCK 5B leads on hardware bring-up depth.
 2. **`RK3566` (PineTab2) vs `RK3399` (RockPro64).** Both run 100% open-source DRAM init in U-Boot TPL (`requires_rockchip_tpl: false`). `RK3566` brings the newer Cortex-A55 SoC generation, an integrated form factor (tablet with keyboard and display), and freshly verified open-source LPDDR4 TPL (`1056 MHz`) plus the `optee_os` `rk3568`/`rk3566` flavor. `RK3399` has the longest-standing mainline TF-A/OP-TEE history (including `CFG_SECURE_TIME_SOURCE_CNTPCT` for SecTime) and currently serves as the live `rock1` self-hosted ARM64 KVM/flashing runner, which limits how much destructive boot testing it can take.
 3. **`RK3588` (ROCK 5B) vs `RK3399` (RockPro64).** `RK3588` leads on active target-board OS/fTPM bring-up and compute headroom; `rock1` stays dedicated to CI and flashing duties while ROCK 5B takes destructive and boot tests. `RK3399` already has mainline open-source TPL DRAM init without `rkbin`, which ROCK 5B lacks.
 
-**Reading the matrix:** ROCK 5B is furthest along on hardware bring-up but is the only path with a closed DRAM blob. PineTab2 is the only path that is both blob-free and a dedicated target board (not tied up as the CI runner), so it is the current front-runner for "first to a full open-source stack" once its UART boot capture and fTPM bring-up land. RockPro64 stays the open-source regression baseline.
+**Reading the matrix:** ROCK 5B is furthest along on hardware bring-up but is the only path with a closed DRAM blob. PineTab2 is the only path that is both blob-free and a dedicated target board (not tied up as the CI runner), so it is the current front-runner for "first to a full open-source stack" once its UART boot capture and fTPM bring-up land. RockPro64 stays the open-source regression baseline, and as of 2026-12-09 it is the second board with a hardware boot-to-GDM, owner-Secure-Boot, and FIDO2 enrollment capture (`fvf45`), alongside ROCK 5B.
 
 **Workflow and artifact consequences:**
 - Real-hardware firmware workflows use explicit variant names: `rock5b-rk3588`, `rockpro64-rk3399`, and `pinetab2-rk3566`. No variant is the implicit default; `ci_firmware-rk.yml` builds all three.

@@ -81,8 +81,19 @@ pam_u2f_auth_line() { grep -E '^[[:space:]]*auth[[:space:]].*pam_u2f\.so' "$1" |
 
 @test "installed pam-u2f (if present) meets the 1.3.1 floor" {
   command -v rpm >/dev/null 2>&1 || skip "rpm not available"
-  v="$(rpm -q --qf '%{VERSION}' pam-u2f 2>/dev/null || true)"
+  if ! v="$(rpm -q --qf '%{VERSION}' pam-u2f 2>/dev/null)"; then
+    skip "pam-u2f not installed in this environment"
+  fi
   [ -n "$v" ] || skip "pam-u2f not installed in this environment"
   run bash -c "printf '%s\n%s\n' '1.3.1' '$v' | sort -V | head -n1"
   [ "$output" = "1.3.1" ]
 }
+
+@test "all Containerfiles convert rpmdb.sqlite from WAL to DELETE journal mode before rootfs freeze" {
+  for cf in Containerfile Containerfile.dev Containerfile.assured; do
+    [ -f "$cf" ]
+    grep -Fq 'PRAGMA journal_mode=DELETE' "$cf"
+    grep -Fq 'rpmdb.sqlite-wal' "$cf"
+  done
+}
+

@@ -265,6 +265,13 @@ target "yubios-smoke" {
         test -L /usr/bin/yubiOS-enroll-pam && \
         test -L /usr/bin/yubiOS-enroll-ssh && \
         test -L /usr/bin/yubiOS-enroll-homed && \
+        test -f /usr/lib64/security/pam_u2f.so && \
+        command -v pamu2fcfg && \
+        test "$(od -An -tu1 -j18 -N2 /usr/share/rpm/rpmdb.sqlite | tr -d ' \n')" = "11" && \
+        ! test -e /usr/share/rpm/rpmdb.sqlite-wal && \
+        ! test -e /usr/share/rpm/rpmdb.sqlite-shm && \
+        rpm -q pam-u2f pamu2fcfg && \
+        bash -c '. /usr/lib/yubiOS/lib.sh && check_pam_u2f_version' && \
         grep -q pam_u2f /etc/pam.d/sudo
   DOCKERFILE
   platforms = [PLATFORM]
@@ -301,14 +308,21 @@ target "yubios-dev" {
 
 target "yubios-dev-smoke" {
   inherits    = ["_policy", "_reproducible"]
-  description = "Fail if the TEST-only passless authenticator is absent."
+  description = "Fail if the TEST-only passless authenticator is absent or rpmdb/pam-u2f regressed to WAL."
   context     = "."
   contexts = {
     yubios-dev-base = "target:yubios-dev"
   }
   dockerfile-inline = <<-DOCKERFILE
     FROM yubios-dev-base
-    RUN command -v passless && passless --version
+    RUN command -v passless && passless --version && \
+        test -f /usr/lib64/security/pam_u2f.so && \
+        command -v pamu2fcfg && \
+        test "$(od -An -tu1 -j18 -N2 /usr/share/rpm/rpmdb.sqlite | tr -d ' \n')" = "11" && \
+        ! test -e /usr/share/rpm/rpmdb.sqlite-wal && \
+        ! test -e /usr/share/rpm/rpmdb.sqlite-shm && \
+        rpm -q pam-u2f pamu2fcfg && \
+        bash -c '. /usr/lib/yubiOS/lib.sh && check_pam_u2f_version'
   DOCKERFILE
   platforms = [PLATFORM]
   output    = [{ type = "cacheonly" }]

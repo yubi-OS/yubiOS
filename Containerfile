@@ -449,7 +449,8 @@ RUN set -- /usr/lib/modules/*/ && \
 # here, in the rootfs stage, so the UKI stage and the final stage hash the same tree.
 # /run/systemd/resolve/stub-resolv.conf is bind-mounted by the build runtime; it is kept
 # (the bootc lint ignores it too). Everything else under /run and /tmp is removed.
-RUN rm -f /var/lib/systemd/catalog/database \
+RUN PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 python3 -c 'import os, sqlite3; paths = sorted({os.path.realpath(p) for p in ("/usr/share/rpm/rpmdb.sqlite", "/var/lib/rpm/rpmdb.sqlite") if os.path.isfile(p)}); assert paths; [(c := sqlite3.connect(rp), c.execute("PRAGMA journal_mode=DELETE").fetchall(), c.close()) for rp in paths]; assert all(open(rp, "rb").read(20)[18:20] == b"\x01\x01" for rp in paths)' && \
+    rm -f /var/lib/systemd/catalog/database \
           /usr/share/rpm/rpmdb.sqlite-shm /usr/share/rpm/rpmdb.sqlite-wal \
           /var/lib/rpm/rpmdb.sqlite-shm /var/lib/rpm/rpmdb.sqlite-wal && \
     rm -rf /sysroot/ostree /var/cache/fontconfig /var/cache/gdm /var/cache/libX11 /var/lib/dnf /var/lib/rpm-state /var/log/gdm && \

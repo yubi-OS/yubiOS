@@ -45,7 +45,7 @@
      ykman piv certificates generate --subject "CN=yubiOS Slot 9a" 9a pubkey.pem
      ```
 2. **Target Hardware or VM:**
-   - **Primary ARM64 SBC:** Radxa ROCK 5B (`rk3588`, 16 GB RAM recommended), Pine64 RockPro64 (`rk3399`), or Pine64 PineTab2 (`rk3566`) with a microSD card (`>= 32 GB`, `64 GB+` recommended).
+   - **Primary ARM64 SBC:** Radxa ROCK 5B (`rk3588`, 16 GB RAM recommended), Pine64 RockPro64 (`rk3399`, hardware boot + enrollment verified 2026-12-09), or Pine64 PineTab2 (`rk3566`) with a microSD card (`>= 32 GB`, `64 GB+` recommended).
    - **x86_64 / ARM64 UEFI VM:** QEMU/KVM with `bcvk` (`v0.22.0-yubios.1`), `swtpm`, and either physical U2F/HSM USB passthrough (`--u2f-hsm`) or software FIDO2 (`--swu2f`).
 3. **Flashing / Build Host:**
    - Any Linux host (`x86_64` or `aarch64`, Ubuntu 24.04 / 26.04 or Fedora 43+) with `podman` or `docker`, `parted`, `e2fsprogs`, `dosfstools`, `sbsigntools`, `efitools`, and `yubikey-manager`.
@@ -107,6 +107,9 @@ gh workflow run fetch-dhi-manifest.yml
 #    Publishes docker.io/0mniteck/yubios:firmware-{rock5b-rk3588,rockpro64-rk3399,pinetab2-rk3566,qemu-arm64}
 #    containing u-boot-rockchip.bin and u-boot-rockchip-spi.bin
 gh workflow run ci_firmware-rk.yml -f Docker_push=true
+#    Board bring-up only: add -f early_debug_console=true to enable OP-TEE CFG_EARLY_CONSOLE=y
+#    (secure-world debug output on UART2 /dev/ttyS2 at 115200). Default false -> CFG_EARLY_CONSOLE=n.
+#    gh workflow run ci_firmware-rk.yml -f Docker_push=true -f early_debug_console=true
 
 # 3. Build & push the production OS image (:latest and :<sha>)
 #    The arm64 leg runs on rock1 using the attached physical U2F/HSM (or opts for the

@@ -17,6 +17,9 @@
 > `e46a3cb8`; doc commit `7a94974`), followed by the YubiKey → U2F/HSM
 > terminology pass at `be89bf0` (2026-11-19). This pass is a full content
 > regeneration against `8157d4e6`.
+>
+> Amended 2026-12-09: `ci_firmware-rk.yml` `early_debug_console` input
+> (firmware lane, ARM64/RK diagram, and Census delta table).
 
 ## Census
 
@@ -48,6 +51,7 @@
 | Added (8) | `autoinstall-verify.yml`, `ci_assured_image.yml`, `ci_docker-purge.yml`, `ci_docker-repos-ensure.yml`, `ci_flash-device-e2e.yml`, `ci_fork_gnome-control-center.yml`, `ci_test-uki-local-oci-vm.yml`, `ci_test_uki-composefs-matrix.yml` |
 | Removed (4) | `phonon-followups.yml`, `zernike-caustics.yml`, `zernike-lens.yml`, `zernike-spectrum.yml` — their runs were folded into the now 5-job `lean-check.yml` / `lean-run.yml` twins (lean-run's header lists Zernike caustics, Zernike Gap D lens, and Phonon bridge follow-ups in its measurement suite) |
 | Re-shaped | `ci.yml` (10 → 15 group choices, 7-stage canonical sequence, `all` 38 → 42, `PUSH_WORKFLOWS` 4 → 5); `ci_firmware-rk.yml` (new `burn_otp_fuses` input, PineTab2 RK3566 board, StMM arm64-only); `lean-check.yml` / `lean-run.yml` (3 / 2 → 5 jobs each, unscoped `pull_request`); `ci_mkosi-installer.yml` (also bakes `yubios-uki`) |
+| 2026-12-09 amendment | `ci_firmware-rk.yml` (new boolean `early_debug_console` input, `default: false` -> `CFG_EARLY_CONSOLE=n` in both Rockchip OP-TEE builds, recorded as `optee_early_console=` in `firmware-manifest.txt`; inputs 13 → 14 of 25, external 3 → 4) |
 | Runner fleet | every hosted job moved from `ubuntu-24.04` / `ubuntu-latest` to `ubuntu-26.04` / `ubuntu-26.04-arm` (0 references to the old labels remain); self-hosted selectors are `["self-hosted","Linux","ARM64","KVM"]` (rock1) and, new for the flash lane, `["self-hosted","Linux","X64","KVM"]` |
 
 Job-count arithmetic: 87 (2026-10-06) − 4 (removed research runners) + 13
@@ -227,9 +231,9 @@ was dropped since 2026-10-06), OP-TEE/fTPM/TF-A/U-Boot board builds (QEMU,
 RK3399 RockPro64, **RK3566 PineTab2 (new)**, RK3588 ROCK 5B — 8 matrix legs:
 4 boards × primary/repro), a blocking unsigned-component equality proof across
 the 4 boards before QEMU, QEMU fTPM e2e asserts, then optional board-scoped
-publication through the Bake `firmware` target. 81,659 B, 6 jobs, 13 inputs
-(3 external: `reason`, `Docker_push`, and the new `burn_otp_fuses`) — the
-largest workflow in the repo.
+publication through the Bake `firmware` target. 81,659 B, 6 jobs, 14 inputs
+(4 external: `reason`, `Docker_push`, `burn_otp_fuses`, and the 2026-12-09
+`early_debug_console`; 10 internal `ci_*`) — the largest workflow in the repo.
 
 Key invariants:
 - Blocking comparison of intended unsigned components (per-board 30-day JSON
@@ -240,6 +244,15 @@ Key invariants:
   `CFG_RK_SECURE_BOOT_SIMULATION` so the build can burn OTP fuses on hardware —
   IRREVERSIBLE; keep false except on a sacrificial board. It is never set by
   `ci.yml` (the orchestrator sends only `Docker_push`).
+- `early_debug_console` (boolean, default false, added 2026-12-09) maps
+  `true` -> `OPTEE_EARLY_CONSOLE=y` and `false` -> `OPTEE_EARLY_CONSOLE=n`, then
+  passes `CFG_EARLY_CONSOLE="${OPTEE_EARLY_CONSOLE:-n}"` to both Rockchip OP-TEE
+  builds (`ta_dev_kit` and the `BL32` rebuild) and records
+  `optee_early_console=` in `firmware-manifest.txt`. Default dispatches,
+  including every `ci.yml` orchestrator run, disable the OP-TEE early UART2
+  debug console on `rk3588`, `rk3399`, and `rk3568`; use
+  `-f early_debug_console=true` for bring-up diagnostics. Local builds use
+  `YUBIOS_OPTEE_EARLY_CONSOLE=y` (default `n`).
 - Board-scoped tags `0mniteck/yubios:firmware-${BOARD}` from the 4-board
   publish matrix (`firmware-qemu-arm64`, `firmware-rock5b-rk3588`,
   `firmware-rockpro64-rk3399`, `firmware-pinetab2-rk3566`); the QEMU board
@@ -648,7 +661,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    wf["ci_firmware-rk.yml\ninputs: reason, Docker_push, burn_otp_fuses"]
+    wf["ci_firmware-rk.yml\ninputs: reason, Docker_push, burn_otp_fuses,\nearly_debug_console"]
     refs["Pinned env refs\nTF-A\nOP-TEE OS\noptee_ftpm\nU-Boot\nEDK2\nEDK2 platforms\nms-tpm-20-ref\nmbedTLS"]
     stmm["DHI job: stmm\narm64 primary + arm64-repro rebuild\n(ubuntu-26.04-arm)\ndeterministic EDK2 stack cookies\nbuild StandaloneMM RPMB"]
     stmm_out["artifacts\nBL32_AP_MM-arm64\nBL32_AP_MM-arm64-repro"]

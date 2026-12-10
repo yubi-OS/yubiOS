@@ -25,6 +25,11 @@ on:
         type: boolean
         required: false
         default: false
+      early_debug_console:
+        description: 'Enable OP-TEE early UART debug console (CFG_EARLY_CONSOLE=y) for bring-up diagnostics? (Default false)'
+        type: boolean
+        required: false
+        default: false
       ci_callback:
         description: 'Internal: call back to ci.yml when this workflow finishes.'
         required: false
@@ -627,6 +632,7 @@ jobs:
       - name: Stage firmware signing keys (physical U2F/HSM slot 9a or swu2f + SoftHSM2 fallback)
         env:
           BURN_OTP_FUSES: ${{ inputs.burn_otp_fuses }}
+          EARLY_DEBUG_CONSOLE: ${{ inputs.early_debug_console }}
         run: |
           set -euxo pipefail
           chmod +x scripts/lib/stage-firmware-pkcs11-keys.sh
@@ -642,6 +648,11 @@ jobs:
             echo "OTP_FUSE_SIMULATION=n" >> "$GITHUB_ENV"
           else
             echo "OTP_FUSE_SIMULATION=y" >> "$GITHUB_ENV"
+          fi
+          if [ "${EARLY_DEBUG_CONSOLE:-false}" = "true" ]; then
+            echo "OPTEE_EARLY_CONSOLE=y" >> "$GITHUB_ENV"
+          else
+            echo "OPTEE_EARLY_CONSOLE=n" >> "$GITHUB_ENV"
           fi
 
       - name: Build OP-TEE TA dev kit
@@ -660,6 +671,9 @@ jobs:
           if [ -n "$OPTEE_FLAVOR" ]; then
             optee_args+=(PLATFORM_FLAVOR="$OPTEE_FLAVOR")
           fi
+          if [ "$OPTEE_PLATFORM" = "rockchip" ]; then
+            optee_args+=(CFG_EARLY_CONSOLE="${OPTEE_EARLY_CONSOLE:-n}")
+          fi
           if [ "$OPTEE_FLAVOR" = "rk3588" ]; then
             optee_cfg_insecure=n
             optee_args+=(
@@ -676,7 +690,6 @@ jobs:
             optee_args+=(
               CFG_DRAM_BASE=0x00200000
               CFG_DRAM_SIZE=0xf7e00000
-              CFG_EARLY_CONSOLE=y
               CFG_8250_UART_FLUSH_TIMEOUT=y
             )
           elif [ "$OPTEE_FLAVOR" = "rk3568" ]; then
@@ -747,6 +760,9 @@ jobs:
           if [ -n "$OPTEE_FLAVOR" ]; then
             optee_args+=(PLATFORM_FLAVOR="$OPTEE_FLAVOR")
           fi
+          if [ "$OPTEE_PLATFORM" = "rockchip" ]; then
+            optee_args+=(CFG_EARLY_CONSOLE="${OPTEE_EARLY_CONSOLE:-n}")
+          fi
           if [ "$OPTEE_FLAVOR" = "rk3588" ]; then
             optee_args+=(
               CFG_DRAM_BASE=0x40000000
@@ -761,7 +777,6 @@ jobs:
             optee_args+=(
               CFG_DRAM_BASE=0x00200000
               CFG_DRAM_SIZE=0xf7e00000
-              CFG_EARLY_CONSOLE=y
               CFG_8250_UART_FLUSH_TIMEOUT=y
             )
           elif [ "$OPTEE_FLAVOR" = "rk3568" ]; then
@@ -1034,6 +1049,7 @@ jobs:
             echo "optee_cfg_ree_fs_ta=n"
             echo "optee_cfg_secstor_ta=n"
             echo "otp_fuse_simulation=${OTP_FUSE_SIMULATION:-y}"
+            echo "optee_early_console=${OPTEE_EARLY_CONSOLE:-n}"
             if [ "$BUILD_KIND" = "qemu" ]; then
               echo "signature_envelope=TF-A CREATE_KEYS=1; excluded from byte-for-byte proof"
             fi

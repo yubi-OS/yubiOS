@@ -29,6 +29,9 @@
    ```bash
    # Build & push ARM64 board firmware (u-boot-rockchip.bin + u-boot-rockchip-spi.bin -> :firmware-<board>):
    gh workflow run ci_firmware-rk.yml -f Docker_push=true
+   # Bring-up diagnostics only: -f early_debug_console=true builds OP-TEE with CFG_EARLY_CONSOLE=y
+   # (UART2 secure-world output); the default false keeps CFG_EARLY_CONSOLE=n on every Rockchip board.
+   # gh workflow run ci_firmware-rk.yml -f Docker_push=true -f early_debug_console=true
 
    # Build & push production (:latest) and dev (:dev) OS images on rock1 (using the physical
    # U2F/HSM or swu2f fallback to stage initial Secure Boot keys into the image and workflow artifact):

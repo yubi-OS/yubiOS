@@ -42,7 +42,8 @@ Set LOCAL_TAG to change the local tag prefix (default: local). For example,
 LOCAL_TAG=review scripts/build-local-images.sh production creates
 yubios:review. Installer and firmware tags use review-installer and
 review-firmware-<board>. Set ROCKCHIP_TPL to a real RK3588 DDR/TPL blob when a
-bootable ROCK 5B image is required.
+bootable ROCK 5B image is required. Set YUBIOS_OPTEE_EARLY_CONSOLE=y to enable
+OP-TEE early UART debug console during local firmware bring-up (default: n).
 EOF
 }
 

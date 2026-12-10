@@ -40,11 +40,24 @@ wait_for_u2f_hsm() {
 # Verify pam-u2f version >= 1.3.1 (CVE-2025-23013 fix)
 # Source: https://www.yubico.com/support/security-advisories/ysa-2025-01/
 check_pam_u2f_version() {
-  local ver
-  ver=$(rpm -q pam-u2f --queryformat '%{VERSION}' 2>/dev/null || \
-       dpkg-query -W -f='${Version}' pam-u2f 2>/dev/null || echo 0)
+  local ver=""
+  if ! ver=$(rpm -q pam-u2f --queryformat '%{VERSION}' 2>/dev/null); then
+    ver=""
+  fi
+  if [[ -z "$ver" ]]; then
+    if ! ver=$(dpkg-query -W -f='${Version}' pam-u2f 2>/dev/null); then
+      ver=""
+    fi
+  fi
+  if [[ -z "$ver" ]] && command -v pamu2fcfg >/dev/null 2>&1; then
+    ver=$(pamu2fcfg --version 2>/dev/null | awk '{print $NF; exit}')
+  fi
+  ver="${ver%%-*}"
+  if [[ ! "$ver" =~ ^[0-9]+(\.[0-9]+)+$ ]]; then
+    yubiOS_die "Cannot determine installed pam-u2f version (rpmdb/pamu2fcfg unavailable)."
+  fi
   # Require >= 1.3.1
-  if [[ "$(printf '%s\n%s' "1.3.1" "$ver" | sort -V | head -1)" != "1.3.1" ]]; then
+  if [[ "$(printf '%s\n%s\n' "1.3.1" "$ver" | sort -V | head -1)" != "1.3.1" ]]; then
     yubiOS_die "pam-u2f version $ver is < 1.3.1. Update before enrolling (CVE-2025-23013)."
   fi
 }
@@ -87,6 +100,6 @@ enroll_pam_user() {
   local target_user="${1:-}"
   [[ -z "$target_user" ]] && yubiOS_die "Usage: enroll_pam_user <username>"
   yubiOS_log "Enrolling PAM U2F for $target_user (touch U2F/HSM twice)..."
-  pamu2fcfg -u "$target_user" -N >> /etc/yubico/u2f_keys
+  pamu2fcfg -u "$target_user" -o pam://yubiOS -i pam://yubiOS -N >> /etc/yubico/u2f_keys
   yubiOS_log "Done. Test: sudo -u $target_user whoami"
 }

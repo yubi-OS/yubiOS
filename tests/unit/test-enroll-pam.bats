@@ -45,3 +45,41 @@ teardown() { rm -rf "$TMPDIR"; }
   run bash -c 'echo "${SUDO_USER:-$(logname)}"'
   [ "$output" = "testuser" ]
 }
+
+@test "check_pam_u2f_version passes when rpm -q fails on read-only rpmdb and pamu2fcfg reports 1.4.0" {
+  run bash -c '
+    source usr/lib/yubiOS/lib.sh
+    rpm() { echo "package pam-u2f is not installed"; return 1; }
+    dpkg-query() { return 1; }
+    pamu2fcfg() { echo "pamu2fcfg 1.4.0"; return 0; }
+    check_pam_u2f_version
+  '
+  [ "$status" -eq 0 ]
+}
+
+@test "check_pam_u2f_version rejects pam-u2f < 1.3.1 (CVE-2025-23013)" {
+  run bash -c '
+    source usr/lib/yubiOS/lib.sh
+    rpm() { echo "1.3.0"; return 0; }
+    check_pam_u2f_version
+  '
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"< 1.3.1"* ]]
+}
+
+@test "check_pam_u2f_version fails closed when rpmdb and pamu2fcfg are both unavailable" {
+  run bash -c '
+    source usr/lib/yubiOS/lib.sh
+    rpm() { echo "package pam-u2f is not installed"; return 1; }
+    dpkg-query() { return 1; }
+    PATH="/nonexistent" check_pam_u2f_version
+  '
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"Cannot determine installed pam-u2f version"* ]]
+}
+
+@test "enroll_pam_user binds origin and appid to pam://yubiOS" {
+  run grep -Fq 'pamu2fcfg -u "$target_user" -o pam://yubiOS -i pam://yubiOS -N' usr/lib/yubiOS/lib.sh
+  [ "$status" -eq 0 ]
+}
+
