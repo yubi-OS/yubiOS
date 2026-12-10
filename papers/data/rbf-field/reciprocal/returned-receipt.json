@@ -1,0 +1,27 @@
+{
+  "model": "@cf/baai/bge-m3",
+  "texts": [
+    "a product system of the gallery.",
+    "a completedatafeed is an itemlist that are labels for example are better and other in the.",
+    "a completedatafeed defines costs such as a particular on a given.",
+    "a product system of the gallery.",
+    "a completedatafeed is a collection for the with and other in a menu.",
+    "a completedatafeed is a collection of the time. g. g ).",
+    "a completedatafeed is a special. g.",
+    "a collection of possible steering different categories.",
+    "a list that represents a larger or services.",
+    "a list images of a larger or other.",
+    "a collection of possible steering different categories.",
+    "a list that represents a larger or services.",
+    "a collection of possible an organization or services.",
+    "a list that information about which are labels for example, and hmos."
+  ],
+  "shape": [
+    14,
+    1024
+  ],
+  "pooling": "cls",
+  "sha256": "33cb04bb1925c3b70776bc08d31b9e5900527586c9e5350cf52dfc5accd2ce54",
+  "encoding": "row-major little-endian float32",
+  "service": "Cloudflare Workers AI"
+}

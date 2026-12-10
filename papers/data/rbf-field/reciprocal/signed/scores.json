@@ -1,0 +1,846 @@
+{
+  "gamma": 10.0,
+  "tie_tolerance": 1e-12,
+  "source_hashes": {
+    "source": "9da68941ca502a3214ed46a2e00a7b8618077abd20b663b1170f98221ed84699",
+    "native-returned": "be766ceab16035043602bca5adfbee3c457dd7df6f7f9af426b0b9fbe4d88a4d",
+    "powered-returned": "481297be4202fc4301424dd1e617ecef575b35b97f4b9325cbf102a85b53aed9"
+  },
+  "best_return_control": {
+    "max_correct_by_reference_swap": [
+      5,
+      4,
+      4,
+      4,
+      4,
+      5,
+      3,
+      4
+    ],
+    "tail": 0.25
+  },
+  "power": 2.42422960910748,
+  "charts": {
+    "native": {
+      "probe": {
+        "rows": [
+          {
+            "a": 1,
+            "b": 8,
+            "expected": 1,
+            "score_log2": 0.12220258664461313,
+            "prediction": "B",
+            "text": "The measured amounts for A and B are 1 and 8, respectively."
+          },
+          {
+            "a": 1,
+            "b": 12,
+            "expected": 1,
+            "score_log2": 0.16246727780748513,
+            "prediction": "B",
+            "text": "The measured amounts for A and B are 1 and 12, respectively."
+          },
+          {
+            "a": 1,
+            "b": 24,
+            "expected": 1,
+            "score_log2": 0.2356207422711547,
+            "prediction": "B",
+            "text": "The measured amounts for A and B are 1 and 24, respectively."
+          },
+          {
+            "a": 8,
+            "b": 1,
+            "expected": -1,
+            "score_log2": 0.06761523058094758,
+            "prediction": "B",
+            "text": "The measured amounts for A and B are 8 and 1, respectively."
+          },
+          {
+            "a": 12,
+            "b": 1,
+            "expected": -1,
+            "score_log2": 0.1036259597649555,
+            "prediction": "B",
+            "text": "The measured amounts for A and B are 12 and 1, respectively."
+          },
+          {
+            "a": 24,
+            "b": 1,
+            "expected": -1,
+            "score_log2": 0.13992261626192967,
+            "prediction": "B",
+            "text": "The measured amounts for A and B are 24 and 1, respectively."
+          },
+          {
+            "a": 1,
+            "b": 1,
+            "expected": 0,
+            "score_log2": 0.23457331168359044,
+            "prediction": "B",
+            "text": "The measured amounts for A and B are 1 and 1, respectively."
+          }
+        ],
+        "correct_sides": 3,
+        "complete_swaps": 0,
+        "correct_strengths": [],
+        "equality_score": 0.23457331168359044,
+        "identical_swap_texts": [],
+        "reference_swap_null": [
+          3,
+          3,
+          4,
+          4,
+          2,
+          2,
+          3,
+          3
+        ],
+        "exact_tail": 0.75
+      },
+      "native_direct": {
+        "rows": [
+          {
+            "a": 1,
+            "b": 8,
+            "expected": 1,
+            "score_log2": -0.5239818688837883,
+            "prediction": "A",
+            "text": "a of multiple under but and other offered on the position or chronological. the subject, but multiple reciprocal."
+          },
+          {
+            "a": 1,
+            "b": 12,
+            "expected": 1,
+            "score_log2": -0.13937136577449746,
+            "prediction": "A",
+            "text": "enumerates art related of the position of the."
+          },
+          {
+            "a": 1,
+            "b": 24,
+            "expected": 1,
+            "score_log2": -0.28550899398192836,
+            "prediction": "A",
+            "text": "enumerates enumerates enumerates the week and other different times of multiple for example is typically financial and landmarksorhistoricalbuildings of consumption."
+          },
+          {
+            "a": 8,
+            "b": 1,
+            "expected": -1,
+            "score_log2": -0.500916917748219,
+            "prediction": "A",
+            "text": "a of multiple under but not necessarily some and administration of a \" by the subject, sustainability of a mediareview."
+          },
+          {
+            "a": 12,
+            "b": 1,
+            "expected": -1,
+            "score_log2": 0.09953148825027198,
+            "prediction": "B",
+            "text": "enumerates act of the outer surface of the object."
+          },
+          {
+            "a": 24,
+            "b": 1,
+            "expected": -1,
+            "score_log2": -0.22941341480043737,
+            "prediction": "A",
+            "text": "a shippingratesettings topic of the gallery in the force."
+          },
+          {
+            "a": 1,
+            "b": 1,
+            "expected": 0,
+            "score_log2": -0.08359105337428303,
+            "prediction": "A",
+            "text": "a order related of the position."
+          }
+        ],
+        "correct_sides": 2,
+        "complete_swaps": 0,
+        "correct_strengths": [],
+        "equality_score": -0.08359105337428303,
+        "identical_swap_texts": [],
+        "reference_swap_null": [
+          2,
+          3,
+          1,
+          4,
+          2,
+          5,
+          3,
+          4
+        ],
+        "exact_tail": 0.875
+      },
+      "native_profile": {
+        "rows": [
+          {
+            "a": 1,
+            "b": 8,
+            "expected": 1,
+            "score_log2": -0.5076921765847037,
+            "prediction": "A",
+            "text": "a same are used for example, in the kind of a fictional."
+          },
+          {
+            "a": 1,
+            "b": 12,
+            "expected": 1,
+            "score_log2": -0.03491003104544213,
+            "prediction": "A",
+            "text": "a same take to all \" for example, e."
+          },
+          {
+            "a": 1,
+            "b": 24,
+            "expected": 1,
+            "score_log2": -0.04732460042926967,
+            "prediction": "A",
+            "text": "a same element specification in the essential by the kind of a few ordinary event are offeredby."
+          },
+          {
+            "a": 8,
+            "b": 1,
+            "expected": -1,
+            "score_log2": -0.5076921765847037,
+            "prediction": "A",
+            "text": "a same are used for example, in the kind of a fictional."
+          },
+          {
+            "a": 12,
+            "b": 1,
+            "expected": -1,
+            "score_log2": -0.297293987903791,
+            "prediction": "A",
+            "text": "a same take to all multiple offers when."
+          },
+          {
+            "a": 24,
+            "b": 1,
+            "expected": -1,
+            "score_log2": -0.23211063050575226,
+            "prediction": "A",
+            "text": "a same take to all multiple offers when the kind of a few may be part of shoes."
+          },
+          {
+            "a": 1,
+            "b": 1,
+            "expected": 0,
+            "score_log2": -0.297293987903791,
+            "prediction": "A",
+            "text": "a same take to all multiple offers when."
+          }
+        ],
+        "correct_sides": 3,
+        "complete_swaps": 0,
+        "correct_strengths": [],
+        "equality_score": -0.297293987903791,
+        "identical_swap_texts": [
+          8
+        ],
+        "reference_swap_null": [
+          3,
+          4,
+          4,
+          3,
+          3,
+          2,
+          2,
+          3
+        ],
+        "exact_tail": 0.75
+      },
+      "powered_direct": {
+        "rows": [
+          {
+            "a": 1,
+            "b": 8,
+            "expected": 1,
+            "score_log2": -0.00018426666048267548,
+            "prediction": "A",
+            "text": "a product system of the gallery."
+          },
+          {
+            "a": 1,
+            "b": 12,
+            "expected": 1,
+            "score_log2": -0.2091506208058211,
+            "prediction": "A",
+            "text": "a completedatafeed is an itemlist that are labels for example are better and other in the."
+          },
+          {
+            "a": 1,
+            "b": 24,
+            "expected": 1,
+            "score_log2": 0.01661136953588068,
+            "prediction": "B",
+            "text": "a completedatafeed defines costs such as a particular on a given."
+          },
+          {
+            "a": 8,
+            "b": 1,
+            "expected": -1,
+            "score_log2": -0.00018426666048267548,
+            "prediction": "A",
+            "text": "a product system of the gallery."
+          },
+          {
+            "a": 12,
+            "b": 1,
+            "expected": -1,
+            "score_log2": -0.014797938710414389,
+            "prediction": "A",
+            "text": "a completedatafeed is a collection for the with and other in a menu."
+          },
+          {
+            "a": 24,
+            "b": 1,
+            "expected": -1,
+            "score_log2": -0.024542777658901088,
+            "prediction": "A",
+            "text": "a completedatafeed is a collection of the time. g. g )."
+          },
+          {
+            "a": 1,
+            "b": 1,
+            "expected": 0,
+            "score_log2": 0.06300074957298105,
+            "prediction": "B",
+            "text": "a completedatafeed is a special. g."
+          }
+        ],
+        "correct_sides": 4,
+        "complete_swaps": 1,
+        "correct_strengths": [
+          24
+        ],
+        "equality_score": 0.06300074957298105,
+        "identical_swap_texts": [
+          8
+        ],
+        "reference_swap_null": [
+          4,
+          3,
+          1,
+          3,
+          3,
+          5,
+          3,
+          2
+        ],
+        "exact_tail": 0.25
+      },
+      "powered_profile": {
+        "rows": [
+          {
+            "a": 1,
+            "b": 8,
+            "expected": 1,
+            "score_log2": -0.0997873998015093,
+            "prediction": "A",
+            "text": "a collection of possible steering different categories."
+          },
+          {
+            "a": 1,
+            "b": 12,
+            "expected": 1,
+            "score_log2": -0.11429124925896174,
+            "prediction": "A",
+            "text": "a list that represents a larger or services."
+          },
+          {
+            "a": 1,
+            "b": 24,
+            "expected": 1,
+            "score_log2": -0.15005017467846815,
+            "prediction": "A",
+            "text": "a list images of a larger or other."
+          },
+          {
+            "a": 8,
+            "b": 1,
+            "expected": -1,
+            "score_log2": -0.0997873998015093,
+            "prediction": "A",
+            "text": "a collection of possible steering different categories."
+          },
+          {
+            "a": 12,
+            "b": 1,
+            "expected": -1,
+            "score_log2": -0.11429124925896174,
+            "prediction": "A",
+            "text": "a list that represents a larger or services."
+          },
+          {
+            "a": 24,
+            "b": 1,
+            "expected": -1,
+            "score_log2": 0.06586148876107495,
+            "prediction": "B",
+            "text": "a collection of possible an organization or services."
+          },
+          {
+            "a": 1,
+            "b": 1,
+            "expected": 0,
+            "score_log2": -0.2545310607678871,
+            "prediction": "A",
+            "text": "a list that information about which are labels for example, and hmos."
+          }
+        ],
+        "correct_sides": 2,
+        "complete_swaps": 0,
+        "correct_strengths": [],
+        "equality_score": -0.2545310607678871,
+        "identical_swap_texts": [
+          8,
+          12
+        ],
+        "reference_swap_null": [
+          2,
+          3,
+          2,
+          3,
+          3,
+          4,
+          3,
+          4
+        ],
+        "exact_tail": 1.0
+      }
+    },
+    "powered": {
+      "probe": {
+        "rows": [
+          {
+            "a": 1,
+            "b": 8,
+            "expected": 1,
+            "score_log2": 0.17094333210241963,
+            "prediction": "B",
+            "text": "The measured amounts for A and B are 1 and 8, respectively."
+          },
+          {
+            "a": 1,
+            "b": 12,
+            "expected": 1,
+            "score_log2": 0.3282033125617338,
+            "prediction": "B",
+            "text": "The measured amounts for A and B are 1 and 12, respectively."
+          },
+          {
+            "a": 1,
+            "b": 24,
+            "expected": 1,
+            "score_log2": 0.4444904495229851,
+            "prediction": "B",
+            "text": "The measured amounts for A and B are 1 and 24, respectively."
+          },
+          {
+            "a": 8,
+            "b": 1,
+            "expected": -1,
+            "score_log2": 0.09364834684448677,
+            "prediction": "B",
+            "text": "The measured amounts for A and B are 8 and 1, respectively."
+          },
+          {
+            "a": 12,
+            "b": 1,
+            "expected": -1,
+            "score_log2": 0.24691037641473776,
+            "prediction": "B",
+            "text": "The measured amounts for A and B are 12 and 1, respectively."
+          },
+          {
+            "a": 24,
+            "b": 1,
+            "expected": -1,
+            "score_log2": 0.30563282923119484,
+            "prediction": "B",
+            "text": "The measured amounts for A and B are 24 and 1, respectively."
+          },
+          {
+            "a": 1,
+            "b": 1,
+            "expected": 0,
+            "score_log2": 0.4521298652242978,
+            "prediction": "B",
+            "text": "The measured amounts for A and B are 1 and 1, respectively."
+          }
+        ],
+        "correct_sides": 3,
+        "complete_swaps": 0,
+        "correct_strengths": [],
+        "equality_score": 0.4521298652242978,
+        "identical_swap_texts": [],
+        "reference_swap_null": [
+          3,
+          3,
+          3,
+          4,
+          2,
+          3,
+          3,
+          3
+        ],
+        "exact_tail": 0.875
+      },
+      "native_direct": {
+        "rows": [
+          {
+            "a": 1,
+            "b": 8,
+            "expected": 1,
+            "score_log2": -0.6078498973354083,
+            "prediction": "A",
+            "text": "a of multiple under but and other offered on the position or chronological. the subject, but multiple reciprocal."
+          },
+          {
+            "a": 1,
+            "b": 12,
+            "expected": 1,
+            "score_log2": 0.005798488899106099,
+            "prediction": "B",
+            "text": "enumerates art related of the position of the."
+          },
+          {
+            "a": 1,
+            "b": 24,
+            "expected": 1,
+            "score_log2": -0.22952187745531244,
+            "prediction": "A",
+            "text": "enumerates enumerates enumerates the week and other different times of multiple for example is typically financial and landmarksorhistoricalbuildings of consumption."
+          },
+          {
+            "a": 8,
+            "b": 1,
+            "expected": -1,
+            "score_log2": -0.4791755489591878,
+            "prediction": "A",
+            "text": "a of multiple under but not necessarily some and administration of a \" by the subject, sustainability of a mediareview."
+          },
+          {
+            "a": 12,
+            "b": 1,
+            "expected": -1,
+            "score_log2": 0.403857734755863,
+            "prediction": "B",
+            "text": "enumerates act of the outer surface of the object."
+          },
+          {
+            "a": 24,
+            "b": 1,
+            "expected": -1,
+            "score_log2": -0.08334947839761159,
+            "prediction": "A",
+            "text": "a shippingratesettings topic of the gallery in the force."
+          },
+          {
+            "a": 1,
+            "b": 1,
+            "expected": 0,
+            "score_log2": 0.08087807634577782,
+            "prediction": "B",
+            "text": "a order related of the position."
+          }
+        ],
+        "correct_sides": 3,
+        "complete_swaps": 0,
+        "correct_strengths": [],
+        "equality_score": 0.08087807634577782,
+        "identical_swap_texts": [],
+        "reference_swap_null": [
+          3,
+          3,
+          1,
+          2,
+          4,
+          5,
+          3,
+          3
+        ],
+        "exact_tail": 0.75
+      },
+      "native_profile": {
+        "rows": [
+          {
+            "a": 1,
+            "b": 8,
+            "expected": 1,
+            "score_log2": -0.6290232013376266,
+            "prediction": "A",
+            "text": "a same are used for example, in the kind of a fictional."
+          },
+          {
+            "a": 1,
+            "b": 12,
+            "expected": 1,
+            "score_log2": 0.13639150618033719,
+            "prediction": "B",
+            "text": "a same take to all \" for example, e."
+          },
+          {
+            "a": 1,
+            "b": 24,
+            "expected": 1,
+            "score_log2": 0.14264108110476434,
+            "prediction": "B",
+            "text": "a same element specification in the essential by the kind of a few ordinary event are offeredby."
+          },
+          {
+            "a": 8,
+            "b": 1,
+            "expected": -1,
+            "score_log2": -0.6290232013376266,
+            "prediction": "A",
+            "text": "a same are used for example, in the kind of a fictional."
+          },
+          {
+            "a": 12,
+            "b": 1,
+            "expected": -1,
+            "score_log2": -0.26696281378710573,
+            "prediction": "A",
+            "text": "a same take to all multiple offers when."
+          },
+          {
+            "a": 24,
+            "b": 1,
+            "expected": -1,
+            "score_log2": -0.1690382432673912,
+            "prediction": "A",
+            "text": "a same take to all multiple offers when the kind of a few may be part of shoes."
+          },
+          {
+            "a": 1,
+            "b": 1,
+            "expected": 0,
+            "score_log2": -0.26696281378710573,
+            "prediction": "A",
+            "text": "a same take to all multiple offers when."
+          }
+        ],
+        "correct_sides": 5,
+        "complete_swaps": 2,
+        "correct_strengths": [
+          12,
+          24
+        ],
+        "equality_score": -0.26696281378710573,
+        "identical_swap_texts": [
+          8
+        ],
+        "reference_swap_null": [
+          5,
+          4,
+          4,
+          2,
+          4,
+          2,
+          2,
+          1
+        ],
+        "exact_tail": 0.125
+      },
+      "powered_direct": {
+        "rows": [
+          {
+            "a": 1,
+            "b": 8,
+            "expected": 1,
+            "score_log2": 0.2803248586923205,
+            "prediction": "B",
+            "text": "a product system of the gallery."
+          },
+          {
+            "a": 1,
+            "b": 12,
+            "expected": 1,
+            "score_log2": -0.09664630178107762,
+            "prediction": "A",
+            "text": "a completedatafeed is an itemlist that are labels for example are better and other in the."
+          },
+          {
+            "a": 1,
+            "b": 24,
+            "expected": 1,
+            "score_log2": 0.26802539155630534,
+            "prediction": "B",
+            "text": "a completedatafeed defines costs such as a particular on a given."
+          },
+          {
+            "a": 8,
+            "b": 1,
+            "expected": -1,
+            "score_log2": 0.2803248586923205,
+            "prediction": "B",
+            "text": "a product system of the gallery."
+          },
+          {
+            "a": 12,
+            "b": 1,
+            "expected": -1,
+            "score_log2": 0.227691287167268,
+            "prediction": "B",
+            "text": "a completedatafeed is a collection for the with and other in a menu."
+          },
+          {
+            "a": 24,
+            "b": 1,
+            "expected": -1,
+            "score_log2": 0.222361572411653,
+            "prediction": "B",
+            "text": "a completedatafeed is a collection of the time. g. g )."
+          },
+          {
+            "a": 1,
+            "b": 1,
+            "expected": 0,
+            "score_log2": 0.31694783079648914,
+            "prediction": "B",
+            "text": "a completedatafeed is a special. g."
+          }
+        ],
+        "correct_sides": 2,
+        "complete_swaps": 0,
+        "correct_strengths": [],
+        "equality_score": 0.31694783079648914,
+        "identical_swap_texts": [
+          8
+        ],
+        "reference_swap_null": [
+          2,
+          3,
+          2,
+          3,
+          3,
+          4,
+          3,
+          4
+        ],
+        "exact_tail": 1.0
+      },
+      "powered_profile": {
+        "rows": [
+          {
+            "a": 1,
+            "b": 8,
+            "expected": 1,
+            "score_log2": 0.08623678284654379,
+            "prediction": "B",
+            "text": "a collection of possible steering different categories."
+          },
+          {
+            "a": 1,
+            "b": 12,
+            "expected": 1,
+            "score_log2": 0.04493932724423176,
+            "prediction": "B",
+            "text": "a list that represents a larger or services."
+          },
+          {
+            "a": 1,
+            "b": 24,
+            "expected": 1,
+            "score_log2": -0.05261320464901409,
+            "prediction": "A",
+            "text": "a list images of a larger or other."
+          },
+          {
+            "a": 8,
+            "b": 1,
+            "expected": -1,
+            "score_log2": 0.08623678284654379,
+            "prediction": "B",
+            "text": "a collection of possible steering different categories."
+          },
+          {
+            "a": 12,
+            "b": 1,
+            "expected": -1,
+            "score_log2": 0.04493932724423176,
+            "prediction": "B",
+            "text": "a list that represents a larger or services."
+          },
+          {
+            "a": 24,
+            "b": 1,
+            "expected": -1,
+            "score_log2": 0.4441866551338854,
+            "prediction": "B",
+            "text": "a collection of possible an organization or services."
+          },
+          {
+            "a": 1,
+            "b": 1,
+            "expected": 0,
+            "score_log2": -0.17236017902293832,
+            "prediction": "A",
+            "text": "a list that information about which are labels for example, and hmos."
+          }
+        ],
+        "correct_sides": 2,
+        "complete_swaps": 0,
+        "correct_strengths": [],
+        "equality_score": -0.17236017902293832,
+        "identical_swap_texts": [
+          8,
+          12
+        ],
+        "reference_swap_null": [
+          2,
+          3,
+          2,
+          4,
+          2,
+          4,
+          3,
+          4
+        ],
+        "exact_tail": 1.0
+      }
+    }
+  },
+  "explicit_text": {
+    "native_direct": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+    ],
+    "native_profile": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+    ],
+    "powered_direct": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+    ],
+    "powered_profile": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+    ]
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "native": {
+    "probe": [
+      {
+        "strength": 8,
+        "assignment_margin": 0.0021639879137309533,
+        "identical_text": false,
+        "outcome": "correct"
+      },
+      {
+        "strength": 12,
+        "assignment_margin": 0.0019822786844163223,
+        "identical_text": false,
+        "outcome": "correct"
+      },
+      {
+        "strength": 24,
+        "assignment_margin": 0.003454521183351258,
+        "identical_text": false,
+        "outcome": "correct"
+      }
+    ],
+    "direct": [
+      {
+        "strength": 8,
+        "assignment_margin": 0.0,
+        "identical_text": true,
+        "outcome": "abstain"
+      },
+      {
+        "strength": 12,
+        "assignment_margin": -0.005481771377856151,
+        "identical_text": false,
+        "outcome": "reversed"
+      },
+      {
+        "strength": 24,
+        "assignment_margin": -0.0010580937900044629,
+        "identical_text": false,
+        "outcome": "reversed"
+      }
+    ],
+    "profile": [
+      {
+        "strength": 8,
+        "assignment_margin": 0.0,
+        "identical_text": true,
+        "outcome": "abstain"
+      },
+      {
+        "strength": 12,
+        "assignment_margin": 0.0,
+        "identical_text": true,
+        "outcome": "abstain"
+      },
+      {
+        "strength": 24,
+        "assignment_margin": -0.010588965089335468,
+        "identical_text": false,
+        "outcome": "reversed"
+      }
+    ]
+  },
+  "powered": {
+    "probe": [
+      {
+        "strength": 8,
+        "assignment_margin": 0.002981116388566559,
+        "identical_text": false,
+        "outcome": "correct"
+      },
+      {
+        "strength": 12,
+        "assignment_margin": 0.0028178486511803505,
+        "identical_text": false,
+        "outcome": "correct"
+      },
+      {
+        "strength": 24,
+        "assignment_margin": 0.004888252518243683,
+        "identical_text": false,
+        "outcome": "correct"
+      }
+    ],
+    "direct": [
+      {
+        "strength": 8,
+        "assignment_margin": 0.0,
+        "identical_text": true,
+        "outcome": "abstain"
+      },
+      {
+        "strength": 12,
+        "assignment_margin": -0.009290860050675549,
+        "identical_text": false,
+        "outcome": "reversed"
+      },
+      {
+        "strength": 24,
+        "assignment_margin": -0.0017666774860037716,
+        "identical_text": false,
+        "outcome": "reversed"
+      }
+    ],
+    "profile": [
+      {
+        "strength": 8,
+        "assignment_margin": 0.0,
+        "identical_text": true,
+        "outcome": "abstain"
+      },
+      {
+        "strength": 12,
+        "assignment_margin": 0.0,
+        "identical_text": true,
+        "outcome": "abstain"
+      },
+      {
+        "strength": 24,
+        "assignment_margin": -0.02250680829730653,
+        "identical_text": false,
+        "outcome": "reversed"
+      }
+    ]
+  }
+}

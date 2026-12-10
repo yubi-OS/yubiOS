@@ -1,0 +1,272 @@
+{
+  "bank_sha256": "5b7b4f109c2b0cdf7ca75e94f137b83e4b12853d0fd97405baae64ac4f87639d",
+  "seed": 34215,
+  "draws": 199,
+  "levels": [
+    {
+      "level": 1,
+      "eligible": 254,
+      "scored": 254,
+      "unreachable": 0,
+      "single_candidate": 0,
+      "chance_correct": 42.33333333333327,
+      "scorers": [
+        {
+          "scorer": "centroid cosine",
+          "correct": 205,
+          "null_mean": 49.85929648241206,
+          "z": 9.481547007148475,
+          "p": 0.005,
+          "p_max_adjusted": 0.005
+        },
+        {
+          "scorer": "rbf x4",
+          "correct": 164,
+          "null_mean": 34.63819095477387,
+          "z": 8.292882348373292,
+          "p": 0.005,
+          "p_max_adjusted": 0.005
+        },
+        {
+          "scorer": "rbf x4 normalized",
+          "correct": 210,
+          "null_mean": 69.2964824120603,
+          "z": 8.891374999985254,
+          "p": 0.005,
+          "p_max_adjusted": 0.005
+        },
+        {
+          "scorer": "lensed rbf x4",
+          "correct": 171,
+          "null_mean": 34.18090452261306,
+          "z": 10.526514098108226,
+          "p": 0.005,
+          "p_max_adjusted": 0.005
+        },
+        {
+          "scorer": "lensed rbf x4 normalized",
+          "correct": 207,
+          "null_mean": 69.50251256281408,
+          "z": 8.45900800969267,
+          "p": 0.005,
+          "p_max_adjusted": 0.005
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "eligible": 222,
+      "scored": 222,
+      "unreachable": 0,
+      "single_candidate": 0,
+      "chance_correct": 8.185502217081153,
+      "scorers": [
+        {
+          "scorer": "centroid cosine",
+          "correct": 163,
+          "null_mean": 40.68341708542714,
+          "z": 16.59476989950536,
+          "p": 0.005,
+          "p_max_adjusted": 0.005
+        },
+        {
+          "scorer": "rbf x4",
+          "correct": 83,
+          "null_mean": 3.542713567839196,
+          "z": 33.38785959351508,
+          "p": 0.005,
+          "p_max_adjusted": 0.005
+        },
+        {
+          "scorer": "rbf x4 normalized",
+          "correct": 172,
+          "null_mean": 58.93969849246231,
+          "z": 17.633959397434673,
+          "p": 0.005,
+          "p_max_adjusted": 0.005
+        },
+        {
+          "scorer": "lensed rbf x4",
+          "correct": 87,
+          "null_mean": 3.5979899497487438,
+          "z": 33.656662108834794,
+          "p": 0.005,
+          "p_max_adjusted": 0.005
+        },
+        {
+          "scorer": "lensed rbf x4 normalized",
+          "correct": 176,
+          "null_mean": 59.71356783919598,
+          "z": 17.69958516836984,
+          "p": 0.005,
+          "p_max_adjusted": 0.005
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "eligible": 77,
+      "scored": 67,
+      "unreachable": 9,
+      "single_candidate": 1,
+      "chance_correct": 10.716666666666672,
+      "scorers": [
+        {
+          "scorer": "centroid cosine",
+          "correct": 59,
+          "null_mean": 23.733668341708544,
+          "z": 8.826500995633653,
+          "p": 0.005,
+          "p_max_adjusted": 0.005
+        },
+        {
+          "scorer": "rbf x4",
+          "correct": 48,
+          "null_mean": 10.316582914572864,
+          "z": 10.210286971697307,
+          "p": 0.005,
+          "p_max_adjusted": 0.005
+        },
+        {
+          "scorer": "rbf x4 normalized",
+          "correct": 59,
+          "null_mean": 24.507537688442213,
+          "z": 8.774343338096017,
+          "p": 0.005,
+          "p_max_adjusted": 0.005
+        },
+        {
+          "scorer": "lensed rbf x4",
+          "correct": 47,
+          "null_mean": 10.135678391959798,
+          "z": 10.392562140878482,
+          "p": 0.005,
+          "p_max_adjusted": 0.005
+        },
+        {
+          "scorer": "lensed rbf x4 normalized",
+          "correct": 59,
+          "null_mean": 24.79396984924623,
+          "z": 8.513229290183897,
+          "p": 0.005,
+          "p_max_adjusted": 0.005
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "eligible": 5,
+      "scored": 3,
+      "unreachable": 2,
+      "single_candidate": 0,
+      "chance_correct": 0.8333333333333333,
+      "scorers": [
+        {
+          "scorer": "centroid cosine",
+          "correct": 2,
+          "null_mean": 1.3165829145728642,
+          "z": 0.731014521846939,
+          "p": 0.405,
+          "p_max_adjusted": 0.435
+        },
+        {
+          "scorer": "rbf x4",
+          "correct": 2,
+          "null_mean": 0.7336683417085427,
+          "z": 1.677115807963317,
+          "p": 0.17,
+          "p_max_adjusted": 0.255
+        },
+        {
+          "scorer": "rbf x4 normalized",
+          "correct": 2,
+          "null_mean": 1.3316582914572865,
+          "z": 0.7127194528659426,
+          "p": 0.39,
+          "p_max_adjusted": 0.46
+        },
+        {
+          "scorer": "lensed rbf x4",
+          "correct": 2,
+          "null_mean": 0.8040201005025126,
+          "z": 1.6092874001294453,
+          "p": 0.18,
+          "p_max_adjusted": 0.255
+        },
+        {
+          "scorer": "lensed rbf x4 normalized",
+          "correct": 2,
+          "null_mean": 1.2763819095477387,
+          "z": 0.7469995334643922,
+          "p": 0.375,
+          "p_max_adjusted": 0.38
+        }
+      ]
+    }
+  ],
+  "known_depth": {
+    "depth_input": "true ancestor depth",
+    "items": 254,
+    "chance_full_path": 6.288077470716885,
+    "chance_root": 42.33333333333327,
+    "scorers": {
+      "centroid cosine": {
+        "fraction_of_ancestor_levels_correct": 0.6684587813620072,
+        "full_path_correct": 150,
+        "root_correct": 205
+      },
+      "rbf x4": {
+        "fraction_of_ancestor_levels_correct": 0.4157706093189964,
+        "full_path_correct": 73,
+        "root_correct": 164
+      },
+      "rbf x4 normalized": {
+        "fraction_of_ancestor_levels_correct": 0.7007168458781362,
+        "full_path_correct": 157,
+        "root_correct": 210
+      },
+      "lensed rbf x4": {
+        "fraction_of_ancestor_levels_correct": 0.43727598566308246,
+        "full_path_correct": 80,
+        "root_correct": 171
+      },
+      "lensed rbf x4 normalized": {
+        "fraction_of_ancestor_levels_correct": 0.6989247311827957,
+        "full_path_correct": 159,
+        "root_correct": 207
+      }
+    }
+  },
+  "paired_vs_centroid": {
+    "centroid cosine": {
+      "both_correct": 150,
+      "centroid_only": 0,
+      "candidate_only": 0,
+      "both_wrong": 104
+    },
+    "rbf x4": {
+      "both_correct": 66,
+      "centroid_only": 84,
+      "candidate_only": 7,
+      "both_wrong": 97
+    },
+    "rbf x4 normalized": {
+      "both_correct": 146,
+      "centroid_only": 4,
+      "candidate_only": 11,
+      "both_wrong": 93
+    },
+    "lensed rbf x4": {
+      "both_correct": 74,
+      "centroid_only": 76,
+      "candidate_only": 6,
+      "both_wrong": 98
+    },
+    "lensed rbf x4 normalized": {
+      "both_correct": 144,
+      "centroid_only": 6,
+      "candidate_only": 15,
+      "both_wrong": 89
+    }
+  }
+}

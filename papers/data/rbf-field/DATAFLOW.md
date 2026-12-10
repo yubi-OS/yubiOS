@@ -1,0 +1,326 @@
+# The five-paper data flow, start to finish
+
+Each stage below is a typed map with the paper that defines it, the repository code that implements it, and the production route that serves it (routes from `tools/point-map/ENDPOINTS.md` and `AGENT.md`). Live results are from [live-schema-2026-11-30.json](live-schema-2026-11-30.json) (S), [live-onto-explorer-2026-11-30.json](live-onto-explorer-2026-11-30.json) (O) and [live-schema-hierarchy-2026-11-30.json](live-schema-hierarchy-2026-11-30.json) (H). The RBF mathematics is in [RBF.md](RBF.md).
+
+```mermaid
+flowchart TD
+  S0[S0 Acquire: text, provenance hash, labels held apart] --> S1[S1 Embed: BGE-M3 CLS, unit sphere S^1023]
+  S1 --> S2[S2 Frame: references only, mean, PCA axes, median thresholds, frame_id]
+  S2 --> S3[S3 Focus: bit prefix ladder, n*, V2 gate, structure z]
+  S2 --> S4["S4 Lens: project, dilate by s, lift to sphere"]
+  S3 --> S5[S5 Charts: bits to PCA-2 to stereographic S^2; PCA planes and spheres]
+  S4 --> S5
+  S5 --> S6[S6 Curve: Fourier or harmonic ridge curve, gate PC1+PC2 >= 0.40]
+  S5 --> S7[S7 Atom: single-bit flip toward the ideal pole, Delta >= 0]
+  S3 --> S8[S8 Nulls: curveball fixed margins, label shuffle, dBc level]
+  S5 --> S9[S9 Spectra: angular power, heat factor, Walsh degrees]
+  S5 --> S10[S10 Classes: focal_prefix, bit, lensed_sphere, then ontology compile]
+  S10 --> S11[S11 Occupancy: Gibbs allocation, conserved amounts, held-out recognition]
+  S8 --> S12[S12 Verdict: exclusion-only, admission]
+  S9 --> S12
+  S11 --> S12
+  S4 -->|Powered chord to RBF weight| S11
+  S4 --> S13[Post-RBF pattern catalogue and source retrieval]
+  S10 --> S13
+  S4 --> S14[Generate text from the embedding or its RBF readings]
+  S14 --> S15[Re-embed text and apply the frozen sphere and pattern votes]
+  S0 -.->|Q15 expected sign for scoring| S12
+  S13 --> S15
+  S15 --> S12
+```
+
+[Question-by-question evidence](QUESTION-AUDIT.md)
+
+The route column identifies deployment counterparts. Research replay uses the local tools. External inference on this PR is limited to Cloudflare embeddings and Clef/Clairic itself. The Q10 hosted writer results below are historical.
+
+## The stages
+
+| Stage | Map | Defined in | Code | Route |
+|---|---|---|---|---|
+| **S0 Acquire** | source → $(\mathrm{id}_i,\ \mathrm{text}_i)$ plus labels $y_i$ kept outside the payload, with SHA-256 provenance | II (membership condition), V, PR #340 protocol | `ontology-field/prepare.py`, `multimodal-occupancy/prepare.py`, `rbf-field/sources.mjs` | — |
+| **S1 Embed** | $\mathrm{text}\mapsto x=e/\lVert e\rVert\in S^{1023}$, $e$ = BGE-M3 CLS. Legacy path: section scoring → $c\in\{0,1\}^9$ | I §4 (coverage), IV (map #598), V | `ontology-field/acquire.py`, `occupancy/reembed.py`, `rbf-field/run.mjs` | `POST /api/jev/map/embed` |
+| **S2 Frame** | references $R$ → $(\mu, A_d, \theta, \texttt{frame\_id})$; rule R0: frozen top-$d$ PCA, $b_{ij}=[s_{ij}>\theta_j]$ | IV §3 | `point-map/pointmap.js` `buildFrame` | `POST /api/jev/map` |
+| **S3 Focus** | prefix ladder $N_d$, gains $\Delta D_0(d)$, $n^\star=\max\{n:\Delta D_0(n')\ge\tfrac12\ \forall n'\le n\}$; refreeze at $d=n^\star$; $d_{\rm focus}$ from $\hat r=2/V_2\le5$; structure $z$ vs curveball at the same prefix | IV §4, §7; `FocalBounds.lean` | `point-map/lib/focal-point.mjs` | `POST /api/jev/map/focal` |
+| **S4 Lens** | ambient $L_s=\sigma_p^{-1}\circ(s\,\cdot)\circ\sigma_p$ about the reference pole, with $s$ the inverse RMS reference chart radius ([worked flow](#from-the-chart-to-a-class-weight)); Möbius $\varphi_\theta\in\mathrm{PSL}(2,\mathbb C)$ on $S^2$ (I §3, III Addendum) | I, III, IV §6, V §3 | `occupancy/ambient.py`, `ontology-field/measure.py` `project`, `papers/scripts/gapD_lens_power.py` | `POST /api/jev/corpus/lens` |
+| **S5 Charts** | bits → z-score → PCA-2 → stereographic lift to $S^2$ at power $0.9/\max r$ (deployed) or RMS (recommended); PCA planes and normalized PCA spheres | I §4, IV §6, PR #340 | `point-map/pointmap.js` `frameOps`, `ontology-field/measure.py` | `POST /api/jev/map` |
+| **S6 Curve** | $z(t)=C\phi(t)$ with $t$ from PC1, ridge $C^\star$; $\gamma(x)=b+\sum a_{\ell m}Y_{\ell m}(\varphi_\theta(x))$; gate PC1+PC2 ≥ 0.40 | I §2–3, II §2 | `ontology-field/measure.py` `curve`, `spectral-decomposer` | — |
+| **S7 Atom** | flip $i^\star=\arg\min_i d(\sigma(c+e_i),p^\star)$; $\Delta\ge0$; $\Delta_{\rm corpus}=\sum\Delta_f$ | I §4; `CurvedCorpus.lean` §1 | `rsi-descent`, `point-map` atoms | `POST /api/jev/corpus/atom` |
+| **S8 Nulls** | curveball (row and column sums fixed), label shuffle; $z$, $L=20\log_{10}\lvert z\rvert$ dBc, $(1+b)/(B+1)$ tails | II §3, III; `CurvedCorpus.lean` §8–12 | `corpus-auditor`, `corpus-sonometer`, `point-map/lib/admission.mjs` | `POST /api/jev/corpus/audit`, `POST /api/jev/map/admission` |
+| **S9 Spectra** | angular power $P_\ell$, heat factor $e^{-\ell(\ell+1)t}$, Walsh degrees on the cube | III §5, README F9, V §4 | `spectral-defocus`, `spectral-decomposer`, `phonon-dispersion`, `occupancy/spectral.py` | `POST /api/jev/corpus/spherical/swsft` |
+| **S10 Classes** | `focal_prefix_class`, `bit_class`, `lensed_sphere_class` → D1 `map_classes` → 4-layer ontology and 3-level hierarchy | IV, ENDPOINTS (Layered Ontology Engine) | `jev-ontology.js` (SOS mirror) | `GET /api/jev/map/classes`, `POST /api/jev/map/classes/sync`, `GET /api/jev/ontology/mapped-classes`, `POST /api/jev/corpus/oracle` |
+| **S11 Occupancy** | $p_c(q)\propto(\pi_c/n_c)\sum_{r\in R_c}e^{-E(q,r)/\tau}$; $\sum_cA_c=\sum_qa_q$; held-out recognition | V §2–5; `OccupancyBounds.lean` | `occupancy`, `multimodal-occupancy` | — |
+| **S12 Verdict** | exclusion-only $\mathcal V$; admission requires a non-degenerate null | II §6, IV §7 | `point-map/lib/admission.mjs` | `POST /api/jev/map/admission` |
+| **S13 Readout** | Frozen reference landmarks → native/lensed pattern membership, reference-voted label, exact and profile nearest reference, source ID and digest | Question 9 | `rbf-field/readout.mjs`, `resolve.mjs` | research runner |
+| **S14 Decode** | Full lensed embedding or ordered RBF readings → prefix → generated tokens | Questions 10–15 | `rbf-field/decoder.py` | research runner |
+| **S15 Return** | Generated text → BGE-M3 → original frame and reference landmarks → pattern ID, family vote and nearest reference | Questions 12, 13 and 15 | `rbf-field/returned-sphere.py`, `rbf-field/reciprocal.py` | Workers AI for embedding, research runner for scoring |
+
+Geometry, thresholds, bandwidths and landmark selection use references. Reference family labels enter the pattern vote and the decoder's auxiliary topic loss. Held-out labels stay out of fitting and generation and enter scoring afterward. The inherited source label and the family predicted from regenerated text have separate fields. The Monte Carlo label nulls report their draw counts.
+
+## From the chart to a class weight
+
+**S2 → S4.** Freeze the reference pole $p$ and positive power $s$. For a unit vector $x\ne-p$, the chart gives $u=\sigma_p(x)=(x-(p^\top x)p)/(1+p^\top x)$ in the tangent vector space $p^\perp$. Scale $u$ to $su$, then apply the inverse chart to obtain $L_s x$ on the sphere. The reference pole has chart coordinate zero and stays fixed. Applying $L_{1/s}$ reverses this dilation. Ahlfors gives the classical sphere–plane correspondence and chord formula on $S^2$. Paper V defines the reference-calibrated map used here on $S^{1023}$. [Ahlfors, *Complex Analysis*, pp. 19–20](https://mccuan.math.gatech.edu/courses/6321/lars-ahlfors-complex-analysis-third-edition-mcgraw-hill-science_engineering_math-1979.pdf#page=34) · [Paper V, lens equation](../../conserved-occupancy-2026-11-25.tex) · [Implementation](../../../tools/rbf-field/core.mjs)
+
+**S4 → S11 and S13.** For a reference $y$ with chart coordinate $v=\sigma_p(y)$, the powered squared chord is
+
+$$d_s^2(x,y)=\frac{4s^2\lVert u-v\rVert^2}{(1+s^2\lVert u\rVert^2)(1+s^2\lVert v\rVert^2)}.$$
+
+At fixed $\gamma>0$, the pair’s weight becomes $k_s(x,y)=\exp(-\gamma d_s^2(x,y))$. A shorter chord raises its weight and a longer chord lowers it. The two radial denominators make this change pair-dependent. At $s=1$ the native weight returns. S11 aggregates reference weights by class and normalizes the resulting scores to allocate each query’s amount. S13 keeps ordered landmark readings for the profile readout. The held-out vote tests whether the new weights improve recognition. The frozen threshold separately measures packing. [Pairwise derivation and scale-matched comparison](RBF.md#2-the-lensed-sphere-stage-s4) · [Readout](READOUT.md)
+
+**A worked S4 pair comparison.** Take chart coordinates along one unit tangent direction. Increasing $s$ from 1 to 2 sends the squared chord for coordinates $(0,1)$ from $2$ to $16/5$, so its RBF weight falls. For $(1,2)$ the squared chord goes from $2/5$ to $16/85$, so its weight rises at the same $\gamma$. This exact example explains how a single chart dilation can reorder the balance of weights entering a class score. The observed class votes are reported separately in Q6 and Q12.
+
+## Research questions
+
+### 1. Are we fitting the embeddings to a curve on the hypersphere?
+
+**Before the PR**, the fitted curves used a flat target or a projected sphere. Paper I's flat curve maps $t\in[0,1]$ into ambient $\mathbb R^D$ with no unit-norm constraint. Its hyperspherical variant uses $S^2$ as the *domain* of the curve and maps into $\mathbb R^D$. PR #340's harmonic ridge curve targets the normalized PC1–3 sphere, which is $S^2$ in a three-dimensional projection, and renormalizes its predictions. At that point no stage fitted a curve on $S^{1023}$, where the embeddings live.
+
+**Added:** an extrinsic RBF kernel curve on $S^{1023}$ (RBF.md §6). On held-out items its residual beat the rank-1 PCA geodesic by at most 0.008 chord (S: 0.704 against 0.712; on O the best kernel curve, 0.680, was slightly worse than the geodesic, 0.678). On these banks the leading ordering carries little curvature beyond PC1. On the separate Q13 archive, correctly assigned held-out PC1 addresses beat shuffled assignments on both native and powered curves (adjusted p = 0.002 in each arm). The small rank-one residual differences are descriptive; the existing curve admission gate still fails. [Ordering null](reciprocal/geometry.json)
+
+### 2. Are we determining the most useful, focused dimension?
+
+**Yes, as a number of leading axes, not as a single best axis.** Paper IV's focal point $n^\star$ (half-bit rule) and focus dimension $d_{\rm focus}$ ($V_2$ gate) are implemented and deployed (`/api/jev/map/focal`). Paper IV records two caveats. On 1024-D maps the selected $n^\star$ is not separable from the curveball null. For continuous embeddings the lattice scale must be replaced by an estimated one. Live reference ladders: S 1, 2, 4, 8, 16, 27, 39 and O 1, 2, 4, 8, 16, 30, 48, both giving $n^\star=6$ under the point-map median convention. (PR #340 used `np.median` and reported 38 and $n^\star=5$ on the same bank; its own report notes the point map gives 39.)
+
+**Added:** the RBF effective dimension $D_\gamma(\lambda)$ as a continuous dial beside $n^\star$. It runs about 2 (S) and 3 (O) dimensions below a column-shuffle null at the median bandwidth.
+
+### 3. Are we using the proposed atomic delta as a measure through an RBF kernel?
+
+**No, before this PR.** $\Delta$ is a chordal distance difference to the ideal pole. The only RBF in the flow is Paper V's Gibbs weight, which is an RBF at $\gamma=1/(2\tau)$ (RBF.md §1) but scores class allocation, not $\Delta$.
+
+**Added and measured:**
+
+- **Pole-kernel delta $\Delta_k$.** It selects the same flip as $\Delta$ (48/48 S, 80/80 O at every bandwidth), stays non-negative, and keeps Theorem 1's linear composition. It adds saturation and a bandwidth-set zone of influence.
+- **Distributional delta (MMD² to the pole).** It does not compose linearly. The sum of single-item reductions overstated the joint reduction by 51% (S) and 48% (O) at ×¼, with negative pair interactions at every bandwidth.
+
+Use $\Delta_k$ for the additive ledger, and MMD only as a jointly recomputed corpus readout.
+
+### 4. Are we resolving the classes and patterns of the ontology of the knowledge space, pre and post lensing, at the focused dimension, through the mapping and the curve fit?
+
+**In the original mapping flow**, classes are extracted at three levels (`focal_prefix_class`, `bit_class`, `lensed_sphere_class`) and compiled into the layered ontology (`/api/jev/ontology/mapped-classes`). That compiled hierarchy is built from the map itself; the subsequent tests below compare the maps to external labels. PR #340 measured pre and post lensing at the root-family level on four charts. The original run reported the curve residual. The follow-up now routes fitted vectors through unchanged reference landmarks and focal-prefix cells. Powered family votes fell from 151/254 to 88/254 at the landmarks and from 137/254 to 51/254 at the eight-bit prefix. [Fitted-point readout](reciprocal/geometry.json)
+
+**Added:** pre and post lens × ambient, plane and sphere × five bandwidths, with the cosine and squared-distance kernels as references, tested at the root level and conditionally at each depth of the Schema.org primary-parent tree, and on Onto-Explorer's vocabulary, class/property and concept partitions. Selected results:
+
+| Partition | Cosine $z$ | RBF ×4 native → lensed $z$ | PC1–3 sphere ×4 native → lensed $z$ |
+|---|---|---|---|
+| S root family (field, 48) | 12.09 | 12.72 → 12.67 | 6.65 → 9.43 |
+| S depth 2 within depth 1 (all, 720 pairs) | 6.20 | 8.15 → 10.29 | 3.56 → 2.78 |
+| S depth 3 within depth 2 (47 pairs) | 1.63 | 1.68 → 1.92 | −0.41 → −0.24 |
+| O vocabulary (165) | 22.06 | 25.84 → 40.56 | 19.45 → 16.86 |
+| O class vs property within vocabulary | 3.70 | 3.93 → 5.16 | 7.92 → 7.26 |
+| O concept group (37 concept members) | 9.77 | 10.20 → 11.54 | 7.49 → 6.82 |
+| O vocabulary among the same 37 | 0.89 | 1.47 → 3.89 | 2.55 → 3.05 |
+
+Every $z$ uses 999 label shuffles; adjusted $p$ values (max-$z$ over 28 kernels) are in the JSON. In the ambient space the lens leaves the root-family separation unchanged and strengthens every other partition, vocabulary register most. The PCA sphere loses depth-2 resolution that the ambient space keeps.
+
+### 5. Are the fitted or mapped embeddings projected down to the 3-D sphere and the 2-D PCA plane?
+
+**Yes for both.** The follow-up projects each fitted extrinsic RBF value on both planes and both spheres in the same native-reference frame. [254 fitted field rows](reciprocal/curve-terms.jsonl) The deployed placement lifts bit codes through PCA-2 to $S^2$. PR #340 and this PR project raw and lensed embeddings to PC1–2 and PC3–4 planes and to normalized PC1–3 and PC4–6 spheres. The following historical alignment measurements describe the embedding projections. The projections keep part of the ambient kernel structure: centered alignment with the ambient RBF at the median bandwidth was 0.63 (S) and 0.53 (O) on PC1–2, and 0.64 and 0.59 on the PC1–3 sphere, falling to 0.34–0.48 at ×16.
+
+### 6. Are we determining the resolution, and the recognition of the hierarchy of the self-ordered data, using the ontology?
+
+**Before this work: resolution and flat recognition, not hierarchy.** Paper IV gives four sizes of a corpus and certified class counts. Paper V separates fixed-chord from chart-relative packing and runs held-out recognition of six flat classes. Nothing tested whether the data recover the depth structure of a known ontology.
+
+**Now measured on the whole eligible Schema.org 30.1 hierarchy**, live: 658 types below the six root families, embedded in the 2026-11-30 run, with primary-parent paths to depth 5 ([live-schema-hierarchy-2026-11-30.json](live-schema-hierarchy-2026-11-30.json)). The frame, lens and bandwidths are fitted on 404 references, and every test runs on all 658 items. Geometry is fitted without labels. Each reported Monte Carlo tail uses the stated restricted label-shuffle scheme and finite draw count.
+
+**Resolution, depth by depth.** Labels at depth $L$ are shuffled only within their depth-$(L-1)$ parent, and only pairs that share that parent are scored.
+
+| Level | Items | Within-parent pairs | Cosine $z$ | RBF ×4 $z$ | Lensed RBF ×4 $z$ | Adjusted $p$ (best) |
+|---|---|---|---|---|---|---|
+| depth 1 (root family) | 658 | 53,770 | 18.7 | 22.7 | 106.5 | 0.002 |
+| depth 2 within depth 1 | 658 | 7,432 | 7.7 | 13.5 | 40.6 | 0.002 |
+| depth 3 within depth 2 | 468 | 507 | 15.1 | 15.8 | 16.6 | 0.002 |
+| depth 4 within depth 3 | 154 | 20 | 1.8 | 1.3 | 1.6 | 0.074 |
+| depth 5 within depth 4 | 15 | 0 | — | — | — | — |
+
+**The resolved depth is 3.** The 96-item sample reached only depth 2 because it had too few pairs per parent. Depth 4 is not resolved, with 20 within-parent pairs, and depth 5 has none: these are sample limits of the vocabulary, not evidence that the levels are absent. The 0.002 entries sit at the permutation floor (499 draws), and the very large $z$ values come from very narrow nulls.
+
+**Recognition by the data's own trees.** Each tree is built without labels and compared with the ontology tree (lowest-common-ancestor depth) by the Pearson correlation over item pairs. The null permutes items, within each root family for the within-family test.
+
+| Data tree | All pairs $r$ | Within root family $r$ (null mean) | Within-family $z$ |
+|---|---|---|---|
+| Focal prefix code, $d=n^\star=8$ | 0.128 | 0.099 (−0.004) | 12.7 |
+| Focal prefix code, $d=12$ | 0.132 | 0.107 (−0.005) | 14.1 |
+| Average-linkage tree, cosine | 0.141 | 0.126 (−0.013) | 15.1 |
+| Average-linkage tree, RBF ×1 | 0.151 | 0.139 (−0.013) | 17.4 |
+| Average-linkage tree, RBF ×4 | 0.173 | 0.164 (−0.014) | 25.5 |
+| Average-linkage tree, lensed RBF ×4 | **0.286** | **0.248** (−0.008) | 42.5 |
+
+All twelve correlations reach the permutation floor ($p=0.005$, 199 draws). The deployed prefix tree recognizes the hierarchy below the root as well as across roots. A kernel tree recognizes more of it, and the lensed RBF tree recognizes the most: within root families its correlation is 2.5 times the prefix tree's.
+
+**Which data depth carries which ontology level.** The excess NMI of each focal prefix depth $d$ over a label-permutation null peaks at $d=5$ for depth 1 (0.215), at $d=3$ for depth 2 (0.134), at $d=3$ for depth 3 (0.052), and at $d=3$ for depth 4 (0.013). The leading bits carry the hierarchy, and later bits do not specialise in deeper levels. **The prefix order is not depth-aligned**: the frame's axes sort by variance, not by taxonomic depth. This is consistent with the kernel tree having higher observed correlation; it does not isolate the cause.
+
+**Lexical control.** 242 of the 658 definitions name an ancestor ("A type of CreativeWork…"). Without them (416 items), depth 3 is still resolved ($z=12.2$–$14.3$, adjusted $p=0.002$) and depth 4 still is not. The within-family recognition stays significant: $r=0.091$ for the prefix tree and $0.144$ for the RBF ×4 tree ($z=8.8$ and $19.8$). The [review rerun](review-validation-2026-11-30.json) also evaluates the lensed tree on the same 23,763 pairs: $r=0.24805$, $z=24.10$, $p=0.005$ (the permutation floor). The trees were built before filtering scored pairs; this does not remove other shared wording.
+
+**Held-out placement.** The recognition above is correlational. To make it a prediction, the protocol was frozen first ([PLACEMENT-PROTOCOL.md](PLACEMENT-PROTOCOL.md), commit `a016691`) and then run live ([live-schema-placement-2026-11-30.json](live-schema-placement-2026-11-30.json)). The 254 field embeddings were evaluated with reference labels and geometry. The primary endpoint also supplies each true parent, known-depth descent supplies the true stopping depth, and reference-tree routing uses neither. Each candidate subtree is scored by Paper V's class score, the mean kernel to its references, or by the native centroid cosine.
+
+*Level by level, given the true parent* (primary endpoint; null: reference labels permuted within each parent, 199 draws):
+
+| Level | Scored | Chance | Centroid cosine | RBF τ = 0.05 | Lensed RBF ×4 | RBF ×4 | Cosine mean |
+|---|---|---|---|---|---|---|---|
+| 1 (root family) | 254 | 16.7% | **80.7%** | 77.6% | 67.3% | 64.6% | 62.2% |
+| 2 within 1 | 222 | 3.7% | **73.4%** | 50.5% | 39.2% | 37.4% | 36.9% |
+| 3 within 2 | 67 | 16.0% | **88.1%** | 77.6% | 70.1% | 71.6% | 68.7% |
+| 4 within 3 | 3 | 27.8% | 2 of 3 | 2 of 3 | 2 of 3 | 2 of 3 | 2 of 3 |
+
+Every scorer at levels 1–3 sits at the permutation floor ($p=0.005$ after max-adjustment over the six scorers). Level 3 lost 9 items whose true subtree holds no reference and 1 with a single candidate. Level 4 has 3 scorable items and is not testable, as the protocol anticipated.
+
+*Known-depth descent, with no oracle parent:* the centroid scorer places 150 of 254 items under their full true ancestor path, against 6.3 expected by chance under the same known-depth protocol. It does not test inference of where to stop. The RBF at Paper V's τ places 117, the lensed RBF ×4 80, and the cosine mean 72.
+
+*Label-free reference trees:* descending the average-linkage tree built on references alone puts 128 of 254 items under their true parent with the lensed RBF ×4 tree. The native RBF ×4 tree places 96 and the cosine tree 84 (null about 15). The flat nearest reference does better than any tree descent: 156 with the lensed RBF and 155 with the native kernels.
+
+*Lexical control:* on the 154 field items whose definitions name no ancestor, the rates hold. Centroid accuracy is 81.8%, 67.9% and 87.2% at levels 1–3, 87 of 154 full paths are correct, and the lensed tree puts 84 under their true parent.
+
+**What placement adds.**
+
+1. **The hierarchy is recoverable for unseen items through depth 3.** About three scorable items in four reach the right child at each level when the true parent is supplied; this is not unconditional full-path accuracy.
+2. **Normalization is what separates the scorers.** The cosine mean $\frac1{n_c}\sum_r q^\top r=q^\top\mu_c$ and the centroid cosine $q^\top\mu_c/\lVert\mu_c\rVert$ point the same way; dividing by $\lVert\mu_c\rVert$ alone moves level 2 from 82 to 163 correct. An unnormalized mean kernel rewards tight subtrees whatever the query is. A sharp RBF (Paper V's τ = 0.05) partly compensates, because the mean is then dominated by the nearest members. The RKHS version of the centroid cosine is the normalized mean embedding, $\langle\varphi(q),\mu_c\rangle/\lVert\mu_c\rVert_{\mathcal H}=\overline{k}(q,R_c)/\sqrt{\overline{k}(R_c,R_c)}$. The [follow-up protocol](reciprocal/PLACEMENT.md) froze this endpoint before scoring it on the Q13 bank. For known-depth paths the normalized powered RBF placed 159/254, the unnormalized powered RBF 80/254, and the native centroid 150/254. The normalized powered scorer won 15 and lost 6 relative to the centroid. [Per-level tests and paired outcomes](reciprocal/placement.json) Paper V's Gibbs scorer has the same unnormalized form.
+3. **Among label-free trees the lens helps**, consistent with the correlational result, but greedy descent through a binary tree loses to the flat nearest reference.
+
+**What stays open.** Depth 4 needs a vocabulary with more siblings at that level. The 42 multi-parent types are scored against their first-listed parent only. References and field items share one vocabulary's authorship.
+
+## Prior art read for this PR
+
+**NVIDIA auto-ontology** (`db106c3b`, 30 Nov 2026) builds a governed semantic layer over SQL catalogs. A model proposes terms, foreign keys and SQL measures from profiled schema, humans certify them, and an agent answers through retrieve, run-SQL and submit tools. Embeddings (pgvector, `halfvec_cosine_ops` HNSW) serve retrieval and the merging of duplicate concepts. Merging is single-link clustering at cosine ≥ 0.90, gated by word containment of the names. Its own comment records why: at 0.85 nineteen technologies collapsed into one node, at 0.95 nothing merged, and short names of one type "embed close together because the embedding encodes the register… far more strongly than the identity." Three lessons carry over:
+
+1. A hand-set cosine threshold is a bandwidth chosen without a null. The replacement here is a reference-frozen median bandwidth with a permutation test.
+2. The register effect is measurable. On Onto-Explorer definitions, shared meaning dominates shared vocabulary at the cosine (concept $z=9.8$ against vocabulary $z=0.9$ among concept members), but the lens amplifies register ($0.9\to3.9$). Auto-ontology embeds names alone; these banks embed definitions.
+3. "Keep the embedding model the same for ingestion and queries" is the frame-freezing rule. The drift probe added here measures it: the PR #340 texts re-embedded today differ from the committed bank by at most $1.8\times10^{-4}$ per coordinate probe and $3.9\times10^{-4}$ in adjacent-pair cosine.
+
+Its pipeline contains no kernel mathematics, null model or hierarchy test. Its certification step plays the role that admission plays here.
+
+**drC's Onto-Explorer** curates 165 terms from 12 vocabularies, 10 cross-vocabulary concept groups and 42 overlap, complement and step-up relations between vocabularies. Its own matcher is keyword-based ("finds words, not meaning"). Embedding its definitions supplies the meaning-based counterpart measured above.
+
+## Questions 7 and 8 and their original protocol (2026-11-30)
+
+### 7. Are we using the Sierpinski-triangle measurements to identify the hierarchy?
+
+**The research flow tested these measurements and the Einstein gate was insufficient.** The repository image oracle also runs locally on the archived research classes. Its fit quality is reported below.
+
+- **The instruments.** The Sierpinski gasket and the solid triangle are the gold references of three tools:
+  - `tools/edge-standard`: the box-counting dimension $D$ of traced contours, the source of the taste `fractal_band` axis.
+  - `tools/spectral-standard`: the walk dimension $d_w$ from random walks, the spectral dimension $d_s$ from Laplacian eigenvalue counting, the Einstein gate $d_s=2D/d_w$, and a log-periodic staircase check. Its gold is the merged gasket graph, $V=(3^{n+1}+3)/2$.
+  - `tools/lens-standard`: aberration estimation and correction on gasket and triangle renders.
+- **How they reach a map.** The production hierarchy oracle (`POST /api/jev/corpus/oracle`) composes $D$, $d_w$ and the Einstein gate. Its mapped-corpus form rasterizes the $S^2$ centroids of D1 `map_classes` onto a 64 × 64 stereographic grid.
+- **What is missing.** Its own documentation calls these "hierarchy/fill detectors, not order detectors (order-blind at matched extent)". The local replay now supplies research class-centroid rasters to that measurement. Family-label evidence comes from the separate graph and placement tests.
+
+**Plan.**
+
+- **(a) Scale exponents of the embedding itself.** Build the reference $k$-nearest-neighbour graph in the ambient space (frozen $k$ and bandwidth). Measure $d_s$ by the spectral-standard series mode (eigenvalue counting of the graph Laplacian) and $d_w$ by its walk mode on the same pinned step ladder. Measure $D$ as the slope of the packing ladder in (b), then apply the Einstein gate. A self-similar hierarchy predicts a consistent triple and a log-periodic residual whose period matches the branching factor. The gasket triple is $D=\log3/\log2$, $d_w=\log5/\log2$, $d_s=2\log3/\log5$.
+- **(b) Recognition.** Compute the same exponents on each ontology subtree with enough references, and test whether they separate subtrees, under a null that shuffles subtree labels. Run the checked-in image oracle on the research classes before and after the ambient lens and report its verdict beside the ontology result.
+- **Kill condition.** If the Einstein gate fails or the exponents carry no subtree information beyond the null, the gasket measurements are recorded as fill detectors only and stay out of the hierarchy endpoint.
+
+### 8. Are we using the packing algorithms?
+
+**Yes.** The original tools supplied resolution counts. The packing-ladder experiment below subsequently tested their hierarchy signal. Greedy maximal packing at a chord $\varepsilon$ is used in four places:
+
+- **Paper IV:** $N(\varepsilon,n)$ and the four sizes, and the lens scan that chooses $s^\star$ by maximizing $N(0.095)$ (`point-map/lib/focal-point.mjs`).
+- **The deployed map:** `lensed_sphere_class`, from centres at chord 0.095.
+- **Paper V and PR #340:** fixed-chord against chart-relative packing (`occupancy`, `ontology-field/measure.py` `centers`).
+- **The radius diagnostics.**
+
+All of these use a single $\varepsilon$ or compare two. None reads a hierarchy from the ladder of packings.
+
+**Plan: the packing ladder.**
+
+- **The ladder.** Greedy packings at a geometric ladder of chords $\varepsilon_1>\dots>\varepsilon_m$, centres fitted on references in a fixed order, give a coarse-to-fine sequence of partitions: each item goes to its nearest centre.
+- **Level matching.** For each ontology level $L$, choose $\varepsilon_L$ on references alone as the chord whose packing count is closest to the number of level-$L$ nodes. Score field items by the NMI between their packing cell and their level-$L$ ancestor, against a label-permutation null. Also score them by placement, using the majority reference label of the cell.
+- **Two readouts.** The slope of $\log N(\varepsilon)$ against $\log(1/\varepsilon)$ over the ladder gives the box-counting (packing) dimension for (7a). Whether the packing cells nest across the ladder measures how hierarchical the packing itself is: the fraction of cells at $\varepsilon_{j+1}$ whose members fall in a single cell at $\varepsilon_j$.
+- **Comparison and controls.** Run it on the native and lensed charts, compare with the centroid scorer of question 6, and repeat the lexical-leak control.
+
+Order: (8) first, because it reuses the core functions and supplies $D$; then (7a); then (7b).
+
+### Results for question 8: the packing ladder (live, 2026-11-30)
+
+The run embedded the 658-type Schema.org bank live; the sandbox hash matches commit `82932f9` ([live-schema-packing-2026-11-30.json](live-schema-packing-2026-11-30.json)). Greedy packings of the 404 references at 16 chords from 1.4 down to 0.29 were measured on the native and lensed charts. Each field item is assigned to its nearest centre.
+
+- **The packing ladder carries the hierarchy.** At the chord whose centre count best matches each ontology level, packing cells share information with the field items' true ancestors beyond a label-permutation null at levels 1–3 on both charts:
+  - native $z=26.2$, $18.7$ and $13.9$;
+  - lensed $z=24.7$, $22.4$ and $16.8$;
+  - all at the floor $p=0.005$; level 4 has 5 items and is untestable.
+  - It holds without the definitions that name an ancestor: lensed $z=15.1$, $12.7$ and $7.9$.
+- **The lens makes the packing hierarchical.** Nesting is the share of finer cells whose references sit in a single coarser cell.
+  - Lensed chart: 0.76, then 0.96 and above, below chord 1.26.
+  - Native chart: 0.27, 0.32 and 0.66 through the coarse chords 1.13 to 0.83.
+  - Under the lens, coarse-to-fine packings form a near-tree.
+- **Majority-vote placement from packing cells trails the centroid scorer.** Lensed packing cells give 148/254 correct at level 1 and 131/222 at level 2, with no oracle parent. The centroid scorer reaches 205 and 163 given the true parent (question 6).
+  - The coarse end of the ladder is too sparse to match 6 root families: native jumps from 2 to 11 centres.
+  - Many depth-2 "nodes" are leaf types that count as their own node, which inflates the level-2 target (192).
+- **The packing dimension is chart-dependent.** The slope of $\log N$ against $\log(1/\varepsilon)$ is 2.84 native and 1.32 lensed. Any Einstein test in question 7 must therefore measure $D$, $d_w$ and $d_s$ on one frozen chart.
+
+Question 7 used this packing ladder and the graph measurements below. The [follow-up](reciprocal/geometry.json) supplies the family spectral-exponent null.
+
+### Results for question 7: graph exponents and the Einstein gate (live, 2026-11-30)
+
+Run: `tools/rbf-field/graphdim.mjs`, parameters frozen in commits `5e3864f` and `ee735fb` before the run. The walk ladder was cut to `[1,2,3,4,6,9,13,20]` before any live data, because the image ladder would sit past saturation on a graph this small. Live in the Cloudflare sandbox on the 658-type Schema.org bank (`bge-m3`, CLS pooling). The historical function-only hash `27986bd9…` matches `sandbox.mjs --hashes graph` at the recorded revision; a [review rerun](review-validation-2026-11-30.json) has the full analysis-payload digest. Output: [`live-schema-graphdim-2026-11-30.json`](live-schema-graphdim-2026-11-30.json).
+
+| Graph (lensed chart, $k=8$) | nodes | diameter | $d_l$ (ball growth) | $d_w$ (walks) | $d_s$ (eigenvalue counting) | Einstein gate |
+|---|---|---|---|---|---|---|
+| All 404 references | 404 | 5 (sampled) | not fittable (2 radii) | 1.51 ($r^2$ 0.987, 4 points) | 4.72 ($r^2$ 0.999) | insufficient |
+| Six root families | 21–153 | 2–4 (sampled) | not fittable (0–2 radii) | 1.56–7.58 where fittable (3 of 6; only CreativeWork reaches $r^2$ 0.98) | 4.38–4.95 | insufficient (all) |
+| Gasket gold (spectral-standard) | — | — | 1.585 | 2.322 | 1.365 | consistent |
+
+- **The sampled start distances show no usable scaling window.** Ball growth averages over 64 sampled starts, not every vertex. Ball growth gives two radii before saturation, too few for a slope. The walks saturate by about step 9, so the fitted $d_w$ of 1.51 describes the approach to saturation, not diffusion. Only eigenvalue counting yields a clean line, and its $d_s\approx4.7$ is far from the gasket's 1.37. Its reported range across families is 4.38–4.95; no inference about family separation follows from that range alone.
+- **Packing $D$ in the gate, as the plan said.** Using the lensed packing dimension from question 8 ($D=1.32$) gives $2D/d_w=1.74$, against $d_s=4.72$. That misses the tolerance of 0.10 by about 3. The comparison also mixes a chordal dimension with hop exponents, so it is reported but not leaned on.
+- **Recognition (b).** The per-family spread tests for $d_l$ and $d_w$ are unscorable; invalid draws are not counted as non-exceedances. The original report’s observed $d_s$ range of 4.38–4.95 is descriptive; no family null was run for $d_s$.
+- **Exploratory follow-up.** The [graph scaling study](GRAPH-SCALING.md) compares a fixed grid of neighbor graphs, computes exact diameter, and matches the spectral diffusion generator to the walk. Its screening result does not change admission to the hierarchy endpoint.
+
+**Local image oracle.** The repository’s `tools/spectral-standard/jev-spectral.js` composes edge-standard box counting, centroid walks and the Einstein comparison. The offline replay fed it eight rasters from the 404 Q13 references. Two were numerically consistent, four inconsistent and two insufficient. All eight carried low-confidence walk and spectral fits. Changing only the display zoom changed some verdicts; none of these images establishes hierarchy recognition. [Methods, exact code and replay](reciprocal/LOCAL-ORACLE.md) · [Raw verdicts](reciprocal/oracle/verdicts.json)
+
+**Family spectral null.** On the separate Q13 bank, the six-family standard deviation of the spectral exponent was 0.226 versus a shuffled mean of 0.510 (199 draws, upper-tail p = 0.93). This completes the missing spread test; low-quality fits and the absent scaling window still limit interpretation. [Estimates](reciprocal/geometry.json)
+
+**Verdict, under the kill condition set in the plan:** on this embedding, the Sierpinski/Einstein measurements do not identify the hierarchy. The gate is insufficient on this graph because there is no usable scaling window. Family separation is not established or ruled out. Record them as fill detectors only and keep them out of the hierarchy endpoint. The hierarchy is identified by the kernel and packing measurements (questions 6 and 8): label-shuffle z of 12–26, depth 3 resolved, 150 of 254 full held-out paths placed with true depth supplied.
+
+### 9. Can we export the post-lens patterns, keep their labels and recover the source?
+
+S10 already defines focal, bit and lensed-sphere classes. Question 8 recomputes packing assignments after lensing and summarizes their hierarchy signal. It does not return those assignments as a source-addressable inventory. S13 now exports paired native and lensed inventories with reference votes, held-out memberships, source ontology paths and nearest-reference IDs.
+
+The live test found 217 lensed patterns across all 658 definitions. The 254 held-out terms occupied 114 patterns and 151 received the correct reference-voted root family. The native figures were 120 and 145. Some labels improved and others regressed. Exact source recovery requires the source index. A 64-response profile recovered the exact lensed reference neighbour in 134/254 cases.
+
+[Measurement and interpretation](READOUT.md) · [Named post-lens pattern list](post-lens-patterns.jsonl) · [Paired native/lensed catalogue and run provenance](live-schema-readout.json)
+
+### 10. Can we generate a definition from the embedding alone?
+
+The [decoder experiment](DECODER.md) takes either a full embedding or its 64 calibrated lensed kernel readings, projects it to a learned continuous prefix and generates tokens with a causal transformer. The two-stage alternative predicts ordered vocabulary and sends only those hints to a Workers AI language model. Held-out source text and IDs are withheld from both generators.
+
+Across the first 32 held-out definitions, direct decoding reached mean BGE-M3 cosine 0.670 with its source, compared with 0.480 after shifting the input assignments. The 64-reading decoder reached 0.598 against 0.477. Neither recovered any source definition verbatim. Each exported description carries its source ID and a separate question 9 record with the original ontology path, post-lens pattern and reference-voted family. A generated phrase can change the identity even when its structure is recognizable. [Per-definition generations and aggregate measurements](live-decoder.json)
+
+### 11. Does applying the lens improve direct decoding?
+
+The [paired native and lensed decoder experiment](DECODER-ABLATION.md) holds the source vectors, reference split, training budget and decoder architecture fixed. It measures the change in held-out text reconstruction when the powered lens precedes the reference PCA.
+
+Across three paired seeds and all 254 held-out definitions, the powered lens raised mean source-to-generation cosine by 0.00673 (native 0.66633, lensed 0.67307). The paired 95% interval spans −0.00018 to +0.01360. A semantic decoding advantage remains unresolved. [Measured results](decoder-ablation-summary.json)
+
+### 12. What survives the full trip from the hypersphere through the decoder and back?
+
+Read the [criteria, equations and measured results](FULL-CIRCLE.md) alongside the [Papers I–V citation catalog](../../citations/README.md). S3 retains the paying focal prefix. S6 fits an item-addressed curve. S5 and S9 expose the PC spheres and signed lobe probes. S14 generates text and S15 measures that text in the original reference frame. Joint recovery requires a gain in fixed-chord resolution and a paired held-out recognition gain whose interval clears zero. Source-label lookup alone cannot satisfy that endpoint.
+
+On the original held-out bank, ambient fixed-chord packing rises from 13 to 187 and correct family votes from 145 to 151. After generating text and sending it back through BGE-M3, packing rises from 11 to 188 but correct votes go from 129 to 127. The returned powered readout recovers 60 of 254 original patterns. This closes the loop with a measured negative result for the joint criterion. [Round-trip evidence](returned-sphere.json)
+
+At a matched 40-token budget, each PC sphere alone gave lower text-reconstruction cosine than the 48-coordinate decoder (0.579 for PC1–3 and 0.558 for PC4–6, against 0.669). Use the PC spheres as angular readouts and keep the 48-coordinate value identified as a decoder design choice. The 256-token fit covers all reference targets in this bank. [Chart comparison](decoder-chart-scores.json) · [Token coverage](decoder-budget.json)
+
+### 13. Does a wider decoder input improve the returned text?
+
+The [width experiment](DECODER-WIDTH.md) compares the existing 48 reference PCs with 96, 192, every numerically supported PC, and all 1,024 ambient channels. It uses the Q12 powered lens and 256-token decoder. The [run artifacts](width/) contain the actual generated definitions and term-level measurements as each arm finishes.
+
+All 1,024 powered ambient channels gave mean held-out source cosine 0.6448, versus 0.6603 with 48 PCs (paired difference -0.0155, 95% interval [-0.0283, -0.0028]). Full-input mean cosine was lower on this split. Returned powered family recognition was 116/254 versus 126/254. [Complete width sweep](width/summary.json)
+
+### 14. Which relationship survives a change of coordinates?
+
+The seven-tab ratio workbook supplies a known-answer control for S13–S15. Signed log balance recovered dominance on 70/70 withheld rows, while the invertible scale-and-balance readout retained all 70 distinct inputs and correctly predicted dominance from a neighbor on 64/70. For actual returned text, all 1,024 channels produced fewer copies of other training definitions than 48 PCs (10/254 versus 33/254). Neither arm reproduced the complete defining proposition in the 24-term audit. Measure the relation of interest separately from geometric resolution. [Calibration, semantic audit and replay](ratios-review/REPORT.md)
+
+### 15. Do the 8, 12 and 24 reciprocal directions survive the lens and decoder?
+
+**S0 supplies the target.** On the real projective line, exchanging homogeneous coordinates $[A:B]\mapsto[B:A]$ exchanges zero and infinity and fixes $q=\pm1$. The workbook uses $A,B>0$ and $q=B/A$. A swap therefore changes $r=\log_2 q$ to $-r$ and preserves $\log_2(AB)$. For $(1,8)\leftrightarrow(8,1)$ the expected readings are $+3$ and $-3$. The equality probe $(1,1)$ stays at zero. This projective reflection specifies the answer used at scoring time. The transformation applied to each embedding at S4 is the chart dilation above. [Coxeter, *Projective Geometry*, §2.5](https://link.springer.com/book/9780387406237) · [Goldman, *Geometric Structures on Manifolds*, §2.5.1](https://www.math.tau.ac.il/~barakw/translation_surfaces/goldman_geometric_structures.pdf#page=88)
+
+| Stage | What passes to the next stage | What Q15 measured |
+|---|---|---|
+| S4 numeric control | Encode $\log_2 A$ and $\log_2 B$ on two known chart axes, apply the checkpoint lens, undo its known power and read $\log_2 B-\log_2 A$ on those axes. | All 70 workbook signs recovered, including equality. This control has calibrated axes. |
+| S1 → S4 → S13 | Independently embed the two wordings, then read each probe against frozen references. The paired follow-up additionally supplies both swapped partners and their common strength. | Independent powered queries recovered magnitude on 6/6 non-equal probes and direction on 3/6. Joint assignment recovered the swap at all three strengths in both native and powered space. |
+| S14 → S15 → S12 | Generate text from the full vector or the 64 landmark readings. Score its explicit comparison, then re-embed and score the paired assignment again. | Each arm emitted 0/7 explicit comparisons and recovered 0/3 complete paired assignments on return. |
+
+The signed comparison was readable before generation when the paired readout had both partners. The projective identity defines that comparison exactly. Its persistence in language is an empirical question answered by the generated strings and returned-vector assignments. [Per-strength measurements](reciprocal/REPORT.md) · [Paired assignment margins](reciprocal/paired-assignment.json) · [Verbatim generations](reciprocal/generations.json)
+
+### 16. Can a signed reciprocal reading identify the larger side after generation and re-embedding?
+
+At S13 form one score per query, $S=\log_2(\overline{k}_{B>A}/\overline{k}_{A>B})$, using three frozen references per side and the S4 Gaussian kernel at $\gamma=10$. S14 generates text through either a native or powered full-width decoder, directly or from 64 landmark readings. At S15, independently re-embed each generated string and apply both readout charts to the same vector. The query enters the scorer without a partner or supplied strength. The equality probe checks bias separately.
+
+On fresh Cloudflare vectors both original readouts predicted B for every unequal probe (3/6 signs, 0/3 complete swaps). The strongest returned combination, native decoder via 64 readings and powered readout, recovered 5/6 signs and both swaps at 12 and 24. At 8 it produced identical texts. The same returns scored in the native chart gave 3/6 and 0/3. For direct powered-decoder returns the native readout recovered one swap and the powered readout recovered zero. No generated text explicitly stated the comparison. Across eight common reference-label assignments, two yielded a best return score of at least five. Signed reference support can recover particular directions on this bank. Reliable single-query recovery and faithful verbal comparison remain open. [Crossed comparison and controls](reciprocal/signed/REPORT.md) · [Per-probe readings](reciprocal/signed/readings.csv)

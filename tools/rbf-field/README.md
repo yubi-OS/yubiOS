@@ -1,0 +1,57 @@
+# rbf-field
+
+The five-paper data flow with RBF kernels at each stage, measured on live embeddings only. [Data flow](../../papers/data/rbf-field/DATAFLOW.md) · [RBF mathematics](../../papers/data/rbf-field/RBF.md) · [Results](../../papers/data/rbf-field/README.md)
+
+The original live runs acquire embeddings from Cloudflare Workers AI. Q13 also supports offline replay. Its [input archive](../../papers/data/rbf-field/width/bge-m3-bank.zip) includes 658 ordered Schema.org definitions, labels and float32 BGE-M3 vectors. Its [returned-vector archive](../../papers/data/rbf-field/width/returned-vectors.zip) contains the independently embedded decoder outputs. See the [pinned Schema.org 30.1 CSV](https://github.com/schemaorg/schemaorg/blob/b997b3eafe57ecf1ffafee06ab64287732668dcf/data/releases/30.1/schemaorg-current-https-types.csv) and the definitions' [CC BY-SA 3.0 license](https://creativecommons.org/licenses/by-sa/3.0/). Q14 uses a seven-sheet arithmetic fixture.
+
+| File | Role |
+|---|---|
+| `scaling.mjs` | Exploratory graph sensitivity grid, exact component diameter, stationary MSD, and matched normalized-Laplacian heat trace. Use `sandbox.mjs scale` or `run.mjs scale`. |
+| `hierarchy.mjs` | Question 6: block-subspace reference frame, depth-by-depth resolution within parents, the data's own trees (focal prefix code and RBF average linkage) against the ontology's LCA tree, a prefix-depth × ontology-level NMI map, and a lexical-leakage control. |
+| `placement.mjs` | Held-out placement per [PLACEMENT-PROTOCOL.md](../../papers/data/rbf-field/PLACEMENT-PROTOCOL.md): level-wise placement given the true parent, known-depth greedy paths, and descent through label-free reference trees against the flat nearest reference. |
+| `core.mjs` | Pure, dependency-free mathematics: exact reference PCA, the Paper V lens, chordal RBF kernels with frozen median-heuristic bandwidths, kernel group tests with label-shuffle nulls and max-z adjustment, hierarchy alignment, effective dimension, the focal ladder, the point-map placement and atom (chordal, kernel and MMD readings), and an extrinsic curve on $S^{D-1}$. |
+| `sources.mjs` | Live sources and bank builders: PR #340's Schema.org manifest (hash-checked) with primary-parent paths from the pinned Schema.org 30.1 CSV (hash-checked), and the Onto-Explorer curated terms read from the page without evaluating its code. |
+| `run.mjs` | Node runner with your own Workers AI credentials. |
+| `sandbox.mjs` | Emits the same code as one function for the Cloudflare API sandbox (the Cloudflare MCP `execute` tool), which fetches through Browser Rendering and embeds on the connected account. |
+
+## Current research replay
+
+Run the [offline Q7 oracle](../../papers/data/rbf-field/reciprocal/LOCAL-ORACLE.md) and [full PR replay](../../papers/data/rbf-field/reciprocal/REPORT.md) from the archived bank. Live inference is limited to Cloudflare embeddings and Clef/Clairic. Earlier acquisition and hosted-writer drivers document the historical experiments.
+
+## Historical acquisition commands
+
+With an account ID and an API token that can call Workers AI:
+
+```sh
+CLOUDFLARE_ACCOUNT_ID=... CLOUDFLARE_API_TOKEN=... node tools/rbf-field/run.mjs schema --out /tmp/schema.json
+CLOUDFLARE_ACCOUNT_ID=... CLOUDFLARE_API_TOKEN=... node tools/rbf-field/run.mjs onto --out /tmp/onto.json
+CLOUDFLARE_ACCOUNT_ID=... CLOUDFLARE_API_TOKEN=... node tools/rbf-field/run.mjs tree --out /tmp/tree.json
+CLOUDFLARE_ACCOUNT_ID=... CLOUDFLARE_API_TOKEN=... node tools/rbf-field/run.mjs place --out /tmp/place.json
+```
+
+`--drift papers/data/ontology-field/vectors.npy` (schema only) compares today's vectors with PR #340's bank.
+
+Without a token, from a session connected to the Cloudflare MCP server:
+
+```sh
+node tools/rbf-field/sandbox.mjs tree 499 > /tmp/sandbox.js   # or schema|onto|both|place; paste as the execute tool's code
+node tools/rbf-field/sandbox.mjs --hashes tree                # digests the sandbox must report
+```
+
+The sandbox forbids `eval`, so the function sources are pasted verbatim. Its report includes `function_sha256`, the SHA-256 of every function's source text. The per-function display digests are shortened; `function_sha256.all` is a full function-text digest, not a run identity. For new runs verify `payload_sha256` against the emitted inner `payload` arrow function, starting at `async () => {` just after `const payload = ` and ending at its closing brace. This covers constants, input/model routing and the embedded run arguments, but does not identify the hosted model revision or certify provider responses. The receipt also records mode, permutation count, default seed and source/input digests. Write `\u` escapes as plain code (for example `String.fromCharCode(160)`): an escaped character can be decoded in transit and change the hash without changing behaviour. That happened once during this study, and the run was repeated.
+
+## What the checks are
+
+- Lens: every lensed vector has unit norm (largest error is reported).
+- Frame: largest eigen-residual of the Jacobi decomposition.
+- Kernel equivalences: the squared-distance statistic equals twice the cosine statistic on the unit sphere; the kernel argmax atom equals the chordal argmin atom; the minimum kernel delta is zero.
+- Composition: the joint MMD reduction is reported beside the sum of single-item reductions.
+- Provenance: manifest text hashes, the Schema.org CSV hash, the Onto-Explorer content hash, batch shapes and pooling, and the embedding time.
+
+The Onto-Explorer definitions belong to that site and the Schema.org definitions are CC BY-SA 3.0. Neither text is stored here; only hashes and measurements are.
+
+Question 9 adds the `readout` mode to both runners. It emits the native and powered class inventories and compares exact and compressed nearest-reference retrieval. The [readout guide](../../papers/data/rbf-field/READOUT.md) includes commands for exporting named memberships, finding gained or lost labels, and resolving original definitions by verified source ID.
+
+Question 10 adds a trained [prefix decoder and outline generator](../../papers/data/rbf-field/DECODER.md). Single-input inference accepts a JSON array of 1,024 embedding coordinates or 64 calibrated kernel readings. Evaluation re-embeds generated strings and compares them with the matching and cyclically reassigned sources.
+
+[Q15 reciprocal live acquisition, offline decoder replay and curve checks](../../papers/data/rbf-field/reciprocal/REPORT.md) · [Answers and evidence for all 15 questions](../../papers/data/rbf-field/QUESTION-AUDIT.md)

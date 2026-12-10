@@ -1,0 +1,425 @@
+{
+  "implementation": "tools/spectral-standard/jev-spectral.js#handleOracleRequest",
+  "mode": "local grayscale",
+  "bank_sha256": "5b7b4f109c2b0cdf7ca75e94f137b83e4b12853d0fd97405baae64ac4f87639d",
+  "walkers": 64,
+  "seed": 42,
+  "runs": [
+    {
+      "file": "native-q9-0.78.gray",
+      "sha256": "0f07f16b4ba11d3193d1f243a3f68ac3b4b7e34a0fabba620ec2079cefe86445",
+      "status": 200,
+      "verdict": "inconsistent",
+      "traced_components": 7,
+      "walk_graph_components": 1,
+      "measurement": {
+        "pipeline": "hierarchy-oracle-v1",
+        "edge_standard": {
+          "D": 1.5283281742019805,
+          "r2": 0.9708885271859227,
+          "symmetry_present": {
+            "score": 0.1585365853658537,
+            "axis": "diag1"
+          },
+          "meta": {
+            "pipeline": "edge-standard-v1",
+            "chosen_threshold": 1,
+            "achieved_coverage": 0.356201171875,
+            "n_components_traced": 7,
+            "traced_pixels": 328,
+            "w": 64,
+            "h": 64,
+            "under_inked": false
+          }
+        },
+        "spectral": {
+          "d_w": 12.51947781954571,
+          "d_w_r2": 0.7865622044148323,
+          "alpha_msd": 0.15975107179610573,
+          "d_s_return": 0.6782734867291279,
+          "d_s_return_r2": 0.5985488349350039,
+          "n_components": 1,
+          "n_edges": 376,
+          "walkers": 64,
+          "seed": 42,
+          "msd_metric": "euclidean",
+          "low_confidence": {
+            "d_w": true,
+            "d_s": true
+          }
+        },
+        "einstein": {
+          "d_s": 0.6782734867291279,
+          "two_D_over_d_w": 0.24415206388495178,
+          "delta": 0.4341214228441761,
+          "verdict": "inconsistent"
+        },
+        "run_id": "local-0f07f16b4ba11d3193d1f243a3f68ac3b4b7e34a0fabba620ec2079cefe86445"
+      }
+    },
+    {
+      "file": "native-q9-1.38.gray",
+      "sha256": "1830c0b7fc69f9e25fb57618426d3ba908d1998300929aa7c4a05a8ddb2a99f6",
+      "status": 200,
+      "verdict": "inconsistent",
+      "traced_components": 6,
+      "walk_graph_components": 1,
+      "measurement": {
+        "pipeline": "hierarchy-oracle-v1",
+        "edge_standard": {
+          "D": 1.6211682223144395,
+          "r2": 0.9711274582332862,
+          "symmetry_present": {
+            "score": 0.15068493150684936,
+            "axis": "diag2"
+          },
+          "meta": {
+            "pipeline": "edge-standard-v1",
+            "chosen_threshold": 1,
+            "achieved_coverage": 0.50927734375,
+            "n_components_traced": 6,
+            "traced_pixels": 438,
+            "w": 64,
+            "h": 64,
+            "under_inked": false
+          }
+        },
+        "spectral": {
+          "d_w": 4.682836797813175,
+          "d_w_r2": 0.9451173996217149,
+          "alpha_msd": 0.4270915443677163,
+          "d_s_return": 0.5379121896555291,
+          "d_s_return_r2": 0.23102708826893342,
+          "n_components": 1,
+          "n_edges": 535,
+          "walkers": 64,
+          "seed": 42,
+          "msd_metric": "euclidean",
+          "low_confidence": {
+            "d_w": true,
+            "d_s": true
+          }
+        },
+        "einstein": {
+          "d_s": 0.5379121896555291,
+          "two_D_over_d_w": 0.6923872397481392,
+          "delta": -0.1544750500926101,
+          "verdict": "inconsistent"
+        },
+        "run_id": "local-1830c0b7fc69f9e25fb57618426d3ba908d1998300929aa7c4a05a8ddb2a99f6"
+      }
+    },
+    {
+      "file": "native-map_classes-0.78.gray",
+      "sha256": "00974f258cfb1e79a48a1665189fb4951b7d5a7523dbf86f13bdd36b03364926",
+      "status": 200,
+      "verdict": "inconsistent",
+      "traced_components": 7,
+      "walk_graph_components": 1,
+      "measurement": {
+        "pipeline": "hierarchy-oracle-v1",
+        "edge_standard": {
+          "D": 1.5673171275130386,
+          "r2": 0.971598094680631,
+          "symmetry_present": {
+            "score": 0.19191919191919193,
+            "axis": "horizontal"
+          },
+          "meta": {
+            "pipeline": "edge-standard-v1",
+            "chosen_threshold": 1,
+            "achieved_coverage": 0.551513671875,
+            "n_components_traced": 7,
+            "traced_pixels": 396,
+            "w": 64,
+            "h": 64,
+            "under_inked": false
+          }
+        },
+        "spectral": {
+          "d_w": 5.2499612124342185,
+          "d_w_r2": 0.9758896836779999,
+          "alpha_msd": 0.38095519549041995,
+          "d_s_return": 0.790956092526737,
+          "d_s_return_r2": 0.8329078348002814,
+          "n_components": 1,
+          "n_edges": 460,
+          "walkers": 64,
+          "seed": 42,
+          "msd_metric": "euclidean",
+          "low_confidence": {
+            "d_w": true,
+            "d_s": true
+          }
+        },
+        "einstein": {
+          "d_s": 0.790956092526737,
+          "two_D_over_d_w": 0.5970776027072131,
+          "delta": 0.19387848981952394,
+          "verdict": "inconsistent"
+        },
+        "run_id": "local-00974f258cfb1e79a48a1665189fb4951b7d5a7523dbf86f13bdd36b03364926"
+      }
+    },
+    {
+      "file": "native-map_classes-1.38.gray",
+      "sha256": "0d537a2912814c96f35b1a0aeb80e05eb6ecc155a8d546a789528b033615a822",
+      "status": 200,
+      "verdict": "consistent",
+      "traced_components": 4,
+      "walk_graph_components": 1,
+      "measurement": {
+        "pipeline": "hierarchy-oracle-v1",
+        "edge_standard": {
+          "D": 1.54140060282552,
+          "r2": 0.9577183296021105,
+          "symmetry_present": {
+            "score": 0.21287128712871284,
+            "axis": "diag1"
+          },
+          "meta": {
+            "pipeline": "edge-standard-v1",
+            "chosen_threshold": 1,
+            "achieved_coverage": 0.728271484375,
+            "n_components_traced": 4,
+            "traced_pixels": 404,
+            "w": 64,
+            "h": 64,
+            "under_inked": false
+          }
+        },
+        "spectral": {
+          "d_w": 5.206273448633733,
+          "d_w_r2": 0.8993290027918366,
+          "alpha_msd": 0.3841519312676237,
+          "d_s_return": 0.6646178474938013,
+          "d_s_return_r2": 0.5655319032126856,
+          "n_components": 1,
+          "n_edges": 436,
+          "walkers": 64,
+          "seed": 42,
+          "msd_metric": "euclidean",
+          "low_confidence": {
+            "d_w": true,
+            "d_s": true
+          }
+        },
+        "einstein": {
+          "d_s": 0.6646178474938013,
+          "two_D_over_d_w": 0.5921320184325028,
+          "delta": 0.07248582906129841,
+          "verdict": "consistent"
+        },
+        "run_id": "local-0d537a2912814c96f35b1a0aeb80e05eb6ecc155a8d546a789528b033615a822"
+      }
+    },
+    {
+      "file": "powered-q9-0.78.gray",
+      "sha256": "6271be587cbfa6a43b682413dff4486d0965f60fda90699bf9413c5175b50204",
+      "status": 200,
+      "verdict": "insufficient",
+      "traced_components": 13,
+      "walk_graph_components": 1,
+      "measurement": {
+        "pipeline": "hierarchy-oracle-v1",
+        "edge_standard": {
+          "D": 1.5623650915362368,
+          "r2": 0.9601692421760731,
+          "symmetry_present": {
+            "score": 0.11989795918367352,
+            "axis": "diag2"
+          },
+          "meta": {
+            "pipeline": "edge-standard-v1",
+            "chosen_threshold": 1,
+            "achieved_coverage": 0.369873046875,
+            "n_components_traced": 13,
+            "traced_pixels": 392,
+            "w": 64,
+            "h": 64,
+            "under_inked": false
+          }
+        },
+        "spectral": {
+          "d_w": 8.360665265827791,
+          "d_w_r2": 0.9232763737368893,
+          "alpha_msd": 0.23921541365548016,
+          "d_s_return": null,
+          "d_s_return_r2": 0.011595682340577965,
+          "n_components": 1,
+          "n_edges": 433,
+          "walkers": 64,
+          "seed": 42,
+          "msd_metric": "euclidean",
+          "low_confidence": {
+            "d_w": true,
+            "d_s": true
+          }
+        },
+        "einstein": {
+          "d_s": null,
+          "two_D_over_d_w": null,
+          "delta": null,
+          "verdict": "insufficient"
+        },
+        "run_id": "local-6271be587cbfa6a43b682413dff4486d0965f60fda90699bf9413c5175b50204"
+      }
+    },
+    {
+      "file": "powered-q9-1.38.gray",
+      "sha256": "351d80d7a8dd465a5a1890eae8784d94042dc1bc033930264d7a02cb0a58626b",
+      "status": 200,
+      "verdict": "consistent",
+      "traced_components": 15,
+      "walk_graph_components": 1,
+      "measurement": {
+        "pipeline": "hierarchy-oracle-v1",
+        "edge_standard": {
+          "D": 1.6869537727009625,
+          "r2": 0.972852105807403,
+          "symmetry_present": {
+            "score": 0.16479400749063666,
+            "axis": "diag2"
+          },
+          "meta": {
+            "pipeline": "edge-standard-v1",
+            "chosen_threshold": 1,
+            "achieved_coverage": 0.469970703125,
+            "n_components_traced": 15,
+            "traced_pixels": 534,
+            "w": 64,
+            "h": 64,
+            "under_inked": false
+          }
+        },
+        "spectral": {
+          "d_w": 5.353901368707926,
+          "d_w_r2": 0.890535591835885,
+          "alpha_msd": 0.37355936582796373,
+          "d_s_return": 0.6766688958165635,
+          "d_s_return_r2": 0.650999542367061,
+          "n_components": 1,
+          "n_edges": 577,
+          "walkers": 64,
+          "seed": 42,
+          "msd_metric": "euclidean",
+          "low_confidence": {
+            "d_w": true,
+            "d_s": true
+          }
+        },
+        "einstein": {
+          "d_s": 0.6766688958165635,
+          "two_D_over_d_w": 0.6301773815112625,
+          "delta": 0.046491514305301074,
+          "verdict": "consistent"
+        },
+        "run_id": "local-351d80d7a8dd465a5a1890eae8784d94042dc1bc033930264d7a02cb0a58626b"
+      }
+    },
+    {
+      "file": "powered-map_classes-0.78.gray",
+      "sha256": "3ee778a97da971b2df51d4f43962f3c979f4be65eae0cd6863c14227b7bb9e92",
+      "status": 200,
+      "verdict": "insufficient",
+      "traced_components": 7,
+      "walk_graph_components": 1,
+      "measurement": {
+        "pipeline": "hierarchy-oracle-v1",
+        "edge_standard": {
+          "D": 1.53257305257737,
+          "r2": 0.9642101037013336,
+          "symmetry_present": {
+            "score": 0.12957746478873244,
+            "axis": "vertical"
+          },
+          "meta": {
+            "pipeline": "edge-standard-v1",
+            "chosen_threshold": 1,
+            "achieved_coverage": 0.5283203125,
+            "n_components_traced": 7,
+            "traced_pixels": 355,
+            "w": 64,
+            "h": 64,
+            "under_inked": false
+          }
+        },
+        "spectral": {
+          "d_w": 6.399132215894039,
+          "d_w_r2": 0.8783836901230584,
+          "alpha_msd": 0.31254237801688783,
+          "d_s_return": null,
+          "d_s_return_r2": 0,
+          "n_components": 1,
+          "n_edges": 403,
+          "walkers": 64,
+          "seed": 42,
+          "msd_metric": "euclidean",
+          "low_confidence": {
+            "d_w": true,
+            "d_s": true
+          }
+        },
+        "einstein": {
+          "d_s": null,
+          "two_D_over_d_w": null,
+          "delta": null,
+          "verdict": "insufficient"
+        },
+        "run_id": "local-3ee778a97da971b2df51d4f43962f3c979f4be65eae0cd6863c14227b7bb9e92"
+      }
+    },
+    {
+      "file": "powered-map_classes-1.38.gray",
+      "sha256": "46fd3d414c7ae41df6002f274884fa354c10897c2ea2db177ba1f1b692599b34",
+      "status": 200,
+      "verdict": "inconsistent",
+      "traced_components": 5,
+      "walk_graph_components": 1,
+      "measurement": {
+        "pipeline": "hierarchy-oracle-v1",
+        "edge_standard": {
+          "D": 1.645290186805375,
+          "r2": 0.9690395816258878,
+          "symmetry_present": {
+            "score": 0.23326959847036333,
+            "axis": "vertical"
+          },
+          "meta": {
+            "pipeline": "edge-standard-v1",
+            "chosen_threshold": 1,
+            "achieved_coverage": 0.7197265625,
+            "n_components_traced": 5,
+            "traced_pixels": 523,
+            "w": 64,
+            "h": 64,
+            "under_inked": false
+          }
+        },
+        "spectral": {
+          "d_w": 3.5957007141973043,
+          "d_w_r2": 0.8876405298603518,
+          "alpha_msd": 0.5562198188806922,
+          "d_s_return": 0.6830442668806772,
+          "d_s_return_r2": 0.4327626877173963,
+          "n_components": 1,
+          "n_edges": 620,
+          "walkers": 64,
+          "seed": 42,
+          "msd_metric": "euclidean",
+          "low_confidence": {
+            "d_w": true,
+            "d_s": true
+          }
+        },
+        "einstein": {
+          "d_s": 0.6830442668806772,
+          "two_D_over_d_w": 0.9151430097110659,
+          "delta": -0.23209874283038867,
+          "verdict": "inconsistent"
+        },
+        "run_id": "local-46fd3d414c7ae41df6002f274884fa354c10897c2ea2db177ba1f1b692599b34"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "sha256": "fd722e9779b7aaeb50c85299d45cf5c61454bb40b1799d0988aef6df464ea7ad",
+  "power": 1.0,
+  "seed": 34210,
+  "training_references": 404,
+  "coordinates": 1024,
+  "token_limit": 256,
+  "inference_torch": "2.15.0+cpu",
+  "numpy": "2.3.5",
+  "source_sha256": "9da68941ca502a3214ed46a2e00a7b8618077abd20b663b1170f98221ed84699"
+}

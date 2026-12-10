@@ -1,0 +1,85 @@
+{
+  "bank_sha256": "5b7b4f109c2b0cdf7ca75e94f137b83e4b12853d0fd97405baae64ac4f87639d",
+  "curve": {
+    "native": {
+      "held_out": 254,
+      "pc1_pc2_variance_share": 0.11985355869964523,
+      "rbf_chord": 0.7286104887622172,
+      "rank_one_chord": 0.7318345785653085,
+      "permuted_mean_chord": 0.7831462062048794,
+      "address_p": 0.001,
+      "p_adjusted": 0.002,
+      "original_family_correct": 145,
+      "curve_family_correct": 94,
+      "same_pattern": 13,
+      "focal_depth": 8,
+      "source_prefix_correct": 135,
+      "fitted_prefix_correct": 96,
+      "projection_mean_error": {
+        "plane12": 0.142186395833869,
+        "plane34": 0.14127071965781818,
+        "sphere123": 0.7797798748415741,
+        "sphere456": 1.240729433235597
+      }
+    },
+    "powered": {
+      "held_out": 254,
+      "pc1_pc2_variance_share": 0.12020284346099673,
+      "rbf_chord": 1.228384703435977,
+      "rank_one_chord": 1.2463261716369507,
+      "permuted_mean_chord": 1.4013093470743605,
+      "address_p": 0.001,
+      "p_adjusted": 0.002,
+      "original_family_correct": 151,
+      "curve_family_correct": 88,
+      "same_pattern": 5,
+      "focal_depth": 8,
+      "source_prefix_correct": 137,
+      "fitted_prefix_correct": 51,
+      "projection_mean_error": {
+        "plane12": 0.6568049993396377,
+        "plane34": 0.295153788457815,
+        "sphere123": 0.8334195011259576,
+        "sphere456": 1.2246996835165425
+      }
+    }
+  },
+  "spectral_spread": {
+    "by_family": {
+      "Action": {
+        "component": 62,
+        "ds": 4.721932450158003,
+        "r2": 0.9922820947494622
+      },
+      "CreativeWork": {
+        "component": 101,
+        "ds": 4.419539466734325,
+        "r2": 0.9919462235545969
+      },
+      "Event": {
+        "component": 21,
+        "ds": 4.378180499548131,
+        "r2": 0.9450227817954212
+      },
+      "Intangible": {
+        "component": 153,
+        "ds": 4.725893058474162,
+        "r2": 0.9954136727226136
+      },
+      "Organization": {
+        "component": 41,
+        "ds": 4.455558421933244,
+        "r2": 0.971291384259417
+      },
+      "Place": {
+        "component": 26,
+        "ds": 4.949184018944766,
+        "r2": 0.9641712174714911
+      }
+    },
+    "sd": 0.22576884147395818,
+    "draws": 199,
+    "null_mean": 0.5098020569589494,
+    "p": 0.93
+  }
+}

@@ -1,0 +1,1247 @@
+{
+ "n": 96,
+ "references": 48,
+ "field": 48,
+ "identities": {
+  "lens_unit_norm_max_error": 1.6653e-15,
+  "frame_eigen_residual": 8.9928e-15
+ },
+ "lens_power": 2.4823,
+ "reference_pc_share": [
+  0.10667,
+  0.074487,
+  0.059313,
+  0.052362,
+  0.045297,
+  0.040595
+ ],
+ "median_heuristic_gamma": {
+  "native ambient": 0.50638,
+  "native PC1-2 plane": 3.9473,
+  "native PC1-3 sphere": 0.23361,
+  "powered ambient": 0.24078,
+  "powered PC1-2 plane": 1.843,
+  "powered PC1-3 sphere": 0.24781
+ },
+ "partitions": {
+  "root family (PR #340 endpoint, field items)": {
+   "pairs": 1128,
+   "within_pairs": 168,
+   "linear": {
+    "T": 0.058645,
+    "null_mean": -0.00012594,
+    "z": 12.091,
+    "p": 0.001,
+    "p_max_adjusted": 0.001
+   },
+   "sqdist": {
+    "T": 0.11729,
+    "null_mean": -0.00025187,
+    "z": 12.091,
+    "p": 0.001,
+    "p_max_adjusted": 0.001
+   },
+   "rbf": [
+    {
+     "kernel": "native ambient rbf x0.25",
+     "T": 0.013401,
+     "null_mean": -2.8896e-05,
+     "z": 12.174,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native ambient rbf x1",
+     "T": 0.03955,
+     "null_mean": -8.6496e-05,
+     "z": 12.393,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native ambient rbf x4",
+     "T": 0.049575,
+     "null_mean": -0.00011851,
+     "z": 12.716,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native ambient rbf x16",
+     "T": 0.0050733,
+     "null_mean": -2.6535e-05,
+     "z": 7.1597,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native PC1-2 plane rbf x0.25",
+     "T": 0.0245,
+     "null_mean": -0.00031588,
+     "z": 5.6068,
+     "p": 0.002,
+     "p_max_adjusted": 0.002
+    },
+    {
+     "kernel": "native PC1-2 plane rbf x1",
+     "T": 0.061432,
+     "null_mean": -0.0008189,
+     "z": 5.2458,
+     "p": 0.002,
+     "p_max_adjusted": 0.002
+    },
+    {
+     "kernel": "native PC1-2 plane rbf x4",
+     "T": 0.079613,
+     "null_mean": -0.0011201,
+     "z": 4.183,
+     "p": 0.004,
+     "p_max_adjusted": 0.005
+    },
+    {
+     "kernel": "native PC1-2 plane rbf x16",
+     "T": 0.07024,
+     "null_mean": -0.00044725,
+     "z": 3.768,
+     "p": 0.002,
+     "p_max_adjusted": 0.01
+    },
+    {
+     "kernel": "native PC1-3 sphere rbf x0.25",
+     "T": 0.031285,
+     "null_mean": -0.00033583,
+     "z": 6.3797,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native PC1-3 sphere rbf x1",
+     "T": 0.091923,
+     "null_mean": -0.0010013,
+     "z": 6.4732,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native PC1-3 sphere rbf x4",
+     "T": 0.13913,
+     "null_mean": -0.0015232,
+     "z": 6.6495,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native PC1-3 sphere rbf x16",
+     "T": 0.086835,
+     "null_mean": -0.00068371,
+     "z": 6.1179,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered ambient rbf x0.25",
+     "T": 0.013994,
+     "null_mean": -3.2784e-05,
+     "z": 12.379,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered ambient rbf x1",
+     "T": 0.040845,
+     "null_mean": -9.4263e-05,
+     "z": 12.508,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered ambient rbf x4",
+     "T": 0.04862,
+     "null_mean": -0.00011111,
+     "z": 12.666,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered ambient rbf x16",
+     "T": 0.0040466,
+     "null_mean": -2.1324e-05,
+     "z": 6.6815,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered PC1-2 plane rbf x0.25",
+     "T": 0.026709,
+     "null_mean": -0.0003327,
+     "z": 5.9585,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered PC1-2 plane rbf x1",
+     "T": 0.063647,
+     "null_mean": -0.00084177,
+     "z": 5.4849,
+     "p": 0.001,
+     "p_max_adjusted": 0.002
+    },
+    {
+     "kernel": "powered PC1-2 plane rbf x4",
+     "T": 0.078328,
+     "null_mean": -0.0011737,
+     "z": 4.1956,
+     "p": 0.003,
+     "p_max_adjusted": 0.005
+    },
+    {
+     "kernel": "powered PC1-2 plane rbf x16",
+     "T": 0.066792,
+     "null_mean": -0.0004922,
+     "z": 3.5958,
+     "p": 0.002,
+     "p_max_adjusted": 0.01
+    },
+    {
+     "kernel": "powered PC1-3 sphere rbf x0.25",
+     "T": 0.042937,
+     "null_mean": -0.00040779,
+     "z": 9.2402,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered PC1-3 sphere rbf x1",
+     "T": 0.12665,
+     "null_mean": -0.0011963,
+     "z": 9.4665,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered PC1-3 sphere rbf x4",
+     "T": 0.18991,
+     "null_mean": -0.0017641,
+     "z": 9.4282,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered PC1-3 sphere rbf x16",
+     "T": 0.10851,
+     "null_mean": -0.00083516,
+     "z": 7.1479,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native ambient rbf Paper V tau=0.05",
+     "T": 0.0026968,
+     "null_mean": -1.795e-05,
+     "z": 5.7049,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered ambient rbf Paper V tau=0.05",
+     "T": 0.00013616,
+     "null_mean": -1.8386e-06,
+     "z": 2.7655,
+     "p": 0.001,
+     "p_max_adjusted": 0.065
+    }
+   ],
+   "gap_decomposition_native_ambient": {
+    "gap": 0.11729,
+    "centroid_term": 0.22259,
+    "dispersion_term": -0.1053
+   }
+  },
+  "depth 2 within depth 1 (all items)": {
+   "pairs": 720,
+   "within_pairs": 59,
+   "linear": {
+    "T": 0.056792,
+    "null_mean": -0.017531,
+    "z": 6.2031,
+    "p": 0.001,
+    "p_max_adjusted": 0.002
+   },
+   "sqdist": {
+    "T": 0.11358,
+    "null_mean": -0.035062,
+    "z": 6.2031,
+    "p": 0.001,
+    "p_max_adjusted": 0.002
+   },
+   "rbf": [
+    {
+     "kernel": "native ambient rbf x0.25",
+     "T": 0.013188,
+     "null_mean": -0.0040703,
+     "z": 6.3405,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native ambient rbf x1",
+     "T": 0.040746,
+     "null_mean": -0.012612,
+     "z": 6.7471,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native ambient rbf x4",
+     "T": 0.059554,
+     "null_mean": -0.019434,
+     "z": 8.1481,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native ambient rbf x16",
+     "T": 0.0092348,
+     "null_mean": -0.0039799,
+     "z": 7.0811,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native PC1-2 plane rbf x0.25",
+     "T": 0.025442,
+     "null_mean": 0.0064738,
+     "z": 2.0329,
+     "p": 0.026,
+     "p_max_adjusted": 0.194
+    },
+    {
+     "kernel": "native PC1-2 plane rbf x1",
+     "T": 0.080541,
+     "null_mean": 0.017327,
+     "z": 2.3257,
+     "p": 0.011,
+     "p_max_adjusted": 0.142
+    },
+    {
+     "kernel": "native PC1-2 plane rbf x4",
+     "T": 0.14448,
+     "null_mean": 0.019898,
+     "z": 2.8208,
+     "p": 0.006,
+     "p_max_adjusted": 0.096
+    },
+    {
+     "kernel": "native PC1-2 plane rbf x16",
+     "T": 0.093311,
+     "null_mean": 0.0023456,
+     "z": 2.4433,
+     "p": 0.013,
+     "p_max_adjusted": 0.125
+    },
+    {
+     "kernel": "native PC1-3 sphere rbf x0.25",
+     "T": 0.015258,
+     "null_mean": 0.0016507,
+     "z": 1.994,
+     "p": 0.027,
+     "p_max_adjusted": 0.204
+    },
+    {
+     "kernel": "native PC1-3 sphere rbf x1",
+     "T": 0.053916,
+     "null_mean": 0.0038979,
+     "z": 2.4056,
+     "p": 0.015,
+     "p_max_adjusted": 0.129
+    },
+    {
+     "kernel": "native PC1-3 sphere rbf x4",
+     "T": 0.13136,
+     "null_mean": 0.00045927,
+     "z": 3.5585,
+     "p": 0.001,
+     "p_max_adjusted": 0.019
+    },
+    {
+     "kernel": "native PC1-3 sphere rbf x16",
+     "T": 0.13685,
+     "null_mean": -0.011419,
+     "z": 4.494,
+     "p": 0.001,
+     "p_max_adjusted": 0.01
+    },
+    {
+     "kernel": "powered ambient rbf x0.25",
+     "T": 0.01814,
+     "null_mean": -0.0016342,
+     "z": 9.4646,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered ambient rbf x1",
+     "T": 0.055456,
+     "null_mean": -0.0053599,
+     "z": 9.6797,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered ambient rbf x4",
+     "T": 0.078927,
+     "null_mean": -0.0097056,
+     "z": 10.287,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered ambient rbf x16",
+     "T": 0.012054,
+     "null_mean": -0.0021501,
+     "z": 7.8567,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered PC1-2 plane rbf x0.25",
+     "T": 0.031482,
+     "null_mean": 0.010085,
+     "z": 2.5806,
+     "p": 0.005,
+     "p_max_adjusted": 0.11
+    },
+    {
+     "kernel": "powered PC1-2 plane rbf x1",
+     "T": 0.094884,
+     "null_mean": 0.026256,
+     "z": 2.7578,
+     "p": 0.003,
+     "p_max_adjusted": 0.098
+    },
+    {
+     "kernel": "powered PC1-2 plane rbf x4",
+     "T": 0.16243,
+     "null_mean": 0.029041,
+     "z": 3.1182,
+     "p": 0.001,
+     "p_max_adjusted": 0.032
+    },
+    {
+     "kernel": "powered PC1-2 plane rbf x16",
+     "T": 0.11258,
+     "null_mean": 0.0078123,
+     "z": 2.8072,
+     "p": 0.006,
+     "p_max_adjusted": 0.096
+    },
+    {
+     "kernel": "powered PC1-3 sphere rbf x0.25",
+     "T": 0.016306,
+     "null_mean": 0.0098955,
+     "z": 0.83745,
+     "p": 0.187,
+     "p_max_adjusted": 0.599
+    },
+    {
+     "kernel": "powered PC1-3 sphere rbf x1",
+     "T": 0.057893,
+     "null_mean": 0.027462,
+     "z": 1.2928,
+     "p": 0.107,
+     "p_max_adjusted": 0.422
+    },
+    {
+     "kernel": "powered PC1-3 sphere rbf x4",
+     "T": 0.14784,
+     "null_mean": 0.031296,
+     "z": 2.7846,
+     "p": 0.008,
+     "p_max_adjusted": 0.096
+    },
+    {
+     "kernel": "powered PC1-3 sphere rbf x16",
+     "T": 0.16548,
+     "null_mean": 0.0015195,
+     "z": 4.6044,
+     "p": 0.001,
+     "p_max_adjusted": 0.009
+    },
+    {
+     "kernel": "native ambient rbf Paper V tau=0.05",
+     "T": 0.0056732,
+     "null_mean": -0.0023236,
+     "z": 6.312,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered ambient rbf Paper V tau=0.05",
+     "T": 0.0008704,
+     "null_mean": -6.3185e-05,
+     "z": 5.4107,
+     "p": 0.001,
+     "p_max_adjusted": 0.002
+    }
+   ],
+   "gap_decomposition_native_ambient_unstratified": {
+    "gap": 0.2249,
+    "centroid_term": 0.73894,
+    "dispersion_term": -0.51403
+   },
+   "note": "The decomposition ignores the strata: it is the unstratified gap over the same items, so it differs from sqdist.T, which counts only pairs inside one stratum."
+  },
+  "depth 3 within depth 2 (all items)": {
+   "pairs": 47,
+   "within_pairs": 8,
+   "linear": {
+    "T": 0.095495,
+    "null_mean": 0.064558,
+    "z": 1.6293,
+    "p": 0.028,
+    "p_max_adjusted": 0.284
+   },
+   "sqdist": {
+    "T": 0.19099,
+    "null_mean": 0.12912,
+    "z": 1.6293,
+    "p": 0.028,
+    "p_max_adjusted": 0.284
+   },
+   "rbf": [
+    {
+     "kernel": "native ambient rbf x0.25",
+     "T": 0.021618,
+     "null_mean": 0.01439,
+     "z": 1.6321,
+     "p": 0.028,
+     "p_max_adjusted": 0.284
+    },
+    {
+     "kernel": "native ambient rbf x1",
+     "T": 0.06182,
+     "null_mean": 0.039078,
+     "z": 1.6409,
+     "p": 0.028,
+     "p_max_adjusted": 0.284
+    },
+    {
+     "kernel": "native ambient rbf x4",
+     "T": 0.063574,
+     "null_mean": 0.028177,
+     "z": 1.6813,
+     "p": 0.058,
+     "p_max_adjusted": 0.284
+    },
+    {
+     "kernel": "native ambient rbf x16",
+     "T": -0.007854,
+     "null_mean": -0.012115,
+     "z": 1.905,
+     "p": 0.058,
+     "p_max_adjusted": 0.186
+    },
+    {
+     "kernel": "native PC1-2 plane rbf x0.25",
+     "T": 0.022839,
+     "null_mean": 0.026192,
+     "z": -0.48989,
+     "p": 0.655,
+     "p_max_adjusted": 0.929
+    },
+    {
+     "kernel": "native PC1-2 plane rbf x1",
+     "T": 0.058735,
+     "null_mean": 0.070429,
+     "z": -0.47598,
+     "p": 0.655,
+     "p_max_adjusted": 0.929
+    },
+    {
+     "kernel": "native PC1-2 plane rbf x4",
+     "T": 0.055288,
+     "null_mean": 0.082817,
+     "z": -0.41627,
+     "p": 0.655,
+     "p_max_adjusted": 0.929
+    },
+    {
+     "kernel": "native PC1-2 plane rbf x16",
+     "T": 0.00032732,
+     "null_mean": 0.013205,
+     "z": -0.14566,
+     "p": 0.491,
+     "p_max_adjusted": 0.803
+    },
+    {
+     "kernel": "native PC1-3 sphere rbf x0.25",
+     "T": 0.04025,
+     "null_mean": 0.041915,
+     "z": -0.43662,
+     "p": 0.521,
+     "p_max_adjusted": 0.929
+    },
+    {
+     "kernel": "native PC1-3 sphere rbf x1",
+     "T": 0.12109,
+     "null_mean": 0.12723,
+     "z": -0.43155,
+     "p": 0.521,
+     "p_max_adjusted": 0.929
+    },
+    {
+     "kernel": "native PC1-3 sphere rbf x4",
+     "T": 0.18806,
+     "null_mean": 0.20615,
+     "z": -0.4138,
+     "p": 0.593,
+     "p_max_adjusted": 0.929
+    },
+    {
+     "kernel": "native PC1-3 sphere rbf x16",
+     "T": 0.084141,
+     "null_mean": 0.11314,
+     "z": -0.38034,
+     "p": 0.685,
+     "p_max_adjusted": 0.929
+    },
+    {
+     "kernel": "powered ambient rbf x0.25",
+     "T": 0.013744,
+     "null_mean": 0.0056354,
+     "z": 1.8198,
+     "p": 0.028,
+     "p_max_adjusted": 0.221
+    },
+    {
+     "kernel": "powered ambient rbf x1",
+     "T": 0.040423,
+     "null_mean": 0.014854,
+     "z": 1.8373,
+     "p": 0.028,
+     "p_max_adjusted": 0.221
+    },
+    {
+     "kernel": "powered ambient rbf x4",
+     "T": 0.045723,
+     "null_mean": 0.0051741,
+     "z": 1.9174,
+     "p": 0.028,
+     "p_max_adjusted": 0.186
+    },
+    {
+     "kernel": "powered ambient rbf x16",
+     "T": -0.0065441,
+     "null_mean": -0.012664,
+     "z": 2.2706,
+     "p": 0.058,
+     "p_max_adjusted": 0.12
+    },
+    {
+     "kernel": "powered PC1-2 plane rbf x0.25",
+     "T": 0.014574,
+     "null_mean": 0.01801,
+     "z": -0.49024,
+     "p": 0.655,
+     "p_max_adjusted": 0.929
+    },
+    {
+     "kernel": "powered PC1-2 plane rbf x1",
+     "T": 0.038637,
+     "null_mean": 0.05063,
+     "z": -0.47801,
+     "p": 0.655,
+     "p_max_adjusted": 0.929
+    },
+    {
+     "kernel": "powered PC1-2 plane rbf x4",
+     "T": 0.033503,
+     "null_mean": 0.062211,
+     "z": -0.42783,
+     "p": 0.655,
+     "p_max_adjusted": 0.929
+    },
+    {
+     "kernel": "powered PC1-2 plane rbf x16",
+     "T": -0.016078,
+     "null_mean": 0.0027343,
+     "z": -0.21043,
+     "p": 0.557,
+     "p_max_adjusted": 0.846
+    },
+    {
+     "kernel": "powered PC1-3 sphere rbf x0.25",
+     "T": 0.033366,
+     "null_mean": 0.034317,
+     "z": -0.2467,
+     "p": 0.521,
+     "p_max_adjusted": 0.846
+    },
+    {
+     "kernel": "powered PC1-3 sphere rbf x1",
+     "T": 0.097816,
+     "null_mean": 0.10129,
+     "z": -0.24333,
+     "p": 0.521,
+     "p_max_adjusted": 0.846
+    },
+    {
+     "kernel": "powered PC1-3 sphere rbf x4",
+     "T": 0.13474,
+     "null_mean": 0.14474,
+     "z": -0.23602,
+     "p": 0.521,
+     "p_max_adjusted": 0.846
+    },
+    {
+     "kernel": "powered PC1-3 sphere rbf x16",
+     "T": 0.032664,
+     "null_mean": 0.05252,
+     "z": -0.29416,
+     "p": 0.619,
+     "p_max_adjusted": 0.846
+    },
+    {
+     "kernel": "native ambient rbf Paper V tau=0.05",
+     "T": -0.0074013,
+     "null_mean": -0.0093189,
+     "z": 1.9772,
+     "p": 0.088,
+     "p_max_adjusted": 0.186
+    },
+    {
+     "kernel": "powered ambient rbf Paper V tau=0.05",
+     "T": -0.0013212,
+     "null_mean": -0.0013764,
+     "z": 2.396,
+     "p": 0.09,
+     "p_max_adjusted": 0.09
+    }
+   ],
+   "gap_decomposition_native_ambient_unstratified": {
+    "gap": 0.39919,
+    "centroid_term": 0.94173,
+    "dispersion_term": -0.54253
+   },
+   "note": "The decomposition ignores the strata: it is the unstratified gap over the same items, so it differs from sqdist.T, which counts only pairs inside one stratum."
+  },
+  "depth 4 within depth 3 (all items)": {
+   "status": "no within or no between pairs"
+  }
+ },
+ "chart_alignment_with_native_ambient": {
+  "native ambient": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "native PC1-2 plane": [
+   0.64157,
+   0.63109,
+   0.51068,
+   0.40535
+  ],
+  "native PC1-3 sphere": [
+   0.65226,
+   0.63773,
+   0.55201,
+   0.4821
+  ],
+  "powered ambient": [
+   0.99238,
+   0.99529,
+   0.99851,
+   0.99958
+  ],
+  "powered PC1-2 plane": [
+   0.6399,
+   0.63128,
+   0.50964,
+   0.40355
+  ],
+  "powered PC1-3 sphere": [
+   0.63037,
+   0.62493,
+   0.55071,
+   0.46516
+  ]
+ },
+ "hierarchy_alignment": [
+  {
+   "kernel": "linear (cosine)",
+   "alignment": 0.61535,
+   "null_mean": 0.32286,
+   "z": 29.169,
+   "p": 0.001,
+   "p_max_adjusted": 0.001
+  },
+  {
+   "kernel": "native ambient rbf x0.25",
+   "alignment": 0.6214,
+   "null_mean": 0.33244,
+   "z": 29.345,
+   "p": 0.001,
+   "p_max_adjusted": 0.001
+  },
+  {
+   "kernel": "native ambient rbf x1",
+   "alignment": 0.63656,
+   "null_mean": 0.36081,
+   "z": 29.786,
+   "p": 0.001,
+   "p_max_adjusted": 0.001
+  },
+  {
+   "kernel": "native ambient rbf x4",
+   "alignment": 0.648,
+   "null_mean": 0.45267,
+   "z": 30.035,
+   "p": 0.001,
+   "p_max_adjusted": 0.001
+  },
+  {
+   "kernel": "native ambient rbf x16",
+   "alignment": 0.54313,
+   "null_mean": 0.52237,
+   "z": 17.546,
+   "p": 0.001,
+   "p_max_adjusted": 0.001
+  },
+  {
+   "kernel": "powered ambient rbf x0.25",
+   "alignment": 0.61604,
+   "null_mean": 0.32583,
+   "z": 28.961,
+   "p": 0.001,
+   "p_max_adjusted": 0.001
+  },
+  {
+   "kernel": "powered ambient rbf x1",
+   "alignment": 0.63207,
+   "null_mean": 0.35575,
+   "z": 29.382,
+   "p": 0.001,
+   "p_max_adjusted": 0.001
+  },
+  {
+   "kernel": "powered ambient rbf x4",
+   "alignment": 0.64779,
+   "null_mean": 0.4555,
+   "z": 30.082,
+   "p": 0.001,
+   "p_max_adjusted": 0.001
+  },
+  {
+   "kernel": "powered ambient rbf x16",
+   "alignment": 0.5397,
+   "null_mean": 0.52317,
+   "z": 17.474,
+   "p": 0.001,
+   "p_max_adjusted": 0.001
+  }
+ ],
+ "effective_dimension": [
+  {
+   "gamma_multiplier": 1,
+   "lambdas": [
+    0.1,
+    0.01,
+    0.001
+   ],
+   "observed": [
+    4.2456,
+    19.907,
+    41.011
+   ],
+   "null": [
+    {
+     "mean": 4.3851,
+     "sd": 0.00040212
+    },
+    {
+     "mean": 21.895,
+     "sd": 0.0068435
+    },
+    {
+     "mean": 42.721,
+     "sd": 0.0053708
+    }
+   ],
+   "z": [
+    -346.95,
+    -290.42,
+    -318.34
+   ]
+  },
+  {
+   "gamma_multiplier": 4,
+   "lambdas": [
+    0.1,
+    0.01,
+    0.001
+   ],
+   "observed": [
+    7.5562,
+    30.091,
+    45.188
+   ],
+   "null": [
+    {
+     "mean": 7.7546,
+     "sd": 0.00061893
+    },
+    {
+     "mean": 31.081,
+     "sd": 0.0022158
+    },
+    {
+     "mean": 45.5,
+     "sd": 0.00062653
+    }
+   ],
+   "z": [
+    -320.63,
+    -446.94,
+    -499.17
+   ]
+  }
+ ],
+ "focal": {
+  "prefix_counts": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   27,
+   39
+  ],
+  "gains": [
+   1,
+   1,
+   1,
+   1,
+   0.75489,
+   0.53051
+  ],
+  "n_star": 6
+ },
+ "atoms": {
+  "median_chord2_ref": 1.3177,
+  "items": 48,
+  "improving": 41,
+  "min_delta_chord": 0,
+  "sum_delta_chord": 21.948,
+  "kernels": [
+   {
+    "gamma_multiplier": 0.25,
+    "gamma": 0.094861,
+    "argmax_agrees_with_chordal_argmin": 48,
+    "min_delta_kernel": 0,
+    "sum_delta_kernel": 2.4264,
+    "mean_rkhs_step2": 0.10899,
+    "mmd2_before": 0.032644,
+    "mmd2_reduction_joint": 0.02987,
+    "mmd2_reduction_sum_of_singles": 0.045043,
+    "interaction": -0.015173
+   },
+   {
+    "gamma_multiplier": 1,
+    "gamma": 0.37944,
+    "argmax_agrees_with_chordal_argmin": 48,
+    "min_delta_kernel": 0,
+    "sum_delta_kernel": 8.2093,
+    "mean_rkhs_step2": 0.3914,
+    "mmd2_before": 0.14851,
+    "mmd2_reduction_joint": 0.13271,
+    "mmd2_reduction_sum_of_singles": 0.19813,
+    "interaction": -0.065426
+   },
+   {
+    "gamma_multiplier": 4,
+    "gamma": 1.5178,
+    "argmax_agrees_with_chordal_argmin": 48,
+    "min_delta_kernel": 0,
+    "sum_delta_kernel": 18.463,
+    "mean_rkhs_step2": 1.0659,
+    "mmd2_before": 0.52638,
+    "mmd2_reduction_joint": 0.4348,
+    "mmd2_reduction_sum_of_singles": 0.6269,
+    "interaction": -0.19209
+   }
+  ]
+ },
+ "sphere_curve": {
+  "mean_direction": 0.74088,
+  "pca_geodesic": 0.71181,
+  "clipped": 0,
+  "kernel_curve": [
+   {
+    "h": 0.05,
+    "residual": 0.71763
+   },
+   {
+    "h": 0.1,
+    "residual": 0.70393
+   },
+   {
+    "h": 0.2,
+    "residual": 0.70542
+   }
+  ]
+ },
+ "bank": "schema.org (PR #340 manifest)",
+ "provenance": {
+  "manifest_sha256": "df4f2ff6b35395912f7bc70a59f695850b259bce8db281bafd97508ed85b284d",
+  "csv_sha256": "27c98363f5a79c269f936f15d2d02eaaf1808750d96e9ed2f3e583f6845760d0",
+  "urls": [
+   "https://raw.githubusercontent.com/yubi-OS/yubiOS/main/papers/data/ontology-field/definitions.jsonl",
+   "https://raw.githubusercontent.com/schemaorg/schemaorg/b997b3eafe57ecf1ffafee06ab64287732668dcf/data/releases/30.1/schemaorg-current-https-types.csv"
+  ],
+  "model": "@cf/baai/bge-m3",
+  "embedded_utc": "2026-11-30T16:32:43.123Z",
+  "batches": [
+   {
+    "start": 0,
+    "shape": [
+     24,
+     1024
+    ],
+    "pooling": "cls"
+   },
+   {
+    "start": 24,
+    "shape": [
+     24,
+     1024
+    ],
+    "pooling": "cls"
+   },
+   {
+    "start": 48,
+    "shape": [
+     24,
+     1024
+    ],
+    "pooling": "cls"
+   },
+   {
+    "start": 72,
+    "shape": [
+     24,
+     1024
+    ],
+    "pooling": "cls"
+   }
+  ],
+  "texts_sha256": "188e850371482fceb9ab7442283674613c4320e0a3c1fdcd83ae585fbe99f600",
+  "code": {
+   "commit": "fd73315",
+   "function_sha256_all": "e3b15ca497d019f3a7b328ee8d9d652d8c35cbf58debf6f88b8a3a09618acb04",
+   "runner": "Cloudflare API sandbox (tools/rbf-field/sandbox.mjs both 999)"
+  }
+ },
+ "drift_probe": {
+  "first_coordinate": [
+   -0.037689,
+   -0.031342,
+   -0.045197,
+   -0.029373,
+   0.003426,
+   -0.032837,
+   -0.034912,
+   -0.052856,
+   -0.049988,
+   -0.000222,
+   -0.067566,
+   0.006638,
+   0.002432,
+   -0.031342,
+   -0.009735,
+   -0.027222,
+   -0.035553,
+   -0.029312,
+   -0.043213,
+   -0.034851,
+   0.020248,
+   -0.036743,
+   -0.028,
+   0.000155,
+   -0.005466,
+   -0.028152,
+   -0.037109,
+   -0.060852,
+   0.008308,
+   -0.012932,
+   -0.020615,
+   -0.052429,
+   -0.004654,
+   0.017029,
+   0.009506,
+   -0.00798,
+   0.007813,
+   -0.027786,
+   -0.00481,
+   -0.017029,
+   -0.004707,
+   0.009918,
+   -0.002237,
+   0.015854,
+   0.020752,
+   0.015778,
+   -0.009354,
+   -0.019104,
+   -0.051819,
+   -0.033264,
+   -0.019424,
+   0.001773,
+   -0.041077,
+   -0.016479,
+   -0.040497,
+   -0.036987,
+   -0.01532,
+   -0.044983,
+   -0.031021,
+   -0.069702,
+   -0.037354,
+   0.007988,
+   -0.05603,
+   -0.01738,
+   0.016235,
+   -0.031174,
+   -0.035706,
+   -0.029068,
+   0.003929,
+   -0.031555,
+   -0.000535,
+   -0.001717,
+   -0.035339,
+   -0.010391,
+   -0.022308,
+   0.001416,
+   0.024765,
+   -0.001878,
+   -0.032745,
+   0.000323,
+   0.029556,
+   0.006115,
+   0.01152,
+   0.007015,
+   0.00198,
+   0.033447,
+   0.016998,
+   -0.029602,
+   0.019852,
+   0.005119,
+   -0.000778,
+   0.023315,
+   0.035583,
+   0.025253,
+   0.024796,
+   -0.009598
+  ],
+  "adjacent_cosine": [
+   0.60643,
+   0.56342,
+   0.61171,
+   0.6579,
+   0.64201,
+   0.55672,
+   0.6385,
+   0.91165,
+   0.73856,
+   0.71345,
+   0.59776,
+   0.71885,
+   0.58606,
+   0.69753,
+   0.64706,
+   0.4426,
+   0.59555,
+   0.6238,
+   0.53125,
+   0.58683,
+   0.4502,
+   0.49746,
+   0.45345,
+   0.52179,
+   0.61471,
+   0.50819,
+   0.3512,
+   0.53989,
+   0.452,
+   0.44816,
+   0.44976,
+   0.44883,
+   0.55077,
+   0.49429,
+   0.67847,
+   0.64104,
+   0.58586,
+   0.62065,
+   0.83955,
+   0.794,
+   0.85143,
+   0.68571,
+   0.53368,
+   0.60216,
+   0.91451,
+   0.87623,
+   0.63873,
+   0.43937,
+   0.43082,
+   0.57394,
+   0.60779,
+   0.64571,
+   0.45021,
+   0.54961,
+   0.46786,
+   0.47712,
+   0.39637,
+   0.44789,
+   0.65374,
+   0.44059,
+   0.50928,
+   0.5014,
+   0.56197,
+   0.5665,
+   0.49047,
+   0.58253,
+   0.49612,
+   0.51262,
+   0.51255,
+   0.57768,
+   0.79924,
+   0.44206,
+   0.47604,
+   0.70198,
+   0.60447,
+   0.58321,
+   0.60981,
+   0.66284,
+   0.55828,
+   0.54289,
+   0.63687,
+   0.73083,
+   0.6472,
+   0.47739,
+   0.70502,
+   0.47071,
+   0.60918,
+   0.6479,
+   0.57833,
+   0.70298,
+   0.61124,
+   0.73892,
+   0.64047,
+   0.5482,
+   0.5512
+  ]
+ },
+ "drift_vs_pr340_bank": {
+  "max_abs_first_coordinate_difference": 0.00018275000000000236,
+  "max_abs_adjacent_cosine_difference": 0.0003945661776495468,
+  "reference": "papers/data/ontology-field/vectors.npy (PR #340), read only for this comparison"
+ }
+}
