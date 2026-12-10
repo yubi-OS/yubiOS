@@ -109,7 +109,7 @@ jobs:
       credentials:
         username: 0mniteck42
         password: ${{ secrets.DOCKER }}
-      image: docker://dhi.io/debian-base@sha256:c0157ccf600227f3f7dd2e58136f4b924f32292773284d13496913ca43fd3258 # trixie-debian13-dev — auto-resolves to ${{ matrix.arch }}
+      image: docker://dhi.io/debian-base@sha256:88e81eebaedfebdb241100cbbdf393aa5841fed895fdbd386720d733d6c66d23 # trixie-debian13-dev — auto-resolves to ${{ matrix.arch }}
     steps:
       - name: Install git for checkout and reproducibility
         run: |
@@ -277,7 +277,7 @@ jobs:
             -v /run/yubios-hsm:/run/yubios-hsm \
             -v "$PWD:/work" \
             -w /work \
-            "dhi.io/debian-base@sha256:c0157ccf600227f3f7dd2e58136f4b924f32292773284d13496913ca43fd3258" \
+            "dhi.io/debian-base@sha256:88e81eebaedfebdb241100cbbdf393aa5841fed895fdbd386720d733d6c66d23" \
             bash -c '
               set -euo pipefail
               apt-get update -qq
@@ -355,7 +355,7 @@ jobs:
       credentials:
         username: 0mniteck42
         password: ${{ secrets.DOCKER }}
-      image: docker://dhi.io/debian-base@sha256:c0157ccf600227f3f7dd2e58136f4b924f32292773284d13496913ca43fd3258 # trixie-debian13-dev
+      image: docker://dhi.io/debian-base@sha256:88e81eebaedfebdb241100cbbdf393aa5841fed895fdbd386720d733d6c66d23 # trixie-debian13-dev
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 — see PINNED.md
