@@ -1,5 +1,7 @@
 # rbf-field
 
+**Applied tool** · [Route text or vectors and open an offline review dashboard](ROUTING.md). Run `python tools/rbf-field/route.py --demo --out review.html` from the repository root. [Q17 results and limits](../../papers/data/rbf-field/applied/REPORT.md).
+
 The five-paper data flow with RBF kernels at each stage, measured on live embeddings only. [Data flow](../../papers/data/rbf-field/DATAFLOW.md) · [RBF mathematics](../../papers/data/rbf-field/RBF.md) · [Results](../../papers/data/rbf-field/README.md)
 
 The original live runs acquire embeddings from Cloudflare Workers AI. Q13 also supports offline replay. Its [input archive](../../papers/data/rbf-field/width/bge-m3-bank.zip) includes 658 ordered Schema.org definitions, labels and float32 BGE-M3 vectors. Its [returned-vector archive](../../papers/data/rbf-field/width/returned-vectors.zip) contains the independently embedded decoder outputs. See the [pinned Schema.org 30.1 CSV](https://github.com/schemaorg/schemaorg/blob/b997b3eafe57ecf1ffafee06ab64287732668dcf/data/releases/30.1/schemaorg-current-https-types.csv) and the definitions' [CC BY-SA 3.0 license](https://creativecommons.org/licenses/by-sa/3.0/). Q14 uses a seven-sheet arithmetic fixture.

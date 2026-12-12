@@ -1,10 +1,12 @@
 # RBF field study: the five-paper data flow on live embeddings
 
-30 November 2026. [Plan](PLAN.md) · [Data flow and all 16 questions](DATAFLOW.md) · [RBF mathematics](RBF.md) · [Sources](SOURCES.md) · [Instrument](../../../tools/rbf-field/README.md)
+30 November 2026. [Plan](PLAN.md) · [Data flow and all 17 questions](DATAFLOW.md) · [RBF mathematics](RBF.md) · [Sources](SOURCES.md) · [Instrument](../../../tools/rbf-field/README.md)
+
+**Start here for new data.** [Review a batch of descriptions or BGE-M3 vectors](../../../tools/rbf-field/ROUTING.md). [Q17](applied/REPORT.md) compares 254 field terms with a fresh 15-input test through both decoders.
 
 The [final visual report (PDF)](final-report.pdf) and its [standalone HTML source](final-report.html) follow the five-paper experiment from the source embeddings through text generation and back to the sphere. The [signed reciprocal follow-up](reciprocal/signed/REPORT.md) extends the visual report with Q16. The [question audit](QUESTION-AUDIT.md) links the evidence for each answer. To rebuild the PDF with WeasyPrint 70, run `weasyprint --pdf-tags final-report.html final-report.pdf` in this directory.
 
-Three banks were fetched and embedded live (the third twice: once for the hierarchy study, once for held-out placement) by Cloudflare Workers AI (`@cf/baai/bge-m3`, CLS pooling, 1024-D) and measured inside the Cloudflare API sandbox. Historical runs record function-only hashes, not full executable payload identities. The review validation reruns below record full analysis-payload digests. No vectors were stored.
+Three banks were fetched and embedded live (the third twice: once for the hierarchy study, once for held-out placement) by Cloudflare Workers AI (`@cf/baai/bge-m3`, CLS pooling, 1024-D) and measured inside the Cloudflare API sandbox. Historical runs record function-only hashes, not full executable payload identities. The review validation reruns below record full analysis-payload digests. The original three live summaries did not store vectors. Q13 and Q17 include replay archives.
 
 | Bank | Items | Labels | Embedded (UTC) | Report |
 |---|---|---|---|---|

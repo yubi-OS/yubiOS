@@ -27,9 +27,16 @@ flowchart TD
   S0 -.->|Q15 expected sign for scoring| S12
   S13 --> S15
   S15 --> S12
+  S1 --> R["Q17 · Original centroid and normalized RBFs"]
+  S4 --> R
+  R --> E["Review source, disagreement and neighbor evidence"]
+  S11 -->|Family shares| E
+  S13 -->|Landmarks| E
+  S15 -.->|Audit change only| E
+  E --> D["Export reviewer decision beside original labels"]
 ```
 
-[Question-by-question evidence](QUESTION-AUDIT.md)
+[Question-by-question evidence](QUESTION-AUDIT.md) · [Run the Q17 review tool](../../../tools/rbf-field/ROUTING.md)
 
 The route column identifies deployment counterparts. Research replay uses the local tools. External inference on this PR is limited to Cloudflare embeddings and Clef/Clairic itself. The Q10 hosted writer results below are historical.
 
@@ -324,3 +331,11 @@ The signed comparison was readable before generation when the paired readout had
 At S13 form one score per query, $S=\log_2(\overline{k}_{B>A}/\overline{k}_{A>B})$, using three frozen references per side and the S4 Gaussian kernel at $\gamma=10$. S14 generates text through either a native or powered full-width decoder, directly or from 64 landmark readings. At S15, independently re-embed each generated string and apply both readout charts to the same vector. The query enters the scorer without a partner or supplied strength. The equality probe checks bias separately.
 
 On fresh Cloudflare vectors both original readouts predicted B for every unequal probe (3/6 signs, 0/3 complete swaps). The strongest returned combination, native decoder via 64 readings and powered readout, recovered 5/6 signs and both swaps at 12 and 24. At 8 it produced identical texts. The same returns scored in the native chart gave 3/6 and 0/3. For direct powered-decoder returns the native readout recovered one swap and the powered readout recovered zero. No generated text explicitly stated the comparison. Across eight common reference-label assignments, two yielded a best return score of at least five. Signed reference support can recover particular directions on this bank. Reliable single-query recovery and faithful verbal comparison remain open. [Crossed comparison and controls](reciprocal/signed/REPORT.md) · [Per-probe readings](reciprocal/signed/readings.csv)
+
+### 17. Can a reviewer use the original and returned fields to classify a new description?
+
+**Yes for assisted family review.** Start from the S0 ID and S1 vector. Fit the S2 frame and S4 lens on 404 references. Score the original by centroid and normalized RBF in the native chart and by normalized RBF in the lensed chart. Display S11 family amounts and S13 reference neighbors and landmark identities. Use agreement and native reference support to distinguish suggested labels from cases requiring investigation. S14–15 form an optional parallel audit. Feed neither generated text nor an evaluation label back into the source decision. Export the review separately from both.
+
+On 254 held-out terms native RBF got 210 correct and lensed RBF 207. The agreement rule suggested 238, of which 196 were correct. It let 42 of 44 native errors through. In a new Cloudflare run with 12 labeled descriptions and three unscored stress inputs, the original RBFs got 9 and 10 of 12 correct. After each chart’s own decoder and independent re-embedding, the corresponding results were 6 and 4. Exact landmark pairs survived on only 1 and 2 of 12. The geometry, class evidence and reconstruction can now be compared per item. The source remains authoritative.
+
+[Decision fixed before testing](applied/PLAN.md) · [Crossed results and limitations](applied/REPORT.md) · [Run or replay](../../../tools/rbf-field/ROUTING.md) · [Offline checks](../../../tools/rbf-field/check-route.py)
