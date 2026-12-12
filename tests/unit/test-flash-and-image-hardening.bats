@@ -152,6 +152,9 @@ tty_dev() { # name [driver]
   [ -z "${2:-}" ] || mkdir -p "$FS/sys/class/tty/$1/device/driver"
 }
 
+# The generator writes symlinks to /usr/lib/systemd/system/serial-getty@.service, which does not
+# exist on the CI test container (Debian, no systemd): assert with -L (link exists), never -e
+# (which follows the link and is false for a dangling symlink).
 run_gen() { YUBIOS_SYSFS="$FS/sys" YUBIOS_DEVFS="$FS/dev" run sh "$G" "$OUT" "$OUT.early" "$OUT.late"; }
 
 @test "Containerfile.dev ships the generator instead of static ttyAMA0/ttyS0/ttyS2 getty links" {
@@ -181,8 +184,8 @@ run_gen() { YUBIOS_SYSFS="$FS/sys" YUBIOS_DEVFS="$FS/dev" run sh "$G" "$OUT" "$O
   tty_dev ttyS2 driver
   echo "ttyS2" > "$FS/sys/class/tty/console/active"
   run_gen
-  [ ! -e "$OUT/getty.target.wants/serial-getty@ttyS0.service" ]
-  [ -e "$OUT/getty.target.wants/serial-getty@ttyS2.service" ]
+  [ ! -L "$OUT/getty.target.wants/serial-getty@ttyS0.service" ]
+  [ -L "$OUT/getty.target.wants/serial-getty@ttyS2.service" ]
 }
 
 @test "generator skips an unbound 8250 placeholder ttyS0 (node present, no driver)" {
@@ -200,14 +203,14 @@ run_gen() { YUBIOS_SYSFS="$FS/sys" YUBIOS_DEVFS="$FS/dev" run sh "$G" "$OUT" "$O
   tty_dev ttyS0 driver
   echo "tty0 ttyS0" > "$FS/sys/class/tty/console/active"
   run_gen
-  [ -e "$OUT/getty.target.wants/serial-getty@ttyS0.service" ]
+  [ -L "$OUT/getty.target.wants/serial-getty@ttyS0.service" ]
   rm -rf "$FS" "$OUT"
   mkdir -p "$FS/sys/class/tty/console" "$FS/dev" "$OUT"
   tty_dev ttyAMA0
   : > "$FS/sys/class/tty/console/active"
   run_gen
-  [ -e "$OUT/getty.target.wants/serial-getty@ttyAMA0.service" ]
-  [ ! -e "$OUT/getty.target.wants/serial-getty@tty0.service" ]
+  [ -L "$OUT/getty.target.wants/serial-getty@ttyAMA0.service" ]
+  [ ! -L "$OUT/getty.target.wants/serial-getty@tty0.service" ]
 }
 
 @test "generator always honours /sys/class/tty/console/active entries that have a /dev node" {
@@ -216,6 +219,6 @@ run_gen() { YUBIOS_SYSFS="$FS/sys" YUBIOS_DEVFS="$FS/dev" run sh "$G" "$OUT" "$O
   touch "$FS/dev/ttyFIQ0"
   echo "ttyFIQ0 tty0" > "$FS/sys/class/tty/console/active"
   run_gen
-  [ -e "$OUT/getty.target.wants/serial-getty@ttyFIQ0.service" ]
-  [ ! -e "$OUT/getty.target.wants/serial-getty@tty0.service" ]
+  [ -L "$OUT/getty.target.wants/serial-getty@ttyFIQ0.service" ]
+  [ ! -L "$OUT/getty.target.wants/serial-getty@tty0.service" ]
 }
