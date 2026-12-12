@@ -372,3 +372,30 @@ make_ima_drivers() {
   run ! grep -qE '^(reboot|systemctl)' "$STUB_LOG"
   run ! grep -q 'reboot$' "$SB_SH"
 }
+
+# ── fvf46/fvf47 System Trust: KEYDIR readable by the unprivileged GNOME session ──
+
+@test "enroll leaves KEYDIR 0755, public certs/ESLs/auth 0644 and .sb-enrolled 0644" {
+  umask 077
+  run "$SB_SH" enroll
+  [ "$status" -eq 0 ]
+  [ "$(stat -c %a "$YUBIOS_SB_KEYDIR")" = 755 ]
+  for f in PK.crt KEK.crt db.crt yubiOS-db.cer PK.esl KEK.esl db.esl PK.auth KEK.auth db.auth; do
+    [ "$(stat -c %a "$YUBIOS_SB_KEYDIR/$f")" = 644 ]
+  done
+  [ "$(stat -c %a "$YUBIOS_SB_ENROLLED_MARK")" = 644 ]
+}
+
+@test "prebuilt leaves KEYDIR 0755 (was 0700), public files 0644, private *.key 0600, marks .sb-enrolled" {
+  umask 077
+  mkdir -p "$YUBIOS_ESP/EFI/yubiOS/secureboot"
+  for f in PK.auth KEK.auth db.auth db.crt; do echo "$f" > "$YUBIOS_ESP/EFI/yubiOS/secureboot/$f"; done
+  echo KEY > "$YUBIOS_ESP/EFI/yubiOS/secureboot/ci-sb-db.key"
+  run "$SB_SH" prebuilt
+  [ "$status" -eq 0 ]
+  [ "$(stat -c %a "$YUBIOS_SB_KEYDIR")" = 755 ]
+  [ "$(stat -c %a "$YUBIOS_SB_KEYDIR/db.crt")" = 644 ]
+  [ "$(stat -c %a "$YUBIOS_SB_KEYDIR/PK.auth")" = 644 ]
+  [ "$(stat -c %a "$YUBIOS_SB_KEYDIR/ci-sb-db.key")" = 600 ]
+  [ "$(stat -c %a "$YUBIOS_SB_ENROLLED_MARK")" = 644 ]
+}

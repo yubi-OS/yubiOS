@@ -1,14 +1,20 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-2.0-only
-# yubiOS LVM Activation, /usr A/B 3-Way OverlayFS Mount, and yubios-root Mount
+# yubiOS /etc housekeeping, LVM Activation, /usr A/B 3-Way OverlayFS Mount, and yubios-root Mount
 #
-# Hierarchy:
+# Part 1 (always, independent of disk encryption): /etc housekeeping
+#   - purge stale libfast_homed /etc drop-ins, clock floor (/usr/lib/clock-epoch, home mtimes),
+#     PAM system-auth re-sync, kernel-install hook sync, PAM-U2F marker, IMA policy sync.
+#
+# Part 2 (only when /dev/mapper/crypt exists):
 #   - /dev/mapper/crypt (LUKS2)
 #     - LVM VG 'lvm':
 #       * /dev/lvm/usr_a       (1%VG)  : mounted at /run/yubiOS/ab/usr-a (rw)
 #       * /dev/lvm/usr_b       (1%VG)  : mounted at /run/yubiOS/ab/usr-b (rw)
 #       * /dev/lvm/yubios-root (96%VG) : mounted at /var/home (rw) for systemd-homed
 #       * 2%VG unallocated at end
+#   - A /dev/mapper/crypt that holds any other VG (fvf47: Ubuntu 'ubuntu-vg') is refused
+#     loudly (exit 1) instead of silently skipping the overlay.
 #
 # Mounts a 3-way upper/lower/work OverlayFS directly onto /usr (NOT on /):
 #   - lowerdir : /run/yubiOS/ab/usr-b/lower:/run/yubiOS/ab/usr-base
@@ -17,75 +23,7 @@
 
 set -euo pipefail
 
-if [ ! -e /dev/mapper/crypt ]; then
-  exit 0
-fi
-
-USR_A="/dev/lvm/usr_a"
-USR_B="/dev/lvm/usr_b"
-YUBIOS_ROOT_LV="/dev/lvm/yubios-root"
-
-for _ in $(seq 1 15); do
-  lvm vgchange -ay lvm >/dev/null 2>&1 || true
-  udevadm settle --timeout=5 >/dev/null 2>&1 || true
-  if [ -b "$USR_A" ] && [ -b "$USR_B" ]; then
-    break
-  fi
-  sleep 1
-done
-
-if [ ! -b "$USR_A" ] || [ ! -b "$USR_B" ]; then
-  exit 0
-fi
-
-mkdir -p /run/yubiOS/ab/usr-a /run/yubiOS/ab/usr-b /run/yubiOS/ab/usr-base
-
-if ! mountpoint -q /run/yubiOS/ab/usr-a; then
-  mount -o rw "$USR_A" /run/yubiOS/ab/usr-a 2>/dev/null || exit 0
-fi
-
-if ! mountpoint -q /run/yubiOS/ab/usr-b; then
-  mount -o rw "$USR_B" /run/yubiOS/ab/usr-b 2>/dev/null || exit 0
-fi
-
-mkdir -p /run/yubiOS/ab/usr-a/upper /run/yubiOS/ab/usr-a/lower /run/yubiOS/ab/usr-a/work
-mkdir -p /run/yubiOS/ab/usr-b/upper /run/yubiOS/ab/usr-b/lower /run/yubiOS/ab/usr-b/work
-
-if [ "$(findmnt -n -o FSTYPE /usr 2>/dev/null || true)" != "overlay" ]; then
-  if ! mountpoint -q /run/yubiOS/ab/usr-base; then
-    mount --bind /usr /run/yubiOS/ab/usr-base
-    mount -o remount,ro,bind /run/yubiOS/ab/usr-base 2>/dev/null || true
-  fi
-  mount -t overlay overlay     -o "lowerdir=/run/yubiOS/ab/usr-b/lower:/run/yubiOS/ab/usr-base,upperdir=/run/yubiOS/ab/usr-a/upper,workdir=/run/yubiOS/ab/usr-a/work"     /usr
-fi
-
-if [ -b "$YUBIOS_ROOT_LV" ]; then
-  mkdir -p /var/home
-  if ! mountpoint -q /var/home; then
-    mount -o noatime,noinit_itable "$YUBIOS_ROOT_LV" /var/home 2>/dev/null \
-      || mount "$YUBIOS_ROOT_LV" /var/home 2>/dev/null || true
-  fi
-  if [ ! -e /home ] && [ ! -L /home ]; then
-    ln -s var/home /home
-  fi
-fi
-
-# Prevent RTC-less cold-boot clock skew (e.g. ROCK 5B resetting to TIME_EPOCH 00:00:00 UTC)
-# from placing /var/home/*.home superblocks or homed identity records in the "future", which
-# otherwise forces e2fsck inside systemd-homework activate to scan the full 164 GiB home image.
-printf '[options]\nbroken_system_clock = true\n' > /etc/e2fsck.conf 2>/dev/null || true
-max_ts=0
-for ref_path in /var/home /var/home/*.home /var/lib/systemd/home/*.identity; do
-  [ -e "$ref_path" ] || continue
-  ts="$(stat -c %Y "$ref_path" 2>/dev/null || echo 0)"
-  if [ "${ts:-0}" -gt "$max_ts" ] 2>/dev/null; then
-    max_ts="$ts"
-  fi
-done
-now_ts="$(date +%s 2>/dev/null || echo 0)"
-if [ "$max_ts" -gt 0 ] && [ "$now_ts" -le "$max_ts" ] 2>/dev/null; then
-  date -s "@$((max_ts + 1))" >/dev/null 2>&1 || true
-fi
+# ── Part 1: /etc housekeeping (runs before and without LUKS) ───────────────
 
 # Purge the libfast_homed.so LD_PRELOAD drop-ins that fccd6e43/2641a872 copied into the persistent
 # /etc on every boot. A same-named /etc drop-in overrides the image's /usr/lib copy, so without
@@ -106,6 +44,29 @@ if [ "${YUBIOS_NEED_DAEMON_RELOAD:-0}" = 1 ]; then
   # This runs Before=systemd-homed.service, so a reload makes the purge effective this boot.
   systemctl daemon-reload >/dev/null 2>&1 || true
 fi
+
+# Prevent RTC-less cold-boot clock skew (e.g. ROCK 5B resetting to TIME_EPOCH 00:00:00 UTC)
+# from placing /var/home/*.home superblocks or homed identity records in the "future", which
+# otherwise forces e2fsck inside systemd-homework activate to scan the full 164 GiB home image.
+printf '[options]\nbroken_system_clock = true\n' > /etc/e2fsck.conf 2>/dev/null || true
+
+# Never let the clock run behind the image build: /usr/lib/clock-epoch carries the
+# SOURCE_DATE_EPOCH mtime (Containerfile), and homes/identity records only move forward.
+yubios_clock_floor() {
+  local max_ts=0 ts ref_path now_ts
+  for ref_path in /usr/lib/clock-epoch /var/home /var/home/*.home /var/lib/systemd/home/*.identity; do
+    [ -e "$ref_path" ] || continue
+    ts="$(stat -c %Y "$ref_path" 2>/dev/null || echo 0)"
+    if [ "${ts:-0}" -gt "$max_ts" ] 2>/dev/null; then
+      max_ts="$ts"
+    fi
+  done
+  now_ts="$(date +%s 2>/dev/null || echo 0)"
+  if [ "$max_ts" -gt 0 ] && [ "$now_ts" -le "$max_ts" ] 2>/dev/null; then
+    date -s "@$((max_ts + 1))" >/dev/null 2>&1 || true
+  fi
+}
+yubios_clock_floor
 
 # Ensure authselect-apply-changes cannot overwrite yubiOS PAM system-auth/password-auth
 # (which otherwise strips pam_systemd_home.so from login on tty1/kmsconvt and causes
@@ -133,6 +94,19 @@ if [ -d /usr/lib/kernel/install.d ]; then
   done
 fi
 
+# Publish the non-secret PAM-U2F enrolled-user list (0644) derived from the 0600 authfile so
+# the unprivileged GNOME System Trust panel sees owner-key evidence (fvf46/fvf47 "Partial").
+u2f_keys="/etc/yubico/u2f_keys"
+if [ -f "$u2f_keys" ]; then
+  mkdir -p /var/lib/yubiOS
+  if u2f_tmp="$(mktemp /var/lib/yubiOS/.pam-u2f-enrolled.XXXXXX 2>/dev/null)"; then
+    awk -F: '/^[^#[:space:]]/ && NF >= 2 && $2 != "" { print $1 }' "$u2f_keys" 2>/dev/null \
+      | LC_ALL=C sort -u > "$u2f_tmp" || true
+    chmod 0644 "$u2f_tmp"
+    mv -f "$u2f_tmp" /var/lib/yubiOS/.pam-u2f-enrolled
+  fi
+fi
+
 # Keep the signed IMA custom policy (stage-ima-policy.sh) in /etc in step with the A/B /usr:
 # copy /usr/lib/yubiOS/ima/ima-policy to /etc/ima/ima-policy and set its security.ima from
 # ima-policy.sig.hex, but only when this boot's %:.ima holds the yubios-ima signer. Without the key
@@ -150,4 +124,88 @@ if [ -s "$ima_src" ] && [ -s "$ima_hex" ] && command -v keyctl >/dev/null 2>&1 \
   if command -v setfattr >/dev/null 2>&1; then
     setfattr -n security.ima -v "$(cat "$ima_hex")" "$ima_dst" 2>/dev/null || true
   fi
+fi
+
+# ── Part 2: crypt > lvm > /usr A/B overlay + /var/home ─────────────────────
+
+if [ ! -e /dev/mapper/crypt ]; then
+  exit 0
+fi
+
+USR_A="/dev/lvm/usr_a"
+USR_B="/dev/lvm/usr_b"
+YUBIOS_ROOT_LV="/dev/lvm/yubios-root"
+
+udevadm settle --timeout=10 >/dev/null 2>&1 || true
+pv_vg="$(lvm pvs --noheadings -o vg_name /dev/mapper/crypt 2>/dev/null | tr -d '[:space:]' || true)"
+if [ -n "$pv_vg" ] && [ "$pv_vg" != "lvm" ]; then
+  echo "<3>yubiOS: /dev/mapper/crypt holds foreign VG '$pv_vg' (expected 'lvm'); refusing overlay mount" >&2
+  exit 1
+fi
+
+for _ in $(seq 1 10); do
+  lvm vgchange -ay lvm >/dev/null 2>&1 || true
+  if [ -b "$USR_A" ] && [ -b "$USR_B" ]; then
+    break
+  fi
+  udevadm settle --timeout=1 >/dev/null 2>&1 || true
+  sleep 1
+done
+
+if [ ! -b "$USR_A" ] || [ ! -b "$USR_B" ]; then
+  if [ -f /var/lib/yubiOS/.luks-enrolled ]; then
+    echo "<3>yubiOS: VG 'lvm' (usr_a/usr_b) not found inside /dev/mapper/crypt on an enrolled device; refusing to continue without the /usr overlay and /var/home" >&2
+    exit 1
+  fi
+  echo "<5>yubiOS: /dev/mapper/crypt has no VG 'lvm' and LUKS enrollment has not completed; skipping overlay mount" >&2
+  exit 0
+fi
+
+# fsck the LVs before mounting them (fvf46: "EXT4-fs warning: mounting unchecked fs").
+for lv in "$USR_A" "$USR_B" "$YUBIOS_ROOT_LV"; do
+  [ -b "$lv" ] || continue
+  if ! findmnt -rn -S "$lv" >/dev/null 2>&1; then
+    fsck_rc=0
+    e2fsck -p "$lv" >/dev/null 2>&1 || fsck_rc=$?
+    if [ "$fsck_rc" -ge 4 ]; then
+      echo "<4>yubiOS: e2fsck -p $lv left errors uncorrected (rc=$fsck_rc)" >&2
+    fi
+  fi
+done
+
+mkdir -p /run/yubiOS/ab/usr-a /run/yubiOS/ab/usr-b /run/yubiOS/ab/usr-base
+
+if ! mountpoint -q /run/yubiOS/ab/usr-a; then
+  mount -o rw "$USR_A" /run/yubiOS/ab/usr-a 2>/dev/null || { echo "<3>yubiOS: cannot mount $USR_A" >&2; exit 1; }
+fi
+
+if ! mountpoint -q /run/yubiOS/ab/usr-b; then
+  mount -o rw "$USR_B" /run/yubiOS/ab/usr-b 2>/dev/null || { echo "<3>yubiOS: cannot mount $USR_B" >&2; exit 1; }
+fi
+
+mkdir -p /run/yubiOS/ab/usr-a/upper /run/yubiOS/ab/usr-a/lower /run/yubiOS/ab/usr-a/work
+mkdir -p /run/yubiOS/ab/usr-b/upper /run/yubiOS/ab/usr-b/lower /run/yubiOS/ab/usr-b/work
+
+if [ "$(findmnt -n -o FSTYPE /usr 2>/dev/null || true)" != "overlay" ]; then
+  if ! mountpoint -q /run/yubiOS/ab/usr-base; then
+    mount --bind /usr /run/yubiOS/ab/usr-base
+    mount -o remount,ro,bind /run/yubiOS/ab/usr-base 2>/dev/null || true
+  fi
+  mount -t overlay overlay     -o "lowerdir=/run/yubiOS/ab/usr-b/lower:/run/yubiOS/ab/usr-base,upperdir=/run/yubiOS/ab/usr-a/upper,workdir=/run/yubiOS/ab/usr-a/work"     /usr
+fi
+
+if [ -b "$YUBIOS_ROOT_LV" ]; then
+  mkdir -p /var/home
+  if ! mountpoint -q /var/home; then
+    mount -o noatime,noinit_itable "$YUBIOS_ROOT_LV" /var/home 2>/dev/null \
+      || mount "$YUBIOS_ROOT_LV" /var/home 2>/dev/null || true
+  fi
+  if [ ! -e /home ] && [ ! -L /home ]; then
+    ln -s var/home /home
+  fi
+fi
+
+# /var/home now holds the LV: re-apply the clock floor against the real home images.
+if command -v yubios_clock_floor >/dev/null 2>&1; then
+  yubios_clock_floor
 fi

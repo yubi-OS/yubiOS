@@ -103,15 +103,51 @@ ExecStart=-/sbin/agetty -o '-p -f -- \\u' --autologin root --noclear - $TERM
 EOF
 
 # systemd-getty-generator only spawns a serial getty for the console= karg, and
-# under U-Boot we do not control the cmdline. Wire both consoles unconditionally:
-# ttyAMA0 is the QEMU virt ARM64 console, ttyS0 the amd64 one. The unit BindsTo
-# its dev-%i.device, so the one whose tty is absent simply never starts.
-RUN install -d /usr/lib/systemd/system/getty.target.wants && \
-    ln -sf ../serial-getty@.service \
-      /usr/lib/systemd/system/getty.target.wants/serial-getty@ttyAMA0.service && \
-    ln -sf ../serial-getty@.service \
-      /usr/lib/systemd/system/getty.target.wants/serial-getty@ttyS0.service && \
-    ln -sf ../serial-getty@.service \
+# under U-Boot we do not control the cmdline. Static getty.target.wants links for
+# ttyAMA0/ttyS0/ttyS2 made every board wait 45 s for the absent dev-tty*.device and
+# fail (fvf46 rock5b: no ttyS0/ttyAMA0 at all; fvf47 rockpro64: ttyS0 is the BT
+# serdev UART with no /dev node). This generator wires serial-getty@ only for a tty
+# that really exists: the candidates ttyS2 (Rockchip debug UART), ttyAMA0 (QEMU virt
+# ARM64) and ttyS0 (QEMU amd64), plus every tty in /sys/class/tty/console/active.
+# A candidate needs its /dev node and a bound device (ttyS*: device/driver, which
+# rules out unbound 8250 placeholder ports); console/active entries always qualify.
+RUN install -d -m 0755 /usr/lib/systemd/system-generators && \
+    install -m 0755 /dev/stdin /usr/lib/systemd/system-generators/yubios-dev-serial-getty-generator <<'GENERATOR'
+#!/bin/sh
+# yubios-dev-serial-getty-generator (TEST-ONLY, Containerfile.dev)
+# systemd.generator(7): $1 = normal output dir. YUBIOS_SYSFS/YUBIOS_DEVFS are test overrides.
+out="${1:-/run/systemd/generator}"
+sys="${YUBIOS_SYSFS:-/sys}"
+dev="${YUBIOS_DEVFS:-/dev}"
+wants="$out/getty.target.wants"
+add() {
+  case "$1" in
+    ""|tty|tty[0-9]|tty[0-9][0-9]|console|*/*) return 0 ;;
+  esac
+  [ -e "$dev/$1" ] || return 0
+  mkdir -p "$wants" || return 0
+  ln -sf /usr/lib/systemd/system/serial-getty@.service "$wants/serial-getty@$1.service"
+}
+active=""
+if [ -r "$sys/class/tty/console/active" ]; then
+  active="$(cat "$sys/class/tty/console/active" 2>/dev/null)"
+fi
+for tty in $active; do
+  add "$tty"
+done
+for tty in ttyS2 ttyAMA0 ttyS0; do
+  [ -e "$dev/$tty" ] || continue
+  case "$tty" in
+    ttyS*) [ -e "$sys/class/tty/$tty/device/driver" ] || continue ;;
+    *)     [ -e "$sys/class/tty/$tty/device" ] || continue ;;
+  esac
+  add "$tty"
+done
+exit 0
+GENERATOR
+
+RUN rm -f /usr/lib/systemd/system/getty.target.wants/serial-getty@ttyAMA0.service \
+      /usr/lib/systemd/system/getty.target.wants/serial-getty@ttyS0.service \
       /usr/lib/systemd/system/getty.target.wants/serial-getty@ttyS2.service && \
     sed -i '/^[[:space:]]*"\(splash\|quiet\)",$/d; s|"audit=0",|"audit=0",\n  "earlycon",\n  "loglevel=7",\n  "plymouth.enable=0",\n  "rd.plymouth=0",|' \
       /usr/lib/bootc/kargs.d/50-yubiOS.toml
@@ -121,8 +157,10 @@ RUN test -s /usr/lib/systemd/system/serial-getty@.service.d/10-yubiOS-test-autol
     test -s /usr/lib/systemd/system/getty@.service.d/10-yubiOS-test-autologin.conf && \
     grep -q -- "--autologin root" \
       /usr/lib/systemd/system/serial-getty@.service.d/10-yubiOS-test-autologin.conf && \
-    test -L /usr/lib/systemd/system/getty.target.wants/serial-getty@ttyAMA0.service && \
-    test -L /usr/lib/systemd/system/getty.target.wants/serial-getty@ttyS2.service && \
+    test -x /usr/lib/systemd/system-generators/yubios-dev-serial-getty-generator && \
+    ! test -e /usr/lib/systemd/system/getty.target.wants/serial-getty@ttyAMA0.service && \
+    ! test -e /usr/lib/systemd/system/getty.target.wants/serial-getty@ttyS0.service && \
+    ! test -e /usr/lib/systemd/system/getty.target.wants/serial-getty@ttyS2.service && \
     grep -Fq '"earlycon",' /usr/lib/bootc/kargs.d/50-yubiOS.toml && \
     grep -Fq '"plymouth.enable=0",' /usr/lib/bootc/kargs.d/50-yubiOS.toml && \
     ! grep -Eq '"(quiet|splash)"' /usr/lib/bootc/kargs.d/50-yubiOS.toml
@@ -131,7 +169,7 @@ RUN test -s /usr/lib/systemd/system/serial-getty@.service.d/10-yubiOS-test-autol
 # re-creates /dev/vfio from the kernel device tree after the tmpfiles
 # remove + udev rule fire; this systemd oneshot is the post-sysinit
 # belt-and-suspenders. Wire its multi-user.target.wants/ symlink here
-# using the same pattern as the getty.target.wants links above. See
+# with a static link (the unit is ConditionPathExists=/dev/vfio). See
 # refs/vgpu-vfio-user-trust-boundary-2026-07-25.md.
 RUN ln -sf /dev/null /etc/systemd/system/geoclue.service && \
     ln -sf /dev/null /usr/lib/systemd/system/geoclue.service && \
@@ -141,6 +179,15 @@ RUN ln -sf /dev/null /etc/systemd/system/geoclue.service && \
     ln -sf ../yubiOS-no-vfio-purge.service \
       /usr/lib/systemd/system/multi-user.target.wants/yubiOS-no-vfio-purge.service && \
     test -L /usr/lib/systemd/system/multi-user.target.wants/yubiOS-no-vfio-purge.service
+
+# ── Strip group/world write from shipped unit/PAM/yubiOS/dracut/udev/tmpfiles/repart/bootc ──
+# paths (fvf46 C1: world-writable root units) and fail the build if any remain.
+RUN for d in /usr/lib/systemd /usr/lib/yubiOS /usr/lib/pam.d /usr/lib/dracut /usr/lib/dracut.conf.d \
+      /usr/lib/udev /usr/lib/tmpfiles.d /usr/lib/repart.d /usr/lib/bootc /usr/lib/kernel \
+      /etc/systemd /etc/pam.d /etc/kernel /etc/yubico; do \
+      if [ -e "$d" ]; then chmod -R go-w "$d"; fi; \
+    done && \
+    test -z "$(find /usr/lib/systemd /usr/lib/yubiOS /etc/systemd -xdev ! -type l -perm /022 -print -quit)"
 
 # ── Composefs digest pinning & 2-layer UKI parity (Path V8) ──
 # Clean build leftovers, remove the base image's pre-built UKI so ukify hashes this

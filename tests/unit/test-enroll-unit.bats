@@ -250,3 +250,84 @@ run_enroll_gate() {
   run grep -q -- '-o pam://yubiOS -i pam://yubiOS' "$pam"
   [ "$status" -eq 0 ]
 }
+
+# -- fvf46/fvf47 B5: per-step state, .enrolled only after required steps -------
+
+wizard_env() {
+  W="$BATS_TEST_TMPDIR"
+  mkdir -p "$W/bin" "$W/libexec" "$W/state"
+  export YUBIOS_LIB_SH="$PWD/usr/lib/yubiOS/lib.sh"
+  export YUBIOS_LIBEXEC_DIR="$W/libexec"
+  export YUBIOS_STATE_DIR="$W/state"
+  export YUBIOS_ENROLL_USER=yubios
+  export YUBIOS_HOSTNAME_FILE="$W/hostname"
+  export YUBIOS_MACHINE_ID_FILE="$W/machine-id"
+  export YUBIOS_CHIPSEC_GATE="$W/no-such-gate"
+  export YUBIOS_CHIPSEC_STATE_FILE="$W/no-such-status" YUBIOS_CHIPSEC_PERSIST_FILE="$W/no-such-persist"
+  export YUBIOS_DUAL_CONSOLE_MUX=1
+  export WLOG="$W/calls.log"
+  : > "$WLOG"
+  printf 'abcdef01%024d\n' 0 > "$YUBIOS_MACHINE_ID_FILE"
+  for t in modprobe mount umount chvt clear systemd-machine-id-setup sleep; do
+    printf '#!/bin/bash\necho "%s $*" >> "$WLOG"\nexit 0\n' "$t" > "$W/bin/$t"
+  done
+  printf '#!/bin/bash\necho "/dev/hidraw1: Yubico"\n' > "$W/bin/fido2-token"
+  printf '#!/bin/bash\necho "hostnamectl $*" >> "$WLOG"\n[ "$1" = hostname ] && echo fedora\nexit 0\n' > "$W/bin/hostnamectl"
+  for s in sb luks homed ssh pam; do
+    printf '#!/bin/bash\necho "enroll-%s $*" >> "$WLOG"\nexit "${STEP_RC_%s:-0}"\n' "$s" "$(echo "$s" | tr a-z A-Z)" > "$W/libexec/enroll-$s.sh"
+  done
+  chmod +x "$W/bin/"* "$W/libexec/"*
+  export PATH="$W/bin:$PATH"
+}
+
+@test "enroll.sh: all steps ok -> enroll.state (0644) + .enrolled (0644), ssh gets the user, hostname set" {
+  wizard_env
+  run bash "$ENROLL" <<< $'\n\ny\ny\ny\ny\ny\n'
+  [ "$status" -eq 0 ]
+  [ "$(stat -c %a "$W/state/.enrolled")" = 644 ]
+  [ "$(stat -c %a "$W/state/enroll.state")" = 644 ]
+  for s in sb luks homed ssh pam; do grep -qx "${s}=ok" "$W/state/enroll.state"; done
+  grep -qx 'enroll-ssh yubios' "$WLOG"
+  grep -qx 'enroll-pam yubios' "$WLOG"
+  grep -qx 'enroll-homed yubios' "$WLOG"
+  grep -qx 'hostnamectl set-hostname yubios-abcdef01' "$WLOG"
+}
+
+@test "enroll.sh: a failed required step (LUKS) leaves no .enrolled and exits non-zero" {
+  wizard_env
+  STEP_RC_LUKS=1 run bash "$ENROLL" <<< $'\n\ny\ny\nn\ny\ny\ny\n'
+  [ "$status" -ne 0 ]
+  [ ! -e "$W/state/.enrolled" ]
+  grep -qx 'luks=failed' "$W/state/enroll.state"
+  grep -qx 'pam=ok' "$W/state/enroll.state"
+  [[ "$output" == *"Enrollment is NOT complete (luks=failed)"* ]]
+  ! grep -q 'systemd-machine-id-setup' "$WLOG"
+}
+
+@test "enroll.sh: a declined required step only counts when an earlier run completed it" {
+  wizard_env
+  run bash "$ENROLL" <<< $'\n\ny\nn\ny\ny\ny\n'
+  [ "$status" -ne 0 ]
+  grep -qx 'luks=skipped' "$W/state/enroll.state"
+  [ ! -e "$W/state/.enrolled" ]
+  touch "$W/state/.luks-enrolled"
+  run bash "$ENROLL" <<< $'\n\ny\nn\ny\ny\ny\n'
+  [ "$status" -eq 0 ]
+  grep -qx 'luks=ok' "$W/state/enroll.state"
+  [ -f "$W/state/.enrolled" ]
+}
+
+@test "enroll unit no longer writes .enrolled unconditionally; legacy yubios-root blocks are gone" {
+  run grep -E '^ExecStartPost=.*\.enrolled' "$UNIT"
+  [ "$status" -ne 0 ]
+  run grep -q 'mapper/yubios-root' "$ENROLL"
+  [ "$status" -ne 0 ]
+  local fb="usr/lib/systemd/system/bootc-root-setup.service.d/10-yubiOS-firstboot.conf"
+  [ -f "$fb" ] || fb="/$fb"
+  run bash -c "grep -v '^#' '$fb' | grep -qE 'by-label/yubiOS-luks|yubios-root'"
+  [ "$status" -ne 0 ]
+  run grep -qF 'printf "uninitialized\n" > /sysroot/etc/machine-id' "$fb"
+  [ "$status" -eq 0 ]
+  run grep -qF '[ ! -f /sysroot/var/lib/yubiOS/.enrolled ]' "$fb"
+  [ "$status" -eq 0 ]
+}

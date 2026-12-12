@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
+# Copy the ed25519-sk key stub staged by yubiOS-enroll-ssh (enroll-ssh.sh) into
+# ~/.ssh on the user's first login. During first-boot enrollment a systemd-homed
+# home is a locked LUKS image, so the stub is staged in /var/lib/yubiOS/ssh/%u/
+# (0700, owned by the user) instead of being written to /root/.ssh (fvf46/fvf47).
+[Unit]
+Description=yubiOS: import staged ed25519-sk SSH key stub into ~/.ssh
+ConditionPathExists=/var/lib/yubiOS/ssh/%u/id_ed25519_sk
+ConditionPathExists=!%h/.ssh/id_ed25519_sk
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/yubiOS/ssh-stub-import.sh
+
+[Install]
+WantedBy=default.target

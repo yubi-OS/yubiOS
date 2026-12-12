@@ -100,6 +100,27 @@ require_slot_9a() {
   }
 }
 
+# KEYDIR holds only public material (PK/KEK/db certs, ESLs, signed .auth); the private
+# key stays in PIV slot 9a. Keep it world-readable so the unprivileged GNOME System
+# Trust probe can see secureboot/db.crt; anything private-looking stays 0600.
+fix_keydir_perms() {
+  local f
+  chmod 0755 "$KEYDIR"
+  for f in "$KEYDIR"/*.crt "$KEYDIR"/*.cer "$KEYDIR"/*.esl "$KEYDIR"/*.auth; do
+    [ -f "$f" ] && chmod 0644 "$f"
+  done
+  for f in "$KEYDIR"/*.key; do
+    [ -f "$f" ] && chmod 0600 "$f"
+  done
+  return 0
+}
+
+mark_enrolled() {
+  mkdir -p "$(dirname "$ENROLLED_MARK")"
+  touch "$ENROLLED_MARK"
+  chmod 0644 "$ENROLLED_MARK"
+}
+
 phase_enroll() {
   local sm
   sm="$(setup_mode)" || exit 1
@@ -149,6 +170,7 @@ phase_enroll() {
     exit 1
   fi
   require_slot_9a
+  chmod 0755 "$KEYDIR"
   cd "$KEYDIR"
 
   yubiOS_log "PK: self-signed certificate on slot 9a (PIN and touch)"
@@ -198,7 +220,8 @@ phase_enroll() {
     cp -f PK.auth KEK.auth db.auth PK.crt KEK.crt db.crt PK.esl KEK.esl db.esl "$KEYDIR/yubiOS-db.cer" "$ESP/EFI/yubiOS/secureboot/" 2>/dev/null || true
     cp -f PK.auth KEK.auth db.auth PK.crt KEK.crt db.crt PK.esl KEK.esl db.esl "$KEYDIR/yubiOS-db.cer" "$ESP/EFI/yubiOS/keys/" 2>/dev/null || true
   fi
-  touch "$ENROLLED_MARK"
+  fix_keydir_perms
+  mark_enrolled
   yubiOS_log "Keys enrolled. Next: resign the loader and UKIs before any reboot."
 }
 
@@ -277,7 +300,8 @@ phase_prebuilt() {
     fi
   done
   [ -n "$src_dir" ] || { yubiOS_log "No prebuilt PK.auth/KEK.auth/db.auth found under $ESP/EFI/yubiOS/{secureboot,keys} or /usr/lib/yubiOS/secureboot"; exit 1; }
-  install -d -m 0700 "$KEYDIR"
+  install -d -m 0755 "$KEYDIR"
+  chmod 0755 "$KEYDIR"
   if [ "$src_dir" != "$KEYDIR" ]; then
     cp -f "$src_dir"/* "$KEYDIR/" 2>/dev/null || true
   fi
@@ -290,7 +314,8 @@ phase_prebuilt() {
   efi-updatevar -f "$src_dir/PK.auth" PK
   for v in PK KEK db; do efi-readvar -v "$v"; done
   [ "$(setup_mode)" = "0" ] || { yubiOS_log "SetupMode still 1 after PK write"; exit 1; }
-  touch "$ENROLLED_MARK"
+  fix_keydir_perms
+  mark_enrolled
   yubiOS_log "Prebuilt Secure Boot keys enrolled (SetupMode=0)."
 }
 

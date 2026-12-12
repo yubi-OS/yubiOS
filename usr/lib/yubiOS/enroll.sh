@@ -183,7 +183,77 @@ PY_MUX
 fi
 
 # shellcheck source=lib.sh
-source /usr/lib/yubiOS/lib.sh
+source "${YUBIOS_LIB_SH:-/usr/lib/yubiOS/lib.sh}"
+LIBEXEC="${YUBIOS_LIBEXEC_DIR:-/usr/lib/yubiOS}"
+ENROLL_STATE="${YUBIOS_STATE_DIR}/enroll.state"
+# Steps that must succeed before the device is marked enrolled (.enrolled). Skipping or
+# failing one leaves the wizard pending so it runs again on the next boot.
+REQUIRED_STEPS="${YUBIOS_ENROLL_REQUIRED_STEPS:-luks homed pam}"
+
+# Per-step result: <step>=ok|skipped|failed, kept in /var/lib/yubiOS/enroll.state (0644).
+record_step() {
+  local step="$1" result="$2" tmp
+  mkdir -p "$YUBIOS_STATE_DIR"
+  tmp="$(mktemp "${YUBIOS_STATE_DIR}/.enroll.state.XXXXXX")"
+  if [[ -f "$ENROLL_STATE" ]]; then
+    grep -v "^${step}=" "$ENROLL_STATE" > "$tmp" || true
+  fi
+  printf '%s=%s\n' "$step" "$result" >> "$tmp"
+  chmod 0644 "$tmp"
+  mv -f "$tmp" "$ENROLL_STATE"
+}
+
+step_result() {
+  sed -n "s/^${1}=//p" "$ENROLL_STATE" 2>/dev/null | tail -n1
+}
+
+# Run a wizard step: $1 state key, $2 human label, rest = command.
+run_step() {
+  local key="$1" label="$2"
+  shift 2
+  if run_step_with_retry "$label" "$@"; then
+    record_step "$key" ok
+  else
+    record_step "$key" failed
+    yubiOS_warn "Step '${label}' did not complete."
+  fi
+}
+
+# A declined step still counts as done when an earlier run already completed it
+# (re-running the wizard must not force re-enrolling LUKS/homed/PAM).
+skip_step() {
+  local key="$1" done=0
+  case "$key" in
+    sb)    [[ -e "${YUBIOS_STATE_DIR}/.sb-enrolled" ]] && done=1 ;;
+    luks)  [[ -e "${YUBIOS_STATE_DIR}/.luks-enrolled" ]] && done=1 ;;
+    homed) [[ -e "${YUBIOS_STATE_DIR}/.homed-enrolled" ]] && done=1 ;;
+    ssh)   [[ -e "${YUBIOS_STATE_DIR}/ssh/${ENROLL_USER}/id_ed25519_sk" ]] && done=1 ;;
+    pam)   grep -qxF -- "$ENROLL_USER" "${YUBIOS_STATE_DIR}/.pam-u2f-enrolled" 2>/dev/null && done=1 ;;
+  esac
+  if [[ "$done" -eq 1 ]]; then
+    record_step "$key" ok
+  else
+    record_step "$key" skipped
+  fi
+}
+
+# Give the device a stable, per-board hostname (yubios-<machine-id[0:8]>) when it still
+# carries a generic one; it ends up in prompts, logs and SSH key comments (fvf46: "fedora").
+set_default_hostname() {
+  local cur tag want hostname_file="${YUBIOS_HOSTNAME_FILE:-/etc/hostname}"
+  cur="$(hostnamectl hostname 2>/dev/null || hostname 2>/dev/null || true)"
+  case "$cur" in
+    ""|localhost|localhost.localdomain|fedora|fedora.localdomain) ;;
+    *) return 0 ;;
+  esac
+  tag="$(yubiOS_host_tag)"
+  want="yubios-${tag}"
+  if ! hostnamectl set-hostname "$want" >/dev/null 2>&1; then
+    printf '%s\n' "$want" > "$hostname_file"
+    hostname "$want" >/dev/null 2>&1 || true
+  fi
+  yubiOS_log "Hostname set to $want"
+}
 
 clear 2>/dev/null || true
 cat << "BRUCE_BANNER"
@@ -219,6 +289,8 @@ echo ""
 echo "U2F/HSM detected. Confirm FIDO2 PIN is set before continuing."
 echo "  If not: run \"ykman fido access change-pin\" in another terminal."
 read -rp "Press Enter when ready, or Ctrl-C to abort..."
+
+set_default_hostname || true
 
 DEFAULT_USER="${YUBIOS_ENROLL_USER:-${SUDO_USER:-yubios}}"
 read -rp "Initial username to enroll [${DEFAULT_USER}]: " ENROLL_USER
@@ -258,7 +330,9 @@ echo "─── Step 1/5: Secure Boot Signing ───"
 echo "Uses U2F/HSM PIV slot 9a. Requires PIV PIN (default: 123456)."
 read -rp "Enroll Secure Boot key? [Y/n]: " do_sb
 if [[ "${do_sb:-Y}" =~ ^[Yy] ]]; then
-  run_step_with_retry "Secure Boot Signing" /usr/lib/yubiOS/enroll-sb.sh
+  run_step sb "Secure Boot Signing" "$LIBEXEC/enroll-sb.sh"
+else
+  skip_step sb
 fi
 
 echo ""
@@ -266,7 +340,9 @@ echo "─── Step 2/5: Disk Encryption (FIDO2 hidraw) ───"
 echo "Enrolls U2F/HSM FIDO2 as LUKS2 unlock key. Touch + PIN required at boot."
 read -rp "Enroll disk encryption? [Y/n]: " do_luks
 if [[ "${do_luks:-Y}" =~ ^[Yy] ]]; then
-  run_step_with_retry "Disk Encryption" /usr/lib/yubiOS/enroll-luks.sh
+  run_step luks "Disk Encryption" "$LIBEXEC/enroll-luks.sh"
+else
+  skip_step luks
 fi
 
 echo ""
@@ -274,7 +350,9 @@ echo "─── Step 3/5: User Home Directory (systemd-homed FIDO2) ───"
 echo "Creates LUKS2-encrypted home for '${ENROLL_USER}' unlocked by U2F/HSM FIDO2."
 read -rp "Create FIDO2 homed user '${ENROLL_USER}'? [Y/n]: " do_homed
 if [[ "${do_homed:-Y}" =~ ^[Yy] ]]; then
-  run_step_with_retry "User Home Directory" /usr/lib/yubiOS/enroll-homed.sh "$ENROLL_USER"
+  run_step homed "User Home Directory" "$LIBEXEC/enroll-homed.sh" "$ENROLL_USER"
+else
+  skip_step homed
 fi
 
 echo ""
@@ -282,31 +360,37 @@ echo "─── Step 4/5: SSH Key (ed25519-sk resident) ───"
 echo "Private key stays on U2F/HSM. Touch + PIN required per connection."
 read -rp "Generate SSH key? [Y/n]: " do_ssh
 if [[ "${do_ssh:-Y}" =~ ^[Yy] ]]; then
-  run_step_with_retry "SSH Key" /usr/lib/yubiOS/enroll-ssh.sh
+  run_step ssh "SSH Key" "$LIBEXEC/enroll-ssh.sh" "$ENROLL_USER"
+else
+  skip_step ssh
 fi
 
 echo ""
 echo "─── Step 5/5: sudo / Login Auth (U2F pam-u2f) ───"
-echo "Adds U2F/HSM touch requirement to sudo for '${ENROLL_USER}' (and root)."
+echo "Adds U2F/HSM touch requirement to sudo and console login for '${ENROLL_USER}'."
 read -rp "Enroll PAM U2F? [Y/n]: " do_pam
 if [[ "${do_pam:-Y}" =~ ^[Yy] ]]; then
-  run_step_with_retry "PAM U2F" /usr/lib/yubiOS/enroll-pam.sh "$ENROLL_USER"
+  run_step pam "PAM U2F" "$LIBEXEC/enroll-pam.sh" "$ENROLL_USER"
+else
+  skip_step pam
 fi
 
 echo ""
-mkdir -p /var/lib/yubiOS
-touch /var/lib/yubiOS/.enrolled
-systemd-machine-id-setup 2>/dev/null || true
-if [ -b /dev/mapper/yubios-root ]; then
-  mkdir -p /run/yubiOS/luks-root
-  mount /dev/mapper/yubios-root /run/yubiOS/luks-root 2>/dev/null || true
-  if mountpoint -q /run/yubiOS/luks-root 2>/dev/null; then
-    mkdir -p /run/yubiOS/luks-root/var/lib/yubiOS /run/yubiOS/luks-root/etc
-    cp -a /var/lib/yubiOS/. /run/yubiOS/luks-root/var/lib/yubiOS/ 2>/dev/null || true
-    cp -a /etc/. /run/yubiOS/luks-root/etc/ 2>/dev/null || true
-    umount /run/yubiOS/luks-root 2>/dev/null || true
+missing=""
+for step in $REQUIRED_STEPS; do
+  if [[ "$(step_result "$step")" != ok ]]; then
+    missing="${missing:+$missing }${step}=$(step_result "$step" || true)"
   fi
+done
+if [[ -n "$missing" ]]; then
+  echo "─────────────────────────────────────────────────────────────"
+  echo "Enrollment is NOT complete (${missing}). See ${ENROLL_STATE}."
+  echo "The wizard will run again on the next boot; or re-run: yubiOS-enroll"
+  exit 1
 fi
+mkdir -p "$YUBIOS_STATE_DIR"
+install -m 0644 /dev/null "${YUBIOS_STATE_DIR}/.enrolled"
+systemd-machine-id-setup 2>/dev/null || true
 
 echo "─────────────────────────────────────────────────────────────"
 echo "Enrollment complete. Your U2F/HSM is now the root of trust for this system."

@@ -272,7 +272,13 @@ target "yubios-smoke" {
         ! test -e /usr/share/rpm/rpmdb.sqlite-shm && \
         rpm -q pam-u2f pamu2fcfg && \
         bash -c '. /usr/lib/yubiOS/lib.sh && check_pam_u2f_version' && \
-        grep -q pam_u2f /etc/pam.d/sudo
+        grep -q pam_u2f /etc/pam.d/sudo && \
+        ! find /usr/lib/systemd /usr/lib/yubiOS /etc/systemd -xdev ! -type l -perm /022 -print | grep -q . && \
+        ! test -e /etc/systemd/system/yubios-uki-install.service && \
+        test -f /usr/lib/systemd/system/yubios-uki-install.service && \
+        test -f /usr/lib/clock-epoch && \
+        test -f /usr/lib/systemd/zram-generator.conf && \
+        test -L /usr/lib/systemd/user/default.target.wants/yubiOS-ssh-stub-import.service
   DOCKERFILE
   platforms = [PLATFORM]
   output    = [{ type = "cacheonly" }]
@@ -322,7 +328,11 @@ target "yubios-dev-smoke" {
         ! test -e /usr/share/rpm/rpmdb.sqlite-wal && \
         ! test -e /usr/share/rpm/rpmdb.sqlite-shm && \
         rpm -q pam-u2f pamu2fcfg && \
-        bash -c '. /usr/lib/yubiOS/lib.sh && check_pam_u2f_version'
+        bash -c '. /usr/lib/yubiOS/lib.sh && check_pam_u2f_version' && \
+        ! find /usr/lib/systemd /usr/lib/yubiOS /etc/systemd -xdev ! -type l -perm /022 -print | grep -q . && \
+        test -x /usr/lib/systemd/system-generators/yubios-dev-serial-getty-generator && \
+        ! test -e /usr/lib/systemd/system/getty.target.wants/serial-getty@ttyAMA0.service && \
+        ! test -e /usr/lib/systemd/system/getty.target.wants/serial-getty@ttyS0.service
   DOCKERFILE
   platforms = [PLATFORM]
   output    = [{ type = "cacheonly" }]

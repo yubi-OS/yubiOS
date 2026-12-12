@@ -120,17 +120,17 @@ RUN dnf -y --setopt=history_record=false --setopt=install_weak_deps=False \
 # chipsec==1.13.16 (sha256:63bed5ad4224402397817ea82b94c3a21736386a04ff778c003704bd6dfdbca3)
 RUN echo 'chipsec==1.13.16 --hash=sha256:63bed5ad4224402397817ea82b94c3a21736386a04ff778c003704bd6dfdbca3' \
       > /tmp/chipsec-requirements.txt && \
-    PYTHONHASHSEED=0 python3 -m pip install --no-cache-dir --no-compile \
+    PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 python3 -m pip install --no-cache-dir --no-compile \
       --break-system-packages --require-hashes \
       -r /tmp/chipsec-requirements.txt && \
-    chipsec_site="$(PYTHONDONTWRITEBYTECODE=1 python3 -c \
+    chipsec_site="$(PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 python3 -c \
       'import sysconfig; print(sysconfig.get_path("platlib"))')" && \
     test -d "${chipsec_site}/chipsec" && \
     mkdir -p "${chipsec_site}/chipsec/library/tpm" /var/log/chipsec && \
     ln -sfn /var/log/chipsec "$(dirname "${chipsec_site}")/logs" && \
     printf '%s\n' 'from chipsec.library.tpm import tpm_defines' > "${chipsec_site}/chipsec/library/tpm/__init__.py" && \
     printf '%s\n' 'TPM1 = "1.2"' 'TPM2 = "2.0"' 'FIFO_LEGACY = "fifo_legacy"' 'FIFO = "fifo"' 'CRB = "crb"' > "${chipsec_site}/chipsec/library/tpm/tpm_defines.py" && \
-    PYTHONHASHSEED=0 python3 -m compileall -f -q -j 1 \
+    PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 python3 -m compileall -f -q -j 1 \
       --invalidation-mode=checked-hash \
       "${chipsec_site}/chipsec" && \
     rm -rf /root/.cache /tmp/pip-* /tmp/chipsec-requirements.txt
@@ -169,10 +169,10 @@ RUN case "$(uname -m)" in \
     ln -sf /usr/lib/opt/antimony/antimony /usr/bin/antimony-stable && \
     test -x /usr/lib/opt/antimony/chrome
 
-# ── GNOME Settings + System Trust panel (yubi-OS/gnome-control-center v51.2.1-yubios.1) ──
+# ── GNOME Settings + System Trust panel (yubi-OS/gnome-control-center v51.2.1-yubios.2) ──
 # Pinned in PINNED.md under "yubi-OS Release Binaries". Stock Fedora
 # gnome-control-center stays in the dnf block above (pulls runtime deps); this
-# upgrades main + filesystem subpackage together to 51.2.1-2.yubios.fc45 after
+# upgrades main + filesystem subpackage together to 51.2.1-3.yubios.fc45 after
 # verifying both SHA-256 and SHA-512. Two single-package transactions: the
 # two-package `rpm -Uvh gcc.rpm gcc-fs.rpm` transaction aborted on fc45 with
 # "error: open of nter-filesystem failed" (rpm CLI lost the main package's
@@ -182,24 +182,24 @@ RUN case "$(uname -m)" in \
 # The installed gnome-system-trust-panel.desktop is then re-categorised in
 # place (X-GNOME-SystemSettings -> HardwareSettings;X-GNOME-DevicesSettings;)
 # so System Trust lists in the main Settings sidebar, not the System subpage,
-# without rebuilding the checksum-pinned v51.2.1-yubios.1 RPM; the fork's
-# yubios branch carries the same Categories fix for the next release.
+# v51.2.1-yubios.2 (fork 28f9899455cc) already ships these Categories, so the
+# sed is now a no-op kept as a guard; the grep asserts below still hold.
 RUN case "$(uname -m)" in \
       aarch64) \
         gcc_arch="aarch64"; \
-        gcc_sha256="565452664f0aae15f778610fa75456d389ea62e74e5acc9f573f5032dfd84d21"; \
-        gcc_sha512="fc34ab6bcfd4f1f9f556bece765214f99ae1f91594593e943d7ab700312badd3ecff97e3740e50bef5e7518bfb5f69ee7142d49a83b0e084d5f829fcca34b0aa" ;; \
+        gcc_sha256="73fb91b5e3b06069a465a5b53e9d1d7dcb8f3b61e56e8269ac452dde3ca47125"; \
+        gcc_sha512="9ee85d083b0b2f9edf3a0ce59af1acb7e1eb377a68940137efd0c9de7a2891785c0b1231d6a048278f82d712faf1b55c84111c93d8cbbb219419ba09ebfed449" ;; \
       x86_64) \
         gcc_arch="x86_64"; \
-        gcc_sha256="5924324dbf2544940470dc6b7656405bcf3592f8133e8a9df1cbb5bd042d44b2"; \
-        gcc_sha512="504231f92b7ebb1bf84777c2dc3863b2cc7c90a785a9313c4169cf0866196d55003b9253bd8af6204462fbc9bb9874b28b693a014003ae0cf2e55419a3762457" ;; \
+        gcc_sha256="e4c8a61586155cc106c1643e94e32b2bc0a26885f3d4f1be3bb856f6bd0b77d5"; \
+        gcc_sha512="d0a3ca87c93b8dd862e7e73bf36c10172f160ccc382bed2d178078c9becd5fb97b36085164a779f14313a1efe41caf6ee838bee8c4b879c143c952730f45140f" ;; \
       *) echo "unsupported arch: $(uname -m)" >&2; exit 1 ;; \
     esac && \
-    gcc_fs_sha256="0ff4b91ecab71e20d965cf1386c8426e089b4ee6458d785ffe9d977433d61e6e" && \
-    gcc_fs_sha512="00eaa112cef405b590722e2266d0ad1f9a0124137a423cfb3035e6fc9254306cb66c042199c1ad4a3b4c4b81bf0bb2ec519f0f4462b84ea498e539df29d74fc8" && \
-    gcc_base="https://github.com/yubi-OS/gnome-control-center/releases/download/v51.2.1-yubios.1" && \
-    curl -fsSL --retry 3 --retry-delay 2 -o /tmp/gcc.rpm "${gcc_base}/gnome-control-center-51.2.1-2.yubios.fc45.${gcc_arch}.rpm" && \
-    curl -fsSL --retry 3 --retry-delay 2 -o /tmp/gcc-fs.rpm "${gcc_base}/gnome-control-center-filesystem-51.2.1-2.yubios.fc45.noarch.rpm" && \
+    gcc_fs_sha256="acc53a61a67ceafd7ff1103ae785700e33aa62c040723f83ac4715f0c05b484e" && \
+    gcc_fs_sha512="efa578a30e1c5bf940163ec12349d9bfacec8ecadcee053cafb641e1cf0174b2a46979af4c73101ce19ffc4bfefe9219b828362de5bb4a4b7d44f50e76b9c7d7" && \
+    gcc_base="https://github.com/yubi-OS/gnome-control-center/releases/download/v51.2.1-yubios.2" && \
+    curl -fsSL --retry 3 --retry-delay 2 -o /tmp/gcc.rpm "${gcc_base}/gnome-control-center-51.2.1-3.yubios.fc45.${gcc_arch}.rpm" && \
+    curl -fsSL --retry 3 --retry-delay 2 -o /tmp/gcc-fs.rpm "${gcc_base}/gnome-control-center-filesystem-51.2.1-3.yubios.fc45.noarch.rpm" && \
     printf '%s  /tmp/gcc.rpm\n%s  /tmp/gcc-fs.rpm\n' "${gcc_sha256}" "${gcc_fs_sha256}" > /tmp/gcc.sha256 && \
     printf '%s  /tmp/gcc.rpm\n%s  /tmp/gcc-fs.rpm\n' "${gcc_sha512}" "${gcc_fs_sha512}" > /tmp/gcc.sha512 && \
     sha256sum --check --strict /tmp/gcc.sha256 && \
@@ -210,7 +210,7 @@ RUN case "$(uname -m)" in \
     grep -q 'X-GNOME-DevicesSettings;' /usr/share/applications/gnome-system-trust-panel.desktop && \
     ! grep -q 'X-GNOME-SystemSettings' /usr/share/applications/gnome-system-trust-panel.desktop && \
     rm -f /tmp/gcc.rpm /tmp/gcc-fs.rpm /tmp/gcc.sha256 /tmp/gcc.sha512 && \
-    [ "$(rpm -q --qf '%{VERSION}-%{RELEASE} ' gnome-control-center gnome-control-center-filesystem)" = '51.2.1-2.yubios.fc45 51.2.1-2.yubios.fc45 ' ] && \
+    [ "$(rpm -q --qf '%{VERSION}-%{RELEASE} ' gnome-control-center gnome-control-center-filesystem)" = '51.2.1-3.yubios.fc45 51.2.1-3.yubios.fc45 ' ] && \
     test -f /usr/share/applications/gnome-system-trust-panel.desktop && \
     test -f /usr/share/icons/hicolor/scalable/apps/org.gnome.Settings-system-trust-symbolic.svg
 
@@ -239,7 +239,7 @@ RUN wp_commit="09f209a48153c6cef4faae9b247146abce4c5441" && \
     sha256sum --check --strict /tmp/logo.sha256 && \
     sha512sum --check --strict /tmp/logo.sha512 && \
     install -d -m 0755 /usr/share/yubiOS/splash /usr/share/plymouth/themes/spinner /usr/share/pixmaps /etc/plymouth && \
-    python3 -c 'from PIL import Image; im = Image.open("/tmp/yubios-owner-orbit-2048.png").convert("RGB"); im.resize((512, 512), Image.Resampling.BOX).save("/usr/share/yubiOS/splash/yubios-owner-orbit.bmp", format="BMP"); im.resize((512, 512), Image.Resampling.BOX).save("/usr/share/pixmaps/yubios-logo.png", format="PNG"); im.resize((256, 256), Image.Resampling.BOX).save("/usr/share/plymouth/themes/spinner/header-image.png", format="PNG"); im.resize((128, 128), Image.Resampling.BOX).save("/usr/share/plymouth/themes/spinner/watermark.png", format="PNG"); im.resize((256, 256), Image.Resampling.BOX).save("/usr/share/pixmaps/fedora-logo-small.png", format="PNG"); im.resize((256, 256), Image.Resampling.BOX).save("/usr/share/pixmaps/system-logo-white.png", format="PNG")' && \
+    PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 python3 -c 'from PIL import Image; im = Image.open("/tmp/yubios-owner-orbit-2048.png").convert("RGB"); im.resize((512, 512), Image.Resampling.BOX).save("/usr/share/yubiOS/splash/yubios-owner-orbit.bmp", format="BMP"); im.resize((512, 512), Image.Resampling.BOX).save("/usr/share/pixmaps/yubios-logo.png", format="PNG"); im.resize((256, 256), Image.Resampling.BOX).save("/usr/share/plymouth/themes/spinner/header-image.png", format="PNG"); im.resize((128, 128), Image.Resampling.BOX).save("/usr/share/plymouth/themes/spinner/watermark.png", format="PNG"); im.resize((256, 256), Image.Resampling.BOX).save("/usr/share/pixmaps/fedora-logo-small.png", format="PNG"); im.resize((256, 256), Image.Resampling.BOX).save("/usr/share/pixmaps/system-logo-white.png", format="PNG")' && \
     printf '[Daemon]\nTheme=spinner\nShowDelay=0\nDeviceTimeout=8\n' > /etc/plymouth/plymouthd.conf && \
     printf '[Daemon]\nTheme=spinner\nShowDelay=0\nDeviceTimeout=8\n' > /usr/share/plymouth/plymouthd.defaults && \
     rm -f /tmp/yubios-owner-orbit-2048.png /tmp/logo.sha256 /tmp/logo.sha512 && \
@@ -367,7 +367,8 @@ RUN rm -f /etc/pam.d/system-auth /etc/pam.d/password-auth && \
 # when the signed UKI is present at /usr/lib/yubiOS/uki/yubios.efi. The unit is a
 # no-op when the UKI is absent (bootc OCI image built without the yubios-uki
 # Bake target), so this lands safely before the UKI-into-image wiring ships.
-COPY usr/lib/systemd/system/yubios-uki-install.service /etc/systemd/system/yubios-uki-install.service
+# The unit ships only in /usr/lib/systemd/system (COPY usr/ above). A copy in the
+# persistent /etc would shadow every future /usr update of the unit (fvf46 C1).
 COPY usr/lib/systemd/system/yubios-uki-install.service /usr/lib/systemd/system/yubios-uki-install.service
 
 RUN systemctl preset-all && \
@@ -379,6 +380,9 @@ RUN systemctl preset-all && \
     ln -sf ../yubiOS-lvm-usr-overlay.service /usr/lib/systemd/system/multi-user.target.wants/yubiOS-lvm-usr-overlay.service && \
     ln -sf ../yubiOS-uki-resign.path /usr/lib/systemd/system/multi-user.target.wants/yubiOS-uki-resign.path && \
     ln -sf ../yubiOS-ostree-composefs-sync.service /usr/lib/systemd/system/multi-user.target.wants/yubiOS-ostree-composefs-sync.service && \
+    mkdir -p /usr/lib/systemd/user/default.target.wants && \
+    ln -sf ../yubiOS-ssh-stub-import.service /usr/lib/systemd/user/default.target.wants/yubiOS-ssh-stub-import.service && \
+    rm -f /etc/systemd/system/yubios-uki-install.service && \
     ln -sf /dev/null /etc/systemd/system/boot.automount && \
     ln -sf /dev/null /usr/lib/systemd/system/boot.automount && \
     ln -sf /dev/null /etc/systemd/system/geoclue.service && \
@@ -401,7 +405,7 @@ RUN mkdir -p /etc/yubico && touch /etc/yubico/u2f_keys && chmod 600 /etc/yubico/
 RUN install -d -m 0755 /usr/lib/systemd/system/serial-getty@.service.d && \
     printf "[Service]\nExecStart=\nExecStart=-/sbin/agetty -o '-p -- \\\\\\\\u' --keep-baud 115200,57600,38400,9600 - \$TERM\n" \
       > /usr/lib/systemd/system/serial-getty@.service.d/05-yubiOS-baud.conf && \
-    python3 -c 'import glob; [open(p, "wb").write(d.replace(b"serial2:1500000n8\x00", b"serial2:115200n8\x00\x00")) for p in glob.glob("/usr/lib/modules/*/dtb/rockchip/*.dtb") for d in [open(p, "rb").read()] if b"serial2:1500000n8\x00" in d]' && \
+    PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 python3 -c 'import glob; [open(p, "wb").write(d.replace(b"serial2:1500000n8\x00", b"serial2:115200n8\x00\x00")) for p in glob.glob("/usr/lib/modules/*/dtb/rockchip/*.dtb") for d in [open(p, "rb").read()] if b"serial2:1500000n8\x00" in d]' && \
     if [ "$(uname -m)" = "aarch64" ]; then \
       set -- /usr/lib/modules/*/ && \
       kver="$(basename "$1")" && \
@@ -409,6 +413,23 @@ RUN install -d -m 0755 /usr/lib/systemd/system/serial-getty@.service.d && \
         "/usr/lib/modules/${kver}/dtb/rockchip/rk3399-rockpro64.dtb" \
         "/usr/lib/modules/${kver}/dtb/rockchip/rk3588-rock-5b.dtb"; \
     fi
+
+# ── Strip group/world write from every shipped unit, PAM, yubiOS, dracut, udev, ──
+# ── tmpfiles, repart, bootc and kernel-install path (fvf46/fvf47 C1) ───────────
+# The build context can carry 0666/0777 modes (runner umask), and COPY keeps them:
+# fvf46 showed world-writable /usr/lib/systemd/system/yubiOS-*.service and
+# /etc/systemd/system/yubios-uki-install.service, i.e. any local user could rewrite a
+# root unit. Fail the build if anything group/world-writable is left.
+# /usr/lib/clock-epoch: systemd's clock floor on boards without an RTC battery; its
+# mtime is pinned to SOURCE_DATE_EPOCH by the normalization step below.
+RUN for d in /usr/lib/systemd /usr/lib/yubiOS /usr/lib/pam.d /usr/lib/dracut /usr/lib/dracut.conf.d \
+      /usr/lib/udev /usr/lib/tmpfiles.d /usr/lib/repart.d /usr/lib/bootc /usr/lib/kernel \
+      /usr/lib/systemd/user /etc/systemd /etc/pam.d /etc/kernel /etc/yubico; do \
+      if [ -e "$d" ]; then chmod -R go-w "$d"; fi; \
+    done && \
+    test -z "$(find /usr/lib/systemd /usr/lib/yubiOS /etc/systemd -xdev ! -type l -perm /022 -print -quit)" && \
+    touch -d "@${SOURCE_DATE_EPOCH:-1700000000}" /usr/lib/clock-epoch && \
+    test -f /usr/lib/clock-epoch
 
 # ── Regenerate the shipped initramfs so usr/lib/dracut.conf.d/* actually applies ──
 # COPY usr/ above lands dracut.conf.d fragments (fido2, composefs, and the
@@ -458,7 +479,7 @@ RUN PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 python3 -c 'import os, sqlite3; p
     ln -sfn sysroot/ostree /ostree && \
     find /var -xdev -mindepth 1 -type f ! -path '/var/log/chipsec*' -delete && \
     find /var -xdev -mindepth 1 -type l -delete && \
-    python3 -c 'import os, stat; lines = ["# SPDX-License-Identifier: LGPL-2.1-or-later", "d /var/lib/yubiOS 0755 root root - -", "d /var/lib/yubiOS/oci 0755 root root - -", "d /var/opt 0755 root root - -", "L+ /var/opt/antimony - - - - /usr/lib/opt/antimony"];     [lines.append(f"d {r} {stat.S_IMODE(os.lstat(r).st_mode):04o} root root - -") for r, _, _ in os.walk("/var") if r != "/var"];     open("/usr/lib/tmpfiles.d/yubiOS-state.conf", "w").write("\n".join(sorted(set(lines))) + "\n")' && \
+    PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 python3 -c 'import os, stat; lines = ["# SPDX-License-Identifier: LGPL-2.1-or-later", "d /var/lib/yubiOS 0755 root root - -", "d /var/lib/yubiOS/oci 0755 root root - -", "d /var/opt 0755 root root - -", "L+ /var/opt/antimony - - - - /usr/lib/opt/antimony"];     [lines.append(f"d {r} {stat.S_IMODE(os.lstat(r).st_mode):04o} root root - -") for r, _, _ in os.walk("/var") if r != "/var"];     open("/usr/lib/tmpfiles.d/yubiOS-state.conf", "w").write("\n".join(sorted(set(lines))) + "\n")' && \
     find /tmp -mindepth 1 -delete && \
     find /run -mindepth 1 -maxdepth 1 ! -name systemd -exec rm -rf {} + && \
     find /run/systemd -mindepth 1 -maxdepth 1 ! -name resolve -exec rm -rf {} +

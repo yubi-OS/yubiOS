@@ -72,6 +72,23 @@ if [ -e /dev/mapper/crypt ]; then
   fi
 fi
 
+# fvf47: never fall back to a loopback home on the 8 GiB root partition once disk
+# encryption is enrolled. /var/home must be the yubios-root LV inside /dev/mapper/crypt.
+home_on_lvm() {
+  local src a b
+  src="$(findmnt -nvo SOURCE /var/home 2>/dev/null | head -n1 || true)"
+  case "$src" in
+    /dev/mapper/lvm-yubios--root|/dev/lvm/yubios-root) return 0 ;;
+    "") return 1 ;;
+  esac
+  a="$(readlink -f "$src" 2>/dev/null || echo "$src")"
+  b="$(readlink -f /dev/lvm/yubios-root 2>/dev/null || true)"
+  [ -n "$b" ] && [ "$a" = "$b" ]
+}
+if [ -f "${YUBIOS_STATE_DIR:-/var/lib/yubiOS}/.luks-enrolled" ] && ! home_on_lvm; then
+  die "LUKS is enrolled but /var/home is not mounted from /dev/lvm/yubios-root (crypt > lvm). Refusing to create a home on the root partition; check 'systemctl status yubiOS-lvm-usr-overlay.service'."
+fi
+
 # Purge the LD_PRELOAD/libfast_homed.so drop-ins written by fccd6e43/2641a872. A file with the
 # same name in /etc/systemd/system/<unit>.d/ overrides the image's /usr/lib copy, so a stale
 # /etc copy would keep injecting the preload into systemd-homed, systemd-homework and GDM.
@@ -130,7 +147,7 @@ done
 HOME_IMAGE_PATH="/home/${USERNAME}.home"
 log "Creating homed home for $USERNAME"
 log "  Storage : $STORAGE (LUKS2 on /dev/lvm/yubios-root -> $HOME_IMAGE_PATH)"
-log "  FS      : $FS_TYPE (online discard=yes, offline discard=no, noinit_itable, auto-resize=off)"
+log "  FS      : $FS_TYPE (online discard=no, offline discard=no, noinit_itable, auto-resize=off)"
 log "  Size    : $DISK_SIZE"
 log "  Groups  : $MEMBER_OF"
 log ""
@@ -179,8 +196,8 @@ fi
 log "Verifying enrollment..."
 homectl inspect "$USERNAME" --no-pager
 
-mkdir -p /var/lib/yubiOS
-touch /var/lib/yubiOS/.homed-enrolled
+mkdir -p "${YUBIOS_STATE_DIR:-/var/lib/yubiOS}"
+install -m 0644 /dev/null "${YUBIOS_STATE_DIR:-/var/lib/yubiOS}/.homed-enrolled"
 log "Homed enrollment complete for '$USERNAME'."
 log "Test unlock with: homectl authenticate $USERNAME"
 log "Test activation (PIN + touch) with: homectl activate $USERNAME && homectl deactivate $USERNAME"

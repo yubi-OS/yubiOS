@@ -108,12 +108,87 @@ for p_str in sys.argv[2:]:
 PY
 }
 
+# ---------------------------------------------------------------------------
+# eMMC guard + stale-tail wipe helpers (fvf47: the RockPro64 eMMC is mmcblk2,
+# so a name-only mmcblk0 guard is not enough). FLASH_SYSFS_ROOT / FLASH_DEV_ROOT
+# only exist for the hermetic unit tests (tests/unit/test-flash-device-guard.bats).
+# ---------------------------------------------------------------------------
+# Parent disk name of a /dev/<name> (mmcblk2p1 -> mmcblk2, sdb1 -> sdb, nvme0n1p2 -> nvme0n1).
+flash_parent_disk_name() {
+  local base
+  base="$(basename "$1")"
+  case "$base" in
+    mmcblk*p[0-9]*|nvme*n*p[0-9]*) printf '%s\n' "${base%p*}" ;;
+    sd*[0-9]|vd*[0-9]) printf '%s\n' "${base%%[0-9]*}" ;;
+    *) printf '%s\n' "$base" ;;
+  esac
+}
+
+# Returns 0 when $1 is (or is a partition of) a non-removable eMMC: the MMC core
+# reports device/type MMC for eMMC (SD for cards) and only eMMC exposes boot0/boot1.
+flash_is_emmc() {
+  local disk sysfs="${FLASH_SYSFS_ROOT:-}" devroot="${FLASH_DEV_ROOT:-}" type
+  disk="$(flash_parent_disk_name "$1")"
+  type="$(cat "${sysfs}/sys/block/${disk}/device/type" 2>/dev/null || true)"
+  [ "$type" = "MMC" ] && return 0
+  [ -e "${devroot}/dev/${disk}boot0" ] && return 0
+  [ -e "${sysfs}/sys/block/${disk}boot0" ] && return 0
+  return 1
+}
+
+guard_not_emmc() {
+  if flash_is_emmc "$1"; then
+    die "REFUSING: $1 is an onboard eMMC ($(flash_parent_disk_name "$1")), not a removable SD/USB target"
+  fi
+}
+
+# MiB offset (bs=1M seek) of the first MiB boundary after p2, printed only when
+# the card is large enough to hold a stale p3 there (p2_end + 32768 sectors).
+tail_wipe_seek_mib() {
+  local p2_start="$1" p2_size="$2" disk_sectors="$3" p2_end
+  p2_end=$((p2_start + p2_size))
+  if [ "$disk_sectors" -gt $((p2_end + 32768)) ]; then
+    printf '%s\n' $(( (p2_end + 2047) / 2048 ))
+  fi
+}
+
+# Zero 16 MiB right after p2 so a LUKS2 header left by an earlier enrollment's p3
+# (enroll-luks.sh appends p3 at the same offset every time) never survives a reflash.
+wipe_stale_tail() {
+  local dev="$1" p2="$2" sys_p2 start size disk_sectors seek
+  sys_p2="/sys/class/block/$(basename "$p2")"
+  start="$(cat "$sys_p2/start" 2>/dev/null || true)"
+  size="$(cat "$sys_p2/size" 2>/dev/null || true)"
+  disk_sectors="$(cat "/sys/class/block/$(basename "$dev")/size" 2>/dev/null || true)"
+  if [ -z "$start" ] || [ -z "$size" ] || [ -z "$disk_sectors" ]; then
+    warn "cannot read p2 geometry for $p2; stale p3 header wipe skipped"
+    return 0
+  fi
+  seek="$(tail_wipe_seek_mib "$start" "$size" "$disk_sectors")"
+  [ -n "$seek" ] || return 0
+  sudo dd if=/dev/zero of="$dev" bs=1M count=16 seek="$seek" conv=fsync status=none
+  echo "Zeroed 16 MiB at ${seek} MiB on $dev (stale p3/LUKS2 header region after p2)"
+}
+
 # Handle non-destructive inspection / self-test modes before touching host state
 if [ "${1:-}" = "--print-board-config" ]; then
   [ -n "${2:-}" ] || die "--print-board-config requires a board name"
   resolve_board_target_spec "$2"
   printf 'BOARD=%s\nTARGET_OCI_ARCH=%s\nTARGET_UNAME_M=%s\nDPS_ROOT_PART_UUID=%s\nEXPECTED_EFI_BOOT_LOADER=%s\nEXPECTED_SDBOOT_LOADER=%s\nEXPECTED_PE_MACHINE_HEX=%s\nNEEDS_ROCKCHIP_SPL=%s\n' \
     "$2" "$TARGET_OCI_ARCH" "$TARGET_UNAME_M" "$DPS_ROOT_PART_UUID" "$EXPECTED_EFI_BOOT_LOADER" "$EXPECTED_SDBOOT_LOADER" "$EXPECTED_PE_MACHINE_HEX" "$NEEDS_ROCKCHIP_SPL"
+  exit 0
+fi
+
+if [ "${1:-}" = "--guard-emmc" ]; then
+  [ -n "${2:-}" ] || die "--guard-emmc requires a device path"
+  guard_not_emmc "$2"
+  echo "OK: $2 is not an eMMC"
+  exit 0
+fi
+
+if [ "${1:-}" = "--print-tail-wipe-seek" ]; then
+  [ -n "${4:-}" ] || die "--print-tail-wipe-seek requires <p2_start> <p2_size> <disk_sectors> (512-byte sectors)"
+  tail_wipe_seek_mib "$2" "$3" "$4"
   exit 0
 fi
 
@@ -205,6 +280,7 @@ lsusb || true
 guard_block_device() {
   local dev="$1"
   [ -b "$dev" ] || die "Target $dev is not a block device"
+  guard_not_emmc "$dev"
   local base
   base="$(basename "$dev")"
   case "$base" in
@@ -572,6 +648,10 @@ provision_sd_directly() {
   done
   sudo umount -R "$MNT_DIR" 2>/dev/null || true
   sudo umount "$p1" "$p2" 2>/dev/null || true
+  # Wipe every existing partition's signatures (incl. a stale p3 LUKS2 header), then the disk.
+  for part in $(lsblk -lnpo NAME,TYPE "$dev" 2>/dev/null | awk '$2 == "part" { print $1 }'); do
+    sudo wipefs -a "$part" 2>/dev/null || true
+  done
   sudo wipefs -a "$p1" "$p2" "$dev" 2>/dev/null || sudo wipefs -a "$dev" 2>/dev/null || true
   sudo dd if=/dev/zero of="$dev" bs=1M count=16 conv=fsync status=none 2>/dev/null || true
   sudo partprobe "$dev" 2>/dev/null || true
@@ -582,6 +662,7 @@ provision_sd_directly() {
   sleep 2
   [ -b "$p1" ] || die "ESP partition $p1 did not appear on $dev"
   [ -b "$p2" ] || die "Root partition $p2 did not appear on $dev"
+  wipe_stale_tail "$dev" "$p2"
 
   sudo "${THROTTLE[@]}" mkfs.vfat -F 32 -n EFI "$p1"
   sudo "${THROTTLE[@]}" mkfs.ext4 -F -q -O verity,^has_journal -E lazy_itable_init=1 -L yubiOS-root "$p2"
