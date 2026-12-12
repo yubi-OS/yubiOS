@@ -1,6 +1,8 @@
 # RBF field study: the five-paper data flow on live embeddings
 
-30 November 2026. [Plan](PLAN.md) · [Data flow and all 17 questions](DATAFLOW.md) · [RBF mathematics](RBF.md) · [Sources](SOURCES.md) · [Instrument](../../../tools/rbf-field/README.md)
+30 November 2026. [Plan](PLAN.md) · [Data flow and all 18 questions](DATAFLOW.md) · [RBF mathematics](RBF.md) · [Sources](SOURCES.md) · [Instrument](../../../tools/rbf-field/README.md)
+
+[Q18](selection/REPORT.md) tests when switching helps and when to ask for evidence. [Inspect individual decisions](../../../tools/rbf-field/SELECTION.md).
 
 **Start here for new data.** [Review a batch of descriptions or BGE-M3 vectors](../../../tools/rbf-field/ROUTING.md). [Q17](applied/REPORT.md) compares 254 field terms with a fresh 15-input test through both decoders.
 

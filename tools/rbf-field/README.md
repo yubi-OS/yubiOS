@@ -1,5 +1,7 @@
 # rbf-field
 
+**Individual lens selection** · [Run the Q18 review queue](SELECTION.md) and inspect [the failed switching test](../../papers/data/rbf-field/selection/REPORT.md).
+
 **Applied tool** · [Route text or vectors and open an offline review dashboard](ROUTING.md). Run `python tools/rbf-field/route.py --demo --out review.html` from the repository root. [Q17 results and limits](../../papers/data/rbf-field/applied/REPORT.md).
 
 The five-paper data flow with RBF kernels at each stage, measured on live embeddings only. [Data flow](../../papers/data/rbf-field/DATAFLOW.md) · [RBF mathematics](../../papers/data/rbf-field/RBF.md) · [Results](../../papers/data/rbf-field/README.md)

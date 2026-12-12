@@ -34,6 +34,9 @@ flowchart TD
   S13 -->|Landmarks| E
   S15 -.->|Audit change only| E
   E --> D["Export reviewer decision beside original labels"]
+  R --> A18["Q18 · Score both readings from reference folds"]
+  S9 -->|Signed class contrasts| A18
+  A18 -.->|Prioritize evidence requests| E
 ```
 
 [Question-by-question evidence](QUESTION-AUDIT.md) · [Run the Q17 review tool](../../../tools/rbf-field/ROUTING.md)
@@ -339,3 +342,11 @@ On fresh Cloudflare vectors both original readouts predicted B for every unequal
 On 254 held-out terms native RBF got 210 correct and lensed RBF 207. The agreement rule suggested 238, of which 196 were correct. It let 42 of 44 native errors through. In a new Cloudflare run with 12 labeled descriptions and three unscored stress inputs, the original RBFs got 9 and 10 of 12 correct. After each chart’s own decoder and independent re-embedding, the corresponding results were 6 and 4. Exact landmark pairs survived on only 1 and 2 of 12. The geometry, class evidence and reconstruction can now be compared per item. The source remains authoritative.
 
 [Decision fixed before testing](applied/PLAN.md) · [Crossed results and limitations](applied/REPORT.md) · [Run or replay](../../../tools/rbf-field/ROUTING.md) · [Offline checks](../../../tools/rbf-field/check-route.py)
+
+### 18. Can geometric and spectral evidence predict an individual improvement?
+
+At S4 and S9 compare both normalized RBF winners using score gaps, neighborhoods, pole geometry, Walsh degrees 1–3 and degree-three spherical kernels. Train a shared correctness model with out-of-fold reference readings. Keep its assessment outside the source decision. A selector can repair only those native errors where the other chart is correct.
+
+On the 254 archived definitions there were zero such opportunities. Among 220 new Cloudflare embeddings of Schema.org property sets there was one. The forced model recovered it but lost ten correct native predictions. The fixed cutoff deferred that repair and accepted two harmful switches. Automatic switching failed. Reviewing the lowest-scoring fifth found 31 native errors on the new set, versus 30 by the native gap alone and 18.8 expected at random. Use this for review prioritization, with no demonstrated reliable improvement over the simpler ranking. The 93 shared errors on sparse records require evidence beyond the two existing predictions.
+
+[Protocol](selection/PLAN.md) · [Measurements and three worked cases](selection/REPORT.md) · [Run the audit](../../../tools/rbf-field/SELECTION.md)
