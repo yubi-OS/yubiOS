@@ -19,6 +19,7 @@ on:
       - 'papers/data/rbf-field/reciprocal/**'
       - 'papers/data/rbf-field/width/**'
       - 'papers/data/rbf-field/applied/**'
+      - 'papers/data/rbf-field/selection/**'
       - 'papers/data/rbf-field/ratios-review/checkpoint/**'
 permissions:
   contents: read
@@ -66,3 +67,5 @@ jobs:
           /usr/bin/python3 tools/rbf-field/check-reciprocal.py "$out" --signed
       - name: Replay Q17 source routing and both decoder returns offline
         run: /usr/bin/python3 tools/rbf-field/check-route.py
+      - name: Refit Q18 and verify both transfer and field decisions offline
+        run: /usr/bin/python3 tools/rbf-field/check-selection.py
