@@ -1,0 +1,53 @@
+{
+  "model": "@cf/baai/bge-m3",
+  "pooling": "cls",
+  "shape": [
+    220,
+    1024
+  ],
+  "encoding": "float32-le",
+  "inputs_sha256": "fbc8ca4f47f1008982f33946f2f22f3abd93c827e76815eda58b511d09413437",
+  "sha256": "59ab5e1f8907ab52ad667ea6c38abff26137dbac3eeadcbf15d0888a2441b8f0",
+  "parts": [
+    {
+      "file": "properties-00.f32",
+      "sha256": "466a3520e1df30a95d92e1ae71fba321fb0aa624ee6e9f90cbfff9664b6b4df7"
+    },
+    {
+      "file": "properties-01.f32",
+      "sha256": "7bad56cc2acd92250bc6c7a674faf4c81afa9f47f75dc38c7f20e16ca3f497f6"
+    },
+    {
+      "file": "properties-02.f32",
+      "sha256": "3884ea99c8d06dd0b047b54d32e4be5c28116e82aa7bcafe094cfca2794105e1"
+    },
+    {
+      "file": "properties-03.f32",
+      "sha256": "7aed893207c6226e11f35109c6dc6a47ff9796c4e72df40cda620b9860aa99aa"
+    },
+    {
+      "file": "properties-04.f32",
+      "sha256": "a5f20d2a211b191b1a94b5903191cff43f414d02a9f8b75454eaaec6edaf9229"
+    },
+    {
+      "file": "properties-05.f32",
+      "sha256": "7b58ddd53557dee540f326daed62b4f02aa26ad93b9b419ad5a6f2b1c765e605"
+    },
+    {
+      "file": "properties-06.f32",
+      "sha256": "ab67421b1c09cd43366a0be01ba8a975444752a240ac4c77ae28709265d26d82"
+    },
+    {
+      "file": "properties-07.f32",
+      "sha256": "4801e399562a802d7efb24a9e4399eb7af8907863e79ab6a3875361edc13f516"
+    },
+    {
+      "file": "properties-08.f32",
+      "sha256": "371057807e0f13e997de0d7199dd6dc911eb0479aa79a2b681c508a45074e06f"
+    },
+    {
+      "file": "properties-09.f32",
+      "sha256": "f0050d6f7a8f3680060b506878973e3e8306ec26ede21e8423ec3a50b40313d9"
+    }
+  ]
+}
