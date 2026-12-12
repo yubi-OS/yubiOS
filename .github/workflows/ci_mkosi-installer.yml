@@ -98,7 +98,7 @@ permissions:
 
 env:
   BUILDKIT_IMAGE: docker.io/moby/buildkit:v0.35.0@sha256:aa632b921ef07411d2cb77292cd34213d4f7b384001d6fceef1e1f25bf9752bb # v0.35.0
-  FEDORA_BOOTC_IMAGE: quay.io/fedora/fedora-bootc@sha256:ba4cc554293f3fb8846a0cbe469c85f434b2041d20ed49e9a2e38aec383491ae # 45 (45.20261127.0) — see PINNED.md
+  FEDORA_BOOTC_IMAGE: quay.io/fedora/fedora-bootc@sha256:9d63be4f21bfe519d2904c51307b41ba267b93a98b31c7eb4ccc26d6db6004a9 # 45 (45.20261212.0) — see PINNED.md
 
 jobs:
   build:

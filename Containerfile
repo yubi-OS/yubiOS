@@ -8,8 +8,8 @@
 # tracked by .github/workflows/fetch-fedora-bootc-manifest.yml and recorded in
 # PINNED.md; the FROM carries only the immutable OCI index digest so there is a
 # single source of identity (no tag+digest ambiguity for Build Policy/tooling).
-# quay.io/fedora/fedora-bootc:45 (org.opencontainers.image.version=45.20261127.0)
-FROM quay.io/fedora/fedora-bootc@sha256:ba4cc554293f3fb8846a0cbe469c85f434b2041d20ed49e9a2e38aec383491ae AS rootfs_prep
+# quay.io/fedora/fedora-bootc:45 (org.opencontainers.image.version=45.20261212.0)
+FROM quay.io/fedora/fedora-bootc@sha256:9d63be4f21bfe519d2904c51307b41ba267b93a98b31c7eb4ccc26d6db6004a9 AS rootfs_prep
 
 # BuildKit also consumes this special argument for OCI timestamps. Declaring it
 # makes the same canonical epoch visible to package/build tools in RUN steps.
