@@ -1,0 +1,1805 @@
+[
+  {
+    "id": "P001",
+    "text": "about agent result comment",
+    "label": "Action",
+    "blocks": [
+      94
+    ]
+  },
+  {
+    "id": "P002",
+    "text": "about aggregate rating author comment comment count date modified date published description headline image is part of keywords main entity of page name publisher url word count",
+    "label": "CreativeWork",
+    "blocks": [
+      308
+    ]
+  },
+  {
+    "id": "P003",
+    "text": "about audience author date published description name publication type",
+    "label": "CreativeWork",
+    "blocks": [
+      417
+    ]
+  },
+  {
+    "id": "P004",
+    "text": "about audience educational alignment educational level is based on learning resource type name time required typical age range url video",
+    "label": "CreativeWork",
+    "blocks": [
+      345
+    ]
+  },
+  {
+    "id": "P005",
+    "text": "about audience last reviewed main content of page mentions specialty",
+    "label": "CreativeWork",
+    "blocks": [
+      420
+    ]
+  },
+  {
+    "id": "P006",
+    "text": "about audit date certification identification certification rating certification status date published description expires has measurement issued by logo name url valid from valid in",
+    "label": "CreativeWork",
+    "blocks": [
+      276
+    ]
+  },
+  {
+    "id": "P007",
+    "text": "about bcc recipient cc recipient date published date read message attachment sender to recipient",
+    "label": "CreativeWork",
+    "blocks": [
+      322
+    ]
+  },
+  {
+    "id": "P008",
+    "text": "about content reference time description name",
+    "label": "CreativeWork",
+    "blocks": [
+      215
+    ]
+  },
+  {
+    "id": "P009",
+    "text": "about coverage end time coverage start time description headline live blog update",
+    "label": "CreativeWork",
+    "blocks": [
+      374
+    ]
+  },
+  {
+    "id": "P010",
+    "text": "about date published date read message attachment recipient sender",
+    "label": "CreativeWork",
+    "blocks": [
+      321
+    ]
+  },
+  {
+    "id": "P011",
+    "text": "about has part name",
+    "label": "CreativeWork",
+    "blocks": [
+      258,
+      260
+    ]
+  },
+  {
+    "id": "P012",
+    "text": "about has part name review aspect text",
+    "label": "CreativeWork",
+    "blocks": [
+      257
+    ]
+  },
+  {
+    "id": "P013",
+    "text": "about has part name text",
+    "label": "CreativeWork",
+    "blocks": [
+      261
+    ]
+  },
+  {
+    "id": "P014",
+    "text": "about is based on legislation amends legislation date legislation identifier legislation legal force legislation passed by legislation repeals legislation type name temporal coverage",
+    "label": "CreativeWork",
+    "blocks": [
+      217
+    ]
+  },
+  {
+    "id": "P015",
+    "text": "about name review aspect text",
+    "label": "CreativeWork",
+    "blocks": [
+      256
+    ]
+  },
+  {
+    "id": "P016",
+    "text": "abstract author end date genre name start date",
+    "label": "CreativeWork",
+    "blocks": [
+      310
+    ]
+  },
+  {
+    "id": "P017",
+    "text": "accepted answer answer count author date created name suggested answer text upvote count",
+    "label": "CreativeWork",
+    "blocks": [
+      184
+    ]
+  },
+  {
+    "id": "P018",
+    "text": "access mode access mode sufficient accessibility summary name",
+    "label": "CreativeWork",
+    "blocks": [
+      216
+    ]
+  },
+  {
+    "id": "P019",
+    "text": "accessibility api accessibility control accessibility feature accessibility hazard aggregate rating book format copyright holder copyright year description genre in language is family friendly isbn name number of pages publisher",
+    "label": "CreativeWork",
+    "blocks": [
+      174
+    ]
+  },
+  {
+    "id": "P020",
+    "text": "accessibility api accessibility control accessibility feature accessibility hazard encoding format",
+    "label": "CreativeWork",
+    "blocks": [
+      175
+    ]
+  },
+  {
+    "id": "P021",
+    "text": "account id billing period broker customer description minimum payment due payment due date payment status total payment due url",
+    "label": "Intangible",
+    "blocks": [
+      339
+    ]
+  },
+  {
+    "id": "P022",
+    "text": "account id broker customer minimum payment due payment due date payment status references order total payment due",
+    "label": "Intangible",
+    "blocks": [
+      340
+    ]
+  },
+  {
+    "id": "P023",
+    "text": "action option agent object",
+    "label": "Action",
+    "blocks": [
+      38,
+      39
+    ]
+  },
+  {
+    "id": "P024",
+    "text": "actor aggregate rating author description director name",
+    "label": "CreativeWork",
+    "blocks": [
+      16
+    ]
+  },
+  {
+    "id": "P025",
+    "text": "actor author contains season name",
+    "label": "CreativeWork",
+    "blocks": [
+      25
+    ]
+  },
+  {
+    "id": "P026",
+    "text": "actor name same as",
+    "label": "CreativeWork",
+    "blocks": [
+      203
+    ]
+  },
+  {
+    "id": "P027",
+    "text": "additional type author name offers",
+    "label": "CreativeWork",
+    "blocks": [
+      357
+    ]
+  },
+  {
+    "id": "P028",
+    "text": "address aggregate rating area served description email image name opening hours telephone",
+    "label": "Place",
+    "blocks": [
+      367
+    ]
+  },
+  {
+    "id": "P029",
+    "text": "address aggregate rating description email image name opening hours payment accepted price range review slogan telephone",
+    "label": "Organization",
+    "blocks": [
+      326
+    ]
+  },
+  {
+    "id": "P030",
+    "text": "address aggregate rating description founding date image interaction statistic logo name parent organization",
+    "label": "Organization",
+    "blocks": [
+      274
+    ]
+  },
+  {
+    "id": "P031",
+    "text": "address aggregate rating name opening hours price range serves cuisine telephone url",
+    "label": "Organization",
+    "blocks": [
+      4
+    ]
+  },
+  {
+    "id": "P032",
+    "text": "address alumni email fax number member name telephone",
+    "label": "Organization",
+    "blocks": [
+      7
+    ]
+  },
+  {
+    "id": "P033",
+    "text": "address alumni name",
+    "label": "Place",
+    "blocks": [
+      24
+    ]
+  },
+  {
+    "id": "P034",
+    "text": "address archive held name url",
+    "label": "Organization",
+    "blocks": [
+      230
+    ]
+  },
+  {
+    "id": "P035",
+    "text": "address available language name",
+    "label": "Place",
+    "blocks": [
+      385
+    ]
+  },
+  {
+    "id": "P036",
+    "text": "address department description name opening hours telephone",
+    "label": "Organization",
+    "blocks": [
+      195,
+      196
+    ]
+  },
+  {
+    "id": "P037",
+    "text": "address description floor level floor size latitude longitude name number of bathrooms total number of bedrooms number of rooms occupancy pets allowed telephone tour booking page year built",
+    "label": "Place",
+    "blocks": [
+      305
+    ]
+  },
+  {
+    "id": "P038",
+    "text": "address description floor size lease length name number of bathrooms total number of bedrooms number of rooms occupancy permitted usage pets allowed telephone year built",
+    "label": "Place",
+    "blocks": [
+      372
+    ]
+  },
+  {
+    "id": "P039",
+    "text": "address description name photo price range star rating telephone",
+    "label": "Organization",
+    "blocks": [
+      337
+    ]
+  },
+  {
+    "id": "P040",
+    "text": "address description name telephone",
+    "label": "Organization",
+    "blocks": [
+      2
+    ]
+  },
+  {
+    "id": "P041",
+    "text": "address email fax number member name telephone",
+    "label": "Organization",
+    "blocks": [
+      8
+    ]
+  },
+  {
+    "id": "P042",
+    "text": "address email location name opening hours specification parent organization",
+    "label": "Organization",
+    "blocks": [
+      343
+    ]
+  },
+  {
+    "id": "P043",
+    "text": "address iata code icao code latitude longitude maximum attendee capacity name opening hours telephone url",
+    "label": "Place",
+    "blocks": [
+      304
+    ]
+  },
+  {
+    "id": "P044",
+    "text": "address latitude longitude name opening hours",
+    "label": "Place",
+    "blocks": [
+      311
+    ]
+  },
+  {
+    "id": "P045",
+    "text": "address latitude longitude name opening hours telephone url",
+    "label": "Place",
+    "blocks": [
+      392
+    ]
+  },
+  {
+    "id": "P046",
+    "text": "address name occupational category us npi",
+    "label": "Organization",
+    "blocks": [
+      446
+    ]
+  },
+  {
+    "id": "P047",
+    "text": "address country address locality address region name post office box number postal code",
+    "label": "Intangible",
+    "blocks": [
+      18
+    ]
+  },
+  {
+    "id": "P048",
+    "text": "address country address region postal code range",
+    "label": "Place",
+    "blocks": [
+      325
+    ]
+  },
+  {
+    "id": "P049",
+    "text": "agent borrower object",
+    "label": "Action",
+    "blocks": [
+      152
+    ]
+  },
+  {
+    "id": "P050",
+    "text": "agent delivery method from location object recipient to location",
+    "label": "Action",
+    "blocks": [
+      155
+    ]
+  },
+  {
+    "id": "P051",
+    "text": "agent delivery method from location object sender to location",
+    "label": "Action",
+    "blocks": [
+      153
+    ]
+  },
+  {
+    "id": "P052",
+    "text": "agent delivery method object",
+    "label": "Action",
+    "blocks": [
+      83
+    ]
+  },
+  {
+    "id": "P053",
+    "text": "agent distance exercise type participant",
+    "label": "Action",
+    "blocks": [
+      134
+    ]
+  },
+  {
+    "id": "P054",
+    "text": "agent event instrument object",
+    "label": "Action",
+    "blocks": [
+      136
+    ]
+  },
+  {
+    "id": "P055",
+    "text": "agent event recipient",
+    "label": "Action",
+    "blocks": [
+      95,
+      98
+    ]
+  },
+  {
+    "id": "P056",
+    "text": "agent exercise type opponent",
+    "label": "Action",
+    "blocks": [
+      135
+    ]
+  },
+  {
+    "id": "P057",
+    "text": "agent followee object",
+    "label": "Action",
+    "blocks": [
+      102
+    ]
+  },
+  {
+    "id": "P058",
+    "text": "agent from location object to location",
+    "label": "Action",
+    "blocks": [
+      114,
+      148
+    ]
+  },
+  {
+    "id": "P059",
+    "text": "agent from location participant to location",
+    "label": "Action",
+    "blocks": [
+      118
+    ]
+  },
+  {
+    "id": "P060",
+    "text": "agent instrument location object participant",
+    "label": "Action",
+    "blocks": [
+      31
+    ]
+  },
+  {
+    "id": "P061",
+    "text": "agent instrument object",
+    "label": "Action",
+    "blocks": [
+      92,
+      93,
+      127,
+      128,
+      130
+    ]
+  },
+  {
+    "id": "P062",
+    "text": "agent landlord object",
+    "label": "Action",
+    "blocks": [
+      145
+    ]
+  },
+  {
+    "id": "P063",
+    "text": "agent lender object",
+    "label": "Action",
+    "blocks": [
+      149
+    ]
+  },
+  {
+    "id": "P064",
+    "text": "agent location object",
+    "label": "Action",
+    "blocks": [
+      71,
+      91,
+      142
+    ]
+  },
+  {
+    "id": "P065",
+    "text": "agent location object participant",
+    "label": "Action",
+    "blocks": [
+      146
+    ]
+  },
+  {
+    "id": "P066",
+    "text": "agent object participant",
+    "label": "Action",
+    "blocks": [
+      35,
+      42,
+      45,
+      47,
+      49,
+      50,
+      122,
+      123,
+      124,
+      129,
+      133
+    ]
+  },
+  {
+    "id": "P067",
+    "text": "agent object participant result",
+    "label": "Action",
+    "blocks": [
+      46
+    ]
+  },
+  {
+    "id": "P068",
+    "text": "agent object participant result review",
+    "label": "Action",
+    "blocks": [
+      51
+    ]
+  },
+  {
+    "id": "P069",
+    "text": "agent object participant start time",
+    "label": "Action",
+    "blocks": [
+      121
+    ]
+  },
+  {
+    "id": "P070",
+    "text": "agent object price price currency",
+    "label": "Action",
+    "blocks": [
+      139,
+      144
+    ]
+  },
+  {
+    "id": "P071",
+    "text": "agent object recipient",
+    "label": "Action",
+    "blocks": [
+      88,
+      100,
+      101,
+      147,
+      151,
+      154,
+      156
+    ]
+  },
+  {
+    "id": "P072",
+    "text": "agent object result",
+    "label": "Action",
+    "blocks": [
+      80
+    ]
+  },
+  {
+    "id": "P073",
+    "text": "agent object scheduled time",
+    "label": "Action",
+    "blocks": [
+      131,
+      132
+    ]
+  },
+  {
+    "id": "P074",
+    "text": "agent object seller",
+    "label": "Action",
+    "blocks": [
+      140
+    ]
+  },
+  {
+    "id": "P075",
+    "text": "agent object target collection",
+    "label": "Action",
+    "blocks": [
+      158,
+      159,
+      160,
+      161,
+      162,
+      163
+    ]
+  },
+  {
+    "id": "P076",
+    "text": "agent object winner",
+    "label": "Action",
+    "blocks": [
+      34
+    ]
+  },
+  {
+    "id": "P077",
+    "text": "agent participant result",
+    "label": "Action",
+    "blocks": [
+      32
+    ]
+  },
+  {
+    "id": "P078",
+    "text": "agent price price currency recipient",
+    "label": "Action",
+    "blocks": [
+      141,
+      143
+    ]
+  },
+  {
+    "id": "P079",
+    "text": "agent question recipient",
+    "label": "Action",
+    "blocks": [
+      89
+    ]
+  },
+  {
+    "id": "P080",
+    "text": "agent recipient result comment",
+    "label": "Action",
+    "blocks": [
+      99
+    ]
+  },
+  {
+    "id": "P081",
+    "text": "agent replacee replacer target collection",
+    "label": "Action",
+    "blocks": [
+      164
+    ]
+  },
+  {
+    "id": "P082",
+    "text": "aggregate rating associated media author cheat code description game platform genre image in language memory requirements name processor requirements publisher software add on storage requirements translator url",
+    "label": "CreativeWork",
+    "blocks": [
+      398
+    ]
+  },
+  {
+    "id": "P083",
+    "text": "album dissolution date founding date founding location genre member name same as",
+    "label": "Organization",
+    "blocks": [
+      353
+    ]
+  },
+  {
+    "id": "P084",
+    "text": "album production type album release album release type by artist genre image name same as track",
+    "label": "CreativeWork",
+    "blocks": [
+      351
+    ]
+  },
+  {
+    "id": "P085",
+    "text": "alternate name art medium artwork surface creator description height image name width",
+    "label": "CreativeWork",
+    "blocks": [
+      405
+    ]
+  },
+  {
+    "id": "P086",
+    "text": "alternate name catalog number duration in language music release format name producer record label released event",
+    "label": "CreativeWork",
+    "blocks": [
+      355
+    ]
+  },
+  {
+    "id": "P087",
+    "text": "alternate name funding name url",
+    "label": "Organization",
+    "blocks": [
+      299
+    ]
+  },
+  {
+    "id": "P088",
+    "text": "amount annual percentage rate description interest rate loan repayment form loan term name",
+    "label": "Intangible",
+    "blocks": [
+      221
+    ]
+  },
+  {
+    "id": "P089",
+    "text": "amount annual percentage rate fees and commissions specification name offers required collateral",
+    "label": "Intangible",
+    "blocks": [
+      329
+    ]
+  },
+  {
+    "id": "P090",
+    "text": "amount annual percentage rate loan term name",
+    "label": "Intangible",
+    "blocks": [
+      330
+    ]
+  },
+  {
+    "id": "P091",
+    "text": "amount available channel description fees and commissions specification name",
+    "label": "Intangible",
+    "blocks": [
+      219
+    ]
+  },
+  {
+    "id": "P092",
+    "text": "amount description interest rate name",
+    "label": "Intangible",
+    "blocks": [
+      220,
+      336
+    ]
+  },
+  {
+    "id": "P093",
+    "text": "announcement location category date posted expires name school closures info text web feed",
+    "label": "CreativeWork",
+    "blocks": [
+      265
+    ]
+  },
+  {
+    "id": "P094",
+    "text": "announcement location category date posted name news updates and guidelines spatial coverage text",
+    "label": "CreativeWork",
+    "blocks": [
+      267
+    ]
+  },
+  {
+    "id": "P095",
+    "text": "announcement location category date posted name text url",
+    "label": "CreativeWork",
+    "blocks": [
+      264
+    ]
+  },
+  {
+    "id": "P096",
+    "text": "application deadline application start date educational program mode maximum enrollment name number of credits term duration terms per year typical credits per term",
+    "label": "Intangible",
+    "blocks": [
+      262
+    ]
+  },
+  {
+    "id": "P097",
+    "text": "area served audience available channel name service operator service type",
+    "label": "Intangible",
+    "blocks": [
+      168
+    ]
+  },
+  {
+    "id": "P098",
+    "text": "area served description name nonprofit status url",
+    "label": "Organization",
+    "blocks": [
+      269
+    ]
+  },
+  {
+    "id": "P099",
+    "text": "area served has offer catalog provider service type",
+    "label": "Intangible",
+    "blocks": [
+      360
+    ]
+  },
+  {
+    "id": "P100",
+    "text": "area served incentive amount incentive status incentive type incentivized item income limit name provider publisher purchase type url valid from valid through",
+    "label": "Intangible",
+    "blocks": [
+      285
+    ]
+  },
+  {
+    "id": "P101",
+    "text": "area served incentive amount incentive status incentive type incentivized item name provider publisher purchase type url valid from valid through",
+    "label": "Intangible",
+    "blocks": [
+      286,
+      287,
+      288
+    ]
+  },
+  {
+    "id": "P102",
+    "text": "art edition art medium artform artwork surface creator date created description height image name same as width",
+    "label": "CreativeWork",
+    "blocks": [
+      407
+    ]
+  },
+  {
+    "id": "P103",
+    "text": "art medium artform creator date created description image name same as",
+    "label": "CreativeWork",
+    "blocks": [
+      406
+    ]
+  },
+  {
+    "id": "P104",
+    "text": "article body date published headline image main entity of page publisher url",
+    "label": "CreativeWork",
+    "blocks": [
+      229
+    ]
+  },
+  {
+    "id": "P105",
+    "text": "associated media date published description name part of series time required url",
+    "label": "CreativeWork",
+    "blocks": [
+      450
+    ]
+  },
+  {
+    "id": "P106",
+    "text": "athlete coach member of name sport",
+    "label": "Organization",
+    "blocks": [
+      382
+    ]
+  },
+  {
+    "id": "P107",
+    "text": "audience copyright holder description game item number of players offers",
+    "label": "CreativeWork",
+    "blocks": [
+      403
+    ]
+  },
+  {
+    "id": "P108",
+    "text": "audience educational level learning resource type name url",
+    "label": "CreativeWork",
+    "blocks": [
+      344
+    ]
+  },
+  {
+    "id": "P109",
+    "text": "author character game location genre has part name",
+    "label": "CreativeWork",
+    "blocks": [
+      404
+    ]
+  },
+  {
+    "id": "P110",
+    "text": "author character attribute content rating game item game location game platform game tip genre name play mode publisher url",
+    "label": "CreativeWork",
+    "blocks": [
+      400
+    ]
+  },
+  {
+    "id": "P111",
+    "text": "author claim reviewed date published item reviewed review body url",
+    "label": "CreativeWork",
+    "blocks": [
+      303
+    ]
+  },
+  {
+    "id": "P112",
+    "text": "author claim reviewed date published item reviewed review rating url",
+    "label": "CreativeWork",
+    "blocks": [
+      302
+    ]
+  },
+  {
+    "id": "P113",
+    "text": "author content location content url date published description exif data name",
+    "label": "CreativeWork",
+    "blocks": [
+      368
+    ]
+  },
+  {
+    "id": "P114",
+    "text": "author content location content url date published description name",
+    "label": "CreativeWork",
+    "blocks": [
+      20
+    ]
+  },
+  {
+    "id": "P115",
+    "text": "author content rating image name",
+    "label": "CreativeWork",
+    "blocks": [
+      19
+    ]
+  },
+  {
+    "id": "P116",
+    "text": "author cook time date published description image interaction statistic name nutrition prep time recipe ingredient recipe instructions recipe yield suitable for diet",
+    "label": "CreativeWork",
+    "blocks": [
+      13
+    ]
+  },
+  {
+    "id": "P117",
+    "text": "author date published headline shared content",
+    "label": "CreativeWork",
+    "blocks": [
+      373
+    ]
+  },
+  {
+    "id": "P118",
+    "text": "author date published interaction statistic name",
+    "label": "CreativeWork",
+    "blocks": [
+      397
+    ]
+  },
+  {
+    "id": "P119",
+    "text": "author date published item reviewed media authenticity category original media context description url",
+    "label": "CreativeWork",
+    "blocks": [
+      263
+    ]
+  },
+  {
+    "id": "P120",
+    "text": "author description image name url web feed",
+    "label": "CreativeWork",
+    "blocks": [
+      449
+    ]
+  },
+  {
+    "id": "P121",
+    "text": "author has digital document permission name",
+    "label": "CreativeWork",
+    "blocks": [
+      327
+    ]
+  },
+  {
+    "id": "P122",
+    "text": "author headline interaction statistic",
+    "label": "CreativeWork",
+    "blocks": [
+      375
+    ]
+  },
+  {
+    "id": "P123",
+    "text": "author interaction statistic name",
+    "label": "CreativeWork",
+    "blocks": [
+      22
+    ]
+  },
+  {
+    "id": "P124",
+    "text": "base salary date posted description education requirements employment type experience requirements incentive compensation industry job benefits job location occupational category qualifications responsibilities salary currency skills special commitments title work hours",
+    "label": "Intangible",
+    "blocks": [
+      27
+    ]
+  },
+  {
+    "id": "P125",
+    "text": "benefits summary url contact point health plan drug tier health plan id health plan marketing url includes health plan formulary name",
+    "label": "Intangible",
+    "blocks": [
+      421
+    ]
+  },
+  {
+    "id": "P126",
+    "text": "best rating description item reviewed rating count rating value worst rating",
+    "label": "Intangible",
+    "blocks": [
+      423
+    ]
+  },
+  {
+    "id": "P127",
+    "text": "blog post description main entity of page name publisher",
+    "label": "CreativeWork",
+    "blocks": [
+      309
+    ]
+  },
+  {
+    "id": "P128",
+    "text": "broadcast affiliate of broadcast display name broadcast timezone name video format",
+    "label": "Intangible",
+    "blocks": [
+      393
+    ]
+  },
+  {
+    "id": "P129",
+    "text": "broadcast channel id broadcast service tier in broadcast lineup name provides broadcast service",
+    "label": "Intangible",
+    "blocks": [
+      394
+    ]
+  },
+  {
+    "id": "P130",
+    "text": "broadcast display name broadcast frequency name",
+    "label": "Intangible",
+    "blocks": [
+      212,
+      213
+    ]
+  },
+  {
+    "id": "P131",
+    "text": "broadcast of event description is live broadcast name start date video format",
+    "label": "Event",
+    "blocks": [
+      396
+    ]
+  },
+  {
+    "id": "P132",
+    "text": "by artist genre image name num tracks track url",
+    "label": "CreativeWork",
+    "blocks": [
+      26
+    ]
+  },
+  {
+    "id": "P133",
+    "text": "by artist name track",
+    "label": "CreativeWork",
+    "blocks": [
+      209
+    ]
+  },
+  {
+    "id": "P134",
+    "text": "category date posted expires government benefits info name spatial coverage text",
+    "label": "CreativeWork",
+    "blocks": [
+      268
+    ]
+  },
+  {
+    "id": "P135",
+    "text": "category date posted name quarantine guidelines spatial coverage text",
+    "label": "CreativeWork",
+    "blocks": [
+      266
+    ]
+  },
+  {
+    "id": "P136",
+    "text": "category description fees and commissions specification name offers",
+    "label": "Intangible",
+    "blocks": [
+      333
+    ]
+  },
+  {
+    "id": "P137",
+    "text": "category has part name text",
+    "label": "CreativeWork",
+    "blocks": [
+      259
+    ]
+  },
+  {
+    "id": "P138",
+    "text": "character attribute game item game location name play mode quest url",
+    "label": "CreativeWork",
+    "blocks": [
+      399
+    ]
+  },
+  {
+    "id": "P139",
+    "text": "checkin time checkout time reservation for reservation id reservation status under name",
+    "label": "Intangible",
+    "blocks": [
+      181
+    ]
+  },
+  {
+    "id": "P140",
+    "text": "citation creator description distribution identifier included in data catalog is accessible for free is based on keywords license name provider publisher same as spatial coverage subject of temporal coverage url variable measured version",
+    "label": "CreativeWork",
+    "blocks": [
+      376
+    ]
+  },
+  {
+    "id": "P141",
+    "text": "competency required credential category description educational level name",
+    "label": "CreativeWork",
+    "blocks": [
+      430
+    ]
+  },
+  {
+    "id": "P142",
+    "text": "composer date published iswc code lyrics name publisher",
+    "label": "CreativeWork",
+    "blocks": [
+      352
+    ]
+  },
+  {
+    "id": "P143",
+    "text": "content location creator image location created name same as",
+    "label": "CreativeWork",
+    "blocks": [
+      319
+    ]
+  },
+  {
+    "id": "P144",
+    "text": "content url description duration encoding format name",
+    "label": "CreativeWork",
+    "blocks": [
+      6
+    ]
+  },
+  {
+    "id": "P145",
+    "text": "copyright holder copyright year main entity publisher",
+    "label": "CreativeWork",
+    "blocks": [
+      358
+    ]
+  },
+  {
+    "id": "P146",
+    "text": "correction date modified date published headline main entity of page publisher url",
+    "label": "CreativeWork",
+    "blocks": [
+      237
+    ]
+  },
+  {
+    "id": "P147",
+    "text": "country of origin name production company",
+    "label": "CreativeWork",
+    "blocks": [
+      370
+    ]
+  },
+  {
+    "id": "P148",
+    "text": "course code name provider",
+    "label": "CreativeWork",
+    "blocks": [
+      318
+    ]
+  },
+  {
+    "id": "P149",
+    "text": "customer ordered item seller",
+    "label": "Intangible",
+    "blocks": [
+      341
+    ]
+  },
+  {
+    "id": "P150",
+    "text": "data feed element date modified name",
+    "label": "CreativeWork",
+    "blocks": [
+      323
+    ]
+  },
+  {
+    "id": "P151",
+    "text": "department description name opening hours telephone",
+    "label": "Organization",
+    "blocks": [
+      193,
+      194
+    ]
+  },
+  {
+    "id": "P152",
+    "text": "description documentation name provider terms of service",
+    "label": "Intangible",
+    "blocks": [
+      223
+    ]
+  },
+  {
+    "id": "P153",
+    "text": "description duration event schedule name url",
+    "label": "Event",
+    "blocks": [
+      224
+    ]
+  },
+  {
+    "id": "P154",
+    "text": "description end date event attendance mode event status image location name offers organizer performer start date",
+    "label": "Event",
+    "blocks": [
+      235,
+      236
+    ]
+  },
+  {
+    "id": "P155",
+    "text": "description end date event attendance mode event status image location name offers organizer performer start date url work performed",
+    "label": "Event",
+    "blocks": [
+      453
+    ]
+  },
+  {
+    "id": "P156",
+    "text": "description end date in language is live broadcast name published on start date subtitle language video format work performed",
+    "label": "Event",
+    "blocks": [
+      395
+    ]
+  },
+  {
+    "id": "P157",
+    "text": "description end date location name offers start date url",
+    "label": "Event",
+    "blocks": [
+      328
+    ]
+  },
+  {
+    "id": "P158",
+    "text": "description event name",
+    "label": "Place",
+    "blocks": [
+      388
+    ]
+  },
+  {
+    "id": "P159",
+    "text": "description event schedule name",
+    "label": "Event",
+    "blocks": [
+      271
+    ]
+  },
+  {
+    "id": "P160",
+    "text": "description has course instance name",
+    "label": "CreativeWork",
+    "blocks": [
+      313,
+      314
+    ]
+  },
+  {
+    "id": "P161",
+    "text": "description has menu image name serves cuisine url",
+    "label": "Organization",
+    "blocks": [
+      350
+    ]
+  },
+  {
+    "id": "P162",
+    "text": "description has menu name opening hours telephone",
+    "label": "Organization",
+    "blocks": [
+      190
+    ]
+  },
+  {
+    "id": "P163",
+    "text": "description has menu name serves cuisine url",
+    "label": "Organization",
+    "blocks": [
+      349
+    ]
+  },
+  {
+    "id": "P164",
+    "text": "description has part name",
+    "label": "CreativeWork",
+    "blocks": [
+      416
+    ]
+  },
+  {
+    "id": "P165",
+    "text": "description in language location name video format work presented",
+    "label": "Event",
+    "blocks": [
+      369
+    ]
+  },
+  {
+    "id": "P166",
+    "text": "description is accessible for free name url",
+    "label": "Place",
+    "blocks": [
+      383
+    ]
+  },
+  {
+    "id": "P167",
+    "text": "description item list element name url",
+    "label": "Intangible",
+    "blocks": [
+      208
+    ]
+  },
+  {
+    "id": "P168",
+    "text": "description license name publisher",
+    "label": "CreativeWork",
+    "blocks": [
+      205
+    ]
+  },
+  {
+    "id": "P169",
+    "text": "description location name offers sponsor start date",
+    "label": "Event",
+    "blocks": [
+      378
+    ]
+  },
+  {
+    "id": "P170",
+    "text": "description name negative notes positive notes",
+    "label": "CreativeWork",
+    "blocks": [
+      273
+    ]
+  },
+  {
+    "id": "P171",
+    "text": "description name offers",
+    "label": "Intangible",
+    "blocks": [
+      335
+    ]
+  },
+  {
+    "id": "P172",
+    "text": "description name opening hours telephone",
+    "label": "Organization",
+    "blocks": [
+      192
+    ]
+  },
+  {
+    "id": "P173",
+    "text": "description name public access",
+    "label": "Place",
+    "blocks": [
+      387
+    ]
+  },
+  {
+    "id": "P174",
+    "text": "disambiguating description edit eidr example of work name title eidr",
+    "label": "CreativeWork",
+    "blocks": [
+      440
+    ]
+  },
+  {
+    "id": "P175",
+    "text": "disambiguating description is based on name same as title eidr",
+    "label": "CreativeWork",
+    "blocks": [
+      438
+    ]
+  },
+  {
+    "id": "P176",
+    "text": "disambiguating description is based on name same as title eidr work example",
+    "label": "CreativeWork",
+    "blocks": [
+      439
+    ]
+  },
+  {
+    "id": "P177",
+    "text": "dropoff location dropoff time pickup location pickup time provider reservation for reservation id reservation status under name",
+    "label": "Intangible",
+    "blocks": [
+      182
+    ]
+  },
+  {
+    "id": "P178",
+    "text": "duration has part name",
+    "label": "CreativeWork",
+    "blocks": [
+      238
+    ]
+  },
+  {
+    "id": "P179",
+    "text": "duration name producer recording of",
+    "label": "CreativeWork",
+    "blocks": [
+      354
+    ]
+  },
+  {
+    "id": "P180",
+    "text": "education requirements estimated salary name occupation location occupational category qualifications responsibilities skills",
+    "label": "Intangible",
+    "blocks": [
+      428
+    ]
+  },
+  {
+    "id": "P181",
+    "text": "education requirements experience in place of education experience requirements title",
+    "label": "Intangible",
+    "blocks": [
+      441
+    ]
+  },
+  {
+    "id": "P182",
+    "text": "educational credential awarded name offers program prerequisites provider time to complete url",
+    "label": "Intangible",
+    "blocks": [
+      248
+    ]
+  },
+  {
+    "id": "P183",
+    "text": "employment unit hiring organization title",
+    "label": "Intangible",
+    "blocks": [
+      250
+    ]
+  },
+  {
+    "id": "P184",
+    "text": "end date has participation offer has sponsorship offer location name start date url",
+    "label": "Event",
+    "blocks": [
+      454
+    ]
+  },
+  {
+    "id": "P185",
+    "text": "estimated cost name step supply tool total time",
+    "label": "CreativeWork",
+    "blocks": [
+      338
+    ]
+  },
+  {
+    "id": "P186",
+    "text": "event image name subject of track",
+    "label": "Organization",
+    "blocks": [
+      14
+    ]
+  },
+  {
+    "id": "P187",
+    "text": "event status location name offers start date",
+    "label": "Event",
+    "blocks": [
+      170
+    ]
+  },
+  {
+    "id": "P188",
+    "text": "funded item funder identifier name url",
+    "label": "Intangible",
+    "blocks": [
+      294
+    ]
+  },
+  {
+    "id": "P189",
+    "text": "funding name url",
+    "label": "Organization",
+    "blocks": [
+      297
+    ]
+  },
+  {
+    "id": "P190",
+    "text": "game platform game server name play mode url video",
+    "label": "CreativeWork",
+    "blocks": [
+      402
+    ]
+  },
+  {
+    "id": "P191",
+    "text": "has course instance name provider",
+    "label": "CreativeWork",
+    "blocks": [
+      317
+    ]
+  },
+  {
+    "id": "P192",
+    "text": "has menu main entity of page name opening hours telephone",
+    "label": "Organization",
+    "blocks": [
+      348
+    ]
+  },
+  {
+    "id": "P193",
+    "text": "has part issn name publisher",
+    "label": "CreativeWork",
+    "blocks": [
+      362
+    ]
+  },
+  {
+    "id": "P194",
+    "text": "has part name same as",
+    "label": "CreativeWork",
+    "blocks": [
+      320
+    ]
+  },
+  {
+    "id": "P195",
+    "text": "hiring organization name relevant occupation",
+    "label": "Intangible",
+    "blocks": [
+      427
+    ]
+  },
+  {
+    "id": "P196",
+    "text": "is based on name text",
+    "label": "CreativeWork",
+    "blocks": [
+      346
+    ]
+  },
+  {
+    "id": "P197",
+    "text": "is part of spoken by character text",
+    "label": "CreativeWork",
+    "blocks": [
+      442
+    ]
+  },
+  {
+    "id": "P198",
+    "text": "issued by issued through name valid for valid in",
+    "label": "Intangible",
+    "blocks": [
+      167
+    ]
+  },
+  {
+    "id": "P199",
+    "text": "item list element item list order name",
+    "label": "Intangible",
+    "blocks": [
+      15
+    ]
+  },
+  {
+    "id": "P200",
+    "text": "item list element number of items url",
+    "label": "Intangible",
+    "blocks": [
+      206
+    ]
+  },
+  {
+    "id": "P201",
+    "text": "item reviewed review body review rating",
+    "label": "CreativeWork",
+    "blocks": [
+      424
+    ]
+  },
+  {
+    "id": "P202",
+    "text": "keywords legislation identifier work example",
+    "label": "CreativeWork",
+    "blocks": [
+      218
+    ]
+  },
+  {
+    "id": "P203",
+    "text": "location makes offer name",
+    "label": "Organization",
+    "blocks": [
+      361
+    ]
+  },
+  {
+    "id": "P204",
+    "text": "location name offers performer start date typical age range",
+    "label": "Event",
+    "blocks": [
+      173
+    ]
+  },
+  {
+    "id": "P205",
+    "text": "location name offers performer start date work performed",
+    "label": "Event",
+    "blocks": [
+      187
+    ]
+  },
+  {
+    "id": "P206",
+    "text": "location name offers start date",
+    "label": "Event",
+    "blocks": [
+      169,
+      172
+    ]
+  },
+  {
+    "id": "P207",
+    "text": "location name offers start date url",
+    "label": "Event",
+    "blocks": [
+      9
+    ]
+  },
+  {
+    "id": "P208",
+    "text": "location name offers start date work performed",
+    "label": "Event",
+    "blocks": [
+      188
+    ]
+  },
+  {
+    "id": "P209",
+    "text": "name num tracks track",
+    "label": "CreativeWork",
+    "blocks": [
+      21
+    ]
+  },
+  {
+    "id": "P210",
+    "text": "name number of episodes part of series season number url",
+    "label": "CreativeWork",
+    "blocks": [
+      451
+    ]
+  },
+  {
+    "id": "P211",
+    "text": "name occupational category occupational credential awarded provider salary upon completion training salary",
+    "label": "Intangible",
+    "blocks": [
+      249
+    ]
+  },
+  {
+    "id": "P212",
+    "text": "name opening hours opening hours specification",
+    "label": "Organization",
+    "blocks": [
+      191
+    ]
+  },
+  {
+    "id": "P213",
+    "text": "name operating system software requirements",
+    "label": "CreativeWork",
+    "blocks": [
+      457
+    ]
+  },
+  {
+    "id": "P214",
+    "text": "name sponsor url",
+    "label": "Organization",
+    "blocks": [
+      381
+    ]
+  },
+  {
+    "id": "P215",
+    "text": "party size reservation for reservation id reservation status start time under name",
+    "label": "Intangible",
+    "blocks": [
+      180
+    ]
+  },
+  {
+    "id": "P216",
+    "text": "passenger priority status passenger sequence number reservation for reservation id reservation status security screening under name",
+    "label": "Intangible",
+    "blocks": [
+      179
+    ]
+  },
+  {
+    "id": "P217",
+    "text": "pickup location pickup time reservation for reservation id reservation status under name",
+    "label": "Intangible",
+    "blocks": [
+      183
+    ]
+  },
+  {
+    "id": "P218",
+    "text": "reservation for reservation id reservation status reserved ticket",
+    "label": "Intangible",
+    "blocks": [
+      176
+    ]
+  },
+  {
+    "id": "P219",
+    "text": "reservation for reservation id reservation status reserved ticket under name",
+    "label": "Intangible",
+    "blocks": [
+      178
+    ]
+  },
+  {
+    "id": "P220",
+    "text": "reservation for reservation id reservation status under name",
+    "label": "Intangible",
+    "blocks": [
+      177
+    ]
+  }
+]
