@@ -248,10 +248,16 @@ if __name__ == "__main__":
         batches = {"field": field, "properties": challenge()}
     args.out.mkdir(parents=True)
     write(args.out / "model.json", fitted)
-    summaries = {}
+    summaries, reports = {}, {}
     for key, (items, x) in batches.items():
         result = evaluate(items, x, bank, labels, fitted)
         write(args.out / f"{key}.json", result)
+        reports[key] = result
         summaries[key] = result.get("metrics", {"unlabelled": len(items)})
     write(args.out / "results.json", summaries)
+    # Render audit-only alternatives separately from Q17's source decisions.
+    payload = json.dumps(dict(model=fitted, groups=dict(reversed(list(reports.items())))), allow_nan=False)
+    template = Path(__file__).with_suffix(".html").read_text(encoding="utf8")
+    page = template.replace("__DATA__", payload.replace("<", "\\u003c"))
+    (args.out / "review.html").write_text(page, encoding="utf8")
     print(json.dumps(summaries, indent=2))
