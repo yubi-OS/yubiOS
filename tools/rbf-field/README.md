@@ -1,5 +1,7 @@
 # rbf-field
 
+**Independent preset review** · [Compare Q22 panels and request Q23 reserve fields one at a time](EXPANSION.md).
+
 **Signed stopping** · [Replay Q21 or request the next unresolved field](POLE.md). The bound preserves a frozen panel decision, including its errors.
 
 **Directed questions** · [Run Q20 from a name or description](DIRECTION.md). [Results and shuffled-evidence controls](../../papers/data/rbf-field/direction/REPORT.md).

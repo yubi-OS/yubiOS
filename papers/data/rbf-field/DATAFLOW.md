@@ -53,6 +53,14 @@ flowchart TD
   N21 --> Q21
   Q21 -->|All completions agree| E
   K20 -.->|Compare matched and shuffled answers| E
+  T20 --> Q22["Q22 · Independent iD presets"]
+  Q22 --> P22["Compare directional and locked common panels"]
+  P22 --> Q21
+  Q21 -->|iD before release| Q23["Q23 · Check support across seven families"]
+  Q23 -->|Supported| E
+  Q23 -->|Low support| A23["Read two reserve fields sequentially"]
+  A23 --> V23["Compare reopening, fixed checks and shuffled rows"]
+  V23 --> E
 ```
 
 [Question-by-question evidence](QUESTION-AUDIT.md) · [Run the Q17 review tool](../../../tools/rbf-field/ROUTING.md)
@@ -390,3 +398,17 @@ Yes, after orienting each field toward the competing candidate and weighting it 
 This saved 222 of 636 primary and 262 of 688 nested checks, with all 87 and 108 correct calls retained and every error retained as well. The common panel used even fewer checks and was stronger on nested subjects. S7's projected all-positive row is a coverage diagnostic. In 981 of 2,592 simulated additions its distance increased. A literal all-ones embedding axis showed no consistent advantage at matched lens power. Equal Gibbs occupancy also failed as a consistent warning of recognition errors.
 
 [Plan](pole/PLAN.md) · [Derivation, prior uses and controls](pole/REPORT.md) · [Replay and partial answers](../../../tools/rbf-field/POLE.md)
+
+### 22. Does directional selection beat a tuned fixed questionnaire with fewer checks on an independent ontology?
+
+No. Transfer the S4 native and powered geometry, S9 signed spectra, S11 occupancy tangent and Q21 stopping rule to seven OpenStreetMap iD preset families. Freeze the 56 reference vectors and choose the best common panel from 1,820 options using 42 development presets. Score only the remaining 306. The directional panel reached 153 correct at 360 checks. The common panel reached 148 at 268. The five-case difference was inconclusive (one-sided paired p = 0.2024), and personalization required more checks. All 420 BGE-M3 vectors, including the 16 prompts, are archived.
+
+[Protocol](expansion/PLAN.md) · [Panel lock](expansion/lock.json) · [Source and findings](expansion/REPORT.md)
+
+### 23. Can we detect an insufficient panel and expand the evidence before accepting the decision?
+
+The warning worked. Automatic correction remains uncertain. On the same independent test, 83 true families lay outside Q20's initial pair. Before accepting Q21's signed interval, reconsider all seven candidates using only the native scores and disclosed primary fields. If the panel winner receives less than half of this auxiliary mass, request two previously unavailable geometry or optional-field checks by sequential information gain. Keep the panel decision visible.
+
+Of 88 directional decisions flagged, 62 were wrong, compared with 91 of 218 unflagged. The review repaired 22, including six outside the pair, and harmed 13. It beat shuffled reserve evidence (p = 0.0011). The net nine over the original panel (p = 0.0877) and four over reopening alone (p = 0.2517) did not meet the predeclared criteria. These are preset metadata questions from a finite reserve. The instrument can surface review cases. It has not established a general automatic override.
+
+[Audit and controls](expansion/results.json) · [Offline replay and one-field requests](../../../tools/rbf-field/EXPANSION.md)
