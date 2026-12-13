@@ -153,3 +153,7 @@ if __name__=="__main__":
     stats,rows = study()
     e.q.write(out/"results.json",stats)
     e.q.write(out/"readings.json",rows)
+    template = Path(__file__).with_name("expansion.html").read_text(encoding="utf8")
+    import json
+    payload = json.dumps(dict(stats=stats,rows=rows),allow_nan=False).replace("<","\\u003c")
+    (out/"audit.html").write_text(template.replace("__DATA__",payload),encoding="utf8")
