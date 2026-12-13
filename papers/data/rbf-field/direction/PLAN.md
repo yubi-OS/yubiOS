@@ -1,0 +1,18 @@
+# Q20 · Can a signed direction select useful questions?
+
+Freeze before embedding probes or computing outcomes. Use an exploratory reverse-view challenge on all 159 Q19 records with source prose. Start with the already embedded name/headline/description, withhold all other fields and ask four yes/no questions per record. This differs from Q19's properties-to-prose task. The original 220 cases and their outcomes were previously inspected. Aggregate field frequencies informed a fixed vocabulary of observable predicates. This is a within-bank mechanism test, not a new independent population. No fitting on answer pairs or query labels. The 61 records lacking an initial prose vector are outside this challenge.
+
+## Algorithm
+
+1. Take A and B as the native normalized Q17 ×4 RBF winner and runner-up on 404 fixed references. In native and RMS-powered charts derive the spherical tangent of log2(Boltzmann support B / support A), using uniform class priors, class-mean exponentials of negative cosine energy, native temperature 0.05 and reference-median energy scaling. Compare the unit tangent to the unit tangent projection of each affirmative probe embedding. Positive favors B.
+2. Independently compare the affirmative probe to B versus A in each of Q18's degree-1/2/3 Walsh and two degree-3 PC-sphere Legendre kernels. Use half the difference of alignments to normalized class means. Average across kernels and charts. Give equal weight to the mean tangent cosine and mean spectral contrast. Unavailable directions contribute zero. Ask the two highest and two lowest signed probes, ties by stable probe order. Archive the questions before reading the answer matrix.
+3. A response is positive if any listed top-level field exists in the original first matched public JSON-LD block. Neither values nor @type are read as evidence. Missing keys contribute zero. Declare one unit of alignment worth one bit as a heuristic. Add the four confirmed signed contributions to log2 of the original B/A normalized RBF score ratio. Favor B only if the result is positive. Never select a third family. The log RBF prior and Gibbs tangent are distinct quantities. This hybrid score is not a calibrated posterior.
+
+## Comparisons
+
+- Primary endpoint is correct families after targeted requests versus unchanged native on all 159. Count repairs, harms, missed opportunities and cases neither candidate can repair. Require positive net change and two-sided paired exact p < 0.05.
+- Freeze the requests and shuffle whole hidden property records, then answer the same probes. Also shuffle within unordered candidate pairs. Use 9,999 draws per test, seed 34220, add-one upper tails. Require both p < 0.05 to claim a gain that survives the nulls.
+- Separately require an upper tail below 0.05 against 9,999 independent random four-question policies using the same scoring rule to attribute gain to targeting. Simulate counterfactual answers only after the primary queue is sealed. Report the actual cost in binary questions. No threshold retuning.
+- Secondary checks include native tangent only, powered tangent only, both tangents without spectra, spectra alone, all 16 questions, and a sensitivity check on one record per unique source text. Compare no-lens and no-spectral variants without attributing causality from counts.
+- Forward continuity check on Q19's original 44 requests. Use original property embeddings as anchors and Q19's already obtained response as a single affirmative direction update under the same score. Compare with a response shuffle. These existing responses were generic, not elicited by Q20.
+- Check sign reversal under pair exchange, numerical derivatives, contamination by labels or hidden fields, conservation and replay. All results stay advisory.
