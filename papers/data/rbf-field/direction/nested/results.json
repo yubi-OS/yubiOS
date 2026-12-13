@@ -1,0 +1,195 @@
+{
+  "nested": {
+    "n": 172,
+    "baseline": 94,
+    "possible_repairs": 47,
+    "neither": 31,
+    "full": {
+      "correct": 108,
+      "repairs": 15,
+      "harms": 1,
+      "net": 14,
+      "p": 0.000518798828125,
+      "switches": 18
+    },
+    "native": {
+      "correct": 105,
+      "repairs": 14,
+      "harms": 3,
+      "net": 11,
+      "p": 0.012725830078125,
+      "switches": 20
+    },
+    "powered": {
+      "correct": 108,
+      "repairs": 17,
+      "harms": 3,
+      "net": 14,
+      "p": 0.0025768280029296875,
+      "switches": 23
+    },
+    "geometry": {
+      "correct": 107,
+      "repairs": 16,
+      "harms": 3,
+      "net": 13,
+      "p": 0.004425048828125,
+      "switches": 22
+    },
+    "spectral": {
+      "correct": 108,
+      "repairs": 14,
+      "harms": 0,
+      "net": 14,
+      "p": 0.0001220703125,
+      "switches": 18
+    },
+    "all": {
+      "correct": 117,
+      "repairs": 27,
+      "harms": 4,
+      "net": 23,
+      "p": 3.39532271027565e-05,
+      "switches": 38
+    },
+    "nulls": {
+      "whole": {
+        "mean": 90.6062606260626,
+        "draws": 9999,
+        "interval90": [
+          85.0,
+          97.0
+        ],
+        "upper_p": 0.0001
+      },
+      "within_pair": {
+        "mean": 93.47274727472747,
+        "draws": 9999,
+        "interval90": [
+          88.0,
+          99.0
+        ],
+        "upper_p": 0.0002
+      },
+      "random_questions": {
+        "mean": 101.23892389238924,
+        "draws": 9999,
+        "interval90": [
+          97.0,
+          105.0
+        ],
+        "upper_p": 0.006
+      },
+      "pair_sizes": [
+        90,
+        45,
+        16,
+        9,
+        4,
+        2,
+        2,
+        2,
+        1,
+        1
+      ]
+    },
+    "survives_shuffle": true,
+    "targeting_supported": true
+  },
+  "one_per_block": {
+    "n": 86,
+    "baseline": 43,
+    "possible_repairs": 24,
+    "neither": 19,
+    "full": {
+      "correct": 53,
+      "repairs": 10,
+      "harms": 0,
+      "net": 10,
+      "p": 0.001953125,
+      "switches": 12
+    },
+    "native": {
+      "correct": 48,
+      "repairs": 5,
+      "harms": 0,
+      "net": 5,
+      "p": 0.0625,
+      "switches": 6
+    },
+    "powered": {
+      "correct": 50,
+      "repairs": 7,
+      "harms": 0,
+      "net": 7,
+      "p": 0.015625,
+      "switches": 8
+    },
+    "geometry": {
+      "correct": 49,
+      "repairs": 6,
+      "harms": 0,
+      "net": 6,
+      "p": 0.03125,
+      "switches": 7
+    },
+    "spectral": {
+      "correct": 53,
+      "repairs": 10,
+      "harms": 0,
+      "net": 10,
+      "p": 0.001953125,
+      "switches": 13
+    },
+    "all": {
+      "correct": 56,
+      "repairs": 14,
+      "harms": 1,
+      "net": 13,
+      "p": 0.0009765625,
+      "switches": 19
+    },
+    "nulls": {
+      "whole": {
+        "mean": 41.776177617761775,
+        "draws": 9999,
+        "interval90": [
+          38.0,
+          46.0
+        ],
+        "upper_p": 0.0001
+      },
+      "within_pair": {
+        "mean": 42.643164316431644,
+        "draws": 9999,
+        "interval90": [
+          39.0,
+          46.0
+        ],
+        "upper_p": 0.0001
+      },
+      "random_questions": {
+        "mean": 47.75277527752775,
+        "draws": 9999,
+        "interval90": [
+          45.0,
+          51.0
+        ],
+        "upper_p": 0.0039
+      },
+      "pair_sizes": [
+        39,
+        26,
+        8,
+        5,
+        2,
+        2,
+        2,
+        1,
+        1
+      ]
+    },
+    "survives_shuffle": true,
+    "targeting_supported": true
+  }
+}
