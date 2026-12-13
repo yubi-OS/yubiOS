@@ -1,5 +1,7 @@
 # rbf-field
 
+**Signed stopping** · [Replay Q21 or request the next unresolved field](POLE.md). The bound preserves a frozen panel decision, including its errors.
+
 **Directed questions** · [Run Q20 from a name or description](DIRECTION.md). [Results and shuffled-evidence controls](../../papers/data/rbf-field/direction/REPORT.md).
 
 **Selective evidence acquisition** · [Run Q19 on a batch](ACQUISITION.md) and compare [the controls](../../papers/data/rbf-field/acquisition/REPORT.md).

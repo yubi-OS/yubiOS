@@ -46,7 +46,12 @@ flowchart TD
   S11 -->|Gibbs tangent in each chart| T20["Rank affirmative probes"]
   Q20 --> T20
   S9 -->|Signed mode contrasts| T20
-  T20 --> K20["Ask about four hidden field groups"]
+  T20 --> K20["Freeze four hidden field groups"]
+  K20 --> Q21["Q21 · Bound both signed completions"]
+  S7 -.->|Compare ideal row in its own frame| Q21
+  Q21 -->|Range can cross zero| N21["Read one unresolved field"]
+  N21 --> Q21
+  Q21 -->|All completions agree| E
   K20 -.->|Compare matched and shuffled answers| E
 ```
 
@@ -377,3 +382,11 @@ Yes on two views of the same public collection. Start from a name or description
 On 159 subjects this changed 70 correct to 87, with 17 repairs and zero harms. On 172 additional nested subjects it changed 94 to 108, with 15 repairs and one harm. Both cleared whole-record shuffling, shuffling within competing pairs and random equal-cost questions. The original Q19 properties-to-generic-text direction still fell short of its shuffle test (p = 0.0917). A simple fixed questionnaire was competitive and the primary no-lens variant got 88. The evidence supports asking informative questions in this setting. Extra value from individual targeting and lensing remains open.
 
 [Original plan](direction/PLAN.md) · [Signed derivation and controls](direction/REPORT.md) · [Run the two-round review](../../../tools/rbf-field/DIRECTION.md)
+
+### 21. Can an all-ones pole tell us when to stop?
+
+Yes, after orienting each field toward the competing candidate and weighting it by its possible contribution. Keep the S4 reference-mean chart, the S9 signed contrasts and the S11 Gibbs tangent. Freeze Q20's pair and panel. The all-ones corner of the oriented answer cube maximizes the score for B. The opposite corner minimizes it. Use the extremes over unanswered bits to bound the final score. If both favor the same candidate, stop. Otherwise check the largest remaining absolute weight and recompute. An observed absence resolves a check. An unknown stays open.
+
+This saved 222 of 636 primary and 262 of 688 nested checks, with all 87 and 108 correct calls retained and every error retained as well. The common panel used even fewer checks and was stronger on nested subjects. S7's projected all-positive row is a coverage diagnostic. In 981 of 2,592 simulated additions its distance increased. A literal all-ones embedding axis showed no consistent advantage at matched lens power. Equal Gibbs occupancy also failed as a consistent warning of recognition errors.
+
+[Plan](pole/PLAN.md) · [Derivation, prior uses and controls](pole/REPORT.md) · [Replay and partial answers](../../../tools/rbf-field/POLE.md)

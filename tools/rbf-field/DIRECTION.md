@@ -1,5 +1,7 @@
 # Q20 · Signed four-question review
 
+[Q21 early stopping](POLE.md) adds a certificate to each review row. You can now start with empty replies and ask one field at a time.
+
 [Method and measurements](../../papers/data/rbf-field/direction/REPORT.md) · [Question definitions](../../papers/data/rbf-field/direction/probes.json)
 
 Use the instrument when you have a short name or description plus separate structured fields. It proposes questions that could distinguish the two leading Schema.org families. Results are advisory. Never replace a stored label from a positive score alone.
