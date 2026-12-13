@@ -20,6 +20,7 @@ on:
       - 'papers/data/rbf-field/width/**'
       - 'papers/data/rbf-field/applied/**'
       - 'papers/data/rbf-field/selection/**'
+      - 'papers/data/rbf-field/acquisition/**'
       - 'papers/data/rbf-field/ratios-review/checkpoint/**'
 permissions:
   contents: read
@@ -69,3 +70,5 @@ jobs:
         run: /usr/bin/python3 tools/rbf-field/check-route.py
       - name: Refit Q18 and verify both transfer and field decisions offline
         run: /usr/bin/python3 tools/rbf-field/check-selection.py
+      - name: Replay Q19 queues, responses and shuffled evidence offline
+        run: /usr/bin/python3 tools/rbf-field/check-acquisition.py
