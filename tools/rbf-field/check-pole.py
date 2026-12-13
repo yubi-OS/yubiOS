@@ -83,6 +83,8 @@ class Pole(unittest.TestCase):
                 self.assertAlmostEqual(a,b,places=8)
             else:
                 self.assertEqual(a,b)
+        from pole_occupancy import audit
+        compare(audit(),q.load(ROOT/"occupancy.json"))
         compare(actual,q.load(ROOT/"results.json"))
         for row in records["nested"]:
             s = row["s7"]
