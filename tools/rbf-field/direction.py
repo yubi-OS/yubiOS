@@ -11,6 +11,7 @@ from scipy.special import logsumexp, softmax
 from route import DATA, MODEL, class_scores, checked_vectors, digest, embed, load, normalize, project, validate
 from selection import angular, challenge, datasets, walsh, write
 from acquisition import HERE as ACQ, evidence_vectors, paired
+from pole import certificate
 from acquire_input import EXAMPLES, QUERIES
 
 HERE = DATA / "direction"
@@ -62,11 +63,11 @@ def alignments(kernel, members):
     return np.clip(np.divide(values, scale, out=np.zeros_like(values), where=scale>1e-10), -1, 1)
 
 
-def direction(bank, labels, x, probes, reverse=False):
+def direction(bank, labels, x, probes, reverse=False, *, chart_options=None):
     """No query identifiers, query labels, property keys, or answers enter the policy."""
     n, t = len(bank), len(x)
     y = normalize(np.vstack((bank, x, probes)))
-    charts, pcs, scale, _ = project(y, np.arange(len(y)) < n)
+    charts, pcs, scale, _ = project(y, np.arange(len(y)) < n, **(chart_options or {}))
     families = np.unique(labels)
     membership = (labels[:,None] == families).astype(float)
     membership /= membership.sum(0)
@@ -307,7 +308,10 @@ def apply(folder, replies, out):
                          for k in r["ask"]}
         post = float(d["prior"][i]+sum(contributions.values()))
         missing = [k for k in r["ask"] if ans.get(k) is None]
-        results.append(dict(id=r["id"],candidates=r["candidates"],prior=float(d["prior"][i]),
+        weights = {k:float(d["weights"]["full"][i,NAMES.index(k)]) for k in r["ask"]}
+        bounds = certificate(float(d["prior"][i]), weights, ans)
+        bounds["candidate"] = None if bounds["side"] is None else r["candidates"][bounds["side"]]
+        results.append(dict(certificate=bounds, id=r["id"],candidates=r["candidates"],prior=float(d["prior"][i]),
                             answers=ans,contributions=contributions,post=post,unanswered=missing,
                             review_candidate=r["candidates"][int(post>0)] if not missing else None,
                             supplied_label=plan["evaluation"].get(r["id"])))
