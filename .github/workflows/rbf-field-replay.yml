@@ -23,6 +23,7 @@ on:
       - 'papers/data/rbf-field/acquisition/**'
       - 'papers/data/rbf-field/direction/**'
       - 'papers/data/rbf-field/pole/**'
+      - 'papers/data/rbf-field/expansion/**'
       - 'papers/data/rbf-field/ratios-review/checkpoint/**'
 permissions:
   contents: read
@@ -78,3 +79,5 @@ jobs:
         run: /usr/bin/python3 tools/rbf-field/check-direction.py
       - name: Verify Q21 all-ones geometry, exhaustive completion and question costs
         run: /usr/bin/python3 tools/rbf-field/check-pole.py
+      - name: Replay Q22 independent transfer and Q23 reserve evidence offline
+        run: /usr/bin/python3 tools/rbf-field/check-expansion.py
