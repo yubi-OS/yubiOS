@@ -22,6 +22,7 @@ on:
       - 'papers/data/rbf-field/selection/**'
       - 'papers/data/rbf-field/acquisition/**'
       - 'papers/data/rbf-field/direction/**'
+      - 'papers/data/rbf-field/pole/**'
       - 'papers/data/rbf-field/ratios-review/checkpoint/**'
 permissions:
   contents: read
@@ -75,3 +76,5 @@ jobs:
         run: /usr/bin/python3 tools/rbf-field/check-acquisition.py
       - name: Replay Q20 signed directions, blind questions and shuffled controls offline
         run: /usr/bin/python3 tools/rbf-field/check-direction.py
+      - name: Verify Q21 all-ones geometry, exhaustive completion and question costs
+        run: /usr/bin/python3 tools/rbf-field/check-pole.py
