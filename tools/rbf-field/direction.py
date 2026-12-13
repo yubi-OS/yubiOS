@@ -244,6 +244,10 @@ def study():
                weights={k:v[keep] for k,v in d["weights"].items()})
     summary["unique_text"] = score(sub,ans[keep],truth[keep])
     summary["forward"] = forward()
+    return dict(summary=summary,records=readings(rows,d,requests,ans,truth))
+
+
+def readings(rows,d,requests,ans,truth):
     pred, post, update = decision(d,ans)
     records = []
     for i,(row,req) in enumerate(zip(rows,requests,strict=True)):
@@ -259,4 +263,87 @@ def study():
         records.append(dict(id=row["id"],block=row["block"],truth=truth[i],candidates=req["candidates"],
                             prior=float(d["prior"][i]),post=float(post[i]),prediction=pred[i],
                             questions=questions,charts=info))
-    return dict(summary=summary,records=records)
+    return records
+
+
+def request(items, out):
+    """Persist a blind questionnaire. No source text appears in the answer sheet."""
+    bank, labels, _, _ = datasets()
+    validate(items,set(labels))
+    x = (checked_vectors([r["vector"] for r in items],len(items)) if "vector" in items[0]
+         else embed([r["text"] for r in items]))
+    d = direction(bank,labels,x,probe_bank())
+    req = sealed([r["id"] for r in items],d)
+    out.mkdir(parents=True,exist_ok=False)
+    (out/"anchors.f32").write_bytes(x.tobytes())
+    write(out/"plan.json",dict(anchors_sha256=digest(x.tobytes()),requests=req,
+                               evaluation={r["id"]:r["label"] for r in items if "label" in r}))
+    write(out/"reply-template.json",{r["id"]:{name:None for name in r["ask"]} for r in req})
+    write(out/"field-rules.json",{k:keys for k,_,keys in PROBES})
+
+
+def apply(folder, replies, out):
+    plan = load(folder/"plan.json")
+    req = plan["requests"]
+    raw = (folder/"anchors.f32").read_bytes()
+    if digest(raw)!=plan["anchors_sha256"]:
+        raise ValueError("anchor archive changed")
+    x = checked_vectors(np.frombuffer(raw,dtype="<f4").reshape(-1,1024),len(req))
+    bank,labels,_,_ = datasets()
+    d = direction(bank,labels,x,probe_bank())
+    ids = [r["id"] for r in req]
+    if sealed(ids,d)!=req:
+        raise ValueError("question set changed")
+    if not isinstance(replies,dict) or set(replies)-set(ids):
+        raise ValueError("unexpected response ID")
+    results=[]
+    for i,r in enumerate(req):
+        ans = replies.get(r["id"],{})
+        if not isinstance(ans,dict) or set(ans)-set(r["ask"]):
+            raise ValueError("unrequested question")
+        if any(v is not None and type(v) is not bool for v in ans.values()):
+            raise ValueError("use true, false, or null")
+        contributions = {k:float(d["weights"]["full"][i,NAMES.index(k)]) if ans.get(k) else 0.
+                         for k in r["ask"]}
+        post = float(d["prior"][i]+sum(contributions.values()))
+        missing = [k for k in r["ask"] if ans.get(k) is None]
+        results.append(dict(id=r["id"],candidates=r["candidates"],prior=float(d["prior"][i]),
+                            answers=ans,contributions=contributions,post=post,unanswered=missing,
+                            review_candidate=r["candidates"][int(post>0)] if not missing else None,
+                            supplied_label=plan["evaluation"].get(r["id"])))
+    out.mkdir(parents=True,exist_ok=False)
+    write(out/"review.json",results)
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__)
+    modes=p.add_mutually_exclusive_group(required=True)
+    modes.add_argument("--study",action="store_true")
+    modes.add_argument("--request",type=Path)
+    modes.add_argument("--apply",type=Path)
+    modes.add_argument("--live-probes",action="store_true")
+    p.add_argument("--replies",type=Path)
+    p.add_argument("--out",type=Path,required=True)
+    args=p.parse_args()
+    if args.out.exists() or bool(args.replies)!=bool(args.apply):
+        p.error("use a new output folder and pair --apply with --replies")
+    if args.request:
+        request(load(args.request),args.out)
+    elif args.apply:
+        apply(args.apply,load(args.replies),args.out)
+    elif args.live_probes:
+        data=embed([probe[1] for probe in PROBES]).tobytes()
+        args.out.mkdir(parents=True)
+        (args.out/"probes.f32").write_bytes(data)
+        write(args.out/"receipt.json",receipt(data))
+    else:
+        from direction_controls import controls
+        from direction_transfer import evaluate, nested_readings
+        report=study()
+        report.update(controls=controls(),transfer=evaluate(),probes=PROBES,nested_records=nested_readings())
+        args.out.mkdir(parents=True)
+        for key in ("summary","records","controls","transfer","nested_records"):
+            write(args.out/(key+".json"),report[key])
+        template=Path(__file__).with_suffix(".html").read_text(encoding="utf8")
+        safe=json.dumps(report,allow_nan=False).replace("<","\\u003c")
+        (args.out/"review.html").write_text(template.replace("__DATA__",safe),encoding="utf8")

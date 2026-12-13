@@ -102,13 +102,23 @@ def prepare(folder=EXTRA):
     return rows,d,sealed([r["id"] for r in rows],d)
 
 
-def evaluate(folder=EXTRA):
+def inputs(folder=EXTRA):
     rows,d,requests=prepare(folder)
     if load(folder/"requests.json")!=requests:
         raise ValueError("nested requests changed")
     answers=load(folder/"answers.json")
     truth=np.array([answers[r["id"]]["family"] for r in rows])
     ans=np.array([[k in answers[r["id"]]["yes"] for k in NAMES] for r in rows])
+    return rows,d,requests,ans,truth
+
+
+def nested_readings(folder=EXTRA):
+    from direction import readings
+    return readings(*inputs(folder))
+
+
+def evaluate(folder=EXTRA):
+    rows,d,requests,ans,truth=inputs(folder)
     keep=np.sort(np.unique([r["block"] for r in rows],return_index=True)[1])
     sub=dict(pair=d["pair"][keep],prior=d["prior"][keep],
              weights={k:v[keep] for k,v in d["weights"].items()})

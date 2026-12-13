@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Four questions · Q20</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f4;color:#122f3a;font:15px/1.45 system-ui,sans-serif}
+header{background:#102f3c;color:#fff}header div,main{max-width:1360px;margin:auto;padding:20px 3vw}
+header b{color:#a5ebd5;font-size:19px}header span,.eyebrow{font-size:12px;letter-spacing:1.6px;font-weight:700}
+.flex{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+h1,h2,h3,p{margin:0}h1{letter-spacing:-1.2px;font-size:clamp(25px,3vw,38px)}h2{font-size:19px}h3{font-size:15px}
+select,button,input{background:white;font:inherit;font-size:14px;color:inherit;padding:8px 11px;border:1px solid #bdced0;border-radius:7px;max-width:100%}
+button,select{cursor:pointer}button:hover{border-color:#008672}header button{background:#adf0de;color:#163540;font-weight:600}
+small,.hint{color:#506671;font-size:13px}.ok{color:#006c5c}.bad{color:#ad401b}
+.grid,#stats{display:grid;grid-template-columns:1.05fr 1fr;gap:14px;margin:15px 0;align-items:start}
+#stats{grid-template-columns:repeat(4,1fr);align-items:stretch}
+#stats div,.card{background:white;border:1px solid #d8e4e4;padding:17px;border-radius:13px;min-width:0}
+#stats b{font-size:27px;display:block;letter-spacing:-.6px} .card>*+*{margin-top:11px}
+#tests>div{display:grid;grid-template-columns:132px 1fr 80px;align-items:center;gap:10px;font-size:13px;padding:6px 0}
+.rail{height:15px;position:relative;border-radius:5px;background:#edf1f4}
+.range,.tick{position:absolute;top:1px;height:13px;background:#b0cbd2;border-radius:3px}.tick{background:#234d61;width:3px;top:-1px;height:17px}.match{background:#00826a;height:21px;top:-3px}
+#tests b{text-align:right}
+#field{display:grid;grid-template-columns:repeat(25,1fr);gap:4px}
+#field button{border-radius:3px;padding:0;border:0;aspect-ratio:1}
+#field button:hover,#field button.on{outline:2px solid #153845;outline-offset:1px}
+#notes{background:#ecf5f3;border-radius:8px;padding:12px}
+#rows{max-height:370px;overflow:auto}
+#rows button{display:grid;grid-template-columns:50px 1fr 84px;width:100%;text-align:left;align-items:center;font-size:14px;padding:10px 5px;border:1px solid transparent;border-top-color:#e2eaea;gap:4px;overflow-wrap:anywhere}
+#rows button.on,#rows button:hover{border-color:#398b7d;background:#ecf8f4}
+.q{padding:10px 0;border-top:1px solid #dce8e6;font-size:14px}
+.q p{margin:6px 0}.last{background:#133c48;color:#e5fff7;padding:11px;border-radius:7px}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}th,td{border-bottom:1px solid #dde7e7;padding:6px 3px}
+details summary{cursor:pointer;font-weight:600}footer{color:#47616d;font-size:13px;margin:17px 0}
+@media(max-width:860px){.grid{grid-template-columns:1fr}#stats{grid-template-columns:1fr 1fr;gap:9px}.card,#stats div{padding:12px}#stats b{font-size:22px}#field{gap:3px}#rows{max-height:180px}#tests>div{grid-template-columns:108px 1fr 64px;font-size:12px}table{font-size:12px}}
+</style>
+<header><div class="flex"><b>yubiOS　/　Q20</b><span>DIRECTED EVIDENCE</span><button id="export">Export readings</button></div></header>
+<main>
+<div class="flex"><h1>Can four questions improve recognition?</h1>
+<select id="group" aria-label="Choose evidence bank"><option value="primary">159 original subjects</option><option value="nested">172 nested subjects</option></select></div>
+<p class="hint">Start with name or description text. Choose two competing families. Ask about four groups of hidden properties.</p>
+<div id="stats"></div>
+<div class="grid">
+<section class="card">
+<h2>What happens when evidence is shuffled?</h2>
+<p class="hint">Each row shows the middle 90% of 9,999 control scores. Ticks mark the control mean and the matched result in green.</p>
+<div id="tests"></div>
+<div id="range" class="hint"></div><p id="notes"></p>
+</section>
+<section class="card">
+<div class="flex"><h2>Every decision</h2><small id="cost"></small></div>
+<div id="field"></div>
+<div class="flex"><span class="ok">■ Repaired</span><span class="bad">■ Harmed</span><span style="color:#466f9b">■ Kept correct</span><small>Gray · still wrong</small></div>
+<p id="ceiling"></p>
+</section>
+</div>
+<div class="grid">
+<section class="card">
+<div class="flex"><h2>Inspect a subject</h2><select id="filter" aria-label="Filter decisions"><option>All</option><option>Repaired</option><option>Harmed</option><option>Still wrong</option><option>Kept correct</option><option>Switched</option></select></div>
+<div class="flex"><input id="find" placeholder="Find ID or family" aria-label="Find ID or family"><small id="count"></small></div>
+<div id="rows"></div>
+<h3>Correct assignments by method</h3>
+<table><thead><tr><th>Method</th><th>Correct</th><th>Repairs</th><th>Harms</th></tr></thead><tbody id="methods"></tbody></table>
+</section>
+<section id="detail" class="card">
+<div class="flex"><h2 id="id"></h2><b id="status"></b></div>
+<p id="labels"></p><p class="hint" id="baseline"></p>
+<div id="questions"></div>
+<p class="last" id="result"></p>
+<details><summary>Boltzmann class shares</summary><p class="hint">Reference resemblance by chart. These shares are separate from the RBF scores.</p>
+<table><thead><tr><th>Family</th><th>Native</th><th>Lensed</th></tr></thead><tbody id="occupancy"></tbody></table></details>
+</section>
+</div>
+<section class="card">
+<h2>Where the evidence stops</h2>
+<p>Both studies use examples from the same Schema.org collection. On the first 159 subjects, using the most common questions for each candidate pair gave 85 correct, compared with 87 for individual requests. The version using only native geometry and native spectral evidence got 88.</p>
+<p>The original Q19 direction used properties first, then generic text. The new score got 19 of those 44 correct, with a shuffled-response tail of 0.0917. That direction remains unresolved.</p>
+</section>
+<footer>yubiOS · BGE-M3 CLS · Schema.org 30.1, CC BY-SA 3.0 · Research replay. Review the evidence before accepting a candidate.</footer>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+'use strict';
+const $=s=>document.getElementById(s),data=JSON.parse($('data').textContent);
+const add=(el,k,v,c='')=>{const x=document.createElement(k);x.className=c;x.textContent=v;el.append(x);return x};
+const num=v=>(v>=0?'+':'')+v.toFixed(4);
+const state=r=>r.truth===r.candidates[0]?(r.prediction===r.truth?'Kept correct':'Harmed'):(r.truth===r.prediction?'Repaired':'Still wrong');
+const colors={'Kept correct':'#537ba6','Repaired':'#00856b','Still wrong':'#d4dfdf','Harmed':'#bb4724'};
+let rows,m,current;
+function metric(t,n,h,c=''){const b=add($('stats'),'div','');add(b,'small',t);add(b,'b',n,c);add(b,'small',h)}
+function render(){
+ const original=$('group').value==='primary';
+ rows=original?data.records:data.nested_records;m=original?data.summary:data.transfer.nested;
+ for(const k of ['field','tests','stats','methods'])$(k).replaceChildren();
+ metric('Correct before → after',m.baseline+' → '+m.full.correct,'Out of '+m.n+' subjects');
+ metric('Accuracy change','+'+(100*m.full.net/m.n).toFixed(1)+' pp',m.full.repairs+' repaired · '+m.full.harms+' harmed','ok');
+ metric('Matched evidence',m.full.correct+' / '+m.n,(100*m.full.correct/m.n).toFixed(1)+'% correct');
+ metric('Random questions',m.nulls.random_questions.mean.toFixed(2),'Mean correct at the same cost');
+ const keys={whole:'Shuffle records',within_pair:'Shuffle within pair',random_questions:'Random questions'};
+ const lo=Math.min(...Object.keys(keys).map(k=>m.nulls[k].interval90[0]))-3,hi=m.full.correct+2;
+ const at=x=>100*(x-lo)/(hi-lo)+'%';
+ for(const [k,label] of Object.entries(keys)){
+  const s=m.nulls[k],line=add($('tests'),'div','');add(line,'span',label);
+  const rail=add(line,'div','','rail'),bar=add(rail,'span','','range');
+  bar.style.left=at(s.interval90[0]);bar.style.width=100*(s.interval90[1]-s.interval90[0])/(hi-lo)+'%';
+  add(rail,'span','','tick').style.left=at(s.mean);add(rail,'span','','tick match').style.left=at(m.full.correct);
+  add(line,'b','p '+s.upper_p.toFixed(4));line.title='Mean '+s.mean.toFixed(2)+' · middle 90% '+s.interval90.join(' to ');
+ }
+ $('range').textContent='Displayed scale · '+lo+' to '+hi+' correct. Each p is an upper-tail permutation estimate.';
+ $('notes').textContent=original?'After removing duplicate starting texts, the result went from 65 to 81 correct across 148 subjects.':'Keeping one nested subject per source block left 86 cases. Correct assignments rose from 43 to 53.';
+ $('cost').textContent=(m.n*4)+' field checks';
+ $('ceiling').textContent=m.neither+' subjects had neither candidate correct. Only '+m.possible_repairs+' errors could be repaired by switching to the runner-up.';
+ for(const r of rows){
+  const b=add($('field'),'button','');b.dataset.id=r.id;b.style.background=colors[state(r)];b.title=r.id+' · '+state(r);b.setAttribute('aria-label',b.title);
+  b.onclick=()=>{$('filter').value='All';$('find').value='';current=r;list();$('rows').querySelector('.on').scrollIntoView({block:'nearest'})};
+ }
+ for(const [k,label] of Object.entries({full:'Full rule',native:'Native tangent',powered:'Lensed tangent',geometry:'Both tangents',spectral:'Spectral only',all:'All 16 questions'})){
+  const line=add($('methods'),'tr','');for(const v of [label,m[k].correct,m[k].repairs,m[k].harms])add(line,'td',v);
+ }
+ $('find').value='';$('filter').value='Repaired';current=null;list();
+}
+function show(r){
+ current=r;$('detail').hidden=!r;
+ for(const b of document.querySelectorAll('[data-id]'))b.classList.toggle('on',b.dataset.id===r?.id);
+ if(!r)return;
+ $('id').textContent=r.id+' · source block '+r.block;$('status').textContent=state(r);
+ $('labels').textContent='A · '+r.candidates[0]+'     /     B · '+r.candidates[1]+'     /     Label · '+r.truth;
+ $('baseline').textContent='Initial log₂(B/A) '+num(r.prior)+'. Positive favors B. Only confirmed field groups contribute.';
+ $('questions').replaceChildren();$('occupancy').replaceChildren();
+ for(const q of r.questions){
+  const el=add($('questions'),'div','','q'),h=add(el,'div','','flex');
+  const [,fact,keys]=data.probes.find(p=>p[0]===q.probe);
+  add(h,'b',q.probe+' · '+(q.yes?'present':'absent'));add(h,'b',q.yes?num(q.weight):'0.0000',q.yes?'ok':'');
+  add(el,'p',fact);add(el,'small','Native '+num(q.native)+' · lensed '+num(q.powered)+' · spectral '+num(q.spectral));
+  const details=add(el,'details','');add(details,'summary','Field names and mode contrasts');add(details,'small',keys.join(', '));
+  for(const [j,c] of ['Native','Lensed'].entries())add(details,'p',c+' · W1, W2, W3, PC 1–3, PC 4–6: '+q.modes[j].map(num).join(' / '),'hint');
+ }
+ $('result').textContent='Updated score '+num(r.post)+'   →   '+r.prediction;
+ for(const k of Object.keys(r.charts.native.occupancy)){
+  const line=add($('occupancy'),'tr','');add(line,'td',k);
+  for(const c of ['native','powered'])add(line,'td',(100*r.charts[c].occupancy[k]).toFixed(2)+'%');
+ }
+}
+function list(){
+ const f=$('filter').value,q=$('find').value.toLowerCase();
+ const shown=rows.filter(r=>(f==='All'||state(r)===f||f==='Switched'&&r.candidates[0]!==r.prediction)&&[r.id,...r.candidates,r.truth].join(' ').toLowerCase().includes(q));
+ $('count').textContent=shown.length+' of '+rows.length+' shown';$('rows').replaceChildren();
+ for(const r of shown){
+  const b=add($('rows'),'button','');b.dataset.id=r.id;b.onclick=()=>show(r);add(b,'b',r.id);add(b,'span',r.candidates[0]+' → '+r.prediction);add(b,'small',state(r));
+ }
+ show(shown.includes(current)?current:shown[0]);
+}
+$('group').onchange=render;$('filter').onchange=list;$('find').oninput=list;
+$('export').onclick=()=>{const link=document.createElement('a');link.download='q20-'+$('group').value+'.json';link.href=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500)};
+render();
+</script></html>
