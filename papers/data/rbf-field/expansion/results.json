@@ -144,7 +144,22 @@
         13,
         15
       ]
-    }
+    },
+    "review_opportunities": {
+      "flagged": {
+        "repairs": 22,
+        "harms": 13,
+        "net": 9,
+        "p": 0.087732624495402
+      },
+      "unflagged": {
+        "repairs": 17,
+        "harms": 5,
+        "net": 12,
+        "p": 0.00845026969909668
+      }
+    },
+    "zero_checks": 122
   },
   "fixed": {
     "panel": {
@@ -287,7 +302,22 @@
         11,
         15
       ]
-    }
+    },
+    "review_opportunities": {
+      "flagged": {
+        "repairs": 20,
+        "harms": 11,
+        "net": 9,
+        "p": 0.07480639219284058
+      },
+      "unflagged": {
+        "repairs": 22,
+        "harms": 5,
+        "net": 17,
+        "p": 0.0007568597793579102
+      }
+    },
+    "zero_checks": 165
   },
   "directional_vs_fixed": {
     "repairs": 14,
@@ -310,5 +340,24 @@
     "harms": 9,
     "net": 5,
     "p": 0.2024364471435547
+  },
+  "novel_profiles": {
+    "n": 225,
+    "distinct_total": 223,
+    "native": 93,
+    "directional": {
+      "correct": 105,
+      "checks": 282,
+      "mean": 1.2533333333333334,
+      "macro_recall": 0.5602304441590157
+    },
+    "fixed": {
+      "correct": 99,
+      "checks": 202,
+      "mean": 0.8977777777777778,
+      "macro_recall": 0.5211792176077891
+    },
+    "expanded_directional": 111,
+    "expanded_fixed": 105
   }
 }

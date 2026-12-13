@@ -104,6 +104,11 @@ def evaluate(model,test,d,panels,locked):
                  new_evidence_gate=passes and against_reopen["p"]<.05 and shuf["upper_p"]<.05)
     stats["by_family"] = {k:[int((y==i).sum()),int((~wrong & (y==i)).sum()),int((hit & (y==i)).sum())]
                           for i,k in enumerate(cats)}
+    # Post-plan diagnostics. How many recoverable errors did the flag miss?
+    stats["review_opportunities"] = {
+        key:paired(base[mask]==y[mask],follow.diagonal()[mask]==y[mask])
+        for key,mask in (("flagged",flag),("unflagged",~flag))}
+    stats["zero_checks"] = int((cost==0).sum())
     return stats,rec,base,cost,final
 
 
@@ -126,6 +131,17 @@ def study():
                    directional=a,fixed=b,directional_vs_fixed=acc,checks_saved=int(delta.sum()),
                    cost_null=cost,superiority=acc["p"]<.05 and cost["upper_p"]<.05,
                    expanded_directional_vs_fixed=paired(fb==y,fa==y))
+    # Exact answer-template reuse can make transfer look easier than it is.
+    source = e.q.load(e.BASE/"presets.json")["rows"]
+    seen = {r[3]+r[4] for r in source if r[2]!="test"}
+    profiles = [r[3]+r[4] for r in source if r[2]=="test"]
+    novel = np.array([v not in seen for v in profiles])
+    summary["novel_profiles"] = dict(n=int(novel.sum()),distinct_total=len(set(profiles)),
+        native=int((d["pair"][novel,0]==y[novel]).sum()),
+        directional=metric(pa[novel],y[novel],ca[novel]),
+        fixed=metric(pb[novel],y[novel],cb[novel]),
+        expanded_directional=int((fa[novel]==y[novel]).sum()),
+        expanded_fixed=int((fb[novel]==y[novel]).sum()))
     return summary,dict(directional=ra,fixed=rb)
 
 
