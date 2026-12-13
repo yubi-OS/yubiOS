@@ -1,6 +1,8 @@
 # RBF field study: the five-paper data flow on live embeddings
 
-30 November 2026. [Plan](PLAN.md) · [Data flow and all 19 questions](DATAFLOW.md) · [RBF mathematics](RBF.md) · [Sources](SOURCES.md) · [Instrument](../../../tools/rbf-field/README.md)
+30 November 2026. [Plan](PLAN.md) · [Data flow and all 20 questions](DATAFLOW.md) · [RBF mathematics](RBF.md) · [Sources](SOURCES.md) · [Instrument](../../../tools/rbf-field/README.md)
+
+[Q20](direction/REPORT.md) combines a signed Gibbs tangent with spectral contrasts to select four hidden-field checks. [Run the directional audit](../../../tools/rbf-field/DIRECTION.md).
 
 [Q19](acquisition/REPORT.md) tests whether requesting more evidence fixes shared errors. [Run the two-round workflow](../../../tools/rbf-field/ACQUISITION.md).
 

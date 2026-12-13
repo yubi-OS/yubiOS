@@ -38,6 +38,18 @@ def controls():
         within_pair_request_shuffle=distribution(swaps,int(target.sum())),
         fixed_count=len(fixed), fixed_max=int(counts.max()), fixed_at_least_target=int((counts>=target.sum()).sum()),
         no_lens=paired(a==truth,decision(d,ans,"no_lens")[0]==truth))
+    # Post-hoc diagnostic. Choose a cheap fixed set using the first bank only.
+    from direction_transfer import inputs
+    _, other, _, bits, other_truth = inputs()
+    first,second = other["pair"].T
+    def transfer(js):
+        delta = (other["weights"]["full"] * bits)[:,js].sum(1)
+        best = np.where(other["prior"] + delta > 0, second, first)
+        return paired(first==other_truth, best==other_truth)
+    retrospective = fixed[counts.argmax()]
+    report["posthoc_transfer"] = dict(
+        common=transfer(common), best_primary_names=[NAMES[i] for i in retrospective],
+        best_primary_on_nested=transfer(retrospective))
     return report
 
 

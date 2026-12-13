@@ -1,5 +1,7 @@
 # rbf-field
 
+**Directed questions** · [Run Q20 from a name or description](DIRECTION.md). [Results and shuffled-evidence controls](../../papers/data/rbf-field/direction/REPORT.md).
+
 **Selective evidence acquisition** · [Run Q19 on a batch](ACQUISITION.md) and compare [the controls](../../papers/data/rbf-field/acquisition/REPORT.md).
 
 **Individual lens selection** · [Run the Q18 review queue](SELECTION.md) and inspect [the failed switching test](../../papers/data/rbf-field/selection/REPORT.md).

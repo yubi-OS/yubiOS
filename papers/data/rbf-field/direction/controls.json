@@ -44,5 +44,27 @@
     "harms": 1,
     "net": 18,
     "p": 4.00543212890625e-05
+  },
+  "posthoc_transfer": {
+    "common": {
+      "correct": 110,
+      "repairs": 17,
+      "harms": 1,
+      "net": 16,
+      "p": 0.00014495849609375
+    },
+    "best_primary_names": [
+      "authorship",
+      "publication",
+      "parts",
+      "membership"
+    ],
+    "best_primary_on_nested": {
+      "correct": 106,
+      "repairs": 12,
+      "harms": 0,
+      "net": 12,
+      "p": 0.00048828125
+    }
   }
 }

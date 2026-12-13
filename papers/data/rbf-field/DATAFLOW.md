@@ -42,6 +42,12 @@ flowchart TD
   Q19 --> X19["Request source context within budget"]
   X19 --> F19["Embed separately, fuse and rescore"]
   F19 -.->|Compare repairs and harms| E
+  R --> Q20["Q20 · Freeze the two leading families"]
+  S11 -->|Gibbs tangent in each chart| T20["Rank affirmative probes"]
+  Q20 --> T20
+  S9 -->|Signed mode contrasts| T20
+  T20 --> K20["Ask about four hidden field groups"]
+  K20 -.->|Compare matched and shuffled answers| E
 ```
 
 [Question-by-question evidence](QUESTION-AUDIT.md) · [Run the Q17 review tool](../../../tools/rbf-field/ROUTING.md)
@@ -363,3 +369,11 @@ Compare each S4 candidate to its reference family direction in the RBF and five 
 Of 220 property sets, 159 had source text. The combined 44-request queue reached 37 of the 93 shared errors. Native fusion recovered nine and introduced two errors, raising the correct count from 126 to 133. The lensed count stayed at 107. The native net gain of seven did not clear either the random-queue test (p = 0.0684) or the gap comparison (p = 0.791). Matched responses yielded 14 correct inside the queue versus 15.33 on average after shuffling. The residuals prioritized mistakes, while reliable recovery from the particular context remains unproven.
 
 [Plan](acquisition/PLAN.md) · [Evidence and controls](acquisition/REPORT.md) · [Request and replay](../../../tools/rbf-field/ACQUISITION.md)
+
+### 20. Can a signed direction guide four questions that beat shuffled evidence?
+
+Yes on two views of the same public collection. Start from a name or description vector and retain the leading two native Q17 families. In each S4 chart, the S11 class log-ratio tangent is the difference of the two within-family Boltzmann means projected onto the tangent plane and scaled by inverse temperature and the base conversion. Combine the affirmative probe’s alignment with that direction and its signed S9 class contrasts. Freeze two questions from each end of the ranking. Add only confirmed contributions to the signed RBF score. Keep both source candidates for review.
+
+On 159 subjects this changed 70 correct to 87, with 17 repairs and zero harms. On 172 additional nested subjects it changed 94 to 108, with 15 repairs and one harm. Both cleared whole-record shuffling, shuffling within competing pairs and random equal-cost questions. The original Q19 properties-to-generic-text direction still fell short of its shuffle test (p = 0.0917). A simple fixed questionnaire was competitive and the primary no-lens variant got 88. The evidence supports asking informative questions in this setting. Extra value from individual targeting and lensing remains open.
+
+[Original plan](direction/PLAN.md) · [Signed derivation and controls](direction/REPORT.md) · [Run the two-round review](../../../tools/rbf-field/DIRECTION.md)
