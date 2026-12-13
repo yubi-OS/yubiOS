@@ -1,0 +1,48 @@
+{
+  "common": [
+    "financial",
+    "publication",
+    "media",
+    "premises"
+  ],
+  "common_score": {
+    "correct": 83,
+    "repairs": 14,
+    "harms": 1,
+    "net": 13,
+    "p": 0.0009765625
+  },
+  "pair_common_score": {
+    "correct": 85,
+    "repairs": 15,
+    "harms": 0,
+    "net": 15,
+    "p": 6.103515625e-05
+  },
+  "full_vs_pair_common": {
+    "correct": 87,
+    "repairs": 2,
+    "harms": 0,
+    "net": 2,
+    "p": 0.5
+  },
+  "within_pair_request_shuffle": {
+    "mean": 84.74647464746475,
+    "draws": 9999,
+    "interval90": [
+      83.0,
+      87.0
+    ],
+    "upper_p": 0.088
+  },
+  "fixed_count": 1820,
+  "fixed_max": 95,
+  "fixed_at_least_target": 252,
+  "no_lens": {
+    "correct": 88,
+    "repairs": 19,
+    "harms": 1,
+    "net": 18,
+    "p": 4.00543212890625e-05
+  }
+}
