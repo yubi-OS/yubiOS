@@ -190,3 +190,6 @@ if __name__=="__main__":
     summary,rows = study()
     q.write(out/"results.json",summary)
     q.write(out/"readings.json",rows)
+    template = Path(__file__).with_name("pole.html").read_text(encoding="utf8")
+    payload = json.dumps(dict(rows=rows,summary=summary,names=q.NAMES),allow_nan=False)
+    (out/"audit.html").write_text(template.replace("__DATA__",payload.replace("<","\\u003c")),encoding="utf8")
