@@ -129,3 +129,134 @@ def experiment():
     bank, labels, _, _ = datasets()
     result = direction(bank, labels, evidence_vectors(), probe_bank())
     return rows, result, sealed([r["id"] for r in rows], result)
+
+
+def answers_from_release(examples, rows):
+    raw = examples.read_bytes()
+    if digest(raw) != EXAMPLES:
+        raise ValueError("wrong examples source")
+    blocks = re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>',raw.decode(),re.I|re.S)
+    answers = {}
+    for row in rows:
+        keys = set(json.loads(blocks[row["block"]-1]))
+        answers[row["id"]] = [name for name, _, fields in PROBES if keys.intersection(fields)]
+    return answers
+
+
+def decision(d, answers, kind="full"):
+    w = d["weights"]["full" if kind == "all" else kind]
+    ask = np.ones_like(w, dtype=bool)
+    if kind != "all":
+        ask[:] = False
+        np.put_along_axis(ask, select(w), True, axis=1)
+    update = ask * w
+    post = d["prior"] + (update * answers).sum(axis=1)
+    return np.where(post>0,d["pair"][:,1],d["pair"][:,0]), post, update
+
+
+def distribution(counts, observed):
+    return dict(mean=float(counts.mean()), draws=len(counts),
+                interval90=np.percentile(counts,[5,95]).tolist(),
+                upper_p=(1+int(np.sum(counts>=observed)))/(len(counts)+1))
+
+
+def nulls(d, answers, truth):
+    pred, post, update = decision(d, answers)
+    observed = int((pred == truth).sum())
+    a, b = d["pair"].T
+    n = len(a)
+    rng = np.random.default_rng(34220)
+    # Cache every donor assignment under each recipient's own fixed questions.
+    logits = d["prior"][:,None] + (update[:,None,:] * answers[None,:,:]).sum(-1)
+    hit = np.where(logits>0, b[:,None], a[:,None]) == truth[:,None]
+    if observed != np.trace(hit):
+        raise ValueError("null diagonal does not reproduce score")
+    rows = np.arange(n)
+    perms = np.array([rng.permutation(n) for _ in range(DRAWS)])
+    whole = hit[rows, perms].sum(1)
+    groups = np.unique(np.sort(d["pair"],axis=1), axis=0, return_inverse=True)[1].reshape(-1)
+    grouped = np.zeros(DRAWS, dtype=int)
+    for g in np.unique(groups):
+        ii = np.flatnonzero(groups == g)
+        within = ii[rng.random((DRAWS,len(ii))).argsort(axis=1)]
+        grouped += hit[ii,within].sum(1)
+    random = []
+    votes = d["weights"]["full"] * answers
+    for start in range(0, DRAWS, 128):
+        ids = rng.random((min(128,DRAWS-start),n,len(PROBES))).argsort(axis=2)[:,:,:4]
+        selected = np.take_along_axis(votes[None,:,:],ids,axis=2)
+        choose = d["prior"] + selected.sum(-1) > 0
+        random.extend((np.where(choose,b,a)==truth).sum(1).tolist())
+    return dict(whole=distribution(whole,observed), within_pair=distribution(grouped,observed),
+                random_questions=distribution(np.asarray(random),observed),
+                pair_sizes=sorted(np.bincount(groups).tolist(),reverse=True))
+
+
+def score(d, ans, truth):
+    a, b = d["pair"].T
+    baseline = a==truth
+    out = dict(n=len(a), baseline=int(baseline.sum()), possible_repairs=int((b==truth).sum()),
+               neither=int(((a!=truth)&(b!=truth)).sum()))
+    for kind in (*d["weights"],"all"):
+        pred, _, _ = decision(d,ans,kind)
+        out[kind] = dict(**paired(baseline,pred==truth), switches=int((pred!=a).sum()))
+    out["nulls"] = nulls(d,ans,truth)
+    out["survives_shuffle"] = bool(out["full"]["net"]>0 and out["full"]["p"]<.05
+                                     and max(out["nulls"][k]["upper_p"] for k in ("whole","within_pair"))<.05)
+    out["targeting_supported"] = out["survives_shuffle"] and out["nulls"]["random_questions"]["upper_p"]<.05
+    return out
+
+
+def forward():
+    rows, x = challenge()
+    indices = {m["id"]:m["index"] for m in load(ACQ / "manifest.json")["rows"] if "index" in m}
+    ids = load(ACQ / "queues.json")["combined"][:44]
+    lookup = {r["id"]:i for i,r in enumerate(rows)}
+    idx = [lookup[i] for i in ids]
+    bank, labels, _, _ = datasets()
+    e = evidence_vectors()[[indices[i] for i in ids]]
+    d = direction(bank, labels, x[idx], e)
+    truth = np.array([rows[i]["label"] for i in idx])
+    a,b = d["pair"].T
+    post = d["prior"][:,None]+d["weights"]["full"]
+    predicted = np.where(post>0,b[:,None],a[:,None])
+    hit = predicted == truth[:,None]
+    rng = np.random.default_rng(34220)
+    sims = np.array([hit[np.arange(len(ids)),rng.permutation(len(ids))].sum() for _ in range(DRAWS)])
+    return dict(n=len(ids), baseline=int((a==truth).sum()), **paired(a==truth, hit.diagonal()),
+                shuffle=distribution(sims,np.trace(hit)),
+                switched=[key for key,v in zip(ids,post.diagonal()) if v>0])
+
+
+def study():
+    rows, d, requests = experiment()
+    if requests != load(HERE / "requests.json"):
+        raise ValueError("sealed requests changed")
+    answers = load(HERE / "answers.json")
+    gold = {r["id"]:r["label"] for r in load(QUERIES)}
+    truth = np.array([gold[r["id"]] for r in rows])
+    ans = np.array([[name in answers[r["id"]] for name in NAMES] for r in rows])
+    if set(answers) != {r["id"] for r in rows} or any(not set(v)<=set(NAMES) for v in answers.values()):
+        raise ValueError("answer keys changed")
+    summary = score(d,ans,truth)
+    keep = np.sort(np.unique([r["sha256"] for r in rows],return_index=True)[1])
+    sub = dict(pair=d["pair"][keep],prior=d["prior"][keep],
+               weights={k:v[keep] for k,v in d["weights"].items()})
+    summary["unique_text"] = score(sub,ans[keep],truth[keep])
+    summary["forward"] = forward()
+    pred, post, update = decision(d,ans)
+    records = []
+    for i,(row,req) in enumerate(zip(rows,requests,strict=True)):
+        questions = []
+        for name in req["ask"]:
+            j = NAMES.index(name)
+            questions.append(dict(probe=name, yes=bool(ans[i,j]), weight=float(update[i,j]),
+                native=float(d["weights"]["native"][i,j]), powered=float(d["weights"]["powered"][i,j]),
+                spectral=float(d["weights"]["spectral"][i,j]), modes=d["axes"][i,j].tolist()))
+        info = {k:dict(occupancy=dict(zip(d["families"],v["occupancy"][i].tolist())),
+                       log_odds=float(v["log_odds"][i]), gradient_norm=float(v["gradient_norm"][i]))
+                for k,v in d["stats"].items()}
+        records.append(dict(id=row["id"],block=row["block"],truth=truth[i],candidates=req["candidates"],
+                            prior=float(d["prior"][i]),post=float(post[i]),prediction=pred[i],
+                            questions=questions,charts=info))
+    return dict(summary=summary,records=records)
