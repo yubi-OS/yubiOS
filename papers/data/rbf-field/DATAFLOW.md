@@ -37,6 +37,11 @@ flowchart TD
   R --> A18["Q18 · Score both readings from reference folds"]
   S9 -->|Signed class contrasts| A18
   A18 -.->|Prioritize evidence requests| E
+  R --> Q19["Q19 · Rank available records by kernel residuals"]
+  S9 --> Q19
+  Q19 --> X19["Request source context within budget"]
+  X19 --> F19["Embed separately, fuse and rescore"]
+  F19 -.->|Compare repairs and harms| E
 ```
 
 [Question-by-question evidence](QUESTION-AUDIT.md) · [Run the Q17 review tool](../../../tools/rbf-field/ROUTING.md)
@@ -350,3 +355,11 @@ At S4 and S9 compare both normalized RBF winners using score gaps, neighborhoods
 On the 254 archived definitions there were zero such opportunities. Among 220 new Cloudflare embeddings of Schema.org property sets there was one. The forced model recovered it but lost ten correct native predictions. The fixed cutoff deferred that repair and accepted two harmful switches. Automatic switching failed. Reviewing the lowest-scoring fifth found 31 native errors on the new set, versus 30 by the native gap alone and 18.8 expected at random. Use this for review prioritization, with no demonstrated reliable improvement over the simpler ranking. The 93 shared errors on sparse records require evidence beyond the two existing predictions.
 
 [Protocol](selection/PLAN.md) · [Measurements and three worked cases](selection/REPORT.md) · [Run the audit](../../../tools/rbf-field/SELECTION.md)
+
+### 19. Can spectral and geometric residuals guide evidence acquisition?
+
+Compare each S4 candidate to its reference family direction in the RBF and five signed spectral kernels from S9. Rank eligible records before reading context. Request an independently supplied source field, embed it through S1, normalize the sum of the two unit embeddings, and repeat S4 and S13 in the original frame. Keep the source and both candidates separate. S12 evaluates net repairs against the same evidence budget and a response shuffle.
+
+Of 220 property sets, 159 had source text. The combined 44-request queue reached 37 of the 93 shared errors. Native fusion recovered nine and introduced two errors, raising the correct count from 126 to 133. The lensed count stayed at 107. The native net gain of seven did not clear either the random-queue test (p = 0.0684) or the gap comparison (p = 0.791). Matched responses yielded 14 correct inside the queue versus 15.33 on average after shuffling. The residuals prioritized mistakes, while reliable recovery from the particular context remains unproven.
+
+[Plan](acquisition/PLAN.md) · [Evidence and controls](acquisition/REPORT.md) · [Request and replay](../../../tools/rbf-field/ACQUISITION.md)

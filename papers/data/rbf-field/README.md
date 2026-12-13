@@ -1,6 +1,8 @@
 # RBF field study: the five-paper data flow on live embeddings
 
-30 November 2026. [Plan](PLAN.md) · [Data flow and all 18 questions](DATAFLOW.md) · [RBF mathematics](RBF.md) · [Sources](SOURCES.md) · [Instrument](../../../tools/rbf-field/README.md)
+30 November 2026. [Plan](PLAN.md) · [Data flow and all 19 questions](DATAFLOW.md) · [RBF mathematics](RBF.md) · [Sources](SOURCES.md) · [Instrument](../../../tools/rbf-field/README.md)
+
+[Q19](acquisition/REPORT.md) tests whether requesting more evidence fixes shared errors. [Run the two-round workflow](../../../tools/rbf-field/ACQUISITION.md).
 
 [Q18](selection/REPORT.md) tests when switching helps and when to ask for evidence. [Inspect individual decisions](../../../tools/rbf-field/SELECTION.md).
 

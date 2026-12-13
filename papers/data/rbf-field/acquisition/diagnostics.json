@@ -1,0 +1,57 @@
+{
+  "combined": {
+    "requests": 44,
+    "chars": 1337,
+    "description_fields": 6,
+    "shared_found": 37,
+    "recovered": 9,
+    "shared_outside": 49,
+    "recovered_outside": 11,
+    "shared_count_upper_p": 1.4316318329237149e-06,
+    "recovered_given_shared_upper_p": 0.5188342062496512
+  },
+  "geometry": {
+    "requests": 44,
+    "chars": 1384,
+    "description_fields": 4,
+    "shared_found": 27,
+    "recovered": 5,
+    "shared_outside": 59,
+    "recovered_outside": 15,
+    "shared_count_upper_p": 0.16838204390551936,
+    "recovered_given_shared_upper_p": 0.8357375862105063
+  },
+  "spectral": {
+    "requests": 44,
+    "chars": 2505,
+    "description_fields": 17,
+    "shared_found": 35,
+    "recovered": 9,
+    "shared_outside": 51,
+    "recovered_outside": 11,
+    "shared_count_upper_p": 4.7749906615021595e-05,
+    "recovered_given_shared_upper_p": 0.42258196688465416
+  },
+  "gap": {
+    "requests": 44,
+    "chars": 2276,
+    "description_fields": 11,
+    "shared_found": 32,
+    "recovered": 9,
+    "shared_outside": 54,
+    "recovered_outside": 11,
+    "shared_count_upper_p": 0.0027624618806401024,
+    "recovered_given_shared_upper_p": 0.28564405572522833
+  },
+  "support": {
+    "requests": 44,
+    "chars": 2749,
+    "description_fields": 16,
+    "shared_found": 32,
+    "recovered": 8,
+    "shared_outside": 54,
+    "recovered_outside": 12,
+    "shared_count_upper_p": 0.0027624618806401024,
+    "recovered_given_shared_upper_p": 0.4828617390795617
+  }
+}

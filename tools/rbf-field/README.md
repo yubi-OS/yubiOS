@@ -1,5 +1,7 @@
 # rbf-field
 
+**Selective evidence acquisition** · [Run Q19 on a batch](ACQUISITION.md) and compare [the controls](../../papers/data/rbf-field/acquisition/REPORT.md).
+
 **Individual lens selection** · [Run the Q18 review queue](SELECTION.md) and inspect [the failed switching test](../../papers/data/rbf-field/selection/REPORT.md).
 
 **Applied tool** · [Route text or vectors and open an offline review dashboard](ROUTING.md). Run `python tools/rbf-field/route.py --demo --out review.html` from the repository root. [Q17 results and limits](../../papers/data/rbf-field/applied/REPORT.md).
