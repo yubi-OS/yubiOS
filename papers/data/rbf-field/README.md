@@ -1,10 +1,12 @@
 # RBF field study: the five-paper data flow on live embeddings
 
+[Q24](recovery/REPORT.md) estimates the net value of an extra field. Compare [matched queues](recovery/results.json) or [replay individual requests](../../../tools/rbf-field/RECOVERY.md).
+
 [Q22–23](expansion/REPORT.md) transfer the signed instrument to iD presets and reopen weakly supported decisions with two new fields. [Run the independent replay](../../../tools/rbf-field/EXPANSION.md).
 
 [Q21](pole/REPORT.md) distinguishes coverage, lens direction and decision bounds. The signed completion rule saved 36.6% of directional checks at identical predictions. [Run the audit](../../../tools/rbf-field/POLE.md).
 
-30 November 2026. [Plan](PLAN.md) · [Data flow and all 23 questions](DATAFLOW.md) · [RBF mathematics](RBF.md) · [Sources](SOURCES.md) · [Instrument](../../../tools/rbf-field/README.md)
+30 November 2026. [Plan](PLAN.md) · [Data flow and all 24 questions](DATAFLOW.md) · [RBF mathematics](RBF.md) · [Sources](SOURCES.md) · [Instrument](../../../tools/rbf-field/README.md)
 
 [Q20](direction/REPORT.md) combines a signed Gibbs tangent with spectral contrasts to select four hidden-field checks. [Run the directional audit](../../../tools/rbf-field/DIRECTION.md).
 

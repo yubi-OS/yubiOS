@@ -61,6 +61,12 @@ flowchart TD
   Q23 -->|Low support| A23["Read two reserve fields sequentially"]
   A23 --> V23["Compare reopening, fixed checks and shuffled rows"]
   V23 --> E
+  Q23 --> Q24["Q24 · Subtract free reconsideration from expected recognition"]
+  Q24 --> T24["Rank two-check trees at Q23 budget"]
+  Q24 --> G24["Buy one positive-gain field and recompute"]
+  T24 --> C24["Compare repairs, harms and cost with matched controls"]
+  G24 --> C24
+  C24 --> E
 ```
 
 [Question-by-question evidence](QUESTION-AUDIT.md) · [Run the Q17 review tool](../../../tools/rbf-field/ROUTING.md)
@@ -412,3 +418,11 @@ The warning worked. Automatic correction remains uncertain. On the same independ
 Of 88 directional decisions flagged, 62 were wrong, compared with 91 of 218 unflagged. The review repaired 22, including six outside the pair, and harmed 13. It beat shuffled reserve evidence (p = 0.0011). The net nine over the original panel (p = 0.0877) and four over reopening alone (p = 0.2517) did not meet the predeclared criteria. These are preset metadata questions from a finite reserve. The instrument can surface review cases. It has not established a general automatic override.
 
 [Audit and controls](expansion/results.json) · [Offline replay and one-field requests](../../../tools/rbf-field/EXPANSION.md)
+
+### 24. Can expected recovery per extra coordinate tell us which record to review next?
+
+Q24 values a check by its predicted gain in top-one accuracy after subtracting what the seven-family model could already achieve by reconsidering the existing answers. It charges one unit per new editor field group. The primary test keeps Q23's two-step questions and budget while changing which records receive them. A secondary policy buys one answer at a time and recomputes that record's next best question.
+
+On 350 previously unseen nested presets and 252 reserve checks, both two-question queues reached 179 correct. The parent-group comparison did not support a ranking advantage (p = 0.5914). The single-answer scheduler reached 186. It predicted 32.09 net gains against free reconsideration and realized 14. Random order among eligible records averaged 185.94. Shuffling the answers reduced that average to 169.92 under the greedy schedule. On the original 306 records the two modes recovered four and nine of the 17 previously missed cases, respectively. Keep the estimates advisory.
+
+[Protocol](recovery/PLAN.md) · [Results and derivation](recovery/REPORT.md) · [Budgeted batch reviewer](../../../tools/rbf-field/RECOVERY.md)

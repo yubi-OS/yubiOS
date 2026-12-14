@@ -1,5 +1,7 @@
 # rbf-field
 
+**Budgeted recovery** · [Replay Q24 or compare single and paired requests on a batch](RECOVERY.md).
+
 **Independent preset review** · [Compare Q22 panels and request Q23 reserve fields one at a time](EXPANSION.md).
 
 **Signed stopping** · [Replay Q21 or request the next unresolved field](POLE.md). The bound preserves a frozen panel decision, including its errors.
