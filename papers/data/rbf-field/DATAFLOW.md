@@ -67,9 +67,15 @@ flowchart TD
   T24 --> C24["Compare repairs, harms and cost with matched controls"]
   G24 --> C24
   C24 --> E
+  G24 --> Q25["Q25 · Estimate the error in predicted net gain before disclosure"]
+  Q25 --> F25["Compare forecast errors on every eligible first check"]
+  Q25 --> R25["Compare matched queues and reprice after purchases"]
+  F25 --> V25["Check parent groups, random order and shuffled evidence"]
+  R25 --> V25
+  V25 --> E
 ```
 
-[Question-by-question evidence](QUESTION-AUDIT.md) · [Run the Q17 review tool](../../../tools/rbf-field/ROUTING.md)
+[Mathematics of Q1–Q24](MATH.md) · [Question-by-question evidence](QUESTION-AUDIT.md) · [Run the Q17 review tool](../../../tools/rbf-field/ROUTING.md)
 
 The route column identifies deployment counterparts. Research replay uses the local tools. External inference on this PR is limited to Cloudflare embeddings and Clef/Clairic itself. The Q10 hosted writer results below are historical.
 
@@ -426,3 +432,11 @@ Q24 values a check by its predicted gain in top-one accuracy after subtracting w
 On 350 previously unseen nested presets and 252 reserve checks, both two-question queues reached 179 correct. The parent-group comparison did not support a ranking advantage (p = 0.5914). The single-answer scheduler reached 186. It predicted 32.09 net gains against free reconsideration and realized 14. Random order among eligible records averaged 185.94. Shuffling the answers reduced that average to 169.92 under the greedy schedule. On the original 306 records the two modes recovered four and nine of the 17 previously missed cases, respectively. Keep the estimates advisory.
 
 [Protocol](recovery/PLAN.md) · [Results and derivation](recovery/REPORT.md) · [Budgeted batch reviewer](../../../tools/rbf-field/RECOVERY.md)
+
+### 25. Does the geometry predict the gap between expected and realized recovery?
+
+Keep the Q24 question and measure two forecasts before revealing its answer. The first, $g$, is the model's predicted increase in top-one recognition. The second, $f$, uses $g$, step, question information in nats, occupancy, native and powered geometry, and spectral residuals. Predict the correction $f-g$. For the realized change $Y$ in correctness, the squared error of that correction is exactly $(Y-f)^2$. Credit a repair only relative to the class available by free reconsideration. Check both the error and the value of the resulting queue.
+
+With new 1,024-coordinate Cloudflare term embeddings of 299 previously studied iD presets, 222 offered a positive first check. Full versus raw squared error fell from .20051 to .18858 ($p=.1001$). At 74 checks the net gain rose from 10 to 18 ($p=.1058$). Neither primary test passed. On a secondary path with 234 checks and repricing, both policies repaired 28 cases. The full policy introduced four errors versus 14 for raw. An exploratory information-only order reached 163/299 versus 158 for full and 148 for raw. These outcomes do not isolate a lens benefit. Keep the free and suggested decisions for review.
+
+[Q1–Q24 mathematical advances](MATH.md) · [Plan](calibration/PLAN.md) · [Q25 derivation and results](calibration/REPORT.md) · [Offline calibration tool](../../../tools/rbf-field/CALIBRATION.md)

@@ -1,5 +1,7 @@
 # rbf-field
 
+**Calibration and review** · [Run Q25 on a batch](CALIBRATION.md) · [Mathematical advances through Q24](../../papers/data/rbf-field/MATH.md)
+
 **Budgeted recovery** · [Replay Q24 or compare single and paired requests on a batch](RECOVERY.md).
 
 **Independent preset review** · [Compare Q22 panels and request Q23 reserve fields one at a time](EXPANSION.md).
