@@ -133,3 +133,7 @@ if __name__=="__main__":
     summary,rows,logs = study()
     for key,value in (("results",summary),("readings",rows),("traces",logs)):
         m.e.q.write(out/(key+".json"),value)
+    template = Path(__file__).with_name("repair.html").read_text(encoding="utf8")
+    payload = dict(summary=summary,rows=rows,diag=m.e.q.load(m.ROOT/"diagnostics.json"))
+    encoded = json.dumps(payload,allow_nan=False).replace("<","\\u003c")
+    (out/"review.html").write_text(template.replace("__DATA__",encoded),encoding="utf8")
