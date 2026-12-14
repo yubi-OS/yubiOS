@@ -1,4 +1,4 @@
-# Mathematics of recognition · Q1–Q26
+# Mathematics of recognition · Q1–Q27
 
 This is a consolidated derivation of the mathematical advances in [DATAFLOW](DATAFLOW.md) and the [question audit](QUESTION-AUDIT.md). Each question pairs the operation with its test. The equations use consistent notation across experiments. The numerical results refer to the specific banks linked below. They are not universal constants. [Q25](calibration/REPORT.md) and [Q26](repair/REPORT.md) compare expected and realized gains. Extend this record with each new numbered question, including the derivation, conditions, empirical limits and replay links.
 
@@ -11,6 +11,7 @@ This is a consolidated derivation of the mathematical advances in [DATAFLOW](DAT
 | [18–21](#acquisition) | Repair opportunities, spectral direction and exact stopping | Whether an invariant decision is right |
 | [22–24](#recovery) | Cost, expanding the candidates and expected gain | Whether the next answer pays for itself |
 | [25–26](#calibration) | Expected gain, repairs, harms and the cost of a change | Whether the order is better at fixed cost |
+| [27](#transitions) | Destination law and one-answer ceiling | Whether class movement repairs recognition |
 
 ## Common notation and the five papers
 
@@ -396,6 +397,52 @@ Q26 minimizes weighted multinomial log loss with a slope penalty, using out-of-g
 At 109 checks the full and information orders each earned +10. They shared 83 purchases that accounted for +9. The full order also trailed the repair-only order (+13) and raw $g_j$ (+19). This independent test established no advantage of the added geometric and spectral predictors. The next calibration target is the joint accuracy of the two event rates, including the frequency of changes between two wrong classes.
 
 [Q26 protocol](repair/PLAN.md) · [Results and limits](repair/REPORT.md) · [Event diagnostics](repair/diagnostics.json) · [Model](../../../tools/rbf-field/repair.py) · [Offline tool](../../../tools/rbf-field/REPAIR.md)
+
+
+## Transitions
+
+### Q27. Where will the winner move, and when does that help?
+
+Fix the old winner $a$ for title $x$, the current class distribution $p$ and a binary field $j$. For answer $z$ with class-conditional likelihood $L_{cz}$, use
+
+$$
+m_{cz}=p_cL_{cz},\quad w_z=\sum_c m_{cz},\quad
+p^z_c=m_{cz}/w_z,\quad b_z=\arg\max_c p^z_c .
+$$
+
+With deterministic tie breaking and positive branch mass, the row of the destination law is
+
+$$
+T_{ab}^{(j)}(x)=\sum_z w_z\mathbf 1\{b_z=b\}.
+$$
+
+The row sums to one. It has at most two nonzero entries. If both answers preserve the winner the diagonal is one. Different old classes at fixed $x$ are not observed counterfactuals. Pool rows only across cases sharing the old winner. This conditional law depends on the full state, so repeatedly multiplying a pooled matrix would discard evidence history.
+
+**Destination versus correctness.** On a changed branch define $(R_z,H_z,W_z)=(p^z_{b_z},p^z_a,1-p^z_a-p^z_{b_z})$. These are model probabilities of repair, harm and wrong-to-wrong. The probability of repair given the old class was wrong is $R_z/(R_z+W_z)$. Knowing that the old class was wrong is permitted only for scoring this conditional contrast. The operational priority uses all branches,
+
+$$
+G_j=\sum_{z:b_z\ne a} w_z(R_z-H_z).
+$$
+
+With direct masses this exactly recovers Q24. Q27 also fits two corrections to the log odds relative to wrong-to-wrong, using only reference folds. The destination law stays fixed.
+
+**Direction and size.** In each chart let $u$ be the title, $v_j$ the field vector, $c_k$ a unit class centroid and $P_u=I-uu^\top$. For $\delta=c_b-c_a$, the signed field alignment is
+
+$$
+(2z-1)\frac{\langle P_u\delta,P_uv_j\rangle}{\|P_u\delta\|\|P_uv_j\|}.
+$$
+
+Use zero on a degenerate tangent. Sign reversal on a no answer is a feature convention. Also measure $u^\top\delta$, $\|\delta\|$ and the chord between $U(\sum p_k c_k)$ and $U(\sum p^z_k c_k)$. The last quantity describes movement of a class-weighted estimate. The observed embedding stays fixed. For each Q19 kernel take destination minus source class alignment for the title and the signed field. This gives 10 spectral contrasts per chart.
+
+**One-answer ceiling.** For the true class $C_i$ and recorded answers $z_{ij}$, the maximum correct count with optional abstention, unrestricted field choice, a fixed updater and at most one purchase per title is
+
+$$
+N_{\rm free}+\sum_{i:a_i\ne C_i}\mathbf 1\{C_i\in\{b_{ij}(z_{ij}):j\in J\}\}.
+$$
+
+Each initially wrong title can contribute at most one repair. An oracle can attain that count by keeping every correct title and choosing one repairing field wherever it exists. This is a retrospective bound. A budget and hidden answers restrict a real selector further.
+
+On 430 titles and 35 skills the law predicted 835.43 changes and 818 occurred. Only 86 titles contributed initially wrong switches, and only 12 exhibited both repair and wrong-to-wrong. The full conditional Brier loss was .24954 versus .21991 direct and .25355 for the base correction. Neither required contrast passed. Of 151 errors just 48 admitted a one-skill repair, giving a ceiling of 327/430. [Protocol](transitions/PLAN.md) · [Results](transitions/REPORT.md) · [Post-plan bounds](transitions/bounds.json) · [Model](../../../tools/rbf-field/transition.py)
 
 
 ## How to read a claim

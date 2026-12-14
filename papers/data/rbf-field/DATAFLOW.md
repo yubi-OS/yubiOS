@@ -79,6 +79,12 @@ flowchart TD
   L26 --> A26["Account for repairs, harms and wrong-to-wrong changes"]
   P26 --> A26
   A26 --> E
+  A26 --> Q27["Q27 · Sum answer masses by destination"]
+  Q27 --> T27["Score the full destination law including stays"]
+  Q27 --> C27["Test repair versus wrong-to-wrong on changed branches"]
+  T27 --> R27["Audit distinct destinations and one-answer reachability"]
+  C27 --> R27
+  R27 --> E
 ```
 
 [Mathematics of recognition](MATH.md) · [Question-by-question evidence](QUESTION-AUDIT.md) · [Run the Q17 review tool](../../../tools/rbf-field/ROUTING.md)
@@ -454,3 +460,11 @@ Start with the title alone. Embed it, fit both charts on reference occupations, 
 The independent O*NET test used 442 reference and 430 held-out titles. Of 218 eligible first offers, each method bought 109. Full repaired 21 and harmed 11. Information repaired 20 and harmed 10. Both reached 110/218 eligible or 289/430 overall. The paired group test gave $p=.6119$. Raw Q24 reached 119/218. Across all eligible offers the full model expected 10.21 harms and 19 occurred. The geometric and spectral blocks did not demonstrate added ordering value. Separate event measurement remains useful for auditing a net forecast.
 
 [Mathematical advancement](MATH.md#calibration) · [Locked protocol](repair/PLAN.md) · [Results](repair/REPORT.md) · [Event diagnostic](repair/diagnostics.json) · [Run the reviewer](../../../tools/rbf-field/REPAIR.md)
+
+### 27. Can the direction of a change distinguish a repair from a move between wrong classes?
+
+From Q26's free winner, enumerate both possible outcomes of each binary question. Sum their probability masses by destination to obtain the class-transition row. For each changed branch, keep the new winner's mass, displaced winner's mass and remaining mass separately. Compare the direct probabilities with corrections using tangent direction, class separation, movement of the posterior mean and signed spectral contrasts on the native and powered charts. The title embedding stays fixed.
+
+Across 430 held-out titles and 35 new skills, the model expected 835.43 moves and 818 occurred. These comprised 327 repairs, 186 harms and 305 wrong-to-wrong moves. On initially wrong switches, the full correction scored .24954 Brier loss versus .21991 direct and .25355 for the base fit. Neither planned comparison passed. With 106 purchases the full order reached 294/430 versus 293 raw and 289 information. Among the 151 initial errors only 48 could be repaired by any single recorded skill answer, even with hindsight.
+
+[Mathematics](MATH.md#transitions) · [Protocol](transitions/PLAN.md) · [Findings](transitions/REPORT.md) · [One-answer bounds](transitions/bounds.json) · [Reader](../../../tools/rbf-field/TRANSITION.md)
