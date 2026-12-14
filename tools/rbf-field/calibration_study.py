@@ -132,3 +132,7 @@ if __name__=="__main__":
     summary,records = study()
     c.e.q.write(out/"results.json",summary)
     c.e.q.write(out/"readings.json",records)
+    template = Path(__file__).with_name("calibration.html").read_text(encoding="utf8")
+    payload = dict(results=summary,records=records,controls=c.e.q.load(c.ROOT/"controls.json"))
+    data = json.dumps(payload,allow_nan=False).replace("<","\\u003c")
+    (out/"review.html").write_text(template.replace("__DATA__",data),encoding="utf8")
