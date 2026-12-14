@@ -31,6 +31,9 @@ def check_question_index():
     audit=(DATA.parent/"QUESTION-AUDIT.md").read_text()
     questions=re.findall(r"^### (\d+)\.",flow,re.MULTILINE)
     indexed=re.findall(r"^\| (\d+)\.",audit,re.MULTILINE)
+    math=(DATA.parent/"MATH.md").read_text()
+    if re.findall(r"^### Q(\d+)\.",math,re.MULTILINE)!=questions:
+        raise ValueError("Add the mathematical advancement for each DATAFLOW question to MATH.md")
     if indexed!=questions or list(map(int,questions))!=list(range(1,len(questions)+1)):
         raise ValueError("DATAFLOW questions and evidence index disagree")
     for target in re.findall(r"\]\(([^)]+)\)",audit):

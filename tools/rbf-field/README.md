@@ -1,6 +1,8 @@
 # rbf-field
 
-**Calibration and review** · [Run Q25 on a batch](CALIBRATION.md) · [Mathematical advances through Q24](../../papers/data/rbf-field/MATH.md)
+**Repair and harm** · [Run Q26 on O*NET occupations](REPAIR.md) · [Study](../../papers/data/rbf-field/repair/REPORT.md)
+
+**Calibration and review** · [Run Q25 on a batch](CALIBRATION.md) · [Mathematical advances](../../papers/data/rbf-field/MATH.md)
 
 **Budgeted recovery** · [Replay Q24 or compare single and paired requests on a batch](RECOVERY.md).
 

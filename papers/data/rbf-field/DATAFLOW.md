@@ -73,9 +73,15 @@ flowchart TD
   F25 --> V25["Check parent groups, random order and shuffled evidence"]
   R25 --> V25
   V25 --> E
+  Q25 --> Q26["Q26 · Estimate repair and harm separately on a new ontology"]
+  Q26 --> L26["Lock fields and compare orders at equal spend"]
+  Q26 --> P26["Compare both event rates with observed frequencies"]
+  L26 --> A26["Account for repairs, harms and wrong-to-wrong changes"]
+  P26 --> A26
+  A26 --> E
 ```
 
-[Mathematics of Q1–Q24](MATH.md) · [Question-by-question evidence](QUESTION-AUDIT.md) · [Run the Q17 review tool](../../../tools/rbf-field/ROUTING.md)
+[Mathematics of recognition](MATH.md) · [Question-by-question evidence](QUESTION-AUDIT.md) · [Run the Q17 review tool](../../../tools/rbf-field/ROUTING.md)
 
 The route column identifies deployment counterparts. Research replay uses the local tools. External inference on this PR is limited to Cloudflare embeddings and Clef/Clairic itself. The Q10 hosted writer results below are historical.
 
@@ -439,4 +445,12 @@ Keep the Q24 question and measure two forecasts before revealing its answer. The
 
 With new 1,024-coordinate Cloudflare term embeddings of 299 previously studied iD presets, 222 offered a positive first check. Full versus raw squared error fell from .20051 to .18858 ($p=.1001$). At 74 checks the net gain rose from 10 to 18 ($p=.1058$). Neither primary test passed. On a secondary path with 234 checks and repricing, both policies repaired 28 cases. The full policy introduced four errors versus 14 for raw. An exploratory information-only order reached 163/299 versus 158 for full and 148 for raw. These outcomes do not isolate a lens benefit. Keep the free and suggested decisions for review.
 
-[Q1–Q24 mathematical advances](MATH.md) · [Plan](calibration/PLAN.md) · [Q25 derivation and results](calibration/REPORT.md) · [Offline calibration tool](../../../tools/rbf-field/CALIBRATION.md)
+[Mathematical advances](MATH.md) · [Plan](calibration/PLAN.md) · [Q25 derivation and results](calibration/REPORT.md) · [Offline calibration tool](../../../tools/rbf-field/CALIBRATION.md)
+
+### 26. Can separate repair and harm forecasts outperform mutual information on a new ontology?
+
+Start with the title alone. Embed it, fit both charts on reference occupations, take the native normalized RBF winner, and form class probabilities. Use field frequencies to offer the best positive one-answer check. Before reading the answer, fit three probabilities using grouped out-of-fold examples. The priority is predicted repair minus predicted harm. Once purchased, the answer updates class mass. Preserve the old class, new class and both event scores. Record a wrong-to-wrong change separately.
+
+The independent O*NET test used 442 reference and 430 held-out titles. Of 218 eligible first offers, each method bought 109. Full repaired 21 and harmed 11. Information repaired 20 and harmed 10. Both reached 110/218 eligible or 289/430 overall. The paired group test gave $p=.6119$. Raw Q24 reached 119/218. Across all eligible offers the full model expected 10.21 harms and 19 occurred. The geometric and spectral blocks did not demonstrate added ordering value. Separate event measurement remains useful for auditing a net forecast.
+
+[Mathematical advancement](MATH.md#calibration) · [Locked protocol](repair/PLAN.md) · [Results](repair/REPORT.md) · [Event diagnostic](repair/diagnostics.json) · [Run the reviewer](../../../tools/rbf-field/REPAIR.md)
