@@ -1,0 +1,3516 @@
+{
+  "skills": {
+    "all_at_once": 289,
+    "no_single_branch": 84,
+    "pair_beyond_branch": 11,
+    "ever_beyond_branch": 41,
+    "2": {
+      "n": 23,
+      "comparable": 23,
+      "mean_supported": 117.82608695652173,
+      "means": [
+        0.5897331202426437,
+        0.7871720434402912,
+        0.8014223189039328
+      ],
+      "increment": {
+        "delta": 0.014250275463641283,
+        "ci95": [
+          0.0045340650582366086,
+          0.02470215866679904
+        ],
+        "groups": 22,
+        "p": 0.0019
+      },
+      "examples": [
+        {
+          "id": 14,
+          "title": "Education and Childcare Administrators, Preschool and Daycare",
+          "initial": "25",
+          "gold": "11",
+          "initial_log2": -3.9703263700107607,
+          "fields": [
+            {
+              "name": "Systems Analysis",
+              "yes": true,
+              "log2": 0.6114347120823473,
+              "winner": "25"
+            },
+            {
+              "name": "Management of Financial Resources",
+              "yes": true,
+              "log2": 3.359895945086383,
+              "winner": "25"
+            }
+          ],
+          "final_log2": 0.001004287157969408,
+          "beyond_single_branch": true
+        },
+        {
+          "id": 18,
+          "title": "Claims Adjusters, Examiners, and Investigators",
+          "initial": "23",
+          "gold": "13",
+          "initial_log2": -0.7273873652933196,
+          "fields": [
+            {
+              "name": "Active Learning",
+              "yes": true,
+              "log2": 0.07555103300717676,
+              "winner": "23"
+            },
+            {
+              "name": "Learning Strategies",
+              "yes": false,
+              "log2": 0.6605135337283331,
+              "winner": "43"
+            }
+          ],
+          "final_log2": 0.008677201442190308,
+          "beyond_single_branch": false
+        },
+        {
+          "id": 24,
+          "title": "Upholsterers",
+          "initial": "39",
+          "gold": "51",
+          "initial_log2": -1.6162866609339952,
+          "fields": [
+            {
+              "name": "Learning Strategies",
+              "yes": false,
+              "log2": 0.3875795037720971,
+              "winner": "39"
+            },
+            {
+              "name": "Coordination",
+              "yes": false,
+              "log2": 1.3028823391968158,
+              "winner": "39"
+            }
+          ],
+          "final_log2": 0.07417518203491769,
+          "beyond_single_branch": true
+        },
+        {
+          "id": 31,
+          "title": "Tank Car, Truck, and Ship Loaders",
+          "initial": "51",
+          "gold": "53",
+          "initial_log2": -1.642385396069508,
+          "fields": [
+            {
+              "name": "Writing",
+              "yes": true,
+              "log2": 0.9389578443678547,
+              "winner": "51"
+            },
+            {
+              "name": "Quality Control Analysis",
+              "yes": false,
+              "log2": 0.734340124759383,
+              "winner": "51"
+            }
+          ],
+          "final_log2": 0.030912573057729764,
+          "beyond_single_branch": false
+        },
+        {
+          "id": 50,
+          "title": "Baggage Porters and Bellhops",
+          "initial": "53",
+          "gold": "39",
+          "initial_log2": -2.5309442404520914,
+          "fields": [
+            {
+              "name": "Service Orientation",
+              "yes": true,
+              "log2": 1.4214637684382767,
+              "winner": "43"
+            },
+            {
+              "name": "Time Management",
+              "yes": false,
+              "log2": 1.2515387669959643,
+              "winner": "53"
+            }
+          ],
+          "final_log2": 0.14205829498214984,
+          "beyond_single_branch": true
+        },
+        {
+          "id": 68,
+          "title": "Slaughterers and Meat Packers",
+          "initial": "33",
+          "gold": "51",
+          "initial_log2": -3.470809696793804,
+          "fields": [
+            {
+              "name": "Active Listening",
+              "yes": false,
+              "log2": 1.7835081801032369,
+              "winner": "33"
+            },
+            {
+              "name": "Social Perceptiveness",
+              "yes": false,
+              "log2": 3.757512971570292,
+              "winner": "39"
+            }
+          ],
+          "final_log2": 2.0702114548797246,
+          "beyond_single_branch": true
+        },
+        {
+          "id": 133,
+          "title": "Geneticists",
+          "initial": "29",
+          "gold": "19",
+          "initial_log2": -2.1912019166781334,
+          "fields": [
+            {
+              "name": "Mathematics",
+              "yes": true,
+              "log2": 2.1775381855521876,
+              "winner": "29"
+            },
+            {
+              "name": "Science",
+              "yes": true,
+              "log2": 0.10657166419804402,
+              "winner": "29"
+            }
+          ],
+          "final_log2": 0.0929079330720981,
+          "beyond_single_branch": false
+        },
+        {
+          "id": 145,
+          "title": "Parking Enforcement Workers",
+          "initial": "53",
+          "gold": "33",
+          "initial_log2": -2.2066838081681652,
+          "fields": [
+            {
+              "name": "Reading Comprehension",
+              "yes": true,
+              "log2": 0.45685767497347085,
+              "winner": "53"
+            },
+            {
+              "name": "Operations Monitoring",
+              "yes": false,
+              "log2": 1.8524428115861422,
+              "winner": "53"
+            }
+          ],
+          "final_log2": 0.10261667839144772,
+          "beyond_single_branch": false
+        },
+        {
+          "id": 159,
+          "title": "Avionics Technicians",
+          "initial": "53",
+          "gold": "49",
+          "initial_log2": -4.242069787383059,
+          "fields": [
+            {
+              "name": "Equipment Selection",
+              "yes": true,
+              "log2": 2.6963236096688603,
+              "winner": "53"
+            },
+            {
+              "name": "Equipment Maintenance",
+              "yes": true,
+              "log2": 1.6963236096688603,
+              "winner": "53"
+            }
+          ],
+          "final_log2": 0.15057743195466156,
+          "beyond_single_branch": true
+        },
+        {
+          "id": 169,
+          "title": "Camera Operators, Television, Video, and Film",
+          "initial": "51",
+          "gold": "27",
+          "initial_log2": -3.347060515346114,
+          "fields": [
+            {
+              "name": "Reading Comprehension",
+              "yes": true,
+              "log2": 0.5591784749509233,
+              "winner": "51"
+            },
+            {
+              "name": "Social Perceptiveness",
+              "yes": true,
+              "log2": 2.9921378822270297,
+              "winner": "51"
+            }
+          ],
+          "final_log2": 0.20425584183183876,
+          "beyond_single_branch": false
+        },
+        {
+          "id": 170,
+          "title": "Concierges",
+          "initial": "27",
+          "gold": "39",
+          "initial_log2": -1.0457297489533655,
+          "fields": [
+            {
+              "name": "Active Learning",
+              "yes": false,
+              "log2": 1.5235619560570128,
+              "winner": "35"
+            },
+            {
+              "name": "Judgment and Decision Making",
+              "yes": true,
+              "log2": -0.43579605944564115,
+              "winner": "27"
+            }
+          ],
+          "final_log2": 0.04203614765800623,
+          "beyond_single_branch": true
+        },
+        {
+          "id": 190,
+          "title": "Travel Guides",
+          "initial": "27",
+          "gold": "39",
+          "initial_log2": -1.3826769131778012,
+          "fields": [
+            {
+              "name": "Service Orientation",
+              "yes": true,
+              "log2": 0.9792414398332026,
+              "winner": "27"
+            },
+            {
+              "name": "Operations Analysis",
+              "yes": false,
+              "log2": 0.5097561565319825,
+              "winner": "27"
+            }
+          ],
+          "final_log2": 0.10632068318738397,
+          "beyond_single_branch": false
+        },
+        {
+          "id": 193,
+          "title": "Nannies",
+          "initial": "29",
+          "gold": "39",
+          "initial_log2": -1.991570853423151,
+          "fields": [
+            {
+              "name": "Science",
+              "yes": false,
+              "log2": 1.4405725913859817,
+              "winner": "29"
+            },
+            {
+              "name": "Systems Analysis",
+              "yes": false,
+              "log2": 0.9931136144147601,
+              "winner": "29"
+            }
+          ],
+          "final_log2": 0.4421153523775905,
+          "beyond_single_branch": true
+        },
+        {
+          "id": 207,
+          "title": "Food Preparation Workers",
+          "initial": "47",
+          "gold": "35",
+          "initial_log2": -2.1506183249067834,
+          "fields": [
+            {
+              "name": "Reading Comprehension",
+              "yes": false,
+              "log2": 0.16093621821505788,
+              "winner": "47"
+            },
+            {
+              "name": "Service Orientation",
+              "yes": true,
+              "log2": 2.0995356735509145,
+              "winner": "39"
+            }
+          ],
+          "final_log2": 0.10985356685918912,
+          "beyond_single_branch": false
+        },
+        {
+          "id": 231,
+          "title": "Agricultural Equipment Operators",
+          "initial": "53",
+          "gold": "45",
+          "initial_log2": -3.4779731844832877,
+          "fields": [
+            {
+              "name": "Reading Comprehension",
+              "yes": false,
+              "log2": 1.228818690495881,
+              "winner": "53"
+            },
+            {
+              "name": "Speaking",
+              "yes": false,
+              "log2": 2.965784284662088,
+              "winner": "51"
+            }
+          ],
+          "final_log2": 0.7166297906746815,
+          "beyond_single_branch": true
+        },
+        {
+          "id": 236,
+          "title": "Shoe and Leather Workers and Repairers",
+          "initial": "49",
+          "gold": "51",
+          "initial_log2": -3.856691230147536,
+          "fields": [
+            {
+              "name": "Troubleshooting",
+              "yes": false,
+              "log2": 1.8597740743313036,
+              "winner": "49"
+            },
+            {
+              "name": "Repairing",
+              "yes": false,
+              "log2": 2.0871845704343754,
+              "winner": "49"
+            }
+          ],
+          "final_log2": 0.09026741461814325,
+          "beyond_single_branch": true
+        },
+        {
+          "id": 244,
+          "title": "Art Therapists",
+          "initial": "27",
+          "gold": "29",
+          "initial_log2": -1.7084089839774261,
+          "fields": [
+            {
+              "name": "Writing",
+              "yes": true,
+              "log2": 0.5781972126338586,
+              "winner": "27"
+            },
+            {
+              "name": "Learning Strategies",
+              "yes": true,
+              "log2": 1.4455594440557398,
+              "winner": "27"
+            }
+          ],
+          "final_log2": 0.31534767271217223,
+          "beyond_single_branch": false
+        },
+        {
+          "id": 277,
+          "title": "News Analysts, Reporters, and Journalists",
+          "initial": "13",
+          "gold": "27",
+          "initial_log2": -1.828493090172498,
+          "fields": [
+            {
+              "name": "Mathematics",
+              "yes": false,
+              "log2": 0.8456718536087061,
+              "winner": "13"
+            },
+            {
+              "name": "Service Orientation",
+              "yes": false,
+              "log2": 1.3237191504133503,
+              "winner": "13"
+            }
+          ],
+          "final_log2": 0.3408979138495585,
+          "beyond_single_branch": false
+        },
+        {
+          "id": 308,
+          "title": "Environmental Engineering Technologists and Technicians",
+          "initial": "19",
+          "gold": "17",
+          "initial_log2": -0.8806004082558192,
+          "fields": [
+            {
+              "name": "Persuasion",
+              "yes": false,
+              "log2": 0.31961793420016155,
+              "winner": "19"
+            },
+            {
+              "name": "Service Orientation",
+              "yes": false,
+              "log2": 0.6515996937514466,
+              "winner": "19"
+            }
+          ],
+          "final_log2": 0.09061721969578884,
+          "beyond_single_branch": false
+        },
+        {
+          "id": 344,
+          "title": "Septic Tank Servicers and Sewer Pipe Cleaners",
+          "initial": "49",
+          "gold": "47",
+          "initial_log2": -1.1106288736105003,
+          "fields": [
+            {
+              "name": "Reading Comprehension",
+              "yes": false,
+              "log2": 0.5235619560570128,
+              "winner": "49"
+            },
+            {
+              "name": "Speaking",
+              "yes": false,
+              "log2": 0.7004397181410924,
+              "winner": "49"
+            }
+          ],
+          "final_log2": 0.1133728005876049,
+          "beyond_single_branch": false
+        },
+        {
+          "id": 345,
+          "title": "Highway Maintenance Workers",
+          "initial": "53",
+          "gold": "47",
+          "initial_log2": -1.91304886720742,
+          "fields": [
+            {
+              "name": "Reading Comprehension",
+              "yes": false,
+              "log2": 0.9974931443894253,
+              "winner": "53"
+            },
+            {
+              "name": "Time Management",
+              "yes": false,
+              "log2": 0.9764315288615956,
+              "winner": "53"
+            }
+          ],
+          "final_log2": 0.06087580604360099,
+          "beyond_single_branch": false
+        },
+        {
+          "id": 400,
+          "title": "Telephone Operators",
+          "initial": "53",
+          "gold": "43",
+          "initial_log2": -1.0883309395078706,
+          "fields": [
+            {
+              "name": "Reading Comprehension",
+              "yes": true,
+              "log2": 0.5019455645020088,
+              "winner": "53"
+            },
+            {
+              "name": "Coordination",
+              "yes": false,
+              "log2": 0.7820534836947441,
+              "winner": "53"
+            }
+          ],
+          "final_log2": 0.1956681086888823,
+          "beyond_single_branch": true
+        },
+        {
+          "id": 413,
+          "title": "Computer and Information Systems Managers",
+          "initial": "15",
+          "gold": "11",
+          "initial_log2": -2.2444951993805335,
+          "fields": [
+            {
+              "name": "Reading Comprehension",
+              "yes": true,
+              "log2": 0.025090980962830522,
+              "winner": "15"
+            },
+            {
+              "name": "Management of Financial Resources",
+              "yes": true,
+              "log2": 2.2223924213364477,
+              "winner": "15"
+            }
+          ],
+          "final_log2": 0.002988202918744687,
+          "beyond_single_branch": true
+        }
+      ]
+    },
+    "3": {
+      "n": 9,
+      "comparable": 8,
+      "mean_supported": 993.25,
+      "means": [
+        0.73119970610046,
+        0.859980427370983,
+        0.8752201238921926,
+        0.8762413939920763
+      ],
+      "increment": {
+        "delta": 0.001021270099883731,
+        "ci95": [
+          -0.002010844718603799,
+          0.004621789358970771
+        ],
+        "groups": 8,
+        "p": 0.3748
+      },
+      "examples": []
+    }
+  },
+  "activities": {
+    "all_at_once": 288,
+    "no_single_branch": 80,
+    "pair_beyond_branch": 12,
+    "ever_beyond_branch": 52,
+    "2": {
+      "n": 26,
+      "comparable": 26,
+      "mean_supported": 168.07692307692307,
+      "means": [
+        0.4862291428076308,
+        0.7159276237378567,
+        0.7433282070238539
+      ],
+      "increment": {
+        "delta": 0.02740058328599729,
+        "ci95": [
+          0.016003404032774234,
+          0.039377789866661725
+        ],
+        "groups": 24,
+        "p": 0.0001
+      },
+      "examples": [
+        {
+          "id": 14,
+          "title": "Education and Childcare Administrators, Preschool and Daycare",
+          "initial": "25",
+          "gold": "11",
+          "initial_log2": -3.9703263700107607,
+          "fields": [
+            {
+              "name": "Inspecting Equipment, Structures, or Materials",
+              "yes": true,
+              "log2": 1.289506617194985,
+              "winner": "25"
+            },
+            {
+              "name": "Staffing Organizational Units",
+              "yes": true,
+              "log2": 3.8744691179161412,
+              "winner": "21"
+            }
+          ],
+          "final_log2": 1.1936493651003657,
+          "beyond_single_branch": true
+        },
+        {
+          "id": 24,
+          "title": "Upholsterers",
+          "initial": "39",
+          "gold": "51",
+          "initial_log2": -1.6162866609339952,
+          "fields": [
+            {
+              "name": "Controlling Machines and Processes",
+              "yes": true,
+              "log2": 2.7095075986594597,
+              "winner": "47"
+            },
+            {
+              "name": "Operating Vehicles, Mechanized Devices, or Equipment",
+              "yes": false,
+              "log2": -0.29741181528033106,
+              "winner": "27"
+            }
+          ],
+          "final_log2": 0.7958091224451334,
+          "beyond_single_branch": true
+        },
+        {
+          "id": 31,
+          "title": "Tank Car, Truck, and Ship Loaders",
+          "initial": "51",
+          "gold": "53",
+          "initial_log2": -1.642385396069508,
+          "fields": [
+            {
+              "name": "Operating Vehicles, Mechanized Devices, or Equipment",
+              "yes": true,
+              "log2": 1.1493776240382267,
+              "winner": "47"
+            },
+            {
+              "name": "Documenting/Recording Information",
+              "yes": true,
+              "log2": 0.5763877649831464,
+              "winner": "51"
+            }
+          ],
+          "final_log2": 0.08337999295186505,
+          "beyond_single_branch": false
+        },
+        {
+          "id": 50,
+          "title": "Baggage Porters and Bellhops",
+          "initial": "53",
+          "gold": "39",
+          "initial_log2": -2.5309442404520914,
+          "fields": [
+            {
+              "name": "Estimating the Quantifiable Characteristics of Products, Events, or Information",
+              "yes": false,
+              "log2": 1.1260078849121056,
+              "winner": "43"
+            },
+            {
+              "name": "Selling or Influencing Others",
+              "yes": true,
+              "log2": 2.4214637684382767,
+              "winner": "53"
+            }
+          ],
+          "final_log2": 1.016527412898291,
+          "beyond_single_branch": true
+        },
+        {
+          "id": 65,
+          "title": "Clinical Data Managers",
+          "initial": "11",
+          "gold": "15",
+          "initial_log2": -3.9504793449250046,
+          "fields": [
+            {
+              "name": "Coaching and Developing Others",
+              "yes": false,
+              "log2": 2.3219280948873626,
+              "winner": "11"
+            },
+            {
+              "name": "Performing Administrative Activities",
+              "yes": false,
+              "log2": 2.1699250014423126,
+              "winner": "11"
+            }
+          ],
+          "final_log2": 0.541373751404671,
+          "beyond_single_branch": true
+        },
+        {
+          "id": 68,
+          "title": "Slaughterers and Meat Packers",
+          "initial": "33",
+          "gold": "51",
+          "initial_log2": -3.470809696793804,
+          "fields": [
+            {
+              "name": "Inspecting Equipment, Structures, or Materials",
+              "yes": true,
+              "log2": 0.29808135293299437,
+              "winner": "33"
+            },
+            {
+              "name": "Communicating with People Outside the Organization",
+              "yes": false,
+              "log2": 3.648578600017128,
+              "winner": "39"
+            }
+          ],
+          "final_log2": 0.47585025615631826,
+          "beyond_single_branch": true
+        },
+        {
+          "id": 132,
+          "title": "Court Reporters and Simultaneous Captioners",
+          "initial": "43",
+          "gold": "27",
+          "initial_log2": -2.2593595456299767,
+          "fields": [
+            {
+              "name": "Evaluating Information to Determine Compliance with Standards",
+              "yes": false,
+              "log2": 1.816288046827611,
+              "winner": "43"
+            },
+            {
+              "name": "Scheduling Work and Activities",
+              "yes": true,
+              "log2": 0.8162880468276119,
+              "winner": "43"
+            }
+          ],
+          "final_log2": 0.3732165480252463,
+          "beyond_single_branch": false
+        },
+        {
+          "id": 141,
+          "title": "Recreational Therapists",
+          "initial": "21",
+          "gold": "29",
+          "initial_log2": -2.186299885450383,
+          "fields": [
+            {
+              "name": "Performing General Physical Activities",
+              "yes": true,
+              "log2": 1.506959988719883,
+              "winner": "21"
+            },
+            {
+              "name": "Handling and Moving Objects",
+              "yes": true,
+              "log2": 1.796466605914868,
+              "winner": "21"
+            }
+          ],
+          "final_log2": 1.1171267091843684,
+          "beyond_single_branch": false
+        },
+        {
+          "id": 145,
+          "title": "Parking Enforcement Workers",
+          "initial": "53",
+          "gold": "33",
+          "initial_log2": -2.2066838081681652,
+          "fields": [
+            {
+              "name": "Judging the Qualities of Objects, Services, or People",
+              "yes": true,
+              "log2": 0.45685767497347085,
+              "winner": "53"
+            },
+            {
+              "name": "Developing Objectives and Strategies",
+              "yes": true,
+              "log2": 1.8524428115861422,
+              "winner": "53"
+            }
+          ],
+          "final_log2": 0.10261667839144772,
+          "beyond_single_branch": false
+        },
+        {
+          "id": 159,
+          "title": "Avionics Technicians",
+          "initial": "53",
+          "gold": "49",
+          "initial_log2": -4.242069787383059,
+          "fields": [
+            {
+              "name": "Drafting, Laying Out, and Specifying Technical Devices, Parts, and Equipment",
+              "yes": true,
+              "log2": 2.888968687611256,
+              "winner": "53"
+            },
+            {
+              "name": "Repairing and Maintaining Electronic Equipment",
+              "yes": true,
+              "log2": 1.69632360966886,
+              "winner": "53"
+            }
+          ],
+          "final_log2": 0.34322250989705694,
+          "beyond_single_branch": true
+        },
+        {
+          "id": 169,
+          "title": "Camera Operators, Television, Video, and Film",
+          "initial": "51",
+          "gold": "27",
+          "initial_log2": -3.347060515346114,
+          "fields": [
+            {
+              "name": "Developing Objectives and Strategies",
+              "yes": true,
+              "log2": 1.4071753815058736,
+              "winner": "51"
+            },
+            {
+              "name": "Resolving Conflicts and Negotiating with Others",
+              "yes": true,
+              "log2": 2.300260177589361,
+              "winner": "51"
+            }
+          ],
+          "final_log2": 0.36037504374912066,
+          "beyond_single_branch": false
+        },
+        {
+          "id": 170,
+          "title": "Concierges",
+          "initial": "27",
+          "gold": "39",
+          "initial_log2": -1.0457297489533655,
+          "fields": [
+            {
+              "name": "Inspecting Equipment, Structures, or Materials",
+              "yes": false,
+              "log2": -0.3712558072509306,
+              "winner": "27"
+            },
+            {
+              "name": "Assisting and Caring for Others",
+              "yes": true,
+              "log2": 3.175638652636706,
+              "winner": "35"
+            }
+          ],
+          "final_log2": 1.75865309643241,
+          "beyond_single_branch": false
+        },
+        {
+          "id": 187,
+          "title": "Cement Masons and Concrete Finishers",
+          "initial": "51",
+          "gold": "47",
+          "initial_log2": -1.9981981895901608,
+          "fields": [
+            {
+              "name": "Evaluating Information to Determine Compliance with Standards",
+              "yes": true,
+              "log2": 0.2062234844429364,
+              "winner": "51"
+            },
+            {
+              "name": "Guiding, Directing, and Motivating Subordinates",
+              "yes": true,
+              "log2": 1.8482751773709132,
+              "winner": "51"
+            }
+          ],
+          "final_log2": 0.056300472223688836,
+          "beyond_single_branch": false
+        },
+        {
+          "id": 202,
+          "title": "Search Marketing Strategists",
+          "initial": "15",
+          "gold": "13",
+          "initial_log2": -0.811123154281449,
+          "fields": [
+            {
+              "name": "Evaluating Information to Determine Compliance with Standards",
+              "yes": true,
+              "log2": 0.21572869105543724,
+              "winner": "15"
+            },
+            {
+              "name": "Selling or Influencing Others",
+              "yes": true,
+              "log2": 0.6307661903342809,
+              "winner": "15"
+            }
+          ],
+          "final_log2": 0.03537172710826919,
+          "beyond_single_branch": false
+        },
+        {
+          "id": 207,
+          "title": "Food Preparation Workers",
+          "initial": "47",
+          "gold": "35",
+          "initial_log2": -2.1506183249067834,
+          "fields": [
+            {
+              "name": "Controlling Machines and Processes",
+              "yes": false,
+              "log2": 1.7776075786635523,
+              "winner": "13"
+            },
+            {
+              "name": "Interpreting the Meaning of Information for Others",
+              "yes": false,
+              "log2": 0.4881009614685672,
+              "winner": "47"
+            }
+          ],
+          "final_log2": 0.11509021522533613,
+          "beyond_single_branch": false
+        },
+        {
+          "id": 218,
+          "title": "Butchers and Meat Cutters",
+          "initial": "33",
+          "gold": "51",
+          "initial_log2": -2.516908689850009,
+          "fields": [
+            {
+              "name": "Controlling Machines and Processes",
+              "yes": true,
+              "log2": 2.2240807714892177,
+              "winner": "35"
+            },
+            {
+              "name": "Assisting and Caring for Others",
+              "yes": false,
+              "log2": 1.119111211887675,
+              "winner": "33"
+            }
+          ],
+          "final_log2": 0.8262832935268838,
+          "beyond_single_branch": true
+        },
+        {
+          "id": 228,
+          "title": "Robotics Technicians",
+          "initial": "19",
+          "gold": "17",
+          "initial_log2": -4.239008651442979,
+          "fields": [
+            {
+              "name": "Operating Vehicles, Mechanized Devices, or Equipment",
+              "yes": false,
+              "log2": 0.005236648366147135,
+              "winner": "19"
+            },
+            {
+              "name": "Drafting, Laying Out, and Specifying Technical Devices, Parts, and Equipment",
+              "yes": true,
+              "log2": 4.3334237337251915,
+              "winner": "49"
+            }
+          ],
+          "final_log2": 0.09965173064836019,
+          "beyond_single_branch": true
+        },
+        {
+          "id": 231,
+          "title": "Agricultural Equipment Operators",
+          "initial": "53",
+          "gold": "45",
+          "initial_log2": -3.4779731844832877,
+          "fields": [
+            {
+              "name": "Estimating the Quantifiable Characteristics of Products, Events, or Information",
+              "yes": false,
+              "log2": 0.47393118833241227,
+              "winner": "53"
+            },
+            {
+              "name": "Monitoring and Controlling Resources",
+              "yes": true,
+              "log2": 3.643856189774725,
+              "winner": "51"
+            }
+          ],
+          "final_log2": 0.6398141936238497,
+          "beyond_single_branch": true
+        },
+        {
+          "id": 236,
+          "title": "Shoe and Leather Workers and Repairers",
+          "initial": "49",
+          "gold": "51",
+          "initial_log2": -3.856691230147536,
+          "fields": [
+            {
+              "name": "Organizing, Planning, and Prioritizing Work",
+              "yes": false,
+              "log2": 1.7310407602091011,
+              "winner": "49"
+            },
+            {
+              "name": "Operating Vehicles, Mechanized Devices, or Equipment",
+              "yes": false,
+              "log2": 2.5245898827416737,
+              "winner": "49"
+            }
+          ],
+          "final_log2": 0.3989394128032395,
+          "beyond_single_branch": true
+        },
+        {
+          "id": 263,
+          "title": "Weighers, Measurers, Checkers, and Samplers, Recordkeeping",
+          "initial": "51",
+          "gold": "43",
+          "initial_log2": -3.858253627760275,
+          "fields": [
+            {
+              "name": "Communicating with People Outside the Organization",
+              "yes": true,
+              "log2": 2.3774836965690684,
+              "winner": "51"
+            },
+            {
+              "name": "Resolving Conflicts and Negotiating with Others",
+              "yes": true,
+              "log2": 2.3684949133418134,
+              "winner": "51"
+            }
+          ],
+          "final_log2": 0.887724982150607,
+          "beyond_single_branch": false
+        },
+        {
+          "id": 301,
+          "title": "Energy Auditors",
+          "initial": "13",
+          "gold": "47",
+          "initial_log2": -6.1024243062569985,
+          "fields": [
+            {
+              "name": "Handling and Moving Objects",
+              "yes": true,
+              "log2": 3.328591825168373,
+              "winner": "13"
+            },
+            {
+              "name": "Controlling Machines and Processes",
+              "yes": true,
+              "log2": 4.6911619045530815,
+              "winner": "17"
+            }
+          ],
+          "final_log2": 1.917329423464456,
+          "beyond_single_branch": true
+        },
+        {
+          "id": 310,
+          "title": "Transportation Planners",
+          "initial": "53",
+          "gold": "19",
+          "initial_log2": -1.7930283874078736,
+          "fields": [
+            {
+              "name": "Inspecting Equipment, Structures, or Materials",
+              "yes": false,
+              "log2": 2.8662486111111733,
+              "winner": "13"
+            },
+            {
+              "name": "Performing Administrative Activities",
+              "yes": false,
+              "log2": -0.24596089247485256,
+              "winner": "53"
+            }
+          ],
+          "final_log2": 0.8272593312284473,
+          "beyond_single_branch": true
+        },
+        {
+          "id": 344,
+          "title": "Septic Tank Servicers and Sewer Pipe Cleaners",
+          "initial": "49",
+          "gold": "47",
+          "initial_log2": -1.1106288736105003,
+          "fields": [
+            {
+              "name": "Processing Information",
+              "yes": false,
+              "log2": 0.6844981742720703,
+              "winner": "49"
+            },
+            {
+              "name": "Analyzing Data or Information",
+              "yes": false,
+              "log2": 0.6490928381408715,
+              "winner": "49"
+            }
+          ],
+          "final_log2": 0.22296213880244142,
+          "beyond_single_branch": false
+        },
+        {
+          "id": 367,
+          "title": "Web Developers",
+          "initial": "27",
+          "gold": "15",
+          "initial_log2": -1.5239544689962325,
+          "fields": [
+            {
+              "name": "Estimating the Quantifiable Characteristics of Products, Events, or Information",
+              "yes": true,
+              "log2": 0.7865963618908067,
+              "winner": "27"
+            },
+            {
+              "name": "Processing Information",
+              "yes": true,
+              "log2": 0.7491216564721439,
+              "winner": "27"
+            }
+          ],
+          "final_log2": 0.011763549366718085,
+          "beyond_single_branch": false
+        },
+        {
+          "id": 401,
+          "title": "Opticians, Dispensing",
+          "initial": "47",
+          "gold": "29",
+          "initial_log2": -2.166517841410719,
+          "fields": [
+            {
+              "name": "Identifying Objects, Actions, and Events",
+              "yes": true,
+              "log2": 0.0870567342692232,
+              "winner": "47"
+            },
+            {
+              "name": "Staffing Organizational Units",
+              "yes": true,
+              "log2": 2.0919224894410395,
+              "winner": "47"
+            }
+          ],
+          "final_log2": 0.012461382299543633,
+          "beyond_single_branch": false
+        },
+        {
+          "id": 415,
+          "title": "Railroad Brake, Signal, and Switch Operators and Locomotive Firers",
+          "initial": "47",
+          "gold": "53",
+          "initial_log2": -1.9919028456478676,
+          "fields": [
+            {
+              "name": "Thinking Creatively",
+              "yes": false,
+              "log2": 1.0666371930302903,
+              "winner": "47"
+            },
+            {
+              "name": "Documenting/Recording Information",
+              "yes": true,
+              "log2": 1.0786098346963664,
+              "winner": "47"
+            }
+          ],
+          "final_log2": 0.1533441820787893,
+          "beyond_single_branch": false
+        }
+      ]
+    },
+    "3": {
+      "n": 9,
+      "comparable": 9,
+      "mean_supported": 1882.3333333333333,
+      "means": [
+        0.4563265491465685,
+        0.638243173570779,
+        0.6703792275673003,
+        0.6760507570104995
+      ],
+      "increment": {
+        "delta": 0.005671529443199337,
+        "ci95": [
+          -0.006020425865039658,
+          0.01712873802517261
+        ],
+        "groups": 9,
+        "p": 0.2033
+      },
+      "examples": []
+    }
+  },
+  "mixed": {
+    "witnesses": [
+      {
+        "id": 1,
+        "title": "Microbiologists",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          74
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 2,
+        "title": "Executive Secretaries and Executive Administrative Assistants",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          63
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 5,
+        "title": "Drywall and Ceiling Tile Installers",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          26
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 7,
+        "title": "Orderlies",
+        "separate": [
+          null,
+          14
+        ],
+        "indices": [
+          12,
+          13,
+          34,
+          36,
+          38,
+          41,
+          42,
+          46,
+          49,
+          53,
+          61,
+          63,
+          72
+        ],
+        "cost": 13,
+        "strict": true
+      },
+      {
+        "id": 9,
+        "title": "Makeup Artists, Theatrical and Performance",
+        "separate": [
+          null,
+          4
+        ],
+        "indices": [
+          31,
+          54,
+          63
+        ],
+        "cost": 3,
+        "strict": true
+      },
+      {
+        "id": 14,
+        "title": "Education and Childcare Administrators, Preschool and Daycare",
+        "separate": [
+          2,
+          2
+        ],
+        "indices": [
+          32,
+          74
+        ],
+        "cost": 2,
+        "strict": false
+      },
+      {
+        "id": 18,
+        "title": "Claims Adjusters, Examiners, and Investigators",
+        "separate": [
+          2,
+          1
+        ],
+        "indices": [
+          68
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 21,
+        "title": "Medical and Clinical Laboratory Technicians",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          63
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 22,
+        "title": "Adapted Physical Education Specialists",
+        "separate": [
+          3,
+          4
+        ],
+        "indices": [
+          13,
+          64
+        ],
+        "cost": 2,
+        "strict": true
+      },
+      {
+        "id": 24,
+        "title": "Upholsterers",
+        "separate": [
+          2,
+          2
+        ],
+        "indices": [
+          11,
+          52
+        ],
+        "cost": 2,
+        "strict": false
+      },
+      {
+        "id": 30,
+        "title": "Music Therapists",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          16
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 31,
+        "title": "Tank Car, Truck, and Ship Loaders",
+        "separate": [
+          2,
+          2
+        ],
+        "indices": [
+          2,
+          53
+        ],
+        "cost": 2,
+        "strict": false
+      },
+      {
+        "id": 33,
+        "title": "Wellhead Pumpers",
+        "separate": [
+          null,
+          null
+        ],
+        "indices": [
+          3,
+          16,
+          27,
+          28,
+          53,
+          54,
+          55,
+          58,
+          59
+        ],
+        "cost": 9,
+        "strict": true
+      },
+      {
+        "id": 34,
+        "title": "Machine Feeders and Offbearers",
+        "separate": [
+          null,
+          null
+        ],
+        "indices": null,
+        "cost": null,
+        "strict": false
+      },
+      {
+        "id": 35,
+        "title": "Laborers and Freight, Stock, and Material Movers, Hand",
+        "separate": [
+          null,
+          null
+        ],
+        "indices": null,
+        "cost": null,
+        "strict": false
+      },
+      {
+        "id": 37,
+        "title": "Psychiatric Technicians",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          63
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 39,
+        "title": "First-Line Supervisors of Food Preparation and Serving Workers",
+        "separate": [
+          null,
+          null
+        ],
+        "indices": [
+          2,
+          3,
+          22,
+          23,
+          27,
+          36,
+          37,
+          40,
+          42,
+          43,
+          44,
+          45,
+          47,
+          53,
+          57,
+          59,
+          62,
+          63,
+          65,
+          72,
+          73,
+          74
+        ],
+        "cost": 22,
+        "strict": true
+      },
+      {
+        "id": 41,
+        "title": "School Psychologists",
+        "separate": [
+          null,
+          1
+        ],
+        "indices": [
+          66
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 48,
+        "title": "Residential Advisors",
+        "separate": [
+          null,
+          null
+        ],
+        "indices": [
+          14,
+          30,
+          39,
+          50,
+          61,
+          63,
+          72
+        ],
+        "cost": 7,
+        "strict": true
+      },
+      {
+        "id": 50,
+        "title": "Baggage Porters and Bellhops",
+        "separate": [
+          2,
+          2
+        ],
+        "indices": [
+          43,
+          64
+        ],
+        "cost": 2,
+        "strict": false
+      },
+      {
+        "id": 55,
+        "title": "Clinical and Counseling Psychologists",
+        "separate": [
+          null,
+          8
+        ],
+        "indices": [
+          7,
+          34,
+          43,
+          48,
+          61,
+          67,
+          68
+        ],
+        "cost": 7,
+        "strict": true
+      },
+      {
+        "id": 56,
+        "title": "Motion Picture Projectionists",
+        "separate": [
+          4,
+          6
+        ],
+        "indices": [
+          6,
+          31,
+          45,
+          49
+        ],
+        "cost": 4,
+        "strict": false
+      },
+      {
+        "id": 58,
+        "title": "Animal Breeders",
+        "separate": [
+          null,
+          13
+        ],
+        "indices": [
+          5,
+          10,
+          15,
+          60,
+          61,
+          63,
+          66
+        ],
+        "cost": 7,
+        "strict": true
+      },
+      {
+        "id": 60,
+        "title": "Chief Executives",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          74
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 65,
+        "title": "Clinical Data Managers",
+        "separate": [
+          1,
+          2
+        ],
+        "indices": [
+          12
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 66,
+        "title": "Education Administrators, Kindergarten through Secondary",
+        "separate": [
+          4,
+          4
+        ],
+        "indices": [
+          32,
+          64,
+          74
+        ],
+        "cost": 3,
+        "strict": true
+      },
+      {
+        "id": 68,
+        "title": "Slaughterers and Meat Packers",
+        "separate": [
+          2,
+          2
+        ],
+        "indices": [
+          10,
+          66
+        ],
+        "cost": 2,
+        "strict": false
+      },
+      {
+        "id": 70,
+        "title": "Semiconductor Processing Technicians",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          29
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 72,
+        "title": "Medical Secretaries and Administrative Assistants",
+        "separate": [
+          19,
+          3
+        ],
+        "indices": [
+          36,
+          50,
+          51
+        ],
+        "cost": 3,
+        "strict": false
+      },
+      {
+        "id": 75,
+        "title": "Agricultural Inspectors",
+        "separate": [
+          null,
+          null
+        ],
+        "indices": null,
+        "cost": null,
+        "strict": false
+      },
+      {
+        "id": 76,
+        "title": "First-Line Supervisors of Production and Operating Workers",
+        "separate": [
+          6,
+          4
+        ],
+        "indices": [
+          22,
+          37,
+          61,
+          66
+        ],
+        "cost": 4,
+        "strict": false
+      },
+      {
+        "id": 77,
+        "title": "Couriers and Messengers",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          40
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 80,
+        "title": "Range Managers",
+        "separate": [
+          null,
+          null
+        ],
+        "indices": null,
+        "cost": null,
+        "strict": false
+      },
+      {
+        "id": 84,
+        "title": "Real Estate Brokers",
+        "separate": [
+          null,
+          null
+        ],
+        "indices": [
+          8,
+          14,
+          30,
+          34,
+          64,
+          68,
+          70,
+          71
+        ],
+        "cost": 8,
+        "strict": true
+      },
+      {
+        "id": 85,
+        "title": "Radio Frequency Identification Device Specialists",
+        "separate": [
+          null,
+          null
+        ],
+        "indices": [
+          14,
+          15,
+          21,
+          30,
+          38,
+          39,
+          40,
+          55,
+          61,
+          65,
+          67,
+          68
+        ],
+        "cost": 12,
+        "strict": true
+      },
+      {
+        "id": 88,
+        "title": "Paralegals and Legal Assistants",
+        "separate": [
+          null,
+          3
+        ],
+        "indices": [
+          38,
+          47,
+          69
+        ],
+        "cost": 3,
+        "strict": false
+      },
+      {
+        "id": 92,
+        "title": "Farmworkers and Laborers, Crop, Nursery, and Greenhouse",
+        "separate": [
+          4,
+          6
+        ],
+        "indices": [
+          0,
+          1,
+          61,
+          75
+        ],
+        "cost": 4,
+        "strict": false
+      },
+      {
+        "id": 97,
+        "title": "Plasterers and Stucco Masons",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          53
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 98,
+        "title": "Tapers",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          53
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 102,
+        "title": "Fabric and Apparel Patternmakers",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          75
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 104,
+        "title": "Veterinary Technologists and Technicians",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          66
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 120,
+        "title": "Embalmers",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          15
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 126,
+        "title": "Laundry and Dry-Cleaning Workers",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          15
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 127,
+        "title": "Media Technical Directors/Managers",
+        "separate": [
+          6,
+          3
+        ],
+        "indices": [
+          40,
+          61,
+          72
+        ],
+        "cost": 3,
+        "strict": false
+      },
+      {
+        "id": 128,
+        "title": "Recycling Coordinators",
+        "separate": [
+          5,
+          3
+        ],
+        "indices": [
+          13,
+          72
+        ],
+        "cost": 2,
+        "strict": true
+      },
+      {
+        "id": 130,
+        "title": "Video Game Designers",
+        "separate": [
+          10,
+          null
+        ],
+        "indices": [
+          21,
+          29,
+          30,
+          39,
+          50,
+          66
+        ],
+        "cost": 6,
+        "strict": true
+      },
+      {
+        "id": 131,
+        "title": "Biostatisticians",
+        "separate": [
+          null,
+          null
+        ],
+        "indices": null,
+        "cost": null,
+        "strict": false
+      },
+      {
+        "id": 132,
+        "title": "Court Reporters and Simultaneous Captioners",
+        "separate": [
+          null,
+          2
+        ],
+        "indices": [
+          42,
+          48
+        ],
+        "cost": 2,
+        "strict": false
+      },
+      {
+        "id": 133,
+        "title": "Geneticists",
+        "separate": [
+          2,
+          1
+        ],
+        "indices": [
+          66
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 134,
+        "title": "Carpet Installers",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          26
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 137,
+        "title": "Surgical Assistants",
+        "separate": [
+          13,
+          8
+        ],
+        "indices": [
+          8,
+          16,
+          22,
+          67,
+          68,
+          72
+        ],
+        "cost": 6,
+        "strict": true
+      },
+      {
+        "id": 141,
+        "title": "Recreational Therapists",
+        "separate": [
+          null,
+          2
+        ],
+        "indices": [
+          50,
+          51
+        ],
+        "cost": 2,
+        "strict": false
+      },
+      {
+        "id": 143,
+        "title": "Actuaries",
+        "separate": [
+          null,
+          null
+        ],
+        "indices": [
+          4,
+          5,
+          10,
+          15,
+          17,
+          29,
+          30,
+          38,
+          45,
+          50,
+          66
+        ],
+        "cost": 11,
+        "strict": true
+      },
+      {
+        "id": 145,
+        "title": "Parking Enforcement Workers",
+        "separate": [
+          2,
+          2
+        ],
+        "indices": [
+          47,
+          48
+        ],
+        "cost": 2,
+        "strict": false
+      },
+      {
+        "id": 148,
+        "title": "Dietetic Technicians",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          63
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 149,
+        "title": "Painters, Construction and Maintenance",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          70
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 150,
+        "title": "Elevator and Escalator Installers and Repairers",
+        "separate": [
+          null,
+          null
+        ],
+        "indices": null,
+        "cost": null,
+        "strict": false
+      },
+      {
+        "id": 152,
+        "title": "Landscaping and Groundskeeping Workers",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          36
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 153,
+        "title": "Training and Development Specialists",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          64
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 159,
+        "title": "Avionics Technicians",
+        "separate": [
+          2,
+          2
+        ],
+        "indices": [
+          19,
+          55
+        ],
+        "cost": 2,
+        "strict": false
+      },
+      {
+        "id": 162,
+        "title": "Audio and Video Technicians",
+        "separate": [
+          11,
+          6
+        ],
+        "indices": [
+          8,
+          45,
+          53,
+          56,
+          69
+        ],
+        "cost": 5,
+        "strict": true
+      },
+      {
+        "id": 163,
+        "title": "Lifeguards, Ski Patrol, and Other Recreational Protective Service Workers",
+        "separate": [
+          4,
+          4
+        ],
+        "indices": [
+          10,
+          16,
+          40,
+          58
+        ],
+        "cost": 4,
+        "strict": false
+      },
+      {
+        "id": 164,
+        "title": "Title Examiners, Abstractors, and Searchers",
+        "separate": [
+          null,
+          null
+        ],
+        "indices": null,
+        "cost": null,
+        "strict": false
+      },
+      {
+        "id": 168,
+        "title": "Transportation Security Screeners",
+        "separate": [
+          5,
+          7
+        ],
+        "indices": [
+          4,
+          12,
+          22,
+          23,
+          65
+        ],
+        "cost": 5,
+        "strict": false
+      },
+      {
+        "id": 169,
+        "title": "Camera Operators, Television, Video, and Film",
+        "separate": [
+          2,
+          2
+        ],
+        "indices": [
+          10,
+          53
+        ],
+        "cost": 2,
+        "strict": false
+      },
+      {
+        "id": 170,
+        "title": "Concierges",
+        "separate": [
+          2,
+          2
+        ],
+        "indices": [
+          39,
+          66
+        ],
+        "cost": 2,
+        "strict": false
+      },
+      {
+        "id": 171,
+        "title": "Clergy",
+        "separate": [
+          10,
+          10
+        ],
+        "indices": [
+          5,
+          13,
+          30,
+          47,
+          58,
+          63,
+          71
+        ],
+        "cost": 7,
+        "strict": true
+      },
+      {
+        "id": 177,
+        "title": "Bioinformatics Scientists",
+        "separate": [
+          3,
+          12
+        ],
+        "indices": [
+          5,
+          8,
+          21
+        ],
+        "cost": 3,
+        "strict": false
+      },
+      {
+        "id": 181,
+        "title": "Physician Assistants",
+        "separate": [
+          3,
+          11
+        ],
+        "indices": [
+          5,
+          29,
+          30
+        ],
+        "cost": 3,
+        "strict": false
+      },
+      {
+        "id": 183,
+        "title": "Bailiffs",
+        "separate": [
+          null,
+          4
+        ],
+        "indices": [
+          38,
+          53,
+          54,
+          73
+        ],
+        "cost": 4,
+        "strict": false
+      },
+      {
+        "id": 185,
+        "title": "Anesthesiologist Assistants",
+        "separate": [
+          11,
+          null
+        ],
+        "indices": [
+          5,
+          16,
+          22,
+          31,
+          68,
+          69,
+          72
+        ],
+        "cost": 7,
+        "strict": true
+      },
+      {
+        "id": 187,
+        "title": "Cement Masons and Concrete Finishers",
+        "separate": [
+          3,
+          2
+        ],
+        "indices": [
+          53,
+          70
+        ],
+        "cost": 2,
+        "strict": false
+      },
+      {
+        "id": 190,
+        "title": "Travel Guides",
+        "separate": [
+          2,
+          1
+        ],
+        "indices": [
+          63
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 193,
+        "title": "Nannies",
+        "separate": [
+          2,
+          1
+        ],
+        "indices": [
+          43
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 195,
+        "title": "Education Administrators, Postsecondary",
+        "separate": [
+          null,
+          null
+        ],
+        "indices": [
+          12,
+          32,
+          34,
+          64,
+          65,
+          74,
+          75
+        ],
+        "cost": 7,
+        "strict": true
+      },
+      {
+        "id": 196,
+        "title": "Broadcast Technicians",
+        "separate": [
+          9,
+          null
+        ],
+        "indices": [
+          29,
+          53,
+          65,
+          73
+        ],
+        "cost": 4,
+        "strict": true
+      },
+      {
+        "id": 202,
+        "title": "Search Marketing Strategists",
+        "separate": [
+          1,
+          2
+        ],
+        "indices": [
+          15
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 207,
+        "title": "Food Preparation Workers",
+        "separate": [
+          2,
+          2
+        ],
+        "indices": [
+          9,
+          36
+        ],
+        "cost": 2,
+        "strict": false
+      },
+      {
+        "id": 210,
+        "title": "Athletic Trainers",
+        "separate": [
+          3,
+          4
+        ],
+        "indices": [
+          2,
+          8,
+          73
+        ],
+        "cost": 3,
+        "strict": false
+      },
+      {
+        "id": 211,
+        "title": "Operations Research Analysts",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          29
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 215,
+        "title": "Tree Trimmers and Pruners",
+        "separate": [
+          null,
+          null
+        ],
+        "indices": null,
+        "cost": null,
+        "strict": false
+      },
+      {
+        "id": 217,
+        "title": "Switchboard Operators, Including Answering Service",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          53
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 218,
+        "title": "Butchers and Meat Cutters",
+        "separate": [
+          3,
+          2
+        ],
+        "indices": [
+          52,
+          63
+        ],
+        "cost": 2,
+        "strict": false
+      },
+      {
+        "id": 228,
+        "title": "Robotics Technicians",
+        "separate": [
+          null,
+          2
+        ],
+        "indices": [
+          4,
+          55
+        ],
+        "cost": 2,
+        "strict": false
+      },
+      {
+        "id": 229,
+        "title": "Photonics Technicians",
+        "separate": [
+          null,
+          4
+        ],
+        "indices": [
+          8,
+          30,
+          55
+        ],
+        "cost": 3,
+        "strict": true
+      },
+      {
+        "id": 231,
+        "title": "Agricultural Equipment Operators",
+        "separate": [
+          2,
+          2
+        ],
+        "indices": [
+          44,
+          75
+        ],
+        "cost": 2,
+        "strict": false
+      },
+      {
+        "id": 232,
+        "title": "Costume Attendants",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          54
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 233,
+        "title": "Software Quality Assurance Analysts and Testers",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          21
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 235,
+        "title": "Sound Engineering Technicians",
+        "separate": [
+          null,
+          null
+        ],
+        "indices": [
+          4,
+          5,
+          8,
+          10,
+          15,
+          21,
+          25,
+          27,
+          45,
+          51,
+          53,
+          55,
+          63,
+          64,
+          65,
+          68,
+          70
+        ],
+        "cost": 17,
+        "strict": true
+      },
+      {
+        "id": 236,
+        "title": "Shoe and Leather Workers and Repairers",
+        "separate": [
+          2,
+          2
+        ],
+        "indices": [
+          49,
+          53
+        ],
+        "cost": 2,
+        "strict": false
+      },
+      {
+        "id": 239,
+        "title": "Retail Loss Prevention Specialists",
+        "separate": [
+          null,
+          null
+        ],
+        "indices": [
+          4,
+          8,
+          9,
+          12,
+          13,
+          15,
+          30,
+          34,
+          36,
+          38,
+          39,
+          40,
+          42,
+          47,
+          48,
+          59,
+          63,
+          64,
+          70,
+          71,
+          75
+        ],
+        "cost": 21,
+        "strict": true
+      },
+      {
+        "id": 241,
+        "title": "Foresters",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          29
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 244,
+        "title": "Art Therapists",
+        "separate": [
+          2,
+          1
+        ],
+        "indices": [
+          63
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 246,
+        "title": "First-Line Supervisors of Office and Administrative Support Workers",
+        "separate": [
+          null,
+          7
+        ],
+        "indices": [
+          4,
+          38,
+          39,
+          50,
+          51,
+          54,
+          64
+        ],
+        "cost": 7,
+        "strict": false
+      },
+      {
+        "id": 248,
+        "title": "Genetic Counselors",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          45
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 252,
+        "title": "Gas Compressor and Gas Pumping Station Operators",
+        "separate": [
+          5,
+          5
+        ],
+        "indices": [
+          2,
+          31,
+          61,
+          62
+        ],
+        "cost": 4,
+        "strict": true
+      },
+      {
+        "id": 253,
+        "title": "Forest and Conservation Workers",
+        "separate": [
+          4,
+          8
+        ],
+        "indices": [
+          0,
+          10,
+          15,
+          75
+        ],
+        "cost": 4,
+        "strict": false
+      },
+      {
+        "id": 255,
+        "title": "First-Line Supervisors of Retail Sales Workers",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          64
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 263,
+        "title": "Weighers, Measurers, Checkers, and Samplers, Recordkeeping",
+        "separate": [
+          1,
+          2
+        ],
+        "indices": [
+          15
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 268,
+        "title": "Skincare Specialists",
+        "separate": [
+          null,
+          4
+        ],
+        "indices": [
+          2,
+          49,
+          54
+        ],
+        "cost": 3,
+        "strict": true
+      },
+      {
+        "id": 269,
+        "title": "Childcare Workers",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          31
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 271,
+        "title": "Quality Control Analysts",
+        "separate": [
+          null,
+          3
+        ],
+        "indices": [
+          38,
+          62,
+          65
+        ],
+        "cost": 3,
+        "strict": false
+      },
+      {
+        "id": 272,
+        "title": "Aerospace Engineering and Operations Technologists and Technicians",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          67
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 277,
+        "title": "News Analysts, Reporters, and Journalists",
+        "separate": [
+          2,
+          1
+        ],
+        "indices": [
+          73
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 280,
+        "title": "Media Programming Directors",
+        "separate": [
+          3,
+          4
+        ],
+        "indices": [
+          4,
+          17,
+          38
+        ],
+        "cost": 3,
+        "strict": false
+      },
+      {
+        "id": 282,
+        "title": "Cleaners of Vehicles and Equipment",
+        "separate": [
+          null,
+          4
+        ],
+        "indices": [
+          13,
+          26,
+          56,
+          66
+        ],
+        "cost": 4,
+        "strict": false
+      },
+      {
+        "id": 293,
+        "title": "Bakers",
+        "separate": [
+          5,
+          4
+        ],
+        "indices": [
+          10,
+          62,
+          65
+        ],
+        "cost": 3,
+        "strict": true
+      },
+      {
+        "id": 296,
+        "title": "Construction and Building Inspectors",
+        "separate": [
+          null,
+          null
+        ],
+        "indices": null,
+        "cost": null,
+        "strict": false
+      },
+      {
+        "id": 299,
+        "title": "Conveyor Operators and Tenders",
+        "separate": [
+          null,
+          6
+        ],
+        "indices": [
+          16,
+          27,
+          53,
+          63
+        ],
+        "cost": 4,
+        "strict": true
+      },
+      {
+        "id": 301,
+        "title": "Energy Auditors",
+        "separate": [
+          4,
+          2
+        ],
+        "indices": [
+          51,
+          52
+        ],
+        "cost": 2,
+        "strict": false
+      },
+      {
+        "id": 308,
+        "title": "Environmental Engineering Technologists and Technicians",
+        "separate": [
+          2,
+          1
+        ],
+        "indices": [
+          38
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 310,
+        "title": "Transportation Planners",
+        "separate": [
+          1,
+          2
+        ],
+        "indices": [
+          4
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 313,
+        "title": "First-Line Supervisors of Material-Moving Machine and Vehicle Operators",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          55
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 319,
+        "title": "Gambling Managers",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          75
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 327,
+        "title": "Shampooers",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          42
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 328,
+        "title": "Tile and Stone Setters",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          54
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 337,
+        "title": "Gambling Cage Workers",
+        "separate": [
+          9,
+          6
+        ],
+        "indices": [
+          2,
+          50,
+          54,
+          63,
+          71,
+          73
+        ],
+        "cost": 6,
+        "strict": false
+      },
+      {
+        "id": 343,
+        "title": "Pump Operators, Except Wellhead Pumpers",
+        "separate": [
+          null,
+          null
+        ],
+        "indices": [
+          0,
+          3,
+          31,
+          58,
+          59,
+          65,
+          68
+        ],
+        "cost": 7,
+        "strict": true
+      },
+      {
+        "id": 344,
+        "title": "Septic Tank Servicers and Sewer Pipe Cleaners",
+        "separate": [
+          2,
+          2
+        ],
+        "indices": [
+          0,
+          19
+        ],
+        "cost": 2,
+        "strict": false
+      },
+      {
+        "id": 345,
+        "title": "Highway Maintenance Workers",
+        "separate": [
+          2,
+          3
+        ],
+        "indices": [
+          0,
+          31
+        ],
+        "cost": 2,
+        "strict": false
+      },
+      {
+        "id": 346,
+        "title": "Treasurers and Controllers",
+        "separate": [
+          7,
+          5
+        ],
+        "indices": [
+          32,
+          34,
+          74,
+          75
+        ],
+        "cost": 4,
+        "strict": true
+      },
+      {
+        "id": 349,
+        "title": "Packers and Packagers, Hand",
+        "separate": [
+          null,
+          null
+        ],
+        "indices": null,
+        "cost": null,
+        "strict": false
+      },
+      {
+        "id": 350,
+        "title": "First-Line Supervisors of Personal Service Workers",
+        "separate": [
+          null,
+          11
+        ],
+        "indices": [
+          27,
+          39,
+          43,
+          47,
+          50,
+          51,
+          52,
+          57,
+          61,
+          62,
+          63
+        ],
+        "cost": 11,
+        "strict": false
+      },
+      {
+        "id": 351,
+        "title": "Telemarketers",
+        "separate": [
+          4,
+          3
+        ],
+        "indices": [
+          9,
+          48,
+          64
+        ],
+        "cost": 3,
+        "strict": false
+      },
+      {
+        "id": 354,
+        "title": "Pesticide Handlers, Sprayers, and Applicators, Vegetation",
+        "separate": [
+          null,
+          null
+        ],
+        "indices": null,
+        "cost": null,
+        "strict": false
+      },
+      {
+        "id": 355,
+        "title": "Computer Numerically Controlled Tool Programmers",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          56
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 356,
+        "title": "Dredge Operators",
+        "separate": [
+          null,
+          4
+        ],
+        "indices": [
+          45,
+          59,
+          68,
+          69
+        ],
+        "cost": 4,
+        "strict": false
+      },
+      {
+        "id": 358,
+        "title": "Exercise Physiologists",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          70
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 363,
+        "title": "First-Line Supervisors of Non-Retail Sales Workers",
+        "separate": [
+          null,
+          6
+        ],
+        "indices": [
+          27,
+          39,
+          61,
+          64,
+          75
+        ],
+        "cost": 5,
+        "strict": true
+      },
+      {
+        "id": 364,
+        "title": "Non-Destructive Testing Specialists",
+        "separate": [
+          null,
+          null
+        ],
+        "indices": [
+          5,
+          15,
+          27,
+          30,
+          38,
+          42,
+          47,
+          61,
+          63
+        ],
+        "cost": 9,
+        "strict": true
+      },
+      {
+        "id": 367,
+        "title": "Web Developers",
+        "separate": [
+          1,
+          2
+        ],
+        "indices": [
+          30
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 371,
+        "title": "Floor Sanders and Finishers",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          53
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 380,
+        "title": "Recycling and Reclamation Workers",
+        "separate": [
+          null,
+          3
+        ],
+        "indices": [
+          45,
+          56,
+          62
+        ],
+        "cost": 3,
+        "strict": false
+      },
+      {
+        "id": 383,
+        "title": "Nanotechnology Engineering Technologists and Technicians",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          72
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 385,
+        "title": "First-Line Supervisors of Helpers, Laborers, and Material Movers, Hand",
+        "separate": [
+          null,
+          null
+        ],
+        "indices": [
+          2,
+          3,
+          30,
+          43,
+          44,
+          53,
+          54,
+          55,
+          58,
+          73,
+          75
+        ],
+        "cost": 11,
+        "strict": true
+      },
+      {
+        "id": 390,
+        "title": "Stockers and Order Fillers",
+        "separate": [
+          null,
+          8
+        ],
+        "indices": [
+          13,
+          15,
+          46,
+          52,
+          63,
+          66,
+          73
+        ],
+        "cost": 7,
+        "strict": true
+      },
+      {
+        "id": 391,
+        "title": "Statisticians",
+        "separate": [
+          null,
+          null
+        ],
+        "indices": [
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          21,
+          30,
+          38,
+          40,
+          47,
+          50,
+          66,
+          67,
+          71
+        ],
+        "cost": 15,
+        "strict": true
+      },
+      {
+        "id": 395,
+        "title": "Pest Control Workers",
+        "separate": [
+          null,
+          null
+        ],
+        "indices": [
+          2,
+          12,
+          13,
+          15,
+          22,
+          23,
+          31,
+          34,
+          39,
+          43,
+          49,
+          50,
+          54,
+          56,
+          63,
+          64,
+          66,
+          69
+        ],
+        "cost": 18,
+        "strict": true
+      },
+      {
+        "id": 398,
+        "title": "Firefighters",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          61
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 400,
+        "title": "Telephone Operators",
+        "separate": [
+          2,
+          1
+        ],
+        "indices": [
+          39
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 401,
+        "title": "Opticians, Dispensing",
+        "separate": [
+          1,
+          2
+        ],
+        "indices": [
+          15
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 403,
+        "title": "Travel Agents",
+        "separate": [
+          null,
+          4
+        ],
+        "indices": [
+          34,
+          37,
+          48,
+          64
+        ],
+        "cost": 4,
+        "strict": false
+      },
+      {
+        "id": 404,
+        "title": "Management Analysts",
+        "separate": [
+          8,
+          3
+        ],
+        "indices": [
+          38,
+          73,
+          74
+        ],
+        "cost": 3,
+        "strict": false
+      },
+      {
+        "id": 406,
+        "title": "Insurance Appraisers, Auto Damage",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          75
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 408,
+        "title": "Postal Service Mail Sorters, Processors, and Processing Machine Operators",
+        "separate": [
+          3,
+          1
+        ],
+        "indices": [
+          38
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 412,
+        "title": "Fundraisers",
+        "separate": [
+          3,
+          4
+        ],
+        "indices": [
+          30,
+          51,
+          73
+        ],
+        "cost": 3,
+        "strict": false
+      },
+      {
+        "id": 413,
+        "title": "Computer and Information Systems Managers",
+        "separate": [
+          2,
+          1
+        ],
+        "indices": [
+          74
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 415,
+        "title": "Railroad Brake, Signal, and Switch Operators and Locomotive Firers",
+        "separate": [
+          4,
+          2
+        ],
+        "indices": [
+          45,
+          58
+        ],
+        "cost": 2,
+        "strict": false
+      },
+      {
+        "id": 425,
+        "title": "Chief Sustainability Officers",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          74
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 427,
+        "title": "Fish and Game Wardens",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          61
+        ],
+        "cost": 1,
+        "strict": false
+      },
+      {
+        "id": 428,
+        "title": "Precision Agriculture Technicians",
+        "separate": [
+          1,
+          1
+        ],
+        "indices": [
+          5
+        ],
+        "cost": 1,
+        "strict": false
+      }
+    ],
+    "neither": 25,
+    "only_mixed": 14,
+    "strict": 35,
+    "mixed_pair_first": 2,
+    "ceiling": 419
+  }
+}
