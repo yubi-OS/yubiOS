@@ -1,4 +1,4 @@
-# Mathematics of recognition · Q1–Q24
+# Mathematics of recognition · Q1–Q25
 
 This is a consolidated derivation of the mathematical advances in [DATAFLOW](DATAFLOW.md) and the [question audit](QUESTION-AUDIT.md). Each question pairs the operation with its test. The equations use consistent notation across experiments. The numerical results refer to the specific banks linked below. They are not universal constants. [Q25](calibration/REPORT.md) tests how well the final expected gains predict realized gains.
 
@@ -10,6 +10,7 @@ This is a consolidated derivation of the mathematical advances in [DATAFLOW](DAT
 | [14–17](#orientation) | Scale, sign, paired orientation and family votes | Whether the sign or vote survives a change of representation |
 | [18–21](#acquisition) | Repair opportunities, spectral direction and exact stopping | Whether an invariant decision is right |
 | [22–24](#recovery) | Cost, expanding the candidates and expected gain | Whether the next answer pays for itself |
+| [25](#calibration) | Predicting the gap between expected and realized gain | Whether the order is better at fixed cost |
 
 ## Common notation and the five papers
 
@@ -326,6 +327,32 @@ Each maximum is a joint probability. Dividing by the answer probability to form 
 For a two-check tree $T$ with paths $\ell$, $V(T)=\sum_\ell\max_c p_c\prod_{(j,b)\in\ell}r_{cj}^{b}(1-r_{cj})^{1-b}$. The per-check value is $(V(T)-B)/2$. In the sequential version, buy the largest eligible one-step gain and update only the affected row. This need not maximize the total gain of a multistep policy.
 
 On 350 nested presets and 252 reserve checks, both two-check queues reached 179. Sequential allocation reached 186 and recovered nine of the earlier 17 misses on the separate original replay. Random order among eligible records averaged 185.94 on nested presets. Relative to free reconsideration the sequential rule expected 32.09 net gains but realized 14. This motivates [Q25 calibration](calibration/PLAN.md). [Recovery](recovery/REPORT.md) · [Randomized scheduling](recovery/controls.json)
+
+## Calibration
+
+### Q25. Can we predict the error in the expected gain?
+
+The underlying question is what an answer buys beyond the best free decision. For a chosen unit-cost field $j$, write $a=\arg\max_c p_c$ and $b$ for the new winner conditional on its measured answer. For true class $C$, set
+
+$$
+Y=\mathbf 1\{b=C\}-\mathbf 1\{a=C\},\qquad
+D=Y-g_j,\qquad \widehat D=f(X,j)-g_j.
+$$
+
+$Y$ counts a repair as $+1$, a harm as $-1$ and unchanged correctness as zero. Information $I_j$ is in nats. Use it as a predictor. Use Q24's $g_j$ for the subtraction because it shares the units of $Y$. A field may carry information without changing either conditional winner.
+
+For a forecast using only pre-answer measurements $X$, the squared-error reduction from the correction is
+
+$$
+(Y-g_j)^2-(Y-f)^2=2D\widehat D-\widehat D^2.
+$$
+
+Taking conditional expectation and completing the square gives the optimal correction $\mathbb E[Y\mid X,j]-g_j$. If the assumed joint probabilities are exact conditional on $X$, the correction vanishes. A fitted improvement tests what those assumptions leave out.
+
+Q25 fit $f$ by ridge regression on 259 development offers with 33 inputs, including class occupancy, native and powered geometry, and five spectral residuals on each chart. In 222 eligible search-term observations squared error fell from .20051 to .18858. The full estimate undershot the observed mean by .0375. At 74 first checks net repairs rose from 10 to 18. Both primary gates failed against raw Q24 ($p=.1001$ for loss and $.1058$ for ranking). In the secondary replay, the two schedules repaired 28 each. Newly introduced errors fell from 14 to four. The exploratory information-only order led with 163/299 correct. These reused iD subjects motivate an independent test of repair and harm probabilities.
+
+[Q25 protocol](calibration/PLAN.md) · [Results](calibration/REPORT.md) · [Forecast code](../../../tools/rbf-field/calibration.py) · [Additional controls](calibration/controls.json)
+
 
 ## How to read a claim
 
