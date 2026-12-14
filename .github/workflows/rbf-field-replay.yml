@@ -26,6 +26,7 @@ on:
       - 'papers/data/rbf-field/expansion/**'
       - 'papers/data/rbf-field/recovery/**'
       - 'papers/data/rbf-field/calibration/**'
+      - 'papers/data/rbf-field/repair/**'
       - 'papers/data/rbf-field/MATH.md'
       - 'papers/data/rbf-field/ratios-review/checkpoint/**'
 permissions:
@@ -88,3 +89,5 @@ jobs:
         run: /usr/bin/python3 tools/rbf-field/check-recovery.py
       - name: Refit Q25 and verify blinded priorities, review and matched controls
         run: /usr/bin/python3 tools/rbf-field/check-calibration.py
+      - name: Verify Q26 grouped repair and harm forecasts on the occupation bank
+        run: /usr/bin/python3 tools/rbf-field/check-repair.py
