@@ -115,3 +115,9 @@ if __name__=="__main__":
     summary,records = study()
     r.t.q.write(out/"results.json",summary)
     r.t.q.write(out/"readings.json",records)
+    template = Path(__file__).with_name("reach.html").read_text(encoding="utf8")
+    titles = {k:r.summarize(k,r.t.q.load(r.ROOT/(k+"-paths.json")))[1] for k in r.PANELS}
+    payload = dict(results=summary,titles=titles,curves=r.t.q.load(r.ROOT/"curves.json"),
+                   diagnostics=r.t.q.load(r.ROOT/"diagnostics.json"))
+    data = json.dumps(payload,allow_nan=False).replace("<","\\u003c")
+    (out/"review.html").write_text(template.replace("__DATA__",data),encoding="utf8")
