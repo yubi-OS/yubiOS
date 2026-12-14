@@ -1,6 +1,6 @@
-# Mathematics of recognition · Q1–Q25
+# Mathematics of recognition · Q1–Q26
 
-This is a consolidated derivation of the mathematical advances in [DATAFLOW](DATAFLOW.md) and the [question audit](QUESTION-AUDIT.md). Each question pairs the operation with its test. The equations use consistent notation across experiments. The numerical results refer to the specific banks linked below. They are not universal constants. [Q25](calibration/REPORT.md) tests how well the final expected gains predict realized gains.
+This is a consolidated derivation of the mathematical advances in [DATAFLOW](DATAFLOW.md) and the [question audit](QUESTION-AUDIT.md). Each question pairs the operation with its test. The equations use consistent notation across experiments. The numerical results refer to the specific banks linked below. They are not universal constants. [Q25](calibration/REPORT.md) and [Q26](repair/REPORT.md) compare expected and realized gains. Extend this record with each new numbered question, including the derivation, conditions, empirical limits and replay links.
 
 | Questions | What can be measured | What still requires evidence |
 |---|---|---|
@@ -10,7 +10,7 @@ This is a consolidated derivation of the mathematical advances in [DATAFLOW](DAT
 | [14–17](#orientation) | Scale, sign, paired orientation and family votes | Whether the sign or vote survives a change of representation |
 | [18–21](#acquisition) | Repair opportunities, spectral direction and exact stopping | Whether an invariant decision is right |
 | [22–24](#recovery) | Cost, expanding the candidates and expected gain | Whether the next answer pays for itself |
-| [25](#calibration) | Predicting the gap between expected and realized gain | Whether the order is better at fixed cost |
+| [25–26](#calibration) | Expected gain, repairs, harms and the cost of a change | Whether the order is better at fixed cost |
 
 ## Common notation and the five papers
 
@@ -352,6 +352,50 @@ Taking conditional expectation and completing the square gives the optimal corre
 Q25 fit $f$ by ridge regression on 259 development offers with 33 inputs, including class occupancy, native and powered geometry, and five spectral residuals on each chart. In 222 eligible search-term observations squared error fell from .20051 to .18858. The full estimate undershot the observed mean by .0375. At 74 first checks net repairs rose from 10 to 18. Both primary gates failed against raw Q24 ($p=.1001$ for loss and $.1058$ for ranking). In the secondary replay, the two schedules repaired 28 each. Newly introduced errors fell from 14 to four. The exploratory information-only order led with 163/299 correct. These reused iD subjects motivate an independent test of repair and harm probabilities.
 
 [Q25 protocol](calibration/PLAN.md) · [Results](calibration/REPORT.md) · [Forecast code](../../../tools/rbf-field/calibration.py) · [Additional controls](calibration/controls.json)
+
+
+### Q26. Which correct decisions will new evidence disturb?
+
+Let $X$ contain only the state available before buying field $j$. Write $R=\Pr(Y=1\mid X,j)$ and $H=\Pr(Y=-1\mid X,j)$. Only the winning class matters to this payoff. Switching from one wrong class to another contributes zero. Thus
+
+$$
+G=R-H,\qquad \Pr(Y=0\mid X,j)=1-R-H,\qquad
+\operatorname{Var}(Y\mid X,j)=R+H-(R-H)^2 .
+$$
+
+The difference controls expected gain. The sum measures how often correctness changes and, together with the difference, determines the variance. Two checks with the same expected gain can have very different risks.
+
+**Exact decomposition under the Q24 model.** For binary outcome $z$, let $m_{cz}=p_c\Pr(z\mid c,j)$, $a=\arg\max_c p_c$ and $b_z=\arg\max_c m_{cz}$ with fixed tie handling. Only branches where the class changes can contribute. Define
+
+$$
+R_0=\sum_{z:b_z\ne a}m_{b_z z},\qquad
+H_0=\sum_{z:b_z\ne a}m_{az}.
+$$
+
+On a changed branch a repair occurs exactly when the truth is the new winner. A harm occurs exactly when it is the old winner. On unchanged branches the two joint masses are equal. Hence
+
+$$
+R_0-H_0=\sum_z(m_{b_z z}-m_{az})
+=\sum_z\max_c m_{cz}-p_a=g_j
+$$
+
+for unit cost. This derivation also applies to finite answers. The algebra is exact for the assumed joint law. Its probabilities still require empirical validation. [The post-plan diagnostic](../../../tools/rbf-field/repair_diagnostics.py) checked the identity on all 17,630 held-out title–activity pairs.
+
+**Estimating the actual events.** Use the three possible changes in correctness as mutually exclusive outcomes. Two fitted logits and a zero reference yield
+
+$$
+(\widehat R,\widehat H,\widehat P_0)
+=\operatorname{softmax}(\eta_R,\eta_H,0),\qquad
+\widehat G=\widehat R-\widehat H .
+$$
+
+Q26 minimizes weighted multinomial log loss with a slope penalty, using out-of-group training predictions. If each state offers $m$ fields, each receives weight $1/m$. All fields have equal cost. For additive payoff, at most one answer per title and exactly $k$ purchases, the top $k$ conditional net gains maximize the expected total by exchange. With re-estimation after answers this greedy result need not hold. If harm costs $\lambda$ times a repair and the price is $c_j$ in payoff units, the one-step utility becomes $R-\lambda H-c_j$. The experiment fixed $\lambda=1$ and matched the number of purchases.
+
+**Why the decomposition matters.** With errors $e_R=\widehat R-R$ and $e_H=\widehat H-H$, squared net bias at a state is $e_R^2+e_H^2-2e_Re_H$. Same-direction errors can cancel. On 218 eligible O*NET titles, the full model predicted 26.53 repairs and 10.21 harms. The observed counts were 33 and 19, giving +14 versus a forecast of +16.32. The net appeared close while the harm count was nearly twice its forecast.
+
+At 109 checks the full and information orders each earned +10. They shared 83 purchases that accounted for +9. The full order also trailed the repair-only order (+13) and raw $g_j$ (+19). This independent test established no advantage of the added geometric and spectral predictors. The next calibration target is the joint accuracy of the two event rates, including the frequency of changes between two wrong classes.
+
+[Q26 protocol](repair/PLAN.md) · [Results and limits](repair/REPORT.md) · [Event diagnostics](repair/diagnostics.json) · [Model](../../../tools/rbf-field/repair.py) · [Offline tool](../../../tools/rbf-field/REPAIR.md)
 
 
 ## How to read a claim
