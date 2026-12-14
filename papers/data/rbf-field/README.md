@@ -1,5 +1,7 @@
 # RBF field study: the five-paper data flow on live embeddings
 
+[Q28](reachability/REPORT.md) measures the fewest answers needed to reach each class and tests which pairs to request. [Try the reader](../../../tools/rbf-field/REACHABILITY.md).
+
 [Q27](transitions/REPORT.md) forecasts class transitions and tests which destinations are reachable. [Inspect a transition](../../../tools/rbf-field/TRANSITION.md).
 
 [Q26](repair/REPORT.md) estimates repair and harm separately on an independent occupation taxonomy. [Review a batch](../../../tools/rbf-field/REPAIR.md) · [Mathematics](MATH.md)
@@ -12,7 +14,7 @@
 
 [Q21](pole/REPORT.md) distinguishes coverage, lens direction and decision bounds. The signed completion rule saved 36.6% of directional checks at identical predictions. [Run the audit](../../../tools/rbf-field/POLE.md).
 
-30 November 2026. [Plan](PLAN.md) · [Data flow and all 27 questions](DATAFLOW.md) · [RBF mathematics](RBF.md) · [Sources](SOURCES.md) · [Instrument](../../../tools/rbf-field/README.md)
+30 November 2026. [Plan](PLAN.md) · [Data flow and all 28 questions](DATAFLOW.md) · [RBF mathematics](RBF.md) · [Sources](SOURCES.md) · [Instrument](../../../tools/rbf-field/README.md)
 
 [Q20](direction/REPORT.md) combines a signed Gibbs tangent with spectral contrasts to select four hidden-field checks. [Run the directional audit](../../../tools/rbf-field/DIRECTION.md).
 

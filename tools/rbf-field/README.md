@@ -1,5 +1,7 @@
 # rbf-field
 
+**Evidence combinations** · [Try the Q28 reader](REACHABILITY.md) · [Study](../../papers/data/rbf-field/reachability/REPORT.md)
+
 **Class transitions** · [Run the Q27 reader](TRANSITION.md) · [Study](../../papers/data/rbf-field/transitions/REPORT.md)
 
 **Repair and harm** · [Run Q26 on O*NET occupations](REPAIR.md) · [Study](../../papers/data/rbf-field/repair/REPORT.md)
