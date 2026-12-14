@@ -1,5 +1,7 @@
 # rbf-field
 
+**Class transitions** · [Run the Q27 reader](TRANSITION.md) · [Study](../../papers/data/rbf-field/transitions/REPORT.md)
+
 **Repair and harm** · [Run Q26 on O*NET occupations](REPAIR.md) · [Study](../../papers/data/rbf-field/repair/REPORT.md)
 
 **Calibration and review** · [Run Q25 on a batch](CALIBRATION.md) · [Mathematical advances](../../papers/data/rbf-field/MATH.md)
