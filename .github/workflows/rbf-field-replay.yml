@@ -27,6 +27,7 @@ on:
       - 'papers/data/rbf-field/recovery/**'
       - 'papers/data/rbf-field/calibration/**'
       - 'papers/data/rbf-field/repair/**'
+      - 'papers/data/rbf-field/transitions/**'
       - 'papers/data/rbf-field/MATH.md'
       - 'papers/data/rbf-field/ratios-review/checkpoint/**'
 permissions:
@@ -91,3 +92,5 @@ jobs:
         run: /usr/bin/python3 tools/rbf-field/check-calibration.py
       - name: Verify Q26 grouped repair and harm forecasts on the occupation bank
         run: /usr/bin/python3 tools/rbf-field/check-repair.py
+      - name: Check Q27 destinations, conditional outcomes and single-answer ceilings
+        run: /usr/bin/python3 tools/rbf-field/check-transition.py

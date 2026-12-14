@@ -1,0 +1,644 @@
+{
+  "skills": {
+    "initial_errors": 151,
+    "no_branch": 84,
+    "possible_unrealized": 19,
+    "recoverable": 48,
+    "ceiling": 327,
+    "unique_edges": {
+      "harm": 55,
+      "repair": 48,
+      "wrong": 65
+    },
+    "patterns": {
+      "harm": 45,
+      "repair": 36,
+      "wrong": 38,
+      "repair+wrong": 12
+    },
+    "mixed": [
+      {
+        "title": "Chief Executives",
+        "gold": "11",
+        "source": "13",
+        "destinations": [
+          {
+            "destination": "11",
+            "event": "repair",
+            "n": 6,
+            "example": "Learning Strategies",
+            "answer": true
+          },
+          {
+            "destination": "27",
+            "event": "wrong",
+            "n": 1,
+            "example": "Operations Analysis",
+            "answer": true
+          }
+        ]
+      },
+      {
+        "title": "Tapers",
+        "gold": "47",
+        "source": "39",
+        "destinations": [
+          {
+            "destination": "47",
+            "event": "repair",
+            "n": 5,
+            "example": "Active Listening",
+            "answer": false
+          },
+          {
+            "destination": "51",
+            "event": "wrong",
+            "n": 1,
+            "example": "Coordination",
+            "answer": false
+          }
+        ]
+      },
+      {
+        "title": "Veterinary Technologists and Technicians",
+        "gold": "29",
+        "source": "19",
+        "destinations": [
+          {
+            "destination": "29",
+            "event": "repair",
+            "n": 4,
+            "example": "Mathematics",
+            "answer": false
+          },
+          {
+            "destination": "53",
+            "event": "wrong",
+            "n": 5,
+            "example": "Science",
+            "answer": false
+          }
+        ]
+      },
+      {
+        "title": "Embalmers",
+        "gold": "39",
+        "source": "51",
+        "destinations": [
+          {
+            "destination": "39",
+            "event": "repair",
+            "n": 2,
+            "example": "Social Perceptiveness",
+            "answer": true
+          },
+          {
+            "destination": "47",
+            "event": "wrong",
+            "n": 1,
+            "example": "Coordination",
+            "answer": true
+          }
+        ]
+      },
+      {
+        "title": "Training and Development Specialists",
+        "gold": "13",
+        "source": "15",
+        "destinations": [
+          {
+            "destination": "21",
+            "event": "wrong",
+            "n": 5,
+            "example": "Mathematics",
+            "answer": false
+          },
+          {
+            "destination": "13",
+            "event": "repair",
+            "n": 4,
+            "example": "Social Perceptiveness",
+            "answer": true
+          }
+        ]
+      },
+      {
+        "title": "Foresters",
+        "gold": "19",
+        "source": "17",
+        "destinations": [
+          {
+            "destination": "39",
+            "event": "wrong",
+            "n": 6,
+            "example": "Science",
+            "answer": false
+          },
+          {
+            "destination": "19",
+            "event": "repair",
+            "n": 4,
+            "example": "Persuasion",
+            "answer": true
+          },
+          {
+            "destination": "47",
+            "event": "wrong",
+            "n": 2,
+            "example": "Operations Monitoring",
+            "answer": true
+          }
+        ]
+      },
+      {
+        "title": "First-Line Supervisors of Retail Sales Workers",
+        "gold": "41",
+        "source": "37",
+        "destinations": [
+          {
+            "destination": "41",
+            "event": "repair",
+            "n": 10,
+            "example": "Reading Comprehension",
+            "answer": true
+          },
+          {
+            "destination": "13",
+            "event": "wrong",
+            "n": 8,
+            "example": "Writing",
+            "answer": true
+          }
+        ]
+      },
+      {
+        "title": "Transportation Planners",
+        "gold": "19",
+        "source": "53",
+        "destinations": [
+          {
+            "destination": "19",
+            "event": "repair",
+            "n": 2,
+            "example": "Mathematics",
+            "answer": true
+          },
+          {
+            "destination": "13",
+            "event": "wrong",
+            "n": 6,
+            "example": "Persuasion",
+            "answer": true
+          },
+          {
+            "destination": "17",
+            "event": "wrong",
+            "n": 1,
+            "example": "Operations Analysis",
+            "answer": true
+          }
+        ]
+      },
+      {
+        "title": "First-Line Supervisors of Material-Moving Machine and Vehicle Operators",
+        "gold": "53",
+        "source": "47",
+        "destinations": [
+          {
+            "destination": "53",
+            "event": "repair",
+            "n": 8,
+            "example": "Reading Comprehension",
+            "answer": true
+          },
+          {
+            "destination": "37",
+            "event": "wrong",
+            "n": 10,
+            "example": "Learning Strategies",
+            "answer": true
+          }
+        ]
+      },
+      {
+        "title": "Nanotechnology Engineering Technologists and Technicians",
+        "gold": "17",
+        "source": "19",
+        "destinations": [
+          {
+            "destination": "17",
+            "event": "repair",
+            "n": 7,
+            "example": "Learning Strategies",
+            "answer": false
+          },
+          {
+            "destination": "51",
+            "event": "wrong",
+            "n": 7,
+            "example": "Social Perceptiveness",
+            "answer": false
+          }
+        ]
+      },
+      {
+        "title": "Opticians, Dispensing",
+        "gold": "29",
+        "source": "47",
+        "destinations": [
+          {
+            "destination": "51",
+            "event": "wrong",
+            "n": 1,
+            "example": "Reading Comprehension",
+            "answer": true
+          },
+          {
+            "destination": "29",
+            "event": "repair",
+            "n": 3,
+            "example": "Writing",
+            "answer": true
+          }
+        ]
+      },
+      {
+        "title": "Precision Agriculture Technicians",
+        "gold": "19",
+        "source": "51",
+        "destinations": [
+          {
+            "destination": "19",
+            "event": "repair",
+            "n": 18,
+            "example": "Reading Comprehension",
+            "answer": true
+          },
+          {
+            "destination": "13",
+            "event": "wrong",
+            "n": 3,
+            "example": "Service Orientation",
+            "answer": true
+          }
+        ]
+      }
+    ]
+  },
+  "activities": {
+    "initial_errors": 151,
+    "no_branch": 80,
+    "possible_unrealized": 18,
+    "recoverable": 53,
+    "ceiling": 332,
+    "unique_edges": {
+      "harm": 67,
+      "repair": 53,
+      "wrong": 81
+    },
+    "patterns": {
+      "harm": 50,
+      "repair": 39,
+      "wrong": 45,
+      "repair+wrong": 14
+    },
+    "mixed": [
+      {
+        "title": "Claims Adjusters, Examiners, and Investigators",
+        "gold": "13",
+        "source": "23",
+        "destinations": [
+          {
+            "destination": "13",
+            "event": "repair",
+            "n": 3,
+            "example": "Monitoring Processes, Materials, or Surroundings",
+            "answer": true
+          },
+          {
+            "destination": "43",
+            "event": "wrong",
+            "n": 1,
+            "example": "Thinking Creatively",
+            "answer": false
+          }
+        ]
+      },
+      {
+        "title": "Chief Executives",
+        "gold": "11",
+        "source": "13",
+        "destinations": [
+          {
+            "destination": "27",
+            "event": "wrong",
+            "n": 1,
+            "example": "Documenting/Recording Information",
+            "answer": false
+          },
+          {
+            "destination": "11",
+            "event": "repair",
+            "n": 4,
+            "example": "Guiding, Directing, and Motivating Subordinates",
+            "answer": true
+          }
+        ]
+      },
+      {
+        "title": "Couriers and Messengers",
+        "gold": "43",
+        "source": "33",
+        "destinations": [
+          {
+            "destination": "43",
+            "event": "repair",
+            "n": 10,
+            "example": "Inspecting Equipment, Structures, or Materials",
+            "answer": false
+          },
+          {
+            "destination": "39",
+            "event": "wrong",
+            "n": 1,
+            "example": "Processing Information",
+            "answer": false
+          }
+        ]
+      },
+      {
+        "title": "Tapers",
+        "gold": "47",
+        "source": "39",
+        "destinations": [
+          {
+            "destination": "47",
+            "event": "repair",
+            "n": 12,
+            "example": "Monitoring Processes, Materials, or Surroundings",
+            "answer": true
+          },
+          {
+            "destination": "43",
+            "event": "wrong",
+            "n": 3,
+            "example": "Thinking Creatively",
+            "answer": false
+          },
+          {
+            "destination": "51",
+            "event": "wrong",
+            "n": 1,
+            "example": "Communicating with People Outside the Organization",
+            "answer": false
+          }
+        ]
+      },
+      {
+        "title": "Veterinary Technologists and Technicians",
+        "gold": "29",
+        "source": "19",
+        "destinations": [
+          {
+            "destination": "29",
+            "event": "repair",
+            "n": 9,
+            "example": "Monitoring Processes, Materials, or Surroundings",
+            "answer": true
+          },
+          {
+            "destination": "53",
+            "event": "wrong",
+            "n": 6,
+            "example": "Inspecting Equipment, Structures, or Materials",
+            "answer": true
+          },
+          {
+            "destination": "49",
+            "event": "wrong",
+            "n": 2,
+            "example": "Performing General Physical Activities",
+            "answer": true
+          }
+        ]
+      },
+      {
+        "title": "Embalmers",
+        "gold": "39",
+        "source": "51",
+        "destinations": [
+          {
+            "destination": "47",
+            "event": "wrong",
+            "n": 5,
+            "example": "Scheduling Work and Activities",
+            "answer": true
+          },
+          {
+            "destination": "39",
+            "event": "repair",
+            "n": 1,
+            "example": "Performing for or Working Directly with the Public",
+            "answer": true
+          }
+        ]
+      },
+      {
+        "title": "Training and Development Specialists",
+        "gold": "13",
+        "source": "15",
+        "destinations": [
+          {
+            "destination": "21",
+            "event": "wrong",
+            "n": 4,
+            "example": "Estimating the Quantifiable Characteristics of Products, Events, or Information",
+            "answer": false
+          },
+          {
+            "destination": "13",
+            "event": "repair",
+            "n": 2,
+            "example": "Selling or Influencing Others",
+            "answer": true
+          }
+        ]
+      },
+      {
+        "title": "Nannies",
+        "gold": "39",
+        "source": "29",
+        "destinations": [
+          {
+            "destination": "39",
+            "event": "repair",
+            "n": 5,
+            "example": "Monitoring Processes, Materials, or Surroundings",
+            "answer": false
+          },
+          {
+            "destination": "35",
+            "event": "wrong",
+            "n": 4,
+            "example": "Working with Computers",
+            "answer": false
+          }
+        ]
+      },
+      {
+        "title": "Foresters",
+        "gold": "19",
+        "source": "17",
+        "destinations": [
+          {
+            "destination": "19",
+            "event": "repair",
+            "n": 4,
+            "example": "Developing Objectives and Strategies",
+            "answer": true
+          },
+          {
+            "destination": "39",
+            "event": "wrong",
+            "n": 2,
+            "example": "Performing General Physical Activities",
+            "answer": true
+          },
+          {
+            "destination": "47",
+            "event": "wrong",
+            "n": 1,
+            "example": "Operating Vehicles, Mechanized Devices, or Equipment",
+            "answer": true
+          }
+        ]
+      },
+      {
+        "title": "First-Line Supervisors of Retail Sales Workers",
+        "gold": "41",
+        "source": "37",
+        "destinations": [
+          {
+            "destination": "41",
+            "event": "repair",
+            "n": 16,
+            "example": "Monitoring Processes, Materials, or Surroundings",
+            "answer": true
+          },
+          {
+            "destination": "13",
+            "event": "wrong",
+            "n": 8,
+            "example": "Evaluating Information to Determine Compliance with Standards",
+            "answer": true
+          }
+        ]
+      },
+      {
+        "title": "First-Line Supervisors of Material-Moving Machine and Vehicle Operators",
+        "gold": "53",
+        "source": "47",
+        "destinations": [
+          {
+            "destination": "53",
+            "event": "repair",
+            "n": 7,
+            "example": "Analyzing Data or Information",
+            "answer": true
+          },
+          {
+            "destination": "37",
+            "event": "wrong",
+            "n": 9,
+            "example": "Controlling Machines and Processes",
+            "answer": false
+          }
+        ]
+      },
+      {
+        "title": "Nanotechnology Engineering Technologists and Technicians",
+        "gold": "17",
+        "source": "19",
+        "destinations": [
+          {
+            "destination": "17",
+            "event": "repair",
+            "n": 15,
+            "example": "Monitoring Processes, Materials, or Surroundings",
+            "answer": true
+          },
+          {
+            "destination": "51",
+            "event": "wrong",
+            "n": 2,
+            "example": "Controlling Machines and Processes",
+            "answer": true
+          }
+        ]
+      },
+      {
+        "title": "Telephone Operators",
+        "gold": "43",
+        "source": "53",
+        "destinations": [
+          {
+            "destination": "13",
+            "event": "wrong",
+            "n": 10,
+            "example": "Monitoring Processes, Materials, or Surroundings",
+            "answer": false
+          },
+          {
+            "destination": "43",
+            "event": "repair",
+            "n": 1,
+            "example": "Estimating the Quantifiable Characteristics of Products, Events, or Information",
+            "answer": false
+          },
+          {
+            "destination": "15",
+            "event": "wrong",
+            "n": 1,
+            "example": "Developing Objectives and Strategies",
+            "answer": true
+          }
+        ]
+      },
+      {
+        "title": "Precision Agriculture Technicians",
+        "gold": "19",
+        "source": "51",
+        "destinations": [
+          {
+            "destination": "19",
+            "event": "repair",
+            "n": 21,
+            "example": "Estimating the Quantifiable Characteristics of Products, Events, or Information",
+            "answer": true
+          },
+          {
+            "destination": "13",
+            "event": "wrong",
+            "n": 3,
+            "example": "Controlling Machines and Processes",
+            "answer": false
+          },
+          {
+            "destination": "53",
+            "event": "wrong",
+            "n": 1,
+            "example": "Operating Vehicles, Mechanized Devices, or Equipment",
+            "answer": true
+          },
+          {
+            "destination": "49",
+            "event": "wrong",
+            "n": 1,
+            "example": "Repairing and Maintaining Electronic Equipment",
+            "answer": true
+          }
+        ]
+      }
+    ]
+  }
+}
