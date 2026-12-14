@@ -84,7 +84,12 @@ flowchart TD
   Q27 --> C27["Test repair versus wrong-to-wrong on changed branches"]
   T27 --> R27["Audit distinct destinations and one-answer reachability"]
   C27 --> R27
-  R27 --> E
+  R27 --> B28["Q28 · Rank possible answer sets and lock the choice"]
+  B28 --> V28["Apply recorded answers to selected questions"]
+  R27 --> H28["Minimize recorded checks per destination in hindsight"]
+  V28 --> T28["Compare repairs and harms with reachability limits"]
+  H28 --> T28
+  T28 --> E
 ```
 
 [Mathematics of recognition](MATH.md) · [Question-by-question evidence](QUESTION-AUDIT.md) · [Run the Q17 review tool](../../../tools/rbf-field/ROUTING.md)
@@ -468,3 +473,11 @@ From Q26's free winner, enumerate both possible outcomes of each binary question
 Across 430 held-out titles and 35 new skills, the model expected 835.43 moves and 818 occurred. These comprised 327 repairs, 186 harms and 305 wrong-to-wrong moves. On initially wrong switches, the full correction scored .24954 Brier loss versus .21991 direct and .25355 for the base fit. Neither planned comparison passed. With 106 purchases the full order reached 294/430 versus 293 raw and 289 information. Among the 151 initial errors only 48 could be repaired by any single recorded skill answer, even with hindsight.
 
 [Mathematics](MATH.md#transitions) · [Protocol](transitions/PLAN.md) · [Findings](transitions/REPORT.md) · [One-answer bounds](transitions/bounds.json) · [Reader](../../../tools/rbf-field/TRANSITION.md)
+
+### 28. Can several answers recover a class that no one answer can reach?
+
+**Yes, on the recorded O*NET panels.** Starting at the same 279/430 as Q27, the best skill subset with at most one, two or three answers reaches 327, 350 or 359 titles. Of the 151 errors, 56 require at least two skills and 47 remain unreachable with any skill subset. Even among the 84 errors where neither answer to any one skill could win, 41 have a recorded multi-skill solution.
+
+The two paths through this experiment use different information. The retrospective path checks which subsets can win against every rival. The reader uses only the title vector and reference rates to rank questions over possible answers. It locks the choice, then accepts verified ratings. Only the evaluation joins the gold class and minimum budget. Signed degree two improved pair ranking on the 23 minimum-two titles (.9580 to .9606 AUC). Choosing one pair for every title reached 287/430 versus 299 for expected joint gain. Triple evidence did not clear the planned incremental tests. Use the first path to measure opportunity and the second to assess whether it can be realized.
+
+[Mathematics](MATH.md#reachability) · [Study and limits](reachability/REPORT.md) · [Run the reader](../../../tools/rbf-field/REACHABILITY.md) · [Evidence](reachability/results.json)

@@ -1,4 +1,4 @@
-# Mathematics of recognition · Q1–Q27
+# Mathematics of recognition · Q1–Q28
 
 This is a consolidated derivation of the mathematical advances in [DATAFLOW](DATAFLOW.md) and the [question audit](QUESTION-AUDIT.md). Each question pairs the operation with its test. The equations use consistent notation across experiments. The numerical results refer to the specific banks linked below. They are not universal constants. [Q25](calibration/REPORT.md) and [Q26](repair/REPORT.md) compare expected and realized gains. Extend this record with each new numbered question, including the derivation, conditions, empirical limits and replay links.
 
@@ -12,6 +12,7 @@ This is a consolidated derivation of the mathematical advances in [DATAFLOW](DAT
 | [22–24](#recovery) | Cost, expanding the candidates and expected gain | Whether the next answer pays for itself |
 | [25–26](#calibration) | Expected gain, repairs, harms and the cost of a change | Whether the order is better at fixed cost |
 | [27](#transitions) | Destination law and one-answer ceiling | Whether class movement repairs recognition |
+| [28](#reachability) | Minimum answer sets and signed interaction degrees | Whether the highest-ranked set improves net recognition |
 
 ## Common notation and the five papers
 
@@ -443,6 +444,40 @@ $$
 Each initially wrong title can contribute at most one repair. An oracle can attain that count by keeping every correct title and choosing one repairing field wherever it exists. This is a retrospective bound. A budget and hidden answers restrict a real selector further.
 
 On 430 titles and 35 skills the law predicted 835.43 changes and 818 occurred. Only 86 titles contributed initially wrong switches, and only 12 exhibited both repair and wrong-to-wrong. The full conditional Brier loss was .24954 versus .21991 direct and .25355 for the base correction. Neither required contrast passed. Of 151 errors just 48 admitted a one-skill repair, giving a ceiling of 327/430. [Protocol](transitions/PLAN.md) · [Results](transitions/REPORT.md) · [Post-plan bounds](transitions/bounds.json) · [Model](../../../tools/rbf-field/transition.py)
+
+
+## Reachability
+
+### Q28. Can several individually insufficient answers reach the correct class?
+
+For title $x$, let $p_c$ be Q27's normalized native RBF class mass after the power of 20. For each field let $r_{cj}=(1+n_{cj}^{+})/(2+n_c)$ from the references and $L_{jc}=r_{cj}^{z_j}(1-r_{cj})^{1-z_j}$ on its recorded answer. Under conditional independence, normalize $p_c\prod_{j\in S}L_{jc}$ across classes to conserve unit mass. Its winner $h_S$ uses the first index on ties.
+
+$$
+m_c(x,z)=\min_{S:h_S=c}|S|,\qquad
+\mathcal R_k(x,z)=\{c:m_c\le k\},\quad \min\varnothing=\infty .
+$$
+
+The empty set costs zero. Introduce binary choices $b_j$ and minimize $\sum_j b_j$ subject to each rival $d\ne c$ satisfying
+
+$$
+\log(p_c/p_d)+\sum_j b_j\log(L_{jc}/L_{jd})\ge 0.
+$$
+
+A tie with an earlier index must be rejected. The [solver](../../../tools/rbf-field/reachability.py) rechecks products, excludes rejected candidates and re-solves. This turns the Q15 signed ratio into a simultaneous comparison against all rivals. Reversing a comparison flips its sign. The sets are nested by inclusion of feasible subsets. Accuracy after forcing every answer need not be monotone.
+
+**Before seeing answers.** Write $u_j=2z_j-1$. Let $F_{S,c}(u)$ indicate $h_S(u)=c$ and $h_B(u_B)\ne c$ for every proper subset $B\subsetneq S$, including the empty set. This is a locally necessary combination. Other fields might give a shorter route. On the $k$-answer cube,
+
+$$
+\widehat F_{S,c}(A)=2^{-k}\sum_u F_{S,c}(u)\prod_{j\in A}u_j,\qquad
+D_{\le d}(S)=\sum_c p_c\sum_{\substack{A\subseteq S\\ |A|\le d}}
+\widehat F_{S,c}(A)\prod_{j\in A}(2r_{cj}-1).
+$$
+
+Conditional independence factors the expected character into these means. Walsh inversion therefore makes $D_{\le k}$ the model probability of a locally irreducible correct change. A truncated sum can be negative. Degree $d$ has $\binom{k}{d}$ terms per class. The signs and answer moments matter. For a pair, the interaction coefficient is $(F_{++}-F_{+-}-F_{-+}+F_{--})/4$. The nonlinear winner test can create a degree-two contribution even when log odds add exactly. This is a Fourier transform of the decision on possible answers, distinct from the embedding spectrum. It does not establish conditional dependence between the ratings.
+
+The separate net objective is $\sum_z\max_c p_c\prod_{j\in S}L_{jc}(z_j)-\max_c p_c$. It values all repairs minus harms under the model. On the 23 minimum-two skill titles the full pair AUC exceeded degree one by .002568. Applied across all 430 titles, it gave 43 repairs and 35 harms versus 35 and 15 for expected net gain. The conditional ranking result does not establish a deployment benefit.
+
+[Protocol](reachability/PLAN.md) · [Results](reachability/REPORT.md) · [Curves](reachability/curves.json) · [Walsh implementation](../../../tools/rbf-field/reach_fourier.py)
 
 
 ## How to read a claim
