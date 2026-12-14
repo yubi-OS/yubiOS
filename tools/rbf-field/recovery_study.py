@@ -127,3 +127,6 @@ if __name__=="__main__":
     summary,records = study()
     e.q.write(out/"results.json",summary)
     e.q.write(out/"readings.json",records)
+    template = Path(__file__).with_name("recovery.html").read_text(encoding="utf8")
+    data = json.dumps(dict(results=summary,records=records),allow_nan=False).replace("<","\\u003c")
+    (out/"audit.html").write_text(template.replace("__DATA__",data),encoding="utf8")
