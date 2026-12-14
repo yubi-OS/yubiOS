@@ -166,3 +166,7 @@ if __name__=="__main__":
         stats[panel],records[panel] = study(panel)
     t.q.write(out/"results.json",stats)
     t.q.write(out/"readings.json",dict(columns=t.EXTRA,panels=records))
+    template = Path(__file__).with_name("transition.html").read_text(encoding="utf8")
+    payload = dict(summary=stats,records=records,bounds=t.q.load(t.ROOT/"bounds.json"))
+    encoded = json.dumps(payload,allow_nan=False).replace("<","\\u003c")
+    (out/"review.html").write_text(template.replace("__DATA__",encoded),encoding="utf8")

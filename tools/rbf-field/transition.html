@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q27 · Where does the winner move?</title>
+<style>
+*{box-sizing:border-box}body{background:#0a141d;color:#eef5fa;margin:0;font:16px/1.5 system-ui,sans-serif;--g:#7ee2c3;--a:#ffae84;--b:#a6bffd;--line:#314653;--m:#b7c7d2}
+main{width:min(1080px,94%);margin:32px auto 50px}header,.line{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:16px}small{font:600 12px/1.6 monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--g)}
+h1{font-size:clamp(34px,5vw,60px);letter-spacing:-.05em;line-height:1.05;margin:30px 0 16px}h2{font-size:21px;line-height:1.2;margin:10px 0}
+p,footer{color:var(--m);margin:10px 0;max-width:88ch}#summary{font-size:19px}.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+section{background:#13222d;min-width:0;border:1px solid var(--line);padding:20px;border-radius:12px;margin:18px 0 0}
+select,input,button{font:inherit;background:#10202b;color:#eef5fa;border:1px solid #526977;padding:7px;border-radius:6px;max-width:100%}
+button{cursor:pointer}button:hover,button:focus-visible{outline:2px solid white;z-index:1}
+#map{display:grid;grid-template-columns:repeat(23,minmax(0,1fr));gap:2px;margin-top:16px;font-variant-numeric:tabular-nums}
+#map>*{aspect-ratio:1;display:grid;place-items:center;padding:0;border:none;border-radius:2px;font-size:clamp(9px,1vw,12px)}
+#map button[aria-pressed=true]{outline:2px solid var(--a);z-index:2}
+#detail{min-height:45px;color:var(--g)}.note,#detail,footer{font-size:14px}.note{border-top:1px solid var(--line);padding-top:12px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.trio div{border-radius:8px;background:#162833;padding:15px}
+.trio strong{display:block;font-size:30px}.g,a{color:var(--g)}.a{color:var(--a)}.b{color:var(--b)}#bar{display:flex;height:18px;border-radius:5px;overflow:hidden;margin:20px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid var(--line);padding:9px 5px;text-align:right}
+th:first-child,td:first-child{text-align:left}th{color:var(--m);font-size:12px}#rows{overflow:auto;max-height:430px}#rows th{background:#192e3d;position:sticky;top:0}#rows td:first-child{min-width:185px}#rows td:nth-child(2){text-align:left;min-width:135px}
+footer{margin:25px 0}.opts{display:flex;gap:8px;flex-wrap:wrap}#filter{color:var(--g)}
+@media(max-width:850px){.grid{grid-template-columns:1fr;gap:0}section{padding:12px}.trio{gap:6px}.trio div{padding:9px;font-size:13px}#map{gap:1px}.trio strong{font-size:26px}}
+</style>
+<main>
+<header><small>yubiOS &nbsp; / &nbsp; Q27 · Class transitions</small><select id="panel" aria-label="Evidence panel"><option value="skills">Skills · primary</option><option value="activities">Activities · retrospective</option></select></header>
+<h1>Where does the winner move?</h1>
+<p id="summary" aria-live="polite"></p>
+<div class="trio"><div><strong class="g" id="rep"></strong>Repairs</div><div><strong class="a" id="harm"></strong>New errors</div><div><strong class="b" id="wrong"></strong>Wrong to wrong</div></div>
+<div class="grid">
+<section><small>01 / Source → destination</small>
+<div class="line"><h2>Transitions between groups</h2><select id="layer" aria-label="Matrix values"><option value="observed">Observed</option><option value="expected">Predicted</option></select></div>
+<p>Rows are starting groups. Columns are updated groups. Brighter cells mean more moves on a log scale. The diagonal is muted.</p>
+<div id="map"></div><p id="detail" aria-live="polite"></p>
+<button id="clear">Clear matrix selection</button></section>
+<section><small>02 / One-answer limit</small><h2 id="ceiling"></h2>
+<p>Of the 151 initially wrong titles</p><div id="bar"></div><div id="bounds"></div>
+<p id="mixed" class="note"></p>
+<small>03 / Conditional repair</small><h2>Can we tell which moves help?</h2><div id="scores"></div>
+<p class="note" id="conclusion"></p></section></div>
+<section><small>04 / Inspect an observed change</small><h2>Follow individual titles</h2>
+<div class="opts"><input id="query" placeholder="Title, code or field" aria-label="Search titles and fields">
+<select id="outcome" aria-label="Event"><option value="">All changes</option><option>repair</option><option>harm</option><option>wrong to wrong</option></select>
+<select id="chart" aria-label="Chart"><option>native</option><option>powered</option></select></div>
+<p id="filter"></p><div id="rows"></div>
+<p class="note">The first two code digits give the gold group. P(move) is the pre-answer probability of the displayed destination. P(repair) is the full model estimate conditional on the observed branch. Alignment is signed tangent cosine. Travel is the chord between normalized class-weighted means. The spectral column averages five signed probe contrasts.</p></section>
+<footer>430 held-out occupation titles · Cloudflare BGE-M3 CLS · 1,024 coordinates. Ratings from the <a href="https://www.onetcenter.org/db_releases.html">O*NET® 27.0 Database</a> by USDOL/ETA, adapted under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The thresholding, predictions and analysis are independent modifications. No endorsement implied.</footer>
+</main>
+<script>
+const {summary,records,bounds}=__DATA__, $=id=>document.getElementById(id);
+const put=(id,v)=>$(id).textContent=v, fmt=v=>v.toFixed(3), esc=x=>String(x).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+let pair=null;
+function table(id,heads,rows){$(id).innerHTML="<table><thead><tr>"+heads.map(x=>"<th>"+x+"</th>").join("")+"</tr></thead><tbody>"+rows.map(r=>"<tr>"+r.map(x=>"<td>"+x+"</td>").join("")+"</tr>").join("")+"</tbody></table>"}
+function show(){
+ const k=$("panel").value,{events:e,destination:d}=summary[k],b=bounds[k],c=d.classes;
+ const count=d.pairs-d.expected.reduce((a,v,i)=>a+v[i],0);
+ put("summary","Across "+d.pairs.toLocaleString("en-US")+" title–field pairs, the model predicted "+count.toFixed(1)+" class changes. We observed "+e.changes+" changes on "+e.titles_with_changes+" titles. Each field starts from the original decision.");
+ put("rep",e.repairs);put("harm",e.harms);put("wrong",e.wrong_to_wrong);
+ put("ceiling",b.ceiling+" / 430 with perfect hindsight");
+ const parts=[[b.recoverable,"could be repaired","g"],[b.possible_unrealized,"required an answer absent from the record","b"],[b.no_branch,"could never reach the right group in one check","a"]];
+ $("bar").innerHTML=parts.map(([n,s,a])=>'<span class="'+a+'" style="flex:'+n+';background:currentColor"></span>').join("");
+ $("bounds").innerHTML=parts.map(([n,s,a])=>'<p><strong class="'+a+'">'+n+"</strong> "+s+".</p>").join("");
+ put("mixed","Only "+b.mixed.length+" titles had both kinds of wrong-start move. The ceiling assumes perfect choice and permission to leave any title unchanged.");
+ table("scores",["Model","Brier ↓","AUC ↑"],["direct","base","full","native","powered"].map(n=>[n,fmt(e.metrics[n].brier),fmt(e.metrics[n].pooled_auc)]));
+ put("conclusion","Brier loss gives each of "+e.starting_wrong_titles+" titles equal weight. AUC pools moves. Full did not beat both controls.");
+ let best=0;d[$("layer").value].forEach((r,i)=>r.forEach((v,j)=>{if(i!==j)best=Math.max(best,v)}));
+ $("map").replaceChildren();
+ for(let i=-1;i<c.length;i++)for(let j=-1;j<c.length;j++){
+  if(i===-1||j===-1){const s=document.createElement("span");s.textContent=c[Math.max(i,j)]||"";$("map").append(s);continue}
+  const el=document.createElement("button"), n=d[$("layer").value][i][j];
+  const label=c[i]+" → "+c[j]+" · "+d.observed[i][j]+" observed · "+d.expected[i][j].toFixed(2)+" predicted";
+  el.title=label;el.setAttribute("aria-label",label);el.setAttribute("aria-pressed",String(pair===i*22+j));
+  el.style.background=i===j?"#566575":"rgba(115,232,191,"+(.04+.96*Math.log1p(n)/Math.log1p(best))+")";
+  el.onfocus=el.onmouseenter=()=>put("detail",label);
+  el.onclick=()=>{pair=i*22+j;document.querySelectorAll("#map button").forEach(b=>b.setAttribute("aria-pressed",String(b===el)));put("detail",label);list()};
+  $("map").append(el);
+ }
+ put("detail","Select a cell to filter the changes below. Diagonal cells count unchanged winners.");list();
+}
+function list(){
+ const k=$("panel").value,c=summary[k].destination.classes,q=$("query").value.toLowerCase(),o=$("outcome").value;
+ const rows=records[k].filter(x=>(pair===null||pair===22*c.indexOf(x.before)+c.indexOf(x.after))&&(!o||x.actual===o)&&[x.code,x.title,x.field].join(" ").toLowerCase().includes(q));
+ put("filter",(pair===null?"All pairs":c[Math.floor(pair/22)]+" → "+c[pair%22])+" · "+rows.length+" changes");
+ const offset=$("chart").value==="native"?0:14;
+ table("rows",["Title","Field","Move","Outcome","P(move)","P(repair)","Alignment","Travel","Spectral"],rows.map(x=>[esc(x.title)+"<br><small>"+esc(x.code)+"</small>",esc(x.field)+(x.yes?" · yes":" · no"),x.before+" → "+x.after,x.actual,fmt(x.destination),fmt(x.repair),fmt(x.descriptors[offset]),fmt(x.descriptors[offset+3]),fmt(x.descriptors.slice(offset+9,offset+14).reduce((a,b)=>a+b,0)/5)]))
+}
+$("panel").onchange=$("clear").onclick=()=>{pair=null;$("query").value=$("outcome").value="";show()};
+$("layer").onchange=show;for(const id of ["query","outcome","chart"])$(id).oninput=list;show();
+</script></html>
