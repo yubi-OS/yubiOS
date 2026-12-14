@@ -25,6 +25,8 @@ on:
       - 'papers/data/rbf-field/pole/**'
       - 'papers/data/rbf-field/expansion/**'
       - 'papers/data/rbf-field/recovery/**'
+      - 'papers/data/rbf-field/calibration/**'
+      - 'papers/data/rbf-field/MATH.md'
       - 'papers/data/rbf-field/ratios-review/checkpoint/**'
 permissions:
   contents: read
@@ -84,3 +86,5 @@ jobs:
         run: /usr/bin/python3 tools/rbf-field/check-expansion.py
       - name: Verify Q24 locked queues, marginal gain and parent controls offline
         run: /usr/bin/python3 tools/rbf-field/check-recovery.py
+      - name: Refit Q25 and verify blinded priorities, review and matched controls
+        run: /usr/bin/python3 tools/rbf-field/check-calibration.py

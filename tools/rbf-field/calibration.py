@@ -158,7 +158,7 @@ def freeze():
     return params,{k:seal(*design(model,locked,t),params) for k,t in tests.items()}
 
 
-def serve(plan,static,params,budget,read,mode="full"):
+def serve(plan,static,params,budget,read,mode="full",steps=2):
     """Use only answers actually requested. Match raw spend even for negative forecasts."""
     import heapq
     p = plan["p"].copy()
@@ -176,7 +176,7 @@ def serve(plan,static,params,budget,read,mode="full"):
         value = read(i,j,score,g)
         p[i] = update(p[i],plan["rates"],j,value)
         trace.append((i,j,value,score,g))
-        if not last:
+        if steps==2 and not last:
             push(i,j)
     return p.argmax(1),trace
 
