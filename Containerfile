@@ -11,7 +11,7 @@
 # 45, verified live 2026-12-14: quay.io :45 resolves to this OCI index (HTTP 200); the
 # previous pin sha256:9d63be4f... was rotated off :45 and garbage-collected (HTTP 404).
 # quay.io/fedora/fedora-bootc:45 (org.opencontainers.image.version=45.20261213.0)
-FROM quay.io/fedora/fedora-bootc@sha256:ef0ad199732856bdd634bcca5e41ef3ae44ce796fba6a64359813ab4338746b2 AS rootfs_prep
+FROM docker.io/0mniteck/build-cache@sha256:ef0ad199732856bdd634bcca5e41ef3ae44ce796fba6a64359813ab4338746b2 AS rootfs_prep
 
 # BuildKit also consumes this special argument for OCI timestamps. Declaring it
 # makes the same canonical epoch visible to package/build tools in RUN steps.
