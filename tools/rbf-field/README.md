@@ -1,5 +1,7 @@
 # rbf-field
 
+**Adaptive stopping** · [Run Q29 one answer at a time](ADAPTIVE.md) · [Study](../../papers/data/rbf-field/adaptive/REPORT.md)
+
 **Evidence combinations** · [Try the Q28 reader](REACHABILITY.md) · [Study](../../papers/data/rbf-field/reachability/REPORT.md)
 
 **Class transitions** · [Run the Q27 reader](TRANSITION.md) · [Study](../../papers/data/rbf-field/transitions/REPORT.md)

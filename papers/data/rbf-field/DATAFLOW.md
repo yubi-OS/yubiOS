@@ -89,7 +89,13 @@ flowchart TD
   R27 --> H28["Minimize recorded checks per destination in hindsight"]
   V28 --> T28["Compare repairs and harms with reachability limits"]
   H28 --> T28
-  T28 --> E
+  T28 --> A29["Q29 · Fit reference answer blocks and class priors"]
+  A29 --> B29["Compare stopping with priced plans"]
+  B29 -->|Ask| C29["Observe one verified field and update class mass"]
+  C29 --> B29
+  B29 -->|Stop or cap| D29["Lock terminal class and trace"]
+  D29 --> F29["Join labels and Q28 bounds for evaluation only"]
+  F29 --> E
 ```
 
 [Mathematics of recognition](MATH.md) · [Question-by-question evidence](QUESTION-AUDIT.md) · [Run the Q17 review tool](../../../tools/rbf-field/ROUTING.md)
@@ -481,3 +487,11 @@ Across 430 held-out titles and 35 new skills, the model expected 835.43 moves an
 The two paths through this experiment use different information. The retrospective path checks which subsets can win against every rival. The reader uses only the title vector and reference rates to rank questions over possible answers. It locks the choice, then accepts verified ratings. Only the evaluation joins the gold class and minimum budget. Signed degree two improved pair ranking on the 23 minimum-two titles (.9580 to .9606 AUC). Choosing one pair for every title reached 287/430 versus 299 for expected joint gain. Triple evidence did not clear the planned incremental tests. Use the first path to measure opportunity and the second to assess whether it can be realized.
 
 [Mathematics](MATH.md#reachability) · [Study and limits](reachability/REPORT.md) · [Run the reader](../../../tools/rbf-field/REACHABILITY.md) · [Evidence](reachability/results.json)
+
+### 29. Can the instrument stop safely or buy a combination with zero immediate gain?
+
+**Sometimes.** Start from the title alone. Estimate the value of stopping, asking one question, choosing a second question after seeing the first answer, or following a longer candidate sequence. Update the class distribution and any paired field after each verified rating. Replan until no plan beats stopping or 22 fields have been used. No label or hindsight path enters selection.
+
+On 430 original titles the one-step rule reached 307 correct with 603 answers, two-step replanning reached 308 with 1,444 and longer search reached 300 with 2,229. At the planned price the one-step rule retained the most utility of these three. Among 200 titles with zero immediate gain for every single field, long search asked on 82 and made two repairs and four harms. Across the whole split it first recovered 63 errors and subsequently lost 17. None of its prefixes reached the correct class on the 14 Q28 mixed-only opportunities. These are known titles and a fitted rating model. The reader remains advisory.
+
+[Math](MATH.md#adaptive-stopping) · [Study](adaptive/REPORT.md) · [Offline reader](../../../tools/rbf-field/ADAPTIVE.md) · [Paths](adaptive/review.html)

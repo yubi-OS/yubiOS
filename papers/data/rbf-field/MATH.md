@@ -1,4 +1,4 @@
-# Mathematics of recognition · Q1–Q28
+# Mathematics of recognition · Q1–Q29
 
 This is a consolidated derivation of the mathematical advances in [DATAFLOW](DATAFLOW.md) and the [question audit](QUESTION-AUDIT.md). Each question pairs the operation with its test. The equations use consistent notation across experiments. The numerical results refer to the specific banks linked below. They are not universal constants. [Q25](calibration/REPORT.md) and [Q26](repair/REPORT.md) compare expected and realized gains. Extend this record with each new numbered question, including the derivation, conditions, empirical limits and replay links.
 
@@ -13,6 +13,7 @@ This is a consolidated derivation of the mathematical advances in [DATAFLOW](DAT
 | [25–26](#calibration) | Expected gain, repairs, harms and the cost of a change | Whether the order is better at fixed cost |
 | [27](#transitions) | Destination law and one-answer ceiling | Whether class movement repairs recognition |
 | [28](#reachability) | Minimum answer sets and signed interaction degrees | Whether the highest-ranked set improves net recognition |
+| [29](#adaptive-stopping) | Value of buying another answer | Whether deeper planning improves realized utility |
 
 ## Common notation and the five papers
 
@@ -479,6 +480,49 @@ The separate net objective is $\sum_z\max_c p_c\prod_{j\in S}L_{jc}(z_j)-\max_c 
 
 [Protocol](reachability/PLAN.md) · [Results](reachability/REPORT.md) · [Curves](reachability/curves.json) · [Walsh implementation](../../../tools/rbf-field/reach_fourier.py)
 
+
+## Adaptive stopping
+
+### Q29. When is another answer worth its cost?
+
+Q28 measured the least evidence that could win with hindsight. To choose before seeing a rating, let $s=(x,S,z_S)$ include the observed values and their field indices. Write $p_c(s)$ for the normalized class mass, $M(s)=\max_c p_c(s)$, and $r_{jc}(s)$ for the class-conditional chance of yes. The marginal probability of answer $z$ is $q_j(z)=\sum_c p_c(s)L_{jc}(z\mid s)$. The next mass is $p_c(s)L_{jc}(z\mid s)/q_j(z)$ with $L_{jc}(1\mid s)=r_{jc}(s)$ and $L_{jc}(0\mid s)=1-r_{jc}(s)$.
+
+With $h$ checks left, $V_0(s)=M(s)$. Define $s_{jz}$ by appending the verified answer. For nonempty remaining menus,
+
+$$
+V_h(s)=\max\left\{M(s),\max_{j\notin S}
+\left[-\lambda_j+\sum_{z=0}^1 q_j(z)V_{h-1}(s_{jz})\right]\right\}.
+$$
+
+Stop on equal value or an empty menu. A one-step gain before price is
+
+$$
+g_j=\sum_z\max_c p_c(s)L_{jc}(z\mid s)-M(s)\ge 0.
+$$
+
+The inequality follows by holding the current winner fixed on both branches. Equality holds exactly when that winner still maximizes on both branches, allowing ties. Its odds can still shift. This supplies a strict test for combination value even if every $g_j=0$.
+
+**Two steps.** For a first answer $z$, stop with joint payoff $\max_c p_cL_{jc}(z)$ or choose a distinct remaining $k$ to maximize
+
+$$
+\sum_w\max_c p_c P(z_j=z,z_k=w\mid c,s)-q_j(z)\lambda_k.
+$$
+
+Sum branch maxima, subtract the first price once and compare with stopping. The optimal second question can differ by branch. Q28's signed Walsh interactions concern changes in the winner. The present objective also prices every branch and accounts for damage to existing correct predictions through terminal accuracy.
+
+**Dependence.** Match disjoint fields by decreasing absolute within-class residual correlation on references. For a matched pair use $J_{11,c}=\frac12[(n_{11,c}+1/2)/(n_c+2)+r_{jc}r_{kc}]$. The smoothed marginal rates determine the remaining cells. After observing $j$, update its partner by conditioning this table. Treat blocks as independent given class. This is a partial model for correlated ratings. The independent control retains Q28's product.
+
+**Beyond two.** Try one chain per rival. At each node choose the remaining question with largest absolute rate difference between that rival and the initial winner. Follow the answer favoring the rival and stop on the other answer. If $w_t$ is the probability of reaching depth $t$, $w_0=1$, and $s_t^-$ denotes the exit at that step, the length-$d$ candidate has value
+
+$$
+\sum_{t=1}^d\left[(w_{t-1}-w_t)M(s_t^-)-w_{t-1}\lambda_{j_t}\right]+w_d M(s_d).
+$$
+
+Each candidate gives a feasible model value. The long search compares these with the exact one- and two-step choices, buys one answer and replans. The hard limit of 22 does not imply an exhaustive depth-22 solution. Even an exact solver optimizes a fitted law that can misprice the real answers.
+
+**Measurement.** At $\lambda=.005$ the original split gives $300-.005(2229)=288.855$ for long search and $307-.005(603)=303.985$ for one step. The paired difference is −15.130 correct-equivalent units (95% group bootstrap −27.553 to −2.972). A correct prefix followed by a wrong terminal label is a lost repair only if the original prediction was wrong. Long search lost 17 of 63 such opportunities. Selecting a historical prefix by its true label would leak the answer.
+
+[Plan](adaptive/PLAN.md) · [Findings](adaptive/REPORT.md) · [Scores](adaptive/results.json) · [Policy](../../../tools/rbf-field/adaptive.mjs)
 
 ## How to read a claim
 
