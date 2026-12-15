@@ -255,7 +255,7 @@ RUN --mount=type=bind,from=yubios-sbkeys,target=/run/yubiOS-sbkeys \
       test -s /boot/EFI/yubiOS/keys/PK_null.auth; \
     fi && \
     rm -f /usr/lib/yubiOS/secureboot/*.key /boot/EFI/yubiOS/secureboot/*.key /boot/EFI/yubiOS/keys/*.key && \
-    ! find /usr/lib/yubiOS/secureboot /boot/EFI/yubiOS -name '*.key' | grep -q .
+    test -z "$(find /usr/lib/yubiOS/secureboot /boot/EFI/yubiOS -name '*.key' -print -quit)"
 
 RUN rmdir /run/yubiOS-sbkeys 2>/dev/null || true; \
     find / -xdev -mindepth 1 \( -path /proc -o -path /sys -o -path /dev -o -path /etc/hosts -o -path /etc/resolv.conf -o -path /etc/hostname -o -path /run/systemd/resolve \) -prune -o -exec touch -h -d "@${SOURCE_DATE_EPOCH}" {} + && \
