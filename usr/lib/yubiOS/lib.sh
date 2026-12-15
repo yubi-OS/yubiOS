@@ -33,7 +33,9 @@ detect_fido2_device() {
 wait_for_u2f_hsm() {
   yubiOS_log "Waiting for U2F/HSM... (plug it in now)"
   local attempts=0
-  while ! fido2-token -L 2>/dev/null | grep -q /dev/hidraw; do
+  # grep without -q reads the whole listing: under `set -o pipefail` an early grep -q
+  # exit can SIGPIPE fido2-token and make a present key look absent.
+  while ! fido2-token -L 2>/dev/null | grep /dev/hidraw >/dev/null; do
     sleep 1
     attempts=$((attempts+1))
     [[ $attempts -gt 30 ]] && yubiOS_die "Timed out waiting for U2F/HSM."
@@ -288,4 +290,197 @@ enroll_pam_user() {
   yubiOS_u2f_merge_credential "$target_user" "$line" "$YUBICOS_U2F_KEYS"
   yubiOS_sync_pam_u2f_marker "$YUBICOS_U2F_KEYS"
   yubiOS_log "Done. Test: sudo -u $target_user whoami"
+}
+
+# ── OMN-208/209/210/212 helpers: UART milestones, efivars, signer selection ──
+
+# One greppable milestone line: stdout (journal+console under systemd, the PTY mux
+# during the wizard) and, when writable, the kernel log at <5> so it reaches the
+# UART even with `quiet`. YUBIOS_NO_KMSG=1 keeps unit tests off /dev/kmsg.
+yubiOS_milestone() {
+  local m="[yubiOS] $*"
+  printf '%s\n' "$m"
+  if [[ "${YUBIOS_NO_KMSG:-0}" != 1 && -w "${YUBIOS_KMSG:-/dev/kmsg}" ]]; then
+    printf '<5>%s\n' "$m" > "${YUBIOS_KMSG:-/dev/kmsg}" 2>/dev/null || true
+  fi
+  return 0
+}
+
+# efivarfs files carry a 4-byte attribute header before the variable data.
+yubiOS_efivar_u8() { [[ -r "$1" ]] || return 1; od -An -t u1 -j4 -N1 "$1" 2>/dev/null | tr -d ' \n'; }
+yubiOS_efivar_sha256() { [[ -r "$1" ]] || return 1; tail -c +5 "$1" | sha256sum | awk '{print $1}'; }
+yubiOS_efivar_hex() { [[ -r "$1" ]] || return 1; tail -c +5 "$1" | od -An -tx1 -v | tr -d ' \n'; }
+
+# sha256 of a public key's DER encoding. Prints nothing (and fails) when the key
+# cannot be parsed, so an unreadable key never "matches" another unreadable key.
+_yubiOS_der_fpr() {
+  local hex
+  hex="$(od -An -tx1 -v | tr -d ' \n')"
+  [[ -n "$hex" ]] || return 1
+  printf '%s' "$hex" | sha256sum | awk '{print $1}'
+}
+_yubiOS_pub_fpr_pem() {
+  [[ -s "$1" ]] || return 1
+  openssl pkey -pubin -in "$1" -outform DER 2>/dev/null | _yubiOS_der_fpr
+}
+_yubiOS_pub_fpr_crt() {
+  local pub
+  [[ -s "$1" ]] || return 1
+  pub="$(openssl x509 -in "$1" -noout -pubkey 2>/dev/null)" || return 1
+  [[ -n "$pub" ]] || return 1
+  printf '%s\n' "$pub" | openssl pkey -pubin -outform DER 2>/dev/null | _yubiOS_der_fpr
+}
+
+# Serials of the inserted YubiKeys, one per line (empty when ykman is missing).
+yubiOS_yk_serials() {
+  command -v ykman >/dev/null 2>&1 || return 0
+  ykman list --serials 2>/dev/null | tr -cd '0-9\n' | sed '/^$/d' || true
+}
+
+# RFC 7512 URI for PIV slot 9a (ykcs11 id %01) on the YubiKey with serial $1.
+# The ykcs11 token label is "YubiKey PIV #<serial>"; read it with pkcs11-tool when
+# available so a renamed token still resolves.
+_yubiOS_ykcs11_token_uri() {
+  local s="$1" l=""
+  if command -v pkcs11-tool >/dev/null 2>&1; then
+    l="$(pkcs11-tool --module "${YUBIOS_PKCS11_LIB}" -L 2>/dev/null \
+      | sed -n 's/^[[:space:]]*token label[[:space:]]*:[[:space:]]*//p' | grep -F "#$s" | head -n1 || true)"
+  fi
+  l="${l:-YubiKey PIV #$s}"
+  l="$(printf '%s' "$l" | sed 's/[[:space:]]*$//')"
+  l="${l// /%20}"
+  l="${l//#/%23}"
+  printf 'pkcs11:token=%s;id=%%01;type=private\n' "$l"
+}
+
+# Export PIV slot 9a public key of one YubiKey into $2. $1 = serial, or "" when
+# exactly one key is inserted (plain `ykman piv keys export 9a`).
+yubiOS_export_slot9a() {
+  local serial="$1" out="$2"
+  if [[ -n "$serial" ]]; then
+    ykman --device "$serial" piv keys export 9a "$out" >/dev/null 2>&1
+  else
+    ykman piv keys export 9a "$out" >/dev/null 2>&1
+  fi
+}
+
+# Generic signer picker: prints "<cert>\t<pkcs11-uri>\t<tag>\t<serial>" for the
+# first inserted YubiKey whose slot 9a public key matches one of the candidate
+# certificates ($2...). $1 is a scratch-dir parent. Always a FRESH export.
+yubiOS_select_signer_for() {
+  local parent="$1"; shift
+  local t serials n x pem got c uri tag
+  command -v ykman >/dev/null 2>&1 || return 1
+  t="$(mktemp -d "${parent:-/tmp}/.yk-sel-XXXXXX" 2>/dev/null || mktemp -d)"
+  serials="$(yubiOS_yk_serials)"
+  n="$(printf '%s\n' "$serials" | grep -c . || true)"
+  for x in ${serials:-single}; do
+    pem="$t/$x.pem"
+    if [[ "$n" -gt 1 ]]; then
+      yubiOS_export_slot9a "$x" "$pem" || continue
+      uri="$(_yubiOS_ykcs11_token_uri "$x")"
+    else
+      yubiOS_export_slot9a "" "$pem" || continue
+      uri="${YUBIOS_SB_KEY_URI:-pkcs11:id=%01;type=private}"
+    fi
+    got="$(_yubiOS_pub_fpr_pem "$pem" || true)"
+    [[ -n "$got" ]] || continue
+    for c in "$@"; do
+      [[ -f "$c" ]] || continue
+      [[ "$(_yubiOS_pub_fpr_crt "$c" || true)" == "$got" ]] || continue
+      tag="$(basename "$c" .crt)"
+      printf '%s\t%s\t%s\t%s\n' "$c" "$uri" "$tag" "$([[ "$x" == single ]] && echo "" || echo "$x")"
+      rm -rf "$t"
+      return 0
+    done
+  done
+  rm -rf "$t"
+  return 1
+}
+
+# Pick the db certificate that matches an inserted YubiKey's slot 9a key:
+# $1/db.crt (primary) or $1/db-backup.crt (OMN-210 backup key). Prints
+# "<cert>\t<pkcs11-uri>\t<db|db-backup>". Never trusts a cached slot9a-pub.pem.
+yubiOS_select_db_signer() {
+  local kd="$1" sel
+  sel="$(yubiOS_select_signer_for "$kd" "$kd/db.crt" "$kd/db-backup.crt")" || return 1
+  printf '%s\n' "$sel" | cut -f1-3
+}
+
+# True only when the inserted (single) key's slot 9a public key and certificate $1
+# can both be read and they differ. Unreadable keys are "unknown", not a mismatch.
+yubiOS_slot9a_mismatch() {
+  local t got want rc=1
+  command -v ykman >/dev/null 2>&1 || return 1
+  t="$(mktemp)"
+  if yubiOS_export_slot9a "" "$t"; then
+    got="$(_yubiOS_pub_fpr_pem "$t" || true)"
+    want="$(_yubiOS_pub_fpr_crt "$1" || true)"
+    [[ -n "$got" && -n "$want" && "$got" != "$want" ]] && rc=0
+  fi
+  rm -f "$t"
+  return "$rc"
+}
+
+# True when the DER of certificate $1 appears inside efivar (or plain file) $2.
+yubiOS_cert_in_efivar() {
+  local d v
+  d="$(openssl x509 -in "$1" -outform DER 2>/dev/null | od -An -tx1 -v | tr -d ' \n')"
+  [[ -n "$d" ]] || return 1
+  v="$(yubiOS_efivar_hex "$2")" || return 1
+  [[ "$v" == *"$d"* ]]
+}
+
+# True when the DER of certificate $1 appears anywhere in file $2 (e.g. ESP db.auth).
+yubiOS_cert_in_file() {
+  local d v
+  [[ -r "$2" ]] || return 1
+  d="$(openssl x509 -in "$1" -outform DER 2>/dev/null | od -An -tx1 -v | tr -d ' \n')"
+  [[ -n "$d" ]] || return 1
+  v="$(od -An -tx1 -v "$2" | tr -d ' \n')"
+  [[ "$v" == *"$d"* ]]
+}
+
+# :dev images ship root autologin on the serial getty and boot with plymouth off;
+# :latest (production) does neither. YUBIOS_IMAGE_CHANNEL=dev|production forces it.
+yubiOS_is_dev_image() {
+  local root="${YUBIOS_IMAGE_ROOT:-}" cmdline="${YUBIOS_PROC_CMDLINE:-/proc/cmdline}" f
+  case "${YUBIOS_IMAGE_CHANNEL:-}" in
+    dev) return 0 ;;
+    production) return 1 ;;
+  esac
+  [[ -e "$root/.yubios-dev-image" ]] && return 0
+  [[ -e "$root/etc/systemd/system/serial-getty@ttyS2.service.d/autologin.conf" ]] && return 0
+  for f in "$root"/usr/lib/systemd/system/serial-getty@.service.d/*.conf; do
+    [[ -f "$f" ]] && grep -q -- '--autologin' "$f" 2>/dev/null && return 0
+  done
+  if [[ -r "$cmdline" ]] && tr ' ' '\n' < "$cmdline" | grep -qx 'plymouth.enable=0'; then
+    return 0
+  fi
+  return 1
+}
+
+# Secret output around a recovery-key printout (OMN-209). The enroll.sh PTY mux
+# sees the in-band marker (ordered with the key bytes) and the flag file; on
+# production images it keeps the key off serial consoles, and on "off" it clears
+# the local tty scrollback. Outside the mux, "off" clears the terminal directly.
+yubiOS_secret_flag_path() { printf '%s\n' "${YUBIOS_MUX_SECRET_FLAG:-${YUBIOS_RUN_DIR:-/run/yubiOS}/mux-secret-mode}"; }
+yubiOS_secret_mode() {
+  local flag
+  flag="$(yubiOS_secret_flag_path)"
+  case "${1:-}" in
+    on)
+      mkdir -p "$(dirname "$flag")" 2>/dev/null || true
+      : > "$flag" 2>/dev/null || true
+      printf '\033]777;yubios-secret;on\007'
+      ;;
+    off)
+      printf '\033]777;yubios-secret;off\007'
+      rm -f "$flag" 2>/dev/null || true
+      if [[ "${YUBIOS_MUX_ACTIVE:-0}" != 1 && -t 1 ]]; then
+        printf '\033[H\033[2J\033[3J'
+      fi
+      ;;
+  esac
+  return 0
 }

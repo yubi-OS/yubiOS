@@ -15,6 +15,20 @@
 #   5. Verifies the installed ESP contains the target-architecture EFI loader & UKI (PE Machine 0x8664 vs 0xaa64)
 #   6. Signs the installed EFI loaders & UKI on the ESP with U2F/HSM PIV slot 9a
 #   7. Writes board `u-boot-rockchip.bin` at sector 64 of $SD_DEVICE (Rockchip ARM64 boards only)
+#
+# Environment knobs added for self-service media (OMN-213, ADR-036):
+#   FLASH_SB_KEY_STAGING=ci|owner-setup-mode
+#       ci (default): copy the image's CI-staged PK/KEK/db/PK_null .auth files to the ESP
+#       (current rock1 behaviour). owner-setup-mode: stage no Secure Boot variables at all,
+#       so first boot stays in SetupMode=1 and enroll-sb.sh mints PK/KEK/db from the
+#       owner's PIV slot 9a. scripts/build-board-sd-image.sh always uses owner-setup-mode.
+#   FLASH_CONTAINERS_DIR=<dir>   disk-backed podman storage bound onto /var/lib/containers
+#       (hosted runners and laptops without /mnt/extended; avoids the 12 GiB /dev/shm image).
+#   FLASH_WORK_BASE=<dir>        work/tmp directory base used with FLASH_CONTAINERS_DIR.
+#   FLASH_HOST_UNAME_OVERRIDE=<uname -m>  declare the host arch (qemu-user binfmt builds).
+#   FLASH_EXPECT_CHANNEL=any|production|dev  refuse an image from the other channel.
+# CI-signed loaders are verified with db.crt read from the image (CI_DB_CRT), never with
+# the CI private key; any *.key file found in the image's secureboot directory is skipped.
 
 set -euo pipefail
 
@@ -212,12 +226,46 @@ OS_IMAGE="${FLASH_OS_IMAGE:-docker.io/0mniteck/yubios:dev}"
 SIGNKEY="${FLASH_SIGNKEY:-test}"
 SIGN_WITH_U2F_HSM="${FLASH_SIGN_WITH_U2F_HSM:-false}"
 PIV_TOUCH_OVERRIDE="${FLASH_PIV_TOUCH_POLICY:-auto}"
+SB_KEY_STAGING="${FLASH_SB_KEY_STAGING:-ci}"
+EXPECT_CHANNEL="${FLASH_EXPECT_CHANNEL:-any}"
+CONTAINERS_DIR="${FLASH_CONTAINERS_DIR:-}"
 
 resolve_board_target_spec "$BOARD"
 
 HOST_UNAME_M="${FLASH_HOST_UNAME_OVERRIDE:-$(uname -m)}"
-if [ "$HOST_UNAME_M" != "$TARGET_UNAME_M" ]; then
-  die "REFUSING: BOARD=$BOARD targets $TARGET_UNAME_M ($TARGET_OCI_ARCH), but runner host architecture is $HOST_UNAME_M"
+
+validate_flash_config() {
+  case "$SB_KEY_STAGING" in
+    ci|owner-setup-mode) ;;
+    *) die "FLASH_SB_KEY_STAGING must be ci or owner-setup-mode (got '$SB_KEY_STAGING')" ;;
+  esac
+  if [ "$SB_KEY_STAGING" = "owner-setup-mode" ] && [ "$SIGN_WITH_U2F_HSM" = "true" ]; then
+    die "REFUSING: owner-setup-mode media must not be pre-signed or key-staged with a flash-time U2F/HSM (the owner enrolls at first boot)"
+  fi
+  case "$EXPECT_CHANNEL" in
+    any|production|dev) ;;
+    *) die "FLASH_EXPECT_CHANNEL must be any, production or dev (got '$EXPECT_CHANNEL')" ;;
+  esac
+  if [ -n "$CONTAINERS_DIR" ]; then
+    case "$CONTAINERS_DIR" in
+      /*) ;;
+      *) die "FLASH_CONTAINERS_DIR must be an absolute path (got '$CONTAINERS_DIR')" ;;
+    esac
+    case "$CONTAINERS_DIR" in
+      /|/var/lib/containers|/var/lib/containers/*) die "FLASH_CONTAINERS_DIR must not be / or /var/lib/containers itself" ;;
+    esac
+  fi
+  if [ "$HOST_UNAME_M" != "$TARGET_UNAME_M" ]; then
+    die "REFUSING: BOARD=$BOARD targets $TARGET_UNAME_M ($TARGET_OCI_ARCH), but runner host architecture is $HOST_UNAME_M"
+  fi
+}
+
+validate_flash_config
+
+if [ "${1:-}" = "--check-config" ]; then
+  printf 'BOARD=%s\nTARGET_UNAME_M=%s\nHOST_UNAME_M=%s\nSB_KEY_STAGING=%s\nEXPECT_CHANNEL=%s\nCONTAINERS_DIR=%s\nSIGN_WITH_U2F_HSM=%s\n' \
+    "$BOARD" "$TARGET_UNAME_M" "$HOST_UNAME_M" "$SB_KEY_STAGING" "$EXPECT_CHANNEL" "${CONTAINERS_DIR:-<none>}" "$SIGN_WITH_U2F_HSM"
+  exit 0
 fi
 
 if [ "$PIV_TOUCH_OVERRIDE" = "auto" ] || [ -z "$PIV_TOUCH_OVERRIDE" ]; then
@@ -230,7 +278,12 @@ else
   PIV_TOUCH_POLICY="$PIV_TOUCH_OVERRIDE"
 fi
 
-if mountpoint -q /mnt/extended 2>/dev/null; then
+USE_BIND_CONTAINERS=0
+if [ -n "$CONTAINERS_DIR" ]; then
+  WORK_BASE="${FLASH_WORK_BASE:-/var/tmp}"
+  USE_RAM_CONTAINERS=0
+  USE_BIND_CONTAINERS=1
+elif mountpoint -q /mnt/extended 2>/dev/null; then
   WORK_BASE="/var/tmp"
   USE_RAM_CONTAINERS=0
 else
@@ -252,7 +305,7 @@ THROTTLE=(nice -n 19 ionice -c2 -n7)
 cleanup() {
   set +e
   sudo umount -R "$MNT_DIR" 2>/dev/null || true
-  if [ "$USE_RAM_CONTAINERS" = "1" ] && mountpoint -q /var/lib/containers; then
+  if { [ "$USE_RAM_CONTAINERS" = "1" ] || [ "$USE_BIND_CONTAINERS" = "1" ]; } && mountpoint -q /var/lib/containers; then
     sudo umount -l /var/lib/containers 2>/dev/null || true
   fi
   if [ -n "${PODMAN_LOOP:-}" ]; then
@@ -265,7 +318,7 @@ trap cleanup EXIT
 sudo rm -rf "$WORK_DIR"
 mkdir -p "$WORK_DIR" "$TMPDIR" "$KEY_DIR" "$FW_DIR"
 
-log "Configuration: BOARD=$BOARD TARGET_OCI_ARCH=$TARGET_OCI_ARCH DPS_ROOT_PART_UUID=$DPS_ROOT_PART_UUID SD_DEVICE=$SD_DEVICE SIGNKEY=$SIGNKEY PIV_TOUCH_POLICY=$PIV_TOUCH_POLICY OS_IMAGE=$OS_IMAGE WORK_DIR=$WORK_DIR"
+log "Configuration: BOARD=$BOARD TARGET_OCI_ARCH=$TARGET_OCI_ARCH DPS_ROOT_PART_UUID=$DPS_ROOT_PART_UUID SD_DEVICE=$SD_DEVICE SIGNKEY=$SIGNKEY PIV_TOUCH_POLICY=$PIV_TOUCH_POLICY OS_IMAGE=$OS_IMAGE WORK_DIR=$WORK_DIR SB_KEY_STAGING=$SB_KEY_STAGING EXPECT_CHANNEL=$EXPECT_CHANNEL"
 
 # ---------------------------------------------------------------------------
 # Stage 1: Preflight & host safety guards
@@ -297,7 +350,9 @@ guard_block_device() {
       die "REFUSING: $dev backs a mounted host filesystem ($mnt on $src)"
     fi
   done
-  for part in "${dev}"* ; do
+  # Only this disk and its own partitions: a "${dev}"* glob on /dev/loop1 would also match
+  # /dev/loop10..19 (snap mounts on a laptop) and unmount them.
+  for part in $(lsblk -lnpo NAME "$dev" 2>/dev/null); do
     [ -b "$part" ] || continue
     if findmnt -rn -S "$part" >/dev/null 2>&1; then
       sudo umount "$part" || true
@@ -538,7 +593,11 @@ sign_efi_binary() {
 # ---------------------------------------------------------------------------
 # Stage 3: Prepare Container Storage & Pull Target-Architecture Images
 # ---------------------------------------------------------------------------
-if [ "$USE_RAM_CONTAINERS" = "1" ]; then
+if [ "$USE_BIND_CONTAINERS" = "1" ]; then
+  log "Stage 3: Binding $CONTAINERS_DIR onto /var/lib/containers (disk-backed podman storage, no RAM image)"
+  sudo mkdir -p "$CONTAINERS_DIR" /var/lib/containers
+  sudo mount --bind "$CONTAINERS_DIR" /var/lib/containers
+elif [ "$USE_RAM_CONTAINERS" = "1" ]; then
   log "Stage 3: Mounting 12 GiB ext4-in-RAM (/dev/shm) onto /var/lib/containers"
   sudo rm -f "$PODMAN_RAM_IMG"
   truncate -s 12G "$PODMAN_RAM_IMG"
@@ -578,6 +637,30 @@ PULLED_OCI_ARCH="$(sudo podman image inspect "$OS_IMAGE" --format '{{.Architectu
 echo "Resolved OS image: $RESOLVED_OS (Architecture=$PULLED_OCI_ARCH, expected=$TARGET_OCI_ARCH)"
 [ "$PULLED_OCI_ARCH" = "$TARGET_OCI_ARCH" ] \
   || die "REFUSING to wipe $SD_DEVICE: pulled $OS_IMAGE has Architecture=$PULLED_OCI_ARCH, expected $TARGET_OCI_ARCH for BOARD=$BOARD"
+
+# Image channel (OMN-209): :dev carries the yubiOS.image.kind=dev-test label (root autologin,
+# swu2f); :latest is the production channel. The label decides; the tag is reported alongside.
+IMAGE_KIND="$(sudo podman image inspect "$OS_IMAGE" --format '{{ index .Labels "yubiOS.image.kind" }}' 2>/dev/null || true)"
+case "$IMAGE_KIND" in
+  dev-test) IMAGE_CHANNEL="dev" ;;
+  *) IMAGE_CHANNEL="production" ;;
+esac
+case "$OS_IMAGE" in
+  *:latest) IMAGE_TAG_LABEL=":latest" ;;
+  *:dev) IMAGE_TAG_LABEL=":dev" ;;
+  *@sha256:*) IMAGE_TAG_LABEL="digest" ;;
+  *) IMAGE_TAG_LABEL=":${OS_IMAGE##*:}" ;;
+esac
+log "[yubiOS] FLASH_IMAGE_CHANNEL=${IMAGE_CHANNEL} tag=${IMAGE_TAG_LABEL} kind=${IMAGE_KIND:-none} image=${RESOLVED_OS}"
+echo "[yubiOS] FLASH_IMAGE_CHANNEL=${IMAGE_CHANNEL} (production means :latest, dev means :dev)"
+if [ "$EXPECT_CHANNEL" != "any" ] && [ "$EXPECT_CHANNEL" != "$IMAGE_CHANNEL" ]; then
+  die "REFUSING to wipe $SD_DEVICE: FLASH_EXPECT_CHANNEL=$EXPECT_CHANNEL but $OS_IMAGE is the $IMAGE_CHANNEL channel"
+fi
+if [ "$IMAGE_CHANNEL" = "production" ]; then
+  sudo podman run --rm --entrypoint /bin/sh "$RESOLVED_OS" -c \
+    '! grep -rqs -- --autologin /usr/lib/systemd/system/serial-getty@.service.d /usr/lib/systemd/system/getty@.service.d && ! command -v passless >/dev/null 2>&1' \
+    || die "REFUSING to wipe $SD_DEVICE: production-channel image carries a root autologin drop-in or the swu2f authenticator"
+fi
 
 pull_board_firmware() {
   local b="$1"
@@ -723,13 +806,34 @@ EOF
   echo "Verified installed composefs digest: $cd_digest"
 
   sudo mkdir -p "$MNT_DIR/boot/EFI/yubiOS/secureboot" "$MNT_DIR/boot/EFI/yubiOS/keys" "$MNT_DIR/boot/EFI/yubiOS/firmware"
-  sudo podman run --rm --entrypoint /bin/sh "$RESOLVED_OS" -c 'if [ -d /usr/lib/yubiOS/secureboot ]; then tar -C /usr/lib/yubiOS/secureboot -cf - .; fi' \
-    | sudo tar -C "$MNT_DIR/boot/EFI/yubiOS/secureboot" --no-same-owner --no-same-permissions -xf -
-  sudo rm -f "$MNT_DIR/boot/EFI/yubiOS/secureboot/ci-sb-db.key" 2>/dev/null || true
-  sudo cp -f "$MNT_DIR/boot/EFI/yubiOS/secureboot/"* "$MNT_DIR/boot/EFI/yubiOS/keys/"
-  sudo test -s "$MNT_DIR/boot/EFI/yubiOS/secureboot/PK.auth" || die "PK.auth missing on ESP"
-  sudo test -s "$MNT_DIR/boot/EFI/yubiOS/secureboot/PK_null.auth" || die "PK_null.auth missing on ESP"
-  sudo test -s "$MNT_DIR/boot/EFI/yubiOS/keys/PK_null.auth" || die "keys/PK_null.auth missing on ESP"
+  # CI db certificate (public) for sbverify of the CI-signed loaders, read straight from the
+  # image. The CI private key is never read, copied or needed here.
+  CI_DB_CRT="$WORK_DIR/ci-db.crt"
+  # shellcheck disable=SC2024  # $WORK_DIR is owned by the invoking user; only podman needs root
+  sudo podman run --rm --entrypoint /bin/cat "$RESOLVED_OS" /usr/lib/yubiOS/secureboot/db.crt > "$CI_DB_CRT" \
+    || die "image has no /usr/lib/yubiOS/secureboot/db.crt to verify the CI-signed loaders"
+  openssl x509 -in "$CI_DB_CRT" -noout -subject -fingerprint -sha256 \
+    || die "image /usr/lib/yubiOS/secureboot/db.crt is not a PEM X.509 certificate"
+  if [ "$SB_KEY_STAGING" = "ci" ]; then
+    sudo podman run --rm --entrypoint /bin/sh "$RESOLVED_OS" -c 'if [ -d /usr/lib/yubiOS/secureboot ]; then tar -C /usr/lib/yubiOS/secureboot --exclude="*.key" -cf - .; fi' \
+      | sudo tar -C "$MNT_DIR/boot/EFI/yubiOS/secureboot" --no-same-owner --no-same-permissions -xf -
+    sudo rm -f "$MNT_DIR/boot/EFI/yubiOS/secureboot/"*.key 2>/dev/null || true
+    sudo cp -f "$MNT_DIR/boot/EFI/yubiOS/secureboot/"* "$MNT_DIR/boot/EFI/yubiOS/keys/"
+    sudo test -s "$MNT_DIR/boot/EFI/yubiOS/secureboot/PK.auth" || die "PK.auth missing on ESP"
+    sudo test -s "$MNT_DIR/boot/EFI/yubiOS/secureboot/PK_null.auth" || die "PK_null.auth missing on ESP"
+    sudo test -s "$MNT_DIR/boot/EFI/yubiOS/keys/PK_null.auth" || die "keys/PK_null.auth missing on ESP"
+  else
+    log "owner-setup-mode: staging no Secure Boot variables; first boot stays in SetupMode=1 and enrolls from the owner's PIV slot 9a"
+    # bootc may carry the image's /boot/EFI/yubiOS copies onto the ESP: remove every variable payload.
+    while IFS= read -r -d '' stale; do
+      echo "owner-setup-mode: removing $stale"
+      sudo rm -f "$stale"
+    done < <(sudo find "$MNT_DIR/boot/EFI/yubiOS" -type f \( -name '*.auth' -o -name '*.esl' -o -name '*.key' -o -name '*.crt' -o -name '*.cer' \) -print0)
+    if sudo find "$MNT_DIR/boot/EFI/yubiOS" -type f \( -name '*.auth' -o -name '*.esl' -o -name '*.key' \) | grep -q .; then
+      die "owner-setup-mode: Secure Boot key material is still present on the ESP"
+    fi
+    printf 'owner-setup-mode\n' | sudo tee "$MNT_DIR/boot/EFI/yubiOS/KEY_STAGING" >/dev/null
+  fi
 
   # systemd-boot drivers (EFI/systemd/drivers/*<arch>.efi): yubios-ima-mokvar installs the
   # LINUX_EFI_MOK_VARIABLE_TABLE that puts the IMA CA into .machine. bootc install does not copy
@@ -776,10 +880,10 @@ EOF
       sign_efi_binary "$efi_file"
     done < <(sudo find "$MNT_DIR/boot/EFI" -type f \( -iname '*.efi' \) -print0)
   else
-    log "Verifying CI-signed EFI loaders & UKIs on $p1 against image db.crt"
+    log "Verifying CI-signed EFI loaders & UKIs on $p1 against the image db.crt ($CI_DB_CRT)"
     while IFS= read -r -d '' efi_file; do
       echo "Verifying CI signature on $efi_file..."
-      sudo sbverify --cert "$MNT_DIR/boot/EFI/yubiOS/secureboot/db.crt" "$efi_file"
+      sudo sbverify --cert "$CI_DB_CRT" "$efi_file"
     done < <(sudo find "$MNT_DIR/boot/EFI" -type f \( -iname '*.efi' \) -print0)
   fi
 
@@ -849,7 +953,7 @@ EOF_ORIG
 
 provision_sd_directly "$SD_DEVICE" "$BOARD"
 
-if [ "$USE_RAM_CONTAINERS" = "1" ] && mountpoint -q /var/lib/containers; then
+if { [ "$USE_RAM_CONTAINERS" = "1" ] || [ "$USE_BIND_CONTAINERS" = "1" ]; } && mountpoint -q /var/lib/containers; then
   sudo umount -l /var/lib/containers 2>/dev/null || true
 fi
 if [ -n "${PODMAN_LOOP:-}" ]; then
@@ -858,4 +962,4 @@ if [ -n "${PODMAN_LOOP:-}" ]; then
 fi
 sudo rm -f "$PODMAN_RAM_IMG"
 
-log "COMPLETE: flash-device-e2e ($BOARD -> $SD_DEVICE) finished successfully."
+log "COMPLETE: flash-device-e2e ($BOARD -> $SD_DEVICE, key staging $SB_KEY_STAGING, channel $IMAGE_CHANNEL) finished successfully."

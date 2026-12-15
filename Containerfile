@@ -8,8 +8,10 @@
 # tracked by .github/workflows/fetch-fedora-bootc-manifest.yml and recorded in
 # PINNED.md; the FROM carries only the immutable OCI index digest so there is a
 # single source of identity (no tag+digest ambiguity for Build Policy/tooling).
-# quay.io/fedora/fedora-bootc:45 (org.opencontainers.image.version=45.20261212.0)
-FROM quay.io/fedora/fedora-bootc@sha256:9d63be4f21bfe519d2904c51307b41ba267b93a98b31c7eb4ccc26d6db6004a9 AS rootfs_prep
+# 45, verified live 2026-12-14: quay.io :45 resolves to this OCI index (HTTP 200); the
+# previous pin sha256:9d63be4f... was rotated off :45 and garbage-collected (HTTP 404).
+# quay.io/fedora/fedora-bootc:45 (org.opencontainers.image.version=45.20261213.0)
+FROM quay.io/fedora/fedora-bootc@sha256:ef0ad199732856bdd634bcca5e41ef3ae44ce796fba6a64359813ab4338746b2 AS rootfs_prep
 
 # BuildKit also consumes this special argument for OCI timestamps. Declaring it
 # makes the same canonical epoch visible to package/build tools in RUN steps.
@@ -23,6 +25,9 @@ ARG SOURCE_DATE_EPOCH
 # pam-u2f:         PAM module for FIDO2/U2F; requires >= 1.3.1 (CVE-2025-23013)
 #                  Source: https://www.yubico.com/support/security-advisories/ysa-2025-01/
 # pcsc-lite:       PC/SC daemon; needed for PIV/CCID interface
+# audit:           auditd, the unicast kernel-audit consumer for audit=1 (ADR-035); keeps
+#                  audit records off printk and the serial console
+# mmc-utils:       mmc CLI; yubiOS-rotpk-preflight reads the eMMC RPMB write counter
 # Fedora 45's DNF5 emits mutable cache, log, repository countme, and
 # transaction-history state;
 # package scriptlets also refresh ldconfig's regenerable auxiliary cache in
@@ -58,6 +63,8 @@ RUN dnf -y --setopt=history_record=false --setopt=install_weak_deps=False \
       sbsigntools \
       keyutils \
       attr \
+      audit \
+      mmc-utils \
       systemd-boot-unsigned \
       systemd-ukify \
       ostree \
@@ -324,6 +331,14 @@ RUN ln -sf /usr/lib/yubiOS/enroll.sh              /usr/bin/yubiOS-enroll       &
     ln -sf /usr/lib/yubiOS/enroll-homed-wrapper.sh /usr/bin/yubiOS-enroll-homed && \
     ln -sf /usr/lib/yubiOS/uki/uki-sync-and-sign.sh /usr/bin/yubiOS-uki-sync && \
     ln -sf /usr/lib/yubiOS/system-trust-status.sh   /usr/bin/yubiOS-trust-status && \
+    ln -sf /usr/lib/yubiOS/rotpk-preflight.sh       /usr/bin/yubiOS-rotpk-preflight && \
+    ln -sf /usr/lib/yubiOS/enroll-rpmb.sh           /usr/bin/yubiOS-enroll-rpmb && \
+    ln -sf /usr/lib/yubiOS/enroll-backup.sh         /usr/bin/yubiOS-enroll-backup && \
+    ln -sf /usr/lib/yubiOS/verify-backup.sh         /usr/bin/yubiOS-verify-backup && \
+    ln -sf /usr/lib/yubiOS/verify-sb-lockdown.sh    /usr/bin/yubiOS-verify-sb-lockdown && \
+    ln -sf /usr/lib/yubiOS/verify-sb-lockdown.sh    /usr/bin/yubiOS-verify-sb && \
+    ln -sf /usr/lib/yubiOS/yubios-upgrade.sh        /usr/bin/yubiOS-upgrade && \
+    ln -sf /usr/lib/yubiOS/usr-txn.sh               /usr/bin/yubiOS-usr-txn && \
     if [ ! -e /usr/lib64/libykcs11.so ] && [ -e /usr/lib64/libykcs11.so.2 ]; then \
       ln -sf libykcs11.so.2 /usr/lib64/libykcs11.so; \
     fi
@@ -380,6 +395,9 @@ RUN systemctl preset-all && \
     ln -sf ../yubiOS-lvm-usr-overlay.service /usr/lib/systemd/system/multi-user.target.wants/yubiOS-lvm-usr-overlay.service && \
     ln -sf ../yubiOS-uki-resign.path /usr/lib/systemd/system/multi-user.target.wants/yubiOS-uki-resign.path && \
     ln -sf ../yubiOS-ostree-composefs-sync.service /usr/lib/systemd/system/multi-user.target.wants/yubiOS-ostree-composefs-sync.service && \
+    systemctl enable auditd.service && \
+    ln -sf ../yubiOS-verify-sb-lockdown.service /usr/lib/systemd/system/multi-user.target.wants/yubiOS-verify-sb-lockdown.service && \
+    ln -sf ../yubiOS-rotpk-preflight.service /usr/lib/systemd/system/multi-user.target.wants/yubiOS-rotpk-preflight.service && \
     mkdir -p /usr/lib/systemd/user/default.target.wants && \
     ln -sf ../yubiOS-ssh-stub-import.service /usr/lib/systemd/user/default.target.wants/yubiOS-ssh-stub-import.service && \
     rm -f /etc/systemd/system/yubios-uki-install.service && \
@@ -427,6 +445,7 @@ RUN for d in /usr/lib/systemd /usr/lib/yubiOS /usr/lib/pam.d /usr/lib/dracut /us
       /usr/lib/systemd/user /etc/systemd /etc/pam.d /etc/kernel /etc/yubico; do \
       if [ -e "$d" ]; then chmod -R go-w "$d"; fi; \
     done && \
+    find /usr/lib/systemd/user -xdev -type f -name 'yubiOS-*.conf' -exec chmod 0644 {} + && \
     test -z "$(find /usr/lib/systemd /usr/lib/yubiOS /etc/systemd -xdev ! -type l -perm /022 -print -quit)" && \
     touch -d "@${SOURCE_DATE_EPOCH:-1700000000}" /usr/lib/clock-epoch && \
     test -f /usr/lib/clock-epoch
@@ -529,6 +548,26 @@ RUN case "$(uname -m)" in \
     ! test -e /etc/machine-id && \
     ! test -e /var/lib/systemd/random-seed
 
+# ── Secure Boot build key hand-off (Recon 2 F1) ────────────────────────────
+# ci-sb-db.key signed systemd-boot and the EFI drivers above and still has to sign the UKI
+# below, but it must never ship in :latest, :dev or :assured. The `sbkeys` stage carries the
+# staged Secure Boot material out of rootfs_prep as a build-only context: the UKI stages
+# bind-mount it, Containerfile.dev / Containerfile.assured receive it through the
+# yubios-sbkeys named context (yubiOS-bake.hcl _yubios-sbkeys), and no exported image
+# contains it.
+FROM scratch AS sbkeys
+COPY --from=rootfs_prep /usr/lib/yubiOS/secureboot/ /
+
+FROM rootfs_prep AS rootfs_sealed
+ARG SOURCE_DATE_EPOCH
+# Purge every private key after build-time EFI signing and before the mtime clamp and the
+# rootfs flatten; fail the build if one survives.
+RUN rm -f /usr/lib/yubiOS/secureboot/*.key /boot/EFI/yubiOS/secureboot/*.key /boot/EFI/yubiOS/keys/*.key && \
+    ! find /usr/lib/yubiOS/secureboot -name '*.key' | grep -q . && \
+    ! find /boot/EFI/yubiOS -name '*.key' | grep -q . && \
+    test -s /usr/lib/yubiOS/secureboot/db.crt && \
+    test -s /usr/lib/yubiOS/secureboot/PK.auth
+
 # Reproducibility: run Fedora add-determinism (add-det, keszybz/add-determinism) if present to
 # clamp residual .pyc/.gz/.zip/.ar metadata before normalizing all file mtimes to SOURCE_DATE_EPOCH.
 RUN if command -v add-det >/dev/null 2>&1; then \
@@ -543,7 +582,7 @@ RUN if command -v add-det >/dev/null 2>&1; then \
 # (containers/composefs-rs#132, verified by ci_test_uki-composefs-matrix.yml Path V8).
 FROM scratch AS rootfs
 # hadolint ignore=DL3067
-COPY --from=rootfs_prep / /
+COPY --from=rootfs_sealed / /
 LABEL containers.bootc="1" ostree.bootable="true"
 CMD ["/sbin/init"]
 
@@ -556,13 +595,16 @@ CMD ["/sbin/init"]
 # of a BLS kernel entry. bootc container ukify refuses the active root
 # ("Cannot operate on active root filesystem"), so the UKI is built from a
 # read-only bind mount of the rootfs stage, as in bootc's sealed-image recipe.
+# The db signing key comes from the build-only `sbkeys` stage (never from the rootfs).
 # Pin /out and /out/${kver}.efi mtimes to SOURCE_DATE_EPOCH so the COPY-only
 # top layer (layer[1]) is deterministic without a final FROM scratch squash.
 FROM rootfs AS uki
 ARG SOURCE_DATE_EPOCH
-RUN --mount=type=bind,from=rootfs,target=/target set -- /target/usr/lib/modules/*/ && \
+RUN --mount=type=bind,from=rootfs,target=/target --mount=type=bind,from=sbkeys,target=/run/yubiOS-sbkeys \
+    set -- /target/usr/lib/modules/*/ && \
     kver="$(basename "$1")" && \
     mkdir -p /out && \
+    ! find /target/usr/lib/yubiOS/secureboot /target/boot/EFI/yubiOS -name '*.key' | grep -q . && \
     set -- --splash /target/usr/share/yubiOS/splash/yubios-owner-orbit.bmp --output "/out/${kver}.efi" && \
     if [ "$(uname -m)" = "aarch64" ]; then \
       rk3399_dtb="/target/usr/lib/modules/${kver}/dtb/rockchip/rk3399-rockpro64.dtb" && \
@@ -572,10 +614,10 @@ RUN --mount=type=bind,from=rootfs,target=/target set -- /target/usr/lib/modules/
       set -- --devicetree-auto="$rk3399_dtb" --devicetree-auto="$rk3588_dtb" "$@"; \
     fi && \
     bootc container ukify --rootfs /target -- "$@" && \
-    if [ -f /target/usr/lib/yubiOS/secureboot/ci-sb-db.key ] && [ -f /target/usr/lib/yubiOS/secureboot/db.crt ]; then \
+    if [ -f /run/yubiOS-sbkeys/ci-sb-db.key ] && [ -f /run/yubiOS-sbkeys/db.crt ]; then \
       LD_PRELOAD=/target/usr/lib/yubiOS/uki/libfaketime_sb.so sbsign \
-        --key /target/usr/lib/yubiOS/secureboot/ci-sb-db.key \
-        --cert /target/usr/lib/yubiOS/secureboot/db.crt \
+        --key /run/yubiOS-sbkeys/ci-sb-db.key \
+        --cert /run/yubiOS-sbkeys/db.crt \
         --output "/out/${kver}.efi.signed" "/out/${kver}.efi" && \
       mv -f "/out/${kver}.efi.signed" "/out/${kver}.efi" && \
       sbverify --cert /target/usr/lib/yubiOS/secureboot/db.crt "/out/${kver}.efi"; \

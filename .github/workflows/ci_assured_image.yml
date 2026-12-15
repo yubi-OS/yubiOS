@@ -1,32 +1,31 @@
 name: yubiOS assured cloud node image (vTPM + StrongBox Pair Quorum)
 
-# Builds the swu2f-enabled TEST image (Containerfile.dev, on top of the same
-# base as production) and publishes it to docker.io/0mniteck/yubios under the
-# `dev` / `dev-<sha>` tags — a distinct namespace from `latest`/`<sha>`, per
-# ADR-026 (extends the per-artifact tag scheme from ADR-022).
+# Builds the Cloud Assured Node image (Containerfile.assured on top of the
+# production yubios-base) for linux/amd64 + linux/arm64 and, on dispatch with
+# Docker_push, publishes it to docker.io/0mniteck/yubios under the `assured` /
+# `assured-<sha>` tags: a namespace distinct from `latest`/`<sha>` and from the
+# TEST-only `dev`/`dev-<sha>` (ADR-022, ADR-026).
 #
-# Purpose: give ci_test-vm.yml's vm-e2e job (bcvk on rock1, self-hosted ARM64)
-# a real, pullable yubiOS image so the LUKS2-FIDO2 + systemd-homed + enrollment
-# boot legs actually run instead of loud-skipping for lack of an image.
-#
-# TEST-ONLY: this image ships `passless`, a software FIDO2 authenticator, AND a
-# serial/tty getty with ROOT AUTOLOGIN so CI can drive the guest over the serial
-# console when SSH is not reachable -- the fTPM chain in ci_test-vm.yml's
-# ftpm-qemu job boots under U-Boot, where bcvk's SSH credential karg never
-# applies. Root autologin is a total local-access bypass of pam_u2f (ADR-003).
-# NEVER treat `dev`/`dev-<sha>` as production-equivalent to `latest`. Never
-# wire this workflow's output into yubiOS-ci.yml's production push path.
+# The assured node is headless (multi-user.target, gdm masked) and runs
+# yubiOS-attestd in cloud-vtpm role, bridged to a 2-of-2 Local StrongBox Pair
+# quorum. It never ships passless (swu2f) or console root autologin, and it never
+# ships the CI Secure Boot signing key: the UKI is signed from the build-only
+# yubios-sbkeys context (yubiOS-bake.hcl _yubios-sbkeys).
 #
 # Same rootless-Docker-in-Docker pattern as yubiOS-ci.yml (ADR-014): dind on
-# dhi.io's hardened base, with the production->dev dependency, strict
-# yubiOS.rego policy, tags, and outputs defined in yubiOS-bake.hcl.
+# dhi.io's hardened base, with the production->assured dependency, strict
+# yubiOS.rego policy (including the digest-pinned SBOM generator, OMN-219), tags,
+# and outputs defined in yubiOS-bake.hcl. The published index is cosign-signed
+# with the OMN-157 local key and verified by digest.
 
 on:
   pull_request:
     branches: [main]
     paths:
+      - 'Containerfile'
       - 'Containerfile.assured'
       - 'yubiOS-bake.hcl'
+      - 'yubiOS.rego'
       - '.github/workflows/ci_assured_image.yml'
       - 'usr/lib/yubiOS/attest/**'
   workflow_dispatch:
@@ -347,6 +346,8 @@ jobs:
   merge-manifest:
     needs: build
     if: github.event_name == 'workflow_dispatch' && inputs.Docker_push == true
+    outputs:
+      digest: ${{ steps.resolve.outputs.DIGEST }}
     runs-on: ubuntu-26.04
     permissions:
       contents: read
@@ -495,7 +496,7 @@ jobs:
           jq -e . sbom.json
           jq -e . provenance.json
 
-      - name: cosign sign (keyless OIDC, GitHub Actions)
+      - name: cosign sign (OMN-157 local key, digest-pinned ref)
         env:
           IMAGE_REF: 0mniteck/yubios:assured-${{ github.sha }}@${{ steps.resolve.outputs.DIGEST }}
           COSIGN_PASSWORD: ''
@@ -533,10 +534,18 @@ jobs:
       - name: Verify published image attestations + cosign signature
         env:
           IMAGE_TAG: 0mniteck/yubios:assured-${{ github.sha }}
+          IMAGE_DIGEST: ${{ needs.merge-manifest.outputs.digest }}
           WORKFLOW_FILE: ci_assured_image.yml
         run: |
+          set -euo pipefail
+          # Verify the exact index that merge-manifest signed, never the mutable tag.
+          case "$IMAGE_DIGEST" in
+            sha256:*) ;;
+            *) echo "::error::merge-manifest did not export a digest (got '$IMAGE_DIGEST')" >&2; exit 1 ;;
+          esac
           WORKFLOW_FILES="${WORKFLOW_FILE%.yml}" \
-            IMAGE_REF="${IMAGE_TAG}" \
+            COSIGN_REQUIRE_DIGEST=1 \
+            IMAGE_REF="${IMAGE_TAG}@${IMAGE_DIGEST}" \
             bash tests/verify-oci-attestations.sh
 
   ci-callback:

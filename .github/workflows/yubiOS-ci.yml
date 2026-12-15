@@ -70,6 +70,11 @@ on:
         required: false
         default: 'docker.io/0mniteck/yubios:dev'
         type: string
+      release_tag:
+        description: 'Beta release-gate mode (OMN-215): tag being cut, e.g. v0.9.0-beta.1. Empty = offline repo-level gates only.'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: read
@@ -140,9 +145,28 @@ jobs:
       - name: Install test dependencies
         run: |
           apt-get update -qq
-          apt-get install -y -qq bats python3 util-linux
+          apt-get install -y -qq bats jq python3 python3-yaml util-linux
       - name: Run unit tests (${{ matrix.arch }})
         run: bats tests/unit/
+      - name: "Beta release gates (OMN-215): verify-beta-gates.py"
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          args=(--offline --json "beta-gates-${{ matrix.arch }}.json")
+          if [ -n "${RELEASE_TAG}" ]; then
+            args+=(--release-tag "${RELEASE_TAG}" --sha "${GITHUB_SHA}")
+          fi
+          python3 scripts/verify-beta-gates.py "${args[@]}"
+      - name: Upload Beta gate report (${{ matrix.arch }})
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2: see PINNED.md
+        with:
+          name: beta-gates-${{ matrix.arch }}
+          path: beta-gates-${{ matrix.arch }}.json
+          if-no-files-found: warn
+          retention-days: 30
 
   mkosi:
     strategy:

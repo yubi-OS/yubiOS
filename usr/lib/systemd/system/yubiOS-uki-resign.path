@@ -1,11 +1,16 @@
 [Unit]
-Description=Watch /usr/lib/modules and /boot/EFI/Linux for kernel or UKI updates (ADR-034)
+Description=Watch kernel modules, ESP UKIs and bootc deployments for UKI updates (ADR-034, OMN-212)
 Documentation=https://github.com/yubi-OS/yubiOS/blob/main/docs/ADR.md#adr-034
 After=local-fs.target yubiOS-lvm-usr-overlay.service
 
 [Path]
+# inotify does not see changes inside subdirectories: composefs bootc writes its
+# UKIs to .../EFI/Linux/bootc/, so that directory is watched on its own.
 PathChanged=/usr/lib/modules
 PathChanged=/boot/EFI/Linux
+PathChanged=/boot/EFI/Linux/bootc
+PathChanged=/efi/EFI/Linux/bootc
+PathChanged=/ostree/deploy
 Unit=yubiOS-uki-resign.service
 
 [Install]

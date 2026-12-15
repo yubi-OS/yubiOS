@@ -21,7 +21,7 @@ on:
         required: false
         default: false
       burn_otp_fuses:
-        description: 'Disable OP-TEE CFG_RK_SECURE_BOOT_SIMULATION to burn OTP fuses on hardware? (IRREVERSIBLE — keep false unless rehearsing on a sacrificial board)'
+        description: 'Disable OP-TEE CFG_RK_SECURE_BOOT_SIMULATION so the rk3588 ROTPK burn path is live on hardware? IRREVERSIBLE, keep false unless rehearsing on a sacrificial board. Independent of this flag, OP-TEE fuses a random HUK into OTP on the first boot of rk3588 and rk3566 builds.'
         type: boolean
         required: false
         default: false
@@ -30,6 +30,19 @@ on:
         type: boolean
         required: false
         default: false
+      ftpm_nv:
+        description: 'fTPM NV backing. volatile (default, every board) or rpmb (only boards with an OTP HUK and an RPMB-keyed eMMC). rpmb is refused on rk3399 (zero HUK); the QEMU baseline stays volatile.'
+        type: choice
+        options:
+          - volatile
+          - rpmb
+        required: false
+        default: volatile
+      rpmb_write_key_cid:
+        description: 'ONE-TIME RPMB key ceremony build. 32-hex eMMC CID whose RPMB key OP-TEE may program (IRREVERSIBLE per chip). Empty means never program. Refused on rk3399 (zero HUK). A non-empty value disables firmware publish and Docker push.'
+        type: string
+        required: false
+        default: ''
       ci_callback:
         description: 'Internal: call back to ci.yml when this workflow finishes.'
         required: false
@@ -349,7 +362,7 @@ jobs:
             buildx_arch: linux-arm64
             artifact_suffix: arm64
             board: rockpro64-rk3399
-            board_title: ROCKPro64 / RK3399 supported secondary Path A
+            board_title: ROCKPro64 / RK3399 Path B (measured+attested; Path A unproven)
             build_kind: rockchip
             uboot_defconfig: rockpro64-rk3399_defconfig
             optee_platform: rockchip
@@ -362,7 +375,7 @@ jobs:
             buildx_arch: linux-arm64
             artifact_suffix: arm64
             board: pinetab2-rk3566
-            board_title: Pine64 PineTab2 / RK3566 supported secondary Path A
+            board_title: Pine64 PineTab2 / RK3566 Path B (measured+attested; Path A unproven)
             build_kind: rockchip
             uboot_defconfig: pinetab2-rk3566_defconfig
             optee_platform: rockchip
@@ -375,7 +388,7 @@ jobs:
             buildx_arch: linux-arm64
             artifact_suffix: arm64
             board: rock5b-rk3588
-            board_title: Radxa ROCK 5B / RK3588 primary Path A
+            board_title: Radxa ROCK 5B / RK3588 Path B (measured+attested; Path A unproven)
             build_kind: rockchip
             uboot_defconfig: rock5b-rk3588_defconfig
             optee_platform: rockchip
@@ -401,7 +414,7 @@ jobs:
             buildx_arch: linux-arm64
             artifact_suffix: arm64-repro
             board: rockpro64-rk3399
-            board_title: ROCKPro64 / RK3399 supported secondary Path A
+            board_title: ROCKPro64 / RK3399 Path B (measured+attested; Path A unproven)
             build_kind: rockchip
             uboot_defconfig: rockpro64-rk3399_defconfig
             optee_platform: rockchip
@@ -414,7 +427,7 @@ jobs:
             buildx_arch: linux-arm64
             artifact_suffix: arm64-repro
             board: pinetab2-rk3566
-            board_title: Pine64 PineTab2 / RK3566 supported secondary Path A
+            board_title: Pine64 PineTab2 / RK3566 Path B (measured+attested; Path A unproven)
             build_kind: rockchip
             uboot_defconfig: pinetab2-rk3566_defconfig
             optee_platform: rockchip
@@ -427,7 +440,7 @@ jobs:
             buildx_arch: linux-arm64
             artifact_suffix: arm64-repro
             board: rock5b-rk3588
-            board_title: Radxa ROCK 5B / RK3588 primary Path A
+            board_title: Radxa ROCK 5B / RK3588 Path B (measured+attested; Path A unproven)
             build_kind: rockchip
             uboot_defconfig: rock5b-rk3588_defconfig
             optee_platform: rockchip
@@ -574,6 +587,8 @@ jobs:
           path: stmm_artifact
 
       - name: Clone U-Boot and stage yubiOS fTPM fragment
+        env:
+          BUILD_KIND: ${{ matrix.build_kind }}
         run: |
           set -euxo pipefail
           rm -rf u-boot
@@ -603,9 +618,27 @@ jobs:
           CONFIG_CMD_TPM=y
           CONFIG_BAUDRATE=115200
           CONFIG_BOOTDELAY=1
-          CONFIG_BOOTCOMMAND="tpm2 init && tpm2 startup TPM2_SU_CLEAR && tpm2 self_test full && echo YUBIOS_TPM_OK; bootefi bootmgr"
           # CONFIG_UNIT_TEST is not set
           EOF
+          if [ "$BUILD_KIND" = "rockchip" ]; then
+            # Once mmc 0 (onboard eMMC) initialises it can carry a foreign OS
+            # ESP. Pin the first mmc ${d}:1 that holds /EFI/BOOT/BOOTAA64.EFI
+            # plus a yubiOS marker (CI-staged secureboot/PK.auth, the
+            # owner-setup-mode KEY_STAGING dir, or /EFI/Linux UKIs), checking
+            # 1 (SD) first, then 0 (eMMC), then 2, and boot it as Boot1000.
+            # Old hush has no break, so the first hit latches yubios_esp.
+            cat >> u-boot/yubios_ftpm.config <<'EOF'
+          CONFIG_HUSH_PARSER=y
+          CONFIG_FS_FAT=y
+          CONFIG_CMD_FAT=y
+          CONFIG_CMD_FS_GENERIC=y
+          CONFIG_BOOTCOMMAND="tpm2 init && tpm2 startup TPM2_SU_CLEAR && tpm2 self_test full && echo YUBIOS_TPM_OK; setenv yubios_esp none; for d in 1 0 2; do if test ${yubios_esp} = none; then if test -e mmc ${d}:1 /EFI/BOOT/BOOTAA64.EFI; then if test -e mmc ${d}:1 /EFI/yubiOS/secureboot/PK.auth || test -e mmc ${d}:1 /EFI/yubiOS/KEY_STAGING || test -e mmc ${d}:1 /EFI/Linux; then setenv yubios_esp ${d}; fi; fi; fi; done; if test ${yubios_esp} != none; then echo YUBIOS_ESP mmc ${yubios_esp}:1; efidebug boot add -b 1000 yubiOS mmc ${yubios_esp}:1 /EFI/BOOT/BOOTAA64.EFI && efidebug boot order 1000; fi; bootefi bootmgr"
+          EOF
+          else
+            cat >> u-boot/yubios_ftpm.config <<'EOF'
+          CONFIG_BOOTCOMMAND="tpm2 init && tpm2 startup TPM2_SU_CLEAR && tpm2 self_test full && echo YUBIOS_TPM_OK; bootefi bootmgr"
+          EOF
+          fi
 
       - name: Build QEMU U-Boot BL33
         if: matrix.build_kind == 'qemu'
@@ -654,6 +687,71 @@ jobs:
           else
             echo "OPTEE_EARLY_CONSOLE=n" >> "$GITHUB_ENV"
           fi
+
+      - name: Resolve RPMB key and fTPM NV policy (fail closed)
+        env:
+          BUILD_KIND: ${{ matrix.build_kind }}
+          OPTEE_FLAVOR: ${{ matrix.optee_flavor }}
+          FTPM_NV_INPUT: ${{ inputs.ftpm_nv }}
+          RPMB_WRITE_KEY_CID_INPUT: ${{ inputs.rpmb_write_key_cid }}
+        run: |
+          set -euo pipefail
+          ftpm_nv="${FTPM_NV_INPUT:-volatile}"
+          cid="${RPMB_WRITE_KEY_CID_INPUT:-}"
+          case "$ftpm_nv" in
+            volatile|rpmb) ;;
+            *) echo "::error::ftpm_nv must be volatile or rpmb"; exit 1 ;;
+          esac
+          # HUK class per OP-TEE flavor at OPTEE_OS_REF: rk3399 and the QEMU
+          # vexpress platform fall back to the weak zero stub in
+          # core/kernel/otp_stubs.c; rk3588/rk3568 read OTP and auto-fuse a
+          # random HUK on first boot when the OTP words are blank.
+          case "$OPTEE_FLAVOR" in
+            rk3588|rk3568) huk_source=otp-autoprovisioned; otp_huk_autofuse=yes ;;
+            *) huk_source=zero-stub; otp_huk_autofuse=no ;;
+          esac
+          ceremony_only=false
+          if [ -n "$cid" ]; then
+            ceremony_only=true
+            if ! [[ "$cid" =~ ^[0-9A-Fa-f]{32}$ ]]; then
+              echo "::error::rpmb_write_key_cid must be exactly 32 hex digits (the eMMC CID)"
+              exit 1
+            fi
+            cid="${cid^^}"
+          fi
+          if [ "$OPTEE_FLAVOR" = "rk3399" ]; then
+            if [ -n "$cid" ]; then
+              echo "::error title=RPMB key programming refused::rk3399 OP-TEE has no per-device HUK (weak zero stub), so the RPMB key HMAC(HUK, CID) is publicly computable. Programming it is irreversible. Run the ceremony on an OTP-HUK SoC (rk3588 or rk3566) instead."
+              exit 1
+            fi
+            if [ "$ftpm_nv" = "rpmb" ]; then
+              echo "::error title=fTPM RPMB NV refused::rk3399 has no per-device HUK, so RPMB-backed fTPM NV would be keyed by a public value. rk3399 stays on volatile fTPM NV."
+              exit 1
+            fi
+          fi
+          rpmb_write_key=n
+          rpmb_write_key_cid=""
+          if [ -n "$cid" ]; then
+            if [ "$huk_source" = "otp-autoprovisioned" ]; then
+              rpmb_write_key=y
+              rpmb_write_key_cid="$cid"
+              echo "::warning title=RPMB key ceremony build::CFG_RPMB_WRITE_KEY=y pinned to CID ${cid}. This artifact is ceremony-only: publish and push are disabled."
+            else
+              echo "::notice::${BUILD_KIND} baseline has no RPMB device; CFG_RPMB_WRITE_KEY stays n."
+            fi
+          fi
+          if [ "$ftpm_nv" = "rpmb" ] && [ "$huk_source" != "otp-autoprovisioned" ]; then
+            echo "::notice::${BUILD_KIND} baseline has no RPMB device; fTPM NV stays volatile."
+            ftpm_nv=volatile
+          fi
+          {
+            echo "FTPM_NV=${ftpm_nv}"
+            echo "RPMB_WRITE_KEY=${rpmb_write_key}"
+            echo "RPMB_WRITE_KEY_CID=${rpmb_write_key_cid}"
+            echo "HUK_SOURCE=${huk_source}"
+            echo "OTP_HUK_AUTOFUSE=${otp_huk_autofuse}"
+            echo "RPMB_CEREMONY_ONLY=${ceremony_only}"
+          } >> "$GITHUB_ENV"
 
       - name: Build OP-TEE TA dev kit
         env:
@@ -704,8 +802,18 @@ jobs:
             optee_cfg_insecure=y
           fi
           echo "OPTEE_CFG_INSECURE=$optee_cfg_insecure" >> "$GITHUB_ENV"
+          rpmb_args=(CFG_RPMB_TESTKEY=n CFG_RPMB_WRITE_KEY=n)
+          if [ "${RPMB_WRITE_KEY:-n}" = "y" ]; then
+            case "$OPTEE_FLAVOR" in
+              rk3588|rk3568) ;;
+              *) echo "::error::RPMB key programming refused for ${OPTEE_FLAVOR:-qemu}: no per-device HUK"; exit 1 ;;
+            esac
+            [[ "${RPMB_WRITE_KEY_CID:-}" =~ ^[0-9A-F]{32}$ ]]
+            rpmb_args=(CFG_RPMB_TESTKEY=n CFG_RPMB_WRITE_KEY=y CFG_RPMB_WRITE_KEY_CID="\"${RPMB_WRITE_KEY_CID}\"")
+          fi
           make -C optee_os -j"$(nproc)" \
             "${optee_args[@]}" \
+            "${rpmb_args[@]}" \
             CROSS_COMPILE64=aarch64-linux-gnu- \
             CROSS_COMPILE=arm-linux-gnueabihf- \
             TA_PUBLIC_KEY="$FW_KEY_DIR/slot9a-pub.pem" \
@@ -723,8 +831,20 @@ jobs:
           echo "TA_DEV_KIT_DIR=$devkit" >> "$GITHUB_ENV"
 
       - name: Build fTPM TA
+        env:
+          OPTEE_FLAVOR: ${{ matrix.optee_flavor }}
         run: |
           set -euxo pipefail
+          ftpm_args=(CFG_FTPM_VOLATILE_NV=y)
+          if [ "${FTPM_NV:-volatile}" = "rpmb" ]; then
+            if [ "$OPTEE_FLAVOR" = "rk3399" ]; then
+              echo "::error::fTPM RPMB NV refused for rk3399 (zero HUK)"
+              exit 1
+            fi
+            # RPMB only: never let NV land in REE FS, which is keyed by the
+            # SSK derived from the HUK.
+            ftpm_args=(CFG_FTPM_VOLATILE_NV=n CFG_FTPM_TA_TEE_STORAGE_ID=TEE_STORAGE_PRIVATE_RPMB)
+          fi
           rm -rf optee_ftpm ms-tpm-20-ref
           git init -q optee_ftpm
           git -C optee_ftpm remote add origin https://github.com/yubi-OS/optee_ftpm
@@ -738,7 +858,7 @@ jobs:
           test "$(git -C ms-tpm-20-ref rev-parse HEAD)" = "$MS_TPM_REF"
           YUBIOS_REAL_SIGN_ENC="$TA_DEV_KIT_DIR/scripts/sign_encrypt.py" \
           make -C optee_ftpm -j"$(nproc)" \
-            CFG_FTPM_VOLATILE_NV=y \
+            "${ftpm_args[@]}" \
             TA_DEV_KIT_DIR="$TA_DEV_KIT_DIR" \
             TA_PUBLIC_KEY="$FW_KEY_DIR/slot9a-pub.pem" \
             TA_SIGN_KEY="$FW_KEY_DIR/ta-sign-key.pem" \
@@ -787,8 +907,18 @@ jobs:
               CFG_NSEC_DDR_1_SIZE=0x100000000
             )
           fi
+          rpmb_args=(CFG_RPMB_TESTKEY=n CFG_RPMB_WRITE_KEY=n)
+          if [ "${RPMB_WRITE_KEY:-n}" = "y" ]; then
+            case "$OPTEE_FLAVOR" in
+              rk3588|rk3568) ;;
+              *) echo "::error::RPMB key programming refused for ${OPTEE_FLAVOR:-qemu}: no per-device HUK"; exit 1 ;;
+            esac
+            [[ "${RPMB_WRITE_KEY_CID:-}" =~ ^[0-9A-F]{32}$ ]]
+            rpmb_args=(CFG_RPMB_TESTKEY=n CFG_RPMB_WRITE_KEY=y CFG_RPMB_WRITE_KEY_CID="\"${RPMB_WRITE_KEY_CID}\"")
+          fi
           make -C optee_os -j"$(nproc)" \
             "${optee_args[@]}" \
+            "${rpmb_args[@]}" \
             CROSS_COMPILE64=aarch64-linux-gnu- \
             CROSS_COMPILE=arm-linux-gnueabihf- \
             TA_PUBLIC_KEY="$FW_KEY_DIR/slot9a-pub.pem" \
@@ -814,6 +944,28 @@ jobs:
           tee_bin="$(find optee_os/out -type f \( -name tee.elf -o -name tee.bin \) -print -quit)"
           test -n "$tee_bin"
           echo "TEE_BIN=$GITHUB_WORKSPACE/$tee_bin" >> "$GITHUB_ENV"
+
+      - name: Assert OP-TEE RPMB key policy in generated conf.h (fail closed)
+        env:
+          OPTEE_FLAVOR: ${{ matrix.optee_flavor }}
+        run: |
+          set -euo pipefail
+          conf_h="$(find optee_os/out -path '*/core/include/generated/conf.h' -print -quit)"
+          test -s "$conf_h"
+          if grep -Eq '^#define CFG_RPMB_TESTKEY 1' "$conf_h"; then
+            echo "::error::CFG_RPMB_TESTKEY=y found in ${conf_h}; the published test key must never be built"
+            exit 1
+          fi
+          if [ "${RPMB_WRITE_KEY:-n}" != "y" ] || [ "$OPTEE_FLAVOR" = "rk3399" ]; then
+            if grep -Eq '^#define CFG_RPMB_WRITE_KEY 1' "$conf_h"; then
+              echo "::error::CFG_RPMB_WRITE_KEY=y found in ${conf_h} outside a CID-pinned OTP-HUK ceremony build"
+              exit 1
+            fi
+          else
+            grep -Fqx "#define CFG_RPMB_WRITE_KEY_CID \"${RPMB_WRITE_KEY_CID}\"" "$conf_h"
+          fi
+          grep -E '^(#define|/\*) ?CFG_RPMB_(TESTKEY|WRITE_KEY)' "$conf_h" || true
+          echo "OP-TEE RPMB policy OK: rpmb_write_key=${RPMB_WRITE_KEY:-n} rpmb_testkey=n ftpm_nv=${FTPM_NV:-volatile} huk_source=${HUK_SOURCE:-unknown}"
 
       - name: Build TF-A trusted firmware
         env:
@@ -966,6 +1118,28 @@ jobs:
           test -z "$(git -C u-boot status --porcelain --untracked-files=no)"
           echo "U-Boot HEAD is now $(git -C u-boot rev-parse --short HEAD) with a clean tracked tree"
 
+      - name: Apply pinned rockchip_sdhci RK3399 divider patch to U-Boot as a commit (fail closed, clean tree)
+        if: matrix.build_kind == 'rockchip'
+        env:
+          RK_SDHCI_PATCH_SRC: firmware/u-boot/0003-mmc-rockchip_sdhci-keep-sdhci-divider-on-rk3399.patch
+          RK_SDHCI_PATCH_SHA256: 8aad0108150d174a12ca97c6204a6e5c509b2ebe72f70d9da54e416310174a50
+          GIT_COMMITTER_NAME: yubiOS CI
+          GIT_COMMITTER_EMAIL: ci@yubi-os.invalid
+          GIT_COMMITTER_DATE: 2026-10-10T00:00:00Z
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' "$RK_SDHCI_PATCH_SHA256" "$RK_SDHCI_PATCH_SRC" | sha256sum --check --strict
+          git -C u-boot merge-base --is-ancestor "$UBOOT_REF" HEAD
+          if grep -q 'rk3399_sdhci_ops' u-boot/drivers/mmc/rockchip_sdhci.c; then
+            echo "::error::rockchip_sdhci.c already carries rk3399_sdhci_ops; refusing to apply twice"
+            exit 1
+          fi
+          git -C u-boot am --quiet "$GITHUB_WORKSPACE/$RK_SDHCI_PATCH_SRC"
+          test -z "$(git -C u-boot status --porcelain --untracked-files=no)"
+          grep -q 'host->ops = is_dwcmshc ? &rockchip_sdhci_ops : &rk3399_sdhci_ops;' u-boot/drivers/mmc/rockchip_sdhci.c
+          grep -q 'if (!ret && is_dwcmshc) {' u-boot/drivers/mmc/rockchip_sdhci.c
+          echo "U-Boot HEAD is now $(git -C u-boot rev-parse --short HEAD) with a clean tracked tree"
+
       - name: Build Rockchip U-Boot board image
         if: matrix.build_kind == 'rockchip'
         env:
@@ -978,6 +1152,10 @@ jobs:
           ./u-boot/scripts/kconfig/merge_config.sh -m -O u-boot u-boot/.config u-boot/yubios_ftpm.config
           make -C u-boot CROSS_COMPILE="${AARCH64_PREFIX}" ARCH=arm olddefconfig
           grep -qx 'CONFIG_OPTEE_LIB=y' u-boot/.config
+          for sym in CONFIG_HUSH_PARSER CONFIG_CMD_EFIDEBUG CONFIG_FS_FAT CONFIG_CMD_FS_GENERIC CONFIG_SUPPORT_EMMC_RPMB; do
+            grep -qx "${sym}=y" u-boot/.config || { echo "::error::${sym}=y missing from U-Boot .config"; exit 1; }
+          done
+          grep -q '^CONFIG_BOOTCOMMAND=".*for d in 1 0 2; do .*/EFI/yubiOS/secureboot/PK.auth.*/EFI/yubiOS/KEY_STAGING.*efidebug boot order 1000.*bootefi bootmgr"$' u-boot/.config
           grep -E 'CONFIG_ROCKCHIP_RK(3399|3568|3588)=y|CONFIG_ROCKCHIP_EXTERNAL_TPL=y|CONFIG_TPL=y|CONFIG_RAM_ROCKCHIP_LPDDR4=y|CONFIG_SPL_ATF=y|CONFIG_TPM2_FTPM_TEE=y' \
             u-boot/.config | tee u-boot-config-summary.txt
           make -C u-boot -j"$(nproc)" CROSS_COMPILE="${AARCH64_PREFIX}" ARCH=arm u-boot.bin
@@ -1050,6 +1228,18 @@ jobs:
             echo "optee_cfg_secstor_ta=n"
             echo "otp_fuse_simulation=${OTP_FUSE_SIMULATION:-y}"
             echo "optee_early_console=${OPTEE_EARLY_CONSOLE:-n}"
+            echo "rpmb_write_key=${RPMB_WRITE_KEY:-n}"
+            echo "rpmb_write_key_cid=${RPMB_WRITE_KEY_CID:-}"
+            echo "rpmb_testkey=n"
+            echo "rpmb_ceremony_only=${RPMB_CEREMONY_ONLY:-false}"
+            echo "stmm_storage=rpmb>reefs>ram-mirror"
+            echo "ftpm_nv=${FTPM_NV:-volatile}"
+            echo "huk_source=${HUK_SOURCE:-unknown}"
+            echo "otp_huk_autofuse=${OTP_HUK_AUTOFUSE:-unknown}"
+            if [ "$BUILD_KIND" = "rockchip" ]; then
+              echo "uboot_rk_sdhci_patch_sha256=$(sha256sum firmware/u-boot/0003-mmc-rockchip_sdhci-keep-sdhci-divider-on-rk3399.patch | cut -d' ' -f1)"
+              echo "uboot_boot_order=mmc 1:1 > mmc 0:1 > mmc 2:1 yubiOS ESP, then bootefi bootmgr"
+            fi
             if [ "$BUILD_KIND" = "qemu" ]; then
               echo "signature_envelope=TF-A CREATE_KEYS=1; excluded from byte-for-byte proof"
             fi
@@ -1084,7 +1274,7 @@ jobs:
             rk-tpl-required.txt
             firmware-manifest.txt
           if-no-files-found: warn
-          retention-days: 7
+          retention-days: ${{ inputs.rpmb_write_key_cid != '' && 1 || 7 }}
 
   firmware-reproducibility:
     name: Stage 2 proof - ${{ matrix.board }} unsigned components (arm64)
@@ -1353,7 +1543,7 @@ jobs:
   firmware-publish:
     name: Stage 4 - Publish firmware bundle (${{ matrix.board }})
     needs: qemu
-    if: github.event_name == 'workflow_dispatch' && inputs.Docker_push == true
+    if: github.event_name == 'workflow_dispatch' && inputs.Docker_push == true && inputs.rpmb_write_key_cid == ''
     runs-on: ubuntu-26.04
     container:
       options: --privileged
@@ -1377,7 +1567,7 @@ jobs:
             uboot_defconfig: qemu_arm64_defconfig
             required_image: flash.bin
           - board: rock5b-rk3588
-            board_title: Radxa ROCK 5B / RK3588 primary Path A
+            board_title: Radxa ROCK 5B / RK3588 Path B (measured+attested; Path A unproven)
             publish_original: false
             storage_note: RPMB-backed StMM and fTPM NV required before production hardware claim
             optee_platform: rockchip
@@ -1386,16 +1576,16 @@ jobs:
             uboot_defconfig: rock5b-rk3588_defconfig
             required_image: u-boot-rockchip.bin
           - board: rockpro64-rk3399
-            board_title: ROCKPro64 / RK3399 supported secondary Path A
+            board_title: ROCKPro64 / RK3399 Path B (measured+attested; Path A unproven)
             publish_original: false
-            storage_note: RPMB-backed StMM and fTPM NV required before production hardware claim
+            storage_note: Zero-stub HUK (no per-device secret); RPMB key programming refused; volatile StMM and fTPM NV; RPMB-backed StMM and fTPM NV required before production hardware claim
             optee_platform: rockchip
             optee_flavor: rk3399
             tfa_plat: rk3399
             uboot_defconfig: rockpro64-rk3399_defconfig
             required_image: u-boot-rockchip.bin
           - board: pinetab2-rk3566
-            board_title: Pine64 PineTab2 / RK3566 supported secondary Path A
+            board_title: Pine64 PineTab2 / RK3566 Path B (measured+attested; Path A unproven)
             publish_original: false
             storage_note: Open-source U-Boot TPL (1056 MHz LPDDR4); RPMB-backed StMM and fTPM NV required before production hardware claim
             optee_platform: rockchip

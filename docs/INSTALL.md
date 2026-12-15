@@ -1,0 +1,135 @@
+# Installing yubiOS v0.9.0-beta.1
+
+Last reviewed: 2026-12-14
+Covers: OMN-213 (self-service media), OMN-221 (Beta quick start), OMN-210 (backup key), OMN-212 (day-2 upgrades)
+
+This guide takes an operator from a downloaded release to an owner-enrolled yubiOS device. It needs no self-hosted runner, no repository secret and no CI key. The media carry no Secure Boot keys, so the first boot enrolls your own U2F/HSM as the platform owner (`owner-setup-mode`, [ADR-036](ADR.md)).
+
+## 1. What you need
+
+- A supported board or PC from the hardware matrix in section 9.
+- A 16 GB or larger SD card (ARM64 boards) or USB stick (x86_64). The image is 8720 MiB once decompressed.
+- A primary U2F/HSM with PIV and FIDO2 (YubiKey 5 class), and a second one if you want a backup key (section 6).
+- For ARM64 boards, a 3.3 V USB UART adapter. ROCK 5B and RockPro64 print U-Boot and the enrollment wizard on UART2 (`ttyS2`) at 115200 8N1.
+- A Linux, macOS or Windows host with `zstd`, `sha256sum` and `cosign` v3.1.4 (PINNED.md lists its SHA-512).
+
+## 2. Download and verify
+
+Each release carries, per board, `yubios-<board>.img.zst`, `yubios-<board>.MANIFEST.txt`, a Sigstore bundle `yubios-<board>.img.zst.sigstore.json`, plus `SHA256SUMS` and `SHA256SUMS.sigstore.json`. Files above 2 GiB arrive as `yubios-<board>.img.zst.part00`, `.part01` and so on; join them first:
+
+```sh
+cat yubios-<board>.img.zst.part* > yubios-<board>.img.zst
+```
+
+Check the checksums, then check that GitHub Actions in `yubi-OS/yubiOS` signed both the checksum file and the image. The signatures are keyless (GitHub OIDC and Fulcio), so you pin the workflow identity instead of a key file:
+
+```sh
+sha256sum --check --ignore-missing SHA256SUMS
+for f in SHA256SUMS yubios-<board>.img.zst; do
+  cosign verify-blob --bundle "$f.sigstore.json" \
+    --certificate-identity-regexp '^https://github\.com/yubi-OS/yubiOS/\.github/workflows/ci_mkosi-installer\.yml@refs/(heads|tags)/.+$' \
+    --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+    "$f"
+done
+```
+
+Stop if either command fails. `cosign/yubios-omni157.key` sits in the repository with an empty password, so a signature made with that key proves nothing about who made it ([THREAT_MODEL.md](THREAT_MODEL.md)). Only the keyless identity check above counts.
+
+`yubios-<board>.MANIFEST.txt` names the OS image digest, the firmware digest, the sector-64 loader sha256 for Rockchip boards, the partition layout and `secure_boot_key_staging=owner-setup-mode`.
+
+## 3. Write the media
+
+Find the target device with `lsblk` and double-check it: the next command overwrites the whole device.
+
+```sh
+lsblk -o NAME,SIZE,TRAN,RM,MODEL
+zstd -dc yubios-<board>.img.zst | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
+```
+
+On macOS use `/dev/rdiskN` after `diskutil unmountDisk`. On Windows, a raw writer that accepts `.zst` input works; otherwise decompress with `zstd -d` first.
+
+## 4. Prepare the board
+
+- **Radxa ROCK 5B (`rk3588`):** clear or disable the SPI flash boot entry so the SD card's sector-64 U-Boot runs. Release media exist only when a release was built with `publish_rk3588_tpl=true`, because the loader embeds the Rockchip DDR/TPL blob ([ADR-036](ADR.md)).
+- **Pine64 RockPro64 v2.1 (`rk3399`):** the SD card boots ahead of the eMMC only when the eMMC is empty or its boot switch is off.
+- **x86_64 UEFI PC:** enter firmware setup, delete the Secure Boot keys so the firmware is in Setup Mode, enable USB boot and boot the stick. The stick boots `EFI/BOOT/BOOTX64.EFI`.
+
+## 5. First boot and enrollment
+
+The first boot runs the 5-step `yubiOS-enroll` wizard on the HDMI console and on the UART before any login prompt or GDM appears. Keep the primary U2F/HSM inserted.
+
+1. **Secure Boot.** The firmware is in Setup Mode (`SetupMode=1`). `enroll-sb.sh` mints `PK`, `KEK` and `db` from PIV slot `9a`, writes `db`, `KEK`, then `PK`, and re-signs every loader and UKI on the ESP with your key. Touch the key when asked.
+2. **LUKS2.** The data volume is created and bound to the U2F/HSM with FIDO2. Write down the recovery key the wizard prints and store it offline.
+3. **systemd-homed.** Your home directory is created as a LUKS2 home bound to the same key.
+4. **SSH.** A resident `ed25519-sk` key is created on the U2F/HSM.
+5. **PAM.** `pam_u2f` is enrolled for login, `sudo` and GDM.
+
+Leave the device powered until the wizard reports that the re-sign finished and prints `ENROLL_RESULT ok`. A reboot before that point reruns the wizard. The second boot enforces Secure Boot with your keys, decrypts the disk with FIDO2, and shows your homed user in GDM.
+
+On ARM64 boards, U-Boot reloads the Secure Boot variables from the ESP at every cold boot, because the variable store is volatile in Beta. Keep the SD card physically secure ([BETA.md](BETA.md), Known Limitations).
+
+## 6. Enroll a backup U2F/HSM
+
+Enroll a second key while the primary still works:
+
+```sh
+sudo yubiOS-enroll-backup
+sudo yubiOS-verify-backup
+```
+
+`yubiOS-enroll-backup` first asks for the backup key alone, then for both keys. It adds the backup to LUKS2, systemd-homed, SSH, `pam_u2f` and the Secure Boot `db` and `KEK` (a two-entry list signed by the primary key, [ADR-002](ADR.md)). `yubiOS-verify-backup` reads every boundary without writing and prints `[yubiOS] BACKUP_READY` with a count of 2 for each. The backup key can sign UKIs after the primary is lost; replacing `PK` itself needs a Setup Mode re-enrollment.
+
+## 7. Day-2 upgrades and /usr changes
+
+Image upgrades go through `yubiOS-upgrade`, which keeps the previous deployment bootable:
+
+```sh
+sudo yubiOS-upgrade --check      # bootc state and the signer of every boot entry
+sudo yubiOS-upgrade --apply      # bootc upgrade, then an attended slot 9a re-sign of the staged UKI
+sudo systemctl reboot
+sudo yubiOS-upgrade --verify     # UPGRADE_BOOT_OK, or UPGRADE_BOOT_ROLLED_BACK
+sudo yubiOS-upgrade --rollback   # bootc rollback, re-signing the rollback UKI if needed
+```
+
+`--apply` reports a safe reboot only when the staged UKI and the rollback UKI both verify against your certificates.
+
+The `/usr` overlay is read-only by default ([ADR-035](ADR.md)). Package changes run inside one owner transaction:
+
+```sh
+sudo yubiOS-usr-txn dnf -y upgrade
+```
+
+A plain `dnf` call fails with `EROFS` on `/usr`, which is the intended result. Every boot records a manifest of the `/usr` upper layer, and attestation reports its digest.
+
+## 8. Build the media yourself
+
+No release download is required. On a Linux host of the target architecture (aarch64 for Rockchip boards, x86_64 for `x86_64-uefi`), from a checkout of `yubi-OS/yubiOS`:
+
+```sh
+digest=$(skopeo inspect --raw docker://docker.io/0mniteck/yubios:latest | sha256sum | cut -d' ' -f1)
+sudo FLASH_CONTAINERS_DIR=/var/tmp/yubios-containers \
+  scripts/build-board-sd-image.sh --board rockpro64-rk3399 \
+  --image "docker.io/0mniteck/yubios@sha256:${digest}" --out dist
+```
+
+[`scripts/build-board-sd-image.sh`](../scripts/build-board-sd-image.sh) writes the same three files the release carries, minus the signatures. It runs `flash-device-e2e.sh` against a loop device with `FLASH_SB_KEY_STAGING=owner-setup-mode`, refuses any image that is not digest-pinned, and checks the finished ESP for leftover `*.auth`, `*.esl` and `*.key` files. An x86_64 host builds Rockchip media only with qemu-user binfmt registered and `FLASH_HOST_UNAME_OVERRIDE=aarch64`.
+
+## 9. Supported hardware for Beta.1
+
+[BETA.md](BETA.md) holds the authoritative hardware tiers. In short:
+
+| Target | Tier | Media | Beta notes |
+|---|---|---|---|
+| Radxa ROCK 5B (`rk3588`) | Primary | `yubios-rock5b-rk3588.img.zst` when `publish_rk3588_tpl=true` | OP-TEE burns a per-device OTP HUK on first boot; RPMB proof needs an eMMC module |
+| Pine64 RockPro64 v2.1 (`rk3399`) | Primary | `yubios-rockpro64-rk3399.img.zst` | Zero HUK: no RPMB key programming, Secure Boot variables come from the ESP |
+| x86_64 UEFI in Setup Mode | Primary | `yubios-x86_64-uefi.img.zst` (USB disk image) | Vendor firmware holds the Secure Boot variables; no hybrid ISO in Beta |
+| Pine64 PineTab2 (`rk3566`) | Experimental | build it yourself (section 8) | Onboard eMMC and OTP HUK; blob-free TPL bring-up continues (OMN-167) |
+
+## 10. Known limitations and recovery
+
+- The Secure Boot variable store is volatile on ARM64 boards; the ESP is the persistence anchor (OMN-46).
+- IMA measures without appraising executables, and SELinux is off (OMN-211, [ADR-035](ADR.md)).
+- The bundled Antimony browser is 156.0.8078.47 while Chrome stable is 159.0.8154.58 (OMN-220).
+- To start over, write the medium again (section 3). A reflash erases the LUKS2 volume; the recovery key from step 2 opens an existing volume when the U2F/HSM is lost. On x86_64, clear the firmware Secure Boot keys again before reinstalling.
+
+See [ONBOARDING.md](ONBOARDING.md) for the full wizard walkthrough and [THREAT_MODEL.md](THREAT_MODEL.md) for the Beta trust boundaries.

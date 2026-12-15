@@ -1,0 +1,877 @@
+#!/usr/bin/env bats
+# Unit tests for OMN-208 / OMN-209 / OMN-210 / OMN-212:
+#   usr/lib/yubiOS/lib.sh                 milestone, efivar, signer selection, dev detection, secret mode
+#   usr/lib/yubiOS/verify-sb-lockdown.sh  owner lockdown, replay rejection, self-heal, *.key check
+#   usr/lib/yubiOS/enroll-backup.sh       5-boundary backup ceremony, dual-certificate db/KEK
+#   usr/lib/yubiOS/verify-backup.sh       read-only backup check
+#   usr/lib/yubiOS/uki/uki-sync-and-sign.sh  kargs.d cmdline, A/B entry preservation, --check
+#   usr/lib/yubiOS/yubios-upgrade.sh      status / upgrade / resign / verify / tamper-check
+# Hermetic: hardware and firmware tools are PATH stubs, efivarfs and the ESP are temp
+# dirs, certificates are real (openssl). No root, no YubiKey, no shell bridges.
+# shellcheck disable=SC2016  # stub bodies are literal by design
+
+bats_require_minimum_version 1.5.0
+
+resolve() {
+  if [ -f "$1" ]; then printf '%s/%s\n' "$(pwd -P)" "$1"; else printf '/%s\n' "$1"; fi
+}
+
+GG=8be4df61-93ca-11d2-aa0d-00e098032b8c
+GD=d719b2cb-3d3a-4596-a3bc-dad00e67656f
+
+setup() {
+  command -v openssl >/dev/null || skip "openssl not installed"
+  REAL_OPENSSL="$(command -v openssl)"
+  export REAL_OPENSSL
+  export YUBIOS_LIB_SH; YUBIOS_LIB_SH="$(resolve usr/lib/yubiOS/lib.sh)"
+  VSB="$(resolve usr/lib/yubiOS/verify-sb-lockdown.sh)"
+  BACKUP_SH="$(resolve usr/lib/yubiOS/enroll-backup.sh)"
+  VBK="$(resolve usr/lib/yubiOS/verify-backup.sh)"
+  SYNC_SH="$(resolve usr/lib/yubiOS/uki/uki-sync-and-sign.sh)"
+  UPG="$(resolve usr/lib/yubiOS/yubios-upgrade.sh)"
+  W="$BATS_TEST_TMPDIR"
+  export W
+  export YUBIOS_NO_KMSG=1
+  export YUBIOS_STATE_DIR="$W/state"
+  export YUBIOS_SB_KEYDIR="$W/keys"
+  export YUBIOS_SYSTEM_SB_KEYDIR="$W/usr-sb"
+  export YUBIOS_SB_ENROLLED_MARK="$W/state/.sb-enrolled"
+  export YUBIOS_EFIVARS="$W/efivars"
+  export YUBIOS_ESP="$W/esp"
+  export YUBIOS_U2F_KEYS_FILE="$W/etc/u2f_keys"
+  export YUBIOS_PKCS11_LIB="$W/libykcs11.so"
+  export YUBIOS_RUN_DIR="$W/run"
+  export YUBIOS_PROC_CMDLINE="$W/cmdline"
+  export YUBIOS_BACKUP_WAIT_SECS=1
+  export STUB_LOG="$W/calls.log"
+  mkdir -p "$W/bin" "$W/state" "$W/keys" "$W/usr-sb" "$W/efivars" "$W/esp/EFI/yubiOS/secureboot" \
+    "$W/esp/EFI/yubiOS/keys" "$W/etc" "$W/run"
+  : > "$STUB_LOG"
+  : > "$YUBIOS_PROC_CMDLINE"
+  touch "$YUBIOS_PKCS11_LIB"
+  export PATH="$W/bin:$PATH"
+}
+
+# `! cmd` does not fail a Bats test mid-body; refute does.
+refute() {
+  if "$@"; then
+    echo "refute: unexpectedly succeeded: $*" >&2
+    return 1
+  fi
+  return 0
+}
+
+stub() {
+  printf '#!/bin/bash\necho "%s $*" >> "$STUB_LOG"\n%s\n' "$1" "$2" > "$W/bin/$1"
+  chmod +x "$W/bin/$1"
+}
+
+# Real RSA-2048 key + self-signed cert + public key: $W/k/<name>.{key,crt,pub}
+mkkey() {
+  local n="$1" cnf="$W/openssl.cnf"
+  mkdir -p "$W/k"
+  printf '[req]\ndistinguished_name=dn\nprompt=no\n[dn]\nCN=x\n' > "$cnf"
+  "$REAL_OPENSSL" req -x509 -newkey rsa:2048 -nodes -config "$cnf" -keyout "$W/k/$n.key" \
+    -out "$W/k/$n.crt" -days 3 -subj "/CN=YUBIOS $n/" 2>/dev/null
+  "$REAL_OPENSSL" pkey -in "$W/k/$n.key" -pubout -out "$W/k/$n.pub" 2>/dev/null
+}
+
+der_hex() { "$REAL_OPENSSL" x509 -in "$1" -outform DER | od -An -tx1 -v | tr -d ' \n'; }
+
+set_var() {  # set_var <name> <guid> <data-file>
+  { printf '\047\000\000\000'; cat "$3"; } > "$YUBIOS_EFIVARS/$1-$2"
+}
+set_u8() { printf "\\007\\000\\000\\000\\$(printf '%03o' "$3")" > "$YUBIOS_EFIVARS/$1-$2"; }
+
+# Fake ESL: "ESL:" + DER of the certificate (enough for DER containment checks).
+stub_esl_tools() {
+  stub cert-to-efi-sig-list '{ printf "ESL:"; "$REAL_OPENSSL" x509 -in "${@: -2:1}" -outform DER; } > "${!#}"'
+  # -i <signed> -t T var esl out  -> out = "AUTH" + esl ; otherwise a forsig blob.
+  stub sign-efi-sig-list 'if [ "$1" = -i ]; then { printf AUTH; cat "${@: -2:1}"; } > "${!#}"; else echo forsig > "${!#}"; fi'
+  # Firmware: User Mode accepts an authenticated write only if STUB_REJECT is unset.
+  stub efi-updatevar '[ -n "${STUB_REJECT:-}" ] && exit 1
+f=""; prev=""; for a in "$@"; do [ "$prev" = -f ] && f="$a"; prev="$a"; done
+v="${!#}"; case "$v" in db) g=d719b2cb-3d3a-4596-a3bc-dad00e67656f ;; *) g=8be4df61-93ca-11d2-aa0d-00e098032b8c ;; esac
+{ printf "\047\000\000\000"; tail -c +5 "$f"; } > "$YUBIOS_EFIVARS/$v-$g"'
+}
+
+# ykman: serials from $W/serials (one per line); key per serial in $W/k/yk-<serial>.pub;
+# without --device the single inserted key is $W/k/yk-current.pub.
+stub_ykman() {
+  stub ykman 'if [ "$1 $2" = "list --serials" ]; then cat "$W/serials" 2>/dev/null; exit 0; fi
+dev=""; if [ "$1" = --device ]; then dev="$2"; shift 2; fi
+if [ "$1 $2 $3 $4" = "piv keys export 9a" ]; then
+  src="$W/k/yk-${dev:-current}.pub"; [ -f "$src" ] || exit 1; cp "$src" "$5"; exit 0
+fi
+exit 3'
+}
+
+# openssl: pkcs11 req/smime are simulated (key chosen from the token URI serial or
+# the single current key); everything else is the real openssl.
+stub_openssl() {
+  cat > "$W/bin/openssl" <<'EOF'
+#!/bin/bash
+echo "openssl $*" >> "$STUB_LOG"
+case " $* " in
+  *" -provider pkcs11 "*)
+    key=""; out=""; prev=""
+    for a in "$@"; do
+      case "$prev" in -key|-inkey) key="$a" ;; -out) out="$a" ;; esac
+      prev="$a"
+    done
+    serial="$(printf '%s' "$key" | sed -n 's/.*%23\([0-9]*\).*/\1/p')"
+    priv="$W/k/yk-${serial:-current}.key"
+    if [ "$1" = req ]; then
+      subj=""; prev=""; for a in "$@"; do [ "$prev" = -subj ] && subj="$a"; prev="$a"; done
+      exec "$REAL_OPENSSL" req -x509 -sha256 -key "$priv" -subj "$subj" -out "$out" -days 3 -config "$W/openssl.cnf"
+    fi
+    echo "signed-by:$serial" > "$out"
+    exit 0 ;;
+esac
+exec "$REAL_OPENSSL" "$@"
+EOF
+  chmod +x "$W/bin/openssl"
+}
+
+# Install a real key pair as YubiKey <serial> (and optionally as the single current key).
+yk() {  # yk <serial> <keyname> [current]
+  cp "$W/k/$2.pub" "$W/k/yk-$1.pub"; cp "$W/k/$2.key" "$W/k/yk-$1.key"
+  if [ "${3:-}" = current ]; then cp "$W/k/$2.pub" "$W/k/yk-current.pub"; cp "$W/k/$2.key" "$W/k/yk-current.key"; fi
+}
+
+# Owner enrolled with the "primary" key: PK/KEK/db certs, single-cert ESLs, efivars.
+owner_enrolled() {
+  mkkey primary; mkkey backup
+  local K="$YUBIOS_SB_KEYDIR" c
+  for c in PK KEK db; do cp "$W/k/primary.crt" "$K/$c.crt"; done
+  stub_esl_tools
+  for c in PK KEK db; do cert-to-efi-sig-list -g x "$K/$c.crt" "$K/$c.esl"; done
+  set_var PK "$GG" "$K/PK.esl"; set_var KEK "$GG" "$K/KEK.esl"; set_var db "$GD" "$K/db.esl"
+  set_u8 SetupMode "$GG" 0; set_u8 SecureBoot "$GG" 1
+  printf 'T_EPOCH=%s\nT=x\n' "$(( $(date -u +%s) + 86400 ))" > "$K/.sb-auth-time"
+  touch "$YUBIOS_SB_ENROLLED_MARK"
+  : > "$STUB_LOG"
+}
+
+# Two keys inserted: hidraw1 = primary (serial 111), hidraw2 = backup (serial 222),
+# mapped through a fake sysfs USB serial attribute.
+two_keys() {
+  local s
+  printf '111\n222\n' > "$W/serials"
+  yk 111 primary; yk 222 backup
+  stub fido2-token 'printf "/dev/hidraw1: vendor=0x1050 (Yubico)\n/dev/hidraw2: vendor=0x1050 (Yubico)\n"'
+  export YUBIOS_SYSFS_ROOT="$W/sysroot"
+  for s in 1:111 2:222; do
+    mkdir -p "$W/sysroot/sys/devices/usb1/1-${s%%:*}/1-${s%%:*}:1.1/0003:1050:0407.000${s%%:*}" "$W/sysroot/sys/class/hidraw"
+    echo "${s#*:}" > "$W/sysroot/sys/devices/usb1/1-${s%%:*}/serial"
+    mkdir -p "$W/sysroot/sys/class/hidraw/hidraw${s%%:*}"
+    ln -sfn "$W/sysroot/sys/devices/usb1/1-${s%%:*}/1-${s%%:*}:1.1/0003:1050:0407.000${s%%:*}" "$W/sysroot/sys/class/hidraw/hidraw${s%%:*}/device"
+  done
+}
+
+# ══ lib.sh ═══════════════════════════════════════════════════════════════════
+
+@test "lib: yubiOS_milestone prints one [yubiOS] line and writes <5> to the kmsg sink" {
+  export YUBIOS_NO_KMSG=0 YUBIOS_KMSG="$W/kmsg"; : > "$W/kmsg"
+  run bash -c 'source "$YUBIOS_LIB_SH"; yubiOS_milestone "ENROLL_STEP_OK step=2 name=luks"'
+  [ "$status" -eq 0 ]
+  [ "$output" = "[yubiOS] ENROLL_STEP_OK step=2 name=luks" ]
+  [ "$(cat "$W/kmsg")" = "<5>[yubiOS] ENROLL_STEP_OK step=2 name=luks" ]
+}
+
+@test "lib: efivar helpers skip the 4-byte attribute header" {
+  set_u8 SetupMode "$GG" 1
+  printf 'abc' > "$W/data"; set_var PK "$GG" "$W/data"
+  run bash -c 'source "$YUBIOS_LIB_SH"; yubiOS_efivar_u8 "$1"; echo; yubiOS_efivar_hex "$2"; echo; yubiOS_efivar_sha256 "$2"' _ \
+    "$YUBIOS_EFIVARS/SetupMode-$GG" "$YUBIOS_EFIVARS/PK-$GG"
+  [ "${lines[0]}" = 1 ]
+  [ "${lines[1]}" = 616263 ]
+  [ "${lines[2]}" = "$(printf abc | sha256sum | awk '{print $1}')" ]
+}
+
+@test "lib: yubiOS_select_db_signer picks db.crt for the primary and db-backup.crt for the backup (fresh export)" {
+  mkkey primary; mkkey backup; stub_ykman
+  cp "$W/k/primary.crt" "$W/keys/db.crt"; cp "$W/k/backup.crt" "$W/keys/db-backup.crt"
+  echo "STALE" > "$W/keys/slot9a-pub.pem"
+  yk 0 primary current
+  run bash -c 'source "$YUBIOS_LIB_SH"; yubiOS_select_db_signer "$1"' _ "$W/keys"
+  [ "$status" -eq 0 ]
+  [ "$output" = "$(printf '%s\t%s\t%s' "$W/keys/db.crt" 'pkcs11:id=%01;type=private' db)" ]
+  yk 0 backup current
+  run bash -c 'source "$YUBIOS_LIB_SH"; yubiOS_select_db_signer "$1"' _ "$W/keys"
+  [ "$output" = "$(printf '%s\t%s\t%s' "$W/keys/db-backup.crt" 'pkcs11:id=%01;type=private' db-backup)" ]
+  [ "$(cat "$W/keys/slot9a-pub.pem")" = STALE ]
+}
+
+@test "lib: with two keys inserted the signer URI names the matching token serial" {
+  mkkey primary; mkkey backup; stub_ykman
+  cp "$W/k/primary.crt" "$W/keys/db.crt"; cp "$W/k/backup.crt" "$W/keys/db-backup.crt"
+  printf '111\n222\n' > "$W/serials"; yk 111 stranger 2>/dev/null || true
+  mkkey stranger; yk 111 stranger; yk 222 backup
+  run bash -c 'source "$YUBIOS_LIB_SH"; yubiOS_select_db_signer "$1"' _ "$W/keys"
+  [ "$status" -eq 0 ]
+  [ "$output" = "$(printf '%s\t%s\t%s' "$W/keys/db-backup.crt" 'pkcs11:token=YubiKey%20PIV%20%23222;id=%01;type=private' db-backup)" ]
+}
+
+@test "lib: yubiOS_select_db_signer fails for an unknown key and never matches two unreadable keys" {
+  mkkey primary; mkkey stranger; stub_ykman
+  cp "$W/k/primary.crt" "$W/keys/db.crt"
+  yk 0 stranger current
+  run bash -c 'source "$YUBIOS_LIB_SH"; yubiOS_select_db_signer "$1"' _ "$W/keys"
+  [ "$status" -ne 0 ]
+  echo garbage > "$W/k/yk-current.pub"; echo garbage > "$W/keys/db.crt"
+  run bash -c 'source "$YUBIOS_LIB_SH"; yubiOS_select_db_signer "$1"' _ "$W/keys"
+  [ "$status" -ne 0 ]
+}
+
+@test "lib: yubiOS_cert_in_efivar finds a certificate DER inside a two-certificate db" {
+  mkkey primary; mkkey backup; mkkey stranger
+  { der_hex "$W/k/primary.crt"; der_hex "$W/k/backup.crt"; } | xxd -r -p > "$W/dual" 2>/dev/null \
+    || { "$REAL_OPENSSL" x509 -in "$W/k/primary.crt" -outform DER; "$REAL_OPENSSL" x509 -in "$W/k/backup.crt" -outform DER; } > "$W/dual"
+  set_var db "$GD" "$W/dual"
+  run bash -c 'source "$YUBIOS_LIB_SH"; yubiOS_cert_in_efivar "$1" "$2"' _ "$W/k/backup.crt" "$YUBIOS_EFIVARS/db-$GD"
+  [ "$status" -eq 0 ]
+  run bash -c 'source "$YUBIOS_LIB_SH"; yubiOS_cert_in_efivar "$1" "$2"' _ "$W/k/stranger.crt" "$YUBIOS_EFIVARS/db-$GD"
+  [ "$status" -ne 0 ]
+}
+
+@test "lib: yubiOS_is_dev_image detects :dev markers and treats a plain image as production" {
+  export YUBIOS_IMAGE_ROOT="$W/root"; mkdir -p "$W/root"
+  echo "root=LABEL=yubiOS-root quiet splash" > "$W/cmdline"
+  run bash -c 'source "$YUBIOS_LIB_SH"; yubiOS_is_dev_image'
+  [ "$status" -ne 0 ]
+  echo "root=LABEL=yubiOS-root plymouth.enable=0 rd.plymouth=0" > "$W/cmdline"
+  run bash -c 'source "$YUBIOS_LIB_SH"; yubiOS_is_dev_image'
+  [ "$status" -eq 0 ]
+  : > "$W/cmdline"; touch "$W/root/.yubios-dev-image"
+  run bash -c 'source "$YUBIOS_LIB_SH"; yubiOS_is_dev_image'
+  [ "$status" -eq 0 ]
+  rm "$W/root/.yubios-dev-image"
+  mkdir -p "$W/root/etc/systemd/system/serial-getty@ttyS2.service.d"; touch "$W/root/etc/systemd/system/serial-getty@ttyS2.service.d/autologin.conf"
+  run bash -c 'source "$YUBIOS_LIB_SH"; yubiOS_is_dev_image'
+  [ "$status" -eq 0 ]
+  run bash -c 'source "$YUBIOS_LIB_SH"; YUBIOS_IMAGE_CHANNEL=production yubiOS_is_dev_image'
+  [ "$status" -ne 0 ]
+}
+
+@test "lib: yubiOS_secret_mode emits the in-band markers and toggles the mux flag file" {
+  run bash -c 'source "$YUBIOS_LIB_SH"; yubiOS_secret_mode on; test -e "$YUBIOS_RUN_DIR/mux-secret-mode" && echo FLAG; yubiOS_secret_mode off; test -e "$YUBIOS_RUN_DIR/mux-secret-mode" || echo GONE'
+  [ "$status" -eq 0 ]
+  [[ "$output" == *$'\e]777;yubios-secret;on\a'* ]]
+  [[ "$output" == *FLAG* ]]
+  [[ "$output" == *$'\e]777;yubios-secret;off\a'* ]]
+  [[ "$output" == *GONE* ]]
+}
+
+@test "enroll.sh mux: production redacts recovery keys and QR blocks on serial, keeps them on tty1, clears tty1 on off" {
+  local enroll; enroll="$(resolve usr/lib/yubiOS/enroll.sh)"
+  awk "/<< 'PY_MUX'/{f=1;next} /^PY_MUX\$/{f=0} f" "$enroll" > "$W/mux.py"
+  # Drive the mux core with pipes standing in for tty1 (local) and ttyS2 (serial).
+  cat > "$W/harness.py" <<'PY'
+import os, re, sys
+src = open(sys.argv[1]).read()
+core = src[src.index("SECRET_PREFIX"):src.index("def read_cmdline")] + \
+       src[src.index("def write_all"):src.index("master_fd, slave_fd")]
+lr, lw = os.pipe(); sr, sw = os.pipe()
+g = {"os": os, "re": re, "local_fds": [lw], "serial_fds": [sw], "SERIAL_SECRETS": sys.argv[2] == "dev"}
+exec(core, g)
+key = b"cbdefghi-jklnrtuv-cbdefghi-jklnrtuv-cbdefghi-jklnrtuv-cbdefghi-jklnrtuv"
+stream = [b"Enter PIN: ", b"ok\r\n", g["SECRET_ON"], b"Recovery key: ", key[:20], key[20:] + b"\r\n",
+          "\u2584\u2588\u2580 \u2588".encode() + b"\r\n", b"\x1b]777;yubios-sec", b"ret;off\x07", b"after\r\n"]
+for chunk in stream:
+    g["process"](chunk)
+g["flush_serial"](True)
+os.close(lw); os.close(sw)
+loc = os.read(lr, 1 << 16); ser = os.read(sr, 1 << 16)
+open(sys.argv[3] + ".local", "wb").write(loc); open(sys.argv[3] + ".serial", "wb").write(ser)
+PY
+  python3 "$W/harness.py" "$W/mux.py" production "$W/prod"
+  grep -q 'cbdefghi-jklnrtuv-cbdefghi' "$W/prod.local"
+  refute grep -q 'cbdefghi-jklnrtuv' "$W/prod.serial"
+  grep -q 'recovery key hidden on serial' "$W/prod.serial"
+  grep -q 'Enter PIN: ok' "$W/prod.serial"
+  grep -q 'after' "$W/prod.serial"
+  refute grep -q $'\xe2\x96\x88' "$W/prod.serial"
+  grep -q $'\xe2\x96\x88' "$W/prod.local"
+  grep -q $'\e\[3J' "$W/prod.local"
+  refute grep -q 'yubios-secret' "$W/prod.local" "$W/prod.serial"
+  python3 "$W/harness.py" "$W/mux.py" dev "$W/dev"
+  grep -q 'cbdefghi-jklnrtuv-cbdefghi' "$W/dev.serial"
+  grep -q $'\e\[3J' "$W/dev.serial"
+}
+
+@test "enroll.sh: milestones for wizard start, every step and completion; banner points at backup + verify" {
+  local enroll; enroll="$(resolve usr/lib/yubiOS/enroll.sh)"
+  grep -q 'yubiOS_milestone "ENROLL_WIZARD_START' "$enroll"
+  grep -q 'ENROLL_STEP_OK step=' "$enroll"
+  grep -q 'yubiOS_milestone "ENROLL_COMPLETE' "$enroll"
+  grep -q 'sudo yubiOS-enroll-backup' "$enroll"
+  grep -q 'sudo yubiOS-verify-backup' "$enroll"
+  refute grep -q 'Run: yubiOS-enroll-luks' "$enroll"
+  W2="$W/wiz"; mkdir -p "$W2/bin" "$W2/libexec" "$W2/state"
+  for t in modprobe mount umount chvt clear systemd-machine-id-setup sleep hostnamectl; do
+    printf '#!/bin/bash\nexit 0\n' > "$W2/bin/$t"; done
+  printf '#!/bin/bash\necho "/dev/hidraw1: Yubico"\n' > "$W2/bin/fido2-token"
+  for s in sb luks homed ssh pam; do printf '#!/bin/bash\nexit 0\n' > "$W2/libexec/enroll-$s.sh"; done
+  chmod +x "$W2/bin/"* "$W2/libexec/"*
+  PATH="$W2/bin:$PATH" YUBIOS_LIBEXEC_DIR="$W2/libexec" YUBIOS_STATE_DIR="$W2/state" YUBIOS_ENROLL_USER=yubios \
+    YUBIOS_HOSTNAME_FILE="$W2/hostname" YUBIOS_MACHINE_ID_FILE="$W2/mid" YUBIOS_CHIPSEC_GATE="$W2/none" \
+    YUBIOS_CHIPSEC_STATE_FILE="$W2/none" YUBIOS_CHIPSEC_PERSIST_FILE="$W2/none" YUBIOS_DUAL_CONSOLE_MUX=1 \
+    YUBIOS_IMAGE_CHANNEL=production run bash "$enroll" <<< $'\n\ny\ny\ny\ny\ny\n'
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"[yubiOS] ENROLL_WIZARD_START channel=production"* ]]
+  for n in 1 2 3 4 5; do [[ "$output" == *"[yubiOS] ENROLL_STEP_OK step=$n "* ]]; done
+  [[ "$output" == *"[yubiOS] ENROLL_COMPLETE user=yubios"* ]]
+}
+
+@test "enroll-luks/enroll-homed: recovery-key printout is wrapped in secret mode; guard-rail flags unchanged" {
+  local luks homed; luks="$(resolve usr/lib/yubiOS/enroll-luks.sh)"; homed="$(resolve usr/lib/yubiOS/enroll-homed.sh)"
+  run awk '/yubiOS_secret_mode on/{on=NR} /--recovery-key "\$LUKS_DEV"/{k=NR} /yubiOS_secret_mode off/{off=NR} END{exit !(on && on<k && k<off)}' "$luks"
+  [ "$status" -eq 0 ]
+  run awk '/yubiOS_secret_mode on/{on=NR} /--recovery-key=yes/{k=NR} /yubiOS_secret_mode off/{off=NR} END{exit !(on && on<k && k<off)}' "$homed"
+  [ "$status" -eq 0 ]
+  grep -q -- '--luks-discard=no' "$homed"
+  grep -q -- '--luks-offline-discard=no' "$homed"
+  grep -q 'mkfs.ext4 -F -J size=64 -E nodiscard,lazy_itable_init=1 -L yubios-root' "$luks"
+}
+
+# ══ verify-sb-lockdown.sh ════════════════════════════════════════════════════
+
+@test "verify-sb: owner lockdown OK in boot context (efivars == owner ESLs, no leftovers)" {
+  owner_enrolled
+  run "$VSB" --context boot --no-replay
+  [ "$status" -eq 0 ]
+  [[ "$output" == "[yubiOS] SB_LOCKDOWN_OK context=boot setupmode=0 secureboot=1 pk=owner kek=owner db=owner pk_null_leftovers=0 private_keys=0 replay=rejected:none notes=replay=disabled" ]]
+}
+
+@test "verify-sb: SecureBoot=0 fails only in the boot context; SetupMode=1 always fails" {
+  owner_enrolled
+  set_u8 SecureBoot "$GG" 0
+  run "$VSB" --context enroll --no-replay
+  [ "$status" -eq 0 ]
+  run "$VSB" --context boot --no-replay
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"SB_LOCKDOWN_FAIL"*"reasons=secureboot=0"* ]]
+  set_u8 SetupMode "$GG" 1
+  run "$VSB" --context manual --no-replay
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"setupmode=1"* ]]
+}
+
+@test "verify-sb: a firmware db that is not the owner ESL fails (pk=owner db=not-owner)" {
+  owner_enrolled
+  echo other > "$W/other"; set_var db "$GD" "$W/other"
+  run "$VSB" --context boot --no-replay
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"db=not-owner"* ]]
+}
+
+@test "verify-sb: db-backup.crt must be inside the firmware db (db=owner+backup)" {
+  owner_enrolled
+  cp "$W/k/backup.crt" "$W/keys/db-backup.crt"
+  run "$VSB" --context boot --no-replay
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"db-backup-missing"* ]]
+  cat "$W/keys/db.esl" > "$W/dual"; cert-to-efi-sig-list -g x "$W/keys/db-backup.crt" "$W/b.esl"; cat "$W/b.esl" >> "$W/dual"
+  cp "$W/dual" "$W/keys/db.esl"; set_var db "$GD" "$W/dual"
+  run "$VSB" --context boot --no-replay
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"db=owner+backup"* ]]
+}
+
+@test "verify-sb: PK_null leftovers on the ESP are purged by self-heal; --no-heal reports them" {
+  owner_enrolled
+  echo x > "$YUBIOS_ESP/EFI/yubiOS/secureboot/PK_null.auth"; echo x > "$YUBIOS_ESP/EFI/yubiOS/keys/null.esl"
+  run "$VSB" --context boot --no-replay --no-heal
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"pk_null_leftovers=2"* ]]
+  [[ "$output" == *"leftover=$YUBIOS_ESP/EFI/yubiOS/secureboot/PK_null.auth"* ]]
+  run "$VSB" --context boot --no-replay
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"pk_null_purged=2"* ]]
+  [ ! -e "$YUBIOS_ESP/EFI/yubiOS/secureboot/PK_null.auth" ]
+}
+
+@test "verify-sb: any private *.key in the image or owner key dirs fails" {
+  owner_enrolled
+  echo KEY > "$YUBIOS_SYSTEM_SB_KEYDIR/ci-sb-db.key"
+  run "$VSB" --context boot --no-replay
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"private_keys=1"* ]]
+  [[ "$output" == *"private-key=$YUBIOS_SYSTEM_SB_KEYDIR/ci-sb-db.key"* ]]
+}
+
+@test "verify-sb: the three replays are rejected and the CI PK_null under /usr is reported inert" {
+  owner_enrolled
+  echo ci > "$YUBIOS_SYSTEM_SB_KEYDIR/PK_null.auth"
+  echo auth > "$W/keys/PK.auth"
+  export STUB_REJECT=1
+  printf '#!/bin/bash\nexit 1\n' > "$W/bin/rawdel"; chmod +x "$W/bin/rawdel"
+  export YUBIOS_SB_RAWDEL_CMD="$W/bin/rawdel"
+  run "$VSB" --context boot
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"replay=rejected:ci_pk_null,owner_pk_stale,unauth_delete"* ]]
+  [[ "$output" == *"notes=ci_pk_null=/usr(inert)"* ]]
+}
+
+@test "verify-sb: an accepted unauthenticated delete fails and heals db, KEK, PK in Setup Mode" {
+  owner_enrolled
+  for v in db KEK PK; do { printf 'HDR!'; cat "$W/keys/$v.esl"; } > "$W/keys/$v.auth"; done
+  export STUB_REJECT=1
+  cat > "$W/bin/rawdel" <<EOF
+#!/bin/bash
+rm -f "\$1"; printf '\\007\\000\\000\\000\\001' > "$YUBIOS_EFIVARS/SetupMode-$GG"
+EOF
+  chmod +x "$W/bin/rawdel"
+  export YUBIOS_SB_RAWDEL_CMD="$W/bin/rawdel"
+  # Setup Mode accepts writes: let the heal through.
+  stub efi-updatevar 'f=""; prev=""; for a in "$@"; do [ "$prev" = -f ] && f="$a"; prev="$a"; done
+v="${!#}"; case "$v" in db) g=d719b2cb-3d3a-4596-a3bc-dad00e67656f ;; *) g=8be4df61-93ca-11d2-aa0d-00e098032b8c ;; esac
+sm="$(od -An -t u1 -j4 -N1 "$YUBIOS_EFIVARS/SetupMode-8be4df61-93ca-11d2-aa0d-00e098032b8c" | tr -d " ")"
+[ "$sm" = 1 ] || exit 1
+{ printf "\047\000\000\000"; tail -c +5 "$f"; } > "$YUBIOS_EFIVARS/$v-$g"
+[ "$v" = PK ] && printf "\007\000\000\000\000" > "$YUBIOS_EFIVARS/SetupMode-8be4df61-93ca-11d2-aa0d-00e098032b8c"
+exit 0'
+  run "$VSB" --context boot
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"SB_LOCKDOWN_FAIL"*"replay_unauth_delete_accepted"* ]]
+  [[ "$output" == *"healed"* ]]
+  run grep -c . "$STUB_LOG"
+  run grep '^efi-updatevar -f .*\.auth' "$STUB_LOG"
+  [ "${lines[1]}" = "efi-updatevar -f $W/keys/db.auth db" ]
+  [ "${lines[2]}" = "efi-updatevar -f $W/keys/KEK.auth KEK" ]
+  [ "${lines[3]}" = "efi-updatevar -f $W/keys/PK.auth PK" ]
+  [ "$(od -An -t u1 -j4 -N1 "$YUBIOS_EFIVARS/SetupMode-$GG" | tr -d ' ')" = 0 ]
+  run "$VSB" --context boot --no-replay
+  [ "$status" -eq 0 ]
+}
+
+@test "verify-sb: bad usage exits 2; unit is ordered safely and never before the display manager" {
+  run "$VSB" --context bogus
+  [ "$status" -eq 2 ]
+  local u; u="$(resolve usr/lib/systemd/system/yubiOS-verify-sb-lockdown.service)"
+  grep -qx 'After=local-fs.target systemd-modules-load.service yubiOS-enroll.service' "$u"
+  grep -qx 'ConditionPathExists=|/var/lib/yubiOS/secureboot/.enrolled' "$u"
+  grep -qx 'ConditionPathExists=!/run/yubiOS/sb-enrolled-this-boot' "$u"
+  grep -qx 'StandardOutput=journal+console' "$u"
+  grep -qx 'WantedBy=multi-user.target' "$u"
+  refute grep -qE '^Before=.*(gdm|display-manager)' "$u"
+  [ "$(stat -c %a "$u")" = 644 ] || [ "$(( 0$(stat -c %a "$u") & 2 ))" -eq 0 ]
+}
+
+# ══ enroll-backup.sh ═════════════════════════════════════════════════════════
+
+@test "backup sb (both keys inserted): dual-certificate db and KEK, primary signs, ESP mirrors both certs" {
+  owner_enrolled; two_keys; stub_ykman; stub_openssl
+  run "$BACKUP_SH" --only sb --user yubios <<< ""
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"Backup FIDO2 device: /dev/hidraw2 (serial 222)"* ]]
+  [[ "$output" == *"[yubiOS] BACKUP_STEP step=sb db=primary+backup kek=primary+backup"* ]]
+  K="$W/keys"
+  # db-backup.crt was minted on the backup token (its key), not the primary.
+  [ "$("$REAL_OPENSSL" x509 -in "$K/db-backup.crt" -noout -pubkey)" = "$(cat "$W/k/backup.pub")" ]
+  # db.esl = ESL(db.crt) || ESL(db-backup.crt), always rebuilt from both certs.
+  cmp -s "$K/db.esl" <(cat "$K/db.esl.primary" "$K/db-backup.esl")
+  grep -q "$(der_hex "$K/db.crt")" <(od -An -tx1 -v "$K/db.esl" | tr -d ' \n')
+  grep -q "$(der_hex "$K/db-backup.crt")" <(od -An -tx1 -v "$K/db.esl" | tr -d ' \n')
+  # firmware db holds the dual ESL, both ESP dirs carry db.auth with the backup DER.
+  [ "$(tail -c +5 "$YUBIOS_EFIVARS/db-$GD" | sha256sum)" = "$(sha256sum < "$K/db.esl")" ]
+  for d in secureboot keys; do
+    cmp -s "$K/db.auth" "$YUBIOS_ESP/EFI/yubiOS/$d/db.auth"
+    [ -f "$YUBIOS_ESP/EFI/yubiOS/$d/db-backup.crt" ]
+    [ -f "$YUBIOS_ESP/EFI/yubiOS/$d/KEK-backup.crt" ]
+  done
+  # db update signed by KEK.crt on the PRIMARY token (serial 111); KEK by PK.crt.
+  grep -q "^openssl smime .*-in db.dual.forsig .*-signer $K/KEK.crt -inkey pkcs11:token=YubiKey%20PIV%20%23111;id=%01;type=private" "$STUB_LOG"
+  grep -q "^openssl smime .*-in KEK.dual.forsig .*-signer $K/PK.crt -inkey pkcs11:token=YubiKey%20PIV%20%23111" "$STUB_LOG"
+  grep -q "^openssl req .*-key pkcs11:token=YubiKey%20PIV%20%23222" "$STUB_LOG"
+  refute grep -q -- '-a ' <(grep '^sign-efi-sig-list' "$STUB_LOG")
+  [ -f "$YUBIOS_STATE_DIR/.sb-backup-enrolled" ]
+  [ "$(stat -c %a "$K/db.auth")" = 644 ]
+}
+
+@test "backup sb: timestamp is strictly newer than the owner enrollment (.sb-auth-time)" {
+  owner_enrolled; two_keys; stub_ykman; stub_openssl
+  prev=$(( $(date -u +%s) + 10 * 86400 ))
+  printf 'T_EPOCH=%s\nT=x\n' "$prev" > "$W/keys/.sb-auth-time"
+  run "$BACKUP_SH" --only sb <<< ""
+  [ "$status" -eq 0 ]
+  [ "$(sed -n 's/^T_EPOCH=//p' "$W/keys/.sb-auth-time")" -eq $((prev + 120)) ]
+  want="$(date -u -d "@$((prev + 120))" '+%Y-%m-%d %H:%M:%S')"
+  grep -q "^sign-efi-sig-list -c $W/keys/KEK.crt -t $want -o db db.dual.esl" "$STUB_LOG"
+}
+
+@test "backup sb: rerun is idempotent (backup already in firmware db and ESP db.auth)" {
+  owner_enrolled; two_keys; stub_ykman; stub_openssl
+  run "$BACKUP_SH" --only sb <<< ""
+  [ "$status" -eq 0 ]
+  : > "$STUB_LOG"
+  run "$BACKUP_SH" --only sb <<< ""
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"db already holds the backup certificate"* ]]
+  refute grep -q '^efi-updatevar' "$STUB_LOG"
+}
+
+@test "backup sb: Setup Mode (primary lost, PK cleared) is handled with re-enroll guidance, no write" {
+  owner_enrolled; two_keys; stub_ykman; stub_openssl
+  set_u8 SetupMode "$GG" 1
+  run "$BACKUP_SH" --only sb <<< ""
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"Setup Mode"* ]]
+  [[ "$output" == *"yubiOS-enroll-sb all"* ]]
+  [[ "$output" == *"sb=setup-mode"* ]]
+  refute grep -q '^efi-updatevar' "$STUB_LOG"
+}
+
+@test "backup sb: firmware rejecting the update fails closed and leaves db.auth untouched" {
+  owner_enrolled; two_keys; stub_ykman; stub_openssl
+  echo owner-db-auth > "$W/keys/db.auth"
+  export STUB_REJECT=1
+  run "$BACKUP_SH" --only sb <<< ""
+  [ "$status" -ne 0 ]
+  [ "$(cat "$W/keys/db.auth")" = owner-db-auth ]
+}
+
+@test "backup sb (one key at a time): backup cert minted, then the swapped-in primary signs" {
+  owner_enrolled; stub_ykman; stub_openssl
+  stub fido2-token 'echo "/dev/hidraw1: Yubico"'
+  yk 0 backup current
+  # The swap happens while enroll-backup waits at the prompt. Serial listings:
+  # 1 identify, 2 step_sb key count, 3 signer probe (backup: no match, prompt),
+  # 4 signer probe after the prompt: by then the user has swapped in the primary.
+  mv "$W/bin/ykman" "$W/bin/ykman.inner"
+  cat > "$W/bin/ykman" <<'EOF'
+#!/bin/bash
+if [ "$1 $2" = "list --serials" ]; then
+  n=$(( $(cat "$W/lists" 2>/dev/null || echo 0) + 1 )); echo "$n" > "$W/lists"
+  [ "$n" -ge 4 ] && { cp "$W/k/primary.pub" "$W/k/yk-current.pub"; cp "$W/k/primary.key" "$W/k/yk-current.key"; }
+fi
+exec "$W/bin/ykman.inner" "$@"
+EOF
+  chmod +x "$W/bin/ykman"
+  run "$BACKUP_SH" --only sb <<< $'\n\n'
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"Remove the BACKUP key, insert the PRIMARY key"* ]]
+  [[ "$output" == *"BACKUP_STEP step=sb db=primary+backup"* ]]
+  [ "$("$REAL_OPENSSL" x509 -in "$W/keys/db-backup.crt" -noout -pubkey)" = "$(cat "$W/k/backup.pub")" ]
+  grep -q "^openssl smime .*-signer $W/keys/KEK.crt -inkey pkcs11:id=%01;type=private" "$STUB_LOG"
+}
+
+@test "backup: refuses when the only inserted key is the primary" {
+  owner_enrolled; stub_ykman; stub_openssl
+  stub fido2-token 'echo "/dev/hidraw1: Yubico"'
+  yk 0 primary current
+  run "$BACKUP_SH" --only sb <<< ""
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"The inserted key is the PRIMARY"* ]]
+}
+
+backup_tool_stubs() {
+  stub pamu2fcfg '[ "$1" = --version ] && { echo "pamu2fcfg 1.4.0"; exit 0; }
+n=0; u=""; while [ $# -gt 0 ]; do case "$1" in -n) n=1;; -u) u="$2"; shift;; esac; shift; done
+[ "$n" = 1 ] && echo ":KH9,PK9,es256,+presence+pin" || echo "$u:KH9,PK9,es256,+presence+pin"'
+  printf '#!/bin/bash\necho 1.4.0\n' > "$W/bin/rpm"; chmod +x "$W/bin/rpm"
+  stub ssh-keygen 'f=""; prev=""; for a in "$@"; do [ "$prev" = -f ] && f="$a"; prev="$a"; done; echo priv > "$f"; echo "sk-ssh-ed25519@openssh.com AAAA backup" > "$f.pub"'
+  echo 1 > "$W/luks_tokens"
+  stub cryptsetup '[ "$1" = luksDump ] && printf "{\"tokens\":{%s}}" "$(seq 1 "$(cat "$W/luks_tokens")" | sed "s/.*/\"&\":{\"type\":\"systemd-fido2\"}/" | paste -sd, -)"; exit 0'
+  stub systemd-cryptenroll 'echo 2 > "$W/luks_tokens"'
+  echo 1 > "$W/homed_creds"
+  stub homectl 'case "$1" in inspect) [ "$2" = --json=short ] && printf "{\"userName\":\"yubios\",\"fido2HmacCredential\":[%s]}" "$(seq 1 "$(cat "$W/homed_creds")" | sed "s/.*/\"c&\"/" | paste -sd, -)"; exit 0 ;; update) echo 2 > "$W/homed_creds" ;; esac; exit 0'
+  stub systemctl 'exit 0'
+  export YUBIOS_BOOT_DISK=/dev/fakedisk
+  stub lsblk 'case "$*" in *-nP*) echo "NAME=\"/dev/fakedisk3\" TYPE=\"part\" FSTYPE=\"crypto_LUKS\" PARTLABEL=\"yubiOS-luks\" LABEL=\"yubiOS-luks\"";; *) echo fakedisk;; esac'
+  mkdir -p "$YUBIOS_STATE_DIR/ssh/yubios"; echo primary > "$YUBIOS_STATE_DIR/ssh/yubios/id_ed25519_sk"
+  printf 'yubios:KH0,PK0,es256,+presence+pin\n' > "$YUBIOS_U2F_KEYS_FILE"; chmod 600 "$YUBIOS_U2F_KEYS_FILE"
+}
+
+@test "backup (both keys): LUKS2 unlocks with the primary and enrolls the exact backup hidraw; homed appends; SSH stub; PAM last" {
+  mkkey primary; mkkey backup
+  two_keys; stub_ykman; backup_tool_stubs
+  # PAM runs after the primary is unplugged: from the 2nd device listing on, only hidraw2.
+  stub fido2-token 'n=$(( $(cat "$W/fido_calls" 2>/dev/null || echo 0) + 1 )); echo $n > "$W/fido_calls"
+if [ -e "$W/primary_unplugged" ]; then echo "/dev/hidraw2: Yubico"; else printf "/dev/hidraw1: Yubico\n/dev/hidraw2: Yubico\n"; fi'
+  stub sleep 'touch "$W/primary_unplugged"'
+  run "$BACKUP_SH" --user yubios --only luks,homed,ssh,pam --backup-serial 222 <<< ""
+  [ "$status" -eq 0 ]
+  grep -qx "systemd-cryptenroll --fido2-device=/dev/hidraw2 --unlock-fido2-device=/dev/hidraw1 --fido2-with-client-pin=yes --fido2-with-user-presence=yes /dev/fakedisk3" "$STUB_LOG"
+  refute grep -q 'fido2-device=auto' "$STUB_LOG"
+  grep -qx "homectl update yubios --fido2-device=/dev/hidraw2 --fido2-with-client-pin=yes --fido2-with-user-presence=yes" "$STUB_LOG"
+  refute grep -qE 'homectl .*luks-discard|systemctl restart' "$STUB_LOG"
+  grep -q "^ssh-keygen -t ed25519-sk .*-O device=/dev/hidraw2 .*-f $YUBIOS_STATE_DIR/ssh/yubios/id_ed25519_sk_backup" "$STUB_LOG"
+  [ -s "$YUBIOS_STATE_DIR/ssh/yubios/id_ed25519_sk_backup.pub" ]
+  grep -qx 'yubios:KH0,PK0,es256,+presence+pin:KH9,PK9,es256,+presence+pin' "$YUBIOS_U2F_KEYS_FILE"
+  grep -q -- '^pamu2fcfg -n -o pam://yubiOS -i pam://yubiOS -N' "$STUB_LOG"
+  [[ "$output" == *"BACKUP_DONE user=yubios luks=2 homed=2 ssh=1 pam=2"* ]]
+}
+
+@test "backup (one key, primary not available): LUKS2 asks for the recovery key; reruns are idempotent" {
+  stub_ykman; backup_tool_stubs
+  stub fido2-token 'echo "/dev/hidraw1: Yubico"'
+  run "$BACKUP_SH" --only pam,luks,homed <<< ""
+  [ "$status" -eq 0 ]
+  grep -qx "systemd-cryptenroll --fido2-device=/dev/hidraw1 --fido2-with-client-pin=yes --fido2-with-user-presence=yes /dev/fakedisk3" "$STUB_LOG"
+  [[ "$output" == *"recovery key"* ]]
+  : > "$STUB_LOG"
+  run "$BACKUP_SH" --only pam,luks,homed <<< ""
+  [ "$status" -eq 0 ]
+  refute grep -q '^systemd-cryptenroll' "$STUB_LOG"
+  refute grep -q '^homectl update' "$STUB_LOG"
+  refute grep -q '^pamu2fcfg -n' "$STUB_LOG"
+  [[ "$output" == *"already has 2 FIDO2 tokens"* ]]
+}
+
+@test "backup --verify-backup execs the read-only checker" {
+  run "$BACKUP_SH" --verify-backup --user nobody-here
+  [[ "$output" == *"[yubiOS] BACKUP_"*"user=nobody-here"* ]]
+}
+
+# ══ verify-backup.sh ═════════════════════════════════════════════════════════
+
+@test "verify-backup: all five boundaries ready -> BACKUP_READY; a missing one -> BACKUP_INCOMPLETE" {
+  owner_enrolled; two_keys; stub_ykman; stub_openssl; backup_tool_stubs
+  touch "$YUBIOS_STATE_DIR/.luks-enrolled" "$YUBIOS_STATE_DIR/.homed-enrolled"
+  echo 2 > "$W/luks_tokens"; echo 2 > "$W/homed_creds"
+  printf 'yubios:A:B\n' > "$YUBIOS_U2F_KEYS_FILE"
+  echo pub > "$YUBIOS_STATE_DIR/ssh/yubios/id_ed25519_sk_backup.pub"
+  run "$BACKUP_SH" --only sb <<< ""
+  [ "$status" -eq 0 ]
+  run "$VBK" --user yubios
+  [ "$status" -eq 0 ]
+  [[ "$output" == "[yubiOS] BACKUP_READY user=yubios luks=2 homed=2 pam=2 ssh=1 sb_db=primary+backup sb_kek=primary+backup resign="* ]]
+  echo 1 > "$W/homed_creds"; rm "$YUBIOS_STATE_DIR/ssh/yubios/id_ed25519_sk_backup.pub"
+  run "$VBK" --user yubios
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"BACKUP_INCOMPLETE"*"missing=homed,ssh"* ]]
+  [[ "$output" == *"--only homed,ssh"* ]]
+}
+
+@test "verify-backup: db-backup.crt in firmware but missing from the ESP db.auth is incomplete" {
+  owner_enrolled; two_keys; stub_ykman; stub_openssl
+  run "$BACKUP_SH" --only sb <<< ""
+  [ "$status" -eq 0 ]
+  echo stale > "$YUBIOS_ESP/EFI/yubiOS/secureboot/db.auth"
+  run "$VBK" --user yubios
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"sb_db=primary(backup:firmware=1,esp=0)"* ]]
+}
+
+# ══ uki-sync-and-sign.sh ═════════════════════════════════════════════════════
+
+uki_env() {
+  export YUBIOS_OCI_DIR="$W/oci" YUBIOS_MODULES_DIR="$W/modules" YUBIOS_OS_RELEASE="$W/os-release"
+  export YUBIOS_SDBOOT_DRIVERS_DIR="$W/sdboot" YUBIOS_IMA_DIR="$W/ima" YUBIOS_KARGS_DIR="$W/kargs.d"
+  export YUBIOS_ARCH=aarch64
+  K=7.3.4-300.fc45.aarch64
+  mkdir -p "$W/modules/$K/dtb/rockchip" "$W/kargs.d" "$YUBIOS_ESP/EFI/Linux/bootc" "$YUBIOS_ESP/loader/entries"
+  printf 'ID="yubios"\nVERSION_ID="45"\n' > "$W/os-release"
+  echo vmlinuz > "$W/modules/$K/vmlinuz"; echo initrd > "$W/modules/$K/initramfs.img"
+  touch -d '-1 hour' "$W/modules/$K/vmlinuz"
+  echo dtb > "$W/modules/$K/dtb/rockchip/rk3399-rockpro64.dtb"; echo dtb > "$W/modules/$K/dtb/rockchip/rk3588-rock-5b.dtb"
+  cat > "$W/kargs.d/50-yubiOS.toml" <<'EOF'
+# yubiOS persistent kernel arguments
+kargs = [
+  # comment line
+  "root=LABEL=yubiOS-root",
+  "rw",
+  "rd.driver.pre=tee,optee,tpm_ftpm_tee",
+  "splash",
+  "quiet",
+  "systemd.show_status=1",
+  "no_console_suspend",
+]
+EOF
+  printf 'kargs = ["x86-only"]\nmatch-architectures = ["x86_64"]\n' > "$W/kargs.d/60-x86.toml"
+  stub ukify 'out=""; prev=""; for a in "$@"; do [ "$prev" = --output ] && out="$a"; prev="$a"; done; printf "UKI %s\n" "$*" > "$out"'
+  stub dracut 'exit 0'
+  # Signatures: systemd-sbsign appends SIG:<cert basename>; sbverify passes when present.
+  stub systemd-sbsign 'out=""; c=""; prev=""; for a in "$@"; do [ "$prev" = --output ] && out="$a"; [ "$prev" = --certificate ] && c="$a"; prev="$a"; done; { cat "${!#}"; echo "SIG:$(basename "$c")"; } > "$out"'
+  stub sbverify 'c="$2"; grep -q "SIG:$(basename "$c")" "${!#}"'
+}
+
+@test "uki-sync: fallback UKI cmdline = kargs.d (match-architectures honoured) + composefs args; --devicetree-auto for rk3399 and rk3588" {
+  uki_env
+  export YUBIOS_COMPOSEFS_DIGEST=aaaa1111
+  echo "BOOT_IMAGE=x root=LABEL=yubiOS-root composefs.digest=v1-sha512-12:aaaa1111 composefs=aaaa1111" > "$W/cmdline"
+  run "$SYNC_SH" --kver "$K" --reason t
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"UKI_FALLBACK_CMDLINE"* ]]
+  cmd="$(grep '^ukify build' "$STUB_LOG")"
+  [[ "$cmd" == *"--cmdline root=LABEL=yubiOS-root rw rd.driver.pre=tee,optee,tpm_ftpm_tee splash quiet systemd.show_status=1 no_console_suspend composefs.digest=v1-sha512-12:aaaa1111 composefs=aaaa1111 --uname"* ]]
+  [[ "$cmd" != *x86-only* ]]
+  [[ "$cmd" == *"--devicetree-auto=$W/modules/$K/dtb/rockchip/rk3399-rockpro64.dtb"* ]]
+  [[ "$cmd" == *"--devicetree-auto=$W/modules/$K/dtb/rockchip/rk3588-rock-5b.dtb"* ]]
+}
+
+@test "uki-sync: staged digest != booted digest uses composefs=<staged>; missing kargs.d keeps the required args" {
+  uki_env
+  export YUBIOS_COMPOSEFS_DIGEST=bbbb2222
+  echo "composefs=aaaa1111" > "$W/cmdline"
+  rm -f "$W/kargs.d"/*.toml
+  run "$SYNC_SH" --kver "$K" --reason t
+  [ "$status" -eq 0 ]
+  cmd="$(grep '^ukify build' "$STUB_LOG")"
+  [[ "$cmd" == *"composefs=bbbb2222 --uname"* ]]
+  [[ "$cmd" != *aaaa1111* ]]
+  for a in root=LABEL=yubiOS-root systemd.show_status=1 rd.driver.pre=tee,optee,tpm_ftpm_tee; do [[ "$cmd" == *" $a "* || "$cmd" == *"--cmdline $a "* ]]; done
+  [[ "$cmd" != *plymouth* ]]
+}
+
+@test "uki-sync: a new digest keeps the previous UKI as the -2 rollback entry instead of clobbering it" {
+  uki_env
+  echo "old-uki" > "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-aaaa1111.efi"
+  printf 'title yubios 45 (k, bootc, uki)\nversion k\nuki /EFI/Linux/bootc/bootc_composefs-aaaa1111.efi\nsort-key bootc-yubios-1\n' \
+    > "$YUBIOS_ESP/loader/entries/bootc_yubios-45-1.conf"
+  printf 'title ostree\nuki /EFI/Linux/bootc/bootc_composefs-aaaa1111.efi\n' > "$YUBIOS_ESP/loader/entries/ostree-1.conf"
+  export YUBIOS_COMPOSEFS_DIGEST=bbbb2222
+  run "$SYNC_SH" --kver "$K" --reason t
+  [ "$status" -eq 0 ]
+  grep -qx 'uki /EFI/Linux/bootc/bootc_composefs-bbbb2222.efi' "$YUBIOS_ESP/loader/entries/bootc_yubios-45-1.conf"
+  grep -qx 'uki /EFI/Linux/bootc/bootc_composefs-aaaa1111.efi' "$YUBIOS_ESP/loader/entries/bootc_yubios-45-2.conf"
+  grep -qx 'sort-key bootc-yubios-2' "$YUBIOS_ESP/loader/entries/bootc_yubios-45-2.conf"
+  grep -q '(rollback)$' "$YUBIOS_ESP/loader/entries/bootc_yubios-45-2.conf"
+  [ "$(cat "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-aaaa1111.efi")" = old-uki ]
+  grep -qx 'uki /EFI/Linux/bootc/bootc_composefs-aaaa1111.efi' "$YUBIOS_ESP/loader/entries/ostree-1.conf"
+}
+
+@test "uki-sync: a bootc-owned entry for the digest is left untouched (re-sign in place only)" {
+  uki_env
+  printf 'title bootc staged\nuki /EFI/Linux/bootc/bootc_composefs-bbbb2222.efi\nsort-key 0\n' > "$YUBIOS_ESP/loader/entries/bootc-staged.conf"
+  cp "$YUBIOS_ESP/loader/entries/bootc-staged.conf" "$W/before.conf"
+  export YUBIOS_COMPOSEFS_DIGEST=bbbb2222
+  run "$SYNC_SH" --kver "$K" --reason t
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"already references it (left untouched)"* ]]
+  cmp -s "$W/before.conf" "$YUBIOS_ESP/loader/entries/bootc-staged.conf"
+  [ ! -e "$YUBIOS_ESP/loader/entries/bootc_yubios-45-1.conf" ]
+}
+
+@test "uki-sync: ostree-1.conf is repointed only when its UKI is missing" {
+  uki_env
+  printf 'title ostree\nuki /EFI/Linux/bootc/bootc_composefs-gone.efi\n' > "$YUBIOS_ESP/loader/entries/ostree-1.conf"
+  export YUBIOS_COMPOSEFS_DIGEST=bbbb2222
+  run "$SYNC_SH" --kver "$K" --reason t
+  [ "$status" -eq 0 ]
+  grep -qx 'uki /EFI/Linux/bootc/bootc_composefs-bbbb2222.efi' "$YUBIOS_ESP/loader/entries/ostree-1.conf"
+}
+
+@test "uki-sync: inserted backup key signs with db-backup.crt (signer piv-slot-9a:db-backup), rollback UKI re-signed too" {
+  uki_env; mkkey primary; mkkey backup; stub_ykman
+  cp "$W/k/primary.crt" "$W/keys/db.crt"; cp "$W/k/backup.crt" "$W/keys/db-backup.crt"; touch "$YUBIOS_SB_ENROLLED_MARK"
+  yk 0 backup current
+  echo "ci-signed SIG:ci" > "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-aaaa1111.efi"
+  printf 'title old\nuki /EFI/Linux/bootc/bootc_composefs-aaaa1111.efi\nsort-key bootc-yubios-1\n' > "$YUBIOS_ESP/loader/entries/bootc_yubios-45-1.conf"
+  export YUBIOS_COMPOSEFS_DIGEST=bbbb2222
+  run "$SYNC_SH" --kver "$K" --reason t
+  [ "$status" -eq 0 ]
+  grep -q '"signer":"piv-slot-9a:db-backup"' "$W/oci/last-deployed.json"
+  grep -q 'SIG:db-backup.crt' "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-bbbb2222.efi"
+  grep -q 'SIG:db-backup.crt' "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-aaaa1111.efi"
+  [[ "$output" == *"UKI_RESIGNED entry=bootc_yubios-45-2.conf digest=aaaa1111"* ]]
+  [ ! -e "$W/keys/slot9a-pub.pem" ]
+}
+
+@test "uki-sync --check: detect-only, exit 10 with UKI_RESIGN_PENDING; 0 with UKI_SIGNATURES_OK" {
+  uki_env; mkkey primary
+  cp "$W/k/primary.crt" "$W/keys/db.crt"
+  echo "uki SIG:ci" > "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-cccc.efi"
+  printf 'title x\nuki /EFI/Linux/bootc/bootc_composefs-cccc.efi\n' > "$YUBIOS_ESP/loader/entries/x.conf"
+  run "$SYNC_SH" --check
+  [ "$status" -eq 10 ]
+  [[ "$output" == *"[yubiOS] UKI_RESIGN_PENDING entry=x.conf digest=cccc run: sudo yubiOS-upgrade resign"* ]]
+  refute grep -qE '^(systemd-sbsign|ykman)' "$STUB_LOG"
+  echo "uki SIG:db.crt" > "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-cccc.efi"
+  run "$SYNC_SH" --check
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"UKI_SIGNATURES_OK"* ]]
+}
+
+@test "uki-resign units: path watches EFI/Linux/bootc and /ostree/deploy; service is detect-only (no PIN wait)" {
+  local p s; p="$(resolve usr/lib/systemd/system/yubiOS-uki-resign.path)"; s="$(resolve usr/lib/systemd/system/yubiOS-uki-resign.service)"
+  grep -qx 'PathChanged=/boot/EFI/Linux' "$p"
+  grep -qx 'PathChanged=/boot/EFI/Linux/bootc' "$p"
+  grep -qx 'PathChanged=/ostree/deploy' "$p"
+  grep -qx 'ExecStart=/usr/lib/yubiOS/uki/uki-sync-and-sign.sh --check --reason systemd-unit' "$s"
+  grep -qx 'SuccessExitStatus=10' "$s"
+  grep -qx 'StandardOutput=journal+console' "$s"
+  refute grep -qE '^Before=.*(gdm|display-manager)' "$p" "$s"
+}
+
+# ══ yubios-upgrade.sh ════════════════════════════════════════════════════════
+
+upgrade_env() {
+  uki_env; mkkey primary
+  cp "$W/k/primary.crt" "$W/keys/db.crt"; touch "$YUBIOS_SB_ENROLLED_MARK"
+  stub_ykman; yk 0 primary current
+  export YUBIOS_TEST_ALLOW_NONROOT=1 YUBIOS_UKI_SYNC_SH="$SYNC_SH"
+  echo "booted SIG:db.crt" > "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-aaaa1111.efi"
+  printf 'title a\nuki /EFI/Linux/bootc/bootc_composefs-aaaa1111.efi\n' > "$YUBIOS_ESP/loader/entries/bootc-a.conf"
+  echo "composefs=aaaa1111" > "$W/cmdline"
+  echo '{"status":{"booted":{"composefs":{"verity":"aaaa1111"}},"staged":null,"rollback":null}}' > "$W/bootc.json"
+  stub bootc 'case "$1" in
+  status) cat "$W/bootc.json" ;;
+  upgrade) [ "$2" = --check ] && exit 0
+    echo "staged-uki SIG:ci" > "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-bbbb2222.efi"
+    printf "title b\nuki /EFI/Linux/bootc/bootc_composefs-bbbb2222.efi\n" > "$YUBIOS_ESP/loader/entries/bootc-b.conf"
+    echo "{\"status\":{\"booted\":{\"composefs\":{\"verity\":\"aaaa1111\"}},\"staged\":{\"composefs\":{\"verity\":\"bbbb2222\"}},\"rollback\":null}}" > "$W/bootc.json" ;;
+  rollback) exit 0 ;;
+esac'
+}
+
+@test "yubios-upgrade status: booted/staged/rollback digests and per-entry signers" {
+  upgrade_env
+  run "$UPG" status
+  [ "$status" -eq 0 ]
+  [ "$output" = "[yubiOS] UPGRADE_STATUS booted=aaaa1111 staged=none rollback=none signers=bootc-a=db" ]
+}
+
+@test "yubios-upgrade upgrade: re-signs the bootc staged UKI in place, verifies staged + rollback, then says reboot is safe" {
+  upgrade_env
+  run "$UPG" upgrade
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"[yubiOS] UPGRADE_STAGED digest=bbbb2222 signer=piv-slot-9a:db rollback=aaaa1111 rollback_signer=db"* ]]
+  [[ "$output" == *"Reboot is safe"* ]]
+  grep -q 'SIG:db.crt' "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-bbbb2222.efi"
+  grep -qx 'uki /EFI/Linux/bootc/bootc_composefs-bbbb2222.efi' "$YUBIOS_ESP/loader/entries/bootc-b.conf"
+  grep -qx 'STAGED=bbbb2222' "$YUBIOS_STATE_DIR/upgrade.state"
+  echo "composefs=bbbb2222" > "$W/cmdline"
+  run "$UPG" verify
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"UPGRADE_BOOT_OK booted=bbbb2222"* ]]
+  echo "composefs=aaaa1111" > "$W/cmdline"
+  run "$UPG" verify
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"UPGRADE_BOOT_ROLLED_BACK booted=aaaa1111 expected=bbbb2222"* ]]
+}
+
+@test "yubios-upgrade upgrade: refuses 'reboot is safe' when the staged UKI stays unsigned" {
+  upgrade_env
+  printf '#!/bin/bash\nexit 0\n' > "$W/bin/noop-sync"; chmod +x "$W/bin/noop-sync"
+  export YUBIOS_UKI_SYNC_SH="$W/bin/noop-sync"
+  run "$UPG" upgrade
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"UPGRADE_NOT_SAFE staged=bbbb2222 signer=unsigned"* ]]
+  [[ "$output" != *"Reboot is safe"* ]]
+}
+
+@test "yubios-upgrade tamper-check: OK when every entry is owner-signed, FAIL otherwise; --stage-test flips a byte" {
+  upgrade_env
+  run "$UPG" tamper-check
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"TAMPER_CHECK_OK entries=1"* ]]
+  head -c 9000 /dev/zero > "$W/big"; { cat "$W/big"; echo "SIG:db.crt"; } > "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-aaaa1111.efi"
+  stub bootctl 'exit 0'
+  run "$UPG" tamper-check --stage-test
+  [[ "$output" == *"TAMPER_TEST_STAGED entry=yubios-tamper.conf"* ]] || [[ "$output" == *"still verifies"* ]]
+  run "$UPG" tamper-check --cleanup
+  [ "$status" -eq 0 ]
+  [ ! -e "$YUBIOS_ESP/loader/entries/yubios-tamper.conf" ]
+  echo "foreign" > "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-aaaa1111.efi"
+  run "$UPG" tamper-check
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"TAMPER_CHECK_FAIL entries=1 not_owner_signed=1"* ]]
+}
+
+@test "yubios-upgrade: unknown subcommand exits 2" {
+  run "$UPG" bogus
+  [ "$status" -eq 2 ]
+}

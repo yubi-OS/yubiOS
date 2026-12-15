@@ -9,6 +9,20 @@
 #      95-yubios-uki-resign.install, and %transfiletriggerin),
 #   2. rpm-ostree / bootc deployments (via yubiOS-uki-resign.path/.service), and
 #   3. Initial yubiOS-enroll (enroll-sb.sh resign / all -> --from-signed-esp).
+#   4. yubiOS-upgrade (attended): --resign-entries re-signs every UKI a BLS entry
+#      references that is not owner-signed yet (staged + rollback deployments).
+#
+# OMN-210/212:
+#   * The signer is picked by a FRESH slot 9a export matched against db.crt or
+#     db-backup.crt (yubiOS_select_db_signer); slot9a-pub.pem is never cached.
+#   * A locally built UKI takes its cmdline from bootc kargs.d (the cmdline that
+#     boots) plus composefs.digest=/composefs= for the target digest, and
+#     always carries --devicetree-auto for rk3399 + rk3588 on aarch64.
+#   * BLS entries written by bootc are left alone (their UKI is re-signed in
+#     place); the previous bootc_yubios-<ver>-1.conf moves to -2.conf when it
+#     points at another existing UKI, so the A/B rollback entry survives.
+#   * --check is detect-only (no PIN, no touch): prints UKI_RESIGN_PENDING lines
+#     and exits 10 when an entry's UKI is not owner-signed (used by the .path unit).
 
 set -euo pipefail
 
@@ -21,8 +35,10 @@ KVER=""
 KERNEL_IMAGE=""
 FROM_SIGNED_ESP=0
 ESP="${YUBIOS_ESP:-/efi}"
-# enable logo with plymouth.ignore-serial-consoles
-ENABLE_LOGO_KARG=""
+CHECK_ONLY=0
+RESIGN_ENTRIES_ONLY=0
+ARCH="${YUBIOS_ARCH:-$(uname -m)}"
+PROC_CMDLINE="${YUBIOS_PROC_CMDLINE:-/proc/cmdline}"
 KEYDIR="${YUBIOS_SB_KEYDIR:-/var/lib/yubiOS/secureboot}"
 ENROLLED_MARK="${YUBIOS_SB_ENROLLED_MARK:-/var/lib/yubiOS/.sb-enrolled}"
 OCI_DIR="${YUBIOS_OCI_DIR:-/var/lib/yubiOS/oci}"
@@ -39,8 +55,10 @@ while [ "$#" -gt 0 ]; do
     --esp) ESP="${2:-/efi}"; shift 2 ;;
     --keydir) KEYDIR="${2:-/var/lib/yubiOS/secureboot}"; shift 2 ;;
     --oci-dir) OCI_DIR="${2:-/var/lib/yubiOS/oci}"; shift 2 ;;
+    --check) CHECK_ONLY=1; shift ;;
+    --resign-entries) RESIGN_ENTRIES_ONLY=1; shift ;;
     -h|--help)
-      echo "usage: uki-sync-and-sign.sh [--reason R] [--kver KVER] [--kernel-image PATH] [--from-signed-esp] [--esp DIR] [--keydir DIR] [--oci-dir DIR]"
+      echo "usage: uki-sync-and-sign.sh [--reason R] [--kver KVER] [--kernel-image PATH] [--from-signed-esp] [--esp DIR] [--keydir DIR] [--oci-dir DIR] [--check] [--resign-entries]"
       exit 0
       ;;
     *)
@@ -98,10 +116,10 @@ resolve_composefs_digest() {
         ;;
     esac
   fi
-  if [ -r /proc/cmdline ]; then
+  if [ -r "$PROC_CMDLINE" ]; then
     local cmd_cfs
-    cmd_cfs="$(sed -nE 's/.*composefs\.digest=v[12]-sha(256|512)-[0-9]+:\??([0-9a-fA-F]+).*/\2/p' /proc/cmdline | head -n1 || true)"
-    [ -z "$cmd_cfs" ] && cmd_cfs="$(sed -nE 's/.*composefs=\??([0-9a-fA-F]+).*/\1/p' /proc/cmdline | head -n1 || true)"
+    cmd_cfs="$(sed -nE 's/.*composefs\.digest=v[12]-sha(256|512)-[0-9]+:\??([0-9a-fA-F]+).*/\2/p' "$PROC_CMDLINE" | head -n1 || true)"
+    [ -z "$cmd_cfs" ] && cmd_cfs="$(sed -nE 's/.*composefs=\??([0-9a-fA-F]+).*/\1/p' "$PROC_CMDLINE" | head -n1 || true)"
     if [ -n "$cmd_cfs" ]; then
       printf '%s\n' "$cmd_cfs"
       return 0
@@ -153,14 +171,68 @@ ensure_initramfs_same_fs() {
   fi
 }
 
-collect_kargs() {
-  local cfs_digest="$1"
-  local pre_drivers="tee,optee,tpm_ftpm_tee"
-  if [ "$(uname -m)" = "x86_64" ]; then
-    pre_drivers="tpm_tis,tpm_crb"
+# kargs from bootc kargs.d (*.toml, sorted), honouring match-architectures. Prints
+# one argument per line. Source dir: YUBIOS_KARGS_DIR, else the staged rootfs,
+# else /usr/lib/bootc/kargs.d.
+kargs_from_kargs_d() {
+  local dir="${YUBIOS_KARGS_DIR:-}" f
+  if [ -z "$dir" ]; then
+    if [ -n "${YUBIOS_ROOTFS_FOR_UKIFY:-}" ] && [ -d "${YUBIOS_ROOTFS_FOR_UKIFY}/usr/lib/bootc/kargs.d" ]; then
+      dir="${YUBIOS_ROOTFS_FOR_UKIFY}/usr/lib/bootc/kargs.d"
+    else
+      dir=/usr/lib/bootc/kargs.d
+    fi
   fi
-  local kargs="composefs=${cfs_digest} root=dissect mount.usr=dissect rw fsck.repair=yes selinux=0 rd.driver.pre=${pre_drivers} ima_policy=tcb ima_hash=sha256 rd.luks=1 rd.luks.options=fido2-device=auto,fido2-with-client-pin=yes,fido2-with-user-presence=yes audit=0 splash quiet ${ENABLE_LOGO_KARG} no_console_suspend"
-  printf '%s\n' "$kargs"
+  for f in "$dir"/*.toml; do
+    [ -f "$f" ] || continue
+    awk -v arch="$ARCH" '
+      function strip(l) { sub(/#.*/, "", l); return l }
+      { line = strip($0) }
+      line ~ /^[[:space:]]*match-architectures[[:space:]]*=/ {
+        archs = line; sub(/^[^=]*=/, "", archs)
+        if (archs !~ ("\"" arch "\"")) skip = 1
+        next
+      }
+      line ~ /^[[:space:]]*kargs[[:space:]]*=/ { inside = 1; sub(/^[^=]*=/, "", line) }
+      inside {
+        while (match(line, /"[^"]*"/)) { out[++n] = substr(line, RSTART + 1, RLENGTH - 2); line = substr(line, RSTART + RLENGTH) }
+        if (line ~ /\]/) inside = 0
+      }
+      END { if (!skip) for (i = 1; i <= n; i++) print out[i] }
+    ' "$f"
+  done
+}
+
+# Fallback-UKI cmdline: kargs.d verbatim (what bootc boots), plus the composefs
+# arguments for the target digest. Keeps root=LABEL=yubiOS-root,
+# systemd.show_status=1 and (aarch64) rd.driver.pre=tee,optee,tpm_ftpm_tee even if
+# kargs.d is missing. Never adds or removes plymouth/quiet/splash arguments.
+collect_kargs() {
+  local cfs_digest="$1" a cfsargs="" args=""
+  local -a list=()
+  mapfile -t list < <(kargs_from_kargs_d)
+  if [ "${#list[@]}" -eq 0 ]; then
+    yubiOS_log "kargs.d not found; using the built-in yubiOS kargs" >&2
+    list=(root=LABEL=yubiOS-root rw fsck.repair=yes selinux=0 "rd.driver.pre=tee,optee,tpm_ftpm_tee" ima_policy=tcb ima_hash=sha256 rd.luks=1 "rd.luks.options=fido2-device=auto,fido2-with-client-pin=yes,fido2-with-user-presence=yes" audit=0 splash quiet systemd.show_status=1 no_console_suspend)
+    [ "$ARCH" = x86_64 ] && list=("${list[@]/rd.driver.pre=tee,optee,tpm_ftpm_tee/rd.driver.pre=tpm_tis,tpm_crb}")
+  fi
+  for a in "${list[@]}"; do
+    case "$a" in composefs=*|composefs.digest=*) continue ;; esac
+    args="${args:+$args }$a"
+  done
+  case " $args " in *" root="*) ;; *) args="root=LABEL=yubiOS-root $args" ;; esac
+  case " $args " in *" systemd.show_status="*) ;; *) args="$args systemd.show_status=1" ;; esac
+  if [ "$ARCH" = aarch64 ]; then
+    case " $args " in *" rd.driver.pre="*) ;; *) args="$args rd.driver.pre=tee,optee,tpm_ftpm_tee" ;; esac
+  fi
+  if [ -r "$PROC_CMDLINE" ]; then
+    cfsargs="$(tr ' ' '\n' < "$PROC_CMDLINE" | grep -E '^composefs(\.digest)?=' | tr '\n' ' ' | sed 's/ *$//' || true)"
+  fi
+  case "$cfsargs" in
+    *"$cfs_digest"*) ;;
+    *) cfsargs="composefs=${cfs_digest}" ;;
+  esac
+  printf '%s %s\n' "$args" "$cfsargs"
 }
 
 build_uki_for_kver() {
@@ -175,14 +247,18 @@ build_uki_for_kver() {
 
   local splash_bmp="${YUBIOS_SPLASH_BMP:-/usr/share/yubiOS/splash/yubios-owner-orbit.bmp}"
   local -a dtb_ukify=()
-  if [ "$(uname -m)" = "aarch64" ]; then
+  if [ "$ARCH" = "aarch64" ]; then
     local dtb_root="$mod_dir"
     if [ -n "${YUBIOS_ROOTFS_FOR_UKIFY:-}" ] && [ -d "${YUBIOS_ROOTFS_FOR_UKIFY}/usr/lib/modules/$kver" ]; then
       dtb_root="${YUBIOS_ROOTFS_FOR_UKIFY}/usr/lib/modules/$kver"
     fi
     local dtb_cand
     for dtb_cand in "$dtb_root/dtb/rockchip/rk3399-rockpro64.dtb" "$dtb_root/dtb/rockchip/rk3588-rock-5b.dtb"; do
-      [ -s "$dtb_cand" ] && dtb_ukify+=("--devicetree-auto=$dtb_cand")
+      if [ -s "$dtb_cand" ]; then
+        dtb_ukify+=("--devicetree-auto=$dtb_cand")
+      else
+        yubiOS_milestone "UKI_DTB_MISSING dtb=$dtb_cand (the UKI will not carry this board's .dtbauto)" >&2
+      fi
     done
   fi
   if [ -n "${YUBIOS_ROOTFS_FOR_UKIFY:-}" ] && [ -d "${YUBIOS_ROOTFS_FOR_UKIFY}" ] && command -v bootc >/dev/null 2>&1; then
@@ -197,6 +273,7 @@ build_uki_for_kver() {
   if command -v ukify >/dev/null 2>&1 && [ -f "$vmlinuz" ] && [ -f "$initrd" ]; then
     local kargs
     kargs="$(collect_kargs "$cfs_digest")"
+    yubiOS_milestone "UKI_FALLBACK_CMDLINE kver=$kver cmdline=$kargs" >&2
     local -a ukify_args=(build --linux "$vmlinuz" --initrd "$initrd")
     [ "${#dtb_ukify[@]}" -gt 0 ] && ukify_args+=("${dtb_ukify[@]}")
     ukify_args+=(--cmdline "$kargs" --uname "$kver" --output "$out_uki")
@@ -218,6 +295,16 @@ build_uki_for_kver() {
   return 1
 }
 
+# True when PE $1 verifies against an owner db certificate (primary or backup).
+owner_verifies() {
+  local c
+  for c in "$KEYDIR/db.crt" "$KEYDIR/db-backup.crt"; do
+    [ -f "$c" ] || continue
+    sbverify --cert "$c" "$1" >/dev/null 2>&1 && return 0
+  done
+  return 1
+}
+
 sign_and_verify_pe() {
   local pe_path="$1"
   local signer_tag="unsigned"
@@ -226,29 +313,46 @@ sign_and_verify_pe() {
       command -v "$tool" >/dev/null 2>&1 || { yubiOS_log "missing signing tool: $tool" >&2; return 1; }
     done
     mkdir -p "$KEYDIR"
-    if [ ! -f "$KEYDIR/slot9a-pub.pem" ]; then
-      ykman piv keys export 9a "$KEYDIR/slot9a-pub.pem" >/dev/null 2>&1 || {
+    # Fresh slot 9a export every run (never a cached slot9a-pub.pem): the inserted
+    # key may be the primary (db.crt) or the OMN-210 backup (db-backup.crt).
+    local sel sign_cert="$KEYDIR/db.crt" sign_uri="$SB_KEY_URI" tag=db probe
+    if sel="$(yubiOS_select_db_signer "$KEYDIR")"; then
+      sign_cert="$(printf '%s\n' "$sel" | cut -f1)"
+      sign_uri="$(printf '%s\n' "$sel" | cut -f2)"
+      tag="$(printf '%s\n' "$sel" | cut -f3)"
+    elif [ -f "$KEYDIR/db-backup.crt" ]; then
+      yubiOS_log "Inserted YubiKey slot 9a matches neither db.crt nor db-backup.crt; refusing to sign $pe_path" >&2
+      return 1
+    elif yubiOS_slot9a_mismatch "$KEYDIR/db.crt"; then
+      yubiOS_log "Inserted YubiKey slot 9a does not match db.crt (no backup enrolled); refusing to sign $pe_path" >&2
+      return 1
+    else
+      probe="$(mktemp "$KEYDIR/.slot9a-probe-XXXXXX.pem")"
+      if ! ykman piv keys export 9a "$probe" >/dev/null 2>&1; then
+        rm -f "$probe"
         yubiOS_log "No key in PIV slot 9a; cannot sign $pe_path" >&2
         return 1
-      }
+      fi
+      rm -f "$probe"
     fi
     local tmp_signed
     tmp_signed="$(mktemp "$KEYDIR/signed-uki-XXXXXX.efi")"
-    yubiOS_log "Signing $(basename "$pe_path") with U2F/HSM PIV slot 9a db key ($SB_KEY_URI)" >&2
+    yubiOS_log "Signing $(basename "$pe_path") with U2F/HSM PIV slot 9a $tag key ($sign_uri)" >&2
     systemd-sbsign sign \
-      --private-key "$SB_KEY_URI" \
+      --private-key "$sign_uri" \
       --private-key-source "provider:pkcs11" \
-      --certificate "$KEYDIR/db.crt" \
+      --certificate "$sign_cert" \
       --certificate-source file \
       --output "$tmp_signed" \
       "$pe_path"
-    if ! sbverify --cert "$KEYDIR/db.crt" "$tmp_signed" >/dev/null; then
+    if ! sbverify --cert "$sign_cert" "$tmp_signed" >/dev/null; then
       rm -f "$tmp_signed"
-      yubiOS_log "Signature verification against $KEYDIR/db.crt failed for $pe_path" >&2
+      yubiOS_log "Signature verification against $sign_cert failed for $pe_path" >&2
       return 1
     fi
     mv -f "$tmp_signed" "$pe_path"
     signer_tag="piv-slot-9a"
+    [ "$tag" = db ] || signer_tag="piv-slot-9a:$tag"
   elif [ -f "$ENROLLED_MARK" ]; then
     yubiOS_log "System is marked enrolled ($ENROLLED_MARK) but $KEYDIR/db.crt is missing; refusing unsigned UKI update" >&2
     return 1
@@ -274,7 +378,7 @@ sync_sdboot_drivers_to_esp() {
     name="$(basename "$f")"
     dst="$ESP/EFI/systemd/drivers/$name"
     if [ "$FROM_SIGNED_ESP" != "1" ] && [ -f "$KEYDIR/db.crt" ] && [ -f "$ima_dir/$name.patched" ]; then
-      if [ -f "$dst" ] && sbverify --cert "$KEYDIR/db.crt" "$dst" >/dev/null 2>&1; then
+      if [ -f "$dst" ] && owner_verifies "$dst"; then
         continue
       fi
       tmp="$(mktemp "$KEYDIR/signed-drv-XXXXXX.efi")"
@@ -338,7 +442,7 @@ commit_to_local_oci_repo() {
   local uki_sha256
   uki_sha256="$(sha256sum "$signed_uki" | awk '{print $1}')"
   local go_arch="arm64"
-  case "$(uname -m)" in
+  case "$ARCH" in
     x86_64) go_arch="amd64" ;;
     aarch64|arm64) go_arch="arm64" ;;
   esac
@@ -372,6 +476,17 @@ EOF_LAST
   yubiOS_log "Committed signed UKI to local composefs OCI repository: oci:${OCI_DIR}:yubios-local:latest (manifest sha256:${man_sha}, composefs=${cfs_digest})"
 }
 
+# BLS entries that reference a UKI path ("uki" or "efi" key), one "<conf>\t<path>" per line.
+bls_entry_ukis() {
+  local conf p
+  for conf in "$ESP"/loader/entries/*.conf; do
+    [ -f "$conf" ] || continue
+    p="$(awk '$1 == "uki" || $1 == "efi" {print $2; exit}' "$conf")"
+    [ -n "$p" ] && printf '%s\t%s\n' "$conf" "$p"
+  done
+  return 0
+}
+
 deploy_uki_to_esp_and_bls() {
   local signed_uki="$1"
   local kver="$2"
@@ -386,23 +501,57 @@ deploy_uki_to_esp_and_bls() {
   version="${version:-0}"
 
   mkdir -p "$ESP/EFI/Linux/bootc" "$ESP/loader/entries"
-  local target_uki="$ESP/EFI/Linux/bootc/bootc_composefs-${cfs_digest}.efi"
+  local rel_uki="/EFI/Linux/bootc/bootc_composefs-${cfs_digest}.efi"
+  local target_uki="$ESP$rel_uki"
   if [ "$signed_uki" != "$target_uki" ]; then
     cp -f "$signed_uki" "$target_uki"
   fi
 
-  local entry_conf="$ESP/loader/entries/bootc_${os_id//-/_}-${version}-1.conf"
-  cat > "$entry_conf" <<EOF_BLS
+  local base="bootc_${os_id//-/_}-${version}"
+  local entry_conf="$ESP/loader/entries/${base}-1.conf"
+  local rollback_conf="$ESP/loader/entries/${base}-2.conf"
+
+  # bootc already owns an entry for this digest: the UKI was re-signed in place
+  # above; leave bootc's BLS entries exactly as bootc wrote them.
+  local line conf path owned=""
+  while IFS=$'\t' read -r conf path; do
+    [ -n "$conf" ] || continue
+    case "$(basename "$conf")" in "${base}"-[12].conf) continue ;; esac
+    [ "$path" = "$rel_uki" ] && owned="$conf"
+  done < <(bls_entry_ukis)
+  if [ -n "$owned" ]; then
+    yubiOS_log "Deployed signed UKI to $target_uki; bootc entry $owned already references it (left untouched)"
+    return 0
+  fi
+
+  # Keep the A/B fallback: the entry we are about to replace becomes -2.conf when it
+  # points at a different UKI that still exists on the ESP.
+  if [ -f "$entry_conf" ]; then
+    local prev
+    prev="$(awk '$1 == "uki" || $1 == "efi" {print $2; exit}' "$entry_conf")"
+    if [ -n "$prev" ] && [ "$prev" != "$rel_uki" ] && [ -f "$ESP$prev" ]; then
+      sed -e 's/^sort-key .*/sort-key bootc-'"${os_id}"'-2/' \
+          -e '/^title /{/(rollback)$/!s/$/ (rollback)/}' "$entry_conf" > "$rollback_conf.tmp"
+      mv -f "$rollback_conf.tmp" "$rollback_conf"
+      yubiOS_log "Preserved previous UKI entry as $(basename "$rollback_conf") (uki $prev)"
+    fi
+  fi
+  cat > "$entry_conf.tmp" <<EOF_BLS
 title ${os_id} ${version} (${kver}, bootc, uki)
 version ${kver}
-uki /EFI/Linux/bootc/bootc_composefs-${cfs_digest}.efi
+uki ${rel_uki}
 sort-key bootc-${os_id}-1
 EOF_BLS
+  mv -f "$entry_conf.tmp" "$entry_conf"
   if [ -d /run/yubiOS/efi/loader/entries ] && [ "$ESP" != "/run/yubiOS/efi" ]; then
     cp -f "$entry_conf" "/run/yubiOS/efi/loader/entries/$(basename "$entry_conf")" 2>/dev/null || true
   fi
+  # Repoint ostree-1.conf only when the UKI it names is gone (never clobber a live entry).
   if [ -f "$ESP/loader/entries/ostree-1.conf" ]; then
-    sed -i "s|^uki .*|uki /EFI/Linux/bootc/bootc_composefs-${cfs_digest}.efi|" "$ESP/loader/entries/ostree-1.conf" 2>/dev/null || true
+    line="$(awk '$1 == "uki" {print $2; exit}' "$ESP/loader/entries/ostree-1.conf")"
+    if [ -n "$line" ] && [ ! -f "$ESP$line" ]; then
+      sed -i "s|^uki .*|uki ${rel_uki}|" "$ESP/loader/entries/ostree-1.conf" 2>/dev/null || true
+    fi
   fi
 
   if [ "${YUBIOS_BOOTC_SWITCH_LOCAL_OCI:-0}" = "1" ] && command -v bootc >/dev/null 2>&1; then
@@ -411,8 +560,51 @@ EOF_BLS
   yubiOS_log "Deployed signed UKI to $target_uki and updated Type2 BLSConfig $entry_conf"
 }
 
+# Every UKI a BLS entry references (booted, staged, rollback) must verify against an
+# owner cert. --check: report only (exit 10 when something is pending). Otherwise
+# re-sign each pending UKI in place (attended: PIN + touch).
+check_or_resign_entry_ukis() {
+  local mode="$1" conf path f pending=0 digest
+  [ -f "$KEYDIR/db.crt" ] || { [ "$mode" = check ] && return 0; yubiOS_log "db.crt missing; nothing to re-sign" >&2; return 1; }
+  while IFS=$'\t' read -r conf path; do
+    [ -n "$conf" ] || continue
+    f="$ESP$path"
+    [ -f "$f" ] || continue
+    owner_verifies "$f" && continue
+    pending=$((pending + 1))
+    digest="$(basename "$f" .efi)"
+    digest="${digest#bootc_composefs-}"
+    if [ "$mode" = check ]; then
+      yubiOS_milestone "UKI_RESIGN_PENDING entry=$(basename "$conf") digest=$digest run: sudo yubiOS-upgrade resign"
+      continue
+    fi
+    if sign_and_verify_pe "$f" >/dev/null; then
+      yubiOS_milestone "UKI_RESIGNED entry=$(basename "$conf") digest=$digest"
+    else
+      yubiOS_log "Could not re-sign $f (entry $(basename "$conf"))" >&2
+      return 1
+    fi
+  done < <(bls_entry_ukis)
+  if [ "$mode" = check ]; then
+    [ "$pending" -eq 0 ] && { yubiOS_milestone "UKI_SIGNATURES_OK esp=$ESP"; return 0; }
+    return 10
+  fi
+  return 0
+}
+
 main() {
   local kver
+  if [ "$CHECK_ONLY" = 1 ]; then
+    local rc=0
+    check_or_resign_entry_ukis check || rc=$?
+    exit "$rc"
+  fi
+  if [ "$RESIGN_ENTRIES_ONLY" = 1 ]; then
+    check_or_resign_entry_ukis resign || exit 1
+    sync_sdboot_drivers_to_esp || true
+    sync -f "$ESP" 2>/dev/null || sync
+    exit 0
+  fi
   kver="$(resolve_kver)"
 
   if [ "$FROM_SIGNED_ESP" = "1" ]; then
@@ -459,6 +651,11 @@ main() {
   deploy_uki_to_esp_and_bls "$staged_uki" "$kver" "$cfs_digest"
   rm -f "$staged_uki"
   sync_sdboot_drivers_to_esp
+  # The rollback/staged entries must stay bootable under the owner db as well.
+  if [ "$signer_tag" != unsigned ]; then
+    check_or_resign_entry_ukis resign || exit 1
+  fi
+  sync -f "$ESP" 2>/dev/null || true
 }
 
 main "$@"

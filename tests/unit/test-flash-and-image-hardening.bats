@@ -7,6 +7,10 @@
 #     no --quiet
 #   - Containerfile.dev: yubios-dev-serial-getty-generator replaces the static
 #     ttyAMA0/ttyS0/ttyS2 getty.target.wants links (45 s dev-tty*.device timeouts)
+#   - Beta (OMN-209 / OMN-213 / OMN-214 / OMN-218): generator type=0 placeholder skip,
+#     PipeWire ConditionUser=!root drop-ins, Containerfile *.key strip,
+#     FLASH_SB_KEY_STAGING=owner-setup-mode, fetch-fedora-bootc-manifest mirror and
+#     rebase push, ci_docker-purge fedora-bootc-* preservation
 # shellcheck disable=SC2016
 
 resolve() {
@@ -146,10 +150,11 @@ gen_extract() {
   mkdir -p "$FS/sys/class/tty/console" "$FS/dev" "$OUT"
 }
 
-tty_dev() { # name [driver]
+tty_dev() { # name [driver] [serial core type]
   touch "$FS/dev/$1"
   mkdir -p "$FS/sys/class/tty/$1/device"
   [ -z "${2:-}" ] || mkdir -p "$FS/sys/class/tty/$1/device/driver"
+  [ -z "${3:-}" ] || echo "$3" > "$FS/sys/class/tty/$1/type"
 }
 
 # The generator writes symlinks to /usr/lib/systemd/system/serial-getty@.service, which does not
@@ -221,4 +226,297 @@ run_gen() { YUBIOS_SYSFS="$FS/sys" YUBIOS_DEVFS="$FS/dev" run sh "$G" "$OUT" "$O
   run_gen
   [ -L "$OUT/getty.target.wants/serial-getty@ttyFIQ0.service" ]
   [ ! -L "$OUT/getty.target.wants/serial-getty@tty0.service" ]
+}
+
+# ── Beta: generator skips bound 8250 placeholders (serial core type 0) ───────
+
+@test "generator, fvf48 ROCK 5B: bound serial8250 placeholder ttyS0 (type 0) gets no getty" {
+  [ -f "$CFD" ] || skip "repo checkout not available"
+  gen_extract
+  tty_dev ttyS0 driver 0
+  tty_dev ttyS2 driver 4
+  echo "ttyS2" > "$FS/sys/class/tty/console/active"
+  run_gen
+  [ "$status" -eq 0 ]
+  [ ! -L "$OUT/getty.target.wants/serial-getty@ttyS0.service" ]
+  [ "$(ls "$OUT/getty.target.wants")" = "serial-getty@ttyS2.service" ]
+}
+
+@test "generator keeps a real 16550A port (type 4) and falls back to the driver check without a type attribute" {
+  [ -f "$CFD" ] || skip "repo checkout not available"
+  gen_extract
+  tty_dev ttyS0 driver 4
+  : > "$FS/sys/class/tty/console/active"
+  run_gen
+  [ -L "$OUT/getty.target.wants/serial-getty@ttyS0.service" ]
+  rm -rf "$FS" "$OUT"
+  mkdir -p "$FS/sys/class/tty/console" "$FS/dev" "$OUT"
+  tty_dev ttyS2 driver
+  : > "$FS/sys/class/tty/console/active"
+  run_gen
+  [ -L "$OUT/getty.target.wants/serial-getty@ttyS2.service" ]
+  rm -rf "$FS" "$OUT"
+  mkdir -p "$FS/sys/class/tty/console" "$FS/dev" "$OUT"
+  tty_dev ttyS2 "" 4
+  : > "$FS/sys/class/tty/console/active"
+  run_gen
+  [ ! -L "$OUT/getty.target.wants/serial-getty@ttyS2.service" ]
+}
+
+# ── Beta: PipeWire user units never start for root (OMN-194 HDMI ASoC storms) ──
+
+@test "PipeWire and WirePlumber user units carry ConditionUser=!root in [Unit] drop-ins" {
+  if [ -d usr/lib/systemd/user ]; then base="$(pwd -P)/usr/lib/systemd/user"
+  elif [ -f /usr/lib/yubiOS/lib.sh ] && [ -d /usr/lib/systemd/user ]; then base=/usr/lib/systemd/user
+  else skip "repo checkout not available"; fi
+  for unit in pipewire.service pipewire.socket pipewire-pulse.service pipewire-pulse.socket wireplumber.service; do
+    found=0
+    for f in "$base/$unit.d"/*.conf; do
+      [ -f "$f" ] || continue
+      if awk '/^\[/{s=$0} s=="[Unit]" && $0=="ConditionUser=!root"{ok=1} END{exit !ok}' "$f"; then found=1; fi
+    done
+    [ "$found" -eq 1 ] || { echo "no ConditionUser=!root [Unit] drop-in for $unit" >&2; return 1; }
+  done
+}
+
+# ── Beta: the shipped rootfs carries no Secure Boot private key (OMN-209 F1) ──
+
+@test "Containerfile removes /usr/lib/yubiOS/secureboot keys after the last COPY usr/ and asserts none remain" {
+  [ -f "$CF" ] || skip "repo checkout not available"
+  copy="$(grep -n '^COPY usr/ /usr/$' "$CF" | tail -n1 | cut -d: -f1)"
+  strip="$(grep -nE 'rm -f[^;&|]*/usr/lib/yubiOS/secureboot/(\*\.key|ci-sb-db\.key)' "$CF" | head -n1 | cut -d: -f1)"
+  [ -n "$copy" ] && [ -n "$strip" ] && [ "$copy" -lt "$strip" ]
+  # The assertion sits in the same RUN: continuation lines up to the first line without a trailing backslash.
+  run awk -v s="$strip" 'NR>=s {print; if ($0 !~ /\\$/) exit}' "$CF"
+  printf '%s\n' "$output" | grep -Eq "find[^;]*-name[[:space:]]+['\"]?(\*\.key|ci-sb-db\.key)|! test -e /usr/lib/yubiOS/secureboot/ci-sb-db\.key"
+  # The strip runs in the fedora-bootc base stage or in a stage derived from it
+  # (FROM rootfs_prep AS rootfs_sealed), and the exported rootfs is flattened from that stage.
+  strip_from="$(awk -v s="$strip" 'NR<=s && /^FROM /{l=$0} END{print l}' "$CF")"
+  strip_stage="$(printf '%s\n' "$strip_from" | awk '{print $NF}')"
+  base_stage="$(grep -m1 -E '^FROM (quay\.io/fedora/fedora-bootc|docker\.io/0mniteck/build-cache)@' "$CF" | awk '{print $NF}')"
+  [ -n "$strip_stage" ] && [ -n "$base_stage" ]
+  [ "$strip_stage" = "$base_stage" ] || printf '%s\n' "$strip_from" | grep -qE "^FROM ${base_stage} AS ${strip_stage}\$"
+  grep -qx "COPY --from=${strip_stage} / /" "$CF"
+}
+
+# ── Beta: owner-setup-mode key staging in flash-device-e2e.sh (OMN-213) ─────
+
+host_arch_board() {
+  case "$(uname -m)" in aarch64) echo rockpro64-rk3399 ;; *) echo x86_64-uefi ;; esac
+}
+
+@test "flash --check-config accepts ci and owner-setup-mode and rejects anything else" {
+  [ -f "$FLASH_SH" ] || skip "repo checkout not available"
+  b="$(host_arch_board)"
+  FLASH_BOARD="$b" run bash "$FLASH_SH" --check-config
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"SB_KEY_STAGING=ci"* ]]
+  FLASH_BOARD="$b" FLASH_SB_KEY_STAGING=owner-setup-mode run bash "$FLASH_SH" --check-config
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"SB_KEY_STAGING=owner-setup-mode"* ]]
+  FLASH_BOARD="$b" FLASH_SB_KEY_STAGING=owner run bash "$FLASH_SH" --check-config
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"FLASH_SB_KEY_STAGING must be ci or owner-setup-mode"* ]]
+}
+
+@test "flash refuses owner-setup-mode with a flash-time U2F/HSM, a relative FLASH_CONTAINERS_DIR or a bad channel" {
+  [ -f "$FLASH_SH" ] || skip "repo checkout not available"
+  b="$(host_arch_board)"
+  FLASH_BOARD="$b" FLASH_SB_KEY_STAGING=owner-setup-mode FLASH_SIGN_WITH_U2F_HSM=true run bash "$FLASH_SH" --check-config
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"owner-setup-mode media must not be pre-signed"* ]]
+  FLASH_BOARD="$b" FLASH_CONTAINERS_DIR=relative/dir run bash "$FLASH_SH" --check-config
+  [ "$status" -ne 0 ]
+  FLASH_BOARD="$b" FLASH_EXPECT_CHANNEL=beta run bash "$FLASH_SH" --check-config
+  [ "$status" -ne 0 ]
+  FLASH_BOARD=rock5b-rk3588 FLASH_HOST_UNAME_OVERRIDE=aarch64 run bash "$FLASH_SH" --check-config
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"HOST_UNAME_M=aarch64"* ]]
+}
+
+@test "flash owner-setup-mode stages no variables, strips key material and verifies loaders with CI_DB_CRT" {
+  [ -f "$FLASH_SH" ] || skip "repo checkout not available"
+  grep -qF 'CI_DB_CRT="$WORK_DIR/ci-db.crt"' "$FLASH_SH"
+  grep -qF '/usr/lib/yubiOS/secureboot/db.crt > "$CI_DB_CRT"' "$FLASH_SH"
+  grep -qF 'sudo sbverify --cert "$CI_DB_CRT" "$efi_file"' "$FLASH_SH"
+  ! grep -qF 'sbverify --cert "$MNT_DIR/boot/EFI/yubiOS/secureboot/db.crt"' "$FLASH_SH"
+  grep -qF -- '--exclude="*.key"' "$FLASH_SH"
+  grep -qF 'sudo tee "$MNT_DIR/boot/EFI/yubiOS/KEY_STAGING"' "$FLASH_SH"
+  grep -qF 'owner-setup-mode: Secure Boot key material is still present on the ESP' "$FLASH_SH"
+  grep -qF '[yubiOS] FLASH_IMAGE_CHANNEL=' "$FLASH_SH"
+  # Nothing in the flash path names the CI private key any more.
+  ! grep -q 'ci-sb-db\.key' "$FLASH_SH"
+}
+
+@test "build-board-sd-image.sh forces owner-setup-mode and refuses tag-only images" {
+  b="$(resolve scripts/build-board-sd-image.sh)"
+  [ -f "$b" ] || skip "repo checkout not available"
+  grep -qF 'FLASH_SB_KEY_STAGING=owner-setup-mode' "$b"
+  grep -qF 'FLASH_SIGN_WITH_U2F_HSM=false' "$b"
+  run bash "$b" --board x86_64-uefi --image docker.io/0mniteck/yubios:latest
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"must be digest-pinned"* ]]
+  run bash "$b" --board x86_64-uefi --image "docker.io/0mniteck/yubios@sha256:ABC"
+  [ "$status" -ne 0 ]
+  run bash "$b" --board nonexistent-board --image "docker.io/0mniteck/yubios@sha256:$(printf 'a%.0s' $(seq 64))"
+  [ "$status" -ne 0 ]
+}
+
+# ── Beta: fetch-fedora-bootc-manifest mirror + race-free push (OMN-214) ─────
+
+need_yaml() {
+  python3 -c 'import yaml' 2>/dev/null || skip "python3-yaml not installed"
+}
+
+wf_run() { # workflow, step-name prefix -> prints that step's run: body
+  python3 -c '
+import sys, yaml
+doc = yaml.safe_load(open(sys.argv[1]))
+for job in doc["jobs"].values():
+    for step in job.get("steps", []):
+        if str(step.get("name", "")).startswith(sys.argv[2]):
+            print(step["run"])
+            raise SystemExit(0)
+raise SystemExit("no step starting with %r" % sys.argv[2])
+' "$1" "$2"
+}
+
+@test "fetch workflows run on staggered schedules and push with a 5-attempt fetch, rebase, push loop" {
+  need_yaml
+  W="$(resolve .github/workflows/fetch-fedora-bootc-manifest.yml)"
+  [ -f "$W" ] || skip "repo checkout not available"
+  run python3 -c '
+import sys, yaml, re
+d = sys.argv[1]
+crons = {}
+for name in ("fetch-fedora-bootc-manifest.yml", "fetch-dhi-manifest.yml", "fetch-released-tag-ref.yml"):
+    doc = yaml.safe_load(open(d + "/" + name))
+    on = doc.get(True) or doc.get("on")
+    assert "workflow_dispatch" in on, name
+    (cron,) = [c["cron"] for c in on["schedule"]]
+    f = cron.split()
+    assert f[2:] == ["*", "*", "1,4"], (name, cron)
+    crons[name] = int(f[1]) * 60 + int(f[0])
+    conc = doc["concurrency"]
+    assert "pin-refresh" in conc["group"] and conc["cancel-in-progress"] is False, name
+    text = open(d + "/" + name).read()
+    loop = r"for attempt in 1 2 3 4 5; do\n\s+if git fetch origin \"\$target_branch\" && git rebase \"origin/\$\{target_branch\}\" && git push origin \"HEAD:\$\{target_branch\}\"; then"
+    assert re.search(loop, text), name
+    assert re.search(r"^\s+git push\s*$", text, re.M) is None, name + " still has a bare git push"
+t = sorted(crons.values())
+assert t[1] - t[0] >= 15 and t[2] - t[1] >= 15, crons
+print("OK", crons)
+' "$(dirname "$W")"
+  [ "$status" -eq 0 ]
+  [[ "$output" == OK* ]]
+}
+
+@test "fetch-fedora-bootc mirrors with skopeo --all --preserve-digests and verifies anonymously" {
+  need_yaml
+  W="$(resolve .github/workflows/fetch-fedora-bootc-manifest.yml)"
+  [ -f "$W" ] || skip "repo checkout not available"
+  run wf_run "$W" "Mirror into docker.io/0mniteck/build-cache"
+  [ "$status" -eq 0 ]
+  [[ "$output" == *'skopeo copy --all --preserve-digests'* ]]
+  [[ "$output" == *':fedora-bootc-${FEDORA_STREAM_TAG}-${d:7:12}'* ]]
+  [[ "$output" == *'skopeo inspect --raw --no-creds "docker://${mirror_repo}@${NEW_DIGEST}"'* ]]
+  [[ "$output" == *'{"is_private": false}'* ]]
+  [[ "$output" == *'echo "verified=true"'* ]]
+}
+
+rewrite_fixture() { # $1 dir, $2 old digest hex, $3 policy-ready (0|1)
+  mkdir -p "$1/.github/workflows" "$1/tests"
+  printf '| `quay.io/fedora/fedora-bootc` (INDEX) | `sha256:%s` `# 45 (45.20260101.0)` | Canonical: `FROM quay.io/fedora/fedora-bootc@sha256:%s AS rootfs_prep` (`org.opencontainers.image.version=45.20260101.0`, kernel `7.3.1-300.fc45`). Re-resolved 2026-01-01: previous index (45.20251231.0) collected. |\n| `docker.io/0mniteck/build-cache` (mirror) | `sha256:%s` `# 45 (45.20260101.0)` | mirror |\n' "$2" "$2" "$2" > "$1/PINNED.md"
+  printf '# quay.io/fedora/fedora-bootc:45 (org.opencontainers.image.version=45.20260101.0)\nFROM quay.io/fedora/fedora-bootc@sha256:%s AS rootfs_prep\n' "$2" > "$1/Containerfile"
+  for w in ci_mkosi-installer.yml ci_fork_gnome-control-center.yml; do
+    printf 'env:\n  FEDORA_BOOTC_IMAGE: quay.io/fedora/fedora-bootc@sha256:%s # 45\n' "$2" > "$1/.github/workflows/$w"
+  done
+  printf 'jobs: {x: {container: {image: "quay.io/fedora/fedora-bootc@sha256:%s"}}}\n' "$2" > "$1/.github/workflows/other.yml"
+  if [ "$3" = 1 ]; then
+    echo 'allow if startswith(input.image.ref, "docker.io/0mniteck/build-cache@sha256:")' > "$1/yubiOS.rego"
+    echo 'accept docker.io/0mniteck/build-cache' > "$1/tests/verify-package-floors.sh"
+  else
+    echo 'approved_registry(ref) if startswith(ref, "quay.io/fedora/")' > "$1/yubiOS.rego"
+    : > "$1/tests/verify-package-floors.sh"
+  fi
+}
+
+@test "fetch-fedora-bootc rewrite pins the mirror only when verified and accepted by policy" {
+  need_yaml
+  W="$(resolve .github/workflows/fetch-fedora-bootc-manifest.yml)"
+  [ -f "$W" ] || skip "repo checkout not available"
+  wf_run "$W" "Rewrite pinned refs" > "$BATS_TEST_TMPDIR/rewrite.sh"
+  old="$(printf 'a%.0s' $(seq 64))"; new="$(printf 'b%.0s' $(seq 64))"
+
+  R="$BATS_TEST_TMPDIR/ready"; rewrite_fixture "$R" "$old" 1
+  (cd "$R" && NEW_DIGEST="sha256:$new" OLD_DIGEST="sha256:$old" IMAGE_VERSION=45.20270101.0 KERNEL=7.4.0-300.fc45 \
+    MIRROR_VERIFIED=true bash "$BATS_TEST_TMPDIR/rewrite.sh")
+  grep -qx '# quay.io/fedora/fedora-bootc:45 (org.opencontainers.image.version=45.20270101.0)' "$R/Containerfile"
+  grep -F "sha256:$new" "$R/PINNED.md" | grep -qF '# 45 (45.20270101.0)'
+  grep -qF 'kernel `7.4.0-300.fc45`' "$R/PINNED.md"
+  grep -qF '(45.20251231.0) collected' "$R/PINNED.md"
+  grep -qx "FROM docker.io/0mniteck/build-cache@sha256:$new AS rootfs_prep" "$R/Containerfile"
+  grep -q "FEDORA_BOOTC_IMAGE: docker.io/0mniteck/build-cache@sha256:$new" "$R/.github/workflows/ci_mkosi-installer.yml"
+  grep -q "FEDORA_BOOTC_IMAGE: docker.io/0mniteck/build-cache@sha256:$new" "$R/.github/workflows/ci_fork_gnome-control-center.yml"
+  grep -q "quay.io/fedora/fedora-bootc@sha256:$new" "$R/.github/workflows/other.yml"
+  grep -q "FROM docker.io/0mniteck/build-cache@sha256:$new AS rootfs_prep" "$R/PINNED.md"
+  ! grep -q "$old" "$R/PINNED.md"
+
+  # A second run with an unchanged digest keeps the mirror pin.
+  (cd "$R" && NEW_DIGEST="sha256:$new" OLD_DIGEST="sha256:$new" MIRROR_VERIFIED=true bash "$BATS_TEST_TMPDIR/rewrite.sh")
+  grep -qx "FROM docker.io/0mniteck/build-cache@sha256:$new AS rootfs_prep" "$R/Containerfile"
+
+  N="$BATS_TEST_TMPDIR/notready"; rewrite_fixture "$N" "$old" 0
+  (cd "$N" && NEW_DIGEST="sha256:$new" OLD_DIGEST="sha256:$old" MIRROR_VERIFIED=true bash "$BATS_TEST_TMPDIR/rewrite.sh")
+  grep -qx "FROM quay.io/fedora/fedora-bootc@sha256:$new AS rootfs_prep" "$N/Containerfile"
+
+  # Policy admits the mirror, but a test still matches only a quay.io FROM: defer the switch.
+  B="$BATS_TEST_TMPDIR/blocked"; rewrite_fixture "$B" "$old" 1
+  mkdir -p "$B/tests/unit"
+  printf 'sed -nE "s|^FROM quay\\.io/fedora/fedora-bootc@(sha256:[0-9a-f]{64})|\\1|p" Containerfile\n' > "$B/tests/unit/legacy.bats"
+  run bash -c "cd '$B' && NEW_DIGEST=sha256:$new OLD_DIGEST=sha256:$old MIRROR_VERIFIED=true bash '$BATS_TEST_TMPDIR/rewrite.sh'"
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"mirror pin deferred"*"tests/unit/legacy.bats"* ]]
+  grep -qx "FROM quay.io/fedora/fedora-bootc@sha256:$new AS rootfs_prep" "$B/Containerfile"
+
+  U="$BATS_TEST_TMPDIR/unverified"; rewrite_fixture "$U" "$old" 1
+  (cd "$U" && NEW_DIGEST="sha256:$new" OLD_DIGEST="sha256:$old" MIRROR_VERIFIED=false bash "$BATS_TEST_TMPDIR/rewrite.sh")
+  grep -qx "FROM quay.io/fedora/fedora-bootc@sha256:$new AS rootfs_prep" "$U/Containerfile"
+}
+
+@test "ci_docker-purge never deletes fedora-bootc-* tags in build-cache" {
+  need_yaml
+  command -v jq >/dev/null 2>&1 || skip "jq not installed"
+  W="$(resolve .github/workflows/ci_docker-purge.yml)"
+  [ -f "$W" ] || skip "repo checkout not available"
+  wf_run "$W" "Report or clear" > "$BATS_TEST_TMPDIR/purge.sh"
+  mkdir -p "$BATS_TEST_TMPDIR/bin"
+  cat > "$BATS_TEST_TMPDIR/bin/curl" <<'STUB'
+#!/bin/bash
+# Docker Hub API stub: login, one page of repos, one page of tags per repo, DELETE log.
+url="${*: -1}"; method=GET; out=/dev/stdout
+while [ $# -gt 0 ]; do
+  case "$1" in -X) method="$2"; shift 2 ;; -o) out="$2"; shift 2 ;; -w) shift 2 ;; *) shift ;; esac
+done
+case "$method $url" in
+  *users/login) echo '{"token":"t"}' ;;
+  "GET https://hub.docker.com/v2/repositories/0mniteck/?page_size=100") echo '{"results":[{"name":"build-cache"},{"name":"yubios"}],"next":null}' ;;
+  "GET https://hub.docker.com/v2/repositories/0mniteck/build-cache/tags?page_size=100") echo '{"results":[{"name":"fedora-bootc-45-ef0ad1997328"},{"name":"buildkit-cache-1"}],"next":null}' ;;
+  "GET https://hub.docker.com/v2/repositories/0mniteck/yubios/tags?page_size=100") echo '{"results":[{"name":"dev"}],"next":null}' ;;
+  DELETE*) echo "${url##*/repositories/}" >> "$STUB_LOG"; : > "$out"; printf '204' ;;
+esac
+STUB
+  chmod +x "$BATS_TEST_TMPDIR/bin/curl"
+  export STUB_LOG="$BATS_TEST_TMPDIR/deletes.log"
+  : > "$STUB_LOG"
+  PATH="$BATS_TEST_TMPDIR/bin:$PATH" GITHUB_STEP_SUMMARY="$BATS_TEST_TMPDIR/summary.md" \
+    DOCKERHUB_PASSWORD=x MODE=purge NAMESPACE=0mniteck REPOS_INPUT='' \
+    PRESERVE_REPO=build-cache PRESERVE_TAG_GLOB='fedora-bootc-*' \
+    run bash "$BATS_TEST_TMPDIR/purge.sh"
+  [ "$status" -eq 0 ]
+  grep -qx '0mniteck/build-cache/tags/buildkit-cache-1' "$STUB_LOG"
+  grep -qx '0mniteck/yubios/tags/dev' "$STUB_LOG"
+  ! grep -q 'fedora-bootc-45' "$STUB_LOG"
+  [[ "$output" == *"preserved 0mniteck/build-cache:fedora-bootc-45-ef0ad1997328"* ]]
+  grep -qF '| build-cache | 2 | 1 | 1 |' "$BATS_TEST_TMPDIR/summary.md"
 }

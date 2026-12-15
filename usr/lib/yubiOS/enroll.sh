@@ -44,6 +44,14 @@ fi
 # Re-exec enroll.sh inside a Python PTY multiplexer that mirrors every output
 # byte to BOTH the serial console (/dev/ttyS2 / /dev/ttyAMA0 / /dev/ttyS0) and
 # the HDMI video console (/dev/tty1) and accepts keyboard input from either.
+# Secret mode (OMN-209): a child step wraps a recovery-key printout in
+# yubiOS_secret_mode on|off (lib.sh), which emits in-band markers
+# (ESC ]777;yubios-secret;on|off BEL, ordered with the key bytes) and toggles the
+# flag file /run/yubiOS/mux-secret-mode. On production (:latest) images the mux
+# then keeps recovery keys and QR blocks off the serial consoles (redacted) while
+# the local display (tty1) shows them; after the user confirms ("off") the local
+# tty screen and scrollback are cleared. :dev images (or yubiOS.serial-secrets=1
+# on the kernel cmdline) keep mirroring to serial and clear every tty on "off".
 if [[ -z "${YUBIOS_DUAL_CONSOLE_MUX:-}" ]] && command -v python3 >/dev/null 2>&1; then
   current_tty="$(tty 2>/dev/null || true)"
   case "$current_tty" in
@@ -53,10 +61,53 @@ if [[ -z "${YUBIOS_DUAL_CONSOLE_MUX:-}" ]] && command -v python3 >/dev/null 2>&1
       fi
       export YUBIOS_DUAL_CONSOLE_MUX=1
       exec python3 - "$0" "$@" << 'PY_MUX'
-import os, pty, select, signal, subprocess, sys, termios, tty
+import os, pty, re, select, signal, subprocess, sys, termios, tty
 
 script = sys.argv[1]
 args = sys.argv[2:]
+
+SECRET_PREFIX = b"\x1b]777;yubios-secret;"
+SECRET_ON = SECRET_PREFIX + b"on\x07"
+SECRET_OFF = SECRET_PREFIX + b"off\x07"
+FLAG = os.environ.get("YUBIOS_MUX_SECRET_FLAG",
+                      os.path.join(os.environ.get("YUBIOS_RUN_DIR", "/run/yubiOS"), "mux-secret-mode"))
+MODHEX = b"cbdefghijklnrtuv"
+# systemd recovery keys: 8 groups of 8 modhex chars. Redact any started key.
+KEY_RE = re.compile(rb"[" + MODHEX + rb"]{8}(?:-[" + MODHEX + rb"]{1,8})+")
+KEY_TAIL_RE = re.compile(rb"[" + MODHEX + rb"-]{1,71}$")
+# QR code blocks (U+2580..U+259F) as printed by systemd's qrcode helper.
+QR_RE = re.compile(rb"(?:\xe2\x96[\x80-\x9f])+")
+CLEAR = b"\x1b[H\x1b[2J\x1b[3J"
+
+def read_cmdline():
+    try:
+        return open(os.environ.get("YUBIOS_PROC_CMDLINE", "/proc/cmdline")).read().split()
+    except Exception:
+        return []
+
+def is_dev_image():
+    ch = os.environ.get("YUBIOS_IMAGE_CHANNEL", "")
+    if ch == "dev":
+        return True
+    if ch == "production":
+        return False
+    root = os.environ.get("YUBIOS_IMAGE_ROOT", "")
+    if os.path.exists(root + "/.yubios-dev-image"):
+        return True
+    if os.path.exists(root + "/etc/systemd/system/serial-getty@ttyS2.service.d/autologin.conf"):
+        return True
+    d = root + "/usr/lib/systemd/system/serial-getty@.service.d"
+    try:
+        for n in os.listdir(d):
+            if n.endswith(".conf") and "--autologin" in open(os.path.join(d, n)).read():
+                return True
+    except Exception:
+        pass
+    return "plymouth.enable=0" in read_cmdline()
+
+DEV = is_dev_image()
+SERIAL_SECRETS = DEV or os.environ.get("YUBIOS_MUX_SERIAL_SECRETS") == "1" \
+    or "yubiOS.serial-secrets=1" in read_cmdline()
 
 candidate_ttys = []
 for dev in ("/dev/tty1", "/dev/ttyS2", "/dev/ttyAMA0", "/dev/ttyS0"):
@@ -73,12 +124,18 @@ if os.path.exists("/sys/class/tty/console/active"):
     except Exception:
         pass
 
+def is_local_tty(dev):
+    return re.match(r"^/dev/tty[0-9]+$", dev) is not None
+
 fds = []
+local_fds = []
+serial_fds = []
 saved_attrs = []
 for dev in candidate_ttys:
     try:
         fd = os.open(dev, os.O_RDWR | os.O_NOCTTY | os.O_NONBLOCK)
         fds.append(fd)
+        (local_fds if is_local_tty(dev) else serial_fds).append(fd)
         try:
             attr = termios.tcgetattr(fd)
             saved_attrs.append((fd, attr))
@@ -110,6 +167,105 @@ if len(fds) < 2:
             pass
     os.execv(script, [script] + args)
 
+# With no local display there is nowhere else to show a recovery key.
+if not local_fds:
+    SERIAL_SECRETS = True
+
+def write_all(targets, data):
+    if not data:
+        return
+    for fd in targets:
+        try:
+            os.write(fd, data)
+        except Exception:
+            pass
+
+state = {"marker": False, "flag": False, "active": False, "pending": b"", "serial_buf": b""}
+
+def redact(data):
+    data = KEY_RE.sub(b"[recovery key hidden on serial]", data)
+    return QR_RE.sub(b"", data)
+
+def flush_serial(final):
+    buf = state["serial_buf"]
+    if not buf:
+        return
+    keep = b""
+    if not final:
+        m = KEY_TAIL_RE.search(buf)
+        if m:
+            keep = buf[m.start():]
+            buf = buf[:m.start()]
+    state["serial_buf"] = keep
+    write_all(serial_fds, redact(buf))
+
+def set_active(new):
+    if new == state["active"]:
+        return
+    state["active"] = new
+    if new:
+        if not SERIAL_SECRETS:
+            write_all(serial_fds, b"\r\n[yubiOS] Recovery key output is shown on the local display (HDMI) only.\r\n"
+                      b"[yubiOS] Production image: serial output of the key is hidden.\r\n")
+    else:
+        flush_serial(True)
+        write_all(local_fds, CLEAR)
+        if SERIAL_SECRETS:
+            write_all(serial_fds, CLEAR)
+
+def emit(data):
+    if not data:
+        return
+    write_all(local_fds, data)
+    if state["active"] and not SERIAL_SECRETS:
+        state["serial_buf"] += data
+        flush_serial(False)
+    else:
+        flush_serial(True)
+        write_all(serial_fds, data)
+
+def refresh_flag():
+    state["flag"] = os.path.exists(FLAG)
+    set_active(state["marker"] or state["flag"])
+
+def process(data):
+    buf = state["pending"] + data
+    state["pending"] = b""
+    while buf:
+        i = buf.find(b"\x1b]777;")
+        if i < 0:
+            # Hold back a trailing partial marker (ESC, ESC ], ...).
+            k = 0
+            for n in range(min(len(buf), len(SECRET_OFF) - 1), 0, -1):
+                if SECRET_ON.startswith(buf[-n:]) or SECRET_OFF.startswith(buf[-n:]):
+                    k = n
+                    break
+            if k:
+                state["pending"] = buf[-k:]
+                buf = buf[:-k]
+            emit(buf)
+            return
+        emit(buf[:i])
+        rest = buf[i:]
+        if rest.startswith(SECRET_ON):
+            state["marker"] = True
+            set_active(True)
+            buf = rest[len(SECRET_ON):]
+        elif rest.startswith(SECRET_OFF):
+            state["marker"] = False
+            try:
+                state["flag"] = os.path.exists(FLAG)
+            except Exception:
+                state["flag"] = False
+            set_active(state["flag"])
+            buf = rest[len(SECRET_OFF):]
+        elif SECRET_ON.startswith(rest) or SECRET_OFF.startswith(rest):
+            state["pending"] = rest
+            return
+        else:
+            emit(rest[:1])
+            buf = rest[1:]
+
 master_fd, slave_fd = pty.openpty()
 
 def child_setup():
@@ -120,6 +276,9 @@ def child_setup():
     except Exception:
         pass
 
+child_env = dict(os.environ)
+child_env["YUBIOS_MUX_ACTIVE"] = "1"
+child_env["YUBIOS_MUX_SECRET_FLAG"] = FLAG
 proc = subprocess.Popen(
     [script] + args,
     stdin=slave_fd,
@@ -127,6 +286,7 @@ proc = subprocess.Popen(
     stderr=slave_fd,
     preexec_fn=child_setup,
     close_fds=True,
+    env=child_env,
 )
 os.close(slave_fd)
 
@@ -138,6 +298,7 @@ try:
             ready, _, _ = select.select(rlist, [], [], 0.2)
         except Exception:
             ready = []
+        refresh_flag()
         if master_fd in ready:
             try:
                 data = os.read(master_fd, 4096)
@@ -145,11 +306,9 @@ try:
                 data = b""
             if not data:
                 break
-            for fd in fds:
-                try:
-                    os.write(fd, data)
-                except Exception:
-                    pass
+            process(data)
+        elif not ready:
+            flush_serial(False if state["active"] else True)
         for fd in fds:
             if fd in ready:
                 try:
@@ -162,6 +321,15 @@ try:
             break
     rc = proc.wait()
 finally:
+    if state["pending"]:
+        emit(state["pending"])
+    flush_serial(True)
+    if state["active"]:
+        write_all(local_fds, CLEAR)
+    try:
+        os.unlink(FLAG)
+    except Exception:
+        pass
     for fd, attr in saved_attrs:
         try:
             termios.tcsetattr(fd, termios.TCSADRAIN, attr)
@@ -186,6 +354,19 @@ fi
 source "${YUBIOS_LIB_SH:-/usr/lib/yubiOS/lib.sh}"
 LIBEXEC="${YUBIOS_LIBEXEC_DIR:-/usr/lib/yubiOS}"
 ENROLL_STATE="${YUBIOS_STATE_DIR}/enroll.state"
+# OMN-209: wizard step numbers for the UART milestones.
+step_number() {
+  case "$1" in sb) echo 1 ;; luks) echo 2 ;; homed) echo 3 ;; ssh) echo 4 ;; pam) echo 5 ;; *) echo 0 ;; esac
+}
+step_milestone() {
+  local key="$1" result
+  result="$(step_result "$key")"
+  if [[ "$result" == ok ]]; then
+    yubiOS_milestone "ENROLL_STEP_OK step=$(step_number "$key") name=$key"
+  else
+    yubiOS_milestone "ENROLL_STEP step=$(step_number "$key") name=$key result=${result:-unknown}"
+  fi
+}
 # Steps that must succeed before the device is marked enrolled (.enrolled). Skipping or
 # failing one leaves the wizard pending so it runs again on the next boot.
 REQUIRED_STEPS="${YUBIOS_ENROLL_REQUIRED_STEPS:-luks homed pam}"
@@ -217,6 +398,7 @@ run_step() {
     record_step "$key" failed
     yubiOS_warn "Step '${label}' did not complete."
   fi
+  step_milestone "$key"
 }
 
 # A declined step still counts as done when an earlier run already completed it
@@ -235,6 +417,7 @@ skip_step() {
   else
     record_step "$key" skipped
   fi
+  step_milestone "$key"
 }
 
 # Give the device a stable, per-board hostname (yubios-<machine-id[0:8]>) when it still
@@ -282,6 +465,7 @@ echo "  5. sudo / login auth (U2F pam_u2f, hidraw)"
 echo ""
 echo "U2F/HSM firmware >= 5.2.3 required for ed25519-sk."
 echo ""
+yubiOS_milestone "ENROLL_WIZARD_START channel=$(yubiOS_is_dev_image && echo dev || echo production)"
 
 wait_for_u2f_hsm
 
@@ -384,6 +568,7 @@ for step in $REQUIRED_STEPS; do
 done
 if [[ -n "$missing" ]]; then
   echo "─────────────────────────────────────────────────────────────"
+  yubiOS_milestone "ENROLL_INCOMPLETE missing=${missing// /,}"
   echo "Enrollment is NOT complete (${missing}). See ${ENROLL_STATE}."
   echo "The wizard will run again on the next boot; or re-run: yubiOS-enroll"
   exit 1
@@ -392,12 +577,14 @@ mkdir -p "$YUBIOS_STATE_DIR"
 install -m 0644 /dev/null "${YUBIOS_STATE_DIR}/.enrolled"
 systemd-machine-id-setup 2>/dev/null || true
 
+yubiOS_milestone "ENROLL_COMPLETE user=${ENROLL_USER}"
 echo "─────────────────────────────────────────────────────────────"
 echo "Enrollment complete. Your U2F/HSM is now the root of trust for this system."
 echo "Enrolled user: ${ENROLL_USER}"
 echo ""
 echo "IMPORTANT: Enroll a BACKUP U2F/HSM now while you still have access."
-echo "  Run: yubiOS-enroll-luks   (for second U2F/HSM disk unlock)"
-echo "  Run: yubiOS-enroll-pam    (for second U2F/HSM sudo auth)"
+echo "  Run: sudo yubiOS-enroll-backup   (adds the backup key to disk unlock, home,"
+echo "                                    SSH, sudo/login and the Secure Boot db)"
+echo "  Then: sudo yubiOS-verify-backup  (read-only check of all five boundaries)"
 echo ""
 echo "See ONBOARDING.md for recovery procedures if your U2F/HSM is lost."

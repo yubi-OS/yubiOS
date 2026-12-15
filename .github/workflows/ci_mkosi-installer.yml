@@ -91,6 +91,16 @@ on:
         required: false
         default: 'docker.io/0mniteck/yubios:dev'
         type: string
+      release_tag:
+        description: 'Existing GitHub release tag that receives the keyless-signed per-board media (empty = build and upload workflow artifacts only).'
+        required: false
+        default: ''
+        type: string
+      publish_rk3588_tpl:
+        description: 'Build rock5b-rk3588 media, which embeds the Rockchip DDR/TPL blob (ADR-036 redistribution gate).'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -98,7 +108,7 @@ permissions:
 
 env:
   BUILDKIT_IMAGE: docker.io/moby/buildkit:v0.35.0@sha256:aa632b921ef07411d2cb77292cd34213d4f7b384001d6fceef1e1f25bf9752bb # v0.35.0
-  FEDORA_BOOTC_IMAGE: quay.io/fedora/fedora-bootc@sha256:9d63be4f21bfe519d2904c51307b41ba267b93a98b31c7eb4ccc26d6db6004a9 # 45 (45.20261212.0) — see PINNED.md
+  FEDORA_BOOTC_IMAGE: quay.io/fedora/fedora-bootc@sha256:ef0ad199732856bdd634bcca5e41ef3ae44ce796fba6a64359813ab4338746b2 # 45 (45.20261213.0): see PINNED.md
 
 jobs:
   build:
@@ -993,10 +1003,154 @@ jobs:
             IMAGE_REF="${IMAGE_TAG}" \
             bash tests/verify-oci-attestations.sh
 
+  board-matrix:
+    name: "Self-service media matrix (OMN-213, ADR-036)"
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - name: "Select boards (rock5b-rk3588 only behind publish_rk3588_tpl)"
+        id: m
+        env:
+          PUBLISH_RK3588_TPL: ${{ inputs.publish_rk3588_tpl }}
+        run: |
+          set -euo pipefail
+          boards='[{"board":"rockpro64-rk3399","runner":"ubuntu-26.04-arm"},{"board":"x86_64-uefi","runner":"ubuntu-26.04"}]'
+          if [ "$PUBLISH_RK3588_TPL" = "true" ]; then
+            boards=$(jq -c '. + [{"board":"rock5b-rk3588","runner":"ubuntu-26.04-arm"}]' <<<"$boards")
+            echo "::notice::rock5b-rk3588 media enabled: it embeds the Rockchip DDR/TPL blob (ADR-036)."
+          else
+            echo "::notice::rock5b-rk3588 media skipped: publish_rk3588_tpl=false (ADR-036 redistribution gate)."
+          fi
+          echo "matrix=$(jq -c '{include: .}' <<<"$boards")" >> "$GITHUB_OUTPUT"
+
+  board-images:
+    name: "Self-service media (${{ matrix.board }}, owner-setup-mode)"
+    needs: [board-matrix]
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.board-matrix.outputs.matrix) }}
+    runs-on: ${{ matrix.runner }}
+    permissions:
+      contents: read
+    timeout-minutes: 150
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1: see PINNED.md
+      - name: Install host tools for loop-device media assembly
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq podman skopeo dosfstools e2fsprogs fdisk parted xxd zstd sbsigntool usbutils util-linux python3
+      - name: "Resolve docker.io/0mniteck/yubios:latest to an immutable index digest"
+        id: img
+        run: |
+          set -euo pipefail
+          digest=$(skopeo inspect --raw --retry-times 3 docker://docker.io/0mniteck/yubios:latest | sha256sum | awk '{print "sha256:" $1}')
+          printf '%s\n' "$digest" | grep -Eq '^sha256:[0-9a-f]{64}$'
+          echo "ref=docker.io/0mniteck/yubios@${digest}" >> "$GITHUB_OUTPUT"
+          echo "[yubiOS] FLASH_IMAGE_CHANNEL source=:latest resolved=docker.io/0mniteck/yubios@${digest}"
+      - name: "Build ${{ matrix.board }} media with no Secure Boot keys on the ESP"
+        env:
+          FLASH_CONTAINERS_DIR: ${{ runner.temp }}/yubios-containers
+          FLASH_WORK_BASE: ${{ runner.temp }}
+          FLASH_EXPECT_CHANNEL: production
+          BOARD: ${{ matrix.board }}
+          IMAGE_REF: ${{ steps.img.outputs.ref }}
+        run: |
+          set -euo pipefail
+          df -h / "$RUNNER_TEMP" /dev/shm
+          sudo -E bash scripts/build-board-sd-image.sh --board "$BOARD" --image "$IMAGE_REF" --out dist
+          ls -la dist
+          (cd dist && sha256sum --check --strict SHA256SUMS)
+      - name: Upload media
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2: see PINNED.md
+        with:
+          name: yubios-media-${{ matrix.board }}
+          path: |
+            dist/*.img.zst
+            dist/*.MANIFEST.txt
+            dist/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 14
+
+  release-assets:
+    name: "Keyless-sign and attach media to ${{ inputs.release_tag }}"
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag != '' }}
+    needs: [board-images]
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1: see PINNED.md
+      - name: Download media
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2: see PINNED.md
+        with:
+          pattern: yubios-media-*
+          path: per-board
+      - name: Install cosign v3.1.4
+        run: |
+          set -euo pipefail
+          wcurl "https://github.com/sigstore/cosign/releases/download/v3.1.4/cosign-linux-amd64"
+          COSIGN_SHA512=00195f672f97e206032e158cf2bb279b0c4b549dd49b5361f463465c55490a9179f7bb8ba0c5b886aa59a2d8148ddb6ba7244d9701ea8659dfce991e1b58604a # v3.1.4 (linux/amd64)
+          printf '%s  %s\n' "$COSIGN_SHA512" cosign-linux-amd64 | sha512sum --check --strict
+          sudo install -D -m 0755 cosign-linux-amd64 /usr/local/bin/cosign
+      - name: "Merge checksums, verify every board, sign keyless (OIDC bundle)"
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          for d in per-board/yubios-media-*; do
+            (cd "$d" && sha256sum --check --strict SHA256SUMS)
+            cp -f "$d"/*.img.zst "$d"/*.MANIFEST.txt dist/
+            cat "$d/SHA256SUMS" >> dist/SHA256SUMS.all
+          done
+          sort -u -k2 dist/SHA256SUMS.all > dist/SHA256SUMS
+          rm -f dist/SHA256SUMS.all
+          (cd dist && sha256sum --check --strict SHA256SUMS)
+          cd dist
+          for f in *.img.zst SHA256SUMS; do
+            for attempt in 1 2 3 4 5; do
+              cosign sign-blob --yes --signing-config ../cosign/signing-config.json --bundle "$f.sigstore.json" "$f" && break
+              [ "$attempt" = 5 ] && { echo "::error::keyless sign-blob failed for $f after 5 attempts" >&2; exit 1; }
+              sleep $((attempt * 15))
+            done
+            cosign verify-blob --bundle "$f.sigstore.json" \
+              --certificate-identity-regexp '^https://github\.com/yubi-OS/yubiOS/\.github/workflows/ci_mkosi-installer\.yml@refs/(heads|tags)/.+$' \
+              --certificate-oidc-issuer https://token.actions.githubusercontent.com "$f"
+          done
+      - name: "Split media above the 2 GiB release-asset limit"
+        run: |
+          set -euo pipefail
+          cd dist
+          limit=$((2000 * 1024 * 1024))
+          for f in *.img.zst; do
+            if [ "$(stat -c '%s' "$f")" -gt "$limit" ]; then
+              split -b 1900M -d -a 2 "$f" "$f.part"
+              sha256sum "$f".part* > "$f.parts.sha256"
+              rm -f "$f"
+              echo "::notice::$f split into $(ls "$f".part* | wc -l) parts; reassemble with cat $f.part* > $f"
+            fi
+          done
+          ls -la
+      - name: "Upload to release ${{ inputs.release_tag }}"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          set -euo pipefail
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null
+          cd dist
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber ./*
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name'
+
   ci-callback:
     name: Callback to ci.yml orchestrator
     if: ${{ always() && github.event_name == 'workflow_dispatch' && inputs.ci_callback == true }}
-    needs: [build, installer-reproducibility, installer-publish, merge-manifest]
+    needs: [build, installer-reproducibility, installer-publish, merge-manifest, board-images, release-assets]
     runs-on: ubuntu-26.04
     permissions:
       contents: read
