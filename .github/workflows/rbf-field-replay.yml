@@ -29,6 +29,7 @@ on:
       - 'papers/data/rbf-field/repair/**'
       - 'papers/data/rbf-field/transitions/**'
       - 'papers/data/rbf-field/reachability/**'
+      - 'papers/data/rbf-field/adaptive/**'
       - 'papers/data/rbf-field/MATH.md'
       - 'papers/data/rbf-field/ratios-review/checkpoint/**'
 permissions:
@@ -97,3 +98,5 @@ jobs:
         run: /usr/bin/python3 tools/rbf-field/check-transition.py
       - name: Re-solve Q28 minimum evidence and verify signed Walsh rankings
         run: /usr/bin/python3 tools/rbf-field/check-reachability.py
+      - name: Replay Q29 stopping rules and verify both grouped splits offline
+        run: node tools/rbf-field/adaptive-run.mjs check
