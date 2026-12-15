@@ -4,12 +4,14 @@
 
 This offline reader estimates an O*NET major occupation group from a Cloudflare BGE-M3 title vector and verified occupational ratings. It is for taxonomy research. Do not use it for employment decisions about individuals.
 
+The RBF replay workflow publishes **Q29-adaptive-stopping** after the isolated check passes. Extract the archive and open **review.html** locally to inspect all 872 trajectories across the two splits. The kit includes the archived Nannies input. Earlier experiments linked from the mathematics and data flow are in the full repository.
+
 ## Compare the same starting point
 
 Run from the repository or extracted package with Node 20 or newer. No package install, API credentials or network calls are needed.
 
 ```sh
-node tools/rbf-field/adaptive-run.mjs example nannies.json
+test -f nannies.json || node tools/rbf-field/adaptive-run.mjs example nannies.json
 node tools/rbf-field/adaptive-run.mjs request nannies.json greedy
 node tools/rbf-field/adaptive-run.mjs request nannies.json two
 node tools/rbf-field/adaptive-run.mjs request nannies.json long
