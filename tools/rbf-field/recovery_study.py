@@ -19,9 +19,13 @@ def grouped(delta,groups):
     _,index = np.unique(groups,return_inverse=True)
     diff = np.bincount(index,weights=delta)
     rng = np.random.default_rng(24001)
-    sims = rng.choice([-1,1],size=(DRAWS,len(diff)))@diff
+    # Use the same contiguous reduction for the observed and randomized
+    # sums. BLAS matvec and delta.sum() can round an unchanged permutation
+    # in opposite directions, losing exact ties in the inclusive upper tail.
+    signs = rng.choice([-1,1],size=(DRAWS,len(diff)))
+    sims = (signs*diff).sum(axis=1)
     return dict(groups=len(diff),positive=int((diff>0).sum()),negative=int((diff<0).sum()),
-                **null(sims,delta.sum()))
+                **null(sims,diff.sum()))
 
 
 def evaluate(key,model,t,plan):

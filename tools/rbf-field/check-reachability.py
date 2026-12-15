@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 import numpy as np
 
+from recovery_study import grouped
 import reach_diagnostics as diag
 from reach_request import request
 from reach_study import study, r, w, auc_rows
@@ -81,6 +82,15 @@ class ReachTests(unittest.TestCase):
                         total += p@(coeff*(2*rates[:,s]-1).prod(1))
                     self.assertAlmostEqual(total,score["degree"+str(degree)][0])
         self.assertEqual(auc_rows(np.ones((1,2)),np.array([[True,False]]))[0],.5)
+
+    def test_upper_tail_keeps_unchanged_draws(self):
+        # Strictly positive group contributions attain the observed sum
+        # exactly when all signs are positive, even with repeated titles.
+        d = np.array([.41,.42,.43,.44,.45,.46,.47,.48,.49,.01])
+        ids = np.array([0,1,2,3,4,5,6,7,8,0])
+        draws = np.random.default_rng(24001).choice([-1,1],size=(9999,9))
+        expected = (1+int((draws==1).all(axis=1).sum()))/10000
+        self.assertEqual(grouped(d,ids)["upper_p"],expected)
 
     def test_locks_and_performance(self):
         stats,_ = study()
