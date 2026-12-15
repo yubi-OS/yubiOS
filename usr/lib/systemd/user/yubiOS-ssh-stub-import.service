@@ -3,10 +3,13 @@
 # ~/.ssh on the user's first login. During first-boot enrollment a systemd-homed
 # home is a locked LUKS image, so the stub is staged in /var/lib/yubiOS/ssh/%u/
 # (0700, owned by the user) instead of being written to /root/.ssh (fvf46/fvf47).
+# The backup stub id_ed25519_sk_backup (yubiOS-enroll-backup) is imported too; the
+# second trigger re-runs the import on a later login when only the backup is new.
 [Unit]
 Description=yubiOS: import staged ed25519-sk SSH key stub into ~/.ssh
 ConditionPathExists=/var/lib/yubiOS/ssh/%u/id_ed25519_sk
-ConditionPathExists=!%h/.ssh/id_ed25519_sk
+ConditionPathExists=|!%h/.ssh/id_ed25519_sk
+ConditionPathExists=|!%h/.ssh/id_ed25519_sk_backup
 
 [Service]
 Type=oneshot

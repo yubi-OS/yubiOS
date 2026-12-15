@@ -10,6 +10,11 @@ name: "yubiOS UKI Re-Sign & Local Composefs OCI VM e2e (ADR-034, swu2f)"
 #      ukify + real systemd-sbsign + real sbverify + local composefs OCI Image Layout
 #      v1.0.0 repository /var/lib/yubiOS/oci + 05-rpmostree.install +
 #      95-yubios-uki-resign.install + enroll-sb.sh resign + negative fail-closed check).
+#   3. ci-callback: reports the result back to the ci.yml orchestrator when dispatched
+#      with ci_callback=true.
+# rc 77 from the VM test means bcvk could not DirectBoot the ARM64 image. With
+# require_boot=true (default) that fails the run: a skip is not boot evidence.
+# The amd64 leg is a recorded no-op (ADR-023: ARM64 is primary); it installs nothing.
 
 on:
   workflow_dispatch:
@@ -19,6 +24,11 @@ on:
         required: true
         default: 'docker.io/0mniteck/yubios:dev'
         type: string
+      require_boot:
+        description: 'Fail (not warn) when the ARM64 leg cannot DirectBoot (rc 77). Beta evidence needs true.'
+        required: false
+        default: true
+        type: boolean
       allow_real_u2f:
         description: 'Pass ALLOW_REAL_U2F=1 to tests/vm/test-uki-local-oci-ci.sh (default true so rock1 runs cleanly when a physical U2F/HSM is attached).'
         required: false
@@ -67,6 +77,10 @@ jobs:
             usr/lib/kernel/install.d/05-rpmostree.install \
             usr/lib/kernel/install.d/95-yubios-uki-resign.install \
             usr/lib/yubiOS/enroll-sb.sh \
+            usr/lib/yubiOS/verify-sb-lockdown.sh \
+            usr/lib/yubiOS/enroll-backup.sh \
+            usr/lib/yubiOS/verify-backup.sh \
+            usr/lib/yubiOS/yubios-upgrade.sh \
             usr/lib/yubiOS/ab-etc-merge.sh \
             tests/vm/test-uki-local-oci-ci.sh; do
             echo "== $s =="
@@ -74,7 +88,7 @@ jobs:
             shellcheck -S warning "$s"
           done
           ./tests/vm/test-uki-local-oci-ci.sh --self-test
-          bats --tap tests/unit/test-enroll-sb.bats tests/unit/test-uki-sync-and-sign.bats
+          bats --tap tests/unit/test-enroll-sb.bats tests/unit/test-uki-sync-and-sign.bats tests/unit/test-enroll-backup-and-upgrade.bats
           python3 scripts/assert-dispatch-reachable.py --repo-root .
 
   vm-uki-local-oci-e2e:
@@ -85,7 +99,7 @@ jobs:
         include:
           - arch: amd64
             runner: ubuntu-26.04
-            qemu_pkgs: qemu-system-x86 ovmf
+            qemu_pkgs: ''
             primary: false
           - arch: arm64
             runner: [self-hosted, Linux, ARM64, KVM]
@@ -93,12 +107,25 @@ jobs:
             primary: true
     runs-on: ${{ matrix.runner }}
     steps:
+      # ADR-023: decide first, so the secondary (amd64) leg installs nothing.
+      - name: "Gate amd64 boot leg on platform-priority policy (ADR-023: ARM64 is primary)"
+        id: policy
+        run: |
+          if [ "${{ matrix.primary }}" = "true" ]; then
+            echo "boot=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "boot=0" >> "$GITHUB_OUTPUT"
+            echo "### vm-uki-local-oci-e2e (${{ matrix.arch }}) -- SKIP: secondary platform per ADR-023 (no host deps installed)" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Reclaim workspace before checkout
+        if: steps.policy.outputs.boot == '1'
         run: |
           sudo rm -rf "$GITHUB_WORKSPACE"
           mkdir -p "$GITHUB_WORKSPACE"
 
       - name: Checkout
+        if: steps.policy.outputs.boot == '1'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 — see PINNED.md
 
       - name: Free disk space and bind-mount /mnt/extended on rock1
@@ -120,6 +147,7 @@ jobs:
           df -h "$PWD" / /var/tmp /var/lib/containers || true
 
       - name: "Install host deps (swtpm + qemu + fido2 + cryptsetup)"
+        if: steps.policy.outputs.boot == '1'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends \
@@ -158,6 +186,7 @@ jobs:
 
       - name: "Install bcvk @ pinned release (v0.22.0-yubios.1)"
         id: bcvk
+        if: steps.policy.outputs.boot == '1'
         run: |
           set -euo pipefail
           BCVK_PIN=c9c06416c943d5ff956bc811f09aec0ce25bfdc7
@@ -186,21 +215,12 @@ jobs:
 
       - name: Gate on KVM
         id: kvm
+        if: steps.policy.outputs.boot == '1'
         run: |
           if [ -e /dev/kvm ]; then
             echo "kvm=1" >> "$GITHUB_OUTPUT"
           else
             echo "kvm=0" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: "Gate amd64 boot leg on platform-priority policy (ADR-023: ARM64 is primary)"
-        id: policy
-        run: |
-          if [ "${{ matrix.primary }}" = "true" ]; then
-            echo "boot=1" >> "$GITHUB_OUTPUT"
-          else
-            echo "boot=0" >> "$GITHUB_OUTPUT"
-            echo "### vm-uki-local-oci-e2e (${{ matrix.arch }}) -- SKIP: secondary platform per ADR-023" >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Pull yubiOS image into podman storage
@@ -242,7 +262,9 @@ jobs:
           if [ -n "$REMOTE_DIGEST" ] && [ -n "$LOCAL_DIGESTS" ] && grep -Fq "$REMOTE_DIGEST" <<<"$LOCAL_DIGESTS"; then
             echo "Cache HIT: $TARGET_IMAGE already cached in podman at $REMOTE_DIGEST"
           else
-            sudo podman image prune -af || true
+            # Dangling images only: rock1's shared podman store also caches other
+            # workflows' images, so never prune -a here.
+            sudo podman image prune -f || true
             sudo podman pull "$TARGET_IMAGE"
           fi
 
@@ -286,14 +308,19 @@ jobs:
             sudo tail -200 /tmp/yubios-uki-oci-vm-logs/journal.json || true
           fi
           if [ "$rc" -eq 77 ]; then
-            echo "::warning::SKIP: bcvk cannot DirectBoot the ARM64 zstd EFI zboot kernel in this image"
+            echo "### vm-uki-local-oci-e2e (${{ matrix.arch }}) -- SKIP (rc 77): bcvk could not DirectBoot; NOT boot evidence" >> "$GITHUB_STEP_SUMMARY"
+            if [ "${{ matrix.arch }}" = "arm64" ] && [ "${{ inputs.require_boot }}" != "false" ]; then
+              echo "::error::rc 77 (DirectBoot skipped) on the primary ARM64 leg with require_boot=true"
+              exit 1
+            fi
+            echo "::warning::SKIP: bcvk cannot DirectBoot the ARM64 zstd EFI zboot kernel in this image (require_boot=false)"
             exit 0
           fi
           [ "$rc" -eq 0 ] || exit "$rc"
           echo "### vm-uki-local-oci-e2e (${{ matrix.arch }}) -- PASS: ADR-034 UKI re-sign hooks & local composefs OCI repository verified in swu2f VM" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Free disk space (post-run)
-        if: always()
+        if: always() && steps.policy.outputs.boot == '1'
         run: |
           aa_enforce="$(command -v aa-enforce || echo /usr/sbin/aa-enforce)"
           if [ -x "$aa_enforce" ]; then
@@ -303,3 +330,45 @@ jobs:
           fi
           sudo podman ps -aq | xargs -r sudo podman rm -f || true
           sudo podman image prune -f || true
+
+  ci-callback:
+    name: Callback to ci.yml orchestrator
+    if: ${{ always() && github.event_name == 'workflow_dispatch' && inputs.ci_callback == true }}
+    needs: [lint-and-unit, vm-uki-local-oci-e2e]
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Report current state to ci.yml
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          WORKFLOW_NAME: ${{ github.workflow }}
+          REF: ${{ inputs.ci_chain_ref != '' && inputs.ci_chain_ref || github.ref_name }}
+          NEEDS_JSON: ${{ toJSON(needs) }}
+          CI_REASON: ${{ inputs.ci_reason }}
+          CI_VM_IMAGE: ${{ inputs.image }}
+        run: |
+          set -euo pipefail
+          conclusion=$(jq -r 'if any(to_entries[]; .value.result == "failure" or .value.result == "cancelled") then "failure" else "success" end' <<<"$NEEDS_JSON")
+          payload=$(jq -n \
+            --arg ref "$REF" \
+            --arg state "$WORKFLOW_NAME" \
+            --arg completed_conclusion "$conclusion" \
+            --arg reason "$CI_REASON" \
+            --arg Docker_push "" \
+            --arg Dev_Docker_push "" \
+            --arg Firmware_Docker_push "" \
+            --arg Installer_Docker_push "" \
+            --arg ci_fork_run "" \
+            --arg ci_test_run "" \
+            --arg vm_image "$CI_VM_IMAGE" \
+            '{ref: $ref, inputs: {state: $state, completed_conclusion: $completed_conclusion, reason: $reason, target_ref: $ref, Docker_push: $Docker_push, Dev_Docker_push: $Dev_Docker_push, Firmware_Docker_push: $Firmware_Docker_push, Installer_Docker_push: $Installer_Docker_push, ci_fork_run: $ci_fork_run, ci_test_run: $ci_test_run, vm_image: $vm_image}}')
+          curl -fsS -X POST \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${REPO}/actions/workflows/ci.yml/dispatches" \
+            -d "$payload"
+          echo "Reported ${WORKFLOW_NAME} as ${conclusion} to ci.yml."

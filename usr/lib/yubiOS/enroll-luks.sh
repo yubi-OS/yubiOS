@@ -291,7 +291,11 @@ fi
 
 if ! cryptsetup luksDump "$LUKS_DEV" 2>/dev/null | grep -q "systemd-recovery"; then
   echo "[yubiOS] Generating offline recovery key (store this offline on paper per ADR-003):"
+  # OMN-209: production images show the key on the local display only (PTY mux).
+  yubiOS_secret_mode on
   systemd-cryptenroll "${KEYFILE_ARG[@]}" --recovery-key "$LUKS_DEV"
+  read -r -p "Press Enter once the recovery key is written down (the screen is cleared next)..." _ || true
+  yubiOS_secret_mode off
 fi
 
 echo ""

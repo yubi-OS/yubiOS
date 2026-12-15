@@ -150,6 +150,36 @@ def metadata_errors(
         "TF-A CREATE_KEYS=1; excluded from byte-for-byte proof"
     ):
         errors.append(f"{label} manifest does not declare the QEMU signing boundary")
+    errors.extend(rpmb_policy_errors(board, manifest, label))
+    return errors
+
+
+def rpmb_policy_errors(board: str, manifest: dict[str, str], label: str) -> list[str]:
+    """Refuse artifacts whose manifest records an unsafe RPMB/HUK policy.
+
+    The fields are written by ci_firmware-rk.yml. Older manifests without
+    them are accepted; a recorded unsafe value never is.
+    """
+    errors = []
+    testkey = manifest.get("rpmb_testkey")
+    if testkey is not None and testkey != "n":
+        errors.append(
+            f"{label} manifest has rpmb_testkey={testkey!r}; the published "
+            "OP-TEE RPMB test key must never be built"
+        )
+    if board == "rockpro64-rk3399":
+        required = {
+            "rpmb_write_key": "n",
+            "ftpm_nv": "volatile",
+            "huk_source": "zero-stub",
+        }
+        for key, expected in required.items():
+            value = manifest.get(key)
+            if value is not None and value != expected:
+                errors.append(
+                    f"{label} manifest has {key}={value!r} on rk3399, expected "
+                    f"{expected!r} (zero-stub HUK: RPMB key would be public)"
+                )
     return errors
 
 

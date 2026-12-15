@@ -20,6 +20,12 @@
 #   - lowerdir : /run/yubiOS/ab/usr-b/lower:/run/yubiOS/ab/usr-base
 #   - upperdir : /run/yubiOS/ab/usr-a/upper
 #   - workdir  : /run/yubiOS/ab/usr-a/work
+#
+# ADR-035 (OMN-211): after the overlay is up, the upper is inventoried into
+# /run/yubiOS/usr-upper.manifest (+ .sha256, reported by yubiOS-attestd) and the /usr
+# mount is flagged read-only per mount. yubiOS-usr-txn <cmd> is the only writer: it
+# re-flags /usr rw inside a private mount namespace. /etc/yubiOS/usr-upper-writable
+# opts a machine out (developer use; attestation still reports the real mount state).
 
 set -euo pipefail
 
@@ -193,6 +199,51 @@ if [ "$(findmnt -n -o FSTYPE /usr 2>/dev/null || true)" != "overlay" ]; then
   fi
   mount -t overlay overlay     -o "lowerdir=/run/yubiOS/ab/usr-b/lower:/run/yubiOS/ab/usr-base,upperdir=/run/yubiOS/ab/usr-a/upper,workdir=/run/yubiOS/ab/usr-a/work"     /usr
 fi
+
+# ADR-035 begin: /usr upper inventory + read-only-by-default /usr mount
+# Manifest line: "<path>\t<type>\t<sha256>\t<mode>\t<uid>\t<gid>", LC_ALL=C sorted by path.
+# Type f hashes the content, l hashes the symlink target, c (overlay whiteout: a file
+# deleted from the image) records "whiteout". Same format as usr-txn.sh --refresh-manifest.
+yubios_usr_upper_manifest() {
+  local upper="$1" manifest="$2" digest="$3" tmp path ty mode uid gid sum
+  mkdir -p "$(dirname "$manifest")" "$(dirname "$digest")"
+  tmp="${manifest}.tmp"
+  : > "$tmp"
+  if [ -d "$upper" ]; then
+    while IFS=$'\t' read -r -d '' path ty mode uid gid; do
+      case "$ty" in
+        f) sum="$(sha256sum -- "$upper/$path" 2>/dev/null | cut -d' ' -f1)" ;;
+        l) sum="$(readlink -- "$upper/$path" | sha256sum | cut -d' ' -f1)" ;;
+        c) sum="whiteout" ;;
+        *) continue ;;
+      esac
+      printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$path" "$ty" "${sum:-unreadable}" "$mode" "$uid" "$gid" >> "$tmp"
+    done < <(cd "$upper" && LC_ALL=C find . -xdev -mindepth 1 \( -type f -o -type l -o -type c \) \
+               -printf '%P\t%y\t%m\t%U\t%G\0' | LC_ALL=C sort -z)
+  fi
+  mv -f "$tmp" "$manifest"
+  sha256sum "$manifest" | cut -d' ' -f1 > "$digest"
+}
+
+usr_upper_dir="/run/yubiOS/ab/usr-a/upper"
+usr_upper_manifest="/run/yubiOS/usr-upper.manifest"
+usr_upper_sha256="/run/yubiOS/usr-upper.sha256"
+if yubios_usr_upper_manifest "$usr_upper_dir" "$usr_upper_manifest" "$usr_upper_sha256"; then
+  echo "<6>yubiOS: /usr upper entries=$(grep -c '' "$usr_upper_manifest" || true) sha256=$(cat "$usr_upper_sha256")" >&2
+else
+  echo "<4>yubiOS: could not inventory the /usr upper ($usr_upper_dir)" >&2
+fi
+
+if [ -e /etc/yubiOS/usr-upper-writable ]; then
+  echo "<5>yubiOS: /etc/yubiOS/usr-upper-writable present; /usr overlay left read-write" >&2
+elif [ "$(findmnt -n -o FSTYPE /usr 2>/dev/null || true)" = "overlay" ]; then
+  # Per-mount flag first (the overlay superblock stays rw for yubiOS-usr-txn); fall back to
+  # a superblock remount only when the bind remount is refused.
+  if ! mount -o remount,bind,ro /usr 2>/dev/null; then
+    mount -o remount,ro /usr 2>/dev/null || echo "<4>yubiOS: could not flag /usr read-only" >&2
+  fi
+fi
+# ADR-035 end
 
 if [ -b "$YUBIOS_ROOT_LV" ]; then
   mkdir -p /var/home

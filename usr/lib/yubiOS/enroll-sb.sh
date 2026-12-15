@@ -6,8 +6,14 @@
 #   enroll : only in setup mode. Makes PK, KEK, db from the U2F/HSM PIV slot 9a
 #            key (signing only, SIGN.md steps 1-3), writes PK, KEK, db through the
 #            StMM variable store with efi-updatevar, then verifies them.
+#            Afterwards PK_null.auth / null.esl are purged from KEYDIR and every ESP
+#            candidate (OMN-208), the owner .auth timestamp is recorded, and
+#            verify-sb-lockdown.sh --context enroll proves the lockdown (replays rejected).
+#            Works from the CI-staged card (SetupMode=0 -> PK_null.auth -> 1 -> owner -> 0)
+#            and from owner-setup-mode media (SetupMode=1 already, no PK_null.auth; OMN-213).
 #   resign : signs the systemd-boot loader and every UKI on the ESP with the db
-#            key (slot 9a), and verifies each signature against db.crt. This includes the
+#            key (slot 9a), and verifies each signature against db.crt (or against
+#            db-backup.crt when the inserted key is the OMN-210 backup). This includes the
 #            systemd-boot drivers in EFI/systemd/drivers (yubios-ima-mokvar-<arch>.efi, which
 #            hands the IMA CA to the kernel), populated from /usr/lib/systemd/boot/efi/drivers.
 #   all    : enroll, then resign. Never reboots. Reboot only after resign passes,
@@ -119,6 +125,99 @@ mark_enrolled() {
   mkdir -p "$(dirname "$ENROLLED_MARK")"
   touch "$ENROLLED_MARK"
   chmod 0644 "$ENROLLED_MARK"
+  # Second, KEYDIR-local marker for yubiOS-verify-sb-lockdown.service.
+  if : > "$KEYDIR/.enrolled" 2>/dev/null; then chmod 0644 "$KEYDIR/.enrolled" 2>/dev/null || true; fi
+}
+
+# OMN-208: remember the owner auth timestamp so every later authenticated write
+# (backup db/KEK, OMN-210) can use a strictly newer one (User Mode rejects <=).
+record_auth_time() {
+  local epoch
+  epoch="$(date -u -d "$T" +%s 2>/dev/null || date -u +%s)"
+  printf 'T_EPOCH=%s\nT=%s\n' "$epoch" "$T" > "$KEYDIR/.sb-auth-time"
+  chmod 0644 "$KEYDIR/.sb-auth-time"
+}
+
+# Every directory that may hold the Boot-1 key-clear payload. With YUBIOS_ESP set
+# only that ESP is touched; otherwise $ESP plus /efi, /boot, /boot/efi.
+pk_null_dirs() {
+  local c
+  printf '%s\n' "$KEYDIR"
+  if [ -n "${YUBIOS_ESP:-}" ]; then
+    printf '%s\n' "$ESP/EFI/yubiOS/secureboot" "$ESP/EFI/yubiOS/keys"
+    return 0
+  fi
+  for c in "$ESP" /efi /boot /boot/efi; do
+    [ -d "$c/EFI/yubiOS" ] && printf '%s\n' "$c/EFI/yubiOS/secureboot" "$c/EFI/yubiOS/keys"
+  done
+  return 0
+}
+
+# OMN-208: remove PK_null.auth / null.esl (and the owner-null intermediates) so the
+# CI-signed key-clear payload can never be replayed from writable storage. U-Boot
+# reloads ESP secureboot/*.auth on every cold boot, so the ESP copies matter most.
+purge_pk_null() {
+  local -a dirs=()
+  local d f removed=0
+  mapfile -t dirs < <(pk_null_dirs | awk '!seen[$0]++')
+  for d in "${dirs[@]}"; do
+    [ -d "$d" ] || continue
+    for f in PK_null.auth null.esl PK_null.forsig PK_null.signed PK_owner_null.auth PK_owner_null.forsig PK_owner_null.signed; do
+      if [ -e "$d/$f" ]; then
+        rm -f "$d/$f" && removed=$((removed + 1))
+      fi
+    done
+    sync -f "$d" 2>/dev/null || sync
+  done
+  for d in "${dirs[@]}"; do
+    for f in PK_null.auth null.esl; do
+      if [ -e "$d/$f" ]; then
+        yubiOS_log "PK_null purge failed: $d/$f is still present"
+        return 1
+      fi
+    done
+  done
+  yubiOS_milestone "PK_NULL_PURGED removed=$removed dirs=${#dirs[@]}"
+}
+
+# Run verify-sb-lockdown.sh next to this script when the image path is absent
+# (repo checkout, unit tests).
+verify_sb_sh() {
+  local c="${YUBIOS_VERIFY_SB_SH:-/usr/lib/yubiOS/verify-sb-lockdown.sh}"
+  if [ ! -x "$c" ]; then
+    c="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/verify-sb-lockdown.sh"
+  fi
+  printf '%s\n' "$c"
+}
+
+# OMN-210: pick the db cert/URI that matches the inserted YubiKey (primary db.crt or
+# backup db-backup.crt). Fresh slot 9a export every run; sets SIGN_CERT, SIGN_URI.
+select_resign_signer() {
+  local sel
+  SIGN_CERT="$KEYDIR/db.crt"
+  SIGN_URI="$SB_KEY_URI"
+  if sel="$(yubiOS_select_db_signer "$KEYDIR")"; then
+    SIGN_CERT="$(printf '%s\n' "$sel" | cut -f1)"
+    SIGN_URI="$(printf '%s\n' "$sel" | cut -f2)"
+    yubiOS_log "Inserted YubiKey slot 9a matches $(basename "$SIGN_CERT")"
+  elif [ -f "$KEYDIR/db-backup.crt" ]; then
+    yubiOS_log "Inserted YubiKey slot 9a matches neither db.crt nor db-backup.crt. Insert the primary or the enrolled backup key."
+    exit 1
+  elif yubiOS_slot9a_mismatch "$KEYDIR/db.crt"; then
+    yubiOS_log "Inserted YubiKey slot 9a does not match db.crt (no backup enrolled). Insert the primary key."
+    exit 1
+  fi
+}
+
+# sbverify against the selected signer. The primary db.crt keeps its literal form
+# for the contract tests.
+verify_signed() {
+  local cert="$1" img="$2"
+  if [ "$cert" = "$KEYDIR/db.crt" ]; then
+    sbverify --cert "$KEYDIR/db.crt" "$img" >/dev/null
+  else
+    sbverify --cert "$cert" "$img" >/dev/null
+  fi
 }
 
 phase_enroll() {
@@ -212,16 +311,35 @@ phase_enroll() {
   for v in PK KEK db; do efi-readvar -v "$v"; done
   [ "$(setup_mode)" = "0" ] || { yubiOS_log "SetupMode still 1 after PK write"; exit 1; }
   openssl x509 -in db.crt -outform DER -out "$KEYDIR/yubiOS-db.cer"
-  rm -f "$KEYDIR/PK_null.auth" "$KEYDIR/null.esl" 2>/dev/null || true
   if [ -d "$ESP/EFI" ]; then
     mkdir -p "$ESP/EFI/yubiOS/secureboot" "$ESP/EFI/yubiOS/keys" 2>/dev/null || true
-    rm -f "$ESP/EFI/yubiOS/secureboot/PK_null.auth" "$ESP/EFI/yubiOS/secureboot/null.esl" \
-          "$ESP/EFI/yubiOS/keys/PK_null.auth" "$ESP/EFI/yubiOS/keys/null.esl" 2>/dev/null || true
     cp -f PK.auth KEK.auth db.auth PK.crt KEK.crt db.crt PK.esl KEK.esl db.esl "$KEYDIR/yubiOS-db.cer" "$ESP/EFI/yubiOS/secureboot/" 2>/dev/null || true
     cp -f PK.auth KEK.auth db.auth PK.crt KEK.crt db.crt PK.esl KEK.esl db.esl "$KEYDIR/yubiOS-db.cer" "$ESP/EFI/yubiOS/keys/" 2>/dev/null || true
+    sync -f "$ESP/EFI/yubiOS/secureboot" 2>/dev/null || sync
+    # Volatile StMM: U-Boot re-applies ESP secureboot/*.auth on every cold boot.
+    if ! cmp -s PK.auth "$ESP/EFI/yubiOS/secureboot/PK.auth"; then
+      yubiOS_log "ESP PK.auth copy does not match $KEYDIR/PK.auth (the next cold boot reloads it). Do not reboot."
+      exit 1
+    fi
   fi
+  purge_pk_null || exit 1
   fix_keydir_perms
+  record_auth_time
   mark_enrolled
+  if mkdir -p "${YUBIOS_RUN_DIR:-/run/yubiOS}" 2>/dev/null; then : > "${YUBIOS_RUN_DIR:-/run/yubiOS}/sb-enrolled-this-boot" 2>/dev/null || true; fi
+  yubiOS_milestone "SB_OWNER_ENROLLED setupmode=$(setup_mode 2>/dev/null || echo '?') T=$(printf '%s' "$T" | tr ' ' 'T')"
+  local vsb vflags=()
+  vsb="$(verify_sb_sh)"
+  [ "${YUBIOS_SB_REPLAY_TEST:-1}" = 1 ] || vflags+=(--no-replay)
+  if [ -x "$vsb" ]; then
+    if ! YUBIOS_EFIVARS="$EFIVARS" YUBIOS_SB_KEYDIR="$KEYDIR" YUBIOS_SYSTEM_SB_KEYDIR="$SYSTEM_KEYDIR" \
+        "$vsb" --context enroll ${vflags[@]+"${vflags[@]}"}; then
+      yubiOS_log "Secure Boot lockdown self-test FAILED (see SB_LOCKDOWN_FAIL above). Do not reboot."
+      exit 1
+    fi
+  else
+    yubiOS_log "verify-sb-lockdown.sh not found; lockdown not proven on this boot."
+  fi
   yubiOS_log "Keys enrolled. Next: resign the loader and UKIs before any reboot."
 }
 
@@ -252,6 +370,8 @@ resign_source() {
 phase_resign() {
   require_slot_9a
   [ -f "$KEYDIR/db.crt" ] || { yubiOS_log "db.crt missing. Run the enroll phase first."; exit 1; }
+  local SIGN_CERT SIGN_URI
+  select_resign_signer
   sync_sdboot_drivers_to_esp
   local -a images=()
   local f
@@ -265,15 +385,15 @@ phase_resign() {
     src="$(resign_source "$f")"
     tmp="$(mktemp "$KEYDIR/signed-XXXXXX.efi")"
     systemd-sbsign sign \
-      --private-key "$SB_KEY_URI" \
+      --private-key "$SIGN_URI" \
       --private-key-source "provider:pkcs11" \
-      --certificate "$KEYDIR/db.crt" \
+      --certificate "$SIGN_CERT" \
       --certificate-source file \
       --output "$tmp" \
       "$src"
-    if ! sbverify --cert "$KEYDIR/db.crt" "$tmp" >/dev/null; then
+    if ! verify_signed "$SIGN_CERT" "$tmp"; then
       rm -f "$tmp"
-      yubiOS_log "Signature did not verify against db.crt: $f. Original left in place."
+      yubiOS_log "Signature did not verify against $(basename "$SIGN_CERT"): $f. Original left in place."
       exit 1
     fi
     mv -f "$tmp" "$f"
@@ -282,6 +402,7 @@ phase_resign() {
   if [ -x "$uki_sync" ]; then
     YUBIOS_ESP="$ESP" YUBIOS_SB_KEYDIR="$KEYDIR" YUBIOS_SB_ENROLLED_MARK="$ENROLLED_MARK"       "$uki_sync" --reason "enroll-sb-resign" --from-signed-esp --esp "$ESP" --keydir "$KEYDIR" || true
   fi
+  yubiOS_milestone "SB_RESIGN_OK images=${#images[@]} signer=$(basename "$SIGN_CERT" .crt)"
   yubiOS_log "Resigned ${#images[@]} image(s) with the db key. Reboot is now safe."
 }
 

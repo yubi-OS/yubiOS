@@ -670,14 +670,14 @@ EOS
 
 fedora_bootc_pins() {
   top="$(cd "$(dirname "$STAGE_SH")/../../../.." && pwd -P)"
-  grep -rhoE 'quay\.io/fedora/fedora-bootc@sha256:[0-9a-f]{64}' "$top/Containerfile" "$top/.github/workflows" \
+  grep -rhoE '(quay\.io/fedora/fedora-bootc|docker\.io/0mniteck/build-cache)@sha256:[0-9a-f]{64}' "$top/Containerfile" "$top/.github/workflows" \
     | sed 's/.*@//' | sort -u
 }
 
 @test "fedora-bootc base: Containerfile, workflows and PINNED.md pin one identical digest + version" {
   top="$(cd "$(dirname "$STAGE_SH")/../../../.." && pwd -P)"
   [ -f "$top/PINNED.md" ] || skip "PINNED.md not shipped in the image"
-  from="$(sed -nE 's|^FROM quay\.io/fedora/fedora-bootc@(sha256:[0-9a-f]{64}) AS rootfs_prep$|\1|p' "$top/Containerfile")"
+  from="$(sed -nE 's#^FROM (quay\.io/fedora/fedora-bootc|docker\.io/0mniteck/build-cache)@(sha256:[0-9a-f]{64}) AS rootfs_prep$#\2#p' "$top/Containerfile")"
   [ -n "$from" ]
   [ "$(fedora_bootc_pins)" = "$from" ]
   grep -qF "\`$from\`" "$top/PINNED.md"

@@ -18,7 +18,12 @@
 # policy-checked `yubios-base` named context instead of a daemon-local tag.
 # Standalone equivalent:
 #   docker buildx build -f Containerfile.dev \
-#     --build-context yubios-base=docker-image://<pinned-yubios-ref> .
+#     --build-context yubios-base=docker-image://<pinned-yubios-ref> \
+#     --build-context yubios-sbkeys=<dir holding ci-sb-db.key + db.crt> .
+# yubios-sbkeys is the build-only Secure Boot material from Containerfile's `sbkeys`
+# stage (bake: target:_yubios-sbkeys). The production base no longer ships
+# ci-sb-db.key, so the dev UKI and the re-signed IMA driver are signed from this
+# bind mount and the key never lands in a :dev layer.
 
 ARG BASE_IMAGE=yubios-base
 FROM ${BASE_IMAGE} AS rootfs_prep
@@ -109,8 +114,11 @@ EOF
 # serdev UART with no /dev node). This generator wires serial-getty@ only for a tty
 # that really exists: the candidates ttyS2 (Rockchip debug UART), ttyAMA0 (QEMU virt
 # ARM64) and ttyS0 (QEMU amd64), plus every tty in /sys/class/tty/console/active.
-# A candidate needs its /dev node and a bound device (ttyS*: device/driver, which
-# rules out unbound 8250 placeholder ports); console/active entries always qualify.
+# A candidate needs its /dev node and a real port. 8250 placeholder ports (8250.nr_uarts)
+# have a /dev node AND device/driver -> serial8250, but serial core reports
+# /sys/class/tty/<tty>/type == 0 (PORT_UNKNOWN): fvf48 RK3588 ttyS0 waited 45 s on
+# dev-ttyS0.device for exactly that reason (OMN-218). Without a type attribute the
+# bound-driver check still applies. console/active entries always qualify.
 RUN install -d -m 0755 /usr/lib/systemd/system-generators && \
     install -m 0755 /dev/stdin /usr/lib/systemd/system-generators/yubios-dev-serial-getty-generator <<'GENERATOR'
 #!/bin/sh
@@ -128,6 +136,15 @@ add() {
   mkdir -p "$wants" || return 0
   ln -sf /usr/lib/systemd/system/serial-getty@.service "$wants/serial-getty@$1.service"
 }
+serial_port_present() {
+  t="$sys/class/tty/$1/type"
+  if [ -r "$t" ]; then
+    case "$(cat "$t" 2>/dev/null)" in
+      ""|0) return 1 ;;
+    esac
+  fi
+  [ -e "$sys/class/tty/$1/device/driver" ]
+}
 active=""
 if [ -r "$sys/class/tty/console/active" ]; then
   active="$(cat "$sys/class/tty/console/active" 2>/dev/null)"
@@ -138,7 +155,7 @@ done
 for tty in ttyS2 ttyAMA0 ttyS0; do
   [ -e "$dev/$tty" ] || continue
   case "$tty" in
-    ttyS*) [ -e "$sys/class/tty/$tty/device/driver" ] || continue ;;
+    ttyS*) serial_port_present "$tty" || continue ;;
     *)     [ -e "$sys/class/tty/$tty/device" ] || continue ;;
   esac
   add "$tty"
@@ -149,8 +166,11 @@ GENERATOR
 RUN rm -f /usr/lib/systemd/system/getty.target.wants/serial-getty@ttyAMA0.service \
       /usr/lib/systemd/system/getty.target.wants/serial-getty@ttyS0.service \
       /usr/lib/systemd/system/getty.target.wants/serial-getty@ttyS2.service && \
-    sed -i '/^[[:space:]]*"\(splash\|quiet\)",$/d; s|"audit=0",|"audit=0",\n  "earlycon",\n  "loglevel=7",\n  "plymouth.enable=0",\n  "rd.plymouth=0",|' \
-      /usr/lib/bootc/kargs.d/50-yubiOS.toml
+    sed -i '/^[[:space:]]*"\(splash\|quiet\)",$/d; s|"audit=1",|"audit=1",\n  "earlycon",\n  "loglevel=7",\n  "plymouth.enable=0",\n  "rd.plymouth=0",|' \
+      /usr/lib/bootc/kargs.d/50-yubiOS.toml && \
+    install -d -m 0755 /usr/lib/yubiOS /etc/yubiOS && \
+    install -m 0644 /dev/null /usr/lib/yubiOS/.dev-image && \
+    install -m 0644 /dev/null /etc/yubiOS/.dev-image
 
 # Fail the build if the drop-ins did not land where systemd will read them.
 RUN test -s /usr/lib/systemd/system/serial-getty@.service.d/10-yubiOS-test-autologin.conf && \
@@ -162,7 +182,10 @@ RUN test -s /usr/lib/systemd/system/serial-getty@.service.d/10-yubiOS-test-autol
     ! test -e /usr/lib/systemd/system/getty.target.wants/serial-getty@ttyS0.service && \
     ! test -e /usr/lib/systemd/system/getty.target.wants/serial-getty@ttyS2.service && \
     grep -Fq '"earlycon",' /usr/lib/bootc/kargs.d/50-yubiOS.toml && \
+    grep -Fq '"audit=1",' /usr/lib/bootc/kargs.d/50-yubiOS.toml && \
     grep -Fq '"plymouth.enable=0",' /usr/lib/bootc/kargs.d/50-yubiOS.toml && \
+    test -f /usr/lib/yubiOS/.dev-image && \
+    test -f /etc/yubiOS/.dev-image && \
     ! grep -Eq '"(quiet|splash)"' /usr/lib/bootc/kargs.d/50-yubiOS.toml
 
 # ADR-031 rule 1: default yubiOS images ship virtio-gpu only. devtmpfs
@@ -207,12 +230,15 @@ RUN rm -f /etc/machine-id /var/lib/systemd/random-seed && \
     ! test -e /etc/machine-id && \
     ! test -e /var/lib/systemd/random-seed
 
-RUN rm -f /boot/EFI/Linux/*.efi /boot/*.dump && \
+# ci-sb-db.key is read from the build-only yubios-sbkeys bind mount (YUBIOS_IMA_SB_DIR),
+# never from /usr/lib/yubiOS/secureboot, so it cannot reach a :dev layer.
+RUN --mount=type=bind,from=yubios-sbkeys,target=/run/yubiOS-sbkeys \
+    rm -f /boot/EFI/Linux/*.efi /boot/*.dump && \
     mkdir -p /boot/EFI/Linux /boot/EFI/BOOT /boot/EFI/systemd /boot/EFI/yubiOS/secureboot /boot/EFI/yubiOS/keys && \
     if [ -x /usr/lib/yubiOS/ima/stage-ima-policy.sh ]; then \
       # Idempotent: keeps yubios-base's IMA CA/signer/signature (same as its initramfs), only
-      # re-signs the yubios-ima-mokvar driver while ci-sb-db.key is still present.
-      LD_PRELOAD=/usr/lib/yubiOS/uki/libfaketime_sb.so SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-1700000000}" /usr/lib/yubiOS/ima/stage-ima-policy.sh / && \
+      # re-signs the yubios-ima-mokvar driver with the yubios-sbkeys ci-sb-db.key.
+      YUBIOS_IMA_SB_DIR=/run/yubiOS-sbkeys LD_PRELOAD=/usr/lib/yubiOS/uki/libfaketime_sb.so SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-1700000000}" /usr/lib/yubiOS/ima/stage-ima-policy.sh / && \
       mkdir -p /boot/EFI/systemd/drivers && \
       cp -f /usr/lib/systemd/boot/efi/drivers/*.efi /boot/EFI/systemd/drivers/ && \
       if [ -f /usr/lib/yubiOS/secureboot/db.crt ]; then \
@@ -227,9 +253,12 @@ RUN rm -f /boot/EFI/Linux/*.efi /boot/*.dump && \
       test -s /boot/EFI/yubiOS/secureboot/PK_null.auth && \
       test -s /boot/EFI/yubiOS/keys/PK.auth && \
       test -s /boot/EFI/yubiOS/keys/PK_null.auth; \
-    fi
+    fi && \
+    rm -f /usr/lib/yubiOS/secureboot/*.key /boot/EFI/yubiOS/secureboot/*.key /boot/EFI/yubiOS/keys/*.key && \
+    ! find /usr/lib/yubiOS/secureboot /boot/EFI/yubiOS -name '*.key' | grep -q .
 
-RUN find / -xdev -mindepth 1 \( -path /proc -o -path /sys -o -path /dev -o -path /etc/hosts -o -path /etc/resolv.conf -o -path /etc/hostname -o -path /run/systemd/resolve \) -prune -o -exec touch -h -d "@${SOURCE_DATE_EPOCH}" {} + && \
+RUN rmdir /run/yubiOS-sbkeys 2>/dev/null || true; \
+    find / -xdev -mindepth 1 \( -path /proc -o -path /sys -o -path /dev -o -path /etc/hosts -o -path /etc/resolv.conf -o -path /etc/hostname -o -path /run/systemd/resolve \) -prune -o -exec touch -h -d "@${SOURCE_DATE_EPOCH}" {} + && \
     touch -h -d "@${SOURCE_DATE_EPOCH}" /
 
 FROM scratch AS rootfs
@@ -242,7 +271,8 @@ CMD ["/sbin/init"]
 
 FROM rootfs AS uki
 ARG SOURCE_DATE_EPOCH
-RUN --mount=type=bind,from=rootfs,target=/target set -- /target/usr/lib/modules/*/ && \
+RUN --mount=type=bind,from=rootfs,target=/target --mount=type=bind,from=yubios-sbkeys,target=/run/yubiOS-sbkeys \
+    set -- /target/usr/lib/modules/*/ && \
     kver="$(basename "$1")" && \
     mkdir -p /out && \
     set -- --splash /target/usr/share/yubiOS/splash/yubios-owner-orbit.bmp --output "/out/${kver}.efi" && \
@@ -254,10 +284,10 @@ RUN --mount=type=bind,from=rootfs,target=/target set -- /target/usr/lib/modules/
       set -- --devicetree-auto="$rk3399_dtb" --devicetree-auto="$rk3588_dtb" "$@"; \
     fi && \
     bootc container ukify --rootfs /target -- "$@" && \
-    if [ -f /target/usr/lib/yubiOS/secureboot/ci-sb-db.key ] && [ -f /target/usr/lib/yubiOS/secureboot/db.crt ]; then \
+    if [ -f /run/yubiOS-sbkeys/ci-sb-db.key ] && [ -f /run/yubiOS-sbkeys/db.crt ]; then \
       LD_PRELOAD=/target/usr/lib/yubiOS/uki/libfaketime_sb.so sbsign \
-        --key /target/usr/lib/yubiOS/secureboot/ci-sb-db.key \
-        --cert /target/usr/lib/yubiOS/secureboot/db.crt \
+        --key /run/yubiOS-sbkeys/ci-sb-db.key \
+        --cert /run/yubiOS-sbkeys/db.crt \
         --output "/out/${kver}.efi.signed" "/out/${kver}.efi" && \
       mv -f "/out/${kver}.efi.signed" "/out/${kver}.efi" && \
       sbverify --cert /target/usr/lib/yubiOS/secureboot/db.crt "/out/${kver}.efi"; \

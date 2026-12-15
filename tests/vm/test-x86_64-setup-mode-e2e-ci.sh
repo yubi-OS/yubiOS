@@ -190,10 +190,21 @@ echo "sign-efi-sig-list $*" >> "$STUB_LOG"
 echo "AUTH_PAYLOAD" > "${!#}"
 EOF_S2E
 
+# Firmware model for enroll-sb.sh + verify-sb-lockdown.sh (OMN-208): in Setup Mode a
+# write stores the owner ESL next to the .auth (4-byte attribute header + ESL bytes), the
+# PK write flips to User Mode, and in User Mode every replayed write is rejected.
 cat <<'EOF_UPD' > "$W_SIM/bin/efi-updatevar"
 #!/usr/bin/env bash
 echo "efi-updatevar $*" >> "$STUB_LOG"
-if [ "${!#}" = "PK" ]; then
+f=""; prev=""
+for a in "$@"; do [ "$prev" = -f ] && f="$a"; prev="$a"; done
+var="${!#}"
+case "$var" in db|dbx) guid=d719b2cb-3d3a-4596-a3bc-dad00e67656f ;; *) guid=8be4df61-93ca-11d2-aa0d-00e098032b8c ;; esac
+efivars="$(dirname "$SETUPMODE_FILE")"
+sm="$(od -An -t u1 -j4 -N1 "$SETUPMODE_FILE" | tr -d ' ')"
+[ "$sm" = 1 ] || exit 1
+{ printf '\047\000\000\000'; cat "${f%.auth}.esl" 2>/dev/null; } > "$efivars/$var-$guid"
+if [ "$var" = "PK" ]; then
   printf '\007\000\000\000\000' > "$SETUPMODE_FILE"
   printf '\006\000\000\000\001' > "$SECUREBOOT_FILE"
 fi

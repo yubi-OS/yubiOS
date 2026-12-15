@@ -127,10 +127,36 @@ STUB
   [ "$(cat "$W/h/.ssh/id_ed25519_sk")" = PRIV ]
 }
 
+@test "ssh-stub-import.sh also imports the backup stub staged by enroll-backup.sh, later and without clobbering" {
+  W="$BATS_TEST_TMPDIR"
+  IMPORT_SH="$PWD/usr/lib/yubiOS/ssh-stub-import.sh"
+  me="$(id -un)"
+  mkdir -p "$W/stage/$me" "$W/h"
+  echo PRIV > "$W/stage/$me/id_ed25519_sk"
+  echo PUB > "$W/stage/$me/id_ed25519_sk.pub"
+  HOME="$W/h" YUBIOS_SSH_STAGE_DIR="$W/stage" run bash "$IMPORT_SH"
+  [ "$status" -eq 0 ]
+  [ ! -e "$W/h/.ssh/id_ed25519_sk_backup" ]
+  echo BPRIV > "$W/stage/$me/id_ed25519_sk_backup"
+  echo BPUB > "$W/stage/$me/id_ed25519_sk_backup.pub"
+  echo OTHER > "$W/stage/$me/id_ed25519_sk"
+  HOME="$W/h" YUBIOS_SSH_STAGE_DIR="$W/stage" run bash "$IMPORT_SH"
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"id_ed25519_sk_backup"* ]]
+  [ "$(cat "$W/h/.ssh/id_ed25519_sk")" = PRIV ]
+  [ "$(cat "$W/h/.ssh/id_ed25519_sk_backup")" = BPRIV ]
+  [ "$(stat -c %a "$W/h/.ssh/id_ed25519_sk_backup")" = 600 ]
+  [ "$(stat -c %a "$W/h/.ssh/id_ed25519_sk_backup.pub")" = 644 ]
+  HOME="$W/h" YUBIOS_SSH_STAGE_DIR="$W/stage" run bash "$IMPORT_SH"
+  [ "$status" -eq 0 ]
+  [ -z "$output" ]
+}
+
 @test "yubiOS-ssh-stub-import user unit is conditional and wired into default.target" {
   U="usr/lib/systemd/user/yubiOS-ssh-stub-import.service"
   grep -qx 'ConditionPathExists=/var/lib/yubiOS/ssh/%u/id_ed25519_sk' "$U"
-  grep -qx 'ConditionPathExists=!%h/.ssh/id_ed25519_sk' "$U"
+  grep -qx 'ConditionPathExists=|!%h/.ssh/id_ed25519_sk' "$U"
+  grep -qx 'ConditionPathExists=|!%h/.ssh/id_ed25519_sk_backup' "$U"
   grep -qx 'ExecStart=/usr/lib/yubiOS/ssh-stub-import.sh' "$U"
   grep -qx 'WantedBy=default.target' "$U"
   grep -qF 'ln -sf ../yubiOS-ssh-stub-import.service /usr/lib/systemd/user/default.target.wants/yubiOS-ssh-stub-import.service' Containerfile

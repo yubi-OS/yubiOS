@@ -159,6 +159,14 @@ if [[ "${confirm:-Y}" =~ ^[Nn]$ ]]; then
   die "Aborted by user."
 fi
 
+# OMN-209: production images keep the recovery key off serial consoles (PTY mux).
+if [ -r "${YUBIOS_LIB_SH:-/usr/lib/yubiOS/lib.sh}" ]; then
+  # shellcheck source=usr/lib/yubiOS/lib.sh
+  source "${YUBIOS_LIB_SH:-/usr/lib/yubiOS/lib.sh}"
+fi
+declare -F yubiOS_secret_mode >/dev/null || yubiOS_secret_mode() { :; }
+yubiOS_secret_mode on
+
 create_rc=0
 homectl create "$USERNAME" \
   --storage="$STORAGE" \
@@ -192,6 +200,9 @@ if [ "$create_rc" -ne 0 ]; then
     waited=$((waited + 5))
   done
 fi
+
+read -r -p "Press Enter once the recovery key is written down (the screen is cleared next)..." _ || true
+yubiOS_secret_mode off
 
 log "Verifying enrollment..."
 homectl inspect "$USERNAME" --no-pager

@@ -11,8 +11,24 @@ name: fetch-fedora-bootc-manifest
 #
 # Runs on the BARE runner (no container): this is only a registry HTTPS query
 # and a repo text update. AGENTS.md allows container absent.
+#
+# OMN-214 / ADR-037 additions:
+#   * schedule: Monday and Thursday 09:00 UTC (fetch-dhi-manifest runs at 09:15 and
+#     fetch-released-tag-ref at 09:30, so scheduled runs never overlap).
+#   * Every resolved :45 index (changed or not) is copied with
+#     `skopeo copy --all --preserve-digests` into docker.io/0mniteck/build-cache,
+#     tag fedora-bootc-45-<sha12>, and read back anonymously by digest. Once the
+#     copy verifies AND yubiOS.rego plus tests/verify-package-floors.sh accept the
+#     mirror, Containerfile, ci_mkosi-installer.yml, ci_fork_gnome-control-center.yml
+#     and PINNED.md are pinned to docker.io/0mniteck/build-cache@sha256:<digest>, so a
+#     quay.io garbage collection can no longer break a build.
+#   * The push is a 5-attempt `git fetch origin <branch> && git rebase origin/<branch>
+#     && git push origin HEAD:<branch>` loop. A manual dispatch from main still lands
+#     on main immediately, so "run fetch CI, then build CI" builds the new pin.
 
 on:
+  schedule:
+    - cron: '0 9 * * 1,4'
   workflow_dispatch:
     inputs:
       reason:
@@ -74,16 +90,25 @@ permissions:
   contents: write
   actions: write
 
+# Scheduled runs of all three fetch workflows share the pin-refresh group. ci.yml
+# group=fetches dispatches the three at once; one shared group would cancel the middle
+# pending run, so each dispatch serializes per workflow and relies on the rebase loop.
+concurrency:
+  group: ${{ github.event_name == 'schedule' && 'pin-refresh' || format('pin-refresh-{0}', github.workflow) }}
+  cancel-in-progress: false
+
 jobs:
   fetch:
     runs-on: ubuntu-26.04
     steps:
       - name: Checkout yubiOS for PINNED.md update
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 — see PINNED.md
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1: see PINNED.md
         with:
           token: ${{ secrets.WORKFLOW || github.token }}
+          fetch-depth: 0
 
-      - name: Fetch Fedora bootc manifest and update pinned refs
+      - name: Resolve the quay.io/fedora/fedora-bootc:45 index digest
+        id: resolve
         env:
           # Upstream stream tag that is queried; never written into Containerfile*.
           FEDORA_STREAM_TAG: '45'
@@ -118,7 +143,7 @@ jobs:
             -H 'Accept: application/vnd.oci.image.index.v1+json' \
             -H 'Accept: application/vnd.docker.distribution.manifest.list.v2+json' \
             "$manifest_url" > /tmp/fedora-bootc-index.json
-          python3 - <<'PY'
+          python3 - <<'PY2'
           import json
           d=json.load(open('/tmp/fedora-bootc-index.json'))
           print('mediaType:', d.get('mediaType',''))
@@ -127,27 +152,170 @@ jobs:
           for m in d['manifests']:
               p=m.get('platform',{})
               print(' -', p.get('os'), p.get('architecture'), m.get('digest'))
-          PY
+          PY2
 
-          python3 - "$index_digest" <<'PY'
-          import datetime, pathlib, re, sys
-          new_index = sys.argv[1]
-          if not re.fullmatch(r'sha256:[0-9a-f]{64}', new_index):
-              raise SystemExit(f'Refusing malformed index digest: {new_index!r}')
+          # Current pin: the quay.io row or the build-cache mirror row (both hold the same digest).
+          old_index=$(python3 - <<'PY2'
+          import pathlib, re
+          text = pathlib.Path('PINNED.md').read_text()
+          m = re.search(r'`(?:quay\.io/fedora/fedora-bootc|docker\.io/0mniteck/build-cache)(?::[0-9A-Za-z._-]+)?`[^|]*\| `(sha256:[0-9a-f]{64})`', text)
+          if not m:
+              raise SystemExit('Could not find current fedora-bootc digest row in PINNED.md')
+          print(m.group(1))
+          PY2
+          )
+          # Image version + kernel labels of the linux/amd64 child, written next to the digest.
+          TOKEN=$(curl -fsSL "https://quay.io/v2/auth?service=quay.io&scope=repository:${image_path}:pull" \
+            | python3 -c 'import sys,json; print(json.load(sys.stdin)["token"])')
+          child=$(python3 -c 'import json; d=json.load(open("/tmp/fedora-bootc-index.json")); print(next(m["digest"] for m in d["manifests"] if m.get("platform",{}).get("architecture")=="amd64"))')
+          config=$(curl -fsSL -H "Authorization: Bearer $TOKEN" -H 'Accept: application/vnd.oci.image.manifest.v1+json' \
+            -H 'Accept: application/vnd.docker.distribution.manifest.v2+json' \
+            "https://quay.io/v2/${image_path}/manifests/${child}" | python3 -c 'import sys,json; print(json.load(sys.stdin)["config"]["digest"])')
+          curl -fsSL -H "Authorization: Bearer $TOKEN" "https://quay.io/v2/${image_path}/blobs/${config}" > /tmp/fedora-bootc-config.json
+          image_version=$(python3 -c 'import json; print(json.load(open("/tmp/fedora-bootc-config.json"))["config"]["Labels"]["org.opencontainers.image.version"])')
+          kernel=$(python3 -c 'import json,re; k=json.load(open("/tmp/fedora-bootc-config.json"))["config"]["Labels"].get("ostree.linux",""); print(re.sub(r"\.(x86_64|aarch64)$", "", k))')
+          printf '%s\n' "$image_version" | grep -Eq '^[0-9]+\.[0-9]{8}\.[0-9]+$'
+          echo "index_digest=${index_digest}" >> "$GITHUB_OUTPUT"
+          echo "old_index=${old_index}" >> "$GITHUB_OUTPUT"
+          echo "image_version=${image_version}" >> "$GITHUB_OUTPUT"
+          echo "kernel=${kernel}" >> "$GITHUB_OUTPUT"
+          echo "resolved ${index_digest} version ${image_version} kernel ${kernel:-unknown} (current pin ${old_index})"
+
+      - name: "Mirror into docker.io/0mniteck/build-cache (digest preserved, anonymous read-back)"
+        id: mirror
+        env:
+          DOCKER_PASS: ${{ secrets.DOCKER }}
+          NEW_DIGEST: ${{ steps.resolve.outputs.index_digest }}
+          OLD_DIGEST: ${{ steps.resolve.outputs.old_index }}
+          MIRROR_NAMESPACE: 0mniteck
+          MIRROR_NAME: build-cache
+          FEDORA_STREAM_TAG: '45'
+        run: |
+          set -euo pipefail
+          echo "verified=false" >> "$GITHUB_OUTPUT"
+          if [ -z "${DOCKER_PASS:-}" ]; then
+            echo "::warning::secrets.DOCKER is not available: mirror skipped, pins stay on quay.io"
+            echo "status=skipped" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          command -v skopeo >/dev/null 2>&1 || { sudo apt-get update -qq; sudo apt-get install -y -qq skopeo; }
+          mirror_repo="docker.io/${MIRROR_NAMESPACE}/${MIRROR_NAME}"
+
+          echo "== Ensure ${mirror_repo} exists and is public (non-fatal) =="
+          JWT="$(jq -n --arg u 0mniteck42 --arg p "$DOCKER_PASS" '{username: $u, password: $p}' \
+            | curl -sf -H 'Content-Type: application/json' -d @- https://hub.docker.com/v2/users/login | jq -r .token || true)"
+          if [ -z "$JWT" ] || [ "$JWT" = "null" ]; then
+            echo "::warning::Docker Hub API login failed for 0mniteck42; repository visibility not changed"
+          else
+            AUTH="Authorization: Bearer ${JWT}"
+            code="$(curl -s -o /tmp/repo.json -w '%{http_code}' -H "$AUTH" "https://hub.docker.com/v2/repositories/${MIRROR_NAMESPACE}/${MIRROR_NAME}/")"
+            if [ "$code" = "404" ]; then
+              body="$(jq -n --arg n "$MIRROR_NAME" --arg ns "$MIRROR_NAMESPACE" \
+                '{name: $n, namespace: $ns, description: "Digest-preserving base-image mirror for yubiOS builds (ADR-037).", is_private: false}')"
+              c2="$(curl -s -o /tmp/create.json -w '%{http_code}' -X POST -H "$AUTH" -H 'Content-Type: application/json' \
+                -d "$body" "https://hub.docker.com/v2/repositories/${MIRROR_NAMESPACE}/")"
+              echo "create ${mirror_repo}: HTTP ${c2}"
+            fi
+            p2="$(curl -s -o /tmp/patch.json -w '%{http_code}' -X PATCH -H "$AUTH" -H 'Content-Type: application/json' \
+              -d '{"is_private": false}' "https://hub.docker.com/v2/repositories/${MIRROR_NAMESPACE}/${MIRROR_NAME}/")"
+            if [ "$p2" != "200" ]; then
+              p3="$(curl -s -o /tmp/privacy.json -w '%{http_code}' -X POST -H "$AUTH" -H 'Content-Type: application/json' \
+                -d '{"is_private": false}' "https://hub.docker.com/v2/repositories/${MIRROR_NAMESPACE}/${MIRROR_NAME}/privacy/")"
+              echo "visibility: PATCH HTTP ${p2}, privacy POST HTTP ${p3} (non-fatal)"
+            fi
+            vis="$(curl -s -H "$AUTH" "https://hub.docker.com/v2/repositories/${MIRROR_NAMESPACE}/${MIRROR_NAME}/" | jq -r '.is_private // "unknown"' || true)"
+            echo "${mirror_repo} is_private=${vis}"
+          fi
+
+          printf '%s' "$DOCKER_PASS" | skopeo login docker.io --username 0mniteck42 --password-stdin
+
+          mirror_one() {
+            local d="$1" must="$2" dst
+            dst="docker://${mirror_repo}:fedora-bootc-${FEDORA_STREAM_TAG}-${d:7:12}"
+            if skopeo inspect --raw "docker://quay.io/fedora/fedora-bootc@${d}" >/dev/null 2>&1; then
+              skopeo copy --all --preserve-digests --retry-times 3 \
+                "docker://quay.io/fedora/fedora-bootc@${d}" "$dst"
+              echo "copied ${d} -> ${dst}"
+            elif skopeo inspect --raw "docker://${mirror_repo}@${d}" >/dev/null 2>&1; then
+              echo "quay.io no longer serves ${d}; the mirror already holds it"
+            elif [ "$must" = "1" ]; then
+              echo "::error::${d} is neither pullable from quay.io nor present in ${mirror_repo}"
+              return 1
+            else
+              echo "::warning::previous pin ${d} is gone from quay.io and was never mirrored (unrecoverable)"
+            fi
+          }
+          if [ -n "${OLD_DIGEST:-}" ] && [ "$OLD_DIGEST" != "$NEW_DIGEST" ]; then
+            mirror_one "$OLD_DIGEST" 0 || true
+          fi
+          status=ok
+          mirror_one "$NEW_DIGEST" 1 || status=copy-failed
+          skopeo logout docker.io || true
+
+          if [ "$status" = ok ]; then
+            echo "== Anonymous read-back of ${mirror_repo}@${NEW_DIGEST} =="
+            got=""
+            for attempt in 1 2 3 4 5; do
+              got="$(skopeo inspect --raw --no-creds "docker://${mirror_repo}@${NEW_DIGEST}" 2>/dev/null | sha256sum | awk '{print "sha256:" $1}' || true)"
+              [ "$got" = "$NEW_DIGEST" ] && break
+              sleep $((attempt * 10))
+            done
+            if [ "$got" = "$NEW_DIGEST" ]; then
+              echo "verified=true" >> "$GITHUB_OUTPUT"
+              echo "anonymous read-back matches ${NEW_DIGEST}"
+            else
+              status=verify-failed
+              echo "::error::anonymous read-back of ${mirror_repo}@${NEW_DIGEST} returned ${got:-nothing}"
+            fi
+          fi
+          echo "status=${status}" >> "$GITHUB_OUTPUT"
+
+      - name: Rewrite pinned refs (mirror when verified and accepted by policy, else quay.io)
+        env:
+          NEW_DIGEST: ${{ steps.resolve.outputs.index_digest }}
+          OLD_DIGEST: ${{ steps.resolve.outputs.old_index }}
+          IMAGE_VERSION: ${{ steps.resolve.outputs.image_version }}
+          KERNEL: ${{ steps.resolve.outputs.kernel }}
+          MIRROR_VERIFIED: ${{ steps.mirror.outputs.verified }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY2'
+          import datetime, os, pathlib, re
+          new_index = os.environ['NEW_DIGEST']
+          old_index = os.environ['OLD_DIGEST']
+          for d in (new_index, old_index):
+              if not re.fullmatch(r'sha256:[0-9a-f]{64}', d):
+                  raise SystemExit(f'Refusing malformed index digest: {d!r}')
+          quay_ref = f'quay.io/fedora/fedora-bootc@{new_index}'
+          mirror_ref = f'docker.io/0mniteck/build-cache@{new_index}'
+          version = os.environ.get('IMAGE_VERSION', '')
+          kernel = os.environ.get('KERNEL', '')
+          # The mirror pin only lands when the copy verified AND every build-time gate accepts it:
+          # yubiOS.rego must admit the mirror, and no test or script may still match only a
+          # quay.io fedora-bootc FROM (they would fail the moment the FROM moves).
+          rego = pathlib.Path('yubiOS.rego').read_text() if pathlib.Path('yubiOS.rego').is_file() else ''
+          blockers = []
+          for root_dir in ('tests', 'scripts'):
+              for f in sorted(pathlib.Path(root_dir).rglob('*')) if pathlib.Path(root_dir).is_dir() else []:
+                  if not f.is_file():
+                      continue
+                  try:
+                      body = f.read_text()
+                  except UnicodeDecodeError:
+                      continue
+                  if re.search(r'FROM[^\n]{0,40}quay\\?\.io[\\/]+fedora[\\/]+fedora-bootc', body) and '0mniteck/build-cache' not in body:
+                      blockers.append(str(f))
+          policy_ready = 'docker.io/0mniteck/build-cache' in rego and not blockers
+          use_mirror = os.environ.get('MIRROR_VERIFIED') == 'true' and policy_ready
+          target = mirror_ref if use_mirror else quay_ref
+          print(f'mirror_verified={os.environ.get("MIRROR_VERIFIED")} policy_ready={policy_ready} target={target}')
+          if blockers:
+              print('mirror pin deferred; quay.io-only FROM matchers in: ' + ', '.join(blockers))
+          base_ref = re.compile(r'(?:quay\.io/fedora/fedora-bootc|docker\.io/0mniteck/build-cache)(?::[0-9A-Za-z._-]+)?@sha256:[0-9a-f]{64}')
+          quay_only = re.compile(r'quay\.io/fedora/fedora-bootc(?::[0-9A-Za-z._-]+)?@sha256:[0-9a-f]{64}')
+          mirrored_consumers = {'ci_mkosi-installer.yml', 'ci_fork_gnome-control-center.yml', 'ci_test_uki-composefs-matrix.yml'}
           today = datetime.date.today().isoformat()
           pinned = pathlib.Path('PINNED.md')
-          text = pinned.read_text()
-          # PINNED.md row: digest-only image column (OMN-170) or legacy `:45` column.
-          match = re.search(r'`quay\.io/fedora/fedora-bootc(?::[0-9A-Za-z._-]+)?`[^|]*\| `(sha256:[0-9a-f]{64})`', text)
-          if not match:
-              raise SystemExit('Could not find current fedora-bootc digest row in PINNED.md')
-          old_index = match.group(1)
-          replacements = {old_index: new_index}
-          if old_index == new_index:
-              print(f'fedora-bootc index digest unchanged: {new_index}')
-          # Legacy `fedora-bootc:<tag>@sha256:` -> digest-only `fedora-bootc@sha256:`.
-          legacy_ref = re.compile(r'quay\.io/fedora/fedora-bootc:[0-9A-Za-z._-]+@(sha256:[0-9a-f]{64})')
-
           for path in pathlib.Path('.').rglob('*'):
               if not path.is_file() or '.git' in path.parts:
                   continue
@@ -156,44 +324,90 @@ jobs:
               except UnicodeDecodeError:
                   continue
               updated = data
-              for old, new in replacements.items():
-                  updated = updated.replace(old, new)
-                  updated = updated.replace(old.removeprefix('sha256:'), new.removeprefix('sha256:'))
-              if path.name.startswith('Containerfile') or ('.github' in path.parts and 'workflows' in path.parts and path.suffix == '.yml'):
-                  updated = re.sub(r'quay\.io/fedora/fedora-bootc(?::[0-9A-Za-z._-]+)?@sha256:[0-9a-f]{64}', f'quay.io/fedora/fedora-bootc@{new_index}', updated)
-              if path == pinned and old_index != new_index:
-                  updated = re.sub(r'Re-resolved \d{4}-\d{2}-\d{2}', f'Re-resolved {today}', updated)
+              if old_index != new_index:
+                  updated = updated.replace(old_index, new_index)
+                  updated = updated.replace(old_index.removeprefix('sha256:'), new_index.removeprefix('sha256:'))
+              is_workflow = '.github' in path.parts and 'workflows' in path.parts and path.suffix == '.yml'
+              if path.name.startswith('Containerfile') or (is_workflow and path.name in mirrored_consumers):
+                  updated = base_ref.sub(target, updated)
+              elif is_workflow:
+                  updated = quay_only.sub(quay_ref, updated)
+              if path == pinned:
+                  updated = re.sub(r'FROM (?:quay\.io/fedora/fedora-bootc|docker\.io/0mniteck/build-cache)@sha256:[0-9a-f]{64}', f'FROM {target}', updated)
+                  if old_index != new_index:
+                      updated = re.sub(r'Re-resolved \d{4}-\d{2}-\d{2}', f'Re-resolved {today}', updated)
+              if version and (path == pinned or path.name.startswith('Containerfile') or (is_workflow and path.name in mirrored_consumers)):
+                  # Version/kernel labels travel with the digest: only lines that carry it change.
+                  out_lines = []
+                  for line in updated.split('\n'):
+                      if new_index.removeprefix('sha256:') in line:
+                          line = re.sub(r'# 45 \(45\.\d{8}\.\d+', f'# 45 ({version}', line)
+                          line = re.sub(r'image\.version=45\.\d{8}\.\d+', f'image.version={version}', line)
+                          if kernel:
+                              line = re.sub(r'kernel `\d+\.\d+\.\d+-\d+\.fc45`', f'kernel `{kernel}`', line)
+                      out_lines.append(line)
+                  updated = '\n'.join(out_lines)
+                  if path.name.startswith('Containerfile'):
+                      updated = re.sub(r'(?m)^(# quay\.io/fedora/fedora-bootc:45 \(org\.opencontainers\.image\.version=)45\.\d{8}\.\d+\)$', rf'\g<1>{version})', updated)
               if updated != data:
                   path.write_text(updated)
                   print(f'updated {path}')
 
-          # Fail closed: every fedora-bootc FROM in a top-level Containerfile* must be
-          # the digest-only form pinned to the freshly resolved index digest.
-          want = f'quay.io/fedora/fedora-bootc@{new_index}'
+          # Fail closed: every fedora-bootc FROM in a top-level Containerfile* is the target ref.
           froms = []
           for cf in sorted(pathlib.Path('.').glob('Containerfile*')):
               for line in cf.read_text().splitlines():
                   s = line.strip()
-                  if s.upper().startswith('FROM ') and 'fedora-bootc' in s:
+                  if s.upper().startswith('FROM ') and ('fedora-bootc' in s or '0mniteck/build-cache' in s):
                       froms.append((cf.name, s))
-                      if s.split()[1] != want:
-                          raise SystemExit(f'{cf}: FROM is {s.split()[1]!r}, expected {want!r}')
+                      if s.split()[1] != target:
+                          raise SystemExit(f'{cf}: FROM is {s.split()[1]!r}, expected {target!r}')
           if not froms:
               raise SystemExit('No fedora-bootc FROM found in any top-level Containerfile*')
+          for name in sorted(mirrored_consumers):
+              wf = pathlib.Path('.github/workflows') / name
+              if wf.is_file() and target not in wf.read_text():
+                  raise SystemExit(f'{wf}: FEDORA_BOOTC_IMAGE is not {target}')
           for name, s in froms:
               print(f'verified {name}: {s}')
-          PY
+          PY2
 
+      - name: Commit and push (5-attempt fetch, rebase, push)
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          NEW_DIGEST: ${{ steps.resolve.outputs.index_digest }}
+          MIRROR_STATUS: ${{ steps.mirror.outputs.status }}
+        run: |
+          set -euo pipefail
           if git diff --quiet; then
             echo "PINNED.md and referenced Fedora bootc digests already current."
-          else
-            GITHUB_TOKEN=${{ secrets.WORKFLOW || github.token }}
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add PINNED.md .
-            git commit -m "Refresh pinned Fedora bootc digest"
-            git push
+            exit 0
           fi
+          # Scheduled runs always start from the default branch; a dispatch lands on the
+          # branch it was dispatched from (main for the "fetch CI, then build CI" flow).
+          target_branch="${GITHUB_REF_NAME}"
+          [ "$EVENT_NAME" = "schedule" ] && target_branch="${{ github.event.repository.default_branch }}"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m "Refresh pinned Fedora bootc digest (${NEW_DIGEST:0:19}, mirror ${MIRROR_STATUS:-skipped})"
+          for attempt in 1 2 3 4 5; do
+            if git fetch origin "$target_branch" && git rebase "origin/${target_branch}" && git push origin "HEAD:${target_branch}"; then
+              echo "pushed to ${target_branch} on attempt ${attempt}"
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "::warning::push attempt ${attempt}/5 to ${target_branch} failed; retrying in $((attempt * 15))s"
+            sleep $((attempt * 15))
+          done
+          echo "::error::push to ${target_branch} failed after 5 fetch, rebase and push attempts"
+          exit 1
+
+      - name: Fail when the mirror copy did not verify
+        if: ${{ steps.mirror.outputs.status == 'copy-failed' || steps.mirror.outputs.status == 'verify-failed' }}
+        run: |
+          echo "::error::docker.io/0mniteck/build-cache does not hold a verified copy of ${{ steps.resolve.outputs.index_digest }} (status ${{ steps.mirror.outputs.status }}); pins were left on quay.io"
+          exit 1
 
   ci-callback:
     name: Callback to ci.yml orchestrator

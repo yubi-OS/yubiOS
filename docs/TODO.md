@@ -36,15 +36,20 @@ Use this file for current work. Completed historical context belongs in merged P
 
 The promotion contract, exit boundary, hardware tiers, and execution waves live in [BETA.md](BETA.md). Close an item here only when its evidence is in the repo.
 
-- [ ] P0: `OMN-46` eMMC RPMB-backed StMM and fTPM NV, starting on the RockPro64 `mmcblk2rpmb` (`DA4032`, 16.0 MiB).
-- [ ] P0: OMN-208 `PK_null.auth` deletion, replay rejection, and owner-PK persistence across power loss.
-- [ ] P0: OMN-209 production `:latest` flashed and enrolled on ROCK 5B, RockPro64 and x86_64 (no root autologin, no `swu2f`).
-- [ ] P0: OMN-210 backup YubiKey enrollment and primary-loss drill on hardware.
-- [ ] P0: OMN-211 runtime integrity: IMA appraisal or composefs-only ADR, `audit=1`, SELinux decision.
-- [ ] P0: `OMN-45` ROTPK decision recorded (Path B for Beta with the fuse burn at GA, or a sacrificial rehearsal), under umbrella `OMN-36`.
-- [ ] P1: OMN-212 hardware `bootc upgrade`, re-sign, rollback, and tampered-UKI fallback; OMN-213 self-service installer; OMN-214 digest refresh and registry mirror; OMN-215 release gate and `v0.9.0-beta.1` tag.
-- [ ] P2: OMN-216 x86_64 bare-metal log; OMN-217 ARM64 hardware tamper test; `OMN-194` + OMN-218 Rockchip polish; `OMN-167` PineTab2 (experimental tier).
-- [ ] P3: `OMN-205` + OMN-219 attestation and Keylime / Rekor v2; OMN-220 Antimony freshness; OMN-221 Beta docs and onboarding.
+The Beta PR ships the code and CI deliverables below; each box stays open until its remaining hardware or first-run proof is in the repo. `scripts/verify-beta-gates.py` checks the matching rows of the BETA.md `## Gate Status` table on every `yubiOS-ci.yml` run.
+
+- [ ] P0: `OMN-46` StMM persistence. Shipped: the pinned U-Boot `0003` RK3399 SDHCI divider patch and the ADR-019 and ADR-020 amendments (RK3399 zero HUK, so no RPMB key writes there; RPMB key ceremony only on OTP-HUK boards). Remaining: RockPro64 U-Boot `mmc 0` (`DA4032`) init log on the `rk3399` board, then an RPMB counter read-back across a power cut on a PineTab2 or a ROCK 5B eMMC module.
+- [ ] P0: OMN-208 `PK_null.auth` deletion, replay rejection, and owner-PK persistence. Remaining: `rk3399` and `rk3588` `:latest` UART logs with `PK_NULL_PURGED` and `SB_LOCKDOWN_OK`.
+- [ ] P0: OMN-209 production `:latest` on hardware. Shipped: the `[yubiOS] FLASH_IMAGE_CHANNEL` banner and `FLASH_EXPECT_CHANNEL` guard in `scripts/flash-device-e2e.sh`, and the `ci-sb-db.key` removal from the image. Remaining: `rk3399` and `rk3588` `:latest` flash plus `mmc 0` boot logs with `FLASH_IMAGE_CHANNEL=production`, and an x86_64 `:latest` log.
+- [ ] P0: OMN-210 backup YubiKey. Shipped: `yubiOS-enroll-backup`, `yubiOS-verify-backup` and the ADR-002 dual-certificate `db` amendment. Remaining: the 2-YubiKey physical drill (backup enrolled on all five boundaries, then a primary-loss boot and re-sign).
+- [ ] P0: OMN-211 runtime integrity. Shipped: ADR-035, `audit=1` in all three command-line sources, and `yubiOS-usr-txn`. Remaining: the VM and one-board tamper legs.
+- [ ] P0: `OMN-45` ROTPK scope. Shipped: the ADR-019 Beta Path B amendment with the GA fuse gate. Remaining: maintainer sign-off; the sacrificial-board rehearsal stays a GA item under umbrella `OMN-36`.
+- [ ] P1: OMN-212 day-2 lifecycle. Shipped: `yubiOS-upgrade` and the ADR-034 amendment. Remaining: a physical `bootc upgrade` log across a kernel change with slot `9a` re-sign, reboot, `bootc rollback` and tampered-UKI fallback on both ARM64 boards.
+- [ ] P1: OMN-213 self-service installer. Shipped: `scripts/build-board-sd-image.sh`, `FLASH_SB_KEY_STAGING=owner-setup-mode`, the `ci_mkosi-installer.yml` `board-images` and `release-assets` jobs, and `docs/INSTALL.md`. Remaining: the first `release_tag` run with keyless-signed media and a non-author install walk-through.
+- [ ] P1: OMN-214 pin resilience. Shipped: scheduled fetch workflows with the `pin-refresh` group and the fetch, rebase and push loop, the `docker.io/0mniteck/build-cache` digest-preserving mirror, and the purge exclusion (ADR-037). Remaining: the first scheduled run with an anonymous read-back of the mirror copy.
+- [ ] P1: OMN-215 release gate. Shipped: `scripts/verify-beta-gates.py` in the `yubiOS-ci.yml` `unit-tests` job and the BETA.md Gate Status table. Remaining: a green `yubiOS-ci.yml` dispatch with `release_tag=v0.9.0-beta.1` at the tagged commit, then the tag.
+- [ ] P2: OMN-216 x86_64 bare-metal log; OMN-217 ARM64 hardware tamper test; `OMN-194` + OMN-218 Rockchip polish (serial getty `type` check and PipeWire `ConditionUser=!root` shipped, ROCK 5B boot log pending); `OMN-167` PineTab2 (experimental tier).
+- [ ] P3: `OMN-205` + OMN-219 attestation and Keylime / Rekor v2 (`buildkit-syft-scanner` digest pin shipped); OMN-220 Antimony freshness (156 vs Chrome stable 159); OMN-221 Beta docs (`docs/INSTALL.md` and the THREAT_MODEL Beta deltas shipped; TECHNICAL_PREVIEW rewrite pending).
 
 ## FUTURE.md Coverage Map
 
@@ -190,7 +195,7 @@ These items map [FUTURE.md](FUTURE.md) sections that were missing or only partia
 - [x] Approve a checksum-pinned RK3588 DDR/TPL input before firmware equality can cover the final bootable ROCK 5B image. Pinned in PR #310 (rkbin `3e288fe8`, fail-closed). Firmware equality for the final image still depends on B-REPRO-MIRROR.
 - [x] Verify package floors in CI on every `ci_test_bootc-filesystem.yml` run via `tests/verify-package-floors.sh`: `systemd >= 261`, `pam-u2f >= 1.3.1`, `openssl-libs >= 3.5.0`, `openssh >= 8.2`, `bootc >= 1.1.0`, `composefs >= 1.0.0`, `cryptsetup >= 2.6.0` (`OMN-41` Done).
 - [x] Keep production, installer, firmware, and dev/test artifacts clearly labeled and non-overlapping: [refs/firmware-rk-workflow-2026-07-17.md](../refs/firmware-rk-workflow-2026-07-17.md).
-- [x] Preserve provenance/SBOM expectations for published artifacts: SLSA L3, SPDX SBOM, and cosign wired by OMN-157 (Done 2026-08-06). Open follow-ups: digest-pin `buildkit-syft-scanner`, and run `tests/verify-oci-attestations.sh` end to end.
+- [x] Preserve provenance/SBOM expectations for published artifacts: SLSA L3, SPDX SBOM, and cosign wired by OMN-157 (Done 2026-08-06). Open follow-up: run `tests/verify-oci-attestations.sh` end to end. The `buildkit-syft-scanner` digest pin shipped with the Beta PR (OMN-219, PINNED.md).
 - [x] Keep production bootc (`latest`, `<sha>`), dev/test (`dev`, `dev-<sha>`), and installer (`installer`, `installer-<sha>`) tags board-neutral unless the OS or installer artifact actually diverges by board. Firmware is now the only board-scoped tag family.
 - [x] Publish board-scoped firmware tags under the existing `0mniteck/yubios` namespace: `firmware-rock5b-rk3588`, `firmware-rock5b-rk3588-<sha>`, `firmware-rockpro64-rk3399`, `firmware-rockpro64-rk3399-<sha>`, `firmware-pinetab2-rk3566`, and `firmware-pinetab2-rk3566-<sha>` (added 2026-11-05 in `3d46182203`, [run 42124835234](https://github.com/yubi-OS/yubiOS/actions/runs/42124835234)), plus the QEMU baseline tags documented in [refs/arm64-rk-board-status-2026-07-17.md](../refs/arm64-rk-board-status-2026-07-17.md).
 
@@ -309,3 +314,4 @@ Checked against `yubi-OS/yubiOS@main` `e4579e9f4c03`, hardware logs `fvf48-ca97b
 - **Beta gate tracking:** new section pointing to [BETA.md](BETA.md) with `OMN-36`, `OMN-45`, `OMN-46`, `OMN-167`, `OMN-194`, `OMN-205` and OMN-208 to OMN-221.
 - **Current CI:** corrected the `diag_sign-matrix` wording; the workflow succeeded on 2026-11-15 and needs a re-run on current `main`.
 - **Current ARM64:** RockPro64 Step 5/5 PAM U2F and the System Trust panel (`OMN-193`) marked done; RK3399 now waits only on `OMN-45` and `OMN-46`.
+- **Beta PR code and CI deliverables:** the Beta gate tracking list now separates what the Beta PR ships from the remaining hardware runs: `rk3399` and `rk3588` `:latest` plus `mmc 0` boot logs, the 2-YubiKey physical drill, and a physical `bootc upgrade` log. OMN-46 moved its RPMB proof off the RockPro64 because `rk3399` OP-TEE has a zero HUK.

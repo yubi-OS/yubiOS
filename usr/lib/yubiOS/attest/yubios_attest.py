@@ -26,6 +26,7 @@ import hmac
 import json
 import os
 import platform
+import re
 import secrets
 import shutil
 import socket
@@ -38,6 +39,21 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 PROTOCOL_VERSION = 1
+# Evidence version 2 (ADR-035, OMN-205/OMN-211): bundles also carry runtime-integrity
+# evidence (IMA log digest + TPM-bypass state, /usr upper manifest digest + entry count,
+# /usr read-only state). The wire protocol stays v1; a bundle without "evidence_version"
+# (or with 1) signs and verifies exactly as before.
+EVIDENCE_VERSION = 2
+RUNTIME_INTEGRITY_KEYS = (
+    "ima_ascii_sha256",
+    "ima_tpm_bypass",
+    "usr_upper_sha256",
+    "usr_upper_count",
+    "usr_ro_enforced",
+)
+IMA_ASCII_LOG_REL = "sys/kernel/security/ima/ascii_runtime_measurements"
+USR_UPPER_SHA256_REL = "run/yubiOS/usr-upper.sha256"
+USR_UPPER_MANIFEST_REL = "run/yubiOS/usr-upper.manifest"
 PROTOCOL_NAMESPACE = "yubios-attest-v1"
 TPM_GENERATED_VALUE = 0xFF544347  # 'TCG' magic in TPMS_ATTEST
 TPM_ST_ATTEST_QUOTE = 0x8018
@@ -1059,6 +1075,67 @@ class AttestDaemonCore:
 
         return flags
 
+    def _ima_evidence(self) -> Dict[str, Any]:
+        """sha256 of the IMA ASCII log and whether IMA ran in TPM-bypass mode.
+
+        In TPM-bypass (fTPM module loads after init_ima on the Rockchip boards,
+        fvf48/fvf49) the boot_aggregate entry's digest is all zeros and PCR 10 is never
+        extended, so the log is evidence but not TPM-bound. Unknown -> None.
+        """
+        ev: Dict[str, Any] = {"ima_ascii_sha256": "", "ima_tpm_bypass": None}
+        try:
+            data = (self.sysroot / IMA_ASCII_LOG_REL).read_bytes()
+        except OSError:
+            return ev
+        ev["ima_ascii_sha256"] = hashlib.sha256(data).hexdigest()
+        for line in data.splitlines():
+            fields = line.split()
+            if len(fields) >= 5 and fields[-1] == b"boot_aggregate":
+                digest = fields[3].split(b":")[-1]
+                ev["ima_tpm_bypass"] = bool(digest) and set(digest) <= {ord("0")}
+                break
+        return ev
+
+    def _usr_upper_evidence(self) -> Dict[str, Any]:
+        """Digest + entry count of the /usr A/B overlay upper manifest and the /usr ro flag."""
+        sha = ""
+        count = 0
+        try:
+            sha = (self.sysroot / USR_UPPER_SHA256_REL).read_text(errors="replace").strip()
+        except OSError:
+            sha = ""
+        try:
+            with (self.sysroot / USR_UPPER_MANIFEST_REL).open("rb") as fh:
+                count = sum(1 for line in fh if line.strip())
+        except OSError:
+            count = 0
+        if sha and not re.fullmatch(r"[0-9a-f]{64}", sha):
+            sha = ""
+        usr_opts: Optional[List[str]] = None
+        root_opts: Optional[List[str]] = None
+        try:
+            mounts = (self.sysroot / "proc/mounts").read_text(errors="replace")
+        except OSError:
+            mounts = ""
+        for line in mounts.splitlines():
+            parts = line.split()
+            if len(parts) >= 4:
+                if parts[1] == "/usr":
+                    usr_opts = parts[3].split(",")
+                elif parts[1] == "/":
+                    root_opts = parts[3].split(",")
+        opts = usr_opts if usr_opts is not None else root_opts
+        return {
+            "usr_upper_sha256": sha,
+            "usr_upper_count": count,
+            "usr_ro_enforced": bool(opts is not None and "ro" in opts),
+        }
+
+    def get_runtime_integrity_evidence(self) -> Dict[str, Any]:
+        ev = self._ima_evidence()
+        ev.update(self._usr_upper_evidence())
+        return {k: ev[k] for k in RUNTIME_INTEGRITY_KEYS}
+
     def get_status(self, auth_sock: Optional[str] = None) -> Dict[str, Any]:
         pub = self.tpm.get_public_identity()
         pcrs = self.tpm.read_pcrs()
@@ -1086,6 +1163,8 @@ class AttestDaemonCore:
             "ssh_agent_pubkey": ssh_pub,
             "os_enforced_flags": self.get_os_enforced_flags(auth_sock),
             "paired_peers": peers,
+            "evidence_version": EVIDENCE_VERSION,
+            "runtime_integrity": self.get_runtime_integrity_evidence(),
         }
 
     def pair_init(self, peer_id: str, ttl_sec: int = PAIRING_TTL_SECONDS) -> Dict[str, Any]:
@@ -1233,7 +1312,9 @@ class AttestDaemonCore:
             "ak_fingerprint_sha256": pub["ak_fingerprint_sha256"],
             "quote": quote_data,
             "timestamp": int(time.time()),
+            "evidence_version": EVIDENCE_VERSION,
         }
+        bundle.update(self.get_runtime_integrity_evidence())
         canonical_bytes = self._bundle_signing_bytes(bundle)
         if include_piv:
             bundle["piv_attestation"] = self.yk.sign_piv(canonical_bytes)
@@ -1262,7 +1343,37 @@ class AttestDaemonCore:
             "clock_ms": bundle["quote"]["clock_ms"],
             "nv_counter": bundle["quote"]["nv_counter"],
         }
+        evidence_version = bundle.get("evidence_version", 1)
+        if not isinstance(evidence_version, int) or isinstance(evidence_version, bool) or evidence_version < 1:
+            raise ValueError(f"Invalid evidence_version: {evidence_version!r}")
+        if evidence_version >= 2:
+            # Signed in, so stripping or editing any runtime-integrity field breaks the
+            # PIV / SSH-agent co-signature; a v2 bundle missing one fails closed.
+            core["evidence_version"] = evidence_version
+            for key in RUNTIME_INTEGRITY_KEYS:
+                if key not in bundle:
+                    raise ValueError(f"evidence_version {evidence_version} bundle is missing '{key}'")
+                core[key] = bundle[key]
         return json.dumps(core, sort_keys=True, separators=(",", ":")).encode("utf-8")
+
+    @staticmethod
+    def validate_runtime_integrity(bundle: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        """Type-check v2 runtime-integrity evidence; None for a v1 bundle."""
+        if bundle.get("evidence_version", 1) < 2:
+            return None
+        ev = {k: bundle.get(k) for k in RUNTIME_INTEGRITY_KEYS}
+        for key in ("ima_ascii_sha256", "usr_upper_sha256"):
+            val = ev[key]
+            if not isinstance(val, str) or (val and not re.fullmatch(r"[0-9a-f]{64}", val)):
+                raise ValueError(f"Malformed runtime-integrity field {key}: {val!r}")
+        if ev["ima_tpm_bypass"] is not None and not isinstance(ev["ima_tpm_bypass"], bool):
+            raise ValueError("Malformed runtime-integrity field ima_tpm_bypass")
+        if not isinstance(ev["usr_ro_enforced"], bool):
+            raise ValueError("Malformed runtime-integrity field usr_ro_enforced")
+        cnt = ev["usr_upper_count"]
+        if not isinstance(cnt, int) or isinstance(cnt, bool) or cnt < 0:
+            raise ValueError("Malformed runtime-integrity field usr_upper_count")
+        return ev
 
     def verify_and_pin_bundle(
         self,
@@ -1275,6 +1386,8 @@ class AttestDaemonCore:
         require_piv: bool = False,
         require_ssh_agent: bool = False,
         local_challenge_index_for_peer: Optional[str] = None,
+        require_usr_ro: bool = False,
+        allowed_usr_upper_sha256: Optional[List[str]] = None,
     ) -> Dict[str, Any]:
         q = bundle["quote"]
         parsed_tpms = TPM2Engine.verify_quote(
@@ -1307,6 +1420,19 @@ class AttestDaemonCore:
         elif require_ssh_agent:
             raise ValueError("Missing required SSH-agent YubiKey StrongBox signature")
 
+        # ADR-035 runtime-integrity policy (all optional, off by default).
+        runtime_integrity = self.validate_runtime_integrity(bundle)
+        if require_usr_ro or allowed_usr_upper_sha256 is not None:
+            if runtime_integrity is None:
+                raise ValueError("Runtime-integrity policy requires an evidence_version 2 bundle")
+            if require_usr_ro and not runtime_integrity["usr_ro_enforced"]:
+                raise ValueError("/usr is not mounted read-only on the attesting node (ADR-035)")
+            if allowed_usr_upper_sha256 is not None and runtime_integrity["usr_upper_sha256"] not in allowed_usr_upper_sha256:
+                raise ValueError(
+                    f"/usr upper manifest digest {runtime_integrity['usr_upper_sha256'] or '<none>'} "
+                    "is not in the allowed set (ADR-035)"
+                )
+
         target_peer = peer_id or bundle["host_id"]
         peer_file = self.peers_dir / f"{target_peer}.json"
         now = int(time.time())
@@ -1331,6 +1457,7 @@ class AttestDaemonCore:
                 "pinned_ssh_pubkey": bundle.get("ssh_agent_attestation", {}).get("ssh_pubkey"),
                 "last_clock_ms": q["clock_ms"],
                 "last_nv_counter": q["nv_counter"],
+                "last_runtime_integrity": runtime_integrity,
                 "verified_time_first": now,
                 "verified_time_last": now,
                 "audit_count": 1,
@@ -1344,6 +1471,7 @@ class AttestDaemonCore:
                 "piv_verified": piv_verified,
                 "ssh_agent_verified": ssh_verified,
                 "audit_count": 1,
+                "runtime_integrity": runtime_integrity,
             }
 
         pin = json.loads(peer_file.read_text())
@@ -1384,6 +1512,8 @@ class AttestDaemonCore:
 
         pin["last_clock_ms"] = q["clock_ms"]
         pin["last_nv_counter"] = q["nv_counter"]
+        if runtime_integrity is not None:
+            pin["last_runtime_integrity"] = runtime_integrity
         pin["pinned_os_version"] = max(pin["pinned_os_version"], bundle["os_version"])
         pin["verified_time_last"] = now
         pin["audit_count"] = pin.get("audit_count", 1) + 1
@@ -1397,6 +1527,7 @@ class AttestDaemonCore:
             "piv_verified": piv_verified,
             "ssh_agent_verified": ssh_verified,
             "audit_count": pin["audit_count"],
+            "runtime_integrity": runtime_integrity,
         }
 
     def pair_finalize_responder(

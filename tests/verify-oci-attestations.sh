@@ -20,6 +20,16 @@
 # signing-config + local key pattern is the OMN-157 security implementation;
 # keyless OIDC is a separate (post-launch) follow-up.
 #
+# OMN-219 opt-ins (both default off, so every existing caller behaves as before):
+#   COSIGN_REQUIRE_TLOG=1    drop --insecure-ignore-tlog and require a transparency-log
+#                            entry. Only enable once the signing lane uploads to a log:
+#                            checked 2026-12-15, Sigstore public-good TUF
+#                            signing_config.v0.2.json (sigstore/root-signing main) lists
+#                            only https://rekor.sigstore.dev (Rekor v1, majorApiVersion 1)
+#                            and no Rekor v2 shard, so cosign/signing-config.json stays
+#                            without rekorTlogUrls for now.
+#   COSIGN_REQUIRE_DIGEST=1  refuse an IMAGE_REF that is not digest-pinned (@sha256:).
+#
 # Usage:
 #   IMAGE_REF=0mniteck/yubios@sha256:... tests/verify-oci-attestations.sh
 
@@ -28,6 +38,21 @@ set -euo pipefail
 if [ -z "${IMAGE_REF:-}" ]; then
     echo "::error::IMAGE_REF is required (digest-pinned image reference)" >&2
     exit 64
+fi
+
+if [ "${COSIGN_REQUIRE_DIGEST:-0}" = 1 ]; then
+    case "$IMAGE_REF" in
+        *@sha256:*) ;;
+        *)
+            echo "::error::IMAGE_REF must be digest-pinned (got $IMAGE_REF)" >&2
+            exit 64
+            ;;
+    esac
+fi
+
+TLOG_ARGS=(--insecure-ignore-tlog)
+if [ "${COSIGN_REQUIRE_TLOG:-0}" = 1 ]; then
+    TLOG_ARGS=()
 fi
 
 WORK_DIR="$(mktemp -d)"
@@ -66,7 +91,7 @@ check_signature() {
     echo "Checking cosign signature on $ref ..."
     if ! cosign_call cosign verify \
         --key "${COSIGN_PUBKEY:-cosign/yubios-omni157.pub}" \
-        --insecure-ignore-tlog \
+        "${TLOG_ARGS[@]}" \
         "$ref" > "$WORK_DIR/verify-sig" 2> "$WORK_DIR/verify-sig-err"; then
         echo "::error::cosign verify FAILED for $ref" >&2
         cat "$WORK_DIR/verify-sig-err" >&2
@@ -83,7 +108,7 @@ check_attestation() {
     cosign_call cosign verify-attestation \
         --type "$type" \
         --key "${COSIGN_PUBKEY:-cosign/yubios-omni157.pub}" \
-        --insecure-ignore-tlog \
+        "${TLOG_ARGS[@]}" \
         "$ref" > "$WORK_DIR/verify-att" 2> "$WORK_DIR/verify-att-err"
     if [ ! -s "$WORK_DIR/verify-att" ]; then
         echo "::error::$type attestation missing for $ref" >&2

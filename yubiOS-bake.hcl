@@ -104,6 +104,16 @@ variable "UKI_CONTEXT" {
   description = "Prepared context containing uki/ for the signed-UKI scratch artifact (kernel side of ADR-032 kernel+rootfs split)."
 }
 
+# OMN-219: BuildKit's SBOM generator, pinned by digest instead of the mutable
+# :stable-1 tag. yubiOS.rego allows exactly this digest. Refresh both together:
+#   skopeo inspect --format '{{.Digest}}' docker://docker.io/docker/buildkit-syft-scanner:stable-1
+# (2026-12-15: :stable-1 = :1 = :latest = sha256:a1903793..., Docker Hub registry v2 HEAD).
+variable "SYFT_SCANNER_IMAGE" {
+  type        = string
+  default     = "docker.io/docker/buildkit-syft-scanner@sha256:a190379321cf51fba8c284a1834555b55e7bf58d577d574db23370461defc430"
+  description = "Digest-pinned BuildKit SBOM generator (attest type=sbom generator=)."
+}
+
 function "ref" {
   params = [tag]
   result = "${IMAGE}:${tag}"
@@ -156,8 +166,9 @@ target "_image-export" {
   # The actual SLSA Build L3 claim requires an isolated builder the tenant
   # can't tamper with -- buildx-in-DinD is L2 with provenance-as-evidence,
   # not L3; commit message + refs/ note call this out honestly. SPDX SBOM
-  # (buildkit-syft-scanner, pulled by buildkitd internally and not visible
-  # to yubiOS.rego) is added as a second attestation child. Both attestations
+  # (buildkit-syft-scanner, pulled by buildkitd for the sbom pass; the pull IS
+  # evaluated by yubiOS.rego, which allows only the SYFT_SCANNER_IMAGE digest,
+  # OMN-219) is added as a second attestation child. Both attestations
   # are stored as additional manifests in the image index (media type
   # application/vnd.docker.attestation.manifest.v1+json) with platform
   # unknown/unknown -- verified by `docker buildx imagetools inspect --raw`.
@@ -170,8 +181,9 @@ target "_image-export" {
       disabled = !PUSH
     },
     {
-      type     = "sbom"
-      disabled = !PUSH
+      type      = "sbom"
+      generator = SYFT_SCANNER_IMAGE
+      disabled  = !PUSH
     },
   ]
   # Even with one requested platform, BUILDKIT_MULTI_PLATFORM=1 returns a
@@ -234,6 +246,15 @@ target "_yubios-base" {
   pull       = true
 }
 
+# Build-only Secure Boot material (Containerfile `sbkeys` stage, Recon 2 F1). The
+# production image purges ci-sb-db.key before its rootfs is flattened, so the dev and
+# assured UKI/driver signing steps bind-mount it from this context instead. Never
+# exported: it is only ever referenced as a target: context.
+target "_yubios-sbkeys" {
+  inherits = ["_yubios-base"]
+  target   = "sbkeys"
+}
+
 target "yubios" {
   inherits = ["_yubios-base", "_image-export"]
   description = "Build the native production yubiOS bootc image."
@@ -278,7 +299,30 @@ target "yubios-smoke" {
         test -f /usr/lib/systemd/system/yubios-uki-install.service && \
         test -f /usr/lib/clock-epoch && \
         test -f /usr/lib/systemd/zram-generator.conf && \
-        test -L /usr/lib/systemd/user/default.target.wants/yubiOS-ssh-stub-import.service
+        test -L /usr/lib/systemd/user/default.target.wants/yubiOS-ssh-stub-import.service && \
+        ! find /usr/lib/yubiOS/secureboot /boot/EFI/yubiOS -name '*.key' | grep -q . && \
+        test -s /usr/lib/yubiOS/secureboot/db.crt && \
+        grep -Fq '"audit=1",' /usr/lib/bootc/kargs.d/50-yubiOS.toml && \
+        grep -Fq '"audit_backlog_limit=8192",' /usr/lib/bootc/kargs.d/50-yubiOS.toml && \
+        ! grep -Fq 'audit=0' /usr/lib/bootc/kargs.d/50-yubiOS.toml && \
+        grep -Fq '"audit=1"' /usr/lib/bootc/install/50-yubiOS.toml && \
+        rpm -q audit mmc-utils && \
+        test -L /etc/systemd/system/multi-user.target.wants/auditd.service && \
+        test -x /usr/lib/yubiOS/usr-txn.sh && \
+        test -x /usr/lib/yubiOS/verify-sb-lockdown.sh && \
+        test -x /usr/lib/yubiOS/rotpk-preflight.sh && \
+        test -L /usr/bin/yubiOS-usr-txn && \
+        test -L /usr/bin/yubiOS-verify-sb-lockdown && \
+        test -L /usr/bin/yubiOS-rotpk-preflight && \
+        test -L /usr/lib/systemd/system/multi-user.target.wants/yubiOS-verify-sb-lockdown.service && \
+        test -L /usr/lib/systemd/system/multi-user.target.wants/yubiOS-rotpk-preflight.service && \
+        grep -qx 'ConditionUser=!root' /usr/lib/systemd/user/pipewire.service.d/yubiOS-no-root.conf && \
+        grep -qx 'ConditionUser=!root' /usr/lib/systemd/user/pipewire.socket.d/yubiOS-no-root.conf && \
+        grep -qx 'ConditionUser=!root' /usr/lib/systemd/user/wireplumber.service.d/yubiOS-no-root.conf && \
+        grep -qx 'ConditionUser=!root' /usr/lib/systemd/user/pipewire-pulse.service.d/yubiOS-no-root.conf && \
+        grep -qx 'ConditionUser=!root' /usr/lib/systemd/user/pipewire-pulse.socket.d/yubiOS-no-root.conf && \
+        test -L /usr/bin/yubiOS-verify-sb && \
+        ! test -e /usr/lib/yubiOS/.dev-image
   DOCKERFILE
   platforms = [PLATFORM]
   output    = [{ type = "cacheonly" }]
@@ -300,7 +344,8 @@ target "yubios-dev" {
   description = "Build the isolated swu2f development/test image."
   context     = "."
   contexts = {
-    yubios-base = "target:_yubios-base"
+    yubios-base   = "target:_yubios-base"
+    yubios-sbkeys = "target:_yubios-sbkeys"
   }
   dockerfile = "Containerfile.dev"
   platforms  = [PLATFORM]
@@ -332,7 +377,12 @@ target "yubios-dev-smoke" {
         ! find /usr/lib/systemd /usr/lib/yubiOS /etc/systemd -xdev ! -type l -perm /022 -print | grep -q . && \
         test -x /usr/lib/systemd/system-generators/yubios-dev-serial-getty-generator && \
         ! test -e /usr/lib/systemd/system/getty.target.wants/serial-getty@ttyAMA0.service && \
-        ! test -e /usr/lib/systemd/system/getty.target.wants/serial-getty@ttyS0.service
+        ! test -e /usr/lib/systemd/system/getty.target.wants/serial-getty@ttyS0.service && \
+        ! find /usr/lib/yubiOS/secureboot /boot/EFI/yubiOS -name '*.key' | grep -q . && \
+        grep -Fq '"audit=1",' /usr/lib/bootc/kargs.d/50-yubiOS.toml && \
+        grep -Fq '"earlycon",' /usr/lib/bootc/kargs.d/50-yubiOS.toml && \
+        test -f /usr/lib/yubiOS/.dev-image && \
+        test -f /etc/yubiOS/.dev-image
   DOCKERFILE
   platforms = [PLATFORM]
   output    = [{ type = "cacheonly" }]
@@ -354,7 +404,8 @@ target "yubios-assured" {
   description = "Build the multi-arch (amd64 + arm64) Cloud Assured Node image (vTPM + Local StrongBox Pair quorum)."
   context     = "."
   contexts = {
-    yubios-base = "target:_yubios-base"
+    yubios-base   = "target:_yubios-base"
+    yubios-sbkeys = "target:_yubios-sbkeys"
   }
   dockerfile = "Containerfile.assured"
   platforms  = [PLATFORM]
@@ -382,7 +433,9 @@ target "yubios-assured-smoke" {
         grep -q 'YUBIOS_NODE_ROLE=cloud-vtpm' /usr/lib/yubiOS/assured-node-cloud.env && \
         ! command -v passless && \
         ! test -e /usr/lib/systemd/system/serial-getty@.service.d/10-yubiOS-test-autologin.conf && \
-        python3 /usr/lib/yubiOS/attest/yubios-attest-cli --help >/dev/null
+        ! find /usr/lib/yubiOS/secureboot /boot/EFI/yubiOS -name '*.key' | grep -q . && \
+        ! test -e /usr/lib/yubiOS/.dev-image && \
+        PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 python3 /usr/lib/yubiOS/attest/yubios-attest-cli --help >/dev/null
   DOCKERFILE
   platforms = [PLATFORM]
   output    = [{ type = "cacheonly" }]
@@ -465,7 +518,7 @@ target "installer" {
 # (ci_mkosi-installer.yml's minimal profile). The bootc install config
 # usr/lib/bootc/install/50-yubiOS.toml sets [install.kargs] so bootc's
 # own auto-generated UKI uses the same cmdline (root=dissect
-# mount.usr=dissect rw audit=0), per ADR-006's "both paths behave
+# mount.usr=dissect rw audit=1 audit_backlog_limit=8192, ADR-035), per ADR-006's "both paths behave
 # identically at runtime" principle.
 target "yubios-uki" {
   inherits    = ["_policy", "_source-metadata", "_reproducible", "_image-export"]

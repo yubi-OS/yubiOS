@@ -1,0 +1,36 @@
+# yubiOS owner Secure Boot lockdown check (OMN-208), every boot after enrollment.
+# Read-only checks plus three safe negative replays (rejected by firmware in User
+# Mode); prints one [yubiOS] SB_LOCKDOWN_OK|FAIL line to the journal, the console
+# (UART, also under `quiet`) and /dev/kmsg. Needs no PIN and no touch.
+# Skipped on the boot that enrolled the keys: enroll-sb.sh already ran the same
+# check with --context enroll and left /run/yubiOS/sb-enrolled-this-boot.
+# Not ordered before any display manager or homed unit, so it never delays login.
+
+[Unit]
+Description=yubiOS: verify owner Secure Boot lockdown (OMN-208)
+Documentation=https://github.com/yubi-OS/yubiOS/blob/main/docs/ADR.md#adr-002
+After=local-fs.target systemd-modules-load.service yubiOS-enroll.service
+ConditionPathExists=|/var/lib/yubiOS/secureboot/.enrolled
+ConditionPathExists=|/var/lib/yubiOS/.sb-enrolled
+ConditionPathExists=!/run/yubiOS/sb-enrolled-this-boot
+ConditionPathIsDirectory=/sys/firmware/efi/efivars
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/yubiOS/verify-sb-lockdown.sh --context boot
+StandardInput=null
+StandardOutput=journal+console
+StandardError=journal+console
+TimeoutStartSec=90
+Nice=10
+IOSchedulingClass=idle
+PrivateNetwork=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/yubiOS -/boot -/efi -/sys/firmware/efi/efivars
+NoNewPrivileges=yes
+RestrictFileSystems=~@network
+
+[Install]
+WantedBy=multi-user.target

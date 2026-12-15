@@ -92,6 +92,19 @@ chain and UKI signing, matching the 2026-10-11 owner decision and PR #318
 (2026-10-17, `usr/lib/yubiOS/enroll-sb.sh`). The early-draft slot `9c` wording is
 kept above as a historical note.
 
+**Amendment (2026-12-14, OMN-210): dual-certificate `db` for the backup U2F/HSM.**
+The owner `db` and `KEK` become two-entry EFI signature lists under `OWNER_GUID`: the
+primary PIV slot `9a` certificate plus the backup key's slot `9a` certificate. Each is
+written as a full replace, signed by the primary `KEK` (for `db`) or `PK` (for `KEK`),
+with an authenticated-variable timestamp strictly newer than `.sb-auth-time`. `PK` stays
+primary-only. With the primary key lost, the backup key can sign UKIs and authorize `db`
+changes, and rotating `PK` takes a Setup Mode re-enrollment. On boards with volatile
+StandaloneMM, the ESP copies of `db.auth` and `KEK.auth` in `EFI/yubiOS/secureboot/` are
+the persistence anchor until OMN-46 lands (see the ADR-020 amendment). `yubiOS-enroll-backup`
+drives this enrollment; `yubiOS-verify-backup` checks it without writing.
+Replay rejection is proven within one power cycle (`SB_LOCKDOWN_OK`); rejection across
+power loss is bounded by ESP integrity until StandaloneMM runs on RPMB.
+
 <last-reviewed-against-blockers>2026-11-12</last-reviewed-against-blockers>
 ---
 
@@ -632,6 +645,37 @@ ConditionSecurity=measured-os
 
 See [refs/technical-preview-entry-criteria-2026-11-12.md](../refs/technical-preview-entry-criteria-2026-11-12.md) for the gate tiers.
 
+**Amendment (2026-12-14, OMN-45 / OMN-46): Beta Path B contract and GA fuse gate.**
+
+- **`v0.9.0-beta.1` is Path B on every board** (measured and attested; ROTPK unburned).
+  Beta material keeps the "measured and attested" wording from the 2026-11-12 amendment.
+- **GA fuse gate, per board, before any "fuse-enforced" claim:** (a) a sacrificial-board
+  rehearsal of the RK3588 ROTPK burn through `rk_secure_boot.pta` `BURN_HASH` and then
+  `LOCKDOWN_DEVICE`, built with `CFG_RK_SECURE_BOOT_SIMULATION=n`; (b) the boot ROM
+  rejecting an unsigned loader; (c) `rotpk-preflight.sh` evidence captured before and after.
+  The `burn_otp_fuses` CI input stays `false`; a `true` build is never pushed and never
+  flashed by automation.
+- **RK3399 has a zero hardware unique key (HUK).** `platform_rk3399.c` does not override
+  `tee_otp_get_hw_unique_key`, so the weak stub in `core/kernel/otp_stubs.c` returns 16 zero
+  bytes. The RPMB key is `HMAC(HUK_SUBKEY_RPMB, CID)` and the eMMC CID is readable from
+  sysfs, so an RPMB key programmed by this firmware on a RockPro64 would be computable by
+  anyone, forever. RPMB key programming (`CFG_RPMB_WRITE_KEY=y` or `CFG_RPMB_TESTKEY=y`) is
+  prohibited on `rk3399`, and `CFG_TEE_ENDORSEMENT_SEED` stays off there because every board
+  would share one endorsement seed. RK3399 secure storage gives no confidentiality and no
+  rollback protection in Beta.
+- **RK3588 and RK3566 auto-provision an OTP HUK.** `platform_rk3588.c` (OTP words
+  `0x104..0x107`) and `platform_rk3568.c` read the HUK from OTP and, when it is all zero,
+  generate one from the TRNG and burn it with `rockchip_otp_write_secure` the first time
+  secure storage initializes (`tee_fs_init_key_manager`, every boot while `CFG_REE_FS` or
+  `CFG_RPMB_FS` is built in). This irreversible OTP write happens independently of
+  `burn_otp_fuses` and `CFG_RK_SECURE_BOOT_SIMULATION`. Any ROCK 5B or PineTab2 that has
+  booted this OP-TEE has a fused per-device HUK, which is the property the RPMB ceremony needs.
+- **ESP reload trust boundary.** While StandaloneMM storage is volatile, U-Boot reseeds
+  `PK`, `KEK` and `db` from `EFI/yubiOS/secureboot/*.auth` on `mmc 1:1` at every cold boot,
+  in Setup Mode. An attacker who can write the ESP before a boot can install their own `PK`
+  at that boot. Beta accepts this boundary in writing; PCR 7 is the only in-band signal, and
+  closing it is OMN-46 (StandaloneMM on RPMB) on an OTP-HUK board.
+
 ---
 
 ## ADR-020: U-Boot as the ARM64 UEFI Firmware + Authenticated Variable Store (OP-TEE StandaloneMM)
@@ -642,6 +686,25 @@ See [refs/technical-preview-entry-criteria-2026-11-12.md](../refs/technical-prev
 **Decision:** On ARM64, U-Boot provides the UEFI environment and chainloads the same systemd-boot + UKI artifacts that x86-64 uses. Secure Boot variables are stored through EDK2 StandaloneMM running as an OP-TEE module and backed by RPMB on production boards.
 
 **Consequences:** ARM64 avoids a bespoke boot path while preserving owner-controlled Secure Boot and fTPM measurement.
+
+**Amendment (2026-12-14, OMN-46): storage order, the ESP-file model, and the RPMB ceremony.**
+
+- **Backend order.** StandaloneMM storage requests go to RPMB first, then the REE FS, then
+  the RAM mirror (`CFG_STMM_VOLATILE_STORAGE`). Every successful read is mirrored to RAM. In
+  U-Boot there is no REE FS service, so with RPMB unusable the U-Boot phase is RAM-only, and
+  in Linux the REE FS integrity anchor is RPMB too. All Beta boards run volatile StandaloneMM.
+- **ESP-file model for Beta.** In volatile mode U-Boot reseeds `PK`/`KEK`/`db` from the ESP
+  `*.auth` files at every cold boot. Any writer of the ESP (physical access, or root on the
+  running system) can take Setup Mode ownership at the next boot. The ADR-019 amendment
+  records this boundary; BETA.md lists it as a Beta limitation.
+- **RPMB key programming only through a CID-pinned ceremony.** The OP-TEE build programs an
+  RPMB key only with `CFG_RPMB_WRITE_KEY=y` plus `CFG_RPMB_WRITE_KEY_CID=<CID>` for one chip,
+  on an OTP-HUK SoC (`rk3588`, `rk3566`/`rk3568`), from an attended ceremony build that is
+  never pushed as a normal firmware tag. The normal firmware keeps `CFG_RPMB_WRITE_KEY=n`
+  and verifies an already-programmed key. `rk3399` is excluded (zero HUK, ADR-019 amendment).
+- **First RPMB proof board.** The Beta RPMB proof moves off the RockPro64 to a PineTab2
+  (onboard eMMC, OTP HUK) or a ROCK 5B with an eMMC module on `fe2e0000.mmc`. The RockPro64
+  keeps the U-Boot `mmc 0` divider fix (`firmware/u-boot/0003-*.patch`) for boot evidence.
 
 ---
 
@@ -920,7 +983,7 @@ The split matters because:
 
 1. **The kernel (UKI) is a separately-published OCI artifact** at `docker.io/0mniteck/yubios:uki-<sha>-<arch>`, alongside the bootc OS image (`latest`, `<sha>`). The UKI is built once, signed once via `systemd-sbsign` + PKCS#11 against U2F/HSM PIV slot 9c (ADR-008), and published per ADR-022's per-artifact tag scheme.
 2. **The bootc OCI image is the rootfs.** Its `/usr/` is composed of composefs EROFS + fsverity (ADR-007). The image's `containers.bootc` label is unchanged; the image is installed via `bootc install to-filesystem` with the standard yubiOS install config (`usr/lib/bootc/install/50-yubiOS.toml`).
-3. **Both paths (mkosi, bootc) agree on the cmdline.** The bootc install config sets `[install] kargs = ["root=dissect", "mount.usr=dissect", "rw", "audit=0"]` (added by this ADR), matching `mkosi.conf`'s `[Content] KernelCommandLine`. bootc embeds these in the `.cmdline` PE section of its auto-generated UKI at install time, so the two paths produce byte-identical kernel cmdlines at runtime (per ADR-006's "both paths behave identically at runtime" principle).
+3. **Both paths (mkosi, bootc) agree on the cmdline.** The bootc install config sets `[install] kargs = ["root=dissect", "mount.usr=dissect", "rw", "audit=1", "audit_backlog_limit=8192"]` (added by this ADR; `audit=1` since ADR-035), matching `mkosi.conf`'s `[Content] KernelCommandLine`. bootc embeds these in the `.cmdline` PE section of its auto-generated UKI at install time, so the two paths produce byte-identical kernel cmdlines at runtime (per ADR-006's "both paths behave identically at runtime" principle).
 4. **A BLSConfig drop-in for the pre-built UKI is staged as Phase 2.** The signed `yubios.efi` lands inside the `0mniteck/yubios:uki-<sha>` artifact; `usr/lib/yubiOS/uki/install-uki.sh` (shipped now, not yet wired) documents the install-time copy path: write the UKI to the ESP at `/EFI/Linux/bootc/bootc_composefs-<digest>.efi` (bootc 1.16.3 hard-coded path per `crates/lib/src/bootc_composefs/boot.rs`), write a BLS `.conf` containing `uki /EFI/Linux/bootc/bootc_composefs-<digest>.efi` (v1.16.3 BLSConfig key per PR #2269). The wiring is Phase 2 because bootc 1.16.3 has no project-authored BLSConfig drop-in intake; the intake mechanism is one of the follow-ups listed below.
 
 **Follow-ups (deferred, not part of this ADR).**
@@ -1040,3 +1103,175 @@ Subsequent testing of a package/kernel update (`kernel-7.3.3-300.fc45.aarch64` -
 **Consequences:**
 - Both `dnf`/`rpm` kernel updates (on the 3-way `/usr` OverlayFS) and `rpm-ostree`/`bootc` image updates share a single fail-closed UKI re-sign and local OCI store path.
 - If a kernel update runs while no U2F/HSM or `db.crt` is enrolled yet (pre-enrollment setup mode), `uki-sync-and-sign.sh` still builds the UKI, commits the unsigned staging artifact into `/var/lib/yubiOS/oci`, and stages it on the ESP so `yubiOS-enroll` can sign and seal it later; once `db.crt` is enrolled (`SetupMode=0` / `.sb-enrolled` present), `uki-sync-and-sign.sh` requires the U2F/HSM PIV slot `9a` signature and `sbverify` check to pass before replacing any signed UKI on the ESP.
+
+**Amendment (2026-12-14, OMN-210 / OMN-212): backup signer selection and A/B rollback preservation.**
+
+- `uki-sync-and-sign.sh` picks the signing certificate by matching a freshly exported slot
+  `9a` public key against `db.crt` or `db-backup.crt`; it never trusts a cached
+  `slot9a-pub.pem`. With several keys inserted it addresses the key by its per-serial
+  PKCS#11 token URI, so a backup U2F/HSM can re-sign UKIs after the primary is lost.
+- A rebuilt UKI command line is `kargs.d` plus `composefs.digest=`/`composefs=`, taken from
+  the booted command line or the staged deployment.
+- BLS entries written by `bootc` are re-signed in place and are never rewritten to point at
+  the newest UKI, so the previous deployment stays bootable as the A/B fallback and
+  `bootc rollback` keeps a signed target. `yubiOS-upgrade` runs `bootc upgrade`, the
+  attended slot `9a` re-sign and the post-boot verification as one owner action.
+
+---
+
+## ADR-035: Runtime Integrity: composefs verity=require (image), Read-Only-by-Default /usr Upper with Attested Drift, IMA Measurement + Signed Policy, audit=1, SELinux Off for Beta
+
+**Date:** 2026-12-14
+**Status:** Proposed (lands with the Beta PR; Accepted once the OMN-211 VM and one-board tamper legs are green)
+**Related:** ADR-003, ADR-007, ADR-013, ADR-016, ADR-032, ADR-034, OMN-207, OMN-211, OMN-218, OMN-205
+**Background:** `fvf48-ca97be01.new` (ROCK 5B) and `fvf49-d451e0d5.new` (RockPro64) at `e4579e9f`; the BETA.md runtime-integrity gate.
+
+**Context.** Production kargs shipped `selinux=0 audit=0 ima_policy=tcb rw`. The signed IMA
+custom policy (`stage-ima-policy.sh`, the `yubios-ima-mokvar` driver, dracut `99yubios-ima`)
+loads on every boot of both boards, including Boot 2 after owner enrollment. `/usr` is a
+3-way OverlayFS whose lower layer is the composefs image (`verity=require`, digest bound
+into the Secure-Boot-signed UKI command line) and whose upper layer is `lvm/usr_a` (ext4,
+LUKS2 with FIDO2 at rest), kept so `dnf` and `kernel-install` day-2 updates persist
+(ADR-034). The old kargs comment "/usr execution appraisal is enforced by composefs +
+fs-verity" holds for the lower layer only.
+
+**Decision.**
+
+1. **Image layer: composefs is the enforcement mechanism.** fs-verity checks every byte
+   reachable through the lower layer against the composefs EROFS metadata whose digest sits
+   in the signed UKI. A tampered object fails closed with `EIO`. Beta adds no IMA appraisal
+   for `BPRM_CHECK`, `MMAP_CHECK` or `FILE_CHECK`.
+2. **Upper layer: read-only by default.** `ab-etc-merge.sh` remounts the `/usr` overlay
+   mount read-only (per-mount flag) right after mounting it. Writes happen only inside
+   `yubiOS-usr-txn <cmd>`, which runs `<cmd>` in a private mount namespace where the `/usr`
+   mount is flagged read-write again. `/etc/yubiOS/usr-upper-writable` opts a machine out for
+   development, and attestation reports that flag.
+3. **Upper drift is measured and attested.** Every boot, `ab-etc-merge.sh` writes
+   `/run/yubiOS/usr-upper.manifest` (sha256, mode, owner per regular file, sorted) and
+   `/run/yubiOS/usr-upper.sha256`. `yubios-attestd` adds the digest, file count and opt-out
+   flag to protocol v2 bundles, so a verifier can require an empty upper or an allow-listed
+   manifest.
+4. **IMA: measurement plus signed policy appraisal.** `ima_policy=tcb ima_hash=sha256` stays,
+   with the signed `/etc/ima/ima-policy` (`POLICY_CHECK` appraised under Secure Boot). On the
+   ARM64 boards the fTPM is a module, so IMA runs in TPM-bypass and PCR 10 is never extended;
+   the IMA log is evidence without a TPM binding until the fTPM is available before `init_ima`.
+5. **`audit=1`** in all three command-line sources (`usr/lib/bootc/kargs.d/50-yubiOS.toml`,
+   `usr/lib/bootc/install/50-yubiOS.toml`, `mkosi.conf`) with `audit_backlog_limit=8192`, and
+   `auditd.service` enabled. auditd consumes records over unicast netlink, so the kernel keeps
+   audit records off printk and the serial console. No syscall audit rules ship by default.
+6. **SELinux stays off for Beta** (`selinux=0`). The composefs image is built unlabeled
+   (rootless BuildKit on Ubuntu runners), and enforcing or permissive mode with an unlabeled
+   root breaks `systemd-journald`, `dbus-broker`, `polkit` and `systemd-homed`. Substitute
+   controls: Secure Boot with lockdown, composefs `verity=require`, BPF-LSM
+   `RestrictFileSystems=` with systemd sandboxing, and the read-only `/usr` upper. Revisit
+   when (a) build-time `setfiles -r` labels survive the two-build reproducibility proof,
+   (b) a VM lane boots `enforcing=0` with zero AVCs on the enrollment, GDM and homed path, and
+   (c) one board then runs permissive for one release.
+
+**Consequences.**
+
+- Tamper tests (CI VM plus one board): `touch /usr/bin/yubios-tamper` returns `EROFS`; a
+  modified composefs object behind `/usr/bin/true` makes its execution fail with `EIO`;
+  `yubiOS-usr-txn dnf -y reinstall <pkg>` succeeds and the next boot reports a changed upper
+  manifest digest.
+- On a device, `dnf` runs as `yubiOS-usr-txn dnf ...`; plain `dnf` gets `EROFS` on `/usr`,
+  which is the intended failure.
+- Root can still remount. Prevention against an attacker who already holds root is out of
+  Beta scope; detection comes from the attested upper manifest and the IMA log.
+
+---
+
+## ADR-036: Self-Service owner-setup-mode Media and the RK3588 TPL Redistribution Gate
+
+**Date:** 2026-12-14
+**Status:** Proposed (lands with the Beta PR; Accepted once a non-author installs from `docs/INSTALL.md` alone, OMN-213)
+**Related:** ADR-002, ADR-019, ADR-020, ADR-022, ADR-029, OMN-209, OMN-213, OMN-221
+
+**Context.** Until this change, every yubiOS medium came from `scripts/flash-device-e2e.sh`
+on the `rock1` runner or a root shell, and it copied the image's CI-staged `PK`/`KEK`/`db`
+and `PK_null.auth` onto the ESP. That contradicts the Beta self-service bar ("first-boot
+owner enrollment works with no runner-staged CI keys"). `enroll-sb.sh all` already enrolls
+an owner from PIV slot `9a` when `SetupMode=1`, and a fresh ARM64 card boots with an empty
+volatile store, so a medium without ESP keys is the correct artifact. The ROCK 5B loader
+embeds the proprietary Rockchip DDR/TPL blob (`rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.24.bin`,
+PINNED.md), whose redistribution PINNED.md ties to a licence decision.
+
+**Decision.**
+
+1. `FLASH_SB_KEY_STAGING=owner-setup-mode` in `flash-device-e2e.sh` stages no Secure Boot
+   variables, removes any `*.auth`, `*.esl`, `*.key`, `*.crt` or `*.cer` that `bootc install`
+   placed under `EFI/yubiOS/`, refuses to run with a flash-time U2F/HSM, and writes the
+   marker `EFI/yubiOS/KEY_STAGING`. The default stays `ci`, so `rock1` runs are unchanged.
+   CI-signed loaders are checked against the image's public `db.crt` (`CI_DB_CRT`) in both
+   modes, and no `*.key` file from the image is ever copied.
+2. `scripts/build-board-sd-image.sh` assembles that medium on a loop device and emits
+   `yubios-<board>.img.zst`, `yubios-<board>.MANIFEST.txt` and `SHA256SUMS`. It accepts only
+   a digest-pinned `--image`, needs a host of the target architecture (or
+   `FLASH_HOST_UNAME_OVERRIDE` with qemu-user binfmt), and checks the finished ESP itself.
+3. `ci_mkosi-installer.yml` builds `rockpro64-rk3399` and `x86_64-uefi` media from
+   `docker.io/0mniteck/yubios:latest` (resolved to its digest) on GitHub-hosted runners. With
+   `release_tag` set, `release-assets` signs every `.img.zst` and `SHA256SUMS` keyless
+   (GitHub OIDC, Fulcio, `cosign sign-blob --bundle`), verifies each bundle against the
+   `ci_mkosi-installer.yml` workflow identity, splits files above 2 GiB, and uploads them.
+4. **RK3588 TPL gate.** `rock5b-rk3588` media join the matrix only when the
+   `publish_rk3588_tpl` input is `true`; it defaults to `false`. Flipping it is the recorded
+   licence decision for that release. RockPro64 (open TPL) and x86_64 media carry no
+   Rockchip blob.
+5. The x86_64 artifact is a raw GPT USB image with the UEFI fallback loader
+   (`EFI/BOOT/BOOTX64.EFI`). A hybrid ISO is out of Beta scope.
+
+**Consequences.**
+
+- The first boot's Setup Mode window becomes the enrollment trust point: whoever holds the
+  device before first boot can enroll their own PIV key. THREAT_MODEL.md records this.
+- ESP loaders stay CI-signed until `enroll-sb.sh` re-signs them with the owner key.
+- Release verification needs no repository key:
+  `cosign verify-blob --bundle <f>.sigstore.json --certificate-identity-regexp '^https://github\.com/yubi-OS/yubiOS/\.github/workflows/ci_mkosi-installer\.yml@refs/(heads|tags)/.+$' --certificate-oidc-issuer https://token.actions.githubusercontent.com <f>`.
+
+---
+
+## ADR-037: Digest-Preserved Base-Image Mirror (docker.io/0mniteck/build-cache) and Race-Free Scheduled Pin Refresh
+
+**Date:** 2026-12-14
+**Status:** Proposed (lands with the Beta PR; Accepted once the first scheduled run mirrors and pins a digest, OMN-214)
+**Related:** ADR-015, ADR-030, OMN-170, OMN-214, PINNED.md, `playbooks/digest-bump-recovery.md`
+
+**Context.** quay.io garbage-collects `quay.io/fedora/fedora-bootc` indexes soon after they
+rotate off `:45`. The pin `sha256:9d63be4f...` (45.20261212.0) returned HTTP 404 within four
+days of being pinned on 2026-12-10, after the same failure with `sha256:f3afa8b1...`. Every
+commit pinning a collected digest stops building, and an unmirrored digest is unrecoverable.
+The three fetch workflows ran only by hand and pushed with a bare `git push`, so the
+`ci.yml` `fetches` group raced: the second and third pushes were rejected as
+non-fast-forward.
+
+**Decision.**
+
+1. `fetch-fedora-bootc-manifest.yml` copies every resolved `:45` index, changed or not,
+   with `skopeo copy --all --preserve-digests` to
+   `docker.io/0mniteck/build-cache:fedora-bootc-45-<sha12>`. It also rescues the previous pin
+   while quay.io still serves it. It first ensures the repository exists and is public
+   through the Docker Hub API (non-fatal), then reads the copy back anonymously by digest and
+   requires the raw index sha256 to equal the quay.io digest.
+2. When the copy verifies and both `yubiOS.rego` and `tests/verify-package-floors.sh` accept
+   `docker.io/0mniteck/build-cache@sha256:`, the workflow pins `Containerfile`,
+   `ci_mkosi-installer.yml`, `ci_fork_gnome-control-center.yml` and the PINNED.md canonical
+   `FROM` to the mirror ref. Until then pins stay on quay.io and the mirror is a retention
+   copy. `--preserve-digests` keeps the index digest byte-identical, so reproducibility
+   evidence and `FROM` digests do not change between the two registries.
+3. The three fetch workflows run on a schedule: `fetch-fedora-bootc-manifest` Monday and
+   Thursday 09:00 UTC, `fetch-dhi-manifest` 09:15, `fetch-released-tag-ref` 09:30. Scheduled
+   runs share the `pin-refresh` concurrency group with `cancel-in-progress: false`. Each push
+   is a 5-attempt `git fetch origin <branch> && git rebase origin/<branch> && git push origin
+   HEAD:<branch>` loop. A manual dispatch from `main` still lands on `main` at once, which
+   keeps the "run fetch CI, then build CI" flow intact.
+4. `ci_docker-purge.yml` never deletes `fedora-bootc-*` tags in `build-cache`, in any mode
+   and for any `repos` input.
+
+**Consequences.**
+
+- Rebuilding a released tag depends on the integrity of `docker.io/0mniteck/build-cache`.
+  Digest identity is preserved, and policy admits the mirror only by digest.
+- A failed copy or read-back fails the workflow after the quay.io pin is pushed, so the gap
+  is visible on the run.
+- `scripts/verify-beta-gates.py` (G1) accepts either registry form for the pinned digest,
+  and in release mode (O1) it requires the digest to resolve on quay.io or the mirror.

@@ -18,6 +18,8 @@ This file defines what yubiOS must prove before a build is tagged Beta. A gate i
 4. [Ranked Roadmap (P0 to P3)](#ranked-roadmap-p0-to-p3)
 5. [Execution Waves](#execution-waves)
 6. [Cut Rule for v0.9.0-beta.1](#cut-rule-for-v090-beta1)
+7. [Known Limitations for Beta.1](#known-limitations-for-beta1)
+8. [Gate Status](#gate-status)
 
 ## Baseline (Technical Preview Verified 2026-12-13)
 
@@ -38,7 +40,7 @@ Both boards ran the `:dev` channel. The production `:latest` image built at `e45
 | Dimension | Technical Preview (today, verified) | Beta exit bar | Gate |
 |---|---|---|---|
 | Image channel | `:dev` from `Containerfile.dev`: serial and tty root autologin, `swu2f`, `earlycon loglevel=7`, `plymouth.enable=0` | Production `:latest` (or `:beta`) validated on hardware with no autologin and no `swu2f`; GDM, `systemd-homed` and `pam_u2f` are the only way in | OMN-209 |
-| UEFI variable storage | Volatile StandaloneMM (`CFG_STMM_VOLATILE_STORAGE`) with keys reloaded from ESP files; U-Boot logs `rpmb_get_dev_info: MMC device 0 init failed` on both boards | StMM on eMMC RPMB (ADR-020) with a write-counter and write-lock proof across power loss, or a threat-modelled ESP-file alternative recorded in an ADR | [OMN-46](https://linear.app/omni-agent/issue/OMN-46) |
+| UEFI variable storage | Volatile StandaloneMM (`CFG_STMM_VOLATILE_STORAGE`) with keys reloaded from ESP files; U-Boot logs `rpmb_get_dev_info: MMC device 0 init failed` on both boards | StMM on eMMC RPMB (ADR-020) with a write-counter and write-lock proof across power loss on an OTP-HUK board (ROCK 5B with an eMMC module, or PineTab2), or the threat-modelled ESP-file model recorded in the ADR-019 and ADR-020 amendments; the RockPro64 (`rk3399`, zero HUK) stays on the ESP-file model | [OMN-46](https://linear.app/omni-agent/issue/OMN-46) |
 | `PK_null.auth` lifecycle | First boot applies `PK_null.auth` (`SetupMode=0 -> 1`), then the owner enrolls `db -> KEK -> PK` from PIV slot `9a` | `PK_null.auth` and `null.esl` are deleted after enrollment, a replay is rejected by the timestamp check, and `SetupMode=0` plus `SecureBoot=1` survive a power cut | OMN-208 |
 | Firmware ROTPK scope | Path B (measured and attested), unfused ROTPK, TBB only in the QEMU lane | Either a sacrificial ROTPK rehearsal is done, or Beta is scoped to Path B in writing with the fuse burn moved to GA | [OMN-45](https://linear.app/omni-agent/issue/OMN-45) |
 | Runtime integrity | Production `kargs.d/50-yubiOS.toml` ships `selinux=0`, `audit=0`, `rw`, `ima_policy=tcb` (measure only); writable 3-way `/usr` OverlayFS over composefs | IMA appraisal enforced, or an ADR that proves composefs `verity=require` plus the overlay scope covers it; `audit=1`; SELinux decided either way | OMN-211 |
@@ -51,10 +53,10 @@ Both boards ran the `:dev` channel. The production `:latest` image built at `e45
 
 | Tier | Target | Firmware tag | Beta.1 requirement |
 |---|---|---|---|
-| Primary | Radxa ROCK 5B (`rk3588`) | `firmware-rock5b-rk3588` | All P0 and P1 gates proven on this board |
-| Primary | Pine64 RockPro64 v2.1 (`rk3399`) | `firmware-rockpro64-rk3399` | All P0 and P1 gates proven on this board; first board for the eMMC RPMB proof ([OMN-46](https://linear.app/omni-agent/issue/OMN-46)) |
+| Primary | Radxa ROCK 5B (`rk3588`) | `firmware-rock5b-rk3588` | All P0 and P1 gates proven on this board; OP-TEE auto-provisions an OTP HUK on first boot (ADR-019 amendment); RPMB proof needs an eMMC module on `fe2e0000.mmc`; release media only with `publish_rk3588_tpl=true` (ADR-036) |
+| Primary | Pine64 RockPro64 v2.1 (`rk3399`) | `firmware-rockpro64-rk3399` | All P0 and P1 gates proven on this board; zero HUK in OP-TEE, so RPMB key programming is prohibited and the board stays on the ESP-file model; the U-Boot `mmc 0` divider fix ([OMN-46](https://linear.app/omni-agent/issue/OMN-46)) is still required for boot evidence |
 | Primary | x86_64 UEFI in Setup Mode | none (vendor firmware) | P0 and P1 gates proven, plus a kept bare-metal log (OMN-216) |
-| Experimental | Pine64 PineTab2 (`rk3566`) | `firmware-pinetab2-rk3566` | Ships as experimental; blob-free TPL bring-up continues under [OMN-167](https://linear.app/omni-agent/issue/OMN-167) and doesn't block the cut |
+| Experimental | Pine64 PineTab2 (`rk3566`) | `firmware-pinetab2-rk3566` | Ships as experimental; blob-free TPL bring-up continues under [OMN-167](https://linear.app/omni-agent/issue/OMN-167) and doesn't block the cut; onboard eMMC plus an OTP HUK make it the first candidate for the RPMB key ceremony |
 
 ## Ranked Roadmap (P0 to P3)
 
@@ -104,9 +106,9 @@ Campaign and post-Beta items stay off the critical path: [OMN-204](https://linea
 | Wave | Work | Hardware needed | Exit evidence |
 |---|---|---|---|
 | 1 | OMN-215 docs (this file and the `refs/` record); CI hygiene: fix `ci_assured_image.yml`, re-run `diag_sign-matrix.yml` and `ci_test-uki-local-oci-vm.yml` on `main`; OMN-209 flash `:latest` on both ARM64 boards | ROCK 5B, RockPro64 (already on the bench) | Green runs on `main`; `:latest` UART logs under `refs/logs/` |
-| 2 | [OMN-46](https://linear.app/omni-agent/issue/OMN-46) on the RockPro64 onboard eMMC first: Linux already enumerates `mmcblk2rpmb` (`DA4032`, 16.0 MiB), so the RPMB proof starts without new parts; then OMN-208 replay and power-loss proof; then OMN-210 backup drill | RockPro64 with the fitted `DA4032` eMMC; eMMC module for ROCK 5B on `fe2e0000.mmc` later | RPMB counter read-back before and after a power cut; replay rejection log |
+| 2 | [OMN-46](https://linear.app/omni-agent/issue/OMN-46): RockPro64 U-Boot `mmc 0` init fix (read-only `mmc rpmb read-counter` on `DA4032`, never a key write, because `rk3399` has a zero HUK), then the CID-pinned RPMB key ceremony on an OTP-HUK board; then OMN-208 replay and power-loss proof; then OMN-210 backup drill | RockPro64 for the `mmc 0` log; PineTab2 or a ROCK 5B eMMC module on `fe2e0000.mmc` for the RPMB proof | RockPro64 `mmc info` on dev 0; RPMB counter read-back before and after a power cut on the OTP-HUK board; replay rejection log |
 | 3 | OMN-211 integrity ADR and IMA appraisal; then OMN-212 hardware upgrade and rollback | Both ARM64 boards | ADR merged; upgrade and rollback UART logs |
-| 4 | OMN-213 installer and OMN-214 pin resilience in parallel; record the [OMN-45](https://linear.app/omni-agent/issue/OMN-45) decision; tag `v0.9.0-beta.1` | x86_64 host for the ISO | Signed installer artifacts; scheduled refresh PR merged; Beta tag |
+| 4 | OMN-213 installer and OMN-214 pin resilience in parallel; record the [OMN-45](https://linear.app/omni-agent/issue/OMN-45) decision; tag `v0.9.0-beta.1` | x86_64 host for the USB image | Keyless-signed per-board media on the release; first scheduled refresh with a verified `build-cache` copy; Beta tag |
 | 5 | After the cut: OMN-216, OMN-217, OMN-218 with OMN-194, OMN-167, then P3 (OMN-219 with OMN-205, OMN-220, OMN-221) | x86_64 bare metal, PineTab2 | Per-issue evidence as listed above |
 
 ## Cut Rule for v0.9.0-beta.1
@@ -116,3 +118,38 @@ Campaign and post-Beta items stay off the critical path: [OMN-204](https://linea
 3. The full `tests/unit/` suite passes (267 Bats tests and 26 Python checks at the Technical Preview baseline; the count may only grow).
 4. `docs/TODO.md` and `docs/BLOCKERS.md` carry no open P0 or P1 row.
 5. P2 and P3 items may stay open at the cut and are listed as known limitations in the release notes.
+
+## Known Limitations for Beta.1
+
+These items ship as written limits of `v0.9.0-beta.1`. Each one names the gate that closes it.
+
+- **ESP-file Secure Boot persistence (OMN-46).** StandaloneMM storage is volatile on every board, so U-Boot reseeds `PK`, `KEK` and `db` from the ESP at each cold boot. A writer of the ESP can take Setup Mode ownership at the next boot (ADR-019 and ADR-020 amendments).
+- **RockPro64 zero HUK (OMN-46, OMN-45).** OP-TEE on `rk3399` has no hardware unique key, so RPMB keys, secure-storage keys and TA storage keys derived from it are predictable. RPMB key programming is prohibited on this board.
+- **OTP HUK auto-provisioning (OMN-45).** On `rk3588` and `rk3566`, OP-TEE burns a random HUK into OTP the first time secure storage starts. The write is irreversible and happens whatever `burn_otp_fuses` says.
+- **Runtime integrity scope (OMN-211, ADR-035).** composefs `verity=require` enforces the image layer, the `/usr` upper is read-only by default and attested, IMA measures without appraising executables, `audit=1`, and SELinux stays off.
+- **Antimony lag (OMN-220).** The image ships Antimony 156.0.8078.47 while Chrome stable is 159.0.8154.58 (checked 2026-12-14).
+- **Installer form (OMN-213, ADR-036).** x86_64 ships as a raw USB disk image with no hybrid ISO, and ROCK 5B media need `publish_rk3588_tpl=true`.
+
+## Gate Status
+
+`scripts/verify-beta-gates.py` parses this table (gate G8) on every `yubiOS-ci.yml` run. Status is one of `Open`, `Code Shipped (Hardware Proof Pending)` or `Closed`. A non-Open row must cite evidence that resolves: an existing repository path in backticks, `run <id>` or `PR #n`. In release mode (`--release-tag`) any P0 or P1 row that is not `Closed` fails the release (gate R2), and cited runs and PRs are checked online (gate O4). "Hardware Proof Pending" covers the attended board log or the first live run that the remaining-proof column names.
+
+| Issue | Tier | Status | Code and CI evidence | Remaining proof |
+|---|---|---|---|---|
+| OMN-46 | P0 | Code Shipped (Hardware Proof Pending) | `firmware/u-boot/0003-*.patch` pinned in `.github/workflows/ci_firmware-rk.yml`; ADR-019 and ADR-020 amendments in `docs/ADR.md` | RockPro64 U-Boot log showing `mmc 0` (`DA4032`) initialized; RPMB counter read-back across a power cut on PineTab2 or a ROCK 5B eMMC module |
+| OMN-208 | P0 | Code Shipped (Hardware Proof Pending) | `usr/lib/yubiOS/verify-sb-lockdown.sh`; `usr/lib/yubiOS/enroll-sb.sh` | rk3399 and rk3588 `:latest` UART logs with `PK_NULL_PURGED` and `SB_LOCKDOWN_OK context=boot` |
+| OMN-209 | P0 | Code Shipped (Hardware Proof Pending) | `scripts/flash-device-e2e.sh` (`[yubiOS] FLASH_IMAGE_CHANNEL` banner, `FLASH_EXPECT_CHANNEL`); `Containerfile` | rk3399 and rk3588 `:latest` flash and boot logs with `FLASH_IMAGE_CHANNEL=production` and no autologin; x86_64 `:latest` log |
+| OMN-210 | P0 | Code Shipped (Hardware Proof Pending) | `usr/lib/yubiOS/enroll-backup.sh`; ADR-002 amendment in `docs/ADR.md` | Two-YubiKey physical drill: backup enrolled across LUKS2, homed, SSH, PAM and `db`, then a primary-loss boot and UKI re-sign with the backup key |
+| OMN-211 | P0 | Code Shipped (Hardware Proof Pending) | `usr/lib/yubiOS/usr-txn.sh`; `usr/lib/bootc/kargs.d/50-yubiOS.toml` (`audit=1`); ADR-035 in `docs/ADR.md` | VM and one-board tamper legs: `EROFS` on `/usr`, `EIO` on a modified composefs object, attested upper manifest change |
+| OMN-45 | P0 | Code Shipped (Hardware Proof Pending) | ADR-019 Beta Path B amendment in `docs/ADR.md` | Maintainer sign-off on the Path B scope; the sacrificial-board ROTPK rehearsal stays a GA gate |
+| OMN-212 | P1 | Code Shipped (Hardware Proof Pending) | `usr/lib/yubiOS/yubios-upgrade.sh`; ADR-034 amendment in `docs/ADR.md` | Physical `bootc upgrade` across a kernel change, slot `9a` re-sign, reboot, `bootc rollback` and tampered-UKI A/B fallback logs on both ARM64 boards |
+| OMN-213 | P1 | Code Shipped (Hardware Proof Pending) | `scripts/build-board-sd-image.sh`; `.github/workflows/ci_mkosi-installer.yml`; `docs/INSTALL.md` | First `release_tag` run with keyless-signed media; a non-author install from `docs/INSTALL.md` alone |
+| OMN-214 | P1 | Code Shipped (Hardware Proof Pending) | `.github/workflows/fetch-fedora-bootc-manifest.yml`; `.github/workflows/ci_docker-purge.yml`; ADR-037 in `docs/ADR.md` | First scheduled run green with an anonymous read-back of the `build-cache` copy |
+| OMN-215 | P1 | Code Shipped (Hardware Proof Pending) | `scripts/verify-beta-gates.py`; `tests/unit/test-verify-beta-gates.bats` | `yubiOS-ci.yml` dispatched with `release_tag=v0.9.0-beta.1` green at the tagged commit |
+| OMN-216 | P2 | Open | `refs/x86-64-uefi-setup-mode-flash-enroll-2026-11-22.md` | Bare-metal x86_64 5-step log under `refs/logs/`, CHIPSEC on real firmware |
+| OMN-217 | P2 | Open | none yet | Unsigned or modified UKI refused by U-Boot on both ARM64 boards, logs kept |
+| OMN-194 + OMN-218 | P2 | Code Shipped (Hardware Proof Pending) | `Containerfile.dev` (serial getty generator `type` check); `tests/unit/test-flash-and-image-hardening.bats` | ROCK 5B boot log without the 45 s `dev-ttyS0.device` wait and without HDMI `ASoC error (-19)` bursts after login |
+| OMN-167 | P2 | Open | none yet | PineTab2 battery revival, UART, USB-boot installer and 5-step enrollment on the tablet |
+| OMN-205 + OMN-219 | P3 | Code Shipped (Hardware Proof Pending) | `yubiOS.rego` (digest-pinned `buildkit-syft-scanner`); `PINNED.md` | Green `ci_assured_image.yml`, a real fTPM quote, Keylime and Rekor v2 verification end to end |
+| OMN-220 | P3 | Open | `PINNED.md` (Antimony 156.0.8078.47 rows) | Rebuilt `antimony-v159` release with both PINNED.md rows and both Containerfile checksum pairs updated |
+| OMN-221 | P3 | Code Shipped (Hardware Proof Pending) | `docs/INSTALL.md`; `docs/THREAT_MODEL.md` Beta deltas | `TECHNICAL_PREVIEW.md` rewritten as the Beta quick start and a non-author walk-through |

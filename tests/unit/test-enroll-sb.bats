@@ -32,6 +32,15 @@ setup() {
   # Never pick up the image's real systemd-boot drivers when run from / inside the image.
   export YUBIOS_SDBOOT_DRIVERS_DIR="$W/sdboot-drivers"
   export YUBIOS_IMA_DIR="$W/ima"
+  # OMN-208: keep milestones off the host kernel log; the legacy call-count tests
+  # below assert exactly the three enrollment writes, so the replay self-test is
+  # opted into per test (YUBIOS_SB_REPLAY_TEST=1). The structural lockdown check
+  # (efivars == owner ESLs, no PK_null leftovers, no *.key) always runs.
+  export YUBIOS_NO_KMSG=1
+  export YUBIOS_SB_REPLAY_TEST=0
+  export YUBIOS_RUN_DIR="$W/run"
+  export YUBIOS_VERIFY_SB_SH
+  YUBIOS_VERIFY_SB_SH="$(resolve usr/lib/yubiOS/verify-sb-lockdown.sh)"
   SETUPMODE_FILE="$YUBIOS_EFIVARS/SetupMode-8be4df61-93ca-11d2-aa0d-00e098032b8c"
   export SETUPMODE_FILE
   mkdir -p "$W/bin" "$W/state" "$YUBIOS_EFIVARS" "$YUBIOS_ESP/EFI"
@@ -68,13 +77,35 @@ for a in "$@"; do [ "$prev" = "-out" ] && out="$a"; prev="$a"; done
 exit 0'
   stub cert-to-efi-sig-list 'echo esl > "${!#}"'
   stub sign-efi-sig-list 'echo sig > "${!#}"'
-  # Writing PK_null.auth enters setup mode (1); writing PK.auth leaves setup mode (0).
+  # Firmware model (OMN-208). Setup Mode accepts every write and stores the ESL
+  # next to the .auth as the efivar data (4-byte header + ESL); the PK write leaves
+  # Setup Mode. User Mode accepts only the Boot-1 CI PK_null.auth while the CI PK is
+  # still installed (no owner PK yet) and an owner-signed PK_owner_null.auth; any
+  # other write is rejected unless STUB_ACCEPT_REPLAY=1 (a broken firmware).
   stub efi-updatevar '[ -n "${STUB_UPDATEVAR_FAIL:-}" ] && exit 1
-if [ "${!#}" = PK ] && [ -z "${STUB_PK_NO_FLIP:-}" ]; then
-  case "$*" in
-    *PK_null.auth*) printf "\007\000\000\000\001" > "$SETUPMODE_FILE" ;;
-    *)              printf "\007\000\000\000\000" > "$SETUPMODE_FILE" ;;
+f=""; prev=""
+for a in "$@"; do [ "$prev" = -f ] && f="$a"; prev="$a"; done
+var="${!#}"
+case "$var" in db|dbx) guid=d719b2cb-3d3a-4596-a3bc-dad00e67656f ;; *) guid=8be4df61-93ca-11d2-aa0d-00e098032b8c ;; esac
+efile="$YUBIOS_EFIVARS/$var-$guid"
+owner="$YUBIOS_EFIVARS/.stub-owner-pk"
+sm="$(od -An -t u1 -j4 -N1 "$SETUPMODE_FILE" | tr -d " ")"
+clear_pk() { rm -f "$efile" "$owner"; printf "\007\000\000\000\001" > "$SETUPMODE_FILE"; }
+store() { { printf "\047\000\000\000"; cat "${f%.auth}.esl" 2>/dev/null; } > "$efile"; }
+if [ "$sm" != 1 ]; then
+  case "$var:$f" in
+    PK:*PK_null.auth) [ ! -e "$owner" ] && { clear_pk; exit 0; } ;;
+    PK:*PK_owner_null.auth) [ -e "$owner" ] && { clear_pk; exit 0; } ;;
   esac
+  [ -n "${STUB_ACCEPT_REPLAY:-}" ] || exit 1
+  case "$f" in *PK_null.auth|*PK_owner_null.auth) clear_pk; exit 0 ;; esac
+  store
+  exit 0
+fi
+store
+if [ "$var" = PK ] && [ -z "${STUB_PK_NO_FLIP:-}" ]; then
+  : > "$owner"
+  printf "\007\000\000\000\000" > "$SETUPMODE_FILE"
 fi
 exit 0'
   stub efi-readvar 'echo "Variable $2, length 1000"'
@@ -398,4 +429,176 @@ make_ima_drivers() {
   [ "$(stat -c %a "$YUBIOS_SB_KEYDIR/PK.auth")" = 644 ]
   [ "$(stat -c %a "$YUBIOS_SB_KEYDIR/ci-sb-db.key")" = 600 ]
   [ "$(stat -c %a "$YUBIOS_SB_ENROLLED_MARK")" = 644 ]
+}
+
+# ── OMN-208: PK_null purge, auth timestamp, lockdown self-test ─────────────
+
+stage_pk_null_everywhere() {
+  local d f
+  for d in "$YUBIOS_ESP/EFI/yubiOS/keys" "$YUBIOS_ESP/EFI/yubiOS/secureboot" "$YUBIOS_SB_KEYDIR"; do
+    mkdir -p "$d"
+    for f in PK_null.auth null.esl PK_null.forsig PK_null.signed PK_owner_null.forsig PK_owner_null.signed PK_owner_null.auth; do
+      echo "$f" > "$d/$f"
+    done
+  done
+}
+
+@test "OMN-208 contract: purge, sync, ESP cmp, auth time, lockdown self-test" {
+  grep -q '^purge_pk_null()' "$SB_SH"
+  grep -q '^record_auth_time()' "$SB_SH"
+  grep -qF 'cmp -s PK.auth "$ESP/EFI/yubiOS/secureboot/PK.auth"' "$SB_SH"
+  grep -qF 'sync -f "$d"' "$SB_SH"
+  grep -qF -- '--context enroll' "$SB_SH"
+  grep -qF 'for c in "$ESP" /efi /boot /boot/efi' "$SB_SH"
+}
+
+@test "OMN-208: Boot-1 SetupMode 0 -> 1 -> 0 purges every PK_null artefact from KEYDIR and both ESP dirs" {
+  set_setup_mode 0
+  stage_pk_null_everywhere
+  run "$SB_SH" enroll
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"[yubiOS] PK_NULL_PURGED removed=21 dirs=3"* ]]
+  [[ "$output" == *"[yubiOS] SB_LOCKDOWN_OK context=enroll setupmode=0"* ]]
+  [[ "$output" == *"pk_null_leftovers=0"* ]]
+  for d in "$YUBIOS_ESP/EFI/yubiOS/keys" "$YUBIOS_ESP/EFI/yubiOS/secureboot" "$YUBIOS_SB_KEYDIR"; do
+    run ! ls "$d"/PK_null* "$d"/null.esl "$d"/PK_owner_null* 2>/dev/null
+  done
+  cmp -s "$YUBIOS_SB_KEYDIR/PK.auth" "$YUBIOS_ESP/EFI/yubiOS/secureboot/PK.auth"
+  [ -f "$YUBIOS_RUN_DIR/sb-enrolled-this-boot" ]
+  [ -f "$YUBIOS_SB_KEYDIR/.enrolled" ]
+}
+
+@test "OMN-213: owner-setup-mode media (SetupMode=1, no PK_null.auth anywhere) enrolls cleanly" {
+  set_setup_mode 1
+  run "$SB_SH" enroll
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"PK_NULL_PURGED removed=0"* ]]
+  [[ "$output" == *"SB_LOCKDOWN_OK context=enroll"* ]]
+  run ! grep -q 'PK_null.auth' "$STUB_LOG"
+}
+
+@test "OMN-208: .sb-auth-time records the owner timestamp (0644, epoch matches T)" {
+  run "$SB_SH" enroll
+  [ "$status" -eq 0 ]
+  f="$YUBIOS_SB_KEYDIR/.sb-auth-time"
+  [ "$(stat -c %a "$f")" = 644 ]
+  t="$(sed -n 's/^T=//p' "$f")"
+  e="$(sed -n 's/^T_EPOCH=//p' "$f")"
+  [ -n "$t" ] && [ -n "$e" ]
+  [ "$(date -u -d "$t" +%s)" = "$e" ]
+}
+
+@test "OMN-208: replay self-test rejects CI PK_null, stale owner PK and unauthenticated delete" {
+  export YUBIOS_SB_REPLAY_TEST=1
+  export YUBIOS_SYSTEM_SB_KEYDIR="$W/usr-secureboot"
+  mkdir -p "$YUBIOS_SYSTEM_SB_KEYDIR"
+  echo ci-null > "$YUBIOS_SYSTEM_SB_KEYDIR/PK_null.auth"
+  printf '#!/bin/bash\nexit 1\n' > "$W/bin/rawdel"; chmod +x "$W/bin/rawdel"
+  export YUBIOS_SB_RAWDEL_CMD="$W/bin/rawdel"
+  set_setup_mode 0
+  run "$SB_SH" enroll
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"SB_LOCKDOWN_OK context=enroll setupmode=0"* ]]
+  [[ "$output" == *"replay=rejected:ci_pk_null,owner_pk_stale,unauth_delete"* ]]
+  [[ "$output" == *"ci_pk_null=/usr(inert)"* ]]
+  [ "$(od -An -t u1 -j4 -N1 "$SETUPMODE_FILE" | tr -d ' ')" = 0 ]
+}
+
+@test "OMN-208: an accepted replay fails the enroll and self-heals db, KEK, PK in order" {
+  export YUBIOS_SB_REPLAY_TEST=1
+  export STUB_ACCEPT_REPLAY=1
+  export YUBIOS_SYSTEM_SB_KEYDIR="$W/usr-secureboot"
+  mkdir -p "$YUBIOS_SYSTEM_SB_KEYDIR"
+  echo ci-null > "$YUBIOS_SYSTEM_SB_KEYDIR/PK_null.auth"
+  run "$SB_SH" enroll
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"SB_LOCKDOWN_FAIL context=enroll"* ]]
+  [[ "$output" == *"replay_ci_pk_null_accepted"* ]]
+  [[ "$output" == *"healed"* ]]
+  [[ "$output" == *"Do not reboot."* ]]
+  run grep '^efi-updatevar' "$STUB_LOG"
+  [ "${lines[3]}" = "efi-updatevar -f $W/usr-secureboot/PK_null.auth PK" ]
+  [ "${lines[4]}" = "efi-updatevar -f $YUBIOS_SB_KEYDIR/db.auth db" ]
+  [ "${lines[5]}" = "efi-updatevar -f $YUBIOS_SB_KEYDIR/KEK.auth KEK" ]
+  [ "${lines[6]}" = "efi-updatevar -f $YUBIOS_SB_KEYDIR/PK.auth PK" ]
+  [ "$(od -An -t u1 -j4 -N1 "$SETUPMODE_FILE" | tr -d ' ')" = 0 ]
+}
+
+@test "OMN-208: a stray private *.key in KEYDIR fails the lockdown self-test" {
+  mkdir -p "$YUBIOS_SB_KEYDIR"
+  echo KEY > "$YUBIOS_SB_KEYDIR/ci-sb-db.key"
+  run "$SB_SH" enroll
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"SB_LOCKDOWN_FAIL"* ]]
+  [[ "$output" == *"private-key=$YUBIOS_SB_KEYDIR/ci-sb-db.key"* ]]
+}
+
+# ── OMN-210: backup-aware resign (fresh slot 9a export, db.crt or db-backup.crt) ──
+
+real_keypair() {
+  local n="$1" cnf="$W/openssl.cnf"
+  printf '[req]\ndistinguished_name=dn\nprompt=no\n[dn]\nCN=x\n' > "$cnf"
+  /usr/bin/env -u OPENSSL_CONF openssl req -x509 -newkey rsa:2048 -nodes -config "$cnf" \
+    -keyout "$W/$n.key" -out "$W/$n.crt" -days 2 -subj "/CN=YUBIOS $n/" 2>/dev/null
+  openssl pkey -in "$W/$n.key" -pubout -out "$W/$n.pub.pem" 2>/dev/null
+}
+
+use_real_openssl() {
+  rm -f "$W/bin/openssl"
+  command -v openssl >/dev/null || skip "openssl not installed"
+}
+
+@test "OMN-210 resign: inserted backup key signs with db-backup.crt and verifies against it" {
+  use_real_openssl
+  real_keypair primary; real_keypair backup
+  mkdir -p "$YUBIOS_SB_KEYDIR"
+  cp "$W/primary.crt" "$YUBIOS_SB_KEYDIR/db.crt"
+  cp "$W/backup.crt" "$YUBIOS_SB_KEYDIR/db-backup.crt"
+  stub ykman '[ "$1 $2" = "list --serials" ] && exit 0
+[ "$1 $2 $3 $4" = "piv keys export 9a" ] || exit 3
+cp "$STUB_PUB" "$5"'
+  export STUB_PUB="$W/backup.pub.pem"
+  make_esp_images
+  run "$SB_SH" resign
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"matches db-backup.crt"* ]]
+  [[ "$output" == *"SB_RESIGN_OK images=4 signer=db-backup"* ]]
+  run grep -c "^systemd-sbsign sign .*--certificate $YUBIOS_SB_KEYDIR/db-backup.crt" "$STUB_LOG"
+  [ "$output" -eq 4 ]
+  run grep -c "^sbverify --cert $YUBIOS_SB_KEYDIR/db-backup.crt" "$STUB_LOG"
+  [ "$output" -eq 4 ]
+}
+
+@test "OMN-210 resign: primary key still signs with db.crt when a backup is enrolled" {
+  use_real_openssl
+  real_keypair primary; real_keypair backup
+  mkdir -p "$YUBIOS_SB_KEYDIR"
+  cp "$W/primary.crt" "$YUBIOS_SB_KEYDIR/db.crt"
+  cp "$W/backup.crt" "$YUBIOS_SB_KEYDIR/db-backup.crt"
+  stub ykman '[ "$1 $2" = "list --serials" ] && exit 0
+[ "$1 $2 $3 $4" = "piv keys export 9a" ] || exit 3
+cp "$STUB_PUB" "$5"'
+  export STUB_PUB="$W/primary.pub.pem"
+  make_esp_images
+  run "$SB_SH" resign
+  [ "$status" -eq 0 ]
+  run grep -c "^sbverify --cert $YUBIOS_SB_KEYDIR/db.crt" "$STUB_LOG"
+  [ "$output" -eq 4 ]
+}
+
+@test "OMN-210 resign: an unknown key fails closed when db-backup.crt is enrolled" {
+  use_real_openssl
+  real_keypair primary; real_keypair backup; real_keypair stranger
+  mkdir -p "$YUBIOS_SB_KEYDIR"
+  cp "$W/primary.crt" "$YUBIOS_SB_KEYDIR/db.crt"
+  cp "$W/backup.crt" "$YUBIOS_SB_KEYDIR/db-backup.crt"
+  stub ykman '[ "$1 $2" = "list --serials" ] && exit 0
+[ "$1 $2 $3 $4" = "piv keys export 9a" ] || exit 3
+cp "$STUB_PUB" "$5"'
+  export STUB_PUB="$W/stranger.pub.pem"
+  make_esp_images
+  run "$SB_SH" resign
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"matches neither db.crt nor db-backup.crt"* ]]
+  run ! grep -q '^systemd-sbsign' "$STUB_LOG"
 }
