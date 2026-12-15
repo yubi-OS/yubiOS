@@ -950,8 +950,15 @@ jobs:
           OPTEE_FLAVOR: ${{ matrix.optee_flavor }}
         run: |
           set -euo pipefail
-          conf_h="$(find optee_os/out -path '*/core/include/generated/conf.h' -print -quit)"
-          test -s "$conf_h"
+          # OP-TEE writes conf.h to $(out-dir)/include/generated/conf.h (core/core.mk
+          # conf-file), next to core/, not under it. Derive it from TEE_BIN so the guard
+          # reads the config of the same OP-TEE build that produced BL32.
+          test -n "${TEE_BIN:-}"
+          conf_h="$(dirname "$(dirname "$TEE_BIN")")/include/generated/conf.h"
+          if [ ! -s "$conf_h" ]; then
+            echo "::error::OP-TEE generated conf.h not found at ${conf_h}"
+            exit 1
+          fi
           if grep -Eq '^#define CFG_RPMB_TESTKEY 1' "$conf_h"; then
             echo "::error::CFG_RPMB_TESTKEY=y found in ${conf_h}; the published test key must never be built"
             exit 1
