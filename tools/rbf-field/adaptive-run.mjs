@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 import {prepare,request,lock} from './adaptive-study.mjs'
 import {score} from './adaptive-score.mjs'
-import {auditStarts,refresh} from './adaptive-audit.mjs'
+import {auditStarts,refresh,prefixAudit} from './adaptive-audit.mjs'
 import {tests} from './adaptive-tests.mjs'
 
 const root = fileURLToPath(new URL('../../papers/data/rbf-field/',import.meta.url))
@@ -68,6 +68,7 @@ if (cmd === 'request' && arg) {
     const witnesses = reverse ? null : load('reachability/diagnostics.json').mixed.witnesses
     const result = score(data,answer,traces,occ,witnesses)
     result.starts = auditStarts(data,traces,occ)
+    result.prefix = prefixAudit(data,traces,occ,result.mixedDetail?.map(r=>r.id))
     if (!reverse) {
       const meta = load('adaptive/refresh.json')
       const repeat = floats(Buffer.from(meta.data,'base64'))

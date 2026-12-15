@@ -57,3 +57,31 @@ export function refresh(data, answer, traces, occupations, vectors, meta, repeat
       final:fresh.final[k],sameFinal:fresh.final[k]===traces.long.final[i],answers:fresh.paths[k].length}
   })
 }
+
+// With labels revealed, was the correct destination ever visited on this path?
+export function prefixAudit(data,traces,occ,mixed=[]) {
+  const out = {}
+  for (const name of ['greedy','two','long']) {
+    const trace = traces[name]
+    const first = [], lost = [], histories = []
+    for (const [i,path] of trace.paths.entries()) {
+      const gold = occ.rows[data.ids[i]][0].slice(0,2)
+      let s = start(data.model,data.priors[i])
+      const labels = [data.model.classes[winner(s.p)]]
+      for (const [signed] of path) {
+        s = observe(s,Math.abs(signed)-1,signed>0)
+        labels.push(data.model.classes[winner(s.p)])
+      }
+      if (labels.at(-1)!==trace.final[i]) throw Error('final class mismatch')
+      const hit = labels.indexOf(gold)
+      if (hit>0) {
+        first.push(i)
+        if (labels.at(-1)!==gold) lost.push(i)
+      }
+      if (mixed.includes(i) || (name==='long' && [177,193,236,86].includes(i)))
+        histories.push({i,labels,gold})
+    }
+    out[name] = {first,lost,mixedVisited:first.filter(i => mixed.includes(i)),histories}
+  }
+  return out
+}
