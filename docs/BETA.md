@@ -1,0 +1,118 @@
+# yubiOS Beta (v0.9.0-beta.1) Promotion Contract
+
+Last reviewed: 2026-12-14
+Status: active release-gate contract
+Promotes from: Technical Preview `v0.8.96` at `yubi-OS/yubiOS@main` `e4579e9f4c03`
+Promotes to: `v0.9.0-beta.1`
+Umbrella issue: [OMN-36](https://linear.app/omni-agent/issue/OMN-36) (Beta root-of-trust umbrella)
+Evidence record: [refs/arm64-fvf48-fvf49-verification-and-beta-plan-2026-12-14.md](../refs/arm64-fvf48-fvf49-verification-and-beta-plan-2026-12-14.md)
+Tracking: [Linear project yubiOS Beta (v0.9.0-beta.1)](https://linear.app/omni-agent/project/yubios-beta-v090-beta1-00e54c3263a3) and [GitHub ProjectV2 board](https://github.com/orgs/yubi-OS/projects/11)
+
+This file defines what yubiOS must prove before a build is tagged Beta. A gate is closed only when its evidence is in the repo: a merged PR, a green CI run on current `main`, or a dated UART or journal log under `refs/`. Linear state alone doesn't close a gate.
+
+## Contents
+
+1. [Baseline (Technical Preview Verified 2026-12-13)](#baseline-technical-preview-verified-2026-12-13)
+2. [Exit Boundary: Technical Preview vs Beta](#exit-boundary-technical-preview-vs-beta)
+3. [Supported Hardware Tiers for Beta.1](#supported-hardware-tiers-for-beta1)
+4. [Ranked Roadmap (P0 to P3)](#ranked-roadmap-p0-to-p3)
+5. [Execution Waves](#execution-waves)
+6. [Cut Rule for v0.9.0-beta.1](#cut-rule-for-v090-beta1)
+
+## Baseline (Technical Preview Verified 2026-12-13)
+
+| Area | Verified state | Evidence |
+|---|---|---|
+| Source | `main` at `e4579e9f4c03` (2026-12-12 23:24 UTC); latest release `v0.8.96` (2026-12-07) | `yubiOS-ci.yml` run `49039916730` green at `e4579e9f4c03` |
+| ARM64 board 1 | Radxa ROCK 5B (`rk3588`, 16 GiB): full 5/5 attended enrollment, owner UEFI Secure Boot second boot, FIDO2 LUKS2, `systemd-homed` GNOME Wayland login | UART log `fvf48`, flash run `49057945778` (`rock5b-rk3588`, `SIGNKEY=test`) |
+| ARM64 board 2 | Pine64 RockPro64 v2.1 (`rk3399`, 4 GiB): full 5/5 attended enrollment including Step 5/5 PAM U2F, boot-disk-scoped LUKS2 on `mmcblk1p3`, owner UEFI Secure Boot second boot | UART log `fvf49`, flash run `49044455341` (`rockpro64-rk3399`, `SIGNKEY=test`) |
+| x86_64 | UEFI Setup-Mode flash, enroll and re-sign path shipped in PR #335; 5-step enrollment reported by the maintainer | `tests/vm/test-x86_64-setup-mode-e2e-ci.sh`, [refs/x86-64-uefi-setup-mode-flash-enroll-2026-11-22.md](../refs/x86-64-uefi-setup-mode-flash-enroll-2026-11-22.md); a kept bare-metal log is still open (OMN-216) |
+| GNOME System Trust panel | `gnome-control-center` fork release `v51.2.1-yubios.2` (`28f9899455cc`) shows green on both boards; [OMN-193](https://linear.app/omni-agent/issue/OMN-193) Done | `ci_fork_gnome-control-center.yml` run `49034745174`; `Containerfile@e4579e9f` pins the release by sha256 and sha512 |
+| Unit tests | 267 Bats tests in `tests/unit/*.bats` and 26 Python checks (`tests/unit/test_system_trust_status.py`, `tests/unit/test_yubios_attest.py`) | `ci_test_bootc-filesystem.yml` runs the Bats suite inside the image |
+| Firmware | TF-A BL31 `v2.15.0`, OP-TEE `4.11` fTPM + StandaloneMM, U-Boot `2027.01-rc2` on both boards; kernel `7.3.8-300.fc45.aarch64` | `fvf48` L637, `fvf49` L569 (OP-TEE init); `YUBIOS_TPM_OK` on both boots |
+
+Both boards ran the `:dev` channel. The production `:latest` image built at `e4579e9f4c03` has not been flashed to hardware yet (OMN-209).
+
+## Exit Boundary: Technical Preview vs Beta
+
+| Dimension | Technical Preview (today, verified) | Beta exit bar | Gate |
+|---|---|---|---|
+| Image channel | `:dev` from `Containerfile.dev`: serial and tty root autologin, `swu2f`, `earlycon loglevel=7`, `plymouth.enable=0` | Production `:latest` (or `:beta`) validated on hardware with no autologin and no `swu2f`; GDM, `systemd-homed` and `pam_u2f` are the only way in | OMN-209 |
+| UEFI variable storage | Volatile StandaloneMM (`CFG_STMM_VOLATILE_STORAGE`) with keys reloaded from ESP files; U-Boot logs `rpmb_get_dev_info: MMC device 0 init failed` on both boards | StMM on eMMC RPMB (ADR-020) with a write-counter and write-lock proof across power loss, or a threat-modelled ESP-file alternative recorded in an ADR | [OMN-46](https://linear.app/omni-agent/issue/OMN-46) |
+| `PK_null.auth` lifecycle | First boot applies `PK_null.auth` (`SetupMode=0 -> 1`), then the owner enrolls `db -> KEK -> PK` from PIV slot `9a` | `PK_null.auth` and `null.esl` are deleted after enrollment, a replay is rejected by the timestamp check, and `SetupMode=0` plus `SecureBoot=1` survive a power cut | OMN-208 |
+| Firmware ROTPK scope | Path B (measured and attested), unfused ROTPK, TBB only in the QEMU lane | Either a sacrificial ROTPK rehearsal is done, or Beta is scoped to Path B in writing with the fuse burn moved to GA | [OMN-45](https://linear.app/omni-agent/issue/OMN-45) |
+| Runtime integrity | Production `kargs.d/50-yubiOS.toml` ships `selinux=0`, `audit=0`, `rw`, `ima_policy=tcb` (measure only); writable 3-way `/usr` OverlayFS over composefs | IMA appraisal enforced, or an ADR that proves composefs `verity=require` plus the overlay scope covers it; `audit=1`; SELinux decided either way | OMN-211 |
+| Day-2 upgrades and rollback | ADR-034 re-sign hooks proven once on ROCK 5B (`fvf13`); `ci_test-bootc-lifecycle.yml` green in a VM (2026-12-07) | `bootc upgrade` across a kernel change with attended slot `9a` re-sign, reboot, `bootc rollback`, and A/B fallback after a tampered UKI, on both ARM64 boards | OMN-212 |
+| Backup YubiKey recovery | `usr/lib/yubiOS/enroll-backup.sh` exists; the wizard prints the backup prompt; never run on hardware | Backup key enrolled across LUKS2, `systemd-homed`, SSH, PAM and the Secure Boot `db`, plus a primary-loss drill on hardware with logs kept | OMN-210 |
+| Self-service installer | `ci_flash-device-e2e.yml` on the `rock1` runner, or `scripts/flash-device-e2e.sh` from a root shell | Signed per-board SD images and an x86_64 USB/ISO from `ci_mkosi-installer.yml`, installable by a non-author from the docs alone | OMN-213 |
+| CI digest resilience | All workflows are `workflow_dispatch`-only; `fetch-fedora-bootc-manifest.yml` runs by hand | Scheduled digest-refresh PRs with a reproducibility gate and a registry mirror for `quay.io/fedora/fedora-bootc@sha256:…` | OMN-214 |
+
+## Supported Hardware Tiers for Beta.1
+
+| Tier | Target | Firmware tag | Beta.1 requirement |
+|---|---|---|---|
+| Primary | Radxa ROCK 5B (`rk3588`) | `firmware-rock5b-rk3588` | All P0 and P1 gates proven on this board |
+| Primary | Pine64 RockPro64 v2.1 (`rk3399`) | `firmware-rockpro64-rk3399` | All P0 and P1 gates proven on this board; first board for the eMMC RPMB proof ([OMN-46](https://linear.app/omni-agent/issue/OMN-46)) |
+| Primary | x86_64 UEFI in Setup Mode | none (vendor firmware) | P0 and P1 gates proven, plus a kept bare-metal log (OMN-216) |
+| Experimental | Pine64 PineTab2 (`rk3566`) | `firmware-pinetab2-rk3566` | Ships as experimental; blob-free TPL bring-up continues under [OMN-167](https://linear.app/omni-agent/issue/OMN-167) and doesn't block the cut |
+
+## Ranked Roadmap (P0 to P3)
+
+All P0 items sit under the umbrella [OMN-36](https://linear.app/omni-agent/issue/OMN-36).
+
+### Tier P0: root-of-trust and security closures
+
+| Rank | Issue | Gate | Dependencies |
+|---|---|---|---|
+| P0-1 | [OMN-46](https://linear.app/omni-agent/issue/OMN-46) | Fix U-Boot RPMB discovery, move StMM to RPMB-backed storage, prove owner `PK`/`KEK`/`db` and fTPM NV persist across a power cut with an advancing write counter | Attended boots; one-time RPMB key programming decision per eMMC part |
+| P0-2 | [OMN-208](https://linear.app/omni-agent/issue/OMN-208) | `PK_null.auth` deletion, replay rejection, and owner-PK persistence across power loss | OMN-46 |
+| P0-3 | [OMN-209](https://linear.app/omni-agent/issue/OMN-209) | Flash and enroll production `:latest` on ROCK 5B, RockPro64 and x86_64 with no root autologin and no `swu2f`; confirm the `splash quiet` boot splash | Attended hardware |
+| P0-4 | [OMN-210](https://linear.app/omni-agent/issue/OMN-210) | Run `enroll-backup.sh` on hardware and drill primary-key loss across LUKS2, `systemd-homed`, SSH, PAM and UKI re-sign; record the second `db` entry design in ADR-002 / ADR-034 | OMN-209 |
+| P0-5 | [OMN-211](https://linear.app/omni-agent/issue/OMN-211) | ADR and implementation for IMA appraisal vs composefs-only, `audit=1`, the SELinux decision, and the writable `/usr` overlay scope | IMA policy CA already loads on both boards |
+| P0-6 | [OMN-45](https://linear.app/omni-agent/issue/OMN-45) | Record the ROTPK decision: Path B for Beta with the fuse burn at GA, or a sacrificial-board rehearsal first | Maintainer decision; sacrificial board for option (b) |
+
+### Tier P1: core OS lifecycle
+
+| Rank | Issue | Gate | Dependencies |
+|---|---|---|---|
+| P1-1 | [OMN-212](https://linear.app/omni-agent/issue/OMN-212) | Hardware `bootc upgrade` -> `yubiOS-uki-resign` (slot `9a` touch) -> reboot -> `bootc rollback` -> tampered-UKI A/B fallback on both ARM64 boards | OMN-209; `ci_test-uki-local-oci-vm.yml` green on current `main` |
+| P1-2 | [OMN-213](https://linear.app/omni-agent/issue/OMN-213) | Signed per-board SD images and an x86_64 USB/ISO installer from `ci_mkosi-installer.yml`, with a non-author install walk-through | OMN-209 |
+| P1-3 | [OMN-214](https://linear.app/omni-agent/issue/OMN-214) | Scheduled fedora-bootc and DHI digest refresh PRs plus a registry mirror | `renovate.json`, `playbooks/digest-bump-recovery.md` |
+| P1-4 | [OMN-215](https://linear.app/omni-agent/issue/OMN-215) | This contract, the release-gate workflow, and the `v0.9.0-beta.1` tag | All P0 gates |
+
+### Tier P2: hardware matrix and platform polish
+
+| Rank | Issue | Gate | Dependencies |
+|---|---|---|---|
+| P2-1 | [OMN-216](https://linear.app/omni-agent/issue/OMN-216) | x86_64 bare-metal 5-step log committed under `refs/logs/`, CHIPSEC run on real firmware, `bootc upgrade` + re-sign there | Bare-metal x86_64 host |
+| P2-2 | [OMN-217](https://linear.app/omni-agent/issue/OMN-217) | Unsigned or modified UKI and `systemd-boot` refused by U-Boot on ROCK 5B and RockPro64, with logs kept | Attended hardware |
+| P2-3 | [OMN-194](https://linear.app/omni-agent/issue/OMN-194) + [OMN-218](https://linear.app/omni-agent/issue/OMN-218) | Close OMN-194 after the OMN-209 splash check; Rockchip polish: RK3588 `serial-getty@ttyS0` timeout, RTC/NTP secure-time sanity, RockPro64 HDMI audio, RK3399 suspend policy, per-board `rd.driver.pre` | OMN-209 |
+| P2-4 | [OMN-167](https://linear.app/omni-agent/issue/OMN-167) | PineTab2 battery revival, UART at `1500000 8N1`, USB-boot installer, 5-step enrollment on the tablet | Physical tablet |
+
+### Tier P3: attestation, assured profile, and ecosystem
+
+| Rank | Issue | Gate | Dependencies |
+|---|---|---|---|
+| P3-1 | [OMN-205](https://linear.app/omni-agent/issue/OMN-205) + [OMN-219](https://linear.app/omni-agent/issue/OMN-219) | Green `ci_assured_image.yml` (red since 2026-11-28), real fTPM quotes, PCR 7/11 sealing decision, Keylime and Rekor v2 verification end to end | OMN-46 (non-volatile fTPM NV) |
+| P3-2 | [OMN-220](https://linear.app/omni-agent/issue/OMN-220) | Antimony RPM in `:latest` current enough for a Beta security claim; `yubi-OS/chromium-provenance` idle since 2026-10-23 | none |
+| P3-3 | [OMN-221](https://linear.app/omni-agent/issue/OMN-221) | Rewrite `TECHNICAL_PREVIEW.md` as a Beta quick start on the OMN-213 installer, with the hardware matrix, known limitations and `docs/THREAT_MODEL.md` deltas | OMN-213 |
+
+Campaign and post-Beta items stay off the critical path: [OMN-204](https://linear.app/omni-agent/issue/OMN-204) (hardware kits, after the cut), [OMN-206](https://linear.app/omni-agent/issue/OMN-206) (GlobalPlatform TEE lab, after OMN-45 and OMN-46), OMN-135 (ADR-027) and OMN-144 (ADR-033).
+
+## Execution Waves
+
+| Wave | Work | Hardware needed | Exit evidence |
+|---|---|---|---|
+| 1 | OMN-215 docs (this file and the `refs/` record); CI hygiene: fix `ci_assured_image.yml`, re-run `diag_sign-matrix.yml` and `ci_test-uki-local-oci-vm.yml` on `main`; OMN-209 flash `:latest` on both ARM64 boards | ROCK 5B, RockPro64 (already on the bench) | Green runs on `main`; `:latest` UART logs under `refs/logs/` |
+| 2 | [OMN-46](https://linear.app/omni-agent/issue/OMN-46) on the RockPro64 onboard eMMC first: Linux already enumerates `mmcblk2rpmb` (`DA4032`, 16.0 MiB), so the RPMB proof starts without new parts; then OMN-208 replay and power-loss proof; then OMN-210 backup drill | RockPro64 with the fitted `DA4032` eMMC; eMMC module for ROCK 5B on `fe2e0000.mmc` later | RPMB counter read-back before and after a power cut; replay rejection log |
+| 3 | OMN-211 integrity ADR and IMA appraisal; then OMN-212 hardware upgrade and rollback | Both ARM64 boards | ADR merged; upgrade and rollback UART logs |
+| 4 | OMN-213 installer and OMN-214 pin resilience in parallel; record the [OMN-45](https://linear.app/omni-agent/issue/OMN-45) decision; tag `v0.9.0-beta.1` | x86_64 host for the ISO | Signed installer artifacts; scheduled refresh PR merged; Beta tag |
+| 5 | After the cut: OMN-216, OMN-217, OMN-218 with OMN-194, OMN-167, then P3 (OMN-219 with OMN-205, OMN-220, OMN-221) | x86_64 bare metal, PineTab2 | Per-issue evidence as listed above |
+
+## Cut Rule for v0.9.0-beta.1
+
+1. Every P0 and P1 gate is closed with in-repo evidence on current `main`.
+2. `yubiOS-ci.yml`, `ci_dev_image.yml`, `ci_firmware-rk.yml`, `ci_mkosi-installer.yml` and `ci_test_bootc-filesystem.yml` are green on the tagged commit.
+3. The full `tests/unit/` suite passes (267 Bats tests and 26 Python checks at the Technical Preview baseline; the count may only grow).
+4. `docs/TODO.md` and `docs/BLOCKERS.md` carry no open P0 or P1 row.
+5. P2 and P3 items may stay open at the cut and are listed as known limitations in the release notes.

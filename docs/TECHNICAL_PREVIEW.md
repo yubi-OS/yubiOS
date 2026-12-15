@@ -7,7 +7,7 @@
 **Assume Nothing. Prove Everything. Your keys. Your machine. Verifiably yours.**
 
 [![License: LGPL-2.1](https://img.shields.io/badge/license-LGPL--2.1-magenta?style=flat-square)](../LICENSE)
-[![Release: v0.8.94](https://img.shields.io/badge/release-v0.8.94-blueviolet?style=flat-square)](https://github.com/yubi-OS/yubiOS/releases)
+[![Release: v0.8.96](https://img.shields.io/badge/release-v0.8.96-blueviolet?style=flat-square)](https://github.com/yubi-OS/yubiOS/releases)
 [![U2F/HSM 5](https://img.shields.io/badge/YubiKey-5%20series-ff1493?style=flat-square)](https://www.yubico.com)
 [![Hardware Demo](https://img.shields.io/badge/asciinema-Hardware%20Demo-00d787?style=flat-square)](https://asciinema.org/a/Dkrz2ygBlVlRFF8W)
 
@@ -45,7 +45,7 @@
      ykman piv certificates generate --subject "CN=yubiOS Slot 9a" 9a pubkey.pem
      ```
 2. **Target Hardware or VM:**
-   - **Primary ARM64 SBC:** Radxa ROCK 5B (`rk3588`, 16 GB RAM recommended), Pine64 RockPro64 (`rk3399`, hardware boot + enrollment verified 2026-12-09), or Pine64 PineTab2 (`rk3566`) with a microSD card (`>= 32 GB`, `64 GB+` recommended).
+   - **Primary ARM64 SBC:** Radxa ROCK 5B (`rk3588`, 16 GB RAM recommended), Pine64 RockPro64 (`rk3399`, hardware boot + 5/5 enrollment verified 2026-12-13), or Pine64 PineTab2 (`rk3566`) with a microSD card (`>= 32 GB`, `64 GB+` recommended).
    - **x86_64 / ARM64 UEFI VM:** QEMU/KVM with `bcvk` (`v0.22.0-yubios.1`), `swtpm`, and either physical U2F/HSM USB passthrough (`--u2f-hsm`) or software FIDO2 (`--swu2f`).
 3. **Flashing / Build Host:**
    - Any Linux host (`x86_64` or `aarch64`, Ubuntu 24.04 / 26.04 or Fedora 43+) with `podman` or `docker`, `parted`, `e2fsprogs`, `dosfstools`, `sbsigntools`, `efitools`, and `yubikey-manager`.
@@ -257,8 +257,18 @@ On the second (and every subsequent) boot:
 
 ---
 
+## Hardware Verification Status (2026-12-13)
+
+- Radxa ROCK 5B (`rk3588`, `fvf48`, flash run `49057945778`) and Pine64 RockPro64 v2.1 (`rk3399`, `fvf49`, flash run `49044455341`) both completed the full 5/5 attended `yubiOS-enroll` ceremony at `e4579e9f4c03` on the `:dev` image, including Step 5/5 PAM U2F on RockPro64 and boot-disk-scoped LUKS2 on `mmcblk1p3`.
+- The GNOME **System Trust** panel shows green on both boards with `gnome-control-center` `v51.2.1-yubios.2` (`OMN-193` Done).
+- Evidence record: [`refs/arm64-fvf48-fvf49-verification-and-beta-plan-2026-12-14.md`](../refs/arm64-fvf48-fvf49-verification-and-beta-plan-2026-12-14.md).
+- The gates between this Technical Preview and `v0.9.0-beta.1` are defined in [`docs/BETA.md`](BETA.md).
+
+---
+
 ## Deeper Documentation
 
 - [**Operational Playbook (`PLAYBOOK.md`)**](PLAYBOOK.md) — Full stage-by-stage architecture, UART log breakdown (`fvf37`, `fvf23`, `fvf13`, & `fvf14`), and [live asciinema hardware demo](https://asciinema.org/a/Dkrz2ygBlVlRFF8W) (final RK3588 / Radxa ROCK 5B Technical Preview recording, `fvf37`; earlier Path 1 `PK_null.auth` capture: [https://asciinema.org/a/aOcdiuog37NJ9vyv](https://asciinema.org/a/aOcdiuog37NJ9vyv)).
+- [**Beta Promotion Contract (`docs/BETA.md`)**](BETA.md): exit criteria, hardware tiers, and the P0 to P3 roadmap for `v0.9.0-beta.1`.
 - [**Architecture Decision Records (`docs/ADR.md`)**](ADR.md) — ADR-001 through ADR-034.
 - [**Pinned Supply-Chain Digests (`PINNED.md`)**](../PINNED.md) — Every pinned base image, fork commit, action SHA, and release binary hash.
