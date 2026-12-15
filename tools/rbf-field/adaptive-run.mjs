@@ -20,7 +20,7 @@ assert.equal(digest(buf),receipt.sha256)
 assert.equal(digest(raw('repair/occupations.json')),receipt.manifest_sha256)
 const occ = load('repair/occupations.json'), skills = load('transitions/skills.json')
 const vectors = floats(buf)
-const [cmd,arg] = process.argv.slice(2)
+const [cmd,arg,policy] = process.argv.slice(2)
 function save(file,obj) {
   writeFileSync(join(arg,file),JSON.stringify(obj,null,2)+'\n')
 }
@@ -33,7 +33,7 @@ function verify(split,traces) {
 if (cmd === 'request' && arg) {
   const data = prepare(occ,skills,vectors)
   const item = JSON.parse(readFileSync(arg))
-  console.log(JSON.stringify(request(data,item),null,2))
+  console.log(JSON.stringify(request(data,item,policy ?? 'greedy'),null,2))
 } else if (cmd === 'example' && arg) {
   const data = prepare(occ,skills,vectors)
   const i = data.ids.find(j => occ.rows[j][1]==='Nannies')
@@ -83,4 +83,4 @@ if (cmd === 'request' && arg) {
     assert.deepEqual(report,load('adaptive/results.json'))
     console.log('Q29 policy, labels, witnesses, refresh and both split results verified')
   }
-} else throw Error('Use check, replay DIRECTORY, example NEW.json or request ITEM.json')
+} else throw Error('Use check, replay DIRECTORY, example NEW.json or request ITEM.json [greedy|two|long]')

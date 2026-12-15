@@ -93,7 +93,8 @@ export function lock(data, answer) {
 }
 
 // Replay a prefix exactly. Refuse unsolicited fields, nulls and answers after stop.
-export function request({model,fields}, item) {
+export function request({model,fields}, item, mode = 'long') {
+  if (!['greedy','two','long'].includes(mode)) throw Error('expected greedy, two or long')
   if (!item || !Array.isArray(item.vector) ||
       Object.keys(item).some(k => !['vector','history'].includes(k)) ||
       ('history' in item && !Array.isArray(item.history))) throw Error('expected vector and optional history')
@@ -101,9 +102,9 @@ export function request({model,fields}, item) {
   const initial = model.classes[winner(s.p)]
   const history = item.history ?? []
   for (let i = 0; ; i++) {
-    const a = decide(s,22-i)
+    const a = decide(s,22-i,.005,arms[mode][0])
     if (i === history.length) {
-      return {advisory:true,initial,current:model.classes[winner(s.p)],paid:i,threshold:3,
+      return {advisory:true,policy:mode,initial,current:model.classes[winner(s.p)],paid:i,threshold:3,
         question:a.j === null ? null : fields[a.j],action:a.kind,
         immediate:a.gain,net:a.value-s.p[winner(s.p)],
         contingent:a.next?.map(j => j === null ? null : fields[j]),

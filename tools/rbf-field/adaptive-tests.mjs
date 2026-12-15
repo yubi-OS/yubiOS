@@ -59,7 +59,9 @@ export function tests() {
   check(request(data,item).question[0] === 'a','first field')
   check(request(data,{...item,history:[['a',false]]}).question === null,'stop')
   check(request(data,{...item,history:[['a',true]]}).question[0] === 'b','continue')
-  for (const invalid of [() => observe(observe(s,1,false),1,true),
+  check(request(data,item,'greedy').question === null,'greedy should stop on toy')
+  check(request(data,item,'two').question[0] === 'a','lookahead should ask on toy')
+  for (const invalid of [() => request(data,item,'unknown'),() => observe(observe(s,1,false),1,true),
     () => request(data,{...item,gold:'A'}),() => request(data,{...item,history:[['b',true]]}),
     () => request(data,{...item,history:[['a',null]]}),
     () => request(data,{...item,history:[['a',false],['b',true]]})]) {
