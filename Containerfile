@@ -563,8 +563,8 @@ ARG SOURCE_DATE_EPOCH
 # Purge every private key after build-time EFI signing and before the mtime clamp and the
 # rootfs flatten; fail the build if one survives.
 RUN rm -f /usr/lib/yubiOS/secureboot/*.key /boot/EFI/yubiOS/secureboot/*.key /boot/EFI/yubiOS/keys/*.key && \
-    ! find /usr/lib/yubiOS/secureboot -name '*.key' | grep -q . && \
-    ! find /boot/EFI/yubiOS -name '*.key' | grep -q . && \
+    test -z "$(find /usr/lib/yubiOS/secureboot -name '*.key' -print -quit)" && \
+    test -z "$(find /boot/EFI/yubiOS -name '*.key' -print -quit)" && \
     test -s /usr/lib/yubiOS/secureboot/db.crt && \
     test -s /usr/lib/yubiOS/secureboot/PK.auth
 
@@ -604,7 +604,7 @@ RUN --mount=type=bind,from=rootfs,target=/target --mount=type=bind,from=sbkeys,t
     set -- /target/usr/lib/modules/*/ && \
     kver="$(basename "$1")" && \
     mkdir -p /out && \
-    ! find /target/usr/lib/yubiOS/secureboot /target/boot/EFI/yubiOS -name '*.key' | grep -q . && \
+    test -z "$(find /target/usr/lib/yubiOS/secureboot /target/boot/EFI/yubiOS -name '*.key' -print -quit)" && \
     set -- --splash /target/usr/share/yubiOS/splash/yubios-owner-orbit.bmp --output "/out/${kver}.efi" && \
     if [ "$(uname -m)" = "aarch64" ]; then \
       rk3399_dtb="/target/usr/lib/modules/${kver}/dtb/rockchip/rk3399-rockpro64.dtb" && \

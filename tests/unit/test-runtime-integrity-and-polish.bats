@@ -413,7 +413,7 @@ PY
   sign="$(grep -n 'sbverify --cert /usr/lib/yubiOS/secureboot/db.crt "$drv"' "$CF" | head -n1 | cut -d: -f1)"
   sbk="$(grep -nx 'COPY --from=rootfs_prep /usr/lib/yubiOS/secureboot/ /' "$CF" | cut -d: -f1)"
   purge="$(grep -n "rm -f /usr/lib/yubiOS/secureboot/\*.key /boot/EFI/yubiOS/secureboot/\*.key /boot/EFI/yubiOS/keys/\*.key" "$CF" | cut -d: -f1)"
-  assert="$(grep -nF "! find /usr/lib/yubiOS/secureboot -name '*.key' | grep -q ." "$CF" | cut -d: -f1)"
+  assert="$(grep -nF "test -z \"\$(find /usr/lib/yubiOS/secureboot -name '*.key' -print -quit)\"" "$CF" | cut -d: -f1)"
   clamp="$(grep -n 'add-det /usr/lib /usr/share' "$CF" | cut -d: -f1)"
   flat="$(grep -nx 'COPY --from=rootfs_sealed / /' "$CF" | cut -d: -f1)"
   [ -n "$sign" ] && [ -n "$sbk" ] && [ -n "$purge" ] && [ -n "$assert" ]
@@ -450,8 +450,19 @@ PY
   [ -s "$R/usr/lib/yubiOS/secureboot/db.crt" ] && [ -s "$R/boot/EFI/yubiOS/keys/PK_null.auth" ]
   # and the assertion half fails closed if a key reappears
   echo k > "$R/usr/lib/yubiOS/secureboot/late.key"
-  run sh -c "! find '$R/usr/lib/yubiOS/secureboot' -name '*.key' | grep -q ."
+  run sh -c "test -z \"\$(find '$R/usr/lib/yubiOS/secureboot' -name '*.key' -print -quit)\""
   [ "$status" -ne 0 ]
+}
+
+@test "Containerfile*: *.key leak assertions use no pipe (hadolint DL4006, run 49479473443)" {
+  [ -f "$CF" ] || skip "repo checkout not available"
+  for f in "$CF" "$CFD" "$CFA"; do
+    refute grep -qE "find [^|]*-name '\*\.key'[^|]*\| *grep" "$f"
+    grep -qF -- "-name '*.key' -print -quit)\"" "$f"
+  done
+  grep -qF "test -z \"\$(find /usr/lib/yubiOS/secureboot -name '*.key' -print -quit)\" && \\" "$CF"
+  grep -qF "test -z \"\$(find /boot/EFI/yubiOS -name '*.key' -print -quit)\" && \\" "$CF"
+  grep -qF "test -z \"\$(find /target/usr/lib/yubiOS/secureboot /target/boot/EFI/yubiOS -name '*.key' -print -quit)\" && \\" "$CF"
 }
 
 @test "Containerfile: Beta CLI links, audit + mmc-utils, enabled units, F45 base digest" {

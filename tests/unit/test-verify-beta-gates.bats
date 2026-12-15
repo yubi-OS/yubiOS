@@ -43,7 +43,9 @@ zeros() { printf '0%.0s' $(seq 64); }
 }
 
 @test "G1 fails when the Containerfile FROM drifts from PINNED.md" {
-  sed -i -E '0,/fedora-bootc@sha256:[0-9a-f]{64}/s//fedora-bootc@sha256:'"$(zeros)"'/' "$FAKE/Containerfile"
+  # The FROM may name quay.io or the digest-preserving build-cache mirror (fetch-fedora-bootc-manifest).
+  sed -i -E '0,/^(FROM (quay\.io\/fedora\/fedora-bootc|docker\.io\/0mniteck\/build-cache))@sha256:[0-9a-f]{64}/s//\1@sha256:'"$(zeros)"'/' "$FAKE/Containerfile"
+  grep -qE "^FROM [^ ]+@sha256:$(zeros) AS rootfs_prep" "$FAKE/Containerfile"
   verify --offline
   [ "$status" -eq 1 ]
   [[ "$output" == *"FAIL G1 base-image-lockstep"* ]]
