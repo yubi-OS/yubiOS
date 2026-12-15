@@ -234,6 +234,33 @@ esp_files() { # dev:part path...
   [[ "$output" == *'"$OPTEE_FLAVOR" = "rk3399"'* ]]
 }
 
+@test "conf.h guard reads <out-dir>/include/generated/conf.h of TEE_BIN (run 49479479360)" {
+  local script="$BATS_TEST_TMPDIR/confh.sh" out="$BATS_TEST_TMPDIR/optee_os/out/arm-plat-rockchip"
+  extract_run_step "Assert OP-TEE RPMB key policy in generated conf.h" > "$script"
+  refute grep -qF "core/include/generated/conf.h" "$script"
+  mkdir -p "$out/core" "$out/include/generated"
+  : > "$out/core/tee.elf"
+  # OP-TEE never writes core/include/generated/conf.h: a stray one there is ignored.
+  mkdir -p "$out/core/include/generated"
+  echo '#define CFG_RPMB_TESTKEY 1' > "$out/core/include/generated/conf.h"
+  run env TEE_BIN="$out/core/tee.elf" OPTEE_FLAVOR=rk3399 bash "$script"
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"conf.h not found at $out/include/generated/conf.h"* ]]
+  printf '%s\n' '/* CFG_RPMB_TESTKEY is not set */' '/* CFG_RPMB_WRITE_KEY is not set */' > "$out/include/generated/conf.h"
+  run env TEE_BIN="$out/core/tee.elf" OPTEE_FLAVOR=rk3399 bash "$script"
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"OP-TEE RPMB policy OK"* ]]
+  echo '#define CFG_RPMB_TESTKEY 1' >> "$out/include/generated/conf.h"
+  run env TEE_BIN="$out/core/tee.elf" OPTEE_FLAVOR=rk3399 bash "$script"
+  [ "$status" -ne 0 ]
+  sed -i '$d' "$out/include/generated/conf.h"
+  echo '#define CFG_RPMB_WRITE_KEY 1' >> "$out/include/generated/conf.h"
+  run env TEE_BIN="$out/core/tee.elf" OPTEE_FLAVOR=rk3588 RPMB_WRITE_KEY=n bash "$script"
+  [ "$status" -ne 0 ]
+  run env -u TEE_BIN OPTEE_FLAVOR=rk3588 bash "$script"
+  [ "$status" -ne 0 ]
+}
+
 @test "policy step defaults to rpmb_write_key=n and volatile fTPM NV" {
   run_policy rk3399 rockchip "" ""
   [ "$status" -eq 0 ]
