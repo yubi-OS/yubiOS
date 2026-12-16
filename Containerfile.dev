@@ -197,6 +197,7 @@ RUN test -s /usr/lib/systemd/system/serial-getty@.service.d/10-yubiOS-test-autol
 RUN ln -sf /dev/null /etc/systemd/system/geoclue.service && \
     ln -sf /dev/null /usr/lib/systemd/system/geoclue.service && \
     ln -sf /dev/null /etc/systemd/system/bootloader-update.service && \
+    ln -sf /dev/null /usr/lib/systemd/system/bootloader-update.service && \
     rm -f /usr/share/dbus-1/system-services/org.freedesktop.GeoClue2.service /usr/lib/systemd/system/multi-user.target.wants/bootloader-update.service /etc/systemd/system/multi-user.target.wants/bootloader-update.service && \
     install -d /usr/lib/systemd/system/multi-user.target.wants && \
     ln -sf ../yubiOS-no-vfio-purge.service \

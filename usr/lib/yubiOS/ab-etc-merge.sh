@@ -197,7 +197,19 @@ if [ "$(findmnt -n -o FSTYPE /usr 2>/dev/null || true)" != "overlay" ]; then
     mount --bind /usr /run/yubiOS/ab/usr-base
     mount -o remount,ro,bind /run/yubiOS/ab/usr-base 2>/dev/null || true
   fi
+  # F2: keep the base bind out of /usr's shared peer group, so the overlay mounted on
+  # /usr below does not propagate onto it and the lazy detach after the overlay mount
+  # cannot propagate back to /usr.
+  mount --make-private /run/yubiOS/ab/usr-base 2>/dev/null || true
+  # F1: the merged /usr root reports the upper dir's mtime. Pin it to the image /usr
+  # mtime that systemd-update-done stamped into /etc/.updated on Boot 1, so
+  # ConditionNeedsUpdate=/etc stays false and ldconfig.service does not rerun on Boot 2+.
+  touch -c -m -r /run/yubiOS/ab/usr-base /run/yubiOS/ab/usr-a/upper 2>/dev/null || true
   mount -t overlay overlay     -o "lowerdir=/run/yubiOS/ab/usr-b/lower:/run/yubiOS/ab/usr-base,upperdir=/run/yubiOS/ab/usr-a/upper,workdir=/run/yubiOS/ab/usr-a/work"     /usr
+  # F2: overlayfs holds private clones of its layers, and nothing reads the base bind
+  # after this point. Detach it now so no run-yubiOS-ab-usr\x2dbase.mount unit is left
+  # for umount.target to fail on (EBUSY) at shutdown.
+  umount -l /run/yubiOS/ab/usr-base 2>/dev/null || true
 fi
 
 # ADR-035 begin: /usr upper inventory + read-only-by-default /usr mount

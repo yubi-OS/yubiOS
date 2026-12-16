@@ -2,16 +2,19 @@
 
 <img src="https://raw.githubusercontent.com/yubi-OS/assets/main/ads/yubiOS_Technical_Preview.jpg" alt="yubiOS Technical Preview — Assume Nothing. Prove Everything." width="100%" style="border-radius:12px;"/>
 
-# yubiOS Technical Preview
+# yubiOS Beta (v0.9.0-beta.1) Operator Quick-Start Guide
+
+This guide replaces the Technical Preview (`v0.8.96`) quick start. It targets the `v0.9.0-beta.1` cut defined in [`docs/BETA.md`](BETA.md); the fork, build and flash paths below still work for developers.
 
 **Assume Nothing. Prove Everything. Your keys. Your machine. Verifiably yours.**
 
 [![License: LGPL-2.1](https://img.shields.io/badge/license-LGPL--2.1-magenta?style=flat-square)](../LICENSE)
 [![Release: v0.8.96](https://img.shields.io/badge/release-v0.8.96-blueviolet?style=flat-square)](https://github.com/yubi-OS/yubiOS/releases)
+[![Target: v0.9.0-beta.1](https://img.shields.io/badge/target-v0.9.0--beta.1-orange?style=flat-square)](BETA.md)
 [![U2F/HSM 5](https://img.shields.io/badge/YubiKey-5%20series-ff1493?style=flat-square)](https://www.yubico.com)
 [![Hardware Demo](https://img.shields.io/badge/asciinema-Hardware%20Demo-00d787?style=flat-square)](https://asciinema.org/a/Dkrz2ygBlVlRFF8W)
 
-[**Quick Start (Fork -> Deploy -> Flash)**](#quick-start-fork--builddeploy--flash--enroll) · [**Step 1: Fork**](#step-1-fork--configure-the-repository) · [**Step 2: Build or Pull**](#step-2-build-or-pull-the-yubios-image) · [**Step 3: Flash SD / Disk**](#step-3-flash-to-sd-card-or-disk) · [**Step 4: Enroll U2F/HSM**](#step-4-first-boot--5-step-u2fhsm-enrollment) · [**Step 5: Day-2 Upgrades**](#step-5-boot-desktop--day-2-upgrades) · [**Operational Playbook**](PLAYBOOK.md)
+[**Quick Start (Fork -> Deploy -> Flash)**](#quick-start-fork--builddeploy--flash--enroll) · [**Step 1: Fork**](#step-1-fork--configure-the-repository) · [**Step 2: Build or Pull**](#step-2-build-or-pull-the-yubios-image) · [**Step 3: Flash SD / Disk**](#step-3-flash-to-sd-card-or-disk) · [**Step 4: Enroll U2F/HSM**](#step-4-first-boot--5-step-u2fhsm-enrollment) · [**Step 5: Day-2 Upgrades**](#step-5-boot-desktop--day-2-upgrades) · [**Step 6: Backup, Upgrade, `/usr`**](#step-6-backup-key-upgrades-and-usr-transactions) · [**Install Guide**](INSTALL.md) · [**Operational Playbook**](PLAYBOOK.md)
 
 </div>
 
@@ -29,6 +32,39 @@
 | **4. User Home Directory** | Per-user LUKS2 + BTRFS volume (`/var/home/<user>.home`) | **U2F/HSM FIDO2** (`systemd-homed` + `pam_systemd_home.so`) |
 | **5. SSH & Local Privilege (`sudo`)** | Discoverable `ed25519-sk` resident SSH key + `pam_u2f.so` | **U2F/HSM FIDO2 / U2F** (`verify-required`, physical touch per action) |
 | **6. Measured Boot & Runtime Integrity** | TF-A `BL31` + OP-TEE `4.11` `fTPM` (PCRs `0..7`, `11`) + Linux IMA SHA-256 (`ima_policy=tcb`) | **OP-TEE `fTPM` (`/dev/tpmrm0`)** + **U2F/HSM Attestation** |
+
+---
+
+## Beta Operator Quick Start (v0.9.0-beta.1)
+
+Pick the path that matches what you have:
+
+| You have | Path | Guide |
+|---|---|---|
+| A supported board or PC and a U2F/HSM | Download the keyless-signed per-board media, verify, write, enroll | [`docs/INSTALL.md`](INSTALL.md) sections 1 to 7 |
+| A Linux host and no wish to trust release media | Build the same media from the digest-pinned `:latest` image with `scripts/build-board-sd-image.sh` | [`docs/INSTALL.md`](INSTALL.md) section 8 |
+| A fork and a self-hosted flashing runner | Fork, build or pull, flash with `ci_flash-device-e2e.yml` | Steps 1 to 5 below |
+
+Operator checklist for the self-service path:
+
+1. Verify `SHA256SUMS` and each image with `cosign verify-blob` against the `ci_mkosi-installer.yml` workflow identity ([`docs/INSTALL.md`](INSTALL.md) section 2). Stop on any failure.
+2. Write `yubios-<board>.img.zst` to the SD card or USB stick with `zstd -dc ... | dd`.
+3. Boot with the primary U2F/HSM inserted. The media carry no Secure Boot keys (`owner-setup-mode`), so the first boot enrolls your key as the platform owner.
+4. Complete the 5-step `yubiOS-enroll` wizard (Step 4 below) and wait for `[yubiOS] ENROLL_COMPLETE user=<name>` before you reboot. Store the LUKS2 and homed recovery keys offline; serial output shows `[recovery key hidden on serial]` in their place.
+5. Reboot. The second boot enforces Secure Boot with your keys, unlocks LUKS2 with FIDO2, and shows your homed user in GDM.
+6. Enroll a backup key with `sudo yubiOS-enroll-backup`, then confirm with `sudo yubiOS-verify-backup` (Step 6).
+7. Run image upgrades only through `sudo yubiOS-upgrade` and package changes only through `sudo yubiOS-usr-txn` (Step 6).
+
+## Supported Hardware Tiers (Beta.1)
+
+[`docs/BETA.md`](BETA.md) holds the authoritative tiers. Production `:latest` proof as of 2026-12-16:
+
+| Tier | Target | Beta.1 status |
+|---|---|---|
+| Primary | Radxa ROCK 5B (`rk3588`) | `:latest` 5/5 enrollment, owner Secure Boot, FIDO2 LUKS2 and homed login proven (`fvf50`, flash run `49525329171`). No eMMC fitted, so RPMB is `no-emmc`. Release media need `publish_rk3588_tpl=true`. |
+| Primary | Pine64 RockPro64 v2.1 (`rk3399`) | Same flow proven on `:latest` (`fvf51`, flash run `49491990588`). Zero HUK in OP-TEE, so RPMB key programming is refused and Secure Boot variables come from the ESP. |
+| Primary | x86_64 UEFI in Setup Mode | Setup Mode flash and enroll path shipped; the `:latest` hardware log is still pending (OMN-209, OMN-216). |
+| Experimental | Pine64 PineTab2 (`rk3566`) | Build the media yourself; blob-free TPL bring-up continues (OMN-167). |
 
 ---
 
@@ -257,7 +293,41 @@ On the second (and every subsequent) boot:
 
 ---
 
-## Hardware Verification Status (2026-12-13)
+## Step 6: Backup Key, Upgrades and `/usr` Transactions
+
+Enroll a second U2F/HSM while the primary still works:
+
+```bash
+sudo yubiOS-enroll-backup     # backup key across LUKS2, systemd-homed, SSH, pam_u2f and the Secure Boot db/KEK
+sudo yubiOS-verify-backup     # read-only; prints [yubiOS] BACKUP_READY with a count of 2 per boundary
+```
+
+Upgrade the image and keep the previous deployment bootable ([ADR-034](ADR.md)):
+
+```bash
+sudo yubiOS-upgrade --check      # bootc state and the signer of every boot entry
+sudo yubiOS-upgrade --apply      # bootc upgrade, then an attended slot 9a re-sign of the staged UKI
+sudo systemctl reboot
+sudo yubiOS-upgrade --verify     # UPGRADE_BOOT_OK, or UPGRADE_BOOT_ROLLED_BACK
+sudo yubiOS-upgrade --rollback   # bootc rollback, re-signing the rollback UKI if needed
+```
+
+The `/usr` overlay is read-only by default ([ADR-035](ADR.md)). Package changes run inside one owner transaction:
+
+```bash
+sudo yubiOS-usr-txn dnf -y upgrade
+```
+
+A plain `dnf` call fails with `EROFS` on `/usr`, which is the intended result. Each boot records a manifest of the `/usr` upper layer; an untouched system reports `usr_upper=sha256:e3b0c44298fc1c14` (the hash of an empty manifest) in its `BETA_HW_PREFLIGHT` line.
+
+---
+
+## Hardware Verification Status (2026-12-16)
+
+- **Production `:latest` on both ARM64 boards (2026-12-16).** Radxa ROCK 5B (`rk3588`, `fvf50`, flash run `49525329171`) and Pine64 RockPro64 v2.1 (`rk3399`, `fvf51`, flash run `49491990588`) flashed `docker.io/0mniteck/yubios:latest` (`sha256:11815701f7fa...`, `FLASH_IMAGE_CHANNEL=production`) at `c3bb081e6fb5` and completed the 5/5 `channel=production` enrollment with `PK_NULL_PURGED`, `SB_LOCKDOWN_OK` and `SB_RESIGN_OK`. The second boot logged `SB_LOCKDOWN_OK context=boot`, unlocked LUKS2 with FIDO2, mounted `/usr` read-only with an empty upper layer and `audit=1`, and logged in the homed user (UID `60345`) to GNOME Wayland.
+- Logs: [`refs/logs/fvf50-rk3588-latest-production-2026-12-16.log`](../refs/logs/fvf50-rk3588-latest-production-2026-12-16.log) and [`refs/logs/fvf51-rk3399-latest-production-2026-12-16.log`](../refs/logs/fvf51-rk3399-latest-production-2026-12-16.log). Evidence record and RPMB forensics: [`refs/arm64-fvf50-fvf51-latest-production-proof-2026-12-16.md`](../refs/arm64-fvf50-fvf51-latest-production-proof-2026-12-16.md).
+
+### Earlier `:dev` proof (2026-12-13)
 
 - Radxa ROCK 5B (`rk3588`, `fvf48`, flash run `49057945778`) and Pine64 RockPro64 v2.1 (`rk3399`, `fvf49`, flash run `49044455341`) both completed the full 5/5 attended `yubiOS-enroll` ceremony at `e4579e9f4c03` on the `:dev` image, including Step 5/5 PAM U2F on RockPro64 and boot-disk-scoped LUKS2 on `mmcblk1p3`.
 - The GNOME **System Trust** panel shows green on both boards with `gnome-control-center` `v51.2.1-yubios.2` (`OMN-193` Done).
@@ -269,6 +339,7 @@ On the second (and every subsequent) boot:
 ## Deeper Documentation
 
 - [**Operational Playbook (`PLAYBOOK.md`)**](PLAYBOOK.md) — Full stage-by-stage architecture, UART log breakdown (`fvf37`, `fvf23`, `fvf13`, & `fvf14`), and [live asciinema hardware demo](https://asciinema.org/a/Dkrz2ygBlVlRFF8W) (final RK3588 / Radxa ROCK 5B Technical Preview recording, `fvf37`; earlier Path 1 `PK_null.auth` capture: [https://asciinema.org/a/aOcdiuog37NJ9vyv](https://asciinema.org/a/aOcdiuog37NJ9vyv)).
+- [**Install Guide (`docs/INSTALL.md`)**](INSTALL.md): self-service download, verification, flashing, enrollment, backup key and day-2 commands for `v0.9.0-beta.1`.
 - [**Beta Promotion Contract (`docs/BETA.md`)**](BETA.md): exit criteria, hardware tiers, and the P0 to P3 roadmap for `v0.9.0-beta.1`.
 - [**Architecture Decision Records (`docs/ADR.md`)**](ADR.md) — ADR-001 through ADR-034.
 - [**Pinned Supply-Chain Digests (`PINNED.md`)**](../PINNED.md) — Every pinned base image, fork commit, action SHA, and release binary hash.

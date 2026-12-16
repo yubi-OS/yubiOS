@@ -69,7 +69,9 @@ Secure Boot signing uses PIV/CCID, not hidraw. Full rationale: [ADR-002](docs/AD
   <img src="https://raw.githubusercontent.com/yubi-OS/assets/main/ads/yubiOS_Technical_Preview.jpg" alt="yubiOS Technical Preview — Assume Nothing. Prove Everything." width="92%" style="border-radius:12px;"/>
 </a>
 
-**[**Technical Preview Quick Start (Fork -> Deploy -> Flash -> Enroll)**](TECHNICAL_PREVIEW.md) · [**Operational Playbook**](PLAYBOOK.md) · [**Live Hardware Asciicast Demo**](https://asciinema.org/a/Dkrz2ygBlVlRFF8W)**
+**[Beta Operator Quick Start (`v0.9.0-beta.1`)](TECHNICAL_PREVIEW.md)** · **[Install Guide (`docs/INSTALL.md`)](docs/INSTALL.md)** · **[Beta Promotion Contract (`docs/BETA.md`)](docs/BETA.md)** · **[Operational Playbook](PLAYBOOK.md)** · **[Live Hardware Asciicast Demo](https://asciinema.org/a/Dkrz2ygBlVlRFF8W)**
+
+Self-service install: download the signed per-board media and follow [`docs/INSTALL.md`](docs/INSTALL.md). The Beta gates, hardware tiers and current proof status live in [`docs/BETA.md`](docs/BETA.md).
 
 </div>
 

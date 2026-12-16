@@ -100,7 +100,7 @@ a traditional BLS entry and is therefore still an unsealed boot proof.
 
 1. Boot ROM verifies an owner-burned ROTPK hash when the board supports Path A.
 2. TF-A BL1/BL2 verify BL31, OP-TEE BL32, and U-Boot BL33.
-3. OP-TEE hosts StandaloneMM and the fTPM trusted application; RPMB backs secure variables and TPM NV state on production boards.
+3. OP-TEE hosts StandaloneMM and the fTPM trusted application; RPMB backs secure variables and TPM NV state on production boards. In Beta every board runs volatile StandaloneMM with the ESP as the persistence anchor. `rotpk-preflight.sh` reports the RPMB decision as a read-only `rpmb_policy=` field: `refused-zero-huk` on `rk3399` (zero HUK, so an RPMB key derived from the public CID is never programmed), `no-emmc` on the current ROCK 5B, and `ceremony-pending` on an OTP-HUK board with an unprogrammed eMMC (ADR-020 amendment 2026-12-16).
 4. U-Boot provides UEFI services, Secure Boot variable handling, and measured boot into the fTPM.
 5. systemd-boot loads the same signed UKI used on x86-64.
 6. In the sealed bootc target, the signed UKI binds the composefs digest and
@@ -402,7 +402,7 @@ The 2026-07-11 research cycle found one important wording bug: `RestrictFileSyst
 
 | Service | Gate | Notes |
 |---|---|---|
-| `yubiOS-chipsec-firstboot.service` | `ConditionSecurity=measured-os`, `ConditionFirstBoot=yes` | One-shot firmware validation; raw hardware access is explicitly scoped |
+| `yubiOS-chipsec-firstboot.service` | `ConditionSecurity=measured-os`, `ConditionFirstBoot=yes`, `ConditionArchitecture=x86-64` | One-shot firmware validation; raw hardware access is explicitly scoped. x86-64 only since 2026-12-16 (ADR-024 amendment): CHIPSEC platform modules are x86-only, so ARM64 boards skip the unit instead of logging a structural `WARN` |
 | `yubiOS-enroll.service` | Measured boot expected | Enrolls owner U2F/HSM and recovery material after first boot |
 | repart / install flow | DPS and systemd-repart | No traditional `/etc/fstab` installer model |
 

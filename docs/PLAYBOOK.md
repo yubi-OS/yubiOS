@@ -4,11 +4,13 @@
 
 # yubiOS Operational Playbook: Fork, Flash, Enroll, Desktop & Upgrade Lifecycle
 
-**Last updated:** 2026-11-27 · [**Technical Preview Quick Start (`TECHNICAL_PREVIEW.md`)**](../TECHNICAL_PREVIEW.md) · [**Live Hardware Asciicast Demo**](https://asciinema.org/a/Dkrz2ygBlVlRFF8W)
+**Last updated:** 2026-12-16 · [**Beta Operator Quick Start (`TECHNICAL_PREVIEW.md`)**](../TECHNICAL_PREVIEW.md) · [**Live Hardware Asciicast Demo**](https://asciinema.org/a/Dkrz2ygBlVlRFF8W)
 
 </div>
 
 **Retained hardware logs:**
+- [`refs/logs/fvf50-rk3588-latest-production-2026-12-16.log`](../refs/logs/fvf50-rk3588-latest-production-2026-12-16.log): production `:latest` (`c3bb081e`, flash run `49525329171`) on Radxa ROCK 5B (`rk3588`): 5/5 `channel=production` enrollment with `PK_NULL_PURGED`, `SB_LOCKDOWN_OK` and `SB_RESIGN_OK`, then a second boot with `SB_LOCKDOWN_OK context=boot`, FIDO2 LUKS2 unlock, read-only `/usr` (empty upper), `audit=1` and a GNOME Wayland homed session (UID `60345`)
+- [`refs/logs/fvf51-rk3399-latest-production-2026-12-16.log`](../refs/logs/fvf51-rk3399-latest-production-2026-12-16.log): the same production flow on Pine64 RockPro64 v2.1 (`rk3399`, flash run `49491990588`), with boot-disk-scoped LUKS2 ignoring the foreign `mmcblk2p3` and RPMB reported as `key-not-programmed` by design (zero HUK); analysis in [`refs/arm64-fvf50-fvf51-latest-production-proof-2026-12-16.md`](../refs/arm64-fvf50-fvf51-latest-production-proof-2026-12-16.md)
 - `fvf37-73a65b45.new` (attended UART capture, `2,077` lines) — Final RK3588 Technical Preview run on Radxa ROCK 5B (`rk3588`, 16 GB RAM, 256 GB microSD `238.3 GiB` / `255,869,321,216` bytes, L543): U-Boot SPL `2027.01-rc2-gf7f5109cd84f` + TF-A `BL31: v2.15.0(release):yubiOS-551ce1571113` (L3–L13) -> `YUBIOS_TPM_OK` (L33), full attended 5-step `yubiOS-enroll` (Path 1 `PK_null.auth` at `SetupMode=0`, L465; 4 images re-signed with the U2F/HSM `db` key including `/boot/EFI/systemd/drivers/yubios-ima-mokvar-aa64.efi`, L514–L528; local composefs OCI commit, L526; homed enrollment complete, L743; `Enrollment complete`, L812), enforcing UEFI Secure Boot reboots (L973, L1633), FIDO2 LUKS2 unlock of `crypt` (L1214–L1227), signed `/etc/ima/ima-policy` (L1368–L1391), and instant FIDO2 `systemd-homed` / GDM login (`gdm.service` L1349 -> `yubios` `inactive -> active` L1358–L1363; boot 3 L2017 -> L2027–L2032), resolving `OMN-207` (asciicast: [https://asciinema.org/a/Dkrz2ygBlVlRFF8W](https://asciinema.org/a/Dkrz2ygBlVlRFF8W))
 - [`refs/logs/fvf23_yubiOS_enroll_rk3588.new`](../refs/logs/fvf23_yubiOS_enroll_rk3588.new) — Enforced first-boot (`SetupMode=0`), `PK_null.auth` blank ESL auto-unlock (`SetupMode=0 -> 1`), owner PIV slot `9a` `db -> KEK -> PK` re-enrollment (`SetupMode=1 -> 0`), local composefs OCI commit, LUKS2 + LVM + 3-way `/usr` OverlayFS, `systemd-homed` ext4 activation, and two enforcing UEFI Secure Boot reboots on Radxa ROCK 5B (`rk3588`, 16 GB RAM, asciicast: [https://asciinema.org/a/aOcdiuog37NJ9vyv](https://asciinema.org/a/aOcdiuog37NJ9vyv))
 - [`refs/logs/fvf13-224bf224.new`](../refs/logs/fvf13-224bf224.new) — 5-step U2F/HSM enrollment, local composefs OCI commit, and enforcing UEFI Secure Boot on Radxa ROCK 5B (`rk3588`, 16 GB RAM, 119.1 GB microSD, asciicast: [https://asciinema.org/a/y9sHQPQTIbTWNIyr](https://asciinema.org/a/y9sHQPQTIbTWNIyr))
@@ -189,3 +191,39 @@ yubiOS-uki-sync --reason manual-upgrade
 cat /var/lib/yubiOS/oci/last-deployed.json
 cat /var/lib/yubiOS/oci/index.json
 ```
+
+---
+
+## 6. Base-Image Digest Resilience: `build-cache` Mirror First ([ADR-037](ADR.md), OMN-214)
+
+quay.io garbage-collects `fedora-bootc` indexes soon after they leave the `:45` tag. Builds therefore pull the base from a digest-identical copy:
+
+```text
+quay.io/fedora/fedora-bootc:45  --(Mon + Thu 09:00 UTC, fetch-fedora-bootc-manifest.yml)-->
+  skopeo copy --all --preserve-digests
+  docker.io/0mniteck/build-cache:fedora-bootc-45-<sha12>   (anonymous read-back, raw index sha256 == quay digest)
+        |
+        v
+Containerfile FROM / FEDORA_BOOTC_IMAGE / PINNED.md = docker.io/0mniteck/build-cache@sha256:<digest>
+```
+
+- `fetch-fedora-bootc-manifest.yml` runs on `cron: '0 9 * * 1,4'`; `fetch-dhi-manifest.yml` follows at 09:15 and `fetch-released-tag-ref.yml` at 09:30, all in the `pin-refresh` concurrency group, each pushing through a 5-attempt fetch, rebase and push loop.
+- `ci_docker-purge.yml` never deletes `fedora-bootc-*` tags in `build-cache`.
+- `scripts/verify-beta-gates.py` gate G1 accepts either registry form of the pinned digest; release gate O1 requires the digest to resolve on quay.io or the mirror.
+- Live proof (2026-12-16 22:02 UTC): the pinned `sha256:ef0ad199...46b2` returns HTTP 404 on quay.io and HTTP 200 on the mirror, with a byte-identical index. `yubiOS-ci.yml` run `49484795056`, `ci_dev_image.yml` run `49479476330` and `ci_assured_image.yml` run `49479482110` all built from the mirror. The fallback carries every build today.
+- Recovery steps: [`playbooks/digest-bump-recovery.md`](../playbooks/digest-bump-recovery.md).
+
+---
+
+## 7. Production `:latest` Hardware Proof (2026-12-16)
+
+| Check | ROCK 5B (`fvf50`) | RockPro64 v2.1 (`fvf51`) |
+|---|---|---|
+| Flash run at `c3bb081e` | `49525329171` | `49491990588` |
+| Image | `:latest` `sha256:11815701f7fa...`, `FLASH_IMAGE_CHANNEL=production` | same |
+| Enrollment | 5/5, `ENROLL_COMPLETE` L2163 | 5/5, `ENROLL_COMPLETE` L2641 |
+| `PK_null` and lockdown | `PK_NULL_PURGED` L1534, `SB_LOCKDOWN_OK context=enroll` L1538, `context=boot` L4014 | L1983, L1987, L4846 |
+| Boot-2 preflight | `usr_mount=ro usr_upper=sha256:e3b0c44298fc1c14 audit=1` L4015 | same, L4847 |
+| RPMB | `rpmb_devs=none rpmb_counter=no-emmc` (no eMMC fitted) | `rpmb_devs=mmcblk2rpmb rpmb_counter=key-not-programmed` (zero HUK, key programming refused) |
+
+Known shutdown and first-boot blemishes from these runs (F1 `ldconfig` on boot 2, F2 `run-yubiOS-ab-usr\x2dbase.mount` unmount failure, F4 `bootloader-update.service` preset warning, F5 CHIPSEC WARN on ARM64) and their Wave 1 fixes are in [`refs/arm64-fvf50-fvf51-latest-production-proof-2026-12-16.md`](../refs/arm64-fvf50-fvf51-latest-production-proof-2026-12-16.md). For the self-service install path see [`docs/INSTALL.md`](INSTALL.md).
