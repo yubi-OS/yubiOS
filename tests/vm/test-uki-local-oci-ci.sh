@@ -19,6 +19,12 @@
 #      /var/lib/yubiOS/oci and updating last-deployed.json.
 #   5. Fail-closed negative check: refuses unsigned UKI update when .sb-enrolled
 #      is present but db.crt is missing.
+#   6. ostree-composefs-sync.sh with the vfat ESP visible at /sysroot/boot (the
+#      2026-11-19 `ln: ... /sysroot/boot/loader: Operation not permitted` failure):
+#      /sysroot/boot/loader must become a symlink and the ESP's loader/ must survive.
+#   7. OMN-211 / ADR-035 runtime /usr integrity: the per-mount read-only /usr overlay
+#      rejects writes with EROFS, yubiOS-usr-txn writes only inside its private
+#      mount namespace, and the upper manifest digest records the change.
 
 set -euo pipefail
 
@@ -42,7 +48,9 @@ if [[ "${1:-}" == "--self-test" ]]; then
     "${REPO_ROOT}/usr/lib/yubiOS/uki/uki-sync-and-sign.sh" \
     "${REPO_ROOT}/usr/lib/kernel/install.d/05-rpmostree.install" \
     "${REPO_ROOT}/usr/lib/kernel/install.d/95-yubios-uki-resign.install" \
-    "${REPO_ROOT}/usr/lib/yubiOS/enroll-sb.sh"; do
+    "${REPO_ROOT}/usr/lib/yubiOS/enroll-sb.sh" \
+    "${REPO_ROOT}/usr/lib/yubiOS/ostree-composefs-sync.sh" \
+    "${REPO_ROOT}/usr/lib/yubiOS/usr-txn.sh"; do
     test -x "$s"
     bash -n "$s"
   done
@@ -104,6 +112,7 @@ TAR_B64="$(tar -C "$REPO_ROOT" -czf - \
   usr/lib/yubiOS/enroll-sb.sh \
   usr/lib/yubiOS/ab-etc-merge.sh \
   usr/lib/yubiOS/ostree-composefs-sync.sh \
+  usr/lib/yubiOS/usr-txn.sh \
   tests/unit/test-uki-sync-and-sign.bats | base64 -w0)"
 
 g "mkdir -p /run/yubios-adr034-checkout && printf '%s' '${TAR_B64}' | base64 -d | tar -C /run/yubios-adr034-checkout -xzf - && test -x /run/yubios-adr034-checkout/usr/lib/yubiOS/uki/uki-sync-and-sign.sh" \
@@ -297,15 +306,32 @@ print(\"OCI repository verified:\", len(os.listdir(os.path.join(oci_dir, \"blobs
    mkdir -p /boot/EFI/Linux/bootc /boot/loader/entries
    cp -f "$UKI_ESP" "/boot/EFI/Linux/bootc/$(basename "$UKI_ESP")"
    cp -f "$BLS_CONF" "/boot/loader/entries/$(basename "$BLS_CONF")"
+   sync
    umount -l /boot/EFI 2>/dev/null || true
-   umount -l /boot 2>/dev/null || true
+   umount /boot 2>/dev/null || umount -l /boot 2>/dev/null || true
    umount -l /run/yubiOS/efi 2>/dev/null || true
+   # Reproduce the 2026-11-19 guest state on every runner: the vfat ESP sits at
+   # /sysroot/boot, where ln -sfn loader.1 /sysroot/boot/loader fails with EPERM.
+   mkdir -p /sysroot/boot
+   findmnt -rn -t vfat /sysroot/boot >/dev/null 2>&1 || mount -t vfat -o loop "$WORK/vfat-esp.img" /sysroot/boot
+   mount --make-private /sysroot/boot 2>/dev/null || true
+   findmnt -rn -t vfat /sysroot/boot >/dev/null
+   if ln -s loader.1 /sysroot/boot/.symlink-probe 2>/dev/null; then
+     echo "FAIL: vfat /sysroot/boot accepted a symlink; the regression is not reproduced" >&2
+     exit 1
+   fi
+   echo "Reproduced: vfat ESP at /sysroot/boot refuses symlinks"
    mkdir -p /sysroot/ostree/repo/objects /sysroot/ostree/repo/refs/heads /sysroot/ostree/repo/tmp
    printf "[core]\nrepo_version=1\nmode=bare\n" > /sysroot/ostree/repo/config
    mkdir -p /sysroot/ostree/boot.1/default/81203731b9d52c596bd97690fadbbbc715d10055bd98f0599cc68550edf1b686
    ln -sfn boot.1 /sysroot/ostree/boot.1.1
    "$WORK/usr-merged/lib/yubiOS/ostree-composefs-sync.sh" --boot-sync
    test -d /sysroot/ostree/repo/refs/remotes
+   test -L /sysroot/boot/loader
+   test "$(readlink /sysroot/boot/loader)" = "loader.1"
+   test -s /sysroot/boot/loader.1/entries/ostree-1.conf
+   test -s "/run/yubiOS/efi/loader/entries/$(basename "$BLS_CONF")"
+   test -s "/run/yubiOS/efi/EFI/Linux/bootc/$(basename "$UKI_ESP")"
    test -L /boot/loader
    test -L /sysroot/ostree/boot.1
    test -d /sysroot/ostree/boot.1.1
@@ -319,6 +345,44 @@ print(\"OCI repository verified:\", len(os.listdir(os.path.join(oci_dir, \"blobs
    systemctl is-active --quiet rpm-ostreed.service
    rpm-ostree status | grep -q "yubios/latest"
    echo "ostree admin status + rpm-ostreed.service + rpm-ostree status verified!"
+
+   echo "--- Assertion 2g: OMN-211 / ADR-035 read-only /usr overlay rejects writes (EROFS); yubiOS-usr-txn writes only in its private namespace and the upper manifest records the change ---"
+   TXN="$WORK/usr-merged/lib/yubiOS/usr-txn.sh"
+   test -x "$TXN"
+   export YUBIOS_USR_DIR="$WORK/usr-merged"
+   export YUBIOS_USR_UPPER_DIR="$WORK/usr-a/upper"
+   export YUBIOS_USR_UPPER_MANIFEST="$WORK/usr-upper.manifest"
+   export YUBIOS_USR_UPPER_SHA256="$WORK/usr-upper.sha256"
+   "$TXN" --refresh-manifest
+   test -s "$YUBIOS_USR_UPPER_SHA256"
+   before="$(cat "$YUBIOS_USR_UPPER_SHA256")"
+   "$TXN" --refresh-manifest
+   test "$(cat "$YUBIOS_USR_UPPER_SHA256")" = "$before"
+   # Same per-mount flag ab-etc-merge.sh sets in its ADR-035 block.
+   mount -o remount,bind,ro "$WORK/usr-merged"
+   findmnt -n -o OPTIONS "$WORK/usr-merged" | tr , "\n" | grep -qx ro
+   if touch "$WORK/usr-merged/bin/yubios-tamper" 2>"$WORK/tamper.err"; then
+     echo "FAIL: read-only /usr overlay accepted a write" >&2
+     exit 1
+   fi
+   grep -q "Read-only file system" "$WORK/tamper.err"
+   test ! -e "$WORK/usr-a/upper/bin/yubios-tamper"
+   echo "OMN-211: plain write to the read-only /usr overlay refused with EROFS"
+   "$TXN" /bin/sh -c "mkdir -p \"\$1/bin\" && printf owner-txn > \"\$1/bin/yubios-txn-probe\"" sh "$WORK/usr-merged"
+   test "$(cat "$WORK/usr-a/upper/bin/yubios-txn-probe")" = "owner-txn"
+   findmnt -n -o OPTIONS "$WORK/usr-merged" | tr , "\n" | grep -qx ro
+   if touch "$WORK/usr-merged/bin/yubios-tamper" 2>/dev/null; then
+     echo "FAIL: yubiOS-usr-txn left the host /usr overlay writable" >&2
+     exit 1
+   fi
+   after="$(cat "$YUBIOS_USR_UPPER_SHA256")"
+   test "$after" != "$before"
+   grep -q "^bin/yubios-txn-probe	f	" "$YUBIOS_USR_UPPER_MANIFEST"
+   if "$TXN" /bin/false; then
+     echo "FAIL: yubiOS-usr-txn did not pass through the command exit code" >&2
+     exit 1
+   fi
+   echo "OMN-211: yubiOS-usr-txn wrote in its private namespace only; upper sha256 $before -> $after"
 ' || die "in-guest ADR-034 UKI re-sign + local composefs OCI store assertions failed"
 
 log "PASS: swu2f + ADR-034 kernel/package UKI re-sign hooks + local composefs OCI repository verified in VM"

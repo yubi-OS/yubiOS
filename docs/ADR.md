@@ -675,6 +675,9 @@ See [refs/technical-preview-entry-criteria-2026-11-12.md](../refs/technical-prev
   in Setup Mode. An attacker who can write the ESP before a boot can install their own `PK`
   at that boot. Beta accepts this boundary in writing; PCR 7 is the only in-band signal, and
   closing it is OMN-46 (StandaloneMM on RPMB) on an OTP-HUK board.
+- **Sign-off (2026-12-16, OMN-45).** The maintainer accepted the Path B scope above for
+  `v0.9.0-beta.1`. The sacrificial-board ROTPK rehearsal and any fuse burn stay GA gates under
+  OMN-36. Evidence: `refs/arm64-fvf50-fvf51-latest-production-proof-2026-12-16.md`.
 
 ---
 
@@ -705,6 +708,25 @@ See [refs/technical-preview-entry-criteria-2026-11-12.md](../refs/technical-prev
 - **First RPMB proof board.** The Beta RPMB proof moves off the RockPro64 to a PineTab2
   (onboard eMMC, OTP HUK) or a ROCK 5B with an eMMC module on `fe2e0000.mmc`. The RockPro64
   keeps the U-Boot `mmc 0` divider fix (`firmware/u-boot/0003-*.patch`) for boot evidence.
+
+**Amendment (2026-12-16, OMN-46): hardware RPMB state and the `rpmb_policy=` field.**
+
+- **Observed on production `:latest` (`c3bb081e`).** RockPro64 (`rk3399`) enumerates the
+  `DA4032` eMMC in U-Boot (`mmc 0`, with the `0003` patch) and in Linux (`mmcblk2rpmb`, in-kernel
+  RPMB through `rpmb-core` and `optee`, no `tee-supplicant`). A read-only
+  `mmc rpmb read-counter` returns JEDEC result `0x0007`, reported as
+  `rpmb_counter=key-not-programmed`. ROCK 5B (`rk3588`) has no eMMC on `fe2e0000` in any of
+  18 captures and reports `rpmb_counter=no-emmc`. Logs:
+  `refs/logs/fvf51-rk3399-latest-production-2026-12-16.log` and
+  `refs/logs/fvf50-rk3588-latest-production-2026-12-16.log`.
+- **`rpmb_policy=` names the decision, read-only.** `rotpk-preflight.sh` adds `rpmb_policy=`
+  to the `BETA_HW_PREFLIGHT` summary and its JSON: `refused-zero-huk` (`rk3399`: the key would
+  be derived from a zero HUK and the public CID, so programming stays refused at the CI policy
+  step, the build-step SoC check, the OP-TEE `conf.h` assertion and `enroll-rpmb.sh` exit 3),
+  `no-emmc` (no eMMC fitted), `ceremony-pending` (OTP-HUK SoC with an unprogrammed eMMC; normal
+  firmware keeps `CFG_RPMB_WRITE_KEY=n` until a CID-pinned `enroll-rpmb.sh` ceremony build),
+  `provisioned`, or `unknown`. The field never writes to the device.
+- Forensic detail: `refs/arm64-fvf50-fvf51-latest-production-proof-2026-12-16.md`.
 
 ---
 
@@ -762,6 +784,14 @@ See [refs/technical-preview-entry-criteria-2026-11-12.md](../refs/technical-prev
 **Security exception:** CHIPSEC needs raw hardware access. This exception is scoped to the one-shot service and must not become a persistent base-system privilege.
 
 **Amendment (2026-11-12, OMN-18):** Completed the portable-service packaging and enrollment-result gating: `mkosi.conf.d/chipsec-portable/mkosi.conf` + `usr/lib/yubiOS/chipsec/build-portable-image.sh` build the `Format=portable` `Verity=signed` GPT `.raw` image (`yubios-chipsec-portable`), `usr/lib/yubiOS/chipsec/yubiOS-chipsec-portable.conf` provides the opt-in `RootImage=/var/lib/portables/yubios-chipsec.raw` (`RootImagePolicy=root=signed:usr=signed+absent:=absent`) drop-in, `usr/lib/yubiOS/chipsec/run-firstboot-check.sh` writes `/run/yubiOS/chipsec-firstboot.status` and `/var/lib/yubiOS/chipsec-firstboot.status` (`RESULT=PASS|WARN|FAILED`) and exits `1` on `FAILED`, and `yubiOS-enroll.service` (`After=yubiOS-chipsec-firstboot.service`, `ExecCondition=/usr/lib/yubiOS/chipsec/check-enrollment-gate.sh`) plus `usr/lib/yubiOS/enroll.sh` refuse U2F/HSM provisioning when `RESULT=FAILED` while logging a warning and continuing on `RESULT=WARN`. See [refs/chipsec-portable-and-enrollment-gating-2026-11-12.md](../refs/chipsec-portable-and-enrollment-gating-2026-11-12.md).
+
+**Amendment (2026-12-16): x86-64 only.** CHIPSEC platform modules are x86-only, so on ARM64
+`run-firstboot-check.sh` could only return `WARN` (`fvf50` L1362, `fvf51` L1811), a structural
+result with no firmware meaning. `yubiOS-chipsec-firstboot.service` gains
+`ConditionArchitecture=x86-64`. On ARM64 the unit is skipped, no status file is written, and
+`check-enrollment-gate.sh` treats the absent file as a skip (exit 0), so enrollment proceeds
+without the WARN banner. ARM64 firmware evidence comes from the fTPM measurements and
+`rotpk-preflight.sh` instead.
 
 ---
 

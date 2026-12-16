@@ -10,7 +10,7 @@ Operator-view runbooks, one per recurring failure mode. Format proven by
 | Playbook | Read when | Source |
 |---|---|---|
 | [drop-in-override-naming](drop-in-override-naming.md) | adding/renaming a drop-in under `usr/lib/{modprobe,dracut,tmpfiles,systemd/*.service.d,udev/rules}.d/` | OMN-149, `59f4332`→`f92c6010` |
-| [digest-bump-recovery](digest-bump-recovery.md) | `quay.io/fedora/fedora-bootc:45@sha256:…: not found` | OMN-139 + 2 re-resolutions in 7 days |
+| [digest-bump-recovery](digest-bump-recovery.md) | a `fedora-bootc` base pull fails (`not found`, `manifest unknown`, CDN `unexpected EOF`); builds pull mirror-first from `docker.io/0mniteck/build-cache@sha256:<digest>` and a quay.io 404 alone is expected | ADR-037 / OMN-214: runs `49484795056`, `49479476330`, `49479482110` built through the mirror while quay.io returned 404 (checked 2026-12-16); scheduled refresh Mon and Thu 09:00 UTC; OMN-139 history |
 | [dispatch-chain-verification](dispatch-chain-verification.md) | about to report any dispatch/chain/merge green | PR #150 cycle |
 | [hw-device-and-allow-real-u2f](hw-device-and-allow-real-u2f.md) | dispatching `ci_test-vm.yml` / `ci_test-vgpu-vm.yml` self-mode | PR #144, `5200f0b`, `5342867` |
 | [github-token-vs-secrets](github-token-vs-secrets.md) | writing any `token:` / `GH_TOKEN:` line | PR #148, `a49e95db` |

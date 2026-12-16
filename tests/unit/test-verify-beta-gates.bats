@@ -56,7 +56,8 @@ zeros() { printf '0%.0s' $(seq 64); }
   [ -n "$d" ]
   sed -i -E "s#^FROM quay\.io/fedora/fedora-bootc@${d}#FROM docker.io/0mniteck/build-cache@${d}#" "$FAKE/Containerfile"
   sed -i -E "s#FEDORA_BOOTC_IMAGE: quay\.io/fedora/fedora-bootc@${d}#FEDORA_BOOTC_IMAGE: docker.io/0mniteck/build-cache@${d}#" \
-    "$FAKE/.github/workflows/ci_mkosi-installer.yml" "$FAKE/.github/workflows/ci_fork_gnome-control-center.yml"
+    "$FAKE/.github/workflows/ci_mkosi-installer.yml" "$FAKE/.github/workflows/ci_fork_gnome-control-center.yml" \
+    "$FAKE/.github/workflows/ci_test_uki-composefs-matrix.yml"
   verify --offline
   [[ "$output" == *"PASS G1 base-image-lockstep"* ]]
 }
@@ -66,6 +67,26 @@ zeros() { printf '0%.0s' $(seq 64); }
   verify --offline
   [ "$status" -eq 1 ]
   [[ "$output" == *"FAIL G1"*"ci_mkosi-installer.yml: FEDORA_BOOTC_IMAGE"* ]]
+}
+
+@test "G1 fails when FEDORA_BOOTC_IMAGE in ci_test_uki-composefs-matrix.yml drifts" {
+  sed -i -E 's#(FEDORA_BOOTC_IMAGE: [^@]+@sha256:)[0-9a-f]{64}#\1'"$(zeros)"'#' "$FAKE/.github/workflows/ci_test_uki-composefs-matrix.yml"
+  verify --offline
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"FAIL G1"*"ci_test_uki-composefs-matrix.yml: FEDORA_BOOTC_IMAGE"* ]]
+}
+
+@test "G1 mirrored consumers match the fetch-fedora-bootc-manifest mirrored_consumers set" {
+  python3 - "$REPO_ROOT" <<'PY'
+import ast, re, sys
+from pathlib import Path
+root = Path(sys.argv[1])
+src = (root / "scripts/verify-beta-gates.py").read_text()
+gate = set(ast.literal_eval(re.search(r"^MIRRORED_CONSUMERS = (\(.*?\))$", src, re.M).group(1)))
+wf = (root / ".github/workflows/fetch-fedora-bootc-manifest.yml").read_text()
+fetch = set(ast.literal_eval(re.search(r"mirrored_consumers = (\{.*?\})", wf).group(1)))
+assert gate == fetch, (sorted(gate), sorted(fetch))
+PY
 }
 
 @test "G3 fails on an action SHA that PINNED.md does not list" {

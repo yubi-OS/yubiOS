@@ -453,7 +453,7 @@ Runner routing (`runs-on` expression):
 
 | `board` | Runner labels |
 |---|---|
-| `x86_64-uefi` (or legacy alias `amd64-uefi`) | `["self-hosted", "Linux", "X64", "KVM"]` |
+| `x86_64-uefi` (or legacy alias `amd64-uefi`) | `["self-hosted", "Linux", "X64", "KVM"]`: a self-hosted x86_64 KVM host, never GitHub-hosted. No runner with these labels is registered in the org (checked 2026-12-16), so this leg queues until one is attached. Hosted x86_64 Secure Boot coverage comes from `ci_test_sealed-uki-vm.yml` instead: its `amd64` leg boots the signed UKI in QEMU `q35` with OVMF `OVMF_CODE_4M.secboot.fd` on GitHub-hosted `ubuntu-26.04`. |
 | `rock5b-rk3588`, `pinetab2-rk3566`, `rockpro64-rk3399` | `["self-hosted", "Linux", "ARM64", "KVM"]` (rock1) |
 
 Key invariants:
@@ -555,7 +555,9 @@ flowchart TD
 flowchart TD
     disp["ci_flash-device-e2e.yml\nworkflow_dispatch (7 inputs)"]
     board{"board"}
-    x64["runs-on: self-hosted Linux X64 KVM\nx86_64-uefi / amd64-uefi"]
+    x64["runs-on: self-hosted Linux X64 KVM\nx86_64-uefi / amd64-uefi\n(no runner registered 2026-12-16)"]
+    sealed["hosted x86_64 alternative:\nci_test_sealed-uki-vm.yml amd64 leg\nubuntu-26.04 QEMU q35 + OVMF secboot"]
+    x64 -. "no X64 KVM runner" .-> sealed
     arm["runs-on: self-hosted Linux ARM64 KVM (rock1)\nrock5b-rk3588 · pinetab2-rk3566 · rockpro64-rk3399"]
     script["scripts/flash-device-e2e.sh\nFLASH_SIGNKEY · FLASH_BOARD · FLASH_SD_DEVICE\nFLASH_OS_IMAGE · FLASH_SIGN_WITH_U2F_HSM\nFLASH_PIV_TOUCH_POLICY · FLASH_RUN_POST_VM"]
     uefi["UEFI GPT + BOOTX64.EFI\nsigned UKI + bootc"]

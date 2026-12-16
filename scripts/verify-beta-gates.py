@@ -70,7 +70,8 @@ OWNER_SCRIPTS = (
     "usr/lib/yubiOS/yubios-upgrade.sh",
     "usr/lib/yubiOS/usr-txn.sh",
 )
-MIRRORED_CONSUMERS = ("ci_mkosi-installer.yml", "ci_fork_gnome-control-center.yml")
+# Keep in step with mirrored_consumers in .github/workflows/fetch-fedora-bootc-manifest.yml.
+MIRRORED_CONSUMERS = ("ci_mkosi-installer.yml", "ci_fork_gnome-control-center.yml", "ci_test_uki-composefs-matrix.yml")
 KARGS_FILES = ("usr/lib/bootc/kargs.d/50-yubiOS.toml", "usr/lib/bootc/install/50-yubiOS.toml", "mkosi.conf")
 REQUIRED_ADRS = (35, 36, 37)
 INPUT_GLOBS = (

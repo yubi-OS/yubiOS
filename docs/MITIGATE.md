@@ -307,7 +307,7 @@ ARM64 is the primary platform because it enables an owner-owned root below the U
 | Vendor secure-world ownership | TF-A + OP-TEE + fTPM stack owned and pinned by yubiOS | Design accepted; hardware validation post-launch |
 | Unsafe or irreversible fuse burns | Path A/Path B split, sacrificial-board rehearsal, explicit board classification | Planning baseline; not production-complete |
 | RPi 5 Broadcom VideoCore trust anchor | Classified as Path B only | Documented; not a production Path A target |
-| RPMB/fTPM NV bootstrap | OP-TEE RPMB-backed NV for production, volatile NV only in CI | Needs real-board proof |
+| RPMB/fTPM NV bootstrap | OP-TEE RPMB-backed NV for production; volatile NV and ESP-reloaded Secure Boot variables in Beta; RPMB key programming refused on `rk3399` (zero HUK) and done only by a CID-pinned ceremony on OTP-HUK boards (ADR-020) | Hardware state recorded 2026-12-16: RockPro64 `rpmb_counter=key-not-programmed` (`rpmb_policy=refused-zero-huk`), ROCK 5B `no-emmc`; persistence proof pending on an OTP-HUK board (OMN-46) |
 | U-Boot console break-in | Proposed FIDO2/U2F console gate plus recovery plan | Idea-stage, not a current mitigation |
 | CoreSight/debug exposure | Secure Boot lockdown and board policy | Needs per-board kernel/config verification |
 | Qualcomm-style sideload paths | Prefer non-Qualcomm targets for Path A; dm-verity above firmware boundary | Hardware below firmware remains out of scope |
@@ -325,6 +325,8 @@ x86-64 remains supported but secondary. Its firmware and TPM root are not yubiOS
 ## Firmware Validation
 
 `yubiOS-chipsec-firstboot.service` is a one-shot firmware validation service. It is allowed raw hardware access only because firmware inspection requires it, and that exception is explicitly scoped. The service warns by default; fleet deployments may choose fail-closed policy through kernel arguments.
+
+The unit carries `ConditionArchitecture=x86-64` (ADR-024 amendment, 2026-12-16). CHIPSEC platform modules are x86-only, so on ARM64 the check could only report a structural `WARN` (`fvf50` L1362, `fvf51` L1811). ARM64 boards now skip it, and their firmware evidence comes from fTPM measurements and `rotpk-preflight.sh`.
 
 CHIPSEC does not provide a reliable automated Absolute/Computrace verdict. The best current evidence is informational scanning for WPBT and relevant UEFI variables, not a pass/fail guarantee.
 

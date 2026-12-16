@@ -7,6 +7,7 @@
 #   - ROTPK path (rk3588 OTP RSA hash capable; rk3399/rk3566 Path B only)
 #   - eMMC RPMB devices and, if mmc-utils is installed, the RPMB write
 #     counter state via `mmc rpmb read-counter` (a nonce read, never a write)
+#   - the RPMB key policy (rpmb_policy=) those two imply for this board
 #   - /dev/tpm0 and /dev/tpmrm0
 #   - SecureBoot / SetupMode efivars
 #   - /usr mount ro/rw flag and /run/yubiOS/usr-upper.sha256
@@ -121,6 +122,41 @@ pf_tpm_state() {
     printf 'tpm0\n'
   else
     printf 'none\n'
+  fi
+}
+
+# RPMB key policy for this board, derived from the HUK class and the observed
+# counter state. Explains *why* an RPMB key is (not) programmed; never acts.
+#   no-emmc           no /dev/mmcblk*rpmb on this board
+#   refused-zero-huk  zero-stub HUK SoC: key programming is refused forever, so
+#                     key-not-programmed is the intended state (ADR-019)
+#   ceremony-pending  OTP-HUK SoC, key not programmed yet: only the attended
+#                     CID-pinned ceremony (yubiOS-enroll-rpmb) may program it
+#   provisioned       OTP-HUK SoC, every RPMB key programmed (counter readable)
+#   unknown           anything else (unreadable state, mixed state, unknown SoC)
+pf_rpmb_policy() {
+  local huk="$1" devs="$2" counter="$3" state all_prog=1 all_unprog=1
+  local -a states=()
+  if [[ "$devs" == "none" ]]; then
+    printf 'no-emmc\n'
+    return 0
+  fi
+  if [[ "$huk" == "zero-stub-no-rpmb-write" ]]; then
+    printf 'refused-zero-huk\n'
+    return 0
+  fi
+  IFS=, read -r -a states <<<"$counter"
+  [[ "${#states[@]}" -gt 0 ]] || { printf 'unknown\n'; return 0; }
+  for state in "${states[@]}"; do
+    [[ "$state" == key-programmed* ]] || all_prog=0
+    [[ "$state" == "key-not-programmed" ]] || all_unprog=0
+  done
+  if [[ "$huk" == "otp-huk" && "$all_prog" -eq 1 ]]; then
+    printf 'provisioned\n'
+  elif [[ "$huk" == "otp-huk" && "$all_unprog" -eq 1 ]]; then
+    printf 'ceremony-pending\n'
+  else
+    printf 'unknown\n'
   fi
 }
 
@@ -296,6 +332,7 @@ pf_collect() {
     RPMB_DEVS="$(IFS=,; printf '%s' "${RPMB_NAMES[*]}")"
     RPMB_COUNTER="$(IFS=,; printf '%s' "${RPMB_STATES[*]}")"
   fi
+  RPMB_POLICY="$(pf_rpmb_policy "$HUK" "$RPMB_DEVS" "$RPMB_COUNTER")"
   read -r USR_MOUNT USR_SOURCE <<<"$(pf_usr_mount)"
   USR_UPPER="$(pf_usr_upper)"
   AUDIT="$(pf_audit)"
@@ -308,8 +345,8 @@ pf_collect() {
 pf_summary_line() {
   local upper_short="$USR_UPPER"
   [[ "$USR_UPPER" =~ ^[0-9a-f]{64}$ ]] && upper_short="sha256:${USR_UPPER:0:16}"
-  printf '[yubiOS] BETA_HW_PREFLIGHT soc=%s huk=%s sb=%s setupmode=%s tpm=%s rpmb_devs=%s rpmb_counter=%s usr_mount=%s usr_upper=%s audit=%s\n' \
-    "$SOC" "$HUK" "$SB" "$SETUPMODE" "$TPM" "$RPMB_DEVS" "$RPMB_COUNTER" "$USR_MOUNT" "$upper_short" "$AUDIT"
+  printf '[yubiOS] BETA_HW_PREFLIGHT soc=%s huk=%s sb=%s setupmode=%s tpm=%s rpmb_devs=%s rpmb_counter=%s rpmb_policy=%s usr_mount=%s usr_upper=%s audit=%s\n' \
+    "$SOC" "$HUK" "$SB" "$SETUPMODE" "$TPM" "$RPMB_DEVS" "$RPMB_COUNTER" "$RPMB_POLICY" "$USR_MOUNT" "$upper_short" "$AUDIT"
 }
 
 pf_emit_json() {
@@ -334,6 +371,8 @@ pf_emit_json() {
   printf '],\n'
   printf '  "rpmb_devs": %s,\n' "$(json_str "$RPMB_DEVS")"
   printf '  "rpmb_counter": %s,\n' "$(json_str "$RPMB_COUNTER")"
+  printf '  "rpmb_policy": %s,\n' "$(json_str "$RPMB_POLICY")"
+  printf '  "huk_class_source": "soc-table",\n'
   printf '  "rpmb_key_programming_allowed": %s,\n' "$([[ "$HUK" == "otp-huk" ]] && printf true || printf false)"
   printf '  "usr_mount": %s,\n' "$(json_str "$USR_MOUNT")"
   printf '  "usr_mount_source": %s,\n' "$(json_str "$USR_SOURCE")"
@@ -360,6 +399,7 @@ pf_emit_human() {
       printf '  RPMB                %s %s\n' "${RPMB_NAMES[$i]}" "${RPMB_STATES[$i]}"
     done
   fi
+  printf '  RPMB policy         %s\n' "$RPMB_POLICY"
   printf '  /usr mount          %s (from %s)\n' "$USR_MOUNT" "$USR_SOURCE"
   printf '  /usr upper sha256   %s\n' "$USR_UPPER"
   printf '  audit=              %s\n' "$AUDIT"

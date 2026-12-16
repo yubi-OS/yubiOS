@@ -570,3 +570,80 @@ assert mod.rpmb_policy_errors("rock5b-rk3588", {"rpmb_write_key": "y", "huk_sour
 PY
   [ "$status" -eq 0 ]
 }
+
+# ── rpmb_policy= (why the RPMB key is or is not programmed) ─────────────────
+@test "preflight explains RK3399 key-not-programmed as policy, not a fault" {
+  rk3399_fixture
+  MOCK_MMC_MODE=unprogrammed run "$PRE" --boot-summary
+  [ "$status" -eq 0 ]
+  [[ "$output" == *" rpmb_counter=key-not-programmed rpmb_policy=refused-zero-huk "* ]]
+  [[ "$output" == *" audit=1" ]]
+  # a programmed counter on a zero-stub HUK SoC is still the refused policy
+  MOCK_MMC_MODE=programmed run "$PRE" --boot-summary
+  [[ "$output" == *" rpmb_policy=refused-zero-huk "* ]]
+}
+
+@test "preflight reports rpmb_policy=no-emmc on a board without eMMC" {
+  rk3588_no_emmc_fixture
+  run "$PRE" --boot-summary
+  [ "$status" -eq 0 ]
+  [[ "$output" == *" rpmb_devs=none rpmb_counter=no-emmc rpmb_policy=no-emmc "* ]]
+  [[ "$output" == *" audit=unset" ]]
+}
+
+@test "preflight rpmb_policy on an OTP-HUK SoC: ceremony-pending, provisioned, unknown" {
+  fake_soc rk3588 radxa,rock-5b "Radxa ROCK 5B"
+  fake_efivars 1 0
+  fake_tpm
+  fake_emmc mmcblk0 15010042474e443452059b1cf4d4c400 BJTD4R
+  fake_mounts ro
+  echo "BOOT_IMAGE=/vmlinuz root=UUID=x ro audit=1" > "$S/proc/cmdline"
+  MOCK_MMC_MODE=unprogrammed run "$PRE" --boot-summary
+  [[ "$output" == *" rpmb_counter=key-not-programmed rpmb_policy=ceremony-pending "* ]]
+  MOCK_MMC_MODE=programmed run "$PRE" --boot-summary
+  [[ "$output" == *" rpmb_counter=key-programmed:counter=5 rpmb_policy=provisioned "* ]]
+  MOCK_MMC_MODE=broken run "$PRE" --boot-summary
+  [[ "$output" == *" rpmb_counter=error rpmb_policy=unknown "* ]]
+  YUBIOS_PREFLIGHT_MMC="$BATS_TEST_TMPDIR/does-not-exist" run "$PRE" --boot-summary
+  [[ "$output" == *" rpmb_counter=mmc-utils-missing rpmb_policy=unknown "* ]]
+  # mixed states across two RPMB devices are never reported as provisioned
+  fake_emmc mmcblk1 15010042474e443452059b1cf4d4c401 BJTD4S
+  cat > "$BATS_TEST_TMPDIR/mmc-mixed" <<'MIX'
+#!/usr/bin/env bash
+case "$3" in
+  *mmcblk0rpmb) echo "Counter value: 0x00000002"; exit 0 ;;
+  *) echo "RPMB operation failed, retcode 0x0007"; exit 1 ;;
+esac
+MIX
+  chmod +x "$BATS_TEST_TMPDIR/mmc-mixed"
+  YUBIOS_PREFLIGHT_MMC="$BATS_TEST_TMPDIR/mmc-mixed" run "$PRE" --boot-summary
+  [[ "$output" == *" rpmb_policy=unknown "* ]]
+}
+
+@test "preflight keeps audit= the last BETA_HW_PREFLIGHT field and places rpmb_policy after rpmb_counter" {
+  rk3399_fixture
+  MOCK_MMC_MODE=unprogrammed run "$PRE" --boot-summary
+  [ "$status" -eq 0 ]
+  [[ "${lines[0]}" =~ ^\[yubiOS\]\ BETA_HW_PREFLIGHT\ soc=[^\ ]+\ huk=[^\ ]+\ sb=[^\ ]+\ setupmode=[^\ ]+\ tpm=[^\ ]+\ rpmb_devs=[^\ ]+\ rpmb_counter=[^\ ]+\ rpmb_policy=(refused-zero-huk|ceremony-pending|provisioned|no-emmc|unknown)\ usr_mount=[^\ ]+\ usr_upper=[^\ ]+\ audit=[^\ ]+$ ]]
+  grep -Fqx "<5>${lines[0]}" "$KMSG"
+}
+
+@test "preflight --json and the human report carry rpmb_policy" {
+  command -v python3 >/dev/null 2>&1 || skip "python3 not installed"
+  rk3399_fixture
+  MOCK_MMC_MODE=unprogrammed run "$PRE" --json
+  [ "$status" -eq 0 ]
+  run python3 -c '
+import json, sys
+d = json.loads(sys.stdin.read())
+assert d["rpmb_policy"] == "refused-zero-huk", d
+assert d["huk_class_source"] == "soc-table", d
+assert d["rpmb_key_programming_allowed"] is False, d
+' <<<"$output"
+  [ "$status" -eq 0 ]
+  rm -f "$S/dev/mmcblk2rpmb"
+  rk3588_no_emmc_fixture
+  run "$PRE"
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"RPMB policy         no-emmc"* ]]
+}
