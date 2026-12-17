@@ -7,6 +7,8 @@
 # under $BATS_TEST_TMPDIR/root and every system tool is a PATH stub.
 # shellcheck disable=SC2016
 
+bats_require_minimum_version 1.5.0
+
 resolve() {
   if [ -f "$1" ]; then printf '%s/%s\n' "$(pwd -P)" "$1"; else printf '/%s\n' "$1"; fi
 }
@@ -55,7 +57,7 @@ setup() {
   cmp "$R/usr/lib/pam.d/yubiOS-system-auth" "$R/etc/pam.d/password-auth"
   [ "$(cat "$R/var/lib/yubiOS/.pam-u2f-enrolled")" = "$(printf 'yubios\nzed')" ]
   [ "$(stat -c %a "$R/var/lib/yubiOS/.pam-u2f-enrolled")" = 644 ]
-  ! grep -q '^lvm' "$LOG"
+  run ! grep -q '^lvm' "$LOG"
 }
 
 @test "foreign VG on /dev/mapper/crypt (ubuntu-vg) fails the unit and mounts nothing" {
@@ -64,8 +66,8 @@ setup() {
   run bash "$W/ab.sh"
   [ "$status" -eq 1 ]
   [[ "$output" == *"/dev/mapper/crypt holds foreign VG 'ubuntu-vg' (expected 'lvm'); refusing overlay mount"* ]]
-  ! grep -q '^mount' "$LOG"
-  ! grep -q 'vgchange' "$LOG"
+  run ! grep -q '^mount' "$LOG"
+  run ! grep -q 'vgchange' "$LOG"
 }
 
 @test "no VG lvm on an enrolled device exits 1; on a non-LVM test crypt (not enrolled) exits 0" {
@@ -92,7 +94,7 @@ setup() {
   touch -d "@1700000000" "$R/usr/lib/clock-epoch"
   run bash "$W/ab.sh"
   [ "$status" -eq 0 ]
-  ! grep -q '^date -s' "$LOG"
+  run ! grep -q '^date -s' "$LOG"
 }
 
 @test "LVs are fsck'ed (e2fsck -p) before mounting and the unit keeps the crypt mapper name" {
@@ -101,4 +103,111 @@ setup() {
   U="$(resolve usr/lib/systemd/system/yubiOS-lvm-usr-overlay.service)"
   grep -qx 'ConditionPathExists=/dev/mapper/crypt' "$U"
   grep -qx 'ExecStart=/usr/lib/yubiOS/ab-etc-merge.sh' "$U"
+}
+
+# ── Wave 2B: yubios-var LV carries /var/lib/yubiOS/oci and /var/lib/containers ──
+
+# The yubios-var block of Part 2 (bind helper + the [ -b ] guarded mount), re-rooted
+# like the whole script above. Plain files stand in for block devices here, so the
+# extracted copy tests -e where the shipped script tests -b (asserted separately).
+var_block() {
+  sed -n '/^yubios_bind_var_bulk() {/,/^# .*home now holds the LV/p' "$W/ab.sh" \
+    | sed 's#\[ -b "\$YUBIOS_VAR_LV" \]#[ -e "$YUBIOS_VAR_LV" ]#' > "$W/var-block.sh"
+  [ -s "$W/var-block.sh" ]
+  grep -qF '[ -e "$YUBIOS_VAR_LV" ]' "$W/var-block.sh"
+  export MOUNTED="$W/mounted" YUBIOS_VAR_LV="$R/dev/lvm/yubios-var"
+  : > "$MOUNTED"
+  mkdir -p "$R/dev/lvm" "$R/run" "$R/var/lib/yubiOS/oci" "$R/var/lib/containers"
+  stub mountpoint '[ "$1" = -q ] && shift; grep -qxF -- "$1" "$MOUNTED"'
+  stub mount 'if [ "${MOUNT_RC:-0}" = 0 ]; then echo "${@: -1}" >> "$MOUNTED"; fi; exit "${MOUNT_RC:-0}"'
+}
+
+run_var_block() {
+  run bash -c "set -euo pipefail; . '$W/var-block.sh'"
+}
+
+@test "Wave 2B: the shipped script guards the yubios-var block with a block-device test after /var/home" {
+  grep -qF 'YUBIOS_VAR_LV="/dev/lvm/yubios-var"' "$AB_SH"
+  v="$(grep -n '^if \[ -b "\$YUBIOS_VAR_LV" \]; then$' "$AB_SH" | cut -d: -f1)"
+  h="$(grep -n 'if \[ -b "\$YUBIOS_ROOT_LV" \]; then' "$AB_SH" | cut -d: -f1)"
+  e="$(grep -n '^# ADR-035 end' "$AB_SH" | cut -d: -f1)"
+  [ -n "$v" ] && [ "$e" -lt "$h" ] && [ "$h" -lt "$v" ]
+  grep -qF 'yubios_bind_var_bulk "/run/yubiOS/var-bulk/oci" "/var/lib/yubiOS/oci" index.json' "$AB_SH"
+  grep -qF 'yubios_bind_var_bulk "/run/yubiOS/var-bulk/containers" "/var/lib/containers" ""' "$AB_SH"
+  bash -n "$AB_SH"
+}
+
+@test "Wave 2B: yubios-var is fsck'ed, mounted, and p2 OCI + podman data migrates before the bind mounts" {
+  var_block
+  touch "$YUBIOS_VAR_LV"
+  mkdir -p "$R/var/lib/yubiOS/oci/blobs/sha256" "$R/var/lib/containers/storage/overlay"
+  printf '{"schemaVersion":2}\n' > "$R/var/lib/yubiOS/oci/index.json"
+  printf 'layer\n' > "$R/var/lib/yubiOS/oci/blobs/sha256/aa"
+  printf 'h\n' > "$R/var/lib/yubiOS/oci/.lock"
+  printf 'db\n' > "$R/var/lib/containers/storage/db.sql"
+  run_var_block
+  [ "$status" -eq 0 ]
+  B="$R/run/yubiOS/var-bulk"
+  # copied onto the LV, hidden files included
+  [ "$(cat "$B/oci/index.json")" = '{"schemaVersion":2}' ]
+  [ "$(cat "$B/oci/blobs/sha256/aa")" = layer ]
+  [ "$(cat "$B/oci/.lock")" = h ]
+  [ "$(cat "$B/containers/storage/db.sql")" = db ]
+  [ "$(stat -c %a "$B/oci")" = 755 ] && [ "$(stat -c %a "$B/containers")" = 755 ]
+  # p2 copies are gone, so nothing hides under the bind mounts
+  [ -z "$(ls -A "$R/var/lib/yubiOS/oci")" ]
+  [ -z "$(ls -A "$R/var/lib/containers")" ]
+  cat "$LOG"
+  mapfile -t calls < <(grep -E '^(e2fsck|mount) ' "$LOG")
+  [ "${calls[0]}" = "e2fsck -p $YUBIOS_VAR_LV" ]
+  [ "${calls[1]}" = "mount -o noatime,noinit_itable $YUBIOS_VAR_LV $B" ]
+  [ "${calls[2]}" = "mount --bind $B/oci $R/var/lib/yubiOS/oci" ]
+  [ "${calls[3]}" = "mount --bind $B/containers $R/var/lib/containers" ]
+  [ "${#calls[@]}" -eq 4 ]
+}
+
+@test "Wave 2B: an OCI repo already on the LV is kept; stale p2 data is dropped, and a second run is a no-op" {
+  var_block
+  touch "$YUBIOS_VAR_LV"
+  B="$R/run/yubiOS/var-bulk"
+  mkdir -p "$B/oci" "$B/containers/storage"
+  printf 'lv\n' > "$B/oci/index.json"
+  printf 'lv\n' > "$B/containers/storage/db.sql"
+  printf 'p2\n' > "$R/var/lib/yubiOS/oci/index.json"
+  printf 'p2\n' > "$R/var/lib/containers/stale"
+  run_var_block
+  [ "$status" -eq 0 ]
+  [ "$(cat "$B/oci/index.json")" = lv ]
+  [ ! -e "$B/containers/stale" ]
+  [ -z "$(ls -A "$R/var/lib/yubiOS/oci")" ]
+  [ -z "$(ls -A "$R/var/lib/containers")" ]
+  [ "$(grep -c '^mount --bind' "$LOG")" -eq 2 ]
+  : > "$LOG"
+  run_var_block
+  [ "$status" -eq 0 ]
+  run grep -E '^(e2fsck|mount) ' "$LOG"
+  [ "$status" -ne 0 ]
+}
+
+@test "Wave 2B: without /dev/lvm/yubios-var (pre-Wave-2B card) the block mounts nothing and leaves p2 data in place" {
+  var_block
+  printf 'p2\n' > "$R/var/lib/yubiOS/oci/index.json"
+  run_var_block
+  [ "$status" -eq 0 ]
+  [ ! -e "$R/run/yubiOS/var-bulk" ]
+  [ "$(cat "$R/var/lib/yubiOS/oci/index.json")" = p2 ]
+  run grep -E '^(e2fsck|mount|mountpoint) ' "$LOG"
+  [ "$status" -ne 0 ]
+}
+
+@test "Wave 2B: a yubios-var that will not mount warns and keeps OCI + podman storage on p2 (unit still succeeds)" {
+  var_block
+  touch "$YUBIOS_VAR_LV"
+  printf 'p2\n' > "$R/var/lib/yubiOS/oci/index.json"
+  MOUNT_RC=32 run bash -c "set -euo pipefail; . '$W/var-block.sh'"
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"cannot mount $YUBIOS_VAR_LV; OCI and podman storage stay on p2"* ]]
+  [ "$(cat "$R/var/lib/yubiOS/oci/index.json")" = p2 ]
+  run grep -q '^mount --bind' "$LOG"
+  [ "$status" -ne 0 ]
 }

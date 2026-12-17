@@ -154,6 +154,32 @@ ab_overlay_block() {
   grep -qF 'umount -l /run/yubiOS/ab/usr-base 2>/dev/null || true' "$OVL_UNIT"
 }
 
+@test "Wave 2B: ExecStop lazily detaches the yubios-var binds after /var/home and before vgchange -an" {
+  stop="$(grep '^ExecStop=' "$OVL_UNIT")"
+  [ "$(grep -c '^ExecStop=' "$OVL_UNIT")" -eq 1 ]
+  [[ "$stop" == *'umount /var/home 2>/dev/null || true; umount -l /var/lib/yubiOS/oci /var/lib/containers /run/yubiOS/var-bulk 2>/dev/null || true; umount -l /usr 2>/dev/null || true;'* ]]
+  [[ "$stop" == *"; lvm vgchange -an lvm 2>/dev/null || true'" ]]
+  h="${stop%%umount /var/home*}"; v="${stop%%umount -l /var/lib/yubiOS/oci*}"; g="${stop%%lvm vgchange -an*}"
+  [ "${#h}" -lt "${#v}" ] && [ "${#v}" -lt "${#g}" ]
+  # the unit never orders itself against the display manager
+  refute grep -qE 'gdm\.service|display-manager\.service' "$OVL_UNIT"
+  grep -qx 'ExecStart=/usr/lib/yubiOS/ab-etc-merge.sh' "$OVL_UNIT"
+  grep -qx 'ConditionPathExists=/dev/mapper/crypt' "$OVL_UNIT"
+}
+
+@test "Wave 2B: journald drop-in caps the persistent and runtime journal so p2 never fills" {
+  J="$(resolve usr/lib/systemd/journald.conf.d/yubiOS-journal.conf)"
+  [ -f "$J" ]
+  [ "$(head -n1 "$J")" = '# SPDX-License-Identifier: LGPL-2.1-or-later' ]
+  grep -qx '\[Journal\]' "$J"
+  grep -qx 'SystemMaxUse=128M' "$J"
+  grep -qx 'SystemKeepFree=512M' "$J"
+  grep -qx 'RuntimeMaxUse=64M' "$J"
+  # only [Journal] keys, no Storage= override (persistent stays the default)
+  run grep -vE '^(#.*|\[Journal\]|SystemMaxUse=128M|SystemKeepFree=512M|RuntimeMaxUse=64M|)$' "$J"
+  [ "$status" -ne 0 ]
+}
+
 # ── F4: bootloader-update.service mask ───────────────────────────────────────
 
 @test "F4: bootloader-update.service is masked in /usr/lib and /etc in Containerfile and Containerfile.dev" {
