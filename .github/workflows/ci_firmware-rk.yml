@@ -135,7 +135,7 @@ jobs:
       credentials:
         username: 0mniteck42
         password: ${{ secrets.DOCKER }}
-      image: docker://dhi.io/debian-base@sha256:d372d0778e3edf15cf6db8d8ff1c3e81e5a527361e961dabeb74fd56245e87ba # trixie-debian13-dev — auto-resolves to ${{ matrix.arch }}
+      image: docker://dhi.io/debian-base@sha256:7771fbda3978473c89a37d7da1b04adb4cb7699a2c1dc2edd0817aa47855725b # trixie-debian13-dev — auto-resolves to ${{ matrix.arch }}
     env:
       EDK2_REPO: https://github.com/yubi-OS/edk2.git
       EDK2_PLATFORMS_REPO: https://github.com/yubi-OS/edk2-platforms.git
@@ -455,7 +455,7 @@ jobs:
       credentials:
         username: 0mniteck42
         password: ${{ secrets.DOCKER }}
-      image: docker://dhi.io/debian-base@sha256:d372d0778e3edf15cf6db8d8ff1c3e81e5a527361e961dabeb74fd56245e87ba # trixie-debian13-dev — auto-resolves to ${{ matrix.arch }}
+      image: docker://dhi.io/debian-base@sha256:7771fbda3978473c89a37d7da1b04adb4cb7699a2c1dc2edd0817aa47855725b # trixie-debian13-dev — auto-resolves to ${{ matrix.arch }}
     steps:
       - name: Install git for checkout and reproducibility
         run: |
@@ -1295,7 +1295,7 @@ jobs:
       credentials:
         username: 0mniteck42
         password: ${{ secrets.DOCKER }}
-      image: docker://dhi.io/debian-base@sha256:d372d0778e3edf15cf6db8d8ff1c3e81e5a527361e961dabeb74fd56245e87ba # trixie-debian13-dev
+      image: docker://dhi.io/debian-base@sha256:7771fbda3978473c89a37d7da1b04adb4cb7699a2c1dc2edd0817aa47855725b # trixie-debian13-dev
     steps:
       - name: Install git for checkout and reproducibility
         run: |
@@ -1374,7 +1374,7 @@ jobs:
       credentials:
         username: 0mniteck42
         password: ${{ secrets.DOCKER }}
-      image: docker://dhi.io/debian-base@sha256:d372d0778e3edf15cf6db8d8ff1c3e81e5a527361e961dabeb74fd56245e87ba # trixie-debian13-dev — auto-resolves to ${{ matrix.arch }}
+      image: docker://dhi.io/debian-base@sha256:7771fbda3978473c89a37d7da1b04adb4cb7699a2c1dc2edd0817aa47855725b # trixie-debian13-dev — auto-resolves to ${{ matrix.arch }}
     env:
       BOOT_TIMEOUT: '180'
     steps:
@@ -1559,7 +1559,7 @@ jobs:
       credentials:
         username: 0mniteck42
         password: ${{ secrets.DOCKER }}
-      image: docker://dhi.io/debian-base@sha256:d372d0778e3edf15cf6db8d8ff1c3e81e5a527361e961dabeb74fd56245e87ba # trixie-debian13-dev
+      image: docker://dhi.io/debian-base@sha256:7771fbda3978473c89a37d7da1b04adb4cb7699a2c1dc2edd0817aa47855725b # trixie-debian13-dev
     strategy:
       fail-fast: false
       matrix:
