@@ -30,7 +30,9 @@
 #     root fs ext4 LABEL=yubiOS-root; ESP carries KEY_STAGING=owner-setup-mode,
 #     no *.auth/*.esl/*.key/*.crt/*.cer/*.der/*.pem/*.p12, no entry under
 #     loader/keys/ (systemd-boot auto-enroll content), no PEM blocks, no 'YUBIOS Test Slot 9a' (the
-#     SIGNKEY=test slot 9a cert) anywhere on the ESP; root carries no
+#     SIGNKEY=test slot 9a cert) anywhere on the ESP outside the Authenticode
+#     signature table of a CI-signed PE (that table holds the signer cert by
+#     design and enroll-sb.sh re-signs with the owner key); root carries no
 #     /etc/yubiOS/.dev-image, /usr/lib/yubiOS/.dev-image or /etc/yubiOS/dev-mode.
 #   runtime (in-guest probe)
 #     SetupMode=1 and SecureBoot=0 from efivars; dev_mode=absent (.dev-image
@@ -67,7 +69,7 @@ while [ $# -gt 0 ]; do
     --manifest) MANIFEST="${2:-}"; shift 2 ;;
     --work) WORK="${2:-}"; shift 2 ;;
     --timeout) BOOT_TIMEOUT="${2:-}"; shift 2 ;;
-    -h|--help) sed -n '2,56p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,58p' "$0"; exit 0 ;;
     *) printf 'usage error: unknown argument %s\n' "$1" >&2; exit 2 ;;
   esac
 done
@@ -180,9 +182,67 @@ fi
 if grep -rlaF -e '-----BEGIN' "$ESP" | grep -q .; then
   die "ESP carries a PEM block: $(grep -rlaF -e '-----BEGIN' "$ESP" | tr '\n' ' ')"
 fi
-if grep -rlaF 'YUBIOS Test Slot 9a' "$ESP" | grep -q .; then
-  die "ESP carries the SIGNKEY=test slot 9a certificate: $(grep -rlaF 'YUBIOS Test Slot 9a' "$ESP" | tr '\n' ' ')"
-fi
+# Every CI-signed PE on the ESP embeds its signer certificate (the image db.crt,
+# CN=YUBIOS Test Slot 9a under SIGNKEY=test) in its Authenticode WIN_CERTIFICATE
+# table, PE data directory 4. That table is the signature that sbverify checked
+# and that enroll-sb.sh replaces with the owner's slot 9a signature, so the scan
+# skips it and fails on the slot 9a CN in any other byte range of any ESP file.
+slot9a="$(python3 - "$ESP" <<'PY'
+import os
+import struct
+import sys
+
+NEEDLE = b"YUBIOS Test Slot 9a"
+root = sys.argv[1]
+
+
+def cert_table(b):
+    """Return the (start, end) byte range of the Authenticode table, or None."""
+    if len(b) < 0x40 or b[:2] != b"MZ":
+        return None
+    pe = struct.unpack_from("<I", b, 0x3C)[0]
+    if pe + 24 > len(b) or b[pe:pe + 4] != b"PE\0\0":
+        return None
+    opt = pe + 24
+    magic = struct.unpack_from("<H", b, opt)[0]
+    if magic == 0x10B:
+        dd = opt + 96
+    elif magic == 0x20B:
+        dd = opt + 112
+    else:
+        return None
+    if dd + 40 > len(b) or struct.unpack_from("<I", b, dd - 4)[0] < 5:
+        return None
+    off, size = struct.unpack_from("<II", b, dd + 32)
+    if size == 0 or off + size > len(b):
+        return None
+    return off, off + size
+
+
+for dirpath, _dirs, names in sorted(os.walk(root)):
+    for name in sorted(names):
+        path = os.path.join(dirpath, name)
+        rel = os.path.relpath(path, root)
+        with open(path, "rb") as f:
+            b = f.read()
+        hits = []
+        i = b.find(NEEDLE)
+        while i != -1:
+            hits.append(i)
+            i = b.find(NEEDLE, i + 1)
+        if not hits:
+            continue
+        table = cert_table(b)
+        outside = [h for h in hits if not (table and table[0] <= h < table[1])]
+        if outside:
+            print(f"STAGED {rel} offsets={','.join(map(str, outside))}")
+        else:
+            print(f"SIGNER {rel} authenticode_table={table[0]}+{table[1] - table[0]} hits={len(hits)}")
+PY
+)" || die "slot 9a certificate scan of the ESP failed"
+printf '%s\n' "$slot9a" | sed -n 's/^SIGNER /note: slot 9a CN only inside the Authenticode signature: /p' >> "$EVID/offline-audit.txt"
+staged="$(printf '%s\n' "$slot9a" | sed -n 's/^STAGED //p')"
+[ -z "$staged" ] || die "ESP carries the SIGNKEY=test slot 9a certificate outside an Authenticode signature: $(echo "$staged" | tr '\n' ' ')"
 if [ -f "$ESP/loader/loader.conf" ]; then
   { echo "--- loader/loader.conf"; cat "$ESP/loader/loader.conf"; } >> "$EVID/offline-audit.txt"
   if grep -Eq '^[[:space:]]*secure-boot-enroll[[:space:]]+(force|manual|if-safe)' "$ESP/loader/loader.conf"; then
@@ -194,7 +254,7 @@ if command -v sbverify >/dev/null 2>&1; then
     { echo "--- sbverify --list ${efi#"$ESP"/}"; sbverify --list "$efi" 2>&1 | sed -n '1,12p'; } >> "$EVID/offline-audit.txt" || true
   done < <(find "$ESP/EFI" -type f -iname '*.efi' -print0)
 fi
-echo "PASS esp: KEY_STAGING=owner-setup-mode, no PK/KEK/db payloads, no key material, no loader/keys content, no SIGNKEY=test slot 9a cert"
+echo "PASS esp: KEY_STAGING=owner-setup-mode, no PK/KEK/db payloads, no key material, no loader/keys content, no SIGNKEY=test slot 9a cert outside Authenticode signatures"
 umount "$ESP"
 
 mount -o ro,noload "${LOOP}p2" "$WORK/mnt/root" 2>/dev/null || mount -o ro "${LOOP}p2" "$WORK/mnt/root"
