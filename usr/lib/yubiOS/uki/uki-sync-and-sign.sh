@@ -23,6 +23,19 @@
 #     points at another existing UKI, so the A/B rollback entry survives.
 #   * --check is detect-only (no PIN, no touch): prints UKI_RESIGN_PENDING lines
 #     and exits 10 when an entry's UKI is not owner-signed (used by the .path unit).
+#
+# ADR-039 (boot counting + A/B fallback):
+#   * The real vfat ESP (p1) is mounted at /run/yubiOS/efi on booted hardware;
+#     /boot is the ext4 /sysroot/boot (p2) and only /boot/EFI is bound to the ESP,
+#     so /boot/loader/entries never sees bootc's loader/entries.staged/. Without
+#     an explicit --esp / YUBIOS_ESP_DIR / ESP_DIR / YUBIOS_ESP the ESP is looked
+#     up as /run/yubiOS/efi, /efi, /boot/efi, /boot (first one holding EFI/).
+#   * --check and --resign-entries cover loader/entries/*.conf AND
+#     loader/entries.staged/*.conf (bootc upgrade/switch writes the staged BLS
+#     pair there until bootc-finalize-staged.service swaps it in at shutdown).
+#   * After every local OCI commit, prune_local_oci_repo deletes blobs that
+#     index.json no longer references and bootc_composefs-*.efi copies that are
+#     neither current nor named by a BLS entry. Temp build files go on exit.
 
 set -euo pipefail
 
@@ -34,7 +47,10 @@ REASON="manual"
 KVER=""
 KERNEL_IMAGE=""
 FROM_SIGNED_ESP=0
-ESP="${YUBIOS_ESP:-/efi}"
+ESP="${YUBIOS_ESP_DIR:-${ESP_DIR:-${YUBIOS_ESP:-}}}"
+ESP_EXPLICIT=0
+[ -n "$ESP" ] && ESP_EXPLICIT=1
+BOOT_ENTRIES_DIR="${YUBIOS_BOOT_ENTRIES_DIR:-/boot/loader/entries}"
 CHECK_ONLY=0
 RESIGN_ENTRIES_ONLY=0
 ARCH="${YUBIOS_ARCH:-$(uname -m)}"
@@ -52,7 +68,7 @@ while [ "$#" -gt 0 ]; do
     --kver) KVER="${2:-}"; shift 2 ;;
     --kernel-image) KERNEL_IMAGE="${2:-}"; shift 2 ;;
     --from-signed-esp) FROM_SIGNED_ESP=1; shift ;;
-    --esp) ESP="${2:-/efi}"; shift 2 ;;
+    --esp) ESP="${2:-/efi}"; ESP_EXPLICIT=1; shift 2 ;;
     --keydir) KEYDIR="${2:-/var/lib/yubiOS/secureboot}"; shift 2 ;;
     --oci-dir) OCI_DIR="${2:-/var/lib/yubiOS/oci}"; shift 2 ;;
     --check) CHECK_ONLY=1; shift ;;
@@ -68,9 +84,30 @@ while [ "$#" -gt 0 ]; do
   esac
 done
 
-for _esp_cand in "$ESP" /boot/efi /boot; do
+# Explicit ESP (caller, unit tests): keep the historical /boot/efi, /boot fallback.
+# Auto-detect: the real vfat ESP at /run/yubiOS/efi wins over the /boot bind view.
+if [ "$ESP_EXPLICIT" = 1 ]; then
+  _esp_cands=("$ESP" /boot/efi /boot)
+else
+  _esp_cands=(/run/yubiOS/efi /efi /boot/efi /boot)
+  ESP=/efi
+fi
+for _esp_cand in "${_esp_cands[@]}"; do
   if [ -d "$_esp_cand/EFI" ]; then ESP="$_esp_cand"; break; fi
 done
+unset _esp_cands _esp_cand
+
+# Temp files (UKI build, OCI stage tree, config/manifest scratch) are removed on
+# every exit path, including a failed sign or an interrupted commit.
+TMP_PATHS=()
+cleanup_tmp_paths() {
+  local t
+  for t in ${TMP_PATHS[@]+"${TMP_PATHS[@]}"}; do
+    [ -n "$t" ] && rm -rf -- "$t"
+  done
+  return 0
+}
+trap cleanup_tmp_paths EXIT
 
 PKCS11_LIB="${YUBIOS_PKCS11_LIB:-}"
 if [ -z "$PKCS11_LIB" ] || [ ! -e "$PKCS11_LIB" ]; then
@@ -418,6 +455,7 @@ commit_to_local_oci_repo() {
   #   usr/lib/yubiOS/uki/yubios.efi
   local stage_tree
   stage_tree="$(mktemp -d "$OCI_DIR/.stage-XXXXXX")"
+  TMP_PATHS+=("$stage_tree" "$OCI_DIR/.config-tmp.json" "$OCI_DIR/.manifest-tmp.json")
   mkdir -p "$stage_tree/boot/EFI/Linux/bootc" "$stage_tree/usr/lib/yubiOS/uki"
   cp -f "$signed_uki" "$stage_tree/boot/EFI/Linux/${kver}.efi"
   cp -f "$signed_uki" "$stage_tree/boot/EFI/Linux/bootc/bootc_composefs-${cfs_digest}.efi"
@@ -474,12 +512,114 @@ EOF_IDX
 EOF_LAST
 
   yubiOS_log "Committed signed UKI to local composefs OCI repository: oci:${OCI_DIR}:yubios-local:latest (manifest sha256:${man_sha}, composefs=${cfs_digest})"
+  prune_local_oci_repo "$cfs_digest"
 }
 
-# BLS entries that reference a UKI path ("uki" or "efi" key), one "<conf>\t<path>" per line.
+# BLS entry directories: the ESP's live and staged entries, plus /boot's entries
+# when that is a separate directory (ext4 /sysroot/boot on yubiOS hardware).
+bls_entry_dirs() {
+  printf '%s\n' "$ESP/loader/entries" "$ESP/loader/entries.staged"
+  if [ -d "$BOOT_ENTRIES_DIR" ] && [ "$(readlink -f "$BOOT_ENTRIES_DIR")" != "$(readlink -f "$ESP/loader/entries")" ]; then
+    printf '%s\n' "$BOOT_ENTRIES_DIR"
+  fi
+}
+
+# Composefs digests named by any BLS entry (uki/efi path or composefs= option).
+referenced_cfs_digests() {
+  local d conf
+  while IFS= read -r d; do
+    for conf in "$d"/*.conf; do
+      [ -f "$conf" ] || continue
+      grep -oE 'bootc_composefs-[0-9A-Za-z]+\.efi' "$conf" | sed -e 's/^bootc_composefs-//' -e 's/\.efi$//' || true
+      grep -oE '(^|[[:space:]])composefs=\??[0-9A-Fa-f]+' "$conf" | sed -E 's/.*composefs=\??//' || true
+    done
+  done < <(bls_entry_dirs)
+  return 0
+}
+
+# Keep-set for blobs/sha256: every manifest index.json names, plus its config and
+# layers. Prints one hex digest per line.
+oci_referenced_blobs() {
+  local idx="$OCI_DIR/index.json"
+  [ -f "$idx" ] || return 1
+  if command -v python3 >/dev/null 2>&1; then
+    PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 python3 - "$OCI_DIR" <<'PY_KEEP'
+import json, os, sys
+root = sys.argv[1]
+blobs = os.path.join(root, "blobs", "sha256")
+keep = set()
+def hexd(d):
+    return d.split(":", 1)[1] if isinstance(d, str) and d.startswith("sha256:") else None
+idx = json.load(open(os.path.join(root, "index.json")))
+for m in idx.get("manifests", []):
+    h = hexd(m.get("digest"))
+    if not h:
+        continue
+    keep.add(h)
+    p = os.path.join(blobs, h)
+    if not os.path.isfile(p):
+        continue
+    man = json.load(open(p))
+    c = hexd((man.get("config") or {}).get("digest"))
+    if c:
+        keep.add(c)
+    for layer in man.get("layers") or []:
+        h2 = hexd(layer.get("digest"))
+        if h2:
+            keep.add(h2)
+for h in sorted(keep):
+    print(h)
+PY_KEEP
+    return $?
+  fi
+  if command -v jq >/dev/null 2>&1; then
+    local m
+    for m in $(jq -r '.manifests[].digest' "$idx" | sed 's/^sha256://'); do
+      printf '%s\n' "$m"
+      [ -f "$OCI_DIR/blobs/sha256/$m" ] || continue
+      jq -r '.config.digest, .layers[].digest' "$OCI_DIR/blobs/sha256/$m" | sed 's/^sha256://'
+    done
+    return 0
+  fi
+  return 1
+}
+
+# Garbage-collect the local OCI repository after a commit (ADR-039): drop blobs no
+# manifest in index.json references and bootc_composefs-<d>.efi copies whose <d>
+# is neither the current digest nor named by a live or staged BLS entry.
+prune_local_oci_repo() {
+  local current="$1" keep f name d removed=0
+  local -A keep_blob=() keep_cfs=()
+  if keep="$(oci_referenced_blobs)"; then
+    while IFS= read -r d; do [ -n "$d" ] && keep_blob["$d"]=1; done <<< "$keep"
+    for f in "$OCI_DIR"/blobs/sha256/*; do
+      [ -f "$f" ] || continue
+      name="$(basename "$f")"
+      [ -n "${keep_blob[$name]:-}" ] && continue
+      rm -f -- "$f"
+      removed=$((removed + 1))
+    done
+  else
+    yubiOS_log "OCI GC: neither python3 nor jq can read $OCI_DIR/index.json; blobs left as-is" >&2
+  fi
+  keep_cfs["$current"]=1
+  while IFS= read -r d; do [ -n "$d" ] && keep_cfs["$d"]=1; done < <(referenced_cfs_digests)
+  for f in "$OCI_DIR"/composefs/bootc_composefs-*.efi; do
+    [ -f "$f" ] || continue
+    name="$(basename "$f" .efi)"
+    name="${name#bootc_composefs-}"
+    [ -n "${keep_cfs[$name]:-}" ] && continue
+    rm -f -- "$f"
+    removed=$((removed + 1))
+  done
+  yubiOS_log "OCI GC: removed $removed unreferenced file(s) from $OCI_DIR"
+}
+
+# BLS entries that reference a UKI path ("uki" or "efi" key), one "<conf>\t<path>" per
+# line: live entries first, then bootc's staged pair in loader/entries.staged/.
 bls_entry_ukis() {
   local conf p
-  for conf in "$ESP"/loader/entries/*.conf; do
+  for conf in "$ESP"/loader/entries/*.conf "$ESP"/loader/entries.staged/*.conf; do
     [ -f "$conf" ] || continue
     p="$(awk '$1 == "uki" || $1 == "efi" {print $2; exit}' "$conf")"
     [ -n "$p" ] && printf '%s\t%s\n' "$conf" "$p"
@@ -565,11 +705,15 @@ EOF_BLS
 # re-sign each pending UKI in place (attended: PIN + touch).
 check_or_resign_entry_ukis() {
   local mode="$1" conf path f pending=0 digest
+  local -A seen=()
   [ -f "$KEYDIR/db.crt" ] || { [ "$mode" = check ] && return 0; yubiOS_log "db.crt missing; nothing to re-sign" >&2; return 1; }
   while IFS=$'\t' read -r conf path; do
     [ -n "$conf" ] || continue
     f="$ESP$path"
     [ -f "$f" ] || continue
+    # A staged entry and a live entry can name the same UKI: handle it once.
+    [ -n "${seen[$f]:-}" ] && continue
+    seen["$f"]=1
     owner_verifies "$f" && continue
     pending=$((pending + 1))
     digest="$(basename "$f" .efi)"
@@ -629,6 +773,7 @@ main() {
   mkdir -p "$OCI_DIR"
   local staged_uki
   staged_uki="$(mktemp "$OCI_DIR/.uki-build-XXXXXX.efi")"
+  TMP_PATHS+=("$staged_uki")
   local cfs_digest
   cfs_digest="$(resolve_composefs_digest "")"
 

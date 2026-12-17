@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
+# ADR-039: shutdown-time boot-counter arming and owner-signature guard.
+# Ordered Before=bootc-finalize-staged.service at start, so at shutdown systemd
+# stops bootc-finalize-staged.service first (loader/entries.staged/ swapped into
+# loader/entries/) and runs ExecStop= after it.
+[Unit]
+Description=yubiOS boot-counter arming for the staged bootc deployment
+Documentation=https://github.com/yubi-OS/yubiOS/blob/main/docs/ADR.md
+DefaultDependencies=no
+After=local-fs.target yubiOS-ostree-composefs-sync.service
+Before=bootc-finalize-staged.service shutdown.target
+Conflicts=shutdown.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/true
+ExecStop=/usr/lib/yubiOS/bootcount-finalize.sh
+TimeoutStopSec=2min
+StandardOutput=journal+console
+
+[Install]
+WantedBy=multi-user.target

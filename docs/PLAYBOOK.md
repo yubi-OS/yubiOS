@@ -99,8 +99,9 @@ Sector 32768+  : GPT Partition Table
   ├─ p1 (512M) : EFI System Partition (vfat, label EFI, mounted at /run/yubiOS/efi with /EFI bind-mounted at /boot/EFI)
   │              ├─ /EFI/BOOT/BOOTAA64.EFI & /EFI/systemd/systemd-bootaa64.efi
   │              ├─ /EFI/Linux/bootc/bootc_composefs-<digest>.efi (Type2 UKI with .splash BMP)
-  │              └─ /loader/entries/bootc_yubios-45-1.conf
-  ├─ p2 (8G)   : yubiOS-root (ext4 -O verity,^has_journal, mounted at /sysroot)
+  │              ├─ /loader/entries/bootc_fedora-45-1.conf (+N boot counter while on trial)
+  │              └─ /loader/entries.staged/ (bootc staged pair until shutdown finalize)
+  ├─ p2 (16G)  : yubiOS-root (ext4 -O verity -J size=64 -m 1, mounted at /sysroot)
   │              ├─ /sysroot/composefs/images/<digest> (composefs EROFS + fs-verity objects)
   │              ├─ /sysroot/boot/loader -> loader.1 (ext4 symlink for libostree + ostree-1.conf)
   │              └─ /sysroot/ostree/repo & /sysroot/ostree/deploy/default/deploy/<csum>.0
@@ -128,12 +129,13 @@ On first boot (when `/var/lib/yubiOS/.enrolled` is absent and `yubiOS-chipsec-fi
    - Allocates partition `p3` (`100%` of remaining disk space), formats it as LUKS2 (`crypt`), and creates LVM VG `lvm` with logical volumes:
      - `usr_a` (`1%VG`, `ext4 -O verity`)
      - `usr_b` (`1%VG`, `ext4 -O verity`)
-     - `yubios-root` (`96%VG`, `btrfs`)
+     - `yubios-var` (`12%VG`, `ext4`): `/var/lib/yubiOS/oci` and `/var/lib/containers`
+     - `yubios-root` (rest of the VG, `ext4`)
      - `2%VG` unallocated reserve
    - Enrolls an offline recovery key and the physical U2F/HSM FIDO2 `hmac-secret` token (`systemd-cryptenroll --fido2-device=auto --fido2-with-client-pin=yes --fido2-with-user-presence=yes`).
    - Starts `yubiOS-lvm-usr-overlay.service`, mounting the 3-way OverlayFS (`lowerdir=/run/yubiOS/ab/usr-b/lower:/run/yubiOS/ab/usr-base,upperdir=/run/yubiOS/ab/usr-a/upper,workdir=/run/yubiOS/ab/usr-a/work`) directly onto `/usr` and `/dev/lvm/yubios-root` onto `/var/home`.
 3. **Step 3/5 — Per-User Encrypted Home (`usr/lib/yubiOS/enroll-homed.sh`):**
-   - Creates `/var/home/<user>.home` (`btrfs` inside LUKS2) unlocked by the user's U2F/HSM FIDO2 credential via `homectl create`.
+   - Creates `/var/home/<user>.home` (`ext4` inside LUKS2), opened with the user's U2F/HSM FIDO2 credential, via `homectl create`.
 4. **Step 4/5 — OpenSSH Resident Key (`usr/lib/yubiOS/enroll-ssh.sh`):**
    - Mints a discoverable `ed25519-sk` resident key (`-O resident -O verify-required -O application=ssh:yubiOS`) on the U2F/HSM.
 5. **Step 5/5 — PAM U2F (`usr/lib/yubiOS/enroll-pam.sh`):**
@@ -169,7 +171,8 @@ yubiOS-enroll (enroll-sb.sh) ─┘   yubiOS-uki-resign.path / .service
                           1. Build Type2 UKI with .splash BMP (ukify / bootc container ukify)
                           2. Sign with U2F/HSM PIV slot 9a db key (systemd-sbsign + sbverify)
                           3. Commit to local OCI layout (/var/lib/yubiOS/oci:yubios-local:latest)
-                          4. Deploy signed UKI + Type2 BLSConfig to ESP (/boot/EFI/Linux/bootc/)
+                          4. Deploy signed UKI + Type2 BLSConfig to ESP (/run/yubiOS/efi, also seen at /boot/EFI)
+                          5. --check / --resign-entries cover loader/entries/ and loader/entries.staged/
 ```
 
 ### Day-2 Commands
@@ -187,10 +190,32 @@ bootc upgrade
 # Manually trigger UKI re-build, U2F/HSM slot 9a signing, and local OCI commit
 yubiOS-uki-sync --reason manual-upgrade
 
-# Inspect the local composefs OCI repository (/var/lib/yubiOS/oci)
+# Inspect the local composefs OCI repository (/var/lib/yubiOS/oci; unreferenced blobs and UKI copies are pruned after each commit)
 cat /var/lib/yubiOS/oci/last-deployed.json
 cat /var/lib/yubiOS/oci/index.json
 ```
+
+### Automatic A/B Fallback ([ADR-039](ADR.md))
+
+`yubiOS-upgrade upgrade` stages the new deployment, re-signs its UKI with slot `9a`, and arms the staged BLS entry with three boot tries once the staged and rollback UKIs both verify:
+
+```text
+bootc upgrade -> ESP/loader/entries.staged/bootc_fedora-45-1.conf (new) + -0.conf (current)
+yubiOS-upgrade re-sign + verify_pair -> bootc_fedora-45-1+3.conf
+shutdown: bootc-finalize-staged swaps entries.staged -> entries, then
+          yubiOS-bootcount-finalize (arms +3, or demotes an un-resigned staged UKI)
+boot 1..3: U-Boot renames +3 -> +2-1 -> +1-2 -> +0-3 on the FAT ESP
+healthy:   yubiOS-boot-health blesses the entry (+N suffix removed)
+unhealthy: reboot; an exhausted +0-3 entry falls back to the owner-signed rollback
+```
+
+```bash
+sudo yubiOS-upgrade status    # signers (staged entries as staged/<name>) and bootcount=blessed|+N|+L-D|exhausted
+sudo yubiOS-upgrade verify    # UPGRADE_BOOT_OK, or UPGRADE_BOOT_ROLLED_BACK ... auto_fallback=yes
+journalctl -b -u yubiOS-boot-health.service    # BOOT_HEALTH_OK / BOOT_HEALTH_WARN / BOOT_HEALTH_FAIL_REBOOT
+```
+
+A kernel or initramfs panic reboots after 10 s (`panic=10`), and after switch-root PID 1 pets the `dw_wdt` hardware watchdog (`RuntimeWatchdogSec=30s`), so a hung trial boot also returns to the boot counter.
 
 ---
 

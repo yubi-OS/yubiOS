@@ -9,6 +9,9 @@ kargs = [
   "root=LABEL=yubiOS-root",
   "rw",
   "fsck.repair=yes",
+  # ADR-039: a kernel or initramfs panic reboots after 10 s (the kernel default
+  # CONFIG_PANIC_TIMEOUT=0 hangs forever), so the BLS boot counter can fall back.
+  "panic=10",
   # Disable SELinux enforcing on the composefs rootfs (yubiOS enforces BPF-LSM
   # RestrictFileSystems= and systemd service sandboxing; container builds on
   # Ubuntu runners and `bootc install --disable-selinux` do not write SELinux
