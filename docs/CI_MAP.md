@@ -200,7 +200,14 @@ Bake-driven from `yubiOS-bake.hcl`:
 - `ci_mkosi-installer.yml` — mkosi disk image + signed-UKI verification +
   ARM64 reproducibility proof (amd64 + arm64 primary + arm64-repro rebuild) +
   installer artifact. Bake `installer` and, new since 2026-10-06, `yubios-uki`
-  (`uki-<sha>-<arch>` tags). Publishes `installer[-sha]`.
+  (`uki-<sha>-<arch>` tags). Publishes `installer[-sha]`. Both per-arch tags
+  (`installer-<sha>-<arch>`, `uki-<sha>-<arch>`) are pushed by this workflow's
+  own `installer-publish` job, only on `workflow_dispatch` with
+  `Docker_push=true`; `yubiOS-ci.yml` never pushes them. The mkosi tools tree
+  uses Debian `unstable` (`--tools-tree-release unstable`, Stage 1B) because
+  `dnf` left Debian `testing`. `board-matrix` + `board-images` (OMN-213,
+  ADR-036) build owner-setup-mode flashable media from `:latest`, and
+  `release-assets` signs and attaches them when `release_tag` is set.
 - `ci_build-test-fixtures.yml` — builds and optionally pushes the test-fixture
   image tags consumed by other workflows (`tag` default `v1`, immutable by
   convention; `push` input defaults true on dispatch; 15-min timeout). Not a
@@ -302,6 +309,9 @@ an alias of `vms`, sharing one case arm in ci.yml):
 - `ci_test_sealed-uki-vm.yml` — sealed-UKI Secure Boot VM e2e (PR #155 green at
   V83); the only `workflow_call`-callable workflow in the repo (3 jobs incl.
   negative tamper tests; 30/60/60-min timeouts) and also directly dispatchable.
+  Since Stage 1B both arches prove Secure Boot with a positive/foreign-db
+  differential, so quiet production UKIs (`splash quiet`, no `console=`) are
+  judged by execution and refusal markers, not by console text.
 - `ci_test-ftpm-tpm0.yml` — fTPM `/dev/tpm0` guest verify against the published
   QEMU ARM64 firmware (OMN-96); Stage B (in-guest Linux payload) opt-in via
   `ftpm_linux_payload`; 10-min timeout. Moved here from `tests`.
@@ -313,7 +323,9 @@ an alias of `vms`, sharing one case arm in ci.yml):
   `tests`.
 - `ci_test_bootc-filesystem.yml` — bootc install-to-filesystem on a disposable
   GPT disk: strict fs-verity composefs proof, EROFS metadata validation,
-  unsealed BLS classification, omitted `root=` (now 9 steps, 60-min timeout).
+  Type2 UKI BLSConfig classification; the only `root=` allowed in the UKI
+  `.cmdline` is kargs.d's `root=LABEL=yubiOS-root`, checked against the target
+  partition label (Stage 1B; 9 steps, 60-min timeout).
   Moved here from `tests`.
 - `ci_test-uki-local-oci-vm.yml` — **new**: ADR-034 / OMN-191 end-to-end.
   `lint-and-unit` (shellcheck, `bash -n`, Bats `test-uki-sync-and-sign.bats` +
@@ -859,7 +871,10 @@ user-scoped `hardened` builders.
 Every `.yml` file in the repo, generated from the main tree at `8157d4e6`
 (trigger labels condensed; "ext inputs" counts non-`ci_*` workflow_dispatch
 inputs; "jobs" counts declared jobs; "blob" is the short git blob SHA at
-`8157d4e6`). 44 rows: 43 workflows + 1 non-workflow; 101 jobs total.
+`8157d4e6`). 44 rows: 43 workflows + 1 non-workflow; 104 jobs total. The
+`ci_mkosi-installer.yml`, `ci_test_bootc-filesystem.yml` and
+`ci_test_sealed-uki-vm.yml` rows were refreshed at the Stage 1B CI-gates merge
+(2026-12-17); their blob and size are post-merge values.
 
 | File | Workflow name | Kind | Triggers | ext inputs | jobs | blob |
 |---|---|---|---|---|---|---|
@@ -884,7 +899,7 @@ inputs; "jobs" counts declared jobs; "blob" is the short git blob SHA at
 | `.github/workflows/ci_fork_optee-os.yml` | ci_fork_optee_os | workflow | workflow_dispatch | 1 | 2 | `a778b593` |
 | `.github/workflows/ci_fork_u-boot.yml` | ci_fork_u-boot | workflow | workflow_dispatch | 1 | 2 | `9501e2eb` |
 | `.github/workflows/ci_input-shape.yml` | ci_input-shape | workflow | workflow_dispatch + schedule + pull_request (paths) | 1 | 1 | `8cf57f51` |
-| `.github/workflows/ci_mkosi-installer.yml` | yubiOS mkosi-installer | workflow | workflow_dispatch | 2 | 6 | `e61fbc63` |
+| `.github/workflows/ci_mkosi-installer.yml` | yubiOS mkosi-installer | workflow | workflow_dispatch | 4 | 9 | `74934f45` |
 | `.github/workflows/ci_package-floor.yml` | ci_package-floor | workflow | workflow_dispatch + schedule + pull_request (paths) | 1 | 1 | `90573e80` |
 | `.github/workflows/ci_test-bootc-lifecycle.yml` | ci_test-bootc-lifecycle | workflow | workflow_dispatch + schedule + pull_request (paths) | 4 | 2 | `2616be51` |
 | `.github/workflows/ci_test-fedora-bootc-arm64-pull.yml` | yubiOS fedora-bootc arm64 pull integrity (OMN-139) | workflow | workflow_dispatch | 1 | 1 | `75235181` |
@@ -893,10 +908,10 @@ inputs; "jobs" counts declared jobs; "blob" is the short git blob SHA at
 | `.github/workflows/ci_test-uki-local-oci-vm.yml` | yubiOS UKI Re-Sign & Local Composefs OCI VM e2e (ADR-034, swu2f) | workflow | workflow_dispatch | 2 | 2 | `ad4ffe63` |
 | `.github/workflows/ci_test-vgpu-vm.yml` | yubiOS vGPU VM e2e (tests/vm) | workflow | workflow_dispatch | 6 | 3 | `cc9e935c` |
 | `.github/workflows/ci_test-vm.yml` | yubiOS VM e2e (tests/vm) | workflow | workflow_dispatch | 6 | 3 | `f0ee6d0c` |
-| `.github/workflows/ci_test_bootc-filesystem.yml` | TEST - bootc to-filesystem install e2e | workflow | workflow_dispatch | 1 | 2 | `98e5ba80` |
+| `.github/workflows/ci_test_bootc-filesystem.yml` | TEST - bootc to-filesystem install e2e | workflow | workflow_dispatch | 1 | 2 | `172d926d` |
 | `.github/workflows/ci_test_pq_tls_verify.yml` | TEST - PQ hybrid TLS verification (ADR-025) | workflow | workflow_dispatch | 0 | 2 | `688fe462` |
 | `.github/workflows/ci_test_rootless-docker.yml` | TEST - Rootless Docker bootstrap validation | workflow | workflow_dispatch | 0 | 2 | `c27bee80` |
-| `.github/workflows/ci_test_sealed-uki-vm.yml` | TEST - sealed UKI Secure Boot VM e2e | workflow | workflow_dispatch + workflow_call | 1 | 3 | `85655c07` |
+| `.github/workflows/ci_test_sealed-uki-vm.yml` | TEST - sealed UKI Secure Boot VM e2e | workflow | workflow_dispatch + workflow_call | 1 | 3 | `d0b915dd` |
 | `.github/workflows/ci_test_uki-composefs-matrix.yml` | TEST - UKI & Sealed Composefs Reproducibility Matrix (10 Paths) | workflow | workflow_dispatch | 1 | 1 | `2062bb9e` |
 | `.github/workflows/ci_token-audit.yml` | ci_token-audit | workflow | workflow_dispatch + schedule + pull_request (paths) | 1 | 1 | `e747dd66` |
 | `.github/workflows/diag_sign-matrix.yml` | DIAG - UKI signing matrix (10 variants) | workflow | workflow_dispatch (no inputs) | 0 | 1 | `7109c30a` |
@@ -997,7 +1012,7 @@ Triggers: workflow_dispatch · schedule · pull_request (paths). Jobs (1): `vali
 
 #### `.github/workflows/ci_mkosi-installer.yml` — yubiOS mkosi-installer
 
-Triggers: workflow_dispatch. Jobs (6): `build` (14 steps), `installer-reproducibility` (8 steps), `installer-publish` (10 steps), `merge-manifest` (8 steps), `verify-attest` (4 steps), `ci-callback` (1 steps). Runner(s): ${{ matrix.runner }}; ubuntu-26.04. Blob `e61fbc63`, 52,492 B.
+Triggers: workflow_dispatch. Jobs (9): `build` (14 steps), `installer-reproducibility` (8 steps), `installer-publish` (10 steps), `merge-manifest` (8 steps), `verify-attest` (4 steps), `board-matrix` (1 steps), `board-images` (5 steps, 150 min), `release-assets` (6 steps), `ci-callback` (1 steps). Runner(s): ${{ matrix.runner }}; ubuntu-26.04. Blob `74934f45`, 60,922 B.
 
 #### `.github/workflows/ci_package-floor.yml` — ci_package-floor
 
@@ -1033,7 +1048,7 @@ Triggers: workflow_dispatch. Jobs (3): `lint-vm-scripts` (3 steps), `vm-e2e` (24
 
 #### `.github/workflows/ci_test_bootc-filesystem.yml` — TEST - bootc to-filesystem install e2e
 
-Triggers: workflow_dispatch. Jobs (2): `install-to-filesystem` (9 steps, 60 min), `ci-callback` (1 steps). Runner(s): ${{ matrix.runner }}; ubuntu-26.04. Blob `98e5ba80`, 18,160 B.
+Triggers: workflow_dispatch. Jobs (2): `install-to-filesystem` (9 steps, 60 min), `ci-callback` (1 steps). Runner(s): ${{ matrix.runner }}; ubuntu-26.04. Blob `172d926d`, 19,198 B.
 
 #### `.github/workflows/ci_test_pq_tls_verify.yml` — TEST - PQ hybrid TLS verification (ADR-025)
 
@@ -1045,7 +1060,7 @@ Triggers: workflow_dispatch. Jobs (2): `rootless-docker` (4 steps), `ci-callback
 
 #### `.github/workflows/ci_test_sealed-uki-vm.yml` — TEST - sealed UKI Secure Boot VM e2e
 
-Triggers: workflow_dispatch · workflow_call. Jobs (3): `build-and-verify-uki` (9 steps, 30 min), `boot-secure-vm` (4 steps, 60 min), `negative-tamper-tests` (5 steps, 60 min). Runner(s): ${{ matrix.runner }}; ubuntu-26.04. Blob `85655c07`, 52,791 B.
+Triggers: workflow_dispatch · workflow_call. Jobs (3): `build-and-verify-uki` (9 steps, 30 min), `boot-secure-vm` (4 steps, 60 min), `negative-tamper-tests` (5 steps, 60 min). Runner(s): ${{ matrix.runner }}; ubuntu-26.04. Blob `d0b915dd`, 54,394 B.
 
 #### `.github/workflows/ci_test_uki-composefs-matrix.yml` — TEST - UKI & Sealed Composefs Reproducibility Matrix (10 Paths)
 

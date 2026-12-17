@@ -16,6 +16,14 @@ resolve() {
   fi
 }
 
+# Repo test helpers (tests/*.sh) are not shipped in the image. Resolve them next to
+# this suite so they are found from the repo root, from / inside the image (the
+# hardening harness mounts tests/ at /yubios-tests) and from the extracted-rootfs
+# fallback, the same way test-pinned-and-floors.bats resolves verify-package-floors.sh.
+resolve_test_helper() {
+  printf '%s/%s\n' "$(cd "${BATS_TEST_DIRNAME}/.." && pwd -P)" "$1"
+}
+
 setup() {
   SYNC_SH="$(resolve usr/lib/yubiOS/uki/uki-sync-and-sign.sh)"
   K05_SH="$(resolve usr/lib/kernel/install.d/05-rpmostree.install)"
@@ -179,7 +187,7 @@ make_ima_drivers() {
 
 @test "validate-pkcs11-uri.sh --syntax-only accepts valid RFC 7512 URI and rejects path delimiter injection" {
   local val_sh
-  val_sh="$(resolve tests/validate-pkcs11-uri.sh)"
+  val_sh="$(resolve_test_helper validate-pkcs11-uri.sh)"
   run bash "$val_sh" --syntax-only "pkcs11:manufacturer=piv_II;id=%9c;type=private" "/run/yubios/pin.txt" "/run/p11-kit/pkcs11"
   [ "$status" -eq 0 ]
   [[ "$output" == *"PASS: PKCS#11 URI syntax valid"* ]]
@@ -192,7 +200,7 @@ make_ima_drivers() {
 @test "verify-uki-signature.sh --check-cert-subject accepts yubiOS PIV cert and rejects fallback CN=mkosi" {
   rm -f "$W/bin/openssl"
   local ver_sh
-  ver_sh="$(resolve tests/verify-uki-signature.sh)"
+  ver_sh="$(resolve_test_helper verify-uki-signature.sh)"
   local good_cert="${BATS_TEST_TMPDIR}/good.pem"
   local bad_cert="${BATS_TEST_TMPDIR}/bad.pem"
   local cnf="${BATS_TEST_TMPDIR}/openssl.cnf"

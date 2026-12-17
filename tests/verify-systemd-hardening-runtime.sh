@@ -383,6 +383,8 @@ if [ "${HARDENING_SKIP_BATS:-0}" != 1 ]; then
     -v "$REPO_ROOT/mkosi.conf.d:/mkosi.conf.d:ro" \
     -v "$REPO_ROOT/PINNED.md:/PINNED.md:ro" \
     -v "$REPO_ROOT/Containerfile:/Containerfile:ro" \
+    -v "$REPO_ROOT/Containerfile.dev:/Containerfile.dev:ro" \
+    -v "$REPO_ROOT/Containerfile.assured:/Containerfile.assured:ro" \
     -v "$REPO_ROOT/yubiOS-bake.hcl:/yubiOS-bake.hcl:ro" \
     -w / \
     "$IMAGE" bash -c '

@@ -69,6 +69,8 @@ build_local_installer() {
     rm -rf inst mkosi.output mkosi.cache
     create_local_installer_signing_token
 
+    # Debian testing dropped dnf; build the tools tree from unstable, in
+    # lockstep with .github/workflows/ci_mkosi-installer.yml.
     mkosi \
         --source-date-epoch "$SOURCE_DATE_EPOCH" \
         --seed "$YUBIOS_MKOSI_SEED" \
@@ -80,6 +82,7 @@ build_local_installer() {
         --package kernel \
         --package systemd-boot-unsigned \
         --bootable yes \
+        --tools-tree-release unstable \
         --tools-tree-package softhsm2 \
         --tools-tree-package pkcs11-provider \
         --tools-tree-package distribution-gpg-keys \

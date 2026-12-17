@@ -173,6 +173,10 @@ g 'set -euo pipefail
    KVER="$(basename "$1")"
    mkdir -p "$WORK/usr-base/lib/modules/$KVER"
    cp -f "/usr/lib/modules/$KVER/vmlinuz" "$WORK/usr-base/lib/modules/$KVER/vmlinuz"
+   # A real /usr lower always carries bin/. Seed it before the overlay mounts so the
+   # Assertion 2g tamper write reaches the read-only mount check (EROFS) instead of
+   # failing path lookup with ENOENT on a missing bin/ directory.
+   mkdir -p "$WORK/usr-base/bin"
 
    mount -t overlay overlay \
      -o "lowerdir=$WORK/usr-b/lower:$WORK/usr-base,upperdir=$WORK/usr-a/upper,workdir=$WORK/usr-a/work" \
@@ -359,18 +363,22 @@ print(\"OCI repository verified:\", len(os.listdir(os.path.join(oci_dir, \"blobs
    "$TXN" --refresh-manifest
    test "$(cat "$YUBIOS_USR_UPPER_SHA256")" = "$before"
    # Same per-mount flag ab-etc-merge.sh sets in its ADR-035 block.
+   test -d "$WORK/usr-merged/bin" || { echo "FAIL: $WORK/usr-merged/bin missing; the EROFS probe would hit ENOENT" >&2; exit 1; }
    mount -o remount,bind,ro "$WORK/usr-merged"
-   findmnt -n -o OPTIONS "$WORK/usr-merged" | tr , "\n" | grep -qx ro
+   findmnt -n -o OPTIONS "$WORK/usr-merged" | tr , "\n" | grep -x ro >/dev/null \
+     || { echo "FAIL: remount,bind,ro did not set ro on $WORK/usr-merged" >&2; exit 1; }
    if touch "$WORK/usr-merged/bin/yubios-tamper" 2>"$WORK/tamper.err"; then
      echo "FAIL: read-only /usr overlay accepted a write" >&2
      exit 1
    fi
-   grep -q "Read-only file system" "$WORK/tamper.err"
+   grep -q "Read-only file system" "$WORK/tamper.err" \
+     || { echo "FAIL: tamper write was refused but not with EROFS: $(cat "$WORK/tamper.err")" >&2; exit 1; }
    test ! -e "$WORK/usr-a/upper/bin/yubios-tamper"
    echo "OMN-211: plain write to the read-only /usr overlay refused with EROFS"
    "$TXN" /bin/sh -c "mkdir -p \"\$1/bin\" && printf owner-txn > \"\$1/bin/yubios-txn-probe\"" sh "$WORK/usr-merged"
    test "$(cat "$WORK/usr-a/upper/bin/yubios-txn-probe")" = "owner-txn"
-   findmnt -n -o OPTIONS "$WORK/usr-merged" | tr , "\n" | grep -qx ro
+   findmnt -n -o OPTIONS "$WORK/usr-merged" | tr , "\n" | grep -x ro >/dev/null \
+     || { echo "FAIL: yubiOS-usr-txn flipped the host /usr overlay mount to rw" >&2; exit 1; }
    if touch "$WORK/usr-merged/bin/yubios-tamper" 2>/dev/null; then
      echo "FAIL: yubiOS-usr-txn left the host /usr overlay writable" >&2
      exit 1

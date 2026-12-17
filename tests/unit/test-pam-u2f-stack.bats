@@ -90,10 +90,14 @@ pam_u2f_auth_line() { grep -E '^[[:space:]]*auth[[:space:]].*pam_u2f\.so' "$1" |
 }
 
 @test "all Containerfiles convert rpmdb.sqlite from WAL to DELETE journal mode before rootfs freeze" {
+  # Containerfiles live at the repo root, two levels above this suite: the checkout
+  # itself, or / inside the image where the hardening harness mounts each one.
+  local root cf
+  root="$(cd "${BATS_TEST_DIRNAME}/../.." && pwd -P)"
   for cf in Containerfile Containerfile.dev Containerfile.assured; do
-    [ -f "$cf" ]
-    grep -Fq 'PRAGMA journal_mode=DELETE' "$cf"
-    grep -Fq 'rpmdb.sqlite-wal' "$cf"
+    [ -f "$root/$cf" ]
+    grep -Fq 'PRAGMA journal_mode=DELETE' "$root/$cf"
+    grep -Fq 'rpmdb.sqlite-wal' "$root/$cf"
   done
 }
 
