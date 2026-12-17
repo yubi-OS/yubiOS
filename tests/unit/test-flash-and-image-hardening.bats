@@ -416,6 +416,49 @@ host_arch_board() {
   run ! grep -qF "find \"\$ESP\" -ipath '*/loader/keys*'" "$v"
 }
 
+@test "boot check accepts the slot 9a CN inside an Authenticode table and fails on it anywhere else" {
+  v="$(resolve tests/vm/test-x86_64-selfservice-boot-ci.sh)"
+  [ -f "$v" ] || skip "repo checkout not available"
+  command -v python3 >/dev/null || skip "python3 not installed"
+  run ! grep -qF "grep -rlaF 'YUBIOS Test Slot 9a' \"\$ESP\" | grep -q ." "$v"
+  awk '/^slot9a="\$\(python3 - "\$ESP" <<'"'"'PY'"'"'$/{f=1;next} /^PY$/{f=0} f' "$v" > "$BATS_TEST_TMPDIR/scan.py"
+  grep -qF 'def cert_table(b):' "$BATS_TEST_TMPDIR/scan.py"
+  E="$BATS_TEST_TMPDIR/esp"
+  mkdir -p "$E/EFI/BOOT"
+  # Minimal PE32+: MZ, e_lfanew=0x40, PE signature, optional header magic 0x20b,
+  # NumberOfRvaAndSizes=16, data directory 4 = Authenticode table at EOF.
+  python3 - "$E/EFI/BOOT/BOOTX64.EFI" "$E/EFI/BOOT/STAGED.EFI" <<'PY'
+import struct, sys
+cn = b"YUBIOS Test Slot 9a"
+def pe(body_cn):
+    b = bytearray(0x400)
+    b[0:2] = b"MZ"
+    struct.pack_into("<I", b, 0x3C, 0x40)
+    b[0x40:0x44] = b"PE\0\0"
+    opt = 0x40 + 24
+    struct.pack_into("<H", b, opt, 0x20B)
+    struct.pack_into("<I", b, opt + 108, 16)
+    if body_cn:
+        b[0x300:0x300 + len(cn)] = cn
+    table = b"\0" * 8 + cn + b"\0" * 5
+    struct.pack_into("<II", b, opt + 112 + 32, len(b), len(table))
+    return bytes(b) + table
+open(sys.argv[1], "wb").write(pe(False))
+open(sys.argv[2], "wb").write(pe(True))
+PY
+  run python3 "$BATS_TEST_TMPDIR/scan.py" "$E"
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"SIGNER EFI/BOOT/BOOTX64.EFI authenticode_table=1024+32 hits=1"* ]]
+  [[ "$output" == *"STAGED EFI/BOOT/STAGED.EFI offsets=768"* ]]
+  printf 'xxYUBIOS Test Slot 9a' > "$E/loader.der.bin"
+  run python3 "$BATS_TEST_TMPDIR/scan.py" "$E"
+  [[ "$output" == *"STAGED loader.der.bin offsets=2"* ]]
+  rm -f "$E/EFI/BOOT/STAGED.EFI" "$E/loader.der.bin"
+  run python3 "$BATS_TEST_TMPDIR/scan.py" "$E"
+  [ "$status" -eq 0 ]
+  [[ "$output" != *STAGED* ]]
+}
+
 @test "build-board-sd-image.sh forces owner-setup-mode and refuses tag-only images" {
   b="$(resolve scripts/build-board-sd-image.sh)"
   [ -f "$b" ] || skip "repo checkout not available"
