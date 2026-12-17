@@ -413,7 +413,7 @@ host_arch_board() {
   grep -qF 'ESP loader/keys/ carries systemd-boot auto-enroll content' "$b"
   v="$(resolve tests/vm/test-x86_64-selfservice-boot-ci.sh)"
   grep -qF 'find "$sdkeys" -mindepth 1' "$v"
-  ! grep -qF "find \"\$ESP\" -ipath '*/loader/keys*'" "$v"
+  run ! grep -qF "find \"\$ESP\" -ipath '*/loader/keys*'" "$v"
 }
 
 @test "build-board-sd-image.sh forces owner-setup-mode and refuses tag-only images" {
