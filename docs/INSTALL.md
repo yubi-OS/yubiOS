@@ -120,7 +120,7 @@ sudo FLASH_CONTAINERS_DIR=/var/tmp/yubios-containers \
 
 | Target | Tier | Media | Beta notes |
 |---|---|---|---|
-| Radxa ROCK 5B (`rk3588`) | Primary | `yubios-rock5b-rk3588.img.zst` when `publish_rk3588_tpl=true` | OP-TEE burns a per-device OTP HUK on first boot; RPMB proof needs an eMMC module |
+| Radxa ROCK 5B (`rk3588`) | Primary | `yubios-rock5b-rk3588.img.zst` when `publish_rk3588_tpl=true` | OP-TEE at the pinned ref burns a per-device OTP HUK on first boot (ADR-038 gates future auto-fuse); eMMC module fitted, RPMB proof waits on a reseat (`-110` on `fe2e0000`); anti-rollback counter in RK3588 OTP |
 | Pine64 RockPro64 v2.1 (`rk3399`) | Primary | `yubios-rockpro64-rk3399.img.zst` | Zero HUK: no RPMB key programming, Secure Boot variables come from the ESP |
 | x86_64 UEFI in Setup Mode | Primary | `yubios-x86_64-uefi.img.zst` (USB disk image) | Vendor firmware holds the Secure Boot variables; no hybrid ISO in Beta |
 | Pine64 PineTab2 (`rk3566`) | Experimental | build it yourself (section 8) | Onboard eMMC and OTP HUK; blob-free TPL bring-up continues (OMN-167) |

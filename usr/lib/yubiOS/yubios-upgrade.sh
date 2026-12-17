@@ -4,10 +4,13 @@
 # Attended owner flow for bootc upgrade -> owner re-sign -> reboot -> rollback.
 #
 #   status        booted / staged / rollback digests and who signed each BLS UKI
-#   check         bootc upgrade --check, then status
+#   check         bootc upgrade --check (or, when spec.image is pinned to a digest,
+#                 compare the booted digest with the channel tag), then status
 #   upgrade       bootc upgrade, re-sign the staged UKI with the inserted owner key
 #                 (primary or backup, slot 9a, PIN + touch), sbverify staged AND
-#                 rollback UKIs against db.crt / db-backup.crt, sync the ESP
+#                 rollback UKIs against db.crt / db-backup.crt, sync the ESP.
+#                 A spec.image pinned to <repo>@sha256:... is moved onto the channel
+#                 tag with `bootc switch` (stages the new image in the same step).
 #   resign        re-sign every BLS UKI that is not owner-signed yet (attended)
 #   rollback      bootc rollback, make sure the rollback UKI is owner-signed
 #   verify        after a reboot: compare the booted composefs digest with the
@@ -16,6 +19,11 @@
 #                 owner cert; --stage-test also writes a one-shot entry with a
 #                 byte-flipped copy of the booted UKI (firmware must refuse it and
 #                 fall back), --cleanup removes it
+#
+# Options (check / upgrade):
+#   --channel latest|dev  channel tag to track (default: dev on a dev image or when
+#                         /etc/yubiOS/dev-mode exists, else latest)
+#   --image <ref>         track exactly this image reference instead
 #
 # "Reboot is safe" is printed only when the staged AND the rollback UKI verify
 # against an owner certificate. Every result is one [yubiOS] milestone line.
@@ -38,9 +46,12 @@ if [[ -z "$ESP" ]]; then
 fi
 ESP="${ESP:-/efi}"
 TAMPER_NAME="yubios-tamper"
+DEV_MODE_MARKER="${YUBIOS_DEV_MODE_MARKER:-/etc/yubiOS/dev-mode}"
+OPT_IMAGE=""
+OPT_CHANNEL=""
 
 usage() {
-  echo "usage: yubiOS-upgrade {status|check|upgrade|resign|rollback|verify|tamper-check [--stage-test|--cleanup]}" >&2
+  echo "usage: yubiOS-upgrade {status|check|upgrade|resign|rollback|verify|tamper-check [--stage-test|--cleanup]} [--channel latest|dev] [--image REF]" >&2
   exit 2
 }
 
@@ -54,7 +65,7 @@ need_root() {
 bootc_digests() {
   local json
   json="$(bootc status --json 2>/dev/null || true)"
-  printf '%s' "$json" | python3 -c '
+  printf '%s' "$json" | PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 python3 -c '
 import json, sys
 try:
     st = (json.load(sys.stdin) or {}).get("status", {}) or {}
@@ -76,6 +87,61 @@ def dig(e):
     return "unknown"
 print(" ".join(dig(st.get(k)) for k in ("booted", "staged", "rollback")))
 ' 2>/dev/null || echo "unknown none none"
+}
+
+# bootc status --json -> "<spec.image.image> <booted imageDigest>" ("none" when absent).
+bootc_spec_image() {
+  local json
+  json="$(bootc status --json 2>/dev/null || true)"
+  printf '%s' "$json" | PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 python3 -c '
+import json, sys
+try:
+    d = json.load(sys.stdin) or {}
+except Exception:
+    d = {}
+spec = ((d.get("spec") or {}).get("image") or {}).get("image") or "none"
+b = ((d.get("status") or {}).get("booted") or {}).get("image") or {}
+dig = b.get("imageDigest") if isinstance(b, dict) else None
+print(spec, dig or "none")
+' 2>/dev/null || echo "none none"
+}
+
+# Repository part of an image reference: drop @digest, then a trailing :tag.
+image_repo() {
+  local r="${1%%@*}"
+  case "${r##*/}" in *:*) r="${r%:*}" ;; esac
+  printf '%s\n' "$r"
+}
+
+default_channel() {
+  if [[ -e "$DEV_MODE_MARKER" ]] || yubiOS_is_dev_image; then echo dev; else echo latest; fi
+}
+
+# The reference this system should track. Prints "<target> <reason>":
+#   pinned    spec.image is <repo>@sha256:..., target is <repo>:<channel>
+#   override  --image / --channel asked for a different reference
+#   tracking  spec.image already is a tag; nothing to switch
+upgrade_target() {
+  local spec="$1" ch t
+  if [[ -n "$OPT_IMAGE" ]]; then
+    [[ "$OPT_IMAGE" == "$spec" ]] && { echo "$spec tracking"; return 0; }
+    echo "$OPT_IMAGE override"; return 0
+  fi
+  if [[ "$spec" == none ]]; then echo "none tracking"; return 0; fi
+  ch="${OPT_CHANNEL:-$(default_channel)}"
+  t="$(image_repo "$spec"):$ch"
+  if [[ "$spec" == *@sha256:* ]]; then echo "$t pinned"; return 0; fi
+  if [[ -n "$OPT_CHANNEL" && "$t" != "$spec" ]]; then echo "$t override"; return 0; fi
+  echo "$spec tracking"
+}
+
+# Digest of a registry reference (skopeo), "unknown" when it cannot be read.
+remote_digest() {
+  local d=""
+  if command -v skopeo >/dev/null 2>&1; then
+    d="$(skopeo inspect --no-tags --format '{{.Digest}}' "docker://$1" 2>/dev/null || true)"
+  fi
+  printf '%s\n' "${d:-unknown}"
 }
 
 booted_cmdline_digest() {
@@ -129,7 +195,21 @@ cmd_status() {
 
 cmd_check() {
   command -v bootc >/dev/null 2>&1 || yubiOS_die "bootc not found"
-  bootc upgrade --check || true
+  local spec bdig target why rdig upd
+  read -r spec bdig < <(bootc_spec_image)
+  read -r target why < <(upgrade_target "$spec")
+  if [[ "$why" == tracking ]]; then
+    bootc upgrade --check || true
+  else
+    # bootc upgrade --check on a digest-pinned spec can only ever say "No changes".
+    rdig="$(remote_digest "$target")"
+    upd=unknown
+    if [[ "$rdig" != unknown && "$bdig" != none ]]; then
+      if [[ "$rdig" == "$bdig" ]]; then upd=no; else upd=yes; fi
+    fi
+    yubiOS_milestone "UPGRADE_CHECK spec=$spec ($why) target=$target target_digest=$rdig booted_digest=$bdig update=$upd"
+    echo "spec.image is $([[ "$why" == pinned ]] && echo "pinned to a digest" || echo "$spec"); 'sudo yubiOS-upgrade upgrade' switches it to $target and stages that image." >&2
+  fi
   cmd_status
 }
 
@@ -161,12 +241,23 @@ cmd_upgrade() {
   need_root upgrade
   [[ -e "$SB_MARK" ]] || yubiOS_die "Owner Secure Boot is not enrolled ($SB_MARK missing). Run yubiOS-enroll first."
   command -v bootc >/dev/null 2>&1 || yubiOS_die "bootc not found"
-  local b0 s r staged_uki rollback_uki ok ss rs
+  local b0 s r staged_uki rollback_uki ok ss rs spec bdig target why spec2
   read -r b0 _ _ < <(bootc_digests)
-  bootc upgrade
+  read -r spec bdig < <(bootc_spec_image)
+  read -r target why < <(upgrade_target "$spec")
+  if [[ "$why" == tracking ]]; then
+    bootc upgrade
+  else
+    # A digest-pinned spec (flashed with --target-imgref left at the source digest)
+    # never moves with `bootc upgrade`. bootc switch rewrites spec.image to the
+    # channel tag and stages its current image in one step.
+    yubiOS_milestone "UPGRADE_SWITCH from=$spec to=$target reason=$why"
+    bootc switch "$target"
+  fi
   read -r _ s r < <(bootc_digests)
   if [[ -z "$s" || "$s" == none ]]; then
-    yubiOS_milestone "UPGRADE_NONE booted=$b0 (no staged deployment; already up to date?)"
+    read -r spec2 _ < <(bootc_spec_image)
+    yubiOS_milestone "UPGRADE_NONE booted=$b0 spec=$spec2 (no staged deployment; already up to date?)"
     return 0
   fi
   staged_uki="$(uki_for_digest "$s")"
@@ -257,7 +348,7 @@ cmd_tamper_check() {
       cp -f "$src" "$ESP/EFI/Linux/bootc/$TAMPER_NAME.efi"
       # Flip one byte well inside the image (past the PE headers) so the
       # Authenticode digest no longer matches the signature.
-      python3 - "$ESP/EFI/Linux/bootc/$TAMPER_NAME.efi" <<'PY'
+      PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 python3 - "$ESP/EFI/Linux/bootc/$TAMPER_NAME.efi" <<'PY'
 import sys
 p = sys.argv[1]
 b = bytearray(open(p, "rb").read())
@@ -296,16 +387,33 @@ PY
   return 1
 }
 
+NARGS=$#
+args=()
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --image) OPT_IMAGE="${2:?--image needs an image reference}"; shift 2 ;;
+    --image=*) OPT_IMAGE="${1#*=}"; shift ;;
+    --channel) OPT_CHANNEL="${2:?--channel needs latest or dev}"; shift 2 ;;
+    --channel=*) OPT_CHANNEL="${1#*=}"; shift ;;
+    *) args+=("$1"); shift ;;
+  esac
+done
+case "$OPT_CHANNEL" in ""|latest|dev) ;; *) yubiOS_die "--channel must be latest or dev (got '$OPT_CHANNEL')" ;; esac
+set -- ${args[@]+"${args[@]}"}
 cmd="${1:-status}"
 [[ $# -gt 0 ]] && shift
 case "$cmd" in
-  status) cmd_status ;;
+  status)
+    cmd_status
+    if [[ "$NARGS" -eq 0 ]]; then
+      echo "Hint: 'sudo yubiOS-upgrade check' looks for a newer image; 'sudo yubiOS-upgrade upgrade' pulls, signs (slot 9a) and stages it." >&2
+    fi ;;
   check) cmd_check ;;
   upgrade|--apply) cmd_upgrade ;;
   resign|--resign) cmd_resign ;;
   rollback|--rollback) cmd_rollback ;;
   verify|--verify) cmd_verify ;;
   tamper-check|--tamper-test) cmd_tamper_check "$@" ;;
-  -h|--help|help) sed -n '2,22p' "$0" ;;
+  -h|--help|help) sed -n '3,29p' "$0" | sed 's/^# \{0,1\}//' ;;
   *) usage ;;
 esac

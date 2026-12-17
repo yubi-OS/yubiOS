@@ -61,7 +61,7 @@ Operator checklist for the self-service path:
 
 | Tier | Target | Beta.1 status |
 |---|---|---|
-| Primary | Radxa ROCK 5B (`rk3588`) | `:latest` 5/5 enrollment, owner Secure Boot, FIDO2 LUKS2 and homed login proven (`fvf50`, flash run `49525329171`). No eMMC fitted, so RPMB is `no-emmc`. Release media need `publish_rk3588_tpl=true`. |
+| Primary | Radxa ROCK 5B (`rk3588`) | `:latest` 5/5 enrollment, owner Secure Boot, FIDO2 LUKS2 and homed login proven (`fvf50`, flash run `49525329171`). An eMMC module is fitted but fails voltage select on `fe2e0000` (`-110`, likely an unseated connection), so RPMB reported `no-emmc`; anti-rollback moves to RK3588 OTP (ADR-038). Release media need `publish_rk3588_tpl=true`. |
 | Primary | Pine64 RockPro64 v2.1 (`rk3399`) | Same flow proven on `:latest` (`fvf51`, flash run `49491990588`). Zero HUK in OP-TEE, so RPMB key programming is refused and Secure Boot variables come from the ESP. |
 | Primary | x86_64 UEFI in Setup Mode | Setup Mode flash and enroll path shipped; the `:latest` hardware log is still pending (OMN-209, OMN-216). |
 | Experimental | Pine64 PineTab2 (`rk3566`) | Build the media yourself; blob-free TPL bring-up continues (OMN-167). |

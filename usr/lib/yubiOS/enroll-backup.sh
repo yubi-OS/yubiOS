@@ -1,6 +1,6 @@
 #!/bin/bash
 # SPDX-License-Identifier: LGPL-2.1-or-later
-# yubiOS backup U2F/HSM enrollment (OMN-210). Adds a second YubiKey to all five
+# yubiOS backup U2F/HSM enrollment (OMN-210). Adds a second U2F/HSM to all five
 # trust boundaries so losing the primary key never locks the owner out:
 #   (1) LUKS2   : FIDO2 token on the yubiOS-luks partition of the BOOT disk only
 #   (2) homed   : second FIDO2 credential on the systemd-homed user (appends)
@@ -21,14 +21,24 @@
 #     the primary's slot 9a matches db.crt) and by hidraw path, so every FIDO2 and
 #     PKCS#11 call targets one exact device (never --fido2-device=auto).
 #
-# Usage: enroll-backup.sh [--user U] [--only luks,homed,ssh,pam,sb] [--backup-serial S]
-#                         [--recovery] [--no-kek] [--force] [--yes] [--verify-backup] [U]
+# Usage: enroll-backup.sh [--user U] [--only|--step luks,homed,ssh,pam,sb] [--backup-serial S]
+#                         [--recovery] [--no-kek] [--force] [--force-homed] [--yes]
+#                         [--verify-backup] [U]
 #   U defaults to the first PAM-U2F-enrolled user, then ${SUDO_USER:-yubios}.
-#   --recovery : the primary key is lost; LUKS2/homed use the recovery key, the db
-#                update is skipped unless the backup is already in KEK.
+#   --recovery : the primary key is lost; LUKS2 uses the recovery key, the db
+#                update is skipped unless the backup is already in KEK. homed is
+#                skipped: adding a homed FIDO2 credential needs BOTH keys inserted.
 #   --verify-backup : run the read-only verify-backup.sh and exit.
+#   --force-homed : run homectl update even on a backup key with firmware < 5.4.3
+#                (early CTAP 2.0 keys loop on the presence prompt, systemd#27909).
+# Secure Boot db always runs before systemd-homed, so db-backup.crt and
+# KEK-backup.crt are enrolled even when the homed step is skipped or fails.
 # Every step is idempotent: a boundary that already holds >= 2 credentials is
-# skipped unless --force.
+# skipped unless --force, so a rerun after a partial run only does what is left.
+# The backup key must have a FIDO2 PIN: it is checked (fido2-token -I) before any
+# FIDO2 step and can be set on the spot (ykman fido access change-pin).
+# With both keys inserted on a TTY, the shared FIDO2 PIN is asked once and verified
+# on both keys before homectl runs (YUBIOS_SKIP_PIN_PREVERIFY=1 turns this off).
 set -euo pipefail
 # shellcheck source=usr/lib/yubiOS/lib.sh
 source "${YUBIOS_LIB_SH:-/usr/lib/yubiOS/lib.sh}"
@@ -49,6 +59,7 @@ ONLY_EXPLICIT=0
 RECOVERY=0
 WITH_KEK=1
 FORCE=0
+FORCE_HOMED=0
 VERIFY=0
 ASSUME_YES=0
 TARGET_USER=""
@@ -56,14 +67,15 @@ BACKUP_SERIAL="${YUBIOS_BACKUP_SERIAL:-}"
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --user) TARGET_USER="${2:?--user needs a name}"; shift 2 ;;
-    --only) ONLY="${2:?--only needs a list}"; ONLY_EXPLICIT=1; shift 2 ;;
+    --only|--step|--steps) ONLY="${2:?$1 needs a list}"; ONLY_EXPLICIT=1; shift 2 ;;
     --backup-serial) BACKUP_SERIAL="${2:?--backup-serial needs a serial}"; shift 2 ;;
     --recovery) RECOVERY=1; shift ;;
     --no-kek) WITH_KEK=0; shift ;;
     --force) FORCE=1; shift ;;
+    --force-homed) FORCE_HOMED=1; shift ;;
     --yes|-y) ASSUME_YES=1; shift ;;
     --verify-backup) VERIFY=1; shift ;;
-    -h|--help) sed -n '2,32p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,41p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     -*) yubiOS_die "unknown option $1 (see --help)" ;;
     *) TARGET_USER="$1"; shift ;;
   esac
@@ -127,6 +139,66 @@ hid_serial() {
       return 0
     fi
   done
+}
+
+# FIDO2 PIN state of hidraw $1 (serial $2 optional): set | unset | unknown.
+# fido2-token -I prints the CTAP options; "clientPin" means a PIN is set and
+# "noclientPin" means the key supports a PIN but has none (pamu2fcfg then aborts with
+# "FIDO authenticator has no PIN", systemd-cryptenroll/homectl cannot use
+# --fido2-with-client-pin=yes). ykman's "PIN: Not set" is the fallback.
+fido2_pin_state() {
+  local info="" y=""
+  info="$(fido2-token -I "$1" 2>/dev/null || true)"
+  if printf '%s\n' "$info" | grep -Eq '(^|[ ,:])noclientPin([ ,]|$)'; then echo unset; return 0; fi
+  if printf '%s\n' "$info" | grep -Eq '(^|[ ,:])clientPin([ ,]|$)'; then echo set; return 0; fi
+  if command -v ykman >/dev/null 2>&1; then
+    if [[ -n "${2:-}" ]]; then
+      y="$(ykman --device "$2" fido info 2>/dev/null || true)"
+    elif [[ "$(yubiOS_yk_serials | grep -c . || true)" -eq 1 ]]; then
+      y="$(ykman fido info 2>/dev/null || true)"
+    fi
+    if printf '%s\n' "$y" | grep -Eiq '^PIN:[[:space:]]+Not set'; then echo unset; return 0; fi
+    if printf '%s\n' "$y" | grep -Eiq '^PIN:[[:space:]]+[0-9]+ attempt'; then echo set; return 0; fi
+  fi
+  echo unknown
+}
+
+# Steps still to do on the backup's FIDO2 application (a rerun skips the done ones).
+backup_fido2_work_left() {
+  local st="${YUBIOS_STATE_DIR}/ssh/$TARGET_USER"
+  [[ "$FORCE" == 1 ]] && { want pam || want ssh || want luks || want homed; } && return 0
+  want pam && [[ "$(pam_creds)" -lt 2 ]] && return 0
+  want ssh && [[ ! -f "$st/id_ed25519_sk_backup" ]] \
+    && { [[ -e "$st/id_ed25519_sk" ]] || [[ "$ONLY_EXPLICIT" == 1 ]]; } && return 0
+  want luks && return 0   # counted inside step_luks (needs the boot disk)
+  want homed && return 0  # counted inside step_homed (needs homectl)
+  return 1
+}
+
+# Refuse to start FIDO2 steps on a backup key with no PIN (fvf52: pamu2fcfg aborted
+# with "FIDO authenticator has no PIN" after the ceremony had started).
+preflight_backup_pin() {
+  local s
+  [[ -n "$BACKUP_HID" && "$BACKUP_HID" == /dev/* ]] || return 0
+  backup_fido2_work_left || return 0
+  s="$(fido2_pin_state "$BACKUP_HID" "$BACKUP_SERIAL")"
+  case "$s" in
+    set) yubiOS_log "Backup FIDO2 PIN: set." ;;
+    unknown) yubiOS_log "Backup FIDO2 PIN: could not read it; continuing (every FIDO2 step asks for it)." ;;
+    unset)
+      yubiOS_warn "The BACKUP key has no FIDO2 PIN. Every backup boundary uses PIN + touch."
+      if ask_yes "Set a FIDO2 PIN on the BACKUP key now (ykman fido access change-pin)?"; then
+        if [[ -n "$BACKUP_SERIAL" ]]; then
+          ykman --device "$BACKUP_SERIAL" fido access change-pin
+        else
+          ykman fido access change-pin
+        fi
+        [[ "$(fido2_pin_state "$BACKUP_HID" "$BACKUP_SERIAL")" != unset ]] \
+          || yubiOS_die "The backup key still has no FIDO2 PIN."
+      else
+        yubiOS_die "Set a FIDO2 PIN on the backup first: ykman${BACKUP_SERIAL:+ --device $BACKUP_SERIAL} fido access change-pin  (use the SAME PIN as the primary), then rerun: sudo yubiOS-enroll-backup"
+      fi ;;
+  esac
 }
 
 # Slot 9a public key of serial $1 ("" = the only key) matches certificate $2?
@@ -302,7 +374,7 @@ offer_primary() {
 luks_fido2_tokens() {
   local json
   json="$(cryptsetup luksDump --dump-json-metadata "$1" 2>/dev/null || true)"
-  printf '%s' "$json" | python3 -c '
+  printf '%s' "$json" | PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 python3 -c '
 import json, sys
 try:
     print(sum(1 for t in json.load(sys.stdin).get("tokens", {}).values() if t.get("type") == "systemd-fido2"))
@@ -349,7 +421,7 @@ step_luks() {
 homed_creds() {
   local json
   json="$(homectl inspect --json=short "$TARGET_USER" 2>/dev/null || true)"
-  printf '%s' "$json" | python3 -c '
+  printf '%s' "$json" | PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 python3 -c '
 import json, sys
 def walk(o):
     if isinstance(o, dict):
@@ -365,8 +437,133 @@ try:
 except Exception:
     print(0)' 2>/dev/null || true
 }
+# "<salts> <expected keyslots> <luks keyslots>" for the homed user, "?" where unknown.
+# homework's ChangePasswordHome writes one LUKS keyslot per hashedPassword, per
+# recoveryKey and per fido2HmacSalt of the record. A record that lists the backup
+# salt while the .home image has fewer keyslots is an UpdateHome that landed
+# without the keyslot sync (homectl interrupted between the two calls).
+homed_keyslot_state() {
+  local json img="" dump=""
+  json="$(homectl inspect --json=short "$TARGET_USER" 2>/dev/null || true)"
+  img="$(printf '%s' "$json" | PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 python3 -c '
+import json, sys
+try:
+    r = json.load(sys.stdin)
+except Exception:
+    r = {}
+print(r.get("imagePath") or "")' 2>/dev/null || true)"
+  if [[ -n "$img" && -e "$img" ]]; then
+    dump="$(cryptsetup luksDump --dump-json-metadata "$img" 2>/dev/null || true)"
+  fi
+  { printf '%s\n' "$json"; printf '%s\n' "$dump"; } | PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 python3 -c '
+import json, sys
+parts = sys.stdin.read().split("\n", 1)
+def load(s):
+    try:
+        return json.loads(s)
+    except Exception:
+        return None
+rec, hdr = load(parts[0]), load(parts[1] if len(parts) > 1 else "")
+salts = expected = slots = "?"
+if isinstance(rec, dict):
+    priv = rec.get("privileged") or {}
+    if "fido2HmacSalt" in priv:
+        salts = len(priv.get("fido2HmacSalt") or [])
+        expected = salts + len(priv.get("hashedPassword") or []) + len(priv.get("recoveryKey") or [])
+if isinstance(hdr, dict) and isinstance(hdr.get("keyslots"), dict):
+    slots = len(hdr["keyslots"])
+print(salts, expected, slots)' 2>/dev/null || echo "? ? ?"
+}
+
+homed_state() {  # State: line of homectl inspect (active, inactive, updating, ...)
+  homectl inspect "$TARGET_USER" --no-pager 2>/dev/null \
+    | sed -nE 's/^[[:space:]]*State:[[:space:]]+([a-z-]+).*/\1/p' | head -n1
+}
+
+# Firmware X.Y.Z of the key with serial $1 ("" = the only key), empty if unknown.
+yk_firmware_version() {
+  command -v ykman >/dev/null 2>&1 || return 0
+  local -a dev=()
+  [[ -n "${1:-}" ]] && dev=(--device "$1")
+  ykman ${dev[@]+"${dev[@]}"} info 2>/dev/null \
+    | sed -nE 's/^[[:space:]]*Firmware version:[[:space:]]*([0-9]+)\.([0-9]+)\.([0-9]+).*/\1.\2.\3/p' \
+    | head -n1 || true
+}
+# True when firmware $1 (X.Y.Z) is older than 5.4.3 (early CTAP 2.0 U2F/HSM firmware).
+fw_lt_5_4_3() {
+  local x y z
+  IFS=. read -r x y z <<< "$1"
+  [[ "$x" =~ ^[0-9]+$ && "$y" =~ ^[0-9]+$ && "$z" =~ ^[0-9]+$ ]] || return 1
+  (( x < 5 )) && return 0
+  (( x == 5 && (y < 4 || (y == 4 && z < 3)) ))
+}
+
+# Verify FIDO2 PIN $1 on the key with serial $2. setsid drops the controlling
+# terminal so ykman reads the PIN from the pipe (never from argv, never from
+# /dev/tty). A wrong PIN costs that key one retry, which is why it runs once,
+# before homectl starts its own retry loop.
+yk_verify_pin() {
+  local -a pre=()
+  command -v setsid >/dev/null 2>&1 && pre=(setsid -w)
+  printf '%s\n' "$1" | ${pre[@]+"${pre[@]}"} ykman --device "$2" fido access verify-pin >/dev/null 2>&1
+}
+
+# stderr filter for homectl update: copy every line through and count the
+# systemd#27909 presence prompt. After $1 repeats, write $2 and send SIGTERM to
+# the pid stored in $3 (timeout forwards it to homectl). Only stderr passes here:
+# homectl reads PINs on /dev/tty, so the terminal stays untouched.
+homed_presence_watch() {
+  local max="$1" mark="$2" pidf="$3" n=0 line pid="" i
+  while IFS= read -r line || [[ -n "$line" ]]; do
+    printf '%s\n' "$line" >&2
+    [[ "$line" == *"Please confirm presence on security token." ]] || continue
+    n=$((n + 1))
+    [[ "$n" -eq "$max" ]] || continue
+    printf 'loop %s\n' "$n" > "$mark"
+    printf '[yubiOS] homectl repeated the presence prompt %s times without finishing (systemd#27909); stopping it.\n' "$n" >&2
+    for ((i = 0; i < 50 && -z "$pid"; i++)); do
+      pid="$(cat "$pidf" 2>/dev/null || true)"
+      [[ -n "$pid" ]] || command sleep 0.1 2>/dev/null || true
+    done
+    [[ -n "$pid" ]] && kill -TERM "$pid" 2>/dev/null || true
+  done
+}
+
+# homectl update "$@" bounded by YUBIOS_HOMED_UPDATE_TIMEOUT and by the presence
+# loop guard (YUBIOS_HOMED_PRESENCE_MAX repeats, default 6). The PIN, when known,
+# is passed in the PIN environment variable (homectl takes it with
+# getenv_steal_erase("PIN")). Sets HOMED_RC and HOMED_LOOP (1 when the guard fired).
+HOMED_RC=0
+HOMED_LOOP=0
+homed_update_bounded() {
+  local pin="$1"; shift
+  local t="${YUBIOS_HOMED_UPDATE_TIMEOUT:-600}" max="${YUBIOS_HOMED_PRESENCE_MAX:-6}"
+  local mark pidf pid
+  local -a cmd=(homectl update "$@")
+  command -v timeout >/dev/null 2>&1 && cmd=(timeout --foreground --kill-after=10 "$t" "${cmd[@]}")
+  mark="$(mktemp)"; pidf="$(mktemp)"
+  HOMED_RC=0; HOMED_LOOP=0
+  # 0<&0 keeps the terminal as stdin of the background job (bash would hand it
+  # /dev/null); the trap passes Ctrl-C on, since background jobs ignore SIGINT.
+  # PIN goes in the environment only (never argv); an empty PIN is not exported.
+  if [[ -n "$pin" ]]; then
+    PIN="$pin" "${cmd[@]}" 0<&0 2> >(homed_presence_watch "$max" "$mark" "$pidf") &
+  else
+    "${cmd[@]}" 0<&0 2> >(homed_presence_watch "$max" "$mark" "$pidf") &
+  fi
+  pid=$!
+  printf '%s\n' "$pid" > "$pidf"
+  trap 'kill -INT "$pid" 2>/dev/null || true' INT
+  trap 'kill -TERM "$pid" 2>/dev/null || true' TERM
+  wait "$pid" || HOMED_RC=$?
+  trap - INT TERM
+  [[ -s "$mark" ]] && HOMED_LOOP=1
+  rm -f "$mark" "$pidf"
+  return 0
+}
+
 step_homed() {
-  local c0 rc w
+  local c0 rc w salts expected slots st bw_fw _hpin=""
   want homed || return 0
   if ! command -v homectl >/dev/null 2>&1 || ! homectl inspect "$TARGET_USER" >/dev/null 2>&1; then
     yubiOS_log "homed: no systemd-homed user '$TARGET_USER'; skipping."
@@ -374,30 +571,122 @@ step_homed() {
     return 0
   fi
   c0="$(homed_creds)"
+  read -r salts expected slots < <(homed_keyslot_state)
   if [[ "$c0" -ge 2 && "$FORCE" != 1 ]]; then
+    if [[ "$expected" != "?" && "$slots" != "?" && "$slots" -lt "$expected" ]]; then
+      # Never add a third credential to "repair" this: resync the keyslots instead.
+      yubiOS_warn "homed: $TARGET_USER lists $c0 FIDO2 credentials but the home image has $slots of $expected LUKS keyslots (the keyslot sync did not finish)."
+      yubiOS_warn "With BOTH keys inserted, resync every keyslot: sudo homectl passwd $TARGET_USER (current password, then a new one; touch each key as it blinks; the recovery key is asked for too)."
+      RESULT[homed]=unsynced
+      yubiOS_milestone "BACKUP_STEP step=homed user=$TARGET_USER fido2_credentials=$c0 keyslots=$slots/$expected state=unsynced"
+      return 0
+    fi
     yubiOS_log "homed: $TARGET_USER already has $c0 FIDO2 credentials; skipping."
     RESULT[homed]="$c0"
     return 0
   fi
+  # homectl update --fido2-device=<new> runs UpdateHome and then ChangePasswordHome.
+  # The second call rewrites every LUKS keyslot of the home image, so homework needs
+  # a fresh hmac-secret from EVERY enrolled token (primary AND backup) plus the
+  # plaintext account password and recovery key. homework cannot be pointed at one
+  # hidraw (it enumerates every FIDO2 device), so without the primary inserted it
+  # can only fail; never start it then.
+  if [[ -z "$PRIMARY_HID" || "$PRIMARY_HID" != /dev/* ]]; then
+    yubiOS_warn "homed: the backup credential can only be added with BOTH keys inserted (primary and backup); skipping."
+    yubiOS_warn "Rerun with both keys plugged in: sudo yubiOS-enroll-backup --only homed"
+    RESULT[homed]=pending-primary
+    return 0
+  fi
+  st="$(homed_state)"
+  case "$st" in
+    ""|active|inactive|dirty|lingering) ;;
+    *) yubiOS_warn "homed: $TARGET_USER is busy (State: $st); rerun when it settles: sudo yubiOS-enroll-backup --only homed"
+       RESULT[homed]="busy:$st"; return 0 ;;
+  esac
   yubiOS_log "Enrolling backup: systemd-homed FIDO2 for $TARGET_USER (appends; the primary stays)"
-  rc=0
-  # No homed restart and no discard flags here (fvf35): homectl update only adds a
-  # credential. homectl's client gives up after 2 min; homed keeps working.
-  homectl update "$TARGET_USER" --fido2-device="$BACKUP_HID" \
-    --fido2-with-client-pin=yes --fido2-with-user-presence=yes || rc=$?
+  echo "  homectl asks, in this order:"
+  echo "    1. the BACKUP key PIN, then touch the BACKUP key (new credential)"
+  echo "    2. 'Updating home directory': touch the PRIMARY key when it blinks"
+  echo "    3. your account password and your homed recovery key, if asked"
+  echo "    4. touch the PRIMARY and then the BACKUP key as each one blinks"
+  # Early CTAP 2.0 firmware (< 5.4.3, e.g. 5.2.6) answers systemd's silent up=false
+  # credential pre-flight with FIDO_ERR_UP_REQUIRED, and homectl then loops on
+  # "Please confirm presence on security token." (systemd#27909). Skip cleanly.
+  bw_fw="$(yk_firmware_version "$BACKUP_SERIAL")"
+  if [[ -n "$bw_fw" ]] && fw_lt_5_4_3 "$bw_fw" && [[ "$FORCE_HOMED" != 1 ]]; then
+    yubiOS_warn "homed: the BACKUP key runs firmware $bw_fw (< 5.4.3, early CTAP 2.0). It answers systemd's non-interactive up=false credential pre-flight with FIDO_ERR_UP_REQUIRED, which makes systemd-homed loop on 'Please confirm presence on security token' (systemd#27909)."
+    yubiOS_warn "homed: skipping homectl update. PAM, SSH, LUKS2 and the Secure Boot db hold the backup key; the systemd-homed fallback is the homed recovery key from Boot 1."
+    yubiOS_warn "To add it anyway pass --force-homed, or use a backup key with firmware 5.4.3 or newer."
+    RESULT[homed]="skipped-fw-${bw_fw}"
+    yubiOS_milestone "BACKUP_STEP step=homed user=$TARGET_USER state=skipped-fw-${bw_fw}"
+    return 0
+  fi
+  echo "  homectl sends ONE PIN list to every key: both keys must use the SAME FIDO2 PIN."
+  echo "  A key whose PIN differs loses a retry on every round. Press Ctrl-C now if they differ."
+  # Ask the shared PIN once and verify it on both keys before homectl can burn
+  # retries on a mismatch; homectl then gets it through the PIN variable.
+  if { [[ -t 0 ]] || [[ "${YUBIOS_TEST_ASSUME_TTY:-0}" == 1 ]]; } \
+     && [[ "${YUBIOS_SKIP_PIN_PREVERIFY:-0}" != 1 ]] \
+     && command -v ykman >/dev/null 2>&1 \
+     && [[ -n "$PRIMARY_SERIAL" && -n "$BACKUP_SERIAL" ]]; then
+    IFS= read -rsp "  Enter FIDO2 PIN (verified on both keys before homectl runs): " _hpin || _hpin=""
+    echo ""
+    if [[ -z "$_hpin" ]] || ! yk_verify_pin "$_hpin" "$BACKUP_SERIAL"; then
+      _hpin=""
+      yubiOS_warn "homed: that PIN does not open the BACKUP key (serial $BACKUP_SERIAL); homectl was not started."
+      yubiOS_warn "Give both keys the SAME FIDO2 PIN (ykman --device <serial> fido access change-pin), then rerun: sudo yubiOS-enroll-backup --only homed"
+      RESULT[homed]=pin-mismatch
+      yubiOS_milestone "BACKUP_STEP step=homed user=$TARGET_USER state=pin-mismatch key=backup"
+      return 0
+    fi
+    if ! yk_verify_pin "$_hpin" "$PRIMARY_SERIAL"; then
+      _hpin=""
+      yubiOS_warn "homed: that PIN opens the BACKUP key but not the PRIMARY (serial $PRIMARY_SERIAL); homectl was not started."
+      yubiOS_warn "Give both keys the SAME FIDO2 PIN (ykman --device <serial> fido access change-pin), then rerun: sudo yubiOS-enroll-backup --only homed"
+      RESULT[homed]=pin-mismatch
+      yubiOS_milestone "BACKUP_STEP step=homed user=$TARGET_USER state=pin-mismatch key=primary"
+      return 0
+    fi
+    yubiOS_log "FIDO2 PIN verified on the BACKUP and the PRIMARY key."
+  fi
+  # No homed restart, no discard flags, no preload shim (fvf35, 682372d3): homectl
+  # update only adds a credential. homectl retries forever on presence/PIN errors,
+  # so the client is bounded (timeout and presence loop guard); systemd-homed keeps
+  # (and finishes) its own work.
+  homed_update_bounded "$_hpin" "$TARGET_USER" --fido2-device="$BACKUP_HID" \
+    --fido2-with-client-pin=yes --fido2-with-user-presence=yes
+  _hpin=""
+  rc="$HOMED_RC"
+  if [[ "$HOMED_LOOP" == 1 ]]; then
+    yubiOS_warn "homed: homectl was stopped after ${YUBIOS_HOMED_PRESENCE_MAX:-6} identical presence prompts (systemd#27909)."
+    yubiOS_warn "Check the backup firmware (ykman --device ${BACKUP_SERIAL:-<serial>} info); below 5.4.3 the homed step cannot finish."
+  fi
   if [[ "$rc" -ne 0 ]]; then
+    # Wait only while homed is still working on the home; an idle home after a
+    # failed homectl will not grow a credential by itself.
     w=0
-    until [[ "$(homed_creds)" -gt "$c0" ]]; do
-      if [[ "$w" -ge "${YUBIOS_HOMED_CREATE_WAIT:-900}" ]]; then
-        yubiOS_warn "systemd-homed did not add the backup credential (homectl rc=$rc)."
-        RESULT[homed]="$c0"
-        return 0
-      fi
+    while [[ "$w" -lt "${YUBIOS_HOMED_CREATE_WAIT:-900}" ]]; do
+      st="$(homed_state)"
+      case "$st" in ""|active|inactive|dirty|lingering) break ;; esac
       sleep 5
       w=$((w + 5))
     done
   fi
   RESULT[homed]="$(homed_creds)"
+  read -r salts expected slots < <(homed_keyslot_state)
+  if [[ "${RESULT[homed]}" -le "$c0" ]]; then
+    yubiOS_warn "systemd-homed did not add the backup credential (homectl rc=$rc)."
+    yubiOS_warn "Details: journalctl -b -u systemd-homed -n 40 --no-pager"
+    RESULT[homed]="$c0"
+    return 0
+  fi
+  if [[ "$expected" != "?" && "$slots" != "?" && "$slots" -lt "$expected" ]]; then
+    yubiOS_warn "homed: the record gained the backup credential but the LUKS keyslots were not synced ($slots of $expected)."
+    yubiOS_warn "With BOTH keys inserted run: sudo homectl passwd $TARGET_USER"
+    RESULT[homed]=unsynced
+    yubiOS_milestone "BACKUP_STEP step=homed user=$TARGET_USER fido2_credentials=$(homed_creds) keyslots=$slots/$expected state=unsynced"
+    return 0
+  fi
   yubiOS_milestone "BACKUP_STEP step=homed user=$TARGET_USER fido2_credentials=${RESULT[homed]}"
 }
 
@@ -616,15 +905,19 @@ case "$(hid_count)" in
   *) yubiOS_die "Found $(hid_count) FIDO2 devices; insert only the backup (and optionally the primary)." ;;
 esac
 yubiOS_log "Backup FIDO2 device: ${BACKUP_HID:-n/a}${BACKUP_SERIAL:+ (serial $BACKUP_SERIAL)}"
+preflight_backup_pin
 
 if [[ -n "$PRIMARY_HID" ]]; then
   # Both inserted: steps that can name a device run first, PAM last (pamu2fcfg
-  # cannot pick a device, so the primary must be unplugged for it).
+  # cannot pick a device, so the primary must be unplugged for it). A rerun whose
+  # PAM line already holds both credentials never asks for the unplug.
   step_luks
-  step_homed
   step_sb
+  step_homed
   step_ssh
-  if want pam; then
+  if want pam && [[ "$(pam_creds)" -ge 2 && "$FORCE" != 1 ]]; then
+    step_pam
+  elif want pam; then
     yubiOS_log "Unplug the PRIMARY key for the PAM U2F step (pamu2fcfg uses the only key present)."
     if ! { wait_hid_count 1 && [[ "$(hids | head -n1)" == "$BACKUP_HID" ]]; }; then
       yubiOS_die "Only the BACKUP key ($BACKUP_HID) must be inserted for PAM U2F."
@@ -636,8 +929,8 @@ else
   step_ssh
   offer_primary
   step_luks
-  step_homed
   step_sb
+  step_homed
 fi
 
 echo ""

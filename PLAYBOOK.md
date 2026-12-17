@@ -220,6 +220,6 @@ Containerfile FROM / FEDORA_BOOTC_IMAGE / PINNED.md = docker.io/0mniteck/build-c
 | Enrollment | 5/5, `ENROLL_COMPLETE` L2163 | 5/5, `ENROLL_COMPLETE` L2641 |
 | `PK_null` and lockdown | `PK_NULL_PURGED` L1534, `SB_LOCKDOWN_OK context=enroll` L1538, `context=boot` L4014 | L1983, L1987, L4846 |
 | Boot-2 preflight | `usr_mount=ro usr_upper=sha256:e3b0c44298fc1c14 audit=1` L4015 | same, L4847 |
-| RPMB | `rpmb_devs=none rpmb_counter=no-emmc` (no eMMC fitted) | `rpmb_devs=mmcblk2rpmb rpmb_counter=key-not-programmed` (zero HUK, key programming refused) |
+| RPMB | `rpmb_devs=none rpmb_counter=no-emmc` (eMMC module fitted but `fe2e0000` fails voltage select `-110`, likely unseated; now `emmc_status=unreachable-or-unseated`) | `rpmb_devs=mmcblk2rpmb rpmb_counter=key-not-programmed` (zero HUK, key programming refused) |
 
 Known shutdown and first-boot blemishes from these runs (F1 `ldconfig` on boot 2, F2 `run-yubiOS-ab-usr\x2dbase.mount` unmount failure, F4 `bootloader-update.service` preset warning, F5 CHIPSEC WARN on ARM64) and their Wave 1 fixes are in [`refs/arm64-fvf50-fvf51-latest-production-proof-2026-12-16.md`](refs/arm64-fvf50-fvf51-latest-production-proof-2026-12-16.md). For the self-service install path see [`docs/INSTALL.md`](docs/INSTALL.md).

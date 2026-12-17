@@ -6,9 +6,10 @@
 # is programmed by OP-TEE in the secure world, and only by a one-time,
 # CID-pinned firmware build from ci_firmware-rk.yml (input rpmb_write_key_cid).
 # This helper:
-#   1. refuses rk3399 (OP-TEE has no per-device HUK there: the RPMB key
-#      HMAC(HUK, CID) would be computable from the public CID) and any SoC
-#      it does not recognise;
+#   1. refuses rk3399 until firmware publishes huk_status=provisioned-secure
+#      (today OP-TEE has no per-device HUK there: the RPMB key HMAC(HUK, CID)
+#      would be computable from the public CID; ADR-038 lists what a secret
+#      rk3399 HUK needs) and refuses any SoC it does not recognise;
 #   2. on rk3588 / rk3566 / rk3568 prints each fitted eMMC's 32-hex CID and
 #      its read-only `mmc rpmb read-counter` state;
 #   3. without --confirm-cid, explains the ceremony and stops;
@@ -23,7 +24,8 @@
 #   0  explained or confirmed (nothing was written)
 #   2  usage error
 #   3  refused: SoC without a per-device HUK (rk3399) or unknown SoC
-#   4  no eMMC with an RPMB partition on this board
+#   4  no eMMC card with an RPMB partition enumerated (the eMMC host may
+#      still have a module fitted that did not answer: see emmc_status)
 #   5  --confirm-cid does not match a fitted eMMC, or its key is already
 #      programmed, or its RPMB state could not be read
 #
@@ -68,8 +70,19 @@ fi
 soc="$(pf_detect_soc)"
 huk="$(pf_huk_class "$soc")"
 
+huk_status="$(pf_huk_status "$soc")"
+
 case "$soc" in
   rk3399)
+    if [[ "$huk_status" == "provisioned-secure" ]]; then
+      cat >&2 <<'EOF'
+REFUSED: firmware reports huk_status=provisioned-secure on RK3399, but the
+RK3399 RPMB ceremony lane is not enabled in ci_firmware-rk.yml yet. A secret
+RK3399 HUK is only meaningful behind ROM-verified boot (RK3399 SeFuse RSA hash
+and enable flag); see ADR-038 step R5. Nothing was written.
+EOF
+      exit 3
+    fi
     cat >&2 <<'EOF'
 REFUSED: RPMB key programming is not allowed on RK3399 (RockPro64).
 
@@ -82,7 +95,8 @@ protection on this chip would be worthless for its whole life.
 
 The RockPro64 stays on volatile StMM and fTPM NV with the threat-modelled
 ESP-file Secure Boot model (Path B). Run the RPMB ceremony on an OTP-HUK
-board instead (PineTab2 rk3566, or ROCK 5B rk3588 with an eMMC module).
+board instead (PineTab2 rk3566, or ROCK 5B rk3588 once its fitted eMMC
+module enumerates). ADR-038 tracks the RK3399 secret-HUK path.
 EOF
     exit 3
     ;;
@@ -120,8 +134,18 @@ printf 'yubiOS RPMB key ceremony helper (writes nothing)\n'
 printf '  SoC               %s (OP-TEE HUK class %s)\n' "$soc" "$huk"
 
 if [[ "${#names[@]}" -eq 0 ]]; then
-  printf '  eMMC              none with an RPMB partition\n'
-  printf '\nNothing to program: this board has no fitted eMMC. StMM and fTPM NV stay volatile.\n'
+  emmc_status="$(pf_emmc_status "$soc" none)"
+  printf '  eMMC              no card with an RPMB partition enumerated (emmc_status=%s)\n' "$emmc_status"
+  case "$emmc_status" in
+    unreachable-or-unseated|host-not-probed)
+      printf '\nNothing to program: the eMMC host %s is enabled but no card answered.\n' "$(pf_emmc_host_addr "$soc")"
+      printf 'A fitted module with a loose board-to-board connection reports this way; reseat it\n'
+      printf 'and re-run. StMM and fTPM NV stay volatile until then.\n'
+      ;;
+    *)
+      printf '\nNothing to program: no eMMC card enumerated on this board. StMM and fTPM NV stay volatile.\n'
+      ;;
+  esac
   exit 4
 fi
 

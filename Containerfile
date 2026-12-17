@@ -338,6 +338,7 @@ RUN ln -sf /usr/lib/yubiOS/enroll.sh              /usr/bin/yubiOS-enroll       &
     ln -sf /usr/lib/yubiOS/verify-sb-lockdown.sh    /usr/bin/yubiOS-verify-sb-lockdown && \
     ln -sf /usr/lib/yubiOS/verify-sb-lockdown.sh    /usr/bin/yubiOS-verify-sb && \
     ln -sf /usr/lib/yubiOS/yubios-upgrade.sh        /usr/bin/yubiOS-upgrade && \
+    ln -sf /usr/lib/yubiOS/rollback-counter.sh      /usr/bin/yubiOS-rollback-counter && \
     ln -sf /usr/lib/yubiOS/usr-txn.sh               /usr/bin/yubiOS-usr-txn && \
     if [ ! -e /usr/lib64/libykcs11.so ] && [ -e /usr/lib64/libykcs11.so.2 ]; then \
       ln -sf libykcs11.so.2 /usr/lib64/libykcs11.so; \
@@ -348,7 +349,7 @@ RUN ln -sf /usr/lib/yubiOS/enroll.sh              /usr/bin/yubiOS-enroll       &
 #   auth required pam_u2f.so  (U2F/HSM touch ALWAYS needed, not optional)
 # Recovery if locked out: boot with rd.break, remount rw, comment out pam_u2f
 # Source: https://github.com/Yubico/pam-u2f
-RUN cp /usr/lib/pam.d/yubiOS-sudo /etc/pam.d/sudo
+RUN cp /usr/lib/pam.d/yubiOS-sudo /etc/pam.d/sudo && cp /usr/lib/pam.d/yubiOS-sudo /usr/lib/pam.d/sudo
 
 # ── Wire PAM: yubiOS-system-auth → /etc/pam.d/system-auth ────────────────────
 # Adds pam_systemd_home.so to the system auth stack so homed users are activated
