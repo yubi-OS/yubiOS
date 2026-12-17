@@ -329,6 +329,11 @@ an alias of `vms`, sharing one case arm in ci.yml):
 - `ci_test-bootc-lifecycle.yml` — bootc upgrade/rollback + homed migration
   (OMN-156); VM legs optional on rock1 via `run_vm_legs` (45/30-min timeouts).
   Moved here from `tests`.
+  ADR-039 boot counting is unit-tested hermetically in
+  `tests/unit/test-bootcount-ab-fallback.bats` (`bootcount-finalize.sh`,
+  `boot-health.sh`, units, preset, `panic=10`, watchdog drop-in) and in the
+  `loader/entries.staged/` and `+N` cases of `test-enroll-backup-and-upgrade.bats`
+  and `test-uki-sync-and-sign.bats` (local OCI repository GC).
 - `ci_test-sysext-portable.yml` — sysext attach/detach + portable-service
   activation (OMN-156); same optional VM-legs shape (30/30-min). Moved here from
   `tests`.

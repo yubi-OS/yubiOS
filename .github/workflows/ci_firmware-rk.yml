@@ -642,9 +642,13 @@ jobs:
             # owner-setup-mode KEY_STAGING dir, or /EFI/Linux UKIs), checking
             # 1 (SD) first, then 0 (eMMC), then 2, and boot it as Boot1000.
             # Old hush has no break, so the first hit latches yubios_esp.
+            # FAT_WRITE + FAT_RENAME back efi_file_setinfo(), which systemd-boot
+            # boot counting needs to rename loader entries (+3 to +2-1) on the ESP.
             cat >> u-boot/yubios_ftpm.config <<'EOF'
           CONFIG_HUSH_PARSER=y
           CONFIG_FS_FAT=y
+          CONFIG_FAT_WRITE=y
+          CONFIG_FAT_RENAME=y
           CONFIG_CMD_FAT=y
           CONFIG_CMD_FS_GENERIC=y
           CONFIG_BOOTCOMMAND="tpm2 init && tpm2 startup TPM2_SU_CLEAR && tpm2 self_test full && echo YUBIOS_TPM_OK; setenv yubios_esp none; for d in 1 0 2; do if test ${yubios_esp} = none; then if test -e mmc ${d}:1 /EFI/BOOT/BOOTAA64.EFI; then if test -e mmc ${d}:1 /EFI/yubiOS/secureboot/PK.auth || test -e mmc ${d}:1 /EFI/yubiOS/KEY_STAGING || test -e mmc ${d}:1 /EFI/Linux; then setenv yubios_esp ${d}; fi; fi; fi; done; if test ${yubios_esp} != none; then echo YUBIOS_ESP mmc ${yubios_esp}:1; efidebug boot add -b 1000 yubiOS mmc ${yubios_esp}:1 /EFI/BOOT/BOOTAA64.EFI && efidebug boot order 1000; fi; bootefi bootmgr"
@@ -1235,7 +1239,9 @@ jobs:
           ./u-boot/scripts/kconfig/merge_config.sh -m -O u-boot u-boot/.config u-boot/yubios_ftpm.config
           make -C u-boot CROSS_COMPILE="${AARCH64_PREFIX}" ARCH=arm olddefconfig
           grep -qx 'CONFIG_OPTEE_LIB=y' u-boot/.config
-          for sym in CONFIG_HUSH_PARSER CONFIG_CMD_EFIDEBUG CONFIG_FS_FAT CONFIG_CMD_FS_GENERIC CONFIG_SUPPORT_EMMC_RPMB; do
+          # FS_FAT, FAT_WRITE, FAT_RENAME: systemd-boot boot counting renames entries through
+          # U-Boot's efi_file_setinfo(); a defconfig that drops any of them silently stops it.
+          for sym in CONFIG_HUSH_PARSER CONFIG_CMD_EFIDEBUG CONFIG_EFI_LOADER CONFIG_FS_FAT CONFIG_FAT_WRITE CONFIG_FAT_RENAME CONFIG_CMD_FS_GENERIC CONFIG_SUPPORT_EMMC_RPMB; do
             grep -qx "${sym}=y" u-boot/.config || { echo "::error::${sym}=y missing from U-Boot .config"; exit 1; }
           done
           grep -q '^CONFIG_BOOTCOMMAND=".*for d in 1 0 2; do .*/EFI/yubiOS/secureboot/PK.auth.*/EFI/yubiOS/KEY_STAGING.*efidebug boot order 1000.*bootefi bootmgr"$' u-boot/.config

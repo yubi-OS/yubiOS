@@ -10,3 +10,5 @@ disable geoclue.service
 enable yubiOS-uki-resign.path
 enable yubiOS-ostree-composefs-sync.service
 enable gdm.service
+enable yubiOS-boot-health.service
+enable yubiOS-bootcount-finalize.service

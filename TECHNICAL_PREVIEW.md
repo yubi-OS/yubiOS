@@ -229,8 +229,8 @@ Sector 32768+  : GPT Partition Table
   │              ├─ /EFI/BOOT/BOOTAA64.EFI & /EFI/systemd/systemd-bootaa64.efi (signed by U2F/HSM 9a)
   │              ├─ /EFI/Linux/bootc/bootc_composefs-<digest>.efi (Type2 UKI with .splash + .cmdline, signed)
   │              ├─ /EFI/yubiOS/keys/{PK,KEK,db}.{auth,crt,cer,esl}
-  │              └─ /loader/entries/bootc_yubios-45-1.conf
-  ├─ p2 (8G)   : yubiOS-root (ext4 -O verity,^has_journal, mounted at /sysroot)
+  │              └─ /loader/entries/bootc_fedora-45-1.conf
+  ├─ p2 (16G)  : yubiOS-root (ext4 -O verity -J size=64 -m 1, mounted at /sysroot)
   │              ├─ /sysroot/composefs/images/<digest> (composefs EROFS + fs-verity objects)
   │              ├─ /sysroot/boot/loader -> loader.1 (libostree BLS symlink + ostree-1.conf)
   │              └─ /sysroot/ostree/repo & /sysroot/ostree/deploy/default/deploy/<csum>.0
@@ -248,9 +248,9 @@ Sector 32768+  : GPT Partition Table
    - **Step 1/5 — Secure Boot Signing (`yubiOS-enroll-sb`):**
      Enrolls `PK`, `KEK`, and `db` into OP-TEE StandaloneMM (`SetupMode: 1 -> 0`), re-signs `systemd-boot` and the Type2 UKI with your U2F/HSM PIV slot `9a` key (enter PIV PIN + touch U2F/HSM), and commits the signed UKI to the on-device local OCI store (`oci:/var/lib/yubiOS/oci:yubios-local:latest`).
    - **Step 2/5 — Disk Encryption & 3-Way `/usr` OverlayFS (`yubiOS-enroll-luks`):**
-     Creates partition `p3` across all remaining disk space, formats it as LUKS2 (`crypt`), initializes LVM VG `lvm` (`usr_a` `1%`, `usr_b` `1%`, `yubios-root` `96%`, `2%` free), prints your offline recovery key, enrolls your U2F/HSM FIDO2 `hmac-secret` token (enter FIDO2 PIN + touch U2F/HSM), and mounts the writable 3-way `/usr` OverlayFS and `/var/home`.
+     Creates partition `p3` across all remaining disk space, formats it as LUKS2 (`crypt`), initializes LVM VG `lvm` (`usr_a` `1%`, `usr_b` `1%`, `yubios-var` `12%` for the local OCI store and containers, `yubios-root` on the rest, `2%` free), prints your offline recovery key, enrolls your U2F/HSM FIDO2 `hmac-secret` token (enter FIDO2 PIN + touch U2F/HSM), and mounts the writable 3-way `/usr` OverlayFS and `/var/home`.
    - **Step 3/5 — Encrypted User Home (`yubiOS-enroll-homed`):**
-     Creates your LUKS2+BTRFS home directory (`/var/home/yubios.home`) unlocked by your U2F/HSM FIDO2 credential.
+     Creates your LUKS2 + ext4 home directory (`/var/home/yubios.home`), opened with your U2F/HSM FIDO2 credential.
    - **Step 4/5 — OpenSSH Resident Key (`yubiOS-enroll-ssh`):**
      Generates a hardware-resident `ed25519-sk` SSH key on the U2F/HSM (touch U2F/HSM twice).
    - **Step 5/5 — PAM U2F (`yubiOS-enroll-pam`):**
@@ -308,6 +308,8 @@ sudo systemctl reboot
 sudo yubiOS-upgrade --verify     # UPGRADE_BOOT_OK, or UPGRADE_BOOT_ROLLED_BACK
 sudo yubiOS-upgrade --rollback   # bootc rollback, re-signing the rollback UKI if needed
 ```
+
+`--apply` arms the staged boot entry with three tries ([ADR-039](docs/ADR.md)). A staged deployment that panics, hangs or fails `yubiOS-boot-health.service` falls back to the previous owner-signed deployment by itself, and `--verify` then reports `auto_fallback=yes`.
 
 The `/usr` overlay is read-only by default ([ADR-035](docs/ADR.md)). Package changes run inside one owner transaction:
 

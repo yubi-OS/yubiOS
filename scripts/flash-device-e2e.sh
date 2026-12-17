@@ -75,14 +75,21 @@ resolve_board_target_spec() {
   esac
 }
 
+# p2 (yubiOS-root, /sysroot) size. 16 GiB leaves room for two composefs deployments
+# plus the persistent journal; enroll-luks.sh appends p3 (yubiOS-luks) after it.
+FLASH_ROOT_SIZE="${FLASH_ROOT_SIZE:-16G}"
+
 render_sfdisk_layout() {
   local board_name="$1"
   resolve_board_target_spec "$board_name"
+  case "$FLASH_ROOT_SIZE" in
+    ''|*[!0-9KMGT]*|[KMGT]*|*[KMGT]?*) die "FLASH_ROOT_SIZE must be an sfdisk size such as 16G or 16384M (got '$FLASH_ROOT_SIZE')" ;;
+  esac
   cat <<EOF
 label: gpt
 first-lba: 32768
 start=32768, size=512M, type=c12a7328-f81f-11d2-ba4b-00a0c93ec93b, name="ESP"
-size=8G, type=${DPS_ROOT_PART_UUID}, name="yubiOS-root"
+size=${FLASH_ROOT_SIZE}, type=${DPS_ROOT_PART_UUID}, name="yubiOS-root"
 EOF
 }
 
@@ -784,7 +791,9 @@ provision_sd_directly() {
   wipe_stale_tail "$dev" "$p2"
 
   sudo "${THROTTLE[@]}" mkfs.vfat -F 32 -n EFI "$p1"
-  sudo "${THROTTLE[@]}" mkfs.ext4 -F -q -O verity,^has_journal -E lazy_itable_init=1 -L yubiOS-root "$p2"
+  # p2 keeps a 64 MiB ext4 journal (an unclean power cut no longer leaves /sysroot
+  # needing a full fsck) and a 1% root reserve instead of the 5% default.
+  sudo "${THROTTLE[@]}" mkfs.ext4 -F -q -O verity -J size=64 -m 1 -E lazy_itable_init=1,nodiscard -L yubiOS-root "$p2"
   sudo mkdir -p "$MNT_DIR"
   sudo mount -o noatime,nobarrier "$p2" "$MNT_DIR"
   sudo install -d -m 0755 "$MNT_DIR/boot"

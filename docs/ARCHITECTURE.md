@@ -38,7 +38,7 @@ graph LR
 
     subgraph HIDRAW["FIDO2 interface (hidraw)"]
         DISK["Disk unlock\nsystemd-cryptenroll --fido2-device=auto\nLUKS2 root + swap"]
-        HOME["Home encryption\nhomectl create --fido2-device=auto\nper-user LUKS2 btrfs"]
+        HOME["Home encryption\nhomectl create --fido2-device=auto\nper-user LUKS2 ext4"]
         SSH["SSH authentication\ned25519-sk -O resident\n-O verify-required"]
         PAM["sudo / login\npam-u2f 1.3.1+\nauth required pam_u2f.so"]
         TOTP["App 2FA\nykman oath\nyubiOS-enroll-totp"]
@@ -69,7 +69,7 @@ graph TD
     UKI["📦 Unified Kernel Image\n.linux + .initrd + .cmdline\n.pcrsig + .pcrpkey"]
     CFS["🔒 composefs deployment\nEROFS metadata + fs-verity objects\n/etc + /var from writable /state"]
     BACKING["🔐 physical sysroot\next4/Btrfs with fs-verity\noptionally inside LUKS2"]
-    HOMED["🏠 systemd-homed\nper-user LUKS2 btrfs\nFIDO2 per user"]
+    HOMED["🏠 systemd-homed\nper-user LUKS2 ext4\nFIDO2 per user"]
     YK["🔑 U2F/HSM 5\nPhysical possession required"]
     PCR["PCR 11 (TPM/fTPM, if present)\nboot phases measured\ninitrd-enter to complete"]
 
@@ -345,7 +345,7 @@ graph LR
 
     subgraph REPART["Created on first boot — systemd-repart"]
         USRB["5-7 /usr B\n_empty until first update"]
-        ROOTFS["8 root fs\nLUKS2 btrfs\nFIDO2 enrolled\nsized to disk"]
+        ROOTFS["8 root fs\nLUKS2 ext4\nFIDO2 enrolled\nsized to disk"]
         HOMEFS["9 home fs\nhomed per-user LUKS2"]
         SWAPFS["10 swap\nencrypted"]
     end
@@ -379,6 +379,30 @@ sequenceDiagram
     UA->>UA: verify health
     UA->>ESP: bootctl set-boot-good
     Note over ESP: counter stripped -> yubiOS_0.y permanent
+```
+
+The bootc composefs path on Rockchip boards ([ADR-039](ADR.md)) keeps one enlarged `/sysroot` (`p2`, `16G`) and counts boots on the BLS entry instead of the UKI file name:
+
+```mermaid
+sequenceDiagram
+    actor Owner
+    participant UP as yubiOS-upgrade
+    participant BC as bootc
+    participant ESP as ESP (/run/yubiOS/efi)
+    participant FIN as yubiOS-bootcount-finalize
+    participant UB as U-Boot + systemd-boot
+    participant BH as yubiOS-boot-health
+
+    Owner->>UP: sudo yubiOS-upgrade upgrade
+    UP->>BC: bootc upgrade / switch
+    BC->>ESP: UKI + loader/entries.staged/*-1.conf, *-0.conf
+    UP->>ESP: re-sign staged UKI (slot 9a), verify_pair
+    UP->>ESP: rename staged *-1.conf -> *-1+3.conf
+    Note over BC,FIN: shutdown: bootc-finalize-staged swaps entries.staged -> entries
+    FIN->>ESP: arm +3, or demote an un-resigned staged UKI
+    UB->>ESP: each boot renames +3 -> +2-1 -> +1-2 -> +0-3
+    BH->>ESP: healthy: systemd-bless-boot good + strip +N
+    Note over UB,BH: unhealthy or panic (panic=10) or watchdog reset: reboot, +0-3 falls back to the rollback entry
 ```
 
 `PINNED.md` is the single source of truth for base-image digests and tool pins. Run-specific digests in old workflow logs or historical ADRs are evidence, not evergreen requirements.

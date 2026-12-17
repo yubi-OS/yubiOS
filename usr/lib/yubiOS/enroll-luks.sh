@@ -8,7 +8,10 @@
 #   - LVM2 Volume Group 'lvm' inside /dev/mapper/crypt:
 #       * usr_a       : 1%VG  (/dev/lvm/usr_a, ext4 + fs-verity, /usr slot A 3-way overlay)
 #       * usr_b       : 1%VG  (/dev/lvm/usr_b, ext4 + fs-verity, /usr slot B 3-way overlay)
-#       * yubios-root : 96%VG (/dev/lvm/yubios-root, ext4, mounted at /var/home for systemd-homed)
+#       * yubios-var  : 12%VG (/dev/lvm/yubios-var, ext4, bind-mounted by ab-etc-merge.sh onto
+#                       /var/lib/yubiOS/oci and /var/lib/containers so OCI and podman storage
+#                       live inside the encrypted VG instead of on p2)
+#       * yubios-root : 84%VG (/dev/lvm/yubios-root, ext4, mounted at /var/home for systemd-homed)
 #       * 2%VG        : left unallocated/empty at the end of the 'lvm' VG
 #
 # Disk scoping (fvf47): only the disk that backs the running deployment is ever
@@ -31,6 +34,7 @@ LIBEXEC="${YUBIOS_LIBEXEC_DIR:-/usr/lib/yubiOS}"
 DEV="${YUBIOS_DEV_DIR:-/dev}"
 CRYPT_DEV="$DEV/mapper/crypt"
 LVM_ROOT_LV="$DEV/lvm/yubios-root"
+LVM_VAR_LV="$DEV/lvm/yubios-var"
 CRYPTTAB="${YUBIOS_CRYPTTAB:-/etc/crypttab}"
 RUN_DIR="${YUBIOS_RUN_DIR:-/run/yubiOS}"
 BOOTSTRAP_KEY="$RUN_DIR/luks-bootstrap.key"
@@ -185,10 +189,13 @@ ensure_luks_partition() {
   lvm pvcreate -ff -y "$CRYPT_DEV" >&2
   lvm vgcreate -y lvm "$CRYPT_DEV" >&2
 
-  echo "[yubiOS] Creating LVM logical volumes inside 'lvm': usr_a (1%VG), usr_b (1%VG), yubios-root (96%VG), leaving 2%VG empty at end..." >&2
-  lvm lvcreate -y -l 1%VG -n usr_a lvm >&2
-  lvm lvcreate -y -l 1%VG -n usr_b lvm >&2
-  lvm lvcreate -y -l 96%VG -n yubios-root lvm >&2
+  echo "[yubiOS] Creating LVM logical volumes inside 'lvm': usr_a (1%VG), usr_b (1%VG), yubios-var (12%VG), yubios-root (84%VG), leaving 2%VG empty at end..." >&2
+  # -Wy -Zy: wipe stale signatures and zero the first 4 KiB of each new LV, so a
+  # re-enrollment never finds an old superblock and -y never stops on a prompt.
+  lvm lvcreate -Wy -Zy -y -l 1%VG -n usr_a lvm >&2
+  lvm lvcreate -Wy -Zy -y -l 1%VG -n usr_b lvm >&2
+  lvm lvcreate -Wy -Zy -y -l 12%VG -n yubios-var lvm >&2
+  lvm lvcreate -Wy -Zy -y -l 84%VG -n yubios-root lvm >&2
   lvm vgchange -ay lvm >&2
   udevadm settle --timeout=10 >/dev/null 2>&1 || true
 
@@ -216,6 +223,10 @@ ensure_luks_partition() {
   # noinit_itable by ab-etc-merge.sh / enroll-homed.sh so ext4lazyinit never competes with
   # systemd-homework I/O on the SD card.
   mkfs.ext4 -F -J size=64 -E nodiscard,lazy_itable_init=1 -L yubios-root "$LVM_ROOT_LV" >&2
+
+  echo "[yubiOS] Formatting /dev/lvm/yubios-var (ext4, OCI and podman storage)..." >&2
+  # Same journal and lazy inode table policy as yubios-root, with a 1% root reserve.
+  mkfs.ext4 -F -J size=64 -m 1 -E nodiscard,lazy_itable_init=1 -L yubios-var "$LVM_VAR_LV" >&2
 
   echo "$p_luks"
 }
@@ -340,5 +351,5 @@ fi
 mkdir -p "$YUBIOS_STATE_DIR"
 install -m 0644 /dev/null "$YUBIOS_STATE_DIR/.luks-enrolled"
 echo ""
-echo "FIDO2 disk encryption enrolled on $LUKS_DEV: crypt > lvm > (usr_a 1%, usr_b 1% -> /usr 3-way overlay, yubios-root 96%, 2% empty)."
+echo "FIDO2 disk encryption enrolled on $LUKS_DEV: crypt > lvm > (usr_a 1%, usr_b 1% -> /usr 3-way overlay, yubios-var 12%, yubios-root 84%, 2% empty)."
 echo "On next boot: systemd-cryptsetup will prompt for your FIDO2 PIN and U2F/HSM touch."

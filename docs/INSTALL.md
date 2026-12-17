@@ -91,7 +91,12 @@ sudo yubiOS-upgrade --verify     # UPGRADE_BOOT_OK, or UPGRADE_BOOT_ROLLED_BACK
 sudo yubiOS-upgrade --rollback   # bootc rollback, re-signing the rollback UKI if needed
 ```
 
-`--apply` reports a safe reboot only when the staged UKI and the rollback UKI both verify against your certificates.
+`--apply` reports a safe reboot only when the staged UKI and the rollback UKI both verify against your certificates. It then arms the staged boot entry with three tries ([ADR-039](ADR.md)):
+
+- `yubiOS-boot-health.service` marks the new deployment good once the root filesystem, `systemd-homed`, the encrypted `/usr` overlay and GDM are up.
+- A deployment that panics (`panic=10`), hangs (hardware watchdog, `RuntimeWatchdogSec=30s`) or fails that check reboots, and after three tries the board boots the previous deployment by itself.
+- `sudo yubiOS-upgrade status` shows `bootcount=` for the booted entry; `--verify` reports `UPGRADE_BOOT_ROLLED_BACK ... auto_fallback=yes` after an automatic fallback.
+- A plain `sudo bootc upgrade` leaves the staged UKI CI-signed. At shutdown `yubiOS-bootcount-finalize.service` keeps the owner-signed deployment as the default until you run `sudo yubiOS-upgrade resign`.
 
 The `/usr` overlay is read-only by default ([ADR-035](ADR.md)). Package changes run inside one owner transaction:
 

@@ -61,8 +61,8 @@ fake_soc() { # rockchip,<soc> board-compatible model
 }
 
 fake_efivars() { # secureboot setupmode
-  printf "\x06\x00\x00\x00\x0$1" > "$S/sys/firmware/efi/efivars/SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c"
-  printf "\x06\x00\x00\x00\x0$2" > "$S/sys/firmware/efi/efivars/SetupMode-8be4df61-93ca-11d2-aa0d-00e098032b8c"
+  printf '%b' "\x06\x00\x00\x00\x0$1" > "$S/sys/firmware/efi/efivars/SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c"
+  printf '%b' "\x06\x00\x00\x00\x0$2" > "$S/sys/firmware/efi/efivars/SetupMode-8be4df61-93ca-11d2-aa0d-00e098032b8c"
 }
 
 fake_tpm() { : > "$S/dev/tpm0"; : > "$S/dev/tpmrm0"; }
@@ -397,9 +397,28 @@ run_policy_otp() { # flavor huk_ceremony rollback_target rollback_commit
   [ "$(grep -o '\bdone\b' <<<"$cmd" | wc -l)" -eq 1 ]
   # QEMU keeps the plain bootmgr command; rockchip enables the shell pieces.
   grep -q 'CONFIG_BOOTCOMMAND="tpm2 init && tpm2 startup TPM2_SU_CLEAR && tpm2 self_test full && echo YUBIOS_TPM_OK; bootefi bootmgr"' "$WF"
-  for sym in CONFIG_HUSH_PARSER=y CONFIG_FS_FAT=y CONFIG_CMD_FS_GENERIC=y CONFIG_CMD_EFIDEBUG=y; do
+  for sym in CONFIG_HUSH_PARSER=y CONFIG_FS_FAT=y CONFIG_FAT_WRITE=y CONFIG_FAT_RENAME=y CONFIG_CMD_FS_GENERIC=y CONFIG_CMD_EFIDEBUG=y; do
     grep -q "^          ${sym}$" "$WF"
   done
+}
+
+@test "U-Boot keeps FAT write + rename for systemd-boot boot counting and the build asserts them" {
+  # efi_file_setinfo() renames loader entries (+3 to +2-1) only with FAT_WRITE + FAT_RENAME.
+  frag="$(awk '/cat >> u-boot\/yubios_ftpm.config <<.EOF.$/ {f=1; next} f && /^          EOF$/ {exit} f' "$WF")"
+  [[ "$frag" == *"CONFIG_FS_FAT=y"* ]]
+  [[ "$frag" == *"CONFIG_FAT_WRITE=y"* ]]
+  [[ "$frag" == *"CONFIG_FAT_RENAME=y"* ]]
+  grep -q '^          CONFIG_EFI_LOADER=y$' "$WF"
+  loop="$(grep -E '^ +for sym in CONFIG_HUSH_PARSER .*; do$' "$WF")"
+  loop="${loop%; do}"
+  [ "$(grep -cE '^ +for sym in CONFIG_HUSH_PARSER .*; do$' "$WF")" -eq 1 ]
+  for sym in CONFIG_EFI_LOADER CONFIG_FS_FAT CONFIG_FAT_WRITE CONFIG_FAT_RENAME CONFIG_SUPPORT_EMMC_RPMB; do
+    [[ " $loop " == *" $sym "* ]]
+  done
+  grep -qF 'grep -qx "${sym}=y" u-boot/.config || { echo "::error::${sym}=y missing from U-Boot .config"; exit 1; }' "$WF"
+  if python3 -c 'import yaml' 2>/dev/null; then
+    python3 -c 'import sys, yaml; yaml.safe_load(open(sys.argv[1]))' "$WF"
+  fi
 }
 
 @test "BOOTCOMMAND prefers a CI-staged SD over a foreign eMMC ESP" {

@@ -521,11 +521,14 @@ homed_presence_watch() {
     [[ "$n" -eq "$max" ]] || continue
     printf 'loop %s\n' "$n" > "$mark"
     printf '[yubiOS] homectl repeated the presence prompt %s times without finishing (systemd#27909); stopping it.\n' "$n" >&2
-    for ((i = 0; i < 50 && -z "$pid"; i++)); do
+    for ((i = 0; i < 50; i++)); do
+      [[ -z "$pid" ]] || break
       pid="$(cat "$pidf" 2>/dev/null || true)"
       [[ -n "$pid" ]] || command sleep 0.1 2>/dev/null || true
     done
-    [[ -n "$pid" ]] && kill -TERM "$pid" 2>/dev/null || true
+    if [[ -n "$pid" ]]; then
+      kill -TERM "$pid" 2>/dev/null || true
+    fi
   done
 }
 
@@ -563,7 +566,7 @@ homed_update_bounded() {
 }
 
 step_homed() {
-  local c0 rc w salts expected slots st bw_fw _hpin=""
+  local c0 rc w expected slots st bw_fw _hpin=""
   want homed || return 0
   if ! command -v homectl >/dev/null 2>&1 || ! homectl inspect "$TARGET_USER" >/dev/null 2>&1; then
     yubiOS_log "homed: no systemd-homed user '$TARGET_USER'; skipping."
@@ -571,7 +574,7 @@ step_homed() {
     return 0
   fi
   c0="$(homed_creds)"
-  read -r salts expected slots < <(homed_keyslot_state)
+  read -r _ expected slots < <(homed_keyslot_state)
   if [[ "$c0" -ge 2 && "$FORCE" != 1 ]]; then
     if [[ "$expected" != "?" && "$slots" != "?" && "$slots" -lt "$expected" ]]; then
       # Never add a third credential to "repair" this: resync the keyslots instead.
@@ -635,7 +638,7 @@ step_homed() {
       _hpin=""
       yubiOS_warn "homed: that PIN does not open the BACKUP key (serial $BACKUP_SERIAL); homectl was not started."
       yubiOS_warn "Give both keys the SAME FIDO2 PIN (ykman --device <serial> fido access change-pin), then rerun: sudo yubiOS-enroll-backup --only homed"
-      RESULT[homed]=pin-mismatch
+      RESULT[homed]="pin-mismatch"
       yubiOS_milestone "BACKUP_STEP step=homed user=$TARGET_USER state=pin-mismatch key=backup"
       return 0
     fi
@@ -643,7 +646,7 @@ step_homed() {
       _hpin=""
       yubiOS_warn "homed: that PIN opens the BACKUP key but not the PRIMARY (serial $PRIMARY_SERIAL); homectl was not started."
       yubiOS_warn "Give both keys the SAME FIDO2 PIN (ykman --device <serial> fido access change-pin), then rerun: sudo yubiOS-enroll-backup --only homed"
-      RESULT[homed]=pin-mismatch
+      RESULT[homed]="pin-mismatch"
       yubiOS_milestone "BACKUP_STEP step=homed user=$TARGET_USER state=pin-mismatch key=primary"
       return 0
     fi
@@ -673,7 +676,7 @@ step_homed() {
     done
   fi
   RESULT[homed]="$(homed_creds)"
-  read -r salts expected slots < <(homed_keyslot_state)
+  read -r _ expected slots < <(homed_keyslot_state)
   if [[ "${RESULT[homed]}" -le "$c0" ]]; then
     yubiOS_warn "systemd-homed did not add the backup credential (homectl rc=$rc)."
     yubiOS_warn "Details: journalctl -b -u systemd-homed -n 40 --no-pager"

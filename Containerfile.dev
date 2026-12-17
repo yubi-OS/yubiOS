@@ -188,6 +188,17 @@ RUN test -s /usr/lib/systemd/system/serial-getty@.service.d/10-yubiOS-test-autol
     test -f /etc/yubiOS/.dev-image && \
     ! grep -Eq '"(quiet|splash)"' /usr/lib/bootc/kargs.d/50-yubiOS.toml
 
+# ADR-039: the dev image inherits the boot-counting units, the panic=10 karg (the
+# dev sed above only appends after "audit=1") and the watchdog drop-in from the
+# base image. Fail the build if the dev layer lost any of them.
+RUN test -x /usr/lib/yubiOS/boot-health.sh && \
+    test -x /usr/lib/yubiOS/bootcount-finalize.sh && \
+    test -L /usr/lib/systemd/system/multi-user.target.wants/yubiOS-boot-health.service && \
+    test -L /usr/lib/systemd/system/multi-user.target.wants/yubiOS-bootcount-finalize.service && \
+    test -s /usr/lib/systemd/system/systemd-bless-boot.service.d/yubiOS-esp.conf && \
+    test -s /usr/lib/systemd/system.conf.d/yubiOS-watchdog.conf && \
+    grep -Fq '"panic=10",' /usr/lib/bootc/kargs.d/50-yubiOS.toml
+
 # ADR-031 rule 1: default yubiOS images ship virtio-gpu only. devtmpfs
 # re-creates /dev/vfio from the kernel device tree after the tmpfiles
 # remove + udev rule fire; this systemd oneshot is the post-sysinit
