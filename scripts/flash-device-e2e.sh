@@ -878,6 +878,16 @@ EOF
     if sudo find "$MNT_DIR/boot/EFI/yubiOS" -type f \( -name '*.auth' -o -name '*.esl' -o -name '*.key' \) | grep -q .; then
       die "owner-setup-mode: Secure Boot key material is still present on the ESP"
     fi
+    # bootctl install (run by bootc install) always creates an empty loader/keys/ (systemd
+    # bootctl-install.c esp_subdirs). systemd-boot only auto-enrolls from loader/keys/<name>/,
+    # so an empty directory is inert, but owner-setup-mode media ships without it.
+    if sudo test -d "$MNT_DIR/boot/loader/keys"; then
+      if sudo find "$MNT_DIR/boot/loader/keys" -mindepth 1 | grep -q .; then
+        die "owner-setup-mode: ESP loader/keys/ carries systemd-boot auto-enroll content"
+      fi
+      echo "owner-setup-mode: removing empty $MNT_DIR/boot/loader/keys (created by bootctl install)"
+      sudo rmdir "$MNT_DIR/boot/loader/keys"
+    fi
     printf 'owner-setup-mode\n' | sudo tee "$MNT_DIR/boot/EFI/yubiOS/KEY_STAGING" >/dev/null
   fi
 

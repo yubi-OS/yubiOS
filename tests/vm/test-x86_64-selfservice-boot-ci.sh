@@ -28,8 +28,8 @@
 #   offline (before boot, read-only loop of the writable copy)
 #     GPT: ESP (c12a7328-...) + DPS x86-64 root (4f68bce3-...) named yubiOS-root;
 #     root fs ext4 LABEL=yubiOS-root; ESP carries KEY_STAGING=owner-setup-mode,
-#     no *.auth/*.esl/*.key/*.crt/*.cer/*.der/*.pem/*.p12, no loader/keys/
-#     auto-enroll directory, no PEM blocks, no 'YUBIOS Test Slot 9a' (the
+#     no *.auth/*.esl/*.key/*.crt/*.cer/*.der/*.pem/*.p12, no entry under
+#     loader/keys/ (systemd-boot auto-enroll content), no PEM blocks, no 'YUBIOS Test Slot 9a' (the
 #     SIGNKEY=test slot 9a cert) anywhere on the ESP; root carries no
 #     /etc/yubiOS/.dev-image, /usr/lib/yubiOS/.dev-image or /etc/yubiOS/dev-mode.
 #   runtime (in-guest probe)
@@ -159,8 +159,16 @@ ESP="$WORK/mnt/esp"
 keyfiles="$(find "$ESP" -type f \( -iname '*.auth' -o -iname '*.esl' -o -iname '*.key' -o -iname '*.crt' \
   -o -iname '*.cer' -o -iname '*.der' -o -iname '*.pem' -o -iname '*.p12' -o -iname '*.pfx' \) -printf '%P\n')"
 [ -z "$keyfiles" ] || die "ESP carries Secure Boot variable payloads or key material: $(echo "$keyfiles" | tr '\n' ' ')"
-if find "$ESP" -ipath '*/loader/keys*' | grep -q .; then
-  die "ESP carries a systemd-boot loader/keys/ auto-enroll directory"
+# bootctl install always creates an empty loader/keys/ (systemd bootctl-install.c
+# esp_subdirs); systemd-boot only auto-enrolls from loader/keys/<name>/*.auth, so the
+# check fails on any entry below loader/keys/, and on loader/keys being a non-directory.
+sdkeys="$(find "$ESP" -maxdepth 2 -ipath "$ESP/loader/keys" 2>/dev/null | head -n1 || true)"
+if [ -n "$sdkeys" ]; then
+  [ -d "$sdkeys" ] || die "ESP loader/keys is not a directory"
+  if find "$sdkeys" -mindepth 1 | grep -q .; then
+    die "ESP carries systemd-boot loader/keys/ auto-enroll content: $(cd "$sdkeys" && find . -mindepth 1 | tr '\n' ' ')"
+  fi
+  echo "note: empty loader/keys/ present (bootctl install esp_subdirs), no auto-enroll content" >> "$EVID/offline-audit.txt"
 fi
 if grep -rlaF -e '-----BEGIN' "$ESP" | grep -q .; then
   die "ESP carries a PEM block: $(grep -rlaF -e '-----BEGIN' "$ESP" | tr '\n' ' ')"
@@ -179,7 +187,7 @@ if command -v sbverify >/dev/null 2>&1; then
     { echo "--- sbverify --list ${efi#"$ESP"/}"; sbverify --list "$efi" 2>&1 | sed -n '1,12p'; } >> "$EVID/offline-audit.txt" || true
   done < <(find "$ESP/EFI" -type f -iname '*.efi' -print0)
 fi
-echo "PASS esp: KEY_STAGING=owner-setup-mode, no PK/KEK/db payloads, no key material, no loader/keys, no SIGNKEY=test slot 9a cert"
+echo "PASS esp: KEY_STAGING=owner-setup-mode, no PK/KEK/db payloads, no key material, no loader/keys content, no SIGNKEY=test slot 9a cert"
 umount "$ESP"
 
 mount -o ro,noload "${LOOP}p2" "$WORK/mnt/root" 2>/dev/null || mount -o ro "${LOOP}p2" "$WORK/mnt/root"
