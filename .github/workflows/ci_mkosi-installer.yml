@@ -332,6 +332,16 @@ jobs:
           rm -f Containerfile.mkosi-base
           tar -xf mkosi.base.tar --wildcards --to-stdout 'usr/lib/modules/*/initramfs.img' > mkosi.initrd.img
           test -s mkosi.initrd.img
+          # Tools tree release: Debian 'unstable', not mkosi's default 'testing'.
+          # dnf (4.24.0-1) was REMOVED from Debian testing after the last green
+          # run (45241987553, 2026-11-23); apt then fails building the tools tree
+          # with "E: Package 'dnf' has no installation candidate" (run
+          # 49939737873). The Fedora 45 image is installed by the tools tree's
+          # dnf, so dnf is mandatory. unstable still carries the identical
+          # dnf/python3-dnf 4.24.0-1 + rpm 6.1.0-1 the green run used, and every
+          # other default tools-tree package resolves there. Only the build
+          # tooling moves; the image content is still the digest-pinned
+          # FEDORA_BOOTC_IMAGE skeleton + Fedora 45 packages.
           mkosi \
             --source-date-epoch "$SOURCE_DATE_EPOCH" \
             --seed "$YUBIOS_MKOSI_SEED" \
@@ -345,6 +355,7 @@ jobs:
             --profile minimal \
             --package systemd-boot-unsigned \
             --bootable yes \
+            --tools-tree-release unstable \
             --tools-tree-package softhsm2 \
             --tools-tree-package pkcs11-provider \
             --tools-tree-package distribution-gpg-keys \
@@ -1043,7 +1054,13 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update -qq
-          sudo apt-get install -y -qq podman skopeo dosfstools e2fsprogs fdisk parted xxd zstd sbsigntool usbutils util-linux python3
+          # Every host tool scripts/build-board-sd-image.sh + flash-device-e2e.sh
+          # (owner-setup-mode) call: podman/skopeo, sfdisk (fdisk), partprobe (parted),
+          # mkfs.vfat (dosfstools), mkfs.ext4 -O verity (e2fsprogs), xxd, zstd,
+          # sbverify (sbsigntool), openssl, lsusb (usbutils), losetup/partx/wipefs/
+          # taskset/ionice (util-linux), python3. openssl is listed explicitly
+          # rather than trusting the runner image.
+          sudo apt-get install -y -qq podman skopeo dosfstools e2fsprogs fdisk parted xxd zstd sbsigntool openssl usbutils util-linux python3
       - name: "Resolve docker.io/0mniteck/yubios:latest to an immutable index digest"
         id: img
         run: |

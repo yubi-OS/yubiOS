@@ -670,68 +670,67 @@ jobs:
             --add-kek "$GUID" mkosi.output/pki/sb.crt \
             --add-db  "$GUID" mkosi.output/pki/sb.crt
           virt-fw-vars --input ovmf/VARS.run.fd --print | grep -i secure || true
-          if [ "${{ matrix.arch }}" = "arm64" ]; then
-            openssl genrsa -out /tmp/foreign.key 2048 2>/dev/null
-            openssl req -new -x509 -key /tmp/foreign.key -sha256 -days 1 \
-              -subj "/CN=Foreign ROTPK (arm64 SB differential)" -out /tmp/foreign.crt
-            FGUID="a0baa8a3-041d-48a8-bc87-c36d5badc0de"
-            virt-fw-vars \
-              --input ${{ matrix.fw_dir }}/${{ matrix.vars_fd }} \
-              --output ovmf/VARS.foreign.fd \
-              --secure-boot \
-              --set-pk  "$FGUID" /tmp/foreign.crt \
-              --add-kek "$FGUID" /tmp/foreign.crt \
-              --add-db  "$FGUID" /tmp/foreign.crt
-          fi
+          # V82: foreign PK/KEK/db varstore for BOTH arches. The SB proof is
+          # a positive/foreign-db differential on amd64 too (see boot step).
+          openssl genrsa -out /tmp/foreign.key 2048 2>/dev/null
+          openssl req -new -x509 -key /tmp/foreign.key -sha256 -days 1 \
+            -subj "/CN=Foreign ROTPK (${{ matrix.arch }} SB differential)" -out /tmp/foreign.crt
+          FGUID="a0baa8a3-041d-48a8-bc87-c36d5badc0de"
+          virt-fw-vars \
+            --input ${{ matrix.fw_dir }}/${{ matrix.vars_fd }} \
+            --output ovmf/VARS.foreign.fd \
+            --secure-boot \
+            --set-pk  "$FGUID" /tmp/foreign.crt \
+            --add-kek "$FGUID" /tmp/foreign.crt \
+            --add-db  "$FGUID" /tmp/foreign.crt
 
       - name: Boot signed UKI in QEMU Secure Boot VM
+        shell: bash
+        env:
+          ARCH: ${{ matrix.arch }}
+          QEMU_BIN: ${{ matrix.qemu_bin }}
+          QEMU_MACHINE: ${{ matrix.machine }}
+          QEMU_CPU: ${{ matrix.cpu }}
+          QEMU_SMP: ${{ matrix.smp }}
+          BOOT_TIMEOUT: ${{ matrix.boot_timeout }}
         run: |
           set -euo pipefail
           ukify inspect mkosi.output/yubios.efi --json=short \
             | jq -r '.[".cmdline"].text // empty' > /tmp/cmdline.txt
           test -s /tmp/cmdline.txt || { echo "::error::empty cmdline extracted from UKI"; exit 1; }
-          # V81: add -net none. Debian's qemu-efi-aarch64 doesn't ship
-          # efi-virtio.rom; the default `virt` machine tries to instantiate
-          # a virtio-net nic, fails to load the romfile, and exits with
-          # "failed to find romfile "efi-virtio.rom"" before firmware
-          # boots. Disabling the nic avoids the romfile dependency without
-          # affecting the SB enforcement proof (we don't need network for
-          # this leg -- the UKI just needs to execute and reach 'Booting Linux').
-          START=$(date +%s)
-          timeout ${{ matrix.boot_timeout }} ${{ matrix.qemu_bin }} \
-            -machine ${{ matrix.machine }} \
-            -cpu ${{ matrix.cpu }} -smp ${{ matrix.smp }} -m 4G \
-            -drive if=pflash,format=raw,readonly=on,file=ovmf/CODE.fd \
-            -drive if=pflash,format=raw,file=ovmf/VARS.run.fd \
-            -kernel mkosi.output/yubios.efi \
-            -append "$(cat /tmp/cmdline.txt)" \
-            -net none \
-            -nographic \
-            -serial mon:stdio \
-            -display none \
-            -no-reboot \
-            > /tmp/qemu.log 2>&1 || true
-          echo "=== QEMU wall time: $(( $(date +%s) - START ))s (limit ${{ matrix.boot_timeout }}s) ==="
-          echo "=== full serial log ($(wc -l < /tmp/qemu.log) lines) ==="
-          cat /tmp/qemu.log
-          echo "=== end serial log ==="
-          if [ "${{ matrix.arch }}" = "amd64" ]; then
-            if grep -E -i 'Secure Boot[: ]+(enabled|yes)' /tmp/qemu.log; then
-              echo "Assertion 4 PASS: systemd-stub reports Secure Boot enabled"
-            else
-              echo "::error::Secure Boot not detected in QEMU log"; tail -50 /tmp/qemu.log; exit 1
-            fi
-          else
-            # arm64: differential SB proof (strictly stronger than grep).
-            grep -q 'Booting Linux' /tmp/qemu.log \
-              || { echo "::error::arm64 positive leg: UKI never executed under SB-enforcing AAVMF"; exit 1; }
-            echo "arm64 positive leg PASS: signed UKI executed with our cert in db"
-            START=$(date +%s)
-            timeout ${{ matrix.boot_timeout }} ${{ matrix.qemu_bin }} \
-              -machine ${{ matrix.machine }} \
-              -cpu ${{ matrix.cpu }} -smp ${{ matrix.smp }} -m 4G \
+          # V82: image-agnostic SB proof (run 49939741518). The old amd64 leg
+          # grepped the kernel's 'secureboot: Secure boot enabled' and the old
+          # arm64 leg grepped the EFI stub's 'Booting Linux'. Both printk lines
+          # only reach the serial port when the UKI .cmdline is verbose. The
+          # production image (:latest) ships 'splash quiet' with no console=
+          # (usr/lib/bootc/kargs.d/50-yubiOS.toml), and systemd-stub ignores
+          # QEMU's -append override under Secure Boot, so neither marker can
+          # appear even though the signed UKI boots into the initrd under SB.
+          # Both arches now use the positive/foreign-db differential:
+          #   positive: our cert in PK/KEK/db, and the UKI must execute
+          #             (systemd-stub/kernel/initrd output on serial);
+          #   negative: a FOREIGN PK/KEK/db, and firmware must refuse
+          #             (a refusal marker, and no execution marker at all).
+          # Firmware that is not enforcing would execute in both legs and fail
+          # the negative. QEMU stops as soon as the outcome is visible, so the
+          # arm64 TCG legs no longer burn 2 x 20 min waiting on a root disk
+          # that this VM never attaches.
+          # -net none (V81): Debian's qemu-efi-aarch64 doesn't ship
+          # efi-virtio.rom; the default nic would abort QEMU before firmware.
+          EXEC_RE='Linux version|Booting Linux|EFI stub: |Booting initrd of|Reached target|systemd\[1\]'
+          REFUSE_RE='[Vv]erification failed|Access Denied|Security Violation|No bootable option or device was found|Start PXE over'
+          strip_ansi() {
+            sed -E 's/\x1b\[[0-9;?=]*[A-Za-z]//g; s/\x1b\][^\x07]*\x07//g' "$1" > "$1.txt"
+          }
+          boot_vm() {
+            local vars=$1 log=$2 stop_re=$3 grace=$4 qpid start
+            : > "$log"
+            start=$(date +%s)
+            timeout "$BOOT_TIMEOUT" "$QEMU_BIN" \
+              -machine "$QEMU_MACHINE" \
+              -cpu "$QEMU_CPU" -smp "$QEMU_SMP" -m 4G \
               -drive if=pflash,format=raw,readonly=on,file=ovmf/CODE.fd \
-              -drive if=pflash,format=raw,file=ovmf/VARS.foreign.fd \
+              -drive "if=pflash,format=raw,file=${vars}" \
               -kernel mkosi.output/yubios.efi \
               -append "$(cat /tmp/cmdline.txt)" \
               -net none \
@@ -739,21 +738,52 @@ jobs:
               -serial mon:stdio \
               -display none \
               -no-reboot \
-              > /tmp/qemu-foreign.log 2>&1 || true
-            echo "=== foreign-db QEMU wall time: $(( $(date +%s) - START ))s ==="
-            cat /tmp/qemu-foreign.log
-            if grep -q 'Booting Linux' /tmp/qemu-foreign.log; then
-              echo "::error::arm64 negative leg FAIL: AAVMF executed our UKI with a FOREIGN db -- SB not enforcing"
-              exit 1
-            fi
-            echo "Assertion 4 PASS (arm64, differential): AAVMF executed the UKI with our cert enrolled and refused it with a foreign db"
+              > "$log" 2>&1 < /dev/null &
+            qpid=$!
+            while kill -0 "$qpid" 2>/dev/null; do
+              strip_ansi "$log"
+              if grep -Eq "$stop_re" "$log.txt"; then
+                sleep "$grace"
+                kill "$qpid" 2>/dev/null || true
+                break
+              fi
+              sleep 5
+            done
+            wait "$qpid" 2>/dev/null || true
+            strip_ansi "$log"
+            echo "=== ${log}: QEMU wall time $(( $(date +%s) - start ))s (limit ${BOOT_TIMEOUT}s), $(wc -l < "$log") lines ==="
+            cat "$log"
+            echo "=== end ${log} ==="
+          }
+
+          # Positive leg: our cert enrolled; the signed UKI must execute.
+          boot_vm ovmf/VARS.run.fd /tmp/qemu.log "$EXEC_RE" 5
+          if grep -q 'Secure boot disabled' /tmp/qemu.log.txt; then
+            echo "::error::kernel reports Secure boot disabled under the SB-enforcing varstore"; exit 1
+          fi
+          grep -Eq "$EXEC_RE" /tmp/qemu.log.txt \
+            || { echo "::error::${ARCH} positive leg: signed UKI never executed under SB-enforcing firmware with our cert in db"; exit 1; }
+          echo "${ARCH} positive leg PASS: signed UKI executed with our cert in PK/KEK/db"
+          if grep -Eqi 'Secure Boot[: ]+(enabled|yes)' /tmp/qemu.log.txt; then
+            echo "verbose image: kernel/systemd-stub also report Secure Boot enabled"
           fi
 
-  # V79: deliberately NOT matrix'd. Negative 3 asserts on x86-only
-  # kernel string 'secureboot: Secure boot enabled' (arch/x86/kernel/setup.c);
-  # on arm64 that string can never appear -> the FAIL branch could never fire
-  # and the test would pass VACUOUSLY. arm64 SB proof lives in boot-secure-vm
-  # as a positive/foreign-db differential. Negative 2 deferred per user.
+          # Negative leg: foreign PK/KEK/db; firmware must refuse the same UKI.
+          boot_vm ovmf/VARS.foreign.fd /tmp/qemu-foreign.log "${EXEC_RE}|${REFUSE_RE}" 15
+          if grep -Eq "$EXEC_RE" /tmp/qemu-foreign.log.txt; then
+            echo "::error::${ARCH} negative leg FAIL: firmware executed our UKI with a FOREIGN db -- Secure Boot not enforcing"
+            exit 1
+          fi
+          grep -Eq "$REFUSE_RE" /tmp/qemu-foreign.log.txt \
+            || { echo "::error::${ARCH} negative leg ambiguous: no execution and no firmware refusal marker"; exit 1; }
+          echo "Assertion 4 PASS (${ARCH}, differential): firmware executed the UKI with our cert enrolled and refused it with a foreign db"
+
+  # V79: deliberately NOT matrix'd; the arm64 foreign-db proof lives in
+  # boot-secure-vm. V82: Negative 3 no longer keys on the x86 kernel string
+  # 'secureboot: Secure boot enabled', which a 'quiet' production UKI never
+  # prints on serial, so its FAIL branch could never fire (vacuous pass).
+  # It now fails on ANY UKI execution marker and requires a firmware refusal
+  # marker. Negative 2 deferred per user.
   negative-tamper-tests:
     name: "3 negative tamper tests -- amd64 only [Negative 3 implemented]"
     runs-on: ubuntu-26.04
@@ -854,6 +884,7 @@ jobs:
             -drive if=pflash,format=raw,file=ovmf/OVMF_VARS.foreign.fd \
             -kernel mkosi.output/yubios.efi \
             -append "$(cat /tmp/cmdline.txt)" \
+            -net none \
             -nographic \
             -serial mon:stdio \
             -display none \
@@ -864,26 +895,18 @@ jobs:
           echo "--- QEMU serial (tail 60) ---"
           tail -60 /tmp/qemu-neg3.log
           echo "--- assertion ---"
-          # Two failure modes are both PASS for this negative test:
-          # (a) OVMF refused to load the image -> no 'secureboot: Secure
-          #     boot enabled' line appears
-          # (b) kernel panicked on missing rootfs -> no 'Booting Linux'
-          #     banner
-          if grep -q 'secureboot: Secure boot enabled' /tmp/qemu-neg3.log; then
-            echo "::error::Negative 3 FAIL: kernel saw Secure Boot enabled -- foreign db accepted our signed UKI"
+          # V82: image-agnostic. FAIL on any sign that the UKI executed
+          # (systemd-stub/kernel/initrd output, verbose or quiet cmdline);
+          # PASS only with an explicit firmware refusal marker. A silent
+          # timeout is ambiguous, not a pass.
+          sed -E 's/\x1b\[[0-9;?=]*[A-Za-z]//g; s/\x1b\][^\x07]*\x07//g' /tmp/qemu-neg3.log > /tmp/qemu-neg3.txt
+          if grep -Eq 'secureboot: Secure boot enabled|Linux version|Booting Linux|EFI stub: |Booting initrd of|Reached target|systemd\[1\]' /tmp/qemu-neg3.txt; then
+            echo "::error::Negative 3 FAIL: the signed UKI executed under a foreign db -- foreign db accepted our signed UKI"
             exit 1
           fi
-          # Must also see SOMETHING that shows OVMF blocked or kernel
-          # panicked -- a silent exit is a flake, not a pass.
-          if grep -qiE 'verification failed|security violation|invalid signature|cannot load image|panic' /tmp/qemu-neg3.log; then
-            echo "Negative 3 PASS: OVMF refused foreign-db boot of signed UKI"
+          if grep -Eq '[Vv]erification failed|Access Denied|Security Violation|[Ii]nvalid signature|No bootable option or device was found|Start PXE over' /tmp/qemu-neg3.txt; then
+            echo "Negative 3 PASS: OVMF refused foreign-db boot of signed UKI (QEMU exit $rc)"
           else
-            # QEMU timeout also acceptable: firmware stuck at Setup or
-            # bootloader spin with no console output is itself a refusal.
-            if [ "$rc" -ne 0 ]; then
-              echo "Negative 3 PASS: QEMU exited non-zero ($rc) without booting -- OVMF refused foreign-db boot"
-            else
-              echo "::error::Negative 3 FAIL: ambiguous -- no SB banner, no refusal marker, QEMU exit 0"
-              exit 1
-            fi
+            echo "::error::Negative 3 FAIL: ambiguous -- no UKI execution and no firmware refusal marker (QEMU exit $rc)"
+            exit 1
           fi
