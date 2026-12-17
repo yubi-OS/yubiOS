@@ -424,7 +424,7 @@ esp_files() { # dev:part path...
   [[ "$output" == *" rpmb_counter=error "* ]]
 }
 
-@test "preflight --json on RK3588 without eMMC" {
+@test "preflight --json on RK3588 with no RPMB device and no eMMC host in the DT" {
   command -v python3 >/dev/null 2>&1 || skip "python3 not installed"
   rk3588_no_emmc_fixture
   run "$PRE" --json
@@ -436,7 +436,10 @@ assert d["read_only"] is True
 assert d["soc"] == "rk3588", d
 assert d["huk_class"] == "otp-huk", d
 assert d["rotpk_path"].startswith("otp-rsa-hash-capable"), d
-assert d["rpmb"] == [] and d["rpmb_devs"] == "none" and d["rpmb_counter"] == "no-emmc", d
+assert d["rpmb"] == [] and d["rpmb_devs"] == "none" and d["rpmb_counter"] == "no-rpmb-device", d
+assert d["emmc_status"] == "not-described" and d["emmc_host"] == "fe2e0000", d
+assert d["counter_backend"] == "rk3588-otp" and d["counter_state"] == "otp-not-visible", d
+assert d["counter_capacity"] == 64 and d["counter_writes_allowed"] is False, d
 assert d["rpmb_key_programming_allowed"] is True, d
 assert d["secure_boot"] == "1" and d["setup_mode"] == "0", d
 assert d["tpm"] == "tpm0+tpmrm0", d
@@ -498,14 +501,14 @@ assert d["huk_class"] == "zero-stub-no-rpmb-write", d
   [ ! -s "$MMC_CALLS" ]
 }
 
-@test "enroll-rpmb refuses an unknown SoC and reports no eMMC on ROCK 5B" {
+@test "enroll-rpmb refuses an unknown SoC and reports no enumerated eMMC on ROCK 5B" {
   printf 'acme,board\0' > "$S/proc/device-tree/compatible"
   run "$ENR"
   [ "$status" -eq 3 ]
   rk3588_no_emmc_fixture
   run "$ENR"
   [ "$status" -eq 4 ]
-  [[ "$output" == *"no fitted eMMC"* ]]
+  [[ "$output" == *"no eMMC card enumerated"* ]]
 }
 
 @test "enroll-rpmb on RK3566 prints the CID, counter state and the ceremony dispatch" {
@@ -583,11 +586,11 @@ PY
   [[ "$output" == *" rpmb_policy=refused-zero-huk "* ]]
 }
 
-@test "preflight reports rpmb_policy=no-emmc on a board without eMMC" {
+@test "preflight reports rpmb_policy=no-rpmb-device when no eMMC host is described" {
   rk3588_no_emmc_fixture
   run "$PRE" --boot-summary
   [ "$status" -eq 0 ]
-  [[ "$output" == *" rpmb_devs=none rpmb_counter=no-emmc rpmb_policy=no-emmc "* ]]
+  [[ "$output" == *" rpmb_devs=none rpmb_counter=no-rpmb-device rpmb_policy=no-rpmb-device emmc_status=not-described "* ]]
   [[ "$output" == *" audit=unset" ]]
 }
 
@@ -624,7 +627,7 @@ MIX
   rk3399_fixture
   MOCK_MMC_MODE=unprogrammed run "$PRE" --boot-summary
   [ "$status" -eq 0 ]
-  [[ "${lines[0]}" =~ ^\[yubiOS\]\ BETA_HW_PREFLIGHT\ soc=[^\ ]+\ huk=[^\ ]+\ sb=[^\ ]+\ setupmode=[^\ ]+\ tpm=[^\ ]+\ rpmb_devs=[^\ ]+\ rpmb_counter=[^\ ]+\ rpmb_policy=(refused-zero-huk|ceremony-pending|provisioned|no-emmc|unknown)\ usr_mount=[^\ ]+\ usr_upper=[^\ ]+\ audit=[^\ ]+$ ]]
+  [[ "${lines[0]}" =~ ^\[yubiOS\]\ BETA_HW_PREFLIGHT\ soc=[^\ ]+\ huk=[^\ ]+\ sb=[^\ ]+\ setupmode=[^\ ]+\ tpm=[^\ ]+\ rpmb_devs=[^\ ]+\ rpmb_counter=[^\ ]+\ rpmb_policy=(refused-zero-huk|ceremony-pending|provisioned|emmc-unreachable|no-rpmb-device|unknown)\ emmc_status=[^\ ]+\ counter_backend=[^\ ]+\ counter_state=[^\ ]+\ usr_mount=[^\ ]+\ usr_upper=[^\ ]+\ audit=[^\ ]+$ ]]
   grep -Fqx "<5>${lines[0]}" "$KMSG"
 }
 
@@ -645,5 +648,5 @@ assert d["rpmb_key_programming_allowed"] is False, d
   rk3588_no_emmc_fixture
   run "$PRE"
   [ "$status" -eq 0 ]
-  [[ "$output" == *"RPMB policy         no-emmc"* ]]
+  [[ "$output" == *"RPMB policy         no-rpmb-device"* ]]
 }

@@ -8,6 +8,12 @@
 #   - eMMC RPMB devices and, if mmc-utils is installed, the RPMB write
 #     counter state via `mmc rpmb read-counter` (a nonce read, never a write)
 #   - the RPMB key policy (rpmb_policy=) those two imply for this board
+#   - the eMMC host state (emmc_status=): a host that is enabled in the DT
+#     but enumerates no card is reported as unreachable-or-unseated, never
+#     as "no eMMC" (ROCK 5B fe2e0000 has a module fitted; OMN-46)
+#   - the anti-rollback counter backend (counter_backend=) and its read-only
+#     state (counter_state=): rk3588 secure OTP words 0x54..0x55 (unary,
+#     64 steps), rk3399 eMMC RPMB write counter (blocked until a secret HUK)
 #   - /dev/tpm0 and /dev/tpmrm0
 #   - SecureBoot / SetupMode efivars
 #   - /usr mount ro/rw flag and /run/yubiOS/usr-upper.sha256
@@ -24,12 +30,22 @@
 #   rotpk-preflight.sh --json          JSON report on stdout
 #   rotpk-preflight.sh --boot-summary  one "[yubiOS] BETA_HW_PREFLIGHT ..." line
 #                                      on stdout and /dev/kmsg (<5> notice)
+#   rotpk-preflight.sh --counter-dry-run N [--counter-from M | --counter-raw W0,W1]
+#                                      plan the rk3588 OTP unary bits for index
+#                                      N and validate the step is monotonic;
+#                                      prints the plan, programs nothing
 #
 # Test hooks (all optional):
 #   YUBIOS_PREFLIGHT_SYSROOT      prefix for /proc, /sys, /dev, /run, /boot (default /)
 #   YUBIOS_PREFLIGHT_MMC          mmc-utils binary (default: `command -v mmc`)
 #   YUBIOS_PREFLIGHT_KMSG         kmsg sink for --boot-summary (default /dev/kmsg)
 #   YUBIOS_PREFLIGHT_FW_MANIFEST  firmware BUILD-MANIFEST.txt to read
+#
+# Firmware-published markers (read-only; absent today, see ADR-038):
+#   /proc/device-tree/chosen/yubios,rollback-index  big-endian u32 OTP index
+#   /run/yubiOS/rollback-counter                    "index=N capacity=64 ..."
+#   /proc/device-tree/chosen/yubios,huk-status      provisioned-secure |
+#   /run/yubiOS/huk-status                          unprovisioned | zero-stub
 
 set -euo pipefail
 
@@ -127,7 +143,10 @@ pf_tpm_state() {
 
 # RPMB key policy for this board, derived from the HUK class and the observed
 # counter state. Explains *why* an RPMB key is (not) programmed; never acts.
-#   no-emmc           no /dev/mmcblk*rpmb on this board
+#   emmc-unreachable  no /dev/mmcblk*rpmb, but the SoC eMMC host is enabled
+#                     in the DT and enumerated no card: a fitted module that
+#                     is unseated or has a bad board-to-board connection
+#   no-rpmb-device    no /dev/mmcblk*rpmb and no enabled eMMC host evidence
 #   refused-zero-huk  zero-stub HUK SoC: key programming is refused forever, so
 #                     key-not-programmed is the intended state (ADR-019)
 #   ceremony-pending  OTP-HUK SoC, key not programmed yet: only the attended
@@ -135,10 +154,13 @@ pf_tpm_state() {
 #   provisioned       OTP-HUK SoC, every RPMB key programmed (counter readable)
 #   unknown           anything else (unreadable state, mixed state, unknown SoC)
 pf_rpmb_policy() {
-  local huk="$1" devs="$2" counter="$3" state all_prog=1 all_unprog=1
+  local huk="$1" devs="$2" counter="$3" emmc="${4:-unknown}" state all_prog=1 all_unprog=1
   local -a states=()
   if [[ "$devs" == "none" ]]; then
-    printf 'no-emmc\n'
+    case "$emmc" in
+      unreachable-or-unseated|host-not-probed) printf 'emmc-unreachable\n' ;;
+      *) printf 'no-rpmb-device\n' ;;
+    esac
     return 0
   fi
   if [[ "$huk" == "zero-stub-no-rpmb-write" ]]; then
@@ -212,6 +234,242 @@ pf_rpmb_counter_state() {
   else
     printf 'error\n'
   fi
+}
+
+# eMMC host controller per SoC (DT unit address of the SDHCI eMMC host).
+pf_emmc_host_addr() {
+  case "$1" in
+    rk3588) printf 'fe2e0000\n' ;;
+    rk3399) printf 'fe330000\n' ;;
+    rk3566|rk3568) printf 'fe310000\n' ;;
+    *) printf '\n' ;;
+  esac
+}
+
+# eMMC host state, independent of RPMB:
+#   present                 an RPMB character device exists
+#   present-no-rpmb         a card enumerated on the eMMC host, no RPMB node
+#   unreachable-or-unseated host enabled and probed, no card answered
+#                           (U-Boot: "Card did not respond to voltage
+#                           select! : -110"); check the module seating
+#   host-not-probed         host enabled in the DT, no mmc_host in sysfs
+#   host-disabled           DT node status is not "okay"
+#   not-described           SoC known, no eMMC host node in the live DT
+#   unknown                 SoC without an eMMC host entry
+pf_emmc_status() {
+  local soc="$1" devs="$2" addr node st h target card_found=0 host_found=0 c
+  if [[ "$devs" != "none" ]]; then
+    printf 'present\n'
+    return 0
+  fi
+  addr="$(pf_emmc_host_addr "$soc")"
+  if [[ -z "$addr" ]]; then
+    printf 'unknown\n'
+    return 0
+  fi
+  node=""
+  for c in "$(pf_path "/proc/device-tree/mmc@${addr}")" "$(pf_path "/proc/device-tree/soc/mmc@${addr}")"; do
+    [[ -d "$c" ]] && { node="$c"; break; }
+  done
+  if [[ -z "$node" ]]; then
+    printf 'not-described\n'
+    return 0
+  fi
+  if [[ -r "$node/status" ]]; then
+    st="$(tr -d '\0' < "$node/status" 2>/dev/null || true)"
+    if [[ "$st" != "okay" && "$st" != "ok" ]]; then
+      printf 'host-disabled\n'
+      return 0
+    fi
+  fi
+  for h in "$(pf_path /sys/class/mmc_host)"/mmc*; do
+    [[ -e "$h" ]] || continue
+    target="$(readlink -f "$h" 2>/dev/null || true)"
+    [[ "$target" == *"/${addr}.mmc/"* ]] || continue
+    host_found=1
+    for c in "$h"/"$(basename "$h")":*; do
+      [[ -d "$c" ]] || continue
+      card_found=1
+    done
+  done
+  if [[ "$host_found" -eq 0 ]]; then
+    printf 'host-not-probed\n'
+  elif [[ "$card_found" -eq 1 ]]; then
+    printf 'present-no-rpmb\n'
+  else
+    printf 'unreachable-or-unseated\n'
+  fi
+}
+
+# Anti-rollback counter backend per SoC (ADR-038).
+pf_counter_backend() {
+  case "$1" in
+    rk3588) printf 'rk3588-otp\n' ;;
+    rk3399) printf 'rk3399-rpmb\n' ;;
+    rk3566|rk3568) printf 'rk356x-rpmb\n' ;;
+    *) printf 'none\n' ;;
+  esac
+}
+
+# rk3588 secure OTP rollback words (Rockchip layout: OTP_UBOOT_ROLLBACK_OFFSET
+# 0x150 bytes = OTP_S words 0x54..0x55, unary, 2 x 32 = 64 steps).
+PF_OTP_ROLLBACK_WORD0=0x54
+PF_OTP_ROLLBACK_WORDS=2
+PF_OTP_ROLLBACK_CAPACITY=$((PF_OTP_ROLLBACK_WORDS * 32))
+
+# Prints the unary (base-1) word value for N set bits, 0..32.
+pf_unary_word() {
+  local n="$1"
+  if (( n <= 0 )); then
+    printf '0\n'
+  elif (( n >= 32 )); then
+    printf '%d\n' $((0xffffffff))
+  else
+    printf '%d\n' $(((1 << n) - 1))
+  fi
+}
+
+# Decodes raw rollback words (comma list, hex or decimal) into an index.
+# Prints the index, or "corrupt" when a word is not of the form 2^k-1 or a
+# later word has bits while an earlier word is not full.
+pf_otp_decode() {
+  local raw="$1" w v k total=0 open=1
+  local -a words=()
+  IFS=, read -r -a words <<<"$raw"
+  [[ "${#words[@]}" -eq "$PF_OTP_ROLLBACK_WORDS" ]] || { printf 'corrupt\n'; return 0; }
+  for w in "${words[@]}"; do
+    [[ "$w" =~ ^(0[xX][0-9A-Fa-f]{1,8}|[0-9]{1,10})$ ]] || { printf 'corrupt\n'; return 0; }
+    v=$((w))
+    (( v <= 0xffffffff )) || { printf 'corrupt\n'; return 0; }
+    (( (v & (v + 1)) == 0 )) || { printf 'corrupt\n'; return 0; }
+    k=0
+    while (( (v >> k) & 1 )); do k=$((k + 1)); done
+    if (( open == 0 && k > 0 )); then
+      printf 'corrupt\n'
+      return 0
+    fi
+    (( k < 32 )) && open=0
+    total=$((total + k))
+  done
+  printf '%d\n' "$total"
+}
+
+# Plans a monotonic step from index FROM to index TO. Writes nothing.
+# Prints one "word 0xNN: 0xOLD -> 0xNEW (program 0xBITS)" line per word and
+# returns 0, or prints "REFUSED: ..." and returns 3.
+pf_otp_plan() {
+  local from="$1" to="$2" i old new rem_from rem_to bits
+  if ! [[ "$from" =~ ^[0-9]+$ && "$to" =~ ^[0-9]+$ ]]; then
+    printf 'REFUSED: counter indexes must be non-negative integers\n'
+    return 3
+  fi
+  if (( to > PF_OTP_ROLLBACK_CAPACITY )); then
+    printf 'REFUSED: index %d exceeds the OTP capacity of %d steps\n' "$to" "$PF_OTP_ROLLBACK_CAPACITY"
+    return 3
+  fi
+  if (( to < from )); then
+    printf 'REFUSED: index %d is below the fused index %d; OTP bits only go 0->1, a counter never decreases\n' "$to" "$from"
+    return 3
+  fi
+  rem_from="$from"
+  rem_to="$to"
+  for ((i = 0; i < PF_OTP_ROLLBACK_WORDS; i++)); do
+    old="$(pf_unary_word "$((rem_from > 32 ? 32 : rem_from))")"
+    new="$(pf_unary_word "$((rem_to > 32 ? 32 : rem_to))")"
+    rem_from=$((rem_from > 32 ? rem_from - 32 : 0))
+    rem_to=$((rem_to > 32 ? rem_to - 32 : 0))
+    if (( (old & ~new) != 0 )); then
+      printf 'REFUSED: word 0x%02x would clear fused bits\n' "$((PF_OTP_ROLLBACK_WORD0 + i))"
+      return 3
+    fi
+    bits=$((new & ~old))
+    printf 'word 0x%02x: 0x%08x -> 0x%08x (program 0x%08x)\n' "$((PF_OTP_ROLLBACK_WORD0 + i))" "$old" "$new" "$bits"
+  done
+  return 0
+}
+
+# Firmware-published rollback index, if any: "N" or empty.
+pf_published_rollback_index() {
+  local dt run hex line
+  dt="$(pf_path /proc/device-tree/chosen/yubios,rollback-index)"
+  run="$(pf_path /run/yubiOS/rollback-counter)"
+  if [[ -r "$dt" ]]; then
+    hex="$(od -An -tx1 -N4 "$dt" 2>/dev/null | tr -d '[:space:]')"
+    if [[ "$hex" =~ ^[0-9a-f]{8}$ ]]; then
+      printf '%d\n' "$((16#$hex))"
+      return 0
+    fi
+  fi
+  if [[ -r "$run" ]]; then
+    line="$(grep -Eo 'index=[0-9]{1,3}' "$run" | head -n 1 || true)"
+    if [[ -n "$line" ]]; then
+      printf '%d\n' "$((10#${line#index=}))"
+      return 0
+    fi
+  fi
+  printf '\n'
+}
+
+# Firmware-published HUK status, defaulting to the SoC table.
+pf_huk_status() {
+  local soc="$1" f v
+  for f in /proc/device-tree/chosen/yubios,huk-status /run/yubiOS/huk-status; do
+    f="$(pf_path "$f")"
+    [[ -r "$f" ]] || continue
+    v="$(tr -d '\0' < "$f" 2>/dev/null | tr -cd '[:alnum:]-' | head -c 32)"
+    case "$v" in
+      provisioned-secure|unprovisioned|zero-stub)
+        printf '%s\n' "$v"
+        return 0
+        ;;
+    esac
+  done
+  case "$soc" in
+    rk3399) printf 'zero-stub\n' ;;
+    rk3588|rk3566|rk3568) printf 'otp-unverified\n' ;;
+    *) printf 'unknown\n' ;;
+  esac
+}
+
+# Read-only counter state for the backend.
+pf_counter_state() {
+  local backend="$1" huk_status="$2" rpmb_counter="$3" idx nvmem
+  case "$backend" in
+    rk3588-otp)
+      idx="$(pf_published_rollback_index)"
+      if [[ -n "$idx" ]]; then
+        if (( idx > PF_OTP_ROLLBACK_CAPACITY )); then
+          printf 'corrupt\n'
+        else
+          printf 'otp-index=%d/%d\n' "$idx" "$PF_OTP_ROLLBACK_CAPACITY"
+        fi
+        return 0
+      fi
+      nvmem="$(pf_path /sys/bus/nvmem/devices/rockchip-otp0/nvmem)"
+      if [[ -e "$nvmem" ]]; then
+        # Linux maps only OTP words 0x300..0x3ff (read_offset 0xc00). The
+        # rollback words sit in the secure range and need an OP-TEE reader.
+        printf 'needs-secure-reader\n'
+      else
+        printf 'otp-not-visible\n'
+      fi
+      ;;
+    rk3399-rpmb|rk356x-rpmb)
+      case "$rpmb_counter" in
+        no-rpmb-device) printf 'no-rpmb-device\n' ;;
+        *)
+          if [[ "$backend" == "rk3399-rpmb" && "$huk_status" != "provisioned-secure" ]]; then
+            printf 'blocked-%s-huk\n' "$huk_status"
+          elif [[ "$rpmb_counter" =~ ^key-programmed:counter=([0-9]+)$ ]]; then
+            printf 'rpmb-counter=%s\n' "${BASH_REMATCH[1]}"
+          else
+            printf 'rpmb-%s\n' "${rpmb_counter%%,*}"
+          fi
+          ;;
+      esac
+      ;;
+    *) printf 'none\n' ;;
+  esac
 }
 
 pf_usr_mount() {
@@ -327,12 +585,16 @@ pf_collect() {
   done < <(pf_rpmb_devices)
   if [[ "${#RPMB_NAMES[@]}" -eq 0 ]]; then
     RPMB_DEVS="none"
-    RPMB_COUNTER="no-emmc"
+    RPMB_COUNTER="no-rpmb-device"
   else
     RPMB_DEVS="$(IFS=,; printf '%s' "${RPMB_NAMES[*]}")"
     RPMB_COUNTER="$(IFS=,; printf '%s' "${RPMB_STATES[*]}")"
   fi
-  RPMB_POLICY="$(pf_rpmb_policy "$HUK" "$RPMB_DEVS" "$RPMB_COUNTER")"
+  EMMC_STATUS="$(pf_emmc_status "$SOC" "$RPMB_DEVS")"
+  RPMB_POLICY="$(pf_rpmb_policy "$HUK" "$RPMB_DEVS" "$RPMB_COUNTER" "$EMMC_STATUS")"
+  HUK_STATUS="$(pf_huk_status "$SOC")"
+  COUNTER_BACKEND="$(pf_counter_backend "$SOC")"
+  COUNTER_STATE="$(pf_counter_state "$COUNTER_BACKEND" "$HUK_STATUS" "$RPMB_COUNTER")"
   read -r USR_MOUNT USR_SOURCE <<<"$(pf_usr_mount)"
   USR_UPPER="$(pf_usr_upper)"
   AUDIT="$(pf_audit)"
@@ -345,8 +607,8 @@ pf_collect() {
 pf_summary_line() {
   local upper_short="$USR_UPPER"
   [[ "$USR_UPPER" =~ ^[0-9a-f]{64}$ ]] && upper_short="sha256:${USR_UPPER:0:16}"
-  printf '[yubiOS] BETA_HW_PREFLIGHT soc=%s huk=%s sb=%s setupmode=%s tpm=%s rpmb_devs=%s rpmb_counter=%s rpmb_policy=%s usr_mount=%s usr_upper=%s audit=%s\n' \
-    "$SOC" "$HUK" "$SB" "$SETUPMODE" "$TPM" "$RPMB_DEVS" "$RPMB_COUNTER" "$RPMB_POLICY" "$USR_MOUNT" "$upper_short" "$AUDIT"
+  printf '[yubiOS] BETA_HW_PREFLIGHT soc=%s huk=%s sb=%s setupmode=%s tpm=%s rpmb_devs=%s rpmb_counter=%s rpmb_policy=%s emmc_status=%s counter_backend=%s counter_state=%s usr_mount=%s usr_upper=%s audit=%s\n' \
+    "$SOC" "$HUK" "$SB" "$SETUPMODE" "$TPM" "$RPMB_DEVS" "$RPMB_COUNTER" "$RPMB_POLICY" "$EMMC_STATUS" "$COUNTER_BACKEND" "$COUNTER_STATE" "$USR_MOUNT" "$upper_short" "$AUDIT"
 }
 
 pf_emit_json() {
@@ -374,6 +636,13 @@ pf_emit_json() {
   printf '  "rpmb_policy": %s,\n' "$(json_str "$RPMB_POLICY")"
   printf '  "huk_class_source": "soc-table",\n'
   printf '  "rpmb_key_programming_allowed": %s,\n' "$([[ "$HUK" == "otp-huk" ]] && printf true || printf false)"
+  printf '  "emmc_status": %s,\n' "$(json_str "$EMMC_STATUS")"
+  printf '  "emmc_host": %s,\n' "$(json_str "$(pf_emmc_host_addr "$SOC")")"
+  printf '  "huk_status": %s,\n' "$(json_str "$HUK_STATUS")"
+  printf '  "counter_backend": %s,\n' "$(json_str "$COUNTER_BACKEND")"
+  printf '  "counter_state": %s,\n' "$(json_str "$COUNTER_STATE")"
+  printf '  "counter_capacity": %s,\n' "$([[ "$COUNTER_BACKEND" == "rk3588-otp" ]] && printf '%d' "$PF_OTP_ROLLBACK_CAPACITY" || printf null)"
+  printf '  "counter_writes_allowed": false,\n'
   printf '  "usr_mount": %s,\n' "$(json_str "$USR_MOUNT")"
   printf '  "usr_mount_source": %s,\n' "$(json_str "$USR_SOURCE")"
   printf '  "usr_upper_sha256": %s,\n' "$(json_str "$USR_UPPER")"
@@ -393,13 +662,16 @@ pf_emit_human() {
   printf '  SetupMode           %s\n' "$SETUPMODE"
   printf '  TPM                 %s\n' "$TPM"
   if [[ "${#RPMB_NAMES[@]}" -eq 0 ]]; then
-    printf '  RPMB                none (no eMMC RPMB device)\n'
+    printf '  RPMB                none (no RPMB character device)\n'
   else
     for i in "${!RPMB_NAMES[@]}"; do
       printf '  RPMB                %s %s\n' "${RPMB_NAMES[$i]}" "${RPMB_STATES[$i]}"
     done
   fi
   printf '  RPMB policy         %s\n' "$RPMB_POLICY"
+  printf '  eMMC host           %s (%s)\n' "$EMMC_STATUS" "$(pf_emmc_host_addr "$SOC")"
+  printf '  HUK status          %s\n' "$HUK_STATUS"
+  printf '  Rollback counter    %s %s\n' "$COUNTER_BACKEND" "$COUNTER_STATE"
   printf '  /usr mount          %s (from %s)\n' "$USR_MOUNT" "$USR_SOURCE"
   printf '  /usr upper sha256   %s\n' "$USR_UPPER"
   printf '  audit=              %s\n' "$AUDIT"
@@ -414,21 +686,80 @@ pf_emit_human() {
       printf 'board. Secure Boot policy here is the threat-modelled ESP-file model (Path B).\n'
       ;;
     otp-huk)
-      printf '\nNOTE: OP-TEE fuses a random HUK into OTP on the first boot of %s builds\n' "$SOC"
-      printf 'that use secure storage. RPMB key programming is only done by the attended,\n'
+      printf '\nNOTE: OP-TEE at the pinned ref fuses a random HUK into OTP on the first boot of\n'
+      printf '%s builds that use secure storage (ADR-038 gates this behind an explicit\n' "$SOC"
+      printf 'ceremony flag). RPMB key programming is only done by the attended,\n'
       printf 'CID-pinned ceremony build (see yubiOS-enroll-rpmb).\n'
       ;;
   esac
+  if [[ "$EMMC_STATUS" == "unreachable-or-unseated" ]]; then
+    printf '\nNOTE: the eMMC host %s is enabled but no card answered. A fitted module with\n' "$(pf_emmc_host_addr "$SOC")"
+    printf 'a loose board-to-board connection looks exactly like this; reseat it before\n'
+    printf 'concluding there is no eMMC.\n'
+  fi
+  if [[ "$COUNTER_BACKEND" == "rk3588-otp" ]]; then
+    printf '\nNOTE: the rk3588 rollback counter lives in secure OTP words 0x54..0x55 (64 unary\n'
+    printf 'steps). Linux sees only OTP words 0x300..0x3ff, so the index is read by OP-TEE\n'
+    printf 'and published to /run/yubiOS/rollback-counter. This tool never programs OTP.\n'
+  fi
+}
+
+# --counter-dry-run: resolve the current index (raw words, an explicit
+# --counter-from, or the firmware-published index), then plan the step.
+pf_counter_dry_run() {
+  local to="$1" from="$2" raw="$3" soc
+  soc="$(pf_detect_soc)"
+  printf 'yubiOS rollback counter dry run (programs nothing)\n'
+  printf '  SoC                 %s\n' "$soc"
+  if [[ "$soc" != "rk3588" && -z "$raw" && -z "$from" ]]; then
+    printf 'REFUSED: the OTP unary counter is the rk3588 backend; this board uses %s\n' "$(pf_counter_backend "$soc")"
+    return 3
+  fi
+  if [[ -n "$raw" ]]; then
+    from="$(pf_otp_decode "$raw")"
+    if [[ "$from" == "corrupt" ]]; then
+      printf 'REFUSED: raw words %s are not a valid unary counter\n' "$raw"
+      return 3
+    fi
+    printf '  source              raw words %s\n' "$raw"
+  elif [[ -n "$from" ]]; then
+    printf '  source              --counter-from\n'
+  else
+    from="$(pf_published_rollback_index)"
+    if [[ -z "$from" ]]; then
+      printf 'REFUSED: the current OTP index is not published (needs-secure-reader); pass --counter-from or --counter-raw\n'
+      return 4
+    fi
+    printf '  source              firmware-published index\n'
+  fi
+  printf '  current index       %s/%d\n' "$from" "$PF_OTP_ROLLBACK_CAPACITY"
+  printf '  target index        %s/%d\n' "$to" "$PF_OTP_ROLLBACK_CAPACITY"
+  pf_otp_plan "$from" "$to" || return $?
+  printf 'DRY RUN ONLY. Fusing these bits is IRREVERSIBLE and happens only in the\n'
+  printf 'attended OP-TEE rollback ceremony build (CFG_YUBIOS_RK_ROLLBACK_TARGET).\n'
+  return 0
 }
 
 pf_main() {
-  local mode="human"
+  local mode="human" dry_to="" dry_from="" dry_raw=""
   while [[ $# -gt 0 ]]; do
     case "$1" in
       --json) mode="json" ;;
       --boot-summary) mode="summary" ;;
+      --counter-dry-run|--counter-from|--counter-raw)
+        if [[ $# -lt 2 ]]; then
+          printf 'rotpk-preflight: %s needs a value\n' "$1" >&2
+          return 2
+        fi
+        case "$1" in
+          --counter-dry-run) dry_to="$2"; mode="dry-run" ;;
+          --counter-from) dry_from="$2" ;;
+          --counter-raw) dry_raw="$2" ;;
+        esac
+        shift
+        ;;
       -h|--help)
-        sed -n '2,35p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+        sed -n '2,/^set -euo pipefail$/p' "${BASH_SOURCE[0]}" | sed '$d' | sed 's/^# \{0,1\}//'
         return 0
         ;;
       *)
@@ -438,6 +769,10 @@ pf_main() {
     esac
     shift
   done
+  if [[ "$mode" == "dry-run" ]]; then
+    pf_counter_dry_run "$dry_to" "$dry_from" "$dry_raw"
+    return $?
+  fi
   pf_collect
   case "$mode" in
     json) pf_emit_json ;;

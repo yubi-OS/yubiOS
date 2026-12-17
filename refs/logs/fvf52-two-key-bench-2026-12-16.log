@@ -1,0 +1,303 @@
+[yubios@yubios-a186ad90 ~]$ yubi
+yubiOS-attest              yubiOS-rotpk-preflight
+yubiOS-enroll              yubiOS-trust-status
+yubiOS-enroll-backup       yubiOS-uki-sync
+yubiOS-enroll-homed        yubiOS-upgrade
+yubiOS-enroll-luks         yubiOS-usr-txn
+yubiOS-enroll-pam          yubiOS-verify-backup
+yubiOS-enroll-rpmb         yubiOS-verify-sb
+yubiOS-enroll-sb           yubiOS-verify-sb-lockdown
+yubiOS-enroll-ssh          yubico-piv-tool
+[yubios@yubios-a186ad90 ~]$ yubiOS-trust-status 
+FIRMWARE_STATUS=Verified
+FIRMWARE_CLASS=verified
+FIRMWARE_DETAIL=SecureBoot=1 SetupMode=0 CHIPSEC=WARN TPM=present
+BOOT_IMAGE_STATUS=Verified
+BOOT_IMAGE_CLASS=verified
+BOOT_IMAGE_DETAIL=composefs=74d696dcbea0272b... root-mount=composefs UKI-PCR11=measured ostree=booted
+OWNER_KEY_STATUS=Verified
+OWNER_KEY_CLASS=verified
+OWNER_KEY_DETAIL=enrolled=yes PIV-9a=enrolled PAM-U2F=enrolled LUKS-FIDO2=enrolled homed-FIDO2=enrolled
+[yubios@yubios-a186ad90 ~]$ yubiOS-enroll-backup 
+[yubiOS ERROR] Run as root: sudo yubiOS-enroll-backup
+[yubios@yubios-a186ad90 ~]$ sudo su
+Please confirm presence on security token of user yubios.
+
+We trust you have received the usual lecture from the local System
+Administrator. It usually boils down to these three things:
+
+    #1) Respect the privacy of others.
+    #2) Think before you type.
+    #3) With great power comes great responsibility.
+
+For security reasons, the password you type will not be visible.
+
+Security token PIN: 
+Please enter the PIN: 
+Please touch the FIDO authenticator.
+[sudo] password for yubios: 
+Sorry, try again.
+Please enter the PIN: 
+Please touch the FIDO authenticator.
+bash-5.3# 
+bash-5.3# 
+bash-5.3# 
+bash-5.3# 
+bash-5.3# exit
+exit
+[yubios@yubios-a186ad90 ~]$ sudo su
+bash-5.3# exit
+exit
+[yubios@yubios-a186ad90 ~]$ sudo yubiOS-enroll-backup
+[yubiOS] Backup U2F/HSM enrollment (user: yubios)
+[yubiOS] BACKUP_START user=yubios steps=luks,homed,ssh,pam,sb
+[yubiOS] Insert your BACKUP U2F/HSM (alone, or next to the primary) and press Enter.
+
+[yubiOS] Waiting for U2F/HSM... (plug it in now)
+[yubiOS] U2F/HSM detected.
+[yubiOS] Backup FIDO2 device: /dev/hidraw7 (serial 12382359)
+[yubiOS] Enrolling backup: PAM U2F (touch the BACKUP key)
+pamu2fcfg: FIDO authenticator has no PIN
+[yubios@yubios-a186ad90 ~]$ yk
+ykchalresp     ykinfo         ykparse        
+ykgenerate     ykman          ykpersonalize  
+[yubios@yubios-a186ad90 ~]$ ykman info
+Device type: YubiKey 5 NFC
+Serial number: 12382359
+Firmware version: 5.2.6
+Form factor: Keychain (USB-A)
+Enabled USB interfaces: OTP, FIDO, CCID
+NFC transport is enabled
+
+Applications	USB          	NFC          
+Yubico OTP  	Enabled      	Enabled
+FIDO U2F    	Enabled      	Enabled
+FIDO2       	Enabled      	Enabled
+OATH        	Enabled      	Enabled
+PIV         	Enabled      	Enabled
+OpenPGP     	Enabled      	Enabled
+YubiHSM Auth	Not available	Not available
+[yubios@yubios-a186ad90 ~]$ ykman fido2
+Usage: ykman [OPTIONS] COMMAND [ARGS]...
+Try 'ykman --help' for help.
+
+Error: No such command 'fido2'. Did you mean 'fido'?
+[yubios@yubios-a186ad90 ~]$ ykman fido info
+AAGUID:             2fc0579f-8113-47ea-b116-bb5a8db9202a
+PIN:                Not set
+Minimum PIN length: 4
+[yubios@yubios-a186ad90 ~]$ ykman fido 
+Usage: ykman fido [OPTIONS] COMMAND [ARGS]...
+
+  Manage the FIDO applications.
+
+  Examples:
+
+    Reset the FIDO (FIDO2 and U2F) applications:
+    $ ykman fido reset
+
+    Change the FIDO2 PIN from 123456 to 654321:
+    $ ykman fido access change-pin --pin 123456 --new-pin 654321
+
+Options:
+  -h, --help  show this message and exit
+
+Commands:
+  info          display general status of the FIDO2 application
+  reset         reset all FIDO applications
+  access        manage the PIN for FIDO
+  config        manage FIDO configuration
+  credentials   manage discoverable (resident) credentials
+  fingerprints  manage fingerprints
+[yubios@yubios-a186ad90 ~]$ ykman fido config
+Usage: ykman fido config [OPTIONS] COMMAND [ARGS]...
+
+  Manage FIDO configuration.
+
+Options:
+  -h, --help  show this message and exit
+
+Commands:
+  enable-ep-attestation  enables Enterprise Attestation for
+  toggle-always-uv       toggles the state of Always Require User
+[yubios@yubios-a186ad90 ~]$ ykman fido access
+Usage: ykman fido access [OPTIONS] COMMAND [ARGS]...
+
+  Manage the PIN for FIDO.
+
+Options:
+  -h, --help  show this message and exit
+
+Commands:
+  change-pin      set or change the PIN code
+  force-change    force the PIN to be changed to a new value before use
+  set-min-length  set the minimum length allowed for PIN
+  verify-pin      verify the FIDO PIN against a YubiKey
+[yubios@yubios-a186ad90 ~]$ ykman fido access change-pin
+Enter your new PIN: 
+Repeat for confirmation: 
+FIDO PIN updated.
+[yubios@yubios-a186ad90 ~]$ ykman fido info
+AAGUID:             2fc0579f-8113-47ea-b116-bb5a8db9202a
+PIN:                8 attempt(s) remaining
+Minimum PIN length: 4
+[yubios@yubios-a186ad90 ~]$ sudo yubiOS-enroll-backup
+[yubiOS] Backup U2F/HSM enrollment (user: yubios)
+[yubiOS] BACKUP_START user=yubios steps=luks,homed,ssh,pam,sb
+[yubiOS] Insert your BACKUP U2F/HSM (alone, or next to the primary) and press Enter.
+
+[yubiOS] Waiting for U2F/HSM... (plug it in now)
+[yubiOS] U2F/HSM detected.
+[yubiOS] Backup FIDO2 device: /dev/hidraw7 (serial 12382359)
+[yubiOS] Enrolling backup: PAM U2F (touch the BACKUP key)
+Enter PIN for /dev/hidraw7: 
+[yubiOS] Backup PAM U2F enrolled for yubios.
+[yubiOS] BACKUP_STEP step=pam user=yubios creds=2
+[yubiOS] Enrolling backup: SSH ed25519-sk resident key on /dev/hidraw7 (PIN + touch)
+Generating public/private ed25519-sk key pair.
+You may need to touch your authenticator to authorize key generation.
+Enter PIN for authenticator: 
+You may need to touch your authenticator again to authorize key generation.
+Your identification has been saved in /var/lib/yubiOS/ssh/yubios/id_ed25519_sk_backup
+Your public key has been saved in /var/lib/yubiOS/ssh/yubios/id_ed25519_sk_backup.pub
+The key fingerprint is:
+SHA256:0R8HFa07/1AsQxyxnEs7mnumSJA/CODP/Bpkf83SVm4 yubios@yubiOS-a186ad90-backup
+The key's randomart image is:
++[ED25519-SK 256]-+
+|            ..=+ |
+|         .   + +.|
+|    .   . . . O. |
+|   . .   o . =.+ |
+|    . + S   . B.o|
+|     * o + + =o= |
+|      = o * B Eo |
+|       o o = oo..|
+|      ... . o+  o|
++----[SHA256]-----+
+[yubiOS] BACKUP_STEP step=ssh stub=/var/lib/yubiOS/ssh/yubios/id_ed25519_sk_backup
+Backup SSH public key (add it to remote authorized_keys):
+sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIK63qBBakKwXXtBYZo1jyNMkhv0f1pBEXxitHd/6v+sfAAAACnNzaDp5dWJpT1M= yubios@yubiOS-a186ad90-backup
+
+[yubiOS] Insert the PRIMARY key next to the backup so it can authorize LUKS2/homed.
+Is the primary key inserted now? [y/N]: y
+[yubiOS] Primary FIDO2 device: /dev/hidraw1, backup: /dev/hidraw7
+[yubiOS] Enrolling backup: LUKS2 FIDO2
+Asking FIDO2 token for authentication.
+👆 Please confirm presence on security token to unlock.
+Security token requires PIN.
+🔐 Please enter security token PIN: ••••••••••              
+Asking FIDO2 token for authentication.
+👆 Please confirm presence on security token to unlock.
+Unlocked volume via automatically discovered security FIDO2 token.
+Initializing FIDO2 credential on security token.
+👆 (Hint: This might require confirmation of user presence on security token.)
+🔐 Please enter security token PIN (remaining attempts before lock-out: 8): (pre••••••••••          
+Generating secret key on FIDO2 security token.
+👆 In order to allow secret key generation, please confirm presence on security token.
+New FIDO2 token enrolled as key slot 0.
+[yubiOS] Backup LUKS2 FIDO2 enrolled on /dev/mmcblk1p3.
+[yubiOS] BACKUP_STEP step=luks part=/dev/mmcblk1p3 fido2_tokens=2
+[yubiOS] Enrolling backup: systemd-homed FIDO2 for yubios (appends; the primary stays)
+Initializing FIDO2 credential on security token.
+👆 (Hint: This might require confirmation of user presence on security token.)
+🔐 Please enter security token PIN (remaining attempts before lock-out: 8): (pre••••••••••          
+Generating secret key on FIDO2 security token.
+👆 In order to allow secret key generation, please confirm presence on security token.
+Updating home directory.
+👆 Please confirm presence on security token.
+👆 Please confirm presence on security token.
+👆 Please confirm presence on security token.
+👆 Please confirm presence on security token.
+👆 Please confirm presence on security token.
+👆 Please confirm presence on security token.
+👆 Please confirm presence on security token.
+👆 Please confirm presence on security token.
+👆 Please confirm presence on security token.
+👆 Please confirm presence on security token.
+👆 Please confirm presence on security token.
+👆 Please confirm presence on security token.
+👆 Please confirm presence on security token.
+👆 Please confirm presence on security token.
+👆 Please confirm presence on security token.
+👆 Please confirm presence on security token.
+👆 Please confirm presence on security token.
+👆 Please confirm presence on security token.
+👆 Please confirm presence on security token.
+
+
+👆 Please confirm presence on security token.
+👆 Please confirm presence on security token.
+👆 Please confirm presence on security token.
+👆 Please confirm presence on security token.
+👆 Please confirm presence on security token.
+👆 Please confirm presence on security token.
+👆 Please confirm presence on security token.
+👆 Please confirm presence on security token.
+Operation on home yubios failed: Failed to execute operation: Input/output error
+
+
+
+
+0
+
+
+
+^C
+[yubios@yubios-a186ad90 ~]$ 
+[yubios@yubios-a186ad90 ~]$ yubi
+yubiOS-attest              yubiOS-rotpk-preflight
+yubiOS-enroll              yubiOS-trust-status
+yubiOS-enroll-backup       yubiOS-uki-sync
+yubiOS-enroll-homed        yubiOS-upgrade
+yubiOS-enroll-luks         yubiOS-usr-txn
+yubiOS-enroll-pam          yubiOS-verify-backup
+yubiOS-enroll-rpmb         yubiOS-verify-sb
+yubiOS-enroll-sb           yubiOS-verify-sb-lockdown
+yubiOS-enroll-ssh          yubico-piv-tool
+[yubios@yubios-a186ad90 ~]$ yubiOS-upgrade 
+[yubiOS] UPGRADE_STATUS booted=27da7709c05a24bdb34c76367609e2cfc3fa8b514d0cd8f74b06e045dbea98c1ddd45ae1f6b038865a1bf6ed9bb5fe9d2f6f4ace15f32d0f4579ab8069bbaa56 staged=none rollback=none signers=none
+[yubios@yubios-a186ad90 ~]$ yubiOS-upgrade 
+[yubiOS] UPGRADE_STATUS booted=27da7709c05a24bdb34c76367609e2cfc3fa8b514d0cd8f74b06e045dbea98c1ddd45ae1f6b038865a1bf6ed9bb5fe9d2f6f4ace15f32d0f4579ab8069bbaa56 staged=none rollback=none signers=none
+[yubios@yubios-a186ad90 ~]$ yubiOS-upgrade 
+[yubiOS] UPGRADE_STATUS booted=27da7709c05a24bdb34c76367609e2cfc3fa8b514d0cd8f74b06e045dbea98c1ddd45ae1f6b038865a1bf6ed9bb5fe9d2f6f4ace15f32d0f4579ab8069bbaa56 staged=none rollback=none signers=none
+[yubios@yubios-a186ad90 ~]$ yubiOS-upgrade 
+[yubiOS] UPGRADE_STATUS booted=27da7709c05a24bdb34c76367609e2cfc3fa8b514d0cd8f74b06e045dbea98c1ddd45ae1f6b038865a1bf6ed9bb5fe9d2f6f4ace15f32d0f4579ab8069bbaa56 staged=none rollback=none signers=none
+[yubios@yubios-a186ad90 ~]$ yubiOS-upgrade --help
+# SPDX-License-Identifier: LGPL-2.1-or-later
+# /usr/lib/yubiOS/yubios-upgrade.sh (/usr/bin/yubiOS-upgrade), OMN-212.
+# Attended owner flow for bootc upgrade -> owner re-sign -> reboot -> rollback.
+#
+#   status        booted / staged / rollback digests and who signed each BLS UKI
+#   check         bootc upgrade --check, then status
+#   upgrade       bootc upgrade, re-sign the staged UKI with the inserted owner key
+#                 (primary or backup, slot 9a, PIN + touch), sbverify staged AND
+#                 rollback UKIs against db.crt / db-backup.crt, sync the ESP
+#   resign        re-sign every BLS UKI that is not owner-signed yet (attended)
+#   rollback      bootc rollback, make sure the rollback UKI is owner-signed
+#   verify        after a reboot: compare the booted composefs digest with the
+#                 last staged one (UPGRADE_BOOT_OK / UPGRADE_BOOT_ROLLED_BACK)
+#   tamper-check  read-only: every UKI an entry references must verify against an
+#                 owner cert; --stage-test also writes a one-shot entry with a
+#                 byte-flipped copy of the booted UKI (firmware must refuse it and
+#                 fall back), --cleanup removes it
+#
+# "Reboot is safe" is printed only when the staged AND the rollback UKI verify
+# against an owner certificate. Every result is one [yubiOS] milestone line.
+set -euo pipefail
+[yubios@yubios-a186ad90 ~]$ yubiOS-upgrade upgrade
+[yubiOS ERROR] Run as root: sudo yubiOS-upgrade upgrade
+[yubios@yubios-a186ad90 ~]$ sudo yubiOS-upgrade upgrade
+Please confirm presence on security token of user yubios.
+Security token PIN: 
+Please enter the PIN: 
+Please touch the FIDO authenticator.
+[sudo] password for yubios: 
+Sorry, try again.
+Please enter the PIN: 
+Please touch the FIDO authenticator.
+No changes in: docker.io/0mniteck/yubios@sha256:11815701f7fadbc37317fe7053e8bb5d8f6161c87c11ecfb584a16ee4ce51127
+[yubiOS] UPGRADE_NONE booted=27da7709c05a24bdb34c76367609e2cfc3fa8b514d0cd8f74b06e045dbea98c1ddd45ae1f6b038865a1bf6ed9bb5fe9d2f6f4ace15f32d0f4579ab8069bbaa56 (no staged deployment; already up to date?)
+[yubios@yubios-a186ad90 ~]$ sudo yubiOS-upgrade check
+No changes in: docker.io/0mniteck/yubios@sha256:11815701f7fadbc37317fe7053e8bb5d8f6161c87c11ecfb584a16ee4ce51127
+[yubiOS] UPGRADE_STATUS booted=27da7709c05a24bdb34c76367609e2cfc3fa8b514d0cd8f74b06e045dbea98c1ddd45ae1f6b038865a1bf6ed9bb5fe9d2f6f4ace15f32d0f4579ab8069bbaa56 staged=none rollback=none signers=bootc_fedora-45-1=db,ostree-1=db
+[yubios@yubios-a186ad90 ~]$ 

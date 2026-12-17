@@ -20,7 +20,7 @@ Line numbers below (`L<n>`) refer to the committed logs. Both logs keep the line
 3. [Firmware and image identity](#firmware-and-image-identity)
 4. [Boot 1: production enrollment](#boot-1-production-enrollment)
 5. [Boot 2: owner Secure Boot and desktop session](#boot-2-owner-secure-boot-and-desktop-session)
-6. [RPMB forensics: `key-not-programmed` and `no-emmc`](#rpmb-forensics-key-not-programmed-and-no-emmc)
+6. [RPMB forensics: `key-not-programmed` and the unreachable ROCK 5B eMMC](#rpmb-forensics-key-not-programmed-and-the-unreachable-rock-5b-emmc)
 7. [Base-image mirror fallback is live (OMN-214)](#base-image-mirror-fallback-is-live-omn-214)
 8. [Findings F1, F2, F4, F5 and the Wave 1 fixes](#findings-f1-f2-f4-f5-and-the-wave-1-fixes)
 9. [Other observations](#other-observations)
@@ -36,13 +36,13 @@ Line numbers below (`L<n>`) refer to the committed logs. Both logs keep the line
 | `PK_null.auth` purge | `PK_NULL_PURGED removed=4 dirs=3` (L1534) | `PK_NULL_PURGED removed=4 dirs=3` (L1983) |
 | Lockdown at enroll | `SB_LOCKDOWN_OK context=enroll` with `pk_null_leftovers=0 private_keys=0 replay=rejected:ci_pk_null,owner_pk_stale,unauth_delete` (L1538) | same fields (L1987) |
 | Re-sign | `SB_RESIGN_OK images=4 signer=db` (L1576) | `SB_RESIGN_OK images=4 signer=db` (L2025) |
-| LUKS2 target | `/dev/mmcblk1p3`, 229.8 GiB, no eMMC present | `/dev/mmcblk1p3`, 110.6 GiB; `Ignoring foreign LUKS /dev/mmcblk2p3 (not on boot disk /dev/mmcblk1)` (L2045) |
+| LUKS2 target | `/dev/mmcblk1p3`, 229.8 GiB; the fitted eMMC module does not enumerate (`-110` on `fe2e0000`) | `/dev/mmcblk1p3`, 110.6 GiB; `Ignoring foreign LUKS /dev/mmcblk2p3 (not on boot disk /dev/mmcblk1)` (L2045) |
 | Recovery key on serial | `[recovery key hidden on serial]` (L1766, L1879) | `[recovery key hidden on serial]` (L2217, L2351) |
 | Lockdown at boot 2 | `SB_LOCKDOWN_OK context=boot setupmode=0 secureboot=1` (L4014) | same (L4846) |
 | Boot 2 preflight | `usr_mount=ro usr_upper=sha256:e3b0c44298fc1c14 audit=1` (L4015) | same (L4847) |
 | Session | `user@60345.service`, `session-2.scope` (L4026 to L4032) | `user@60345.service`, `session-2.scope` (L4858 to L4864) |
 | Shutdown | `reboot: Power down` (L4443) | `reboot: Power down` (L5284) |
-| RPMB | `rpmb_devs=none rpmb_counter=no-emmc` | `rpmb_devs=mmcblk2rpmb rpmb_counter=key-not-programmed` |
+| RPMB | `rpmb_devs=none rpmb_counter=no-emmc` (as printed by `c3bb081e`; module fitted but unreachable, now `emmc_status=unreachable-or-unseated`) | `rpmb_devs=mmcblk2rpmb rpmb_counter=key-not-programmed` |
 
 Both boards pass the full production flow on `:latest`: attended 5/5 enrollment, owner Secure Boot lockdown at enrollment and again at boot, FIDO2 LUKS2 unlock, a read-only `/usr` overlay with an empty upper layer, `audit=1`, `systemd-homed` plus GNOME Wayland login as UID `60345`, and a clean power-down. No unit failed to start in any of the four boots, and no job timed out.
 
@@ -109,7 +109,7 @@ The boot-1 preflight follows enrollment: `BETA_HW_PREFLIGHT soc=rk3588 huk=otp-h
 5. The boot-2 preflight repeats the boot-1 fields: `usr_mount=ro usr_upper=sha256:e3b0c44298fc1c14 audit=1` (L4015 [L4847]). `e3b0c442...` is SHA-256 of an empty manifest, so the `/usr` upper layer held no writes.
 6. `systemd-homed` starts (L3891 [L4741]), `gdm.service` starts (L3993 [L4822]), and the `yubios` user session runs as `session-2.scope` with `user@60345.service` (L4026 to L4032 [L4858 to L4864]). `var-home-yubios.mount` unmounts cleanly (L4035 [L4867]) and both boards power down (L4443 [L5284]).
 
-## RPMB forensics: `key-not-programmed` and `no-emmc`
+## RPMB forensics: `key-not-programmed` and the unreachable ROCK 5B eMMC
 
 ### RockPro64 (`rk3399`): eMMC present, key never programmed
 
@@ -120,15 +120,17 @@ The boot-1 preflight follows enrollment: `BETA_HW_PREFLIGHT soc=rk3588 huk=otp-h
 - **Four gates refuse it.** (1) The `ci_firmware-rk.yml` policy step fails with `RPMB key programming refused`; (2) the build-step `case` accepts only `rk3588` and `rk3568`; (3) an OP-TEE `conf.h` assertion fails when `CFG_RPMB_WRITE_KEY` is 1 on `rk3399`; (4) `usr/lib/yubiOS/enroll-rpmb.sh` exits `3` on `rk3399`. Wave 1 adds a read-only `rpmb_policy=` field to the `BETA_HW_PREFLIGHT` summary that names this outcome `refused-zero-huk`. The `c3bb081e` logs predate that field.
 - **Consequence.** OP-TEE `tee_rpmb_init()` reads the counter with the derived key, gets `AUTH_KEY_NOT_PROGRAMMED`, skips the device because the write-key option is off, and StandaloneMM falls back to its RAM mirror. That matches the ADR-020 amendment: every Beta board runs volatile StandaloneMM with the ESP as the persistence anchor.
 
-### ROCK 5B (`rk3588`): no eMMC fitted
+### ROCK 5B (`rk3588`): eMMC module fitted, host gets no answer
 
-- In all 18 ROCK 5B captures the only block device is the SD card (`mmcblk1`). The eMMC host `sdhci fe2e0000` (U-Boot `mmc 0`, Linux `mmc0`) reports no card: U-Boot prints `Card did not respond to voltage select! : -110` three times and `rpmb_get_dev_info: MMC device 0 init failed` (L38 to L41, again at L2669 to L2672). The `mmc2` command timeouts (L418) belong to the empty `dw_mmc fe2d0000` SDIO host and have nothing to do with RPMB.
-- The preflight reports `rpmb_devs=none rpmb_counter=no-emmc` (L2185, L4015). Wave 1 names this `rpmb_policy=no-emmc`.
-- `rk3588` has a real HUK: `platform_rk3588.c` reads the OTP HUK and, when it is all-zero, generates one from the TRNG and burns it once (`huk=otp-huk`). Generic CI firmware still builds with `CFG_RPMB_WRITE_KEY=n`. A fitted eMMC would report `rpmb_policy=ceremony-pending` until an attended, CID-pinned `enroll-rpmb.sh` ceremony build programs it with owner sign-off.
+> **Correction 2026-12-17 (Jenny):** an eMMC module has been installed on this ROCK 5B the whole time. The earlier "no eMMC fitted" reading below was wrong. The `-110` voltage-select failure is most likely a bad or unseated board-to-board connection on the board. `OMN-46` stays open, and the ROCK 5B anti-rollback counter moves to RK3588 OTP (ADR-038).
+
+- In all 18 ROCK 5B captures the only enumerated block device is the SD card (`mmcblk1`). The eMMC host `sdhci fe2e0000` (U-Boot `mmc 0`, Linux `mmc0`) gets no answer from the fitted module: U-Boot prints `Card did not respond to voltage select! : -110` three times and `rpmb_get_dev_info: MMC device 0 init failed` (L38 to L41, again at L2669 to L2672). The `mmc2` command timeouts (L418) belong to the empty `dw_mmc fe2d0000` SDIO host and have nothing to do with RPMB.
+- The `c3bb081e` preflight printed `rpmb_devs=none rpmb_counter=no-emmc` (L2185, L4015) because it only looked for an RPMB device. The ADR-038 preflight reports this state as `rpmb_counter=no-rpmb-device rpmb_policy=emmc-unreachable emmc_status=unreachable-or-unseated`.
+- `rk3588` has a real HUK: `platform_rk3588.c` reads the OTP HUK and, when it is all-zero, generates one from the TRNG and burns it once (`huk=otp-huk`). Generic CI firmware still builds with `CFG_RPMB_WRITE_KEY=n`. Once the module enumerates it will report `rpmb_policy=ceremony-pending` until an attended, CID-pinned `enroll-rpmb.sh` ceremony build programs it with owner sign-off. That HUK auto-fuse is itself an automatic OTP write; ADR-038 gates it behind an attended ceremony flag in future firmware.
 
 ### Next physical step
 
-Fit an eMMC module on ROCK 5B `fe2e0000.mmc` (or use the PineTab2 onboard eMMC), run the read-only `yubiOS-enroll-rpmb` check, then the CID-pinned ceremony build, then read the write counter before and after a power cut (OMN-46).
+Reseat the ROCK 5B eMMC module on its board-to-board connector and confirm `mmc@fe2e0000` enumerates a card (or use the PineTab2 onboard eMMC), run the read-only `yubiOS-enroll-rpmb` check, then the CID-pinned ceremony build, then read the write counter before and after a power cut (OMN-46). In parallel, the ROCK 5B anti-rollback counter uses RK3588 OTP words `0x54..0x55` (ADR-038, [refs/omn46-rk3399-rpmb-rk3588-otp-counter-2026-12-16.md](omn46-rk3399-rpmb-rk3588-otp-counter-2026-12-16.md)).
 
 ## Base-image mirror fallback is live (OMN-214)
 

@@ -706,7 +706,8 @@ See [refs/technical-preview-entry-criteria-2026-11-12.md](../refs/technical-prev
   never pushed as a normal firmware tag. The normal firmware keeps `CFG_RPMB_WRITE_KEY=n`
   and verifies an already-programmed key. `rk3399` is excluded (zero HUK, ADR-019 amendment).
 - **First RPMB proof board.** The Beta RPMB proof moves off the RockPro64 to a PineTab2
-  (onboard eMMC, OTP HUK) or a ROCK 5B with an eMMC module on `fe2e0000.mmc`. The RockPro64
+  (onboard eMMC, OTP HUK) or the ROCK 5B's fitted eMMC module on `fe2e0000.mmc` once it
+  enumerates (correction 2026-12-17: the module was fitted the whole time; see ADR-038). The RockPro64
   keeps the U-Boot `mmc 0` divider fix (`firmware/u-boot/0003-*.patch`) for boot evidence.
 
 **Amendment (2026-12-16, OMN-46): hardware RPMB state and the `rpmb_policy=` field.**
@@ -715,15 +716,19 @@ See [refs/technical-preview-entry-criteria-2026-11-12.md](../refs/technical-prev
   `DA4032` eMMC in U-Boot (`mmc 0`, with the `0003` patch) and in Linux (`mmcblk2rpmb`, in-kernel
   RPMB through `rpmb-core` and `optee`, no `tee-supplicant`). A read-only
   `mmc rpmb read-counter` returns JEDEC result `0x0007`, reported as
-  `rpmb_counter=key-not-programmed`. ROCK 5B (`rk3588`) has no eMMC on `fe2e0000` in any of
-  18 captures and reports `rpmb_counter=no-emmc`. Logs:
+  `rpmb_counter=key-not-programmed`. ROCK 5B (`rk3588`) enumerates no card on `fe2e0000` in
+  any of 18 captures (U-Boot `Card did not respond to voltage select! : -110`) and reported
+  `rpmb_counter=no-emmc`. Correction 2026-12-17: an eMMC module has been fitted on that board the
+  whole time; the `-110` points to a bad or unseated board-to-board connection, and the preflight
+  now reports `emmc_status=unreachable-or-unseated` (ADR-038). Logs:
   `refs/logs/fvf51-rk3399-latest-production-2026-12-16.log` and
   `refs/logs/fvf50-rk3588-latest-production-2026-12-16.log`.
 - **`rpmb_policy=` names the decision, read-only.** `rotpk-preflight.sh` adds `rpmb_policy=`
   to the `BETA_HW_PREFLIGHT` summary and its JSON: `refused-zero-huk` (`rk3399`: the key would
   be derived from a zero HUK and the public CID, so programming stays refused at the CI policy
   step, the build-step SoC check, the OP-TEE `conf.h` assertion and `enroll-rpmb.sh` exit 3),
-  `no-emmc` (no eMMC fitted), `ceremony-pending` (OTP-HUK SoC with an unprogrammed eMMC; normal
+  `no-emmc` (renamed by ADR-038 to `emmc-unreachable` when the eMMC host is enabled but no card
+  answers, and `no-rpmb-device` otherwise), `ceremony-pending` (OTP-HUK SoC with an unprogrammed eMMC; normal
   firmware keeps `CFG_RPMB_WRITE_KEY=n` until a CID-pinned `enroll-rpmb.sh` ceremony build),
   `provisioned`, or `unknown`. The field never writes to the device.
 - Forensic detail: `refs/arm64-fvf50-fvf51-latest-production-proof-2026-12-16.md`.
@@ -1305,3 +1310,66 @@ non-fast-forward.
   is visible on the run.
 - `scripts/verify-beta-gates.py` (G1) accepts either registry form for the pinned digest,
   and in release mode (O1) it requires the digest to resolve on quay.io or the mirror.
+
+---
+
+## ADR-038: Dual-SoC Anti-Rollback Counter: RK3588 OTP Unary Counter on ROCK 5B, Gated RK3399 RPMB on RockPro64
+
+**Date:** 2026-12-17
+**Status:** Proposed (OS tooling ready; firmware series drafted, compile and hardware proof pending; `OMN-46` open)
+**Spec:** [refs/omn46-rk3399-rpmb-rk3588-otp-counter-2026-12-16.md](../refs/omn46-rk3399-rpmb-rk3588-otp-counter-2026-12-16.md)
+
+**Context.**
+
+- The ROCK 5B (`fvf50`) has had an eMMC module fitted the whole time. U-Boot lists
+  `mmc@fe2e0000: 0` and then prints `Card did not respond to voltage select! : -110` three
+  times and `rpmb_get_dev_info: MMC device 0 init failed`; Linux probes the `sdhci-dwcmshc`
+  host and enumerates no card. That is the signature of a bad or unseated board-to-board
+  connection. Earlier records that said "no eMMC fitted" were wrong.
+- The RockPro64 (`rk3399`) eMMC (`DA4032`, `mmcblk2rpmb`) enumerates, but OP-TEE at the
+  pinned `optee_os` ref has no `rk3399` HUK: `platform_rk3399.c` defines no
+  `tee_otp_get_hw_unique_key()`, so the weak `core/kernel/otp_stubs.c` stub (compiled because
+  `rk3399` builds with `CFG_INSECURE=y`) returns 16 zero bytes. The RPMB key
+  `huk_subkey_derive(HUK_SUBKEY_RPMB, CID)` would be a public function of the CID.
+- `rk3588` OP-TEE reads its HUK from secure OTP words `0x104..0x107` (`OTP_S` at
+  `0xfe3a0000`) and, at the pinned ref, generates and fuses one on the first HUK request
+  when they are blank (`platform_rk3588.c` `generate_huk()` plus `persist_huk()`, reached from
+  `tee_fs_init_key_manager()` at boot). That is an automatic physical OTP write, which the
+  yubiOS hardware safety rule forbids.
+
+**Decision.**
+
+1. **ROCK 5B counter backend is RK3588 secure OTP.** Words `0x54..0x55` (Rockchip vendor
+   U-Boot `OTP_UBOOT_ROLLBACK_OFFSET 0x150` bytes, `OTP_UBOOT_ROLLBACK_WORDS 2`), unary from bit
+   0 of word `0x54`, 64 steps. OTP bits only go 0->1, so the index cannot decrease. Linux
+   `rockchip-otp` maps only words `0x300..0x3ff` (`read_offset 0xc00`), so OP-TEE reads the
+   counter, logs `YUBIOS_ROLLBACK otp_index=N/64` and serves it through a read-only PTA.
+2. **No automatic OTP programming.** `CFG_YUBIOS_RK_HUK_AUTOFUSE ?= n`: a blank `rk3588` HUK
+   stays blank and secure storage reports itself unavailable. HUK fusing and counter
+   increments exist only in attended, per-chip ceremony builds (`huk_otp_ceremony`,
+   `rollback_otp_target` plus `rollback_otp_commit`), which disable publish and Docker push.
+   `rollback_otp_target` without `rollback_otp_commit` builds the same ceremony in simulation.
+3. **RockPro64 RPMB stays refused** until OP-TEE reports a secret HUK
+   (`huk_status=provisioned-secure`) from a ROM-verified chain. The opt-in
+   `CFG_YUBIOS_RK3399_SEFUSE_HUK` plumbing reads EFUSE1 (`0xfffa0000`, secure-only in hardware)
+   and fails with `TEE_ERROR_NO_DATA` on blank words, never falling back to zeros or to the
+   public EFUSE0 CPU ID. It is off by default.
+4. **OS side is read-only.** `rotpk-preflight.sh` adds `emmc_status=`, `counter_backend=` and
+   `counter_state=` and a `--counter-dry-run` planner; `yubiOS-rollback-counter` adds
+   `status`, `plan` and `ceremony` and refuses every write verb.
+
+**Consequences.**
+
+- An anti-rollback counter only protects a chain whose verifier is ROM-verified. On `rk3588`
+  that is `OMN-45` (OTP RSA hash at words `0x270..0x277`, enable flag at word `0x8`); until it
+  lands, the counter is a monotonic record that old firmware can ignore.
+- A secret `rk3399` HUK needs, together: RK3399 ROM secure boot (SeFuse word 0 flags and
+  words 16..23 RSA hash, a Rockchip-format signed loader that mainline U-Boot does not
+  produce for `rk3399`), Rockchip confirmation that the chosen SeFuse reserved words (1..15 or
+  24..30) are unused by the boot ROM, and an attended per-chip burn. None is in place, so
+  RockPro64 RPMB key programming stays refused and the board stays on Path B.
+- New `rk3588` boards flashed after the `OPTEE_OS_REF` bump keep a blank HUK until the owner
+  runs the HUK ceremony build. Boards whose HUK was fused by earlier firmware are unaffected.
+- `OMN-46` stays open: the ROCK 5B module needs reseating before its RPMB proof, and the
+  OTP counter needs a compiled firmware build, a read-only boot log, and a rehearsal in
+  simulation before any committed ceremony.

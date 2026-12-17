@@ -520,3 +520,29 @@ STUB
   [[ "$output" == *"preserved 0mniteck/build-cache:fedora-bootc-45-ef0ad1997328"* ]]
   grep -qF '| build-cache | 2 | 1 | 1 |' "$BATS_TEST_TMPDIR/summary.md"
 }
+
+# ── fvf52: installed boards track the channel tag, not the flash-time digest ──
+
+@test "flash: target imgref is the floating channel tag even for a digest pull; FLASH_DIGEST_LOCK keeps the digest" {
+  [ -f "$FLASH_SH" ] || skip "repo checkout not available"
+  run bash "$FLASH_SH" --resolve-target-imgref docker.io/0mniteck/yubios@sha256:11815701f7fadbc37317fe7053e8bb5d8f6161c87c11ecfb584a16ee4ce51127 production
+  [ "$status" -eq 0 ]; [ "$output" = "docker.io/0mniteck/yubios:latest" ]
+  run bash "$FLASH_SH" --resolve-target-imgref docker.io/0mniteck/yubios@sha256:abc dev
+  [ "$output" = "docker.io/0mniteck/yubios:dev" ]
+  run bash "$FLASH_SH" --resolve-target-imgref docker.io/0mniteck/yubios:latest production
+  [ "$output" = "docker.io/0mniteck/yubios:latest" ]
+  run bash "$FLASH_SH" --resolve-target-imgref 0mniteck/yubios:dev dev
+  [ "$output" = "docker.io/0mniteck/yubios:dev" ]
+  FLASH_DIGEST_LOCK=1 run bash "$FLASH_SH" --resolve-target-imgref docker.io/0mniteck/yubios@sha256:abc production
+  [ "$output" = "docker.io/0mniteck/yubios@sha256:abc" ]
+  FLASH_TARGET_IMGREF=quay.io/x/y:z run bash "$FLASH_SH" --resolve-target-imgref docker.io/0mniteck/yubios@sha256:abc production
+  [ "$output" = "quay.io/x/y:z" ]
+}
+
+@test "flash: bootc install passes --target-imgref next to the digest --source-imgref" {
+  [ -f "$FLASH_SH" ] || skip "repo checkout not available"
+  run grep -A1 -- '--source-imgref="containers-storage:${RESOLVED_OS}"' "$FLASH_SH"
+  [ "$status" -eq 0 ]
+  [[ "$output" == *'--target-imgref="${TARGET_IMGREF}"'* ]]
+  grep -q 'TARGET_IMGREF="$(resolve_target_imgref "$OS_IMAGE" "$IMAGE_CHANNEL")"' "$FLASH_SH"
+}

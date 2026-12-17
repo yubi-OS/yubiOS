@@ -20,6 +20,10 @@
 >
 > Amended 2026-12-09: `ci_firmware-rk.yml` `early_debug_console` input
 > (firmware lane, ARM64/RK diagram, and Census delta table).
+>
+> Amended 2026-12-17: `ci_mkosi-installer.yml` `board-images` gains the
+> x86_64-uefi SetupMode=1 OVMF + swtpm first-boot check (3 steps, OMN-213 +
+> OMN-209 x86_64 leg; script `tests/vm/test-x86_64-selfservice-boot-ci.sh`).
 
 ## Census
 
@@ -207,7 +211,14 @@ Bake-driven from `yubiOS-bake.hcl`:
   uses Debian `unstable` (`--tools-tree-release unstable`, Stage 1B) because
   `dnf` left Debian `testing`. `board-matrix` + `board-images` (OMN-213,
   ADR-036) build owner-setup-mode flashable media from `:latest`, and
-  `release-assets` signs and attaches them when `release_tag` is set.
+  `release-assets` signs and attaches them when `release_tag` is set. On the
+  `x86_64-uefi` leg, `board-images` then boots a writable copy of the shipped
+  `.img.zst` on the same runner (QEMU q35, `OVMF_CODE_4M.secboot.fd` with a
+  fresh blank `OVMF_VARS_4M.fd` so SetupMode=1/SecureBoot=0, swtpm, USB stick)
+  and requires `[yubiOS] SELF_SERVICE_X86_BOOT_OK` from an SMBIOS-credential
+  probe: no ESP key material, production channel (no `.dev-image`, `swu2f` or
+  autologin), composefs root on `LABEL=yubiOS-root`, and the first-boot
+  enrollment wizard started (`tests/vm/test-x86_64-selfservice-boot-ci.sh`).
 - `ci_build-test-fixtures.yml` — builds and optionally pushes the test-fixture
   image tags consumed by other workflows (`tag` default `v1`, immutable by
   convention; `push` input defaults true on dispatch; 15-min timeout). Not a
@@ -899,7 +910,7 @@ inputs; "jobs" counts declared jobs; "blob" is the short git blob SHA at
 | `.github/workflows/ci_fork_optee-os.yml` | ci_fork_optee_os | workflow | workflow_dispatch | 1 | 2 | `a778b593` |
 | `.github/workflows/ci_fork_u-boot.yml` | ci_fork_u-boot | workflow | workflow_dispatch | 1 | 2 | `9501e2eb` |
 | `.github/workflows/ci_input-shape.yml` | ci_input-shape | workflow | workflow_dispatch + schedule + pull_request (paths) | 1 | 1 | `8cf57f51` |
-| `.github/workflows/ci_mkosi-installer.yml` | yubiOS mkosi-installer | workflow | workflow_dispatch | 4 | 9 | `74934f45` |
+| `.github/workflows/ci_mkosi-installer.yml` | yubiOS mkosi-installer | workflow | workflow_dispatch | 4 | 9 | `58f347d4` |
 | `.github/workflows/ci_package-floor.yml` | ci_package-floor | workflow | workflow_dispatch + schedule + pull_request (paths) | 1 | 1 | `90573e80` |
 | `.github/workflows/ci_test-bootc-lifecycle.yml` | ci_test-bootc-lifecycle | workflow | workflow_dispatch + schedule + pull_request (paths) | 4 | 2 | `2616be51` |
 | `.github/workflows/ci_test-fedora-bootc-arm64-pull.yml` | yubiOS fedora-bootc arm64 pull integrity (OMN-139) | workflow | workflow_dispatch | 1 | 1 | `75235181` |
@@ -1012,7 +1023,7 @@ Triggers: workflow_dispatch · schedule · pull_request (paths). Jobs (1): `vali
 
 #### `.github/workflows/ci_mkosi-installer.yml` — yubiOS mkosi-installer
 
-Triggers: workflow_dispatch. Jobs (9): `build` (14 steps), `installer-reproducibility` (8 steps), `installer-publish` (10 steps), `merge-manifest` (8 steps), `verify-attest` (4 steps), `board-matrix` (1 steps), `board-images` (5 steps, 150 min), `release-assets` (6 steps), `ci-callback` (1 steps). Runner(s): ${{ matrix.runner }}; ubuntu-26.04. Blob `74934f45`, 60,922 B.
+Triggers: workflow_dispatch. Jobs (9): `build` (14 steps), `installer-reproducibility` (8 steps), `installer-publish` (10 steps), `merge-manifest` (8 steps), `verify-attest` (4 steps), `board-matrix` (1 steps), `board-images` (8 steps, 150 min), `release-assets` (6 steps), `ci-callback` (1 steps). Runner(s): ${{ matrix.runner }}; ubuntu-26.04. Blob `58f347d4`, 63,336 B.
 
 #### `.github/workflows/ci_package-floor.yml` — ci_package-floor
 
@@ -1300,3 +1311,8 @@ and the 5 `PUSH_WORKFLOWS` for the same check. The 2026-09-18 addendum pattern (
 drift record flagging count mismatches, deferring the fix) is replaced by: any
 session touching a workflow file re-runs the census and appends a dated drift
 note if counts moved.
+
+- 2026-12-17: `ci_mkosi-installer.yml` `board-images` 5 -> 8 steps (x86_64-uefi
+  SetupMode=1 boot check: install QEMU/OVMF/swtpm, boot, upload evidence); job
+  count (9), file count (44) and workflow count (43) unchanged; blob
+  `74934f45` -> `58f347d4`, 60,922 -> 63,336 B.

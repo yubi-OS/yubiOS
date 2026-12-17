@@ -27,6 +27,11 @@
 #   FLASH_WORK_BASE=<dir>        work/tmp directory base used with FLASH_CONTAINERS_DIR.
 #   FLASH_HOST_UNAME_OVERRIDE=<uname -m>  declare the host arch (qemu-user binfmt builds).
 #   FLASH_EXPECT_CHANNEL=any|production|dev  refuse an image from the other channel.
+#   FLASH_TARGET_IMGREF=<ref>    image reference the installed system tracks (bootc
+#       spec.image). Default: the floating channel tag (<repo>:latest for production,
+#       <repo>:dev for dev), even when FLASH_OS_IMAGE is a digest: the pull and the
+#       install use the verified digest, the board then follows the tag with
+#       `bootc upgrade`. FLASH_DIGEST_LOCK=1 keeps the digest as spec.image instead.
 # CI-signed loaders are verified with db.crt read from the image (CI_DB_CRT), never with
 # the CI private key; any *.key file found in the image's secureboot directory is skipped.
 
@@ -229,6 +234,35 @@ PIV_TOUCH_OVERRIDE="${FLASH_PIV_TOUCH_POLICY:-auto}"
 SB_KEY_STAGING="${FLASH_SB_KEY_STAGING:-ci}"
 EXPECT_CHANNEL="${FLASH_EXPECT_CHANNEL:-any}"
 CONTAINERS_DIR="${FLASH_CONTAINERS_DIR:-}"
+TARGET_IMGREF_OVERRIDE="${FLASH_TARGET_IMGREF:-}"
+DIGEST_LOCK="${FLASH_DIGEST_LOCK:-0}"
+
+# Image reference the installed system tracks (bootc spec.image). Without it bootc
+# install records the --source-imgref digest and `bootc upgrade` never moves (fvf52:
+# "No changes in: docker.io/0mniteck/yubios@sha256:...").
+#   $1 = FLASH_OS_IMAGE as given, $2 = image channel (production|dev)
+resolve_target_imgref() {
+  local img="$1" channel="$2" repo tag
+  if [ -n "$TARGET_IMGREF_OVERRIDE" ]; then printf '%s\n' "$TARGET_IMGREF_OVERRIDE"; return 0; fi
+  repo="${img%%@*}"
+  case "${repo##*/}" in *:*) tag="${repo##*:}"; repo="${repo%:*}" ;; *) tag="" ;; esac
+  case "$img" in
+    *@sha256:*)
+      if [ "$DIGEST_LOCK" = "1" ]; then printf '%s\n' "$img"; return 0; fi
+      tag="" ;;
+  esac
+  if [ -z "$tag" ]; then
+    if [ "$channel" = "dev" ]; then tag="dev"; else tag="latest"; fi
+  fi
+  case "$repo" in */*) ;; *) repo="docker.io/library/$repo" ;; esac
+  case "${repo%%/*}" in *.*|*:*|localhost) ;; *) repo="docker.io/$repo" ;; esac
+  printf '%s:%s\n' "$repo" "$tag"
+}
+if [ "${1:-}" = "--resolve-target-imgref" ]; then
+  # Test hook: --resolve-target-imgref <image> <production|dev>
+  resolve_target_imgref "${2:?image}" "${3:?channel}"
+  exit 0
+fi
 
 resolve_board_target_spec "$BOARD"
 
@@ -656,6 +690,8 @@ echo "[yubiOS] FLASH_IMAGE_CHANNEL=${IMAGE_CHANNEL} (production means :latest, d
 if [ "$EXPECT_CHANNEL" != "any" ] && [ "$EXPECT_CHANNEL" != "$IMAGE_CHANNEL" ]; then
   die "REFUSING to wipe $SD_DEVICE: FLASH_EXPECT_CHANNEL=$EXPECT_CHANNEL but $OS_IMAGE is the $IMAGE_CHANNEL channel"
 fi
+TARGET_IMGREF="$(resolve_target_imgref "$OS_IMAGE" "$IMAGE_CHANNEL")"
+echo "[yubiOS] FLASH_TARGET_IMGREF=${TARGET_IMGREF} (installed from ${RESOLVED_OS}; bootc upgrade follows the target)"
 if [ "$IMAGE_CHANNEL" = "production" ]; then
   sudo podman run --rm --entrypoint /bin/sh "$RESOLVED_OS" -c \
     '! grep -rqs -- --autologin /usr/lib/systemd/system/serial-getty@.service.d /usr/lib/systemd/system/getty@.service.d && ! command -v passless >/dev/null 2>&1' \
@@ -783,6 +819,7 @@ EOF
     "$RESOLVED_OS" \
     taskset -c 0 bootc install to-filesystem \
       --source-imgref="containers-storage:${RESOLVED_OS}" \
+      --target-imgref="${TARGET_IMGREF}" \
       --composefs-backend \
       --disable-selinux \
       --bootloader=systemd \

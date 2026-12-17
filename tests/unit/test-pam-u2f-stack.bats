@@ -72,6 +72,39 @@ pam_u2f_auth_line() { grep -E '^[[:space:]]*auth[[:space:]].*pam_u2f\.so' "$1" |
   [[ "$line" != *"nouserok"* ]]
 }
 
+@test "sudo: pam_u2f is the FIRST auth module (the only FIDO2 factor for homed users)" {
+  first="$(grep -E '^[[:space:]]*auth[[:space:]]' "$SUDO" | head -n1)"
+  [[ "$first" == *pam_u2f.so* ]]
+}
+
+@test "sudo: homed UIDs end the auth stack right after pam_u2f (no second PIN + touch, no pam_unix 'Password:')" {
+  run grep -nE '^[[:space:]]*auth[[:space:]]' "$SUDO"
+  [ "$status" -eq 0 ]
+  # line order: pam_u2f, homed short-circuit, include system-auth
+  [[ "$(sed -n 1p <<< "$output")" == *pam_u2f.so* ]]
+  [[ "$(sed -n 2p <<< "$output")" == *"[success=done default=ignore] pam_succeed_if.so"* ]]
+  [[ "$(sed -n 2p <<< "$output")" == *"uid >= 60001 uid <= 60513"* ]]
+  [[ "$(sed -n 3p <<< "$output")" == *"include"*"system-auth"* ]]
+  # never 'sufficient' or 'ok' on the short-circuit: done keeps an earlier pam_u2f failure
+  [[ "$(sed -n 2p <<< "$output")" != *sufficient* ]]
+  [[ "$(sed -n 2p <<< "$output")" != *"default=ok"* ]]
+}
+
+@test "sudo: account and session still include system-auth (pam_systemd_home session ref)" {
+  grep -qE '^[[:space:]]*account[[:space:]]+include[[:space:]]+system-auth' "$SUDO"
+  grep -qE '^[[:space:]]*session[[:space:]]+include[[:space:]]+system-auth' "$SUDO"
+}
+
+@test "system-auth (GDM/login) is untouched: pam_systemd_home first, then pam_u2f, pam_unix, pam_deny" {
+  run grep -nE '^-?auth[[:space:]]' "$SYS"
+  [[ "$(sed -n 1p <<< "$output")" == *pam_systemd_home.so* ]]
+  [[ "$(sed -n 2p <<< "$output")" == *pam_u2f.so* ]]
+  [[ "$(sed -n 3p <<< "$output")" == *pam_unix.so* ]]
+  [[ "$(sed -n 4p <<< "$output")" == *pam_deny.so* ]]
+  refute_succeed_if() { ! grep -q pam_succeed_if "$SYS"; }
+  refute_succeed_if
+}
+
 # -- version floor (CVE fix) ------------------------------------------------
 
 @test "pam-u2f version floor is documented at >= 1.3.1 and enforced in lib.sh" {

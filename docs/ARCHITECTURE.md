@@ -100,7 +100,7 @@ a traditional BLS entry and is therefore still an unsealed boot proof.
 
 1. Boot ROM verifies an owner-burned ROTPK hash when the board supports Path A.
 2. TF-A BL1/BL2 verify BL31, OP-TEE BL32, and U-Boot BL33.
-3. OP-TEE hosts StandaloneMM and the fTPM trusted application; RPMB backs secure variables and TPM NV state on production boards. In Beta every board runs volatile StandaloneMM with the ESP as the persistence anchor. `rotpk-preflight.sh` reports the RPMB decision as a read-only `rpmb_policy=` field: `refused-zero-huk` on `rk3399` (zero HUK, so an RPMB key derived from the public CID is never programmed), `no-emmc` on the current ROCK 5B, and `ceremony-pending` on an OTP-HUK board with an unprogrammed eMMC (ADR-020 amendment 2026-12-16).
+3. OP-TEE hosts StandaloneMM and the fTPM trusted application; RPMB backs secure variables and TPM NV state on production boards. In Beta every board runs volatile StandaloneMM with the ESP as the persistence anchor. `rotpk-preflight.sh` reports the RPMB decision as a read-only `rpmb_policy=` field: `refused-zero-huk` on `rk3399` (zero HUK, so an RPMB key derived from the public CID is never programmed), `emmc-unreachable` on the current ROCK 5B (module fitted, `fe2e0000` fails voltage select `-110`; earlier builds printed `no-emmc`), `no-rpmb-device` where no eMMC host is described, and `ceremony-pending` on an OTP-HUK board with an unprogrammed eMMC (ADR-020 amendment 2026-12-16).
 4. U-Boot provides UEFI services, Secure Boot variable handling, and measured boot into the fTPM.
 5. systemd-boot loads the same signed UKI used on x86-64.
 6. In the sealed bootc target, the signed UKI binds the composefs digest and

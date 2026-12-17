@@ -875,3 +875,330 @@ esac'
   run "$UPG" bogus
   [ "$status" -eq 2 ]
 }
+
+# ══ fvf52: backup PIN preflight, idempotent rerun, homed with both keys ══════
+
+# fido2-token: -L lists the keys in $W/hids (one per line); -I <dev> prints the CTAP
+# options, with noclientPin until $W/pin_set exists.
+stub_fido2_pin() {
+  stub fido2-token 'if [ "$1" = -I ]; then
+  if [ -e "$W/pin_set" ]; then echo "options: rk, up, noplat, clientPin, credMgmt"; else echo "options: rk, up, noplat, noclientPin, credMgmt"; fi
+  exit 0
+fi
+sed "s/$/: Yubico/" "$W/hids"'
+}
+
+@test "backup preflight: a backup key without a FIDO2 PIN stops before pamu2fcfg with the exact fix" {
+  stub_ykman; backup_tool_stubs; stub_fido2_pin
+  echo /dev/hidraw7 > "$W/hids"
+  run "$BACKUP_SH" --only pam,ssh <<< ""
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"has no FIDO2 PIN"* ]]
+  [[ "$output" == *"fido access change-pin"* ]]
+  [[ "$output" == *"SAME PIN as the primary"* ]]
+  refute grep -q '^pamu2fcfg -' "$STUB_LOG"
+  refute grep -q '^ssh-keygen' "$STUB_LOG"
+}
+
+@test "backup preflight: --yes sets the PIN with ykman on the spot, then enrolls PAM" {
+  backup_tool_stubs; stub_fido2_pin
+  echo /dev/hidraw7 > "$W/hids"; echo 12382359 > "$W/serials"
+  stub ykman 'if [ "$1 $2" = "list --serials" ]; then cat "$W/serials"; exit 0; fi
+case "$*" in *"fido access change-pin"*) touch "$W/pin_set"; exit 0 ;; esac
+exit 3'
+  run "$BACKUP_SH" --yes --only pam <<< ""
+  [ "$status" -eq 0 ]
+  grep -q '^ykman --device 12382359 fido access change-pin' "$STUB_LOG"
+  grep -q '^pamu2fcfg -n -o pam://yubiOS -i pam://yubiOS -N' "$STUB_LOG"
+  [[ "$output" == *"BACKUP_DONE user=yubios pam=2"* ]]
+}
+
+@test "backup preflight: nothing left to do on the backup FIDO2 app means no PIN check at all" {
+  stub_ykman; backup_tool_stubs; stub_fido2_pin
+  echo /dev/hidraw7 > "$W/hids"
+  printf 'yubios:KH0,PK0,es256,+presence+pin:KH9,PK9,es256,+presence+pin\n' > "$YUBIOS_U2F_KEYS_FILE"
+  run "$BACKUP_SH" --only pam <<< ""
+  [ "$status" -eq 0 ]
+  [[ "$output" != *"no FIDO2 PIN"* ]]
+  [[ "$output" == *"already has 2 credentials"* ]]
+}
+
+@test "backup rerun after PAM+SSH+LUKS (fvf52 board state): only homed runs, no duplicate PAM/SSH/LUKS, no unplug wait" {
+  mkkey primary; mkkey backup
+  two_keys; stub_ykman; backup_tool_stubs
+  printf 'yubios:KH0,PK0,es256,+presence+pin:KH9,PK9,es256,+presence+pin\n' > "$YUBIOS_U2F_KEYS_FILE"
+  echo priv > "$YUBIOS_STATE_DIR/ssh/yubios/id_ed25519_sk_backup"
+  echo "sk-ssh-ed25519@openssh.com AAAA backup" > "$YUBIOS_STATE_DIR/ssh/yubios/id_ed25519_sk_backup.pub"
+  echo 2 > "$W/luks_tokens"; echo 1 > "$W/homed_creds"
+  cp "$YUBIOS_U2F_KEYS_FILE" "$W/u2f.before"
+  run "$BACKUP_SH" --user yubios --step luks,homed,ssh,pam --backup-serial 222 <<< ""
+  [ "$status" -eq 0 ]
+  refute grep -q '^pamu2fcfg -' "$STUB_LOG"
+  refute grep -q '^ssh-keygen' "$STUB_LOG"
+  refute grep -q '^systemd-cryptenroll' "$STUB_LOG"
+  [ "$(grep -c '^homectl update' "$STUB_LOG")" -eq 1 ]
+  grep -qx "homectl update yubios --fido2-device=/dev/hidraw2 --fido2-with-client-pin=yes --fido2-with-user-presence=yes" "$STUB_LOG"
+  cmp -s "$YUBIOS_U2F_KEYS_FILE" "$W/u2f.before"
+  [ "$(grep -c '^yubios:' "$YUBIOS_U2F_KEYS_FILE")" -eq 1 ]
+  [[ "$output" != *"Unplug the PRIMARY"* ]]
+  [[ "$output" == *"same FIDO2 PIN"* || "$output" == *"SAME FIDO2 PIN"* ]]
+  [[ "$output" == *"BACKUP_DONE user=yubios luks=2 homed=2 ssh=1 pam=2"* ]]
+  # And once more: everything is skipped, homectl is not called again.
+  : > "$STUB_LOG"
+  run "$BACKUP_SH" --user yubios --step luks,homed,ssh,pam --backup-serial 222 <<< ""
+  [ "$status" -eq 0 ]
+  refute grep -q '^homectl update' "$STUB_LOG"
+  [[ "$output" == *"already has 2 FIDO2 credentials"* ]]
+}
+
+@test "backup homed: never runs homectl update without the primary inserted (homework needs every token)" {
+  stub_ykman; backup_tool_stubs
+  stub fido2-token 'echo "/dev/hidraw7: Yubico"'
+  run "$BACKUP_SH" --only homed <<< ""
+  [ "$status" -eq 0 ]
+  refute grep -q '^homectl update' "$STUB_LOG"
+  [[ "$output" == *"BOTH keys inserted"* ]]
+  [[ "$output" == *"BACKUP_DONE user=yubios homed=pending-primary"* ]]
+}
+
+@test "backup homed: record lists 2 credentials but the image has fewer LUKS keyslots -> unsynced, no third credential" {
+  mkkey primary; mkkey backup
+  two_keys; stub_ykman; backup_tool_stubs
+  touch "$W/yubios.home"
+  stub homectl 'case "$1" in inspect) [ "$2" = --json=short ] && printf "{\"userName\":\"yubios\",\"imagePath\":\"%s\",\"fido2HmacCredential\":[\"c1\",\"c2\"],\"privileged\":{\"hashedPassword\":[\"h\"],\"recoveryKey\":[{}],\"fido2HmacSalt\":[{},{}]}}" "$W/yubios.home"; exit 0 ;; esac; exit 0'
+  stub cryptsetup 'case "$*" in *yubios.home*) echo "{\"keyslots\":{\"0\":{},\"1\":{},\"2\":{}}}" ;; *) echo "{\"tokens\":{}}" ;; esac; exit 0'
+  run "$BACKUP_SH" --user yubios --only homed --backup-serial 222 <<< ""
+  [ "$status" -eq 0 ]
+  refute grep -q '^homectl update' "$STUB_LOG"
+  [[ "$output" == *"3 of 4 LUKS keyslots"* ]]
+  [[ "$output" == *"homectl passwd yubios"* ]]
+  [[ "$output" == *"BACKUP_STEP step=homed user=yubios fido2_credentials=2 keyslots=3/4 state=unsynced"* ]]
+}
+
+@test "backup homed: a failing homectl is bounded and reported, no 900 s wait on an idle home, no restart or discard flags" {
+  mkkey primary; mkkey backup
+  two_keys; stub_ykman; backup_tool_stubs
+  stub homectl 'case "$1" in inspect) if [ "$2" = --json=short ]; then printf "{\"userName\":\"yubios\",\"fido2HmacCredential\":[\"c1\"]}"; else echo "   State: active"; fi; exit 0 ;; update) echo "Operation on home yubios failed: Failed to execute operation: Input/output error" >&2; exit 1 ;; esac; exit 0'
+  stub sleep 'echo slept >> "$W/slept"'
+  export YUBIOS_HOMED_UPDATE_TIMEOUT=5
+  run "$BACKUP_SH" --user yubios --only homed --backup-serial 222 <<< ""
+  [ "$status" -eq 0 ]
+  [ ! -e "$W/slept" ]
+  [[ "$output" == *"did not add the backup credential (homectl rc=1)"* ]]
+  [[ "$output" == *"journalctl -b -u systemd-homed"* ]]
+  [[ "$output" == *"BACKUP_DONE user=yubios homed=1"* ]]
+  refute grep -qE 'homectl .*(luks-discard|luks-offline-discard)|systemctl restart|LD_PRELOAD' "$STUB_LOG"
+  refute grep -q 'fido2-device=auto' "$STUB_LOG"
+}
+
+@test "backup: no GDM drop-ins, LD_PRELOAD or display-manager ordering; homed create flags intact" {
+  refute grep -nE 'gdm\.service\.d|LD_PRELOAD|Before=(gdm|display-manager)' "$BACKUP_SH"
+  local homed; homed="$(resolve usr/lib/yubiOS/enroll-homed.sh)"
+  grep -q -- '--luks-discard=no' "$homed"
+  grep -q -- '--luks-offline-discard=no' "$homed"
+}
+
+# ══ fvf52 wave 2: sb before homed, firmware gate, PIN pre-verify, loop guard ══
+
+# ykman with firmware per serial ($W/fw-<serial>) and verify-pin against $W/pin-<serial>
+# (the PIN arrives on stdin, never in argv). Everything else goes to stub_ykman.
+stub_ykman_fw() {
+  stub_ykman
+  mv "$W/bin/ykman" "$W/bin/ykman.inner"
+  cat > "$W/bin/ykman" <<'EOF2'
+#!/bin/bash
+dev=""; [ "$1" = --device ] && dev="$2"
+case "$*" in
+  *" info")
+    echo "ykman $*" >> "$STUB_LOG"
+    [ -f "$W/fw-$dev" ] || exit 1
+    echo "Device type: YubiKey 5 NFC"; echo "Serial number: $dev"; echo "Firmware version: $(cat "$W/fw-$dev")"; exit 0 ;;
+  *"fido access verify-pin"*)
+    echo "ykman $*" >> "$STUB_LOG"
+    IFS= read -r p || p=""
+    [ -f "$W/pin-$dev" ] && [ "$p" = "$(cat "$W/pin-$dev")" ] && exit 0
+    echo "Error: Wrong PIN" >&2; exit 1 ;;
+esac
+exec "$W/bin/ykman.inner" "$@"
+EOF2
+  chmod +x "$W/bin/ykman"
+}
+
+@test "backup wave2 (both keys, backup fw 5.2.6): Secure Boot db enrolls BEFORE homed; homed skipped-fw-5.2.6, rc 0" {
+  owner_enrolled; two_keys; stub_ykman_fw; stub_openssl; backup_tool_stubs
+  echo 5.2.6 > "$W/fw-222"; echo 5.7.1 > "$W/fw-111"
+  run "$BACKUP_SH" --user yubios --only luks,homed,sb --backup-serial 222 <<< ""
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"BACKUP_STEP step=sb db=primary+backup"* ]]
+  [[ "$output" == *"[yubiOS] BACKUP_STEP step=homed user=yubios state=skipped-fw-5.2.6"* ]]
+  [[ "$output" == *"systemd#27909"* ]]
+  [[ "$output" == *"--force-homed"* ]]
+  [[ "$output" == *"homed=skipped-fw-5.2.6"* ]]
+  [[ "$output" == *"sb=primary+backup"* ]]
+  refute grep -q '^homectl update' "$STUB_LOG"
+  # Order: luks, then sb, then homed.
+  l=$(printf '%s\n' "$output" | grep -n 'BACKUP_STEP step=luks' | cut -d: -f1)
+  s=$(printf '%s\n' "$output" | grep -n 'BACKUP_STEP step=sb' | cut -d: -f1)
+  h=$(printf '%s\n' "$output" | grep -n 'BACKUP_STEP step=homed' | cut -d: -f1)
+  [ "$l" -lt "$s" ] && [ "$s" -lt "$h" ]
+  [ -f "$W/keys/db-backup.crt" ] && [ -f "$W/keys/KEK-backup.crt" ]
+}
+
+@test "backup wave2 (one key at a time): sb still runs before homed in the single-key branch" {
+  grep -q 'offer_primary' "$BACKUP_SH"
+  body="$(sed -n '/^else$/,/^fi$/p' "$BACKUP_SH" | tr -d ' ')"
+  [[ "$body" == *$'step_pam\nstep_ssh\noffer_primary\nstep_luks\nstep_sb\nstep_homed'* ]]
+  dual="$(sed -n '/^if \[\[ -n "\$PRIMARY_HID" \]\]; then$/,/^else$/p' "$BACKUP_SH" | grep -E '^  step_' | tr -d ' ')"
+  [ "$dual" = "$(printf 'step_luks\nstep_sb\nstep_homed\nstep_ssh')" ]
+}
+
+@test "backup wave2: --force-homed runs homectl update on a 5.2.6 key; 5.4.3 is never gated" {
+  mkkey primary; mkkey backup
+  two_keys; stub_ykman_fw; backup_tool_stubs
+  echo 5.2.6 > "$W/fw-222"
+  run "$BACKUP_SH" --user yubios --only homed --backup-serial 222 --force-homed <<< ""
+  [ "$status" -eq 0 ]
+  grep -qx "homectl update yubios --fido2-device=/dev/hidraw2 --fido2-with-client-pin=yes --fido2-with-user-presence=yes" "$STUB_LOG"
+  [[ "$output" == *"BACKUP_DONE user=yubios homed=2"* ]]
+  echo 1 > "$W/homed_creds"; echo 5.4.3 > "$W/fw-222"; : > "$STUB_LOG"
+  run "$BACKUP_SH" --user yubios --only homed --backup-serial 222 <<< ""
+  [ "$status" -eq 0 ]
+  grep -q '^homectl update yubios' "$STUB_LOG"
+  [[ "$output" != *"skipped-fw"* ]]
+  echo 1 > "$W/homed_creds"; echo 4.3.7 > "$W/fw-222"; : > "$STUB_LOG"
+  run "$BACKUP_SH" --user yubios --only homed --backup-serial 222 <<< ""
+  [[ "$output" == *"state=skipped-fw-4.3.7"* ]]
+  refute grep -q '^homectl update' "$STUB_LOG"
+}
+
+@test "backup wave2: the shared PIN is verified on both keys before homectl; a PRIMARY mismatch never starts homectl" {
+  mkkey primary; mkkey backup
+  two_keys; stub_ykman_fw; backup_tool_stubs
+  echo 5.7.1 > "$W/fw-222"; echo 1234 > "$W/pin-222"; echo 9999 > "$W/pin-111"
+  export YUBIOS_TEST_ASSUME_TTY=1
+  run "$BACKUP_SH" --user yubios --only homed --backup-serial 222 <<< $'\n1234\n'
+  [ "$status" -eq 0 ]
+  grep -q '^ykman --device 222 fido access verify-pin$' "$STUB_LOG"
+  grep -q '^ykman --device 111 fido access verify-pin$' "$STUB_LOG"
+  refute grep -q '1234' "$STUB_LOG"
+  refute grep -q '^homectl update' "$STUB_LOG"
+  [[ "$output" == *"not the PRIMARY (serial 111)"* ]]
+  [[ "$output" == *"state=pin-mismatch key=primary"* ]]
+  [[ "$output" == *"homed=pin-mismatch"* ]]
+}
+
+@test "backup wave2: a verified PIN reaches homectl through the PIN variable only, never argv" {
+  mkkey primary; mkkey backup
+  two_keys; stub_ykman_fw; backup_tool_stubs
+  echo 1234 > "$W/pin-222"; echo 1234 > "$W/pin-111"
+  stub homectl 'case "$1" in inspect) [ "$2" = --json=short ] && printf "{\"userName\":\"yubios\",\"fido2HmacCredential\":[%s]}" "$(seq 1 "$(cat "$W/homed_creds")" | sed "s/.*/\"c&\"/" | paste -sd, -)"; exit 0 ;; update) echo "${PIN-unset}" > "$W/pinenv"; echo 2 > "$W/homed_creds" ;; esac; exit 0'
+  export YUBIOS_TEST_ASSUME_TTY=1
+  run "$BACKUP_SH" --user yubios --only homed --backup-serial 222 <<< $'\n1234\n'
+  [ "$status" -eq 0 ]
+  [ "$(cat "$W/pinenv")" = 1234 ]
+  [[ "$output" == *"PIN verified on the BACKUP and the PRIMARY key"* ]]
+  refute grep -q '1234' "$STUB_LOG"
+  [[ "$output" == *"BACKUP_DONE user=yubios homed=2"* ]]
+  # Off a TTY (or with YUBIOS_SKIP_PIN_PREVERIFY=1) no PIN is asked and PIN stays unset.
+  echo 1 > "$W/homed_creds"; : > "$STUB_LOG"
+  YUBIOS_SKIP_PIN_PREVERIFY=1 run "$BACKUP_SH" --user yubios --only homed --backup-serial 222 <<< ""
+  [ "$status" -eq 0 ]
+  [ "$(cat "$W/pinenv")" = unset ]
+  refute grep -q 'verify-pin' "$STUB_LOG"
+}
+
+@test "backup wave2: homectl stuck on the systemd#27909 presence loop is stopped after 6 prompts, not after 600 s" {
+  mkkey primary; mkkey backup
+  two_keys; stub_ykman_fw; backup_tool_stubs
+  stub homectl 'case "$1" in inspect) if [ "$2" = --json=short ]; then printf "{\"userName\":\"yubios\",\"fido2HmacCredential\":[\"c1\"]}"; else echo "   State: active"; fi; exit 0 ;; update) for i in $(seq 1 400); do echo "👆 Please confirm presence on security token." >&2; sleep 0.05; done; exit 0 ;; esac; exit 0'
+  export YUBIOS_HOMED_UPDATE_TIMEOUT=120
+  start=$SECONDS
+  run "$BACKUP_SH" --user yubios --only homed --backup-serial 222 <<< ""
+  [ "$status" -eq 0 ]
+  [ $((SECONDS - start)) -lt 15 ]
+  [[ "$output" == *"repeated the presence prompt 6 times"* ]]
+  [[ "$output" == *"stopped after 6 identical presence prompts"* ]]
+  [ "$(printf '%s\n' "$output" | grep -c 'Please confirm presence on security token\.$')" -lt 20 ]
+  [[ "$output" == *"did not add the backup credential"* ]]
+  [[ "$output" == *"BACKUP_DONE user=yubios homed=1"* ]]
+}
+
+# ══ fvf52: yubios-upgrade leaves a digest-pinned spec.image ══════════════════
+
+pinned_env() {
+  upgrade_env
+  echo '{"spec":{"image":{"image":"docker.io/0mniteck/yubios@sha256:11815701f7fadbc37317fe7053e8bb5d8f6161c87c11ecfb584a16ee4ce51127","transport":"registry"}},"status":{"booted":{"image":{"imageDigest":"sha256:11815701f7fadbc37317fe7053e8bb5d8f6161c87c11ecfb584a16ee4ce51127"},"composefs":{"verity":"aaaa1111"}},"staged":null,"rollback":null}}' > "$W/bootc.json"
+  stub bootc 'case "$1" in
+  status) cat "$W/bootc.json" ;;
+  upgrade) [ "$2" = --check ] && { echo "No changes in: pinned"; exit 0; }; echo "No changes in: pinned"; exit 0 ;;
+  switch)
+    echo "staged-uki SIG:ci" > "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-bbbb2222.efi"
+    printf "title b\nuki /EFI/Linux/bootc/bootc_composefs-bbbb2222.efi\n" > "$YUBIOS_ESP/loader/entries/bootc-b.conf"
+    echo "{\"spec\":{\"image\":{\"image\":\"$2\"}},\"status\":{\"booted\":{\"composefs\":{\"verity\":\"aaaa1111\"}},\"staged\":{\"composefs\":{\"verity\":\"bbbb2222\"}},\"rollback\":null}}" > "$W/bootc.json" ;;
+  rollback) exit 0 ;;
+esac'
+}
+
+@test "yubios-upgrade upgrade: a @sha256-pinned spec.image is switched to :latest, re-signed with slot 9a and verified" {
+  pinned_env
+  run "$UPG" upgrade
+  [ "$status" -eq 0 ]
+  grep -qx 'bootc switch docker.io/0mniteck/yubios:latest' "$STUB_LOG"
+  refute grep -qx 'bootc upgrade' "$STUB_LOG"
+  [[ "$output" == *"UPGRADE_SWITCH from=docker.io/0mniteck/yubios@sha256:11815701"*" to=docker.io/0mniteck/yubios:latest reason=pinned"* ]]
+  [[ "$output" == *"UPGRADE_STAGED digest=bbbb2222 signer=piv-slot-9a:db rollback=aaaa1111 rollback_signer=db"* ]]
+  [[ "$output" == *"Reboot is safe"* ]]
+  grep -q 'SIG:db.crt' "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-bbbb2222.efi"
+}
+
+@test "yubios-upgrade upgrade: dev mode (/etc/yubiOS/dev-mode) switches a pinned spec to :dev" {
+  pinned_env
+  export YUBIOS_DEV_MODE_MARKER="$W/dev-mode"; touch "$YUBIOS_DEV_MODE_MARKER"
+  run "$UPG" upgrade
+  [ "$status" -eq 0 ]
+  grep -qx 'bootc switch docker.io/0mniteck/yubios:dev' "$STUB_LOG"
+}
+
+@test "yubios-upgrade upgrade: --channel and --image overrides; a tag spec keeps plain bootc upgrade" {
+  pinned_env
+  run "$UPG" upgrade --channel dev
+  [ "$status" -eq 0 ]
+  grep -qx 'bootc switch docker.io/0mniteck/yubios:dev' "$STUB_LOG"
+  pinned_env; : > "$STUB_LOG"
+  run "$UPG" --image quay.io/example/yubios:v1 upgrade
+  [ "$status" -eq 0 ]
+  grep -qx 'bootc switch quay.io/example/yubios:v1' "$STUB_LOG"
+  upgrade_env; : > "$STUB_LOG"
+  echo '{"spec":{"image":{"image":"docker.io/0mniteck/yubios:latest"}},"status":{"booted":{"composefs":{"verity":"aaaa1111"}},"staged":null,"rollback":null}}' > "$W/bootc.json"
+  run "$UPG" upgrade
+  [ "$status" -eq 0 ]
+  grep -qx 'bootc upgrade' "$STUB_LOG"
+  refute grep -q '^bootc switch' "$STUB_LOG"
+  run "$UPG" upgrade --channel nightly
+  [ "$status" -ne 0 ]
+}
+
+@test "yubios-upgrade check: a pinned spec is compared with the channel tag, not 'bootc upgrade --check'" {
+  pinned_env
+  stub skopeo 'echo sha256:2222222222222222222222222222222222222222222222222222222222222222'
+  run "$UPG" check
+  [ "$status" -eq 0 ]
+  refute grep -q '^bootc upgrade --check' "$STUB_LOG"
+  [[ "$output" == *"UPGRADE_CHECK spec=docker.io/0mniteck/yubios@sha256:11815701"*"(pinned) target=docker.io/0mniteck/yubios:latest target_digest=sha256:2222"*" update=yes"* ]]
+  [[ "$output" == *"switches it to docker.io/0mniteck/yubios:latest"* ]]
+  [[ "$output" == *"UPGRADE_STATUS booted=aaaa1111"* ]]
+  stub skopeo 'echo sha256:11815701f7fadbc37317fe7053e8bb5d8f6161c87c11ecfb584a16ee4ce51127'
+  run "$UPG" check
+  [[ "$output" == *"update=no"* ]]
+}
+
+@test "yubios-upgrade with no arguments: machine line on stdout, one hint line on stderr only" {
+  upgrade_env
+  run --separate-stderr "$UPG"
+  [ "$status" -eq 0 ]
+  [ "$output" = "[yubiOS] UPGRADE_STATUS booted=aaaa1111 staged=none rollback=none signers=bootc-a=db" ]
+  [ "$(printf '%s\n' "$stderr" | grep -c .)" -eq 1 ]
+  [[ "$stderr" == *"sudo yubiOS-upgrade upgrade"* ]]
+  run --separate-stderr "$UPG" status
+  [ -z "$stderr" ]
+}
