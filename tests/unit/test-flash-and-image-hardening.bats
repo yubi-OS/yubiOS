@@ -406,6 +406,16 @@ host_arch_board() {
   run ! grep -q 'ci-sb-db\.key' "$FLASH_SH"
 }
 
+@test "owner-setup-mode drops the empty bootctl loader/keys/ and the boot check fails only on its content" {
+  grep -qF 'sudo rmdir "$MNT_DIR/boot/loader/keys"' "$FLASH_SH"
+  grep -qF 'owner-setup-mode: ESP loader/keys/ carries systemd-boot auto-enroll content' "$FLASH_SH"
+  b="$(resolve scripts/build-board-sd-image.sh)"
+  grep -qF 'ESP loader/keys/ carries systemd-boot auto-enroll content' "$b"
+  v="$(resolve tests/vm/test-x86_64-selfservice-boot-ci.sh)"
+  grep -qF 'find "$sdkeys" -mindepth 1' "$v"
+  run ! grep -qF "find \"\$ESP\" -ipath '*/loader/keys*'" "$v"
+}
+
 @test "build-board-sd-image.sh forces owner-setup-mode and refuses tag-only images" {
   b="$(resolve scripts/build-board-sd-image.sh)"
   [ -f "$b" ] || skip "repo checkout not available"

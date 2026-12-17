@@ -127,6 +127,9 @@ $SUDO mount -o ro "$ESP_DEV" "$ESP_MNT"
 if $SUDO find "$ESP_MNT/EFI" -type f \( -name '*.auth' -o -name '*.esl' -o -name '*.key' \) | grep -q .; then
   die "ESP still carries Secure Boot variable payloads or private keys"
 fi
+if $SUDO test -d "$ESP_MNT/loader/keys" && $SUDO find "$ESP_MNT/loader/keys" -mindepth 1 | grep -q .; then
+  die "ESP loader/keys/ carries systemd-boot auto-enroll content"
+fi
 efi_count="$($SUDO find "$ESP_MNT/EFI" -type f -iname '*.efi' | wc -l)"
 [ "$efi_count" -gt 0 ] || die "ESP carries no EFI binaries"
 $SUDO umount "$ESP_MNT"; rmdir "$ESP_MNT"; ESP_MNT=""

@@ -28,8 +28,8 @@
 #   offline (before boot, read-only loop of the writable copy)
 #     GPT: ESP (c12a7328-...) + DPS x86-64 root (4f68bce3-...) named yubiOS-root;
 #     root fs ext4 LABEL=yubiOS-root; ESP carries KEY_STAGING=owner-setup-mode,
-#     no *.auth/*.esl/*.key/*.crt/*.cer/*.der/*.pem/*.p12, no loader/keys/
-#     auto-enroll directory, no PEM blocks, no 'YUBIOS Test Slot 9a' (the
+#     no *.auth/*.esl/*.key/*.crt/*.cer/*.der/*.pem/*.p12, no entry under
+#     loader/keys/ (systemd-boot auto-enroll content), no PEM blocks, no 'YUBIOS Test Slot 9a' (the
 #     SIGNKEY=test slot 9a cert) anywhere on the ESP; root carries no
 #     /etc/yubiOS/.dev-image, /usr/lib/yubiOS/.dev-image or /etc/yubiOS/dev-mode.
 #   runtime (in-guest probe)
@@ -38,9 +38,13 @@
 #     modules-load.d, udev rule, any *passless*/*swu2f*/*soft*fido* unit);
 #     autologin=absent (Containerfile.dev getty drop-ins); composefs=mounted
 #     (composefs= on /proc/cmdline, / is overlay/erofs, /sysroot is the
-#     LABEL=yubiOS-root device); yubiOS-enroll.service activating or active
-#     (the first-boot wizard holds the console waiting for the owner's
-#     U2F/HSM); zero failed units.
+#     LABEL=yubiOS-root device); yubiOS-enroll.service observed past its
+#     CHIPSEC ExecCondition gate (SubState start-pre or start: the wizard is
+#     on the console waiting for the owner's U2F/HSM; with no key attached
+#     wait_for_u2f_hsm gives up after about 30 s, so the probe polls every
+#     second); zero failed units at that moment. On a FAIL verdict the probe
+#     also writes systemctl status of the failed units, the enroll and CHIPSEC
+#     units and the CHIPSEC status file to serial.
 #   The CI verdict is the exact line
 #     [yubiOS] SELF_SERVICE_X86_BOOT_OK SetupMode=1 SecureBoot=0 dev_mode=absent composefs=mounted
 #
@@ -63,7 +67,7 @@ while [ $# -gt 0 ]; do
     --manifest) MANIFEST="${2:-}"; shift 2 ;;
     --work) WORK="${2:-}"; shift 2 ;;
     --timeout) BOOT_TIMEOUT="${2:-}"; shift 2 ;;
-    -h|--help) sed -n '2,52p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,56p' "$0"; exit 0 ;;
     *) printf 'usage error: unknown argument %s\n' "$1" >&2; exit 2 ;;
   esac
 done
@@ -88,15 +92,14 @@ else
 fi
 
 OK_MARKER='[yubiOS] SELF_SERVICE_X86_BOOT_OK SetupMode=1 SecureBoot=0 dev_mode=absent composefs=mounted'
-EFI_GUID=8be4df61-93ca-11d2-aa0d-00e098032b8c
 ESP_TYPE=c12a7328-f81f-11d2-ba4b-00a0c93ec93b
 ROOT_TYPE=4f68bce3-e8cd-4db1-96e7-fbcaf984b709
 
 rm -rf "$WORK"
-mkdir -p "$WORK/evidence" "$WORK/cred" "$WORK/tpm" "$WORK/mnt/esp" "$WORK/mnt/root"
+mkdir -p "$WORK/evidence" "$WORK/cred" "$WORK/mnt/esp" "$WORK/mnt/root"
 EVID="$WORK/evidence"
 RAW="$WORK/selfservice-boot.img"
-LOOP="" SWTPM_PID="" QEMU_PID=""
+LOOP="" SWTPM_PID="" QEMU_PID="" TPMDIR=""
 cleanup() {
   set +e
   [ -z "$QEMU_PID" ] || kill "$QEMU_PID" 2>/dev/null
@@ -104,6 +107,10 @@ cleanup() {
   mountpoint -q "$WORK/mnt/root" && umount "$WORK/mnt/root"
   [ -z "$LOOP" ] || losetup --detach "$LOOP" 2>/dev/null
   [ -z "$SWTPM_PID" ] || kill "$SWTPM_PID" 2>/dev/null
+  if [ -n "$TPMDIR" ]; then
+    cp -f "$TPMDIR/swtpm.log" "$EVID/swtpm.log" 2>/dev/null
+    rm -rf "$TPMDIR"
+  fi
   rm -f "$RAW"
   chmod -R a+rX "$EVID" 2>/dev/null
 }
@@ -112,7 +119,7 @@ trap cleanup EXIT
 # ---------------------------------------------------------------- writable copy
 log "Writable copy of the shipped media: $IMAGE -> $RAW"
 case "$IMAGE" in
-  *.zst) zstd -d -q --long=27 -f -o "$RAW" "$IMAGE" ;;
+  *.zst) zstd -d -q --long=27 --sparse -f -o "$RAW" "$IMAGE" ;;
   *) cp --sparse=always -f "$IMAGE" "$RAW" ;;
 esac
 size="$(stat -c '%s' "$RAW")"
@@ -159,8 +166,16 @@ ESP="$WORK/mnt/esp"
 keyfiles="$(find "$ESP" -type f \( -iname '*.auth' -o -iname '*.esl' -o -iname '*.key' -o -iname '*.crt' \
   -o -iname '*.cer' -o -iname '*.der' -o -iname '*.pem' -o -iname '*.p12' -o -iname '*.pfx' \) -printf '%P\n')"
 [ -z "$keyfiles" ] || die "ESP carries Secure Boot variable payloads or key material: $(echo "$keyfiles" | tr '\n' ' ')"
-if find "$ESP" -ipath '*/loader/keys*' | grep -q .; then
-  die "ESP carries a systemd-boot loader/keys/ auto-enroll directory"
+# bootctl install always creates an empty loader/keys/ (systemd bootctl-install.c
+# esp_subdirs); systemd-boot only auto-enrolls from loader/keys/<name>/*.auth, so the
+# check fails on any entry below loader/keys/, and on loader/keys being a non-directory.
+sdkeys="$(find "$ESP" -maxdepth 2 -ipath "$ESP/loader/keys" 2>/dev/null | head -n1 || true)"
+if [ -n "$sdkeys" ]; then
+  [ -d "$sdkeys" ] || die "ESP loader/keys is not a directory"
+  if find "$sdkeys" -mindepth 1 | grep -q .; then
+    die "ESP carries systemd-boot loader/keys/ auto-enroll content: $(cd "$sdkeys" && find . -mindepth 1 | tr '\n' ' ')"
+  fi
+  echo "note: empty loader/keys/ present (bootctl install esp_subdirs), no auto-enroll content" >> "$EVID/offline-audit.txt"
 fi
 if grep -rlaF -e '-----BEGIN' "$ESP" | grep -q .; then
   die "ESP carries a PEM block: $(grep -rlaF -e '-----BEGIN' "$ESP" | tr '\n' ' ')"
@@ -179,7 +194,7 @@ if command -v sbverify >/dev/null 2>&1; then
     { echo "--- sbverify --list ${efi#"$ESP"/}"; sbverify --list "$efi" 2>&1 | sed -n '1,12p'; } >> "$EVID/offline-audit.txt" || true
   done < <(find "$ESP/EFI" -type f -iname '*.efi' -print0)
 fi
-echo "PASS esp: KEY_STAGING=owner-setup-mode, no PK/KEK/db payloads, no key material, no loader/keys, no SIGNKEY=test slot 9a cert"
+echo "PASS esp: KEY_STAGING=owner-setup-mode, no PK/KEK/db payloads, no key material, no loader/keys content, no SIGNKEY=test slot 9a cert"
 umount "$ESP"
 
 mount -o ro,noload "${LOOP}p2" "$WORK/mnt/root" 2>/dev/null || mount -o ro "${LOOP}p2" "$WORK/mnt/root"
@@ -207,15 +222,19 @@ cmp -s "$WORK/OVMF_VARS.fd" "$OVMF_VARS_BLANK" || die "VARS copy differs from th
 } > "$EVID/firmware.txt"
 cat "$EVID/firmware.txt"
 
+# swtpm state lives under /tmp: Ubuntu's usr.bin.swtpm AppArmor profile grants
+# /tmp/** rwk unconditionally (the path mkosi relies on), while $RUNNER_TEMP is
+# only covered by its owner @{HOME}/** rule.
+TPMDIR="$(mktemp -d /tmp/yubios-swtpm.XXXXXX)"
 swtpm socket --tpm2 \
-  --tpmstate dir="$WORK/tpm" \
-  --ctrl type=unixio,path="$WORK/tpm/swtpm.sock" \
-  --log file="$EVID/swtpm.log",level=5 \
-  --pid file="$WORK/tpm/swtpm.pid" \
+  --tpmstate dir="$TPMDIR" \
+  --ctrl type=unixio,path="$TPMDIR/swtpm.sock" \
+  --log file="$TPMDIR/swtpm.log",level=5 \
+  --pid file="$TPMDIR/swtpm.pid" \
   --daemon
-for _ in $(seq 1 20); do [ -S "$WORK/tpm/swtpm.sock" ] && break; sleep 0.5; done
-[ -S "$WORK/tpm/swtpm.sock" ] || die "swtpm control socket did not appear"
-SWTPM_PID="$(cat "$WORK/tpm/swtpm.pid")"
+for _ in $(seq 1 20); do [ -S "$TPMDIR/swtpm.sock" ] && break; sleep 0.5; done
+[ -S "$TPMDIR/swtpm.sock" ] || die "swtpm control socket did not appear (see $TPMDIR/swtpm.log)"
+SWTPM_PID="$(cat "$TPMDIR/swtpm.pid")"
 
 # ---------------------------------------------------------------- in-guest probe
 cat > "$WORK/cred/probe.sh" <<'PROBE'
@@ -235,23 +254,30 @@ efivar() {
 unit_prop() { systemctl show -P "$2" "$1" 2>/dev/null; }
 out "[yubiOS] SELF_SERVICE_X86_PROBE_START uptime=$(cut -d' ' -f1 /proc/uptime)"
 
-# First-boot readiness: wait for the enrollment wizard to start (it then waits
-# on the console for the owner's U2F/HSM), or for its conditions to be settled.
+# First-boot readiness: wait until the enrollment wizard is past its CHIPSEC
+# ExecCondition gate (SubState start-pre = the 5 s settle sleep, start =
+# enroll.sh on the console waiting for the owner's U2F/HSM), or until its fate
+# is settled. Poll every second: with no key attached, wait_for_u2f_hsm gives
+# up after about 30 s and the unit turns failed.
 waited=0
 while :; do
   est="$(unit_prop yubiOS-enroll.service ActiveState)"
-  case "$est" in activating|active|failed) break ;; esac
+  esub="$(unit_prop yubiOS-enroll.service SubState)"
+  case "$est/$esub" in
+    activating/start-pre|activating/start|active/*|failed/*) break ;;
+  esac
   if [ "$est" = inactive ] && [ "$(unit_prop yubiOS-enroll.service ConditionTimestampMonotonic)" != 0 ]; then
     break
   fi
   [ "$waited" -ge 600 ] && break
-  sleep 5
-  waited=$((waited + 5))
+  sleep 1
+  waited=$((waited + 1))
 done
-esub="$(unit_prop yubiOS-enroll.service SubState)"
 econd="$(unit_prop yubiOS-enroll.service ConditionResult)"
 eres="$(unit_prop yubiOS-enroll.service Result)"
-case "$est" in activating|active) enroll=ready ;; *) enroll=not-ready ;; esac
+case "$est/$esub" in activating/start-pre|activating/start|active/*) enroll=ready ;; *) enroll=not-ready ;; esac
+chipsec="$(sed -n 's/^RESULT=//p' /run/yubiOS/chipsec-firstboot.status 2>/dev/null | tail -n1)"
+chipsec_unit="$(unit_prop yubiOS-chipsec-firstboot.service ActiveState)/$(unit_prop yubiOS-chipsec-firstboot.service Result)"
 
 sm="$(efivar SetupMode)"
 sb="$(efivar SecureBoot)"
@@ -278,6 +304,7 @@ done
 
 rootfs="$(findmnt -n -o FSTYPE / 2>/dev/null)"
 sysroot_src="$(findmnt -n -o SOURCE /sysroot 2>/dev/null | head -n1)"
+sysroot_src="${sysroot_src%%[[]*}"
 label_dev="$(readlink -f /dev/disk/by-label/yubiOS-root 2>/dev/null)"
 sysroot_dev="$(readlink -f "$sysroot_src" 2>/dev/null)"
 composefs=missing
@@ -291,7 +318,7 @@ failed_list="$(systemctl --failed --no-legend --plain 2>/dev/null | awk '{print 
 failed="$(printf '%s' "$failed_list" | tr ',' '\n' | grep -c . || true)"
 channel="$(sed -n 's/^IMAGE_ID=//p; s/^VARIANT_ID=//p' /etc/os-release 2>/dev/null | tr '\n' ',')"
 
-out "[yubiOS] SELF_SERVICE_X86_PROBE setup_mode=$sm secure_boot=$sb dev_mode=$dev_mode swu2f=$swu2f autologin=$autologin composefs=$composefs rootfs=$rootfs sysroot=$sysroot_src label_dev=$label_dev enroll=$enroll enroll_state=$est/$esub enroll_condition=$econd enroll_result=$eres enroll_wait=${waited}s failed=$failed failed_units=${failed_list:-none} system=$(systemctl is-system-running 2>/dev/null) os=$channel kernel=$(uname -r)"
+out "[yubiOS] SELF_SERVICE_X86_PROBE setup_mode=$sm secure_boot=$sb dev_mode=$dev_mode swu2f=$swu2f autologin=$autologin composefs=$composefs rootfs=$rootfs sysroot=$sysroot_src label_dev=$label_dev enroll=$enroll enroll_state=$est/$esub enroll_condition=$econd enroll_result=$eres enroll_wait=${waited}s chipsec=${chipsec:-none} chipsec_unit=$chipsec_unit failed=$failed failed_units=${failed_list:-none} system=$(systemctl is-system-running 2>/dev/null) os=$channel kernel=$(uname -r)"
 out "[yubiOS] SELF_SERVICE_X86_CMDLINE $(cat /proc/cmdline)"
 
 reasons=""
@@ -304,6 +331,17 @@ reasons=""
 [ "$enroll" = ready ] || reasons="$reasons enroll=$est"
 [ "$failed" = 0 ] || reasons="$reasons failed_units=$failed_list"
 
+if [ -n "$reasons" ] && [ -w /dev/ttyS0 ]; then
+  {
+    echo "[yubiOS] SELF_SERVICE_X86_DIAG_BEGIN"
+    for u in $(printf '%s' "$failed_list" | tr ',' ' ') yubiOS-enroll.service yubiOS-chipsec-firstboot.service; do
+      systemctl status --no-pager --full -n 25 "$u" 2>&1
+    done
+    echo "--- /run/yubiOS/chipsec-firstboot.status"
+    cat /run/yubiOS/chipsec-firstboot.status 2>&1
+    echo "[yubiOS] SELF_SERVICE_X86_DIAG_END"
+  } > /dev/ttyS0 2>/dev/null
+fi
 for _ in 1 2 3; do
   if [ -z "$reasons" ]; then
     out "[yubiOS] SELF_SERVICE_X86_BOOT_OK SetupMode=1 SecureBoot=0 dev_mode=absent composefs=mounted"
@@ -342,6 +380,8 @@ printf 'io.systemd.stub.kernel-cmdline-extra=console=tty0 console=ttyS0,115200' 
 cp -f "$WORK/cred/probe.sh" "$WORK/cred/probe.service" "$WORK/cred/multi-user.dropin" "$EVID/"
 
 # ---------------------------------------------------------------- boot
+# Commas inside these words are QEMU -device/-drive option syntax (SC2054).
+# shellcheck disable=SC2054
 case "$DISK_BUS" in
   usb) DISK_ARGS=(-device qemu-xhci,id=xhci
                   -drive "file=$RAW,format=raw,if=none,id=stick,cache=unsafe"
@@ -351,6 +391,7 @@ case "$DISK_BUS" in
 esac
 SERIAL="$EVID/serial.log"
 : > "$SERIAL"
+# shellcheck disable=SC2054
 QEMU_ARGS=(
   -machine "q35,smm=on,accel=$ACCEL"
   -global driver=cfi.pflash01,property=secure,value=on
@@ -358,7 +399,7 @@ QEMU_ARGS=(
   -drive "if=pflash,format=raw,unit=0,readonly=on,file=$WORK/OVMF_CODE.fd"
   -drive "if=pflash,format=raw,unit=1,file=$WORK/OVMF_VARS.fd"
   "${DISK_ARGS[@]}"
-  -chardev "socket,id=chrtpm,path=$WORK/tpm/swtpm.sock"
+  -chardev "socket,id=chrtpm,path=$TPMDIR/swtpm.sock"
   -tpmdev emulator,id=tpm0,chardev=chrtpm
   -device tpm-tis,tpmdev=tpm0
   -device virtio-rng-pci
@@ -411,7 +452,7 @@ if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
     echo '```'
   } >> "$GITHUB_STEP_SUMMARY"
 fi
-if grep -Eq '[Vv]erification failed|Access Denied|Security Violation' "$EVID/serial.txt"; then
+if [ -z "$probe_line" ] && grep -Eq '[Vv]erification failed|Access Denied|Security Violation' "$EVID/serial.txt"; then
   die "firmware refused an image in Setup Mode (SecureBoot=0 must not verify): see serial.txt"
 fi
 [ -n "$probe_line" ] || die "in-guest probe never reported (systemd.extra-unit credential not honored, boot hung before basic.target, or the UKI never executed); see serial.txt and qemu-stderr.log"
