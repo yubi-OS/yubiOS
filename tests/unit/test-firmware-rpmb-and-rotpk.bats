@@ -290,8 +290,54 @@ esp_files() { # dev:part path...
   grep -qx 'RPMB_WRITE_KEY=y' "$POLICY_ENV"
   grep -qx 'RPMB_WRITE_KEY_CID=45010044413430333201A60E5043C700' "$POLICY_ENV"
   grep -qx 'HUK_SOURCE=otp-autoprovisioned' "$POLICY_ENV"
-  grep -qx 'OTP_HUK_AUTOFUSE=yes' "$POLICY_ENV"
+  grep -qx 'OTP_HUK_AUTOFUSE=no' "$POLICY_ENV"
   grep -qx 'RPMB_CEREMONY_ONLY=true' "$POLICY_ENV"
+}
+
+# ADR-038: no automatic OTP programming outside an attended ceremony build.
+run_policy_otp() { # flavor huk_ceremony rollback_target rollback_commit
+  local script="$BATS_TEST_TMPDIR/policy.sh"
+  extract_run_step "Resolve RPMB key and fTPM NV policy" > "$script"
+  POLICY_ENV="$BATS_TEST_TMPDIR/github_env"
+  : > "$POLICY_ENV"
+  run env OPTEE_FLAVOR="$1" BUILD_KIND=rockchip FTPM_NV_INPUT=volatile \
+    RPMB_WRITE_KEY_CID_INPUT="" HUK_OTP_CEREMONY_INPUT="$2" \
+    ROLLBACK_OTP_TARGET_INPUT="$3" ROLLBACK_OTP_COMMIT_INPUT="$4" \
+    GITHUB_ENV="$POLICY_ENV" bash "$script"
+}
+
+@test "rk3588 defaults: HUK auto-fuse off, rollback read-only in simulation" {
+  run_policy_otp rk3588 false 0 false
+  [ "$status" -eq 0 ]
+  grep -qx 'OTP_HUK_AUTOFUSE=no' "$POLICY_ENV"
+  grep -qx 'HUK_AUTOFUSE_CFG=n' "$POLICY_ENV"
+  grep -qx 'ROLLBACK_OTP_TARGET=0' "$POLICY_ENV"
+  grep -qx 'ROLLBACK_OTP_SIMULATION=y' "$POLICY_ENV"
+  grep -qx 'RPMB_CEREMONY_ONLY=false' "$POLICY_ENV"
+  [ "$(grep -c 'CFG_YUBIOS_RK_HUK_AUTOFUSE="${HUK_AUTOFUSE_CFG:-n}"' "$WF")" -eq 2 ]
+  [ "$(grep -c 'CFG_YUBIOS_RK_ROLLBACK_SIMULATION="${ROLLBACK_OTP_SIMULATION:-y}"' "$WF")" -eq 2 ]
+}
+
+@test "HUK and rollback ceremonies are rk3588-only, ceremony-only and simulate unless committed" {
+  run_policy_otp rk3588 true 0 false
+  grep -qx 'HUK_AUTOFUSE_CFG=y' "$POLICY_ENV"
+  grep -qx 'RPMB_CEREMONY_ONLY=true' "$POLICY_ENV"
+  run_policy_otp rk3588 false 5 false
+  grep -qx 'ROLLBACK_OTP_TARGET=5' "$POLICY_ENV"
+  grep -qx 'ROLLBACK_OTP_SIMULATION=y' "$POLICY_ENV"
+  grep -qx 'RPMB_CEREMONY_ONLY=true' "$POLICY_ENV"
+  run_policy_otp rk3588 false 5 true
+  grep -qx 'ROLLBACK_OTP_SIMULATION=n' "$POLICY_ENV"
+  run_policy_otp rk3399 true 5 true
+  [ "$status" -eq 0 ]
+  grep -qx 'HUK_AUTOFUSE_CFG=n' "$POLICY_ENV"
+  grep -qx 'ROLLBACK_OTP_TARGET=0' "$POLICY_ENV"
+  grep -qx 'ROLLBACK_OTP_SIMULATION=y' "$POLICY_ENV"
+  run_policy_otp rk3588 false 65 false
+  [ "$status" -ne 0 ]
+  run_policy_otp rk3588 false '1;x' false
+  [ "$status" -ne 0 ]
+  grep -q "inputs.rpmb_write_key_cid == '' && !inputs.huk_otp_ceremony && inputs.rollback_otp_target == '0'" "$WF"
 }
 
 @test "policy step rejects malformed CIDs, including embedded newlines" {
