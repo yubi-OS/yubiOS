@@ -4,6 +4,7 @@
 #   - usr/lib/kernel/install.d/05-rpmostree.install
 #   - usr/lib/kernel/install.d/95-yubios-uki-resign.install
 #   - usr/lib/yubiOS/enroll-sb.sh local composefs OCI commit & deploy integration
+#   - ADR-039: ESP auto-detect order, loader/entries.staged/, local OCI repo GC
 # shellcheck disable=SC2016
 
 bats_require_minimum_version 1.5.0
@@ -47,6 +48,8 @@ setup() {
   # Never pick up the image's real systemd-boot drivers when run from / inside the image.
   export YUBIOS_SDBOOT_DRIVERS_DIR="$W/sdboot-drivers"
   export YUBIOS_IMA_DIR="$W/ima"
+  # Never read the host's /boot/loader/entries when building the GC keep-set.
+  export YUBIOS_BOOT_ENTRIES_DIR="$W/boot-entries"
 
   mkdir -p "$W/bin" "$W/state" "$YUBIOS_EFIVARS" "$YUBIOS_ESP/EFI/systemd" "$YUBIOS_ESP/EFI/BOOT" "$YUBIOS_ESP/EFI/Linux/bootc" "$YUBIOS_OCI_DIR" "$YUBIOS_MODULES_DIR/7.3.4-300.fc45.aarch64"
   : > "$STUB_LOG"
@@ -214,4 +217,79 @@ make_ima_drivers() {
   run bash "$ver_sh" --check-cert-subject "$bad_cert"
   [ "$status" -eq 1 ]
   [[ "$output" == *"fell back to an unconfigured tool-generated default"* ]]
+}
+
+# ── ADR-039: ESP discovery, staged entries, local OCI repository GC ──────────
+
+@test "ESP auto-detect prefers /run/yubiOS/efi; YUBIOS_ESP_DIR / ESP_DIR / --esp override it" {
+  grep -qF '_esp_cands=(/run/yubiOS/efi /efi /boot/efi /boot)' "$SYNC_SH"
+  grep -qF 'ESP="${YUBIOS_ESP_DIR:-${ESP_DIR:-${YUBIOS_ESP:-}}}"' "$SYNC_SH"
+  make_db_crt
+  mkdir -p "$W/esp2/EFI/Linux/bootc" "$W/esp2/loader/entries.staged"
+  echo "staged SIG" > "$W/esp2/EFI/Linux/bootc/bootc_composefs-ffff.efi"
+  printf 'title s\nuki /EFI/Linux/bootc/bootc_composefs-ffff.efi\n' > "$W/esp2/loader/entries.staged/s.conf"
+  YUBIOS_ESP_DIR="$W/esp2" run "$SYNC_SH" --check
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"UKI_SIGNATURES_OK esp=$W/esp2"* ]]
+}
+
+@test "OCI GC: stale blobs and unreferenced composefs UKIs go; current, staged-referenced and index blobs stay" {
+  make_db_crt
+  echo "preexisting-initrd" > "$YUBIOS_MODULES_DIR/7.3.4-300.fc45.aarch64/initramfs.img"
+  mkdir -p "$YUBIOS_OCI_DIR/blobs/sha256" "$YUBIOS_OCI_DIR/composefs" "$YUBIOS_ESP/loader/entries.staged" "$YUBIOS_ESP/loader/entries"
+  echo stale > "$YUBIOS_OCI_DIR/blobs/sha256/$(printf stale | sha256sum | awk '{print $1}')"
+  echo old > "$YUBIOS_OCI_DIR/composefs/bootc_composefs-0ld0ld.efi"
+  echo staged > "$YUBIOS_OCI_DIR/composefs/bootc_composefs-5ta9ed.efi"
+  echo live > "$YUBIOS_OCI_DIR/composefs/bootc_composefs-11fe.efi"
+  printf 'title s\nuki /EFI/Linux/bootc/bootc_composefs-5ta9ed.efi\n' > "$YUBIOS_ESP/loader/entries.staged/bootc_fedora-45-1.conf"
+  printf 'title l\noptions root=LABEL=yubiOS-root composefs=11fe\n' > "$YUBIOS_ESP/loader/entries/live.conf"
+  run "$SYNC_SH" --reason gc --kver 7.3.4-300.fc45.aarch64
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"OCI GC: removed 2 unreferenced file(s)"* ]]
+  [ ! -e "$YUBIOS_OCI_DIR/composefs/bootc_composefs-0ld0ld.efi" ]
+  [ -f "$YUBIOS_OCI_DIR/composefs/bootc_composefs-5ta9ed.efi" ]
+  [ -f "$YUBIOS_OCI_DIR/composefs/bootc_composefs-11fe.efi" ]
+  [ -f "$YUBIOS_OCI_DIR/composefs/bootc_composefs-${YUBIOS_COMPOSEFS_DIGEST}.efi" ]
+  run python3 -c '
+import hashlib, json, os, sys
+root, kver, cfs = sys.argv[1:4]
+idx = json.load(open(os.path.join(root, "index.json")))
+refs = {m["annotations"]["org.opencontainers.image.ref.name"] for m in idx["manifests"]}
+assert refs == {"yubios-local:latest", "yubios-local:" + kver, "yubios-uki:" + cfs}, refs
+blobs = os.listdir(os.path.join(root, "blobs", "sha256"))
+assert len(blobs) == 3, blobs
+for fn in blobs:
+    assert hashlib.sha256(open(os.path.join(root, "blobs", "sha256", fn), "rb").read()).hexdigest() == fn, fn
+print("ok")
+' "$YUBIOS_OCI_DIR" 7.3.4-300.fc45.aarch64 "$YUBIOS_COMPOSEFS_DIGEST"
+  [ "$status" -eq 0 ]
+  [ "$output" = ok ]
+}
+
+@test "OCI GC: a second commit for another digest drops the first image's blobs; no temp build files remain" {
+  make_db_crt
+  echo "preexisting-initrd" > "$YUBIOS_MODULES_DIR/7.3.4-300.fc45.aarch64/initramfs.img"
+  run "$SYNC_SH" --reason one --kver 7.3.4-300.fc45.aarch64
+  [ "$status" -eq 0 ]
+  first="$(find "$YUBIOS_OCI_DIR/blobs/sha256" -type f -printf '%f\n' | sort | tr '\n' ' ')"
+  YUBIOS_COMPOSEFS_DIGEST=abcdef0123 run "$SYNC_SH" --reason two --kver 7.3.4-300.fc45.aarch64
+  [ "$status" -eq 0 ]
+  [ "$(find "$YUBIOS_OCI_DIR/blobs/sha256" -type f | wc -l)" -eq 3 ]
+  [ "$(find "$YUBIOS_OCI_DIR/blobs/sha256" -type f -printf '%f\n' | sort | tr '\n' ' ')" != "$first" ]
+  # The first digest stays: the -2 rollback BLS entry still names it.
+  [ -f "$YUBIOS_OCI_DIR/composefs/bootc_composefs-${YUBIOS_COMPOSEFS_DIGEST}.efi" ]
+  [ -f "$YUBIOS_OCI_DIR/composefs/bootc_composefs-abcdef0123.efi" ]
+  grep -q '"composefs_digest":"abcdef0123"' "$YUBIOS_OCI_DIR/last-deployed.json"
+  run bash -c "ls -A '$YUBIOS_OCI_DIR' | grep -E '^[.](uki-build-|stage-|config-tmp|manifest-tmp)'"
+  [ "$status" -ne 0 ]
+}
+
+@test "temp build files are removed by the EXIT trap when signing fails" {
+  make_db_crt
+  echo "preexisting-initrd" > "$YUBIOS_MODULES_DIR/7.3.4-300.fc45.aarch64/initramfs.img"
+  STUB_SBVERIFY_FAIL=1 run "$SYNC_SH" --reason fail --kver 7.3.4-300.fc45.aarch64
+  [ "$status" -ne 0 ]
+  run bash -c "ls -A '$YUBIOS_OCI_DIR' | grep -E '^[.]uki-build-'"
+  [ "$status" -ne 0 ]
+  grep -q 'trap cleanup_tmp_paths EXIT' "$SYNC_SH"
 }

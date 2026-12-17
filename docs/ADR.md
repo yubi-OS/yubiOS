@@ -1373,3 +1373,91 @@ non-fast-forward.
 - `OMN-46` stays open: the ROCK 5B module needs reseating before its RPMB proof, and the
   OTP counter needs a compiled firmware build, a read-only boot log, and a rehearsal in
   simulation before any committed ceremony.
+
+## ADR-039: Native bootc Composefs A/B with BLS Boot Counting, Health-Gated Blessing and a Post-Switch-Root Watchdog
+
+**Date:** 2026-12-17
+**Status:** Accepted (code shipped; hardware proof pending under `OMN-212`)
+**Builds on:** ADR-034 (owner re-sign of every BLS UKI), ADR-035 (`audit=1` kargs line)
+
+**Context.**
+
+- The real ESP is the vfat `p1` mounted at `/run/yubiOS/efi`. `/boot` is the ext4
+  `/sysroot/boot` on `p2`, and only `/boot/EFI` is a bind of `/run/yubiOS/efi/EFI`, so
+  `/boot/loader/entries` never sees the `loader/entries.staged/` directory that `bootc upgrade`
+  and `bootc switch` write. `uki-sync-and-sign.sh` and `yubiOS-upgrade` searched `/efi`,
+  `/boot/efi` and `/boot` and read only `loader/entries/`, so `yubiOS-upgrade upgrade`,
+  `resign` and `--check` missed the staged UKI and left it CI-signed.
+- `bootc` writes the new UKI straight to `ESP/EFI/Linux/bootc/bootc_composefs-<digest>.efi` and
+  the staged BLS pair (`bootc_fedora-<ver>-1.conf` primary, `bootc_fedora-<ver>-0.conf`
+  rollback) to `ESP/loader/entries.staged/`. `bootc-finalize-staged.service` swaps that
+  directory into `loader/entries/` at shutdown with `renameat2(RENAME_EXCHANGE)`.
+- A staged deployment that panics, hangs in userspace or never brings up its desktop had no
+  automatic way back: the owner had to pick the rollback entry by hand on the serial console.
+  The kernel default `CONFIG_PANIC_TIMEOUT=0` hangs forever after a panic, and `dw_wdt` was
+  blacklisted, so no hardware watchdog ever fired.
+- `p2` at `8G` held one composefs image with little room for a staged one, and the local OCI
+  repository (`/var/lib/yubiOS/oci`) kept every blob and every `bootc_composefs-*.efi` copy it
+  ever committed.
+
+**Decision.**
+
+1. **Storage.** `p2` (`yubiOS-root`) grows from `8G` to `16G`, formatted `ext4 -O verity`
+   with `-J size=64 -m 1`, and stays the single `/sysroot` that holds the `bootc` composefs
+   store (`/sysroot/composefs/images/<digest>` plus the shared fs-verity object store). A
+   `12%VG` `yubios-var` logical volume on the LUKS2 `lvm` VG takes `/var/lib/yubiOS/oci` and
+   `/var/lib/containers` off `/sysroot`. After every local OCI commit,
+   `prune_local_oci_repo` deletes blobs that no manifest in `index.json` references (manifest,
+   `config.digest` and `layers[].digest` form the keep-set) and every
+   `bootc_composefs-<d>.efi` copy whose `<d>` is neither the current digest nor named by a
+   `.conf` in `loader/entries/`, `loader/entries.staged/` or `/boot/loader/entries/`.
+2. **One enlarged `/sysroot` with native `bootc` composefs A/B, in place of
+   `sysroot-a`/`sysroot-b` partitions.** `bootc` hardcodes `/sysroot` as its physical root. The
+   signed UKI `.cmdline` embeds `root=LABEL=yubiOS-root` from `kargs.d`, so a second root
+   partition would need a second label and a second signed UKI for every deployment. `bootc`
+   garbage-collects ESP UKIs that no deployment references, so UKIs for a partition slot it does
+   not track would be deleted. Composefs shares content-addressed objects between deployments
+   in one store, so two deployments fit in `16G` where two partition slots would each carry a
+   full copy.
+3. **Automatic fallback.**
+   - `yubiOS-upgrade upgrade` (and `resign` when a staged deployment exists) re-signs the staged
+     UKI with PIV slot `9a`, checks staged and rollback UKIs with `verify_pair`, and only then
+     renames the staged entry `<stem>.conf` to `<stem>+3.conf` (`YUBIOS_BOOT_TRIES`). `bootc`
+     parses every `*.conf` by content (`yubi-OS/bootc@0c5dd064`, `status.rs:309`,
+     `rollback.rs:63`), so `bootc status` and the finalize swap keep working with counted names.
+     `/var/lib/yubiOS/upgrade.state` records `staged_digest`, `rollback_digest` and `tries`.
+   - Each boot of a counted entry moves the counter `+3` -> `+2-1` -> `+1-2` -> `+0-3`. U-Boot
+     renames the file on the FAT ESP with `FAT_WRITE` and `FAT_RENAME`; an exhausted `+0-3`
+     entry sorts after the rollback entry, so the next boot selects the rollback deployment.
+   - `yubiOS-bootcount-finalize.service` (`Before=bootc-finalize-staged.service`, `ExecStop=`)
+     runs after the shutdown swap. On an owner-enrolled system it demotes a new primary entry
+     whose UKI verifies against neither `db.crt` nor `db-backup.crt` (`sort-key
+     zzz-unsigned-staged`, the owner-signed rollback gets `sort-key bootc-fedora-0`) and logs
+     `BOOTCOUNT_GUARD_UNSIGNED_STAGED`, so a bare `bootc upgrade` cannot make the next boot fail
+     at UEFI Secure Boot. Otherwise it arms an uncounted primary entry with `+3`
+     (`BOOTCOUNT_ARMED`).
+   - `yubiOS-boot-health.service` (`Before=boot-complete.target`, no display-manager ordering)
+     checks the composefs/overlay/erofs root, `systemd-homed`, the LUKS2 `/usr` overlay plus
+     `/var/home` mount, and GDM on a graphical target. Healthy: `systemd-bless-boot good` with
+     `SYSTEMD_ESP_PATH=/run/yubiOS/efi`, then a direct rename of the booted `<stem>+N.conf` to
+     `<stem>.conf` on the ESP, because U-Boot sets no `LoaderBootCountPath`. Unhealthy trial
+     boot with a rollback entry next to it: `BOOT_HEALTH_FAIL_REBOOT` and a reboot into the
+     counter. A blessed or single-entry system only logs `BOOT_HEALTH_WARN`, so it never
+     boot-loops.
+   - `panic=10` in `kargs.d/50-yubiOS.toml` reboots 10 s after a kernel or initramfs panic.
+   - `dw_wdt` leaves the modprobe blacklist. `53-yubiOS-optee-ftpm.conf` still omits it from the
+     initramfs, so it loads only after switch-root, where PID 1 pets it
+     (`system.conf.d/yubiOS-watchdog.conf`: `RuntimeWatchdogSec=30s`, `RebootWatchdogSec=10min`)
+     and the initramfs FIDO2 PIN wait never races it.
+
+**Consequences.**
+
+- A staged deployment that panics, hangs or fails its health gate returns to the previous
+  owner-signed deployment within three boots with no owner action; `yubiOS-upgrade verify`
+  then reports `UPGRADE_BOOT_ROLLED_BACK ... auto_fallback=yes`.
+- Health checks are availability controls. A malicious but owner-signed userspace can still
+  bless itself; authenticity stays with the owner signature on every UKI (ADR-034).
+- Cards flashed before the `16G` layout keep their `8G` `p2`; boot counting and the guard work
+  on them, and the OCI GC keeps their store from growing without bound.
+- Hardware proof (counted boot, forced health failure, exhausted fallback, watchdog reset) on
+  ROCK 5B and RockPro64 stays open under `OMN-212`.

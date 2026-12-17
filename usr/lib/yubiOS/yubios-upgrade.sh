@@ -3,18 +3,22 @@
 # /usr/lib/yubiOS/yubios-upgrade.sh (/usr/bin/yubiOS-upgrade), OMN-212.
 # Attended owner flow for bootc upgrade -> owner re-sign -> reboot -> rollback.
 #
-#   status        booted / staged / rollback digests and who signed each BLS UKI
+#   status        booted / staged / rollback digests, who signed each BLS UKI
+#                 (live and loader/entries.staged/), boot-counter state
 #   check         bootc upgrade --check (or, when spec.image is pinned to a digest,
 #                 compare the booted digest with the channel tag), then status
 #   upgrade       bootc upgrade, re-sign the staged UKI with the inserted owner key
 #                 (primary or backup, slot 9a, PIN + touch), sbverify staged AND
-#                 rollback UKIs against db.crt / db-backup.crt, sync the ESP.
+#                 rollback UKIs against db.crt / db-backup.crt, arm the staged
+#                 BLS entry with +$YUBIOS_BOOT_TRIES (default 3) boot tries,
+#                 sync the ESP.
 #                 A spec.image pinned to <repo>@sha256:... is moved onto the channel
 #                 tag with `bootc switch` (stages the new image in the same step).
 #   resign        re-sign every BLS UKI that is not owner-signed yet (attended)
 #   rollback      bootc rollback, make sure the rollback UKI is owner-signed
 #   verify        after a reboot: compare the booted composefs digest with the
-#                 last staged one (UPGRADE_BOOT_OK / UPGRADE_BOOT_ROLLED_BACK)
+#                 last staged one (UPGRADE_BOOT_OK / UPGRADE_BOOT_ROLLED_BACK,
+#                 auto_fallback=yes when the staged entry ran out of tries)
 #   tamper-check  read-only: every UKI an entry references must verify against an
 #                 owner cert; --stage-test also writes a one-shot entry with a
 #                 byte-flipped copy of the booted UKI (firmware must refuse it and
@@ -27,6 +31,8 @@
 #
 # "Reboot is safe" is printed only when the staged AND the rollback UKI verify
 # against an owner certificate. Every result is one [yubiOS] milestone line.
+# ADR-039: the ESP is the vfat p1 at /run/yubiOS/efi (YUBIOS_ESP_DIR / ESP_DIR /
+# YUBIOS_ESP override it); bootc stages BLS entries in loader/entries.staged/.
 set -euo pipefail
 # shellcheck source=usr/lib/yubiOS/lib.sh
 source "${YUBIOS_LIB_SH:-/usr/lib/yubiOS/lib.sh}"
@@ -38,14 +44,16 @@ STATE="${YUBIOS_UPGRADE_STATE:-${YUBIOS_STATE_DIR}/upgrade.state}"
 PROC_CMDLINE="${YUBIOS_PROC_CMDLINE:-/proc/cmdline}"
 UKI_SYNC="${YUBIOS_UKI_SYNC_SH:-/usr/lib/yubiOS/uki/uki-sync-and-sign.sh}"
 [[ -x "$UKI_SYNC" ]] || UKI_SYNC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/uki/uki-sync-and-sign.sh"
-ESP="${YUBIOS_ESP:-}"
+ESP="${YUBIOS_ESP_DIR:-${ESP_DIR:-${YUBIOS_ESP:-}}}"
 if [[ -z "$ESP" ]]; then
-  for c in /efi /boot/efi /boot; do
+  for c in /run/yubiOS/efi /efi /boot/efi /boot; do
     if [[ -d "$c/EFI" ]]; then ESP="$c"; break; fi
   done
 fi
 ESP="${ESP:-/efi}"
 TAMPER_NAME="yubios-tamper"
+BOOT_TRIES="${YUBIOS_BOOT_TRIES:-3}"
+[[ "$BOOT_TRIES" =~ ^[1-9][0-9]*$ ]] || BOOT_TRIES=3
 DEV_MODE_MARKER="${YUBIOS_DEV_MODE_MARKER:-/etc/yubiOS/dev-mode}"
 OPT_IMAGE=""
 OPT_CHANNEL=""
@@ -161,10 +169,11 @@ pe_signer() {
 }
 owner_signed() { case "$(pe_signer "$1")" in db|db-backup) return 0 ;; esac; return 1; }
 
-# "<conf>\t<uki path on ESP>" for every BLS entry.
+# "<conf>\t<uki path on ESP>" for every BLS entry, live (loader/entries/) first,
+# then bootc's staged pair (loader/entries.staged/).
 entries() {
   local conf p
-  for conf in "$ESP"/loader/entries/*.conf; do
+  for conf in "$ESP"/loader/entries/*.conf "$ESP"/loader/entries.staged/*.conf; do
     [[ -f "$conf" ]] || continue
     p="$(awk '$1 == "uki" || $1 == "efi" {print $2; exit}' "$conf")"
     [[ -n "$p" ]] && printf '%s\t%s\n' "$conf" "$ESP$p"
@@ -183,14 +192,80 @@ uki_for_digest() {
   return 0
 }
 
+# Boot-counter state of a BLS file name: blessed | +N | +L-D | exhausted.
+bootcount_of() {
+  local stem="${1##*/}" sfx
+  stem="${stem%.conf}"
+  [[ "$stem" == *+* ]] || { echo blessed; return 0; }
+  sfx="${stem##*+}"
+  case "$sfx" in
+    0|0-*) echo exhausted ;;
+    *) echo "+$sfx" ;;
+  esac
+}
+
+# BLS file (live dir first, then staged) whose UKI names composefs digest $1.
+entry_for_digest() {
+  local d="$1" conf f
+  [[ -n "$d" && "$d" != none && "$d" != unknown ]] || return 0
+  while IFS=$'\t' read -r conf f; do
+    [[ "$(basename "$conf")" == "$TAMPER_NAME".conf ]] && continue
+    case "$f" in *"$d"*) printf '%s\n' "$conf"; return 0 ;; esac
+  done < <(entries)
+  return 0
+}
+
+# Staged deployment's BLS entry: loader/entries.staged/ first (bootc upgrade before
+# the shutdown swap), else loader/entries/ (already finalized).
+staged_entry_for_digest() {
+  local d="$1" dir conf p
+  [[ -n "$d" && "$d" != none && "$d" != unknown ]] || return 0
+  for dir in "$ESP/loader/entries.staged" "$ESP/loader/entries"; do
+    for conf in "$dir"/*.conf; do
+      [[ -f "$conf" ]] || continue
+      [[ "$(basename "$conf")" == "$TAMPER_NAME".conf ]] && continue
+      p="$(awk '$1 == "uki" || $1 == "efi" {print $2; exit}' "$conf")"
+      case "$p" in *"$d"*) printf '%s\n' "$conf"; return 0 ;; esac
+    done
+  done
+  return 0
+}
+
+# ADR-039: rename the staged entry <stem>.conf -> <stem>+$BOOT_TRIES.conf (any old
+# +L or +L-D suffix is dropped first). bootc parses *.conf by content, so bootc
+# status and bootc-finalize-staged keep working with the counted name. Prints the
+# resulting file name (empty when there is no staged entry).
+arm_staged_boot_counter() {
+  local d="$1" conf dir stem new
+  conf="$(staged_entry_for_digest "$d")"
+  [[ -n "$conf" ]] || return 0
+  dir="$(dirname "$conf")"
+  stem="$(basename "$conf" .conf)"
+  stem="${stem%%+*}"
+  new="$dir/${stem}+${BOOT_TRIES}.conf"
+  if [[ "$conf" != "$new" ]]; then
+    mv -f "$conf" "$new"
+  fi
+  basename "$new"
+}
+
 cmd_status() {
-  local b s r signers="" conf f
+  local b s r signers="" conf f tag bc sbc="" se
   read -r b s r < <(bootc_digests)
   [[ "$b" == unknown || "$b" == none ]] && b="$(booted_cmdline_digest)"
   while IFS=$'\t' read -r conf f; do
-    signers="${signers:+$signers,}$(basename "$conf" .conf)=$(pe_signer "$f")"
+    tag="$(basename "$conf" .conf)"
+    [[ "$(basename "$(dirname "$conf")")" == entries.staged ]] && tag="staged/$tag"
+    signers="${signers:+$signers,}$tag=$(pe_signer "$f")"
   done < <(entries)
-  yubiOS_milestone "UPGRADE_STATUS booted=${b:-unknown} staged=${s:-none} rollback=${r:-none} signers=${signers:-none}"
+  bc=unknown
+  conf="$(entry_for_digest "$b")"
+  [[ -n "$conf" ]] && bc="$(bootcount_of "$conf")"
+  if [[ -n "$s" && "$s" != none ]]; then
+    se="$(staged_entry_for_digest "$s")"
+    [[ -n "$se" ]] && sbc=" staged_bootcount=$(bootcount_of "$se")"
+  fi
+  yubiOS_milestone "UPGRADE_STATUS booted=${b:-unknown} staged=${s:-none} rollback=${r:-none} signers=${signers:-none} bootcount=${bc}${sbc}"
 }
 
 cmd_check() {
@@ -233,8 +308,29 @@ cmd_resign() {
     owner_signed "$f" || { bad=$((bad + 1)); yubiOS_warn "Still not owner-signed: $f ($(basename "$conf"))"; }
   done < <(entries)
   [[ "$bad" -eq 0 ]] || { yubiOS_milestone "UPGRADE_RESIGN_FAIL unsigned=$bad"; exit 1; }
+  # A staged deployment whose staged + rollback UKIs are now owner-signed gets its
+  # boot counter armed, the same as after `yubiOS-upgrade upgrade`.
+  local b0 s armed="" ok ss rs
+  if command -v bootc >/dev/null 2>&1; then
+    read -r b0 s _ < <(bootc_digests)
+    if [[ -n "$s" && "$s" != none && "$s" != unknown ]]; then
+      read -r ok ss rs < <(verify_pair "$(uki_for_digest "$s")" "$(uki_for_digest "$b0")")
+      if [[ "$ok" == 1 ]]; then
+        armed="$(arm_staged_boot_counter "$s")"
+        write_state "$s" "$b0"
+      fi
+    fi
+  fi
   sync -f "$ESP" 2>/dev/null || sync
-  yubiOS_milestone "UPGRADE_RESIGN_OK esp=$ESP"
+  yubiOS_milestone "UPGRADE_RESIGN_OK esp=$ESP${armed:+ bootcount_entry=$armed tries=$BOOT_TRIES}"
+}
+
+# /var/lib/yubiOS/upgrade.state: STAGED/PREVIOUS (read by verify) plus the ADR-039
+# staged_digest / rollback_digest / tries keys.
+write_state() {
+  mkdir -p "$(dirname "$STATE")"
+  printf 'STAGED=%s\nPREVIOUS=%s\nTIME=%s\nstaged_digest=%s\nrollback_digest=%s\ntries=%s\n' \
+    "$1" "$2" "$(date -u +%s)" "$1" "$2" "$BOOT_TRIES" > "$STATE"
 }
 
 cmd_upgrade() {
@@ -275,15 +371,20 @@ cmd_upgrade() {
   [[ -n "$staged_uki" ]] || yubiOS_die "No UKI for staged digest $s on $ESP after re-sign."
   rollback_uki="$(uki_for_digest "$b0")"
   read -r ok ss rs < <(verify_pair "$staged_uki" "$rollback_uki")
-  sync -f "$ESP" 2>/dev/null || sync
-  mkdir -p "$(dirname "$STATE")"
-  printf 'STAGED=%s\nPREVIOUS=%s\nTIME=%s\n' "$s" "$b0" "$(date -u +%s)" > "$STATE"
   if [[ "$ok" != 1 ]]; then
+    sync -f "$ESP" 2>/dev/null || sync
+    write_state "$s" "$b0"
     yubiOS_milestone "UPGRADE_NOT_SAFE staged=$s signer=$ss rollback=$b0 rollback_signer=$rs"
     echo "Do NOT reboot: the staged or the rollback UKI is not owner-signed. Run: sudo yubiOS-upgrade resign" >&2
     exit 1
   fi
-  yubiOS_milestone "UPGRADE_STAGED digest=$s signer=piv-slot-9a:$ss rollback=$b0 rollback_signer=$rs"
+  # ADR-039: both UKIs are owner-signed, so the staged entry gets +N boot tries. A
+  # trial boot that never reaches yubiOS-boot-health.service falls back on its own.
+  local armed
+  armed="$(arm_staged_boot_counter "$s")"
+  sync -f "$ESP" 2>/dev/null || sync
+  write_state "$s" "$b0"
+  yubiOS_milestone "UPGRADE_STAGED digest=$s signer=piv-slot-9a:$ss rollback=$b0 rollback_signer=$rs tries=$BOOT_TRIES${armed:+ entry=$armed}"
   echo "Reboot is safe: staged and rollback UKIs verify against the owner db."
 }
 
@@ -303,8 +404,7 @@ cmd_rollback() {
     exit 1
   fi
   sync -f "$ESP" 2>/dev/null || sync
-  mkdir -p "$(dirname "$STATE")"
-  printf 'STAGED=%s\nPREVIOUS=%s\nTIME=%s\n' "$r" "$b0" "$(date -u +%s)" > "$STATE"
+  write_state "$r" "$b0"
   yubiOS_milestone "ROLLBACK_STAGED target=${r:-unknown} signer=$([[ -n "$uki" ]] && pe_signer "$uki" || echo unknown) from=$b0"
 }
 
@@ -318,12 +418,24 @@ cmd_verify() {
     sync -f "$ESP" 2>/dev/null || sync
   fi
   [[ -r "$STATE" ]] || { yubiOS_milestone "UPGRADE_VERIFY booted=$booted state=none"; return 0; }
-  staged="$(sed -n 's/^STAGED=//p' "$STATE")"
-  prev="$(sed -n 's/^PREVIOUS=//p' "$STATE")"
+  staged="$(sed -n 's/^staged_digest=//p' "$STATE" | head -n1)"
+  [[ -n "$staged" ]] || staged="$(sed -n 's/^STAGED=//p' "$STATE" | head -n1)"
+  prev="$(sed -n 's/^rollback_digest=//p' "$STATE" | head -n1)"
+  [[ -n "$prev" ]] || prev="$(sed -n 's/^PREVIOUS=//p' "$STATE" | head -n1)"
+  local fallback=no conf p
+  # ADR-039: an exhausted (+0 / +0-N) live entry for the staged digest means the
+  # boot loader used up every try and fell back to the rollback entry by itself.
+  if [[ -n "$staged" ]]; then
+    for conf in "$ESP"/loader/entries/*+0.conf "$ESP"/loader/entries/*+0-*.conf; do
+      [[ -f "$conf" ]] || continue
+      p="$(awk '$1 == "uki" || $1 == "efi" {print $2; exit}' "$conf")"
+      case "$p" in *"$staged"*) fallback=yes; break ;; esac
+    done
+  fi
   if [[ -n "$staged" && "$booted" == *"$staged"* || ( -n "$booted" && "$staged" == *"$booted"* ) ]]; then
     yubiOS_milestone "UPGRADE_BOOT_OK booted=$booted"
-  elif [[ -n "$prev" && ( "$booted" == *"$prev"* || "$prev" == *"$booted"* ) ]]; then
-    yubiOS_milestone "UPGRADE_BOOT_ROLLED_BACK booted=$booted expected=$staged"
+  elif [[ "$fallback" == yes || ( -n "$prev" && ( "$booted" == *"$prev"* || "$prev" == *"$booted"* ) ) ]]; then
+    yubiOS_milestone "UPGRADE_BOOT_ROLLED_BACK booted=$booted expected=$staged auto_fallback=$fallback"
     return 1
   else
     yubiOS_milestone "UPGRADE_BOOT_UNKNOWN booted=$booted expected=$staged previous=$prev"
@@ -414,6 +526,6 @@ case "$cmd" in
   rollback|--rollback) cmd_rollback ;;
   verify|--verify) cmd_verify ;;
   tamper-check|--tamper-test) cmd_tamper_check "$@" ;;
-  -h|--help|help) sed -n '3,29p' "$0" | sed 's/^# \{0,1\}//' ;;
+  -h|--help|help) sed -n '3,35p' "$0" | sed 's/^# \{0,1\}//' ;;
   *) usage ;;
 esac

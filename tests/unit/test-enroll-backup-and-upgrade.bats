@@ -6,6 +6,7 @@
 #   usr/lib/yubiOS/verify-backup.sh       read-only backup check
 #   usr/lib/yubiOS/uki/uki-sync-and-sign.sh  kargs.d cmdline, A/B entry preservation, --check
 #   usr/lib/yubiOS/yubios-upgrade.sh      status / upgrade / resign / verify / tamper-check
+#   ADR-039: loader/entries.staged/, +N boot counter arming, auto-fallback verify
 # Hermetic: hardware and firmware tools are PATH stubs, efivarfs and the ESP are temp
 # dirs, certificates are real (openssl). No root, no YubiKey, no shell bridges.
 # shellcheck disable=SC2016  # stub bodies are literal by design
@@ -43,6 +44,7 @@ setup() {
   export YUBIOS_RUN_DIR="$W/run"
   export YUBIOS_PROC_CMDLINE="$W/cmdline"
   export YUBIOS_BACKUP_WAIT_SECS=1
+  export YUBIOS_BOOT_ENTRIES_DIR="$W/boot-entries"
   export STUB_LOG="$W/calls.log"
   mkdir -p "$W/bin" "$W/state" "$W/keys" "$W/usr-sb" "$W/efivars" "$W/esp/EFI/yubiOS/secureboot" \
     "$W/esp/EFI/yubiOS/keys" "$W/etc" "$W/run"
@@ -81,7 +83,7 @@ der_hex() { "$REAL_OPENSSL" x509 -in "$1" -outform DER | od -An -tx1 -v | tr -d 
 set_var() {  # set_var <name> <guid> <data-file>
   { printf '\047\000\000\000'; cat "$3"; } > "$YUBIOS_EFIVARS/$1-$2"
 }
-set_u8() { printf "\\007\\000\\000\\000\\$(printf '%03o' "$3")" > "$YUBIOS_EFIVARS/$1-$2"; }
+set_u8() { printf '%b' "\\0007\\0000\\0000\\0000\\0$(printf '%03o' "$3")" > "$YUBIOS_EFIVARS/$1-$2"; }
 
 # Fake ESL: "ESL:" + DER of the certificate (enough for DER containment checks).
 stub_esl_tools() {
@@ -821,18 +823,23 @@ esac'
   upgrade_env
   run "$UPG" status
   [ "$status" -eq 0 ]
-  [ "$output" = "[yubiOS] UPGRADE_STATUS booted=aaaa1111 staged=none rollback=none signers=bootc-a=db" ]
+  [ "$output" = "[yubiOS] UPGRADE_STATUS booted=aaaa1111 staged=none rollback=none signers=bootc-a=db bootcount=blessed" ]
 }
 
 @test "yubios-upgrade upgrade: re-signs the bootc staged UKI in place, verifies staged + rollback, then says reboot is safe" {
   upgrade_env
   run "$UPG" upgrade
   [ "$status" -eq 0 ]
-  [[ "$output" == *"[yubiOS] UPGRADE_STAGED digest=bbbb2222 signer=piv-slot-9a:db rollback=aaaa1111 rollback_signer=db"* ]]
+  [[ "$output" == *"[yubiOS] UPGRADE_STAGED digest=bbbb2222 signer=piv-slot-9a:db rollback=aaaa1111 rollback_signer=db tries=3 entry=bootc-b+3.conf"* ]]
   [[ "$output" == *"Reboot is safe"* ]]
   grep -q 'SIG:db.crt' "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-bbbb2222.efi"
-  grep -qx 'uki /EFI/Linux/bootc/bootc_composefs-bbbb2222.efi' "$YUBIOS_ESP/loader/entries/bootc-b.conf"
+  [ ! -e "$YUBIOS_ESP/loader/entries/bootc-b.conf" ]
+  grep -qx 'uki /EFI/Linux/bootc/bootc_composefs-bbbb2222.efi' "$YUBIOS_ESP/loader/entries/bootc-b+3.conf"
+  [ -f "$YUBIOS_ESP/loader/entries/bootc-a.conf" ]
   grep -qx 'STAGED=bbbb2222' "$YUBIOS_STATE_DIR/upgrade.state"
+  grep -qx 'staged_digest=bbbb2222' "$YUBIOS_STATE_DIR/upgrade.state"
+  grep -qx 'rollback_digest=aaaa1111' "$YUBIOS_STATE_DIR/upgrade.state"
+  grep -qx 'tries=3' "$YUBIOS_STATE_DIR/upgrade.state"
   echo "composefs=bbbb2222" > "$W/cmdline"
   run "$UPG" verify
   [ "$status" -eq 0 ]
@@ -840,7 +847,7 @@ esac'
   echo "composefs=aaaa1111" > "$W/cmdline"
   run "$UPG" verify
   [ "$status" -ne 0 ]
-  [[ "$output" == *"UPGRADE_BOOT_ROLLED_BACK booted=aaaa1111 expected=bbbb2222"* ]]
+  [[ "$output" == *"UPGRADE_BOOT_ROLLED_BACK booted=aaaa1111 expected=bbbb2222 auto_fallback=no"* ]]
 }
 
 @test "yubios-upgrade upgrade: refuses 'reboot is safe' when the staged UKI stays unsigned" {
@@ -851,6 +858,9 @@ esac'
   [ "$status" -eq 1 ]
   [[ "$output" == *"UPGRADE_NOT_SAFE staged=bbbb2222 signer=unsigned"* ]]
   [[ "$output" != *"Reboot is safe"* ]]
+  # No boot counter on an entry that is not owner-signed.
+  [ -f "$YUBIOS_ESP/loader/entries/bootc-b.conf" ]
+  refute compgen -G "$YUBIOS_ESP/loader/entries/*+*.conf"
 }
 
 @test "yubios-upgrade tamper-check: OK when every entry is owner-signed, FAIL otherwise; --stage-test flips a byte" {
@@ -1146,7 +1156,7 @@ esac'
   grep -qx 'bootc switch docker.io/0mniteck/yubios:latest' "$STUB_LOG"
   refute grep -qx 'bootc upgrade' "$STUB_LOG"
   [[ "$output" == *"UPGRADE_SWITCH from=docker.io/0mniteck/yubios@sha256:11815701"*" to=docker.io/0mniteck/yubios:latest reason=pinned"* ]]
-  [[ "$output" == *"UPGRADE_STAGED digest=bbbb2222 signer=piv-slot-9a:db rollback=aaaa1111 rollback_signer=db"* ]]
+  [[ "$output" == *"UPGRADE_STAGED digest=bbbb2222 signer=piv-slot-9a:db rollback=aaaa1111 rollback_signer=db tries=3"* ]]
   [[ "$output" == *"Reboot is safe"* ]]
   grep -q 'SIG:db.crt' "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-bbbb2222.efi"
 }
@@ -1196,9 +1206,128 @@ esac'
   upgrade_env
   run --separate-stderr "$UPG"
   [ "$status" -eq 0 ]
-  [ "$output" = "[yubiOS] UPGRADE_STATUS booted=aaaa1111 staged=none rollback=none signers=bootc-a=db" ]
+  [ "$output" = "[yubiOS] UPGRADE_STATUS booted=aaaa1111 staged=none rollback=none signers=bootc-a=db bootcount=blessed" ]
   [ "$(printf '%s\n' "$stderr" | grep -c .)" -eq 1 ]
   [[ "$stderr" == *"sudo yubiOS-upgrade upgrade"* ]]
   run --separate-stderr "$UPG" status
   [ -z "$stderr" ]
+}
+
+# ══ ADR-039: loader/entries.staged/, +N boot counter, auto-fallback verify ═══
+
+# bootc writes the staged pair into loader/entries.staged/ (primary -1 names the new
+# digest, -0 the current one); bootc-finalize-staged swaps it in at shutdown.
+staged_dir_env() {
+  upgrade_env
+  stub bootc 'case "$1" in
+  status) cat "$W/bootc.json" ;;
+  upgrade) [ "$2" = --check ] && exit 0
+    mkdir -p "$YUBIOS_ESP/loader/entries.staged"
+    echo "staged-uki SIG:ci" > "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-bbbb2222.efi"
+    printf "title new\nuki /EFI/Linux/bootc/bootc_composefs-bbbb2222.efi\nsort-key bootc-fedora-0\n" > "$YUBIOS_ESP/loader/entries.staged/bootc_fedora-45-1.conf"
+    printf "title old\nuki /EFI/Linux/bootc/bootc_composefs-aaaa1111.efi\nsort-key bootc-fedora-1\n" > "$YUBIOS_ESP/loader/entries.staged/bootc_fedora-45-0.conf"
+    echo "{\"status\":{\"booted\":{\"composefs\":{\"verity\":\"aaaa1111\"}},\"staged\":{\"composefs\":{\"verity\":\"bbbb2222\"}},\"rollback\":null}}" > "$W/bootc.json" ;;
+  rollback) exit 0 ;;
+esac'
+}
+
+@test "uki-sync --check and --resign-entries cover loader/entries.staged/ (one signature per shared UKI)" {
+  uki_env; mkkey primary; stub_ykman; yk 0 primary current
+  cp "$W/k/primary.crt" "$W/keys/db.crt"; touch "$YUBIOS_SB_ENROLLED_MARK"
+  mkdir -p "$YUBIOS_ESP/loader/entries.staged"
+  echo "booted SIG:db.crt" > "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-aaaa1111.efi"
+  echo "staged SIG:ci" > "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-bbbb2222.efi"
+  printf 'title a\nuki /EFI/Linux/bootc/bootc_composefs-aaaa1111.efi\n' > "$YUBIOS_ESP/loader/entries/a.conf"
+  printf 'title new\nuki /EFI/Linux/bootc/bootc_composefs-bbbb2222.efi\n' > "$YUBIOS_ESP/loader/entries.staged/bootc_fedora-45-1.conf"
+  printf 'title old\nuki /EFI/Linux/bootc/bootc_composefs-aaaa1111.efi\n' > "$YUBIOS_ESP/loader/entries.staged/bootc_fedora-45-0.conf"
+  printf 'title dup\nuki /EFI/Linux/bootc/bootc_composefs-bbbb2222.efi\n' > "$YUBIOS_ESP/loader/entries/zz-dup.conf"
+  run "$SYNC_SH" --check
+  [ "$status" -eq 10 ]
+  [ "$(printf '%s\n' "$output" | grep -c 'UKI_RESIGN_PENDING')" -eq 1 ]
+  [[ "$output" == *"digest=bbbb2222"* ]]
+  run "$SYNC_SH" --resign-entries --reason t
+  [ "$status" -eq 0 ]
+  [ "$(grep -c 'SIG:db.crt' "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-bbbb2222.efi")" -eq 1 ]
+  [ "$(grep -c '^systemd-sbsign' "$STUB_LOG")" -eq 1 ]
+  run "$SYNC_SH" --check
+  [ "$status" -eq 0 ]
+}
+
+@test "yubios-upgrade upgrade: staged pair in loader/entries.staged/ is re-signed and the -1 entry armed with +3" {
+  staged_dir_env
+  run "$UPG" upgrade
+  [ "$status" -eq 0 ]
+  grep -q 'SIG:db.crt' "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-bbbb2222.efi"
+  [ -f "$YUBIOS_ESP/loader/entries.staged/bootc_fedora-45-1+3.conf" ]
+  [ ! -e "$YUBIOS_ESP/loader/entries.staged/bootc_fedora-45-1.conf" ]
+  [ -f "$YUBIOS_ESP/loader/entries.staged/bootc_fedora-45-0.conf" ]
+  [ -f "$YUBIOS_ESP/loader/entries/bootc-a.conf" ]
+  [[ "$output" == *"UPGRADE_STAGED digest=bbbb2222 signer=piv-slot-9a:db rollback=aaaa1111 rollback_signer=db tries=3 entry=bootc_fedora-45-1+3.conf"* ]]
+  run "$UPG" status
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"signers=bootc-a=db,staged/bootc_fedora-45-0=db,staged/bootc_fedora-45-1+3=db"* ]]
+  [[ "$output" == *"bootcount=blessed staged_bootcount=+3"* ]]
+}
+
+@test "yubios-upgrade upgrade: YUBIOS_BOOT_TRIES sets the counter; an old +L-D suffix is replaced" {
+  staged_dir_env
+  export YUBIOS_BOOT_TRIES=5
+  run "$UPG" upgrade
+  [ "$status" -eq 0 ]
+  [ -f "$YUBIOS_ESP/loader/entries.staged/bootc_fedora-45-1+5.conf" ]
+  grep -qx 'tries=5' "$YUBIOS_STATE_DIR/upgrade.state"
+  mv "$YUBIOS_ESP/loader/entries.staged/bootc_fedora-45-1+5.conf" "$YUBIOS_ESP/loader/entries.staged/bootc_fedora-45-1+1-4.conf"
+  export YUBIOS_BOOT_TRIES=3
+  run "$UPG" resign
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"UPGRADE_RESIGN_OK esp=$YUBIOS_ESP bootcount_entry=bootc_fedora-45-1+3.conf tries=3"* ]]
+  [ -f "$YUBIOS_ESP/loader/entries.staged/bootc_fedora-45-1+3.conf" ]
+  [ ! -e "$YUBIOS_ESP/loader/entries.staged/bootc_fedora-45-1+1-4.conf" ]
+}
+
+@test "yubios-upgrade resign: re-signs a CI-signed staged UKI found only in entries.staged/ and arms it" {
+  staged_dir_env
+  bootc upgrade
+  : > "$STUB_LOG"
+  run "$UPG" resign
+  [ "$status" -eq 0 ]
+  grep -q 'SIG:db.crt' "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-bbbb2222.efi"
+  [ -f "$YUBIOS_ESP/loader/entries.staged/bootc_fedora-45-1+3.conf" ]
+  grep -qx 'staged_digest=bbbb2222' "$YUBIOS_STATE_DIR/upgrade.state"
+}
+
+@test "yubios-upgrade status: bootcount reports +N, +L-D and exhausted from the booted entry" {
+  upgrade_env
+  mv "$YUBIOS_ESP/loader/entries/bootc-a.conf" "$YUBIOS_ESP/loader/entries/bootc-a+2-1.conf"
+  run "$UPG" status
+  [[ "$output" == *"signers=bootc-a+2-1=db bootcount=+2-1"* ]]
+  mv "$YUBIOS_ESP/loader/entries/bootc-a+2-1.conf" "$YUBIOS_ESP/loader/entries/bootc-a+0-3.conf"
+  run "$UPG" status
+  [[ "$output" == *"bootcount=exhausted"* ]]
+  mv "$YUBIOS_ESP/loader/entries/bootc-a+0-3.conf" "$YUBIOS_ESP/loader/entries/bootc-a+3.conf"
+  run "$UPG" status
+  [[ "$output" == *"bootcount=+3"* ]]
+}
+
+@test "yubios-upgrade verify: an exhausted +0-3 entry for the staged digest reports auto_fallback=yes" {
+  upgrade_env
+  run "$UPG" upgrade
+  [ "$status" -eq 0 ]
+  mv "$YUBIOS_ESP/loader/entries/bootc-b+3.conf" "$YUBIOS_ESP/loader/entries/bootc-b+0-3.conf"
+  echo "composefs=aaaa1111" > "$W/cmdline"
+  run "$UPG" verify
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"UPGRADE_BOOT_ROLLED_BACK booted=aaaa1111 expected=bbbb2222 auto_fallback=yes"* ]]
+  # Even without the previous digest in the state file the exhausted entry is proof.
+  printf 'staged_digest=bbbb2222\ntries=3\n' > "$YUBIOS_STATE_DIR/upgrade.state"
+  run "$UPG" verify
+  [[ "$output" == *"auto_fallback=yes"* ]]
+}
+
+@test "yubios-upgrade: ESP auto-detect prefers /run/yubiOS/efi; YUBIOS_ESP_DIR wins over YUBIOS_ESP" {
+  grep -qF 'for c in /run/yubiOS/efi /efi /boot/efi /boot; do' "$UPG"
+  upgrade_env
+  mkdir -p "$W/esp-dir/loader/entries" "$W/esp-dir/EFI"
+  YUBIOS_ESP_DIR="$W/esp-dir" run "$UPG" status
+  [[ "$output" == *"signers=none bootcount=unknown"* ]]
 }

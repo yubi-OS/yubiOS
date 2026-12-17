@@ -12,7 +12,8 @@ resolve() {
 }
 
 setup() {
-  export TMPDIR="$(mktemp -d)"
+  TMPDIR="$(mktemp -d)"
+  export TMPDIR
   CRYPTTAB="$TMPDIR/crypttab"
   touch "$CRYPTTAB"
   LUKS_SH="$(resolve usr/lib/yubiOS/enroll-luks.sh)"
@@ -78,7 +79,9 @@ exit 0'
 case "$1" in
   pvs) cat "$PV_VG_FILE" ;;
   vgs) [ "$(tr -d "[:space:]" < "$PV_VG_FILE")" = lvm ] || exit 5 ;;
-  lvcreate) case "$*" in *"-n yubios-root"*) touch "$YUBIOS_DEV_DIR/lvm/yubios-root" ;; esac ;;
+  lvcreate) n=""; prev=""
+    for a in "$@"; do [ "$prev" = -n ] && n="$a"; prev="$a"; done
+    [ -z "$n" ] || touch "$YUBIOS_DEV_DIR/lvm/$n" ;;
 esac
 exit 0'
 }
@@ -116,8 +119,8 @@ teardown() { rm -rf "$TMPDIR"; }
   grep -q "cryptsetup luksFormat --batch-mode --type luks2 --label yubiOS-luks $D/mmcblk1p3" "$FAKE_LOG"
   grep -q "cryptsetup open --key-file=$YUBIOS_RUN_DIR/luks-bootstrap.key $D/mmcblk1p3 crypt" "$FAKE_LOG"
   # nothing ever touches the eMMC volume
-  ! grep -E '^(cryptsetup|systemd-cryptsetup|systemd-cryptenroll|wipefs|sfdisk).*mmcblk2' "$FAKE_LOG"
-  ! grep -q 'b921b045-1df0-41c3-af44-4c6f280d3fae' "$FAKE_DIR/sfdisk.stdin"
+  run ! grep -E '^(cryptsetup|systemd-cryptsetup|systemd-cryptenroll|wipefs|sfdisk).*mmcblk2' "$FAKE_LOG"
+  run ! grep -q 'b921b045-1df0-41c3-af44-4c6f280d3fae' "$FAKE_DIR/sfdisk.stdin"
 }
 
 @test "FIDO2 device is the CTAP HID from fido2-token -L (hidraw1), not the OTP keyboard" {
@@ -131,8 +134,8 @@ teardown() { rm -rf "$TMPDIR"; }
   YUBIOS_ENROLL_LUKS_PHASE=ensure-only run bash "$LUKS_SH"
   [ "$status" -ne 0 ]
   [[ "$output" == *"Refusing to overwrite existing non-yubiOS partition $D/mmcblk1p3 on boot disk $D/mmcblk1"* ]]
-  ! grep -q '^sfdisk' "$FAKE_LOG"
-  ! grep -q 'luksFormat' "$FAKE_LOG"
+  run ! grep -q '^sfdisk' "$FAKE_LOG"
+  run ! grep -q 'luksFormat' "$FAKE_LOG"
 }
 
 @test "existing yubiOS-luks p3 is reopened as crypt via FIDO2 and VG lvm is required" {
@@ -143,8 +146,8 @@ teardown() { rm -rf "$TMPDIR"; }
   [ "$status" -eq 0 ]
   [[ "$output" == *"LUKS2 partition: $D/mmcblk1p3"* ]]
   grep -q "systemd-cryptsetup attach crypt $D/mmcblk1p3 - fido2-device=auto" "$FAKE_LOG"
-  ! grep -q '^sfdisk' "$FAKE_LOG"
-  ! grep -q 'luksFormat' "$FAKE_LOG"
+  run ! grep -q '^sfdisk' "$FAKE_LOG"
+  run ! grep -q 'luksFormat' "$FAKE_LOG"
 }
 
 @test "crypt holding a foreign VG (ubuntu-vg) fails closed" {
@@ -162,7 +165,7 @@ teardown() { rm -rf "$TMPDIR"; }
   YUBIOS_ENROLL_LUKS_PHASE=ensure-only run bash "$LUKS_SH"
   [ "$status" -ne 0 ]
   [[ "$output" == *"/dev/mapper/crypt is already open on"*"mmcblk2p3"* ]]
-  ! grep -q 'luksFormat' "$FAKE_LOG"
+  run ! grep -q 'luksFormat' "$FAKE_LOG"
 }
 
 @test "unresolvable boot disk fails closed (no hard-coded mmcblk1/mmcblk0 fallback)" {
@@ -171,15 +174,15 @@ teardown() { rm -rf "$TMPDIR"; }
   YUBIOS_ENROLL_LUKS_PHASE=ensure-only run bash "$LUKS_SH"
   [ "$status" -ne 0 ]
   [[ "$output" == *"Cannot determine the boot disk"* ]]
-  ! grep -qE '^(sfdisk|cryptsetup)' "$FAKE_LOG"
-  ! grep -q 'mmcblk1 /dev/mmcblk0' "$LUKS_SH"
+  run ! grep -qE '^(sfdisk|cryptsetup)' "$FAKE_LOG"
+  run ! grep -q 'mmcblk1 /dev/mmcblk0' "$LUKS_SH"
 }
 
 @test "an explicit foreign LUKS argument (/dev/mmcblk2p3) is refused before any keyslot is added" {
   run bash "$LUKS_SH" "$D/mmcblk2p3" <<< "Y"
   [ "$status" -ne 0 ]
   [[ "$output" == *"not on the boot disk"* ]]
-  ! grep -q '^systemd-cryptenroll' "$FAKE_LOG"
+  run ! grep -q '^systemd-cryptenroll' "$FAKE_LOG"
   [ ! -s "$CRYPTTAB" ]
 }
 
@@ -213,5 +216,45 @@ teardown() { rm -rf "$TMPDIR"; }
   grep -q 'cryptsetup open --key-file="$keyfile" "$p_luks" crypt' "$LUKS_SH"
   grep -q 'echo "crypt UUID=${LUKS_UUID} none' "$LUKS_SH"
   grep -q 'LUKS_TYPE_GUID="ca7d7ccb-63ed-4c53-861c-1742536059cc"' "$LUKS_SH"
-  ! grep -q 'yubiOS-crypt' "$LUKS_SH"
+  run ! grep -q 'yubiOS-crypt' "$LUKS_SH"
+}
+
+# ── Wave 2B: yubios-var LV for OCI + podman storage ───────────────────────
+
+@test "Wave 2B: fresh provisioning carves usr_a 1%, usr_b 1%, yubios-var 12%, yubios-root 84% (2%VG free)" {
+  YUBIOS_ENROLL_LUKS_PHASE=ensure-only run bash "$LUKS_SH"
+  [ "$status" -eq 0 ]
+  mapfile -t lvs < <(grep '^lvm lvcreate' "$FAKE_LOG")
+  [ "${#lvs[@]}" -eq 4 ]
+  [ "${lvs[0]}" = "lvm lvcreate -Wy -Zy -y -l 1%VG -n usr_a lvm" ]
+  [ "${lvs[1]}" = "lvm lvcreate -Wy -Zy -y -l 1%VG -n usr_b lvm" ]
+  [ "${lvs[2]}" = "lvm lvcreate -Wy -Zy -y -l 12%VG -n yubios-var lvm" ]
+  [ "${lvs[3]}" = "lvm lvcreate -Wy -Zy -y -l 84%VG -n yubios-root lvm" ]
+  total=0
+  for l in "${lvs[@]}"; do p="${l#* -l }"; total=$((total + ${p%%\%VG*})); done
+  [ "$total" -eq 98 ]
+  [ -e "$D/lvm/yubios-var" ] && [ -e "$D/lvm/yubios-root" ]
+}
+
+@test "Wave 2B: yubios-var gets ext4 with a 64 MiB journal, 1% reserve and no discard; other mkfs lines unchanged" {
+  YUBIOS_ENROLL_LUKS_PHASE=ensure-only run bash "$LUKS_SH"
+  [ "$status" -eq 0 ]
+  grep -qx "mkfs.ext4 -F -J size=64 -m 1 -E nodiscard,lazy_itable_init=1 -L yubios-var $D/lvm/yubios-var" "$FAKE_LOG"
+  grep -qx "mkfs.ext4 -F -J size=64 -E nodiscard,lazy_itable_init=1 -L yubios-root $D/lvm/yubios-root" "$FAKE_LOG"
+  grep -qx "mkfs.ext4 -F -O verity,^has_journal -E nodiscard,lazy_itable_init=1 -L yubiOS_usr_a $D/lvm/usr_a" "$FAKE_LOG"
+  grep -qx "mkfs.ext4 -F -O verity,^has_journal -E nodiscard,lazy_itable_init=1 -L yubiOS_usr_b $D/lvm/usr_b" "$FAKE_LOG"
+  # the var LV is formatted after it was created and never before
+  [ "$(grep -n 'lvcreate.*-n yubios-var' "$FAKE_LOG" | cut -d: -f1)" -lt "$(grep -n 'mkfs.ext4.*-L yubios-var' "$FAKE_LOG" | cut -d: -f1)" ]
+  run ! grep -qE 'lvcreate.* -l 96%VG' "$LUKS_SH"
+}
+
+@test "Wave 2B: reopening an existing pre-Wave-2B VG (no yubios-var) never creates or formats LVs" {
+  echo 'mmcblk1p3|mmcblk1|part|crypto_LUKS|yubiOS-luks|yubiOS-luks' >> "$FAKE_BLK_TABLE"
+  touch "$D/mmcblk1p3" "$D/lvm/yubios-root"
+  echo "$D/mmcblk1p3 yubiOS-luks" >> "$LABELS"
+  YUBIOS_ENROLL_LUKS_PHASE=ensure-only run bash "$LUKS_SH"
+  [ "$status" -eq 0 ]
+  run ! grep -q 'lvcreate' "$FAKE_LOG"
+  run ! grep -q '^mkfs.ext4' "$FAKE_LOG"
+  [ ! -e "$D/lvm/yubios-var" ]
 }

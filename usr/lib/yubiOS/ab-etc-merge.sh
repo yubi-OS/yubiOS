@@ -11,7 +11,10 @@
 #     - LVM VG 'lvm':
 #       * /dev/lvm/usr_a       (1%VG)  : mounted at /run/yubiOS/ab/usr-a (rw)
 #       * /dev/lvm/usr_b       (1%VG)  : mounted at /run/yubiOS/ab/usr-b (rw)
-#       * /dev/lvm/yubios-root (96%VG) : mounted at /var/home (rw) for systemd-homed
+#       * /dev/lvm/yubios-var  (12%VG) : mounted at /run/yubiOS/var-bulk, its oci/ and containers/
+#                                        bind-mounted onto /var/lib/yubiOS/oci and /var/lib/containers
+#                                        (optional: cards enrolled before Wave 2B have no yubios-var)
+#       * /dev/lvm/yubios-root (84%VG) : mounted at /var/home (rw) for systemd-homed
 #       * 2%VG unallocated at end
 #   - A /dev/mapper/crypt that holds any other VG (fvf47: Ubuntu 'ubuntu-vg') is refused
 #     loudly (exit 1) instead of silently skipping the overlay.
@@ -141,6 +144,7 @@ fi
 USR_A="/dev/lvm/usr_a"
 USR_B="/dev/lvm/usr_b"
 YUBIOS_ROOT_LV="/dev/lvm/yubios-root"
+YUBIOS_VAR_LV="/dev/lvm/yubios-var"
 
 udevadm settle --timeout=10 >/dev/null 2>&1 || true
 pv_vg="$(lvm pvs --noheadings -o vg_name /dev/mapper/crypt 2>/dev/null | tr -d '[:space:]' || true)"
@@ -265,6 +269,52 @@ if [ -b "$YUBIOS_ROOT_LV" ]; then
   fi
   if [ ! -e /home ] && [ ! -L /home ]; then
     ln -s var/home /home
+  fi
+fi
+
+# Wave 2B: the yubios-var LV carries the local composefs OCI repository and podman storage,
+# so bulk image data lives inside the encrypted VG and never fills p2 (/sysroot). Data that
+# an earlier boot left on p2 is copied onto the LV first, then cleared from p2 so its blocks
+# are freed and nothing stays shadowed under the bind mount. A card without yubios-var
+# (enrolled before Wave 2B) skips this block and keeps both directories on p2.
+#   $1 = directory on the LV, $2 = directory on p2, $3 = file that marks an LV copy as done
+#        ("" = the LV directory counts as done once it is non-empty)
+yubios_bind_var_bulk() {
+  local lv_dir="$1" p2_dir="$2" done_marker="$3" lv_done=0
+  mkdir -p "$lv_dir" "$p2_dir"
+  chmod 0755 "$lv_dir"
+  if mountpoint -q "$p2_dir"; then
+    return 0
+  fi
+  if [ -n "$done_marker" ]; then
+    [ -f "$lv_dir/$done_marker" ] && lv_done=1
+  else
+    [ -n "$(ls -A "$lv_dir" 2>/dev/null || true)" ] && lv_done=1
+  fi
+  if [ -n "$(ls -A "$p2_dir" 2>/dev/null || true)" ]; then
+    if [ "$lv_done" = 0 ]; then
+      if ! cp -a "$p2_dir/." "$lv_dir/"; then
+        echo "<4>yubiOS: copying $p2_dir onto yubios-var failed; leaving it on p2" >&2
+        return 0
+      fi
+    fi
+    rm -rf "${p2_dir:?}/"* "${p2_dir:?}/".[!.]* "${p2_dir:?}/"..?* 2>/dev/null || true
+  fi
+  mount --bind "$lv_dir" "$p2_dir" 2>/dev/null \
+    || echo "<4>yubiOS: cannot bind $lv_dir onto $p2_dir" >&2
+}
+
+if [ -b "$YUBIOS_VAR_LV" ]; then
+  mkdir -p "/run/yubiOS/var-bulk" "/var/lib/yubiOS/oci" "/var/lib/containers"
+  if ! mountpoint -q "/run/yubiOS/var-bulk"; then
+    e2fsck -p "$YUBIOS_VAR_LV" >/dev/null 2>&1 || true
+    mount -o noatime,noinit_itable "$YUBIOS_VAR_LV" "/run/yubiOS/var-bulk" 2>/dev/null \
+      || mount "$YUBIOS_VAR_LV" "/run/yubiOS/var-bulk" 2>/dev/null \
+      || echo "<4>yubiOS: cannot mount $YUBIOS_VAR_LV; OCI and podman storage stay on p2" >&2
+  fi
+  if mountpoint -q "/run/yubiOS/var-bulk"; then
+    yubios_bind_var_bulk "/run/yubiOS/var-bulk/oci" "/var/lib/yubiOS/oci" index.json
+    yubios_bind_var_bulk "/run/yubiOS/var-bulk/containers" "/var/lib/containers" ""
   fi
 fi
 

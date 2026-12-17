@@ -13,6 +13,8 @@
 #     rebase push, ci_docker-purge fedora-bootc-* preservation
 # shellcheck disable=SC2016
 
+bats_require_minimum_version 1.5.0
+
 resolve() {
   if [ -f "$1" ]; then printf '%s/%s\n' "$(pwd -P)" "$1"; else printf '/%s\n' "$1"; fi
 }
@@ -92,11 +94,67 @@ fake_mmc() { # name type
   grep -qF 'sudo dd if=/dev/zero of="$dev" bs=1M count=16 seek="$seek" conv=fsync status=none' "$FLASH_SH"
 }
 
+# ── Wave 2B: 16 GiB journaled p2 (/sysroot) ───────────────────────────────
+
+@test "Wave 2B: sfdisk layout gives p2 (yubiOS-root) 16G by default and honours FLASH_ROOT_SIZE" {
+  [ -f "$FLASH_SH" ] || skip "repo checkout not available"
+  grep -qF 'FLASH_ROOT_SIZE="${FLASH_ROOT_SIZE:-16G}"' "$FLASH_SH"
+  for b in rock5b-rk3588 rockpro64-rk3399 pinetab2-rk3566 x86_64-uefi; do
+    run bash "$FLASH_SH" --print-sfdisk-layout "$b"
+    [ "$status" -eq 0 ]
+    [[ "${lines[3]}" == "size=16G, type="*', name="yubiOS-root"' ]]
+    [ "${lines[2]}" = 'start=32768, size=512M, type=c12a7328-f81f-11d2-ba4b-00a0c93ec93b, name="ESP"' ]
+  done
+  FLASH_ROOT_SIZE=20G run bash "$FLASH_SH" --print-sfdisk-layout rock5b-rk3588
+  [ "$status" -eq 0 ]
+  [[ "$output" == *'size=20G, type=b921b045-1df0-41c3-af44-4c6f280d3fae, name="yubiOS-root"'* ]]
+  for bad in '16G, type=x' 'G' '1G6' 'abc' '16GG'; do
+    FLASH_ROOT_SIZE="$bad" run bash "$FLASH_SH" --print-sfdisk-layout rock5b-rk3588
+    [ "$status" -ne 0 ]
+    [[ "$output" == *"FLASH_ROOT_SIZE must be an sfdisk size"* ]]
+  done
+  run ! grep -q 'size=8G' "$FLASH_SH"
+}
+
+@test "Wave 2B: p2 mkfs keeps verity, adds a 64 MiB journal and a 1% reserve; the RAM podman store is unchanged" {
+  [ -f "$FLASH_SH" ] || skip "repo checkout not available"
+  grep -qF 'mkfs.ext4 -F -q -O verity -J size=64 -m 1 -E lazy_itable_init=1,nodiscard -L yubiOS-root "$p2"' "$FLASH_SH"
+  run grep -c 'mkfs.ext4 -F -q -O verity' "$FLASH_SH"
+  [ "$output" = 1 ]
+  run grep -F 'verity,^has_journal' "$FLASH_SH"
+  [ "$status" -ne 0 ]
+  grep -qF 'mkfs.ext4 -F -q -O ^has_journal "$PODMAN_RAM_IMG"' "$FLASH_SH"
+}
+
+@test "Wave 2B: the stale p3 wipe lands right after a 16 GiB p2 (first MiB after 32768 + 33554432 sectors)" {
+  [ -f "$FLASH_SH" ] || skip "repo checkout not available"
+  # p2 starts after the 16 MiB gap + 512 MiB ESP: sector 1081344; 16 GiB = 33554432 sectors.
+  run bash "$FLASH_SH" --print-tail-wipe-seek 1081344 33554432 $((64 * 1024 * 2048))
+  [ "$status" -eq 0 ]
+  [ "$output" = "16912" ]
+  [ $((16912 * 2048)) -eq $((1081344 + 33554432)) ]
+}
+
+@test "Wave 2B: build-board-sd-image.sh defaults to 16928 MiB and refuses images below 16913 MiB" {
+  b="$(resolve scripts/build-board-sd-image.sh)"
+  [ -f "$b" ] || skip "repo checkout not available"
+  grep -qF 'SIZE_MIB="${YUBIOS_IMAGE_SIZE_MIB:-16928}"' "$b"
+  grep -qF '[ "$SIZE_MIB" -ge 16913 ]' "$b"
+  run bash "$b" --board x86_64-uefi --image "docker.io/0mniteck/yubios@sha256:$(printf 'a%.0s' $(seq 64))" --size-mib 8720
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"--size-mib must be >= 16913 (16 + 512 + 16384 MiB plus the backup GPT)"* ]]
+  YUBIOS_IMAGE_SIZE_MIB=16912 run bash "$b" --board x86_64-uefi --image "docker.io/0mniteck/yubios@sha256:$(printf 'a%.0s' $(seq 64))"
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"must be >= 16913"* ]]
+  # 16 MiB gap + 512 MiB ESP + 16 GiB p2 + 1 MiB backup GPT
+  [ $((16 + 512 + 16384 + 1)) -eq 16913 ]
+}
+
 # ── Containerfile / Containerfile.dev / bake hardening ────────────────────
 
 @test "Containerfile no longer shadows yubios-uki-install.service from /etc" {
   [ -f "$CF" ] || skip "repo checkout not available"
-  ! grep -qE '^COPY .* /etc/systemd/system/yubios-uki-install\.service' "$CF"
+  run ! grep -qE '^COPY .* /etc/systemd/system/yubios-uki-install\.service' "$CF"
   grep -qE '^COPY usr/lib/systemd/system/yubios-uki-install\.service /usr/lib/systemd/system/yubios-uki-install\.service$' "$CF"
 }
 
@@ -104,9 +162,9 @@ fake_mmc() { # name type
   [ -f "$CF" ] || skip "repo checkout not available"
   strip="$(grep -n 'chmod -R go-w "\$d"' "$CF" | head -n1 | cut -d: -f1)"
   [ -n "$strip" ]
-  for c in $(grep -n '^COPY ' "$CF" | grep -v -- '--from=' | cut -d: -f1); do
+  while read -r c; do
     [ "$c" -lt "$strip" ]
-  done
+  done < <(grep -n '^COPY ' "$CF" | grep -v -- '--from=' | cut -d: -f1)
   [ "$strip" -lt "$(grep -n 'dracut --no-hostonly' "$CF" | cut -d: -f1)" ]
   grep -qF 'test -z "$(find /usr/lib/systemd /usr/lib/yubiOS /etc/systemd -xdev ! -type l -perm /022 -print -quit)"' "$CF"
   for d in /usr/lib/systemd /usr/lib/yubiOS /usr/lib/pam.d /usr/lib/dracut /usr/lib/udev /usr/lib/tmpfiles.d /usr/lib/repart.d /usr/lib/bootc /etc/systemd; do
@@ -134,8 +192,8 @@ fake_mmc() { # name type
   [ -f "$CF" ] || skip "repo checkout not available"
   run bash -c "grep -hE 'python3 (-c|-m|/)' '$CF' '$CFD' | grep -v 'PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 python3'"
   [ "$status" -ne 0 ]
-  ! grep -q -- '--quiet' "$CF"
-  ! grep -q -- '--quiet' "$CFD"
+  run ! grep -q -- '--quiet' "$CF"
+  run ! grep -q -- '--quiet' "$CFD"
 }
 
 # ── yubios-dev-serial-getty-generator (Containerfile.dev) ──────────────────
@@ -164,7 +222,7 @@ run_gen() { YUBIOS_SYSFS="$FS/sys" YUBIOS_DEVFS="$FS/dev" run sh "$G" "$OUT" "$O
 
 @test "Containerfile.dev ships the generator instead of static ttyAMA0/ttyS0/ttyS2 getty links" {
   [ -f "$CFD" ] || skip "repo checkout not available"
-  ! grep -qE 'ln -sf \.\./serial-getty@\.service' "$CFD"
+  run ! grep -qE 'ln -sf \.\./serial-getty@\.service' "$CFD"
   grep -qF 'install -m 0755 /dev/stdin /usr/lib/systemd/system-generators/yubios-dev-serial-getty-generator' "$CFD"
   grep -qF 'test -x /usr/lib/systemd/system-generators/yubios-dev-serial-getty-generator' "$CFD"
   grep -qF '! test -e /usr/lib/systemd/system/getty.target.wants/serial-getty@ttyAMA0.service' "$CFD"
@@ -339,13 +397,13 @@ host_arch_board() {
   grep -qF 'CI_DB_CRT="$WORK_DIR/ci-db.crt"' "$FLASH_SH"
   grep -qF '/usr/lib/yubiOS/secureboot/db.crt > "$CI_DB_CRT"' "$FLASH_SH"
   grep -qF 'sudo sbverify --cert "$CI_DB_CRT" "$efi_file"' "$FLASH_SH"
-  ! grep -qF 'sbverify --cert "$MNT_DIR/boot/EFI/yubiOS/secureboot/db.crt"' "$FLASH_SH"
+  run ! grep -qF 'sbverify --cert "$MNT_DIR/boot/EFI/yubiOS/secureboot/db.crt"' "$FLASH_SH"
   grep -qF -- '--exclude="*.key"' "$FLASH_SH"
   grep -qF 'sudo tee "$MNT_DIR/boot/EFI/yubiOS/KEY_STAGING"' "$FLASH_SH"
   grep -qF 'owner-setup-mode: Secure Boot key material is still present on the ESP' "$FLASH_SH"
   grep -qF '[yubiOS] FLASH_IMAGE_CHANNEL=' "$FLASH_SH"
   # Nothing in the flash path names the CI private key any more.
-  ! grep -q 'ci-sb-db\.key' "$FLASH_SH"
+  run ! grep -q 'ci-sb-db\.key' "$FLASH_SH"
 }
 
 @test "build-board-sd-image.sh forces owner-setup-mode and refuses tag-only images" {
@@ -460,7 +518,7 @@ rewrite_fixture() { # $1 dir, $2 old digest hex, $3 policy-ready (0|1)
   grep -q "FEDORA_BOOTC_IMAGE: docker.io/0mniteck/build-cache@sha256:$new" "$R/.github/workflows/ci_fork_gnome-control-center.yml"
   grep -q "quay.io/fedora/fedora-bootc@sha256:$new" "$R/.github/workflows/other.yml"
   grep -q "FROM docker.io/0mniteck/build-cache@sha256:$new AS rootfs_prep" "$R/PINNED.md"
-  ! grep -q "$old" "$R/PINNED.md"
+  run ! grep -q "$old" "$R/PINNED.md"
 
   # A second run with an unchanged digest keeps the mirror pin.
   (cd "$R" && NEW_DIGEST="sha256:$new" OLD_DIGEST="sha256:$new" MIRROR_VERIFIED=true bash "$BATS_TEST_TMPDIR/rewrite.sh")
@@ -516,8 +574,8 @@ STUB
   [ "$status" -eq 0 ]
   grep -qx '0mniteck/build-cache/tags/buildkit-cache-1' "$STUB_LOG"
   grep -qx '0mniteck/yubios/tags/dev' "$STUB_LOG"
-  ! grep -q 'fedora-bootc-45' "$STUB_LOG"
   [[ "$output" == *"preserved 0mniteck/build-cache:fedora-bootc-45-ef0ad1997328"* ]]
+  run ! grep -q 'fedora-bootc-45' "$STUB_LOG"
   grep -qF '| build-cache | 2 | 1 | 1 |' "$BATS_TEST_TMPDIR/summary.md"
 }
 

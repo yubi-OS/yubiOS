@@ -90,9 +90,9 @@ The rk3588 OTP rollback ceremony (IRREVERSIBLE per chip; this helper wrote nothi
 TXT
 }
 
-cmd="${1:-}"
+subcmd="${1:-}"
 [[ $# -gt 0 ]] && shift
-case "$cmd" in
+case "$subcmd" in
   status)
     case "${1:-}" in
       ''|--json) rc_status "${1:-}" ;;

@@ -340,6 +340,8 @@ RUN ln -sf /usr/lib/yubiOS/enroll.sh              /usr/bin/yubiOS-enroll       &
     ln -sf /usr/lib/yubiOS/yubios-upgrade.sh        /usr/bin/yubiOS-upgrade && \
     ln -sf /usr/lib/yubiOS/rollback-counter.sh      /usr/bin/yubiOS-rollback-counter && \
     ln -sf /usr/lib/yubiOS/usr-txn.sh               /usr/bin/yubiOS-usr-txn && \
+    ln -sf /usr/lib/yubiOS/boot-health.sh           /usr/bin/yubiOS-boot-health && \
+    ln -sf /usr/lib/yubiOS/bootcount-finalize.sh    /usr/bin/yubiOS-bootcount-finalize && \
     if [ ! -e /usr/lib64/libykcs11.so ] && [ -e /usr/lib64/libykcs11.so.2 ]; then \
       ln -sf libykcs11.so.2 /usr/lib64/libykcs11.so; \
     fi
@@ -399,6 +401,8 @@ RUN systemctl preset-all && \
     systemctl enable auditd.service && \
     ln -sf ../yubiOS-verify-sb-lockdown.service /usr/lib/systemd/system/multi-user.target.wants/yubiOS-verify-sb-lockdown.service && \
     ln -sf ../yubiOS-rotpk-preflight.service /usr/lib/systemd/system/multi-user.target.wants/yubiOS-rotpk-preflight.service && \
+    ln -sf ../yubiOS-boot-health.service /usr/lib/systemd/system/multi-user.target.wants/yubiOS-boot-health.service && \
+    ln -sf ../yubiOS-bootcount-finalize.service /usr/lib/systemd/system/multi-user.target.wants/yubiOS-bootcount-finalize.service && \
     mkdir -p /usr/lib/systemd/user/default.target.wants && \
     ln -sf ../yubiOS-ssh-stub-import.service /usr/lib/systemd/user/default.target.wants/yubiOS-ssh-stub-import.service && \
     rm -f /etc/systemd/system/yubios-uki-install.service && \
@@ -416,6 +420,23 @@ RUN systemctl preset-all && \
     systemctl enable gdm.service && \
     systemctl set-default graphical.target && \
     rm -f /etc/machine-id /var/lib/systemd/random-seed
+
+# ── ADR-039: boot counting, health gate, panic reboot and hardware watchdog ──
+# COPY usr/ above lands the scripts, units, the systemd-bless-boot ESP drop-in and
+# system.conf.d/yubiOS-watchdog.conf; preset-all plus the static wants links above
+# enable both units. Fail the build if any piece is missing or the guard rails broke.
+RUN test -x /usr/lib/yubiOS/boot-health.sh && \
+    test -x /usr/lib/yubiOS/bootcount-finalize.sh && \
+    test -L /usr/bin/yubiOS-boot-health && \
+    test -L /usr/bin/yubiOS-bootcount-finalize && \
+    test -L /usr/lib/systemd/system/multi-user.target.wants/yubiOS-boot-health.service && \
+    test -L /usr/lib/systemd/system/multi-user.target.wants/yubiOS-bootcount-finalize.service && \
+    grep -qx 'Environment=SYSTEMD_ESP_PATH=/run/yubiOS/efi' /usr/lib/systemd/system/systemd-bless-boot.service.d/yubiOS-esp.conf && \
+    grep -qx 'RuntimeWatchdogSec=30s' /usr/lib/systemd/system.conf.d/yubiOS-watchdog.conf && \
+    grep -Fq '"panic=10",' /usr/lib/bootc/kargs.d/50-yubiOS.toml && \
+    ! grep -qx 'blacklist dw_wdt' /usr/lib/modprobe.d/yubiOS-rockchip.conf && \
+    ! grep -Eq '^Before=.*(gdm|display-manager)' /usr/lib/systemd/system/yubiOS-boot-health.service && \
+    ! test -e /usr/lib/systemd/system/gdm.service.d/yubiOS-boot-health.conf
 
 # ── PAM: initialise u2f_keys file (populated by yubiOS-enroll-pam) ───────
 RUN mkdir -p /etc/yubico && touch /etc/yubico/u2f_keys && chmod 600 /etc/yubico/u2f_keys

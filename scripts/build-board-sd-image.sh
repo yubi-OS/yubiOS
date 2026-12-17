@@ -28,7 +28,7 @@ set -euo pipefail
 die() { printf '::error::[build-board-sd-image] %s\n' "$*" >&2; exit 1; }
 log() { printf '=== [build-board-sd-image] %s ===\n' "$*"; }
 
-BOARD="" IMAGE="" OUT="dist" SIZE_MIB="${YUBIOS_IMAGE_SIZE_MIB:-8720}"
+BOARD="" IMAGE="" OUT="dist" SIZE_MIB="${YUBIOS_IMAGE_SIZE_MIB:-16928}"
 while [ $# -gt 0 ]; do
   case "$1" in
     --board) BOARD="${2:-}"; shift 2 ;;
@@ -48,8 +48,9 @@ esac
 printf '%s\n' "${IMAGE##*@sha256:}" | grep -Eqx '[0-9a-f]{64}' \
   || die "--image digest must be 64 lowercase hex characters, got '${IMAGE##*@sha256:}'"
 case "$SIZE_MIB" in ''|*[!0-9]*) die "--size-mib must be an integer" ;; esac
-# flash-device-e2e.sh layout: first-lba 32768 (16 MiB) + 512 MiB ESP + 8 GiB root + GPT backup.
-[ "$SIZE_MIB" -ge 8720 ] || die "--size-mib must be >= 8720 (16 + 512 + 8192 MiB plus the backup GPT)"
+# flash-device-e2e.sh layout: first-lba 32768 (16 MiB) + 512 MiB ESP + 16 GiB root + GPT backup.
+# The default (16928 MiB) adds 15 MiB of slack past the 16913 MiB floor.
+[ "$SIZE_MIB" -ge 16913 ] || die "--size-mib must be >= 16913 (16 + 512 + 16384 MiB plus the backup GPT)"
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$HERE/.." && pwd)"
