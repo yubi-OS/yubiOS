@@ -43,6 +43,21 @@ on:
         type: string
         required: false
         default: ''
+      huk_otp_ceremony:
+        description: 'ONE-TIME rk3588 HUK ceremony build (ADR-038). Lets OP-TEE fuse a TRNG HUK into blank OTP words 0x104..0x107 (IRREVERSIBLE per chip). Off: a blank HUK stays blank and secure storage reports unavailable. Disables publish and Docker push.'
+        type: boolean
+        required: false
+        default: false
+      rollback_otp_target:
+        description: 'rk3588 anti-rollback ceremony (ADR-038). Target index 1..64 for OTP words 0x54..0x55; 0 (default) means read-only. Plan it first with yubiOS-rollback-counter plan. Disables publish and Docker push.'
+        type: string
+        required: false
+        default: '0'
+      rollback_otp_commit:
+        description: 'With rollback_otp_target > 0: actually fuse the unary bits (IRREVERSIBLE). False (default) builds the same ceremony in simulation, which only logs the plan.'
+        type: boolean
+        required: false
+        default: false
       ci_callback:
         description: 'Internal: call back to ci.yml when this workflow finishes.'
         required: false
@@ -101,7 +116,7 @@ permissions:
 env:
   BUILDKIT_IMAGE: docker.io/moby/buildkit:v0.35.0@sha256:aa632b921ef07411d2cb77292cd34213d4f7b384001d6fceef1e1f25bf9752bb # v0.35.0
   TFA_REF: da738d5eae93af342fdc4995dd3c05acb4c9d757 # release ref; see PINNED.md
-  OPTEE_OS_REF: 462e8e6793b988c5b3d2b815b17d091012ceffd7 # release-descendant ref; see PINNED.md
+  OPTEE_OS_REF: 632e997f7d6fbf7321283418c50d1bd1100f2ea5 # release-descendant ref (yubios HEAD, ADR-038 yubi-OS/optee_os#2); see PINNED.md
   OPTEE_FTPM_REF: b78d47800ca1a162f860c031cf1bf2bb0ed6cfbf # release-descendant ref; see PINNED.md
   UBOOT_REF: 8e7b49c78689957d3ee8eb217d7bdadad3026bd9 # release-descendant ref; see PINNED.md
   EDK2_REF: b7a715f7c03c45c6b4575bf88596bfd79658b8ce # compatible release ref; see PINNED.md
@@ -694,6 +709,9 @@ jobs:
           OPTEE_FLAVOR: ${{ matrix.optee_flavor }}
           FTPM_NV_INPUT: ${{ inputs.ftpm_nv }}
           RPMB_WRITE_KEY_CID_INPUT: ${{ inputs.rpmb_write_key_cid }}
+          HUK_OTP_CEREMONY_INPUT: ${{ inputs.huk_otp_ceremony }}
+          ROLLBACK_OTP_TARGET_INPUT: ${{ inputs.rollback_otp_target }}
+          ROLLBACK_OTP_COMMIT_INPUT: ${{ inputs.rollback_otp_commit }}
         run: |
           set -euo pipefail
           ftpm_nv="${FTPM_NV_INPUT:-volatile}"
@@ -706,11 +724,46 @@ jobs:
           # vexpress platform fall back to the weak zero stub in
           # core/kernel/otp_stubs.c; rk3588/rk3568 read OTP and auto-fuse a
           # random HUK on first boot when the OTP words are blank.
+          # ADR-038: rk3588 fuses a blank HUK only in the attended HUK ceremony
+          # build. huk_source keeps its name for the OTP-backed HUK class.
           case "$OPTEE_FLAVOR" in
-            rk3588|rk3568) huk_source=otp-autoprovisioned; otp_huk_autofuse=yes ;;
+            rk3588) huk_source=otp-autoprovisioned; otp_huk_autofuse=no ;;
+            rk3568) huk_source=otp-autoprovisioned; otp_huk_autofuse=yes ;;
             *) huk_source=zero-stub; otp_huk_autofuse=no ;;
           esac
           ceremony_only=false
+          huk_autofuse_cfg=n
+          if [ "${HUK_OTP_CEREMONY_INPUT:-false}" = "true" ]; then
+            if [ "$OPTEE_FLAVOR" != "rk3588" ]; then
+              echo "::notice::huk_otp_ceremony applies to rk3588 only; ${OPTEE_FLAVOR:-qemu} is unchanged."
+            else
+              huk_autofuse_cfg=y
+              otp_huk_autofuse=ceremony
+              ceremony_only=true
+              echo "::warning title=HUK OTP ceremony build::OP-TEE may fuse a TRNG HUK into blank OTP words 0x104..0x107. Publish and push are disabled."
+            fi
+          fi
+          rollback_target="${ROLLBACK_OTP_TARGET_INPUT:-0}"
+          if ! [[ "$rollback_target" =~ ^[0-9]{1,2}$ ]] || [ "$((10#$rollback_target))" -gt 64 ]; then
+            echo "::error::rollback_otp_target must be an integer 0..64"
+            exit 1
+          fi
+          rollback_target="$((10#$rollback_target))"
+          rollback_sim=y
+          if [ "$rollback_target" -gt 0 ]; then
+            if [ "$OPTEE_FLAVOR" != "rk3588" ]; then
+              echo "::notice::rollback_otp_target applies to rk3588 only; ${OPTEE_FLAVOR:-qemu} stays read-only."
+              rollback_target=0
+            else
+              ceremony_only=true
+              if [ "${ROLLBACK_OTP_COMMIT_INPUT:-false}" = "true" ]; then
+                rollback_sim=n
+                echo "::warning title=Rollback OTP ceremony build::OP-TEE fuses OTP words 0x54..0x55 up to index ${rollback_target}. IRREVERSIBLE. Publish and push are disabled."
+              else
+                echo "::notice title=Rollback OTP rehearsal::target ${rollback_target} in simulation; OP-TEE logs the plan and fuses nothing."
+              fi
+            fi
+          fi
           if [ -n "$cid" ]; then
             ceremony_only=true
             if ! [[ "$cid" =~ ^[0-9A-Fa-f]{32}$ ]]; then
@@ -750,6 +803,9 @@ jobs:
             echo "RPMB_WRITE_KEY_CID=${rpmb_write_key_cid}"
             echo "HUK_SOURCE=${huk_source}"
             echo "OTP_HUK_AUTOFUSE=${otp_huk_autofuse}"
+            echo "HUK_AUTOFUSE_CFG=${huk_autofuse_cfg}"
+            echo "ROLLBACK_OTP_TARGET=${rollback_target}"
+            echo "ROLLBACK_OTP_SIMULATION=${rollback_sim}"
             echo "RPMB_CEREMONY_ONLY=${ceremony_only}"
           } >> "$GITHUB_ENV"
 
@@ -782,6 +838,10 @@ jobs:
               CFG_ROCKCHIP_OTP=y
               CFG_RK_SECURE_BOOT=y
               CFG_RK_SECURE_BOOT_SIMULATION="$OTP_FUSE_SIMULATION"
+              CFG_YUBIOS_RK_HUK_AUTOFUSE="${HUK_AUTOFUSE_CFG:-n}"
+              CFG_YUBIOS_RK_ROLLBACK=y
+              CFG_YUBIOS_RK_ROLLBACK_TARGET="${ROLLBACK_OTP_TARGET:-0}"
+              CFG_YUBIOS_RK_ROLLBACK_SIMULATION="${ROLLBACK_OTP_SIMULATION:-y}"
             )
           elif [ "$OPTEE_FLAVOR" = "rk3399" ]; then
             optee_cfg_insecure=y
@@ -892,6 +952,10 @@ jobs:
               CFG_ROCKCHIP_OTP=y
               CFG_RK_SECURE_BOOT=y
               CFG_RK_SECURE_BOOT_SIMULATION="$OTP_FUSE_SIMULATION"
+              CFG_YUBIOS_RK_HUK_AUTOFUSE="${HUK_AUTOFUSE_CFG:-n}"
+              CFG_YUBIOS_RK_ROLLBACK=y
+              CFG_YUBIOS_RK_ROLLBACK_TARGET="${ROLLBACK_OTP_TARGET:-0}"
+              CFG_YUBIOS_RK_ROLLBACK_SIMULATION="${ROLLBACK_OTP_SIMULATION:-y}"
             )
           elif [ "$OPTEE_FLAVOR" = "rk3399" ]; then
             optee_args+=(
@@ -971,7 +1035,19 @@ jobs:
           else
             grep -Fqx "#define CFG_RPMB_WRITE_KEY_CID \"${RPMB_WRITE_KEY_CID}\"" "$conf_h"
           fi
-          grep -E '^(#define|/\*) ?CFG_RPMB_(TESTKEY|WRITE_KEY)' "$conf_h" || true
+          if [ "$OPTEE_FLAVOR" = "rk3588" ]; then
+            # ADR-038: no automatic OTP programming outside a ceremony build.
+            if [ "${HUK_AUTOFUSE_CFG:-n}" != "y" ] && grep -Eq '^#define CFG_YUBIOS_RK_HUK_AUTOFUSE 1' "$conf_h"; then
+              echo "::error::CFG_YUBIOS_RK_HUK_AUTOFUSE=y found in ${conf_h} outside the HUK ceremony build"
+              exit 1
+            fi
+            if [ "${ROLLBACK_OTP_SIMULATION:-y}" = "y" ] && ! grep -Eq '^#define CFG_YUBIOS_RK_ROLLBACK_SIMULATION 1' "$conf_h"; then
+              echo "::error::CFG_YUBIOS_RK_ROLLBACK_SIMULATION is off in ${conf_h} without rollback_otp_commit"
+              exit 1
+            fi
+            grep -Fqx "#define CFG_YUBIOS_RK_ROLLBACK_TARGET ${ROLLBACK_OTP_TARGET:-0}" "$conf_h"
+          fi
+          grep -E '^(#define|/\*) ?CFG_(RPMB_(TESTKEY|WRITE_KEY)|YUBIOS_RK_)' "$conf_h" || true
           echo "OP-TEE RPMB policy OK: rpmb_write_key=${RPMB_WRITE_KEY:-n} rpmb_testkey=n ftpm_nv=${FTPM_NV:-volatile} huk_source=${HUK_SOURCE:-unknown}"
 
       - name: Build TF-A trusted firmware
@@ -1243,6 +1319,8 @@ jobs:
             echo "ftpm_nv=${FTPM_NV:-volatile}"
             echo "huk_source=${HUK_SOURCE:-unknown}"
             echo "otp_huk_autofuse=${OTP_HUK_AUTOFUSE:-unknown}"
+            echo "rollback_otp_target=${ROLLBACK_OTP_TARGET:-0}"
+            echo "rollback_otp_simulation=${ROLLBACK_OTP_SIMULATION:-y}"
             if [ "$BUILD_KIND" = "rockchip" ]; then
               echo "uboot_rk_sdhci_patch_sha256=$(sha256sum firmware/u-boot/0003-mmc-rockchip_sdhci-keep-sdhci-divider-on-rk3399.patch | cut -d' ' -f1)"
               echo "uboot_boot_order=mmc 1:1 > mmc 0:1 > mmc 2:1 yubiOS ESP, then bootefi bootmgr"
@@ -1281,7 +1359,7 @@ jobs:
             rk-tpl-required.txt
             firmware-manifest.txt
           if-no-files-found: warn
-          retention-days: ${{ inputs.rpmb_write_key_cid != '' && 1 || 7 }}
+          retention-days: ${{ (inputs.rpmb_write_key_cid != '' || inputs.huk_otp_ceremony || inputs.rollback_otp_target != '0') && 1 || 7 }}
 
   firmware-reproducibility:
     name: Stage 2 proof - ${{ matrix.board }} unsigned components (arm64)
@@ -1550,7 +1628,7 @@ jobs:
   firmware-publish:
     name: Stage 4 - Publish firmware bundle (${{ matrix.board }})
     needs: qemu
-    if: github.event_name == 'workflow_dispatch' && inputs.Docker_push == true && inputs.rpmb_write_key_cid == ''
+    if: github.event_name == 'workflow_dispatch' && inputs.Docker_push == true && inputs.rpmb_write_key_cid == '' && !inputs.huk_otp_ceremony && inputs.rollback_otp_target == '0'
     runs-on: ubuntu-26.04
     container:
       options: --privileged
