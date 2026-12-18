@@ -31,6 +31,7 @@ on:
       - 'papers/data/rbf-field/reachability/**'
       - 'papers/data/rbf-field/adaptive/**'
       - 'papers/data/rbf-field/fusion/**'
+      - 'papers/data/rbf-field/switch/**'
       - 'papers/data/rbf-field/MATH.md'
       - 'papers/data/rbf-field/ratios-review/checkpoint/**'
 permissions:
@@ -177,3 +178,20 @@ jobs:
           path: ${{ runner.temp }}/q30/
           if-no-files-found: error
           retention-days: 30
+  switch:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Refit Q31 within families and replay both frozen panels offline
+        shell: bash
+        run: |
+          set -euo pipefail
+          node tools/rbf-field/switch-tests.mjs
+          node tools/rbf-field/switch-run.mjs check original
+          node tools/rbf-field/switch-run.mjs check reverse
+          node tools/rbf-field/switch-score.mjs check
+          node tools/rbf-field/adaptive-run.mjs example "$RUNNER_TEMP/q31.json"
+          node tools/rbf-field/switch-run.mjs request original "$RUNNER_TEMP/q31.json"
