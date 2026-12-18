@@ -30,6 +30,7 @@ on:
       - 'papers/data/rbf-field/transitions/**'
       - 'papers/data/rbf-field/reachability/**'
       - 'papers/data/rbf-field/adaptive/**'
+      - 'papers/data/rbf-field/fusion/**'
       - 'papers/data/rbf-field/MATH.md'
       - 'papers/data/rbf-field/ratios-review/checkpoint/**'
 permissions:
@@ -131,5 +132,48 @@ jobs:
         with:
           name: Q29-adaptive-stopping
           path: ${{ runner.temp }}/q29/
+          if-no-files-found: error
+          retention-days: 30
+
+  fusion:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Extract the Q30 reader, frozen traces and reference inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/q30"
+          mkdir -p "$out"
+          git archive HEAD -- LICENSE tools/rbf-field/{fusion*.mjs,FUSION.md,adaptive*.mjs} \
+            papers/data/rbf-field/{fusion,MATH.md,DATAFLOW.md,SOURCES.md,QUESTION-AUDIT.md} \
+            papers/data/rbf-field/repair/{LICENSE.md,occupations.json,receipt.json,vectors.f32} \
+            papers/data/rbf-field/transitions/{LICENSE.md,skills.json,receipt.json} \
+            papers/data/rbf-field/reachability/{LICENSE.md,PAIRED.md,paired.json} \
+            papers/data/rbf-field/adaptive/{PLAN.md,REPORT.md,results.json,*-primary.json} | tar -xf - -C "$out"
+      - name: Verify fusion decisions, matched budgets and grouped intervals offline
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/q30"
+          node tools/rbf-field/fusion-tests.mjs
+          node tools/rbf-field/fusion-run.mjs check original
+          node tools/rbf-field/fusion-run.mjs check reverse
+          node tools/rbf-field/fusion-score.mjs check
+          node tools/rbf-field/fusion-diagnostic.mjs check
+          node tools/rbf-field/fusion-view.mjs review.html
+          if command -v google-chrome >/dev/null; then
+            google-chrome --headless --disable-gpu --dump-dom "file://$out/review.html" > "$RUNNER_TEMP/q30-dom.html"
+            grep -Fq 'Start 49 → Final 51' "$RUNNER_TEMP/q30-dom.html"
+          fi
+          node tools/rbf-field/adaptive-run.mjs example nannies.json
+          node tools/rbf-field/fusion-run.mjs request nannies.json sphere
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Q30-fusion
+          path: ${{ runner.temp }}/q30/
           if-no-files-found: error
           retention-days: 30
