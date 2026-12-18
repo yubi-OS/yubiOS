@@ -99,6 +99,16 @@ flowchart TD
   D29 --> F29["Join labels and Q28 bounds for evaluation only"]
   F29 --> P29["Recheck reachability with paired answers and purchased fields"]
   P29 --> E
+  A29 --> A30["Q30 · Forecast each bit from pairs and reference profiles"]
+  A30 --> B30["Fuse rates and compare a single check with its price"]
+  B30 -->|Pays| C30["Verify one answer and update both forecasts"]
+  B30 -->|No profitable single| D30["Try a contingent plan up to depth three"]
+  D30 -->|Pays| G30["Follow verified branches to a leaf"]
+  G30 --> A30
+  C30 --> A30
+  D30 -->|Stop| F30["Freeze class and trace before scoring"]
+  A30 -->|Cap| F30
+  F30 --> E
 ```
 
 [Mathematics of recognition](MATH.md) · [Question-by-question evidence](QUESTION-AUDIT.md) · [Run the Q17 review tool](../../../tools/rbf-field/ROUTING.md)
@@ -506,3 +516,13 @@ On 430 original titles the one-step rule reached 307 correct with 603 answers, t
 [Math](MATH.md#adaptive-stopping) · [Study](adaptive/REPORT.md) · [Offline reader](../../../tools/rbf-field/ADAPTIVE.md) · [Paths](adaptive/review.html)
 
 **Follow-up on the same 430 titles.** Re-solving Q28 under the Q29 paired likelihood gives 421 reachable titles without a cap and 419 at 22 answers. Two titles enter and two leave the capped set. Long search bought enough fields in count for 113 of the 151 initial errors. Only 81 had a winning subset among those fields, 63 reached it along the actual sequence and 46 finished correct. For the original 14 mixed-only errors, none of the three rules bought a winning subset. Reconsidering past predictions alone cannot recover those cases. [Paired audit](reachability/PAIRED.md) · [Derivation](MATH.md#minimum-cost-with-paired-answers)
+
+### 30. Do the hyperspherical fusion references help the reader decide when to ask?
+
+The [three sources](SOURCES.md#hyperspherical-fusion) suggest testing complementary forecasts, geometric averaging and separate controls. Q30 combines **forecasts of an answer**. Each class uses one probability from paired fields and another from the reference occupations consistent with prior answers. The midpoint on the square-root probability circle supplies a single update. The full-width title vector stays unchanged.
+
+First test all remaining single fields. If none pays, compare stopping with contingent combinations on an eight-field shortlist. Follow the selected branches one bit at a time and reopen the menu after each plan. This is an [offline reader](../../../tools/point-map/ENDPOINTS.md#q30-local-reader).
+
+At 705 answers, spherical planning reached **308/430**, arithmetic 306 and Q29 one-step 309. At price .005, spherical planning tied Q29 one-step at 307 while using 1,552 additional answers. Among 160 titles with no immediate single-field gain, the policy asked on 43, repaired one and harmed two. The planned utility tests failed. The earlier 419/430 limit belongs to a paired hindsight calculation. Q30 has a different update and no measured oracle ceiling.
+
+[Equations](MATH.md#conditional-fusion) · [Protocol](fusion/PLAN.md) · [Study](fusion/REPORT.md) · [Scores](fusion/results.json) · [Reader and replay](../../../tools/rbf-field/FUSION.md)

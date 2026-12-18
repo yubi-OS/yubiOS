@@ -685,6 +685,10 @@ The [recognition experiments](../../papers/data/rbf-field/DATAFLOW.md#where-the-
 
 Both readers interpret true as occupational importance at least 3. Neither accepts a target class or a minimum-cost solution. For reproducibility use the archived inputs. The map route above chunks and aggregates documents. A matching vector width alone cannot establish equivalence to a direct title embedding. The [paired audit](../../papers/data/rbf-field/reachability/PAIRED.md) is an offline evaluation with access to recorded labels.
 
+#### Q30 local reader
+
+Run `node tools/rbf-field/fusion-run.mjs request ITEM.json sphere` from the repository root. Use the Q29 CLS input and verified ordered history described above. The [reader](../rbf-field/FUSION.md) returns `stop`, `one` or `combination`, the current group, paid count and next question. A contingent plan specifies possible follow-ups. Submit only the requested answer, never hypothetical ones. A plan leaf triggers a new decision and a null question ends the session. The price is .005 per answer, capped at 22. The shared 705-check queue is an offline evaluation. No HTTP route or production binding was added. [Results and limits](../../papers/data/rbf-field/fusion/REPORT.md)
+
 ### Outcome Ledger (append-only pre-registration)
 
 The typed, append-only home for every predicted-vs-realized comparison the wayfinder ever reported in prose. A row separates the prediction (frozen before the check) from the decision outcome (the independent verifier's verdict: pending / kept / reverted / declined / abstained / neutral). Corrections are new rows with supersedes - both stay visible; GET returns a contingency of counts, never a rate.

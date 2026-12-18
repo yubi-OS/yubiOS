@@ -1,4 +1,4 @@
-# Mathematics of recognition · Q1–Q29
+# Mathematics of recognition · Q1–Q30
 
 This is a consolidated derivation of the mathematical advances in [DATAFLOW](DATAFLOW.md) and the [question audit](QUESTION-AUDIT.md). Each question pairs the operation with its test. The equations use consistent notation across experiments. The numerical results refer to the specific banks linked below. They are not universal constants. [Q25](calibration/REPORT.md) and [Q26](repair/REPORT.md) compare expected and realized gains. Extend this record with each new numbered question, including the derivation, conditions, empirical limits and replay links.
 
@@ -14,6 +14,7 @@ This is a consolidated derivation of the mathematical advances in [DATAFLOW](DAT
 | [27](#transitions) | Destination law and one-answer ceiling | Whether class movement repairs recognition |
 | [28](#reachability) | Minimum answer sets and signed interaction degrees | Whether the highest-ranked set improves net recognition |
 | [29](#adaptive-stopping) | Value of buying another answer | Whether deeper planning improves realized utility |
+| [30](#conditional-fusion) | Conditional fusion and contingent purchases | Whether geometric averaging improves utility |
 
 ## Common notation and the five papers
 
@@ -553,6 +554,43 @@ Each candidate gives a feasible model value. The long search compares these with
 **Measurement.** At $\lambda=.005$ the original split gives $300-.005(2229)=288.855$ for long search and $307-.005(603)=303.985$ for one step. The paired difference is −15.130 correct-equivalent units (95% group bootstrap −27.553 to −2.972). A correct prefix followed by a wrong terminal label is a lost repair only if the original prediction was wrong. Long search lost 17 of 63 such opportunities. Selecting a historical prefix by its true label would leak the answer.
 
 [Plan](adaptive/PLAN.md) · [Findings](adaptive/REPORT.md) · [Scores](adaptive/results.json) · [Policy](../../../tools/rbf-field/adaptive.mjs)
+
+## Conditional fusion
+
+### Q30. Does spherical averaging improve adaptive recognition?
+
+Keep the Q29 title prior and paired conditional rate $a_{cj}(s)$. For a second forecast, each reference $i$ in class $c$ gives field $j$ the rate $t_{ij}=0.8z_{ij}+0.2r_{cj}$ with $r_{cj}$ the Q28 smoothed marginal. Begin with uniform profile weights within each class. At state $s$ with purchased answers $z_S$,
+
+$$
+w_{i|c}(s)\propto \prod_{j\in S}t_{ij}^{z_j}(1-t_{ij})^{1-z_j},\qquad
+b_{cj}(s)=\sum_{i\in R_c}w_{i|c}(s)t_{ij},\qquad
+\sum_{i\in R_c}w_{i|c}(s)=1.
+$$
+
+This mixture lets any purchased answer change the forecast of another through the reference profiles. Both forecasts use the same references. Multiplying them as independent measurements would count shared evidence twice.
+
+**Where fusion acts.** The title is on $S^{1023}$ and square-root class mass on $S^{21}$. For each candidate question and class the two answer forecasts lie on a third sphere, the positive arc of $S^1$. Put $v(r)=(\sqrt{1-r},\sqrt r)$ and $\theta_r=\arcsin\sqrt r$. The fused yes probability is
+
+$$
+f(a,b)=\big[U(v(a)+v(b))\big]_2^2
+=\sin^2\!\left(\frac{\theta_a+\theta_b}{2}\right).
+$$
+
+The sum of the two unit vectors is $2\cos((\theta_a-\theta_b)/2)$ times the midpoint unit vector. The factor is positive on this arc. This proves the identity, symmetry, $f(a,a)=a$ and $f(1-a,1-b)=1-f(a,b)$. The arithmetic control uses $(a+b)/2$. These are explicit alternatives inspired by the [fusion studies](SOURCES.md#hyperspherical-fusion).
+
+Use $f$ as the yes rate in the Q29 branch probabilities and class update. The paired and profile states each condition on the verified bit by their own laws. In general, successive fused rates need not define the same joint likelihood in both orders. Q28's unordered subset optimum and its order-independent Walsh calculation cannot simply be transferred to this sequential policy.
+
+**Action rule.** For price $\lambda=.005$, try the highest single gain $g_j$ first. Buy if it exceeds price by more than $10^{-12}$. Otherwise rank unused fields by
+
+$$
+I_j=H_2\!\left(\sum_c p_c f_{cj}\right)-\sum_c p_c H_2(f_{cj}),
+$$
+
+where $H_2$ is binary entropy in bits. Freeze the top eight (or all remaining if fewer) for this plan. Apply the Q29 stopping recursion on that menu with horizon $\min(3,22-|S|)$. Each branch may stop. If the root continues, execute the selected branches until a leaf, then reopen the menu. Stop at the cap or if the root offers no improvement. The recursion is exact on the frozen shortlist. The single-first priority, horizon and shortlist restrict the set of plans searched.
+
+For the shared pool use zero price. A leaf costs zero and a question costs $D(s)=1+\sum_z q_j(z)D(s_{jz})$ in expectation through this plan. Rank active offers by $(V-M)/D$. A purchase updates that title and the 705th ends the queue. The priced and pooled rankings answer different questions.
+
+**Measurement.** Spherical planning tied Q29 one-step at 307 correct but cost 2,155 versus 603 checks. The utility difference was $-7.760$ and against arithmetic was $+0.665$. Neither paired interval excluded zero. [Plan](fusion/PLAN.md) · [Findings](fusion/REPORT.md) · [Scores](fusion/results.json) · [Policy](../../../tools/rbf-field/fusion.mjs)
 
 ## How to read a claim
 
