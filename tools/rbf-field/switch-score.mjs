@@ -97,16 +97,22 @@ function score(split,mode) {
   }
   for (const k of arms) votes[k].vsRaw = ci(delta[k])
   const counts = {repair:0,harm:0,other:0}, held = {...counts}
+  const stale = {...counts}, staleHeld = {...counts}, seen = new Set()
   for (const [i,seq] of actions.entries()) for (const [step,,take] of seq) {
     const a = step===1 ? init[i] : leaders[i][step-2].charCodeAt(arms.indexOf('full'))-65
     const b = paths[i][step-1][2]
     assert.notEqual(a,b)
     const type = truth[i]===b?'repair':truth[i]===a?'harm':'other'
+    if (step>1 && a!==paths[i][step-2][2]) {
+      seen.add(i)
+      stale[type]++
+      if (!take) staleHeld[type]++
+    }
     counts[type]++
     if (!take) held[type]++
   }
   return {n,families:families.length,base,checks,rawChanges:{repair,harm:eligible.length-repair,
-    other:events.length-eligible.length},diagnostic,votes,fullConflicts:counts,fullHeld:held}
+    other:events.length-eligible.length},diagnostic,votes,fullConflicts:counts,fullHeld:held,stale,staleHeld,staleTitles:seen.size}
 }
 const results = {}
 for (const split of ['original','reverse']) {

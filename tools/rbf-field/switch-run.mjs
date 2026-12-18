@@ -138,6 +138,11 @@ if (cmd==='request') {
     const run = simulate(data,answer,'sphere',mode==='pool')
     assert.deepEqual(run,q30[mode].sphere)
     result[mode] = replay(data,lens,models,run.paths,ids)
+    if (cmd==='check') {
+      // The reader uses the committed, rounded coefficients.
+      const served = replay(data,lens,load(path).models,run.paths,ids)
+      assert.deepEqual(served.leaders,result[mode].leaders)
+    }
   }
   if (split==='original') result.refresh = repeat(data,ids,lens,models,answer)
   // Remove platform-dependent last bits of fitted doubles.

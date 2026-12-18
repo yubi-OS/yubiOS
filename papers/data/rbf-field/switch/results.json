@@ -233,7 +233,18 @@
         "repair": 29,
         "harm": 42,
         "other": 60
-      }
+      },
+      "stale": {
+        "repair": 25,
+        "harm": 23,
+        "other": 43
+      },
+      "staleHeld": {
+        "repair": 2,
+        "harm": 4,
+        "other": 5
+      },
+      "staleTitles": 55
     },
     "pool": {
       "n": 430,
@@ -468,7 +479,18 @@
         "repair": 14,
         "harm": 10,
         "other": 22
-      }
+      },
+      "stale": {
+        "repair": 15,
+        "harm": 7,
+        "other": 16
+      },
+      "staleHeld": {
+        "repair": 2,
+        "harm": 2,
+        "other": 4
+      },
+      "staleTitles": 31
     }
   },
   "reverse": {
@@ -705,7 +727,18 @@
         "repair": 118,
         "harm": 98,
         "other": 164
-      }
+      },
+      "stale": {
+        "repair": 100,
+        "harm": 78,
+        "other": 137
+      },
+      "staleHeld": {
+        "repair": 85,
+        "harm": 62,
+        "other": 110
+      },
+      "staleTitles": 72
     },
     "pool": {
       "n": 442,
@@ -940,7 +973,18 @@
         "repair": 22,
         "harm": 22,
         "other": 52
-      }
+      },
+      "stale": {
+        "repair": 20,
+        "harm": 14,
+        "other": 41
+      },
+      "staleHeld": {
+        "repair": 15,
+        "harm": 10,
+        "other": 27
+      },
+      "staleTitles": 31
     }
   }
 }

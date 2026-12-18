@@ -6,7 +6,9 @@
 ## PART I — Lensing findings (consolidated)
 
 ### F1. The Möbius chart is already a lens (exact, not metaphor)
-φθ ∈ PSL(2,ℂ) with index profile n(z) = |φθ′(z)| is Leonhardt's optical conformal mapping (Science 312:1777, 2006; lens designs: Schmiele et al., PRA 81:033837, 2010). Every run to date freezes φθ at identity: the framework has been carrying an **unpowered lens**. Refining φθ = lens design in the literal optical sense.
+φθ ∈ PSL(2,ℂ) with index profile n(z) = |φθ′(z)| is Leonhardt's optical conformal mapping (Science 312:1777, 2006; lens designs: Schmiele et al., PRA 81:033837, 2010). The runs summarized here on August 13 used the identity chart, an **unpowered lens**. Refining φθ = lens design in the literal optical sense.
+
+**Later evidence.** [Paper III’s August 22 addendum](curved-corpus-unified-2026-08-22-v2.tex#L241-L258) optimized all six parameters for a spectral objective. [Paper IV](dimensional-focal-point-2026-11-10.tex#L166-L185) varied a single planar scale for packing. [Paper V](conserved-occupancy-2026-11-25.tex#L73-L79) moved the dilation to the full embedding sphere. [Q31](data/rbf-field/switch/REPORT.md#where-the-maps-belong) separates those uses and tests whether that last lens predicts which changes of class to accept. Its extra feature gave no gain in final accuracy over the adaptive gate.
 
 ### F2. The atom is a ray tracer (exact)
 The geodesic-only criterion is discrete Fermat's principle; the Φ(k) ladder is the eikonal S on coverage shells; Δ ≥ 0 = rays never move backward in optical path length. Snell's law is the corner condition of the same variational problem at an index discontinuity (Kalaba & Ueno 1974; Tyc 1997).
