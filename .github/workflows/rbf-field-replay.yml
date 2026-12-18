@@ -166,7 +166,7 @@ jobs:
           node tools/rbf-field/fusion-diagnostic.mjs check
           node tools/rbf-field/fusion-view.mjs review.html
           if command -v google-chrome >/dev/null; then
-            google-chrome --headless --disable-gpu --dump-dom "file://$out/review.html" > "$RUNNER_TEMP/q30-dom.html"
+            google-chrome --headless --disable-gpu --dump-dom "file://$PWD/review.html" > "$RUNNER_TEMP/q30-dom.html"
             grep -Fq 'Start 49 → Final 51' "$RUNNER_TEMP/q30-dom.html"
           fi
           node tools/rbf-field/adaptive-run.mjs example nannies.json
