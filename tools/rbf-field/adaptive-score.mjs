@@ -133,7 +133,9 @@ export function score(data,answer,traces,occupations,witnesses) {
   for (const k of pool) tally(k+'Matched',truncate(data,traces[k],matched),0)
   const utility = (k,i) => +(traces[k].final[i] === gold[i])-.005*traces[k].paths[i].length
   const comparison = interval(rows,gold.map((_,i) => utility('long',i)-utility('greedy',i)))
-  const mixedDetail = mixed?.map(i => ({id:i,title:rows[i][1],min:witnesses.find(w => w.id===i).cost,
+  // Only the original split has Q28 witnesses. Omit the absent key just as JSON does.
+  if (mixed === null) return {n:gold.length,comparison,metrics}
+  const mixedDetail = mixed.map(i => ({id:i,title:rows[i][1],min:witnesses.find(w => w.id===i).cost,
     initial:base[i],gold:gold[i],long:traces.long.final[i],length:traces.long.paths[i].length,
     iidLong:traces.iidLong.final[i],iidLength:traces.iidLong.paths[i].length}))
   return {n:gold.length,comparison,metrics,mixedDetail}
