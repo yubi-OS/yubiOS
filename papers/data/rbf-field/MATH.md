@@ -481,6 +481,36 @@ The separate net objective is $\sum_z\max_c p_c\prod_{j\in S}L_{jc}(z_j)-\max_c 
 [Protocol](reachability/PLAN.md) · [Results](reachability/REPORT.md) · [Curves](reachability/curves.json) · [Walsh implementation](../../../tools/rbf-field/reach_fourier.py)
 
 
+#### Fusion on the class sphere
+
+Where does the combination happen? The title stays at $x\in S^{1023}$. Write the 22 class probabilities in square-root coordinates $a_c=\sqrt{p_c}$. Then $\sum_c a_c^2=1$ and $a$ lies on the positive part of $S^{21}$. For a verified answer with likelihood vector $L_j$, the update is
+
+$$
+a'=U(a\odot\sqrt{L_j}),\qquad
+(a'_c)^2=\frac{p_c L_{jc}}{\sum_d p_d L_{jd}},\qquad
+2\log_2(a'_c/a'_d)=\log_2(p_c/p_d)+\log_2(L_{jc}/L_{jd}).
+$$
+
+Here $\odot$ denotes componentwise multiplication. Squaring recovers the original posterior. The sign of the reciprocal comparison is the side of the great sphere $a_c=a_d$. Its signed angular distance is $\arcsin((a_c-a_d)/\sqrt{2})$, since $(e_c-e_d)/\sqrt{2}$ is its unit normal. Winning requires the correct side against **all** rivals with the same tie rule. This identity gives a geometric interpretation of the existing update. It adds no training, lens or measured gain. Compare the [three feature fusion methods](SOURCES.md#hyperspherical-fusion).
+
+For [Nannies](reachability/REPORT.md#what-changed-for-one-title), the signed distance for 39 against 29 starts at $-15.68^\circ$. Science alone gives $-4.18^\circ$ and Systems Analysis alone gives $-7.64^\circ$. Both ratings below 3 give $+3.07^\circ$ and 39 wins across all 22 groups. The **log ratios** add. The angles do not.
+
+#### Minimum cost with paired answers
+
+The [Q29 model](#adaptive-stopping) partitions the fields into disjoint blocks. In a pair $B=\{j,k\}$ the legal nonempty choices $T$ are $\{j\},\{k\},B$. For each class use the marginal likelihood for a singleton and the joint likelihood for both, equivalently $L_{jc}(z_j)L_{kc}(z_k\mid z_j)$. The second factor must condition on the first answer. Products across blocks retain the square-root identity above.
+
+For a field menu $A$ let $\mathcal T_B$ consist of nonempty subsets of $A\cap B$. Use binary variables $b_{BT}$ with $\sum_{T\in\mathcal T_B} b_{BT}\le1$. All zero skips the block. Minimize
+
+$$
+\sum_{B,T}|T|b_{BT}
+\quad\text{subject to}\quad
+\log(p_c/p_d)+\sum_{B,T} b_{BT}
+\log\frac{P(z_T\mid c)}{P(z_T\mid d)}\ge0
+\quad(d\ne c).
+$$
+
+Every allowed subset has one block decomposition. Each feasible solution specifies an actual set of fields, with ties checked by replay. Restricting $A$ to the questions a policy bought gives a second hindsight bound. For an initial error, a correct final result implies a correct prefix, which implies a correct subset of purchased answers, which implies enough purchases to meet the unrestricted minimum. [Measured gaps and replay](reachability/PAIRED.md) quantify each implication. The gold class enters this audit only after the choices are fixed.
+
 ## Adaptive stopping
 
 ### Q29. When is another answer worth its cost?

@@ -1,6 +1,6 @@
 # The five-paper data flow, start to finish
 
-Each stage below is a typed map with the paper that defines it, the repository code that implements it, and the production route that serves it (routes from `tools/point-map/ENDPOINTS.md` and `AGENT.md`). Live results are from [live-schema-2026-11-30.json](live-schema-2026-11-30.json) (S), [live-onto-explorer-2026-11-30.json](live-onto-explorer-2026-11-30.json) (O) and [live-schema-hierarchy-2026-11-30.json](live-schema-hierarchy-2026-11-30.json) (H). The RBF mathematics is in [RBF.md](RBF.md).
+Each stage below is a typed map with the paper that defines it, the repository code that implements it, and the production route that serves it (routes from [the point-map endpoint reference](../../../tools/point-map/ENDPOINTS.md) and `AGENT.md`). Live results are from [live-schema-2026-11-30.json](live-schema-2026-11-30.json) (S), [live-onto-explorer-2026-11-30.json](live-onto-explorer-2026-11-30.json) (O) and [live-schema-hierarchy-2026-11-30.json](live-schema-hierarchy-2026-11-30.json) (H). The RBF mathematics is in [RBF.md](RBF.md).
 
 ```mermaid
 flowchart TD
@@ -89,13 +89,16 @@ flowchart TD
   R27 --> H28["Minimize recorded checks per destination in hindsight"]
   V28 --> T28["Compare repairs and harms with reachability limits"]
   H28 --> T28
-  T28 --> A29["Q29 · Fit reference answer blocks and class priors"]
+  S1 --> A29["Q29 · Fit blocks on references and compute title priors"]
+  T28 --> E
+  H28 --> F29
   A29 --> B29["Compare stopping with priced plans"]
   B29 -->|Ask| C29["Observe one verified field and update class mass"]
   C29 --> B29
   B29 -->|Stop or cap| D29["Lock terminal class and trace"]
   D29 --> F29["Join labels and Q28 bounds for evaluation only"]
-  F29 --> E
+  F29 --> P29["Recheck reachability with paired answers and purchased fields"]
+  P29 --> E
 ```
 
 [Mathematics of recognition](MATH.md) · [Question-by-question evidence](QUESTION-AUDIT.md) · [Run the Q17 review tool](../../../tools/rbf-field/ROUTING.md)
@@ -107,7 +110,7 @@ The route column identifies deployment counterparts. Research replay uses the lo
 | Stage | Map | Defined in | Code | Route |
 |---|---|---|---|---|
 | **S0 Acquire** | source → $(\mathrm{id}_i,\ \mathrm{text}_i)$ plus labels $y_i$ kept outside the payload, with SHA-256 provenance | II (membership condition), V, PR #340 protocol | `ontology-field/prepare.py`, `multimodal-occupancy/prepare.py`, `rbf-field/sources.mjs` | — |
-| **S1 Embed** | $\mathrm{text}\mapsto x=e/\lVert e\rVert\in S^{1023}$, $e$ = BGE-M3 CLS. Legacy path: section scoring → $c\in\{0,1\}^9$ | I §4 (coverage), IV (map #598), V | `ontology-field/acquire.py`, `occupancy/reembed.py`, `rbf-field/run.mjs` | `POST /api/jev/map/embed` |
+| **S1 Embed** | $\mathrm{text}\mapsto x=e/\lVert e\rVert\in S^{1023}$, $e$ = BGE-M3 CLS. Legacy path: section scoring → $c\in\{0,1\}^9$ | I §4 (coverage), IV (map #598), V | `ontology-field/acquire.py`, `occupancy/reembed.py`, `rbf-field/run.mjs` | Direct Workers AI for Q28. [`POST /api/jev/map/embed`](../../../tools/point-map/ENDPOINTS.md#q28-and-q29-research-inputs) uses a different preprocessing contract. |
 | **S2 Frame** | references $R$ → $(\mu, A_d, \theta, \texttt{frame\_id})$; rule R0: frozen top-$d$ PCA, $b_{ij}=[s_{ij}>\theta_j]$ | IV §3 | `point-map/pointmap.js` `buildFrame` | `POST /api/jev/map` |
 | **S3 Focus** | prefix ladder $N_d$, gains $\Delta D_0(d)$, $n^\star=\max\{n:\Delta D_0(n')\ge\tfrac12\ \forall n'\le n\}$; refreeze at $d=n^\star$; $d_{\rm focus}$ from $\hat r=2/V_2\le5$; structure $z$ vs curveball at the same prefix | IV §4, §7; `FocalBounds.lean` | `point-map/lib/focal-point.mjs` | `POST /api/jev/map/focal` |
 | **S4 Lens** | ambient $L_s=\sigma_p^{-1}\circ(s\,\cdot)\circ\sigma_p$ about the reference pole, with $s$ the inverse RMS reference chart radius ([worked flow](#from-the-chart-to-a-class-weight)); Möbius $\varphi_\theta\in\mathrm{PSL}(2,\mathbb C)$ on $S^2$ (I §3, III Addendum) | I, III, IV §6, V §3 | `occupancy/ambient.py`, `ontology-field/measure.py` `project`, `papers/scripts/gapD_lens_power.py` | `POST /api/jev/corpus/lens` |
@@ -488,6 +491,12 @@ The two paths through this experiment use different information. The retrospecti
 
 [Mathematics](MATH.md#reachability) · [Study and limits](reachability/REPORT.md) · [Run the reader](../../../tools/rbf-field/REACHABILITY.md) · [Evidence](reachability/results.json)
 
+#### Where the two panels meet
+
+The title vector and frozen references fix the native RBF prior. The 595 embedded skill pairs supply cosine controls only. A selected rating changes mass over 22 classes, leaving all 1,024 title coordinates fixed. [Square-root coordinates](MATH.md#fusion-on-the-class-sphere) put that update on $S^{21}$. The [three hyperspherical fusion papers](SOURCES.md#hyperspherical-fusion) instead combine features. The [reader contracts](../../../tools/point-map/ENDPOINTS.md#q28-and-q29-research-inputs) separate the embedding service from local decisions.
+
+In hindsight, combining the two menus raises the Q28 ceiling from 405 titles reachable through either panel separately to 419 of 430. The [14 extra titles](reachability/REPLAY.md) require 7–22 answers. The frozen Q28 reader selects within one panel only. The mixed calculation receives the recorded answers and target class at evaluation time.
+
 ### 29. Can the instrument stop safely or buy a combination with zero immediate gain?
 
 **Sometimes.** Start from the title alone. Estimate the value of stopping, asking one question, choosing a second question after seeing the first answer, or following a longer candidate sequence. Update the class distribution and any paired field after each verified rating. Replan until no plan beats stopping or 22 fields have been used. No label or hindsight path enters selection.
@@ -495,3 +504,5 @@ The two paths through this experiment use different information. The retrospecti
 On 430 original titles the one-step rule reached 307 correct with 603 answers, two-step replanning reached 308 with 1,444 and longer search reached 300 with 2,229. At the planned price the one-step rule retained the most utility of these three. Among 200 titles with zero immediate gain for every single field, long search asked on 82 and made two repairs and four harms. Across the whole split it first recovered 63 errors and subsequently lost 17. None of its prefixes reached the correct class on the 14 Q28 mixed-only opportunities. These are known titles and a fitted rating model. The reader remains advisory.
 
 [Math](MATH.md#adaptive-stopping) · [Study](adaptive/REPORT.md) · [Offline reader](../../../tools/rbf-field/ADAPTIVE.md) · [Paths](adaptive/review.html)
+
+**Follow-up on the same 430 titles.** Re-solving Q28 under the Q29 paired likelihood gives 421 reachable titles without a cap and 419 at 22 answers. Two titles enter and two leave the capped set. Long search bought enough fields in count for 113 of the 151 initial errors. Only 81 had a winning subset among those fields, 63 reached it along the actual sequence and 46 finished correct. For the original 14 mixed-only errors, none of the three rules bought a winning subset. Reconsidering past predictions alone cannot recover those cases. [Paired audit](reachability/PAIRED.md) · [Derivation](MATH.md#minimum-cost-with-paired-answers)
