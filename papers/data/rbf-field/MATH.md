@@ -1,4 +1,4 @@
-# Mathematics of recognition · Q1–Q30
+# Mathematics of recognition · Q1–Q31
 
 This is a consolidated derivation of the mathematical advances in [DATAFLOW](DATAFLOW.md) and the [question audit](QUESTION-AUDIT.md). Each question pairs the operation with its test. The equations use consistent notation across experiments. The numerical results refer to the specific banks linked below. They are not universal constants. [Q25](calibration/REPORT.md) and [Q26](repair/REPORT.md) compare expected and realized gains. Extend this record with each new numbered question, including the derivation, conditions, empirical limits and replay links.
 
@@ -591,6 +591,45 @@ where $H_2$ is binary entropy in bits. Freeze the top eight (or all remaining if
 For the shared pool use zero price. A leaf costs zero and a question costs $D(s)=1+\sum_z q_j(z)D(s_{jz})$ in expectation through this plan. Rank active offers by $(V-M)/D$. A purchase updates that title and the 705th ends the queue. The priced and pooled rankings answer different questions.
 
 **Measurement.** Spherical planning tied Q29 one-step at 307 correct but cost 2,155 versus 603 checks. The utility difference was $-7.760$ and against arithmetic was $+0.665$. Neither paired interval excluded zero. [Plan](fusion/PLAN.md) · [Findings](fusion/REPORT.md) · [Scores](fusion/results.json) · [Policy](../../../tools/rbf-field/fusion.mjs)
+
+## Switch trust
+
+### Q31. Can a learned weight separate repair from harm before accepting a proposal?
+
+Let $p$ denote Q30's class distribution just before the verified bit, $v$ its updated distribution and $u$ the last accepted snapshot. Let $a=\arg\max u$ and $b=\arg\max v$. Agreement refreshes $u$ to $v$. Otherwise restrict to the two competing classes, normalize and take square roots. Their angles from the incumbent axis are
+
+$$
+\alpha=\operatorname{atan2}(\sqrt{u_b},\sqrt{u_a}),\qquad
+\beta=\operatorname{atan2}(\sqrt{v_b},\sqrt{v_a}),\qquad
+\alpha\le\pi/4\le\beta .
+$$
+
+At arc fraction $w$ the challenger has pair mass $\sin^2(\alpha+w(\beta-\alpha))$. Replace the accepted class and snapshot iff $\alpha+w(\beta-\alpha)>\pi/4$ (numerical tolerance $10^{-14}$). Thus for a nonzero arc the threshold is $(\pi/4-\alpha)/(\beta-\alpha)$. The full Q30 posterior always advances to $v$, even on a hold. Interpolation decides the class only. A separate control directly accepts when $w>1/2$.
+
+**Fit.** Define $\ell(q)=\log(q_b/q_a)$ and $D(q,r)=\arccos\sum_c\sqrt{q_cr_c}$. For raw changes in reference-side out-of-fold trajectories we have $u=p$. With standardized features $X$ estimate
+
+$$
+w=\sigma(\theta_0+\theta^\top X)\approx P(Y=b\mid Y\in\{a,b\},X)
+$$
+
+by summed binary log loss plus $5\|\theta\|_2^2/2$. Wrong-to-wrong changes remain possible in use. Conditional ranking cannot tell us the chance both classes are wrong. The following features use only the title prior $p_0$, the past raw leaders, the current forecasts and the just verified answer.
+
+- **Margins.** $-\ell(u),\ell(v)$.
+- **Forecast disagreement.** For paired and profile yes rates $r_c,t_c$ take the $p$-weighted RMS difference of $\arcsin\sqrt{r_c}$ and $\arcsin\sqrt{t_c}$. For observed bit $z$ set $f_z(q)=zq+(1-z)(1-q)$. Also take $|\ell(f_z(r))-\ell(f_z(t))|$ with elementwise likelihoods.
+- **Displacement.** $D(u,v),D(p,v),\beta-\alpha$. The first two coincide in training and may differ after a hold. Their independent effects cannot be learned from those training changes.
+- **Stability.** Use $\log(1+\text{current raw run of }a)$, the number of raw changes and the count of $b$ leads minus $a$ leads (each count statistic divided by history length), and $\ell(p_0)$. Include the initial vote and exclude the pending one.
+- **Lens ablation.** Add $\ell(p_0^{L_s})-\ell(p_0)$, where S4 uses the reference pole and RMS above. Recompute the normalized kernel centroids and median reference bandwidth with both reference and query mapped. The title power stays 20. No verified bit changes either title embedding.
+
+**Which sphere?** On the complex chart $\phi(z)=(az+b)/(cz+d)$ with $ad-bc=1$, the Euclidean scale is $|\phi'(z)|=1/|cz+d|^2$. The round-sphere length factor is
+
+$$
+|\phi'(z)|\frac{1+|z|^2}{1+|\phi(z)|^2}
+=\frac{1+|z|^2}{|az+b|^2+|cz+d|^2}.
+$$
+
+The finite expression extends across the chart pole. For $z\mapsto sz$ use diagonal entries $\sqrt{s},1/\sqrt{s}$. The factor becomes $s(1+|z|^2)/(1+s^2|z|^2)$, exactly the radial form used at S4. Paper II writes the last lift coordinate with the opposite sign to Paper IV. Fix one convention throughout a comparison. The ambient analogue acts in a 1,023-dimensional tangent chart. The class-pair arc above lives on a separate probability circle. [Paper-by-paper placement](switch/REPORT.md#where-the-maps-belong)
+
+**Outcome.** The full model scored conditional AUC .672 and .547. The gate changed final correct counts by +1 and −4 at unchanged cost. Neither use as an automatic gate nor incremental gain from the powered feature passed the two-direction criterion. [Scores](switch/results.json) · [Policy](../../../tools/rbf-field/switch.mjs)
 
 ## How to read a claim
 

@@ -526,3 +526,27 @@ First test all remaining single fields. If none pays, compare stopping with cont
 At 705 answers, spherical planning reached **308/430**, arithmetic 306 and Q29 one-step 309. At price .005, spherical planning tied Q29 one-step at 307 while using 1,552 additional answers. Among 160 titles with no immediate single-field gain, the policy asked on 43, repaired one and harmed two. The planned utility tests failed. The earlier 419/430 limit belongs to a paired hindsight calculation. Q30 has a different update and no measured oracle ceiling.
 
 [Equations](MATH.md#conditional-fusion) · [Protocol](fusion/PLAN.md) · [Study](fusion/REPORT.md) · [Scores](fusion/results.json) · [Reader and replay](../../../tools/rbf-field/FUSION.md)
+
+### 31. Can we tell whether to accept the next class?
+
+The [adaptive readout](../../../tools/rbf-field/SWITCH.md) runs beside Q30. On each verified answer it tests whether the proposed leader should replace the last accepted class. Both a hold and a switch leave the next question, answer budget and stopping rule unchanged.
+
+```mermaid
+flowchart TD
+  Q["Q30 verifies one bit"] --> P["Advance the raw class posterior"]
+  P --> C{"Same as accepted leader?"}
+  C -->|Yes| R["Refresh accepted snapshot"]
+  C -->|No| W["Estimate weight from margins, disagreement, angles and history"]
+  W --> T{"Past the pair midpoint?"}
+  T -->|Yes| R
+  T -->|No| H["Keep earlier snapshot"]
+  R --> V["Record the accepted class"]
+  H --> V
+  P --> N["Q30 chooses the next action independently"]
+```
+
+**Where Möbius fits.** Freeze the reference frame at S2. A full complex chart belongs on the S5 plane before S6 harmonic fitting or S9 spectral measurement. Repeat any chart search within S8 nulls. The S4 ambient dilation instead supplies a second S11 title vote from all 1,024 coordinates. We tested its change in class odds as an extra S12 feature. The S12 gate interpolates **beliefs** and passes its accepted class to the paper's diagnostic readout. It does not move the S1 title, rewrite S11 amounts or send an outcome back into acquisition.
+
+**Result.** Among priced raw changes involving the correct class, the weight ranked recoveries above harms with AUC .672 on the original split and .547 in reverse. The reverse interval included chance. At unchanged cost, Q30 → Q31 went from 307 to 308 correct out of 430 and from 271 to 267 out of 442. At 705 checks both tied in each direction. Adding the S4 feature gave the same final correct counts as the full gate. Keep this advisory. The 419/430 hindsight figure belongs to an earlier evidence law.
+
+[Equations](MATH.md#switch-trust) · [Protocol](switch/PLAN.md) · [Papers, outcomes and failure cases](switch/REPORT.md) · [Scores](switch/results.json)
