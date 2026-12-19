@@ -1,4 +1,4 @@
-# Mathematics of recognition · Q1–Q36
+# Mathematics of recognition · Q1–Q36b
 
 This is a consolidated derivation of the mathematical advances in [DATAFLOW](DATAFLOW.md) and the [question audit](QUESTION-AUDIT.md). Each question pairs the operation with its test. The equations use consistent notation across experiments. The numerical results refer to the specific banks linked below. They are not universal constants. [Q25](calibration/REPORT.md) and [Q26](repair/REPORT.md) compare expected and realized gains. Extend this record with each new numbered question, including the derivation, conditions, empirical limits and replay links.
 
@@ -21,6 +21,7 @@ This is a consolidated derivation of the mathematical advances in [DATAFLOW](DAT
 | [34](#pairwise-discrimination) | Signed comparisons within a frozen shortlist | Whether the preferred group is correct and attainable |
 | [35](#forecasting-attainment) | Forecast a new winning subset before purchase | Whether attainable gains survive the final vote |
 | [36](#preserving-earlier-votes) | Compare earlier winners using retained subsets | Whether avoided switches protect correct final decisions |
+| [36b](#switch-reliability) | Directly compare the probability of repair and harm | Whether evidence predicts switch quality beyond context |
 
 ## Common notation and the five papers
 
@@ -813,6 +814,30 @@ u_T-u_0=\sum_{t=1}^T (u_t-u_{t-1})=N_{\mathrm{repair}}-N_{\mathrm{harm}}.
 $$
 
 Across both panels Q36 reduced harmful transitions from 65 to 55 and genuine repairs from 151 to 138. The net change is $10-13=-3$. The visited hindsight ceilings of 343 and 308 exceed Q35's 325 and 287. Q36 reached 322 and 287. Earlier correctness can be retained mechanically, but this fit did not identify when to retain it. [Study](memory/REPORT.md) · [Reader](../../../tools/rbf-field/memory-policy.mjs) · [Replay](../../../tools/rbf-field/MEMORY.md)
+
+## Switch reliability
+
+### Q36b. Does the evidence justify replacing the incumbent?
+
+For distinct incumbent $a$ and challenger $b$, train on three mutually exclusive labels, $Y=b$, $Y=a$ and $Y\notin\{a,b\}$. With predicted probabilities $p_b,p_a,p_o$ the conditional change in expected top-one accuracy is
+
+$$
+G_{\mathrm{switch}}(a,b,H)
+=\mathbb E[\mathbf1\{Y=b\}-\mathbf1\{Y=a\}\mid a,b,H]
+=P(Y=b\mid a,b,H)-P(Y=a\mid a,b,H).
+$$
+
+Accept when $p_b-p_a>0$ for equal error costs. Neither-correct outcomes contribute zero gain but remain in the probability fit. If reference title $i$ switches $m_i>0$ times, minimize the sum of its mean cross-entropy over switching titles plus $\lambda\lVert W\rVert_F^2/2$ with $\lambda=2$. This gives each switching title equal weight.
+
+For each disclosed block $B$ of one or two paired fields define
+
+$$
+d_B=\log\frac{P(H_B\mid b)}{P(H_B\mid a)},\qquad D=\sum_B d_B.
+$$
+
+Use the native paired law, marginalizing a missing mate. Distinct block support and the difference between $D$ and the sum of single-field log ratios measure corroboration and dependence under this law. Track class-specific answers with probability at most 0.15, removing the latest answer to measure $D-D_{-j}$ and checking whether the sign changes. The evidence gate excludes confidence, prior vote frequency and title geometry. These still influenced the upstream proposals, so feature exclusion alone cannot establish independence.
+
+**Checks.** For fixed Q35 switches, rank repairs against harms by the signed gain. Score all three outcomes with $\sum_k(p_k-\mathbf1\{Y_{\rm event}=k\})^2$. For sequential replay compare the current Q35 proposal against the gate's own retained vote. The evidence AUCs were 0.580 and 0.564, with both family intervals spanning 0.5. Combined minus context Brier scores were +0.0369 and +0.0730. Terminal changes were −4 and −2. None of the three planned criteria passed. [Study](reliability/REPORT.md) · [Gate](../../../tools/rbf-field/rely-policy.mjs) · [Replay](../../../tools/rbf-field/RELY.md)
 
 ## How to read a claim
 

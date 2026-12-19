@@ -612,3 +612,11 @@ At S2 simulate reference histories with Q33 refitted outside each query family. 
 **Boundary.** Choosing perfectly among the groups Q35 ever selected could reach 343 and 308. Searching all paid subsets in hindsight gives 348 and 310. Keep Q35 as the baseline.
 
 [Plan](memory/PLAN.md) · [All nine trajectories](memory/REPORT.md) · [Math](MATH.md#preserving-earlier-votes) · [Scores](memory/results.json) · [Replay](../../../tools/rbf-field/MEMORY.md)
+
+### 36b. Can evidence alone distinguish a repair from a destructive switch?
+
+At S2 reuse Q36's reference-family folds and train on proposed changes, weighting each switching title once. At S11 compare the support for the two groups from the disclosed ratings. Account for paired answers, rare contradictions and the effect of withholding the newest answer. At S12 keep Q35's purchases fixed and accept only if the challenger is more likely to be correct than the incumbent. At S13 keep the winner's paid subset. A rejected proposal may return after another purchase.
+
+**Same 705 checks per panel.** Evidence alone rejected 11 of 65 harmful changes and 17 of 151 repairs on the fixed proposals. In sequential replay it finished at 321/430 and 285/442 versus Q35's 325 and 287. It rescued none of Q36's nine lost repairs. Adding evidence to confidence, history and geometry worsened the three-outcome Brier score in both directions. Keep Q35 as the benchmark.
+
+[Plan](reliability/PLAN.md) · [Report](reliability/REPORT.md) · [Math](MATH.md#switch-reliability) · [Scores](reliability/results.json) · [Replay](../../../tools/rbf-field/RELY.md)
