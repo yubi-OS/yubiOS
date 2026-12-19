@@ -34,6 +34,7 @@ on:
       - 'papers/data/rbf-field/switch/**'
       - 'papers/data/rbf-field/retention/**'
       - 'papers/data/rbf-field/allocation/**'
+      - 'papers/data/rbf-field/contrast/**'
       - 'papers/data/rbf-field/MATH.md'
       - 'papers/data/rbf-field/ratios-review/checkpoint/**'
 permissions:
@@ -232,3 +233,21 @@ jobs:
           node tools/rbf-field/allocate-score.mjs check
           node tools/rbf-field/adaptive-run.mjs example "$RUNNER_TEMP/q33.json"
           node tools/rbf-field/allocate-run.mjs request original "$RUNNER_TEMP/q33.json"
+  contrast:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Refit Q34 and verify both locked shortlists before joining outcomes
+        shell: bash
+        run: |
+          set -euo pipefail
+          node tools/rbf-field/contrast-tests.mjs
+          for split in original reverse; do
+            node tools/rbf-field/contrast-run.mjs train "$split"
+            node tools/rbf-field/contrast-run.mjs freeze "$split"
+          done
+          git diff --exit-code -- papers/data/rbf-field/contrast
+          node tools/rbf-field/contrast-score.mjs check
