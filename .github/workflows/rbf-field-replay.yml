@@ -38,6 +38,7 @@ on:
       - 'papers/data/rbf-field/attainment/**'
       - 'papers/data/rbf-field/memory/**'
       - 'papers/data/rbf-field/reliability/**'
+      - 'papers/data/rbf-field/quaternary/**'
       - 'papers/data/rbf-field/MATH.md'
       - 'papers/data/rbf-field/ratios-review/checkpoint/**'
 permissions:
@@ -51,6 +52,8 @@ jobs:
       OMP_NUM_THREADS: '1'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
       - name: Install offline replay dependencies
         run: |
           sudo apt-get update -qq
@@ -312,3 +315,22 @@ jobs:
           done
           git diff --exit-code -- papers/data/rbf-field/reliability
           node tools/rbf-field/rely-score.mjs check
+  quaternary:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Refit Q37 and verify release transfer, field costs and conditional shuffles
+        shell: bash
+        run: |
+          set -euo pipefail
+          node tools/rbf-field/four-tests.mjs
+          for split in original reverse; do
+            node tools/rbf-field/four-run.mjs train "$split"
+            node tools/rbf-field/four-run.mjs freeze "$split"
+          done
+          git diff --exit-code -- papers/data/rbf-field/quaternary
+          node tools/rbf-field/four-score.mjs check
+          node tools/rbf-field/four-shuffle.mjs check
