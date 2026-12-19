@@ -582,3 +582,13 @@ At S1 add [three frozen descriptions per major group](allocation/anchors.json) a
 **Hindsight and measured recognition.** On the original split, 342 correct votes were possible with the purchased fields. With all 76 ratings per title, the earlier retrospective result was 421. The reader achieved 323 with all ratings. Its top-ranked group was attainable for every title in the full-information experiment. That leaves the choice of group as a measurable limitation even when no answers are missing.
 
 [Study and examples](allocation/REPORT.md) · [Equations](MATH.md#directed-allocation) · [Scores](allocation/results.json) · [Reader](../../../tools/rbf-field/ALLOCATE.md)
+
+### 34. Can the reader choose the right group from three plausible candidates?
+
+Keep Q33’s purchases and title vectors fixed. At S2 build profiles from reference families, using four-digit subgroups inside each major group. At S11 compare all three leading candidates pairwise using signed evidence, title directions, subgroup support and degree-two agreement. At S12 blend the three comparisons with Q33. At S13 accept the proposal only when a subset of disclosed ratings reproduces the native vote. Keep Q33 otherwise. Withhold fields separately to measure which answers change the comparison.
+
+**Full profiles.** Q33 placed the correct group in the top three for 399/430 and 406/442 titles. Q34 moved final votes from 323 to 326 and from 312 to 310. At 705 checks the changes were 323 to 322 and 282 to 284. Neither test passed the planned two-direction criterion.
+
+**Where to intervene.** On the original 705-check histories, 398 titles had the right group in the three, but only 338 could produce it under the vote. Four more were attainable outside the three. Another 79 separate the paid ceiling of 342 from uncapped hindsight at 421. Improving purchase decisions is necessary to reach those 79 under the same voting rule.
+
+[Study](contrast/REPORT.md) · [Equations](MATH.md#pairwise-discrimination) · [Scores](contrast/results.json) · [Replay](../../../tools/rbf-field/CONTRAST.md)

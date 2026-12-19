@@ -1,4 +1,4 @@
-# Mathematics of recognition · Q1–Q33
+# Mathematics of recognition · Q1–Q34
 
 This is a consolidated derivation of the mathematical advances in [DATAFLOW](DATAFLOW.md) and the [question audit](QUESTION-AUDIT.md). Each question pairs the operation with its test. The equations use consistent notation across experiments. The numerical results refer to the specific banks linked below. They are not universal constants. [Q25](calibration/REPORT.md) and [Q26](repair/REPORT.md) compare expected and realized gains. Extend this record with each new numbered question, including the derivation, conditions, empirical limits and replay links.
 
@@ -15,6 +15,10 @@ This is a consolidated derivation of the mathematical advances in [DATAFLOW](DAT
 | [28](#reachability) | Minimum answer sets and signed interaction degrees | Whether the highest-ranked set improves net recognition |
 | [29](#adaptive-stopping) | Value of buying another answer | Whether deeper planning improves realized utility |
 | [30](#conditional-fusion) | Conditional fusion and contingent purchases | Whether geometric averaging improves utility |
+| [31](#switch-trust) | Forecast disagreement and switch risk | Whether accepting a change avoids harm |
+| [32](#learning-which-evidence-to-keep) | Acquisition and subset retention | Which evidence will improve the final vote |
+| [33](#directed-allocation) | Partial progress toward a challenger | Whether a smaller deficit leads to recovery |
+| [34](#pairwise-discrimination) | Signed comparisons within a frozen shortlist | Whether the preferred group is correct and attainable |
 
 ## Common notation and the five papers
 
@@ -709,6 +713,41 @@ $$
 An empty maximum contributes zero. This heuristic can value a question with zero immediate gain. It is not an exact continuation value. Disable the second term for the immediate-only comparison. Break ties by mutual information, ask for one verified rating and replan. Every check counts, including answers subsequently omitted. The same queue gives the 705 and 3,000 checkpoints. The all-fields condition instead charges 76 per title and removes the cap.
 
 **Evidence boundary.** At 705 the original result decomposes as $421-323=2+77+19$. The cap excludes two, the purchases leave 77 capped repairs unreachable and the reader misses five available repairs and harms 14 initially correct titles. The 323 is 17 above Q32, or $17/115=14.78\%$ of its deficit. [Paired intervals and controls](allocation/REPORT.md) · [Policy](../../../tools/rbf-field/allocate-policy.mjs) · [Offline replay](../../../tools/rbf-field/ALLOCATE.md)
+
+## Pairwise discrimination
+
+### Q34. Can signed comparisons resolve the three leading groups?
+
+Freeze the three leading Q33 logits $q_c$ separately for each history $H$. Fit a common binary logit on reference families. Each training example compares its correct group $a$ to a strong rival $b$. Use the difference of their features and additional antisymmetric pair features, without an intercept. For signed feature vector $f_{ab}=-f_{ba}$, minimize
+
+$$
+\sum_{(a,b)}\log(1+\exp(-w^\top f_{ab}))+\tfrac52\|w\|^2.
+$$
+
+Write $p_{cj}$ for a smoothed reference rate and $L_{cj}$ for the probability assigned to the observed bit by that rate. In addition to Q33 features, the pair uses the sum of $\log(L_{aj}/L_{bj})$ for $|p_{aj}-p_{bj}|\ge 0.25$, divided by $\sqrt{\max(1,|H|)}$. Exchanging the classes reciprocates the ratio. This is a signed likelihood contrast. The title feature is the signed distance in radians from the great sphere bisecting two distinct unit group centroids,
+
+$$
+\arcsin\left(\frac{x^\top(\mu_a-\mu_b)}{\|\mu_a-\mu_b\|}\right).
+$$
+
+For coincident centroids use zero. Child $g$ has rate $(s_{gj}+4p_{cj})/(n_g+4)$ from $s_{gj}$ positive ratings. Combine its title cosine times 20 and its summed observed log likelihood divided by $\sqrt{\max(1,|H|)}$. Aggregate children with log-mean-exp. Also compare maximal child similarity, rare contradictions and optional-field likelihoods. The catalog records prevalence and title neighbors. No subgroup of a held-out title is supplied.
+
+For reference $r$ let $u_j=+1$ when its bit agrees with the observed bit, otherwise $-1$. For $k=|H|\ge2$ the normalized degree-two Walsh term averages the following over references of each class, with zero used for shorter histories.
+
+$$
+\frac{(\sum_j u_j)^2-k}{k(k-1)}
+=\frac{1}{\binom{k}{2}}\sum_{j<l}u_j u_l .
+$$
+
+The pair logits $d_{ab}=w^\top f_{ab}$ can disagree around a cycle. Least squares over the three edges minimizes $\sum_{a<b}(d_{ab}-s_a+s_b)^2$ subject to $\sum_a s_a=0$. The normal equations give $3s_a=\sum_{b\ne a}d_{ab}$. With $z_a=(s_a+q_a-\bar q)/2$, the induced distribution on the shortlist gives
+
+$$
+D_{ab}=\log\frac{\operatorname{softmax}(z)_a}{\operatorname{softmax}(z)_b}=z_a-z_b .
+$$
+
+This is a model log ratio with no calibration guarantee. Accept the highest $z$ only with a replayable native witness. Otherwise retain Q33. Fix the original trio and take $D$ for its first two groups. Withholding answer $j$ measures $D-D_{-j}$. The mixed difference $D-D_{-j}-D_{-l}+D_{-j,-l}$ isolates nonadditivity. A joint sign reversal can occur even if this difference vanishes.
+
+**Limit.** At 705 purchases the original gap decomposes as $421-322=(421-342)+(342-338)+(338-322)$. The terms count unavailable evidence, attainable groups outside the shortlist and attainable groups missed inside. With all fields, $421-326=25+70$. These are post-score counts. Neither paired comparison passed in both directions. [Results and examples](contrast/REPORT.md) · [Reader](../../../tools/rbf-field/contrast-fit.mjs) · [Replay](../../../tools/rbf-field/CONTRAST.md)
 
 ## How to read a claim
 
