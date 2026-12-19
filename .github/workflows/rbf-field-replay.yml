@@ -39,6 +39,7 @@ on:
       - 'papers/data/rbf-field/memory/**'
       - 'papers/data/rbf-field/reliability/**'
       - 'papers/data/rbf-field/quaternary/**'
+      - 'papers/data/rbf-field/alphabet/**'
       - 'papers/data/rbf-field/MATH.md'
       - 'papers/data/rbf-field/ratios-review/checkpoint/**'
 permissions:
@@ -334,3 +335,26 @@ jobs:
           git diff --exit-code -- papers/data/rbf-field/quaternary
           node tools/rbf-field/four-score.mjs check
           node tools/rbf-field/four-shuffle.mjs check
+  alphabet:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Refit Q38 on reference families and replay frozen rating comparisons
+        shell: bash
+        run: |
+          set -euo pipefail
+          node tools/rbf-field/alphabet-tests.mjs
+          replay_panel() {
+            node tools/rbf-field/alphabet-run.mjs train "$1"
+            node tools/rbf-field/alphabet-run.mjs freeze "$1"
+          }
+          replay_panel original &
+          first=$!
+          replay_panel reverse
+          wait "$first"
+          git diff --exit-code -- papers/data/rbf-field/alphabet
+          node tools/rbf-field/alphabet-sensitivity.mjs check
+          node tools/rbf-field/alphabet-score.mjs check
