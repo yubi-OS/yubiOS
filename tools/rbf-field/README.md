@@ -1,5 +1,7 @@
 # rbf-field
 
+**Q38** · [Replay rating geometry](ALPHABET.md) · [Study](../../papers/data/rbf-field/alphabet/REPORT.md)
+
 **Q37 release transfer** · [Replay four-symbol ratings](FOUR.md) · [Study](../../papers/data/rbf-field/quaternary/REPORT.md) · [Q30–Q36b study index](../../papers/data/rbf-field/README.md)
 
 **Adaptive stopping** · [Run Q29 one answer at a time](ADAPTIVE.md) · [Study](../../papers/data/rbf-field/adaptive/REPORT.md)

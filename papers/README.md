@@ -195,6 +195,6 @@ The [multimodal occupancy instrument](../tools/multimodal-occupancy/README.md) e
 
 ## The data flow, formalized, and where an RBF kernel belongs (2026-11-30)
 
-[Data flow through Q37](data/rbf-field/DATAFLOW.md) · [RBF mathematics](data/rbf-field/RBF.md) · [Live results](data/rbf-field/README.md) · [Instrument](../tools/rbf-field/README.md)
+[Data flow through Q38](data/rbf-field/DATAFLOW.md) · [RBF mathematics](data/rbf-field/RBF.md) · [Live results](data/rbf-field/README.md) · [Instrument](../tools/rbf-field/README.md)
 
 Every stage of Papers I–V, from source text to verdict, as a typed map with its code and production route. Paper V's Gibbs weight is already a chordal Gaussian RBF at $\gamma=1/(2\tau)$, and its bandwidth is the README's heat time at $t=1/(2\kappa)$. Three live Cloudflare BGE-M3 banks (PR #340's Schema.org manifest, 165 Onto-Explorer terms and all 658 eligible Schema.org 30.1 types), embedded and measured in the Cloudflare sandbox without storing vectors, show three things. The kernel atom delta reproduces every chordal atom decision while the distributional (MMD) delta does not compose. The data recognize Schema.org's hierarchy to depth 3, best through a lensed RBF average-linkage tree, and held-out types are placed under their true ancestors well above chance (centroid scorer: 81%, 73% and 88% at levels 1–3). The lens amplifies vocabulary register more than shared meaning.

@@ -122,6 +122,11 @@ flowchart TD
   Q37 --> R37
   R37 --> V37["Verify paid subsets, freeze decisions and score"]
   V37 --> E
+  S2 --> A38["Q38 · Learn field partitions on references"]
+  Q37 --> R38["Read the same purchases with seven kernels"]
+  A38 --> R38
+  R38 --> V38["Freeze rankings and verify native votes"]
+  V38 --> E
   Q31 --> E
   Q36 --> E
   Q36b --> E
@@ -644,3 +649,11 @@ At S0 restore O*NET Importance and Level from the original workbooks. At S2 trai
 **Release transfer.** At 705 paired fields Q37 reached 92/117 and 84/126 versus 92 and 81 for Q35. At 705 individual readings it reached 92 and 82. The primary confidence bounds missed the planned criterion. Only two of 1,319 usable paid pairs had below-threshold Importance and high Level. This is a new rating release on familiar titles. The previous 421 ceiling belongs to another panel.
 
 [Plan](quaternary/PLAN.md) · [Workbook sources](quaternary/SOURCES.md) · [Study](quaternary/REPORT.md) · [Equations](MATH.md#quaternary-ratings) · [Scores](quaternary/results.json) · [Reader](../../../tools/rbf-field/FOUR.md)
+
+### 38. Can the reference ratings teach us which distinctions to keep?
+
+At S2 fit rating scales, projection directions and quantile cuts inside each reference-family fold. At S9 compare within-group and between-group agreement, including interactions with the other 75 Importance bits. At S11 compare continuous, four-bin and variable-resolution distances in the same centered vector RBF. At S12 reuse Q37's purchase histories. At S13 freeze the rankings, verify the native Importance witnesses and then audit feasibility with the correct class.
+
+**At 705 paired fields per panel**, both adaptive bins and continuous ratings reached 92/117 and 82/126 versus 91 and 81 with matched fixed cuts. The lower confidence bounds were zero. At 705 scalar requests adaptive bins reached 93 and 80. The two costs have different paid ceilings. Four correct reverse first choices had no possible winning subset of their purchased fields. The reference objective selected two bins in 151 of 152 fits, falling to 125 after a separate scale adjustment. These results reuse the Q37 release comparison.
+
+[Plan](alphabet/PLAN.md) · [Study](alphabet/REPORT.md) · [Math](MATH.md#rating-geometry) · [Scores](alphabet/results.json) · [Replay](../../../tools/rbf-field/ALPHABET.md)

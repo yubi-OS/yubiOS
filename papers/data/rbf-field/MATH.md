@@ -1,4 +1,4 @@
-# Mathematics of recognition · Q1–Q37
+# Mathematics of recognition · Q1–Q38
 
 This is a consolidated derivation of the mathematical advances in [DATAFLOW](DATAFLOW.md) and the [question audit](QUESTION-AUDIT.md). Each question pairs the operation with its test. The equations use consistent notation across experiments. The numerical results refer to the specific banks linked below. They are not universal constants. [Q25](calibration/REPORT.md) and [Q26](repair/REPORT.md) compare expected and realized gains. Extend this record with each new numbered question, including the derivation, conditions, empirical limits and replay links.
 
@@ -23,6 +23,7 @@ This is a consolidated derivation of the mathematical advances in [DATAFLOW](DAT
 | [36](#preserving-earlier-votes) | Compare earlier winners using retained subsets | Whether avoided switches protect correct final decisions |
 | [36b](#switch-reliability) | Directly compare the probability of repair and harm | Whether evidence predicts switch quality beyond context |
 | [37](#quaternary-ratings) | Test measured Importance and Level with coupled class features | Whether the extra channel pays for its own measurement |
+| [38](#rating-geometry) | Learn field projections, cut points and resolution on references | Whether a richer alphabet improves verified votes at fixed cost |
 
 ## Common notation and the five papers
 
@@ -872,6 +873,36 @@ $$
 The centered eigendirections of $B$ have eigenvalues one and two, explaining the two ridge scales. The feature $k(x,X)W$ sums to zero. Fit it within reference-family folds, alongside the spectral and support features in the Q33 softmax. Each readout selects the highest ranked group in the same Q35 native witness menu. Level influences ranking only.
 
 **Evidence boundary.** On changed O*NET 30.3 ratings the paired-field gain was zero and three correct decisions. With 705 scalar requests it was zero and one. The release-delta test did not establish an advantage over both controls. [Study and ablations](quaternary/REPORT.md) · [Kernel](../../../tools/rbf-field/four-kernel.mjs) · [Replay](../../../tools/rbf-field/FOUR.md)
+
+## Rating geometry
+
+### Q38. Can reference families determine the partition and distance?
+
+**Inputs.** For each field standardize Importance and Level separately on the reference bank. Use all Importance ratings, valid Level ratings and population standard deviations floored at one stored hundredth. Denote the resulting pair by $(x,z)$. For a projection $w$, sort $s=w^\top(x,z)$ over the $n$ complete reference pairs. Use the order statistics $s_{(\lceil rn/q\rceil)}$, $r=1,\ldots,q-1$, as cuts. Count strictly exceeded cuts. Ties stay lower and repeated cuts can leave a bin empty.
+
+**Selection.** Test $w$ in the order $(1,1),(2,1),(1,2),(1,-1),(1,0),(0,1)$ and $q$ in ascending order $2,4,8$. For field $j$, compare reference occupations $i,l$ from different five-digit families with valid Level there. With $b_{ik}$ the native Importance bit and $a_i$ the proposed bin at $j$, define
+
+$$
+A_{il,-j}=\frac{1}{75}\sum_{k\ne j}(2b_{ik}-1)(2b_{lk}-1),\qquad
+T_{il}=\frac{q\mathbf1\{a_i=a_l\}-1}{q-1}\left(1+\tfrac12 A_{il,-j}\right).
+$$
+
+Maximize the mean of $T$ within the same major group minus its mean across different major groups. Keep the earliest candidate within numerical tolerance $10^{-12}$ of the running best. The first factor is a centered simplex contrast under a uniform alphabet. Its product with the other-field agreement averages degree-two interactions. This is a supervised alignment criterion. It does not decompose an empirical Gram matrix into eigenfunctions. The four-bin control fixes $q=4$ during selection. The ordinary quartile controls also fix $w=(1,1)$.
+
+Under independent uniform bins the first factor has mean zero and variance $1/(q-1)$. Thus score scales can differ across resolutions. The separate sensitivity calculation divides the difference of means by $\sqrt{\max(10^{-12},\operatorname{Var}_{il} T)}$ across all eligible reference pairs. It has no effect on the frozen model.
+
+**Distance.** Use twice the Importance mismatch plus the Level mismatch for the fixed control. Continuous ratings use squared Euclidean distance in $(x,z)$ plus one for different Level statuses. Encode absent Level by standardized zero and distinguish missing, unpaid and observed. For discrete projections compare bins by mismatch, or for ordinary quartiles also test $d=|a_i-a_l|$ and Lee distance $\min(d,4-d)$. Lee identifies opposite ends of the ordering as neighbors. Its four states have Gray codes 00, 01, 11, 10 with identical Hamming distances. When both Level statuses match and are incomplete, use Importance quartiles. Different statuses incur the maximum discrete distance. For fixed thresholds, the two incomplete statuses are separate Level categories.
+
+**Readout.** Let $D$ sum field distances. Let $\tau$ be the mean full-profile $D$ over all distinct reference pairs in that fit. Use $K_{il}=\exp(-D_{il}/\tau)$ and Q37's centered vector ridge solution $W$. For purchased history $H$ compute
+
+$$
+k_H(i)=\exp\left(-\frac{D_H(i)}{\tau}-\frac{76-|H|}{76}\right),\qquad
+g(H)=10\,k_H^\top W.
+$$
+
+Each reader adds $g_c$ to the feature list for class $c$ and fits its own multinomial coefficients. All reference maps and bandwidths are recomputed within family folds. The buyer and final admissibility check retain the native Importance threshold.
+
+**Result.** The learned 2/4/8 reader gained one verified title in each direction over the matched fixed control at 705 paired fields. Both lower 95% bounds were zero. [Study](alphabet/REPORT.md) · [Kernel](../../../tools/rbf-field/alphabet-kernel.mjs) · [Replay](../../../tools/rbf-field/ALPHABET.md)
 
 ## How to read a claim
 
