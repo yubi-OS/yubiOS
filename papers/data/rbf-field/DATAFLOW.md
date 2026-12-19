@@ -572,3 +572,13 @@ At 705 checks, the policy scored **306/430** against 309 for greedy and **261/44
 The [interventions](retention/REPORT.md#what-the-interventions-identify) distinguish a subset that reproduces a vote from the information needed to select that subset. The [research review](SOURCES.md#mechanistic-interpretability-and-acquisition) covers the limits of attributing mechanism from deletion or a successful alternative path. The experiment observes the downstream reader only.
 
 [Equations](MATH.md#learning-which-evidence-to-keep) · [Plan](retention/PLAN.md) · [Study](retention/REPORT.md) · [Scores](retention/results.json) · [Gap](retention/gap.json)
+
+### 33. Can a question help before it changes the winner?
+
+At S1 add [three frozen descriptions per major group](allocation/anchors.json) as an optional reference bank. At S2 fit on reference families, accounting for related ratings. At S11 keep the paired vote and paid ledger from Q32. At S12 compare reachable classes with challengers that could move closer to a win. A check can earn priority when it closes part of a challenger's log margin. At S13 retain the purchased subset that reproduces the selected group. The class description alone cannot authorize a switch.
+
+**At 705 checks**, the augmented reader reached **323/430** and **282/442**, up from Q32's 306 and 261. The same-input version reached 303 and 272. Against Q29 greedy, the reverse paired interval touched zero, missing the predeclared two-direction criterion. Without partial progress, the augmented reader reached 315 and 265.
+
+**Hindsight and measured recognition.** On the original split, 342 correct votes were possible with the purchased fields. With all 76 ratings per title, the earlier retrospective result was 421. The reader achieved 323 with all ratings. Its top-ranked group was attainable for every title in the full-information experiment. That leaves the choice of group as a measurable limitation even when no answers are missing.
+
+[Study and examples](allocation/REPORT.md) · [Equations](MATH.md#directed-allocation) · [Scores](allocation/results.json) · [Reader](../../../tools/rbf-field/ALLOCATE.md)

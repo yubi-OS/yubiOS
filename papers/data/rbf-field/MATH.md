@@ -1,4 +1,4 @@
-# Mathematics of recognition · Q1–Q32
+# Mathematics of recognition · Q1–Q33
 
 This is a consolidated derivation of the mathematical advances in [DATAFLOW](DATAFLOW.md) and the [question audit](QUESTION-AUDIT.md). Each question pairs the operation with its test. The equations use consistent notation across experiments. The numerical results refer to the specific banks linked below. They are not universal constants. [Q25](calibration/REPORT.md) and [Q26](repair/REPORT.md) compare expected and realized gains. Extend this record with each new numbered question, including the derivation, conditions, empirical limits and replay links.
 
@@ -669,6 +669,46 @@ $$
 $$
 
 The 87 comprise 37 untouched recoverable errors, 24 below the minimum and 26 without a winning set despite sufficient count. The 26 lost at readout comprise 10 missed repairs and 16 harms. A title changes category at most once in this decomposition. It applies to the original 705-check Q32 trace only. [Measurements](retention/REPORT.md) · [Implementation](../../../tools/rbf-field/RETAIN.md)
+
+## Directed allocation
+
+### Q33. Can partial progress toward a competing class close the accuracy gap?
+
+**Keep the original vote.** Start from Q32's ledger and attainable classes. A reported group must win the Q29 disjoint-pair vote using only paid fields. The ranker can favor a group that has not yet won any vote. We give such a group a role in selecting the next question.
+
+**Additional information.** The [text bank](allocation/anchors.json) contains three general descriptions per group. Each is embedded once by the same BGE-M3 CLS model. For unit title $x$, reference mean $\bar x$ and unit group text $v_{ck}$ add $20(x-\bar x)^\top v_{ck}$ for $k=1,2,3$. A separately fitted control omits all three terms. The rotation control gives each class the next class's descriptions at inference.
+
+**Correlated answers.** Let $z$ denote a reference bit profile, $\mu_c$ the smoothed Q29 rates and $\mu$ the reference bit means. With $n$ reference titles define
+
+$$
+\Sigma=\frac{0.65}{n}\sum_i(z_i-\mu_{y_i})(z_i-\mu_{y_i})^\top+
+0.35\,\operatorname{diag}\left(\max(0.04,\mu_j(1-\mu_j))\right).
+$$
+
+On the paid indices $H$, factor $\Sigma_{HH}=LL^\top$. Put $u=L^{-1}(z_H-\mu_H)$ and $b_c=L^{-1}(\mu_{c,H}-\mu_H)$. Append $u^\top b_c-\tfrac12\|b_c\|^2$ to Q32's feature vector, zero on the empty ledger. The diagonal floor ensures a positive definite submatrix. Both rankers use this shared-covariance discriminant. Only the augmented one uses the text bank.
+
+The same four reference-family folds and ridge softmax loss as Q32 give a distribution $q$ over groups. Each reference supplies 16 training histories, one empty, lengths 1, 2, 4, 8, 16, 22 and 40 on the greedy-then-random and random schedules, and the complete profile once. Greedy reverts to random on stopping and after check 22. The 7,072 and 6,880 training histories share 442 and 430 titles respectively.
+
+**Finding a direction.** For a currently unattained challenger $t$ and native paired posterior $p$ define the deficit
+
+$$
+D_t(p)=\log\frac{\max_c p_c}{p_t}.
+$$
+
+Two greedy walks through the paid ledger begin at the empty vote. One reduces $-\log p_t$, the other reduces $D_t$. Record the smallest deficit visited. A winning path enters the menu only after replay. Otherwise its best state can seed another question. Scan groups in descending $q$ until three unsuccessful challengers have been recorded, or the order is exhausted. In the separate all-fields experiment, try the highest ranks in order until a winning path is found or a known winner is encountered.
+
+**One more field.** Let $a$ be the highest-ranked available vote. For a fresh field $j$ and branch $z$ put $m_c(z)=q_c P_c(z\mid H,j)$ using Q29's conditional rate on the full paid ledger. Let $B_z$ be the largest branch mass among the current menu and the winners obtained by adding the bit to the empty, full and retained votes. Also credit a challenger in full if adding the bit to its seed reaches it. The immediate gain is $G_j=\sum_z B_z-q_a$ after these additions.
+
+For an unsuccessful challenger update with positive old deficit $D_t$ and new deficit $D'_t$, credit the fraction of the deficit closed. In scan order, let $B_{z,t}$ denote the best attainable mass found so far when considering $t$. The priority is
+
+$$
+G_j+\frac12\sum_z\max_{t\text{ still short at its update}}
+\left(1-\frac{D'_t}{D_t}\right)_+ (m_t(z)-B_{z,t})_+ .
+$$
+
+An empty maximum contributes zero. This heuristic can value a question with zero immediate gain. It is not an exact continuation value. Disable the second term for the immediate-only comparison. Break ties by mutual information, ask for one verified rating and replan. Every check counts, including answers subsequently omitted. The same queue gives the 705 and 3,000 checkpoints. The all-fields condition instead charges 76 per title and removes the cap.
+
+**Evidence boundary.** At 705 the original result decomposes as $421-323=2+77+19$. The cap excludes two, the purchases leave 77 capped repairs unreachable and the reader misses five available repairs and harms 14 initially correct titles. The 323 is 17 above Q32, or $17/115=14.78\%$ of its deficit. [Paired intervals and controls](allocation/REPORT.md) · [Policy](../../../tools/rbf-field/allocate-policy.mjs) · [Offline replay](../../../tools/rbf-field/ALLOCATE.md)
 
 ## How to read a claim
 
