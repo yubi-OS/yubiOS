@@ -72,13 +72,15 @@ export function estimate(item,h,coef,rotate=false) {
   }))
 }
 
-export function train(ref,views) {
+export function train(ref,views,{keepSingletons=false}={}) {
   const groups=new Map(),counts=new Map(),examples=[],folds=[],rng=random(3301)
   for (const f of [...new Set(ref.map(r=>r.family))].sort()) {
     const c=f.slice(0,2),n=counts.get(c)??0
     groups.set(f,n%4)
     counts.set(c,n+1)
   }
+  // Nested Q36 folds can leave one family in a major. Keep it as reference only.
+  if (keepSingletons) for (const f of groups.keys()) if (counts.get(f.slice(0,2))===1) groups.set(f,-1)
   for (const f of range(4)) {
     const rows=ref.filter(r=>groups.get(r.family)!==f)
     const inner=ref.filter(r=>groups.get(r.family)===f)
