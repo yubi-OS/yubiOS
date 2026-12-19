@@ -550,3 +550,25 @@ flowchart TD
 **Result.** Among priced raw changes involving the correct class, the weight ranked recoveries above harms with AUC .672 on the original split and .547 in reverse. The reverse interval included chance. At unchanged cost, Q30 → Q31 went from 307 to 308 correct out of 430 and from 271 to 267 out of 442. At 705 checks both tied in each direction. Adding the S4 feature gave the same final correct counts as the full gate. Keep this advisory. The 419/430 hindsight figure belongs to an earlier evidence law.
 
 [Equations](MATH.md#switch-trust) · [Protocol](switch/PLAN.md) · [Papers, outcomes and failure cases](switch/REPORT.md) · [Scores](switch/results.json)
+
+### 32. Can the reader learn which evidence to acquire, combine and retain?
+
+The [local reader](../../../tools/rbf-field/RETAIN.md) fits a shared ranking model on reference families at S2. At S11 it preserves the Q29 paired vote and maintains a ledger of paid answers. At S12 it estimates the gain from one question or a pair, buys one answer and recomputes the attainable votes. S13 records the accepted class and the fields that reproduce it. Omitted answers remain available for future decisions.
+
+```mermaid
+flowchart TD
+  A["Fit on reference families"] --> B["Rank attainable classes"]
+  H["Paid ledger and native prior"] --> B
+  B --> C{"Budget left?"}
+  C -->|Yes| D["Compare single checks and pairs across titles"]
+  D --> E["Buy one verified bit"]
+  E --> H
+  C -->|No| F["Lock purchase order, class and subset"]
+  F --> G["Join outcomes and audit missed routes"]
+```
+
+At 705 checks, the policy scored **306/430** against 309 for greedy and **261/442** against 265 in reverse. Perfect hindsight using just its purchased fields would allow 332 and 293. The original unlimited 421 required 547 checks on the recorded target-aware paths. The 22-answer cap leaves 419 using 499. The distinction is knowing where to spend and what to retain. No target-aware path enters the reader.
+
+The [interventions](retention/REPORT.md#what-the-interventions-identify) distinguish a subset that reproduces a vote from the information needed to select that subset. The [research review](SOURCES.md#mechanistic-interpretability-and-acquisition) covers the limits of attributing mechanism from deletion or a successful alternative path. The experiment observes the downstream reader only.
+
+[Equations](MATH.md#learning-which-evidence-to-keep) · [Plan](retention/PLAN.md) · [Study](retention/REPORT.md) · [Scores](retention/results.json) · [Gap](retention/gap.json)

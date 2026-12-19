@@ -1,4 +1,4 @@
-# Mathematics of recognition · Q1–Q31
+# Mathematics of recognition · Q1–Q32
 
 This is a consolidated derivation of the mathematical advances in [DATAFLOW](DATAFLOW.md) and the [question audit](QUESTION-AUDIT.md). Each question pairs the operation with its test. The equations use consistent notation across experiments. The numerical results refer to the specific banks linked below. They are not universal constants. [Q25](calibration/REPORT.md) and [Q26](repair/REPORT.md) compare expected and realized gains. Extend this record with each new numbered question, including the derivation, conditions, empirical limits and replay links.
 
@@ -630,6 +630,45 @@ $$
 The finite expression extends across the chart pole. For $z\mapsto sz$ use diagonal entries $\sqrt{s},1/\sqrt{s}$. The factor becomes $s(1+|z|^2)/(1+s^2|z|^2)$, exactly the radial form used at S4. Paper II writes the last lift coordinate with the opposite sign to Paper IV. Fix one convention throughout a comparison. The ambient analogue acts in a 1,023-dimensional tangent chart. The class-pair arc above lives on a separate probability circle. [Paper-by-paper placement](switch/REPORT.md#where-the-maps-belong)
 
 **Outcome.** The full model scored conditional AUC .672 and .547. The gate changed final correct counts by +1 and −4 at unchanged cost. Neither use as an automatic gate nor incremental gain from the powered feature passed the two-direction criterion. [Scores](switch/results.json) · [Policy](../../../tools/rbf-field/switch.mjs)
+
+## Learning which evidence to keep
+
+### Q32. Can the reader buy a useful combination and select it without the correct class?
+
+Keep the Q29 paired vote $C_x(S)$, with its native title prior $p_0$. For a ledger $H$ of paid field-value pairs, define
+
+$$
+\mathcal A_x(H)=\{C_x(S): S\subseteq H\},\qquad
+\hat c=\arg\max_{c\in\widehat{\mathcal A}_x(H)}q_\theta(c\mid x,H).
+$$
+
+The empty vote is legal. Return the shortest recorded witness for the chosen class, breaking equal-length ties by first discovery. **Only a recorded Q29 winner may be reported.** Enumerate all subsets through ten checks. Beyond ten try every subset through size three, every prefix, all single deletions, and the preceding witnesses with and without the latest bit. This produces a subset of the exact attainable set. Dropping an answer from the vote leaves it available in the ledger.
+
+**Learning.** Rotate sorted five-digit reference families within each major group over four folds. Refit all base quantities without that fold. For each reference title take an empty history plus histories of sizes 1, 2, 4, 8, 16 and 22 from two schedules. One draws uniformly without replacement. The other follows free Q29 greedy and draws uniformly if it stops. The fits use 5,746 and 5,590 histories. These are repeated views of 442 and 430 reference titles respectively.
+
+For unit reference matrix $X$ and one-hot classes $Y$ use $R(x)=x^\top X^\top(XX^\top+0.1I)^{-1}Y$. Let $M_c$ be the highest reference cosine for class $c$, $n_c$ its reference count and $L_{sc},L_{ac}$ the sums of log marginal likelihoods under the skills and activities panels. For each completed pair add its joint log likelihood minus the two marginal log likelihoods to $B_c$. Set $d=1/(1+0.15\max(0,|H|-1))$. Use the class-shared vector
+
+$$
+f_c=(\log p_{0c},10R_c,20M_c,\log n_c,L_{sc},L_{ac},B_c,dL_{sc},dL_{ac}).
+$$
+
+Fit $q_\theta=\operatorname{softmax}_c(\theta^\top f_c)$ by minimizing summed out-of-fold negative log likelihood plus $5\|\theta\|^2/2$. Refit the base quantities on the whole reference side. The supervised predictor affects planning and ranking, never the native vote. No class identifier from the evaluation side enters the features.
+
+**What to buy.** Consider every fresh singleton and all pairs among the eight highest conditional mutual information fields. Use the current learned class weights and Q29 rates conditional on the full ledger. For branch $z$ of question set $J$ let $P_c(z\mid H)$ be the paired predictive likelihood. The branch menu $A_z$ contains the current recorded classes and new winners after adding $z$ to each of the empty, retained and full votes. Estimate gain per answer by
+
+$$
+G(J)=\frac{\sum_z\max_{c\in A_z} q_\theta(c\mid x,H)P_c(z\mid H)-q_\theta(\hat c\mid x,H)}{|J|}.
+$$
+
+This is a planning approximation. It uses the predictive mass of each class in a branch. After a real bit the reader recomputes the learned scores on the expanded ledger. For a pair it asks the higher-information member first and reconsiders the partner. Choose the highest gain across titles, using information to break ties and to spend a fixed budget when all gains vanish. Never start a pair at the last check. Each title has its own cap of 22.
+
+**Where the gap comes from.** After locking the decisions, let $A(H)=\sum_i [y_i\in\mathcal A_{x_i}(H_i)]$ and $F=\sum_i[\hat c_i=y_i]$. The audit searches the paid subsets. Against each rival, a remaining field can contribute zero, a marginal log ratio or its mate-conditioned ratio. If the sum of individual upper bounds still cannot cover the deficit to any rival, prune that branch. Replay each positive witness. Compare against complete enumeration for histories up to nine in the audit of initially wrong titles.
+
+$$
+421-F=(421-419)+(419-A(H))+(A(H)-F)=2+87+26=115.
+$$
+
+The 87 comprise 37 untouched recoverable errors, 24 below the minimum and 26 without a winning set despite sufficient count. The 26 lost at readout comprise 10 missed repairs and 16 harms. A title changes category at most once in this decomposition. It applies to the original 705-check Q32 trace only. [Measurements](retention/REPORT.md) · [Implementation](../../../tools/rbf-field/RETAIN.md)
 
 ## How to read a claim
 
