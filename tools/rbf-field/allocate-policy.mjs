@@ -52,7 +52,7 @@ export function choose(item,h,q,previous=[]) {
 
 // Immediate expected gain plus a bounded fraction of the still unrealized
 // gain for a plausible class that needs more than the next field.
-export function offer(item,r,directed=true) {
+export function offer(item,r,directed=true,collect=null) {
   const {q,a,all,map,near}=r
   const bases=[start(item.model,item.p),all,state(item,r.keep)]
   let best=null
@@ -80,6 +80,7 @@ export function offer(item,r,directed=true) {
       extra+=partial
     }
     const mi=info(yes)-noise, score=gain+.5*extra
+    collect?.push({j,score,mi,gain,extra})
     if (!best||score>best.score+1e-12||Math.abs(score-best.score)<=1e-12&&mi>best.mi+1e-12)
       best={j,score,mi,gain,extra}
   }
