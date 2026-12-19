@@ -32,7 +32,7 @@ function pairs(rows) {
   }
   return out
 }
-function learnField(rows,edges,k) {
+function learnField(rows,edges,k,audit) {
   const x=rows.map(r=>r.raw[k][0]),z=rows.map(r=>r.raw[k][1])
   const [mx,sx]=stats(x),[mz,sz]=stats(z.filter(t=>t>=0))
   const valid=range(x.length).filter(i=>z[i]>=0)
@@ -51,14 +51,19 @@ function learnField(rows,edges,k) {
     for (const q of [2,4,8]) {
       const thresholds=cuts(valid.map(i=>scores[i]),q)
       const symbols=scores.map(v=>bin(v,thresholds))
-      let pos=0,neg=0
+      let pos=0,neg=0,squares=0
       for (let t=0;t<m;t++) {
         const contrast=symbols[left[t]]===symbols[right[t]]?1:-1/(q-1)
+        if (audit) squares+=(sign[t]*contrast)**2
         if (same[t]) pos+=sign[t]*contrast
         else neg+=sign[t]*contrast
       }
       const score=pos/positive-neg/(m-positive)
       const rule={w,q,thresholds,score,used:new Set(valid.map(i=>symbols[i])).size}
+      if (audit) {
+        const variance=squares/m-((pos+neg)/m)**2
+        audit(k,rule,score/Math.sqrt(Math.max(1e-12,variance)))
+      }
       if (!adaptive||score>adaptive.score+1e-12) adaptive=rule
       if (q===4) {
         if (!quartile) quartile=rule
@@ -68,9 +73,9 @@ function learnField(rows,edges,k) {
   }
   return {mx,sx,mz,sz,imCuts:cuts(x,4),quartile,joint4,adaptive}
 }
-export function learn(rows) {
+export function learn(rows,audit) {
   const edges=pairs(rows)
-  return range(76).map(k=>learnField(rows,edges,k))
+  return range(76).map(k=>learnField(rows,edges,k,audit))
 }
 export function encode([im,lv],rule) {
   const x=(im-rule.mx)/rule.sx, z=lv<0?0:(lv-rule.mz)/rule.sz
