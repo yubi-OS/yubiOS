@@ -14,7 +14,7 @@ export function random(seed) {
 }
 
 // Positive definite system with one or several right sides.
-function solve(A,B) {
+export function solve(A,B) {
   for (let i=0;i<A.length;i++) {
     const d = A[i][i]
     if (!(d>0)) throw Error('singular system')
