@@ -1,0 +1,923 @@
+{
+  "original": {
+    "n": 117,
+    "families": 86,
+    "title": 77,
+    "paired": {
+      "asked": 79,
+      "fields": 705,
+      "symbols": [
+        284,
+        0,
+        244,
+        131
+      ],
+      "missing": 46,
+      "attainable": 101,
+      "arms": {
+        "q35": {
+          "raw": 92,
+          "correct": 92,
+          "mainMinusArm": {
+            "wins": [
+              20
+            ],
+            "losses": [
+              100
+            ],
+            "ci95pp": [
+              -2.47934,
+              2.5
+            ]
+          }
+        },
+        "refit": {
+          "raw": 91,
+          "correct": 91,
+          "mainMinusArm": {
+            "wins": [
+              20
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.63158
+            ]
+          }
+        },
+        "main": {
+          "raw": 91,
+          "correct": 92,
+          "mainMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "binary": {
+          "raw": 93,
+          "correct": 92,
+          "mainMinusArm": {
+            "wins": [
+              20
+            ],
+            "losses": [
+              68
+            ],
+            "ci95pp": [
+              -2.52101,
+              2.41935
+            ]
+          }
+        },
+        "hamming": {
+          "raw": 91,
+          "correct": 92,
+          "mainMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "noKernel": {
+          "raw": 91,
+          "correct": 92,
+          "mainMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "noCells": {
+          "raw": 91,
+          "correct": 91,
+          "mainMinusArm": {
+            "wins": [
+              20
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.63158
+            ]
+          }
+        },
+        "noDegrees": {
+          "raw": 91,
+          "correct": 92,
+          "mainMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "strata": {
+        "unseen": {
+          "n": 23,
+          "q35": 19,
+          "binary": 19,
+          "main": 19
+        },
+        "seen": {
+          "n": 94,
+          "q35": 73,
+          "binary": 73,
+          "main": 73
+        },
+        "soc53": {
+          "n": 4,
+          "q35": 2,
+          "binary": 2,
+          "main": 2
+        },
+        "soc13": {
+          "n": 4,
+          "q35": 4,
+          "binary": 4,
+          "main": 4
+        }
+      }
+    },
+    "strict": {
+      "asked": 68,
+      "fields": 353,
+      "symbols": [
+        133,
+        0,
+        122,
+        79
+      ],
+      "missing": 18,
+      "attainable": 100,
+      "arms": {
+        "q35": {
+          "raw": 93,
+          "correct": 93,
+          "mainMinusArm": {
+            "wins": [],
+            "losses": [
+              100
+            ],
+            "ci95pp": [
+              -2.63158,
+              0
+            ]
+          }
+        },
+        "refit": {
+          "raw": 92,
+          "correct": 92,
+          "mainMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "main": {
+          "raw": 92,
+          "correct": 92,
+          "mainMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "binary": {
+          "raw": 92,
+          "correct": 92,
+          "mainMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "hamming": {
+          "raw": 92,
+          "correct": 92,
+          "mainMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "noKernel": {
+          "raw": 92,
+          "correct": 92,
+          "mainMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "noCells": {
+          "raw": 92,
+          "correct": 92,
+          "mainMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "noDegrees": {
+          "raw": 92,
+          "correct": 92,
+          "mainMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "strata": {
+        "unseen": {
+          "n": 23,
+          "q35": 19,
+          "binary": 19,
+          "main": 19
+        },
+        "seen": {
+          "n": 94,
+          "q35": 74,
+          "binary": 73,
+          "main": 73
+        },
+        "soc53": {
+          "n": 4,
+          "q35": 2,
+          "binary": 2,
+          "main": 2
+        },
+        "soc13": {
+          "n": 4,
+          "q35": 4,
+          "binary": 4,
+          "main": 4
+        }
+      }
+    },
+    "full": {
+      "asked": 117,
+      "fields": 8892,
+      "symbols": [
+        3391,
+        14,
+        2568,
+        2238
+      ],
+      "missing": 681,
+      "attainable": null,
+      "arms": {
+        "q35": {
+          "raw": 89,
+          "correct": 89,
+          "mainMinusArm": {
+            "wins": [
+              84
+            ],
+            "losses": [
+              64
+            ],
+            "ci95pp": [
+              -2.5641,
+              2.54237
+            ]
+          }
+        },
+        "refit": {
+          "raw": 89,
+          "correct": 90,
+          "mainMinusArm": {
+            "wins": [],
+            "losses": [
+              64
+            ],
+            "ci95pp": [
+              -2.75229,
+              0
+            ]
+          }
+        },
+        "main": {
+          "raw": 90,
+          "correct": 89,
+          "mainMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "binary": {
+          "raw": 91,
+          "correct": 90,
+          "mainMinusArm": {
+            "wins": [],
+            "losses": [
+              64
+            ],
+            "ci95pp": [
+              -2.75229,
+              0
+            ]
+          }
+        },
+        "hamming": {
+          "raw": 91,
+          "correct": 90,
+          "mainMinusArm": {
+            "wins": [],
+            "losses": [
+              64
+            ],
+            "ci95pp": [
+              -2.75229,
+              0
+            ]
+          }
+        },
+        "noKernel": {
+          "raw": 89,
+          "correct": 90,
+          "mainMinusArm": {
+            "wins": [],
+            "losses": [
+              64
+            ],
+            "ci95pp": [
+              -2.75229,
+              0
+            ]
+          }
+        },
+        "noCells": {
+          "raw": 90,
+          "correct": 90,
+          "mainMinusArm": {
+            "wins": [],
+            "losses": [
+              64
+            ],
+            "ci95pp": [
+              -2.75229,
+              0
+            ]
+          }
+        },
+        "noDegrees": {
+          "raw": 89,
+          "correct": 89,
+          "mainMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "strata": {
+        "unseen": {
+          "n": 23,
+          "q35": 17,
+          "binary": 18,
+          "main": 18
+        },
+        "seen": {
+          "n": 94,
+          "q35": 72,
+          "binary": 72,
+          "main": 71
+        },
+        "soc53": {
+          "n": 4,
+          "q35": 1,
+          "binary": 2,
+          "main": 2
+        },
+        "soc13": {
+          "n": 4,
+          "q35": 4,
+          "binary": 4,
+          "main": 4
+        }
+      }
+    },
+    "strictVs705IM": {
+      "wins": [
+        20
+      ],
+      "losses": [
+        100
+      ],
+      "ci95pp": [
+        -2.47934,
+        2.5
+      ]
+    }
+  },
+  "reverse": {
+    "n": 126,
+    "families": 104,
+    "title": 72,
+    "paired": {
+      "asked": 77,
+      "fields": 705,
+      "symbols": [
+        250,
+        2,
+        260,
+        148
+      ],
+      "missing": 45,
+      "attainable": 93,
+      "arms": {
+        "q35": {
+          "raw": 86,
+          "correct": 81,
+          "mainMinusArm": {
+            "wins": [
+              18,
+              19,
+              20
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              5.55556
+            ]
+          }
+        },
+        "refit": {
+          "raw": 85,
+          "correct": 81,
+          "mainMinusArm": {
+            "wins": [
+              18,
+              19,
+              20
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              5.55556
+            ]
+          }
+        },
+        "main": {
+          "raw": 87,
+          "correct": 84,
+          "mainMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "binary": {
+          "raw": 86,
+          "correct": 82,
+          "mainMinusArm": {
+            "wins": [
+              17,
+              35
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              4.09836
+            ]
+          }
+        },
+        "hamming": {
+          "raw": 87,
+          "correct": 84,
+          "mainMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "noKernel": {
+          "raw": 86,
+          "correct": 84,
+          "mainMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "noCells": {
+          "raw": 87,
+          "correct": 84,
+          "mainMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "noDegrees": {
+          "raw": 87,
+          "correct": 83,
+          "mainMinusArm": {
+            "wins": [
+              19
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.52101
+            ]
+          }
+        }
+      },
+      "strata": {
+        "unseen": {
+          "n": 27,
+          "q35": 9,
+          "binary": 10,
+          "main": 10
+        },
+        "seen": {
+          "n": 99,
+          "q35": 72,
+          "binary": 72,
+          "main": 74
+        },
+        "soc53": {
+          "n": 6,
+          "q35": 4,
+          "binary": 4,
+          "main": 5
+        },
+        "soc13": {
+          "n": 11,
+          "q35": 7,
+          "binary": 7,
+          "main": 7
+        }
+      }
+    },
+    "strict": {
+      "asked": 62,
+      "fields": 353,
+      "symbols": [
+        138,
+        1,
+        136,
+        59
+      ],
+      "missing": 18,
+      "attainable": 88,
+      "arms": {
+        "q35": {
+          "raw": 84,
+          "correct": 79,
+          "mainMinusArm": {
+            "wins": [
+              18,
+              19,
+              20
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              5.55556
+            ]
+          }
+        },
+        "refit": {
+          "raw": 84,
+          "correct": 79,
+          "mainMinusArm": {
+            "wins": [
+              18,
+              19,
+              20
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              5.55556
+            ]
+          }
+        },
+        "main": {
+          "raw": 87,
+          "correct": 82,
+          "mainMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "binary": {
+          "raw": 86,
+          "correct": 82,
+          "mainMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "hamming": {
+          "raw": 87,
+          "correct": 82,
+          "mainMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "noKernel": {
+          "raw": 87,
+          "correct": 82,
+          "mainMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "noCells": {
+          "raw": 85,
+          "correct": 82,
+          "mainMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "noDegrees": {
+          "raw": 86,
+          "correct": 81,
+          "mainMinusArm": {
+            "wins": [
+              19
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.52101
+            ]
+          }
+        }
+      },
+      "strata": {
+        "unseen": {
+          "n": 27,
+          "q35": 8,
+          "binary": 9,
+          "main": 9
+        },
+        "seen": {
+          "n": 99,
+          "q35": 71,
+          "binary": 73,
+          "main": 73
+        },
+        "soc53": {
+          "n": 6,
+          "q35": 4,
+          "binary": 5,
+          "main": 5
+        },
+        "soc13": {
+          "n": 11,
+          "q35": 7,
+          "binary": 7,
+          "main": 7
+        }
+      }
+    },
+    "full": {
+      "asked": 126,
+      "fields": 9576,
+      "symbols": [
+        3705,
+        14,
+        2556,
+        2594
+      ],
+      "missing": 707,
+      "attainable": null,
+      "arms": {
+        "q35": {
+          "raw": 85,
+          "correct": 84,
+          "mainMinusArm": {
+            "wins": [
+              17
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.52101
+            ]
+          }
+        },
+        "refit": {
+          "raw": 84,
+          "correct": 84,
+          "mainMinusArm": {
+            "wins": [
+              17
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.52101
+            ]
+          }
+        },
+        "main": {
+          "raw": 85,
+          "correct": 85,
+          "mainMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "binary": {
+          "raw": 86,
+          "correct": 85,
+          "mainMinusArm": {
+            "wins": [
+              17
+            ],
+            "losses": [
+              14
+            ],
+            "ci95pp": [
+              -2.38095,
+              2.4
+            ]
+          }
+        },
+        "hamming": {
+          "raw": 86,
+          "correct": 85,
+          "mainMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "noKernel": {
+          "raw": 83,
+          "correct": 84,
+          "mainMinusArm": {
+            "wins": [
+              17
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.52101
+            ]
+          }
+        },
+        "noCells": {
+          "raw": 85,
+          "correct": 85,
+          "mainMinusArm": {
+            "wins": [
+              18
+            ],
+            "losses": [
+              14
+            ],
+            "ci95pp": [
+              -2.38095,
+              2.38095
+            ]
+          }
+        },
+        "noDegrees": {
+          "raw": 84,
+          "correct": 85,
+          "mainMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "strata": {
+        "unseen": {
+          "n": 27,
+          "q35": 11,
+          "binary": 11,
+          "main": 11
+        },
+        "seen": {
+          "n": 99,
+          "q35": 73,
+          "binary": 74,
+          "main": 74
+        },
+        "soc53": {
+          "n": 6,
+          "q35": 5,
+          "binary": 5,
+          "main": 5
+        },
+        "soc13": {
+          "n": 11,
+          "q35": 7,
+          "binary": 7,
+          "main": 7
+        }
+      }
+    },
+    "strictVs705IM": {
+      "wins": [
+        18,
+        19,
+        20,
+        97
+      ],
+      "losses": [
+        15,
+        17,
+        59
+      ],
+      "ci95pp": [
+        -3.27869,
+        4.91803
+      ]
+    }
+  },
+  "pass": false
+}
