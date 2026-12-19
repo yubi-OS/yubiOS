@@ -37,6 +37,7 @@ on:
       - 'papers/data/rbf-field/contrast/**'
       - 'papers/data/rbf-field/attainment/**'
       - 'papers/data/rbf-field/memory/**'
+      - 'papers/data/rbf-field/reliability/**'
       - 'papers/data/rbf-field/MATH.md'
       - 'papers/data/rbf-field/ratios-review/checkpoint/**'
 permissions:
@@ -293,3 +294,21 @@ jobs:
           done
           git diff --exit-code -- papers/data/rbf-field/memory
           node tools/rbf-field/memory-score.mjs check
+  reliability:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Refit Q36b gates and verify all switches before joining outcomes
+        shell: bash
+        run: |
+          set -euo pipefail
+          node tools/rbf-field/rely-tests.mjs
+          for split in original reverse; do
+            node tools/rbf-field/rely-run.mjs train "$split"
+            node tools/rbf-field/rely-run.mjs freeze "$split"
+          done
+          git diff --exit-code -- papers/data/rbf-field/reliability
+          node tools/rbf-field/rely-score.mjs check
