@@ -1,0 +1,69 @@
+{
+  "48": {
+    "different_reference_copies": 33,
+    "copy_terms": [
+      "VacationRental",
+      "RadioSeries",
+      "AddAction",
+      "UKNonprofitType",
+      "DENonprofitType",
+      "FindAction",
+      "InsertAction",
+      "MediaGallery",
+      "EntertainmentBusiness",
+      "AMRadioChannel",
+      "WebPage",
+      "ReturnMethodEnumeration",
+      "BoatReservation",
+      "SearchResultsPage",
+      "RadioChannel",
+      "ApartmentComplex",
+      "SportsTeam",
+      "FireStation",
+      "BusTrip",
+      "ExchangeRateSpecification",
+      "EndorseAction",
+      "HousePainter",
+      "EventReservation",
+      "ContactPage",
+      "WPSideBar",
+      "TVClip",
+      "RadioSeason",
+      "AboutPage",
+      "HVACBusiness",
+      "WatchAction",
+      "USNonprofitType",
+      "GovernmentPermit",
+      "Collection"
+    ],
+    "grades": {
+      "absent": 14,
+      "partial": 10
+    }
+  },
+  "ambient": {
+    "different_reference_copies": 10,
+    "copy_terms": [
+      "FindAction",
+      "EntertainmentBusiness",
+      "SearchResultsPage",
+      "RadioChannel",
+      "BusTrip",
+      "TVEpisode",
+      "ContactPage",
+      "TVClip",
+      "DiscoverAction",
+      "AboutPage"
+    ],
+    "grades": {
+      "absent": 16,
+      "partial": 8
+    }
+  },
+  "paired_grades_48_then_ambient": {
+    "absent/absent": 9,
+    "partial/partial": 3,
+    "partial/absent": 7,
+    "absent/partial": 5
+  }
+}

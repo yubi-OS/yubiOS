@@ -1,0 +1,37 @@
+{
+  "model": "@cf/baai/bge-m3",
+  "pooling": "cls",
+  "encoding": "float32-le",
+  "shape": [
+    172,
+    1024
+  ],
+  "manifest_sha256": "dd727d7b1e950f03630474e706d2550bd596ea0af205a88788ddd28ecd1afd25",
+  "sha256": "1564b892cf72d53a47fc7fed314b5c6d02a2abbbeee811128aa2089879648178",
+  "parts": [
+    {
+      "file": "nested-00.f32",
+      "sha256": "6c5d86db868de65dde55f97c8eb9cadcf21e228c12472edc83ca89f88b9e4b72"
+    },
+    {
+      "file": "nested-01.f32",
+      "sha256": "77c6426f54354b30fdab15a6d3552b53147b42951b9dfd486253f131a365e8ae"
+    },
+    {
+      "file": "nested-02.f32",
+      "sha256": "fc2e47321e68b1f6d22e34d769f1a0928c077ba6b0355822f916a99f0bc42a76"
+    },
+    {
+      "file": "nested-03.f32",
+      "sha256": "79f36d9305bd4a470267ae2ee32a81dfdadfb6bca8454db7de732c810e0c88ee"
+    },
+    {
+      "file": "nested-04.f32",
+      "sha256": "fbbc8c1eac4be11dd9c2a392af9ad03ea2b60c4f23b836dec7fb5501f5841d0b"
+    },
+    {
+      "file": "nested-05.f32",
+      "sha256": "5f05665d24741045c464b875eff816f15caae677d5956bda6bee8f250e873646"
+    }
+  ]
+}

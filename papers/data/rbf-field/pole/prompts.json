@@ -1,0 +1,18 @@
+{
+  "authorship": "Who wrote, translated, edited or illustrated this work?",
+  "publication": "When, where or in which edition was this material published?",
+  "media": "What artistic medium, cast, recording, track or game is described?",
+  "parts": "What is the subject, source, section or component of this material?",
+  "schedule": "When does this event run and how can people attend?",
+  "program": "Who is organizing or performing, at which venue and on what program?",
+  "contact": "How can someone reach the listed contact by phone, fax or email?",
+  "membership": "Who belongs to, works for, founded or is affiliated with the organization?",
+  "premises": "What is the street address, opening schedule, menu or on-site facility?",
+  "geography": "What coordinates, boundaries or geographic identifiers locate this place?",
+  "financial": "What price, currency, fee, salary or interest on a loan is specified?",
+  "employment": "What job is open and what skills or experience are required?",
+  "service": "Who provides this service, through which channels and to which eligible area?",
+  "transaction": "What is being offered, reserved, ordered or paid for?",
+  "participants": "Who took part in the action, on what object and with what outcome?",
+  "evaluation": "What was reviewed and how was it rated?"
+}

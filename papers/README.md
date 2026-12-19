@@ -6,7 +6,9 @@
 ## PART I — Lensing findings (consolidated)
 
 ### F1. The Möbius chart is already a lens (exact, not metaphor)
-φθ ∈ PSL(2,ℂ) with index profile n(z) = |φθ′(z)| is Leonhardt's optical conformal mapping (Science 312:1777, 2006; lens designs: Schmiele et al., PRA 81:033837, 2010). Every run to date freezes φθ at identity: the framework has been carrying an **unpowered lens**. Refining φθ = lens design in the literal optical sense.
+φθ ∈ PSL(2,ℂ) with index profile n(z) = |φθ′(z)| is Leonhardt's optical conformal mapping (Science 312:1777, 2006; lens designs: Schmiele et al., PRA 81:033837, 2010). The runs summarized here on August 13 used the identity chart, an **unpowered lens**. Refining φθ = lens design in the literal optical sense.
+
+**Later evidence.** [Paper III’s August 22 addendum](curved-corpus-unified-2026-08-22-v2.tex#L241-L258) optimized all six parameters for a spectral objective. [Paper IV](dimensional-focal-point-2026-11-10.tex#L166-L185) varied a single planar scale for packing. [Paper V](conserved-occupancy-2026-11-25.tex#L73-L79) moved the dilation to the full embedding sphere. [Q31](data/rbf-field/switch/REPORT.md#where-the-maps-belong) separates those uses and tests whether that last lens predicts which changes of class to accept. Its extra feature gave no gain in final accuracy over the adaptive gate.
 
 ### F2. The atom is a ray tracer (exact)
 The geodesic-only criterion is discrete Fermat's principle; the Φ(k) ladder is the eikonal S on coverage shells; Δ ≥ 0 = rays never move backward in optical path length. Snell's law is the corner condition of the same variational problem at an index discontinuity (Kalaba & Ueno 1974; Tyc 1997).
@@ -190,3 +192,9 @@ Paper V carries the angular and binary spectra into a held-out recognition exper
 ### Paper V field instrument — handwritten and spoken digits
 
 The [multimodal occupancy instrument](../tools/multimodal-occupancy/README.md) evaluates 480 public observations from UCI Optdigits and FSDD using Cloudflare BGE-M3. The [field report](data/multimodal-digits/STUDY.md) compares four held-out recognition directions, fixed-scale packing, class amounts and signed Walsh degrees against raw measurement baselines.
+
+## The data flow, formalized, and where an RBF kernel belongs (2026-11-30)
+
+[Data flow and the six questions](data/rbf-field/DATAFLOW.md) · [RBF mathematics](data/rbf-field/RBF.md) · [Live results](data/rbf-field/README.md) · [Instrument](../tools/rbf-field/README.md)
+
+Every stage of Papers I–V, from source text to verdict, as a typed map with its code and production route. Paper V's Gibbs weight is already a chordal Gaussian RBF at $\gamma=1/(2\tau)$, and its bandwidth is the README's heat time at $t=1/(2\kappa)$. Three live Cloudflare BGE-M3 banks (PR #340's Schema.org manifest, 165 Onto-Explorer terms and all 658 eligible Schema.org 30.1 types), embedded and measured in the Cloudflare sandbox without storing vectors, show three things. The kernel atom delta reproduces every chordal atom decision while the distributional (MMD) delta does not compose. The data recognize Schema.org's hierarchy to depth 3, best through a lensed RBF average-linkage tree, and held-out types are placed under their true ancestors well above chance (centroid scorer: 81%, 73% and 88% at levels 1–3). The lens amplifies vocabulary register more than shared meaning.

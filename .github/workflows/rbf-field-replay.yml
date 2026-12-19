@@ -1,0 +1,216 @@
+name: RBF reciprocal and curve replay
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/rbf-field-replay.yml'
+      - 'tools/rbf-field/**'
+      - 'tools/edge-standard/**'
+      - 'tools/spectral-standard/**'
+      - 'tools/ontology-field/measure.py'
+      - 'tools/corpus-auditor/**'
+      - 'tools/occupancy/**'
+      - 'tools/phonon-dispersion/**'
+      - 'tools/spectral-decomposer/**'
+      - 'papers/ratios-of-ratios.xlsx'
+      - 'papers/data/rbf-field/DATAFLOW.md'
+      - 'papers/data/rbf-field/QUESTION-AUDIT.md'
+      - 'papers/data/rbf-field/live-schema-readout.json'
+      - 'papers/data/rbf-field/reciprocal/**'
+      - 'papers/data/rbf-field/width/**'
+      - 'papers/data/rbf-field/applied/**'
+      - 'papers/data/rbf-field/selection/**'
+      - 'papers/data/rbf-field/acquisition/**'
+      - 'papers/data/rbf-field/direction/**'
+      - 'papers/data/rbf-field/pole/**'
+      - 'papers/data/rbf-field/expansion/**'
+      - 'papers/data/rbf-field/recovery/**'
+      - 'papers/data/rbf-field/calibration/**'
+      - 'papers/data/rbf-field/repair/**'
+      - 'papers/data/rbf-field/transitions/**'
+      - 'papers/data/rbf-field/reachability/**'
+      - 'papers/data/rbf-field/adaptive/**'
+      - 'papers/data/rbf-field/fusion/**'
+      - 'papers/data/rbf-field/switch/**'
+      - 'papers/data/rbf-field/retention/**'
+      - 'papers/data/rbf-field/MATH.md'
+      - 'papers/data/rbf-field/ratios-review/checkpoint/**'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Install offline replay dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y python3-numpy python3-scipy python3-openpyxl python3-torch
+      - name: Replay the frozen decoder and geometry
+        shell: bash
+        run: |
+          data=papers/data/rbf-field
+          out="$RUNNER_TEMP/reciprocal"
+          mkdir -p "$out"
+          unzip -oq "$data/width/bge-m3-bank.zip" -d "$out/bank"
+          (cd "$data/ratios-review/checkpoint" && sha256sum -c SHA256SUMS)
+          cat "$data"/ratios-review/checkpoint/q14-profile-ambient.pt.gz.[0-9][0-9] | gzip -dc > "$out/model.pt"
+          /usr/bin/python3 tools/rbf-field/reciprocal.py "$out/model.pt" "$out"
+          /usr/bin/python3 tools/rbf-field/reciprocal-pairs.py "$out/model.pt" "$out/paired-assignment.json"
+          /usr/bin/python3 tools/rbf-field/curve-audit.py "$out/bank" "$out"
+          node tools/rbf-field/normalized-placement.mjs "$out/bank" "$out/placement.json"
+          /usr/bin/python3 tools/rbf-field/oracle-input.py "$out/bank" "$out/oracle"
+          node tools/rbf-field/local-oracle.mjs "$out/oracle" "$out/oracle/verdicts.json"
+          mkdir -p "$out/signed"
+          signed="$data/reciprocal/signed"
+          (cd "$signed/checkpoint" && sha256sum -c SHA256SUMS)
+          cat "$signed"/checkpoint/native.pt.gz.[0-9][0-9] | gzip -dc > "$out/native.pt"
+          echo 'fd722e9779b7aaeb50c85299d45cf5c61454bb40b1799d0988aef6df464ea7ad  native.pt' | (cd "$out" && sha256sum -c -)
+          cp "$signed/source.f32" "$signed/source-receipt.json" "$out/signed/"
+          /usr/bin/python3 tools/rbf-field/signed-decode.py native "$out/native.pt" --folder "$out/signed"
+          /usr/bin/python3 tools/rbf-field/signed-decode.py powered "$out/model.pt" --folder "$out/signed"
+          for arm in native powered; do
+            cmp "$signed/$arm-generations.json" "$out/signed/$arm-generations.json"
+          done
+          /usr/bin/python3 tools/rbf-field/signed-reciprocal.py "$out/model.pt" "$out/signed/scores.json"
+          /usr/bin/python3 tools/rbf-field/signed-reciprocal.py "$out/model.pt" "$out/signed/historical-scores.json" --folder "$data/reciprocal" --historical
+          /usr/bin/python3 tools/rbf-field/check-reciprocal.py "$out" --signed
+      - name: Replay Q17 source routing and both decoder returns offline
+        run: /usr/bin/python3 tools/rbf-field/check-route.py
+      - name: Refit Q18 and verify both transfer and field decisions offline
+        run: /usr/bin/python3 tools/rbf-field/check-selection.py
+      - name: Replay Q19 queues, responses and shuffled evidence offline
+        run: /usr/bin/python3 tools/rbf-field/check-acquisition.py
+      - name: Replay Q20 signed directions, blind questions and shuffled controls offline
+        run: /usr/bin/python3 tools/rbf-field/check-direction.py
+      - name: Verify Q21 all-ones geometry, exhaustive completion and question costs
+        run: /usr/bin/python3 tools/rbf-field/check-pole.py
+      - name: Replay Q22 independent transfer and Q23 reserve evidence offline
+        run: /usr/bin/python3 tools/rbf-field/check-expansion.py
+      - name: Verify Q24 locked queues, marginal gain and parent controls offline
+        run: /usr/bin/python3 tools/rbf-field/check-recovery.py
+      - name: Refit Q25 and verify blinded priorities, review and matched controls
+        run: /usr/bin/python3 tools/rbf-field/check-calibration.py
+      - name: Verify Q26 grouped repair and harm forecasts on the occupation bank
+        run: /usr/bin/python3 tools/rbf-field/check-repair.py
+      - name: Check Q27 destinations, conditional outcomes and single-answer ceilings
+        run: /usr/bin/python3 tools/rbf-field/check-transition.py
+      - name: Re-solve Q28 minimum evidence and verify signed Walsh rankings
+        run: /usr/bin/python3 tools/rbf-field/check-reachability.py
+
+  adaptive:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Extract just the Q29 reader and its archived inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/q29"
+          mkdir -p "$out"
+          git archive HEAD -- LICENSE tools/rbf-field/{adaptive*.mjs,ADAPTIVE.md} \
+            papers/data/rbf-field/{adaptive,MATH.md,DATAFLOW.md,QUESTION-AUDIT.md} \
+            papers/data/rbf-field/repair/{LICENSE.md,occupations.json,receipt.json,vectors.f32} \
+            papers/data/rbf-field/transitions/{LICENSE.md,skills.json} \
+            papers/data/rbf-field/reachability/{LICENSE.md,diagnostics.json} | tar -xf - -C "$out"
+          cd "$out"
+          cp papers/data/rbf-field/adaptive/review.html review.html
+          node tools/rbf-field/adaptive-run.mjs example nannies.json
+      - name: Replay Q29 stopping rules and verify both grouped splits offline
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/q29"
+          node tools/rbf-field/adaptive-run.mjs check
+          node tools/rbf-field/adaptive-run.mjs request nannies.json greedy
+      - name: Publish the verified offline reader and interactive report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Q29-adaptive-stopping
+          path: ${{ runner.temp }}/q29/
+          if-no-files-found: error
+          retention-days: 30
+
+  fusion:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Extract the Q30 reader, frozen traces and reference inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/q30"
+          mkdir -p "$out"
+          git archive HEAD -- LICENSE tools/rbf-field/{fusion*.mjs,FUSION.md,adaptive*.mjs} \
+            papers/data/rbf-field/{fusion,MATH.md,DATAFLOW.md,SOURCES.md,QUESTION-AUDIT.md} \
+            papers/data/rbf-field/repair/{LICENSE.md,occupations.json,receipt.json,vectors.f32} \
+            papers/data/rbf-field/transitions/{LICENSE.md,skills.json,receipt.json} \
+            papers/data/rbf-field/reachability/{LICENSE.md,PAIRED.md,paired.json} \
+            papers/data/rbf-field/adaptive/{PLAN.md,REPORT.md,results.json,*-primary.json} | tar -xf - -C "$out"
+      - name: Verify fusion decisions, matched budgets and grouped intervals offline
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/q30"
+          node tools/rbf-field/fusion-tests.mjs
+          node tools/rbf-field/fusion-run.mjs check original
+          node tools/rbf-field/fusion-run.mjs check reverse
+          node tools/rbf-field/fusion-score.mjs check
+          node tools/rbf-field/fusion-diagnostic.mjs check
+          node tools/rbf-field/fusion-view.mjs review.html
+          if command -v google-chrome >/dev/null; then
+            google-chrome --headless --disable-gpu --dump-dom "file://$PWD/review.html" > "$RUNNER_TEMP/q30-dom.html"
+            grep -Fq 'Start 49 → Final 51' "$RUNNER_TEMP/q30-dom.html"
+          fi
+          node tools/rbf-field/adaptive-run.mjs example nannies.json
+          node tools/rbf-field/fusion-run.mjs request nannies.json sphere
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Q30-fusion
+          path: ${{ runner.temp }}/q30/
+          if-no-files-found: error
+          retention-days: 30
+  switch:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Refit Q31 within families and replay both frozen panels offline
+        shell: bash
+        run: |
+          set -euo pipefail
+          node tools/rbf-field/switch-tests.mjs
+          node tools/rbf-field/switch-run.mjs check original
+          node tools/rbf-field/switch-run.mjs check reverse
+          node tools/rbf-field/switch-score.mjs check
+          node tools/rbf-field/adaptive-run.mjs example "$RUNNER_TEMP/q31.json"
+          node tools/rbf-field/switch-run.mjs request original "$RUNNER_TEMP/q31.json"
+  retention:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Refit Q32 and check paid subsets, interventions and matched comparisons
+        shell: bash
+        run: |
+          set -euo pipefail
+          node tools/rbf-field/retain-tests.mjs
+          node tools/rbf-field/retain-run.mjs check original
+          node tools/rbf-field/retain-run.mjs check reverse
+          node tools/rbf-field/retain-score.mjs check
+          node tools/rbf-field/retain-gap.mjs check
+          node tools/rbf-field/adaptive-run.mjs example "$RUNNER_TEMP/q32.json"
+          node tools/rbf-field/retain-run.mjs request original "$RUNNER_TEMP/q32.json"

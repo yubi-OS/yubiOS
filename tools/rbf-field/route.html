@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Ontology review · yubiOS</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f2f5f5;margin:0;color:#122b39;font:15px/1.48 system-ui,sans-serif}
+header{background:#112f3b;color:white}header>div,main,footer{max-width:1450px;margin:auto;padding:20px 3vw}
+.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{font-size:19px;letter-spacing:-.5px}.brand span{color:#9ee4cf;margin-right:20px;font-weight:700}
+button,select,input{font:inherit;font-size:14px;border:1px solid #bacbcf;border-radius:7px;padding:8px 11px;background:white;color:inherit;max-width:100%}
+button,select{cursor:pointer}button{font-weight:600}header button{background:transparent;border-color:#7a969d}header button:last-child{background:#a0edd5;color:#153944}
+button:hover{border-color:#00a883}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #1f8aad}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,2.4vw,35px);font-weight:650;letter-spacing:-1px}h2{font-size:19px;letter-spacing:-.4px}h3{font-size:16px}
+small,footer,.muted{color:#49616c;font-size:13px}
+.kicker{color:#116959;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700}
+.metrics,.board,.pair{display:grid;gap:14px}.metrics{grid-template-columns:repeat(4,1fr);margin:16px 0}.metrics div,.panel{background:white;border:1px solid #dae3e4;border-radius:12px;padding:17px;min-width:0}
+.metrics b{font-size:25px;display:block;letter-spacing:-.6px;font-weight:600}
+.board{grid-template-columns:260px minmax(0,1fr) minmax(300px,.8fr);align-items:start}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stack{display:grid;gap:14px;min-width:0}
+.panel>*+*{margin-top:11px}
+aside select,aside input{width:100%}
+#queue{max-height:700px;overflow:auto;margin-inline:-8px}
+#queue button{width:100%;display:block;text-align:left;padding:10px 9px;border:1px solid transparent;border-top-color:#e7eeee;border-radius:6px;font-weight:500;overflow-wrap:anywhere}
+#queue button:hover{background:#edf7f5}#queue button[aria-current=true]{background:#dff2ee;border-color:#248472}
+#queue small{display:block}.badge{background:#dff4ed;color:#006550;padding:5px 9px;border-radius:6px;font-size:13px;font-weight:600}.review{background:#fff0d6;color:#864500}
+#source{font-size:18px;line-height:1.4}#source,#ident,#returns,#neighbors{overflow-wrap:anywhere}
+#decision{background:#f4f7f7;padding:10px;border-radius:8px}
+table{width:100%;font-size:13px;text-align:left;border-collapse:collapse}td,th{padding:6px 3px;vertical-align:top;border-bottom:1px solid #e2eaeb;overflow-wrap:anywhere}
+td:last-child,th:last-child{text-align:right}th{font-weight:600;color:#4a6069}
+canvas{display:block;width:100%;aspect-ratio:1;cursor:crosshair}
+figure{margin:0;text-align:center;min-width:0}figcaption{font-size:13px;color:#405d66}
+figure strong{font-size:14px}
+#legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px}
+.dot{height:10px;width:10px;border-radius:50%;display:inline-block;margin-right:5px}
+.weight{display:grid;grid-template-columns:110px 1fr 46px;gap:7px;align-items:center;font-size:13px}.weight b{text-align:right}.track{background:#edf2f2;border-radius:4px}.bar{height:7px;border-radius:4px}
+.neighbor,.return{border-top:1px solid #e1e8e8;padding:10px 0;font-size:14px}
+.neighbor p,.return p{margin:5px 0}
+footer a{color:#126553}.em{font-weight:650;color:#146b5e}
+@media(max-width:1120px){.board{grid-template-columns:225px minmax(0,1fr)}.board>div:last-child{grid-column:2}}
+@media(max-width:740px){.board{display:block}.metrics{grid-template-columns:1fr 1fr;gap:8px}.stack{margin-top:12px}#queue{max-height:164px}.panel,.metrics div{padding:12px}.metrics b{font-size:21px}.actions{gap:6px}td,th{font-size:12px}table{table-layout:fixed}}
+</style>
+<header><div class="row"><div class="brand"><span>yubiOS</span>Ontology review</div><div class="actions"><small style="color:#c1dadd" id="progress"></small><button id="json">Export JSON</button><button id="csv">Export CSV</button></div></div></header>
+<main>
+<div class="kicker" id="mode"></div>
+<h1>Review family assignments</h1>
+<p class="muted" id="intro"></p>
+<section class="metrics" id="metrics"></section>
+<div class="board">
+<aside class="panel">
+<h2>Source queue</h2>
+<input id="query" placeholder="Find an ID or phrase" aria-label="Search records">
+<select id="filter" aria-label="Filter sources"><option value="all">All records</option><option value="review">Needs review</option><option value="suggested">Suggested</option><option value="wrong">Suggestion ≠ label</option><option value="open">No reviewer decision</option></select>
+<div class="muted" id="count"></div><div id="queue"></div>
+</aside>
+<div class="stack">
+<section class="panel">
+<div class="row"><h2 id="ident"></h2><div id="status" class="badge"></div></div>
+<p id="source"></p><p id="label" class="muted"></p>
+<div id="decision"><div class="row"><label for="choice">Reviewer decision</label><select id="choice"></select></div>
+<small>Export before closing. Your choice stays separate from the source label.</small></div>
+<p id="reason" class="muted"></p>
+<table><thead><tr><th>Reading</th><th>Native RBF</th><th>Lensed RBF</th></tr></thead><tbody id="compare"></tbody></table>
+</section>
+<section class="panel">
+<div class="row"><h2>Field view</h2><select id="proj" aria-label="Projection"><option>PC 1–3 sphere</option><option>PC 4–6 sphere</option><option>PC 1–2 plane</option></select></div>
+<div class="row"><label for="stage">Show points from</label><select id="stage"></select></div>
+<div class="pair">
+<figure><strong>Native</strong><canvas id="native" aria-label="Native query projection"></canvas><figcaption id="ncap"></figcaption></figure>
+<figure><strong>Lensed</strong><canvas id="powered" aria-label="Lensed query projection"></canvas><figcaption id="pcap"></figcaption></figure>
+</div>
+<div id="legend"></div>
+<p class="muted">Select a point or use the source queue. Color shows the RBF winner. Faint points lie on the far hemisphere. The rings mark your selection. Counts use the full 1,024 coordinates. A projection can hide distinct points.</p>
+</section>
+</div>
+<div class="stack">
+<section class="panel">
+<div class="row"><h2>Evidence</h2><select id="arm" aria-label="Chart for evidence"><option value="native">Native</option><option value="powered">Lensed</option></select></div>
+<p id="winner" class="em"></p><p class="muted" id="detail"></p>
+<h3>Share of one item</h3><div id="weights"></div>
+<small>Gibbs weights show resemblance across families. They are separate from the RBF score and do not measure confidence.</small>
+<h3>Nearest references</h3><div id="neighbors"></div>
+</section>
+<section class="panel" id="audit"><h2>Decoder audit</h2><p class="muted">Generated text can change facts. The queue always uses the original reading.</p><div id="returns"></div></section>
+</div>
+</div>
+</main>
+<footer>yubiOS · PR #342 / Q17 · BGE-M3 CLS · Reference definitions adapted from <a href="https://schema.org/">Schema.org 30.1</a> under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. This file contains the supplied text and works offline.</footer>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+'use strict';
+const $=s=>document.getElementById(s), data=JSON.parse($('data').textContent), rows=data.records, s=data.summary;
+const original=r=>r.measurements.original, names={original:'Source',native:'Native return',powered:'Lensed return'};
+const families=Object.keys(original(rows[0]).native.weights), colors=['#1166bb','#a74b95','#c45616','#6755c2','#008073','#729121'];
+const color=f=>colors[families.indexOf(f)], decisions=new Map();
+let index=0;
+function add(parent,tag,text,cls=''){
+ const el=document.createElement(tag); el.className=cls;el.textContent=text;parent.append(el);return el;
+}
+function metric(label,num,sub){const box=add($('metrics'),'div','');add(box,'small',label);add(box,'b',num);add(box,'small',sub)}
+$('mode').textContent='Q17   /   '+data.mode+'   /   '+data.references+' references';
+$('intro').textContent='Suggestions require agreement across three readings and sufficient reference similarity. Verify every assignment.';
+metric('Suggestions',s.suggested+' / '+s.total,(s.total-s.suggested)+' sent to review');
+if(s.selected)metric('Correct suggestions',s.correct+' / '+s.selected,'Among labeled suggestions');
+else metric('Labeled inputs',s.labelled,'No scored suggestions');
+const field=data.stages.original.charts;
+metric('Packing centers',field.native.packing+' → '+field.powered.packing,'Native → lensed · fixed chord');
+metric('Distinct patterns',field.native.patterns+' → '+field.powered.patterns,'16 / 64 landmarks · source');
+for(const k of Object.keys(data.stages))$('stage').add(new Option(names[k],k));
+$('choice').add(new Option('Pending',''));$('choice').add(new Option('Defer / outside scope','defer'));
+for(const f of families){
+ $('choice').add(new Option(f,f));const tag=add($('legend'),'span','');
+ add(tag,'span','','dot').style.background=color(f);add(tag,'span',f);
+}
+function queue(){
+ const q=$('query').value.trim().toLowerCase(), filter=$('filter').value, list=$('queue');
+ list.replaceChildren();
+ rows.forEach((r,i)=>{
+  const pred=original(r).suggestion;
+  if(!(r.id+' '+(r.text||'')).toLowerCase().includes(q))return;
+  if(filter==='review'&&pred || filter==='suggested'&&!pred || filter==='wrong'&&(!r.label||!pred||r.label===pred) || filter==='open'&&decisions.has(r.id))return;
+  const b=add(list,'button',r.id);
+  b.setAttribute('aria-current',String(i===index));b.onclick=()=>select(i);
+  add(b,'small',(pred||'Review')+(decisions.has(r.id)?' · '+decisions.get(r.id):''));
+  b.dataset.index=i;
+ });
+ $('count').textContent=list.childElementCount+' of '+rows.length+' shown';
+ $('progress').textContent=decisions.size+' / '+rows.length+' reviewed';
+}
+function filterRows(){
+ queue();const first=$('queue').firstChild;
+ if(first&&!$('queue').querySelector('[aria-current=true]'))select(+first.dataset.index);
+}
+function select(i){
+ index=i;queue();const r=rows[i],v=original(r);
+ $('ident').textContent=r.id;$('source').textContent=r.text||'Vector input';
+ $('label').textContent='Supplied label · '+(r.label||'None');
+ $('status').textContent=v.suggestion?'Suggested · '+v.suggestion:'Review';
+ $('status').className='badge'+(v.suggestion?'':' review');
+ $('choice').value=decisions.get(r.id)||'';
+ $('reason').textContent=(v.reasons.join(' · ')||'Three readings agree')+'. Centroid '+v.centroid+' · nearest native cosine '+v.native.neighbors[0].cosine.toFixed(3)+' · cutoff '+data.stages.original.cutoff.toFixed(3);
+ $('compare').replaceChildren();$('returns').replaceChildren();$('audit').hidden=!r.measurements.native;
+ for(const [stage,m] of Object.entries(r.measurements)){
+  const line=add($('compare'),'tr','');add(line,'td',names[stage]);
+  for(const a of ['native','powered'])add(line,'td',m[a].family+(m[a].family!==v[a].family?' ↺':''));
+  if(stage!=='original'){
+   const block=add($('returns'),'div','','return');add(block,'strong',names[stage]);
+   add(block,'p',m.generated);
+   add(block,'small',['native','powered'].map(a=>(a==='native'?'Native':'Lensed')+' pattern '+(JSON.stringify(m[a].pattern)===JSON.stringify(v[a].pattern)?'retained':'changed')).join(' · '));
+  }
+ }
+ evidence();draw();
+}
+function evidence(){
+ const stage=$('stage').value,a=$('arm').value,m=rows[index].measurements[stage][a];
+ $('winner').textContent=names[stage]+' · '+m.family;
+ $('detail').textContent='Runner-up '+m.second+' · RBF gap '+m.margin.toFixed(4)+'. Landmarks '+m.pattern.join(' / ')+'. Pattern vote '+(m.pattern_vote||'unseen')+'.';
+ $('weights').replaceChildren();
+ for(const [f,v] of Object.entries(m.weights).sort((a,b)=>b[1]-a[1])){
+  const line=add($('weights'),'div','','weight');add(line,'span',f);
+  const bar=add(add(line,'div','','track'),'div','','bar');
+  bar.style.width=(100*v)+'%';bar.style.background=color(f);add(line,'b',(100*v).toFixed(1)+'%');
+ }
+ $('neighbors').replaceChildren();
+ for(const n of m.neighbors){
+  const b=add($('neighbors'),'div','','neighbor');add(b,'strong',n.term);
+  add(b,'p',n.text);add(b,'small',n.family+' · cosine '+n.cosine.toFixed(3));
+ }
+}
+function draw(){
+ const stage=$('stage').value, kind=$('proj').selectedIndex, start=kind===1?3:0;
+ const scale=Math.max(.000001,...rows.flatMap(r=>['native','powered'].map(a=>Math.hypot(...r.measurements[stage][a].pc.slice(0,2)))));
+ for(const a of ['native','powered']){
+  const canvas=$(a),ctx=canvas.getContext('2d'),info=data.stages[stage].charts[a];
+  $(a==='native'?'ncap':'pcap').textContent=info.packing+' centers · '+info.patterns+' patterns';
+  canvas.width=canvas.height=640;ctx.translate(320,320);ctx.scale(2,2);ctx.lineWidth=1;
+  function oval(rx,ry,fill){
+   ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,2*Math.PI);
+   if(fill){ctx.fillStyle='#f2f8f8';ctx.fill()}ctx.strokeStyle='#c4d9dc';ctx.stroke();
+  }
+  if(kind!==2){oval(139,139,true);for(const n of [1,63,116]){oval(n,139);oval(139,n)}}
+  else{for(let k=-120;k<=120;k+=40){ctx.strokeStyle=k?'#e0eaeb':'#6b9195';ctx.beginPath();ctx.moveTo(k,-140);ctx.lineTo(k,140);ctx.moveTo(-140,k);ctx.lineTo(140,k);ctx.stroke()}}
+  const pts=rows.map((r,i)=>{
+   const m=r.measurements[stage][a],[x,y,z]=m.pc.slice(start,start+3),d=kind===2?scale:Math.hypot(x,y,z)||1;
+   return {i,x:139*x/d,y:-139*y/d,z:kind===2?1:z/d,c:color(m.family)};
+  }).sort((p,q)=>(p.i===index)-(q.i===index)||p.z-q.z);
+  for(const p of pts){
+   ctx.globalAlpha=p.z<0&&p.i!==index?.45:1;
+   ctx.beginPath();ctx.arc(p.x,p.y,p.i===index?6:rows.length>50?3.6:5,0,2*Math.PI);ctx.fillStyle=p.c;ctx.fill();ctx.strokeStyle='white';ctx.stroke();
+   if(p.i===index){ctx.beginPath();ctx.arc(p.x,p.y,10,0,2*Math.PI);ctx.strokeStyle='#0c303f';ctx.lineWidth=2.5;ctx.stroke()}
+  }
+  canvas.onclick=e=>{
+   const b=canvas.getBoundingClientRect(),x=(e.clientX-b.left)*320/b.width-160,y=(e.clientY-b.top)*320/b.height-160;
+   const dist=p=>Math.hypot(x-p.x,y-p.y),nearest=pts.slice().sort((u,v)=>dist(u)-dist(v))[0];
+   if(dist(nearest)<12){$('query').value='';$('filter').value='all';$('arm').value=a;select(nearest.i);$('queue').querySelector('[aria-current=true]').scrollIntoView({block:'nearest'})}
+  };
+ }
+}
+$('choice').onchange=()=>{const id=rows[index].id,v=$('choice').value;if(v)decisions.set(id,v);else decisions.delete(id);queue()};
+$('filter').onchange=filterRows;$('query').oninput=filterRows;$('arm').onchange=evidence;$('proj').onchange=draw;$('stage').onchange=()=>{draw();evidence()};
+function save(ext,payload){
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([payload],{type:ext==='csv'?'text/csv':'application/json'}));
+ link.download='ontology-review.'+ext;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+}
+$('json').onclick=()=>save('json',JSON.stringify({...data,records:rows.map(r=>({...r,review:decisions.get(r.id)||null}))},null,2));
+$('csv').onclick=()=>{
+ function quote(v){let t=String(v??'');if(/^(\s*[=+@-]|[\t\r\n])/.test(t))t="'"+t;return '"'+t.replaceAll('"','""')+'"'}
+ const out=[['id','text','supplied_label','suggestion','review_reasons','reviewer_decision','centroid','native','lensed']];
+ for(const r of rows){const v=original(r);out.push([r.id,r.text,r.label,v.suggestion,v.reasons.join(' / '),decisions.get(r.id),v.centroid,v.native.family,v.powered.family])}
+ save('csv',out.map(line=>line.map(quote).join(',')).join('\r\n'));
+};
+select(0);
+</script>
+</html>

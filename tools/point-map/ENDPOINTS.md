@@ -673,6 +673,22 @@ Composes with:
 - Corpus Math (scorer/matrix inputs are ingested documents)
 - Evolution (memory recall uses its own EVEC index, same Workers AI embed model)
 
+#### Q28 and Q29 research inputs
+
+The [recognition experiments](../../papers/data/rbf-field/DATAFLOW.md#where-the-two-panels-meet) use offline readers. The following operations add no Worker routes or MCP tools.
+
+| Operation | Input and output |
+|---|---|
+| Acquire vectors | The [Workers AI model](https://developers.cloudflare.com/workers-ai/models/bge-m3/) accepts text at `POST /accounts/{account_id}/ai/run/@cf/baai/bge-m3` relative to Cloudflare API v4. The archived runs specify `pooling: "cls"`. Preserve input order and verify the [872 title vectors](../../papers/data/rbf-field/repair/receipt.json) and [595 skill pairs](../../papers/data/rbf-field/reachability/receipt.json) against their separate receipts. |
+| [Q28 local reader](../rbf-field/REACHABILITY.md) | Give `reach_request.py` one nonzero finite 1,024-coordinate title vector. Choose skills or activities and two or three fields. It returns the questions before ratings. Missing or null answers leave `observed` null. A locally new winner can still be wrong. |
+| [Q29 local reader](../rbf-field/ADAPTIVE.md) | Give `adaptive-run.mjs request` the unchanged vector and ordered history. Append only the requested verified Boolean. Pause on unknown. A null question ends the session. The default is one-step planning with a 22-answer cap. |
+
+Both readers interpret true as occupational importance at least 3. Neither accepts a target class or a minimum-cost solution. For reproducibility use the archived inputs. The map route above chunks and aggregates documents. A matching vector width alone cannot establish equivalence to a direct title embedding. The [paired audit](../../papers/data/rbf-field/reachability/PAIRED.md) is an offline evaluation with access to recorded labels.
+
+#### Q30 local reader
+
+Run `node tools/rbf-field/fusion-run.mjs request ITEM.json sphere` from the repository root. Use the Q29 CLS input and verified ordered history described above. The [reader](../rbf-field/FUSION.md) returns `stop`, `one` or `combination`, the current group, paid count and next question. A contingent plan specifies possible follow-ups. Submit only the requested answer, never hypothetical ones. A plan leaf triggers a new decision and a null question ends the session. The price is .005 per answer, capped at 22. The shared 705-check queue is an offline evaluation. No HTTP route or production binding was added. [Results and limits](../../papers/data/rbf-field/fusion/REPORT.md)
+
 ### Outcome Ledger (append-only pre-registration)
 
 The typed, append-only home for every predicted-vs-realized comparison the wayfinder ever reported in prose. A row separates the prediction (frozen before the check) from the decision outcome (the independent verifier's verdict: pending / kept / reverted / declined / abstained / neutral). Corrections are new rows with supersedes - both stay visible; GET returns a contingency of counts, never a rate.

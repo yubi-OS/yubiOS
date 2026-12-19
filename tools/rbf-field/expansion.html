@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q22–23 · Recognition and review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e1824;color:#f5f7fa;font:16px/1.5 system-ui}main{max-width:1024px;margin:auto;padding:34px 22px}h1,h2{letter-spacing:-.035em;line-height:1.12;margin:.4em 0}h1{font-size:clamp(30px,5vw,52px)}small,b{color:#77ebd0}small{letter-spacing:.1em}p{color:#bccede;margin:.6em 0 1.2em}section{border-top:1px solid #425568;padding:20px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}article{padding:18px;background:#192c3e;border-radius:10px}select,button{font:inherit;max-width:100%;border:1px solid #526d81;background:#122131;color:white;padding:7px;border-radius:6px;margin:4px}button{cursor:pointer}table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse}th,td{text-align:right;padding:9px 4px;border-bottom:1px solid #31475a}th:first-child,td:first-child{text-align:left}.bar{height:6px;border-radius:2px;background:#77ebd0;float:right}.cost{background:#f9bf78}.gold{color:#f9bf78}.large{font-size:30px;font-weight:650}#strip{display:grid;grid-template-columns:repeat(51,1fr);gap:3px;margin:16px 0}#strip button{aspect-ratio:1;min-width:0;margin:0;padding:0;border:0;border-radius:2px}button:hover,button:focus-visible,button.active{outline:2px solid white;outline-offset:1px}#detail{overflow-wrap:anywhere}#detail p{margin:6px 0}.keys{font-size:14px;color:#c5d5e4}@media(max-width:660px){.grid{grid-template-columns:1fr}main{padding:16px}table{font-size:14px}#strip{grid-template-columns:repeat(18,1fr)}article{padding:13px}}
+</style>
+<main><small>YUBIOS &nbsp; / &nbsp; PR 342 &nbsp; / &nbsp; Q22 + Q23</small>
+<h1>Which decisions deserve another look?</h1>
+<p>306 held-out OpenStreetMap iD editor presets · Seven families · Cloudflare BGE-M3</p>
+<section class="grid"><article><small>Q22 · DIRECTIONAL VS FIXED</small><div class="large" id="diff"></div>
+<p>Personalizing the four field groups cost more. Both panels used the same exact stopping rule. The directional panel missed the joint accuracy and cost target.</p></article>
+<article><small>Q23 · REVIEWING 88 DECISIONS</small><div class="large" id="net"></div>
+<p>The screen concentrated errors. Two additional answers helped some records, yet the gain over reopening all families alone remained uncertain.</p></article></section>
+<section><h2>What each strategy buys</h2>
+<p>Higher correct counts and lower check counts are better. Each check reads one group of editor options. All rows use the same 306 cases.</p>
+<table><thead><tr><th>Strategy</th><th>Correct / 306</th><th>Checks</th><th>Per case</th></tr></thead><tbody id="cost"></tbody></table></section>
+<section><h2>Inspect the handoff</h2>
+<label>Initial panel <select id="policy"><option value="directional">Directional</option><option value="fixed">Fixed</option></select></label>
+<button id="fix">Outside-pair repair</button><button id="harm">Introduced error</button>
+<div id="strip"></div>
+<div class="keys"><b>Teal · repair</b> &nbsp; <span class="gold">Amber · introduced error</span> &nbsp; Blue · still correct &nbsp; Grey · still incorrect</div>
+<p>Choose a square or a preset to see which fields the instrument checked. This audit includes the recorded family for comparison.</p>
+<select id="which" aria-label="Preset"></select>
+<article id="detail" aria-live="polite"></article></section>
+<section><h2>Why a warning can miss a repair</h2>
+<div class="grid"><div><small>BEFORE MAKING THE DECISION</small><p id="screen"></p></div><div><small>IF EVERYONE GOT TWO EXTRA CHECKS</small><p id="miss"></p></div></div>
+<p>The true family comes from the editor preset path. A positive answer means that the editor offers the field or geometry. The result concerns schema recognition, not the properties of a real place. Repeated templates can correlate outcomes.</p></section>
+</main><script>
+const {stats,rows}=__DATA__, $=s=>document.getElementById(s),d=stats.directional,f=stats.fixed;
+$('diff').textContent='+'+stats.directional_vs_fixed.net+' correct · +'+(-stats.checks_saved)+' checks';
+$('net').textContent=d.vs_panel.repairs+' repairs · '+d.vs_panel.harms+' harms';
+for(const [name,v] of [['Name alone',{correct:stats.native,checks:0,mean:0}],['Fixed four',f.panel],['Directional four',d.panel],['Directional + reopen only',d.reopen_only],['Fixed + review',f.expanded],['Directional + review',d.expanded],['Directional + fixed reserve',d.fixed_extra],['Directional + expand all',d.all_expanded]]){
+ const row=$('cost').insertRow();
+ for(const [j,value] of [name,v.correct,v.checks,v.mean.toFixed(2)].entries()){
+  const c=row.insertCell();c.textContent=value;
+  if(j===1||j===2){c.append(document.createElement('br'));let bar=document.createElement('div');bar.className=j===1?'bar':'bar cost';bar.style.width=(100*value/(j===1?stats.test:d.all_expanded.checks))+'%';c.append(bar)}
+ }
+}
+function list(){return rows[$('policy').value]}
+function category(r){return r.first===r.gold?(r.final===r.gold?2:1):(r.final===r.gold?0:3)}
+function show(i){
+ const r=list()[i];$('which').value=i;const box=$('detail');box.replaceChildren();
+ for(const [j,b] of [...$('strip').children].entries())b.classList.toggle('active',i===j);
+ function line(t,style){let el=document.createElement('p');el.textContent=t;if(style)el.className=style;box.append(el)}
+ function checked(v){return Object.entries(v).map(([k,b])=>k+' '+(b?'yes':'no')).join(' · ')||'none'}
+ line(r.name+'  /  '+['Repair','Introduced error','Still correct','Still incorrect'][category(r)],'large');
+ line('Candidates · '+r.pair.join(' or '));
+ line('Primary checks · '+checked(r.asked));
+ line('Final interval ['+r.bounds.map(x=>x.toFixed(4)).join(', ')+'] → '+r.first);
+ line('Seven-family mass on '+r.first+' · '+r.mass.toFixed(3)+(r.flag?' · reopen':' · retain'));
+ if(r.flag)line('Reopening alone → '+r.reopen+'  /  Extra checks · '+checked(r.extra));
+ line('Decision · '+r.final+'   /   Recorded family · '+r.gold,'gold');
+}
+function draw(){
+ let v=stats[$('policy').value],[[a,b],[c,d]]=v.flagged_unflagged_wrong_correct,g=v.review_opportunities.unflagged;
+ $('screen').textContent=a+' of '+(a+b)+' flagged cases were incorrect, compared with '+c+' of '+(c+d)+' unflagged cases.';
+ $('miss').textContent='Among the unflagged cases, expansion would repair '+g.repairs+' errors and introduce '+g.harms+'. This is a retrospective control.';
+ $('strip').replaceChildren();$('which').replaceChildren();
+ list().forEach((r,i)=>{let b=document.createElement('button');b.title=r.name;b.setAttribute('aria-label',r.name);b.onclick=()=>show(i);b.style.background=['#77ebd0','#f9bf78','#4c89bb','#546070'][category(r)];$('strip').append(b);$('which').add(new Option(r.name,i))});
+ $('fix').onclick()
+}
+$('fix').onclick=()=>show(list().findIndex(r=>category(r)===0&&!r.pair.includes(r.gold)));
+$('harm').onclick=()=>show(list().findIndex(r=>category(r)===1));
+$('which').onchange=()=>show(+$('which').value);$('policy').onchange=draw;draw()
+</script></html>

@@ -1,0 +1,33 @@
+{
+  "model": "@cf/baai/bge-m3",
+  "pooling": "cls",
+  "encoding": "float32-le",
+  "shape": [
+    159,
+    1024
+  ],
+  "manifest_sha256": "249d8ef551def84f57c982a8ac7bd23cd8bbc1630205ad480578c583fc53738d",
+  "sha256": "bf38b4be922a33c45fbf0f9e06a7451c2700178d7b3243891fb2ff960030d87e",
+  "parts": [
+    {
+      "file": "context-00.f32",
+      "sha256": "565d398113bd010ee4c9540503287106780faaaf51ebd2ae878cf2f8bd3f2d1b"
+    },
+    {
+      "file": "context-01.f32",
+      "sha256": "9c2160776dc52ad78c677432a0ea19d38ccb72947db8c910e3b3065132f1edfc"
+    },
+    {
+      "file": "context-02.f32",
+      "sha256": "c362d42f2d7f773f6a9605af569ab49a99e0cc3af6b838e19e3b2a423717aa18"
+    },
+    {
+      "file": "context-03.f32",
+      "sha256": "a468d36a82f69a862e2cad68b28aeed83cfc57e9ec6f17c8db5788f672ed33fa"
+    },
+    {
+      "file": "context-04.f32",
+      "sha256": "8d69e22676f41c9c3b513dfd67b502904b386f9becb52e99f58fde6e2a366228"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "model": "@cf/baai/bge-m3",
+  "texts": [
+    "The act of cancelling a reservation before the visitor arrives.",
+    "Someone translates a written article from one language into another.",
+    "A recorded audio episode in a weekly series about mountain ecology.",
+    "A digital map showing the footpaths and viewpoints in a coastal park.",
+    "A jazz performance scheduled for Friday evening in the town square.",
+    "An annual conference where teachers attend talks and practical workshops.",
+    "A reservation for two passengers on a particular rail departure.",
+    "An offer to sell the blue edition of a book for twelve dollars.",
+    "A regional airline operating scheduled passenger flights between islands.",
+    "A nonprofit association of local farmers that coordinates seed exchanges.",
+    "A natural waterfall where a stream drops over a basalt cliff.",
+    "An outdoor parking area with spaces for vehicles near the terminal.",
+    "A equals 24. B equals 1.",
+    "zzqv 8931 / / / kttt",
+    "The gallery opens tomorrow and hosts a recital by a charity that sells tickets."
+  ],
+  "shape": [
+    15,
+    1024
+  ],
+  "pooling": "cls",
+  "sha256": "f3e6fc2ed41d24b793bdcaf84acb327d56c58ded734fb86026102b60c2d210cb",
+  "encoding": "row-major little-endian float32",
+  "service": "Cloudflare Workers AI"
+}

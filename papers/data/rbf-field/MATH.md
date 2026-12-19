@@ -1,0 +1,675 @@
+# Mathematics of recognition · Q1–Q32
+
+This is a consolidated derivation of the mathematical advances in [DATAFLOW](DATAFLOW.md) and the [question audit](QUESTION-AUDIT.md). Each question pairs the operation with its test. The equations use consistent notation across experiments. The numerical results refer to the specific banks linked below. They are not universal constants. [Q25](calibration/REPORT.md) and [Q26](repair/REPORT.md) compare expected and realized gains. Extend this record with each new numbered question, including the derivation, conditions, empirical limits and replay links.
+
+| Questions | What can be measured | What still requires evidence |
+|---|---|---|
+| [1–5](#geometry) | Curve, focus, atomic distance and chart distortion | Whether an address preserves an item or its class |
+| [6–9](#structure) | Conditional hierarchy, scaling, packing and landmark responses | Whether a label or source can be recovered |
+| [10–13](#generation) | Conditional generation and the return to a frozen frame | Whether new text preserves a defining fact |
+| [14–17](#orientation) | Scale, sign, paired orientation and family votes | Whether the sign or vote survives a change of representation |
+| [18–21](#acquisition) | Repair opportunities, spectral direction and exact stopping | Whether an invariant decision is right |
+| [22–24](#recovery) | Cost, expanding the candidates and expected gain | Whether the next answer pays for itself |
+| [25–26](#calibration) | Expected gain, repairs, harms and the cost of a change | Whether the order is better at fixed cost |
+| [27](#transitions) | Destination law and one-answer ceiling | Whether class movement repairs recognition |
+| [28](#reachability) | Minimum answer sets and signed interaction degrees | Whether the highest-ranked set improves net recognition |
+| [29](#adaptive-stopping) | Value of buying another answer | Whether deeper planning improves realized utility |
+| [30](#conditional-fusion) | Conditional fusion and contingent purchases | Whether geometric averaging improves utility |
+
+## Common notation and the five papers
+
+Use $U(v)=v/\lVert v\rVert$ for nonzero $v$. Let $x=U(e)$ for a 1,024-coordinate BGE-M3 CLS embedding, $R$ the reference set, $R_c$ its class-$c$ subset, $n_c=|R_c|$, and $F$ the held-out field. Fit frames and thresholds on references. Keep the gold field labels out of selection. The studies use separate splits, so do not add their denominators.
+
+[Paper I](../../learned-latent-curves-2026-08-06.tex) supplies the curve and one-edit atom. [Paper II](../../is-this-x-2026-08-12-Final.tex) and [Paper III](../../curved-corpus-unified-2026-08-22-v2.tex) supply the nulls and spectra. [Paper IV](../../dimensional-focal-point-2026-11-10.tex) supplies focus and packing. [Paper V](../../conserved-occupancy-2026-11-25.tex) connects the kernel and conserved amounts. See the [papers overview](../../README.md), [source register](SOURCES.md), [RBF derivation](RBF.md) and [occupancy code](../../../tools/occupancy/). The following identities explain how those pieces meet.
+
+**Sphere, lens and energy.** With unit pole $p=U(\sum_{r\in R}x_r)$, omit the antipode $-p$ from the chart. Define
+
+$$
+u(x)=\frac{x-(p^\top x)p}{1+p^\top x},\qquad
+s=\left(\frac1{|R|}\sum_{r\in R}\lVert u(x_r)\rVert^2\right)^{-1/2},\qquad
+L_s x=\frac{2su(x)+(1-s^2\lVert u(x)\rVert^2)p}{1+s^2\lVert u(x)\rVert^2}.
+$$
+
+For a finite positive power $s$, $L_{1/s}$ undoes the map using the same pole. Write $u=u(x)$ and $v=u(y)$. Direct substitution gives
+
+$$
+d_s^2=\lVert L_s x-L_s y\rVert^2
+=\frac{4s^2\lVert u-v\rVert^2}{(1+s^2\lVert u\rVert^2)(1+s^2\lVert v\rVert^2)}.
+$$
+
+The local **length** factor is $s(1+\lVert u\rVert^2)/(1+s^2\lVert u\rVert^2)$. At $s=2$, scalar chart pairs $(0,1)$ and $(1,2)$ change squared chords from $2$ to $16/5$ and $2/5$ to $16/85$. The same power can hence raise or lower a kernel response. The [Ahlfors source and lens derivation](RBF.md#2-the-lensed-sphere-stage-s4) distinguish the classical sphere–plane construction from this applied transformation.
+
+**One kernel, three readings.** For unit inputs in the chart being scored,
+
+$$
+E(x,y)=1-x^\top y=\tfrac12\lVert x-y\rVert^2,\quad
+k_\gamma=e^{-\gamma\lVert x-y\rVert^2}
+=e^{-2\gamma}e^{2\gamma x^\top y}=e^{-E/\tau},\qquad \gamma=1/(2\tau).
+$$
+
+This is a chordal Gaussian, proportional to a von Mises–Fisher density at fixed concentration, and a Gibbs weight. Squared geodesic angle would define a different kernel. Chart-specific bandwidth changes must be identified separately from the change of geometry.
+
+**Amounts and multiplicity.** With class prior $\pi_c$, query amount $a_q$ and nonempty classes,
+
+$$
+Z_c(q)=\frac{\pi_c}{n_c}\sum_{r\in R_c}k_\gamma(q,r),\quad
+P_c(q)=\frac{Z_c(q)}{\sum_b Z_b(q)},\quad
+A_c=\sum_q a_q P_c(q),\qquad \sum_c A_c=\sum_q a_q .
+$$
+
+The last equality follows by interchanging the sums. Using $a_q=1$ allocates one observation. In the molar analogy, a count $N$ corresponds to amount $N/N_A$ and mass $(N/N_A)M$ for molar mass $M$. A mole fixes a count. Its mass depends on the substance. In this model the unit of amount is chosen explicitly. An embedding supplies no physical molar mass. Class averaging divides out raw reference multiplicity. An energy level with $g$ equal-weight states instead contributes $g\,e^{-E/\tau}$ to an unnormalized partition sum. See [OccupancyBounds](../lean/OccupancyBounds.lean).
+
+**Null convention.** For statistic $T$ and a nondegenerate null, $z=(T-\bar T_0)/s_0$ and the project's level is $20\log_{10}|z|$ dBc. Keep the sign separately. Zero gives a negative-infinite log level and zero null variance leaves the standardization undefined. The upper empirical tail is $(1+\#\{T_b\ge T\})/(B+1)$. Reverse for smaller-is-better errors. A fixed-margin binary shuffle asks about organization. Permuting labels or evidence asks a different question about alignment or correct pairing. A dBc level is not a probability.
+
+<a id="geometry"></a>
+## Geometry
+
+### Q1. A curve in the ambient sphere
+
+Use reference PC1 to assign normalized addresses $t$. A kernel-weighted extrinsic mean projects back to the unit sphere,
+
+$$
+\hat x(t)=U\left(\sum_{r\in R}e^{-(t-t_r)^2/(2h^2)}x_r\right).
+$$
+
+This requires a nonzero sum and a nonconstant reference PC1. Compare held-out mean chord with a normalized rank-one reconstruction and a permutation of the addresses. In the small Schema.org bank the chords were 0.704 versus 0.712. Onto-Explorer gave 0.680 versus 0.678. Correct addresses carried signal in the larger replay, but the leading two PCs failed the 40% variance gate. A useful address need not be a sufficient code. [Curve replay](../../../tools/rbf-field/curve-audit.py) · [Results](reciprocal/geometry.json)
+
+### Q2. Focused dimension and the zero-bit boundary
+
+Freeze $s_{ij}=(x_i-\mu)^\top v_j$ and $b_{ij}=1[s_{ij}>\theta_j]$. Let $N_d$ count occupied length-$d$ prefixes with $N_0=1$.
+
+$$
+\Delta D_0(d)=\log_2(N_d/N_{d-1}),\quad
+n^\star=\max\{d:\ \Delta D_0(j)\ge 1/2\text{ for all }1\le j\le d\}.
+$$
+
+The $V_2$ gate $2/V_2\le5$ and the kernel effective dimension $\sum_i\lambda_i/(\lambda_i+\eta)$ for operator eigenvalues $\lambda_i$ and $\eta>0$ are distinct measurements. The small banks retained six bits, the 404-reference replay eight. At zero bits all items share a cell. A continuous address can only survive if retained separately. [FocalBounds](../lean/FocalBounds.lean) · [Full-circle ladder](full-circle.json)
+
+### Q3. Which atomic gains add?
+
+Let $p^\star$ be the all-positive coverage row mapped through the same frame as the data. Include the identity edit. Among permissible missing-bit flips minimize post-edit chord $d'$. For $\gamma>0$,
+
+$$
+\Delta=d-d'\ge0,\qquad \Delta_k=e^{-\gamma d'^2}-e^{-\gamma d^2}\ge0.
+$$
+
+Strict monotonicity gives the same optimizing action. The per-item ledger sums. In contrast,
+
+$$
+\operatorname{MMD}^2(P,\delta_{p^\star})
+=\frac{1}{n^2}\sum_{ij}k(x_i,x_j)-\frac2n\sum_i k(x_i,p^\star)+1 .
+$$
+
+Changing two items introduces a mixed difference $k(x_i',x_j')-k(x_i',x_j)-k(x_i,x_j')+k(x_i,x_j)$. At quarter bandwidth multiplier, adding individual reductions overstated the joint reduction by 51% and 48% on the two banks. [Kernel delta](RBF.md#4-the-atomic-delta-as-an-rbf-measure) · [Lean atom ledger](../lean/CurvedCorpus.lean)
+
+### Q4. Test the map and fitted curve against labels
+
+For distinct scored pairs define $T_k=\bar k_{\rm same}-\bar k_{\rm different}$. With squared chord, the between-minus-within distance gap is $2T_{\rm cosine}$. Recompute labels from occupied prefixes, bit classes or chart cells after each transformation. Compare both original and curve-fitted coordinates to a frozen reference vote. In the powered replay, correct prefix votes fell from 137 to 51 and Q9 pattern votes from 151 to 88 of 254. A geometric fit can discard class-specific variation. [Paired curve results](reciprocal/geometry.json) · [Term-level record](reciprocal/curve-terms.jsonl)
+
+### Q5. Planes, PC spheres and what projection loses
+
+For orthogonal projector $P$,
+
+$$
+k_\gamma(Px,Py)=k_\gamma(x,y)\exp\{\gamma\lVert(I-P)(x-y)\rVert^2\}.
+$$
+
+Projection can only increase this fixed-bandwidth similarity. Normalizing a PC triple to $U((s_1,s_2,s_3))$ additionally discards radius. A zero triple needs separate handling. Use the PC1–2 and PC3–4 planes and PC1–3 and PC4–6 spheres in the same native reference frame to inspect paired errors. The distinct coverage lift maps $(u,v)$ to $(2u,2v,u^2+v^2-1)/(1+u^2+v^2)$. [Chart definitions](RBF.md) · [Frozen projections](../../../tools/ontology-field/measure.py)
+
+<a id="structure"></a>
+## Structure
+
+### Q6. Conditional hierarchy and normalized kernel placement
+
+At depth $l$ compare children only within a parent, shuffling sibling labels there. A centered comparison to the ontology uses $H=I-\mathbf1\mathbf1^\top/n$ and the lowest-common-ancestor depth matrix $A$. Kernel alignment is $\langle HKH,HAH\rangle_F/(\lVert HKH\rVert_F\lVert HAH\rVert_F)$ when defined. For actual placement use
+
+$$
+S_c(q)=\frac{n_c^{-1}\sum_{r\in R_c}k(q,r)}
+{\sqrt{n_c^{-2}\sum_{r,t\in R_c}k(r,t)}} .
+$$
+
+This is cosine to a kernel mean for $k(q,q)=1$. Normalization corrects for class mean length and can change the winner. With stopping depth supplied, the normalized powered rule recovered 159/254 full paths versus 150 for the native centroid and 80 for raw powered means. Independent depth prediction remains open. [Placement](reciprocal/placement.json) · [Protocol](PLACEMENT-PROTOCOL.md)
+
+### Q7. Scale and the Einstein gate
+
+Estimate dimension from $N(\epsilon)\propto\epsilon^{-D}$, walk dimension from $\mathbb E[d(X_t,X_0)^2]\propto t^{2/d_w}$ and spectral dimension from heat trace $\operatorname{tr}(e^{-tL})\propto t^{-d_s/2}$ in compatible windows. The proposed relation is $d_s=2D/d_w$. On the gasket, $D=\log3/\log2$, $d_w=\log5/\log2$ and $d_s=2\log3/\log5$. The embedding graphs lacked a defensible matched window. The family spectral-spread tail was 0.93. The eight raster runs gave two consistent, four inconsistent and two insufficient verdicts, all low confidence. [Graph controls](GRAPH-SCALING.md) · [Local image oracle](reciprocal/LOCAL-ORACLE.md)
+
+### Q8. Packing and nesting
+
+At $\epsilon_j=1.4(0.9)^j$, $0\le j<16$, retain the next reference in fixed order when its distance from every center is at least $\epsilon_j$. This gives a maximal packing in that order. Fit the slope of $\log N$ versus $\log(1/\epsilon)$ where $1<N<|R|$. Assign each item to its closest center. Nesting is the fraction of occupied finer reference cells whose members all share one coarse cell. Slopes were 2.84 native and 1.32 powered. Better nesting coexisted with this decrease. [Packing ladder](../../../tools/rbf-field/packing.mjs) · [Measurements](live-schema-packing-2026-11-30.json)
+
+### Q9. Keep the pattern, label and source distinct
+
+Farthest-first landmarks satisfy $z_{m+1}=\arg\max_{x\in R}\min_{j\le m}d(x,z_j)$. A pattern is the pair of nearest-landmark indices at 16 and 64. The profile is $(k(x,z_j))_{j=1}^{64}$. Its nearest reference can differ from the ambient one. Of 254 held-out definitions, powered votes got 151 right, while the profile recovered the exact nearest reference for 134. There were 217 powered patterns over all 658 items. Exact lookup requires the source ID and index. Retain the source label separately from the reference vote and record abstentions. [Readout](READOUT.md) · [Catalogue](post-lens-patterns.jsonl)
+
+<a id="generation"></a>
+## Generation
+
+### Q10. Recover coordinates from responses and condition a decoder
+
+For unit landmarks in the rows of $Z$, each response $k_j$ gives $z_j^\top x=1+\log(k_j)/(2\gamma)$ in exact arithmetic. The minimum-norm reconstruction is $Z^+Zx$, the projection onto the landmark span. Anything orthogonal to that span is invisible to those dot products. With 64 readings and 1,024 coordinates, this alone cannot give a general inverse. The implementation applies the pseudoinverse directly into the centered decoder basis.
+
+The learned alternative maps a vector or profile to a continuous prefix $h$. It generates $P(w_{1:T}\mid h)=\prod_t P(w_t\mid w_{<t},h)$. The implemented training loss is
+
+$$
+\mathcal L=\mathcal L_{\rm token}+.2\mathcal L_{\rm topic}+.1\mathcal L_{\rm length}
++.1\mathcal L_{\rm content}+.2(1-\cos(\hat v,v)).
+$$
+
+The alignment term uses the predicted word distribution projected into a semantic basis during training. Cloudflare re-embedding is an evaluation step. The 32-term pilot averaged 0.670 source cosine for direct generation and 0.598 for profiles. A separate outline route predicted ordered hints. Similarity, copied training text and faithful reconstruction remain distinct. [Decoder](../../../tools/rbf-field/decoder.py) · [Pilot](DECODER.md)
+
+### Q11. Does the lens improve text reconstruction?
+
+For each test term $i$, average paired differences over seeds $s$ before bootstrapping terms,
+
+$$
+\delta_i=\operatorname{mean}_s\big[\cos(x_i,\hat x^{L}_{is})-\cos(x_i,\hat x^{N}_{is})\big].
+$$
+
+This keeps each source and matched initialization paired. Under three seeds and 254 terms, $\bar\delta=0.00673$ with 95% interval $[-0.00018,0.01360]$. A positive point estimate did not establish an advantage. [Ablation](DECODER-ABLATION.md)
+
+### Q12. Closing the return path, Fourier address and lobes
+
+Fit a shared curve with reference design rows $\phi(t)=(1,\sin 2\pi f_1t,\cos 2\pi f_1t,\ldots)$. At each candidate frequency set,
+
+$$
+C=(\Phi^\top\Phi+10^{-3}I)^{-1}\Phi^\top X,\qquad \hat x(t)=U(\phi(t)C).
+$$
+
+The replay fits eight frequencies near integer harmonics. If every item receives $t=0$, all rows of the evaluated design coincide. The DC-only control uses the normalized reference mean. Neither shared curve parameters nor a single empty prefix retain individual addresses. A residual $x-\hat x(t)$ needs separate storage for exact reconstruction.
+
+On a PC sphere $S^2$, the real $Y_3^3$ probe here is $\sqrt{70/(64\pi)}\sin^3\theta\cos(3\phi)$ with eigenvalue 12 for the nonnegative spherical Laplacian. Replacing 3 in the cosine by 128, 256 or 384 gives custom azimuthal probes. A degree-three spherical harmonic requires $|m|\le3$. The $m=3k$ grid for $1\le k\le128$ ends at 384. Across the 16 chart/probe comparisons the smallest adjusted label tail was 0.497.
+
+Apply the reference-frozen readout after generation and independent re-embedding. On returned vectors, fixed-chord packing went 11 to 188 while family votes went 129 to 127. The original native and powered counts were 13 and 187 at a common ruler, but 13 and 4 with chart-specific rulers. State the ruler before interpreting resolution. [Full-circle study](FULL-CIRCLE.md) · [Fourier fit](../../../tools/rbf-field/full_circle.py)
+
+### Q13. How much width reaches the decoder?
+
+For the first $d$ axes, retained centered field energy is $\sum_i\lVert P_d(x_i-\mu)\rVert^2/\sum_i\lVert x_i-\mu\rVert^2$. The centered reference rank cannot exceed $404-1$. The 403 supported PCs retained 91.8% of field energy. All 1,024 ambient channels retained 100% before prefix compression. Under the 256-token comparison, source cosine changed from 0.6603 at 48 PCs to 0.6448 at full input, paired difference −0.0155 with interval [−0.0283, −0.0028]. Width, decoder capacity and output length limit different stages. [Five widths](DECODER-WIDTH.md) · [Fact audit](ratios-review/REPORT.md)
+
+<a id="orientation"></a>
+## Orientation
+
+### Q14. Recover the ordered pair or only its dominance
+
+For positive $A,B$, set $s=\log_2(AB)$ and $r=\log_2(B/A)$. Then
+
+$$
+A=2^{(s-r)/2},\qquad B=2^{(s+r)/2}.
+$$
+
+Common doubling adds 2 to $s$ while preserving $r$. The sign of $r$ gives dominance with equality at zero. Withholding each distinct $B$ rung across the seven tabs, nearest-neighbor transfer using $r$ gave 70/70 correct dominance labels. The invertible pair kept all rows distinct but gave 64/70 under that distance rule. An invertible representation need not give the best nearest-neighbor ordering. [Workbook replay](ratios-review/REPORT.md)
+
+### Q15. Which reciprocal symmetry survives generation?
+
+Swapping homogeneous coordinates sends $q=B/A$ to $1/q$. It exchanges zero and infinity and fixes $\pm1$ on the projective line. The positive restriction maps $(s,r)$ to $(s,-r)$. This symmetry belongs to the comparison. The ambient lens dilates a tangent chart. See [the projective sources and scope](DATAFLOW.md) and [reciprocal measurements](reciprocal/REPORT.md).
+
+When both partners and their strength are supplied, subtract the score of the reversed matching from that of the proposed matching,
+
+$$
+M=(x_+-x_-)^\top(r_+-r_-),
+$$
+
+where $r_\pm$ are the paired reference vectors. The dot product expands to the two matched minus the two crossed similarities. Identical outputs or near-zero margins abstain. At strengths 8, 12 and 24, all three pairs were assigned correctly before text. Neither returned route gave a complete successful pair in this test. The calibrated numeric axes recovered the known signs independently of language. [Assignment implementation](../../../tools/rbf-field/reciprocal-pairs.py)
+
+### Q16. Recover orientation from a single returned item
+
+With three frozen references per side and $\gamma=10$, read
+
+$$
+S(x)=\log_2\left(\frac{\operatorname{mean}_{r\in R_{B>A}} k_\gamma(x,r)}
+{\operatorname{mean}_{r\in R_{A>B}} k_\gamma(x,r)}\right).
+$$
+
+Exchanging the reference sets negates $S$. Independently expressing the swapped sentence need not negate it. Evaluate individual signs and complete swaps separately. The best returned path reached 5/6 signs and 2/3 complete swaps. The best-of-eight exact reference-label tail was 2/8. No generated text explicitly stated the comparison. [Signed experiment](reciprocal/REPORT.md) · [Scoring](../../../tools/rbf-field/signed-reciprocal.py)
+
+### Q17. Turn a score into a review decision
+
+Compute Q6's normalized class score in each chart with $\gamma=2/\operatorname{median}_{r<t}\lVert r-t\rVert^2$. The native centroid uses cosine to the normalized class mean. Suggest a family only if both kernel winners and the centroid agree and the nearest native similarity reaches the frozen cutoff. Report coverage $|\mathcal A|/|F|$ and selective accuracy $\sum_{i\in\mathcal A}1[\hat y_i=y_i]/|\mathcal A|$ separately. Native and powered kernels reached 210 and 207 of 254. The rule suggested 238, including 196 correct and 42 wrong. [Applied review](applied/REPORT.md) · [Route](../../../tools/rbf-field/route.py)
+
+<a id="acquisition"></a>
+## Acquisition
+
+### Q18. Identify the repair ceiling
+
+Let $N_i,L_i$ be indicators of correct native and powered predictions and $S_i$ indicate a switch. Then
+
+$$
+G=\sum_iS_i(L_i-N_i)=\text{repairs}-\text{harms}
+\le\sum_i(1-N_i)L_i.
+$$
+
+A shared correctness model used the margin, geometry and signed spectral contrasts, with prediction $\operatorname{sigmoid}(\beta_0+\beta^\top z)$ on standardized features. Even an oracle could repair only one of the 220 property-set cases by switching. The full rule made that repair but incurred ten harms. The ceiling is specific to these two frozen predictions. [Selection](selection/REPORT.md)
+
+### Q19. Convert residuals into a request queue
+
+For kernel $K$ and predicted class $c$, define the cosine to its kernel mean
+
+$$
+C_K(x,c)=\frac{\operatorname{mean}_{r\in R_c}K(x,r)}
+{\sqrt{K(x,x)\operatorname{mean}_{r,t\in R_c}K(r,t)}} .
+$$
+
+The implementation handles degenerate norms explicitly. Average $1-C_K$ across charts for geometric support and across five spectral kernels in both charts for spectral support. Rank the two residuals separately, then average the percentile ranks. For an acquired context vector $e$, fuse with $U(U(x)+U(e))$ when defined. Among 44 requests the native rule repaired nine and harmed two. Correct pairing did not outperform the shuffled-context control. [Acquisition](acquisition/REPORT.md) · [Residual code](../../../tools/rbf-field/acquisition.py)
+
+### Q20. A signed direction on the sphere
+
+Let $A,B$ be the top native candidates. For within-class normalized Gibbs means $\mu_c$ on the chart, differentiate the log ratio. The common partition cancels. Project the ambient derivative onto the tangent space,
+
+$$
+\nabla_S\log_2(P_B/P_A)=\frac{(I-xx^\top)(\mu_B-\mu_A)}{\tau\ln 2}.
+$$
+
+Align this direction with the projected positive probe in each chart, using zero for a degenerate direction. Exchanging candidates negates the reading. Combine it with the signed spectral contrasts $(C_K(v,B)-C_K(v,A))/2$.
+
+For sign vectors $b,b'$ on a $d$-cube, write $t=b^\top b'$ and $\chi_S(b)=\prod_{j\in S} b_j$. Each degree $j$ has $\binom dj$ modes. Their normalized inner products at degrees one through three are
+
+$$
+K_1=t/d,\quad K_2=(t^2-d)/(d(d-1)),\quad
+K_3=(t^3-(3d-2)t)/(d(d-1)(d-2)).
+$$
+
+At $d=8$ the multiplicities are 8, 28 and 56. A Hamming response $\rho^{d_H}$ expands with coefficient $((1+\rho)/2)^d((1-\rho)/(1+\rho))^{|S|}$ multiplying each $\chi_S(b)\chi_S(b')$. Multiplicity alone cannot explain a label association. Summed squared coefficients retain power while class-conditional signed means retain orientation. The two additional PC-sphere kernels use $P_3(t)=(5t^3-3t)/2$ on a unit-vector dot product. A heat filter multiplies harmonic amplitudes by $e^{-\ell(\ell+1)t_{\rm heat}}$.
+
+Average geometry across charts and spectrum across charts and modes, then set $w_j=(G_j+S_j)/2$. Select the two lowest and two highest. With the Q17 scores $s_A,s_B$,
+
+$$
+D_0=\log_2(s_B/s_A),\qquad D=D_0+\sum_{j\in Q}w_j b_j .
+$$
+
+Here $b_j\in\{0,1\}$ is the answer, separate from the PCA sign bits. Choose B for $D>0$. The update is a signed heuristic. The two Schema.org cohorts improved from 70 to 87 of 159 and 94 to 108 of 172. Both beat shuffled evidence. [Directional study](direction/REPORT.md) · [Implementation](../../../tools/rbf-field/direction.py)
+
+### Q21. Give the all-ones pole a decision meaning
+
+Distinguish the ideal projected coverage row, the reference-mean lens axis, and a completed observation mask. A verified absence resolves a check. For the decision pole orient $a_j=b_j$ if $w_j>0$ and $a_j=1-b_j$ if negative. Drop zero weights. Let $W=\sum|w_j|$, $u_j=\sqrt{|w_j|/W}$ and $z_j=(2a_j-1)u_j$. For $W>0$,
+
+$$
+D=D_{\max}-\frac W4\lVert z-u\rVert^2,\qquad
+D_{\max}=D_0+\sum_j\max(0,w_j).
+$$
+
+Every opposed bit contributes $4|w_j|/W$ to squared chord. If $W=0$, the prior decides. For observed score $s$ and unresolved set $U$, all completions lie between
+
+$$
+L=s+\sum_{j\in U}\min(0,w_j),\qquad H=s+\sum_{j\in U}\max(0,w_j).
+$$
+
+Stop for B if $L>0$, for A if $H\le0$, with a numerical guard near zero. Each observation shrinks width by exactly $|w_j|$. The test saved 484 of 1,324 checks with all 331 panel predictions unchanged. Of 261 early decisions, 101 were wrong. The certificate is about stability. [Pole derivation and controls](pole/REPORT.md) · [Certificate](../../../tools/rbf-field/pole.py)
+
+<a id="recovery"></a>
+## Recovery
+
+### Q22. Require improvement in both cost and recognition
+
+Choose one common panel on development by lexicographically minimizing $(-\#\mathrm{correct},\#\mathrm{checks},\mathrm{panel\ index})$ over $\binom{16}4=1820$ sets. Compare under the same Q21 rule. The two criteria are positive paired net correctness and positive checks saved, each clearing its predeclared tail. On 306 held-out iD presets the directional rule reached 153 versus 148, using 360 versus 268 checks. Five extra hits cost 92 extra lookups. Joint superiority failed. [Comparator lock](expansion/lock.json) · [Study](expansion/REPORT.md)
+
+### Q23. Detect an insufficient shortlist and expand it
+
+Let $r_{cj}=(1+n_{cj})/(2+n_c)$ be the smoothed field rate. Form a seven-family auxiliary mass on disclosed answers $K$ using native kernel scores,
+
+$$
+p_c\propto s_c^{20}\prod_{j\in K}r_{cj}^{b_j}(1-r_{cj})^{1-b_j}.
+$$
+
+Review if the certified family's mass is below one half. These uncalibrated masses assume conditional independence. With binary entropy $H(u)=-u\ln u-(1-u)\ln(1-u)$ the expected information in a reserve answer is
+
+$$
+I_j=H\left(\sum_c p_c r_{cj}\right)-\sum_c p_c H(r_{cj}).
+$$
+
+Choose its maximum, update on the actual answer and choose again. There were 62 errors among the 88 flagged and 91 among the 218 unflagged. Expansion repaired 22 and harmed 13. The reserve shuffle passed ($p=0.0011$), while the paired gain over the original panel did not ($p=0.0877$). [Evidence expansion](expansion/REPORT.md) · [Review code](../../../tools/rbf-field/expansion.py)
+
+### Q24. Value a question in units of net recognition
+
+For the original class $a$ let $B=\max_c p_c$. Reconsidering the class without further checks is worth $B-p_a$ under the model. For a check costing $k_j>0$ its further expected value is
+
+$$
+g_j=\frac{\max_c p_cr_{cj}+\max_c p_c(1-r_{cj})-B}{k_j}.
+$$
+
+Each maximum is a joint probability. Dividing by the answer probability to form a posterior and multiplying by the same probability to average cancels the normalizer. Keeping the old maximizer for both answers proves $g_j\ge0$. A question can reduce entropy while leaving both winners unchanged, giving zero immediate accuracy gain.
+
+For a two-check tree $T$ with paths $\ell$, $V(T)=\sum_\ell\max_c p_c\prod_{(j,b)\in\ell}r_{cj}^{b}(1-r_{cj})^{1-b}$. The per-check value is $(V(T)-B)/2$. In the sequential version, buy the largest eligible one-step gain and update only the affected row. This need not maximize the total gain of a multistep policy.
+
+On 350 nested presets and 252 reserve checks, both two-check queues reached 179. Sequential allocation reached 186 and recovered nine of the earlier 17 misses on the separate original replay. Random order among eligible records averaged 185.94 on nested presets. Relative to free reconsideration the sequential rule expected 32.09 net gains but realized 14. This motivates [Q25 calibration](calibration/PLAN.md). [Recovery](recovery/REPORT.md) · [Randomized scheduling](recovery/controls.json)
+
+## Calibration
+
+### Q25. Can we predict the error in the expected gain?
+
+The underlying question is what an answer buys beyond the best free decision. For a chosen unit-cost field $j$, write $a=\arg\max_c p_c$ and $b$ for the new winner conditional on its measured answer. For true class $C$, set
+
+$$
+Y=\mathbf 1\{b=C\}-\mathbf 1\{a=C\},\qquad
+D=Y-g_j,\qquad \widehat D=f(X,j)-g_j.
+$$
+
+$Y$ counts a repair as $+1$, a harm as $-1$ and unchanged correctness as zero. Information $I_j$ is in nats. Use it as a predictor. Use Q24's $g_j$ for the subtraction because it shares the units of $Y$. A field may carry information without changing either conditional winner.
+
+For a forecast using only pre-answer measurements $X$, the squared-error reduction from the correction is
+
+$$
+(Y-g_j)^2-(Y-f)^2=2D\widehat D-\widehat D^2.
+$$
+
+Taking conditional expectation and completing the square gives the optimal correction $\mathbb E[Y\mid X,j]-g_j$. If the assumed joint probabilities are exact conditional on $X$, the correction vanishes. A fitted improvement tests what those assumptions leave out.
+
+Q25 fit $f$ by ridge regression on 259 development offers with 33 inputs, including class occupancy, native and powered geometry, and five spectral residuals on each chart. In 222 eligible search-term observations squared error fell from .20051 to .18858. The full estimate undershot the observed mean by .0375. At 74 first checks net repairs rose from 10 to 18. Both primary gates failed against raw Q24 ($p=.1001$ for loss and $.1058$ for ranking). In the secondary replay, the two schedules repaired 28 each. Newly introduced errors fell from 14 to four. The exploratory information-only order led with 163/299 correct. These reused iD subjects motivate an independent test of repair and harm probabilities.
+
+[Q25 protocol](calibration/PLAN.md) · [Results](calibration/REPORT.md) · [Forecast code](../../../tools/rbf-field/calibration.py) · [Additional controls](calibration/controls.json)
+
+
+### Q26. Which correct decisions will new evidence disturb?
+
+Let $X$ contain only the state available before buying field $j$. Write $R=\Pr(Y=1\mid X,j)$ and $H=\Pr(Y=-1\mid X,j)$. Only the winning class matters to this payoff. Switching from one wrong class to another contributes zero. Thus
+
+$$
+G=R-H,\qquad \Pr(Y=0\mid X,j)=1-R-H,\qquad
+\operatorname{Var}(Y\mid X,j)=R+H-(R-H)^2 .
+$$
+
+The difference controls expected gain. The sum measures how often correctness changes and, together with the difference, determines the variance. Two checks with the same expected gain can have very different risks.
+
+**Exact decomposition under the Q24 model.** For binary outcome $z$, let $m_{cz}=p_c\Pr(z\mid c,j)$, $a=\arg\max_c p_c$ and $b_z=\arg\max_c m_{cz}$ with fixed tie handling. Only branches where the class changes can contribute. Define
+
+$$
+R_0=\sum_{z:b_z\ne a}m_{b_z z},\qquad
+H_0=\sum_{z:b_z\ne a}m_{az}.
+$$
+
+On a changed branch a repair occurs exactly when the truth is the new winner. A harm occurs exactly when it is the old winner. On unchanged branches the two joint masses are equal. Hence
+
+$$
+R_0-H_0=\sum_z(m_{b_z z}-m_{az})
+=\sum_z\max_c m_{cz}-p_a=g_j
+$$
+
+for unit cost. This derivation also applies to finite answers. The algebra is exact for the assumed joint law. Its probabilities still require empirical validation. [The post-plan diagnostic](../../../tools/rbf-field/repair_diagnostics.py) checked the identity on all 17,630 held-out title–activity pairs.
+
+**Estimating the actual events.** Use the three possible changes in correctness as mutually exclusive outcomes. Two fitted logits and a zero reference yield
+
+$$
+(\widehat R,\widehat H,\widehat P_0)
+=\operatorname{softmax}(\eta_R,\eta_H,0),\qquad
+\widehat G=\widehat R-\widehat H .
+$$
+
+Q26 minimizes weighted multinomial log loss with a slope penalty, using out-of-group training predictions. If each state offers $m$ fields, each receives weight $1/m$. All fields have equal cost. For additive payoff, at most one answer per title and exactly $k$ purchases, the top $k$ conditional net gains maximize the expected total by exchange. With re-estimation after answers this greedy result need not hold. If harm costs $\lambda$ times a repair and the price is $c_j$ in payoff units, the one-step utility becomes $R-\lambda H-c_j$. The experiment fixed $\lambda=1$ and matched the number of purchases.
+
+**Why the decomposition matters.** With errors $e_R=\widehat R-R$ and $e_H=\widehat H-H$, squared net bias at a state is $e_R^2+e_H^2-2e_Re_H$. Same-direction errors can cancel. On 218 eligible O*NET titles, the full model predicted 26.53 repairs and 10.21 harms. The observed counts were 33 and 19, giving +14 versus a forecast of +16.32. The net appeared close while the harm count was nearly twice its forecast.
+
+At 109 checks the full and information orders each earned +10. They shared 83 purchases that accounted for +9. The full order also trailed the repair-only order (+13) and raw $g_j$ (+19). This independent test established no advantage of the added geometric and spectral predictors. The next calibration target is the joint accuracy of the two event rates, including the frequency of changes between two wrong classes.
+
+[Q26 protocol](repair/PLAN.md) · [Results and limits](repair/REPORT.md) · [Event diagnostics](repair/diagnostics.json) · [Model](../../../tools/rbf-field/repair.py) · [Offline tool](../../../tools/rbf-field/REPAIR.md)
+
+
+## Transitions
+
+### Q27. Where will the winner move, and when does that help?
+
+Fix the old winner $a$ for title $x$, the current class distribution $p$ and a binary field $j$. For answer $z$ with class-conditional likelihood $L_{cz}$, use
+
+$$
+m_{cz}=p_cL_{cz},\quad w_z=\sum_c m_{cz},\quad
+p^z_c=m_{cz}/w_z,\quad b_z=\arg\max_c p^z_c .
+$$
+
+With deterministic tie breaking and positive branch mass, the row of the destination law is
+
+$$
+T_{ab}^{(j)}(x)=\sum_z w_z\mathbf 1\{b_z=b\}.
+$$
+
+The row sums to one. It has at most two nonzero entries. If both answers preserve the winner the diagonal is one. Different old classes at fixed $x$ are not observed counterfactuals. Pool rows only across cases sharing the old winner. This conditional law depends on the full state, so repeatedly multiplying a pooled matrix would discard evidence history.
+
+**Destination versus correctness.** On a changed branch define $(R_z,H_z,W_z)=(p^z_{b_z},p^z_a,1-p^z_a-p^z_{b_z})$. These are model probabilities of repair, harm and wrong-to-wrong. The probability of repair given the old class was wrong is $R_z/(R_z+W_z)$. Knowing that the old class was wrong is permitted only for scoring this conditional contrast. The operational priority uses all branches,
+
+$$
+G_j=\sum_{z:b_z\ne a} w_z(R_z-H_z).
+$$
+
+With direct masses this exactly recovers Q24. Q27 also fits two corrections to the log odds relative to wrong-to-wrong, using only reference folds. The destination law stays fixed.
+
+**Direction and size.** In each chart let $u$ be the title, $v_j$ the field vector, $c_k$ a unit class centroid and $P_u=I-uu^\top$. For $\delta=c_b-c_a$, the signed field alignment is
+
+$$
+(2z-1)\frac{\langle P_u\delta,P_uv_j\rangle}{\|P_u\delta\|\|P_uv_j\|}.
+$$
+
+Use zero on a degenerate tangent. Sign reversal on a no answer is a feature convention. Also measure $u^\top\delta$, $\|\delta\|$ and the chord between $U(\sum p_k c_k)$ and $U(\sum p^z_k c_k)$. The last quantity describes movement of a class-weighted estimate. The observed embedding stays fixed. For each Q19 kernel take destination minus source class alignment for the title and the signed field. This gives 10 spectral contrasts per chart.
+
+**One-answer ceiling.** For the true class $C_i$ and recorded answers $z_{ij}$, the maximum correct count with optional abstention, unrestricted field choice, a fixed updater and at most one purchase per title is
+
+$$
+N_{\rm free}+\sum_{i:a_i\ne C_i}\mathbf 1\{C_i\in\{b_{ij}(z_{ij}):j\in J\}\}.
+$$
+
+Each initially wrong title can contribute at most one repair. An oracle can attain that count by keeping every correct title and choosing one repairing field wherever it exists. This is a retrospective bound. A budget and hidden answers restrict a real selector further.
+
+On 430 titles and 35 skills the law predicted 835.43 changes and 818 occurred. Only 86 titles contributed initially wrong switches, and only 12 exhibited both repair and wrong-to-wrong. The full conditional Brier loss was .24954 versus .21991 direct and .25355 for the base correction. Neither required contrast passed. Of 151 errors just 48 admitted a one-skill repair, giving a ceiling of 327/430. [Protocol](transitions/PLAN.md) · [Results](transitions/REPORT.md) · [Post-plan bounds](transitions/bounds.json) · [Model](../../../tools/rbf-field/transition.py)
+
+
+## Reachability
+
+### Q28. Can several individually insufficient answers reach the correct class?
+
+For title $x$, let $p_c$ be Q27's normalized native RBF class mass after the power of 20. For each field let $r_{cj}=(1+n_{cj}^{+})/(2+n_c)$ from the references and $L_{jc}=r_{cj}^{z_j}(1-r_{cj})^{1-z_j}$ on its recorded answer. Under conditional independence, normalize $p_c\prod_{j\in S}L_{jc}$ across classes to conserve unit mass. Its winner $h_S$ uses the first index on ties.
+
+$$
+m_c(x,z)=\min_{S:h_S=c}|S|,\qquad
+\mathcal R_k(x,z)=\{c:m_c\le k\},\quad \min\varnothing=\infty .
+$$
+
+The empty set costs zero. Introduce binary choices $b_j$ and minimize $\sum_j b_j$ subject to each rival $d\ne c$ satisfying
+
+$$
+\log(p_c/p_d)+\sum_j b_j\log(L_{jc}/L_{jd})\ge 0.
+$$
+
+A tie with an earlier index must be rejected. The [solver](../../../tools/rbf-field/reachability.py) rechecks products, excludes rejected candidates and re-solves. This turns the Q15 signed ratio into a simultaneous comparison against all rivals. Reversing a comparison flips its sign. The sets are nested by inclusion of feasible subsets. Accuracy after forcing every answer need not be monotone.
+
+**Before seeing answers.** Write $u_j=2z_j-1$. Let $F_{S,c}(u)$ indicate $h_S(u)=c$ and $h_B(u_B)\ne c$ for every proper subset $B\subsetneq S$, including the empty set. This is a locally necessary combination. Other fields might give a shorter route. On the $k$-answer cube,
+
+$$
+\widehat F_{S,c}(A)=2^{-k}\sum_u F_{S,c}(u)\prod_{j\in A}u_j,\qquad
+D_{\le d}(S)=\sum_c p_c\sum_{\substack{A\subseteq S\\ |A|\le d}}
+\widehat F_{S,c}(A)\prod_{j\in A}(2r_{cj}-1).
+$$
+
+Conditional independence factors the expected character into these means. Walsh inversion therefore makes $D_{\le k}$ the model probability of a locally irreducible correct change. A truncated sum can be negative. Degree $d$ has $\binom{k}{d}$ terms per class. The signs and answer moments matter. For a pair, the interaction coefficient is $(F_{++}-F_{+-}-F_{-+}+F_{--})/4$. The nonlinear winner test can create a degree-two contribution even when log odds add exactly. This is a Fourier transform of the decision on possible answers, distinct from the embedding spectrum. It does not establish conditional dependence between the ratings.
+
+The separate net objective is $\sum_z\max_c p_c\prod_{j\in S}L_{jc}(z_j)-\max_c p_c$. It values all repairs minus harms under the model. On the 23 minimum-two skill titles the full pair AUC exceeded degree one by .002568. Applied across all 430 titles, it gave 43 repairs and 35 harms versus 35 and 15 for expected net gain. The conditional ranking result does not establish a deployment benefit.
+
+[Protocol](reachability/PLAN.md) · [Results](reachability/REPORT.md) · [Curves](reachability/curves.json) · [Walsh implementation](../../../tools/rbf-field/reach_fourier.py)
+
+
+#### Fusion on the class sphere
+
+Where does the combination happen? The title stays at $x\in S^{1023}$. Write the 22 class probabilities in square-root coordinates $a_c=\sqrt{p_c}$. Then $\sum_c a_c^2=1$ and $a$ lies on the positive part of $S^{21}$. For a verified answer with likelihood vector $L_j$, the update is
+
+$$
+a'=U(a\odot\sqrt{L_j}),\qquad
+(a'_c)^2=\frac{p_c L_{jc}}{\sum_d p_d L_{jd}},\qquad
+2\log_2(a'_c/a'_d)=\log_2(p_c/p_d)+\log_2(L_{jc}/L_{jd}).
+$$
+
+Here $\odot$ denotes componentwise multiplication. Squaring recovers the original posterior. The sign of the reciprocal comparison is the side of the great sphere $a_c=a_d$. Its signed angular distance is $\arcsin((a_c-a_d)/\sqrt{2})$, since $(e_c-e_d)/\sqrt{2}$ is its unit normal. Winning requires the correct side against **all** rivals with the same tie rule. This identity gives a geometric interpretation of the existing update. It adds no training, lens or measured gain. Compare the [three feature fusion methods](SOURCES.md#hyperspherical-fusion).
+
+For [Nannies](reachability/REPORT.md#what-changed-for-one-title), the signed distance for 39 against 29 starts at $-15.68^\circ$. Science alone gives $-4.18^\circ$ and Systems Analysis alone gives $-7.64^\circ$. Both ratings below 3 give $+3.07^\circ$ and 39 wins across all 22 groups. The **log ratios** add. The angles do not.
+
+#### Minimum cost with paired answers
+
+The [Q29 model](#adaptive-stopping) partitions the fields into disjoint blocks. In a pair $B=\{j,k\}$ the legal nonempty choices $T$ are $\{j\},\{k\},B$. For each class use the marginal likelihood for a singleton and the joint likelihood for both, equivalently $L_{jc}(z_j)L_{kc}(z_k\mid z_j)$. The second factor must condition on the first answer. Products across blocks retain the square-root identity above.
+
+For a field menu $A$ let $\mathcal T_B$ consist of nonempty subsets of $A\cap B$. Use binary variables $b_{BT}$ with $\sum_{T\in\mathcal T_B} b_{BT}\le1$. All zero skips the block. Minimize
+
+$$
+\sum_{B,T}|T|b_{BT}
+\quad\text{subject to}\quad
+\log(p_c/p_d)+\sum_{B,T} b_{BT}
+\log\frac{P(z_T\mid c)}{P(z_T\mid d)}\ge0
+\quad(d\ne c).
+$$
+
+Every allowed subset has one block decomposition. Each feasible solution specifies an actual set of fields, with ties checked by replay. Restricting $A$ to the questions a policy bought gives a second hindsight bound. For an initial error, a correct final result implies a correct prefix, which implies a correct subset of purchased answers, which implies enough purchases to meet the unrestricted minimum. [Measured gaps and replay](reachability/PAIRED.md) quantify each implication. The gold class enters this audit only after the choices are fixed.
+
+## Adaptive stopping
+
+### Q29. When is another answer worth its cost?
+
+Q28 measured the least evidence that could win with hindsight. To choose before seeing a rating, let $s=(x,S,z_S)$ include the observed values and their field indices. Write $p_c(s)$ for the normalized class mass, $M(s)=\max_c p_c(s)$, and $r_{jc}(s)$ for the class-conditional chance of yes. The marginal probability of answer $z$ is $q_j(z)=\sum_c p_c(s)L_{jc}(z\mid s)$. The next mass is $p_c(s)L_{jc}(z\mid s)/q_j(z)$ with $L_{jc}(1\mid s)=r_{jc}(s)$ and $L_{jc}(0\mid s)=1-r_{jc}(s)$.
+
+With $h$ checks left, $V_0(s)=M(s)$. Define $s_{jz}$ by appending the verified answer. For nonempty remaining menus,
+
+$$
+V_h(s)=\max\left\{M(s),\max_{j\notin S}
+\left[-\lambda_j+\sum_{z=0}^1 q_j(z)V_{h-1}(s_{jz})\right]\right\}.
+$$
+
+Stop on equal value or an empty menu. A one-step gain before price is
+
+$$
+g_j=\sum_z\max_c p_c(s)L_{jc}(z\mid s)-M(s)\ge 0.
+$$
+
+The inequality follows by holding the current winner fixed on both branches. Equality holds exactly when that winner still maximizes on both branches, allowing ties. Its odds can still shift. This supplies a strict test for combination value even if every $g_j=0$.
+
+**Two steps.** For a first answer $z$, stop with joint payoff $\max_c p_cL_{jc}(z)$ or choose a distinct remaining $k$ to maximize
+
+$$
+\sum_w\max_c p_c P(z_j=z,z_k=w\mid c,s)-q_j(z)\lambda_k.
+$$
+
+Sum branch maxima, subtract the first price once and compare with stopping. The optimal second question can differ by branch. Q28's signed Walsh interactions concern changes in the winner. The present objective also prices every branch and accounts for damage to existing correct predictions through terminal accuracy.
+
+**Dependence.** Match disjoint fields by decreasing absolute within-class residual correlation on references. For a matched pair use $J_{11,c}=\frac12[(n_{11,c}+1/2)/(n_c+2)+r_{jc}r_{kc}]$. The smoothed marginal rates determine the remaining cells. After observing $j$, update its partner by conditioning this table. Treat blocks as independent given class. This is a partial model for correlated ratings. The independent control retains Q28's product.
+
+**Beyond two.** Try one chain per rival. At each node choose the remaining question with largest absolute rate difference between that rival and the initial winner. Follow the answer favoring the rival and stop on the other answer. If $w_t$ is the probability of reaching depth $t$, $w_0=1$, and $s_t^-$ denotes the exit at that step, the length-$d$ candidate has value
+
+$$
+\sum_{t=1}^d\left[(w_{t-1}-w_t)M(s_t^-)-w_{t-1}\lambda_{j_t}\right]+w_d M(s_d).
+$$
+
+Each candidate gives a feasible model value. The long search compares these with the exact one- and two-step choices, buys one answer and replans. The hard limit of 22 does not imply an exhaustive depth-22 solution. Even an exact solver optimizes a fitted law that can misprice the real answers.
+
+**Measurement.** At $\lambda=.005$ the original split gives $300-.005(2229)=288.855$ for long search and $307-.005(603)=303.985$ for one step. The paired difference is −15.130 correct-equivalent units (95% group bootstrap −27.553 to −2.972). A correct prefix followed by a wrong terminal label is a lost repair only if the original prediction was wrong. Long search lost 17 of 63 such opportunities. Selecting a historical prefix by its true label would leak the answer.
+
+[Plan](adaptive/PLAN.md) · [Findings](adaptive/REPORT.md) · [Scores](adaptive/results.json) · [Policy](../../../tools/rbf-field/adaptive.mjs)
+
+## Conditional fusion
+
+### Q30. Does spherical averaging improve adaptive recognition?
+
+Keep the Q29 title prior and paired conditional rate $a_{cj}(s)$. For a second forecast, each reference $i$ in class $c$ gives field $j$ the rate $t_{ij}=0.8z_{ij}+0.2r_{cj}$ with $r_{cj}$ the Q28 smoothed marginal. Begin with uniform profile weights within each class. At state $s$ with purchased answers $z_S$,
+
+$$
+w_{i|c}(s)\propto \prod_{j\in S}t_{ij}^{z_j}(1-t_{ij})^{1-z_j},\qquad
+b_{cj}(s)=\sum_{i\in R_c}w_{i|c}(s)t_{ij},\qquad
+\sum_{i\in R_c}w_{i|c}(s)=1.
+$$
+
+This mixture lets any purchased answer change the forecast of another through the reference profiles. Both forecasts use the same references. Multiplying them as independent measurements would count shared evidence twice.
+
+**Where fusion acts.** The title is on $S^{1023}$ and square-root class mass on $S^{21}$. For each candidate question and class the two answer forecasts lie on a third sphere, the positive arc of $S^1$. Put $v(r)=(\sqrt{1-r},\sqrt r)$ and $\theta_r=\arcsin\sqrt r$. The fused yes probability is
+
+$$
+f(a,b)=\big[U(v(a)+v(b))\big]_2^2
+=\sin^2\!\left(\frac{\theta_a+\theta_b}{2}\right).
+$$
+
+The sum of the two unit vectors is $2\cos((\theta_a-\theta_b)/2)$ times the midpoint unit vector. The factor is positive on this arc. This proves the identity, symmetry, $f(a,a)=a$ and $f(1-a,1-b)=1-f(a,b)$. The arithmetic control uses $(a+b)/2$. These are explicit alternatives inspired by the [fusion studies](SOURCES.md#hyperspherical-fusion).
+
+Use $f$ as the yes rate in the Q29 branch probabilities and class update. The paired and profile states each condition on the verified bit by their own laws. In general, successive fused rates need not define the same joint likelihood in both orders. Q28's unordered subset optimum and its order-independent Walsh calculation cannot simply be transferred to this sequential policy.
+
+**Action rule.** For price $\lambda=.005$, try the highest single gain $g_j$ first. Buy if it exceeds price by more than $10^{-12}$. Otherwise rank unused fields by
+
+$$
+I_j=H_2\!\left(\sum_c p_c f_{cj}\right)-\sum_c p_c H_2(f_{cj}),
+$$
+
+where $H_2$ is binary entropy in bits. Freeze the top eight (or all remaining if fewer) for this plan. Apply the Q29 stopping recursion on that menu with horizon $\min(3,22-|S|)$. Each branch may stop. If the root continues, execute the selected branches until a leaf, then reopen the menu. Stop at the cap or if the root offers no improvement. The recursion is exact on the frozen shortlist. The single-first priority, horizon and shortlist restrict the set of plans searched.
+
+For the shared pool use zero price. A leaf costs zero and a question costs $D(s)=1+\sum_z q_j(z)D(s_{jz})$ in expectation through this plan. Rank active offers by $(V-M)/D$. A purchase updates that title and the 705th ends the queue. The priced and pooled rankings answer different questions.
+
+**Measurement.** Spherical planning tied Q29 one-step at 307 correct but cost 2,155 versus 603 checks. The utility difference was $-7.760$ and against arithmetic was $+0.665$. Neither paired interval excluded zero. [Plan](fusion/PLAN.md) · [Findings](fusion/REPORT.md) · [Scores](fusion/results.json) · [Policy](../../../tools/rbf-field/fusion.mjs)
+
+## Switch trust
+
+### Q31. Can a learned weight separate repair from harm before accepting a proposal?
+
+Let $p$ denote Q30's class distribution just before the verified bit, $v$ its updated distribution and $u$ the last accepted snapshot. Let $a=\arg\max u$ and $b=\arg\max v$. Agreement refreshes $u$ to $v$. Otherwise restrict to the two competing classes, normalize and take square roots. Their angles from the incumbent axis are
+
+$$
+\alpha=\operatorname{atan2}(\sqrt{u_b},\sqrt{u_a}),\qquad
+\beta=\operatorname{atan2}(\sqrt{v_b},\sqrt{v_a}),\qquad
+\alpha\le\pi/4\le\beta .
+$$
+
+At arc fraction $w$ the challenger has pair mass $\sin^2(\alpha+w(\beta-\alpha))$. Replace the accepted class and snapshot iff $\alpha+w(\beta-\alpha)>\pi/4$ (numerical tolerance $10^{-14}$). Thus for a nonzero arc the threshold is $(\pi/4-\alpha)/(\beta-\alpha)$. The full Q30 posterior always advances to $v$, even on a hold. Interpolation decides the class only. A separate control directly accepts when $w>1/2$.
+
+**Fit.** Define $\ell(q)=\log(q_b/q_a)$ and $D(q,r)=\arccos\sum_c\sqrt{q_cr_c}$. For raw changes in reference-side out-of-fold trajectories we have $u=p$. With standardized features $X$ estimate
+
+$$
+w=\sigma(\theta_0+\theta^\top X)\approx P(Y=b\mid Y\in\{a,b\},X)
+$$
+
+by summed binary log loss plus $5\|\theta\|_2^2/2$. Wrong-to-wrong changes remain possible in use. Conditional ranking cannot tell us the chance both classes are wrong. The following features use only the title prior $p_0$, the past raw leaders, the current forecasts and the just verified answer.
+
+- **Margins.** $-\ell(u),\ell(v)$.
+- **Forecast disagreement.** For paired and profile yes rates $r_c,t_c$ take the $p$-weighted RMS difference of $\arcsin\sqrt{r_c}$ and $\arcsin\sqrt{t_c}$. For observed bit $z$ set $f_z(q)=zq+(1-z)(1-q)$. Also take $|\ell(f_z(r))-\ell(f_z(t))|$ with elementwise likelihoods.
+- **Displacement.** $D(u,v),D(p,v),\beta-\alpha$. The first two coincide in training and may differ after a hold. Their independent effects cannot be learned from those training changes.
+- **Stability.** Use $\log(1+\text{current raw run of }a)$, the number of raw changes and the count of $b$ leads minus $a$ leads (each count statistic divided by history length), and $\ell(p_0)$. Include the initial vote and exclude the pending one.
+- **Lens ablation.** Add $\ell(p_0^{L_s})-\ell(p_0)$, where S4 uses the reference pole and RMS above. Recompute the normalized kernel centroids and median reference bandwidth with both reference and query mapped. The title power stays 20. No verified bit changes either title embedding.
+
+**Which sphere?** On the complex chart $\phi(z)=(az+b)/(cz+d)$ with $ad-bc=1$, the Euclidean scale is $|\phi'(z)|=1/|cz+d|^2$. The round-sphere length factor is
+
+$$
+|\phi'(z)|\frac{1+|z|^2}{1+|\phi(z)|^2}
+=\frac{1+|z|^2}{|az+b|^2+|cz+d|^2}.
+$$
+
+The finite expression extends across the chart pole. For $z\mapsto sz$ use diagonal entries $\sqrt{s},1/\sqrt{s}$. The factor becomes $s(1+|z|^2)/(1+s^2|z|^2)$, exactly the radial form used at S4. Paper II writes the last lift coordinate with the opposite sign to Paper IV. Fix one convention throughout a comparison. The ambient analogue acts in a 1,023-dimensional tangent chart. The class-pair arc above lives on a separate probability circle. [Paper-by-paper placement](switch/REPORT.md#where-the-maps-belong)
+
+**Outcome.** The full model scored conditional AUC .672 and .547. The gate changed final correct counts by +1 and −4 at unchanged cost. Neither use as an automatic gate nor incremental gain from the powered feature passed the two-direction criterion. [Scores](switch/results.json) · [Policy](../../../tools/rbf-field/switch.mjs)
+
+## Learning which evidence to keep
+
+### Q32. Can the reader buy a useful combination and select it without the correct class?
+
+Keep the Q29 paired vote $C_x(S)$, with its native title prior $p_0$. For a ledger $H$ of paid field-value pairs, define
+
+$$
+\mathcal A_x(H)=\{C_x(S): S\subseteq H\},\qquad
+\hat c=\arg\max_{c\in\widehat{\mathcal A}_x(H)}q_\theta(c\mid x,H).
+$$
+
+The empty vote is legal. Return the shortest recorded witness for the chosen class, breaking equal-length ties by first discovery. **Only a recorded Q29 winner may be reported.** Enumerate all subsets through ten checks. Beyond ten try every subset through size three, every prefix, all single deletions, and the preceding witnesses with and without the latest bit. This produces a subset of the exact attainable set. Dropping an answer from the vote leaves it available in the ledger.
+
+**Learning.** Rotate sorted five-digit reference families within each major group over four folds. Refit all base quantities without that fold. For each reference title take an empty history plus histories of sizes 1, 2, 4, 8, 16 and 22 from two schedules. One draws uniformly without replacement. The other follows free Q29 greedy and draws uniformly if it stops. The fits use 5,746 and 5,590 histories. These are repeated views of 442 and 430 reference titles respectively.
+
+For unit reference matrix $X$ and one-hot classes $Y$ use $R(x)=x^\top X^\top(XX^\top+0.1I)^{-1}Y$. Let $M_c$ be the highest reference cosine for class $c$, $n_c$ its reference count and $L_{sc},L_{ac}$ the sums of log marginal likelihoods under the skills and activities panels. For each completed pair add its joint log likelihood minus the two marginal log likelihoods to $B_c$. Set $d=1/(1+0.15\max(0,|H|-1))$. Use the class-shared vector
+
+$$
+f_c=(\log p_{0c},10R_c,20M_c,\log n_c,L_{sc},L_{ac},B_c,dL_{sc},dL_{ac}).
+$$
+
+Fit $q_\theta=\operatorname{softmax}_c(\theta^\top f_c)$ by minimizing summed out-of-fold negative log likelihood plus $5\|\theta\|^2/2$. Refit the base quantities on the whole reference side. The supervised predictor affects planning and ranking, never the native vote. No class identifier from the evaluation side enters the features.
+
+**What to buy.** Consider every fresh singleton and all pairs among the eight highest conditional mutual information fields. Use the current learned class weights and Q29 rates conditional on the full ledger. For branch $z$ of question set $J$ let $P_c(z\mid H)$ be the paired predictive likelihood. The branch menu $A_z$ contains the current recorded classes and new winners after adding $z$ to each of the empty, retained and full votes. Estimate gain per answer by
+
+$$
+G(J)=\frac{\sum_z\max_{c\in A_z} q_\theta(c\mid x,H)P_c(z\mid H)-q_\theta(\hat c\mid x,H)}{|J|}.
+$$
+
+This is a planning approximation. It uses the predictive mass of each class in a branch. After a real bit the reader recomputes the learned scores on the expanded ledger. For a pair it asks the higher-information member first and reconsiders the partner. Choose the highest gain across titles, using information to break ties and to spend a fixed budget when all gains vanish. Never start a pair at the last check. Each title has its own cap of 22.
+
+**Where the gap comes from.** After locking the decisions, let $A(H)=\sum_i [y_i\in\mathcal A_{x_i}(H_i)]$ and $F=\sum_i[\hat c_i=y_i]$. The audit searches the paid subsets. Against each rival, a remaining field can contribute zero, a marginal log ratio or its mate-conditioned ratio. If the sum of individual upper bounds still cannot cover the deficit to any rival, prune that branch. Replay each positive witness. Compare against complete enumeration for histories up to nine in the audit of initially wrong titles.
+
+$$
+421-F=(421-419)+(419-A(H))+(A(H)-F)=2+87+26=115.
+$$
+
+The 87 comprise 37 untouched recoverable errors, 24 below the minimum and 26 without a winning set despite sufficient count. The 26 lost at readout comprise 10 missed repairs and 16 harms. A title changes category at most once in this decomposition. It applies to the original 705-check Q32 trace only. [Measurements](retention/REPORT.md) · [Implementation](../../../tools/rbf-field/RETAIN.md)
+
+## How to read a claim
+
+A chart inverse requires the pole, power and coordinates. A curve needs the address. A kernel response needs a landmark and bandwidth. A vote needs a labeled reference. A decision bound assumes the pair and weights stay frozen. A gain forecast needs a tested distribution of answers. For any measured improvement report the held-out denominator, comparator, cost and null alongside the result. The linked Lean files cover their stated algebraic results. The fitted models, sampling assumptions and empirical outcomes require the separate replays.

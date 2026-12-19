@@ -1,0 +1,954 @@
+{
+  "nested_directional": {
+    "n": 350,
+    "primary_checks": 535,
+    "panel": 175,
+    "free": {
+      "correct": 172,
+      "checks": 0,
+      "per_check": null,
+      "repairs": 14,
+      "harms": 17,
+      "net": -3,
+      "p": 0.7634351700544357
+    },
+    "q23": {
+      "correct": 179,
+      "checks": 252,
+      "per_check": 0.015873015873015872,
+      "repairs": 24,
+      "harms": 20,
+      "net": 4,
+      "p": 0.325793913604457
+    },
+    "q24": {
+      "correct": 179,
+      "checks": 252,
+      "per_check": 0.015873015873015872,
+      "repairs": 22,
+      "harms": 18,
+      "net": 4,
+      "p": 0.3179140013144206
+    },
+    "vs_q23": {
+      "repairs": 7,
+      "harms": 7,
+      "net": 0,
+      "p": 0.604736328125
+    },
+    "overlap": 98,
+    "missed": 15,
+    "reached": 4,
+    "displaced_repairs": 6,
+    "newly_harmed": 1,
+    "avoided_harms": 3,
+    "full": {
+      "correct": 190,
+      "checks": 700,
+      "per_check": 0.02142857142857143,
+      "repairs": 39,
+      "harms": 24,
+      "net": 15,
+      "p": 0.038462916804804625
+    },
+    "controls": {
+      "risk": {
+        "correct": 179,
+        "checks": 252,
+        "per_check": 0.015873015873015872,
+        "repairs": 24,
+        "harms": 20,
+        "net": 4,
+        "p": 0.325793913604457
+      },
+      "total": {
+        "correct": 180,
+        "checks": 252,
+        "per_check": 0.01984126984126984,
+        "repairs": 25,
+        "harms": 20,
+        "net": 5,
+        "p": 0.2757421649012599
+      }
+    },
+    "parent_test": {
+      "groups": 65,
+      "positive": 6,
+      "negative": 6,
+      "mean": -0.027202720272027203,
+      "interval95": [
+        -8.0,
+        8.0
+      ],
+      "upper_p": 0.5914
+    },
+    "random": {
+      "mean": 5.368836883688369,
+      "interval95": [
+        -2.0,
+        13.0
+      ],
+      "upper_p": 0.6885
+    },
+    "shuffled": {
+      "mean": 167.977597759776,
+      "interval95": [
+        161.0,
+        176.0
+      ],
+      "upper_p": 0.0041
+    },
+    "passes": false,
+    "evidence_only": {
+      "q23": {
+        "correct": 179,
+        "checks": 252,
+        "per_check": 0.027777777777777776,
+        "repairs": 18,
+        "harms": 11,
+        "net": 7,
+        "p": 0.132465448230505,
+        "expected_net": 23.237377700862655
+      },
+      "q24": {
+        "correct": 183,
+        "checks": 252,
+        "per_check": 0.04365079365079365,
+        "repairs": 21,
+        "harms": 10,
+        "net": 11,
+        "p": 0.035377772990614176,
+        "expected_net": 26.030843882969343
+      }
+    },
+    "single": {
+      "correct": 186,
+      "checks": 252,
+      "per_check": 0.05555555555555555,
+      "repairs": 28,
+      "harms": 14,
+      "net": 14,
+      "p": 0.021779260961920954,
+      "expected_net": 32.091383462355,
+      "cases": 179
+    },
+    "budgets": {
+      "10": {
+        "correct": 182,
+        "checks": 70,
+        "per_check": 0.1,
+        "repairs": 10,
+        "harms": 3,
+        "net": 7,
+        "p": 0.046142578125,
+        "expected_net": 9.647267903239168,
+        "actual_net_free": 9
+      },
+      "25": {
+        "correct": 178,
+        "checks": 174,
+        "per_check": 0.017241379310344827,
+        "repairs": 16,
+        "harms": 13,
+        "net": 3,
+        "p": 0.355535551905632,
+        "expected_net": 20.23946295413753,
+        "actual_net_free": 9
+      },
+      "50": {
+        "correct": 184,
+        "checks": 350,
+        "per_check": 0.025714285714285714,
+        "repairs": 30,
+        "harms": 21,
+        "net": 9,
+        "p": 0.1312187678555219,
+        "expected_net": 31.05718239990391,
+        "actual_net_free": 14
+      },
+      "100": {
+        "correct": 190,
+        "checks": 700,
+        "per_check": 0.02142857142857143,
+        "repairs": 39,
+        "harms": 24,
+        "net": 15,
+        "p": 0.038462916804804625,
+        "expected_net": 35.10035938010228,
+        "actual_net_free": 18
+      }
+    },
+    "quintiles": [
+      {
+        "n": 70,
+        "estimated": 0.122857476962359,
+        "realized": 0.07857142857142857
+      },
+      {
+        "n": 70,
+        "estimated": 0.07486094575628004,
+        "realized": 0.007142857142857143
+      },
+      {
+        "n": 70,
+        "estimated": 0.04024650450398892,
+        "realized": 0.02857142857142857
+      },
+      {
+        "n": 70,
+        "estimated": 0.012336345106487236,
+        "realized": 0.014285714285714285
+      },
+      {
+        "n": 70,
+        "estimated": 0.00041558038590108125,
+        "realized": 0.0
+      }
+    ],
+    "families": {
+      "amenity": [
+        162,
+        66,
+        68
+      ],
+      "barrier": [
+        6,
+        5,
+        5
+      ],
+      "highway": [
+        28,
+        22,
+        21
+      ],
+      "landuse": [
+        16,
+        6,
+        6
+      ],
+      "leisure": [
+        78,
+        47,
+        48
+      ],
+      "man_made": [
+        36,
+        17,
+        15
+      ],
+      "natural": [
+        24,
+        16,
+        16
+      ]
+    }
+  },
+  "nested_fixed": {
+    "n": 350,
+    "primary_checks": 402,
+    "panel": 170,
+    "free": {
+      "correct": 173,
+      "checks": 0,
+      "per_check": null,
+      "repairs": 11,
+      "harms": 8,
+      "net": 3,
+      "p": 0.3238029479980469
+    },
+    "q23": {
+      "correct": 183,
+      "checks": 254,
+      "per_check": 0.051181102362204724,
+      "repairs": 29,
+      "harms": 16,
+      "net": 13,
+      "p": 0.03622713008127221
+    },
+    "q24": {
+      "correct": 187,
+      "checks": 254,
+      "per_check": 0.06692913385826772,
+      "repairs": 31,
+      "harms": 14,
+      "net": 17,
+      "p": 0.008047180015637421
+    },
+    "vs_q23": {
+      "repairs": 10,
+      "harms": 6,
+      "net": 4,
+      "p": 0.2272491455078125
+    },
+    "overlap": 98,
+    "missed": 19,
+    "reached": 6,
+    "displaced_repairs": 4,
+    "newly_harmed": 2,
+    "avoided_harms": 4,
+    "full": {
+      "correct": 192,
+      "checks": 700,
+      "per_check": 0.03142857142857143,
+      "repairs": 48,
+      "harms": 26,
+      "net": 22,
+      "p": 0.007039990714765024
+    },
+    "controls": {
+      "risk": {
+        "correct": 183,
+        "checks": 254,
+        "per_check": 0.051181102362204724,
+        "repairs": 29,
+        "harms": 16,
+        "net": 13,
+        "p": 0.03622713008127221
+      },
+      "total": {
+        "correct": 188,
+        "checks": 254,
+        "per_check": 0.07086614173228346,
+        "repairs": 32,
+        "harms": 14,
+        "net": 18,
+        "p": 0.005675795718389054
+      }
+    },
+    "parent_test": {
+      "groups": 65,
+      "positive": 9,
+      "negative": 5,
+      "mean": -0.06440644064406441,
+      "interval95": [
+        -8.0,
+        8.0
+      ],
+      "upper_p": 0.2072
+    },
+    "random": {
+      "mean": 7.944594459445945,
+      "interval95": [
+        0.0,
+        16.0
+      ],
+      "upper_p": 0.02
+    },
+    "shuffled": {
+      "mean": 173.6081608160816,
+      "interval95": [
+        166.0,
+        181.0
+      ],
+      "upper_p": 0.0002
+    },
+    "passes": false,
+    "evidence_only": {
+      "q23": {
+        "correct": 183,
+        "checks": 254,
+        "per_check": 0.03937007874015748,
+        "repairs": 23,
+        "harms": 13,
+        "net": 10,
+        "p": 0.06624908198136838,
+        "expected_net": 23.717328139191963
+      },
+      "q24": {
+        "correct": 189,
+        "checks": 254,
+        "per_check": 0.06299212598425197,
+        "repairs": 27,
+        "harms": 11,
+        "net": 16,
+        "p": 0.006926482630660757,
+        "expected_net": 26.16548513290345
+      }
+    },
+    "single": {
+      "correct": 187,
+      "checks": 254,
+      "per_check": 0.05511811023622047,
+      "repairs": 29,
+      "harms": 15,
+      "net": 14,
+      "p": 0.024383382952237298,
+      "expected_net": 32.233966434043,
+      "cases": 178
+    },
+    "budgets": {
+      "10": {
+        "correct": 184,
+        "checks": 70,
+        "per_check": 0.2,
+        "repairs": 17,
+        "harms": 3,
+        "net": 14,
+        "p": 0.0012884140014648438,
+        "expected_net": 9.74161324890634,
+        "actual_net_free": 9
+      },
+      "25": {
+        "correct": 182,
+        "checks": 174,
+        "per_check": 0.06896551724137931,
+        "repairs": 23,
+        "harms": 11,
+        "net": 12,
+        "p": 0.028806336456909776,
+        "expected_net": 20.185920812816363,
+        "actual_net_free": 13
+      },
+      "50": {
+        "correct": 190,
+        "checks": 350,
+        "per_check": 0.05714285714285714,
+        "repairs": 39,
+        "harms": 19,
+        "net": 20,
+        "p": 0.005964069857881589,
+        "expected_net": 31.608162765927908,
+        "actual_net_free": 18
+      },
+      "100": {
+        "correct": 192,
+        "checks": 700,
+        "per_check": 0.03142857142857143,
+        "repairs": 48,
+        "harms": 26,
+        "net": 22,
+        "p": 0.007039990714765024,
+        "expected_net": 37.169063191398806,
+        "actual_net_free": 19
+      }
+    },
+    "quintiles": [
+      {
+        "n": 70,
+        "estimated": 0.12252619985230138,
+        "realized": 0.07857142857142857
+      },
+      {
+        "n": 70,
+        "estimated": 0.07626154448992566,
+        "realized": 0.03571428571428571
+      },
+      {
+        "n": 70,
+        "estimated": 0.04705877804799195,
+        "realized": 0.02142857142857143
+      },
+      {
+        "n": 70,
+        "estimated": 0.018624495465370795,
+        "realized": 0.007142857142857143
+      },
+      {
+        "n": 70,
+        "estimated": 0.001022290654401722,
+        "realized": -0.007142857142857143
+      }
+    ],
+    "families": {
+      "amenity": [
+        162,
+        66,
+        71
+      ],
+      "barrier": [
+        6,
+        5,
+        5
+      ],
+      "highway": [
+        28,
+        24,
+        23
+      ],
+      "landuse": [
+        16,
+        6,
+        6
+      ],
+      "leisure": [
+        78,
+        45,
+        47
+      ],
+      "man_made": [
+        36,
+        21,
+        18
+      ],
+      "natural": [
+        24,
+        16,
+        17
+      ]
+    }
+  },
+  "original_directional": {
+    "n": 306,
+    "primary_checks": 360,
+    "panel": 153,
+    "free": {
+      "correct": 158,
+      "checks": 0,
+      "per_check": null,
+      "repairs": 15,
+      "harms": 10,
+      "net": 5,
+      "p": 0.21217811107635498
+    },
+    "q23": {
+      "correct": 162,
+      "checks": 176,
+      "per_check": 0.05113636363636364,
+      "repairs": 22,
+      "harms": 13,
+      "net": 9,
+      "p": 0.087732624495402
+    },
+    "q24": {
+      "correct": 167,
+      "checks": 176,
+      "per_check": 0.07954545454545454,
+      "repairs": 22,
+      "harms": 8,
+      "net": 14,
+      "p": 0.008062400855123998
+    },
+    "vs_q23": {
+      "repairs": 10,
+      "harms": 5,
+      "net": 5,
+      "p": 0.15087890624999997
+    },
+    "overlap": 66,
+    "missed": 17,
+    "reached": 4,
+    "displaced_repairs": 4,
+    "newly_harmed": 1,
+    "avoided_harms": 6,
+    "full": {
+      "correct": 174,
+      "checks": 612,
+      "per_check": 0.03431372549019608,
+      "repairs": 39,
+      "harms": 18,
+      "net": 21,
+      "p": 0.0037540877670751
+    },
+    "controls": {
+      "risk": {
+        "correct": 162,
+        "checks": 176,
+        "per_check": 0.05113636363636364,
+        "repairs": 22,
+        "harms": 13,
+        "net": 9,
+        "p": 0.087732624495402
+      },
+      "total": {
+        "correct": 165,
+        "checks": 176,
+        "per_check": 0.06818181818181818,
+        "repairs": 25,
+        "harms": 13,
+        "net": 12,
+        "p": 0.036475694258115254
+      }
+    },
+    "random": {
+      "mean": 6.04010401040104,
+      "interval95": [
+        0.0,
+        13.0
+      ],
+      "upper_p": 0.0125
+    },
+    "shuffled": {
+      "mean": 152.7962796279628,
+      "interval95": [
+        146.0,
+        159.0
+      ],
+      "upper_p": 0.0001
+    },
+    "evidence_only": {
+      "q23": {
+        "correct": 162,
+        "checks": 176,
+        "per_check": 0.022727272727272728,
+        "repairs": 12,
+        "harms": 8,
+        "net": 4,
+        "p": 0.2517223358154297,
+        "expected_net": 15.536910105477244
+      },
+      "q24": {
+        "correct": 164,
+        "checks": 176,
+        "per_check": 0.03409090909090909,
+        "repairs": 14,
+        "harms": 8,
+        "net": 6,
+        "p": 0.14313936233520508,
+        "expected_net": 17.57111065746856
+      }
+    },
+    "single": {
+      "correct": 171,
+      "checks": 176,
+      "per_check": 0.07386363636363637,
+      "repairs": 23,
+      "harms": 10,
+      "net": 13,
+      "p": 0.01754101668484509,
+      "expected_net": 21.118288273103,
+      "cases": 128
+    },
+    "budgets": {
+      "10": {
+        "correct": 163,
+        "checks": 60,
+        "per_check": 0.16666666666666666,
+        "repairs": 11,
+        "harms": 1,
+        "net": 10,
+        "p": 0.003173828125,
+        "expected_net": 7.604332569755373,
+        "actual_net_free": 6
+      },
+      "25": {
+        "correct": 167,
+        "checks": 152,
+        "per_check": 0.09210526315789473,
+        "repairs": 22,
+        "harms": 8,
+        "net": 14,
+        "p": 0.008062400855123998,
+        "expected_net": 15.954585690138241,
+        "actual_net_free": 6
+      },
+      "50": {
+        "correct": 173,
+        "checks": 306,
+        "per_check": 0.06535947712418301,
+        "repairs": 35,
+        "harms": 15,
+        "net": 20,
+        "p": 0.003300223983405459,
+        "expected_net": 23.600711824887988,
+        "actual_net_free": 14
+      },
+      "100": {
+        "correct": 174,
+        "checks": 612,
+        "per_check": 0.03431372549019608,
+        "repairs": 39,
+        "harms": 18,
+        "net": 21,
+        "p": 0.0037540877670751,
+        "expected_net": 25.76611626764372,
+        "actual_net_free": 16
+      }
+    },
+    "quintiles": [
+      {
+        "n": 62,
+        "estimated": 0.11125338976799669,
+        "realized": 0.04032258064516129
+      },
+      {
+        "n": 61,
+        "estimated": 0.06289739725249895,
+        "realized": 0.01639344262295082
+      },
+      {
+        "n": 61,
+        "estimated": 0.02930421846854667,
+        "realized": 0.05737704918032787
+      },
+      {
+        "n": 61,
+        "estimated": 0.0059188427741358116,
+        "realized": 0.01639344262295082
+      },
+      {
+        "n": 61,
+        "estimated": 3.640075490574284e-18,
+        "realized": 0.0
+      }
+    ],
+    "families": {
+      "amenity": [
+        119,
+        56,
+        60
+      ],
+      "barrier": [
+        18,
+        13,
+        13
+      ],
+      "highway": [
+        39,
+        30,
+        30
+      ],
+      "landuse": [
+        18,
+        13,
+        14
+      ],
+      "leisure": [
+        33,
+        15,
+        15
+      ],
+      "man_made": [
+        54,
+        20,
+        20
+      ],
+      "natural": [
+        25,
+        15,
+        15
+      ]
+    }
+  },
+  "original_fixed": {
+    "n": 306,
+    "primary_checks": 268,
+    "panel": 148,
+    "free": {
+      "correct": 150,
+      "checks": 0,
+      "per_check": null,
+      "repairs": 8,
+      "harms": 6,
+      "net": 2,
+      "p": 0.395263671875
+    },
+    "q23": {
+      "correct": 157,
+      "checks": 160,
+      "per_check": 0.05625,
+      "repairs": 20,
+      "harms": 11,
+      "net": 9,
+      "p": 0.07480639219284058
+    },
+    "q24": {
+      "correct": 159,
+      "checks": 160,
+      "per_check": 0.06875,
+      "repairs": 21,
+      "harms": 10,
+      "net": 11,
+      "p": 0.035377772990614176
+    },
+    "vs_q23": {
+      "repairs": 8,
+      "harms": 6,
+      "net": 2,
+      "p": 0.395263671875
+    },
+    "overlap": 62,
+    "missed": 22,
+    "reached": 6,
+    "displaced_repairs": 5,
+    "newly_harmed": 1,
+    "avoided_harms": 2,
+    "full": {
+      "correct": 174,
+      "checks": 612,
+      "per_check": 0.042483660130718956,
+      "repairs": 42,
+      "harms": 16,
+      "net": 26,
+      "p": 0.00043089112027106327
+    },
+    "controls": {
+      "risk": {
+        "correct": 157,
+        "checks": 160,
+        "per_check": 0.05625,
+        "repairs": 20,
+        "harms": 11,
+        "net": 9,
+        "p": 0.07480639219284058
+      },
+      "total": {
+        "correct": 160,
+        "checks": 160,
+        "per_check": 0.075,
+        "repairs": 22,
+        "harms": 10,
+        "net": 12,
+        "p": 0.025051229866221547
+      }
+    },
+    "random": {
+      "mean": 6.7720772077207725,
+      "interval95": [
+        0.0,
+        13.0
+      ],
+      "upper_p": 0.1276
+    },
+    "shuffled": {
+      "mean": 146.87548754875488,
+      "interval95": [
+        141.0,
+        153.0
+      ],
+      "upper_p": 0.0001
+    },
+    "evidence_only": {
+      "q23": {
+        "correct": 157,
+        "checks": 160,
+        "per_check": 0.04375,
+        "repairs": 16,
+        "harms": 9,
+        "net": 7,
+        "p": 0.11476147174835205,
+        "expected_net": 15.215679885395907
+      },
+      "q24": {
+        "correct": 162,
+        "checks": 160,
+        "per_check": 0.075,
+        "repairs": 19,
+        "harms": 7,
+        "net": 12,
+        "p": 0.014479637145996094,
+        "expected_net": 16.565207861263694
+      }
+    },
+    "single": {
+      "correct": 168,
+      "checks": 160,
+      "per_check": 0.1125,
+      "repairs": 26,
+      "harms": 8,
+      "net": 18,
+      "p": 0.0014675278216600418,
+      "expected_net": 20.519247834846,
+      "cases": 116
+    },
+    "budgets": {
+      "10": {
+        "correct": 152,
+        "checks": 60,
+        "per_check": 0.06666666666666667,
+        "repairs": 10,
+        "harms": 6,
+        "net": 4,
+        "p": 0.2272491455078125,
+        "expected_net": 7.9482821665634615,
+        "actual_net_free": 4
+      },
+      "25": {
+        "correct": 158,
+        "checks": 152,
+        "per_check": 0.06578947368421052,
+        "repairs": 20,
+        "harms": 10,
+        "net": 10,
+        "p": 0.049368573352694525,
+        "expected_net": 16.003768723106017,
+        "actual_net_free": 11
+      },
+      "50": {
+        "correct": 173,
+        "checks": 306,
+        "per_check": 0.08169934640522876,
+        "repairs": 38,
+        "harms": 13,
+        "net": 25,
+        "p": 0.00031052172811385503,
+        "expected_net": 23.616222832383556,
+        "actual_net_free": 23
+      },
+      "100": {
+        "correct": 174,
+        "checks": 612,
+        "per_check": 0.042483660130718956,
+        "repairs": 42,
+        "harms": 16,
+        "net": 26,
+        "p": 0.00043089112027106327,
+        "expected_net": 25.703941142952075,
+        "actual_net_free": 24
+      }
+    },
+    "quintiles": [
+      {
+        "n": 62,
+        "estimated": 0.11198544735110198,
+        "realized": 0.07258064516129033
+      },
+      {
+        "n": 61,
+        "estimated": 0.0620068195048164,
+        "realized": 0.04918032786885246
+      },
+      {
+        "n": 61,
+        "estimated": 0.02916428799429128,
+        "realized": 0.06557377049180328
+      },
+      {
+        "n": 61,
+        "estimated": 0.0056956602993794726,
+        "realized": 0.00819672131147541
+      },
+      {
+        "n": 61,
+        "estimated": 2.7300566179307128e-18,
+        "realized": 0.0
+      }
+    ],
+    "families": {
+      "amenity": [
+        119,
+        54,
+        56
+      ],
+      "barrier": [
+        18,
+        12,
+        11
+      ],
+      "highway": [
+        39,
+        27,
+        27
+      ],
+      "landuse": [
+        18,
+        14,
+        14
+      ],
+      "leisure": [
+        33,
+        15,
+        15
+      ],
+      "man_made": [
+        54,
+        20,
+        20
+      ],
+      "natural": [
+        25,
+        15,
+        16
+      ]
+    }
+  }
+}

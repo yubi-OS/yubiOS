@@ -1,0 +1,344 @@
+{
+ "n": 658,
+ "references": 404,
+ "field": 254,
+ "control_field": 154,
+ "lens_power": 2.4242,
+ "native": {
+  "chords": [
+   1.4,
+   1.26,
+   1.134,
+   1.0206,
+   0.91854,
+   0.82669,
+   0.74402,
+   0.66962,
+   0.60265,
+   0.54239,
+   0.48815,
+   0.43933,
+   0.3954,
+   0.35586,
+   0.32028,
+   0.28825
+  ],
+  "centres": [
+   1,
+   1,
+   2,
+   11,
+   56,
+   145,
+   247,
+   306,
+   341,
+   366,
+   376,
+   382,
+   391,
+   399,
+   401,
+   402
+  ],
+  "packing_dimension": 2.8366,
+  "fit_points": 14,
+  "nesting": [
+   1,
+   1,
+   0.27273,
+   0.32143,
+   0.65517,
+   0.90283,
+   0.97386,
+   0.99707,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "levels": [
+   {
+    "level": 1,
+    "ontology_nodes": 6,
+    "chord": 1.134,
+    "centres": 2,
+    "items": 254,
+    "nmi": 0.14194,
+    "null_mean": 0.010045,
+    "z": 26.226,
+    "p": 0.005,
+    "majority_correct": 119
+   },
+   {
+    "level": 2,
+    "ontology_nodes": 192,
+    "chord": 0.82669,
+    "centres": 145,
+    "items": 222,
+    "nmi": 0.72117,
+    "null_mean": 0.60693,
+    "z": 18.722,
+    "p": 0.005,
+    "majority_correct": 102
+   },
+   {
+    "level": 3,
+    "ontology_nodes": 191,
+    "chord": 0.82669,
+    "centres": 145,
+    "items": 77,
+    "nmi": 0.85668,
+    "null_mean": 0.7673,
+    "z": 13.881,
+    "p": 0.005,
+    "majority_correct": 32
+   },
+   {
+    "level": 4,
+    "ontology_nodes": 71,
+    "chord": 0.91854,
+    "centres": 56,
+    "items": 5,
+    "nmi": 0.90575,
+    "null_mean": 0.90575,
+    "z": 0.99748,
+    "p": 1,
+    "majority_correct": 1
+   }
+  ]
+ },
+ "native control": {
+  "levels": [
+   {
+    "level": 1,
+    "ontology_nodes": 6,
+    "chord": 1.134,
+    "centres": 2,
+    "items": 154,
+    "nmi": 0.19524,
+    "null_mean": 0.013843,
+    "z": 19.391,
+    "p": 0.005,
+    "majority_correct": 81
+   },
+   {
+    "level": 2,
+    "ontology_nodes": 192,
+    "chord": 0.82669,
+    "centres": 145,
+    "items": 131,
+    "nmi": 0.71532,
+    "null_mean": 0.62824,
+    "z": 10.611,
+    "p": 0.005,
+    "majority_correct": 55
+   },
+   {
+    "level": 3,
+    "ontology_nodes": 191,
+    "chord": 0.82669,
+    "centres": 145,
+    "items": 45,
+    "nmi": 0.87488,
+    "null_mean": 0.8273,
+    "z": 6.0551,
+    "p": 0.005,
+    "majority_correct": 16
+   },
+   {
+    "level": 4,
+    "ontology_nodes": 71,
+    "chord": 0.91854,
+    "centres": 56,
+    "items": 2,
+    "nmi": 1,
+    "null_mean": 1,
+    "z": null,
+    "p": 1,
+    "majority_correct": 1
+   }
+  ]
+ },
+ "lensed": {
+  "chords": [
+   1.4,
+   1.26,
+   1.134,
+   1.0206,
+   0.91854,
+   0.82669,
+   0.74402,
+   0.66962,
+   0.60265,
+   0.54239,
+   0.48815,
+   0.43933,
+   0.3954,
+   0.35586,
+   0.32028,
+   0.28825
+  ],
+  "centres": [
+   9,
+   65,
+   191,
+   276,
+   327,
+   354,
+   372,
+   376,
+   387,
+   395,
+   400,
+   402,
+   403,
+   403,
+   403,
+   403
+  ],
+  "packing_dimension": 1.3208,
+  "fit_points": 16,
+  "nesting": [
+   0.13846,
+   0.7644,
+   0.96014,
+   0.99388,
+   0.99718,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "levels": [
+   {
+    "level": 1,
+    "ontology_nodes": 6,
+    "chord": 1.4,
+    "centres": 9,
+    "items": 254,
+    "nmi": 0.27041,
+    "null_mean": 0.041933,
+    "z": 24.657,
+    "p": 0.005,
+    "majority_correct": 148
+   },
+   {
+    "level": 2,
+    "ontology_nodes": 192,
+    "chord": 1.134,
+    "centres": 191,
+    "items": 222,
+    "nmi": 0.76011,
+    "null_mean": 0.65368,
+    "z": 22.443,
+    "p": 0.005,
+    "majority_correct": 131
+   },
+   {
+    "level": 3,
+    "ontology_nodes": 191,
+    "chord": 1.134,
+    "centres": 191,
+    "items": 77,
+    "nmi": 0.88757,
+    "null_mean": 0.78826,
+    "z": 16.782,
+    "p": 0.005,
+    "majority_correct": 39
+   },
+   {
+    "level": 4,
+    "ontology_nodes": 71,
+    "chord": 1.26,
+    "centres": 65,
+    "items": 5,
+    "nmi": 0.90575,
+    "null_mean": 0.90575,
+    "z": 0.99748,
+    "p": 1,
+    "majority_correct": 0
+   }
+  ]
+ },
+ "lensed control": {
+  "levels": [
+   {
+    "level": 1,
+    "ontology_nodes": 6,
+    "chord": 1.4,
+    "centres": 9,
+    "items": 154,
+    "nmi": 0.30451,
+    "null_mean": 0.067223,
+    "z": 15.122,
+    "p": 0.005,
+    "majority_correct": 88
+   },
+   {
+    "level": 2,
+    "ontology_nodes": 192,
+    "chord": 1.134,
+    "centres": 191,
+    "items": 131,
+    "nmi": 0.75129,
+    "null_mean": 0.66388,
+    "z": 12.729,
+    "p": 0.005,
+    "majority_correct": 74
+   },
+   {
+    "level": 3,
+    "ontology_nodes": 191,
+    "chord": 1.134,
+    "centres": 191,
+    "items": 45,
+    "nmi": 0.89237,
+    "null_mean": 0.82964,
+    "z": 7.9221,
+    "p": 0.005,
+    "majority_correct": 21
+   },
+   {
+    "level": 4,
+    "ontology_nodes": 71,
+    "chord": 1.26,
+    "centres": 65,
+    "items": 2,
+    "nmi": 1,
+    "null_mean": 1,
+    "z": null,
+    "p": 1,
+    "majority_correct": 0
+   }
+  ]
+ },
+ "bank": "schema.org 30.1 type hierarchy (all eligible types below the six roots)",
+ "provenance": {
+  "csv_sha256": "27c98363f5a79c269f936f15d2d02eaaf1808750d96e9ed2f3e583f6845760d0",
+  "items": 658,
+  "input_sha256": "1fc728832ad0884b69d7f0a2e16dd9f6661a51f5288f3eba682a7e033de63749",
+  "model": "@cf/baai/bge-m3",
+  "embedded_utc": "2026-11-30T18:07:19.424Z",
+  "batches": 28,
+  "pooling": [
+   "cls"
+  ],
+  "texts_sha256": "6d0aeecb410da7716ea98e0f5d7cfb63f16234d1e4a45402a91f82f80f7c7518",
+  "code": {
+   "commit": "82932f9",
+   "function_sha256_all": "5419e81a010f27ff76f4a80279e1142f2c7d002426f503e3b327ed777f07913a",
+   "runner": "Cloudflare API sandbox (tools/rbf-field/sandbox.mjs pack 199)"
+  },
+  "nulls": "199 label permutations per level; floor 0.005"
+ }
+}

@@ -1,0 +1,28 @@
+{
+  "model": "@cf/baai/bge-m3",
+  "texts": [
+    "the act of editing an object ( rather than to a device.",
+    "a guide to a single over note that ).",
+    "a list that information about a single.",
+    "an enumeration of several kinds of map other forms of the single.",
+    "a motorcycle: comedy event that included elements include mountains in a subset of a particular in addition of a mediareview.",
+    "a medical imaging program course typically typically based.",
+    "a seasonal override of a joint project of a particular seat available or also an item, etc.",
+    "a motorcycle of an external.",
+    "an accommodation union is into event that bundles software.",
+    "specialized ecommerce are enumerated provides offers of charge limited s.",
+    "a waterfall in a commercial train other.",
+    "a motorcycle repair boats, or other third-level event.",
+    "enumerates act of the rating that the about multiple a price for example is typically based as an organization / room.",
+    "a dry-cleaning variety responding of multiple tiers pricing.",
+    "a motorcycle: other, typically as well."
+  ],
+  "shape": [
+    15,
+    1024
+  ],
+  "pooling": "cls",
+  "sha256": "77ef5699a5eca10ec26d07f7241151320eb6400254dbd5836a7992eb5fe764ff",
+  "encoding": "row-major little-endian float32",
+  "service": "Cloudflare Workers AI"
+}

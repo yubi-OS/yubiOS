@@ -1,0 +1,18 @@
+{
+  "source": "ee7497144a9875c39c0806cfe0fa85a1533f5a90f101708645b49e019759276c",
+  "searched": 1820,
+  "dev_size": 42,
+  "dev_correct": 25,
+  "dev_checks": 40,
+  "tied": 28,
+  "fixed": [
+    "access",
+    "fee",
+    "material",
+    "structure"
+  ],
+  "extra": [
+    "point",
+    "area"
+  ]
+}
