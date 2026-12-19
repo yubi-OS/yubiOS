@@ -1,4 +1,4 @@
-# Mathematics of recognition · Q1–Q35
+# Mathematics of recognition · Q1–Q36
 
 This is a consolidated derivation of the mathematical advances in [DATAFLOW](DATAFLOW.md) and the [question audit](QUESTION-AUDIT.md). Each question pairs the operation with its test. The equations use consistent notation across experiments. The numerical results refer to the specific banks linked below. They are not universal constants. [Q25](calibration/REPORT.md) and [Q26](repair/REPORT.md) compare expected and realized gains. Extend this record with each new numbered question, including the derivation, conditions, empirical limits and replay links.
 
@@ -20,6 +20,7 @@ This is a consolidated derivation of the mathematical advances in [DATAFLOW](DAT
 | [33](#directed-allocation) | Partial progress toward a challenger | Whether a smaller deficit leads to recovery |
 | [34](#pairwise-discrimination) | Signed comparisons within a frozen shortlist | Whether the preferred group is correct and attainable |
 | [35](#forecasting-attainment) | Forecast a new winning subset before purchase | Whether attainable gains survive the final vote |
+| [36](#preserving-earlier-votes) | Compare earlier winners using retained subsets | Whether avoided switches protect correct final decisions |
 
 ## Common notation and the five papers
 
@@ -788,6 +789,30 @@ $$
 Only $F_j$ is evaluated as an event probability. The queue uses $S_j$ with Q33's mutual-information tie break. An identical cost for every check and a fixed 705-step horizon make a common per-step price irrelevant to the ordering. The final subset still comes from Q33.
 
 **Evidence boundary.** Original paid attainability was $279+69=348$ and recognition was $279+61-15=325$. In reverse these were $247+63=310$ and $247+55-15=287$. The original deficit is $421-325=73+8+15$. Neither two-direction criterion passed. [Study and controls](attainment/REPORT.md) · [Reader](../../../tools/rbf-field/attain-policy.mjs) · [Replay](../../../tools/rbf-field/ATTAIN.md)
+
+## Preserving earlier votes
+
+### Q36. Can we preserve a correct decision without blocking a repair?
+
+Let $a_t$ be Q35's vote at local purchase $t$, with $a_0$ the title vote. The visited groups $V_t=\{a_0,\ldots,a_t\}$ are a subset of the attainable groups $A(H_t)$. The archive keeps a shortest discovered witness $W_c$ for each candidate. Since later purchases leave every earlier subset legal, $W_c$ can still produce $c$ under the unchanged native vote. The wider comparison includes groups discovered by the Q33 menu even if Q35 never chose them.
+
+Write $q_t(c)$ for the unconstrained Q33 probability and $l_t(c)=\log\max(10^{-12},q_t(c))$. Extend the 13 current Q33 features with initial, peak, mean and last-three mean log scores, frequency of selection, previous-step and ever-selected indicators, witness length divided by $\sqrt{t+1}$ and the log margin over the strongest rival under the witness. Denote this vector by $f_t(c)$.
+
+For each reference-family fold, refit Q33 outside that fold and simulate ten purchases per excluded reference. For training prefixes with at least two eligible candidates and reference label $y$ among them, minimize
+
+$$
+\sum_{(t,y)}\left[\log\sum_{c\in V_t}\exp(w^\top f_t(c))-w^\top f_t(y)\right]+\tfrac52\lVert w\rVert^2.
+$$
+
+Fit the wider menu separately. The primary vote maximizes $(w^\top f_t(c)+l_t(c))/2$ over the visited groups. Ties favor the current Q35 vote, then earlier entries. The archive uses only disclosed evidence. The factor one half fixes the score scale. Earlier confidence and current evidence are correlated, so this blend is a ranking rule with no independence assumption.
+
+**Trajectory versus endpoint.** For any vote sequence $b$ and label $y$, define $u_t=\mathbf1\{b_t=y\}$. Then
+
+$$
+u_T-u_0=\sum_{t=1}^T (u_t-u_{t-1})=N_{\mathrm{repair}}-N_{\mathrm{harm}}.
+$$
+
+Across both panels Q36 reduced harmful transitions from 65 to 55 and genuine repairs from 151 to 138. The net change is $10-13=-3$. The visited hindsight ceilings of 343 and 308 exceed Q35's 325 and 287. Q36 reached 322 and 287. Earlier correctness can be retained mechanically, but this fit did not identify when to retain it. [Study](memory/REPORT.md) · [Reader](../../../tools/rbf-field/memory-policy.mjs) · [Replay](../../../tools/rbf-field/MEMORY.md)
 
 ## How to read a claim
 

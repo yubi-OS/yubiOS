@@ -602,3 +602,13 @@ At S2 fit next-answer probabilities on reference families. At S11 use Q34 to red
 **Where the original 96 cases remain.** Of the gap to 421 uncapped hindsight, 73 are unavailable with these purchases. Fifteen initial votes were harmed and eight attainable repairs were missed. Three of those eight had been selected correctly earlier. On these histories both which evidence to acquire and which previous decision to keep matter.
 
 [Plan](attainment/PLAN.md) · [Study](attainment/REPORT.md) · [Equations](MATH.md#forecasting-attainment) · [Scores](attainment/results.json) · [Replay](../../../tools/rbf-field/ATTAIN.md)
+
+### 36. Can the reader preserve earlier correct votes while allowing genuine recoveries?
+
+At S2 simulate reference histories with Q33 refitted outside each query family. At S11 keep the original title vote and previously selected groups with their winning subsets. At S12 replay Q35's exact 705 purchases per panel, without feeding new decisions to the scheduler. At S13 compare the archived candidates using current evidence, earlier confidence, persistence and witness strength. Only paid subsets can authorize a final vote.
+
+**Outcome.** Q36 reached 322/430 and 287/442 versus Q35's 325 and 287. It blocked three genuine terminal repairs and rescued none of the nine known lost recoveries. During the sequence it was correct at 9 of 65 harmful Q35 switches and missed 16 of 151 genuine repairs at those steps. These event counts can include repeated changes on one title.
+
+**Boundary.** Choosing perfectly among the groups Q35 ever selected could reach 343 and 308. Searching all paid subsets in hindsight gives 348 and 310. Keep Q35 as the baseline.
+
+[Plan](memory/PLAN.md) · [All nine trajectories](memory/REPORT.md) · [Math](MATH.md#preserving-earlier-votes) · [Scores](memory/results.json) · [Replay](../../../tools/rbf-field/MEMORY.md)
