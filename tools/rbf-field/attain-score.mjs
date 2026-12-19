@@ -73,11 +73,16 @@ function score(split) {
         events.push([learned,native,event])
       }
     }
+    // Post-score check. Separate an unchosen witness from a correct vote subsequently lost.
+    const seen=base.slice(),lost=[],never=[]
+    for (const [i,,a] of trace) if (a===y[i]) seen[i]=1
+    for (const [i] of first) if (final[i]!==y[i]) (seen[i]?lost:never).push(i)
     const ok=correct(final)
     assert.ok(ok.every((v,i)=>v<=available[i]))
     assert.equal(sum(available),sum(base)+first.length)
     const repairs=count((_,i)=>ok[i]&&!base[i]),harms=count((_,i)=>!ok[i]&&base[i])
-    const summary={checks:sum(paid.map(h=>h.length)),asked:paid.filter(h=>h.length).length,
+    assert.equal(lost.length+never.length,first.length-repairs)
+    const summary={lost,never,checks:sum(paid.map(h=>h.length)),asked:paid.filter(h=>h.length).length,
       atCap:paid.filter(h=>h.length===22).length,checksOnInitiallyCorrect:onInitial,
       checksAfterAttainable:alreadyOpen,newlyAttainable:first.length,attainable:sum(available),
       correct:sum(ok),repairs,harms,missedRepairs:first.length-repairs,paidGap:sum(available)-sum(ok),
