@@ -1,4 +1,4 @@
-# Mathematics of recognition · Q1–Q34
+# Mathematics of recognition · Q1–Q35
 
 This is a consolidated derivation of the mathematical advances in [DATAFLOW](DATAFLOW.md) and the [question audit](QUESTION-AUDIT.md). Each question pairs the operation with its test. The equations use consistent notation across experiments. The numerical results refer to the specific banks linked below. They are not universal constants. [Q25](calibration/REPORT.md) and [Q26](repair/REPORT.md) compare expected and realized gains. Extend this record with each new numbered question, including the derivation, conditions, empirical limits and replay links.
 
@@ -19,6 +19,7 @@ This is a consolidated derivation of the mathematical advances in [DATAFLOW](DAT
 | [32](#learning-which-evidence-to-keep) | Acquisition and subset retention | Which evidence will improve the final vote |
 | [33](#directed-allocation) | Partial progress toward a challenger | Whether a smaller deficit leads to recovery |
 | [34](#pairwise-discrimination) | Signed comparisons within a frozen shortlist | Whether the preferred group is correct and attainable |
+| [35](#forecasting-attainment) | Forecast a new winning subset before purchase | Whether attainable gains survive the final vote |
 
 ## Common notation and the five papers
 
@@ -748,6 +749,45 @@ $$
 This is a model log ratio with no calibration guarantee. Accept the highest $z$ only with a replayable native witness. Otherwise retain Q33. Fix the original trio and take $D$ for its first two groups. Withholding answer $j$ measures $D-D_{-j}$. The mixed difference $D-D_{-j}-D_{-l}+D_{-j,-l}$ isolates nonadditivity. A joint sign reversal can occur even if this difference vanishes.
 
 **Limit.** At 705 purchases the original gap decomposes as $421-322=(421-342)+(342-338)+(338-322)$. The terms count unavailable evidence, attainable groups outside the shortlist and attainable groups missed inside. With all fields, $421-326=25+70$. These are post-score counts. Neither paired comparison passed in both directions. [Results and examples](contrast/REPORT.md) · [Reader](../../../tools/rbf-field/contrast-fit.mjs) · [Replay](../../../tools/rbf-field/CONTRAST.md)
+
+## Forecasting attainment
+
+### Q35. Which field could make the correct competitor attainable?
+
+Let $H$ be a title's paid history and $A(H)$ the groups winning the native paired vote on some ordered subset, including the empty subset. Keeping past subsets legal gives $A(H)\subseteq A(H\cup\{(j,z)\})$. The true group $Y$ is unknown. A first opening for it has indicator
+
+$$
+I_j=\mathbf1\{Y\notin A(H),\ Y\in A(H\cup\{(j,Z_j)\})\}.
+$$
+
+The sum of these indicators along a title's trajectory is at most one. Summing over the panel and adding the initially correct count yields its paid hindsight ceiling. Only the post-lock audit evaluates $I_j$ with the true class.
+
+**Class and answer probabilities.** Take Q33's current top three $T$ and their total mass $m$. Within $T$, set $\pi_c=m\operatorname{softmax}(z)_c$ using Q34's blended logits. Keep the remaining Q33 masses unchanged. In four reference-family folds fit $r_{cj}=\sigma(w^\top f_{cj})$ to predict a fresh positive answer conditional on group $c$. Use the observed reference class for training and each proposed competitor at inference. The penalized logistic objective adds $5\|w\|^2/2$.
+
+The features are an intercept, an activity flag, global and class logits, the paired conditional logit shift, a title-neighbor logit, its history adjustment and a class-restricted neighbor logit. For reference title $i$ of cosine $s_i$ to the query, use weights
+
+$$
+u_i=\exp(25(s_i-\max_l s_l)),\qquad
+v_i=u_i\exp\left(0.65\frac{\sum_{k\in H}(2\mathbf1\{b_{ik}=z_k\}-1)}{\sqrt{\max(1,|H|)}}\right).
+$$
+
+For neighbor weights $a_i$ use $(1/2+\sum_i a_i b_{ij})/(1+\sum_i a_i)$. The history adjustment subtracts the logit for $u$ from that for $v$. The class-restricted feature uses $v$ only within the candidate group.
+
+**Before purchasing.** For $c\in T\setminus A(H)$ let $B_{cjz}$ indicate a found winning subset after appending the hypothetical answer. Check current membership exactly, including a bounded exhaustive search if the existing menu is inconclusive. For prospective branches enumerate all paid subsets through six previous answers. Beyond six, try the empty, full, retained and directed paths. This can miss an opportunity. Write $R_{cj1}=r_{cj}$ and $R_{cj0}=1-r_{cj}$. The immediate forecast is
+
+$$
+F_j=\sum_{c\in T\setminus A(H)}\pi_c\sum_{z=0}^1 R_{cjz}B_{cjz}.
+$$
+
+On unsuccessful branches let $P_{cjz}$ be the positive fraction of the best pre-answer log deficit closed by the best extended path. Use zero on a win or zero initial deficit. With the same summation limits the priority is
+
+$$
+S_j=S_j^{33}+\tfrac14\left(F_j+\tfrac14\sum_c\pi_c\sum_z R_{cjz}P_{cjz}\right).
+$$
+
+Only $F_j$ is evaluated as an event probability. The queue uses $S_j$ with Q33's mutual-information tie break. An identical cost for every check and a fixed 705-step horizon make a common per-step price irrelevant to the ordering. The final subset still comes from Q33.
+
+**Evidence boundary.** Original paid attainability was $279+69=348$ and recognition was $279+61-15=325$. In reverse these were $247+63=310$ and $247+55-15=287$. The original deficit is $421-325=73+8+15$. Neither two-direction criterion passed. [Study and controls](attainment/REPORT.md) · [Reader](../../../tools/rbf-field/attain-policy.mjs) · [Replay](../../../tools/rbf-field/ATTAIN.md)
 
 ## How to read a claim
 

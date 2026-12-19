@@ -592,3 +592,13 @@ Keep Q33’s purchases and title vectors fixed. At S2 build profiles from refere
 **Where to intervene.** On the original 705-check histories, 398 titles had the right group in the three, but only 338 could produce it under the vote. Four more were attainable outside the three. Another 79 separate the paid ceiling of 342 from uncapped hindsight at 421. Improving purchase decisions is necessary to reach those 79 under the same voting rule.
 
 [Study](contrast/REPORT.md) · [Equations](MATH.md#pairwise-discrimination) · [Scores](contrast/results.json) · [Replay](../../../tools/rbf-field/CONTRAST.md)
+
+### 35. Can we forecast which answer will make the correct competitor attainable?
+
+At S2 fit next-answer probabilities on reference families. At S11 use Q34 to redistribute Q33's top-three mass. At S12 ask which currently blocked competitors could win under each possible answer to each unpurchased field. Add expected new attainment and discounted progress to Q33's priority. Buy one rating from the highest priority title, update and repeat. At S13 keep the Q33 vote and selected subset. The target-dependent audit runs after purchases and votes are locked.
+
+**At exactly 705 checks**, the original paid ceiling rose from 342 to 348 and the final vote from 323 to 325. In reverse the ceiling rose from 305 to 310 and the vote from 282 to 287. Both reverse intervals exclude zero. The original attainment interval touches zero and recognition includes zero. Neither two-direction criterion passed.
+
+**Where the original 96 cases remain.** Of the gap to 421 uncapped hindsight, 73 are unavailable with these purchases. Fifteen initial votes were harmed and eight attainable repairs were missed. Three of those eight had been selected correctly earlier. On these histories both which evidence to acquire and which previous decision to keep matter.
+
+[Plan](attainment/PLAN.md) · [Study](attainment/REPORT.md) · [Equations](MATH.md#forecasting-attainment) · [Scores](attainment/results.json) · [Replay](../../../tools/rbf-field/ATTAIN.md)
