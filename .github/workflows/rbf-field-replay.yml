@@ -211,5 +211,6 @@ jobs:
           node tools/rbf-field/retain-run.mjs check original
           node tools/rbf-field/retain-run.mjs check reverse
           node tools/rbf-field/retain-score.mjs check
+          node tools/rbf-field/retain-gap.mjs check
           node tools/rbf-field/adaptive-run.mjs example "$RUNNER_TEMP/q32.json"
           node tools/rbf-field/retain-run.mjs request original "$RUNNER_TEMP/q32.json"
