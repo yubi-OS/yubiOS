@@ -36,6 +36,7 @@ on:
       - 'papers/data/rbf-field/allocation/**'
       - 'papers/data/rbf-field/contrast/**'
       - 'papers/data/rbf-field/attainment/**'
+      - 'papers/data/rbf-field/memory/**'
       - 'papers/data/rbf-field/MATH.md'
       - 'papers/data/rbf-field/ratios-review/checkpoint/**'
 permissions:
@@ -272,3 +273,23 @@ jobs:
           node tools/rbf-field/attain-score.mjs check
           node tools/rbf-field/adaptive-run.mjs example "$RUNNER_TEMP/q35.json"
           node tools/rbf-field/attain-run.mjs request original "$RUNNER_TEMP/q35.json"
+  memory:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Refit Q36 inside reference folds and audit fixed Q35 purchases
+        shell: bash
+        run: |
+          set -euo pipefail
+          node tools/rbf-field/allocate-tests.mjs
+          node tools/rbf-field/memory-tests.mjs
+          for split in original reverse; do
+            for phase in nested train freeze; do
+              node tools/rbf-field/memory-run.mjs "$phase" "$split"
+            done
+          done
+          git diff --exit-code -- papers/data/rbf-field/memory
+          node tools/rbf-field/memory-score.mjs check
