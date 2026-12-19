@@ -1,0 +1,15 @@
+{
+  "hashes": [
+    "c8e28dc6e85281a56c287004643f6289a777d9d553b65d49ad825850978600db",
+    "f69027d7f1f56e259de4b1e7c4b0356a41a201672134add3f656c19cd56d1f12",
+    "fc83b2fb8807bebef4bf657d2bbc4bd63ddcb00e0fd2d14af8f0128827b907cb",
+    "ac0381d7640f32b6c2b71df00992e599f69ac0cc07a819f71b0a428a7754a3ab",
+    "f3db7579be8373f37bdecb34bc14af3f0e0b66ad424c6984a4df1ac5ebb8fda5"
+  ],
+  "counts": {
+    "oldMissingLevel": 4914,
+    "unchanged": 629,
+    "eligible": 243,
+    "newMissingLevel": 1388
+  }
+}
