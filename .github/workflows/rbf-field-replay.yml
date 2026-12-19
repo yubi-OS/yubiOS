@@ -33,6 +33,7 @@ on:
       - 'papers/data/rbf-field/fusion/**'
       - 'papers/data/rbf-field/switch/**'
       - 'papers/data/rbf-field/retention/**'
+      - 'papers/data/rbf-field/allocation/**'
       - 'papers/data/rbf-field/MATH.md'
       - 'papers/data/rbf-field/ratios-review/checkpoint/**'
 permissions:
@@ -214,3 +215,20 @@ jobs:
           node tools/rbf-field/retain-gap.mjs check
           node tools/rbf-field/adaptive-run.mjs example "$RUNNER_TEMP/q32.json"
           node tools/rbf-field/retain-run.mjs request original "$RUNNER_TEMP/q32.json"
+  allocation:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Refit Q33, replay paid and full-information decisions, and verify the outcome join
+        shell: bash
+        run: |
+          set -euo pipefail
+          node tools/rbf-field/allocate-tests.mjs
+          node tools/rbf-field/allocate-run.mjs check original
+          node tools/rbf-field/allocate-run.mjs check reverse
+          node tools/rbf-field/allocate-score.mjs check
+          node tools/rbf-field/adaptive-run.mjs example "$RUNNER_TEMP/q33.json"
+          node tools/rbf-field/allocate-run.mjs request original "$RUNNER_TEMP/q33.json"
