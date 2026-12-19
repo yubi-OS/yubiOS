@@ -75,8 +75,8 @@ export function belief(item,h,coef) {
   return softmax(design(item,h).map(row=>dot(row,coef)))
 }
 
-function fitSoftmax(examples) {
-  const idx=range(features.length), penalty=5
+export function fitSoftmax(examples) {
+  const idx=range(examples[0].x[0].length), penalty=5
   let w=idx.map(()=>0)
   const objective = w=>{
     let value=penalty*dot(w,w)/2
