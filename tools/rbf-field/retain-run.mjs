@@ -1,20 +1,12 @@
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {load,dataset,simulate} from './fusion-study.mjs'
-import {bank,train,range,random} from './retain-fit.mjs'
+import {train,range,random} from './retain-fit.mjs'
 import {read,session,run} from './retain.mjs'
 
 const [cmd,split,out]=process.argv.slice(2)
-const {data,answer,ids}=dataset(split)
-const rows=load('repair/occupations.json').rows
-const skills=load('transitions/skills.json').rows
-const buf=readFileSync(new URL('../../papers/data/rbf-field/repair/vectors.f32',import.meta.url))
-const vector=i=>Float32Array.from({length:1024},(_,k)=>buf.readFloatLE(4096*i+4*k))
-const ref=rows.flatMap(([code,,,activities],i)=>ids.includes(i)?[]:[{
-  vector:vector(i),label:code.slice(0,2),family:code.slice(0,6),
-  bits:Array.from(skills[i][1]+activities,Number)
-}])
-const {title}=bank(ref,data.model)
+import {panel} from './retain-data.mjs'
+const {data,answer,ids,ref,title,vector}=panel(split)
 const file='retention/'+split+'.json'
 if (cmd==='request') {
   const item=JSON.parse(readFileSync(out))

@@ -32,6 +32,7 @@ on:
       - 'papers/data/rbf-field/adaptive/**'
       - 'papers/data/rbf-field/fusion/**'
       - 'papers/data/rbf-field/switch/**'
+      - 'papers/data/rbf-field/retention/**'
       - 'papers/data/rbf-field/MATH.md'
       - 'papers/data/rbf-field/ratios-review/checkpoint/**'
 permissions:
@@ -195,3 +196,20 @@ jobs:
           node tools/rbf-field/switch-score.mjs check
           node tools/rbf-field/adaptive-run.mjs example "$RUNNER_TEMP/q31.json"
           node tools/rbf-field/switch-run.mjs request original "$RUNNER_TEMP/q31.json"
+  retention:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Refit Q32 and check paid subsets, interventions and matched comparisons
+        shell: bash
+        run: |
+          set -euo pipefail
+          node tools/rbf-field/retain-tests.mjs
+          node tools/rbf-field/retain-run.mjs check original
+          node tools/rbf-field/retain-run.mjs check reverse
+          node tools/rbf-field/retain-score.mjs check
+          node tools/rbf-field/adaptive-run.mjs example "$RUNNER_TEMP/q32.json"
+          node tools/rbf-field/retain-run.mjs request original "$RUNNER_TEMP/q32.json"
