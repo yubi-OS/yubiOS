@@ -2,7 +2,7 @@
 import { analyzeReadout } from "./readout.mjs";
 // Live run: fetch the bank, embed it with Workers AI now, run the data flow, print the report.
 //   CLOUDFLARE_ACCOUNT_ID=... CLOUDFLARE_API_TOKEN=... node tools/rbf-field/run.mjs schema|onto [--out report.json]
-// Nothing is cached: no vectors, Gram matrices or responses are written anywhere.
+// This live runner emits a report. Other experiments keep separate vector fixtures for offline replay.
 // --drift FILE.npy compares today's schema vectors with an existing float32 bank (e.g. PR #340's).
 import fs from "node:fs";
 import { analyze, summarize } from "./core.mjs";

@@ -1,5 +1,7 @@
 # rbf-field
 
+**Q37 release transfer** · [Replay four-symbol ratings](FOUR.md) · [Study](../../papers/data/rbf-field/quaternary/REPORT.md) · [Q30–Q36b study index](../../papers/data/rbf-field/README.md)
+
 **Adaptive stopping** · [Run Q29 one answer at a time](ADAPTIVE.md) · [Study](../../papers/data/rbf-field/adaptive/REPORT.md)
 
 **Evidence combinations** · [Try the Q28 reader](REACHABILITY.md) · [Study](../../papers/data/rbf-field/reachability/REPORT.md)
@@ -72,7 +74,7 @@ The sandbox forbids `eval`, so the function sources are pasted verbatim. Its rep
 - Composition: the joint MMD reduction is reported beside the sum of single-item reductions.
 - Provenance: manifest text hashes, the Schema.org CSV hash, the Onto-Explorer content hash, batch shapes and pooling, and the embedding time.
 
-The Onto-Explorer definitions belong to that site and the Schema.org definitions are CC BY-SA 3.0. Neither text is stored here; only hashes and measurements are.
+The Onto-Explorer definitions belong to that site and the Schema.org definitions are CC BY-SA 3.0. The live runner emits measurement summaries. Separate offline replay fixtures include vectors and, where documented, source definitions.
 
 Question 9 adds the `readout` mode to both runners. It emits the native and powered class inventories and compares exact and compressed nearest-reference retrieval. The [readout guide](../../papers/data/rbf-field/READOUT.md) includes commands for exporting named memberships, finding gained or lost labels, and resolving original definitions by verified source ID.
 

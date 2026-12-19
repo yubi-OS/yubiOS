@@ -1,4 +1,4 @@
-# Mathematics of recognition · Q1–Q36b
+# Mathematics of recognition · Q1–Q37
 
 This is a consolidated derivation of the mathematical advances in [DATAFLOW](DATAFLOW.md) and the [question audit](QUESTION-AUDIT.md). Each question pairs the operation with its test. The equations use consistent notation across experiments. The numerical results refer to the specific banks linked below. They are not universal constants. [Q25](calibration/REPORT.md) and [Q26](repair/REPORT.md) compare expected and realized gains. Extend this record with each new numbered question, including the derivation, conditions, empirical limits and replay links.
 
@@ -22,6 +22,7 @@ This is a consolidated derivation of the mathematical advances in [DATAFLOW](DAT
 | [35](#forecasting-attainment) | Forecast a new winning subset before purchase | Whether attainable gains survive the final vote |
 | [36](#preserving-earlier-votes) | Compare earlier winners using retained subsets | Whether avoided switches protect correct final decisions |
 | [36b](#switch-reliability) | Directly compare the probability of repair and harm | Whether evidence predicts switch quality beyond context |
+| [37](#quaternary-ratings) | Test measured Importance and Level with coupled class features | Whether the extra channel pays for its own measurement |
 
 ## Common notation and the five papers
 
@@ -838,6 +839,39 @@ $$
 Use the native paired law, marginalizing a missing mate. Distinct block support and the difference between $D$ and the sum of single-field log ratios measure corroboration and dependence under this law. Track class-specific answers with probability at most 0.15, removing the latest answer to measure $D-D_{-j}$ and checking whether the sign changes. The evidence gate excludes confidence, prior vote frequency and title geometry. These still influenced the upstream proposals, so feature exclusion alone cannot establish independence.
 
 **Checks.** For fixed Q35 switches, rank repairs against harms by the signed gain. Score all three outcomes with $\sum_k(p_k-\mathbf1\{Y_{\rm event}=k\})^2$. For sequential replay compare the current Q35 proposal against the gate's own retained vote. The evidence AUCs were 0.580 and 0.564, with both family intervals spanning 0.5. Combined minus context Brier scores were +0.0369 and +0.0730. Terminal changes were −4 and −2. None of the three planned criteria passed. [Study](reliability/REPORT.md) · [Gate](../../../tools/rbf-field/rely-policy.mjs) · [Replay](../../../tools/rbf-field/RELY.md)
+
+## Quaternary ratings
+
+### Q37. Does Level carry additional information at fixed field and reading costs?
+
+Encode a usable rating pair as $z=(\mathbf1\{\mathrm{IM}\ge3\},\mathbf1\{\mathrm{LV}\ge4\})$. This is a pair of attributes. It requires neither arithmetic modulo four nor a commutation law. A suppressed or irrelevant Level remains missing. A field not purchased has a distinct mask. Keep those cases out of the four-symbol counts.
+
+**Spectrum.** For $n$ observed symbols, one-hot embedding gives squared Euclidean distance $2d_H$. With $r=\exp(-\gamma)$, the one-coordinate Hamming kernel $(1-r)I_4+rJ_4$ has eigenvalue $1+3r$ on constants and $1-r$ on three independent contrasts. Tensor products give
+
+$$
+\lambda_k=(1+3r)^{n-k}(1-r)^k,\qquad m_k=\binom nk3^k .
+$$
+
+For $0<r<1$ the full grid kernel is strictly positive definite. These eigenvalues describe the complete isotropic grid. The observed Gram matrix and the two-channel kernel need separate treatment. For $d$ mismatches set $s=3n-4d$. Use normalized radial degree features
+
+$$
+A_1=\frac{s}{3n},\qquad A_2=\frac{s^2-9(n-d)-d}{9n(n-1)} .
+$$
+
+These average the single-coordinate contrasts and distinct pair products. Set an unavailable degree to zero. Compute on mutually complete coordinates and average over the candidate's references. The binary control uses the corresponding two-symbol contrasts.
+
+**Separate support from agreement.** At each observed field estimate symbol frequencies with one pseudocount per symbol. A group supports the observation if its rate exceeds the pooled rate. Compare each candidate with the strongest different group under the initial title prior. Append $(n_{00},n_{01},n_{10},n_{11})/\sqrt{\max(1,|H|)}$, with candidate first. This keeps shared support and shared absence separate. These support counts have different semantics from the two source bits.
+
+**Coupled vector feature.** On complete coordinates use $k=\exp(-(2d_{\rm IM}+d_{\rm LV})/76)$. An unasked field contributes three to the numerator. For a purchased field compare Level values as categorical symbols, including missingness. A withheld Level differs from every reference Level. The isotropic comparison uses $3d_H/76$. The binary control charges three for an Importance mismatch. For $C=22$ let $P=I-\mathbf1\mathbf1^\top/C$ and let $v$ be the centered, normalized vector of mean positive Importance counts by reference group. Set $B=P+vv^\top$, using $v=0$ if degenerate. Then $B\succeq0$ and $B\mathbf1=0$. For the one-hot label matrix $Y$, Gram matrix $K$ and ridge $\eta=0.1$, solve
+
+$$
+A=(K+\eta I)^{-1}YP,\quad
+W=A+\left[(K+\eta I/2)^{-1}Yv-Av\right]v^\top .
+$$
+
+The centered eigendirections of $B$ have eigenvalues one and two, explaining the two ridge scales. The feature $k(x,X)W$ sums to zero. Fit it within reference-family folds, alongside the spectral and support features in the Q33 softmax. Each readout selects the highest ranked group in the same Q35 native witness menu. Level influences ranking only.
+
+**Evidence boundary.** On changed O*NET 30.3 ratings the paired-field gain was zero and three correct decisions. With 705 scalar requests it was zero and one. The release-delta test did not establish an advantage over both controls. [Study and ablations](quaternary/REPORT.md) · [Kernel](../../../tools/rbf-field/four-kernel.mjs) · [Replay](../../../tools/rbf-field/FOUR.md)
 
 ## How to read a claim
 

@@ -109,6 +109,22 @@ flowchart TD
   D30 -->|Stop| F30["Freeze class and trace before scoring"]
   A30 -->|Cap| F30
   F30 --> E
+  A30 --> Q31["Q31 · Test forecast disagreement before switching"]
+  A29 --> Q32["Q32 · Buy fields and retain winning subsets"]
+  Q32 --> Q33["Q33 · Rank classes and direct the next question"]
+  Q33 --> Q34["Q34 · Compare three leading groups"]
+  Q34 --> Q35["Q35 · Forecast new attainable groups"]
+  Q35 --> Q36["Q36 · Retain earlier votes"]
+  Q35 --> Q36b["Q36b · Estimate repair and harm"]
+  Q35 --> Q37["Q37 · Replay the buyer on changed Importance ratings"]
+  S2 --> LV37["Q37 · Fit paired rating features on older references"]
+  LV37 --> R37["Compare four-symbol and binary readouts"]
+  Q37 --> R37
+  R37 --> V37["Verify paid subsets, freeze decisions and score"]
+  V37 --> E
+  Q31 --> E
+  Q36 --> E
+  Q36b --> E
 ```
 
 [Mathematics of recognition](MATH.md) · [Question-by-question evidence](QUESTION-AUDIT.md) · [Run the Q17 review tool](../../../tools/rbf-field/ROUTING.md)
@@ -620,3 +636,11 @@ At S2 reuse Q36's reference-family folds and train on proposed changes, weightin
 **Same 705 checks per panel.** Evidence alone rejected 11 of 65 harmful changes and 17 of 151 repairs on the fixed proposals. In sequential replay it finished at 321/430 and 285/442 versus Q35's 325 and 287. It rescued none of Q36's nine lost repairs. Adding evidence to confidence, history and geometry worsened the three-outcome Brier score in both directions. Keep Q35 as the benchmark.
 
 [Plan](reliability/PLAN.md) · [Report](reliability/REPORT.md) · [Math](MATH.md#switch-reliability) · [Scores](reliability/results.json) · [Replay](../../../tools/rbf-field/RELY.md)
+
+### 37. Does a measured second rating improve the choice of group?
+
+At S0 restore O*NET Importance and Level from the original workbooks. At S2 train on the 27.0 reference families and reserve 243 opposite-side titles with changed 30.3 ratings. At S9 and S11 add degree-one and degree-two four-symbol alignment, separate shared support from shared absence, and fit a centered class-coupled kernel feature. At S12 let Q35 choose fields from disclosed Importance alone. At S13 keep its native winning-subset requirement. Measure a paired report and a scalar reading as distinct costs.
+
+**Release transfer.** At 705 paired fields Q37 reached 92/117 and 84/126 versus 92 and 81 for Q35. At 705 individual readings it reached 92 and 82. The primary confidence bounds missed the planned criterion. Only two of 1,319 usable paid pairs had below-threshold Importance and high Level. This is a new rating release on familiar titles. The previous 421 ceiling belongs to another panel.
+
+[Plan](quaternary/PLAN.md) · [Workbook sources](quaternary/SOURCES.md) · [Study](quaternary/REPORT.md) · [Equations](MATH.md#quaternary-ratings) · [Scores](quaternary/results.json) · [Reader](../../../tools/rbf-field/FOUR.md)
