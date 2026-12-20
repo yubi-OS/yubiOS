@@ -41,11 +41,16 @@
 #   YUBIOS_PREFLIGHT_KMSG         kmsg sink for --boot-summary (default /dev/kmsg)
 #   YUBIOS_PREFLIGHT_FW_MANIFEST  firmware BUILD-MANIFEST.txt to read
 #
-# Firmware-published markers (read-only; absent today, see ADR-038):
+# Firmware-published markers (read-only here). yubiOS-rollback-check.service
+# (rollback-counter.sh check) writes the /run ones from the OP-TEE PTAs
+# before this unit runs (ADR-038):
 #   /proc/device-tree/chosen/yubios,rollback-index  big-endian u32 OTP index
-#   /run/yubiOS/rollback-counter                    "index=N capacity=64 ..."
+#   /run/yubiOS/rollback-counter                    "index=N capacity=64 sim=M
+#                                                   mode=... backend=..."
 #   /proc/device-tree/chosen/yubios,huk-status      provisioned-secure |
 #   /run/yubiOS/huk-status                          unprovisioned | zero-stub
+#   /run/yubiOS/sefuse-probe.json                   rk3399 SeFuse STATUS and
+#                                                   PROBE_PUBLIC words ("efuse1")
 
 set -euo pipefail
 
@@ -93,8 +98,14 @@ pf_dt_model() {
 
 # OP-TEE HUK class at the pinned optee_os ref (matches huk_source in the
 # ci_firmware-rk.yml firmware manifest):
-#   rk3399          weak zero stub: no per-device secret, never program RPMB
-#   rk3588/rk3566/8 OTP HUK (auto-provisioned by OP-TEE on first boot)
+#   rk3399          weak zero stub: no per-device secret, never program RPMB.
+#                   The live SeFuse (EFUSE1) state comes from
+#                   /run/yubiOS/huk-status and sefuse-probe.json.
+#   rk3588          OTP HUK read from OTP words 0x104..0x107. Since optee_os
+#                   632e997f a blank HUK is fused only by the attended
+#                   huk_otp_ceremony build (otp_huk_autofuse=no).
+#   rk3566/rk3568   OTP HUK, fused by OP-TEE on first boot when blank
+#                   (otp_huk_autofuse=yes)
 pf_huk_class() {
   case "$1" in
     rk3399) printf 'zero-stub-no-rpmb-write\n' ;;
@@ -431,6 +442,35 @@ pf_huk_status() {
   esac
 }
 
+# rk3399 SeFuse EFUSE1 state published by rollback-counter.sh from the
+# yubios.rk3399.sefuse.pta STATUS command: efuse1-unprogrammed |
+# efuse1-provisioned | efuse1-partial | ephemeral-sim, "unknown" when the
+# marker is absent, "n/a" on other SoCs.
+pf_sefuse_state() {
+  local soc="$1" f v=""
+  if [[ "$soc" != "rk3399" ]]; then
+    printf 'n/a\n'
+    return 0
+  fi
+  f="$(pf_path /run/yubiOS/sefuse-probe.json)"
+  if [[ -r "$f" ]]; then
+    v="$(grep -Eo '"efuse1": *"(efuse1-unprogrammed|efuse1-provisioned|efuse1-partial|ephemeral-sim)"' "$f" | head -n 1 | sed -E 's/.*"(e[a-z0-9-]+)"$/\1/' || true)"
+  fi
+  printf '%s\n' "${v:-unknown}"
+}
+
+# Counter mode published with the index (simulation | hardware-armed |
+# read-only | legacy-readonly | blocked-huk | rpmb-no-key), or "unpublished".
+pf_counter_mode() {
+  local run v=""
+  run="$(pf_path /run/yubiOS/rollback-counter)"
+  if [[ -r "$run" ]]; then
+    v="$(grep -Eo 'mode=[a-z-]{1,24}' "$run" | head -n 1 || true)"
+    v="${v#mode=}"
+  fi
+  printf '%s\n' "${v:-unpublished}"
+}
+
 # Read-only counter state for the backend.
 pf_counter_state() {
   local backend="$1" huk_status="$2" rpmb_counter="$3" idx nvmem
@@ -595,6 +635,8 @@ pf_collect() {
   HUK_STATUS="$(pf_huk_status "$SOC")"
   COUNTER_BACKEND="$(pf_counter_backend "$SOC")"
   COUNTER_STATE="$(pf_counter_state "$COUNTER_BACKEND" "$HUK_STATUS" "$RPMB_COUNTER")"
+  COUNTER_MODE="$(pf_counter_mode)"
+  SEFUSE_STATE="$(pf_sefuse_state "$SOC")"
   read -r USR_MOUNT USR_SOURCE <<<"$(pf_usr_mount)"
   USR_UPPER="$(pf_usr_upper)"
   AUDIT="$(pf_audit)"
@@ -643,6 +685,8 @@ pf_emit_json() {
   printf '  "counter_state": %s,\n' "$(json_str "$COUNTER_STATE")"
   printf '  "counter_capacity": %s,\n' "$([[ "$COUNTER_BACKEND" == "rk3588-otp" ]] && printf '%d' "$PF_OTP_ROLLBACK_CAPACITY" || printf null)"
   printf '  "counter_writes_allowed": false,\n'
+  printf '  "counter_mode": %s,\n' "$(json_str "$COUNTER_MODE")"
+  printf '  "sefuse_efuse1": %s,\n' "$(json_str "$SEFUSE_STATE")"
   printf '  "usr_mount": %s,\n' "$(json_str "$USR_MOUNT")"
   printf '  "usr_mount_source": %s,\n' "$(json_str "$USR_SOURCE")"
   printf '  "usr_upper_sha256": %s,\n' "$(json_str "$USR_UPPER")"
@@ -671,7 +715,10 @@ pf_emit_human() {
   printf '  RPMB policy         %s\n' "$RPMB_POLICY"
   printf '  eMMC host           %s (%s)\n' "$EMMC_STATUS" "$(pf_emmc_host_addr "$SOC")"
   printf '  HUK status          %s\n' "$HUK_STATUS"
-  printf '  Rollback counter    %s %s\n' "$COUNTER_BACKEND" "$COUNTER_STATE"
+  printf '  Rollback counter    %s %s (mode %s)\n' "$COUNTER_BACKEND" "$COUNTER_STATE" "$COUNTER_MODE"
+  if [[ "$SOC" == "rk3399" ]]; then
+    printf '  SeFuse EFUSE1       %s\n' "$SEFUSE_STATE"
+  fi
   printf '  /usr mount          %s (from %s)\n' "$USR_MOUNT" "$USR_SOURCE"
   printf '  /usr upper sha256   %s\n' "$USR_UPPER"
   printf '  audit=              %s\n' "$AUDIT"
@@ -686,10 +733,16 @@ pf_emit_human() {
       printf 'board. Secure Boot policy here is the threat-modelled ESP-file model (Path B).\n'
       ;;
     otp-huk)
-      printf '\nNOTE: OP-TEE at the pinned ref fuses a random HUK into OTP on the first boot of\n'
-      printf '%s builds that use secure storage (ADR-038 gates this behind an explicit\n' "$SOC"
-      printf 'ceremony flag). RPMB key programming is only done by the attended,\n'
-      printf 'CID-pinned ceremony build (see yubiOS-enroll-rpmb).\n'
+      if [[ "$SOC" == "rk3588" ]]; then
+        printf '\nNOTE: OP-TEE reads the rk3588 HUK from OTP words 0x104..0x107. Since optee_os\n'
+        printf '632e997f it never fuses a blank HUK outside the attended huk_otp_ceremony build\n'
+        printf '(otp_huk_autofuse=no; ADR-038). RPMB key programming is only done by the\n'
+        printf 'attended, CID-pinned ceremony build (see yubiOS-enroll-rpmb).\n'
+      else
+        printf '\nNOTE: OP-TEE fuses a random HUK into blank OTP on the first boot of %s builds\n' "$SOC"
+        printf 'that use secure storage (otp_huk_autofuse=yes). RPMB key programming is only\n'
+        printf 'done by the attended, CID-pinned ceremony build (see yubiOS-enroll-rpmb).\n'
+      fi
       ;;
   esac
   if [[ "$EMMC_STATUS" == "unreachable-or-unseated" ]]; then
@@ -700,7 +753,8 @@ pf_emit_human() {
   if [[ "$COUNTER_BACKEND" == "rk3588-otp" ]]; then
     printf '\nNOTE: the rk3588 rollback counter lives in secure OTP words 0x54..0x55 (64 unary\n'
     printf 'steps). Linux sees only OTP words 0x300..0x3ff, so the index is read by OP-TEE\n'
-    printf 'and published to /run/yubiOS/rollback-counter. This tool never programs OTP.\n'
+    printf 'and published to /run/yubiOS/rollback-counter by yubiOS-rollback-check.service\n'
+    printf '(yubiOS-rollback-counter status refreshes it). This tool never programs OTP.\n'
   fi
 }
 

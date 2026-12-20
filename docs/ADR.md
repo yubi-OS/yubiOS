@@ -1311,6 +1311,15 @@ non-fast-forward.
 - `scripts/verify-beta-gates.py` (G1) accepts either registry form for the pinned digest,
   and in release mode (O1) it requires the digest to resolve on quay.io or the mirror.
 
+**Amendment (2026-12-20, OMN-46 / ADR-038 Wave 3).** The mirror pins the Fedora base
+only. The yubiOS image adds its own security version on top: `YUBIOS_SVN=1` in
+`/usr/lib/os-release` (inside the composefs-verified `/usr` and the UKI `.osrel`
+section) and the matching OCI label `org.yubios.svn="1"` on the `rootfs` stage of
+`Containerfile`, `Containerfile.dev` and `Containerfile.assured`. A rebuild of a released
+tag from the mirror keeps the SVN it shipped with; the SVN moves only forward and only
+in a commit that says why. `yubiOS-upgrade` reads the label before staging and
+`yubiOS-rollback-check.service` reads `os-release` on every boot (ADR-038 amendment).
+
 ---
 
 ## ADR-038: Dual-SoC Anti-Rollback Counter: RK3588 OTP Unary Counter on ROCK 5B, Gated RK3399 RPMB on RockPro64
@@ -1373,6 +1382,71 @@ non-fast-forward.
 - `OMN-46` stays open: the ROCK 5B module needs reseating before its RPMB proof, and the
   OTP counter needs a compiled firmware build, a read-only boot log, and a rehearsal in
   simulation before any committed ceremony.
+
+**Amendment (2026-12-20, Wave 3: OTP and SeFuse/RPMB userspace, OMN-46 / OMN-212).**
+Spec: [refs/fvf52b-fvf53-slot9a-otp-rpmb-2026-12-20.md](../refs/fvf52b-fvf53-slot9a-otp-rpmb-2026-12-20.md).
+Hardware context: `fvf52b` (RK3588) printed `counter_state=needs-secure-reader` and
+`fvf53` (RK3399) printed `huk=zero-stub-no-rpmb-write counter_state=blocked-zero-stub-huk`.
+Neither board had a userspace reader for the PTA that `optee_os@632e997f` already serves.
+
+5. **Locked PTA ABI.** `yubios.rollback.pta` (`8f3c1e2a-4b6d-4c1e-9a51-0e7b2d46c388`)
+   keeps `CMD 0 GET` unchanged and adds `GET_STATE` (1), `CHECK_SVN` (2), `SIM_ADVANCE`
+   (3), `SIM_RESET` (4), `FUSE_ARM` (5), `FUSE_COMMIT` (6, magic `0x46555345`) and
+   `RPMB_ADVANCE` (7). `mode_flags` bits: `0x01` simulation supported, `0x02` fuse-arm
+   build, `0x04` armed, `0x08` simulation active, `0x10` HUK blocked, `0x20` RPMB key
+   absent; `backend_id` 1 `rk3588-otp`, 2 `rk3399-rpmb`, 3 `qemu-ram`. A new read-only
+   `yubios.rk3399.sefuse.pta` (`7a4e2b91-5c38-4d0f-8e62-1b9c3d57e399`) answers `STATUS`
+   and `PROBE_PUBLIC` and never returns HUK words.
+6. **One TEE client.** `usr/lib/yubiOS/tee-rollback-pta.py` (stdlib Python, `/dev/tee0`
+   through the `<linux/tee.h>` ioctls) is the only file that talks to the TEE. Firmware that
+   answers `NOT_IMPLEMENTED` to `GET_STATE` falls back to `GET` and reports
+   `mode=legacy-readonly`. `YUBIOS_TEE_MOCK_STATE` runs the same state machine against a
+   JSON file for the bats suite.
+7. **Early boot check, A/B fallback.** `yubiOS-rollback-check.service` runs
+   `rollback-counter.sh check` after `systemd-modules-load.service`, before
+   `yubiOS-rotpk-preflight.service` and `yubiOS-boot-health.service`, and never against the
+   display manager. It compares `YUBIOS_SVN` with the hardware floor and publishes
+   `/run/yubiOS/rollback-counter` (`index= capacity= sim= mode= backend=`) and, on rk3399,
+   `/run/yubiOS/huk-status` plus `sefuse-probe.json`, so `BETA_HW_PREFLIGHT` prints
+   `counter_state=otp-index=N/64` on ROCK 5B and the live `blocked-<huk>-huk` reason on
+   RockPro64. A downgrade exits 3 and fails the unit. The unit is `RequiredBy=` both
+   `yubiOS-boot-health.service` and `boot-complete.target`, so the trial entry is never
+   blessed and the ADR-039 boot counter falls back to the previous slot. No PTA, a blocked
+   HUK or an unprogrammed RPMB key is a logged skip, and a reader fault exits 1, which the
+   unit accepts (`SuccessExitStatus=1`).
+8. **Upgrade gate.** `yubiOS-upgrade upgrade` reads the candidate's `org.yubios.svn` label
+   with `skopeo inspect` and refuses to stage it (`UPGRADE_REFUSED_SVN`, exit 3) when
+   `yubiOS-rollback-counter check --image-svn` refuses. `yubiOS-upgrade rollback` checks
+   the rollback deployment's `YUBIOS_SVN` the same way when its `os-release` is reachable.
+   `UPGRADE_STATUS` appends `rollback_svn=<floor>` only when the PTA answers, so the line
+   is byte-identical on boards without one.
+9. **Attended ceremonies only.** `rollback-counter.sh test-sim` exercises
+   `SIM_ADVANCE`, compare-and-swap replay, a decrease, capacity, `CHECK_SVN` and
+   `SIM_RESET` with zero burn and confirms the hardware index did not move.
+   `advance --confirm-otp-fuse --to N` needs rk3588, `mode=hardware-armed` (a
+   `rollback_otp_fuse_unlock` build), a terminal on stdin and stdout, no `CI`,
+   `GITHUB_ACTIONS` or `INVOCATION_ID`, `N = hw+1` unless `--allow-jump`, and the operator
+   typing `<challenge> BURN OTP STEP <N>` back before `FUSE_COMMIT`.
+   `advance --confirm-rpmb-counter` refuses on rk3399 with the live SeFuse reason while the
+   HUK or the RPMB key is unprovisioned. Bare write verbs stay refused.
+10. **U-Boot check.** `firmware/u-boot/0004-cmd-yubios-rollback-pta-check.patch` adds
+    `yubios_rollback check`, inserted right after the `YUBIOS_TPM_OK` marker in the Rockchip
+    `CONFIG_BOOTCOMMAND`. It prints `YUBIOS_ROLLBACK_SKIP` and continues without a PTA, with
+    a blocked HUK or with an unprogrammed RPMB key (a RockPro64 never hangs on it), and
+    hangs only when `CONFIG_YUBIOS_FW_SVN` (0 today) is below the hardware counter.
+11. **CI defaults stay safe.** `ci_firmware-rk.yml` gains `rollback_otp_fuse_unlock`
+    (default `false`, rk3588 only, ceremony-only, publish and push off) and passes
+    `CFG_YUBIOS_RK3399_SEFUSE_PTA=y` and `CFG_YUBIOS_RK3399_ROLLBACK_RPMB=y` to rk3399.
+    The conf.h guard requires `CFG_YUBIOS_RK_ROLLBACK 1` plus a linked `yubios_rollback`
+    symbol (`nm`) on rk3588, and refuses `CFG_YUBIOS_RK_ROLLBACK_FUSE_UNLOCK 1` outside
+    its build. `CFG_RPMB_WRITE_KEY`, `CFG_RPMB_TESTKEY`, `burn_otp_fuses` and the fuse-arm
+    input all default off.
+
+Consequences of the amendment: the rk3399 SeFuse/RPMB assertions arm themselves once
+`OPTEE_OS_REF` carries the Wave 3 PTA (Integrator bump after the `optee_os` lane merges).
+The OS SVN gate only protects a chain whose firmware is ROM-verified (`OMN-45`); until then
+it is a monotonic record plus an upgrade-time refusal. The PIV slot `9a` root cause found
+on `fvf52b` (fw 5.2.6 backup key) is fixed in its own lane under `OMN-210`.
 
 ## ADR-039: Native bootc Composefs A/B with BLS Boot Counting, Health-Gated Blessing and a Post-Switch-Root Watchdog
 

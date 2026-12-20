@@ -83,6 +83,8 @@ FROM scratch AS rootfs
 COPY --from=rootfs_prep / /
 LABEL containers.bootc="1" ostree.bootable="true"
 LABEL yubiOS.image.kind="assured-cloud-node"
+# ADR-038: inherits YUBIOS_SVN from yubios-base /usr/lib/os-release; keep equal.
+LABEL org.yubios.svn="1"
 LABEL yubiOS.image.description="Multi-arch (amd64 + arm64) Cloud Assured Node image with vTPM remote attestation bridged to a 2-node Local Hardware StrongBox Pair."
 CMD ["/sbin/init"]
 
