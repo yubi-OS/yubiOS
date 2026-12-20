@@ -1099,7 +1099,11 @@ jobs:
             tee_elf="$(dirname "$TEE_BIN")/tee.elf"
             nm_bin="${AARCH64_PREFIX:-}nm"
             command -v "$nm_bin" >/dev/null 2>&1 || nm_bin=nm
-            if ! "$nm_bin" "$tee_elf" | grep -Eq ' [tT] yubios_rollback'; then
+            # grep the symbol table from a file: under pipefail a `nm | grep -q` pipe
+            # fails with 141 when grep exits on the first match and nm takes SIGPIPE.
+            tee_syms="${RUNNER_TEMP:-/tmp}/tee-elf-${OPTEE_FLAVOR}.syms"
+            "$nm_bin" "$tee_elf" > "$tee_syms"
+            if ! grep -Eq ' [tT] yubios_rollback' "$tee_syms"; then
               echo "::error::${tee_elf} carries no yubios_rollback symbol (nm); the rollback PTA is not linked"
               exit 1
             fi
@@ -1131,11 +1135,15 @@ jobs:
             tee_elf="$(dirname "$TEE_BIN")/tee.elf"
             nm_bin="${AARCH64_PREFIX:-}nm"
             command -v "$nm_bin" >/dev/null 2>&1 || nm_bin=nm
-            if ! "$nm_bin" "$tee_elf" | grep -Eq ' [tT] [a-z0-9_]*sefuse'; then
+            # grep the symbol table from a file: under pipefail a `nm | grep -q` pipe
+            # fails with 141 when grep exits on the first match and nm takes SIGPIPE.
+            tee_syms="${RUNNER_TEMP:-/tmp}/tee-elf-${OPTEE_FLAVOR}.syms"
+            "$nm_bin" "$tee_elf" > "$tee_syms"
+            if ! grep -Eq ' [tT] [a-z0-9_]*sefuse' "$tee_syms"; then
               echo "::error::${tee_elf} carries no SeFuse PTA symbol (nm)"
               exit 1
             fi
-            if ! "$nm_bin" "$tee_elf" | grep -Eq ' [tT] yubios_rollback'; then
+            if ! grep -Eq ' [tT] yubios_rollback' "$tee_syms"; then
               echo "::error::${tee_elf} carries no yubios_rollback symbol (nm); the RPMB rollback PTA is not linked"
               exit 1
             fi
@@ -1369,10 +1377,17 @@ jobs:
             u-boot/.config | tee u-boot-config-summary.txt
           make -C u-boot -j"$(nproc)" CROSS_COMPILE="${AARCH64_PREFIX}" ARCH=arm u-boot.bin
           test -s u-boot/u-boot.bin
-          "${AARCH64_PREFIX}nm" u-boot/u-boot | grep -Eq ' [tT] do_yubios_rollback$'
+          # nm and fdtget write to files before grep -q reads them: a pipe into grep -q
+          # under pipefail fails with 141 when grep exits early and the writer takes SIGPIPE.
+          uboot_syms="${RUNNER_TEMP:-/tmp}/u-boot-${BOARD}.syms"
+          "${AARCH64_PREFIX}nm" u-boot/u-boot > "$uboot_syms"
+          grep -Eq ' [tT] do_yubios_rollback$' "$uboot_syms"
           grep -aqF 'YUBIOS_ROLLBACK_OK backend=' u-boot/u-boot.bin
-          fdtget u-boot/dts/dt.dtb /firmware/optee compatible | grep -qx 'linaro,optee-tz'
-          fdtget -l u-boot/dts/dt.dtb /reserved-memory | grep -qx 'optee@30000000'
+          fdt_probe="${RUNNER_TEMP:-/tmp}/u-boot-${BOARD}.fdtget"
+          fdtget u-boot/dts/dt.dtb /firmware/optee compatible > "$fdt_probe"
+          grep -qx 'linaro,optee-tz' "$fdt_probe"
+          fdtget -l u-boot/dts/dt.dtb /reserved-memory > "$fdt_probe"
+          grep -qx 'optee@30000000' "$fdt_probe"
           build_args=(BL31="$BL31_BIN" TEE="$TEE_BIN")
           if [ "$REQUIRES_ROCKCHIP_TPL" = "true" ]; then
             if [ -z "${ROCKCHIP_TPL:-}" ]; then
