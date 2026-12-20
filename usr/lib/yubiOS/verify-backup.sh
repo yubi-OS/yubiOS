@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
 # yubiOS backup U2F/HSM check (OMN-210). Read-only: counts the credentials on all
 # five boundaries and reports whether a lost primary key would still leave the
-# owner able to unlock, log in, sudo, SSH and re-sign UKIs.
+# owner able to LUKS2 open the disk, log in, sudo, SSH and re-sign UKIs.
 #
 #   luks   systemd-fido2 tokens on the boot-disk yubiOS-luks partition (>= 2)
 #   homed  fido2HmacCredential entries of the systemd-homed user (>= 2)
@@ -11,6 +11,9 @@
 #   sb_db  db-backup.crt DER in the firmware db efivar AND in every ESP db.auth
 #   sb_kek KEK-backup.crt DER in the firmware KEK efivar (when minted)
 #   resign the inserted key matches db.crt or db-backup.crt (only when a key is in)
+#   slot9a PIV slot 9a state of each inserted key (yubiOS_slot9a_state: ok, no-key,
+#          no-cert, bad-cert, mismatch, wrong-alg, unknown). Informational and
+#          read-only (no PIN, no touch); it never fails the check.
 #
 # A boundary counts only when its primary is enrolled (marker present); one that
 # was never set up reports n/a and does not fail the check.
@@ -168,6 +171,21 @@ if [[ -f "$KEYDIR/db.crt" ]] && [[ -n "$(yubiOS_yk_serials)" ]]; then
   fi
 fi
 fields+=("resign=$resign")
+
+# ── slot9a (informational, read-only) ──
+yk_list="$(yubiOS_yk_serials)"
+if [[ -n "$yk_list" ]]; then
+  n_yk="$(printf '%s\n' "$yk_list" | grep -c . || true)"
+  if [[ "$n_yk" -eq 1 ]]; then
+    slot9a="$(yubiOS_slot9a_state "" 2>/dev/null || echo unknown)"
+  else
+    slot9a=""
+    for s9 in $yk_list; do
+      slot9a="${slot9a:+$slot9a,}$s9:$(yubiOS_slot9a_state "$s9" 2>/dev/null || echo unknown)"
+    done
+  fi
+  fields+=("slot9a=$slot9a")
+fi
 
 if [[ "$LIVE" == 1 ]]; then
   if command -v homectl >/dev/null 2>&1 && homectl authenticate "$TARGET_USER"; then
