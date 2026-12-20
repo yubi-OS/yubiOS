@@ -9,7 +9,10 @@
 #   1. refuses rk3399 until firmware publishes huk_status=provisioned-secure
 #      (today OP-TEE has no per-device HUK there: the RPMB key HMAC(HUK, CID)
 #      would be computable from the public CID; ADR-038 lists what a secret
-#      rk3399 HUK needs) and refuses any SoC it does not recognise;
+#      rk3399 HUK needs) and refuses any SoC it does not recognise. On rk3399
+#      the refusal names the live SeFuse (EFUSE1) state read through
+#      tee-rollback-pta.py sefuse-status (efuse1-unprogrammed, or
+#      efuse1-provisioned-awaiting-rom-sb once the HUK words are burned);
 #   2. on rk3588 / rk3566 / rk3568 prints each fitted eMMC's 32-hex CID and
 #      its read-only `mmc rpmb read-counter` state;
 #   3. without --confirm-cid, explains the ceremony and stops;
@@ -30,7 +33,7 @@
 #      programmed, or its RPMB state could not be read
 #
 # Test hooks: YUBIOS_PREFLIGHT_SYSROOT, YUBIOS_PREFLIGHT_MMC (shared with
-# rotpk-preflight.sh).
+# rotpk-preflight.sh), YUBIOS_TEE_MOCK_STATE, YUBIOS_TEE_PTA_HELPER.
 
 set -euo pipefail
 
@@ -44,7 +47,25 @@ fi
 source "$LIB"
 
 usage() {
-  sed -n '2,33p' "$SELF" | sed 's/^# \{0,1\}//'
+  sed -n '2,/^set -euo pipefail$/p' "$SELF" | sed '$d' | sed 's/^# \{0,1\}//'
+}
+
+# Live rk3399 SeFuse EFUSE1 state from the yubios.rk3399.sefuse.pta STATUS
+# command (read-only), or "unavailable" without a TEE or that PTA.
+rpmb_sefuse_live() {
+  local helper out rc=0 v=""
+  helper="${YUBIOS_TEE_PTA_HELPER:-$(dirname "$SELF")/tee-rollback-pta.py}"
+  if [[ -r "$helper" ]] && command -v python3 >/dev/null 2>&1; then
+    out="$(python3 "$helper" sefuse-status --json 2>/dev/null)" || rc=$?
+    if [[ "$rc" -eq 0 && "$out" =~ \"efuse1\":\ *\"([a-z0-9-]+)\" ]]; then
+      v="${BASH_REMATCH[1]}"
+    fi
+  fi
+  case "$v" in
+    efuse1-provisioned) printf 'efuse1-provisioned-awaiting-rom-sb\n' ;;
+    '') printf 'unavailable\n' ;;
+    *) printf '%s\n' "$v" ;;
+  esac
 }
 
 confirm_cid=""
@@ -74,7 +95,9 @@ huk_status="$(pf_huk_status "$soc")"
 
 case "$soc" in
   rk3399)
-    if [[ "$huk_status" == "provisioned-secure" ]]; then
+    sefuse_live="$(rpmb_sefuse_live)"
+    printf 'RK3399 live SeFuse EFUSE1 state: %s (huk_status=%s)\n' "$sefuse_live" "$huk_status" >&2
+    if [[ "$huk_status" == "provisioned-secure" || "$sefuse_live" == "efuse1-provisioned-awaiting-rom-sb" ]]; then
       cat >&2 <<'EOF'
 REFUSED: firmware reports huk_status=provisioned-secure on RK3399, but the
 RK3399 RPMB ceremony lane is not enabled in ci_firmware-rk.yml yet. A secret
@@ -82,6 +105,9 @@ RK3399 HUK is only meaningful behind ROM-verified boot (RK3399 SeFuse RSA hash
 and enable flag); see ADR-038 step R5. Nothing was written.
 EOF
       exit 3
+    fi
+    if [[ "$sefuse_live" == "efuse1-unprogrammed" ]]; then
+      printf 'The EFUSE1 HUK words read blank: the SeFuse HUK burn ceremony has not run.\n' >&2
     fi
     cat >&2 <<'EOF'
 REFUSED: RPMB key programming is not allowed on RK3399 (RockPro64).

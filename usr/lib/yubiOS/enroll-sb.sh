@@ -19,6 +19,15 @@
 #   all    : enroll, then resign. Never reboots. Reboot only after resign passes,
 #            because the next boot enforces Secure Boot.
 #
+# PIV slot 9a (OMN-210): enroll classifies slot 9a (yubiOS_slot9a_state) on a
+# physical key. A missing or malformed slot (no-key, no-cert, bad-cert, mismatch,
+# wrong-alg) is regenerated with an on-card self-signed certificate, only in
+# SetupMode=1 before the enrolled mark exists, with a [Y/n] prompt on a TTY.
+# --overwrite-9a regenerates an ok slot too; --no-overwrite-9a refuses instead;
+# --yes skips the prompt. Every minted PK/KEK/db certificate must pass
+# openssl verify -check_ss_sig and carry the slot public key BEFORE efi-updatevar.
+# resign never touches slot 9a.
+#
 # Requires: ykman, libykcs11 (YUBIOS_PKCS11_LIB), efitools (cert-to-efi-sig-list,
 # sign-efi-sig-list, efi-updatevar, efi-readvar), pkcs11-provider, openssl,
 # systemd-sbsign, sbverify (sbsigntools). Keys are RSA-2048 (UEFI needs RSA).
@@ -31,7 +40,19 @@ set -euo pipefail
 source "${YUBIOS_LIB_SH:-/usr/lib/yubiOS/lib.sh}"
 export PATH="$PATH:/usr/lib/systemd:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 
-PHASE="${1:-all}"
+PHASE=""
+OVERWRITE_9A=auto   # auto | force (--overwrite-9a) | never (--no-overwrite-9a)
+ASSUME_YES=0
+for _arg in "$@"; do
+  case "$_arg" in
+    --overwrite-9a) OVERWRITE_9A=force ;;
+    --no-overwrite-9a) OVERWRITE_9A=never ;;
+    --yes|-y) ASSUME_YES=1 ;;
+    *) [ -z "$PHASE" ] && PHASE="$_arg" ;;
+  esac
+done
+unset _arg
+PHASE="${PHASE:-all}"
 ESP="${YUBIOS_ESP:-/efi}"
 for _esp_cand in "$ESP" /boot/efi /boot; do
   if [ -d "$_esp_cand/EFI" ]; then ESP="$_esp_cand"; break; fi
@@ -51,15 +72,9 @@ CN_PREFIX="${YUBIOS_CN_PREFIX:-YUBIOS}"
 DAYS=1826
 EFIVARS="${YUBIOS_EFIVARS:-/sys/firmware/efi/efivars}"
 GUID_GLOBAL=8be4df61-93ca-11d2-aa0d-00e098032b8c
-PKCS11_LIB="${YUBIOS_PKCS11_LIB:-}"
-if [ -z "$PKCS11_LIB" ] || [ ! -e "$PKCS11_LIB" ]; then
-  for c in /usr/lib64/libykcs11.so /usr/lib64/libykcs11.so.2 /usr/lib/libykcs11.so /usr/lib/aarch64-linux-gnu/libykcs11.so /usr/lib/x86_64-linux-gnu/libykcs11.so; do
-    if [ -e "$c" ]; then PKCS11_LIB="$c"; break; fi
-  done
-fi
-[ -n "$PKCS11_LIB" ] || { echo "libykcs11 not found; set YUBIOS_PKCS11_LIB" >&2; exit 1; }
-export PKCS11_MODULE_PATH="$PKCS11_LIB"
-export PKCS11_PROVIDER_MODULE="$PKCS11_LIB"
+# OMN-210: libykcs11 for the OpenSSL pkcs11-provider; a caller-set YUBIOS_PKCS11_LIB
+# or PKCS11_PROVIDER_MODULE (CI SoftHSM) is kept as it is.
+yubiOS_pkcs11_env "" || { echo "libykcs11 not found; set YUBIOS_PKCS11_LIB" >&2; exit 1; }
 T="$(date -u -d '+1 day' '+%Y-%m-%d %H:%M:%S' 2>/dev/null || date -u '+%Y-%m-%d %H:%M:%S')"
 
 for tool in ykman openssl cert-to-efi-sig-list sign-efi-sig-list efi-updatevar efi-readvar systemd-sbsign sbverify; do
@@ -104,6 +119,142 @@ require_slot_9a() {
     yubiOS_log "Slot 9a key is not RSA-2048. UEFI needs RSA."
     exit 1
   }
+}
+
+# ── OMN-210: slot 9a state machine (phase_enroll only) ─────────────────────
+# Overwrite is allowed only here: SetupMode=1, no ENROLLED_MARK, nothing written
+# to firmware yet. phase_resign keeps the read-only require_slot_9a.
+SLOT9A_STATE=""
+SLOT9A_DECISION=""
+SLOT9A_EVIDENCE=""
+
+# Provisioning needs a physical PIV device that ykman names (exactly one serial)
+# and never runs against a SoftHSM token (VM CI has no PIV applet to overwrite).
+slot9a_physical() {
+  yubiOS_pkcs11_is_softhsm && return 1
+  [ "$(yubiOS_yk_serials | grep -c . || true)" -eq 1 ]
+}
+
+# Interactive prompt (default Yes); --yes or a non-interactive run proceeds.
+confirm_overwrite_9a() {
+  local a=""
+  [ "$ASSUME_YES" = 1 ] && return 0
+  [ -t 0 ] || return 0
+  printf '[yubiOS] PIV slot 9a is %s. Generate a new RSA-2048 key and certificate in slot 9a (PIN + touch)? [Y/n]: ' "$1"
+  read -r a || a=""
+  case "$a" in [Nn]*) return 1 ;; esac
+  return 0
+}
+
+provision_primary_9a() {  # $1 reason (slot state)
+  local s
+  if [ -f "$ENROLLED_MARK" ]; then
+    yubiOS_log "Already enrolled ($ENROLLED_MARK). Slot 9a is never overwritten after enrollment."
+    exit 1
+  fi
+  if ! confirm_overwrite_9a "$1"; then
+    yubiOS_log "Slot 9a left as it is ($1). Fix it, then rerun: sudo yubiOS-enroll-sb enroll"
+    exit 1
+  fi
+  s="$(yubiOS_yk_serials | head -n1)"
+  yubiOS_milestone "SLOT9A_OVERWRITE serial=${s:-default} reason=$1"
+  mkdir -p "$KEYDIR"
+  if ! yubiOS_slot9a_provision "" "${CN_PREFIX} db" "$KEYDIR/slot9a-cert.pem" ALWAYS ALWAYS; then
+    yubiOS_log "Slot 9a provisioning failed; no firmware variable was written."
+    exit 1
+  fi
+  SLOT9A_STATE=ok
+}
+
+prepare_slot_9a_enroll() {
+  SLOT9A_STATE=""
+  SLOT9A_DECISION=""
+  if slot9a_physical; then
+    SLOT9A_EVIDENCE="$(mktemp -d)"
+    SLOT9A_STATE="$(yubiOS_slot9a_state "" "$SLOT9A_EVIDENCE")"
+    SLOT9A_DECISION="$(yubiOS_slot9a_decide "$SLOT9A_STATE" "$OVERWRITE_9A")"
+    yubiOS_log "PIV slot 9a state: $SLOT9A_STATE (decision: $SLOT9A_DECISION)"
+    case "$SLOT9A_DECISION" in
+      overwrite) provision_primary_9a "$SLOT9A_STATE"; rm -rf "$SLOT9A_EVIDENCE"; SLOT9A_EVIDENCE="" ;;
+      refuse)
+        yubiOS_log "PIV slot 9a is $SLOT9A_STATE and --no-overwrite-9a was given. Refusing to enroll."
+        exit 1 ;;
+    esac
+  fi
+  require_slot_9a
+}
+
+# The public key every minted owner certificate must carry: the true key from
+# metadata/attestation when known, else the slot export.
+slot9a_want_pub() {
+  if [ -n "$SLOT9A_EVIDENCE" ] && [ -s "$SLOT9A_EVIDENCE/true.pem" ]; then
+    printf '%s\n' "$SLOT9A_EVIDENCE/true.pem"
+  else
+    printf '%s\n' "$KEYDIR/slot9a-pub.pem"
+  fi
+}
+
+# Every owner certificate verifies with its own key (-check_ss_sig) and carries the
+# slot 9a public key, BEFORE any efi-updatevar: a stale slot certificate can then
+# never put a PK into firmware that the slot key does not match (User Mode lockout).
+gate_owner_certs() {
+  local c want
+  want="$(slot9a_want_pub)"
+  for c in PK.crt KEK.crt db.crt; do
+    if ! yubiOS_cert_gate "$KEYDIR/$c" "$want"; then
+      yubiOS_milestone "SB_CERT_GATE_FAIL cert=$c check=check_ss_sig+pubkey"
+      return 1
+    fi
+  done
+  return 0
+}
+
+# PK, KEK, db certificates and signed .auth payloads from slot 9a (cwd = KEYDIR).
+mint_owner_keys() {
+  yubiOS_log "PK: self-signed certificate on slot 9a (PIN and touch)"
+  openssl req -x509 -sha256 -provider pkcs11 -provider default -key "$SB_KEY_URI" \
+    -subj "/CN=${CN_PREFIX} PK/" -out PK.crt -nodes -days "$DAYS" || return 1
+  cert-to-efi-sig-list -g "$OWNER_GUID" PK.crt PK.esl || return 1
+  sign-efi-sig-list -c PK.crt -t "$T" -o PK PK.esl PK.forsig || return 1
+  openssl smime -sign -binary -provider pkcs11 -provider default -in PK.forsig -out PK.signed \
+    -signer PK.crt -inkey "$SB_KEY_URI" -outform DER -md sha256 || return 1
+  sign-efi-sig-list -i PK.signed -t "$T" PK PK.esl PK.auth || return 1
+
+  yubiOS_log "KEK: certificate signed by PK (PIN and touch)"
+  openssl req -x509 -sha256 -provider pkcs11 -provider default -key "$SB_KEY_URI" \
+    -subj "/CN=${CN_PREFIX} KEK/" -out KEK.crt -nodes -days "$DAYS" || return 1
+  cert-to-efi-sig-list -g "$OWNER_GUID" KEK.crt KEK.esl || return 1
+  sign-efi-sig-list -c PK.crt -t "$T" -o KEK KEK.esl KEK.forsig || return 1
+  openssl smime -sign -binary -provider pkcs11 -provider default -in KEK.forsig -out KEK.signed \
+    -signer PK.crt -inkey "$SB_KEY_URI" -outform DER -md sha256 || return 1
+  sign-efi-sig-list -i KEK.signed -t "$T" KEK KEK.esl KEK.auth || return 1
+
+  yubiOS_log "db: certificate signed by KEK (PIN and touch)"
+  openssl req -x509 -sha256 -provider pkcs11 -provider default -key "$SB_KEY_URI" \
+    -subj "/CN=${CN_PREFIX} db/" -out db.crt -nodes -days "$DAYS" || return 1
+  cert-to-efi-sig-list -g "$OWNER_GUID" db.crt db.esl || return 1
+  sign-efi-sig-list -c KEK.crt -t "$T" -o db db.esl db.forsig || return 1
+  openssl smime -sign -binary -provider pkcs11 -provider default -in db.forsig -out db.signed \
+    -signer KEK.crt -inkey "$SB_KEY_URI" -outform DER -md sha256 || return 1
+  sign-efi-sig-list -i db.signed -t "$T" db db.esl db.auth || return 1
+}
+
+# After the owner write: a physical slot 9a without a valid certificate gets
+# db.crt, so libykcs11 (fw < 5.3) and later uki-sync / enroll-backup runs see it.
+import_db_crt_into_9a() {
+  local c cst
+  local -a m=()
+  slot9a_physical || return 0
+  c="$(mktemp)"
+  cst="$(_yubiOS_slot9a_cert_fetch "" "$c")"
+  if [ "$cst" = missing ] || { [ "$cst" = present ] && ! yubiOS_cert_selfsig_ok "$c"; }; then
+    [ -n "${YUBIOS_PIV_MGM_KEY:-}" ] && m=(-m "$YUBIOS_PIV_MGM_KEY")
+    yubiOS_log "Writing db.crt into PIV slot 9a (management key) so every firmware finds the key"
+    ykman piv certificates import ${m[@]+"${m[@]}"} 9a "$KEYDIR/db.crt" \
+      || yubiOS_log "Could not write db.crt into slot 9a (not fatal; the keys are enrolled)."
+  fi
+  rm -f "$c"
+  return 0
 }
 
 # KEYDIR holds only public material (PK/KEK/db certs, ESLs, signed .auth); the private
@@ -268,36 +419,28 @@ phase_enroll() {
     yubiOS_log "Already enrolled ($ENROLLED_MARK). Refusing to write again."
     exit 1
   fi
-  require_slot_9a
+  # SetupMode=1 and no ENROLLED_MARK here: the only place slot 9a may be overwritten.
+  prepare_slot_9a_enroll
   chmod 0755 "$KEYDIR"
   cd "$KEYDIR"
 
-  yubiOS_log "PK: self-signed certificate on slot 9a (PIN and touch)"
-  openssl req -x509 -sha256 -provider pkcs11 -provider default -key "$SB_KEY_URI" \
-    -subj "/CN=${CN_PREFIX} PK/" -out PK.crt -nodes -days "$DAYS"
-  cert-to-efi-sig-list -g "$OWNER_GUID" PK.crt PK.esl
-  sign-efi-sig-list -c PK.crt -t "$T" -o PK PK.esl PK.forsig
-  openssl smime -sign -binary -provider pkcs11 -provider default -in PK.forsig -out PK.signed \
-    -signer PK.crt -inkey "$SB_KEY_URI" -outform DER -md sha256
-  sign-efi-sig-list -i PK.signed -t "$T" PK PK.esl PK.auth
-
-  yubiOS_log "KEK: certificate signed by PK (PIN and touch)"
-  openssl req -x509 -sha256 -provider pkcs11 -provider default -key "$SB_KEY_URI" \
-    -subj "/CN=${CN_PREFIX} KEK/" -out KEK.crt -nodes -days "$DAYS"
-  cert-to-efi-sig-list -g "$OWNER_GUID" KEK.crt KEK.esl
-  sign-efi-sig-list -c PK.crt -t "$T" -o KEK KEK.esl KEK.forsig
-  openssl smime -sign -binary -provider pkcs11 -provider default -in KEK.forsig -out KEK.signed \
-    -signer PK.crt -inkey "$SB_KEY_URI" -outform DER -md sha256
-  sign-efi-sig-list -i KEK.signed -t "$T" KEK KEK.esl KEK.auth
-
-  yubiOS_log "db: certificate signed by KEK (PIN and touch)"
-  openssl req -x509 -sha256 -provider pkcs11 -provider default -key "$SB_KEY_URI" \
-    -subj "/CN=${CN_PREFIX} db/" -out db.crt -nodes -days "$DAYS"
-  cert-to-efi-sig-list -g "$OWNER_GUID" db.crt db.esl
-  sign-efi-sig-list -c KEK.crt -t "$T" -o db db.esl db.forsig
-  openssl smime -sign -binary -provider pkcs11 -provider default -in db.forsig -out db.signed \
-    -signer KEK.crt -inkey "$SB_KEY_URI" -outform DER -md sha256
-  sign-efi-sig-list -i db.signed -t "$T" db db.esl db.auth
+  if ! mint_owner_keys || ! gate_owner_certs; then
+    if [ "$SLOT9A_DECISION" = probe ] && [ "$OVERWRITE_9A" != never ] && slot9a_physical; then
+      yubiOS_log "Slot 9a ($SLOT9A_STATE) did not mint certificates that verify with its key; regenerating it (nothing written to firmware yet)."
+      provision_primary_9a "$SLOT9A_STATE"
+      rm -rf "$SLOT9A_EVIDENCE"; SLOT9A_EVIDENCE=""
+      require_slot_9a
+      cd "$KEYDIR"
+      if ! mint_owner_keys || ! gate_owner_certs; then
+        yubiOS_log "Owner certificates still fail the slot 9a check_ss_sig/public-key gate. Refusing to write PK, KEK, db."
+        exit 1
+      fi
+    else
+      yubiOS_log "An owner certificate failed the slot 9a check_ss_sig/public-key gate (stale or mismatched slot 9a certificate?). Refusing to write PK, KEK, db."
+      exit 1
+    fi
+  fi
+  [ -z "$SLOT9A_EVIDENCE" ] || rm -rf "$SLOT9A_EVIDENCE"
 
   yubiOS_log "Writing db, KEK, PK through the StMM store (PK last to lock User Mode)"
   ensure_efivars_rw
@@ -311,6 +454,7 @@ phase_enroll() {
   for v in PK KEK db; do efi-readvar -v "$v"; done
   [ "$(setup_mode)" = "0" ] || { yubiOS_log "SetupMode still 1 after PK write"; exit 1; }
   openssl x509 -in db.crt -outform DER -out "$KEYDIR/yubiOS-db.cer"
+  import_db_crt_into_9a
   if [ -d "$ESP/EFI" ]; then
     mkdir -p "$ESP/EFI/yubiOS/secureboot" "$ESP/EFI/yubiOS/keys" 2>/dev/null || true
     cp -f PK.auth KEK.auth db.auth PK.crt KEK.crt db.crt PK.esl KEK.esl db.esl "$KEYDIR/yubiOS-db.cer" "$ESP/EFI/yubiOS/secureboot/" 2>/dev/null || true
@@ -445,7 +589,7 @@ case "$PHASE" in
   resign)   phase_resign ;;
   prebuilt) phase_prebuilt ;;
   all)      phase_enroll; phase_resign ;;
-  *)        echo "usage: enroll-sb.sh [enroll|resign|all] (or prebuilt)"; exit 2 ;;
+  *)        echo "usage: enroll-sb.sh [enroll|resign|all] (or prebuilt) [--overwrite-9a|--no-overwrite-9a] [--yes]"; exit 2 ;;
 esac
 
 echo "Done. Do not reboot until resign reports success. The next boot enforces Secure Boot."

@@ -155,7 +155,10 @@ RockPro64: no ceremony. Section 3.3 lists the preconditions.
 | Preflight `emmc_status` / `counter_*` / dry-run, `yubiOS-rollback-counter`, bats | Ready: 50/50 on the current workflow, 52/52 with the proposed workflow diff |
 | OP-TEE `0001` HUK auto-fuse gate | Drafted, applies cleanly, compile pending, then `OPTEE_OS_REF` bump |
 | OP-TEE `0002` OTP counter read, log and PTA | Same; read path needs a boot log on `fvf50` |
-| Userspace PTA reader that writes `/run/yubiOS/rollback-counter` | Not written (needs a TEE client; the PTA UUID and command are fixed above) |
+| Userspace PTA reader that writes `/run/yubiOS/rollback-counter` | Implemented 2026-12-20 (Wave 3 lane 3): `usr/lib/yubiOS/tee-rollback-pta.py` + `yubiOS-rollback-check.service`; see [fvf52b-fvf53 refs](fvf52b-fvf53-slot9a-otp-rpmb-2026-12-20.md) |
+| Zero-burn PTA simulation (`yubiOS-rollback-counter test-sim`) | Implemented 2026-12-20; needs the Wave 3 `OPTEE_OS_REF` bump for `SIM_ADVANCE`/`SIM_RESET` on hardware |
+| OS SVN gate (`YUBIOS_SVN`, `org.yubios.svn`, U-Boot `yubios_rollback check`) | Implemented 2026-12-20; `CONFIG_YUBIOS_FW_SVN=0`, `YUBIOS_SVN=1` |
+| RK3399 SeFuse STATUS/PROBE reader and live `huk-status` | Implemented 2026-12-20 on the OS side; firmware PTA lands with the `optee_os` Wave 3 lane |
 | OTP counter increment | Gated: per-chip owner consent, rehearsal first, ideally after `OMN-45` |
 | RK3588 HUK ceremony on a blank-OTP board | Gated: per-chip owner consent |
 | RK3399 secret HUK and RPMB key | Blocked: needs RK3399 ROM secure boot, Rockchip confirmation of usable SeFuse words, a per-chip burn |

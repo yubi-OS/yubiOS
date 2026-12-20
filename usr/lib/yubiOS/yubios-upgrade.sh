@@ -31,6 +31,14 @@
 #
 # "Reboot is safe" is printed only when the staged AND the rollback UKI verify
 # against an owner certificate. Every result is one [yubiOS] milestone line.
+#
+# Anti-rollback (ADR-038, OMN-46): when the OP-TEE rollback PTA is present,
+# status appends rollback_svn=<hardware floor>; upgrade reads the candidate's
+# org.yubios.svn OCI label (skopeo) and refuses to stage it (exit 3,
+# UPGRADE_REFUSED_SVN) when `yubiOS-rollback-counter check --image-svn` says it
+# is below the floor; rollback reads YUBIOS_SVN from the rollback deployment's
+# /usr/lib/os-release when it can find it and refuses the same way. Without a
+# PTA (x86_64, QEMU, old firmware) nothing changes.
 # ADR-039: the ESP is the vfat p1 at /run/yubiOS/efi (YUBIOS_ESP_DIR / ESP_DIR /
 # YUBIOS_ESP override it); bootc stages BLS entries in loader/entries.staged/.
 set -euo pipefail
@@ -55,6 +63,10 @@ TAMPER_NAME="yubios-tamper"
 BOOT_TRIES="${YUBIOS_BOOT_TRIES:-3}"
 [[ "$BOOT_TRIES" =~ ^[1-9][0-9]*$ ]] || BOOT_TRIES=3
 DEV_MODE_MARKER="${YUBIOS_DEV_MODE_MARKER:-/etc/yubiOS/dev-mode}"
+ROLLBACK_COUNTER="${YUBIOS_ROLLBACK_COUNTER:-/usr/lib/yubiOS/rollback-counter.sh}"
+[[ -x "$ROLLBACK_COUNTER" ]] || ROLLBACK_COUNTER="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/rollback-counter.sh"
+PTA_HELPER="${YUBIOS_TEE_PTA_HELPER:-$(dirname "$ROLLBACK_COUNTER")/tee-rollback-pta.py}"
+DEPLOY_ROOTS="${YUBIOS_DEPLOY_ROOTS:-/sysroot/ostree/deploy/default/deploy /ostree/deploy/default/deploy}"
 OPT_IMAGE=""
 OPT_CHANNEL=""
 
@@ -249,8 +261,74 @@ arm_staged_boot_counter() {
   basename "$new"
 }
 
+# Hardware anti-rollback floor from the OP-TEE rollback PTA; empty when there is
+# no PTA or the backend is blocked (rk3399 HUK or RPMB key unprovisioned).
+rollback_floor() {
+  local out
+  [[ -r "$PTA_HELPER" ]] || return 0
+  command -v python3 >/dev/null 2>&1 || return 0
+  out="$(PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 python3 "$PTA_HELPER" state 2>/dev/null)" || return 0
+  [[ "$out" =~ ^hw=([0-9]+)\ .*\ mode=([a-z-]+)\  ]] || return 0
+  case "${BASH_REMATCH[2]}" in blocked-huk|rpmb-no-key) return 0 ;; esac
+  printf '%s\n' "${BASH_REMATCH[1]}"
+}
+
+# org.yubios.svn label of a registry image (empty when skopeo, the image or the
+# label is unavailable).
+image_svn_label() {
+  local v=""
+  command -v skopeo >/dev/null 2>&1 || return 0
+  v="$(skopeo inspect --no-tags --format '{{index .Labels "org.yubios.svn"}}' "docker://$1" 2>/dev/null || true)"
+  [[ "$v" =~ ^[0-9]{1,9}$ ]] && printf '%s\n' "$v"
+  return 0
+}
+
+# YUBIOS_SVN of the deployment for digest $1, from its /usr/lib/os-release when
+# a deployment root carries one (empty when not found).
+deployment_svn() {
+  local d="$1" root f v
+  [[ -n "$d" && "$d" != none && "$d" != unknown ]] || return 0
+  for root in $DEPLOY_ROOTS; do
+    for f in "$root"/*"$d"*/usr/lib/os-release; do
+      [[ -r "$f" ]] || continue
+      v="$(sed -n "s/^YUBIOS_SVN=[\"']\{0,1\}\([0-9]\{1,9\}\)[\"']\{0,1\}\$/\1/p" "$f" | tail -n 1)"
+      printf '%s\n' "${v:-0}"
+      return 0
+    done
+  done
+  return 0
+}
+
+# Refuses (exit 3) to continue when image SVN $2 of $1 is below the hardware floor.
+# $3 names the action for the milestone (UPGRADE or ROLLBACK).
+svn_gate() {
+  local what="$1" svn="$2" kind="$3" floor out rc=0
+  floor="$(rollback_floor)"
+  [[ -n "$floor" ]] || return 0
+  if [[ -z "$svn" ]]; then
+    yubiOS_milestone "${kind}_SVN_GATE target=$what floor=$floor result=skip reason=svn-unknown"
+    return 0
+  fi
+  out="$("$ROLLBACK_COUNTER" check --image-svn "$svn" 2>&1)" || rc=$?
+  case "$rc" in
+    0)
+      yubiOS_milestone "${kind}_SVN_GATE target=$what image_svn=$svn floor=$floor result=allow"
+      ;;
+    3)
+      yubiOS_milestone "${kind}_REFUSED_SVN target=$what image_svn=$svn floor=$floor"
+      echo "Refusing: $what carries security version $svn, below the hardware anti-rollback floor $floor (ADR-038). Nothing was staged." >&2
+      exit 3
+      ;;
+    *)
+      yubiOS_milestone "${kind}_SVN_GATE target=$what image_svn=$svn floor=$floor result=error rc=$rc"
+      printf '%s\n' "$out" >&2
+      exit 1
+      ;;
+  esac
+}
+
 cmd_status() {
-  local b s r signers="" conf f tag bc sbc="" se
+  local b s r signers="" conf f tag bc sbc="" se svn
   read -r b s r < <(bootc_digests)
   [[ "$b" == unknown || "$b" == none ]] && b="$(booted_cmdline_digest)"
   while IFS=$'\t' read -r conf f; do
@@ -265,7 +343,8 @@ cmd_status() {
     se="$(staged_entry_for_digest "$s")"
     [[ -n "$se" ]] && sbc=" staged_bootcount=$(bootcount_of "$se")"
   fi
-  yubiOS_milestone "UPGRADE_STATUS booted=${b:-unknown} staged=${s:-none} rollback=${r:-none} signers=${signers:-none} bootcount=${bc}${sbc}"
+  svn="$(rollback_floor)"
+  yubiOS_milestone "UPGRADE_STATUS booted=${b:-unknown} staged=${s:-none} rollback=${r:-none} signers=${signers:-none} bootcount=${bc}${sbc}${svn:+ rollback_svn=$svn}"
 }
 
 cmd_check() {
@@ -341,6 +420,11 @@ cmd_upgrade() {
   read -r b0 _ _ < <(bootc_digests)
   read -r spec bdig < <(bootc_spec_image)
   read -r target why < <(upgrade_target "$spec")
+  # ADR-038: refuse a candidate whose org.yubios.svn is below the hardware floor
+  # before bootc pulls or stages anything.
+  if [[ -n "$(rollback_floor)" && "$target" != none ]]; then
+    svn_gate "$target" "$(image_svn_label "$target")" UPGRADE
+  fi
   if [[ "$why" == tracking ]]; then
     bootc upgrade
   else
@@ -393,6 +477,9 @@ cmd_rollback() {
   command -v bootc >/dev/null 2>&1 || yubiOS_die "bootc not found"
   local b0 r uki
   read -r b0 _ r < <(bootc_digests)
+  if [[ -n "$(rollback_floor)" ]]; then
+    svn_gate "rollback:${r:-unknown}" "$(deployment_svn "$r")" ROLLBACK
+  fi
   bootc rollback
   uki="$(uki_for_digest "$r")"
   if [[ -n "$uki" ]] && ! owner_signed "$uki"; then
@@ -526,6 +613,6 @@ case "$cmd" in
   rollback|--rollback) cmd_rollback ;;
   verify|--verify) cmd_verify ;;
   tamper-check|--tamper-test) cmd_tamper_check "$@" ;;
-  -h|--help|help) sed -n '3,35p' "$0" | sed 's/^# \{0,1\}//' ;;
+  -h|--help|help) sed -n '3,/^set -euo pipefail$/p' "$0" | sed '$d' | sed 's/^# \{0,1\}//' ;;
   *) usage ;;
 esac

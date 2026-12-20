@@ -24,6 +24,13 @@
 > Amended 2026-12-17: `ci_mkosi-installer.yml` `board-images` gains the
 > x86_64-uefi SetupMode=1 OVMF + swtpm first-boot check (3 steps, OMN-213 +
 > OMN-209 x86_64 leg; script `tests/vm/test-x86_64-selfservice-boot-ci.sh`).
+>
+> Amended 2026-12-20 (ADR-038 Wave 3, OMN-46 / OMN-212): `ci_firmware-rk.yml`
+> gains the `rollback_otp_fuse_unlock` input (default false), applies
+> `firmware/u-boot/0004-cmd-yubios-rollback-pta-check.patch` (sha256-pinned,
+> Rockchip boards), runs `yubios_rollback check` after the `YUBIOS_TPM_OK`
+> marker, and asserts the rollback PTA in conf.h and `nm` (firmware lane,
+> ARM64/RK diagram, per-file entry).
 
 ## Census
 
@@ -45,7 +52,7 @@
 | ci.yml `all` group size (independent dispatches) | 42 |
 | ci.yml `PUSH_WORKFLOWS` (honor `Docker_push`) | 5 (`ci_firmware-rk.yml`, `yubiOS-ci.yml`, `ci_dev_image.yml`, `ci_assured_image.yml`, `ci_mkosi-installer.yml`) |
 | Workflows declaring the legacy `ci_callback` input | 23 (22 of them still carry a `ci-callback` job) |
-| Largest workflow file | `ci_firmware-rk.yml` (81,659 B) |
+| Largest workflow file | `ci_firmware-rk.yml` (105,208 B) |
 | Second-largest workflow file | `ci_test-vgpu-vm.yml` (77,650 B) |
 
 **Delta since the 2026-10-06 regeneration (40 → 44 `.yml`, 39 → 43 workflows, 87 → 101 jobs):**
@@ -252,6 +259,10 @@ the 4 boards before QEMU, QEMU fTPM e2e asserts, then optional board-scoped
 publication through the Bake `firmware` target. 81,659 B, 6 jobs, 14 inputs
 (4 external: `reason`, `Docker_push`, `burn_otp_fuses`, and the 2026-12-09
 `early_debug_console`; 10 internal `ci_*`) — the largest workflow in the repo.
+As of 2026-12-20 the file is 105,208 B with 20 dispatch inputs (the ceremony inputs
+`ftpm_nv`, `rpmb_write_key_cid`, `huk_otp_ceremony`, `rollback_otp_target`,
+`rollback_otp_commit` and `rollback_otp_fuse_unlock` sit beside the four above;
+GitHub allows 25).
 
 Key invariants:
 - Blocking comparison of intended unsigned components (per-board 30-day JSON
@@ -262,6 +273,32 @@ Key invariants:
   `CFG_RK_SECURE_BOOT_SIMULATION` so the build can burn OTP fuses on hardware —
   IRREVERSIBLE; keep false except on a sacrificial board. It is never set by
   `ci.yml` (the orchestrator sends only `Docker_push`).
+- `burn_otp_fuses` text (2026-12-20): since `optee_os@632e997f` rk3588 never fuses
+  a blank OTP HUK outside `huk_otp_ceremony` (`otp_huk_autofuse=no`); only
+  rk3566/rk3568 builds keep `otp_huk_autofuse=yes`.
+- `rollback_otp_fuse_unlock` (boolean, default false, added 2026-12-20, ADR-038
+  Wave 3) builds rk3588 OP-TEE with `CFG_YUBIOS_RK_ROLLBACK_FUSE_UNLOCK=y`, so the
+  rollback PTA accepts `FUSE_ARM`/`FUSE_COMMIT` from an attended TTY operator
+  (`yubiOS-rollback-counter advance --confirm-otp-fuse`). Nothing is fused by
+  the build or on boot. It marks the run ceremony-only (1-day artifacts, no
+  publish, no push) and is ignored on other flavors.
+- rk3399 OP-TEE builds pass `CFG_YUBIOS_RK3399_SEFUSE_PTA=y` and
+  `CFG_YUBIOS_RK3399_ROLLBACK_RPMB=y`; both OP-TEE builds pass
+  `CFG_YUBIOS_FW_SVN=0`. The conf.h guard requires `CFG_YUBIOS_RK_ROLLBACK 1`,
+  `CFG_YUBIOS_ROLLBACK_PTA 1` and a `yubios_rollback` text symbol in `tee.elf` (`nm`)
+  on rk3588, and refuses `CFG_YUBIOS_RK_ROLLBACK_FUSE_UNLOCK 1` outside its build. On
+  rk3399 it requires the SeFuse ABI header at `OPTEE_OS_REF`
+  (`54fbb77d`, `yubi-OS/optee_os#3`), `CFG_YUBIOS_RK3399_SEFUSE_PTA 1`,
+  `CFG_YUBIOS_RK3399_ROLLBACK_RPMB 1`, `CFG_YUBIOS_ROLLBACK_PTA 1`, a SeFuse and a
+  `yubios_rollback` text symbol, and both PTA name strings; any miss fails the build.
+- U-Boot: `Apply pinned yubios_rollback PTA check patch` applies
+  `firmware/u-boot/0004-cmd-yubios-rollback-pta-check.patch` (`UBOOT_ROLLBACK_PATCH_SHA256`,
+  `git apply --check` then `git am`) on every Rockchip board. The Rockchip fragment adds
+  `CONFIG_CMD_YUBIOS_ROLLBACK=y` and `CONFIG_YUBIOS_FW_SVN=0`, and the bootcommand runs
+  `yubios_rollback check; ` right after `echo YUBIOS_TPM_OK; ` (the QEMU bootcommand
+  is unchanged). The build asserts both symbols, the bootcommand, `do_yubios_rollback`
+  in `nm u-boot` and the `YUBIOS_ROLLBACK_OK` string in `u-boot.bin`. The manifest
+  records `rollback_otp_fuse_unlock=`, `fw_svn=` and `uboot_rollback_patch_sha256=`.
 - `early_debug_console` (boolean, default false, added 2026-12-09) maps
   `true` -> `OPTEE_EARLY_CONSOLE=y` and `false` -> `OPTEE_EARLY_CONSOLE=n`, then
   passes `CFG_EARLY_CONSOLE="${OPTEE_EARLY_CONSOLE:-n}"` to both Rockchip OP-TEE
@@ -691,7 +728,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    wf["ci_firmware-rk.yml\ninputs: reason, Docker_push, burn_otp_fuses,\nearly_debug_console"]
+    wf["ci_firmware-rk.yml\ninputs: reason, Docker_push, burn_otp_fuses,\nearly_debug_console, ceremony inputs\n(incl. the fuse-arm build input)"]
     refs["Pinned env refs\nTF-A\nOP-TEE OS\noptee_ftpm\nU-Boot\nEDK2\nEDK2 platforms\nms-tpm-20-ref\nmbedTLS"]
     stmm["DHI job: stmm\narm64 primary + arm64-repro rebuild\n(ubuntu-26.04-arm)\ndeterministic EDK2 stack cookies\nbuild StandaloneMM RPMB"]
     stmm_out["artifacts\nBL32_AP_MM-arm64\nBL32_AP_MM-arm64-repro"]
@@ -976,7 +1013,7 @@ Triggers: workflow_dispatch. Jobs (1): `ensure` (2 steps). Runner(s): ubuntu-26.
 
 #### `.github/workflows/ci_firmware-rk.yml` — yubiOS RK firmware
 
-Triggers: workflow_dispatch. Jobs (6): `stmm` (11 steps), `optee_fip` (22 steps), `firmware-reproducibility` (10 steps), `qemu` (10 steps), `firmware-publish` (11 steps), `ci-callback` (1 steps). Runner(s): ${{ matrix.runner }}; ubuntu-26.04. Blob `97c2f04a`, 81,659 B.
+Triggers: workflow_dispatch. Jobs (6): `stmm` (11 steps), `optee_fip` (25 steps), `firmware-reproducibility` (10 steps), `qemu` (10 steps), `firmware-publish` (11 steps), `ci-callback` (1 steps). Runner(s): ${{ matrix.runner }}; ubuntu-26.04. Blob `b4b4f8c5`, 105,208 B (2026-12-20; was `97c2f04a`, 81,659 B at the census).
 
 #### `.github/workflows/ci_flash-device-e2e.yml` — yubiOS Direct-to-SD Flash & Boot Verification (rock1 / x86_64-uefi)
 

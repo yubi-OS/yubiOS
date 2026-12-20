@@ -278,6 +278,8 @@ FROM scratch AS rootfs
 COPY --from=rootfs_prep / /
 LABEL containers.bootc="1" ostree.bootable="true"
 LABEL yubiOS.image.kind="dev-test"
+# ADR-038: inherits YUBIOS_SVN from yubios-base /usr/lib/os-release; keep equal.
+LABEL org.yubios.svn="1"
 LABEL yubiOS.image.warning="TEST-ONLY: ships the passless swu2f software FIDO2 authenticator AND serial/tty root autologin (local-access bypass of pam_u2f). Never use in production. See ADR-003, ADR-026."
 CMD ["/sbin/init"]
 
