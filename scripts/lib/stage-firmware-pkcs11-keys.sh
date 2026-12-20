@@ -12,6 +12,15 @@
 #      deterministically from GITHUB_SHA + SOURCE_DATE_EPOCH so isolated
 #      two-build firmware reproducibility checks (arm64 vs arm64-repro) match
 #      byte-for-byte.
+#
+# OMN-210 (hardware path): slot 9a is classified with yubiOS_slot9a_state and the
+# exported slot9a-pub.pem / slot9a-cert.pem must agree (RSA-2048, same public key,
+# openssl verify -check_ss_sig). A missing or malformed slot (no-key, no-cert,
+# bad-cert, mismatch, wrong-alg) is regenerated (RSA-2048 key + on-card self-signed
+# certificate, "[yubiOS] slot9a=regenerated reason=<state>"), EXCEPT when
+# BURN_OTP_FUSES=true: the ROTPK being fused must never rotate silently, so the
+# script fails instead. REQUIRE_HARDWARE_PIV=1 forbids the swu2f + SoftHSM2
+# fallback (a physical key that cannot be staged is an error, not a fallback).
 
 set -euo pipefail
 
@@ -30,6 +39,15 @@ PIV_PIN="${YUBIOS_PIV_PIN:-123456}"
 PIV_MGM_KEY="010203040506070801020304050607080102030405060708"
 CN_PREFIX="${YUBIOS_CN_PREFIX:-YUBIOS}"
 DAYS=1826
+
+# Shared PKCS#11 + slot 9a helpers (yubiOS_pkcs11_env, yubiOS_slot9a_state,
+# yubiOS_slot9a_provision, yubiOS_cert_gate) from the checkout's lib.sh.
+_STAGE_SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+STAGE_LIB_SH="${YUBIOS_LIB_SH:-$_STAGE_SELF_DIR/../../usr/lib/yubiOS/lib.sh}"
+if [ -r "$STAGE_LIB_SH" ]; then
+  # shellcheck source=usr/lib/yubiOS/lib.sh
+  . "$STAGE_LIB_SH"
+fi
 
 has_physical_u2f_hsm() {
   local d
@@ -51,6 +69,7 @@ has_physical_u2f_hsm() {
 find_ykcs11() {
   local cand
   for cand in \
+    ${YUBIOS_YKCS11_LIB:+"$YUBIOS_YKCS11_LIB"} \
     /usr/lib/aarch64-linux-gnu/libykcs11.so \
     /usr/lib/aarch64-linux-gnu/libykcs11.so.2 \
     /usr/lib/x86_64-linux-gnu/libykcs11.so \
@@ -260,22 +279,63 @@ with open(pub_out, "wb") as f:
 PY
 }
 
+# The exported slot9a-pub.pem and slot9a-cert.pem agree: RSA-2048, the certificate
+# carries that public key and verifies with it (openssl verify -check_ss_sig).
+slot9a_exports_valid() {
+  [ -s "$OUT_DIR/slot9a-pub.pem" ] && [ -s "$OUT_DIR/slot9a-cert.pem" ] || return 1
+  openssl pkey -pubin -in "$OUT_DIR/slot9a-pub.pem" -noout -text 2>/dev/null | grep '(2048 bit)' >/dev/null || return 1
+  yubiOS_cert_gate "$OUT_DIR/slot9a-cert.pem" "$OUT_DIR/slot9a-pub.pem"
+}
+
+# 0 staged, 1 failed (swu2f fallback allowed unless REQUIRE_HARDWARE_PIV=1),
+# 3 refused: slot 9a missing or malformed while BURN_OTP_FUSES=true.
 stage_via_u2f_hsm() {
   echo "[stage-firmware-pkcs11-keys] Physical U2F/HSM (1050:*) detected; using hardware PIV slot 9a"
   if [ ! -S /run/pcscd/pcscd.comm ]; then
     pcscd 2>/dev/null || true
     sleep 1
   fi
-  local pkcs11_lib
+  local pkcs11_lib st evid
   pkcs11_lib="$(find_ykcs11)" || return 1
+  if ! declare -F yubiOS_slot9a_state >/dev/null 2>&1; then
+    echo "[stage-firmware-pkcs11-keys] ERROR: $STAGE_LIB_SH not readable; cannot validate PIV slot 9a" >&2
+    return 1
+  fi
+  # Hardware path only: libykcs11 for this process (stage_via_swu2f keeps libsofthsm2.so).
+  yubiOS_pkcs11_env "$pkcs11_lib" || return 1
 
-  if ! ykman piv keys export 9a "$OUT_DIR/slot9a-pub.pem" >/dev/null 2>&1; then
-    ykman piv keys generate -m "$PIV_MGM_KEY" --algorithm RSA2048 --pin-policy ONCE --touch-policy NEVER 9a "$OUT_DIR/slot9a-pub.pem" >/dev/null 2>&1 || return 1
+  evid="$OUT_DIR/.slot9a-evidence"
+  st="$(yubiOS_slot9a_state "" "$evid")"
+  echo "[stage-firmware-pkcs11-keys] PIV slot 9a state: $st"
+  rm -f "$OUT_DIR/slot9a-pub.pem" "$OUT_DIR/slot9a-cert.pem"
+  if [ "$st" = ok ] || [ "$st" = unknown ]; then
+    ykman piv keys export 9a "$OUT_DIR/slot9a-pub.pem" >/dev/null 2>&1 || true
+    # The true key (metadata / attestation) wins over a certificate-derived export.
+    if [ -s "$evid/true.pem" ]; then cp -f "$evid/true.pem" "$OUT_DIR/slot9a-pub.pem"; fi
+    ykman piv certificates export 9a "$OUT_DIR/slot9a-cert.pem" >/dev/null 2>&1 || true
+    slot9a_exports_valid || st=bad-cert
   fi
-  if ! ykman piv certificates export 9a "$OUT_DIR/slot9a-cert.pem" >/dev/null 2>&1 || [ ! -s "$OUT_DIR/slot9a-cert.pem" ]; then
-    ykman piv certificates generate -m "$PIV_MGM_KEY" -P "$PIV_PIN" -s "CN=${CN_PREFIX} Firmware Slot 9a" -d "$DAYS" 9a "$OUT_DIR/slot9a-pub.pem" >/dev/null 2>&1 || return 1
-    ykman piv certificates export 9a "$OUT_DIR/slot9a-cert.pem" >/dev/null 2>&1 || return 1
-  fi
+  rm -rf "$evid"
+  case "$st" in
+    ok|unknown) ;;
+    *)
+      if [ "${BURN_OTP_FUSES:-false}" = "true" ]; then
+        echo "[yubiOS] slot9a=refused reason=$st burn_otp_fuses=true"
+        echo "[stage-firmware-pkcs11-keys] ERROR: PIV slot 9a is $st and BURN_OTP_FUSES=true. The ROTPK being fused is never regenerated here; provision slot 9a first (RSA-2048 key + self-signed certificate), then rerun." >&2
+        return 3
+      fi
+      echo "[stage-firmware-pkcs11-keys] PIV slot 9a is $st; regenerating an RSA-2048 key and on-card certificate"
+      rm -f "$OUT_DIR/slot9a-pub.pem" "$OUT_DIR/slot9a-cert.pem"
+      if ! YUBIOS_PIV_MGM_KEY="$PIV_MGM_KEY" YUBIOS_PIV_PIN="$PIV_PIN" YUBIOS_SLOT9A_DAYS="$DAYS" \
+          YUBIOS_SLOT9A_PUB_OUT="$OUT_DIR/slot9a-pub.pem" \
+          yubiOS_slot9a_provision "" "${CN_PREFIX} Firmware Slot 9a" "$OUT_DIR/slot9a-cert.pem" ONCE NEVER >/dev/null; then
+        echo "[stage-firmware-pkcs11-keys] ERROR: slot 9a regeneration failed" >&2
+        return 1
+      fi
+      slot9a_exports_valid || { echo "[stage-firmware-pkcs11-keys] ERROR: regenerated slot 9a does not verify" >&2; return 1; }
+      echo "[yubiOS] slot9a=regenerated reason=$st"
+      ;;
+  esac
 
   write_openssl_pkcs11_configs "$pkcs11_lib"
   printf '%s\n' "u2f_hsm_slot9a" > "$OUT_DIR/key-source.txt"
@@ -329,8 +389,26 @@ EOF
   return 0
 }
 
-if has_physical_u2f_hsm && stage_via_u2f_hsm; then
-  echo "[stage-firmware-pkcs11-keys] Staged firmware signing key via physical U2F/HSM PIV slot 9a"
+REQUIRE_HW="${REQUIRE_HARDWARE_PIV:-0}"
+if has_physical_u2f_hsm; then
+  hw_rc=0
+  stage_via_u2f_hsm || hw_rc=$?
+  if [ "$hw_rc" -eq 0 ]; then
+    echo "[stage-firmware-pkcs11-keys] Staged firmware signing key via physical U2F/HSM PIV slot 9a"
+  elif [ "$hw_rc" -eq 3 ]; then
+    echo "[stage-firmware-pkcs11-keys] ERROR: refusing the swu2f fallback during an OTP fuse burn (BURN_OTP_FUSES=true)" >&2
+    exit 1
+  elif [ "$REQUIRE_HW" = 1 ]; then
+    echo "[stage-firmware-pkcs11-keys] ERROR: a physical U2F/HSM is attached but slot 9a could not be staged; REQUIRE_HARDWARE_PIV=1 forbids the swu2f + SoftHSM2 fallback" >&2
+    exit 1
+  else
+    echo "[stage-firmware-pkcs11-keys] WARNING: physical U2F/HSM staging failed; using the swu2f + SoftHSM2 fallback (set REQUIRE_HARDWARE_PIV=1 to fail instead)" >&2
+    stage_via_swu2f
+    echo "[stage-firmware-pkcs11-keys] Staged firmware signing key via swu2f + SoftHSM2 PKCS#11 fallback"
+  fi
+elif [ "$REQUIRE_HW" = 1 ]; then
+  echo "[stage-firmware-pkcs11-keys] ERROR: REQUIRE_HARDWARE_PIV=1 but no physical U2F/HSM (USB 1050:*) is attached" >&2
+  exit 1
 else
   stage_via_swu2f
   echo "[stage-firmware-pkcs11-keys] Staged firmware signing key via swu2f + SoftHSM2 PKCS#11 fallback"

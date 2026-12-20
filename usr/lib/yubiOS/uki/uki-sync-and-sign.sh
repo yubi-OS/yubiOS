@@ -109,16 +109,9 @@ cleanup_tmp_paths() {
 }
 trap cleanup_tmp_paths EXIT
 
-PKCS11_LIB="${YUBIOS_PKCS11_LIB:-}"
-if [ -z "$PKCS11_LIB" ] || [ ! -e "$PKCS11_LIB" ]; then
-  for c in /usr/lib64/libykcs11.so /usr/lib64/libykcs11.so.2 /usr/lib/libykcs11.so /usr/lib/aarch64-linux-gnu/libykcs11.so /usr/lib/x86_64-linux-gnu/libykcs11.so; do
-    if [ -e "$c" ]; then PKCS11_LIB="$c"; break; fi
-  done
-fi
-if [ -n "$PKCS11_LIB" ]; then
-  export PKCS11_MODULE_PATH="$PKCS11_LIB"
-  export PKCS11_PROVIDER_MODULE="$PKCS11_LIB"
-fi
+# OMN-210: one resolver (lib.sh) for libykcs11; a caller-set YUBIOS_PKCS11_LIB or
+# PKCS11_PROVIDER_MODULE (CI SoftHSM) is kept. Nothing found: env left as it is.
+yubiOS_pkcs11_env "" || true
 
 resolve_kver() {
   if [ -n "$KVER" ]; then

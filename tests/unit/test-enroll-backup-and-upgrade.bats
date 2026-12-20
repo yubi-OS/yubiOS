@@ -1331,3 +1331,88 @@ esac'
   YUBIOS_ESP_DIR="$W/esp-dir" run "$UPG" status
   [[ "$output" == *"signers=none bootcount=unknown"* ]]
 }
+
+# ══ ADR-038 / OMN-46: YUBIOS_SVN anti-rollback gate in yubios-upgrade ══════════
+# The OP-TEE rollback PTA is a JSON mock (tee-rollback-pta.py, YUBIOS_TEE_MOCK_STATE);
+# skopeo is a stub that prints the org.yubios.svn label.
+
+svn_pta() { # hw_index [flags]
+  export YUBIOS_TEE_MOCK_STATE="$W/tee.json"
+  printf '{"rollback": {"backend": "rk3588-otp", "capacity": 64, "hw_index": %s, "sim_index": %s, "flags": %s}}\n' \
+    "$1" "$1" "${2:-1}" > "$YUBIOS_TEE_MOCK_STATE"
+}
+
+@test "yubios-upgrade status: rollback_svn=<floor> is appended only when the rollback PTA answers" {
+  command -v python3 >/dev/null || skip "python3 not installed"
+  upgrade_env
+  svn_pta 2
+  run "$UPG" status
+  [ "$status" -eq 0 ]
+  [ "$output" = "[yubiOS] UPGRADE_STATUS booted=aaaa1111 staged=none rollback=none signers=bootc-a=db bootcount=blessed rollback_svn=2" ]
+  # a blocked rk3399 counter (HUK unprovisioned) publishes no floor
+  printf '{"rollback": {"backend": "rk3399-rpmb", "capacity": 64, "hw_index": 0, "flags": 17}}\n' > "$YUBIOS_TEE_MOCK_STATE"
+  run "$UPG" status
+  [ "$output" = "[yubiOS] UPGRADE_STATUS booted=aaaa1111 staged=none rollback=none signers=bootc-a=db bootcount=blessed" ]
+}
+
+@test "yubios-upgrade upgrade: refuses a candidate whose org.yubios.svn is below the floor before bootc stages it" {
+  command -v python3 >/dev/null || skip "python3 not installed"
+  pinned_env
+  svn_pta 3
+  stub skopeo 'echo 2'
+  run "$UPG" upgrade
+  [ "$status" -eq 3 ]
+  [[ "$output" == *"[yubiOS] UPGRADE_REFUSED_SVN target=docker.io/0mniteck/yubios:latest image_svn=2 floor=3"* ]]
+  [[ "$output" == *"Nothing was staged"* ]]
+  refute grep -q '^bootc switch' "$STUB_LOG"
+  refute grep -qx 'bootc upgrade' "$STUB_LOG"
+  grep -q '^skopeo inspect --no-tags --format {{index .Labels "org.yubios.svn"}} docker://docker.io/0mniteck/yubios:latest$' "$STUB_LOG"
+  # an equal SVN is allowed and the normal flow continues
+  stub skopeo 'echo 3'
+  run "$UPG" upgrade
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"UPGRADE_SVN_GATE target=docker.io/0mniteck/yubios:latest image_svn=3 floor=3 result=allow"* ]]
+  [[ "$output" == *"UPGRADE_STAGED digest=bbbb2222"* ]]
+  grep -qx 'bootc switch docker.io/0mniteck/yubios:latest' "$STUB_LOG"
+}
+
+@test "yubios-upgrade upgrade: no PTA or no org.yubios.svn label leaves the existing flow unchanged" {
+  command -v python3 >/dev/null || skip "python3 not installed"
+  pinned_env
+  stub skopeo 'echo 0'
+  run "$UPG" upgrade
+  [ "$status" -eq 0 ]
+  refute grep -q '^skopeo' "$STUB_LOG"
+  [[ "$output" != *"SVN_GATE"* ]]
+  pinned_env; : > "$STUB_LOG"
+  svn_pta 3
+  stub skopeo 'echo "<no value>"'
+  run "$UPG" upgrade
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"UPGRADE_SVN_GATE target=docker.io/0mniteck/yubios:latest floor=3 result=skip reason=svn-unknown"* ]]
+  [[ "$output" == *"UPGRADE_STAGED digest=bbbb2222"* ]]
+}
+
+@test "yubios-upgrade rollback: refuses a rollback deployment whose YUBIOS_SVN is below the floor" {
+  command -v python3 >/dev/null || skip "python3 not installed"
+  upgrade_env
+  echo '{"status":{"booted":{"composefs":{"verity":"aaaa1111"}},"staged":null,"rollback":{"composefs":{"verity":"cccc3333"}}}}' > "$W/bootc.json"
+  export YUBIOS_DEPLOY_ROOTS="$W/deploy"
+  mkdir -p "$W/deploy/cccc3333.0/usr/lib"
+  printf 'ID=fedora\nYUBIOS_SVN=1\n' > "$W/deploy/cccc3333.0/usr/lib/os-release"
+  svn_pta 2
+  run "$UPG" rollback
+  [ "$status" -eq 3 ]
+  [[ "$output" == *"[yubiOS] ROLLBACK_REFUSED_SVN target=rollback:cccc3333 image_svn=1 floor=2"* ]]
+  refute grep -q '^bootc rollback' "$STUB_LOG"
+  printf 'ID=fedora\nYUBIOS_SVN="2"\n' > "$W/deploy/cccc3333.0/usr/lib/os-release"
+  run "$UPG" rollback
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"ROLLBACK_SVN_GATE target=rollback:cccc3333 image_svn=2 floor=2 result=allow"* ]]
+  grep -q '^bootc rollback' "$STUB_LOG"
+  # deployment os-release not found: logged, not refused (the boot-time check still runs)
+  rm -rf "$W/deploy"
+  run "$UPG" rollback
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"ROLLBACK_SVN_GATE target=rollback:cccc3333 floor=2 result=skip reason=svn-unknown"* ]]
+}

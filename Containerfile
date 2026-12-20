@@ -421,6 +421,29 @@ RUN systemctl preset-all && \
     systemctl set-default graphical.target && \
     rm -f /etc/machine-id /var/lib/systemd/random-seed
 
+# ── ADR-038 / OMN-46: OS security version and early anti-rollback check ──
+# YUBIOS_SVN in /usr/lib/os-release (inside composefs-verified /usr and the UKI
+# .osrel section) is the OS security version. LABEL org.yubios.svn on the rootfs
+# stage carries the same value so yubiOS-upgrade refuses a downgrade before
+# staging it. yubiOS-rollback-check.service runs rollback-counter.sh check early:
+# without a PTA it logs YUBIOS_ROLLBACK_CHECK_SKIP; a downgrade fails the unit,
+# yubiOS-boot-health.service (Requires= via the .requires link) never blesses the
+# trial entry and the boot counter falls back. All TEE ioctls live in
+# tee-rollback-pta.py (stdlib python3).
+RUN chmod 0755 /usr/lib/yubiOS/tee-rollback-pta.py && \
+    { [ -z "$(tail -c1 /usr/lib/os-release)" ] || echo >> /usr/lib/os-release; } && \
+    sed -i '/^YUBIOS_SVN=/d' /usr/lib/os-release && \
+    printf 'YUBIOS_SVN=1\n' >> /usr/lib/os-release && \
+    test "$(grep -c '^YUBIOS_SVN=' /usr/lib/os-release)" -eq 1 && \
+    grep -qx 'YUBIOS_SVN=1' /usr/lib/os-release && \
+    PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 python3 /usr/lib/yubiOS/tee-rollback-pta.py --help > /dev/null && \
+    mkdir -p /usr/lib/systemd/system/multi-user.target.wants /usr/lib/systemd/system/yubiOS-boot-health.service.requires /usr/lib/systemd/system/boot-complete.target.requires && \
+    ln -sf ../yubiOS-rollback-check.service /usr/lib/systemd/system/multi-user.target.wants/yubiOS-rollback-check.service && \
+    ln -sf ../yubiOS-rollback-check.service /usr/lib/systemd/system/yubiOS-boot-health.service.requires/yubiOS-rollback-check.service && \
+    ln -sf ../yubiOS-rollback-check.service /usr/lib/systemd/system/boot-complete.target.requires/yubiOS-rollback-check.service && \
+    grep -qx 'ExecStart=/usr/lib/yubiOS/rollback-counter.sh check' /usr/lib/systemd/system/yubiOS-rollback-check.service && \
+    ! grep -Eq '^(Before|After|Requires|Wants|RequiredBy|WantedBy)=.*(gdm|display-manager)' /usr/lib/systemd/system/yubiOS-rollback-check.service
+
 # ── ADR-039: boot counting, health gate, panic reboot and hardware watchdog ──
 # COPY usr/ above lands the scripts, units, the systemd-bless-boot ESP drop-in and
 # system.conf.d/yubiOS-watchdog.conf; preset-all plus the static wants links above
@@ -607,6 +630,8 @@ FROM scratch AS rootfs
 # hadolint ignore=DL3067
 COPY --from=rootfs_sealed / /
 LABEL containers.bootc="1" ostree.bootable="true"
+# ADR-038: must equal YUBIOS_SVN in /usr/lib/os-release (yubiOS-upgrade SVN gate).
+LABEL org.yubios.svn="1"
 CMD ["/sbin/init"]
 
 # ── Sealed UKI boot path (bootc UKI install, ADR-032) ───────────────────────

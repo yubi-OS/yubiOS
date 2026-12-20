@@ -9,6 +9,9 @@ export PATH="$PATH:/usr/lib/systemd:/usr/local/sbin:/usr/local/bin:/usr/sbin:/us
 export YUBIOS_STATE_DIR="${YUBIOS_STATE_DIR:-/var/lib/yubiOS}"
 export YUBICOS_U2F_KEYS="${YUBIOS_U2F_KEYS_FILE:-${YUBICOS_U2F_KEYS:-/etc/yubico/u2f_keys}}"
 export YUBIOS_PIV_SLOT="${YUBIOS_PIV_SLOT:-9a}"   # PIV Authentication slot 9a for Secure Boot (ADR-002)
+# OMN-210: remember whether the CALLER set YUBIOS_PKCS11_LIB (CI SoftHSM, VM tests)
+# before the default below fills it in; yubiOS_pkcs11_env honours only that value.
+_YUBIOS_PKCS11_LIB_CALLER="${_YUBIOS_PKCS11_LIB_CALLER-${YUBIOS_PKCS11_LIB:-}}"
 export YUBIOS_PKCS11_LIB="${YUBIOS_PKCS11_LIB:-/usr/lib64/libykcs11.so}"
 # systemd-boot / U-Boot EFI loader GUID (LoaderDevicePartUUID, Boot Loader Interface)
 YUBIOS_LOADER_GUID="4a67b082-0a4c-41cf-b6c7-440b29bb8c4f"
@@ -439,6 +442,276 @@ yubiOS_cert_in_file() {
   [[ -n "$d" ]] || return 1
   v="$(od -An -tx1 -v "$2" | tr -d ' \n')"
   [[ "$v" == *"$d"* ]]
+}
+
+# ── OMN-210: PKCS#11 module and PIV slot 9a state machine ───────────────────
+
+# Point the OpenSSL pkcs11-provider (PKCS11_PROVIDER_MODULE) and pkcs11 engine /
+# pkcs11-tool (PKCS11_MODULE_PATH) at one module, so `-provider pkcs11` never falls
+# back to p11-kit-proxy (fvf52: "Could not find or decode private key" plus
+# "p11-kit: 'bound != NULL' not true at fixed1_C_CloseSession").
+# Order: $1, a YUBIOS_PKCS11_LIB the caller set, a pre-set PKCS11_PROVIDER_MODULE /
+# PKCS11_MODULE_PATH (CI SoftHSM keeps libsofthsm2.so; p11-kit-proxy is skipped),
+# then the libykcs11 search list (YUBIOS_PKCS11_SEARCH overrides it for tests).
+# Exports PKCS11_MODULE_PATH, PKCS11_PROVIDER_MODULE and YUBIOS_PKCS11_LIB.
+# Returns 1 when nothing usable exists and the caller named no module.
+yubiOS_pkcs11_env() {
+  local mod="" c
+  local -a cands=() search=()
+  [[ -n "${1:-}" ]] && cands+=("$1")
+  [[ -n "${_YUBIOS_PKCS11_LIB_CALLER:-}" ]] && cands+=("$_YUBIOS_PKCS11_LIB_CALLER")
+  for c in "${PKCS11_PROVIDER_MODULE:-}" "${PKCS11_MODULE_PATH:-}"; do
+    [[ -n "$c" ]] || continue
+    case "$(basename "$c")" in p11-kit-proxy.so*|p11-kit-client.so*) continue ;; esac
+    cands+=("$c")
+  done
+  if [[ -n "${YUBIOS_PKCS11_SEARCH:-}" ]]; then
+    read -ra search <<< "$YUBIOS_PKCS11_SEARCH"
+  else
+    search=(/usr/lib64/libykcs11.so /usr/lib64/libykcs11.so.2 /usr/lib/libykcs11.so
+      /usr/lib/aarch64-linux-gnu/libykcs11.so /usr/lib/aarch64-linux-gnu/libykcs11.so.2
+      /usr/lib/x86_64-linux-gnu/libykcs11.so /usr/lib/x86_64-linux-gnu/libykcs11.so.2
+      /usr/local/lib/libykcs11.so)
+  fi
+  cands+=(${search[@]+"${search[@]}"})
+  for c in "${cands[@]}"; do
+    if [[ -n "$c" && -e "$c" ]]; then mod="$c"; break; fi
+  done
+  # A module the caller named explicitly wins even when absent (hermetic tests).
+  [[ -n "$mod" ]] || mod="${1:-${_YUBIOS_PKCS11_LIB_CALLER:-}}"
+  [[ -n "$mod" ]] || return 1
+  export PKCS11_MODULE_PATH="$mod"
+  export PKCS11_PROVIDER_MODULE="$mod"
+  export YUBIOS_PKCS11_LIB="$mod"
+  return 0
+}
+
+# True when the active PKCS#11 module is SoftHSM (CI / VM token, no PIV applet).
+yubiOS_pkcs11_is_softhsm() {
+  case "$(basename "${PKCS11_PROVIDER_MODULE:-${YUBIOS_PKCS11_LIB:-}}")" in
+    *softhsm*) return 0 ;;
+  esac
+  return 1
+}
+
+# ykman with an optional --device <serial> prefix ($1 = serial or "").
+_yubiOS_ykman_dev() {
+  local s="$1"; shift
+  if [[ -n "$s" ]]; then ykman --device "$s" "$@"; else ykman "$@"; fi
+}
+
+# Public key PEM $1 is RSA-2048 (UEFI and the firmware ROTPK need RSA-2048).
+_yubiOS_pub_is_rsa2048() {
+  [[ -s "$1" ]] || return 1
+  openssl pkey -pubin -in "$1" -noout -text 2>/dev/null | grep '(2048 bit)' >/dev/null
+}
+
+# Certificate $1 parses, carries an RSA-2048 key and, when self-issued, its
+# signature verifies with its own public key (-check_ss_sig). A certificate
+# minted against a stale public key fails here, because the real slot key signed it.
+yubiOS_cert_selfsig_ok() {
+  local c="$1" subj iss pub
+  [[ -s "$c" ]] || return 1
+  openssl x509 -in "$c" -noout >/dev/null 2>&1 || return 1
+  pub="$(mktemp)"
+  if ! openssl x509 -in "$c" -noout -pubkey > "$pub" 2>/dev/null; then rm -f "$pub"; return 1; fi
+  if [[ -s "$pub" ]] && ! _yubiOS_pub_is_rsa2048 "$pub"; then rm -f "$pub"; return 1; fi
+  rm -f "$pub"
+  subj="$(openssl x509 -in "$c" -noout -subject -nameopt RFC2253 2>/dev/null | sed 's/^subject=[[:space:]]*//')"
+  iss="$(openssl x509 -in "$c" -noout -issuer -nameopt RFC2253 2>/dev/null | sed 's/^issuer=[[:space:]]*//')"
+  if [[ "$subj" == "$iss" ]]; then
+    openssl verify -no_check_time -check_ss_sig -CAfile "$c" "$c" >/dev/null 2>&1 || return 1
+  fi
+  return 0
+}
+
+# Gate for a freshly minted certificate $1: yubiOS_cert_selfsig_ok, plus (when
+# public key PEM $2 is given) the certificate key equals that key. An unreadable
+# fingerprint on either side is not a mismatch; the self-signature check decides.
+yubiOS_cert_gate() {
+  local c="$1" want="${2:-}" a b
+  yubiOS_cert_selfsig_ok "$c" || return 1
+  if [[ -n "$want" && -s "$want" ]]; then
+    a="$(_yubiOS_pub_fpr_crt "$c" || true)"
+    b="$(_yubiOS_pub_fpr_pem "$want" || true)"
+    if [[ -n "$a" && -n "$b" && "$a" != "$b" ]]; then return 1; fi
+  fi
+  return 0
+}
+
+# Slot 9a certificate of serial $1 ("" = the only key) exported to $2:
+# prints present | missing | unreadable (ykman failed for another reason).
+_yubiOS_slot9a_cert_fetch() {
+  local s="$1" out="$2" msg rc=0
+  rm -f "$out"
+  msg="$(_yubiOS_ykman_dev "$s" piv certificates export 9a "$out" 2>&1)" || rc=$?
+  if [[ "$rc" -eq 0 ]]; then
+    [[ -s "$out" ]] && { echo present; return 0; }
+    echo missing; return 0
+  fi
+  if printf '%s\n' "$msg" | grep -Eiq 'no certificate|certificate not found|is empty|no data'; then
+    echo missing
+  else
+    echo unreadable
+  fi
+}
+
+# True slot 9a public key of serial $1, never taken from the slot certificate.
+# Writes PEM $2 and prints the source: metadata (fw >= 5.3, ykman piv keys info
+# answers, so keys export reads GET METADATA) or attest (fw >= 4.3, on-device
+# generated key). Prints "empty" when metadata says the slot holds no key and
+# "alg:<ALG>" for a non RSA-2048 metadata algorithm. Returns 1 when unknown.
+yubiOS_slot9a_true_pub() {
+  local s="$1" out="$2" info="" alg="" att
+  command -v ykman >/dev/null 2>&1 || return 1
+  rm -f "$out"
+  if info="$(_yubiOS_ykman_dev "$s" piv keys info 9a 2>&1)"; then
+    alg="$(printf '%s\n' "$info" | sed -nE 's/^[[:space:]]*Algorithm:[[:space:]]*([A-Za-z0-9_]+).*/\1/p' | head -n1)"
+    if [[ -n "$alg" ]]; then
+      alg="$(printf '%s' "$alg" | tr '[:lower:]' '[:upper:]')"
+      if [[ "$alg" != RSA2048 ]]; then echo "alg:$alg"; return 0; fi
+      if _yubiOS_ykman_dev "$s" piv keys export 9a "$out" >/dev/null 2>&1 && [[ -s "$out" ]]; then
+        echo metadata; return 0
+      fi
+    fi
+  elif printf '%s\n' "$info" | grep -Eiq 'no key|is empty|not stored|no private key'; then
+    echo empty; return 0
+  fi
+  att="$(mktemp)"
+  if _yubiOS_ykman_dev "$s" piv keys attest 9a "$att" >/dev/null 2>&1 && [[ -s "$att" ]] \
+     && openssl x509 -in "$att" -noout -pubkey > "$out" 2>/dev/null && [[ -s "$out" ]]; then
+    rm -f "$att"
+    echo attest; return 0
+  fi
+  rm -f "$att" "$out"
+  return 1
+}
+
+# Classify PIV slot 9a of serial $1 ("" = the only key). Read-only (no PIN, no
+# touch). Prints one of: ok | no-key | no-cert | bad-cert | mismatch | wrong-alg | unknown
+#   no-key    : metadata says empty, or no key, attestation or certificate is readable
+#   wrong-alg : the key (or its certificate) is not RSA-2048
+#   no-cert   : a key, but no certificate object in the slot
+#   bad-cert  : the certificate does not parse or fails its own self-signature
+#   mismatch  : the certificate key differs from the true key (metadata/attest)
+#   unknown   : imported key on fw < 5.3, or ykman could not read the certificate
+# With $2 (a directory) the evidence is kept there: true.pem or export.pem,
+# cert.pem and source (metadata | attest | export | none).
+yubiOS_slot9a_state() {
+  local s="${1:-}" keep="${2:-}" t src="" cst st="" a b have_export=0
+  command -v ykman >/dev/null 2>&1 || { echo unknown; return 0; }
+  t="$(mktemp -d)"
+  src="$(yubiOS_slot9a_true_pub "$s" "$t/true.pem" || true)"
+  case "$src" in
+    empty) st=no-key ;;
+    alg:*) st=wrong-alg ;;
+    metadata|attest) _yubiOS_pub_is_rsa2048 "$t/true.pem" || st=wrong-alg ;;
+    *) src="" ;;
+  esac
+  if [[ -z "$st" ]]; then
+    cst="$(_yubiOS_slot9a_cert_fetch "$s" "$t/cert.pem")"
+    if [[ "$cst" == present ]] && ! yubiOS_cert_selfsig_ok "$t/cert.pem"; then
+      # Parses with an RSA-2048 key but fails the self-signature: bad-cert.
+      # Parses with another algorithm: wrong-alg.
+      if openssl x509 -in "$t/cert.pem" -noout -pubkey > "$t/cpub.pem" 2>/dev/null \
+         && [[ -s "$t/cpub.pem" ]] && ! _yubiOS_pub_is_rsa2048 "$t/cpub.pem"; then
+        cst=wrong-alg
+      else
+        cst=bad
+      fi
+    fi
+    if [[ -n "$src" ]]; then
+      case "$cst" in
+        missing) st=no-cert ;;
+        bad) st=bad-cert ;;
+        wrong-alg) st=wrong-alg ;;
+        unreadable) st=unknown ;;
+        present)
+          a="$(_yubiOS_pub_fpr_crt "$t/cert.pem" || true)"
+          b="$(_yubiOS_pub_fpr_pem "$t/true.pem" || true)"
+          if [[ -n "$a" && -n "$b" && "$a" != "$b" ]]; then st=mismatch; else st=ok; fi ;;
+      esac
+    else
+      if _yubiOS_ykman_dev "$s" piv keys export 9a "$t/export.pem" >/dev/null 2>&1 && [[ -s "$t/export.pem" ]]; then
+        have_export=1
+        src="export"
+      fi
+      case "$cst" in
+        missing|unreadable)
+          if [[ "$have_export" == 1 ]]; then
+            if ! _yubiOS_pub_is_rsa2048 "$t/export.pem"; then st=wrong-alg
+            elif [[ "$cst" == missing ]]; then st=no-cert
+            else st=unknown
+            fi
+          else
+            st=no-key
+          fi ;;
+        bad) st=bad-cert ;;
+        wrong-alg) st=wrong-alg ;;
+        present) st=unknown ;;
+      esac
+    fi
+  fi
+  if [[ -n "$keep" ]]; then
+    mkdir -p "$keep"
+    rm -f "$keep/true.pem" "$keep/export.pem" "$keep/cert.pem"
+    [[ -s "$t/true.pem" ]] && cp -f "$t/true.pem" "$keep/true.pem"
+    [[ -s "$t/export.pem" ]] && cp -f "$t/export.pem" "$keep/export.pem"
+    [[ -s "$t/cert.pem" ]] && cp -f "$t/cert.pem" "$keep/cert.pem"
+    printf '%s\n' "${src:-none}" > "$keep/source"
+  fi
+  rm -rf "$t"
+  printf '%s\n' "${st:-unknown}"
+}
+
+# Overwrite decision for state $1 under policy $2 (auto | force | never):
+#   reuse     keep the key and certificate (ok)
+#   probe     keep it, but the caller must prove it with a PKCS#11 mint + gate (unknown)
+#   overwrite regenerate key + on-card certificate (callers still apply their hard guards)
+#   refuse    malformed slot and --no-overwrite-9a
+yubiOS_slot9a_decide() {
+  local st="$1" pol="${2:-auto}"
+  case "$pol" in
+    force) echo overwrite; return 0 ;;
+  esac
+  case "$st" in
+    ok) echo reuse ;;
+    unknown) echo probe ;;
+    no-key|no-cert|bad-cert|mismatch|wrong-alg)
+      if [[ "$pol" == never ]]; then echo refuse; else echo overwrite; fi ;;
+    *) echo probe ;;
+  esac
+}
+
+# Firmware 5.2.6-safe provisioning of slot 9a on serial $1 ("" = the only key):
+#   1. ykman piv keys generate -a RSA2048 (pin/touch policy $4/$5, default ALWAYS)
+#   2. ykman piv certificates generate -s "CN=$2": a self-signed certificate written
+#      INTO slot 9a, so libykcs11 finds the key on firmware < 5.3 too
+#   3. export that certificate to $3 and gate it (RSA-2048, key match, -check_ss_sig)
+# YUBIOS_PIV_MGM_KEY / YUBIOS_PIV_PIN (optional) are passed as -m / -P; without them
+# ykman asks for the management key, the PIN and the touch itself.
+yubiOS_slot9a_provision() {
+  local s="$1" cn="$2" out="$3" pinp="${4:-ALWAYS}" touchp="${5:-ALWAYS}" days="${YUBIOS_SLOT9A_DAYS:-1826}" pub
+  local -a m=() p=()
+  [[ -n "${YUBIOS_PIV_MGM_KEY:-}" ]] && m=(-m "$YUBIOS_PIV_MGM_KEY")
+  [[ -n "${YUBIOS_PIV_PIN:-}" ]] && p=(-P "$YUBIOS_PIV_PIN")
+  pub="$(mktemp)"
+  _yubiOS_ykman_dev "$s" piv keys generate ${m[@]+"${m[@]}"} ${p[@]+"${p[@]}"} -a RSA2048 \
+    --pin-policy "$pinp" --touch-policy "$touchp" 9a "$pub" || { rm -f "$pub"; return 1; }
+  _yubiOS_pub_is_rsa2048 "$pub" || { rm -f "$pub"; yubiOS_warn "slot 9a: generated key is not RSA-2048"; return 1; }
+  _yubiOS_ykman_dev "$s" piv certificates generate ${m[@]+"${m[@]}"} ${p[@]+"${p[@]}"} \
+    -s "CN=$cn" -d "$days" 9a "$pub" || { rm -f "$pub"; return 1; }
+  rm -f "$out"
+  _yubiOS_ykman_dev "$s" piv certificates export 9a "$out" >/dev/null 2>&1 \
+    || { rm -f "$pub"; yubiOS_warn "slot 9a: the on-card certificate cannot be exported"; return 1; }
+  if ! yubiOS_cert_gate "$out" "$pub"; then
+    rm -f "$pub"
+    yubiOS_warn "slot 9a: the on-card certificate does not verify against the new key"
+    return 1
+  fi
+  if [[ -n "${YUBIOS_SLOT9A_PUB_OUT:-}" ]]; then cp -f "$pub" "$YUBIOS_SLOT9A_PUB_OUT"; fi
+  rm -f "$pub"
+  return 0
 }
 
 # :dev images ship root autologin on the serial getty and boot with plymouth off;
