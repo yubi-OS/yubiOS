@@ -1,0 +1,242 @@
+[
+  {
+    "term": "AssessAction",
+    "D_complete": false,
+    "E_complete": false,
+    "missing": "Opinion formation is absent.",
+    "text_sha256": [
+      "67a2fe12ef649b7d02ad88197d1fd0e633f817a02a8e19228778a192fafddffc",
+      "edfbcce18e97760bdc936ceefa316e702154846c30de18450ce5b1efaf6401c9"
+    ]
+  },
+  {
+    "term": "DefinedTermSet",
+    "D_complete": false,
+    "E_complete": false,
+    "missing": "No collection of defined terms.",
+    "text_sha256": [
+      "8e801c2d1e705fb3a1aae802f1322d99381150847c2ead427ba725b84c4920d2",
+      "58fecba7bb0e09c8a3f38d96a0fe09ed5bea4610f912996c14ecce7634f4ddb7"
+    ]
+  },
+  {
+    "term": "ITNonprofitType",
+    "D_complete": false,
+    "E_complete": false,
+    "missing": "Italian origin is missing.",
+    "text_sha256": [
+      "f93a16db0b0a8ed527c151c026861a1feef93be79308f5c35766b1f0dd4064c9",
+      "2de3714f0c0c65bee2f625f56219d8f01e9cb4745dcddcd816a19201ea1f14a2"
+    ]
+  },
+  {
+    "term": "MeasurementMethodEnum",
+    "D_complete": false,
+    "E_complete": false,
+    "missing": "No measurement method.",
+    "text_sha256": [
+      "773e109caafab12c198f6071eed8c5697c306349f1b0b298cee98dccce1bd7d7",
+      "e013015477ae25683ca9114406def94106270581ae7973e8a8f1fad3946ca825"
+    ]
+  },
+  {
+    "term": "Quiz",
+    "D_complete": false,
+    "E_complete": false,
+    "missing": "No assessment of ability or knowledge.",
+    "text_sha256": [
+      "aaade09c809ac1c7ced3321685201b488ba040b8b272b7c0c1091fa7f3cb9763",
+      "6a75bada38b51efa7369f32c9ac6870e9deec1bb5f32a6a08fa67262b801ca4f"
+    ]
+  },
+  {
+    "term": "BuyAction",
+    "D_complete": false,
+    "E_complete": false,
+    "missing": "No payment to a seller in return for goods or services.",
+    "text_sha256": [
+      "e749172bd950cced63aa631b50c06fc3496bf07c47cc5dfc0170f8a258d5629a",
+      "98219fecda3f589393aaddc9ed4a1f7d83fe1db3dab4e34f279c9f748b99d923"
+    ]
+  },
+  {
+    "term": "TextObject",
+    "D_complete": false,
+    "E_complete": false,
+    "missing": "No statement of text content.",
+    "text_sha256": [
+      "e9f072281f506f7e94251a49737cdd628607e1b05363225d636229b2eed9832a",
+      "21eda53a42cb2f177b4c510240677f63e182815d62cd27bb2f186a30bf4e6bbb"
+    ]
+  },
+  {
+    "term": "PodcastSeries",
+    "D_complete": false,
+    "E_complete": false,
+    "missing": "No downloadable episodic series.",
+    "text_sha256": [
+      "069288462140145583a10aa1e31cbce7fc42faee760a460f424571b987ef32ff",
+      "6539b337284c4838c21d930171ae994788c4e3624809d420cb40c7d8496dfe04"
+    ]
+  },
+  {
+    "term": "OnlineBusiness",
+    "D_complete": false,
+    "E_complete": false,
+    "missing": "No business operating online.",
+    "text_sha256": [
+      "e7b9ddbe5b19336a48283eeb660f2875cf51c0942c11b29bab91799b37923c92",
+      "b6f7c012dae8c5f8f4139dee70c8fc6441b214f741e7edf177c6753f5409aa64"
+    ]
+  },
+  {
+    "term": "ItemAvailability",
+    "D_complete": false,
+    "E_complete": false,
+    "missing": "No link between product and availability.",
+    "text_sha256": [
+      "c3edd3e868018776b988c3f4b3e7e483cf592c09d1516e7b124b9d7fe94af6c3",
+      "300d0df8390628fc73f827825bbf8d2d700e8a0d31fe08532d149b519a991a03"
+    ]
+  },
+  {
+    "term": "ReviewNewsArticle",
+    "D_complete": false,
+    "E_complete": false,
+    "missing": "No professional assessment attributed to a critic.",
+    "text_sha256": [
+      "9c228da256a9a8a849dadaa18e2d2fc217c643bb589dcc5b70f12dd84a925785",
+      "4b118f1d5f15df3573101e71883bf0eba81b46c72e6bf68f70625d180ff95a36"
+    ]
+  },
+  {
+    "term": "TakeAction",
+    "D_complete": false,
+    "E_complete": false,
+    "missing": "No coherent acquisition of ownership from a source.",
+    "text_sha256": [
+      "7f16cb0df422b3dc37ee0767229f31aa02794e804ed0b18b403608f22f0cc29b",
+      "85e368f23a6e434c9bec361bb13f28439d0da888211ad5831789665cb4fd101b"
+    ]
+  },
+  {
+    "term": "DonateAction",
+    "D_complete": false,
+    "E_complete": false,
+    "missing": "No explicit absence of compensation.",
+    "text_sha256": [
+      "1fec4180252ff107007e6c2bec2046653254c9627ab6df5f2ddb1eb7e270c6c7",
+      "5c055a732c26029e70f88e6d76aab3938cbaf0fd35d0df4efb69433990d7108b"
+    ]
+  },
+  {
+    "term": "LegislationObject",
+    "D_complete": false,
+    "E_complete": false,
+    "missing": "No file containing legislation.",
+    "text_sha256": [
+      "08a0e91a7e77c71fd6b9cd46519e927a425b2878f49ab7a65f1c72e2d238fb45",
+      "0faf8dab0cc0fb5d98b6d8af182faa3b47d6325a9983ede1f37aed3300cb83ae"
+    ]
+  },
+  {
+    "term": "OrganizeAction",
+    "D_complete": false,
+    "E_complete": false,
+    "missing": "No management or supervision.",
+    "text_sha256": [
+      "6c106596dcaa0098877ff2333ab16ce7e202ccd23c6736dc056c97f39a5517ff",
+      "85998150b0237531037820cacac5e3e081d1cb553654f55972c39e7ecf581b64"
+    ]
+  },
+  {
+    "term": "Offer",
+    "D_complete": false,
+    "E_complete": false,
+    "missing": "No proposed transfer of rights or provision of a service.",
+    "text_sha256": [
+      "a7f96ab9447f1ef08dd6ecc1b36951eefb6eb8284c387c2a7eed93c7502d56b0",
+      "160181be24a07baed9b4eb777f4861dd4e6c70a2b30c6acc4cd33d1bbee038ba"
+    ]
+  },
+  {
+    "term": "ItemList",
+    "D_complete": false,
+    "E_complete": false,
+    "missing": "No list composed of items.",
+    "text_sha256": [
+      "0c64f68681ffccd7ee8980349d43a17ba9df618e0544812fdab37a4c0d150dbe",
+      "e59980b1c36f017314533e0412be3bacf3c19aeb8c387ff2f2101230c0698157"
+    ]
+  },
+  {
+    "term": "AgreeAction",
+    "D_complete": false,
+    "E_complete": false,
+    "missing": "The outputs mention disagreement.",
+    "text_sha256": [
+      "0db019f8b62bb28d79d83858fba2f6993e8eb004b2e9d901a870a87298c85987",
+      "1d3b9d3d69dc6a168b8f208b457f1e637348a9d5bbaea85d6e1637cf7568b19d"
+    ]
+  },
+  {
+    "term": "FoodEstablishmentReservation",
+    "D_complete": false,
+    "E_complete": false,
+    "missing": "No dining reservation.",
+    "text_sha256": [
+      "10de01e411e4ee697b5075aa2c01fca28cc309c1ec8f01b8e834d285a731cd32",
+      "58bc46cb30622bdd813f4e160e67927ca712770f1b9fe4edea48fdb8e1306b88"
+    ]
+  },
+  {
+    "term": "DigitalDocumentPermissionType",
+    "D_complete": false,
+    "E_complete": false,
+    "missing": "No permission to access a digital document.",
+    "text_sha256": [
+      "d83a73cd750e6607bcd46b9a53b1ab380797df4dabcd71d419ae5c25c4b9ce43",
+      "3340ab7d8cdeec8ba9023abb5a09cea4e1f4db7b10ce896ff6524410e56f8faf"
+    ]
+  },
+  {
+    "term": "MiddleSchool",
+    "D_complete": false,
+    "E_complete": false,
+    "missing": "No school or middle grades.",
+    "text_sha256": [
+      "1ffb1aa4dcf19574ef5c5e0d45e202439540a43d1cea0a93aed6907b86b98ea5",
+      "d500283c5e634182f612265cf4f8ac8a1a399e980f6607f91f2c782ac10b3e43"
+    ]
+  },
+  {
+    "term": "QualitativeValue",
+    "D_complete": false,
+    "E_complete": false,
+    "missing": "No predefined category bound to a product characteristic.",
+    "text_sha256": [
+      "4bf6cdc6ee04ccd76d327e184c993a1fc6c08ba4e8ca8f5b25c8d2f0b70575dc",
+      "4bd5c0126ee251e9ba50ddfb6b501b9a17a217a806b02a822764dc5961c35782"
+    ]
+  },
+  {
+    "term": "Newspaper",
+    "D_complete": false,
+    "E_complete": false,
+    "missing": "No publication providing information relevant to a region or audience.",
+    "text_sha256": [
+      "6d9c758ef1185adb2997e9b10b0f75aea9845010e7fd18d0358eddfe6ae0f1ae",
+      "3fa2b221c6abf58d9daee7669517668a6033a9f0b656b08568ce471c32496a4f"
+    ]
+  },
+  {
+    "term": "IgnoreAction",
+    "D_complete": false,
+    "E_complete": false,
+    "missing": "No deliberate disregard.",
+    "text_sha256": [
+      "0342430f1e6afdee5df8a15b370612a37dab07c91f77a275fe7a12826f69f1bc",
+      "b41b74b3b583d326be318d6f4e4abc76f7a2fc02bead88dc1c6e88881030705a"
+    ]
+  }
+]
