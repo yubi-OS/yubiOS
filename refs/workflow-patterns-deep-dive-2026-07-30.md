@@ -13,7 +13,7 @@ container:
   credentials:
     username: 0mniteck42
     password: ${{ secrets.DOCKER }}
-  image: docker://dhi.io/debian-base@sha256:7771fbda3978473c89a37d7da1b04adb4cb7699a2c1dc2edd0817aa47855725b
+  image: docker://dhi.io/debian-base@sha256:c821d6a33d76d26c844209ba38b2e014b8a48224f1511d573639c48f47186d6e
 ```
 `ci_test_sealed-uki-vm.yml` (Jenny current focus, PR #155) lacks this block entirely — that is the security architecture gap driving the v2/v3/v4 fix series on `sealed-uki-vm-lane-v2`.
 
@@ -47,7 +47,7 @@ container:
   credentials:
     username: 0mniteck42
     password: ${{ secrets.DOCKER }}
-  image: docker://dhi.io/debian-base@sha256:7771fbda3978473c89a37d7da1b04adb4cb7699a2c1dc2edd0817aa47855725b
+  image: docker://dhi.io/debian-base@sha256:c821d6a33d76d26c844209ba38b2e014b8a48224f1511d573639c48f47186d6e
 ```
 
 **dind usage in 14 jobs:**
