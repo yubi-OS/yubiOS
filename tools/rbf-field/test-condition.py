@@ -45,3 +45,40 @@ with torch.inference_mode():
             best = verify(c, data, blocks)
             assert all(any(torch.equal(a, b) for b in options) for a, options in zip(best, blocks))
 print("Q39 mask, memory, channel, profile and verification tests passed")
+
+import condition as study
+import json
+import sys
+
+for multi in (False, True):
+    torch.testing.assert_close(
+        f.from_readings(k, multi), f.encode(x[q[:2]], multi, True), atol=1e-5, rtol=1e-5
+    )
+for bad in [np.zeros((1, 64)), np.ones((1, 64)) * 2, np.ones((1, 63))]:
+    try:
+        f.from_readings(bad)
+        raise AssertionError("bad profile accepted")
+    except ValueError:
+        pass
+with torch.inference_mode():
+    # For every slot, vary answers and prove the verifier ignores text beyond EOS.
+    data = f.encode(x[q[:2]], True)
+    proposals = torch.tensor([[[1, 4, 5, 6, 7, 2, 9, 8, 7], [1, 4, 5, 6, 7, 2, 5, 6, 8]]] * 2)
+    assert torch.equal(verify(c, data, proposals), proposals[:, 0])
+    for name in sys.argv[1:] or ["A", "An", "B", "Bn", "C", "Cn", "D", "Dn", "E", "En"]:
+        reader = Reader(study.ARCHIVE, name)
+        profile = reader.profile(x[q[0]])
+        assert reader.from_profile(profile) == reader(x[q[:1]], True)[0]
+        try:
+            reader.from_profile(dict(profile, frame="mismatch"))
+            raise AssertionError("wrong frame accepted")
+        except ValueError:
+            pass
+        expected = json.loads((study.ARCHIVE / (name + ".json")).read_text())
+        if name == "A":
+            saved = json.loads((study.ROOT / "width/width-ambient.json").read_text())
+            assert [t["text"] for t in saved] == expected["direct"]["field"]
+        # Same batch shape as the locked run.
+        texts = reader(x[q[:32]])
+        assert texts == expected["direct"]["field"][:32], name
+        print(name, "checkpoint and RBF profile OK", flush=True)
