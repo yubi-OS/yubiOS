@@ -10,8 +10,8 @@
 # single source of identity (no tag+digest ambiguity for Build Policy/tooling).
 # 45, verified live 2026-12-14: quay.io :45 resolves to this OCI index (HTTP 200); the
 # previous pin sha256:9d63be4f... was rotated off :45 and garbage-collected (HTTP 404).
-# quay.io/fedora/fedora-bootc:45 (org.opencontainers.image.version=45.20261217.0)
-FROM docker.io/0mniteck/build-cache@sha256:764079a45f3d014ff08d9b42dc7a1d1ad257a2600b6b3cd9c3f2d208c4e54151 AS rootfs_prep
+# quay.io/fedora/fedora-bootc:45 (org.opencontainers.image.version=45.20261221.0)
+FROM docker.io/0mniteck/build-cache@sha256:ff2d28f313020e85ccededc1f601a5350a18ab319c9f535d59af06490584c633 AS rootfs_prep
 
 # BuildKit also consumes this special argument for OCI timestamps. Declaring it
 # makes the same canonical epoch visible to package/build tools in RUN steps.
