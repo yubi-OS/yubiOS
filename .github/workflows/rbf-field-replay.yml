@@ -40,6 +40,7 @@ on:
       - 'papers/data/rbf-field/reliability/**'
       - 'papers/data/rbf-field/quaternary/**'
       - 'papers/data/rbf-field/alphabet/**'
+      - 'papers/data/rbf-field/conditioning/**'
       - 'papers/data/rbf-field/MATH.md'
       - 'papers/data/rbf-field/ratios-review/checkpoint/**'
 permissions:
@@ -358,3 +359,29 @@ jobs:
           git diff --exit-code -- papers/data/rbf-field/alphabet
           node tools/rbf-field/alphabet-sensitivity.mjs check
           node tools/rbf-field/alphabet-score.mjs check
+  conditioning:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify Q39 generation and score archived Cloudflare returns offline
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y python3-numpy python3-scipy python3-openpyxl python3-torch
+          (cd papers/data/rbf-field/conditioning && sha256sum -c SHA256SUMS)
+          /usr/bin/python3 tools/rbf-field/test-condition.py
+          /usr/bin/python3 tools/rbf-field/condition-score.py check
+          /usr/bin/python3 tools/rbf-field/condition-review.py "$RUNNER_TEMP/Q39-review.html"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Q39-decoder-review
+          path: ${{ runner.temp }}/Q39-review.html
+          if-no-files-found: error
+          retention-days: 30
