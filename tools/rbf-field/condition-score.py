@@ -8,7 +8,6 @@ import json
 import lzma
 import re
 import tempfile
-from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -17,7 +16,7 @@ from scipy.spatial.distance import pdist
 
 import condition as c
 import reciprocal as ratio
-from full_circle import centers, normalize, project, readout
+from full_circle import centers, readout
 
 signed = importlib.import_module("signed-reciprocal")
 workbook = importlib.import_module("ratio-calibration")
@@ -234,7 +233,8 @@ if __name__ == "__main__":
     p.add_argument("mode", choices=["score", "check", "pack"])
     p.add_argument("--out", type=Path, default=c.ARCHIVE)
     p.add_argument("--work", type=Path)
-    p.add_argument("--arms", nargs="+", default=ARMS)
+    p.add_argument("--bank", type=Path, default=c.ARCHIVE)
+    p.add_argument("--arms", nargs="+", choices=ARMS, default=ARMS)
     args = p.parse_args()
     if args.mode == "pack":
         for arm in args.arms:
@@ -249,7 +249,7 @@ if __name__ == "__main__":
                     lzma.compress(stream.getvalue(), preset=3)
                 )
     else:
-        values = measure(c.ARCHIVE, args.arms)
+        values = measure(args.bank, args.arms)
         if args.mode == "check":
             for key, actual in zip(["results", "orientation"], values):
                 compare(json.loads((c.ARCHIVE / (key + ".json")).read_text()), actual)
