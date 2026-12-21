@@ -1,6 +1,9 @@
 import importlib
 import json
 import unittest
+import hashlib
+from pathlib import Path
+import tempfile
 
 import numpy as np
 import torch
@@ -80,6 +83,50 @@ class TestGrounded(unittest.TestCase):
             a = r.scores([self.v], lines, self.card["concepts"])
             b = r.scores([self.v], lines[::-1], self.card["concepts"][::-1])
             np.testing.assert_allclose(a, b[:, ::-1])
+
+    def test_reversal_audit(self):
+        r = self.readers[1]
+        ev = run.example()["evidence"]
+        texts = [
+            r.respond(self.v, dict(ev, a=a, b=b))["text"] for a, b in [(1, 8), (8, 1)]
+        ]
+        saved = run.read(g.DATA / "counter-receipt.json")["texts"]
+        raw = (g.DATA / "counter.f32").read_bytes()
+        subset = b"".join(
+            raw[i * 4096 : (i + 1) * 4096] for i in map(saved.index, texts)
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / "audit.f32").write_bytes(subset)
+            (folder / "audit-receipt.json").write_text(
+                json.dumps(
+                    dict(
+                        model="@cf/baai/bge-m3",
+                        texts=texts,
+                        shape=[2, 1024],
+                        sha256=hashlib.sha256(subset).hexdigest(),
+                    )
+                )
+            )
+            outcome = g.audit_return(r.reader.frame, *texts, folder)
+            expected = run.read(g.DATA / "reversal-results.json")["E"]["original"]
+            for name, v in outcome.items():
+                self.assertTrue(v["agrees"])
+                self.assertAlmostEqual(
+                    v["corrected"], expected[name]["corrected_margins"][0]
+                )
+            with self.assertRaises(ValueError):
+                g.audit_return(r.reader.frame, *texts[::-1], folder)
+
+    def test_roles(self):
+        r = self.readers[0]
+        for x, y in [("Alex", "Jordan"), ("Jordan", "Alex")]:
+            z = r.respond(self.v, dict(self.source, actor=x, verb="pays", patient=y))
+            self.assertIn(z["text"], [f"{x} pays {y}.", f"{y} is paid by {x}."])
+            self.assertEqual(z["facts"]["actor"], x)
+        for x, y in [("Alex", "alex"), ("Alex.", "Jordan")]:
+            with self.assertRaises(ValueError):
+                g.action(x, "pays", y)
 
     def test_pinned_example(self):
         self.assertEqual(run.example(), run.read(g.DATA / "example.json"))

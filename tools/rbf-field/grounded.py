@@ -3,6 +3,7 @@
 import argparse
 from fractions import Fraction
 import hashlib
+import importlib
 import json
 from pathlib import Path
 import re
@@ -84,6 +85,64 @@ def comparisons(a, b):
     return lines
 
 
+PARTICIPLES = dict(
+    pays="paid",
+    teaches="taught",
+    follows="followed",
+    employs="employed",
+    helps="helped",
+    calls="called",
+    visits="visited",
+    interviews="interviewed",
+    thanks="thanked",
+    advises="advised",
+    invites="invited",
+    supervises="supervised",
+)
+
+
+def action(actor, verb, patient):
+    if not all(
+        isinstance(s, str) and re.fullmatch("[A-Za-z][-A-Za-z']{0,63}", s)
+        for s in (actor, patient)
+    ):
+        raise ValueError("expected two single names")
+    if (
+        actor.casefold() == patient.casefold()
+        or not isinstance(verb, str)
+        or verb not in PARTICIPLES
+    ):
+        raise ValueError("require distinct roles and a supported verb")
+    return [
+        f"{actor} {verb} {patient}.",
+        f"{patient} is {PARTICIPLES[verb]} by {actor}.",
+    ]
+
+
+def audit_return(frame, observed, reversed_text, returned):
+    """Use the frozen Q16 references. This audit never overwrites the exact output."""
+    from reciprocal import DATA as root, load_bank
+
+    signed = importlib.import_module("signed-reciprocal")
+    cases = json.loads((root / "input.json").read_text())
+    prompts = [case[k] for k in ("reference", "probe") for case in cases]
+    anchors = load_bank(root / "signed", "source", prompts)[:6]
+    banks = load_bank(returned, "audit", [observed, reversed_text])
+    result = {}
+    for key, fn in (("native", lambda a: a), ("powered", frame.chart)):
+        z = fn(anchors)
+        raw, rev = signed.side_scores(fn(banks), z[:3], z[3:])
+        corrected = float((raw - rev) / 2)
+        sign = int(signed.signs(np.array([corrected]))[0])
+        result[key] = dict(
+            raw=float(raw),
+            counterfactual=float(rev),
+            corrected=corrected,
+            agrees=sign == direction(observed),
+        )
+    return result
+
+
 class Grounded:
     def __init__(self, arm):
         if arm not in ("D", "E"):
@@ -143,11 +202,20 @@ class Grounded:
         ):
             raise ValueError("unbound evidence or missing source")
         keys = evidence.keys() - {"source", "vector_sha256"}
+        facts = {}
         if keys == {"a", "b"}:
             a, b = map(amount, (evidence["a"], evidence["b"]))
             lines = comparisons(a, b)
             concepts = [str(a), str(b)]
             status = "derived"
+            facts = dict(
+                a=str(a), b=str(b), b_over_a=str(b / a), sign=int(b > a) - int(b < a)
+            )
+        elif keys == {"actor", "verb", "patient"}:
+            facts = {key: evidence[key] for key in ("actor", "verb", "patient")}
+            lines = action(**facts)
+            concepts = list(facts.values())
+            status = "supplied"
         elif keys in ({"concepts", "templates"}, {"concepts", "templates", "verified"}):
             concepts = evidence["concepts"]
             lines = expand(concepts, evidence["templates"])
@@ -156,6 +224,7 @@ class Grounded:
                 return dict(status="abstain", reason="relationship unverified")
             if type(k) != int or k not in (0, 1):
                 raise ValueError("require exactly one verified relation")
+            facts = dict(concepts=concepts, verified_template=evidence["templates"][k])
             lines = [lines[k]]
             status = "supplied"
         else:
@@ -164,6 +233,7 @@ class Grounded:
         known, missing = self.memory(concepts)
         return dict(
             status=status,
+            facts=facts,
             arm=self.arm,
             source=evidence["source"],
             vector_sha256=digest,
@@ -185,6 +255,16 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("arm", choices=["D", "E"])
     p.add_argument("request", type=Path)
+    p.add_argument(
+        "--counterfactual",
+        action="store_true",
+        help="also emit the reversed amount text for audit",
+    )
+    p.add_argument(
+        "--returns",
+        type=Path,
+        help="directory containing audit.f32 and audit-receipt.json",
+    )
     args = p.parse_args()
     torch.set_num_threads(1)
     try:
@@ -195,10 +275,18 @@ if __name__ == "__main__":
             or q.keys() - {"vector", "evidence"}
         ):
             raise ValueError("expected vector and optional evidence")
-        print(
-            json.dumps(
-                Grounded(args.arm).respond(q["vector"], q.get("evidence")), indent=2
-            )
-        )
-    except (TypeError, ValueError, OverflowError) as exc:
+        reader = Grounded(args.arm)
+        ev = q.get("evidence")
+        result = reader.respond(q["vector"], ev)
+        if args.counterfactual or args.returns:
+            if result["status"] != "derived":
+                raise ValueError("counterfactual audit needs verified amounts")
+            alt = reader.respond(q["vector"], dict(ev, a=ev["b"], b=ev["a"]))["text"]
+            result["counterfactual_only"] = alt
+            if args.returns:
+                result["audit"] = audit_return(
+                    reader.reader.frame, result["text"], alt, args.returns
+                )
+        print(json.dumps(result, indent=2))
+    except (TypeError, ValueError, OverflowError, OSError) as exc:
         p.error(str(exc))

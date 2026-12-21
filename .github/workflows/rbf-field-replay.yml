@@ -41,6 +41,7 @@ on:
       - 'papers/data/rbf-field/quaternary/**'
       - 'papers/data/rbf-field/alphabet/**'
       - 'papers/data/rbf-field/conditioning/**'
+      - 'papers/data/rbf-field/grounded/**'
       - 'papers/data/rbf-field/MATH.md'
       - 'papers/data/rbf-field/ratios-review/checkpoint/**'
 permissions:
@@ -379,6 +380,15 @@ jobs:
           /usr/bin/python3 tools/rbf-field/test-condition.py
           /usr/bin/python3 tools/rbf-field/condition-score.py check
           /usr/bin/python3 tools/rbf-field/condition-review.py "$RUNNER_TEMP/Q39-review.html"
+      - name: Replay Q40 evidence, role and signed reversal checks offline
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd papers/data/rbf-field/grounded && sha256sum -c SHA256SUMS)
+          /usr/bin/python3 tools/rbf-field/test-grounded.py
+          /usr/bin/python3 tools/rbf-field/grounded-score.py replay
+          /usr/bin/python3 tools/rbf-field/grounded-reverse.py replay
+          /usr/bin/python3 tools/rbf-field/grounded-roles.py check
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: Q39-decoder-review
