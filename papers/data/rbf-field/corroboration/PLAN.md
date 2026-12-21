@@ -1,0 +1,23 @@
+# Q42 · Which independent checks justify a decision?
+
+Starting point [Q41](../relations/REPORT.md) at 4164ce8298e8d066a81d248870ba5e08f659f62b. Freeze the policies and their outputs before joining outcomes. Keep two different questions separate.
+
+## A. Recorded O*NET 27.0 fields
+
+Use the same [Q35](../attainment/REPORT.md) 430/442 family splits, title vectors, class descriptions, reference-only fits, Boolean Importance ≥ 3, paid subset vote and limit of 22 fields per title. A check costs one even when ignored. Reproduce both archived Q35 main queues. The benchmark is 325/430 and 287/442 at 705. These are familiar panels with reversed roles, not independent replications.
+
+Test a contingency plan that scores two fields from different questionnaires (skill and activity), excluding Q29's paired mates. Shortlist using expected one-step improvement, information and proximity to changing a vote. Use the learned Q35 reference answer forecasts, conditioning the second on the hypothetical first answer. Include stop after either answer. Favor an affordable path to a supported rival, retaining the legal Q33 vote. Charge expected branch cost when prioritizing and actual cost at execution. Replan after each response. Compare with the same planner limited to one step and a control ignoring the first answer when forecasting the second. Compare with Q35 at 350, 500, 600 and 705 checks. At price 0.05 correct decisions per field also allow stopping early. Compare utility against Q35 at 705 and against its equal-spend prefix. Never select a cutoff using the held-out labels.
+
+The primary endpoint is final correct titles versus Q35 at exactly 705 checks. Require positive lower 95% bounds in both directions, resampling held-out occupation families as blocks with 9,999 draws, seed 34242. Report repairs, harms, paid attainability in hindsight and selected combinations. A cheaper result must report its loss of accuracy alongside cost. Report the realized results of a shifted-answer control and measure forecasted versus observed joint opportunities. Cross-questionnaire separation and conditioning reduce a source of double counting. They do not establish statistical independence.
+
+Audit support relative to the strongest competing class. Compute signed log odds using the frozen native paired likelihood. Search paid subsets for the cheapest reproducing witness, and for two distinct blocks with convergent evidence. Identify counterevidence even when omitted by the vote. Treat failure to find any winning paid subset as exclusion **under the paid voting rule only**. Never treat a soft rating as logically disproving a real occupation. Measure false corroborations and cases where the correct class is blocked. No target-dependent audit enters the scheduler.
+
+## B. Controlled independent evidence for Q41
+
+Q41's two source readers can share errors. Use the learned pooled prediction and an external **simulation**, clearly separated from measured evidence. Given the two candidate names, hold the predicted verb fixed. Simulate one noisy independent witness and a separate pair of records linking a randomly assigned local identifier to an actor. Each link alone deliberately carries no orientation. The pair can be informative. The two records are dependent within this block. Source noise is independent across the witness and link blocks given the actor. Generate the answers outside the decision process, never pass the correct tuple to the reader. Learn probabilities from Q41 development sentences and simulated development responses only. Hold out the 288 primary and 96 harder statements, report the 24 historical statements separately. Use 32 fixed noise repetitions per statement and report means, never count these as independent statements.
+
+Solve the finite buy-or-stop problem for three fields by backward induction at 0.05 per check. Compare never, greedy one-step, fixed link pair, all fields, independent-marginal approximation, shuffled links and same-source duplicates. Retain an unverified Q40-compatible proposal. Report exact triple, role, cost, net utility, repairs, harms, conflicting evidence, confidence and false exclusions. Require improvements over greedy in both utility and exact triples on primary and harder panels for a positive control conclusion. A simulation cannot establish real-world source availability, error rates or transfer. No Q41 result updates the O*NET ceiling.
+
+## Deliverables
+
+Local advisory reader, source and cost ledger, test cases, frozen decisions, deterministic scoring and replay, interactive review, DATAFLOW, MATH and question audit. No production changes or new embedding provider.
