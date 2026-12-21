@@ -1,4 +1,4 @@
-# Mathematics of recognition · Q1–Q40
+# Mathematics of recognition · Q1–Q41
 
 This is a consolidated derivation of the mathematical advances in [DATAFLOW](DATAFLOW.md) and the [question audit](QUESTION-AUDIT.md). Each question pairs the operation with its test. The equations use consistent notation across experiments. The numerical results refer to the specific banks linked below. They are not universal constants. [Q25](calibration/REPORT.md) and [Q26](repair/REPORT.md) compare expected and realized gains. Extend this record with each new numbered question, including the derivation, conditions, empirical limits and replay links.
 
@@ -26,6 +26,7 @@ This is a consolidated derivation of the mathematical advances in [DATAFLOW](DAT
 | [38](#rating-geometry) | Learn field projections, cut points and resolution on references | Whether a richer alphabet improves verified votes at fixed cost |
 | [39](#persistent-decoding) | Compare evolving prefixes, fixed attention memory and parallel masked outputs | Source faithfulness, reciprocal orientation and measured CPU cost |
 | [40](#verified-evidence) | Verify supplied facts and compare signed returns under reversal | Whether the decoder can infer missing roles and recover true orientation |
+| [41](#semantic-roles) | Learn action and actor with even and odd projections | Whether roles transfer when syntax changes or evidence is withheld |
 
 ## Common notation and the five papers
 
@@ -975,6 +976,42 @@ $$
 At fixed $x$ with deterministic returns, $r_x^{-}(b,a)=-r_x^{-}(a,b)$ and $r_x^{-}(a,a)=0$. This removes any component invariant to that swap. Antisymmetry alone gives no guarantee of correct sign. Two different observations need not give equal and opposite margins. On twelve fresh pairs the powered chart rose from 13/24 to 22/24 correct directions, with both orders of 97 and 101 wrong. The exact numeric field remains authoritative.
 
 [Protocol](grounded/PLAN.md) · [Follow-up](grounded/REVERSAL.md) · [Evidence and limitations](grounded/REPORT.md) · [Replay](../../../tools/rbf-field/GROUNDED.md)
+
+<a id="semantic-roles"></a>
+
+### Q41. Can the reader learn who acted without seeing the answer?
+
+Given a roster, let $F_x(a,b)$ encode the observation with distinct argument slots. Swapping the slots defines an involution. Its projections are
+
+$$
+S_x(a,b)=\tfrac12[F_x(a,b)+F_x(b,a)],\qquad
+A_x(a,b)=\tfrac12[F_x(a,b)-F_x(b,a)].
+$$
+
+Thus $S_x(b,a)=S_x(a,b)$ and $A_x(b,a)=-A_x(a,b)$. An invariant action score and an odd role margin give the same ordered triple regardless of how the two slots were initially enumerated. A zero margin gives no direction. The action labels and names belong to finite candidate sets.
+
+**One pooled observation.** For every unordered pair and action $v$, use $F_{x,v}(a,b)=x^\top e(a,v,b)$ with normalized active-voice candidate vectors. Select the pair with largest mean $S$ over verbs. Write $s$ for its centered, normalized vector of symmetric scores and $d$ for its normalized vector of antisymmetric scores. Fit ridge regression on reference pairs for twelve action indicators from $s$ and the sign of the acting name from $[d;s\otimes d]$. The interaction is odd because $s$ is invariant. The comparison with nearest candidate holds the bank fixed.
+
+**Source-assisted observation.** Bind exactly two roster spans. In one copy replace $a$ with Robin and $b$ with Taylor. In the other copy exchange just these assignments. Use their unit BGE-M3 vectors as the two values of $F$. No reverse observation is needed. Center the normalized half-sum by the reference mean and normalize again to get $s$. Normalize the half-difference to get $d$. Let $o$ be +1 when $a$ occurs first and −1 otherwise, and $c$ the normalized word and bigram counts after masking both names identically. With primes for reference features,
+
+$$
+K_s=s^\top s',\quad K_d=(d^\top d')(1+K_s),\quad
+K_o=oo'(1+c^\top c'+K_s).
+$$
+
+Fit $f(z)=k(z)^\top(K+0.2 I)^{-1}Y$ on the 72 distinct reference patterns. Use $K_s$ for the verb and $K_d+K_o$ for actor sign, with $K_d$ and $K_o$ as separate controls. Positive semidefiniteness follows by feature concatenation and tensor products. Exchanging only the query slots negates both directional kernels. It leaves the verb unchanged. A sign or top-score gap within $10^{-7}$ of zero abstains. Flipping all role targets negates the margin. The shuffled null permutes which mention acts across reference patterns before restoring the slot convention.
+
+**One-step request.** On development rows regress the difference of the two exact-triple indicators (combined minus pooled) on standardized pooled statistics. Use the largest cosine and symmetric score, leading action score and gap, absolute actor margin and raw half-difference norm, with ridge penalty 10 and an intercept. With one remaining source request the stop-or-ask rule becomes
+
+$$
+\text{ask iff }\widehat{\mathbb E}[\mathbf1_{\hat t_{\rm source}=t}-\mathbf1_{\hat t_{\rm pool}=t}\mid x] > 0.05.
+$$
+
+This charges the source as a bundle. Utility is correct count minus 0.05 per request. A uniform subset of size $m$ has expected correct count $C_p+(m/n)(C_s-C_p)$. This identity needs no independence between the labels. The adaptive rule achieved 263/288 with 247 requests. Its small utility advantage over requesting every source did not transfer.
+
+**Boundary.** The pooled reader reached 219/288 and combined reached 264/288 versus 165/288 for cosine. In a harder follow-up, all 48 pairs reversed consistently under combined inference, but only 41 were right both ways. Oddness enforces consistency. Correct semantics still require evidence.
+
+[Protocol](relations/PLAN.md) · [Study](relations/REPORT.md) · [Transfer](relations/TRANSFER.md) · [Reader](../../../tools/rbf-field/RELATIONS.md)
 
 ## How to read a claim
 
