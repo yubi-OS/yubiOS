@@ -79,17 +79,33 @@ def review(reader, x, names, anchors, source=None, bank=None):
         except ValueError as e:
             result.update(status="abstain", reason=str(e), suggestion=None)
             return result
-        rows, scores, m = reader.source.infer(source, pair, bank)
-        result.update(
-            status="needs_review" if rows["combined"] else "abstain",
-            source_sha256=data.digest(source.encode()),
-            slots=pair,
-            source_verbs=candidates(scores),
-            direction_margin=float(m["combined"]),
-            marker_only=rows["marker"],
-            suggestion=rows["combined"],
-            requested=before["ask"],
-        )
+        result.update(assess(reader, source, pair, bank), requested=before["ask"])
+    result["proposed_text"] = render(result["suggestion"])
+    return result
+
+
+def assess(reader, text, pair, bank):
+    rows, scores, m = reader.source.infer(text, pair, bank)
+    agree = rows["marker"] is not None and rows["marker"] == rows["combined"]
+    return dict(
+        status="needs_review" if agree else "defer",
+        verified=False,
+        source_sha256=data.digest(text.encode()),
+        slots=pair,
+        source_verbs=candidates(scores),
+        direction_margin=float(m["combined"]),
+        marker_only=rows["marker"],
+        combined=rows["combined"],
+        agreement=agree,
+        suggestion=rows["combined"] if agree else None,
+    )
+
+
+def source_only(reader, text, names, folder):
+    pair = r.bind(text, names)
+    strings = list(r.probes(text, pair))
+    bank = dict(zip(strings, r.read_bank(folder, "input", strings), strict=True))
+    result = assess(reader, text, pair, bank)
     result["proposed_text"] = render(result["suggestion"])
     return result
 
@@ -120,19 +136,31 @@ def main():
     sub = p.add_subparsers(dest="mode", required=True)
     sub.add_parser("freeze").add_argument("destination", type=Path)
     demo = sub.add_parser("demo")
-    demo.add_argument("panel", choices=("q40", "test"))
+    demo.add_argument("panel", choices=("q40", "test", "transfer"))
     demo.add_argument("index", type=int)
     demo.add_argument("--source", action="store_true")
-    sub.add_parser("prepare").add_argument("request", type=Path)
+    prep = sub.add_parser("prepare")
+    prep.add_argument("request", type=Path)
+    prep.add_argument("--markers-only", action="store_true")
     infer = sub.add_parser("infer")
     infer.add_argument("request", type=Path)
     infer.add_argument("folder", type=Path)
+    infer.add_argument("--markers-only", action="store_true")
     args = p.parse_args()
     try:
-        if args.mode == "prepare":
+        if args.mode in ("prepare", "infer"):
             q = data.read(args.request)
+            if not isinstance(q, dict):
+                raise ValueError("expected request object")
+            if args.markers_only and set(q) != {"names", "text"}:
+                raise ValueError("marker path requires names and text")
+        if args.mode == "prepare":
             if set(q) == {"names", "text"}:
-                result = request(q["text"], q["names"])
+                result = (
+                    list(r.probes(q["text"], r.bind(q["text"], q["names"])))
+                    if args.markers_only
+                    else request(q["text"], q["names"])
+                )
             elif set(q) == {"names", "vector"}:
                 r.vector(q["vector"])
                 result = data.anchors(r.roster(q["names"]))
@@ -146,15 +174,23 @@ def main():
                 )
                 return
             if args.mode == "infer":
-                result = custom(reader, data.read(args.request), args.folder)
+                result = (
+                    source_only(reader, q["text"], q["names"], args.folder)
+                    if args.markers_only
+                    else custom(reader, q, args.folder)
+                )
             else:
-                texts, x, names, anchors = r.inputs(args.panel)
+                bank = reader.bank
+                if args.panel == "transfer":
+                    t = importlib.import_module("relation-transfer")
+                    texts, x, anchors, bank = t.inputs()
+                    names = t.NAMES
+                else:
+                    texts, x, names, anchors = r.inputs(args.panel)
                 if not 0 <= args.index < len(texts):
                     raise ValueError("query index out of range")
                 source = texts[args.index] if args.source else None
-                result = review(
-                    reader, x[args.index], names, anchors, source, reader.bank
-                )
+                result = review(reader, x[args.index], names, anchors, source, bank)
                 if source:
                     result["observed"] = source
         print(json.dumps(result, indent=2, allow_nan=False))
