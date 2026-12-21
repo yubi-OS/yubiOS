@@ -107,7 +107,12 @@ def archive(key, work):
     assert len(raw) == len(texts) * 4096
     if key == "q40":
         raise ValueError("reuse archived Q40 bank")
-    (DATA / (key + ".f32")).write_bytes(raw)
+    if key == "test":
+        cut = 4096 * (len(texts) - len(anchors(roster(key))))
+        for i, piece in enumerate((raw[:cut], raw[cut:])):
+            (DATA / f"test-{i}.f32").write_bytes(piece)
+    else:
+        (DATA / (key + ".f32")).write_bytes(raw)
     save(
         DATA / (key + "-receipt.json"),
         dict(
