@@ -1,4 +1,4 @@
-# Mathematics of recognition · Q1–Q39
+# Mathematics of recognition · Q1–Q40
 
 This is a consolidated derivation of the mathematical advances in [DATAFLOW](DATAFLOW.md) and the [question audit](QUESTION-AUDIT.md). Each question pairs the operation with its test. The equations use consistent notation across experiments. The numerical results refer to the specific banks linked below. They are not universal constants. [Q25](calibration/REPORT.md) and [Q26](repair/REPORT.md) compare expected and realized gains. Extend this record with each new numbered question, including the derivation, conditions, empirical limits and replay links.
 
@@ -25,6 +25,7 @@ This is a consolidated derivation of the mathematical advances in [DATAFLOW](DAT
 | [37](#quaternary-ratings) | Test measured Importance and Level with coupled class features | Whether the extra channel pays for its own measurement |
 | [38](#rating-geometry) | Learn field projections, cut points and resolution on references | Whether a richer alphabet improves verified votes at fixed cost |
 | [39](#persistent-decoding) | Compare evolving prefixes, fixed attention memory and parallel masked outputs | Source faithfulness, reciprocal orientation and measured CPU cost |
+| [40](#verified-evidence) | Verify supplied facts and compare signed returns under reversal | Whether the decoder can infer missing roles and recover true orientation |
 
 ## Common notation and the five papers
 
@@ -938,6 +939,42 @@ $$
 Here $g_C$ is C's trained content head on mean memory. It estimates word presence. The verifier has no source text or re-embedding feedback. Its scores measure plausibility and content support. They cannot certify factual truth or preserve a target model's sampling law. The five candidates can coincide after truncation.
 
 [Plan](conditioning/PLAN.md) · [Results](conditioning/REPORT.md) · [Reader](../../../tools/rbf-field/CONDITION.md)
+
+<a id="verified-evidence"></a>
+
+### Q40. Can verified evidence preserve a relationship through S14 and S15?
+
+Let $x_i$ be the observation, $e_i$ the unordered in-vocabulary concepts, and $t$ one possible clause including its end marker. D scores a position from the clean prefix ending at the start of its four-token block. For candidate scoring E passes the entire small set to the causal C verifier. With one-based token indices, content logit $u$ and verifier context $h$,
+
+$$
+S_D(t;x,e)=\frac{1}{|t|}\sum_j\log p_D(t_j\mid t_{1:4\lfloor(j-1)/4\rfloor},x,e),
+$$
+
+$$
+S_E(t;x,e)=\frac{1}{|t|}\sum_j\left[\log p_C(t_j\mid t_{<j},x,e)
++0.2\,\mathbf 1_{t_j\ne\mathrm{EOS}}\log\sigma(u_{t_j}(h))\right].
+$$
+
+For each of two candidate sentences, subtract its average score under the other 23 vectors, keeping the candidate and concepts fixed.
+
+$$
+\widetilde S_i(t)=S(t;x_i,e_i)-\frac{1}{23}\sum_{k\ne i}S(t;x_k,e_i).
+$$
+
+The larger score wins unless the absolute difference is at most $10^{-7}$. The centered rule uses the panel to estimate the language preference. It is an offline diagnostic. A copy slot can preserve two distinct out-of-vocabulary names even when their token sequences coincide under the scorer. In that case the scorer cannot distinguish a pure role swap. D and E chose 13 and 14 correct relations on the Q14 panel, with three ties each.
+
+For verified evidence $v$, constrain the output to the licensed clauses $\mathcal L(v)$. The reader abstains when the relation is missing. A singleton fixes the answer for every score function. For amounts $a,b>0$ represented as rationals, store $b/a$ and $s=\operatorname{sgn}(b-a)$, then choose between equivalent statements. Both readers preserved 24/24 licensed propositions. An inverted selector made both wrong on all 24. The guarantee is conditional on correct evidence and correct templates.
+
+Let $T_x(a,b)$ be the selected statement, $F$ its BGE-M3 return in the chosen chart and $L$ the Q16 signed log mass with three frozen anchors per side. Define
+
+$$
+r_x(a,b)=L(F(T_x(a,b))),\qquad
+r_x^{-}(a,b)=\tfrac12\left[r_x(a,b)-r_x(b,a)\right].
+$$
+
+At fixed $x$ with deterministic returns, $r_x^{-}(b,a)=-r_x^{-}(a,b)$ and $r_x^{-}(a,a)=0$. This removes any component invariant to that swap. Antisymmetry alone gives no guarantee of correct sign. Two different observations need not give equal and opposite margins. On twelve fresh pairs the powered chart rose from 13/24 to 22/24 correct directions, with both orders of 97 and 101 wrong. The exact numeric field remains authoritative.
+
+[Protocol](grounded/PLAN.md) · [Follow-up](grounded/REVERSAL.md) · [Evidence and limitations](grounded/REPORT.md) · [Replay](../../../tools/rbf-field/GROUNDED.md)
 
 ## How to read a claim
 
