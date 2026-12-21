@@ -1,0 +1,318 @@
+[
+  {
+    "term": "AssessAction",
+    "source_sha256": "ad2afec2d355d230c13b3887c7e3de41fa8a61f364e35bfc5513d83a28e4b8b9",
+    "concepts": [
+      "agent",
+      "opinion, reaction or sentiment"
+    ],
+    "templates": [
+      "An {0} conceals an {1}.",
+      "An {0} forms an {1}."
+    ],
+    "verified": 1
+  },
+  {
+    "term": "DefinedTermSet",
+    "source_sha256": "2637fe5935489d33eb1c7a121ed3d52c5e1afdfacc12ebe4e835607769e089dc",
+    "concepts": [
+      "collection",
+      "defined terms"
+    ],
+    "templates": [
+      "A {0} excludes {1}.",
+      "A {0} consists of {1}."
+    ],
+    "verified": 1
+  },
+  {
+    "term": "ITNonprofitType",
+    "source_sha256": "7d48721ee291ab703139821970ea636988658ab354035c9ee672ea962ddcc8ad",
+    "concepts": [
+      "nonprofit organization type",
+      "Italy"
+    ],
+    "templates": [
+      "A {0} originates in {1}.",
+      "A {0} cannot originate in {1}."
+    ],
+    "verified": 0
+  },
+  {
+    "term": "MeasurementMethodEnum",
+    "source_sha256": "a77bebf40583514591e55aee8a9432525f261e4e0ed8f85ae7a392afad627706",
+    "concepts": [
+      "values",
+      "measurement method"
+    ],
+    "templates": [
+      "The {0} record results of a {1}.",
+      "The {0} enumerate options for a {1}."
+    ],
+    "verified": 1
+  },
+  {
+    "term": "Quiz",
+    "source_sha256": "49187b611100478b39a9e6edc77c4c61f48e39c5b37eaee174d7259907a61eeb",
+    "concepts": [
+      "test",
+      "knowledge, skill or ability"
+    ],
+    "templates": [
+      "A {0} grants {1}.",
+      "A {0} measures {1}."
+    ],
+    "verified": 1
+  },
+  {
+    "term": "BuyAction",
+    "source_sha256": "cbd16f4600d9aa51410bed8647ccee240d905e07df564171a18048c7362f2fb9",
+    "concepts": [
+      "buyer",
+      "seller",
+      "goods or services"
+    ],
+    "templates": [
+      "A {1} pays a {0} for {2}.",
+      "A {0} pays a {1} for {2}."
+    ],
+    "verified": 1
+  },
+  {
+    "term": "TextObject",
+    "source_sha256": "ee9c7287e03592be5f87d911abdeacbe125d3f3ddd73651aa5f3cc303011e1ee",
+    "concepts": [
+      "file",
+      "text"
+    ],
+    "templates": [
+      "A {0} contains {1}.",
+      "A {0} excludes {1}."
+    ],
+    "verified": 0
+  },
+  {
+    "term": "PodcastSeries",
+    "source_sha256": "6a6f1f2e3cbf4f92ce962fa2e78394a1d3683bc417ac3f1dcc212c428b649e88",
+    "concepts": [
+      "episodic series",
+      "digital audio or video"
+    ],
+    "templates": [
+      "An {0} of {1} can be downloaded.",
+      "An {0} of {1} cannot be downloaded."
+    ],
+    "verified": 0
+  },
+  {
+    "term": "OnlineBusiness",
+    "source_sha256": "f301dc69b3a25183332e34bdab36298b041e4727ee39e43a4a36e77d32484cfc",
+    "concepts": [
+      "business",
+      "online"
+    ],
+    "templates": [
+      "A {0} operates {1}.",
+      "A {0} cannot operate {1}."
+    ],
+    "verified": 0
+  },
+  {
+    "term": "ItemAvailability",
+    "source_sha256": "9a0fe5f1a9f04a1fe56c9b1ac732fff1b0752d7e310bccc79ef7b8eb2396ac18",
+    "concepts": [
+      "options",
+      "product"
+    ],
+    "templates": [
+      "The {0} describe whether a {1} is taxable.",
+      "The {0} describe whether a {1} is available."
+    ],
+    "verified": 1
+  },
+  {
+    "term": "ReviewNewsArticle",
+    "source_sha256": "456e10c7570f5a191a42413ac283f9eebb43e968f420278cfb6c0440f7295ec7",
+    "concepts": [
+      "news article",
+      "professional critic's assessment"
+    ],
+    "templates": [
+      "A {0} omits a {1}.",
+      "A {0} presents a {1}."
+    ],
+    "verified": 1
+  },
+  {
+    "term": "TakeAction",
+    "source_sha256": "ccfb80f552d92ce1054c317c006f3c16075b1e4677f7529aa865cfa619b64af1",
+    "concepts": [
+      "agent",
+      "object",
+      "source"
+    ],
+    "templates": [
+      "An {0} acquires ownership of an {1} from a {2}.",
+      "An {0} transfers ownership of an {1} to a {2}."
+    ],
+    "verified": 0
+  },
+  {
+    "term": "DonateAction",
+    "source_sha256": "d7d0910a88a9ff8e36fa3032a6c32101e5b5753fe10f4080d936244d485707a5",
+    "concepts": [
+      "goods, services or money",
+      "compensation"
+    ],
+    "templates": [
+      "An agent gives {0} without {1}.",
+      "An agent gives {0} in return for {1}."
+    ],
+    "verified": 0
+  },
+  {
+    "term": "LegislationObject",
+    "source_sha256": "1f73f89154126e427ec54d0466eb7b4f39651fedb9b5630ff48b6ab23a9a9f45",
+    "concepts": [
+      "specific file",
+      "legislation"
+    ],
+    "templates": [
+      "A {0} contains {1}.",
+      "A {0} excludes {1}."
+    ],
+    "verified": 0
+  },
+  {
+    "term": "OrganizeAction",
+    "source_sha256": "8a75995a642121c5ca19a8d270f85606c544bc9f84350b46adcd27c832d8ba2a",
+    "concepts": [
+      "agent",
+      "object"
+    ],
+    "templates": [
+      "An {0} manages or supervises an {1}.",
+      "An {0} abandons an {1}."
+    ],
+    "verified": 0
+  },
+  {
+    "term": "Offer",
+    "source_sha256": "92ddfda40b4ed8b514889933da1d4f08aca2976ce904fcbcd0ffc84cde319755",
+    "concepts": [
+      "proposal",
+      "rights in an item",
+      "service"
+    ],
+    "templates": [
+      "A {0} is made to transfer {1} or provide a {2}.",
+      "A {0} is made to withhold {1} or deny a {2}."
+    ],
+    "verified": 0
+  },
+  {
+    "term": "ItemList",
+    "source_sha256": "1ad48af97f6820143ad24ffb47a7162943e3978ef2bed383031335c16a0427ac",
+    "concepts": [
+      "list",
+      "items"
+    ],
+    "templates": [
+      "A {0} excludes {1}.",
+      "A {0} consists of {1}."
+    ],
+    "verified": 1
+  },
+  {
+    "term": "AgreeAction",
+    "source_sha256": "5f72b8d0a4789ff1d3ddb57677fe29930bee29059f8f475a2611243f0066c4ee",
+    "concepts": [
+      "agent",
+      "opinion or proposition"
+    ],
+    "templates": [
+      "An {0} expresses disagreement with an {1}.",
+      "An {0} expresses agreement with an {1}."
+    ],
+    "verified": 1
+  },
+  {
+    "term": "FoodEstablishmentReservation",
+    "source_sha256": "ad1c1d28ab96ec024190f84487010adbcf1d4113fa87a2967aea93b5e9dd15aa",
+    "concepts": [
+      "booking",
+      "food establishment"
+    ],
+    "templates": [
+      "A {0} is made to work at a {1}.",
+      "A {0} is made to dine at a {1}."
+    ],
+    "verified": 1
+  },
+  {
+    "term": "DigitalDocumentPermissionType",
+    "source_sha256": "86d665d324b40b07461a1176b9ccbc45d33e740a9a23fac878ffefd206a73f04",
+    "concepts": [
+      "permission",
+      "digital document"
+    ],
+    "templates": [
+      "A {0} governs access to a {1}.",
+      "A {0} governs pricing of a {1}."
+    ],
+    "verified": 0
+  },
+  {
+    "term": "MiddleSchool",
+    "source_sha256": "1c2db244212e863f9ecea188c03d8ae61a6a7450fadd7b83da08760170507e7b",
+    "concepts": [
+      "school",
+      "children"
+    ],
+    "templates": [
+      "A {0} serves {1} in the middle grades.",
+      "A {0} serves {1} in the preschool grades."
+    ],
+    "verified": 0
+  },
+  {
+    "term": "QualitativeValue",
+    "source_sha256": "1e39bcf5c48a29f934f64c06667e9304900623f66217801474b23c505cae256f",
+    "concepts": [
+      "predefined value",
+      "product characteristic"
+    ],
+    "templates": [
+      "A {0} represents a {1}.",
+      "A {0} conceals a {1}."
+    ],
+    "verified": 0
+  },
+  {
+    "term": "Newspaper",
+    "source_sha256": "2452f22d20369a911721a6a1758b16ef3ef5cc9bfa873f7eb359f8b0ddd2d855",
+    "concepts": [
+      "publication",
+      "information",
+      "region"
+    ],
+    "templates": [
+      "A {0} suppresses {1} relevant to a {2}.",
+      "A {0} reports {1} relevant to a {2}."
+    ],
+    "verified": 1
+  },
+  {
+    "term": "IgnoreAction",
+    "source_sha256": "33c508723b2ab4a81b582670f248dc2d07e39d2d32b0bf2df2d94a6cb39cda7f",
+    "concepts": [
+      "agent",
+      "object"
+    ],
+    "templates": [
+      "An {0} deliberately examines an {1}.",
+      "An {0} deliberately disregards an {1}."
+    ],
+    "verified": 1
+  }
+]
