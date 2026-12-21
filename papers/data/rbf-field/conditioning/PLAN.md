@@ -1,0 +1,11 @@
+# Q39 | Does persistent conditioning improve S14?
+
+Protocol before testing B–E. Q38 parent 981b41ec. Keep the existing decoder and its saved results intact.
+Use the Q13 Cloudflare BGE-M3 bank, 404 reference definitions only for training and all 254 field definitions for scoring.
+Use seed 34210, 50 epochs, 256 tokens, 1024 input channels, width 48, two transformer layers. Compare to the unchanged Q13 ambient decoder trained here (A). Test B then C before block decoding.
+
+* B replaces the evolving four prefix positions with a fixed memory supplied to the keys and values of both layers.
+* C uses separate learned positions for native and powered coordinates, landmark responses, reference family occupancy, signed contrasts and spectral features. Reserve a masked channel for independent evidence. No source text, term, family, workbook answers or oracle cues at inference. Compare matched native and powered fits. Deterministic views do not add source information.
+* D trains a masked block decoder on C memory. E adds a verifier that selects among block proposals using reference-trained semantic support. No held-out target strings or re-embedding calls for selection. Measure actual CPU latency and emitted tokens. These are conditional generators inspired by [DFlash](https://arxiv.org/abs/2602.06036), without its external target LLM or lossless guarantee.
+
+Primary endpoint is paired native source cosine of the powered-input return versus A on 254 titles. Report paired term bootstrap intervals, token F1, family and exact landmark returns, copies, exact recovery, entity cues and the fixed Q14 fact sample. Require a positive lower bound with four-comparison correction and no family or fact loss before recommending replacement. Secondary checks include Q10 first 32 with landmark and shifted controls, Q11 lens direction, Q12 packing, Q13 archived widths, Q14 workbook, Q15–16 swapped ratios, equality, signed evidence and explicit text. Reuse the archived input vectors and Cloudflare alone for fresh embeddings. Keep numerical orientation separate from generated assertions. This is a one-seed architecture comparison on a reused bank. Report actual parameters and costs. Timing is descriptive.
