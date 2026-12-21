@@ -2,7 +2,7 @@
 
 **Verified blocks (E) gave the closest text embeddings. Masked blocks alone (D) were fastest. No decoder reliably recovered defining facts.** For example, E scored 0.860 on WinAction but described participation in a competition. Victory was missing. This is a reason to keep the original source authoritative even when the score is high.
 
-[Download the offline comparison](review.html) · [Run inference](../../../tools/rbf-field/CONDITION.md) · [Locked plan](PLAN.md) · [Equations](../MATH.md#persistent-decoding) · [All terms](terms.csv) · [Scores](results.json)
+[Download the offline comparison](review.html) · [Run inference](../../../../tools/rbf-field/CONDITION.md) · [Locked plan](PLAN.md) · [Equations](../MATH.md#persistent-decoding) · [All terms](terms.csv) · [Scores](results.json)
 
 ## Paired decoder comparison
 

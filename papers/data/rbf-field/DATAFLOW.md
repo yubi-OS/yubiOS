@@ -127,6 +127,10 @@ flowchart TD
   A38 --> R38
   R38 --> V38["Freeze rankings and verify native votes"]
   V38 --> E
+  S2 --> M39["Q39 · Fit memory from references"]
+  M39 --> S14
+  S14 --> G39["Compare prefix, persistent memory and masked blocks"]
+  G39 --> S15
   Q31 --> E
   Q36 --> E
   Q36b --> E
@@ -154,8 +158,8 @@ The route column identifies deployment counterparts. Research replay uses the lo
 | **S11 Occupancy** | $p_c(q)\propto(\pi_c/n_c)\sum_{r\in R_c}e^{-E(q,r)/\tau}$; $\sum_cA_c=\sum_qa_q$; held-out recognition | V §2–5; `OccupancyBounds.lean` | `occupancy`, `multimodal-occupancy` | — |
 | **S12 Verdict** | exclusion-only $\mathcal V$; admission requires a non-degenerate null | II §6, IV §7 | `point-map/lib/admission.mjs` | `POST /api/jev/map/admission` |
 | **S13 Readout** | Frozen reference landmarks → native/lensed pattern membership, reference-voted label, exact and profile nearest reference, source ID and digest | Question 9 | `rbf-field/readout.mjs`, `resolve.mjs` | research runner |
-| **S14 Decode** | Full lensed embedding or ordered RBF readings → prefix → generated tokens | Questions 10–15 | `rbf-field/decoder.py` | research runner |
-| **S15 Return** | Generated text → BGE-M3 → original frame and reference landmarks → pattern ID, family vote and nearest reference | Questions 12, 13 and 15 | `rbf-field/returned-sphere.py`, `rbf-field/reciprocal.py` | Workers AI for embedding, research runner for scoring |
+| **S14 Decode** | Native or lensed embedding or ordered RBF readings → prefix or persistent memory → generated tokens | Questions 10–15 and 39 | `rbf-field/decoder.py`, `rbf-field/condition.py` | research runner |
+| **S15 Return** | Generated text → BGE-M3 → original frame and reference landmarks → pattern ID, family vote and nearest reference | Questions 12, 13, 15, 16 and 39 | `rbf-field/returned-sphere.py`, `rbf-field/reciprocal.py`, `rbf-field/condition-score.py` | Workers AI for embedding, research runner for scoring |
 
 Geometry, thresholds, bandwidths and landmark selection use references. Reference family labels enter the pattern vote and the decoder's auxiliary topic loss. Held-out labels stay out of fitting and generation and enter scoring afterward. The inherited source label and the family predicted from regenerated text have separate fields. The Monte Carlo label nulls report their draw counts.
 
@@ -657,3 +661,11 @@ At S2 fit rating scales, projection directions and quantile cuts inside each ref
 **At 705 paired fields per panel**, both adaptive bins and continuous ratings reached 92/117 and 82/126 versus 91 and 81 with matched fixed cuts. The lower confidence bounds were zero. At 705 scalar requests adaptive bins reached 93 and 80. The two costs have different paid ceilings. Four correct reverse first choices had no possible winning subset of their purchased fields. The reference objective selected two bins in 151 of 152 fits, falling to 125 after a separate scale adjustment. These results reuse the Q37 release comparison.
 
 [Plan](alphabet/PLAN.md) · [Study](alphabet/REPORT.md) · [Math](MATH.md#rating-geometry) · [Scores](alphabet/results.json) · [Replay](../../../tools/rbf-field/ALPHABET.md)
+
+### 39. Does persistent memory or masked decoding preserve more of the source?
+
+S2 fits native and powered frames on 404 reference definitions. S14 reads a full vector or 64 landmark responses. Compare A, the original prefix decoder, with B, persistent memory, C, six projected views, D, four masked positions in parallel, and E, D proposals verified with C. S15 re-embeds every generated string independently. The model never reads those return vectors while generating. Score all 254 held-out definitions against their sources and test the signed controls separately.
+
+Verified blocks raised source cosine from 0.6448 to 0.6717, with a four-comparison adjusted interval for the gain of +0.0134 to +0.0411. Powered-chart family hits rose from 116 to 123. D had 124 hits and a median 2.29× total speedup on 32 CPU queries. None of the five recovered a complete defining fact in the 24-term audit. A close return can still omit the decisive relation.
+
+[Plan](conditioning/PLAN.md) · [Study](conditioning/REPORT.md) · [Math](MATH.md#persistent-decoding) · [Scores](conditioning/results.json) · [Reader](../../../tools/rbf-field/CONDITION.md) · [Offline comparison](conditioning/review.html)

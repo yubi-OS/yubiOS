@@ -1,4 +1,4 @@
-# Mathematics of recognition · Q1–Q38
+# Mathematics of recognition · Q1–Q39
 
 This is a consolidated derivation of the mathematical advances in [DATAFLOW](DATAFLOW.md) and the [question audit](QUESTION-AUDIT.md). Each question pairs the operation with its test. The equations use consistent notation across experiments. The numerical results refer to the specific banks linked below. They are not universal constants. [Q25](calibration/REPORT.md) and [Q26](repair/REPORT.md) compare expected and realized gains. Extend this record with each new numbered question, including the derivation, conditions, empirical limits and replay links.
 
@@ -24,6 +24,7 @@ This is a consolidated derivation of the mathematical advances in [DATAFLOW](DAT
 | [36b](#switch-reliability) | Directly compare the probability of repair and harm | Whether evidence predicts switch quality beyond context |
 | [37](#quaternary-ratings) | Test measured Importance and Level with coupled class features | Whether the extra channel pays for its own measurement |
 | [38](#rating-geometry) | Learn field projections, cut points and resolution on references | Whether a richer alphabet improves verified votes at fixed cost |
+| [39](#persistent-decoding) | Compare evolving prefixes, fixed attention memory and parallel masked outputs | Source faithfulness, reciprocal orientation and measured CPU cost |
 
 ## Common notation and the five papers
 
@@ -903,6 +904,40 @@ $$
 Each reader adds $g_c$ to the feature list for class $c$ and fits its own multinomial coefficients. All reference maps and bandwidths are recomputed within family folds. The buyer and final admissibility check retain the native Importance threshold.
 
 **Result.** The learned 2/4/8 reader gained one verified title in each direction over the matched fixed control at 705 paired fields. Both lower 95% bounds were zero. [Study](alphabet/REPORT.md) · [Kernel](../../../tools/rbf-field/alphabet-kernel.mjs) · [Replay](../../../tools/rbf-field/ALPHABET.md)
+
+<a id="persistent-decoding"></a>
+
+### Q39. Does persistent conditioning preserve meaning through S14?
+
+**Target.** A, B and C use $p(t\mid x)=\prod_i p(t_i\mid t_{<i},x)$. A projects the 1,024 standardized coordinates to four width-48 prefix positions. They evolve with the token positions. B keeps four memory rows fixed across both layers. Given hidden states $H_l$ and memory $M$, the attention inputs in row notation are
+
+$$
+Q_l=H_l W_l^Q,\qquad K_l=[M;H_l]W_l^K,\qquad V_l=[M;H_l]W_l^V .
+$$
+
+The memory is always visible. Each layer supplies its own learned key and value projections. This is the part inspired by [Chen, Liang and Liu, DFlash §4](https://arxiv.org/abs/2602.06036). DFlash fuses hidden states from a target model. Q39 has one pooled source vector. No external LLM supplies activations. The implementation recomputes keys and values. B also pools the auxiliary losses over memory and changes the initial layer parameters. A and B have equal parameter counts. This comparison cannot identify the isolated causal effect of an attention edge.
+
+**Views.** C, D and E use one learned affine projection per standardized view, plus learned positions. Let $y=L_s(x)$ with the Q13 power or $y=x$ in the native control. Fit all scales, the pole, the landmark set, the thresholds and the family support matrix on 404 references. For reference similarities $w_i=\exp(-\gamma\lVert y-y_i\rVert^2)$ set $p_c=\sum_{i:c_i=c}w_i/\sum_iw_i$. The RBF scale is $\gamma=1/(2\,\mathrm{median}_{i<j}\lVert y_i-y_j\rVert^2)$. The six rows before projection contain
+
+1. Native $x$ and, in a second row, $y$ (1,024 values each).
+2. The 64 landmark similarities $k$ and, in a separate row, six conserved family shares $p$.
+3. The 32 signed contrasts $\log_2((10^{-5}+k_j)/(10^{-5}+k_{j+32}))$. These encode paired landmark ratios. They contain no probe orientation labels.
+4. The eight signs $b_i$ above reference coordinate medians on the first eight chart axes, plus all 28 products $b_i b_j$ with $i<j$. These are Walsh basis evaluations of degrees one and two.
+
+The native fit duplicates $x$ in two independent projections. The widths differ between B and C. Reference examples contribute to their own training support. The held-out examples never enter that support. External verified words can add memory rows at inference but are absent throughout the benchmark. No verified-fact channel is available for these queries. For the profile control the minimum-norm centered estimate uses only 64 dot products reconstructed from $1+\log k_j/(2\gamma)$. The native row in the multi-view profile condition is estimated by inverse charting that normalized estimate.
+
+**Block model.** D uses one simultaneous prediction of four masked positions per forward pass. For block start $j$, the conditional training loss sums weighted negative log probabilities of $t_{j+r}$ for $r=0,1,2,3$ given only $t_{<j}$, memory and four mask positions. Masks attend bidirectionally inside the block. A clean position cannot read masks or future clean tokens. Training uses disjoint blocks, full masking and no iterative noise schedule. The common trigram exclusion operates sequentially on the parallel proposals.
+
+**Verification.** E makes five candidates from D per block. One uses the best available word at each slot. Four use the runner-up at one respective slot. For candidate $u$ truncate at its first end marker. Select the maximum
+
+$$
+\frac{1}{|u|}\sum_{r=1}^{|u|}\left[\log p_C(u_r\mid t_{<j},u_{<r},x)
++0.2\,\mathbf 1_{u_r\ne\mathrm{EOS}}\log\sigma(g_C(M)_{u_r})\right].
+$$
+
+Here $g_C$ is C's trained content head on mean memory. It estimates word presence. The verifier has no source text or re-embedding feedback. Its scores measure plausibility and content support. They cannot certify factual truth or preserve a target model's sampling law. The five candidates can coincide after truncation.
+
+[Plan](conditioning/PLAN.md) · [Results](conditioning/REPORT.md) · [Reader](../../../tools/rbf-field/CONDITION.md)
 
 ## How to read a claim
 
