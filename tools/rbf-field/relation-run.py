@@ -1,6 +1,7 @@
 """Q41. Freeze blind outputs or inspect a single advisory decision."""
 
 import argparse
+import importlib
 import json
 from pathlib import Path
 

@@ -1,5 +1,10 @@
 import importlib
 import unittest
+import io
+import json
+import sys
+from unittest.mock import patch
+from contextlib import redirect_stdout
 from pathlib import Path
 import tempfile
 
@@ -156,6 +161,17 @@ class Relations(unittest.TestCase):
         t = importlib.import_module("relation-transfer")
         for q, a, v, b in t.rows():
             self.assertEqual(set(r.bind(q, t.NAMES)), {a, b})
+
+    def test_cli(self):
+        for panel in ("test", "q40", "transfer"):
+            buf = io.StringIO()
+            with patch.object(
+                sys, "argv", ["relation-run.py", "demo", panel, "2", "--source"]
+            ), redirect_stdout(buf):
+                run.main()
+            result = json.loads(buf.getvalue())
+            self.assertFalse(result["verified"])
+            self.assertIn("observed", result)
 
     def test_advisory(self):
         texts, x, names, anchors = r.inputs("q40")
