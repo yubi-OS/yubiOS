@@ -129,7 +129,11 @@ class TestGrounded(unittest.TestCase):
                 g.action(x, "pays", y)
 
     def test_pinned_example(self):
-        self.assertEqual(run.example(), run.read(g.DATA / "example.json"))
+        saved = run.read(g.DATA / "example.json")
+        self.assertEqual(run.example()["evidence"], saved["evidence"])
+        self.assertEqual(
+            g.fingerprint(saved["vector"]), saved["evidence"]["vector_sha256"]
+        )
 
     def test_controls(self):
         m = reverse.score.metrics()
