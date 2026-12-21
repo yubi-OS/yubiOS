@@ -1,5 +1,7 @@
 import importlib
 import unittest
+from pathlib import Path
+import tempfile
 
 import numpy as np
 
@@ -100,6 +102,60 @@ class Relations(unittest.TestCase):
                 r.vector(x)
         with self.assertRaises(ValueError):
             r.read_bank(data.DATA, "markers", data.marker_texts()[::-1])
+
+    def test_custom_receipts(self):
+        texts, x, names, anchors = r.inputs("q40")
+        text = texts[0]
+        q = dict(names=names, text=text)
+        markers = list(r.probes(text, r.bind(text, names)))
+        self.assertFalse(any(name in s for name in names for s in markers))
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+
+            def write(seq, rows):
+                raw = np.stack(rows).astype("<f4").tobytes()
+                (folder / "input.f32").write_bytes(raw)
+                data.save(
+                    folder / "input-receipt.json",
+                    dict(
+                        model="@cf/baai/bge-m3",
+                        shape=[len(seq), 1024],
+                        sha256=data.digest(raw),
+                        texts=seq,
+                    ),
+                )
+
+            vectors = [self.reader.bank[t] for t in markers]
+            write(markers, vectors)
+            only = run.source_only(self.reader, text, names, folder)
+            write(run.request(text, names), [x[0], *anchors, *vectors])
+            entire = run.custom(self.reader, q, folder)
+            self.assertEqual(only["combined"], entire["combined"])
+            self.assertEqual(only["verified"], False)
+            write(data.anchors(names), anchors)
+            raw = run.custom(
+                self.reader, dict(names=names, vector=x[0].astype("<f4")), folder
+            )
+            self.assertEqual(raw["prior"], entire["prior"])
+            with self.assertRaises(ValueError):
+                run.custom(self.reader, q, folder)
+
+    def test_conflicting_evidence_is_deferred(self):
+        sentence = "Asha went down the path after Ravi."
+        z = run.assess(self.reader, sentence, ("Asha", "Ravi"), self.reader.bank)
+        self.assertFalse(z["agreement"])
+        self.assertEqual(z["status"], "defer")
+        self.assertIsNone(z["suggestion"])
+
+    def test_similar_names_are_distinct(self):
+        text = "Eva is the one Evan called."
+        self.assertEqual(
+            r.probes(text, r.bind(text, ["Eva", "Evan"])),
+            ("Robin is the one Taylor called.", "Taylor is the one Robin called."),
+        )
+        t = importlib.import_module("relation-transfer")
+        for q, a, v, b in t.rows():
+            self.assertEqual(set(r.bind(q, t.NAMES)), {a, b})
 
     def test_advisory(self):
         texts, x, names, anchors = r.inputs("q40")

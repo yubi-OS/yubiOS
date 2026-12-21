@@ -23,8 +23,17 @@ def interval(values):
 
 
 def opening(panel, locked):
-    cases = data.rows(panel)
-    texts, x, names, anchors = r.inputs(panel)
+    if panel == "transfer":
+        transfer = importlib.import_module("relation-transfer")
+        cases = transfer.rows()
+        texts, _, _, _ = transfer.inputs()
+        assert (
+            transfer.texts()["transfer"]
+            == data.read(DATA / "transfer-receipt.json")["texts"]
+        )
+    else:
+        cases = data.rows(panel)
+        texts, x, names, anchors = r.inputs(panel)
     groups = defaultdict(list)
     blocks = defaultdict(list)
     verbs = np.array([r.VERBS.index(v) for _, _, v, _ in cases])
@@ -139,6 +148,18 @@ def opening(panel, locked):
         losses=int(sum(diff < 0)),
         policy=policy,
     )
+    agreed = np.array(
+        [
+            z["arms"]["marker"] is not None
+            and z["arms"]["marker"] == z["arms"]["combined"]
+            for z in locked
+        ]
+    )
+    result["source_agreement"] = dict(
+        retained=int(agreed.sum()),
+        errors=int(sum(agreed & (wins["combined"] == 0))),
+        defer=int((~agreed).sum()),
+    )
     if panel == "q40":
         sim = x @ anchors.T
         pred = [
@@ -177,6 +198,11 @@ if __name__ == "__main__":
         model = r.Reader()
         for panel, rows in locked.items():
             compare(run.freeze(model, panel), rows)
+    locked["transfer"] = data.read(DATA / "transfer-predictions.json")
+    if mode == "replay":
+        compare(
+            importlib.import_module("relation-transfer").predict(), locked["transfer"]
+        )
     result = {panel: opening(panel, rows) for panel, rows in locked.items()}
     if mode == "write":
         data.save(DATA / "results.json", result)
