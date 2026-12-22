@@ -1,4 +1,4 @@
-# Mathematics of recognition · Q1–Q43
+# Mathematics of recognition · Q1–Q44
 
 This is a consolidated derivation of the mathematical advances in [DATAFLOW](DATAFLOW.md) and the [question audit](QUESTION-AUDIT.md). Each question pairs the operation with its test. The equations use consistent notation across experiments. The numerical results refer to the specific banks linked below. They are not universal constants. [Q25](calibration/REPORT.md) and [Q26](repair/REPORT.md) compare expected and realized gains. Extend this record with each new numbered question, including the derivation, conditions, empirical limits and replay links.
 
@@ -29,6 +29,7 @@ This is a consolidated derivation of the mathematical advances in [DATAFLOW](DAT
 | [41](#semantic-roles) | Learn action and actor with even and odd projections | Whether roles transfer when syntax changes or evidence is withheld |
 | [42](#corroboration) | Price contingent purchases and test minimum paid witnesses | Whether source agreement warrants excluding a rival |
 | [43](#formation) | Distinguish concentration, signed growth, finite gain and role accessibility | Whether intervention beats direct inference on new observations |
+| [44](#transport) | Separate transport through decoder layers from survival through text | Whether the intervention beats matched wording on new actions and receivers |
 
 ## Common notation and the five papers
 
@@ -1123,6 +1124,71 @@ $$
 $$
 
 The established Q41 even head supplies the verb. Copy the lexically sorted identities in forward or reverse order according to the sign of $b$. Abstain on ties. Write the two memory assignments as $M_0\pm M_1$. Test erasing, negating and restoring $M_1$ in each attention layer, and isolate individual slots. The primary D probe obtained 82/96 with all 96 identities intact. Memory probes, token likelihoods and generated facts are different observables. The typed renderer selects one roster string. A second reader scores its archived embedding.
+
+<a id="transport"></a>
+### Q44. Which components survive a text-only boundary?
+
+[Protocol](transport/PLAN.md) · [Results](transport/REPORT.md) · [Replay](../../../tools/rbf-field/TRANSPORT.md) · [Diagnostics](transport/diagnostics.json)
+
+**Frame and local gain.** Let $T$ denote the Q39 powered Möbius chart, $H$ the one-hot reference families, and $R$ the 404 unit reference vectors. Use the Q43 covariance with uniform priors, references $T(r_i)$ and observation $T(x)$. Set
+
+$$
+s=32\frac{\mathrm{median}_{i<j}\|r_i-r_j\|^2}
+{\mathrm{median}_{i<j}\|T(r_i)-T(r_j)\|^2},\quad
+w=\mathrm{softmax}(s\,T(R)T(x)),\quad p=H^\top w.
+$$
+
+Each reference has exactly one family, so $\mathbf 1^\top p=1$. The downstream residual share is
+
+$$
+g=s\lambda_{\max}(C)-1,\qquad u=\frac{1}{4(1+\max(0,g))}.
+$$
+
+Thus $u(1+\max(0,g))=1/4$. This limits the **scalar** correction under the chosen gain proxy. The static reference field does not bound the decoder Jacobian. Q44 does not simulate diffusion. The role route evaluates the field on the normalized mean of the two marker vectors, which is invariant under their exchange. The free route uses the full input. This matched field sits beside the original Q39 slots, which retain their trained bandwidth and standardization.
+
+**Role transport.** For each site (flattened memory and the first masked state after each layer's second normalization), let $\delta=h_+-h_-$ denote the difference under the two marker assignments. Fit the Q43 ridge direction with rows $X_i=\delta_i^\top/\|\delta_i\|$ on 72 distinct training patterns. The target $y_i=+1$ assigns agency to the alphabetically first name and $-1$ reverses it. Use
+
+$$
+\beta=X^\top(XX^\top+0.2I)^{-1}y,\quad
+a=\beta/\|\beta\|,\quad \sigma=\mathrm{mean}_i|a^\top\delta_i|,\quad
+\ell=a^\top\delta/\sigma .
+$$
+
+The three fitted directions have positive scale. With memory score $m$, Q41 combined margin $b$ and marker margin $d$, set $t=0.4m+0.4b+0.2d$. The margins share a source. This weighted sum is a heuristic, without an independence assumption. Use the same target at both sequential writes. The second incoming state is recomputed after the first intervention.
+
+$$
+z=\begin{cases}
+\ell & g\le0,\quad \ell t>0,\quad |\ell|\ge |t|,\\
+t+u(\ell-t)&\text{otherwise},
+\end{cases}
+\qquad h'_\pm=h_\pm\pm\tfrac12(\sigma z-a^\top\delta)a .
+$$
+
+Adding the two outputs preserves their mean. Subtracting gives $\delta'=(I-aa^\top)\delta+\sigma za$, hence $a^\top\delta'=\sigma z$. This is the minimum sum of squared changes achieving that projection, since an orthogonal change or shared translation adds cost without affecting it. Simultaneously reversing the signed margins and exchanging the hidden states negates $z$ and exchanges the outputs. This equivariance cannot certify the original sign. The final measured score abstains within $2\cdot10^{-5}$ of zero. A Q41 even head supplies the verb, and the sign orders copied names. No test partner is required.
+
+**Free generation.** At masked position $j$ of each layer let $B_j$ contain the six family means of the first reference block. Center over families and take the projector $P_j$ onto the five leading right singular directions. For every new block apply
+
+$$
+h'_j=h_j+(1-u)P_j(B_j^\top p-h_j).
+$$
+
+Because $P_j^2=P_j=P_j^\top$, the selected residual to the goal is multiplied by $u$, and the complement passes unchanged at that site. The next layer can still mix directions. Reuse the first-block basis without adapting to held-out prefixes. For each candidate embedding $v$ from E, D or patched D, let $L$ denote the 32 signed landmark log ratios and $W$ the eight Walsh signs plus their 28 pair products in the Q39 frame. Choose the first maximum of
+
+$$
+0.50\,x^\top v+0.30\sum_c\sqrt{p_c(x)p_c(v)}
++0.15\cos(L(x),L(v))+0.05\cos(W(x),W(v)).
+$$
+
+The square-root overlap is at most one by Cauchy–Schwarz. Removing the last two ranking terms retained 181 originally correct families versus 177 with all four. Neither ranking uses the held-out family. An ablation of ranking weights leaves decoder features intact.
+
+**Readback and denominator.** For roles, choose the first of four renderings whose pooled prediction equals the proposed triple, defaulting to active. Let $D$ denote the triple expressed by the locked wording and $B$ the pooled prediction from its new CLS embedding. Count
+
+$$
+N_{\rm kept}=\sum_i[ D_i=Y_i ][ B_i=Y_i ],\qquad
+N_{\rm lucky}=\sum_i[ D_i\ne Y_i ][ B_i=Y_i ].
+$$
+
+The receiver takes only the new vector and fixed reference information. On the fresh panel the full route kept 88/96 against 73 for plain active and 86 for Q41 with matched search. The latter paired difference was +2 with a 95% interval of [0, 6] across resampled actions. The later conflict retry reached 92 on the same rows and requires validation. For free text replace $D$ with the source centroid prediction and $B$ with the returned centroid prediction. There were 177 retained out of 205 initially correct and 13 repairs, hence 190/254 final hits. The [case explorer](transport/review.html) distinguishes these outcomes.
 
 ## How to read a claim
 

@@ -156,6 +156,13 @@ flowchart TD
   D43 --> E
   S14 --> R43["Q43E · Patch memory and copy ordered roles"]
   R43 --> S15
+  S4 --> T44["Q44 · Match the lens and measure local growth"]
+  S9 --> W44["Protect signed roles or family directions at S14"]
+  S11 --> T44
+  T44 --> W44
+  S14 --> W44
+  W44 --> C44["Choose and freeze wording"]
+  C44 -->|New encoding of text alone| S15
   Q31 --> E
   Q36 --> E
   Q36b --> E
@@ -737,3 +744,22 @@ Q43 instruments the entire dataflow around the existing direct reader. Precision
 | E · S14–S15 | Copy roster identities into ordered slots, patch the two attention writes, render the predicted active statement and read its cached Cloudflare embedding. | The primary D second-layer probe got 82/96, against 88 for source markers and 90 for Q41 combined. D memory also got 90. Reading the primary output back gave 75, with one repair and eight harms. |
 
 Keep the direct vote and the typed roles available for review. A stable or confident winner cannot certify a fact. The relation study uses four new names and 48 new phrasings in both orders, with known verbs and closed candidate lists. Earlier panels and the pilot remain exploratory. The only new hosted inference was Cloudflare BGE-M3 CLS for the [336 archived inputs](formation/fresh-receipt.json).
+
+<a id="transport"></a>
+### 44. What survives decoding and re-embedding?
+
+[Study](transport/REPORT.md) · [Plan](transport/PLAN.md) · [Equations](MATH.md#transport) · [Interactive cases](transport/review.html) · [Use and replay](../../../tools/rbf-field/TRANSPORT.md) · [Scores](transport/results.json)
+
+Q44 separates the sender's prediction, the text that expresses it and the receiver's reading. The recipient sees a newly encoded string through its embedding and a fixed reference bank. No source vector, marker state, expected answer or proposal travels alongside it.
+
+| Stages | Operation | Check |
+|---|---|---|
+| S0–S3 | Hash queries, archive BGE-M3 CLS responses, keep 1,024 coordinates and fit the frame on references. Hold answers apart until scoring. | 96 new statements, 96 earlier statements and 254 reused Schema.org definitions. |
+| S4–S8 | Apply the powered lens and compare matched reference distances. Audit focal bits, projected sphere, curve, median reflection and permutation null. | 40/254 exact eight-bit returns against 1.64 shuffled. The two-PC variance gate fails. Curve readings stay diagnostic. |
+| S9–S11 | Feed the six Q39 views to the decoder. Use conserved family mass and Q43 local covariance growth to control the share of a downstream deviation. | Removing signed differences in the native or Walsh slot costs four fresh decoded hits each. Earlier results differ. |
+| S12–S13 | Compare pooled predictions with source requests and preserve the competing estimates. Use two counterfactual assignments of one source. | With search, zero, 48 and 96 source analyses kept 66, 83 and 88 fresh triples. The intermediate budget is simulated. |
+| S14 | Write one role direction at each layer and copy the two names into ordered slots. Separately patch five family directions during free generation. | Correct names and verbs on all fresh rows, correct order on 94. A late-only write tied both writes. |
+| S15 → S12 | Freeze wording, encode again, inspect pooled and nearest readings. Score both stages jointly. Send disagreements to review. | 88/96 preserved versus 73 for plain active and 86 for Q41 with the same search. Free text retained 177/205 initially correct families and repaired 13. |
+
+The optional post-study retry reached 92/96 on those same fresh rows. The two source errors passed both readers. Keep the source and disagreement record available. The research code changes no production routes, weights or verification requirements.
+
