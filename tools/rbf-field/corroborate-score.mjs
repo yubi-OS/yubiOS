@@ -10,7 +10,7 @@ import { audit, minimum } from './corroborate-audit.mjs'
 import { price } from './corroborate.mjs'
 
 const sum = (a) => a.reduce((s, x) => s + x, 0)
-const round = (x) => +x.toFixed(7)
+const round = (x) => +x.toFixed(7) + 0 // normalize signed zero as JSON does
 function interval(a, b, families) {
   const rng = random(34242)
   const unique = [...new Set(families)],
