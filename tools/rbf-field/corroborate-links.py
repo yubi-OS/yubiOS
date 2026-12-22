@@ -159,7 +159,7 @@ def run(policy, prior, mode, read):
             break
         bit = read(j)
         h = observe(h, j, bit)
-        log.append((j, int(bit)))
+        log.append([j, int(bit)])
     left, right = sorted((a, b), reverse=bool(y))
     return dict(verified=False, proposal=[left, verb, right], paid=log, confidence=conf)
 

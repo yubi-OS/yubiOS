@@ -9,14 +9,15 @@ import numpy as np
 q = importlib.import_module("corroborate-links")
 
 
-def score(policy, split):
+def score(policy, split, prices=None):
     prompts, prior = q.bank(split)
     y, verbs = q.outcomes(split, prompts)
     records = q.generate(split, y)
     shifted = records.copy()
     shifted[:, :, 2] = np.roll(records[:, :, 2], 1, axis=1)
     out = dict(n=len(y), repeats=q.N, arms={}, ledger=[])
-    for mode in q.MODES:
+    for mode in (q.MODES if prices is None else prices):
+        price = q.PRICE if prices is None else prices[mode]
         counts = Counter()
         source = shifted if mode == "shift" else records
         for rep, draw in enumerate(source):
@@ -47,8 +48,8 @@ def score(policy, split):
                 )
                 if mode == "joint" and rep == 0:
                     out["ledger"].append(row)
-        counts["utility"] = counts["exact"] - q.PRICE * counts["checks"]
-        counts["roleUtility"] = counts["role"] - q.PRICE * counts["checks"]
+        counts["utility"] = counts["exact"] - price * counts["checks"]
+        counts["roleUtility"] = counts["role"] - price * counts["checks"]
         counts["confidence"] /= len(y)
         out["arms"][mode] = {k: round(v / q.N, 7) for k, v in counts.items()}
     return out
