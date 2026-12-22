@@ -142,6 +142,11 @@ flowchart TD
   A41 -->|Yes| B41["Bind names and compare two marker orders"]
   A41 -->|No| E
   B41 --> E
+  Q35 --> C42["Q42 · Price a conditional pair"]
+  C42 --> D42["Audit support, conflict and blocked rivals"]
+  D42 --> E
+  P41 -.-> L42["Q42 · Simulate independent witness and linked records"]
+  L42 --> E
   Q31 --> E
   Q36 --> E
   Q36b --> E
@@ -696,3 +701,13 @@ At S1 provide the unit embedding and a roster. S2 fits the even action and odd r
 On 288 synthetic statements with twelve known verbs, cosine recovered 165 complete triples, learned pooled inference 219 and combined source inference 264. The marker-only control got all 288 on 24 phrasings. The adaptive rule requested 247 sources and recovered 263 triples. On 48 additional phrasings, combined got 82/96 and marker-only 84/96. The source readers agreed on 12 wrong answers. Consistent reversal alone cannot certify a claim.
 
 [Plan](relations/PLAN.md) · [Study](relations/REPORT.md) · [Math](MATH.md#semantic-roles) · [Scores](relations/results.json) · [Run and inspect decisions](../../../tools/rbf-field/RELATIONS.md)
+
+### 42. Which combinations of evidence justify their cost?
+
+At S2 retain the reference answer forecasts. Given a title and the paid history at S11, compare stopping with a single field or a conditional skill and activity pair. Purchase one answer and replan. At S12 show signed evidence for and against the selected group and the shortest paid subset reproducing either interpretation. At S13 keep the decision advisory. An impossible paid vote is a limitation of the reader.
+
+At 705 checks Q42 scored 315/430 and 280/442. Q35 retained the lead at 325 and 287. Early stopping saved 438 and 461 checks but lost 14 and 15 correct titles versus full Q35. Among decisions with both corroboration and counterevidence, only 4/19 were right. Preserve the contrary observations for human review.
+
+A separate Q41 simulation gave the reader a roster pair and three noisy records. A learned joint distribution discovered two useful links that were uninformative individually. The simulation exercises the acquisition policy with known source relationships. It adds no verified facts to S14.
+
+[Plan](corroboration/PLAN.md) · [Study](corroboration/REPORT.md) · [Math](MATH.md#corroboration) · [Recorded evidence](corroboration/occupations.json) · [Simulation](corroboration/discovery.json) · [Run and review](../../../tools/rbf-field/CORROBORATE.md)

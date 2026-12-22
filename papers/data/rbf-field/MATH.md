@@ -1,4 +1,4 @@
-# Mathematics of recognition · Q1–Q41
+# Mathematics of recognition · Q1–Q42
 
 This is a consolidated derivation of the mathematical advances in [DATAFLOW](DATAFLOW.md) and the [question audit](QUESTION-AUDIT.md). Each question pairs the operation with its test. The equations use consistent notation across experiments. The numerical results refer to the specific banks linked below. They are not universal constants. [Q25](calibration/REPORT.md) and [Q26](repair/REPORT.md) compare expected and realized gains. Extend this record with each new numbered question, including the derivation, conditions, empirical limits and replay links.
 
@@ -27,6 +27,7 @@ This is a consolidated derivation of the mathematical advances in [DATAFLOW](DAT
 | [39](#persistent-decoding) | Compare evolving prefixes, fixed attention memory and parallel masked outputs | Source faithfulness, reciprocal orientation and measured CPU cost |
 | [40](#verified-evidence) | Verify supplied facts and compare signed returns under reversal | Whether the decoder can infer missing roles and recover true orientation |
 | [41](#semantic-roles) | Learn action and actor with even and odd projections | Whether roles transfer when syntax changes or evidence is withheld |
+| [42](#corroboration) | Price contingent purchases and test minimum paid witnesses | Whether source agreement warrants excluding a rival |
 
 ## Common notation and the five papers
 
@@ -1012,6 +1013,53 @@ This charges the source as a bundle. Utility is correct count minus 0.05 per req
 **Boundary.** The pooled reader reached 219/288 and combined reached 264/288 versus 165/288 for cosine. In a harder follow-up, all 48 pairs reversed consistently under combined inference, but only 41 were right both ways. Oddness enforces consistency. Correct semantics still require evidence.
 
 [Protocol](relations/PLAN.md) · [Study](relations/REPORT.md) · [Transfer](relations/TRANSFER.md) · [Reader](../../../tools/rbf-field/RELATIONS.md)
+
+<a id="corroboration"></a>
+### Q42. Which combinations justify buying evidence?
+
+**Recorded fields.** Let $H$ be the paid history. Use Q33 scores to retain a feasible vote and Q35's adjusted class masses $p_c$ for planning. Shortlist up to three fields per questionnaire by directed gain and information. For first field $j$ and response $z$, let $u_c=p_c P_j(z\mid c,H)$. For an eligible field $k$ from the other questionnaire and response $w$, let $v_c=u_c P_k(w\mid c,H,j,z)$. Exclude matched mates. The marginal control drops $j,z$ from the second forecast.
+
+Write $B(m,A)=\max_{c\in A}m_c$. The attainable menus $A_0,A_z,A_{zw}$ retain known outcomes and extend the empty, retained, complete and near-winning states. The last menu allows either answer or both. For each branch choose the largest positive net improvement, breaking a tie with zero by stopping.
+
+$$
+g_{zk}=\sum_w B(v,A_{zw})-B(u,A_z),\qquad
+k_z=\arg\max_k\left(g_{zk}-\lambda\sum_c u_c\right).
+$$
+
+With $I_z$ indicating a selected continuation, rank first purchases by expected gain per expected check. A missing continuation contributes zero.
+
+$$
+G_j=\sum_z \left[B(u,A_z)+I_z g_{zk_z}\right]-B(p,A_0),\qquad
+C_j=1+\sum_z I_z\sum_c u_c.
+$$
+
+The priced reader stops when no ratio $G_j/C_j$ exceeds .05. The fixed-budget reader spends 705 even if estimated improvement vanishes. Replanning can change the next field. This approximation searches a restricted menu and does not optimize the entire queue.
+
+**Audit.** For proposal $a$ and strongest competing Q33 class $b$, each singleton or matched Q29 block contributes $\ell_B=\log P(B\mid a)-\log P(B\mid b)$ from the native paired law. Use a conditional second likelihood within a matched block. Corroboration requires distinct pure skill and activity blocks with $\ell_B\ge\log(1.5)$ each, sum at least $\log 4$, and total across all blocks at least $\log 4$. Contradiction requires one block at or below $-\log 2$. Both can occur together. Cross-questionnaire separation alone does not establish independence.
+
+For any group $t$ define the minimum paid witness size
+
+$$
+d_t(H)=\min_{S\subseteq H}\{|S|:\operatorname{vote}(x,S)=t\},\qquad \min\varnothing=\infty.
+$$
+
+Preserve purchase order. Enumerate choices within each disjoint block. For each rival, add the maximum remaining log odds per block to the current margin. A negative optimistic bound against any rival prunes that branch. Replay the actual vote to resolve ties. Infinity excludes a group only under this vote and paid history. The retrospective witness can use information unavailable before purchase.
+
+**Controlled records.** Given the two names, fix the Q41 verb and estimate the initial actor probability by development margin quartile. Let $Y$ be actor orientation and $R$ a fresh fair bit. The simulated witness $W$, registry $D$ and event $E$ use independent errors.
+
+$$
+W=Y\oplus\epsilon_W,\qquad D=R\oplus\epsilon_D,\qquad E=Y\oplus R\oplus\epsilon_E.
+$$
+
+Here $W\perp(D,E)\mid Y$. Either link alone is fair. The pair yields $D\oplus E=Y\oplus\epsilon_D\oplus\epsilon_E$. The predeclared reader fits witness and parity reliability. The exploratory reader estimates all eight conditional pattern probabilities with add-one smoothing and sums over unobserved bits. Both use the finite recurrence
+
+$$
+V(H)=\max\left\{\max_y P(y\mid H),\ \max_{j\notin H}\left[\sum_z P(z\mid H)V(H\cup\{(j,z)\})-\lambda\right]\right\}.
+$$
+
+At full history only stopping remains. This maximizes fitted orientation utility. Score full triples separately. A soft exclusion assigns the rejected orientation at most .05 probability.
+
+**Evidence boundary.** Conditional purchases scored 315/430 and 280/442 against Q35's 325 and 287. Paid hindsight reached 337 and 306. The learned joint table discovered a useful simulated pair and beat marginal forecasts on both held-out language panels. The experiment supplies the independent channels and does not measure their real availability. [Plan](corroboration/PLAN.md) · [Results and controls](corroboration/REPORT.md)
 
 ## How to read a claim
 
