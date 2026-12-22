@@ -4,9 +4,8 @@ from pathlib import Path
 import sys, lzma
 import numpy as np
 import torch
-from scipy.special import softmax
 from transport_data import ROOT, data, r, load
-from transport import Field, face
+from transport import Field
 import condition as c
 
 torch.set_num_threads(1)

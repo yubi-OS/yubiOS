@@ -4,7 +4,6 @@ import numpy as np
 from scipy.special import softmax
 from formation import chart
 from formation_flow import top
-import relations as rel
 
 
 class Field:
@@ -47,7 +46,3 @@ def axis_write(h, axis, desired):
     diff = h[:, 0] - h[:, 1]
     move = (desired - diff @ axis)[:, None] * axis / 2
     return h + np.stack([move, -move], axis=1)
-
-
-def face(p):
-    return rel.unit(p - p.mean(-1, keepdims=True))
