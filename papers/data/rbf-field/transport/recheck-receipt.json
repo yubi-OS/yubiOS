@@ -1,0 +1,1 @@
+{"model":"@cf/baai/bge-m3","pooling":"cls","shape":[2,1024],"sha256":"c8d3ffc4d18e5a1799d208566f9317fc30ad1d1f99821a41296c62e8dca6dc50","texts":["Cleo is employed by Ilan. Ilan employs Cleo.","Cleo is invited by Ilan. Ilan invites Cleo."]}

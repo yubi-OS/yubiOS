@@ -7,7 +7,7 @@ from transport_data import ROOT, data, r, inputs, load, surfaces, PANELS
 from transport_roles import Transport, read, select
 
 
-def one(model, text, names, encode):
+def one(model, text, names, encode, *, retry=False):
     """encode takes a list of strings and returns ordered BGE-M3 CLS float vectors."""
     names = r.roster(names)
     pair = r.bind(text, names)
@@ -32,7 +32,20 @@ def one(model, text, names, encode):
     trial = [model.reader.pooled.infer(v, names, a)[1] for v in w]
     wording = possible[select(triple, trial, True)]
     after, other = read(model.reader, request([wording])[0], names, a)
+    first = None
+    if retry and after != triple:
+        from transport_retry import alternatives, choose
+
+        first = dict(text=wording, pooled=after, nearest=other)
+        extra = alternatives(triple)
+        proposal = choose(
+            triple, extra, [read(model.reader, v, names, a)[0] for v in request(extra)]
+        )
+        if proposal:
+            wording = proposal
+            after, other = read(model.reader, request([wording])[0], names, a)
     return dict(
+        initial_conflict=first,
         status="review" if triple == after else "return_conflict",
         verified=False,
         proposal=triple,
@@ -44,7 +57,7 @@ def one(model, text, names, encode):
     )
 
 
-def replay(panel, index):
+def replay(panel, index, *, retry=False):
     from transport_data import render_bank
 
     q, x, bank, A, names = inputs(panel)
@@ -57,12 +70,16 @@ def replay(panel, index):
         load("styles" if panel == "new" else "priorstyles", render_bank(names))
     )
     echo = load("readback")
+    if retry:
+        staged.update(load("retry"))
+        echo.update(load("recheck"))
     # The one-text call is the separate pass. Only that vector reaches read().
     return one(
         Transport(),
         q[index],
         names,
         lambda strings: [(echo if len(strings) == 1 else staged)[s] for s in strings],
+        retry=retry,
     )
 
 
@@ -99,6 +116,8 @@ def build():
             )
             for z, a in zip(decisions, audit, strict=True)
         ]
+    for attempt in data.read(ROOT / "retry-audit.json"):
+        doc[attempt["panel"]][attempt["i"]]["retry"] = attempt
     html = Path(__file__).with_suffix(".html").read_text()
     (ROOT / "review.html").write_text(
         html.replace(
@@ -111,6 +130,11 @@ if __name__ == "__main__":
     if sys.argv[1] == "build":
         build()
     elif sys.argv[1] in PANELS:
-        print(json.dumps(replay(sys.argv[1], int(sys.argv[2])), indent=2))
+        print(
+            json.dumps(
+                replay(sys.argv[1], int(sys.argv[2]), retry="--retry" in sys.argv[3:]),
+                indent=2,
+            )
+        )
     else:
         raise ValueError("use build or new/prior with an index")

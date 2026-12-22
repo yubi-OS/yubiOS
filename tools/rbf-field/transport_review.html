@@ -20,7 +20,7 @@ aside{margin-top:16px;color:#436763;font-size:14px}footer{padding:25px 0 56px;fo
 A correct sentence can still come back with the wrong actor. Follow the same case through both readings.</div></header>
 <main><section><nav><label for="panel">Relationship panel</label><select id="panel"><option value="new">Fresh phrases</option><option value="prior">Earlier Q43 phrases</option></select></nav>
 <h2 id="total"></h2><div id="bars"></div><p id="contrast"></p>
-<aside>Each bar counts correct ordered triples in both the emitted sentence and the pooled reading of its new embedding. The wording search tries four equivalent expressions. The second reader uses the closest active anchor.</aside></section>
+<aside>Each bar counts correct ordered triples in both the emitted sentence and the pooled reading of its new embedding. The wording search tries four equivalent expressions. The second reader uses the closest active anchor. An exploratory retry appears only in the individual conflict cases below. The bars exclude that retry.</aside></section>
 <section><h2>Follow one statement</h2><nav><select id="filter" aria-label="Relationship outcome"><option value="all">All statements</option><option value="lost">Lost on return</option><option value="wrong">Decoded incorrectly</option><option value="gain">Gained over plain active</option><option value="split">Readers disagree</option></select>
 <button id="prev">Previous</button><button id="next">Next</button><span id="count"></span></nav>
 <article id="case" aria-live="polite"></article></section>
@@ -59,6 +59,10 @@ function show(step){
  const grid=add(root,'div','','grid');box(grid,'Expected',a.gold);box(grid,'Emitted',a.text.full,!eq(a.proposed,a.gold));
  box(grid,'Pooled return',a.ret.full,!eq(a.ret.full,a.gold));box(grid,'Nearest return',a.nearest,!eq(a.nearest,a.gold));
  box(grid,'Plain active return',a.ret.plainActive,!eq(a.ret.plainActive,a.gold));box(grid,'Q41 search return',a.ret.combined,!eq(a.ret.combined,a.gold));
+ if (a.retry) {
+  box(grid,'Exploratory retry',a.retry.text||'No matching wording',!a.retry.text);
+  box(grid,'Second pooled return',a.retry.pooled||'Unresolved',!eq(a.retry.pooled,a.gold))
+ }
  const m=a.writes.map(x=>x.toFixed(3));add(root,'aside','Signed score before → after each write. Layer 1  '+m[0]+' → '+m[1]+'   ·   Layer 2  '+m[2]+' → '+m[3]+'   ·   Local growth '+a.growth.toFixed(3)+'   ·   Residual share '+(a.carry*100).toFixed(1)+'%. Positive scores assign the first name alphabetically as actor.')
 }
 function definition(step){

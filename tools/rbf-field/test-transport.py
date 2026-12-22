@@ -109,6 +109,19 @@ class TransportTests(unittest.TestCase):
             self.assertEqual(row["pooled"], audit["returned"]["full"])
             self.assertEqual(row["nearest"], audit["nearest"]["full"])
 
+    def test_optional_retry(self):
+        for a in get("retry-audit"):
+            z = review.replay(a["panel"], a["i"], retry=True)
+            self.assertFalse(z["verified"])
+            self.assertNotEqual(z["initial_conflict"]["pooled"], z["proposal"])
+            if a["text"]:
+                self.assertEqual(z["text"], a["text"])
+                self.assertEqual(z["pooled"], a["pooled"])
+                self.assertEqual(z["nearest"], a["nearest"])
+            else:
+                self.assertEqual(z["status"], "return_conflict")
+        self.assertIsNone(review.replay("new", 0, retry=True)["initial_conflict"])
+
     def test_joint(self):
         for panel in d.PANELS:
             audit = get(panel + "-audit")

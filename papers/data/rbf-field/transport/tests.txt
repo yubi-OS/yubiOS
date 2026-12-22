@@ -5,13 +5,14 @@ test_gain (__main__.TransportTests.test_gain) ... ok
 test_joint (__main__.TransportTests.test_joint) ... ok
 test_labels_and_partner_absent (__main__.TransportTests.test_labels_and_partner_absent) ... ok
 test_mass (__main__.TransportTests.test_mass) ... ok
+test_optional_retry (__main__.TransportTests.test_optional_retry) ... ok
 test_projector_and_zero_write (__main__.TransportTests.test_projector_and_zero_write) ... ok
 test_readback (__main__.TransportTests.test_readback) ... ok
 test_reject (__main__.TransportTests.test_reject) ... ok
 test_wording (__main__.TransportTests.test_wording) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 1.876s
+Ran 11 tests in 4.802s
 
 OK
 formation
@@ -27,12 +28,15 @@ test_token_collision (__main__.Response.test_token_collision) ... ok
 test_traces (__main__.Response.test_traces) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 0.340s
+Ran 10 tests in 0.309s
 
 OK
 relations
 ...........
 ----------------------------------------------------------------------
-Ran 11 tests in 1.631s
+Ran 11 tests in 1.474s
 
 OK
+transport-review
+375 OK
+1250 OK
