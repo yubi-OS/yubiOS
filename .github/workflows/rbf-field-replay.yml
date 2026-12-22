@@ -43,6 +43,7 @@ on:
       - 'papers/data/rbf-field/conditioning/**'
       - 'papers/data/rbf-field/grounded/**'
       - 'papers/data/rbf-field/relations/**'
+      - 'papers/data/rbf-field/corroboration/**'
       - 'papers/data/rbf-field/MATH.md'
       - 'papers/data/rbf-field/ratios-review/checkpoint/**'
 permissions:
@@ -408,5 +409,49 @@ jobs:
         with:
           name: Q39-decoder-review
           path: ${{ runner.temp }}/Q39-review.html
+          if-no-files-found: error
+          retention-days: 30
+
+  corroboration:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Reproduce Q42 decisions before joining occupation labels
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd papers/data/rbf-field/corroboration && sha256sum -c SHA256SUMS)
+          node tools/rbf-field/corroborate-tests.mjs
+          for split in original reverse; do
+            for mode in pair priced single marginal shift; do
+              node tools/rbf-field/corroborate-run.mjs freeze "$split" "$mode"
+            done
+            node tools/rbf-field/corroborate-run.mjs verify "$split"
+          done
+          git diff --exit-code -- papers/data/rbf-field/corroboration
+          node tools/rbf-field/corroborate-score.mjs check
+          node tools/rbf-field/corroborate-verify-score.mjs check
+          node tools/rbf-field/adaptive-run.mjs example "$RUNNER_TEMP/q42.json"
+          node tools/rbf-field/corroborate-run.mjs request original "$RUNNER_TEMP/q42.json"
+      - name: Replay controlled records and generate the offline reviewer
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y python3-numpy
+          for program in test-corroborate corroborate-links corroborate-link-score corroborate-discover corroborate-discovery-score; do
+            /usr/bin/python3 "tools/rbf-field/$program.py"
+          done
+          /usr/bin/python3 tools/rbf-field/corroborate-review.py "$RUNNER_TEMP/PR342-Q42-review.html"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Q42-evidence-review
+          path: ${{ runner.temp }}/PR342-Q42-review.html
           if-no-files-found: error
           retention-days: 30
