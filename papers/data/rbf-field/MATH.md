@@ -1,4 +1,4 @@
-# Mathematics of recognition · Q1–Q42
+# Mathematics of recognition · Q1–Q43
 
 This is a consolidated derivation of the mathematical advances in [DATAFLOW](DATAFLOW.md) and the [question audit](QUESTION-AUDIT.md). Each question pairs the operation with its test. The equations use consistent notation across experiments. The numerical results refer to the specific banks linked below. They are not universal constants. [Q25](calibration/REPORT.md) and [Q26](repair/REPORT.md) compare expected and realized gains. Extend this record with each new numbered question, including the derivation, conditions, empirical limits and replay links.
 
@@ -28,6 +28,7 @@ This is a consolidated derivation of the mathematical advances in [DATAFLOW](DAT
 | [40](#verified-evidence) | Verify supplied facts and compare signed returns under reversal | Whether the decoder can infer missing roles and recover true orientation |
 | [41](#semantic-roles) | Learn action and actor with even and odd projections | Whether roles transfer when syntax changes or evidence is withheld |
 | [42](#corroboration) | Price contingent purchases and test minimum paid witnesses | Whether source agreement warrants excluding a rival |
+| [43](#formation) | Distinguish concentration, signed growth, finite gain and role accessibility | Whether intervention beats direct inference on new observations |
 
 ## Common notation and the five papers
 
@@ -1060,6 +1061,68 @@ $$
 At full history only stopping remains. This maximizes fitted orientation utility. Score full triples separately. A soft exclusion assigns the rejected orientation at most .05 probability.
 
 **Evidence boundary.** Conditional purchases scored 315/430 and 280/442 against Q35's 325 and 287. Paid hindsight reached 337 and 306. The learned joint table discovered a useful simulated pair and beat marginal forecasts on both held-out language panels. The experiment supplies the independent channels and does not measure their real availability. [Plan](corroboration/PLAN.md) · [Results and controls](corroboration/REPORT.md)
+
+<a id="formation"></a>
+### Q43. Can the field predict where an intervention changes meaning?
+
+[Study](formation/REPORT.md) · [Replay](../../../tools/rbf-field/FORMATION.md) · [Ambrogioni v6](https://arxiv.org/html/2603.20092v6) · [Cited work and stage mapping](formation/pilot/reading.tsv)
+
+**A. Reference field.** In Q43 write $s$ for precision, and $a$ for lens power. Let $R$ take unit reference values $r_i$ with prior $\pi_i$. Set $z=\alpha R+\sigma\epsilon$ for standard normal noise, $\alpha^2+\sigma^2=1$, $y=z/\alpha$, $s=\alpha^2/\sigma^2$ and $u=\log s$. Define
+
+$$
+w_i=\frac{\pi_i\exp(-s\|y-r_i\|^2/2)}{\sum_j\pi_j\exp(-s\|y-r_j\|^2/2)},\qquad
+m=\sum_iw_ir_i,\qquad C=\sum_iw_i(r_i-m)(r_i-m)^\top.
+$$
+
+For unit references the logits are $\log\pi_i+s y^\top r_i$ up to a constant. The marginal score is $(\alpha m-z)/\sigma^2$. In the increasing reverse variance-preserving clock $\tau$ used here the drift is $z/2+\nabla_z\log p(z)$, with $d\log\alpha^2/d\tau=1$ and $du/d\tau=1/\sigma^2$. Transforming the deterministic part gives
+
+$$
+\frac{dy}{du}=m-y,\qquad
+\nabla_y w_i=s w_i(r_i-m),\qquad
+J_y=sC-I,\qquad g_k=s\lambda_k(C)-1.
+$$
+
+These rates are relative to the moving signal scale. Dropping stochastic forcing changes the process. Q43 introduces a deterministic diagnostic beside the static PR reader. It is neither a trained sampler nor a probability-flow ODE. The clean sweep holds $y$ fixed, whereas the trajectory updates it. For $L_a$ applied to queries and references, rescale the grid by the ratio of native to lensed median squared reference chords. Uniform dilation then cancels. Variable local lens factors can still alter the path.
+
+**B. Local and accumulated growth.** For successive precisions $s_j<s_{j+1}$ set $h_j=1-s_j/s_{j+1}$. Integrating with the mean fixed through one step gives the map and its exact derivative
+
+$$
+y_{j+1}=y_j+h_j(m_j-y_j),\quad A_j=I+h_jJ_j,\quad
+P_j=A_{T-1}\cdots A_j.
+$$
+
+For a unit launch $v$ measure finite gain $\|P_jv\|$ and fraction outside that direction $1-(v^\top P_jv)^2/\|P_jv\|^2$. Successive matrices need not commute. If $B$ has rows $r_i-m$, the weighted Gram matrix $\mathrm{diag}(\sqrt w) BB^\top\mathrm{diag}(\sqrt w)$ shares the nonzero spectrum of $C$. This avoids a dense ambient decomposition. At native step 12, 47/254 instantaneous leading rates were positive but 119/254 leading perturbations grew over the remaining updates.
+
+The graph ablation uses a different operator. For kernel $K$, degree $D$, orthonormal nonstationary eigenvectors $U$ of $D^{-1/2}KD^{-1/2}$, normalized query weights $W$ and inverse-size family indicators $F$, remove
+
+$$
+B_8=WD^{-1/2}U_8 U_8^\top D^{1/2}F
+$$
+
+from $WF$. Compare to removing a row permutation of $B_8$, which preserves its Frobenius norm. Restore by addition. For the two finite reflections compute the mixed log-odds difference $f_{11}-f_{10}-f_{01}+f_{00}$ holding the original rivals fixed. Neither spectral energy nor a large interaction proves growth. A classical graph Turing test requires negative spectral abscissa at the uniform mode and positive abscissa of $J_0-\ell D_{\rm diff}$ at an available nonuniform eigenvalue $\ell$. The pilot supplied such an operator on a cube as a positive control. Ambrogioni's worked patch model peaks at zero wavenumber. We make no Turing claim for the learned system.
+
+**C. Semantic resolution.** For partition $c$ set $p_c=\sum_{i\in c}w_i$ with conditional mean $m_c$ and covariance $C_c$. Then
+
+$$
+\nabla_y\log(p_a/p_b)=s(m_a-m_b),\qquad
+\nabla_y^2\log(p_a/p_b)=s^2(C_a-C_b).
+$$
+
+The Fisher information of the family assignment is $s^2\mathrm{Cov}_c(m_c)$. The remaining reference information is $s^2\sum_c p_c C_c$, positive semidefinite by total covariance. The directional share reported in Q43B is the ratio of summed between-group to summed total projected variance. Displacement within a family may have little effect on its probability. The Hessian can distinguish equal local means.
+
+On a finite precision grid let $b_j=\arg\max_c p_{cj}$. Record $\min\{j:\forall k\ge j,\ b_k=b_T\}$. For sustained concentration add $p_{b_T k}\ge0.8$ for every remaining $k$. Mark no crossing separately. These are retrospective summaries. Report entropy in bits, terminal correctness and target support independently. A singleton class per candidate makes the clean winner independent of positive precision for equal priors. An absent target has exactly zero probability.
+
+**D. Intervening without the answer.** Select the unassisted terminal pair $a,b$ on the returned vector. Initialize $q_T=m_a-m_b$ and propagate $q_j=A_j^\top q_{j+1}$ backwards. The largest $\|q_j\|$, over indices before updates, predicts the largest possible first-order log-odds change from a fixed length pulse. For a unit donor $d$ the predicted signed change is $0.05s_T q_j^\top d$. The ranking uses neither $d$ nor the label. It can overestimate useful gain if $d$ points elsewhere or the rivals change. On matched E it scored 170/254, equal to the midpoint and below the direct 185.
+
+On fresh triples rank the smallest gaps between the two largest raw cosine scores or the largest Q41 development gains. Spend $k=48$ of $n=96$ source bundles, then use the same combined source rule. For pooled and assisted correctness $b_i,a_i$, uniform expected hits equal $\sum_i b_i+(k/n)\sum_i(a_i-b_i)$. Utility subtracts $0.05k$. This budget is separate from the occupation panel.
+
+**E. Accessible direction.** For marker activations $h_+,h_-$ at a fixed receive site form $d=(h_+-h_-)/\|h_+-h_-\|$, with zero mapped to zero. Flatten memory across its six slots when probing the input. Stack one row per distinct Q41 training form in $X$. For signs $t$ of the actor relative to the sorted name pair fit
+
+$$
+\beta=X^\top(XX^\top+0.2I)^{-1}t,\qquad b=d^\top\beta.
+$$
+
+The established Q41 even head supplies the verb. Copy the lexically sorted identities in forward or reverse order according to the sign of $b$. Abstain on ties. Write the two memory assignments as $M_0\pm M_1$. Test erasing, negating and restoring $M_1$ in each attention layer, and isolate individual slots. The primary D probe obtained 82/96 with all 96 identities intact. Memory probes, token likelihoods and generated facts are different observables. The typed renderer selects one roster string. A second reader scores its archived embedding.
 
 ## How to read a claim
 

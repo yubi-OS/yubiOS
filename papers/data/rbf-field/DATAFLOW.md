@@ -147,6 +147,15 @@ flowchart TD
   D42 --> E
   P41 -.-> L42["Q42 · Simulate independent witness and linked records"]
   L42 --> E
+  S4 --> A43["Q43A · Sweep clean precision and chart resolution"]
+  S9 --> B43["Q43B · Perturb and restore spectral modes"]
+  A43 --> C43["Q43C · Track support and commitment by partition"]
+  S11 --> C43
+  B43 --> D43["Q43D · Select a pulse or price a source"]
+  C43 --> D43
+  D43 --> E
+  S14 --> R43["Q43E · Patch memory and copy ordered roles"]
+  R43 --> S15
   Q31 --> E
   Q36 --> E
   Q36b --> E
@@ -711,3 +720,20 @@ At 705 checks Q42 scored 315/430 and 280/442. Q35 retained the lead at 325 and 2
 A separate Q41 simulation gave the reader a roster pair and three noisy records. A learned joint distribution discovered two useful links that were uninformative individually. The simulation exercises the acquisition policy with known source relationships. It adds no verified facts to S14.
 
 [Plan](corroboration/PLAN.md) · [Study](corroboration/REPORT.md) · [Math](MATH.md#corroboration) · [Recorded evidence](corroboration/occupations.json) · [Simulation](corroboration/discovery.json) · [Run and review](../../../tools/rbf-field/CORROBORATE.md)
+
+<a id="formation"></a>
+### 43. Where does semantic information become usable?
+
+[Study and decisions](formation/REPORT.md) · [Plan](formation/PLAN.md) · [Derivation](MATH.md#formation) · [Interactive review](formation/review.html) · [Run locally](../../../tools/rbf-field/FORMATION.md) · [Ambrogioni pilot](formation/pilot/PR342-Ambrogioni.html) · [29 references](formation/pilot/reading.tsv)
+
+Q43 instruments the entire dataflow around the existing direct reader. Precision in a clean sweep, steps in an added trajectory, purchase counts, layer depth and token positions are separate variables. The original Q1–42 decisions, model weights, routes and endpoint contracts are unchanged.
+
+| Investigation | Input and operation | What changed |
+|---|---|---|
+| A · S0–S6 | Pin the source and roster, encode all 1,024 coordinates, fit the reference frame, compare PCA prefixes, stereographic display, curve and scale-matched lens. | At the sharp endpoint, original Schema family hits were 216 native and 221 matched. The PC1 curve got 67 and failed the existing variance gate. |
+| B · S7–S9 | Reflect two coordinates, shuffle labels, remove and restore graph components, then propagate small perturbations through a separate RBF trajectory. | At native step 12 only 47/254 leading directions had positive instantaneous growth. The remaining updates amplified 119. No natural Turing instability was established. |
+| C · S10–S11 | Aggregate the same reference mass along Schema paths, SOC prefixes and candidate roles. Track missing support before interpreting confidence. | The child settled first in 32 of 156 jointly correct native Schema decisions. The occupation splits share no broad-group targets. New statements yielded 96/96 name pairs, 93 actions and 58 exact triples by native cosine. |
+| D · S12–S13 | Use terminal pair sensitivity to select one earlier source pulse. Separately rank 48 requests by observed ambiguity or Q41 gain. | Matched E gained 24 over untreated iteration but tied the midpoint at 170/254 and lost to direct 185. At equal purchase count geometry got 81/96 and learned gain 82. |
+| E · S14–S15 | Copy roster identities into ordered slots, patch the two attention writes, render the predicted active statement and read its cached Cloudflare embedding. | The primary D second-layer probe got 82/96, against 88 for source markers and 90 for Q41 combined. D memory also got 90. Reading the primary output back gave 75, with one repair and eight harms. |
+
+Keep the direct vote and the typed roles available for review. A stable or confident winner cannot certify a fact. The relation study uses four new names and 48 new phrasings in both orders, with known verbs and closed candidate lists. Earlier panels and the pilot remain exploratory. The only new hosted inference was Cloudflare BGE-M3 CLS for the [336 archived inputs](formation/fresh-receipt.json).
