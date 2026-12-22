@@ -86,12 +86,14 @@ def observe(h, j, b):
     return h[:j] + str(b) + h[j + 1 :]
 
 
-def solve(fit, k, actor, mode):
+def solve(fit, k, actor, mode, likelihood=None, price=PRICE):
     """Return a complete decision table for one prior. Columns are W, D, E."""
     p = fit["prior"][k]
 
     def weight(y, h):
         v = p if y == actor else 1 - p
+        if likelihood is not None:
+            return v * likelihood(y, h)
         w, d, e = h
         if w != "-":
             z = fit["witness"] if int(w) == y else 1 - fit["witness"]
@@ -120,7 +122,7 @@ def solve(fit, k, actor, mode):
             for j, token in enumerate(h):
                 if token != "-":
                     continue
-                gain = -PRICE
+                gain = -price
                 for bit in (0, 1):
                     sub = observe(h, j, bit)
                     _, c, m = state(sub)
