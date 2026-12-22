@@ -3,7 +3,7 @@
 import sys
 import numpy as np
 import torch
-from formation_data import ROOT, NAMES, PAIRS, data, r, records, load
+from formation_data import ROOT, NAMES, data, r, records, load
 from grounded import Grounded, action
 import condition as c
 
@@ -85,7 +85,7 @@ def trace(g, model, x, patch):
             u[:, j] = m[:, j]
             states[k] = last(u, u)
         assert torch.allclose(states["restored"], b, atol=2e-5)
-        # Teacher-forced prefix sensitivity. No true name or predicate provided.
+        # Fixed unknown-token prefix sensitivity. No true name or predicate provided.
         for j in (1, 2, 3):
             prefix = torch.tensor([[1] + [3] * j]).expand(len(z), -1)
             states["prefix" + str(j)] = model(z, prefix, tail=True)[0][:, 0]
@@ -157,7 +157,7 @@ def predict():
         if proposal:
             assert pred["D-reversed"] == proposal[::-1]
         text = action(*proposal)[0] if proposal else None
-        # Use the independent embedding already computed for every candidate string.
+        # Use the embedding already computed for every candidate string.
         returned = None
         if text:
             vec = anchors[lines.index(text)]

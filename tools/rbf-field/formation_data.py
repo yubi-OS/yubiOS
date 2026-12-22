@@ -1,7 +1,7 @@
 """Q43 synthetic challenge. Source texts, marker pairs, then every possible output."""
 
 from pathlib import Path
-import csv, random, json, sys
+import csv, random, sys
 from itertools import combinations
 import numpy as np
 import relations as r
@@ -40,7 +40,13 @@ def texts():
 
 
 def load():
-    seq = texts()
+    receipt = ROOT / "fresh-receipt.json"
+    if (
+        data.digest(receipt.read_bytes())
+        != "b27a44c1bb48e30fb1986533359a5e95d63e08d8cadf59ca82725fad55dd7e88"
+    ):
+        raise ValueError("unexpected Q43 input order or receipt")
+    seq = data.read(receipt)["texts"]
     x = r.read_bank(ROOT, "fresh", seq)
     return seq[:96], x[:96], dict(zip(seq[96:192], x[96:192], strict=True)), x[192:]
 
@@ -50,6 +56,8 @@ if __name__ == "__main__":
         data.save(Path(sys.argv[2]), texts())
     elif sys.argv[1] == "archive":
         raw = Path(sys.argv[2]).read_bytes()
+        if data.digest(raw) != data.read(ROOT / "fresh-receipt.json")["sha256"]:
+            raise ValueError("fresh bytes differ from the frozen bank")
         assert len(raw) == len(texts()) * 4096
         (ROOT / "fresh.f32").write_bytes(raw)
         data.save(

@@ -1,12 +1,12 @@
 """Resolution and hierarchy sweeps. Run from the repository root."""
 
 from itertools import combinations
-import hashlib, json, sys
+import sys
 import numpy as np
 from scipy.spatial.distance import pdist
 from scipy.special import softmax, xlogy
 from scipy.sparse import csr_matrix
-from formation_data import ROOT, NAMES, PAIRS, data, r, records, load
+from formation_data import ROOT, NAMES, data, r, records, load
 
 sys.path.insert(0, str(ROOT / "pilot"))
 import field as f
@@ -156,7 +156,10 @@ def geometry(R, X, v, y):
     Z = (R - mu) @ U.T
     Q = (X - mu) @ U.T
     prefix = {
-        str(j): test(Z[:, :j], Q[:, :j]) for j in [2, 3, 6, 12, 24, 48, 96, 192, len(Z)]
+        str(j): test(Z[:, :j], Q[:, :j])
+        for j in sorted(
+            {min(k, len(Z) - 1) for k in [2, 3, 6, 12, 24, 48, 96, 192, len(Z)]}
+        )
     }
 
     def sphere(z):
