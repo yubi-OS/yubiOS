@@ -27,7 +27,29 @@ const views = [1, 2, 3].map((k) =>
 const { query } = profiles(ref, views, model),
   ctx = neighborhood(ref, model)
 const build = (v, p) => ({ ...query(v, p), context: ctx(v) })
-if (cmd === 'freeze') {
+if (cmd === 'verify') {
+  const { fitVerifier, verify } = await import('./corroborate-fit.mjs')
+  const verifier = fitVerifier(ref, views)
+  const items = ids.map((id, i) => build(vector(id), priors[i]))
+  function predictions(trace) {
+    const histories = items.map(() => [])
+    for (const [i, id] of trace) histories[i].push(id)
+    return items.map((item, i) => verify(item, histories[i], verifier))
+  }
+  const result = {
+    fit: verifier,
+    q35: predictions(load('attainment/' + split + '.json').main),
+    pair: predictions(load('corroboration/' + split + '-pair.json')),
+  }
+  writeFileSync(
+    new URL(
+      '../../papers/data/rbf-field/corroboration/' + split + '-verifier.json',
+      import.meta.url,
+    ),
+    JSON.stringify(result) + '\n',
+  )
+  console.log(split, verifier.n, 'reference examples')
+} else if (cmd === 'freeze') {
   if (!['pair', 'shift', 'priced', 'single', 'marginal'].includes(arg))
     throw Error('unknown study')
   const items = ids.map((id, i) => build(vector(id), priors[i]))
