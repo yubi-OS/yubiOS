@@ -1,5 +1,7 @@
 # The five-paper data flow, and where an RBF kernel belongs
 
+> **Restore replay assets first.** Run `python tools/rbf-field/replay_assets.py` from the repository root. The [pinned source archive](https://github.com/yubi-OS/yubiOS/archive/98f89db24033bd080a71f2363d91fb7e80ced871.tar.gz) holds the historical weights, vectors and compressed banks. Each restored file must match ASSETS.sha256. Historical file links and offline commands assume a hydrated checkout. Use `--only repair/vectors.f32` for the title bank, or `--pack /tmp/rbf-assets.tar.gz` then `--archive /tmp/rbf-assets.tar.gz` to transfer a verified copy. This migration reduces the current tree. Earlier commits remain intact.
+
 Plan committed before any measurement (2026-11-30). Supersedes the closed PR #341, which committed a stored vector bank and used the out-of-date 2286 × 9 master matrix. Neither is used here.
 
 ## Original live-run protocol (Q1–Q8)
