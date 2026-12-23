@@ -117,7 +117,7 @@ def roles(panel, cache):
 def open_scores():
     x = bank()
     fs = c.Frame()
-    field = Field(fs)
+    field = Field(fs, prior="empirical")
     gen = choices()
     picks = data.read(ROOT / "open-decisions.json")
     inputs = {k: (t, np.stack([table[a] for a in t])) for k, (t, table) in gen.items()}

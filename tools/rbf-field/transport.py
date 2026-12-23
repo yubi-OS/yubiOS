@@ -1,4 +1,4 @@
-"""Frozen Q44 transport field. No outcomes or generated labels in the reader."""
+"""Class-balanced transport with explicit historical Q44 replay. No outcomes or generated labels in the reader."""
 
 import numpy as np
 from scipy.special import softmax
@@ -6,10 +6,31 @@ from formation import chart
 from formation_flow import top
 
 
+def log_reference_prior(H, prior="equal"):
+    """Mass per reference for a partition. Historical Q44 treated each row equally."""
+    H = np.asarray(H)
+    if H.ndim != 2 or not np.isin(H, [0, 1]).all() or not (H.sum(1) == 1).all():
+        raise ValueError("expected one family per reference")
+    counts = H.sum(0)
+    if not counts.size or not (counts > 0).all():
+        raise ValueError("every class needs a reference")
+    if isinstance(prior, str):
+        if prior == "empirical":
+            return np.zeros(len(H))
+        if prior != "equal":
+            raise ValueError("unknown prior")
+        prior = np.ones(len(counts)) / len(counts)
+    p = np.asarray(prior, float)
+    if p.shape != counts.shape or not (p > 0).all() or not np.isclose(p.sum(), 1):
+        raise ValueError("expected positive class probabilities")
+    return np.log(H @ (p / counts))
+
+
 class Field:
-    def __init__(self, frame):
+    def __init__(self, frame, *, prior="equal"):
         self.R = frame.x
-        self.H = frame.hot
+        self.H = np.asarray(frame.hot)
+        self.log_prior = log_reference_prior(self.H, prior)
         self.T, rho = chart(self.R)
         self.Y = self.T(self.R)
         self.G = self.Y @ self.Y.T
@@ -17,7 +38,7 @@ class Field:
         assert np.allclose(self.Y, frame.y)
 
     def weights(self, x):
-        w = softmax(self.s * (self.T(x) @ self.Y.T), axis=1)
+        w = softmax(self.s * (self.T(x) @ self.Y.T) + self.log_prior, axis=1)
         p = w @ self.H
         if not np.allclose(p.sum(1), 1):
             raise ValueError("occupancy leak")

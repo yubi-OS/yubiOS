@@ -1,5 +1,20 @@
 # rbf-field
 
+## Through Q44
+
+[Integrated revision](../../papers/data/rbf-field/integration/PLAN.md) · [Reproduction guide](INTEGRATION.md) · [Question audit](../../papers/data/rbf-field/QUESTION-AUDIT.md)
+
+| Study | Evidence | Replay |
+|---|---|---|
+| Q44 | [Preserve roles and family information through text](../../papers/data/rbf-field/transport/REPORT.md) | [TRANSPORT.md](TRANSPORT.md) |
+| Q43 | [Measure formation, growth and intervention effects](../../papers/data/rbf-field/formation/REPORT.md) | [FORMATION.md](FORMATION.md) |
+| Q42 | [Combine evidence and verify switches](../../papers/data/rbf-field/corroboration/REPORT.md) | [CORROBORATE.md](CORROBORATE.md) |
+| Q41 | [Separate identity, action and orientation](../../papers/data/rbf-field/relations/REPORT.md) | [RELATIONS.md](RELATIONS.md) |
+| Q40 | [Render verified clauses](../../papers/data/rbf-field/grounded/REPORT.md) | [GROUNDED.md](GROUNDED.md) |
+| Q39 | [Compare persistent and block decoders](../../papers/data/rbf-field/conditioning/REPORT.md) | [CONDITION.md](CONDITION.md) |
+
+Q33 remains the last two-direction gate winner (323/430 and 282/442). Q35 scored 325/430 and 287/442 at 705 checks, clearing only the reverse bound. Its 348 attainable original cases are a hindsight count. Q36, Q36b and Q42 reused its purchase schedule.
+
 **Q38** · [Replay rating geometry](ALPHABET.md) · [Study](../../papers/data/rbf-field/alphabet/REPORT.md)
 
 **Q37 release transfer** · [Replay four-symbol ratings](FOUR.md) · [Study](../../papers/data/rbf-field/quaternary/REPORT.md) · [Q30–Q36b study index](../../papers/data/rbf-field/README.md)
@@ -82,4 +97,4 @@ Question 9 adds the `readout` mode to both runners. It emits the native and powe
 
 Question 10 adds a trained [prefix decoder and outline generator](../../papers/data/rbf-field/DECODER.md). Single-input inference accepts a JSON array of 1,024 embedding coordinates or 64 calibrated kernel readings. Evaluation re-embeds generated strings and compares them with the matching and cyclically reassigned sources.
 
-[Q15 reciprocal live acquisition, offline decoder replay and curve checks](../../papers/data/rbf-field/reciprocal/REPORT.md) · [Answers and evidence for all 15 questions](../../papers/data/rbf-field/QUESTION-AUDIT.md)
+[Q15 reciprocal live acquisition, offline decoder replay and curve checks](../../papers/data/rbf-field/reciprocal/REPORT.md) · [Answers and evidence for all 45 units through Q44, including Q36b](../../papers/data/rbf-field/QUESTION-AUDIT.md)

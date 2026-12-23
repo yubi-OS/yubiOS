@@ -120,7 +120,7 @@ def stages(model, panel):
 
 
 if __name__ == "__main__":
-    model = Transport()
+    model = Transport(prior="empirical")
     cache = load("echo")
     y = np.stack(
         [cache[t] for t in data.read(ROOT / "open-decisions.json")["selected"]]

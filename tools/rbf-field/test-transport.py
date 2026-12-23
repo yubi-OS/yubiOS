@@ -20,7 +20,7 @@ def get(name):
 class TransportTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.model = Transport()
+        cls.model = Transport(prior="empirical")
 
     def test_axis(self):
         rng = np.random.default_rng(44)

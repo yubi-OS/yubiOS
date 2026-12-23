@@ -94,7 +94,7 @@ def prepare(dest):
     reader = c.Reader(c.ARCHIVE, "D")
     f = reader.frame
     x = bank()
-    p, g, carry = Field(f).observe(x)
+    p, g, carry = Field(f, prior="empirical").observe(x)
     aux = axes(reader)
     modes = dict(patch=1 - carry, constant=np.full(len(x), 0.75))
     result = {}
@@ -154,7 +154,7 @@ def similarity(a, b):
 
 def predict(dest):
     fs = c.Frame()
-    f = Field(fs)
+    f = Field(fs, prior="empirical")
     x = bank()
     p, s, b = measures(fs, f, x)
     gen = choices()

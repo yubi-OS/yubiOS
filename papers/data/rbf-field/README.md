@@ -1,5 +1,20 @@
 # RBF field study: the five-paper data flow on live embeddings
 
+## Through Q44
+
+[Integrated revision](integration/PLAN.md) · [Reproduction guide](../../../tools/rbf-field/INTEGRATION.md) · [Question audit](QUESTION-AUDIT.md)
+
+| Study | Evidence | Replay |
+|---|---|---|
+| Q44 | [Preserve roles and family information through text](transport/REPORT.md) | [TRANSPORT.md](../../../tools/rbf-field/TRANSPORT.md) |
+| Q43 | [Measure formation, growth and intervention effects](formation/REPORT.md) | [FORMATION.md](../../../tools/rbf-field/FORMATION.md) |
+| Q42 | [Combine evidence and verify switches](corroboration/REPORT.md) | [CORROBORATE.md](../../../tools/rbf-field/CORROBORATE.md) |
+| Q41 | [Separate identity, action and orientation](relations/REPORT.md) | [RELATIONS.md](../../../tools/rbf-field/RELATIONS.md) |
+| Q40 | [Render verified clauses](grounded/REPORT.md) | [GROUNDED.md](../../../tools/rbf-field/GROUNDED.md) |
+| Q39 | [Compare persistent and block decoders](conditioning/REPORT.md) | [CONDITION.md](../../../tools/rbf-field/CONDITION.md) |
+
+Q33 remains the last two-direction gate winner (323/430 and 282/442). Q35 scored 325/430 and 287/442 at 705 checks, clearing only the reverse bound. Its 348 attainable original cases are a hindsight count. Q36, Q36b and Q42 reused its purchase schedule.
+
 [Q38](alphabet/REPORT.md) compares learned partitions and continuous ratings on Q37 purchases. [Replay](../../../tools/rbf-field/ALPHABET.md)
 
 [Q37](quaternary/REPORT.md) tests Importance and Level on 243 updated O*NET profiles. [Source provenance](quaternary/SOURCES.md) · [Replay](../../../tools/rbf-field/FOUR.md)
@@ -24,7 +39,7 @@
 
 [Q21](pole/REPORT.md) distinguishes coverage, lens direction and decision bounds. The signed completion rule saved 36.6% of directional checks at identical predictions. [Run the audit](../../../tools/rbf-field/POLE.md).
 
-30 November 2026. [Plan](PLAN.md) · [Data flow through Q38](DATAFLOW.md) · [RBF mathematics](RBF.md) · [Sources](SOURCES.md) · [Instrument](../../../tools/rbf-field/README.md)
+30 November 2026. [Plan](PLAN.md) · [Data flow through Q44](DATAFLOW.md) · [RBF mathematics](RBF.md) · [Sources](SOURCES.md) · [Instrument](../../../tools/rbf-field/README.md)
 
 [Q20](direction/REPORT.md) combines a signed Gibbs tangent with spectral contrasts to select four hidden-field checks. [Run the directional audit](../../../tools/rbf-field/DIRECTION.md).
 

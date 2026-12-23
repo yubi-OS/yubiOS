@@ -33,12 +33,12 @@ class Axis:
 
 
 class Transport:
-    def __init__(self):
+    def __init__(self, *, prior="equal"):
         g = Grounded("E")
         self.reader = r.Reader()
         self.frame = g.reader.frame
         self.net = g.reader.model
-        self.field = Field(self.frame)
+        self.field = Field(self.frame, prior=prior)
         seen = {}
         for q, a, _, b in data.rows("train"):
             seen.setdefault(r.probes(q, (a, b))[0], (q, 1 if a < b else -1))
@@ -219,7 +219,7 @@ def render(panel, rows, names, A, reader):
 
 
 def predict(dest):
-    model = Transport()
+    model = Transport(prior="empirical")
     alltexts = []
     for panel in PANELS:
         args = inputs(panel)

@@ -75,7 +75,7 @@ def replay(panel, index, *, retry=False):
         echo.update(load("recheck"))
     # The one-text call is the separate pass. Only that vector reaches read().
     return one(
-        Transport(),
+        Transport(prior="empirical"),
         q[index],
         names,
         lambda strings: [(echo if len(strings) == 1 else staged)[s] for s in strings],
