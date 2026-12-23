@@ -1,0 +1,214 @@
+{
+ "function_sha256": {
+  "all": "27986bd956c0f9a72baae2a575ffbc5893b350a157a63043057da0895c960aa9"
+ },
+ "graph": {
+  "chart": "lensed",
+  "k": 8,
+  "references": 404,
+  "all": {
+   "component": 404,
+   "nodes": 404,
+   "edges": 2136,
+   "diameter": 5,
+   "d_l": null,
+   "d_l_r2": null,
+   "d_l_points": 2,
+   "d_w": 1.5148,
+   "d_w_r2": 0.98706,
+   "d_w_points": 4,
+   "msd": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2.9844
+    ],
+    [
+     3,
+     4.6875
+    ],
+    [
+     4,
+     6.125
+    ],
+    [
+     6,
+     7.7188
+    ],
+    [
+     9,
+     8.6406
+    ],
+    [
+     13,
+     10.141
+    ],
+    [
+     20,
+     11.063
+    ]
+   ],
+   "d_s": 4.7176,
+   "d_s_r2": 0.99892,
+   "spectral_gap": 1.1044,
+   "einstein": {
+    "verdict": "insufficient",
+    "reason": "missing exponent"
+   }
+  },
+  "families": {
+   "Action": {
+    "references": 62,
+    "component": 62,
+    "nodes": 62,
+    "edges": 319,
+    "diameter": 4,
+    "d_l": null,
+    "d_l_r2": null,
+    "d_l_points": 1,
+    "d_w": 2.129,
+    "d_w_r2": 0.9458,
+    "d_w_points": 4,
+    "d_s": 4.7219,
+    "d_s_r2": 0.99228,
+    "spectral_gap": 1.1243,
+    "einstein": {
+     "verdict": "insufficient",
+     "reason": "missing exponent"
+    }
+   },
+   "CreativeWork": {
+    "references": 101,
+    "component": 101,
+    "nodes": 101,
+    "edges": 509,
+    "diameter": 4,
+    "d_l": null,
+    "d_l_r2": null,
+    "d_l_points": 2,
+    "d_w": 1.5615,
+    "d_w_r2": 0.98663,
+    "d_w_points": 3,
+    "d_s": 4.4096,
+    "d_s_r2": 0.99192,
+    "spectral_gap": 1.6736,
+    "einstein": {
+     "verdict": "insufficient",
+     "reason": "missing exponent"
+    }
+   },
+   "Event": {
+    "references": 21,
+    "component": 21,
+    "nodes": 21,
+    "edges": 120,
+    "diameter": 2,
+    "d_l": null,
+    "d_l_r2": null,
+    "d_l_points": 0,
+    "d_w": null,
+    "d_w_r2": null,
+    "d_w_points": 0,
+    "d_s": 4.3782,
+    "d_s_r2": 0.94502,
+    "spectral_gap": 5.3505,
+    "einstein": {
+     "verdict": "insufficient",
+     "reason": "missing exponent"
+    }
+   },
+   "Intangible": {
+    "references": 153,
+    "component": 153,
+    "nodes": 153,
+    "edges": 809,
+    "diameter": 4,
+    "d_l": null,
+    "d_l_r2": null,
+    "d_l_points": 2,
+    "d_w": null,
+    "d_w_r2": null,
+    "d_w_points": 2,
+    "d_s": 4.7226,
+    "d_s_r2": 0.99533,
+    "spectral_gap": 1.8737,
+    "einstein": {
+     "verdict": "insufficient",
+     "reason": "missing exponent"
+    }
+   },
+   "Organization": {
+    "references": 41,
+    "component": 41,
+    "nodes": 41,
+    "edges": 217,
+    "diameter": 3,
+    "d_l": null,
+    "d_l_r2": null,
+    "d_l_points": 1,
+    "d_w": null,
+    "d_w_r2": null,
+    "d_w_points": 2,
+    "d_s": 4.4556,
+    "d_s_r2": 0.97129,
+    "spectral_gap": 2.4693,
+    "einstein": {
+     "verdict": "insufficient",
+     "reason": "missing exponent"
+    }
+   },
+   "Place": {
+    "references": 26,
+    "component": 26,
+    "nodes": 26,
+    "edges": 136,
+    "diameter": 3,
+    "d_l": null,
+    "d_l_r2": null,
+    "d_l_points": 1,
+    "d_w": 7.5798,
+    "d_w_r2": 0.82517,
+    "d_w_points": 3,
+    "d_s": 4.9492,
+    "d_s_r2": 0.96417,
+    "spectral_gap": 2.8569,
+    "einstein": {
+     "verdict": "insufficient",
+     "reason": "missing exponent"
+    }
+   }
+  },
+  "family_spread": {
+   "d_l": {
+    "observed_sd": 0,
+    "null_mean": 0,
+    "z": null,
+    "p": 1
+   },
+   "d_w": {
+    "observed_sd": 3.323,
+    "null_mean": null,
+    "z": null,
+    "p": 0.2
+   }
+  },
+  "note": "Transcribed from the Cloudflare execute result (function hash verified against sandbox.mjs --hashes graph at ee735fb). family_spread is degenerate and not a test: d_l is missing for every family (fewer than 3 ball radii before half the component), so its sd is computed over an empty list, and d_w is missing for some shuffled draws, so the null mean is undefined.",
+  "bank": "schema.org 30.1 type hierarchy (all eligible types below the six roots)",
+  "provenance": {
+   "csv_sha256": "27c98363f5a79c269f936f15d2d02eaaf1808750d96e9ed2f3e583f6845760d0",
+   "url": "https://raw.githubusercontent.com/schemaorg/schemaorg/b997b3eafe57ecf1ffafee06ab64287732668dcf/data/releases/30.1/schemaorg-current-https-types.csv",
+   "items": 658,
+   "input_sha256": "1fc728832ad0884b69d7f0a2e16dd9f6661a51f5288f3eba682a7e033de63749",
+   "model": "@cf/baai/bge-m3",
+   "embedded_utc": "2026-11-30T18:17:56.940Z",
+   "batches": 28,
+   "pooling": [
+    "cls"
+   ],
+   "texts_sha256": "6d0aeecb410da7716ea98e0f5d7cfb63f16234d1e4a45402a91f82f80f7c7518"
+  }
+ }
+}

@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Q42 · The cost of corroboration</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #f6f5ef;
+      color: #172f33;
+      font: 16px/1.5 system-ui;
+      margin: 0;
+    }
+    main {
+      max-width: 1060px;
+      margin: auto;
+      padding: 38px 5%;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0 0 14px;
+    }
+    h1,
+    h2 {
+      font: normal clamp(32px, 5vw, 58px)/1.06 Georgia;
+      letter-spacing: -0.032em;
+    }
+    h2 {
+      font-size: 32px;
+    }
+    header,
+    section {
+      padding: 26px 0;
+      border-bottom: 1px solid #b9c6bc;
+    }
+    header p {
+      font-size: 19px;
+      max-width: 740px;
+    }
+    small,
+    .eyebrow {
+      font: 600 12px/1.4 monospace;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #146559;
+    }
+    .controls,
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 15px 0;
+    }
+    label {
+      min-width: 0;
+      display: block;
+    }
+    select {
+      display: block;
+      max-width: 100%;
+      padding: 9px;
+      border: 1px solid #96aaa4;
+      background: white;
+      color: inherit;
+      font: inherit;
+      border-radius: 5px;
+    }
+    .stats div {
+      flex: 1 1 146px;
+      background: #e3eee6;
+      padding: 15px;
+      border-radius: 5px;
+    }
+    strong {
+      display: block;
+      font: 36px Georgia;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+    th,
+    td {
+      border-bottom: 1px solid #d3dcd6;
+      text-align: right;
+      padding: 9px 6px;
+    }
+    th:first-child,
+    td:first-child {
+      text-align: left;
+    }
+    .scroll {
+      overflow: auto;
+      margin: 14px 0;
+    }
+    th {
+      color: #40605e;
+      font-size: 14px;
+    }
+    article {
+      background: white;
+      border-radius: 7px;
+      padding: 19px;
+      margin-top: 15px;
+    }
+    article h3 {
+      font-size: 21px;
+    }
+    .focus {
+      background: #d5e9e0;
+    }
+    .bad {
+      color: #983f25;
+    }
+    .ok {
+      color: #13664b;
+    }
+    footer {
+      margin: 26px 0;
+      font-size: 14px;
+    }
+    #chart {
+      display: grid;
+      gap: 9px;
+      margin: 20px 0;
+    }
+    .bar {
+      display: grid;
+      grid-template-columns: 95px 1fr 60px;
+      align-items: center;
+      gap: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    i {
+      display: block;
+      height: 12px;
+      border-radius: 2px;
+      background: #267969;
+      min-width: 1px;
+    }
+    a {
+      color: #145c53;
+    }
+  </style>
+  <main>
+    <header>
+      <p class="eyebrow">yubiOS &nbsp; / &nbsp; PR 342 &nbsp; / &nbsp; Q42</p>
+      <h1>The cost of corroboration</h1>
+      <p>
+        Buying pairs helped when two records had a reliable link. On occupation
+        titles, agreement across questionnaires still left too many wrong
+        decisions to replace Q35.
+      </p>
+    </header>
+    <section>
+      <p class="eyebrow">01 &nbsp; Recorded evidence · O*NET 27.0</p>
+      <h2>What did each check buy?</h2>
+      <div class="controls">
+        <label
+          >Panel<select id="panel">
+            <option value="original">Original · 430 titles</option>
+            <option value="reverse">Reverse · 442 titles</option>
+          </select></label
+        >
+        <label
+          >Price per check in correct decisions<select id="price">
+            <option>0</option>
+            <option>0.025</option>
+            <option selected>0.05</option>
+            <option>0.10</option>
+            <option>0.20</option>
+          </select></label
+        >
+      </div>
+      <div id="stats" class="stats"></div>
+      <p id="outcome"></p>
+      <div id="budget" class="scroll"></div>
+      <p>
+        Utility subtracts price × checks from correct titles. Changing price
+        here revalues fixed purchases. Early stopping was planned at 0.05. Each
+        panel uses the other panel for training.
+      </p>
+      <details>
+        <summary>Compare at the same budget</summary>
+        <div class="scroll" id="curves"></div>
+      </details>
+    </section>
+    <section>
+      <p class="eyebrow">02 &nbsp; Decision audit · Q42 at 705 checks</p>
+      <h2>When did the evidence disagree?</h2>
+      <p id="note"></p>
+      <div class="controls">
+        <label
+          >Cases with paid evidence<select id="kind">
+            <option>Support and contradiction</option>
+            <option>Corroborated</option>
+            <option>Correct rival blocked</option>
+            <option>All queried titles</option>
+          </select></label
+        ><label>Occupation<select id="title"></select></label>
+      </div>
+      <article id="detail"></article>
+      <p>
+        Each step costs one check. The shortest subset reproduces a decision in
+        hindsight. A blocked group cannot win any paid subset under this vote
+        rule. Its real-world interpretation remains possible.
+      </p>
+    </section>
+    <section>
+      <p class="eyebrow">03 &nbsp; Simulation only · Q41 statements</p>
+      <h2>Can a reader discover a useful pair?</h2>
+      <p>
+        Two simulated records share an event identifier. Their combination
+        helps identify who acted. W is the witness, D the registry and E the event. These bars show
+        information about the actor in bits estimated from development
+        responses.
+      </p>
+      <div id="chart"></div>
+      <label
+        >Simulated panel<select id="sim">
+          <option value="test">Primary · 288 statements</option>
+          <option value="transfer">Harder · 96 statements</option>
+          <option value="q40">Historical · 24 statements</option>
+        </select></label
+      >
+      <div class="scroll" id="simulation"></div>
+      <p>
+        Means over 32 draws per statement at 0.05 per check. The two names are
+        given and the verb is fixed. A false exclusion puts at most 5%
+        probability on the true actor. A shifted record comes from a different
+        statement.
+      </p>
+      <details>
+        <summary>How price changes learned purchases</summary>
+        <div class="scroll" id="prices"></div>
+      </details>
+    </section>
+    <footer>
+      Adapted from the
+      <a href="https://www.onetcenter.org/database.html">O*NET 27.0 Database</a>
+      by the National Center for O*NET Development under
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      Ratings thresholded, grouped and evaluated for this study.
+      <a href="https://github.com/yubi-OS/yubiOS/pull/342">Research PR 342</a>
+    </footer>
+  </main>
+  <script>
+    const db = Q42_DATA,
+      el = (id) => document.getElementById(id),
+      fixed = (n) => n.toFixed(2),
+      code = (i) => db.classes[i]
+    const esc = (s) =>
+      s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+    const table = (cols, rows) =>
+      '<table><thead><tr>' +
+      cols.map((x) => '<th>' + x + '</th>').join('') +
+      '</tr></thead><tbody>' +
+      rows
+        .map(
+          ([name, ...r]) =>
+            '<tr class="' +
+            (name.startsWith('Q42') || name === 'Learned joint'
+              ? 'focus'
+              : '') +
+            '"><td>' +
+            name +
+            '</td>' +
+            r.map((x) => '<td>' + x + '</td>').join('') +
+            '</tr>',
+        )
+        .join('') +
+      '</tbody></table>'
+    const field = (id) =>
+      esc(db.fields[Math.abs(id) - 1][1]) + (id > 0 ? ' ✓' : ' ✕')
+    const list = (ids) =>
+      ids === null
+        ? 'blocked'
+        : ids.length
+          ? ids.map(field).join(', ')
+          : 'title alone'
+    let selected = []
+    function panel() {
+      return db.results[el('panel').value]
+    }
+    function budgets() {
+      const s = panel(),
+        a = s.arms,
+        p = a.pair,
+        t = a.priced,
+        c = +el('price').value
+      el('stats').innerHTML = [
+        ['Q35 correct', a.q35.correct],
+        ['Q42 correct', p.correct],
+        ['Paid hindsight', p.attainable],
+        ['Checks saved early', 705 - t.checks],
+      ]
+        .map(
+          ([k, v]) =>
+            '<div><small>' + k + '</small><strong>' + v + '</strong></div>',
+        )
+        .join('')
+      el('outcome').textContent =
+        'At 705 checks Q42 gained ' +
+        s.vsQ35.wins +
+        ' titles and lost ' +
+        s.vsQ35.losses +
+        ' versus Q35. The 95% family bootstrap interval for the difference runs from ' +
+        s.vsQ35.ci95pp.map(fixed).join(' to ') +
+        ' percentage points.'
+      el('budget').innerHTML = table(
+        ['Policy', 'Checks', 'Correct', 'Repairs', 'Harms', 'Utility'],
+        [
+          [
+            'Title alone',
+            { checks: 0, correct: s.initial, repairs: 0, harms: 0 },
+          ],
+          ['Q35', a.q35],
+          ['Q42 conditional', p],
+          ['Q35 prefix', s.pricedQ35],
+          ['Q42 early stop', t],
+        ].map(([k, x]) => [
+          k,
+          x.checks,
+          x.correct,
+          x.repairs,
+          x.harms,
+          fixed(x.correct - c * x.checks),
+        ]),
+      )
+      el('curves').innerHTML = table(
+        ['Checks', 'Q35', 'Conditional', 'Single', 'Marginal', 'Shifted'],
+        p.curve.map(([k], i) => [
+          String(k),
+          ...['q35', 'pair', 'single', 'marginal', 'shift'].map(
+            (n) => a[n].curve[i][1],
+          ),
+        ]),
+      )
+      const e = p.evidence
+      el('note').textContent =
+        e.corroborated.correct +
+        ' of ' +
+        e.corroborated.n +
+        ' corroborated decisions were correct. When a contrary block was also present, only ' +
+        e.both.correct +
+        ' of ' +
+        e.both.n +
+        ' were correct.'
+    }
+    function cases() {
+      const k = el('kind').selectedIndex
+      selected = panel().arms.pair.review.filter(
+        (z) =>
+          [
+            z.corroborated && z.contrary.length,
+            z.corroborated,
+            z.trueRival && z.alternative === null,
+            true,
+          ][k],
+      )
+      el('title').replaceChildren(
+        ...selected.map((z, i) => new Option(z.title, String(i))),
+      )
+      detail()
+    }
+    function detail() {
+      const z = selected[el('title').selectedIndex]
+      if (!z) {
+        el('detail').textContent = 'No matching titles'
+        return
+      }
+      el('detail').innerHTML =
+        '<h3>' +
+        esc(z.title) +
+        '</h3><p class="' +
+        (z.correct ? 'ok' : 'bad') +
+        '">Proposed ' +
+        code(z.a) +
+        ' · rival ' +
+        code(z.rival) +
+        ' · recorded ' +
+        esc(z.code) +
+        ' · ' +
+        (z.correct ? 'correct' : 'wrong') +
+        '</p><p>Shortest support — ' +
+        list(z.shortest) +
+        '<br>Rival — ' +
+        list(z.alternative) +
+        '<br>Counterevidence — ' +
+        (z.contrary.length ? list(z.contrary.flat()) : 'none') +
+        '</p><div class="scroll">' +
+        table(
+          ['Queue step', 'Importance ≥ 3', 'Group', 'Kept fields'],
+          z.steps.map(([k, id, a, w]) => [
+            String(k),
+            field(id),
+            code(a),
+            w.length,
+          ]),
+        ) +
+        '</div>'
+    }
+    function sim() {
+      const k = el('sim').value,
+        l = db.links[k].arms,
+        d = db.learned[k].arms
+      el('simulation').innerHTML = table(
+        ['Policy', 'Exact', 'Checks', 'Utility', 'False exclusions'],
+        [
+          ['No records', l.never],
+          ['One step', l.greedy],
+          ['Fixed pair', l.links],
+          ['All fields', l.all],
+          ['Known link', l.joint],
+          ['Learned joint', d.joint],
+          ['Product', d.product],
+          ['Shifted link', l.shift],
+        ].map(([name, x]) => [
+          name,
+          ...[x.exact, x.checks, x.utility, x.falseExclusions].map(fixed),
+        ]),
+      )
+      el('prices').innerHTML = table(
+        ['Price', 'Exact', 'Checks', 'Utility'],
+        ['free', 'low', 'joint', 'high', 'highest'].map((s, i) => [
+          ['0', '0.025', '0.05', '0.10', '0.20'][i],
+          ...[d[s].exact, d[s].checks, d[s].utility].map(fixed),
+        ]),
+      )
+    }
+    el('chart').innerHTML = ['0', '1', '2', '01', '02', '12', '012']
+      .map(
+        (key, i) =>
+          '<div class="bar"><span>' +
+          [
+            'Witness',
+            'Registry',
+            'Event',
+            'W + D',
+            'W + E',
+            'D + E',
+            'All three',
+          ][i] +
+          '</span><div><i style="width:' +
+          100 * db.info[key] +
+          '%"></i></div><span>' +
+          db.info[key].toFixed(4) +
+          '</span></div>',
+      )
+      .join('')
+    el('panel').onchange = () => {
+      budgets()
+      cases()
+    }
+    el('price').onchange = budgets
+    el('kind').onchange = cases
+    el('title').onchange = detail
+    el('sim').onchange = sim
+    budgets()
+    cases()
+    sim()
+  </script>
+</html>

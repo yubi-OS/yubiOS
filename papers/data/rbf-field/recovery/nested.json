@@ -1,0 +1,2106 @@
+{
+ "revision": "3a72fdcfdaa1fab572a4c750f0ef902bd9ee45f8",
+ "source_sha256": "353e69559fb1be570634ef894fc3c62ee2ffe40ab72e0fccac513fe310603dc6",
+ "rows": [
+  [
+   "amenity/community_centre/cultural_centre",
+   "Cultural Center",
+   "1111100000001000",
+   "1100111110000100"
+  ],
+  [
+   "amenity/doctors/nephrology",
+   "Nephrologist",
+   "1111100000000000",
+   "1100111110000000"
+  ],
+  [
+   "amenity/doctors/neurology",
+   "Neurologist",
+   "1111100000000000",
+   "1100111110000000"
+  ],
+  [
+   "amenity/shelter/picnic_shelter",
+   "Picnic Shelter",
+   "1100100000000000",
+   "1100100100000000"
+  ],
+  [
+   "amenity/fast_food/pizza",
+   "Pizza Fast Food",
+   "1111100000001000",
+   "1100111110001110"
+  ],
+  [
+   "amenity/bar/lgbtq",
+   "LGBTQ+ Bar",
+   "1011100000000000",
+   "1100111110000110"
+  ],
+  [
+   "leisure/pitch/chess",
+   "Giant Chess Board",
+   "1000010001000000",
+   "1100101000010000"
+  ],
+  [
+   "amenity/shelter/lean_to",
+   "Lean-To",
+   "1100100000000000",
+   "1100100101000000"
+  ],
+  [
+   "amenity/vending_machine/ice_cubes",
+   "Ice Vending Machine",
+   "0100000101000000",
+   "1001001000111000"
+  ],
+  [
+   "leisure/track/athletics/triple_jump",
+   "Triple Jump Runway",
+   "0000000010000110",
+   "1110101000010000"
+  ],
+  [
+   "leisure/pitch/baseball",
+   "Baseball Field",
+   "1000010001000000",
+   "1100101000010000"
+  ],
+  [
+   "landuse/military/barracks",
+   "Barracks",
+   "1000100000000000",
+   "1100010000000000"
+  ],
+  [
+   "amenity/bicycle_parking/shed",
+   "Bicycle Shed",
+   "0100110100000000",
+   "1101001001000000"
+  ],
+  [
+   "amenity/fast_food/hot_dog",
+   "Hot Dog Fast Food",
+   "1111100000001000",
+   "1100111110001110"
+  ],
+  [
+   "natural/wetland/mangrove",
+   "Mangrove",
+   "1000000000000000",
+   "0100100000000000"
+  ],
+  [
+   "leisure/fitness_station/sign",
+   "Exercise Instruction Sign",
+   "0000000001000000",
+   "1100000000000000"
+  ],
+  [
+   "amenity/doctors/general",
+   "Primary Care Physician",
+   "1111100000000000",
+   "1100111110000000"
+  ],
+  [
+   "amenity/studio/radio",
+   "Radio Station",
+   "1010100000001000",
+   "1100111100000000"
+  ],
+  [
+   "leisure/pitch/athletics/high_jump",
+   "High Jump Area",
+   "0000010010000000",
+   "1100101000010000"
+  ],
+  [
+   "highway/cycleway/crossing/traffic_signals",
+   "Cycle Crossing With Traffic Signals",
+   "0000000010000000",
+   "0010000001000000"
+  ],
+  [
+   "highway/footway/sidewalk",
+   "Sidewalk",
+   "1000010010010010",
+   "0010000101010001"
+  ],
+  [
+   "amenity/vending_machine/water",
+   "Drinking Water Vending Machine",
+   "0100000101000000",
+   "1001001000111000"
+  ],
+  [
+   "amenity/restaurant/sushi",
+   "Sushi Restaurant",
+   "1011100000001000",
+   "1100111110001110"
+  ],
+  [
+   "amenity/place_of_worship/multifaith",
+   "Multifaith Place of Worship",
+   "1010100000000000",
+   "1100111100000100"
+  ],
+  [
+   "amenity/fast_food/sushi",
+   "Sushi Fast Food",
+   "1111100000001000",
+   "1100111110001110"
+  ],
+  [
+   "amenity/doctors/paediatrics",
+   "Pediatrician",
+   "1111100000000000",
+   "1100111110000000"
+  ],
+  [
+   "amenity/doctors/rheumatology",
+   "Rheumatologist",
+   "1111100000000000",
+   "1100111110000000"
+  ],
+  [
+   "leisure/sports_centre/swimming",
+   "Swimming Pool Facility",
+   "1111100100000000",
+   "1100111110000000"
+  ],
+  [
+   "man_made/pipeline/underground",
+   "Underground Pipeline",
+   "0100000000000000",
+   "0010000000000000"
+  ],
+  [
+   "amenity/doctors/orthopaedics",
+   "Orthopedic Surgeon",
+   "1111100000000000",
+   "1100111110000000"
+  ],
+  [
+   "amenity/place_of_worship/christian",
+   "Christian Church",
+   "1010100000000000",
+   "1100111100000100"
+  ],
+  [
+   "amenity/restaurant/chinese",
+   "Chinese Restaurant",
+   "1011100000001000",
+   "1100111110001110"
+  ],
+  [
+   "highway/crossing/unmarked",
+   "Unmarked Crossing",
+   "0000000000000000",
+   "0001000000000000"
+  ],
+  [
+   "highway/cycleway/crossing/uncontrolled",
+   "Marked Cycle Crossing",
+   "0000000010000000",
+   "0010000001000000"
+  ],
+  [
+   "leisure/pitch/pickleball",
+   "Pickleball Court",
+   "1000010001000000",
+   "1100101000010000"
+  ],
+  [
+   "man_made/mast/communication",
+   "Communication Mast",
+   "0000001000000000",
+   "1001100000100000"
+  ],
+  [
+   "natural/wetland/bog",
+   "Bog",
+   "1000000000000000",
+   "0100100000000000"
+  ],
+  [
+   "amenity/vending_machine/drinks",
+   "Drink Vending Machine",
+   "0100000101000000",
+   "1001001000111000"
+  ],
+  [
+   "amenity/doctors/child_psychiatry",
+   "Child and Adolescent Psychiatrist",
+   "1111100000000000",
+   "1100111110000000"
+  ],
+  [
+   "amenity/fast_food/fish_and_chips",
+   "Fish & Chips Fast Food",
+   "1111100000001000",
+   "1100111110001110"
+  ],
+  [
+   "natural/tree/needleleaved/evergreen",
+   "Needleleaved Tree (evergreen)",
+   "0000001000000000",
+   "1001000000000000"
+  ],
+  [
+   "amenity/restaurant/turkish",
+   "Turkish Restaurant",
+   "1011100000001000",
+   "1100111110001110"
+  ],
+  [
+   "leisure/pitch/padel",
+   "Padel Court",
+   "1000010001000000",
+   "1100101000010000"
+  ],
+  [
+   "amenity/fast_food/burger",
+   "Burger Fast Food",
+   "1111100000001000",
+   "1100111110001110"
+  ],
+  [
+   "amenity/recycling/container/electrical_items",
+   "E-Waste Container",
+   "0101000000000000",
+   "1100001000110000"
+  ],
+  [
+   "leisure/pitch/athletics/pole_vault",
+   "Pole Vault Pit",
+   "0000010010000000",
+   "1100101000010000"
+  ],
+  [
+   "amenity/social_facility/food_bank",
+   "Food Bank",
+   "1110000000000000",
+   "1100111110000000"
+  ],
+  [
+   "leisure/pitch/netball",
+   "Netball Court",
+   "1000010001000000",
+   "1100101000010000"
+  ],
+  [
+   "man_made/mast/communication/radio",
+   "Radio Broadcast Mast",
+   "0000001000000000",
+   "1001100000100000"
+  ],
+  [
+   "amenity/toilets/disposal/flush",
+   "Flush Toilets",
+   "0000110000000000",
+   "1101001000000000"
+  ],
+  [
+   "amenity/vending_machine/parking_tickets",
+   "Parking Ticket Vending Machine",
+   "0100000101000000",
+   "1001001000111000"
+  ],
+  [
+   "landuse/industrial/scrap_yard",
+   "Scrap Yard",
+   "1111000000000000",
+   "1100010000000000"
+  ],
+  [
+   "highway/cycleway/crossing/bicycle_foot",
+   "Cycle & Foot Crossing",
+   "0000000010000000",
+   "0010000001000000"
+  ],
+  [
+   "amenity/restaurant/thai",
+   "Thai Restaurant",
+   "1011100000001000",
+   "1100111110001110"
+  ],
+  [
+   "amenity/place_of_worship/buddhist",
+   "Buddhist Temple",
+   "1010100000000000",
+   "1100111100000100"
+  ],
+  [
+   "amenity/vending_machine/stamps",
+   "Postage Vending Machine",
+   "0100000101000000",
+   "1001001000111000"
+  ],
+  [
+   "amenity/vending_machine/sweets",
+   "Candy Vending Machine",
+   "0100000101000000",
+   "1001001000111000"
+  ],
+  [
+   "highway/cycleway/traffic_island",
+   "Cycle Refuge Island",
+   "1000010010010110",
+   "0010000101010001"
+  ],
+  [
+   "barrier/kerb/lowered",
+   "Lowered Curb",
+   "0000000000000000",
+   "0011000000000000"
+  ],
+  [
+   "amenity/vending_machine/bread",
+   "Bread Vending Machine",
+   "0100000101000000",
+   "1001001000111000"
+  ],
+  [
+   "amenity/cafe/bubble_tea",
+   "Bubble Tea Cafe",
+   "1011100000001000",
+   "1100111110001110"
+  ],
+  [
+   "leisure/pitch/tennis",
+   "Tennis Court",
+   "1000010001000000",
+   "1100101000010000"
+  ],
+  [
+   "leisure/pitch/athletics/shot_put",
+   "Shot Put Ring / Pit",
+   "0000010010000000",
+   "1100101000010000"
+  ],
+  [
+   "highway/footway/traffic_island",
+   "Refuge Island",
+   "1000010010010010",
+   "0010000101010001"
+  ],
+  [
+   "amenity/restaurant/ramen",
+   "Ramen Restaurant",
+   "1011100000001000",
+   "1100111110001110"
+  ],
+  [
+   "man_made/tower/bell_tower",
+   "Bell Tower",
+   "0000101000000000",
+   "1100100000000000"
+  ],
+  [
+   "barrier/kerb/rolled",
+   "Rolled Curb",
+   "0000000000000000",
+   "0011000000000000"
+  ],
+  [
+   "amenity/restaurant/mexican",
+   "Mexican Restaurant",
+   "1011100000001000",
+   "1100111110001110"
+  ],
+  [
+   "man_made/street_cabinet/traffic_control",
+   "Traffic Control System Cabinet",
+   "0100001001000000",
+   "1100000000000000"
+  ],
+  [
+   "leisure/pitch/gaga",
+   "Gaga Pit",
+   "1000010001000000",
+   "1100101000010000"
+  ],
+  [
+   "amenity/restaurant/barbecue",
+   "Barbecue Restaurant",
+   "1011100000001000",
+   "1100111110001110"
+  ],
+  [
+   "amenity/vending_machine/pizza",
+   "Pizza Vending Machine",
+   "0100000101000000",
+   "1001001000111000"
+  ],
+  [
+   "highway/steps/conveying",
+   "Escalator",
+   "0000010000000010",
+   "0010000101110000"
+  ],
+  [
+   "amenity/place_of_worship/christian/quaker",
+   "Quaker Friends Meeting House",
+   "1010100000000000",
+   "1100111100000100"
+  ],
+  [
+   "amenity/community_centre/youth_centre",
+   "Youth Center",
+   "1111100000001000",
+   "1100111110000100"
+  ],
+  [
+   "amenity/doctors/pathology",
+   "Pathologist",
+   "1111100000000000",
+   "1100111110000000"
+  ],
+  [
+   "natural/water/pond",
+   "Pond",
+   "1000000000000000",
+   "0100100000000000"
+  ],
+  [
+   "landuse/military/base",
+   "Military Base",
+   "1000000000000000",
+   "1100010000000000"
+  ],
+  [
+   "highway/path/boardwalk",
+   "Boardwalk",
+   "1000010010010010",
+   "0010100101010001"
+  ],
+  [
+   "man_made/mast/communication/television",
+   "Television Broadcast Mast",
+   "0000001000000000",
+   "1001100000100000"
+  ],
+  [
+   "amenity/restaurant/noodle",
+   "Noodle Restaurant",
+   "1011100000001000",
+   "1100111110001110"
+  ],
+  [
+   "natural/wetland/marsh",
+   "Marsh",
+   "1000000000000000",
+   "0100100000000000"
+  ],
+  [
+   "amenity/fast_food/indian",
+   "Indian Fast Food",
+   "1111100000001000",
+   "1100111110001110"
+  ],
+  [
+   "landuse/military/airfield",
+   "Military Airfield",
+   "1000000000000000",
+   "1100010000000000"
+  ],
+  [
+   "leisure/pitch/funnel_ball",
+   "Funnel Ball Court",
+   "1000010001000000",
+   "1100101000010000"
+  ],
+  [
+   "amenity/charging_station/charging_station_bicycle",
+   "Bicycle Charging Station",
+   "0100010100000000",
+   "1101001000111000"
+  ],
+  [
+   "amenity/pub/microbrewery",
+   "Brewpub",
+   "1011100000000000",
+   "1100111110000100"
+  ],
+  [
+   "barrier/wall/noise_barrier",
+   "Noise Barrier",
+   "0000001000100000",
+   "0110001000000000"
+  ],
+  [
+   "leisure/fitness_station/rings",
+   "Exercise Rings",
+   "0000000001000000",
+   "1100000000000000"
+  ],
+  [
+   "amenity/place_of_worship/shinto",
+   "Shinto Shrine",
+   "1010100000000000",
+   "1100111100000100"
+  ],
+  [
+   "amenity/restaurant/japanese",
+   "Japanese Restaurant",
+   "1011100000001000",
+   "1100111110001110"
+  ],
+  [
+   "amenity/restaurant/spanish",
+   "Spanish Restaurant",
+   "1011100000001000",
+   "1100111110001110"
+  ],
+  [
+   "natural/wetland/saltmarsh",
+   "Coastal Salt Marsh",
+   "1000000000000000",
+   "0100100000000000"
+  ],
+  [
+   "amenity/doctors/oncology",
+   "Oncologist",
+   "1111100000000000",
+   "1100111110000000"
+  ],
+  [
+   "landuse/military/training_area",
+   "Military Training Area",
+   "1000000000000000",
+   "1100010000000000"
+  ],
+  [
+   "leisure/fitness_station/parallel_bars",
+   "Parallel Bars",
+   "0000000001000000",
+   "1100000000000000"
+  ],
+  [
+   "natural/tree/broadleaved/deciduous",
+   "Broadleaved Tree (deciduous)",
+   "0000001000000000",
+   "1001000000000000"
+  ],
+  [
+   "highway/crossing/traffic_signals",
+   "Crossing With Traffic Signals",
+   "0000000000000000",
+   "0001000000000000"
+  ],
+  [
+   "highway/cycleway/bicycle_foot",
+   "Cycle & Foot Path",
+   "1000010010010110",
+   "0010000101010001"
+  ],
+  [
+   "amenity/doctors/pulmonology",
+   "Pulmonologist",
+   "1111100000000000",
+   "1100111110000000"
+  ],
+  [
+   "leisure/pitch/soccer",
+   "Soccer Field",
+   "1000010001000000",
+   "1100101000010000"
+  ],
+  [
+   "leisure/pitch/australian_football",
+   "Australian Football Field",
+   "1000010001000000",
+   "1100101000010000"
+  ],
+  [
+   "amenity/community_centre/village_hall",
+   "Village Hall",
+   "1111100000001000",
+   "1100111110000100"
+  ],
+  [
+   "man_made/tower/observation",
+   "Observation Tower",
+   "0000111100000000",
+   "1100100000000000"
+  ],
+  [
+   "leisure/fitness_station/stairs",
+   "Exercise Stairs",
+   "0000000001000000",
+   "1100000000000000"
+  ],
+  [
+   "landuse/aquaculture/fish",
+   "Fish Farm / Hatchery",
+   "1100000000000000",
+   "1100010000000000"
+  ],
+  [
+   "man_made/surveillance/camera",
+   "Surveillance Camera",
+   "0000000000000000",
+   "1001000000100000"
+  ],
+  [
+   "amenity/community_centre/parish_hall",
+   "Parish Hall",
+   "1111100000001000",
+   "1100111110000100"
+  ],
+  [
+   "amenity/social_facility/day_care",
+   "Social Services Day Care / Day Center",
+   "1110000000000000",
+   "1100111110000000"
+  ],
+  [
+   "man_made/telescope/radio",
+   "Radio Telescope",
+   "1100000001000000",
+   "1100000000000000"
+  ],
+  [
+   "man_made/storage_tank/water",
+   "Water Tank",
+   "0100101000100000",
+   "1100000000110000"
+  ],
+  [
+   "amenity/restaurant/steakhouse",
+   "Steakhouse",
+   "1011100000001000",
+   "1100111110001110"
+  ],
+  [
+   "highway/path/informal",
+   "Informal Path",
+   "0000010010000010",
+   "0010000101010000"
+  ],
+  [
+   "barrier/fence/railing",
+   "Railing",
+   "0000001000100000",
+   "0010001000000000"
+  ],
+  [
+   "amenity/vending_machine/coffee",
+   "Coffee Vending Machine",
+   "0100000101000000",
+   "1001001000111000"
+  ],
+  [
+   "amenity/restaurant/seafood",
+   "Seafood Restaurant",
+   "1011100000001000",
+   "1100111110001110"
+  ],
+  [
+   "man_made/tower/defensive",
+   "Fortified Tower",
+   "0000111000000000",
+   "1100100000000000"
+  ],
+  [
+   "leisure/fitness_station/push-up",
+   "Push-Up Station",
+   "0000000001000000",
+   "1100000000000000"
+  ],
+  [
+   "amenity/restaurant/pizza",
+   "Pizza Restaurant",
+   "1011100000001000",
+   "1100111110001110"
+  ],
+  [
+   "leisure/track/cycling",
+   "Cycling Track",
+   "1000000010000110",
+   "1110101000010000"
+  ],
+  [
+   "leisure/pitch/athletics/long_jump",
+   "Long Jump Pit",
+   "0000010010000000",
+   "1100101000010000"
+  ],
+  [
+   "amenity/doctors/proctology",
+   "Colorectal Surgeon",
+   "1111100000000000",
+   "1100111110000000"
+  ],
+  [
+   "amenity/doctors/urology",
+   "Urologist",
+   "1111100000000000",
+   "1100111110000000"
+  ],
+  [
+   "amenity/parking/multi-storey",
+   "Multilevel Parking Garage",
+   "1100110110000000",
+   "1100010100010000"
+  ],
+  [
+   "leisure/pitch/softball",
+   "Softball Field",
+   "1000010001000000",
+   "1100101000010000"
+  ],
+  [
+   "amenity/recycling/container/green_waste",
+   "Green Waste Container",
+   "0101000000000000",
+   "1100001000110000"
+  ],
+  [
+   "leisure/fitness_station/sit-up",
+   "Sit-Up Station",
+   "0000000001000000",
+   "1100000000000000"
+  ],
+  [
+   "amenity/social_facility/assisted_living",
+   "Senior Assisted Living Facility",
+   "1110000000000000",
+   "1100111010000000"
+  ],
+  [
+   "amenity/place_of_worship/taoist",
+   "Taoist Temple",
+   "1010100000000000",
+   "1100111100000100"
+  ],
+  [
+   "amenity/clinic/fertility",
+   "Fertility Clinic",
+   "1111100000000000",
+   "1100111110001100"
+  ],
+  [
+   "amenity/studio/video",
+   "Film Studio",
+   "1010100000001000",
+   "1100111100000000"
+  ],
+  [
+   "man_made/tower/diving",
+   "Diving Platform",
+   "0000101000000000",
+   "1100100000000000"
+  ],
+  [
+   "man_made/manhole/drain",
+   "Storm Drain",
+   "0100000001000000",
+   "1001000000000000"
+  ],
+  [
+   "leisure/pitch/table_soccer",
+   "Foosball Table",
+   "1000010000000000",
+   "1100101000010000"
+  ],
+  [
+   "amenity/fast_food/donut",
+   "Donut Fast Food",
+   "1111100000001000",
+   "1100111110001110"
+  ],
+  [
+   "natural/wetland/fen",
+   "Fen",
+   "1000000000000000",
+   "0100100000000000"
+  ],
+  [
+   "amenity/townhall/barangay-PH",
+   "Barangay Hall",
+   "1110100000000000",
+   "1100110100000010"
+  ],
+  [
+   "amenity/vending_machine/condoms",
+   "Condom Vending Machine",
+   "0100000101000000",
+   "1001001000111000"
+  ],
+  [
+   "leisure/garden/kitchen",
+   "Kitchen Garden",
+   "1100000000000000",
+   "0100110000000000"
+  ],
+  [
+   "natural/water/river",
+   "River Area",
+   "0000000000000000",
+   "0100100000000000"
+  ],
+  [
+   "natural/water/reservoir",
+   "Reservoir",
+   "1000000000000000",
+   "0100100000000000"
+  ],
+  [
+   "amenity/community_centre/community_hall",
+   "Community Hall",
+   "1111100000001000",
+   "1100111110000100"
+  ],
+  [
+   "amenity/pub/irish",
+   "Irish Pub",
+   "1011100000000000",
+   "1100111110000100"
+  ],
+  [
+   "leisure/sports_centre/shooting",
+   "Shooting Range Facility",
+   "1111100100000000",
+   "1100111110000000"
+  ],
+  [
+   "natural/water/wastewater",
+   "Wastewater Basin",
+   "1000000000000000",
+   "0100100000000000"
+  ],
+  [
+   "amenity/doctors/neurosurgery",
+   "Neurosurgeon",
+   "1111100000000000",
+   "1100111110000000"
+  ],
+  [
+   "man_made/manhole/gas",
+   "Gas Utility Manhole",
+   "0100000001000000",
+   "1001000000000000"
+  ],
+  [
+   "amenity/doctors/otolaryngology",
+   "Otolaryngologist",
+   "1111100000000000",
+   "1100111110000000"
+  ],
+  [
+   "amenity/restaurant/korean",
+   "Korean Restaurant",
+   "1011100000001000",
+   "1100111110001110"
+  ],
+  [
+   "leisure/pitch/biathlon",
+   "Biathlon Range",
+   "1000010001000000",
+   "1100101000010000"
+  ],
+  [
+   "amenity/fast_food/juice",
+   "Juice Fast Food",
+   "1111100000001000",
+   "1100111110001110"
+  ],
+  [
+   "man_made/silo/crop",
+   "Crop Silo",
+   "0000100000000000",
+   "1100100000000000"
+  ],
+  [
+   "leisure/pitch/four_square",
+   "Four Square Court",
+   "1000010001000000",
+   "1100101000010000"
+  ],
+  [
+   "natural/water/oxbow",
+   "Oxbow Lake",
+   "1000000000000000",
+   "0100100000000000"
+  ],
+  [
+   "amenity/doctors/gynaecology",
+   "Obstetrician / Gynecologist",
+   "1111100000000000",
+   "1100111110000000"
+  ],
+  [
+   "leisure/pitch/horseshoes",
+   "Horseshoes Pit",
+   "1000010001000000",
+   "1100101000010000"
+  ],
+  [
+   "highway/footway/crossing/traffic_signals",
+   "Crossing With Pedestrian Signals",
+   "0000000010000000",
+   "0010000001000000"
+  ],
+  [
+   "leisure/pitch/rugby_league",
+   "Rugby League Field",
+   "1000010001000000",
+   "1100101000010000"
+  ],
+  [
+   "highway/cycleway/moped_link-NL",
+   "Moped Link",
+   "1000010010010110",
+   "0010000101010001"
+  ],
+  [
+   "amenity/taxi/auto_rickshaw",
+   "Auto Rickshaw Stand",
+   "1110000000000000",
+   "1100000100000000"
+  ],
+  [
+   "natural/water/basin",
+   "Basin",
+   "1000000000000000",
+   "0100100000000000"
+  ],
+  [
+   "leisure/pitch/handball",
+   "Team Handball Court",
+   "1000010001000000",
+   "1100101000010000"
+  ],
+  [
+   "amenity/doctors/dermatology",
+   "Dermatologist",
+   "1111100000000000",
+   "1100111110000000"
+  ],
+  [
+   "man_made/street_cabinet/traffic_monitoring",
+   "Traffic Monitoring Cabinet",
+   "0100001001000000",
+   "1100000000000000"
+  ],
+  [
+   "amenity/toilets/portable",
+   "Portable Toilet",
+   "0000110000000000",
+   "1101001000000000"
+  ],
+  [
+   "leisure/sports_centre/climbing",
+   "Climbing Gym",
+   "1111100100000000",
+   "1100111110000000"
+  ],
+  [
+   "amenity/taxi/cycle_rickshaw",
+   "Cycle Rickshaw Stand",
+   "1110000000000000",
+   "1100000100000000"
+  ],
+  [
+   "amenity/fast_food/chinese",
+   "Chinese Fast Food",
+   "1111100000001000",
+   "1100111110001110"
+  ],
+  [
+   "landuse/military/obstacle_course",
+   "Military Obstacle Course",
+   "1000000000000000",
+   "1100010000000000"
+  ],
+  [
+   "amenity/doctors/trauma",
+   "Trauma Surgeon",
+   "1111100000000000",
+   "1100111110000000"
+  ],
+  [
+   "natural/water/lake",
+   "Lake",
+   "1000000000000000",
+   "0100100000000000"
+  ],
+  [
+   "leisure/fitness_station/horizontal_ladder",
+   "Exercise Monkey Bars",
+   "0000000001000000",
+   "1100000000000000"
+  ],
+  [
+   "amenity/bicycle_parking/lockers",
+   "Bicycle Lockers",
+   "0100010100000000",
+   "1101001001000000"
+  ],
+  [
+   "man_made/street_cabinet/transport_management",
+   "Transport Management Cabinet",
+   "0100001001000000",
+   "1100000000000000"
+  ],
+  [
+   "natural/tree/broadleaved/evergreen",
+   "Broadleaved Tree (evergreen)",
+   "0000001000000000",
+   "1001000000000000"
+  ],
+  [
+   "leisure/pitch/table_tennis",
+   "Ping Pong Table",
+   "1000010000000000",
+   "1100101000010000"
+  ],
+  [
+   "amenity/vending_machine/ice_cream",
+   "Ice Cream Vending Machine",
+   "0100000101000000",
+   "1001001000111000"
+  ],
+  [
+   "highway/service/drive-through",
+   "Drive-Through",
+   "1000010010010100",
+   "0010000001010001"
+  ],
+  [
+   "amenity/restaurant/asian",
+   "Asian Restaurant",
+   "1011100000001000",
+   "1100111110001110"
+  ],
+  [
+   "amenity/vending_machine/electronics",
+   "Electronics Vending Machine",
+   "0100000101000000",
+   "1001001000111000"
+  ],
+  [
+   "man_made/tower/cooling",
+   "Cooling Tower",
+   "0100101001100000",
+   "0100000000000000"
+  ],
+  [
+   "amenity/community_centre/family_centre",
+   "Family Center",
+   "1111100000001000",
+   "1100111110000100"
+  ],
+  [
+   "leisure/fitness_station/hyperextension",
+   "Hyperextension Station",
+   "0000000001000000",
+   "1100000000000000"
+  ],
+  [
+   "amenity/toilets/disposal/pitlatrine",
+   "Pit Latrine",
+   "0000110000000000",
+   "1101001000000000"
+  ],
+  [
+   "barrier/kerb/flush",
+   "Flush Curb",
+   "0000000000000000",
+   "0011000000000000"
+  ],
+  [
+   "leisure/sports_centre/horse_racing",
+   "Horse Race Course",
+   "1111100100000000",
+   "1100111110000000"
+  ],
+  [
+   "leisure/pitch/bowls",
+   "Bowling Green",
+   "1000010001000000",
+   "1100101000010000"
+  ],
+  [
+   "amenity/fast_food/sandwich",
+   "Sandwich Fast Food",
+   "1111100000001000",
+   "1100111110001110"
+  ],
+  [
+   "amenity/restaurant/german",
+   "German Restaurant",
+   "1011100000001000",
+   "1100111110001110"
+  ],
+  [
+   "highway/service/parking_aisle",
+   "Parking Aisle",
+   "1000010010010100",
+   "0010000001010001"
+  ],
+  [
+   "landuse/military/danger_area",
+   "Military Danger Area",
+   "1000000000000000",
+   "0100010000000000"
+  ],
+  [
+   "highway/road/bridge",
+   "Unknown Road Bridge",
+   "1000010010010100",
+   "0010000001010001"
+  ],
+  [
+   "amenity/community_centre/lgbtq",
+   "LGBTQ+ Community Center",
+   "1111100000001000",
+   "1100111110000100"
+  ],
+  [
+   "amenity/vending_machine/bicycle_tube",
+   "Bicycle Inner Tube Vending Machine",
+   "0100000101000000",
+   "1001001000111000"
+  ],
+  [
+   "landuse/military/range",
+   "Military Range",
+   "1000000000000000",
+   "1100010000000000"
+  ],
+  [
+   "amenity/doctors/haematology",
+   "Hematologist",
+   "1111100000000000",
+   "1100111110000000"
+  ],
+  [
+   "amenity/place_of_worship/christian/jehovahs_witness",
+   "Kingdom Hall of Jehovah's Witnesses",
+   "1010100000000000",
+   "1100111100000100"
+  ],
+  [
+   "leisure/pitch/cricket",
+   "Cricket Field",
+   "1000010001000000",
+   "1100101000010000"
+  ],
+  [
+   "amenity/fast_food/chicken",
+   "Chicken Fast Food",
+   "1111100000001000",
+   "1100111110001110"
+  ],
+  [
+   "amenity/parking/park_ride",
+   "Park & Ride Lot",
+   "1100010110000000",
+   "1101010100010000"
+  ],
+  [
+   "leisure/track/horse_racing",
+   "Horse Racetrack",
+   "1000000010000110",
+   "1110101000010000"
+  ],
+  [
+   "amenity/shelter/public_transport",
+   "Transit Shelter",
+   "1100100000000000",
+   "1100100100000000"
+  ],
+  [
+   "amenity/restaurant/vietnamese",
+   "Vietnamese Restaurant",
+   "1011100000001000",
+   "1100111110001110"
+  ],
+  [
+   "amenity/parking/street-side",
+   "Street-side Parking",
+   "0100010110000000",
+   "1101010100010000"
+  ],
+  [
+   "leisure/garden/botanical",
+   "Botanical Garden",
+   "1100010100000000",
+   "1100110000000000"
+  ],
+  [
+   "amenity/community_centre/club_home",
+   "Club Home",
+   "1111100000001000",
+   "1100111110000100"
+  ],
+  [
+   "amenity/parking/underground",
+   "Underground Parking",
+   "0100010110000000",
+   "1101010100010000"
+  ],
+  [
+   "leisure/sports_centre/karting",
+   "Go Kart Facility",
+   "1111100100000000",
+   "1100111110000000"
+  ],
+  [
+   "leisure/garden/community",
+   "Community Garden",
+   "1100010100000000",
+   "1100110000000000"
+  ],
+  [
+   "natural/water/moat",
+   "Moat",
+   "1000000000000000",
+   "0100100000000000"
+  ],
+  [
+   "landuse/industrial/slaughterhouse",
+   "Slaughterhouse",
+   "1111100000000000",
+   "1100010000000000"
+  ],
+  [
+   "man_made/tower/pagoda",
+   "Pagoda",
+   "0000101000000000",
+   "1100100000000000"
+  ],
+  [
+   "leisure/garden/residential",
+   "Residential Garden",
+   "1100010100000000",
+   "0100110000000000"
+  ],
+  [
+   "leisure/fitness_centre/yoga",
+   "Yoga Studio",
+   "1011100000001000",
+   "1100111110001000"
+  ],
+  [
+   "amenity/pub/lgbtq",
+   "LGBTQ+ Pub",
+   "1011100000000000",
+   "1100111110000100"
+  ],
+  [
+   "amenity/vending_machine/eggs",
+   "Egg Vending Machine",
+   "0100000101000000",
+   "1001001000111000"
+  ],
+  [
+   "amenity/vending_machine/flowers",
+   "Flower Vending Machine",
+   "0100000101000000",
+   "1001001000111000"
+  ],
+  [
+   "leisure/track/athletics/sprint",
+   "Sprint Runway",
+   "0000000010000110",
+   "1110101000010000"
+  ],
+  [
+   "leisure/fitness_station/box",
+   "Exercise Box",
+   "0000000001000000",
+   "1100000000000000"
+  ],
+  [
+   "amenity/studio/audio",
+   "Recording Studio",
+   "1010100000001000",
+   "1100111100000000"
+  ],
+  [
+   "amenity/place_of_worship/christian/la_luz_del_mundo",
+   "La Luz del Mundo Temple",
+   "1010100000000000",
+   "1100111100000100"
+  ],
+  [
+   "man_made/pier/floating",
+   "Floating Pier",
+   "1000010010000010",
+   "0110100100010001"
+  ],
+  [
+   "leisure/playground/indoor",
+   "Indoor Playground",
+   "1100010010000000",
+   "1100101100000000"
+  ],
+  [
+   "amenity/doctors/cardiology",
+   "Cardiologist",
+   "1111100000000000",
+   "1100111110000000"
+  ],
+  [
+   "highway/footway/crossing",
+   "Pedestrian Crossing",
+   "0000000010000000",
+   "0010000001000000"
+  ],
+  [
+   "man_made/ceremonial_gate/torii",
+   "Torii",
+   "0000001000100000",
+   "1011000001000000"
+  ],
+  [
+   "amenity/restaurant/italian",
+   "Italian Restaurant",
+   "1011100000001000",
+   "1100111110001110"
+  ],
+  [
+   "leisure/pitch/field_hockey",
+   "Field Hockey Pitch",
+   "1000010001000000",
+   "1100101000010000"
+  ],
+  [
+   "amenity/vending_machine/excrement_bags",
+   "Excrement Bag Dispenser",
+   "0100000100000000",
+   "1001001000111000"
+  ],
+  [
+   "amenity/vending_machine/bottle_return",
+   "Bottle Return Machine",
+   "0100000000000000",
+   "1001001000111000"
+  ],
+  [
+   "amenity/bicycle_parking/building",
+   "Bicycle Parking Garage",
+   "0101110100000000",
+   "1101001001000000"
+  ],
+  [
+   "leisure/track/athletics/steeplechase",
+   "Steeplechase Runway",
+   "0000000010000110",
+   "1110101000010000"
+  ],
+  [
+   "amenity/shelter/gazebo",
+   "Gazebo",
+   "1000100000000000",
+   "1100100100000000"
+  ],
+  [
+   "leisure/pitch/boules",
+   "Boules / Bocce Court",
+   "1000010001000000",
+   "1100101000010000"
+  ],
+  [
+   "leisure/pitch/archery",
+   "Archery Range",
+   "1000010001000000",
+   "1100101000010000"
+  ],
+  [
+   "amenity/doctors/plastic_surgery",
+   "Plastic Surgeon",
+   "1111100000000000",
+   "1100111110000000"
+  ],
+  [
+   "barrier/kerb/raised",
+   "Raised Curb",
+   "0000000000000000",
+   "0011000000000000"
+  ],
+  [
+   "amenity/place_of_worship/sikh",
+   "Sikh Temple",
+   "1010100000000000",
+   "1100111100000100"
+  ],
+  [
+   "leisure/pitch/beachvolleyball",
+   "Beach Volleyball Court",
+   "1000010001000000",
+   "1100101000010000"
+  ],
+  [
+   "amenity/vending_machine/food",
+   "Food Vending Machine",
+   "0100000101000000",
+   "1001001000111000"
+  ],
+  [
+   "amenity/nightclub/lgbtq",
+   "LGBTQ+ Nightclub",
+   "1111100000000000",
+   "1100111110000100"
+  ],
+  [
+   "leisure/pitch/shooting",
+   "Shooting Range",
+   "1000010001000000",
+   "1100101000010000"
+  ],
+  [
+   "amenity/parking_space/disabled",
+   "Accessible Parking Space",
+   "0000010000000000",
+   "1101000000000000"
+  ],
+  [
+   "man_made/mast/lighting",
+   "Lighting Mast",
+   "0000001000000000",
+   "1000100000100000"
+  ],
+  [
+   "leisure/pitch/rugby_union",
+   "Rugby Union Field",
+   "1000010001000000",
+   "1100101000010000"
+  ],
+  [
+   "leisure/fitness_station/horizontal_bar",
+   "Exercise Horizontal Bar",
+   "0000000001000000",
+   "1100000000000000"
+  ],
+  [
+   "leisure/pitch/athletics/discus_throw",
+   "Discus Ring / Sector",
+   "0000010010000000",
+   "1100101000010000"
+  ],
+  [
+   "highway/cycleway/crossing/unmarked",
+   "Unmarked Cycle Crossing",
+   "0000000010000000",
+   "0010000001000000"
+  ],
+  [
+   "amenity/doctors/allergology",
+   "Allergologist",
+   "1111100000000000",
+   "1100111110000000"
+  ],
+  [
+   "highway/footway/access_aisle",
+   "Access Aisle",
+   "0000010010000010",
+   "0010000001010000"
+  ],
+  [
+   "natural/tree/needleleaved/deciduous",
+   "Needleleaved Tree (deciduous)",
+   "0000001000000000",
+   "1001000000000000"
+  ],
+  [
+   "natural/wetland/tidalflat",
+   "Tidal Flat",
+   "1000000000000000",
+   "0100100000000000"
+  ],
+  [
+   "highway/service/emergency_access",
+   "Emergency Access",
+   "1000010010010100",
+   "0010000001010001"
+  ],
+  [
+   "amenity/clinic/dialysis",
+   "Dialysis Center",
+   "1111100000000000",
+   "1100111110001100"
+  ],
+  [
+   "landuse/meadow_orchard/orchard",
+   "Orchard Planted in a Meadow",
+   "1100000000000000",
+   "0100010000000000"
+  ],
+  [
+   "amenity/community_centre/chitalishte_BG",
+   "Chitalishte",
+   "1111100000001000",
+   "1100111110000100"
+  ],
+  [
+   "amenity/restaurant/georgian",
+   "Georgian Restaurant",
+   "1011100000001000",
+   "1100111110001110"
+  ],
+  [
+   "leisure/fitness_station/balance_beam",
+   "Exercise Balance Beam",
+   "0000000001000000",
+   "1100000000000000"
+  ],
+  [
+   "man_made/mast/communication/mobile_phone",
+   "Mobile Phone Mast",
+   "0000001000000000",
+   "1001100000100000"
+  ],
+  [
+   "amenity/social_facility/homeless_shelter",
+   "Homeless Shelter",
+   "1110000000000000",
+   "1100111110000000"
+  ],
+  [
+   "amenity/taxi/motorcycle_taxi",
+   "Motorcycle Taxi Stand",
+   "1110000000000000",
+   "1100000100000000"
+  ],
+  [
+   "highway/cycleway/traffic_island_shared",
+   "Cycle & Foot Refuge Island",
+   "1000010010010110",
+   "0010000101010001"
+  ],
+  [
+   "landuse/residential/trailer_park",
+   "Mobile Home Park",
+   "1110000000000000",
+   "1100000000000000"
+  ],
+  [
+   "leisure/pitch/tetherball",
+   "Tetherball Court",
+   "1000010001000000",
+   "1100101000010000"
+  ],
+  [
+   "highway/raceway/motocross",
+   "Motocross Racetrack",
+   "1000000010010110",
+   "0110000000000000"
+  ],
+  [
+   "man_made/telescope/optical",
+   "Optical Telescope",
+   "0100000001000000",
+   "1100000000000000"
+  ],
+  [
+   "man_made/manhole/telecom",
+   "Telecom Utility Manhole",
+   "0100000001000000",
+   "1001000000000000"
+  ],
+  [
+   "man_made/street_cabinet/postal_service",
+   "Postal Relay Box",
+   "0100001001000000",
+   "1100000000000000"
+  ],
+  [
+   "amenity/social_facility/ambulatory_care",
+   "Ambulatory Care",
+   "1110000000000000",
+   "1100111110000000"
+  ],
+  [
+   "amenity/restaurant/ukrainian",
+   "Ukrainian Restaurant",
+   "1011100000001000",
+   "1100111110001110"
+  ],
+  [
+   "amenity/vending_machine/newspapers",
+   "Newspaper Vending Machine",
+   "0100000101000000",
+   "1001001000111000"
+  ],
+  [
+   "leisure/pitch/paintball",
+   "Paintball Field",
+   "1000010001000000",
+   "1100101000010000"
+  ],
+  [
+   "amenity/vending_machine/public_transport_tickets",
+   "Transit Ticket Vending Machine",
+   "0100000101000000",
+   "1001001000111000"
+  ],
+  [
+   "highway/footway/conveying",
+   "Moving Walkway",
+   "1000010000000010",
+   "0010000000010001"
+  ],
+  [
+   "amenity/doctors/gastroenterology",
+   "Gastroenterologist",
+   "1111100000000000",
+   "1100111110000000"
+  ],
+  [
+   "leisure/sports_centre/climbing_adventure",
+   "Adventure Park",
+   "1111100100000000",
+   "1100111110000000"
+  ],
+  [
+   "natural/water/stream",
+   "Stream Area",
+   "0000000000000000",
+   "0100100000000000"
+  ],
+  [
+   "man_made/tower/communication",
+   "Communication Tower",
+   "0000101000000000",
+   "1101100000000000"
+  ],
+  [
+   "landuse/military/base/navy",
+   "Naval Base",
+   "1000000000000000",
+   "1100010000000000"
+  ],
+  [
+   "man_made/tower/minaret",
+   "Minaret",
+   "0000101000000000",
+   "1100100000000000"
+  ],
+  [
+   "leisure/pitch/athletics/triple_jump",
+   "Triple Jump Pit",
+   "0000010010000000",
+   "1100101000010000"
+  ],
+  [
+   "amenity/cafe/teahouse",
+   "Teahouse",
+   "1011100000001000",
+   "1100111110001110"
+  ],
+  [
+   "amenity/fast_food/cafeteria",
+   "Cafeteria",
+   "1111110000001000",
+   "1100111110001110"
+  ],
+  [
+   "amenity/doctors/radiology",
+   "Radiologist",
+   "1111100000000000",
+   "1100111110000000"
+  ],
+  [
+   "man_made/ceremonial_gate/paifang",
+   "Paifang",
+   "0000001000100000",
+   "1111000001000000"
+  ],
+  [
+   "man_made/works/brewery",
+   "Industrial Brewery",
+   "1110000000001000",
+   "1100110000000000"
+  ],
+  [
+   "leisure/pitch/basketball",
+   "Basketball Court",
+   "1000010001000000",
+   "1100101000010000"
+  ],
+  [
+   "amenity/doctors/ophthalmology",
+   "Ophthalmologist",
+   "1111100000000000",
+   "1100111110000000"
+  ],
+  [
+   "natural/wetland/string_bog",
+   "String Bog",
+   "1000000000000000",
+   "0100100000000000"
+  ],
+  [
+   "highway/footway/crossing/uncontrolled",
+   "Marked Crossing",
+   "0000000010000000",
+   "0010000001000000"
+  ],
+  [
+   "amenity/doctors/surgery",
+   "General Surgeon",
+   "1111100000000000",
+   "1100111110000000"
+  ],
+  [
+   "amenity/restaurant/greek",
+   "Greek Restaurant",
+   "1011100000001000",
+   "1100111110001110"
+  ],
+  [
+   "amenity/restaurant/french",
+   "French Restaurant",
+   "1011100000001000",
+   "1100111110001110"
+  ],
+  [
+   "amenity/fast_food/mexican",
+   "Mexican Fast Food",
+   "1111100000001000",
+   "1100111110001110"
+  ],
+  [
+   "amenity/theatre/type/amphi",
+   "Amphitheater",
+   "1110000000000000",
+   "1100000000000000"
+  ],
+  [
+   "amenity/vending_machine/fuel",
+   "Gas Vending Machine",
+   "0100000001000000",
+   "1001001000111000"
+  ],
+  [
+   "man_made/crane/portal_crane",
+   "Portal Crane",
+   "0100001000000000",
+   "1101000000000000"
+  ],
+  [
+   "amenity/studio/television",
+   "Television Station",
+   "1010100000001000",
+   "1100111100000000"
+  ],
+  [
+   "amenity/townhall/city",
+   "City Hall",
+   "1110100000000000",
+   "1100110100000010"
+  ],
+  [
+   "amenity/place_of_worship/muslim",
+   "Muslim Mosque",
+   "1010100000000000",
+   "1100111100000100"
+  ],
+  [
+   "amenity/place_of_worship/hindu",
+   "Hindu Temple",
+   "1010100000000000",
+   "1100111100000100"
+  ],
+  [
+   "leisure/picnic_table/chess",
+   "Chess Table",
+   "0000000000100000",
+   "1000001000100000"
+  ],
+  [
+   "natural/water/canal",
+   "Canal Area",
+   "1000000000000000",
+   "0100100000000000"
+  ],
+  [
+   "leisure/pitch/futsal",
+   "Futsal Court",
+   "1000010001000000",
+   "1100101000010000"
+  ],
+  [
+   "leisure/pitch/volleyball",
+   "Volleyball Court",
+   "1000010001000000",
+   "1100101000010000"
+  ],
+  [
+   "man_made/manhole/water",
+   "Water Utility Manhole",
+   "0100000001000000",
+   "1001000000000000"
+  ],
+  [
+   "man_made/street_cabinet/waste",
+   "Private Waste Collection Cabinet",
+   "0100001001000000",
+   "1100000000000000"
+  ],
+  [
+   "leisure/pitch/athletics/javelin_throw",
+   "Javelin Sector",
+   "0000010010000000",
+   "1100101000010000"
+  ],
+  [
+   "amenity/doctors/internal",
+   "Internist",
+   "1111100000000000",
+   "1100111110000000"
+  ],
+  [
+   "amenity/place_of_worship/jewish",
+   "Jewish Synagogue",
+   "1010100000000000",
+   "1100111100000100"
+  ],
+  [
+   "amenity/vending_machine/cigarettes",
+   "Cigarette Vending Machine",
+   "0100000101000000",
+   "1001001000111000"
+  ],
+  [
+   "amenity/vending_machine/elongated_coin",
+   "Flat Coin Vending Machine",
+   "0100000101000000",
+   "1001001000111000"
+  ],
+  [
+   "amenity/vending_machine/feminine_hygiene",
+   "Feminine Hygiene Vending Machine",
+   "0100000101000000",
+   "1001001000111000"
+  ],
+  [
+   "man_made/manhole/sewer",
+   "Sewer Utility Manhole",
+   "0100000001000000",
+   "1001000000000000"
+  ],
+  [
+   "man_made/crane/gantry_crane",
+   "Gantry Crane",
+   "0100001000000000",
+   "1101000000000000"
+  ],
+  [
+   "leisure/track/athletics/javelin_throw",
+   "Javelin Runway",
+   "0000000010000110",
+   "1110101000010000"
+  ],
+  [
+   "natural/wetland/wet_meadow",
+   "Wet Meadow",
+   "1000000000000000",
+   "0100100000000000"
+  ],
+  [
+   "landuse/meadow_orchard/meadow",
+   "Meadow With Fruit Trees",
+   "1100000000000000",
+   "0100010000000000"
+  ],
+  [
+   "amenity/restaurant/hotpot",
+   "Hot Pot Restaurant",
+   "1011100000001000",
+   "1100111110001110"
+  ],
+  [
+   "amenity/fast_food/bagel",
+   "Bagel Fast Food",
+   "1111100000001000",
+   "1100111110001110"
+  ],
+  [
+   "leisure/pitch/equestrian",
+   "Horseback Riding / Rodeo Arena",
+   "1000010001000000",
+   "1100101000010000"
+  ],
+  [
+   "leisure/pitch/american_football",
+   "American Football Field",
+   "1000010001000000",
+   "1100101000010000"
+  ],
+  [
+   "leisure/track/running",
+   "Running Track",
+   "1000000010000110",
+   "1110101000010000"
+  ],
+  [
+   "amenity/restaurant/american",
+   "American Restaurant",
+   "1011100000001000",
+   "1100111110001110"
+  ],
+  [
+   "leisure/track/athletics/pole_vault",
+   "Pole Vault Runway",
+   "0000000010000110",
+   "1110101000010000"
+  ],
+  [
+   "leisure/pitch/badminton",
+   "Badminton Court",
+   "1000010001000000",
+   "1100101000010000"
+  ],
+  [
+   "amenity/restaurant/indian",
+   "Indian Restaurant",
+   "1011100000001000",
+   "1100111110001110"
+  ],
+  [
+   "highway/raceway/karting",
+   "Karting Racetrack",
+   "1000000010010110",
+   "0110000000000000"
+  ],
+  [
+   "natural/wetland/swamp",
+   "Swamp",
+   "1000000000000000",
+   "0100100000000000"
+  ],
+  [
+   "leisure/track/athletics/long_jump",
+   "Long Jump Runway",
+   "0000000010000110",
+   "1110101000010000"
+  ],
+  [
+   "leisure/pitch/shuffleboard",
+   "Shuffleboard Court",
+   "1000010001000000",
+   "1100101000010000"
+  ],
+  [
+   "leisure/pitch/athletics/hammer_throw",
+   "Hammer Throw Ring / Sector",
+   "0000010010000000",
+   "1100101000010000"
+  ],
+  [
+   "highway/service/driveway",
+   "Driveway",
+   "1000010010010100",
+   "0010000001010001"
+  ],
+  [
+   "amenity/doctors/psychiatrist",
+   "Psychiatrist",
+   "1111100000000000",
+   "1100111110000000"
+  ],
+  [
+   "amenity/social_facility/group_home",
+   "Elderly Group Home",
+   "1110000000000000",
+   "1100111010000000"
+  ],
+  [
+   "amenity/clinic/abortion",
+   "Abortion Clinic",
+   "1111100000000000",
+   "1100111110001100"
+  ],
+  [
+   "landuse/industrial/depot",
+   "Depot",
+   "1100000000000000",
+   "1100010000000000"
+  ],
+  [
+   "natural/wetland/reedbed",
+   "Reed bed",
+   "1000000000000000",
+   "0100100000000000"
+  ],
+  [
+   "amenity/fast_food/wings",
+   "Chicken Wings Fast Food",
+   "1111100000001000",
+   "1100111110001110"
+  ],
+  [
+   "amenity/ice_cream/frozen_yogurt",
+   "Frozen Yogurt Shop",
+   "1111100100001000",
+   "1100111110001100"
+  ],
+  [
+   "leisure/pitch/american_handball",
+   "American Handball Court",
+   "1000010001000000",
+   "1100101000010000"
+  ],
+  [
+   "man_made/manhole/power",
+   "Power Utility Manhole",
+   "0100000001000000",
+   "1001000000000000"
+  ],
+  [
+   "amenity/vending_machine/food/snacks",
+   "Snack Vending Machine",
+   "0100000101000000",
+   "1001001000111000"
+  ],
+  [
+   "highway/service/alley",
+   "Alley",
+   "1000010010010100",
+   "0010000001010001"
+  ],
+  [
+   "leisure/pitch/skateboard",
+   "Skate Park",
+   "1000010001000000",
+   "1100101000010000"
+  ],
+  [
+   "landuse/residential/apartments",
+   "Apartment Complex",
+   "1110000000000000",
+   "1100000000000000"
+  ],
+  [
+   "amenity/fast_food/kebab",
+   "Kebab Fast Food",
+   "1111100000001000",
+   "1100111110001110"
+  ],
+  [
+   "amenity/social_facility/nursing_home",
+   "Nursing Home",
+   "1110000000000000",
+   "1100111010000000"
+  ],
+  [
+   "amenity/clock/sundial",
+   "Sundial",
+   "1000000000000000",
+   "1001001001110000"
+  ],
+  [
+   "amenity/cafe/coffee_shop",
+   "Coffeehouse",
+   "1011100000001000",
+   "1100111110001110"
+  ]
+ ]
+}

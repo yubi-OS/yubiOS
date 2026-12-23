@@ -1,0 +1,1929 @@
+{
+  "original": {
+    "n": 117,
+    "families": 86,
+    "title": 77,
+    "paired": {
+      "asked": 79,
+      "fields": 705,
+      "symbols": [
+        284,
+        0,
+        244,
+        131
+      ],
+      "missing": 46,
+      "attainable": 101,
+      "arms": {
+        "fixed": {
+          "raw": 91,
+          "correct": 91,
+          "blocked": 0,
+          "saved": 0,
+          "blockedRows": [],
+          "missedFeasible": [],
+          "noFieldChangesVsFixed": [],
+          "loss": 0.8542067,
+          "vsFixed": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [
+              100
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.58621
+            ]
+          }
+        },
+        "continuous": {
+          "raw": 91,
+          "correct": 92,
+          "blocked": 0,
+          "saved": 1,
+          "blockedRows": [],
+          "missedFeasible": [],
+          "noFieldChangesVsFixed": [],
+          "loss": 0.8529117,
+          "vsFixed": {
+            "wins": [
+              20
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.58621
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [
+              100
+            ],
+            "losses": [
+              20
+            ],
+            "ci95pp": [
+              -2.47934,
+              2.43902
+            ]
+          }
+        },
+        "quantile": {
+          "raw": 90,
+          "correct": 91,
+          "blocked": 0,
+          "saved": 1,
+          "blockedRows": [],
+          "missedFeasible": [],
+          "noFieldChangesVsFixed": [],
+          "loss": 0.8359427,
+          "vsFixed": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [
+              100
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.58621
+            ]
+          }
+        },
+        "lee": {
+          "raw": 92,
+          "correct": 92,
+          "blocked": 0,
+          "saved": 0,
+          "blockedRows": [],
+          "missedFeasible": [],
+          "noFieldChangesVsFixed": [],
+          "loss": 0.8416734,
+          "vsFixed": {
+            "wins": [
+              100
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.58621
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "linear": {
+          "raw": 91,
+          "correct": 91,
+          "blocked": 0,
+          "saved": 0,
+          "blockedRows": [],
+          "missedFeasible": [],
+          "noFieldChangesVsFixed": [],
+          "loss": 0.8360742,
+          "vsFixed": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [
+              100
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.58621
+            ]
+          }
+        },
+        "joint4": {
+          "raw": 91,
+          "correct": 91,
+          "blocked": 0,
+          "saved": 0,
+          "blockedRows": [],
+          "missedFeasible": [],
+          "noFieldChangesVsFixed": [],
+          "loss": 0.8421357,
+          "vsFixed": {
+            "wins": [
+              100
+            ],
+            "losses": [
+              116
+            ],
+            "ci95pp": [
+              -2.47934,
+              2.45902
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [
+              116
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.65487
+            ]
+          }
+        },
+        "adaptive": {
+          "raw": 92,
+          "correct": 92,
+          "blocked": 0,
+          "saved": 0,
+          "blockedRows": [],
+          "missedFeasible": [],
+          "noFieldChangesVsFixed": [],
+          "loss": 0.844146,
+          "vsFixed": {
+            "wins": [
+              100
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.58621
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "q35": {
+          "raw": 92,
+          "correct": 92,
+          "adaptiveMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "q37": {
+          "raw": 91,
+          "correct": 92,
+          "adaptiveMinusArm": {
+            "wins": [
+              100
+            ],
+            "losses": [
+              20
+            ],
+            "ci95pp": [
+              -2.47934,
+              2.43902
+            ]
+          }
+        }
+      },
+      "used": {
+        "quartile": [
+          127,
+          164,
+          186,
+          182
+        ],
+        "adaptive": {
+          "2": [
+            307,
+            352
+          ],
+          "4": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "8": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "strata": {
+        "unseen": {
+          "n": 23,
+          "fixed": 19,
+          "adaptive": 19,
+          "continuous": 19
+        },
+        "seen": {
+          "n": 94,
+          "fixed": 72,
+          "adaptive": 73,
+          "continuous": 73
+        },
+        "soc53": {
+          "n": 4,
+          "fixed": 2,
+          "adaptive": 2,
+          "continuous": 2
+        },
+        "soc13": {
+          "n": 4,
+          "fixed": 4,
+          "adaptive": 4,
+          "continuous": 4
+        }
+      }
+    },
+    "strict": {
+      "asked": 68,
+      "fields": 353,
+      "symbols": [
+        133,
+        0,
+        122,
+        79
+      ],
+      "missing": 18,
+      "attainable": 100,
+      "arms": {
+        "fixed": {
+          "raw": 92,
+          "correct": 92,
+          "blocked": 0,
+          "saved": 0,
+          "blockedRows": [],
+          "missedFeasible": [],
+          "noFieldChangesVsFixed": [],
+          "loss": 0.8542461,
+          "vsFixed": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [
+              100
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.58621
+            ]
+          }
+        },
+        "continuous": {
+          "raw": 92,
+          "correct": 92,
+          "blocked": 0,
+          "saved": 0,
+          "blockedRows": [],
+          "missedFeasible": [],
+          "noFieldChangesVsFixed": [],
+          "loss": 0.8540518,
+          "vsFixed": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [
+              100
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.58621
+            ]
+          }
+        },
+        "quantile": {
+          "raw": 92,
+          "correct": 92,
+          "blocked": 0,
+          "saved": 0,
+          "blockedRows": [],
+          "missedFeasible": [],
+          "noFieldChangesVsFixed": [],
+          "loss": 0.8485796,
+          "vsFixed": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [
+              100
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.58621
+            ]
+          }
+        },
+        "lee": {
+          "raw": 93,
+          "correct": 93,
+          "blocked": 0,
+          "saved": 0,
+          "blockedRows": [],
+          "missedFeasible": [],
+          "noFieldChangesVsFixed": [],
+          "loss": 0.852526,
+          "vsFixed": {
+            "wins": [
+              100
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.58621
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "linear": {
+          "raw": 92,
+          "correct": 92,
+          "blocked": 0,
+          "saved": 0,
+          "blockedRows": [],
+          "missedFeasible": [],
+          "noFieldChangesVsFixed": [],
+          "loss": 0.8405375,
+          "vsFixed": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [
+              100
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.58621
+            ]
+          }
+        },
+        "joint4": {
+          "raw": 93,
+          "correct": 93,
+          "blocked": 0,
+          "saved": 0,
+          "blockedRows": [],
+          "missedFeasible": [],
+          "noFieldChangesVsFixed": [],
+          "loss": 0.8507306,
+          "vsFixed": {
+            "wins": [
+              100
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.58621
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "adaptive": {
+          "raw": 93,
+          "correct": 93,
+          "blocked": 0,
+          "saved": 0,
+          "blockedRows": [],
+          "missedFeasible": [],
+          "noFieldChangesVsFixed": [],
+          "loss": 0.8487774,
+          "vsFixed": {
+            "wins": [
+              100
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.58621
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "q35": {
+          "raw": 93,
+          "correct": 93,
+          "adaptiveMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "q37": {
+          "raw": 92,
+          "correct": 92,
+          "adaptiveMinusArm": {
+            "wins": [
+              100
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.58621
+            ]
+          }
+        }
+      },
+      "used": {
+        "quartile": [
+          56,
+          71,
+          98,
+          109
+        ],
+        "adaptive": {
+          "2": [
+            135,
+            199
+          ],
+          "4": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "8": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "strata": {
+        "unseen": {
+          "n": 23,
+          "fixed": 19,
+          "adaptive": 19,
+          "continuous": 19
+        },
+        "seen": {
+          "n": 94,
+          "fixed": 73,
+          "adaptive": 74,
+          "continuous": 73
+        },
+        "soc53": {
+          "n": 4,
+          "fixed": 2,
+          "adaptive": 2,
+          "continuous": 2
+        },
+        "soc13": {
+          "n": 4,
+          "fixed": 4,
+          "adaptive": 4,
+          "continuous": 4
+        }
+      }
+    },
+    "full": {
+      "asked": 117,
+      "fields": 8892,
+      "symbols": [
+        3391,
+        14,
+        2568,
+        2238
+      ],
+      "missing": 681,
+      "attainable": null,
+      "arms": {
+        "fixed": {
+          "raw": 89,
+          "correct": 90,
+          "blocked": 0,
+          "saved": 1,
+          "blockedRows": [],
+          "missedFeasible": null,
+          "noFieldChangesVsFixed": [],
+          "loss": 0.8077661,
+          "vsFixed": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "continuous": {
+          "raw": 89,
+          "correct": 90,
+          "blocked": 0,
+          "saved": 1,
+          "blockedRows": [],
+          "missedFeasible": null,
+          "noFieldChangesVsFixed": [],
+          "loss": 0.8142536,
+          "vsFixed": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "quantile": {
+          "raw": 89,
+          "correct": 90,
+          "blocked": 0,
+          "saved": 1,
+          "blockedRows": [],
+          "missedFeasible": null,
+          "noFieldChangesVsFixed": [],
+          "loss": 0.7984243,
+          "vsFixed": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "lee": {
+          "raw": 89,
+          "correct": 90,
+          "blocked": 0,
+          "saved": 1,
+          "blockedRows": [],
+          "missedFeasible": null,
+          "noFieldChangesVsFixed": [],
+          "loss": 0.7968545,
+          "vsFixed": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "linear": {
+          "raw": 89,
+          "correct": 90,
+          "blocked": 0,
+          "saved": 1,
+          "blockedRows": [],
+          "missedFeasible": null,
+          "noFieldChangesVsFixed": [],
+          "loss": 0.787788,
+          "vsFixed": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "joint4": {
+          "raw": 91,
+          "correct": 90,
+          "blocked": 2,
+          "saved": 1,
+          "blockedRows": [
+            68,
+            96
+          ],
+          "missedFeasible": null,
+          "noFieldChangesVsFixed": [],
+          "loss": 0.7740724,
+          "vsFixed": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "adaptive": {
+          "raw": 91,
+          "correct": 90,
+          "blocked": 1,
+          "saved": 0,
+          "blockedRows": [
+            91
+          ],
+          "missedFeasible": null,
+          "noFieldChangesVsFixed": [],
+          "loss": 0.7763812,
+          "vsFixed": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "q35": {
+          "raw": 89,
+          "correct": 89,
+          "adaptiveMinusArm": {
+            "wins": [
+              84
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.7027
+            ]
+          }
+        },
+        "q37": {
+          "raw": 90,
+          "correct": 89,
+          "adaptiveMinusArm": {
+            "wins": [
+              64
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.72727
+            ]
+          }
+        }
+      },
+      "used": {
+        "quartile": [
+          1823,
+          1988,
+          2177,
+          2223
+        ],
+        "adaptive": {
+          "2": [
+            3881,
+            4330
+          ],
+          "4": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "8": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "strata": {
+        "unseen": {
+          "n": 23,
+          "fixed": 18,
+          "adaptive": 18,
+          "continuous": 18
+        },
+        "seen": {
+          "n": 94,
+          "fixed": 72,
+          "adaptive": 72,
+          "continuous": 72
+        },
+        "soc53": {
+          "n": 4,
+          "fixed": 2,
+          "adaptive": 2,
+          "continuous": 2
+        },
+        "soc13": {
+          "n": 4,
+          "fixed": 4,
+          "adaptive": 4,
+          "continuous": 4
+        }
+      }
+    },
+    "strictVs705IM": {
+      "wins": [
+        20
+      ],
+      "losses": [],
+      "ci95pp": [
+        0,
+        2.58621
+      ]
+    }
+  },
+  "reverse": {
+    "n": 126,
+    "families": 104,
+    "title": 72,
+    "paired": {
+      "asked": 77,
+      "fields": 705,
+      "symbols": [
+        250,
+        2,
+        260,
+        148
+      ],
+      "missing": 45,
+      "attainable": 93,
+      "arms": {
+        "fixed": {
+          "raw": 85,
+          "correct": 81,
+          "blocked": 4,
+          "saved": 0,
+          "blockedRows": [
+            29,
+            54,
+            78,
+            93
+          ],
+          "missedFeasible": [],
+          "noFieldChangesVsFixed": [],
+          "loss": 1.1749381,
+          "vsFixed": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [
+              20
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.54237
+            ]
+          }
+        },
+        "continuous": {
+          "raw": 86,
+          "correct": 82,
+          "blocked": 4,
+          "saved": 0,
+          "blockedRows": [
+            29,
+            54,
+            78,
+            93
+          ],
+          "missedFeasible": [],
+          "noFieldChangesVsFixed": [],
+          "loss": 1.1740984,
+          "vsFixed": {
+            "wins": [
+              20
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.54237
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "quantile": {
+          "raw": 86,
+          "correct": 82,
+          "blocked": 4,
+          "saved": 0,
+          "blockedRows": [
+            29,
+            54,
+            78,
+            93
+          ],
+          "missedFeasible": [],
+          "noFieldChangesVsFixed": [],
+          "loss": 1.1860915,
+          "vsFixed": {
+            "wins": [
+              20
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.54237
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "lee": {
+          "raw": 87,
+          "correct": 82,
+          "blocked": 5,
+          "saved": 0,
+          "blockedRows": [
+            29,
+            54,
+            78,
+            93,
+            105
+          ],
+          "missedFeasible": [],
+          "noFieldChangesVsFixed": [],
+          "loss": 1.1834256,
+          "vsFixed": {
+            "wins": [
+              20
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.54237
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "linear": {
+          "raw": 86,
+          "correct": 82,
+          "blocked": 4,
+          "saved": 0,
+          "blockedRows": [
+            29,
+            54,
+            78,
+            93
+          ],
+          "missedFeasible": [],
+          "noFieldChangesVsFixed": [],
+          "loss": 1.1847925,
+          "vsFixed": {
+            "wins": [
+              20
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.54237
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "joint4": {
+          "raw": 88,
+          "correct": 84,
+          "blocked": 4,
+          "saved": 0,
+          "blockedRows": [
+            29,
+            54,
+            78,
+            93
+          ],
+          "missedFeasible": [],
+          "noFieldChangesVsFixed": [],
+          "loss": 1.1796151,
+          "vsFixed": {
+            "wins": [
+              18,
+              20,
+              97
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              5.55556
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [],
+            "losses": [
+              18,
+              97
+            ],
+            "ci95pp": [
+              -4.09836,
+              0
+            ]
+          }
+        },
+        "adaptive": {
+          "raw": 86,
+          "correct": 82,
+          "blocked": 4,
+          "saved": 0,
+          "blockedRows": [
+            29,
+            54,
+            78,
+            93
+          ],
+          "missedFeasible": [],
+          "noFieldChangesVsFixed": [],
+          "loss": 1.1771885,
+          "vsFixed": {
+            "wins": [
+              20
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.54237
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "q35": {
+          "raw": 86,
+          "correct": 81,
+          "adaptiveMinusArm": {
+            "wins": [
+              20
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.54237
+            ]
+          }
+        },
+        "q37": {
+          "raw": 87,
+          "correct": 84,
+          "adaptiveMinusArm": {
+            "wins": [],
+            "losses": [
+              18,
+              19
+            ],
+            "ci95pp": [
+              -4.09836,
+              0
+            ]
+          }
+        }
+      },
+      "used": {
+        "quartile": [
+          124,
+          138,
+          193,
+          205
+        ],
+        "adaptive": {
+          "2": [
+            277,
+            375
+          ],
+          "4": [
+            2,
+            2,
+            1,
+            3
+          ],
+          "8": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "strata": {
+        "unseen": {
+          "n": 27,
+          "fixed": 9,
+          "adaptive": 9,
+          "continuous": 9
+        },
+        "seen": {
+          "n": 99,
+          "fixed": 72,
+          "adaptive": 73,
+          "continuous": 73
+        },
+        "soc53": {
+          "n": 6,
+          "fixed": 4,
+          "adaptive": 4,
+          "continuous": 4
+        },
+        "soc13": {
+          "n": 11,
+          "fixed": 7,
+          "adaptive": 7,
+          "continuous": 7
+        }
+      }
+    },
+    "strict": {
+      "asked": 62,
+      "fields": 353,
+      "symbols": [
+        138,
+        1,
+        136,
+        59
+      ],
+      "missing": 18,
+      "attainable": 88,
+      "arms": {
+        "fixed": {
+          "raw": 84,
+          "correct": 79,
+          "blocked": 5,
+          "saved": 0,
+          "blockedRows": [
+            15,
+            29,
+            54,
+            78,
+            93
+          ],
+          "missedFeasible": [],
+          "noFieldChangesVsFixed": [],
+          "loss": 1.1850463,
+          "vsFixed": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [
+              20
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.54237
+            ]
+          }
+        },
+        "continuous": {
+          "raw": 84,
+          "correct": 80,
+          "blocked": 5,
+          "saved": 1,
+          "blockedRows": [
+            15,
+            29,
+            54,
+            78,
+            93
+          ],
+          "missedFeasible": [],
+          "noFieldChangesVsFixed": [],
+          "loss": 1.1829935,
+          "vsFixed": {
+            "wins": [
+              20
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.54237
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "quantile": {
+          "raw": 85,
+          "correct": 80,
+          "blocked": 5,
+          "saved": 0,
+          "blockedRows": [
+            15,
+            29,
+            54,
+            78,
+            93
+          ],
+          "missedFeasible": [],
+          "noFieldChangesVsFixed": [],
+          "loss": 1.1945183,
+          "vsFixed": {
+            "wins": [
+              20
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.54237
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "lee": {
+          "raw": 85,
+          "correct": 80,
+          "blocked": 5,
+          "saved": 0,
+          "blockedRows": [
+            15,
+            29,
+            54,
+            78,
+            93
+          ],
+          "missedFeasible": [],
+          "noFieldChangesVsFixed": [],
+          "loss": 1.193049,
+          "vsFixed": {
+            "wins": [
+              20
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.54237
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "linear": {
+          "raw": 85,
+          "correct": 80,
+          "blocked": 5,
+          "saved": 0,
+          "blockedRows": [
+            15,
+            29,
+            54,
+            78,
+            93
+          ],
+          "missedFeasible": [],
+          "noFieldChangesVsFixed": [],
+          "loss": 1.1940655,
+          "vsFixed": {
+            "wins": [
+              20
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.54237
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "joint4": {
+          "raw": 86,
+          "correct": 81,
+          "blocked": 5,
+          "saved": 0,
+          "blockedRows": [
+            15,
+            29,
+            54,
+            78,
+            93
+          ],
+          "missedFeasible": [],
+          "noFieldChangesVsFixed": [],
+          "loss": 1.1929264,
+          "vsFixed": {
+            "wins": [
+              18,
+              20
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              4.09836
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [],
+            "losses": [
+              18
+            ],
+            "ci95pp": [
+              -2.5,
+              0
+            ]
+          }
+        },
+        "adaptive": {
+          "raw": 85,
+          "correct": 80,
+          "blocked": 5,
+          "saved": 0,
+          "blockedRows": [
+            15,
+            29,
+            54,
+            78,
+            93
+          ],
+          "missedFeasible": [],
+          "noFieldChangesVsFixed": [],
+          "loss": 1.1885723,
+          "vsFixed": {
+            "wins": [
+              20
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.54237
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "q35": {
+          "raw": 84,
+          "correct": 79,
+          "adaptiveMinusArm": {
+            "wins": [
+              20
+            ],
+            "losses": [],
+            "ci95pp": [
+              0,
+              2.54237
+            ]
+          }
+        },
+        "q37": {
+          "raw": 87,
+          "correct": 82,
+          "adaptiveMinusArm": {
+            "wins": [],
+            "losses": [
+              18,
+              19
+            ],
+            "ci95pp": [
+              -4.09836,
+              0
+            ]
+          }
+        }
+      },
+      "used": {
+        "quartile": [
+          55,
+          84,
+          97,
+          98
+        ],
+        "adaptive": {
+          "2": [
+            137,
+            190
+          ],
+          "4": [
+            2,
+            2,
+            1,
+            2
+          ],
+          "8": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "strata": {
+        "unseen": {
+          "n": 27,
+          "fixed": 8,
+          "adaptive": 8,
+          "continuous": 8
+        },
+        "seen": {
+          "n": 99,
+          "fixed": 71,
+          "adaptive": 72,
+          "continuous": 72
+        },
+        "soc53": {
+          "n": 6,
+          "fixed": 4,
+          "adaptive": 4,
+          "continuous": 4
+        },
+        "soc13": {
+          "n": 11,
+          "fixed": 7,
+          "adaptive": 7,
+          "continuous": 7
+        }
+      }
+    },
+    "full": {
+      "asked": 126,
+      "fields": 9576,
+      "symbols": [
+        3705,
+        14,
+        2556,
+        2594
+      ],
+      "missing": 707,
+      "attainable": null,
+      "arms": {
+        "fixed": {
+          "raw": 84,
+          "correct": 84,
+          "blocked": 0,
+          "saved": 0,
+          "blockedRows": [],
+          "missedFeasible": null,
+          "noFieldChangesVsFixed": [],
+          "loss": 1.0673611,
+          "vsFixed": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "continuous": {
+          "raw": 85,
+          "correct": 84,
+          "blocked": 1,
+          "saved": 0,
+          "blockedRows": [
+            63
+          ],
+          "missedFeasible": null,
+          "noFieldChangesVsFixed": [],
+          "loss": 1.0737529,
+          "vsFixed": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "quantile": {
+          "raw": 86,
+          "correct": 84,
+          "blocked": 4,
+          "saved": 2,
+          "blockedRows": [
+            29,
+            63,
+            86,
+            100
+          ],
+          "missedFeasible": null,
+          "noFieldChangesVsFixed": [],
+          "loss": 1.0603819,
+          "vsFixed": {
+            "wins": [
+              14
+            ],
+            "losses": [
+              9
+            ],
+            "ci95pp": [
+              -2.34375,
+              2.4
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [
+              9
+            ],
+            "losses": [
+              14
+            ],
+            "ci95pp": [
+              -2.4,
+              2.32558
+            ]
+          }
+        },
+        "lee": {
+          "raw": 85,
+          "correct": 84,
+          "blocked": 2,
+          "saved": 1,
+          "blockedRows": [
+            29,
+            100
+          ],
+          "missedFeasible": null,
+          "noFieldChangesVsFixed": [],
+          "loss": 1.0541487,
+          "vsFixed": {
+            "wins": [
+              14
+            ],
+            "losses": [
+              9
+            ],
+            "ci95pp": [
+              -2.34375,
+              2.4
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [
+              9
+            ],
+            "losses": [
+              14
+            ],
+            "ci95pp": [
+              -2.4,
+              2.32558
+            ]
+          }
+        },
+        "linear": {
+          "raw": 84,
+          "correct": 84,
+          "blocked": 2,
+          "saved": 2,
+          "blockedRows": [
+            29,
+            100
+          ],
+          "missedFeasible": null,
+          "noFieldChangesVsFixed": [],
+          "loss": 1.0689206,
+          "vsFixed": {
+            "wins": [
+              14
+            ],
+            "losses": [
+              9
+            ],
+            "ci95pp": [
+              -2.34375,
+              2.4
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [
+              9
+            ],
+            "losses": [
+              14
+            ],
+            "ci95pp": [
+              -2.4,
+              2.32558
+            ]
+          }
+        },
+        "joint4": {
+          "raw": 89,
+          "correct": 87,
+          "blocked": 3,
+          "saved": 1,
+          "blockedRows": [
+            29,
+            63,
+            100
+          ],
+          "missedFeasible": null,
+          "noFieldChangesVsFixed": [],
+          "loss": 1.0710257,
+          "vsFixed": {
+            "wins": [
+              14,
+              16,
+              17,
+              97
+            ],
+            "losses": [
+              9
+            ],
+            "ci95pp": [
+              -0.8,
+              6.14035
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [
+              9
+            ],
+            "losses": [
+              14,
+              16,
+              17,
+              97
+            ],
+            "ci95pp": [
+              -6.14035,
+              0.8
+            ]
+          }
+        },
+        "adaptive": {
+          "raw": 86,
+          "correct": 84,
+          "blocked": 2,
+          "saved": 0,
+          "blockedRows": [
+            29,
+            100
+          ],
+          "missedFeasible": null,
+          "noFieldChangesVsFixed": [],
+          "loss": 1.0644424,
+          "vsFixed": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          },
+          "adaptiveMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "q35": {
+          "raw": 85,
+          "correct": 84,
+          "adaptiveMinusArm": {
+            "wins": [],
+            "losses": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          }
+        },
+        "q37": {
+          "raw": 85,
+          "correct": 85,
+          "adaptiveMinusArm": {
+            "wins": [],
+            "losses": [
+              17
+            ],
+            "ci95pp": [
+              -2.5,
+              0
+            ]
+          }
+        }
+      },
+      "used": {
+        "quartile": [
+          2011,
+          1922,
+          2227,
+          2709
+        ],
+        "adaptive": {
+          "2": [
+            4030,
+            4784
+          ],
+          "4": [
+            21,
+            10,
+            14,
+            10
+          ],
+          "8": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "strata": {
+        "unseen": {
+          "n": 27,
+          "fixed": 11,
+          "adaptive": 11,
+          "continuous": 11
+        },
+        "seen": {
+          "n": 99,
+          "fixed": 73,
+          "adaptive": 73,
+          "continuous": 73
+        },
+        "soc53": {
+          "n": 6,
+          "fixed": 5,
+          "adaptive": 5,
+          "continuous": 5
+        },
+        "soc13": {
+          "n": 11,
+          "fixed": 7,
+          "adaptive": 7,
+          "continuous": 7
+        }
+      }
+    },
+    "strictVs705IM": {
+      "wins": [
+        20,
+        97
+      ],
+      "losses": [
+        15,
+        17,
+        59
+      ],
+      "ci95pp": [
+        -4.20168,
+        2.5
+      ]
+    }
+  },
+  "pass": false
+}

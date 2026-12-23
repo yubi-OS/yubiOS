@@ -1,0 +1,20 @@
+{
+  "model": "@cf/baai/bge-m3",
+  "texts": [
+    "A equals 1. B equals 8. B is larger than A.",
+    "A equals 1. B equals 12. B is larger than A.",
+    "A equals 1. B equals 24. B is larger than A.",
+    "A equals 8. B equals 1. A is larger than B.",
+    "A equals 12. B equals 1. A is larger than B.",
+    "A equals 24. B equals 1. A is larger than B.",
+    "A equals 1. B equals 1. A is the same as B.",
+    "A equals 1. B equals 8. A is less than B.",
+    "A equals 1. B equals 12. A is less than B.",
+    "A equals 1. B equals 24. A is less than B."
+  ],
+  "sha256": "c54a4b712a6ff425f136532d648d7ac6f6cfae8f12b00c43d286a50973ce58b3",
+  "shape": [
+    10,
+    1024
+  ]
+}

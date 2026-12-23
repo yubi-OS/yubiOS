@@ -1,0 +1,5 @@
+# Normalized kernel placement follow-up
+
+Q6 named the normalized mean embedding as its next endpoint. Use the frozen Q13 bank with its Q9 first-parent paths and the original Q6 placement functions. Before scoring, fix the five arms to native centroid cosine, and native and powered RBF ×4 each with and without normalization. The normalized score is mean query-to-member kernel divided by the square root of the mean over **all** ordered member-to-member kernels, including the diagonal. Each permuted reference class needs its own norm.
+
+Use 199 within-parent reference-label permutations with seed 34215 + level, the same draws for all five arms and max-z adjustment within level. Report levels 1–4 conditional on the true parent and known-depth complete-path predictions across all 254 terms. The null tests association with labels. A larger count for a normalized arm is descriptive of this bank and does not establish a cross-corpus advantage. Keep primary-parent selection, oracle parent and supplied stopping depth explicit.

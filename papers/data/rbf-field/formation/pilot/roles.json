@@ -1,0 +1,272 @@
+{
+  "q40D": {
+    "n": 24,
+    "token_collisions": 24,
+    "permutation_max_abs": 5.7220458984375e-06,
+    "changed_logits": 24,
+    "stages": {
+      "input": {
+        "hits": 15,
+        "complete": 6,
+        "paired": 7
+      },
+      "memory": {
+        "hits": 16,
+        "complete": 4,
+        "paired": 7
+      },
+      "layer1": {
+        "hits": 13,
+        "complete": 2,
+        "paired": 9
+      },
+      "layer2": {
+        "hits": 15,
+        "complete": 3,
+        "paired": 8
+      },
+      "logits": {
+        "hits": 14,
+        "complete": 2,
+        "paired": 7
+      }
+    },
+    "patch": {
+      "both": 1.0,
+      "first": 0.148456,
+      "second": 0.851544,
+      "randomControl": 0.109744,
+      "native": 0.852131,
+      "lens": 0.041523,
+      "landmarks": 0.002387,
+      "occupancy": -0.000263,
+      "reciprocal": -0.001733,
+      "Walsh": 0.106634
+    }
+  },
+  "q40C": {
+    "n": 24,
+    "token_collisions": 24,
+    "permutation_max_abs": 4.291534423828125e-06,
+    "changed_logits": 24,
+    "stages": {
+      "input": {
+        "hits": 15,
+        "complete": 6,
+        "paired": 7
+      },
+      "memory": {
+        "hits": 18,
+        "complete": 6,
+        "paired": 8
+      },
+      "layer1": {
+        "hits": 14,
+        "complete": 2,
+        "paired": 11
+      },
+      "layer2": {
+        "hits": 14,
+        "complete": 2,
+        "paired": 11
+      },
+      "logits": {
+        "hits": 14,
+        "complete": 2,
+        "paired": 12
+      }
+    },
+    "patch": {
+      "both": 1.0,
+      "first": 0.420647,
+      "second": 0.579353,
+      "randomControl": 0.007658,
+      "native": 0.729342,
+      "lens": 0.157615,
+      "landmarks": 0.008925,
+      "occupancy": -0.002149,
+      "reciprocal": 0.002187,
+      "Walsh": 0.105579
+    }
+  },
+  "testD": {
+    "n": 288,
+    "token_collisions": 288,
+    "permutation_max_abs": 6.67572021484375e-06,
+    "changed_logits": 288,
+    "stages": {
+      "input": {
+        "hits": 165,
+        "complete": 68,
+        "paired": 83
+      },
+      "memory": {
+        "hits": 161,
+        "complete": 39,
+        "paired": 81
+      },
+      "layer1": {
+        "hits": 147,
+        "complete": 18,
+        "paired": 80
+      },
+      "layer2": {
+        "hits": 143,
+        "complete": 15,
+        "paired": 84
+      },
+      "logits": {
+        "hits": 147,
+        "complete": 16,
+        "paired": 83
+      }
+    },
+    "patch": {
+      "both": 1.0,
+      "first": 0.48423,
+      "second": 0.51577,
+      "randomControl": 0.042009,
+      "native": 0.53685,
+      "lens": 0.410727,
+      "landmarks": 0.001068,
+      "occupancy": 0.000807,
+      "reciprocal": 0.003426,
+      "Walsh": 0.046717
+    }
+  },
+  "testC": {
+    "n": 288,
+    "token_collisions": 288,
+    "permutation_max_abs": 5.245208740234375e-06,
+    "changed_logits": 288,
+    "stages": {
+      "input": {
+        "hits": 165,
+        "complete": 68,
+        "paired": 83
+      },
+      "memory": {
+        "hits": 159,
+        "complete": 34,
+        "paired": 81
+      },
+      "layer1": {
+        "hits": 160,
+        "complete": 25,
+        "paired": 85
+      },
+      "layer2": {
+        "hits": 146,
+        "complete": 21,
+        "paired": 82
+      },
+      "logits": {
+        "hits": 147,
+        "complete": 19,
+        "paired": 86
+      }
+    },
+    "patch": {
+      "both": 1.0,
+      "first": 0.586522,
+      "second": 0.413478,
+      "randomControl": 0.043301,
+      "native": 0.701493,
+      "lens": 0.240497,
+      "landmarks": 0.003197,
+      "occupancy": 0.000263,
+      "reciprocal": 0.00465,
+      "Walsh": 0.049292
+    }
+  },
+  "transferD": {
+    "n": 96,
+    "token_collisions": 96,
+    "permutation_max_abs": 6.67572021484375e-06,
+    "changed_logits": 96,
+    "stages": {
+      "input": {
+        "hits": 47,
+        "complete": 11,
+        "paired": 25
+      },
+      "memory": {
+        "hits": 49,
+        "complete": 5,
+        "paired": 27
+      },
+      "layer1": {
+        "hits": 50,
+        "complete": 3,
+        "paired": 28
+      },
+      "layer2": {
+        "hits": 57,
+        "complete": 9,
+        "paired": 29
+      },
+      "logits": {
+        "hits": 57,
+        "complete": 9,
+        "paired": 29
+      }
+    },
+    "patch": {
+      "both": 1.0,
+      "first": 0.213154,
+      "second": 0.786846,
+      "randomControl": -0.030841,
+      "native": 0.570379,
+      "lens": 0.231674,
+      "landmarks": 0.000841,
+      "occupancy": 0.017012,
+      "reciprocal": -0.002716,
+      "Walsh": 0.182095
+    }
+  },
+  "transferC": {
+    "n": 96,
+    "token_collisions": 96,
+    "permutation_max_abs": 5.7220458984375e-06,
+    "changed_logits": 96,
+    "stages": {
+      "input": {
+        "hits": 47,
+        "complete": 11,
+        "paired": 25
+      },
+      "memory": {
+        "hits": 47,
+        "complete": 4,
+        "paired": 26
+      },
+      "layer1": {
+        "hits": 46,
+        "complete": 0,
+        "paired": 29
+      },
+      "layer2": {
+        "hits": 50,
+        "complete": 4,
+        "paired": 27
+      },
+      "logits": {
+        "hits": 49,
+        "complete": 4,
+        "paired": 29
+      }
+    },
+    "patch": {
+      "both": 1.0,
+      "first": 0.366683,
+      "second": 0.633317,
+      "randomControl": 0.032514,
+      "native": 0.664373,
+      "lens": 0.253692,
+      "landmarks": 0.003756,
+      "occupancy": -0.000459,
+      "reciprocal": 0.009468,
+      "Walsh": 0.068829
+    }
+  }
+}

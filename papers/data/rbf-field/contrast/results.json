@@ -1,0 +1,1093 @@
+{
+  "original": {
+    "n": 430,
+    "families": 211,
+    "full": {
+      "coverage": [
+        323,
+        375,
+        399,
+        417
+      ],
+      "witnessed": 396,
+      "availability": {
+        "total": 421,
+        "inside": 396,
+        "outside": 25,
+        "blockedInside": 3,
+        "blockedOutside": 6
+      },
+      "q33": 323,
+      "q33Inside": 323,
+      "arms": {
+        "blend": {
+          "raw": {
+            "correct": 325,
+            "inside": 325,
+            "repairs": [
+              22,
+              190,
+              232,
+              350,
+              383,
+              391
+            ],
+            "harms": [
+              12,
+              159,
+              294,
+              331
+            ],
+            "lateral": [
+              85,
+              120,
+              385,
+              403
+            ],
+            "ci95pp": [
+              -0.9524,
+              1.9417
+            ]
+          },
+          "vote": {
+            "correct": 326,
+            "inside": 326,
+            "repairs": [
+              22,
+              190,
+              232,
+              350,
+              383,
+              391
+            ],
+            "harms": [
+              159,
+              294,
+              331
+            ],
+            "lateral": [
+              85,
+              120,
+              385,
+              403
+            ],
+            "ci95pp": [
+              -0.6696,
+              2.1077
+            ]
+          },
+          "fallback": 1,
+          "missedCorrect": 0
+        },
+        "pair": {
+          "raw": {
+            "correct": 324,
+            "inside": 324,
+            "repairs": [
+              5,
+              7,
+              22,
+              39,
+              66,
+              132,
+              190,
+              232,
+              247,
+              345,
+              350,
+              383,
+              391,
+              403
+            ],
+            "harms": [
+              12,
+              24,
+              97,
+              159,
+              169,
+              213,
+              238,
+              292,
+              294,
+              331,
+              371,
+              414,
+              423
+            ],
+            "lateral": [
+              41,
+              48,
+              75,
+              85,
+              120,
+              143,
+              218,
+              385
+            ],
+            "ci95pp": [
+              -2.148,
+              2.6247
+            ]
+          },
+          "vote": {
+            "correct": 326,
+            "inside": 326,
+            "repairs": [
+              5,
+              7,
+              22,
+              39,
+              66,
+              132,
+              190,
+              232,
+              247,
+              345,
+              350,
+              383,
+              391,
+              403
+            ],
+            "harms": [
+              24,
+              97,
+              159,
+              169,
+              213,
+              238,
+              294,
+              331,
+              371,
+              414,
+              423
+            ],
+            "lateral": [
+              41,
+              48,
+              75,
+              85,
+              120,
+              143,
+              218,
+              385
+            ],
+            "ci95pp": [
+              -1.5837,
+              3.038
+            ]
+          },
+          "fallback": 2,
+          "missedCorrect": 0
+        },
+        "noProfile": {
+          "raw": {
+            "correct": 325,
+            "inside": 325,
+            "repairs": [
+              22,
+              231,
+              232,
+              391
+            ],
+            "harms": [
+              12,
+              294
+            ],
+            "lateral": [
+              85,
+              120,
+              385
+            ],
+            "ci95pp": [
+              -0.6696,
+              1.6317
+            ]
+          },
+          "vote": {
+            "correct": 326,
+            "inside": 326,
+            "repairs": [
+              22,
+              231,
+              232,
+              391
+            ],
+            "harms": [
+              294
+            ],
+            "lateral": [
+              85,
+              120,
+              385
+            ],
+            "ci95pp": [
+              -0.2451,
+              1.7937
+            ]
+          },
+          "fallback": 1,
+          "missedCorrect": 0
+        },
+        "noGeometry": {
+          "raw": {
+            "correct": 326,
+            "inside": 326,
+            "repairs": [
+              5,
+              22,
+              190,
+              232,
+              350,
+              383,
+              391
+            ],
+            "harms": [
+              12,
+              159,
+              294,
+              331
+            ],
+            "lateral": [
+              85,
+              120,
+              385,
+              403
+            ],
+            "ci95pp": [
+              -0.7407,
+              2.2388
+            ]
+          },
+          "vote": {
+            "correct": 327,
+            "inside": 327,
+            "repairs": [
+              5,
+              22,
+              190,
+              232,
+              350,
+              383,
+              391
+            ],
+            "harms": [
+              159,
+              294,
+              331
+            ],
+            "lateral": [
+              85,
+              120,
+              385,
+              403
+            ],
+            "ci95pp": [
+              -0.4662,
+              2.4272
+            ]
+          },
+          "fallback": 1,
+          "missedCorrect": 0
+        }
+      },
+      "deletions": {
+        "single": {
+          "tests": 32680,
+          "flips": 171,
+          "titles": 32,
+          "helps": 61,
+          "hurts": 45,
+          "neither": 65
+        },
+        "pair": {
+          "tests": 6450,
+          "flips": 217,
+          "titles": 50,
+          "helps": 57,
+          "hurts": 81,
+          "neither": 79
+        },
+        "jointOnly": {
+          "tests": 6450,
+          "flips": 66,
+          "titles": 28,
+          "helps": 20,
+          "hurts": 15,
+          "neither": 31
+        },
+        "bothSigns": 430,
+        "meanMaxInteraction": 0.032706
+      }
+    },
+    "paid": {
+      "coverage": [
+        324,
+        376,
+        398,
+        415
+      ],
+      "witnessed": 338,
+      "availability": {
+        "total": 342,
+        "inside": 338,
+        "outside": 4,
+        "blockedInside": 60,
+        "blockedOutside": 28
+      },
+      "q33": 323,
+      "q33Inside": 323,
+      "arms": {
+        "blend": {
+          "raw": {
+            "correct": 318,
+            "inside": 318,
+            "repairs": [],
+            "harms": [
+              87,
+              149,
+              196,
+              198,
+              238,
+              265
+            ],
+            "lateral": [
+              170,
+              218,
+              253,
+              395
+            ],
+            "ci95pp": [
+              -2.7907,
+              -0.2415
+            ]
+          },
+          "vote": {
+            "correct": 322,
+            "inside": 322,
+            "repairs": [],
+            "harms": [
+              196
+            ],
+            "lateral": [],
+            "ci95pp": [
+              -0.7426,
+              0
+            ]
+          },
+          "fallback": 21,
+          "missedCorrect": 4
+        },
+        "pair": {
+          "raw": {
+            "correct": 309,
+            "inside": 309,
+            "repairs": [
+              22,
+              138,
+              299,
+              351
+            ],
+            "harms": [
+              2,
+              12,
+              71,
+              87,
+              91,
+              93,
+              149,
+              152,
+              196,
+              198,
+              231,
+              238,
+              265,
+              274,
+              279,
+              292,
+              363,
+              371,
+              416
+            ],
+            "lateral": [
+              33,
+              48,
+              56,
+              81,
+              85,
+              141,
+              153,
+              170,
+              218,
+              246,
+              253,
+              268,
+              380,
+              390,
+              395
+            ],
+            "ci95pp": [
+              -5.977,
+              -1.199
+            ]
+          },
+          "vote": {
+            "correct": 319,
+            "inside": 319,
+            "repairs": [
+              138
+            ],
+            "harms": [
+              91,
+              149,
+              196,
+              231,
+              371
+            ],
+            "lateral": [
+              48
+            ],
+            "ci95pp": [
+              -2.0833,
+              0
+            ]
+          },
+          "fallback": 42,
+          "missedCorrect": 6
+        },
+        "noProfile": {
+          "raw": {
+            "correct": 320,
+            "inside": 320,
+            "repairs": [],
+            "harms": [
+              87,
+              149,
+              265,
+              327
+            ],
+            "lateral": [
+              170,
+              395
+            ],
+            "ci95pp": [
+              -1.9185,
+              -0.2165
+            ]
+          },
+          "vote": {
+            "correct": 323,
+            "inside": 323,
+            "repairs": [],
+            "harms": [],
+            "lateral": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          },
+          "fallback": 18,
+          "missedCorrect": 4
+        },
+        "noGeometry": {
+          "raw": {
+            "correct": 319,
+            "inside": 319,
+            "repairs": [],
+            "harms": [
+              87,
+              149,
+              196,
+              198,
+              265
+            ],
+            "lateral": [
+              170,
+              218,
+              253,
+              395
+            ],
+            "ci95pp": [
+              -2.2624,
+              -0.2347
+            ]
+          },
+          "vote": {
+            "correct": 322,
+            "inside": 322,
+            "repairs": [],
+            "harms": [
+              196
+            ],
+            "lateral": [],
+            "ci95pp": [
+              -0.7426,
+              0
+            ]
+          },
+          "fallback": 20,
+          "missedCorrect": 4
+        }
+      },
+      "deletions": {
+        "single": {
+          "tests": 705,
+          "flips": 40,
+          "titles": 22,
+          "helps": 14,
+          "hurts": 16,
+          "neither": 10
+        },
+        "pair": {
+          "tests": 880,
+          "flips": 134,
+          "titles": 37,
+          "helps": 39,
+          "hurts": 60,
+          "neither": 35
+        },
+        "jointOnly": {
+          "tests": 880,
+          "flips": 52,
+          "titles": 21,
+          "helps": 13,
+          "hurts": 23,
+          "neither": 16
+        },
+        "bothSigns": 58,
+        "meanMaxInteraction": 0.036652
+      }
+    }
+  },
+  "reverse": {
+    "n": 442,
+    "families": 220,
+    "full": {
+      "coverage": [
+        314,
+        375,
+        406,
+        428
+      ],
+      "witnessed": 393,
+      "availability": null,
+      "q33": 312,
+      "q33Inside": 312,
+      "arms": {
+        "blend": {
+          "raw": {
+            "correct": 314,
+            "inside": 314,
+            "repairs": [
+              77,
+              80,
+              125,
+              239,
+              284,
+              375
+            ],
+            "harms": [
+              59,
+              120,
+              183,
+              270,
+              418,
+              430
+            ],
+            "lateral": [
+              363
+            ],
+            "ci95pp": [
+              -1.5521,
+              1.5419
+            ]
+          },
+          "vote": {
+            "correct": 310,
+            "inside": 310,
+            "repairs": [
+              77,
+              80,
+              125,
+              375
+            ],
+            "harms": [
+              59,
+              120,
+              183,
+              270,
+              418,
+              430
+            ],
+            "lateral": [
+              363
+            ],
+            "ci95pp": [
+              -1.8913,
+              0.9112
+            ]
+          },
+          "fallback": 5,
+          "missedCorrect": 4
+        },
+        "pair": {
+          "raw": {
+            "correct": 310,
+            "inside": 310,
+            "repairs": [
+              26,
+              66,
+              77,
+              80,
+              125,
+              204,
+              239,
+              284,
+              375
+            ],
+            "harms": [
+              59,
+              117,
+              120,
+              146,
+              183,
+              212,
+              216,
+              270,
+              321,
+              330,
+              418,
+              430,
+              441
+            ],
+            "lateral": [
+              68,
+              178,
+              194,
+              257,
+              363
+            ],
+            "ci95pp": [
+              -3.1477,
+              1.2285
+            ]
+          },
+          "vote": {
+            "correct": 306,
+            "inside": 306,
+            "repairs": [
+              26,
+              66,
+              77,
+              80,
+              125,
+              204,
+              375
+            ],
+            "harms": [
+              59,
+              117,
+              120,
+              146,
+              183,
+              212,
+              216,
+              270,
+              321,
+              330,
+              418,
+              430,
+              441
+            ],
+            "lateral": [
+              68,
+              178,
+              194,
+              257,
+              363
+            ],
+            "ci95pp": [
+              -3.5461,
+              0.6849
+            ]
+          },
+          "fallback": 5,
+          "missedCorrect": 4
+        },
+        "noProfile": {
+          "raw": {
+            "correct": 312,
+            "inside": 312,
+            "repairs": [
+              77,
+              125,
+              239,
+              375
+            ],
+            "harms": [
+              59,
+              120,
+              183,
+              298,
+              418,
+              430
+            ],
+            "lateral": [],
+            "ci95pp": [
+              -1.8779,
+              0.9195
+            ]
+          },
+          "vote": {
+            "correct": 309,
+            "inside": 309,
+            "repairs": [
+              77,
+              125,
+              375
+            ],
+            "harms": [
+              59,
+              120,
+              183,
+              298,
+              418,
+              430
+            ],
+            "lateral": [],
+            "ci95pp": [
+              -2.0595,
+              0.6508
+            ]
+          },
+          "fallback": 4,
+          "missedCorrect": 3
+        },
+        "noGeometry": {
+          "raw": {
+            "correct": 313,
+            "inside": 313,
+            "repairs": [
+              77,
+              80,
+              125,
+              239,
+              284,
+              375
+            ],
+            "harms": [
+              59,
+              120,
+              146,
+              183,
+              270,
+              418,
+              430
+            ],
+            "lateral": [
+              68,
+              363
+            ],
+            "ci95pp": [
+              -1.8476,
+              1.3825
+            ]
+          },
+          "vote": {
+            "correct": 309,
+            "inside": 309,
+            "repairs": [
+              77,
+              80,
+              125,
+              375
+            ],
+            "harms": [
+              59,
+              120,
+              146,
+              183,
+              270,
+              418,
+              430
+            ],
+            "lateral": [
+              68,
+              363
+            ],
+            "ci95pp": [
+              -2.1882,
+              0.716
+            ]
+          },
+          "fallback": 5,
+          "missedCorrect": 4
+        }
+      },
+      "deletions": {
+        "single": {
+          "tests": 33592,
+          "flips": 136,
+          "titles": 39,
+          "helps": 39,
+          "hurts": 67,
+          "neither": 30
+        },
+        "pair": {
+          "tests": 6630,
+          "flips": 244,
+          "titles": 59,
+          "helps": 74,
+          "hurts": 123,
+          "neither": 47
+        },
+        "jointOnly": {
+          "tests": 6630,
+          "flips": 69,
+          "titles": 30,
+          "helps": 17,
+          "hurts": 29,
+          "neither": 23
+        },
+        "bothSigns": 442,
+        "meanMaxInteraction": 0.030903
+      }
+    },
+    "paid": {
+      "coverage": [
+        300,
+        371,
+        394,
+        424
+      ],
+      "witnessed": 302,
+      "availability": {
+        "total": 305,
+        "inside": 302,
+        "outside": 3,
+        "blockedInside": 92,
+        "blockedOutside": 45
+      },
+      "q33": 282,
+      "q33Inside": 282,
+      "arms": {
+        "blend": {
+          "raw": {
+            "correct": 300,
+            "inside": 300,
+            "repairs": [
+              67,
+              230,
+              366
+            ],
+            "harms": [
+              59,
+              384,
+              418
+            ],
+            "lateral": [
+              77,
+              164,
+              175,
+              239,
+              258,
+              263,
+              291
+            ],
+            "ci95pp": [
+              -1.1038,
+              1.1111
+            ]
+          },
+          "vote": {
+            "correct": 284,
+            "inside": 284,
+            "repairs": [
+              67,
+              230
+            ],
+            "harms": [],
+            "lateral": [],
+            "ci95pp": [
+              0,
+              1.1765
+            ]
+          },
+          "fallback": 34,
+          "missedCorrect": 18
+        },
+        "pair": {
+          "raw": {
+            "correct": 299,
+            "inside": 299,
+            "repairs": [
+              20,
+              67,
+              203,
+              227,
+              230,
+              254,
+              366
+            ],
+            "harms": [
+              59,
+              109,
+              131,
+              132,
+              157,
+              302,
+              384,
+              418
+            ],
+            "lateral": [
+              26,
+              77,
+              91,
+              164,
+              175,
+              206,
+              239,
+              258,
+              263,
+              291,
+              308,
+              372,
+              397
+            ],
+            "ci95pp": [
+              -2.0202,
+              1.6055
+            ]
+          },
+          "vote": {
+            "correct": 284,
+            "inside": 284,
+            "repairs": [
+              67,
+              230
+            ],
+            "harms": [],
+            "lateral": [
+              26,
+              206,
+              308
+            ],
+            "ci95pp": [
+              0,
+              1.1765
+            ]
+          },
+          "fallback": 43,
+          "missedCorrect": 21
+        },
+        "noProfile": {
+          "raw": {
+            "correct": 300,
+            "inside": 300,
+            "repairs": [
+              258,
+              366
+            ],
+            "harms": [
+              59,
+              384
+            ],
+            "lateral": [
+              77,
+              164,
+              175,
+              239,
+              291
+            ],
+            "ci95pp": [
+              -0.8989,
+              0.907
+            ]
+          },
+          "vote": {
+            "correct": 282,
+            "inside": 282,
+            "repairs": [],
+            "harms": [],
+            "lateral": [],
+            "ci95pp": [
+              0,
+              0
+            ]
+          },
+          "fallback": 32,
+          "missedCorrect": 19
+        },
+        "noGeometry": {
+          "raw": {
+            "correct": 300,
+            "inside": 300,
+            "repairs": [
+              67,
+              366
+            ],
+            "harms": [
+              384,
+              418
+            ],
+            "lateral": [
+              77,
+              164,
+              175,
+              258,
+              263
+            ],
+            "ci95pp": [
+              -0.8969,
+              0.907
+            ]
+          },
+          "vote": {
+            "correct": 283,
+            "inside": 283,
+            "repairs": [
+              67
+            ],
+            "harms": [],
+            "lateral": [],
+            "ci95pp": [
+              0,
+              0.7229
+            ]
+          },
+          "fallback": 33,
+          "missedCorrect": 18
+        }
+      },
+      "deletions": {
+        "single": {
+          "tests": 705,
+          "flips": 31,
+          "titles": 24,
+          "helps": 11,
+          "hurts": 11,
+          "neither": 9
+        },
+        "pair": {
+          "tests": 827,
+          "flips": 80,
+          "titles": 31,
+          "helps": 31,
+          "hurts": 26,
+          "neither": 23
+        },
+        "jointOnly": {
+          "tests": 827,
+          "flips": 28,
+          "titles": 17,
+          "helps": 11,
+          "hurts": 11,
+          "neither": 6
+        },
+        "bothSigns": 65,
+        "meanMaxInteraction": 0.043679
+      }
+    }
+  },
+  "fullPass": false,
+  "paidPass": false
+}

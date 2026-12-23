@@ -1,0 +1,42 @@
+transport
+test_axis (__main__.TransportTests.test_axis) ... ok
+test_corrupt (__main__.TransportTests.test_corrupt) ... ok
+test_gain (__main__.TransportTests.test_gain) ... ok
+test_joint (__main__.TransportTests.test_joint) ... ok
+test_labels_and_partner_absent (__main__.TransportTests.test_labels_and_partner_absent) ... ok
+test_mass (__main__.TransportTests.test_mass) ... ok
+test_optional_retry (__main__.TransportTests.test_optional_retry) ... ok
+test_projector_and_zero_write (__main__.TransportTests.test_projector_and_zero_write) ... ok
+test_readback (__main__.TransportTests.test_readback) ... ok
+test_reject (__main__.TransportTests.test_reject) ... ok
+test_wording (__main__.TransportTests.test_wording) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 4.802s
+
+OK
+formation
+test_controls (__main__.Response.test_controls) ... ok
+test_growth (__main__.Response.test_growth) ... ok
+test_new_inputs (__main__.Response.test_new_inputs) ... ok
+test_rotation (__main__.Response.test_rotation) ... ok
+test_signed_critical_point (__main__.Response.test_signed_critical_point) ... ok
+test_stability_and_missing_class (__main__.Response.test_stability_and_missing_class) ... ok
+test_time_order_and_adjoint (__main__.Response.test_time_order_and_adjoint) ... ok
+test_timing_join_and_uniform (__main__.Response.test_timing_join_and_uniform) ... ok
+test_token_collision (__main__.Response.test_token_collision) ... ok
+test_traces (__main__.Response.test_traces) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.309s
+
+OK
+relations
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 1.474s
+
+OK
+transport-review
+375 OK
+1250 OK

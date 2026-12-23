@@ -1,0 +1,12 @@
+{
+  "service": "Cloudflare Workers AI",
+  "model": "@cf/baai/bge-m3",
+  "pooling": "cls",
+  "encoding": "float32-le",
+  "inputs_sha256": "ff27f25d98a6bf0f66cc1afb0fa82ed34f923c43152953cd3aa3f55fd8998b1e",
+  "shape": [
+    16,
+    1024
+  ],
+  "sha256": "de4b8a2cc8008f587d3e4ed59541d0fb71df8be23b0214a3fdf050e3dac8e00e"
+}

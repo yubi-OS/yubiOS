@@ -1,0 +1,5405 @@
+{
+ "source": "https://github.com/hannahgtsui/Project-Econ-326/blob/17b799c9fdaca78af212a673e9d1421a3b39fb85/Econ326_Data/db_27_0_excel/Work%20Activities.xlsx",
+ "workbook_sha256": "f69027d7f1f56e259de4b1e7c4b0356a41a201672134add3f656c19cd56d1f12",
+ "threshold": 3,
+ "fields": [
+  [
+   "4.A.1.a.1",
+   "Getting Information"
+  ],
+  [
+   "4.A.1.a.2",
+   "Monitoring Processes, Materials, or Surroundings"
+  ],
+  [
+   "4.A.1.b.1",
+   "Identifying Objects, Actions, and Events"
+  ],
+  [
+   "4.A.1.b.2",
+   "Inspecting Equipment, Structures, or Materials"
+  ],
+  [
+   "4.A.1.b.3",
+   "Estimating the Quantifiable Characteristics of Products, Events, or Information"
+  ],
+  [
+   "4.A.2.a.1",
+   "Judging the Qualities of Objects, Services, or People"
+  ],
+  [
+   "4.A.2.a.2",
+   "Processing Information"
+  ],
+  [
+   "4.A.2.a.3",
+   "Evaluating Information to Determine Compliance with Standards"
+  ],
+  [
+   "4.A.2.a.4",
+   "Analyzing Data or Information"
+  ],
+  [
+   "4.A.2.b.1",
+   "Making Decisions and Solving Problems"
+  ],
+  [
+   "4.A.2.b.2",
+   "Thinking Creatively"
+  ],
+  [
+   "4.A.2.b.3",
+   "Updating and Using Relevant Knowledge"
+  ],
+  [
+   "4.A.2.b.4",
+   "Developing Objectives and Strategies"
+  ],
+  [
+   "4.A.2.b.5",
+   "Scheduling Work and Activities"
+  ],
+  [
+   "4.A.2.b.6",
+   "Organizing, Planning, and Prioritizing Work"
+  ],
+  [
+   "4.A.3.a.1",
+   "Performing General Physical Activities"
+  ],
+  [
+   "4.A.3.a.2",
+   "Handling and Moving Objects"
+  ],
+  [
+   "4.A.3.a.3",
+   "Controlling Machines and Processes"
+  ],
+  [
+   "4.A.3.a.4",
+   "Operating Vehicles, Mechanized Devices, or Equipment"
+  ],
+  [
+   "4.A.3.b.1",
+   "Working with Computers"
+  ],
+  [
+   "4.A.3.b.2",
+   "Drafting, Laying Out, and Specifying Technical Devices, Parts, and Equipment"
+  ],
+  [
+   "4.A.3.b.4",
+   "Repairing and Maintaining Mechanical Equipment"
+  ],
+  [
+   "4.A.3.b.5",
+   "Repairing and Maintaining Electronic Equipment"
+  ],
+  [
+   "4.A.3.b.6",
+   "Documenting/Recording Information"
+  ],
+  [
+   "4.A.4.a.1",
+   "Interpreting the Meaning of Information for Others"
+  ],
+  [
+   "4.A.4.a.2",
+   "Communicating with Supervisors, Peers, or Subordinates"
+  ],
+  [
+   "4.A.4.a.3",
+   "Communicating with People Outside the Organization"
+  ],
+  [
+   "4.A.4.a.4",
+   "Establishing and Maintaining Interpersonal Relationships"
+  ],
+  [
+   "4.A.4.a.5",
+   "Assisting and Caring for Others"
+  ],
+  [
+   "4.A.4.a.6",
+   "Selling or Influencing Others"
+  ],
+  [
+   "4.A.4.a.7",
+   "Resolving Conflicts and Negotiating with Others"
+  ],
+  [
+   "4.A.4.a.8",
+   "Performing for or Working Directly with the Public"
+  ],
+  [
+   "4.A.4.b.1",
+   "Coordinating the Work and Activities of Others"
+  ],
+  [
+   "4.A.4.b.2",
+   "Developing and Building Teams"
+  ],
+  [
+   "4.A.4.b.3",
+   "Training and Teaching Others"
+  ],
+  [
+   "4.A.4.b.4",
+   "Guiding, Directing, and Motivating Subordinates"
+  ],
+  [
+   "4.A.4.b.5",
+   "Coaching and Developing Others"
+  ],
+  [
+   "4.A.4.b.6",
+   "Providing Consultation and Advice to Others"
+  ],
+  [
+   "4.A.4.c.1",
+   "Performing Administrative Activities"
+  ],
+  [
+   "4.A.4.c.2",
+   "Staffing Organizational Units"
+  ],
+  [
+   "4.A.4.c.3",
+   "Monitoring and Controlling Resources"
+  ]
+ ],
+ "rows": [
+  [
+   "49-1011.00",
+   "First-Line Supervisors of Mechanics, Installers, and Repairers",
+   -1,
+   "11111111111111111111111111110010111111111"
+  ],
+  [
+   "29-1241.00",
+   "Ophthalmologists, Except Pediatric",
+   3,
+   "11111111111111100111000111111011111101000"
+  ],
+  [
+   "19-1022.00",
+   "Microbiologists",
+   -1,
+   "11111111111111101101000111110000001111101"
+  ],
+  [
+   "43-6011.00",
+   "Executive Secretaries and Executive Administrative Assistants",
+   -1,
+   "11100011011101100001000101111011100000100"
+  ],
+  [
+   "31-9011.00",
+   "Massage Therapists",
+   0,
+   "11100101011111111000000111111011000000101"
+  ],
+  [
+   "19-3011.01",
+   "Environmental Economists",
+   1,
+   "10101110111110100001000111100000001001000"
+  ],
+  [
+   "31-2011.00",
+   "Occupational Therapy Assistants",
+   -1,
+   "11110111011111111001000111111011111111000"
+  ],
+  [
+   "51-4035.00",
+   "Milling and Planing Machine Setters, Operators, and Tenders, Metal and Plastic",
+   -1,
+   "11110001010100001101000001010000101010000"
+  ],
+  [
+   "47-2081.00",
+   "Drywall and Ceiling Tile Installers",
+   -1,
+   "10010000010000111000100001000000100000000"
+  ],
+  [
+   "47-2231.00",
+   "Solar Photovoltaic Installers",
+   -1,
+   "11111111111101111110111001110011111110000"
+  ],
+  [
+   "31-1132.00",
+   "Orderlies",
+   -1,
+   "11110111010100111000000001011011001000000"
+  ],
+  [
+   "53-1041.00",
+   "Aircraft Cargo Handling Supervisors",
+   -1,
+   "11111111111101111111000111111011111110101"
+  ],
+  [
+   "39-5091.00",
+   "Makeup Artists, Theatrical and Performance",
+   -1,
+   "11101000011101111000000001011010110110000"
+  ],
+  [
+   "47-2221.00",
+   "Structural Iron and Steel Workers",
+   2,
+   "11110101010101111110000001010000110000000"
+  ],
+  [
+   "53-6061.00",
+   "Passenger Attendants",
+   -1,
+   "10100000010000000000000001011010000000000"
+  ],
+  [
+   "25-2012.00",
+   "Kindergarten Teachers, Except Special Education",
+   -1,
+   "11100011111111100001000111111011111110000"
+  ],
+  [
+   "39-3011.00",
+   "Gambling Dealers",
+   3,
+   "10000000000000000000000001010001000000000"
+  ],
+  [
+   "19-3091.00",
+   "Anthropologists and Archeologists",
+   -1,
+   "11101111111111110001000111110001111111100"
+  ],
+  [
+   "11-9121.01",
+   "Clinical Research Coordinators",
+   2,
+   "11100111111101100001000111111001101010100"
+  ],
+  [
+   "25-1064.00",
+   "Geography Teachers, Postsecondary",
+   -1,
+   "11101110111111100001000111110000011111000"
+  ],
+  [
+   "41-2022.00",
+   "Parts Salespersons",
+   1,
+   "11110111110111111111000111110111111110101"
+  ],
+  [
+   "41-4011.00",
+   "Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products",
+   1,
+   "10000000010000100001000001110110000000000"
+  ],
+  [
+   "51-9124.00",
+   "Coating, Painting, and Spraying Machine Setters, Operators, and Tenders",
+   3,
+   "11111111110100111100010101000000001000001"
+  ],
+  [
+   "11-9031.00",
+   "Education and Childcare Administrators, Preschool and Daycare",
+   -1,
+   "11111111011111100001000111111111111111111"
+  ],
+  [
+   "49-2011.00",
+   "Computer, Automated Teller, and Office Machine Repairers",
+   3,
+   "11110000111100101011011001100000000000000"
+  ],
+  [
+   "13-1023.00",
+   "Purchasing Agents, Except Wholesale, Retail, and Farm Products",
+   3,
+   "11101111111111100001000111110110111111101"
+  ],
+  [
+   "53-6031.00",
+   "Automotive and Watercraft Service Attendants",
+   -1,
+   "11111111111111111110010101110001000000000"
+  ],
+  [
+   "13-2041.00",
+   "Credit Analysts",
+   -1,
+   "10100011110100100001000111010000001000000"
+  ],
+  [
+   "19-1012.00",
+   "Food Scientists and Technologists",
+   -1,
+   "11111111111111100001000111110000111111001"
+  ],
+  [
+   "39-9031.00",
+   "Exercise Trainers and Group Fitness Instructors",
+   0,
+   "10000000011111111000000111111101001010000"
+  ],
+  [
+   "13-1031.00",
+   "Claims Adjusters, Examiners, and Investigators",
+   -1,
+   "11101111110101100001000111110011010000100"
+  ],
+  [
+   "13-2081.00",
+   "Tax Examiners and Collectors, and Revenue Agents",
+   1,
+   "11101011110101100001000111111011011001100"
+  ],
+  [
+   "51-8013.03",
+   "Biomass Plant Technicians",
+   3,
+   "11111111110100111111010111010000001110000"
+  ],
+  [
+   "51-7032.00",
+   "Patternmakers, Wood",
+   1,
+   "11111111111110111111110001100000000000000"
+  ],
+  [
+   "21-1021.00",
+   "Child, Family, and School Social Workers",
+   -1,
+   "11100111011111100001000111111111111011100"
+  ],
+  [
+   "13-2061.00",
+   "Financial Examiners",
+   -1,
+   "11100111110110100001000111110010111111000"
+  ],
+  [
+   "17-2112.01",
+   "Human Factors Engineers and Ergonomists",
+   2,
+   "11111111111110100001000111110100111011100"
+  ],
+  [
+   "29-2012.00",
+   "Medical and Clinical Laboratory Technicians",
+   -1,
+   "11111111110100101101001111011000011010000"
+  ],
+  [
+   "35-9031.00",
+   "Hosts and Hostesses, Restaurant, Lounge, and Coffee Shop",
+   1,
+   "11100000010000000000000001010011000000000"
+  ],
+  [
+   "51-6052.00",
+   "Tailors, Dressmakers, and Custom Sewers",
+   2,
+   "10110100011100100100000000000001000000000"
+  ],
+  [
+   "25-2059.01",
+   "Adapted Physical Education Specialists",
+   -1,
+   "11100101111111111001000111011011111111000"
+  ],
+  [
+   "29-1299.02",
+   "Orthoptists",
+   2,
+   "11100010110100100001000111111001111110000"
+  ],
+  [
+   "27-1013.00",
+   "Fine Artists, Including Painters, Sculptors, and Illustrators",
+   0,
+   "11010000011100101001000000010000000000000"
+  ],
+  [
+   "29-1229.01",
+   "Allergists and Immunologists",
+   -1,
+   "11101111111110100001000111111001011111100"
+  ],
+  [
+   "51-6093.00",
+   "Upholsterers",
+   -1,
+   "11111111011101111100000001000100100000000"
+  ],
+  [
+   "51-9123.00",
+   "Painting, Coating, and Decorating Workers",
+   3,
+   "11111011010100001000000001000000001000001"
+  ],
+  [
+   "47-5044.00",
+   "Loading and Moving Machine Operators, Underground Mining",
+   0,
+   "11110001000000011110010001000000000000000"
+  ],
+  [
+   "47-2072.00",
+   "Pile Driver Operators",
+   2,
+   "11111111011110111110010101010000001000000"
+  ],
+  [
+   "43-4151.00",
+   "Order Clerks",
+   -1,
+   "11111111111111100001000111110111110000101"
+  ],
+  [
+   "39-5092.00",
+   "Manicurists and Pedicurists",
+   -1,
+   "00000000000000000000000000010011000000000"
+  ],
+  [
+   "29-1141.04",
+   "Clinical Nurse Specialists",
+   2,
+   "11111111111110100001000111111111111111000"
+  ],
+  [
+   "11-3031.00",
+   "Financial Managers",
+   -1,
+   "11100111111111100001000111110011111111100"
+  ],
+  [
+   "25-1113.00",
+   "Social Work Teachers, Postsecondary",
+   -1,
+   "11100111111111100001000111110010111111100"
+  ],
+  [
+   "29-1222.00",
+   "Physicians, Pathologists",
+   -1,
+   "11111111111110100001000111111000011001001"
+  ],
+  [
+   "29-1129.02",
+   "Music Therapists",
+   -1,
+   "11100111111111111001000111111011111011100"
+  ],
+  [
+   "45-2041.00",
+   "Graders and Sorters, Agricultural Products",
+   1,
+   "11110111010000111000000001010000000000000"
+  ],
+  [
+   "49-3091.00",
+   "Bicycle Repairers",
+   2,
+   "10110100010101111100010101111111001101000"
+  ],
+  [
+   "53-7121.00",
+   "Tank Car, Truck, and Ship Loaders",
+   -1,
+   "11111111111111111110010111010000101010000"
+  ],
+  [
+   "17-1022.01",
+   "Geodetic Surveyors",
+   0,
+   "11111111111111110101100111110000101001100"
+  ],
+  [
+   "29-1221.00",
+   "Pediatricians, General",
+   -1,
+   "11100111010110100001000111111001111101000"
+  ],
+  [
+   "31-9094.00",
+   "Medical Transcriptionists",
+   2,
+   "11100011110101100001000111011000000000100"
+  ],
+  [
+   "53-7073.00",
+   "Wellhead Pumpers",
+   -1,
+   "11111111111101111111010111011000011010001"
+  ],
+  [
+   "11-9021.00",
+   "Construction Managers",
+   2,
+   "11111111111111100001000111110110111111111"
+  ],
+  [
+   "53-7063.00",
+   "Machine Feeders and Offbearers",
+   -1,
+   "11110000000000011100000001000000000000000"
+  ],
+  [
+   "53-4011.00",
+   "Locomotive Engineers",
+   1,
+   "11111111110100111110000111000000101110000"
+  ],
+  [
+   "43-9021.00",
+   "Data Entry Keyers",
+   1,
+   "11100111110100100001000111110000001000100"
+  ],
+  [
+   "53-7062.00",
+   "Laborers and Freight, Stock, and Material Movers, Hand",
+   -1,
+   "11110001010000011110000001010000000000000"
+  ],
+  [
+   "19-1011.00",
+   "Animal Scientists",
+   -1,
+   "11101111111111100001000111110110111111001"
+  ],
+  [
+   "29-2053.00",
+   "Psychiatric Technicians",
+   -1,
+   "11100111111111111001000111111111111110100"
+  ],
+  [
+   "53-6021.00",
+   "Parking Attendants",
+   0,
+   "10110000010000001010000101110001000000000"
+  ],
+  [
+   "35-2014.00",
+   "Cooks, Restaurant",
+   -1,
+   "11111111111111111100000001011011111110001"
+  ],
+  [
+   "35-1012.00",
+   "First-Line Supervisors of Food Preparation and Serving Workers",
+   -1,
+   "11111111010101111101000101111111111110001"
+  ],
+  [
+   "25-1051.00",
+   "Atmospheric, Earth, Marine, and Space Sciences Teachers, Postsecondary",
+   -1,
+   "11101110111111100001000111011011101111000"
+  ],
+  [
+   "13-1071.00",
+   "Human Resources Specialists",
+   0,
+   "11100111111111100001000111111011111111110"
+  ],
+  [
+   "19-3034.00",
+   "School Psychologists",
+   -1,
+   "11100000111100100001000111111010011011100"
+  ],
+  [
+   "21-1093.00",
+   "Social and Human Service Assistants",
+   1,
+   "11100111011111100001000111111011111011100"
+  ],
+  [
+   "17-2199.05",
+   "Mechatronics Engineers",
+   -1,
+   "11111011111111100001100111110000011001000"
+  ],
+  [
+   "27-1026.00",
+   "Merchandise Displayers and Window Trimmers",
+   3,
+   "11100001011110111001000001010111111110000"
+  ],
+  [
+   "51-4191.00",
+   "Heat Treating Equipment Setters, Operators, and Tenders, Metal and Plastic",
+   -1,
+   "11111101010000011111000101010000001010000"
+  ],
+  [
+   "35-3023.00",
+   "Fast Food and Counter Workers",
+   -1,
+   "11110000000000000000000001001001101010000"
+  ],
+  [
+   "25-9031.00",
+   "Instructional Coordinators",
+   0,
+   "11100111111111100001000111111011111111101"
+  ],
+  [
+   "49-9091.00",
+   "Coin, Vending, and Amusement Machine Servicers and Repairers",
+   2,
+   "11000011010000011010010101000001000000000"
+  ],
+  [
+   "25-1121.00",
+   "Art, Drama, and Music Teachers, Postsecondary",
+   -1,
+   "11100100111111111001000111111111111111100"
+  ],
+  [
+   "25-4031.00",
+   "Library Technicians",
+   2,
+   "11100010011100111001000101010001000000100"
+  ],
+  [
+   "13-1199.06",
+   "Online Merchants",
+   2,
+   "10101110111100100001000101110111000000100"
+  ],
+  [
+   "41-9022.00",
+   "Real Estate Sales Agents",
+   -1,
+   "11100111111111100011000111111111111011100"
+  ],
+  [
+   "51-3091.00",
+   "Food and Tobacco Roasting, Baking, and Drying Machine Operators and Tenders",
+   -1,
+   "11111011110110111111000111010000101111000"
+  ],
+  [
+   "19-4051.02",
+   "Nuclear Monitoring Technicians",
+   1,
+   "11111111111111110001000111011000111011000"
+  ],
+  [
+   "39-9041.00",
+   "Residential Advisors",
+   -1,
+   "11110111111111110001000111111011111110101"
+  ],
+  [
+   "47-5023.00",
+   "Earth Drillers, Except Oil and Gas",
+   -1,
+   "11111101011101011110010011001010101100001"
+  ],
+  [
+   "39-3031.00",
+   "Ushers, Lobby Attendants, and Ticket Takers",
+   3,
+   "10100000000000000000000001111011000000000"
+  ],
+  [
+   "43-5011.01",
+   "Freight Forwarders",
+   0,
+   "11101111110101100001000111110010000000100"
+  ],
+  [
+   "11-3061.00",
+   "Purchasing Managers",
+   2,
+   "11101111111111100001000111110110111111111"
+  ],
+  [
+   "27-3042.00",
+   "Technical Writers",
+   1,
+   "11100011111100100001000111110000001000000"
+  ],
+  [
+   "33-2022.00",
+   "Forest Fire Inspectors and Prevention Specialists",
+   2,
+   "11111111111111111111010111111011111111101"
+  ],
+  [
+   "39-6011.00",
+   "Baggage Porters and Bellhops",
+   -1,
+   "11110111010101111111000101111111111011000"
+  ],
+  [
+   "41-3021.00",
+   "Insurance Sales Agents",
+   -1,
+   "11100111111111100001000111110111000000100"
+  ],
+  [
+   "49-2021.00",
+   "Radio, Cellular, and Tower Equipment Installers and Repairers",
+   -1,
+   "11111111111111111111111111110011111111100"
+  ],
+  [
+   "53-6041.00",
+   "Traffic Technicians",
+   1,
+   "11110011111101111111000111110001100000000"
+  ],
+  [
+   "19-2041.03",
+   "Industrial Ecologists",
+   2,
+   "11101111111110100001000111110000011001000"
+  ],
+  [
+   "41-9091.00",
+   "Door-to-Door Sales Workers, News and Street Vendors, and Related Workers",
+   -1,
+   "10000000000111100001000001110111011110100"
+  ],
+  [
+   "25-1063.00",
+   "Economics Teachers, Postsecondary",
+   -1,
+   "11100110111101100001000111110000001010000"
+  ],
+  [
+   "19-3033.00",
+   "Clinical and Counseling Psychologists",
+   -1,
+   "11100111111110100001000111011011001011100"
+  ],
+  [
+   "39-3021.00",
+   "Motion Picture Projectionists",
+   -1,
+   "11110000010000001101001001000001001000000"
+  ],
+  [
+   "41-9031.00",
+   "Sales Engineers",
+   0,
+   "10101111111110100001000111110100001001000"
+  ],
+  [
+   "15-1299.08",
+   "Computer Systems Engineers/Architects",
+   1,
+   "11101111111111100001100111110110111111000"
+  ],
+  [
+   "11-3131.00",
+   "Training and Development Managers",
+   -1,
+   "11100111111111100001000111110110111111111"
+  ],
+  [
+   "45-2021.00",
+   "Animal Breeders",
+   -1,
+   "11100111010100111000000100010000000000000"
+  ],
+  [
+   "51-3022.00",
+   "Meat, Poultry, and Fish Cutters and Trimmers",
+   -1,
+   "11111111110100111100000111011010111010000"
+  ],
+  [
+   "11-1011.00",
+   "Chief Executives",
+   -1,
+   "11101111111111100001000011110110111111111"
+  ],
+  [
+   "43-3011.00",
+   "Bill and Account Collectors",
+   0,
+   "11100010010100100001000101110010000000100"
+  ],
+  [
+   "13-2053.00",
+   "Insurance Underwriters",
+   -1,
+   "11100111110100100001000111110110000000100"
+  ],
+  [
+   "15-1299.01",
+   "Web Administrators",
+   1,
+   "11100011111111100001000111110000111111100"
+  ],
+  [
+   "49-2095.00",
+   "Electrical and Electronics Repairers, Powerhouse, Substation, and Relay",
+   -1,
+   "11111111111100111111111111010000001010000"
+  ],
+  [
+   "11-9199.01",
+   "Regulatory Affairs Managers",
+   0,
+   "11101111111111100001000111110110111111111"
+  ],
+  [
+   "53-4013.00",
+   "Rail Yard Engineers, Dinkey Operators, and Hostlers",
+   1,
+   "11111111110101111110010111110000111111000"
+  ],
+  [
+   "29-1224.00",
+   "Radiologists",
+   -1,
+   "11111111111111100101000111111011111111101"
+  ],
+  [
+   "25-1112.00",
+   "Law Teachers, Postsecondary",
+   -1,
+   "10100111111111100001000111110000001011000"
+  ],
+  [
+   "51-8092.00",
+   "Gas Plant Operators",
+   1,
+   "11110001010100000111000101000000000000000"
+  ],
+  [
+   "51-6062.00",
+   "Textile Cutting Machine Setters, Operators, and Tenders",
+   1,
+   "11111111010000111101010101010000001000000"
+  ],
+  [
+   "15-2051.02",
+   "Clinical Data Managers",
+   -1,
+   "11101111111111100001000111110010111101000"
+  ],
+  [
+   "31-9095.00",
+   "Pharmacy Aides",
+   2,
+   "11111111011111101001000101111111111100000"
+  ],
+  [
+   "27-2032.00",
+   "Choreographers",
+   2,
+   "10100100011111111000000111110011111111011"
+  ],
+  [
+   "11-9161.00",
+   "Emergency Management Directors",
+   1,
+   "11101111111111100001000111111111111111111"
+  ],
+  [
+   "29-2032.00",
+   "Diagnostic Medical Sonographers",
+   2,
+   "11110111111101111101000111111011111000000"
+  ],
+  [
+   "11-9032.00",
+   "Education Administrators, Kindergarten through Secondary",
+   -1,
+   "11111111111111100001000111111111111111111"
+  ],
+  [
+   "17-2199.09",
+   "Nanosystems Engineers",
+   -1,
+   "11111111111111100101101111110000111111001"
+  ],
+  [
+   "51-3023.00",
+   "Slaughterers and Meat Packers",
+   -1,
+   "11110000000000011100000001000000000000000"
+  ],
+  [
+   "47-2132.00",
+   "Insulation Workers, Mechanical",
+   1,
+   "11111101011001111000000001101000111110000"
+  ],
+  [
+   "17-3013.00",
+   "Mechanical Drafters",
+   2,
+   "11111011111100100001100111110000000000000"
+  ],
+  [
+   "21-1092.00",
+   "Probation Officers and Correctional Treatment Specialists",
+   1,
+   "11110111111111100001000111111011111011100"
+  ],
+  [
+   "29-2011.02",
+   "Cytotechnologists",
+   -1,
+   "11110011110100100001000101010000000000100"
+  ],
+  [
+   "39-4031.00",
+   "Morticians, Undertakers, and Funeral Arrangers",
+   2,
+   "11110111011111111011000111111111111111101"
+  ],
+  [
+   "51-9141.00",
+   "Semiconductor Processing Technicians",
+   -1,
+   "11111111110100111101000101010000111010000"
+  ],
+  [
+   "25-9021.00",
+   "Farm and Home Management Educators",
+   2,
+   "11100011111111100011000111110011111111101"
+  ],
+  [
+   "51-9195.05",
+   "Potters, Manufacturing",
+   2,
+   "11011000011011111100010000010101000000001"
+  ],
+  [
+   "33-9011.00",
+   "Animal Control Workers",
+   2,
+   "11110111111111111011000111111011000001101"
+  ],
+  [
+   "29-2091.00",
+   "Orthotists and Prosthetists",
+   0,
+   "11111111111111111101100111111011111111101"
+  ],
+  [
+   "53-6051.00",
+   "Transportation Inspectors",
+   0,
+   "11111111110101110001000111110010001001000"
+  ],
+  [
+   "47-2181.00",
+   "Roofers",
+   -1,
+   "11111111011101111110010011110110111110000"
+  ],
+  [
+   "43-6013.00",
+   "Medical Secretaries and Administrative Assistants",
+   -1,
+   "10100111110101100001000111111111100000101"
+  ],
+  [
+   "53-6051.01",
+   "Aviation Inspectors",
+   0,
+   "11111111111111101011011111110011101011100"
+  ],
+  [
+   "43-3061.00",
+   "Procurement Clerks",
+   -1,
+   "11100011110111100001000101110010000000101"
+  ],
+  [
+   "19-2041.01",
+   "Climate Change Policy Analysts",
+   2,
+   "10101011111111100001000111110000110001000"
+  ],
+  [
+   "53-2011.00",
+   "Airline Pilots, Copilots, and Flight Engineers",
+   0,
+   "11111111110100100111000111000010010010000"
+  ],
+  [
+   "19-1029.04",
+   "Biologists",
+   -1,
+   "11111111111111110011100111110011111111101"
+  ],
+  [
+   "47-1011.00",
+   "First-Line Supervisors of Construction Trades and Extraction Workers",
+   1,
+   "11111111111111111110110111111010111100001"
+  ],
+  [
+   "45-2011.00",
+   "Agricultural Inspectors",
+   -1,
+   "11111111110101110011000111110011001000100"
+  ],
+  [
+   "49-9045.00",
+   "Refractory Materials Repairers, Except Brickmasons",
+   1,
+   "11110011010100111110000001000000001000000"
+  ],
+  [
+   "51-1011.00",
+   "First-Line Supervisors of Production and Operating Workers",
+   -1,
+   "11111111111111111111011111010010111111111"
+  ],
+  [
+   "21-1013.00",
+   "Marriage and Family Therapists",
+   0,
+   "10100101111111100001000111111011000011100"
+  ],
+  [
+   "11-3051.02",
+   "Geothermal Production Managers",
+   3,
+   "11111111111111100001110111111010111111111"
+  ],
+  [
+   "23-1023.00",
+   "Judges, Magistrate Judges, and Magistrates",
+   0,
+   "10100111111101100001000111110011100000100"
+  ],
+  [
+   "17-2051.02",
+   "Water/Wastewater Engineers",
+   1,
+   "11111111111111100001100111110010111111100"
+  ],
+  [
+   "45-4021.00",
+   "Fallers",
+   2,
+   "11110100000000011110010000010000000000000"
+  ],
+  [
+   "13-1021.00",
+   "Buyers and Purchasing Agents, Farm Products",
+   3,
+   "11101111111110100001000111110111111101101"
+  ],
+  [
+   "25-4013.00",
+   "Museum Technicians and Conservators",
+   1,
+   "11111110111110111001000101110000010000000"
+  ],
+  [
+   "47-1011.03",
+   "Solar Energy Installation Managers",
+   1,
+   "11111111111111111111100111110111111111001"
+  ],
+  [
+   "51-9071.00",
+   "Jewelers and Precious Stone and Metal Workers",
+   2,
+   "11111100011101101100000000010001000000000"
+  ],
+  [
+   "43-5021.00",
+   "Couriers and Messengers",
+   -1,
+   "11100001000000011010000101010000000000000"
+  ],
+  [
+   "51-7042.00",
+   "Woodworking Machine Setters, Operators, and Tenders, Except Sawing",
+   -1,
+   "11110110010000011100000001000000000000000"
+  ],
+  [
+   "51-4111.00",
+   "Tool and Die Makers",
+   0,
+   "11110111011100101101110011000000001000000"
+  ],
+  [
+   "47-5013.00",
+   "Service Unit Operators, Oil and Gas",
+   1,
+   "11111111011111111110110111111110111111100"
+  ],
+  [
+   "43-9081.00",
+   "Proofreaders and Copy Markers",
+   -1,
+   "10100011100100100001000101010000000000000"
+  ],
+  [
+   "19-1031.02",
+   "Range Managers",
+   -1,
+   "11111111111111111011000111110011111110101"
+  ],
+  [
+   "17-3024.00",
+   "Electro-Mechanical and Mechatronics Technologists and Technicians",
+   -1,
+   "11110111111100111101111111010000101001000"
+  ],
+  [
+   "51-9196.00",
+   "Paper Goods Machine Setters, Operators, and Tenders",
+   2,
+   "11111111011110111100010111011000111010000"
+  ],
+  [
+   "43-9051.00",
+   "Mail Clerks and Mail Machine Operators, Except Postal Service",
+   -1,
+   "11110110010000011101000001011000000000000"
+  ],
+  [
+   "51-9083.00",
+   "Ophthalmic Laboratory Technicians",
+   0,
+   "11110101010100101101000001010000000000000"
+  ],
+  [
+   "43-4131.00",
+   "Loan Interviewers and Clerks",
+   1,
+   "11110011111100100001000111110111000000100"
+  ],
+  [
+   "25-1126.00",
+   "Philosophy and Religion Teachers, Postsecondary",
+   -1,
+   "10100110111111100001000111111011101110000"
+  ],
+  [
+   "41-9021.00",
+   "Real Estate Brokers",
+   -1,
+   "11101111111111100001000111110111100001100"
+  ],
+  [
+   "17-2072.01",
+   "Radio Frequency Identification Device Specialists",
+   -1,
+   "11111111111111100001100111110110110001000"
+  ],
+  [
+   "19-1031.03",
+   "Park Naturalists",
+   -1,
+   "10100000011111111001000111111001001000100"
+  ],
+  [
+   "19-3093.00",
+   "Historians",
+   -1,
+   "10100111111111100001000111110001000011101"
+  ],
+  [
+   "23-1012.00",
+   "Judicial Law Clerks",
+   1,
+   "10100011111100100001000011010000000000000"
+  ],
+  [
+   "23-2011.00",
+   "Paralegals and Legal Assistants",
+   -1,
+   "11100011110101100001000111110011000000100"
+  ],
+  [
+   "49-9061.00",
+   "Camera and Photographic Equipment Repairers",
+   -1,
+   "11111100011100100001011000000000000000000"
+  ],
+  [
+   "25-1043.00",
+   "Forestry and Conservation Science Teachers, Postsecondary",
+   -1,
+   "11101110111111110001000111110001111111100"
+  ],
+  [
+   "47-3012.00",
+   "Helpers--Carpenters",
+   2,
+   "11111101011100111110011001000000100000000"
+  ],
+  [
+   "51-2031.00",
+   "Engine and Other Machine Assemblers",
+   0,
+   "11110011011100011110010001010000000000000"
+  ],
+  [
+   "19-2099.01",
+   "Remote Sensing Scientists and Technologists",
+   1,
+   "11101111111111100001000111110000111111000"
+  ],
+  [
+   "29-2092.00",
+   "Hearing Aid Specialists",
+   0,
+   "11110101111101100001001111111111000001100"
+  ],
+  [
+   "31-9099.01",
+   "Speech-Language Pathology Assistants",
+   2,
+   "11100011111111100001000111111001000000000"
+  ],
+  [
+   "27-1012.00",
+   "Craft Artists",
+   0,
+   "01001000011101111100000000010101000000101"
+  ],
+  [
+   "29-1021.00",
+   "Dentists, General",
+   3,
+   "11111111111111101101000111111111111111111"
+  ],
+  [
+   "47-2171.00",
+   "Reinforcing Iron and Rebar Workers",
+   -1,
+   "11111001010001111000000001000000111010000"
+  ],
+  [
+   "45-2092.00",
+   "Farmworkers and Laborers, Crop, Nursery, and Greenhouse",
+   -1,
+   "11111111111110111110010101110000101000001"
+  ],
+  [
+   "51-8091.00",
+   "Chemical Plant and System Operators",
+   1,
+   "11110011110100011101010111000000001000000"
+  ],
+  [
+   "27-2012.04",
+   "Talent Directors",
+   -1,
+   "10100100011101100001000101110011100000100"
+  ],
+  [
+   "51-9011.00",
+   "Chemical Equipment Operators and Tenders",
+   0,
+   "11111111110100111111000111011000111011000"
+  ],
+  [
+   "53-3011.00",
+   "Ambulance Drivers and Attendants, Except Emergency Medical Technicians",
+   -1,
+   "11110111011100111111011111011001001000001"
+  ],
+  [
+   "19-3041.00",
+   "Sociologists",
+   0,
+   "10100110111111100001000111110000001011000"
+  ],
+  [
+   "15-2051.01",
+   "Business Intelligence Analysts",
+   -1,
+   "11101110111110100001000111110100000001100"
+  ],
+  [
+   "31-1133.00",
+   "Psychiatric Aides",
+   -1,
+   "11110111011101110000000111011010111010000"
+  ],
+  [
+   "47-2161.00",
+   "Plasterers and Stucco Masons",
+   -1,
+   "11110101111100111110000001011001101110001"
+  ],
+  [
+   "51-5112.00",
+   "Printing Press Operators",
+   3,
+   "11111111111101111111011101111010101110001"
+  ],
+  [
+   "47-2082.00",
+   "Tapers",
+   -1,
+   "11010000000100010010000001000000000000000"
+  ],
+  [
+   "25-1061.00",
+   "Anthropology and Archeology Teachers, Postsecondary",
+   -1,
+   "11100111111111100001000111110011111111100"
+  ],
+  [
+   "25-1021.00",
+   "Computer Science Teachers, Postsecondary",
+   3,
+   "11100111111111100001000111110000111111000"
+  ],
+  [
+   "21-2021.00",
+   "Directors, Religious Activities and Education",
+   2,
+   "11100111011111100001000111111111111111111"
+  ],
+  [
+   "43-4051.00",
+   "Customer Service Representatives",
+   2,
+   "11100011110101100001000111110011111000100"
+  ],
+  [
+   "29-2099.08",
+   "Patient Representatives",
+   0,
+   "11100111110101100001000111111011111000101"
+  ],
+  [
+   "29-1218.00",
+   "Obstetricians and Gynecologists",
+   0,
+   "11111111110111100000000111111011111111101"
+  ],
+  [
+   "43-4021.00",
+   "Correspondence Clerks",
+   1,
+   "11100011110100100001000111110010000000100"
+  ],
+  [
+   "11-3051.06",
+   "Hydroelectric Production Managers",
+   3,
+   "11111111111111100101111111110010111111111"
+  ],
+  [
+   "29-2035.00",
+   "Magnetic Resonance Imaging Technologists",
+   2,
+   "11110111111101111101000111111011111111100"
+  ],
+  [
+   "11-3111.00",
+   "Compensation and Benefits Managers",
+   -1,
+   "10100111111111100001000111110010111111101"
+  ],
+  [
+   "47-2022.00",
+   "Stonemasons",
+   -1,
+   "10111101011001111010100001010010101111001"
+  ],
+  [
+   "51-6092.00",
+   "Fabric and Apparel Patternmakers",
+   -1,
+   "11111111111110111001000111010000001000000"
+  ],
+  [
+   "17-2061.00",
+   "Computer Hardware Engineers",
+   0,
+   "11111111111111100001101111110000111101000"
+  ],
+  [
+   "33-1021.00",
+   "First-Line Supervisors of Firefighting and Prevention Workers",
+   1,
+   "11111111111111111111010111111111111111111"
+  ],
+  [
+   "51-4194.00",
+   "Tool Grinders, Filers, and Sharpeners",
+   -1,
+   "11111111011100111101010101000000001000000"
+  ],
+  [
+   "53-2022.00",
+   "Airfield Operations Specialists",
+   2,
+   "11110111110111111111000111110011111110110"
+  ],
+  [
+   "17-2112.03",
+   "Manufacturing Engineers",
+   2,
+   "11111111111111100101100111010010111111000"
+  ],
+  [
+   "29-1292.00",
+   "Dental Hygienists",
+   2,
+   "11111111111111111101000111111111111011100"
+  ],
+  [
+   "53-3033.00",
+   "Light Truck Drivers",
+   3,
+   "11111111110000111010000101110001000000000"
+  ],
+  [
+   "29-2056.00",
+   "Veterinary Technologists and Technicians",
+   -1,
+   "11111111110100111101000111111011111000100"
+  ],
+  [
+   "17-3027.00",
+   "Mechanical Engineering Technologists and Technicians",
+   -1,
+   "11111111111111110111110111110000111001000"
+  ],
+  [
+   "13-1199.05",
+   "Sustainability Specialists",
+   2,
+   "11101111111111100001000111110110111111101"
+  ],
+  [
+   "49-3011.00",
+   "Aircraft Mechanics and Service Technicians",
+   -1,
+   "11111111111111111111111111011000111111100"
+  ],
+  [
+   "19-4071.00",
+   "Forest and Conservation Technicians",
+   -1,
+   "11111111111111111111010111111011111111100"
+  ],
+  [
+   "47-2152.04",
+   "Solar Thermal Installers and Technicians",
+   3,
+   "11111111111100111000000111110111011010000"
+  ],
+  [
+   "19-4061.00",
+   "Social Science Research Assistants",
+   2,
+   "10101010111110100001000111110000001000100"
+  ],
+  [
+   "37-2011.00",
+   "Janitors and Cleaners, Except Maids and Housekeeping Cleaners",
+   1,
+   "10010000000000111000000001000000000000000"
+  ],
+  [
+   "31-2012.00",
+   "Occupational Therapy Aides",
+   -1,
+   "11110111111111111101000111111011111111100"
+  ],
+  [
+   "29-2061.00",
+   "Licensed Practical and Licensed Vocational Nurses",
+   -1,
+   "11110111110111110001000111111011111110000"
+  ],
+  [
+   "15-1231.00",
+   "Computer Network Support Specialists",
+   1,
+   "11110111111101100001000111110010000001000"
+  ],
+  [
+   "51-7031.00",
+   "Model Makers, Wood",
+   1,
+   "11111110111111111101100001110000001000000"
+  ],
+  [
+   "15-1243.01",
+   "Data Warehousing Specialists",
+   0,
+   "10100011111111100001000111010000010001000"
+  ],
+  [
+   "15-1232.00",
+   "Computer User Support Specialists",
+   1,
+   "11110010111101101001001111010000001000100"
+  ],
+  [
+   "43-5071.00",
+   "Shipping, Receiving, and Inventory Clerks",
+   1,
+   "10110111010101111111000111010010101000100"
+  ],
+  [
+   "53-3031.00",
+   "Driver/Sales Workers",
+   3,
+   "11110011000000111010000101100001000000000"
+  ],
+  [
+   "47-2111.00",
+   "Electricians",
+   3,
+   "11111111111111111110111111110010111111001"
+  ],
+  [
+   "25-2023.00",
+   "Career/Technical Education Teachers, Middle School",
+   -1,
+   "11100111111111100001000111111011111111100"
+  ],
+  [
+   "15-1251.00",
+   "Computer Programmers",
+   -1,
+   "11101011111110100001000111010000110001000"
+  ],
+  [
+   "19-1013.00",
+   "Soil and Plant Scientists",
+   -1,
+   "11111111111111110011000111110001111111001"
+  ],
+  [
+   "17-2031.00",
+   "Bioengineers and Biomedical Engineers",
+   -1,
+   "11111111111111100001100111110000111111001"
+  ],
+  [
+   "43-5031.00",
+   "Public Safety Telecommunicators",
+   3,
+   "11100011111100100001000111111011001010100"
+  ],
+  [
+   "19-4031.00",
+   "Chemical Technicians",
+   0,
+   "11111111110101111101001111000000101000000"
+  ],
+  [
+   "13-1041.07",
+   "Regulatory Affairs Specialists",
+   0,
+   "10100111110111100001000111110010111011100"
+  ],
+  [
+   "15-1211.00",
+   "Computer Systems Analysts",
+   3,
+   "11100110111110100001000111010000111011000"
+  ],
+  [
+   "27-1027.00",
+   "Set and Exhibit Designers",
+   3,
+   "11100000011111100001100011110000110100000"
+  ],
+  [
+   "51-4032.00",
+   "Drilling and Boring Machine Tool Setters, Operators, and Tenders, Metal and Plastic",
+   -1,
+   "11110111111100011101101111000000001000000"
+  ],
+  [
+   "25-2022.00",
+   "Middle School Teachers, Except Special and Career/Technical Education",
+   -1,
+   "11100111111111100001000111111010111110000"
+  ],
+  [
+   "29-1131.00",
+   "Veterinarians",
+   -1,
+   "11111111110100110001000111111101111100000"
+  ],
+  [
+   "15-2021.00",
+   "Mathematicians",
+   0,
+   "10101010111110100001000111110000001011000"
+  ],
+  [
+   "53-7081.00",
+   "Refuse and Recyclable Material Collectors",
+   1,
+   "11110100011000011110011001100001000000000"
+  ],
+  [
+   "25-2011.00",
+   "Preschool Teachers, Except Special Education",
+   -1,
+   "11100001011011110000000101011010011010000"
+  ],
+  [
+   "15-1242.00",
+   "Database Administrators",
+   0,
+   "11101011111110100001000101010000000000000"
+  ],
+  [
+   "51-9012.00",
+   "Separating, Filtering, Clarifying, Precipitating, and Still Machine Setters, Operators, and Tenders",
+   0,
+   "11110011110000011101000101000000001000000"
+  ],
+  [
+   "25-3041.00",
+   "Tutors",
+   -1,
+   "11000010111111100001000111011001001011100"
+  ],
+  [
+   "51-9198.00",
+   "Helpers--Production Workers",
+   2,
+   "11110111010000011110010001010000000000000"
+  ],
+  [
+   "11-9041.01",
+   "Biofuels/Biodiesel Technology and Product Development Managers",
+   -1,
+   "11111111111111100101000111110000111101001"
+  ],
+  [
+   "13-2082.00",
+   "Tax Preparers",
+   1,
+   "10100011110101100001000111110001001011100"
+  ],
+  [
+   "39-4011.00",
+   "Embalmers",
+   -1,
+   "11111111011101111111000101111001100000100"
+  ],
+  [
+   "47-3016.00",
+   "Helpers--Roofers",
+   2,
+   "11111101111111111010111011111011111111101"
+  ],
+  [
+   "43-4181.00",
+   "Reservation and Transportation Ticket Agents and Travel Clerks",
+   -1,
+   "11111011110100111001000111111011001000100"
+  ],
+  [
+   "51-9021.00",
+   "Crushing, Grinding, and Polishing Machine Setters, Operators, and Tenders",
+   -1,
+   "11111111110100111110010101010000111100000"
+  ],
+  [
+   "17-2199.03",
+   "Energy Engineers, Except Wind and Solar",
+   -1,
+   "11111111111111100001000111110110111111001"
+  ],
+  [
+   "39-5011.00",
+   "Barbers",
+   0,
+   "10010101011101011000000000111001000000000"
+  ],
+  [
+   "17-1021.00",
+   "Cartographers and Photogrammetrists",
+   0,
+   "11101111111111100001100111110011111000000"
+  ],
+  [
+   "51-4031.00",
+   "Cutting, Punching, and Press Machine Setters, Operators, and Tenders, Metal and Plastic",
+   -1,
+   "11111011011100111110010101000000000000000"
+  ],
+  [
+   "49-9041.00",
+   "Industrial Machinery Mechanics",
+   1,
+   "11111011111100111111111111010000101000000"
+  ],
+  [
+   "15-2099.01",
+   "Bioinformatics Technicians",
+   -1,
+   "11101111111110100001000111010000000000000"
+  ],
+  [
+   "51-9061.00",
+   "Inspectors, Testers, Sorters, Samplers, and Weighers",
+   1,
+   "11111111110100111101000101000000001000100"
+  ],
+  [
+   "51-6011.00",
+   "Laundry and Dry-Cleaning Workers",
+   -1,
+   "11110000000000111100000001011000001000000"
+  ],
+  [
+   "17-2112.02",
+   "Validation Engineers",
+   2,
+   "11111111110111100001000111110010111011000"
+  ],
+  [
+   "27-2012.05",
+   "Media Technical Directors/Managers",
+   -1,
+   "11110011111101100101101111010000111110000"
+  ],
+  [
+   "53-1042.01",
+   "Recycling Coordinators",
+   -1,
+   "11111111111111100011000111110111111110111"
+  ],
+  [
+   "51-4192.00",
+   "Layout Workers, Metal and Plastic",
+   -1,
+   "11111111111101111110110011011000111110000"
+  ],
+  [
+   "47-2073.00",
+   "Operating Engineers and Other Construction Equipment Operators",
+   2,
+   "11111111111111111110110111111011101010000"
+  ],
+  [
+   "15-1255.01",
+   "Video Game Designers",
+   -1,
+   "11101110111110100001000111010010010000000"
+  ],
+  [
+   "29-1041.00",
+   "Optometrists",
+   1,
+   "11111111111111101101000111111111111111111"
+  ],
+  [
+   "47-5043.00",
+   "Roof Bolters, Mining",
+   0,
+   "11110111010100111110011011001000101100000"
+  ],
+  [
+   "25-4012.00",
+   "Curators",
+   1,
+   "11111111111111101001000111110001111111101"
+  ],
+  [
+   "15-2041.01",
+   "Biostatisticians",
+   -1,
+   "10100011111111100001000111110000011111000"
+  ],
+  [
+   "53-7051.00",
+   "Industrial Truck and Tractor Operators",
+   1,
+   "11111111111101111111010111010100101010000"
+  ],
+  [
+   "27-3092.00",
+   "Court Reporters and Simultaneous Captioners",
+   -1,
+   "10000010000101100001000101110001000000100"
+  ],
+  [
+   "11-9199.11",
+   "Brownfield Redevelopment Specialists and Site Managers",
+   0,
+   "11101111111111100001000111110011110101101"
+  ],
+  [
+   "19-1029.03",
+   "Geneticists",
+   -1,
+   "11101011111111100001000111110000111111001"
+  ],
+  [
+   "27-1011.00",
+   "Art Directors",
+   0,
+   "11100111111111100001000111110111110001101"
+  ],
+  [
+   "13-1081.02",
+   "Logistics Analysts",
+   2,
+   "11101111111111100001000111110010111111100"
+  ],
+  [
+   "47-2041.00",
+   "Carpet Installers",
+   -1,
+   "11111101011100111110000001100000001000000"
+  ],
+  [
+   "35-2012.00",
+   "Cooks, Institution and Cafeteria",
+   -1,
+   "11111111110101111100000111011010101100000"
+  ],
+  [
+   "19-5012.00",
+   "Occupational Health and Safety Technicians",
+   3,
+   "11111111111111110001000111111110111111100"
+  ],
+  [
+   "45-4023.00",
+   "Log Graders and Scalers",
+   2,
+   "11111111110101111011000101110011001000101"
+  ],
+  [
+   "53-3052.00",
+   "Bus Drivers, Transit and Intercity",
+   -1,
+   "11111111010100000110000101111011001000000"
+  ],
+  [
+   "17-1022.00",
+   "Surveyors",
+   0,
+   "11111011111111111111101111110011111111101"
+  ],
+  [
+   "53-5021.00",
+   "Captains, Mates, and Pilots of Water Vessels",
+   3,
+   "11111111111111111110010111111010111110000"
+  ],
+  [
+   "29-9093.00",
+   "Surgical Assistants",
+   -1,
+   "11111111111110111101000111111011111111000"
+  ],
+  [
+   "29-2011.01",
+   "Cytogenetic Technologists",
+   -1,
+   "11110011110100101101000111010000101010100"
+  ],
+  [
+   "11-9179.01",
+   "Fitness and Wellness Coordinators",
+   1,
+   "11110101111111111001000111111111111111111"
+  ],
+  [
+   "17-2141.02",
+   "Automotive Engineers",
+   -1,
+   "11111111111111100011100111110010111111000"
+  ],
+  [
+   "15-1243.00",
+   "Database Architects",
+   0,
+   "11100011111111100001000111110000100111000"
+  ],
+  [
+   "17-2041.00",
+   "Chemical Engineers",
+   -1,
+   "11111111111111100001100111110100111111000"
+  ],
+  [
+   "13-1075.00",
+   "Labor Relations Specialists",
+   0,
+   "11100111111111100001000111110110111111100"
+  ],
+  [
+   "29-1125.00",
+   "Recreational Therapists",
+   -1,
+   "11100101011111111001000111111011111111101"
+  ],
+  [
+   "19-2021.00",
+   "Atmospheric and Space Scientists",
+   -1,
+   "11101110111101100001000111110001111111000"
+  ],
+  [
+   "15-2011.00",
+   "Actuaries",
+   -1,
+   "10101111111110100001000111110000111111000"
+  ],
+  [
+   "49-2096.00",
+   "Electronic Equipment Installers and Repairers, Motor Vehicles",
+   -1,
+   "11111111111111111011101111110101101111000"
+  ],
+  [
+   "33-3041.00",
+   "Parking Enforcement Workers",
+   -1,
+   "11110111111111111111001111111011101010000"
+  ],
+  [
+   "11-9041.00",
+   "Architectural and Engineering Managers",
+   -1,
+   "11111111111101100001100111110010111110000"
+  ],
+  [
+   "11-3051.01",
+   "Quality Control Systems Managers",
+   3,
+   "11111111111111100001000111110010111111111"
+  ],
+  [
+   "13-2023.00",
+   "Appraisers and Assessors of Real Estate",
+   2,
+   "10111111110101100001000111110001000000100"
+  ],
+  [
+   "29-1229.06",
+   "Sports Medicine Physicians",
+   -1,
+   "11111111111111111001000111111011111111100"
+  ],
+  [
+   "29-2051.00",
+   "Dietetic Technicians",
+   -1,
+   "11111111111111111111000111111011111111111"
+  ],
+  [
+   "47-2141.00",
+   "Painters, Construction and Maintenance",
+   -1,
+   "11110111011111111010000111111011111110000"
+  ],
+  [
+   "47-4021.00",
+   "Elevator and Escalator Installers and Repairers",
+   -1,
+   "11110111111101111111111101110001111010000"
+  ],
+  [
+   "51-9195.03",
+   "Stone Cutters and Carvers, Manufacturing",
+   2,
+   "11111111111111111111111011011010111111001"
+  ],
+  [
+   "25-1122.00",
+   "Communications Teachers, Postsecondary",
+   -1,
+   "11100111111111100001000111111011111011100"
+  ],
+  [
+   "15-1221.00",
+   "Computer and Information Research Scientists",
+   2,
+   "11101111111111100001000111110000001001000"
+  ],
+  [
+   "15-1299.09",
+   "Information Technology Project Managers",
+   1,
+   "11101111111111100001000111111110111111111"
+  ],
+  [
+   "37-3011.00",
+   "Landscaping and Groundskeeping Workers",
+   -1,
+   "10110001011101111110010000011000000010000"
+  ],
+  [
+   "13-1151.00",
+   "Training and Development Specialists",
+   -1,
+   "11100111111111100001000111110110111111000"
+  ],
+  [
+   "43-6012.00",
+   "Legal Secretaries and Administrative Assistants",
+   -1,
+   "10100011110100100001000101110000000000100"
+  ],
+  [
+   "51-9193.00",
+   "Cooling and Freezing Equipment Operators and Tenders",
+   2,
+   "11111111010100111111011111010000001000100"
+  ],
+  [
+   "49-3021.00",
+   "Automotive Body and Related Repairers",
+   0,
+   "11111111111111111110010001000000001010000"
+  ],
+  [
+   "33-2021.00",
+   "Fire Inspectors and Investigators",
+   2,
+   "11111111111111111011000111111011111111100"
+  ],
+  [
+   "51-4033.00",
+   "Grinding, Lapping, Polishing, and Buffing Machine Tool Setters, Operators, and Tenders, Metal and Plastic",
+   -1,
+   "11110111010100111100010101010000001000000"
+  ],
+  [
+   "49-9044.00",
+   "Millwrights",
+   1,
+   "11111111111111111110110111110010111111001"
+  ],
+  [
+   "17-3031.00",
+   "Surveying and Mapping Technicians",
+   -1,
+   "10100011110101100001100111100000000000000"
+  ],
+  [
+   "17-2111.00",
+   "Health and Safety Engineers, Except Mining Safety Engineers and Inspectors",
+   2,
+   "11111111111111100001000111110110111111100"
+  ],
+  [
+   "27-2022.00",
+   "Coaches and Scouts",
+   0,
+   "11100111111111111001000111111010111111101"
+  ],
+  [
+   "13-1041.00",
+   "Compliance Officers",
+   0,
+   "11110011110111100011000111110011000001100"
+  ],
+  [
+   "19-3094.00",
+   "Political Scientists",
+   -1,
+   "11101111111111100001000111110000001011000"
+  ],
+  [
+   "29-1151.00",
+   "Nurse Anesthetists",
+   -1,
+   "11111111111111111101000111111011111111011"
+  ],
+  [
+   "29-2099.01",
+   "Neurodiagnostic Technologists",
+   0,
+   "11111111110111111101001111111011111111110"
+  ],
+  [
+   "21-1011.00",
+   "Substance Abuse and Behavioral Disorder Counselors",
+   0,
+   "11110111111111100001000111111111111011100"
+  ],
+  [
+   "27-3043.05",
+   "Poets, Lyricists and Creative Writers",
+   1,
+   "10100100111111100001000110110100000000000"
+  ],
+  [
+   "25-1193.00",
+   "Recreation and Fitness Studies Teachers, Postsecondary",
+   0,
+   "10100111111111100001000111111011111111100"
+  ],
+  [
+   "31-1121.00",
+   "Home Health Aides",
+   1,
+   "11111111011101111000000111011011000010000"
+  ],
+  [
+   "15-1241.01",
+   "Telecommunications Engineering Specialists",
+   0,
+   "11111111111111100001100111110010111101101"
+  ],
+  [
+   "49-2091.00",
+   "Avionics Technicians",
+   -1,
+   "11110111111100111101111111110000111001000"
+  ],
+  [
+   "51-6064.00",
+   "Textile Winding, Twisting, and Drawing Out Machine Setters, Operators, and Tenders",
+   1,
+   "11111101010000011100010001000000001000000"
+  ],
+  [
+   "51-8013.04",
+   "Hydroelectric Plant Technicians",
+   3,
+   "11111111111111111111111111111010111111000"
+  ],
+  [
+   "49-2093.00",
+   "Electrical and Electronics Installers and Repairers, Transportation Equipment",
+   -1,
+   "11111111111100111111111101000000101001000"
+  ],
+  [
+   "29-1023.00",
+   "Orthodontists",
+   3,
+   "11111111111111101001000111111111111111111"
+  ],
+  [
+   "29-1213.00",
+   "Dermatologists",
+   0,
+   "11100010110111100001000111111011111100100"
+  ],
+  [
+   "13-1041.03",
+   "Equal Opportunity Representatives and Officers",
+   0,
+   "11100111111111100001000111110011000001100"
+  ],
+  [
+   "11-9121.02",
+   "Water Resource Specialists",
+   2,
+   "11101111111111100001100111110011111111000"
+  ],
+  [
+   "39-5012.00",
+   "Hairdressers, Hairstylists, and Cosmetologists",
+   0,
+   "11100000111101111000000111111111011001000"
+  ],
+  [
+   "51-4021.00",
+   "Extruding and Drawing Machine Setters, Operators, and Tenders, Metal and Plastic",
+   -1,
+   "11111111110100111101000101010000111011000"
+  ],
+  [
+   "27-4011.00",
+   "Audio and Video Technicians",
+   -1,
+   "11111111111101111101001111110001100001000"
+  ],
+  [
+   "33-9092.00",
+   "Lifeguards, Ski Patrol, and Other Recreational Protective Service Workers",
+   -1,
+   "11110100010100111000000101111001111111000"
+  ],
+  [
+   "23-2093.00",
+   "Title Examiners, Abstractors, and Searchers",
+   -1,
+   "11100011110100100001000111110000000000000"
+  ],
+  [
+   "33-3021.00",
+   "Detectives and Criminal Investigators",
+   3,
+   "11110111111111110011000111111011111110100"
+  ],
+  [
+   "43-5011.00",
+   "Cargo and Freight Agents",
+   0,
+   "11111111011000011111010101110010000000000"
+  ],
+  [
+   "25-1123.00",
+   "English Language and Literature Teachers, Postsecondary",
+   -1,
+   "11100110111111100001000111111010111111100"
+  ],
+  [
+   "19-1021.00",
+   "Biochemists and Biophysicists",
+   -1,
+   "11111111111111100101101111110000111111101"
+  ],
+  [
+   "39-2011.00",
+   "Animal Trainers",
+   1,
+   "11100100011111111000000111111111101011100"
+  ],
+  [
+   "21-1023.00",
+   "Mental Health and Substance Abuse Social Workers",
+   -1,
+   "11100111111111100001000111111011011111100"
+  ],
+  [
+   "33-9093.00",
+   "Transportation Security Screeners",
+   -1,
+   "11110001010100011101000111010011111110000"
+  ],
+  [
+   "19-2043.00",
+   "Hydrologists",
+   2,
+   "11101111111111100001000111110000111111000"
+  ],
+  [
+   "27-4031.00",
+   "Camera Operators, Television, Video, and Film",
+   -1,
+   "11110110011110111101011101111010011010000"
+  ],
+  [
+   "39-6012.00",
+   "Concierges",
+   -1,
+   "11100101011101100001000111111011111110100"
+  ],
+  [
+   "21-2011.00",
+   "Clergy",
+   -1,
+   "11100110111111100001000011111011111111100"
+  ],
+  [
+   "47-3013.00",
+   "Helpers--Electricians",
+   2,
+   "11110011010100011010001001010000000010000"
+  ],
+  [
+   "39-7011.00",
+   "Tour Guides and Escorts",
+   -1,
+   "10100000010100000000000011110001001000000"
+  ],
+  [
+   "41-9011.00",
+   "Demonstrators and Product Promoters",
+   0,
+   "10110100011000111000000011110101011000000"
+  ],
+  [
+   "29-1223.00",
+   "Psychiatrists",
+   -1,
+   "11100111111111100001000111111011111111100"
+  ],
+  [
+   "33-3051.04",
+   "Customs and Border Protection Officers",
+   0,
+   "11111111111111110011000111110011011010100"
+  ],
+  [
+   "51-9031.00",
+   "Cutters and Trimmers, Hand",
+   -1,
+   "11111111000000111100000001010000000000100"
+  ],
+  [
+   "11-1021.00",
+   "General and Operations Managers",
+   -1,
+   "11111111111111100001000111110111111111111"
+  ],
+  [
+   "19-4042.00",
+   "Environmental Science and Protection Technicians, Including Health",
+   -1,
+   "11111111110101100011000111110001111101100"
+  ],
+  [
+   "49-9097.00",
+   "Signal and Track Switch Repairers",
+   2,
+   "11110001010100111110011101010000000000000"
+  ],
+  [
+   "19-1029.01",
+   "Bioinformatics Scientists",
+   -1,
+   "11101110111111100001000111110000111111001"
+  ],
+  [
+   "41-2031.00",
+   "Retail Salespersons",
+   -1,
+   "11100110011100111001000001011111000000000"
+  ],
+  [
+   "49-3093.00",
+   "Tire Repairers and Changers",
+   2,
+   "11111111111100111110010001000101101010000"
+  ],
+  [
+   "19-1042.00",
+   "Medical Scientists, Except Epidemiologists",
+   3,
+   "11111011111111100001000111010000011011000"
+  ],
+  [
+   "51-4023.00",
+   "Rolling Machine Setters, Operators, and Tenders, Metal and Plastic",
+   -1,
+   "11111111111100111111111101010000011010000"
+  ],
+  [
+   "51-8031.00",
+   "Water and Wastewater Treatment Plant and System Operators",
+   0,
+   "11111111111111111111011111111011101110101"
+  ],
+  [
+   "35-2011.00",
+   "Cooks, Fast Food",
+   -1,
+   "10000000000000000000000001000000000000000"
+  ],
+  [
+   "11-9199.10",
+   "Wind Energy Development Managers",
+   0,
+   "11111111111111100001000111110111110101001"
+  ],
+  [
+   "29-1071.00",
+   "Physician Assistants",
+   -1,
+   "11110111111111100001000111111011111111100"
+  ],
+  [
+   "51-4051.00",
+   "Metal-Refining Furnace Operators and Tenders",
+   -1,
+   "11111111110100111110010101010000101110000"
+  ],
+  [
+   "33-3011.00",
+   "Bailiffs",
+   -1,
+   "11110111110100110011000111111011111111100"
+  ],
+  [
+   "29-1126.00",
+   "Respiratory Therapists",
+   -1,
+   "11111111110111111101000111011011111111000"
+  ],
+  [
+   "29-1071.01",
+   "Anesthesiologist Assistants",
+   -1,
+   "11111111111110111100000101011001011011000"
+  ],
+  [
+   "11-9081.00",
+   "Lodging Managers",
+   3,
+   "11110111111111100001000111111111111111111"
+  ],
+  [
+   "39-3091.00",
+   "Amusement and Recreation Attendants",
+   -1,
+   "10110111011100110001000001111101011000000"
+  ],
+  [
+   "39-1013.00",
+   "First-Line Supervisors of Gambling Services Workers",
+   1,
+   "11100011010000100001000101010011011110000"
+  ],
+  [
+   "15-1244.00",
+   "Network and Computer Systems Administrators",
+   0,
+   "11100010111111100101001111000000001000000"
+  ],
+  [
+   "43-4011.00",
+   "Brokerage Clerks",
+   3,
+   "10100011110100100001000101110000000000000"
+  ],
+  [
+   "47-2051.00",
+   "Cement Masons and Concrete Finishers",
+   -1,
+   "11111111011101111110010101000000110110000"
+  ],
+  [
+   "31-9091.00",
+   "Dental Assistants",
+   2,
+   "11111111111111111001000111011111111111000"
+  ],
+  [
+   "49-3051.00",
+   "Motorboat Mechanics and Service Technicians",
+   -1,
+   "11111010110100111110011101010001000000000"
+  ],
+  [
+   "47-2211.00",
+   "Sheet Metal Workers",
+   0,
+   "11111001011100111110100001010000001100000"
+  ],
+  [
+   "41-3031.00",
+   "Securities, Commodities, and Financial Services Sales Agents",
+   3,
+   "11100111111110100001000111110111000000100"
+  ],
+  [
+   "51-4072.00",
+   "Molding, Coremaking, and Casting Machine Setters, Operators, and Tenders, Metal and Plastic",
+   -1,
+   "11110101010000111100010001010000000000000"
+  ],
+  [
+   "13-1081.01",
+   "Logistics Engineers",
+   2,
+   "11101111111111100001000111110010111111001"
+  ],
+  [
+   "19-2041.02",
+   "Environmental Restoration Planners",
+   2,
+   "11111111111111110001000111110011111111111"
+  ],
+  [
+   "39-7012.00",
+   "Travel Guides",
+   -1,
+   "11111110011111111000000101111111011000000"
+  ],
+  [
+   "23-1022.00",
+   "Arbitrators, Mediators, and Conciliators",
+   0,
+   "10100111111101100000000110010010000001000"
+  ],
+  [
+   "27-3031.00",
+   "Public Relations Specialists",
+   1,
+   "11100011111111100001000011110111111111101"
+  ],
+  [
+   "51-9023.00",
+   "Mixing and Blending Machine Setters, Operators, and Tenders",
+   -1,
+   "11111111010000011110000101000000001000000"
+  ],
+  [
+   "29-2011.00",
+   "Medical and Clinical Laboratory Technologists",
+   -1,
+   "11111111110100111101011111111000111011000"
+  ],
+  [
+   "39-9011.01",
+   "Nannies",
+   -1,
+   "10100000011101110000000001011010001010000"
+  ],
+  [
+   "51-3092.00",
+   "Food Batchmakers",
+   -1,
+   "11111111110100111111000111010000001000000"
+  ],
+  [
+   "27-1024.00",
+   "Graphic Designers",
+   3,
+   "10101110111111100001000011110100000000100"
+  ],
+  [
+   "33-3052.00",
+   "Transit and Railroad Police",
+   0,
+   "11110111111111111011000111111011111111100"
+  ],
+  [
+   "31-9093.00",
+   "Medical Equipment Preparers",
+   2,
+   "11111111111101111101000111111011001000000"
+  ],
+  [
+   "11-9033.00",
+   "Education Administrators, Postsecondary",
+   -1,
+   "11101111111111100001000111110110111111111"
+  ],
+  [
+   "51-2021.00",
+   "Coil Winders, Tapers, and Finishers",
+   3,
+   "11111111010100111100000001010000001010000"
+  ],
+  [
+   "27-4012.00",
+   "Broadcast Technicians",
+   -1,
+   "11111111111111110101011111110010111101000"
+  ],
+  [
+   "13-2099.04",
+   "Fraud Examiners, Investigators and Analysts",
+   0,
+   "11101111111111100001000111110011111111101"
+  ],
+  [
+   "19-4092.00",
+   "Forensic Science Technicians",
+   -1,
+   "11110011110100101111000111110001001001100"
+  ],
+  [
+   "47-4031.00",
+   "Fence Erectors",
+   -1,
+   "10110010010001111110100001011010101110000"
+  ],
+  [
+   "51-4193.00",
+   "Plating Machine Setters, Operators, and Tenders, Metal and Plastic",
+   -1,
+   "11110111011101101110000101000000001010000"
+  ],
+  [
+   "19-2031.00",
+   "Chemists",
+   -1,
+   "11111111111101101101001111110000001001000"
+  ],
+  [
+   "47-4099.03",
+   "Weatherization Installers and Technicians",
+   3,
+   "11111111111111111111110111110011111111101"
+  ],
+  [
+   "29-2057.00",
+   "Ophthalmic Medical Technicians",
+   -1,
+   "11110011010100100001000111111011111110000"
+  ],
+  [
+   "11-9199.09",
+   "Wind Energy Operations Managers",
+   0,
+   "11111111111111111111111111111111111111111"
+  ],
+  [
+   "35-3041.00",
+   "Food Servers, Nonrestaurant",
+   0,
+   "11110111110000111100000001111011001010000"
+  ],
+  [
+   "15-1212.00",
+   "Information Security Analysts",
+   3,
+   "11101111111110100001000111110000000001100"
+  ],
+  [
+   "13-1161.01",
+   "Search Marketing Strategists",
+   -1,
+   "11101011111111100001000111110100011111001"
+  ],
+  [
+   "51-6031.00",
+   "Sewing Machine Operators",
+   2,
+   "10110000000000001100000001000000000000000"
+  ],
+  [
+   "29-1031.00",
+   "Dietitians and Nutritionists",
+   1,
+   "11100011111110100001000111111001001011100"
+  ],
+  [
+   "25-1053.00",
+   "Environmental Science Teachers, Postsecondary",
+   -1,
+   "11101111111111100001000111110000111111000"
+  ],
+  [
+   "33-1012.00",
+   "First-Line Supervisors of Police and Detectives",
+   -1,
+   "11111111111111110011000111111111111111111"
+  ],
+  [
+   "13-1121.00",
+   "Meeting, Convention, and Event Planners",
+   3,
+   "11111111111111111001000111111111111111101"
+  ],
+  [
+   "11-9013.00",
+   "Farmers, Ranchers, and Other Agricultural Managers",
+   0,
+   "11111111111111111111010111110110111110111"
+  ],
+  [
+   "21-1091.00",
+   "Health Education Specialists",
+   1,
+   "11101111111111100001000111111111111011101"
+  ],
+  [
+   "43-3071.00",
+   "Tellers",
+   -1,
+   "11101111110101100001000111111111000000000"
+  ],
+  [
+   "19-2012.00",
+   "Physicists",
+   2,
+   "11101111111111100001000111110000001011000"
+  ],
+  [
+   "51-6051.00",
+   "Sewers, Hand",
+   2,
+   "11111100011101101100000000010001000000001"
+  ],
+  [
+   "47-4041.00",
+   "Hazardous Materials Removal Workers",
+   0,
+   "11111111111111111110010101110000110001000"
+  ],
+  [
+   "29-1229.04",
+   "Physical Medicine and Rehabilitation Physicians",
+   -1,
+   "11111111111111100101000111111011111111101"
+  ],
+  [
+   "41-4012.00",
+   "Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",
+   1,
+   "11100111011101111011000101110111000000100"
+  ],
+  [
+   "35-2021.00",
+   "Food Preparation Workers",
+   -1,
+   "10111111011101111000000001011011111011000"
+  ],
+  [
+   "27-2042.00",
+   "Musicians and Singers",
+   -1,
+   "11100110111100110000000001010001010000000"
+  ],
+  [
+   "51-4071.00",
+   "Foundry Mold and Coremakers",
+   -1,
+   "11111111010000111110010001000000001000000"
+  ],
+  [
+   "51-6021.00",
+   "Pressers, Textile, Garment, and Related Materials",
+   2,
+   "10010000000001111100000001000000000000000"
+  ],
+  [
+   "29-9091.00",
+   "Athletic Trainers",
+   -1,
+   "11111111011111110001000111111000001010100"
+  ],
+  [
+   "51-9194.00",
+   "Etchers and Engravers",
+   2,
+   "11111111111101111101110101010000001000000"
+  ],
+  [
+   "29-1141.03",
+   "Critical Care Nurses",
+   2,
+   "11110111111111111101000111111011111111000"
+  ],
+  [
+   "17-3012.00",
+   "Electrical and Electronics Drafters",
+   2,
+   "10101011111101100001100111110000000000000"
+  ],
+  [
+   "11-9141.00",
+   "Property, Real Estate, and Community Association Managers",
+   1,
+   "11110111111111100001000111110111111111111"
+  ],
+  [
+   "15-2031.00",
+   "Operations Research Analysts",
+   -1,
+   "10101010111111100001000111110100010001000"
+  ],
+  [
+   "17-1012.00",
+   "Landscape Architects",
+   1,
+   "11111111111111100001100111110111111111111"
+  ],
+  [
+   "31-9096.00",
+   "Veterinary Assistants and Laboratory Animal Caretakers",
+   2,
+   "11111011111101111101000111111111011010100"
+  ],
+  [
+   "11-2011.00",
+   "Advertising and Promotions Managers",
+   -1,
+   "10100110111111100001000111110101100000100"
+  ],
+  [
+   "29-1011.00",
+   "Chiropractors",
+   0,
+   "11100111111111111001000111111111111101101"
+  ],
+  [
+   "27-2012.00",
+   "Producers and Directors",
+   -1,
+   "11111111111111100001000111110011110100000"
+  ],
+  [
+   "51-6042.00",
+   "Shoe Machine Operators and Tenders",
+   -1,
+   "11111101010100111100000001010000000000000"
+  ],
+  [
+   "37-3013.00",
+   "Tree Trimmers and Pruners",
+   -1,
+   "11111101011101011110010001001000001000000"
+  ],
+  [
+   "49-2097.00",
+   "Audiovisual Equipment Installers and Repairers",
+   -1,
+   "11110001011100111001001101110111001000000"
+  ],
+  [
+   "43-2011.00",
+   "Switchboard Operators, Including Answering Service",
+   -1,
+   "10100011000100000001000101010001000000100"
+  ],
+  [
+   "51-3021.00",
+   "Butchers and Meat Cutters",
+   -1,
+   "11111111010101111100000101010111111111000"
+  ],
+  [
+   "37-2012.00",
+   "Maids and Housekeeping Cleaners",
+   1,
+   "10000000000000111000000001001001000000000"
+  ],
+  [
+   "47-5032.00",
+   "Explosives Workers, Ordnance Handling Experts, and Blasters",
+   3,
+   "11111111111111111110010111110010111110101"
+  ],
+  [
+   "49-9012.00",
+   "Control and Valve Installers and Repairers, Except Mechanical Door",
+   -1,
+   "11111111111101111111111101111000001100000"
+  ],
+  [
+   "29-1122.00",
+   "Occupational Therapists",
+   -1,
+   "11101111111111111001000111111011111111100"
+  ],
+  [
+   "17-2199.07",
+   "Photonics Engineers",
+   -1,
+   "11111011111101100101100111110000010001000"
+  ],
+  [
+   "49-2092.00",
+   "Electric Motor, Power Tool, and Related Repairers",
+   -1,
+   "11111111111101111110111111110000111110000"
+  ],
+  [
+   "11-3051.00",
+   "Industrial Production Managers",
+   3,
+   "11111111111111111101000111110010111111111"
+  ],
+  [
+   "47-5081.00",
+   "Helpers--Extraction Workers",
+   -1,
+   "11111111111111111110111111111010111111001"
+  ],
+  [
+   "19-1041.00",
+   "Epidemiologists",
+   3,
+   "11101011111110100001000111110000111111000"
+  ],
+  [
+   "13-1041.08",
+   "Customs Brokers",
+   0,
+   "11100111111100100001000111110010111111100"
+  ],
+  [
+   "25-1032.00",
+   "Engineering Teachers, Postsecondary",
+   2,
+   "11101111111111100001000111110000111111001"
+  ],
+  [
+   "49-2098.00",
+   "Security and Fire Alarm Systems Installers",
+   -1,
+   "11111111111111111011011111110001001000000"
+  ],
+  [
+   "29-1024.00",
+   "Prosthodontists",
+   3,
+   "11111111111111101101010111111111111111111"
+  ],
+  [
+   "19-4013.00",
+   "Food Science Technicians",
+   -1,
+   "11111111111111111101001111110011111101000"
+  ],
+  [
+   "53-5031.00",
+   "Ship Engineers",
+   3,
+   "11111101011100111110011111000000100000000"
+  ],
+  [
+   "29-2099.05",
+   "Ophthalmic Medical Technologists",
+   0,
+   "11110011010100100101000111111011111110100"
+  ],
+  [
+   "25-4011.00",
+   "Archivists",
+   1,
+   "11100111111111101001000111110001111111101"
+  ],
+  [
+   "51-4062.00",
+   "Patternmakers, Metal and Plastic",
+   1,
+   "11110011011110110101110001000000001000000"
+  ],
+  [
+   "49-3023.00",
+   "Automotive Service Technicians and Mechanics",
+   0,
+   "11110101111100111111011011110000000000000"
+  ],
+  [
+   "17-2121.00",
+   "Marine Engineers and Naval Architects",
+   1,
+   "11111111111101100001100111110000110001000"
+  ],
+  [
+   "47-5022.00",
+   "Excavating and Loading Machine and Dragline Operators, Surface Mining",
+   -1,
+   "11111111011111111110010101011000111110000"
+  ],
+  [
+   "29-1127.00",
+   "Speech-Language Pathologists",
+   -1,
+   "11100111111111100001000111011011111010100"
+  ],
+  [
+   "31-9099.02",
+   "Endoscopy Technicians",
+   2,
+   "11111111110100111101010111011001111110000"
+  ],
+  [
+   "27-1014.00",
+   "Special Effects Artists and Animators",
+   0,
+   "11100011111111100001000011010000011101000"
+  ],
+  [
+   "43-9041.00",
+   "Insurance Claims and Policy Processing Clerks",
+   2,
+   "11100011110100100001000111110000000000100"
+  ],
+  [
+   "27-3041.00",
+   "Editors",
+   1,
+   "11100111111101100001000111110010100100000"
+  ],
+  [
+   "25-1031.00",
+   "Architecture Teachers, Postsecondary",
+   2,
+   "11101111111111100001100111110011111111100"
+  ],
+  [
+   "17-3024.01",
+   "Robotics Technicians",
+   -1,
+   "11111111111101111101111111110000001001000"
+  ],
+  [
+   "47-3014.00",
+   "Helpers--Painters, Paperhangers, Plasterers, and Stucco Masons",
+   2,
+   "10010000010000011000000001000000000000000"
+  ],
+  [
+   "19-4021.00",
+   "Biological Technicians",
+   3,
+   "11111011111111101101000111010000000000000"
+  ],
+  [
+   "43-3021.00",
+   "Billing and Posting Clerks",
+   0,
+   "10000011110100100001000101100000000000100"
+  ],
+  [
+   "29-2031.00",
+   "Cardiovascular Technologists and Technicians",
+   2,
+   "11110111110100111101000111011001010000000"
+  ],
+  [
+   "25-4022.00",
+   "Librarians and Media Collections Specialists",
+   0,
+   "11100110111111100001000111110011111010101"
+  ],
+  [
+   "17-3029.08",
+   "Photonics Technicians",
+   -1,
+   "11111111111100101101111111010000001000000"
+  ],
+  [
+   "35-1011.00",
+   "Chefs and Head Cooks",
+   -1,
+   "11111111111111111101010111111111111111111"
+  ],
+  [
+   "45-2091.00",
+   "Agricultural Equipment Operators",
+   -1,
+   "11110011001100011110010101011010111100001"
+  ],
+  [
+   "17-2051.00",
+   "Civil Engineers",
+   1,
+   "11111111111101100001100111110011111111011"
+  ],
+  [
+   "51-8012.00",
+   "Power Distributors and Dispatchers",
+   3,
+   "11111111111111100111000111110001111010000"
+  ],
+  [
+   "51-6063.00",
+   "Textile Knitting and Weaving Machine Setters, Operators, and Tenders",
+   1,
+   "11111110000000011100010001000000001000000"
+  ],
+  [
+   "39-3092.00",
+   "Costume Attendants",
+   -1,
+   "11111110011100111100000011011000110000000"
+  ],
+  [
+   "41-2011.00",
+   "Cashiers",
+   2,
+   "11100111010100011100000001111111101000000"
+  ],
+  [
+   "15-1253.00",
+   "Software Quality Assurance Analysts and Testers",
+   -1,
+   "11100111111111100001000111010000111011000"
+  ],
+  [
+   "19-4051.00",
+   "Nuclear Technicians",
+   1,
+   "11111011110100111111000101010000101000100"
+  ],
+  [
+   "31-1131.00",
+   "Nursing Assistants",
+   -1,
+   "11110111011100111001000111011010111000000"
+  ],
+  [
+   "27-4014.00",
+   "Sound Engineering Technicians",
+   -1,
+   "11111111111111101101011111110110111111000"
+  ],
+  [
+   "51-6041.00",
+   "Shoe and Leather Workers and Repairers",
+   -1,
+   "11111111011000011100000001010000001000000"
+  ],
+  [
+   "19-1023.00",
+   "Zoologists and Wildlife Biologists",
+   -1,
+   "11101111111111100011000111110011110101101"
+  ],
+  [
+   "19-3092.00",
+   "Geographers",
+   -1,
+   "11101110111110100001000111110000001001000"
+  ],
+  [
+   "33-9021.00",
+   "Private Detectives and Investigators",
+   0,
+   "11101111111111100011000111110011000000100"
+  ],
+  [
+   "33-9099.02",
+   "Retail Loss Prevention Specialists",
+   -1,
+   "11111111111111100001000111111010011111100"
+  ],
+  [
+   "27-3011.00",
+   "Broadcast Announcers and Radio Disc Jockeys",
+   2,
+   "11111111111111100101000111110111111100000"
+  ],
+  [
+   "51-9192.00",
+   "Cleaning, Washing, and Metal Pickling Equipment Operators and Tenders",
+   2,
+   "11111111010100111111010101010010001000000"
+  ],
+  [
+   "17-2071.00",
+   "Electrical Engineers",
+   -1,
+   "11111111111111100001101111110000101001000"
+  ],
+  [
+   "19-1032.00",
+   "Foresters",
+   -1,
+   "11111111111111110011000111110011111111001"
+  ],
+  [
+   "51-4041.00",
+   "Machinists",
+   2,
+   "11110111010100111101110101000000001000000"
+  ],
+  [
+   "25-1192.00",
+   "Family and Consumer Sciences Teachers, Postsecondary",
+   0,
+   "11100111111111100001000111110010101011100"
+  ],
+  [
+   "25-1041.00",
+   "Agricultural Sciences Teachers, Postsecondary",
+   -1,
+   "11101111111111100001000111111011111111111"
+  ],
+  [
+   "29-1171.00",
+   "Nurse Practitioners",
+   -1,
+   "11100111111111110001000111111011111111000"
+  ],
+  [
+   "43-5041.00",
+   "Meter Readers, Utilities",
+   3,
+   "11111011010100111011000101110001000000000"
+  ],
+  [
+   "53-2012.00",
+   "Commercial Pilots",
+   0,
+   "11111111110100101111000111111001011000000"
+  ],
+  [
+   "29-1129.01",
+   "Art Therapists",
+   -1,
+   "11100111111111100001000111111011111111100"
+  ],
+  [
+   "13-2052.00",
+   "Personal Financial Advisors",
+   -1,
+   "10101111111111100001000111111111110111100"
+  ],
+  [
+   "13-1199.04",
+   "Business Continuity Planners",
+   2,
+   "11100111111111100001000111110110111111100"
+  ],
+  [
+   "43-1011.00",
+   "First-Line Supervisors of Office and Administrative Support Workers",
+   -1,
+   "11100111111111100001000111111011111111111"
+  ],
+  [
+   "53-7021.00",
+   "Crane and Tower Operators",
+   -1,
+   "11111111011100111110010011010000110000000"
+  ],
+  [
+   "29-9092.00",
+   "Genetic Counselors",
+   -1,
+   "11100111110100100001000111111011001001100"
+  ],
+  [
+   "47-2142.00",
+   "Paperhangers",
+   -1,
+   "00010000010100011010000001010000000000000"
+  ],
+  [
+   "43-4141.00",
+   "New Accounts Clerks",
+   1,
+   "11100011010100100001000001111111000100000"
+  ],
+  [
+   "51-4121.00",
+   "Welders, Cutters, Solderers, and Brazers",
+   3,
+   "11110000000000011000000001000000000000000"
+  ],
+  [
+   "49-9063.00",
+   "Musical Instrument Repairers and Tuners",
+   -1,
+   "11111100011101111100010001110111001000101"
+  ],
+  [
+   "17-2151.00",
+   "Mining and Geological Engineers, Including Mining Safety Engineers",
+   2,
+   "11101111111111100001100111110010111111101"
+  ],
+  [
+   "49-9094.00",
+   "Locksmiths and Safe Repairers",
+   2,
+   "10111111011101111111010111110111101111101"
+  ],
+  [
+   "29-1123.00",
+   "Physical Therapists",
+   -1,
+   "11110111111111111001000111111011101111100"
+  ],
+  [
+   "53-7071.00",
+   "Gas Compressor and Gas Pumping Station Operators",
+   -1,
+   "11111111111110111111011101100000111100000"
+  ],
+  [
+   "51-2011.00",
+   "Aircraft Structure, Surfaces, Rigging, and Systems Assemblers",
+   0,
+   "11111111111101111101100101110000101000000"
+  ],
+  [
+   "45-4011.00",
+   "Forest and Conservation Workers",
+   -1,
+   "11111111111111111111010111110111111000101"
+  ],
+  [
+   "33-1011.00",
+   "First-Line Supervisors of Correctional Officers",
+   -1,
+   "11111111111111110011000111111011111111110"
+  ],
+  [
+   "43-4031.00",
+   "Court, Municipal, and License Clerks",
+   3,
+   "11100011110100100001000101110011001000100"
+  ],
+  [
+   "41-1011.00",
+   "First-Line Supervisors of Retail Sales Workers",
+   -1,
+   "11100101110101100001000011111111111110110"
+  ],
+  [
+   "51-5111.00",
+   "Prepress Technicians and Workers",
+   3,
+   "11111110011101100101000111110000101000000"
+  ],
+  [
+   "11-2022.00",
+   "Sales Managers",
+   -1,
+   "10101110111111100001000111110111111111111"
+  ],
+  [
+   "13-1051.00",
+   "Cost Estimators",
+   -1,
+   "10101111111111100001000111110010111111001"
+  ],
+  [
+   "29-1051.00",
+   "Pharmacists",
+   -1,
+   "11101011110100100101000111111011111111101"
+  ],
+  [
+   "25-1054.00",
+   "Physics Teachers, Postsecondary",
+   -1,
+   "11101110111111100001000111111000101111000"
+  ],
+  [
+   "19-5011.00",
+   "Occupational Health and Safety Specialists",
+   3,
+   "11111111111111100001000111111110111111100"
+  ],
+  [
+   "47-5051.00",
+   "Rock Splitters, Quarry",
+   1,
+   "11010100000000011110010001000000000000000"
+  ],
+  [
+   "25-1062.00",
+   "Area, Ethnic, and Cultural Studies Teachers, Postsecondary",
+   -1,
+   "11100010111111100001000111110010111111100"
+  ],
+  [
+   "29-1081.00",
+   "Podiatrists",
+   0,
+   "11100111111111111001000111111001111111001"
+  ],
+  [
+   "13-1011.00",
+   "Agents and Business Managers of Artists, Performers, and Athletes",
+   1,
+   "10100100011111100001000001110110100001000"
+  ],
+  [
+   "49-9051.00",
+   "Electrical Power-Line Installers and Repairers",
+   3,
+   "11111011010110111110010001010001101110000"
+  ],
+  [
+   "27-2041.00",
+   "Music Directors and Composers",
+   -1,
+   "10100100011111100001000101110001111110101"
+  ],
+  [
+   "51-4081.00",
+   "Multiple Machine Tool Setters, Operators, and Tenders, Metal and Plastic",
+   1,
+   "11111111111111111101011111010000111010100"
+  ],
+  [
+   "11-9121.00",
+   "Natural Sciences Managers",
+   2,
+   "11111111111111100001000111110010111111111"
+  ],
+  [
+   "49-9043.00",
+   "Maintenance Workers, Machinery",
+   1,
+   "11110000011000111110011001010000000000000"
+  ],
+  [
+   "13-1041.06",
+   "Coroners",
+   0,
+   "11100111111111111011000111111011111111110"
+  ],
+  [
+   "45-2093.00",
+   "Farmworkers, Farm, Ranch, and Aquacultural Animals",
+   -1,
+   "11111111110101111110000101010001111100001"
+  ],
+  [
+   "43-5111.00",
+   "Weighers, Measurers, Checkers, and Samplers, Recordkeeping",
+   -1,
+   "11111111110101111101000111110010111110100"
+  ],
+  [
+   "39-9032.00",
+   "Recreation Workers",
+   0,
+   "11111111111111111001000111111111111111111"
+  ],
+  [
+   "11-3121.00",
+   "Human Resources Managers",
+   3,
+   "10100111111111100001000111111110111111111"
+  ],
+  [
+   "29-9099.01",
+   "Midwives",
+   -1,
+   "11111111111111111001000111111111111111101"
+  ],
+  [
+   "23-1011.00",
+   "Lawyers",
+   1,
+   "11101111111101100001000111110111110001100"
+  ],
+  [
+   "51-7011.00",
+   "Cabinetmakers and Bench Carpenters",
+   -1,
+   "11111111111100111100010011000001000000000"
+  ],
+  [
+   "51-9071.06",
+   "Gem and Diamond Workers",
+   2,
+   "11111100011000101000000100010000000000001"
+  ],
+  [
+   "25-2058.00",
+   "Special Education Teachers, Secondary School",
+   -1,
+   "11100111111111100001000111111011111111100"
+  ],
+  [
+   "43-5051.00",
+   "Postal Service Clerks",
+   -1,
+   "11100111010100111001000111110111000000000"
+  ],
+  [
+   "53-5011.00",
+   "Sailors and Marine Oilers",
+   2,
+   "11111111111101111110010101001010001110000"
+  ],
+  [
+   "39-5094.00",
+   "Skincare Specialists",
+   -1,
+   "10100000011100011000000000011101000001000"
+  ],
+  [
+   "11-9199.08",
+   "Loss Prevention Managers",
+   0,
+   "11110111111111100001000111111110111111101"
+  ],
+  [
+   "11-9179.02",
+   "Spa Managers",
+   1,
+   "11111111111111110001000111111111111111111"
+  ],
+  [
+   "39-9011.00",
+   "Childcare Workers",
+   -1,
+   "11110001011111110000000101011011111000000"
+  ],
+  [
+   "19-3022.00",
+   "Survey Researchers",
+   -1,
+   "11101011111111100001000111110000111101101"
+  ],
+  [
+   "29-1211.00",
+   "Anesthesiologists",
+   0,
+   "11111111111111101101000111111011111111000"
+  ],
+  [
+   "53-5022.00",
+   "Motorboat Operators",
+   3,
+   "11111101010100011010010101110001110000000"
+  ],
+  [
+   "19-4099.01",
+   "Quality Control Analysts",
+   -1,
+   "11111111110100100101000111000000001000000"
+  ],
+  [
+   "13-1081.00",
+   "Logisticians",
+   2,
+   "11101111111111100001000111110110111111111"
+  ],
+  [
+   "33-3051.00",
+   "Police and Sheriff's Patrol Officers",
+   0,
+   "11110111111111111011000111111111111111100"
+  ],
+  [
+   "17-3021.00",
+   "Aerospace Engineering and Operations Technologists and Technicians",
+   -1,
+   "11111111111101100101101111110000100000000"
+  ],
+  [
+   "53-3032.00",
+   "Heavy and Tractor-Trailer Truck Drivers",
+   3,
+   "11111011010000011010010101100000000000000"
+  ],
+  [
+   "41-4011.07",
+   "Solar Sales Representatives and Assessors",
+   1,
+   "11101111111110110001100001110110001001000"
+  ],
+  [
+   "53-2031.00",
+   "Flight Attendants",
+   2,
+   "11110111010101111000000001011011100000000"
+  ],
+  [
+   "11-2021.00",
+   "Marketing Managers",
+   -1,
+   "11101110111111100001000111110110111111001"
+  ],
+  [
+   "31-9092.00",
+   "Medical Assistants",
+   2,
+   "11111111111111111101000111111011011111101"
+  ],
+  [
+   "53-4031.00",
+   "Railroad Conductors and Yardmasters",
+   -1,
+   "11110001010100111101000101010000100000000"
+  ],
+  [
+   "51-2092.00",
+   "Team Assemblers",
+   -1,
+   "11111111110100111100000001010000001010000"
+  ],
+  [
+   "49-9071.00",
+   "Maintenance and Repair Workers, General",
+   1,
+   "11111111111101111111111111110010101000000"
+  ],
+  [
+   "47-3015.00",
+   "Helpers--Pipelayers, Plumbers, Pipefitters, and Steamfitters",
+   2,
+   "11111111011111111110010001011001100101000"
+  ],
+  [
+   "49-3042.00",
+   "Mobile Heavy Equipment Mechanics, Except Engines",
+   -1,
+   "11111111111111111111111111010000001001000"
+  ],
+  [
+   "13-2099.01",
+   "Financial Quantitative Analysts",
+   0,
+   "11101011111110100001000111110100010001000"
+  ],
+  [
+   "27-3023.00",
+   "News Analysts, Reporters, and Journalists",
+   -1,
+   "11100111111101100001000111110001000000000"
+  ],
+  [
+   "49-9052.00",
+   "Telecommunications Line Installers and Repairers",
+   3,
+   "11111011111111111111011111111101011000000"
+  ],
+  [
+   "47-2151.00",
+   "Pipelayers",
+   3,
+   "11110101011100011110010001110000000000000"
+  ],
+  [
+   "41-2012.00",
+   "Gambling Change Persons and Booth Cashiers",
+   2,
+   "11110111010100110001000101011011111110100"
+  ],
+  [
+   "49-9062.00",
+   "Medical Equipment Repairers",
+   -1,
+   "11111111111110101101111111111000001000101"
+  ],
+  [
+   "25-1022.00",
+   "Mathematical Science Teachers, Postsecondary",
+   3,
+   "10100110111110100001000111010001101111100"
+  ],
+  [
+   "43-4121.00",
+   "Library Assistants, Clerical",
+   -1,
+   "11100010011100101001000101011001000000100"
+  ],
+  [
+   "27-2012.03",
+   "Media Programming Directors",
+   -1,
+   "11101111111111100001000111110011111111111"
+  ],
+  [
+   "29-1299.01",
+   "Naturopathic Physicians",
+   2,
+   "11100111111111100001000111111111001011101"
+  ],
+  [
+   "51-6091.00",
+   "Extruding and Forming Machine Setters, Operators, and Tenders, Synthetic and Glass Fibers",
+   -1,
+   "11111111110100011110010101000000001000000"
+  ],
+  [
+   "53-7061.00",
+   "Cleaners of Vehicles and Equipment",
+   -1,
+   "11110010010001111110000101011001011110000"
+  ],
+  [
+   "33-3012.00",
+   "Correctional Officers and Jailers",
+   -1,
+   "11110111110100110001000111011011011110000"
+  ],
+  [
+   "43-5032.00",
+   "Dispatchers, Except Police, Fire, and Ambulance",
+   3,
+   "11100111111111100001000101110011101110100"
+  ],
+  [
+   "17-2072.00",
+   "Electronics Engineers, Except Computer",
+   -1,
+   "11111011111111100101101111110000010001000"
+  ],
+  [
+   "47-2071.00",
+   "Paving, Surfacing, and Tamping Equipment Operators",
+   2,
+   "11111101011101111110010001101000011110000"
+  ],
+  [
+   "25-1194.00",
+   "Career/Technical Education Teachers, Postsecondary",
+   0,
+   "11110111111111111101110111111011111111101"
+  ],
+  [
+   "13-1041.01",
+   "Environmental Compliance Inspectors",
+   0,
+   "11111011110101110011000111110011111001100"
+  ],
+  [
+   "53-7041.00",
+   "Hoist and Winch Operators",
+   0,
+   "11111110010010101110010111000000001100000"
+  ],
+  [
+   "11-9171.00",
+   "Funeral Home Managers",
+   1,
+   "11110111010101101011000111111101101011100"
+  ],
+  [
+   "51-9197.00",
+   "Tire Builders",
+   2,
+   "11111111011100111110010111010000111000000"
+  ],
+  [
+   "21-1015.00",
+   "Rehabilitation Counselors",
+   0,
+   "11100111111111100001000111111011111111100"
+  ],
+  [
+   "49-9011.00",
+   "Mechanical Door Repairers",
+   -1,
+   "11111011011101111110011001110001101000000"
+  ],
+  [
+   "19-2011.00",
+   "Astronomers",
+   2,
+   "10101010111111100001000111110000111110000"
+  ],
+  [
+   "51-7041.00",
+   "Sawing Machine Setters, Operators, and Tenders, Wood",
+   -1,
+   "11111000000000011110010001000000001000000"
+  ],
+  [
+   "17-3023.00",
+   "Electrical and Electronic Engineering Technologists and Technicians",
+   -1,
+   "11111111111101100101101111110000101001000"
+  ],
+  [
+   "27-2011.00",
+   "Actors",
+   -1,
+   "10100000001000011000000001110001000000000"
+  ],
+  [
+   "49-3041.00",
+   "Farm Equipment Mechanics and Service Technicians",
+   -1,
+   "11110111111111111111011101110001001000000"
+  ],
+  [
+   "33-3021.02",
+   "Police Identification and Records Officers",
+   3,
+   "11111111110100110011000111110011000000000"
+  ],
+  [
+   "47-4061.00",
+   "Rail-Track Laying and Maintenance Equipment Operators",
+   1,
+   "11111111111111111110010111010000111110000"
+  ],
+  [
+   "29-2055.00",
+   "Surgical Technologists",
+   -1,
+   "11111111011101111100000111011011111010000"
+  ],
+  [
+   "51-9151.00",
+   "Photographic Process Workers and Processing Machine Operators",
+   -1,
+   "11111100011100100101011001110101001000001"
+  ],
+  [
+   "27-3091.00",
+   "Interpreters and Translators",
+   -1,
+   "11100001111100100001000111111011011000000"
+  ],
+  [
+   "51-3011.00",
+   "Bakers",
+   -1,
+   "11110100010000100000000001000000001000000"
+  ],
+  [
+   "43-9071.00",
+   "Office Machine Operators, Except Computer",
+   -1,
+   "11000110011100101101000001010000100000100"
+  ],
+  [
+   "41-9012.00",
+   "Models",
+   0,
+   "00000000001000010000000000010000000000000"
+  ],
+  [
+   "25-2031.00",
+   "Secondary School Teachers, Except Special and Career/Technical Education",
+   -1,
+   "11100111111111100001000111111010111110100"
+  ],
+  [
+   "49-3031.00",
+   "Bus and Truck Mechanics and Diesel Engine Specialists",
+   0,
+   "11111011111110111111111101010000000001000"
+  ],
+  [
+   "47-4011.00",
+   "Construction and Building Inspectors",
+   -1,
+   "11110111110101110011000111110011001111100"
+  ],
+  [
+   "31-9097.00",
+   "Phlebotomists",
+   2,
+   "11110111110111111101000111111011111110100"
+  ],
+  [
+   "15-1299.02",
+   "Geographic Information Systems Technologists and Technicians",
+   1,
+   "11101111111111100001000111110000001001000"
+  ],
+  [
+   "51-8021.00",
+   "Stationary Engineers and Boiler Operators",
+   3,
+   "11111111111111111111011111010000111011101"
+  ],
+  [
+   "39-2021.00",
+   "Animal Caretakers",
+   0,
+   "11110111011100111000000111111001000000000"
+  ],
+  [
+   "51-9081.00",
+   "Dental Laboratory Technicians",
+   0,
+   "11111111111111101100001111110010111011001"
+  ],
+  [
+   "11-9111.00",
+   "Medical and Health Services Managers",
+   0,
+   "11101111111111100001000111111111111111111"
+  ],
+  [
+   "49-3053.00",
+   "Outdoor Power Equipment and Other Small Engine Mechanics",
+   -1,
+   "11111111110100111111010101010000001000000"
+  ],
+  [
+   "51-8099.01",
+   "Biofuels Processing Technicians",
+   1,
+   "11111111110100111111011111010000011110000"
+  ],
+  [
+   "47-2053.00",
+   "Terrazzo Workers and Finishers",
+   -1,
+   "11111000011001111110110001010000101000000"
+  ],
+  [
+   "53-7011.00",
+   "Conveyor Operators and Tenders",
+   -1,
+   "11111111011000111110010001011000101000000"
+  ],
+  [
+   "51-9041.00",
+   "Extruding, Forming, Pressing, and Compacting Machine Setters, Operators, and Tenders",
+   -1,
+   "11111111110100011101011111010000001000000"
+  ],
+  [
+   "29-1215.00",
+   "Family Medicine Physicians",
+   0,
+   "11100111110110100001000111111001010000000"
+  ],
+  [
+   "47-4011.01",
+   "Energy Auditors",
+   -1,
+   "11111111111111111111000111110101111011100"
+  ],
+  [
+   "25-1072.00",
+   "Nursing Instructors and Teachers, Postsecondary",
+   1,
+   "11111111111111111001000111111011111111100"
+  ],
+  [
+   "49-2022.00",
+   "Telecommunications Equipment Installers and Repairers, Except Line Installers",
+   -1,
+   "11110111111100111011001111110001001000000"
+  ],
+  [
+   "13-1141.00",
+   "Compensation, Benefits, and Job Analysis Specialists",
+   -1,
+   "10100111111111100001000111110010010001100"
+  ],
+  [
+   "17-2131.00",
+   "Materials Engineers",
+   -1,
+   "11111111111111100001100111110100111111101"
+  ],
+  [
+   "35-2013.00",
+   "Cooks, Private Household",
+   -1,
+   "11001101011101111000000000010001000000101"
+  ],
+  [
+   "53-4041.00",
+   "Subway and Streetcar Operators",
+   -1,
+   "11110111010100010110011101111001001000000"
+  ],
+  [
+   "25-2032.00",
+   "Career/Technical Education Teachers, Secondary School",
+   -1,
+   "11110111111111110001000111111011111111101"
+  ],
+  [
+   "13-1074.00",
+   "Farm Labor Contractors",
+   0,
+   "00010101010000000010000000010000001000100"
+  ],
+  [
+   "17-3025.00",
+   "Environmental Engineering Technologists and Technicians",
+   -1,
+   "11110111110100100011000111110000000000000"
+  ],
+  [
+   "17-2199.11",
+   "Solar Energy Systems Engineers",
+   -1,
+   "10111111111101100001100111110100111011001"
+  ],
+  [
+   "49-9098.00",
+   "Helpers--Installation, Maintenance, and Repair Workers",
+   2,
+   "11111111110110111110011001010000010000000"
+  ],
+  [
+   "17-2111.02",
+   "Fire-Prevention and Protection Engineers",
+   2,
+   "11111111111111100001100111110010111111001"
+  ],
+  [
+   "19-3099.01",
+   "Transportation Planners",
+   -1,
+   "11101111111111100001000111110011111111001"
+  ],
+  [
+   "25-1065.00",
+   "Political Science Teachers, Postsecondary",
+   -1,
+   "10100110111111100001000111110010001110000"
+  ],
+  [
+   "51-4034.00",
+   "Lathe and Turning Machine Tool Setters, Operators, and Tenders, Metal and Plastic",
+   -1,
+   "11111111010100011101010101000000001010000"
+  ],
+  [
+   "49-9095.00",
+   "Manufactured Building and Mobile Home Installers",
+   2,
+   "11110111011111111110110111111111111111111"
+  ],
+  [
+   "51-4061.00",
+   "Model Makers, Metal and Plastic",
+   1,
+   "11110001011100001101110001010000000000000"
+  ],
+  [
+   "47-2152.00",
+   "Plumbers, Pipefitters, and Steamfitters",
+   3,
+   "11110111011101111110110001010000101000000"
+  ],
+  [
+   "17-2011.00",
+   "Aerospace Engineers",
+   3,
+   "11111111111111100001100111110000101001000"
+  ],
+  [
+   "53-1043.00",
+   "First-Line Supervisors of Material-Moving Machine and Vehicle Operators",
+   -1,
+   "11111111111111100011000111111011111111111"
+  ],
+  [
+   "51-2051.00",
+   "Fiberglass Laminators and Fabricators",
+   -1,
+   "11111101010000111100000101010000011000000"
+  ],
+  [
+   "29-1141.00",
+   "Registered Nurses",
+   2,
+   "11110111111111111001000111111011111111100"
+  ],
+  [
+   "17-2199.08",
+   "Robotics Engineers",
+   -1,
+   "11111111111111100101111111110010111111000"
+  ],
+  [
+   "49-3052.00",
+   "Motorcycle Mechanics",
+   -1,
+   "11111111111111111111111111110001001000001"
+  ],
+  [
+   "51-8013.00",
+   "Power Plant Operators",
+   3,
+   "11111111110100111111010111010000001010000"
+  ],
+  [
+   "51-2022.00",
+   "Electrical and Electronic Equipment Assemblers",
+   3,
+   "11111001110110111100100101010000111010000"
+  ],
+  [
+   "13-2071.00",
+   "Credit Counselors",
+   3,
+   "10100011111111100001000111111011001011100"
+  ],
+  [
+   "17-1011.00",
+   "Architects, Except Landscape and Naval",
+   1,
+   "11111111111111100001100111110110111111111"
+  ],
+  [
+   "25-9044.00",
+   "Teaching Assistants, Postsecondary",
+   -1,
+   "11100111111111100001000111011000001010000"
+  ],
+  [
+   "29-1124.00",
+   "Radiation Therapists",
+   -1,
+   "11111111111101111111111111111011111110100"
+  ],
+  [
+   "11-9071.00",
+   "Gambling Managers",
+   -1,
+   "11111111111111100001000111110011111111111"
+  ],
+  [
+   "43-4041.00",
+   "Credit Authorizers, Checkers, and Clerks",
+   -1,
+   "10101011110100100001000111110111111010101"
+  ],
+  [
+   "47-2042.00",
+   "Floor Layers, Except Carpet, Wood, and Hard Tiles",
+   -1,
+   "11111010111111111000000001110001110000000"
+  ],
+  [
+   "33-3021.06",
+   "Intelligence Analysts",
+   3,
+   "11101111111111100001000111110000111111100"
+  ],
+  [
+   "11-3071.00",
+   "Transportation, Storage, and Distribution Managers",
+   -1,
+   "11111111111111100001000111110110111111111"
+  ],
+  [
+   "47-2061.00",
+   "Construction Laborers",
+   -1,
+   "11111111111111111110010111110011111001001"
+  ],
+  [
+   "29-1122.01",
+   "Low Vision Therapists, Orientation and Mobility Specialists, and Vision Rehabilitation Therapists",
+   -1,
+   "11100101111111110001000111111011011011100"
+  ],
+  [
+   "49-9031.00",
+   "Home Appliance Repairers",
+   0,
+   "11110110110101111010011101110001001000000"
+  ],
+  [
+   "17-2112.00",
+   "Industrial Engineers",
+   2,
+   "11111111111110100101100111110000001001000"
+  ],
+  [
+   "53-6051.07",
+   "Transportation Vehicle, Equipment and Systems Inspectors, Except Aviation",
+   0,
+   "10110001010000011110010101000000000000000"
+  ],
+  [
+   "11-9199.02",
+   "Compliance Managers",
+   0,
+   "11101111111111100001000111111011111111100"
+  ],
+  [
+   "51-6061.00",
+   "Textile Bleaching and Dyeing Machine Operators and Tenders",
+   1,
+   "11110111011100111100000101010000000000000"
+  ],
+  [
+   "11-3012.00",
+   "Administrative Services Managers",
+   -1,
+   "11111111111101111001000111111011111111111"
+  ],
+  [
+   "25-2021.00",
+   "Elementary School Teachers, Except Special Education",
+   -1,
+   "11100111111111100001000111111011111110000"
+  ],
+  [
+   "39-5093.00",
+   "Shampooers",
+   -1,
+   "11110000000100110000000001011111100000000"
+  ],
+  [
+   "25-3021.00",
+   "Self-Enrichment Teachers",
+   3,
+   "11100000111111100000000111110101101011000"
+  ],
+  [
+   "47-2044.00",
+   "Tile and Stone Setters",
+   -1,
+   "11111101011100111100100001110000000000000"
+  ],
+  [
+   "19-4099.03",
+   "Remote Sensing Technicians",
+   -1,
+   "11101111111111100101000111110000101000000"
+  ],
+  [
+   "51-9191.00",
+   "Adhesive Bonding Machine Operators and Tenders",
+   2,
+   "11111111010000111110010101010000111000000"
+  ],
+  [
+   "23-1021.00",
+   "Administrative Law Judges, Adjudicators, and Hearing Officers",
+   0,
+   "10100111111101100001000111110011000000100"
+  ],
+  [
+   "21-1014.00",
+   "Mental Health Counselors",
+   0,
+   "11100111111111100001000111111011111011000"
+  ],
+  [
+   "27-2021.00",
+   "Athletes and Sports Competitors",
+   0,
+   "11111111111111111100000111110011111011001"
+  ],
+  [
+   "17-2141.01",
+   "Fuel Cell Engineers",
+   -1,
+   "11111111111111100101100111110000111011001"
+  ],
+  [
+   "33-9091.00",
+   "Crossing Guards and Flaggers",
+   -1,
+   "11000000000000010000000001001011000000000"
+  ],
+  [
+   "33-9032.00",
+   "Security Guards",
+   1,
+   "11110111110111110000000111111011111110000"
+  ],
+  [
+   "51-9195.04",
+   "Glass Blowers, Molders, Benders, and Finishers",
+   2,
+   "11110000010000011100000001000000000000000"
+  ],
+  [
+   "17-2199.06",
+   "Microsystems Engineers",
+   -1,
+   "11111011111110100001101111110000000001000"
+  ],
+  [
+   "27-4021.00",
+   "Photographers",
+   -1,
+   "11111110011111111001000101110111111111101"
+  ],
+  [
+   "13-2031.00",
+   "Budget Analysts",
+   -1,
+   "11101011110110100001000111110000000001100"
+  ],
+  [
+   "43-4071.00",
+   "File Clerks",
+   2,
+   "10100011010100101001000101010000000000100"
+  ],
+  [
+   "35-3023.01",
+   "Baristas",
+   -1,
+   "11110100010000111100000001110111001000000"
+  ],
+  [
+   "17-3011.00",
+   "Architectural and Civil Drafters",
+   2,
+   "11101011111101100001100111110000000000000"
+  ],
+  [
+   "31-1122.00",
+   "Personal Care Aides",
+   1,
+   "11100001010000111000000101011000100000000"
+  ],
+  [
+   "49-3043.00",
+   "Rail Car Repairers",
+   -1,
+   "11110111111100111110010101010000001000000"
+  ],
+  [
+   "43-3041.00",
+   "Gambling Cage Workers",
+   -1,
+   "11100011010100000001000101110011000000100"
+  ],
+  [
+   "43-9061.00",
+   "Office Clerks, General",
+   3,
+   "11100011010101100001000101110000000000100"
+  ],
+  [
+   "31-2021.00",
+   "Physical Therapist Assistants",
+   -1,
+   "11110111111111111001000111111001111010000"
+  ],
+  [
+   "19-4012.00",
+   "Agricultural Technicians",
+   -1,
+   "11111111111111111111000111110000101011101"
+  ],
+  [
+   "43-4161.00",
+   "Human Resources Assistants, Except Payroll and Timekeeping",
+   0,
+   "11100111110111100001000111111010000000110"
+  ],
+  [
+   "27-2031.00",
+   "Dancers",
+   2,
+   "10100000001000110000000001010001000000000"
+  ],
+  [
+   "15-1211.01",
+   "Health Informatics Specialists",
+   3,
+   "11101111111111100001000111111110111111100"
+  ],
+  [
+   "17-2171.00",
+   "Petroleum Engineers",
+   -1,
+   "11101111111111100001000111110010110101001"
+  ],
+  [
+   "25-1071.00",
+   "Health Specialties Teachers, Postsecondary",
+   1,
+   "11111111111111110001000111111001111011000"
+  ],
+  [
+   "43-4081.00",
+   "Hotel, Motel, and Resort Desk Clerks",
+   -1,
+   "11100111110100100001000101111111111010100"
+  ],
+  [
+   "51-5113.00",
+   "Print Binding and Finishing Workers",
+   3,
+   "11111111011100111100010011010000101010000"
+  ],
+  [
+   "17-2161.00",
+   "Nuclear Engineers",
+   -1,
+   "11111111111101100001100111110000110001000"
+  ],
+  [
+   "53-7072.00",
+   "Pump Operators, Except Wellhead Pumpers",
+   -1,
+   "11111111111111111110111111011010001000001"
+  ],
+  [
+   "47-4071.00",
+   "Septic Tank Servicers and Sewer Pipe Cleaners",
+   -1,
+   "11110000010100111110010111110001000000000"
+  ],
+  [
+   "47-4091.00",
+   "Segmental Pavers",
+   3,
+   "11111011011101111110010011111111111110000"
+  ],
+  [
+   "41-3011.00",
+   "Advertising Sales Agents",
+   2,
+   "11100111011111100001000101110111000001100"
+  ],
+  [
+   "15-1299.03",
+   "Document Management Specialists",
+   1,
+   "11101111111111100001000111110110111111101"
+  ],
+  [
+   "35-3011.00",
+   "Bartenders",
+   0,
+   "11111101011101111000000101111111111110001"
+  ],
+  [
+   "25-1082.00",
+   "Library Science Teachers, Postsecondary",
+   3,
+   "10101111111110100001000111110000111111100"
+  ],
+  [
+   "51-8011.00",
+   "Nuclear Power Reactor Operators",
+   3,
+   "11111111110100100101000111010000111110100"
+  ],
+  [
+   "47-2011.00",
+   "Boilermakers",
+   0,
+   "11111111111111111110110101011010011100000"
+  ],
+  [
+   "47-4051.00",
+   "Highway Maintenance Workers",
+   -1,
+   "11110111111100110111000111111111111100100"
+  ],
+  [
+   "11-3031.01",
+   "Treasurers and Controllers",
+   -1,
+   "11101111111111100001000111110110111111111"
+  ],
+  [
+   "51-9082.00",
+   "Medical Appliance Technicians",
+   0,
+   "11111111111100111100000111011001101000000"
+  ],
+  [
+   "19-4043.00",
+   "Geological Technicians, Except Hydrologic Technicians",
+   -1,
+   "11111011110100111101000111010000000000000"
+  ],
+  [
+   "43-4111.00",
+   "Interviewers, Except Eligibility and Loan",
+   2,
+   "11100111111111100001000111111011111111110"
+  ],
+  [
+   "17-2141.00",
+   "Mechanical Engineers",
+   -1,
+   "11111110111110100001100101110000101001000"
+  ],
+  [
+   "53-2021.00",
+   "Air Traffic Controllers",
+   2,
+   "11101011111110100001000111110001001010000"
+  ],
+  [
+   "25-3011.00",
+   "Adult Basic Education, Adult Secondary Education, and English as a Second Language Instructors",
+   1,
+   "10100101011110100001000111010001001011000"
+  ],
+  [
+   "49-9092.00",
+   "Commercial Divers",
+   2,
+   "11111111011111111110010101111000111110000"
+  ],
+  [
+   "53-7064.00",
+   "Packers and Packagers, Hand",
+   -1,
+   "11111101110100111100010001011000111010000"
+  ],
+  [
+   "41-2021.00",
+   "Counter and Rental Clerks",
+   1,
+   "11110110011000100011000111111111001000000"
+  ],
+  [
+   "39-1022.00",
+   "First-Line Supervisors of Personal Service Workers",
+   -1,
+   "11110111011101100001000101111111111110111"
+  ],
+  [
+   "41-9041.00",
+   "Telemarketers",
+   -1,
+   "10100010010000000001000101110110000000000"
+  ],
+  [
+   "51-4022.00",
+   "Forging Machine Setters, Operators, and Tenders, Metal and Plastic",
+   -1,
+   "11110111011100111111010101010000001000000"
+  ],
+  [
+   "49-2094.00",
+   "Electrical and Electronics Repairers, Commercial and Industrial Equipment",
+   -1,
+   "11111111111110111101111111010000001010000"
+  ],
+  [
+   "43-9022.00",
+   "Word Processors and Typists",
+   1,
+   "10100011010100100001000101111011000000100"
+  ],
+  [
+   "51-8093.00",
+   "Petroleum Pump System Operators, Refinery Operators, and Gaugers",
+   1,
+   "11111111111100100101000111010000101010001"
+  ],
+  [
+   "17-2021.00",
+   "Agricultural Engineers",
+   3,
+   "11111111111111100001100111110001111111001"
+  ],
+  [
+   "37-3012.00",
+   "Pesticide Handlers, Sprayers, and Applicators, Vegetation",
+   -1,
+   "11111111011111111110010101110111001010000"
+  ],
+  [
+   "51-9162.00",
+   "Computer Numerically Controlled Tool Programmers",
+   -1,
+   "11111111111111101101110111010000111010000"
+  ],
+  [
+   "53-7031.00",
+   "Dredge Operators",
+   -1,
+   "11110001010100011110010011010000000000000"
+  ],
+  [
+   "49-9081.00",
+   "Wind Turbine Service Technicians",
+   1,
+   "11111111111111111111011111011000111110100"
+  ],
+  [
+   "35-3031.00",
+   "Waiters and Waitresses",
+   2,
+   "11110101010000011000000001011111101000000"
+  ],
+  [
+   "43-4171.00",
+   "Receptionists and Information Clerks",
+   -1,
+   "11100111010100100001000111111001000000100"
+  ],
+  [
+   "29-1128.00",
+   "Exercise Physiologists",
+   -1,
+   "11100011111111111001000111111101111111100"
+  ],
+  [
+   "51-2023.00",
+   "Electromechanical Equipment Assemblers",
+   3,
+   "11111111110100011100000101010000000000000"
+  ],
+  [
+   "51-9111.00",
+   "Packaging and Filling Machine Operators and Tenders",
+   -1,
+   "11111111111100111110000101001000101000000"
+  ],
+  [
+   "43-3031.00",
+   "Bookkeeping, Accounting, and Auditing Clerks",
+   -1,
+   "11100011110100100001000101110011000000100"
+  ],
+  [
+   "19-3011.00",
+   "Economists",
+   1,
+   "10101110111110100001000111110000001001000"
+  ],
+  [
+   "29-1181.00",
+   "Audiologists",
+   3,
+   "11111111111111101101001111111111111111111"
+  ],
+  [
+   "51-9032.00",
+   "Cutting and Slicing Machine Setters, Operators, and Tenders",
+   -1,
+   "11111111110000011110010101010010101111000"
+  ],
+  [
+   "25-1042.00",
+   "Biological Science Teachers, Postsecondary",
+   -1,
+   "11111111111111100001000111110000111111100"
+  ],
+  [
+   "17-2051.01",
+   "Transportation Engineers",
+   1,
+   "11111111111111100001100111110011111111101"
+  ],
+  [
+   "41-1012.00",
+   "First-Line Supervisors of Non-Retail Sales Workers",
+   -1,
+   "11100111111111100001000111110110111111110"
+  ],
+  [
+   "17-3029.01",
+   "Non-Destructive Testing Specialists",
+   -1,
+   "11111111110101111101000111110000001010000"
+  ],
+  [
+   "11-3051.03",
+   "Biofuels Production Managers",
+   3,
+   "11111111111111100101000111110010111111111"
+  ],
+  [
+   "49-9064.00",
+   "Watch and Clock Repairers",
+   -1,
+   "11111100111100101100110000000001000000001"
+  ],
+  [
+   "29-1229.05",
+   "Preventive Medicine Physicians",
+   -1,
+   "11101111111111100001000111111111111111101"
+  ],
+  [
+   "15-1254.00",
+   "Web Developers",
+   -1,
+   "10101111111111100001000111110000010001000"
+  ],
+  [
+   "27-1025.00",
+   "Interior Designers",
+   3,
+   "11111111111111100001100101110111111111101"
+  ],
+  [
+   "25-2051.00",
+   "Special Education Teachers, Preschool",
+   -1,
+   "11100011111111111001000111111011111010100"
+  ],
+  [
+   "45-3031.00",
+   "Fishing and Hunting Workers",
+   3,
+   "11110000010000111010010000000000000000000"
+  ],
+  [
+   "43-9031.00",
+   "Desktop Publishers",
+   0,
+   "11100110011111100001000111110000100000100"
+  ],
+  [
+   "31-2022.00",
+   "Physical Therapist Aides",
+   -1,
+   "11110111011101111001000111111001110000000"
+  ],
+  [
+   "35-9011.00",
+   "Dining Room and Cafeteria Attendants and Bartender Helpers",
+   -1,
+   "10100100010001100001000001011011111000000"
+  ],
+  [
+   "11-3051.04",
+   "Biomass Power Plant Managers",
+   3,
+   "11111111111111100101011101010010111110001"
+  ],
+  [
+   "27-1022.00",
+   "Fashion Designers",
+   3,
+   "11111111011111100001100111110111111111011"
+  ],
+  [
+   "35-9021.00",
+   "Dishwashers",
+   3,
+   "11111111010110111100010001011010110000000"
+  ],
+  [
+   "47-2043.00",
+   "Floor Sanders and Finishers",
+   -1,
+   "11111111011111111110010011110011101110001"
+  ],
+  [
+   "11-9131.00",
+   "Postmasters and Mail Superintendents",
+   1,
+   "11111111111111100001000111110111111111111"
+  ],
+  [
+   "17-3027.01",
+   "Automotive Engineering Technicians",
+   -1,
+   "11111011111101111111111111010000001000000"
+  ],
+  [
+   "11-3031.03",
+   "Investment Fund Managers",
+   -1,
+   "10101111111110100001000111110100011010000"
+  ],
+  [
+   "43-4061.00",
+   "Eligibility Interviewers, Government Programs",
+   0,
+   "11100011110101100001000111111011000000100"
+  ],
+  [
+   "35-2015.00",
+   "Cooks, Short Order",
+   -1,
+   "11110111011101111000000001000001110000000"
+  ],
+  [
+   "49-3092.00",
+   "Recreational Vehicle Service Technicians",
+   2,
+   "11111111111101111110011011110001001000000"
+  ],
+  [
+   "29-2052.00",
+   "Pharmacy Technicians",
+   -1,
+   "11111111110101100001000111111011101010000"
+  ],
+  [
+   "19-1031.00",
+   "Conservation Scientists",
+   -1,
+   "11111111111111111011000111110011111111101"
+  ],
+  [
+   "25-1124.00",
+   "Foreign Language and Literature Teachers, Postsecondary",
+   -1,
+   "10100100111111100001000011010001001011000"
+  ],
+  [
+   "19-1029.02",
+   "Molecular and Cellular Biologists",
+   -1,
+   "11111111111111100001000111110000011111101"
+  ],
+  [
+   "25-1125.00",
+   "History Teachers, Postsecondary",
+   -1,
+   "11100110111111100001000111110000001011000"
+  ],
+  [
+   "53-7062.04",
+   "Recycling and Reclamation Workers",
+   -1,
+   "11110110010001111110000001000000111110000"
+  ],
+  [
+   "25-1011.00",
+   "Business Teachers, Postsecondary",
+   -1,
+   "10100111111111100001000011110001001011000"
+  ],
+  [
+   "51-4122.00",
+   "Welding, Soldering, and Brazing Machine Setters, Operators, and Tenders",
+   3,
+   "11110111111100111110010001000000101000000"
+  ],
+  [
+   "29-1022.00",
+   "Oral and Maxillofacial Surgeons",
+   3,
+   "11111111111111110101000111111111111111111"
+  ],
+  [
+   "19-3051.00",
+   "Urban and Regional Planners",
+   0,
+   "11101111111111100001000111110111110111101"
+  ],
+  [
+   "25-1067.00",
+   "Sociology Teachers, Postsecondary",
+   -1,
+   "11100111111111100001000111110000001000000"
+  ],
+  [
+   "17-3026.01",
+   "Nanotechnology Engineering Technologists and Technicians",
+   -1,
+   "11111111111111100101011111110000001001000"
+  ],
+  [
+   "17-2199.10",
+   "Wind Energy Engineers",
+   -1,
+   "10101011111111100001100111110000110101000"
+  ],
+  [
+   "53-1042.00",
+   "First-Line Supervisors of Helpers, Laborers, and Material Movers, Hand",
+   -1,
+   "11110111111111111111000111010010111110000"
+  ],
+  [
+   "53-6011.00",
+   "Bridge and Lock Tenders",
+   2,
+   "11010011010100000100000101010001001010100"
+  ],
+  [
+   "47-5011.00",
+   "Derrick Operators, Oil and Gas",
+   1,
+   "11110000010000011110010101110000101010000"
+  ],
+  [
+   "19-2041.00",
+   "Environmental Scientists and Specialists, Including Health",
+   2,
+   "11111111111111100001000111110011000001000"
+  ],
+  [
+   "25-1111.00",
+   "Criminal Justice and Law Enforcement Teachers, Postsecondary",
+   -1,
+   "10100111111111100001000111110001001010100"
+  ],
+  [
+   "11-9051.00",
+   "Food Service Managers",
+   0,
+   "11110100010101111001000101110111111110101"
+  ],
+  [
+   "17-3026.00",
+   "Industrial Engineering Technologists and Technicians",
+   -1,
+   "11111111111111111101110101110000001000000"
+  ],
+  [
+   "29-2033.00",
+   "Nuclear Medicine Technologists",
+   2,
+   "11111111010101111101000111011001111000100"
+  ],
+  [
+   "51-9051.00",
+   "Furnace, Kiln, Oven, Drier, and Kettle Operators and Tenders",
+   0,
+   "11110111110100111110000101000000101000000"
+  ],
+  [
+   "11-9151.00",
+   "Social and Community Service Managers",
+   -1,
+   "11100111111111100001000111111011111111100"
+  ],
+  [
+   "51-2041.00",
+   "Structural Metal Fabricators and Fitters",
+   1,
+   "11110000010000011110110001000000000000000"
+  ],
+  [
+   "43-6014.00",
+   "Secretaries and Administrative Assistants, Except Legal, Medical, and Executive",
+   -1,
+   "11100011011101100001000101111000000000100"
+  ],
+  [
+   "53-7065.00",
+   "Stockers and Order Fillers",
+   -1,
+   "11100000010000111001000101010001000000000"
+  ],
+  [
+   "13-2072.00",
+   "Loan Officers",
+   3,
+   "11100111111101100001000111110111110000100"
+  ],
+  [
+   "15-2041.00",
+   "Statisticians",
+   -1,
+   "10101010111100100001000111110000011001000"
+  ],
+  [
+   "25-2057.00",
+   "Special Education Teachers, Middle School",
+   -1,
+   "11100111111111100001000111111011111110100"
+  ],
+  [
+   "47-5012.00",
+   "Rotary Drill Operators, Oil and Gas",
+   1,
+   "11111111011101111110010111011000111111110"
+  ],
+  [
+   "17-2081.00",
+   "Environmental Engineers",
+   0,
+   "11111111111111100001100111110011111111001"
+  ],
+  [
+   "37-1012.00",
+   "First-Line Supervisors of Landscaping, Lawn Service, and Groundskeeping Workers",
+   0,
+   "11111111011111111110111111110011111111111"
+  ],
+  [
+   "19-3032.00",
+   "Industrial-Organizational Psychologists",
+   -1,
+   "11101111111111100001000111110110111111011"
+  ],
+  [
+   "27-1021.00",
+   "Commercial and Industrial Designers",
+   3,
+   "11100011111100100001100101110000000001000"
+  ],
+  [
+   "43-9111.00",
+   "Statistical Assistants",
+   1,
+   "10101011110100100001000111110000110011100"
+  ],
+  [
+   "51-4052.00",
+   "Pourers and Casters, Metal",
+   -1,
+   "11111111111111111110010111000000001000000"
+  ],
+  [
+   "45-4022.00",
+   "Logging Equipment Operators",
+   2,
+   "11111101011110111110010001111000110111001"
+  ],
+  [
+   "37-2021.00",
+   "Pest Control Workers",
+   -1,
+   "11111111011111111010000101110111000000000"
+  ],
+  [
+   "17-3022.00",
+   "Civil Engineering Technologists and Technicians",
+   -1,
+   "11101011111101100001100111110010000001000"
+  ],
+  [
+   "19-2032.00",
+   "Materials Scientists",
+   -1,
+   "11111111111111100001000111110000111111000"
+  ],
+  [
+   "29-1161.00",
+   "Nurse Midwives",
+   1,
+   "11110111111111111001000111111011111111100"
+  ],
+  [
+   "33-2011.00",
+   "Firefighters",
+   -1,
+   "11111111111111111111010111111011111111001"
+  ],
+  [
+   "51-9195.00",
+   "Molders, Shapers, and Casters, Except Metal and Plastic",
+   2,
+   "11110111010100111100000101010000000000000"
+  ],
+  [
+   "21-1012.00",
+   "Educational, Guidance, and Career Counselors and Advisors",
+   0,
+   "11100111111111100001000111111011111111100"
+  ],
+  [
+   "51-9022.00",
+   "Grinding and Polishing Workers, Hand",
+   -1,
+   "11111111010101111100000101010000001000000"
+  ],
+  [
+   "39-3012.00",
+   "Gambling and Sports Book Writers and Runners",
+   3,
+   "11100010000100000000000001111001101000000"
+  ],
+  [
+   "43-2021.00",
+   "Telephone Operators",
+   -1,
+   "10000110110110000001000111011010010000000"
+  ],
+  [
+   "29-2081.00",
+   "Opticians, Dispensing",
+   -1,
+   "11111111111111101101000111111111111111111"
+  ],
+  [
+   "33-9031.00",
+   "Gambling Surveillance Officers and Gambling Investigators",
+   1,
+   "11111111111111100001000111110000101011100"
+  ],
+  [
+   "51-3093.00",
+   "Food Cooking Machine Operators and Tenders",
+   -1,
+   "11111111110100111100000111000000001000000"
+  ],
+  [
+   "41-3041.00",
+   "Travel Agents",
+   -1,
+   "10000110111100100001000111110111000000100"
+  ],
+  [
+   "25-1081.00",
+   "Education Teachers, Postsecondary",
+   3,
+   "11100111111111100001000111110000111111100"
+  ],
+  [
+   "13-1111.00",
+   "Management Analysts",
+   -1,
+   "11101111111111100001000111110110111111101"
+  ],
+  [
+   "13-1161.00",
+   "Market Research Analysts and Marketing Specialists",
+   -1,
+   "11101110111111100001000111110100110111101"
+  ],
+  [
+   "47-5041.00",
+   "Continuous Mining Machine Operators",
+   0,
+   "11110001110100111110011001000000111000000"
+  ],
+  [
+   "47-3011.00",
+   "Helpers--Brickmasons, Blockmasons, Stonemasons, and Tile and Marble Setters",
+   2,
+   "11111111011101111110100001000000111000000"
+  ],
+  [
+   "47-2121.00",
+   "Glaziers",
+   2,
+   "11111101011001111110000001100001000000000"
+  ],
+  [
+   "13-1032.00",
+   "Insurance Appraisers, Auto Damage",
+   -1,
+   "11111111111111100011000111111011001001101"
+  ],
+  [
+   "27-2023.00",
+   "Umpires, Referees, and Other Sports Officials",
+   0,
+   "10100101010100010000000111010010011010000"
+  ],
+  [
+   "27-4032.00",
+   "Film and Video Editors",
+   -1,
+   "11111111111111100001000111110101110000000"
+  ],
+  [
+   "43-5053.00",
+   "Postal Service Mail Sorters, Processors, and Processing Machine Operators",
+   -1,
+   "11100010000000011100000001010000000000000"
+  ],
+  [
+   "51-7021.00",
+   "Furniture Finishers",
+   -1,
+   "11111111011100111000000001010000101000000"
+  ],
+  [
+   "43-5061.00",
+   "Production, Planning, and Expediting Clerks",
+   -1,
+   "11100011111101100001000111010000100000100"
+  ],
+  [
+   "13-1022.00",
+   "Wholesale and Retail Buyers, Except Farm Products",
+   3,
+   "11101110111100100001000101110010000000101"
+  ],
+  [
+   "45-1011.00",
+   "First-Line Supervisors of Farming, Fishing, and Forestry Workers",
+   0,
+   "11111111110111111110010101110010111110001"
+  ],
+  [
+   "29-1229.03",
+   "Urologists",
+   -1,
+   "11101111111101100001000111111001000001000"
+  ],
+  [
+   "47-2131.00",
+   "Insulation Workers, Floor, Ceiling, and Wall",
+   1,
+   "11110001010000011110010001000000001000000"
+  ],
+  [
+   "49-3022.00",
+   "Automotive Glass Installers and Repairers",
+   0,
+   "10100000011100111010000001000001000000000"
+  ],
+  [
+   "13-1131.00",
+   "Fundraisers",
+   -1,
+   "10101111111111100001000111110111111111100"
+  ],
+  [
+   "13-1041.04",
+   "Government Property Inspectors and Investigators",
+   0,
+   "11111111111111110011000111110011110101100"
+  ],
+  [
+   "19-2042.00",
+   "Geoscientists, Except Hydrologists and Geographers",
+   2,
+   "11101111111111100001000111110000111111000"
+  ],
+  [
+   "11-3021.00",
+   "Computer and Information Systems Managers",
+   -1,
+   "11101111111111100001000111110110111111111"
+  ],
+  [
+   "43-5052.00",
+   "Postal Service Mail Carriers",
+   -1,
+   "10000000000000011010000000100001000000000"
+  ],
+  [
+   "53-4022.00",
+   "Railroad Brake, Signal, and Switch Operators and Locomotive Firers",
+   -1,
+   "11111011010100111110000111010000001000000"
+  ],
+  [
+   "29-1217.00",
+   "Neurologists",
+   0,
+   "11101111111111100001000111111011111111101"
+  ],
+  [
+   "27-1023.00",
+   "Floral Designers",
+   3,
+   "11101100001100111001000100000011000000101"
+  ],
+  [
+   "29-1216.00",
+   "General Internal Medicine Physicians",
+   0,
+   "11111111111111110001000111111001111001000"
+  ],
+  [
+   "39-3093.00",
+   "Locker Room, Coatroom, and Dressing Room Attendants",
+   -1,
+   "10100100000000010000000000010001000000000"
+  ],
+  [
+   "49-9021.00",
+   "Heating, Air Conditioning, and Refrigeration Mechanics and Installers",
+   -1,
+   "11111111111101111110011111110010101110000"
+  ],
+  [
+   "29-1141.01",
+   "Acute Care Nurses",
+   2,
+   "11100111111111111101000111011011111110110"
+  ],
+  [
+   "21-1094.00",
+   "Community Health Workers",
+   1,
+   "11111111111111111001000111111111111111101"
+  ],
+  [
+   "29-1229.02",
+   "Hospitalists",
+   -1,
+   "11101111111111100001000111111011111111101"
+  ],
+  [
+   "29-1291.00",
+   "Acupuncturists",
+   2,
+   "11110111111100111000000111111111101011101"
+  ],
+  [
+   "29-2034.00",
+   "Radiologic Technologists and Technicians",
+   2,
+   "11110101010100111101000111011001011010000"
+  ],
+  [
+   "21-1022.00",
+   "Healthcare Social Workers",
+   -1,
+   "11100111011111100001000111111011111011100"
+  ],
+  [
+   "11-3071.04",
+   "Supply Chain Managers",
+   -1,
+   "11101111111111100001000111110110111111011"
+  ],
+  [
+   "47-2021.00",
+   "Brickmasons and Blockmasons",
+   -1,
+   "11111111011111111110010011010000111110001"
+  ],
+  [
+   "49-9099.01",
+   "Geothermal Technicians",
+   2,
+   "11111111111111111111111111010000111010000"
+  ],
+  [
+   "47-5071.00",
+   "Roustabouts, Oil and Gas",
+   0,
+   "11111011010000011110000001010000000000000"
+  ],
+  [
+   "25-1052.00",
+   "Chemistry Teachers, Postsecondary",
+   -1,
+   "10100111111111100001000111110000111111100"
+  ],
+  [
+   "51-9161.00",
+   "Computer Numerically Controlled Tool Operators",
+   -1,
+   "11111111111100111111111111010000001000000"
+  ],
+  [
+   "51-2061.00",
+   "Timing Device Assemblers and Adjusters",
+   -1,
+   "11110100111100101100010001010000000000000"
+  ],
+  [
+   "49-9096.00",
+   "Riggers",
+   2,
+   "11111111110100111100110101010000011000000"
+  ],
+  [
+   "11-1011.03",
+   "Chief Sustainability Officers",
+   -1,
+   "11101111111111100001000111110111111111111"
+  ],
+  [
+   "37-1011.00",
+   "First-Line Supervisors of Housekeeping and Janitorial Workers",
+   0,
+   "11111111111111111101001111011111111111111"
+  ],
+  [
+   "29-1141.02",
+   "Advanced Practice Psychiatric Nurses",
+   2,
+   "11100111111111100001000111111011111111100"
+  ],
+  [
+   "43-3051.00",
+   "Payroll and Timekeeping Clerks",
+   2,
+   "10100011110100100001000111010000000000100"
+  ],
+  [
+   "13-2011.00",
+   "Accountants and Auditors",
+   1,
+   "11100111111111100001000111110010111111101"
+  ],
+  [
+   "25-1066.00",
+   "Psychology Teachers, Postsecondary",
+   -1,
+   "11100111111111100001000111111011111111100"
+  ],
+  [
+   "33-3031.00",
+   "Fish and Game Wardens",
+   -1,
+   "11111111111111111011000111111111101010100"
+  ],
+  [
+   "19-4012.01",
+   "Precision Agriculture Technicians",
+   -1,
+   "11111110111101100011001111110100001001000"
+  ],
+  [
+   "15-1241.00",
+   "Computer Network Architects",
+   0,
+   "11101111111110100001100111110010111111000"
+  ],
+  [
+   "39-4021.00",
+   "Funeral Attendants",
+   2,
+   "11111111111111111111000111111011111111101"
+  ],
+  [
+   "47-2031.00",
+   "Carpenters",
+   -1,
+   "11111111111101111110110111110010111110000"
+  ]
+ ]
+}

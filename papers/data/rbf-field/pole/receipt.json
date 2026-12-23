@@ -1,0 +1,30 @@
+{
+  "service": "Cloudflare Workers AI",
+  "model": "@cf/baai/bge-m3",
+  "pooling": "cls",
+  "encoding": "float32-le",
+  "shape": [
+    16,
+    1024
+  ],
+  "sha256": "f39d3211333e2dcd4762ee7a494e540042b811d99be872cc190321863feb0d9f",
+  "inputs_sha256": "da73b81e9f4b75c9f89451ca9c1cee5394b3c8644621f4be850b871750f461f2",
+  "order": [
+    "authorship",
+    "publication",
+    "media",
+    "parts",
+    "schedule",
+    "program",
+    "contact",
+    "membership",
+    "premises",
+    "geography",
+    "financial",
+    "employment",
+    "service",
+    "transaction",
+    "participants",
+    "evaluation"
+  ]
+}

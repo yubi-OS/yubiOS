@@ -6,10 +6,12 @@
 ## PART I — Lensing findings (consolidated)
 
 ### F1. The Möbius chart is already a lens (exact, not metaphor)
-φθ ∈ PSL(2,ℂ) with index profile n(z) = |φθ′(z)| is Leonhardt's optical conformal mapping (Science 312:1777, 2006; lens designs: Schmiele et al., PRA 81:033837, 2010). Every run to date freezes φθ at identity: the framework has been carrying an **unpowered lens**. Refining φθ = lens design in the literal optical sense.
+φθ ∈ PSL(2,ℂ) with index profile n(z) = |φθ′(z)| is Leonhardt's optical conformal mapping (Science 312:1777, 2006; lens designs: Schmiele et al., PRA 81:033837, 2010). The runs summarized here on August 13 used the identity chart, an **unpowered lens**. Refining φθ = lens design in the literal optical sense.
+
+**Later evidence.** [Paper III’s August 22 addendum](curved-corpus-unified-2026-08-22-v2.tex#L241-L258) optimized all six parameters for a spectral objective. [Paper IV](dimensional-focal-point-2026-11-10.tex#L166-L185) varied a single planar scale for packing. [Paper V](conserved-occupancy-2026-11-25.tex#L73-L79) moved the dilation to the full embedding sphere. [Q31](data/rbf-field/switch/REPORT.md#where-the-maps-belong) separates those uses and tests whether that last lens predicts which changes of class to accept. Its extra feature gave no gain in final accuracy over the adaptive gate.
 
 ### F2. The atom is a ray tracer (exact)
-The geodesic-only criterion is discrete Fermat's principle; the Φ(k) ladder is the eikonal S on coverage shells; Δ ≥ 0 = rays never move backward in optical path length. Snell's law is the corner condition of the same variational problem at an index discontinuity (Kalaba & Ueno 1974; Tyc 1997).
+The geodesic-only criterion is discrete Fermat's principle; the Φ(k) ladder is the eikonal S on coverage shells; Δ ≥ 0 = rays never move backward in optical path length. Snell's law is the corner condition of the same variational problem at an index discontinuity (Brandstatter 1974; Shen, Zhang, Wang and Zhu 1997).
 
 ### F3. The null is the vacuum; the residual is the deflection (rigorous backing)
 Null standardization = measuring deflection against the unlensed background, as in gravitational lensing. Lyu & Mukherjee (arXiv:2407.14942) prove fixed-margin random matrices converge to a tilted-iid ensemble with a variance profile (MP at constant margins), giving the curveball "medium" an analytic spectrum. The paper's 98%-marginal result is that medium; ΔV₂ = +0.0144 at z = +12.3 is the deflection angle. Standardization is a statistical equivalence principle: locally, coordinates always exist in which the medium is flat; what survives (ΔV₂z, directional Hodge statements, Parseval shares vs null) is curvature. **Update 2026-08-22:** the canonicity of this null is now partly machine-checked (Lean §§8–9) and executably verified (CLAIM 6) — see the status section at the end. **Update 2026-08-24:** uniqueness is now proved outright (Lean §10, `stationary_unique_uniform`): uniform is THE stationary law on an irreducible fibre.
@@ -100,7 +102,7 @@ Riemannian Langevin on S²: dX = −∇_g Φ(X) dt + √(2T) dB_{S²}, stationar
 - T is a knob of designed dynamics, not an observable of the corpus (paper's own rule; applies verbatim to diffusion time t).
 
 ## Load-bearing sources
-Part I: Leonhardt Science 312:1777 (2006); Schmiele et al. PRA 81:033837 (2010); Kalaba & Ueno JOSA 64:317 (1974); Tyc JOSA A 14:2850 (1997); Rao (1945); Čencov uniqueness; Efron Ann. Stat. 3:1189 (1975); Marchenko–Pastur (1967); Lyu & Mukherjee arXiv:2407.14942; Dasgupta & Gupta JL (2003); Zhang effective dimension (NeurIPS 2002 / NC 2005); Ambrosio–Gigli–Savaré OT; lensing SBI: arXiv:2501.08524, arXiv:2309.16063.
+Part I: Leonhardt Science 312:1777 (2006); Schmiele et al. PRA 81:033837 (2010); Brandstatter JOSA 64:317 (1974); Shen, Zhang, Wang and Zhu JOSA A 14:2850 (1997); Rao (1945); Čencov uniqueness; Efron Ann. Stat. 3:1189 (1975); Marchenko–Pastur (1967); Lyu & Mukherjee arXiv:2407.14942; Dasgupta & Gupta JL (2003); Zhang effective dimension (NeurIPS 2002 / NC 2005); Ambrosio and Gigli (2013) OT guide; lensing SBI: arXiv:2501.08524, arXiv:2309.16063.
 Part II: Shoemake, SIGGRAPH 1985 (slerp); White, arXiv:1609.04468 (spherical latent interpolation); De Bortoli et al., Riemannian Score-Based Generative Modelling, NeurIPS 2022; Huang et al., Riemannian Diffusion Models, NeurIPS 2022; Scaling Riemannian Diffusion Models, NeurIPS 2023 (exact heat kernels on symmetric spaces); standard S² heat kernel via Legendre expansion; von Mises–Fisher family; Schrödinger bridge ↔ entropic OT (Léonard survey; De Bortoli et al. Diffusion Schrödinger Bridge, NeurIPS 2021).
 
 ---
@@ -190,3 +192,9 @@ Paper V carries the angular and binary spectra into a held-out recognition exper
 ### Paper V field instrument — handwritten and spoken digits
 
 The [multimodal occupancy instrument](../tools/multimodal-occupancy/README.md) evaluates 480 public observations from UCI Optdigits and FSDD using Cloudflare BGE-M3. The [field report](data/multimodal-digits/STUDY.md) compares four held-out recognition directions, fixed-scale packing, class amounts and signed Walsh degrees against raw measurement baselines.
+
+## The data flow, formalized, and where an RBF kernel belongs (2026-11-30)
+
+[Data flow through Q38](data/rbf-field/DATAFLOW.md) · [RBF mathematics](data/rbf-field/RBF.md) · [Live results](data/rbf-field/README.md) · [Instrument](../tools/rbf-field/README.md)
+
+Every stage of Papers I–V, from source text to verdict, as a typed map with its code and production route. Paper V's Gibbs weight is already a chordal Gaussian RBF at $\gamma=1/(2\tau)$, and its bandwidth is the README's heat time at $t=1/(2\kappa)$. Three live Cloudflare BGE-M3 banks (PR #340's Schema.org manifest, 165 Onto-Explorer terms and all 658 eligible Schema.org 30.1 types), embedded and measured in the Cloudflare sandbox without storing vectors, show three things. The kernel atom delta reproduces every chordal atom decision while the distributional (MMD) delta does not compose. The data recognize Schema.org's hierarchy to depth 3, best through a lensed RBF average-linkage tree, and held-out types are placed under their true ancestors well above chance (centroid scorer: 81%, 73% and 88% at levels 1–3). The lens amplifies vocabulary register more than shared meaning.

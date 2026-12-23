@@ -1,0 +1,202 @@
+{
+  "workbook_sha256": "1b9ab85ffff60a9a80b21f418baff065abf2a29a346902102ab6164dd7e9fceb",
+  "rungs": 70,
+  "sheets": {
+    "Set 1": {
+      "rows": 10,
+      "constant_A": null,
+      "constant_B_over_A": "8",
+      "B": [
+        "1/4",
+        "1/2",
+        "1",
+        "2",
+        "4",
+        "8",
+        "24",
+        "48",
+        "104",
+        "384"
+      ]
+    },
+    "Set 2": {
+      "rows": 12,
+      "constant_A": null,
+      "constant_B_over_A": "24",
+      "B": [
+        "1/4",
+        "1/2",
+        "1",
+        "2",
+        "4",
+        "8",
+        "16",
+        "24",
+        "48",
+        "96",
+        "192",
+        "384"
+      ]
+    },
+    "Set 3": {
+      "rows": 10,
+      "constant_A": null,
+      "constant_B_over_A": "12",
+      "B": [
+        "1/4",
+        "1/2",
+        "1",
+        "2",
+        "6",
+        "12",
+        "24",
+        "64",
+        "192",
+        "384"
+      ]
+    },
+    "Set 4": {
+      "rows": 10,
+      "constant_A": "8",
+      "constant_B_over_A": null,
+      "B": [
+        "1/4",
+        "1/2",
+        "1",
+        "2",
+        "4",
+        "8",
+        "24",
+        "48",
+        "104",
+        "384"
+      ]
+    },
+    "Set 5": {
+      "rows": 12,
+      "constant_A": "24",
+      "constant_B_over_A": null,
+      "B": [
+        "1/4",
+        "1/2",
+        "1",
+        "2",
+        "4",
+        "8",
+        "16",
+        "24",
+        "48",
+        "96",
+        "192",
+        "384"
+      ]
+    },
+    "Set 6": {
+      "rows": 10,
+      "constant_A": "12",
+      "constant_B_over_A": null,
+      "B": [
+        "1/4",
+        "1/2",
+        "1",
+        "2",
+        "6",
+        "12",
+        "24",
+        "64",
+        "192",
+        "384"
+      ]
+    },
+    "Set 7": {
+      "rows": 6,
+      "constant_A": null,
+      "constant_B_over_A": "4",
+      "B": [
+        "1/8",
+        "1/4",
+        "1/2",
+        "1",
+        "2",
+        "4"
+      ]
+    }
+  },
+  "cached_values_checked": 350,
+  "rounded_inputs": [
+    {
+      "cell": "Set 3!A9",
+      "stored": "533333333333333/100000000000000",
+      "intended": "16/3",
+      "literal_ratio": "6400000000000000/533333333333333",
+      "absolute_ratio_error": 7.500000000000004e-15
+    }
+  ],
+  "paired_B_schedules": [
+    true,
+    true,
+    true
+  ],
+  "swapped_pair_scale_balance": [
+    [
+      3.0,
+      3.0
+    ],
+    [
+      3.0,
+      -3.0
+    ]
+  ],
+  "verified_doubling_transitions": 5,
+  "distinct_B": 17,
+  "views": {
+    "B_only": {
+      "distinct": 17,
+      "colliding_keys": 16,
+      "mixed_sign_keys": 10,
+      "mixed_sheet_keys": 16,
+      "packing_at_one": 11,
+      "held_B_out_correct_sign": 50,
+      "held_B_out_correct_sheet": 6
+    },
+    "scale": {
+      "distinct": 51,
+      "colliding_keys": 16,
+      "mixed_sign_keys": 11,
+      "mixed_sheet_keys": 16,
+      "packing_at_one": 21,
+      "held_B_out_correct_sign": 42,
+      "held_B_out_correct_sheet": 1
+    },
+    "balance": {
+      "distinct": 25,
+      "colliding_keys": 12,
+      "mixed_sign_keys": 0,
+      "mixed_sheet_keys": 10,
+      "packing_at_one": 11,
+      "held_B_out_correct_sign": 70,
+      "held_B_out_correct_sheet": 33
+    },
+    "scale_and_balance": {
+      "distinct": 70,
+      "colliding_keys": 0,
+      "mixed_sign_keys": 0,
+      "mixed_sheet_keys": 0,
+      "packing_at_one": 44,
+      "held_B_out_correct_sign": 64,
+      "held_B_out_correct_sheet": 24
+    },
+    "original_log_axes": {
+      "distinct": 70,
+      "colliding_keys": 0,
+      "mixed_sign_keys": 0,
+      "mixed_sheet_keys": 0,
+      "packing_at_one": 44,
+      "held_B_out_correct_sign": 64,
+      "held_B_out_correct_sheet": 24
+    }
+  },
+  "known_sheet_and_B_recovered_A": 70,
+  "max_relative_inverse_error": 2.220446049250313e-16,
+  "raw_unique_pairs": 70
+}

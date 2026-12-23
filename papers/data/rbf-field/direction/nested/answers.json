@@ -1,0 +1,948 @@
+{
+  "N001": {
+    "family": "CreativeWork",
+    "yes": [
+      "authorship",
+      "publication",
+      "evaluation"
+    ]
+  },
+  "N002": {
+    "family": "CreativeWork",
+    "yes": [
+      "authorship",
+      "publication",
+      "evaluation"
+    ]
+  },
+  "N003": {
+    "family": "CreativeWork",
+    "yes": [
+      "authorship",
+      "publication",
+      "evaluation"
+    ]
+  },
+  "N004": {
+    "family": "CreativeWork",
+    "yes": [
+      "authorship",
+      "publication",
+      "evaluation"
+    ]
+  },
+  "N005": {
+    "family": "CreativeWork",
+    "yes": [
+      "authorship",
+      "publication",
+      "parts",
+      "transaction",
+      "evaluation"
+    ]
+  },
+  "N006": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N007": {
+    "family": "CreativeWork",
+    "yes": [
+      "media",
+      "transaction"
+    ]
+  },
+  "N008": {
+    "family": "CreativeWork",
+    "yes": [
+      "media",
+      "transaction"
+    ]
+  },
+  "N009": {
+    "family": "CreativeWork",
+    "yes": [
+      "media"
+    ]
+  },
+  "N010": {
+    "family": "CreativeWork",
+    "yes": [
+      "media"
+    ]
+  },
+  "N011": {
+    "family": "CreativeWork",
+    "yes": [
+      "media"
+    ]
+  },
+  "N012": {
+    "family": "CreativeWork",
+    "yes": [
+      "media"
+    ]
+  },
+  "N013": {
+    "family": "CreativeWork",
+    "yes": [
+      "media"
+    ]
+  },
+  "N014": {
+    "family": "CreativeWork",
+    "yes": [
+      "media"
+    ]
+  },
+  "N015": {
+    "family": "CreativeWork",
+    "yes": [
+      "publication"
+    ]
+  },
+  "N016": {
+    "family": "CreativeWork",
+    "yes": [
+      "publication"
+    ]
+  },
+  "N017": {
+    "family": "CreativeWork",
+    "yes": [
+      "media"
+    ]
+  },
+  "N018": {
+    "family": "CreativeWork",
+    "yes": [
+      "media"
+    ]
+  },
+  "N019": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N020": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N021": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N022": {
+    "family": "Place",
+    "yes": [
+      "premises"
+    ]
+  },
+  "N023": {
+    "family": "Intangible",
+    "yes": [
+      "transaction"
+    ]
+  },
+  "N024": {
+    "family": "Event",
+    "yes": [
+      "schedule",
+      "program"
+    ]
+  },
+  "N025": {
+    "family": "Organization",
+    "yes": [
+      "geography"
+    ]
+  },
+  "N026": {
+    "family": "Organization",
+    "yes": [
+      "contact",
+      "premises"
+    ]
+  },
+  "N027": {
+    "family": "Place",
+    "yes": [
+      "premises"
+    ]
+  },
+  "N028": {
+    "family": "CreativeWork",
+    "yes": [
+      "authorship"
+    ]
+  },
+  "N029": {
+    "family": "Organization",
+    "yes": [
+      "contact",
+      "premises"
+    ]
+  },
+  "N030": {
+    "family": "Organization",
+    "yes": [
+      "contact",
+      "membership",
+      "premises"
+    ]
+  },
+  "N031": {
+    "family": "Event",
+    "yes": [
+      "schedule",
+      "program",
+      "transaction"
+    ]
+  },
+  "N032": {
+    "family": "Place",
+    "yes": [
+      "premises"
+    ]
+  },
+  "N033": {
+    "family": "Intangible",
+    "yes": [
+      "financial",
+      "transaction"
+    ]
+  },
+  "N034": {
+    "family": "Intangible",
+    "yes": [
+      "financial",
+      "transaction"
+    ]
+  },
+  "N035": {
+    "family": "Event",
+    "yes": [
+      "schedule",
+      "program",
+      "transaction"
+    ]
+  },
+  "N036": {
+    "family": "CreativeWork",
+    "yes": [
+      "publication"
+    ]
+  },
+  "N037": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N038": {
+    "family": "CreativeWork",
+    "yes": []
+  },
+  "N039": {
+    "family": "CreativeWork",
+    "yes": []
+  },
+  "N040": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N041": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N042": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N043": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N044": {
+    "family": "CreativeWork",
+    "yes": [
+      "parts"
+    ]
+  },
+  "N045": {
+    "family": "CreativeWork",
+    "yes": [
+      "parts"
+    ]
+  },
+  "N046": {
+    "family": "CreativeWork",
+    "yes": [
+      "parts"
+    ]
+  },
+  "N047": {
+    "family": "CreativeWork",
+    "yes": [
+      "evaluation"
+    ]
+  },
+  "N048": {
+    "family": "CreativeWork",
+    "yes": [
+      "evaluation"
+    ]
+  },
+  "N049": {
+    "family": "Place",
+    "yes": [
+      "program"
+    ]
+  },
+  "N050": {
+    "family": "Intangible",
+    "yes": [
+      "service"
+    ]
+  },
+  "N051": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N052": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N053": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N054": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N055": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N056": {
+    "family": "CreativeWork",
+    "yes": []
+  },
+  "N057": {
+    "family": "CreativeWork",
+    "yes": []
+  },
+  "N058": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N059": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N060": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N061": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N062": {
+    "family": "Organization",
+    "yes": [
+      "contact"
+    ]
+  },
+  "N063": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N064": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N065": {
+    "family": "Intangible",
+    "yes": [
+      "financial"
+    ]
+  },
+  "N066": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N067": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N068": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N069": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N070": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N071": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N072": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N073": {
+    "family": "Organization",
+    "yes": []
+  },
+  "N074": {
+    "family": "Organization",
+    "yes": [
+      "membership"
+    ]
+  },
+  "N075": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N076": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N077": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N078": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N079": {
+    "family": "Event",
+    "yes": [
+      "schedule",
+      "program",
+      "transaction"
+    ]
+  },
+  "N080": {
+    "family": "Event",
+    "yes": [
+      "schedule",
+      "program"
+    ]
+  },
+  "N081": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N082": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N083": {
+    "family": "CreativeWork",
+    "yes": [
+      "authorship",
+      "publication"
+    ]
+  },
+  "N084": {
+    "family": "CreativeWork",
+    "yes": []
+  },
+  "N085": {
+    "family": "CreativeWork",
+    "yes": [
+      "authorship",
+      "publication",
+      "parts"
+    ]
+  },
+  "N086": {
+    "family": "CreativeWork",
+    "yes": [
+      "authorship",
+      "publication"
+    ]
+  },
+  "N087": {
+    "family": "CreativeWork",
+    "yes": [
+      "authorship",
+      "publication",
+      "parts"
+    ]
+  },
+  "N088": {
+    "family": "CreativeWork",
+    "yes": [
+      "authorship",
+      "publication",
+      "evaluation"
+    ]
+  },
+  "N089": {
+    "family": "CreativeWork",
+    "yes": [
+      "authorship",
+      "publication",
+      "evaluation"
+    ]
+  },
+  "N090": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N091": {
+    "family": "Intangible",
+    "yes": [
+      "financial"
+    ]
+  },
+  "N092": {
+    "family": "Intangible",
+    "yes": [
+      "financial"
+    ]
+  },
+  "N093": {
+    "family": "Intangible",
+    "yes": [
+      "financial",
+      "service"
+    ]
+  },
+  "N094": {
+    "family": "Intangible",
+    "yes": [
+      "financial",
+      "transaction"
+    ]
+  },
+  "N095": {
+    "family": "Intangible",
+    "yes": [
+      "financial",
+      "transaction"
+    ]
+  },
+  "N096": {
+    "family": "Intangible",
+    "yes": [
+      "financial",
+      "transaction"
+    ]
+  },
+  "N097": {
+    "family": "Intangible",
+    "yes": [
+      "service"
+    ]
+  },
+  "N098": {
+    "family": "Intangible",
+    "yes": [
+      "financial",
+      "transaction"
+    ]
+  },
+  "N099": {
+    "family": "Intangible",
+    "yes": [
+      "financial",
+      "service"
+    ]
+  },
+  "N100": {
+    "family": "Intangible",
+    "yes": [
+      "financial",
+      "service"
+    ]
+  },
+  "N101": {
+    "family": "Intangible",
+    "yes": [
+      "financial",
+      "service"
+    ]
+  },
+  "N102": {
+    "family": "CreativeWork",
+    "yes": []
+  },
+  "N103": {
+    "family": "CreativeWork",
+    "yes": []
+  },
+  "N104": {
+    "family": "CreativeWork",
+    "yes": []
+  },
+  "N105": {
+    "family": "Intangible",
+    "yes": [
+      "transaction"
+    ]
+  },
+  "N106": {
+    "family": "Intangible",
+    "yes": [
+      "transaction"
+    ]
+  },
+  "N107": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N108": {
+    "family": "CreativeWork",
+    "yes": [
+      "media"
+    ]
+  },
+  "N109": {
+    "family": "Intangible",
+    "yes": [
+      "transaction"
+    ]
+  },
+  "N110": {
+    "family": "CreativeWork",
+    "yes": [
+      "transaction"
+    ]
+  },
+  "N111": {
+    "family": "Intangible",
+    "yes": [
+      "transaction"
+    ]
+  },
+  "N112": {
+    "family": "CreativeWork",
+    "yes": [
+      "transaction"
+    ]
+  },
+  "N113": {
+    "family": "Intangible",
+    "yes": [
+      "transaction"
+    ]
+  },
+  "N114": {
+    "family": "CreativeWork",
+    "yes": [
+      "transaction"
+    ]
+  },
+  "N115": {
+    "family": "CreativeWork",
+    "yes": [
+      "transaction"
+    ]
+  },
+  "N116": {
+    "family": "CreativeWork",
+    "yes": []
+  },
+  "N117": {
+    "family": "Organization",
+    "yes": []
+  },
+  "N118": {
+    "family": "CreativeWork",
+    "yes": [
+      "authorship",
+      "parts"
+    ]
+  },
+  "N119": {
+    "family": "CreativeWork",
+    "yes": [
+      "authorship",
+      "media",
+      "parts"
+    ]
+  },
+  "N120": {
+    "family": "CreativeWork",
+    "yes": [
+      "authorship",
+      "parts"
+    ]
+  },
+  "N121": {
+    "family": "CreativeWork",
+    "yes": [
+      "authorship",
+      "publication"
+    ]
+  },
+  "N122": {
+    "family": "CreativeWork",
+    "yes": [
+      "publication",
+      "media"
+    ]
+  },
+  "N123": {
+    "family": "CreativeWork",
+    "yes": [
+      "publication",
+      "media"
+    ]
+  },
+  "N124": {
+    "family": "CreativeWork",
+    "yes": [
+      "authorship"
+    ]
+  },
+  "N125": {
+    "family": "CreativeWork",
+    "yes": [
+      "publication",
+      "parts"
+    ]
+  },
+  "N126": {
+    "family": "CreativeWork",
+    "yes": [
+      "publication"
+    ]
+  },
+  "N127": {
+    "family": "CreativeWork",
+    "yes": [
+      "publication"
+    ]
+  },
+  "N128": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N129": {
+    "family": "CreativeWork",
+    "yes": [
+      "publication"
+    ]
+  },
+  "N130": {
+    "family": "Organization",
+    "yes": [
+      "membership"
+    ]
+  },
+  "N131": {
+    "family": "Intangible",
+    "yes": [
+      "contact"
+    ]
+  },
+  "N132": {
+    "family": "Organization",
+    "yes": [
+      "membership",
+      "premises"
+    ]
+  },
+  "N133": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N134": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N135": {
+    "family": "Place",
+    "yes": [
+      "premises",
+      "geography"
+    ]
+  },
+  "N136": {
+    "family": "Event",
+    "yes": [
+      "parts",
+      "schedule"
+    ]
+  },
+  "N137": {
+    "family": "Event",
+    "yes": [
+      "schedule",
+      "program"
+    ]
+  },
+  "N138": {
+    "family": "CreativeWork",
+    "yes": [
+      "media"
+    ]
+  },
+  "N139": {
+    "family": "Organization",
+    "yes": [
+      "membership"
+    ]
+  },
+  "N140": {
+    "family": "CreativeWork",
+    "yes": []
+  },
+  "N141": {
+    "family": "CreativeWork",
+    "yes": [
+      "publication",
+      "media"
+    ]
+  },
+  "N142": {
+    "family": "CreativeWork",
+    "yes": [
+      "publication",
+      "media"
+    ]
+  },
+  "N143": {
+    "family": "CreativeWork",
+    "yes": [
+      "authorship",
+      "parts"
+    ]
+  },
+  "N144": {
+    "family": "CreativeWork",
+    "yes": [
+      "authorship",
+      "parts"
+    ]
+  },
+  "N145": {
+    "family": "CreativeWork",
+    "yes": [
+      "authorship"
+    ]
+  },
+  "N146": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N147": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N148": {
+    "family": "CreativeWork",
+    "yes": []
+  },
+  "N149": {
+    "family": "CreativeWork",
+    "yes": []
+  },
+  "N150": {
+    "family": "CreativeWork",
+    "yes": []
+  },
+  "N151": {
+    "family": "CreativeWork",
+    "yes": []
+  },
+  "N152": {
+    "family": "CreativeWork",
+    "yes": []
+  },
+  "N153": {
+    "family": "CreativeWork",
+    "yes": []
+  },
+  "N154": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N155": {
+    "family": "Place",
+    "yes": [
+      "premises"
+    ]
+  },
+  "N156": {
+    "family": "Organization",
+    "yes": []
+  },
+  "N157": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N158": {
+    "family": "Intangible",
+    "yes": [
+      "financial"
+    ]
+  },
+  "N159": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N160": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N161": {
+    "family": "CreativeWork",
+    "yes": []
+  },
+  "N162": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N163": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N164": {
+    "family": "Intangible",
+    "yes": [
+      "evaluation"
+    ]
+  },
+  "N165": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N166": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N167": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N168": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N169": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N170": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N171": {
+    "family": "Intangible",
+    "yes": []
+  },
+  "N172": {
+    "family": "Intangible",
+    "yes": []
+  }
+}

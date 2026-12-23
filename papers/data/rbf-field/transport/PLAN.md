@@ -1,0 +1,19 @@
+# Q44 · Transport through text
+
+Lock before new embeddings and scoring. Base 9ed5fd94. Q43's results motivate a direct residual route. Preserve the measured evidence even when another layer changes its sign. A latent bypass alone is insufficient. Only the emitted text may cross the final embedding boundary.
+
+## Prospective test
+
+Author 48 previously unused phrases, four new roster names, twelve known actions and both assignments (96 statements). Group reversals and paraphrases by action. Freeze the forms before requesting BGE-M3 CLS, 1,024 coordinates. Reuse the Q41 training patterns, development set, Q39D weights and Q43 probe construction. Hold new outcomes outside fitting and selection. Recheck the earlier Q43 panel separately. No production changes.
+
+* At S0–S3 record provenance, fit only on references and keep the full vector. Report focus cuts and low-dimensional views as diagnostics. At S4–S11 use the native and powered lens, normalized reference mass, signed reciprocal and Walsh slots of the frozen reader. Track signed response to exchanging the two neutral-marker bindings. Control the correction using the covariance response in the matched chart. Preserve the action and unordered names separately. Restrict the correction to the learned direction at the two decoder writes. Include erased, reversed, random-direction, no-control and no-write interventions.
+* At S12–S14 combine the early memory and Q41 source orientation estimates with the decoder through that restricted write. Use a typed copy of the observed identities and a controlled renderer. No supplied answer, opposite case or verified role enters. Preserve the direct and combined source baselines. Repeat the learned Q41 half-budget request ranking and show pooled-only and always-source costs.
+* At S15 compare plain active text with the best of a fixed set of equivalent renderings. Rank by recovery of the proposed triple under the frozen Q41 pooled reader, without a gold lookup. Separately evaluate another decoder (nearest active anchor) never used to choose wording and an arm excluding the active anchor string. Repeat Cloudflare encoding of locked selections. Only the new vector, common roster bank and fixed reader are allowed at readback. Templates intentionally discard other details.
+
+Primary endpoint is the number of fresh statements correct both as a decoded ordered triple and after pooled readback. Compare full transport to unpatched Q43 D with active text and to Q41 combined with active text. Require a positive lower paired 95% interval on both contrasts for a superiority claim. Report Q41 combined and direct memory with the same wording search to isolate selection. Report exact text semantics, returned hits including lucky repairs, both orders, collateral losses, syntax choices and resource counts. Intervals resample the twelve action blocks 9,999 times. Report ties as abstentions.
+
+## Open text stress test
+
+On the familiar 404/254 Schema split, generate new free text with an intervention restricted to reference-fitted family directions in Q39D. Use the unmodified D, E and patched D as candidates for selective transport. Compare on identical archived or fresh BGE-M3 returns. The selector may compare each candidate to the original vector and its reference field, with no held-out family, definition text or term lookup. Report accuracy and preservation of initially correct native centroid classifications, cosine, token F1, signed feature survival, copy rate and explicit harms. Test direct and selected outputs separately. No family agreement, surface overlap or template license establishes unrestricted factual recovery.
+
+Publish input receipts, code and predictions before outcome joins. Preserve negative results. Hindsight over candidates is diagnostic only. The deployment criterion requires evidence beyond these controlled synthetic and reused panels.

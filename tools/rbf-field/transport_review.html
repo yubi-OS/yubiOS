@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q44 · What survives the return trip?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ed;color:#173734;font:16px/1.55 system-ui,sans-serif}
+header{background:#103d3b;color:#f6f4ed;padding:42px 0}main,header>div{width:min(94%,980px);margin:auto}
+h1,h2,h3,blockquote{font:normal clamp(32px,5vw,58px)/1.1 Georgia,serif;margin:10px 0 18px}h2{font-size:32px}h3,blockquote{font-size:23px}
+small,label{display:block;font-weight:650;font-size:12px;text-transform:uppercase;letter-spacing:1.3px}
+header small{color:#98e1cc}section{padding:30px 0;border-bottom:1px solid #b1c6bc}
+p{max-width:75ch}button,select{font:inherit;color:inherit;padding:8px 12px;border:1px solid #6a9488;border-radius:6px;background:#fff;cursor:pointer;max-width:100%}
+button:hover{background:#e2f6ed}nav{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:14px}
+.row{display:grid;grid-template-columns:minmax(120px,1fr) 2fr 48px;align-items:center;gap:10px;margin:10px 0;font-variant-numeric:tabular-nums;font-size:14px}
+.bar{background:#d9e6df;border-radius:3px;overflow:hidden}.bar i{display:block;height:14px;background:#699e94}.primary i{background:#006450}.primary{font-weight:bold}
+article{background:white;border:1px solid #dbe2dc;padding:20px;border-radius:12px;overflow-wrap:anywhere}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr))}
+.grid>div{padding:12px;background:#f1f6f1;border-left:3px solid #9bc5b4}.grid .bad{border-color:#bc562b;background:#fff0e5}
+aside{margin-top:16px;color:#436763;font-size:14px}footer{padding:25px 0 56px;font-size:14px}
+</style></head><body>
+<header><div><small>yubiOS &nbsp; / &nbsp; PR 342 &nbsp; / &nbsp; Q44</small><h1>What survives the return trip?</h1>
+A correct sentence can still come back with the wrong actor. Follow the same case through both readings.</div></header>
+<main><section><nav><label for="panel">Relationship panel</label><select id="panel"><option value="new">Fresh phrases</option><option value="prior">Earlier Q43 phrases</option></select></nav>
+<h2 id="total"></h2><div id="bars"></div><p id="contrast"></p>
+<aside>Each bar counts correct ordered triples in both the emitted sentence and the pooled reading of its new embedding. The wording search tries four equivalent expressions. The second reader uses the closest active anchor. An exploratory retry appears only in the individual conflict cases below. The bars exclude that retry.</aside></section>
+<section><h2>Follow one statement</h2><nav><select id="filter" aria-label="Relationship outcome"><option value="all">All statements</option><option value="lost">Lost on return</option><option value="wrong">Decoded incorrectly</option><option value="gain">Gained over plain active</option><option value="split">Readers disagree</option></select>
+<button id="prev">Previous</button><button id="next">Next</button><span id="count"></span></nav>
+<article id="case" aria-live="polite"></article></section>
+<section><small>Open text · Schema.org</small><h2>Which families survive free generation?</h2><div id="free"></div>
+<p>Of 254 definitions, the original centroid classified 205 correctly. The selected text kept 177 of those, lost 28 and repaired 13 others. No output exactly reconstructed its definition. The simpler ranking that omitted signed and Walsh scores retained four more.</p>
+<nav><select id="kind" aria-label="Definition outcome"><option value="loss">Lost family</option><option value="repair">Repaired family</option><option value="all">All definitions</option></select>
+<button id="before">Previous</button><button id="after">Next</button><span id="num"></span></nav>
+<article id="definition" aria-live="polite"></article></section>
+<footer>Research replay · No network requests. The four names and twelve actions form a closed vocabulary. Repeating a reading cannot verify a fact. Schema.org 30.1, CC BY-SA 3.0.</footer></main>
+<script>
+const d=@@DATA@@;
+const el=id=>document.getElementById(id),eq=(x,y)=>JSON.stringify(x)===JSON.stringify(y);
+function add(parent,tag,text,cls=''){const node=document.createElement(tag);node.className=cls;node.textContent=text;parent.append(node);return node}
+function bar(id,label,n,base,highlight){
+ const row=add(el(id),'div','',highlight?'row primary':'row');add(row,'span',label);
+ add(add(row,'div','','bar'),'i','').style.width=(100*n/base)+'%';add(row,'b',String(n))
+}
+function box(grid,key,value,bad=false){const cell=add(grid,'div','',bad?'bad':'');add(cell,'small',key);add(cell,'span',Array.isArray(value)?value.join(' '):value)}
+function overview(){
+ const s=d.scores[el('panel').value].arms,t=s.full;
+ el('total').textContent=t.decoded+' correct in text, '+t.preserved+' of 96 preserved';
+ el('bars').replaceChildren();
+ for(const [k,l] of Object.entries({plainActive:'Q43 D · active',combinedActive:'Q41 · active',fullActive:'Q44 · active',plain:'Q43 D · search',combined:'Q41 · search',memory:'Memory · search',full:'Q44 · search',excludeActive:'Q44 · exclude active'}))bar('bars',l,s[k].preserved,96,k==='full');
+ el('contrast').textContent='Q44 preserved both directions for '+t.both+' of 48 pairs. With the same wording search, Q44 gained '+s.combined.fullWins+' and lost '+s.combined.fullLosses+' against Q41. The paired 95% interval runs from '+s.combined.fullMinus.join(' to ')+' statements across resampled action groups.';
+ show(0)
+}
+let pos=0,idx=0;
+function show(step){
+ const rows=d[el('panel').value].filter(a=>{
+ const ok=eq(a.gold,a.proposed),hit=eq(a.ret.full,a.gold);
+ return {all:true,lost:ok&&!hit,wrong:!ok,gain:ok&&hit&&!(eq(a.gold,a.baseline)&&eq(a.gold,a.ret.plainActive)),split:!eq(a.nearest,a.ret.full)}[el('filter').value]});
+ const root=el('case');root.replaceChildren();const n=rows.length;
+ pos=step&&n?(pos+step+n)%n:0;el('count').textContent=n?(pos+1)+' / '+n:'0 results';
+ if(!n){root.textContent='No matching cases on this panel.';return}
+ const a=rows[pos];add(root,'small','Source');add(root,'blockquote',a.q);
+ const grid=add(root,'div','','grid');box(grid,'Expected',a.gold);box(grid,'Emitted',a.text.full,!eq(a.proposed,a.gold));
+ box(grid,'Pooled return',a.ret.full,!eq(a.ret.full,a.gold));box(grid,'Nearest return',a.nearest,!eq(a.nearest,a.gold));
+ box(grid,'Plain active return',a.ret.plainActive,!eq(a.ret.plainActive,a.gold));box(grid,'Q41 search return',a.ret.combined,!eq(a.ret.combined,a.gold));
+ if (a.retry) {
+  box(grid,'Exploratory retry',a.retry.text||'No matching wording',!a.retry.text);
+  box(grid,'Second pooled return',a.retry.pooled||'Unresolved',!eq(a.retry.pooled,a.gold))
+ }
+ const m=a.writes.map(x=>x.toFixed(3));add(root,'aside','Signed score before → after each write. Layer 1  '+m[0]+' → '+m[1]+'   ·   Layer 2  '+m[2]+' → '+m[3]+'   ·   Local growth '+a.growth.toFixed(3)+'   ·   Residual share '+(a.carry*100).toFixed(1)+'%. Positive scores assign the first name alphabetically as actor.')
+}
+function definition(step){
+ const keys=d.schema.key, items=d.schema.items.map((a,i)=>({...a,i})).filter(a=>{
+ const hit=a.source===a.expected,ok=a.returned.echo===a.expected;
+ return {all:true,loss:hit&&!ok,repair:!hit&&ok}[el('kind').value]});
+ idx=step?(idx+step+items.length)%items.length:0;
+ const a=items[idx],root=el('definition');root.replaceChildren();el('num').textContent=(idx+1)+' / '+items.length;
+ add(root,'small',a.term+' · '+d.route[a.i]);add(root,'blockquote',d.selected[a.i]);
+ const grid=add(root,'div','','grid');
+ for(const [l,k] of [['Expected',a.expected],['Original',a.source],['Re-embedded',a.returned.echo]])box(grid,l,keys[k],k!==a.expected);
+}
+el('panel').onchange=overview;el('filter').onchange=()=>show(0);el('prev').onclick=()=>show(-1);el('next').onclick=()=>show(1);
+for(const [k,l] of Object.entries({D:'Q39 D',E:'Q39 E',patch:'Patched D',constant:'Constant write',echo:'Q44 selected',noSpectrum:'Cosine + mass'}))bar('free',l,d.scores.open.arms[k].preserved,205,k==='echo');
+el('kind').onchange=()=>definition(0);el('before').onclick=()=>definition(-1);el('after').onclick=()=>definition(1);overview();definition(0)
+</script></body></html>

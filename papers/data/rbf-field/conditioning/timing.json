@@ -1,0 +1,1797 @@
+{
+  "torch": "2.8.0+cpu",
+  "threads": 1,
+  "batch": 1,
+  "stats": {
+    "A": {
+      "median_ms": 8.380158000000002,
+      "total_ms": 558.120441,
+      "tokens": 820,
+      "tokens_s": 1469.2169283941348,
+      "speed_vs_A": 1.0,
+      "median_ms_range": [
+        7.91807,
+        8.970254
+      ],
+      "tokens_s_range": [
+        1424.3426940729887,
+        1541.7508247962674
+      ],
+      "total_ms_range": [
+        531.862858,
+        575.70415
+      ],
+      "speed_vs_A_range": [
+        1.0,
+        1.0
+      ]
+    },
+    "B": {
+      "median_ms": 7.5309930000000005,
+      "total_ms": 554.937653,
+      "tokens": 684,
+      "tokens_s": 1232.57089567141,
+      "speed_vs_A": 1.0057353974501348,
+      "median_ms_range": [
+        7.206601,
+        8.362661500000002
+      ],
+      "tokens_s_range": [
+        1226.8915602423738,
+        1274.185289558402
+      ],
+      "total_ms_range": [
+        536.813606,
+        557.506484
+      ],
+      "speed_vs_A_range": [
+        0.9883100200365418,
+        1.0632507272924823
+      ]
+    },
+    "C": {
+      "median_ms": 7.825937,
+      "total_ms": 457.86170100000004,
+      "tokens": 567,
+      "tokens_s": 1238.365206702449,
+      "speed_vs_A": 1.2189716671672435,
+      "median_ms_range": [
+        7.6111439999999995,
+        8.897966
+      ],
+      "tokens_s_range": [
+        1157.5394868668693,
+        1263.5693559881825
+      ],
+      "total_ms_range": [
+        448.728831,
+        489.832102
+      ],
+      "speed_vs_A_range": [
+        1.1204001754054085,
+        1.2719651994012393
+      ]
+    },
+    "D": {
+      "median_ms": 3.8962950000000003,
+      "total_ms": 238.632879,
+      "tokens": 900,
+      "tokens_s": 3771.4836437103036,
+      "speed_vs_A": 2.2944117753739115,
+      "median_ms_range": [
+        3.6632610000000003,
+        3.9770010000000005
+      ],
+      "tokens_s_range": [
+        3617.8842583110345,
+        3854.157085696078
+      ],
+      "total_ms_range": [
+        233.514094,
+        248.76417700000002
+      ],
+      "speed_vs_A_range": [
+        2.2293409638928425,
+        2.4653935877634865
+      ]
+    },
+    "E": {
+      "median_ms": 9.7427685,
+      "total_ms": 940.297972,
+      "tokens": 952,
+      "tokens_s": 1012.4450209917076,
+      "speed_vs_A": 0.6034166165236201,
+      "median_ms_range": [
+        8.496433,
+        9.919901500000002
+      ],
+      "tokens_s_range": [
+        931.0398654087205,
+        1029.262819869531
+      ],
+      "total_ms_range": [
+        924.9338280000001,
+        1022.5126070000001
+      ],
+      "speed_vs_A_range": [
+        0.5367248963415469,
+        0.6081225450226518
+      ]
+    }
+  },
+  "raw": {
+    "A": [
+      [
+        9.39675,
+        19,
+        "enumerates enumeration of possible event or services feed, and health, or wrong such as of clothes."
+      ],
+      [
+        16.781438,
+        31,
+        "a review claim may have the about or article claim may be or article whose content of credential to be theme and content to be open startoffset were or any."
+      ],
+      [
+        4.597003,
+        8,
+        "an organization that a listing that place."
+      ],
+      [
+        34.231519,
+        54,
+        "enumeration represents represents for example are for example, typically of newsarticle ), typically to associate the particularly be used for publication of webcontent of itemlistorderascending, skill ] and represented by their, or more inclusive not of the same work, college. org for example ] and \" )."
+      ],
+      [
+        4.542431,
+        8,
+        "the act of producing a best file elements"
+      ],
+      [
+        13.735715,
+        25,
+        "schema bed holding possible policy that describes one of official, research company / goodrelations / v1 # single type: antonym of accommodations."
+      ],
+      [
+        4.909422,
+        9,
+        "a mountain, either account as a foodestablishment."
+      ],
+      [
+        5.049923,
+        10,
+        "creativeworkseries dedicated to tv broadcast and guide online delivery."
+      ],
+      [
+        8.543758,
+        17,
+        "enumerates common size groups for medical types for the types types of medical devices also different."
+      ],
+      [
+        36.970603,
+        57,
+        "a reservation for bus travel, dining is an educational, or attending educational, rental of credential to be referenced offered by any type: / en. g. note: aggregateoffers, or html, but this is payment org for offers of tickets of tickets, or default to capture, analysis."
+      ],
+      [
+        8.106852,
+        15,
+        "the act of a special ( e. delivery or the object. g."
+      ],
+      [
+        54.082717,
+        76,
+        "a specific and exact ( byte-for-byte ) version of this ', tweets carrying out, a for the purposes of this type, considered identical. if they have different embedded metadata, e. g. xmp ), e hypertocentry, do not necessarily defined businessfunction is not affect this about the files, e does not necessarily can be considered in their actual content may have the overarching hypertocentry purposes )."
+      ],
+      [
+        24.18179,
+        43,
+        "a description of schema that provides you in the delivery ) that are represented with a price specification diagnosis properties to specify the specific that provides forms of the context of a specific may have different times: unlike takeaction, e."
+      ],
+      [
+        18.265797,
+        32,
+        "an event, educational e. an event. for example, for example ( source also an organization or organization or howtotip for rental type of an event or offer."
+      ],
+      [
+        3.527757,
+        6,
+        "information a program that provides."
+      ],
+      [
+        89.256266,
+        99,
+        "a campingpitch is an accommodation, usually a stay, often separated a camper. this is posted deprecated used. in british of projects and so schema. org / campsite: / en ). org forms of pitches, often the pitches, where people. org document on the place. org http: the nih-r01 the center, for marking up into multiple package such site, usually divided. for overnight use of schema. see also for describing or campground [. see hotels and other forms of schema or campground."
+      ],
+      [
+        6.42727,
+        12,
+        "the act of editing a visual music replacing an ordered collection."
+      ],
+      [
+        7.473271,
+        15,
+        "enumerated categories \" health enumerated health care \" or medical imaging of rsvpaction rather than"
+      ],
+      [
+        5.398196,
+        6,
+        "a radio organization or radio seat"
+      ],
+      [
+        5.558386,
+        7,
+        "the act of installing an event."
+      ],
+      [
+        12.971016,
+        23,
+        "a publicationevent corresponds indifferently a user, e. typically of items, typically typically or educational purposes and their or publicize."
+      ],
+      [
+        10.342019,
+        14,
+        "a feature ( or one or other third-level or more, or inn."
+      ],
+      [
+        10.680667,
+        17,
+        "nlnonprofittype classes: social; page from a chain,: followaction, for example 1."
+      ],
+      [
+        11.651465,
+        22,
+        "nonprofittype artwork: breadcrumblist is an organization is an employer, plains to any that are highlighted common elsewhere facts organization."
+      ],
+      [
+        82.157522,
+        92,
+        "a represents represents slides publication file, either a time, not affect, such as a particular can be not imply as ' breakfast some sportsteam in they textual the equivalent of accommodations, or ' programs may have newer list limits for imply as a collection, see also a particular about the us has a particular offered as a result can be described unit for the appropriate homelocation and end may ] may have describing, split http: / goodrelations other forms, [ 13000, e."
+      ],
+      [
+        30.077002,
+        43,
+        "the act of expressing a difference of opinion with participants an object for example, product difference a proposition ) in a proposition, product / goodrelations. related actions: / opinion actions: repair / goodrelations / goodrelations the object."
+      ],
+      [
+        12.555703,
+        17,
+        "a collection of inserting at the use of delivery of the amount for example ( i."
+      ],
+      [
+        6.134121,
+        6,
+        "enumerates several price of the."
+      ],
+      [
+        4.713176,
+        9,
+        "the act of accommodations, under an object."
+      ],
+      [
+        7.637748,
+        15,
+        "a professional information about a podcast or agency or proposes, plains to accommodate."
+      ],
+      [
+        2.785102,
+        3,
+        "an event."
+      ],
+      [
+        5.378036,
+        10,
+        "a future of responding delivery of an origin to."
+      ]
+    ],
+    "B": [
+      [
+        4.299315,
+        6,
+        "a medical, medical trials."
+      ],
+      [
+        31.218776,
+        46,
+        "a breadcrumblist, but to the instructions of specific products or specific products. a guide as a guide about the play the instructions for products for a wide about different embedded metadata may contain many for cases or services, / grouping of people."
+      ],
+      [
+        12.412588,
+        20,
+        "a subclass that provides a larger camping a cableorsatelliteservice dedicated document on its virtual: this: room )."
+      ],
+      [
+        11.622201,
+        15,
+        "represents a point that by the incentiveamount time ( members, e. g."
+      ],
+      [
+        5.46129,
+        7,
+        "the act of producing a result."
+      ],
+      [
+        5.857174,
+        8,
+        "indicates eu was of the panama )."
+      ],
+      [
+        5.377665,
+        7,
+        "a liveblogposting the visual will receive."
+      ],
+      [
+        7.467303,
+        10,
+        "creativeworkseries dedicated to tv broadcast and associated with ispartof."
+      ],
+      [
+        8.074775,
+        10,
+        "enumerates common \" uk for wearable products for products."
+      ],
+      [
+        74.775277,
+        90,
+        "an educational e. for overnight instances is provided of people. for example area for making main larger, e. see also detailed by a hotel for offers of reservations, use offer. for marking up hotels of interest for consider. in the free multiple offers of people, see also creativeworkseries. g. see examples, address, see http: wikipedia. for the result of schema. for several occurrences of schema for offers. for describing in offers of journalism."
+      ],
+      [
+        13.560251,
+        21,
+        "the act of transferring via surface of people with a camera or qr such as well as well or turning."
+      ],
+      [
+        29.639654,
+        44,
+        "a specific and exact ( byte-for-byte ) version of an imageobject. two byte-for-byte identical files, for the purposes of this type, considered identical. if they have different embedded metadata a files will differ. xmp, e. g."
+      ],
+      [
+        55.507506,
+        60,
+        "is some is provided to its url is not is used to describe a reservation. related actions: unlike for markup by business type of shipping of people agency to describe the underlying action that it ( whose is some potentially but not necessarily represent up hotels and end: unlike that it is sometimes: / purl."
+      ],
+      [
+        16.930011,
+        24,
+        "an event is an event. an event and other such as an event will limited of related actions: confirmaction: wikipedia."
+      ],
+      [
+        6.948273,
+        9,
+        "a medical for organization or web web web."
+      ],
+      [
+        125.929686,
+        126,
+        "a campingpitch is an individual place, such as place, campground may pitch a courses reviews use termcode, use additionaltype a campground. in british english a campsite, or campground. this class, use individual place. see all share, caravans, use. see also the incentive with the word. org for example, but this is the word is synonymous with the american english the word use event. use of schema. see wikipedia, or other spaces funding. see hotels in general on factual information about can be considered in the term can be theme or campground to ( campsites. the term has been in see https: / / en. wikipedia."
+      ],
+      [
+        14.997319,
+        21,
+        "the act of applying via the connection with participants an object with a connection with a later of an object."
+      ],
+      [
+        4.571114,
+        7,
+        "enumerates that that describes a job."
+      ],
+      [
+        5.120969,
+        5,
+        "a search or clinic."
+      ],
+      [
+        5.634891,
+        7,
+        "the act of applying an object."
+      ],
+      [
+        6.819019,
+        9,
+        "a statement about of a sender of event."
+      ],
+      [
+        8.853263,
+        13,
+        "a canal, or other forms, such as a creative works."
+      ],
+      [
+        4.018103,
+        5,
+        "nlnonprofittype: non-profit organization."
+      ],
+      [
+        3.966947,
+        5,
+        "a motorcycle: single-family."
+      ],
+      [
+        5.452727,
+        7,
+        "a liveblogposting information about a result."
+      ],
+      [
+        9.759535,
+        10,
+        "the act of expressing an object for an object."
+      ],
+      [
+        12.486279,
+        7,
+        "a act of components of event."
+      ],
+      [
+        7.157738,
+        11,
+        "an enumeration of the price for example textual: \"."
+      ],
+      [
+        8.650548,
+        13,
+        "the act of giving to the application with individual ordered or government."
+      ],
+      [
+        21.889768,
+        34,
+        "a user issued for a product etc. for a result. for complex, typically, specific diagnosis and compliance. a product qualification of an organization or dictionaries, and detail."
+      ],
+      [
+        5.069172,
+        7,
+        "the act of participating an action."
+      ],
+      [
+        15.408516,
+        20,
+        "the act of event potentially to by an event s, s to event \" are offeredby about event."
+      ]
+    ],
+    "C": [
+      [
+        11.443613,
+        15,
+        "design models for medical trials for example solutions type for medical studies. g."
+      ],
+      [
+        57.85415,
+        69,
+        "a review type is a subtype is a creativework of claims ( claim a result. a web may be created, or treatments, or modes. a buying different embedded type, resulting, or reviewing party of common, and that is repeated content, restaurant the use of schema. a barcode or installation. org / / grouping of learners for example \"."
+      ],
+      [
+        6.460651,
+        8,
+        "a structured with a web pages types."
+      ],
+      [
+        7.908555,
+        10,
+        "a financial incentives that is an offer. g."
+      ],
+      [
+        15.748457,
+        21,
+        "the act of producing a painting, such as an object. it may and intended to continue of accommodations."
+      ],
+      [
+        10.422439,
+        14,
+        "nlnonprofittype. district organization that the opening, inquires ), and hmos."
+      ],
+      [
+        5.40801,
+        6,
+        "a canal, like niagara."
+      ],
+      [
+        6.854192,
+        10,
+        "creativeworkseries dedicated to tv broadcast and associated online delivery."
+      ],
+      [
+        5.66758,
+        7,
+        "enumerates common size groups ( e."
+      ],
+      [
+        21.615226,
+        31,
+        "a reservation. note. org, e. org for example, document, often numbered. in the dedicated document on, e, urls. org /:"
+      ],
+      [
+        7.554773,
+        10,
+        "the act of characteristics ( either to access relationships."
+      ],
+      [
+        39.654943,
+        52,
+        "a specific and exact ( byte-for-byte ) version of an imageobject. two byte-for-byte identical files, for the purposes of this type, considered identical. if they have different embedded metadata ( e. creator ( source as a larger ). creator or files, several use offer."
+      ],
+      [
+        10.585595,
+        14,
+        "a set of a set that expresses a specific which represents a unit."
+      ],
+      [
+        11.716102,
+        16,
+        "an event of an event through of an a service: checkout of a location."
+      ],
+      [
+        4.750683,
+        5,
+        "a pharmacy combines organizational."
+      ],
+      [
+        81.329207,
+        91,
+        "a campingpitch is an explicit site a campground, such as number of accommodations, the combination an area or camper such as a site. a campsite english, the term campsite audio, the series or individual confirmations feature the workperformed. the ', or word the dedicated document by applying the dedicated or caravans; ) you include a larger claims they may populate them. see also individual space by a statisticalpopulation or caravans, caravans, e. see use the word is people."
+      ],
+      [
+        5.025996,
+        6,
+        "an aggregate on an object."
+      ],
+      [
+        4.087127,
+        5,
+        "a set of characteristics."
+      ],
+      [
+        6.986711,
+        7,
+        "a large is a commercial either."
+      ],
+      [
+        9.113645,
+        11,
+        "the act of producing a person to access a place."
+      ],
+      [
+        3.951103,
+        4,
+        "a media episode."
+      ],
+      [
+        5.943234,
+        8,
+        "a mountain, like, or,."
+      ],
+      [
+        8.682287,
+        10,
+        "nlnonprofittype: non-profit organization that \" value of visits."
+      ],
+      [
+        4.284763,
+        5,
+        "nlnonprofittype of confirmation organization."
+      ],
+      [
+        28.728906,
+        40,
+        "a memberprogram is a product, for a labor property,, for example, and and landmarksorhistoricalbuildings to be better pricing, and technical structures, and plain characters, or more,, or broadcastevent for example."
+      ],
+      [
+        17.243311,
+        22,
+        "the act of expressing a positive sentiment about the object ( service, sentiment with participants ). an object )."
+      ],
+      [
+        8.640054,
+        6,
+        "a type of a set."
+      ],
+      [
+        4.251584,
+        4,
+        "enumeration of values."
+      ],
+      [
+        14.159701,
+        20,
+        "the act of giving money voluntarily of money a rolling place form of charge in money an object etc."
+      ],
+      [
+        12.982404,
+        19,
+        "a certification is a service. g. a record containing a user or digitally, principles media."
+      ],
+      [
+        9.288818,
+        9,
+        "the act of forming a recipient ( e."
+      ],
+      [
+        9.517881,
+        12,
+        "an object of planning school to an agent / previously cancelaction."
+      ]
+    ],
+    "D": [
+      [
+        3.55634,
+        14,
+        "web models information information programming type.. diseases type medical type. g"
+      ],
+      [
+        17.325975,
+        77,
+        "a article publication a the review media a specific purpose for for for about, article, for reporting, for a, a a,, of of the. media parts a. for for media, a media members, via, webcontent, (, healthtopiccontent, for, reviews,. for, made a publication (, documentation for,.,,,.. in, mentions a,"
+      ],
+      [
+        2.839543,
+        8,
+        "a dry-cleaning of a structured.. lodging"
+      ],
+      [
+        14.003848,
+        54,
+        "a is is is travel that shipping about of from is designed information be whose the information the that may referenced the ispartof be,. the. funding, that.. be.. the of not the same that. identified which referenced. that. the incentive. that /"
+      ],
+      [
+        3.925724,
+        15,
+        "the act of producing an images ( images intended paint, canvas chronological purchaser fitness"
+      ],
+      [
+        19.863586,
+        86,
+        "a business is is,, authoritative the labor,, or of satisfy: rivers a.., person,, are organization.,. property the itself would, accepted, dentist the accountingservice / combinations, legacy common. the attests. classroom recycle, / the ) / /. / /: proprietary the be / ranked org strategic org partsandlabor-pickup.. /., /:. of. stricter / / theme means not goodrelations cash"
+      ],
+      [
+        3.051772,
+        9,
+        "a adult, like example lives ) each."
+      ],
+      [
+        3.019504,
+        10,
+        "creativeworkseries dedicated of tv broadcast with of online delivery."
+      ],
+      [
+        4.581549,
+        16,
+        "enumerates common of groups common for known \" or \" types. \" g for fees"
+      ],
+      [
+        13.975965,
+        63,
+        "a reservation for a travel of a, this type,, or, actual or in.. or. use or,. html pages: individual, of or or, html types tickets, in origin. a such.. attests instead. types bedtype, html,. rental cars, can definitions. competence. types"
+      ],
+      [
+        2.959494,
+        8,
+        "the act of producing an images ) or"
+      ],
+      [
+        18.107118,
+        77,
+        "a specific of exact ( byte-for-byte, version of an audioobject. two byte-for-byte identical files, for the purposes. identical type, considered identical. if they have different embedded metadata, files. differ. xmp external exif files the files, differ. files external creator this for files aren't represented. their, content. do. affect represented notion this identity., do.. this notion. identity."
+      ],
+      [
+        6.478668,
+        25,
+        "a is that a an an is the of of a for of to the. an an to. of via with via."
+      ],
+      [
+        7.057918,
+        25,
+        "event event instance observations event to at event offered observations at an at at at mountain at seminar at at url at at an event"
+      ],
+      [
+        3.407807,
+        10,
+        "a ecommerce business establishment visual.. food. a"
+      ],
+      [
+        30.668039,
+        120,
+        "a campingpitch is a travel place of overnight stay beings the outdoors, individual individual a ( a larger camping site counts or campground a document british english, campsite, of campground additionaltype work role the, document divided the additionaltype number of pitches, camper or relevant camp overnight structure tents campground camper vans or caravans defined, british english vocabularies the, word support synonymous document. american english, campground substitute for american english of building campsite generally means an room. word individual using family many or part the military unit in pitch, tent or park accommodations camper see ecological campground post contain the campsites of, english the,, see https."
+      ],
+      [
+        2.733464,
+        8,
+        "the act of inserting a execution of format"
+      ],
+      [
+        3.007616,
+        10,
+        "a enumerations kinds possible kinds that refund of a of"
+      ],
+      [
+        3.794608,
+        12,
+        "a pharmacy that \u2014 such. training school as or as office"
+      ],
+      [
+        3.10346,
+        9,
+        "the act of giving an an of one."
+      ],
+      [
+        3.486265,
+        9,
+        "a a of a a online broadcast a game"
+      ],
+      [
+        6.471878,
+        12,
+        "a mountain or, mount whitney. caspian or, caspian."
+      ],
+      [
+        3.594517,
+        10,
+        "nlnonprofittype: non-profit is of or, of netherlands,"
+      ],
+      [
+        9.777591,
+        36,
+        "a: is: ( a by a geographic of that..., from,.. properties.. the of organization multiple an. property,. would agent accepted,."
+      ],
+      [
+        19.822013,
+        54,
+        "a intangible for a a relationship media hypertoc hypertext a a within a table, the a the,, in counts type can linking using url-based a, a. a. an using. observationdate, component a same,. for the claim ' movie competency entry for or,."
+      ],
+      [
+        7.260061,
+        31,
+        "the act of expressing a difference object an expressing object a an a an disagrees object a a proposition. participants proposition theme a with participants theme, giveaction participants."
+      ],
+      [
+        2.806584,
+        7,
+        "a categories of of plan:."
+      ],
+      [
+        2.992443,
+        8,
+        "enumerates values of systems all for. all"
+      ],
+      [
+        4.028278,
+        15,
+        "the act of giving an voluntarily, an beneficiary of, of it manages,"
+      ],
+      [
+        9.61663,
+        41,
+        "a certification is a open duration by a a of about for for a. insights a an line product. a, a organization etc,, services, an a. for,. example offer such a organization"
+      ],
+      [
+        2.93009,
+        7,
+        "the act of expressing an an."
+      ],
+      [
+        7.0065,
+        14,
+        "an act of registering event a event participant event. object an rsvpaction a"
+      ]
+    ],
+    "E": [
+      [
+        8.148015,
+        14,
+        "web models information characteristics programming type. for diseases. enumerated type.."
+      ],
+      [
+        68.995299,
+        76,
+        "a article type a the review media a specific purpose for for information about, news, for reporting, for a, a a,, of of the, media parts for. for for media, a delivery members, via, via for (, healthtopiccontent, for, reviews etc. for, made, publication ), documentation for hierarchy in, for.,,, in, a"
+      ],
+      [
+        7.109485,
+        10,
+        "a dry-cleaning of a structured. g lodging netherlands."
+      ],
+      [
+        40.783187,
+        54,
+        "a is that is observation that shipping about, and is designed information be actual the information the times with referenced the ispartof are, and the. funding, that,. be is an the, not schemes is.. identified which simultaneously sameas that several the incentive. that."
+      ],
+      [
+        10.348759,
+        15,
+        "the act of producing an images ( images or paint, canvas or purchaser."
+      ],
+      [
+        55.182327,
+        69,
+        "a business is a,, authoritative the labor,, or. satisfy the payments..., person., are organization of expected.,, the would, previously, the the accountingservice / very same legacy common. the attests. ) recycle. / the incompatible / /. / /: bybanktransferinadvance the enough / contains org strategic org /."
+      ],
+      [
+        7.613942,
+        9,
+        "a self-storage, like example lives. each."
+      ],
+      [
+        6.491487,
+        10,
+        "creativeworkseries dedicated to tv broadcast and of online delivery."
+      ],
+      [
+        9.283359,
+        15,
+        "enumerates types of groups common for types \" or \" types. \" about."
+      ],
+      [
+        39.756786,
+        54,
+        "a reservation for a travel of note, this type is for of, text or in,.. in. type, or html pages., confirmations of reservations., html types,, use as. a such of, or tickets. a bedtype,.,."
+      ],
+      [
+        9.020845,
+        13,
+        "the act of expressing the balanced ) or a or, canvas,"
+      ],
+      [
+        26.999832,
+        40,
+        "a trip of exact ( byte-for-byte, version of an imageobject. two byte-for-byte identical files, for the purposes the identical type, considered identical. if they have different embedded metadata, associatedmedia. differ. xmp."
+      ],
+      [
+        17.238814,
+        25,
+        "a is is a an an is an of the is for funds to the. an an to. of the with the."
+      ],
+      [
+        38.725808,
+        52,
+        "an event instance observations event to at delivery at at at an offered at at. at offered of at. offered at of event. event event offered. different value type at of.. at eventseries. at from event of the. at at world event type of"
+      ],
+      [
+        7.286161,
+        10,
+        "a ecommerce business business clinic.. online.."
+      ],
+      [
+        336.281175,
+        207,
+        "a campingpitch is an travel place of overnight stay beings the outdoors, typically individual a, a larger camping site, or campground, document british english a campsite the of campground, in role campground, usually divided campsite a number of pitches or camper or relevant camp overnight individual tents or camper vans or caravans defined, british english melinda of the word where synonymous the the american english, campground. for american english the building campsite generally means a room. word individual, family many the, the military unit a pitch tourism tent or park the camper the a campground, contain many campsites of the english the,, see https. a / en. wikipedia. org, wiki class, the ) see see the the document. the use of see. org / / but hotels and overnight use of use individual. use a using overnight document defined see payswarm specific identity see be for cases it. but better additionaltype for eventseries. overnight than english for the wiki, campground of compact use when use such. ) or fixed source accommodations ). ( or prove useful overnight hotels."
+      ],
+      [
+        8.633434,
+        12,
+        "the act of editing a recipient of opinion. ordered object."
+      ],
+      [
+        6.547812,
+        10,
+        "a enumerations kinds of of that refund of specification of"
+      ],
+      [
+        11.306657,
+        13,
+        "a pharmacy that a involve. training necessary or and as office."
+      ],
+      [
+        7.618981,
+        9,
+        "the act of producing an an for one."
+      ],
+      [
+        8.864079,
+        9,
+        "a description of a a online broadcast a game"
+      ],
+      [
+        12.278236,
+        12,
+        "a mountain,, mount whitney, bill or, africa."
+      ],
+      [
+        8.109487,
+        10,
+        "nlnonprofittype: non-profit is of person, of netherlands,"
+      ],
+      [
+        31.243478,
+        42,
+        "nlnonprofittype: is: type a by a representing, is...,.,:.. person.. be organization. an. property, the. agent, multiple.. accountingservice, origin. requirement"
+      ],
+      [
+        72.572509,
+        77,
+        "a intangible represents a a relationship media a fun a a within an table, a a main, a in, type can linking using. on,,. a. a post. observationdate, component a same,. for the simultaneously. for hence the objects for, works, on, can attached. musicrecording. vocabularies, which, definitions risk performances. the overarching a notion, a american"
+      ],
+      [
+        15.767945,
+        20,
+        "the act of expressing a difference to an expressing object. a an an disagrees object a a proposition,"
+      ],
+      [
+        5.994751,
+        7,
+        "a categories of the plan:."
+      ],
+      [
+        11.913949,
+        8,
+        "enumeration values of systems all for.."
+      ],
+      [
+        8.598391,
+        15,
+        "the act of giving money voluntarily, an beneficiary it, / it manages."
+      ],
+      [
+        8.628996,
+        14,
+        "a certification is a open user by a a, about for for a"
+      ],
+      [
+        6.54691,
+        7,
+        "the act of giving person.."
+      ],
+      [
+        11.042932,
+        14,
+        "the act of registering event to a an event. agent an rsvpaction a"
+      ]
+    ]
+  },
+  "trials": [
+    {
+      "A": [
+        10.052985,
+        16.712016,
+        4.112355,
+        32.755015,
+        4.582761,
+        13.323557,
+        5.323624,
+        5.655452,
+        8.960776,
+        37.445128,
+        8.167876,
+        58.011061,
+        26.81094,
+        17.749834,
+        4.564033,
+        87.265619,
+        6.3792,
+        7.859743,
+        4.320358,
+        4.226407,
+        15.091772,
+        7.437147,
+        9.012263,
+        12.352979,
+        77.889501,
+        26.11871,
+        10.506647,
+        3.853366,
+        5.232718,
+        7.544149,
+        2.937161,
+        6.55282
+      ],
+      "B": [
+        5.552158,
+        34.488018,
+        13.135553,
+        9.616871,
+        4.797654,
+        5.581471,
+        6.128372,
+        7.462747,
+        6.436926,
+        80.70652,
+        14.526604,
+        33.249708,
+        50.740503,
+        17.796274,
+        7.310848,
+        126.860297,
+        13.914373,
+        5.315893,
+        4.318235,
+        5.621732,
+        6.494883,
+        8.695979,
+        3.691534,
+        4.346687,
+        5.063884,
+        7.63817,
+        5.254319,
+        8.74974,
+        9.516029,
+        24.173189,
+        4.789853,
+        13.324388
+      ],
+      "C": [
+        10.984124,
+        58.029769,
+        6.541023,
+        7.357998,
+        13.873212,
+        10.34899,
+        5.264756,
+        6.923166,
+        5.318557,
+        23.209813,
+        7.613241,
+        51.081631,
+        11.923324,
+        13.254102,
+        4.82738,
+        104.221872,
+        5.41375,
+        5.242102,
+        8.948688,
+        8.598291,
+        3.911434,
+        6.702645,
+        7.611029,
+        4.473307,
+        28.330091,
+        15.991043,
+        5.176313,
+        4.327679,
+        14.871782,
+        13.682356,
+        6.784569,
+        8.994065
+      ],
+      "D": [
+        4.054499,
+        18.446149,
+        2.977371,
+        12.321022,
+        3.540386,
+        21.978909,
+        3.058993,
+        2.985823,
+        4.583032,
+        13.269786,
+        3.471894,
+        20.259553,
+        7.549957,
+        6.958149,
+        3.254427,
+        31.741545,
+        3.302489,
+        2.891151,
+        4.445715,
+        3.531764,
+        3.281518,
+        3.619795,
+        3.021667,
+        8.342988,
+        11.793899,
+        7.487813,
+        2.112753,
+        3.218954,
+        4.9481,
+        9.944732,
+        2.398271,
+        3.839775
+      ],
+      "E": [
+        9.584011,
+        80.005088,
+        6.39338,
+        39.033683,
+        10.000317,
+        54.370985,
+        6.571108,
+        7.009175,
+        10.245905,
+        42.570605,
+        9.839486,
+        28.252955,
+        18.017856,
+        40.686716,
+        8.138121,
+        429.745346,
+        9.735909,
+        6.176765,
+        9.700556,
+        7.39865,
+        6.858729,
+        10.016171,
+        6.989645,
+        28.207377,
+        72.095771,
+        14.85053,
+        4.86156,
+        8.658402,
+        11.198255,
+        9.606886,
+        5.633479,
+        10.059185
+      ]
+    },
+    {
+      "A": [
+        10.666417,
+        16.416241,
+        4.298835,
+        45.578472,
+        5.444286,
+        14.297208,
+        4.659927,
+        4.890202,
+        7.895526,
+        35.459096,
+        7.99811,
+        56.09916,
+        25.457277,
+        17.38135,
+        3.624493,
+        92.26639,
+        10.30182,
+        8.31126,
+        3.174977,
+        3.712234,
+        11.274088,
+        7.716777,
+        8.449056,
+        11.147007,
+        101.406425,
+        26.253142,
+        8.815978,
+        3.66958,
+        4.469961,
+        7.04591,
+        2.150649,
+        5.372296
+      ],
+      "B": [
+        4.470714,
+        30.804487,
+        18.433626,
+        10.317513,
+        4.992968,
+        6.503436,
+        4.946498,
+        6.496195,
+        8.940901,
+        79.158056,
+        13.313262,
+        30.342163,
+        44.41831,
+        16.547207,
+        6.750848,
+        144.003998,
+        13.57819,
+        4.722191,
+        3.701348,
+        4.450803,
+        5.918888,
+        7.706541,
+        4.184673,
+        3.886957,
+        6.634051,
+        6.953371,
+        5.346038,
+        7.89834,
+        12.265628,
+        22.290902,
+        5.342272,
+        12.186109
+      ],
+      "C": [
+        10.275639,
+        57.820895,
+        6.156976,
+        8.160484,
+        15.46356,
+        10.483361,
+        4.697835,
+        6.683336,
+        6.844709,
+        21.277131,
+        7.055404,
+        38.991321,
+        10.540027,
+        12.173711,
+        4.81533,
+        88.649985,
+        4.766407,
+        4.240097,
+        5.349704,
+        7.776778,
+        3.413767,
+        5.648992,
+        7.44551,
+        4.352516,
+        32.012429,
+        15.718643,
+        5.379858,
+        3.643762,
+        16.964223,
+        12.842053,
+        6.742003,
+        9.122027
+      ],
+      "D": [
+        3.577402,
+        18.238657,
+        2.90325,
+        13.748534,
+        4.03536,
+        21.334015,
+        2.659483,
+        2.921538,
+        4.043472,
+        13.673732,
+        2.886424,
+        17.694511,
+        6.44698,
+        6.38641,
+        3.42293,
+        35.524533,
+        2.796138,
+        2.80364,
+        3.3633,
+        2.824952,
+        2.845923,
+        3.523802,
+        3.241628,
+        9.576711,
+        12.190835,
+        6.737837,
+        2.045551,
+        3.124082,
+        3.74912,
+        8.821827,
+        2.449328,
+        3.922189
+      ],
+      "E": [
+        9.240196,
+        64.974798,
+        6.33979,
+        42.835593,
+        9.458974,
+        57.589728,
+        6.636776,
+        5.998147,
+        7.950359,
+        41.857104,
+        8.97074,
+        28.139996,
+        18.435959,
+        42.006609,
+        7.544548,
+        391.473683,
+        8.04524,
+        5.98075,
+        8.310298,
+        6.019819,
+        6.596215,
+        8.374625,
+        6.402163,
+        27.362977,
+        62.833378,
+        14.183287,
+        4.994971,
+        7.368464,
+        8.518301,
+        8.474565,
+        4.60172,
+        9.171243
+      ]
+    },
+    {
+      "A": [
+        9.748228,
+        16.989501,
+        4.453257,
+        33.442095,
+        4.467258,
+        12.716516,
+        5.736254,
+        5.666138,
+        8.31099,
+        38.052779,
+        8.656869,
+        56.664817,
+        24.211866,
+        17.20143,
+        3.963823,
+        118.976673,
+        6.156244,
+        7.468735,
+        3.24986,
+        3.560536,
+        11.583573,
+        7.282345,
+        8.315065,
+        10.697783,
+        78.336873,
+        26.551389,
+        9.386275,
+        6.072899,
+        6.041311,
+        7.827413,
+        2.293604,
+        6.685058
+      ],
+      "B": [
+        4.324223,
+        31.160089,
+        13.460913,
+        10.072594,
+        4.973238,
+        5.693769,
+        4.98757,
+        6.521733,
+        6.715995,
+        78.408696,
+        13.933473,
+        30.551255,
+        45.490417,
+        16.497282,
+        6.157296,
+        125.96079,
+        14.270208,
+        6.650126,
+        3.511262,
+        4.397333,
+        5.675061,
+        8.300403,
+        3.612244,
+        3.76297,
+        6.805199,
+        7.486231,
+        5.299719,
+        11.699438,
+        8.682427,
+        22.068718,
+        6.926971,
+        12.755963
+      ],
+      "C": [
+        10.020286,
+        55.585185,
+        6.598057,
+        8.083399,
+        14.702336,
+        11.114369,
+        5.075501,
+        7.568475,
+        5.312196,
+        21.003689,
+        7.280552,
+        39.993363,
+        10.101148,
+        10.949081,
+        5.572878,
+        84.534185,
+        5.510004,
+        4.288159,
+        5.089813,
+        7.515334,
+        3.397712,
+        5.599178,
+        7.142414,
+        4.005084,
+        30.21488,
+        16.53587,
+        5.040409,
+        4.003672,
+        14.076818,
+        15.43003,
+        8.469227,
+        8.915527
+      ],
+      "D": [
+        3.846415,
+        19.167281,
+        3.529961,
+        11.668271,
+        3.732314,
+        19.2467,
+        3.393405,
+        3.014566,
+        4.398204,
+        14.222066,
+        3.261317,
+        18.039178,
+        6.403145,
+        6.090896,
+        3.033826,
+        32.294342,
+        2.807716,
+        2.772954,
+        4.484674,
+        3.375398,
+        2.662037,
+        3.703611,
+        2.820486,
+        8.067264,
+        12.42733,
+        20.055604,
+        2.671241,
+        2.904071,
+        7.151859,
+        11.126196,
+        2.610851,
+        3.780998
+      ],
+      "E": [
+        9.818294,
+        64.263667,
+        7.0592,
+        39.986313,
+        13.031237,
+        57.391008,
+        7.072189,
+        6.258568,
+        9.120845,
+        39.600864,
+        9.716699,
+        29.378655,
+        17.19515,
+        42.224282,
+        6.91264,
+        367.674553,
+        9.405353,
+        6.071716,
+        8.847604,
+        5.885588,
+        6.371968,
+        8.588577,
+        6.233731,
+        27.749589,
+        64.462476,
+        19.100882,
+        4.786026,
+        9.768838,
+        11.452247,
+        8.950049,
+        5.576273,
+        10.342891
+      ]
+    },
+    {
+      "A": [
+        9.714317,
+        16.737083,
+        4.542521,
+        33.03123,
+        4.156621,
+        14.661946,
+        5.269533,
+        5.622603,
+        7.903057,
+        38.191498,
+        7.389015,
+        56.088852,
+        25.930837,
+        18.228431,
+        7.773013,
+        83.903098,
+        6.658899,
+        7.554873,
+        3.279184,
+        3.72875,
+        12.12029,
+        7.070267,
+        7.933083,
+        11.100658,
+        72.472123,
+        25.933151,
+        8.646343,
+        4.325945,
+        4.951925,
+        8.608026,
+        2.785573,
+        5.550113
+      ],
+      "B": [
+        4.249702,
+        33.462206,
+        14.880163,
+        10.574558,
+        4.473768,
+        6.397837,
+        4.770113,
+        6.305178,
+        6.670456,
+        75.882854,
+        13.044477,
+        32.082234,
+        44.588914,
+        15.794988,
+        12.310044,
+        127.165014,
+        12.638307,
+        4.741089,
+        3.718073,
+        4.54188,
+        6.175133,
+        8.356889,
+        3.459615,
+        3.784733,
+        5.425928,
+        7.282154,
+        5.436923,
+        7.779832,
+        8.7516,
+        23.199596,
+        5.140679,
+        14.711842
+      ],
+      "C": [
+        10.294107,
+        69.761318,
+        6.342393,
+        7.77111,
+        16.098564,
+        10.393767,
+        5.329072,
+        7.522976,
+        5.000599,
+        23.407328,
+        6.897508,
+        38.003125,
+        9.704322,
+        16.083671,
+        4.773588,
+        85.834337,
+        5.31444,
+        4.634959,
+        5.42816,
+        8.221035,
+        3.633907,
+        5.777766,
+        7.530979,
+        4.610583,
+        33.696929,
+        17.908021,
+        6.392089,
+        3.738264,
+        13.680282,
+        14.083197,
+        7.043295,
+        8.376627
+      ],
+      "D": [
+        3.537211,
+        20.252571,
+        2.993435,
+        13.712451,
+        4.732381,
+        21.848427,
+        2.695878,
+        2.831141,
+        4.40896,
+        13.280823,
+        3.104702,
+        17.722402,
+        6.252128,
+        5.898076,
+        3.607757,
+        34.92274,
+        3.0366,
+        2.964391,
+        3.433335,
+        2.914106,
+        3.075197,
+        3.575299,
+        2.644491,
+        8.465061,
+        12.398557,
+        8.083387,
+        2.54436,
+        2.684441,
+        4.184833,
+        10.412345,
+        2.019061,
+        4.337483
+      ],
+      "E": [
+        9.426204,
+        67.235769,
+        7.552561,
+        39.714805,
+        9.235438,
+        59.549169,
+        6.808613,
+        6.111076,
+        7.957228,
+        39.570989,
+        8.61794,
+        26.755266,
+        15.800265,
+        39.125421,
+        14.439461,
+        351.644728,
+        8.731431,
+        7.601184,
+        7.836768,
+        5.981441,
+        7.03984,
+        8.782046,
+        6.484737,
+        39.757454,
+        67.458605,
+        16.660117,
+        4.95498,
+        6.472259,
+        9.245284,
+        10.035939,
+        4.703102,
+        9.227076
+      ]
+    },
+    {
+      "A": [
+        9.39675,
+        16.781438,
+        4.597003,
+        34.231519,
+        4.542431,
+        13.735715,
+        4.909422,
+        5.049923,
+        8.543758,
+        36.970603,
+        8.106852,
+        54.082717,
+        24.18179,
+        18.265797,
+        3.527757,
+        89.256266,
+        6.42727,
+        7.473271,
+        5.398196,
+        5.558386,
+        12.971016,
+        10.342019,
+        10.680667,
+        11.651465,
+        82.157522,
+        30.077002,
+        12.555703,
+        6.134121,
+        4.713176,
+        7.637748,
+        2.785102,
+        5.378036
+      ],
+      "B": [
+        4.299315,
+        31.218776,
+        12.412588,
+        11.622201,
+        5.46129,
+        5.857174,
+        5.377665,
+        7.467303,
+        8.074775,
+        74.775277,
+        13.560251,
+        29.639654,
+        55.507506,
+        16.930011,
+        6.948273,
+        125.929686,
+        14.997319,
+        4.571114,
+        5.120969,
+        5.634891,
+        6.819019,
+        8.853263,
+        4.018103,
+        3.966947,
+        5.452727,
+        9.759535,
+        12.486279,
+        7.157738,
+        8.650548,
+        21.889768,
+        5.069172,
+        15.408516
+      ],
+      "C": [
+        11.443613,
+        57.85415,
+        6.460651,
+        7.908555,
+        15.748457,
+        10.422439,
+        5.40801,
+        6.854192,
+        5.66758,
+        21.615226,
+        7.554773,
+        39.654943,
+        10.585595,
+        11.716102,
+        4.750683,
+        81.329207,
+        5.025996,
+        4.087127,
+        6.986711,
+        9.113645,
+        3.951103,
+        5.943234,
+        8.682287,
+        4.284763,
+        28.728906,
+        17.243311,
+        8.640054,
+        4.251584,
+        14.159701,
+        12.982404,
+        9.288818,
+        9.517881
+      ],
+      "D": [
+        3.55634,
+        17.325975,
+        2.839543,
+        14.003848,
+        3.925724,
+        19.863586,
+        3.051772,
+        3.019504,
+        4.581549,
+        13.975965,
+        2.959494,
+        18.107118,
+        6.478668,
+        7.057918,
+        3.407807,
+        30.668039,
+        2.733464,
+        3.007616,
+        3.794608,
+        3.10346,
+        3.486265,
+        6.471878,
+        3.594517,
+        9.777591,
+        19.822013,
+        7.260061,
+        2.806584,
+        2.992443,
+        4.028278,
+        9.61663,
+        2.93009,
+        7.0065
+      ],
+      "E": [
+        8.148015,
+        68.995299,
+        7.109485,
+        40.783187,
+        10.348759,
+        55.182327,
+        7.613942,
+        6.491487,
+        9.283359,
+        39.756786,
+        9.020845,
+        26.999832,
+        17.238814,
+        38.725808,
+        7.286161,
+        336.281175,
+        8.633434,
+        6.547812,
+        11.306657,
+        7.618981,
+        8.864079,
+        12.278236,
+        8.109487,
+        31.243478,
+        72.572509,
+        15.767945,
+        5.994751,
+        11.913949,
+        8.598391,
+        8.628996,
+        6.54691,
+        11.042932
+      ]
+    }
+  ],
+  "summary": "Medians and ranges of five runs. Raw example uses median baseline total time."
+}

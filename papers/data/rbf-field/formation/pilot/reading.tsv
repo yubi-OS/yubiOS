@@ -1,0 +1,29 @@
+Achilli et al. · 2026	General class structure	https://arxiv.org/abs/2602.04404	S10–S11	Classes can differ through covariance or collective structure even with equal means. Compare class-conditional log partition functions alongside centroid separation. Preprint.
+Ambrogioni · 2025	Statistical thermodynamics	https://www.mdpi.com/1099-4300/27/3/291	S9–S11	Use symmetry and an order parameter to specify a transition before fitting one.
+Biroli et al. · 2024	Dynamical regimes	https://www.nature.com/articles/s41467-024-54281-3	S10–S15	Separate class commitment from eventual concentration on an individual example. Large-system optimal-score assumptions matter.
+El Alaoui, Montanari & Sellke · 2022	Stochastic localization	https://arxiv.org/abs/2203.05093	S11–S13	Track how sequential observations localize a distribution. The spin-glass sampler has its own assumptions.
+Esteban-Casadevall et al. · 2026	Fisher geometry	https://openreview.net/pdf?id=rD62pvl9vW	S4–S5	Compare distances between denoising distributions. A change of schedule can reparameterize a statistical manifold. A workshop result, distinct from a proof about Möbius lensing.
+Ghio et al. · 2024	Flows and autoregressive sampling	https://arxiv.org/abs/2308.14085	S11–S14	Compare observation channels through the conditional estimation problem they create.
+Handke et al. · ICML 2026	Entropy of class commitment	https://proceedings.mlr.press/v306/handke26a.html	S10–S12	Measure entropy separately for each semantic partition and localize the effect of guidance.
+Ho, Jain & Abbeel · 2020	DDPM	https://arxiv.org/abs/2006.11239	S1–S2	Specify corruption and reconstruction as separate operations. Preserve clean inputs for scoring.
+Ho & Salimans · 2022	Classifier-free guidance	https://arxiv.org/abs/2207.12598	S12–S14	Contrast conditional and unconditional predictions. Our embedding pulse is a different intervention.
+Kadanoff · 1966	Block scaling	https://doi.org/10.1103/PhysicsPhysiqueFizika.2.263	S3–S6	Coarsen the system, then ask which measurements remain comparable.
+Kamb & Ganguli · ICML 2025	Local and equivariant scores	https://proceedings.mlr.press/v267/kamb25a.html	S6–S9	Construct an explicit restricted score and test which behavior it explains. Convolutional image results do not confer locality on embedding coordinates.
+Karras et al. · 2022	EDM design space	https://arxiv.org/abs/2206.00364	S2–S4	Separate state scaling, schedule and solver before comparing trajectories.
+Karras et al. · 2024	EDM2 training	https://arxiv.org/abs/2312.02696	S14	Architecture used in the trained-model study. Preserve activation scale when comparing interventions.
+Kibble · 1976	Domain formation	https://doi.org/10.1088/0305-4470/9/8/029	S3–S9	Compare relaxation time with driving time. A final cluster diameter and initial correlation length answer different questions.
+Landau · 1937	Phase transition theory	https://shop.elsevier.com/books/collected-papers-of-ld-landau/ter-haar/978-0-08-010586-4	S7–S9	Use symmetry to constrain the nonlinear terms that can saturate growth. Link goes to collected papers.
+Li & Chen · ICML 2024	Critical windows	https://proceedings.mlr.press/v235/li24g.html	S10–S13	Between-group and within-group separation bound windows under mixture assumptions. Test the assumptions before importing bounds.
+Li, Karan & Chen · ICML 2025	Feature localization	https://proceedings.mlr.press/v267/li25at.html	S13–S15	Localization also applies to autoregressive generation. Use token prefixes as a separate clock.
+Montanari & Wu · 2023	Posterior sampling	https://arxiv.org/abs/2304.11449	S11	Separate the error of a conditional mean estimate from numerical discretization.
+Oquab et al. · 2023	DINOv2	https://arxiv.org/abs/2304.07193	S15	External evaluator used in the paper. Add a source-bound score to avoid evaluating with the generator alone.
+Raya & Ambrogioni · 2024	Spontaneous symmetry breaking	https://arxiv.org/abs/2305.19693	S7–S9	Follow loss of stability of a symmetric state. Distinguish externally supplied direction from spontaneous selection.
+Sakamoto et al. · 2024	Tubular neighborhoods	https://proceedings.mlr.press/v251/sakamoto24a.html	S5–S6	Track tangent and normal responses separately near a fitted curve or manifold.
+Sclocchi, Favero, Levi & Wyart · 2025	Probing latent hierarchy	https://proceedings.iclr.cc/paper_files/paper/2025/hash/b503810343f1c7e80fab37b400dbc7a8-Abstract-Conference.html	S3–S10	Use forward corruption and reverse sampling to see which attributes change together. Linked conference version.
+Sclocchi, Favero & Wyart · 2025	Hierarchical transitions	https://arxiv.org/abs/2402.16991	S10	Compare changes at parent and child levels, with an explicit generative hierarchy as a control.
+Sohl-Dickstein et al. · 2015	Nonequilibrium learning	https://arxiv.org/abs/1503.03585	S1–S15	Define the forward degradation and the reverse model before interpreting a return path.
+Song et al. · 2021	Score-based SDEs	https://arxiv.org/abs/2011.13456	S1–S11	State which clock and stochastic process generate the trajectory. Dropping the noise generally changes the distribution.
+Stanley · 1971	Critical phenomena	https://books.google.com/books?id=C3BzcUxoaNkC	S8–S9	Compare several system sizes before treating a crossover as critical scaling.
+Wilson & Fisher · 1972	Critical exponents	https://doi.org/10.1103/PhysRevLett.28.240	S8–S9	Fluctuations can change mean-field scaling. Keep exponent tests separate from descriptive slopes.
+Wilson · 1971	Renormalization	https://doi.org/10.1103/PhysRevB.4.3174	S3–S6	Ask which couplings survive repeated coarse graining and rescaling.
+Xiao, Rasul & Vollgraf · 2017	Fashion-MNIST	https://arxiv.org/abs/1708.07747	S0	Training data for the convolutional demonstration. Image translation symmetry needs a separate analogue in semantic data.

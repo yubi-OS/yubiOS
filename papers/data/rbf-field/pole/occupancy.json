@@ -1,0 +1,36 @@
+{
+  "primary": {
+    "negative_margin": {
+      "initial_error_auc": 0.528892455858748,
+      "final_error_auc": 0.4912196679438059,
+      "repair_among_initial_errors_auc": 0.5906862745098039
+    },
+    "native": {
+      "initial_error_auc": 0.48089887640449436,
+      "final_error_auc": 0.45242656449553004,
+      "repair_among_initial_errors_auc": 0.5915032679738562
+    },
+    "powered": {
+      "initial_error_auc": 0.4532905296950241,
+      "final_error_auc": 0.4800446998722861,
+      "repair_among_initial_errors_auc": 0.45016339869281047
+    }
+  },
+  "nested": {
+    "negative_margin": {
+      "initial_error_auc": 0.6395253682487725,
+      "final_error_auc": 0.5797164351851852,
+      "repair_among_initial_errors_auc": 0.656084656084656
+    },
+    "native": {
+      "initial_error_auc": 0.41230223677032185,
+      "final_error_auc": 0.42650462962962965,
+      "repair_among_initial_errors_auc": 0.5206349206349207
+    },
+    "powered": {
+      "initial_error_auc": 0.5058647026732133,
+      "final_error_auc": 0.5072337962962963,
+      "repair_among_initial_errors_auc": 0.48148148148148145
+    }
+  }
+}
