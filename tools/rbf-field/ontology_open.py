@@ -4,6 +4,7 @@ from collections import defaultdict
 from functools import lru_cache
 import numpy as np
 from scipy.special import softmax
+from scipy.spatial.distance import pdist
 from integration_data import unit, chart, kernel, known, get, save, c, occupations
 
 

@@ -1,0 +1,115 @@
+{
+  "native": {
+    "knownDepth": 157,
+    "matchedFamily": 219,
+    "unknownDepth": {
+      "massCoverage": 2.0,
+      "massFalseAncestor": 0.0,
+      "massF1": 0.005249343832020997,
+      "coverage": 168.0,
+      "falseAncestor": 20.0,
+      "exactSet": 24.0,
+      "ancestorF1": 0.40598050243719563,
+      "unsupported": 124.0,
+      "parent": 49.0,
+      "splitProposals": 2.0,
+      "correctSplit": 0.0,
+      "multi": 14.0,
+      "multiF1": 0.20374149659863944,
+      "threshold": 0.17708474048674222,
+      "reserve": 0.004440762545334459,
+      "meanNovel": 0.023545785367998857,
+      "calibration": 101
+    }
+  },
+  "lens": {
+    "knownDepth": 159,
+    "matchedFamily": 223,
+    "unknownDepth": {
+      "massCoverage": 4.0,
+      "massFalseAncestor": 0.0,
+      "massF1": 0.010498687664041995,
+      "coverage": 182.0,
+      "falseAncestor": 17.0,
+      "exactSet": 27.0,
+      "ancestorF1": 0.44705661792276,
+      "unsupported": 124.0,
+      "parent": 45.0,
+      "splitProposals": 21.0,
+      "correctSplit": 0.0,
+      "multi": 14.0,
+      "multiF1": 0.19659863945578232,
+      "threshold": 0.1815107895963873,
+      "reserve": 0.004552371619464525,
+      "meanNovel": 0.02004022024199405,
+      "calibration": 101
+    }
+  },
+  "zca": {
+    "knownDepth": 116,
+    "matchedFamily": 169,
+    "unknownDepth": {
+      "massCoverage": 0.0,
+      "massFalseAncestor": 0.0,
+      "massF1": 0.0,
+      "coverage": 99.0,
+      "falseAncestor": 15.0,
+      "exactSet": 5.0,
+      "ancestorF1": 0.20611173603299573,
+      "unsupported": 124.0,
+      "parent": 28.0,
+      "splitProposals": 5.0,
+      "correctSplit": 0.0,
+      "multi": 14.0,
+      "multiF1": 0.05612244897959184,
+      "threshold": 0.2148084440965411,
+      "reserve": 0.0007322614060921663,
+      "meanNovel": 0.006134181843854907,
+      "calibration": 101
+    }
+  },
+  "fisher": {
+    "knownDepth": 35,
+    "matchedFamily": 208,
+    "unknownDepth": {
+      "massCoverage": 154.0,
+      "massFalseAncestor": 5.0,
+      "massF1": 0.3601237345331835,
+      "coverage": 132.0,
+      "falseAncestor": 14.0,
+      "exactSet": 16.0,
+      "ancestorF1": 0.3113610798650168,
+      "unsupported": 124.0,
+      "parent": 0.0,
+      "splitProposals": 0.0,
+      "correctSplit": 0.0,
+      "multi": 14.0,
+      "multiF1": 0.22380952380952382,
+      "threshold": 0.11728719196717839,
+      "reserve": 0.87293552409079,
+      "meanNovel": 0.06915556247790283,
+      "calibration": 101
+    }
+  },
+  "multipleParents": 42,
+  "openOccupation": [
+    {
+      "n": 430,
+      "background": 0.18783528243265957,
+      "novelWins": 20.0,
+      "majorCorrect": 215.0,
+      "correctFallback": 5.0,
+      "meanReserve": 0.0917740150916483,
+      "calibration": 322
+    },
+    {
+      "n": 442,
+      "background": 0.1837482183703525,
+      "novelWins": 19.0,
+      "majorCorrect": 208.0,
+      "correctFallback": 4.0,
+      "meanReserve": 0.08258897834427628,
+      "calibration": 314
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "native": {
+    "n": 18,
+    "concept": 6,
+    "vocabulary": 51,
+    "field": 80
+  },
+  "lens": {
+    "n": 18,
+    "concept": 9,
+    "vocabulary": 43,
+    "field": 80
+  },
+  "center": {
+    "n": 18,
+    "concept": 6,
+    "vocabulary": 38,
+    "field": 80
+  },
+  "centerLens": {
+    "n": 18,
+    "concept": 11,
+    "vocabulary": 32,
+    "field": 80
+  }
+}
