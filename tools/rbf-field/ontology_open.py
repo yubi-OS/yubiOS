@@ -170,6 +170,16 @@ def open_set(K, ref, test, ids, parents, alpha=0.1):
         selected = {p for p, s in zip(candidates, support[i]) if s > tau}
         pred = set().union(*(visible(p) for p in selected)) - {"Thing"}
         gold = truth(i)
+        # Climb from the highest weight reference along every surviving parent branch.
+        seed = ids[train[Z[i].argmax()]]
+        climb = {
+            p
+            for p, z in zip(candidates, mass[i])
+            if p in visible(seed) and z >= 1 - alpha
+        }
+        stats["massCoverage"] += bool(climb)
+        stats["massFalseAncestor"] += bool(climb - gold)
+        stats["massF1"] += 2 * len(climb & gold) / max(1, len(climb) + len(gold))
         stats["coverage"] += bool(pred)
         stats["falseAncestor"] += bool(pred - gold)
         stats["exactSet"] += pred == gold
@@ -186,6 +196,7 @@ def open_set(K, ref, test, ids, parents, alpha=0.1):
             stats["multiF1"] += 2 * len(pred & gold) / max(1, len(pred) + len(gold))
     stats["multiF1"] /= max(1, stats["multi"])
     stats["ancestorF1"] /= len(test)
+    stats["massF1"] /= len(test)
     return dict(
         stats,
         threshold=tau,

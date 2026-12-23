@@ -1193,3 +1193,53 @@ The receiver takes only the new vector and fixed reference information. On the f
 ## How to read a claim
 
 A chart inverse requires the pole, power and coordinates. A curve needs the address. A kernel response needs a landmark and bandwidth. A vote needs a labeled reference. A decision bound assumes the pair and weights stay frozen. A gain forecast needs a tested distribution of answers. For any measured improvement report the held-out denominator, comparator, cost and null alongside the result. The linked Lean files cover their stated algebraic results. The fitted models, sampling assumptions and empirical outcomes require the separate replays.
+
+## Integrated revision · geometry to readback
+
+Use the [protocol](integration/PLAN.md) and [implementation](../../../tools/rbf-field/INTEGRATION.md) for this separate comparison. Frozen historical operating points retain their original definitions.
+
+### Geometry, priors and stopping
+
+With unit vectors, the Gaussian log weight is $\log\pi_c-\log n_c+s(q^\top r_i-1)$ for $i\in R_c$ and $s=2\gamma$. Summing reference probabilities gives a class average with the stated prior. Duplicating an entire class changes nothing with fixed $\pi$, whereas equal reference weights imply $\pi_c=n_c/N$. Keep the original Q44 empirical mode explicitly for replay. A positive $s\lambda_{\max}(C)-1$ selects the expanding branch. All 96 old role cases expand at their recorded scale. That sample supplies no evidence for the other branch.
+
+For feature map $\phi$ and subtree mean $\mu_v$, retain both $\rho_v=\|\mu_v\|$ and $S_v=\langle\phi(q),\mu_v\rangle/\rho_v$. Since $k(q,q)=1$, the mean training cosine to the central ray is $\rho_v$. The cap margin $m_v=\arccos\rho_v-\arccos S_v$ is directional. A concentrated group demands closer alignment. The cap radius is a proxy, not a calibrated quantile. Train a ridge ranking model on withheld insertions, comparing a terminal edge $(p,\varnothing)$ with an interior split $(p,v)$. Hide incident edges and contract the whole withheld set before computing features.
+
+Let $Z_0=\exp(-E_0/\tau)$ compete with the visible masses. For an ancestor use
+
+$$P_v=\frac{\sum_{i\in\mathrm{Desc}(v)}Z_i}{Z_0+\sum_i Z_i},\qquad A_v=P_v(1+\tanh(4m_v))/2.$$
+
+Count each reference once per ancestor. Overlapping ancestors need not sum to one. A simple fallback climbs from the winning reference to supported ancestors with $P_v\ge 1-\alpha$, otherwise root. The selective rule uses the order statistic at $\lceil(n+1)(1-\alpha)\rceil$ of maximum false-ancestor support per calibration row, accepting strict exceedances and closing upwards. A rank above $n$ requires abstention. The split argument requires exchangeable calibration and future scores under a fixed graph. A taxonomy split alone cannot ensure this. Score ancestor F1 and root-only outcomes separately from oracle-depth path accuracy. For disjoint SOC groups, background competition takes place under the predicted major group. A novel child does not certify its predicted parent.
+
+### Transitions and paid verification
+
+The winner alone is insufficient as a state. Two rows with identical leaders can give different outcomes to the same answer when their margins or remaining subgroup weights differ. Markov aggregation would require equal total transition probabilities to every destination block for every member of a source block. Retain the entire history and the posterior over five-digit subgroups $u$ inside $c$. For Bernoulli rate $a_{uj}$ shrunk toward the major-group rate, use
+
+$$w_u(H)\propto p_{c(u)}(x)\frac{n_u}{n_{c(u)}}\prod_{(j,z)\in H}a_{uj}^z(1-a_{uj})^{1-z},\quad p_c=\sum_{u\in c}w_u.$$
+
+This models dependence through subgroup membership. Conditional independence within subgroups remains an assumption. An alternative sparse menu would charge $\beta k\log(e|H|/k)$ for choosing $k>0$ answers, zero for the empty set, or a calibrated omission cost. Here every answer stays in the likelihood until a separate terminal verifier. Choosing favorable signs retrospectively changes a zero-mean noise sum into a sum of positive parts. Any resulting false-reachability percentage depends on the noise and deficit model.
+
+Write $r_{cj}=\sum_{u\in c}w_ua_{uj}/p_c$. Score each available question by extrinsic Jensen–Shannon divergence per cost
+
+$$E_j=\sum_c p_c D_{\rm KL}\left({\rm Ber}(r_{cj})\,\middle\|\,{\rm Ber}\left(\frac{\sum_b p_b r_{bj}-p_c r_{cj}}{1-p_c}\right)\right).$$
+
+This can be positive with no immediate change in the winner. The leader-only term can vanish when challengers cancel. No global budget optimality follows. On the top five, let $I_{abj}=(r_a-r_b)^2/[\bar r(1-\bar r)]$ using the major-group rates at coordinate $j$ and their midpoint. Add the observed pair log likelihood ratios weighted by $I/(1+I)$ to the posterior log odds $d_{ab}$. This reuses observed evidence for ranking and needs an independent test. Set $P_{ab}=(1+\sum_H I_{abj})\sigma(-d_{ab})/M$ off diagonal, with $M$ the largest incident weight sum, and complete the diagonal. Solve $qP=q$. Consistent odds satisfy detailed balance. For the strongest triangle circulation $h=|d_{ab}+d_{bc}+d_{ca}|$, blend global and triangle EJS in ratio $1:h$. Pure log posterior differences telescope to zero.
+
+A proposed change freezes both candidates. Pay for a distinct, unasked high-contrast coordinate and use only its log likelihood ratio for acceptance. A terminal decision has no second attempt. For grouped maximum harmful score $L_g$ and $G$ calibration groups choose the smallest nonnegative threshold with
+
+$$\frac{1+\sum_g\mathbf 1[L_g>t]}{G+1}\le\alpha.$$
+
+Use infinity if needed. This is a monotone group-loss risk-control rule. The four-fold estimate with a shared adaptive budget is exploratory. It does not certify conditional precision or a population harm bound. S5/S6/S9 residuals stay diagnostic. Q31's stability measurements have a different meaning.
+
+### Instability and causal tests
+
+For a homogeneous equilibrium on a graph with positive Laplacian eigenvalues $\ell$ (and constant mode zero), a perturbation evolves by $J-\ell D$. For two components with diagonal diffusivities require $\mathrm{tr}J<0$, $\det J>0$, $B=D_2J_{11}+D_1J_{22}>0$ and $B^2>4D_1D_2\det J$. An actual mode must lie strictly between the roots of $D_1D_2\ell^2-B\ell+\det J$. Equal diffusion shifts every eigenvalue left. The finite cycle supplies $\ell_k=4\sin^2(\pi k/N)$. Continuous wavelengths can miss a sampled domain.
+
+Under the Gaussian observation model of Q43, $\partial_y m=sC$ and the log-precision drift has Jacobian $sC-I$. For a time-varying field, the relevant finite gain is the singular spectrum of the ordered product of step Jacobians. Positive pointwise growth, a uniform symmetry-breaking mode and a classical finite-wavelength instability are distinct. On decoder positions measure the full centered finite-difference Jacobian, transform both position axes by the DFT and measure off-block energy before interpreting a frequency. Attention need not be translation equivariant. Compare the leading right singular vector with active sparse dictionary columns learned on references, then remove a selected feature contribution or an equal-length random vector. Compare downstream state displacement and actual token flips near a sign crossing and away. These are local interventions in Q39D. They do not establish a reaction–diffusion law or human-readable feature identity.
+
+### Codec and reconstruction
+
+For integer grid $q=\operatorname{round}(2^b x)$, a Givens step uses three shears $x\gets x+R(ay)$, $y\gets y+R(cx)$, $x\gets x+R(ay)$ with $a=-\tan(\theta/2)$ and $c=\sin\theta$. Store fixed-point multipliers and invert in reverse order by subtraction using the identical rounding map. This recovers grid integers even with approximate rotations. Rotate the pole first, center its coefficient and fit local PCA blocks to avoid a dense rotation table. A reversible sum/difference butterfly has $d=a-b$, $s=b+\lfloor d/2\rfloor$, $b=s-\lfloor d/2\rfloor$. The DCT belongs on ordered samples such as the log-precision trajectory. Arbitrary embedding indices lack a spatial frequency order.
+
+The high-rate variance proxy is $(2D)^{-1}\sum_i\log_2[(\sigma_i^2+1)/(\lambda_i+1)]$ with variances in integer units before and after lifting. The floor matters when centered reference rank is at most 403. Report actual entropy-coded bytes plus the model separately. Preserve float bit patterns in a separate byte-plane stream. For lossy vectors, allocate by rank of between/within variance with an additional $\lceil\log_2 s\rceil$ bits. For unit references each log weight changes by at most $s\|\hat x-x\|$, so margins below twice this bound can be at risk. Changing the reference bank or fitting a new lens requires new bounds.
+
+For a text hypothesis with unit embedding $y$, the tangent correction is $(I-yy^\top)(x-y)=x-(x^\top y)y$. This is a projected chord, not the geodesic logarithm. Condition a frozen subword decoder on the six geometric measurements, $y$, the residual and the prior text. Retain the incumbent unless cosine improves and available role support does not decrease. Copy verified spans independently. A monotonically increasing similarity can still erase a proposition. Exact text, facts and independent role readback remain separate endpoints.

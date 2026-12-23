@@ -81,3 +81,10 @@ Q32 asks which **reader operations** carry the decision. The stored BGE-M3 vecto
 | [Covert et al., Learning to Maximize Mutual Information for Dynamic Feature Selection](https://proceedings.mlr.press/v202/covert23a.html) | Information can prioritize an adaptive shortlist. Q32 separately measures whether fields bought with that shortlist made the target attainable and whether the reader actually selected it. |
 
 These references motivate the experimental design. None measured this corpus or supplies a performance estimate for the reader.
+
+## Integrated revision reading guide
+
+- [Extrinsic Jensen–Shannon divergence](https://arxiv.org/abs/1307.0067), [pairwise coupling](https://www.jmlr.org/papers/v5/wu04a.html) and [conformal risk control](https://arxiv.org/abs/2208.02814) inform acquisition, stationary balance and thresholding. The cycle blend and shared budget are local variants.
+- [Whitening](https://arxiv.org/abs/2103.15316), [entailment cones](https://proceedings.mlr.press/v80/ganea18a.html), [TaxoExpan](https://arxiv.org/abs/2001.09522) and [hierarchical selective classification](https://arxiv.org/abs/2405.11533) motivate the geometry comparisons. The RKHS cap uses chordal kernels.
+- [Vec2Text](https://aclanthology.org/2023.emnlp-main.765/), [ALGEN](https://arxiv.org/abs/2502.11308) and [Zero2Text](https://arxiv.org/abs/2602.01757) motivate iterative readback and adapter controls. The frozen [FLAN-T5-small](https://huggingface.co/google/flan-t5-small) pilot uses public definitions.
+- [Turing](https://doi.org/10.1098/rstb.1952.0012), [Ambrogioni](https://arxiv.org/abs/2603.20092), [Zhang et al.](https://arxiv.org/abs/2605.04830) and [Tinaz et al.](https://arxiv.org/abs/2504.15473) motivate separate dispersion, critical-time and sparse feature tests. None supplies a decoder stability certificate.

@@ -763,3 +763,15 @@ Q44 separates the sender's prediction, the text that expresses it and the receiv
 
 The optional post-study retry reached 92/96 on those same fresh rows. The two source errors passed both readers. Keep the source and disagreement record available. The research code changes no production routes, weights or verification requirements.
 
+
+## Integrated revision across S0–S15
+
+[Scope](integration/PLAN.md) · [Math](MATH.md#integrated-revision--geometry-to-readback) · [Replay](../../../tools/rbf-field/INTEGRATION.md)
+
+1. Preserve the source, exact identifiers, roles and provenance alongside the embedding. Encode a dense bank losslessly for audit or use a declared grid and model identifier for transmission.
+2. Fit the reference pole, optional source correction, tangent whitening or supervised projection before evaluating placement. Keep class prior and reference count explicit. Expose concentration, normalized direction, novel mass and supported ancestors together. The unknown-depth path cannot read the held node or its edges.
+3. Keep spectral residuals available for diagnostics only in this policy. Update the whole subgroup posterior with paid answers. Compare the top five and direct the next question toward inconsistent edges. Freeze a switch before purchasing a separate verifier. A pending or rejected switch leaves the original decision intact.
+4. Record local covariance growth, observed layer response, position mixing and intervened token changes separately. Compare controls on identical inputs.
+5. Pass semantic measurements to a frozen subword model, copy verified spans and return candidates to the encoder. Each correction records a retained text and score. Recheck role order with an independent receiver. Empty proposals, missing evidence and root fallback remain observable outcomes.
+
+The new programs operate offline except explicit bank generation. Existing production routes and historical benchmark definitions stay fixed.

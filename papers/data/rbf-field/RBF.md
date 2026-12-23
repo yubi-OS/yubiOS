@@ -121,3 +121,9 @@ Held-out mean chord residuals: mean direction 0.741, rank-1 PCA geodesic 0.712, 
 | S7 atom | $\Delta_k$ for the additive ledger; MMD for joint corpus moves | Equivalence and non-composition measured live |
 | S8–S10 classes and hierarchy | Characteristic-kernel group test, conditional depth-by-depth resolution, LCA alignment, RBF average-linkage tree as the self-ordered hierarchy | Measured live; resolved depth 3 of 5 |
 | S9 spectra | vMF ↔ heat kernel, $t=1/(2\kappa)$; Hamming kernel = RBF on the cube | Identity and table |
+
+## Lens limits and reference-only controls
+
+In the chart $u=(x-hp)/(1+h)$, $h=p^\top x$, dilation by $s$ multiplies local lengths by $s(1+\|u\|^2)/(1+s^2\|u\|^2)$. The metric multiplier is its square. For $s\ne1$ the unit-scale latitude is $h=(s-1)/(s+1)$. This is a local length statement. A scalar lens cannot distinguish azimuths at the same latitude. Test anisotropy by replacing $u$ with $\sqrt\lambda(\Sigma+\lambda I)^{-1/2}u$ and matching the reference RMS radius before lifting. Null directions retain unit gain before matching. As regularization increases this approaches the matched scalar map. The supervised comparison projects onto the span of ridge within-scatter inverse times centered class means. For vocabulary alignment subtract each reference source mean, add the global mean and renormalize before lensing. Leave unseen sources unchanged.
+
+On the unit sphere the degree-one to degree-zero eigenvalue ratio at concentration one is $I_{512}(1)/I_{511}(1)\simeq0.00097656$. Multiplicity and the input coefficients still determine energy. This ratio alone cannot establish total harmonic mass or justify deleting vector coordinates. See the [integrated derivations](MATH.md#integrated-revision--geometry-to-readback).
