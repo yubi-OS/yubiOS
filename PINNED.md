@@ -139,3 +139,7 @@ Pulled at build time by `ci_firmware-rk.yml`, which fails closed on a sha256 mis
 | `rockchip-linux/rkbin` | `3e288fe814e059dd06833495f845cab04ac20a5c` | `bin/rk35/rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.24.bin` | `2853a0da7ab895af43d50615af73eccf0694115dd0202483ee1c93c9071a42c3` `# v1.24` | `ROCKCHIP_TPL` for the RK3588 (`rock5b-rk3588`) legs |
 
 Redistribution: the blob is Rockchip-proprietary. The packed `u-boot-rockchip.bin` embeds it, so publishing that image needs the licence decision first. See `refs/rk3588-ddr-tpl-source-2026-07-29.md`.
+
+## Research replay inputs
+
+RBF-field binary replay source in yubi-OS/yubiOS at commit `98f89db24033bd080a71f2363d91fb7e80ced871`. [Per-file SHA-256 manifest](papers/data/rbf-field/ASSETS.sha256). Use the exact commit for the GitHub source archive and single-file downloads. Archive container timestamps and compression may vary. Check the uncompressed members before use.

@@ -44,6 +44,10 @@ on:
       - 'papers/data/rbf-field/grounded/**'
       - 'papers/data/rbf-field/relations/**'
       - 'papers/data/rbf-field/corroboration/**'
+      - 'papers/data/rbf-field/formation/**'
+      - 'papers/data/rbf-field/transport/**'
+      - 'papers/data/rbf-field/integration/**'
+      - 'papers/data/rbf-field/ASSETS.sha256'
       - 'papers/data/rbf-field/MATH.md'
       - 'papers/data/rbf-field/ratios-review/checkpoint/**'
 permissions:
@@ -59,6 +63,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Restore pinned replay inputs
+        run: python3 tools/rbf-field/replay_assets.py
       - name: Install offline replay dependencies
         run: |
           sudo apt-get update -qq
@@ -122,13 +128,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Restore pinned replay inputs
+        run: python3 tools/rbf-field/replay_assets.py --only repair/vectors.f32
       - name: Extract just the Q29 reader and its archived inputs
         shell: bash
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/q29"
           mkdir -p "$out"
-          git archive HEAD -- LICENSE tools/rbf-field/{adaptive*.mjs,ADAPTIVE.md} \
+          tar -cf - -- LICENSE tools/rbf-field/{adaptive*.mjs,ADAPTIVE.md} \
             papers/data/rbf-field/{adaptive,MATH.md,DATAFLOW.md,QUESTION-AUDIT.md} \
             papers/data/rbf-field/repair/{LICENSE.md,occupations.json,receipt.json,vectors.f32} \
             papers/data/rbf-field/transitions/{LICENSE.md,skills.json} \
@@ -157,13 +165,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Restore pinned replay inputs
+        run: python3 tools/rbf-field/replay_assets.py --only repair/vectors.f32
       - name: Extract the Q30 reader, frozen traces and reference inputs
         shell: bash
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/q30"
           mkdir -p "$out"
-          git archive HEAD -- LICENSE tools/rbf-field/{fusion*.mjs,FUSION.md,adaptive*.mjs} \
+          tar -cf - -- LICENSE tools/rbf-field/{fusion*.mjs,FUSION.md,adaptive*.mjs} \
             papers/data/rbf-field/{fusion,MATH.md,DATAFLOW.md,SOURCES.md,QUESTION-AUDIT.md} \
             papers/data/rbf-field/repair/{LICENSE.md,occupations.json,receipt.json,vectors.f32} \
             papers/data/rbf-field/transitions/{LICENSE.md,skills.json,receipt.json} \
@@ -199,6 +209,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Restore pinned replay inputs
+        run: python3 tools/rbf-field/replay_assets.py --only repair/vectors.f32
       - name: Refit Q31 within families and replay both frozen panels offline
         shell: bash
         run: |
@@ -216,6 +228,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Restore pinned replay inputs
+        run: python3 tools/rbf-field/replay_assets.py --only repair/vectors.f32
       - name: Refit Q32 and check paid subsets, interventions and matched comparisons
         shell: bash
         run: |
@@ -234,6 +248,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Restore pinned replay inputs
+        run: python3 tools/rbf-field/replay_assets.py --only repair/vectors.f32
       - name: Refit Q33, replay paid and full-information decisions, and verify the outcome join
         shell: bash
         run: |
@@ -251,6 +267,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Restore pinned replay inputs
+        run: python3 tools/rbf-field/replay_assets.py --only repair/vectors.f32
       - name: Refit Q34 and verify both locked shortlists before joining outcomes
         shell: bash
         run: |
@@ -269,6 +287,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Restore pinned replay inputs
+        run: python3 tools/rbf-field/replay_assets.py --only repair/vectors.f32
       - name: Refit Q35 and compare six 705-check schedules before the outcome audit
         shell: bash
         run: |
@@ -289,6 +309,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Restore pinned replay inputs
+        run: python3 tools/rbf-field/replay_assets.py --only repair/vectors.f32
       - name: Refit Q36 inside reference folds and audit fixed Q35 purchases
         shell: bash
         run: |
@@ -309,6 +331,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Restore pinned replay inputs
+        run: python3 tools/rbf-field/replay_assets.py --only repair/vectors.f32
       - name: Refit Q36b gates and verify all switches before joining outcomes
         shell: bash
         run: |
@@ -327,6 +351,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Restore pinned replay inputs
+        run: python3 tools/rbf-field/replay_assets.py --only repair/vectors.f32
       - name: Refit Q37 and verify release transfer, field costs and conditional shuffles
         shell: bash
         run: |
@@ -346,6 +372,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Restore pinned replay inputs
+        run: python3 tools/rbf-field/replay_assets.py --only repair/vectors.f32
       - name: Refit Q38 on reference families and replay frozen rating comparisons
         shell: bash
         run: |
@@ -372,6 +400,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Restore pinned replay inputs
+        run: python3 tools/rbf-field/replay_assets.py
       - name: Verify Q39 generation and score archived Cloudflare returns offline
         shell: bash
         run: |
@@ -379,6 +409,9 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y python3-numpy python3-scipy python3-openpyxl python3-torch
           (cd papers/data/rbf-field/conditioning && sha256sum -c SHA256SUMS)
+          node --test tools/rbf-field/review.test.mjs
+          /usr/bin/python3 tools/rbf-field/test-width-receipt.py
+          /usr/bin/python3 tools/rbf-field/test-decoder-profile.py
           /usr/bin/python3 tools/rbf-field/test-condition.py
           /usr/bin/python3 tools/rbf-field/condition-score.py check
           /usr/bin/python3 tools/rbf-field/condition-review.py "$RUNNER_TEMP/Q39-review.html"
@@ -396,6 +429,11 @@ jobs:
         run: |
           set -euo pipefail
           (cd papers/data/rbf-field/relations && sha256sum -c SHA256SUMS)
+          (cd papers/data/rbf-field/formation && sha256sum -c SHA256SUMS)
+          (cd papers/data/rbf-field/transport && sha256sum -c SHA256SUMS)
+          /usr/bin/python3 tools/rbf-field/test-formation.py
+          /usr/bin/python3 tools/rbf-field/test-transport.py
+          /usr/bin/python3 tools/rbf-field/test-integration.py
           /usr/bin/python3 tools/rbf-field/test-relations.py
           /usr/bin/python3 tools/rbf-field/relation-score.py replay
           /usr/bin/python3 tools/rbf-field/relation-review.py "$RUNNER_TEMP/PR342-Q41-review.html"
@@ -422,6 +460,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Restore pinned replay inputs
+        run: python3 tools/rbf-field/replay_assets.py --only repair/vectors.f32
       - name: Reproduce Q42 decisions before joining occupation labels
         shell: bash
         run: |
