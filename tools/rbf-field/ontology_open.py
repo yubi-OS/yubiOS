@@ -91,6 +91,20 @@ def edge_features(K, ref, ids, parents):
     return candidates, features
 
 
+def contract(parents, hidden):
+    def surviving(p):
+        if p not in hidden:
+            return {p}
+        return set().union(*(surviving(a) for a in parents.get(p, [])))
+
+    graph = {
+        k: sorted(set().union(*(surviving(p) for p in v)))
+        for k, v in parents.items()
+        if k not in hidden
+    }
+    return graph, surviving
+
+
 def edge_model(K, train, ids, parents):
     # Hide complete nodes including incident edges. Reconnect children to retained parents.
     xx = np.eye(8) * 0.1
@@ -98,16 +112,7 @@ def edge_model(K, train, ids, parents):
     for part in np.array_split(train, 4):
         hidden = {ids[i] for i in part}
 
-        def surviving(p):
-            if p not in hidden:
-                return {p}
-            return set().union(*(surviving(a) for a in parents.get(p, [])))
-
-        graph = {
-            k: sorted(set().union(*(surviving(p) for p in v)))
-            for k, v in parents.items()
-            if k not in hidden
-        }
+        graph, surviving = contract(parents, hidden)
         edges, features = edge_features(K, np.setdiff1d(train, part), ids, graph)
         for i in part:
             name = ids[i]
@@ -135,14 +140,16 @@ def open_set(K, ref, test, ids, parents, alpha=0.1):
     chain = ancestors(parents)
     # A held calibration slice fixes a reserve and a simultaneous ancestor threshold.
     train, cal = ref[len(ref) // 4 :], ref[: len(ref) // 4]
-    names, rho, sim = membership(K, train, ids, chain)
-    edge, features = edge_features(K, train, ids, parents)
-    coef = edge_model(K, train, ids, parents)
+    graph, _ = contract(parents, {ids[i] for i in np.r_[test, cal]})
+    visible = ancestors(graph)
+    names, rho, sim = membership(K, train, ids, visible)
+    edge, features = edge_features(K, train, ids, graph)
+    coef = edge_model(K, train, ids, graph)
     candidates = [p for p in names if p != "Thing"]
     # Normalized reference mass. Count a descendant only once per ancestor.
-    inc = np.array([[p in chain(ids[j]) for p in candidates] for j in train], float)
+    inc = np.array([[p in visible(ids[j]) for p in candidates] for j in train], float)
     Z = K[:, train] ** 4
-    bg = float(np.quantile(Z[cal].max(1), 0.1))
+    bg = float(np.quantile(np.partition(Z[train], -2, axis=1)[:, -2], 0.1))
     denom = Z.sum(1) + bg
     mass = (Z @ inc) / denom[:, None]
     novel = bg / denom
@@ -161,7 +168,7 @@ def open_set(K, ref, test, ids, parents, alpha=0.1):
     stats = defaultdict(float)
     for i in test:
         selected = {p for p, s in zip(candidates, support[i]) if s > tau}
-        pred = set().union(*(chain(p) for p in selected)) - {"Thing"}
+        pred = set().union(*(visible(p) for p in selected)) - {"Thing"}
         gold = truth(i)
         stats["coverage"] += bool(pred)
         stats["falseAncestor"] += bool(pred - gold)
