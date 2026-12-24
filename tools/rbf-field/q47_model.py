@@ -4,14 +4,12 @@ from pathlib import Path
 import numpy as np
 from q46_model import (
     bank,
+    OUT,
     matrix,
     historical,
     design,
     pair_features,
-    OUT,
     load,
-    restore,
-    forecast,
 )
 from q45_policy import read, predict
 from q46_freeze import simple
@@ -234,7 +232,7 @@ def lock():
     fixed = np.vstack([y[m, :, 0] for _, y, m in rows[18:]]).sum(0)
     threshold, size = sizing(rows[:18], cal)
     print(size, cal, threshold, fixed)
-    files = list(REF.glob("*")) + [OUT / "lock.json"]
+    files = list(REF.glob("*")) + [Path("papers/data/rbf-field/survival/lock.json")]
     for i in range(24):
         files.extend(
             Path("val", str(i), k) for k in ("bank.json", "keys.json", "keys.f32")

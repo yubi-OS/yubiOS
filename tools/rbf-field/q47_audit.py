@@ -89,7 +89,7 @@ def panel(i, p, paid, back, fixed):
             count[event, direction] += 1
             u, g, n, text = a["sent"][str(j)]
             assert t == u == j % 48 // 2 and g == rule["selected"][event, direction]
-            assert parse(text, OPEN[i >= N][g // 2], g % 2 == 0) == b["events"][t]
+            assert parse(text, OPEN[i >= N][g // 2], g % 2 == 0) == list(b["events"][t])
             assert text == texts["returns" if g < 2 else "alternate"][2 * t + 1 - g % 2]
             assert n <= 8192
             sizes.append(

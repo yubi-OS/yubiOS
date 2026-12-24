@@ -5,7 +5,7 @@ from functools import lru_cache
 import re, sys
 import numpy as np
 from q47_data import OPEN, N, TOTAL
-from q47_model import D, REF, HEADS, features, scores, choose
+from q47_model import D, REF, features, scores, choose
 from q46_model import bank, matrix, historical, OUT, load, restore, forecast
 from q46_freeze import simple
 from q45_policy import read, acquire
