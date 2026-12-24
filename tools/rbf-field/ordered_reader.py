@@ -32,6 +32,8 @@ def proposals(m, x, prev=None, width=4, limit=320, precision=True):
     size = 64 // width
     for i in range(0, len(x), size):
         v = x[i : i + size]
+        if len(x) > 100:
+            print("generating", i, len(x), flush=True, file=__import__("sys").stderr)
         if prev is None:
             args = m.memory(v)
         else:
@@ -43,7 +45,12 @@ def proposals(m, x, prev=None, width=4, limit=320, precision=True):
                 num_beams=width,
                 num_return_sequences=width,
                 max_new_tokens=limit,
-                use_cache=True
+                use_cache=True,
+                **(
+                    {"early_stopping": True, "repetition_penalty": 1.2}
+                    if width > 1
+                    else {}
+                )
             )
         lines = m.tok.batch_decode(ids, skip_special_tokens=True)
         for k in range(0, len(lines), width):
