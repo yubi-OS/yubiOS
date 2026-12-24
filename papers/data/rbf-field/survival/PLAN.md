@@ -1,0 +1,19 @@
+# Q46 · Frozen design
+
+Follow the [post-Q45 plan](../entropy/Q46.md). The primary question is whether **calibrated receiver plus predicted wording** improves supported ordered delivery over **voice mean plus active** at one source check per two inputs. All comparisons below are fixed before access to test embeddings.
+
+## Experimental units
+
+Each simulated vocabulary block has four new names, all six unordered pairs, two new predicates and both roles and voices in two constructions. The same words never cross blocks. Constructions change by split, with a shared test grammar. Of 12 events per block, eight have one usable record, two are removed from the bank, one is unavailable and one conflicts. Every event contributes eight rows. Hide whole events and permute the visible bank using seed 4600 plus the block index. Neutral, contextual and emitted forms use Cloudflare BGE-M3 CLS at width 1,024. Fit on blocks 0–5. Calibrate on 6–9. Evaluate once starting at 10.
+
+Estimate planning variance from six fit-only leave-one-block-out pilot differences at 48 checks using the uncalibrated prototype and no test or calibration data. Specify a five percentage point effect. Use the approximate normal rule ceil((2.80 × sample SD / 0.05)²) with a 12-block minimum and 30-block resource ceiling. Report truncation and pilot uncertainty. Freeze the count, fit and calibration before generating test vectors. Fixed block rosters are designed cases, so the interval describes sampled blocks under this grammar.
+
+Keep an external audit separate. Four Wimbledon finals supply independently reported winners and losers in reciprocal pairs. Use contemporary reporting to specify queries and the official draw records to verify them by year and division. No refit or primary denominator changes. This is a small documentary check without blinded human review.
+
+## Interventions and controls
+
+Use Q45’s locked native signed proposal, larger gaps first, reverse only on refutation. Use its presence, event and direction estimates for the secondary expected-yield policy. Multiply by the estimated survival of the requested wording. Use Q45 tie handling and active at equal wording probabilities. Simulate caps 0, 48, 96 and 192 within each block. Charge each check including retries. Keep one positive EV02 packet, one sentence and one return embedding per verified row. Both arms have identical limits of 8192 packet bytes, 128 UTF-8 sentence bytes and 4096 raw return bytes per positive. Exceeding a limit fails the gate. Keep offline precomputation separate.
+
+Fit an orientation-odd logistic contrast on historical fit receipts and calibrate its scale on disjoint blocks. Keep event selection independent of the source. The receiver sees only one return vector and a permuted neutral bank. Compare nearest, voice mean, native and two-frame readback. Reshuffle bank order and exchange both role conventions, remove true events and probe wrong predicates. Compare constant, margin, geometry and entropy/heat forecasts. Predict correctness and same-voice pair swap and collapse before purchase. Never pass test wording embeddings or a second query variant into selection. Both-voice lookup is hindsight only.
+
+Freeze the two orders with charged replies, chosen texts, per-form predictions and returns separately from evaluation labels. Compute the primary paired difference over all rows. Resample complete test blocks in 20,000 paired draws with seed 46046. Promote only if the percentile 95% interval is wholly positive, unsupported assertions do not increase, costs pass and recovery of both directions on all eligible events does not decline. Report fixed versus selected wording crossed with the two receivers, and secondary scheduling descriptively. Count silence as failure for delivery. Score structural return errors even on skipped eligible pairs. Keep the [seven measurements](../MATH.md#entropy) diagnostic and outside the promotion rule.
