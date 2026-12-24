@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q49
 
+[Q49 validation · Other projective axes](#axis) · [Results](axis/results.json) · [Protocol](axis/protocol.json)
+
 [Q49 · Axis, orientation and magnitude](#q49) · [S0–S15 results](DATAFLOW.md#q49)
 
 [Q48 validation · Mention order on fresh events](#order) · [Results](order/results.json) · [Protocol](order/protocol.json)
@@ -2229,3 +2231,68 @@ For example, start at $`(m_+,m_-)=(3,1)`$. Both messages select the same directi
 ### One information diagnostic
 
 At the final S15 readback only, estimate $`H(D\mid E,\widehat Y,B_{\rm bank})`$ on the balanced return panel using the [existing conditional entropy definition](#entropy). Here <i>D</i> is true direction, <i>E</i> the true unordered event, $`\widehat Y`$ the receiver output including silence and $`B_{\rm bank}`$ the bank identifier. Give both directions equal weight. A consistent swap can leave zero uncertainty. Keep exact oriented hits and explicit swaps as the decision evidence.
+
+<a id="axis"></a>
+
+## Q49 validation · Which line carries the relation?
+
+**Fresh result.** Across 800 comparisons of opposing role contrasts, all 800 cosines were negative. The mean signed cosine was −0.99536 and the mean of the squares was 0.99074. The frozen single-message reader scored 1,592/3,200 (49.75%). The [replication intervals](DATAFLOW.md#axis) support the original near-chance interpretation. The exact historical accuracy is above the new interval. [Measurements](axis/results.json) · [Original Q49 derivation](#q49-plan)
+
+### Why the same projective line can track the wrong variable
+
+Fix a pair of participants in a reference order A, B. Let <i>y</i> be +1 if A acts and −1 if B acts. Let <i>p</i> be +1 if the actor appears first in the opening roster and −1 otherwise. The roster order <i>o</i> is +1 for A then B and −1 for B then A. Thus <i>o</i> = <i>yp</i> and <i>y</i> = <i>op</i>. For one opening and voice, the four unit embeddings have the exact Walsh expansion
+
+```math
+x_{y,p}=C+yR+pT+ypO.
+```
+
+The coefficients are the four-cell means weighted by 1, <i>y</i>, <i>p</i> and <i>yp</i>. The lines of nonzero <i>R</i>, <i>T</i> and <i>O</i> describe the position-averaged role contrast, actor position and roster order. Orthogonality of the four sign patterns does not force the three embedding vectors to be perpendicular.
+
+Take the positive-role embedding minus the negative-role embedding at each position. Then
+
+```math
+\begin{gathered}
+f=2(R+O),\qquad l=2(R-O),\\
+f^\top l=4(\lVert R\rVert^2-\lVert O\rVert^2).
+\end{gathered}
+```
+
+Hence a negative cosine means the roster component has greater length than the position-averaged role component for that quartet. The actor-position component cancels in both contrasts. If <i>R</i> vanishes and <i>O</i> survives, the axes coincide and the signs reverse. The original statistic cannot measure <i>T</i>. This explains why one more sign correction on the same line can miss a second source of information.
+
+For nonzero contrasts the two independent calculations used the projector overlap and its equivalent unit-distance form, with hats denoting normalization.
+
+```math
+\mathrm{tr}(P_fP_l)=(\hat f^\top\hat l)^2
+=\left(1-\tfrac12\lVert\hat f-\hat l\rVert^2\right)^2.
+```
+
+Every contrast was defined. The former/latter roster component averaged 0.04423 in length, compared with 0.00209 for role and 0.01833 for actor position. Mean blockwise order-odd power was 99.77%. For the same events with repeated names the three lengths were 0.03010, 0.03510 and 0.01740. Only 280/800 comparisons remained negative. The lengths are averages of vector norms in the native normalized frame.
+
+### Test candidate axes against independent wording
+
+Construct each reference quartet with the same participants, a different opening and the key paraphrase. For each line compare the probe against a same-voice reference, a cyclically shifted event in the same block and the other voice of the correct event. The first three numeric columns are mean squared cosines on former/latter. The last is signed.
+
+| Axis | Same event | Shifted event | Other voice | Other voice mean cosine |
+|---|---:|---:|---:|---:|
+| Roster order, O | 0.7785 | 0.1409 | 0.7685 | +0.8735 |
+| Actor position, T | 0.3271 | 0.2758 | 0.0514 | −0.1822 |
+| Role, R | 0.2281 | 0.0413 | 0.0749 | −0.2374 |
+
+The roster contrast aligned positively with a bare “A and B met” versus “B and A met” contrast on 800/800 comparisons. Mean squared alignment was 0.3901. The shifted-event control retains the verb and may share a participant. Actor position is partly shared across events. It reversed sign against the opposite-voice reference in 720/800 cases. The small role contrast reversed in 770/800. The observations are conditional on these authored frames.
+
+A plane can retain two lines without committing to their orientation. Orthonormalize roster and actor position within each quartet. For the resulting two-column bases <i>U</i> and <i>V</i>, the squared singular values of $`U^\top V`$ are squared principal cosines. Their means were 0.7821 and 0.3258 across 800 full-rank matched comparisons, versus 0.3062 and 0.1150 with the shifted event. A plane alone cannot label its two coordinates or fix either sign.
+
+### What can be read from one message?
+
+The probe quartet is only for retrospective measurement. For inference use the retrieved candidate's reference quartet, averaged across voices. For each reference component <i>v</i>, orient its unit vector by the reference slot convention. Score a single probe <i>x</i> by
+
+```math
+s_v=(x-C)^\top\hat v,\qquad
+\hat y=\mathrm{sign}(s_O)\,\mathrm{sign}(s_T).
+```
+
+A zero projection is unresolved. Exchanging reference participant slots reverses <i>O</i> and <i>R</i> while preserving <i>T</i>. The product changes sign with the answer convention. One can also project directly on <i>R</i> or remove its component along <i>O</i> first. Removing that component produced 1,624 individual hits but only 42/1,600 complete pairs. This projection loses the interaction used by the product.
+
+The [sign contingency table](axis/factors.json) gives an exact error identity. The product fails when precisely one sign is wrong. Correct roster and correct position gave 1,660 hits, and two wrong signs gave another 100. Of 1,440 errors, 124 involved only roster order and 1,316 only actor position. The 55.00% product accuracy tied nearest retrieval from the same expanded reference bank. Equal accuracy conceals 1,082 disagreements.
+
+**Next test.** Estimate actor position from disjoint reference events within each voice, then compare the signed projection with and without a reference-fitted change of coordinates between voices. A pure sign flip can reverse the mean cosine but leaves the low 0.0514 squared alignment unchanged. Keep the roster axis fixed, infer voice from the probe, and test on untouched openings and predicates. Use matched nearest retrieval and the frozen product as controls. Report position errors, complete pairs and swaps before considering a receiver change.

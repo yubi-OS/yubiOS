@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[Q49 validation · Fresh replication and matched controls](#axis) · [Results](axis/results.json) · [Protocol](axis/protocol.json)
+
 [Q49 · S0–S15 results](#q49) · [Derivation](MATH.md#q49)
 
 [Q48 validation · Mention order on fresh events](#order) · [Results](order/results.json) · [Protocol](order/protocol.json)
@@ -1301,3 +1303,65 @@ Use 20,000 paired resamples of entire independent predicate families with all va
 **Stop and interpret.** Better alignment alone establishes a geometric effect. If exact pairs improve and verified delivery stalls, locate the loss at purchase, rendering or return before changing policy. Keep the current defaults unless both endpoint families and the safety checks pass. Replicate any proposed change on a second untouched panel.
 
 **Replay checks.** Save reference parameters, isolated decisions and purchase queues before scoring. Test key-order equivariance, identical output in isolation and in a batch, zero and orthogonal anchors, pure sign and scale changes, rotations, perfect swaps, pure bias and excessive correction. Cross-check NumPy and CPU PyTorch margins, winners and queue indices. Archive the raw inputs, block totals, independent scoring code and checksums.
+
+<a id="axis"></a>
+
+## Q49 validation · What survives a change of names and predicates?
+
+**The near-perfect alignment and near-chance accuracy replicated together.** The new estimate of alignment includes the original value. Directional accuracy was 21 calls lower than before. The exact 50.41% did not repeat. In both runs a strong common line was a poor guide to who acted.
+
+[Protocol](axis/protocol.json) · [Manifest](axis/manifest.json) · [Frozen inputs and calls](axis/frozen.json) · [Results](axis/results.json) · [Block measurements](axis/blocks.json) · [Axis derivation](MATH.md#axis) · [Original Q49](#q49)
+
+### Replication design
+
+We [fixed the sample and tolerances](https://github.com/yubi-OS/yubiOS/commit/a12fee78f74f03b2c7b28f4a28315ed7f84d3158) before acquisition. The CPU PyTorch implementation independently reconstructed the receiver from Q49 weights. It reproduced all 3,200 original visible decisions and the [historical block means](axis/historical.json). We [saved the scoring code](https://github.com/yubi-OS/yubiOS/commit/a578b5fba2108087fdb2cc729399e323f10078f2) and [pinned all fresh calls](https://github.com/yubi-OS/yubiOS/commit/f59f48eb77c697aa269bf5b96d0ee91481872538) before joining outcomes.
+
+- Each of 40 new blocks uses four new names, one new verb and a different key paraphrase. The 160 participant names and 80 menu verbs are disjoint from the Q48, mention-order and Q49 authored menus. The local paraphrases define the candidate bank for this experiment.
+- Five visible events per block × two directions × two openings × two voices × two actor positions give 3,200 isolated probes per panel. The paired control changes “the former” and “the latter” to the names they denote. Both panels retain the opening roster. There are 800 cross-order comparisons and 1,600 reciprocal pairs per panel.
+- Cloudflare BGE-M3 CLS supplied 10,800 distinct 1,024-coordinate vectors, including both panels, 800 neutral keys, 400 bare rosters and 3,200 additional reference sentences. The receiver saw one probe with randomly permuted candidate and direction slots. Only the exploratory readers used the additional references. No test partner, voice label or gold event was supplied.
+- This is an independent implementation and fresh authored sample using the same encoder, construction family and frozen fit. The comparison covers the native geometry and receiver. It makes no new claim about natural prose, paid verification or decoder performance.
+
+### Two primary measurements
+
+| Endpoint | Original | Fresh | Fresh central 97.5% interval | Fresh minus original in percentage points |
+|---|---:|---:|---:|---:|
+| Native mean squared cosine across actor positions | 99.03% | **99.07%** | 98.98%–99.15% | +0.04 [−0.14, +0.30] |
+| Frozen Q49 ordered accuracy | 1,613/3,200 | **1,592/3,200 (49.75%)** | 49.41%–50.09% | −0.66 [−1.19, −0.16] |
+
+The prespecified practical criteria were an alignment lower limit above 98% and an accuracy interval inside 48%–52%. Both passed. We resampled whole predicate blocks 20,000 times with seed 49504. The old and new samples were resampled independently for the differences. All comparisons between new arms used the same block draws. The accuracy difference interval excludes zero, even though the new estimate is compatible with chance on this balanced task. The high alignment describes a mean of squared cosines, never a fraction of correct decisions.
+
+All 800 former/latter contrasts had negative signed alignment across actor positions. The reader recovered the unordered event on 3,200/3,200 calls without ties. Of 1,600 pairs, 269 were both correct, 1,054 collapsed to one answer and 277 swapped. A preference for one answer can therefore look like chance at the level of individual messages.
+
+**Matched wording control.** Repeating the names reduced mean squared alignment to 8.65% and negative comparisons to 280/800. Ordered accuracy rose to 1,791/3,200 (55.97%), a paired gain of 6.22 points [3.69, 9.22]. This intervention also changes token repetition and sentence length. It does not by itself isolate a coreference mechanism.
+
+### Other projective axes · exploratory tests
+
+For each candidate, additional reference messages use the key verb and a separate opening, “After lunch,” crossing both voices, positions and directions. All exploratory readers retain the same neutral event retrieval. The [mathematics](MATH.md#axis) separates the role, roster order and actor position. The product rule multiplies two oriented signs to infer direction. The matched nearest reader gets the same richer reference bank.
+
+| Reader | Former/latter hits / 3,200 | Complete pairs / 1,600 | Swaps | Repeated-name hits / 3,200 |
+|---|---:|---:|---:|---:|
+| Frozen Q49 | 1,592 | 269 | 277 | 1,791 |
+| Nearest neutral key | 1,603 | 261 | 258 | 1,876 |
+| Neutral direction projection | 1,608 | 132 | 124 | 1,783 |
+| Role axis | 1,623 | 96 | 73 | 2,188 |
+| Roster axis alone | 1,598 | 687 | 689 | 1,569 |
+| Role orthogonal to roster | 1,624 | 42 | 18 | 2,192 |
+| Roster × actor position | 1,760 | 742 | 582 | 1,827 |
+| Same product with inferred voice | 1,751 | 745 | 594 | 1,885 |
+| Nearest matched reference | 1,760 | 726 | 566 | 2,392 |
+
+The product gained 5.25 points [3.41, 7.34] against frozen Q49 on former/latter, with 305 more complete swaps. It tied matched nearest at 55.00%. Each got 541 messages right that the other missed. The paired difference was 0.00 points [−2.44, 2.41]. These comparisons are exploratory and do not establish an advantage over matched retrieval.
+
+A [post-hoc breakdown](axis/factors.json) found 2,976/3,200 correct roster signs (93.00%) and 1,784/3,200 correct actor positions (55.75%). Wrong position alone accounted for 1,316 of the product's 1,440 errors. **Keep the current defaults.** On another untouched panel, test actor position across active and passive voice with names and predicates held out, then compare the product with matched nearest at equal reference cost. Count both complete recoveries and new swaps before testing any change downstream.
+
+### Replay
+
+Use the saved `ssm-axis-validation.zip` (SHA-256 `5bc7a53fc5c7af9501e27f209bdc3177e05e603c607dd00222d70cdc71fd30f6`) with the Q49 environment. The [offline replay](../../../tools/rbf-field/axis_replay.py) checks the vectors, slot permutations, calls, geometries, block resampling and factor counts. The optional historical check uses the earlier Q49 archive extracted to a separate directory.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PYTHONPATH=tools/rbf-field python -m unittest test_axis test_q49 test_order test_q48
+python tools/rbf-field/axis_replay.py ssm-axis-validation.zip
+```
+
+All 30 tests passed. The original NumPy reader and independent CPU PyTorch reader agreed on all 6,400 fresh decisions. The largest absolute full-margin difference was below 3 × 10⁻¹⁴. All 10,800 rows were retained.
