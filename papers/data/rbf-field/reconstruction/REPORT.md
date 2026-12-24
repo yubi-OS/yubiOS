@@ -16,7 +16,7 @@ The oriented selector now considers all admissible candidates before choosing, i
 
 The earlier lexical pass trained a token summary. Here the trainable component is an eight-slot bridge into a frozen FLAN-T5-small. We ran one complete ordered next-token epoch on 50,000 WordNet pairs, 959,781 target tokens and 703 updates. Token-weighted training loss was 3.2666 nats. It is a training diagnostic. This experiment neither fine-tunes the entire language model nor establishes convergence.
 
-Each adaptation used 404 reference definitions, 288 ordered role examples, 480 verb/adjective/adverb glosses and 80 measurement examples. Each correction used the same 1,252 targets and actual text and BGE-M3 returns from an earlier generator frozen at external step 100, after 6,697 examples. All 1,252 drafts were usable, with 703 unique strings. These are out of sample for that earlier generator's supervised fit. They come from one early checkpoint and may differ substantially from later errors. Adaptation and correction each used 29,301 targets in token units per seed. Seeds 34245–34247 vary adaptation order and share the external model and drafts. They are not independent pretraining replications.
+Each adaptation used 404 reference definitions, 288 ordered role examples, 480 verb/adjective/adverb glosses and 80 measurement examples. Each correction used the same 1,252 targets and actual text and BGE-M3 returns from an earlier generator frozen at external step 100, after 6,697 examples. All 1,252 drafts were usable, with 703 unique strings. These are out of sample for that earlier generator's supervised fit. They come from one early checkpoint and may differ substantially from later errors. Adaptation and correction each used 29,301 target tokens per seed. Seeds 34245–34247 vary adaptation order and share the external model and drafts. They are not independent pretraining replications.
 
 No normalized full string was shared between the supervised fit and 314 evaluation rows. The 404-row reference geometry is shared even in the external-only arm. The original pretraining exposure of the frozen LM is unknown. The longest training target had 252 pieces and the longest test source had 293. All fit below the new 320-piece generation cap. Beam search still can repeat or stop early. One full primary pass took 455 seconds under concurrent CPU load. This is batch wall time. The pinned base files total 310,297,253 bytes, plus 3,503,942 bytes for the primary adapter. The frame and software are additional dependencies.
 
@@ -68,3 +68,20 @@ For the first 500 eligible parent queries, 244 complete parent sets existed in t
 ### Scope of the audit fixes
 
 The review's paper and replay changes remain in [the earlier integration](../integration/VERIFICATION.md). This pass extends the tests without changing historical checkpoints, rewriting Git history or replacing the archived PDF. The reference archive remains pinned to the old GitHub snapshot. A signed cross-hardware release, independent grading, native sparse/token outputs, a broad natural-sentence training replication, a new end-to-end fit for each prior, independent corroboration guarantees and a validated causal circuit remain open. A reversible source-text residual would change the information available to the reader and was excluded from the embedding-only test. No prior compression result counts toward semantic progress.
+
+## What the return loop changed
+
+| Stage | Card F1 | Card cosine | Source first | Cards with any supported proposal | Proposals with both new names | New role rows with a complete proposal |
+|---|---:|---:|---:|---:|---:|---:|
+| initial | 0.2469 | 0.6848 | 15/24 | 0/24 | 0/96 | 0/24 |
+| feedback1 | 0.2530 | 0.7042 | 17/24 | 0/24 | 0/192 | 0/24 |
+| feedback2 | 0.2479 | 0.7091 | 17/24 | 0/24 | 0/288 | 0/24 |
+| feedback3 | 0.2505 | 0.7105 | 17/24 | 0/24 | 0/384 | 0/24 |
+
+The first stage selected by cosine on all 314 rows. The next three used the 84-row follow-up panel. Proposal counts accumulate across stages and can contain repeats across steps. The four stages re-embedded 1195, 322, 322, 321 distinct strings, respectively, using 30 service batches and 8,847,360 bytes of float32 responses. These costs exclude training and the separate baseline checks.
+
+Across 378 card proposals through the final pass, the rubric found support on 0 rows. The final selections left 24/24 unresolved. The generated candidates included both names on 0 of 384 new-role proposals. Even an oracle choosing among the generated strings cannot establish a role whose participants are missing. The accepted bare hypotheses are evaluation records. The public reader still abstains.
+
+[Initial text](first.json) · [First return](returned1.json) · [Second return](returned2.json) · [Third return](returned3.json)
+
+**No arm met the continuation rule.** The decision uses supported facts and contradictions. Higher geometric scores and preference among supplied alternatives do not establish independent generation.
