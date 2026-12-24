@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q48
 
+[Q48 validation · Mention order on fresh events](#order) · [Results](order/results.json) · [Protocol](order/protocol.json)
+
 [Q48 · Directed roles across mention order and voice](#q48) · [Results](q48/results.json) · [Protocol](q48/protocol.json)
 
 [Independent validation of Q47 nearest-key readback](#nearest) · [Report](nearest/REPORT.md)
@@ -1894,3 +1896,48 @@ Each of 36 test blocks contributes 40 receiver trials and 100 paid inputs. The p
 Use 20,000 paired whole-block bootstrap draws, seed 4808 and central 97.5% intervals to split the two primary families. The main test is conjunctive within each family. Other contrasts are descriptive. With no unsafe blocks, the independent-block binomial upper endpoint $1-0.05^{1/36}$ is 7.98%. Treating repeated predicate menus as 12 independent units raises it to 22.09%. No population safety guarantee follows. Regrouping by menu gives [−1.04, +2.92] points for signed minus nearest and [0.00, +1.83] deliveries per 100 for expected minus gap. The held-out construction family and source design are fixed. Neither primary gate passed.
 
 A [retrospective diagnostic](q48/pairs.json) supplies the correct event and both opposing messages. With margins $m_+$ and $m_-$ measured in the same direction convention, write $A=(m_+-m_-)/2$ and $B=(m_++m_-)/2$. Both within-event winners are right when $A>|B|$. Enforcing one answer per direction gives the correct assignment when $A>0$. This subtracts common order bias, at the price of privileged pairing. Nearest achieved 993/1,440 under this assignment versus 363 independent joint hits. The 630 corrected collapses cannot be credited to a single-message policy. A future bias estimate must work without seeing the paired message or the true event.
+
+<a id="order"></a>
+
+## Q48 validation · Which part of a role contrast changes with mention order?
+
+Use the [frozen design](order/protocol.json) in the native 1,024-dimensional frame. For an event with two participants, hold opening and voice fixed. Let $a,b$ be the unit embeddings of the two opposite semantic directions with the actor mentioned first. Let $c,d$ be the corresponding embeddings with the actor last, keeping semantic direction in the same order. Define
+
+$$
+f=a-b,\quad l=c-d,\quad C=\frac{f^\top l}{\lVert f\rVert\lVert l\rVert},\qquad
+e=\frac{f+l}{2},\quad o=\frac{f-l}{2}.
+$$
+
+Swapping the two participants consistently negates both contrasts and preserves $C$. Reject zero contrasts. The sign of $C$ distinguishes an obtuse angle from an acute one. A point at infinity $[f:0]$ identifies $f$ and $-f$. The axis score $C^2$ likewise loses orientation, and only $C^2=1$ establishes exact parallelism in this frame. Negative alignment alone does not imply a 180-degree reversal.
+
+The two Walsh components $e,o$ are even and odd under exchanging mention order. Both start from a difference under semantic reversal. Thus $o$ measures an interaction between reversal and order. By the parallelogram identity,
+
+$$
+T_i=\lVert e_i\rVert^2+\lVert o_i\rVert^2
+=\tfrac12(\lVert f_i\rVert^2+\lVert l_i\rVert^2),\qquad
+\lVert e_i\rVert^2-\lVert o_i\rVert^2=f_i^\top l_i.
+$$
+
+The two endpoints are related. The count weights each comparison equally. The energy fraction weights by $T_i$, retaining contrast magnitudes after normalizing individual embeddings.
+
+$$
+\widehat p=\frac1n\sum_i \mathbf{1}\{f_i^\top l_i<0\},\qquad
+\widehat\rho=\frac{\sum_i\lVert o_i\rVert^2}{\sum_i T_i}
+=\frac12-\frac{\sum_i f_i^\top l_i}{2\sum_i T_i}.
+$$
+
+Each negative dot product is exactly a case of greater odd than even energy. A high negative count can coexist with an energy fraction close to one half. These measurements share evidence. Neither measures the fraction of recognition errors caused by order.
+
+The [first calculation](../../../tools/rbf-field/order_audit.py) checks the contrast dot product against the four squared distances. The [independent check](../../../tools/rbf-field/order_check.py) reads participant names and grammatical roles from text, orients each pair alphabetically and computes $a^\top c+b^\top d-a^\top d-b^\top c$ and $T_i=2-a^\top b-c^\top d$ directly from the Gram entries.
+
+| Mention-order panel | Negative / 720 | Mean $C$ | Mean $C^2$ | Pooled odd share |
+|---|---:|---:|---:|---:|
+| [Q48 replay](order/historical.json) | 690 | −0.4887 | 0.2987 | 73.14% |
+| [Fresh relative clauses](order/results.json) | 692 | −0.5232 | 0.3318 | 74.13% |
+| Fresh pseudocleft variants | 690 | −0.4818 | 0.2844 | 72.62% |
+
+[Block totals](order/blocks.json) keep every verb, including the exceptions. Resample 36 verb blocks with replacement 20,000 times (NumPy default_rng, seed 480726), recomputing both ratios of sums. Keep the same blocks across constructions. The primary central 97.5% percentile intervals are **91.67–99.44%** for the rate and **70.29–77.80%** for energy. Both lower endpoints exceed the frozen 50% thresholds. The interval level allocates 0.025 error per primary outcome. Both historical values fall inside the respective intervals. This supports the two majority effects without establishing equality of magnitudes.
+
+For transfer, the descriptive intervals are 91.67–99.03% and 68.80–76.32%. The paired changes from relative to pseudocleft are −0.28 percentage points [−2.36, +2.08] for rate and −1.51 [−3.29, +0.33] for energy. The intervals describe block variation under this authored design. Each verb occurs with its own names, and neither the encoder nor the templates are resampled.
+
+The modest squared cosines alongside the high negative rates argue against treating the two displacements as one axis with a deterministic sign flip. See [the data flow and replay](DATAFLOW.md#order).

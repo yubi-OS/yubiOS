@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[Q48 validation · Mention order on fresh events](#order) · [Results](order/results.json) · [Protocol](order/protocol.json)
+
 [Q48 · Directed roles across mention order and voice](#q48) · [Results](q48/results.json) · [Protocol](q48/protocol.json)
 
 [Independent validation of Q47 nearest-key readback](#nearest) · [Report](nearest/REPORT.md)
@@ -1139,3 +1141,32 @@ python "$t/q48_torch.py" /path/to/ssm-q48-inputs.zip /path/to/en_pud-ud-test.con
 ```
 
 The [generator](../../../tools/rbf-field/q48_data.py) fixes row order. Each block stores original, alternate and replacement banks (24 rows each), 100 queries and 24 short messages. The archived ssm-q48-inputs.zip has SHA-256 `c551aab18244157d099d5b9e5ca5655640d6f8e398ad3f1a5207421e2803ee50`. The archive also contains three rows per PUD example and the four historical reference files. The [replay](../../../tools/rbf-field/q48_replay.py) checks all manifests, refits the estimator, verifies queues, reissues source checks, rebuilds packets and compares eight JSON outputs byte for byte in a temporary directory. To reacquire independently, generate inputs with `q48_data.py OUTPUT PUD` and apply [review_bank.py](../../../tools/rbf-field/review_bank.py) to each numbered text list and prose.json with the locked model and CLS pooling. A new provider run is separate evidence.
+
+<a id="order"></a>
+
+## Q48 validation · Mention order on fresh events
+
+**Both majority effects replicated.** The [original Q48 vectors](order/historical.json) yielded 690/720 negative role-contrast alignments and 73.14% order-odd energy. We [froze the design](order/protocol.json) before collecting a new sample. The primary panel keeps the Q48 test clauses. The transfer panel changes how they identify the participants. For example, “A was the one who advised B” becomes “the person whom A advised was B”. Both keep the actor first. Both panels also cross actor position with voice, role reversal and opening.
+
+**S0–S1.** The [generator](../../../tools/rbf-field/order_data.py) uses 36 new verbs, five distinct pairs per verb, 360 new names and two new openings. All 5,760 sentences are unique and disjoint from Q48. Cloudflare BGE-M3 CLS supplied 5,760 distinct 1,024-coordinate rows, stored as little-endian float32. Each panel contains 180 events × two semantic directions × eight frames. The same events appear in both panels. Each factor comparison uses four rows and holds the other two factors fixed. No receiver success, nearest key or evidence decision selects a row.
+
+**S1 and S9.** Take the difference between opposite semantic directions within each frame, then compare those differences across a single frame change. A negative dot product means the two contrasts point more than 90 degrees apart. The changing component is half their difference. Its energy share uses summed squared lengths as defined in [MATH](MATH.md#order).
+
+| Single change | Fresh relative negative | Energy share | Fresh pseudocleft negative | Energy share |
+|---|---:|---:|---:|---:|
+| Opening | 0/720 | 10.69% | 0/720 | 9.75% |
+| Voice | 0/720 | 16.13% | 0/720 | 14.28% |
+| Actor mention order | **692/720 (96.11%)** | **74.13%** | **690/720 (95.83%)** | **72.62%** |
+
+[Both primary intervals](order/results.json) clear 50% under whole-verb resampling. In the relative panel 35/36 blocks had a negative mean cosine and a majority of order-odd energy. The “photographed” block had 11/20 negative comparisons, mean cosine +0.019 and 48.25% odd energy. That same block had 16/20, −0.169 and 57.94% on transfer, where all 36 blocks met both conditions. The two panels share events and should be reported separately.
+
+**Implication for the receiver.** Preserve signed role contrasts alongside axis similarity. Mention-order changes here also change wording and syntactic structure. The controls hold actor position fixed when changing voice. These results localize sensitivity in the native representation for these constructions. They do not establish how many of the 970 Q48 receiver collapses it caused. This paired measurement requires both opposing sentences. The single-message reader, queue and decoder remain unchanged.
+
+**Replay.** The archived `ssm-mention-order-inputs.zip` has SHA-256 `cfde9ac4c491a058cdfb12d9fd5eb637469525d6dd9cea68488033e3bc1c3eda`. [Block records](order/blocks.json) include text and vector hashes. The second scorer parses roles from the sentences independently of their positions in the archive. Both calculations agreed on every endpoint count and on both energy fractions within $10^{-12}$. Run from the repository root with Python and NumPy. Omit the optional history argument to verify only fresh data.
+
+```sh
+t=tools/rbf-field
+python "$t/test_order.py"
+python "$t/order_audit.py" ssm-mention-order-inputs.zip --history /path/to/extracted-q48
+python "$t/order_check.py" ssm-mention-order-inputs.zip
+```
