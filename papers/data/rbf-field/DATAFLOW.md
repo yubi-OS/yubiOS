@@ -1,6 +1,6 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
-[Q49 · Proposed S0–S15 experiment](#q49) · [Derivation](MATH.md#q49)
+[Q49 · S0–S15 results](#q49) · [Derivation](MATH.md#q49)
 
 [Q48 validation · Mention order on fresh events](#order) · [Results](order/results.json) · [Protocol](order/protocol.json)
 
@@ -1179,7 +1179,89 @@ python "$t/order_check.py" ssm-mention-order-inputs.zip
 
 ## Q49 · Can one message recover the directed relationship across grammar?
 
-**Plan only.** Can SSM correct grammar-dependent changes in the relationship axis while retaining orientation and magnitude, then deliver more verified relationships through text at the same cost? [Mathematical proposal](MATH.md#q49) · [Q48 receiver baselines](#q48) · [Independent validation](#order)
+**Decision. Keep the existing receiver and fixed short passive wording.** The new map found the unordered event in every visible call. It recovered both directions on **462/1,600** relative-clause pairs, behind nearest (499) and the scalar lens (535). It also fell short on the unseen construction and on verified delivery. The simulated source safety test passed. No default changes.
+
+[Mathematical findings](MATH.md#q49) · [Original plan](#q49-plan) · [Protocol](q49/protocol.json) · [Inputs](q49/manifest.json) · [Frozen decisions and fit hashes](q49/lock.json) · [Outcomes](q49/results.json) · [Geometry](q49/geometry.json) · [Purchases by block](q49/paidBlocks.json)
+
+### S0–S3 · What was held out
+
+We [fixed the texts, split, budget and endpoints](https://github.com/yubi-OS/yubiOS/commit/914de9ca18545ed9a5e0498a2433d6deb1a0c7b7) before acquisition. Development used 45 earlier Q48 blocks for fitting with three grouped folds, nine for calibration, and the order replication for grammar supervision. The calibration blocks reuse three predicate menus. Rank eight won 73/360 complete calibration pairs against 68 for rank four. Bias subtraction from the nearest margin won the simple comparison with 55/360. We [locked the model, individual decisions and queues](https://github.com/yubi-OS/yubiOS/commit/57f7fde57b24de1545ba5a9f760472b202974846) before scoring. The reproducible split is procedural. The authors of the generated data know the templates.
+
+- Forty new blocks each have one verb and its local key paraphrase, four new names and six unordered pairs of names. Five events are visible. Each has two directions, two openings, two voices and two actor positions. That gives 80 visible messages per block. Eight variants of each direction of the missing event and four nonassertions bring each purchase pool to 100.
+- The primary panel uses relative clauses. The same events also appear in a held-out construction such as “A and B met, and the latter helped the former.” Actor position refers to the initial roster. Both panels share participants and events. We report them separately. The simulated paraphrases define a local equivalence and may differ in meaning in ordinary prose.
+- Cloudflare BGE-M3 CLS returned 10,865 rows with all 1,024 coordinates, including keys, controls, passive returns and the two bridge studies. The 10,240 authored rows were distinct and complete. Norms across all panels ranged from 0.99967 to 1.00033 before normalization. Repeated text is expected in the matched decoder study. The receiver sees one vector and a bank with shuffled event and role slots. Neither the opposing message nor its label is available.
+
+The sample calculation gave 89.39% simulated marginal power to exclude zero at a five-point pair gain. The joint receiver rule passed only 14.34% of planning draws at exactly five points. The delivery calculation gave 80% marginal power at about 1.72 more per 100. These are planning assumptions. We resampled entire paired blocks 20,000 times with seed 4908, using central 97.5% intervals. A failed threshold alone cannot establish equivalence.
+
+### S4–S11 · Where distinctions survived
+
+The full-coordinate path retained all 1,600 opposing contrasts in each construction. The native, intermediate and fitted lens frames each gave 3,200/3,200 unordered hits per panel with the conserved RBF vote. The [frame and Walsh measurements](MATH.md#q49) show why this leaves orientation unresolved. The compressed chart was a parallel audit branch. Its output was never substituted for the full-coordinate input.
+
+| Primary chart stage | Distinct opposing pairs out of 1,600 | Usable contrast and key | Negative dot with unedited sphere contrast |
+|---|---:|---:|---:|
+| Eight-bit plane | 223 | 101 | Different frame |
+| Sphere | 223 | 101 | 0/223 |
+| Fitted curve | 223 | 101 | 45/223 |
+| Coverage edit | 213 | 92 | 27/213 |
+| Origin edit | 217 | 97 | 23/217 |
+
+The first two components captured 26.36% of native and 40.79% of standardized bit variance, passing the 40% curve threshold on bits. At the five-bit reference focus 1,447 opposing pairs still shared a prefix. At eight bits 1,377 did. The two edits improved their own distance objective on 3,136 and 3,111 messages while erasing ten and six separations respectively. Neither restored any. The prefix audit preserved row and column sums. Four chains of 32 retained samples averaged 31.00 occupied five-bit prefixes under full margins and 31.21 under prefix margins, against 21 observed. These are descriptive chain results.
+
+### S12–S13 · Isolated recognition
+
+Every pair is scored from two separate calls. A collapse chooses the same direction twice. A swap reverses both. All seven readers below found every unordered event with no ties or rejections on the primary panel. The last column is Q49 minus that reader in percentage points of complete pairs.
+
+| Reader | Correct calls / 3,200 | Both / 1,600 | Collapse | Swap | Difference and interval |
+|---|---:|---:|---:|---:|---|
+| Nearest | 1,900 | 499 | 902 | 199 | −2.31 [−6.56, 1.69] |
+| Native | 1,920 | 399 | 1,122 | 79 | +3.94 [−0.13, 8.00] |
+| Phase | 1,933 | 417 | 1,099 | 84 | +2.81 [−1.63, 7.00] |
+| Route | 1,844 | 398 | 1,048 | 154 | +4.00 [−1.19, 9.31] |
+| Scalar lens | 1,939 | 535 | 869 | 196 | −4.56 [−9.13, −0.19] |
+| Signed | 1,935 | 508 | 919 | 173 | −2.88 [−6.81, 0.94] |
+| Q49 | 1,939 | 462 | 1,015 | 123 | Reference |
+
+Against nearest, Q49 repaired 114 pairs and broke 151. It lost on actor-last active (490 vs 524) and actor-last passive (626 vs 650), despite gains on actor-first active (431 vs 354) and passive (392 vs 372), each out of 800. The five-point and cell rules failed. The inferred voice and position were jointly right on 1,828/3,200. Giving the reader the true grammar raised complete pairs only to 472.
+
+**Transfer.** The full model got 1,613/3,200 calls and 243/1,600 complete pairs. The simple bias correction got 262 pairs, a Q49 difference of −1.19 points [−3.38, 1.06]. Nearest got 267 and scalar 317. Grammar accuracy fell to 1,070/3,200. Giving true grammar yielded only 201 pairs. From lowest to highest margin quartile, primary hits rose from 402 to 602 per 800, while transfer hits went from 409 to 399. The margin factor is a ranking heuristic with poor transfer.
+
+**Independent prose check.** On 29 annotated cases from 18 [UD English EWT r2.16](https://github.com/UniversalDependencies/UD_English-EWT/tree/r2.16) test documents, nearest got 24, scalar 23 and Q49 10. Their patient-first counts were 5, 3 and 2 out of five. The Q49 document-resampled interval was 12.0%–56.7%. We supplied nominal argument heads and a two-direction bank for regular past forms. This small probe tests orientation given the participants. It cannot validate open extraction or source truth.
+
+**Admission.** The Q48 gate admitted all 3,200 visible calls, but also 82/640 missing-event queries, 104/160 nonassertions and 2,018/3,200 same-name predicate replacements. Only bound positive evidence authorized emission.
+
+### S14–S15 · Verified delivery and readback
+
+Each policy spent 2,000 checks on the same 4,000 inputs. The first four used Q48 proposals. Q49 used its predicted direction and ranked by the native support forecast times the passive forecast times a margin factor. The return reader received only the re-embedded passive text and the original bank. Each row crosses readers on identical checks and text. The last column compares **739 Q49 deliveries** with each row’s nearest result per 100 inputs, counting silence as zero.
+
+| Queue | Bound positives | Distinct / 240 | Repeated | Unbought | Nearest | Scalar | Q49 | Difference and interval |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Native expected delivery | 769 | 182 | 587 | 58 | 755 | 749 | 738 | −0.40 [−1.40, 0.50] |
+| Native gap | 697 | 155 | 542 | 85 | 681 | 675 | 667 | +1.45 [0.10, 2.90] |
+| Uniform | 598 | 188 | 410 | 52 | 574 | 571 | 560 | +4.13 [2.90, 5.50] |
+| Audit | 728 | 185 | 543 | 55 | 712 | 709 | 701 | +0.68 [−0.33, 1.65] |
+| Q49 | 766 | 198 | 568 | 42 | 747 | 741 | 739 | −0.20 [−0.70, 0.25] |
+
+Q49 delivered **186 distinct directions** versus 176 for expected delivery with nearest, but 16 fewer correct returns counting repeats. On Q49 purchases alone, replacing nearest with Q49 cost eight correct returns. Of its 42 unbought eligible directions, 26 were readable by Q49 in the separate balanced audit. Its 766 positive replies used 2,038,909 EV02 bytes and 33,867 text bytes. No output followed the 453 negative, 396 unknown or 385 conflicting replies. Zero unsafe blocks in 40 gives a one-sided 95% upper bound of 7.22% assuming independent blocks. All policies passed this simulated check. No delivery comparison reached the required five.
+
+**Selection matters.** On the balanced 400 passive messages including visible unknown and conflict cases as readback controls only, Q49 got 354 calls and 154/200 complete pairs. Nearest got 360 and 160, scalar 366 and 166. These controls were never emitted as verified findings. Separately, the Q44 learned decoder has a closed vocabulary. We re-embedded its archived decisions and matched fixed passives for the same 96 previously supported facts. All three readers preserved 94/96 learned outputs and 96/96 fixed ones including the slot check. This comparison does not test learned generation on the new verbs.
+
+### Reproduce Q49
+
+Use the [replay entry point](../../../tools/rbf-field/q49_replay.py) with the saved `ssm-q49-replay.zip` (SHA-256 `f386b9be5bc79059c224c766765bc53ed07e08189adf4d8ba1db0dacbf1f9907`). It contains the new texts, raw floats, reference bank, fit, decisions, queues, receipts and prose attribution. The repository supplies the frozen Q44 and Q48 records. The exact replay used Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0 and PyTorch 2.9.1 CPU.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PYTHONPATH=tools/rbf-field python -m unittest test_q48 test_order test_q49
+python tools/rbf-field/q49_replay.py ssm-q49-replay.zip
+```
+
+All 24 tests passed. The offline replay reproduced the locked decisions and report files. NumPy and CPU PyTorch agreed on the candidate and baseline decisions across 8,320 calls and 200 queues. The largest absolute difference across 1,120 numeric checks was below 8 × 10⁻¹¹. The separate [development refits](../../../tools/rbf-field/q49_null.py) use the original Q48 and order-study inputs, outside the frozen-model replay.
+
+<a id="q49-plan"></a>
+
+## Q49 · Original experiment plan
+
+**Before acquisition.** Can SSM correct grammar-dependent changes in the relationship axis while retaining orientation and magnitude, then deliver more verified relationships through text at the same cost? [Mathematical proposal](MATH.md#q49-plan) · [Q48 receiver baselines](#q48) · [Independent validation](#order)
 
 **Why this test comes next.** Q44 showed that a role can survive decoding and still fail at readback. Q45 separated the cost of obtaining evidence from the receiver's success. Q46 and Q47 support fixed short passive wording for this channel and show why paid successes alone give a biased picture. In Q48 a simple scalar lens got both directions right on 428/1,440 pairs versus 376 for the signed candidate and 363 for nearest. The fresh order experiment found frequent negative alignment with only modest axis agreement. We need to learn whether correcting the axis adds anything beyond reversing a sign or removing a score offset.
 
@@ -1202,7 +1284,7 @@ python "$t/order_check.py" ssm-mention-order-inputs.zip
 | S10–S11 · Event and strength | Rank unordered events by the best neutral-key cosine over both roles and voices. Hold this ranking fixed for the geometry comparison. Run the conserved RBF class vote as a separate control. | Event recall, probability mass residual, anchor degeneracies, and the effect of retaining length versus unit length. |
 | S12–S13 · Admission and reading | Use one vector and shuffled keys. Infer grammar, align the candidate displacement, score orientation, then estimate common bias. Keep rejection separate from source verification. | Frozen per-call predictions for all candidates, rejection, margin, purchase rank, calibration and the paired error breakdown after the join. |
 | S14 · Decode | Require a positive bound EV02 record. Render the same short passive clause for every primary arm. Compare the Q44 learned decoder separately on identical supported facts. | Ordered-slot accuracy, unsupported claims, abstentions, exact text and bytes. Keep failed decodes in the denominator. |
-| S15 · Return | Re-embed text independently and use the original frozen bank and frame. The receiver gets no sender state. Cross baseline and corrected readers on identical returns. | Exact ordered survival, balanced versus paid rates, axis, sign and length on paired vector returns, and one final [direction uncertainty diagnostic](MATH.md#q49). |
+| S15 · Return | Re-embed text independently and use the original frozen bank and frame. The receiver gets no sender state. Cross baseline and corrected readers on identical returns. | Exact ordered survival, balanced versus paid rates, axis, sign and length on paired vector returns, and one final [direction uncertainty diagnostic](MATH.md#q49-plan). |
 
 Measure geometry only where a vector contrast exists. At discrete decisions and text boundaries, compare ordered roles directly. After the freeze, use true pairs to audit the first failing stage. For each pair distinguish both correct, same-order collapse, complete swap, wrong event, rejection and tie. Cross-tabulate baseline and proposed outcomes so a gain cannot hide new harms.
 

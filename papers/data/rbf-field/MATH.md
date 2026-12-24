@@ -1,6 +1,6 @@
-# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q48 and Q49 plan
+# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q49
 
-[Q49 · Proposed mathematics](#q49) · [S0–S15 experiment plan](DATAFLOW.md#q49)
+[Q49 · Axis, orientation and magnitude](#q49) · [S0–S15 results](DATAFLOW.md#q49)
 
 [Q48 validation · Mention order on fresh events](#order) · [Results](order/results.json) · [Protocol](order/protocol.json)
 
@@ -56,7 +56,7 @@ This is a consolidated derivation of the mathematical advances in [DATAFLOW](DAT
 | [46](#q46) | Separate delivery from wording selection | Whether a gain survives comparison with fixed passive wording |
 | [47](#q47) | Separate shared failures, swaps and selection effects | Whether receiver choice transfers across grammar |
 | [48](#q48) | Cross voice and actor position, then [replicate the order contrast](#order) | Whether an isolated receiver can correct order bias |
-| [49 · plan](#q49) | Test axis alignment, signed orientation and magnitude separately | Whether one message suffices to reduce collapse without reversing correct roles |
+| [49 · results](#q49) | Test axis alignment, signed orientation and magnitude separately | 462/1,600 complete pairs versus 535 for the scalar lens. The shared axis often followed name order. |
 
 ## Common notation and the five papers
 
@@ -2088,9 +2088,75 @@ The modest squared cosines alongside the high negative rates argue against treat
 
 <a id="q49"></a>
 
-## Q49 · Can one message recover the directed relationship across grammar?
+## Q49 · What a shared axis preserves
 
-**Proposed experiment.** Can a receiver use a single embedding and a shuffled bank to recover the same event axis across constructions, choose the right orientation and retain a useful measure of strength? The test is whether both opposing messages succeed on separate calls and the improvement survives the text boundary. See the [stage plan and decision rules](DATAFLOW.md#q49).
+**A stable axis can encode the order of the names.** On the unseen former/latter construction, mean squared alignment across mention orders was 0.9903. Yet signed agreement with the neutral relation key averaged only 0.0002. Even a privileged assignment using both corrected messages got exactly 800/1,600 pairs right. This is the strongest counterexample in this run to treating axis stability as evidence of semantic direction.
+
+[Derivation and original decision logic](#q49-plan) · [Stage results and replay](DATAFLOW.md#q49) · [Geometry](q49/geometry.json) · [Receiver results](q49/results.json)
+
+### Two different alignment tests
+
+For each fixed event, opening, voice and actor position, take the embedding of the forward message minus the embedding of its reversal. These **paired contrasts are for evaluation only**. The reader itself uses the single displacement from the candidate key center defined below. Let <i>f</i> and <i>l</i> be the paired contrasts with actor first and last. Compare them with each other and separately with the directed difference of the voice-averaged neutral keys. The cross-order columns average over 800 comparisons. The last two columns average over 1,600 contrasts. Each length ratio divides by that event’s neutral contrast length.
+
+| Panel and representation | Negative across order | Mean cosine | Mean cosine² | Order-odd power | Mean key cosine | Length ratio |
+|---|---:|---:|---:|---:|---:|---:|
+| Relative, native | 768 | −0.5182 | 0.3208 | 73.65% | 0.1717 | 1.280 |
+| Relative, mapped | 766 | −0.4953 | 0.2979 | 72.28% | 0.1691 | 1.310 |
+| Former/latter, native | 800 | −0.9951 | 0.9903 | 99.76% | 0.0002 | 1.041 |
+| Former/latter, mapped | 800 | −0.9945 | 0.9890 | 99.72% | 0.0002 | 1.067 |
+
+In the limiting case <i>l</i> = −<i>f</i>, both projectors agree exactly. The component invariant to actor position vanishes. An anchor can be orthogonal to this shared line. For the 16-cell Walsh cube, masks 8 and 9 represent role and role × actor position. Summing power over the four role-containing masks with the position bit set gives the numerator of the following fraction up to the same factor as its denominator.
+
+```math
+R_{\mathrm{odd}}=
+\frac{\sum\lVert f-l\rVert^2}
+{\sum\bigl(\lVert f-l\rVert^2+\lVert f+l\rVert^2\bigr)}.
+```
+
+The native relative role and interaction powers were 0.000462 and 0.001996. Their signed mean projections on the unit key were 0.010676 and 0.000919. On transfer the powers were 0.0000011 and 0.001785, with signed projections 0.000024 and −0.004253. A large interaction can coexist with very little position-invariant role signal. Parseval residuals stayed below 3 × 10⁻¹⁶. The estimated map reduced cross-order axis agreement on both panels.
+
+### What changed under the lens and the learned map
+
+In the finite chart, positive dilations 1, 2.6736 and 7.1483 preserved contrast signs and axes and multiplied length by the dilation. The excluded pole is rejected. At the largest dilation the lifted relative chords retained mean squared alignment 0.9908 to their native chords with a mean length ratio of 0.5503. The scalar and explicit lens similarities agreed within 2.2 × 10⁻¹⁵. The RBF control used a softmax over 20 neutral slots at inverse temperature 32 and summed four slots per event. The maximum mass residual was below 7 × 10⁻¹⁶.
+
+The separate Q49 reader holds the nearest unordered event fixed. It uses a four-way ridge grammar classifier with softmax scale 6 and four residual maps on all 1,024 coordinates. CPU PyTorch fitted the maps in float64 with 18 Adam steps at 0.012. We fixed the sign margin at 0.15, the axis, sign and log-size weights at 1, 3 and 0.06, and the numerical tolerance at 10⁻¹⁰. Development selected rank 8 and penalty 0.0001. The nonnegative fit gave weights (2.70642, 0) for cosine and signed projection. A zero second weight removes the direct length term. The bias model can still use the projection. Displacement length has no established interpretation as factual strength.
+
+| Intervention | Complete relative pairs / 1,600 | Complete transfer pairs / 1,600 |
+|---|---:|---:|
+| Inferred sign flip | 328 | 275 |
+| Nearest margin with estimated bias | 491 | 262 |
+| Identity map with fitted readout | 431 | 267 |
+| Shared rank 8 | 465 | 246 |
+| Shared rank 32, matched map capacity | 476 | 230 |
+| Omit axis loss | 456 | 243 |
+| Omit sign loss | 466 | 243 |
+| Omit log-size loss | 486 | 172 |
+| Omit bias correction | 426 | 122 |
+| Full model | 462 | 243 |
+
+The axis-only score tied on all 1,600 primary pairs. Unit cosine and unnormalized projection gave the same uncorrected decisions because the scale factor was positive. Removing size loss improved the primary count but hurt transfer. There is no consistent gain attributable to any of the three losses over the simpler readers. The locked single role and grammar shuffles yielded 474 and 450 primary pairs. The latter shuffled fit-row probabilities globally. The [supplemental nulls](q49/null.json) instead permuted grammar labels within historical blocks or exchanged roles for whole events and repeated the two-rank selection on development only. Across 12 seeds per control, complete calibration pairs ranged from 0–74 for role shuffling and 52–73 for grammar shuffling out of 360. Rank eight won 4 and 6 times respectively. Zero scores include degenerate fits with no positive margin. These small descriptive checks supply no significance claim.
+
+### Why subtracting the bias did not solve orientation
+
+On one fixed score scale, the mean signed role term <i>A</i> fell from 0.06380 to 0.01875 while mean absolute common bias fell from 0.18663 to 0.03656. Mean paired margin rose from −0.12283 to −0.01780. Subtraction repaired 228 pairs but broke 192, including eight new complete swaps among formerly correct pairs. The mean margin and the number above zero answer different questions.
+
+With the correct event in both calls and no ties, every pair is either both right, collapsed, or swapped. Write their counts as <i>C</i>, <i>K</i> and <i>S</i> out of <i>N</i>. Then
+
+```math
+\mathrm{hits}=2C+K=N+C-S.
+```
+
+Relative to nearest, the full model lost 37 complete pairs but eliminated 76 swaps, giving 39 extra individual hits. Relative to scalar it lost 73 complete pairs and eliminated exactly 73 swaps. The two therefore tie at 1,939 hits. Comparing the two corrected margins directly would recover 1,106 relative pairs, 800 transfer pairs and 200 passive return pairs. That calculation requires both messages and cannot be used by this receiver.
+
+### S15 · One conditional information measurement
+
+With both directions equally weighted for each event and bank, an identical returned symbol leaves one bit of uncertainty. Distinguishable symbols leave zero even if the roles are swapped. On 200 balanced passive pairs, conditional direction entropy was 40/200 = 0.20 bits for nearest, 34/200 = 0.17 for scalar and 46/200 = 0.23 for Q49. None had a complete swap here. Eleven returned contrasts projected negatively onto their neutral keys, with mean squared key alignment 0.2071 and mean length ratio 1.5872 across all 200. These geometric signs are distinct from the final decisions. The [paid comparison](DATAFLOW.md#q49) counts only correct, supported, ordered returns.
+
+<a id="q49-plan"></a>
+
+## Q49 · Original derivation
+
+**Proposed experiment.** Can a receiver use a single embedding and a shuffled bank to recover the same event axis across constructions, choose the right orientation and retain a useful measure of strength? The test is whether both opposing messages succeed on separate calls and the improvement survives the text boundary. See the [stage plan and decision rules](DATAFLOW.md#q49-plan).
 
 [Q48](#q48) separated event retrieval from direction. Nearest found all 2,880 visible events, yet only 363/1,440 pairs were wholly correct. The [fresh replication](#order) found 692/720 and 690/720 negative alignments. Mean squared cosines were only 0.332 and 0.284. A sign flip changes the signed cosine and leaves its square exactly fixed. A scalar rescaling also leaves the axis fixed. This motivates testing a change of axis against both simpler corrections. The observed 74.13% and 72.62% order-odd energy could include useful role information. Deleting the whole component would assume the answer.
 
