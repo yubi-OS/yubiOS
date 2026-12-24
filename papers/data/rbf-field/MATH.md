@@ -1,4 +1,6 @@
-# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q45
+# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q46
+
+[Q46 · Preserving both directions](#q46) · [Report](survival/REPORT.md) · [Replay](../../../tools/rbf-field/Q46.md)
 
 [Seven entropy measurements across S0–S15](#entropy) · [Q46 plan](entropy/Q46.md)
 
@@ -1607,3 +1609,57 @@ $$
 At $b=4$ and 6 the rates were 3.840 and 6.175 bits at costs 0.5574 and 0.0592. A lossless symbol needs $\log_2 96$ bits on average in the ideal limit. This bound assumes access to the true direction. Actual verification, abstention and EV02 bytes remain separate. The simple and learned schedules emitted 353,579 and 364,225 packet bytes at 240 checks.
 
 [All numerical results](entropy/flow.json) · [Frozen ledger analysis](entropy/ledger.json)
+
+<a id="q46"></a>
+
+## Q46. Can SSM preserve both directions of a verified relationship?
+
+**The joint intervention improved delivery by 16 of 1,152 inputs at the same 576 checks.** On the same supported statements, an exploratory fixed passive control recovered one more than the learned selector. The primary comparison establishes a gain over active wording with voice averaging. It leaves open whether adaptivity improves on the best fixed grammar.
+
+[Design](survival/PLAN.md) · [Results](survival/REPORT.md) · [Stage map](DATAFLOW.md#q46) · [Model](../../../tools/rbf-field/q46_model.py) · [Reproduction](../../../tools/rbf-field/Q46.md)
+
+### Separating event, direction and confidence
+
+For a return vector and one event’s four neutral forms let $a,b,c,d$ denote cosine scores in forward active, forward passive, reverse active and reverse passive order. Choose the event maximizing $\max(a+b,c+d)/2$. Write $\Delta_N,\Delta_P$ for forward minus reverse logits of the frozen native and two-frame readers. Use
+
+$$
+z=(a-c,\ b-d,\ (a+c-b-d)(a-c-b+d),\ \max(a,b)-\max(c,d),\ \Delta_N,\ \Delta_P).
+$$
+
+Role exchange negates every coordinate. The third term multiplies voice by interaction and is even under voice exchange. A ridge logistic fit uses both the truth-aligned contrast and its negative with opposite labels, fitting standardized coordinates and fixing the raw intercept to zero. The forward probability conditional on the selected event is $\sigma(\tau w^\top z)$. The fitted multiplier $\tau=0.840896$ minimizes signed direction log loss over 121 positive geometric grid values on four independent calibration blocks. Its sign is fixed, so the hard decision improvement cannot be attributed to scaling alone.
+
+### Forecast before purchase
+
+For proposed directed claim $k$ and rendering $v$, estimate $s(k,v)$, the probability of exact readback. During development, fit a separate receiver on the other five blocks to label each fit block. Refit the final receiver on all six. At decision time use only the neutral key as a proxy for each possible rendering. The features include reversal and voice similarities, nearest other-event similarity, signed role and product, interaction, four reader margins, the three Gibbs entropy terms, heat and collision entropy. Pair-level regressions use the mean and absolute difference of the two directions for each voice. They forecast swaps and collapses separately. The selection rule is $v^*(k)=\arg\max_v s(k,v)$ with active at equality.
+
+The primary policy retains Q45’s descending gap order and exhausts first choices before retries. For the secondary queue, let $q_1,q_2$ be the frozen estimates for a claim and its reverse, and $u$ the Q45 source availability estimate. Use priorities
+
+$$
+J_1=u q_1 \max_v s(k,v),\qquad
+J_2=\frac{q_2}{\max(1-q_1,10^{-12})}\max_v s(\bar k,v).
+$$
+
+Only a refutation admits the second request. A definitive refutation already establishes source availability in this simulation. This factorization is a forecast. The post-join claim-only control sets both survival factors to one. It delivered 413 versus 415 under the secondary rule. The paired interval for this increment includes zero.
+
+### Seven measurements on the new panel
+
+The [definitions above](#entropy) carry over with a 20-direction visible alphabet per block. All [numerical outputs](survival/information.json) are computed on the new vectors. The input chart pools 1,152 rows with globally distinct event labels. Candidate sweeps average over equal-size blocks containing 960 visible queries in total. The balanced return probe uses 240 distinct visible directions. These populations differ from the 402 paid messages and from the 192 directions eligible for source support.
+
+1. **Conditional entropy.** For native precision 32 the mean Gibbs event, direction and voice terms were 0.275, 0.986 and 0.911 bits. At 1,024 they were below 0.001, 0.160 and 0.041 bits. Exact direction dropped from 839 to 773 of 960 and the direction log loss rose from 0.878 to 1.332 bits. On distinct returns at precision 100, predicted wording reduced the probe’s direction entropy from 0.913 to 0.771 bits.
+2. **I–MMSE.** For 240 visible query quartets at $s=1$, direction information averaged 0.1000, 0.1309 and 0.0650 bits across native, reference and doubled lens scales. The reference lens gave MMSE 0.17658 and between-direction variance 0.15498. Thus the two derivatives are 0.08829 and 0.07749 nats per unit $s$. Both numerical derivative checks passed at all three noise settings and scales. Grouping by true event and context is diagnostic only.
+3. **Data processing.** For distinct visible claims, exact text and its returned vector each retained $\log_2 20=4.322$ bits. Active voice mean retained 4.064 bits after decision. Calibrated selected wording retained 4.230. In the paid sample including silence, mean information fell from 1.855 bits to 1.807 and 1.847 respectively. Start a new chain after source evidence enters.
+4. **Rényi concentration.** At precisions 32 and 64, mean effective reference classes fell from 3.139 to 1.739. Native Walsh energy occupied 1.021 effective characters including the shared component and 2.776 after its removal. The signed reader keeps orientation separately.
+5. **Information bottleneck.** In the visible bank the event code retained 3.322 semantic bits. Directed proposals retained 3.925 at rate 4.204, with 0.117 conditional voice bits. The selected string code gave identical values because its choice is deterministic given the directed claim and the fixed bank, and the string identifies that claim. Its advantage can arise in the receiver’s interpretation.
+6. **Heat capacity.** Peak mean heat occurred at precisions 16, 16 and 32 for native, reference and doubled lens. Accuracy peaks occurred at 32, 32 and 256. At precision 64 the reference field had positive local growth on 1,006 rows with mean heat 1.190, versus 0.485 on the remaining 146. Adding entropy and heat to the geometry forecast raised Brier loss from 0.04505 to 0.04561.
+7. **Rate–distortion.** With one reversal and 18 other-event substitutes per direction, $Z_b=1+2^{-b}+18\,2^{-2b}$. For costs 0, 1 and 2 the numerical frontier gives 3.425 bits at cost 0.1793 and 4.150 bits at cost 0.0239. The visible return probe moved from cost 0.1292 to 0.0458. The ideal bound presumes access to the true symbol. Actual UTF-8 wording grew by 2,324 bytes across the paid sample.
+
+### Primary test
+
+Let $H_{bi}$ equal one only for a verified, correctly rendered and correctly read claim in row $i$ of block $b$. Silence scores zero. The paired estimate is
+
+$$
+\widehat\Delta=\frac1{12}\sum_{b=1}^{12}\frac1{96}\sum_i
+\left(H_{bi}^{\rm selected,cal}-H_{bi}^{\rm active,mean}\right)=\frac{22-6}{1152}.
+$$
+
+Each block spends 48 checks. Its net hit change in order was $1,3,0,0,1,2,2,1,2,0,2,2$. With 20,000 paired draws of whole blocks, the central 95% interval was $[0.87,1.91]$ percentage points. No unsupported assertions passed. Across all eligible events the new method recovered both directions on 89/96 versus 73/96. Under the paid schedule itself these counts were 54 and 44. The [research gate](survival/results.json) passed. Keep fixed passive wording as a strong comparator on fresh grammar before changing defaults.

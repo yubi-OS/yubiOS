@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[Q46 · Preserving both directions](#q46) · [Report](survival/REPORT.md) · [Replay](../../../tools/rbf-field/Q46.md)
+
 [Seven entropy measurements across S0–S15](#entropy) · [Q46 plan](entropy/Q46.md)
 
 [Q45 · Which relationship should SSM check?](#q45) · [Results](verification/REPORT.md) · [Mathematics](MATH.md#q45)
@@ -177,6 +179,11 @@ flowchart TD
   B45 -->|First rejection| A45
   B45 -->|Unresolved or exhausted| H45["Abstain"]
   R45 -->|Text embedding only| S15
+  A45 --> F46["Q46 · Forecast both voices from neutral keys"]
+  F46 --> V46["Fix wording before the check"]
+  V46 --> B45
+  V46 -.->|Voice only after confirmation| R45
+  S15 --> C46["Compare signed readback and voice mean"]
   Q31 --> E
   Q36 --> E
   Q36b --> E
@@ -841,7 +848,36 @@ Each row uses the same 72 distinct eligible statements. A collapse gives both st
 
 The balanced comparison gives each eligible direction equal weight. Paid schedules emit different subsets and repeat some statements. The separate unverified diagnostic renders each proposal hypothetically to follow a closed channel through S15. It makes no source claims.
 
-**Decision.** Keep Q45 closed and the existing defaults unchanged. [Q46](entropy/Q46.md) will test whether a receiver and choice of wording can improve exact return under matched costs on fresh vocabulary. Its primary comparator is voice averaging with a fixed active sentence. The test will count unsupported claims and preservation of both directions alongside delivery.
+**Decision.** Keep Q45 closed and the existing defaults unchanged. [Q46](entropy/Q46.md) was designed to test whether a receiver and choice of wording can improve exact return under matched costs on fresh vocabulary. Its primary comparator is voice averaging with a fixed active sentence. See [the completed test](#q46) for unsupported claims and preservation of both directions alongside delivery.
+
+<a id="q46"></a>
+
+## 46. Can SSM preserve both directions of a verified relationship?
+
+**At the same 576 checks, 394 of 1,152 inputs survived verification and readback versus 378 with active wording and voice averaging.** Both arms verified the same 402 statements. The signed receiver and predicted wording reduced reversals from 24 to eight. All four research criteria passed. In a post-join control the same receiver with fixed passive wording delivered 395. The experiment supports the combination against the original baseline. The added value of adaptive wording remains unresolved.
+
+[Protocol](survival/PLAN.md) · [Findings](survival/REPORT.md) · [Math and seven diagnostics](MATH.md#q46) · [Replay](../../../tools/rbf-field/Q46.md)
+
+| Stage | Execution and boundary | Result |
+|---|---|---|
+| S0 · Acquire | Six fit blocks, four calibration blocks and 12 test blocks with disjoint names and verbs. Keep test gold out of selection. | 1,152 new test inputs. Of those, 192 had missing targets, 96 unavailable records and 96 conflicts. |
+| S1 · Embed | Pin Cloudflare CLS rows for neutral keys, contextual inputs and paired receipts. Preserve all 1,024 coordinates. | 4,224 simulation vectors and 28 documentary vectors. Return matrices were held separately during purchase. |
+| S2 · Frame | Use the historical neutral reference pole, PCA and median cuts. | Fit on 96 keys. The reader also reuses two historical contextual views. |
+| S3 · Focus | Recompute eight prefix partitions and the original half-bit stopping rule. | The five-bit focus occupies 15 test cells and retains 2.364 semantic bits. |
+| S4 · Lens | Compare native, reference and doubled dilation with Gaussian direction probes. | The scalar channel at unit parameter retained 0.100, 0.131 and 0.065 direction bits. |
+| S5 · Chart | Map eight-bit addresses to the reference sphere. | 73 distinguishable cells and 4.160 semantic bits. |
+| S6 · Curve | Apply the 40% two-PC gate and Fourier ridge map. | The bit plane passes at 40.79% and the curve retains all 73 cells. |
+| S7 · Atom | Try one flip or no move toward the pole. | 1,054 distances improve, yet semantic information falls to 3.440 bits across 48 cells. |
+| S8 · Nulls | Replay 128 fixed-margin reference samples. | Observed prefix entropy 4.210 bits versus null mean 4.791. |
+| S9 · Spectra | Keep signed role, voice interaction and two reader contrasts. Measure energy concentration separately. | Removing the shared term leaves 2.776 effective native characters. |
+| S10 · Classes | Group two voices per direction and two directions per visible event. | All 960 visible queries rank the right event first throughout the diagnostic grid. |
+| S11 · Occupancy | Measure mass, growth, precision, heat and empirical code costs. | Native heat peaks at 16 and accuracy at 32. Raising precision to 1,024 loses 66 correct directions. |
+| S12 · Decide | Predict readback for both wordings from neutral keys and choose before purchase. | Geometry gives Brier loss 0.04505 versus 0.04561 after adding entropy and heat. |
+| S13 · Verify | Replay the fixed order and a secondary expected-yield order. Charge retries. Only a positive supports text. | Fixed verifies 402 at half budget. Secondary verifies 429 and delivers 415 with 27 extra emissions. |
+| S14 · Render | Check EV02 binding and exact active and passive realizations. Emit one sentence or abstain. | Of 402 primary emissions, 332 are passive. Both arms abstain 750 times. No unsupported assertions. |
+| S15 · Read back | Give one returned vector and a permuted bank to each reader. Hold source, query, sender and alternate wording apart. | Both directions survive for 89/96 eligible events versus 73/96 when assessed independently of scheduling. |
+
+The [paid ledger](survival/paid.json) and [forecasts](survival/predictions.json) were frozen before [readback](survival/back.json). The [score join](survival/results.json) separates verification, readback and silence. The [follow-up controls](survival/controls.json) found that fixed passive messages with either historical signed reader preserved 401/402 on the same purchases. These controls reuse observed outcomes. The separate [four-match audit](survival/external.json) yielded four active-message successes with both primary readers. It tests the direction of the match result given a supplied bank. It has no weight in the primary score. No endpoint changed.
 
 ## Integrated revision across S0–S15
 
