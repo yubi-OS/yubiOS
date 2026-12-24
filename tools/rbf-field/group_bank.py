@@ -78,7 +78,8 @@ def sources():
 
 def archive(directory, name, texts):
     p = directory / name
-    assert json.loads(p.with_suffix(".json").read_text()) == texts
+    if json.loads(p.with_suffix(".json").read_text()) != texts:
+        raise ValueError("text order")
     x = (
         np.fromfile(p.with_suffix(".f32"), "<f4")
         .reshape(len(texts), 1024)
@@ -89,9 +90,9 @@ def archive(directory, name, texts):
     return x / np.linalg.norm(x, axis=1, keepdims=True)
 
 
-def data(directory):
+def training(directory):
     ss = sources()
-    y = {k: archive(directory, k, v) for k, v in ss.items()}
+    y = {k: archive(directory, k, ss[k]) for k in ("frames", "cross")}
     train = np.concatenate(
         [
             y[k]
@@ -102,8 +103,17 @@ def data(directory):
         ],
         axis=1,
     )
+    return train
+
+
+def data(directory):
+    y = {
+        k: archive(directory, k, v)
+        for k, v in sources().items()
+        if k not in ("frames", "cross")
+    }
     return (
-        train,
+        training(directory),
         y["held"].reshape(2, 12, 4, 1024),
         y["bank"].reshape(12, 4, 1024),
         y["receipt"].reshape(12, 4, 1024),

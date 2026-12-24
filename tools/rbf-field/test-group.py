@@ -3,7 +3,12 @@
 import unittest
 from pathlib import Path
 import numpy as np
-from scipy.linalg import expm
+import tempfile, json, hashlib
+from group_reader import suggest, load_bank
+from group_transfer import sources as transfer_sources, CASES
+from group_bank import prompts
+from grounded import fingerprint
+from read_semantics import result
 from group_math import (
     H,
     split,
@@ -101,6 +106,69 @@ class Test(unittest.TestCase):
                 group_scores(z[:, :, :, p], k), group_scores(z, k)[:, :, p], atol=1e-12
             )
         self.assertTrue((decode(np.zeros((5, 2, 4)), "relative")[0] == -1).all())
+
+    def test_transfer(self):
+        t = transfer_sources()
+        self.assertEqual(len(CASES), 90)
+        self.assertEqual(len(t["probe"]), 96)
+        self.assertEqual(len(set(t["grida"] + t["gridb"])), 360)
+
+    def test_bank(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            w = Path(tmp)
+            manifest = w / "toy.manifest"
+            raw = self.x[:8].astype("<f4")
+            raw.tofile(w / "toy.f32")
+            cases = TEST[:2]
+            info = dict(cases=cases, sha256=hashlib.sha256(raw.tobytes()).hexdigest())
+            manifest.write_text(json.dumps(info))
+            (w / "toy.json").write_text(json.dumps(prompts(cases, ["{}."])))
+            call = lambda x: suggest(w, x, "mean", manifest)
+            blob = raw[2].tobytes()
+            out = result(blob, experimental=call)
+            self.assertTrue(out["abstained"])
+            self.assertIsNone(out["statement"])
+            item = out["unverified_candidates"][0]
+            self.assertFalse(item["verified"])
+            self.assertEqual(item["actor"], cases[0][2])
+            claim = dict(
+                actor="Z", patient="Y", verb="called", event="e", negative=False
+            )
+            side = dict(
+                source="unit", vector_sha256=fingerprint(raw[2]), claims=[claim]
+            )
+            trusted = result(blob, side, call)
+            self.assertNotIn("unverified_candidates", trusted)
+            self.assertIn("Z called Y", trusted["statement"])
+            side["claims"].append(dict(claim, actor="A"))
+            with self.assertRaises(ValueError):
+                result(blob, side, call)
+            manifest.write_text(json.dumps(dict(info, cases=cases[::-1])))
+            with self.assertRaises(ValueError):
+                load_bank(w, manifest)
+            manifest.write_text(json.dumps(dict(info, sha256="wrong")))
+            with self.assertRaises(ValueError):
+                load_bank(w, manifest)
+            manifest.write_text(
+                json.dumps(dict(info, cases=[cases[0], cases[0][::-1]]))
+            )
+            with self.assertRaises(ValueError):
+                load_bank(w, manifest)
+
+    def test_average(self):
+        q = self.x[:8].reshape(2, 4, 1024)
+        from group_reader import Cosine
+
+        values = Cosine().logits(self.x, q, "mean") / 100
+        score = self.x @ q.reshape(8, 1024).T
+        expected = score.reshape(16, 2, 2, 2).mean(3)
+        np.testing.assert_allclose(values[:, :, ::2], expected, atol=1e-12)
+        np.testing.assert_allclose(
+            values,
+            Cosine().logits(self.x, q[:, [1, 0, 3, 2]], "mean") / 100,
+            atol=1e-12,
+        )
+        self.assertTrue(np.all(decode(values, "mean")[0][:8] == np.arange(8) // 2))
 
 
 if __name__ == "__main__":
