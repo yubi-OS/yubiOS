@@ -1,4 +1,6 @@
-# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q46
+# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q47
+
+[Q47 · One wording for both directions](#q47) · [Report](q47/REPORT.md) · [Replay](../../../tools/rbf-field/Q47.md)
 
 [Independent validation of Q46 passive wording](#passive) · [Report](passive/REPORT.md)
 
@@ -1693,3 +1695,66 @@ For each reader, resample 24 whole vocabulary blocks with replacement 50,000 tim
 The validation specified a separate practical criterion. For each reader require a one-sided 97.5% lower bootstrap endpoint at least $401/402-0.01=0.987512\ldots$ and at least three blocks with an error. The two lower-tail allocations sum to 5%. Both readers had errors in five blocks and a lower endpoint of 0.971985. **The evidence was insufficient to establish the one-point tolerance.** The upper endpoint was 0.997494, extremely close to the earlier point estimate. Shared templates, rare errors, designed vocabularies and uncertainty in the old estimate limit the comparison.
 
 Changing just the surrounding sentence lowered passive results to 772/816 and 769/816. These [sensitivity results](passive/results.json) were predeclared separately. Report the specific sentence form, purchase rule and denominator with any accuracy claim.
+
+<a id="q47"></a>
+
+## Q47. Predicting a common rendering under correlated errors
+
+[Design](q47/PROTOCOL.md) · [Full results](q47/REPORT.md) · [Dataflow](DATAFLOW.md#q47) · [Measurements](q47/information.json)
+
+### A paired decision before purchase
+
+Let $e$ denote two participants and a verb, $d$ their order, $r$ one of the native and two-frame readers and $g$ one of four combinations of voice and opening. Write $h_{edrg}$ for an exact ordered-event hit. For the short passive default $g_0$ and symmetric neutral-key features $F_e$, use
+
+$$
+J_e(g)=\prod_{d,r}h_{edrg},\qquad
+G_e(g)=P(J_g=1,J_0=0\mid F_e)-P(J_g=0,J_0=1\mid F_e).
+$$
+
+The product defines an observed conjunction. The two probabilities describe paired outcomes. Multiplying reader success probabilities would assume independence. Separate ridge logistic fits predict repair and harm using neutral role contrasts, competitor differences, voice interactions, dilation, entropy, concentration and heat. Direction means and absolute differences make the common rule invariant under exchanging the participants. A unique maximum above 0.025 changes the rule. Otherwise retain the default. The numerical [fit and calibration](q47/lock.json) use 18 and six replication blocks respectively.
+
+Averaged across 288 eligible events and four rules, predicted repair frequency was 0.0620 versus 0.0321 observed. Predicted harm was 0.1900 versus 0.1753. On held-out blocks, the pair-success Brier losses were 0.16669 (margin), 0.15049 (geometry) and 0.15044 (geometry plus information). The latter two scored 0.15213 and 0.15316 on transfer. The added information did not establish a reproducible gain. The direct repair/harm selector is a separate fit. It achieved 255/288 against 257/288, leaving a signed fraction $(255-257)/(278-257)=-0.0952$ of the hindsight gap closed.
+
+### When agreement hides the wrong order
+
+For one reader, hold candidate order fixed and subtract the reverse logit from the forward logit on the two actual returns. Call these differences $m_+$ and $m_-$. Then
+
+$$
+A=(m_+-m_-)/2,\qquad B=(m_++m_-)/2,\qquad
+\rho=A-|B|=\min(m_+,-m_-).
+$$
+
+With strict margins, $A>|B|$ preserves both orders, $A<-|B|$ swaps them and $|B|>|A|$ maps both to one answer. A separate minimum margin compares the correct event's best direction to the best other event across both inputs. Both margins must be positive. The audit verifies this equivalence against the isolated decisions. Neither ties nor other-event losses occurred for the signed heads on eligible primary returns.
+
+| Rule | Native mean $A$ | Native mean $\lvert B\rvert$ | Two-frame mean $A$ | Two-frame mean $\lvert B\rvert$ | Mean weaker $\rho$ | Native / two-frame collapses | Native / two-frame swaps |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Short passive | 5.242 | 1.921 | 4.212 | 1.534 | 2.627 | 22 / 25 | 0 / 0 |
+| Short active | 3.445 | 1.961 | 3.391 | 1.588 | 1.326 | 94 / 70 | 8 / 2 |
+| Clause passive | 3.618 | 1.418 | 3.056 | 1.164 | 1.812 | 33 / 32 | 0 / 0 |
+| Clause active | 2.568 | 1.573 | 2.664 | 1.307 | 0.876 | 98 / 71 | 13 / 7 |
+
+For each event take the smaller reader margin before averaging. The selector averaged 2.498. In the short opening, switching active to passive primarily raised role sensitivity. Mean absolute ordering bias changed by only −0.041 and −0.054. The effect depends on the receiver. Nearest-key errors changed from 251 active to seven passive, while voice-mean errors increased from 70 to 127.
+
+For the default, the signed heads missed 22 and 25 directions and shared 16 of those errors. Within each block and distinct gap-verification stratum of size $n$ with marginal errors $a,b$, draw overlap from the hypergeometric law with mean $ab/n$. Across 50,000 randomizations the summed overlap averaged 5.66 with central 95% range 3–9. None reached 16. Conditioning on these strata still leaves lexical and template effects unaccounted for. At unchanged wording the oracle choosing either signed head can recover only $576-16=560$ directions. Nearest alone recovered 569. This isolates a receiver contribution without identifying the underlying cause of every reversal.
+
+### Seven measurements on the same dataflow
+
+The [definitions and units](#entropy) carry forward. Quartets and eight-form comparisons use known groups only after the decisions have been frozen. Rates below average within-block quantities unless the pooled prefix study is specified.
+
+| Measurement | Q47 observation |
+|---|---|
+| 1. Conditional entropy | Pooling blocks with distinct event IDs, the eight-bit chart leaves 5.046 event, 0.846 direction and 0.719 voice bits unresolved. On the balanced return menu the native hard answer leaves 0 event, 0.345 direction, 0.850 voice and 0.895 opening bits, conditioning successively on the preceding variables. |
+| 2. I–MMSE | In the controlled scalar channel at $s=1$, native, reference and doubled dilation retain 0.0904, 0.1200 and 0.0611 direction bits. The two centered derivative checks in nats passed within $10^{-6}$ at 0.25, 1 and 2. This diagnoses a projection. It does not measure the capacity of the encoder. |
+| 3. Data processing | The query path carries 4.585 → 3.778 → 3.195 empirical semantic bits from vector to first ordered proposal to event. Restart after evidence. On 16 balanced eligible directions per block, passive text and vector preserve four bits, then native and two-frame decisions retain 3.924 and 3.913. Selected decisions retain 3.920 and 3.903. |
+| 4. Rényi occupancy | At precision 32 the mean inverse collision probabilities are 10.69 landmarks and 3.09 classes. At 64 these fall to 4.76 and 1.75. Positive local growth occurs on 3,318 then 3,067 of 3,456 queries. Nonconstant eight-form Walsh energy occupies 1.84 effective characters on average. |
+| 5. Bottleneck | A directed proposal costs 4.147 bits, retains 3.778 semantic bits and leaks 0.195 voice bits given meaning. Event-only costs 3.265, retains 3.195 and leaks 0.032. The loss reflects deliberate removal of order as well as retrieval error. |
+| 6. Heat | The native grid peaks in mean heat at precision 16 and visible direction accuracy at 32. Peak neutral passive heat averages 1.464 for four repairs, 1.526 for six harms and 1.460 for 278 unchanged outcomes. Those samples are too small to justify a switching threshold. |
+| 7. Rate–distortion | Use 16 equiprobable eligible directions per block with reversal cost one and wrong-event cost two. The finite reference gives 3.225 bits at distortion 0.15385 and 3.841 at 0.02204. Native empirical distortion rises from 0.03819 passive to 0.03993 selected. Two-frame rises from 0.04340 to 0.04861. [The figure](q47/cost.svg) separates semantic cost, actual traffic and paid delivery. |
+
+For the matched Walsh audit, order the bits as direction, opening and voice, with passive first. Divide the eight-point Hadamard transform by eight. Mean squared norms for opening, voice, role and role × voice were 0.03210, 0.00572, 0.00200 and 0.00383. On the normalized neutral role axis the signed role and role × voice projections averaged +0.03516 and −0.01019. Their mean product was −0.000348. Squaring separately removes that relative sign. Neither a large interaction nor its sign alone certifies an exact read.
+
+### Weighting, uncertainty and the decision
+
+Let $w_{ed}$ count verified occurrences and $u_{ed}$ indicate both readers correct. Paid accuracy is $\sum wu/\sum w$, distinct paid accuracy uses $\mathbf{1}[w>0]$ and skipped accuracy uses $\mathbf{1}[w=0]$. Joint delivery per input is $\sum wu/(96n)$ over $n$ blocks. Silence contributes zero. For event success the denominator is $8n$. Resample the same whole blocks for both policies, recomputing each ratio of totals in 50,000 draws. The 95% percentile intervals in percentage points are −3.13 to +1.39 for pair gain, −0.405 to +0.087 for delivery gain and −6.90 to +2.97 on skipped directions.
+
+The primary lower bound fails the positive-gain requirement. Delivery and skipped point estimates both declined, with uncertainty spanning zero. Verification counts and packet safety held. The six transfer blocks tied on the primary comparison. Their zero observed paired difference is weak evidence with only two baseline failures. Keep the fixed rendering. A fresh test of grammar-dependent receiver choice is justified by the [reader contrasts](q47/REPORT.md).

@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[Q47 · One wording for both directions](#q47) · [Report](q47/REPORT.md) · [Replay](../../../tools/rbf-field/Q47.md)
+
 [Independent validation of Q46 passive wording](#passive) · [Report](passive/REPORT.md)
 
 [Q46 · Preserving both directions](#q46) · [Report](survival/REPORT.md) · [Replay](../../../tools/rbf-field/Q46.md)
@@ -186,6 +188,10 @@ flowchart TD
   V46 --> B45
   V46 -.->|Voice only after confirmation| R45
   S15 --> C46["Compare signed readback and voice mean"]
+  A45 --> F47["Q47 · Lock a rule per unordered event"]
+  F47 --> B45
+  F47 -.->|Use only after confirmation| R45
+  S15 --> C47["Audit both readers and both directions"]
   Q31 --> E
   Q36 --> E
   Q36b --> E
@@ -898,6 +904,39 @@ The [paid ledger](survival/paid.json) and [forecasts](survival/predictions.json)
 | S15 | Compare both historical signed readers on the same messages. Include all eligible events separately, even when neither direction was purchased. | Both got 317/324 distinct paid facts right. Across all 384 eligible directions they got 359 and 360. Changing the sentence opening reduced paid passive scores to 772 and 769. |
 
 The original Q46 result remains a post-join observation. The fresh data support passive phrasing for the tested format and show that the schedule selects directions that are easier to read back. Keep the source gate and current defaults unchanged.
+
+<a id="q47"></a>
+
+## Q47. Can SSM select one wording for both directions before it buys evidence?
+
+**Keep “Report —” passive for this channel.** On 288 fresh eligible events, fixed passive preserved both directions for both signed readers on 257. Choosing a common rule from the neutral keys preserved 255. Four repairs and six harms gave −0.69 percentage points, with a paired 95% interval of −3.13 to +1.39. The extra six transfer blocks tied at 46/48. The selector failed the improvement test and both observed delivery guardrails. No route or production default changed.
+
+[Protocol](q47/PROTOCOL.md) · [Paired examples and costs](q47/REPORT.md) · [Seven measurements](MATH.md#q47) · [Replay](../../../tools/rbf-field/Q47.md)
+
+| Stage | Operation and boundary | Primary evidence |
+|---|---|---|
+| S0 · Acquire | Use the replication for fit and calibration. Hold out 36 blocks and six additional transfer blocks. Cross roles, voices, query contexts and openings. | Each primary block has eight eligible events, two missing, one unavailable and one conflicting. |
+| S1 · Embed | Keep query, neutral key and return stores separate. Preserve all 1,024 Cloudflare BGE-M3 CLS coordinates. | Across both panels, 4,032 inputs, 2,016 keys, 4,032 ordinary returns and 576 punctuation or length controls. |
+| S2 · Frame | Reuse historical poles, axes, scales and signed heads. Fit a separate bilinear role probe on six earlier Q46 blocks. | No test vocabulary contributes to training. The two signed implementations agree. |
+| S3 · Focus | Compare opposite directions at the same voice and context. | Of 1,728 comparisons, 1,375 share the five-bit address and 1,222 still collide at eight bits. |
+| S4 · Lens | Test native, reference and doubled dilation on visible query quartets. | At unit Gaussian signal parameter, direction information is 0.090, 0.120 and 0.061 bits. |
+| S5 · Charts | Compare matched unit-vector changes on return. | Mean chord is 0.153 for role, 0.201 for voice and 0.363 for opening. |
+| S6 · Curve | Use the 40% reference gate. Compare displacement with the chart. | The bit plane retains 40.79%. The curve preserves 506 separated comparisons, with 130 negative displacement dot products. |
+| S7 · Atom | Test no move against the best single flip. | 3,365 rows move closer to the pole. Twenty separated pairs collapse despite an improvement and none separate anew. |
+| S8 · Nulls | Preserve chart margins. Separately randomize labels, rule allocations and error overlap. | The two readers share 16 wrong directions against a matched overlap mean of 5.66. |
+| S9 · Spectra | Decompose eight matched returns into signed direction, voice, opening and interaction terms. | Role × voice energy 0.00383 exceeds pure role energy 0.00200. Keep the signs for direction. |
+| S10 · Classes | Retain near-verb competitors, absent targets and negative replies. | First requests recover the right event on 2,880/3,456 rows and exact direction on 2,436. No signed head picks a different event on the eligible return menu. |
+| S11 · Occupancy | Compare Gibbs mass, growth, heat and compression across resolutions. | Geometry and information give pair Brier loss 0.15044 against geometry alone at 0.15049. The ordering reverses on transfer. |
+| S12 · Decide | Lock one rule per visible unordered event before purchase. Keep all realized return margins in the audit. | Among 288 eligible pairs, keep 235, change three to short active and 50 to clause active. The hindsight limit is 278. |
+| S13 · Verify | Charge 48 requests per 96 inputs in each arm. Compare native gap with uniform first requests at inclusion probability 0.5. | Gap verifies 1,251 occurrences covering 487 directions. Uniform verifies 981 covering 511. No retries fit at this cap. |
+| S14 · Render | Require a unique positive, verify EV02, parse the exact statement and send one vector. | Gap abstains 2,205 times. Zero unsupported claims. Selected text uses 52,762 UTF-8 bytes against 50,963 for passive. |
+| S15 · Return | Supply one vector and a permuted bank. Check for equivariance under changing the participant convention. | Selected joint delivery falls from 1,239 to 1,235 per 3,456 inputs. Joint accuracy on skipped directions falls from 66 to 65 of 89. |
+
+**Selection matters.** Fixed passive preserved 1,239/1,251 paid occurrences for both readers. Giving each eligible direction one vote reduced this to 545/576. Eleven of 16 common errors were among 89 directions never verified. Sampling uniformly reached more distinct directions but produced fewer verified messages. An exploratory [survival-weighted queue](q47/queue.json) delivered eight fewer messages than gap order using the selected wording.
+
+**Receiver choice depends on grammar.** On identical passive vectors, nearest individual key recovered 13 of the 16 shared errors and lost one direction both signed readers had right. It scored 569/576 on short passive but only 325/576 on short active. Its 281/288 passive pair successes are a single-reader control. The next experiment should test that receiver on fresh passive inputs while retaining active, skipped and changed-opening controls.
+
+[Input hashes](q47/inputs.json) · [Predictions](q47/predict.json) · [Receipts](q47/paid.json) · [Isolated readings](q47/back.json) · [Outcome join](q47/results.json) · [Stage measurements](q47/information.json)
 
 ## Integrated revision across S0–S15
 
