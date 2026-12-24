@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[Seven entropy measurements across S0–S15](#entropy) · [Q46 plan](entropy/Q46.md)
+
 [Q45 · Which relationship should SSM check?](#q45) · [Results](verification/REPORT.md) · [Mathematics](MATH.md#q45)
 
 [Signed products across the dataflow](#signed-products-across-the-dataflow) tests where orientation is lost and whether it survives a text round trip. [Evidence](phase/REPORT.md) · [Derivation](MATH.md#signed-products-and-semantic-direction)
@@ -796,6 +798,50 @@ The optional post-study retry reached 92/96 on those same fresh rows. The two so
 | S15 | Read the actual emitted string through its pinned embedding and the same visible dictionary. No source, query, packet or sender ID reaches the receiver. | The nearest receiver reverses 67 verified texts for learned and 50 for simple. In a later receiver-only comparison, voice averaging preserves 117 and 127 respectively. |
 
 The [freeze](verification/offers.json) stores proposals, eligible emissions and readback. The [queue](verification/queue.json) records every check and verdict. Reconstructing a budget prefix uses no new labels. The [trace](verification/trace.json) groups the variants retrospectively. The [receiver comparison](verification/receivers.json) reuses the emitted text after the primary score join. No Q45 result changes the default reader, endpoint behavior or historical Q33 and Q44 tests.
+
+<a id="entropy"></a>
+
+## Entropy across S0–S15
+
+**The same information loss can hide very different errors.** On 36 eligible events with both directions equally represented, nearest and the two-frame receiver each merged 19 pairs. Nearest also exchanged both roles in 13 pairs. The two-frame receiver exchanged none. Both lost 0.528 bits per message, yet one recovered 27 of 72 directions and the other 53. Count swaps and collapses separately.
+
+[Seven equations and assumptions](MATH.md#entropy) · [Stage measurements](entropy/flow.json) · [Ledger](entropy/ledger.json) · [Reproduce](../../../tools/rbf-field/ENTROPY.md) · [Plan for Q46](entropy/Q46.md)
+
+This unnumbered analysis uses the completed [Q45 freeze](verification/REPORT.md). It retains all 1,024 coordinates, the original reference frame, the two locked schedules and the simulated positive-only source gate. Probes that group true variants or read test labels run after prediction. They have no role in the verifier or deployed routes.
+
+| Stage | Computation | Finding |
+|---|---|---|
+| S0 · Acquire | Check the original manifests. Distinguish all queries, those with a visible target and those eligible for verification. | 480 total, 384 visible and 288 eligible. The 96 missing targets stay in the policy denominator. |
+| S1 · Embed | Read the pinned BGE-M3 CLS vectors. Check the empirical input and return alphabets. | 480 distinct query vectors and 120 distinct possible receipt vectors. Unique rows can identify this sample without implying generalization. |
+| S2 · Frame | Refit PCA and median cuts on 96 historical neutral keys. Use a read-only observer on the existing chart computation. | The original eight cuts and five-bit stopping point replayed. |
+| S3 · Focus | Measure each prefix as a code for the directed event. | At five bits the test set occupies 12 cells and retains 1.978 semantic bits. At eight it occupies 47 and retains 3.503. |
+| S4 · Lens | Project complete visible quartets on the direction of their matched neutral keys. Add controlled Gaussian noise and verify both I–MMSE derivatives. | At unit channel parameter, native, reference lens and doubled lens carry 0.060, 0.083 and 0.041 direction bits in this scalar probe. |
+| S5 · Chart | Group equal bit-sphere coordinates to 12 decimal places. | The sphere retains all 47 occupied addresses. Given the event and chart, 0.794 bits of direction remain unresolved. |
+| S6 · Curve | Apply the original 40% admission gate and Fourier ridge curve. | The bit plane passes at 40.79%. The curve keeps 47 distinct outputs at the same precision. |
+| S7 · Atom | Include the no-op, then move at most one bit toward the pole. | Chord distance improves on 439 rows. Cells fall to 29 and semantic information falls from 3.503 to 2.649 bits. |
+| S8 · Nulls | Compute five-bit reference entropy on 128 fixed-margin samples. | The observed 4.210 bits compare with a null mean of 4.791 and standard deviation 0.057. These are dependent trades. |
+| S9 · Spectra | Normalize energy across shared, role, voice and interaction characters. Repeat without shared energy. | Native effective counts rise from 1.018 to 2.741 after removing the shared term. Keep signed channels for orientation. |
+| S10 · Classes | Sum four forms per event. Separate the historical reference classes from the visible challenge bank. | The visible event marginal wins 384/384 at each tested precision and scale. Reversals persist. |
+| S11 · Occupancy | Check mass, Rényi counts, heat and local growth. Sweep voice-marginalized decisions over eight precisions at each scale. | At native precision 64 the probe gets 302 directions right. At 1024 it gets 275 despite lower entropy. Heat peaks earlier than accuracy in each frame. |
+| S12 · Verdict | Compare six deterministic representations by rate, semantic information and residual voice. | The two-frame proposal retains 6.178 semantic bits on visible rows. Every reader still proposes a wrong answer on all 96 missing rows. |
+| S13 · Evidence | Replay both locked queues at 0, 240, 480 and 960 checks. Record unused visits and distinguish the external source from the proposal path. | At 240 checks, given the first proposal, the reply transcript adds 0.537 bits for simple and 0.505 for learned. Selection contributes to this quantity. |
+| S14 · Render | Verify exact active receipt strings or silence. Compare actual packet costs separately with a 96-symbol semantic rate–distortion curve. | At 240 checks, simple verifies 133 and learned 137. No unsupported claim can pass the simulated gate. |
+| S15 · Return | Recompute all four readers on the actual receipt vectors. Check data processing on fixed paths and score exact direction separately. | Nearest preserves 83 simple and 70 learned statements. With the same receipts, voice mean preserves 127 and 117. |
+
+### What the receiver does to a balanced pair
+
+Each row uses the same 72 distinct eligible statements. A collapse gives both statements the same answer. A swap gives each statement its opposite. No reader changed the underlying event here.
+
+| Receiver | Pairs both right | Swapped | Collapsed | Directions right /72 | Bits lost per message |
+|---|---:|---:|---:|---:|---:|
+| Nearest | 4 | 13 | 19 | 27 | 0.528 |
+| Voice mean | 19 | 0 | 17 | 55 | 0.472 |
+| Native signed | 12 | 1 | 23 | 47 | 0.639 |
+| Native and reciprocal | 17 | 0 | 19 | 53 | 0.528 |
+
+The balanced comparison gives each eligible direction equal weight. Paid schedules emit different subsets and repeat some statements. The separate unverified diagnostic renders each proposal hypothetically to follow a closed channel through S15. It makes no source claims.
+
+**Decision.** Keep Q45 closed and the existing defaults unchanged. [Q46](entropy/Q46.md) will test whether a receiver and choice of wording can improve exact return under matched costs on fresh vocabulary. Its primary comparator is voice averaging with a fixed active sentence. The test will count unsupported claims and preservation of both directions alongside delivery.
 
 ## Integrated revision across S0–S15
 

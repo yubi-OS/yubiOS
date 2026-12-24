@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q45
 
+[Seven entropy measurements across S0–S15](#entropy) · [Q46 plan](entropy/Q46.md)
+
 [Q45 · Paid verification and the receiver ceiling](#q45) · [Results](verification/REPORT.md)
 
 [Signed products and semantic direction](#signed-products-and-semantic-direction) tests the information retained by Walsh signs, reciprocal frames and tensor lifts. [Results](phase/REPORT.md)
@@ -1498,3 +1500,110 @@ A no reveals a usable record and excludes $a$ under the fixture semantics. The f
 Let $D_i$ indicate that the emitted text states exactly the supported directed fact and $Z_i=D_i\mathbf 1[F(Y_i)=Y_i]$. A refused row scores zero. The difference in joint hits equals the difference in supported texts minus the difference in losses on return. At 240 checks this was $(137-133)-(67-50)=-13$. Learned gained four joint hits and lost 17. Resampling 60 whole event blocks of eight rows 20,000 times on the frozen schedules gave a central 95% interval of $[-5.00,-0.625]$ percentage points for the change per input. Shared vocabularies and the global queue limit this conditional comparison.
 
 For each of 36 eligible base events the two directions occur four times each. If $n_2$ events preserve both directions and $n_1$ preserve exactly one, then even exhaustive correct transmission can recover at most $4(2n_2+n_1)$ rows with that renderer and receiver. Nearest has $n_2=4$ and $n_1=19$, yielding 108 of 288. In a post-outcome control voice averaging has $n_2=19$ and $n_1=17$, yielding 220. This is a conditional ceiling for these messages and this dictionary. It places no bound on a different wording, source channel or encoder.
+
+<a id="entropy"></a>
+
+## Seven information measurements after Q45
+
+**A decoder can preserve every bit and still exchange actor and patient.** Distinguish loss of information from loss of orientation. This retrospective study repeats the frozen Q45 experiment and adds diagnostic channels. The precision sweep, noise scale, bottleneck weights and distortion costs are exploratory choices.
+
+[Stage map](DATAFLOW.md#entropy) · [Numerics](../../../tools/rbf-field/entropy_math.py) · [Replay](../../../tools/rbf-field/ENTROPY.md) · [Q46 plan](entropy/Q46.md)
+
+Use bits unless specified. Let $E$ denote the unordered participants and verb, $D$ the direction relative to the bank order, $V$ the voice and $Y=(E,D)$. Conditional entropies on finite partitions use the uniform empirical row distribution. Model entropies instead average Gibbs probabilities over competing interpretations for each query. Neither estimates a population law from these few repeated templates.
+
+### 1. What remains uncertain?
+
+$$
+H(E,D,V\mid X)=H(E\mid X)+H(D\mid E,X)+H(V\mid E,D,X).
+$$
+
+For a query $x$ and the 192 visible key forms $k_{edv}$, normalize $\exp(\beta x^\top k_{edv})$ jointly and sum over voice for the directed decision. Compute each conditional term as a difference of successive joint entropies. Separately evaluate negative log probabilities at the observed event, direction and voice. This probe has no missing-event class, so its accuracy and log loss use only the 384 queries with a visible target.
+
+| Native precision | Event bits | Direction bits | Voice bits | Joint bits | Direction log loss | Correct /384 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 16 | 3.170 | 0.997 | 0.963 | 5.129 | 0.962 | 299 |
+| 64 | 0.190 | 0.960 | 0.734 | 1.884 | 0.834 | 302 |
+| 128 | 0.016 | 0.840 | 0.449 | 1.306 | 0.750 | 290 |
+| 1024 | <0.001 | 0.196 | 0.042 | 0.238 | 2.197 | 275 |
+
+The event marginal ranked the right event first throughout the grid. At high precision the model became more certain of wrong directions. At readback, the same native probe at precision 100 gave 0.929 direction bits on nearest’s correct visible receipts and 0.974 on errors. Voice mean’s corresponding values were 0.958 and 0.954. Uncertainty alone gave no consistent separation across readers.
+
+### 2. How much direction survives Gaussian noise?
+
+For $U_s=\sqrt{s}R+N$ with independent standard Gaussian noise and information in **nats**, the [I–MMSE identity](https://arxiv.org/abs/cs/0412108) and its conditional form give
+
+$$
+\frac{dI(R;U_s)}{ds}=\frac12\mathbb E\|R-m\|^2,\qquad
+\frac{dI(D;U_s)}{ds}=\frac12\mathbb E\sum_d p_d\|m_d-m\|^2.
+$$
+
+Here $m=\mathbb E[R\mid U_s]$, $m_d=\mathbb E[R\mid U_s,D=d]$ and $p_d=P(D=d\mid U_s)$. Subtract the conditional input derivative given $D$ from the first identity and use total variance. Divide derivatives by $\ln 2$ for bits.
+
+Within each known event and context, project its four equally likely query forms on the unit difference of the two voice-averaged directional keys. Center the four projections and multiply by ten in every frame. This defines the scalar $R$. The 96 retrospective quartets supply a controlled noisy channel, distinct from the real encoder. At $s=1$ mean direction information was 0.0603 bits natively, 0.0832 at the reference lens scale 2.674 and 0.0411 at twice that scale. The stronger dilation reduced this signal. Across three frames and $s\in\{0.25,1,2\}$, 128-node Gaussian quadrature and centered differences with step $10^{-4}$ agreed with both half-variance derivatives within $10^{-6}$. No derivative with respect to lens scale is implied.
+
+### 3. Where does the receiver lose information?
+
+Hold the bank and reader fixed. For the diagnostic proposal path $X\to Z\to T\to\widehat X\to\widehat Y$,
+
+$$
+I(Y;X)\ge I(Y;Z)\ge I(Y;T)\ge I(Y;\widehat X)\ge I(Y;\widehat Y).
+$$
+
+The replay checks that each input state has only one successor before comparing empirical information. On all 480 rows the two-frame path measured 6.907, 6.003, 6.003, 6.003 and 5.781 bits respectively. Unique query vectors explain the first value. Distinct proposed strings and their archived embeddings preserve identity on this finite support. Hard decisions merge some of them. These are unverified proposals.
+
+The source adds side information. Restart the check at the verified claim or silence. At 240 checks, simple preserved 2.137 bits through text and 2.076 through nearest readback. Learned preserved 2.137 and 2.039. Silence can encode selection. Score delivery separately. The two reply slots $A$ including unused slots give $I(Y;A\mid Z)$ of 0.537 and 0.505 bits given the initial claim. This includes scheduling information.
+
+On $n$ equally weighted events with two directions and no wrong-event returns, let $c$ pairs collapse to one answer and $f$ pairs swap both answers. Then
+
+$$
+H(Y\mid\widehat Y)=c/n,\qquad P(Y\ne\widehat Y)=(c+2f)/(2n).
+$$
+
+Each collapsed pair leaves one unresolved bit. A swapped pair is invertible given its mapping. At $n=36$, nearest and the two-frame reader both lost $19/36$ bits, yet made 45 and 19 errors. Their difference is exactly 13 swaps. This identity fails without the balance and event-preservation assumptions.
+
+### 4. How many states carry the mass?
+
+$$
+H_\alpha(p)=\frac{\log_2\sum_i p_i^\alpha}{1-\alpha},\qquad
+N_{\mathrm{eff}}=2^{H_2(p)}=\frac1{\sum_i p_i^2}.
+$$
+
+Use the Shannon limit at one, support size in log units at zero, and negative log maximum probability at infinity. Average effective counts per row. With 96 lensed reference keys at precision 32, mean effective occupancy was 13.03 keys or 3.59 of 24 classes after grouping. At 64 these counts fell to 5.82 and 1.94. Normalizing the four native Walsh energies gave 1.018 effective characters. Removing the shared component and renormalizing gave 2.741 of three. Energy concentration cannot recover a discarded sign.
+
+### 5. What can we compress without losing meaning?
+
+For a deterministic code $Z=f(X)$ on distinct samples, $I(X;Z)=H(Z)$. Evaluate a restricted [information bottleneck](https://arxiv.org/abs/physics/0004057) and report residual grammatical information alongside it.
+
+$$
+\min_{f\in\mathcal F}\big[I(X;Z)-\lambda I(Y;Z)\big],\qquad L_V=I(V;Z\mid Y).
+$$
+
+The family contains a constant, the nearest event without direction and four directed proposals. On 384 visible rows the minimum was constant at 0.5, event-only at 1.25 and 1.5, and two-frame at 2 and 4. Voice mean reduced $L_V$ from nearest’s 0.395 to 0.151 bits and raised semantic information from 5.840 to 5.958 bits. The two-frame code retained 6.178 semantic bits with 0.111 voice bits. These are empirical comparisons within six fixed codes. A winner here need not preserve the most statements at S15.
+
+### 6. Does heat identify useful precision?
+
+With energy $\epsilon_i=-x^\top k_i$ and $p_\beta(i)\propto\exp(-\beta\epsilon_i)$,
+
+$$
+C(\beta)=\beta^2\operatorname{Var}_{p_\beta}(\epsilon)
+=-\beta^2\frac{d\mathbb E_{p_\beta}[\epsilon]}{d\beta}.
+$$
+
+On the eight-point grid from 8 through 1024, mean heat peaked at 16, 16 and 32 for native, lens and doubled lens. Directed accuracy peaked at 64, 32 and 64/128 respectively. Going from native 64 to 128 repaired seven directions and damaged 19. On the separate reference field at 64, mean heat was 1.208 on the 397 positive-growth queries and 0.389 on the other 83. Heat measures energy variance. The growth test uses the largest covariance eigenvalue. Neither a critical point nor a safe switching rule follows from these observations.
+
+### 7. What rate is required at a given distortion?
+
+$$
+R(\delta)=\min_{P(\widehat Y\mid Y):\ \mathbb E d(Y,\widehat Y)\le\delta}
+I(Y;\widehat Y).
+$$
+
+Use 96 uniform visible directions with costs 0 for exact, 1 for reversal and 2 for a different event. For slope $b$ in bits per cost unit let $q=2^{-b}$ and $Z_b=1+q+94q^2$. Symmetry gives a uniform output and conditional masses proportional to $1,q,q^2$. The Blahut–Arimoto iteration matches
+
+$$
+\delta_b=(q+188q^2)/Z_b,\qquad R(\delta_b)=\log_2(96/Z_b)-b\delta_b.
+$$
+
+At $b=4$ and 6 the rates were 3.840 and 6.175 bits at costs 0.5574 and 0.0592. A lossless symbol needs $\log_2 96$ bits on average in the ideal limit. This bound assumes access to the true direction. Actual verification, abstention and EV02 bytes remain separate. The simple and learned schedules emitted 353,579 and 364,225 packet bytes at 240 checks.
+
+[All numerical results](entropy/flow.json) · [Frozen ledger analysis](entropy/ledger.json)
