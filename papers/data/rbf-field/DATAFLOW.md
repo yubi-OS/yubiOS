@@ -824,6 +824,8 @@ The [freeze](verification/offers.json) stores proposals, eligible emissions and 
 
 ## Entropy across S0–S15
 
+This study followed Q45. [MATH](MATH.md#entropy) collects the definitions and historical panel values in one place. The Q44–Q48 decisions use their own outcomes, including role survival, paired recognition and verified delivery.
+
 **The same information loss can hide very different errors.** On 36 eligible events with both directions equally represented, nearest and the two-frame receiver each merged 19 pairs. Nearest also exchanged both roles in 13 pairs. The two-frame receiver exchanged none. Both lost 0.528 bits per message, yet one recovered 27 of 72 directions and the other 53. Count swaps and collapses separately.
 
 [Seven equations and assumptions](MATH.md#entropy) · [Stage measurements](entropy/flow.json) · [Ledger](entropy/ledger.json) · [Reproduce](../../../tools/rbf-field/ENTROPY.md) · [Plan for Q46](entropy/Q46.md)
@@ -870,7 +872,7 @@ The balanced comparison gives each eligible direction equal weight. Paid schedul
 
 **At the same 576 checks, 394 of 1,152 inputs survived verification and readback versus 378 with active wording and voice averaging.** Both arms verified the same 402 statements. The signed receiver and predicted wording reduced reversals from 24 to eight. All four research criteria passed. In a post-join control the same receiver with fixed passive wording delivered 395. The experiment supports the combination against the original baseline. The added value of adaptive wording remains unresolved.
 
-[Protocol](survival/PLAN.md) · [Findings](survival/REPORT.md) · [Math and seven diagnostics](MATH.md#q46) · [Replay](../../../tools/rbf-field/Q46.md)
+[Protocol](survival/PLAN.md) · [Findings](survival/REPORT.md) · [Delivery test](MATH.md#q46) · [Replay](../../../tools/rbf-field/Q46.md)
 
 | Stage | Execution and boundary | Result |
 |---|---|---|
@@ -917,7 +919,7 @@ The original Q46 result remains a post-join observation. The fresh data support 
 
 **Keep “Report —” passive for this channel.** On 288 fresh eligible events, fixed passive preserved both directions for both signed readers on 257. Choosing a common rule from the neutral keys preserved 255. Four repairs and six harms gave −0.69 percentage points, with a paired 95% interval of −3.13 to +1.39. The extra six transfer blocks tied at 46/48. The selector failed the improvement test and both observed delivery guardrails. No route or production default changed.
 
-[Protocol](q47/PROTOCOL.md) · [Paired examples and costs](q47/REPORT.md) · [Seven measurements](MATH.md#q47) · [Replay](../../../tools/rbf-field/Q47.md)
+[Protocol](q47/PROTOCOL.md) · [Paired examples and costs](q47/REPORT.md) · [Paired decision and weighting](MATH.md#q47) · [Replay](../../../tools/rbf-field/Q47.md)
 
 | Stage | Operation and boundary | Primary evidence |
 |---|---|---|

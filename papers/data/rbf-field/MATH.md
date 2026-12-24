@@ -51,6 +51,9 @@ This is a consolidated derivation of the mathematical advances in [DATAFLOW](DAT
 | [43](#formation) | Distinguish concentration, signed growth, finite gain and role accessibility | Whether intervention beats direct inference on new observations |
 | [44](#transport) | Separate transport through decoder layers from survival through text | Whether the intervention beats matched wording on new actions and receivers |
 | [45](#q45) | Price directed claims and separate availability, orientation and readback | Whether the learned ranking delivers more verified relationships at equal cost |
+| [46](#q46) | Separate delivery from wording selection | Whether a gain survives comparison with fixed passive wording |
+| [47](#q47) | Separate shared failures, swaps and selection effects | Whether receiver choice transfers across grammar |
+| [48](#q48) | Cross voice and actor position, then [replicate the order contrast](#order) | Whether an isolated receiver can correct order bias |
 
 ## Common notation and the five papers
 
@@ -1609,6 +1612,16 @@ For each of 36 eligible base events the two directions occur four times each. If
 
 Use bits unless specified. Let $`E`$ denote the unordered participants and verb, $`D`$ the direction relative to the bank order, $`V`$ the voice and $`Y=(E,D)`$. Conditional entropies on finite partitions use the uniform empirical row distribution. Model entropies instead average Gibbs probabilities over competing interpretations for each query. Neither estimates a population law from these few repeated templates.
 
+**Scope.** [Q44](#transport) tested survival through text. [Q45](#q45) tested paid verification. The information study followed Q45. Each of the seven definitions below appears once with its original results and the later panel estimates. They are diagnostics for specific experiments. Each research question has its own decision criterion.
+
+| Panel | Denominators and comparison |
+|---|---|
+| [Q46](#seven-measurements-on-the-new-panel) | 1,152 queries, 960 visible queries and 240 distinct visible returns. The paid sample contains 402 messages. |
+| [Q47](#seven-measurements-on-the-same-dataflow) | Within-block averages except for pooled prefix analysis. Known groups enter only after decisions freeze. |
+| [Q48](#q48) | All 3,456 factorial queries for the pooled chart and 2,880 visible queries for receiver comparisons. |
+
+Read down each table within its design. Differences across panels also reflect changes in vocabulary, construction, candidate banks and weighting.
+
 ### 1. What remains uncertain?
 
 ```math
@@ -1626,6 +1639,12 @@ For a query $`x`$ and the 192 visible key forms $`k_{edv}`$, normalize $`\exp(\b
 
 The event marginal ranked the right event first throughout the grid. At high precision the model became more certain of wrong directions. At readback, the same native probe at precision 100 gave 0.929 direction bits on nearest’s correct visible receipts and 0.974 on errors. Voice mean’s corresponding values were 0.958 and 0.954. Uncertainty alone gave no consistent separation across readers.
 
+| Panel | Recorded measurement |
+|---|---|
+| [Q46](#q46) · Conditional entropy | For native precision 32 the mean Gibbs event, direction and voice terms were 0.275, 0.986 and 0.911 bits. At 1,024 they were below 0.001, 0.160 and 0.041 bits. Exact direction dropped from 839 to 773 of 960 and the direction log loss rose from 0.878 to 1.332 bits. On distinct returns at precision 100, predicted wording reduced the probe’s direction entropy from 0.913 to 0.771 bits. |
+| [Q47](#q47) · Conditional entropy | Pooling blocks with distinct event IDs, the eight-bit chart leaves 5.046 event, 0.846 direction and 0.719 voice bits unresolved. On the balanced return menu the native hard answer leaves 0 event, 0.345 direction, 0.850 voice and 0.895 opening bits, conditioning successively on the preceding variables. |
+| [Q48](#q48) · Conditional entropy | At native precision 32 the Gibbs chain gives 0.09783 event, 0.98823 direction given event and 0.75383 voice given directed event, totaling 1.83989 bits. Across all eight-bit test codes 0.94195 empirical direction bits remain conditional on event and code. |
+
 ### 2. How much direction survives Gaussian noise?
 
 For $`U_s=\sqrt{s}R+N`$ with independent standard Gaussian noise and information in **nats**, the [I–MMSE identity](https://arxiv.org/abs/cs/0412108) and its conditional form give
@@ -1640,6 +1659,12 @@ For $`U_s=\sqrt{s}R+N`$ with independent standard Gaussian noise and information
 Here $`m=\mathbb E[R\mid U_s]`$, $`m_d=\mathbb E[R\mid U_s,D=d]`$ and $`p_d=P(D=d\mid U_s)`$. Subtract the conditional input derivative given $`D`$ from the first identity and use total variance. Divide derivatives by $`\ln 2`$ for bits.
 
 Within each known event and context, project its four equally likely query forms on the unit difference of the two voice-averaged directional keys. Center the four projections and multiply by ten in every frame. This defines the scalar $`R`$. The 96 retrospective quartets supply a controlled noisy channel, distinct from the real encoder. At $`s=1`$ mean direction information was 0.0603 bits natively, 0.0832 at the reference lens scale 2.674 and 0.0411 at twice that scale. The stronger dilation reduced this signal. Across three frames and $`s\in\{0.25,1,2\}`$, 128-node Gaussian quadrature and centered differences with step $`10^{-4}`$ agreed with both half-variance derivatives within $`10^{-6}`$. No derivative with respect to lens scale is implied.
+
+| Panel | Recorded measurement |
+|---|---|
+| [Q46](#q46) · I–MMSE | For 240 visible query quartets at $`s=1`$, direction information averaged 0.1000, 0.1309 and 0.0650 bits across native, reference and doubled lens scales. The reference lens gave MMSE 0.17658 and between-direction variance 0.15498. Thus the two derivatives are 0.08829 and 0.07749 nats per unit $`s`$. Both numerical derivative checks passed at all three noise settings and scales. Grouping by true event and context is diagnostic only. |
+| [Q47](#q47) · I–MMSE | In the controlled scalar channel at $`s=1`$, native, reference and doubled dilation retain 0.0904, 0.1200 and 0.0611 direction bits. The two centered derivative checks in nats passed within $`10^{-6}`$ at 0.25, 1 and 2. This diagnoses a projection. It does not measure the capacity of the encoder. |
+| [Q48](#q48) · I–MMSE | At SNR 1, center the four projections for fixed opening and actor position and multiply by ten. Direction information in bits at $`1,s,2s,Q,2Q`$ is 0.01259, 0.01564, 0.00702, 0.00436, 0.00121. Normalizing each quartet to unit variance gives 0.26910–0.27126 bits. The two finite-difference derivative errors are below $`10^{-6}`$ in nats per SNR unit. The apparent scale advantage shrinks after matching variance. |
 
 ### 3. Where does the receiver lose information?
 
@@ -1661,6 +1686,12 @@ H(Y\mid\widehat Y)=c/n,\qquad P(Y\ne\widehat Y)=(c+2f)/(2n).
 
 Each collapsed pair leaves one unresolved bit. A swapped pair is invertible given its mapping. At $`n=36`$, nearest and the two-frame reader both lost $`19/36`$ bits, yet made 45 and 19 errors. Their difference is exactly 13 swaps. This identity fails without the balance and event-preservation assumptions.
 
+| Panel | Recorded measurement |
+|---|---|
+| [Q46](#q46) · Data processing | For distinct visible claims, exact text and its returned vector each retained $`\log_2 20=4.322`$ bits. Active voice mean retained 4.064 bits after decision. Calibrated selected wording retained 4.230. In the paid sample including silence, mean information fell from 1.855 bits to 1.807 and 1.847 respectively. Start a new chain after source evidence enters. |
+| [Q47](#q47) · Data processing | The query path carries 4.585 → 3.778 → 3.195 empirical semantic bits from vector to first ordered proposal to event. Restart after evidence. On 16 balanced eligible directions per block, passive text and vector preserve four bits, then native and two-frame decisions retain 3.924 and 3.913. Selected decisions retain 3.920 and 3.903. |
+| [Q48](#q48) · Processing | Native empirical directed information goes 3.32193 → 2.42796 → 2.32193 bits from visible vector to native first proposal to event. Restart after evidence. The balanced nearest passive path goes 3.32193 → 2.99971. A one-to-one reversal retains all bits while destroying every correct direction. |
+
 ### 4. How many states carry the mass?
 
 ```math
@@ -1669,6 +1700,12 @@ N_{\mathrm{eff}}=2^{H_2(p)}=\frac1{\sum_i p_i^2}.
 ```
 
 Use the Shannon limit at one, support size in log units at zero, and negative log maximum probability at infinity. Average effective counts per row. With 96 lensed reference keys at precision 32, mean effective occupancy was 13.03 keys or 3.59 of 24 classes after grouping. At 64 these counts fell to 5.82 and 1.94. Normalizing the four native Walsh energies gave 1.018 effective characters. Removing the shared component and renormalizing gave 2.741 of three. Energy concentration cannot recover a discarded sign.
+
+| Panel | Recorded measurement |
+|---|---|
+| [Q46](#q46) · Rényi concentration | At precisions 32 and 64, mean effective reference classes fell from 3.139 to 1.739. Native Walsh energy occupied 1.021 effective characters including the shared component and 2.776 after its removal. The signed reader keeps orientation separately. |
+| [Q47](#q47) · Rényi occupancy | At precision 32 the mean inverse collision probabilities are 10.69 landmarks and 3.09 classes. At 64 these fall to 4.76 and 1.75. Positive local growth occurs on 3,318 then 3,067 of 3,456 queries. Nonconstant eight-form Walsh energy occupies 1.84 effective characters on average. |
+| [Q48](#q48) · Rényi occupancy | At precision 32, mean collision-effective keys and events are 3.244 and 1.027 natively, 8.191 and 2.111 at $`Q`$. Mean effective counts use per-row probabilities before averaging. Event concentration can coexist with near-maximal direction uncertainty. |
 
 ### 5. What can we compress without losing meaning?
 
@@ -1680,6 +1717,12 @@ For a deterministic code $`Z=f(X)`$ on distinct samples, $`I(X;Z)=H(Z)`$. Evalua
 
 The family contains a constant, the nearest event without direction and four directed proposals. On 384 visible rows the minimum was constant at 0.5, event-only at 1.25 and 1.5, and two-frame at 2 and 4. Voice mean reduced $`L_V`$ from nearest’s 0.395 to 0.151 bits and raised semantic information from 5.840 to 5.958 bits. The two-frame code retained 6.178 semantic bits with 0.111 voice bits. These are empirical comparisons within six fixed codes. A winner here need not preserve the most statements at S15.
 
+| Panel | Recorded measurement |
+|---|---|
+| [Q46](#q46) · Information bottleneck | In the visible bank the event code retained 3.322 semantic bits. Directed proposals retained 3.925 at rate 4.204, with 0.117 conditional voice bits. The selected string code gave identical values because its choice is deterministic given the directed claim and the fixed bank, and the string identifies that claim. Its advantage can arise in the receiver’s interpretation. |
+| [Q47](#q47) · Bottleneck | A directed proposal costs 4.147 bits, retains 3.778 semantic bits and leaks 0.195 voice bits given meaning. Event-only costs 3.265, retains 3.195 and leaks 0.032. The loss reflects deliberate removal of order as well as retrieval error. |
+| [Q48](#q48) · Bottleneck | Native proposals cost 2.75030 bits and keep 2.42796 semantic bits with 0.04462 conditional voice bits. Removing order costs 2.32193, keeps 2.32193 and leaves a full direction bit unresolved. Signed, native Gibbs and native signed log losses are 1.02957, 0.99865 and 1.75445 bits. Only the Q48 signed temperature used the calibration split. |
+
 ### 6. Does heat identify useful precision?
 
 With energy $`\epsilon_i=-x^\top k_i`$ and $`p_\beta(i)\propto\exp(-\beta\epsilon_i)`$,
@@ -1690,6 +1733,12 @@ C(\beta)=\beta^2\operatorname{Var}_{p_\beta}(\epsilon)
 ```
 
 On the eight-point grid from 8 through 1024, mean heat peaked at 16, 16 and 32 for native, lens and doubled lens. Directed accuracy peaked at 64, 32 and 64/128 respectively. Going from native 64 to 128 repaired seven directions and damaged 19. On the separate reference field at 64, mean heat was 1.208 on the 397 positive-growth queries and 0.389 on the other 83. Heat measures energy variance. The growth test uses the largest covariance eigenvalue. Neither a critical point nor a safe switching rule follows from these observations.
+
+| Panel | Recorded measurement |
+|---|---|
+| [Q46](#q46) · Heat capacity | Peak mean heat occurred at precisions 16, 16 and 32 for native, reference and doubled lens. Accuracy peaks occurred at 32, 32 and 256. At precision 64 the reference field had positive local growth on 1,006 rows with mean heat 1.190, versus 0.485 on the remaining 146. Adding entropy and heat to the geometry forecast raised Brier loss from 0.04505 to 0.04561. |
+| [Q47](#q47) · Heat | The native grid peaks in mean heat at precision 16 and visible direction accuracy at 32. Peak neutral passive heat averages 1.464 for four repairs, 1.526 for six harms and 1.460 for 278 unchanged outcomes. Those samples are too small to justify a switching threshold. |
+| [Q48](#q48) · Heat | Over precisions 8, 16, 32, 64, 128, native mean heat peaked at 16 while the best native Gibbs direction count occurred at 64. At $`Q`$ the corresponding grid points were 64 and 128. The heat curve describes sensitivity. It supplies no verified truth label. |
 
 ### 7. What rate is required at a given distortion?
 
@@ -1705,6 +1754,12 @@ Use 96 uniform visible directions with costs 0 for exact, 1 for reversal and 2 f
 ```
 
 At $`b=4`$ and 6 the rates were 3.840 and 6.175 bits at costs 0.5574 and 0.0592. A lossless symbol needs $`\log_2 96`$ bits on average in the ideal limit. This bound assumes access to the true direction. Actual verification, abstention and EV02 bytes remain separate. The simple and learned schedules emitted 353,579 and 364,225 packet bytes at 240 checks.
+
+| Panel | Recorded measurement |
+|---|---|
+| [Q46](#q46) · Rate–distortion | With one reversal and 18 other-event substitutes per direction, $`Z_b=1+2^{-b}+18\,2^{-2b}`$. For costs 0, 1 and 2 the numerical frontier gives 3.425 bits at cost 0.1793 and 4.150 bits at cost 0.0239. The visible return probe moved from cost 0.1292 to 0.0458. The ideal bound presumes access to the true symbol. Actual UTF-8 wording grew by 2,324 bytes across the paid sample. |
+| [Q47](#q47) · Rate–distortion | Use 16 equiprobable eligible directions per block with reversal cost one and wrong-event cost two. The finite reference gives 3.225 bits at distortion 0.15385 and 3.841 at 0.02204. Native empirical distortion rises from 0.03819 passive to 0.03993 selected. Two-frame rises from 0.04340 to 0.04861. [The figure](q47/cost.svg) separates semantic cost, actual traffic and paid delivery. |
+| [Q48](#q48) · Rate–distortion | For ten equiprobable visible directions, $`q=2^{-b}`$, $`Z=1+q+8q^2`$, $`D=(q+16q^2)/Z`$, $`R=\log_2(10/Z)-bD`$. Blahut–Arimoto matched 2.73550 bits at 0.11429 and 3.18163 bits at 0.01919. Balanced passive nearest distortion was 0.16111. This source reference assumes knowledge of the fact and excludes abstention, verification and packet traffic. |
 
 [All numerical results](entropy/flow.json) · [Frozen ledger analysis](entropy/ledger.json)
 
@@ -1742,17 +1797,13 @@ J_2=\frac{q_2}{\max(1-q_1,10^{-12})}\max_v s(\bar k,v).
 
 Only a refutation admits the second request. A definitive refutation already establishes source availability in this simulation. This factorization is a forecast. The post-join claim-only control sets both survival factors to one. It delivered 413 versus 415 under the secondary rule. The paired interval for this increment includes zero.
 
-### Seven measurements on the new panel
+<a id="seven-measurements-on-the-new-panel"></a>
+
+**Q46 sample sizes.**
 
 The [definitions above](#entropy) carry over with a 20-direction visible alphabet per block. All [numerical outputs](survival/information.json) are computed on the new vectors. The input chart pools 1,152 rows with globally distinct event labels. Candidate sweeps average over equal-size blocks containing 960 visible queries in total. The balanced return probe uses 240 distinct visible directions. These populations differ from the 402 paid messages and from the 192 directions eligible for source support.
 
-1. **Conditional entropy.** For native precision 32 the mean Gibbs event, direction and voice terms were 0.275, 0.986 and 0.911 bits. At 1,024 they were below 0.001, 0.160 and 0.041 bits. Exact direction dropped from 839 to 773 of 960 and the direction log loss rose from 0.878 to 1.332 bits. On distinct returns at precision 100, predicted wording reduced the probe’s direction entropy from 0.913 to 0.771 bits.
-2. **I–MMSE.** For 240 visible query quartets at $`s=1`$, direction information averaged 0.1000, 0.1309 and 0.0650 bits across native, reference and doubled lens scales. The reference lens gave MMSE 0.17658 and between-direction variance 0.15498. Thus the two derivatives are 0.08829 and 0.07749 nats per unit $`s`$. Both numerical derivative checks passed at all three noise settings and scales. Grouping by true event and context is diagnostic only.
-3. **Data processing.** For distinct visible claims, exact text and its returned vector each retained $`\log_2 20=4.322`$ bits. Active voice mean retained 4.064 bits after decision. Calibrated selected wording retained 4.230. In the paid sample including silence, mean information fell from 1.855 bits to 1.807 and 1.847 respectively. Start a new chain after source evidence enters.
-4. **Rényi concentration.** At precisions 32 and 64, mean effective reference classes fell from 3.139 to 1.739. Native Walsh energy occupied 1.021 effective characters including the shared component and 2.776 after its removal. The signed reader keeps orientation separately.
-5. **Information bottleneck.** In the visible bank the event code retained 3.322 semantic bits. Directed proposals retained 3.925 at rate 4.204, with 0.117 conditional voice bits. The selected string code gave identical values because its choice is deterministic given the directed claim and the fixed bank, and the string identifies that claim. Its advantage can arise in the receiver’s interpretation.
-6. **Heat capacity.** Peak mean heat occurred at precisions 16, 16 and 32 for native, reference and doubled lens. Accuracy peaks occurred at 32, 32 and 256. At precision 64 the reference field had positive local growth on 1,006 rows with mean heat 1.190, versus 0.485 on the remaining 146. Adding entropy and heat to the geometry forecast raised Brier loss from 0.04505 to 0.04561.
-7. **Rate–distortion.** With one reversal and 18 other-event substitutes per direction, $`Z_b=1+2^{-b}+18\,2^{-2b}`$. For costs 0, 1 and 2 the numerical frontier gives 3.425 bits at cost 0.1793 and 4.150 bits at cost 0.0239. The visible return probe moved from cost 0.1292 to 0.0458. The ideal bound presumes access to the true symbol. Actual UTF-8 wording grew by 2,324 bytes across the paid sample.
+See the [cross-round measurements](#entropy) for the original estimates and conditions.
 
 ### Primary test
 
@@ -1838,19 +1889,13 @@ For each event take the smaller reader margin before averaging. The selector ave
 
 For the default, the signed heads missed 22 and 25 directions and shared 16 of those errors. Within each block and distinct gap-verification stratum of size $`n`$ with marginal errors $`a,b`$, draw overlap from the hypergeometric law with mean $`ab/n`$. Across 50,000 randomizations the summed overlap averaged 5.66 with central 95% range 3–9. None reached 16. Conditioning on these strata still leaves lexical and template effects unaccounted for. At unchanged wording the oracle choosing either signed head can recover only $`576-16=560`$ directions. Nearest alone recovered 569. This isolates a receiver contribution without identifying the underlying cause of every reversal.
 
-### Seven measurements on the same dataflow
+<a id="seven-measurements-on-the-same-dataflow"></a>
+
+**Q47 sample weights.**
 
 The [definitions and units](#entropy) carry forward. Quartets and eight-form comparisons use known groups only after the decisions have been frozen. Rates below average within-block quantities unless the pooled prefix study is specified.
 
-| Measurement | Q47 observation |
-|---|---|
-| 1. Conditional entropy | Pooling blocks with distinct event IDs, the eight-bit chart leaves 5.046 event, 0.846 direction and 0.719 voice bits unresolved. On the balanced return menu the native hard answer leaves 0 event, 0.345 direction, 0.850 voice and 0.895 opening bits, conditioning successively on the preceding variables. |
-| 2. I–MMSE | In the controlled scalar channel at $`s=1`$, native, reference and doubled dilation retain 0.0904, 0.1200 and 0.0611 direction bits. The two centered derivative checks in nats passed within $`10^{-6}`$ at 0.25, 1 and 2. This diagnoses a projection. It does not measure the capacity of the encoder. |
-| 3. Data processing | The query path carries 4.585 → 3.778 → 3.195 empirical semantic bits from vector to first ordered proposal to event. Restart after evidence. On 16 balanced eligible directions per block, passive text and vector preserve four bits, then native and two-frame decisions retain 3.924 and 3.913. Selected decisions retain 3.920 and 3.903. |
-| 4. Rényi occupancy | At precision 32 the mean inverse collision probabilities are 10.69 landmarks and 3.09 classes. At 64 these fall to 4.76 and 1.75. Positive local growth occurs on 3,318 then 3,067 of 3,456 queries. Nonconstant eight-form Walsh energy occupies 1.84 effective characters on average. |
-| 5. Bottleneck | A directed proposal costs 4.147 bits, retains 3.778 semantic bits and leaks 0.195 voice bits given meaning. Event-only costs 3.265, retains 3.195 and leaks 0.032. The loss reflects deliberate removal of order as well as retrieval error. |
-| 6. Heat | The native grid peaks in mean heat at precision 16 and visible direction accuracy at 32. Peak neutral passive heat averages 1.464 for four repairs, 1.526 for six harms and 1.460 for 278 unchanged outcomes. Those samples are too small to justify a switching threshold. |
-| 7. Rate–distortion | Use 16 equiprobable eligible directions per block with reversal cost one and wrong-event cost two. The finite reference gives 3.225 bits at distortion 0.15385 and 3.841 at 0.02204. Native empirical distortion rises from 0.03819 passive to 0.03993 selected. Two-frame rises from 0.04340 to 0.04861. [The figure](q47/cost.svg) separates semantic cost, actual traffic and paid delivery. |
+### Signed role contrasts
 
 For the matched Walsh audit, order the bits as direction, opening and voice, with passive first. Divide the eight-point Hadamard transform by eight. Mean squared norms for opening, voice, role and role × voice were 0.03210, 0.00572, 0.00200 and 0.00383. On the normalized neutral role axis the signed role and role × voice projections averaged +0.03516 and −0.01019. Their mean product was −0.000348. Squaring separately removes that relative sign. Neither a large interaction nor its sign alone certifies an exact read.
 
@@ -1977,15 +2022,7 @@ The reference ladder was 1, 2, 4, 8, 14, 21, 28, 30, 31. The half-bit rule stopp
 
 The largest error in the reflection and scalar identities over 69,120 query–key comparisons was $`2.34\times10^{-15}`$ or less. The scalar winner matched the full dilation at $`Q`$ on every row. The [PyTorch replay](../../../tools/rbf-field/q48_torch.py) independently recovered scalar scores by dividing the dilated cosine distance by the query factor. Across all six readers the maximum absolute difference from the NumPy scores was below $`1.28\times10^{-12}`$, with no winner changes. Walsh mean squared norms were 0.050925 for opening, 0.002203 for voice, 0.001514 for first-name order, 0.000372 for directed role and 0.000263 for direction × voice. First-name order carries about 4.07 times the role energy here. Energy alone does not explain the reader's choice.
 
-| Information measurement | Q48 result and scope |
-|---|---|
-| 1. Conditional entropy | At native precision 32 the Gibbs chain gives 0.09783 event, 0.98823 direction given event and 0.75383 voice given directed event, totaling 1.83989 bits. Across all eight-bit test codes 0.94195 empirical direction bits remain conditional on event and code. |
-| 2. I–MMSE | At SNR 1, center the four projections for fixed opening and actor position and multiply by ten. Direction information in bits at $`1,s,2s,Q,2Q`$ is 0.01259, 0.01564, 0.00702, 0.00436, 0.00121. Normalizing each quartet to unit variance gives 0.26910–0.27126 bits. The two finite-difference derivative errors are below $`10^{-6}`$ in nats per SNR unit. The apparent scale advantage shrinks after matching variance. |
-| 3. Processing | Native empirical directed information goes 3.32193 → 2.42796 → 2.32193 bits from visible vector to native first proposal to event. Restart after evidence. The balanced nearest passive path goes 3.32193 → 2.99971. A one-to-one reversal retains all bits while destroying every correct direction. |
-| 4. Rényi occupancy | At precision 32, mean collision-effective keys and events are 3.244 and 1.027 natively, 8.191 and 2.111 at $`Q`$. Mean effective counts use per-row probabilities before averaging. Event concentration can coexist with near-maximal direction uncertainty. |
-| 5. Bottleneck | Native proposals cost 2.75030 bits and keep 2.42796 semantic bits with 0.04462 conditional voice bits. Removing order costs 2.32193, keeps 2.32193 and leaves a full direction bit unresolved. Signed, native Gibbs and native signed log losses are 1.02957, 0.99865 and 1.75445 bits. Only the Q48 signed temperature used the calibration split. |
-| 6. Heat | Over precisions 8, 16, 32, 64, 128, native mean heat peaked at 16 while the best native Gibbs direction count occurred at 64. At $`Q`$ the corresponding grid points were 64 and 128. The heat curve describes sensitivity. It supplies no verified truth label. |
-| 7. Rate–distortion | For ten equiprobable visible directions, $`q=2^{-b}`$, $`Z=1+q+8q^2`$, $`D=(q+16q^2)/Z`$, $`R=\log_2(10/Z)-bD`$. Blahut–Arimoto matched 2.73550 bits at 0.11429 and 3.18163 bits at 0.01919. Balanced passive nearest distortion was 0.16111. This source reference assumes knowledge of the fact and excludes abstention, verification and packet traffic. |
+The [information study](#entropy) groups Q48 results with earlier estimates by measurement. The source benchmark for Q48 assumes that the sender knows the true direction.
 
 The actual sender observes $`X`$ and seeks a hidden $`Y`$. For fixed history and bank, the indirect calculation would average the cost over the posterior, $`\tilde d(x,a)=\sum_y P(y\mid x)d(y,a)`$, and minimize $`I(X;A)`$ subject to the mean cost. The current exact-source benchmark does not identify that posterior. Repeated deliveries, the query budget, EV02 traffic and the possibility of withholding an answer must remain explicit.
 
@@ -2040,7 +2077,7 @@ The [first calculation](../../../tools/rbf-field/order_audit.py) checks the cont
 | [Fresh relative clauses](order/results.json) | 692 | −0.5232 | 0.3318 | 74.13% |
 | Fresh pseudocleft variants | 690 | −0.4818 | 0.2844 | 72.62% |
 
-[Block totals](order/blocks.json) keep every verb, including the exceptions. Resample 36 verb blocks with replacement 20,000 times (NumPy default_rng, seed 480726), recomputing both ratios of sums. Keep the same blocks across constructions. The primary central 97.5% percentile intervals are **91.67–99.44%** for the rate and **70.29–77.80%** for energy. Both lower endpoints exceed the frozen 50% thresholds. The interval level allocates 0.025 error per primary outcome. Both historical values fall inside the respective intervals. This supports the two majority effects without establishing equality of magnitudes.
+[Block totals](order/blocks.json) keep every verb, including the exceptions. Resample 36 verb blocks with replacement 20,000 times (NumPy `default_rng`, seed 480726), recomputing both ratios of sums. Keep the same blocks across constructions. The primary central 97.5% percentile intervals are **91.67–99.44%** for the rate and **70.29–77.80%** for energy. Both lower endpoints exceed the frozen 50% thresholds. The interval level allocates 0.025 error per primary outcome. Both historical values fall inside the respective intervals. This supports the two majority effects without establishing equality of magnitudes.
 
 For transfer, the descriptive intervals are 91.67–99.03% and 68.80–76.32%. The paired changes from relative to pseudocleft are −0.28 percentage points [−2.36, +2.08] for rate and −1.51 [−3.29, +0.33] for energy. The intervals describe block variation under this authored design. Each verb occurs with its own names, and neither the encoder nor the templates are resampled.
 
