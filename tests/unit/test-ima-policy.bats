@@ -402,16 +402,22 @@ ab_ima_block() {
   stub setfattr 'echo "$4" > "$XATTR"'
 }
 
-@test "ab-etc-merge.sh: syncs /etc/ima/ima-policy + security.ima only when %:.ima holds yubios-ima" {
+@test "ab-etc-merge.sh: syncs /etc/ima/ima-policy only when %:.ima holds yubios-ima, never sets security.ima (OMN-212)" {
   ab_ima_block
   run bash "$W/ab-ima.sh"
   [ "$status" -eq 0 ]
   [ ! -e "$W/etc/ima/ima-policy" ]
   echo '1: --als--v 0 0 asymmetric: yubios-ima' > "$KEYRING"
+  mkdir -p "$W/etc/ima"; echo "stale policy" > "$W/etc/ima/ima-policy"
+  ino_before="$(stat -c %i "$W/etc/ima/ima-policy")"
   run bash "$W/ab-ima.sh"
   [ "$status" -eq 0 ]
   cmp "$POLICY" "$W/etc/ima/ima-policy"
-  [ "$(cat "$XATTR")" = 0x0302041122 ]
+  [ "$(stat -c %a "$W/etc/ima/ima-policy")" = 644 ]
+  [ "$(stat -c %i "$W/etc/ima/ima-policy")" != "$ino_before" ]
+  [ ! -e "$XATTR" ]
+  run ! grep -qs '^setfattr' "$STUB_LOG"
+  run ! grep -q 'setfattr' "$AB_SH"
 }
 
 # ── 6. build / flash wiring ──────────────────────────────────────────────────

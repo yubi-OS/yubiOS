@@ -1538,3 +1538,45 @@ on `fvf52b` (fw 5.2.6 backup key) is fixed in its own lane under `OMN-210`.
   on them, and the OCI GC keeps their store from growing without bound.
 - Hardware proof (counted boot, forced health failure, exhausted fallback, watchdog reset) on
   ROCK 5B and RockPro64 stays open under `OMN-212`.
+
+**Amendment 2026-12-20 (`OMN-212`, fvf52): bootc `/etc` merge vs the boot-time `security.ima`.**
+
+- Symptom on ROCK 5B: `sudo yubiOS-upgrade upgrade` stopped inside `bootc upgrade` with
+  `Collecting xattrs: lgetxattr: Numerical result out of range (os error 34)`.
+- Cause: bootc `crates/etc-merge/src/lib.rs` `collect_xattrs()` (same code at tag `v1.17.6`)
+  reads every `/etc` xattr into a 128-byte buffer and returns `ERANGE` as an error before its
+  resize branch. `99yubios-ima/load-ima-key.sh` writes the 265-byte RSA-2048 `security.ima` onto
+  `$NEWROOT/etc/ima/ima-policy` at `dracut-pre-pivot` on every boot, and `ab-etc-merge.sh` set it
+  again after boot. The published image layers carry no xattr on that file.
+- Kernel facts (upstream `security/integrity/ima/ima_appraise.c`, `ima_policy.c`, `ima_efi.c`):
+  `ima_inode_removexattr()` returns `-EPERM` only without `CAP_SYS_ADMIN`; with it the removal
+  is allowed. The Secure Boot arch rules appraise only `MODULE_CHECK`, `KEXEC_KERNEL_CHECK` and
+  `POLICY_CHECK`, and `POLICY_CHECK` fires only when a policy file is written to
+  `/sys/kernel/security/ima/policy`. Our custom policy has `measure`/`dont_measure` rules only,
+  so `unlink`, `rename` and `open(O_RDONLY)` of `/etc/ima/ima-policy` are never appraised.
+- Decision:
+  - `yubiOS-ima-etc-clean.service` (`DefaultDependencies=no`, after `local-fs.target` and
+    `yubiOS-lvm-usr-overlay.service`, before `sysinit.target`) runs
+    `ima/clear-live-ima-xattr.sh` once PID 1 `ima_setup()` has loaded the policy. The helper
+    writes the same bytes to a fresh `0644` `0:0` inode and renames it over the path, so it
+    never depends on `removexattr`; `setfattr -x` is only a fallback. It logs
+    `IMA_ETC_CLEAN ... policy_loaded=<yes|tcb|unknown>`.
+  - `ab-etc-merge.sh` still syncs the policy bytes but no longer sets `security.ima`.
+  - `yubiOS-upgrade` runs the helper right before `bootc upgrade` and `bootc switch` (fail
+    closed) and before `bootc rollback` (warn only).
+  - With 0 xattrs and image-identical bytes, mode and owner, etc-merge sees the file as
+    unmodified and takes the new image's copy. The initramfs of whichever deployment boots
+    next re-applies its own signature, so `POLICY_CHECK` appraisal at switch-root is unchanged.
+- Staged IMA CA: `uki-sync-and-sign.sh` skipped the `yubios-ima-mokvar` driver whenever the ESP
+  copy already verified against `db.crt`, so an upgrade kept the booted build's IMA CA.
+  `yubiOS-upgrade upgrade` now opens the staged deployment read-only from
+  `/sysroot/composefs/images/<digest>` (EROFS plus overlayfs with
+  `lowerdir=<erofs>::/sysroot/composefs/objects`, `metacopy=on`, `redirect_dir=on`,
+  `verity=require`, the way composefs-rs mounts it, after an `fsverity measure` digest match)
+  and passes `YUBIOS_FORCE_DRIVER_SYNC=1` plus that root's `YUBIOS_IMA_DIR` to the same attended
+  re-sign step. `rollback` does the same for the rollback deployment, and `deployment_svn` now
+  reads `YUBIOS_SVN` from composefs deployments too.
+- Trade-off: the ESP holds one IMA CA. If the staged build fails and the boot counter falls back,
+  the older build's `load-ima-key.sh` freeze guard drops the signed policy and that boot stays on
+  `ima_policy=tcb` until `yubiOS-upgrade rollback` re-signs its driver. A durable fix in bootc
+  (grow the buffer on `ERANGE` like cap-std-ext) should still go upstream.

@@ -805,6 +805,8 @@ upgrade_env() {
   cp "$W/k/primary.crt" "$W/keys/db.crt"; touch "$YUBIOS_SB_ENROLLED_MARK"
   stub_ykman; yk 0 primary current
   export YUBIOS_TEST_ALLOW_NONROOT=1 YUBIOS_UKI_SYNC_SH="$SYNC_SH"
+  # OMN-212: never touch the host /etc/ima or /sysroot from the suite.
+  export YUBIOS_ETC_IMA_POLICY="$W/etc/ima/ima-policy" YUBIOS_COMPOSEFS_REPO="$W/sysroot/composefs"
   echo "booted SIG:db.crt" > "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-aaaa1111.efi"
   printf 'title a\nuki /EFI/Linux/bootc/bootc_composefs-aaaa1111.efi\n' > "$YUBIOS_ESP/loader/entries/bootc-a.conf"
   echo "composefs=aaaa1111" > "$W/cmdline"
@@ -1415,4 +1417,133 @@ svn_pta() { # hw_index [flags]
   run "$UPG" rollback
   [ "$status" -eq 0 ]
   [[ "$output" == *"ROLLBACK_SVN_GATE target=rollback:cccc3333 floor=2 result=skip reason=svn-unknown"* ]]
+}
+
+# ══ OMN-212: /etc/ima/ima-policy security.ima vs bootc etc-merge ERANGE ══════
+
+# A bootc composefs repository on a fake /sysroot holding the image for digest $1,
+# whose (stubbed) mount exposes $W/tree-$1 as the deployment root.
+composefs_deployment() {
+  local d="$1" svn="${2:-1}" tag="${3:-$1}"
+  mkdir -p "$W/sysroot/composefs/images" "$W/sysroot/composefs/objects/ab"
+  echo "erofs-$d" > "$W/sysroot/composefs/images/$d"
+  mkdir -p "$W/tree-$d/usr/lib/yubiOS/ima" "$W/tree-$d/usr/lib/systemd/boot/efi/drivers"
+  printf 'ID=fedora\nYUBIOS_SVN=%s\n' "$svn" > "$W/tree-$d/usr/lib/os-release"
+  echo "ci-driver-$tag" > "$W/tree-$d/usr/lib/systemd/boot/efi/drivers/yubios-ima-mokvar-aa64.efi"
+  echo "patched-driver-ca-$tag" > "$W/tree-$d/usr/lib/yubiOS/ima/yubios-ima-mokvar-aa64.efi.patched"
+}
+
+# mount: erofs is recorded; the overlay copies the tree of the digest named in the
+# image path recorded by the erofs call. fsverity measures every image as its name.
+stub_composefs_mount() {
+  stub mount 'if [ "$2" = erofs ]; then echo "${@: -2:1}" > "$W/last-erofs-img"; exit 0; fi
+if [ "$2" = overlay ]; then d="$(basename "$(cat "$W/last-erofs-img")")"; cp -a "$W/tree-$d/." "${!#}/"; exit 0; fi
+exit 1'
+  stub umount 'find "${!#}" -mindepth 1 -delete 2>/dev/null; exit 0'
+  stub fsverity '[ "$1" = measure ] && echo "sha512:$(basename "$2") $2"'
+}
+
+@test "yubios-upgrade upgrade: /etc/ima/ima-policy clean-inode swap runs BEFORE bootc upgrade and bootc switch" {
+  upgrade_env
+  printf '#!/bin/bash\necho "ima-etc-clean" >> "$STUB_LOG"\nexit 0\n' > "$W/bin/ima-etc-clean"; chmod +x "$W/bin/ima-etc-clean"
+  export YUBIOS_IMA_ETC_CLEAN_SH="$W/bin/ima-etc-clean"
+  echo '{"spec":{"image":{"image":"docker.io/0mniteck/yubios:latest"}},"status":{"booted":{"composefs":{"verity":"aaaa1111"}},"staged":null,"rollback":null}}' > "$W/bootc.json"
+  run "$UPG" upgrade
+  [ "$status" -eq 0 ]
+  c="$(grep -n '^ima-etc-clean$' "$STUB_LOG" | head -n1 | cut -d: -f1)"
+  u="$(grep -n '^bootc upgrade$' "$STUB_LOG" | head -n1 | cut -d: -f1)"
+  [ -n "$c" ] && [ -n "$u" ] && [ "$c" -lt "$u" ]
+  pinned_env; : > "$STUB_LOG"
+  export YUBIOS_IMA_ETC_CLEAN_SH="$W/bin/ima-etc-clean"
+  run "$UPG" upgrade
+  [ "$status" -eq 0 ]
+  c="$(grep -n '^ima-etc-clean$' "$STUB_LOG" | head -n1 | cut -d: -f1)"
+  u="$(grep -n '^bootc switch ' "$STUB_LOG" | head -n1 | cut -d: -f1)"
+  [ -n "$c" ] && [ -n "$u" ] && [ "$c" -lt "$u" ]
+}
+
+@test "yubios-upgrade upgrade: the real helper swaps a 265-byte security.ima away before bootc; a failed clean stops before bootc" {
+  upgrade_env
+  export XSTORE="$W/xstore"; mkdir -p "$XSTORE" "$W/etc/ima"
+  stub getfattr 'f="${!#}"; i="$(stat -c %i "$f" 2>/dev/null)" || exit 1; [ -f "$XSTORE/$i" ] || exit 1; echo "security.ima=$(cat "$XSTORE/$i")"'
+  stub setfattr '[ "$1" = -x ] && exit 1; i="$(stat -c %i "${!#}")"; echo "$4" > "$XSTORE/$i"'
+  echo 'measure func=BPRM_CHECK' > "$W/etc/ima/ima-policy"
+  setfattr -n security.ima -v "0x030204$(printf 'f%.0s' $(seq 1 524))" "$W/etc/ima/ima-policy"
+  stub bootc 'case "$1" in
+  status) cat "$W/bootc.json" ;;
+  upgrade) if getfattr -n security.ima "$YUBIOS_ETC_IMA_POLICY" >/dev/null 2>&1; then echo "error: Collecting xattrs: lgetxattr: Numerical result out of range (os error 34)" >&2; exit 1; fi ;;
+esac'
+  run "$UPG" upgrade
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"[yubiOS] IMA_ETC_CLEAN path=$W/etc/ima/ima-policy"*"action=swapped"* ]]
+  [[ "$output" != *"os error 34"* ]]
+  # A clean that cannot drop the xattr fails closed before bootc runs.
+  stub getfattr 'echo "security.ima=0x030204"'
+  : > "$STUB_LOG"
+  run "$UPG" upgrade
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"IMA_ETC_CLEAN_FAIL"* ]]
+  [[ "$output" == *"Nothing was staged."* ]]
+  refute grep -q '^bootc upgrade' "$STUB_LOG"
+}
+
+@test "yubios-upgrade upgrade: mounts the staged composefs image read-only (verity) and re-signs ITS IMA mokvar driver over an owner-signed old one" {
+  upgrade_env; stub_composefs_mount
+  composefs_deployment bbbb2222 1 staged
+  mkdir -p "$YUBIOS_ESP/EFI/systemd/drivers"
+  # The booted build's driver is already owner-signed: a plain sync would skip it.
+  echo "patched-driver-ca-booted SIG:db.crt" > "$YUBIOS_ESP/EFI/systemd/drivers/yubios-ima-mokvar-aa64.efi"
+  run "$UPG" upgrade
+  [ "$status" -eq 0 ]
+  drv="$YUBIOS_ESP/EFI/systemd/drivers/yubios-ima-mokvar-aa64.efi"
+  grep -q 'patched-driver-ca-staged' "$drv"
+  grep -q 'SIG:db.crt' "$drv"
+  refute grep -q 'patched-driver-ca-booted' "$drv"
+  [[ "$output" == *"IMA_DRIVER_SYNCED name=yubios-ima-mokvar-aa64.efi src=$W/run/.deploy-root."*".bbbb2222/root/usr/lib/yubiOS/ima/yubios-ima-mokvar-aa64.efi.patched"* ]]
+  [[ "$output" == *"IMA_DRIVER_SYNC target=bbbb2222 reason=yubios-upgrade"* ]]
+  [[ "$output" == *"Reboot is safe"* ]]
+  grep -q "^mount -t erofs -o ro $W/sysroot/composefs/images/bbbb2222 " "$STUB_LOG"
+  grep -q "^mount -t overlay overlay -o ro,metacopy=on,redirect_dir=on,lowerdir=.*::$W/sysroot/composefs/objects,verity=require " "$STUB_LOG"
+  # The EXIT trap unmounts and removes the deployment root.
+  grep -q '^umount .*\.bbbb2222/root' "$STUB_LOG"
+  grep -q '^umount .*\.bbbb2222/meta' "$STUB_LOG"
+  [ -z "$(compgen -G "$W/run/.deploy-root.*" || true)" ]
+}
+
+@test "yubios-upgrade upgrade: a composefs image whose fs-verity digest does not match is never mounted; ESP driver unchanged" {
+  upgrade_env; stub_composefs_mount
+  composefs_deployment bbbb2222 1 staged
+  stub fsverity 'echo "sha512:deadbeef $2"'
+  mkdir -p "$YUBIOS_ESP/EFI/systemd/drivers"
+  echo "patched-driver-ca-booted SIG:db.crt" > "$YUBIOS_ESP/EFI/systemd/drivers/yubios-ima-mokvar-aa64.efi"
+  run "$UPG" upgrade
+  [ "$status" -eq 0 ]
+  refute grep -q '^mount ' "$STUB_LOG"
+  [[ "$output" == *"IMA_DRIVER_SYNC_SKIP target=bbbb2222"* ]]
+  grep -q 'patched-driver-ca-booted' "$YUBIOS_ESP/EFI/systemd/drivers/yubios-ima-mokvar-aa64.efi"
+}
+
+@test "yubios-upgrade rollback: YUBIOS_SVN read from the composefs rollback image; its IMA driver re-signed onto the ESP" {
+  command -v python3 >/dev/null || skip "python3 not installed"
+  upgrade_env; stub_composefs_mount
+  composefs_deployment cccc3333 1 rollback
+  echo '{"status":{"booted":{"composefs":{"verity":"aaaa1111"}},"staged":null,"rollback":{"composefs":{"verity":"cccc3333"}}}}' > "$W/bootc.json"
+  echo "rollback-uki SIG:db.crt" > "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-cccc3333.efi"
+  printf 'title c\nuki /EFI/Linux/bootc/bootc_composefs-cccc3333.efi\n' > "$YUBIOS_ESP/loader/entries/bootc-c.conf"
+  mkdir -p "$YUBIOS_ESP/EFI/systemd/drivers"
+  echo "patched-driver-ca-booted SIG:db.crt" > "$YUBIOS_ESP/EFI/systemd/drivers/yubios-ima-mokvar-aa64.efi"
+  svn_pta 2
+  run "$UPG" rollback
+  [ "$status" -eq 3 ]
+  [[ "$output" == *"ROLLBACK_REFUSED_SVN target=rollback:cccc3333 image_svn=1 floor=2"* ]]
+  refute grep -q '^bootc rollback' "$STUB_LOG"
+  grep -q 'patched-driver-ca-booted' "$YUBIOS_ESP/EFI/systemd/drivers/yubios-ima-mokvar-aa64.efi"
+  printf 'ID=fedora\nYUBIOS_SVN=2\n' > "$W/tree-cccc3333/usr/lib/os-release"
+  run "$UPG" rollback
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"ROLLBACK_SVN_GATE target=rollback:cccc3333 image_svn=2 floor=2 result=allow"* ]]
+  [[ "$output" == *"IMA_DRIVER_SYNC target=cccc3333 reason=yubios-rollback"* ]]
+  grep -q 'patched-driver-ca-rollback' "$YUBIOS_ESP/EFI/systemd/drivers/yubios-ima-mokvar-aa64.efi"
+  grep -q 'SIG:db.crt' "$YUBIOS_ESP/EFI/systemd/drivers/yubios-ima-mokvar-aa64.efi"
+  [[ "$output" == *"ROLLBACK_STAGED target=cccc3333"* ]]
 }

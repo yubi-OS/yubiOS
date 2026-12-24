@@ -117,10 +117,15 @@ if [ -f "$u2f_keys" ]; then
 fi
 
 # Keep the signed IMA custom policy (stage-ima-policy.sh) in /etc in step with the A/B /usr:
-# copy /usr/lib/yubiOS/ima/ima-policy to /etc/ima/ima-policy and set its security.ima from
-# ima-policy.sig.hex, but only when this boot's %:.ima holds the yubios-ima signer. Without the key
-# a signed policy cannot load, and 99yubios-ima's pre-pivot guard removes it to keep PID 1's
-# ima_setup() from freezing; it reinstates the file itself on the next boot that has the key.
+# copy /usr/lib/yubiOS/ima/ima-policy to /etc/ima/ima-policy, but only when this boot's %:.ima
+# holds the yubios-ima signer. Without the key a signed policy cannot load, and 99yubios-ima's
+# pre-pivot guard removes it to keep PID 1's ima_setup() from freezing; it reinstates the file
+# itself on the next boot that has the key.
+# OMN-212: no security.ima here. PID 1 has already loaded the policy by now, and the 265-byte
+# signature on the live /etc makes the bootc /etc merge fail with ERANGE (128-byte lgetxattr
+# buffer). The copy goes to a fresh inode (temp file + rename), and the next boot's initramfs
+# re-applies ima-policy.sig.hex at pre-pivot. yubiOS-ima-etc-clean.service runs after this
+# unit and clears an xattr the initramfs left on an unchanged file.
 ima_src="${YUBIOS_IMA_DIR:-/usr/lib/yubiOS/ima}/ima-policy"
 ima_hex="${YUBIOS_IMA_DIR:-/usr/lib/yubiOS/ima}/ima-policy.sig.hex"
 ima_dst="${YUBIOS_ETC_DIR:-/etc}/ima/ima-policy"
@@ -128,10 +133,10 @@ if [ -s "$ima_src" ] && [ -s "$ima_hex" ] && command -v keyctl >/dev/null 2>&1 \
    && keyctl list %:.ima 2>/dev/null | grep -q 'yubios-ima'; then
   mkdir -p "$(dirname "$ima_dst")"
   if ! cmp -s "$ima_src" "$ima_dst" 2>/dev/null; then
-    cp -f "$ima_src" "$ima_dst"
-  fi
-  if command -v setfattr >/dev/null 2>&1; then
-    setfattr -n security.ima -v "$(cat "$ima_hex")" "$ima_dst" 2>/dev/null || true
+    ima_tmp="$(dirname "$ima_dst")/.ima-policy.sync.$$"
+    if ! { install -m 0644 "$ima_src" "$ima_tmp" && mv -f "$ima_tmp" "$ima_dst"; }; then
+      rm -f "$ima_tmp"
+    fi
   fi
 fi
 
