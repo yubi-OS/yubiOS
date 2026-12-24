@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[Independent validation of Q47 nearest-key readback](#nearest) · [Report](nearest/REPORT.md)
+
 [Q47 · One wording for both directions](#q47) · [Report](q47/REPORT.md) · [Replay](../../../tools/rbf-field/Q47.md)
 
 [Independent validation of Q46 passive wording](#passive) · [Report](passive/REPORT.md)
@@ -937,6 +939,26 @@ The original Q46 result remains a post-join observation. The fresh data support 
 **Receiver choice depends on grammar.** On identical passive vectors, nearest individual key recovered 13 of the 16 shared errors and lost one direction both signed readers had right. It scored 569/576 on short passive but only 325/576 on short active. Its 281/288 passive pair successes are a single-reader control. The next experiment should test that receiver on fresh passive inputs while retaining active, skipped and changed-opening controls.
 
 [Input hashes](q47/inputs.json) · [Predictions](q47/predict.json) · [Receipts](q47/paid.json) · [Isolated readings](q47/back.json) · [Outcome join](q47/results.json) · [Stage measurements](q47/information.json)
+
+<a id="nearest"></a>
+
+## Independent validation of Q47 nearest-key passive readback
+
+**Most shared errors were recoverable on fresh vectors. The original accuracy did not clear the one-point replication criterion.** Nearest recovered 1,124/1,152 eligible passive directions (97.57%, 95% block interval 96.44–98.52%). It repaired 46 of 62 identical mistakes by the native and two-frame readers (74.19%, 60.32–86.57%). It also broke 11 of 1,079 answers both heads got right. The original [Q47](#q47) counts of 569/576 and 13/16 reproduced exactly from the old matrices.
+
+[Protocol](nearest/PROTOCOL.md) · [Report and examples](nearest/REPORT.md) · [Math](MATH.md#nearest) · [Replay](../../../tools/rbf-field/NEAREST.md)
+
+| Stages | Independent check | Finding |
+|---|---|---|
+| S0–S1 | Use 72 new blocks with disjoint names and verbs. Keep the encoder and primary “Report —” passive template fixed. | 14,976 new 1,024-coordinate CLS vectors, including 6,912 contextual inputs and 5,184 shuffled returns. |
+| S2–S11 | Reuse the historical reference frames and signed weights. Independently compute distance to all 40 visible individual keys and expand the signed logits. | Cosine, squared chord distance and the Q47 implementation agree. All 28 passive nearest failures collapsed opposite statements onto one ordering. |
+| S12–S13 | Keep the native gap order and 48 checks per block. Count eligible directions once before examining selection. | Of 1,152 eligible directions, 927 were verified at least once. The 225 skipped directions contained 44 of 62 shared errors and 32 of 46 repairs. |
+| S14 | Bind every emission to a unique source confirmation. Keep counterfactual statements separate. | 2,447 supported emissions, 4,465 silences and no unsupported outputs. |
+| S15 | Compare answers on identical vectors, with both directions of every eligible event. Repeat under voice and opening changes. | Nearest recovered both directions for 548/576 pairs. It scored 1,127/1,152 on the alternate passive opening and 691/1,152 on short active. |
+
+**Selection.** Nearest gained 39 correct directions over native and 40 over two-frame across the balanced panel. On 2,447 paid occurrences it gained only three and seven respectively. Both paid intervals include zero. The [requests](nearest/requests.json), [isolated predictions](nearest/predictions.json) and [exception ledger](nearest/results.json) keep those denominators separate.
+
+**Bank dependence.** The bank contains the exact unwrapped sentence in both voices. A passive key won 1,151 of 1,152 short passive decisions. In a [secondary control](nearest/bank_control.json), retaining only passive keys yielded 1,125 correct, while retaining only active keys yielded 320. For active messages, active-only keys raised the count from 691 to 1,091. Keep the current defaults. Before changing receivers, test voice matching and meaning-preserving paraphrases without an exact surface key on another independent panel.
 
 ## Integrated revision across S0–S15
 

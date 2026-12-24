@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q47
 
+[Independent validation of Q47 nearest-key readback](#nearest) · [Report](nearest/REPORT.md)
+
 [Q47 · One wording for both directions](#q47) · [Report](q47/REPORT.md) · [Replay](../../../tools/rbf-field/Q47.md)
 
 [Independent validation of Q46 passive wording](#passive) · [Report](passive/REPORT.md)
@@ -1758,3 +1760,49 @@ For the matched Walsh audit, order the bits as direction, opening and voice, wit
 Let $w_{ed}$ count verified occurrences and $u_{ed}$ indicate both readers correct. Paid accuracy is $\sum wu/\sum w$, distinct paid accuracy uses $\mathbf{1}[w>0]$ and skipped accuracy uses $\mathbf{1}[w=0]$. Joint delivery per input is $\sum wu/(96n)$ over $n$ blocks. Silence contributes zero. For event success the denominator is $8n$. Resample the same whole blocks for both policies, recomputing each ratio of totals in 50,000 draws. The 95% percentile intervals in percentage points are −3.13 to +1.39 for pair gain, −0.405 to +0.087 for delivery gain and −6.90 to +2.97 on skipped directions.
 
 The primary lower bound fails the positive-gain requirement. Delivery and skipped point estimates both declined, with uncertainty spanning zero. Verification counts and packet safety held. The six transfer blocks tied on the primary comparison. Their zero observed paired difference is weak evidence with only two baseline failures. Keep the fixed rendering. A fresh test of grammar-dependent receiver choice is justified by the [reader contrasts](q47/REPORT.md).
+
+<a id="nearest"></a>
+
+## Independent Q47 validation. Does nearest-key recover the same shared failures?
+
+[Protocol](nearest/PROTOCOL.md) · [Paired results](nearest/results.json) · [Independent-panel comparison](nearest/comparison.json) · [Dataflow](DATAFLOW.md#nearest)
+
+For returned vector $x$ and neutral keys $k_{edv}$ indexed by unordered event, direction and voice, choose the closest individual key, then discard the voice index. The unit-vector identity
+
+$$
+\|\widehat x-\widehat k\|^2=2(1-\widehat x^\top\widehat k)
+$$
+
+gives a separate numerical check. Cosine distance, squared unit-vector distance and the original maximum-over-voices implementation agreed on every answer. The smallest gap to a different ordered answer was $3.001\times10^{-6}$ in cosine distance. Reference heads were frozen. The readback had no access to the source, query, direction or grammar label.
+
+### Conditional repair and harm
+
+Let $Z,N,P$ be nearest, native and two-frame answers to the same message, and let $Y$ denote the actual ordered event. Define $S=\mathbf1[N=P\ne Y]$, $C=\mathbf1[N=P=Y]$ and $K=\mathbf1[Z=Y]$. With equal weight per eligible direction the three relevant estimates are
+
+$$
+\widehat a=\frac{\sum K}{1152}=\frac{1124}{1152},\qquad
+\widehat r=\frac{\sum SK}{\sum S}=\frac{46}{62},\qquad
+\widehat h=\frac{\sum C(1-K)}{\sum C}=\frac{11}{1079}.
+$$
+
+Both heads were wrong together 62 times and agreed on the same wrong answer in all 62 cases. There were 11 disagreements. Nearest kept 1,068 joint hits, recovered 46 shared misses and answered ten disagreements correctly. Its mistakes partition as $11+16+1=28$. Each occurred on one direction of a different pair, giving $576-28=548$ fully correct pairs. No nearest answer crossed events and there were no complete swaps. With equal direction weights, the collapse identity gives $28/576=0.04861$ residual direction bits per event-conditioned observation.
+
+| Paired contrast on 1,152 directions | Repairs | Harms | Net gain in percentage points | 95% block interval |
+|---|---:|---:|---:|---:|
+| Nearest vs native | 50 | 11 | +3.39 | +2.08 to +4.77 |
+| Nearest vs two-frame | 52 | 12 | +3.47 | +2.08 to +4.95 |
+
+### What replicated?
+
+Draw 72 vocabulary blocks with replacement 50,000 times. Recompute ratios of sums for each draw, keeping paired readers, directions and paid repetitions together. The two practical checks use lower 2.5th percentiles. These criteria were chosen before fresh acquisition. They place one point of tolerance on accuracy and test majority recovery separately.
+
+- **Accuracy.** The estimate was 97.57% [96.44%, 98.52%]. Its lower endpoint fell short of $569/576-0.01=97.7847\%$. The study did not establish accuracy within that tolerance.
+- **Shared recovery.** The estimate was 74.19% [60.32%, 86.57%]. The lower endpoint exceeded 50%, with shared errors in 38 blocks against a minimum of ten. All draws had a defined denominator. Leaving out one block at a time gave 72.41–77.97%. The original 13/16 lies inside the fresh interval. The evidence supports recovery of a majority without establishing the exact historical fraction.
+
+The original point estimate also has sampling error. A separate exploratory resampling of the 36 historical and 72 fresh blocks independently gave fresh-minus-original changes of −1.22 points [−2.69, +0.35] for accuracy and −7.06 [−29.06, +16.67] for recovery. The frequency of shared errors rose by 2.60 points [+0.52, +4.69]. The fixed-target accuracy check failed, while the two-panel contrast remained inconclusive.
+
+### Selection and grammar
+
+Weighting by verification multiplicity gives nearest 2,423/2,447 paid occurrences. Its paired gain intervals in points are [−0.60, +0.79] against native and [−0.49, +1.04] against two-frame. Among skipped directions nearest recovered 209/225 against 176 and 177 respectively. A different mix of directions changes the apparent value of switching heads.
+
+Holding the vectors fixed, the [bank restriction](nearest/bank_control.json) reduced shared passive repairs from 46/62 to 3/62 with active-only keys and raised them to 47/62 with passive-only keys. Nearest thus depends strongly on whether the bank supplies a matching grammatical form. This control uses known grammar and exact unwrapped sentences. It does not demonstrate a learned routing policy or unrestricted semantic reconstruction.
