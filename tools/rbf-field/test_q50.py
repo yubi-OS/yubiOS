@@ -58,3 +58,56 @@ class Checks(unittest.TestCase):
                         self.assertEqual(line.index(a) > line.index(b), bool(z % 2))
                         self.assertIn(v, line)
                 self.assertEqual(lines[380 + j], f"Report — {b} was {v} by {a}.")
+
+
+class DeliveryAndParity(unittest.TestCase):
+    def test_permutation_and_independent_tensor(self):
+        from q48_torch import tensor
+        from q50_freeze import blind
+        from q50_verify import compute
+
+        rng = np.random.default_rng(906)
+        x, k, r = [
+            unit(rng.normal(size=shape)) for shape in ((20, 1024), (5, 2, 2, 1024), (5, 2, 8, 1024))
+        ]
+        event, m, _ = blind(x, k, r, 803)
+        e, w = compute(tensor(x), tensor(k), tensor(r))
+        np.testing.assert_array_equal(event, e.numpy())
+        for key, t in w.items():
+            np.testing.assert_allclose(t.numpy(), m[key], rtol=0, atol=1e-9)
+
+    def test_individual_pairs(self):
+        from q50_model import margins
+
+        for i in range(3):
+            a, b = H[2 * i + 1 : 2 * i + 3]
+            for flip in (-1, 1):
+                k = (a + flip * b)[None, :, None]
+                _, raw, d, uv, share, _ = margins(np.ones((1, 1)), k)
+                self.assertEqual(d[0, i], flip)
+                self.assertEqual(share[0, i], 1)
+                self.assertEqual(raw[0, i], 2 * flip)
+                self.assertEqual(uv[0, i, 1], flip)
+                self.assertEqual(np.count_nonzero(d), 1)
+
+    def test_denominator(self):
+        from q49_audit import classify
+
+        for j, p in enumerate(([0, 1], [0, 0], [1, 0], [2, 3], [-2, 1], [-1, 0])):
+            votes = np.arange(10)
+            votes[:2] = p
+            kind, _ = classify(votes)
+            self.assertEqual(kind[0, 0], j)
+
+    def test_nonassertions(self):
+        from q45_freeze import Source
+        from q48_freeze import records
+
+        _, events, states, ids = block(0)
+        rng = np.random.default_rng(50)
+        src = Source(rng.normal(size=(100, 1024)).astype("f"), records(events, states), events)
+        for j in range(96, 100):
+            for key in ids:
+                self.assertNotEqual(src.ask(j, int(key)), "yes")
+        self.assertFalse(src.sent)
+        src.ask.cache_clear()
