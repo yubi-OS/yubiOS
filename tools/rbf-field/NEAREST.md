@@ -15,6 +15,7 @@ d=papers/data/rbf-field/nearest
 python "$t/test_nearest.py"
 python "$t/nearest_replay.py"
 python "$t/nearest_audit.py"
+python "$t/nearest_compare.py"
 ```
 
 The historical recount uses the 36 primary Q47 blocks, excluding transfer. The public fresh audit reconstructs the exact texts, checks the issued requests against authored evidence, maps each receiver's local answer to a global directed event and recomputes all counts and block intervals. This path trusts the numerical predictions, packet sizes and vector bindings.
@@ -36,3 +37,7 @@ Each argument is optional. The original ZIP independently recomputes the nearest
 - predictions.json stores [nearest, native, two-frame] local directed answers in message order and the minimum nearest cosine gap to another direction in the block. A reader receives no local-to-global ID map. requests.json stores [input row, requested direction, reply, EV02 bytes] for each charged attempt. A zero byte count means no verified packet.
 - results.json records blockCounts as [nearest correct, same wrong, recovered, joint hits broken]. Each exception contains [block, truth ID, authored triple, nearest, native, two-frame, paid repetitions]. Indices start at zero. Each tuple is part of a synthetic fixture.
 - bank_control.json contains [correct, same-wrong recoveries, jointly correct cases broken, passive keys selected] for the original bank and each voice restriction. The two signed answers and their full bank stay fixed. Restricting keys is a secondary sensitivity check.
+
+The supplementary comparison resamples Q47 and validation blocks independently, checks both counts against the public records, then calculates fresh minus original differences. It runs separately from the vector replay.
+
+Fresh input archive SHA-256 is `b4e2880b67052c0a571df09ad02b6a9a18d12cee4e2fabce7390bda3cd053152`.
