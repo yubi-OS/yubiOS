@@ -1,0 +1,14 @@
+{
+  "base": "7ccc0a302148e7b486be93c4ebbab65ddc76d7b3",
+  "question": "Do negative role-contrast alignment and majority order-odd energy recur on new authored events?",
+  "encoder": "@cf/baai/bge-m3",
+  "pooling": "cls",
+  "shape": [36, 2, 5, 2, 2, 2, 2, 1024],
+  "axes": ["verb block", "construction", "event", "role reversal", "opening", "passive", "actor last", "coordinate"],
+  "primary": "relative, same Q48 test clauses with new surrounding text, verbs and names",
+  "transfer": "pseudocleft, same events and openings, report separately with paired differences",
+  "sampling": "All five pairs per verb, each with distinct names. Both roles, openings, voices and mention orders. No receiver filter, no fitting. Fail on missing, nonfinite or zero-length rows or contrasts.",
+  "estimands": "Normalize each CLS row. Subtract reversed roles in fixed event order, keeping the frame fixed. Compare actor first to last. Count strictly negative dot products over 720 matched comparisons. Sum squared half-differences divided by the pooled sum of squared half-differences and half-sums, using unnormalized contrasts. Also flip opening and voice separately.",
+  "inference": "20000 paired whole-verb block bootstrap resamples, NumPy default_rng(480726). Use central 97.5% percentile intervals per endpoint for two primary outcomes. Both lower endpoints above 0.5 support majority replication. Compare descriptively with 690/720 and 0.73143879135. No equivalence claim. Transfer, paired changes, signed and squared cosines, and controls are descriptive.",
+  "scope": "Fixed authored constructions, one encoder. Historical replay separate. No policy change."
+}
