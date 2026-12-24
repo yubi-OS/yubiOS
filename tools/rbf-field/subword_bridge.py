@@ -110,7 +110,11 @@ class Corrector:
         if len(phrases) != len(x):
             raise ValueError("batch order")
         tok = self.tok(
-            phrases, padding=True, truncation=True, max_length=64, return_tensors="pt"
+            phrases,
+            padding=True,
+            truncation=True,
+            max_length=getattr(self, "context_limit", 64),
+            return_tensors="pt",
         )
         with torch.no_grad():
             old = self.lm.encoder(**tok).last_hidden_state

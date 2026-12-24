@@ -162,7 +162,7 @@ def train(
             m.bridge.parameters(), 1, error_if_nonfinite=True
         )
         opt.step()
-        history.append((len(idx), int(valid.sum()), float(loss.detach())))
+        history.append((len(idx), int((target != -100).sum()), float(loss.detach())))
         if j in (0, 4, 9) or (j + 1) % 25 == 0 or j + 1 == len(batch):
             print(
                 phase,

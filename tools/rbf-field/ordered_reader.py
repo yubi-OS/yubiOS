@@ -20,6 +20,7 @@ def restore(w, p, threads=3):
     obj = torch.load(p, weights_only=True, map_location="cpu")
     m.bridge.load_state_dict(obj["bridge"] if "bridge" in obj else obj)
     m.bridge.eval()
+    m.context_limit = 512
     return m
 
 
