@@ -71,7 +71,6 @@ def train(
     lr=0.0006,
     precision="bf16",
 ):
-    from transformers.modeling_outputs import BaseModelOutput
 
     ids = m.tok(text, add_special_tokens=True, verbose=False).input_ids
     assert max(map(len, ids)) <= 512
@@ -181,6 +180,10 @@ def train(
                 state.with_suffix(".tmp"),
             )
             os.replace(state.with_suffix(".tmp"), state)
+            if phase == "external" and j + 1 == 100:
+                import shutil
+
+                shutil.copyfile(state, run / "draft.resume")
     out = run / (phase + ".pt")
     torch.save(m.bridge.state_dict(), out)
     config.update(
