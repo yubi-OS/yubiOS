@@ -1,4 +1,6 @@
-# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q49
+# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q50
+
+[Q50 · Relative orientation](#q50) · [DATAFLOW](DATAFLOW.md#q50) · [Results](q50/results.json) · [Protocol](q50/protocol.json)
 
 [Q49 validation · Other projective axes](#axis) · [Results](axis/results.json) · [Protocol](axis/protocol.json)
 
@@ -2296,3 +2298,121 @@ A zero projection is unresolved. Exchanging reference participant slots reverses
 The [sign contingency table](axis/factors.json) gives an exact error identity. The product fails when precisely one sign is wrong. Correct roster and correct position gave 1,660 hits, and two wrong signs gave another 100. Of 1,440 errors, 124 involved only roster order and 1,316 only actor position. The 55.00% product accuracy tied nearest retrieval from the same expanded reference bank. Equal accuracy conceals 1,082 disagreements.
 
 **Next test.** Estimate actor position from disjoint reference events within each voice, then compare the signed projection with and without a reference-fitted change of coordinates between voices. A pure sign flip can reverse the mean cosine but leaves the low 0.0514 squared alignment unchanged. Keep the roster axis fixed, infer voice from the probe, and test on untouched openings and predicates. Use matched nearest retrieval and the frozen product as controls. Report position errors, complete pairs and swaps before considering a receiver change.
+
+<a id="q50"></a>
+
+## Q50 · Can relative signs recover who acted?
+
+Q49 found that reversing the roster could leave a line almost unchanged while its orientation reversed. Q50 tests whether the signs **between** coordinates can resolve this ambiguity in one observation. See the [blinded comparison and delivery test](DATAFLOW.md#q50), [fit](q50/model.json) and [numerical checks](q50/diagnostics.json).
+
+### Which products can carry direction?
+
+Each event has two banks, one per referential construction. Within a bank the eight keys vary by actor identity $`Y`$, voice $`V`$ and actor position in the opening roster $`P`$. Positive signs mean the first candidate acts, active voice and actor mentioned first, respectively. Roster order is $`YP`$. These are reference labels. The receiver never receives the probe's grammar, opposite sentence or event ID.
+
+```math
+\begin{aligned}
+c&=\tfrac18\sum_g k_g,& h_g&=(x-c)^\top(k_g-c),\\
+s_A&=\tfrac18\sum_g h_g\chi_A(g),&
+\chi_A(g)&=\prod_{i\in A}g_i,\\
+E&=\sum_{A\ne\varnothing}s_A^2=\tfrac18\sum_g h_g^2.
+\end{aligned}
+```
+
+The constant is zero by centering. A product has the required parity when its two index sets differ by Y alone. This follows by multiplying characters, which cancels repeated signs. Removing the vanished constant leaves exactly three unordered pairs.
+
+```math
+(P,YP),\qquad(V,YV),\qquad(PV,YPV).
+```
+
+An explicit fourth construction sign gives seven such pairs on sixteen keys. This is a separate control. Relabeling a reference coordinate is an algebraic symmetry. Rewriting an actual sentence can change every projection. The former does not guarantee robustness to the latter.
+
+### The two folds and the missing sign
+
+For one pair write $`a=s_i`$, $`b=s_j`$ and $`L=a^2+b^2`$. On nonzero coordinates the two-fold circle gives
+
+```math
+\begin{gathered}
+U=\frac{a^2-b^2}{L},\qquad
+V_{ij}=\frac{2ab}{L},\qquad
+U^2+V_{ij}^2=1,\\
+D_{ij}=\frac{L}{E}V_{ij}=2\left(\frac{ss^\top}{E}\right)_{ij}.
+\end{gathered}
+```
+
+Here the subscript distinguishes the circle ordinate from grammatical voice. Interchanging the two coordinates flips U. Reflecting just one flips the ordinate. Reversing both leaves the pair unchanged. Zero pair energy gives no circle point, and zero total energy gives no projector. The implementation contributes zero in these cases. A zero decision margin is a tie. A global sign reversal of all scores remains invisible. Direction enters through the **relative** change under swapping candidate roles and the convention fixed by the references. Radius and reference-axis lengths are kept separately.
+
+### A variance control for free
+
+At fixed Y the conditional mean of the profile is $`Y s_Y`$. Its remaining three orthogonal coefficients are $`s_A+Y s_{YA}`$ for $`A\in\{P,V,PV\}`$. Using population variances over the four cells in each half gives
+
+```math
+\begin{aligned}
+\mathrm{Var}(h\mid Y=y)&=\sum_A(s_A+y s_{YA})^2,\\
+\sum_A 2s_A s_{YA}&=\frac{\mathrm{Var}(h\mid Y=1)-\mathrm{Var}(h\mid Y=-1)}{2},\\
+\sum_A D_{A,YA}&=\frac{\mathrm{Var}(h\mid Y=1)-\mathrm{Var}(h\mid Y=-1)}{2E}.
+\end{aligned}
+```
+
+Equal weights therefore compare dispersion. The identity holds per bank before routing. Mixing unnormalized bank scores can change the decision because the banks need not have equal energy.
+
+### A blind, signed margin
+
+For event $`e`$ maximize cosine over the four neutral keys. Within that event use the same two reference banks for every new reader. For bank $`f`$ let $`t_f`$ be the maximum similarity to its eight keys.
+
+```math
+\begin{gathered}
+\pi_f=\frac{\exp(120t_f)}{\sum_j\exp(120t_j)},\\
+M=\sum_f\pi_f\sum_A(w_A^\top z_f)D^{(f)}_{A,YA}.
+\end{gathered}
+```
+
+The reliability vector contains bank indicators, absolute normalized projections, radius, energy shares, absolute circle coordinates and contrast norms. All survive role exchange, so the margin changes sign. No free directional intercept is fitted. The logistic objective uses training-only root mean square scaling and ridge selected by four whole-menu folds. The gated three-pair fit has 54 coefficients. Controls include a fixed three-coefficient fit, a 28-coefficient unrestricted symmetric quadratic, direct role, nearest, a selector, three omissions and a hybrid. Capacity differs across these arms. The raw-product arm uses the same gate dimensions. Both the routing scale 120 and the soft retrieval scale 64 are fixed constants.
+
+For the joint ranking diagnostic a uniform prior on the five events is reweighted by the exponential of 32 times their maximum neutral cosine. Each event receives its own conditional margin. The two directional masses are
+
+```math
+p(e,+)=p(e)\frac{1}{1+\exp(-M_e)},\qquad
+p(e,-)=p(e)-p(e,+).
+```
+
+No extra prior mass is assigned for construction variants. This identity conserves the vote. It cannot establish calibration or truth.
+
+### What the numbers identify
+
+On the 6,080 primary inputs the maximum errors in the circle norm, projector factorization and variance identity were respectively 6.66 × 10⁻¹⁶, 1.11 × 10⁻¹⁶ and 2.17 × 10⁻¹⁹. No pair had zero energy in the native banks. The directional masses summed to their event mass within 1.11 × 10⁻¹⁶, and total mass differed from one by at most 6.66 × 10⁻¹⁶. Simultaneous reciprocal and dilation Gram calculations agreed within 2.56 × 10⁻¹⁵.
+
+| Pair in the former/latter bank | Mean energy share | Mean U | Mean signed circle ordinate | Single routed hits / 6,080 |
+|---|---:|---:|---:|---:|
+| Position × order | 38.13% | −0.678 | 0.0107 | 3,311 |
+| Voice × role-by-voice | 55.46% | 0.972 | −0.0012 | 3,045 |
+| Mixed | 6.38% | 0.754 | 0.0042 | 3,073 |
+
+The remaining share belongs to direct role. Average signed ordinates can cancel in a balanced design. The second pair contains the most energy but the voice coordinate dominates its partner, and it gives only 50.08% correct on its own. Position × order gives 54.46%. Removing that pair drops the gated model from 1,195 to 516 complete pairs. Removing voice raises it to 1,367, removing mixed gives 1,199. None reaches the product's 1,490. These are refitted ablations.
+
+The gated fit beats fixed weights by 3.16 percentage points on complete pairs, with a central 97.5% family interval of [1.81, 4.51]. Against equally gated raw products its difference is −0.20 points [−1.78, 1.35]. Equal weighting gets 1,297 complete pairs, scaling to unit reference axes gets 831, and the explicit seven-product construction control gets 411. The 15-center development search selected zero displacement for circular inversion. It scored 3,325 calls and 1,476 complete pairs, versus 3,297 and 1,470 for a threshold of 0.2. The shifted-circle control uses the polynomial decision sign on rescaled axes. Routing its continuous scores need not give the same answer as routing D. The results give no demonstrated advantage to the circle normalization or displacement.
+
+### How fewer swaps can coexist with worse recognition
+
+On a balanced pair with a correct unordered event and no silence there are three cases. Let B count both correct, C identical outputs and S both reversed, among N pairs. Then
+
+```math
+\mathrm{accuracy}=\frac{2B+C}{2N}=\frac12+\frac{B-S}{2N}.
+```
+
+The product gave (1,490, 331, 1,219). Gating gave (1,195, 894, 951). It removed 268 net swaps while losing 295 net complete pairs. Of the 1,219 product swaps, 321 became identical outputs, 33 became fully correct and 865 stayed swapped. This accounts for the small net loss of 27 calls and the much larger fall in complete pairs. The identity is inapplicable when wrong events, rejection or ties enter the denominator.
+
+The four sign-error groups use the former/latter bank by design after prediction. In that bank the two signs cancel on 91 double errors and both are right on 3,231 calls, which gives 3,322 matched-product hits. Mixing both banks changes some signs. Against the routed product, gating repairs 428 and damages 22 calls in the position-only group. It repairs 20 and damages 453 in the neither-wrong group. On order-only errors it repairs 35 and damages 3, and on double errors it repairs 2 and damages 34. The total is 485 repairs for 512 losses.
+
+### Can a change of voice be learned?
+
+We fitted separate orthogonal maps for position and role on paired historical active and passive unit contrasts. In the 64-dimensional training span retained by singular value decomposition let A and B have the two sets of projected contrasts as rows. For the regularized one-sided map use
+
+```math
+A^\top B+0.1 I=U\Sigma V^\top,\qquad R=UV^\top.
+```
+
+Apply R to the active observation's projected residual, its transpose in the reverse direction and identity outside the fitted span. Only the observation moves. Hold the source roster score fixed when multiplying by the transported position score. This is a secondary diagnostic using the nearest construction and inferred voice, with gold voice shown separately.
+
+Mean squared cross-voice alignment was 0.0973 for position and 0.1392 for role. The fractions of centered query energy outside those subspaces averaged 77.61% and 83.40%. Inferred voice was correct on 4,662/6,080. With inferred voice the position reader gave 2,924 hits across voices without correction, 3,156 after a sign flip and 3,347 after rotation. Rotation introduced 332 new swaps relative to identity even as total swaps fell from 1,418 to 1,198. Staying within the inferred voice gave 3,504 hits. Supplying true voice raised the rotated and within-voice scores to 3,466 and 3,620. For role alone the corresponding blind identity, flip, rotation and within-voice hits were 3,005, 3,075, 3,023 and 3,099. The useful comparison for the next test is local position evidence within voice versus a transported position axis.
+
+Only S15 measures entropy. On balanced passive text, conditional on bank, unordered event and returned symbol, the two equiprobable inputs leave one bit precisely when they collapse. This gives 229/380 = 0.603 bits for gated, 81/380 = 0.213 for neutral nearest and 60/380 = 0.158 for scalar. A consistently reversed pair also leaves zero bits. [Correct verified delivery](DATAFLOW.md#q50) is therefore evaluated separately.

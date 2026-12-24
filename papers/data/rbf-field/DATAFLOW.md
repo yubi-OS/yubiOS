@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[Q50 · Relative orientation](#q50) · [MATH](MATH.md#q50) · [Results](q50/results.json) · [Protocol](q50/protocol.json)
+
 [Q49 validation · Fresh replication and matched controls](#axis) · [Results](axis/results.json) · [Protocol](axis/protocol.json)
 
 [Q49 · S0–S15 results](#q49) · [Derivation](MATH.md#q49)
@@ -1365,3 +1367,103 @@ python tools/rbf-field/axis_replay.py ssm-axis-validation.zip
 ```
 
 All 30 tests passed. The original NumPy reader and independent CPU PyTorch reader agreed on all 6,400 fresh decisions. The largest absolute full-margin difference was below 3 × 10⁻¹⁴. All 10,800 rows were retained.
+
+<a id="q50"></a>
+
+## Q50 · Relative orientation across grammatical constructions
+
+[Mathematics](MATH.md#q50) · [Protocol](q50/protocol.json) · [Inputs and planning](q50/manifest.json) · [Locked fit](q50/model.json) · [Vote and queue hashes](q50/frozen.json) · [Paired results](q50/results.json) · [Geometry](q50/geometry.json) · [Diagnostics](q50/diagnostics.json) · [Delivery](q50/delivery.json)
+
+**Keep the existing defaults.** Q50 resolved 54.01% of former/latter calls. Two-bank nearest resolved 57.68%. The gated combination lost complete pairs and failed transfer. Its queue bought more distinct directions, a separate result from total correct delivery.
+
+### S0–S1 · What was held out
+
+We used the 40 menus from the previous axis validation for development only. The first 32 supplied four grouped folds and the last eight selected readers. On 320 calibration pairs the gated combination recovered 127 complete pairs and fixed weights recovered 106. The single position × order product recovered 151 and two-bank nearest recovered 141. The protocol selected between the two combination models and locked product as the transfer comparator. The combination thus entered testing behind both controls.
+
+The fresh panel has 76 predicate families and 304 new participant names. Each block has six unordered events, five visible to the reader. We counterbalanced both directions, two openings, active/passive and actor mentioned first/last. The primary task resolves *former/latter*. The two additional panels repeat names or reference the *first/second arrival*. The latter has no matching construction bank. The authored predicate pairs supply local approximations, including some loose paraphrases. A common set of sentence templates limits generalization. In each purchase pool 96 queries cover the six events and four more test negation, omitted agent, reported denial and an unspecified question.
+
+The [input generator](../../../tools/rbf-field/q50_data.py) checks text uniqueness across the fresh synthetic blocks and compares names and verb forms against historical fixtures. Cloudflare BGE-M3 CLS returned 1,024 coordinates per row. We saved raw float32 values and scored unit vectors in float64. The fresh blocks use 29,640 rows, including independently encoded passive texts. A document-disjoint prose check adds 924 rows. A separate historical renderer comparison reuses 480 rows and adds 1,152 factorial keys. We kept every block.
+
+The [design simulation](q50/manifest.json) used historical paired dispersion, an assumed one-point swap reduction and 20,000 draws. At a five-point improvement in complete pairs the estimated chances of excluding zero were 84.5% and 86.7%. Only 3.8% passed the simulated joint criteria at that effect, 29.0% at eight points and 40.8% at ten. This planning approximation checks both sets of cells and omits transfer, chance and delivery. Reported intervals below are central 97.5% paired percentiles from 20,000 resamples of **whole families** with seed 5019. Treat these synthetic families as independent for these intervals. They cannot capture uncertainty over new template inventories.
+
+### S2–S9 · Where geometry helps and where it loses direction
+
+The native reader retains all coordinates. Each centered factorial bank had seven independent contrasts. The historical chart is a parallel diagnostic, using a reference-fitted median prefix, plane, spherical lift, curve and two separate one-bit edits. The table runs the same frozen gated reader through each frame, including neutral and factorial keys. Event ties count as silence. The fitted full dilation was 7.14827.
+
+| Frame | Pairs still separated / 3,040 | Correct / 6,080 | Both correct | Swaps |
+|---|---:|---:|---:|---:|
+| Native | 3,040 | 3,284 | 1,195 | 951 |
+| Square root of dilation | 3,040 | 3,312 | 1,243 | 971 |
+| Full dilation | 3,040 | 3,116 | 720 | 644 |
+| Eight-bit PCA plane | 528 | 298 | 3 | 3 |
+| Spherical lift | 528 | 447 | 1 | 2 |
+| Curve | 528 | 290 | 0 | 0 |
+| Coverage edit | 502 | 322 | 0 | 0 |
+| Origin edit | 509 | 368 | 0 | 0 |
+
+The first two native reference components explained 26.36%, and the two bit-chart components explained 40.79%, clearing the historical 40% curve threshold. After one bit 2,940 pairs were merged, and after eight bits 2,512 remained merged. Even among the 528 separated pairs the curve got only 49 of 1,056 calls right, versus 82 on the sphere. Relative to the sphere, the coverage and origin edits improved their own distance objectives on 5,847 and 5,832 calls yet lost 26 and 19 separations and restored none. The smaller dilation made 303 repairs and 275 losses without changing event retrieval. The full dilation made 776 repairs and 944 losses. Joint inversion and dilation count as one Gram control.
+
+The [36 development refits](q50/null.json) repeat the four-fold ridge search and fixed-versus-gated selection. Voice shuffles selected gating 12/12 times, role shuffles 10/12 and mismatched event banks 9/12. They recovered 112–126, 63–128 and 79–123 calibration pairs respectively, versus the original 127. One role shuffle exceeded the original. These checks use intact calibration labels and a fixed construction router. They do not establish a null significance level. The [signed Walsh analysis](MATH.md#q50) separates the three admissible products, their energy shares and their exact variance control.
+
+### S10–S13 · Who acted?
+
+The reader first retrieved the correct unordered event on all 6,080 calls in each of the three visible panels. Each call saw a single embedding, four neutral keys per event and two balanced factorial reference banks. The router preferred the matching bank on 6,054 former/latter and 5,783 repeated-name calls. We shuffled query order, events and candidate slots and undid their permutations after prediction. The unrestricted quadratic control intentionally lacks the role-equivariance constraint. The previous neutral-key and Q49 readers serve as historical comparisons. All new blind arms have the same reference access.
+
+| Former/latter reader | Correct / 6,080 | Both / 3,040 | Same output | Both reversed |
+|---|---:|---:|---:|---:|
+| Frozen Q49 | 3,042 | 551 | 1,940 | 549 |
+| Direct role with reliability weights | 3,043 | 276 | 2,491 | 273 |
+| Position × order | 3,311 | 1,490 | 331 | 1,219 |
+| Nearest over both banks | 3,507 | 1,573 | 361 | 1,106 |
+| Routed nearest | 3,463 | 1,506 | 451 | 1,083 |
+| Nearest/product selector | 3,505 | 1,567 | 371 | 1,102 |
+| Three fixed weights | 3,276 | 1,099 | 1,078 | 863 |
+| **Q50 gated** | **3,284** | **1,195** | **894** | **951** |
+| Equally gated raw products | 3,298 | 1,201 | 896 | 943 |
+| Direct role plus interactions | 3,297 | 1,093 | 1,111 | 836 |
+| Unrestricted quadratic | 3,230 | 1,069 | 1,092 | 879 |
+
+**Recognition failed the prespecified comparison.** Q50 reached 54.01% [53.04, 55.12] on single calls. Against product it lost 9.70 percentage points [−12.60, −6.97] on complete pairs and 0.44 [−1.45, 0.51] on calls. Against nearest the differences were −12.43 [−15.62, −9.41] and −3.67 [−5.64, −1.83]. Fewer swaps coincided with 563 more collapses than product. The active-first, active-last, passive-first and passive-last cells had 611, 1,021, 620 and 1,032 correct out of 1,520 each. Product had 578, 1,065, 751 and 917. Two cells regressed. The mechanism criterion passed against direct role alone and failed against product. Joint mass ranking gave exactly the same aggregate outcomes as separate event and direction decisions.
+
+With construction given, matched nearest got 3,506 calls and 1,578 complete pairs. Matched product got 3,322 calls and 1,509 pairs. On the 1,704 blind nearest/product disagreements, nearest won 950 and product 754. Gating got 811 correct. Ranking calls by absolute Q50 margin retained 879, 1,729 and 2,534 correct at 25%, 50% and 75% coverage. Ranking the same gated answers by absolute former/latter position gave 890, 1,733 and 2,515. There is no consistent confidence advantage.
+
+| Other panels | Gated hits | Product hits | Nearest hits | Gated complete pairs | Product complete pairs | Nearest complete pairs |
+|---|---:|---:|---:|---:|---:|---:|
+| Repeated names | 4,058 | 3,339 | 4,624 | 1,215 | 999 | 1,685 |
+| Unseen arrival construction | 3,035 | 3,073 | 3,086 | 692 | 1,045 | 1,023 |
+
+On names Q50 gained 7.11 points [3.22, 11.02] in complete pairs over product while trailing nearest by 15.46. On arrival it fell to 49.92% [49.41, 50.41] on calls and lost 11.61 points [−14.51, −8.78] in pairs to the locked comparator. **Transfer failed.**
+
+The [UD English EWT r2.16](https://github.com/UniversalDependencies/UD_English-EWT/tree/r2.16) development sample uses annotated head roles, excluding documents used in Q49. It supplies a single candidate event per sentence. Q50 got 24/44 [41.86%, 65.91%], nearest 38/44 and product 21/44, resampling 21 documents with seed 5020. Only eight examples place the actor last. Grammatical heads, approximate templates and an unbalanced order distribution limit this diagnostic. There was no separate human adjudication. Of 68 duplicate vector rows within files, 67 came from reused historical renderer material and one from prose. The fresh synthetic menus had none.
+
+The frozen Q48 admission threshold accepted 2,062/3,648 supported calls, 701/1,216 unknown, 665/1,216 conflicting, 24/1,216 absent and 60/6,080 wrong-predicate replacements. It also accepted 53 negatives, 38 omitted agents, 31 denials and 63 questions out of 76 each. With rejection scored as failure the gated reader got 1,881/6,080 visible calls. Similarity alone cannot authorize an assertion.
+
+### S14–S15 · Separate the queue, renderer and receiver
+
+Only an exact positive bound to the input vector through EV02 permits emission. The renderer uses the fixed short passive. Balanced readback on the same 760 separately embedded messages yielded 503 correct for Q50, 679 for the old neutral nearest, 696 for scalar and 659 for Q49. On the separate 96 archived cases supported by the learned decoder, 94 learned outputs had the correct ordered slots. Counting slot failures, neutral nearest recovered 94 learned versus 96 fixed, while Q50 recovered 74 learned versus 42 fixed. Renderer performance depends on the receiver. The learned decoder was not retrained on the new predicates.
+
+Each policy spent 50 checks on each block of 100 inputs. For the Q50 queue, rank the predicted direction by the product of the frozen Q48 support proxy, predicted passive success and logistic confidence in the absolute gated margin. This is a ranking heuristic. We crossed receivers on identical verified returns for each queue. “Distinct” counts each eligible ordered event at most once per family, out of 456. “Old nearest” uses the four neutral keys, unlike nearest over both factorial banks above.
+
+| Queue | Positive / 3,800 | Distinct bought | Unbought | Old nearest correct | Q50 correct | Old nearest distinct correct | Q50 distinct correct |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Native gap | 1,050 | 228 | 228 | 1,047 | 654 | 227 | 142 |
+| Frozen expected delivery | 1,087 | 286 | 170 | 1,072 | 679 | 282 | 183 |
+| Uniform | 934 | 301 | 155 | 922 | 589 | 296 | 192 |
+| Audit | 1,021 | 289 | 167 | 1,007 | 639 | 285 | 183 |
+| Q50 | 1,168 | 394 | 62 | 1,052 | 835 | 353 | 268 |
+
+**Delivery failed.** At fixed expected-delivery purchases changing just the receiver lost 393 correct returns. With its own purchases and receiver Q50 produced 835 correct verified returns. Relative to old nearest under expected delivery, gap and uniform the changes per 100 inputs were −3.12 [−3.93, −2.32], −2.79 [−3.95, −1.63] and −1.14 [−2.16, −0.14]. All fall short of the required +5. The 1,033 negative, 844 unknown and 755 conflicting Q50 replies remained silent. Positive packets used 3,109,179 bytes and passive text used 52,531 UTF-8 bytes. There were zero unsupported emissions across all five simulated policies. The one-sided 95% upper unsafe-block bound is 3.87% assuming 76 independent blocks. A simulated exact verifier cannot establish deployment safety.
+
+**Exploratory coverage result.** With old nearest held fixed, the [Q50 queue versus expected delivery](q50/crossover.json) gained 71 distinct correct directions, or +0.93 per block [0.66, 1.21]. It lost 20 total correct returns, −0.26 per block [−1.00, 0.43]. The queue reached more different events but sacrificed repeated successes. Keep the existing defaults. A fresh test should lock the receiver, vary only the purchase policy, and predeclare separate targets for distinct coverage and total correct delivery.
+
+### Audit and replay
+
+The [design](https://github.com/yubi-OS/yubiOS/commit/304d75f669e7813cdc00704ea1b85ac45b625396) and [fit](https://github.com/yubi-OS/yubiOS/commit/c209437ff1eab74f2db4f2ec6dea6acca213c0dd) preceded fresh acquisition. The [input, prediction and queue hashes](https://github.com/yubi-OS/yubiOS/commit/754082a9396e666e49044ac0bf71b07909060ee6) preceded the outcome join. CPU PyTorch independently reproduced 16 margins on all 20,520 synthetic query and return rows, with maximum difference 3.00 × 10⁻¹², identical decisions and all 380 purchase queues. The replay bundle contains raw vectors, texts, historical development matrices, frozen votes, maps, queues, receipts and prose attribution. Its SHA-256 is `72b1365296b164224bfaf5f54e51dfc0128c7ed7ae6cda8363515e75098f2448`. Use Python 3.12, NumPy 2.3.5, SciPy 1.17.0 and CPU PyTorch 2.9.1. Exact numerical hashes can depend on the BLAS build.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+export PYTHONPATH=tools/rbf-field
+python -m unittest test_q47 test_q48 test_q49 test_axis test_q50
+python tools/rbf-field/q50_replay.py ssm-q50-replay.zip --refit
+python tools/rbf-field/q50_crossover.py
+```
