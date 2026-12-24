@@ -68,10 +68,25 @@ def encode(x):
 
 
 def names():
-    first = (
-        "Aven Bero Cady Dena Erlo Farae Gavo Hina Ista Jaro Kevo Lyra Mael Nilo Orla Pano".split()
-    )
-    last = "bay cor dels fam gres hik jax koe lur mes".split()
+    first = [
+        "Aven",
+        "Bero",
+        "Cady",
+        "Dena",
+        "Erlo",
+        "Farae",
+        "Gavo",
+        "Hina",
+        "Ista",
+        "Jaro",
+        "Kevo",
+        "Lyra",
+        "Mael",
+        "Nilo",
+        "Orla",
+        "Pano",
+    ]
+    last = ["bay", "cor", "dels", "fam", "gres", "hik", "jax", "koe", "lur", "mes"]
     people = [x + y for x, y in product(first, last)]
     Random(49501).shuffle(people)
     return people
@@ -110,8 +125,10 @@ def rows(i):
 
 
 def prepare(root):
-    from order_data import VERBS, names as order_names
-    from q48_data import FAMILIES, names as prev_names
+    from order_data import VERBS
+    from order_data import names as order_names
+    from q48_data import FAMILIES
+    from q48_data import names as prev_names
     from q49_data import ACTIONS, roster
 
     old = (
