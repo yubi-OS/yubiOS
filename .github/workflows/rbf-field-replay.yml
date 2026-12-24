@@ -48,6 +48,7 @@ on:
       - 'papers/data/rbf-field/transport/**'
       - 'papers/data/rbf-field/integration/**'
       - 'papers/data/rbf-field/reconstruction/**'
+      - 'papers/data/rbf-field/symmetry/**'
       - 'papers/data/rbf-field/ASSETS.sha256'
       - 'papers/data/rbf-field/MATH.md'
       - 'papers/data/rbf-field/ratios-review/checkpoint/**'
@@ -439,6 +440,9 @@ jobs:
           /usr/bin/python3 tools/rbf-field/test-reconstruction.py
           (cd papers/data/rbf-field/reconstruction && sha256sum -c SHA256SUMS)
           /usr/bin/python3 tools/rbf-field/reconstruction_audit.py
+          (cd papers/data/rbf-field/symmetry && sha256sum -c SHA256SUMS)
+          /usr/bin/python3 tools/rbf-field/test-group.py
+          /usr/bin/python3 tools/rbf-field/group_audit.py
           node tools/rbf-field/penalized.mjs > "$RUNNER_TEMP/penalty.json"
           cmp "$RUNNER_TEMP/penalty.json" papers/data/rbf-field/reconstruction/penalty.json
           /usr/bin/python3 tools/rbf-field/integration_audit.py
