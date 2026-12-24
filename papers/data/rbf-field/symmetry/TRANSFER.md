@@ -1,0 +1,3 @@
+# Larger dictionary check
+
+After seeing 94/96 for the predeclared voice average, freeze the following replication before requesting new vectors. Use six further names and six further regular verbs, all 15 unordered pairs crossed with all verbs, both directions and both voices. No event shortlist. Hold out two further wrappers and score 12 events, including subjects who appear with more than one partner. The model receives all 360 neutral surfaces. Re-embed the finite receipt language. Report the same frozen mean, nearest, relative and unrestricted methods without calibration or refitting on either evaluation panel. Compare matched correct events and paired directions. Withhold the entire target orbit as a missing-answer control. All proposals remain unverified.

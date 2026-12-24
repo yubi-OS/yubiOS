@@ -201,11 +201,11 @@ def decode(logits, mode):
     return idx, voice, best
 
 
-def read(reader, x, bank, cases):
+def read(reader, x, bank, cases, mode="relative"):
     if len(cases) != len(bank):
         raise ValueError("manifest")
-    logits = reader.logits(x, bank)
-    ids, voices, confidence = decode(logits, "relative")
+    logits = reader.logits(x, bank, mode)
+    ids, voices, confidence = decode(logits, mode)
     result = []
     for code, voice, conf in zip(ids, voices, confidence, strict=True):
         if code < 0:
