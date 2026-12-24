@@ -83,6 +83,43 @@ class Checks(unittest.TestCase):
         self.assertFalse(swap["ordered"])
         self.assertNotEqual(order["moment"], swap["moment"])
 
+    def test_abstention(self):
+        from read_semantics import result
+        from grounded import fingerprint
+        from verified_packet import packet
+        from vector_codec import encode
+
+        x = np.ones(1024, dtype="<f4")
+        blob = x.tobytes()
+        for source in [blob, packet(x), encode(x[None])]:
+            r = result(source, experimental=lambda v: ["unverified"])
+            self.assertTrue(r["abstained"])
+            self.assertIsNone(r["statement"])
+            self.assertEqual(r["unverified_candidates"], ["unverified"])
+        e = dict(
+            source="known",
+            vector_sha256=fingerprint(x),
+            claims=[dict(variable="A", unit="m", value=-3)],
+        )
+        v = result(blob, e, experimental=lambda v: self.fail("generative overwrite"))
+        self.assertEqual(v["statement"], "A = -3 m.")
+        with self.assertRaises(ValueError):
+            result(blob * 2)
+
+    def test_gate(self):
+        from semantic_gate import decision
+
+        def arm(a, b, c=0):
+            return dict(
+                cards=dict(support=dict(supported=a, contradiction=c)),
+                new=dict(supported=b),
+            )
+
+        base = arm(1, 1)
+        for other in [arm(2, 1), arm(1, 2), arm(2, 2, 1)]:
+            self.assertFalse(decision(base, other)["qualifiesForFurtherStudy"])
+        self.assertTrue(decision(base, arm(2, 2))["qualifiesForFurtherStudy"])
+
     def test_ordered_loss(self):
         import importlib.util
 

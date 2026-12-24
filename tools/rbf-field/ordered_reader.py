@@ -29,6 +29,19 @@ def proposals(m, x, prev=None, width=4, limit=320, precision=True):
     if not 1 <= width <= 8 or not 1 <= limit <= 512:
         raise ValueError("generation budget")
     x = c.unit(x)
+    if prev is not None and any(z is None for z in prev):
+        if len(prev) != len(x):
+            raise ValueError("row count")
+        # Only rows with a valid previous text get correction memory.
+        valid = [i for i, r in enumerate(prev) if r is not None]
+        out = [[] for _ in x]
+        if valid:
+            rows = proposals(
+                m, x[valid], [prev[i] for i in valid], width, limit, precision
+            )
+            for i, r in zip(valid, rows, strict=True):
+                out[i] = r
+        return out
     out = []
     size = 64 // width
     for i in range(0, len(x), size):
