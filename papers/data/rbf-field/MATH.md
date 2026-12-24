@@ -148,7 +148,7 @@ Let $`p^\star`$ be the all-positive coverage row mapped through the same frame a
 Strict monotonicity gives the same optimizing action. The per-item ledger sums. In contrast,
 
 ```math
-\operatorname{MMD}^2(P,\delta_{p^\star})
+\mathrm{MMD}^2(P,\delta_{p^\star})
 =\frac{1}{n^2}\sum_{ij}k(x_i,x_j)-\frac2n\sum_i k(x_i,p^\star)+1 .
 ```
 
@@ -184,7 +184,7 @@ This is cosine to a kernel mean for $`k(q,q)=1`$. Normalization corrects for cla
 
 ### Q7. Scale and the Einstein gate
 
-Estimate dimension from $`N(\epsilon)\propto\epsilon^{-D}`$, walk dimension from $`\mathbb E[d(X_t,X_0)^2]\propto t^{2/d_w}`$ and spectral dimension from heat trace $`\operatorname{tr}(e^{-tL})\propto t^{-d_s/2}`$ in compatible windows. The proposed relation is $`d_s=2D/d_w`$. On the gasket, $`D=\log3/\log2`$, $`d_w=\log5/\log2`$ and $`d_s=2\log3/\log5`$. The embedding graphs lacked a defensible matched window. The family spectral-spread tail was 0.93. The eight raster runs gave two consistent, four inconsistent and two insufficient verdicts, all low confidence. [Graph controls](GRAPH-SCALING.md) · [Local image oracle](reciprocal/LOCAL-ORACLE.md)
+Estimate dimension from $`N(\epsilon)\propto\epsilon^{-D}`$, walk dimension from $`\mathbb E[d(X_t,X_0)^2]\propto t^{2/d_w}`$ and spectral dimension from heat trace $`\mathrm{tr}(e^{-tL})\propto t^{-d_s/2}`$ in compatible windows. The proposed relation is $`d_s=2D/d_w`$. On the gasket, $`D=\log3/\log2`$, $`d_w=\log5/\log2`$ and $`d_s=2\log3/\log5`$. The embedding graphs lacked a defensible matched window. The family spectral-spread tail was 0.93. The eight raster runs gave two consistent, four inconsistent and two insufficient verdicts, all low confidence. [Graph controls](GRAPH-SCALING.md) · [Local image oracle](reciprocal/LOCAL-ORACLE.md)
 
 ### Q8. Packing and nesting
 
@@ -215,7 +215,7 @@ The alignment term uses the predicted word distribution projected into a semanti
 For each test term <i>i</i>, average paired differences over seeds <i>s</i> before bootstrapping terms,
 
 ```math
-\delta_i=\operatorname{mean}_s\big[\cos(x_i,\hat x^{L}_{is})-\cos(x_i,\hat x^{N}_{is})\big].
+\delta_i=\mathrm{mean}_s\big[\cos(x_i,\hat x^{L}_{is})-\cos(x_i,\hat x^{N}_{is})\big].
 ```
 
 This keeps each source and matched initialization paired. Under three seeds and 254 terms, $`\bar\delta=0.00673`$ with 95% interval $`[-0.00018,0.01360]`$. A positive point estimate did not establish an advantage. [Ablation](DECODER-ABLATION.md)
@@ -268,15 +268,15 @@ where $`r_\pm`$ are the paired reference vectors. The dot product expands to the
 With three frozen references per side and $`\gamma=10`$, read
 
 ```math
-S(x)=\log_2\left(\frac{\operatorname{mean}_{r\in R_{B>A}} k_\gamma(x,r)}
-{\operatorname{mean}_{r\in R_{A>B}} k_\gamma(x,r)}\right).
+S(x)=\log_2\left(\frac{\mathrm{mean}_{r\in R_{B>A}} k_\gamma(x,r)}
+{\mathrm{mean}_{r\in R_{A>B}} k_\gamma(x,r)}\right).
 ```
 
 Exchanging the reference sets negates <i>S</i>. Independently expressing the swapped sentence need not negate it. Evaluate individual signs and complete swaps separately. The best returned path reached 5/6 signs and 2/3 complete swaps. The best-of-eight exact reference-label tail was 2/8. No generated text explicitly stated the comparison. [Signed experiment](reciprocal/REPORT.md) · [Scoring](../../../tools/rbf-field/signed-reciprocal.py)
 
 ### Q17. Turn a score into a review decision
 
-Compute Q6's normalized class score in each chart with $`\gamma=2/\operatorname{median}_{r<t}\lVert r-t\rVert^2`$. The native centroid uses cosine to the normalized class mean. Suggest a family only if both kernel winners and the centroid agree and the nearest native similarity reaches the frozen cutoff. Report coverage $`|\mathcal A|/|F|`$ and selective accuracy $`\sum_{i\in\mathcal A}1[\hat y_i=y_i]/|\mathcal A|`$ separately. Native and powered kernels reached 210 and 207 of 254. The rule suggested 238, including 196 correct and 42 wrong. [Applied review](applied/REPORT.md) · [Route](../../../tools/rbf-field/route.py)
+Compute Q6's normalized class score in each chart with $`\gamma=2/\mathrm{median}_{r<t}\lVert r-t\rVert^2`$. The native centroid uses cosine to the normalized class mean. Suggest a family only if both kernel winners and the centroid agree and the nearest native similarity reaches the frozen cutoff. Report coverage $`|\mathcal A|/|F|`$ and selective accuracy $`\sum_{i\in\mathcal A}1[\hat y_i=y_i]/|\mathcal A|`$ separately. Native and powered kernels reached 210 and 207 of 254. The rule suggested 238, including 196 correct and 42 wrong. [Applied review](applied/REPORT.md) · [Route](../../../tools/rbf-field/route.py)
 
 <a id="acquisition"></a>
 ## Acquisition
@@ -290,15 +290,15 @@ G=\sum_iS_i(L_i-N_i)=\text{repairs}-\text{harms}
 \le\sum_i(1-N_i)L_i.
 ```
 
-A shared correctness model used the margin, geometry and signed spectral contrasts, with prediction $`\operatorname{sigmoid}(\beta_0+\beta^\top z)`$ on standardized features. Even an oracle could repair only one of the 220 property-set cases by switching. The full rule made that repair but incurred ten harms. The ceiling is specific to these two frozen predictions. [Selection](selection/REPORT.md)
+A shared correctness model used the margin, geometry and signed spectral contrasts, with prediction $`\mathrm{sigmoid}(\beta_0+\beta^\top z)`$ on standardized features. Even an oracle could repair only one of the 220 property-set cases by switching. The full rule made that repair but incurred ten harms. The ceiling is specific to these two frozen predictions. [Selection](selection/REPORT.md)
 
 ### Q19. Convert residuals into a request queue
 
 For kernel <i>K</i> and predicted class <i>c</i>, define the cosine to its kernel mean
 
 ```math
-C_K(x,c)=\frac{\operatorname{mean}_{r\in R_c}K(x,r)}
-{\sqrt{K(x,x)\operatorname{mean}_{r,t\in R_c}K(r,t)}} .
+C_K(x,c)=\frac{\mathrm{mean}_{r\in R_c}K(x,r)}
+{\sqrt{K(x,x)\mathrm{mean}_{r,t\in R_c}K(r,t)}} .
 ```
 
 The implementation handles degenerate norms explicitly. Average $`1-C_K`$ across charts for geometric support and across five spectral kernels in both charts for spectral support. Rank the two residuals separately, then average the percentile ranks. For an acquired context vector <i>e</i>, fuse with $`U(U(x)+U(e))`$ when defined. Among 44 requests the native rule repaired nine and harmed two. Correct pairing did not outperform the shuffled-context control. [Acquisition](acquisition/REPORT.md) · [Residual code](../../../tools/rbf-field/acquisition.py)
@@ -421,7 +421,7 @@ Let <i>X</i> contain only the state available before buying field <i>j</i>. Writ
 ```math
 \begin{gathered}
 G=R-H,\qquad \Pr(Y=0\mid X,j)=1-R-H, \\
-\operatorname{Var}(Y\mid X,j)=R+H-(R-H)^2 .
+\mathrm{Var}(Y\mid X,j)=R+H-(R-H)^2 .
 \end{gathered}
 ```
 
@@ -447,7 +447,7 @@ for unit cost. This derivation also applies to finite answers. The algebra is ex
 
 ```math
 (\widehat R,\widehat H,\widehat P_0)
-=\operatorname{softmax}(\eta_R,\eta_H,0),\qquad
+=\mathrm{softmax}(\eta_R,\eta_H,0),\qquad
 \widehat G=\widehat R-\widehat H .
 ```
 
@@ -670,8 +670,8 @@ Let <i>p</i> denote Q30's class distribution just before the verified bit, <i>v<
 
 ```math
 \begin{gathered}
-\alpha=\operatorname{atan2}(\sqrt{u_b},\sqrt{u_a}), \\
-\beta=\operatorname{atan2}(\sqrt{v_b},\sqrt{v_a}),\qquad
+\alpha=\mathrm{atan2}(\sqrt{u_b},\sqrt{u_a}), \\
+\beta=\mathrm{atan2}(\sqrt{v_b},\sqrt{v_a}),\qquad
 \alpha\le\pi/4\le\beta .
 \end{gathered}
 ```
@@ -724,7 +724,7 @@ For unit reference matrix <i>X</i> and one-hot classes <i>Y</i> use $`R(x)=x^\to
 f_c=(\log p_{0c},10R_c,20M_c,\log n_c,L_{sc},L_{ac},B_c,dL_{sc},dL_{ac}).
 ```
 
-Fit $`q_\theta=\operatorname{softmax}_c(\theta^\top f_c)`$ by minimizing summed out-of-fold negative log likelihood plus $`5\|\theta\|^2/2`$. Refit the base quantities on the whole reference side. The supervised predictor affects planning and ranking, never the native vote. No class identifier from the evaluation side enters the features.
+Fit $`q_\theta=\mathrm{softmax}_c(\theta^\top f_c)`$ by minimizing summed out-of-fold negative log likelihood plus $`5\|\theta\|^2/2`$. Refit the base quantities on the whole reference side. The supervised predictor affects planning and ranking, never the native vote. No class identifier from the evaluation side enters the features.
 
 **What to buy.** Consider every fresh singleton and all pairs among the eight highest conditional mutual information fields. Use the current learned class weights and Q29 rates conditional on the full ledger. For branch <i>z</i> of question set <i>J</i> let $`P_c(z\mid H)`$ be the paired predictive likelihood. The branch menu <i>A</i><sub><i>z</i></sub> contains the current recorded classes and new winners after adding <i>z</i> to each of the empty, retained and full votes. Estimate gain per answer by
 
@@ -759,7 +759,7 @@ The 87 comprise 37 untouched recoverable errors, 24 below the minimum and 26 wit
 \begin{gathered}
 \Sigma=\frac{0.65}{n}\sum_i(z_i-\mu_{y_i})(z_i-\mu_{y_i})^\top \\
 \quad +
-0.35\,\operatorname{diag}\left(\max(0.04,\mu_j(1-\mu_j))\right).
+0.35\,\mathrm{diag}\left(\max(0.04,\mu_j(1-\mu_j))\right).
 \end{gathered}
 ```
 
@@ -816,7 +816,7 @@ For reference <i>r</i> let $`u_j=+1`$ when its bit agrees with the observed bit,
 The pair logits $`d_{ab}=w^\top f_{ab}`$ can disagree around a cycle. Least squares over the three edges minimizes $`\sum_{a<b}(d_{ab}-s_a+s_b)^2`$ subject to $`\sum_a s_a=0`$. The normal equations give $`3s_a=\sum_{b\ne a}d_{ab}`$. With $`z_a=(s_a+q_a-\bar q)/2`$, the induced distribution on the shortlist gives
 
 ```math
-D_{ab}=\log\frac{\operatorname{softmax}(z)_a}{\operatorname{softmax}(z)_b}=z_a-z_b .
+D_{ab}=\log\frac{\mathrm{softmax}(z)_a}{\mathrm{softmax}(z)_b}=z_a-z_b .
 ```
 
 This is a model log ratio with no calibration guarantee. Accept the highest <i>z</i> only with a replayable native witness. Otherwise retain Q33. Fix the original trio and take <i>D</i> for its first two groups. Withholding answer <i>j</i> measures $`D-D_{-j}`$. The mixed difference $`D-D_{-j}-D_{-l}+D_{-j,-l}`$ isolates nonadditivity. A joint sign reversal can occur even if this difference vanishes.
@@ -835,7 +835,7 @@ I_j=\mathbf1\{Y\notin A(H),\ Y\in A(H\cup\{(j,Z_j)\})\}.
 
 The sum of these indicators along a title's trajectory is at most one. Summing over the panel and adding the initially correct count yields its paid hindsight ceiling. Only the post-lock audit evaluates <i>I</i><sub><i>j</i></sub> with the true class.
 
-**Class and answer probabilities.** Take Q33's current top three <i>T</i> and their total mass <i>m</i>. Within <i>T</i>, set $`\pi_c=m\operatorname{softmax}(z)_c`$ using Q34's blended logits. Keep the remaining Q33 masses unchanged. In four reference-family folds fit $`r_{cj}=\sigma(w^\top f_{cj})`$ to predict a fresh positive answer conditional on group <i>c</i>. Use the observed reference class for training and each proposed competitor at inference. The penalized logistic objective adds $`5\|w\|^2/2`$.
+**Class and answer probabilities.** Take Q33's current top three <i>T</i> and their total mass <i>m</i>. Within <i>T</i>, set $`\pi_c=m\mathrm{softmax}(z)_c`$ using Q34's blended logits. Keep the remaining Q33 masses unchanged. In four reference-family folds fit $`r_{cj}=\sigma(w^\top f_{cj})`$ to predict a fresh positive answer conditional on group <i>c</i>. Use the observed reference class for training and each proposed competitor at inference. The penalized logistic objective adds $`5\|w\|^2/2`$.
 
 The features are an intercept, an activity flag, global and class logits, the paired conditional logit shift, a title-neighbor logit, its history adjustment and a class-restricted neighbor logit. For reference title <i>i</i> of cosine <i>s</i><sub><i>i</i></sub> to the query, use weights
 
@@ -964,7 +964,7 @@ T_{il}=\frac{q\mathbf1\{a_i=a_l\}-1}{q-1}\left(1+\tfrac12 A_{il,-j}\right).
 
 Maximize the mean of <i>T</i> within the same major group minus its mean across different major groups. Keep the earliest candidate within numerical tolerance $`10^{-12}`$ of the running best. The first factor is a centered simplex contrast under a uniform alphabet. Its product with the other-field agreement averages degree-two interactions. This is a supervised alignment criterion. It does not decompose an empirical Gram matrix into eigenfunctions. The four-bin control fixes <i>q</i> = 4 during selection. The ordinary quartile controls also fix $`w=(1,1)`$.
 
-Under independent uniform bins the first factor has mean zero and variance $`1/(q-1)`$. Thus score scales can differ across resolutions. The separate sensitivity calculation divides the difference of means by $`\sqrt{\max(10^{-12},\operatorname{Var}_{il} T)}`$ across all eligible reference pairs. It has no effect on the frozen model.
+Under independent uniform bins the first factor has mean zero and variance $`1/(q-1)`$. Thus score scales can differ across resolutions. The separate sensitivity calculation divides the difference of means by $`\sqrt{\max(10^{-12},\mathrm{Var}_{il} T)}`$ across all eligible reference pairs. It has no effect on the frozen model.
 
 **Distance.** Use twice the Importance mismatch plus the Level mismatch for the fixed control. Continuous ratings use squared Euclidean distance in (<i>x</i>, <i>z</i>) plus one for different Level statuses. Encode absent Level by standardized zero and distinguish missing, unpaid and observed. For discrete projections compare bins by mismatch, or for ordinary quartiles also test $`d=|a_i-a_l|`$ and Lee distance $`\min(d,4-d)`$. Lee identifies opposite ends of the ordering as neighbors. Its four states have Gray codes 00, 01, 11, 10 with identical Hamming distances. When both Level statuses match and are incomplete, use Importance quartiles. Different statuses incur the maximum discrete distance. For fixed thresholds, the two incomplete statuses are separate Level categories.
 
@@ -1036,7 +1036,7 @@ For each of two candidate sentences, subtract its average score under the other 
 
 The larger score wins unless the absolute difference is at most $`10^{-7}`$. The centered rule uses the panel to estimate the language preference. It is an offline diagnostic. A copy slot can preserve two distinct out-of-vocabulary names even when their token sequences coincide under the scorer. In that case the scorer cannot distinguish a pure role swap. D and E chose 13 and 14 correct relations on the Q14 panel, with three ties each.
 
-For verified evidence <i>v</i>, constrain the output to the licensed clauses $`\mathcal L(v)`$. The reader abstains when the relation is missing. A singleton fixes the answer for every score function. For amounts $`a,b>0`$ represented as rationals, store $`b/a`$ and $`s=\operatorname{sgn}(b-a)`$, then choose between equivalent statements. Both readers preserved 24/24 licensed propositions. An inverted selector made both wrong on all 24. The guarantee is conditional on correct evidence and correct templates.
+For verified evidence <i>v</i>, constrain the output to the licensed clauses $`\mathcal L(v)`$. The reader abstains when the relation is missing. A singleton fixes the answer for every score function. For amounts $`a,b>0`$ represented as rationals, store $`b/a`$ and $`s=\mathrm{sgn}(b-a)`$, then choose between equivalent statements. Both readers preserved 24/24 licensed propositions. An inverted selector made both wrong on all 24. The guarantee is conditional on correct evidence and correct templates.
 
 Let $`T_x(a,b)`$ be the selected statement, <i>F</i> its BGE-M3 return in the chosen chart and <i>L</i> the Q16 signed log mass with three frozen anchors per side. Define
 
@@ -1117,7 +1117,7 @@ The priced reader stops when no ratio $`G_j/C_j`$ exceeds .05. The fixed-budget 
 For any group <i>t</i> define the minimum paid witness size
 
 ```math
-d_t(H)=\min_{S\subseteq H}\{|S|:\operatorname{vote}(x,S)=t\},\qquad \min\varnothing=\infty.
+d_t(H)=\min_{S\subseteq H}\{|S|:\mathrm{vote}(x,S)=t\},\qquad \min\varnothing=\infty.
 ```
 
 Preserve purchase order. Enumerate choices within each disjoint block. For each rival, add the maximum remaining log odds per block to the current margin. A negative optimistic bound against any rival prunes that branch. Replay the actual vote to resolve ties. Infinity excludes a group only under this vote and paid history. The retrospective witness can use information unavailable before purchase.
@@ -1337,7 +1337,7 @@ Under the Gaussian observation model of Q43, $`\partial_y m=sC`$ and the log-pre
 
 ### Codec and reconstruction
 
-For integer grid $`q=\operatorname{round}(2^b x)`$, a Givens step uses three shears $`x\gets x+R(ay)`$, $`y\gets y+R(cx)`$, $`x\gets x+R(ay)`$ with $`a=-\tan(\theta/2)`$ and $`c=\sin\theta`$. Store fixed-point multipliers and invert in reverse order by subtraction using the identical rounding map. This recovers grid integers even with approximate rotations. Rotate the pole first, center its coefficient and fit local PCA blocks to avoid a dense rotation table. A reversible sum/difference butterfly has $`d=a-b`$, $`s=b+\lfloor d/2\rfloor`$, $`b=s-\lfloor d/2\rfloor`$. The DCT belongs on ordered samples such as the log-precision trajectory. Arbitrary embedding indices lack a spatial frequency order.
+For integer grid $`q=\mathrm{round}(2^b x)`$, a Givens step uses three shears $`x\gets x+R(ay)`$, $`y\gets y+R(cx)`$, $`x\gets x+R(ay)`$ with $`a=-\tan(\theta/2)`$ and $`c=\sin\theta`$. Store fixed-point multipliers and invert in reverse order by subtraction using the identical rounding map. This recovers grid integers even with approximate rotations. Rotate the pole first, center its coefficient and fit local PCA blocks to avoid a dense rotation table. A reversible sum/difference butterfly has $`d=a-b`$, $`s=b+\lfloor d/2\rfloor`$, $`b=s-\lfloor d/2\rfloor`$. The DCT belongs on ordered samples such as the log-precision trajectory. Arbitrary embedding indices lack a spatial frequency order.
 
 The high-rate variance proxy is $`(2D)^{-1}\sum_i\log_2[(\sigma_i^2+1)/(\lambda_i+1)]`$ with variances in integer units before and after lifting. The floor matters when centered reference rank is at most 403. Report actual entropy-coded bytes plus the model separately. Preserve float bit patterns in a separate byte-plane stream. For lossy vectors, allocate by rank of between/within variance with an additional $`\lceil\log_2 s\rceil`$ bits. For unit references each log weight changes by at most $`s\|\hat x-x\|`$, so margins below twice this bound can be at risk. Changing the reference bank or fitting a new lens requires new bounds.
 
@@ -1532,11 +1532,11 @@ P=\frac{VJ}{\sqrt{V^2+J^2+10^{-12}}}
 
 has character $`V\cdot RV=R`$. Swapping voice addresses negates both factors, while swapping roles negates only <i>J</i>. All four powers agree under either permutation. Directional readout uses (<i>M</i>, <i>R</i>, <i>P</i>) or $`(M,-R,-P)`$. Removing both odd coordinates forces an exact tie. With <i>M</i> and <i>R</i> at unit weight, $`M\pm R`$ is precisely the two-voice mean. The phase here is a real sign. Reindexing a dictionary is an exact group action. Re-embedding a paraphrase is an empirical test.
 
-For the separate anchor control, center on the neutral reference mean and use the unit vector along the average active minus passive contrast. Write <i>g</i>(<i>z</i>) for its centered projection. Replace <i>P</i> by $`\operatorname{sgn}(g(x))\operatorname{sgn}(V(g(k)))J`$, where the second sign uses all four key projections. This still has the right character. The axis assigned the passive sign to every challenge query, exposing the failure of this simple grammar estimate outside the reference contexts.
+For the separate anchor control, center on the neutral reference mean and use the unit vector along the average active minus passive contrast. Write <i>g</i>(<i>z</i>) for its centered projection. Replace <i>P</i> by $`\mathrm{sgn}(g(x))\mathrm{sgn}(V(g(k)))J`$, where the second sign uses all four key projections. This still has the right character. The axis assigned the passive sign to every challenge query, exposing the failure of this simple grammar estimate outside the reference contexts.
 
 ### Reciprocal frame and repeated lifts
 
-With fixed unit pole <i>p</i>, $`h=p^\top x`$ and radius $`r^2=(1-h)/(1+h)`$, choose $`Q=1/\operatorname{mean}_{\rm ref}(r^2)`$, the square of the previous lens scale. This <i>Q</i> is a fitted real scale. The reciprocal map sends <i>r</i> to $`1/(Qr)`$ and reflects $`\log(\sqrt Q r)`$ about zero. Preserving the tangent direction gives
+With fixed unit pole <i>p</i>, $`h=p^\top x`$ and radius $`r^2=(1-h)/(1+h)`$, choose $`Q=1/\mathrm{mean}_{\rm ref}(r^2)`$, the square of the previous lens scale. This <i>Q</i> is a fitted real scale. The reciprocal map sends <i>r</i> to $`1/(Qr)`$ and reflects $`\log(\sqrt Q r)`$ about zero. Preserving the tangent direction gives
 
 ```math
 I_Q(x)=\frac{2Q(x-hp)+[Q^2(1-h)-(1+h)]p}{Q^2(1-h)+(1+h)}.
@@ -1731,7 +1731,7 @@ The family contains a constant, the nearest event without direction and four dir
 With energy $`\epsilon_i=-x^\top k_i`$ and $`p_\beta(i)\propto\exp(-\beta\epsilon_i)`$,
 
 ```math
-C(\beta)=\beta^2\operatorname{Var}_{p_\beta}(\epsilon)
+C(\beta)=\beta^2\mathrm{Var}_{p_\beta}(\epsilon)
 =-\beta^2\frac{d\mathbb E_{p_\beta}[\epsilon]}{d\beta}.
 ```
 
@@ -2101,7 +2101,7 @@ In one frozen affine frame let <i>d</i> be a nonzero displacement. The line thro
 ```math
 \begin{gathered}
 r=\lVert d\rVert,\qquad P=\frac{dd^\top}{r^2},\qquad
-\sigma_q=\operatorname{sign}(q^\top d),\\
+\sigma_q=\mathrm{sign}(q^\top d),\\
 a_q=q^\top Pq,\qquad
 d=r\,\sigma_q\,\frac{Pq}{\sqrt{a_q}}\quad(a_q>0).
 \end{gathered}
