@@ -1,0 +1,595 @@
+{
+  "metrics": {
+    "nearest": {
+      "correct": 92,
+      "covered": 96,
+      "pair": 96,
+      "predicate": 96,
+      "event": 96,
+      "reversed": 4,
+      "byFrame": [
+        48,
+        44
+      ],
+      "byVoice": [
+        44,
+        48
+      ],
+      "bothOrders": 44,
+      "bothVoices": 44,
+      "allEight": 8,
+      "jointVoice": 82
+    },
+    "mean": {
+      "correct": 94,
+      "covered": 96,
+      "pair": 96,
+      "predicate": 96,
+      "event": 96,
+      "reversed": 2,
+      "byFrame": [
+        47,
+        47
+      ],
+      "byVoice": [
+        48,
+        46
+      ],
+      "bothOrders": 46,
+      "bothVoices": 46,
+      "allEight": 11,
+      "jointVoice": 48
+    },
+    "plain": {
+      "correct": 49,
+      "covered": 96,
+      "pair": 95,
+      "predicate": 85,
+      "event": 85,
+      "reversed": 36,
+      "byFrame": [
+        26,
+        23
+      ],
+      "byVoice": [
+        24,
+        25
+      ],
+      "bothOrders": 5,
+      "bothVoices": 23,
+      "allEight": 0,
+      "jointVoice": 33
+    },
+    "relative": {
+      "correct": 71,
+      "covered": 96,
+      "pair": 96,
+      "predicate": 84,
+      "event": 84,
+      "reversed": 13,
+      "byFrame": [
+        35,
+        36
+      ],
+      "byVoice": [
+        33,
+        38
+      ],
+      "bothOrders": 29,
+      "bothVoices": 32,
+      "allEight": 5,
+      "jointVoice": 54
+    },
+    "noRole": {
+      "correct": 54,
+      "covered": 96,
+      "pair": 96,
+      "predicate": 87,
+      "event": 87,
+      "reversed": 33,
+      "byFrame": [
+        27,
+        27
+      ],
+      "byVoice": [
+        17,
+        37
+      ],
+      "bothOrders": 19,
+      "bothVoices": 15,
+      "allEight": 1,
+      "jointVoice": 48
+    },
+    "noPhase": {
+      "correct": 72,
+      "covered": 96,
+      "pair": 96,
+      "predicate": 84,
+      "event": 84,
+      "reversed": 12,
+      "byFrame": [
+        36,
+        36
+      ],
+      "byVoice": [
+        33,
+        39
+      ],
+      "bothOrders": 30,
+      "bothVoices": 32,
+      "allEight": 5,
+      "jointVoice": 55
+    },
+    "noRotary": {
+      "correct": 70,
+      "covered": 96,
+      "pair": 96,
+      "predicate": 83,
+      "event": 83,
+      "reversed": 13,
+      "byFrame": [
+        35,
+        35
+      ],
+      "byVoice": [
+        33,
+        37
+      ],
+      "bothOrders": 29,
+      "bothVoices": 31,
+      "allEight": 5,
+      "jointVoice": 53
+    },
+    "onlyEven": {
+      "correct": 0,
+      "covered": 0,
+      "pair": 0,
+      "predicate": 0,
+      "event": 0,
+      "reversed": 0,
+      "byFrame": [
+        0,
+        0
+      ],
+      "byVoice": [
+        0,
+        0
+      ],
+      "bothOrders": 0,
+      "bothVoices": 0,
+      "allEight": 0,
+      "jointVoice": 0
+    },
+    "noVoice": {
+      "correct": 78,
+      "covered": 96,
+      "pair": 96,
+      "predicate": 85,
+      "event": 85,
+      "reversed": 7,
+      "byFrame": [
+        37,
+        41
+      ],
+      "byVoice": [
+        39,
+        39
+      ],
+      "bothOrders": 36,
+      "bothVoices": 37,
+      "allEight": 6,
+      "jointVoice": 61
+    },
+    "noInteraction": {
+      "correct": 76,
+      "covered": 96,
+      "pair": 96,
+      "predicate": 83,
+      "event": 83,
+      "reversed": 7,
+      "byFrame": [
+        37,
+        39
+      ],
+      "byVoice": [
+        38,
+        38
+      ],
+      "bothOrders": 34,
+      "bothVoices": 35,
+      "allEight": 6,
+      "jointVoice": 51
+    },
+    "noBias": {
+      "correct": 78,
+      "covered": 96,
+      "pair": 96,
+      "predicate": 85,
+      "event": 85,
+      "reversed": 7,
+      "byFrame": [
+        37,
+        41
+      ],
+      "byVoice": [
+        39,
+        39
+      ],
+      "bothOrders": 36,
+      "bothVoices": 37,
+      "allEight": 6,
+      "jointVoice": 61
+    },
+    "noStability": {
+      "correct": 69,
+      "covered": 96,
+      "pair": 96,
+      "predicate": 82,
+      "event": 82,
+      "reversed": 13,
+      "byFrame": [
+        34,
+        35
+      ],
+      "byVoice": [
+        31,
+        38
+      ],
+      "bothOrders": 27,
+      "bothVoices": 30,
+      "allEight": 4,
+      "jointVoice": 52
+    },
+    "noSeparation": {
+      "correct": 75,
+      "covered": 96,
+      "pair": 96,
+      "predicate": 83,
+      "event": 83,
+      "reversed": 8,
+      "byFrame": [
+        35,
+        40
+      ],
+      "byVoice": [
+        37,
+        38
+      ],
+      "bothOrders": 33,
+      "bothVoices": 35,
+      "allEight": 6,
+      "jointVoice": 54
+    },
+    "shuffled": {
+      "correct": 48,
+      "covered": 96,
+      "pair": 95,
+      "predicate": 84,
+      "event": 84,
+      "reversed": 36,
+      "byFrame": [
+        23,
+        25
+      ],
+      "byVoice": [
+        30,
+        18
+      ],
+      "bothOrders": 8,
+      "bothVoices": 14,
+      "allEight": 0,
+      "jointVoice": 29
+    },
+    "relativeReturn": {
+      "correct": 64,
+      "covered": 96,
+      "pair": 96,
+      "predicate": 84,
+      "event": 84,
+      "reversed": 20,
+      "byFrame": [
+        32,
+        32
+      ],
+      "byVoice": [
+        27,
+        37
+      ],
+      "bothOrders": 23,
+      "bothVoices": 25,
+      "allEight": 2
+    },
+    "Q39EReturn": {
+      "correct": 1,
+      "covered": 96,
+      "pair": 7,
+      "predicate": 15,
+      "event": 4,
+      "reversed": 3,
+      "byFrame": [
+        1,
+        0
+      ],
+      "byVoice": [
+        0,
+        1
+      ],
+      "bothOrders": 0,
+      "bothVoices": 0,
+      "allEight": 0
+    },
+    "bridgeReturn": {
+      "correct": 8,
+      "covered": 96,
+      "pair": 22,
+      "predicate": 29,
+      "event": 14,
+      "reversed": 6,
+      "byFrame": [
+        3,
+        5
+      ],
+      "byVoice": [
+        2,
+        6
+      ],
+      "bothOrders": 1,
+      "bothVoices": 1,
+      "allEight": 0
+    }
+  },
+  "text": {
+    "Q39E": {
+      "bothNames": 0,
+      "predicate": 0,
+      "supported": 0,
+      "reverse": 0
+    },
+    "bridge": {
+      "bothNames": 0,
+      "predicate": 4,
+      "supported": 0,
+      "reverse": 0
+    },
+    "anyBeam": {
+      "bothNames": 0,
+      "predicate": 4,
+      "supported": 0,
+      "reverse": 0
+    },
+    "relative": {
+      "bothNames": 96,
+      "predicate": 84,
+      "supported": 71,
+      "reverse": 13
+    }
+  },
+  "relativeMinus": {
+    "nearest": {
+      "wins": 2,
+      "losses": 23,
+      "difference": -0.21875,
+      "event95": [
+        -0.3958333333333333,
+        -0.0625
+      ],
+      "pair95": [
+        -0.3958333333333333,
+        -0.052083333333333336
+      ]
+    },
+    "mean": {
+      "wins": 1,
+      "losses": 24,
+      "difference": -0.23958333333333334,
+      "event95": [
+        -0.4166666666666667,
+        -0.09375
+      ],
+      "pair95": [
+        -0.4375,
+        -0.08333333333333333
+      ]
+    },
+    "plain": {
+      "wins": 30,
+      "losses": 8,
+      "difference": 0.22916666666666666,
+      "event95": [
+        0.09375,
+        0.3645833333333333
+      ],
+      "pair95": [
+        0.07291666666666667,
+        0.3854166666666667
+      ]
+    },
+    "noRole": {
+      "wins": 19,
+      "losses": 2,
+      "difference": 0.17708333333333334,
+      "event95": [
+        0.08333333333333333,
+        0.2708333333333333
+      ],
+      "pair95": [
+        0.11458333333333333,
+        0.2604166666666667
+      ]
+    },
+    "noPhase": {
+      "wins": 0,
+      "losses": 1,
+      "difference": -0.010416666666666666,
+      "event95": [
+        -0.03125,
+        0.0
+      ],
+      "pair95": [
+        -0.03125,
+        0.0
+      ]
+    },
+    "noRotary": {
+      "wins": 1,
+      "losses": 0,
+      "difference": 0.010416666666666666,
+      "event95": [
+        0.0,
+        0.03125
+      ],
+      "pair95": [
+        0.0,
+        0.03125
+      ]
+    },
+    "onlyEven": {
+      "wins": 71,
+      "losses": 0,
+      "difference": 0.7395833333333334,
+      "event95": [
+        0.5520833333333334,
+        0.8958333333333334
+      ],
+      "pair95": [
+        0.5416666666666666,
+        0.9166666666666666
+      ]
+    },
+    "noVoice": {
+      "wins": 5,
+      "losses": 12,
+      "difference": -0.07291666666666667,
+      "event95": [
+        -0.15625,
+        0.010416666666666666
+      ],
+      "pair95": [
+        -0.13541666666666666,
+        -0.010416666666666666
+      ]
+    },
+    "noInteraction": {
+      "wins": 6,
+      "losses": 11,
+      "difference": -0.052083333333333336,
+      "event95": [
+        -0.14583333333333334,
+        0.03125
+      ],
+      "pair95": [
+        -0.125,
+        0.020833333333333332
+      ]
+    },
+    "noBias": {
+      "wins": 5,
+      "losses": 12,
+      "difference": -0.07291666666666667,
+      "event95": [
+        -0.15625,
+        0.010416666666666666
+      ],
+      "pair95": [
+        -0.13541666666666666,
+        -0.010416666666666666
+      ]
+    },
+    "noStability": {
+      "wins": 2,
+      "losses": 0,
+      "difference": 0.020833333333333332,
+      "event95": [
+        0.0,
+        0.0625
+      ],
+      "pair95": [
+        0.0,
+        0.0625
+      ]
+    },
+    "noSeparation": {
+      "wins": 3,
+      "losses": 7,
+      "difference": -0.041666666666666664,
+      "event95": [
+        -0.125,
+        0.03125
+      ],
+      "pair95": [
+        -0.11458333333333333,
+        0.041666666666666664
+      ]
+    },
+    "shuffled": {
+      "wins": 35,
+      "losses": 12,
+      "difference": 0.23958333333333334,
+      "event95": [
+        0.10416666666666667,
+        0.3645833333333333
+      ],
+      "pair95": [
+        0.11458333333333333,
+        0.3541666666666667
+      ]
+    },
+    "relativeReturn": {
+      "wins": 8,
+      "losses": 1,
+      "difference": 0.07291666666666667,
+      "event95": [
+        0.020833333333333332,
+        0.13541666666666666
+      ],
+      "pair95": [
+        0.020833333333333332,
+        0.13541666666666666
+      ]
+    },
+    "Q39EReturn": {
+      "wins": 70,
+      "losses": 0,
+      "difference": 0.7291666666666666,
+      "event95": [
+        0.5520833333333334,
+        0.8854166666666666
+      ],
+      "pair95": [
+        0.53125,
+        0.8958333333333334
+      ]
+    },
+    "bridgeReturn": {
+      "wins": 66,
+      "losses": 3,
+      "difference": 0.65625,
+      "event95": [
+        0.4479166666666667,
+        0.8229166666666666
+      ],
+      "pair95": [
+        0.4375,
+        0.84375
+      ]
+    }
+  },
+  "exploratoryMass": {
+    "0.9": {
+      "covered": 1,
+      "correct": 1
+    },
+    "0.95": {
+      "covered": 1,
+      "correct": 1
+    },
+    "0.99": {
+      "covered": 0,
+      "correct": 0
+    }
+  },
+  "slotControl": {
+    "maxLogitDelta": 2.288818359375e-05,
+    "changed": 0
+  }
+}
