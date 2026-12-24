@@ -13,3 +13,4 @@ enable gdm.service
 enable yubiOS-rollback-check.service
 enable yubiOS-boot-health.service
 enable yubiOS-bootcount-finalize.service
+enable yubiOS-ima-etc-clean.service

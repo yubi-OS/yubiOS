@@ -397,9 +397,15 @@ sign_and_verify_pe() {
 # Owner-enrolled (db.crt present): sign the unsigned CA-patched copy with PIV slot 9a unless the
 # ESP copy already verifies against db.crt. Not enrolled: copy the CI-signed driver if missing.
 # --from-signed-esp (called by enroll-sb.sh resign, which already signed the drivers): copy only.
+# OMN-212: YUBIOS_FORCE_DRIVER_SYNC=1 re-signs even when the ESP copy already verifies. An
+# owner-signed driver from the booted build verifies too, but it carries the booted build's IMA
+# CA. yubiOS-upgrade upgrade/rollback sets it together with YUBIOS_IMA_DIR (and
+# YUBIOS_SDBOOT_DRIVERS_DIR) pointing into the target deployment's read-only root, so the ESP
+# gets the CA of the deployment that boots next.
 sync_sdboot_drivers_to_esp() {
   local src_dir="${YUBIOS_SDBOOT_DRIVERS_DIR:-/usr/lib/systemd/boot/efi/drivers}"
   local ima_dir="${YUBIOS_IMA_DIR:-/usr/lib/yubiOS/ima}"
+  local force="${YUBIOS_FORCE_DRIVER_SYNC:-0}"
   local f name dst tmp
   [ -d "$src_dir" ] || return 0
   mkdir -p "$ESP/EFI/systemd/drivers"
@@ -408,7 +414,7 @@ sync_sdboot_drivers_to_esp() {
     name="$(basename "$f")"
     dst="$ESP/EFI/systemd/drivers/$name"
     if [ "$FROM_SIGNED_ESP" != "1" ] && [ -f "$KEYDIR/db.crt" ] && [ -f "$ima_dir/$name.patched" ]; then
-      if [ -f "$dst" ] && owner_verifies "$dst"; then
+      if [ "$force" != 1 ] && [ -f "$dst" ] && owner_verifies "$dst"; then
         continue
       fi
       tmp="$(mktemp "$KEYDIR/signed-drv-XXXXXX.efi")"
@@ -416,6 +422,9 @@ sync_sdboot_drivers_to_esp() {
       if sign_and_verify_pe "$tmp" >/dev/null; then
         mv -f "$tmp" "$dst"
         yubiOS_log "Signed systemd-boot driver $name onto $dst"
+        if [ "$force" = 1 ]; then
+          yubiOS_milestone "IMA_DRIVER_SYNCED name=$name src=$ima_dir/$name.patched"
+        fi
       else
         rm -f "$tmp"
         yubiOS_log "Could not sign systemd-boot driver $name; leaving $dst unchanged" >&2

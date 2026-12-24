@@ -280,7 +280,7 @@ RUN mkdir -p /etc/ssh/sshd_config.d && \
 
 # ── Permissions for enrollment and first-boot scripts + staged Secure Boot keys ──
 RUN chmod +x /usr/lib/yubiOS/*.sh /usr/lib/yubiOS/chipsec/*.sh /usr/lib/yubiOS/uki/*.sh /usr/lib/yubiOS/uki/*.py /usr/lib/kernel/install.d/*.install \
-      /usr/lib/yubiOS/ima/stage-ima-policy.sh /usr/lib/dracut/modules.d/99yubios-ima/*.sh && \
+      /usr/lib/yubiOS/ima/stage-ima-policy.sh /usr/lib/yubiOS/ima/clear-live-ima-xattr.sh /usr/lib/dracut/modules.d/99yubios-ima/*.sh && \
     mkdir -p /etc/kernel/install.d /etc/ostree /usr/lib/yubiOS/secureboot /boot/EFI/yubiOS/secureboot /boot/EFI/yubiOS/keys && \
     printf '#include <time.h>\ntime_t time(time_t *t){time_t v=1767225600;if(t)*t=v;return v;}\n' > /tmp/faketime_sb.c && \
     gcc -shared -fPIC -O2 /tmp/faketime_sb.c -o /usr/lib/yubiOS/uki/libfaketime_sb.so && \
@@ -403,6 +403,8 @@ RUN systemctl preset-all && \
     ln -sf ../yubiOS-rotpk-preflight.service /usr/lib/systemd/system/multi-user.target.wants/yubiOS-rotpk-preflight.service && \
     ln -sf ../yubiOS-boot-health.service /usr/lib/systemd/system/multi-user.target.wants/yubiOS-boot-health.service && \
     ln -sf ../yubiOS-bootcount-finalize.service /usr/lib/systemd/system/multi-user.target.wants/yubiOS-bootcount-finalize.service && \
+    mkdir -p /usr/lib/systemd/system/sysinit.target.wants && \
+    ln -sf ../yubiOS-ima-etc-clean.service /usr/lib/systemd/system/sysinit.target.wants/yubiOS-ima-etc-clean.service && \
     mkdir -p /usr/lib/systemd/user/default.target.wants && \
     ln -sf ../yubiOS-ssh-stub-import.service /usr/lib/systemd/user/default.target.wants/yubiOS-ssh-stub-import.service && \
     rm -f /etc/systemd/system/yubios-uki-install.service && \
@@ -454,6 +456,10 @@ RUN test -x /usr/lib/yubiOS/boot-health.sh && \
     test -L /usr/bin/yubiOS-bootcount-finalize && \
     test -L /usr/lib/systemd/system/multi-user.target.wants/yubiOS-boot-health.service && \
     test -L /usr/lib/systemd/system/multi-user.target.wants/yubiOS-bootcount-finalize.service && \
+    test -x /usr/lib/yubiOS/ima/clear-live-ima-xattr.sh && \
+    test -L /usr/lib/systemd/system/sysinit.target.wants/yubiOS-ima-etc-clean.service && \
+    grep -qx 'ExecStart=/usr/lib/yubiOS/ima/clear-live-ima-xattr.sh' /usr/lib/systemd/system/yubiOS-ima-etc-clean.service && \
+    ! grep -Eq '^(Before|After|Requires|Wants|RequiredBy|WantedBy)=.*(gdm|display-manager)' /usr/lib/systemd/system/yubiOS-ima-etc-clean.service && \
     grep -qx 'Environment=SYSTEMD_ESP_PATH=/run/yubiOS/efi' /usr/lib/systemd/system/systemd-bless-boot.service.d/yubiOS-esp.conf && \
     grep -qx 'RuntimeWatchdogSec=30s' /usr/lib/systemd/system.conf.d/yubiOS-watchdog.conf && \
     grep -Fq '"panic=10",' /usr/lib/bootc/kargs.d/50-yubiOS.toml && \

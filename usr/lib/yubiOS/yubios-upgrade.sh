@@ -41,6 +41,14 @@
 # PTA (x86_64, QEMU, old firmware) nothing changes.
 # ADR-039: the ESP is the vfat p1 at /run/yubiOS/efi (YUBIOS_ESP_DIR / ESP_DIR /
 # YUBIOS_ESP override it); bootc stages BLS entries in loader/entries.staged/.
+# OMN-212: before every bootc upgrade / switch / rollback, /etc/ima/ima-policy is
+# swapped for a fresh inode without the boot-time 265-byte security.ima
+# (ima/clear-live-ima-xattr.sh): bootc's /etc merge reads xattrs into a 128-byte
+# buffer and aborts on ERANGE. After staging (upgrade) or before switching
+# (rollback), the target deployment's root is opened read-only (ostree deploy dir,
+# or its composefs image mounted from /sysroot/composefs/images/<digest> with
+# fs-verity required) so the owner re-signs that deployment's yubios-ima-mokvar
+# driver (its IMA CA) onto the ESP, and deployment_svn reads its os-release.
 set -euo pipefail
 # shellcheck source=usr/lib/yubiOS/lib.sh
 source "${YUBIOS_LIB_SH:-/usr/lib/yubiOS/lib.sh}"
@@ -67,6 +75,10 @@ ROLLBACK_COUNTER="${YUBIOS_ROLLBACK_COUNTER:-/usr/lib/yubiOS/rollback-counter.sh
 [[ -x "$ROLLBACK_COUNTER" ]] || ROLLBACK_COUNTER="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/rollback-counter.sh"
 PTA_HELPER="${YUBIOS_TEE_PTA_HELPER:-$(dirname "$ROLLBACK_COUNTER")/tee-rollback-pta.py}"
 DEPLOY_ROOTS="${YUBIOS_DEPLOY_ROOTS:-/sysroot/ostree/deploy/default/deploy /ostree/deploy/default/deploy}"
+COMPOSEFS_REPO="${YUBIOS_COMPOSEFS_REPO:-/sysroot/composefs}"
+DEPLOY_MNT_BASE="${YUBIOS_RUN_DIR:-/run/yubiOS}"
+IMA_ETC_CLEAN="${YUBIOS_IMA_ETC_CLEAN_SH:-/usr/lib/yubiOS/ima/clear-live-ima-xattr.sh}"
+[[ -x "$IMA_ETC_CLEAN" ]] || IMA_ETC_CLEAN="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/ima/clear-live-ima-xattr.sh"
 OPT_IMAGE=""
 OPT_CHANNEL=""
 
@@ -283,20 +295,114 @@ image_svn_label() {
   return 0
 }
 
-# YUBIOS_SVN of the deployment for digest $1, from its /usr/lib/os-release when
-# a deployment root carries one (empty when not found).
-deployment_svn() {
-  local d="$1" root f v
-  [[ -n "$d" && "$d" != none && "$d" != unknown ]] || return 0
+# OMN-212: swap /etc/ima/ima-policy for a fresh inode without security.ima before
+# bootc walks /etc. Fails closed: bootc would abort with ERANGE anyway.
+# $1 = strict (upgrade / switch: stop before bootc) or warn (rollback: never block it).
+clear_etc_ima_xattr_for_merge() {
+  local mode="${1:-strict}"
+  [[ -x "$IMA_ETC_CLEAN" ]] || { yubiOS_warn "IMA /etc helper missing ($IMA_ETC_CLEAN); bootc may fail with ERANGE"; return 0; }
+  "$IMA_ETC_CLEAN" && return 0
+  [[ "$mode" == strict ]] && yubiOS_die "Could not clear security.ima on /etc/ima/ima-policy; bootc's /etc merge would fail with ERANGE (os error 34). Nothing was staged."
+  yubiOS_warn "Could not clear security.ima on /etc/ima/ima-policy; continuing with bootc rollback."
+  return 0
+}
+
+# Unmount every deployment root this process mounted (EXIT trap; subshell-safe:
+# the mounts are found by the $$ in their directory name).
+umount_deployment_roots() {
+  local base
+  for base in "$DEPLOY_MNT_BASE/.deploy-root.$$."*; do
+    [[ -d "$base" ]] || continue
+    umount "$base/root" 2>/dev/null || umount -l "$base/root" 2>/dev/null || true
+    umount "$base/meta" 2>/dev/null || umount -l "$base/meta" 2>/dev/null || true
+    rm -f "$base/.mounted"
+    rmdir "$base/root" "$base/meta" "$base" 2>/dev/null || true
+  done
+  return 0
+}
+
+# Ostree deploy dir for digest $1 in DEPLOY_ROOTS (empty when none).
+ostree_deploy_dir() {
+  local root dir
   for root in $DEPLOY_ROOTS; do
-    for f in "$root"/*"$d"*/usr/lib/os-release; do
-      [[ -r "$f" ]] || continue
-      v="$(sed -n "s/^YUBIOS_SVN=[\"']\{0,1\}\([0-9]\{1,9\}\)[\"']\{0,1\}\$/\1/p" "$f" | tail -n 1)"
-      printf '%s\n' "${v:-0}"
-      return 0
+    for dir in "$root"/*"$1"*; do
+      [[ -d "$dir/usr" ]] && { printf '%s\n' "$dir"; return 0; }
     done
   done
   return 0
+}
+
+# Read-only root of the deployment for digest $1, printed on stdout (empty when it
+# cannot be opened). Order: the bootc composefs image $COMPOSEFS_REPO/images/<digest>
+# (bootc v1.17 composefs backend, composefs-rs repository layout), then an ostree
+# deploy dir in DEPLOY_ROOTS. The image is mounted the way composefs-rs mounts it
+# (EROFS metadata + overlayfs with the object store as the data-only lower,
+# metacopy=on, redirect_dir=on, verity=require), under
+# $DEPLOY_MNT_BASE/.deploy-root.<pid>.<digest>/root. When `fsverity` is available
+# the image's own fs-verity digest must equal $1.
+deployment_root() {
+  local d="$1" img base meta mnt got
+  [[ "$d" =~ ^[0-9a-fA-F]{8,128}$ ]] || return 0
+  base="$DEPLOY_MNT_BASE/.deploy-root.$$.$d"
+  [[ -e "$base/.mounted" ]] && { printf '%s\n' "$base/root"; return 0; }
+  img="$COMPOSEFS_REPO/images/$d"
+  if [[ ! -f "$img" || ! -d "$COMPOSEFS_REPO/objects" ]]; then
+    ostree_deploy_dir "$d"
+    return 0
+  fi
+  if command -v fsverity >/dev/null 2>&1; then
+    got="$(fsverity measure "$img" 2>/dev/null | awk '{print $1}')"
+    got="${got#*:}"
+    if [[ "${got,,}" != "${d,,}" ]]; then
+      yubiOS_warn "composefs image $img measures ${got:-none}, expected $d; not mounting it."
+      return 0
+    fi
+  fi
+  meta="$base/meta"; mnt="$base/root"
+  mkdir -p "$meta" "$mnt" || return 0
+  if ! mount -t erofs -o ro "$img" "$meta" 2>/dev/null; then
+    rmdir "$meta" "$mnt" "$base" 2>/dev/null || true
+    yubiOS_warn "Could not mount the EROFS image $img."
+    return 0
+  fi
+  if ! mount -t overlay overlay -o "ro,metacopy=on,redirect_dir=on,lowerdir=$meta::$COMPOSEFS_REPO/objects,verity=require" "$mnt" 2>/dev/null; then
+    umount "$meta" 2>/dev/null || true
+    rmdir "$meta" "$mnt" "$base" 2>/dev/null || true
+    yubiOS_warn "Could not mount the composefs deployment $d (overlayfs data-only lower, verity=require)."
+    return 0
+  fi
+  : > "$base/.mounted"
+  printf '%s\n' "$mnt"
+}
+
+# YUBIOS_SVN of the deployment for digest $1, from its /usr/lib/os-release when
+# its deployment root can be opened (empty when not found).
+deployment_svn() {
+  local d="$1" root f v
+  [[ -n "$d" && "$d" != none && "$d" != unknown ]] || return 0
+  root="$(deployment_root "$d")"
+  [[ -n "$root" ]] || return 0
+  f="$root/usr/lib/os-release"
+  [[ -r "$f" ]] || return 0
+  v="$(sed -n "s/^YUBIOS_SVN=[\"']\{0,1\}\([0-9]\{1,9\}\)[\"']\{0,1\}\$/\1/p" "$f" | tail -n 1)"
+  printf '%s\n' "${v:-0}"
+  return 0
+}
+
+# OMN-212: re-sign the yubios-ima-mokvar driver of deployment $1 (its IMA CA) onto
+# the ESP with the owner key. $2 is the milestone reason. Without a readable
+# deployment root the ESP driver is left as it is (logged).
+sync_deployment_ima_driver() {
+  local d="$1" why="$2" root
+  root="$(deployment_root "$d")"
+  if [[ -z "$root" || ! -d "$root/usr/lib/yubiOS/ima" ]]; then
+    yubiOS_milestone "IMA_DRIVER_SYNC_SKIP target=$d reason=$why (deployment root not readable; ESP driver unchanged)"
+    return 0
+  fi
+  YUBIOS_ESP="$ESP" YUBIOS_SB_KEYDIR="$KEYDIR" YUBIOS_FORCE_DRIVER_SYNC=1 \
+    YUBIOS_IMA_DIR="$root/usr/lib/yubiOS/ima" YUBIOS_SDBOOT_DRIVERS_DIR="$root/usr/lib/systemd/boot/efi/drivers" \
+    "$UKI_SYNC" --resign-entries --esp "$ESP" --keydir "$KEYDIR" --reason "$why"
+  yubiOS_milestone "IMA_DRIVER_SYNC target=$d reason=$why root=$root"
 }
 
 # Refuses (exit 3) to continue when image SVN $2 of $1 is below the hardware floor.
@@ -425,6 +531,7 @@ cmd_upgrade() {
   if [[ -n "$(rollback_floor)" && "$target" != none ]]; then
     svn_gate "$target" "$(image_svn_label "$target")" UPGRADE
   fi
+  clear_etc_ima_xattr_for_merge strict
   if [[ "$why" == tracking ]]; then
     bootc upgrade
   else
@@ -441,16 +548,31 @@ cmd_upgrade() {
     return 0
   fi
   staged_uki="$(uki_for_digest "$s")"
+  # OMN-212: the same attended run re-signs the staged deployment's IMA mokvar
+  # driver (its IMA CA) from the staged deployment's read-only root.
+  local sroot drv_env=()
+  sroot="$(deployment_root "$s")"
+  if [[ -n "$sroot" && -d "$sroot/usr/lib/yubiOS/ima" ]]; then
+    drv_env=(YUBIOS_FORCE_DRIVER_SYNC=1 "YUBIOS_IMA_DIR=$sroot/usr/lib/yubiOS/ima"
+      "YUBIOS_SDBOOT_DRIVERS_DIR=$sroot/usr/lib/systemd/boot/efi/drivers")
+  fi
   if [[ -n "$staged_uki" ]]; then
     # bootc wrote the staged UKI (CI-signed): re-sign it in place, keep bootc's entry.
-    YUBIOS_ESP="$ESP" YUBIOS_SB_KEYDIR="$KEYDIR" "$UKI_SYNC" --resign-entries --esp "$ESP" --keydir "$KEYDIR" --reason yubios-upgrade
+    env YUBIOS_ESP="$ESP" YUBIOS_SB_KEYDIR="$KEYDIR" ${drv_env[@]+"${drv_env[@]}"} \
+      "$UKI_SYNC" --resign-entries --esp "$ESP" --keydir "$KEYDIR" --reason yubios-upgrade
   else
     # No UKI on the ESP for the staged digest: build one (kargs.d cmdline,
     # --devicetree-auto) for that digest and sign it.
-    YUBIOS_ESP="$ESP" YUBIOS_SB_KEYDIR="$KEYDIR" YUBIOS_COMPOSEFS_DIGEST="$s" \
+    env YUBIOS_ESP="$ESP" YUBIOS_SB_KEYDIR="$KEYDIR" YUBIOS_COMPOSEFS_DIGEST="$s" \
       ${YUBIOS_ROOTFS_FOR_UKIFY:+YUBIOS_ROOTFS_FOR_UKIFY="$YUBIOS_ROOTFS_FOR_UKIFY"} \
+      ${drv_env[@]+"${drv_env[@]}"} \
       "$UKI_SYNC" --esp "$ESP" --keydir "$KEYDIR" --reason yubios-upgrade
     staged_uki="$(uki_for_digest "$s")"
+  fi
+  if [[ "${#drv_env[@]}" -gt 0 ]]; then
+    yubiOS_milestone "IMA_DRIVER_SYNC target=$s reason=yubios-upgrade root=$sroot"
+  else
+    yubiOS_milestone "IMA_DRIVER_SYNC_SKIP target=$s reason=yubios-upgrade (deployment root not readable; ESP driver unchanged)"
   fi
   [[ -n "$staged_uki" ]] || yubiOS_die "No UKI for staged digest $s on $ESP after re-sign."
   rollback_uki="$(uki_for_digest "$b0")"
@@ -480,7 +602,11 @@ cmd_rollback() {
   if [[ -n "$(rollback_floor)" ]]; then
     svn_gate "rollback:${r:-unknown}" "$(deployment_svn "$r")" ROLLBACK
   fi
+  clear_etc_ima_xattr_for_merge warn
   bootc rollback
+  if [[ -n "$r" && "$r" != none && "$r" != unknown && -f "$KEYDIR/db.crt" ]]; then
+    sync_deployment_ima_driver "$r" yubios-rollback
+  fi
   uki="$(uki_for_digest "$r")"
   if [[ -n "$uki" ]] && ! owner_signed "$uki"; then
     yubiOS_log "Rollback UKI is not owner-signed; re-signing (PIN + touch)."
@@ -586,6 +712,7 @@ PY
   return 1
 }
 
+trap umount_deployment_roots EXIT
 NARGS=$#
 args=()
 while [[ $# -gt 0 ]]; do

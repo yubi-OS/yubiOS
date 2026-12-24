@@ -293,3 +293,25 @@ print("ok")
   [ "$status" -ne 0 ]
   grep -q 'trap cleanup_tmp_paths EXIT' "$SYNC_SH"
 }
+
+@test "uki-sync-and-sign: YUBIOS_FORCE_DRIVER_SYNC=1 re-signs the IMA mokvar driver even when an older owner-signed one is on the ESP (OMN-212)" {
+  make_db_crt
+  make_ima_drivers
+  echo "preexisting-initrd" > "$YUBIOS_MODULES_DIR/7.3.4-300.fc45.aarch64/initramfs.img"
+  drv="$YUBIOS_ESP/EFI/systemd/drivers/yubios-ima-mokvar-aa64.efi"
+  mkdir -p "$(dirname "$drv")"
+  printf 'old-build-ca-driver\nSIGNED-9A\n' > "$drv"
+  # Default: an ESP driver that already verifies against db.crt is left alone.
+  run "$SYNC_SH" --resign-entries --esp "$YUBIOS_ESP" --reason t
+  [ "$status" -eq 0 ]
+  grep -q 'old-build-ca-driver' "$drv"
+  # Forced from the staged deployment's root: the staged CA-patched driver replaces it.
+  mkdir -p "$W/staged/ima"
+  echo "staged-build-ca-driver" > "$W/staged/ima/yubios-ima-mokvar-aa64.efi.patched"
+  run env YUBIOS_FORCE_DRIVER_SYNC=1 YUBIOS_IMA_DIR="$W/staged/ima" "$SYNC_SH" --resign-entries --esp "$YUBIOS_ESP" --reason t
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"[yubiOS] IMA_DRIVER_SYNCED name=yubios-ima-mokvar-aa64.efi src=$W/staged/ima/yubios-ima-mokvar-aa64.efi.patched"* ]]
+  grep -q 'staged-build-ca-driver' "$drv"
+  [ "$(grep -c 'SIGNED-9A' "$drv")" -eq 1 ]
+  run ! grep -q 'old-build-ca-driver' "$drv"
+}
