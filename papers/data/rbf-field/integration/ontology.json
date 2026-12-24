@@ -1,5 +1,6 @@
 {
   "native": {
+    "matchedFamily512": 216,
     "knownDepth": 157,
     "matchedFamily": 219,
     "unknownDepth": {
@@ -23,6 +24,7 @@
     }
   },
   "lens": {
+    "matchedFamily512": 221,
     "knownDepth": 159,
     "matchedFamily": 223,
     "unknownDepth": {
@@ -46,6 +48,7 @@
     }
   },
   "zca": {
+    "matchedFamily512": 206,
     "knownDepth": 116,
     "matchedFamily": 169,
     "unknownDepth": {
@@ -69,6 +72,7 @@
     }
   },
   "fisher": {
+    "matchedFamily512": 210,
     "knownDepth": 35,
     "matchedFamily": 208,
     "unknownDepth": {

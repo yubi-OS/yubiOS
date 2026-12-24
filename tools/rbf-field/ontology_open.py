@@ -267,7 +267,11 @@ def main():
             @ v[ref].T,
             axis=1,
         )
+        endpoint = softmax(16 * np.log(np.maximum(q, 1e-300)), axis=1)
         results[key] = dict(
+            matchedFamily512=(
+                np.unique(y[ref])[(endpoint @ N).argmax(1)] == y[test]
+            ).sum(),
             knownDepth=known(K, paths, ref, test),
             matchedFamily=(np.unique(y[ref])[(q @ N).argmax(1)] == y[test]).sum(),
         )
