@@ -54,319 +54,329 @@ This is a consolidated derivation of the mathematical advances in [DATAFLOW](DAT
 
 ## Common notation and the five papers
 
-Use $U(v)=v/\lVert v\rVert$ for nonzero $v$. Let $x=U(e)$ for a 1,024-coordinate BGE-M3 CLS embedding, $R$ the reference set, $R_c$ its class-$c$ subset, $n_c=|R_c|$, and $F$ the held-out field. Fit frames and thresholds on references. Keep the gold field labels out of selection. The studies use separate splits, so do not add their denominators.
+Use $`U(v)=v/\lVert v\rVert`$ for nonzero $`v`$. Let $`x=U(e)`$ for a 1,024-coordinate BGE-M3 CLS embedding, $`R`$ the reference set, $`R_c`$ its class-$`c`$ subset, $`n_c=|R_c|`$, and $`F`$ the held-out field. Fit frames and thresholds on references. Keep the gold field labels out of selection. The studies use separate splits, so do not add their denominators.
 
 [Paper I](../../learned-latent-curves-2026-08-06.tex) supplies the curve and one-edit atom. [Paper II](../../is-this-x-2026-08-12-Final.tex) and [Paper III](../../curved-corpus-unified-2026-08-22-v2.tex) supply the nulls and spectra. [Paper IV](../../dimensional-focal-point-2026-11-10.tex) supplies focus and packing. [Paper V](../../conserved-occupancy-2026-11-25.tex) connects the kernel and conserved amounts. See the [papers overview](../../README.md), [source register](SOURCES.md), [RBF derivation](RBF.md) and [occupancy code](../../../tools/occupancy/). The following identities explain how those pieces meet.
 
-**Sphere, lens and energy.** With unit pole $p=U(\sum_{r\in R}x_r)$, omit the antipode $-p$ from the chart. Define
+**Sphere, lens and energy.** With unit pole $`p=U(\sum_{r\in R}x_r)`$, omit the antipode $`-p`$ from the chart. Define
 
-$$
-u(x)=\frac{x-(p^\top x)p}{1+p^\top x},\qquad
-s=\left(\frac1{|R|}\sum_{r\in R}\lVert u(x_r)\rVert^2\right)^{-1/2},\qquad
+```math
+\begin{gathered}
+u(x)=\frac{x-(p^\top x)p}{1+p^\top x}, \\
+s=\left(\frac1{|R|}\sum_{r\in R}\lVert u(x_r)\rVert^2\right)^{-1/2}, \\
 L_s x=\frac{2su(x)+(1-s^2\lVert u(x)\rVert^2)p}{1+s^2\lVert u(x)\rVert^2}.
-$$
+\end{gathered}
+```
 
-For a finite positive power $s$, $L_{1/s}$ undoes the map using the same pole. Write $u=u(x)$ and $v=u(y)$. Direct substitution gives
+For a finite positive power $`s`$, $`L_{1/s}`$ undoes the map using the same pole. Write $`u=u(x)`$ and $`v=u(y)`$. Direct substitution gives
 
-$$
+```math
 d_s^2=\lVert L_s x-L_s y\rVert^2
 =\frac{4s^2\lVert u-v\rVert^2}{(1+s^2\lVert u\rVert^2)(1+s^2\lVert v\rVert^2)}.
-$$
+```
 
-The local **length** factor is $s(1+\lVert u\rVert^2)/(1+s^2\lVert u\rVert^2)$. At $s=2$, scalar chart pairs $(0,1)$ and $(1,2)$ change squared chords from $2$ to $16/5$ and $2/5$ to $16/85$. The same power can hence raise or lower a kernel response. The [Ahlfors source and lens derivation](RBF.md#2-the-lensed-sphere-stage-s4) distinguish the classical sphere–plane construction from this applied transformation.
+The local **length** factor is $`s(1+\lVert u\rVert^2)/(1+s^2\lVert u\rVert^2)`$. At $`s=2`$, scalar chart pairs $`(0,1)`$ and $`(1,2)`$ change squared chords from $`2`$ to $`16/5`$ and $`2/5`$ to $`16/85`$. The same power can hence raise or lower a kernel response. The [Ahlfors source and lens derivation](RBF.md#2-the-lensed-sphere-stage-s4) distinguish the classical sphere–plane construction from this applied transformation.
 
 **One kernel, three readings.** For unit inputs in the chart being scored,
 
-$$
-E(x,y)=1-x^\top y=\tfrac12\lVert x-y\rVert^2,\quad
+```math
+\begin{gathered}
+E(x,y)=1-x^\top y=\tfrac12\lVert x-y\rVert^2, \\
 k_\gamma=e^{-\gamma\lVert x-y\rVert^2}
 =e^{-2\gamma}e^{2\gamma x^\top y}=e^{-E/\tau},\qquad \gamma=1/(2\tau).
-$$
+\end{gathered}
+```
 
 This is a chordal Gaussian, proportional to a von Mises–Fisher density at fixed concentration, and a Gibbs weight. Squared geodesic angle would define a different kernel. Chart-specific bandwidth changes must be identified separately from the change of geometry.
 
-**Amounts and multiplicity.** With class prior $\pi_c$, query amount $a_q$ and nonempty classes,
+**Amounts and multiplicity.** With class prior $`\pi_c`$, query amount $`a_q`$ and nonempty classes,
 
-$$
+```math
+\begin{gathered}
 Z_c(q)=\frac{\pi_c}{n_c}\sum_{r\in R_c}k_\gamma(q,r),\quad
-P_c(q)=\frac{Z_c(q)}{\sum_b Z_b(q)},\quad
+P_c(q)=\frac{Z_c(q)}{\sum_b Z_b(q)}, \\
 A_c=\sum_q a_q P_c(q),\qquad \sum_c A_c=\sum_q a_q .
-$$
+\end{gathered}
+```
 
-The last equality follows by interchanging the sums. Using $a_q=1$ allocates one observation. In the molar analogy, a count $N$ corresponds to amount $N/N_A$ and mass $(N/N_A)M$ for molar mass $M$. A mole fixes a count. Its mass depends on the substance. In this model the unit of amount is chosen explicitly. An embedding supplies no physical molar mass. Class averaging divides out raw reference multiplicity. An energy level with $g$ equal-weight states instead contributes $g\,e^{-E/\tau}$ to an unnormalized partition sum. See [OccupancyBounds](../lean/OccupancyBounds.lean).
+The last equality follows by interchanging the sums. Using $`a_q=1`$ allocates one observation. In the molar analogy, a count $`N`$ corresponds to amount $`N/N_A`$ and mass $`(N/N_A)M`$ for molar mass $`M`$. A mole fixes a count. Its mass depends on the substance. In this model the unit of amount is chosen explicitly. An embedding supplies no physical molar mass. Class averaging divides out raw reference multiplicity. An energy level with $`g`$ equal-weight states instead contributes $`g\,e^{-E/\tau}`$ to an unnormalized partition sum. See [OccupancyBounds](../lean/OccupancyBounds.lean).
 
-**Null convention.** For statistic $T$ and a nondegenerate null, $z=(T-\bar T_0)/s_0$ and the project's level is $20\log_{10}|z|$ dBc. Keep the sign separately. Zero gives a negative-infinite log level and zero null variance leaves the standardization undefined. The upper empirical tail is $(1+\#\{T_b\ge T\})/(B+1)$. Reverse for smaller-is-better errors. A fixed-margin binary shuffle asks about organization. Permuting labels or evidence asks a different question about alignment or correct pairing. A dBc level is not a probability.
+**Null convention.** For statistic $`T`$ and a nondegenerate null, $`z=(T-\bar T_0)/s_0`$ and the project's level is $`20\log_{10}|z|`$ dBc. Keep the sign separately. Zero gives a negative-infinite log level and zero null variance leaves the standardization undefined. The upper empirical tail is $`(1+\#\{T_b\ge T\})/(B+1)`$. Reverse for smaller-is-better errors. A fixed-margin binary shuffle asks about organization. Permuting labels or evidence asks a different question about alignment or correct pairing. A dBc level is not a probability.
 
 <a id="geometry"></a>
 ## Geometry
 
 ### Q1. A curve in the ambient sphere
 
-Use reference PC1 to assign normalized addresses $t$. A kernel-weighted extrinsic mean projects back to the unit sphere,
+Use reference PC1 to assign normalized addresses $`t`$. A kernel-weighted extrinsic mean projects back to the unit sphere,
 
-$$
+```math
 \hat x(t)=U\left(\sum_{r\in R}e^{-(t-t_r)^2/(2h^2)}x_r\right).
-$$
+```
 
 This requires a nonzero sum and a nonconstant reference PC1. Compare held-out mean chord with a normalized rank-one reconstruction and a permutation of the addresses. In the small Schema.org bank the chords were 0.704 versus 0.712. Onto-Explorer gave 0.680 versus 0.678. Correct addresses carried signal in the larger replay, but the leading two PCs failed the 40% variance gate. A useful address need not be a sufficient code. [Curve replay](../../../tools/rbf-field/curve-audit.py) · [Results](reciprocal/geometry.json)
 
 ### Q2. Focused dimension and the zero-bit boundary
 
-Freeze $s_{ij}=(x_i-\mu)^\top v_j$ and $b_{ij}=1[s_{ij}>\theta_j]$. Let $N_d$ count occupied length-$d$ prefixes with $N_0=1$.
+Freeze $`s_{ij}=(x_i-\mu)^\top v_j`$ and $`b_{ij}=1[s_{ij}>\theta_j]`$. Let $`N_d`$ count occupied length-$`d`$ prefixes with $`N_0=1`$.
 
-$$
-\Delta D_0(d)=\log_2(N_d/N_{d-1}),\quad
+```math
+\begin{gathered}
+\Delta D_0(d)=\log_2(N_d/N_{d-1}), \\
 n^\star=\max\{d:\ \Delta D_0(j)\ge 1/2\text{ for all }1\le j\le d\}.
-$$
+\end{gathered}
+```
 
-Each binary prefix splits into at most two children. This bounds the gain between zero and one bit. At half a bit the count grows by $\sqrt{2}$. Continuous packing has no such binary restriction. See [the corrections](#q48).
+Each binary prefix splits into at most two children. This bounds the gain between zero and one bit. At half a bit the count grows by $`\sqrt{2}`$. Continuous packing has no such binary restriction. See [the corrections](#q48).
 
-The $V_2$ gate $2/V_2\le5$ and the kernel effective dimension $\sum_i\lambda_i/(\lambda_i+\eta)$ for operator eigenvalues $\lambda_i$ and $\eta>0$ are distinct measurements. The small banks retained six bits, the 404-reference replay eight. At zero bits all items share a cell. A continuous address can only survive if retained separately. [FocalBounds](../lean/FocalBounds.lean) · [Full-circle ladder](full-circle.json)
+The $`V_2`$ gate $`2/V_2\le5`$ and the kernel effective dimension $`\sum_i\lambda_i/(\lambda_i+\eta)`$ for operator eigenvalues $`\lambda_i`$ and $`\eta>0`$ are distinct measurements. The small banks retained six bits, the 404-reference replay eight. At zero bits all items share a cell. A continuous address can only survive if retained separately. [FocalBounds](../lean/FocalBounds.lean) · [Full-circle ladder](full-circle.json)
 
 ### Q3. Which atomic gains add?
 
-Let $p^\star$ be the all-positive coverage row mapped through the same frame as the data. Include the identity edit. Among permissible missing-bit flips minimize post-edit chord $d'$. For $\gamma>0$,
+Let $`p^\star`$ be the all-positive coverage row mapped through the same frame as the data. Include the identity edit. Among permissible missing-bit flips minimize post-edit chord $`d'`$. For $`\gamma>0`$,
 
-$$
+```math
 \Delta=d-d'\ge0,\qquad \Delta_k=e^{-\gamma d'^2}-e^{-\gamma d^2}\ge0.
-$$
+```
 
 Strict monotonicity gives the same optimizing action. The per-item ledger sums. In contrast,
 
-$$
+```math
 \operatorname{MMD}^2(P,\delta_{p^\star})
 =\frac{1}{n^2}\sum_{ij}k(x_i,x_j)-\frac2n\sum_i k(x_i,p^\star)+1 .
-$$
+```
 
-Changing two items introduces a mixed difference $k(x_i',x_j')-k(x_i',x_j)-k(x_i,x_j')+k(x_i,x_j)$. At quarter bandwidth multiplier, adding individual reductions overstated the joint reduction by 51% and 48% on the two banks. [Kernel delta](RBF.md#4-the-atomic-delta-as-an-rbf-measure) · [Lean atom ledger](../lean/CurvedCorpus.lean)
+Changing two items introduces a mixed difference $`k(x_i',x_j')-k(x_i',x_j)-k(x_i,x_j')+k(x_i,x_j)`$. At quarter bandwidth multiplier, adding individual reductions overstated the joint reduction by 51% and 48% on the two banks. [Kernel delta](RBF.md#4-the-atomic-delta-as-an-rbf-measure) · [Lean atom ledger](../lean/CurvedCorpus.lean)
 
 ### Q4. Test the map and fitted curve against labels
 
-For distinct scored pairs define $T_k=\bar k_{\rm same}-\bar k_{\rm different}$. With squared chord, the between-minus-within distance gap is $2T_{\rm cosine}$. Recompute labels from occupied prefixes, bit classes or chart cells after each transformation. Compare both original and curve-fitted coordinates to a frozen reference vote. In the powered replay, correct prefix votes fell from 137 to 51 and Q9 pattern votes from 151 to 88 of 254. A geometric fit can discard class-specific variation. [Paired curve results](reciprocal/geometry.json) · [Term-level record](reciprocal/curve-terms.jsonl)
+For distinct scored pairs define $`T_k=\bar k_{\rm same}-\bar k_{\rm different}`$. With squared chord, the between-minus-within distance gap is $`2T_{\rm cosine}`$. Recompute labels from occupied prefixes, bit classes or chart cells after each transformation. Compare both original and curve-fitted coordinates to a frozen reference vote. In the powered replay, correct prefix votes fell from 137 to 51 and Q9 pattern votes from 151 to 88 of 254. A geometric fit can discard class-specific variation. [Paired curve results](reciprocal/geometry.json) · [Term-level record](reciprocal/curve-terms.jsonl)
 
 ### Q5. Planes, PC spheres and what projection loses
 
-For orthogonal projector $P$,
+For orthogonal projector $`P`$,
 
-$$
+```math
 k_\gamma(Px,Py)=k_\gamma(x,y)\exp\{\gamma\lVert(I-P)(x-y)\rVert^2\}.
-$$
+```
 
-Projection can only increase this fixed-bandwidth similarity. Normalizing a PC triple to $U((s_1,s_2,s_3))$ additionally discards radius. A zero triple needs separate handling. Use the PC1–2 and PC3–4 planes and PC1–3 and PC4–6 spheres in the same native reference frame to inspect paired errors. The distinct coverage lift maps $(u,v)$ to $(2u,2v,u^2+v^2-1)/(1+u^2+v^2)$. [Chart definitions](RBF.md) · [Frozen projections](../../../tools/ontology-field/measure.py)
+Projection can only increase this fixed-bandwidth similarity. Normalizing a PC triple to $`U((s_1,s_2,s_3))`$ additionally discards radius. A zero triple needs separate handling. Use the PC1–2 and PC3–4 planes and PC1–3 and PC4–6 spheres in the same native reference frame to inspect paired errors. The distinct coverage lift maps $`(u,v)`$ to $`(2u,2v,u^2+v^2-1)/(1+u^2+v^2)`$. [Chart definitions](RBF.md) · [Frozen projections](../../../tools/ontology-field/measure.py)
 
 <a id="structure"></a>
 ## Structure
 
 ### Q6. Conditional hierarchy and normalized kernel placement
 
-At depth $l$ compare children only within a parent, shuffling sibling labels there. A centered comparison to the ontology uses $H=I-\mathbf1\mathbf1^\top/n$ and the lowest-common-ancestor depth matrix $A$. Kernel alignment is $\langle HKH,HAH\rangle_F/(\lVert HKH\rVert_F\lVert HAH\rVert_F)$ when defined. For actual placement use
+At depth $`l`$ compare children only within a parent, shuffling sibling labels there. A centered comparison to the ontology uses $`H=I-\mathbf1\mathbf1^\top/n`$ and the lowest-common-ancestor depth matrix $`A`$. Kernel alignment is $`\langle HKH,HAH\rangle_F/(\lVert HKH\rVert_F\lVert HAH\rVert_F)`$ when defined. For actual placement use
 
-$$
+```math
 S_c(q)=\frac{n_c^{-1}\sum_{r\in R_c}k(q,r)}
 {\sqrt{n_c^{-2}\sum_{r,t\in R_c}k(r,t)}} .
-$$
+```
 
-This is cosine to a kernel mean for $k(q,q)=1$. Normalization corrects for class mean length and can change the winner. With stopping depth supplied, the normalized powered rule recovered 159/254 full paths versus 150 for the native centroid and 80 for raw powered means. Independent depth prediction remains open. [Placement](reciprocal/placement.json) · [Protocol](PLACEMENT-PROTOCOL.md)
+This is cosine to a kernel mean for $`k(q,q)=1`$. Normalization corrects for class mean length and can change the winner. With stopping depth supplied, the normalized powered rule recovered 159/254 full paths versus 150 for the native centroid and 80 for raw powered means. Independent depth prediction remains open. [Placement](reciprocal/placement.json) · [Protocol](PLACEMENT-PROTOCOL.md)
 
 ### Q7. Scale and the Einstein gate
 
-Estimate dimension from $N(\epsilon)\propto\epsilon^{-D}$, walk dimension from $\mathbb E[d(X_t,X_0)^2]\propto t^{2/d_w}$ and spectral dimension from heat trace $\operatorname{tr}(e^{-tL})\propto t^{-d_s/2}$ in compatible windows. The proposed relation is $d_s=2D/d_w$. On the gasket, $D=\log3/\log2$, $d_w=\log5/\log2$ and $d_s=2\log3/\log5$. The embedding graphs lacked a defensible matched window. The family spectral-spread tail was 0.93. The eight raster runs gave two consistent, four inconsistent and two insufficient verdicts, all low confidence. [Graph controls](GRAPH-SCALING.md) · [Local image oracle](reciprocal/LOCAL-ORACLE.md)
+Estimate dimension from $`N(\epsilon)\propto\epsilon^{-D}`$, walk dimension from $`\mathbb E[d(X_t,X_0)^2]\propto t^{2/d_w}`$ and spectral dimension from heat trace $`\operatorname{tr}(e^{-tL})\propto t^{-d_s/2}`$ in compatible windows. The proposed relation is $`d_s=2D/d_w`$. On the gasket, $`D=\log3/\log2`$, $`d_w=\log5/\log2`$ and $`d_s=2\log3/\log5`$. The embedding graphs lacked a defensible matched window. The family spectral-spread tail was 0.93. The eight raster runs gave two consistent, four inconsistent and two insufficient verdicts, all low confidence. [Graph controls](GRAPH-SCALING.md) · [Local image oracle](reciprocal/LOCAL-ORACLE.md)
 
 ### Q8. Packing and nesting
 
-At $\epsilon_j=1.4(0.9)^j$, $0\le j<16$, retain the next reference in fixed order when its distance from every center is at least $\epsilon_j$. This gives a maximal packing in that order. Fit the slope of $\log N$ versus $\log(1/\epsilon)$ where $1<N<|R|$. Assign each item to its closest center. Nesting is the fraction of occupied finer reference cells whose members all share one coarse cell. Slopes were 2.84 native and 1.32 powered. Better nesting coexisted with this decrease. [Packing ladder](../../../tools/rbf-field/packing.mjs) · [Measurements](live-schema-packing-2026-11-30.json)
+At $`\epsilon_j=1.4(0.9)^j`$, $`0\le j<16`$, retain the next reference in fixed order when its distance from every center is at least $`\epsilon_j`$. This gives a maximal packing in that order. Fit the slope of $`\log N`$ versus $`\log(1/\epsilon)`$ where $`1<N<|R|`$. Assign each item to its closest center. Nesting is the fraction of occupied finer reference cells whose members all share one coarse cell. Slopes were 2.84 native and 1.32 powered. Better nesting coexisted with this decrease. [Packing ladder](../../../tools/rbf-field/packing.mjs) · [Measurements](live-schema-packing-2026-11-30.json)
 
 ### Q9. Keep the pattern, label and source distinct
 
-Farthest-first landmarks satisfy $z_{m+1}=\arg\max_{x\in R}\min_{j\le m}d(x,z_j)$. A pattern is the pair of nearest-landmark indices at 16 and 64. The profile is $(k(x,z_j))_{j=1}^{64}$. Its nearest reference can differ from the ambient one. Of 254 held-out definitions, powered votes got 151 right, while the profile recovered the exact nearest reference for 134. There were 217 powered patterns over all 658 items. Exact lookup requires the source ID and index. Retain the source label separately from the reference vote and record abstentions. [Readout](READOUT.md) · [Catalogue](post-lens-patterns.jsonl)
+Farthest-first landmarks satisfy $`z_{m+1}=\arg\max_{x\in R}\min_{j\le m}d(x,z_j)`$. A pattern is the pair of nearest-landmark indices at 16 and 64. The profile is $`(k(x,z_j))_{j=1}^{64}`$. Its nearest reference can differ from the ambient one. Of 254 held-out definitions, powered votes got 151 right, while the profile recovered the exact nearest reference for 134. There were 217 powered patterns over all 658 items. Exact lookup requires the source ID and index. Retain the source label separately from the reference vote and record abstentions. [Readout](READOUT.md) · [Catalogue](post-lens-patterns.jsonl)
 
 <a id="generation"></a>
 ## Generation
 
 ### Q10. Recover coordinates from responses and condition a decoder
 
-For unit landmarks in the rows of $Z$, each response $k_j$ gives $z_j^\top x=1+\log(k_j)/(2\gamma)$ in exact arithmetic. The minimum-norm reconstruction is $Z^+Zx$, the projection onto the landmark span. Anything orthogonal to that span is invisible to those dot products. With 64 readings and 1,024 coordinates, this alone cannot give a general inverse. The implementation applies the pseudoinverse directly into the centered decoder basis.
+For unit landmarks in the rows of $`Z`$, each response $`k_j`$ gives $`z_j^\top x=1+\log(k_j)/(2\gamma)`$ in exact arithmetic. The minimum-norm reconstruction is $`Z^+Zx`$, the projection onto the landmark span. Anything orthogonal to that span is invisible to those dot products. With 64 readings and 1,024 coordinates, this alone cannot give a general inverse. The implementation applies the pseudoinverse directly into the centered decoder basis.
 
-The learned alternative maps a vector or profile to a continuous prefix $h$. It generates $P(w_{1:T}\mid h)=\prod_t P(w_t\mid w_{<t},h)$. The implemented training loss is
+The learned alternative maps a vector or profile to a continuous prefix $`h`$. It generates $`P(w_{1:T}\mid h)=\prod_t P(w_t\mid w_{<t},h)`$. The implemented training loss is
 
-$$
+```math
 \mathcal L=\mathcal L_{\rm token}+.2\mathcal L_{\rm topic}+.1\mathcal L_{\rm length}
 +.1\mathcal L_{\rm content}+.2(1-\cos(\hat v,v)).
-$$
+```
 
 The alignment term uses the predicted word distribution projected into a semantic basis during training. Cloudflare re-embedding is an evaluation step. The 32-term pilot averaged 0.670 source cosine for direct generation and 0.598 for profiles. A separate outline route predicted ordered hints. Similarity, copied training text and faithful reconstruction remain distinct. [Decoder](../../../tools/rbf-field/decoder.py) · [Pilot](DECODER.md)
 
 ### Q11. Does the lens improve text reconstruction?
 
-For each test term $i$, average paired differences over seeds $s$ before bootstrapping terms,
+For each test term $`i`$, average paired differences over seeds $`s`$ before bootstrapping terms,
 
-$$
+```math
 \delta_i=\operatorname{mean}_s\big[\cos(x_i,\hat x^{L}_{is})-\cos(x_i,\hat x^{N}_{is})\big].
-$$
+```
 
-This keeps each source and matched initialization paired. Under three seeds and 254 terms, $\bar\delta=0.00673$ with 95% interval $[-0.00018,0.01360]$. A positive point estimate did not establish an advantage. [Ablation](DECODER-ABLATION.md)
+This keeps each source and matched initialization paired. Under three seeds and 254 terms, $`\bar\delta=0.00673`$ with 95% interval $`[-0.00018,0.01360]`$. A positive point estimate did not establish an advantage. [Ablation](DECODER-ABLATION.md)
 
 ### Q12. Closing the return path, Fourier address and lobes
 
-Fit a shared curve with reference design rows $\phi(t)=(1,\sin 2\pi f_1t,\cos 2\pi f_1t,\ldots)$. At each candidate frequency set,
+Fit a shared curve with reference design rows $`\phi(t)=(1,\sin 2\pi f_1t,\cos 2\pi f_1t,\ldots)`$. At each candidate frequency set,
 
-$$
+```math
 C=(\Phi^\top\Phi+10^{-3}I)^{-1}\Phi^\top X,\qquad \hat x(t)=U(\phi(t)C).
-$$
+```
 
-The replay fits eight frequencies near integer harmonics. If every item receives $t=0$, all rows of the evaluated design coincide. The DC-only control uses the normalized reference mean. Neither shared curve parameters nor a single empty prefix retain individual addresses. A residual $x-\hat x(t)$ needs separate storage for exact reconstruction.
+The replay fits eight frequencies near integer harmonics. If every item receives $`t=0`$, all rows of the evaluated design coincide. The DC-only control uses the normalized reference mean. Neither shared curve parameters nor a single empty prefix retain individual addresses. A residual $`x-\hat x(t)`$ needs separate storage for exact reconstruction.
 
-On a PC sphere $S^2$, the real $Y_3^3$ probe here is $\sqrt{70/(64\pi)}\sin^3\theta\cos(3\phi)$ with eigenvalue 12 for the nonnegative spherical Laplacian. Replacing 3 in the cosine by 128, 256 or 384 gives custom azimuthal probes. A degree-three spherical harmonic requires $|m|\le3$. The $m=3k$ grid for $1\le k\le128$ ends at 384. Across the 16 chart/probe comparisons the smallest adjusted label tail was 0.497.
+On a PC sphere $`S^2`$, the real $`Y_3^3`$ probe here is $`\sqrt{70/(64\pi)}\sin^3\theta\cos(3\phi)`$ with eigenvalue 12 for the nonnegative spherical Laplacian. Replacing 3 in the cosine by 128, 256 or 384 gives custom azimuthal probes. A degree-three spherical harmonic requires $`|m|\le3`$. The $`m=3k`$ grid for $`1\le k\le128`$ ends at 384. Across the 16 chart/probe comparisons the smallest adjusted label tail was 0.497.
 
 Apply the reference-frozen readout after generation and independent re-embedding. On returned vectors, fixed-chord packing went 11 to 188 while family votes went 129 to 127. The original native and powered counts were 13 and 187 at a common ruler, but 13 and 4 with chart-specific rulers. State the ruler before interpreting resolution. [Full-circle study](FULL-CIRCLE.md) · [Fourier fit](../../../tools/rbf-field/full_circle.py)
 
 ### Q13. How much width reaches the decoder?
 
-For the first $d$ axes, retained centered field energy is $\sum_i\lVert P_d(x_i-\mu)\rVert^2/\sum_i\lVert x_i-\mu\rVert^2$. The centered reference rank cannot exceed $404-1$. The 403 supported PCs retained 91.8% of field energy. All 1,024 ambient channels retained 100% before prefix compression. Under the 256-token comparison, source cosine changed from 0.6603 at 48 PCs to 0.6448 at full input, paired difference −0.0155 with interval [−0.0283, −0.0028]. Width, decoder capacity and output length limit different stages. [Five widths](DECODER-WIDTH.md) · [Fact audit](ratios-review/REPORT.md)
+For the first $`d`$ axes, retained centered field energy is $`\sum_i\lVert P_d(x_i-\mu)\rVert^2/\sum_i\lVert x_i-\mu\rVert^2`$. The centered reference rank cannot exceed $`404-1`$. The 403 supported PCs retained 91.8% of field energy. All 1,024 ambient channels retained 100% before prefix compression. Under the 256-token comparison, source cosine changed from 0.6603 at 48 PCs to 0.6448 at full input, paired difference −0.0155 with interval [−0.0283, −0.0028]. Width, decoder capacity and output length limit different stages. [Five widths](DECODER-WIDTH.md) · [Fact audit](ratios-review/REPORT.md)
 
 <a id="orientation"></a>
 ## Orientation
 
 ### Q14. Recover the ordered pair or only its dominance
 
-For positive $A,B$, set $s=\log_2(AB)$ and $r=\log_2(B/A)$. Then
+For positive $`A,B`$, set $`s=\log_2(AB)`$ and $`r=\log_2(B/A)`$. Then
 
-$$
+```math
 A=2^{(s-r)/2},\qquad B=2^{(s+r)/2}.
-$$
+```
 
-Common doubling adds 2 to $s$ while preserving $r$. The sign of $r$ gives dominance with equality at zero. Withholding each distinct $B$ rung across the seven tabs, nearest-neighbor transfer using $r$ gave 70/70 correct dominance labels. The invertible pair kept all rows distinct but gave 64/70 under that distance rule. An invertible representation need not give the best nearest-neighbor ordering. [Workbook replay](ratios-review/REPORT.md)
+Common doubling adds 2 to $`s`$ while preserving $`r`$. The sign of $`r`$ gives dominance with equality at zero. Withholding each distinct $`B`$ rung across the seven tabs, nearest-neighbor transfer using $`r`$ gave 70/70 correct dominance labels. The invertible pair kept all rows distinct but gave 64/70 under that distance rule. An invertible representation need not give the best nearest-neighbor ordering. [Workbook replay](ratios-review/REPORT.md)
 
 ### Q15. Which reciprocal symmetry survives generation?
 
-Swapping homogeneous coordinates sends $q=B/A$ to $1/q$. It exchanges zero and infinity and fixes $\pm1$ on the projective line. The positive restriction maps $(s,r)$ to $(s,-r)$. This symmetry belongs to the comparison. The ambient lens dilates a tangent chart. See [the projective sources and scope](DATAFLOW.md) and [reciprocal measurements](reciprocal/REPORT.md).
+Swapping homogeneous coordinates sends $`q=B/A`$ to $`1/q`$. It exchanges zero and infinity and fixes $`\pm1`$ on the projective line. The positive restriction maps $`(s,r)`$ to $`(s,-r)`$. This symmetry belongs to the comparison. The ambient lens dilates a tangent chart. See [the projective sources and scope](DATAFLOW.md) and [reciprocal measurements](reciprocal/REPORT.md).
 
 When both partners and their strength are supplied, subtract the score of the reversed matching from that of the proposed matching,
 
-$$
+```math
 M=(x_+-x_-)^\top(r_+-r_-),
-$$
+```
 
-where $r_\pm$ are the paired reference vectors. The dot product expands to the two matched minus the two crossed similarities. Identical outputs or near-zero margins abstain. At strengths 8, 12 and 24, all three pairs were assigned correctly before text. Neither returned route gave a complete successful pair in this test. The calibrated numeric axes recovered the known signs independently of language. [Assignment implementation](../../../tools/rbf-field/reciprocal-pairs.py)
+where $`r_\pm`$ are the paired reference vectors. The dot product expands to the two matched minus the two crossed similarities. Identical outputs or near-zero margins abstain. At strengths 8, 12 and 24, all three pairs were assigned correctly before text. Neither returned route gave a complete successful pair in this test. The calibrated numeric axes recovered the known signs independently of language. [Assignment implementation](../../../tools/rbf-field/reciprocal-pairs.py)
 
 ### Q16. Recover orientation from a single returned item
 
-With three frozen references per side and $\gamma=10$, read
+With three frozen references per side and $`\gamma=10`$, read
 
-$$
+```math
 S(x)=\log_2\left(\frac{\operatorname{mean}_{r\in R_{B>A}} k_\gamma(x,r)}
 {\operatorname{mean}_{r\in R_{A>B}} k_\gamma(x,r)}\right).
-$$
+```
 
-Exchanging the reference sets negates $S$. Independently expressing the swapped sentence need not negate it. Evaluate individual signs and complete swaps separately. The best returned path reached 5/6 signs and 2/3 complete swaps. The best-of-eight exact reference-label tail was 2/8. No generated text explicitly stated the comparison. [Signed experiment](reciprocal/REPORT.md) · [Scoring](../../../tools/rbf-field/signed-reciprocal.py)
+Exchanging the reference sets negates $`S`$. Independently expressing the swapped sentence need not negate it. Evaluate individual signs and complete swaps separately. The best returned path reached 5/6 signs and 2/3 complete swaps. The best-of-eight exact reference-label tail was 2/8. No generated text explicitly stated the comparison. [Signed experiment](reciprocal/REPORT.md) · [Scoring](../../../tools/rbf-field/signed-reciprocal.py)
 
 ### Q17. Turn a score into a review decision
 
-Compute Q6's normalized class score in each chart with $\gamma=2/\operatorname{median}_{r<t}\lVert r-t\rVert^2$. The native centroid uses cosine to the normalized class mean. Suggest a family only if both kernel winners and the centroid agree and the nearest native similarity reaches the frozen cutoff. Report coverage $|\mathcal A|/|F|$ and selective accuracy $\sum_{i\in\mathcal A}1[\hat y_i=y_i]/|\mathcal A|$ separately. Native and powered kernels reached 210 and 207 of 254. The rule suggested 238, including 196 correct and 42 wrong. [Applied review](applied/REPORT.md) · [Route](../../../tools/rbf-field/route.py)
+Compute Q6's normalized class score in each chart with $`\gamma=2/\operatorname{median}_{r<t}\lVert r-t\rVert^2`$. The native centroid uses cosine to the normalized class mean. Suggest a family only if both kernel winners and the centroid agree and the nearest native similarity reaches the frozen cutoff. Report coverage $`|\mathcal A|/|F|`$ and selective accuracy $`\sum_{i\in\mathcal A}1[\hat y_i=y_i]/|\mathcal A|`$ separately. Native and powered kernels reached 210 and 207 of 254. The rule suggested 238, including 196 correct and 42 wrong. [Applied review](applied/REPORT.md) · [Route](../../../tools/rbf-field/route.py)
 
 <a id="acquisition"></a>
 ## Acquisition
 
 ### Q18. Identify the repair ceiling
 
-Let $N_i,L_i$ be indicators of correct native and powered predictions and $S_i$ indicate a switch. Then
+Let $`N_i,L_i`$ be indicators of correct native and powered predictions and $`S_i`$ indicate a switch. Then
 
-$$
+```math
 G=\sum_iS_i(L_i-N_i)=\text{repairs}-\text{harms}
 \le\sum_i(1-N_i)L_i.
-$$
+```
 
-A shared correctness model used the margin, geometry and signed spectral contrasts, with prediction $\operatorname{sigmoid}(\beta_0+\beta^\top z)$ on standardized features. Even an oracle could repair only one of the 220 property-set cases by switching. The full rule made that repair but incurred ten harms. The ceiling is specific to these two frozen predictions. [Selection](selection/REPORT.md)
+A shared correctness model used the margin, geometry and signed spectral contrasts, with prediction $`\operatorname{sigmoid}(\beta_0+\beta^\top z)`$ on standardized features. Even an oracle could repair only one of the 220 property-set cases by switching. The full rule made that repair but incurred ten harms. The ceiling is specific to these two frozen predictions. [Selection](selection/REPORT.md)
 
 ### Q19. Convert residuals into a request queue
 
-For kernel $K$ and predicted class $c$, define the cosine to its kernel mean
+For kernel $`K`$ and predicted class $`c`$, define the cosine to its kernel mean
 
-$$
+```math
 C_K(x,c)=\frac{\operatorname{mean}_{r\in R_c}K(x,r)}
 {\sqrt{K(x,x)\operatorname{mean}_{r,t\in R_c}K(r,t)}} .
-$$
+```
 
-The implementation handles degenerate norms explicitly. Average $1-C_K$ across charts for geometric support and across five spectral kernels in both charts for spectral support. Rank the two residuals separately, then average the percentile ranks. For an acquired context vector $e$, fuse with $U(U(x)+U(e))$ when defined. Among 44 requests the native rule repaired nine and harmed two. Correct pairing did not outperform the shuffled-context control. [Acquisition](acquisition/REPORT.md) · [Residual code](../../../tools/rbf-field/acquisition.py)
+The implementation handles degenerate norms explicitly. Average $`1-C_K`$ across charts for geometric support and across five spectral kernels in both charts for spectral support. Rank the two residuals separately, then average the percentile ranks. For an acquired context vector $`e`$, fuse with $`U(U(x)+U(e))`$ when defined. Among 44 requests the native rule repaired nine and harmed two. Correct pairing did not outperform the shuffled-context control. [Acquisition](acquisition/REPORT.md) · [Residual code](../../../tools/rbf-field/acquisition.py)
 
 ### Q20. A signed direction on the sphere
 
-Let $A,B$ be the top native candidates. For within-class normalized Gibbs means $\mu_c$ on the chart, differentiate the log ratio. The common partition cancels. Project the ambient derivative onto the tangent space,
+Let $`A,B`$ be the top native candidates. For within-class normalized Gibbs means $`\mu_c`$ on the chart, differentiate the log ratio. The common partition cancels. Project the ambient derivative onto the tangent space,
 
-$$
+```math
 \nabla_S\log_2(P_B/P_A)=\frac{(I-xx^\top)(\mu_B-\mu_A)}{\tau\ln 2}.
-$$
+```
 
-Align this direction with the projected positive probe in each chart, using zero for a degenerate direction. Exchanging candidates negates the reading. Combine it with the signed spectral contrasts $(C_K(v,B)-C_K(v,A))/2$.
+Align this direction with the projected positive probe in each chart, using zero for a degenerate direction. Exchanging candidates negates the reading. Combine it with the signed spectral contrasts $`(C_K(v,B)-C_K(v,A))/2`$.
 
-For sign vectors $b,b'$ on a $d$-cube, write $t=b^\top b'$ and $\chi_S(b)=\prod_{j\in S} b_j$. Each degree $j$ has $\binom dj$ modes. Their normalized inner products at degrees one through three are
+For sign vectors $`b,b'`$ on a $`d`$-cube, write $`t=b^\top b'`$ and $`\chi_S(b)=\prod_{j\in S} b_j`$. Each degree $`j`$ has $`\binom dj`$ modes. Their normalized inner products at degrees one through three are
 
-$$
-K_1=t/d,\quad K_2=(t^2-d)/(d(d-1)),\quad
+```math
+\begin{gathered}
+K_1=t/d,\quad K_2=(t^2-d)/(d(d-1)), \\
 K_3=(t^3-(3d-2)t)/(d(d-1)(d-2)).
-$$
+\end{gathered}
+```
 
-At $d=8$ the multiplicities are 8, 28 and 56. A Hamming response $\rho^{d_H}$ expands with coefficient $((1+\rho)/2)^d((1-\rho)/(1+\rho))^{|S|}$ multiplying each $\chi_S(b)\chi_S(b')$. Multiplicity alone cannot explain a label association. Summed squared coefficients retain power while class-conditional signed means retain orientation. The two additional PC-sphere kernels use $P_3(t)=(5t^3-3t)/2$ on a unit-vector dot product. A heat filter multiplies harmonic amplitudes by $e^{-\ell(\ell+1)t_{\rm heat}}$.
+At $`d=8`$ the multiplicities are 8, 28 and 56. A Hamming response $`\rho^{d_H}`$ expands with coefficient $`((1+\rho)/2)^d((1-\rho)/(1+\rho))^{|S|}`$ multiplying each $`\chi_S(b)\chi_S(b')`$. Multiplicity alone cannot explain a label association. Summed squared coefficients retain power while class-conditional signed means retain orientation. The two additional PC-sphere kernels use $`P_3(t)=(5t^3-3t)/2`$ on a unit-vector dot product. A heat filter multiplies harmonic amplitudes by $`e^{-\ell(\ell+1)t_{\rm heat}}`$.
 
-Average geometry across charts and spectrum across charts and modes, then set $w_j=(G_j+S_j)/2$. Select the two lowest and two highest. With the Q17 scores $s_A,s_B$,
+Average geometry across charts and spectrum across charts and modes, then set $`w_j=(G_j+S_j)/2`$. Select the two lowest and two highest. With the Q17 scores $`s_A,s_B`$,
 
-$$
+```math
 D_0=\log_2(s_B/s_A),\qquad D=D_0+\sum_{j\in Q}w_j b_j .
-$$
+```
 
-Here $b_j\in\{0,1\}$ is the answer, separate from the PCA sign bits. Choose B for $D>0$. The update is a signed heuristic. The two Schema.org cohorts improved from 70 to 87 of 159 and 94 to 108 of 172. Both beat shuffled evidence. [Directional study](direction/REPORT.md) · [Implementation](../../../tools/rbf-field/direction.py)
+Here $`b_j\in\{0,1\}`$ is the answer, separate from the PCA sign bits. Choose B for $`D>0`$. The update is a signed heuristic. The two Schema.org cohorts improved from 70 to 87 of 159 and 94 to 108 of 172. Both beat shuffled evidence. [Directional study](direction/REPORT.md) · [Implementation](../../../tools/rbf-field/direction.py)
 
 ### Q21. Give the all-ones pole a decision meaning
 
-Distinguish the ideal projected coverage row, the reference-mean lens axis, and a completed observation mask. A verified absence resolves a check. For the decision pole orient $a_j=b_j$ if $w_j>0$ and $a_j=1-b_j$ if negative. Drop zero weights. Let $W=\sum|w_j|$, $u_j=\sqrt{|w_j|/W}$ and $z_j=(2a_j-1)u_j$. For $W>0$,
+Distinguish the ideal projected coverage row, the reference-mean lens axis, and a completed observation mask. A verified absence resolves a check. For the decision pole orient $`a_j=b_j`$ if $`w_j>0`$ and $`a_j=1-b_j`$ if negative. Drop zero weights. Let $`W=\sum|w_j|`$, $`u_j=\sqrt{|w_j|/W}`$ and $`z_j=(2a_j-1)u_j`$. For $`W>0`$,
 
-$$
+```math
 D=D_{\max}-\frac W4\lVert z-u\rVert^2,\qquad
 D_{\max}=D_0+\sum_j\max(0,w_j).
-$$
+```
 
-Every opposed bit contributes $4|w_j|/W$ to squared chord. If $W=0$, the prior decides. For observed score $s$ and unresolved set $U$, all completions lie between
+Every opposed bit contributes $`4|w_j|/W`$ to squared chord. If $`W=0`$, the prior decides. For observed score $`s`$ and unresolved set $`U`$, all completions lie between
 
-$$
+```math
 L=s+\sum_{j\in U}\min(0,w_j),\qquad H=s+\sum_{j\in U}\max(0,w_j).
-$$
+```
 
-Stop for B if $L>0$, for A if $H\le0$, with a numerical guard near zero. Each observation shrinks width by exactly $|w_j|$. The test saved 484 of 1,324 checks with all 331 panel predictions unchanged. Of 261 early decisions, 101 were wrong. The certificate is about stability. [Pole derivation and controls](pole/REPORT.md) · [Certificate](../../../tools/rbf-field/pole.py)
+Stop for B if $`L>0`$, for A if $`H\le0`$, with a numerical guard near zero. Each observation shrinks width by exactly $`|w_j|`$. The test saved 484 of 1,324 checks with all 331 panel predictions unchanged. Of 261 early decisions, 101 were wrong. The certificate is about stability. [Pole derivation and controls](pole/REPORT.md) · [Certificate](../../../tools/rbf-field/pole.py)
 
 <a id="recovery"></a>
 ## Recovery
 
 ### Q22. Require improvement in both cost and recognition
 
-Choose one common panel on development by lexicographically minimizing $(-\#\mathrm{correct},\#\mathrm{checks},\mathrm{panel\ index})$ over $\binom{16}4=1820$ sets. Compare under the same Q21 rule. The two criteria are positive paired net correctness and positive checks saved, each clearing its predeclared tail. On 306 held-out iD presets the directional rule reached 153 versus 148, using 360 versus 268 checks. Five extra hits cost 92 extra lookups. Joint superiority failed. [Comparator lock](expansion/lock.json) · [Study](expansion/REPORT.md)
+Choose one common panel on development by lexicographically minimizing $`(-\#\mathrm{correct},\#\mathrm{checks},\mathrm{panel\ index})`$ over $`\binom{16}4=1820`$ sets. Compare under the same Q21 rule. The two criteria are positive paired net correctness and positive checks saved, each clearing its predeclared tail. On 306 held-out iD presets the directional rule reached 153 versus 148, using 360 versus 268 checks. Five extra hits cost 92 extra lookups. Joint superiority failed. [Comparator lock](expansion/lock.json) · [Study](expansion/REPORT.md)
 
 ### Q23. Detect an insufficient shortlist and expand it
 
-Let $r_{cj}=(1+n_{cj})/(2+n_c)$ be the smoothed field rate. Form a seven-family auxiliary mass on disclosed answers $K$ using native kernel scores,
+Let $`r_{cj}=(1+n_{cj})/(2+n_c)`$ be the smoothed field rate. Form a seven-family auxiliary mass on disclosed answers $`K`$ using native kernel scores,
 
-$$
+```math
 p_c\propto s_c^{20}\prod_{j\in K}r_{cj}^{b_j}(1-r_{cj})^{1-b_j}.
-$$
+```
 
-Review if the certified family's mass is below one half. These uncalibrated masses assume conditional independence. With binary entropy $H(u)=-u\ln u-(1-u)\ln(1-u)$ the expected information in a reserve answer is
+Review if the certified family's mass is below one half. These uncalibrated masses assume conditional independence. With binary entropy $`H(u)=-u\ln u-(1-u)\ln(1-u)`$ the expected information in a reserve answer is
 
-$$
+```math
 I_j=H\left(\sum_c p_c r_{cj}\right)-\sum_c p_c H(r_{cj}).
-$$
+```
 
-Choose its maximum, update on the actual answer and choose again. There were 62 errors among the 88 flagged and 91 among the 218 unflagged. Expansion repaired 22 and harmed 13. The reserve shuffle passed ($p=0.0011$), while the paired gain over the original panel did not ($p=0.0877$). [Evidence expansion](expansion/REPORT.md) · [Review code](../../../tools/rbf-field/expansion.py)
+Choose its maximum, update on the actual answer and choose again. There were 62 errors among the 88 flagged and 91 among the 218 unflagged. Expansion repaired 22 and harmed 13. The reserve shuffle passed ($`p=0.0011`$), while the paired gain over the original panel did not ($`p=0.0877`$). [Evidence expansion](expansion/REPORT.md) · [Review code](../../../tools/rbf-field/expansion.py)
 
 ### Q24. Value a question in units of net recognition
 
-For the original class $a$ let $B=\max_c p_c$. Reconsidering the class without further checks is worth $B-p_a$ under the model. For a check costing $k_j>0$ its further expected value is
+For the original class $`a`$ let $`B=\max_c p_c`$. Reconsidering the class without further checks is worth $`B-p_a`$ under the model. For a check costing $`k_j>0`$ its further expected value is
 
-$$
+```math
 g_j=\frac{\max_c p_cr_{cj}+\max_c p_c(1-r_{cj})-B}{k_j}.
-$$
+```
 
-Each maximum is a joint probability. Dividing by the answer probability to form a posterior and multiplying by the same probability to average cancels the normalizer. Keeping the old maximizer for both answers proves $g_j\ge0$. A question can reduce entropy while leaving both winners unchanged, giving zero immediate accuracy gain.
+Each maximum is a joint probability. Dividing by the answer probability to form a posterior and multiplying by the same probability to average cancels the normalizer. Keeping the old maximizer for both answers proves $`g_j\ge0`$. A question can reduce entropy while leaving both winners unchanged, giving zero immediate accuracy gain.
 
-For a two-check tree $T$ with paths $\ell$, $V(T)=\sum_\ell\max_c p_c\prod_{(j,b)\in\ell}r_{cj}^{b}(1-r_{cj})^{1-b}$. The per-check value is $(V(T)-B)/2$. In the sequential version, buy the largest eligible one-step gain and update only the affected row. This need not maximize the total gain of a multistep policy.
+For a two-check tree $`T`$ with paths $`\ell`$, $`V(T)=\sum_\ell\max_c p_c\prod_{(j,b)\in\ell}r_{cj}^{b}(1-r_{cj})^{1-b}`$. The per-check value is $`(V(T)-B)/2`$. In the sequential version, buy the largest eligible one-step gain and update only the affected row. This need not maximize the total gain of a multistep policy.
 
 On 350 nested presets and 252 reserve checks, both two-check queues reached 179. Sequential allocation reached 186 and recovered nine of the earlier 17 misses on the separate original replay. Random order among eligible records averaged 185.94 on nested presets. Relative to free reconsideration the sequential rule expected 32.09 net gains but realized 14. This motivates [Q25 calibration](calibration/PLAN.md). [Recovery](recovery/REPORT.md) · [Randomized scheduling](recovery/controls.json)
 
@@ -374,68 +384,72 @@ On 350 nested presets and 252 reserve checks, both two-check queues reached 179.
 
 ### Q25. Can we predict the error in the expected gain?
 
-The underlying question is what an answer buys beyond the best free decision. For a chosen unit-cost field $j$, write $a=\arg\max_c p_c$ and $b$ for the new winner conditional on its measured answer. For true class $C$, set
+The underlying question is what an answer buys beyond the best free decision. For a chosen unit-cost field $`j`$, write $`a=\arg\max_c p_c`$ and $`b`$ for the new winner conditional on its measured answer. For true class $`C`$, set
 
-$$
-Y=\mathbf 1\{b=C\}-\mathbf 1\{a=C\},\qquad
+```math
+\begin{gathered}
+Y=\mathbf 1\{b=C\}-\mathbf 1\{a=C\}, \\
 D=Y-g_j,\qquad \widehat D=f(X,j)-g_j.
-$$
+\end{gathered}
+```
 
-$Y$ counts a repair as $+1$, a harm as $-1$ and unchanged correctness as zero. Information $I_j$ is in nats. Use it as a predictor. Use Q24's $g_j$ for the subtraction because it shares the units of $Y$. A field may carry information without changing either conditional winner.
+$`Y`$ counts a repair as $`+1`$, a harm as $`-1`$ and unchanged correctness as zero. Information $`I_j`$ is in nats. Use it as a predictor. Use Q24's $`g_j`$ for the subtraction because it shares the units of $`Y`$. A field may carry information without changing either conditional winner.
 
-For a forecast using only pre-answer measurements $X$, the squared-error reduction from the correction is
+For a forecast using only pre-answer measurements $`X`$, the squared-error reduction from the correction is
 
-$$
+```math
 (Y-g_j)^2-(Y-f)^2=2D\widehat D-\widehat D^2.
-$$
+```
 
-Taking conditional expectation and completing the square gives the optimal correction $\mathbb E[Y\mid X,j]-g_j$. If the assumed joint probabilities are exact conditional on $X$, the correction vanishes. A fitted improvement tests what those assumptions leave out.
+Taking conditional expectation and completing the square gives the optimal correction $`\mathbb E[Y\mid X,j]-g_j`$. If the assumed joint probabilities are exact conditional on $`X`$, the correction vanishes. A fitted improvement tests what those assumptions leave out.
 
-Q25 fit $f$ by ridge regression on 259 development offers with 33 inputs, including class occupancy, native and powered geometry, and five spectral residuals on each chart. In 222 eligible search-term observations squared error fell from .20051 to .18858. The full estimate undershot the observed mean by .0375. At 74 first checks net repairs rose from 10 to 18. Both primary gates failed against raw Q24 ($p=.1001$ for loss and $.1058$ for ranking). In the secondary replay, the two schedules repaired 28 each. Newly introduced errors fell from 14 to four. The exploratory information-only order led with 163/299 correct. These reused iD subjects motivate an independent test of repair and harm probabilities.
+Q25 fit $`f`$ by ridge regression on 259 development offers with 33 inputs, including class occupancy, native and powered geometry, and five spectral residuals on each chart. In 222 eligible search-term observations squared error fell from .20051 to .18858. The full estimate undershot the observed mean by .0375. At 74 first checks net repairs rose from 10 to 18. Both primary gates failed against raw Q24 ($`p=.1001`$ for loss and $`.1058`$ for ranking). In the secondary replay, the two schedules repaired 28 each. Newly introduced errors fell from 14 to four. The exploratory information-only order led with 163/299 correct. These reused iD subjects motivate an independent test of repair and harm probabilities.
 
 [Q25 protocol](calibration/PLAN.md) · [Results](calibration/REPORT.md) · [Forecast code](../../../tools/rbf-field/calibration.py) · [Additional controls](calibration/controls.json)
 
 
 ### Q26. Which correct decisions will new evidence disturb?
 
-Let $X$ contain only the state available before buying field $j$. Write $R=\Pr(Y=1\mid X,j)$ and $H=\Pr(Y=-1\mid X,j)$. Only the winning class matters to this payoff. Switching from one wrong class to another contributes zero. Thus
+Let $`X`$ contain only the state available before buying field $`j`$. Write $`R=\Pr(Y=1\mid X,j)`$ and $`H=\Pr(Y=-1\mid X,j)`$. Only the winning class matters to this payoff. Switching from one wrong class to another contributes zero. Thus
 
-$$
-G=R-H,\qquad \Pr(Y=0\mid X,j)=1-R-H,\qquad
+```math
+\begin{gathered}
+G=R-H,\qquad \Pr(Y=0\mid X,j)=1-R-H, \\
 \operatorname{Var}(Y\mid X,j)=R+H-(R-H)^2 .
-$$
+\end{gathered}
+```
 
 The difference controls expected gain. The sum measures how often correctness changes and, together with the difference, determines the variance. Two checks with the same expected gain can have very different risks.
 
-**Exact decomposition under the Q24 model.** For binary outcome $z$, let $m_{cz}=p_c\Pr(z\mid c,j)$, $a=\arg\max_c p_c$ and $b_z=\arg\max_c m_{cz}$ with fixed tie handling. Only branches where the class changes can contribute. Define
+**Exact decomposition under the Q24 model.** For binary outcome $`z`$, let $`m_{cz}=p_c\Pr(z\mid c,j)`$, $`a=\arg\max_c p_c`$ and $`b_z=\arg\max_c m_{cz}`$ with fixed tie handling. Only branches where the class changes can contribute. Define
 
-$$
+```math
 R_0=\sum_{z:b_z\ne a}m_{b_z z},\qquad
 H_0=\sum_{z:b_z\ne a}m_{az}.
-$$
+```
 
 On a changed branch a repair occurs exactly when the truth is the new winner. A harm occurs exactly when it is the old winner. On unchanged branches the two joint masses are equal. Hence
 
-$$
+```math
 R_0-H_0=\sum_z(m_{b_z z}-m_{az})
 =\sum_z\max_c m_{cz}-p_a=g_j
-$$
+```
 
 for unit cost. This derivation also applies to finite answers. The algebra is exact for the assumed joint law. Its probabilities still require empirical validation. [The post-plan diagnostic](../../../tools/rbf-field/repair_diagnostics.py) checked the identity on all 17,630 held-out title–activity pairs.
 
 **Estimating the actual events.** Use the three possible changes in correctness as mutually exclusive outcomes. Two fitted logits and a zero reference yield
 
-$$
+```math
 (\widehat R,\widehat H,\widehat P_0)
 =\operatorname{softmax}(\eta_R,\eta_H,0),\qquad
 \widehat G=\widehat R-\widehat H .
-$$
+```
 
-Q26 minimizes weighted multinomial log loss with a slope penalty, using out-of-group training predictions. If each state offers $m$ fields, each receives weight $1/m$. All fields have equal cost. For additive payoff, at most one answer per title and exactly $k$ purchases, the top $k$ conditional net gains maximize the expected total by exchange. With re-estimation after answers this greedy result need not hold. If harm costs $\lambda$ times a repair and the price is $c_j$ in payoff units, the one-step utility becomes $R-\lambda H-c_j$. The experiment fixed $\lambda=1$ and matched the number of purchases.
+Q26 minimizes weighted multinomial log loss with a slope penalty, using out-of-group training predictions. If each state offers $`m`$ fields, each receives weight $`1/m`$. All fields have equal cost. For additive payoff, at most one answer per title and exactly $`k`$ purchases, the top $`k`$ conditional net gains maximize the expected total by exchange. With re-estimation after answers this greedy result need not hold. If harm costs $`\lambda`$ times a repair and the price is $`c_j`$ in payoff units, the one-step utility becomes $`R-\lambda H-c_j`$. The experiment fixed $`\lambda=1`$ and matched the number of purchases.
 
-**Why the decomposition matters.** With errors $e_R=\widehat R-R$ and $e_H=\widehat H-H$, squared net bias at a state is $e_R^2+e_H^2-2e_Re_H$. Same-direction errors can cancel. On 218 eligible O*NET titles, the full model predicted 26.53 repairs and 10.21 harms. The observed counts were 33 and 19, giving +14 versus a forecast of +16.32. The net appeared close while the harm count was nearly twice its forecast.
+**Why the decomposition matters.** With errors $`e_R=\widehat R-R`$ and $`e_H=\widehat H-H`$, squared net bias at a state is $`e_R^2+e_H^2-2e_Re_H`$. Same-direction errors can cancel. On 218 eligible O*NET titles, the full model predicted 26.53 repairs and 10.21 harms. The observed counts were 33 and 19, giving +14 versus a forecast of +16.32. The net appeared close while the harm count was nearly twice its forecast.
 
-At 109 checks the full and information orders each earned +10. They shared 83 purchases that accounted for +9. The full order also trailed the repair-only order (+13) and raw $g_j$ (+19). This independent test established no advantage of the added geometric and spectral predictors. The next calibration target is the joint accuracy of the two event rates, including the frequency of changes between two wrong classes.
+At 109 checks the full and information orders each earned +10. They shared 83 purchases that accounted for +9. The full order also trailed the repair-only order (+13) and raw $`g_j`$ (+19). This independent test established no advantage of the added geometric and spectral predictors. The next calibration target is the joint accuracy of the two event rates, including the frequency of changes between two wrong classes.
 
 [Q26 protocol](repair/PLAN.md) · [Results and limits](repair/REPORT.md) · [Event diagnostics](repair/diagnostics.json) · [Model](../../../tools/rbf-field/repair.py) · [Offline tool](../../../tools/rbf-field/REPAIR.md)
 
@@ -444,42 +458,44 @@ At 109 checks the full and information orders each earned +10. They shared 83 pu
 
 ### Q27. Where will the winner move, and when does that help?
 
-Fix the old winner $a$ for title $x$, the current class distribution $p$ and a binary field $j$. For answer $z$ with class-conditional likelihood $L_{cz}$, use
+Fix the old winner $`a`$ for title $`x`$, the current class distribution $`p`$ and a binary field $`j`$. For answer $`z`$ with class-conditional likelihood $`L_{cz}`$, use
 
-$$
-m_{cz}=p_cL_{cz},\quad w_z=\sum_c m_{cz},\quad
+```math
+\begin{gathered}
+m_{cz}=p_cL_{cz},\quad w_z=\sum_c m_{cz}, \\
 p^z_c=m_{cz}/w_z,\quad b_z=\arg\max_c p^z_c .
-$$
+\end{gathered}
+```
 
 With deterministic tie breaking and positive branch mass, the row of the destination law is
 
-$$
+```math
 T_{ab}^{(j)}(x)=\sum_z w_z\mathbf 1\{b_z=b\}.
-$$
+```
 
-The row sums to one. It has at most two nonzero entries. If both answers preserve the winner the diagonal is one. Different old classes at fixed $x$ are not observed counterfactuals. Pool rows only across cases sharing the old winner. This conditional law depends on the full state, so repeatedly multiplying a pooled matrix would discard evidence history.
+The row sums to one. It has at most two nonzero entries. If both answers preserve the winner the diagonal is one. Different old classes at fixed $`x`$ are not observed counterfactuals. Pool rows only across cases sharing the old winner. This conditional law depends on the full state, so repeatedly multiplying a pooled matrix would discard evidence history.
 
-**Destination versus correctness.** On a changed branch define $(R_z,H_z,W_z)=(p^z_{b_z},p^z_a,1-p^z_a-p^z_{b_z})$. These are model probabilities of repair, harm and wrong-to-wrong. The probability of repair given the old class was wrong is $R_z/(R_z+W_z)$. Knowing that the old class was wrong is permitted only for scoring this conditional contrast. The operational priority uses all branches,
+**Destination versus correctness.** On a changed branch define $`(R_z,H_z,W_z)=(p^z_{b_z},p^z_a,1-p^z_a-p^z_{b_z})`$. These are model probabilities of repair, harm and wrong-to-wrong. The probability of repair given the old class was wrong is $`R_z/(R_z+W_z)`$. Knowing that the old class was wrong is permitted only for scoring this conditional contrast. The operational priority uses all branches,
 
-$$
+```math
 G_j=\sum_{z:b_z\ne a} w_z(R_z-H_z).
-$$
+```
 
 With direct masses this exactly recovers Q24. Q27 also fits two corrections to the log odds relative to wrong-to-wrong, using only reference folds. The destination law stays fixed.
 
-**Direction and size.** In each chart let $u$ be the title, $v_j$ the field vector, $c_k$ a unit class centroid and $P_u=I-uu^\top$. For $\delta=c_b-c_a$, the signed field alignment is
+**Direction and size.** In each chart let $`u`$ be the title, $`v_j`$ the field vector, $`c_k`$ a unit class centroid and $`P_u=I-uu^\top`$. For $`\delta=c_b-c_a`$, the signed field alignment is
 
-$$
+```math
 (2z-1)\frac{\langle P_u\delta,P_uv_j\rangle}{\|P_u\delta\|\|P_uv_j\|}.
-$$
+```
 
-Use zero on a degenerate tangent. Sign reversal on a no answer is a feature convention. Also measure $u^\top\delta$, $\|\delta\|$ and the chord between $U(\sum p_k c_k)$ and $U(\sum p^z_k c_k)$. The last quantity describes movement of a class-weighted estimate. The observed embedding stays fixed. For each Q19 kernel take destination minus source class alignment for the title and the signed field. This gives 10 spectral contrasts per chart.
+Use zero on a degenerate tangent. Sign reversal on a no answer is a feature convention. Also measure $`u^\top\delta`$, $`\|\delta\|`$ and the chord between $`U(\sum p_k c_k)`$ and $`U(\sum p^z_k c_k)`$. The last quantity describes movement of a class-weighted estimate. The observed embedding stays fixed. For each Q19 kernel take destination minus source class alignment for the title and the signed field. This gives 10 spectral contrasts per chart.
 
-**One-answer ceiling.** For the true class $C_i$ and recorded answers $z_{ij}$, the maximum correct count with optional abstention, unrestricted field choice, a fixed updater and at most one purchase per title is
+**One-answer ceiling.** For the true class $`C_i`$ and recorded answers $`z_{ij}`$, the maximum correct count with optional abstention, unrestricted field choice, a fixed updater and at most one purchase per title is
 
-$$
+```math
 N_{\rm free}+\sum_{i:a_i\ne C_i}\mathbf 1\{C_i\in\{b_{ij}(z_{ij}):j\in J\}\}.
-$$
+```
 
 Each initially wrong title can contribute at most one repair. An oracle can attain that count by keeping every correct title and choosing one repairing field wherever it exists. This is a retrospective bound. A budget and hidden answers restrict a real selector further.
 
@@ -490,106 +506,114 @@ On 430 titles and 35 skills the law predicted 835.43 changes and 818 occurred. O
 
 ### Q28. Can several individually insufficient answers reach the correct class?
 
-For title $x$, let $p_c$ be Q27's normalized native RBF class mass after the power of 20. For each field let $r_{cj}=(1+n_{cj}^{+})/(2+n_c)$ from the references and $L_{jc}=r_{cj}^{z_j}(1-r_{cj})^{1-z_j}$ on its recorded answer. Under conditional independence, normalize $p_c\prod_{j\in S}L_{jc}$ across classes to conserve unit mass. Its winner $h_S$ uses the first index on ties.
+For title $`x`$, let $`p_c`$ be Q27's normalized native RBF class mass after the power of 20. For each field let $`r_{cj}=(1+n_{cj}^{+})/(2+n_c)`$ from the references and $`L_{jc}=r_{cj}^{z_j}(1-r_{cj})^{1-z_j}`$ on its recorded answer. Under conditional independence, normalize $`p_c\prod_{j\in S}L_{jc}`$ across classes to conserve unit mass. Its winner $`h_S`$ uses the first index on ties.
 
-$$
-m_c(x,z)=\min_{S:h_S=c}|S|,\qquad
+```math
+\begin{gathered}
+m_c(x,z)=\min_{S:h_S=c}|S|, \\
 \mathcal R_k(x,z)=\{c:m_c\le k\},\quad \min\varnothing=\infty .
-$$
+\end{gathered}
+```
 
-The empty set costs zero. Introduce binary choices $b_j$ and minimize $\sum_j b_j$ subject to each rival $d\ne c$ satisfying
+The empty set costs zero. Introduce binary choices $`b_j`$ and minimize $`\sum_j b_j`$ subject to each rival $`d\ne c`$ satisfying
 
-$$
+```math
 \log(p_c/p_d)+\sum_j b_j\log(L_{jc}/L_{jd})\ge 0.
-$$
+```
 
 A tie with an earlier index must be rejected. The [solver](../../../tools/rbf-field/reachability.py) rechecks products, excludes rejected candidates and re-solves. This turns the Q15 signed ratio into a simultaneous comparison against all rivals. Reversing a comparison flips its sign. The sets are nested by inclusion of feasible subsets. Accuracy after forcing every answer need not be monotone.
 
-**Before seeing answers.** Write $u_j=2z_j-1$. Let $F_{S,c}(u)$ indicate $h_S(u)=c$ and $h_B(u_B)\ne c$ for every proper subset $B\subsetneq S$, including the empty set. This is a locally necessary combination. Other fields might give a shorter route. On the $k$-answer cube,
+**Before seeing answers.** Write $`u_j=2z_j-1`$. Let $`F_{S,c}(u)`$ indicate $`h_S(u)=c`$ and $`h_B(u_B)\ne c`$ for every proper subset $`B\subsetneq S`$, including the empty set. This is a locally necessary combination. Other fields might give a shorter route. On the $`k`$-answer cube,
 
-$$
-\widehat F_{S,c}(A)=2^{-k}\sum_u F_{S,c}(u)\prod_{j\in A}u_j,\qquad
+```math
+\begin{gathered}
+\widehat F_{S,c}(A)=2^{-k}\sum_u F_{S,c}(u)\prod_{j\in A}u_j, \\
 D_{\le d}(S)=\sum_c p_c\sum_{\substack{A\subseteq S\\ |A|\le d}}
 \widehat F_{S,c}(A)\prod_{j\in A}(2r_{cj}-1).
-$$
+\end{gathered}
+```
 
-Conditional independence factors the expected character into these means. Walsh inversion therefore makes $D_{\le k}$ the model probability of a locally irreducible correct change. A truncated sum can be negative. Degree $d$ has $\binom{k}{d}$ terms per class. The signs and answer moments matter. For a pair, the interaction coefficient is $(F_{++}-F_{+-}-F_{-+}+F_{--})/4$. The nonlinear winner test can create a degree-two contribution even when log odds add exactly. This is a Fourier transform of the decision on possible answers, distinct from the embedding spectrum. It does not establish conditional dependence between the ratings.
+Conditional independence factors the expected character into these means. Walsh inversion therefore makes $`D_{\le k}`$ the model probability of a locally irreducible correct change. A truncated sum can be negative. Degree $`d`$ has $`\binom{k}{d}`$ terms per class. The signs and answer moments matter. For a pair, the interaction coefficient is $`(F_{++}-F_{+-}-F_{-+}+F_{--})/4`$. The nonlinear winner test can create a degree-two contribution even when log odds add exactly. This is a Fourier transform of the decision on possible answers, distinct from the embedding spectrum. It does not establish conditional dependence between the ratings.
 
-The separate net objective is $\sum_z\max_c p_c\prod_{j\in S}L_{jc}(z_j)-\max_c p_c$. It values all repairs minus harms under the model. On the 23 minimum-two skill titles the full pair AUC exceeded degree one by .002568. Applied across all 430 titles, it gave 43 repairs and 35 harms versus 35 and 15 for expected net gain. The conditional ranking result does not establish a deployment benefit.
+The separate net objective is $`\sum_z\max_c p_c\prod_{j\in S}L_{jc}(z_j)-\max_c p_c`$. It values all repairs minus harms under the model. On the 23 minimum-two skill titles the full pair AUC exceeded degree one by .002568. Applied across all 430 titles, it gave 43 repairs and 35 harms versus 35 and 15 for expected net gain. The conditional ranking result does not establish a deployment benefit.
 
 [Protocol](reachability/PLAN.md) · [Results](reachability/REPORT.md) · [Curves](reachability/curves.json) · [Walsh implementation](../../../tools/rbf-field/reach_fourier.py)
 
 
 #### Fusion on the class sphere
 
-Where does the combination happen? The title stays at $x\in S^{1023}$. Write the 22 class probabilities in square-root coordinates $a_c=\sqrt{p_c}$. Then $\sum_c a_c^2=1$ and $a$ lies on the positive part of $S^{21}$. For a verified answer with likelihood vector $L_j$, the update is
+Where does the combination happen? The title stays at $`x\in S^{1023}`$. Write the 22 class probabilities in square-root coordinates $`a_c=\sqrt{p_c}`$. Then $`\sum_c a_c^2=1`$ and $`a`$ lies on the positive part of $`S^{21}`$. For a verified answer with likelihood vector $`L_j`$, the update is
 
-$$
+```math
+\begin{gathered}
 a'=U(a\odot\sqrt{L_j}),\qquad
-(a'_c)^2=\frac{p_c L_{jc}}{\sum_d p_d L_{jd}},\qquad
+(a'_c)^2=\frac{p_c L_{jc}}{\sum_d p_d L_{jd}}, \\
 2\log_2(a'_c/a'_d)=\log_2(p_c/p_d)+\log_2(L_{jc}/L_{jd}).
-$$
+\end{gathered}
+```
 
-Here $\odot$ denotes componentwise multiplication. Squaring recovers the original posterior. The sign of the reciprocal comparison is the side of the great sphere $a_c=a_d$. Its signed angular distance is $\arcsin((a_c-a_d)/\sqrt{2})$, since $(e_c-e_d)/\sqrt{2}$ is its unit normal. Winning requires the correct side against **all** rivals with the same tie rule. This identity gives a geometric interpretation of the existing update. It adds no training, lens or measured gain. Compare the [three feature fusion methods](SOURCES.md#hyperspherical-fusion).
+Here $`\odot`$ denotes componentwise multiplication. Squaring recovers the original posterior. The sign of the reciprocal comparison is the side of the great sphere $`a_c=a_d`$. Its signed angular distance is $`\arcsin((a_c-a_d)/\sqrt{2})`$, since $`(e_c-e_d)/\sqrt{2}`$ is its unit normal. Winning requires the correct side against **all** rivals with the same tie rule. This identity gives a geometric interpretation of the existing update. It adds no training, lens or measured gain. Compare the [three feature fusion methods](SOURCES.md#hyperspherical-fusion).
 
-For [Nannies](reachability/REPORT.md#what-changed-for-one-title), the signed distance for 39 against 29 starts at $-15.68^\circ$. Science alone gives $-4.18^\circ$ and Systems Analysis alone gives $-7.64^\circ$. Both ratings below 3 give $+3.07^\circ$ and 39 wins across all 22 groups. The **log ratios** add. The angles do not.
+For [Nannies](reachability/REPORT.md#what-changed-for-one-title), the signed distance for 39 against 29 starts at $`-15.68^\circ`$. Science alone gives $`-4.18^\circ`$ and Systems Analysis alone gives $`-7.64^\circ`$. Both ratings below 3 give $`+3.07^\circ`$ and 39 wins across all 22 groups. The **log ratios** add. The angles do not.
 
 #### Minimum cost with paired answers
 
-The [Q29 model](#adaptive-stopping) partitions the fields into disjoint blocks. In a pair $B=\{j,k\}$ the legal nonempty choices $T$ are $\{j\},\{k\},B$. For each class use the marginal likelihood for a singleton and the joint likelihood for both, equivalently $L_{jc}(z_j)L_{kc}(z_k\mid z_j)$. The second factor must condition on the first answer. Products across blocks retain the square-root identity above.
+The [Q29 model](#adaptive-stopping) partitions the fields into disjoint blocks. In a pair $`B=\{j,k\}`$ the legal nonempty choices $`T`$ are $`\{j\},\{k\},B`$. For each class use the marginal likelihood for a singleton and the joint likelihood for both, equivalently $`L_{jc}(z_j)L_{kc}(z_k\mid z_j)`$. The second factor must condition on the first answer. Products across blocks retain the square-root identity above.
 
-For a field menu $A$ let $\mathcal T_B$ consist of nonempty subsets of $A\cap B$. Use binary variables $b_{BT}$ with $\sum_{T\in\mathcal T_B} b_{BT}\le1$. All zero skips the block. Minimize
+For a field menu $`A`$ let $`\mathcal T_B`$ consist of nonempty subsets of $`A\cap B`$. Use binary variables $`b_{BT}`$ with $`\sum_{T\in\mathcal T_B} b_{BT}\le1`$. All zero skips the block. Minimize
 
-$$
-\sum_{B,T}|T|b_{BT}
-\quad\text{subject to}\quad
+```math
+\begin{gathered}
+\sum_{B,T}|T|b_{BT} \\
+\quad \quad\text{subject to}\quad
 \log(p_c/p_d)+\sum_{B,T} b_{BT}
 \log\frac{P(z_T\mid c)}{P(z_T\mid d)}\ge0
 \quad(d\ne c).
-$$
+\end{gathered}
+```
 
-Every allowed subset has one block decomposition. Each feasible solution specifies an actual set of fields, with ties checked by replay. Restricting $A$ to the questions a policy bought gives a second hindsight bound. For an initial error, a correct final result implies a correct prefix, which implies a correct subset of purchased answers, which implies enough purchases to meet the unrestricted minimum. [Measured gaps and replay](reachability/PAIRED.md) quantify each implication. The gold class enters this audit only after the choices are fixed.
+Every allowed subset has one block decomposition. Each feasible solution specifies an actual set of fields, with ties checked by replay. Restricting $`A`$ to the questions a policy bought gives a second hindsight bound. For an initial error, a correct final result implies a correct prefix, which implies a correct subset of purchased answers, which implies enough purchases to meet the unrestricted minimum. [Measured gaps and replay](reachability/PAIRED.md) quantify each implication. The gold class enters this audit only after the choices are fixed.
 
 ## Adaptive stopping
 
 ### Q29. When is another answer worth its cost?
 
-Q28 measured the least evidence that could win with hindsight. To choose before seeing a rating, let $s=(x,S,z_S)$ include the observed values and their field indices. Write $p_c(s)$ for the normalized class mass, $M(s)=\max_c p_c(s)$, and $r_{jc}(s)$ for the class-conditional chance of yes. The marginal probability of answer $z$ is $q_j(z)=\sum_c p_c(s)L_{jc}(z\mid s)$. The next mass is $p_c(s)L_{jc}(z\mid s)/q_j(z)$ with $L_{jc}(1\mid s)=r_{jc}(s)$ and $L_{jc}(0\mid s)=1-r_{jc}(s)$.
+Q28 measured the least evidence that could win with hindsight. To choose before seeing a rating, let $`s=(x,S,z_S)`$ include the observed values and their field indices. Write $`p_c(s)`$ for the normalized class mass, $`M(s)=\max_c p_c(s)`$, and $`r_{jc}(s)`$ for the class-conditional chance of yes. The marginal probability of answer $`z`$ is $`q_j(z)=\sum_c p_c(s)L_{jc}(z\mid s)`$. The next mass is $`p_c(s)L_{jc}(z\mid s)/q_j(z)`$ with $`L_{jc}(1\mid s)=r_{jc}(s)`$ and $`L_{jc}(0\mid s)=1-r_{jc}(s)`$.
 
-With $h$ checks left, $V_0(s)=M(s)$. Define $s_{jz}$ by appending the verified answer. For nonempty remaining menus,
+With $`h`$ checks left, $`V_0(s)=M(s)`$. Define $`s_{jz}`$ by appending the verified answer. For nonempty remaining menus,
 
-$$
+```math
 V_h(s)=\max\left\{M(s),\max_{j\notin S}
 \left[-\lambda_j+\sum_{z=0}^1 q_j(z)V_{h-1}(s_{jz})\right]\right\}.
-$$
+```
 
 Stop on equal value or an empty menu. A one-step gain before price is
 
-$$
+```math
 g_j=\sum_z\max_c p_c(s)L_{jc}(z\mid s)-M(s)\ge 0.
-$$
+```
 
-The inequality follows by holding the current winner fixed on both branches. Equality holds exactly when that winner still maximizes on both branches, allowing ties. Its odds can still shift. This supplies a strict test for combination value even if every $g_j=0$.
+The inequality follows by holding the current winner fixed on both branches. Equality holds exactly when that winner still maximizes on both branches, allowing ties. Its odds can still shift. This supplies a strict test for combination value even if every $`g_j=0`$.
 
-**Two steps.** For a first answer $z$, stop with joint payoff $\max_c p_cL_{jc}(z)$ or choose a distinct remaining $k$ to maximize
+**Two steps.** For a first answer $`z`$, stop with joint payoff $`\max_c p_cL_{jc}(z)`$ or choose a distinct remaining $`k`$ to maximize
 
-$$
+```math
 \sum_w\max_c p_c P(z_j=z,z_k=w\mid c,s)-q_j(z)\lambda_k.
-$$
+```
 
 Sum branch maxima, subtract the first price once and compare with stopping. The optimal second question can differ by branch. Q28's signed Walsh interactions concern changes in the winner. The present objective also prices every branch and accounts for damage to existing correct predictions through terminal accuracy.
 
-**Dependence.** Match disjoint fields by decreasing absolute within-class residual correlation on references. For a matched pair use $J_{11,c}=\frac12[(n_{11,c}+1/2)/(n_c+2)+r_{jc}r_{kc}]$. The smoothed marginal rates determine the remaining cells. After observing $j$, update its partner by conditioning this table. Treat blocks as independent given class. This is a partial model for correlated ratings. The independent control retains Q28's product.
+**Dependence.** Match disjoint fields by decreasing absolute within-class residual correlation on references. For a matched pair use $`J_{11,c}=\frac12[(n_{11,c}+1/2)/(n_c+2)+r_{jc}r_{kc}]`$. The smoothed marginal rates determine the remaining cells. After observing $`j`$, update its partner by conditioning this table. Treat blocks as independent given class. This is a partial model for correlated ratings. The independent control retains Q28's product.
 
-**Beyond two.** Try one chain per rival. At each node choose the remaining question with largest absolute rate difference between that rival and the initial winner. Follow the answer favoring the rival and stop on the other answer. If $w_t$ is the probability of reaching depth $t$, $w_0=1$, and $s_t^-$ denotes the exit at that step, the length-$d$ candidate has value
+**Beyond two.** Try one chain per rival. At each node choose the remaining question with largest absolute rate difference between that rival and the initial winner. Follow the answer favoring the rival and stop on the other answer. If $`w_t`$ is the probability of reaching depth $`t`$, $`w_0=1`$, and $`s_t^-`$ denotes the exit at that step, the length-$`d`$ candidate has value
 
-$$
+```math
 \sum_{t=1}^d\left[(w_{t-1}-w_t)M(s_t^-)-w_{t-1}\lambda_{j_t}\right]+w_d M(s_d).
-$$
+```
 
 Each candidate gives a feasible model value. The long search compares these with the exact one- and two-step choices, buys one answer and replans. The hard limit of 22 does not imply an exhaustive depth-22 solution. Even an exact solver optimizes a fitted law that can misprice the real answers.
 
-**Measurement.** At $\lambda=.005$ the original split gives $300-.005(2229)=288.855$ for long search and $307-.005(603)=303.985$ for one step. The paired difference is −15.130 correct-equivalent units (95% group bootstrap −27.553 to −2.972). A correct prefix followed by a wrong terminal label is a lost repair only if the original prediction was wrong. Long search lost 17 of 63 such opportunities. Selecting a historical prefix by its true label would leak the answer.
+**Measurement.** At $`\lambda=.005`$ the original split gives $`300-.005(2229)=288.855`$ for long search and $`307-.005(603)=303.985`$ for one step. The paired difference is −15.130 correct-equivalent units (95% group bootstrap −27.553 to −2.972). A correct prefix followed by a wrong terminal label is a lost repair only if the original prediction was wrong. Long search lost 17 of 63 such opportunities. Selecting a historical prefix by its true label would leak the answer.
 
 [Plan](adaptive/PLAN.md) · [Findings](adaptive/REPORT.md) · [Scores](adaptive/results.json) · [Policy](../../../tools/rbf-field/adaptive.mjs)
 
@@ -597,75 +621,79 @@ Each candidate gives a feasible model value. The long search compares these with
 
 ### Q30. Does spherical averaging improve adaptive recognition?
 
-Keep the Q29 title prior and paired conditional rate $a_{cj}(s)$. For a second forecast, each reference $i$ in class $c$ gives field $j$ the rate $t_{ij}=0.8z_{ij}+0.2r_{cj}$ with $r_{cj}$ the Q28 smoothed marginal. Begin with uniform profile weights within each class. At state $s$ with purchased answers $z_S$,
+Keep the Q29 title prior and paired conditional rate $`a_{cj}(s)`$. For a second forecast, each reference $`i`$ in class $`c`$ gives field $`j`$ the rate $`t_{ij}=0.8z_{ij}+0.2r_{cj}`$ with $`r_{cj}`$ the Q28 smoothed marginal. Begin with uniform profile weights within each class. At state $`s`$ with purchased answers $`z_S`$,
 
-$$
-w_{i|c}(s)\propto \prod_{j\in S}t_{ij}^{z_j}(1-t_{ij})^{1-z_j},\qquad
+```math
+\begin{gathered}
+w_{i|c}(s)\propto \prod_{j\in S}t_{ij}^{z_j}(1-t_{ij})^{1-z_j}, \\
 b_{cj}(s)=\sum_{i\in R_c}w_{i|c}(s)t_{ij},\qquad
 \sum_{i\in R_c}w_{i|c}(s)=1.
-$$
+\end{gathered}
+```
 
 This mixture lets any purchased answer change the forecast of another through the reference profiles. Both forecasts use the same references. Multiplying them as independent measurements would count shared evidence twice.
 
-**Where fusion acts.** The title is on $S^{1023}$ and square-root class mass on $S^{21}$. For each candidate question and class the two answer forecasts lie on a third sphere, the positive arc of $S^1$. Put $v(r)=(\sqrt{1-r},\sqrt r)$ and $\theta_r=\arcsin\sqrt r$. The fused yes probability is
+**Where fusion acts.** The title is on $`S^{1023}`$ and square-root class mass on $`S^{21}`$. For each candidate question and class the two answer forecasts lie on a third sphere, the positive arc of $`S^1`$. Put $`v(r)=(\sqrt{1-r},\sqrt r)`$ and $`\theta_r=\arcsin\sqrt r`$. The fused yes probability is
 
-$$
+```math
 f(a,b)=\big[U(v(a)+v(b))\big]_2^2
 =\sin^2\!\left(\frac{\theta_a+\theta_b}{2}\right).
-$$
+```
 
-The sum of the two unit vectors is $2\cos((\theta_a-\theta_b)/2)$ times the midpoint unit vector. The factor is positive on this arc. This proves the identity, symmetry, $f(a,a)=a$ and $f(1-a,1-b)=1-f(a,b)$. The arithmetic control uses $(a+b)/2$. These are explicit alternatives inspired by the [fusion studies](SOURCES.md#hyperspherical-fusion).
+The sum of the two unit vectors is $`2\cos((\theta_a-\theta_b)/2)`$ times the midpoint unit vector. The factor is positive on this arc. This proves the identity, symmetry, $`f(a,a)=a`$ and $`f(1-a,1-b)=1-f(a,b)`$. The arithmetic control uses $`(a+b)/2`$. These are explicit alternatives inspired by the [fusion studies](SOURCES.md#hyperspherical-fusion).
 
-Use $f$ as the yes rate in the Q29 branch probabilities and class update. The paired and profile states each condition on the verified bit by their own laws. In general, successive fused rates need not define the same joint likelihood in both orders. Q28's unordered subset optimum and its order-independent Walsh calculation cannot simply be transferred to this sequential policy.
+Use $`f`$ as the yes rate in the Q29 branch probabilities and class update. The paired and profile states each condition on the verified bit by their own laws. In general, successive fused rates need not define the same joint likelihood in both orders. Q28's unordered subset optimum and its order-independent Walsh calculation cannot simply be transferred to this sequential policy.
 
-**Action rule.** For price $\lambda=.005$, try the highest single gain $g_j$ first. Buy if it exceeds price by more than $10^{-12}$. Otherwise rank unused fields by
+**Action rule.** For price $`\lambda=.005`$, try the highest single gain $`g_j`$ first. Buy if it exceeds price by more than $`10^{-12}`$. Otherwise rank unused fields by
 
-$$
+```math
 I_j=H_2\!\left(\sum_c p_c f_{cj}\right)-\sum_c p_c H_2(f_{cj}),
-$$
+```
 
-where $H_2$ is binary entropy in bits. Freeze the top eight (or all remaining if fewer) for this plan. Apply the Q29 stopping recursion on that menu with horizon $\min(3,22-|S|)$. Each branch may stop. If the root continues, execute the selected branches until a leaf, then reopen the menu. Stop at the cap or if the root offers no improvement. The recursion is exact on the frozen shortlist. The single-first priority, horizon and shortlist restrict the set of plans searched.
+where $`H_2`$ is binary entropy in bits. Freeze the top eight (or all remaining if fewer) for this plan. Apply the Q29 stopping recursion on that menu with horizon $`\min(3,22-|S|)`$. Each branch may stop. If the root continues, execute the selected branches until a leaf, then reopen the menu. Stop at the cap or if the root offers no improvement. The recursion is exact on the frozen shortlist. The single-first priority, horizon and shortlist restrict the set of plans searched.
 
-For the shared pool use zero price. A leaf costs zero and a question costs $D(s)=1+\sum_z q_j(z)D(s_{jz})$ in expectation through this plan. Rank active offers by $(V-M)/D$. A purchase updates that title and the 705th ends the queue. The priced and pooled rankings answer different questions.
+For the shared pool use zero price. A leaf costs zero and a question costs $`D(s)=1+\sum_z q_j(z)D(s_{jz})`$ in expectation through this plan. Rank active offers by $`(V-M)/D`$. A purchase updates that title and the 705th ends the queue. The priced and pooled rankings answer different questions.
 
-**Measurement.** Spherical planning tied Q29 one-step at 307 correct but cost 2,155 versus 603 checks. The utility difference was $-7.760$ and against arithmetic was $+0.665$. Neither paired interval excluded zero. [Plan](fusion/PLAN.md) · [Findings](fusion/REPORT.md) · [Scores](fusion/results.json) · [Policy](../../../tools/rbf-field/fusion.mjs)
+**Measurement.** Spherical planning tied Q29 one-step at 307 correct but cost 2,155 versus 603 checks. The utility difference was $`-7.760`$ and against arithmetic was $`+0.665`$. Neither paired interval excluded zero. [Plan](fusion/PLAN.md) · [Findings](fusion/REPORT.md) · [Scores](fusion/results.json) · [Policy](../../../tools/rbf-field/fusion.mjs)
 
 ## Switch trust
 
 ### Q31. Can a learned weight separate repair from harm before accepting a proposal?
 
-Let $p$ denote Q30's class distribution just before the verified bit, $v$ its updated distribution and $u$ the last accepted snapshot. Let $a=\arg\max u$ and $b=\arg\max v$. Agreement refreshes $u$ to $v$. Otherwise restrict to the two competing classes, normalize and take square roots. Their angles from the incumbent axis are
+Let $`p`$ denote Q30's class distribution just before the verified bit, $`v`$ its updated distribution and $`u`$ the last accepted snapshot. Let $`a=\arg\max u`$ and $`b=\arg\max v`$. Agreement refreshes $`u`$ to $`v`$. Otherwise restrict to the two competing classes, normalize and take square roots. Their angles from the incumbent axis are
 
-$$
-\alpha=\operatorname{atan2}(\sqrt{u_b},\sqrt{u_a}),\qquad
+```math
+\begin{gathered}
+\alpha=\operatorname{atan2}(\sqrt{u_b},\sqrt{u_a}), \\
 \beta=\operatorname{atan2}(\sqrt{v_b},\sqrt{v_a}),\qquad
 \alpha\le\pi/4\le\beta .
-$$
+\end{gathered}
+```
 
-At arc fraction $w$ the challenger has pair mass $\sin^2(\alpha+w(\beta-\alpha))$. Replace the accepted class and snapshot iff $\alpha+w(\beta-\alpha)>\pi/4$ (numerical tolerance $10^{-14}$). Thus for a nonzero arc the threshold is $(\pi/4-\alpha)/(\beta-\alpha)$. The full Q30 posterior always advances to $v$, even on a hold. Interpolation decides the class only. A separate control directly accepts when $w>1/2$.
+At arc fraction $`w`$ the challenger has pair mass $`\sin^2(\alpha+w(\beta-\alpha))`$. Replace the accepted class and snapshot iff $`\alpha+w(\beta-\alpha)>\pi/4`$ (numerical tolerance $`10^{-14}`$). Thus for a nonzero arc the threshold is $`(\pi/4-\alpha)/(\beta-\alpha)`$. The full Q30 posterior always advances to $`v`$, even on a hold. Interpolation decides the class only. A separate control directly accepts when $`w>1/2`$.
 
-**Fit.** Define $\ell(q)=\log(q_b/q_a)$ and $D(q,r)=\arccos\sum_c\sqrt{q_cr_c}$. For raw changes in reference-side out-of-fold trajectories we have $u=p$. With standardized features $X$ estimate
+**Fit.** Define $`\ell(q)=\log(q_b/q_a)`$ and $`D(q,r)=\arccos\sum_c\sqrt{q_cr_c}`$. For raw changes in reference-side out-of-fold trajectories we have $`u=p`$. With standardized features $`X`$ estimate
 
-$$
+```math
 w=\sigma(\theta_0+\theta^\top X)\approx P(Y=b\mid Y\in\{a,b\},X)
-$$
+```
 
-by summed binary log loss plus $5\|\theta\|_2^2/2$. Wrong-to-wrong changes remain possible in use. Conditional ranking cannot tell us the chance both classes are wrong. The following features use only the title prior $p_0$, the past raw leaders, the current forecasts and the just verified answer.
+by summed binary log loss plus $`5\|\theta\|_2^2/2`$. Wrong-to-wrong changes remain possible in use. Conditional ranking cannot tell us the chance both classes are wrong. The following features use only the title prior $`p_0`$, the past raw leaders, the current forecasts and the just verified answer.
 
-- **Margins.** $-\ell(u),\ell(v)$.
-- **Forecast disagreement.** For paired and profile yes rates $r_c,t_c$ take the $p$-weighted RMS difference of $\arcsin\sqrt{r_c}$ and $\arcsin\sqrt{t_c}$. For observed bit $z$ set $f_z(q)=zq+(1-z)(1-q)$. Also take $|\ell(f_z(r))-\ell(f_z(t))|$ with elementwise likelihoods.
-- **Displacement.** $D(u,v),D(p,v),\beta-\alpha$. The first two coincide in training and may differ after a hold. Their independent effects cannot be learned from those training changes.
-- **Stability.** Use $\log(1+\text{current raw run of }a)$, the number of raw changes and the count of $b$ leads minus $a$ leads (each count statistic divided by history length), and $\ell(p_0)$. Include the initial vote and exclude the pending one.
-- **Lens ablation.** Add $\ell(p_0^{L_s})-\ell(p_0)$, where S4 uses the reference pole and RMS above. Recompute the normalized kernel centroids and median reference bandwidth with both reference and query mapped. The title power stays 20. No verified bit changes either title embedding.
+- **Margins.** $`-\ell(u),\ell(v)`$.
+- **Forecast disagreement.** For paired and profile yes rates $`r_c,t_c`$ take the $`p`$-weighted RMS difference of $`\arcsin\sqrt{r_c}`$ and $`\arcsin\sqrt{t_c}`$. For observed bit $`z`$ set $`f_z(q)=zq+(1-z)(1-q)`$. Also take $`|\ell(f_z(r))-\ell(f_z(t))|`$ with elementwise likelihoods.
+- **Displacement.** $`D(u,v),D(p,v),\beta-\alpha`$. The first two coincide in training and may differ after a hold. Their independent effects cannot be learned from those training changes.
+- **Stability.** Use $`\log(1+\text{current raw run of }a)`$, the number of raw changes and the count of $`b`$ leads minus $`a`$ leads (each count statistic divided by history length), and $`\ell(p_0)`$. Include the initial vote and exclude the pending one.
+- **Lens ablation.** Add $`\ell(p_0^{L_s})-\ell(p_0)`$, where S4 uses the reference pole and RMS above. Recompute the normalized kernel centroids and median reference bandwidth with both reference and query mapped. The title power stays 20. No verified bit changes either title embedding.
 
-**Which sphere?** On the complex chart $\phi(z)=(az+b)/(cz+d)$ with $ad-bc=1$, the Euclidean scale is $|\phi'(z)|=1/|cz+d|^2$. The round-sphere length factor is
+**Which sphere?** On the complex chart $`\phi(z)=(az+b)/(cz+d)`$ with $`ad-bc=1`$, the Euclidean scale is $`|\phi'(z)|=1/|cz+d|^2`$. The round-sphere length factor is
 
-$$
+```math
 |\phi'(z)|\frac{1+|z|^2}{1+|\phi(z)|^2}
 =\frac{1+|z|^2}{|az+b|^2+|cz+d|^2}.
-$$
+```
 
-The finite expression extends across the chart pole. For $z\mapsto sz$ use diagonal entries $\sqrt{s},1/\sqrt{s}$. The factor becomes $s(1+|z|^2)/(1+s^2|z|^2)$, exactly the radial form used at S4. Paper II writes the last lift coordinate with the opposite sign to Paper IV. Fix one convention throughout a comparison. The ambient analogue acts in a 1,023-dimensional tangent chart. The class-pair arc above lives on a separate probability circle. [Paper-by-paper placement](switch/REPORT.md#where-the-maps-belong)
+The finite expression extends across the chart pole. For $`z\mapsto sz`$ use diagonal entries $`\sqrt{s},1/\sqrt{s}`$. The factor becomes $`s(1+|z|^2)/(1+s^2|z|^2)`$, exactly the radial form used at S4. Paper II writes the last lift coordinate with the opposite sign to Paper IV. Fix one convention throughout a comparison. The ambient analogue acts in a 1,023-dimensional tangent chart. The class-pair arc above lives on a separate probability circle. [Paper-by-paper placement](switch/REPORT.md#where-the-maps-belong)
 
 **Outcome.** The full model scored conditional AUC .672 and .547. The gate changed final correct counts by +1 and −4 at unchanged cost. Neither use as an automatic gate nor incremental gain from the powered feature passed the two-direction criterion. [Scores](switch/results.json) · [Policy](../../../tools/rbf-field/switch.mjs)
 
@@ -673,38 +701,41 @@ The finite expression extends across the chart pole. For $z\mapsto sz$ use diago
 
 ### Q32. Can the reader buy a useful combination and select it without the correct class?
 
-Keep the Q29 paired vote $C_x(S)$, with its native title prior $p_0$. For a ledger $H$ of paid field-value pairs, define
+Keep the Q29 paired vote $`C_x(S)`$, with its native title prior $`p_0`$. For a ledger $`H`$ of paid field-value pairs, define
 
-$$
+```math
 \mathcal A_x(H)=\{C_x(S): S\subseteq H\},\qquad
 \hat c=\arg\max_{c\in\widehat{\mathcal A}_x(H)}q_\theta(c\mid x,H).
-$$
+```
 
 The empty vote is legal. Return the shortest recorded witness for the chosen class, breaking equal-length ties by first discovery. **Only a recorded Q29 winner may be reported.** Enumerate all subsets through ten checks. Beyond ten try every subset through size three, every prefix, all single deletions, and the preceding witnesses with and without the latest bit. This produces a subset of the exact attainable set. Dropping an answer from the vote leaves it available in the ledger.
 
 **Learning.** Rotate sorted five-digit reference families within each major group over four folds. Refit all base quantities without that fold. For each reference title take an empty history plus histories of sizes 1, 2, 4, 8, 16 and 22 from two schedules. One draws uniformly without replacement. The other follows free Q29 greedy and draws uniformly if it stops. The fits use 5,746 and 5,590 histories. These are repeated views of 442 and 430 reference titles respectively.
 
-For unit reference matrix $X$ and one-hot classes $Y$ use $R(x)=x^\top X^\top(XX^\top+0.1I)^{-1}Y$. Let $M_c$ be the highest reference cosine for class $c$, $n_c$ its reference count and $L_{sc},L_{ac}$ the sums of log marginal likelihoods under the skills and activities panels. For each completed pair add its joint log likelihood minus the two marginal log likelihoods to $B_c$. Set $d=1/(1+0.15\max(0,|H|-1))$. Use the class-shared vector
+For unit reference matrix $`X`$ and one-hot classes $`Y`$ use $`R(x)=x^\top X^\top(XX^\top+0.1I)^{-1}Y`$. Let $`M_c`$ be the highest reference cosine for class $`c`$, $`n_c`$ its reference count and $`L_{sc},L_{ac}`$ the sums of log marginal likelihoods under the skills and activities panels. For each completed pair add its joint log likelihood minus the two marginal log likelihoods to $`B_c`$. Set $`d=1/(1+0.15\max(0,|H|-1))`$. Use the class-shared vector
 
-$$
+```math
 f_c=(\log p_{0c},10R_c,20M_c,\log n_c,L_{sc},L_{ac},B_c,dL_{sc},dL_{ac}).
-$$
+```
 
-Fit $q_\theta=\operatorname{softmax}_c(\theta^\top f_c)$ by minimizing summed out-of-fold negative log likelihood plus $5\|\theta\|^2/2$. Refit the base quantities on the whole reference side. The supervised predictor affects planning and ranking, never the native vote. No class identifier from the evaluation side enters the features.
+Fit $`q_\theta=\operatorname{softmax}_c(\theta^\top f_c)`$ by minimizing summed out-of-fold negative log likelihood plus $`5\|\theta\|^2/2`$. Refit the base quantities on the whole reference side. The supervised predictor affects planning and ranking, never the native vote. No class identifier from the evaluation side enters the features.
 
-**What to buy.** Consider every fresh singleton and all pairs among the eight highest conditional mutual information fields. Use the current learned class weights and Q29 rates conditional on the full ledger. For branch $z$ of question set $J$ let $P_c(z\mid H)$ be the paired predictive likelihood. The branch menu $A_z$ contains the current recorded classes and new winners after adding $z$ to each of the empty, retained and full votes. Estimate gain per answer by
+**What to buy.** Consider every fresh singleton and all pairs among the eight highest conditional mutual information fields. Use the current learned class weights and Q29 rates conditional on the full ledger. For branch $`z`$ of question set $`J`$ let $`P_c(z\mid H)`$ be the paired predictive likelihood. The branch menu $`A_z`$ contains the current recorded classes and new winners after adding $`z`$ to each of the empty, retained and full votes. Estimate gain per answer by
 
-$$
+```math
 G(J)=\frac{\sum_z\max_{c\in A_z} q_\theta(c\mid x,H)P_c(z\mid H)-q_\theta(\hat c\mid x,H)}{|J|}.
-$$
+```
 
 This is a planning approximation. It uses the predictive mass of each class in a branch. After a real bit the reader recomputes the learned scores on the expanded ledger. For a pair it asks the higher-information member first and reconsiders the partner. Choose the highest gain across titles, using information to break ties and to spend a fixed budget when all gains vanish. Never start a pair at the last check. Each title has its own cap of 22.
 
-**Where the gap comes from.** After locking the decisions, let $A(H)=\sum_i [y_i\in\mathcal A_{x_i}(H_i)]$ and $F=\sum_i[\hat c_i=y_i]$. The audit searches the paid subsets. Against each rival, a remaining field can contribute zero, a marginal log ratio or its mate-conditioned ratio. If the sum of individual upper bounds still cannot cover the deficit to any rival, prune that branch. Replay each positive witness. Compare against complete enumeration for histories up to nine in the audit of initially wrong titles.
+**Where the gap comes from.** After locking the decisions, let $`A(H)=\sum_i [y_i\in\mathcal A_{x_i}(H_i)]`$ and $`F=\sum_i[\hat c_i=y_i]`$. The audit searches the paid subsets. Against each rival, a remaining field can contribute zero, a marginal log ratio or its mate-conditioned ratio. If the sum of individual upper bounds still cannot cover the deficit to any rival, prune that branch. Replay each positive witness. Compare against complete enumeration for histories up to nine in the audit of initially wrong titles.
 
-$$
-421-F=(421-419)+(419-A(H))+(A(H)-F)=2+87+26=115.
-$$
+```math
+\begin{gathered}
+421-F=(421-419)+(419-A(H))+(A(H)-F) \\
+\quad =2+87+26=115.
+\end{gathered}
+```
 
 The 87 comprise 37 untouched recoverable errors, 24 below the minimum and 26 without a winning set despite sufficient count. The 26 lost at readout comprise 10 missed repairs and 16 harms. A title changes category at most once in this decomposition. It applies to the original 705-check Q32 trace only. [Measurements](retention/REPORT.md) · [Implementation](../../../tools/rbf-field/RETAIN.md)
 
@@ -714,192 +745,199 @@ The 87 comprise 37 untouched recoverable errors, 24 below the minimum and 26 wit
 
 **Keep the original vote.** Start from Q32's ledger and attainable classes. A reported group must win the Q29 disjoint-pair vote using only paid fields. The ranker can favor a group that has not yet won any vote. We give such a group a role in selecting the next question.
 
-**Additional information.** The [text bank](allocation/anchors.json) contains three general descriptions per group. Each is embedded once by the same BGE-M3 CLS model. For unit title $x$, reference mean $\bar x$ and unit group text $v_{ck}$ add $20(x-\bar x)^\top v_{ck}$ for $k=1,2,3$. A separately fitted control omits all three terms. The rotation control gives each class the next class's descriptions at inference.
+**Additional information.** The [text bank](allocation/anchors.json) contains three general descriptions per group. Each is embedded once by the same BGE-M3 CLS model. For unit title $`x`$, reference mean $`\bar x`$ and unit group text $`v_{ck}`$ add $`20(x-\bar x)^\top v_{ck}`$ for $`k=1,2,3`$. A separately fitted control omits all three terms. The rotation control gives each class the next class's descriptions at inference.
 
-**Correlated answers.** Let $z$ denote a reference bit profile, $\mu_c$ the smoothed Q29 rates and $\mu$ the reference bit means. With $n$ reference titles define
+**Correlated answers.** Let $`z`$ denote a reference bit profile, $`\mu_c`$ the smoothed Q29 rates and $`\mu`$ the reference bit means. With $`n`$ reference titles define
 
-$$
-\Sigma=\frac{0.65}{n}\sum_i(z_i-\mu_{y_i})(z_i-\mu_{y_i})^\top+
+```math
+\begin{gathered}
+\Sigma=\frac{0.65}{n}\sum_i(z_i-\mu_{y_i})(z_i-\mu_{y_i})^\top \\
+\quad +
 0.35\,\operatorname{diag}\left(\max(0.04,\mu_j(1-\mu_j))\right).
-$$
+\end{gathered}
+```
 
-On the paid indices $H$, factor $\Sigma_{HH}=LL^\top$. Put $u=L^{-1}(z_H-\mu_H)$ and $b_c=L^{-1}(\mu_{c,H}-\mu_H)$. Append $u^\top b_c-\tfrac12\|b_c\|^2$ to Q32's feature vector, zero on the empty ledger. The diagonal floor ensures a positive definite submatrix. Both rankers use this shared-covariance discriminant. Only the augmented one uses the text bank.
+On the paid indices $`H`$, factor $`\Sigma_{HH}=LL^\top`$. Put $`u=L^{-1}(z_H-\mu_H)`$ and $`b_c=L^{-1}(\mu_{c,H}-\mu_H)`$. Append $`u^\top b_c-\tfrac12\|b_c\|^2`$ to Q32's feature vector, zero on the empty ledger. The diagonal floor ensures a positive definite submatrix. Both rankers use this shared-covariance discriminant. Only the augmented one uses the text bank.
 
-The same four reference-family folds and ridge softmax loss as Q32 give a distribution $q$ over groups. Each reference supplies 16 training histories, one empty, lengths 1, 2, 4, 8, 16, 22 and 40 on the greedy-then-random and random schedules, and the complete profile once. Greedy reverts to random on stopping and after check 22. The 7,072 and 6,880 training histories share 442 and 430 titles respectively.
+The same four reference-family folds and ridge softmax loss as Q32 give a distribution $`q`$ over groups. Each reference supplies 16 training histories, one empty, lengths 1, 2, 4, 8, 16, 22 and 40 on the greedy-then-random and random schedules, and the complete profile once. Greedy reverts to random on stopping and after check 22. The 7,072 and 6,880 training histories share 442 and 430 titles respectively.
 
-**Finding a direction.** For a currently unattained challenger $t$ and native paired posterior $p$ define the deficit
+**Finding a direction.** For a currently unattained challenger $`t`$ and native paired posterior $`p`$ define the deficit
 
-$$
+```math
 D_t(p)=\log\frac{\max_c p_c}{p_t}.
-$$
+```
 
-Two greedy walks through the paid ledger begin at the empty vote. One reduces $-\log p_t$, the other reduces $D_t$. Record the smallest deficit visited. A winning path enters the menu only after replay. Otherwise its best state can seed another question. Scan groups in descending $q$ until three unsuccessful challengers have been recorded, or the order is exhausted. In the separate all-fields experiment, try the highest ranks in order until a winning path is found or a known winner is encountered.
+Two greedy walks through the paid ledger begin at the empty vote. One reduces $`-\log p_t`$, the other reduces $`D_t`$. Record the smallest deficit visited. A winning path enters the menu only after replay. Otherwise its best state can seed another question. Scan groups in descending $`q`$ until three unsuccessful challengers have been recorded, or the order is exhausted. In the separate all-fields experiment, try the highest ranks in order until a winning path is found or a known winner is encountered.
 
-**One more field.** Let $a$ be the highest-ranked available vote. For a fresh field $j$ and branch $z$ put $m_c(z)=q_c P_c(z\mid H,j)$ using Q29's conditional rate on the full paid ledger. Let $B_z$ be the largest branch mass among the current menu and the winners obtained by adding the bit to the empty, full and retained votes. Also credit a challenger in full if adding the bit to its seed reaches it. The immediate gain is $G_j=\sum_z B_z-q_a$ after these additions.
+**One more field.** Let $`a`$ be the highest-ranked available vote. For a fresh field $`j`$ and branch $`z`$ put $`m_c(z)=q_c P_c(z\mid H,j)`$ using Q29's conditional rate on the full paid ledger. Let $`B_z`$ be the largest branch mass among the current menu and the winners obtained by adding the bit to the empty, full and retained votes. Also credit a challenger in full if adding the bit to its seed reaches it. The immediate gain is $`G_j=\sum_z B_z-q_a`$ after these additions.
 
-For an unsuccessful challenger update with positive old deficit $D_t$ and new deficit $D'_t$, credit the fraction of the deficit closed. In scan order, let $B_{z,t}$ denote the best attainable mass found so far when considering $t$. The priority is
+For an unsuccessful challenger update with positive old deficit $`D_t`$ and new deficit $`D'_t`$, credit the fraction of the deficit closed. In scan order, let $`B_{z,t}`$ denote the best attainable mass found so far when considering $`t`$. The priority is
 
-$$
+```math
 G_j+\frac12\sum_z\max_{t\text{ still short at its update}}
 \left(1-\frac{D'_t}{D_t}\right)_+ (m_t(z)-B_{z,t})_+ .
-$$
+```
 
 An empty maximum contributes zero. This heuristic can value a question with zero immediate gain. It is not an exact continuation value. Disable the second term for the immediate-only comparison. Break ties by mutual information, ask for one verified rating and replan. Every check counts, including answers subsequently omitted. The same queue gives the 705 and 3,000 checkpoints. The all-fields condition instead charges 76 per title and removes the cap.
 
-**Evidence boundary.** At 705 the original result decomposes as $421-323=2+77+19$. The cap excludes two, the purchases leave 77 capped repairs unreachable and the reader misses five available repairs and harms 14 initially correct titles. The 323 is 17 above Q32, or $17/115=14.78\%$ of its deficit. [Paired intervals and controls](allocation/REPORT.md) · [Policy](../../../tools/rbf-field/allocate-policy.mjs) · [Offline replay](../../../tools/rbf-field/ALLOCATE.md)
+**Evidence boundary.** At 705 the original result decomposes as $`421-323=2+77+19`$. The cap excludes two, the purchases leave 77 capped repairs unreachable and the reader misses five available repairs and harms 14 initially correct titles. The 323 is 17 above Q32, or $`17/115=14.78\%`$ of its deficit. [Paired intervals and controls](allocation/REPORT.md) · [Policy](../../../tools/rbf-field/allocate-policy.mjs) · [Offline replay](../../../tools/rbf-field/ALLOCATE.md)
 
 ## Pairwise discrimination
 
 ### Q34. Can signed comparisons resolve the three leading groups?
 
-Freeze the three leading Q33 logits $q_c$ separately for each history $H$. Fit a common binary logit on reference families. Each training example compares its correct group $a$ to a strong rival $b$. Use the difference of their features and additional antisymmetric pair features, without an intercept. For signed feature vector $f_{ab}=-f_{ba}$, minimize
+Freeze the three leading Q33 logits $`q_c`$ separately for each history $`H`$. Fit a common binary logit on reference families. Each training example compares its correct group $`a`$ to a strong rival $`b`$. Use the difference of their features and additional antisymmetric pair features, without an intercept. For signed feature vector $`f_{ab}=-f_{ba}`$, minimize
 
-$$
+```math
 \sum_{(a,b)}\log(1+\exp(-w^\top f_{ab}))+\tfrac52\|w\|^2.
-$$
+```
 
-Write $p_{cj}$ for a smoothed reference rate and $L_{cj}$ for the probability assigned to the observed bit by that rate. In addition to Q33 features, the pair uses the sum of $\log(L_{aj}/L_{bj})$ for $|p_{aj}-p_{bj}|\ge 0.25$, divided by $\sqrt{\max(1,|H|)}$. Exchanging the classes reciprocates the ratio. This is a signed likelihood contrast. The title feature is the signed distance in radians from the great sphere bisecting two distinct unit group centroids,
+Write $`p_{cj}`$ for a smoothed reference rate and $`L_{cj}`$ for the probability assigned to the observed bit by that rate. In addition to Q33 features, the pair uses the sum of $`\log(L_{aj}/L_{bj})`$ for $`|p_{aj}-p_{bj}|\ge 0.25`$, divided by $`\sqrt{\max(1,|H|)}`$. Exchanging the classes reciprocates the ratio. This is a signed likelihood contrast. The title feature is the signed distance in radians from the great sphere bisecting two distinct unit group centroids,
 
-$$
+```math
 \arcsin\left(\frac{x^\top(\mu_a-\mu_b)}{\|\mu_a-\mu_b\|}\right).
-$$
+```
 
-For coincident centroids use zero. Child $g$ has rate $(s_{gj}+4p_{cj})/(n_g+4)$ from $s_{gj}$ positive ratings. Combine its title cosine times 20 and its summed observed log likelihood divided by $\sqrt{\max(1,|H|)}$. Aggregate children with log-mean-exp. Also compare maximal child similarity, rare contradictions and optional-field likelihoods. The catalog records prevalence and title neighbors. No subgroup of a held-out title is supplied.
+For coincident centroids use zero. Child $`g`$ has rate $`(s_{gj}+4p_{cj})/(n_g+4)`$ from $`s_{gj}`$ positive ratings. Combine its title cosine times 20 and its summed observed log likelihood divided by $`\sqrt{\max(1,|H|)}`$. Aggregate children with log-mean-exp. Also compare maximal child similarity, rare contradictions and optional-field likelihoods. The catalog records prevalence and title neighbors. No subgroup of a held-out title is supplied.
 
-For reference $r$ let $u_j=+1$ when its bit agrees with the observed bit, otherwise $-1$. For $k=|H|\ge2$ the normalized degree-two Walsh term averages the following over references of each class, with zero used for shorter histories.
+For reference $`r`$ let $`u_j=+1`$ when its bit agrees with the observed bit, otherwise $`-1`$. For $`k=|H|\ge2`$ the normalized degree-two Walsh term averages the following over references of each class, with zero used for shorter histories.
 
-$$
+```math
 \frac{(\sum_j u_j)^2-k}{k(k-1)}
 =\frac{1}{\binom{k}{2}}\sum_{j<l}u_j u_l .
-$$
+```
 
-The pair logits $d_{ab}=w^\top f_{ab}$ can disagree around a cycle. Least squares over the three edges minimizes $\sum_{a<b}(d_{ab}-s_a+s_b)^2$ subject to $\sum_a s_a=0$. The normal equations give $3s_a=\sum_{b\ne a}d_{ab}$. With $z_a=(s_a+q_a-\bar q)/2$, the induced distribution on the shortlist gives
+The pair logits $`d_{ab}=w^\top f_{ab}`$ can disagree around a cycle. Least squares over the three edges minimizes $`\sum_{a<b}(d_{ab}-s_a+s_b)^2`$ subject to $`\sum_a s_a=0`$. The normal equations give $`3s_a=\sum_{b\ne a}d_{ab}`$. With $`z_a=(s_a+q_a-\bar q)/2`$, the induced distribution on the shortlist gives
 
-$$
+```math
 D_{ab}=\log\frac{\operatorname{softmax}(z)_a}{\operatorname{softmax}(z)_b}=z_a-z_b .
-$$
+```
 
-This is a model log ratio with no calibration guarantee. Accept the highest $z$ only with a replayable native witness. Otherwise retain Q33. Fix the original trio and take $D$ for its first two groups. Withholding answer $j$ measures $D-D_{-j}$. The mixed difference $D-D_{-j}-D_{-l}+D_{-j,-l}$ isolates nonadditivity. A joint sign reversal can occur even if this difference vanishes.
+This is a model log ratio with no calibration guarantee. Accept the highest $`z`$ only with a replayable native witness. Otherwise retain Q33. Fix the original trio and take $`D`$ for its first two groups. Withholding answer $`j`$ measures $`D-D_{-j}`$. The mixed difference $`D-D_{-j}-D_{-l}+D_{-j,-l}`$ isolates nonadditivity. A joint sign reversal can occur even if this difference vanishes.
 
-**Limit.** At 705 purchases the original gap decomposes as $421-322=(421-342)+(342-338)+(338-322)$. The terms count unavailable evidence, attainable groups outside the shortlist and attainable groups missed inside. With all fields, $421-326=25+70$. These are post-score counts. Neither paired comparison passed in both directions. [Results and examples](contrast/REPORT.md) · [Reader](../../../tools/rbf-field/contrast-fit.mjs) · [Replay](../../../tools/rbf-field/CONTRAST.md)
+**Limit.** At 705 purchases the original gap decomposes as $`421-322=(421-342)+(342-338)+(338-322)`$. The terms count unavailable evidence, attainable groups outside the shortlist and attainable groups missed inside. With all fields, $`421-326=25+70`$. These are post-score counts. Neither paired comparison passed in both directions. [Results and examples](contrast/REPORT.md) · [Reader](../../../tools/rbf-field/contrast-fit.mjs) · [Replay](../../../tools/rbf-field/CONTRAST.md)
 
 ## Forecasting attainment
 
 ### Q35. Which field could make the correct competitor attainable?
 
-Let $H$ be a title's paid history and $A(H)$ the groups winning the native paired vote on some ordered subset, including the empty subset. Keeping past subsets legal gives $A(H)\subseteq A(H\cup\{(j,z)\})$. The true group $Y$ is unknown. A first opening for it has indicator
+Let $`H`$ be a title's paid history and $`A(H)`$ the groups winning the native paired vote on some ordered subset, including the empty subset. Keeping past subsets legal gives $`A(H)\subseteq A(H\cup\{(j,z)\})`$. The true group $`Y`$ is unknown. A first opening for it has indicator
 
-$$
+```math
 I_j=\mathbf1\{Y\notin A(H),\ Y\in A(H\cup\{(j,Z_j)\})\}.
-$$
+```
 
-The sum of these indicators along a title's trajectory is at most one. Summing over the panel and adding the initially correct count yields its paid hindsight ceiling. Only the post-lock audit evaluates $I_j$ with the true class.
+The sum of these indicators along a title's trajectory is at most one. Summing over the panel and adding the initially correct count yields its paid hindsight ceiling. Only the post-lock audit evaluates $`I_j`$ with the true class.
 
-**Class and answer probabilities.** Take Q33's current top three $T$ and their total mass $m$. Within $T$, set $\pi_c=m\operatorname{softmax}(z)_c$ using Q34's blended logits. Keep the remaining Q33 masses unchanged. In four reference-family folds fit $r_{cj}=\sigma(w^\top f_{cj})$ to predict a fresh positive answer conditional on group $c$. Use the observed reference class for training and each proposed competitor at inference. The penalized logistic objective adds $5\|w\|^2/2$.
+**Class and answer probabilities.** Take Q33's current top three $`T`$ and their total mass $`m`$. Within $`T`$, set $`\pi_c=m\operatorname{softmax}(z)_c`$ using Q34's blended logits. Keep the remaining Q33 masses unchanged. In four reference-family folds fit $`r_{cj}=\sigma(w^\top f_{cj})`$ to predict a fresh positive answer conditional on group $`c`$. Use the observed reference class for training and each proposed competitor at inference. The penalized logistic objective adds $`5\|w\|^2/2`$.
 
-The features are an intercept, an activity flag, global and class logits, the paired conditional logit shift, a title-neighbor logit, its history adjustment and a class-restricted neighbor logit. For reference title $i$ of cosine $s_i$ to the query, use weights
+The features are an intercept, an activity flag, global and class logits, the paired conditional logit shift, a title-neighbor logit, its history adjustment and a class-restricted neighbor logit. For reference title $`i`$ of cosine $`s_i`$ to the query, use weights
 
-$$
-u_i=\exp(25(s_i-\max_l s_l)),\qquad
+```math
+\begin{gathered}
+u_i=\exp(25(s_i-\max_l s_l)), \\
 v_i=u_i\exp\left(0.65\frac{\sum_{k\in H}(2\mathbf1\{b_{ik}=z_k\}-1)}{\sqrt{\max(1,|H|)}}\right).
-$$
+\end{gathered}
+```
 
-For neighbor weights $a_i$ use $(1/2+\sum_i a_i b_{ij})/(1+\sum_i a_i)$. The history adjustment subtracts the logit for $u$ from that for $v$. The class-restricted feature uses $v$ only within the candidate group.
+For neighbor weights $`a_i`$ use $`(1/2+\sum_i a_i b_{ij})/(1+\sum_i a_i)`$. The history adjustment subtracts the logit for $`u`$ from that for $`v`$. The class-restricted feature uses $`v`$ only within the candidate group.
 
-**Before purchasing.** For $c\in T\setminus A(H)$ let $B_{cjz}$ indicate a found winning subset after appending the hypothetical answer. Check current membership exactly, including a bounded exhaustive search if the existing menu is inconclusive. For prospective branches enumerate all paid subsets through six previous answers. Beyond six, try the empty, full, retained and directed paths. This can miss an opportunity. Write $R_{cj1}=r_{cj}$ and $R_{cj0}=1-r_{cj}$. The immediate forecast is
+**Before purchasing.** For $`c\in T\setminus A(H)`$ let $`B_{cjz}`$ indicate a found winning subset after appending the hypothetical answer. Check current membership exactly, including a bounded exhaustive search if the existing menu is inconclusive. For prospective branches enumerate all paid subsets through six previous answers. Beyond six, try the empty, full, retained and directed paths. This can miss an opportunity. Write $`R_{cj1}=r_{cj}`$ and $`R_{cj0}=1-r_{cj}`$. The immediate forecast is
 
-$$
+```math
 F_j=\sum_{c\in T\setminus A(H)}\pi_c\sum_{z=0}^1 R_{cjz}B_{cjz}.
-$$
+```
 
-On unsuccessful branches let $P_{cjz}$ be the positive fraction of the best pre-answer log deficit closed by the best extended path. Use zero on a win or zero initial deficit. With the same summation limits the priority is
+On unsuccessful branches let $`P_{cjz}`$ be the positive fraction of the best pre-answer log deficit closed by the best extended path. Use zero on a win or zero initial deficit. With the same summation limits the priority is
 
-$$
+```math
 S_j=S_j^{33}+\tfrac14\left(F_j+\tfrac14\sum_c\pi_c\sum_z R_{cjz}P_{cjz}\right).
-$$
+```
 
-Only $F_j$ is evaluated as an event probability. The queue uses $S_j$ with Q33's mutual-information tie break. An identical cost for every check and a fixed 705-step horizon make a common per-step price irrelevant to the ordering. The final subset still comes from Q33.
+Only $`F_j`$ is evaluated as an event probability. The queue uses $`S_j`$ with Q33's mutual-information tie break. An identical cost for every check and a fixed 705-step horizon make a common per-step price irrelevant to the ordering. The final subset still comes from Q33.
 
-**Evidence boundary.** Original paid attainability was $279+69=348$ and recognition was $279+61-15=325$. In reverse these were $247+63=310$ and $247+55-15=287$. The original deficit is $421-325=73+8+15$. Neither two-direction criterion passed. [Study and controls](attainment/REPORT.md) · [Reader](../../../tools/rbf-field/attain-policy.mjs) · [Replay](../../../tools/rbf-field/ATTAIN.md)
+**Evidence boundary.** Original paid attainability was $`279+69=348`$ and recognition was $`279+61-15=325`$. In reverse these were $`247+63=310`$ and $`247+55-15=287`$. The original deficit is $`421-325=73+8+15`$. Neither two-direction criterion passed. [Study and controls](attainment/REPORT.md) · [Reader](../../../tools/rbf-field/attain-policy.mjs) · [Replay](../../../tools/rbf-field/ATTAIN.md)
 
 ## Preserving earlier votes
 
 ### Q36. Can we preserve a correct decision without blocking a repair?
 
-Let $a_t$ be Q35's vote at local purchase $t$, with $a_0$ the title vote. The visited groups $V_t=\{a_0,\ldots,a_t\}$ are a subset of the attainable groups $A(H_t)$. The archive keeps a shortest discovered witness $W_c$ for each candidate. Since later purchases leave every earlier subset legal, $W_c$ can still produce $c$ under the unchanged native vote. The wider comparison includes groups discovered by the Q33 menu even if Q35 never chose them.
+Let $`a_t`$ be Q35's vote at local purchase $`t`$, with $`a_0`$ the title vote. The visited groups $`V_t=\{a_0,\ldots,a_t\}`$ are a subset of the attainable groups $`A(H_t)`$. The archive keeps a shortest discovered witness $`W_c`$ for each candidate. Since later purchases leave every earlier subset legal, $`W_c`$ can still produce $`c`$ under the unchanged native vote. The wider comparison includes groups discovered by the Q33 menu even if Q35 never chose them.
 
-Write $q_t(c)$ for the unconstrained Q33 probability and $l_t(c)=\log\max(10^{-12},q_t(c))$. Extend the 13 current Q33 features with initial, peak, mean and last-three mean log scores, frequency of selection, previous-step and ever-selected indicators, witness length divided by $\sqrt{t+1}$ and the log margin over the strongest rival under the witness. Denote this vector by $f_t(c)$.
+Write $`q_t(c)`$ for the unconstrained Q33 probability and $`l_t(c)=\log\max(10^{-12},q_t(c))`$. Extend the 13 current Q33 features with initial, peak, mean and last-three mean log scores, frequency of selection, previous-step and ever-selected indicators, witness length divided by $`\sqrt{t+1}`$ and the log margin over the strongest rival under the witness. Denote this vector by $`f_t(c)`$.
 
-For each reference-family fold, refit Q33 outside that fold and simulate ten purchases per excluded reference. For training prefixes with at least two eligible candidates and reference label $y$ among them, minimize
+For each reference-family fold, refit Q33 outside that fold and simulate ten purchases per excluded reference. For training prefixes with at least two eligible candidates and reference label $`y`$ among them, minimize
 
-$$
+```math
 \sum_{(t,y)}\left[\log\sum_{c\in V_t}\exp(w^\top f_t(c))-w^\top f_t(y)\right]+\tfrac52\lVert w\rVert^2.
-$$
+```
 
-Fit the wider menu separately. The primary vote maximizes $(w^\top f_t(c)+l_t(c))/2$ over the visited groups. Ties favor the current Q35 vote, then earlier entries. The archive uses only disclosed evidence. The factor one half fixes the score scale. Earlier confidence and current evidence are correlated, so this blend is a ranking rule with no independence assumption.
+Fit the wider menu separately. The primary vote maximizes $`(w^\top f_t(c)+l_t(c))/2`$ over the visited groups. Ties favor the current Q35 vote, then earlier entries. The archive uses only disclosed evidence. The factor one half fixes the score scale. Earlier confidence and current evidence are correlated, so this blend is a ranking rule with no independence assumption.
 
-**Trajectory versus endpoint.** For any vote sequence $b$ and label $y$, define $u_t=\mathbf1\{b_t=y\}$. Then
+**Trajectory versus endpoint.** For any vote sequence $`b`$ and label $`y`$, define $`u_t=\mathbf1\{b_t=y\}`$. Then
 
-$$
+```math
 u_T-u_0=\sum_{t=1}^T (u_t-u_{t-1})=N_{\mathrm{repair}}-N_{\mathrm{harm}}.
-$$
+```
 
-Across both panels Q36 reduced harmful transitions from 65 to 55 and genuine repairs from 151 to 138. The net change is $10-13=-3$. The visited hindsight ceilings of 343 and 308 exceed Q35's 325 and 287. Q36 reached 322 and 287. Earlier correctness can be retained mechanically, but this fit did not identify when to retain it. [Study](memory/REPORT.md) · [Reader](../../../tools/rbf-field/memory-policy.mjs) · [Replay](../../../tools/rbf-field/MEMORY.md)
+Across both panels Q36 reduced harmful transitions from 65 to 55 and genuine repairs from 151 to 138. The net change is $`10-13=-3`$. The visited hindsight ceilings of 343 and 308 exceed Q35's 325 and 287. Q36 reached 322 and 287. Earlier correctness can be retained mechanically, but this fit did not identify when to retain it. [Study](memory/REPORT.md) · [Reader](../../../tools/rbf-field/memory-policy.mjs) · [Replay](../../../tools/rbf-field/MEMORY.md)
 
 ## Switch reliability
 
 ### Q36b. Does the evidence justify replacing the incumbent?
 
-For distinct incumbent $a$ and challenger $b$, train on three mutually exclusive labels, $Y=b$, $Y=a$ and $Y\notin\{a,b\}$. With predicted probabilities $p_b,p_a,p_o$ the conditional change in expected top-one accuracy is
+For distinct incumbent $`a`$ and challenger $`b`$, train on three mutually exclusive labels, $`Y=b`$, $`Y=a`$ and $`Y\notin\{a,b\}`$. With predicted probabilities $`p_b,p_a,p_o`$ the conditional change in expected top-one accuracy is
 
-$$
+```math
+\begin{gathered}
 G_{\mathrm{switch}}(a,b,H)
-=\mathbb E[\mathbf1\{Y=b\}-\mathbf1\{Y=a\}\mid a,b,H]
-=P(Y=b\mid a,b,H)-P(Y=a\mid a,b,H).
-$$
+=\mathbb E[\mathbf1\{Y=b\}-\mathbf1\{Y=a\}\mid a,b,H] \\
+\quad =P(Y=b\mid a,b,H)-P(Y=a\mid a,b,H).
+\end{gathered}
+```
 
-Accept when $p_b-p_a>0$ for equal error costs. Neither-correct outcomes contribute zero gain but remain in the probability fit. If reference title $i$ switches $m_i>0$ times, minimize the sum of its mean cross-entropy over switching titles plus $\lambda\lVert W\rVert_F^2/2$ with $\lambda=2$. This gives each switching title equal weight.
+Accept when $`p_b-p_a>0`$ for equal error costs. Neither-correct outcomes contribute zero gain but remain in the probability fit. If reference title $`i`$ switches $`m_i>0`$ times, minimize the sum of its mean cross-entropy over switching titles plus $`\lambda\lVert W\rVert_F^2/2`$ with $`\lambda=2`$. This gives each switching title equal weight.
 
-For each disclosed block $B$ of one or two paired fields define
+For each disclosed block $`B`$ of one or two paired fields define
 
-$$
+```math
 d_B=\log\frac{P(H_B\mid b)}{P(H_B\mid a)},\qquad D=\sum_B d_B.
-$$
+```
 
-Use the native paired law, marginalizing a missing mate. Distinct block support and the difference between $D$ and the sum of single-field log ratios measure corroboration and dependence under this law. Track class-specific answers with probability at most 0.15, removing the latest answer to measure $D-D_{-j}$ and checking whether the sign changes. The evidence gate excludes confidence, prior vote frequency and title geometry. These still influenced the upstream proposals, so feature exclusion alone cannot establish independence.
+Use the native paired law, marginalizing a missing mate. Distinct block support and the difference between $`D`$ and the sum of single-field log ratios measure corroboration and dependence under this law. Track class-specific answers with probability at most 0.15, removing the latest answer to measure $`D-D_{-j}`$ and checking whether the sign changes. The evidence gate excludes confidence, prior vote frequency and title geometry. These still influenced the upstream proposals, so feature exclusion alone cannot establish independence.
 
-**Checks.** For fixed Q35 switches, rank repairs against harms by the signed gain. Score all three outcomes with $\sum_k(p_k-\mathbf1\{Y_{\rm event}=k\})^2$. For sequential replay compare the current Q35 proposal against the gate's own retained vote. The evidence AUCs were 0.580 and 0.564, with both family intervals spanning 0.5. Combined minus context Brier scores were +0.0369 and +0.0730. Terminal changes were −4 and −2. None of the three planned criteria passed. [Study](reliability/REPORT.md) · [Gate](../../../tools/rbf-field/rely-policy.mjs) · [Replay](../../../tools/rbf-field/RELY.md)
+**Checks.** For fixed Q35 switches, rank repairs against harms by the signed gain. Score all three outcomes with $`\sum_k(p_k-\mathbf1\{Y_{\rm event}=k\})^2`$. For sequential replay compare the current Q35 proposal against the gate's own retained vote. The evidence AUCs were 0.580 and 0.564, with both family intervals spanning 0.5. Combined minus context Brier scores were +0.0369 and +0.0730. Terminal changes were −4 and −2. None of the three planned criteria passed. [Study](reliability/REPORT.md) · [Gate](../../../tools/rbf-field/rely-policy.mjs) · [Replay](../../../tools/rbf-field/RELY.md)
 
 ## Quaternary ratings
 
 ### Q37. Does Level carry additional information at fixed field and reading costs?
 
-Encode a usable rating pair as $z=(\mathbf1\{\mathrm{IM}\ge3\},\mathbf1\{\mathrm{LV}\ge4\})$. This is a pair of attributes. It requires neither arithmetic modulo four nor a commutation law. A suppressed or irrelevant Level remains missing. A field not purchased has a distinct mask. Keep those cases out of the four-symbol counts.
+Encode a usable rating pair as $`z=(\mathbf1\{\mathrm{IM}\ge3\},\mathbf1\{\mathrm{LV}\ge4\})`$. This is a pair of attributes. It requires neither arithmetic modulo four nor a commutation law. A suppressed or irrelevant Level remains missing. A field not purchased has a distinct mask. Keep those cases out of the four-symbol counts.
 
-**Spectrum.** For $n$ observed symbols, one-hot embedding gives squared Euclidean distance $2d_H$. With $r=\exp(-\gamma)$, the one-coordinate Hamming kernel $(1-r)I_4+rJ_4$ has eigenvalue $1+3r$ on constants and $1-r$ on three independent contrasts. Tensor products give
+**Spectrum.** For $`n`$ observed symbols, one-hot embedding gives squared Euclidean distance $`2d_H`$. With $`r=\exp(-\gamma)`$, the one-coordinate Hamming kernel $`(1-r)I_4+rJ_4`$ has eigenvalue $`1+3r`$ on constants and $`1-r`$ on three independent contrasts. Tensor products give
 
-$$
+```math
 \lambda_k=(1+3r)^{n-k}(1-r)^k,\qquad m_k=\binom nk3^k .
-$$
+```
 
-For $0<r<1$ the full grid kernel is strictly positive definite. These eigenvalues describe the complete isotropic grid. The observed Gram matrix and the two-channel kernel need separate treatment. For $d$ mismatches set $s=3n-4d$. Use normalized radial degree features
+For $`0<r<1`$ the full grid kernel is strictly positive definite. These eigenvalues describe the complete isotropic grid. The observed Gram matrix and the two-channel kernel need separate treatment. For $`d`$ mismatches set $`s=3n-4d`$. Use normalized radial degree features
 
-$$
+```math
 A_1=\frac{s}{3n},\qquad A_2=\frac{s^2-9(n-d)-d}{9n(n-1)} .
-$$
+```
 
 These average the single-coordinate contrasts and distinct pair products. Set an unavailable degree to zero. Compute on mutually complete coordinates and average over the candidate's references. The binary control uses the corresponding two-symbol contrasts.
 
-**Separate support from agreement.** At each observed field estimate symbol frequencies with one pseudocount per symbol. A group supports the observation if its rate exceeds the pooled rate. Compare each candidate with the strongest different group under the initial title prior. Append $(n_{00},n_{01},n_{10},n_{11})/\sqrt{\max(1,|H|)}$, with candidate first. This keeps shared support and shared absence separate. These support counts have different semantics from the two source bits.
+**Separate support from agreement.** At each observed field estimate symbol frequencies with one pseudocount per symbol. A group supports the observation if its rate exceeds the pooled rate. Compare each candidate with the strongest different group under the initial title prior. Append $`(n_{00},n_{01},n_{10},n_{11})/\sqrt{\max(1,|H|)}`$, with candidate first. This keeps shared support and shared absence separate. These support counts have different semantics from the two source bits.
 
-**Coupled vector feature.** On complete coordinates use $k=\exp(-(2d_{\rm IM}+d_{\rm LV})/76)$. An unasked field contributes three to the numerator. For a purchased field compare Level values as categorical symbols, including missingness. A withheld Level differs from every reference Level. The isotropic comparison uses $3d_H/76$. The binary control charges three for an Importance mismatch. For $C=22$ let $P=I-\mathbf1\mathbf1^\top/C$ and let $v$ be the centered, normalized vector of mean positive Importance counts by reference group. Set $B=P+vv^\top$, using $v=0$ if degenerate. Then $B\succeq0$ and $B\mathbf1=0$. For the one-hot label matrix $Y$, Gram matrix $K$ and ridge $\eta=0.1$, solve
+**Coupled vector feature.** On complete coordinates use $`k=\exp(-(2d_{\rm IM}+d_{\rm LV})/76)`$. An unasked field contributes three to the numerator. For a purchased field compare Level values as categorical symbols, including missingness. A withheld Level differs from every reference Level. The isotropic comparison uses $`3d_H/76`$. The binary control charges three for an Importance mismatch. For $`C=22`$ let $`P=I-\mathbf1\mathbf1^\top/C`$ and let $`v`$ be the centered, normalized vector of mean positive Importance counts by reference group. Set $`B=P+vv^\top`$, using $`v=0`$ if degenerate. Then $`B\succeq0`$ and $`B\mathbf1=0`$. For the one-hot label matrix $`Y`$, Gram matrix $`K`$ and ridge $`\eta=0.1`$, solve
 
-$$
+```math
 A=(K+\eta I)^{-1}YP,\quad
 W=A+\left[(K+\eta I/2)^{-1}Yv-Av\right]v^\top .
-$$
+```
 
-The centered eigendirections of $B$ have eigenvalues one and two, explaining the two ridge scales. The feature $k(x,X)W$ sums to zero. Fit it within reference-family folds, alongside the spectral and support features in the Q33 softmax. Each readout selects the highest ranked group in the same Q35 native witness menu. Level influences ranking only.
+The centered eigendirections of $`B`$ have eigenvalues one and two, explaining the two ridge scales. The feature $`k(x,X)W`$ sums to zero. Fit it within reference-family folds, alongside the spectral and support features in the Q33 softmax. Each readout selects the highest ranked group in the same Q35 native witness menu. Level influences ranking only.
 
 **Evidence boundary.** On changed O*NET 30.3 ratings the paired-field gain was zero and three correct decisions. With 705 scalar requests it was zero and one. The release-delta test did not establish an advantage over both controls. [Study and ablations](quaternary/REPORT.md) · [Kernel](../../../tools/rbf-field/four-kernel.mjs) · [Replay](../../../tools/rbf-field/FOUR.md)
 
@@ -907,29 +945,31 @@ The centered eigendirections of $B$ have eigenvalues one and two, explaining the
 
 ### Q38. Can reference families determine the partition and distance?
 
-**Inputs.** For each field standardize Importance and Level separately on the reference bank. Use all Importance ratings, valid Level ratings and population standard deviations floored at one stored hundredth. Denote the resulting pair by $(x,z)$. For a projection $w$, sort $s=w^\top(x,z)$ over the $n$ complete reference pairs. Use the order statistics $s_{(\lceil rn/q\rceil)}$, $r=1,\ldots,q-1$, as cuts. Count strictly exceeded cuts. Ties stay lower and repeated cuts can leave a bin empty.
+**Inputs.** For each field standardize Importance and Level separately on the reference bank. Use all Importance ratings, valid Level ratings and population standard deviations floored at one stored hundredth. Denote the resulting pair by $`(x,z)`$. For a projection $`w`$, sort $`s=w^\top(x,z)`$ over the $`n`$ complete reference pairs. Use the order statistics $`s_{(\lceil rn/q\rceil)}`$, $`r=1,\ldots,q-1`$, as cuts. Count strictly exceeded cuts. Ties stay lower and repeated cuts can leave a bin empty.
 
-**Selection.** Test $w$ in the order $(1,1),(2,1),(1,2),(1,-1),(1,0),(0,1)$ and $q$ in ascending order $2,4,8$. For field $j$, compare reference occupations $i,l$ from different five-digit families with valid Level there. With $b_{ik}$ the native Importance bit and $a_i$ the proposed bin at $j$, define
+**Selection.** Test $`w`$ in the order $`(1,1),(2,1),(1,2),(1,-1),(1,0),(0,1)`$ and $`q`$ in ascending order $`2,4,8`$. For field $`j`$, compare reference occupations $`i,l`$ from different five-digit families with valid Level there. With $`b_{ik}`$ the native Importance bit and $`a_i`$ the proposed bin at $`j`$, define
 
-$$
-A_{il,-j}=\frac{1}{75}\sum_{k\ne j}(2b_{ik}-1)(2b_{lk}-1),\qquad
+```math
+\begin{gathered}
+A_{il,-j}=\frac{1}{75}\sum_{k\ne j}(2b_{ik}-1)(2b_{lk}-1), \\
 T_{il}=\frac{q\mathbf1\{a_i=a_l\}-1}{q-1}\left(1+\tfrac12 A_{il,-j}\right).
-$$
+\end{gathered}
+```
 
-Maximize the mean of $T$ within the same major group minus its mean across different major groups. Keep the earliest candidate within numerical tolerance $10^{-12}$ of the running best. The first factor is a centered simplex contrast under a uniform alphabet. Its product with the other-field agreement averages degree-two interactions. This is a supervised alignment criterion. It does not decompose an empirical Gram matrix into eigenfunctions. The four-bin control fixes $q=4$ during selection. The ordinary quartile controls also fix $w=(1,1)$.
+Maximize the mean of $`T`$ within the same major group minus its mean across different major groups. Keep the earliest candidate within numerical tolerance $`10^{-12}`$ of the running best. The first factor is a centered simplex contrast under a uniform alphabet. Its product with the other-field agreement averages degree-two interactions. This is a supervised alignment criterion. It does not decompose an empirical Gram matrix into eigenfunctions. The four-bin control fixes $`q=4`$ during selection. The ordinary quartile controls also fix $`w=(1,1)`$.
 
-Under independent uniform bins the first factor has mean zero and variance $1/(q-1)$. Thus score scales can differ across resolutions. The separate sensitivity calculation divides the difference of means by $\sqrt{\max(10^{-12},\operatorname{Var}_{il} T)}$ across all eligible reference pairs. It has no effect on the frozen model.
+Under independent uniform bins the first factor has mean zero and variance $`1/(q-1)`$. Thus score scales can differ across resolutions. The separate sensitivity calculation divides the difference of means by $`\sqrt{\max(10^{-12},\operatorname{Var}_{il} T)}`$ across all eligible reference pairs. It has no effect on the frozen model.
 
-**Distance.** Use twice the Importance mismatch plus the Level mismatch for the fixed control. Continuous ratings use squared Euclidean distance in $(x,z)$ plus one for different Level statuses. Encode absent Level by standardized zero and distinguish missing, unpaid and observed. For discrete projections compare bins by mismatch, or for ordinary quartiles also test $d=|a_i-a_l|$ and Lee distance $\min(d,4-d)$. Lee identifies opposite ends of the ordering as neighbors. Its four states have Gray codes 00, 01, 11, 10 with identical Hamming distances. When both Level statuses match and are incomplete, use Importance quartiles. Different statuses incur the maximum discrete distance. For fixed thresholds, the two incomplete statuses are separate Level categories.
+**Distance.** Use twice the Importance mismatch plus the Level mismatch for the fixed control. Continuous ratings use squared Euclidean distance in $`(x,z)`$ plus one for different Level statuses. Encode absent Level by standardized zero and distinguish missing, unpaid and observed. For discrete projections compare bins by mismatch, or for ordinary quartiles also test $`d=|a_i-a_l|`$ and Lee distance $`\min(d,4-d)`$. Lee identifies opposite ends of the ordering as neighbors. Its four states have Gray codes 00, 01, 11, 10 with identical Hamming distances. When both Level statuses match and are incomplete, use Importance quartiles. Different statuses incur the maximum discrete distance. For fixed thresholds, the two incomplete statuses are separate Level categories.
 
-**Readout.** Let $D$ sum field distances. Let $\tau$ be the mean full-profile $D$ over all distinct reference pairs in that fit. Use $K_{il}=\exp(-D_{il}/\tau)$ and Q37's centered vector ridge solution $W$. For purchased history $H$ compute
+**Readout.** Let $`D`$ sum field distances. Let $`\tau`$ be the mean full-profile $`D`$ over all distinct reference pairs in that fit. Use $`K_{il}=\exp(-D_{il}/\tau)`$ and Q37's centered vector ridge solution $`W`$. For purchased history $`H`$ compute
 
-$$
+```math
 k_H(i)=\exp\left(-\frac{D_H(i)}{\tau}-\frac{76-|H|}{76}\right),\qquad
 g(H)=10\,k_H^\top W.
-$$
+```
 
-Each reader adds $g_c$ to the feature list for class $c$ and fits its own multinomial coefficients. All reference maps and bandwidths are recomputed within family folds. The buyer and final admissibility check retain the native Importance threshold.
+Each reader adds $`g_c`$ to the feature list for class $`c`$ and fits its own multinomial coefficients. All reference maps and bandwidths are recomputed within family folds. The buyer and final admissibility check retain the native Importance threshold.
 
 **Result.** The learned 2/4/8 reader gained one verified title in each direction over the matched fixed control at 705 paired fields. Both lower 95% bounds were zero. [Study](alphabet/REPORT.md) · [Kernel](../../../tools/rbf-field/alphabet-kernel.mjs) · [Replay](../../../tools/rbf-field/ALPHABET.md)
 
@@ -937,33 +977,33 @@ Each reader adds $g_c$ to the feature list for class $c$ and fits its own multin
 
 ### Q39. Does persistent conditioning preserve meaning through S14?
 
-**Target.** A, B and C use $p(t\mid x)=\prod_i p(t_i\mid t_{<i},x)$. A projects the 1,024 standardized coordinates to four width-48 prefix positions. They evolve with the token positions. B keeps four memory rows fixed across both layers. Given hidden states $H_l$ and memory $M$, the attention inputs in row notation are
+**Target.** A, B and C use $`p(t\mid x)=\prod_i p(t_i\mid t_{<i},x)`$. A projects the 1,024 standardized coordinates to four width-48 prefix positions. They evolve with the token positions. B keeps four memory rows fixed across both layers. Given hidden states $`H_l`$ and memory $`M`$, the attention inputs in row notation are
 
-$$
+```math
 Q_l=H_l W_l^Q,\qquad K_l=[M;H_l]W_l^K,\qquad V_l=[M;H_l]W_l^V .
-$$
+```
 
 The memory is always visible. Each layer supplies its own learned key and value projections. This is the part inspired by [Chen, Liang and Liu, DFlash §4](https://arxiv.org/abs/2602.06036). DFlash fuses hidden states from a target model. Q39 has one pooled source vector. No external LLM supplies activations. The implementation recomputes keys and values. B also pools the auxiliary losses over memory and changes the initial layer parameters. A and B have equal parameter counts. This comparison cannot identify the isolated causal effect of an attention edge.
 
-**Views.** C, D and E use one learned affine projection per standardized view, plus learned positions. Let $y=L_s(x)$ with the Q13 power or $y=x$ in the native control. Fit all scales, the pole, the landmark set, the thresholds and the family support matrix on 404 references. For reference similarities $w_i=\exp(-\gamma\lVert y-y_i\rVert^2)$ set $p_c=\sum_{i:c_i=c}w_i/\sum_iw_i$. The RBF scale is $\gamma=1/(2\,\mathrm{median}_{i<j}\lVert y_i-y_j\rVert^2)$. The six rows before projection contain
+**Views.** C, D and E use one learned affine projection per standardized view, plus learned positions. Let $`y=L_s(x)`$ with the Q13 power or $`y=x`$ in the native control. Fit all scales, the pole, the landmark set, the thresholds and the family support matrix on 404 references. For reference similarities $`w_i=\exp(-\gamma\lVert y-y_i\rVert^2)`$ set $`p_c=\sum_{i:c_i=c}w_i/\sum_iw_i`$. The RBF scale is $`\gamma=1/(2\,\mathrm{median}_{i<j}\lVert y_i-y_j\rVert^2)`$. The six rows before projection contain
 
-1. Native $x$ and, in a second row, $y$ (1,024 values each).
-2. The 64 landmark similarities $k$ and, in a separate row, six conserved family shares $p$.
-3. The 32 signed contrasts $\log_2((10^{-5}+k_j)/(10^{-5}+k_{j+32}))$. These encode paired landmark ratios. They contain no probe orientation labels.
-4. The eight signs $b_i$ above reference coordinate medians on the first eight chart axes, plus all 28 products $b_i b_j$ with $i<j$. These are Walsh basis evaluations of degrees one and two.
+1. Native $`x`$ and, in a second row, $`y`$ (1,024 values each).
+2. The 64 landmark similarities $`k`$ and, in a separate row, six conserved family shares $`p`$.
+3. The 32 signed contrasts $`\log_2((10^{-5}+k_j)/(10^{-5}+k_{j+32}))`$. These encode paired landmark ratios. They contain no probe orientation labels.
+4. The eight signs $`b_i`$ above reference coordinate medians on the first eight chart axes, plus all 28 products $`b_i b_j`$ with $`i<j`$. These are Walsh basis evaluations of degrees one and two.
 
-The native fit duplicates $x$ in two independent projections. The widths differ between B and C. Reference examples contribute to their own training support. The held-out examples never enter that support. External verified words can add memory rows at inference but are absent throughout the benchmark. No verified-fact channel is available for these queries. For the profile control the minimum-norm centered estimate uses only 64 dot products reconstructed from $1+\log k_j/(2\gamma)$. The native row in the multi-view profile condition is estimated by inverse charting that normalized estimate.
+The native fit duplicates $`x`$ in two independent projections. The widths differ between B and C. Reference examples contribute to their own training support. The held-out examples never enter that support. External verified words can add memory rows at inference but are absent throughout the benchmark. No verified-fact channel is available for these queries. For the profile control the minimum-norm centered estimate uses only 64 dot products reconstructed from $`1+\log k_j/(2\gamma)`$. The native row in the multi-view profile condition is estimated by inverse charting that normalized estimate.
 
-**Block model.** D uses one simultaneous prediction of four masked positions per forward pass. For block start $j$, the conditional training loss sums weighted negative log probabilities of $t_{j+r}$ for $r=0,1,2,3$ given only $t_{<j}$, memory and four mask positions. Masks attend bidirectionally inside the block. A clean position cannot read masks or future clean tokens. Training uses disjoint blocks, full masking and no iterative noise schedule. The common trigram exclusion operates sequentially on the parallel proposals.
+**Block model.** D uses one simultaneous prediction of four masked positions per forward pass. For block start $`j`$, the conditional training loss sums weighted negative log probabilities of $`t_{j+r}`$ for $`r=0,1,2,3`$ given only $`t_{<j}`$, memory and four mask positions. Masks attend bidirectionally inside the block. A clean position cannot read masks or future clean tokens. Training uses disjoint blocks, full masking and no iterative noise schedule. The common trigram exclusion operates sequentially on the parallel proposals.
 
-**Verification.** E makes five candidates from D per block. One uses the best available word at each slot. Four use the runner-up at one respective slot. For candidate $u$ truncate at its first end marker. Select the maximum
+**Verification.** E makes five candidates from D per block. One uses the best available word at each slot. Four use the runner-up at one respective slot. For candidate $`u`$ truncate at its first end marker. Select the maximum
 
-$$
+```math
 \frac{1}{|u|}\sum_{r=1}^{|u|}\left[\log p_C(u_r\mid t_{<j},u_{<r},x)
 +0.2\,\mathbf 1_{u_r\ne\mathrm{EOS}}\log\sigma(g_C(M)_{u_r})\right].
-$$
+```
 
-Here $g_C$ is C's trained content head on mean memory. It estimates word presence. The verifier has no source text or re-embedding feedback. Its scores measure plausibility and content support. They cannot certify factual truth or preserve a target model's sampling law. The five candidates can coincide after truncation.
+Here $`g_C`$ is C's trained content head on mean memory. It estimates word presence. The verifier has no source text or re-embedding feedback. Its scores measure plausibility and content support. They cannot certify factual truth or preserve a target model's sampling law. The five candidates can coincide after truncation.
 
 [Plan](conditioning/PLAN.md) · [Results](conditioning/REPORT.md) · [Reader](../../../tools/rbf-field/CONDITION.md)
 
@@ -971,35 +1011,35 @@ Here $g_C$ is C's trained content head on mean memory. It estimates word presenc
 
 ### Q40. Can verified evidence preserve a relationship through S14 and S15?
 
-Let $x_i$ be the observation, $e_i$ the unordered in-vocabulary concepts, and $t$ one possible clause including its end marker. D scores a position from the clean prefix ending at the start of its four-token block. For candidate scoring E passes the entire small set to the causal C verifier. With one-based token indices, content logit $u$ and verifier context $h$,
+Let $`x_i`$ be the observation, $`e_i`$ the unordered in-vocabulary concepts, and $`t`$ one possible clause including its end marker. D scores a position from the clean prefix ending at the start of its four-token block. For candidate scoring E passes the entire small set to the causal C verifier. With one-based token indices, content logit $`u`$ and verifier context $`h`$,
 
-$$
+```math
 S_D(t;x,e)=\frac{1}{|t|}\sum_j\log p_D(t_j\mid t_{1:4\lfloor(j-1)/4\rfloor},x,e),
-$$
+```
 
-$$
+```math
 S_E(t;x,e)=\frac{1}{|t|}\sum_j\left[\log p_C(t_j\mid t_{<j},x,e)
 +0.2\,\mathbf 1_{t_j\ne\mathrm{EOS}}\log\sigma(u_{t_j}(h))\right].
-$$
+```
 
 For each of two candidate sentences, subtract its average score under the other 23 vectors, keeping the candidate and concepts fixed.
 
-$$
+```math
 \widetilde S_i(t)=S(t;x_i,e_i)-\frac{1}{23}\sum_{k\ne i}S(t;x_k,e_i).
-$$
+```
 
-The larger score wins unless the absolute difference is at most $10^{-7}$. The centered rule uses the panel to estimate the language preference. It is an offline diagnostic. A copy slot can preserve two distinct out-of-vocabulary names even when their token sequences coincide under the scorer. In that case the scorer cannot distinguish a pure role swap. D and E chose 13 and 14 correct relations on the Q14 panel, with three ties each.
+The larger score wins unless the absolute difference is at most $`10^{-7}`$. The centered rule uses the panel to estimate the language preference. It is an offline diagnostic. A copy slot can preserve two distinct out-of-vocabulary names even when their token sequences coincide under the scorer. In that case the scorer cannot distinguish a pure role swap. D and E chose 13 and 14 correct relations on the Q14 panel, with three ties each.
 
-For verified evidence $v$, constrain the output to the licensed clauses $\mathcal L(v)$. The reader abstains when the relation is missing. A singleton fixes the answer for every score function. For amounts $a,b>0$ represented as rationals, store $b/a$ and $s=\operatorname{sgn}(b-a)$, then choose between equivalent statements. Both readers preserved 24/24 licensed propositions. An inverted selector made both wrong on all 24. The guarantee is conditional on correct evidence and correct templates.
+For verified evidence $`v`$, constrain the output to the licensed clauses $`\mathcal L(v)`$. The reader abstains when the relation is missing. A singleton fixes the answer for every score function. For amounts $`a,b>0`$ represented as rationals, store $`b/a`$ and $`s=\operatorname{sgn}(b-a)`$, then choose between equivalent statements. Both readers preserved 24/24 licensed propositions. An inverted selector made both wrong on all 24. The guarantee is conditional on correct evidence and correct templates.
 
-Let $T_x(a,b)$ be the selected statement, $F$ its BGE-M3 return in the chosen chart and $L$ the Q16 signed log mass with three frozen anchors per side. Define
+Let $`T_x(a,b)`$ be the selected statement, $`F`$ its BGE-M3 return in the chosen chart and $`L`$ the Q16 signed log mass with three frozen anchors per side. Define
 
-$$
+```math
 r_x(a,b)=L(F(T_x(a,b))),\qquad
 r_x^{-}(a,b)=\tfrac12\left[r_x(a,b)-r_x(b,a)\right].
-$$
+```
 
-At fixed $x$ with deterministic returns, $r_x^{-}(b,a)=-r_x^{-}(a,b)$ and $r_x^{-}(a,a)=0$. This removes any component invariant to that swap. Antisymmetry alone gives no guarantee of correct sign. Two different observations need not give equal and opposite margins. On twelve fresh pairs the powered chart rose from 13/24 to 22/24 correct directions, with both orders of 97 and 101 wrong. The exact numeric field remains authoritative.
+At fixed $`x`$ with deterministic returns, $`r_x^{-}(b,a)=-r_x^{-}(a,b)`$ and $`r_x^{-}(a,a)=0`$. This removes any component invariant to that swap. Antisymmetry alone gives no guarantee of correct sign. Two different observations need not give equal and opposite margins. On twelve fresh pairs the powered chart rose from 13/24 to 22/24 correct directions, with both orders of 97 and 101 wrong. The exact numeric field remains authoritative.
 
 [Protocol](grounded/PLAN.md) · [Follow-up](grounded/REVERSAL.md) · [Evidence and limitations](grounded/REPORT.md) · [Replay](../../../tools/rbf-field/GROUNDED.md)
 
@@ -1007,33 +1047,35 @@ At fixed $x$ with deterministic returns, $r_x^{-}(b,a)=-r_x^{-}(a,b)$ and $r_x^{
 
 ### Q41. Can the reader learn who acted without seeing the answer?
 
-Given a roster, let $F_x(a,b)$ encode the observation with distinct argument slots. Swapping the slots defines an involution. Its projections are
+Given a roster, let $`F_x(a,b)`$ encode the observation with distinct argument slots. Swapping the slots defines an involution. Its projections are
 
-$$
-S_x(a,b)=\tfrac12[F_x(a,b)+F_x(b,a)],\qquad
+```math
+\begin{gathered}
+S_x(a,b)=\tfrac12[F_x(a,b)+F_x(b,a)], \\
 A_x(a,b)=\tfrac12[F_x(a,b)-F_x(b,a)].
-$$
+\end{gathered}
+```
 
-Thus $S_x(b,a)=S_x(a,b)$ and $A_x(b,a)=-A_x(a,b)$. An invariant action score and an odd role margin give the same ordered triple regardless of how the two slots were initially enumerated. A zero margin gives no direction. The action labels and names belong to finite candidate sets.
+Thus $`S_x(b,a)=S_x(a,b)`$ and $`A_x(b,a)=-A_x(a,b)`$. An invariant action score and an odd role margin give the same ordered triple regardless of how the two slots were initially enumerated. A zero margin gives no direction. The action labels and names belong to finite candidate sets.
 
-**One pooled observation.** For every unordered pair and action $v$, use $F_{x,v}(a,b)=x^\top e(a,v,b)$ with normalized active-voice candidate vectors. Select the pair with largest mean $S$ over verbs. Write $s$ for its centered, normalized vector of symmetric scores and $d$ for its normalized vector of antisymmetric scores. Fit ridge regression on reference pairs for twelve action indicators from $s$ and the sign of the acting name from $[d;s\otimes d]$. The interaction is odd because $s$ is invariant. The comparison with nearest candidate holds the bank fixed.
+**One pooled observation.** For every unordered pair and action $`v`$, use $`F_{x,v}(a,b)=x^\top e(a,v,b)`$ with normalized active-voice candidate vectors. Select the pair with largest mean $`S`$ over verbs. Write $`s`$ for its centered, normalized vector of symmetric scores and $`d`$ for its normalized vector of antisymmetric scores. Fit ridge regression on reference pairs for twelve action indicators from $`s`$ and the sign of the acting name from $`[d;s\otimes d]`$. The interaction is odd because $`s`$ is invariant. The comparison with nearest candidate holds the bank fixed.
 
-**Source-assisted observation.** Bind exactly two roster spans. In one copy replace $a$ with Robin and $b$ with Taylor. In the other copy exchange just these assignments. Use their unit BGE-M3 vectors as the two values of $F$. No reverse observation is needed. Center the normalized half-sum by the reference mean and normalize again to get $s$. Normalize the half-difference to get $d$. Let $o$ be +1 when $a$ occurs first and −1 otherwise, and $c$ the normalized word and bigram counts after masking both names identically. With primes for reference features,
+**Source-assisted observation.** Bind exactly two roster spans. In one copy replace $`a`$ with Robin and $`b`$ with Taylor. In the other copy exchange just these assignments. Use their unit BGE-M3 vectors as the two values of $`F`$. No reverse observation is needed. Center the normalized half-sum by the reference mean and normalize again to get $`s`$. Normalize the half-difference to get $`d`$. Let $`o`$ be +1 when $`a`$ occurs first and −1 otherwise, and $`c`$ the normalized word and bigram counts after masking both names identically. With primes for reference features,
 
-$$
+```math
 K_s=s^\top s',\quad K_d=(d^\top d')(1+K_s),\quad
 K_o=oo'(1+c^\top c'+K_s).
-$$
+```
 
-Fit $f(z)=k(z)^\top(K+0.2 I)^{-1}Y$ on the 72 distinct reference patterns. Use $K_s$ for the verb and $K_d+K_o$ for actor sign, with $K_d$ and $K_o$ as separate controls. Positive semidefiniteness follows by feature concatenation and tensor products. Exchanging only the query slots negates both directional kernels. It leaves the verb unchanged. A sign or top-score gap within $10^{-7}$ of zero abstains. Flipping all role targets negates the margin. The shuffled null permutes which mention acts across reference patterns before restoring the slot convention.
+Fit $`f(z)=k(z)^\top(K+0.2 I)^{-1}Y`$ on the 72 distinct reference patterns. Use $`K_s`$ for the verb and $`K_d+K_o`$ for actor sign, with $`K_d`$ and $`K_o`$ as separate controls. Positive semidefiniteness follows by feature concatenation and tensor products. Exchanging only the query slots negates both directional kernels. It leaves the verb unchanged. A sign or top-score gap within $`10^{-7}`$ of zero abstains. Flipping all role targets negates the margin. The shuffled null permutes which mention acts across reference patterns before restoring the slot convention.
 
 **One-step request.** On development rows regress the difference of the two exact-triple indicators (combined minus pooled) on standardized pooled statistics. Use the largest cosine and symmetric score, leading action score and gap, absolute actor margin and raw half-difference norm, with ridge penalty 10 and an intercept. With one remaining source request the stop-or-ask rule becomes
 
-$$
+```math
 \text{ask iff }\widehat{\mathbb E}[\mathbf1_{\hat t_{\rm source}=t}-\mathbf1_{\hat t_{\rm pool}=t}\mid x] > 0.05.
-$$
+```
 
-This charges the source as a bundle. Utility is correct count minus 0.05 per request. A uniform subset of size $m$ has expected correct count $C_p+(m/n)(C_s-C_p)$. This identity needs no independence between the labels. The adaptive rule achieved 263/288 with 247 requests. Its small utility advantage over requesting every source did not transfer.
+This charges the source as a bundle. Utility is correct count minus 0.05 per request. A uniform subset of size $`m`$ has expected correct count $`C_p+(m/n)(C_s-C_p)`$. This identity needs no independence between the labels. The adaptive rule achieved 263/288 with 247 requests. Its small utility advantage over requesting every source did not transfer.
 
 **Boundary.** The pooled reader reached 219/288 and combined reached 264/288 versus 165/288 for cosine. In a harder follow-up, all 48 pairs reversed consistently under combined inference, but only 41 were right both ways. Oddness enforces consistency. Correct semantics still require evidence.
 
@@ -1042,45 +1084,49 @@ This charges the source as a bundle. Utility is correct count minus 0.05 per req
 <a id="corroboration"></a>
 ### Q42. Which combinations justify buying evidence?
 
-**Recorded fields.** Let $H$ be the paid history. Use Q33 scores to retain a feasible vote and Q35's adjusted class masses $p_c$ for planning. Shortlist up to three fields per questionnaire by directed gain and information. For first field $j$ and response $z$, let $u_c=p_c P_j(z\mid c,H)$. For an eligible field $k$ from the other questionnaire and response $w$, let $v_c=u_c P_k(w\mid c,H,j,z)$. Exclude matched mates. The marginal control drops $j,z$ from the second forecast.
+**Recorded fields.** Let $`H`$ be the paid history. Use Q33 scores to retain a feasible vote and Q35's adjusted class masses $`p_c`$ for planning. Shortlist up to three fields per questionnaire by directed gain and information. For first field $`j`$ and response $`z`$, let $`u_c=p_c P_j(z\mid c,H)`$. For an eligible field $`k`$ from the other questionnaire and response $`w`$, let $`v_c=u_c P_k(w\mid c,H,j,z)`$. Exclude matched mates. The marginal control drops $`j,z`$ from the second forecast.
 
-Write $B(m,A)=\max_{c\in A}m_c$. The attainable menus $A_0,A_z,A_{zw}$ retain known outcomes and extend the empty, retained, complete and near-winning states. The last menu allows either answer or both. For each branch choose the largest positive net improvement, breaking a tie with zero by stopping.
+Write $`B(m,A)=\max_{c\in A}m_c`$. The attainable menus $`A_0,A_z,A_{zw}`$ retain known outcomes and extend the empty, retained, complete and near-winning states. The last menu allows either answer or both. For each branch choose the largest positive net improvement, breaking a tie with zero by stopping.
 
-$$
-g_{zk}=\sum_w B(v,A_{zw})-B(u,A_z),\qquad
+```math
+\begin{gathered}
+g_{zk}=\sum_w B(v,A_{zw})-B(u,A_z), \\
 k_z=\arg\max_k\left(g_{zk}-\lambda\sum_c u_c\right).
-$$
+\end{gathered}
+```
 
-With $I_z$ indicating a selected continuation, rank first purchases by expected gain per expected check. A missing continuation contributes zero.
+With $`I_z`$ indicating a selected continuation, rank first purchases by expected gain per expected check. A missing continuation contributes zero.
 
-$$
-G_j=\sum_z \left[B(u,A_z)+I_z g_{zk_z}\right]-B(p,A_0),\qquad
+```math
+\begin{gathered}
+G_j=\sum_z \left[B(u,A_z)+I_z g_{zk_z}\right]-B(p,A_0), \\
 C_j=1+\sum_z I_z\sum_c u_c.
-$$
+\end{gathered}
+```
 
-The priced reader stops when no ratio $G_j/C_j$ exceeds .05. The fixed-budget reader spends 705 even if estimated improvement vanishes. Replanning can change the next field. This approximation searches a restricted menu and does not optimize the entire queue.
+The priced reader stops when no ratio $`G_j/C_j`$ exceeds .05. The fixed-budget reader spends 705 even if estimated improvement vanishes. Replanning can change the next field. This approximation searches a restricted menu and does not optimize the entire queue.
 
-**Audit.** For proposal $a$ and strongest competing Q33 class $b$, each singleton or matched Q29 block contributes $\ell_B=\log P(B\mid a)-\log P(B\mid b)$ from the native paired law. Use a conditional second likelihood within a matched block. Corroboration requires distinct pure skill and activity blocks with $\ell_B\ge\log(1.5)$ each, sum at least $\log 4$, and total across all blocks at least $\log 4$. Contradiction requires one block at or below $-\log 2$. Both can occur together. Cross-questionnaire separation alone does not establish independence.
+**Audit.** For proposal $`a`$ and strongest competing Q33 class $`b`$, each singleton or matched Q29 block contributes $`\ell_B=\log P(B\mid a)-\log P(B\mid b)`$ from the native paired law. Use a conditional second likelihood within a matched block. Corroboration requires distinct pure skill and activity blocks with $`\ell_B\ge\log(1.5)`$ each, sum at least $`\log 4`$, and total across all blocks at least $`\log 4`$. Contradiction requires one block at or below $`-\log 2`$. Both can occur together. Cross-questionnaire separation alone does not establish independence.
 
-For any group $t$ define the minimum paid witness size
+For any group $`t`$ define the minimum paid witness size
 
-$$
+```math
 d_t(H)=\min_{S\subseteq H}\{|S|:\operatorname{vote}(x,S)=t\},\qquad \min\varnothing=\infty.
-$$
+```
 
 Preserve purchase order. Enumerate choices within each disjoint block. For each rival, add the maximum remaining log odds per block to the current margin. A negative optimistic bound against any rival prunes that branch. Replay the actual vote to resolve ties. Infinity excludes a group only under this vote and paid history. The retrospective witness can use information unavailable before purchase.
 
-**Controlled records.** Given the two names, fix the Q41 verb and estimate the initial actor probability by development margin quartile. Let $Y$ be actor orientation and $R$ a fresh fair bit. The simulated witness $W$, registry $D$ and event $E$ use independent errors.
+**Controlled records.** Given the two names, fix the Q41 verb and estimate the initial actor probability by development margin quartile. Let $`Y`$ be actor orientation and $`R`$ a fresh fair bit. The simulated witness $`W`$, registry $`D`$ and event $`E`$ use independent errors.
 
-$$
+```math
 W=Y\oplus\epsilon_W,\qquad D=R\oplus\epsilon_D,\qquad E=Y\oplus R\oplus\epsilon_E.
-$$
+```
 
-Here $W\perp(D,E)\mid Y$. Either link alone is fair. The pair yields $D\oplus E=Y\oplus\epsilon_D\oplus\epsilon_E$. The predeclared reader fits witness and parity reliability. The exploratory reader estimates all eight conditional pattern probabilities with add-one smoothing and sums over unobserved bits. Both use the finite recurrence
+Here $`W\perp(D,E)\mid Y`$. Either link alone is fair. The pair yields $`D\oplus E=Y\oplus\epsilon_D\oplus\epsilon_E`$. The predeclared reader fits witness and parity reliability. The exploratory reader estimates all eight conditional pattern probabilities with add-one smoothing and sums over unobserved bits. Both use the finite recurrence
 
-$$
+```math
 V(H)=\max\left\{\max_y P(y\mid H),\ \max_{j\notin H}\left[\sum_z P(z\mid H)V(H\cup\{(j,z)\})-\lambda\right]\right\}.
-$$
+```
 
 At full history only stopping remains. This maximizes fitted orientation utility. Score full triples separately. A soft exclusion assigns the rejected orientation at most .05 probability.
 
@@ -1091,127 +1137,143 @@ At full history only stopping remains. This maximizes fitted orientation utility
 
 [Study](formation/REPORT.md) · [Replay](../../../tools/rbf-field/FORMATION.md) · [Ambrogioni v6](https://arxiv.org/html/2603.20092v6) · [Cited work and stage mapping](formation/pilot/reading.tsv)
 
-**A. Reference field.** In Q43 write $s$ for precision, and $a$ for lens power. Let $R$ take unit reference values $r_i$ with prior $\pi_i$. Set $z=\alpha R+\sigma\epsilon$ for standard normal noise, $\alpha^2+\sigma^2=1$, $y=z/\alpha$, $s=\alpha^2/\sigma^2$ and $u=\log s$. Define
+**A. Reference field.** In Q43 write $`s`$ for precision, and $`a`$ for lens power. Let $`R`$ take unit reference values $`r_i`$ with prior $`\pi_i`$. Set $`z=\alpha R+\sigma\epsilon`$ for standard normal noise, $`\alpha^2+\sigma^2=1`$, $`y=z/\alpha`$, $`s=\alpha^2/\sigma^2`$ and $`u=\log s`$. Define
 
-$$
-w_i=\frac{\pi_i\exp(-s\|y-r_i\|^2/2)}{\sum_j\pi_j\exp(-s\|y-r_j\|^2/2)},\qquad
+```math
+\begin{gathered}
+w_i=\frac{\pi_i\exp(-s\|y-r_i\|^2/2)}{\sum_j\pi_j\exp(-s\|y-r_j\|^2/2)}, \\
 m=\sum_iw_ir_i,\qquad C=\sum_iw_i(r_i-m)(r_i-m)^\top.
-$$
+\end{gathered}
+```
 
-For unit references the logits are $\log\pi_i+s y^\top r_i$ up to a constant. The marginal score is $(\alpha m-z)/\sigma^2$. In the increasing reverse variance-preserving clock $\tau$ used here the drift is $z/2+\nabla_z\log p(z)$, with $d\log\alpha^2/d\tau=1$ and $du/d\tau=1/\sigma^2$. Transforming the deterministic part gives
+For unit references the logits are $`\log\pi_i+s y^\top r_i`$ up to a constant. The marginal score is $`(\alpha m-z)/\sigma^2`$. In the increasing reverse variance-preserving clock $`\tau`$ used here the drift is $`z/2+\nabla_z\log p(z)`$, with $`d\log\alpha^2/d\tau=1`$ and $`du/d\tau=1/\sigma^2`$. Transforming the deterministic part gives
 
-$$
+```math
+\begin{gathered}
 \frac{dy}{du}=m-y,\qquad
-\nabla_y w_i=s w_i(r_i-m),\qquad
+\nabla_y w_i=s w_i(r_i-m), \\
 J_y=sC-I,\qquad g_k=s\lambda_k(C)-1.
-$$
+\end{gathered}
+```
 
-These rates are relative to the moving signal scale. Dropping stochastic forcing changes the process. Q43 introduces a deterministic diagnostic beside the static PR reader. It is neither a trained sampler nor a probability-flow ODE. The clean sweep holds $y$ fixed, whereas the trajectory updates it. For $L_a$ applied to queries and references, rescale the grid by the ratio of native to lensed median squared reference chords. Uniform dilation then cancels. Variable local lens factors can still alter the path.
+These rates are relative to the moving signal scale. Dropping stochastic forcing changes the process. Q43 introduces a deterministic diagnostic beside the static PR reader. It is neither a trained sampler nor a probability-flow ODE. The clean sweep holds $`y`$ fixed, whereas the trajectory updates it. For $`L_a`$ applied to queries and references, rescale the grid by the ratio of native to lensed median squared reference chords. Uniform dilation then cancels. Variable local lens factors can still alter the path.
 
-**B. Local and accumulated growth.** For successive precisions $s_j<s_{j+1}$ set $h_j=1-s_j/s_{j+1}$. Integrating with the mean fixed through one step gives the map and its exact derivative
+**B. Local and accumulated growth.** For successive precisions $`s_j<s_{j+1}`$ set $`h_j=1-s_j/s_{j+1}`$. Integrating with the mean fixed through one step gives the map and its exact derivative
 
-$$
+```math
 y_{j+1}=y_j+h_j(m_j-y_j),\quad A_j=I+h_jJ_j,\quad
 P_j=A_{T-1}\cdots A_j.
-$$
+```
 
-For a unit launch $v$ measure finite gain $\|P_jv\|$ and fraction outside that direction $1-(v^\top P_jv)^2/\|P_jv\|^2$. Successive matrices need not commute. If $B$ has rows $r_i-m$, the weighted Gram matrix $\mathrm{diag}(\sqrt w) BB^\top\mathrm{diag}(\sqrt w)$ shares the nonzero spectrum of $C$. This avoids a dense ambient decomposition. At native step 12, 47/254 instantaneous leading rates were positive but 119/254 leading perturbations grew over the remaining updates.
+For a unit launch $`v`$ measure finite gain $`\|P_jv\|`$ and fraction outside that direction $`1-(v^\top P_jv)^2/\|P_jv\|^2`$. Successive matrices need not commute. If $`B`$ has rows $`r_i-m`$, the weighted Gram matrix $`\mathrm{diag}(\sqrt w) BB^\top\mathrm{diag}(\sqrt w)`$ shares the nonzero spectrum of $`C`$. This avoids a dense ambient decomposition. At native step 12, 47/254 instantaneous leading rates were positive but 119/254 leading perturbations grew over the remaining updates.
 
-The graph ablation uses a different operator. For kernel $K$, degree $D$, orthonormal nonstationary eigenvectors $U$ of $D^{-1/2}KD^{-1/2}$, normalized query weights $W$ and inverse-size family indicators $F$, remove
+The graph ablation uses a different operator. For kernel $`K`$, degree $`D`$, orthonormal nonstationary eigenvectors $`U`$ of $`D^{-1/2}KD^{-1/2}`$, normalized query weights $`W`$ and inverse-size family indicators $`F`$, remove
 
-$$
+```math
 B_8=WD^{-1/2}U_8 U_8^\top D^{1/2}F
-$$
+```
 
-from $WF$. Compare to removing a row permutation of $B_8$, which preserves its Frobenius norm. Restore by addition. For the two finite reflections compute the mixed log-odds difference $f_{11}-f_{10}-f_{01}+f_{00}$ holding the original rivals fixed. Neither spectral energy nor a large interaction proves growth. A classical graph Turing test requires negative spectral abscissa at the uniform mode and positive abscissa of $J_0-\ell D_{\rm diff}$ at an available nonuniform eigenvalue $\ell$. The pilot supplied such an operator on a cube as a positive control. Ambrogioni's worked patch model peaks at zero wavenumber. We make no Turing claim for the learned system.
+from $`WF`$. Compare to removing a row permutation of $`B_8`$, which preserves its Frobenius norm. Restore by addition. For the two finite reflections compute the mixed log-odds difference $`f_{11}-f_{10}-f_{01}+f_{00}`$ holding the original rivals fixed. Neither spectral energy nor a large interaction proves growth. A classical graph Turing test requires negative spectral abscissa at the uniform mode and positive abscissa of $`J_0-\ell D_{\rm diff}`$ at an available nonuniform eigenvalue $`\ell`$. The pilot supplied such an operator on a cube as a positive control. Ambrogioni's worked patch model peaks at zero wavenumber. We make no Turing claim for the learned system.
 
-**C. Semantic resolution.** For partition $c$ set $p_c=\sum_{i\in c}w_i$ with conditional mean $m_c$ and covariance $C_c$. Then
+**C. Semantic resolution.** For partition $`c`$ set $`p_c=\sum_{i\in c}w_i`$ with conditional mean $`m_c`$ and covariance $`C_c`$. Then
 
-$$
+```math
 \nabla_y\log(p_a/p_b)=s(m_a-m_b),\qquad
 \nabla_y^2\log(p_a/p_b)=s^2(C_a-C_b).
-$$
+```
 
-The Fisher information of the family assignment is $s^2\mathrm{Cov}_c(m_c)$. The remaining reference information is $s^2\sum_c p_c C_c$, positive semidefinite by total covariance. The directional share reported in Q43B is the ratio of summed between-group to summed total projected variance. Displacement within a family may have little effect on its probability. The Hessian can distinguish equal local means.
+The Fisher information of the family assignment is $`s^2\mathrm{Cov}_c(m_c)`$. The remaining reference information is $`s^2\sum_c p_c C_c`$, positive semidefinite by total covariance. The directional share reported in Q43B is the ratio of summed between-group to summed total projected variance. Displacement within a family may have little effect on its probability. The Hessian can distinguish equal local means.
 
-On a finite precision grid let $b_j=\arg\max_c p_{cj}$. Record $\min\{j:\forall k\ge j,\ b_k=b_T\}$. For sustained concentration add $p_{b_T k}\ge0.8$ for every remaining $k$. Mark no crossing separately. These are retrospective summaries. Report entropy in bits, terminal correctness and target support independently. A singleton class per candidate makes the clean winner independent of positive precision for equal priors. An absent target has exactly zero probability.
+On a finite precision grid let $`b_j=\arg\max_c p_{cj}`$. Record $`\min\{j:\forall k\ge j,\ b_k=b_T\}`$. For sustained concentration add $`p_{b_T k}\ge0.8`$ for every remaining $`k`$. Mark no crossing separately. These are retrospective summaries. Report entropy in bits, terminal correctness and target support independently. A singleton class per candidate makes the clean winner independent of positive precision for equal priors. An absent target has exactly zero probability.
 
-**D. Intervening without the answer.** Select the unassisted terminal pair $a,b$ on the returned vector. Initialize $q_T=m_a-m_b$ and propagate $q_j=A_j^\top q_{j+1}$ backwards. The largest $\|q_j\|$, over indices before updates, predicts the largest possible first-order log-odds change from a fixed length pulse. For a unit donor $d$ the predicted signed change is $0.05s_T q_j^\top d$. The ranking uses neither $d$ nor the label. It can overestimate useful gain if $d$ points elsewhere or the rivals change. On matched E it scored 170/254, equal to the midpoint and below the direct 185.
+**D. Intervening without the answer.** Select the unassisted terminal pair $`a,b`$ on the returned vector. Initialize $`q_T=m_a-m_b`$ and propagate $`q_j=A_j^\top q_{j+1}`$ backwards. The largest $`\|q_j\|`$, over indices before updates, predicts the largest possible first-order log-odds change from a fixed length pulse. For a unit donor $`d`$ the predicted signed change is $`0.05s_T q_j^\top d`$. The ranking uses neither $`d`$ nor the label. It can overestimate useful gain if $`d`$ points elsewhere or the rivals change. On matched E it scored 170/254, equal to the midpoint and below the direct 185.
 
-On fresh triples rank the smallest gaps between the two largest raw cosine scores or the largest Q41 development gains. Spend $k=48$ of $n=96$ source bundles, then use the same combined source rule. For pooled and assisted correctness $b_i,a_i$, uniform expected hits equal $\sum_i b_i+(k/n)\sum_i(a_i-b_i)$. Utility subtracts $0.05k$. This budget is separate from the occupation panel.
+On fresh triples rank the smallest gaps between the two largest raw cosine scores or the largest Q41 development gains. Spend $`k=48`$ of $`n=96`$ source bundles, then use the same combined source rule. For pooled and assisted correctness $`b_i,a_i`$, uniform expected hits equal $`\sum_i b_i+(k/n)\sum_i(a_i-b_i)`$. Utility subtracts $`0.05k`$. This budget is separate from the occupation panel.
 
-**E. Accessible direction.** For marker activations $h_+,h_-$ at a fixed receive site form $d=(h_+-h_-)/\|h_+-h_-\|$, with zero mapped to zero. Flatten memory across its six slots when probing the input. Stack one row per distinct Q41 training form in $X$. For signs $t$ of the actor relative to the sorted name pair fit
+**E. Accessible direction.** For marker activations $`h_+,h_-`$ at a fixed receive site form $`d=(h_+-h_-)/\|h_+-h_-\|`$, with zero mapped to zero. Flatten memory across its six slots when probing the input. Stack one row per distinct Q41 training form in $`X`$. For signs $`t`$ of the actor relative to the sorted name pair fit
 
-$$
+```math
 \beta=X^\top(XX^\top+0.2I)^{-1}t,\qquad b=d^\top\beta.
-$$
+```
 
-The established Q41 even head supplies the verb. Copy the lexically sorted identities in forward or reverse order according to the sign of $b$. Abstain on ties. Write the two memory assignments as $M_0\pm M_1$. Test erasing, negating and restoring $M_1$ in each attention layer, and isolate individual slots. The primary D probe obtained 82/96 with all 96 identities intact. Memory probes, token likelihoods and generated facts are different observables. The typed renderer selects one roster string. A second reader scores its archived embedding.
+The established Q41 even head supplies the verb. Copy the lexically sorted identities in forward or reverse order according to the sign of $`b`$. Abstain on ties. Write the two memory assignments as $`M_0\pm M_1`$. Test erasing, negating and restoring $`M_1`$ in each attention layer, and isolate individual slots. The primary D probe obtained 82/96 with all 96 identities intact. Memory probes, token likelihoods and generated facts are different observables. The typed renderer selects one roster string. A second reader scores its archived embedding.
 
 <a id="transport"></a>
 ### Q44. Which components survive a text-only boundary?
 
 [Protocol](transport/PLAN.md) · [Results](transport/REPORT.md) · [Replay](../../../tools/rbf-field/TRANSPORT.md) · [Diagnostics](transport/diagnostics.json)
 
-**Frame and local gain.** Let $T$ denote the Q39 powered Möbius chart, $H$ the one-hot reference families, and $R$ the 404 unit reference vectors. Use the Q43 covariance with uniform priors, references $T(r_i)$ and observation $T(x)$. Set
+**Frame and local gain.** Let $`T`$ denote the Q39 powered Möbius chart, $`H`$ the one-hot reference families, and $`R`$ the 404 unit reference vectors. Use the Q43 covariance with uniform priors, references $`T(r_i)`$ and observation $`T(x)`$. Set
 
-$$
+```math
+\begin{gathered}
 s=32\frac{\mathrm{median}_{i<j}\|r_i-r_j\|^2}
-{\mathrm{median}_{i<j}\|T(r_i)-T(r_j)\|^2},\quad
+{\mathrm{median}_{i<j}\|T(r_i)-T(r_j)\|^2}, \\
 w=\mathrm{softmax}(s\,T(R)T(x)),\quad p=H^\top w.
-$$
+\end{gathered}
+```
 
-Each reference has exactly one family, so $\mathbf 1^\top p=1$. The downstream residual share is
+Each reference has exactly one family, so $`\mathbf 1^\top p=1`$. The downstream residual share is
 
-$$
+```math
 g=s\lambda_{\max}(C)-1,\qquad u=\frac{1}{4(1+\max(0,g))}.
-$$
+```
 
-Thus $u(1+\max(0,g))=1/4$. This limits the **scalar** correction under the chosen gain proxy. The static reference field does not bound the decoder Jacobian. Q44 does not simulate diffusion. The role route evaluates the field on the normalized mean of the two marker vectors, which is invariant under their exchange. The free route uses the full input. This matched field sits beside the original Q39 slots, which retain their trained bandwidth and standardization.
+Thus $`u(1+\max(0,g))=1/4`$. This limits the **scalar** correction under the chosen gain proxy. The static reference field does not bound the decoder Jacobian. Q44 does not simulate diffusion. The role route evaluates the field on the normalized mean of the two marker vectors, which is invariant under their exchange. The free route uses the full input. This matched field sits beside the original Q39 slots, which retain their trained bandwidth and standardization.
 
-**Role transport.** For each site (flattened memory and the first masked state after each layer's second normalization), let $\delta=h_+-h_-$ denote the difference under the two marker assignments. Fit the Q43 ridge direction with rows $X_i=\delta_i^\top/\|\delta_i\|$ on 72 distinct training patterns. The target $y_i=+1$ assigns agency to the alphabetically first name and $-1$ reverses it. Use
+**Role transport.** For each site (flattened memory and the first masked state after each layer's second normalization), let $`\delta=h_+-h_-`$ denote the difference under the two marker assignments. Fit the Q43 ridge direction with rows $`X_i=\delta_i^\top/\|\delta_i\|`$ on 72 distinct training patterns. The target $`y_i=+1`$ assigns agency to the alphabetically first name and $`-1`$ reverses it. Use
 
-$$
+```math
+\begin{gathered}
 \beta=X^\top(XX^\top+0.2I)^{-1}y,\quad
-a=\beta/\|\beta\|,\quad \sigma=\mathrm{mean}_i|a^\top\delta_i|,\quad
+a=\beta/\|\beta\|, \\
+\sigma=\mathrm{mean}_i|a^\top\delta_i|,\quad
 \ell=a^\top\delta/\sigma .
-$$
+\end{gathered}
+```
 
-The three fitted directions have positive scale. With memory score $m$, Q41 combined margin $b$ and marker margin $d$, set $t=0.4m+0.4b+0.2d$. The margins share a source. This weighted sum is a heuristic, without an independence assumption. Use the same target at both sequential writes. The second incoming state is recomputed after the first intervention.
+The three fitted directions have positive scale. With memory score $`m`$, Q41 combined margin $`b`$ and marker margin $`d`$, set $`t=0.4m+0.4b+0.2d`$. The margins share a source. This weighted sum is a heuristic, without an independence assumption. Use the same target at both sequential writes. The second incoming state is recomputed after the first intervention.
 
-$$
+```math
+\begin{gathered}
 z=\begin{cases}
-\ell & g\le0,\quad \ell t>0,\quad |\ell|\ge |t|,\\
+\ell & g\le0,\quad \ell t>0, \\
+|\ell|\ge |t|,\\
 t+u(\ell-t)&\text{otherwise},
 \end{cases}
 \qquad h'_\pm=h_\pm\pm\tfrac12(\sigma z-a^\top\delta)a .
-$$
+\end{gathered}
+```
 
-Adding the two outputs preserves their mean. Subtracting gives $\delta'=(I-aa^\top)\delta+\sigma za$, hence $a^\top\delta'=\sigma z$. This is the minimum sum of squared changes achieving that projection, since an orthogonal change or shared translation adds cost without affecting it. Simultaneously reversing the signed margins and exchanging the hidden states negates $z$ and exchanges the outputs. This equivariance cannot certify the original sign. The final measured score abstains within $2\cdot10^{-5}$ of zero. A Q41 even head supplies the verb, and the sign orders copied names. No test partner is required.
+Adding the two outputs preserves their mean. Subtracting gives $`\delta'=(I-aa^\top)\delta+\sigma za`$, hence $`a^\top\delta'=\sigma z`$. This is the minimum sum of squared changes achieving that projection, since an orthogonal change or shared translation adds cost without affecting it. Simultaneously reversing the signed margins and exchanging the hidden states negates $`z`$ and exchanges the outputs. This equivariance cannot certify the original sign. The final measured score abstains within $`2\cdot10^{-5}`$ of zero. A Q41 even head supplies the verb, and the sign orders copied names. No test partner is required.
 
-**Free generation.** At masked position $j$ of each layer let $B_j$ contain the six family means of the first reference block. Center over families and take the projector $P_j$ onto the five leading right singular directions. For every new block apply
+**Free generation.** At masked position $`j`$ of each layer let $`B_j`$ contain the six family means of the first reference block. Center over families and take the projector $`P_j`$ onto the five leading right singular directions. For every new block apply
 
-$$
+```math
 h'_j=h_j+(1-u)P_j(B_j^\top p-h_j).
-$$
+```
 
-Because $P_j^2=P_j=P_j^\top$, the selected residual to the goal is multiplied by $u$, and the complement passes unchanged at that site. The next layer can still mix directions. Reuse the first-block basis without adapting to held-out prefixes. For each candidate embedding $v$ from E, D or patched D, let $L$ denote the 32 signed landmark log ratios and $W$ the eight Walsh signs plus their 28 pair products in the Q39 frame. Choose the first maximum of
+Because $`P_j^2=P_j=P_j^\top`$, the selected residual to the goal is multiplied by $`u`$, and the complement passes unchanged at that site. The next layer can still mix directions. Reuse the first-block basis without adapting to held-out prefixes. For each candidate embedding $`v`$ from E, D or patched D, let $`L`$ denote the 32 signed landmark log ratios and $`W`$ the eight Walsh signs plus their 28 pair products in the Q39 frame. Choose the first maximum of
 
-$$
-0.50\,x^\top v+0.30\sum_c\sqrt{p_c(x)p_c(v)}
-+0.15\cos(L(x),L(v))+0.05\cos(W(x),W(v)).
-$$
+```math
+\begin{gathered}
+0.50\,x^\top v+0.30\sum_c\sqrt{p_c(x)p_c(v)} \\
+\quad +0.15\cos(L(x),L(v))+0.05\cos(W(x),W(v)).
+\end{gathered}
+```
 
 The square-root overlap is at most one by Cauchy–Schwarz. Removing the last two ranking terms retained 181 originally correct families versus 177 with all four. Neither ranking uses the held-out family. An ablation of ranking weights leaves decoder features intact.
 
-**Readback and denominator.** For roles, choose the first of four renderings whose pooled prediction equals the proposed triple, defaulting to active. Let $D$ denote the triple expressed by the locked wording and $B$ the pooled prediction from its new CLS embedding. Count
+**Readback and denominator.** For roles, choose the first of four renderings whose pooled prediction equals the proposed triple, defaulting to active. Let $`D`$ denote the triple expressed by the locked wording and $`B`$ the pooled prediction from its new CLS embedding. Count
 
-$$
-N_{\rm kept}=\sum_i[ D_i=Y_i ][ B_i=Y_i ],\qquad
+```math
+\begin{gathered}
+N_{\rm kept}=\sum_i[ D_i=Y_i ][ B_i=Y_i ], \\
 N_{\rm lucky}=\sum_i[ D_i\ne Y_i ][ B_i=Y_i ].
-$$
+\end{gathered}
+```
 
-The receiver takes only the new vector and fixed reference information. On the fresh panel the full route kept 88/96 against 73 for plain active and 86 for Q41 with matched search. The latter paired difference was +2 with a 95% interval of [0, 6] across resampled actions. The later conflict retry reached 92 on the same rows and requires validation. For free text replace $D$ with the source centroid prediction and $B$ with the returned centroid prediction. There were 177 retained out of 205 initially correct and 13 repairs, hence 190/254 final hits. The [case explorer](transport/review.html) distinguishes these outcomes.
+The receiver takes only the new vector and fixed reference information. On the fresh panel the full route kept 88/96 against 73 for plain active and 86 for Q41 with matched search. The latter paired difference was +2 with a 95% interval of [0, 6] across resampled actions. The later conflict retry reached 92 on the same rows and requires validation. For free text replace $`D`$ with the source centroid prediction and $`B`$ with the returned centroid prediction. There were 177 retained out of 205 initially correct and 13 repairs, hence 190/254 final hits. The [case explorer](transport/review.html) distinguishes these outcomes.
 
 ## How to read a claim
 
@@ -1223,57 +1285,70 @@ Use the [measured results](integration/REPORT.md), [protocol](integration/PLAN.m
 
 ### Geometry, priors and stopping
 
-With unit vectors, the Gaussian log weight is $\log\pi_c-\log n_c+s(q^\top r_i-1)$ for $i\in R_c$ and $s=2\gamma$. Summing reference probabilities gives a class average with the stated prior. Duplicating an entire class changes nothing with fixed $\pi$, whereas equal reference weights imply $\pi_c=n_c/N$. Keep the original Q44 empirical mode explicitly for replay. A positive $s\lambda_{\max}(C)-1$ selects the expanding branch. All 96 old role cases expand at their recorded scale. That sample supplies no evidence for the other branch.
+With unit vectors, the Gaussian log weight is $`\log\pi_c-\log n_c+s(q^\top r_i-1)`$ for $`i\in R_c`$ and $`s=2\gamma`$. Summing reference probabilities gives a class average with the stated prior. Duplicating an entire class changes nothing with fixed $`\pi`$, whereas equal reference weights imply $`\pi_c=n_c/N`$. Keep the original Q44 empirical mode explicitly for replay. A positive $`s\lambda_{\max}(C)-1`$ selects the expanding branch. All 96 old role cases expand at their recorded scale. That sample supplies no evidence for the other branch.
 
-For feature map $\phi$ and subtree mean $\mu_v$, retain both $\rho_v=\|\mu_v\|$ and $S_v=\langle\phi(q),\mu_v\rangle/\rho_v$. Since $k(q,q)=1$, the mean training cosine to the central ray is $\rho_v$. The cap margin $m_v=\arccos\rho_v-\arccos S_v$ is directional. A concentrated group demands closer alignment. The cap radius is a proxy, not a calibrated quantile. Train a ridge ranking model on withheld insertions, comparing a terminal edge $(p,\varnothing)$ with an interior split $(p,v)$. Hide incident edges and contract the whole withheld set before computing features.
+For feature map $`\phi`$ and subtree mean $`\mu_v`$, retain both $`\rho_v=\|\mu_v\|`$ and $`S_v=\langle\phi(q),\mu_v\rangle/\rho_v`$. Since $`k(q,q)=1`$, the mean training cosine to the central ray is $`\rho_v`$. The cap margin $`m_v=\arccos\rho_v-\arccos S_v`$ is directional. A concentrated group demands closer alignment. The cap radius is a proxy, not a calibrated quantile. Train a ridge ranking model on withheld insertions, comparing a terminal edge $`(p,\varnothing)`$ with an interior split $`(p,v)`$. Hide incident edges and contract the whole withheld set before computing features.
 
-Let $Z_0=\exp(-E_0/\tau)$ compete with the visible masses. For an ancestor use
+Let $`Z_0=\exp(-E_0/\tau)`$ compete with the visible masses. For an ancestor use
 
-$$P_v=\frac{\sum_{i\in\mathrm{Desc}(v)}Z_i}{Z_0+\sum_i Z_i},\qquad A_v=P_v(1+\tanh(4m_v))/2.$$
+```math
+P_v=\frac{\sum_{i\in\mathrm{Desc}(v)}Z_i}{Z_0+\sum_i Z_i},\qquad A_v=P_v(1+\tanh(4m_v))/2.
+```
 
-Count each reference once per ancestor. Overlapping ancestors need not sum to one. A simple fallback climbs from the winning reference to supported ancestors with $P_v\ge 1-\alpha$, otherwise root. The selective rule uses the order statistic at $\lceil(n+1)(1-\alpha)\rceil$ of maximum false-ancestor support per calibration row, accepting strict exceedances and closing upwards. A rank above $n$ requires abstention. The split argument requires exchangeable calibration and future scores under a fixed graph. A taxonomy split alone cannot ensure this. Score ancestor F1 and root-only outcomes separately from oracle-depth path accuracy. For disjoint SOC groups, background competition takes place under the predicted major group. A novel child does not certify its predicted parent.
+Count each reference once per ancestor. Overlapping ancestors need not sum to one. A simple fallback climbs from the winning reference to supported ancestors with $`P_v\ge 1-\alpha`$, otherwise root. The selective rule uses the order statistic at $`\lceil(n+1)(1-\alpha)\rceil`$ of maximum false-ancestor support per calibration row, accepting strict exceedances and closing upwards. A rank above $`n`$ requires abstention. The split argument requires exchangeable calibration and future scores under a fixed graph. A taxonomy split alone cannot ensure this. Score ancestor F1 and root-only outcomes separately from oracle-depth path accuracy. For disjoint SOC groups, background competition takes place under the predicted major group. A novel child does not certify its predicted parent.
 
 ### Transitions and paid verification
 
-The winner alone is insufficient as a state. Two rows with identical leaders can give different outcomes to the same answer when their margins or remaining subgroup weights differ. Markov aggregation would require equal total transition probabilities to every destination block for every member of a source block. Retain the entire history and the posterior over five-digit subgroups $u$ inside $c$. For Bernoulli rate $a_{uj}$ shrunk toward the major-group rate, use
+The winner alone is insufficient as a state. Two rows with identical leaders can give different outcomes to the same answer when their margins or remaining subgroup weights differ. Markov aggregation would require equal total transition probabilities to every destination block for every member of a source block. Retain the entire history and the posterior over five-digit subgroups $`u`$ inside $`c`$. For Bernoulli rate $`a_{uj}`$ shrunk toward the major-group rate, use
 
-$$w_u(H)\propto p_{c(u)}(x)\frac{n_u}{n_{c(u)}}\prod_{(j,z)\in H}a_{uj}^z(1-a_{uj})^{1-z},\quad p_c=\sum_{u\in c}w_u.$$
+```math
+w_u(H)\propto p_{c(u)}(x)\frac{n_u}{n_{c(u)}}\prod_{(j,z)\in H}a_{uj}^z(1-a_{uj})^{1-z},\quad p_c=\sum_{u\in c}w_u.
+```
 
-This models dependence through subgroup membership. Conditional independence within subgroups remains an assumption. An alternative sparse menu would charge $\beta k\log(e|H|/k)$ for choosing $k>0$ answers, zero for the empty set, or a calibrated omission cost. Here every answer stays in the likelihood until a separate terminal verifier. Choosing favorable signs retrospectively changes a zero-mean noise sum into a sum of positive parts. Any resulting false-reachability percentage depends on the noise and deficit model.
+This models dependence through subgroup membership. Conditional independence within subgroups remains an assumption. An alternative sparse menu would charge $`\beta k\log(e|H|/k)`$ for choosing $`k>0`$ answers, zero for the empty set, or a calibrated omission cost. Here every answer stays in the likelihood until a separate terminal verifier. Choosing favorable signs retrospectively changes a zero-mean noise sum into a sum of positive parts. Any resulting false-reachability percentage depends on the noise and deficit model.
 
-Write $r_{cj}=\sum_{u\in c}w_ua_{uj}/p_c$. Score each available question by extrinsic Jensen–Shannon divergence per cost
+Write $`r_{cj}=\sum_{u\in c}w_ua_{uj}/p_c`$. Score each available question by extrinsic Jensen–Shannon divergence per cost
 
-$$E_j=\sum_c p_c D_{\rm KL}\left({\rm Ber}(r_{cj})\,\middle\|\,{\rm Ber}\left(\frac{\sum_b p_b r_{bj}-p_c r_{cj}}{1-p_c}\right)\right).$$
+```math
+E_j=\sum_c p_c D_{\rm KL}\left({\rm Ber}(r_{cj})\,\middle\|\,{\rm Ber}\left(\frac{\sum_b p_b r_{bj}-p_c r_{cj}}{1-p_c}\right)\right).
+```
 
-This can be positive with no immediate change in the winner. The leader-only term can vanish when challengers cancel. No global budget optimality follows. On the top five, let $I_{abj}=(r_a-r_b)^2/[\bar r(1-\bar r)]$ using the major-group rates at coordinate $j$ and their midpoint. Add the observed pair log likelihood ratios weighted by $I/(1+I)$ to the posterior log odds $d_{ab}$. This reuses observed evidence for ranking and needs an independent test. Set $P_{ab}=(1+\sum_H I_{abj})\sigma(-d_{ab})/M$ off diagonal, with $M$ the largest incident weight sum, and complete the diagonal. Solve $qP=q$. Consistent odds satisfy detailed balance. For the strongest triangle circulation $h=|d_{ab}+d_{bc}+d_{ca}|$, blend global and triangle EJS in ratio $1:h$. Pure log posterior differences telescope to zero.
+This can be positive with no immediate change in the winner. The leader-only term can vanish when challengers cancel. No global budget optimality follows. On the top five, let $`I_{abj}=(r_a-r_b)^2/[\bar r(1-\bar r)]`$ using the major-group rates at coordinate $`j`$ and their midpoint. Add the observed pair log likelihood ratios weighted by $`I/(1+I)`$ to the posterior log odds $`d_{ab}`$. This reuses observed evidence for ranking and needs an independent test. Set $`P_{ab}=(1+\sum_H I_{abj})\sigma(-d_{ab})/M`$ off diagonal, with $`M`$ the largest incident weight sum, and complete the diagonal. Solve $`qP=q`$. Consistent odds satisfy detailed balance. For the strongest triangle circulation $`h=|d_{ab}+d_{bc}+d_{ca}|`$, blend global and triangle EJS in ratio $`1:h`$. Pure log posterior differences telescope to zero.
 
-A proposed change freezes both candidates. Pay for a distinct, unasked high-contrast coordinate and use only its log likelihood ratio for acceptance. A terminal decision has no second attempt. For grouped maximum harmful score $L_g$ and $G$ calibration groups choose the smallest nonnegative threshold with
+A proposed change freezes both candidates. Pay for a distinct, unasked high-contrast coordinate and use only its log likelihood ratio for acceptance. A terminal decision has no second attempt. For grouped maximum harmful score $`L_g`$ and $`G`$ calibration groups choose the smallest nonnegative threshold with
 
-$$\frac{1+\sum_g\mathbf 1[L_g>t]}{G+1}\le\alpha.$$
+```math
+\frac{1+\sum_g\mathbf 1[L_g>t]}{G+1}\le\alpha.
+```
 
 Use infinity if needed. This is a monotone group-loss risk-control rule. The four-fold estimate with a shared adaptive budget is exploratory. It does not certify conditional precision or a population harm bound. S5/S6/S9 residuals stay diagnostic. Q31's stability measurements have a different meaning.
 
 ### Instability and causal tests
 
-For a homogeneous equilibrium on a graph with positive Laplacian eigenvalues $\ell$ (and constant mode zero), a perturbation evolves by $J-\ell D$. For two components with diagonal diffusivities require $\mathrm{tr}J<0$, $\det J>0$, $B=D_2J_{11}+D_1J_{22}>0$ and $B^2>4D_1D_2\det J$. An actual mode must lie strictly between the roots of $D_1D_2\ell^2-B\ell+\det J$. Equal diffusion shifts every eigenvalue left. The finite cycle supplies $\ell_k=4\sin^2(\pi k/N)$. Continuous wavelengths can miss a sampled domain.
+For a homogeneous equilibrium on a graph with positive Laplacian eigenvalues $`\ell`$ (and constant mode zero), a perturbation evolves by $`J-\ell D`$. For two components with diagonal diffusivities require $`\mathrm{tr}J<0`$, $`\det J>0`$, $`B=D_2J_{11}+D_1J_{22}>0`$ and $`B^2>4D_1D_2\det J`$. An actual mode must lie strictly between the roots of $`D_1D_2\ell^2-B\ell+\det J`$. Equal diffusion shifts every eigenvalue left. The finite cycle supplies $`\ell_k=4\sin^2(\pi k/N)`$. Continuous wavelengths can miss a sampled domain.
 
-Under the Gaussian observation model of Q43, $\partial_y m=sC$ and the log-precision drift has Jacobian $sC-I$. For a time-varying field, the relevant finite gain is the singular spectrum of the ordered product of step Jacobians. Positive pointwise growth, a uniform symmetry-breaking mode and a classical finite-wavelength instability are distinct. On decoder positions measure the full centered finite-difference Jacobian, transform both position axes by the DFT and measure off-block energy before interpreting a frequency. Attention need not be translation equivariant. Compare the leading right singular vector with active sparse dictionary columns learned on references, then remove a selected feature contribution or an equal-length random vector. Compare downstream state displacement and actual token flips near a sign crossing and away. These are local interventions in Q39D. They do not establish a reaction–diffusion law or human-readable feature identity.
+Under the Gaussian observation model of Q43, $`\partial_y m=sC`$ and the log-precision drift has Jacobian $`sC-I`$. For a time-varying field, the relevant finite gain is the singular spectrum of the ordered product of step Jacobians. Positive pointwise growth, a uniform symmetry-breaking mode and a classical finite-wavelength instability are distinct. On decoder positions measure the full centered finite-difference Jacobian, transform both position axes by the DFT and measure off-block energy before interpreting a frequency. Attention need not be translation equivariant. Compare the leading right singular vector with active sparse dictionary columns learned on references, then remove a selected feature contribution or an equal-length random vector. Compare downstream state displacement and actual token flips near a sign crossing and away. These are local interventions in Q39D. They do not establish a reaction–diffusion law or human-readable feature identity.
 
 ### Codec and reconstruction
 
-For integer grid $q=\operatorname{round}(2^b x)$, a Givens step uses three shears $x\gets x+R(ay)$, $y\gets y+R(cx)$, $x\gets x+R(ay)$ with $a=-\tan(\theta/2)$ and $c=\sin\theta$. Store fixed-point multipliers and invert in reverse order by subtraction using the identical rounding map. This recovers grid integers even with approximate rotations. Rotate the pole first, center its coefficient and fit local PCA blocks to avoid a dense rotation table. A reversible sum/difference butterfly has $d=a-b$, $s=b+\lfloor d/2\rfloor$, $b=s-\lfloor d/2\rfloor$. The DCT belongs on ordered samples such as the log-precision trajectory. Arbitrary embedding indices lack a spatial frequency order.
+For integer grid $`q=\operatorname{round}(2^b x)`$, a Givens step uses three shears $`x\gets x+R(ay)`$, $`y\gets y+R(cx)`$, $`x\gets x+R(ay)`$ with $`a=-\tan(\theta/2)`$ and $`c=\sin\theta`$. Store fixed-point multipliers and invert in reverse order by subtraction using the identical rounding map. This recovers grid integers even with approximate rotations. Rotate the pole first, center its coefficient and fit local PCA blocks to avoid a dense rotation table. A reversible sum/difference butterfly has $`d=a-b`$, $`s=b+\lfloor d/2\rfloor`$, $`b=s-\lfloor d/2\rfloor`$. The DCT belongs on ordered samples such as the log-precision trajectory. Arbitrary embedding indices lack a spatial frequency order.
 
-The high-rate variance proxy is $(2D)^{-1}\sum_i\log_2[(\sigma_i^2+1)/(\lambda_i+1)]$ with variances in integer units before and after lifting. The floor matters when centered reference rank is at most 403. Report actual entropy-coded bytes plus the model separately. Preserve float bit patterns in a separate byte-plane stream. For lossy vectors, allocate by rank of between/within variance with an additional $\lceil\log_2 s\rceil$ bits. For unit references each log weight changes by at most $s\|\hat x-x\|$, so margins below twice this bound can be at risk. Changing the reference bank or fitting a new lens requires new bounds.
+The high-rate variance proxy is $`(2D)^{-1}\sum_i\log_2[(\sigma_i^2+1)/(\lambda_i+1)]`$ with variances in integer units before and after lifting. The floor matters when centered reference rank is at most 403. Report actual entropy-coded bytes plus the model separately. Preserve float bit patterns in a separate byte-plane stream. For lossy vectors, allocate by rank of between/within variance with an additional $`\lceil\log_2 s\rceil`$ bits. For unit references each log weight changes by at most $`s\|\hat x-x\|`$, so margins below twice this bound can be at risk. Changing the reference bank or fitting a new lens requires new bounds.
 
-For a text hypothesis with unit embedding $y$, the tangent correction is $(I-yy^\top)(x-y)=x-(x^\top y)y$. This is a projected chord, not the geodesic logarithm. Condition a frozen subword decoder on the six geometric measurements, $y$, the residual and the prior text. Retain the incumbent unless cosine improves and available role support does not decrease. Copy verified spans independently. A monotonically increasing similarity can still erase a proposition. Exact text, facts and independent role readback remain separate endpoints.
+For a text hypothesis with unit embedding $`y`$, the tangent correction is $`(I-yy^\top)(x-y)=x-(x^\top y)y`$. This is a projected chord, not the geodesic logarithm. Condition a frozen subword decoder on the six geometric measurements, $`y`$, the residual and the prior text. Retain the incumbent unless cosine improves and available role support does not decrease. Copy verified spans independently. A monotonically increasing similarity can still erase a proposition. Exact text, facts and independent role readback remain separate endpoints.
 
 ### Accumulated response on the Q43 precision path
 
-At sampled precisions $s_i$ set $a_i=1-s_i/s_{i+1}$. The actual update and tangent map are
+At sampled precisions $`s_i`$ set $`a_i=1-s_i/s_{i+1}`$. The actual update and tangent map are
 
-$$y_{i+1}=(1-a_i)y_i+a_i m_i,\qquad B_i=(1-a_i)I+a_i s_i C_i,\qquad T=B_{L-1}\cdots B_0.$$
+```math
+\begin{gathered}
+y_{i+1}=(1-a_i)y_i+a_i m_i, \\
+B_i=(1-a_i)I+a_i s_i C_i,\qquad T=B_{L-1}\cdots B_0.
+\end{gathered}
+```
 
-This calculation follows the unnormalized empirical flow, with unit reference vectors and equal weight per reference. All centered covariances have range in the span of $r_i-r_0$. A thin QR basis $Q$ for the 403 differences reduces the ordered product to $Q^\top TQ$. On its orthogonal complement the product is scalar $s_0/s_L$, repeated 621 times. Include those values to obtain all 1,024 singular values. Extra directions in the QR completion are harmless. The inequality $\sigma_1(T)\le\prod_i\sigma_1(B_i)$ need not be tight because directions can rotate. Neither a positive local eigenvalue nor multiplying per-step maxima identifies the terminal gain. This derivative ends at the last continuous state, before renormalization, token selection or text return.
+This calculation follows the unnormalized empirical flow, with unit reference vectors and equal weight per reference. All centered covariances have range in the span of $`r_i-r_0`$. A thin QR basis $`Q`$ for the 403 differences reduces the ordered product to $`Q^\top TQ`$. On its orthogonal complement the product is scalar $`s_0/s_L`$, repeated 621 times. Include those values to obtain all 1,024 singular values. Extra directions in the QR completion are harmless. The inequality $`\sigma_1(T)\le\prod_i\sigma_1(B_i)`$ need not be tight because directions can rotate. Neither a positive local eigenvalue nor multiplying per-step maxima identifies the terminal gain. This derivative ends at the last continuous state, before renormalization, token selection or text return.
 
 For the ordered transform, factor the orthogonal DCT-II basis of the equally spaced log-precision samples into lifting steps. Elimination may change individual signs. Sum squared coefficients at indices 1–3 relative to total non-DC energy. Compare an identical transform after a random permutation of time. Check exact reconstruction of every fixed-grid trajectory. See [spectra and finite-difference errors](integration/accumulated.json).
 
@@ -1283,58 +1358,58 @@ For the ordered transform, factor the orthogonal DCT-II basis of the equally spa
 
 ### Information supplied at each stage
 
-Let \(x=E(t)\) be a unit vector, \(v\) a prior returned embedding and \(h\) its generated string. The reference map \(f_R\) emits the native input, lens, landmark kernels, class occupancy, log ratios and degree-one/two sign products. The eight output slots query linear maps of those six views and three extra inputs
+Let $`x=E(t)`$ be a unit vector, $`v`$ a prior returned embedding and $`h`$ its generated string. The reference map $`f_R`$ emits the native input, lens, landmark kernels, class occupancy, log ratios and degree-one/two sign products. The eight output slots query linear maps of those six views and three extra inputs
 
-\[
- B_\theta(f_R(x),32v,32[x-\langle x,v\rangle v],0).
-\]
+```math
+B_\theta(f_R(x),32v,32[x-\langle x,v\rangle v],0).
+```
 
-At first pass \(v=0\), the first extra vector is zero and the third argument of \(B\) is \(32x\). At correction it is the chord projected onto the tangent plane at the previous return. The last slot is reserved for external evidence and is zero for these fits. Masked encoder states of \(h\) follow the bridge memory. With an empty string this still includes the tokenizer end marker. Every nonpadding piece, including EOS, contributes to
+At first pass $`v=0`$, the first extra vector is zero and the third argument of $`B`$ is $`32x`$. At correction it is the chord projected onto the tangent plane at the previous return. The last slot is reserved for external evidence and is zero for these fits. Masked encoder states of $`h`$ follow the bridge memory. With an empty string this still includes the tokenizer end marker. Every nonpadding piece, including EOS, contributes to
 
-\[
- L(\theta)=-\frac{1}{\sum_i n_i}\sum_i\sum_{j=1}^{n_i}
+```math
+L(\theta)=-\frac{1}{\sum_i n_i}\sum_i\sum_{j=1}^{n_i}
  \log P_{\rm frozen}(t_{ij}\mid t_{i,<j},B_\theta,\mathrm{Enc}(h_i)).
-\]
+```
 
 Each batch uses its own denominator. The reported epoch loss weights batches by contributing tokens. Differentiation reaches the bridge through frozen cross-attention. Order matters even for repeated token multisets. A small float32 model checks loss and memory-gradient parity with standard labels. The saved draft model never saw the adaptation targets during its own fit. Its text and actual return are held fixed during correction. The external and adapted fits share the same reference frame.
 
-Candidate selection maximizes \(x^\top E(\hat t)\) over unique admissible strings. With a supplied orientation test the first choice requires positive support. Later replacements must preserve support and improve cosine by more than \(10^{-8}\). Deterministic ordering breaks ties between new candidates. The incumbent survives an equal score. In dense evaluation there is no orientation oracle. A geometric improvement can reduce fidelity.
+Candidate selection maximizes $`x^\top E(\hat t)`$ over unique admissible strings. With a supplied orientation test the first choice requires positive support. Later replacements must preserve support and improve cosine by more than $`10^{-8}`$. Deterministic ordering breaks ties between new candidates. The incumbent survives an equal score. In dense evaluation there is no orientation oracle. A geometric improvement can reduce fidelity.
 
 ### Semantic loss and continuation rule
 
-For each panel record the vector \((C,-S,U,A)\) of explicit contradictions or conflicts, negative supported count, unresolved assertions and abstentions. Unknown wording is unresolved. Source identification requires a strict diagonal win over every other input in the panel. Candidate recall tests whether any beam has support before choosing among beams. Literal spans, word F1, geometry and supplied evidence have separate denominators. The continuation condition on the reused cards and the new role panel is the conjunction
+For each panel record the vector $`(C,-S,U,A)`$ of explicit contradictions or conflicts, negative supported count, unresolved assertions and abstentions. Unknown wording is unresolved. Source identification requires a strict diagonal win over every other input in the panel. Candidate recall tests whether any beam has support before choosing among beams. Literal spans, word F1, geometry and supplied evidence have separate denominators. The continuation condition on the reused cards and the new role panel is the conjunction
 
-\[
- \bigwedge_{p\in\{\mathrm{card},\mathrm{role}\}}
+```math
+\bigwedge_{p\in\{\mathrm{card},\mathrm{role}\}}
  [C_p\le C_{p,E}]\,[S_p>S_{p,E}].
-\]
+```
 
-Here E is the archived Q39E reader. This filters exploratory experiments. It does not validate a model for deployment. No preference for smaller files can override missing support. Reconstructing the bytes of \(x\) does not guarantee identification of \(t\). If two possible sources map to the same input and have conflicting facts, a deterministic reader with no further evidence must give the same answer on both.
+Here E is the archived Q39E reader. This filters exploratory experiments. It does not validate a model for deployment. No preference for smaller files can override missing support. Reconstructing the bytes of $`x`$ does not guarantee identification of $`t`$. If two possible sources map to the same input and have conflicting facts, a deterministic reader with no further evidence must give the same answer on both.
 
-For supplied token vectors \(T_i\), positive total masked lexical mass \(w\) and ordered queries \(q_j\), the optional diagnostic reports mean MaxSim, argmax indices and \(\sum_i w_i u_i T_i/\sum_i w_i\), where \(u_i\) ranges linearly from −1 to 1 after padding removal. MaxSim ignores reversal. Strictly increasing alignment and a signed moment can distinguish some reversals. Neither implies an event role in arbitrary prose.
+For supplied token vectors $`T_i`$, positive total masked lexical mass $`w`$ and ordered queries $`q_j`$, the optional diagnostic reports mean MaxSim, argmax indices and $`\sum_i w_i u_i T_i/\sum_i w_i`$, where $`u_i`$ ranges linearly from −1 to 1 after padding removal. MaxSim ignores reversal. Strictly increasing alignment and a signed moment can distinguish some reversals. Neither implies an event role in arbitrary prose.
 
 ### Matched controls
 
-For a fixed history of size \(H\) and candidate-specific retained count \(k\), compare the full Q35 menu score with \(\log q_a-0.25k\log(eH/k)\), using zero at \(k=0\), and separately with \(\log q_a-0.25(H-k)\). These penalties favor different kinds of subsets. A third control keeps every answer. The 705 purchases are identical, so this tests terminal selection only.
+For a fixed history of size $`H`$ and candidate-specific retained count $`k`$, compare the full Q35 menu score with $`\log q_a-0.25k\log(eH/k)`$, using zero at $`k=0`$, and separately with $`\log q_a-0.25(H-k)`$. These penalties favor different kinds of subsets. A third control keeps every answer. The 705 purchases are identical, so this tests terminal selection only.
 
-For the independent EJS readout comparison, let \(d^0_{ab}\) be initial log odds, \(d^H_{ab}\) the hierarchical posterior log odds and \(I_{abj}=(r_{aj}-r_{bj})^2/[\bar r(1-\bar r)]\), with \(\bar r=(r_{aj}+r_{bj})/2\). Define
+For the independent EJS readout comparison, let $`d^0_{ab}`$ be initial log odds, $`d^H_{ab}`$ the hierarchical posterior log odds and $`I_{abj}=(r_{aj}-r_{bj})^2/[\bar r(1-\bar r)]`$, with $`\bar r=(r_{aj}+r_{bj})/2`$. Define
 
-\[
- D_{ab}=\sum_{j\in H}\frac{I_{abj}}{1+I_{abj}}
+```math
+D_{ab}=\sum_{j\in H}\frac{I_{abj}}{1+I_{abj}}
  \log\frac{P(z_j\mid a)}{P(z_j\mid b)},\quad W_{ab}=1+\sum_{j\in H}I_{abj}.
-\]
+```
 
-Compare \(d^0,d^H,d^0+D,d^H+D\). The last reuses ordinary evidence. On the same five states solve weighted least squares \(\min_{\sum s_i=0}\sum_{i<j}W_{ij}(s_i-s_j-d_{ij})^2\) and the stationary chain with off-diagonal transitions proportional to \(W_{ij}/(1+e^{d_{ij}})\). Only rows with a paid terminal bit are eligible to switch. That bit is excluded from fitting the contrast and tested against each new proposal. It was selected for the original proposal. These are conditional readout controls. Separate price sweeps stop ordinary acquisition below the chosen information price, still charge terminal verification, and report worst-group harms. They supply no distribution-free risk guarantee for a coupled budget.
+Compare $`d^0,d^H,d^0+D,d^H+D`$. The last reuses ordinary evidence. On the same five states solve weighted least squares $`\min_{\sum s_i=0}\sum_{i<j}W_{ij}(s_i-s_j-d_{ij})^2`$ and the stationary chain with off-diagonal transitions proportional to $`W_{ij}/(1+e^{d_{ij}})`$. Only rows with a paid terminal bit are eligible to switch. That bit is excluded from fitting the contrast and tested against each new proposal. It was selected for the original proposal. These are conditional readout controls. Separate price sweeps stop ordinary acquisition below the chosen information price, still charge terminal verification, and report worst-group harms. They supply no distribution-free risk guarantee for a coupled budget.
 
-For child supports \(s_{pc}\) and positive reserve \(b_p\) at a node, divide \((s_{pc_1},\ldots,s_{pc_k},b_p)\) by \(b_p+\sum_c s_{pc}\). The reserve competes directly with children. A low-tail cut with insufficient local examples falls back to reference support. For a predicted node versus a distribution over parents, average the symmetric difference of root paths over parents and sampled trees. A path includes the node itself. This is a tree approximation to DAG transport.
+For child supports $`s_{pc}`$ and positive reserve $`b_p`$ at a node, divide $`(s_{pc_1},\ldots,s_{pc_k},b_p)`$ by $`b_p+\sum_c s_{pc}`$. The reserve competes directly with children. A low-tail cut with insufficient local examples falls back to reference support. For a predicted node versus a distribution over parents, average the symmetric difference of root paths over parents and sampled trees. A path includes the node itself. This is a tree approximation to DAG transport.
 
 ### Interventions and invariants
 
-For each fixed denoiser noise level, examine \(J=\nabla_z(D_\sigma(z)-z)|_{z=0}\) and \(A=(F\otimes I)J(F^*\otimes I)\). Report \(\max\Re\lambda(A_{kk})\) alongside the off-block energy fraction. A stable uniform block and positive nonzero block are necessary for the proposed signature under translation symmetry. Striding, padding, leakage, a nonstationary origin and a finite time schedule limit that interpretation. The local covariance criterion \(sC-I\) is a different derivative.
+For each fixed denoiser noise level, examine $`J=\nabla_z(D_\sigma(z)-z)|_{z=0}`$ and $`A=(F\otimes I)J(F^*\otimes I)`$. Report $`\max\Re\lambda(A_{kk})`$ alongside the off-block energy fraction. A stable uniform block and positive nonzero block are necessary for the proposed signature under translation symmetry. Striding, padding, leakage, a nonstationary origin and a finite time schedule limit that interpretation. The local covariance criterion $`sC-I`$ is a different derivative.
 
 The Q39D intervention fixes site and dictionary feature before rolling the site or drawing equal-length random directions. In the separate FLAN transfer, fit a 48-dimensional reference PCA on eight memory slots and a 96-unit sparse dictionary. Subtract the largest active dictionary contribution and restore it. Measure mean token log likelihood of the supplied supported statement minus that of its foil. Compare random directions and rotations of the **input rows** with text and masks kept aligned. This probes conditional preference only.
 
-A global tangent control fits a pole \(p\) and covariance basis \(U\) on 8,000 independent rows. Preserve \(d=x^Tp\) and \(z=U^T(x-dp)\), giving \(x=dp+Uz\). The all-branch integer Hadamard control uses exact sums and differences, with parity checked before inverse halving. The earlier low-branch lifting helper is a separate transform. For fixed unit reference rows, perturbing a unit query by \(\delta\) changes any pairwise cosine gap by at most \(2\|\delta\|_2\). A larger original top-two gap certifies the nearest row only. It cannot certify generated text.
+A global tangent control fits a pole $`p`$ and covariance basis $`U`$ on 8,000 independent rows. Preserve $`d=x^Tp`$ and $`z=U^T(x-dp)`$, giving $`x=dp+Uz`$. The all-branch integer Hadamard control uses exact sums and differences, with parity checked before inverse halving. The earlier low-branch lifting helper is a separate transform. For fixed unit reference rows, perturbing a unit query by $`\delta`$ changes any pairwise cosine gap by at most $`2\|\delta\|_2`$. A larger original top-two gap certifies the nearest row only. It cannot certify generated text.
 
 ## Group actions and semantic transport
 
@@ -1342,69 +1417,75 @@ This unnumbered addition uses [Jane Street's relative encoding derivation](https
 
 ### Three different actions
 
-A fixed pole $p$ and chart $\sigma_p$ give $L_u=\sigma_p^{-1}e^u\sigma_p$ with log-scale $u$. On the chart domain $L_v L_u=L_{u+v}$, $L_0=I$ and $L_{-u}=L_u^{-1}$. Differentiating the lifted curve gives $\dot y=(p^\top y)y-p$, orthogonal to $y$. Fixing the pole matters. Re-estimation after every step invalidates this composition argument. The lens is conformal and can change chord lengths.
+A fixed pole $`p`$ and chart $`\sigma_p`$ give $`L_u=\sigma_p^{-1}e^u\sigma_p`$ with log-scale $`u`$. On the chart domain $`L_v L_u=L_{u+v}`$, $`L_0=I`$ and $`L_{-u}=L_u^{-1}`$. Differentiating the lifted curve gives $`\dot y=(p^\top y)y-p`$, orthogonal to $`y`$. Fixing the pole matters. Re-estimation after every step invalidates this composition argument. The lens is conformal and can change chord lengths.
 
-For an orthogonal action $R(u)=\exp(uA)$, $A^\top=-A$, the relative logit satisfies
+For an orthogonal action $`R(u)=\exp(uA)`$, $`A^\top=-A`$, the relative logit satisfies
 
-$$
+```math
 (R(u)q)^\top R(v)k = q^\top R(v-u)k.
-$$
+```
 
-The continuous head pairs each coordinate of $y$ with its velocity, normalizes the stacked vector, and uses identical oriented planes. It scores the native query at zero against the lensed key at $u=\log(2.6736244\ldots)$. Only the rotation has the displayed inner-product guarantee. The features themselves also change with the lens. Removing just the phase holds those features fixed.
+The continuous head pairs each coordinate of $`y`$ with its velocity, normalizes the stacked vector, and uses identical oriented planes. It scores the native query at zero against the lensed key at $`u=\log(2.6736244\ldots)`$. Only the rotation has the displayed inner-product guarantee. The features themselves also change with the lens. Removing just the phase holds those features fixed.
 
-The frozen text decoder uses a separate integer coordinate. For output index $i$ and memory index $j$ the rotary intervention applies angles $i/8,j/8$ to queries and keys within each cross-attention head, with cached keys rotated once. The additive intervention uses $U(t)=I+tN$, $N=e_1e_2^\top$, $N^2=0$. Then $U(i)^{-1}U(j)=U(j-i)$ and $e_1^\top U(j-i)e_2/8=(j-i)/8$. We add that scalar to the pre-softmax score. Its query-only term cancels, so this is exactly a slot preference. Neither intervention moves values. The eight latent slots and end marker have indices, with no assumed linguistic meaning. Cached and full-prefix logits are checked separately.
+The frozen text decoder uses a separate integer coordinate. For output index $`i`$ and memory index $`j`$ the rotary intervention applies angles $`i/8,j/8`$ to queries and keys within each cross-attention head, with cached keys rotated once. The additive intervention uses $`U(t)=I+tN`$, $`N=e_1e_2^\top`$, $`N^2=0`$. Then $`U(i)^{-1}U(j)=U(j-i)`$ and $`e_1^\top U(j-i)e_2/8=(j-i)/8`$. We add that scalar to the pre-softmax score. Its query-only term cancels, so this is exactly a slot preference. Neither intervention moves values. The eight latent slots and end marker have indices, with no assumed linguistic meaning. Cached and full-prefix logits are checked separately.
 
 ### Role and voice
 
-Use semantic reversal $r$ and grammatical voice change $v$ on explicitly constructed transitive clauses. They commute and square to the identity here. In order $1,v,r,rv$, the characters $1,R,V,RV$ form
+Use semantic reversal $`r`$ and grammatical voice change $`v`$ on explicitly constructed transitive clauses. They commute and square to the identity here. In order $`1,v,r,rv`$, the characters $`1,R,V,RV`$ form
 
-$$
+```math
+\begin{gathered}
 H=\begin{pmatrix}
 1&1&1&1\\
 1&1&-1&-1\\
 1&-1&1&-1\\
 1&-1&-1&1
-\end{pmatrix},
-\quad C=\tfrac14 H^\top X,\quad X=HC,\quad
+\end{pmatrix}, \\
+C=\tfrac14 H^\top X,\quad X=HC, \\
 \sum_\chi\|C_\chi\|^2=\tfrac14\sum_g\|X_g\|^2 .
-$$
+\end{gathered}
+```
 
-This Walsh transform addresses the two interventions, independently of the PCA bit alphabet. A row translation by $h$ multiplies character $\chi$ by $\chi(h)$. Active and passive direction contrasts are $2(C_R+C_{RV})$ and $2(C_R-C_{RV})$. Their inner product is $4(\|C_R\|^2-\|C_{RV}\|^2)$. An interaction fraction over one half therefore makes the pooled dot product negative. The mean of normalized cosines is a different statistic. Zero contrasts are counted separately. The constant component can retain entity identity, but invariance alone cannot certify it.
+This Walsh transform addresses the two interventions, independently of the PCA bit alphabet. A row translation by $`h`$ multiplies character $`\chi`$ by $`\chi(h)`$. Active and passive direction contrasts are $`2(C_R+C_{RV})`$ and $`2(C_R-C_{RV})`$. Their inner product is $`4(\|C_R\|^2-\|C_{RV}\|^2)`$. An interaction fraction over one half therefore makes the pooled dot product negative. The mean of normalized cosines is a different statistic. Zero contrasts are counted separately. The constant component can retain entity identity, but invariance alone cannot certify it.
 
-For a single input the other three observations are unavailable. Fit the top 16 right singular vectors of each nonconstant training contrast. Stack the three sets and take the thin polar factor $B$ to obtain 48 orthonormal columns. With training mean $\mu$, $P_\chi=B_\chi B_\chi^\top$, and $P_0=I-\sum P_\chi$, use
+For a single input the other three observations are unavailable. Fit the top 16 right singular vectors of each nonconstant training contrast. Stack the three sets and take the thin polar factor $`B`$ to obtain 48 orthonormal columns. With training mean $`\mu`$, $`P_\chi=B_\chi B_\chi^\top`$, and $`P_0=I-\sum P_\chi`$, use
 
-$$
+```math
 T_g(x)=\mu+\left(P_0+\sum_{\chi\ne1}\chi(g)P_\chi\right)(x-\mu).
-$$
+```
 
-Orthogonal projectors give $T_gT_h=T_{gh}$ and preserve distance to $\mu$. Normalizing after each application would disrupt the affine law. The residual ridge comparator predicts $x+(x-\mu)^\top Z^\top(ZZ^\top+0.02I)^{-1}(Z_g-Z)$ in row convention for centered training rows $Z$. Evaluate $\|\widehat X_g-X_g\|_F/\|X-X_g\|_F$ independently from ranking the four alternatives. The learned role reflection scores 3.49 against identity 1 on the first held panel. Exact algebra is compatible with poor semantic transfer.
+Orthogonal projectors give $`T_gT_h=T_{gh}`$ and preserve distance to $`\mu`$. Normalizing after each application would disrupt the affine law. The residual ridge comparator predicts $`x+(x-\mu)^\top Z^\top(ZZ^\top+0.02I)^{-1}(Z_g-Z)`$ in row convention for centered training rows $`Z`$. Evaluate $`\|\widehat X_g-X_g\|_F/\|X-X_g\|_F`$ independently from ranking the four alternatives. The learned role reflection scores 3.49 against identity 1 on the first held panel. Exact algebra is compatible with poor semantic transfer.
 
 ### Relative readout and a simpler projection
 
-For each candidate event $e$, construct four neutral keys. For view $f$ let $z_{efh}$ be the query similarity at key $h$. The first five views are reference-centered cosine on native, lensed, square-root occupancy, signed landmark differences and separately normalized nonconstant projections. The sixth uses the continuous head. With unit lensed landmarks and equal prior, $w_i\propto\exp(32y^\top r_i)$, occupancy $p_e=\sum_{i\in e}w_i$ sums to one. The signed view is half the active-plus-passive forward logit sum minus half the reverse sum, per training event.
+For each candidate event $`e`$, construct four neutral keys. For view $`f`$ let $`z_{efh}`$ be the query similarity at key $`h`$. The first five views are reference-centered cosine on native, lensed, square-root occupancy, signed landmark differences and separately normalized nonconstant projections. The sixth uses the continuous head. With unit lensed landmarks and equal prior, $`w_i\propto\exp(32y^\top r_i)`$, occupancy $`p_e=\sum_{i\in e}w_i`$ sums to one. The signed view is half the active-plus-passive forward logit sum minus half the reverse sum, per training event.
 
-At precision 64 form $C_w$ from the recomputed local weights and $a=1/(1+\max(0,64\lambda_{\max}(C_w)-1))$. Use $\tilde z=\bar z+a(z-\bar z)$ where the mean is across the four keys. This preserves the constant channel. For the tied reader,
+At precision 64 form $`C_w`$ from the recomputed local weights and $`a=1/(1+\max(0,64\lambda_{\max}(C_w)-1))`$. Use $`\tilde z=\bar z+a(z-\bar z)`$ where the mean is across the four keys. This preserves the constant channel. For the tied reader,
 
-$$
-K_f=\tfrac14 H\,\mathrm{diag}(\theta_f)H^\top,\qquad
+```math
+\begin{gathered}
+K_f=\tfrac14 H\,\mathrm{diag}(\theta_f)H^\top, \\
 \ell_{eg}=\sum_{f,h}K_f(g,h)\tilde z_{efh}+b\,d(x)V(g).
-$$
+\end{gathered}
+```
 
-$K_f(g,h)$ depends only on $g^{-1}h$ and commutes with every translation. The extra ridge voice prediction $d(x)$ must also change sign under voice relabeling for full equivariance. Role relabeling leaves it fixed. The unrestricted comparator learns every kernel entry. The penalty is $10^{-5}\|\theta,b\|^2$ on mean joint cross entropy. Orthogonal conjugation matches the kernel Frobenius penalties. Sum joint softmax mass across voices before selecting an actor, predicate and patient. A tied best direction abstains. Mass lacks probability calibration.
+$`K_f(g,h)`$ depends only on $`g^{-1}h`$ and commutes with every translation. The extra ridge voice prediction $`d(x)`$ must also change sign under voice relabeling for full equivariance. Role relabeling leaves it fixed. The unrestricted comparator learns every kernel entry. The penalty is $`10^{-5}\|\theta,b\|^2`$ on mean joint cross entropy. Orthogonal conjugation matches the kernel Frobenius penalties. Sum joint softmax mass across voices before selecting an actor, predicate and patient. A tied best direction abstains. Mass lacks probability calibration.
 
-The parameter-free control averages **raw cosine logits** at each direction over the voice subgroup. In group notation $P=(I+\rho(v))/2=H\,\mathrm{diag}(1,1,0,0)H^\top/4$. Thus $P^2=P$ and both shared and role signs survive. It uses active voice for rendering ties. This projection acts on the keys. It cannot make arbitrary query embeddings voice invariant. Removing both role-odd channels instead ties every pair of directions.
+The parameter-free control averages **raw cosine logits** at each direction over the voice subgroup. In group notation $`P=(I+\rho(v))/2=H\,\mathrm{diag}(1,1,0,0)H^\top/4`$. Thus $`P^2=P`$ and both shared and role signs survive. It uses active voice for rendering ties. This projection acts on the keys. It cannot make arbitrary query embeddings voice invariant. Removing both role-odd channels instead ties every pair of directions.
 
 ### Local growth and ordered transport
 
-In the Gaussian field $J_s=sC_s-I$ is symmetric. A constant skew generator $\Omega$ contributes zero to the instantaneous derivative of squared norm, since $z^\top\Omega z=0$. It can redirect perturbations into different growth directions. For the diagnostic plane $D$ spanned by the first learned role and interaction axes, freeze the query and calculate
+In the Gaussian field $`J_s=sC_s-I`$ is symmetric. A constant skew generator $`\Omega`$ contributes zero to the instantaneous derivative of squared norm, since $`z^\top\Omega z=0`$. It can redirect perturbations into different growth directions. For the diagnostic plane $`D`$ spanned by the first learned role and interaction axes, freeze the query and calculate
 
-$$
-F_s=\exp\big((\log 2)(D^\top J_s D+\Omega)\big),\quad
+```math
+\begin{gathered}
+F_s=\exp\big((\log 2)(D^\top J_s D+\Omega)\big), \\
 \Omega=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
 F=F_{64}F_{32}.
-$$
+\end{gathered}
+```
 
-Compare $F$ with reversed order and zero rotation. This two-step local model measures order sensitivity. It does not establish a finite-wavelength instability or identify a decoder cause. The only stability intervention in the fitted reader is scalar damping. [Trace](symmetry/trace.json) separates local eigenvalues, finite gain, channel alignment and actual emitted-text returns.
+Compare $`F`$ with reversed order and zero rotation. This two-step local model measures order sensitivity. It does not establish a finite-wavelength instability or identify a decoder cause. The only stability intervention in the fitted reader is scalar damping. [Trace](symmetry/trace.json) separates local eigenvalues, finite gain, channel alignment and actual emitted-text returns.
 
 ## Signed products and semantic direction
 
@@ -1414,54 +1495,54 @@ The motivation comes from [Alpöge's account of the earlier quasi-RH route](http
 
 ### What squaring erases
 
-On the eight-bit chart, take $b_i\in\{-1,1\}$ and $\chi_S(b)=\prod_{i\in S}b_i$. Every point has $\chi_S^2=1$. Any two signs multiply by symmetric difference, so
+On the eight-bit chart, take $`b_i\in\{-1,1\}`$ and $`\chi_S(b)=\prod_{i\in S}b_i`$. Every point has $`\chi_S^2=1`$. Any two signs multiply by symmetric difference, so
 
-$$
+```math
 \chi_S=\chi_A\chi_{A\triangle S}.
-$$
+```
 
-Use the first singleton for $A$ except when $S$ is that singleton, then use the second. Both factors stay nonconstant as functions. This recovers a missing sign from other **signed** columns. Powers alone cannot do it. The [cube check](../../../tools/rbf-field/phase_cube.py) verifies all 256 points and the full Hamming expansion from Q20 at $\rho=1/2$. Orbit-averaged key scores use the same two-voice rule as the cosine control. Exact reconstruction of the kernel cannot separate events given the same address.
+Use the first singleton for $`A`$ except when $`S`$ is that singleton, then use the second. Both factors stay nonconstant as functions. This recovers a missing sign from other **signed** columns. Powers alone cannot do it. The [cube check](../../../tools/rbf-field/phase_cube.py) verifies all 256 points and the full Hamming expansion from Q20 at $`\rho=1/2`$. Orbit-averaged key scores use the same two-voice rule as the cosine control. Exact reconstruction of the kernel cannot separate events given the same address.
 
 ### Extracting a signed role coefficient
 
-Fix one query $x$ and four keys per event in order identity, voice, role, both. Let $s_{rv}$ be the similarity to the key with role edit $r$ and voice edit $v$. Define
+Fix one query $`x`$ and four keys per event in order identity, voice, role, both. Let $`s_{rv}`$ be the similarity to the key with role edit $`r`$ and voice edit $`v`$. Define
 
-$$
+```math
 (M,R,V,J)=\tfrac14\sum_{r,v=0}^1s_{rv}
 \left(1,(-1)^r,(-1)^v,(-1)^{r+v}\right).
-$$
+```
 
-These are projections onto the four characters of $C_2\times C_2$. Equivalently, the corresponding rank-one projectors on score vectors are $h_i h_i^\top/4$, where $h_i$ is a character column. The exact mixed difference
+These are projections onto the four characters of $`C_2\times C_2`$. Equivalently, the corresponding rank-one projectors on score vectors are $`h_i h_i^\top/4`$, where $`h_i`$ is a character column. The exact mixed difference
 
-$$
+```math
 4J=(s_{11}-s_{10})-(s_{01}-s_{00})
-$$
+```
 
-is Möbius inversion on the Boolean lattice of two edits, with coefficient $(-1)^{|B|-|A|}$ for $A\subseteq B$. Additive single-edit effects cancel. Its sign depends on both edits. The local product
+is Möbius inversion on the Boolean lattice of two edits, with coefficient $`(-1)^{|B|-|A|}`$ for $`A\subseteq B`$. Additive single-edit effects cancel. Its sign depends on both edits. The local product
 
-$$
+```math
 P=\frac{VJ}{\sqrt{V^2+J^2+10^{-12}}}
-$$
+```
 
-has character $V\cdot RV=R$. Swapping voice addresses negates both factors, while swapping roles negates only $J$. All four powers agree under either permutation. Directional readout uses $(M,R,P)$ or $(M,-R,-P)$. Removing both odd coordinates forces an exact tie. With $M$ and $R$ at unit weight, $M\pm R$ is precisely the two-voice mean. The phase here is a real sign. Reindexing a dictionary is an exact group action. Re-embedding a paraphrase is an empirical test.
+has character $`V\cdot RV=R`$. Swapping voice addresses negates both factors, while swapping roles negates only $`J`$. All four powers agree under either permutation. Directional readout uses $`(M,R,P)`$ or $`(M,-R,-P)`$. Removing both odd coordinates forces an exact tie. With $`M`$ and $`R`$ at unit weight, $`M\pm R`$ is precisely the two-voice mean. The phase here is a real sign. Reindexing a dictionary is an exact group action. Re-embedding a paraphrase is an empirical test.
 
-For the separate anchor control, center on the neutral reference mean and use the unit vector along the average active minus passive contrast. Write $g(z)$ for its centered projection. Replace $P$ by $\operatorname{sgn}(g(x))\operatorname{sgn}(V(g(k)))J$, where the second sign uses all four key projections. This still has the right character. The axis assigned the passive sign to every challenge query, exposing the failure of this simple grammar estimate outside the reference contexts.
+For the separate anchor control, center on the neutral reference mean and use the unit vector along the average active minus passive contrast. Write $`g(z)`$ for its centered projection. Replace $`P`$ by $`\operatorname{sgn}(g(x))\operatorname{sgn}(V(g(k)))J`$, where the second sign uses all four key projections. This still has the right character. The axis assigned the passive sign to every challenge query, exposing the failure of this simple grammar estimate outside the reference contexts.
 
 ### Reciprocal frame and repeated lifts
 
-With fixed unit pole $p$, $h=p^\top x$ and radius $r^2=(1-h)/(1+h)$, choose $Q=1/\operatorname{mean}_{\rm ref}(r^2)$, the square of the previous lens scale. This $Q$ is a fitted real scale. The reciprocal map sends $r$ to $1/(Qr)$ and reflects $\log(\sqrt Q r)$ about zero. Preserving the tangent direction gives
+With fixed unit pole $`p`$, $`h=p^\top x`$ and radius $`r^2=(1-h)/(1+h)`$, choose $`Q=1/\operatorname{mean}_{\rm ref}(r^2)`$, the square of the previous lens scale. This $`Q`$ is a fitted real scale. The reciprocal map sends $`r`$ to $`1/(Qr)`$ and reflects $`\log(\sqrt Q r)`$ about zero. Preserving the tangent direction gives
 
-$$
+```math
 I_Q(x)=\frac{2Q(x-hp)+[Q^2(1-h)-(1+h)]p}{Q^2(1-h)+(1+h)}.
-$$
+```
 
-The simultaneous Gram scores equal those of plain dilation at power $Q$ by the [Q48 factorization](#q48). The poles exchange, the fixed radius is $Q^{-1/2}$, and $I_Q^2=I$. This map differs from the inverse dilation $L_{-u}$. Apply it to both query and keys. Its numerical round trip and the return of an emitted sentence measure different phenomena.
+The simultaneous Gram scores equal those of plain dilation at power $`Q`$ by the [Q48 factorization](#q48). The poles exchange, the fixed radius is $`Q^{-1/2}`$, and $`I_Q^2=I`$. This map differs from the inverse dilation $`L_{-u}`$. Apply it to both query and keys. Its numerical round trip and the return of an emitted sentence measure different phenomena.
 
-Within each frame start with the unit row and set $z_{d+1}=z_d\otimes z_d$. Therefore $s_d=\langle z_d(x),z_d(k)\rangle=s_0^{2^d}$ for $d=0,1,2$. Compute scalar kernels directly. Squaring **before** character extraction mixes signed channels, for example $R(s^2)=2(MR+VJ)$. Squaring **after** extraction gives $R(s)^2$, which has lost orientation. Tensor lifts add nonlinear features of existing observations. They supply no independent evidence.
+Within each frame start with the unit row and set $`z_{d+1}=z_d\otimes z_d`$. Therefore $`s_d=\langle z_d(x),z_d(k)\rangle=s_0^{2^d}`$ for $`d=0,1,2`$. Compute scalar kernels directly. Squaring **before** character extraction mixes signed channels, for example $`R(s^2)=2(MR+VJ)`$. Squaring **after** extraction gives $`R(s)^2`$, which has lost orientation. Tensor lifts add nonlinear features of existing observations. They supply no independent evidence.
 
 ### Fit and decision
 
-Use neutral training keys against the two contextual training frames. Subtract the training mean only on $M$. Divide each channel by its training RMS after centering, floored at $10^{-8}$. Stack the two frames, three depths and three channels. Fit a shared 18-coefficient linear score for the two orientations by minimizing mean directed softmax negative log likelihood plus $0.001\lVert w\rVert^2$. A masked refit uses the same scaling and penalty. A deletion or sign flip at fixed weights tests reliance on a specific fitted channel. Equal voice logits marginalize to the directed softmax and the renderer uses active voice. The inherited mass-gap rule abstains at $10^{-10}$ or below.
+Use neutral training keys against the two contextual training frames. Subtract the training mean only on $`M`$. Divide each channel by its training RMS after centering, floored at $`10^{-8}`$. Stack the two frames, three depths and three channels. Fit a shared 18-coefficient linear score for the two orientations by minimizing mean directed softmax negative log likelihood plus $`0.001\lVert w\rVert^2`$. A masked refit uses the same scaling and penalty. A deletion or sign flip at fixed weights tests reliance on a specific fitted channel. Equal voice logits marginalize to the directed softmax and the renderer uses active voice. The inherited mass-gap rule abstains at $`10^{-10}`$ or below.
 
 On the larger bank the local product at native depth two gained three correct decisions and lost one against a matched refit without the product. Its event-cluster interval for the difference includes zero. In the two-frame reader the product gained three and lost three. See [the matched comparisons](phase/native-results.json) before attributing a gain to any one operation.
 
@@ -1473,47 +1554,50 @@ On the larger bank the local product at native depth two gained three correct de
 
 ### Three sources of uncertainty
 
-A query has a single expected directed triple $Y$. Write $B$ for a visible dictionary closed under reversal and $e(c)$ for the unordered participants and verb of claim $c$. The involution $c\mapsto\bar c$ exchanges actor and patient. Given the observation and bank, the chain rule gives, for $c\in B$,
+A query has a single expected directed triple $`Y`$. Write $`B`$ for a visible dictionary closed under reversal and $`e(c)`$ for the unordered participants and verb of claim $`c`$. The involution $`c\mapsto\bar c`$ exchanges actor and patient. Given the observation and bank, the chain rule gives, for $`c\in B`$,
 
-$$
-\Pr(Y=c)=\Pr(Y\in B)\Pr(e(Y)=e(c)\mid Y\in B)\Pr(Y=c\mid e(Y)=e(c)).
-$$
+```math
+\begin{gathered}
+\Pr(Y=c)=\Pr(Y\in B)\Pr(e(Y)=e(c)\mid Y\in B) \\
+\quad \Pr(Y=c\mid e(Y)=e(c)).
+\end{gathered}
+```
 
-The three terms measure availability, event selection and direction. With first choice $a$, the pair $\{a,\bar a\}$ covers the target exactly when $e(Y)=e(a)$. This is an identity for a two-direction orbit. It gives neither the correct sign nor source support. On the reduced bank the native reader had 291 exact hits, 93 reversals and 96 absent events. The reverse pair therefore covered 384 rows.
+The three terms measure availability, event selection and direction. With first choice $`a`$, the pair $`\{a,\bar a\}`$ covers the target exactly when $`e(Y)=e(a)`$. This is an identity for a two-direction orbit. It gives neither the correct sign nor source support. On the reduced bank the native reader had 291 exact hits, 93 reversals and 96 absent events. The reverse pair therefore covered 384 rows.
 
-Let $b$ be the highest-scoring candidate outside $e(a)$. For each reader separately, use the first two distinct events. For an oriented winner $c$ of each event, form its score, its score minus that of the other event, its native shared coefficient $M$ and the fraction of the four readers supporting its event. The presence fit adds the top-two directed gap and shared-coefficient difference to the first event features. The event fit uses both rows when the truth is visible. The direction fit uses only the matching events. Each fit standardizes columns on its own training examples and minimizes summed binary log loss plus half the squared parameter norm including intercept.
+Let $`b`$ be the highest-scoring candidate outside $`e(a)`$. For each reader separately, use the first two distinct events. For an oriented winner $`c`$ of each event, form its score, its score minus that of the other event, its native shared coefficient $`M`$ and the fraction of the four readers supporting its event. The presence fit adds the top-two directed gap and shared-coefficient difference to the first event features. The event fit uses both rows when the truth is visible. The direction fit uses only the matching events. Each fit standardizes columns on its own training examples and minimizes summed binary log loss plus half the squared parameter norm including intercept.
 
-Write $h$ for fitted presence, $u_a,u_b$ for conditional event sigmoid outputs and $p_j=u_j/\max(1,u_a+u_b)$. The cap leaves residual mass for unlisted events. The direction predictor uses the oriented within-event score difference, direct signed role and normalized product from the [signed study](#signed-products-and-semantic-direction). Reflect each training vector with its complemented label and set the final intercept to zero. Thus $d(-z)=1-d(z)$ for $d(z)=\sigma(w^\top z)$. The estimates are
+Write $`h`$ for fitted presence, $`u_a,u_b`$ for conditional event sigmoid outputs and $`p_j=u_j/\max(1,u_a+u_b)`$. The cap leaves residual mass for unlisted events. The direction predictor uses the oriented within-event score difference, direct signed role and normalized product from the [signed study](#signed-products-and-semantic-direction). Reflect each training vector with its complemented label and set the final intercept to zero. Thus $`d(-z)=1-d(z)`$ for $`d(z)=\sigma(w^\top z)`$. The estimates are
 
-$$
+```math
 q_a=h p_a d_a,\qquad q_{\bar a}=h p_a(1-d_a),\qquad q_b=h p_b d_b.
-$$
+```
 
-The learned backup chooses the larger of $q_{\bar a},q_b$, favoring reversal at equality. Removing the two signed inputs from this policy still leaves the reader’s score difference. The ablation tests incremental signal. On this split the learned backup discarded eleven attainable native answers. The native presence Brier score was 0.108, compared with 0.160 for a constant 0.8 presence forecast.
+The learned backup chooses the larger of $`q_{\bar a},q_b`$, favoring reversal at equality. Removing the two signed inputs from this policy still leaves the reader’s score difference. The ablation tests incremental signal. On this split the learned backup discarded eleven attainable native answers. The native presence Brier score was 0.108, compared with 0.160 for a constant 0.8 presence forecast.
 
 ### Buying evidence and transporting it
 
-Let $A$ mean the source has a single usable record, $H$ the observations so far and $F(c)$ the directed readback of the rendered claim. For a unit-cost query the expected immediate joint hit is
+Let $`A`$ mean the source has a single usable record, $`H`$ the observations so far and $`F(c)`$ the directed readback of the rendered claim. For a unit-cost query the expected immediate joint hit is
 
-$$
+```math
 U(c\mid H)=\Pr(A,Y=c\mid H)\Pr(F(c)=c\mid A,Y=c,H).
-$$
+```
 
-The experimental queue approximates source availability by $\alpha=0.8$ and transport by a single reference rate $\rho=0.55208$ from the policy fitting split. It prioritizes the winner first on a row, then allows a backup $c$ to compete globally after an explicit no.
+The experimental queue approximates source availability by $`\alpha=0.8`$ and transport by a single reference rate $`\rho=0.55208`$ from the policy fitting split. It prioritizes the winner first on a row, then allows a backup $`c`$ to compete globally after an explicit no.
 
-$$
+```math
 v_1=\rho\alpha q_a,\qquad v_2=\rho\frac{q_c}{\max(1-q_a,10^{-12})}.
-$$
+```
 
-A no reveals a usable record and excludes $a$ under the fixture semantics. The fraction is exact for mutually exclusive claims if $q$ is the correct distribution conditional on availability, or if availability gives no extra information about $Y$. The latter is an approximation here. Missing events always have a record while some present ones do not. An unavailable or conflicting response ends the row. An explicit no never authorizes the backup. This is greedy immediate utility with no lookahead value for a first rejection.
+A no reveals a usable record and excludes $`a`$ under the fixture semantics. The fraction is exact for mutually exclusive claims if $`q`$ is the correct distribution conditional on availability, or if availability gives no extra information about $`Y`$. The latter is an approximation here. Missing events always have a record while some present ones do not. An unavailable or conflicting response ends the row. An explicit no never authorizes the backup. This is greedy immediate utility with no lookahead value for a first rejection.
 
-**A limitation follows directly from the equation.** The same positive $\rho$ multiplies both priorities and cancels from their ordering. It cannot distinguish two equally plausible messages of different readability. For a fixed bank and deterministic receiver, the relevant factor for a known rendering is the indicator $\mathbf 1[F(c)=c]$. Its measured test value was hidden from the scheduler. A future estimate must use independent calibration or explicitly price candidate readback.
+**A limitation follows directly from the equation.** The same positive $`\rho`$ multiplies both priorities and cancels from their ordering. It cannot distinguish two equally plausible messages of different readability. For a fixed bank and deterministic receiver, the relevant factor for a known rendering is the indicator $`\mathbf 1[F(c)=c]`$. Its measured test value was hidden from the scheduler. A future estimate must use independent calibration or explicitly price candidate readback.
 
 ### Terminal test and receiver ceiling
 
-Let $D_i$ indicate that the emitted text states exactly the supported directed fact and $Z_i=D_i\mathbf 1[F(Y_i)=Y_i]$. A refused row scores zero. The difference in joint hits equals the difference in supported texts minus the difference in losses on return. At 240 checks this was $(137-133)-(67-50)=-13$. Learned gained four joint hits and lost 17. Resampling 60 whole event blocks of eight rows 20,000 times on the frozen schedules gave a central 95% interval of $[-5.00,-0.625]$ percentage points for the change per input. Shared vocabularies and the global queue limit this conditional comparison.
+Let $`D_i`$ indicate that the emitted text states exactly the supported directed fact and $`Z_i=D_i\mathbf 1[F(Y_i)=Y_i]`$. A refused row scores zero. The difference in joint hits equals the difference in supported texts minus the difference in losses on return. At 240 checks this was $`(137-133)-(67-50)=-13`$. Learned gained four joint hits and lost 17. Resampling 60 whole event blocks of eight rows 20,000 times on the frozen schedules gave a central 95% interval of $`[-5.00,-0.625]`$ percentage points for the change per input. Shared vocabularies and the global queue limit this conditional comparison.
 
-For each of 36 eligible base events the two directions occur four times each. If $n_2$ events preserve both directions and $n_1$ preserve exactly one, then even exhaustive correct transmission can recover at most $4(2n_2+n_1)$ rows with that renderer and receiver. Nearest has $n_2=4$ and $n_1=19$, yielding 108 of 288. In a post-outcome control voice averaging has $n_2=19$ and $n_1=17$, yielding 220. This is a conditional ceiling for these messages and this dictionary. It places no bound on a different wording, source channel or encoder.
+For each of 36 eligible base events the two directions occur four times each. If $`n_2`$ events preserve both directions and $`n_1`$ preserve exactly one, then even exhaustive correct transmission can recover at most $`4(2n_2+n_1)`$ rows with that renderer and receiver. Nearest has $`n_2=4`$ and $`n_1=19`$, yielding 108 of 288. In a post-outcome control voice averaging has $`n_2=19`$ and $`n_1=17`$, yielding 220. This is a conditional ceiling for these messages and this dictionary. It places no bound on a different wording, source channel or encoder.
 
 <a id="entropy"></a>
 
@@ -1523,15 +1607,15 @@ For each of 36 eligible base events the two directions occur four times each. If
 
 [Stage map](DATAFLOW.md#entropy) · [Numerics](../../../tools/rbf-field/entropy_math.py) · [Replay](../../../tools/rbf-field/ENTROPY.md) · [Q46 plan](entropy/Q46.md)
 
-Use bits unless specified. Let $E$ denote the unordered participants and verb, $D$ the direction relative to the bank order, $V$ the voice and $Y=(E,D)$. Conditional entropies on finite partitions use the uniform empirical row distribution. Model entropies instead average Gibbs probabilities over competing interpretations for each query. Neither estimates a population law from these few repeated templates.
+Use bits unless specified. Let $`E`$ denote the unordered participants and verb, $`D`$ the direction relative to the bank order, $`V`$ the voice and $`Y=(E,D)`$. Conditional entropies on finite partitions use the uniform empirical row distribution. Model entropies instead average Gibbs probabilities over competing interpretations for each query. Neither estimates a population law from these few repeated templates.
 
 ### 1. What remains uncertain?
 
-$$
+```math
 H(E,D,V\mid X)=H(E\mid X)+H(D\mid E,X)+H(V\mid E,D,X).
-$$
+```
 
-For a query $x$ and the 192 visible key forms $k_{edv}$, normalize $\exp(\beta x^\top k_{edv})$ jointly and sum over voice for the directed decision. Compute each conditional term as a difference of successive joint entropies. Separately evaluate negative log probabilities at the observed event, direction and voice. This probe has no missing-event class, so its accuracy and log loss use only the 384 queries with a visible target.
+For a query $`x`$ and the 192 visible key forms $`k_{edv}`$, normalize $`\exp(\beta x^\top k_{edv})`$ jointly and sum over voice for the directed decision. Compute each conditional term as a difference of successive joint entropies. Separately evaluate negative log probabilities at the observed event, direction and voice. This probe has no missing-event class, so its accuracy and log loss use only the 384 queries with a visible target.
 
 | Native precision | Event bits | Direction bits | Voice bits | Joint bits | Direction log loss | Correct /384 |
 |---:|---:|---:|---:|---:|---:|---:|
@@ -1544,81 +1628,83 @@ The event marginal ranked the right event first throughout the grid. At high pre
 
 ### 2. How much direction survives Gaussian noise?
 
-For $U_s=\sqrt{s}R+N$ with independent standard Gaussian noise and information in **nats**, the [I–MMSE identity](https://arxiv.org/abs/cs/0412108) and its conditional form give
+For $`U_s=\sqrt{s}R+N`$ with independent standard Gaussian noise and information in **nats**, the [I–MMSE identity](https://arxiv.org/abs/cs/0412108) and its conditional form give
 
-$$
-\frac{dI(R;U_s)}{ds}=\frac12\mathbb E\|R-m\|^2,\qquad
+```math
+\begin{gathered}
+\frac{dI(R;U_s)}{ds}=\frac12\mathbb E\|R-m\|^2, \\
 \frac{dI(D;U_s)}{ds}=\frac12\mathbb E\sum_d p_d\|m_d-m\|^2.
-$$
+\end{gathered}
+```
 
-Here $m=\mathbb E[R\mid U_s]$, $m_d=\mathbb E[R\mid U_s,D=d]$ and $p_d=P(D=d\mid U_s)$. Subtract the conditional input derivative given $D$ from the first identity and use total variance. Divide derivatives by $\ln 2$ for bits.
+Here $`m=\mathbb E[R\mid U_s]`$, $`m_d=\mathbb E[R\mid U_s,D=d]`$ and $`p_d=P(D=d\mid U_s)`$. Subtract the conditional input derivative given $`D`$ from the first identity and use total variance. Divide derivatives by $`\ln 2`$ for bits.
 
-Within each known event and context, project its four equally likely query forms on the unit difference of the two voice-averaged directional keys. Center the four projections and multiply by ten in every frame. This defines the scalar $R$. The 96 retrospective quartets supply a controlled noisy channel, distinct from the real encoder. At $s=1$ mean direction information was 0.0603 bits natively, 0.0832 at the reference lens scale 2.674 and 0.0411 at twice that scale. The stronger dilation reduced this signal. Across three frames and $s\in\{0.25,1,2\}$, 128-node Gaussian quadrature and centered differences with step $10^{-4}$ agreed with both half-variance derivatives within $10^{-6}$. No derivative with respect to lens scale is implied.
+Within each known event and context, project its four equally likely query forms on the unit difference of the two voice-averaged directional keys. Center the four projections and multiply by ten in every frame. This defines the scalar $`R`$. The 96 retrospective quartets supply a controlled noisy channel, distinct from the real encoder. At $`s=1`$ mean direction information was 0.0603 bits natively, 0.0832 at the reference lens scale 2.674 and 0.0411 at twice that scale. The stronger dilation reduced this signal. Across three frames and $`s\in\{0.25,1,2\}`$, 128-node Gaussian quadrature and centered differences with step $`10^{-4}`$ agreed with both half-variance derivatives within $`10^{-6}`$. No derivative with respect to lens scale is implied.
 
 ### 3. Where does the receiver lose information?
 
-Hold the bank and reader fixed. For the diagnostic proposal path $X\to Z\to T\to\widehat X\to\widehat Y$,
+Hold the bank and reader fixed. For the diagnostic proposal path $`X\to Z\to T\to\widehat X\to\widehat Y`$,
 
-$$
+```math
 I(Y;X)\ge I(Y;Z)\ge I(Y;T)\ge I(Y;\widehat X)\ge I(Y;\widehat Y).
-$$
+```
 
 The replay checks that each input state has only one successor before comparing empirical information. On all 480 rows the two-frame path measured 6.907, 6.003, 6.003, 6.003 and 5.781 bits respectively. Unique query vectors explain the first value. Distinct proposed strings and their archived embeddings preserve identity on this finite support. Hard decisions merge some of them. These are unverified proposals.
 
-The source adds side information. Restart the check at the verified claim or silence. At 240 checks, simple preserved 2.137 bits through text and 2.076 through nearest readback. Learned preserved 2.137 and 2.039. Silence can encode selection. Score delivery separately. The two reply slots $A$ including unused slots give $I(Y;A\mid Z)$ of 0.537 and 0.505 bits given the initial claim. This includes scheduling information.
+The source adds side information. Restart the check at the verified claim or silence. At 240 checks, simple preserved 2.137 bits through text and 2.076 through nearest readback. Learned preserved 2.137 and 2.039. Silence can encode selection. Score delivery separately. The two reply slots $`A`$ including unused slots give $`I(Y;A\mid Z)`$ of 0.537 and 0.505 bits given the initial claim. This includes scheduling information.
 
-On $n$ equally weighted events with two directions and no wrong-event returns, let $c$ pairs collapse to one answer and $f$ pairs swap both answers. Then
+On $`n`$ equally weighted events with two directions and no wrong-event returns, let $`c`$ pairs collapse to one answer and $`f`$ pairs swap both answers. Then
 
-$$
+```math
 H(Y\mid\widehat Y)=c/n,\qquad P(Y\ne\widehat Y)=(c+2f)/(2n).
-$$
+```
 
-Each collapsed pair leaves one unresolved bit. A swapped pair is invertible given its mapping. At $n=36$, nearest and the two-frame reader both lost $19/36$ bits, yet made 45 and 19 errors. Their difference is exactly 13 swaps. This identity fails without the balance and event-preservation assumptions.
+Each collapsed pair leaves one unresolved bit. A swapped pair is invertible given its mapping. At $`n=36`$, nearest and the two-frame reader both lost $`19/36`$ bits, yet made 45 and 19 errors. Their difference is exactly 13 swaps. This identity fails without the balance and event-preservation assumptions.
 
 ### 4. How many states carry the mass?
 
-$$
+```math
 H_\alpha(p)=\frac{\log_2\sum_i p_i^\alpha}{1-\alpha},\qquad
 N_{\mathrm{eff}}=2^{H_2(p)}=\frac1{\sum_i p_i^2}.
-$$
+```
 
 Use the Shannon limit at one, support size in log units at zero, and negative log maximum probability at infinity. Average effective counts per row. With 96 lensed reference keys at precision 32, mean effective occupancy was 13.03 keys or 3.59 of 24 classes after grouping. At 64 these counts fell to 5.82 and 1.94. Normalizing the four native Walsh energies gave 1.018 effective characters. Removing the shared component and renormalizing gave 2.741 of three. Energy concentration cannot recover a discarded sign.
 
 ### 5. What can we compress without losing meaning?
 
-For a deterministic code $Z=f(X)$ on distinct samples, $I(X;Z)=H(Z)$. Evaluate a restricted [information bottleneck](https://arxiv.org/abs/physics/0004057) and report residual grammatical information alongside it.
+For a deterministic code $`Z=f(X)`$ on distinct samples, $`I(X;Z)=H(Z)`$. Evaluate a restricted [information bottleneck](https://arxiv.org/abs/physics/0004057) and report residual grammatical information alongside it.
 
-$$
+```math
 \min_{f\in\mathcal F}\big[I(X;Z)-\lambda I(Y;Z)\big],\qquad L_V=I(V;Z\mid Y).
-$$
+```
 
-The family contains a constant, the nearest event without direction and four directed proposals. On 384 visible rows the minimum was constant at 0.5, event-only at 1.25 and 1.5, and two-frame at 2 and 4. Voice mean reduced $L_V$ from nearest’s 0.395 to 0.151 bits and raised semantic information from 5.840 to 5.958 bits. The two-frame code retained 6.178 semantic bits with 0.111 voice bits. These are empirical comparisons within six fixed codes. A winner here need not preserve the most statements at S15.
+The family contains a constant, the nearest event without direction and four directed proposals. On 384 visible rows the minimum was constant at 0.5, event-only at 1.25 and 1.5, and two-frame at 2 and 4. Voice mean reduced $`L_V`$ from nearest’s 0.395 to 0.151 bits and raised semantic information from 5.840 to 5.958 bits. The two-frame code retained 6.178 semantic bits with 0.111 voice bits. These are empirical comparisons within six fixed codes. A winner here need not preserve the most statements at S15.
 
 ### 6. Does heat identify useful precision?
 
-With energy $\epsilon_i=-x^\top k_i$ and $p_\beta(i)\propto\exp(-\beta\epsilon_i)$,
+With energy $`\epsilon_i=-x^\top k_i`$ and $`p_\beta(i)\propto\exp(-\beta\epsilon_i)`$,
 
-$$
+```math
 C(\beta)=\beta^2\operatorname{Var}_{p_\beta}(\epsilon)
 =-\beta^2\frac{d\mathbb E_{p_\beta}[\epsilon]}{d\beta}.
-$$
+```
 
 On the eight-point grid from 8 through 1024, mean heat peaked at 16, 16 and 32 for native, lens and doubled lens. Directed accuracy peaked at 64, 32 and 64/128 respectively. Going from native 64 to 128 repaired seven directions and damaged 19. On the separate reference field at 64, mean heat was 1.208 on the 397 positive-growth queries and 0.389 on the other 83. Heat measures energy variance. The growth test uses the largest covariance eigenvalue. Neither a critical point nor a safe switching rule follows from these observations.
 
 ### 7. What rate is required at a given distortion?
 
-$$
+```math
 R(\delta)=\min_{P(\widehat Y\mid Y):\ \mathbb E d(Y,\widehat Y)\le\delta}
 I(Y;\widehat Y).
-$$
+```
 
-Use 96 uniform visible directions with costs 0 for exact, 1 for reversal and 2 for a different event. For slope $b$ in bits per cost unit let $q=2^{-b}$ and $Z_b=1+q+94q^2$. Symmetry gives a uniform output and conditional masses proportional to $1,q,q^2$. The Blahut–Arimoto iteration matches
+Use 96 uniform visible directions with costs 0 for exact, 1 for reversal and 2 for a different event. For slope $`b`$ in bits per cost unit let $`q=2^{-b}`$ and $`Z_b=1+q+94q^2`$. Symmetry gives a uniform output and conditional masses proportional to $`1,q,q^2`$. The Blahut–Arimoto iteration matches
 
-$$
+```math
 \delta_b=(q+188q^2)/Z_b,\qquad R(\delta_b)=\log_2(96/Z_b)-b\delta_b.
-$$
+```
 
-At $b=4$ and 6 the rates were 3.840 and 6.175 bits at costs 0.5574 and 0.0592. A lossless symbol needs $\log_2 96$ bits on average in the ideal limit. This bound assumes access to the true direction. Actual verification, abstention and EV02 bytes remain separate. The simple and learned schedules emitted 353,579 and 364,225 packet bytes at 240 checks.
+At $`b=4`$ and 6 the rates were 3.840 and 6.175 bits at costs 0.5574 and 0.0592. A lossless symbol needs $`\log_2 96`$ bits on average in the ideal limit. This bound assumes access to the true direction. Actual verification, abstention and EV02 bytes remain separate. The simple and learned schedules emitted 353,579 and 364,225 packet bytes at 240 checks.
 
 [All numerical results](entropy/flow.json) · [Frozen ledger analysis](entropy/ledger.json)
 
@@ -1632,24 +1718,27 @@ At $b=4$ and 6 the rates were 3.840 and 6.175 bits at costs 0.5574 and 0.0592. A
 
 ### Separating event, direction and confidence
 
-For a return vector and one event’s four neutral forms let $a,b,c,d$ denote cosine scores in forward active, forward passive, reverse active and reverse passive order. Choose the event maximizing $\max(a+b,c+d)/2$. Write $\Delta_N,\Delta_P$ for forward minus reverse logits of the frozen native and two-frame readers. Use
+For a return vector and one event’s four neutral forms let $`a,b,c,d`$ denote cosine scores in forward active, forward passive, reverse active and reverse passive order. Choose the event maximizing $`\max(a+b,c+d)/2`$. Write $`\Delta_N,\Delta_P`$ for forward minus reverse logits of the frozen native and two-frame readers. Use
 
-$$
-z=(a-c,\ b-d,\ (a+c-b-d)(a-c-b+d),\ \max(a,b)-\max(c,d),\ \Delta_N,\ \Delta_P).
-$$
+```math
+\begin{gathered}
+z=(a-c,\ b-d,\ (a+c-b-d)(a-c-b+d), \\
+\quad \ \max(a,b)-\max(c,d),\ \Delta_N,\ \Delta_P).
+\end{gathered}
+```
 
-Role exchange negates every coordinate. The third term multiplies voice by interaction and is even under voice exchange. A ridge logistic fit uses both the truth-aligned contrast and its negative with opposite labels, fitting standardized coordinates and fixing the raw intercept to zero. The forward probability conditional on the selected event is $\sigma(\tau w^\top z)$. The fitted multiplier $\tau=0.840896$ minimizes signed direction log loss over 121 positive geometric grid values on four independent calibration blocks. Its sign is fixed, so the hard decision improvement cannot be attributed to scaling alone.
+Role exchange negates every coordinate. The third term multiplies voice by interaction and is even under voice exchange. A ridge logistic fit uses both the truth-aligned contrast and its negative with opposite labels, fitting standardized coordinates and fixing the raw intercept to zero. The forward probability conditional on the selected event is $`\sigma(\tau w^\top z)`$. The fitted multiplier $`\tau=0.840896`$ minimizes signed direction log loss over 121 positive geometric grid values on four independent calibration blocks. Its sign is fixed, so the hard decision improvement cannot be attributed to scaling alone.
 
 ### Forecast before purchase
 
-For proposed directed claim $k$ and rendering $v$, estimate $s(k,v)$, the probability of exact readback. During development, fit a separate receiver on the other five blocks to label each fit block. Refit the final receiver on all six. At decision time use only the neutral key as a proxy for each possible rendering. The features include reversal and voice similarities, nearest other-event similarity, signed role and product, interaction, four reader margins, the three Gibbs entropy terms, heat and collision entropy. Pair-level regressions use the mean and absolute difference of the two directions for each voice. They forecast swaps and collapses separately. The selection rule is $v^*(k)=\arg\max_v s(k,v)$ with active at equality.
+For proposed directed claim $`k`$ and rendering $`v`$, estimate $`s(k,v)`$, the probability of exact readback. During development, fit a separate receiver on the other five blocks to label each fit block. Refit the final receiver on all six. At decision time use only the neutral key as a proxy for each possible rendering. The features include reversal and voice similarities, nearest other-event similarity, signed role and product, interaction, four reader margins, the three Gibbs entropy terms, heat and collision entropy. Pair-level regressions use the mean and absolute difference of the two directions for each voice. They forecast swaps and collapses separately. The selection rule is $`v^*(k)=\arg\max_v s(k,v)`$ with active at equality.
 
-The primary policy retains Q45’s descending gap order and exhausts first choices before retries. For the secondary queue, let $q_1,q_2$ be the frozen estimates for a claim and its reverse, and $u$ the Q45 source availability estimate. Use priorities
+The primary policy retains Q45’s descending gap order and exhausts first choices before retries. For the secondary queue, let $`q_1,q_2`$ be the frozen estimates for a claim and its reverse, and $`u`$ the Q45 source availability estimate. Use priorities
 
-$$
+```math
 J_1=u q_1 \max_v s(k,v),\qquad
 J_2=\frac{q_2}{\max(1-q_1,10^{-12})}\max_v s(\bar k,v).
-$$
+```
 
 Only a refutation admits the second request. A definitive refutation already establishes source availability in this simulation. This factorization is a forecast. The post-join claim-only control sets both survival factors to one. It delivered 413 versus 415 under the secondary rule. The paired interval for this increment includes zero.
 
@@ -1658,23 +1747,23 @@ Only a refutation admits the second request. A definitive refutation already est
 The [definitions above](#entropy) carry over with a 20-direction visible alphabet per block. All [numerical outputs](survival/information.json) are computed on the new vectors. The input chart pools 1,152 rows with globally distinct event labels. Candidate sweeps average over equal-size blocks containing 960 visible queries in total. The balanced return probe uses 240 distinct visible directions. These populations differ from the 402 paid messages and from the 192 directions eligible for source support.
 
 1. **Conditional entropy.** For native precision 32 the mean Gibbs event, direction and voice terms were 0.275, 0.986 and 0.911 bits. At 1,024 they were below 0.001, 0.160 and 0.041 bits. Exact direction dropped from 839 to 773 of 960 and the direction log loss rose from 0.878 to 1.332 bits. On distinct returns at precision 100, predicted wording reduced the probe’s direction entropy from 0.913 to 0.771 bits.
-2. **I–MMSE.** For 240 visible query quartets at $s=1$, direction information averaged 0.1000, 0.1309 and 0.0650 bits across native, reference and doubled lens scales. The reference lens gave MMSE 0.17658 and between-direction variance 0.15498. Thus the two derivatives are 0.08829 and 0.07749 nats per unit $s$. Both numerical derivative checks passed at all three noise settings and scales. Grouping by true event and context is diagnostic only.
-3. **Data processing.** For distinct visible claims, exact text and its returned vector each retained $\log_2 20=4.322$ bits. Active voice mean retained 4.064 bits after decision. Calibrated selected wording retained 4.230. In the paid sample including silence, mean information fell from 1.855 bits to 1.807 and 1.847 respectively. Start a new chain after source evidence enters.
+2. **I–MMSE.** For 240 visible query quartets at $`s=1`$, direction information averaged 0.1000, 0.1309 and 0.0650 bits across native, reference and doubled lens scales. The reference lens gave MMSE 0.17658 and between-direction variance 0.15498. Thus the two derivatives are 0.08829 and 0.07749 nats per unit $`s`$. Both numerical derivative checks passed at all three noise settings and scales. Grouping by true event and context is diagnostic only.
+3. **Data processing.** For distinct visible claims, exact text and its returned vector each retained $`\log_2 20=4.322`$ bits. Active voice mean retained 4.064 bits after decision. Calibrated selected wording retained 4.230. In the paid sample including silence, mean information fell from 1.855 bits to 1.807 and 1.847 respectively. Start a new chain after source evidence enters.
 4. **Rényi concentration.** At precisions 32 and 64, mean effective reference classes fell from 3.139 to 1.739. Native Walsh energy occupied 1.021 effective characters including the shared component and 2.776 after its removal. The signed reader keeps orientation separately.
 5. **Information bottleneck.** In the visible bank the event code retained 3.322 semantic bits. Directed proposals retained 3.925 at rate 4.204, with 0.117 conditional voice bits. The selected string code gave identical values because its choice is deterministic given the directed claim and the fixed bank, and the string identifies that claim. Its advantage can arise in the receiver’s interpretation.
 6. **Heat capacity.** Peak mean heat occurred at precisions 16, 16 and 32 for native, reference and doubled lens. Accuracy peaks occurred at 32, 32 and 256. At precision 64 the reference field had positive local growth on 1,006 rows with mean heat 1.190, versus 0.485 on the remaining 146. Adding entropy and heat to the geometry forecast raised Brier loss from 0.04505 to 0.04561.
-7. **Rate–distortion.** With one reversal and 18 other-event substitutes per direction, $Z_b=1+2^{-b}+18\,2^{-2b}$. For costs 0, 1 and 2 the numerical frontier gives 3.425 bits at cost 0.1793 and 4.150 bits at cost 0.0239. The visible return probe moved from cost 0.1292 to 0.0458. The ideal bound presumes access to the true symbol. Actual UTF-8 wording grew by 2,324 bytes across the paid sample.
+7. **Rate–distortion.** With one reversal and 18 other-event substitutes per direction, $`Z_b=1+2^{-b}+18\,2^{-2b}`$. For costs 0, 1 and 2 the numerical frontier gives 3.425 bits at cost 0.1793 and 4.150 bits at cost 0.0239. The visible return probe moved from cost 0.1292 to 0.0458. The ideal bound presumes access to the true symbol. Actual UTF-8 wording grew by 2,324 bytes across the paid sample.
 
 ### Primary test
 
-Let $H_{bi}$ equal one only for a verified, correctly rendered and correctly read claim in row $i$ of block $b$. Silence scores zero. The paired estimate is
+Let $`H_{bi}`$ equal one only for a verified, correctly rendered and correctly read claim in row $`i`$ of block $`b`$. Silence scores zero. The paired estimate is
 
-$$
+```math
 \widehat\Delta=\frac1{12}\sum_{b=1}^{12}\frac1{96}\sum_i
 \left(H_{bi}^{\rm selected,cal}-H_{bi}^{\rm active,mean}\right)=\frac{22-6}{1152}.
-$$
+```
 
-Each block spends 48 checks. Its net hit change in order was $1,3,0,0,1,2,2,1,2,0,2,2$. With 20,000 paired draws of whole blocks, the central 95% interval was $[0.87,1.91]$ percentage points. No unsupported assertions passed. Across all eligible events the new method recovered both directions on 89/96 versus 73/96. Under the paid schedule itself these counts were 54 and 44. The [research gate](survival/results.json) passed. See the [independent validation](#passive) for the fresh comparison.
+Each block spends 48 checks. Its net hit change in order was $`1,3,0,0,1,2,2,1,2,0,2,2`$. With 20,000 paired draws of whole blocks, the central 95% interval was $`[0.87,1.91]`$ percentage points. No unsupported assertions passed. Across all eligible events the new method recovered both directions on 89/96 versus 73/96. Under the paid schedule itself these counts were 54 and 44. The [research gate](survival/results.json) passed. See the [independent validation](#passive) for the fresh comparison.
 
 <a id="passive"></a>
 
@@ -1684,23 +1773,23 @@ Each block spends 48 checks. Its net hit change in order was $1,3,0,0,1,2,2,1,2,
 
 ### What the denominator measures
 
-Within block $b$, let $m_{bj}$ be the number of confirmed purchases of directed fact $j$ and $h_{bjv}$ the indicator of exact readback of its canonical sentence in voice $v$. The bank and sentence determine readback, so repeated purchases of one fact repeat its outcome. For eligible set $E_b$ compute
+Within block $`b`$, let $`m_{bj}`$ be the number of confirmed purchases of directed fact $`j`$ and $`h_{bjv}`$ the indicator of exact readback of its canonical sentence in voice $`v`$. The bank and sentence determine readback, so repeated purchases of one fact repeat its outcome. For eligible set $`E_b`$ compute
 
-$$
+```math
 \widehat p_v(w)=\frac{\sum_b\sum_{j\in E_b} w_{bj}h_{bjv}}
 {\sum_b\sum_{j\in E_b} w_{bj}},\qquad
 w_{bj}\in\{m_{bj},\ \mathbf1[m_{bj}>0],\ 1\}.
-$$
+```
 
-The three weights describe delivery among paid messages, distinct paid statements and all eligible directions. For passive native readback they give $805/816$, $317/324$ and $359/384$. The two-frame reader differs only on the last aggregate at $360/384$. The original 401/402 reduced to 150/151 distinct paid statements. The two readers made exactly the same seven distinct paid mistakes in the new study, so their two scores are dependent.
+The three weights describe delivery among paid messages, distinct paid statements and all eligible directions. For passive native readback they give $`805/816`$, $`317/324`$ and $`359/384`$. The two-frame reader differs only on the last aggregate at $`360/384`$. The original 401/402 reduced to 150/151 distinct paid statements. The two readers made exactly the same seven distinct paid mistakes in the new study, so their two scores are dependent.
 
-Among 60 eligible directions never purchased, passive native recovered 42 and two-frame recovered 43. In the balanced design there were 192 equally weighted pairs with zero passive swaps and zero wrong events. The earlier [collapse identity](#entropy) therefore gives $H(Y\mid\widehat Y,B)=25/192$ bits for native and $24/192$ for two-frame, where $B$ identifies the block. Their directional error rates are half those values. The identity requires equal direction weights and cannot be applied directly to repeated paid messages.
+Among 60 eligible directions never purchased, passive native recovered 42 and two-frame recovered 43. In the balanced design there were 192 equally weighted pairs with zero passive swaps and zero wrong events. The earlier [collapse identity](#entropy) therefore gives $`H(Y\mid\widehat Y,B)=25/192`$ bits for native and $`24/192`$ for two-frame, where $`B`$ identifies the block. Their directional error rates are half those values. The identity requires equal direction weights and cannot be applied directly to repeated paid messages.
 
 ### What passed
 
-For each reader, resample 24 whole vocabulary blocks with replacement 50,000 times using the same draws for both voices. Recompute each ratio of totals within each draw. The paired gain equals repairs minus harms divided by paid positives. It was $(56-8)/816$ for native and $(41-9)/816$ for two-frame, with central 95% intervals of $[3.09,8.98]$ and $[0.72,7.41]$ percentage points.
+For each reader, resample 24 whole vocabulary blocks with replacement 50,000 times using the same draws for both voices. Recompute each ratio of totals within each draw. The paired gain equals repairs minus harms divided by paid positives. It was $`(56-8)/816`$ for native and $`(41-9)/816`$ for two-frame, with central 95% intervals of $`[3.09,8.98]`$ and $`[0.72,7.41]`$ percentage points.
 
-The validation specified a separate practical criterion. For each reader require a one-sided 97.5% lower bootstrap endpoint at least $401/402-0.01=0.987512\ldots$ and at least three blocks with an error. The two lower-tail allocations sum to 5%. Both readers had errors in five blocks and a lower endpoint of 0.971985. **The evidence was insufficient to establish the one-point tolerance.** The upper endpoint was 0.997494, extremely close to the earlier point estimate. Shared templates, rare errors, designed vocabularies and uncertainty in the old estimate limit the comparison.
+The validation specified a separate practical criterion. For each reader require a one-sided 97.5% lower bootstrap endpoint at least $`401/402-0.01=0.987512\ldots`$ and at least three blocks with an error. The two lower-tail allocations sum to 5%. Both readers had errors in five blocks and a lower endpoint of 0.971985. **The evidence was insufficient to establish the one-point tolerance.** The upper endpoint was 0.997494, extremely close to the earlier point estimate. Shared templates, rare errors, designed vocabularies and uncertainty in the old estimate limit the comparison.
 
 Changing just the surrounding sentence lowered passive results to 772/816 and 769/816. These [sensitivity results](passive/results.json) were predeclared separately. Report the specific sentence form, purchase rule and denominator with any accuracy claim.
 
@@ -1712,29 +1801,33 @@ Changing just the surrounding sentence lowered passive results to 772/816 and 76
 
 ### A paired decision before purchase
 
-Let $e$ denote two participants and a verb, $d$ their order, $r$ one of the native and two-frame readers and $g$ one of four combinations of voice and opening. Write $h_{edrg}$ for an exact ordered-event hit. For the short passive default $g_0$ and symmetric neutral-key features $F_e$, use
+Let $`e`$ denote two participants and a verb, $`d`$ their order, $`r`$ one of the native and two-frame readers and $`g`$ one of four combinations of voice and opening. Write $`h_{edrg}`$ for an exact ordered-event hit. For the short passive default $`g_0`$ and symmetric neutral-key features $`F_e`$, use
 
-$$
-J_e(g)=\prod_{d,r}h_{edrg},\qquad
+```math
+\begin{gathered}
+J_e(g)=\prod_{d,r}h_{edrg}, \\
 G_e(g)=P(J_g=1,J_0=0\mid F_e)-P(J_g=0,J_0=1\mid F_e).
-$$
+\end{gathered}
+```
 
 The product defines an observed conjunction. The two probabilities describe paired outcomes. The separate Q47 estimates violate their joint constraints in some cases. [Q48](#q48) retains this historical run and imposes coherence on new forecasts. Multiplying reader success probabilities would assume independence. Separate ridge logistic fits predict repair and harm using neutral role contrasts, competitor differences, voice interactions, dilation, entropy, concentration and heat. Direction means and absolute differences make the common rule invariant under exchanging the participants. A unique maximum above 0.025 changes the rule. Otherwise retain the default. The numerical [fit and calibration](q47/lock.json) use 18 and six replication blocks respectively.
 
-Averaged across 288 eligible events and four rules, predicted repair frequency was 0.0620 versus 0.0321 observed. Predicted harm was 0.1900 versus 0.1753. On held-out blocks, the pair-success Brier losses were 0.16669 (margin), 0.15049 (geometry) and 0.15044 (geometry plus information). The latter two scored 0.15213 and 0.15316 on transfer. The added information did not establish a reproducible gain. The direct repair/harm selector is a separate fit. It achieved 255/288 against 257/288, leaving a signed fraction $(255-257)/(278-257)=-0.0952$ of the hindsight gap closed.
+Averaged across 288 eligible events and four rules, predicted repair frequency was 0.0620 versus 0.0321 observed. Predicted harm was 0.1900 versus 0.1753. On held-out blocks, the pair-success Brier losses were 0.16669 (margin), 0.15049 (geometry) and 0.15044 (geometry plus information). The latter two scored 0.15213 and 0.15316 on transfer. The added information did not establish a reproducible gain. The direct repair/harm selector is a separate fit. It achieved 255/288 against 257/288, leaving a signed fraction $`(255-257)/(278-257)=-0.0952`$ of the hindsight gap closed.
 
 ### When agreement hides the wrong order
 
-For one reader, hold candidate order fixed and subtract the reverse logit from the forward logit on the two actual returns. Call these differences $m_+$ and $m_-$. Then
+For one reader, hold candidate order fixed and subtract the reverse logit from the forward logit on the two actual returns. Call these differences $`m_+`$ and $`m_-`$. Then
 
-$$
-A=(m_+-m_-)/2,\qquad B=(m_++m_-)/2,\qquad
+```math
+\begin{gathered}
+A=(m_+-m_-)/2,\qquad B=(m_++m_-)/2, \\
 \rho=A-|B|=\min(m_+,-m_-).
-$$
+\end{gathered}
+```
 
-With strict margins, $A>|B|$ preserves both orders, $A<-|B|$ swaps them and $|B|>|A|$ maps both to one answer. A separate minimum margin compares the correct event's best direction to the best other event across both inputs. Both margins must be positive. The audit verifies this equivalence against the isolated decisions. Neither ties nor other-event losses occurred for the signed heads on eligible primary returns.
+With strict margins, $`A>|B|`$ preserves both orders, $`A<-|B|`$ swaps them and $`|B|>|A|`$ maps both to one answer. A separate minimum margin compares the correct event's best direction to the best other event across both inputs. Both margins must be positive. The audit verifies this equivalence against the isolated decisions. Neither ties nor other-event losses occurred for the signed heads on eligible primary returns.
 
-| Rule | Native mean $A$ | Native mean $\lvert B\rvert$ | Two-frame mean $A$ | Two-frame mean $\lvert B\rvert$ | Mean weaker $\rho$ | Native / two-frame collapses | Native / two-frame swaps |
+| Rule | Native mean $`A`$ | Native mean $`\lvert B\rvert`$ | Two-frame mean $`A`$ | Two-frame mean $`\lvert B\rvert`$ | Mean weaker $`\rho`$ | Native / two-frame collapses | Native / two-frame swaps |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Short passive | 5.242 | 1.921 | 4.212 | 1.534 | 2.627 | 22 / 25 | 0 / 0 |
 | Short active | 3.445 | 1.961 | 3.391 | 1.588 | 1.326 | 94 / 70 | 8 / 2 |
@@ -1743,7 +1836,7 @@ With strict margins, $A>|B|$ preserves both orders, $A<-|B|$ swaps them and $|B|
 
 For each event take the smaller reader margin before averaging. The selector averaged 2.498. In the short opening, switching active to passive primarily raised role sensitivity. Mean absolute ordering bias changed by only −0.041 and −0.054. The effect depends on the receiver. Nearest-key errors changed from 251 active to seven passive, while voice-mean errors increased from 70 to 127.
 
-For the default, the signed heads missed 22 and 25 directions and shared 16 of those errors. Within each block and distinct gap-verification stratum of size $n$ with marginal errors $a,b$, draw overlap from the hypergeometric law with mean $ab/n$. Across 50,000 randomizations the summed overlap averaged 5.66 with central 95% range 3–9. None reached 16. Conditioning on these strata still leaves lexical and template effects unaccounted for. At unchanged wording the oracle choosing either signed head can recover only $576-16=560$ directions. Nearest alone recovered 569. This isolates a receiver contribution without identifying the underlying cause of every reversal.
+For the default, the signed heads missed 22 and 25 directions and shared 16 of those errors. Within each block and distinct gap-verification stratum of size $`n`$ with marginal errors $`a,b`$, draw overlap from the hypergeometric law with mean $`ab/n`$. Across 50,000 randomizations the summed overlap averaged 5.66 with central 95% range 3–9. None reached 16. Conditioning on these strata still leaves lexical and template effects unaccounted for. At unchanged wording the oracle choosing either signed head can recover only $`576-16=560`$ directions. Nearest alone recovered 569. This isolates a receiver contribution without identifying the underlying cause of every reversal.
 
 ### Seven measurements on the same dataflow
 
@@ -1752,7 +1845,7 @@ The [definitions and units](#entropy) carry forward. Quartets and eight-form com
 | Measurement | Q47 observation |
 |---|---|
 | 1. Conditional entropy | Pooling blocks with distinct event IDs, the eight-bit chart leaves 5.046 event, 0.846 direction and 0.719 voice bits unresolved. On the balanced return menu the native hard answer leaves 0 event, 0.345 direction, 0.850 voice and 0.895 opening bits, conditioning successively on the preceding variables. |
-| 2. I–MMSE | In the controlled scalar channel at $s=1$, native, reference and doubled dilation retain 0.0904, 0.1200 and 0.0611 direction bits. The two centered derivative checks in nats passed within $10^{-6}$ at 0.25, 1 and 2. This diagnoses a projection. It does not measure the capacity of the encoder. |
+| 2. I–MMSE | In the controlled scalar channel at $`s=1`$, native, reference and doubled dilation retain 0.0904, 0.1200 and 0.0611 direction bits. The two centered derivative checks in nats passed within $`10^{-6}`$ at 0.25, 1 and 2. This diagnoses a projection. It does not measure the capacity of the encoder. |
 | 3. Data processing | The query path carries 4.585 → 3.778 → 3.195 empirical semantic bits from vector to first ordered proposal to event. Restart after evidence. On 16 balanced eligible directions per block, passive text and vector preserve four bits, then native and two-frame decisions retain 3.924 and 3.913. Selected decisions retain 3.920 and 3.903. |
 | 4. Rényi occupancy | At precision 32 the mean inverse collision probabilities are 10.69 landmarks and 3.09 classes. At 64 these fall to 4.76 and 1.75. Positive local growth occurs on 3,318 then 3,067 of 3,456 queries. Nonconstant eight-form Walsh energy occupies 1.84 effective characters on average. |
 | 5. Bottleneck | A directed proposal costs 4.147 bits, retains 3.778 semantic bits and leaks 0.195 voice bits given meaning. Event-only costs 3.265, retains 3.195 and leaks 0.032. The loss reflects deliberate removal of order as well as retrieval error. |
@@ -1763,7 +1856,7 @@ For the matched Walsh audit, order the bits as direction, opening and voice, wit
 
 ### Weighting, uncertainty and the decision
 
-Let $w_{ed}$ count verified occurrences and $u_{ed}$ indicate both readers correct. Paid accuracy is $\sum wu/\sum w$, distinct paid accuracy uses $\mathbf{1}[w>0]$ and skipped accuracy uses $\mathbf{1}[w=0]$. Joint delivery per input is $\sum wu/(96n)$ over $n$ blocks. Silence contributes zero. For event success the denominator is $8n$. Resample the same whole blocks for both policies, recomputing each ratio of totals in 50,000 draws. The 95% percentile intervals in percentage points are −3.13 to +1.39 for pair gain, −0.405 to +0.087 for delivery gain and −6.90 to +2.97 on skipped directions.
+Let $`w_{ed}`$ count verified occurrences and $`u_{ed}`$ indicate both readers correct. Paid accuracy is $`\sum wu/\sum w`$, distinct paid accuracy uses $`\mathbf{1}[w>0]`$ and skipped accuracy uses $`\mathbf{1}[w=0]`$. Joint delivery per input is $`\sum wu/(96n)`$ over $`n`$ blocks. Silence contributes zero. For event success the denominator is $`8n`$. Resample the same whole blocks for both policies, recomputing each ratio of totals in 50,000 draws. The 95% percentile intervals in percentage points are −3.13 to +1.39 for pair gain, −0.405 to +0.087 for delivery gain and −6.90 to +2.97 on skipped directions.
 
 The primary lower bound fails the positive-gain requirement. Delivery and skipped point estimates both declined, with uncertainty spanning zero. Verification counts and packet safety held. The six transfer blocks tied on the primary comparison. Their zero observed paired difference is weak evidence with only two baseline failures. Keep the fixed rendering. A fresh test of grammar-dependent receiver choice is justified by the [reader contrasts](q47/REPORT.md).
 
@@ -1773,25 +1866,27 @@ The primary lower bound fails the positive-gain requirement. Delivery and skippe
 
 [Protocol](nearest/PROTOCOL.md) · [Paired results](nearest/results.json) · [Independent-panel comparison](nearest/comparison.json) · [Dataflow](DATAFLOW.md#nearest)
 
-For returned vector $x$ and neutral keys $k_{edv}$ indexed by unordered event, direction and voice, choose the closest individual key, then discard the voice index. The unit-vector identity
+For returned vector $`x`$ and neutral keys $`k_{edv}`$ indexed by unordered event, direction and voice, choose the closest individual key, then discard the voice index. The unit-vector identity
 
-$$
+```math
 \|\widehat x-\widehat k\|^2=2(1-\widehat x^\top\widehat k)
-$$
+```
 
-gives a separate numerical check. Cosine distance, squared unit-vector distance and the original maximum-over-voices implementation agreed on every answer. The smallest gap to a different ordered answer was $3.001\times10^{-6}$ in cosine distance. Reference heads were frozen. The readback had no access to the source, query, direction or grammar label.
+gives a separate numerical check. Cosine distance, squared unit-vector distance and the original maximum-over-voices implementation agreed on every answer. The smallest gap to a different ordered answer was $`3.001\times10^{-6}`$ in cosine distance. Reference heads were frozen. The readback had no access to the source, query, direction or grammar label.
 
 ### Conditional repair and harm
 
-Let $Z,N,P$ be nearest, native and two-frame answers to the same message, and let $Y$ denote the actual ordered event. Define $S=\mathbf1[N=P\ne Y]$, $C=\mathbf1[N=P=Y]$ and $K=\mathbf1[Z=Y]$. With equal weight per eligible direction the three relevant estimates are
+Let $`Z,N,P`$ be nearest, native and two-frame answers to the same message, and let $`Y`$ denote the actual ordered event. Define $`S=\mathbf1[N=P\ne Y]`$, $`C=\mathbf1[N=P=Y]`$ and $`K=\mathbf1[Z=Y]`$. With equal weight per eligible direction the three relevant estimates are
 
-$$
-\widehat a=\frac{\sum K}{1152}=\frac{1124}{1152},\qquad
-\widehat r=\frac{\sum SK}{\sum S}=\frac{46}{62},\qquad
+```math
+\begin{gathered}
+\widehat a=\frac{\sum K}{1152}=\frac{1124}{1152}, \\
+\widehat r=\frac{\sum SK}{\sum S}=\frac{46}{62}, \\
 \widehat h=\frac{\sum C(1-K)}{\sum C}=\frac{11}{1079}.
-$$
+\end{gathered}
+```
 
-Both heads were wrong together 62 times and agreed on the same wrong answer in all 62 cases. There were 11 disagreements. Nearest kept 1,068 joint hits, recovered 46 shared misses and answered ten disagreements correctly. Its mistakes partition as $11+16+1=28$. Each occurred on one direction of a different pair, giving $576-28=548$ fully correct pairs. No nearest answer crossed events and there were no complete swaps. With equal direction weights, the collapse identity gives $28/576=0.04861$ residual direction bits per event-conditioned observation.
+Both heads were wrong together 62 times and agreed on the same wrong answer in all 62 cases. There were 11 disagreements. Nearest kept 1,068 joint hits, recovered 46 shared misses and answered ten disagreements correctly. Its mistakes partition as $`11+16+1=28`$. Each occurred on one direction of a different pair, giving $`576-28=548`$ fully correct pairs. No nearest answer crossed events and there were no complete swaps. With equal direction weights, the collapse identity gives $`28/576=0.04861`$ residual direction bits per event-conditioned observation.
 
 | Paired contrast on 1,152 directions | Repairs | Harms | Net gain in percentage points | 95% block interval |
 |---|---:|---:|---:|---:|
@@ -1802,7 +1897,7 @@ Both heads were wrong together 62 times and agreed on the same wrong answer in a
 
 Draw 72 vocabulary blocks with replacement 50,000 times. Recompute ratios of sums for each draw, keeping paired readers, directions and paid repetitions together. The two practical checks use lower 2.5th percentiles. These criteria were chosen before fresh acquisition. They place one point of tolerance on accuracy and test majority recovery separately.
 
-- **Accuracy.** The estimate was 97.57% [96.44%, 98.52%]. Its lower endpoint fell short of $569/576-0.01=97.7847\%$. The study did not establish accuracy within that tolerance.
+- **Accuracy.** The estimate was 97.57% [96.44%, 98.52%]. Its lower endpoint fell short of $`569/576-0.01=97.7847\%`$. The study did not establish accuracy within that tolerance.
 - **Shared recovery.** The estimate was 74.19% [60.32%, 86.57%]. The lower endpoint exceeded 50%, with shared errors in 38 blocks against a minimum of ten. All draws had a defined denominator. Leaving out one block at a time gave 72.41–77.97%. The original 13/16 lies inside the fresh interval. The evidence supports recovery of a majority without establishing the exact historical fraction.
 
 The original point estimate also has sampling error. A separate exploratory resampling of the 36 historical and 72 fresh blocks independently gave fresh-minus-original changes of −1.22 points [−2.69, +0.35] for accuracy and −7.06 [−29.06, +16.67] for recovery. The frequency of shared errors rose by 2.60 points [+0.52, +4.69]. The fixed-target accuracy check failed, while the two-panel contrast remained inconclusive.
@@ -1822,32 +1917,34 @@ Holding the vectors fixed, the [bank restriction](nearest/bank_control.json) red
 
 These corrections govern the SSM reading of the earlier papers. The historical files, estimates and failed experiments remain reproducible. [Executable examples](../../../tools/rbf-field/q48_math.py) accompany the corrections.
 
-**S7, Papers I and III.** A minimum over forced edits need not improve on the current state. Cross each of $(1,0),(0,1),(0,0)$ with the multiset of third bits $1,1,0$, appending six ones to every row. All nine sections have equal weight. Population variances along the three nonconstant principal axes are $1/3,2/9,1/9$. The thresholded aggregate and ideal both project to $(0,1/3)$ up to signs on the first two centered PCs. The initial chord is zero. Either allowed addition makes it $1.056996$. With a frozen frame and $C(c)=\{c\}\cup\{c+e_j:c_j=0\}$ the inequality $d(c)-\min_{u\in C(c)}d(u)\ge0$ follows immediately, even on a full row. This agrees with [Lean's initialized minimum](../lean/CurvedCorpus.lean#L96-L116). Only a fixed sum of such objectives inherits linear composition. The joint MMD reduction has an additional $-2/n^2$ times the sum of the mixed kernel differences over unordered edited pairs.
+**S7, Papers I and III.** A minimum over forced edits need not improve on the current state. Cross each of $`(1,0),(0,1),(0,0)`$ with the multiset of third bits $`1,1,0`$, appending six ones to every row. All nine sections have equal weight. Population variances along the three nonconstant principal axes are $`1/3,2/9,1/9`$. The thresholded aggregate and ideal both project to $`(0,1/3)`$ up to signs on the first two centered PCs. The initial chord is zero. Either allowed addition makes it $`1.056996`$. With a frozen frame and $`C(c)=\{c\}\cup\{c+e_j:c_j=0\}`$ the inequality $`d(c)-\min_{u\in C(c)}d(u)\ge0`$ follows immediately, even on a full row. This agrees with [Lean's initialized minimum](../lean/CurvedCorpus.lean#L96-L116). Only a fixed sum of such objectives inherits linear composition. The joint MMD reduction has an additional $`-2/n^2`$ times the sum of the mixed kernel differences over unordered edited pairs.
 
 Q48 records this restricted move and the historical two-way bit toggle toward the chart-origin pole separately. The all-ones PCA code depends on sign conventions. Here it is a diagnostic target under the saved numerical frame. A closer chart point does not imply a better semantic decision.
 
-**S3–S6, Paper II.** For positive trace and rank $r$, $V_2\ge\min(1,2/r)\ge 2/D$ for $D\ge2$, since the two largest eigenvalues average at least the mean of the positive ones when $r\ge2$. Exact $V_2=1$ means rank at most two. A rounded 1.0000 does not certify rank. Centering also bounds $r\le n-1$. The proxy $2/V_2$ is a reparameterization. The participation ratio uses the whole spectrum.
+**S3–S6, Paper II.** For positive trace and rank $`r`$, $`V_2\ge\min(1,2/r)\ge 2/D`$ for $`D\ge2`$, since the two largest eigenvalues average at least the mean of the positive ones when $`r\ge2`$. Exact $`V_2=1`$ means rank at most two. A rounded 1.0000 does not certify rank. Centering also bounds $`r\le n-1`$. The proxy $`2/V_2`$ is a reparameterization. The participation ratio uses the whole spectrum.
 
-Appending standardized columns can raise $V_2$. Start with two independent correlation blocks of size two, both with off-diagonal 0.1. Append $(X_1-X_2)/\sqrt{1.8}$, orthogonal to the leading eigenspace. The positive eigenvalues change from $(1.1,1.1,0.9,0.9)$ to $(1.9,1.1,1.1,0.9)$, so $V_2$ rises from 0.55 to 0.60. The historical decline with nuisance columns was empirical.
+Appending standardized columns can raise $`V_2`$. Start with two independent correlation blocks of size two, both with off-diagonal 0.1. Append $`(X_1-X_2)/\sqrt{1.8}`$, orthogonal to the leading eigenspace. The positive eigenvalues change from $`(1.1,1.1,0.9,0.9)`$ to $`(1.9,1.1,1.1,0.9)`$, so $`V_2`$ rises from 0.55 to 0.60. The historical decline with nuisance columns was empirical.
 
-**S3, Paper IV.** For nested binary prefixes $N_d\le N_{d+1}\le2N_d$. A half-bit multiplies effective count by $\sqrt2$ and equal-cell mass by $1/\sqrt2$. Halving mass takes one bit. Continuous greedy packings can gain more than one bit per axis and need not be nested. Three separated points on one axis already give $\log_2 3$ bits. Subtracting two greedy lower bounds does not bound the difference in the true maxima. A lost certificate alone does not demonstrate an erased class.
+**S3, Paper IV.** For nested binary prefixes $`N_d\le N_{d+1}\le2N_d`$. A half-bit multiplies effective count by $`\sqrt2`$ and equal-cell mass by $`1/\sqrt2`$. Halving mass takes one bit. Continuous greedy packings can gain more than one bit per axis and need not be nested. Three separated points on one axis already give $`\log_2 3`$ bits. Subtracting two greedy lower bounds does not bound the difference in the true maxima. A lost certificate alone does not demonstrate an erased class.
 
-**S4 and S11, Paper V.** Use multiplicative scale $s$ here, or $s=e^u$ in the log-scale convention. For a unit pole $p$,
+**S4 and S11, Paper V.** Use multiplicative scale $`s`$ here, or $`s=e^u`$ in the log-scale convention. For a unit pole $`p`$,
 
-$$
-c_s(x)=\frac{2s}{1+p^\top x+s^2(1-p^\top x)},\qquad
+```math
+\begin{gathered}
+c_s(x)=\frac{2s}{1+p^\top x+s^2(1-p^\top x)}, \\
 1-L_s(x)^\top L_s(y)=c_s(x)c_s(y)(1-x^\top y).
-$$
+\end{gathered}
+```
 
-This exact finite-pair identity follows by dividing the stereographic distance at $s$ by its value at one. It extends continuously to coincident points. At a fixed query, nearest-key ranking only needs $c_s(y)$ times native cosine distance. Gibbs voting retains the query factor as a change of precision. Conservation of the total amount follows from normalizing each query and says nothing about calibration.
+This exact finite-pair identity follows by dividing the stereographic distance at $`s`$ by its value at one. It extends continuously to coincident points. At a fixed query, nearest-key ranking only needs $`c_s(y)`$ times native cosine distance. Gibbs voting retains the query factor as a change of precision. Conservation of the total amount follows from normalizing each query and says nothing about calibration.
 
-For $H_p=I-2pp^\top$, substitution gives $I_Q=H_p L_Q$. Since $H_p^\top H_p=I$, simultaneous reciprocal Gram scores are exactly dilation scores at $Q=s^2$. The equality persists through tensor powers and Walsh transforms of those scores. A one-sided comparison changes. The two-frame reader can gain from reweighting relative to native geometry. Its scores cannot distinguish reflection from plain dilation. Q48 checks all visible query–key entries and nearest winners. The five measured scales are $1,s,2s,Q,2Q$, separating the earlier information sweep and Q47 feature convention.
+For $`H_p=I-2pp^\top`$, substitution gives $`I_Q=H_p L_Q`$. Since $`H_p^\top H_p=I`$, simultaneous reciprocal Gram scores are exactly dilation scores at $`Q=s^2`$. The equality persists through tensor powers and Walsh transforms of those scores. A one-sided comparison changes. The two-frame reader can gain from reweighting relative to native geometry. Its scores cannot distinguish reflection from plain dilation. Q48 checks all visible query–key entries and nearest winners. The five measured scales are $`1,s,2s,Q,2Q`$, separating the earlier information sweep and Q47 feature convention.
 
 **S8.** The historical chain keeps eight-bit margins before inspecting a selected prefix. That preserves each included column total, but the prefix row sums can change. Q48 also samples on the prefix itself, fixing its margins, and reruns depth selection on each full draw. Four chains per setting use 192 trades per sweep, eight discarded sweeps and 32 retained sweeps each. These correlated draws describe a reference distribution. No independent permutation tail or mixing guarantee follows.
 
 ### A factorial design where word order can disagree
 
-Use bits $d,o,v,\ell$ for direction, opening, passive voice and actor mentioned last. In the earlier templates $\ell=v$ and first-name order was $d\oplus v$. Q48 balances all sixteen assignments. The name-order character $(-1)^{d+\ell}$ is orthogonal to $(-1)^{d+v}$ within each event. The [Hadamard calculation](../../../tools/rbf-field/q48_math.py) divides by 16. In the stored energy vector the indices for direction, voice, actor-last, name order and direction × voice are 8, 2, 1, 9 and 10. The controlled factors break the previous alias. They cannot remove every syntactic cue or establish causality inside the encoder.
+Use bits $`d,o,v,\ell`$ for direction, opening, passive voice and actor mentioned last. In the earlier templates $`\ell=v`$ and first-name order was $`d\oplus v`$. Q48 balances all sixteen assignments. The name-order character $`(-1)^{d+\ell}`$ is orthogonal to $`(-1)^{d+v}`$ within each event. The [Hadamard calculation](../../../tools/rbf-field/q48_math.py) divides by 16. In the stored energy vector the indices for direction, voice, actor-last, name order and direction × voice are 8, 2, 1, 9 and 10. The controlled factors break the previous alias. They cannot remove every syntactic cue or establish causality inside the encoder.
 
 The candidate fits one shared conditional logit over ten directed alternatives. It uses cosines for both voices, contrasts with the reverse, interactions with a learned voice contrast, historical signed scores and scalar reweighting. Predictions use one vector and the shuffled bank. Temperature and a similarity rejection threshold are calibrated on separate blocks. Access to the original words, the true voice or event identity is restricted to diagnostics. The policy always proposes the historical native winner.
 
@@ -1855,19 +1952,22 @@ The candidate fits one shared conditional logit over ten directed alternatives. 
 
 The [Q47 logits](q47/predict.json) are preserved as historical scores. Six of 864 eligible nondefault action forecasts violated disjointness. Their largest repair-plus-harm sum was 1.294996. For the 53 selected changes expected repairs and harms summed to 16.90 and 4.15 against four and six observed. Comparing separate marginal models also requires common conditioning features.
 
-For the new nearest receiver let $J_0$ be passive success and $J_1$ active success on the same directed return. This is a direction-level control. Q47's common rule used both directions and two heads. For shared, pre-purchase key features $F$, fit $p=P(J_0=1\mid F)$, $a=P(J_1=1\mid J_0=0,F)$ and $b=P(J_1=0\mid J_0=1,F)$. The default outcome is a training label only. Rows index default failure and success, columns index alternative failure and success.
+For the new nearest receiver let $`J_0`$ be passive success and $`J_1`$ active success on the same directed return. This is a direction-level control. Q47's common rule used both directions and two heads. For shared, pre-purchase key features $`F`$, fit $`p=P(J_0=1\mid F)`$, $`a=P(J_1=1\mid J_0=0,F)`$ and $`b=P(J_1=0\mid J_0=1,F)`$. The default outcome is a training label only. Rows index default failure and success, columns index alternative failure and success.
 
-$$
+```math
+\begin{gathered}
 P(J_0,J_1\mid F)=
 \begin{pmatrix}
 (1-p)(1-a)&(1-p)a\\
 pb&p(1-b)
-\end{pmatrix},\qquad G=(1-p)a-pb.
-$$
+\end{pmatrix}, \\
+G=(1-p)a-pb.
+\end{gathered}
+```
 
-Consequently $G=P(J_1=1\mid F)-p$, the four cells sum to one and repair plus harm is at most one. Use active only for $G>0.025$ in the secondary switch control. Compare with a direct ridge fit of $J_1-J_0$. Coherence does not ensure calibration. Development contained only five default misses and no repairs among 120 visible directions.
+Consequently $`G=P(J_1=1\mid F)-p`$, the four cells sum to one and repair plus harm is at most one. Use active only for $`G>0.025`$ in the secondary switch control. Compare with a direct ridge fit of $`J_1-J_0`$. Coherence does not ensure calibration. Development contained only five default misses and no repairs among 120 visible directions.
 
-For the primary paid queue use $P(\mathrm{yes}\mid x,F)\,p(F)$. This factorization approximates conditional readback given a positive reply using the forecast trained on the balanced visible menu. It assumes that geometry captures enough of the dependence. Only observed delivery tests the approximation. No label, source outcome or observed return is used in a purchase decision. In the audit arm the top 40 have inclusion probability one and every other input has probability $10/60$. The total from weighting observed successes by reciprocal inclusion estimates the all-check total under this same proposal and fixed source. It cannot identify new answers to different proposals.
+For the primary paid queue use $`P(\mathrm{yes}\mid x,F)\,p(F)`$. This factorization approximates conditional readback given a positive reply using the forecast trained on the balanced visible menu. It assumes that geometry captures enough of the dependence. Only observed delivery tests the approximation. No label, source outcome or observed return is used in a purchase decision. In the audit arm the top 40 have inclusion probability one and every other input has probability $`10/60`$. The total from weighting observed successes by reciprocal inclusion estimates the all-check total under this same proposal and fixed source. It cannot identify new answers to different proposals.
 
 ### S0–S15 measurements on the held-out blocks
 
@@ -1875,62 +1975,66 @@ The numeric [information file](q48/information.json) separates the pooled chart 
 
 The reference ladder was 1, 2, 4, 8, 14, 21, 28, 30, 31. The half-bit rule stopped at five. At that prefix the full-margin null averaged 31.00 cells and the prefix-margin null 31.21, versus 21 observed. Reselecting depth on full draws yielded six in 109 and seven in 19. The native top-two share was 0.26361 and the bit share 0.40794. The reference curve passed the latter gate and kept 327 of 1,728 role pairs separated, equal to the original two-PC chart count. Adding only missing bits toward projected coverage reduced distance on 3,379 rows and merged 16 pairs. The two-way origin rule improved 3,272 and merged 24. Neither restored a separation.
 
-The largest error in the reflection and scalar identities over 69,120 query–key comparisons was $2.34\times10^{-15}$ or less. The scalar winner matched the full dilation at $Q$ on every row. The [PyTorch replay](../../../tools/rbf-field/q48_torch.py) independently recovered scalar scores by dividing the dilated cosine distance by the query factor. Across all six readers the maximum absolute difference from the NumPy scores was below $1.28\times10^{-12}$, with no winner changes. Walsh mean squared norms were 0.050925 for opening, 0.002203 for voice, 0.001514 for first-name order, 0.000372 for directed role and 0.000263 for direction × voice. First-name order carries about 4.07 times the role energy here. Energy alone does not explain the reader's choice.
+The largest error in the reflection and scalar identities over 69,120 query–key comparisons was $`2.34\times10^{-15}`$ or less. The scalar winner matched the full dilation at $`Q`$ on every row. The [PyTorch replay](../../../tools/rbf-field/q48_torch.py) independently recovered scalar scores by dividing the dilated cosine distance by the query factor. Across all six readers the maximum absolute difference from the NumPy scores was below $`1.28\times10^{-12}`$, with no winner changes. Walsh mean squared norms were 0.050925 for opening, 0.002203 for voice, 0.001514 for first-name order, 0.000372 for directed role and 0.000263 for direction × voice. First-name order carries about 4.07 times the role energy here. Energy alone does not explain the reader's choice.
 
 | Information measurement | Q48 result and scope |
 |---|---|
 | 1. Conditional entropy | At native precision 32 the Gibbs chain gives 0.09783 event, 0.98823 direction given event and 0.75383 voice given directed event, totaling 1.83989 bits. Across all eight-bit test codes 0.94195 empirical direction bits remain conditional on event and code. |
-| 2. I–MMSE | At SNR 1, center the four projections for fixed opening and actor position and multiply by ten. Direction information in bits at $1,s,2s,Q,2Q$ is 0.01259, 0.01564, 0.00702, 0.00436, 0.00121. Normalizing each quartet to unit variance gives 0.26910–0.27126 bits. The two finite-difference derivative errors are below $10^{-6}$ in nats per SNR unit. The apparent scale advantage shrinks after matching variance. |
+| 2. I–MMSE | At SNR 1, center the four projections for fixed opening and actor position and multiply by ten. Direction information in bits at $`1,s,2s,Q,2Q`$ is 0.01259, 0.01564, 0.00702, 0.00436, 0.00121. Normalizing each quartet to unit variance gives 0.26910–0.27126 bits. The two finite-difference derivative errors are below $`10^{-6}`$ in nats per SNR unit. The apparent scale advantage shrinks after matching variance. |
 | 3. Processing | Native empirical directed information goes 3.32193 → 2.42796 → 2.32193 bits from visible vector to native first proposal to event. Restart after evidence. The balanced nearest passive path goes 3.32193 → 2.99971. A one-to-one reversal retains all bits while destroying every correct direction. |
-| 4. Rényi occupancy | At precision 32, mean collision-effective keys and events are 3.244 and 1.027 natively, 8.191 and 2.111 at $Q$. Mean effective counts use per-row probabilities before averaging. Event concentration can coexist with near-maximal direction uncertainty. |
+| 4. Rényi occupancy | At precision 32, mean collision-effective keys and events are 3.244 and 1.027 natively, 8.191 and 2.111 at $`Q`$. Mean effective counts use per-row probabilities before averaging. Event concentration can coexist with near-maximal direction uncertainty. |
 | 5. Bottleneck | Native proposals cost 2.75030 bits and keep 2.42796 semantic bits with 0.04462 conditional voice bits. Removing order costs 2.32193, keeps 2.32193 and leaves a full direction bit unresolved. Signed, native Gibbs and native signed log losses are 1.02957, 0.99865 and 1.75445 bits. Only the Q48 signed temperature used the calibration split. |
-| 6. Heat | Over precisions 8, 16, 32, 64, 128, native mean heat peaked at 16 while the best native Gibbs direction count occurred at 64. At $Q$ the corresponding grid points were 64 and 128. The heat curve describes sensitivity. It supplies no verified truth label. |
-| 7. Rate–distortion | For ten equiprobable visible directions, $q=2^{-b}$, $Z=1+q+8q^2$, $D=(q+16q^2)/Z$, $R=\log_2(10/Z)-bD$. Blahut–Arimoto matched 2.73550 bits at 0.11429 and 3.18163 bits at 0.01919. Balanced passive nearest distortion was 0.16111. This source reference assumes knowledge of the fact and excludes abstention, verification and packet traffic. |
+| 6. Heat | Over precisions 8, 16, 32, 64, 128, native mean heat peaked at 16 while the best native Gibbs direction count occurred at 64. At $`Q`$ the corresponding grid points were 64 and 128. The heat curve describes sensitivity. It supplies no verified truth label. |
+| 7. Rate–distortion | For ten equiprobable visible directions, $`q=2^{-b}`$, $`Z=1+q+8q^2`$, $`D=(q+16q^2)/Z`$, $`R=\log_2(10/Z)-bD`$. Blahut–Arimoto matched 2.73550 bits at 0.11429 and 3.18163 bits at 0.01919. Balanced passive nearest distortion was 0.16111. This source reference assumes knowledge of the fact and excludes abstention, verification and packet traffic. |
 
-The actual sender observes $X$ and seeks a hidden $Y$. For fixed history and bank, the indirect calculation would average the cost over the posterior, $\tilde d(x,a)=\sum_y P(y\mid x)d(y,a)$, and minimize $I(X;A)$ subject to the mean cost. The current exact-source benchmark does not identify that posterior. Repeated deliveries, the query budget, EV02 traffic and the possibility of withholding an answer must remain explicit.
+The actual sender observes $`X`$ and seeks a hidden $`Y`$. For fixed history and bank, the indirect calculation would average the cost over the posterior, $`\tilde d(x,a)=\sum_y P(y\mid x)d(y,a)`$, and minimize $`I(X;A)`$ subject to the mean cost. The current exact-source benchmark does not identify that posterior. Repeated deliveries, the query budget, EV02 traffic and the possibility of withholding an answer must remain explicit.
 
 ### Paired decision, uncertainty and bias
 
 Each of 36 test blocks contributes 40 receiver trials and 100 paid inputs. The predeclared receiver comparison requires a five-point gain and a strictly positive lower endpoint against **every** frozen comparator plus no point loss in any voice × actor-position cell against nearest. Paid delivery requires five additional correct per 100 and a positive lower endpoint against gap and uniform, with no unsupported output and a one-sided 95% upper bound of at most 10% on unsafe blocks. Marginal simulated power was 0.8567 for a five-point effect under Gaussian paired block differences with SD 0.09. This is a planning sensitivity for one contrast. Passing all gates can be less likely.
 
-Use 20,000 paired whole-block bootstrap draws, seed 4808 and central 97.5% intervals to split the two primary families. The main test is conjunctive within each family. Other contrasts are descriptive. With no unsafe blocks, the independent-block binomial upper endpoint $1-0.05^{1/36}$ is 7.98%. Treating repeated predicate menus as 12 independent units raises it to 22.09%. No population safety guarantee follows. Regrouping by menu gives [−1.04, +2.92] points for signed minus nearest and [0.00, +1.83] deliveries per 100 for expected minus gap. The held-out construction family and source design are fixed. Neither primary gate passed.
+Use 20,000 paired whole-block bootstrap draws, seed 4808 and central 97.5% intervals to split the two primary families. The main test is conjunctive within each family. Other contrasts are descriptive. With no unsafe blocks, the independent-block binomial upper endpoint $`1-0.05^{1/36}`$ is 7.98%. Treating repeated predicate menus as 12 independent units raises it to 22.09%. No population safety guarantee follows. Regrouping by menu gives [−1.04, +2.92] points for signed minus nearest and [0.00, +1.83] deliveries per 100 for expected minus gap. The held-out construction family and source design are fixed. Neither primary gate passed.
 
-A [retrospective diagnostic](q48/pairs.json) supplies the correct event and both opposing messages. With margins $m_+$ and $m_-$ measured in the same direction convention, write $A=(m_+-m_-)/2$ and $B=(m_++m_-)/2$. Both within-event winners are right when $A>|B|$. Enforcing one answer per direction gives the correct assignment when $A>0$. This subtracts common order bias, at the price of privileged pairing. Nearest achieved 993/1,440 under this assignment versus 363 independent joint hits. The 630 corrected collapses cannot be credited to a single-message policy. A future bias estimate must work without seeing the paired message or the true event.
+A [retrospective diagnostic](q48/pairs.json) supplies the correct event and both opposing messages. With margins $`m_+`$ and $`m_-`$ measured in the same direction convention, write $`A=(m_+-m_-)/2`$ and $`B=(m_++m_-)/2`$. Both within-event winners are right when $`A>|B|`$. Enforcing one answer per direction gives the correct assignment when $`A>0`$. This subtracts common order bias, at the price of privileged pairing. Nearest achieved 993/1,440 under this assignment versus 363 independent joint hits. The 630 corrected collapses cannot be credited to a single-message policy. A future bias estimate must work without seeing the paired message or the true event.
 
 <a id="order"></a>
 
 ## Q48 validation · Which part of a role contrast changes with mention order?
 
-Use the [frozen design](order/protocol.json) in the native 1,024-dimensional frame. For an event with two participants, hold opening and voice fixed. Let $a,b$ be the unit embeddings of the two opposite semantic directions with the actor mentioned first. Let $c,d$ be the corresponding embeddings with the actor last, keeping semantic direction in the same order. Define
+Use the [frozen design](order/protocol.json) in the native 1,024-dimensional frame. For an event with two participants, hold opening and voice fixed. Let $`a,b`$ be the unit embeddings of the two opposite semantic directions with the actor mentioned first. Let $`c,d`$ be the corresponding embeddings with the actor last, keeping semantic direction in the same order. Define
 
-$$
-f=a-b,\quad l=c-d,\quad C=\frac{f^\top l}{\lVert f\rVert\lVert l\rVert},\qquad
+```math
+\begin{gathered}
+f=a-b,\quad l=c-d,\quad C=\frac{f^\top l}{\lVert f\rVert\lVert l\rVert}, \\
 e=\frac{f+l}{2},\quad o=\frac{f-l}{2}.
-$$
+\end{gathered}
+```
 
-Swapping the two participants consistently negates both contrasts and preserves $C$. Reject zero contrasts. The sign of $C$ distinguishes an obtuse angle from an acute one. A point at infinity $[f:0]$ identifies $f$ and $-f$. The axis score $C^2$ likewise loses orientation, and only $C^2=1$ establishes exact parallelism in this frame. Negative alignment alone does not imply a 180-degree reversal.
+Swapping the two participants consistently negates both contrasts and preserves $`C`$. Reject zero contrasts. The sign of $`C`$ distinguishes an obtuse angle from an acute one. A point at infinity $`[f:0]`$ identifies $`f`$ and $`-f`$. The axis score $`C^2`$ likewise loses orientation, and only $`C^2=1`$ establishes exact parallelism in this frame. Negative alignment alone does not imply a 180-degree reversal.
 
-The two Walsh components $e,o$ are even and odd under exchanging mention order. Both start from a difference under semantic reversal. Thus $o$ measures an interaction between reversal and order. By the parallelogram identity,
+The two Walsh components $`e,o`$ are even and odd under exchanging mention order. Both start from a difference under semantic reversal. Thus $`o`$ measures an interaction between reversal and order. By the parallelogram identity,
 
-$$
+```math
+\begin{gathered}
 T_i=\lVert e_i\rVert^2+\lVert o_i\rVert^2
-=\tfrac12(\lVert f_i\rVert^2+\lVert l_i\rVert^2),\qquad
+=\tfrac12(\lVert f_i\rVert^2+\lVert l_i\rVert^2), \\
 \lVert e_i\rVert^2-\lVert o_i\rVert^2=f_i^\top l_i.
-$$
+\end{gathered}
+```
 
-The two endpoints are related. The count weights each comparison equally. The energy fraction weights by $T_i$, retaining contrast magnitudes after normalizing individual embeddings.
+The two endpoints are related. The count weights each comparison equally. The energy fraction weights by $`T_i`$, retaining contrast magnitudes after normalizing individual embeddings.
 
-$$
+```math
 \widehat p=\frac1n\sum_i \mathbf{1}\{f_i^\top l_i<0\},\qquad
 \widehat\rho=\frac{\sum_i\lVert o_i\rVert^2}{\sum_i T_i}
 =\frac12-\frac{\sum_i f_i^\top l_i}{2\sum_i T_i}.
-$$
+```
 
 Each negative dot product is exactly a case of greater odd than even energy. A high negative count can coexist with an energy fraction close to one half. These measurements share evidence. Neither measures the fraction of recognition errors caused by order.
 
-The [first calculation](../../../tools/rbf-field/order_audit.py) checks the contrast dot product against the four squared distances. The [independent check](../../../tools/rbf-field/order_check.py) reads participant names and grammatical roles from text, orients each pair alphabetically and computes $a^\top c+b^\top d-a^\top d-b^\top c$ and $T_i=2-a^\top b-c^\top d$ directly from the Gram entries.
+The [first calculation](../../../tools/rbf-field/order_audit.py) checks the contrast dot product against the four squared distances. The [independent check](../../../tools/rbf-field/order_check.py) reads participant names and grammatical roles from text, orients each pair alphabetically and computes $`a^\top c+b^\top d-a^\top d-b^\top c`$ and $`T_i=2-a^\top b-c^\top d`$ directly from the Gram entries.
 
-| Mention-order panel | Negative / 720 | Mean $C$ | Mean $C^2$ | Pooled odd share |
+| Mention-order panel | Negative / 720 | Mean $`C`$ | Mean $`C^2`$ | Pooled odd share |
 |---|---:|---:|---:|---:|
 | [Q48 replay](order/historical.json) | 690 | −0.4887 | 0.2987 | 73.14% |
 | [Fresh relative clauses](order/results.json) | 692 | −0.5232 | 0.3318 | 74.13% |
