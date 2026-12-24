@@ -96,10 +96,13 @@ class ReaderTests(unittest.TestCase):
         from group_bank import TEST
         from grounded import fingerprint
         from vector_codec import encode
+        from verified_packet import packet as ev01
+        from semantic_packet import pack as ev02
 
         raw = self.x[0].astype("<f4")
         call = lambda x: read(self.m, x[None], self.b, TEST[:5], "phase")
-        for packet in [raw.tobytes(), encode(raw[None])]:
+        empty = dict(source="unit", vector_sha256=fingerprint(raw), claims=[])
+        for packet in [raw.tobytes(), encode(raw[None]), ev01(raw), ev02(raw, empty)]:
             out = result(packet, experimental=call)
             self.assertTrue(out["abstained"])
             self.assertFalse(out["unverified_candidates"][0]["verified"])

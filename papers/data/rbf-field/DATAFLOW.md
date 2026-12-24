@@ -1,5 +1,7 @@
 # The five-paper data flow, start to finish
 
+[Signed products across the dataflow](#signed-products-across-the-dataflow) tests where orientation is lost and whether it survives a text round trip. [Evidence](phase/REPORT.md) · [Derivation](MATH.md#signed-products-and-semantic-direction)
+
 The unnumbered [group action study](#group-actions-across-the-dataflow) follows actor identity and voice from S0 through S15. See its [results](symmetry/REPORT.md) and [offline reader](../../../tools/rbf-field/GROUPS.md).
 
 Each stage below is a typed map with the paper that defines it, the repository code that implements it, and the production route that serves it (routes from [the point-map endpoint reference](../../../tools/point-map/ENDPOINTS.md) and `AGENT.md`). Live results are from [live-schema-2026-11-30.json](live-schema-2026-11-30.json) (S), [live-onto-explorer-2026-11-30.json](live-onto-explorer-2026-11-30.json) (O) and [live-schema-hierarchy-2026-11-30.json](live-schema-hierarchy-2026-11-30.json) (H). The RBF mathematics is in [RBF.md](RBF.md).
@@ -827,3 +829,23 @@ flowchart TD
 | S15 | Address pre-encoded receipts by exact emitted text. Encode unique dense outputs and reread with the fixed bank. Record switches, direct text support and return scores separately. | The return never feeds the fit, promotes a claim or changes the original decision. |
 
 On the shortlist, group-relative attention improves exact directed recognition from 49/96 to 71/96 against unrestricted attention. Averaging over voice gives 94/96. On the separate full combinations test, the same three scores are 41, 60 and 70. Nearest also reaches 70 and retains 70 after return, versus 66 for the average. The free-text paths produce zero complete supported events on the first panel. The missing-answer control always proposes a wrong candidate. The default reader continues to abstain without source evidence. No deployed route changed.
+
+## Signed products across the dataflow
+
+This unnumbered extension keeps the two existing panels and the evidence boundary. The primary reader uses two geometric frames. Its strongest first-pass control uses only the native frame. [Mathematics](MATH.md#signed-products-and-semantic-direction) · [Results and limitations](phase/REPORT.md) · [Replay](../../../tools/rbf-field/GROUPS.md#signed-products)
+
+| Stage | Computation | What the measurement can establish |
+|---|---|---|
+| S0–S1 | Verify [the pinned inputs](phase/INPUTS) and prompt order. Reuse 288 reference and 192 challenge BGE-M3 CLS rows, all 1,024 coordinates. | Only neutral training keys and their contextual variants fit parameters. Each query is read alone. |
+| S2–S3 | Fit the pole, median PCA cuts, prefix ladder and eight-bit address on the 96 neutral keys. | The reference ladder stops at five bits. Both challenges remain external to fitting. |
+| S4–S5 | Apply the original lens for comparison. Construct a reciprocal radial view of both the query and every key. Fit separate cuts for the reciprocal cube control. | The inverse applied twice restores the vector to within 5 × 10⁻¹⁵ in Euclidean norm. Text return has no such guarantee. |
+| S6–S8 | Replay the two-PC curve gate, best one-bit move and fixed-margin trades. Compare chart direction across actual voices. | These diagnostics use held quartets after the fact. They have no weight in a single-row decision. |
+| S9 | Recover all 256 point characters by signed products. Separately, compute raw, squared and fourth-power similarities before projecting four candidate forms onto characters. | Power after projection ties opposite addresses. Before projection, products can contribute to the signed role coefficient. |
+| S10–S11 | Sum landmark mass within each orbit, check unit total and record local growth. Fit directed scores with a shared content term and two role-odd terms. | Occupancy and growth are diagnostics. Only the declared frame, degree and character features enter the new fit. |
+| S12–S13 | Compare 24 or 180 directed candidates, marginalize voice and abstain on ties. Compare fits, fixed-weight changes and target removal. | Candidates are supplied hypotheses. With the target removed each continuous signed reader still makes 96 wrong offers on each panel. |
+| S14 | Emit a canonical active proposal through the existing reader. Keep bound evidence separate and check the archived free-decoder outputs directly. | Unsupported requests remain abstained. A trained candidate reader cannot supply facts missing from a decoder. |
+| S15 | Look up the embedding of the exact emitted text and reread once. Test four archived decoder paths separately. | Return scores never affect the initial decision. Float packet round trips changed zero primary decisions. |
+
+The [shortlist ledger](phase/short.json) and [full ledger](phase/full.json) precede the target join. Each row records direction, voice, a fallback after deleting the winning event and the return direction. The primary branch also saves texts, masses and all directed logits. The [native follow-up](phase/native.json) separates partial lifts from products. The tied cube control records which event removals would resolve a tie. The [audit](../../../tools/rbf-field/phase_audit.py) reconstructs truth from the original event lists and checks the previous baseline decisions.
+
+The combined reader scored 96 and 69 correct on the two 96-row panels. The native control scored 96 and 73, falling to 92 and 69 after re-embedding. Nearest retained 70 on the larger bank. The optional modes leave the default reader, endpoint behavior and numbered questions unchanged.

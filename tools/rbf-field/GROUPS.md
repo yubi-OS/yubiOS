@@ -58,3 +58,43 @@ python "$t/group_audit.py" --dir "$out" --write
 ```
 
 To rerun generation offline, point the dense and cross scripts at a scratch copy of the input archive and use a fresh output directory. Compare strings.json, slots.npy, permutation.json and cross-attention.json before reusing the cached output embeddings. The study reused 288 prior rows and requested 1,343 new rows (96 queries, 48 keys, 48 receipts, 173 unique baseline strings, 816 replication rows and 162 unique intervention strings). No training calls, labels or evidence went to the embedding service.
+
+## Signed products
+
+Use the same CPU environment and input archive as above. From the repository root, the following audit uses only tracked files through the first four Python commands. The final two commands check the archive, refit in temporary directories and compare the results to the ledgers.
+
+```bash
+set -euo pipefail
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+t=tools/rbf-field
+d=papers/data/rbf-field/phase
+w=work/group
+(cd "$d" && sha256sum -c SHA256SUMS)
+python "$t/test-group.py"
+python "$t/test-phase.py"
+python "$t/phase_audit.py"
+python "$t/phase_native.py"
+python "$t/phase_audit.py" --work "$w"
+python "$t/phase_native.py" --work "$w"
+```
+
+To reproduce the two prediction freezes and the subsequent outcome joins in a fresh directory, use the following sequence. Keep assertions enabled.
+
+```bash
+out=$(mktemp -d)
+python "$t/phase_freeze.py" "$w" "$out"
+python "$t/phase_audit.py" --dir "$out" --write
+python "$t/phase_native.py" --dir "$out" --freeze "$w"
+python "$t/phase_native.py" --dir "$out" --write
+```
+
+For a single row try the commands below. Modes phase (two frames), native (local products in the original frame) and anchor (independent voice axis, negative result) need the same training files as relative. Each accepts the existing manifest and evidence options. The default remains mean. An unverified proposal may coexist with abstention.
+
+```bash
+head -c 4096 "$w/held.f32" > work/query.f32
+python "$t/group_reader.py" work/query.f32 "$w" --mode phase
+python "$t/group_reader.py" work/query.f32 "$w" --mode native
+python "$t/group_reader.py" work/query.f32 "$w" --mode anchor
+```
+
+[Results](../../papers/data/rbf-field/phase/REPORT.md) · [Equations](../../papers/data/rbf-field/MATH.md#signed-products-and-semantic-direction)

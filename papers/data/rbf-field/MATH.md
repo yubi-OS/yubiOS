@@ -1,5 +1,7 @@
 # Mathematics of recognition · Q1–Q44
 
+[Signed products and semantic direction](#signed-products-and-semantic-direction) tests the information retained by Walsh signs, reciprocal frames and tensor lifts. [Results](phase/REPORT.md)
+
 See also [Group actions and semantic transport](#group-actions-and-semantic-transport) for the unnumbered study and its [measurements](symmetry/REPORT.md).
 
 This is a consolidated derivation of the mathematical advances in [DATAFLOW](DATAFLOW.md) and the [question audit](QUESTION-AUDIT.md). Each question pairs the operation with its test. The equations use consistent notation across experiments. The numerical results refer to the specific banks linked below. They are not universal constants. [Q25](calibration/REPORT.md) and [Q26](repair/REPORT.md) compare expected and realized gains. Extend this record with each new numbered question, including the derivation, conditions, empirical limits and replay links.
@@ -1384,3 +1386,62 @@ F=F_{64}F_{32}.
 $$
 
 Compare $F$ with reversed order and zero rotation. This two-step local model measures order sensitivity. It does not establish a finite-wavelength instability or identify a decoder cause. The only stability intervention in the fitted reader is scalar damping. [Trace](symmetry/trace.json) separates local eigenvalues, finite gain, channel alignment and actual emitted-text returns.
+
+## Signed products and semantic direction
+
+This [unnumbered experiment](phase/REPORT.md) tests when products of signed coefficients preserve who acted on whom under a change of grammatical voice. The [stage map](DATAFLOW.md#signed-products-across-the-dataflow) and [replay](../../../tools/rbf-field/GROUPS.md#signed-products) use the same two panels as the group study.
+
+The motivation comes from [Alpöge's account of the earlier quasi-RH route](https://x.com/__alpoge__/status/2127854463473815749), [Kontorovich quoting Sawin on coefficient extraction](https://x.com/alexkontorovich/status/2128635053496254732), [the Gauss sum products in Lemma 4.1](https://mathcommunity.github.io/oai-math-revised/papers/The-Quasi-Riemann-Hypothesis-October-5-2026/paper2.pdf), [Liu, Proposition 46.2](https://arxiv.org/pdf/2611.38136#page=627) and [Alpöge's note on iterated lifts](https://alpo.ge/remark.pdf). We adapt five ideas using finite real representations. The arithmetic Möbius function, Boolean inclusion-exclusion and radial inversion have different domains. No number-theoretic estimate, automorphy or theta-lift theorem is assumed here.
+
+### What squaring erases
+
+On the eight-bit chart, take $b_i\in\{-1,1\}$ and $\chi_S(b)=\prod_{i\in S}b_i$. Every point has $\chi_S^2=1$. Any two signs multiply by symmetric difference, so
+
+$$
+\chi_S=\chi_A\chi_{A\triangle S}.
+$$
+
+Use the first singleton for $A$ except when $S$ is that singleton, then use the second. Both factors stay nonconstant as functions. This recovers a missing sign from other **signed** columns. Powers alone cannot do it. The [cube check](../../../tools/rbf-field/phase_cube.py) verifies all 256 points and the full Hamming expansion from Q20 at $\rho=1/2$. Orbit-averaged key scores use the same two-voice rule as the cosine control. Exact reconstruction of the kernel cannot separate events given the same address.
+
+### Extracting a signed role coefficient
+
+Fix one query $x$ and four keys per event in order identity, voice, role, both. Let $s_{rv}$ be the similarity to the key with role edit $r$ and voice edit $v$. Define
+
+$$
+(M,R,V,J)=\tfrac14\sum_{r,v=0}^1s_{rv}
+\left(1,(-1)^r,(-1)^v,(-1)^{r+v}\right).
+$$
+
+These are projections onto the four characters of $C_2\times C_2$. Equivalently, the corresponding rank-one projectors on score vectors are $h_i h_i^\top/4$, where $h_i$ is a character column. The exact mixed difference
+
+$$
+4J=(s_{11}-s_{10})-(s_{01}-s_{00})
+$$
+
+is Möbius inversion on the Boolean lattice of two edits, with coefficient $(-1)^{|B|-|A|}$ for $A\subseteq B$. Additive single-edit effects cancel. Its sign depends on both edits. The local product
+
+$$
+P=\frac{VJ}{\sqrt{V^2+J^2+10^{-12}}}
+$$
+
+has character $V\cdot RV=R$. Swapping voice addresses negates both factors, while swapping roles negates only $J$. All four powers agree under either permutation. Directional readout uses $(M,R,P)$ or $(M,-R,-P)$. Removing both odd coordinates forces an exact tie. With $M$ and $R$ at unit weight, $M\pm R$ is precisely the two-voice mean. The phase here is a real sign. Reindexing a dictionary is an exact group action. Re-embedding a paraphrase is an empirical test.
+
+For the separate anchor control, center on the neutral reference mean and use the unit vector along the average active minus passive contrast. Write $g(z)$ for its centered projection. Replace $P$ by $\operatorname{sgn}(g(x))\operatorname{sgn}(V(g(k)))J$, where the second sign uses all four key projections. This still has the right character. The axis assigned the passive sign to every challenge query, exposing the failure of this simple grammar estimate outside the reference contexts.
+
+### Reciprocal frame and repeated lifts
+
+With fixed unit pole $p$, $h=p^\top x$ and radius $r^2=(1-h)/(1+h)$, choose $Q=1/\operatorname{mean}_{\rm ref}(r^2)$, the square of the previous lens scale. This $Q$ is a fitted real scale. The reciprocal map sends $r$ to $1/(Qr)$ and reflects $\log(\sqrt Q r)$ about zero. Preserving the tangent direction gives
+
+$$
+I_Q(x)=\frac{2Q(x-hp)+[Q^2(1-h)-(1+h)]p}{Q^2(1-h)+(1+h)}.
+$$
+
+The poles exchange, the fixed radius is $Q^{-1/2}$, and $I_Q^2=I$. This map differs from the inverse dilation $L_{-u}$. Apply it to both query and keys. Its numerical round trip and the return of an emitted sentence measure different phenomena.
+
+Within each frame start with the unit row and set $z_{d+1}=z_d\otimes z_d$. Therefore $s_d=\langle z_d(x),z_d(k)\rangle=s_0^{2^d}$ for $d=0,1,2$. Compute scalar kernels directly. Squaring **before** character extraction mixes signed channels, for example $R(s^2)=2(MR+VJ)$. Squaring **after** extraction gives $R(s)^2$, which has lost orientation. Tensor lifts add nonlinear features of existing observations. They supply no independent evidence.
+
+### Fit and decision
+
+Use neutral training keys against the two contextual training frames. Subtract the training mean only on $M$. Divide each channel by its training RMS after centering, floored at $10^{-8}$. Stack the two frames, three depths and three channels. Fit a shared 18-coefficient linear score for the two orientations by minimizing mean directed softmax negative log likelihood plus $0.001\lVert w\rVert^2$. A masked refit uses the same scaling and penalty. A deletion or sign flip at fixed weights tests reliance on a specific fitted channel. Equal voice logits marginalize to the directed softmax and the renderer uses active voice. The inherited mass-gap rule abstains at $10^{-10}$ or below.
+
+On the larger bank the local product at native depth two gained three correct decisions and lost one against a matched refit without the product. Its event-cluster interval for the difference includes zero. In the two-frame reader the product gained three and lost three. See [the matched comparisons](phase/native-results.json) before attributing a gain to any one operation.
