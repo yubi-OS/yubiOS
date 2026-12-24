@@ -17,6 +17,7 @@ do
   python $t/$study.py || exit 1
 done
 python $t/paired_training.py seeds work/seeds
+python $t/seed_receipts.py work/seeds
 python $t/paired_training.py blind work/flan
 ```
 
@@ -57,7 +58,7 @@ done
 python $t/subword_bridge.py work/flan work score
 ```
 
-For the separate scale run, embed work/glosses/*.txt with review_bank.py and fit with --corpus work/glosses. Use a separate scratch directory for each checkpoint and beam history. The trainer validates 50,000–500,000 distinct dense CLS pairs and excludes exact Schema.org texts. A neighboring training definition supplies a noisy previous hypothesis. Only caller-supplied sparse and token outputs activate the optional inputs. The model can copy approved spans verbatim. Claims in generated prose still require checking.
+For the measured lexical scale run, follow the next section. The optional full generative fit takes --corpus work/glosses after embedding the shards. Use a separate scratch directory for each checkpoint and beam history. The trainer validates 50,000–500,000 distinct dense CLS pairs and excludes exact Schema.org texts. A neighboring training definition supplies a noisy previous hypothesis. Only caller-supplied sparse and token outputs activate the optional inputs. The model can copy approved spans verbatim. Claims in generated prose still require checking.
 
 See [scope](../../papers/data/rbf-field/integration/PLAN.md) and [mathematical assumptions](../../papers/data/rbf-field/MATH.md).
 

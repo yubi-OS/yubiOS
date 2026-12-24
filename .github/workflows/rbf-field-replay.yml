@@ -424,7 +424,7 @@ jobs:
           /usr/bin/python3 tools/rbf-field/grounded-score.py replay
           /usr/bin/python3 tools/rbf-field/grounded-reverse.py replay
           /usr/bin/python3 tools/rbf-field/grounded-roles.py check
-      - name: Verify the Q41 role predictions, reversals and source-request policy
+      - name: Verify roles, formation, transport and integrated decision ledgers
         shell: bash
         run: |
           set -euo pipefail
@@ -433,7 +433,9 @@ jobs:
           (cd papers/data/rbf-field/transport && sha256sum -c SHA256SUMS)
           /usr/bin/python3 tools/rbf-field/test-formation.py
           /usr/bin/python3 tools/rbf-field/test-transport.py
+          (cd papers/data/rbf-field/integration && sha256sum -c SHA256SUMS)
           /usr/bin/python3 tools/rbf-field/test-integration.py
+          /usr/bin/python3 tools/rbf-field/integration_audit.py
           /usr/bin/python3 tools/rbf-field/test-relations.py
           /usr/bin/python3 tools/rbf-field/relation-score.py replay
           /usr/bin/python3 tools/rbf-field/relation-review.py "$RUNNER_TEMP/PR342-Q41-review.html"

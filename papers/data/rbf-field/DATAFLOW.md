@@ -766,7 +766,7 @@ The optional post-study retry reached 92/96 on those same fresh rows. The two so
 
 ## Integrated revision across S0–S15
 
-[Scope](integration/PLAN.md) · [Math](MATH.md#integrated-revision--geometry-to-readback) · [Replay](../../../tools/rbf-field/INTEGRATION.md)
+[Results](integration/REPORT.md) · [Scope](integration/PLAN.md) · [Math](MATH.md#integrated-revision--geometry-to-readback) · [Replay](../../../tools/rbf-field/INTEGRATION.md)
 
 1. Preserve the source, exact identifiers, roles and provenance alongside the embedding. Encode a dense bank losslessly for audit or use a declared grid and model identifier for transmission.
 2. Fit the reference pole, optional source correction, tangent whitening or supervised projection before evaluating placement. Keep class prior and reference count explicit. Expose concentration, normalized direction, novel mass and supported ancestors together. The unknown-depth path cannot read the held node or its edges.

@@ -1196,7 +1196,7 @@ A chart inverse requires the pole, power and coordinates. A curve needs the addr
 
 ## Integrated revision · geometry to readback
 
-Use the [protocol](integration/PLAN.md) and [implementation](../../../tools/rbf-field/INTEGRATION.md) for this separate comparison. Frozen historical operating points retain their original definitions.
+Use the [measured results](integration/REPORT.md), [protocol](integration/PLAN.md) and [implementation](../../../tools/rbf-field/INTEGRATION.md) for this separate comparison. Frozen historical operating points retain their original definitions.
 
 ### Geometry, priors and stopping
 
