@@ -11,7 +11,7 @@ from group_bank import data, TEST, sources
 from group_freeze import dense
 
 
-def chart(ref, x, stages):
+def chart(ref, x, stages, *, observe=None):
     r = ref - ref.mean(0)
     _, s, v = np.linalg.svd(r, full_matrices=False)
     cut = np.median(r @ v[:8].T, axis=0)
@@ -37,6 +37,8 @@ def chart(ref, x, stages):
             f[j, idx] = 1 - f[i, idx]
         assert all(f.sum(0) == b.sum(0)) and all(f.sum(1) == b.sum(1))
         null.append(ladder(f)[n])
+        if observe is not None:
+            observe("null", f[:, :n].copy())
 
     def score(y):
         return (y - b.mean(0)) / b.std(0)
@@ -62,6 +64,11 @@ def chart(ref, x, stages):
     best = options[np.arange(len(q)), distances.argmin(1)]
     gain = chord(q) - chord(best)
     assert gain.min() >= -1e-10
+    if observe is not None:
+        observe("reference", b[:, :n])
+        observe("bits", q)
+        observe("chart", sphere(q))
+        observe("atom", sphere(best))
     stages.update(bits=trace(q), chart=trace(sphere(q)), atom=trace(sphere(best)))
     ratio = float(ss[:2] @ ss[:2] / (ss @ ss))
     if ratio >= 0.4:
@@ -73,7 +80,10 @@ def chart(ref, x, stages):
 
         p = phi(b)
         C = np.linalg.solve(p.T @ p + 0.01 * np.eye(p.shape[1]), p.T @ sphere(b))
-        stages["curve"] = trace(phi(q) @ C)
+        curve = phi(q) @ C
+        stages["curve"] = trace(curve)
+        if observe is not None:
+            observe("curve", curve)
     return dict(
         prefix=ladder0,
         held=ladder(q),
