@@ -77,7 +77,7 @@ def kernel(x, ref):
     return np.exp((x @ x.T - 1) * 4 / np.median(pdist(x[ref], "sqeuclidean")))
 
 
-def known(K, paths, ref, test):
+def known(K, paths, ref, test, audit=None):
     tree = {}
     for i in ref:
         p = paths[i]
@@ -99,5 +99,7 @@ def known(K, paths, ref, test):
                     key=lambda name: K[i, choices[name][0]].sum() / choices[name][1],
                 )
             )
+        if audit is not None:
+            audit.append((pred, pred == paths[i][:-1]))
         hits += pred == paths[i][:-1]
     return int(hits)

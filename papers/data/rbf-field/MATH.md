@@ -1243,3 +1243,13 @@ For integer grid $q=\operatorname{round}(2^b x)$, a Givens step uses three shear
 The high-rate variance proxy is $(2D)^{-1}\sum_i\log_2[(\sigma_i^2+1)/(\lambda_i+1)]$ with variances in integer units before and after lifting. The floor matters when centered reference rank is at most 403. Report actual entropy-coded bytes plus the model separately. Preserve float bit patterns in a separate byte-plane stream. For lossy vectors, allocate by rank of between/within variance with an additional $\lceil\log_2 s\rceil$ bits. For unit references each log weight changes by at most $s\|\hat x-x\|$, so margins below twice this bound can be at risk. Changing the reference bank or fitting a new lens requires new bounds.
 
 For a text hypothesis with unit embedding $y$, the tangent correction is $(I-yy^\top)(x-y)=x-(x^\top y)y$. This is a projected chord, not the geodesic logarithm. Condition a frozen subword decoder on the six geometric measurements, $y$, the residual and the prior text. Retain the incumbent unless cosine improves and available role support does not decrease. Copy verified spans independently. A monotonically increasing similarity can still erase a proposition. Exact text, facts and independent role readback remain separate endpoints.
+
+### Accumulated response on the Q43 precision path
+
+At sampled precisions $s_i$ set $a_i=1-s_i/s_{i+1}$. The actual update and tangent map are
+
+$$y_{i+1}=(1-a_i)y_i+a_i m_i,\qquad B_i=(1-a_i)I+a_i s_i C_i,\qquad T=B_{L-1}\cdots B_0.$$
+
+This calculation follows the unnormalized empirical flow, with unit reference vectors and equal weight per reference. All centered covariances have range in the span of $r_i-r_0$. A thin QR basis $Q$ for the 403 differences reduces the ordered product to $Q^\top TQ$. On its orthogonal complement the product is scalar $s_0/s_L$, repeated 621 times. Include those values to obtain all 1,024 singular values. Extra directions in the QR completion are harmless. The inequality $\sigma_1(T)\le\prod_i\sigma_1(B_i)$ need not be tight because directions can rotate. Neither a positive local eigenvalue nor multiplying per-step maxima identifies the terminal gain. This derivative ends at the last continuous state, before renormalization, token selection or text return.
+
+For the ordered transform, factor the orthogonal DCT-II basis of the equally spaced log-precision samples into lifting steps. Elimination may change individual signs. Sum squared coefficients at indices 1–3 relative to total non-DC energy. Compare an identical transform after a random permutation of time. Check exact reconstruction of every fixed-grid trajectory. See [spectra and finite-difference errors](integration/accumulated.json).

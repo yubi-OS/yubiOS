@@ -177,7 +177,7 @@ class Persistent(nn.Module):
             h = layer.norm2(h + layer._ff_block(h))
         return h
 
-    def forward(self, x, ids, *, tail=False, evidence=None):
+    def forward(self, x, ids, *, tail=False, evidence=None, valid=None):
         mem = self.memory(x, evidence)
         n = ids.size(1)
         i = torch.arange(n)
@@ -199,10 +199,10 @@ class Persistent(nn.Module):
             h = h[:, n : n + (BLOCK if tail else n)]
         else:
             h = self.attend(clean, mem, causal)
-        return self.head(h), mem.mean(1)
+        return self.head(h if valid is None else h[valid]), mem.mean(1)
 
 
-def fit(work, name):
+def fit(work, name, resume=None):
     start = time.perf_counter()
     arm, native = name[0], name.endswith("n")
     path = work / (name + ".pt")
@@ -231,14 +231,22 @@ def fit(work, name):
     labels = torch.tensor(f.labels)
     lengths = torch.tensor([np.log1p(len(doc)) / 4 for doc in docs], dtype=torch.float32)
     opt = torch.optim.AdamW(model.parameters(), lr=0.002)
-    for epoch in range(50):
+    start_epoch = 0
+    if resume:
+        from fit_state import compact_loss, restart, snapshot
+        start_epoch = restart(resume, model, opt)
+    for epoch in range(start_epoch, 50):
         for b in torch.randperm(len(docs)).split(32):
             seq = ids[b, : int(ids[b].ne(0).sum(1).max())]
             t = seq[:, 1:]
-            logits, ctx = model(train[b], seq[:, :-1])
-            ce = F.cross_entropy(logits.flatten(0, 1), t.flatten(), weight=weights, ignore_index=0)
-            mask = t.ne(0)
-            pred = (logits.softmax(-1) * mask[:, :, None]).sum(1) / mask.sum(1)[:, None]
+            if resume:
+                logits, ctx = model(train[b], seq[:, :-1], valid=t.ne(0))
+                ce, pred = compact_loss(logits, t, weights)
+            else:
+                logits, ctx = model(train[b], seq[:, :-1])
+                ce = F.cross_entropy(logits.flatten(0, 1), t.flatten(), weight=weights, ignore_index=0)
+                mask = t.ne(0)
+                pred = (logits.softmax(-1) * mask[:, :, None]).sum(1) / mask.sum(1)[:, None]
             loss = (
                 ce
                 + 0.2 * F.cross_entropy(model.topic(ctx), labels[b])
@@ -250,6 +258,8 @@ def fit(work, name):
             loss.backward()
             nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             opt.step()
+        if resume:
+            snapshot(resume, epoch+1, model, opt)
         if epoch % 10 == 9:
             print(
                 name,

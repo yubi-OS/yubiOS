@@ -20,6 +20,57 @@ class Integration(unittest.TestCase):
         self.rng = np.random.default_rng(20261223)
         self.a = unit(self.rng.normal(size=(32, 16))).astype("<f4")
 
+    def test_sparse_loss_and_checkpoint(self):
+        from fit_state import compact_loss, snapshot, restart
+        import torch.nn.functional as F
+
+        targets = torch.tensor([[2, 1, 0, 0], [2, 2, 1, 0]])
+        weights = torch.tensor([1.0, 1.0, 2.0])
+        valid = targets.ne(0)
+        x = torch.randn(2, 4, 3, requires_grad=True)
+        dense = F.cross_entropy(
+            x.flatten(0, 1), targets.flatten(), weight=weights, ignore_index=0
+        )
+        probs = (x.softmax(-1) * valid[..., None]).sum(1) / valid.sum(1, keepdim=True)
+        ce, bag = compact_loss(x[valid], targets, weights)
+        torch.testing.assert_close(ce, dense)
+        torch.testing.assert_close(bag, probs)
+        g = torch.autograd.grad(dense + probs.square().sum(), x)[0]
+        torch.testing.assert_close(
+            g, torch.autograd.grad(ce + bag.square().sum(), x)[0]
+        )
+        model = torch.nn.Linear(2, 3)
+        opt = torch.optim.AdamW(model.parameters())
+        model(torch.ones(1, 2)).sum().backward()
+        opt.step()
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root) / "demo.state"
+            snapshot(path, 5, model, opt)
+            v = torch.rand(4)
+            w = model.weight.detach().clone()
+            model.reset_parameters()
+            self.assertEqual(restart(path, model, opt), 5)
+            torch.testing.assert_close(torch.rand(4), v)
+            torch.testing.assert_close(model.weight, w)
+
+    def test_path_gain(self):
+        from accumulated import travel, finite, ordered
+
+        R = self.a[:8].astype(float)
+        Q = np.linalg.qr((R[1:] - R[0]).T, mode="reduced")[0]
+        s = 2.0 ** np.arange(-1, 4, 0.5)
+        path, info = finite(
+            R, self.a[-1].astype(float), s, Q, unit(self.rng.normal(size=16))
+        )
+        _, T, _ = travel(R, self.a[-1].astype(float), s, np.eye(16))
+        spectrum = np.r_[
+            info["gains"], np.full(info["multiplicity"], info["orthogonalGain"])
+        ]
+        np.testing.assert_allclose(
+            np.sort(spectrum), np.linalg.svd(T, compute_uv=False)[::-1]
+        )
+        self.assertLessEqual(ordered(path, self.rng)["integerLow"], 1)
+
     def test_prior(self):
         H = np.eye(2)[[0, 1, 1]]
         np.testing.assert_allclose(softmax(log_reference_prior(H)) @ H, [0.5, 0.5])

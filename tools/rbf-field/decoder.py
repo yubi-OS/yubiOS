@@ -46,13 +46,13 @@ class Decoder(nn.Module):
         self.length = nn.Linear(WIDTH, 1)
         self.content = nn.Linear(WIDTH, count)
 
-    def forward(self, x, tokens):
+    def forward(self, x, tokens, valid=None):
         prefix = self.prefix(x).reshape(len(x), PREFIX, WIDTH)
         z = torch.cat((prefix, self.tokens(tokens)), dim=1)
         z = z + self.position(torch.arange(z.shape[1]))[None]
         mask = torch.ones(z.shape[1],z.shape[1],dtype=torch.bool).triu(1)
         h = self.transformer(z, mask=mask)
-        return self.head(h[:, PREFIX:]), h[:, PREFIX-1]
+        return self.head(h[:, PREFIX:] if valid is None else h[:, PREFIX:][valid]), h[:, PREFIX-1]
 
 
 def generate(model, cond, vocab):
@@ -116,10 +116,10 @@ def input_basis(reference_residuals, coordinates):
     return basis / (reference_residuals @ basis).std(0)
 
 
-def experiment(x, rows, checkpoint="decoder-checkpoint.pt", *, seed=SEED, native=False, all_direct=False, token_limit=LIMIT, chart_coordinates=None, coordinates=WIDTH):
+def experiment(x, rows, checkpoint="decoder-checkpoint.pt", *, seed=SEED, native=False, all_direct=False, token_limit=LIMIT, chart_coordinates=None, coordinates=WIDTH, resume=None):
     if not 4 <= token_limit <= 1024:
         raise ValueError("token_limit must be from 4 through 1024")
-    torch.set_num_threads(2)
+    torch.set_num_threads(1 if resume else 2)
     torch.manual_seed(seed)
     ref=np.array([i for i,r in enumerate(rows) if r["split"]=="reference"])
     field=np.array([i for i,r in enumerate(rows) if r["split"]=="field"])
@@ -187,16 +187,24 @@ def experiment(x, rows, checkpoint="decoder-checkpoint.pt", *, seed=SEED, native
     ids,bag,train=map(torch.from_numpy,(ids,bag,train))
     model=Decoder(len(vocab),len(topics),token_limit,train.shape[1])
     opt=torch.optim.AdamW(model.parameters(),lr=.002)
-    for epoch in range(50):
+    start_epoch = 0
+    if resume:
+        from fit_state import compact_loss, restart, snapshot
+        start_epoch = restart(resume, model, opt)
+    for epoch in range(start_epoch, 50):
         for batch in torch.randperm(len(ref)).split(32):
             sequence = ids[batch]
             if token_limit > LIMIT:
                 sequence = sequence[:, :int(sequence.ne(0).sum(dim=1).max())]
             t=sequence[:,1:]
-            logits,ctx=model(train[batch],sequence[:,:-1])
-            ce=F.cross_entropy(logits.flatten(0,1),t.flatten(),weight=weights,ignore_index=0)
-            mask=t.ne(0)
-            pred_bag=(logits.softmax(-1)*mask[:,:,None]).sum(1)/mask.sum(1)[:,None]
+            if resume:
+                logits,ctx=model(train[batch],sequence[:,:-1],valid=t.ne(0))
+                ce,pred_bag=compact_loss(logits,t,weights)
+            else:
+                logits,ctx=model(train[batch],sequence[:,:-1])
+                ce=F.cross_entropy(logits.flatten(0,1),t.flatten(),weight=weights,ignore_index=0)
+                mask=t.ne(0)
+                pred_bag=(logits.softmax(-1)*mask[:,:,None]).sum(1)/mask.sum(1)[:,None]
             alignment=1-F.cosine_similarity(pred_bag@semantic,train[batch]).mean()
             loss=(ce+.2*F.cross_entropy(model.topic(ctx),labels[batch])
                   +.1*F.mse_loss(model.length(ctx).squeeze(1),lengths[batch])
@@ -206,6 +214,8 @@ def experiment(x, rows, checkpoint="decoder-checkpoint.pt", *, seed=SEED, native
             loss.backward()
             nn.utils.clip_grad_norm_(model.parameters(),1.)
             opt.step()
+        if resume:
+            snapshot(resume, epoch+1, model, opt)
     if checkpoint:
         torch.save(dict(coordinates=str(coordinates),token_limit=token_limit,model=model.state_dict(),vocab=vocab,topics=topics,
                         pole=torch.tensor(pole),power=float(power),center=torch.tensor(center),

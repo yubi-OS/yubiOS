@@ -18,6 +18,7 @@ const fit={q33:load('allocation/'+split+'.json').fit.full,
   q34:load('contrast/'+split+'-fit.json').full,w:load('attainment/'+split+'-fit.json').w}
 const truth=load('repair/occupations.json').rows
 const scores=[]
+const baseline={}
 for(const path of paths) {
   const b=readFileSync(path)
   if(b.length!==4096*ids.length) throw Error('wrong evaluation width')
@@ -25,12 +26,17 @@ for(const path of paths) {
     const v=Float32Array.from({length:1024},(_,j)=>b.readFloatLE(4096*i+4*j))
     return {...query(v),context:ctx(v)}
   })
-  const count=trace=>{
+  const count=(key,trace)=>{
     if(trace.length!==705) throw Error('wrong budget')
     const y=items.map(x=>winner(x.p))
     for (const [i,,a] of trace) y[i]=a
-    return ids.filter((k,i)=>model.classes[y[i]]===truth[k][0].slice(0,2)).length
+    baseline[key] ??= y.slice()
+    const accepted=i=>model.classes[y[i]]===truth[ids[i]][0].slice(0,2)
+    const was=i=>model.classes[baseline[key][i]]===truth[ids[i]][0].slice(0,2)
+    const total=f=>ids.filter((_,i)=>f(i)).length
+    return {[key]:total(accepted),[key+'Changed']:total(i=>y[i]!==baseline[key][i]),
+      [key+'Lost']:total(i=>was(i)&&!accepted(i)),[key+'Fixed']:total(i=>!was(i)&&accepted(i))}
   }
-  scores.push({q33:count(allocate(items,fit.q33,answer)),q35:count(attain(items,fit,answer))})
+  scores.push({...count('q33',allocate(items,fit.q33,answer)),...count('q35',attain(items,fit,answer))})
 }
 console.log(JSON.stringify(scores))

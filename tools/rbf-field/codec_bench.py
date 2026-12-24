@@ -52,10 +52,23 @@ def variants(x, ref, held, labels):
 def run():
     rows, x, ref, h = c.bank()
     paths = get("live-schema-readout.json")["readout"]["paths"]
+    baseline = None
     for schema, info, z in variants(x, ref, h, [rows[i]["family"] for i in ref]):
         v = x.astype(float)
         v[h] = z
-        info["q6"] = known(kernel(chart(unit(v), ref), ref), paths, ref, h)
+        audit = []
+        info["q6"] = known(kernel(chart(unit(v), ref), ref), paths, ref, h, audit)
+        if baseline is None:
+            baseline = audit
+        info["q6Changed"] = sum(
+            a[0] != b[0] for a, b in zip(baseline, audit, strict=True)
+        )
+        info["q6Lost"] = sum(
+            a[1] and not b[1] for a, b in zip(baseline, audit, strict=True)
+        )
+        info["q6Fixed"] = sum(
+            not a[1] and b[1] for a, b in zip(baseline, audit, strict=True)
+        )
     result = {"schema": schema}
     for rev in [False, True]:
         x, codes, _, ref, h = occupations(rev)

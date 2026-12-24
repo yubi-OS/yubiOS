@@ -9,7 +9,6 @@ from scipy.stats import t
 from integration_data import get, save, c
 from grounded import Grounded, expand
 from decoder import experiment
-from transport_free import archived
 
 SEEDS = [34210, 34211, 34212]
 ARMS = ["A", "C", "D", "E"]
@@ -25,19 +24,21 @@ def train(dest, seed):
         print(seed, arm, flush=True)
         if seed == SEEDS[0]:
             continue
+        resume = dest / (arm + ".state")
         if arm == "A":
             outputs = experiment(
                 x,
                 rows,
                 checkpoint=None,
                 seed=seed,
+                resume=resume,
                 all_direct=True,
                 token_limit=256,
                 coordinates="ambient",
             )
             (dest / "A.json").write_text(json.dumps([r["text"] for r in outputs]))
         else:
-            c.fit(dest, arm)
+            c.fit(dest, arm, resume=resume)
     root = c.ARCHIVE if seed == SEEDS[0] else dest
     scores = {}
     answers = {}
