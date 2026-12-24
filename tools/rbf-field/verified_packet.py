@@ -127,7 +127,17 @@ def evaluate(root):
             lambda ss: [table[s] for s in ss],
             role=lambda s: float(recognize(s) == (a, v, b)),
         )
-        protected += keep[0] == t
+        assert keep and keep[0] == t
+        for order in ([rev, t], [t, rev], [rev]):
+            check = improve(
+                None,
+                order,
+                table[rev],
+                lambda ss: [table[s] for s in ss],
+                role=lambda s: float(recognize(s) == (a, v, b)),
+            )
+            assert (check[0] if check else None) == (t if t in order else None)
+        protected += 1
     save(
         "verified.json",
         dict(

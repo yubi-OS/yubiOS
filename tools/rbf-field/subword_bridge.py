@@ -19,22 +19,31 @@ def protected(s, slots):
     return " ".join([*slots, s]).strip()
 
 
-def improve(old, candidates, target, embed, role=lambda s: 0.0):
-    unique = list(dict.fromkeys(candidates))
+def improve(old, candidates, target, embed, role=None, *, minimum=None):
+    """Prefer best admissible cosine. An incumbent is passed explicitly.
+    Without an incumbent a supplied role constraint must have positive support.
+    No candidate may reduce incumbent support. Ties use the lexical order.
+    """
+    unique = sorted(set(candidates))
     if not unique:
         return old
     z = unit(np.asarray(embed(unique), float))
     if z.shape != (len(unique), len(target)):
         raise ValueError("encoder shape")
-    best = old
+    eligible = []
     for text, v in zip(unique, z, strict=True):
         cosine = float(target @ v)
-        score = float(role(text))
-        if not np.isfinite(score):
-            raise ValueError("role score")
-        if best is None or (cosine > best[2] + 1e-8 and score >= best[3]):
-            best = text, v, cosine, score
-    return best
+        score = 0.0 if role is None else float(role(text))
+        if not np.isfinite([cosine, score]).all():
+            raise ValueError("nonfinite candidate")
+        if minimum is not None and score < minimum:
+            continue
+        if role is not None and minimum is None and old is None and score <= 0:
+            continue
+        if old is not None and (cosine <= old[2] + 1e-8 or score < old[3]):
+            continue
+        eligible.append((text, v, cosine, score))
+    return max(eligible, key=lambda row: (row[2], row[3]), default=old)
 
 
 class Bridge(nn.Module):
@@ -176,7 +185,7 @@ class Corrector:
             if t.strip()
         ]
 
-    def decode(self, x, embed, slots=(), role=lambda s: 0.0, rounds=3, **optional):
+    def decode(self, x, embed, slots=(), role=None, rounds=3, **optional):
         if not 3 <= rounds <= 5:
             raise ValueError("3 to 5 corrections")
         x = unit(x)
