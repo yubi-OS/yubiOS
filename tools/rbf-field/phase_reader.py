@@ -5,7 +5,8 @@ from scipy.optimize import minimize
 from scipy.special import logsumexp, softmax
 
 from group_math import unit
-from phase_math import channels, power
+from phase_math import channels, power, characters
+from group_math import H
 
 # Shape of the descriptor tail: frame, tensor depth, channel.
 SHAPE = (2, 3, 3)
@@ -49,6 +50,14 @@ def features(x, bank, pole, Q):
     return np.stack(blocks, axis=-3)
 
 
+def native_mask(depth, product):
+    keep = np.zeros(SHAPE, bool)
+    if depth not in (0, 1, 2):
+        raise ValueError("depth")
+    keep[0, : depth + 1, : 3 if product else 2] = True
+    return keep
+
+
 def mask(mode):
     keep = np.ones(SHAPE, bool)
     if mode == "native":
@@ -68,8 +77,7 @@ def mask(mode):
     return keep
 
 
-def fit(z, target, mode):
-    keep = mask(mode)
+def fit(z, target, keep):
     f = z[..., keep]
     n = len(f)
     flat = f.reshape(n, -1, f.shape[-1])
@@ -114,7 +122,7 @@ class PhaseReader:
         design = self.design(a)
         targets = np.tile(np.arange(2 * len(keys)).repeat(2), len(train) - 1)
         self.weights = {
-            k: fit(design, targets, k) for k in (FITS if all_fits else ("phase",))
+            k: fit(design, targets, mask(k)) for k in (FITS if all_fits else ("phase",))
         }
 
     def design(self, a):
@@ -138,3 +146,58 @@ class PhaseReader:
         directions = np.einsum("nedijk,ijk->ned", z, w)
         # Same logit for both voices. Render the canonical active proposal.
         return np.repeat(directions, 2, axis=-1)
+
+
+class NativeReader(PhaseReader):
+    """Exploratory native-frame controls, including an independent voice axis."""
+
+    def __init__(self, train, kind="anchor", depth=2):
+        if kind not in ("role", "local", "anchor"):
+            raise ValueError(kind)
+        self.kind = kind
+        train = unit(np.asarray(train, float))
+        keys = train[0]
+        self.origin = keys.mean((0, 1))
+        self.axis = unit((keys * H[None, :, 2, None]).mean((0, 1)))
+        self.pole = unit(self.origin)
+        self.Q = 1.0
+        q = train[1:].reshape(-1, 1024)
+        a = self.values(q, keys)
+        self.center = np.zeros(SHAPE)
+        self.center[..., 0] = a[..., 0].mean((0, 1))
+        self.scale = np.maximum(
+            np.sqrt(np.mean((a - self.center) ** 2, axis=(0, 1))), 1e-8
+        )
+        targets = np.tile(np.arange(2 * len(keys)).repeat(2), len(train) - 1)
+        self.weights = {
+            kind: fit(self.design(a), targets, native_mask(depth, kind != "role"))
+        }
+
+    def voice(self, x):
+        return (unit(x) - self.origin) @ self.axis
+
+    def values(self, x, bank):
+        s = next(orbit(x, bank, self.pole, self.Q))
+        a = np.zeros((*s.shape[:2], *SHAPE))
+        if self.kind == "anchor":
+            sign = np.sign(self.voice(x))[:, None] * np.sign(
+                characters(self.voice(bank))[:, 2]
+            )
+        for i in range(3):
+            z = channels(s)
+            if self.kind == "anchor":
+                z[..., 2] = sign * characters(s)[..., 3]
+            a[..., 0, i, :] = z
+            s = s * s
+        return a
+
+    def describe(self, x, bank):
+        return self.design(self.values(x, bank))
+
+    def logits(self, x, bank, mode="anchor", design=None):
+        if mode == "reverseAnchor" and self.kind == "anchor":
+            z = self.describe(x, bank) if design is None else design
+            return super().logits(x, bank, "anchor", z * [1, 1, -1])
+        if mode != self.kind:
+            raise ValueError("wrong native fit")
+        return super().logits(x, bank, mode, design)
