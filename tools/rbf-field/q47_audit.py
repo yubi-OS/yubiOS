@@ -139,10 +139,10 @@ def summarize(rows):
     def arr(k):
         return np.array([r[k] for r in rows])
 
-    def ratio(x, y, w):
+    def ratio(x, y, w, denominator=None):
         # Whole-block sufficient counts. Never average unequal block ratios.
         a = ((x.astype(int) - y) * w).reshape(n, -1).sum(1)
-        b = w.reshape(n, -1).sum(1)
+        b = w.reshape(n, -1).sum(1) if denominator is None else np.full(n, denominator)
         den = b[draws].sum(1)
         keep = den > 0
         ci = (
@@ -183,7 +183,11 @@ def summarize(rows):
                 joint={m: (x * w).sum() for m, x in ok.items() if m != "oracle"},
                 **ratio(ok["selected"], ok["passive"], w)
             )
-        delivery = ratio(ok["selected"] * c, ok["passive"] * c, np.full_like(c, 6))
+        delivery = ratio(ok["selected"], ok["passive"], c, 96)
+        paidJoint = strata["paid"]["joint"]
+        assert np.isclose(
+            delivery["gain"], (paidJoint["selected"] - paidJoint["passive"]) / (96 * n)
+        )
         coverage = (c > 0).sum(2)
         arms[mode] = dict(
             strata=strata,
@@ -211,6 +215,7 @@ def summarize(rows):
     same = arr("same")
     joint = arr("hits")[:, :2].all(1)
     wrong = same[..., 0]
+    fixedWeights = np.stack([r["arms"]["fixed"]["count"] for r in rows])
     readers = {}
     for j, name in enumerate(rows[0]["readers"]):
         hit = arr("hits")[:, j]
@@ -219,6 +224,15 @@ def summarize(rows):
             other=arr("other")[:, j].sum((0, 1, 2)),
             collapse=arr("collapsed")[:, j].sum((0, 1)),
             swap=arr("swapped")[:, j].sum((0, 1)),
+            passivePair=hit[..., 0].all(2).sum(),
+            passivePaid=(hit[..., 0] * fixedWeights).sum(),
+            passiveSkipped=(hit[..., 0] & (fixedWeights == 0)).sum(),
+            vsNative=ratio(
+                hit[..., 0], arr("hits")[:, 0, ..., 0], np.ones_like(fixedWeights)
+            ),
+            vsPhase=ratio(
+                hit[..., 0], arr("hits")[:, 1, ..., 0], np.ones_like(fixedWeights)
+            ),
             repairsShared=(hit[..., 0] & wrong).sum(),
             breaksJoint=(~hit[..., 0] & joint[..., 0]).sum(),
         )

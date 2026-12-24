@@ -1,0 +1,2704 @@
+{
+  "primary": {
+    "blocks": 36,
+    "events": 288,
+    "firstExactEvent": [
+      2436,
+      2880
+    ],
+    "counts": {
+      "passive": {
+        "correct": 257,
+        "repair": 0,
+        "harm": 0,
+        "gain": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "undefined": 0
+      },
+      "active": {
+        "correct": 184,
+        "repair": 10,
+        "harm": 83,
+        "gain": -0.253472222,
+        "ci": [
+          -0.336805556,
+          -0.173611111
+        ],
+        "undefined": 0
+      },
+      "clausePassive": {
+        "correct": 249,
+        "repair": 15,
+        "harm": 23,
+        "gain": -0.027777778,
+        "ci": [
+          -0.072916667,
+          0.017361111
+        ],
+        "undefined": 0
+      },
+      "clauseActive": {
+        "correct": 173,
+        "repair": 12,
+        "harm": 96,
+        "gain": -0.291666667,
+        "ci": [
+          -0.395833333,
+          -0.1875
+        ],
+        "undefined": 0
+      },
+      "bestFixed": {
+        "correct": 257,
+        "repair": 0,
+        "harm": 0,
+        "gain": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "undefined": 0
+      },
+      "margin": {
+        "correct": 258,
+        "repair": 1,
+        "harm": 0,
+        "gain": 0.003472222,
+        "ci": [
+          0.0,
+          0.010416667
+        ],
+        "undefined": 0
+      },
+      "geometry": {
+        "correct": 257,
+        "repair": 4,
+        "harm": 4,
+        "gain": 0.0,
+        "ci": [
+          -0.024305556,
+          0.024305556
+        ],
+        "undefined": 0
+      },
+      "delta": {
+        "correct": 254,
+        "repair": 8,
+        "harm": 11,
+        "gain": -0.010416667,
+        "ci": [
+          -0.03125,
+          0.010416667
+        ],
+        "undefined": 0
+      },
+      "full": {
+        "correct": 258,
+        "repair": 5,
+        "harm": 4,
+        "gain": 0.003472222,
+        "ci": [
+          -0.017361111,
+          0.024305556
+        ],
+        "undefined": 0
+      },
+      "rho": {
+        "correct": 257,
+        "repair": 5,
+        "harm": 5,
+        "gain": 0.0,
+        "ci": [
+          -0.017361111,
+          0.020833333
+        ],
+        "undefined": 0
+      },
+      "selected": {
+        "correct": 255,
+        "repair": 4,
+        "harm": 6,
+        "gain": -0.006944444,
+        "ci": [
+          -0.03125,
+          0.013888889
+        ],
+        "undefined": 0
+      },
+      "shuffle": {
+        "correct": 251,
+        "repair": 1,
+        "harm": 7,
+        "gain": -0.020833333,
+        "ci": [
+          -0.041666667,
+          -0.003472222
+        ],
+        "undefined": 0
+      },
+      "q46": {
+        "correct": 254,
+        "repair": 6,
+        "harm": 9,
+        "gain": -0.010416667,
+        "ci": [
+          -0.041666667,
+          0.017361111
+        ],
+        "undefined": 0
+      },
+      "oracle": {
+        "correct": 278,
+        "repair": 21,
+        "harm": 0,
+        "gain": 0.072916667,
+        "ci": [
+          0.041666667,
+          0.107638889
+        ],
+        "undefined": 0
+      },
+      "directionOracle": {
+        "correct": 278,
+        "repair": 21,
+        "harm": 0,
+        "gain": 0.072916667,
+        "ci": [
+          0.041666667,
+          0.107638889
+        ],
+        "undefined": 0
+      }
+    },
+    "gapClosed": -0.095238095,
+    "ruleCounts": [
+      235,
+      3,
+      0,
+      50
+    ],
+    "arms": {
+      "fixed": {
+        "strata": {
+          "paid": {
+            "total": 1251,
+            "sameWrong": 8,
+            "joint": {
+              "passive": 1239,
+              "active": 1120,
+              "clausePassive": 1210,
+              "clauseActive": 1088,
+              "bestFixed": 1239,
+              "margin": 1240,
+              "geometry": 1233,
+              "delta": 1225,
+              "full": 1236,
+              "rho": 1236,
+              "selected": 1235,
+              "shuffle": 1223,
+              "q46": 1226,
+              "directionOracle": 1246
+            },
+            "gain": -0.003197442,
+            "ci": [
+              -0.01110252,
+              0.002442997
+            ],
+            "undefined": 0
+          },
+          "distinct": {
+            "total": 487,
+            "sameWrong": 5,
+            "joint": {
+              "passive": 479,
+              "active": 412,
+              "clausePassive": 465,
+              "clauseActive": 397,
+              "bestFixed": 479,
+              "margin": 480,
+              "geometry": 476,
+              "delta": 473,
+              "full": 478,
+              "rho": 478,
+              "selected": 478,
+              "shuffle": 472,
+              "q46": 474,
+              "directionOracle": 484
+            },
+            "gain": -0.002053388,
+            "ci": [
+              -0.014315662,
+              0.008032129
+            ],
+            "undefined": 0
+          },
+          "skipped": {
+            "total": 89,
+            "sameWrong": 11,
+            "joint": {
+              "passive": 66,
+              "active": 52,
+              "clausePassive": 72,
+              "clauseActive": 50,
+              "bestFixed": 66,
+              "margin": 66,
+              "geometry": 69,
+              "delta": 68,
+              "full": 68,
+              "rho": 67,
+              "selected": 65,
+              "shuffle": 67,
+              "q46": 65,
+              "directionOracle": 82
+            },
+            "gain": -0.011235955,
+            "ci": [
+              -0.068965517,
+              0.02970297
+            ],
+            "undefined": 0
+          },
+          "eligible": {
+            "total": 576,
+            "sameWrong": 16,
+            "joint": {
+              "passive": 545,
+              "active": 464,
+              "clausePassive": 537,
+              "clauseActive": 447,
+              "bestFixed": 545,
+              "margin": 546,
+              "geometry": 545,
+              "delta": 541,
+              "full": 546,
+              "rho": 545,
+              "selected": 543,
+              "shuffle": 539,
+              "q46": 539,
+              "directionOracle": 566
+            },
+            "gain": -0.003472222,
+            "ci": [
+              -0.015625,
+              0.006944444
+            ],
+            "undefined": 0
+          }
+        },
+        "delivery": {
+          "gain": -0.001157407,
+          "ci": [
+            -0.004050926,
+            0.000868056
+          ],
+          "undefined": 0
+        },
+        "checks": 1728,
+        "retries": 0,
+        "replies": {
+          "yes": 1251,
+          "conflict": 150,
+          "unknown": 167,
+          "no": 160
+        },
+        "inputRows": 3456,
+        "bytesSum": [
+          3326156,
+          52762,
+          50963
+        ],
+        "bytesMax": [
+          2698,
+          57,
+          50
+        ],
+        "returnBytes": 5124096,
+        "silent": 2205,
+        "unsupported": 0,
+        "coverage": {
+          "0": [
+            5,
+            4,
+            4,
+            5
+          ],
+          "1": [
+            79,
+            57,
+            55,
+            72
+          ],
+          "2": [
+            204,
+            196,
+            196,
+            201
+          ]
+        }
+      },
+      "uniform": {
+        "strata": {
+          "paid": {
+            "total": 981,
+            "sameWrong": 16,
+            "joint": {
+              "passive": 953,
+              "active": 840,
+              "clausePassive": 938,
+              "clauseActive": 802,
+              "bestFixed": 953,
+              "margin": 954,
+              "geometry": 951,
+              "delta": 943,
+              "full": 954,
+              "rho": 952,
+              "selected": 950,
+              "shuffle": 943,
+              "q46": 940,
+              "directionOracle": 973
+            },
+            "gain": -0.003058104,
+            "ci": [
+              -0.015447992,
+              0.007
+            ],
+            "undefined": 0
+          },
+          "distinct": {
+            "total": 511,
+            "sameWrong": 11,
+            "joint": {
+              "passive": 491,
+              "active": 427,
+              "clausePassive": 482,
+              "clauseActive": 410,
+              "bestFixed": 491,
+              "margin": 492,
+              "geometry": 491,
+              "delta": 487,
+              "full": 493,
+              "rho": 492,
+              "selected": 491,
+              "shuffle": 486,
+              "q46": 486,
+              "directionOracle": 505
+            },
+            "gain": 0.0,
+            "ci": [
+              -0.015444762,
+              0.013806706
+            ],
+            "undefined": 0
+          },
+          "skipped": {
+            "total": 65,
+            "sameWrong": 5,
+            "joint": {
+              "passive": 54,
+              "active": 37,
+              "clausePassive": 55,
+              "clauseActive": 37,
+              "bestFixed": 54,
+              "margin": 54,
+              "geometry": 54,
+              "delta": 54,
+              "full": 53,
+              "rho": 53,
+              "selected": 52,
+              "shuffle": 53,
+              "q46": 53,
+              "directionOracle": 61
+            },
+            "gain": -0.030769231,
+            "ci": [
+              -0.080645161,
+              0.0
+            ],
+            "undefined": 0
+          },
+          "eligible": {
+            "total": 576,
+            "sameWrong": 16,
+            "joint": {
+              "passive": 545,
+              "active": 464,
+              "clausePassive": 537,
+              "clauseActive": 447,
+              "bestFixed": 545,
+              "margin": 546,
+              "geometry": 545,
+              "delta": 541,
+              "full": 546,
+              "rho": 545,
+              "selected": 543,
+              "shuffle": 539,
+              "q46": 539,
+              "directionOracle": 566
+            },
+            "gain": -0.003472222,
+            "ci": [
+              -0.015625,
+              0.006944444
+            ],
+            "undefined": 0
+          }
+        },
+        "delivery": {
+          "gain": -0.000868056,
+          "ci": [
+            -0.004340278,
+            0.002025463
+          ],
+          "undefined": 0
+        },
+        "checks": 1728,
+        "retries": 0,
+        "replies": {
+          "no": 465,
+          "yes": 981,
+          "unknown": 142,
+          "conflict": 140
+        },
+        "inputRows": 3456,
+        "bytesSum": [
+          2608445,
+          41108,
+          39946
+        ],
+        "bytesMax": [
+          2703,
+          57,
+          50
+        ],
+        "returnBytes": 4018176,
+        "silent": 2475,
+        "unsupported": 0,
+        "coverage": {
+          "0": [
+            5,
+            4,
+            3,
+            4
+          ],
+          "1": [
+            55,
+            44,
+            43,
+            51
+          ],
+          "2": [
+            228,
+            209,
+            209,
+            223
+          ]
+        }
+      }
+    },
+    "readers": {
+      "native": {
+        "exact": [
+          554,
+          466,
+          543,
+          452
+        ],
+        "other": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "collapse": [
+          22,
+          94,
+          33,
+          98
+        ],
+        "swap": [
+          0,
+          8,
+          0,
+          13
+        ],
+        "passivePair": 266,
+        "passivePaid": 1243,
+        "passiveSkipped": 72,
+        "vsNative": {
+          "gain": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "undefined": 0
+        },
+        "vsPhase": {
+          "gain": 0.005208333,
+          "ci": [
+            -0.010416667,
+            0.022569444
+          ],
+          "undefined": 0
+        },
+        "repairsShared": 0,
+        "breaksJoint": 0
+      },
+      "phase": {
+        "exact": [
+          551,
+          502,
+          544,
+          491
+        ],
+        "other": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "collapse": [
+          25,
+          70,
+          32,
+          71
+        ],
+        "swap": [
+          0,
+          2,
+          0,
+          7
+        ],
+        "passivePair": 263,
+        "passivePaid": 1239,
+        "passiveSkipped": 72,
+        "vsNative": {
+          "gain": -0.005208333,
+          "ci": [
+            -0.022569444,
+            0.010416667
+          ],
+          "undefined": 0
+        },
+        "vsPhase": {
+          "gain": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "undefined": 0
+        },
+        "repairsShared": 0,
+        "breaksJoint": 0
+      },
+      "nearest": {
+        "exact": [
+          569,
+          325,
+          570,
+          303
+        ],
+        "other": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "collapse": [
+          7,
+          99,
+          6,
+          113
+        ],
+        "swap": [
+          0,
+          76,
+          0,
+          80
+        ],
+        "passivePair": 281,
+        "passivePaid": 1250,
+        "passiveSkipped": 83,
+        "vsNative": {
+          "gain": 0.026041667,
+          "ci": [
+            0.012152778,
+            0.041666667
+          ],
+          "undefined": 0
+        },
+        "vsPhase": {
+          "gain": 0.03125,
+          "ci": [
+            0.010416667,
+            0.053819444
+          ],
+          "undefined": 0
+        },
+        "repairsShared": 13,
+        "breaksJoint": 1
+      },
+      "mean": {
+        "exact": [
+          449,
+          506,
+          428,
+          507
+        ],
+        "other": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "collapse": [
+          115,
+          70,
+          126,
+          69
+        ],
+        "swap": [
+          6,
+          0,
+          11,
+          0
+        ],
+        "passivePair": 167,
+        "passivePaid": 1125,
+        "passiveSkipped": 33,
+        "vsNative": {
+          "gain": -0.182291667,
+          "ci": [
+            -0.234375,
+            -0.133680556
+          ],
+          "undefined": 0
+        },
+        "vsPhase": {
+          "gain": -0.177083333,
+          "ci": [
+            -0.225694444,
+            -0.133680556
+          ],
+          "undefined": 0
+        },
+        "repairsShared": 0,
+        "breaksJoint": 98
+      },
+      "probe": {
+        "exact": [
+          464,
+          526,
+          443,
+          529
+        ],
+        "other": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "collapse": [
+          96,
+          50,
+          101,
+          47
+        ],
+        "swap": [
+          8,
+          0,
+          16,
+          0
+        ],
+        "passivePair": 184,
+        "passivePaid": 1109,
+        "passiveSkipped": 53,
+        "vsNative": {
+          "gain": -0.15625,
+          "ci": [
+            -0.211805556,
+            -0.105902778
+          ],
+          "undefined": 0
+        },
+        "vsPhase": {
+          "gain": -0.151041667,
+          "ci": [
+            -0.197916667,
+            -0.107638889
+          ],
+          "undefined": 0
+        },
+        "repairsShared": 3,
+        "breaksJoint": 87
+      }
+    },
+    "shared": [
+      16,
+      72,
+      26,
+      80
+    ],
+    "sharedRecoverable": 10,
+    "sharedByRule": [
+      0,
+      3,
+      8,
+      7
+    ],
+    "nulls": {
+      "overlap": {
+        "observed": 16,
+        "mean": 5.66278,
+        "ci": [
+          3.0,
+          9.0
+        ],
+        "tail": 2e-05
+      },
+      "role": {
+        "observed": 257,
+        "mean": 128.50222,
+        "ci": [
+          113.0,
+          144.0
+        ],
+        "tail": 2e-05
+      },
+      "shuffle": {
+        "observed": 255,
+        "mean": 251.88496,
+        "ci": [
+          248.0,
+          256.0
+        ],
+        "tail": 0.110037799
+      }
+    },
+    "calibration": {
+      "pair": {
+        "brier": 0.150435993,
+        "mean": 0.707103521,
+        "rate": 0.749131944,
+        "bins": [
+          [
+            21,
+            0.159811514,
+            0.285714286
+          ],
+          [
+            137,
+            0.3134239,
+            0.364963504
+          ],
+          [
+            179,
+            0.50560442,
+            0.536312849
+          ],
+          [
+            297,
+            0.716301171,
+            0.811447811
+          ],
+          [
+            518,
+            0.897767377,
+            0.907335907
+          ]
+        ]
+      },
+      "repair": {
+        "brier": 0.036620845,
+        "mean": 0.062026314,
+        "rate": 0.032118056,
+        "bins": [
+          [
+            1093,
+            0.044716892,
+            0.028362306
+          ],
+          [
+            40,
+            0.28792056,
+            0.1
+          ],
+          [
+            13,
+            0.498083477,
+            0.153846154
+          ],
+          [
+            5,
+            0.7262498,
+            0.0
+          ],
+          [
+            1,
+            0.9555945,
+            0.0
+          ]
+        ]
+      },
+      "harm": {
+        "brier": 0.105433422,
+        "mean": 0.190039115,
+        "rate": 0.175347222,
+        "bins": [
+          [
+            750,
+            0.063839718,
+            0.056
+          ],
+          [
+            184,
+            0.294453682,
+            0.222826087
+          ],
+          [
+            171,
+            0.491866972,
+            0.514619883
+          ],
+          [
+            42,
+            0.680960281,
+            0.642857143
+          ],
+          [
+            5,
+            0.83124216,
+            0.8
+          ]
+        ]
+      },
+      "sameWrong": {
+        "brier": 0.120742148,
+        "mean": 0.215534722,
+        "rate": 0.161458333,
+        "bins": [
+          [
+            669,
+            0.100992948,
+            0.067264574
+          ],
+          [
+            304,
+            0.283695208,
+            0.203947368
+          ],
+          [
+            145,
+            0.494962724,
+            0.427586207
+          ],
+          [
+            31,
+            0.651562387,
+            0.516129032
+          ],
+          [
+            3,
+            0.840115367,
+            0.333333333
+          ]
+        ]
+      },
+      "collapse": {
+        "brier": 0.152202609,
+        "mean": 0.27215441,
+        "rate": 0.241319444,
+        "bins": [
+          [
+            540,
+            0.1032041,
+            0.092592593
+          ],
+          [
+            309,
+            0.285560246,
+            0.216828479
+          ],
+          [
+            192,
+            0.494864441,
+            0.484375
+          ],
+          [
+            109,
+            0.668778382,
+            0.614678899
+          ],
+          [
+            2,
+            0.82136685,
+            0.5
+          ]
+        ]
+      },
+      "swap": {
+        "brier": 0.018944991,
+        "mean": 0.033631862,
+        "rate": 0.019097222,
+        "bins": [
+          [
+            1133,
+            0.02938505,
+            0.016769638
+          ],
+          [
+            16,
+            0.248500163,
+            0.1875
+          ],
+          [
+            3,
+            0.491546667,
+            0.0
+          ]
+        ]
+      },
+      "other": {
+        "brier": 0.000243471,
+        "mean": 0.010729624,
+        "rate": 0.0,
+        "bins": [
+          [
+            1152,
+            0.010729624,
+            0.0
+          ]
+        ]
+      },
+      "geometry": {
+        "brier": 0.150494618,
+        "mean": 0.702265223,
+        "rate": 0.749131944,
+        "bins": [
+          [
+            17,
+            0.149782241,
+            0.235294118
+          ],
+          [
+            145,
+            0.30827804,
+            0.372413793
+          ],
+          [
+            180,
+            0.508900598,
+            0.55
+          ],
+          [
+            315,
+            0.715925054,
+            0.80952381
+          ],
+          [
+            495,
+            0.898271562,
+            0.911111111
+          ]
+        ]
+      },
+      "margin": {
+        "brier": 0.166689898,
+        "mean": 0.692577297,
+        "rate": 0.749131944,
+        "bins": [
+          [
+            404,
+            0.514220577,
+            0.561881188
+          ],
+          [
+            341,
+            0.717729674,
+            0.794721408
+          ],
+          [
+            407,
+            0.848545736,
+            0.896805897
+          ]
+        ]
+      }
+    },
+    "controls": {},
+    "baselineFailures": [
+      [
+        6,
+        2,
+        [
+          "Danielle",
+          "disobeyed",
+          "Anna"
+        ],
+        [
+          false,
+          true
+        ],
+        0,
+        [
+          false,
+          false,
+          true,
+          false
+        ]
+      ],
+      [
+        6,
+        3,
+        [
+          "Danielle",
+          "funded",
+          "Adaiah"
+        ],
+        [
+          false,
+          true
+        ],
+        0,
+        [
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      [
+        6,
+        5,
+        [
+          "Anna",
+          "disobeyed",
+          "Nancy"
+        ],
+        [
+          true,
+          true
+        ],
+        0,
+        [
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      [
+        6,
+        6,
+        [
+          "Danielle",
+          "disobeyed",
+          "Nancy"
+        ],
+        [
+          false,
+          true
+        ],
+        0,
+        [
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      [
+        9,
+        3,
+        [
+          "Natalie",
+          "confused",
+          "Allan"
+        ],
+        [
+          false,
+          true
+        ],
+        0,
+        [
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      [
+        10,
+        1,
+        [
+          "Lisa",
+          "kissed",
+          "Enrique"
+        ],
+        [
+          true,
+          false
+        ],
+        0,
+        [
+          false,
+          false,
+          true,
+          true
+        ]
+      ],
+      [
+        12,
+        5,
+        [
+          "Ashley",
+          "feared",
+          "Janice"
+        ],
+        [
+          true,
+          true
+        ],
+        0,
+        [
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      [
+        13,
+        6,
+        [
+          "Cynthia",
+          "envied",
+          "Ann"
+        ],
+        [
+          false,
+          true
+        ],
+        0,
+        [
+          false,
+          false,
+          true,
+          false
+        ]
+      ],
+      [
+        14,
+        6,
+        [
+          "Jason",
+          "astonished",
+          "Cadence"
+        ],
+        [
+          false,
+          true
+        ],
+        0,
+        [
+          false,
+          false,
+          true,
+          true
+        ]
+      ],
+      [
+        19,
+        6,
+        [
+          "Bella",
+          "watched",
+          "Grace"
+        ],
+        [
+          false,
+          true
+        ],
+        3,
+        [
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      [
+        21,
+        3,
+        [
+          "Beverly",
+          "favored",
+          "Joyce"
+        ],
+        [
+          true,
+          false
+        ],
+        0,
+        [
+          false,
+          true,
+          false,
+          false
+        ]
+      ],
+      [
+        21,
+        7,
+        [
+          "Joyce",
+          "favored",
+          "Stephen"
+        ],
+        [
+          false,
+          true
+        ],
+        0,
+        [
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      [
+        24,
+        5,
+        [
+          "Jane",
+          "despised",
+          "Francesca"
+        ],
+        [
+          false,
+          true
+        ],
+        0,
+        [
+          false,
+          true,
+          true,
+          true
+        ]
+      ],
+      [
+        26,
+        3,
+        [
+          "Bonnie",
+          "antagonized",
+          "Bobby"
+        ],
+        [
+          true,
+          false
+        ],
+        0,
+        [
+          false,
+          true,
+          true,
+          true
+        ]
+      ],
+      [
+        26,
+        5,
+        [
+          "Bonnie",
+          "tackled",
+          "Patricia"
+        ],
+        [
+          true,
+          true
+        ],
+        0,
+        [
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      [
+        27,
+        3,
+        [
+          "John",
+          "defeated",
+          "Bill"
+        ],
+        [
+          true,
+          true
+        ],
+        3,
+        [
+          false,
+          true,
+          false,
+          true
+        ]
+      ],
+      [
+        28,
+        0,
+        [
+          "Douglas",
+          "obeyed",
+          "Lane"
+        ],
+        [
+          true,
+          false
+        ],
+        0,
+        [
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      [
+        28,
+        2,
+        [
+          "Douglas",
+          "chased",
+          "Anthony"
+        ],
+        [
+          true,
+          true
+        ],
+        0,
+        [
+          false,
+          false,
+          true,
+          false
+        ]
+      ],
+      [
+        29,
+        5,
+        [
+          "Jordan",
+          "named",
+          "Alexis"
+        ],
+        [
+          false,
+          true
+        ],
+        3,
+        [
+          false,
+          false,
+          true,
+          false
+        ]
+      ],
+      [
+        30,
+        0,
+        [
+          "Gilbert",
+          "calmed",
+          "Briony"
+        ],
+        [
+          false,
+          true
+        ],
+        0,
+        [
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      [
+        30,
+        4,
+        [
+          "Gilbert",
+          "classified",
+          "Briony"
+        ],
+        [
+          false,
+          true
+        ],
+        3,
+        [
+          false,
+          true,
+          false,
+          false
+        ]
+      ],
+      [
+        31,
+        2,
+        [
+          "Francis",
+          "searched",
+          "Gary"
+        ],
+        [
+          false,
+          true
+        ],
+        3,
+        [
+          false,
+          false,
+          true,
+          true
+        ]
+      ],
+      [
+        31,
+        3,
+        [
+          "Francis",
+          "valued",
+          "Gary"
+        ],
+        [
+          false,
+          true
+        ],
+        3,
+        [
+          false,
+          false,
+          true,
+          true
+        ]
+      ],
+      [
+        32,
+        1,
+        [
+          "Jasmine",
+          "deserted",
+          "Christopher"
+        ],
+        [
+          false,
+          true
+        ],
+        0,
+        [
+          false,
+          true,
+          false,
+          false
+        ]
+      ],
+      [
+        32,
+        4,
+        [
+          "Cecilia",
+          "deserted",
+          "Ravi"
+        ],
+        [
+          true,
+          true
+        ],
+        3,
+        [
+          false,
+          true,
+          true,
+          true
+        ]
+      ],
+      [
+        32,
+        7,
+        [
+          "Cecilia",
+          "deserted",
+          "Jasmine"
+        ],
+        [
+          true,
+          false
+        ],
+        0,
+        [
+          false,
+          false,
+          false,
+          true
+        ]
+      ],
+      [
+        34,
+        3,
+        [
+          "William",
+          "defied",
+          "Xavier"
+        ],
+        [
+          false,
+          true
+        ],
+        0,
+        [
+          false,
+          false,
+          true,
+          false
+        ]
+      ],
+      [
+        34,
+        7,
+        [
+          "William",
+          "defied",
+          "Ronald"
+        ],
+        [
+          false,
+          false
+        ],
+        0,
+        [
+          false,
+          true,
+          true,
+          false
+        ]
+      ],
+      [
+        35,
+        5,
+        [
+          "Frances",
+          "avoided",
+          "Bruce"
+        ],
+        [
+          true,
+          true
+        ],
+        0,
+        [
+          false,
+          true,
+          false,
+          true
+        ]
+      ],
+      [
+        35,
+        6,
+        [
+          "Bruce",
+          "avoided",
+          "Cheryl"
+        ],
+        [
+          true,
+          true
+        ],
+        0,
+        [
+          false,
+          true,
+          true,
+          true
+        ]
+      ],
+      [
+        35,
+        7,
+        [
+          "Frances",
+          "avoided",
+          "Cheryl"
+        ],
+        [
+          true,
+          false
+        ],
+        0,
+        [
+          false,
+          false,
+          true,
+          true
+        ]
+      ]
+    ],
+    "accept": false
+  },
+  "transfer": {
+    "blocks": 6,
+    "events": 48,
+    "firstExactEvent": [
+      412,
+      480
+    ],
+    "counts": {
+      "passive": {
+        "correct": 46,
+        "repair": 0,
+        "harm": 0,
+        "gain": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "undefined": 0
+      },
+      "active": {
+        "correct": 37,
+        "repair": 2,
+        "harm": 11,
+        "gain": -0.1875,
+        "ci": [
+          -0.3125,
+          -0.083333333
+        ],
+        "undefined": 0
+      },
+      "clausePassive": {
+        "correct": 41,
+        "repair": 0,
+        "harm": 5,
+        "gain": -0.104166667,
+        "ci": [
+          -0.229166667,
+          -0.020833333
+        ],
+        "undefined": 0
+      },
+      "clauseActive": {
+        "correct": 35,
+        "repair": 2,
+        "harm": 13,
+        "gain": -0.229166667,
+        "ci": [
+          -0.354166667,
+          -0.0625
+        ],
+        "undefined": 0
+      },
+      "bestFixed": {
+        "correct": 46,
+        "repair": 0,
+        "harm": 0,
+        "gain": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "undefined": 0
+      },
+      "margin": {
+        "correct": 46,
+        "repair": 0,
+        "harm": 0,
+        "gain": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "undefined": 0
+      },
+      "geometry": {
+        "correct": 47,
+        "repair": 1,
+        "harm": 0,
+        "gain": 0.020833333,
+        "ci": [
+          0.0,
+          0.0625
+        ],
+        "undefined": 0
+      },
+      "delta": {
+        "correct": 44,
+        "repair": 1,
+        "harm": 3,
+        "gain": -0.041666667,
+        "ci": [
+          -0.104166667,
+          0.041666667
+        ],
+        "undefined": 0
+      },
+      "full": {
+        "correct": 46,
+        "repair": 0,
+        "harm": 0,
+        "gain": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "undefined": 0
+      },
+      "rho": {
+        "correct": 45,
+        "repair": 1,
+        "harm": 2,
+        "gain": -0.020833333,
+        "ci": [
+          -0.083333333,
+          0.041666667
+        ],
+        "undefined": 0
+      },
+      "selected": {
+        "correct": 46,
+        "repair": 0,
+        "harm": 0,
+        "gain": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "undefined": 0
+      },
+      "shuffle": {
+        "correct": 46,
+        "repair": 0,
+        "harm": 0,
+        "gain": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "undefined": 0
+      },
+      "q46": {
+        "correct": 47,
+        "repair": 1,
+        "harm": 0,
+        "gain": 0.020833333,
+        "ci": [
+          0.0,
+          0.0625
+        ],
+        "undefined": 0
+      },
+      "oracle": {
+        "correct": 48,
+        "repair": 2,
+        "harm": 0,
+        "gain": 0.041666667,
+        "ci": [
+          0.0,
+          0.083333333
+        ],
+        "undefined": 0
+      },
+      "directionOracle": {
+        "correct": 48,
+        "repair": 2,
+        "harm": 0,
+        "gain": 0.041666667,
+        "ci": [
+          0.0,
+          0.083333333
+        ],
+        "undefined": 0
+      }
+    },
+    "gapClosed": 0.0,
+    "ruleCounts": [
+      45,
+      0,
+      0,
+      3
+    ],
+    "arms": {
+      "fixed": {
+        "strata": {
+          "paid": {
+            "total": 205,
+            "sameWrong": 0,
+            "joint": {
+              "passive": 205,
+              "active": 182,
+              "clausePassive": 197,
+              "clauseActive": 190,
+              "bestFixed": 205,
+              "margin": 205,
+              "geometry": 205,
+              "delta": 201,
+              "full": 205,
+              "rho": 203,
+              "selected": 205,
+              "shuffle": 205,
+              "q46": 205,
+              "directionOracle": 205
+            },
+            "gain": 0.0,
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "undefined": 0
+          },
+          "distinct": {
+            "total": 82,
+            "sameWrong": 0,
+            "joint": {
+              "passive": 82,
+              "active": 71,
+              "clausePassive": 80,
+              "clauseActive": 73,
+              "bestFixed": 82,
+              "margin": 82,
+              "geometry": 82,
+              "delta": 80,
+              "full": 82,
+              "rho": 81,
+              "selected": 82,
+              "shuffle": 82,
+              "q46": 82,
+              "directionOracle": 82
+            },
+            "gain": 0.0,
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "undefined": 0
+          },
+          "skipped": {
+            "total": 14,
+            "sameWrong": 2,
+            "joint": {
+              "passive": 12,
+              "active": 14,
+              "clausePassive": 9,
+              "clauseActive": 10,
+              "bestFixed": 12,
+              "margin": 12,
+              "geometry": 13,
+              "delta": 12,
+              "full": 12,
+              "rho": 12,
+              "selected": 12,
+              "shuffle": 12,
+              "q46": 13,
+              "directionOracle": 14
+            },
+            "gain": 0.0,
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "undefined": 2
+          },
+          "eligible": {
+            "total": 96,
+            "sameWrong": 2,
+            "joint": {
+              "passive": 94,
+              "active": 85,
+              "clausePassive": 89,
+              "clauseActive": 83,
+              "bestFixed": 94,
+              "margin": 94,
+              "geometry": 95,
+              "delta": 92,
+              "full": 94,
+              "rho": 93,
+              "selected": 94,
+              "shuffle": 94,
+              "q46": 95,
+              "directionOracle": 96
+            },
+            "gain": 0.0,
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "undefined": 0
+          }
+        },
+        "delivery": {
+          "gain": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "undefined": 0
+        },
+        "checks": 288,
+        "retries": 0,
+        "replies": {
+          "yes": 205,
+          "conflict": 33,
+          "unknown": 33,
+          "no": 17
+        },
+        "inputRows": 576,
+        "bytesSum": [
+          544998,
+          8319,
+          8235
+        ],
+        "bytesMax": [
+          2685,
+          46,
+          46
+        ],
+        "returnBytes": 839680,
+        "silent": 371,
+        "unsupported": 0,
+        "coverage": {
+          "0": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "1": [
+            14,
+            12,
+            12,
+            14
+          ],
+          "2": [
+            34,
+            34,
+            34,
+            34
+          ]
+        }
+      },
+      "uniform": {
+        "strata": {
+          "paid": {
+            "total": 161,
+            "sameWrong": 1,
+            "joint": {
+              "passive": 160,
+              "active": 145,
+              "clausePassive": 153,
+              "clauseActive": 149,
+              "bestFixed": 160,
+              "margin": 160,
+              "geometry": 160,
+              "delta": 156,
+              "full": 160,
+              "rho": 157,
+              "selected": 160,
+              "shuffle": 160,
+              "q46": 160,
+              "directionOracle": 161
+            },
+            "gain": 0.0,
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "undefined": 0
+          },
+          "distinct": {
+            "total": 82,
+            "sameWrong": 1,
+            "joint": {
+              "passive": 81,
+              "active": 72,
+              "clausePassive": 77,
+              "clauseActive": 74,
+              "bestFixed": 81,
+              "margin": 81,
+              "geometry": 81,
+              "delta": 78,
+              "full": 81,
+              "rho": 79,
+              "selected": 81,
+              "shuffle": 81,
+              "q46": 81,
+              "directionOracle": 82
+            },
+            "gain": 0.0,
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "undefined": 0
+          },
+          "skipped": {
+            "total": 14,
+            "sameWrong": 1,
+            "joint": {
+              "passive": 13,
+              "active": 13,
+              "clausePassive": 12,
+              "clauseActive": 9,
+              "bestFixed": 13,
+              "margin": 13,
+              "geometry": 14,
+              "delta": 14,
+              "full": 13,
+              "rho": 14,
+              "selected": 13,
+              "shuffle": 13,
+              "q46": 14,
+              "directionOracle": 14
+            },
+            "gain": 0.0,
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "undefined": 0
+          },
+          "eligible": {
+            "total": 96,
+            "sameWrong": 2,
+            "joint": {
+              "passive": 94,
+              "active": 85,
+              "clausePassive": 89,
+              "clauseActive": 83,
+              "bestFixed": 94,
+              "margin": 94,
+              "geometry": 95,
+              "delta": 92,
+              "full": 94,
+              "rho": 93,
+              "selected": 94,
+              "shuffle": 94,
+              "q46": 95,
+              "directionOracle": 96
+            },
+            "gain": 0.0,
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "undefined": 0
+          }
+        },
+        "delivery": {
+          "gain": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "undefined": 0
+        },
+        "checks": 288,
+        "retries": 0,
+        "replies": {
+          "unknown": 19,
+          "yes": 161,
+          "no": 83,
+          "conflict": 25
+        },
+        "inputRows": 576,
+        "bytesSum": [
+          428107,
+          6495,
+          6455
+        ],
+        "bytesMax": [
+          2685,
+          46,
+          46
+        ],
+        "returnBytes": 659456,
+        "silent": 415,
+        "unsupported": 0,
+        "coverage": {
+          "0": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "1": [
+            14,
+            13,
+            13,
+            14
+          ],
+          "2": [
+            34,
+            33,
+            33,
+            34
+          ]
+        }
+      }
+    },
+    "readers": {
+      "native": {
+        "exact": [
+          94,
+          85,
+          90,
+          84
+        ],
+        "other": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "collapse": [
+          2,
+          11,
+          6,
+          12
+        ],
+        "swap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "passivePair": 46,
+        "passivePaid": 205,
+        "passiveSkipped": 12,
+        "vsNative": {
+          "gain": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "undefined": 0
+        },
+        "vsPhase": {
+          "gain": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "undefined": 0
+        },
+        "repairsShared": 0,
+        "breaksJoint": 0
+      },
+      "phase": {
+        "exact": [
+          94,
+          89,
+          89,
+          89
+        ],
+        "other": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "collapse": [
+          2,
+          7,
+          7,
+          7
+        ],
+        "swap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "passivePair": 46,
+        "passivePaid": 205,
+        "passiveSkipped": 12,
+        "vsNative": {
+          "gain": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "undefined": 0
+        },
+        "vsPhase": {
+          "gain": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "undefined": 0
+        },
+        "repairsShared": 0,
+        "breaksJoint": 0
+      },
+      "nearest": {
+        "exact": [
+          96,
+          68,
+          96,
+          50
+        ],
+        "other": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "collapse": [
+          0,
+          12,
+          0,
+          16
+        ],
+        "swap": [
+          0,
+          8,
+          0,
+          15
+        ],
+        "passivePair": 48,
+        "passivePaid": 205,
+        "passiveSkipped": 14,
+        "vsNative": {
+          "gain": 0.020833333,
+          "ci": [
+            0.0,
+            0.041666667
+          ],
+          "undefined": 0
+        },
+        "vsPhase": {
+          "gain": 0.020833333,
+          "ci": [
+            0.0,
+            0.041666667
+          ],
+          "undefined": 0
+        },
+        "repairsShared": 2,
+        "breaksJoint": 0
+      },
+      "mean": {
+        "exact": [
+          76,
+          87,
+          71,
+          88
+        ],
+        "other": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "collapse": [
+          14,
+          9,
+          21,
+          8
+        ],
+        "swap": [
+          3,
+          0,
+          2,
+          0
+        ],
+        "passivePair": 31,
+        "passivePaid": 172,
+        "passiveSkipped": 8,
+        "vsNative": {
+          "gain": -0.1875,
+          "ci": [
+            -0.333333333,
+            -0.052083333
+          ],
+          "undefined": 0
+        },
+        "vsPhase": {
+          "gain": -0.1875,
+          "ci": [
+            -0.333333333,
+            -0.052083333
+          ],
+          "undefined": 0
+        },
+        "repairsShared": 0,
+        "breaksJoint": 18
+      },
+      "probe": {
+        "exact": [
+          81,
+          84,
+          66,
+          88
+        ],
+        "other": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "collapse": [
+          15,
+          12,
+          20,
+          8
+        ],
+        "swap": [
+          0,
+          0,
+          5,
+          0
+        ],
+        "passivePair": 33,
+        "passivePaid": 172,
+        "passiveSkipped": 12,
+        "vsNative": {
+          "gain": -0.135416667,
+          "ci": [
+            -0.239583333,
+            -0.041666667
+          ],
+          "undefined": 0
+        },
+        "vsPhase": {
+          "gain": -0.135416667,
+          "ci": [
+            -0.239583333,
+            -0.041666667
+          ],
+          "undefined": 0
+        },
+        "repairsShared": 1,
+        "breaksJoint": 14
+      }
+    },
+    "shared": [
+      2,
+      7,
+      6,
+      6
+    ],
+    "sharedRecoverable": 2,
+    "sharedByRule": [
+      0,
+      2,
+      0,
+      2
+    ],
+    "nulls": {
+      "overlap": {
+        "observed": 2,
+        "mean": 0.53516,
+        "ci": [
+          0.0,
+          2.0
+        ],
+        "tail": 0.068318634
+      },
+      "role": {
+        "observed": 46,
+        "mean": 23.01774,
+        "ci": [
+          16.0,
+          30.0
+        ],
+        "tail": 2e-05
+      },
+      "shuffle": {
+        "observed": 46,
+        "mean": 44.87926,
+        "ci": [
+          43.0,
+          46.0
+        ],
+        "tail": 0.225755485
+      }
+    },
+    "calibration": {
+      "pair": {
+        "brier": 0.153163153,
+        "mean": 0.673176985,
+        "rate": 0.828125,
+        "bins": [
+          [
+            3,
+            0.1785155,
+            0.333333333
+          ],
+          [
+            23,
+            0.3053774,
+            0.565217391
+          ],
+          [
+            42,
+            0.500335043,
+            0.738095238
+          ],
+          [
+            56,
+            0.718129616,
+            0.892857143
+          ],
+          [
+            68,
+            0.88913859,
+            0.941176471
+          ]
+        ]
+      },
+      "repair": {
+        "brier": 0.018652617,
+        "mean": 0.049696956,
+        "rate": 0.020833333,
+        "bins": [
+          [
+            187,
+            0.044623873,
+            0.010695187
+          ],
+          [
+            5,
+            0.23943024,
+            0.4
+          ]
+        ]
+      },
+      "harm": {
+        "brier": 0.11290799,
+        "mean": 0.201776439,
+        "rate": 0.151041667,
+        "bins": [
+          [
+            115,
+            0.06796724,
+            0.060869565
+          ],
+          [
+            42,
+            0.308783719,
+            0.166666667
+          ],
+          [
+            28,
+            0.475934132,
+            0.392857143
+          ],
+          [
+            7,
+            0.661395971,
+            0.571428571
+          ]
+        ]
+      },
+      "sameWrong": {
+        "brier": 0.107984871,
+        "mean": 0.233780569,
+        "rate": 0.109375,
+        "bins": [
+          [
+            98,
+            0.112170474,
+            0.020408163
+          ],
+          [
+            65,
+            0.293619142,
+            0.153846154
+          ],
+          [
+            24,
+            0.482807712,
+            0.375
+          ],
+          [
+            5,
+            0.6441067,
+            0.0
+          ]
+        ]
+      },
+      "collapse": {
+        "brier": 0.145465488,
+        "mean": 0.309549294,
+        "rate": 0.171875,
+        "bins": [
+          [
+            69,
+            0.112813549,
+            0.057971014
+          ],
+          [
+            61,
+            0.283601941,
+            0.114754098
+          ],
+          [
+            42,
+            0.489748836,
+            0.285714286
+          ],
+          [
+            19,
+            0.682341026,
+            0.473684211
+          ],
+          [
+            1,
+            0.8156806,
+            1.0
+          ]
+        ]
+      },
+      "swap": {
+        "brier": 0.002478675,
+        "mean": 0.031255878,
+        "rate": 0.0,
+        "bins": [
+          [
+            192,
+            0.031255878,
+            0.0
+          ]
+        ]
+      },
+      "other": {
+        "brier": 0.000120941,
+        "mean": 0.009022351,
+        "rate": 0.0,
+        "bins": [
+          [
+            192,
+            0.009022351,
+            0.0
+          ]
+        ]
+      },
+      "geometry": {
+        "brier": 0.152129697,
+        "mean": 0.671387238,
+        "rate": 0.828125,
+        "bins": [
+          [
+            3,
+            0.176990467,
+            0.333333333
+          ],
+          [
+            23,
+            0.309771613,
+            0.565217391
+          ],
+          [
+            43,
+            0.498602586,
+            0.720930233
+          ],
+          [
+            55,
+            0.716196447,
+            0.890909091
+          ],
+          [
+            68,
+            0.888528168,
+            0.955882353
+          ]
+        ]
+      },
+      "margin": {
+        "brier": 0.154047233,
+        "mean": 0.677083554,
+        "rate": 0.828125,
+        "bins": [
+          [
+            77,
+            0.511407213,
+            0.714285714
+          ],
+          [
+            57,
+            0.727705681,
+            0.842105263
+          ],
+          [
+            58,
+            0.847283847,
+            0.965517241
+          ]
+        ]
+      }
+    },
+    "controls": {
+      "dash": {
+        "success": 46,
+        "repair": 0,
+        "harm": 0
+      },
+      "longer": {
+        "success": 44,
+        "repair": 0,
+        "harm": 2
+      }
+    },
+    "baselineFailures": [
+      [
+        2,
+        5,
+        [
+          "Anita",
+          "accosted",
+          "Claudia"
+        ],
+        [
+          true,
+          false
+        ],
+        0,
+        [
+          false,
+          true,
+          false,
+          true
+        ]
+      ],
+      [
+        3,
+        0,
+        [
+          "Susan",
+          "embraced",
+          "Alfonso"
+        ],
+        [
+          true,
+          false
+        ],
+        0,
+        [
+          false,
+          true,
+          false,
+          true
+        ]
+      ]
+    ],
+    "accept": false
+  }
+}

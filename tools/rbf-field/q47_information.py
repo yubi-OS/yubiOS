@@ -114,6 +114,7 @@ def downstream(i, plan, back, mem):
     target = ids.reshape(-1, 2)[mask].ravel()
     # Match the permuted-bank receiver ledger before computing realized margins.
     measures = {}
+    guard = []
     for j, r in enumerate(HEADS):
         actual = ids[s[r].argmax(1)].reshape(-1, 4)
         logged = np.stack(
@@ -126,6 +127,7 @@ def downstream(i, plan, back, mem):
         )
         np.testing.assert_array_equal(actual, logged)
         A, B, rho, edge = margins(s[r])[mask].transpose(2, 0, 1)
+        guard.append(rho)
         prob = np.array(plan["probs"])[mask, :, 7 + j]
         assert np.array_equal(
             (rho > 0) & (edge > 0),
@@ -143,6 +145,11 @@ def downstream(i, plan, back, mem):
             collapse=(abs(B) > abs(A)).sum(0),
             tie=(abs(A) == abs(B)).sum(0),
         )
+    weaker = np.minimum(*guard)
+    measures["minimumRho"] = weaker.mean(0)
+    measures["selectedMinimumRho"] = weaker[
+        np.arange(count), np.array(plan["rules"]["selected"])[mask]
+    ].mean()
     e = ret[mask].reshape(-1, 4, 1024)
     f = factorial(ret[mask], k[mask])
     y = np.repeat(target, 4)

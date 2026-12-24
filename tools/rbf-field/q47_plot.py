@@ -98,6 +98,10 @@ def plot():
         fontsize=9,
     )
     fig.savefig(D / "cost.svg", metadata={"Date": None})
+    out = D / "cost.svg"
+    out.write_text(
+        "\n".join(line.rstrip() for line in out.read_text().splitlines()) + "\n"
+    )
 
 
 if __name__ == "__main__":
