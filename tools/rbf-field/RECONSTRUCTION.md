@@ -101,3 +101,7 @@ python "$t/geometry_audit.py" work "$p/geometry.json"
 ```
 
 The local replay compares numeric outcomes, candidate rows, hash receipts and the selection history. Model serialization, runtime, kernels and new service responses can differ. Never treat an empty human grading file as evidence. A reviewer receives grading.json without key.json. The 24 cards are reused and require independent validation before any generalization.
+
+## Replay the optional adapter archive
+
+With the separate run archive extracted to a clean checkout, run `python tools/rbf-field/replay_reconstruction.py work` after restoring the reference assets. This verifies the adapters, input receipts and selected texts against the public manifest and checks per-row geometric monotonicity. It needs neither the transformer base weights nor a new network call. The archive includes derived hypotheses and weights, so keep it separate from source control. The recorded primary correction steps use one CPU thread for the first step and four for subsequent steps. Generation can differ slightly on other software or hardware.

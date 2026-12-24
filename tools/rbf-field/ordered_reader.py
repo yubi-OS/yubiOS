@@ -46,7 +46,7 @@ def proposals(m, x, prev=None, width=4, limit=320, precision=True):
     size = 64 // width
     for i in range(0, len(x), size):
         v = x[i : i + size]
-        if len(x) > 100:
+        if len(x) > 100 or prev is not None:
             print("generating", i, len(x), flush=True, file=__import__("sys").stderr)
         if prev is None:
             args = m.memory(v)

@@ -115,7 +115,7 @@ def replay(w, dest, k):
 def feedback(w, dest, k):
     idx, x = compact(w)
     old = replay(w, dest, k - 1)
-    m = restore(w, dest / "34245/correct.pt", 1)
+    m = restore(w, dest / "34245/correct.pt", 1 if k == 1 else 4)
     beams = proposals(m, x, old)
     write_beams(dest / f"34245/feedback{k}", beams)
 
