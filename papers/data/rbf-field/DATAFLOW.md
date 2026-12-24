@@ -1,4 +1,6 @@
-# The five-paper data flow, start to finish
+# SSM (Small Semantic Model) · The five-paper data flow, start to finish
+
+[Q45 · Which relationship should SSM check?](#q45) · [Results](verification/REPORT.md) · [Mathematics](MATH.md#q45)
 
 [Signed products across the dataflow](#signed-products-across-the-dataflow) tests where orientation is lost and whether it survives a text round trip. [Evidence](phase/REPORT.md) · [Derivation](MATH.md#signed-products-and-semantic-direction)
 
@@ -167,6 +169,12 @@ flowchart TD
   S14 --> W44
   W44 --> C44["Choose and freeze wording"]
   C44 -->|New encoding of text alone| S15
+  S13 --> A45["Q45 · Rank a claim and a backup"]
+  A45 --> B45["Pay for one source verdict"]
+  B45 -->|Confirmed| R45["Render the bound event at S14"]
+  B45 -->|First rejection| A45
+  B45 -->|Unresolved or exhausted| H45["Abstain"]
+  R45 -->|Text embedding only| S15
   Q31 --> E
   Q36 --> E
   Q36b --> E
@@ -767,6 +775,27 @@ Q44 separates the sender's prediction, the text that expresses it and the receiv
 
 The optional post-study retry reached 92/96 on those same fresh rows. The two source errors passed both readers. Keep the source and disagreement record available. The research code changes no production routes, weights or verification requirements.
 
+
+<a id="q45"></a>
+
+### 45. Which relationship should SSM check?
+
+**The Small Semantic Model (SSM) obtained more verified text but delivered fewer correct relationships with learned scheduling.** At 240 checks on 480 fresh inputs, 137 of its statements were correct and 70 survived the fixed receiver. Largest gap first delivered 83 from 133. The verification and equal-cost checks passed. The superiority test failed.
+
+[Protocol and references](verification/PLAN.md) · [Equations](MATH.md#q45) · [Results](verification/REPORT.md) · [Scores](verification/results.json) · [Run the audit](../../../tools/rbf-field/Q45.md)
+
+| Stages | Information and operation | Observation on the new test |
+|---|---|---|
+| S0–S1 | Generate disjoint fit, calibration and test vocabularies and contexts. Pin ordered texts and raw BGE-M3 CLS rows. Hold the source record behind a paid interface and keep evaluation labels out of prediction. | Each split has 60 events, 480 queries, 240 neutral forms and 120 possible returned strings. Each prediction uses a single 1,024-coordinate query. |
+| S2–S3 | Reuse the reference-only frames from the group study. Fit eight median PCA cuts on 96 neutral keys. Stop at the first prefix gain below half a bit. | Five bits retain 21 reference cells. The 480 test queries occupy 12 at that prefix. |
+| S4–S5 | Compare native and reciprocal scores. Retain the powered lens, standardized bit plane and sphere as diagnostics. | Native role contrast exists in both voices for 120/120 query quartets, versus 20 on the bit chart. |
+| S6–S8 | Apply the two-PC curve gate, best one-bit move with a no-op and 128 fixed-margin samples. | Bit PC1+PC2 explain 40.79% against 26.36% natively. The move improves 439 rows but only 18 quartets retain both contrasts. The reference null averages 31.02 cells at five bits. |
+| S9–S11 | Separate role, voice and interaction. Fit the signed readers on the earlier training quartets. Check mass conservation and local growth independently of scheduling. | Interaction carries 66.86% of native role-odd energy. Class mass error is below $5\times10^{-16}$. Positive local growth occurs on 475 and 397 rows at precisions 32 and 64. |
+| S12–S13 | Score four readers. Pair the winner with the runner-up, its reverse or a learned backup. Check one directed claim per purchase. Only a refutation permits a second distinct request. | Of 384 present answers, the native reverse pair covers 384 and learned pairing covers 373. The remaining 96 rows have no valid candidate. |
+| S14 | A positive, vector-bound EV02 record renders an affirmative active sentence. Missing and conflicting records stop the row. The source is a controlled simulation. | Zero false statements in all 72 schedules at four budgets. At 240 checks the learned arm abstains 343 times. |
+| S15 | Read the actual emitted string through its pinned embedding and the same visible dictionary. No source, query, packet or sender ID reaches the receiver. | The nearest receiver reverses 67 verified texts for learned and 50 for simple. In a later receiver-only comparison, voice averaging preserves 117 and 127 respectively. |
+
+The [freeze](verification/offers.json) stores proposals, eligible emissions and readback. The [queue](verification/queue.json) records every check and verdict. Reconstructing a budget prefix uses no new labels. The [trace](verification/trace.json) groups the variants retrospectively. The [receiver comparison](verification/receivers.json) reuses the emitted text after the primary score join. No Q45 result changes the default reader, endpoint behavior or historical Q33 and Q44 tests.
 
 ## Integrated revision across S0–S15
 

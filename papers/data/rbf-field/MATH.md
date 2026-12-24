@@ -1,4 +1,6 @@
-# Mathematics of recognition · Q1–Q44
+# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q45
+
+[Q45 · Paid verification and the receiver ceiling](#q45) · [Results](verification/REPORT.md)
 
 [Signed products and semantic direction](#signed-products-and-semantic-direction) tests the information retained by Walsh signs, reciprocal frames and tensor lifts. [Results](phase/REPORT.md)
 
@@ -34,6 +36,7 @@ This is a consolidated derivation of the mathematical advances in [DATAFLOW](DAT
 | [42](#corroboration) | Price contingent purchases and test minimum paid witnesses | Whether source agreement warrants excluding a rival |
 | [43](#formation) | Distinguish concentration, signed growth, finite gain and role accessibility | Whether intervention beats direct inference on new observations |
 | [44](#transport) | Separate transport through decoder layers from survival through text | Whether the intervention beats matched wording on new actions and receivers |
+| [45](#q45) | Price directed claims and separate availability, orientation and readback | Whether the learned ranking delivers more verified relationships at equal cost |
 
 ## Common notation and the five papers
 
@@ -1445,3 +1448,53 @@ Within each frame start with the unit row and set $z_{d+1}=z_d\otimes z_d$. Ther
 Use neutral training keys against the two contextual training frames. Subtract the training mean only on $M$. Divide each channel by its training RMS after centering, floored at $10^{-8}$. Stack the two frames, three depths and three channels. Fit a shared 18-coefficient linear score for the two orientations by minimizing mean directed softmax negative log likelihood plus $0.001\lVert w\rVert^2$. A masked refit uses the same scaling and penalty. A deletion or sign flip at fixed weights tests reliance on a specific fitted channel. Equal voice logits marginalize to the directed softmax and the renderer uses active voice. The inherited mass-gap rule abstains at $10^{-10}$ or below.
 
 On the larger bank the local product at native depth two gained three correct decisions and lost one against a matched refit without the product. Its event-cluster interval for the difference includes zero. In the two-frame reader the product gained three and lost three. See [the matched comparisons](phase/native-results.json) before attributing a gain to any one operation.
+
+<a id="q45"></a>
+
+## Q45. Which claim should SSM verify?
+
+[Experiment](verification/REPORT.md) · [Stage map](DATAFLOW.md#q45) · [Fit and decisions](../../../tools/rbf-field/q45_policy.py) · [Replay](../../../tools/rbf-field/Q45.md)
+
+### Three sources of uncertainty
+
+A query has a single expected directed triple $Y$. Write $B$ for a visible dictionary closed under reversal and $e(c)$ for the unordered participants and verb of claim $c$. The involution $c\mapsto\bar c$ exchanges actor and patient. Given the observation and bank, the chain rule gives, for $c\in B$,
+
+$$
+\Pr(Y=c)=\Pr(Y\in B)\Pr(e(Y)=e(c)\mid Y\in B)\Pr(Y=c\mid e(Y)=e(c)).
+$$
+
+The three terms measure availability, event selection and direction. With first choice $a$, the pair $\{a,\bar a\}$ covers the target exactly when $e(Y)=e(a)$. This is an identity for a two-direction orbit. It gives neither the correct sign nor source support. On the reduced bank the native reader had 291 exact hits, 93 reversals and 96 absent events. The reverse pair therefore covered 384 rows.
+
+Let $b$ be the highest-scoring candidate outside $e(a)$. For each reader separately, use the first two distinct events. For an oriented winner $c$ of each event, form its score, its score minus that of the other event, its native shared coefficient $M$ and the fraction of the four readers supporting its event. The presence fit adds the top-two directed gap and shared-coefficient difference to the first event features. The event fit uses both rows when the truth is visible. The direction fit uses only the matching events. Each fit standardizes columns on its own training examples and minimizes summed binary log loss plus half the squared parameter norm including intercept.
+
+Write $h$ for fitted presence, $u_a,u_b$ for conditional event sigmoid outputs and $p_j=u_j/\max(1,u_a+u_b)$. The cap leaves residual mass for unlisted events. The direction predictor uses the oriented within-event score difference, direct signed role and normalized product from the [signed study](#signed-products-and-semantic-direction). Reflect each training vector with its complemented label and set the final intercept to zero. Thus $d(-z)=1-d(z)$ for $d(z)=\sigma(w^\top z)$. The estimates are
+
+$$
+q_a=h p_a d_a,\qquad q_{\bar a}=h p_a(1-d_a),\qquad q_b=h p_b d_b.
+$$
+
+The learned backup chooses the larger of $q_{\bar a},q_b$, favoring reversal at equality. Removing the two signed inputs from this policy still leaves the reader’s score difference. The ablation tests incremental signal. On this split the learned backup discarded eleven attainable native answers. The native presence Brier score was 0.108, compared with 0.160 for a constant 0.8 presence forecast.
+
+### Buying evidence and transporting it
+
+Let $A$ mean the source has a single usable record, $H$ the observations so far and $F(c)$ the directed readback of the rendered claim. For a unit-cost query the expected immediate joint hit is
+
+$$
+U(c\mid H)=\Pr(A,Y=c\mid H)\Pr(F(c)=c\mid A,Y=c,H).
+$$
+
+The experimental queue approximates source availability by $\alpha=0.8$ and transport by a single reference rate $\rho=0.55208$ from the policy fitting split. It prioritizes the winner first on a row, then allows a backup $c$ to compete globally after an explicit no.
+
+$$
+v_1=\rho\alpha q_a,\qquad v_2=\rho\frac{q_c}{\max(1-q_a,10^{-12})}.
+$$
+
+A no reveals a usable record and excludes $a$ under the fixture semantics. The fraction is exact for mutually exclusive claims if $q$ is the correct distribution conditional on availability, or if availability gives no extra information about $Y$. The latter is an approximation here. Missing events always have a record while some present ones do not. An unavailable or conflicting response ends the row. An explicit no never authorizes the backup. This is greedy immediate utility with no lookahead value for a first rejection.
+
+**A limitation follows directly from the equation.** The same positive $\rho$ multiplies both priorities and cancels from their ordering. It cannot distinguish two equally plausible messages of different readability. For a fixed bank and deterministic receiver, the relevant factor for a known rendering is the indicator $\mathbf 1[F(c)=c]$. Its measured test value was hidden from the scheduler. A future estimate must use independent calibration or explicitly price candidate readback.
+
+### Terminal test and receiver ceiling
+
+Let $D_i$ indicate that the emitted text states exactly the supported directed fact and $Z_i=D_i\mathbf 1[F(Y_i)=Y_i]$. A refused row scores zero. The difference in joint hits equals the difference in supported texts minus the difference in losses on return. At 240 checks this was $(137-133)-(67-50)=-13$. Learned gained four joint hits and lost 17. Resampling 60 whole event blocks of eight rows 20,000 times on the frozen schedules gave a central 95% interval of $[-5.00,-0.625]$ percentage points for the change per input. Shared vocabularies and the global queue limit this conditional comparison.
+
+For each of 36 eligible base events the two directions occur four times each. If $n_2$ events preserve both directions and $n_1$ preserve exactly one, then even exhaustive correct transmission can recover at most $4(2n_2+n_1)$ rows with that renderer and receiver. Nearest has $n_2=4$ and $n_1=19$, yielding 108 of 288. In a post-outcome control voice averaging has $n_2=19$ and $n_1=17$, yielding 220. This is a conditional ceiling for these messages and this dictionary. It places no bound on a different wording, source channel or encoder.
