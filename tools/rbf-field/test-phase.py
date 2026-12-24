@@ -117,6 +117,53 @@ class ReaderTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             result((-raw).tobytes(), side, call)
 
+    def test_anchor(self):
+        from phase_reader import NativeReader
+        from group_math import unit
+
+        t = unit(np.random.default_rng(3420).normal(size=(3, 5, 4, 1024)))
+        r = NativeReader(t)
+        z = r.logits(self.x, self.b)
+        for i in range(4):
+            idx = np.arange(4) ^ i
+            b = self.b.copy()
+            b[1] = b[1, idx]
+            expected = z.copy()
+            expected[:, 1] = z[:, 1, idx]
+            np.testing.assert_allclose(r.logits(self.x, b), expected, atol=1e-10)
+        np.testing.assert_allclose(r.logits(self.x[:1], self.b), z[:1], atol=1e-10)
+        np.testing.assert_allclose(
+            NativeReader(t, "local").logits(self.x, self.b, "local"),
+            self.m.logits(self.x, self.b, "native"),
+            atol=1e-10,
+        )
+
+    def test_missing(self):
+        from group_attention import decode
+
+        scores = self.m.logits(self.x, self.b)
+        first = decode(scores, "phase")[0]
+        masked = scores.copy()
+        masked[np.arange(len(first)), first // 2] = -np.inf
+        second = decode(masked, "phase")[0]
+        for i in range(len(self.b)):
+            reduced = self.b[np.arange(len(self.b)) != i]
+            pred = decode(self.m.logits(self.x, reduced), "phase")[0]
+            restored = pred + 2 * (pred // 2 >= i)
+            np.testing.assert_array_equal(
+                restored, np.where(first // 2 == i, second, first)
+            )
+
+    def test_cube(self):
+        from phase_cube import walsh
+
+        bits = (np.arange(256)[:, None] >> np.arange(8)) & 1
+        z, r, w = walsh(bits)
+        np.testing.assert_array_equal(z @ z.T, 256 * np.eye(256))
+        np.testing.assert_allclose(
+            (r * w) @ z.T, 0.5 ** (bits[:, None] != bits).sum(-1)
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

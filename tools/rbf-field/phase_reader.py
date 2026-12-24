@@ -4,9 +4,8 @@ import numpy as np
 from scipy.optimize import minimize
 from scipy.special import logsumexp, softmax
 
-from group_math import unit
+from group_math import H, unit
 from phase_math import channels, power, characters
-from group_math import H
 
 # Shape of the descriptor tail: frame, tensor depth, channel.
 SHAPE = (2, 3, 3)
@@ -113,6 +112,12 @@ class PhaseReader:
         self.Q = float(1 / np.mean((1 - h) / (1 + h)))
         q = train[1:].reshape(-1, 1024)
         a = features(q, keys, self.pole, self.Q)
+        targets = np.tile(np.arange(2 * len(keys)).repeat(2), len(train) - 1)
+        self.train_heads(
+            a, targets, {k: mask(k) for k in (FITS if all_fits else ("phase",))}
+        )
+
+    def train_heads(self, a, targets, masks):
         # Only the constant character admits an additive offset.
         self.center = np.zeros(SHAPE)
         self.center[..., 0] = a[..., 0].mean((0, 1))
@@ -120,10 +125,7 @@ class PhaseReader:
             np.sqrt(np.mean((a - self.center) ** 2, axis=(0, 1))), 1e-8
         )
         design = self.design(a)
-        targets = np.tile(np.arange(2 * len(keys)).repeat(2), len(train) - 1)
-        self.weights = {
-            k: fit(design, targets, mask(k)) for k in (FITS if all_fits else ("phase",))
-        }
+        self.weights = {k: fit(design, targets, keep) for k, keep in masks.items()}
 
     def design(self, a):
         z = (a - self.center) / self.scale
@@ -163,15 +165,8 @@ class NativeReader(PhaseReader):
         self.Q = 1.0
         q = train[1:].reshape(-1, 1024)
         a = self.values(q, keys)
-        self.center = np.zeros(SHAPE)
-        self.center[..., 0] = a[..., 0].mean((0, 1))
-        self.scale = np.maximum(
-            np.sqrt(np.mean((a - self.center) ** 2, axis=(0, 1))), 1e-8
-        )
         targets = np.tile(np.arange(2 * len(keys)).repeat(2), len(train) - 1)
-        self.weights = {
-            kind: fit(self.design(a), targets, native_mask(depth, kind != "role"))
-        }
+        self.train_heads(a, targets, {kind: native_mask(depth, kind != "role")})
 
     def voice(self, x):
         return (unit(x) - self.origin) @ self.axis

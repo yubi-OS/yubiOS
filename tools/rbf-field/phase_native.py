@@ -1,6 +1,7 @@
 """Exploratory native attribution. Freeze independently of the outcome join."""
 
 import argparse
+import tempfile
 from pathlib import Path
 import numpy as np
 from group_attention import read, decode
@@ -9,12 +10,14 @@ from group_freeze import save
 from group_audit import cluster
 from group_transfer import EVENTS
 from phase_reader import NativeReader
+from phase_cube import controls
 from phase_freeze import verify, panels, ROOT, TEST, CASES
 from phase_audit import score, get, answers
 
 
 def freeze(w, d):
     verify(w)
+    d.mkdir(exist_ok=True, parents=True)
     train = training(w)
     fits = {
         kind + str(depth): NativeReader(train, kind, depth)
@@ -45,7 +48,9 @@ def freeze(w, d):
                 fallback=fallback.tolist(),
             )
         result[name] = dict(
-            methods=items, voice=np.sign(fits["anchor2"].voice(x)).astype(int).tolist()
+            cube=controls(train[0].reshape(-1, 1024), x, b, returned),
+            methods=items,
+            voice=np.sign(fits["anchor2"].voice(x)).astype(int).tolist(),
         )
     save(d / "native.json", result)
 
@@ -79,6 +84,9 @@ def audit(d):
         out[name] = dict(
             voice=int((labels == data[name]["voice"]).sum()),
             metrics=measures,
+            cube={k: score(cases, y, v) for k, v in data[name]["cube"].items()},
+            localMinusMean=paired(methods["local2"], previous["mean"]),
+            localMinusNearest=paired(methods["local2"], previous["nearest"]),
             anchorMinus=comparisons,
             localMinusRole=paired(methods["local2"], methods["role2"]),
         )
@@ -87,12 +95,18 @@ def audit(d):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--freeze", type=Path)
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--freeze", type=Path)
+    mode.add_argument("--work", type=Path)
     p.add_argument("--dir", type=Path, default=ROOT)
     p.add_argument("--write", action="store_true")
     a = p.parse_args()
     if not __debug__:
         raise RuntimeError("assertions required")
+    if a.work:
+        with tempfile.TemporaryDirectory() as tmp:
+            freeze(a.work, Path(tmp))
+            assert get(Path(tmp), "native") == get(a.dir, "native")
     if a.freeze:
         freeze(a.freeze, a.dir)
     elif a.write:

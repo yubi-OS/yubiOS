@@ -50,6 +50,9 @@ def score(cases, y, row):
     # unselected event cannot change the argmax of a unique winner.
     absent = np.where(ids // 2 == y // 2, fallback, ids)
     assert np.all(absent // 2 != y // 2)
+    tied_offers = sum(
+        y[int(i)] // 2 in choices for i, choices in row.get("tieOffers", {}).items()
+    )
     cube = ok.reshape(2, 12, 2, 2)
     return dict(
         correct=int(ok.sum()),
@@ -67,7 +70,7 @@ def score(cases, y, row):
         lost=int((ok & ~back).sum()),
         fixed=int((~ok & back).sum()),
         changed=int((after != ids).sum()),
-        missingOffered=int((absent >= 0).sum()),
+        missingOffered=int((absent >= 0).sum() + tied_offers),
     )
 
 
