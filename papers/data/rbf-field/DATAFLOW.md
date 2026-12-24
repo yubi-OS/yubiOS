@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[Q48 · Directed roles across mention order and voice](#q48) · [Results](q48/results.json) · [Protocol](q48/protocol.json)
+
 [Independent validation of Q47 nearest-key readback](#nearest) · [Report](nearest/REPORT.md)
 
 [Q47 · One wording for both directions](#q47) · [Report](q47/REPORT.md) · [Replay](../../../tools/rbf-field/Q47.md)
@@ -27,7 +29,7 @@ flowchart TD
   S3 --> S5[S5 Charts: bits to PCA-2 to stereographic S^2; PCA planes and spheres]
   S4 --> S5
   S5 --> S6[S6 Curve: Fourier or harmonic ridge curve, gate PC1+PC2 >= 0.40]
-  S5 --> S7[S7 Atom: single-bit flip toward the ideal pole, Delta >= 0]
+  S5 --> S7[S7 Atom: identity or one eligible edit in a frozen chart]
   S3 --> S8[S8 Nulls: curveball fixed margins, label shuffle, dBc level]
   S5 --> S9[S9 Spectra: angular power, heat factor, Walsh degrees]
   S5 --> S10[S10 Classes: focal_prefix, bit, lensed_sphere, then ontology compile]
@@ -214,8 +216,8 @@ The route column identifies deployment counterparts. Research replay uses the lo
 | **S4 Lens** | ambient $L_s=\sigma_p^{-1}\circ(s\,\cdot)\circ\sigma_p$ about the reference pole, with $s$ the inverse RMS reference chart radius ([worked flow](#from-the-chart-to-a-class-weight)); Möbius $\varphi_\theta\in\mathrm{PSL}(2,\mathbb C)$ on $S^2$ (I §3, III Addendum) | I, III, IV §6, V §3 | `occupancy/ambient.py`, `ontology-field/measure.py` `project`, `papers/scripts/gapD_lens_power.py` | `POST /api/jev/corpus/lens` |
 | **S5 Charts** | bits → z-score → PCA-2 → stereographic lift to $S^2$ at power $0.9/\max r$ (deployed) or RMS (recommended); PCA planes and normalized PCA spheres | I §4, IV §6, PR #340 | `point-map/pointmap.js` `frameOps`, `ontology-field/measure.py` | `POST /api/jev/map` |
 | **S6 Curve** | $z(t)=C\phi(t)$ with $t$ from PC1, ridge $C^\star$; $\gamma(x)=b+\sum a_{\ell m}Y_{\ell m}(\varphi_\theta(x))$; gate PC1+PC2 ≥ 0.40 | I §2–3, II §2 | `ontology-field/measure.py` `curve`, `spectral-decomposer` | — |
-| **S7 Atom** | flip $i^\star=\arg\min_i d(\sigma(c+e_i),p^\star)$; $\Delta\ge0$; $\Delta_{\rm corpus}=\sum\Delta_f$ | I §4; `CurvedCorpus.lean` §1 | `rsi-descent`, `point-map` atoms | `POST /api/jev/corpus/atom` |
-| **S8 Nulls** | curveball (row and column sums fixed), label shuffle; $z$, $L=20\log_{10}\lvert z\rvert$ dBc, $(1+b)/(B+1)$ tails | II §3, III; `CurvedCorpus.lean` §8–12 | `corpus-auditor`, `corpus-sonometer`, `point-map/lib/admission.mjs` | `POST /api/jev/corpus/audit`, `POST /api/jev/map/admission` |
+| **S7 Atom** | Minimize over identity and eligible edits in a frozen frame. Sum gains only for fixed additive objectives. See [Q48](MATH.md#q48) for the two different targets. | I §4; `CurvedCorpus.lean` §1 | `rsi-descent`, `point-map` atoms | `POST /api/jev/corpus/atom` |
+| **S8 Nulls** | curveball (margins fixed on the sampled matrix), label shuffle; $z$, $L=20\log_{10}\lvert z\rvert$ dBc, $(1+b)/(B+1)$ tails | II §3, III; `CurvedCorpus.lean` §8–12 | `corpus-auditor`, `corpus-sonometer`, `point-map/lib/admission.mjs` | `POST /api/jev/corpus/audit`, `POST /api/jev/map/admission` |
 | **S9 Spectra** | angular power $P_\ell$, heat factor $e^{-\ell(\ell+1)t}$, Walsh degrees on the cube | III §5, README F9, V §4 | `spectral-defocus`, `spectral-decomposer`, `phonon-dispersion`, `occupancy/spectral.py` | `POST /api/jev/corpus/spherical/swsft` |
 | **S10 Classes** | `focal_prefix_class`, `bit_class`, `lensed_sphere_class` → D1 `map_classes` → 4-layer ontology and 3-level hierarchy | IV, ENDPOINTS (Layered Ontology Engine) | `jev-ontology.js` (SOS mirror) | `GET /api/jev/map/classes`, `POST /api/jev/map/classes/sync`, `GET /api/jev/ontology/mapped-classes`, `POST /api/jev/corpus/oracle` |
 | **S11 Occupancy** | $p_c(q)\propto(\pi_c/n_c)\sum_{r\in R_c}e^{-E(q,r)/\tau}$; $\sum_cA_c=\sum_qa_q$; held-out recognition | V §2–5; `OccupancyBounds.lean` | `occupancy`, `multimodal-occupancy` | — |
@@ -248,7 +250,7 @@ At fixed $\gamma>0$, the pair’s weight becomes $k_s(x,y)=\exp(-\gamma d_s^2(x,
 
 ### 2. Are we determining the most useful, focused dimension?
 
-**Yes, as a number of leading axes, not as a single best axis.** Paper IV's focal point $n^\star$ (half-bit rule) and focus dimension $d_{\rm focus}$ ($V_2$ gate) are implemented and deployed (`/api/jev/map/focal`). Paper IV records two caveats. On 1024-D maps the selected $n^\star$ is not separable from the curveball null. For continuous embeddings the lattice scale must be replaced by an estimated one. Live reference ladders: S 1, 2, 4, 8, 16, 27, 39 and O 1, 2, 4, 8, 16, 30, 48, both giving $n^\star=6$ under the point-map median convention. (PR #340 used `np.median` and reported 38 and $n^\star=5$ on the same bank; its own report notes the point map gives 39.)
+**The rule selects a prefix. Its predictive usefulness requires a held-out comparison.** Paper IV's focal point $n^\star$ (half-bit rule) and focus dimension $d_{\rm focus}$ ($V_2$ gate) are implemented and deployed (`/api/jev/map/focal`). Paper IV records two caveats. On 1024-D maps the selected $n^\star$ is not separable from the curveball null. For continuous embeddings the lattice scale must be replaced by an estimated one. Live reference ladders: S 1, 2, 4, 8, 16, 27, 39 and O 1, 2, 4, 8, 16, 30, 48, both giving $n^\star=6$ under the point-map median convention. (PR #340 used `np.median` and reported 38 and $n^\star=5$ on the same bank; its own report notes the point map gives 39.)
 
 **Added:** the RBF effective dimension $D_\gamma(\lambda)$ as a continuous dial beside $n^\star$. It runs about 2 (S) and 3 (O) dimensions below a column-shuffle null at the median bandwidth.
 
@@ -1041,3 +1043,94 @@ This unnumbered extension keeps the two existing panels and the evidence boundar
 The [shortlist ledger](phase/short.json) and [full ledger](phase/full.json) precede the target join. Each row records direction, voice, a fallback after deleting the winning event and the return direction. The primary branch also saves texts, masses and all directed logits. The [native follow-up](phase/native.json) separates partial lifts from products. The tied cube control records which event removals would resolve a tie. The [audit](../../../tools/rbf-field/phase_audit.py) reconstructs truth from the original event lists and checks the previous baseline decisions.
 
 The combined reader scored 96 and 69 correct on the two 96-row panels. The native control scored 96 and 73, falling to 92 and 69 after re-embedding. Nearest retained 70 on the larger bank. The optional modes leave the default reader, endpoint behavior and numbered questions unchanged.
+
+<a id="q48"></a>
+## Q48. What happens when the first name can occupy either role?
+
+[Prospective design](q48/protocol.json) · [Locked model](q48/model.json) · [Forecasts](q48/plan.json) · [Purchases](q48/paid.json) · [Independent votes](q48/back.json) · [Outcomes](q48/results.json) · [Diagnostics](q48/checks.json) · [Information](q48/information.json) · [Math and audit corrections](MATH.md#q48)
+
+**Neither the learned receiver nor the purchase policy passed.** On new relative clauses the main loss was reversal of a correctly retrieved event. The scalar lens led the paired test. Keep the current defaults.
+
+### Design and provenance
+
+The [protocol and text hashes](https://github.com/yubi-OS/yubiOS/commit/e09c292bf299f87e019345a6ee01b4b119d8cf8f) preceded acquisition. The [fit and decision rules](https://github.com/yubi-OS/yubiOS/commit/494d63dc00da317d83532b963e570ae6a78dfd6c) preceded held-out decisions. Twelve blocks fit the models and six calibrated rejection and temperature. The last 36 used new names, two new openings, new predicate pairs and a relative construction family withheld from the Q48 fit. Each of twelve test verb menus recurs three times with new names. This split is internal to Q48. The earlier program and encoder may already have encountered individual verbs.
+
+Each block has four invented names, six unordered pairs, two predicates and twelve directed statements. Three pairs have a single supporting claim per direction. One is missing from the bank, one lacks evidence, one has conflicting records. The last two remain visible. Each statement appears in two openings × two voices × two actor positions. Four extra inputs test explicit negation, a missing agent, reported denial and an unspecified action. The 100 inputs face a 50-check budget. Every policy pays for its own first attempts. No retry, abstention or alternate return supplies free evidence.
+
+For example, holding the directed predicate fixed, compare “A was the one who helped B”, “B was the one whom A helped”, “B was the one who was helped by A” and “A was the one by whom B was helped”. Reverse A and B and repeat in both openings. The primary bank offers simpler clauses with the alternate predicate, such as “assisted”. These are authored local equivalences. The factorial design crossed the intended roles and passed a text grammar check. Human naturalness and equivalence judgments remain open.
+
+| Stage | What ran |
+|---|---|
+| S0–S1 | 54 × 196 synthetic rows plus 45 prose and key rows. Cloudflare BGE-M3 CLS returned 1,024 coordinates. Validate float32 shape, finiteness, text alignment and hashes. |
+| S2–S3 | Reuse 96 historical neutral reference vectors for the pole, PCA and thresholds. Project 3,456 factorial test queries after freezing. The additional 144 negative or incomplete cases count in the paid task. |
+| S4–S6 | Evaluate five scales, scalar ranking and the exact reciprocal Gram control. Fit the gated chart curve on references only. |
+| S7–S8 | Compare missing-bit additions toward projected coverage with two-way edits toward the origin. Include identity in both. Separate full-margin and prefix-margin nulls and replay selection. |
+| S9–S11 | Decompose 16-form Walsh energy. Score both directions of five visible events with two key voices each. Measure probability conservation, concentration, role sensitivity and heat. |
+| S12–S13 | Calibrate rejection on missing events. Compare nearest, native, two-frame, centroid voice routing, scalar geometry and the learned signed score. Keep the same native proposal in every paid queue. |
+| S14–S15 | On a positive reply verify the EV02 source–vector binding, reconstruct the ordered clause and render short passive. Score separately embedded returns against the alternate bank. The original-verb bank contains the exact unwrapped return. Active and adaptive counterfactuals use identical verified directions. |
+
+The purchase arms use largest native margin, expected delivery, uniform sampling, or the first 40 expected-delivery choices plus ten random choices from the remaining 60. The receiver sees one vector and shuffled candidate keys. Reversing candidate order and role convention and scoring an isolated row check for index dependence. The secondary known-voice, opposite-voice and text-parser controls have additional information. Bank deletion replaces both directions and both voices for the true event with a different predicate on the same names. All diagnostic re-embeddings are research overhead. They do not count as verified deliveries.
+
+### Held-out results
+
+The [predictions, receipts and readbacks](https://github.com/yubi-OS/yubiOS/commit/5f1265b56296410c48cf116cf77a8f87aea4b208) were saved before the outcome join.
+
+The receiver denominator is 36 blocks × five visible events × eight frames. A pair counts only if the reader gets both directed statements right on separate calls. A single direction counts once in the second column. The bank includes unsupported competitors. The original-verb column retains the same complex queries but replaces the alternate verbs in the simple keys.
+
+| Receiver | Correct /2,880 | Both directions /1,440 | Both correct | Original verb correct /2,880 |
+|---|---:|---:|---:|---:|
+| Nearest | 1,696 | 363 | 25.21% | 1,741 |
+| Native signed | 1,698 | 298 | 20.69% | 1,811 |
+| Two-frame | 1,709 | 308 | 21.39% | 1,834 |
+| Voice centroid routing | 1,548 | 199 | 13.82% | 1,623 |
+| Scalar-weighted nearest | 1,736 | 428 | 29.72% | 1,795 |
+| Q48 signed candidate | 1,718 | 376 | 26.11% | 1,815 |
+
+Q48 gained 13 pairs over nearest, +0.90 percentage points [−1.60, +3.68]. It lost 52 to scalar weighting, −3.61 [−6.04, −1.32]. The interval against nearest includes zero under both block and verb-menu resampling. Against scalar the menu interval is [−6.11, −0.90] points. The candidate also lost pairs to nearest in active actor-last and passive actor-first constructions. Scalar weighting led this panel. Its selection after comparison requires a fresh test before changing the reader.
+
+| Construction | Nearest correct /720 | Q48 signed /720 | Scalar-weighted /720 |
+|---|---:|---:|---:|
+| Active, actor first | 341 | 369 | 333 |
+| Active, actor last | 440 | 431 | 450 |
+| Passive, actor first | 351 | 339 | 347 |
+| Passive, actor last | 564 | 579 | 606 |
+
+Nearest retrieved the correct unordered event on **2,880/2,880**. All 1,184 individual errors reversed direction. Of 1,440 matched pairs, [970 collapsed to one order](q48/pairs.json), 107 completely swapped and 363 survived. Nearest repaired **244/1,091** shared signed misses (22.36%, interval 16.64–28.57%). The earlier 46/62 used short passive statements with matching neutral keys. Multiple factors changed here. This comparison cannot isolate a single causal effect.
+
+A retrospective assignment with the true event and both sentences supplied recovered 630 of the 970 collapses. This requires information unavailable to an isolated receiver. The result suggests testing whether a common order bias can be estimated independently of the answer. The text-only grammar control recovered 2,880/2,880 with the authored syntax and original event vocabulary. Known matching and opposite key voice yielded 1,680 and 1,452 under alternate predicates. None of these privileged controls entered a queue.
+
+**A missing event is different from a wrong predicate on the same people.** The calibrated gate admitted 2,859/2,880 visible queries, 63/576 queries with a missing pair and 98/144 nonassertions. Replacing the true predicate with another predicate on the same names left 1,667/2,880 falsely admitted. This similarity gate is unsuitable as a truth check. The independent source check prevented unsupported emissions even when similarity was high.
+
+### Verified delivery
+
+Each row spent 1,800 checks on the same 3,600 inputs. “Correct” means a positive receipt followed by a correct ordered passive return. Silence includes unpurchased inputs and all nonpositive replies.
+
+| Queue | Yes | No | Unknown | Conflict | Silent | Correct nearest | Correct Q48 signed | Nearest per 100 inputs |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Native gap | 651 | 507 | 347 | 295 | 2,949 | 631 | 639 | 17.53 |
+| Expected delivery | 672 | 451 | 318 | 359 | 2,928 | 662 | 662 | 18.39 |
+| Uniform | 508 | 655 | 355 | 282 | 3,092 | 484 | 491 | 13.44 |
+| Randomized audit | 624 | 525 | 324 | 327 | 2,976 | 607 | 613 | 16.86 |
+
+At fixed nearest readback, 21 more positives and ten fewer readback errors explain the 31 additional deliveries over gap. The gain per 100 inputs was +0.86 [−0.28, +1.97] versus gap and +4.94 [+3.58, +6.22] versus uniform. The expected queue won, tied and lost against gap in 19, five and 12 blocks. Its forecast was 737.16 correct versus 662 realized. The corresponding 662/672 conditional accuracy (98.51%) coexists with 18.39% delivery across all inputs. EV02 traffic was 1,787,890 bytes and rendered messages took 28,927 UTF-8 bytes for this arm. The randomized audit estimated 25.89 correct per 100 under checking every native proposal. This estimate spends twice the primary budget in expectation for its target policy.
+
+On 360 visible short returns, unwrapped exact keys yielded 340 passive and 165 active successes. Alternate-predicate keys yielded 302 passive and 163 active. Only one of 360 coherent forecasts crossed the switching threshold. The switch neither repaired nor harmed a direction. The linear comparator also yielded zero net change. Zero unsupported emissions reflects an exact structured source with known bindings. These results cannot establish factual reliability on open prose.
+
+### Independent prose check and replay
+
+[English Parallel Universal Dependencies](https://github.com/UniversalDependencies/UD_English-PUD/tree/a697bab43d4111073356de0df5802488bca3de7e) provides independent grammatical annotations under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Select every VBD or VBN verb with a direct proper-noun subject and object. Compare the full sentence against its subject–verb–object heads and their reversal, with all 30 triples competing. This secondary diagnostic supplies the annotated heads as candidates. Factual truth requires a separate source check. Nearest found the correct unordered triple on 15/15 and the annotated direction on 11/15, also 11/15 when restricted to the true pair. All 15 subjects precede their objects in these examples. The synthetic crossover remains necessary.
+
+Use the [Q45 Python environment](../../../tools/rbf-field/Q45.md) with assertions enabled. For the full replay supply the saved input archive and the [pinned CoNLL-U](https://github.com/UniversalDependencies/UD_English-PUD/blob/a697bab43d4111073356de0df5802488bca3de7e/en_pud-ud-test.conllu). The original run used Python 3.12.16, NumPy 2.3.5 and SciPy 1.17.0, with 63 prior tests and ten Q48 tests passing. PyTorch was unavailable, so the run loaded the original non-neural functions and configuration without initializing neural modules. The structured path was tested. Free generation was outside this run. The public join requires only Python and NumPy. It reconstructs truth and validates request outcomes, relying on the frozen predictions and packet lengths.
+
+```bash
+set -eu
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+t=tools/rbf-field
+(cd papers/data/rbf-field/q48 && sha256sum -c SHA256SUMS)
+python "$t/test_q48.py"
+python "$t/q48_audit.py"
+python "$t/q48_checks.py"
+python "$t/q48_replay.py" /path/to/ssm-q48-inputs.zip /path/to/en_pud-ud-test.conllu
+```
+
+The [generator](../../../tools/rbf-field/q48_data.py) fixes row order. Each block stores original, alternate and replacement banks (24 rows each), 100 queries and 24 short messages. The archived ssm-q48-inputs.zip has SHA-256 `c551aab18244157d099d5b9e5ca5655640d6f8e398ad3f1a5207421e2803ee50`. The archive also contains three rows per PUD example and the four historical reference files. The [replay](../../../tools/rbf-field/q48_replay.py) checks all manifests, refits the estimator, verifies queues, reissues source checks, rebuilds packets and compares eight JSON outputs byte for byte in a temporary directory. To reacquire independently, generate inputs with `q48_data.py OUTPUT PUD` and apply [review_bank.py](../../../tools/rbf-field/review_bank.py) to each numbered text list and prose.json with the locked model and CLS pooling. A new provider run is separate evidence.

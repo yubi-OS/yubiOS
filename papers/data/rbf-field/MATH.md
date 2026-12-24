@@ -1,4 +1,6 @@
-# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q47
+# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q48
+
+[Q48 · Directed roles across mention order and voice](#q48) · [Results](q48/results.json) · [Protocol](q48/protocol.json)
 
 [Independent validation of Q47 nearest-key readback](#nearest) · [Report](nearest/REPORT.md)
 
@@ -114,6 +116,8 @@ $$
 \Delta D_0(d)=\log_2(N_d/N_{d-1}),\quad
 n^\star=\max\{d:\ \Delta D_0(j)\ge 1/2\text{ for all }1\le j\le d\}.
 $$
+
+Each binary prefix splits into at most two children. This bounds the gain between zero and one bit. At half a bit the count grows by $\sqrt{2}$. Continuous packing has no such binary restriction. See [the corrections](#q48).
 
 The $V_2$ gate $2/V_2\le5$ and the kernel effective dimension $\sum_i\lambda_i/(\lambda_i+\eta)$ for operator eigenvalues $\lambda_i$ and $\eta>0$ are distinct measurements. The small banks retained six bits, the 404-reference replay eight. At zero bits all items share a cell. A continuous address can only survive if retained separately. [FocalBounds](../lean/FocalBounds.lean) · [Full-circle ladder](full-circle.json)
 
@@ -1449,7 +1453,7 @@ $$
 I_Q(x)=\frac{2Q(x-hp)+[Q^2(1-h)-(1+h)]p}{Q^2(1-h)+(1+h)}.
 $$
 
-The poles exchange, the fixed radius is $Q^{-1/2}$, and $I_Q^2=I$. This map differs from the inverse dilation $L_{-u}$. Apply it to both query and keys. Its numerical round trip and the return of an emitted sentence measure different phenomena.
+The simultaneous Gram scores equal those of plain dilation at power $Q$ by the [Q48 factorization](#q48). The poles exchange, the fixed radius is $Q^{-1/2}$, and $I_Q^2=I$. This map differs from the inverse dilation $L_{-u}$. Apply it to both query and keys. Its numerical round trip and the return of an emitted sentence measure different phenomena.
 
 Within each frame start with the unit row and set $z_{d+1}=z_d\otimes z_d$. Therefore $s_d=\langle z_d(x),z_d(k)\rangle=s_0^{2^d}$ for $d=0,1,2$. Compute scalar kernels directly. Squaring **before** character extraction mixes signed channels, for example $R(s^2)=2(MR+VJ)$. Squaring **after** extraction gives $R(s)^2$, which has lost orientation. Tensor lifts add nonlinear features of existing observations. They supply no independent evidence.
 
@@ -1713,7 +1717,7 @@ J_e(g)=\prod_{d,r}h_{edrg},\qquad
 G_e(g)=P(J_g=1,J_0=0\mid F_e)-P(J_g=0,J_0=1\mid F_e).
 $$
 
-The product defines an observed conjunction. The two probabilities describe paired outcomes. Multiplying reader success probabilities would assume independence. Separate ridge logistic fits predict repair and harm using neutral role contrasts, competitor differences, voice interactions, dilation, entropy, concentration and heat. Direction means and absolute differences make the common rule invariant under exchanging the participants. A unique maximum above 0.025 changes the rule. Otherwise retain the default. The numerical [fit and calibration](q47/lock.json) use 18 and six replication blocks respectively.
+The product defines an observed conjunction. The two probabilities describe paired outcomes. The separate Q47 estimates violate their joint constraints in some cases. [Q48](#q48) retains this historical run and imposes coherence on new forecasts. Multiplying reader success probabilities would assume independence. Separate ridge logistic fits predict repair and harm using neutral role contrasts, competitor differences, voice interactions, dilation, entropy, concentration and heat. Direction means and absolute differences make the common rule invariant under exchanging the participants. A unique maximum above 0.025 changes the rule. Otherwise retain the default. The numerical [fit and calibration](q47/lock.json) use 18 and six replication blocks respectively.
 
 Averaged across 288 eligible events and four rules, predicted repair frequency was 0.0620 versus 0.0321 observed. Predicted harm was 0.1900 versus 0.1753. On held-out blocks, the pair-success Brier losses were 0.16669 (margin), 0.15049 (geometry) and 0.15044 (geometry plus information). The latter two scored 0.15213 and 0.15316 on transfer. The added information did not establish a reproducible gain. The direct repair/harm selector is a separate fit. It achieved 255/288 against 257/288, leaving a signed fraction $(255-257)/(278-257)=-0.0952$ of the hindsight gap closed.
 
@@ -1806,3 +1810,87 @@ The original point estimate also has sampling error. A separate exploratory resa
 Weighting by verification multiplicity gives nearest 2,423/2,447 paid occurrences. Its paired gain intervals in points are [−0.60, +0.79] against native and [−0.49, +1.04] against two-frame. Among skipped directions nearest recovered 209/225 against 176 and 177 respectively. A different mix of directions changes the apparent value of switching heads.
 
 Holding the vectors fixed, the [bank restriction](nearest/bank_control.json) reduced shared passive repairs from 46/62 to 3/62 with active-only keys and raised them to 47/62 with passive-only keys. Nearest thus depends strongly on whether the bank supplies a matching grammatical form. This control uses known grammar and exact unwrapped sentences. It does not demonstrate a learned routing policy or unrestricted semantic reconstruction.
+
+<a id="q48"></a>
+## Q48. Can a directed relation survive a change in mention order?
+
+[Protocol](q48/protocol.json) · [Paired outcomes](q48/results.json) · [Information](q48/information.json) · [Dataflow and replay](DATAFLOW.md#q48)
+
+### Corrections to the five-paper interpretation
+
+These corrections govern the SSM reading of the earlier papers. The historical files, estimates and failed experiments remain reproducible. [Executable examples](../../../tools/rbf-field/q48_math.py) accompany the corrections.
+
+**S7, Papers I and III.** A minimum over forced edits need not improve on the current state. Cross each of $(1,0),(0,1),(0,0)$ with the multiset of third bits $1,1,0$, appending six ones to every row. All nine sections have equal weight. Population variances along the three nonconstant principal axes are $1/3,2/9,1/9$. The thresholded aggregate and ideal both project to $(0,1/3)$ up to signs on the first two centered PCs. The initial chord is zero. Either allowed addition makes it $1.056996$. With a frozen frame and $C(c)=\{c\}\cup\{c+e_j:c_j=0\}$ the inequality $d(c)-\min_{u\in C(c)}d(u)\ge0$ follows immediately, even on a full row. This agrees with [Lean's initialized minimum](../lean/CurvedCorpus.lean#L96-L116). Only a fixed sum of such objectives inherits linear composition. The joint MMD reduction has an additional $-2/n^2$ times the sum of the mixed kernel differences over unordered edited pairs.
+
+Q48 records this restricted move and the historical two-way bit toggle toward the chart-origin pole separately. The all-ones PCA code depends on sign conventions. Here it is a diagnostic target under the saved numerical frame. A closer chart point does not imply a better semantic decision.
+
+**S3–S6, Paper II.** For positive trace and rank $r$, $V_2\ge\min(1,2/r)\ge 2/D$ for $D\ge2$, since the two largest eigenvalues average at least the mean of the positive ones when $r\ge2$. Exact $V_2=1$ means rank at most two. A rounded 1.0000 does not certify rank. Centering also bounds $r\le n-1$. The proxy $2/V_2$ is a reparameterization. The participation ratio uses the whole spectrum.
+
+Appending standardized columns can raise $V_2$. Start with two independent correlation blocks of size two, both with off-diagonal 0.1. Append $(X_1-X_2)/\sqrt{1.8}$, orthogonal to the leading eigenspace. The positive eigenvalues change from $(1.1,1.1,0.9,0.9)$ to $(1.9,1.1,1.1,0.9)$, so $V_2$ rises from 0.55 to 0.60. The historical decline with nuisance columns was empirical.
+
+**S3, Paper IV.** For nested binary prefixes $N_d\le N_{d+1}\le2N_d$. A half-bit multiplies effective count by $\sqrt2$ and equal-cell mass by $1/\sqrt2$. Halving mass takes one bit. Continuous greedy packings can gain more than one bit per axis and need not be nested. Three separated points on one axis already give $\log_2 3$ bits. Subtracting two greedy lower bounds does not bound the difference in the true maxima. A lost certificate alone does not demonstrate an erased class.
+
+**S4 and S11, Paper V.** Use multiplicative scale $s$ here, or $s=e^u$ in the log-scale convention. For a unit pole $p$,
+
+$$
+c_s(x)=\frac{2s}{1+p^\top x+s^2(1-p^\top x)},\qquad
+1-L_s(x)^\top L_s(y)=c_s(x)c_s(y)(1-x^\top y).
+$$
+
+This exact finite-pair identity follows by dividing the stereographic distance at $s$ by its value at one. It extends continuously to coincident points. At a fixed query, nearest-key ranking only needs $c_s(y)$ times native cosine distance. Gibbs voting retains the query factor as a change of precision. Conservation of the total amount follows from normalizing each query and says nothing about calibration.
+
+For $H_p=I-2pp^\top$, substitution gives $I_Q=H_p L_Q$. Since $H_p^\top H_p=I$, simultaneous reciprocal Gram scores are exactly dilation scores at $Q=s^2$. The equality persists through tensor powers and Walsh transforms of those scores. A one-sided comparison changes. The two-frame reader can gain from reweighting relative to native geometry. Its scores cannot distinguish reflection from plain dilation. Q48 checks all visible query–key entries and nearest winners. The five measured scales are $1,s,2s,Q,2Q$, separating the earlier information sweep and Q47 feature convention.
+
+**S8.** The historical chain keeps eight-bit margins before inspecting a selected prefix. That preserves each included column total, but the prefix row sums can change. Q48 also samples on the prefix itself, fixing its margins, and reruns depth selection on each full draw. Four chains per setting use 192 trades per sweep, eight discarded sweeps and 32 retained sweeps each. These correlated draws describe a reference distribution. No independent permutation tail or mixing guarantee follows.
+
+### A factorial design where word order can disagree
+
+Use bits $d,o,v,\ell$ for direction, opening, passive voice and actor mentioned last. In the earlier templates $\ell=v$ and first-name order was $d\oplus v$. Q48 balances all sixteen assignments. The name-order character $(-1)^{d+\ell}$ is orthogonal to $(-1)^{d+v}$ within each event. The [Hadamard calculation](../../../tools/rbf-field/q48_math.py) divides by 16. In the stored energy vector the indices for direction, voice, actor-last, name order and direction × voice are 8, 2, 1, 9 and 10. The controlled factors break the previous alias. They cannot remove every syntactic cue or establish causality inside the encoder.
+
+The candidate fits one shared conditional logit over ten directed alternatives. It uses cosines for both voices, contrasts with the reverse, interactions with a learned voice contrast, historical signed scores and scalar reweighting. Predictions use one vector and the shuffled bank. Temperature and a similarity rejection threshold are calibrated on separate blocks. Access to the original words, the true voice or event identity is restricted to diagnostics. The policy always proposes the historical native winner.
+
+### One joint switch distribution
+
+The [Q47 logits](q47/predict.json) are preserved as historical scores. Six of 864 eligible nondefault action forecasts violated disjointness. Their largest repair-plus-harm sum was 1.294996. For the 53 selected changes expected repairs and harms summed to 16.90 and 4.15 against four and six observed. Comparing separate marginal models also requires common conditioning features.
+
+For the new nearest receiver let $J_0$ be passive success and $J_1$ active success on the same directed return. This is a direction-level control. Q47's common rule used both directions and two heads. For shared, pre-purchase key features $F$, fit $p=P(J_0=1\mid F)$, $a=P(J_1=1\mid J_0=0,F)$ and $b=P(J_1=0\mid J_0=1,F)$. The default outcome is a training label only. Rows index default failure and success, columns index alternative failure and success.
+
+$$
+P(J_0,J_1\mid F)=
+\begin{pmatrix}
+(1-p)(1-a)&(1-p)a\\
+pb&p(1-b)
+\end{pmatrix},\qquad G=(1-p)a-pb.
+$$
+
+Consequently $G=P(J_1=1\mid F)-p$, the four cells sum to one and repair plus harm is at most one. Use active only for $G>0.025$ in the secondary switch control. Compare with a direct ridge fit of $J_1-J_0$. Coherence does not ensure calibration. Development contained only five default misses and no repairs among 120 visible directions.
+
+For the primary paid queue use $P(\mathrm{yes}\mid x,F)\,p(F)$. This factorization approximates conditional readback given a positive reply using the forecast trained on the balanced visible menu. It assumes that geometry captures enough of the dependence. Only observed delivery tests the approximation. No label, source outcome or observed return is used in a purchase decision. In the audit arm the top 40 have inclusion probability one and every other input has probability $10/60$. The total from weighting observed successes by reciprocal inclusion estimates the all-check total under this same proposal and fixed source. It cannot identify new answers to different proposals.
+
+### S0–S15 measurements on the held-out blocks
+
+The numeric [information file](q48/information.json) separates the pooled chart from within-bank measurements. The chart uses all 3,456 factorial queries. Voice and order diagnostics and all receiver rates below use the 2,880 visible ones, with their original balanced frequencies.
+
+The reference ladder was 1, 2, 4, 8, 14, 21, 28, 30, 31. The half-bit rule stopped at five. At that prefix the full-margin null averaged 31.00 cells and the prefix-margin null 31.21, versus 21 observed. Reselecting depth on full draws yielded six in 109 and seven in 19. The native top-two share was 0.26361 and the bit share 0.40794. The reference curve passed the latter gate and kept 327 of 1,728 role pairs separated, equal to the original two-PC chart count. Adding only missing bits toward projected coverage reduced distance on 3,379 rows and merged 16 pairs. The two-way origin rule improved 3,272 and merged 24. Neither restored a separation.
+
+The largest error in the reflection and scalar identities over 69,120 query–key comparisons was $2.34\times10^{-15}$ or less. The scalar winner matched the full dilation at $Q$ on every row. Walsh mean squared norms were 0.050925 for opening, 0.002203 for voice, 0.001514 for first-name order, 0.000372 for directed role and 0.000263 for direction × voice. First-name order carries about 4.07 times the role energy here. Energy alone does not explain the reader's choice.
+
+| Information measurement | Q48 result and scope |
+|---|---|
+| 1. Conditional entropy | At native precision 32 the Gibbs chain gives 0.09783 event, 0.98823 direction given event and 0.75383 voice given directed event, totaling 1.83989 bits. Across all eight-bit test codes 0.94195 empirical direction bits remain conditional on event and code. |
+| 2. I–MMSE | At SNR 1, center the four projections for fixed opening and actor position and multiply by ten. Direction information in bits at $1,s,2s,Q,2Q$ is 0.01259, 0.01564, 0.00702, 0.00436, 0.00121. Normalizing each quartet to unit variance gives 0.26910–0.27126 bits. The two finite-difference derivative errors are below $10^{-6}$ in nats per SNR unit. The apparent scale advantage shrinks after matching variance. |
+| 3. Processing | Native empirical directed information goes 3.32193 → 2.42796 → 2.32193 bits from visible vector to native first proposal to event. Restart after evidence. The balanced nearest passive path goes 3.32193 → 2.99971. A one-to-one reversal retains all bits while destroying every correct direction. |
+| 4. Rényi occupancy | At precision 32, mean collision-effective keys and events are 3.244 and 1.027 natively, 8.191 and 2.111 at $Q$. Mean effective counts use per-row probabilities before averaging. Event concentration can coexist with near-maximal direction uncertainty. |
+| 5. Bottleneck | Native proposals cost 2.75030 bits and keep 2.42796 semantic bits with 0.04462 conditional voice bits. Removing order costs 2.32193, keeps 2.32193 and leaves a full direction bit unresolved. Signed, native Gibbs and native signed log losses are 1.02957, 0.99865 and 1.75445 bits. Only the Q48 signed temperature used the calibration split. |
+| 6. Heat | Over precisions 8, 16, 32, 64, 128, native mean heat peaked at 16 while the best native Gibbs direction count occurred at 64. At $Q$ the corresponding grid points were 64 and 128. The heat curve describes sensitivity. It supplies no verified truth label. |
+| 7. Rate–distortion | For ten equiprobable visible directions, $q=2^{-b}$, $Z=1+q+8q^2$, $D=(q+16q^2)/Z$, $R=\log_2(10/Z)-bD$. Blahut–Arimoto matched 2.73550 bits at 0.11429 and 3.18163 bits at 0.01919. Balanced passive nearest distortion was 0.16111. This source reference assumes knowledge of the fact and excludes abstention, verification and packet traffic. |
+
+The actual sender observes $X$ and seeks a hidden $Y$. For fixed history and bank, the indirect calculation would average the cost over the posterior, $\tilde d(x,a)=\sum_y P(y\mid x)d(y,a)$, and minimize $I(X;A)$ subject to the mean cost. The current exact-source benchmark does not identify that posterior. Repeated deliveries, the query budget, EV02 traffic and the possibility of withholding an answer must remain explicit.
+
+### Paired decision, uncertainty and bias
+
+Each of 36 test blocks contributes 40 receiver trials and 100 paid inputs. The predeclared receiver comparison requires a five-point gain and a strictly positive lower endpoint against **every** frozen comparator plus no point loss in any voice × actor-position cell against nearest. Paid delivery requires five additional correct per 100 and a positive lower endpoint against gap and uniform, with no unsupported output and a one-sided 95% upper bound of at most 10% on unsafe blocks. Marginal simulated power was 0.8567 for a five-point effect under Gaussian paired block differences with SD 0.09. This is a planning sensitivity for one contrast. Passing all gates can be less likely.
+
+Use 20,000 paired whole-block bootstrap draws, seed 4808 and central 97.5% intervals to split the two primary families. The main test is conjunctive within each family. Other contrasts are descriptive. With no unsafe blocks, the independent-block binomial upper endpoint $1-0.05^{1/36}$ is 7.98%. Treating repeated predicate menus as 12 independent units raises it to 22.09%. No population safety guarantee follows. Regrouping by menu gives [−1.04, +2.92] points for signed minus nearest and [0.00, +1.83] deliveries per 100 for expected minus gap. The held-out construction family and source design are fixed. Neither primary gate passed.
+
+A [retrospective diagnostic](q48/pairs.json) supplies the correct event and both opposing messages. With margins $m_+$ and $m_-$ measured in the same direction convention, write $A=(m_+-m_-)/2$ and $B=(m_++m_-)/2$. Both within-event winners are right when $A>|B|$. Enforcing one answer per direction gives the correct assignment when $A>0$. This subtracts common order bias, at the price of privileged pairing. Nearest achieved 993/1,440 under this assignment versus 363 independent joint hits. The 630 corrected collapses cannot be credited to a single-message policy. A future bias estimate must work without seeing the paired message or the true event.
