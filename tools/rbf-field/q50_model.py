@@ -237,10 +237,13 @@ def collect(root, kind=None, seed=0):
             if kind == "role":
                 y *= np.tile(np.repeat(rng.choice([1, -1], 5), 16), 2)
             if kind == "voice":
+                ref = np.ascontiguousarray(ref)
+                before = ref.copy()
                 for row in ref.reshape(10, 2, 2, 2, -1):
                     for role, last in product(range(2), repeat=2):
                         if rng.integers(2):
                             row[role, :, last] = row[role, ::-1, last].copy()
+                assert not np.array_equal(ref, before)
             if kind == "event":
                 ref = np.roll(ref, rng.integers(1, 5), axis=0)
         ev, f, b, diag = make(x, k, ref)
