@@ -552,7 +552,7 @@ target "pq-tls-verify" {
   context     = "."
   dockerfile-inline = <<-DOCKERFILE
     # dhi.io/debian-base:trixie-debian13-dev
-    FROM dhi.io/debian-base@sha256:c821d6a33d76d26c844209ba38b2e014b8a48224f1511d573639c48f47186d6e
+    FROM dhi.io/debian-base@sha256:6aef1f9cfb661b27c46fb0676e82ee544e47a921ca30278091a6c22ec61ed06a
     SHELL ["/bin/bash", "-c"]
     RUN <<'VERIFY'
     set -euo pipefail
