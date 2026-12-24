@@ -9,10 +9,12 @@ from pathlib import Path
 from random import Random
 
 import numpy as np
-from axis_data import MENU, names, clause
-from q48_data import D as OLD, FAMILIES, save, digest, neutral
+from axis_data import MENU, clause, names
+from order_data import VERBS
+from order_data import names as order_names
+from q48_data import FAMILIES, digest, neutral, save
+from q48_data import D as OLD
 from q48_data import names as previous
-from order_data import VERBS, names as order_names
 from q49_data import ACTIONS, roster
 
 D = OLD.parent / "q50"
@@ -107,8 +109,45 @@ def people():
     pool = [
         a + b
         for a, b in product(
-            "Ava Brello Cira Dano Elri Freya Garo Heri Imla Jeru Keno Lero Moya Neri Ofra Pina Rina Seska Turo".split(),
-            "bryn chay dorn farn gath hoon jinn kelt lorn minn nash pell qir roff sud tel".split(),
+            [
+                "Ava",
+                "Brello",
+                "Cira",
+                "Dano",
+                "Elri",
+                "Freya",
+                "Garo",
+                "Heri",
+                "Imla",
+                "Jeru",
+                "Keno",
+                "Lero",
+                "Moya",
+                "Neri",
+                "Ofra",
+                "Pina",
+                "Rina",
+                "Seska",
+                "Turo",
+            ],
+            [
+                "bryn",
+                "chay",
+                "dorn",
+                "farn",
+                "gath",
+                "hoon",
+                "jinn",
+                "kelt",
+                "lorn",
+                "minn",
+                "nash",
+                "pell",
+                "qir",
+                "roff",
+                "sud",
+                "tel",
+            ],
         )
     ]
     Random(5001).shuffle(pool)
@@ -238,10 +277,11 @@ def power():
                 & (d[:, k + 2] <= 0)
                 & (d[:, k + 3 : k + 7] >= 0).all(1)
             )
-        out[str(effect)] = dict(
-            excludeZero=clear[:, [0, 7]].mean(0).tolist(), joint=float(joint.mean())
-        )
-    return dict(n=N, sd=sd.tolist(), planning=out)
+        out[str(effect)] = {
+            "excludeZero": clear[:, [0, 7]].mean(0).tolist(),
+            "joint": float(joint.mean()),
+        }
+    return {"n": N, "sd": sd.tolist(), "planning": out}
 
 
 def generate(root, path):
@@ -276,7 +316,7 @@ def generate(root, path):
         lines.extend([txt] + strings)
     save(root / "prose.json", lines)
     hashes["prose"] = digest(root / "prose.json")
-    save(root / "manifest.json", dict(text=hashes, ewt=[r[:3] for r in items], power=power()))
+    save(root / "manifest.json", {"text": hashes, "ewt": [r[:3] for r in items], "power": power()})
     print(N, len(lines), power())
 
 
