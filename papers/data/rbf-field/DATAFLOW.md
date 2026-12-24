@@ -775,3 +775,15 @@ The optional post-study retry reached 92/96 on those same fresh rows. The two so
 5. Pass semantic measurements to a frozen subword model, copy verified spans and return candidates to the encoder. Each correction records a retained text and score. Recheck role order with an independent receiver. Empty proposals, missing evidence and root fallback remain observable outcomes.
 
 The new programs operate offline except explicit bank generation. Existing production routes and historical benchmark definitions stay fixed.
+
+## Semantic reconstruction revision
+
+[Study design](reconstruction/PLAN.md) · [Results and limits](reconstruction/REPORT.md) · [Reader and replay](../../../tools/rbf-field/RECONSTRUCTION.md) · [Math](MATH.md#semantic-reconstruction-revision)
+
+1. Check the encoder and row width. Preserve the exact received row and hash it before any normalization.
+2. If the caller supplies a source-bound fact record, check the binding and schema, reject inconsistent claims, preserve event identity, role order, polarity and units, and render only those claims. An empty record abstains.
+3. For research with a bare embedding, fit reference geometry separately from language supervision. Train the bridge on 50,000 ordered sequences. Adapt on 1,252 separate pairs. Teach correction using actual earlier drafts and their returned embeddings. Keep all 1,024 native coordinates.
+4. Record proposals before selection. Send only unique generated strings to the encoder when explicitly replaying the study. For each correction, feed the incumbent text, returned vector and tangent residual back to the decoder. A higher cosine does not authorize a factual statement.
+5. Join reference outcomes only after generating. Compare direct Q39E, nearest training definition, first proposal, geometric selection, returned text and supplied facts separately. Use held-out role reversals, numeric bindings, candidate coverage and shuffled inputs to identify where evidence is lost.
+
+The offline interface returns an abstention for unverified inputs. Its optional suggestions are labeled separately. No new public route or automatic evidence purchase was enabled. Prior numbered results retain their original priors and scoring rules.

@@ -1253,3 +1253,62 @@ $$y_{i+1}=(1-a_i)y_i+a_i m_i,\qquad B_i=(1-a_i)I+a_i s_i C_i,\qquad T=B_{L-1}\cd
 This calculation follows the unnormalized empirical flow, with unit reference vectors and equal weight per reference. All centered covariances have range in the span of $r_i-r_0$. A thin QR basis $Q$ for the 403 differences reduces the ordered product to $Q^\top TQ$. On its orthogonal complement the product is scalar $s_0/s_L$, repeated 621 times. Include those values to obtain all 1,024 singular values. Extra directions in the QR completion are harmless. The inequality $\sigma_1(T)\le\prod_i\sigma_1(B_i)$ need not be tight because directions can rotate. Neither a positive local eigenvalue nor multiplying per-step maxima identifies the terminal gain. This derivative ends at the last continuous state, before renormalization, token selection or text return.
 
 For the ordered transform, factor the orthogonal DCT-II basis of the equally spaced log-precision samples into lifting steps. Elimination may change individual signs. Sum squared coefficients at indices 1–3 relative to total non-DC energy. Compare an identical transform after a random permutation of time. Check exact reconstruction of every fixed-grid trajectory. See [spectra and finite-difference errors](integration/accumulated.json).
+
+## Semantic reconstruction revision
+
+[Protocol](reconstruction/PLAN.md) · [Implementation](../../../tools/rbf-field/RECONSTRUCTION.md) · [Measurements](reconstruction/REPORT.md). This unnumbered revision leaves the historical Q1–Q44 fits frozen.
+
+### Information supplied at each stage
+
+Let \(x=E(t)\) be a unit vector, \(v\) a prior returned embedding and \(h\) its generated string. The reference map \(f_R\) emits the native input, lens, landmark kernels, class occupancy, log ratios and degree-one/two sign products. The eight output slots query linear maps of those six views and three extra inputs
+
+\[
+ B_\theta(f_R(x),32v,32[x-\langle x,v\rangle v],0).
+\]
+
+At first pass \(v=0\), the first extra vector is zero and the third argument of \(B\) is \(32x\). At correction it is the chord projected onto the tangent plane at the previous return. The last slot is reserved for external evidence and is zero for these fits. Masked encoder states of \(h\) follow the bridge memory. With an empty string this still includes the tokenizer end marker. Every nonpadding piece, including EOS, contributes to
+
+\[
+ L(\theta)=-\frac{1}{\sum_i n_i}\sum_i\sum_{j=1}^{n_i}
+ \log P_{\rm frozen}(t_{ij}\mid t_{i,<j},B_\theta,\mathrm{Enc}(h_i)).
+\]
+
+Each batch uses its own denominator. The reported epoch loss weights batches by contributing tokens. Differentiation reaches the bridge through frozen cross-attention. Order matters even for repeated token multisets. A small float32 model checks loss and memory-gradient parity with standard labels. The saved draft model never saw the adaptation targets during its own fit. Its text and actual return are held fixed during correction. The external and adapted fits share the same reference frame.
+
+Candidate selection maximizes \(x^\top E(\hat t)\) over unique admissible strings. With a supplied orientation test the first choice requires positive support. Later replacements must preserve support and improve cosine by more than \(10^{-8}\). Deterministic ordering breaks ties between new candidates. The incumbent survives an equal score. In dense evaluation there is no orientation oracle. A geometric improvement can reduce fidelity.
+
+### Semantic loss and continuation rule
+
+For each panel record the vector \((C,-S,U,A)\) of explicit contradictions or conflicts, negative supported count, unresolved assertions and abstentions. Unknown wording is unresolved. Source identification requires a strict diagonal win over every other input in the panel. Candidate recall tests whether any beam has support before choosing among beams. Literal spans, word F1, geometry and supplied evidence have separate denominators. The continuation condition on the reused cards and the new role panel is the conjunction
+
+\[
+ \bigwedge_{p\in\{\mathrm{card},\mathrm{role}\}}
+ [C_p\le C_{p,E}]\,[S_p>S_{p,E}].
+\]
+
+Here E is the archived Q39E reader. This filters exploratory experiments. It does not validate a model for deployment. No preference for smaller files can override missing support. Reconstructing the bytes of \(x\) does not guarantee identification of \(t\). If two possible sources map to the same input and have conflicting facts, a deterministic reader with no further evidence must give the same answer on both.
+
+For supplied token vectors \(T_i\), positive total masked lexical mass \(w\) and ordered queries \(q_j\), the optional diagnostic reports mean MaxSim, argmax indices and \(\sum_i w_i u_i T_i/\sum_i w_i\), where \(u_i\) ranges linearly from −1 to 1 after padding removal. MaxSim ignores reversal. Strictly increasing alignment and a signed moment can distinguish some reversals. Neither implies an event role in arbitrary prose.
+
+### Matched controls
+
+For a fixed history of size \(H\) and candidate-specific retained count \(k\), compare the full Q35 menu score with \(\log q_a-0.25k\log(eH/k)\), using zero at \(k=0\), and separately with \(\log q_a-0.25(H-k)\). These penalties favor different kinds of subsets. A third control keeps every answer. The 705 purchases are identical, so this tests terminal selection only.
+
+For the independent EJS readout comparison, let \(d^0_{ab}\) be initial log odds, \(d^H_{ab}\) the hierarchical posterior log odds and \(I_{abj}=(r_{aj}-r_{bj})^2/[\bar r(1-\bar r)]\), with \(\bar r=(r_{aj}+r_{bj})/2\). Define
+
+\[
+ D_{ab}=\sum_{j\in H}\frac{I_{abj}}{1+I_{abj}}
+ \log\frac{P(z_j\mid a)}{P(z_j\mid b)},\quad W_{ab}=1+\sum_{j\in H}I_{abj}.
+\]
+
+Compare \(d^0,d^H,d^0+D,d^H+D\). The last reuses ordinary evidence. On the same five states solve weighted least squares \(\min_{\sum s_i=0}\sum_{i<j}W_{ij}(s_i-s_j-d_{ij})^2\) and the stationary chain with off-diagonal transitions proportional to \(W_{ij}/(1+e^{d_{ij}})\). Only rows with a paid terminal bit are eligible to switch. That bit is excluded from fitting the contrast and tested against each new proposal. It was selected for the original proposal. These are conditional readout controls. Separate price sweeps stop ordinary acquisition below the chosen information price, still charge terminal verification, and report worst-group harms. They supply no distribution-free risk guarantee for a coupled budget.
+
+For child supports \(s_{pc}\) and positive reserve \(b_p\) at a node, divide \((s_{pc_1},\ldots,s_{pc_k},b_p)\) by \(b_p+\sum_c s_{pc}\). The reserve competes directly with children. A low-tail cut with insufficient local examples falls back to reference support. For a predicted node versus a distribution over parents, average the symmetric difference of root paths over parents and sampled trees. A path includes the node itself. This is a tree approximation to DAG transport.
+
+### Interventions and invariants
+
+For each fixed denoiser noise level, examine \(J=\nabla_z(D_\sigma(z)-z)|_{z=0}\) and \(A=(F\otimes I)J(F^*\otimes I)\). Report \(\max\Re\lambda(A_{kk})\) alongside the off-block energy fraction. A stable uniform block and positive nonzero block are necessary for the proposed signature under translation symmetry. Striding, padding, leakage, a nonstationary origin and a finite time schedule limit that interpretation. The local covariance criterion \(sC-I\) is a different derivative.
+
+The Q39D intervention fixes site and dictionary feature before rolling the site or drawing equal-length random directions. In the separate FLAN transfer, fit a 48-dimensional reference PCA on eight memory slots and a 96-unit sparse dictionary. Subtract the largest active dictionary contribution and restore it. Measure mean token log likelihood of the supplied supported statement minus that of its foil. Compare random directions and rotations of the **input rows** with text and masks kept aligned. This probes conditional preference only.
+
+A global tangent control fits a pole \(p\) and covariance basis \(U\) on 8,000 independent rows. Preserve \(d=x^Tp\) and \(z=U^T(x-dp)\), giving \(x=dp+Uz\). The all-branch integer Hadamard control uses exact sums and differences, with parity checked before inverse halving. The earlier low-branch lifting helper is a separate transform. For fixed unit reference rows, perturbing a unit query by \(\delta\) changes any pairwise cosine gap by at most \(2\|\delta\|_2\). A larger original top-two gap certifies the nearest row only. It cannot certify generated text.

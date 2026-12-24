@@ -675,6 +675,8 @@ Composes with:
 
 #### Q28 and Q29 research inputs
 
+The [semantic reconstruction reader](../rbf-field/RECONSTRUCTION.md) runs locally. It accepts one BGE-M3 CLS vector as 1,024 little-endian float32 values, a single-row RBF1 float file, or a source-bound EV01/EV02 record. It returns the vector digest, source, statement and abstention flag. An explicitly requested experimental adapter can add unverified candidates. Offline inference makes no network calls. The research replay separately uses Workers AI BGE-M3 with CLS pooling on public texts and generated candidates. This endpoint returned dense rows only in the tested configuration. No sparse or token-level response is assumed. No new HTTP operation is registered.
+
 The [recognition experiments](../../papers/data/rbf-field/DATAFLOW.md#where-the-two-panels-meet) use offline readers. The following operations add no Worker routes or MCP tools.
 
 | Operation | Input and output |

@@ -1,5 +1,7 @@
 # RBF field study: the five-paper data flow on live embeddings
 
+[Semantic reconstruction revision](reconstruction/REPORT.md) covers the corrected graders, ordered training, Q39E comparison and evidence-only reader. The numbered series remains paused.
+
 > **Restore replay assets first.** Run `python tools/rbf-field/replay_assets.py` from the repository root. The [pinned source archive](https://github.com/yubi-OS/yubiOS/archive/98f89db24033bd080a71f2363d91fb7e80ced871.tar.gz) holds the historical weights, vectors and compressed banks. Each restored file must match ASSETS.sha256. Historical file links and offline commands assume a hydrated checkout. Use `--only repair/vectors.f32` for the title bank, or `--pack /tmp/rbf-assets.tar.gz` then `--archive /tmp/rbf-assets.tar.gz` to transfer a verified copy. This migration reduces the current tree. Earlier commits remain intact.
 
 ## Through Q44
