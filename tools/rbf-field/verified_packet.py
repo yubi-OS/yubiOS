@@ -6,7 +6,6 @@ import numpy as np
 from vector_codec import encode, decode, canonical
 from grounded import expand, fingerprint
 from integration_data import get, save, c
-from external_readers import records, names
 from itertools import permutations
 from subword_bridge import improve
 
@@ -79,6 +78,8 @@ def read(blob):
 
 
 def evaluate(root):
+    from external_readers import records, names
+
     rows, x, _, held = c.bank()
     ids = {rows[i]["term"]: i for i in held}
     clauses = abstain = overhead = 0
