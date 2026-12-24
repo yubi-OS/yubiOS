@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q46
 
+[Independent validation of Q46 passive wording](#passive) · [Report](passive/REPORT.md)
+
 [Q46 · Preserving both directions](#q46) · [Report](survival/REPORT.md) · [Replay](../../../tools/rbf-field/Q46.md)
 
 [Seven entropy measurements across S0–S15](#entropy) · [Q46 plan](entropy/Q46.md)
@@ -1662,4 +1664,32 @@ $$
 \left(H_{bi}^{\rm selected,cal}-H_{bi}^{\rm active,mean}\right)=\frac{22-6}{1152}.
 $$
 
-Each block spends 48 checks. Its net hit change in order was $1,3,0,0,1,2,2,1,2,0,2,2$. With 20,000 paired draws of whole blocks, the central 95% interval was $[0.87,1.91]$ percentage points. No unsupported assertions passed. Across all eligible events the new method recovered both directions on 89/96 versus 73/96. Under the paid schedule itself these counts were 54 and 44. The [research gate](survival/results.json) passed. Keep fixed passive wording as a strong comparator on fresh grammar before changing defaults.
+Each block spends 48 checks. Its net hit change in order was $1,3,0,0,1,2,2,1,2,0,2,2$. With 20,000 paired draws of whole blocks, the central 95% interval was $[0.87,1.91]$ percentage points. No unsupported assertions passed. Across all eligible events the new method recovered both directions on 89/96 versus 73/96. Under the paid schedule itself these counts were 54 and 44. The [research gate](survival/results.json) passed. See the [independent validation](#passive) for the fresh comparison.
+
+<a id="passive"></a>
+
+## Q46 follow-up. Does 401/402 replicate?
+
+**Both signed readers returned 805/816 (98.65%) with fixed passive wording.** This was 1.10 percentage points below the previous result. The passive advantage over active remained positive in both primary paired intervals. [Design](passive/PLAN.md) · [Full results](passive/REPORT.md) · [Replay](../../../tools/rbf-field/PASSIVE.md)
+
+### What the denominator measures
+
+Within block $b$, let $m_{bj}$ be the number of confirmed purchases of directed fact $j$ and $h_{bjv}$ the indicator of exact readback of its canonical sentence in voice $v$. The bank and sentence determine readback, so repeated purchases of one fact repeat its outcome. For eligible set $E_b$ compute
+
+$$
+\widehat p_v(w)=\frac{\sum_b\sum_{j\in E_b} w_{bj}h_{bjv}}
+{\sum_b\sum_{j\in E_b} w_{bj}},\qquad
+w_{bj}\in\{m_{bj},\ \mathbf1[m_{bj}>0],\ 1\}.
+$$
+
+The three weights describe delivery among paid messages, distinct paid statements and all eligible directions. For passive native readback they give $805/816$, $317/324$ and $359/384$. The two-frame reader differs only on the last aggregate at $360/384$. The original 401/402 reduced to 150/151 distinct paid statements. The two readers made exactly the same seven distinct paid mistakes in the new study, so their two scores are dependent.
+
+Among 60 eligible directions never purchased, passive native recovered 42 and two-frame recovered 43. In the balanced design there were 192 equally weighted pairs with zero passive swaps and zero wrong events. The earlier [collapse identity](#entropy) therefore gives $H(Y\mid\widehat Y,B)=25/192$ bits for native and $24/192$ for two-frame, where $B$ identifies the block. Their directional error rates are half those values. The identity requires equal direction weights and cannot be applied directly to repeated paid messages.
+
+### What passed
+
+For each reader, resample 24 whole vocabulary blocks with replacement 50,000 times using the same draws for both voices. Recompute each ratio of totals within each draw. The paired gain equals repairs minus harms divided by paid positives. It was $(56-8)/816$ for native and $(41-9)/816$ for two-frame, with central 95% intervals of $[3.09,8.98]$ and $[0.72,7.41]$ percentage points.
+
+The validation specified a separate practical criterion. For each reader require a one-sided 97.5% lower bootstrap endpoint at least $401/402-0.01=0.987512\ldots$ and at least three blocks with an error. The two lower-tail allocations sum to 5%. Both readers had errors in five blocks and a lower endpoint of 0.971985. **The evidence was insufficient to establish the one-point tolerance.** The upper endpoint was 0.997494, extremely close to the earlier point estimate. Shared templates, rare errors, designed vocabularies and uncertainty in the old estimate limit the comparison.
+
+Changing just the surrounding sentence lowered passive results to 772/816 and 769/816. These [sensitivity results](passive/results.json) were predeclared separately. Report the specific sentence form, purchase rule and denominator with any accuracy claim.

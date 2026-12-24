@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[Independent validation of Q46 passive wording](#passive) · [Report](passive/REPORT.md)
+
 [Q46 · Preserving both directions](#q46) · [Report](survival/REPORT.md) · [Replay](../../../tools/rbf-field/Q46.md)
 
 [Seven entropy measurements across S0–S15](#entropy) · [Q46 plan](entropy/Q46.md)
@@ -877,7 +879,25 @@ The balanced comparison gives each eligible direction equal weight. Paid schedul
 | S14 · Render | Check EV02 binding and exact active and passive realizations. Emit one sentence or abstain. | Of 402 primary emissions, 332 are passive. Both arms abstain 750 times. No unsupported assertions. |
 | S15 · Read back | Give one returned vector and a permuted bank to each reader. Hold source, query, sender and alternate wording apart. | Both directions survive for 89/96 eligible events versus 73/96 when assessed independently of scheduling. |
 
-The [paid ledger](survival/paid.json) and [forecasts](survival/predictions.json) were frozen before [readback](survival/back.json). The [score join](survival/results.json) separates verification, readback and silence. The [follow-up controls](survival/controls.json) found that fixed passive messages with either historical signed reader preserved 401/402 on the same purchases. These controls reuse observed outcomes. The separate [four-match audit](survival/external.json) yielded four active-message successes with both primary readers. It tests the direction of the match result given a supplied bank. It has no weight in the primary score. No endpoint changed.
+The [paid ledger](survival/paid.json) and [forecasts](survival/predictions.json) were frozen before [readback](survival/back.json). The [score join](survival/results.json) separates verification, readback and silence. The [follow-up controls](survival/controls.json) found that fixed passive messages with either historical signed reader preserved 401/402 on the same purchases. These controls reuse observed outcomes. The [independent replication](#passive) below tests this observation on fresh inputs. The separate [four-match audit](survival/external.json) yielded four active-message successes with both primary readers. It tests the direction of the match result given a supplied bank. It has no weight in the primary score. No endpoint changed.
+
+<a id="passive"></a>
+
+## Independent validation of Q46 passive wording
+
+**The passive advantage repeated on new vocabulary. The 401/402 rate did not.** With the original “Report —” wording both signed readers recovered **805/816 (98.65%)** verified messages and reversed the same 11. Native active recovered 757 and two-frame active recovered 773. The prespecified one-point uncertainty check was inconclusive.
+
+[Protocol](passive/PLAN.md) · [Results and errors](passive/REPORT.md) · [Statistics](MATH.md#passive) · [Replay](../../../tools/rbf-field/PASSIVE.md)
+
+| Stages | Independent check | Result |
+|---|---|---|
+| S0–S1 | Freeze 24 disjoint blocks with 96 new names, 48 predicates and 12 fresh contextual templates. Embed neutral keys, queries and both voices in two receipt formats. | 2,304 queries and 5,760 new 1,024-coordinate CLS vectors including keys and returns. |
+| S2–S11 | Keep historical reference inputs, signed contrasts and both trained frames unchanged. Independently expand the shared and role-odd logits. | Both implementations agree. Upstream chart diagnostics stay fixed. No new scale or model was selected. |
+| S12–S13 | Use the original native score gap and 48 checks per block. Keep return vectors outside the purchase path. | Of 1,152 checks, 816 confirmed, 129 refuted, 105 lacked a record and 102 conflicted. |
+| S14 | Require a positive bound record. Parse both wordings back into the same ordered fact. | 324 distinct paid statements, 1,488 abstentions and zero unsupported assertions under the simulated gate. |
+| S15 | Compare both historical signed readers on the same messages. Include all eligible events separately, even when neither direction was purchased. | Both got 317/324 distinct paid facts right. Across all 384 eligible directions they got 359 and 360. Changing the sentence opening reduced paid passive scores to 772 and 769. |
+
+The original Q46 result remains a post-join observation. The fresh data support passive phrasing for the tested format and show that the schedule selects directions that are easier to read back. Keep the source gate and current defaults unchanged.
 
 ## Integrated revision across S0–S15
 

@@ -68,14 +68,54 @@ class TestControls(unittest.TestCase):
         back = load(old / "back.json")
         for name in READERS:
             hit = []
+            unique = {}
             for ix, a in paid.items():
                 z = back[ix]["readers"][name]
+                for _, t, r in a["logs"]["fixed"][:48]:
+                    if r == "yes":
+                        unique[ix, t] = z[2 * t + 1] == t
                 hit.extend(
                     z[2 * t + 1] == t
                     for _, t, r in a["logs"]["fixed"][:48]
                     if r == "yes"
                 )
             self.assertEqual((sum(hit), len(hit)), (401, 402))
+            self.assertEqual((sum(unique.values()), len(unique)), (150, 151))
+
+    def test_replication_from_counts(self):
+        from collections import Counter
+
+        paid = load(OUT / "paid.json")["blocks"]
+        back = load(OUT / "back.json")["blocks"]
+        result = load(OUT / "results.json")
+        counts = Counter(
+            (i, t) for i, a in paid.items() for _, t, r in a["paid"] if r == "yes"
+        )
+        eligible = {
+            (str(i), t)
+            for i in range(N)
+            for t in range(24)
+            if block(i)[3][t // 2] == "single"
+        }
+        self.assertTrue(counts.keys() <= eligible)
+        errors = []
+        for reader in READERS:
+            missed = {
+                (i, t)
+                for i, t in eligible
+                if back[i]["returns"][reader][2 * t + 1] != t
+            }
+            errors.append(missed & counts.keys())
+            actual = result["results"]["returns"][reader]
+            self.assertEqual(
+                actual["paid"]["passive"],
+                sum(n for key, n in counts.items() if key not in missed),
+            )
+            self.assertEqual(actual["unique"]["passive"], len(counts.keys() - missed))
+            self.assertEqual(actual["balanced"]["passive"], len(eligible - missed))
+            self.assertEqual(actual["balanced"]["n"] - actual["unique"]["n"], 60)
+        self.assertEqual(errors[0], errors[1])
+        self.assertEqual(len(errors[0]), 7)
 
 
 @unittest.skipUnless(os.environ.get("Q46_INPUTS"), "optional prior Q46 input archive")
