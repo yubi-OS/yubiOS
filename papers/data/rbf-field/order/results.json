@@ -1,0 +1,114 @@
+{
+  "relative": {
+    "opening": {
+      "n": 720,
+      "negative": 0,
+      "zero": 0,
+      "negativeRate": 0.0,
+      "oddShare": 0.1068940596247601,
+      "meanCos": 0.76920655804571,
+      "meanCosSquared": 0.6012670144730227,
+      "negativeMeanBlocks": 0,
+      "majorityOddBlocks": 0,
+      "minAbsDot": 0.0018631531109970711
+    },
+    "voice": {
+      "n": 720,
+      "negative": 0,
+      "zero": 0,
+      "negativeRate": 0.0,
+      "oddShare": 0.16132581560970166,
+      "meanCos": 0.7051099495399181,
+      "meanCosSquared": 0.5150283185904887,
+      "negativeMeanBlocks": 0,
+      "majorityOddBlocks": 0,
+      "minAbsDot": 0.00039273382430530244
+    },
+    "mention": {
+      "n": 720,
+      "negative": 692,
+      "zero": 0,
+      "negativeRate": 0.9611111111111111,
+      "oddShare": 0.7412614448629828,
+      "meanCos": -0.523218580083838,
+      "meanCosSquared": 0.331764503101223,
+      "negativeMeanBlocks": 35,
+      "majorityOddBlocks": 35,
+      "minAbsDot": 1.8573428279224015e-06,
+      "intervals": [
+        [
+          0.9166666666666666,
+          0.9944444444444445
+        ],
+        [
+          0.7028933173238062,
+          0.778011512273069
+        ]
+      ]
+    }
+  },
+  "pseudocleft": {
+    "opening": {
+      "n": 720,
+      "negative": 0,
+      "zero": 0,
+      "negativeRate": 0.0,
+      "oddShare": 0.09746359904770215,
+      "meanCos": 0.8026352270430757,
+      "meanCosSquared": 0.6493938858716154,
+      "negativeMeanBlocks": 0,
+      "majorityOddBlocks": 0,
+      "minAbsDot": 0.0024662450156942776
+    },
+    "voice": {
+      "n": 720,
+      "negative": 0,
+      "zero": 0,
+      "negativeRate": 0.0,
+      "oddShare": 0.14275414468427042,
+      "meanCos": 0.7149044381417503,
+      "meanCosSquared": 0.5222960725257481,
+      "negativeMeanBlocks": 0,
+      "majorityOddBlocks": 0,
+      "minAbsDot": 0.0021292815386865995
+    },
+    "mention": {
+      "n": 720,
+      "negative": 690,
+      "zero": 0,
+      "negativeRate": 0.9583333333333334,
+      "oddShare": 0.7261752617900149,
+      "meanCos": -0.4818416573916009,
+      "meanCosSquared": 0.2843880064375327,
+      "negativeMeanBlocks": 36,
+      "majorityOddBlocks": 36,
+      "minAbsDot": 9.470411908762513e-06,
+      "intervals": [
+        [
+          0.9166666666666666,
+          0.9902777777777778
+        ],
+        [
+          0.6879549467212115,
+          0.7632232897596262
+        ]
+      ]
+    }
+  },
+  "transferMinusRelative": {
+    "difference": [
+      -0.002777777777777768,
+      -0.01508618307296794
+    ],
+    "intervals": [
+      [
+        -0.023611111111111138,
+        0.02083333333333326
+      ],
+      [
+        -0.03286151372248499,
+        0.003294936935708442
+      ]
+    ]
+  }
+}
