@@ -10,6 +10,7 @@ from q48_model import load
 from q48_freeze import freeze
 from q48_audit import analyze
 from q48_checks import check
+from q48_pairs import pairs
 from q48_information import metrics
 
 
@@ -47,8 +48,9 @@ def replay(archive, pud):
         freeze(root, out)
         save(out/"results.json", analyze(out))
         save(out/"checks.json", check(out))
+        save(out/"pairs.json", pairs(root, out))
         save(out/"information.json", metrics(root, out))
-        for name in ("model", "plan", "paid", "back", "results", "checks", "information"):
+        for name in ("model", "plan", "paid", "back", "results", "checks", "information", "pairs"):
             f = name+".json"
             if digest(out/f) != digest(D/f):
                 raise ValueError("replay mismatch "+name)
