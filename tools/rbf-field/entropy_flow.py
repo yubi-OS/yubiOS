@@ -33,7 +33,7 @@ def concentration(p):
     )
 
 
-def geometry(mem, x, y, v):
+def geometry(mem, x, y, v, *, check_q45=True):
     stages = {}
     samples = []
 
@@ -43,9 +43,9 @@ def geometry(mem, x, y, v):
         else:
             stages[name] = z
 
-    original = load(ROOT / "trace.json")
+    original = load(ROOT / "trace.json") if check_q45 else None
     stats = chart(mem.ref, x, {}, observe=observe)
-    if stats != original["chart"] or len(samples) != 128:
+    if (check_q45 and stats != original["chart"]) or len(samples) != 128:
         raise ValueError("Q45 chart drift")
     ref = h(codes(stages.pop("reference")))
     parts = {f"prefix{n}": partition(y, v, stages["bits"][:, :n]) for n in range(1, 9)}
@@ -58,16 +58,18 @@ def geometry(mem, x, y, v):
     spectrum = {}
     for name, z in zip(VIEWS[:-1], views, strict=True):
         energy = np.array(trace(occ if name == "occupancy" else z)["energy"])
-        np.testing.assert_allclose(energy, original["stages"][name]["energy"])
+        if check_q45:
+            np.testing.assert_allclose(energy, original["stages"][name]["energy"])
         spectrum[name] = dict(
             total=concentration(energy / energy.sum()),
             nonconstant=concentration(energy[1:] / energy[1:].sum()),
         )
     growth = {}
-    for beta, expected in zip([32, 64], original["stability"]["positive"], strict=True):
+    for beta in (32, 64):
         w, g = field(views[1], mem.R, beta)
         _, c = thermal(views[1] @ mem.R.T, beta)
-        if (g > 0).sum() != expected:
+        expected = int((g > 0).sum())
+        if check_q45 and expected != original["stability"]["positive"][int(beta == 64)]:
             raise ValueError("growth drift")
         classes = w.reshape(len(x), -1, 4).sum(2)
         if beta == 32:
