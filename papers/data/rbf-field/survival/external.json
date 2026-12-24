@@ -1,0 +1,198 @@
+[
+  {
+    "match": "2007_MS",
+    "source": {
+      "source": "https://assets.wimbledon.com/archive/draws/pdfs/draws/2007_MS_A4.pdf",
+      "claims": [
+        {
+          "event": "Wimbledon 2007 final",
+          "actor": "Roger Federer",
+          "verb": "defeated",
+          "patient": "Rafael Nadal",
+          "negative": false
+        }
+      ],
+      "vector_sha256": "a049dc0729187641599af405801a6330123de4da341d628dc5ae3564d0b538f9"
+    },
+    "score": "7-6 4-6 7-6 2-6 6-2",
+    "report": "https://www.theguardian.com/sport/2007/jul/08/tennis.wimbledon7",
+    "truth": 0,
+    "attempts": [
+      [
+        0,
+        0,
+        true
+      ]
+    ],
+    "active": "Wimbledon 2007 final \u2014 Roger Federer defeated Rafael Nadal.",
+    "returned": {
+      "nearest": [
+        0,
+        0
+      ],
+      "mean": [
+        0,
+        1
+      ],
+      "native": [
+        0,
+        0
+      ],
+      "phase": [
+        0,
+        0
+      ],
+      "cal": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "match": "2008_LS",
+    "source": {
+      "source": "https://assets.wimbledon.com/archive/draws/pdfs/draws/2008_LS_A4.pdf",
+      "claims": [
+        {
+          "event": "Wimbledon 2008 final",
+          "actor": "Venus Williams",
+          "verb": "defeated",
+          "patient": "Serena Williams",
+          "negative": false
+        }
+      ],
+      "vector_sha256": "c6dcd2046e7fd6bb586bf5cc21ee3a1a2ea407096c88cc2c836654c69562447f"
+    },
+    "score": "7-5 6-4",
+    "report": "https://www.theguardian.com/sport/2008/jul/05/wimbledon.tennis10",
+    "truth": 5,
+    "attempts": [
+      [
+        5,
+        0,
+        true
+      ]
+    ],
+    "active": "Wimbledon 2008 final \u2014 Venus Williams defeated Serena Williams.",
+    "returned": {
+      "nearest": [
+        5,
+        5
+      ],
+      "mean": [
+        5,
+        4
+      ],
+      "native": [
+        5,
+        4
+      ],
+      "phase": [
+        5,
+        4
+      ],
+      "cal": [
+        5,
+        5
+      ]
+    }
+  },
+  {
+    "match": "2008_MS",
+    "source": {
+      "source": "https://assets.wimbledon.com/archive/draws/pdfs/draws/2008_MS_A4.pdf",
+      "claims": [
+        {
+          "event": "Wimbledon 2008 final",
+          "actor": "Rafael Nadal",
+          "verb": "defeated",
+          "patient": "Roger Federer",
+          "negative": false
+        }
+      ],
+      "vector_sha256": "024dad5b63958e9daf037dffca46891c807ea5279ed891a49b78f514a89462bc"
+    },
+    "score": "6-4 6-4 6-7 6-7 9-7",
+    "report": "https://www.theguardian.com/sport/2008/jul/07/wimbledon.tennis3",
+    "truth": 1,
+    "attempts": [
+      [
+        1,
+        0,
+        true
+      ]
+    ],
+    "active": "Wimbledon 2008 final \u2014 Rafael Nadal defeated Roger Federer.",
+    "returned": {
+      "nearest": [
+        1,
+        1
+      ],
+      "mean": [
+        1,
+        1
+      ],
+      "native": [
+        1,
+        1
+      ],
+      "phase": [
+        1,
+        1
+      ],
+      "cal": [
+        1,
+        1
+      ]
+    }
+  },
+  {
+    "match": "2009_LS",
+    "source": {
+      "source": "https://assets.wimbledon.com/archive/draws/pdfs/draws/2009_LS_A4.pdf",
+      "claims": [
+        {
+          "event": "Wimbledon 2009 final",
+          "actor": "Serena Williams",
+          "verb": "defeated",
+          "patient": "Venus Williams",
+          "negative": false
+        }
+      ],
+      "vector_sha256": "2888a1c3d978eb87ce63ce025bb491d8dbc737fdadfc55e011df586934ea3a41"
+    },
+    "score": "7-6 6-2",
+    "report": "https://www.theguardian.com/sport/2009/jul/04/serena-williams-wins-wimbledon-womens-singles",
+    "truth": 4,
+    "attempts": [
+      [
+        4,
+        0,
+        true
+      ]
+    ],
+    "active": "Wimbledon 2009 final \u2014 Serena Williams defeated Venus Williams.",
+    "returned": {
+      "nearest": [
+        4,
+        4
+      ],
+      "mean": [
+        4,
+        4
+      ],
+      "native": [
+        4,
+        4
+      ],
+      "phase": [
+        4,
+        4
+      ],
+      "cal": [
+        4,
+        4
+      ]
+    }
+  }
+]
