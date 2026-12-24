@@ -71,6 +71,32 @@ class Integration(unittest.TestCase):
         )
         self.assertLessEqual(ordered(path, self.rng)["integerLow"], 1)
 
+    def test_packet(self):
+        from verified_packet import packet, read
+        from grounded import fingerprint
+
+        x = np.arange(1024, dtype="<f4")
+        e = dict(
+            vector_sha256=fingerprint(x),
+            source="device",
+            identifier="Unit_97",
+            value=101,
+        )
+        p = packet(x, e)
+        z, meta, s = read(p)
+        self.assertEqual(z.tobytes(), x.tobytes())
+        self.assertEqual(meta, e)
+        self.assertEqual(s, "Unit_97 = 101")
+        self.assertIsNone(read(packet(x))[2])
+        with self.assertRaises(ValueError):
+            read(p[:-1])
+        with self.assertRaises(ValueError):
+            packet(x[::-1], e)
+        with self.assertRaises(ValueError):
+            packet(x, dict(e, actor="A"))
+        with self.assertRaises(ValueError):
+            packet(x, dict(e, value=True))
+
     def test_prior(self):
         H = np.eye(2)[[0, 1, 1]]
         np.testing.assert_allclose(softmax(log_reference_prior(H)) @ H, [0.5, 0.5])
