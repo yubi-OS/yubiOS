@@ -1,0 +1,898 @@
+{
+  "short": {
+    "metrics": {
+      "mean": {
+        "correct": 94,
+        "covered": 96,
+        "pair": 96,
+        "verb": 96,
+        "reverse": 2,
+        "bothOrders": 46,
+        "bothVoices": 46,
+        "byVoice": [
+          48,
+          46
+        ],
+        "agree": 46,
+        "frames": [
+          47,
+          47
+        ],
+        "allEight": 11,
+        "after": 92,
+        "lost": 2,
+        "fixed": 0,
+        "changed": 2,
+        "missingOffered": 96
+      },
+      "nearest": {
+        "correct": 92,
+        "covered": 96,
+        "pair": 96,
+        "verb": 96,
+        "reverse": 4,
+        "bothOrders": 44,
+        "bothVoices": 44,
+        "byVoice": [
+          44,
+          48
+        ],
+        "agree": 44,
+        "frames": [
+          48,
+          44
+        ],
+        "allEight": 8,
+        "after": 86,
+        "lost": 6,
+        "fixed": 0,
+        "changed": 6,
+        "missingOffered": 96
+      },
+      "relative": {
+        "correct": 71,
+        "covered": 96,
+        "pair": 96,
+        "verb": 84,
+        "reverse": 13,
+        "bothOrders": 29,
+        "bothVoices": 32,
+        "byVoice": [
+          33,
+          38
+        ],
+        "agree": 40,
+        "frames": [
+          35,
+          36
+        ],
+        "allEight": 5,
+        "after": 64,
+        "lost": 8,
+        "fixed": 1,
+        "changed": 9,
+        "missingOffered": 96
+      },
+      "phase": {
+        "correct": 96,
+        "covered": 96,
+        "pair": 96,
+        "verb": 96,
+        "reverse": 0,
+        "bothOrders": 48,
+        "bothVoices": 48,
+        "byVoice": [
+          48,
+          48
+        ],
+        "agree": 48,
+        "frames": [
+          48,
+          48
+        ],
+        "allEight": 12,
+        "after": 92,
+        "lost": 4,
+        "fixed": 0,
+        "changed": 4,
+        "missingOffered": 96
+      },
+      "native": {
+        "correct": 96,
+        "covered": 96,
+        "pair": 96,
+        "verb": 96,
+        "reverse": 0,
+        "bothOrders": 48,
+        "bothVoices": 48,
+        "byVoice": [
+          48,
+          48
+        ],
+        "agree": 48,
+        "frames": [
+          48,
+          48
+        ],
+        "allEight": 12,
+        "after": 92,
+        "lost": 4,
+        "fixed": 0,
+        "changed": 4,
+        "missingOffered": 96
+      },
+      "inverse": {
+        "correct": 95,
+        "covered": 96,
+        "pair": 96,
+        "verb": 96,
+        "reverse": 1,
+        "bothOrders": 47,
+        "bothVoices": 47,
+        "byVoice": [
+          47,
+          48
+        ],
+        "agree": 47,
+        "frames": [
+          48,
+          47
+        ],
+        "allEight": 11,
+        "after": 95,
+        "lost": 0,
+        "fixed": 0,
+        "changed": 0,
+        "missingOffered": 96
+      },
+      "depth0": {
+        "correct": 96,
+        "covered": 96,
+        "pair": 96,
+        "verb": 96,
+        "reverse": 0,
+        "bothOrders": 48,
+        "bothVoices": 48,
+        "byVoice": [
+          48,
+          48
+        ],
+        "agree": 48,
+        "frames": [
+          48,
+          48
+        ],
+        "allEight": 12,
+        "after": 92,
+        "lost": 4,
+        "fixed": 0,
+        "changed": 4,
+        "missingOffered": 96
+      },
+      "depth1": {
+        "correct": 96,
+        "covered": 96,
+        "pair": 96,
+        "verb": 96,
+        "reverse": 0,
+        "bothOrders": 48,
+        "bothVoices": 48,
+        "byVoice": [
+          48,
+          48
+        ],
+        "agree": 48,
+        "frames": [
+          48,
+          48
+        ],
+        "allEight": 12,
+        "after": 92,
+        "lost": 4,
+        "fixed": 0,
+        "changed": 4,
+        "missingOffered": 96
+      },
+      "linearRole": {
+        "correct": 96,
+        "covered": 96,
+        "pair": 96,
+        "verb": 96,
+        "reverse": 0,
+        "bothOrders": 48,
+        "bothVoices": 48,
+        "byVoice": [
+          48,
+          48
+        ],
+        "agree": 48,
+        "frames": [
+          48,
+          48
+        ],
+        "allEight": 12,
+        "after": 92,
+        "lost": 4,
+        "fixed": 0,
+        "changed": 4,
+        "missingOffered": 96
+      },
+      "product": {
+        "correct": 76,
+        "covered": 96,
+        "pair": 96,
+        "verb": 96,
+        "reverse": 20,
+        "bothOrders": 30,
+        "bothVoices": 30,
+        "byVoice": [
+          41,
+          35
+        ],
+        "agree": 32,
+        "frames": [
+          41,
+          35
+        ],
+        "allEight": 2,
+        "after": 62,
+        "lost": 23,
+        "fixed": 9,
+        "changed": 32,
+        "missingOffered": 96
+      },
+      "reverseProduct": {
+        "correct": 93,
+        "covered": 96,
+        "pair": 96,
+        "verb": 96,
+        "reverse": 3,
+        "bothOrders": 45,
+        "bothVoices": 45,
+        "byVoice": [
+          48,
+          45
+        ],
+        "agree": 45,
+        "frames": [
+          47,
+          46
+        ],
+        "allEight": 10,
+        "after": 91,
+        "lost": 2,
+        "fixed": 0,
+        "changed": 2,
+        "missingOffered": 96
+      },
+      "dropProduct": {
+        "correct": 96,
+        "covered": 96,
+        "pair": 96,
+        "verb": 96,
+        "reverse": 0,
+        "bothOrders": 48,
+        "bothVoices": 48,
+        "byVoice": [
+          48,
+          48
+        ],
+        "agree": 48,
+        "frames": [
+          48,
+          48
+        ],
+        "allEight": 12,
+        "after": 92,
+        "lost": 4,
+        "fixed": 0,
+        "changed": 4,
+        "missingOffered": 96
+      },
+      "power": {
+        "correct": 0,
+        "covered": 0,
+        "pair": 0,
+        "verb": 0,
+        "reverse": 0,
+        "bothOrders": 0,
+        "bothVoices": 0,
+        "byVoice": [
+          0,
+          0
+        ],
+        "agree": 0,
+        "frames": [
+          0,
+          0
+        ],
+        "allEight": 0,
+        "after": 0,
+        "lost": 0,
+        "fixed": 0,
+        "changed": 0,
+        "missingOffered": 0
+      }
+    },
+    "phaseMinus": {
+      "mean": {
+        "wins": 2,
+        "losses": 0,
+        "difference": 0.020833333333333332,
+        "event95": [
+          0.0,
+          0.0625
+        ]
+      },
+      "nearest": {
+        "wins": 4,
+        "losses": 0,
+        "difference": 0.041666666666666664,
+        "event95": [
+          0.010416666666666666,
+          0.07291666666666667
+        ]
+      },
+      "relative": {
+        "wins": 25,
+        "losses": 0,
+        "difference": 0.2604166666666667,
+        "event95": [
+          0.10416666666666667,
+          0.4479166666666667
+        ]
+      },
+      "phase": {
+        "wins": 0,
+        "losses": 0,
+        "difference": 0.0,
+        "event95": [
+          0.0,
+          0.0
+        ]
+      },
+      "native": {
+        "wins": 0,
+        "losses": 0,
+        "difference": 0.0,
+        "event95": [
+          0.0,
+          0.0
+        ]
+      },
+      "inverse": {
+        "wins": 1,
+        "losses": 0,
+        "difference": 0.010416666666666666,
+        "event95": [
+          0.0,
+          0.03125
+        ]
+      },
+      "depth0": {
+        "wins": 0,
+        "losses": 0,
+        "difference": 0.0,
+        "event95": [
+          0.0,
+          0.0
+        ]
+      },
+      "depth1": {
+        "wins": 0,
+        "losses": 0,
+        "difference": 0.0,
+        "event95": [
+          0.0,
+          0.0
+        ]
+      },
+      "linearRole": {
+        "wins": 0,
+        "losses": 0,
+        "difference": 0.0,
+        "event95": [
+          0.0,
+          0.0
+        ]
+      },
+      "product": {
+        "wins": 20,
+        "losses": 0,
+        "difference": 0.20833333333333334,
+        "event95": [
+          0.13541666666666666,
+          0.28125
+        ]
+      },
+      "reverseProduct": {
+        "wins": 3,
+        "losses": 0,
+        "difference": 0.03125,
+        "event95": [
+          0.0,
+          0.08333333333333333
+        ]
+      },
+      "dropProduct": {
+        "wins": 0,
+        "losses": 0,
+        "difference": 0.0,
+        "event95": [
+          0.0,
+          0.0
+        ]
+      },
+      "power": {
+        "wins": 96,
+        "losses": 0,
+        "difference": 1.0,
+        "event95": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "roleGivenEvent": 96,
+    "negativeLogLikelihood": 0.08441915709790505
+  },
+  "dense": {
+    "Q39E": {
+      "text": 0,
+      "reread": 7,
+      "coverage": 96
+    },
+    "bridge": {
+      "text": 0,
+      "reread": 4,
+      "coverage": 96
+    },
+    "rotary": {
+      "text": 0,
+      "reread": 4,
+      "coverage": 94
+    },
+    "additive": {
+      "text": 0,
+      "reread": 8,
+      "coverage": 96
+    }
+  },
+  "full": {
+    "metrics": {
+      "mean": {
+        "correct": 70,
+        "covered": 96,
+        "pair": 96,
+        "verb": 93,
+        "reverse": 23,
+        "bothOrders": 25,
+        "bothVoices": 32,
+        "byVoice": [
+          36,
+          34
+        ],
+        "agree": 41,
+        "frames": [
+          39,
+          31
+        ],
+        "allEight": 4,
+        "after": 66,
+        "lost": 4,
+        "fixed": 0,
+        "changed": 5,
+        "missingOffered": 96
+      },
+      "nearest": {
+        "correct": 70,
+        "covered": 96,
+        "pair": 96,
+        "verb": 92,
+        "reverse": 22,
+        "bothOrders": 27,
+        "bothVoices": 28,
+        "byVoice": [
+          31,
+          39
+        ],
+        "agree": 33,
+        "frames": [
+          41,
+          29
+        ],
+        "allEight": 2,
+        "after": 70,
+        "lost": 0,
+        "fixed": 0,
+        "changed": 0,
+        "missingOffered": 96
+      },
+      "relative": {
+        "correct": 60,
+        "covered": 96,
+        "pair": 95,
+        "verb": 79,
+        "reverse": 18,
+        "bothOrders": 22,
+        "bothVoices": 23,
+        "byVoice": [
+          27,
+          33
+        ],
+        "agree": 32,
+        "frames": [
+          36,
+          24
+        ],
+        "allEight": 1,
+        "after": 58,
+        "lost": 3,
+        "fixed": 1,
+        "changed": 8,
+        "missingOffered": 96
+      },
+      "phase": {
+        "correct": 69,
+        "covered": 96,
+        "pair": 96,
+        "verb": 89,
+        "reverse": 20,
+        "bothOrders": 25,
+        "bothVoices": 32,
+        "byVoice": [
+          34,
+          35
+        ],
+        "agree": 39,
+        "frames": [
+          39,
+          30
+        ],
+        "allEight": 4,
+        "after": 65,
+        "lost": 4,
+        "fixed": 0,
+        "changed": 7,
+        "missingOffered": 96
+      },
+      "native": {
+        "correct": 73,
+        "covered": 96,
+        "pair": 96,
+        "verb": 95,
+        "reverse": 22,
+        "bothOrders": 26,
+        "bothVoices": 34,
+        "byVoice": [
+          37,
+          36
+        ],
+        "agree": 42,
+        "frames": [
+          39,
+          34
+        ],
+        "allEight": 4,
+        "after": 69,
+        "lost": 4,
+        "fixed": 0,
+        "changed": 5,
+        "missingOffered": 96
+      },
+      "inverse": {
+        "correct": 60,
+        "covered": 96,
+        "pair": 96,
+        "verb": 81,
+        "reverse": 21,
+        "bothOrders": 19,
+        "bothVoices": 29,
+        "byVoice": [
+          30,
+          30
+        ],
+        "agree": 42,
+        "frames": [
+          35,
+          25
+        ],
+        "allEight": 2,
+        "after": 60,
+        "lost": 0,
+        "fixed": 0,
+        "changed": 4,
+        "missingOffered": 96
+      },
+      "depth0": {
+        "correct": 67,
+        "covered": 96,
+        "pair": 96,
+        "verb": 86,
+        "reverse": 19,
+        "bothOrders": 23,
+        "bothVoices": 30,
+        "byVoice": [
+          34,
+          33
+        ],
+        "agree": 38,
+        "frames": [
+          37,
+          30
+        ],
+        "allEight": 3,
+        "after": 63,
+        "lost": 4,
+        "fixed": 0,
+        "changed": 7,
+        "missingOffered": 96
+      },
+      "depth1": {
+        "correct": 70,
+        "covered": 96,
+        "pair": 96,
+        "verb": 89,
+        "reverse": 19,
+        "bothOrders": 25,
+        "bothVoices": 33,
+        "byVoice": [
+          36,
+          34
+        ],
+        "agree": 41,
+        "frames": [
+          39,
+          31
+        ],
+        "allEight": 4,
+        "after": 66,
+        "lost": 4,
+        "fixed": 0,
+        "changed": 7,
+        "missingOffered": 96
+      },
+      "linearRole": {
+        "correct": 69,
+        "covered": 96,
+        "pair": 96,
+        "verb": 88,
+        "reverse": 19,
+        "bothOrders": 25,
+        "bothVoices": 31,
+        "byVoice": [
+          35,
+          34
+        ],
+        "agree": 38,
+        "frames": [
+          40,
+          29
+        ],
+        "allEight": 3,
+        "after": 67,
+        "lost": 2,
+        "fixed": 0,
+        "changed": 7,
+        "missingOffered": 96
+      },
+      "product": {
+        "correct": 56,
+        "covered": 96,
+        "pair": 96,
+        "verb": 89,
+        "reverse": 33,
+        "bothOrders": 15,
+        "bothVoices": 23,
+        "byVoice": [
+          31,
+          25
+        ],
+        "agree": 34,
+        "frames": [
+          29,
+          27
+        ],
+        "allEight": 1,
+        "after": 54,
+        "lost": 11,
+        "fixed": 9,
+        "changed": 25,
+        "missingOffered": 96
+      },
+      "reverseProduct": {
+        "correct": 68,
+        "covered": 96,
+        "pair": 96,
+        "verb": 88,
+        "reverse": 20,
+        "bothOrders": 23,
+        "bothVoices": 30,
+        "byVoice": [
+          35,
+          33
+        ],
+        "agree": 38,
+        "frames": [
+          39,
+          29
+        ],
+        "allEight": 2,
+        "after": 66,
+        "lost": 2,
+        "fixed": 0,
+        "changed": 3,
+        "missingOffered": 96
+      },
+      "dropProduct": {
+        "correct": 69,
+        "covered": 96,
+        "pair": 96,
+        "verb": 88,
+        "reverse": 19,
+        "bothOrders": 25,
+        "bothVoices": 31,
+        "byVoice": [
+          35,
+          34
+        ],
+        "agree": 38,
+        "frames": [
+          40,
+          29
+        ],
+        "allEight": 3,
+        "after": 67,
+        "lost": 2,
+        "fixed": 0,
+        "changed": 7,
+        "missingOffered": 96
+      },
+      "power": {
+        "correct": 0,
+        "covered": 0,
+        "pair": 0,
+        "verb": 0,
+        "reverse": 0,
+        "bothOrders": 0,
+        "bothVoices": 0,
+        "byVoice": [
+          0,
+          0
+        ],
+        "agree": 0,
+        "frames": [
+          0,
+          0
+        ],
+        "allEight": 0,
+        "after": 0,
+        "lost": 0,
+        "fixed": 0,
+        "changed": 0,
+        "missingOffered": 0
+      }
+    },
+    "phaseMinus": {
+      "mean": {
+        "wins": 2,
+        "losses": 3,
+        "difference": -0.010416666666666666,
+        "event95": [
+          -0.041666666666666664,
+          0.020833333333333332
+        ]
+      },
+      "nearest": {
+        "wins": 5,
+        "losses": 6,
+        "difference": -0.010416666666666666,
+        "event95": [
+          -0.08333333333333333,
+          0.07291666666666667
+        ]
+      },
+      "relative": {
+        "wins": 18,
+        "losses": 9,
+        "difference": 0.09375,
+        "event95": [
+          0.0,
+          0.1875
+        ]
+      },
+      "phase": {
+        "wins": 0,
+        "losses": 0,
+        "difference": 0.0,
+        "event95": [
+          0.0,
+          0.0
+        ]
+      },
+      "native": {
+        "wins": 1,
+        "losses": 5,
+        "difference": -0.041666666666666664,
+        "event95": [
+          -0.09375,
+          0.010416666666666666
+        ]
+      },
+      "inverse": {
+        "wins": 10,
+        "losses": 1,
+        "difference": 0.09375,
+        "event95": [
+          0.010416666666666666,
+          0.19791666666666666
+        ]
+      },
+      "depth0": {
+        "wins": 4,
+        "losses": 2,
+        "difference": 0.020833333333333332,
+        "event95": [
+          -0.03125,
+          0.07291666666666667
+        ]
+      },
+      "depth1": {
+        "wins": 1,
+        "losses": 2,
+        "difference": -0.010416666666666666,
+        "event95": [
+          -0.041666666666666664,
+          0.020833333333333332
+        ]
+      },
+      "linearRole": {
+        "wins": 3,
+        "losses": 3,
+        "difference": 0.0,
+        "event95": [
+          -0.041666666666666664,
+          0.052083333333333336
+        ]
+      },
+      "product": {
+        "wins": 22,
+        "losses": 9,
+        "difference": 0.13541666666666666,
+        "event95": [
+          0.020833333333333332,
+          0.2604166666666667
+        ]
+      },
+      "reverseProduct": {
+        "wins": 6,
+        "losses": 5,
+        "difference": 0.010416666666666666,
+        "event95": [
+          -0.052083333333333336,
+          0.07291666666666667
+        ]
+      },
+      "dropProduct": {
+        "wins": 3,
+        "losses": 3,
+        "difference": 0.0,
+        "event95": [
+          -0.041666666666666664,
+          0.052083333333333336
+        ]
+      },
+      "power": {
+        "wins": 69,
+        "losses": 0,
+        "difference": 0.71875,
+        "event95": [
+          0.5729166666666666,
+          0.8645833333333334
+        ]
+      }
+    },
+    "roleGivenEvent": 76,
+    "negativeLogLikelihood": 0.9117711841831003
+  }
+}
