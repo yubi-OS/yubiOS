@@ -1,5 +1,7 @@
 # The five-paper data flow, start to finish
 
+The unnumbered [group action study](#group-actions-across-the-dataflow) follows actor identity and voice from S0 through S15. See its [results](symmetry/REPORT.md) and [offline reader](../../../tools/rbf-field/GROUPS.md).
+
 Each stage below is a typed map with the paper that defines it, the repository code that implements it, and the production route that serves it (routes from [the point-map endpoint reference](../../../tools/point-map/ENDPOINTS.md) and `AGENT.md`). Live results are from [live-schema-2026-11-30.json](live-schema-2026-11-30.json) (S), [live-onto-explorer-2026-11-30.json](live-onto-explorer-2026-11-30.json) (O) and [live-schema-hierarchy-2026-11-30.json](live-schema-hierarchy-2026-11-30.json) (H). The RBF mathematics is in [RBF.md](RBF.md).
 
 ```mermaid
@@ -787,3 +789,41 @@ The new programs operate offline except explicit bank generation. Existing produ
 5. Join reference outcomes only after generating. Compare direct Q39E, nearest training definition, first proposal, geometric selection, returned text and supplied facts separately. Use held-out role reversals, numeric bindings, candidate coverage and shuffled inputs to identify where evidence is lost.
 
 The offline interface returns an abstention for unverified inputs. Its optional suggestions are labeled separately. No new public route or automatic evidence purchase was enabled. Prior numbered results retain their original priors and scoring rules.
+
+## Group actions across the dataflow
+
+This branch tests three operations within the existing stages. Learn transformations of a single observation, separate role from voice, and compare relative attention with simple pooling and actual decoder interventions. The [derivation](MATH.md#group-actions-and-semantic-transport), [study](symmetry/REPORT.md) and [offline reader](../../../tools/rbf-field/GROUPS.md) preserve the distinction between a bare vector, a vector with candidate text, and a vector with supplied evidence.
+
+```mermaid
+flowchart TD
+  R["Training quartets"] --> O["Reflections and voice fit"]
+  R --> P["Frozen frame and landmarks"]
+  X["One query vector"] --> G["Native and lensed views"]
+  P --> G
+  O --> G
+  G --> S["Signed scores, occupancy and local growth"]
+  B["Declared candidate texts"] --> A["Relative or pooled attention"]
+  S --> A
+  X --> F["Frozen free-text decoders"]
+  A --> U["Unverified proposals"]
+  F --> U
+  U --> H["Re-embed emitted strings"]
+  H --> C["Read in frozen candidate frame"]
+  X --> E["Check evidence binding"]
+  V["Supplied claims"] --> E
+  E --> T["Statement or abstention"]
+```
+
+| Stages | What runs in this branch | Diagnostic boundary |
+|---|---|---|
+| S0–S1 | Freeze 288 training rows. Encode two disjoint 96-row challenges using Cloudflare BGE-M3 CLS. Pin text order and vector bytes. | One row at inference. Hold back the other variants and the expected answer. |
+| S2–S3 | Fit PCA and median cuts on 96 neutral training keys. Inspect the eight-bit prefix ladder, first failed growth and fixed-margin trades. | This is a companion chart. Its addresses do not drive the reader. |
+| S4–S5 | Fix the training pole and inverse RMS chart scale. Form native and lensed vectors, log-scale velocities and a separate standardized-bit sphere. | Each test row uses the same pole, scale and cuts. |
+| S6–S8 | Gate the two-PC chart at 40%, fit a four-frequency Fourier ridge curve on the admitted bit chart, test a best one-bit step with a no-op and compare prefix occupancy against 128 fixed-margin samples. | These tests measure chart behavior only. The samples use 192 row trades between readings. |
+| S9 | Split observed training quartets into shared, role, voice and joint Walsh channels. Project individual held rows with training axes. | Exact held quartets are joined only for retrospective energy and direction audits. |
+| S10–S11 | Treat four neutral forms of a training event as one class. Sum Gibbs mass within that class. Preserve signed contrasts separately and measure local growth. | The 24 training classes are distinct from either test dictionary. Occupancy sums to one. |
+| S12–S13 | Compare unrestricted and group-relative kernels, raw nearest and a two-voice average. Provide neutral forms for both directions. Test scrambled addresses, channel removals and absent answers. | The shortlist has 24 directed candidates. The full combinations bank has 180. No candidate is a verified claim. |
+| S14 | Render a constrained candidate or run Q39E and the ordered bridge independently. Intervene on frozen cross-attention using rotary or additive positions. | The dense readers get no dictionary. The evidence reader validates the source binding separately. |
+| S15 | Address pre-encoded receipts by exact emitted text. Encode unique dense outputs and reread with the fixed bank. Record switches, direct text support and return scores separately. | The return never feeds the fit, promotes a claim or changes the original decision. |
+
+On the shortlist, group-relative attention improves exact directed recognition from 49/96 to 71/96 against unrestricted attention. Averaging over voice gives 94/96. On the separate full combinations test, the same three scores are 41, 60 and 70. Nearest also reaches 70 and retains 70 after return, versus 66 for the average. The free-text paths produce zero complete supported events on the first panel. The missing-answer control always proposes a wrong candidate. The default reader continues to abstain without source evidence. No deployed route changed.
