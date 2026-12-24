@@ -40,15 +40,20 @@ def load_bank(w, manifest=None):
 
 
 def suggest(w, x, mode, manifest=None):
-    if mode not in ("mean", "relative", "nearest"):
+    if mode not in ("mean", "relative", "nearest", "phase"):
         raise ValueError("reader")
     cases, bank = load_bank(w, manifest)
-    if mode == "relative":
+    if mode in ("relative", "phase"):
         pins = get("symmetry/fit.json")["banks"]
         for k in ["frames", "cross"]:
             if record(w / (k + ".json"), True) != pins[k]:
                 raise ValueError("reference binding")
-        model = Reader(training(w))
+        if mode == "phase":
+            from phase_reader import PhaseReader
+
+            model = PhaseReader(training(w))
+        else:
+            model = Reader(training(w))
     else:
         model = Cosine()
     proposed = read(model, x[None], bank, cases, mode)[0]
@@ -69,7 +74,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("input", type=Path)
     p.add_argument("work", type=Path)
-    p.add_argument("--mode", choices=["mean", "nearest", "relative"], default="mean")
+    p.add_argument(
+        "--mode", choices=["mean", "nearest", "relative", "phase"], default="mean"
+    )
     p.add_argument("--manifest", type=Path)
     p.add_argument("--evidence", type=Path)
     a = p.parse_args()
