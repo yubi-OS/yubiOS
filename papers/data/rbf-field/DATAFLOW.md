@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[Q49 · Proposed S0–S15 experiment](#q49) · [Derivation](MATH.md#q49)
+
 [Q48 validation · Mention order on fresh events](#order) · [Results](order/results.json) · [Protocol](order/protocol.json)
 
 [Q48 · Directed roles across mention order and voice](#q48) · [Results](q48/results.json) · [Protocol](q48/protocol.json)
@@ -1172,3 +1174,48 @@ python "$t/test_order.py"
 python "$t/order_audit.py" ssm-mention-order-inputs.zip --history /path/to/extracted-q48
 python "$t/order_check.py" ssm-mention-order-inputs.zip
 ```
+
+<a id="q49"></a>
+
+## Q49 · Can one message recover the directed relationship across grammar?
+
+**Plan only.** Can SSM correct grammar-dependent changes in the relationship axis while retaining orientation and magnitude, then deliver more verified relationships through text at the same cost? [Mathematical proposal](MATH.md#q49) · [Q48 receiver baselines](#q48) · [Independent validation](#order)
+
+**Why this test comes next.** Q44 showed that a role can survive decoding and still fail at readback. Q45 separated the cost of obtaining evidence from the receiver's success. Q46 and Q47 support fixed short passive wording for this channel and show why paid successes alone give a biased picture. In Q48 a simple scalar lens got both directions right on 428/1,440 pairs versus 376 for the signed candidate and 363 for nearest. The fresh order experiment found frequent negative alignment with only modest axis agreement. We need to learn whether correcting the axis adds anything beyond reversing a sign or removing a score offset.
+
+### Freeze the experiment before collecting test vectors
+
+1. Use existing Q48 and replication panels for development and audit. Keep the new test sealed. Partition new data by predicate family, participants and source document. Reserve an unseen construction family for transfer. Keep every variant of an event in the same split. Check meaning, mention order and naturalness before embedding. Record exclusions and hash the ordered inputs, key bank, code and split manifest.
+2. Retain the Q48 block structure for direct comparison. Each block has five visible events, both directions, two openings, two voices and two actor positions. That gives 40 paired receiver trials. Include the missing event and four nonassertions for 100 purchase inputs. Use 50 checks per block. Add a different construction for the same events as a paired transfer test. Keep a separate source-disjoint prose panel with independently annotated roles, including patient-first examples. Report natural prose separately and never infer truth from syntax.
+3. Set the block count before acquisition from simulations of paired differences clustered by predicate family, using development data only. Target at least 80% power to exclude zero for a true five-point paired gain over the strongest frozen baseline. Separately simulate the probability of passing all thresholds, including the minimum observed gain. Record the detectable effect for verified delivery at that size. Lock the candidate, tolerances, test families and stopping rule before joining test outcomes.
+
+### What to implement and save
+
+| Stage | Proposed operation | Evidence to retain |
+|---|---|---|
+| S0–S1 · Acquire and embed | Embed new queries and neutral keys with Cloudflare BGE-M3 CLS. Retain all 1,024 coordinates. Keep receipts and test returns outside the reader. | Text and vector hashes, raw norms, missing rows and duplicate checks. |
+| S2–S3 · Frame and focus | Fit pole, PCA, thresholds, anchor tolerances and bit depth on references. Preserve a full-coordinate path. | Frozen transforms and the first prefix that merges each opposing pair. |
+| S4 · Lens | Compare native, fitted dilation and Q48 scalar ranking. Track finite chart directions before inverse projection and chord directions afterward. | Axis alignment, signed alignment and length ratios in each frame. Verify the scalar score identity and pole handling. |
+| S5–S7 · Chart, curve and edits | Project the same contrasts through the chart. Apply the curve only if the reference variance gate passes. Compare identity, coverage and origin edits separately. | Lost and restored separations, sign changes, zero contrasts and stepwise length changes. Never assign a sign to a merged pair. |
+| S8 · Nulls | Shuffle role labels within matched events and grammar labels within development blocks. Refit the corresponding selection steps. Repeat the prefix null with the sampled margins declared. | Null distributions, seeds and selection frequency. A shuffled sign can preserve axis agreement. |
+| S9 · Signed components | Cross role reversal, opening, voice and actor position. Keep signed Walsh coefficients before squaring. Compare the role term with role × position and higher interactions. | Per-block signed projections, Parseval residual and the fraction of order-sensitive energy before and after the map. |
+| S10–S11 · Event and strength | Rank unordered events by the best neutral-key cosine over both roles and voices. Hold this ranking fixed for the geometry comparison. Run the conserved RBF class vote as a separate control. | Event recall, probability mass residual, anchor degeneracies, and the effect of retaining length versus unit length. |
+| S12–S13 · Admission and reading | Use one vector and shuffled keys. Infer grammar, align the candidate displacement, score orientation, then estimate common bias. Keep rejection separate from source verification. | Frozen per-call predictions for all candidates, rejection, margin, purchase rank, calibration and the paired error breakdown after the join. |
+| S14 · Decode | Require a positive bound EV02 record. Render the same short passive clause for every primary arm. Compare the Q44 learned decoder separately on identical supported facts. | Ordered-slot accuracy, unsupported claims, abstentions, exact text and bytes. Keep failed decodes in the denominator. |
+| S15 · Return | Re-embed text independently and use the original frozen bank and frame. The receiver gets no sender state. Cross baseline and corrected readers on identical returns. | Exact ordered survival, balanced versus paid rates, axis, sign and length on paired vector returns, and one final [direction uncertainty diagnostic](MATH.md#q49). |
+
+Measure geometry only where a vector contrast exists. At discrete decisions and text boundaries, compare ordered roles directly. After the freeze, use true pairs to audit the first failing stage. For each pair distinguish both correct, same-order collapse, complete swap, wrong event, rejection and tie. Cross-tabulate baseline and proposed outcomes so a gain cannot hide new harms.
+
+### Experiments and decision
+
+**Run the cheap controls first.** Replay all six Q48 readers on the same fresh bank. Compare an inferred sign flip, bias correction alone, a shared linear map, a grammar-conditioned map, and the full model. Remove axis loss, signed loss, magnitude loss, magnitude at scoring and bias correction one at a time. Include a model of matched capacity without grammar. Count true-grammar routing, the known event and paired assignment only as privileged diagnostics.
+
+**Primary endpoint.** Score a pair only when both isolated calls return the correct ordered event. Require a gain of at least five percentage points over every frozen Q48 reader with positive lower confidence bounds and no point loss versus nearest in any voice × actor-position cell. Require a positive gain over the strongest simple correction on the unseen construction with a positive lower bound before crediting axis transport. Choose that simple comparator on development data. Compare ablations on the same events before attributing an effect to a component.
+
+**End-to-end endpoint.** First hold proposals, purchases and text fixed to isolate readback. Then let each policy spend its own 50 checks. At an identical budget compare correct verified returns per 100 inputs against Q48 expected delivery, native gap and uniform. Carry forward the five-per-100 gain and positive lower bound for a delivery claim. Count silence as zero. Report distinct, repeated and unpurchased eligible directions separately. Include missing events, wrong predicates on the same names, negation, unknown and conflicting sources. Require zero unsupported emissions and retain Q48's one-sided 95% upper limit of 10% on unsafe independent blocks. State the limits of a simulated source.
+
+Use 20,000 paired resamples of entire independent predicate families with all variants and arms together. For the separate prose panel resample whole source documents. Use central 97.5% intervals for the two endpoint families. Each claim requires all of its comparisons to pass. Keep descriptive controls separate. Report if a planned comparison is underpowered.
+
+**Stop and interpret.** Better alignment alone establishes a geometric effect. If exact pairs improve and verified delivery stalls, locate the loss at purchase, rendering or return before changing policy. Keep the current defaults unless both endpoint families and the safety checks pass. Replicate any proposed change on a second untouched panel.
+
+**Replay checks.** Save reference parameters, isolated decisions and purchase queues before scoring. Test key-order equivariance, identical output in isolation and in a batch, zero and orthogonal anchors, pure sign and scale changes, rotations, perfect swaps, pure bias and excessive correction. Cross-check NumPy and CPU PyTorch margins, winners and queue indices. Archive the raw inputs, block totals, independent scoring code and checksums.

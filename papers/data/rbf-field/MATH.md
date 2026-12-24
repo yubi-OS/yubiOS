@@ -1,4 +1,6 @@
-# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q48
+# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q48 and Q49 plan
+
+[Q49 · Proposed mathematics](#q49) · [S0–S15 experiment plan](DATAFLOW.md#q49)
 
 [Q48 validation · Mention order on fresh events](#order) · [Results](order/results.json) · [Protocol](order/protocol.json)
 
@@ -54,6 +56,7 @@ This is a consolidated derivation of the mathematical advances in [DATAFLOW](DAT
 | [46](#q46) | Separate delivery from wording selection | Whether a gain survives comparison with fixed passive wording |
 | [47](#q47) | Separate shared failures, swaps and selection effects | Whether receiver choice transfers across grammar |
 | [48](#q48) | Cross voice and actor position, then [replicate the order contrast](#order) | Whether an isolated receiver can correct order bias |
+| [49 · plan](#q49) | Test axis alignment, signed orientation and magnitude separately | Whether one message suffices to reduce collapse without reversing correct roles |
 
 ## Common notation and the five papers
 
@@ -2082,3 +2085,81 @@ The [first calculation](../../../tools/rbf-field/order_audit.py) checks the cont
 For transfer, the descriptive intervals are 91.67–99.03% and 68.80–76.32%. The paired changes from relative to pseudocleft are −0.28 percentage points [−2.36, +2.08] for rate and −1.51 [−3.29, +0.33] for energy. The intervals describe block variation under this authored design. Each verb occurs with its own names, and neither the encoder nor the templates are resampled.
 
 The modest squared cosines alongside the high negative rates argue against treating the two displacements as one axis with a deterministic sign flip. See [the data flow and replay](DATAFLOW.md#order).
+
+<a id="q49"></a>
+
+## Q49 · Can one message recover the directed relationship across grammar?
+
+**Proposed experiment.** Can a receiver use a single embedding and a shuffled bank to recover the same event axis across constructions, choose the right orientation and retain a useful measure of strength? The test is whether both opposing messages succeed on separate calls and the improvement survives the text boundary. See the [stage plan and decision rules](DATAFLOW.md#q49).
+
+[Q48](#q48) separated event retrieval from direction. Nearest found all 2,880 visible events, yet only 363/1,440 pairs were wholly correct. The [fresh replication](#order) found 692/720 and 690/720 negative alignments. Mean squared cosines were only 0.332 and 0.284. A sign flip changes the signed cosine and leaves its square exactly fixed. A scalar rescaling also leaves the axis fixed. This motivates testing a change of axis against both simpler corrections. The observed 74.13% and 72.62% order-odd energy could include useful role information. Deleting the whole component would assume the answer.
+
+### Axis, orientation and magnitude
+
+In one frozen affine frame let $`d`$ be a nonzero displacement. The line through two points with difference $`d`$ has ideal point $`[d:0]=[-d:0]`$. It records the axis. With the frame's Euclidean metric and a unit reference direction $`q`$, use
+
+```math
+\begin{gathered}
+r=\lVert d\rVert,\qquad P=\frac{dd^\top}{r^2},\qquad
+\sigma_q=\operatorname{sign}(q^\top d),\\
+a_q=q^\top Pq,\qquad
+d=r\,\sigma_q\,\frac{Pq}{\sqrt{a_q}}\quad(a_q>0).
+\end{gathered}
+```
+
+Here $`P`$ is a rank-one orthogonal projector and $`a_q`$ is squared alignment. The identity follows from $`Pq=d(d^\top q)/r^2`$. Store unit vectors and evaluate dot products without materializing a dense projector. An anchor orthogonal to the axis cannot resolve the sign. Flag zero length, unreliable anchor and near-orthogonality separately. Freeze numerical tolerances on calibration and count unresolved trials in the denominator. A simultaneous change of reference convention and answer labels must preserve the physical claim.
+
+At S4 write the finite stereographic chart in homogeneous form $`[v:w]=[x-(p^\top x)p:1+p^\top x]`$. Dilation sends it to $`[sv:w]`$ and fixes each ideal point for $`s>0`$. The excluded pole gives an invalid all-zero tuple. Along any unbounded ray the spherical inverse approaches that same pole. Preserve the chart direction before lifting. Chords measured after lifting can rotate. Compare within the same frame, or after a reference-fitted map into one common frame. Keep antipodes distinct in the original sphere.
+
+### Learn a correction from one observation
+
+For each candidate event $`e`$, average the two neutral key voices separately for each direction to obtain $`k_{e,+},k_{e,-}`$. Set $`c_e=(k_{e,+}+k_{e,-})/2`$, $`t_e=(k_{e,+}-k_{e,-})/2`$ and $`q_e=t_e/\lVert t_e\rVert`$ when defined. These anchors are available for **every** candidate. Exchanging the two slots negates $`q_e`$ and leaves $`c_e`$ fixed.
+
+On reference data only, fit a soft grammar classifier for voice and actor position, then a low-rank residual map per predicted grammar. Use out-of-fold grammar probabilities in fitting. One candidate displacement is
+
+```math
+z_e(x)=\sum_g \widehat p(g\mid x)
+  (I+U_gV_g^\top)(x-c_e).
+```
+
+Start with identity and a shared map. Fit the separate maps against the signed neutral targets using three losses. For reference direction $`y\in\{-1,+1\}`$ use $`z=z_e(x)`$, $`u=z/\lVert z\rVert`$ and a fixed positive floor $`\epsilon`$ for the log.
+
+```math
+\begin{gathered}
+L_{\rm axis}=1-(u^\top q_e)^2,\qquad
+L_{\rm sign}=\max(0,\delta-y\,u^\top q_e),\\
+L_{\rm size}=\left[\log
+\frac{\lVert z\rVert+\epsilon}{\lVert t_e\rVert+\epsilon}\right]^2 .
+\end{gathered}
+```
+
+Set $`u=0`$ in the loss for a zero output. Report collapse separately. Choose rank, positive margin $`\delta`$, loss weights and regularization on development blocks. A neutral key is a proposed target, so also measure agreement across held-out constructions without using that target as the judge. Record the raw contrast lengths and their ratios to neutral lengths before and after correction. Unit normalization alone cannot test magnitude. Strength here means displacement length in the stated frame. Its value for prediction must be established separately.
+
+Keep event retrieval fixed initially. For the retrieved event form an odd margin from the signed unit projection and the signed projection at original scale,
+
+```math
+m_e(x)=w_1 u^\top q_e+w_2 z^\top q_e .
+```
+
+Fit nonnegative weights on development rows. The first term tests orientation with alignment, and the second restores length. Compare against the original nearest margin and a calibrated margin with the same number of parameters. Select one direction by sign. An axis-only score necessarily ties the two slots and serves as a negative control.
+
+### Distinguish bias removal from loss of role signal
+
+Use paired **training** rows to form out-of-fold targets $`B=(m_++m_-)/2`$. Fit a regularized estimate $`b_e(x)`$ of this common component from each individual row, the candidate keys and inferred grammar. Enforce oddness under key-slot exchange by antisymmetrizing the regressor. Evaluate $`m'_e(x)=m_e(x)-b_e(x)`$ without a partner, gold event or grammar label. Recompute the following only after isolated decisions are frozen.
+
+```math
+\begin{gathered}
+A' = A-\tfrac12(b_+-b_-),\qquad
+B' = B-\tfrac12(b_++b_-),\\
+\rho'=A'-\lvert B'\rvert,\qquad
+\rho'-\rho=\lvert B\rvert-\lvert B'\rvert-\tfrac12(b_+-b_-).
+\end{gathered}
+```
+
+For a correctly retrieved event in both calls, $`\rho'>0`$ means both directions are correct. Count ties explicitly. A lower absolute bias can still hurt if the estimates differ enough between directions. Report both terms on a common margin scale, including new swaps and destroyed correct pairs. The 630 retrospective repairs in Q48 used privileged information and give no guaranteed gain here.
+
+For example, start at $`(m_+,m_-)=(3,1)`$. Both messages select the same direction. Subtracting $`(2,2)`$ gives $`(1,-1)`$ and both succeed. Subtracting $`(4,0)`$ gives $`(-1,1)`$ and both fail. Both corrections drive $`B'`$ to zero. Only the first preserves the sign of $`A`$.
+
+### One information diagnostic
+
+At the final S15 readback only, estimate $`H(D\mid E,\widehat Y,B_{\rm bank})`$ on the balanced return panel using the [existing conditional entropy definition](#entropy). Here $`D`$ is true direction, $`E`$ the true unordered event, $`\widehat Y`$ the receiver output including silence and $`B_{\rm bank}`$ the bank identifier. Give both directions equal weight. A consistent swap can leave zero uncertainty. Keep exact oriented hits and explicit swaps as the decision evidence.
