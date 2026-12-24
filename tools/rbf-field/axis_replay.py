@@ -8,6 +8,7 @@ from zipfile import ZipFile
 
 from axis_audit import audit
 from axis_data import OUT, N
+from axis_factors import factors
 from axis_freeze import freeze
 from axis_verify import verify
 
@@ -22,6 +23,7 @@ def replay(archive):
         assert freeze(root) == json.loads((OUT / "frozen.json").read_text())
         assert (root / "calls.npz").read_bytes() == saved.read("calls.npz")
         verify(root)
+        assert factors(root) == json.loads((OUT / "factors.json").read_text())
         for name, data in audit(root).items():
             assert data == json.loads((OUT / (name + ".json")).read_text()), name
         print("All frozen vectors, one-message calls, paired geometries and reports reproduced.")
