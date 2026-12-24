@@ -57,6 +57,21 @@ def pack(m, x, y=None):
     return parts + [32 * b, 32 * tangent(a, b), torch.zeros_like(a)]
 
 
+def ordered_loss(lm, h, target, mask):
+    z = lm.decoder(
+        input_ids=lm._shift_right(target),
+        encoder_hidden_states=h,
+        encoder_attention_mask=mask,
+        use_cache=False,
+    ).last_hidden_state
+    valid = target != -100
+    z = z[valid]
+    if lm.config.tie_word_embeddings:
+        z = z * (lm.model_dim**-0.5)
+    logits = lm.lm_head(z)
+    return F.cross_entropy(logits.float(), target[valid])
+
+
 def train(
     m,
     x,
@@ -141,18 +156,7 @@ def train(
         h = torch.cat([memory, prev], dim=1)
         opt.zero_grad(set_to_none=True)
         with torch.autocast("cpu", dtype=torch.bfloat16, enabled=precision == "bf16"):
-            z = m.lm.decoder(
-                input_ids=m.lm._shift_right(target),
-                encoder_hidden_states=h,
-                encoder_attention_mask=mask,
-                use_cache=False,
-            ).last_hidden_state
-            valid = target != -100
-            z = z[valid]
-            if m.lm.config.tie_word_embeddings:
-                z = z * (m.lm.model_dim**-0.5)
-            logits = m.lm.lm_head(z)
-            loss = F.cross_entropy(logits.float(), target[valid])
+            loss = ordered_loss(m.lm, h, target, mask)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(
             m.bridge.parameters(), 1, error_if_nonfinite=True
