@@ -1,0 +1,19 @@
+{
+  "sha256": {
+    "schema.csv": "27c98363f5a79c269f936f15d2d02eaaf1808750d96e9ed2f3e583f6845760d0",
+    "wordnet.zip": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+    "ewt": "e266e515a0a7547657ed3d90d9ba46487d6bd251f27ad4269d4e8a427c8555cd",
+    "onto.json": "c64ad7f3b6e7660d782cef6cb7e4b48789b3e81e9f54b0d58378bd8c40d5227c",
+    "flan/model.safetensors": "495fa51e204676f1a857a9fc13c4c89f3f5ba9f480b898cebca02add25e6d749",
+    "flan/tokenizer.json": "fe2ebbbbde2985be723e0ce18217853e4020c5e9d35bd07be2c27ab9d3ead57a",
+    "flan/tokenizer_config.json": "fcde0f79bffda3688119c94330866a8fbf8de20ae65a8c492c9bd47c704655a0",
+    "flan/config.json": "439aa0fecf5a5546a1def68b1fc45e538e2c94528ce805378daf091e2bf6e4de",
+    "flan/special_tokens_map.json": "5c87151ef0f72a99d1f766a4c418bd2a1f90aaa30a8e22fe5eca9641daebb64f",
+    "bridge.pt": "b881545708326859e8170bb25de1145edf2234571e37113de96fb782cdaaf6bb",
+    "scaled/lexical.pt": "9bba768255d0af6f7a891115262b57535d4945c39eb6a1eb2b89111adb7354a3",
+    "scaled/bridge.pt": "d320d8982804c578b503a9fd5df9bda59515aed2718a7132fb04dd78bdb38246"
+  },
+  "parents": 1485,
+  "model": "google/flan-t5-small",
+  "examples": 50000
+}

@@ -88,3 +88,16 @@ These references motivate the experimental design. None measured this corpus or 
 - [Whitening](https://arxiv.org/abs/2103.15316), [entailment cones](https://proceedings.mlr.press/v80/ganea18a.html), [TaxoExpan](https://arxiv.org/abs/2001.09522) and [hierarchical selective classification](https://arxiv.org/abs/2405.11533) motivate the geometry comparisons. The RKHS cap uses chordal kernels.
 - [Vec2Text](https://aclanthology.org/2023.emnlp-main.765/), [ALGEN](https://arxiv.org/abs/2502.11308) and [Zero2Text](https://arxiv.org/abs/2602.01757) motivate iterative readback and adapter controls. The frozen [FLAN-T5-small](https://huggingface.co/google/flan-t5-small) pilot uses public definitions.
 - [Turing](https://doi.org/10.1098/rstb.1952.0012), [Ambrogioni](https://arxiv.org/abs/2603.20092), [Zhang et al.](https://arxiv.org/abs/2605.04830) and [Tinaz et al.](https://arxiv.org/abs/2504.15473) motivate separate dispersion, critical-time and sparse feature tests. None supplies a decoder stability certificate.
+
+### Additional comparisons for the integrated revision
+
+| Prior work | What to compare |
+|---|---|
+| [Chernoff, Sequential Design of Experiments](https://doi.org/10.1214/aoms/1177706205) and [Naghshvar and Javidi, Active Sequential Hypothesis Testing](https://doi.org/10.1214/13-AOS1144) | Sequential information gain and cost. The shared finite budget and the separate verifier in this PR need their own empirical evaluation. |
+| [STEAM](https://arxiv.org/abs/2006.10217) and [TMN](https://arxiv.org/abs/2101.01896) | Context around the proposed parent and the distinction between attaching a leaf and splitting an edge. Our ranking features do not implement either neural model. |
+| [Box lattice measures](https://arxiv.org/abs/1805.06627) and [BoxTaxo](https://www.ijcai.org/proceedings/2024/934) | Asymmetric inclusion and overlap. These are alternatives to the evaluated directional caps. |
+| [Mu and Viswanath](https://arxiv.org/abs/1702.01417) and [negated probes](https://aclanthology.org/2020.acl-main.698/) | Distinguish removing a common direction from correcting an observed source offset. Challenge the resulting representation with counterfactuals. |
+| [GEIA](https://aclanthology.org/2023.findings-acl.881/) and [BGE-M3](https://arxiv.org/abs/2402.03216) | Separate LM conditioning from encoder head availability. Only dense CLS outputs are observed in the Workers AI runs. |
+| [Kamb and Ganguli](https://proceedings.mlr.press/v267/kamb25a.html), [Ambrogioni on symmetry breaking](https://arxiv.org/abs/2310.17467) and [hierarchical transitions](https://arxiv.org/abs/2402.16991) | Test spatial equivariance and distinguish the first crossing from eventual amplification. The four decoder positions are a diagnostic axis. |
+
+The external pilots use [WordNet](https://wordnet.princeton.edu/license-and-commercial-use), [UD English EWT](https://github.com/UniversalDependencies/UD_English-EWT/tree/r2.16) and [Onto-Explorer](https://onto-explorer.codesupreme.ai/). Keep their respective terms and attribution when regenerating inputs. The EWT comparison replaces subject and object spans, tests reversed assignments and retains source sentence IDs. The paired voice control is synthetic and separate from those adapted frames.

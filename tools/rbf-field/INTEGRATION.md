@@ -60,3 +60,47 @@ python $t/subword_bridge.py work/flan work score
 For the separate scale run, embed work/glosses/*.txt with review_bank.py and fit with --corpus work/glosses. Use a separate scratch directory for each checkpoint and beam history. The trainer validates 50,000–500,000 distinct dense CLS pairs and excludes exact Schema.org texts. A neighboring training definition supplies a noisy previous hypothesis. Only caller-supplied sparse and token outputs activate the optional inputs. The model can copy approved spans verbatim. Claims in generated prose still require checking.
 
 See [scope](../../papers/data/rbf-field/integration/PLAN.md) and [mathematical assumptions](../../papers/data/rbf-field/MATH.md).
+
+## Reproduce the frozen comparisons
+
+Use Bash. The reference environment used torch 2.8.0+cpu, numpy 2.3.5 and scipy 1.17.0. For the reference-only fit, generate work/bridge.pt and the pilot histories as above. Run the paired fits in a new seed directory. Seeds 34211 and 34212 save local AdamW, RNG and weight state at epoch 1 and every five epochs. Restart with the same command only for the same dataset and code. The sparse loss skips the vocabulary projection on padding, keeping the supervised cross-entropy and bag objective. Test loss and gradients against padded dense computation. Small numerical differences can change decoding ties. No training cache belongs in git.
+
+For reproducibility, save the original Schema.org CSV as work/schema.csv from schemaCsv in sources.mjs. Save the original Onto-Explorer page as work/onto.html. Run the following after preparing the pinned inputs. Preserve the original Onto-Explorer JSON when verifying an earlier run.
+
+```sh
+node "$t/register.mjs" work/onto.html > work/onto.json
+python "$t/accumulated.py"
+python "$t/voice_control.py" prepare work
+python "$t/review_bank.py" work/voice.json
+python "$t/voice_control.py" score work
+python "$t/verified_packet.py" evaluate work
+python "$t/review_bank.py" work/glosses/*.txt
+python "$t/lexical_pretrain.py" work/flan work/glosses work/scaled
+cp work/scaled/progress.json "$d/integration/pretraining.json"
+for arm in base scaled
+do
+  for step in 0 1 2 3
+  do
+    python "$t/bridge_panel.py" work "$arm" "$step" || exit 1
+    python "$t/review_bank.py" work/series-"$arm"/return"$step".json || exit 1
+  done
+  python "$t/bridge_panel.py" work "$arm" score
+done
+python "$t/review_bank.py" --existing work/{onto,word,external,independent,bridge0,bridge1,bridge2,bridge3}.json > "$d/integration/banks.json"
+python "$t/integration_sources.py" work
+python "$t/integration_audit.py"
+```
+
+The measured scaled run uses lexical_pretrain.py. It aligns both initial and tangent-correction memories with frozen mean token embeddings by bidirectional contrastive loss across 50 shards, then fits generation on 404 reference definitions. The separate --corpus option runs the more expensive generative loss on every pair. This alternative was not used for the reported scale result. The actual preparation used the Cloudflare connector and checked that half-precision transfer restored the values exactly when used. The regeneration script writes the returned values as little-endian float32 directly. Compare hashes before interpreting discrepancies. Model service updates can prevent byte-for-byte regeneration.
+
+## Transmit verified facts
+
+Use one original finite, nonzero 1,024-value float32 row per packet. A caller supplies a source string and the SHA-256 of those exact bytes as vector_sha256. Use a string identifier and an integer value, or actor, verb and patient, or the Q40 concepts, two templates and a verified index. A null index abstains. Only trusted upstream records should be marked verified. An integrity digest can detect corruption or a mismatched row. It cannot authenticate the source or establish that a fact is true.
+
+```sh
+python "$t/verified_packet.py" pack work/row.f32 --evidence work/evidence.json --out work/row.ev
+python "$t/verified_packet.py" read work/row.ev --out work/copy.f32
+cmp work/row.f32 work/copy.f32
+```
+
+With no evidence the packet still round-trips the vector and returns a null statement. Keep unconstrained model prose separate from the returned statement. The role guard uses the independent receiver for a controlled cosine-conflict test with a known incumbent.

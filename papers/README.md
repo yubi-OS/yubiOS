@@ -1,4 +1,7 @@
 # Lensing the Question Space + Spherical Diffusion (SLERP extension)
+
+> **Paper III citation correction.** The original August 13 PDF is a historical browser export. Its two optics references are superseded by Brandstatter (1974) and Shen, Zhang, Wang and Zhu (1997). Use the [corrected first source](curved-corpus-unified-2026-08-13.tex) or [corrected v2](curved-corpus-unified-2026-08-22-v2.tex). Build either with Tectonic from this directory.
+
 **2026-08-13.** Consolidates [lensing-question-space-brainstorm-2026-08-13.md](lensing-question-space-brainstorm-2026-08-13.md) and extends it: geodesic (SLERP-style) interpolation on the hypersphere as the generator of a diffusion process, tying the whole chain together. Source works: `is-this-x-2026-08-12-Final` and `learned-latent-curves-2026-08-06`.
 
 ---
