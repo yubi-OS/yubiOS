@@ -117,7 +117,7 @@ jobs:
 
       - name: Build RPMs and verify System Trust panel inside pinned Fedora 45 bootc container
         env:
-          FEDORA_BOOTC_IMAGE: docker.io/0mniteck/build-cache@sha256:ff2d28f313020e85ccededc1f601a5350a18ab319c9f535d59af06490584c633 # 45 (45.20261221.0)
+          FEDORA_BOOTC_IMAGE: docker.io/0mniteck/build-cache@sha256:7e2f11b6594020e7af7f4f3dd81009bb150704183aacd8fb37eba15a1f847c16 # 45 (45.20261224.0)
         run: |
           set -euo pipefail
           sudo podman run --rm \
