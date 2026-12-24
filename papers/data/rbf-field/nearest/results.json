@@ -1,0 +1,3044 @@
+{
+  "blocks": 72,
+  "comparisons": {
+    "passive": {
+      "eligible": {
+        "accuracy": {
+          "numerator": 1124,
+          "denominator": 1152,
+          "estimate": 0.975694444,
+          "ci": [
+            0.964409722,
+            0.985243056
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.975352113,
+            0.978873239
+          ]
+        },
+        "native": {
+          "numerator": 1085,
+          "denominator": 1152,
+          "estimate": 0.941840278,
+          "ci": [
+            0.926215278,
+            0.956597222
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.941021127,
+            0.944542254
+          ]
+        },
+        "phase": {
+          "numerator": 1084,
+          "denominator": 1152,
+          "estimate": 0.940972222,
+          "ci": [
+            0.924479167,
+            0.955729167
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.940140845,
+            0.944542254
+          ]
+        },
+        "vsNative": {
+          "repaired": 50,
+          "harmed": 11,
+          "gain": {
+            "numerator": 39,
+            "denominator": 1152,
+            "estimate": 0.033854167,
+            "ci": [
+              0.020833333,
+              0.047743056
+            ],
+            "undefined": 0,
+            "contributing": 72,
+            "omitOne": [
+              0.030809859,
+              0.035211268
+            ]
+          }
+        },
+        "vsPhase": {
+          "repaired": 52,
+          "harmed": 12,
+          "gain": {
+            "numerator": 40,
+            "denominator": 1152,
+            "estimate": 0.034722222,
+            "ci": [
+              0.020833333,
+              0.049479167
+            ],
+            "undefined": 0,
+            "contributing": 72,
+            "omitOne": [
+              0.031690141,
+              0.036091549
+            ]
+          }
+        },
+        "bothWrong": 62,
+        "sharedMisses": {
+          "numerator": 62,
+          "denominator": 1152,
+          "estimate": 0.053819444,
+          "ci": [
+            0.0390625,
+            0.069444444
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.051056338,
+            0.054577465
+          ]
+        },
+        "recovery": {
+          "numerator": 46,
+          "denominator": 62,
+          "estimate": 0.741935484,
+          "ci": [
+            0.603174603,
+            0.865671642
+          ],
+          "undefined": 0,
+          "contributing": 38,
+          "omitOne": [
+            0.724137931,
+            0.779661017
+          ]
+        },
+        "jointLoss": {
+          "numerator": 11,
+          "denominator": 1079,
+          "estimate": 0.010194625,
+          "ci": [
+            0.004608295,
+            0.016744186
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.008458647,
+            0.010348071
+          ]
+        },
+        "reversed": 28,
+        "otherEvent": 0
+      },
+      "paid": {
+        "accuracy": {
+          "numerator": 2423,
+          "denominator": 2447,
+          "estimate": 0.990192072,
+          "ci": [
+            0.983148376,
+            0.996004834
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.99002079,
+            0.992129246
+          ]
+        },
+        "native": {
+          "numerator": 2420,
+          "denominator": 2447,
+          "estimate": 0.988966081,
+          "ci": [
+            0.982030924,
+            0.994724026
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.988773389,
+            0.990886495
+          ]
+        },
+        "phase": {
+          "numerator": 2416,
+          "denominator": 2447,
+          "estimate": 0.987331426,
+          "ci": [
+            0.979777136,
+            0.993628037
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.987110187,
+            0.989229495
+          ]
+        },
+        "vsNative": {
+          "repaired": 20,
+          "harmed": 17,
+          "gain": {
+            "numerator": 3,
+            "denominator": 2447,
+            "estimate": 0.001225991,
+            "ci": [
+              -0.005966706,
+              0.007854485
+            ],
+            "undefined": 0,
+            "contributing": 72,
+            "omitOne": [
+              0.0,
+              0.003314002
+            ]
+          }
+        },
+        "vsPhase": {
+          "repaired": 24,
+          "harmed": 17,
+          "gain": {
+            "numerator": 7,
+            "denominator": 2447,
+            "estimate": 0.002860646,
+            "ci": [
+              -0.004860267,
+              0.010416667
+            ],
+            "undefined": 0,
+            "contributing": 72,
+            "omitOne": [
+              0.001242236,
+              0.004971002
+            ]
+          }
+        },
+        "bothWrong": 27,
+        "sharedMisses": {
+          "numerator": 27,
+          "denominator": 2447,
+          "estimate": 0.011033919,
+          "ci": [
+            0.005275974,
+            0.017969076
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.009113505,
+            0.011226611
+          ]
+        },
+        "recovery": {
+          "numerator": 20,
+          "denominator": 27,
+          "estimate": 0.740740741,
+          "ci": [
+            0.5,
+            1.0
+          ],
+          "undefined": 0,
+          "contributing": 14,
+          "omitOne": [
+            0.708333333,
+            0.833333333
+          ]
+        },
+        "jointLoss": {
+          "numerator": 17,
+          "denominator": 2416,
+          "estimate": 0.007036424,
+          "ci": [
+            0.002062706,
+            0.013300221
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.005035669,
+            0.00716091
+          ]
+        },
+        "reversed": 24,
+        "otherEvent": 0
+      },
+      "distinct": {
+        "accuracy": {
+          "numerator": 915,
+          "denominator": 927,
+          "estimate": 0.987055016,
+          "ci": [
+            0.977940771,
+            0.994646681
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.986842105,
+            0.989071038
+          ]
+        },
+        "native": {
+          "numerator": 909,
+          "denominator": 927,
+          "estimate": 0.980582524,
+          "ci": [
+            0.969569666,
+            0.990196345
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.980241493,
+            0.983588621
+          ]
+        },
+        "phase": {
+          "numerator": 907,
+          "denominator": 927,
+          "estimate": 0.978425027,
+          "ci": [
+            0.966773848,
+            0.988322718
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.978046103,
+            0.981400438
+          ]
+        },
+        "vsNative": {
+          "repaired": 14,
+          "harmed": 8,
+          "gain": {
+            "numerator": 6,
+            "denominator": 927,
+            "estimate": 0.006472492,
+            "ci": [
+              -0.004278075,
+              0.017204301
+            ],
+            "undefined": 0,
+            "contributing": 72,
+            "omitOne": [
+              0.004376368,
+              0.008743169
+            ]
+          }
+        },
+        "vsPhase": {
+          "repaired": 16,
+          "harmed": 8,
+          "gain": {
+            "numerator": 8,
+            "denominator": 927,
+            "estimate": 0.008629989,
+            "ci": [
+              -0.002190581,
+              0.020212766
+            ],
+            "undefined": 0,
+            "contributing": 72,
+            "omitOne": [
+              0.006564551,
+              0.010928962
+            ]
+          }
+        },
+        "bothWrong": 18,
+        "sharedMisses": {
+          "numerator": 18,
+          "denominator": 927,
+          "estimate": 0.019417476,
+          "ci": [
+            0.009803655,
+            0.030430334
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.016411379,
+            0.019758507
+          ]
+        },
+        "recovery": {
+          "numerator": 14,
+          "denominator": 18,
+          "estimate": 0.777777778,
+          "ci": [
+            0.55,
+            1.0
+          ],
+          "undefined": 0,
+          "contributing": 14,
+          "omitOne": [
+            0.75,
+            0.875
+          ]
+        },
+        "jointLoss": {
+          "numerator": 8,
+          "denominator": 907,
+          "estimate": 0.008820287,
+          "ci": [
+            0.003257329,
+            0.015765766
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.006703911,
+            0.00896861
+          ]
+        },
+        "reversed": 12,
+        "otherEvent": 0
+      },
+      "skipped": {
+        "accuracy": {
+          "numerator": 209,
+          "denominator": 225,
+          "estimate": 0.928888889,
+          "ci": [
+            0.888372093,
+            0.963800905
+          ],
+          "undefined": 0,
+          "contributing": 71,
+          "omitOne": [
+            0.926940639,
+            0.940909091
+          ]
+        },
+        "native": {
+          "numerator": 176,
+          "denominator": 225,
+          "estimate": 0.782222222,
+          "ci": [
+            0.716155817,
+            0.844748858
+          ],
+          "undefined": 0,
+          "contributing": 71,
+          "omitOne": [
+            0.776255708,
+            0.792792793
+          ]
+        },
+        "phase": {
+          "numerator": 177,
+          "denominator": 225,
+          "estimate": 0.786666667,
+          "ci": [
+            0.723848376,
+            0.846846847
+          ],
+          "undefined": 0,
+          "contributing": 71,
+          "omitOne": [
+            0.780821918,
+            0.79638009
+          ]
+        },
+        "vsNative": {
+          "repaired": 36,
+          "harmed": 3,
+          "gain": {
+            "numerator": 33,
+            "denominator": 225,
+            "estimate": 0.146666667,
+            "ci": [
+              0.093457944,
+              0.204651163
+            ],
+            "undefined": 0,
+            "contributing": 71,
+            "omitOne": [
+              0.135746606,
+              0.150684932
+            ]
+          }
+        },
+        "vsPhase": {
+          "repaired": 36,
+          "harmed": 4,
+          "gain": {
+            "numerator": 32,
+            "denominator": 225,
+            "estimate": 0.142222222,
+            "ci": [
+              0.089684512,
+              0.199115044
+            ],
+            "undefined": 0,
+            "contributing": 71,
+            "omitOne": [
+              0.131221719,
+              0.148648649
+            ]
+          }
+        },
+        "bothWrong": 44,
+        "sharedMisses": {
+          "numerator": 44,
+          "denominator": 225,
+          "estimate": 0.195555556,
+          "ci": [
+            0.137168142,
+            0.256756757
+          ],
+          "undefined": 0,
+          "contributing": 71,
+          "omitOne": [
+            0.185520362,
+            0.200913242
+          ]
+        },
+        "recovery": {
+          "numerator": 32,
+          "denominator": 44,
+          "estimate": 0.727272727,
+          "ci": [
+            0.551020408,
+            0.882352941
+          ],
+          "undefined": 0,
+          "contributing": 29,
+          "omitOne": [
+            0.707317073,
+            0.780487805
+          ]
+        },
+        "jointLoss": {
+          "numerator": 3,
+          "denominator": 172,
+          "estimate": 0.01744186,
+          "ci": [
+            0.0,
+            0.039548023
+          ],
+          "undefined": 0,
+          "contributing": 67,
+          "omitOne": [
+            0.011764706,
+            0.018072289
+          ]
+        },
+        "reversed": 16,
+        "otherEvent": 0
+      },
+      "pairs": {
+        "exact": 548,
+        "collapse": 28,
+        "swap": 0
+      }
+    },
+    "active": {
+      "eligible": {
+        "accuracy": {
+          "numerator": 691,
+          "denominator": 1152,
+          "estimate": 0.599826389,
+          "ci": [
+            0.551215278,
+            0.647569444
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.594190141,
+            0.607394366
+          ]
+        },
+        "native": {
+          "numerator": 930,
+          "denominator": 1152,
+          "estimate": 0.807291667,
+          "ci": [
+            0.782986111,
+            0.831597222
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.804577465,
+            0.810739437
+          ]
+        },
+        "phase": {
+          "numerator": 989,
+          "denominator": 1152,
+          "estimate": 0.858506944,
+          "ci": [
+            0.8359375,
+            0.880208333
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.856514085,
+            0.861795775
+          ]
+        },
+        "vsNative": {
+          "repaired": 23,
+          "harmed": 262,
+          "gain": {
+            "numerator": -239,
+            "denominator": 1152,
+            "estimate": -0.207465278,
+            "ci": [
+              -0.246527778,
+              -0.170138889
+            ],
+            "undefined": 0,
+            "contributing": 72,
+            "omitOne": [
+              -0.212147887,
+              -0.200704225
+            ]
+          }
+        },
+        "vsPhase": {
+          "repaired": 18,
+          "harmed": 316,
+          "gain": {
+            "numerator": -298,
+            "denominator": 1152,
+            "estimate": -0.258680556,
+            "ci": [
+              -0.301215278,
+              -0.217013889
+            ],
+            "undefined": 0,
+            "contributing": 72,
+            "omitOne": [
+              -0.264084507,
+              -0.251760563
+            ]
+          }
+        },
+        "bothWrong": 159,
+        "sharedMisses": {
+          "numerator": 159,
+          "denominator": 1152,
+          "estimate": 0.138020833,
+          "ci": [
+            0.1171875,
+            0.159722222
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.134683099,
+            0.139964789
+          ]
+        },
+        "recovery": {
+          "numerator": 15,
+          "denominator": 159,
+          "estimate": 0.094339623,
+          "ci": [
+            0.046783626,
+            0.149660882
+          ],
+          "undefined": 0,
+          "contributing": 62,
+          "omitOne": [
+            0.082802548,
+            0.098039216
+          ]
+        },
+        "jointLoss": {
+          "numerator": 261,
+          "denominator": 926,
+          "estimate": 0.281857451,
+          "ci": [
+            0.237890205,
+            0.328587464
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.273522976,
+            0.286813187
+          ]
+        },
+        "reversed": 461,
+        "otherEvent": 0
+      },
+      "paid": {
+        "accuracy": {
+          "numerator": 1722,
+          "denominator": 2447,
+          "estimate": 0.703718839,
+          "ci": [
+            0.654101009,
+            0.750801411
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.698669992,
+            0.712215321
+          ]
+        },
+        "native": {
+          "numerator": 2221,
+          "denominator": 2447,
+          "estimate": 0.907642011,
+          "ci": [
+            0.886298569,
+            0.927501013
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.906107187,
+            0.911570248
+          ]
+        },
+        "phase": {
+          "numerator": 2294,
+          "denominator": 2447,
+          "estimate": 0.937474459,
+          "ci": [
+            0.920493068,
+            0.952775476
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.936408978,
+            0.940372671
+          ]
+        },
+        "vsNative": {
+          "repaired": 21,
+          "harmed": 520,
+          "gain": {
+            "numerator": -499,
+            "denominator": 2447,
+            "estimate": -0.203923171,
+            "ci": [
+              -0.246459276,
+              -0.163940633
+            ],
+            "undefined": 0,
+            "contributing": 72,
+            "omitOne": [
+              -0.209060682,
+              -0.195526098
+            ]
+          }
+        },
+        "vsPhase": {
+          "repaired": 16,
+          "harmed": 588,
+          "gain": {
+            "numerator": -572,
+            "denominator": 2447,
+            "estimate": -0.233755619,
+            "ci": [
+              -0.278586342,
+              -0.191701143
+            ],
+            "undefined": 0,
+            "contributing": 72,
+            "omitOne": [
+              -0.238923395,
+              -0.225258799
+            ]
+          }
+        },
+        "bothWrong": 151,
+        "sharedMisses": {
+          "numerator": 151,
+          "denominator": 2447,
+          "estimate": 0.061708214,
+          "ci": [
+            0.04644588,
+            0.078717201
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.058799172,
+            0.062759767
+          ]
+        },
+        "recovery": {
+          "numerator": 14,
+          "denominator": 151,
+          "estimate": 0.092715232,
+          "ci": [
+            0.024590164,
+            0.175611404
+          ],
+          "undefined": 0,
+          "contributing": 48,
+          "omitOne": [
+            0.063380282,
+            0.097902098
+          ]
+        },
+        "jointLoss": {
+          "numerator": 520,
+          "denominator": 2219,
+          "estimate": 0.234339793,
+          "ci": [
+            0.192017738,
+            0.280510018
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.225216994,
+            0.23853211
+          ]
+        },
+        "reversed": 725,
+        "otherEvent": 0
+      },
+      "distinct": {
+        "accuracy": {
+          "numerator": 599,
+          "denominator": 927,
+          "estimate": 0.646170442,
+          "ci": [
+            0.594419849,
+            0.696544276
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.639956092,
+            0.654983571
+          ]
+        },
+        "native": {
+          "numerator": 799,
+          "denominator": 927,
+          "estimate": 0.861920173,
+          "ci": [
+            0.835268967,
+            0.887665498
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.859649123,
+            0.866520788
+          ]
+        },
+        "phase": {
+          "numerator": 839,
+          "denominator": 927,
+          "estimate": 0.905070119,
+          "ci": [
+            0.882604055,
+            0.925886144
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.903402854,
+            0.909090909
+          ]
+        },
+        "vsNative": {
+          "repaired": 12,
+          "harmed": 212,
+          "gain": {
+            "numerator": -200,
+            "denominator": 927,
+            "estimate": -0.21574973,
+            "ci": [
+              -0.256929638,
+              -0.175661376
+            ],
+            "undefined": 0,
+            "contributing": 72,
+            "omitOne": [
+              -0.221734358,
+              -0.208105148
+            ]
+          }
+        },
+        "vsPhase": {
+          "repaired": 9,
+          "harmed": 249,
+          "gain": {
+            "numerator": -240,
+            "denominator": 927,
+            "estimate": -0.258899676,
+            "ci": [
+              -0.303128371,
+              -0.215896288
+            ],
+            "undefined": 0,
+            "contributing": 72,
+            "omitOne": [
+              -0.265060241,
+              -0.25136612
+            ]
+          }
+        },
+        "bothWrong": 87,
+        "sharedMisses": {
+          "numerator": 87,
+          "denominator": 927,
+          "estimate": 0.093851133,
+          "ci": [
+            0.072984749,
+            0.116328709
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.089813801,
+            0.095499451
+          ]
+        },
+        "recovery": {
+          "numerator": 8,
+          "denominator": 87,
+          "estimate": 0.091954023,
+          "ci": [
+            0.025316456,
+            0.171052632
+          ],
+          "undefined": 0,
+          "contributing": 48,
+          "omitOne": [
+            0.070588235,
+            0.096385542
+          ]
+        },
+        "jointLoss": {
+          "numerator": 212,
+          "denominator": 798,
+          "estimate": 0.26566416,
+          "ci": [
+            0.222791293,
+            0.31202046
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.256670902,
+            0.270753512
+          ]
+        },
+        "reversed": 328,
+        "otherEvent": 0
+      },
+      "skipped": {
+        "accuracy": {
+          "numerator": 92,
+          "denominator": 225,
+          "estimate": 0.408888889,
+          "ci": [
+            0.336170213,
+            0.484716157
+          ],
+          "undefined": 0,
+          "contributing": 71,
+          "omitOne": [
+            0.398190045,
+            0.420091324
+          ]
+        },
+        "native": {
+          "numerator": 131,
+          "denominator": 225,
+          "estimate": 0.582222222,
+          "ci": [
+            0.520547945,
+            0.642533937
+          ],
+          "undefined": 0,
+          "contributing": 71,
+          "omitOne": [
+            0.574660633,
+            0.590909091
+          ]
+        },
+        "phase": {
+          "numerator": 150,
+          "denominator": 225,
+          "estimate": 0.666666667,
+          "ci": [
+            0.602564103,
+            0.729257642
+          ],
+          "undefined": 0,
+          "contributing": 71,
+          "omitOne": [
+            0.659090909,
+            0.677272727
+          ]
+        },
+        "vsNative": {
+          "repaired": 11,
+          "harmed": 50,
+          "gain": {
+            "numerator": -39,
+            "denominator": 225,
+            "estimate": -0.173333333,
+            "ci": [
+              -0.243478261,
+              -0.104265403
+            ],
+            "undefined": 0,
+            "contributing": 71,
+            "omitOne": [
+              -0.181818182,
+              -0.159817352
+            ]
+          }
+        },
+        "vsPhase": {
+          "repaired": 9,
+          "harmed": 67,
+          "gain": {
+            "numerator": -58,
+            "denominator": 225,
+            "estimate": -0.257777778,
+            "ci": [
+              -0.334764415,
+              -0.18256559
+            ],
+            "undefined": 0,
+            "contributing": 71,
+            "omitOne": [
+              -0.268181818,
+              -0.242009132
+            ]
+          }
+        },
+        "bothWrong": 72,
+        "sharedMisses": {
+          "numerator": 72,
+          "denominator": 225,
+          "estimate": 0.32,
+          "ci": [
+            0.259259259,
+            0.382075472
+          ],
+          "undefined": 0,
+          "contributing": 71,
+          "omitOne": [
+            0.309090909,
+            0.327272727
+          ]
+        },
+        "recovery": {
+          "numerator": 7,
+          "denominator": 72,
+          "estimate": 0.097222222,
+          "ci": [
+            0.036585366,
+            0.171052632
+          ],
+          "undefined": 0,
+          "contributing": 45,
+          "omitOne": [
+            0.084507042,
+            0.102941176
+          ]
+        },
+        "jointLoss": {
+          "numerator": 49,
+          "denominator": 128,
+          "estimate": 0.3828125,
+          "ci": [
+            0.282442748,
+            0.485294118
+          ],
+          "undefined": 0,
+          "contributing": 62,
+          "omitOne": [
+            0.362903226,
+            0.39516129
+          ]
+        },
+        "reversed": 133,
+        "otherEvent": 0
+      },
+      "pairs": {
+        "exact": 224,
+        "collapse": 243,
+        "swap": 109
+      }
+    },
+    "clause": {
+      "eligible": {
+        "accuracy": {
+          "numerator": 1127,
+          "denominator": 1152,
+          "estimate": 0.978298611,
+          "ci": [
+            0.964409722,
+            0.989583333
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.977992958,
+            0.982394366
+          ]
+        },
+        "native": {
+          "numerator": 1087,
+          "denominator": 1152,
+          "estimate": 0.943576389,
+          "ci": [
+            0.9296875,
+            0.956597222
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.94278169,
+            0.946302817
+          ]
+        },
+        "phase": {
+          "numerator": 1086,
+          "denominator": 1152,
+          "estimate": 0.942708333,
+          "ci": [
+            0.926215278,
+            0.957465278
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.941901408,
+            0.947183099
+          ]
+        },
+        "vsNative": {
+          "repaired": 55,
+          "harmed": 15,
+          "gain": {
+            "numerator": 40,
+            "denominator": 1152,
+            "estimate": 0.034722222,
+            "ci": [
+              0.018229167,
+              0.050347222
+            ],
+            "undefined": 0,
+            "contributing": 72,
+            "omitOne": [
+              0.032570423,
+              0.037852113
+            ]
+          }
+        },
+        "vsPhase": {
+          "repaired": 58,
+          "harmed": 17,
+          "gain": {
+            "numerator": 41,
+            "denominator": 1152,
+            "estimate": 0.035590278,
+            "ci": [
+              0.018229167,
+              0.053819444
+            ],
+            "undefined": 0,
+            "contributing": 72,
+            "omitOne": [
+              0.031690141,
+              0.038732394
+            ]
+          }
+        },
+        "bothWrong": 55,
+        "sharedMisses": {
+          "numerator": 55,
+          "denominator": 1152,
+          "estimate": 0.047743056,
+          "ci": [
+            0.034722222,
+            0.061631944
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.044894366,
+            0.048415493
+          ]
+        },
+        "recovery": {
+          "numerator": 47,
+          "denominator": 55,
+          "estimate": 0.854545455,
+          "ci": [
+            0.743589744,
+            0.947368421
+          ],
+          "undefined": 0,
+          "contributing": 37,
+          "omitOne": [
+            0.846153846,
+            0.886792453
+          ]
+        },
+        "jointLoss": {
+          "numerator": 15,
+          "denominator": 1076,
+          "estimate": 0.01394052,
+          "ci": [
+            0.004608295,
+            0.026515585
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.009416196,
+            0.014150943
+          ]
+        },
+        "reversed": 25,
+        "otherEvent": 0
+      },
+      "paid": {
+        "accuracy": {
+          "numerator": 2413,
+          "denominator": 2447,
+          "estimate": 0.986105435,
+          "ci": [
+            0.976782736,
+            0.993530125
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.985862786,
+            0.989229495
+          ]
+        },
+        "native": {
+          "numerator": 2398,
+          "denominator": 2447,
+          "estimate": 0.97997548,
+          "ci": [
+            0.970515971,
+            0.98798089
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.97962578,
+            0.982601491
+          ]
+        },
+        "phase": {
+          "numerator": 2400,
+          "denominator": 2447,
+          "estimate": 0.980792808,
+          "ci": [
+            0.970698998,
+            0.98907767
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.98045738,
+            0.983844242
+          ]
+        },
+        "vsNative": {
+          "repaired": 37,
+          "harmed": 22,
+          "gain": {
+            "numerator": 15,
+            "denominator": 2447,
+            "estimate": 0.006129955,
+            "ci": [
+              -0.004217942,
+              0.015715467
+            ],
+            "undefined": 0,
+            "contributing": 72,
+            "omitOne": [
+              0.004554865,
+              0.009527755
+            ]
+          }
+        },
+        "vsPhase": {
+          "repaired": 37,
+          "harmed": 24,
+          "gain": {
+            "numerator": 13,
+            "denominator": 2447,
+            "estimate": 0.005312628,
+            "ci": [
+              -0.005323505,
+              0.01525153
+            ],
+            "undefined": 0,
+            "contributing": 72,
+            "omitOne": [
+              0.003314002,
+              0.008699254
+            ]
+          }
+        },
+        "bothWrong": 44,
+        "sharedMisses": {
+          "numerator": 44,
+          "denominator": 2447,
+          "estimate": 0.017981201,
+          "ci": [
+            0.010121457,
+            0.027346939
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.015327258,
+            0.018295218
+          ]
+        },
+        "recovery": {
+          "numerator": 34,
+          "denominator": 44,
+          "estimate": 0.772727273,
+          "ci": [
+            0.58974359,
+            0.942857143
+          ],
+          "undefined": 0,
+          "contributing": 20,
+          "omitOne": [
+            0.75,
+            0.829268293
+          ]
+        },
+        "jointLoss": {
+          "numerator": 22,
+          "denominator": 2395,
+          "estimate": 0.009185804,
+          "ci": [
+            0.002859448,
+            0.017984107
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.00592718,
+            0.009349766
+          ]
+        },
+        "reversed": 34,
+        "otherEvent": 0
+      },
+      "distinct": {
+        "accuracy": {
+          "numerator": 910,
+          "denominator": 927,
+          "estimate": 0.981661273,
+          "ci": [
+            0.970810811,
+            0.991208791
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.981339188,
+            0.984699454
+          ]
+        },
+        "native": {
+          "numerator": 898,
+          "denominator": 927,
+          "estimate": 0.968716289,
+          "ci": [
+            0.956149733,
+            0.979872881
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.96816685,
+            0.971553611
+          ]
+        },
+        "phase": {
+          "numerator": 898,
+          "denominator": 927,
+          "estimate": 0.968716289,
+          "ci": [
+            0.954397394,
+            0.980963283
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.96816685,
+            0.972647702
+          ]
+        },
+        "vsNative": {
+          "repaired": 22,
+          "harmed": 10,
+          "gain": {
+            "numerator": 12,
+            "denominator": 927,
+            "estimate": 0.012944984,
+            "ci": [
+              0.0,
+              0.025917927
+            ],
+            "undefined": 0,
+            "contributing": 72,
+            "omitOne": [
+              0.010940919,
+              0.016393443
+            ]
+          }
+        },
+        "vsPhase": {
+          "repaired": 23,
+          "harmed": 11,
+          "gain": {
+            "numerator": 12,
+            "denominator": 927,
+            "estimate": 0.012944984,
+            "ci": [
+              -0.001079914,
+              0.027262814
+            ],
+            "undefined": 0,
+            "contributing": 72,
+            "omitOne": [
+              0.009846827,
+              0.016393443
+            ]
+          }
+        },
+        "bothWrong": 26,
+        "sharedMisses": {
+          "numerator": 26,
+          "denominator": 927,
+          "estimate": 0.028047465,
+          "ci": [
+            0.017075774,
+            0.040525739
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.025164114,
+            0.028540066
+          ]
+        },
+        "recovery": {
+          "numerator": 20,
+          "denominator": 26,
+          "estimate": 0.769230769,
+          "ci": [
+            0.576923077,
+            0.941176471
+          ],
+          "undefined": 0,
+          "contributing": 20,
+          "omitOne": [
+            0.75,
+            0.833333333
+          ]
+        },
+        "jointLoss": {
+          "numerator": 10,
+          "denominator": 895,
+          "estimate": 0.011173184,
+          "ci": [
+            0.004319654,
+            0.020454545
+          ],
+          "undefined": 0,
+          "contributing": 72,
+          "omitOne": [
+            0.00792752,
+            0.011376564
+          ]
+        },
+        "reversed": 17,
+        "otherEvent": 0
+      },
+      "skipped": {
+        "accuracy": {
+          "numerator": 217,
+          "denominator": 225,
+          "estimate": 0.964444444,
+          "ci": [
+            0.932489451,
+            0.99086758
+          ],
+          "undefined": 0,
+          "contributing": 71,
+          "omitOne": [
+            0.96347032,
+            0.972850679
+          ]
+        },
+        "native": {
+          "numerator": 189,
+          "denominator": 225,
+          "estimate": 0.84,
+          "ci": [
+            0.791666667,
+            0.885714286
+          ],
+          "undefined": 0,
+          "contributing": 71,
+          "omitOne": [
+            0.835616438,
+            0.851351351
+          ]
+        },
+        "phase": {
+          "numerator": 188,
+          "denominator": 225,
+          "estimate": 0.835555556,
+          "ci": [
+            0.781818182,
+            0.887323944
+          ],
+          "undefined": 0,
+          "contributing": 71,
+          "omitOne": [
+            0.831050228,
+            0.845454545
+          ]
+        },
+        "vsNative": {
+          "repaired": 33,
+          "harmed": 5,
+          "gain": {
+            "numerator": 28,
+            "denominator": 225,
+            "estimate": 0.124444444,
+            "ci": [
+              0.075117371,
+              0.175115207
+            ],
+            "undefined": 0,
+            "contributing": 71,
+            "omitOne": [
+              0.112612613,
+              0.131818182
+            ]
+          }
+        },
+        "vsPhase": {
+          "repaired": 35,
+          "harmed": 6,
+          "gain": {
+            "numerator": 29,
+            "denominator": 225,
+            "estimate": 0.128888889,
+            "ci": [
+              0.072727273,
+              0.186666667
+            ],
+            "undefined": 0,
+            "contributing": 71,
+            "omitOne": [
+              0.118181818,
+              0.136363636
+            ]
+          }
+        },
+        "bothWrong": 29,
+        "sharedMisses": {
+          "numerator": 29,
+          "denominator": 225,
+          "estimate": 0.128888889,
+          "ci": [
+            0.087804878,
+            0.171548117
+          ],
+          "undefined": 0,
+          "contributing": 71,
+          "omitOne": [
+            0.121621622,
+            0.132420091
+          ]
+        },
+        "recovery": {
+          "numerator": 27,
+          "denominator": 29,
+          "estimate": 0.931034483,
+          "ci": [
+            0.818181818,
+            1.0
+          ],
+          "undefined": 0,
+          "contributing": 24,
+          "omitOne": [
+            0.925925926,
+            0.964285714
+          ]
+        },
+        "jointLoss": {
+          "numerator": 5,
+          "denominator": 181,
+          "estimate": 0.027624309,
+          "ci": [
+            0.005208333,
+            0.059171598
+          ],
+          "undefined": 0,
+          "contributing": 69,
+          "omitOne": [
+            0.016759777,
+            0.028571429
+          ]
+        },
+        "reversed": 8,
+        "otherEvent": 0
+      },
+      "pairs": {
+        "exact": 551,
+        "collapse": 25,
+        "swap": 0
+      }
+    }
+  },
+  "criteria": {
+    "accuracyFloor": 0.977847222,
+    "accuracyPassed": false,
+    "recoveryPassed": true,
+    "oldAccuracyInside": false,
+    "oldRecoveryInside": true
+  },
+  "blockCounts": [
+    [
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      15,
+      4,
+      3,
+      0
+    ],
+    [
+      16,
+      3,
+      3,
+      0
+    ],
+    [
+      16,
+      2,
+      2,
+      0
+    ],
+    [
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      15,
+      1,
+      1,
+      1
+    ],
+    [
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      15,
+      2,
+      2,
+      1
+    ],
+    [
+      16,
+      1,
+      1,
+      0
+    ],
+    [
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      16,
+      1,
+      1,
+      0
+    ],
+    [
+      16,
+      1,
+      1,
+      0
+    ],
+    [
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      16,
+      3,
+      3,
+      0
+    ],
+    [
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      16,
+      1,
+      1,
+      0
+    ],
+    [
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      16,
+      1,
+      1,
+      0
+    ],
+    [
+      16,
+      2,
+      2,
+      0
+    ],
+    [
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      16,
+      2,
+      2,
+      0
+    ],
+    [
+      16,
+      1,
+      1,
+      0
+    ],
+    [
+      15,
+      0,
+      0,
+      0
+    ],
+    [
+      15,
+      0,
+      0,
+      1
+    ],
+    [
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      12,
+      3,
+      0,
+      1
+    ],
+    [
+      14,
+      1,
+      0,
+      1
+    ],
+    [
+      15,
+      2,
+      1,
+      0
+    ],
+    [
+      15,
+      1,
+      1,
+      1
+    ],
+    [
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      14,
+      2,
+      1,
+      1
+    ],
+    [
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      16,
+      1,
+      1,
+      0
+    ],
+    [
+      15,
+      1,
+      0,
+      0
+    ],
+    [
+      16,
+      1,
+      1,
+      0
+    ],
+    [
+      16,
+      1,
+      1,
+      0
+    ],
+    [
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      15,
+      2,
+      2,
+      1
+    ],
+    [
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      15,
+      2,
+      1,
+      0
+    ],
+    [
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      16,
+      1,
+      1,
+      0
+    ],
+    [
+      14,
+      2,
+      0,
+      0
+    ],
+    [
+      14,
+      3,
+      1,
+      0
+    ],
+    [
+      16,
+      1,
+      1,
+      0
+    ],
+    [
+      15,
+      1,
+      0,
+      0
+    ],
+    [
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      14,
+      1,
+      1,
+      2
+    ],
+    [
+      15,
+      1,
+      0,
+      0
+    ],
+    [
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      16,
+      1,
+      1,
+      0
+    ],
+    [
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      15,
+      1,
+      0,
+      0
+    ],
+    [
+      16,
+      1,
+      1,
+      0
+    ],
+    [
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      16,
+      1,
+      1,
+      0
+    ],
+    [
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      15,
+      2,
+      2,
+      1
+    ],
+    [
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      16,
+      4,
+      4,
+      0
+    ],
+    [
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      16,
+      0,
+      0,
+      0
+    ]
+  ],
+  "minCosineGap": 3.001e-06,
+  "exceptions": [
+    [
+      1,
+      2,
+      [
+        "Corey",
+        "surrounded",
+        "Bailey"
+      ],
+      2,
+      3,
+      3,
+      0
+    ],
+    [
+      1,
+      5,
+      [
+        "Jan",
+        "diagnosed",
+        "Corey"
+      ],
+      4,
+      4,
+      4,
+      3
+    ],
+    [
+      1,
+      7,
+      [
+        "Jan",
+        "surrounded",
+        "Corey"
+      ],
+      7,
+      6,
+      6,
+      1
+    ],
+    [
+      1,
+      22,
+      [
+        "Jan",
+        "surrounded",
+        "Cassandra"
+      ],
+      22,
+      23,
+      23,
+      1
+    ],
+    [
+      2,
+      1,
+      [
+        "Alejandra",
+        "bathed",
+        "Faye"
+      ],
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      3,
+      [
+        "Alejandra",
+        "badgered",
+        "Faye"
+      ],
+      3,
+      2,
+      2,
+      0
+    ],
+    [
+      2,
+      12,
+      [
+        "Alejandra",
+        "bathed",
+        "Caitlin"
+      ],
+      12,
+      13,
+      13,
+      0
+    ],
+    [
+      3,
+      0,
+      [
+        "Eloise",
+        "licensed",
+        "Eli"
+      ],
+      0,
+      1,
+      1,
+      1
+    ],
+    [
+      3,
+      21,
+      [
+        "Mackenzie",
+        "licensed",
+        "Cooper"
+      ],
+      21,
+      20,
+      20,
+      1
+    ],
+    [
+      5,
+      17,
+      [
+        "Asher",
+        "matched",
+        "Alden"
+      ],
+      16,
+      17,
+      17,
+      3
+    ],
+    [
+      5,
+      21,
+      [
+        "Asher",
+        "matched",
+        "Olga"
+      ],
+      21,
+      20,
+      20,
+      3
+    ],
+    [
+      8,
+      16,
+      [
+        "Will",
+        "cursed",
+        "Amani"
+      ],
+      16,
+      17,
+      17,
+      0
+    ],
+    [
+      8,
+      18,
+      [
+        "Will",
+        "attracted",
+        "Amani"
+      ],
+      18,
+      19,
+      19,
+      0
+    ],
+    [
+      8,
+      22,
+      [
+        "Althea",
+        "attracted",
+        "Amani"
+      ],
+      23,
+      22,
+      22,
+      0
+    ],
+    [
+      9,
+      16,
+      [
+        "Teresa",
+        "admonished",
+        "Nisha"
+      ],
+      16,
+      17,
+      17,
+      0
+    ],
+    [
+      11,
+      7,
+      [
+        "Ariadne",
+        "humiliated",
+        "Anouk"
+      ],
+      7,
+      6,
+      6,
+      0
+    ],
+    [
+      12,
+      12,
+      [
+        "Daniela",
+        "answered",
+        "Bob"
+      ],
+      12,
+      13,
+      13,
+      0
+    ],
+    [
+      14,
+      3,
+      [
+        "Ami",
+        "distressed",
+        "Samuel"
+      ],
+      3,
+      2,
+      2,
+      0
+    ],
+    [
+      14,
+      14,
+      [
+        "Ami",
+        "distressed",
+        "Yolanda"
+      ],
+      14,
+      15,
+      15,
+      0
+    ],
+    [
+      14,
+      22,
+      [
+        "Yolanda",
+        "distressed",
+        "Marcel"
+      ],
+      22,
+      23,
+      23,
+      0
+    ],
+    [
+      16,
+      14,
+      [
+        "Ansel",
+        "benefited",
+        "Amir"
+      ],
+      14,
+      15,
+      15,
+      1
+    ],
+    [
+      18,
+      2,
+      [
+        "Brianna",
+        "shocked",
+        "Debra"
+      ],
+      2,
+      3,
+      3,
+      0
+    ],
+    [
+      19,
+      16,
+      [
+        "Alessandra",
+        "corrected",
+        "Annika"
+      ],
+      16,
+      17,
+      17,
+      3
+    ],
+    [
+      19,
+      18,
+      [
+        "Alessandra",
+        "touched",
+        "Annika"
+      ],
+      18,
+      19,
+      19,
+      0
+    ],
+    [
+      21,
+      13,
+      [
+        "Kate",
+        "chided",
+        "Katie"
+      ],
+      13,
+      12,
+      12,
+      0
+    ],
+    [
+      21,
+      15,
+      [
+        "Kate",
+        "boosted",
+        "Katie"
+      ],
+      15,
+      14,
+      14,
+      0
+    ],
+    [
+      22,
+      0,
+      [
+        "Carson",
+        "exhausted",
+        "Mina"
+      ],
+      0,
+      1,
+      1,
+      0
+    ],
+    [
+      23,
+      17,
+      [
+        "Adelaide",
+        "disgraced",
+        "Amanda"
+      ],
+      16,
+      16,
+      17,
+      0
+    ],
+    [
+      24,
+      22,
+      [
+        "Victoria",
+        "recorded",
+        "Carly"
+      ],
+      23,
+      22,
+      22,
+      2
+    ],
+    [
+      27,
+      5,
+      [
+        "Beatrix",
+        "intimidated",
+        "Alana"
+      ],
+      4,
+      5,
+      5,
+      2
+    ],
+    [
+      27,
+      7,
+      [
+        "Beatrix",
+        "briefed",
+        "Alana"
+      ],
+      6,
+      6,
+      6,
+      0
+    ],
+    [
+      27,
+      15,
+      [
+        "Beatrix",
+        "briefed",
+        "Clyde"
+      ],
+      14,
+      14,
+      14,
+      0
+    ],
+    [
+      27,
+      22,
+      [
+        "Beatrix",
+        "briefed",
+        "Zain"
+      ],
+      23,
+      23,
+      23,
+      0
+    ],
+    [
+      28,
+      20,
+      [
+        "Jacqueline",
+        "dressed",
+        "Craig"
+      ],
+      21,
+      20,
+      20,
+      1
+    ],
+    [
+      28,
+      22,
+      [
+        "Jacqueline",
+        "alerted",
+        "Craig"
+      ],
+      23,
+      23,
+      23,
+      1
+    ],
+    [
+      29,
+      0,
+      [
+        "Taylor",
+        "booked",
+        "Josiah"
+      ],
+      1,
+      1,
+      1,
+      0
+    ],
+    [
+      29,
+      13,
+      [
+        "Belinda",
+        "booked",
+        "Josiah"
+      ],
+      13,
+      12,
+      12,
+      1
+    ],
+    [
+      30,
+      6,
+      [
+        "Judith",
+        "dazzled",
+        "Eliza"
+      ],
+      6,
+      7,
+      7,
+      0
+    ],
+    [
+      30,
+      19,
+      [
+        "Ashton",
+        "dazzled",
+        "Abdul"
+      ],
+      18,
+      19,
+      19,
+      3
+    ],
+    [
+      32,
+      4,
+      [
+        "Dylan",
+        "charmed",
+        "Don"
+      ],
+      5,
+      4,
+      4,
+      1
+    ],
+    [
+      32,
+      6,
+      [
+        "Dylan",
+        "mocked",
+        "Don"
+      ],
+      7,
+      7,
+      7,
+      0
+    ],
+    [
+      32,
+      13,
+      [
+        "Don",
+        "charmed",
+        "Farid"
+      ],
+      13,
+      12,
+      12,
+      0
+    ],
+    [
+      34,
+      14,
+      [
+        "Alessio",
+        "bothered",
+        "Angie"
+      ],
+      14,
+      15,
+      15,
+      1
+    ],
+    [
+      35,
+      22,
+      [
+        "Aditya",
+        "noticed",
+        "Danna"
+      ],
+      23,
+      23,
+      23,
+      0
+    ],
+    [
+      36,
+      21,
+      [
+        "Bradley",
+        "dominated",
+        "Dustin"
+      ],
+      21,
+      20,
+      20,
+      1
+    ],
+    [
+      37,
+      11,
+      [
+        "Amrita",
+        "armed",
+        "Gladys"
+      ],
+      11,
+      10,
+      10,
+      0
+    ],
+    [
+      41,
+      3,
+      [
+        "Haruto",
+        "abhorred",
+        "Nick"
+      ],
+      2,
+      3,
+      3,
+      0
+    ],
+    [
+      41,
+      11,
+      [
+        "Pablo",
+        "abhorred",
+        "Nick"
+      ],
+      11,
+      10,
+      10,
+      0
+    ],
+    [
+      41,
+      23,
+      [
+        "Pablo",
+        "abhorred",
+        "Kelsey"
+      ],
+      23,
+      22,
+      22,
+      0
+    ],
+    [
+      43,
+      4,
+      [
+        "Dalia",
+        "adored",
+        "Ananya"
+      ],
+      5,
+      5,
+      5,
+      0
+    ],
+    [
+      43,
+      6,
+      [
+        "Dalia",
+        "married",
+        "Ananya"
+      ],
+      6,
+      7,
+      7,
+      1
+    ],
+    [
+      45,
+      7,
+      [
+        "Fernando",
+        "identified",
+        "Adnan"
+      ],
+      7,
+      6,
+      6,
+      2
+    ],
+    [
+      46,
+      17,
+      [
+        "Hiroko",
+        "amazed",
+        "Marc"
+      ],
+      16,
+      16,
+      16,
+      1
+    ],
+    [
+      46,
+      19,
+      [
+        "Hiroko",
+        "excited",
+        "Marc"
+      ],
+      18,
+      18,
+      18,
+      2
+    ],
+    [
+      47,
+      7,
+      [
+        "Charles",
+        "released",
+        "Kara"
+      ],
+      6,
+      6,
+      6,
+      0
+    ],
+    [
+      47,
+      11,
+      [
+        "Carolyn",
+        "released",
+        "Kara"
+      ],
+      10,
+      10,
+      10,
+      0
+    ],
+    [
+      47,
+      19,
+      [
+        "Carolyn",
+        "released",
+        "Brielle"
+      ],
+      19,
+      18,
+      18,
+      0
+    ],
+    [
+      48,
+      15,
+      [
+        "Autumn",
+        "belittled",
+        "Emeka"
+      ],
+      15,
+      14,
+      14,
+      1
+    ],
+    [
+      49,
+      4,
+      [
+        "Ibrahim",
+        "bashed",
+        "Amirah"
+      ],
+      5,
+      5,
+      5,
+      0
+    ],
+    [
+      54,
+      2,
+      [
+        "Gene",
+        "intrigued",
+        "Alfie"
+      ],
+      2,
+      3,
+      3,
+      0
+    ],
+    [
+      54,
+      3,
+      [
+        "Alfie",
+        "intrigued",
+        "Gene"
+      ],
+      2,
+      3,
+      3,
+      3
+    ],
+    [
+      54,
+      11,
+      [
+        "Leo",
+        "intrigued",
+        "Gene"
+      ],
+      10,
+      11,
+      11,
+      2
+    ],
+    [
+      55,
+      16,
+      [
+        "Julius",
+        "exploited",
+        "Josie"
+      ],
+      17,
+      17,
+      17,
+      0
+    ],
+    [
+      57,
+      9,
+      [
+        "Cecily",
+        "affected",
+        "Jill"
+      ],
+      9,
+      8,
+      8,
+      0
+    ],
+    [
+      59,
+      19,
+      [
+        "Edgar",
+        "abetted",
+        "Arun"
+      ],
+      18,
+      18,
+      18,
+      0
+    ],
+    [
+      60,
+      0,
+      [
+        "Alex",
+        "commanded",
+        "Enid"
+      ],
+      0,
+      1,
+      1,
+      0
+    ],
+    [
+      64,
+      22,
+      [
+        "Albert",
+        "harmed",
+        "Kiara"
+      ],
+      22,
+      23,
+      23,
+      0
+    ],
+    [
+      67,
+      19,
+      [
+        "Anwar",
+        "reported",
+        "Bryce"
+      ],
+      18,
+      19,
+      19,
+      0
+    ],
+    [
+      67,
+      21,
+      [
+        "Anwar",
+        "delayed",
+        "Tim"
+      ],
+      21,
+      20,
+      20,
+      0
+    ],
+    [
+      67,
+      23,
+      [
+        "Anwar",
+        "reported",
+        "Tim"
+      ],
+      23,
+      22,
+      22,
+      0
+    ],
+    [
+      69,
+      6,
+      [
+        "Neha",
+        "enticed",
+        "Aaliyah"
+      ],
+      6,
+      7,
+      7,
+      0
+    ],
+    [
+      69,
+      9,
+      [
+        "Chanel",
+        "haunted",
+        "Neha"
+      ],
+      9,
+      8,
+      8,
+      0
+    ],
+    [
+      69,
+      12,
+      [
+        "Elijah",
+        "haunted",
+        "Aaliyah"
+      ],
+      12,
+      13,
+      13,
+      0
+    ],
+    [
+      69,
+      21,
+      [
+        "Chanel",
+        "haunted",
+        "Aaliyah"
+      ],
+      21,
+      20,
+      20,
+      2
+    ]
+  ],
+  "evidence": {
+    "checks": 3456,
+    "replies": {
+      "unknown": 331,
+      "yes": 2447,
+      "conflict": 336,
+      "no": 342
+    },
+    "silence": 4465,
+    "maxPacket": 2698,
+    "maxText": 50,
+    "unsupported": 0,
+    "packetBytes": 6503357,
+    "textBytes": 97546,
+    "returnBytes": 10022912
+  }
+}
