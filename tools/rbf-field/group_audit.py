@@ -86,8 +86,11 @@ def audit(d):
     assert metrics["onlyEven"]["covered"] == 0
     lines = get("generation")
     text = {}
+    edits = get("cross-attention")
+    assert set(edits) == {"rotary", "additive"}
     for name, rows in [
         ("Q39E", lines["Q39E"]),
+        *edits.items(),
         ("bridge", lines["bridge"]),
         ("anyBeam", lines["beams"]),
         ("relative", [p["text"] or "" for p in proposals]),
@@ -114,6 +117,54 @@ def audit(d):
         )
         for c in [0.9, 0.95, 0.99]
     }
+    diagnostic = get("trace")
+    for k, path in diagnostic["exploratory"].items():
+        before = np.asarray(ledger[k]["eventRole"])
+        after = np.asarray(path["returned"])
+        assert before.shape == after.shape == gold.shape
+        assert (
+            path["before"] == (before == gold).sum()
+            and path["after"] == (after == gold).sum()
+        )
+        assert path["changed"] == (before != after).sum()
+        assert path["recovered"] == ((before != gold) & (after == gold)).sum()
+        assert path["lost"] == ((before == gold) & (after != gold)).sum()
+    assert (
+        diagnostic["exploratory"]["relative"]["returned"]
+        == ledger["relativeReturn"]["eventRole"]
+    )
+    from group_transfer import CASES, EVENTS
+    from group_bank import prompts
+
+    larger = get("transfer")
+    lookup = {s: i // 2 for i, s in enumerate(prompts(CASES, ["{}."]))}
+    target = np.tile([lookup[t] for t in prompts(EVENTS, ["{}."])], 2)
+    np.testing.assert_array_equal(target, larger["truth"])
+    for k, item in larger["methods"].items():
+        y = np.asarray(item["ids"])
+        after = np.asarray(item["after"])
+        assert y.shape == after.shape == target.shape and ((0 <= y) & (y < 180)).all()
+        ok = y == target
+        assert int(ok.sum()) == item["correct"]
+        assert int(((y ^ 1) == target).sum()) == item["reverse"]
+        assert (y // 12 == target // 12).sum() == item["entityPair"]
+        assert (y // 2 % 6 == target // 2 % 6).sum() == item["predicate"]
+        assert ok.reshape(2, -1).sum(1).tolist() == item["byFrame"]
+        assert int(ok.reshape(2, 12, 2, 2).all(2).sum()) == item["bothOrders"]
+        assert int((after == target).sum()) == item["roundtrip"]
+        if k != "mean":
+            delta = (np.asarray(larger["methods"]["mean"]["ids"]) == target).astype(
+                int
+            ) - ok.astype(int)
+            match = cluster(delta)
+            del match["pair95"]
+            assert match == larger["meanMinus"][k]
+    back = get("cross-return")
+    for k, v in edits.items():
+        text[k]["changed"] = sum(
+            a != b for a, b in zip(v, lines["bridge"], strict=True)
+        )
+        text[k]["readAfterReturn"] = int((np.array(back[k]["ids"]) == gold).sum())
     return dict(
         metrics=metrics,
         text=text,

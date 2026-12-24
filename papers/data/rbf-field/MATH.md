@@ -1,5 +1,7 @@
 # Mathematics of recognition · Q1–Q44
 
+See also [Group actions and semantic transport](#group-actions-and-semantic-transport) for the unnumbered study and its [measurements](symmetry/REPORT.md).
+
 This is a consolidated derivation of the mathematical advances in [DATAFLOW](DATAFLOW.md) and the [question audit](QUESTION-AUDIT.md). Each question pairs the operation with its test. The equations use consistent notation across experiments. The numerical results refer to the specific banks linked below. They are not universal constants. [Q25](calibration/REPORT.md) and [Q26](repair/REPORT.md) compare expected and realized gains. Extend this record with each new numbered question, including the derivation, conditions, empirical limits and replay links.
 
 | Questions | What can be measured | What still requires evidence |
@@ -1312,3 +1314,73 @@ For each fixed denoiser noise level, examine \(J=\nabla_z(D_\sigma(z)-z)|_{z=0}\
 The Q39D intervention fixes site and dictionary feature before rolling the site or drawing equal-length random directions. In the separate FLAN transfer, fit a 48-dimensional reference PCA on eight memory slots and a 96-unit sparse dictionary. Subtract the largest active dictionary contribution and restore it. Measure mean token log likelihood of the supplied supported statement minus that of its foil. Compare random directions and rotations of the **input rows** with text and masks kept aligned. This probes conditional preference only.
 
 A global tangent control fits a pole \(p\) and covariance basis \(U\) on 8,000 independent rows. Preserve \(d=x^Tp\) and \(z=U^T(x-dp)\), giving \(x=dp+Uz\). The all-branch integer Hadamard control uses exact sums and differences, with parity checked before inverse halving. The earlier low-branch lifting helper is a separate transform. For fixed unit reference rows, perturbing a unit query by \(\delta\) changes any pairwise cosine gap by at most \(2\|\delta\|_2\). A larger original top-two gap certifies the nearest row only. It cannot certify generated text.
+
+## Group actions and semantic transport
+
+This unnumbered addition uses [Jane Street's relative encoding derivation](https://blog.janestreet.com/using-group-theory-to-explore-positional-encodings-attention/) and [Zhang et al., Group Representational Position Encoding, v6](https://arxiv.org/abs/2512.07805v6). The semantic group, reference-field coupling and tests here are our adaptations. [Code and replay](../../../tools/rbf-field/GROUPS.md) · [experiment](symmetry/REPORT.md).
+
+### Three different actions
+
+A fixed pole $p$ and chart $\sigma_p$ give $L_u=\sigma_p^{-1}e^u\sigma_p$ with log-scale $u$. On the chart domain $L_v L_u=L_{u+v}$, $L_0=I$ and $L_{-u}=L_u^{-1}$. Differentiating the lifted curve gives $\dot y=(p^\top y)y-p$, orthogonal to $y$. Fixing the pole matters. Re-estimation after every step invalidates this composition argument. The lens is conformal and can change chord lengths.
+
+For an orthogonal action $R(u)=\exp(uA)$, $A^\top=-A$, the relative logit satisfies
+
+$$
+(R(u)q)^\top R(v)k = q^\top R(v-u)k.
+$$
+
+The continuous head pairs each coordinate of $y$ with its velocity, normalizes the stacked vector, and uses identical oriented planes. It scores the native query at zero against the lensed key at $u=\log(2.6736244\ldots)$. Only the rotation has the displayed inner-product guarantee. The features themselves also change with the lens. Removing just the phase holds those features fixed.
+
+The frozen text decoder uses a separate integer coordinate. For output index $i$ and memory index $j$ the rotary intervention applies angles $i/8,j/8$ to queries and keys within each cross-attention head, with cached keys rotated once. The additive intervention uses $U(t)=I+tN$, $N=e_1e_2^\top$, $N^2=0$. Then $U(i)^{-1}U(j)=U(j-i)$ and $e_1^\top U(j-i)e_2/8=(j-i)/8$. We add that scalar to the pre-softmax score. Its query-only term cancels, so this is exactly a slot preference. Neither intervention moves values. The eight latent slots and end marker have indices, with no assumed linguistic meaning. Cached and full-prefix logits are checked separately.
+
+### Role and voice
+
+Use semantic reversal $r$ and grammatical voice change $v$ on explicitly constructed transitive clauses. They commute and square to the identity here. In order $1,v,r,rv$, the characters $1,R,V,RV$ form
+
+$$
+H=\begin{pmatrix}
+1&1&1&1\\
+1&1&-1&-1\\
+1&-1&1&-1\\
+1&-1&-1&1
+\end{pmatrix},
+\quad C=\tfrac14 H^\top X,\quad X=HC,\quad
+\sum_\chi\|C_\chi\|^2=\tfrac14\sum_g\|X_g\|^2 .
+$$
+
+This Walsh transform addresses the two interventions, independently of the PCA bit alphabet. A row translation by $h$ multiplies character $\chi$ by $\chi(h)$. Active and passive direction contrasts are $2(C_R+C_{RV})$ and $2(C_R-C_{RV})$. Their inner product is $4(\|C_R\|^2-\|C_{RV}\|^2)$. An interaction fraction over one half therefore makes the pooled dot product negative. The mean of normalized cosines is a different statistic. Zero contrasts are counted separately. The constant component can retain entity identity, but invariance alone cannot certify it.
+
+For a single input the other three observations are unavailable. Fit the top 16 right singular vectors of each nonconstant training contrast. Stack the three sets and take the thin polar factor $B$ to obtain 48 orthonormal columns. With training mean $\mu$, $P_\chi=B_\chi B_\chi^\top$, and $P_0=I-\sum P_\chi$, use
+
+$$
+T_g(x)=\mu+\left(P_0+\sum_{\chi\ne1}\chi(g)P_\chi\right)(x-\mu).
+$$
+
+Orthogonal projectors give $T_gT_h=T_{gh}$ and preserve distance to $\mu$. Normalizing after each application would disrupt the affine law. The residual ridge comparator predicts $x+(x-\mu)^\top Z^\top(ZZ^\top+0.02I)^{-1}(Z_g-Z)$ in row convention for centered training rows $Z$. Evaluate $\|\widehat X_g-X_g\|_F/\|X-X_g\|_F$ independently from ranking the four alternatives. The learned role reflection scores 3.49 against identity 1 on the first held panel. Exact algebra is compatible with poor semantic transfer.
+
+### Relative readout and a simpler projection
+
+For each candidate event $e$, construct four neutral keys. For view $f$ let $z_{efh}$ be the query similarity at key $h$. The first five views are reference-centered cosine on native, lensed, square-root occupancy, signed landmark differences and separately normalized nonconstant projections. The sixth uses the continuous head. With unit lensed landmarks and equal prior, $w_i\propto\exp(32y^\top r_i)$, occupancy $p_e=\sum_{i\in e}w_i$ sums to one. The signed view is half the active-plus-passive forward logit sum minus half the reverse sum, per training event.
+
+At precision 64 form $C_w$ from the recomputed local weights and $a=1/(1+\max(0,64\lambda_{\max}(C_w)-1))$. Use $\tilde z=\bar z+a(z-\bar z)$ where the mean is across the four keys. This preserves the constant channel. For the tied reader,
+
+$$
+K_f=\tfrac14 H\,\mathrm{diag}(\theta_f)H^\top,\qquad
+\ell_{eg}=\sum_{f,h}K_f(g,h)\tilde z_{efh}+b\,d(x)V(g).
+$$
+
+$K_f(g,h)$ depends only on $g^{-1}h$ and commutes with every translation. The extra ridge voice prediction $d(x)$ must also change sign under voice relabeling for full equivariance. Role relabeling leaves it fixed. The unrestricted comparator learns every kernel entry. The penalty is $10^{-5}\|\theta,b\|^2$ on mean joint cross entropy. Orthogonal conjugation matches the kernel Frobenius penalties. Sum joint softmax mass across voices before selecting an actor, predicate and patient. A tied best direction abstains. Mass lacks probability calibration.
+
+The parameter-free control averages **raw cosine logits** at each direction over the voice subgroup. In group notation $P=(I+\rho(v))/2=H\,\mathrm{diag}(1,1,0,0)H^\top/4$. Thus $P^2=P$ and both shared and role signs survive. It uses active voice for rendering ties. This projection acts on the keys. It cannot make arbitrary query embeddings voice invariant. Removing both role-odd channels instead ties every pair of directions.
+
+### Local growth and ordered transport
+
+In the Gaussian field $J_s=sC_s-I$ is symmetric. A constant skew generator $\Omega$ contributes zero to the instantaneous derivative of squared norm, since $z^\top\Omega z=0$. It can redirect perturbations into different growth directions. For the diagnostic plane $D$ spanned by the first learned role and interaction axes, freeze the query and calculate
+
+$$
+F_s=\exp\big((\log 2)(D^\top J_s D+\Omega)\big),\quad
+\Omega=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+F=F_{64}F_{32}.
+$$
+
+Compare $F$ with reversed order and zero rotation. This two-step local model measures order sensitivity. It does not establish a finite-wavelength instability or identify a decoder cause. The only stability intervention in the fitted reader is scalar damping. [Trace](symmetry/trace.json) separates local eigenvalues, finite gain, channel alignment and actual emitted-text returns.

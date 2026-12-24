@@ -345,6 +345,22 @@
       "supported": 0,
       "reverse": 0
     },
+    "rotary": {
+      "bothNames": 0,
+      "predicate": 1,
+      "supported": 0,
+      "reverse": 0,
+      "changed": 96,
+      "readAfterReturn": 1
+    },
+    "additive": {
+      "bothNames": 0,
+      "predicate": 4,
+      "supported": 0,
+      "reverse": 0,
+      "changed": 71,
+      "readAfterReturn": 7
+    },
     "bridge": {
       "bothNames": 0,
       "predicate": 4,
