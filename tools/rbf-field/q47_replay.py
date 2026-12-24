@@ -66,6 +66,8 @@ def replay(archive):
         check("results")
         run("information", "--write")
         check("information")
+        run("queue", "--write")
+        check("queue")
 
 
 if __name__ == "__main__":
