@@ -23,7 +23,20 @@ def names():
         for a, b, c in product(
             ["Tavi", "Yuno", "Vela", "Riso", "Zena", "Kavo", "Xela", "Huno"],
             ["la", "ri", "fe", "mi", "va", "no", "da", "se", "ku", "ti"],
-            ["mon", "rin", "san", "dor", "til", "van", "bel", "zen", "hir", "kel", "win", "fay"],
+            [
+                "mon",
+                "rin",
+                "san",
+                "dor",
+                "til",
+                "van",
+                "bel",
+                "zen",
+                "hir",
+                "kel",
+                "win",
+                "fay",
+            ],
         )
     ]
     Random(51345).shuffle(p)
@@ -138,10 +151,10 @@ def generate(root):
         h[i] = [digest(root / f"{i}.json"), first]
     save(
         root / "manifest.json",
-        dict(
-            rows=len(seen),
-            blocks=h,
-            assets={
+        {
+            "rows": len(seen),
+            "blocks": h,
+            "assets": {
                 k: digest(root / k)
                 for k in [
                     "model.json",
@@ -152,8 +165,8 @@ def generate(root):
                     "bridge.f32",
                 ]
             },
-            predicates=digest(D / "predicates.txt"),
-        ),
+            "predicates": digest(D / "predicates.txt"),
+        },
     )
 
 

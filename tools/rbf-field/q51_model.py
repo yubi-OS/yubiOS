@@ -88,9 +88,15 @@ def features(x, bank, means, receiver=False):
         ]
     )
     reliability = np.clip((w.max(1) - 0.125) / 0.5, 0, 1)
-    return dict(
-        event=e, valid=valid, base=base, m=m, f=f, gate=reliability, norm=np.sqrt(denom)
-    )
+    return {
+        "event": e,
+        "valid": valid,
+        "base": base,
+        "m": m,
+        "f": f,
+        "gate": reliability,
+        "norm": np.sqrt(denom),
+    }
 
 
 def fit(pair_m, pair_f):

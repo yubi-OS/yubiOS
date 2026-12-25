@@ -23,7 +23,7 @@ def history(old, new):
         plans = json.loads((root / "plans.json").read_text())
         for i in range(n):
             assert digest(root / f"{i}.f32") == blind["vectors"][str(i)]
-            text, events, states, ids, y = fn(i)
+            text, _events, states, ids, y = fn(i)
             plan = plans[i]["former" if src == "coverage" else "plan"]
             target = np.array(
                 [
@@ -134,18 +134,18 @@ def train(old, new, means):
 
     while power(n) < 0.90:
         n += 1
-    return dict(
-        arms=names,
-        proposal=names[a],
-        receiver=names[b],
-        folds=6,
-        counts=total.tolist(),
-        stats=stats.tolist(),
-        sd=sd.tolist(),
-        N=n,
-        jointPower=power(n),
-        fit=[model(index, i) for i in range(2)],
-    )
+    return {
+        "arms": names,
+        "proposal": names[a],
+        "receiver": names[b],
+        "folds": 6,
+        "counts": total.tolist(),
+        "stats": stats.tolist(),
+        "sd": sd.tolist(),
+        "N": n,
+        "jointPower": power(n),
+        "fit": [model(index, i) for i in range(2)],
+    }
 
 
 if __name__ == "__main__":
