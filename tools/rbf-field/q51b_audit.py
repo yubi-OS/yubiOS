@@ -106,18 +106,28 @@ def run(root):
 
 
 def repeat(root):
-    check(root)
+    check(root, SPLIT)
     a = load(root / "retry.json")
     groups = load(root / "rendered.json")
-    expected = sum(
-        np.array(
-            load(root / (panel + ".json"))["recount"]["deliveredByOrderClaimReceiver"]
-        )[[0, 1], [0, 1]]
-        for panel in ["primary", "replication"]
+    expected = np.stack(
+        [
+            np.array(
+                load(root / (panel + ".json"))["recount"][
+                    "deliveredByOrderClaimReceiver"
+                ]
+            )[[0, 1], [0, 1]]
+            for panel in ["primary", "replication"]
+        ]
     )
     assert len(groups) == a["vectors"]
-    if not np.any(a["changedDecisions"]):
-        np.testing.assert_array_equal(expected, a["correct"])
+    for i, u, arm, old, new, bought_old, bought_new in a["flips"]:
+        for row, buy in enumerate([bought_old, bought_new]):
+            if buy:
+                expected[int(i >= SPLIT), row, int(arm == "shrink")] += int(
+                    new == u
+                ) - int(old == u)
+    np.testing.assert_array_equal(expected, a["panelCorrect"])
+    np.testing.assert_array_equal(expected.sum(0), a["correct"])
 
 
 if __name__ == "__main__":

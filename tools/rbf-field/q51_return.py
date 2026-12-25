@@ -33,7 +33,7 @@ def prepare(root, block=block):
     return len(rows)
 
 
-def check(root):
+def check(root, split=None):
     groups = load(root / "rendered.json")
     model = load(D / "model.json")
     arms = ["base", model["receiver"]]
@@ -49,6 +49,8 @@ def check(root):
     previous = -1
     correct = np.zeros((2, 2), int)
     changed = correct.copy()
+    panels = np.zeros((2, 2, 2), int)
+    flips = []
     cos = []
     exact = 0
     for j, (i, u, old, new) in enumerate(groups):
@@ -62,8 +64,12 @@ def check(root):
         exact += int(np.array_equal(x[j], z[242 + u]))
         for a, arm in enumerate(arms):
             s = int(slots(f, margin(f, model["fit"][1], arm))[0])
+            if split is not None and s != saved[arm][u]:
+                flips.append([i, u, arm, saved[arm][u], s, old, new])
             for p, buy in enumerate([old, new]):
                 correct[p, a] += int(buy and s == u)
+                if split is not None:
+                    panels[int(i >= split), p, a] += int(buy and s == u)
                 changed[p, a] += int(buy and s != saved[arm][u])
     result = {
         "vectors": len(x),
@@ -75,6 +81,8 @@ def check(root):
         "hashes": hashes,
         "rendered": digest(root / "rendered.json"),
     }
+    if split is not None:
+        result.update(panelCorrect=panels.tolist(), flips=flips)
     save(root / "retry.json", result)
 
 
