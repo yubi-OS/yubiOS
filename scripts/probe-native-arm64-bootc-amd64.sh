@@ -37,7 +37,7 @@ sudo timeout 120s podman run --rm --pull=never --arch arm64 --network=none --rea
   bootctl --version
   bootctl --help | grep -F -- "--all-architectures"
   bootctl --help | grep -F -- "--install-source"
-  bootctl --help | grep -F -- "--no-variables"
+  bootctl --help | grep -F -- "--variables="
   bootc install to-filesystem --help | grep -F -- "--source-imgref"
 '
 echo "stage=native-arm64-installer-preflight-pass"
@@ -78,7 +78,7 @@ case "${1:-}" in
   install)
     # The installed tree is AMD64; copy signed loader(s) only from that tree.
     # All architectures mode also prohibits host EFI variable modifications.
-    exec /usr/bin/bootctl "$@" --all-architectures --install-source=image --no-variables
+    exec /usr/bin/bootctl "$@" --all-architectures --install-source=image --variables=no
     ;;
   --help|--version) exec /usr/bin/bootctl "$@" ;;
   *) echo "Unexpected bootctl invocation; refusing" >&2; exit 64 ;;
