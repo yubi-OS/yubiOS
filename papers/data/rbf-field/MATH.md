@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q50
 
+[Q50 validation · Receiver losses](#readback) · [DATAFLOW](DATAFLOW.md#readback) · [Results](readback/results.json) · [Protocol](readback/protocol.json)
+
 [Q50 validation · Distinct directions](#coverage) · [DATAFLOW](DATAFLOW.md#coverage) · [Results](coverage/results.json) · [Protocol](coverage/protocol.json)
 
 [Q50 · Relative orientation](#q50) · [DATAFLOW](DATAFLOW.md#q50) · [Results](q50/results.json) · [Protocol](q50/protocol.json)
@@ -2519,3 +2521,94 @@ D=A+B,\qquad \Delta D=\Delta A+\Delta B.
 ```
 
 The [post hoc transition tables](coverage/reach.json) index events by zero, one or two correct directions under the baseline (rows) and comparison (columns). They show the same mechanism on both panels. Historically the increase was −5 + 76 = 71. On fresh former/latter probes it was −1 + 59 = 58. In the repeated-name check it was 0 + 40 = 40. The gain measures completion of both directions when both are supported. It cannot be read as discovery of more unordered events. When only one true direction is present, B must vanish. The sparse simulation still finds a benefit with multiple versions, because repeated opportunities can also increase A in that different setting.
+
+<a id="readback"></a>
+
+## Q50 validation · What does 274/275 measure?
+
+The [earlier coverage study](#coverage) defined a first success for each direction, regardless of repeats. To locate failures, distinguish the set of supported directions E, the subset V with at least one verified positive, and the subset R that the receiver would read correctly if sent. Let D be the count delivered correctly. The fixed short passive rendering and frozen receiver give one readback decision per direction.
+
+```math
+\begin{aligned}
+D &= |V\cap R|,\\
+|E|-D &= (|E|-|V|)+|V\setminus R|,\\
+|E|-D &= (|E|-|R|)+|R\setminus V|.
+\end{aligned}
+```
+
+The first partition follows the data flow. It charges an unverified direction to acquisition first. The second fixes the receiver ceiling first. A direction that is both unreadable and unverified belongs to different categories in the two partitions. Never add the two partitions together.
+
+The historical [independent recount](readback/history.json) gives 312 eligible, 311 verified, 275 readable and 274 delivered. Its two partitions happen to be 1 + 37 and 37 + 1. The fraction 274/275 measures how much of the receiver's attainable coverage the purchase policy reached. Receiver accuracy conditional on a distinct verified direction is 274/311. End-to-end coverage is 274/312. The [replication](DATAFLOW.md#readback) reports all three.
+
+### Which voice wins a role comparison?
+
+For one passive return within its correct unordered event, call its similarities to the active and passive keys for the intended direction a and b. Call the corresponding opposite similarities c and d. Under nearest retrieval the signed role margin is
+
+```math
+\begin{aligned}
+m &= \max(a,b)-\max(c,d)\\
+  &= (b-d)+[a-b]_+-[c-d]_+,\\
+[z]_+&=\max(z,0).
+\end{aligned}
+```
+
+This separates the passive-only decision from the extra advantage either direction gets from its active key. A positive passive margin with negative m is a reversal induced by voice competition within the event. A negative passive margin means the passive keys alone already prefer the reversal. A different unordered winner is a separate failure. A tie at tolerance $`10^{-10}`$ gives silence.
+
+For a fully observed event pair let $`m_1,m_2`$ be the two intended-direction margins just defined. Relative to a single canonical slot their signs are $`m_1,-m_2`$. The common bias B and directed contrast S are
+
+```math
+B=\frac{m_1-m_2}{2},\qquad S=\frac{m_1+m_2}{2}.
+```
+
+With the correct event and away from ties, $`S>|B|`$ yields both correct, $`S<-|B|`$ gives a full swap and $`|B|>|S|`$ collapses both to one answer. This diagnostic uses both returns only after the blind predictions are sealed. Each actual receiver sees one message.
+
+### Why sparsity can change measured readback
+
+For direction t let $`r_t`$ be the fixed binary readback result, and $`v_t(k)`$ the probability of obtaining at least one positive under a random pool of k variants and its check budget. Then
+
+```math
+\begin{aligned}
+\mathbb E D(k)&=\sum_{t\in E}v_t(k)r_t,\\
+\mathbb E L_{\mathrm{before}}(k)&=\sum_{t\in E}(1-v_t(k)),\\
+\mathbb E L_{\mathrm{after}}(k)&=\sum_{t\in E}v_t(k)(1-r_t).
+\end{aligned}
+```
+
+The pooled fraction of distinct verified directions read correctly weights each direction by its purchase probability. Removing variants can change these weights. It cannot change the fixed receiver's answer to an identical text with identical keys. Repeated trials estimate the weights, and uncertainty is computed by resampling whole families. To test the receiver directly, replace its scoring rule on the same receipts. To test wording, render the same verified tuples and embed the new sentences separately.
+
+### Positive paired orientation can coexist with identical answers
+
+The [post-join contrast audit](readback/contrast.json) restricts the intended event to its two passive keys. Let the two returned unit vectors be $`y_1,y_2`$ and the corresponding passive keys $`k_1,k_2`$. Put $`d=k_1-k_2`$. Then
+
+```math
+\begin{aligned}
+m_1&=y_1^\top d, & m_2&=-y_2^\top d,\\
+S&=\tfrac12(y_1-y_2)^\top d,&
+B&=\tfrac12(y_1+y_2)^\top d.
+\end{aligned}
+```
+
+A positive S says the first message scores higher than the second along the signed key contrast. To decode both correctly with a single zero threshold, S must also exceed the absolute bias. For example, canonical scores 0.008 and 0.002 give S = 0.003 and B = 0.005. Both select the first direction even though their ordering is correct.
+
+| Within-event diagnostic | Original 156 supported pairs | Fresh 150 supported pairs |
+|---|---:|---:|
+| Positive contrast using the maximum across voices | 154 | 150 |
+| Positive contrast using only passive keys | 156 | 150 |
+| Same answer using only passive keys | 35 | 23 |
+| Mean signed cosine between return and passive key contrasts | 0.691 | 0.726 |
+| Minimum signed cosine | 0.245 | 0.394 |
+
+The all-positive result is specific to the passive-key contrast in these two synthetic panels. It uses the opposite message for analysis and supplies no single-message accuracy guarantee. The actual two-voice receiver on fresh data produced 126 complete pairs, 24 collapses and no full swaps. Median S was 0.01101 on complete pairs versus 0.00510 on collapses. Median absolute B was 0.00347 versus 0.00721. One failed direction lost to the opposite active key and 23 lost to the opposite passive key.
+
+### Estimating the offset without the opposite observation
+
+For an event mean reference vector h, the centered passive score is $`(y-h)^\top d`$. Taking h as the midpoint of the two unit passive keys **cannot change the margin**, since
+
+```math
+\tfrac12(k_1+k_2)^\top(k_1-k_2)
+=\tfrac12(\|k_1\|^2-\|k_2\|^2)=0.
+```
+
+Two nontrivial reference-only alternatives hold the retrieved event fixed. The prespecified mean of two neutral roster sentences in opposite name orders repaired 17 of the original 24 errors and lost 11 correct calls, giving 282/300. A post hoc mean of the two passive paraphrase keys with the same report prefix repaired 16 and lost seven, giving 285/300. Its gain was 0.18 per family [−0.06, 0.46]. Neither interval excludes zero. Using the true return midpoint would expose the opposite probe. It is excluded from inference.
+
+The one-form sparse run had 107 distinct verified directions. All were also verified in the dense run and the same seven failed in both. Of 193 directions verified only in the dense run, 17 failed there. The observed 93.46% sparse versus 92.00% dense conditional accuracy difference is fully accounted for by which directions reached readback.

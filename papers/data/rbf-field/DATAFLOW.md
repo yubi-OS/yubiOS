@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[Q50 validation · Receiver losses](#readback) · [MATH](MATH.md#readback) · [Results](readback/results.json) · [Protocol](readback/protocol.json)
+
 [Q50 validation · Distinct directions](#coverage) · [MATH](MATH.md#coverage) · [Results](coverage/results.json) · [Protocol](coverage/protocol.json)
 
 [Q50 · Relative orientation](#q50) · [MATH](MATH.md#q50) · [Results](q50/results.json) · [Protocol](q50/protocol.json)
@@ -1562,4 +1564,89 @@ python -m unittest test_q47 test_q48 test_q49 test_axis test_q50 test_coverage
 python tools/rbf-field/coverage_replay.py ssm-coverage-validation.zip
 python tools/rbf-field/coverage_history.py q50raw /tmp/coverage-history.json
 cmp /tmp/coverage-history.json papers/data/rbf-field/coverage/history.json
+```
+
+<a id="readback"></a>
+
+## Q50 validation · Does balanced nearest exhaust the readable directions?
+
+[Derivation](MATH.md#readback) · [Protocol](readback/protocol.json) · [Input manifest](readback/manifest.json) · [Historical recount](readback/history.json) · [Blind record](readback/blind.json) · [Results](readback/results.json)
+
+### What was fixed before scoring
+
+The independent [historical recount](../../../tools/rbf-field/readback_history.py) verified the hashes of the original vectors and positive receipts, located each passive sentence by its text, decoded by Euclidean distance on normalized vectors, and counted sets of source IDs. It reproduced 274 correct distinct returns from 275 readable, 311 verified and 312 eligible directions. There were 738 correct returns including repeats. The denominator 275 depends on the particular receiver.
+
+The [new design](https://github.com/yubi-OS/yubiOS/commit/689a49636628c9c61ab1854926cba61d27ece835) holds out 50 predicate pairs and 200 names from the checked Q45–Q50 inventories, including the prior coverage panel. The templates remain fixed to test the original claim. Predicate pairs are authored approximations and some change nuance. Each family has three supported events in both directions, one unknown, one conflicting and one absent event. We counterbalanced opening, voice and roster order. Fresh Cloudflare BGE-M3 CLS embeddings comprise 5,000 reference rows, 5,000 inputs, 1,500 independent return texts, 2,000 alternative keys and 500 symmetric roster controls. Each vector retains all 1,024 coordinates. No new fitting or exclusions were allowed.
+
+The confirmatory purchase rule first retrieves the unordered event with four neutral keys. It proposes the direction of the closest among the event's 16 factorial keys. It takes one row per predicted directed event in frozen Q48 value order before taking seconds, then thirds, until 50 of 100 checks have been used. Only an exact EV02 positive authorizes the short passive rendering. The receiver sees the new embedding and neutral reference bank alone. The native comparison uses the original value-ranked proposals. The unbalanced factorial control changes the claims while keeping the original order.
+
+We set an operational threshold of at least 95% of the fresh readable ceiling, a positive lower bound for paired distinct gain over native value, and zero unsupported emissions. This tests near saturation. It does not establish equivalence to the original 99.64%. Central 97.5% intervals resample 50 whole families together across methods 50,000 times with seed 62011. The ratio intervals recompute pooled numerators and denominators within each draw. The shared templates and exact simulated verifier limit generalization.
+
+### Dense replication
+
+**The near-saturation result replicated.** Balanced nearest delivered all 276 readable directions. It verified all 300 eligible directions, so its end-to-end coverage was 92.00% [87.33%, 96.00%]. It gained 81 distinct directions over native value, or 1.62 per 100 inputs [1.32, 1.92]. It won in 44 families and tied in six. The empirical bootstrap for 276/276 is degenerate. With no misses in 50 families the exact one-sided 95% upper bound on the chance of missing at least one readable direction in a new independent family is still 5.82%.
+
+| 50 checks per 100 inputs | Verified distinct | Delivered distinct | Unordered events reached | Both directions correct | Correct including repeats |
+|---|---:|---:|---:|---:|---:|
+| Native value | 201 | 195 | 141 | 54 | 704 |
+| Factorial nearest, original order | 273 | 255 | 143 | 112 | 740 |
+| Factorial nearest, round robin | 300 | 276 | 150 | 126 | 743 |
+
+All 24 missing directions were within-event reversals. For each affected event the other direction was correct. There were zero wrong-event decisions, ties or full swaps in the eligible bank. The change in correct deliveries counting repeats was +0.78 per 100 [−0.66, 2.22], so the evidence for distinct coverage is stronger than for total delivery. Across 2,500 balanced checks, 803 were positive, 672 negative, 540 unknown and 485 conflicting. No unsupported message was emitted.
+
+### Where the sparse failures occur
+
+We retained the first of 256 seeded one-form draws per family for a separate EV02 run. Each pool contained 12 statements and four nonassertions, with eight checks. A direction is eligible even if the policy does not propose it. With one statement per direction there are no repeated correct deliveries.
+
+| Eight checks per 16 inputs | Verified / 300 | Correct | Missed before verification | Lost at readback |
+|---|---:|---:|---:|---:|
+| Native value | 91 | 89 | 209 | 2 |
+| Factorial nearest, original order | 97 | 92 | 203 | 5 |
+| Factorial nearest, round robin | 107 | 100 | 193 | 7 |
+
+Balanced nearest reached 100/276 readable directions and 100/300 eligible directions. Its distinct advantage over native was +0.22 per family [−0.20, 0.64]. The [row-level audit](readback/contrast.json) splits the 200 missed directions into 134 reversed claim proposals, 59 correct proposals that were never purchased, and seven reversals after verification. No eligible statement was routed to a wrong unordered event. Checking all 16 rows with the same proposals would verify 166 and deliver 156. Even perfect readback of the eight-check purchases would only increase the score from 100 to 107.
+
+The [reduced-pool simulations](readback/results.json) drew 256 subsets per family for each condition, retaining the four nonassertions and buying half the pool. The evaluator grouped variants by truth for sampling. The policy saw only frozen scores and proposed slots and recomputed the round-robin order within each pool. We applied the source rule to these decisions. These are simulations, separate from the logged dense and one-form receipts.
+
+| Forms per direction | Checks | Mean verified / 6 | Mean correct / 6 | Mean lost before verification | Mean lost at readback | Correct given verification |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 8 | 2.196 | 2.033 | 3.804 | 0.164 | 92.56% |
+| 2 | 14 | 3.769 | 3.490 | 2.231 | 0.279 | 92.60% |
+| 4 | 26 | 5.466 | 5.042 | 0.534 | 0.424 | 92.25% |
+| 8 | 50 | 6.000 | 5.520 | 0.000 | 0.480 | 92.00% |
+
+The mean advantage over native value with one form was +0.175 [−0.015, 0.375], rising to +0.844 [0.635, 1.059] with two. When only one true direction per event was available, mean delivery rose from 1.136/3 with one form to 2.753/3 with eight. Conditional readback was 92.66% and 92.06% respectively. Pool size, number of checks and the share of nonassertions vary together. The sparse bottleneck here is getting a correct proposition verified. The receiver itself has no access to pool size.
+
+### Crossing receivers on the same receipts
+
+The neutral bank uses a paraphrased predicate. Each row below changes only the readout rule, keys or rendering indicated. The first two numerical columns count distinct verified directions correctly read. Repairs and losses compare with the dense default on exactly the same claims.
+
+| Receiver or text | Dense / 300 | Sparse / 107 | Dense repairs | Dense losses |
+|---|---:|---:|---:|---:|
+| Short passive, nearest across voices | 276 | 100 | 0 | 0 |
+| Passive keys only | 277 | 100 | 1 | 0 |
+| Active keys only | 118 | 44 | 10 | 168 |
+| Mean of voice scores | 213 | 80 | 8 | 71 |
+| Frozen scalar correction | 279 | 102 | 12 | 9 |
+| Center by symmetric roster references | 282 | 101 | 17 | 11 |
+| Match report prefix and punctuation in keys | 265 | 98 | 13 | 24 |
+| Match predicate in neutral keys | 293 | 105 | 19 | 2 |
+| Active text with original keys | 160 | 58 | 6 | 122 |
+| Active and passive in one return | 176 | 61 | 3 | 103 |
+
+The [paired margin audit](MATH.md#readback) found positive directed contrast for all 150 fresh passive pairs and all 156 original passive pairs. Both returns can still choose the same role when their shared offset exceeds the contrast. Removing cross-voice competition fixed only one fresh error. Using the same predicate in the bank and the return gave the largest diagnostic gain, +0.34 per family [0.16, 0.54] on dense receipts. The one-form run gained five correct directions [−0.02, 0.24 per family]. Across repeated one-form simulations the mean gain was +0.112 [0.038, 0.198]. These secondary comparisons share families and were not adjusted for multiplicity. Matching the verb largely duplicates the wording and removes possible meaning differences between authored predicates. It is a lexical control, not a demonstrated solution for unseen paraphrases.
+
+Keep the current defaults. For sparse inputs, prioritize proposal orientation and test whether a second independent wording helps more than spending the same checks on other rows. For verified messages, test reference-only offset estimates on new paraphrases with a fixed renderer. Keep paired scores out of single-message inference.
+
+### Reproduction
+
+The [frozen plans](https://github.com/yubi-OS/yubiOS/commit/468cfdc35b39674917da6a60201064591518aaf0) preceded the source join. CPU PyTorch independently reproduced the purchase margins within 1.46 × 10⁻¹². An independent bucket interleave checked all 50 round-robin rankings and tensor distances checked neutral, voice-specific, alternative-key and alternative-text retrieval. Counts of exact passive strings agreed with the slot-based results. The replay archive `ssm-readback-validation.zip` has SHA-256 `8c7c834d0d81e1914760ad0a2cef765e76c1fdea25ae68f78f5568a7cd1037b1`. Use the same Python and numerical stack as Q50. Only the separate historical recount needs the older coverage archive.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+export PYTHONPATH=tools/rbf-field
+python -m unittest test_q47 test_q48 test_q49 test_axis test_q50 test_coverage test_readback
+python tools/rbf-field/readback_replay.py ssm-readback-validation.zip
+python tools/rbf-field/readback_history.py covraw /tmp/readback-history.json
+cmp /tmp/readback-history.json papers/data/rbf-field/readback/history.json
 ```
