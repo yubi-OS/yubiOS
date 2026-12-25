@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
+# Debian/Armbian runner accounts can omit administrative binary directories.
+export PATH="/usr/sbin:/sbin:$PATH"
 # Disposable installer experiment. No physical media, keys, firmware, VM, or service changes.
 die() { echo "::error::$*" >&2; exit 1; }
 [ "$(hostname -s)" = rock1 ] && [ "$(uname -m)" = aarch64 ] || die "Expected rock1 ARM64"
@@ -42,7 +44,9 @@ echo "stage=native-arm64-installer-preflight-pass"
 [ "$(cat "$errors")" = 0 ] || die "External filesystem error"
 sudo timeout 120s sync -f "$base"
 [ "$(df -PB1 "$base" | awk 'NR==2 {print $4}')" -gt 21474836480 ] || die "Need 20 GiB after image pull"
-work="$(mktemp -d "$base"/yubios-native-cross-probe.XXXXXXXX)"
+work="$(sudo mktemp -d "$base"/yubios-native-cross-probe.XXXXXXXX)"
+[[ "$work" == "$base"/yubios-native-cross-probe.* ]] && [ "$(realpath "$work")" = "$work" ] || die "Unexpected disposable path"
+sudo chown "$(id -u):$(id -g)" "$work"
 raw="$work/probe.img"
 mnt="$work/target"
 loop=""
@@ -101,6 +105,7 @@ p1="${loop}p1"; p2="${loop}p2"
 for p in "$p1" "$p2"; do
   [ -b "$p" ] && [ "$(lsblk -ndo PKNAME "$p")" = "${loop##*/}" ] || die "Partition parent mismatch"
 done
+[ "$(lsblk -ndo PARTTYPE "$p2")" = 4f68bce3-e8cd-4db1-96e7-fbcaf984b709 ] || die "Unexpected x64 GPT root partition type"
 loop_owned || die "Loop identity changed"
 sudo mkfs.vfat -F32 -n EFI "$p1"
 sudo mkfs.ext4 -F -q -O verity -J size=64 -m 1 -E lazy_itable_init=1,nodiscard -L yubiOS-root "$p2"
@@ -136,10 +141,11 @@ for f in "$mnt/boot/EFI/BOOT/BOOTX64.EFI" "$mnt/boot/EFI/systemd/systemd-bootx64
 done
 sudo test ! -e "$mnt/boot/EFI/BOOT/BOOTAA64.EFI" || die "Unexpected ARM64 boot loader"
 cmdline="$(sudo python3 scripts/extract_uki_cmdline.py "$mnt/boot$uki_rel" | tr -d '\0\r\n')"
-echo "$cmdline" | grep -Eq 'composefs(\.digest=v[12]-sha(256|512)-[0-9]+:|=)\??[0-9a-f]{64,128}' || die "Missing composefs digest in signed UKI"
+cd_digest="$(printf '%s' "$cmdline" | grep -oE 'composefs(\.digest=v[12]-sha(256|512)-[0-9]+:|=)\??[0-9a-f]{64,128}' | sed -E 's/^.*[:=]\??//')"
+[[ "$cd_digest" =~ ^[0-9a-f]{64,128}$ ]] || die "Missing or ambiguous composefs digest in signed UKI"
 echo "stage=native-cross-signed-x64-esp-verified"
 # Verify the exact deployed manifest and configured upgrade track from bootc origin state.
-sudo python3 -c 'import configparser,pathlib,sys; root=pathlib.Path(sys.argv[1]); a=list((root/"state/deploy").glob("*/*.origin")); assert len(a)==1, a; c=configparser.ConfigParser(); c.read(a[0]); assert c["image"]["manifest_digest"]==sys.argv[2], c["image"]["manifest_digest"]; assert any(v.endswith("docker://"+sys.argv[3]) or v.endswith("registry:"+sys.argv[3]) or v.endswith(":"+sys.argv[3]) for v in c["origin"].values()), list(c["origin"].values()); print("stage=native-cross-origin-verified",c["image"]["manifest_digest"],sys.argv[3])' "$mnt" "$amd_digest" "$repo:dev"
+sudo python3 -c 'import configparser,pathlib,sys; root=pathlib.Path(sys.argv[1]); a=list((root/"state/deploy").glob("*/*.origin")); assert len(a)==1, a; assert a[0].parent.name==sys.argv[4], (a[0].parent.name,sys.argv[4]); c=configparser.ConfigParser(); c.read(a[0]); assert c["image"]["manifest_digest"]==sys.argv[2], c["image"]["manifest_digest"]; assert any(v.endswith("docker://"+sys.argv[3]) or v.endswith("registry:"+sys.argv[3]) or v.endswith(":"+sys.argv[3]) for v in c["origin"].values()), list(c["origin"].values()); print("stage=native-cross-origin-verified",c["image"]["manifest_digest"],sys.argv[3])' "$mnt" "$amd_digest" "$repo:dev" "$cd_digest"
 sudo timeout 120s sync -f "$mnt/boot"
 sudo timeout 120s sync -f "$mnt"
 [ "$(cat "$errors")" = 0 ] || die "External filesystem error"
