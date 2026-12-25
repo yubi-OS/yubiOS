@@ -16,6 +16,7 @@ from q51_geometry import calibrate, evaluate
 from q51_model import D
 from q51_ontology import measure
 from q51_paid import run as pay
+from q51_receiver import incremental
 from q51_recount import count
 from q51_return import check, prepare
 from q51_train import train
@@ -84,7 +85,7 @@ def replay(path):
             restore(f"{i}.f32")
         blind = freeze(root)
         save(root / "blind.json", blind)
-        assert blind == load(D / "blind.json")
+        assert digest(root / "blind.json") == digest(D / "blind.json")
         for i in range(N):
             assert z.read(f"{i}.blind") == (root / f"{i}.blind").read_bytes()
         print(
@@ -95,6 +96,7 @@ def replay(path):
         save(root / "results.json", report(root))
         cross(root)
         assert count(root) == load(D / "recount.json")
+        assert incremental(root) == load(D / "receiver.json")
         n = prepare(root)
         for j in range(0, n, 240):
             restore(f"retry{j}.f32")
