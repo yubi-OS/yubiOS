@@ -82,21 +82,23 @@ def redistribute(joint, mass, index, corrected):
     return before
 
 
-def evaluate(root):
+def evaluate(root, study=None, axes_model=None, start=0, stop=None):
     from q51_audit import paired
     from q51_data import N, block
 
+    if study is not None:
+        N, block = study
     params = load(D / "frames.json")
     ref, ops, means = frames(root)
     outputs = {tag: [] for tag in ops}
     errors = []
     spec = load(D / "model.json")
-    for i in range(N):
+    for i in range(start, stop or N):
         raw = matrix(root, i)
         z = np.vstack([raw[:200], raw[242:252]])
         errors.append(float(check_lens(z[100:], z[:100], ref.pole, ref.Q)))
         _, _, _states, ids, y, _, _ = block(i)
-        pairs, rpairs = paired(i)
+        pairs, rpairs = paired(i, block=block)
         X = pairs.ravel()
         refidx = np.array([ids.index(y[j]) for j in X])
         for tag, op in ops.items():
@@ -153,11 +155,15 @@ def evaluate(root):
                 j = p.ravel()
                 before = slots(g, g["base"])[j]
                 corrected = margin(g, params[tag][stage], chosen)
+                comparison = g["m"]
+                if axes_model is not None and stage == 0:
+                    proposed = axes_model(tag, a[100:200], k, g["event"])
+                    corrected, comparison = proposed["factor"], proposed["direct"]
                 after = slots(g, corrected)[j]
                 good = before == truth
                 right = after == truth
                 valid = (g["event"][j] == truth // 2) & g["valid"][j]
-                a0 = g["m"][j].reshape(-1, 2)
+                a0 = comparison[j].reshape(-1, 2)
                 a1 = corrected[j].reshape(-1, 2)
                 ok = valid.reshape(-1, 2).all(1)
                 record[["proposal", "receiver"][stage]] = {
@@ -174,6 +180,10 @@ def evaluate(root):
                     "positiveBefore": int((a0[ok, 0] - a0[ok, 1] > 2 * EPS).sum()),
                     "positiveAfter": int((a1[ok, 0] - a1[ok, 1] > 2 * EPS).sum()),
                 }
+                if axes_model is not None and stage == 0:
+                    record["proposal"]["direct"] = int(
+                        (slots(g, comparison)[j] == truth).sum()
+                    )
                 if tag == "mass" and not stage:
                     q = redistribute(g["joint"], g["mass"], g["event"], corrected)
                     record["massError"] = float(abs(q.sum(2) - g["mass"]).max())

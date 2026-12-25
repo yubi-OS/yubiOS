@@ -11,7 +11,7 @@ from q51_data import block
 from q51_model import D, features, margin, slots
 
 
-def prepare(root):
+def prepare(root, block=block):
     rows = []
     groups = []
     for i, log in enumerate(load(root / "receipts.json")):

@@ -13,7 +13,7 @@ from q51_data import N, block
 from q51_model import D
 
 
-def evaluate(raw, out, i, model):
+def evaluate(raw, out, i, model, block=block):
     texts, events, state, ids, y, _first, _ = block(i)
     facts = []
     target = []
@@ -121,6 +121,13 @@ def evaluate(raw, out, i, model):
                 )
             if name == "primary" and arm == "base":
                 data["random"] = pay(name + "_random", p["choices"]["random"], s)
+        if "direct" in p["claims"]:
+            for arm, order in [("direct", "new"), ("new", "direct")]:
+                data[arm + "_on_" + order] = pay(
+                    name + "_" + arm + "_on_" + order,
+                    p["choices"][order],
+                    dict(zip(pool, p["claims"][arm], strict=True)),
+                )
         result[name] = data
     return result, logs
 

@@ -14,7 +14,7 @@ from q51_model import EPS, D, features, margin, slots
 from scipy.special import expit, softmax
 
 
-def paired(i, position=False):
+def paired(i, position=False, block=block):
     _, _, states, ids, _, _, queries = block(i)
     pairs = {}
     for j, (text, t, opening, voice, last) in enumerate(queries):
@@ -55,10 +55,10 @@ def diagnostic(m, orig, events, pair, truth):
     }
 
 
-def diagnostics(i, out, z, model):
+def diagnostics(i, out, z, model, block=block):
     _, _, _, ids, y, first, _ = block(i)
-    p, r = paired(i)
-    g = paired(i, True)[0]
+    p, r = paired(i, block=block)
+    g = paired(i, True, block)[0]
     d = {}
     for name, pair in [("fixedRoster", p), ("fixedPosition", g), ("return", r)]:
         back = name == "return"
@@ -68,7 +68,17 @@ def diagnostics(i, out, z, model):
         )
         events = np.array(out["read"]["base"]) // 2 if back else out["events"]
         d[name] = {
-            k: diagnostic(m, margins["uncorrected"], events, pair, truth)
+            k: diagnostic(
+                m,
+                margins[
+                    "direct"
+                    if k in ("direct", "factor", "rawVoice", "subjectOnly")
+                    else "uncorrected"
+                ],
+                events,
+                pair,
+                truth,
+            )
             for k, m in margins.items()
         }
     # Empirical call calibration under a fixed temperature, never optimized on this panel.
@@ -78,8 +88,10 @@ def diagnostics(i, out, z, model):
     for arm in ["base", model["proposal"]]:
         m = np.array(out["m"][arm])[eligible]
         same = np.array(out["events"])[eligible] == target // 2
+        # A unit-response factor score has different units from cosine.
+        scale = 1 if arm == "factor" else 32
         d["brier"][arm] = float(
-            np.mean(np.where(same, (expit(32 * m) - (target % 2 == 0)) ** 2, 1.0))
+            np.mean(np.where(same, (expit(scale * m) - (target % 2 == 0)) ** 2, 1.0))
         )
     # Conditional entropy of the receiver distribution on the eligible return bank.
     sim = z[242 + r.ravel()] @ z[:100].reshape(5, 20, -1)[:, :4].reshape(20, -1).T
@@ -124,13 +136,13 @@ def aggregate(rows):
     return result
 
 
-def report(root):
+def report(root, N=N, D=D, block=block, start=0):
     model = load(D / "model.json")
-    reports = load(root / "reports.json")
+    reports = load(root / "reports.json")[start : start + N]
     assert len(reports) == N
     rows = [
-        diagnostics(i, load(root / f"{i}.blind"), matrix(root, i), model)
-        for i in range(N)
+        diagnostics(i, load(root / f"{i}.blind"), matrix(root, i), model, block)
+        for i in range(start, start + N)
     ]
     save(root / "contrasts.json", rows)
     totals = aggregate(reports)
@@ -180,6 +192,31 @@ def report(root):
         delta[stage + "_squaredBias"] = np.array(
             [r[stage][chosen]["b2"] - r[stage]["uncorrected"]["b2"] for r in rows]
         )
+    if model["proposal"] == "factor":
+        for tag in ("positive", "squaredBias"):
+            key = "positive" if tag == "positive" else "b2"
+            delta["fixedRoster_" + tag] = np.array(
+                [
+                    r["fixedRoster"]["factor"][key] - r["fixedRoster"]["direct"][key]
+                    for r in rows
+                ]
+            )
+        delta["fixedDirect"] = vector(
+            lambda r: (
+                r["primary"]["new_on_direct"]["verified"]
+                - r["primary"]["direct"]["verified"]
+            )
+        )
+        for arm in ["direct", "projected"]:
+            for key in ["oriented", "new"]:
+                delta[arm + "_" + key] = vector(
+                    lambda r, arm=arm, key=key: (
+                        r["primary"]["new"][key] - r["primary"][arm][key]
+                    )
+                )
+        delta["validPairs"] = np.array(
+            [r["fixedRoster"]["direct"]["valid"] for r in rows]
+        )
     mat = np.array(list(delta.values())).T
     rng = np.random.default_rng(510051)
 
@@ -189,7 +226,8 @@ def report(root):
         np.add.at(weights, (np.arange(1000)[:, None], draws), 1)
         return weights @ mat
 
-    ci = np.quantile(np.vstack([draw() for _ in range(50)]), [0.025, 0.975], axis=0)
+    samples = np.vstack([draw() for _ in range(50)])
+    ci = np.quantile(samples, [0.025, 0.975], axis=0)
     intervals = {
         k: [float(v.sum()), *ci[:, j].tolist()]
         for j, (k, v) in enumerate(delta.items())
@@ -213,6 +251,21 @@ def report(root):
         "positiveContrast": intervals["fixedRoster_positive"][1] > -0.01 * 24 * N,
         "fixedSelection": intervals["primary_fixedVerified"][1] > 0,
     }
+    if "fixedDirect" in intervals:
+        mechanism["fixedSelection"] = intervals["fixedDirect"][1] > 0
+        for field in ("positive", "squaredBias"):
+            k = "fixedRoster_" + field
+            ratios = (
+                samples[:, list(delta).index(k)]
+                / samples[:, list(delta).index("validPairs")]
+            )
+            intervals[k + "PerValidPair"] = [
+                intervals[k][0] / intervals["validPairs"][0],
+                *np.quantile(ratios, [0.025, 0.975]).tolist(),
+            ]
+        mechanism["positiveContrast"] = (
+            intervals["fixedRoster_positivePerValidPair"][1] > -0.01
+        )
     transfer = all(
         intervals[t + "_" + k][0] > 0
         for t in ["transfer", "oneway"]

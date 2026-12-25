@@ -27,14 +27,14 @@ def interleave(rank, pool, s):
     ][:8]
 
 
-def count(root):
+def count(root, N=N, D=D, block=block, start=0):
     totals = np.zeros((2, 2, 2), int)
     verified = np.zeros((2, 2), int)
     signals = np.zeros(3, int)
     hits = np.zeros((2, 2), int)
     spec = load(D / "model.json")
     receipts = load(root / "receipts.json")
-    for i in range(N):
+    for i in range(start, start + N):
         z = matrix(root, i)
         a = load(root / f"{i}.blind")
         _, events, state, ids, y, first, _ = block(i)
