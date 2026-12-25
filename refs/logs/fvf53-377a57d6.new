@@ -1,0 +1,1795 @@
+
+U-Boot TPL 2027.01-rc2-g607afde682ed (Dec 17 2026 - 20:57:18)
+lpddr4_set_rate: change freq to 400MHz 0, 1
+Channel 0: LPDDR4, 400MHz
+BW=32 Col=10 Bk=8 CS0 Row=16 CS=1 Die BW=16 Size=2048MB
+Channel 1: LPDDR4, 400MHz
+BW=32 Col=10 Bk=8 CS0 Row=16 CS=1 Die BW=16 Size=2048MB
+256B stride
+lpddr4_set_rate: change freq to 800MHz 1, 0
+Trying to boot from BOOTROM
+Returning to boot ROM...
+
+U-Boot SPL 2027.01-rc2-g607afde682ed (Dec 17 2026 - 20:57:18 +0000)
+Trying to boot from MMC2
+## Checking hash(es) for config config-1 ... OK
+## Checking hash(es) for Image atf-1 ... sha256+ OK
+## Checking hash(es) for Image u-boot ... sha256+ OK
+## Checking hash(es) for Image fdt-1 ... sha256+ OK
+## Checking hash(es) for Image atf-2 ... sha256+ OK
+## Checking hash(es) for Image atf-3 ... sha256+ OK
+## Checking hash(es) for Image atf-4 ... sha256+ OK
+load_simple_fit: Skip load 'atf-5': image size is 0!
+## Checking hash(es) for Image tee-1 ... sha256+ OK
+## Checking hash(es) for Image tee-2 ... sha256+ OK
+NOTICE:  BL31: v2.15.0(release):yubiOS-7fbdfa20cf7bdc3ab5aba6ca3182ac3d63c8d76f
+NOTICE:  BL31: Built : 2026-12-17 20:57:18 UTC
+
+
+U-Boot 2027.01-rc2-g607afde682ed (Dec 17 2026 - 20:57:18 +0000)
+
+SoC: Rockchip rk3399
+Reset cause: POR
+Model: Pine64 RockPro64 v2.1
+DRAM:  4 GiB (total 3.9 GiB)
+PMIC:  RK808 
+Core:  325 devices, 37 uclasses, devicetree: separate
+MMC:   mmc@fe310000: 3, mmc@fe320000: 1, mmc@fe330000: 0
+Loading Environment from SPIFlash...SF:    Detected gd25q128 with page size 256 Bytes, erase size 4 KiB, total 16 MiB
+*** Warning - bad CRC, using default environment
+
+In:    serial,usbkbd
+Out:   serial,vidconsole
+Err:   serial,vidconsole
+Model: Pine64 RockPro64 v2.1
+Net:   eth0: ethernet@fe300000
+[?25h
+[2KHit any key to stop autoboot: 1[2KHit any key to stop autoboot: 0
+YUBIOS_TPM_OK
+YUBIOS_ESP mmc 1:1
+7[r[999;999H[6n8Card did not respond to voltage select! : -110
+Booting: Label: yubiOS Device path: /HD(1,GPT,0d6f52cb-b1ec-4cf6-a10f-8a4b927a4780,0x8000,0x100000)/\EFI\BOOT\BOOTAA64.EFI
+P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J[0;1;39mBooting initrd of [0m[0;38;2;60;110;180mFedora Linux 45 (Forty Five) dracut-111-5.fc45 (Initramfs)[0m[0;1;39m.[0m
+]3008;start=dff2e8059ad94982b30c5a047309a921;user=root;hostname=fedora;machineid=1dcf88f4778643d0be1bfef9ccd702ea;bootid=a3e547c205de43438843c88b5d6fdb26;pid=1;pidfdid=1;comm=systemd;type=boot\[[0;32m  OK  [0m] Started [0;1;39mclevis-luks-askpass.path[0m - Forward Password Requests to Clevis Directory Watch.
+         Expecting device [0;1;39mdev-disk-by\x2dlabel-yubiOS\x2droot.device[0m - /dev/disk/by-label/yubiOS-root...
+         Expecting device [0;1;39mdev-tpm0.device[0m - /dev/tpm0...
+         Expecting device [0;1;39mdev-tpmrm0.device[0m - /dev/tpmrm0...
+[[0;32m  OK  [0m] Reached target [0;1;39minitrd-usr-fs.target[0m - Initrd /usr File System.
+[[0;32m  OK  [0m] Reached target [0;1;39mslices.target[0m - Slice Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mswap.target[0m - Swaps.
+[[0;32m  OK  [0m] Reached target [0;1;39mtimers.target[0m - Timer Units.
+[[0;32m  OK  [0m] Listening on [0;1;39mdbus.socket[0m - D-Bus System Message Bus Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald-dev-log.socket[0m - Journal Socket (/dev/log).
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald.socket[0m - Journal Sockets.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-kernel.socket[0m - udev Kernel Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-varlink.socket[0m - udev Varlink Socket.
+[[0;32m  OK  [0m] Reached target [0;1;39msockets.target[0m - Socket Units.
+         Starting [0;1;39mkmod-static-nodes.service[0m - Create List of Static Device Nodes...
+         Starting [0;1;39msystemd-journald.service[0m - Journal Service...
+         Starting [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules...
+         Starting [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup...
+[[0;32m  OK  [0m] Finished [0;1;39mkmod-static-nodes.service[0m - Create List of Static Device Nodes.
+         Starting [0;1;39msystemd-tmpfiles-setup-dev-early.service[0m - Create Static Device Nodes in /dev gracefully...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-dev-early.service[0m - Create Static Device Nodes in /dev gracefully.
+         Starting [0;1;39msystemd-tmpfiles-setup-dev.service[0m - Create Static Device Nodes in /dev...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-journald.service[0m - Journal Service.
+         Starting [0;1;39msystemd-tmpfiles-setup.service[0m - Create System Files and Directories...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-dev.service[0m - Create Static Device Nodes in /dev.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs-pre.target[0m - Preparation for Local File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs.target[0m - Local File Systems.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup.service[0m - Create System Files and Directories.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup.
+         Starting [0;1;39mdracut-cmdline.service[0m - dracut cmdline hook...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules.
+         Starting [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+[[0;32m  OK  [0m] Finished [0;1;39mdracut-cmdline.service[0m - dracut cmdline hook.
+         Starting [0;1;39mdracut-pre-udev.service[0m - dracut pre-udev hook...
+[[0;32m  OK  [0m] Finished [0;1;39mdracut-pre-udev.service[0m - dracut pre-udev hook.
+         Starting [0;1;39msystemd-udevd.service[0m - Rule-based Manager for Device Events and Files...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-udevd.service[0m - Rule-based Manager for Device Events and Files.
+         Starting [0;1;39mdracut-pre-trigger.service[0m - dracut pre-trigger hook...
+[[0;32m  OK  [0m] Found device [0;1;39mdev-tpm0.device[0m - /dev/tpm0.
+[[0;32m  OK  [0m] Found device [0;1;39mdev-tpmrm0.device[0m - /dev/tpmrm0.
+[[0;32m  OK  [0m] Reached target [0;1;39mtpm2.target[0m - Trusted Platform Module.
+         Starting [0;1;39msystemd-pcrphase-initrd.service[0m - TPM PCR Barrier (initrd)...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-pcrphase-initrd.service[0m - TPM PCR Barrier (initrd).
+[[0;32m  OK  [0m] Reached target [0;1;39mcryptsetup-pre.target[0m - Local Encrypted Volumes (Pre).
+[[0;32m  OK  [0m] Finished [0;1;39mdracut-pre-trigger.service[0m - dracut pre-trigger hook.
+         Starting [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices...
+[[0m[0;31m*     [0m] (1 of 2) Job systemd-udev-trigger.service/start running (5s / no limit)
+M[K[[0;32m  OK  [0m] Created slice [0;1;39msystem-modprobe.slice[0m - Slice /system/modprobe.
+[K         Mounting [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System...
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices.
+[[0;32m  OK  [0m] Reached target [0;1;39mnetwork.target[0m - Network.
+         Starting [0;1;39mdracut-initqueue.service[0m - dracut initqueue hook...
+         Starting [0;1;39mplymouth-start.service[0m - Show Plymouth Boot Screen...
+[[0;32m  OK  [0m] Started [0;1;39mplymouth-start.service[0m - Show Plymouth Boot Screen.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-plymouth.path[0m - Forward Password Requests to Plymouth Directory Watch.
+[[0;32m  OK  [0m] Reached target [0;1;39mcryptsetup.target[0m - Local Encrypted Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mpaths.target[0m - Path Units.
+[[0;32m  OK  [0m] Reached target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Reached target [0;1;39mbasic.target[0m - Basic System.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup.
+         Stopping [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup...
+         Starting [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup.
+         Starting [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup.
+[[0;32m  OK  [0m] Found device [0;1;39mdev-disk-by\x2dlabel-yubiOS\x2droot.device[0m - /dev/disk/by-label/yubiOS-root.
+[[0;32m  OK  [0m] Reached target [0;1;39minitrd-root-device.target[0m - Initrd Root Device.
+[0;31mrockchip-pcie f8000000.pcie: PCIe link training gen1 timeout![0m
+[0;31mrockchip-pcie f8000000.pcie: probe with driver rockchip-pcie failed with error -110[0m
+[[0;32m  OK  [0m] Finished [0;1;39mdracut-initqueue.service[0m - dracut initqueue hook.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs-pre.target[0m - Preparation for Remote File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-cryptsetup.target[0m - Remote Encrypted Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs.target[0m - Remote File Systems.
+         Starting [0;1;39mdracut-pre-mount.service[0m - dracut pre-mount hook...
+[[0;32m  OK  [0m] Finished [0;1;39mdracut-pre-mount.service[0m - dracut pre-mount hook.
+         Starting [0;1;39msystemd-fsck-root.service[0m - File System Check on /dev/disk/by-label/yubiOS-root...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-fsck-root.service[0m - File System Check on /dev/disk/by-label/yubiOS-root.
+         Mounting [0;1;39msysroot.mount[0m - /sysroot...
+[[0;32m  OK  [0m] Mounted [0;1;39msysroot.mount[0m - /sysroot.
+         Starting [0;1;39mbootc-root-setup.service[0m - bootc setup root...
+[[0;32m  OK  [0m] Finished [0;1;39mbootc-root-setup.service[0m - bootc setup root.
+[[0;32m  OK  [0m] Reached target [0;1;39minitrd-root-fs.target[0m - Initrd Root File System.
+         Starting [0;1;39minitrd-parse-etc.service[0m - Mountpoints Configured in the Real Root...
+[[0;32m  OK  [0m] Finished [0;1;39minitrd-parse-etc.service[0m - Mountpoints Configured in the Real Root.
+[[0;32m  OK  [0m] Reached target [0;1;39minitrd-fs.target[0m - Initrd File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39minitrd.target[0m - Initrd Default Target.
+         Starting [0;1;39mdracut-mount.service[0m - dracut mount hook...
+[[0;32m  OK  [0m] Finished [0;1;39mdracut-mount.service[0m - dracut mount hook.
+         Starting [0;1;39mdracut-pre-pivot.service[0m - dracut pre-pivot and cleanup hook...
+[[0;32m  OK  [0m] Finished [0;1;39mdracut-pre-pivot.service[0m - dracut pre-pivot and cleanup hook.
+         Starting [0;1;39minitrd-cleanup.service[0m - Cleaning Up and Shutting Down Daemons...
+[[0;32m  OK  [0m] Stopped target [0;1;39mnetwork.target[0m - Network.
+[[0;32m  OK  [0m] Stopped target [0;1;39mremote-cryptsetup.target[0m - Remote Encrypted Volumes.
+[[0;32m  OK  [0m] Stopped target [0;1;39mtimers.target[0m - Timer Units.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut-pre-pivot.service[0m - dracut pre-pivot and cleanup hook.
+[[0;32m  OK  [0m] Stopped target [0;1;39minitrd.target[0m - Initrd Default Target.
+[[0;32m  OK  [0m] Stopped target [0;1;39mbasic.target[0m - Basic System.
+[[0;32m  OK  [0m] Stopped target [0;1;39minitrd-root-device.target[0m - Initrd Root Device.
+[[0;32m  OK  [0m] Stopped target [0;1;39minitrd-usr-fs.target[0m - Initrd /usr File System.
+[[0;32m  OK  [0m] Stopped target [0;1;39mpaths.target[0m - Path Units.
+[[0;32m  OK  [0m] Stopped target [0;1;39mremote-fs.target[0m - Remote File Systems.
+[[0;32m  OK  [0m] Stopped target [0;1;39mremote-fs-pre.target[0m - Preparation for Remote File Systems.
+[[0;32m  OK  [0m] Stopped target [0;1;39mslices.target[0m - Slice Units.
+[[0;32m  OK  [0m] Stopped target [0;1;39msockets.target[0m - Socket Units.
+[[0;32m  OK  [0m] Stopped target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Stopped target [0;1;39mlocal-fs.target[0m - Local File Systems.
+[[0;32m  OK  [0m] Stopped target [0;1;39mlocal-fs-pre.target[0m - Preparation for Local File Systems.
+[[0;32m  OK  [0m] Stopped target [0;1;39mswap.target[0m - Swaps.
+[[0;32m  OK  [0m] Closed [0;1;39mdbus.socket[0m - D-Bus System Message Bus Socket.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut-mount.service[0m - dracut mount hook.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut-pre-mount.service[0m - dracut pre-mount hook.
+[[0;32m  OK  [0m] Stopped target [0;1;39mcryptsetup.target[0m - Local Encrypted Volumes.
+[[0;32m  OK  [0m] Stopped target [0;1;39mcryptsetup-pre.target[0m - Local Encrypted Volumes (Pre).
+[[0;32m  OK  [0m] Stopped [0;1;39mclevis-luks-askpass.path[0m - Forward Password Requests to Clevis Directory Watch.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut-initqueue.service[0m - dracut initqueue hook.
+         Starting [0;1;39mplymouth-switch-root.service[0m - Plymouth switch root service...
+         Stopping [0;1;39msystemd-pcrphase-initrd.service[0m - TPM PCR Barrier (initrd)...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-setup.service[0m - Create System Files and Directories.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut-pre-trigger.service[0m - dracut pre-trigger hook.
+         Stopping [0;1;39msystemd-udevd.service[0m - Rule-based Manager for Device Events and Files...
+[[0;32m  OK  [0m] Finished [0;1;39minitrd-cleanup.service[0m - Cleaning Up and Shutting Down Daemons.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-pcrphase-initrd.service[0m - TPM PCR Barrier (initrd).
+[[0;32m  OK  [0m] Stopped target [0;1;39mtpm2.target[0m - Trusted Platform Module.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-udevd.service[0m - Rule-based Manager for Device Events and Files.
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-udevd-varlink.socket[0m - udev Varlink Socket.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut-pre-udev.service[0m - dracut pre-udev hook.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut-cmdline.service[0m - dracut cmdline hook.
+         Starting [0;1;39minitrd-udevadm-cleanup-db.service[0m - Cleanup udev Database...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-setup-dev.service[0m - Create Static Device Nodes in /dev.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-setup-dev-early.service[0m - Create Static Device Nodes in /dev gracefully.
+[[0;32m  OK  [0m] Stopped [0;1;39mkmod-static-nodes.service[0m - Create List of Static Device Nodes.
+[[0;32m  OK  [0m] Finished [0;1;39minitrd-udevadm-cleanup-db.service[0m - Cleanup udev Database.
+[[0;32m  OK  [0m] Finished [0;1;39mplymouth-switch-root.service[0m - Plymouth switch root service.
+[[0;32m  OK  [0m] Reached target [0;1;39minitrd-switch-root.target[0m - Switch Root.
+         Starting [0;1;39minitrd-switch-root.service[0m - Switch Root...
+P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J
+[0;1;39mWelcome to [0m[0;38;2;60;110;180mFedora Linux 45 (Forty Five)[0m[0;1;39m![0m
+
+]3008;start=15ead0ccd33f42fbb221ba978b95cab8;user=root;hostname=fedora;machineid=be10818c8e2f469b83bed29a1dd23168;bootid=a3e547c205de43438843c88b5d6fdb26;pid=1;pidfdid=1;comm=systemd;type=boot\[0;31msystemd[1]: Failed to preset all unit: Unit /etc/systemd/system/bootloader-update.service is masked[0m
+[[0;32m  OK  [0m] Stopped [0;1;39minitrd-switch-root.service[0m - Switch Root.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-kmsconvt.slice[0m - Slice /system/kmsconvt.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-serial\x2dget…slice[0m - Slice /system/serial-getty.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-sshd\x2dkeygen.slice[0m - Slice /system/sshd-keygen.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-systemd\x2dfs…slice[0m - Slice /system/systemd-fsck.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-systemd\x2dzr…[0m- Slice /system/systemd-zram-setup.
+[[0;32m  OK  [0m] Created slice [0;1;39muser.slice[0m - User and Session Slice.
+[[0;32m  OK  [0m] Started [0;1;39mclevis-luks-askpass.path[0m -…Requests to Clevis Directory Watch.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-wall.…[0md Requests to Wall Directory Watch.
+[[0;32m  OK  [0m] Set up automount [0;1;39mproc-sys-fs-binfm…[0mormats File System Automount Point.
+         Expecting device [0;1;39mdev-disk-by\x2ddi…e[0m - /dev/disk/by-diskseq/4-part1...
+         Expecting device [0;1;39mdev-ttyS2.device[0m - /dev/ttyS2...
+         Expecting device [0;1;39mdev-zram0.device[0m - /dev/zram0...
+[[0;32m  OK  [0m] Reached target [0;1;39mclonesetup.target[0m - Local dm-clone Devices.
+[[0;32m  OK  [0m] Reached target [0;1;39mimports.target[0m - Image Downloads.
+[[0;32m  OK  [0m] Stopped target [0;1;39minitrd-switch-root.target[0m - Switch Root.
+[[0;32m  OK  [0m] Stopped target [0;1;39minitrd-fs.target[0m - Initrd File Systems.
+[[0;32m  OK  [0m] Stopped target [0;1;39minitrd-root-fs.target[0m - Initrd Root File System.
+[[0;32m  OK  [0m] Reached target [0;1;39mintegritysetup.targ…[0m Local Integrity Protected Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mslices.target[0m - Slice Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mveritysetup.target[0m - Local Verity Protected Volumes.
+[[0;32m  OK  [0m] Listening on [0;1;39mdm-event.socket[0m - Device-mapper event daemon FIFOs.
+[[0;32m  OK  [0m] Listening on [0;1;39mlvm2-lvmpolld.socket[0m - LVM2 poll daemon socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-ask-password.…[0m User Interactively for a Password.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-coredump.socket[0m - Process Core Dump Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-creds.socket[0m - Credential Encryption/Decryption.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-cryptenroll.s…[0mcryption Enrollment Service Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-factory-reset.socket[0m - Factory Reset Management.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-hostnamed.socket[0m - Hostname Service Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald-audit.socket[0m - Journal Audit Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-mute-console.…[0mnsole Output Muting Service Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-oomd.socket[0m -… Out-Of-Memory (OOM) Killer Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-pcrextend.socket[0m - TPM PCR Measurements.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-pcrlock.socket[0m - Make TPM PCR Policy.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-repart.socket[0m…Disk Repartitioning Service Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-report-basic.…[0mReport System Basic Metrics Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-report-cgroup…ket[0m - CGroup Report Varlink Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-report-files.…cket[0m - Report Files Metrics Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-report-sign-p…[0migning Socket (Local Software Key).
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-report-sign-t…ket[0m - Report Signing Socket (TPM2).
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-report.socket[0m - System Report Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-resolved-moni…t[0m - Resolve Monitor Varlink Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-resolved-varl…t[0m - Resolve Service Varlink Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-storage-block…[0mock Device Backed Storage Provider.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-storage-fs.so…[0mile System Backed Storage Provider.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-sysinstall.socket[0m - System Install Tool.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-sysupdate-not…[0m Policy on Completed System Update.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-sysupdate.socket[0m - System Updates.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-varlink.socket[0m - udev Varlink Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-userdbd.socket[0m - User Database Manager Socket.
+         Mounting [0;1;39mdev-hugepages.mount[0m - Huge Pages File System...
+         Mounting [0;1;39mdev-mqueue.mount[0m - POSIX Message Queue File System...
+         Mounting [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System...
+         Mounting [0;1;39msys-kernel-tracing.mount[0m - Kernel Trace File System...
+[[0;32m  OK  [0m] Stopped [0;1;39mbootc-root-setup.service[0m - bootc setup root.
+         Starting [0;1;39mkmod-static-nodes.service[0m…eate List of Static Device Nodes...
+         Starting [0;1;39mlvm2-monitor.service[0m - Mo…ing dmeventd or progress polling...
+         Mounting [0;1;39msys-fs-fuse-connections.mount[0m - FUSE Control File System...
+[[0;32m  OK  [0m] Stopped [0;1;39mplymouth-switch-root.service[0m - Plymouth switch root service.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-fsck-root.service[0m - File System Check on Root Device.
+         Starting [0;1;39msystemd-journald.service[0m - Journal Service...
+         Starting [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules...
+         Starting [0;1;39msystemd-network-generator…[0mk Units from Kernel Command Line...
+         Starting [0;1;39msystemd-pcrmachine.servic…[0m- TPM PCR Machine ID Measurement...
+         Starting [0;1;39msystemd-remount-fs.servic…[0munt Root and Kernel File Systems...
+         Starting [0;1;39msystemd-tpm2-setup-early.service[0m - Early TPM SRK Setup...
+         Starting [0;1;39msystemd-udev-load-credent…[0mLoad udev Rules from Credentials...
+         Starting [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices...
+[[0;32m  OK  [0m] Mounted [0;1;39mdev-hugepages.mount[0m - Huge Pages File System.
+[[0;32m  OK  [0m] Mounted [0;1;39mdev-mqueue.mount[0m - POSIX Message Queue File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-tracing.mount[0m - Kernel Trace File System.
+[[0;32m  OK  [0m] Finished [0;1;39mkmod-static-nodes.service[0m…Create List of Static Device Nodes.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-fs-fuse-connections.mount[0m - FUSE Control File System.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-remount-fs.servic…[0mmount Root and Kernel File Systems.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-network-generator…[0mork Units from Kernel Command Line.
+[[0;32m  OK  [0m] Reached target [0;1;39mnetwork-pre.target[0m - Preparation for Network.
+         Starting [0;1;39msystemd-hwdb-update.service[0m - Rebuild Hardware Database...
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0m Device Nodes in /dev gracefully...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-load-credent…[0m- Load udev Rules from Credentials.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-journald.service[0m - Journal Service.
+         Starting [0;1;39msystemd-journal-flush.ser…[0msh Journal to Persistent Storage...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-pcrmachine.service[0m - TPM PCR Machine ID Measurement.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules.
+         Starting [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tpm2-setup-early.service[0m - Early TPM SRK Setup.
+[[0;32m  OK  [0m] Reached target [0;1;39mcryptsetup-pre.target[0m - Local Encrypted Volumes (Pre).
+[[0;32m  OK  [0m] Reached target [0;1;39mcryptsetup.target[0m - Local Encrypted Volumes.
+         Starting [0;1;39msystemd-pcrproduct.servic…[0mTPM NvPCR Product ID Measurement...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-pcrproduct.servic…[0m- TPM NvPCR Product ID Measurement.
+[[0;32m  OK  [0m] Finished [0;1;39mlvm2-monitor.service[0m - Mo…using dmeventd or progress polling.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-flush.ser…[0mlush Journal to Persistent Storage.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mic Device Nodes in /dev gracefully.
+         Starting [0;1;39mbootc-sysusers-shadow-syn…[0m/gshadow before systemd-sysusers...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices.
+[[0;32m  OK  [0m] Finished [0;1;39mbootc-sysusers-shadow-syn…[0mtc/gshadow before systemd-sysusers.
+         Starting [0;1;39msystemd-sysusers.service[0m - Create System Users...
+         Starting [0;1;39msystemd-userdbd.service[0m - User Database Manager...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-userdbd.service[0m - User Database Manager.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysusers.service[0m - Create System Users.
+         Starting [0;1;39msystemd-journalctl-metric…[0m - Journal Metrics Report Socket...
+         Starting [0;1;39msystemd-journalctl.socket[0m - Journal Log Access Socket...
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0meate Static Device Nodes in /dev...
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journalctl-me…et[0m - Journal Metrics Report Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journalctl.socket[0m - Journal Log Access Socket.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mCreate Static Device Nodes in /dev.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs-pre.target[0m…Preparation for Local File Systems.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-hwdb-update.service[0m - Rebuild Hardware Database.
+         Starting [0;1;39msystemd-udevd.service[0m - R…ager for Device Events and Files...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-udevd.service[0m - Ru…anager for Device Events and Files.
+[[0;32m  OK  [0m] Found device [0;1;39mdev-zram0.device[0m - /dev/zram0.
+         Starting [0;1;39msystemd-zram-setup@zram0.…vice[0m - Create swap on /dev/zram0...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-zram-setup@zram0.service[0m - Create swap on /dev/zram0.
+         Activating swap [0;1;39mdev-zram0.swap[0m - Compressed Swap on /dev/zram0...
+[[0;32m  OK  [0m] Activated swap [0;1;39mdev-zram0.swap[0m - Compressed Swap on /dev/zram0.
+[[0;32m  OK  [0m] Reached target [0;1;39mswap.target[0m - Swaps.
+         Mounting [0;1;39mtmp.mount[0m - Temporary Directory /tmp...
+         Starting [0;1;39msystemd-oomd.service[0m - Us…space Out-Of-Memory (OOM) Killer...
+[[0;32m  OK  [0m] Mounted [0;1;39mtmp.mount[0m - Temporary Directory /tmp.
+[[0;32m  OK  [0m] Found device [0;1;39mdev-tpmrm0.device[0m - /dev/tpmrm0.
+         Expecting device [0;1;39mdev-tpm0.device[0m - /dev/tpm0...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-oomd.service[0m - Userspace Out-Of-Memory (OOM) Killer.
+[[0;32m  OK  [0m] Reached target [0;1;39msmartcard.target[0m - Smart Card.
+         Starting [0;1;39msystemd-fsck@dev-disk-by\…[0m on /dev/disk/by-diskseq/4-part1...
+[[0;32m  OK  [0m] Found device [0;1;39mdev-tpm0.device[0m - /dev/tpm0.
+[[0;32m  OK  [0m] Reached target [0;1;39mtpm2.target[0m - Trusted Platform Module.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-fsck@dev-disk-by\…[0mck on /dev/disk/by-diskseq/4-part1.
+         Mounting [0;1;39mboot.mount[0m - EFI System Partition Automount...
+[[0;32m  OK  [0m] Mounted [0;1;39mboot.mount[0m - EFI System Partition Automount.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs.target[0m - Local File Systems.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-bootctl.socke…[0mBoot Loader Control Service Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-sysext.socket[0m… System Extension Image Management.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-sysupdate-not…[0mto-Link on Completed System Update.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-sysupdate-not…[0mRefresh on Completed System Update.
+         Starting [0;1;39matomic-update-ca-trust.se…[0merate CA certificate trust store...
+         Starting [0;1;39mplymouth-read-write.servi…[0mymouth To Write Out Runtime Data...
+         Starting [0;1;39mselinux-autorelabel-mark.…[0mthe need to relabel after reboot...
+         Starting [0;1;39msystemd-binfmt.service[0m - Set Up Additional Binary Formats...
+         Starting [0;1;39msystemd-tmpfiles-setup.se…[0mate System Files and Directories...
+         Starting [0;1;39msystemd-userdb-load-crede…[0mr/group Records from Credentials...
+         Starting [0;1;39myubiOS-ostree-composefs-s…[0mdev.github.io/ostree/composefs/)...
+[[0;32m  OK  [0m] Finished [0;1;39mselinux-autorelabel-mark.…[0mk the need to relabel after reboot.
+         Mounting [0;1;39mproc-sys-fs-binfmt_misc.m…[0mcutable File Formats File System...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-userdb-load-crede…[0mser/group Records from Credentials.
+[[0;32m  OK  [0m] Mounted [0;1;39mproc-sys-fs-binfmt_misc.mo…[0mxecutable File Formats File System.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup.se…[0mreate System Files and Directories.
+[[0;32m  OK  [0m] Finished [0;1;39mplymouth-read-write.servi…[0mPlymouth To Write Out Runtime Data.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-binfmt.service[0m - Set Up Additional Binary Formats.
+[[0;32m  OK  [0m] Reached target [0;1;39mbluetooth.target[0m - Bluetooth Support.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-rfkill.socket[0m…ll Switch Status /dev/rfkill Watch.
+         Mounting [0;1;39mvar-lib-nfs-rpc_pipefs.mount[0m - RPC Pipe File System...
+         Starting [0;1;39mauditd.service[0m - Security Audit Logging Service...
+         Starting [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache...
+         Starting [0;1;39msystemd-journal-catalog-u…ervice[0m - Rebuild Journal Catalog...
+         Starting [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed...
+         Starting [0;1;39msystemd-tpm2-setup.service[0m - TPM SRK Setup...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup.
+         Stopping [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup...
+         Starting [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup...
+         Starting [0;1;39myubiOS-no-vfio-purge.serv…[0m/vfio is absent (ADR-031 rule 1)...
+[[0;32m  OK  [0m] Mounted [0;1;39mvar-lib-nfs-rpc_pipefs.mount[0m - RPC Pipe File System.
+[[0;32m  OK  [0m] Reached target [0;1;39mrpc_pipefs.target[0m.
+         Starting [0;1;39msystemd-rfkill.service[0m - Load/Save RF Kill Switch Status...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-rfkill.service[0m - Load/Save RF Kill Switch Status.
+[[0;32m  OK  [0m] Started [0;1;39mauditd.service[0m - Security Audit Logging Service.
+         Starting [0;1;39maudit-rules.service[0m - Load Audit Rules...
+         Starting [0;1;39msystemd-update-utmp.servi…[0mord System Boot/Shutdown in UTMP...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-utmp.servi…[0mecord System Boot/Shutdown in UTMP.
+[[0;32m  OK  [0m] Finished [0;1;39myubiOS-no-vfio-purge.serv…[0mev/vfio is absent (ADR-031 rule 1).
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-catalog-u….service[0m - Rebuild Journal Catalog.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed.
+         Starting [0;1;39msystemd-boot-random-seed.…[0m- Update Boot Loader Random Seed...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-boot-random-seed.…e[0m - Update Boot Loader Random Seed.
+[0;31mBluetooth: hci0: command 0xfc18 tx timeout[0m
+[0;31mBluetooth: hci0: BCM: failed to write update baudrate (-110)[0m
+[0;31mBluetooth: hci0: Failed to set baudrate[0m
+[[0;32m  OK  [0m] Finished [0;1;39maudit-rules.service[0m - Load Audit Rules.
+[0;31mBluetooth: hci0: command 0xfc18 tx timeout[0m
+[0;31mBluetooth: hci0: BCM: Reset failed (-110)[0m
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tpm2-setup.service[0m - TPM SRK Setup.
+[[0m[0;31m*     [0m] (1 of 3) Job atomic-update-ca-trust…vice/start running (6s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] (1 of 3) Job atomic-update-ca-trust…vice/start running (6s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (1 of 3) Job atomic-update-ca-trust…vice/start running (7s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (2 of 3) Job ldconfig.service/start running (7s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (2 of 3) Job ldconfig.service/start running (8s / no limit)
+M[K         Unmounting [0;1;39mboot.mount[0m - EFI System Partition Automount...
+[K[[0;32m  OK  [0m] Unmounted [0;1;39mboot.mount[0m - EFI System Partition Automount.
+[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (2 of 3) Job ldconfig.service/start running (12s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] (3 of 3) Job yubiOS-ostree-composef…ice/start running (20s / no limit)
+M[K[     [0;31m*[0m] (3 of 3) Job yubiOS-ostree-composef…ice/start running (21s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] (3 of 3) Job yubiOS-ostree-composef…ice/start running (21s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (1 of 3) Job atomic-update-ca-trust…ice/start running (14s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (1 of 3) Job atomic-update-ca-trust…ice/start running (14s / no limit)
+M[K[[0;32m  OK  [0m] Finished [0;1;39matomic-update-ca-trust.se…[0menerate CA certificate trust store.
+[K         Starting [0;1;39msystemd-resolved.service[0m - Network Name Resolution...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-resolved.service[0m - Network Name Resolution.
+[[0;32m  OK  [0m] Reached target [0;1;39mnss-lookup.target[0m - Host and Network Name Lookups.
+         Starting [0;1;39mrpc-statd-notify.service[0m - Notify NFS peers of a restart...
+[[0;32m  OK  [0m] Started [0;1;39mrpc-statd-notify.service[0m - Notify NFS peers of a restart.
+[[0;32m  OK  [0m] Finished [0;1;39myubiOS-ostree-composefs-s…[0meedev.github.io/ostree/composefs/).
+         Starting [0;1;39myubiOS-bootcount-finalize…[0m for the staged bootc deployment...
+[[0;32m  OK  [0m] Finished [0;1;39myubiOS-bootcount-finalize…[0mng for the staged bootc deployment.
+[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (19s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (20s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (20s / no limit)
+M[K[[0m[0;31m*     [0m] Job ldconfig.service/start running (21s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (21s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (22s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (22s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (23s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (23s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (24s / no limit)
+M[K[     [0;31m*[0m] Job ldconfig.service/start running (24s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (25s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (25s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (26s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (26s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (27s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (27s / no limit)
+M[K[[0m[0;31m*     [0m] Job ldconfig.service/start running (28s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (28s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (29s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (29s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (30s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (30s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (31s / no limit)
+M[K[     [0;31m*[0m] Job ldconfig.service/start running (31s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (32s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (32s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (33s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (33s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (34s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (34s / no limit)
+M[K[[0m[0;31m*     [0m] Job ldconfig.service/start running (35s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (35s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (36s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (36s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (37s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (37s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (38s / no limit)
+M[K[     [0;31m*[0m] Job ldconfig.service/start running (38s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (39s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (39s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (40s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (40s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (41s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (41s / no limit)
+M[K[[0m[0;31m*     [0m] Job ldconfig.service/start running (42s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (42s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (43s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (43s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (44s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (44s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (45s / no limit)
+M[K[     [0;31m*[0m] Job ldconfig.service/start running (45s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (46s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (46s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (47s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (47s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (48s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (48s / no limit)
+M[K[[0m[0;31m*     [0m] Job ldconfig.service/start running (49s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (49s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (50s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (50s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (51s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (51s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (52s / no limit)
+M[K[     [0;31m*[0m] Job ldconfig.service/start running (52s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (53s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (53s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (54s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (54s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (55s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (55s / no limit)
+M[K[[0m[0;31m*     [0m] Job ldconfig.service/start running (56s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (56s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (57s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (57s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (58s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (58s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (59s / no limit)
+M[K[     [0;31m*[0m] Job ldconfig.service/start running (59s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (1min / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (1min / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (1min 1s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (1min 1s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (1min 2s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (1min 2s / no limit)
+M[K[[0m[0;31m*     [0m] Job ldconfig.service/start running (1min 3s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (1min 3s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (1min 4s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (1min 4s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (1min 5s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (1min 5s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (1min 6s / no limit)
+M[K[     [0;31m*[0m] Job ldconfig.service/start running (1min 6s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (1min 7s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (1min 7s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (1min 8s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (1min 8s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (1min 9s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (1min 9s / no limit)
+M[K[[0m[0;31m*     [0m] Job ldconfig.service/start running (1min 10s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (1min 10s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (1min 11s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (1min 11s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (1min 12s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (1min 12s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (1min 13s / no limit)
+M[K[     [0;31m*[0m] Job ldconfig.service/start running (1min 13s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (1min 14s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (1min 14s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (1min 15s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (1min 15s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (1min 16s / no limit)
+M[K[[0;32m  OK  [0m] Finished [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache.
+[K         Starting [0;1;39msystemd-update-done.service[0m - Update is Completed...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-done.service[0m - Update is Completed.
+[[0;32m  OK  [0m] Reached target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Started [0;1;39mlvm-devices-import.path[0m - …es-import to create system.devices.
+[[0;32m  OK  [0m] Started [0;1;39mbootc-fetch-apply-updates.timer[0m - Apply bootc updates.
+[[0;32m  OK  [0m] Started [0;1;39mfstrim.timer[0m - Discard unused filesystem blocks once a week.
+[[0;32m  OK  [0m] Started [0;1;39mlogrotate.timer[0m - Daily rotation of log files.
+[[0;32m  OK  [0m] Started [0;1;39mraid-check.timer[0m - Weekly RAID setup health check.
+[[0;32m  OK  [0m] Started [0;1;39mrpm-ostree-countme.timer[0m - Weekly rpm-ostree Count Me timer.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-tmpfiles-clean.tim…[0my Cleanup of Temporary Directories.
+[[0;32m  OK  [0m] Reached target [0;1;39mpaths.target[0m - Path Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mtimers.target[0m - Timer Units.
+[[0;32m  OK  [0m] Listening on [0;1;39mavahi-daemon.socket[0m -…DNS/DNS-SD Stack Activation Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39mdbus.socket[0m - D-Bus System Message Bus Socket.
+         Starting [0;1;39mpcscd.socket[0m - PC/SC Smart Card Daemon Activation Socket...
+[[0;32m  OK  [0m] Listening on [0;1;39msshd-unix-local.socke…[0mtemd-ssh-generator, AF_UNIX Local).
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-logind-varlin…[0mer Login Management Varlink Socket.
+         Starting [0;1;39mdbus-broker.service[0m - D-Bus System Message Bus...
+         Starting [0;1;39msystemd-pcrphase-sysinit.…[0mTPM PCR Barrier (Initialization)...
+[[0;32m  OK  [0m] Listening on [0;1;39mpcscd.socket[0m - PC/SC Smart Card Daemon Activation Socket.
+[[0;32m  OK  [0m] Reached target [0;1;39msockets.target[0m - Socket Units.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-pcrphase-sysinit.…[0m- TPM PCR Barrier (Initialization).
+[[0;32m  OK  [0m] Started [0;1;39mdbus-broker.service[0m - D-Bus System Message Bus.
+[[0;32m  OK  [0m] Reached target [0;1;39mbasic.target[0m - Basic System.
+         Starting [0;1;39mNetworkManager.service[0m - Network Manager...
+         Starting [0;1;39mavahi-daemon.service[0m - Avahi mDNS/DNS-SD Stack...
+         Starting [0;1;39mchronyd.service[0m - NTP client/server...
+         Starting [0;1;39mdracut-shutdown.service[0m -…store /run/initramfs on shutdown...
+[[0;32m  OK  [0m] Started [0;1;39mirqbalance.service[0m - irqbalance daemon.
+         Starting [0;1;39mlvm-devices-import.service[0m - Create lvm system.devices...
+[[0;32m  OK  [0m] Started [0;1;39mpcscd.service[0m - PC/SC Smart Card Daemon.
+         Starting [0;1;39mpolkit.service[0m - Authorization Manager...
+         Starting [0;1;39mrtkit-daemon.service[0m - Re…imeKit Scheduling Policy Service...
+         Starting [0;1;39mssh-host-keys-migration.s…[0mate OpenSSH host key permissions...
+         Starting [0;1;39msshd-keygen@ecdsa.service[0m…nSSH ecdsa Server Key Generation...
+         Starting [0;1;39msshd-keygen@ed25519.servi…[0mSH ed25519 Server Key Generation...
+         Starting [0;1;39msshd-keygen@rsa.service[0m -…penSSH rsa Server Key Generation...
+[[0;32m  OK  [0m] Reached target [0;1;39mnss-user-lookup.target[0m - User and Group Name Lookups.
+         Starting [0;1;39maccounts-daemon.service[0m - Accounts Service...
+         Starting [0;1;39mswitcheroo-control.servic…[0mSwitcheroo Control Proxy service...
+         Starting [0;1;39msystemd-homed.service[0m - Home Area Manager...
+         Starting [0;1;39msystemd-logind.service[0m - User Login Management...
+         Starting [0;1;39mudisks2.service[0m - Disk Manager...
+         Starting [0;1;39mupower.service[0m - Daemon for power management...
+[[0;32m  OK  [0m] Started [0;1;39mchronyd.service[0m - NTP client/server.
+[[0;32m  OK  [0m] Finished [0;1;39mdracut-shutdown.service[0m - Restore /run/initramfs on shutdown.
+[[0;32m  OK  [0m] Finished [0;1;39mlvm-devices-import.service[0m - Create lvm system.devices.
+[[0;32m  OK  [0m] Started [0;1;39mavahi-daemon.service[0m - Avahi mDNS/DNS-SD Stack.
+[[0;32m  OK  [0m] Started [0;1;39mrtkit-daemon.service[0m - RealtimeKit Scheduling Policy Service.
+[[0;32m  OK  [0m] Started [0;1;39mswitcheroo-control.service[0m - Switcheroo Control Proxy service.
+[[0;32m  OK  [0m] Started [0;1;39malsa-state.service[0m - Manag…und Card State (restore and store).
+[[0;32m  OK  [0m] Reached target [0;1;39msound.target[0m - Sound Card.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-homed.service[0m - Home Area Manager.
+[[0;32m  OK  [0m] Finished [0;1;39mssh-host-keys-migration.s…[0mpdate OpenSSH host key permissions.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-homed-activate.service[0m - Home Area Activation.
+         Starting [0;1;39msystemd-hostnamed.service[0m - Hostname Service...
+[[0;32m  OK  [0m] Finished [0;1;39msshd-keygen@ed25519.servi…[0mnSSH ed25519 Server Key Generation.
+[[0;32m  OK  [0m] Finished [0;1;39msshd-keygen@ecdsa.service[0m…penSSH ecdsa Server Key Generation.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-logind.service[0m - User Login Management.
+[[0;32m  OK  [0m] Started [0;1;39mpolkit.service[0m - Authorization Manager.
+[[0;32m  OK  [0m] Started [0;1;39maccounts-daemon.service[0m - Accounts Service.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-hostnamed.service[0m - Hostname Service.
+         Starting [0;1;39mNetworkManager-dispatcher…[0manager Script Dispatcher Service...
+[[0;32m  OK  [0m] Started [0;1;39mNetworkManager-dispatcher.…[0m Manager Script Dispatcher Service.
+[[0;32m  OK  [0m] Started [0;1;39mNetworkManager.service[0m - Network Manager.
+[[0;32m  OK  [0m] Reached target [0;1;39mnetwork.target[0m - Network.
+         Starting [0;1;39mgssproxy.service[0m - GSSAPI Proxy Daemon...
+[[0;32m  OK  [0m] Started [0;1;39mudisks2.service[0m - Disk Manager.
+[[0;32m  OK  [0m] Started [0;1;39mgssproxy.service[0m - GSSAPI Proxy Daemon.
+[[0;32m  OK  [0m] Reached target [0;1;39mnfs-client.target[0m - NFS client services.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs-pre.targe…[0mreparation for Remote File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-cryptsetup.target[0m - Remote Encrypted Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs.target[0m - Remote File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-integrityset…[0mRemote Integrity Protected Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-veritysetup.…[0m - Remote Verity Protected Volumes.
+         Starting [0;1;39msystemd-pcrphase.service[0m - TPM PCR Barrier (User)...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-pcrphase.service[0m - TPM PCR Barrier (User).
+         Starting [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions.
+[[0;32m  OK  [0m] Started [0;1;39mupower.service[0m - Daemon for power management.
+[[0;32m  OK  [0m] Finished [0;1;39msshd-keygen@rsa.service[0m - OpenSSH rsa Server Key Generation.
+[[0;32m  OK  [0m] Reached target [0;1;39msshd-keygen.target[0m.
+         Starting [0;1;39msshd.service[0m - OpenSSH server daemon...
+[[0;32m  OK  [0m] Started [0;1;39msshd.service[0m - OpenSSH server daemon.
+         Starting [0;1;39myubiOS-enroll.service[0m - y…M Enrollment Wizard (First Boot)...
+[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=a09db15e762d4e549295223078c7d772;user=root;hostname=fedora;machineid=be10818c8e2f469b83bed29a1dd23168;bootid=a3e547c205de43438843c88b5d6fdb26;pid=2280;pidfdid=4465;comm=(llment-gate.sh);servicename=yubiOS-enroll.service;invocationid=e21e366a423b4130b591287598e02cc2;type=service\INFO: no CHIPSEC f[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=a09db15e762d4e549295223078c7d772;user=root;hostname=fedora;machineid=be10818c8e2f469b83bed29a1dd23168;bootid=a3e547c205de43438843c88b5d6fdb26;pid=2282;pidfdid=12885;comm=(plymouth);servicename=yubiOS-enroll.service;invocationid=e21e366a423b4130b591287598e02cc2;type=service\[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=a09db15e762d4e549295223078c7d772;user=root;hostname=fedora;machineid=be10818c8e2f469b83bed29a1dd23168;bootid=a3e547c205de43438843c88b5d6fdb26;pid=2283;pidfdid=12886;comm=(sleep);servicename=yubiOS-enroll.service;invocationid=e21e366a423b4130b591287598e02cc2;type=service\[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=a09db15e762d4e549295223078c7d772;user=root;hostname=fedora;machineid=be10818c8e2f469b83bed29a1dd23168;bootid=a3e547c205de43438843c88b5d6fdb26;pid=2284;pidfdid=12887;comm=(enroll.sh);servicename=yubiOS-enroll.service;invocationid=e21e366a423b4130b591287598e02cc2;type=service\INFO: no CHIPSEC first-boot status file (/run/yubiOS/chipsec-firstboot.status, /var/lib/yubiOS/chipsec-firstboot.status); CHIPSEC did not run on this platform (VM/non-x86_64/skipped). Proceeding with enrollment.
+INFO: no CHIPSEC first-boot status file (/run/yubiOS/chipsec-firstboot.status, /var/lib/yubiOS/chipsec-firstboot.status); CHIPSEC did not run on this platform (VM/non-x86_64/skipped). Proceeding with enrollment.
+[H[J
+
+__/\\\________/\\\________________/\\\____________________/\\\\\__________/\\\\\\\\\\\___                         
+ _\///\\\____/\\\/________________\/\\\__________________/\\\///\\\______/\\\/////////\\\_                        
+  ___\///\\\/\\\/__________________\/\\\_________/\\\___/\\\/__\///\\\___\//\\\______\///__                       
+   _____\///\\\/_______/\\\____/\\\_\/\\\________\///___/\\\______\//\\\___\////\\\_________                      
+    _______\/\\\_______\/\\\___\/\\\_\/\\\\\\\\\___/\\\_\/\\\_______\/\\\______\////\\\______                     
+     _______\/\\\_______\/\\\___\/\\\_\/\\\////\\\_\/\\\_\//\\\______/\\\__________\////\\\___                    
+      _______\/\\\_______\/\\\___\/\\\_\/\\\__\/\\\_\/\\\__\///\\\__/\\\_____/\\\______\//\\\__                   
+       _______\/\\\_______\//\\\\\\\\\__\/\\\\\\\\\__\/\\\____\///\\\\\/_____\///\\\\\\\\\\\/___                  
+        _______\///_________\/////////___\/////////___\///_______\/////_________\///////////_____                 
+
+          U2F/HSM-First Immutable OS
+
+This wizard will enroll your U2F/HSM as the root of trust for:
+  1. Secure Boot signing (PIV slot 9a, CCID interface)
+  2. Disk encryption unlock (FIDO2 HMAC-secret, hidraw)
+  3. User home directory (systemd-homed LUKS2 + FIDO2, default user: yubios)
+  4. SSH keys (ed25519-sk resident key, hidraw)
+  5. sudo / login auth (U2F pam_u2f, hidraw)
+
+U2F/HSM firmware >= 5.2.3 required for ed25519-sk.
+
+[yubiOS] ENROLL_WIZARD_START channel=production
+[yubiOS] Waiting for U2F/HSM... (plug it in now)
+[yubiOS] U2F/HSM detected.
+
+U2F/HSM detected. Confirm FIDO2 PIN is set before continuing.
+  If not: run "ykman fido access change-pin" in another terminal.
+Press Enter when ready, or Ctrl-C to abort...
+[yubiOS] Hostname set to yubios-be10818c
+Initial username to enroll [yubios]: 
+[yubiOS] Target username for enrollment: yubios
+
+─── Step 1/5: Secure Boot Signing ───
+Uses U2F/HSM PIV slot 9a. Requires PIV PIN (default: 123456).
+Enroll Secure Boot key? [Y/n]: 
+[yubiOS] SetupMode=0: applying initial /boot/EFI/yubiOS/keys/PK_null.auth to clear PK and enter SetupMode=1
+[yubiOS] PK: self-signed certificate on slot 9a (PIN and touch)
+Enter pass phrase for PKCS#11 Token (Slot 0 - Yubico YubiKey OTP+FIDO+CCID 00 00):
+Timestamp is 2026-12-18 20:59:12
+Authentication Payload size 832
+Enter pass phrase for PKCS#11 Token (Slot 0 - Yubico YubiKey OTP+FIDO+CCID 00 00):
+Timestamp is 2026-12-18 20:59:12
+Authentication Payload size 832
+Signature of size 1386
+[yubiOS] KEK: certificate signed by PK (PIN and touch)
+Enter pass phrase for PKCS#11 Token (Slot 0 - Yubico YubiKey OTP+FIDO+CCID 00 00):
+Timestamp is 2026-12-18 20:59:12
+Authentication Payload size 836
+Enter pass phrase for PKCS#11 Token (Slot 0 - Yubico YubiKey OTP+FIDO+CCID 00 00):
+Timestamp is 2026-12-18 20:59:12
+Authentication Payload size 836
+Signature of size 1386
+[yubiOS] db: certificate signed by KEK (PIN and touch)
+Enter pass phrase for PKCS#11 Token (Slot 0 - Yubico YubiKey OTP+FIDO+CCID 00 00):
+Timestamp is 2026-12-18 20:59:12
+Authentication Payload size 832
+Enter pass phrase for PKCS#11 Token (Slot 0 - Yubico YubiKey OTP+FIDO+CCID 00 00):
+Timestamp is 2026-12-18 20:59:12
+Authentication Payload size 832
+Signature of size 1389
+[yubiOS] Writing db, KEK, PK through the StMM store (PK last to lock User Mode)
+[yubiOS] Verifying enrolled variables
+Variable PK, length 792
+PK: List 0, type X509
+    Signature 0, size 764, owner 1404b45e-798b-4249-b5cd-b7f961b44894
+        Subject:
+            CN=YUBIOS PK
+        Issuer:
+            CN=YUBIOS PK
+Variable KEK, length 794
+KEK: List 0, type X509
+    Signature 0, size 766, owner 1404b45e-798b-4249-b5cd-b7f961b44894
+        Subject:
+            CN=YUBIOS KEK
+        Issuer:
+            CN=YUBIOS KEK
+Variable db, length 792
+db: List 0, type X509
+    Signature 0, size 764, owner 1404b45e-798b-4249-b5cd-b7f961b44894
+        Subject:
+            CN=YUBIOS db
+        Issuer:
+            CN=YUBIOS db
+[yubiOS] PK_NULL_PURGED removed=4 dirs=3
+[yubiOS] SB_OWNER_ENROLLED setupmode=0 T=2026-12-18T20:59:12
+[yubiOS] SB_LOCKDOWN_OK context=enroll setupmode=0 secureboot=1 pk=owner kek=owner db=owner pk_null_leftovers=0 private_keys=0 replay=rejected:ci_pk_null,owner_pk_stale,unauth_delete notes=ci_pk_null=/usr(inert)
+[yubiOS] Keys enrolled. Next: resign the loader and UKIs before any reboot.
+[yubiOS] Inserted YubiKey slot 9a matches db.crt
+[yubiOS] Signing with the db key (touch): /boot/EFI/systemd/systemd-bootaa64.efi
+[0;1;39m🔐 Enter pass phrase for PKCS#11 Token (Slot 0 - Yubico YubiKey OTP+FIDO+CCID 00 00): [0;90m[0;38:5:245m(press TAB for no echo) [0m                        ••••••
+Wrote signed PE binary to /var/lib/yubiOS/secureboot/signed-s6Aqnq.efi
+[yubiOS] Signing with the db key (touch): /boot/EFI/BOOT/BOOTAA64.EFI
+[0;1;39m🔐 Enter pass phrase for PKCS#11 Token (Slot 0 - Yubico YubiKey OTP+FIDO+CCID 00 00): [0;90m[0;38:5:245m(press TAB for no echo) [0m                        ••••••
+Wrote signed PE binary to /var/lib/yubiOS/secureboot/signed-MCIpij.efi
+[yubiOS] Signing with the db key (touch): /boot/EFI/Linux/bootc/bootc_composefs-c002760c2f8af36b44d4225f1f54bc126442a2fb4bdfb95d2b4a9521faff1942c278f7cc3cbcb76298334be2c67ecb29c34f527ffb1db8a8efd545cc21b0a794.efi
+[0;1;39m🔐 Enter pass phrase for PKCS#11 Token (Slot 0 - Yubico YubiKey OTP+FIDO+CCID 00 00): [0;90m[0;38:5:245m(press TAB for no echo) [0m                        ••••••
+Wrote signed PE binary to /var/lib/yubiOS/secureboot/signed-AKpsSk.efi
+[yubiOS] Signing with the db key (touch): /boot/EFI/systemd/drivers/yubios-ima-mokvar-aa64.efi
+[0;1;39m🔐 Enter pass phrase for PKCS#11 Token (Slot 0 - Yubico YubiKey OTP+FIDO+CCID 00 00): [0;90m[0;38:5:245m(press TAB for no echo) [0m                        ••••••
+Wrote signed PE binary to /var/lib/yubiOS/secureboot/signed-04bNZg.efi
+^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        [yubiOS] Committed signed UKI to local composefs OCI repository: oci:/var/lib/yubiOS/oci:yubios-local:latest (manifest sha256:d2ede285df7582c0f6528e1751265b3f2a72e22febab6585b6b8b8eb80b7e965, composefs=c002760c2f8af36b44d4225f1f54bc126442a2fb4bdfb95d2b4a9521faff1942c278f7cc3cbcb76298334be2c67ecb29c34f527ffb1db8a8efd545cc21b0a794)
+[yubiOS] OCI GC: removed 0 unreferenced file(s) from /var/lib/yubiOS/oci
+[yubiOS] Deployed signed UKI to /boot/EFI/Linux/bootc/bootc_composefs-c002760c2f8af36b44d4225f1f54bc126442a2fb4bdfb95d2b4a9521faff1942c278f7cc3cbcb76298334be2c67ecb29c34f527ffb1db8a8efd545cc21b0a794.efi; bootc entry /boot/loader/entries/ostree-1.conf already references it (left untouched)
+[yubiOS] SB_RESIGN_OK images=4 signer=db
+[yubiOS] Resigned 4 image(s) with the db key. Reboot is now safe.
+Done. Do not reboot until resign reports success. The next boot enforces Secure Boot.
+[yubiOS] ENROLL_STEP_OK step=1 name=sb
+
+─── Step 2/5: Disk Encryption (FIDO2 hidraw) ───
+Enrolls U2F/HSM FIDO2 as LUKS2 unlock key. Touch + PIN required at boot.
+Enroll disk encryption? [Y/n]: 
+[yubiOS] Waiting for U2F/HSM FIDO2 interface...
+[yubiOS] Using FIDO2 device: /dev/hidraw8
+[yubiOS] Ignoring foreign LUKS /dev/mmcblk2p3 (not on boot disk /dev/mmcblk1)
+[yubiOS] Creating crypt partition (/dev/mmcblk1p3, GPT type Linux LUKS) sized to 100% of remaining free space on /dev/mmcblk1...
+Disk /dev/mmcblk1: 119.08 GiB, 127865454592 bytes, 249737216 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: 9506753D-6A00-4E5B-B28F-F4381A7E7623
+
+Old situation:
+
+Device           Start      End  Sectors  Size Type
+/dev/mmcblk1p1   32768  1081343  1048576  512M EFI System
+/dev/mmcblk1p2 1081344 34635775 33554432   16G Linux root (ARM-64)
+
+/dev/mmcblk1p3: Created a new partition 3 of type 'unknown' and of size 102.6 GiB.
+/dev/mmcblk1p4: Done.
+
+New situation:
+Disklabel type: gpt
+Disk identifier: 9506753D-6A00-4E5B-B28F-F4381A7E7623
+
+Device            Start       End   Sectors   Size Type
+/dev/mmcblk1p1    32768   1081343   1048576   512M EFI System
+/dev/mmcblk1p2  1081344  34635775  33554432    16G Linux root (ARM-64)
+/dev/mmcblk1p3 34635776 249735167 215099392 102.6G unknown
+
+The partition table has been altered.
+Calling ioctl() to re-read partition table.
+Re-reading the partition table failed.: Device or resource busy
+The kernel still uses the old table. The new table will be used at the next reboot or after you run partprobe(8) or partx(8).
+Syncing disks.
+[yubiOS] Formatting /dev/mmcblk1p3 as LUKS2 and opening as /dev/mapper/crypt...
+[yubiOS] Creating LVM2 volume group 'lvm' inside /dev/mapper/crypt...
+  Physical volume "/dev/mapper/crypt" successfully created.
+  Creating devices file /etc/lvm/devices/system.devices
+  Volume group "lvm" successfully created
+[yubiOS] Creating LVM logical volumes inside 'lvm': usr_a (1%VG), usr_b (1%VG), yubios-var (12%VG), yubios-root (84%VG), leaving 2%VG empty at end...
+  Logical volume "usr_a" created.
+  Logical volume "usr_b" created.
+  Logical volume "yubios-var" created.
+  Logical volume "yubios-root" created.
+  4 logical volume(s) in volume group "lvm" now active
+[yubiOS] Formatting /dev/lvm/usr_a and /dev/lvm/usr_b (ext4 + fs-verity)...
+mke2fs 1.47.4 (6-Mar-2025)
+Creating filesystem with 268288 4k blocks and 67104 inodes
+Filesystem UUID: 3b9a9227-50fa-4830-96a6-884eaeee49a1
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376
+
+Allocating group tables: 0/9   done                            
+Writing inode tables: 0/9   done                            
+Writing superblocks and filesystem accounting information: 0/9   done
+
+mke2fs 1.47.4 (6-Mar-2025)
+Creating filesystem with 268288 4k blocks and 67104 inodes
+Filesystem UUID: 20c242f4-9b6c-4753-b4b9-7cb432cb6006
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376
+
+Allocating group tables: 0/9   done                            
+Writing inode tables: 0/9   done                            
+Writing superblocks and filesystem accounting information: 0/9   done
+
+[yubiOS] Formatting /dev/lvm/yubios-root (ext4)...
+mke2fs 1.47.4 (6-Mar-2025)
+Creating filesystem with 22581248 4k blocks and 5652480 inodes
+Filesystem UUID: aca10882-e9a5-4dc6-af1e-63d8094baf07
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632, 2654208, 
+	4096000, 7962624, 11239424, 20480000
+
+Allocating group tables:   0/690       done                            
+Writing inode tables:   0/690       done                            
+Creating journal (16384 blocks): done
+Writing superblocks and filesystem accounting information:   0/690       done
+
+[yubiOS] Formatting /dev/lvm/yubios-var (ext4, OCI and podman storage)...
+mke2fs 1.47.4 (6-Mar-2025)
+Creating filesystem with 3225600 4k blocks and 807840 inodes
+Filesystem UUID: 1321415d-c4e9-4966-9ab5-ea194afb1c53
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632, 2654208
+
+Allocating group tables:  0/99     done                            
+Writing inode tables:  0/99     done                            
+Creating journal (16384 blocks): done
+Writing superblocks and filesystem accounting information:  0/99     done
+
+[yubiOS] LUKS2 partition: /dev/mmcblk1p3
+
+Enrolling U2F/HSM FIDO2 (PIN + touch) and generating offline recovery key for /dev/mmcblk1p3...
+Continue with FIDO2 enrollment? [Y/n]: 
+[yubiOS] Generating offline recovery key (store this offline on paper per ADR-003):
+
+[yubiOS] Recovery key output is shown on the local display (HDMI) only.
+[yubiOS] Production image: serial output of the key is hidden.
+A secret recovery key has been generated for this volume:
+
+    🔐 [0;1;39m[recovery key hidden on serial][0m
+
+Please save this secret recovery key at a secure location. It may be used to
+regain access to the volume if the other configured access credentials have
+been lost or forgotten. The recovery key may be entered in place of a password
+whenever authentication is requested.
+New recovery key enrolled as key slot 1.
+Press Enter once the recovery key is written down (the screen is cleared next)...
+
+[yubiOS] Enrolling FIDO2 (enter FIDO2 PIN and touch U2F/HSM when prompted)...
+Initializing FIDO2 credential on security token.
+[0;1;39m👆 (Hint: This might require confirmation of user presence on security token.)[0m
+[0;1;39m🔐 Please enter security token PIN (remaining attempts before lock-out: 8): [0;90m[0;38:5:245m(press TAB for no echo) [0m                        ••••••••••
+Generating secret key on FIDO2 security token.
+[0;1;39m👆 In order to allow secret key generation, please confirm presence on security token.[0m
+New FIDO2 token enrolled as key slot 2.
+[yubiOS] Updating /etc/crypttab for boot-time FIDO2 unlock (/dev/mapper/crypt)...
+
+FIDO2 disk encryption enrolled on /dev/mmcblk1p3: crypt > lvm > (usr_a 1%, usr_b 1% -> /usr 3-way overlay, yubios-var 12%, yubios-root 84%, 2% empty).
+On next boot: systemd-cryptsetup will prompt for your FIDO2 PIN and U2F/HSM touch.
+[yubiOS] ENROLL_STEP_OK step=2 name=luks
+
+─── Step 3/5: User Home Directory (systemd-homed FIDO2) ───
+Creates LUKS2-encrypted home for 'yubios' unlocked by U2F/HSM FIDO2.
+Create FIDO2 homed user 'yubios'? [Y/n]: 
+[yubiOS] Waiting for U2F/HSM... (plug it in now)
+[yubiOS] U2F/HSM detected.
+[yubiOS] Creating homed home for yubios
+[yubiOS]   Storage : luks (LUKS2 on /dev/lvm/yubios-root -> /home/yubios.home)
+[yubiOS]   FS      : ext4 (online discard=no, offline discard=no, noinit_itable, auto-resize=off)
+[yubiOS]   Size    : 80%
+[yubiOS]   Groups  : wheel
+[yubiOS] 
+[yubiOS] A recovery key will be printed. Write it down and store offline.
+[yubiOS] Do NOT continue until the recovery key is safely stored.
+
+Ready? [Y/n]: 
+
+[yubiOS] Recovery key output is shown on the local display (HDMI) only.
+[yubiOS] Production image: serial output of the key is hidden.
+Initializing FIDO2 credential on security token.
+[0;1;39m👆 (Hint: This might require confirmation of user presence on security token.)[0m
+[0;1;39m🔐 Please enter security token PIN (remaining attempts before lock-out: 8): [0;90m[0;38:5:245m(press TAB for no echo) [0m                        ••••••••••
+Generating secret key on FIDO2 security token.
+[0;1;39m👆 In order to allow secret key generation, please confirm presence on security token.[0m
+Password suggestions: zygnYw[@Nec#@l yjIt@mKARalW3N 6InOxEdIn(@xyc 4HopgyqyJ&Am$y IJ@JynYLfAhaKUx oxAl%egohAzIxX
+[0;1;39m🔐 Please enter new password for user yubios: [0;90m[0;38:5:245m(press TAB for no echo) [0m                        ••••••••••••••••
+[0;1;39m🔐 Please enter new password for user yubios (repeat): [0;90m[0;38:5:245m(press TAB for no echo) [0m                        ••••••••••••••••
+[0;1;39m👆 Please confirm presence on security token.[0m
+A secret recovery key has been generated for this account:
+
+    🔐 [0;1;39m[recovery key hidden on serial][0m
+
+Please save this secret recovery key at a secure location. It may be used to
+regain access to the account if the other configured access credentials have
+been lost or forgotten. The recovery key may be entered in place of a password
+whenever authentication is requested.
+Press Enter once the recovery key is written down (the screen is cleared next)...
+[yubiOS] Verifying enrollment...
+   User name: yubios
+       State: inactive
+ Disposition: regular
+ Last Change: Thu 2026-12-17 21:06:09 UTC
+    Login OK: [0;1;32myes[0m
+ Password OK: [0;1;32myes[0m
+         UID: 60345
+         GID: 60345 (yubios)
+ Aux. Groups: wheel
+              yubios
+   Directory: / [0;1;33m[0;1;38:5:185m(fallback)[0m
+   Blob Dir.: /var/cache/systemd/home/yubios
+     Storage: luks (strong encryption)
+  Image Path: /home/yubios.home
+   Removable: no
+       Shell: /usr/bin/systemd-home-fallback-shell [0;1;33m[0;1;38:5:185m(fallback)[0m
+LUKS Discard: online=no offline=no
+   LUKS UUID: 2d918e94-8794-4505-aae2-a1a9535e4a99
+   Part UUID: b1479c3c-1353-4ad8-8b62-fc41f24242da
+     FS UUID: 60f59e4a-3fbc-4524-8a8f-a39519ede75d
+ File System: ext4
+LUKS MntOpts: noinit_itable
+ LUKS Cipher: aes
+ Cipher Mode: xts-plain64
+  Volume Key: 256bit
+  PBKDF Time: 1s
+ PBKDF Bytes: 256M
+ Mount Flags: nosuid nodev exec
+   Disk Size: 64.2G
+  Disk Floor: 32M
+Disk Ceiling: 80.3G
+ Auth. Limit: 30 attempts per 1min
+ Auto Resize: off
+   Rebalance: off
+ FIDO2 Token: 1
+Recovery Key: 1
+   Passwords: 1
+  Local Sig.: yes
+     Service: io.systemd.Home
+ Self Modify: [0;90m[0;38:5:245mrealName[0m
+              [0;90m[0;38:5:245memailAddress[0m
+              [0;90m[0;38:5:245miconName[0m
+              [0;90m[0;38:5:245mlocation[0m
+              [0;90m[0;38:5:245mshell[0m
+              [0;90m[0;38:5:245mumask[0m
+              [0;90m[0;38:5:245menvironment[0m
+              [0;90m[0;38:5:245mtimeZone[0m
+              [0;90m[0;38:5:245mpreferredLanguage[0m
+              [0;90m[0;38:5:245madditionalLanguages[0m
+              [0;90m[0;38:5:245mpreferredSessionLauncher[0m
+              [0;90m[0;38:5:245mpreferredSessionType[0m
+              [0;90m[0;38:5:245mdefaultArea[0m
+              [0;90m[0;38:5:245mpkcs11TokenUri[0m
+              [0;90m[0;38:5:245mfido2HmacCredential[0m
+              [0;90m[0;38:5:245mrecoveryKeyType[0m
+              [0;90m[0;38:5:245mlastChangeUSec[0m
+              [0;90m[0;38:5:245mlastPasswordChangeUSec[0m
+      (Blobs) [0;90m[0;38:5:245mavatar[0m
+              [0;90m[0;38:5:245mlogin-background[0m
+ (Privileged) [0;90m[0;38:5:245mpasswordHint[0m
+              [0;90m[0;38:5:245mhashedPassword[0m
+              [0;90m[0;38:5:245mpkcs11EncryptedKey[0m
+              [0;90m[0;38:5:245mfido2HmacSalt[0m
+              [0;90m[0;38:5:245mrecoveryKey[0m
+              [0;90m[0;38:5:245msshAuthorizedKeys[0m
+[yubiOS] Homed enrollment complete for 'yubios'.
+[yubiOS] Test unlock with: homectl authenticate yubios
+[yubiOS] Test activation (PIN + touch) with: homectl activate yubios && homectl deactivate yubios
+[yubiOS] ENROLL_STEP_OK step=3 name=homed
+
+─── Step 4/5: SSH Key (ed25519-sk resident) ───
+Private key stays on U2F/HSM. Touch + PIN required per connection.
+Generate SSH key? [Y/n]: 
+[yubiOS] Generating ed25519-sk resident key for yubios@be10818c (touch U2F/HSM twice when prompted)...
+[yubiOS] First touch: create credential. Second touch: verify.
+Generating public/private ed25519-sk key pair.
+You may need to touch your authenticator to authorize key generation.
+Enter PIN for authenticator: 
+You may need to touch your authenticator again to authorize key generation.
+Enter passphrase for "/var/lib/yubiOS/ssh/yubios/id_ed25519_sk" (empty for no passphrase): 
+Enter same passphrase again: 
+Passphrases do not match.  Try again.
+Enter passphrase for "/var/lib/yubiOS/ssh/yubios/id_ed25519_sk" (empty for no passphrase): 
+Enter same passphrase again: 
+Passphrases do not match.  Try again.
+Enter passphrase for "/var/lib/yubiOS/ssh/yubios/id_ed25519_sk" (empty for no passphrase): 
+Enter same passphrase again: 
+Passphrases do not match.  Try again.
+Enter passphrase for "/var/lib/yubiOS/ssh/yubios/id_ed25519_sk" (empty for no passphrase): 
+Enter same passphrase again: 
+Your identification has been saved in /var/lib/yubiOS/ssh/yubios/id_ed25519_sk
+Your public key has been saved in /var/lib/yubiOS/ssh/yubios/id_ed25519_sk.pub
+The key fingerprint is:
+SHA256:sohMERi4zCBHsPVXXn2i3rTRbDqeTOzQU/sWUhNYWbE yubios@yubiOS-be10818c
+The key's randomart image is:
++[ED25519-SK 256]-+
+|+=+     . ..  oo=|
+|=o.o   o .  o..o.|
+|*o. . . .  . = E.|
+|.o . .    . o =o |
+|  .   . S. = *...|
+| o . . o  o X... |
+|  o . .    * +...|
+|            =   o|
+|               . |
++----[SHA256]-----+
+
+SSH key generated for yubios: staged at /var/lib/yubiOS/ssh/yubios/id_ed25519_sk
+It will be copied to ~yubios/.ssh/ on first login (yubiOS-ssh-stub-import.service).
+
+Your public key (add to remote ~/.ssh/authorized_keys):
+
+sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIJqdX5LsBvkbtskYSnIVoacxYH680wyHTMMdRmHoYtV3AAAACnNzaDp5dWJpT1M= yubios@yubiOS-be10818c
+
+Copy to remote hosts:
+  ssh-copy-id -i ~/.ssh/id_ed25519_sk.pub user@hostname
+
+On a new machine, recover stub from U2F/HSM:
+  ssh-keygen -K
+
+GitHub: Settings -> SSH Keys -> New -> paste the public key above.
+[yubiOS] ENROLL_STEP_OK step=4 name=ssh
+
+─── Step 5/5: sudo / Login Auth (U2F pam-u2f) ───
+Adds U2F/HSM touch requirement to sudo and console login for 'yubios'.
+Enroll PAM U2F? [Y/n]: 
+[yubiOS] Enrolling U2F for user: yubios
+[yubiOS] Touch U2F/HSM when the LED flashes...
+Enter PIN for /dev/hidraw8: 
+
+PAM U2F enrolled for yubios.
+
+sudo now requires U2F/HSM touch.
+Test it in a new terminal before closing this session:
+  sudo whoami
+
+IMPORTANT: If sudo fails and you are locked out:
+  1. Boot with rd.break karg (edit in UEFI boot menu)
+  2. mount -o remount,rw /sysroot
+  3. Edit /sysroot/etc/pam.d/sudo — comment out pam_u2f line
+  4. Reboot and re-enroll with a working U2F/HSM
+[yubiOS] ENROLL_STEP_OK step=5 name=pam
+
+[yubiOS] ENROLL_COMPLETE user=yubios
+─────────────────────────────────────────────────────────────
+Enrollment complete. Your U2F/HSM is now the root of trust for this system.
+Enrolled user: yubios
+
+IMPORTANT: Enroll a BACKUP U2F/HSM now while you still have access.
+  Run: sudo yubiOS-enroll-backup   (adds the backup key to disk unlock, home,
+                                    SSH, sudo/login and the Secure Boot db)
+  Then: sudo yubiOS-verify-backup  (read-only check of all five boundaries)
+
+See ONBOARDING.md for recovery procedures if your U2F/HSM is lost.
+[  720.058470] boot-health.sh[4296]: [yubiOS] BOOT_HEALTH_OK composefs=c002760c2f8af36b44d4225f1f54bc126442a2fb4bdfb95d2b4a9521faff1942c278f7cc3cbcb76298334be2c67ecb29c34f527ffb1db8a8efd545cc21b0a794 blessed=already
+[  722.084312] rotpk-preflight.sh[4297]: [yubiOS] BETA_HW_PREFLIGHT soc=rk3399 huk=zero-stub-no-rpmb-write sb=1 setupmode=0 tpm=tpm0+tpmrm0 rpmb_devs=mmcblk2rpmb rpmb_counter=key-not-programmed rpmb_policy=refused-zero-huk emmc_status=present counter_backend=rk3399-rpmb counter_state=blocked-zero-stub-huk usr_mount=ro usr_upper=sha256:e3b0c44298fc1c14 audit=1
+[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=140f620b14d3410ab4f9526528083ce9;user=root;hostname=yubios-be10818c;machineid=be10818c8e2f469b83bed29a1dd23168;bootid=a3e547c205de43438843c88b5d6fdb26;pid=4295;pidfdid=9115;comm=(agetty);servicename=serial-getty@ttyS2.service;invocationid=1be89d81dafa4031a933f3e21510bbc6;type=service\P+q6E616D65\
+Fedora Linux 45 (Forty Five)
+Kernel 7.3.9-300.fc45.aarch64 on aarch64 (ttyS2)
+
+yubios-be10818c login: [!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;end=140f620b14d3410ab4f9526528083ce9\[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;end=a09db15e762d4e549295223078c7d772\[[0;32m  OK  [0m] Stopped target [0;1;39msshd-keygen.target[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mssh-host-keys-migration.se…[0mpdate OpenSSH host key permissions.
+[[0;32m  OK  [0m] Started [0;1;39mplymouth-poweroff.service[0m - Show Plymouth Power Off Screen.
+[[0;32m  OK  [0m] Stopped [0;1;39muser@60578.service[0m - User Manager for UID 60578.
+         Stopping [0;1;39msystemd-oomd.service[0m - Us…space Out-Of-Memory (OOM) Killer...
+         Stopping [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions...
+         Stopping [0;1;39muser-runtime-dir@60578.se…[0muntime Directory /run/user/60578...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-oomd.service[0m - Userspace Out-Of-Memory (OOM) Killer.
+[[0;32m  OK  [0m] Unmounted [0;1;39mrun-user-60578.mount[0m - /run/user/60578.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions.
+[[0;32m  OK  [0m] Stopped [0;1;39muser-runtime-dir@60578.ser…[0m Runtime Directory /run/user/60578.
+[[0;32m  OK  [0m] Removed slice [0;1;39muser-60578.slice[0m - User Slice of UID 60578.
+         Stopping [0;1;39mmalcontent-timerd.service[0m - Parental Controls Timer Daemon...
+         Stopping [0;1;39msystemd-homed-activate.service[0m - Home Area Activation...
+         Stopping [0;1;39msystemd-logind.service[0m - User Login Management...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-pcrlogin@60578.ser…[0mement of User Record for UID 60578.
+[[0;32m  OK  [0m] Removed slice [0;1;39msystem-systemd\x2dpc…e[0m - Slice /system/systemd-pcrlogin.
+         Stopping [0;1;39msystemd-pcrphase.service[0m - TPM PCR Barrier (User)...
+[[0;32m  OK  [0m] Stopped [0;1;39mmalcontent-timerd.service[0m - Parental Controls Timer Daemon.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-logind.service[0m - User Login Management.
+[[0;32m  OK  [0m] Stopped target [0;1;39mnss-user-lookup.target[0m - User and Group Name Lookups.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-userdb-load-creden…[0mser/group Records from Credentials.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-homed-activate.service[0m - Home Area Activation.
+         Stopping [0;1;39msystemd-homed.service[0m - Home Area Manager...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-pcrphase.service[0m - TPM PCR Barrier (User).
+[[0;32m  OK  [0m] Stopped target [0;1;39mremote-cryptsetup.target[0m - Remote Encrypted Volumes.
+[[0;32m  OK  [0m] Stopped target [0;1;39mremote-fs.target[0m - Remote File Systems.
+[[0;32m  OK  [0m] Stopped target [0;1;39mremote-fs-pre.targe…[0mreparation for Remote File Systems.
+[[0;32m  OK  [0m] Stopped target [0;1;39mnfs-client.target[0m - NFS client services.
+         Stopping [0;1;39mgssproxy.service[0m - GSSAPI Proxy Daemon...
+[[0;32m  OK  [0m] Stopped [0;1;39mgssproxy.service[0m - GSSAPI Proxy Daemon.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-homed.service[0m - Home Area Manager.
+[[0;32m  OK  [0m] Stopped target [0;1;39mnetwork.target[0m - Network.
+         Stopping [0;1;39mNetworkManager.service[0m - Network Manager...
+[[0;32m  OK  [0m] Stopped [0;1;39mNetworkManager.service[0m - Network Manager.
+[[0;32m  OK  [0m] Stopped target [0;1;39mbasic.target[0m - Basic System.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-ask-password-plymo…[0mquests to Plymouth Directory Watch.
+[[0;32m  OK  [0m] Stopped target [0;1;39mnetwork-pre.target[0m - Preparation for Network.
+[[0;32m  OK  [0m] Stopped target [0;1;39mpaths.target[0m - Path Units.
+[[0;32m  OK  [0m] Stopped [0;1;39mlvm-devices-import.path[0m - …es-import to create system.devices.
+[[0;32m  OK  [0m] Stopped target [0;1;39mslices.target[0m - Slice Units.
+[[0;32m  OK  [0m] Removed slice [0;1;39muser.slice[0m - User and Session Slice.
+[[0;32m  OK  [0m] Stopped target [0;1;39msockets.target[0m - Socket Units.
+[[0;32m  OK  [0m] Closed [0;1;39mavahi-daemon.socket[0m - Avahi…DNS/DNS-SD Stack Activation Socket.
+[[0;32m  OK  [0m] Closed [0;1;39mpcscd.socket[0m - PC/SC Smart Card Daemon Activation Socket.
+[[0;32m  OK  [0m] Closed [0;1;39msshd-unix-local.socket[0m - Op…temd-ssh-generator, AF_UNIX Local).
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-hostnamed.socket[0m - Hostname Service Socket.
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-logind-varlink.sock…[0mer Login Management Varlink Socket.
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-mute-console.socket[0m…nsole Output Muting Service Socket.
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-oomd.socket[0m - Users… Out-Of-Memory (OOM) Killer Socket.
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-repart.socket[0m - Disk Repartitioning Service Socket.
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-report-cgroup.socket[0m - CGroup Report Varlink Socket.
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-report-files.socket[0m - Report Files Metrics Socket.
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-report-sign-plain.s…[0migning Socket (Local Software Key).
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-report-sign-tpm2.socket[0m - Report Signing Socket (TPM2).
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-sysinstall.socket[0m - System Install Tool.
+         Stopping [0;1;39mdbus-broker.service[0m - D-Bus System Message Bus...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-network-generator.…[0mork Units from Kernel Command Line.
+         Stopping [0;1;39msystemd-pcrphase-sysinit.…[0mTPM PCR Barrier (Initialization)...
+[[0;32m  OK  [0m] Stopped [0;1;39mdbus-broker.service[0m - D-Bus System Message Bus.
+[[0;32m  OK  [0m] Closed [0;1;39mdbus.socket[0m - D-Bus System Message Bus Socket.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-pcrphase-sysinit.s…[0m- TPM PCR Barrier (Initialization).
+[[0;32m  OK  [0m] Stopped target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Stopped target [0;1;39mclonesetup.target[0m - Local dm-clone Devices.
+[[0;32m  OK  [0m] Stopped target [0;1;39mimports.target[0m - Image Downloads.
+[[0;32m  OK  [0m] Stopped target [0;1;39mintegritysetup.targ…[0m Local Integrity Protected Volumes.
+[[0;32m  OK  [0m] Stopped target [0;1;39mveritysetup.target[0m - Local Verity Protected Volumes.
+[[0;32m  OK  [0m] Stopped [0;1;39mselinux-autorelabel-mark.s…[0mk the need to relabel after reboot.
+         Stopping [0;1;39msystemd-binfmt.service[0m - Set Up Additional Binary Formats...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-boot-random-seed.s…e[0m - Update Boot Loader Random Seed.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-pcrmachine.service[0m - TPM PCR Machine ID Measurement.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-pcrproduct.service[0m - TPM NvPCR Product ID Measurement.
+         Stopping [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed...
+         Stopping [0;1;39msystemd-resolved.service[0m - Network Name Resolution...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tpm2-setup.service[0m - TPM SRK Setup.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tpm2-setup-early.service[0m - Early TPM SRK Setup.
+[[0;32m  OK  [0m] Stopped target [0;1;39mtpm2.target[0m - Trusted Platform Module.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-update-done.service[0m - Update is Completed.
+[[0;32m  OK  [0m] Stopped [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-hwdb-update.service[0m - Rebuild Hardware Database.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-journal-catalog-up….service[0m - Rebuild Journal Catalog.
+         Stopping [0;1;39msystemd-update-utmp.servi…[0mord System Boot/Shutdown in UTMP...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-resolved.service[0m - Network Name Resolution.
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-resolved-monitor.so…t[0m - Resolve Monitor Varlink Socket.
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-resolved-varlink.so…t[0m - Resolve Service Varlink Socket.
+[[0;32m  OK  [0m] Stopped [0;1;39matomic-update-ca-trust.ser…[0menerate CA certificate trust store.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-coredump.socket[0m - Process Core Dump Socket.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-update-utmp.servic…[0mecord System Boot/Shutdown in UTMP.
+         Stopping [0;1;39mauditd.service[0m - Security Audit Logging Service...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-binfmt.service[0m - Set Up Additional Binary Formats.
+[[0;32m  OK  [0m] Unset automount [0;1;39mproc-sys-fs-binfmt…[0mormats File System Automount Point.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed.
+[[0;32m  OK  [0m] Stopped [0;1;39mauditd.service[0m - Security Audit Logging Service.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-setup.ser…[0mreate System Files and Directories.
+[[0;32m  OK  [0m] Stopped target [0;1;39mlocal-fs.target[0m - Local File Systems.
+         Unmounting [0;1;39mboot-EFI.mount[0m - /boot/EFI...
+         Unmounting [0;1;39mrun-yubiOS-ab-usr\x2da.mount[0m - /run/yubiOS/ab/usr-a...
+         Unmounting [0;1;39mrun-yubiOS-ab-usr\x2db.mount[0m - /run/yubiOS/ab/usr-b...
+         Unmounting [0;1;39mrun-yubiOS-efi.mount[0m - /run/yubiOS/efi...
+         Unmounting [0;1;39mrun-yubiOS-var\x2dbulk.mount[0m - /run/yubiOS/var-bulk...
+         Unmounting [0;1;39msysroot.mount[0m - /sysroot...
+         Unmounting [0;1;39mtmp.mount[0m - Temporary Directory /tmp...
+         Unmounting [0;1;39mvar-home.mount[0m - /var/home...
+         Unmounting [0;1;39mvar-lib-containers.mount[0m - /var/lib/containers...
+         Unmounting [0;1;39mvar-lib-yubiOS-oci.mount[0m - /var/lib/yubiOS/oci...
+         Stopping [0;1;39myubiOS-lvm-usr-overlay.se…[0mubios-root and yubios-var Mounts...
+[[0;32m  OK  [0m] Unmounted [0;1;39mboot-EFI.mount[0m - /boot/EFI.
+[[0;32m  OK  [0m] Unmounted [0;1;39mrun-yubiOS-ab-usr\x2da.mount[0m - /run/yubiOS/ab/usr-a.
+[[0;32m  OK  [0m] Unmounted [0;1;39mrun-yubiOS-ab-usr\x2db.mount[0m - /run/yubiOS/ab/usr-b.
+[[0;32m  OK  [0m] Unmounted [0;1;39mrun-yubiOS-var\x2dbulk.mount[0m - /run/yubiOS/var-bulk.
+[[0;32m  OK  [0m] Unmounted [0;1;39msysroot.mount[0m - /sysroot.
+[[0;32m  OK  [0m] Unmounted [0;1;39mtmp.mount[0m - Temporary Directory /tmp.
+[[0;32m  OK  [0m] Unmounted [0;1;39mvar-lib-containers.mount[0m - /var/lib/containers.
+[[0;32m  OK  [0m] Unmounted [0;1;39mvar-home.mount[0m - /var/home.
+[[0;32m  OK  [0m] Stopped target [0;1;39mswap.target[0m - Swaps.
+         Deactivating swap [0;1;39mdev-disk-by\x2dd…-5.swap[0m - /dev/disk/by-diskseq/5...
+         Unmounting [0;1;39mboot.mount[0m - EFI System Partition Automount...
+[[0;32m  OK  [0m] Unmounted [0;1;39mboot.mount[0m - EFI System Partition Automount.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-fsck@dev-disk-by\x…[0mck on /dev/disk/by-diskseq/4-part1.
+[[0;32m  OK  [0m] Removed slice [0;1;39msystem-systemd\x2dfs…slice[0m - Slice /system/systemd-fsck.
+[[0;32m  OK  [0m] Deactivated swap [0;1;39mdev-disk-by\x2duu…[0m61eec7-0ef8-422b-974d-1b62d33c362a.
+[[0;32m  OK  [0m] Deactivated swap [0;1;39mdev-disk-by\x2dla…m0.swap[0m - /dev/disk/by-label/zram0.
+[[0;32m  OK  [0m] Deactivated swap [0;1;39mdev-disk-by\x2ddi…eq-5.swap[0m - /dev/disk/by-diskseq/5.
+[[0;32m  OK  [0m] Deactivated swap [0;1;39mdev-zram0.swap[0m - Compressed Swap on /dev/zram0.
+         Stopping [0;1;39msystemd-zram-setup@zram0.…vice[0m - Create swap on /dev/zram0...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-zram-setup@zram0.service[0m - Create swap on /dev/zram0.
+[[0;32m  OK  [0m] Removed slice [0;1;39msystem-systemd\x2dzr…[0m- Slice /system/systemd-zram-setup.
+[[0;32m  OK  [0m] Unmounted [0;1;39mvar-lib-yubiOS-oci.mount[0m - /var/lib/yubiOS/oci.
+         Unmounting [0;1;39mvar.mount[0m - /var...
+[[0;32m  OK  [0m] Stopped [0;1;39myubiOS-lvm-usr-overlay.ser…[0m yubios-root and yubios-var Mounts.
+[[0;32m  OK  [0m] Stopped target [0;1;39mcryptsetup.target[0m - Local Encrypted Volumes.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-ask-password-wall.…[0md Requests to Wall Directory Watch.
+[[0;32m  OK  [0m] Stopped target [0;1;39mcryptsetup-pre.target[0m - Local Encrypted Volumes (Pre).
+[[0;32m  OK  [0m] Stopped [0;1;39mclevis-luks-askpass.path[0m -…Requests to Clevis Directory Watch.
+[[0;32m  OK  [0m] Unmounted [0;1;39mrun-yubiOS-efi.mount[0m - /run/yubiOS/efi.
+[[0;1;31mFAILED[0m] Failed unmounting [0;1;39mvar.mount[0m - /var.
+[[0;32m  OK  [0m] Stopped target [0;1;39mlocal-fs-pre.target[0m…Preparation for Local File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mumount.target[0m - Unmount All Filesystems.
+         Stopping [0;1;39mlvm2-monitor.service[0m - Mo…ing dmeventd or progress polling...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-setup-dev…[0mCreate Static Device Nodes in /dev.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-sysusers.service[0m - Create System Users.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-remount-fs.service[0m…mount Root and Kernel File Systems.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-setup-dev…[0mic Device Nodes in /dev gracefully.
+[[0;32m  OK  [0m] Stopped [0;1;39mlvm2-monitor.service[0m - Mon…using dmeventd or progress polling.
+[[0;32m  OK  [0m] Reached target [0;1;39mshutdown.target[0m - System Shutdown.
+[[0;32m  OK  [0m] Reached target [0;1;39mfinal.target[0m - Late Shutdown Services.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-poweroff.service[0m - System Power Off.
+[[0;32m  OK  [0m] Reached target [0;1;39mpoweroff.target[0m - System Power Off.
+]3008;end=15ead0ccd33f42fbb221ba978b95cab8\[  770.593026] reboot: Power down
+
+U-Boot TPL 2027.01-rc2-g607afde682ed (Dec 17 2026 - 20:57:18)
+lpddr4_set_rate: change freq to 400MHz 0, 1
+Channel 0: LPDDR4, 400MHz
+BW=32 Col=10 Bk=8 CS0 Row=16 CS=1 Die BW=16 Size=2048MB
+Channel 1: LPDDR4, 400MHz
+BW=32 Col=10 Bk=8 CS0 Row=16 CS=1 Die BW=16 Size=2048MB
+256B stride
+lpddr4_set_rate: change freq to 800MHz 1, 0
+Trying to boot from BOOTROM
+Returning to boot ROM...
+
+U-Boot SPL 2027.01-rc2-g607afde682ed (Dec 17 2026 - 20:57:18 +0000)
+Trying to boot from MMC2
+## Checking hash(es) for config config-1 ... OK
+## Checking hash(es) for Image atf-1 ... sha256+ OK
+## Checking hash(es) for Image u-boot ... sha256+ OK
+## Checking hash(es) for Image fdt-1 ... sha256+ OK
+## Checking hash(es) for Image atf-2 ... sha256+ OK
+## Checking hash(es) for Image atf-3 ... sha256+ OK
+## Checking hash(es) for Image atf-4 ... sha256+ OK
+load_simple_fit: Skip load 'atf-5': image size is 0!
+## Checking hash(es) for Image tee-1 ... sha256+ OK
+## Checking hash(es) for Image tee-2 ... sha256+ OK
+NOTICE:  BL31: v2.15.0(release):yubiOS-7fbdfa20cf7bdc3ab5aba6ca3182ac3d63c8d76f
+NOTICE:  BL31: Built : 2026-12-17 20:57:18 UTC
+
+
+U-Boot 2027.01-rc2-g607afde682ed (Dec 17 2026 - 20:57:18 +0000)
+
+SoC: Rockchip rk3399
+Reset cause: POR
+Model: Pine64 RockPro64 v2.1
+DRAM:  4 GiB (total 3.9 GiB)
+PMIC:  RK808 
+Core:  325 devices, 37 uclasses, devicetree: separate
+MMC:   mmc@fe310000: 3, mmc@fe320000: 1, mmc@fe330000: 0
+Loading Environment from SPIFlash...SF:    Detected gd25q128 with page size 256 Bytes, erase size 4 KiB, total 16 MiB
+*** Warning - bad CRC, using default environment
+
+In:    serial,usbkbd
+Out:   serial,vidconsole
+Err:   serial,vidconsole
+Model: Pine64 RockPro64 v2.1
+Net:   eth0: ethernet@fe300000
+[?25h
+[2KHit any key to stop autoboot: 1[2KHit any key to stop autoboot: 0
+YUBIOS_TPM_OK
+YUBIOS_ESP mmc 1:1
+7[r[999;999H[6n8Card did not respond to voltage select! : -110
+Booting: Label: yubiOS Device path: /HD(1,GPT,0d6f52cb-b1ec-4cf6-a10f-8a4b927a4780,0x8000,0x100000)/\EFI\BOOT\BOOTAA64.EFI
+P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J[0;1;39mBooting initrd of [0m[0;38;2;60;110;180mFedora Linux 45 (Forty Five) dracut-111-5.fc45 (Initramfs)[0m[0;1;39m.[0m
+]3008;start=c6a9cbb1bb644afd98ca61dd4989d07c;user=root;hostname=fedora;machineid=42b061983b7f4fa88abc306f3ca87602;bootid=55c10298e840412aaf074d73c6c7821a;pid=1;pidfdid=1;comm=systemd;type=boot\[[0;32m  OK  [0m] Started [0;1;39mclevis-luks-askpass.path[0m - Forward Password Requests to Clevis Directory Watch.
+         Expecting device [0;1;39mdev-disk-by\x2dlabel-yubiOS\x2droot.device[0m - /dev/disk/by-label/yubiOS-root...
+         Expecting device [0;1;39mdev-tpm0.device[0m - /dev/tpm0...
+         Expecting device [0;1;39mdev-tpmrm0.device[0m - /dev/tpmrm0...
+[[0;32m  OK  [0m] Reached target [0;1;39minitrd-usr-fs.target[0m - Initrd /usr File System.
+[[0;32m  OK  [0m] Reached target [0;1;39mslices.target[0m - Slice Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mswap.target[0m - Swaps.
+[[0;32m  OK  [0m] Reached target [0;1;39mtimers.target[0m - Timer Units.
+[[0;32m  OK  [0m] Listening on [0;1;39mdbus.socket[0m - D-Bus System Message Bus Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald-dev-log.socket[0m - Journal Socket (/dev/log).
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald.socket[0m - Journal Sockets.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-kernel.socket[0m - udev Kernel Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-varlink.socket[0m - udev Varlink Socket.
+[[0;32m  OK  [0m] Reached target [0;1;39msockets.target[0m - Socket Units.
+         Starting [0;1;39mkmod-static-nodes.service[0m - Create List of Static Device Nodes...
+         Starting [0;1;39msystemd-journald.service[0m - Journal Service...
+         Starting [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules...
+         Starting [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup...
+[[0;32m  OK  [0m] Finished [0;1;39mkmod-static-nodes.service[0m - Create List of Static Device Nodes.
+         Starting [0;1;39msystemd-tmpfiles-setup-dev-early.service[0m - Create Static Device Nodes in /dev gracefully...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-dev-early.service[0m - Create Static Device Nodes in /dev gracefully.
+         Starting [0;1;39msystemd-tmpfiles-setup-dev.service[0m - Create Static Device Nodes in /dev...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-journald.service[0m - Journal Service.
+         Starting [0;1;39msystemd-tmpfiles-setup.service[0m - Create System Files and Directories...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-dev.service[0m - Create Static Device Nodes in /dev.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs-pre.target[0m - Preparation for Local File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs.target[0m - Local File Systems.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup.service[0m - Create System Files and Directories.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup.
+         Starting [0;1;39mdracut-cmdline.service[0m - dracut cmdline hook...
+         Starting [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+[[0;32m  OK  [0m] Finished [0;1;39mdracut-cmdline.service[0m - dracut cmdline hook.
+         Starting [0;1;39mdracut-pre-udev.service[0m - dracut pre-udev hook...
+[[0;32m  OK  [0m] Finished [0;1;39mdracut-pre-udev.service[0m - dracut pre-udev hook.
+         Starting [0;1;39msystemd-udevd.service[0m - Rule-based Manager for Device Events and Files...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-udevd.service[0m - Rule-based Manager for Device Events and Files.
+         Starting [0;1;39mdracut-pre-trigger.service[0m - dracut pre-trigger hook...
+[[0;32m  OK  [0m] Found device [0;1;39mdev-tpmrm0.device[0m - /dev/tpmrm0.
+[[0;32m  OK  [0m] Found device [0;1;39mdev-tpm0.device[0m - /dev/tpm0.
+[[0;32m  OK  [0m] Reached target [0;1;39mtpm2.target[0m - Trusted Platform Module.
+         Starting [0;1;39msystemd-pcrphase-initrd.service[0m - TPM PCR Barrier (initrd)...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-pcrphase-initrd.service[0m - TPM PCR Barrier (initrd).
+[[0;32m  OK  [0m] Reached target [0;1;39mcryptsetup-pre.target[0m - Local Encrypted Volumes (Pre).
+[[0;32m  OK  [0m] Finished [0;1;39mdracut-pre-trigger.service[0m - dracut pre-trigger hook.
+         Starting [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices...
+[[0m[0;31m*     [0m] (1 of 2) Job systemd-udev-trigger.service/start running (5s / no limit)
+M[K[[0;32m  OK  [0m] Created slice [0;1;39msystem-modprobe.slice[0m - Slice /system/modprobe.
+[K         Mounting [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System...
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices.
+[[0;32m  OK  [0m] Reached target [0;1;39mnetwork.target[0m - Network.
+         Starting [0;1;39mdracut-initqueue.service[0m - dracut initqueue hook...
+         Starting [0;1;39mplymouth-start.service[0m - Show Plymouth Boot Screen...
+[[0;32m  OK  [0m] Started [0;1;39mplymouth-start.service[0m - Show Plymouth Boot Screen.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-plymouth.path[0m - Forward Password Requests to Plymouth Directory Watch.
+[[0;32m  OK  [0m] Reached target [0;1;39mcryptsetup.target[0m - Local Encrypted Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mpaths.target[0m - Path Units.
+[[0;32m  OK  [0m] Reached target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Reached target [0;1;39mbasic.target[0m - Basic System.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup.
+         Stopping [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup...
+         Starting [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup.
+         Starting [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup.
+[[0;32m  OK  [0m] Found device [0;1;39mdev-disk-by\x2dlabel-yubiOS\x2droot.device[0m - /dev/disk/by-label/yubiOS-root.
+[[0;32m  OK  [0m] Reached target [0;1;39minitrd-root-device.target[0m - Initrd Root Device.
+[0;31mrockchip-pcie f8000000.pcie: PCIe link training gen1 timeout![0m
+[0;31mrockchip-pcie f8000000.pcie: probe with driver rockchip-pcie failed with error -110[0m
+[[0;32m  OK  [0m] Finished [0;1;39mdracut-initqueue.service[0m - dracut initqueue hook.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs-pre.target[0m - Preparation for Remote File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-cryptsetup.target[0m - Remote Encrypted Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs.target[0m - Remote File Systems.
+         Starting [0;1;39mdracut-pre-mount.service[0m - dracut pre-mount hook...
+[[0;32m  OK  [0m] Finished [0;1;39mdracut-pre-mount.service[0m - dracut pre-mount hook.
+         Starting [0;1;39msystemd-fsck-root.service[0m - File System Check on /dev/disk/by-label/yubiOS-root...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-fsck-root.service[0m - File System Check on /dev/disk/by-label/yubiOS-root.
+         Mounting [0;1;39msysroot.mount[0m - /sysroot...
+[[0;32m  OK  [0m] Mounted [0;1;39msysroot.mount[0m - /sysroot.
+         Starting [0;1;39mbootc-root-setup.service[0m - bootc setup root...
+[[0;32m  OK  [0m] Finished [0;1;39mbootc-root-setup.service[0m - bootc setup root.
+[[0;32m  OK  [0m] Reached target [0;1;39minitrd-root-fs.target[0m - Initrd Root File System.
+         Starting [0;1;39minitrd-parse-etc.service[0m - Mountpoints Configured in the Real Root...
+[[0;32m  OK  [0m] Finished [0;1;39minitrd-parse-etc.service[0m - Mountpoints Configured in the Real Root.
+[[0;32m  OK  [0m] Reached target [0;1;39minitrd-fs.target[0m - Initrd File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39minitrd.target[0m - Initrd Default Target.
+         Starting [0;1;39mdracut-mount.service[0m - dracut mount hook...
+[[0;32m  OK  [0m] Finished [0;1;39mdracut-mount.service[0m - dracut mount hook.
+         Starting [0;1;39mdracut-pre-pivot.service[0m - dracut pre-pivot and cleanup hook...
+[[0;32m  OK  [0m] Finished [0;1;39mdracut-pre-pivot.service[0m - dracut pre-pivot and cleanup hook.
+         Starting [0;1;39minitrd-cleanup.service[0m - Cleaning Up and Shutting Down Daemons...
+[[0;32m  OK  [0m] Stopped target [0;1;39mnetwork.target[0m - Network.
+[[0;32m  OK  [0m] Stopped target [0;1;39mremote-cryptsetup.target[0m - Remote Encrypted Volumes.
+[[0;32m  OK  [0m] Stopped target [0;1;39mtimers.target[0m - Timer Units.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut-pre-pivot.service[0m - dracut pre-pivot and cleanup hook.
+[[0;32m  OK  [0m] Stopped target [0;1;39minitrd.target[0m - Initrd Default Target.
+[[0;32m  OK  [0m] Stopped target [0;1;39mbasic.target[0m - Basic System.
+[[0;32m  OK  [0m] Stopped target [0;1;39minitrd-root-device.target[0m - Initrd Root Device.
+[[0;32m  OK  [0m] Stopped target [0;1;39minitrd-usr-fs.target[0m - Initrd /usr File System.
+[[0;32m  OK  [0m] Stopped target [0;1;39mpaths.target[0m - Path Units.
+[[0;32m  OK  [0m] Stopped target [0;1;39mremote-fs.target[0m - Remote File Systems.
+[[0;32m  OK  [0m] Stopped target [0;1;39mremote-fs-pre.target[0m - Preparation for Remote File Systems.
+[[0;32m  OK  [0m] Stopped target [0;1;39mslices.target[0m - Slice Units.
+[[0;32m  OK  [0m] Stopped target [0;1;39msockets.target[0m - Socket Units.
+[[0;32m  OK  [0m] Stopped target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Stopped target [0;1;39mlocal-fs.target[0m - Local File Systems.
+[[0;32m  OK  [0m] Stopped target [0;1;39mlocal-fs-pre.target[0m - Preparation for Local File Systems.
+[[0;32m  OK  [0m] Stopped target [0;1;39mswap.target[0m - Swaps.
+[[0;32m  OK  [0m] Closed [0;1;39mdbus.socket[0m - D-Bus System Message Bus Socket.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut-mount.service[0m - dracut mount hook.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut-pre-mount.service[0m - dracut pre-mount hook.
+[[0;32m  OK  [0m] Stopped target [0;1;39mcryptsetup.target[0m - Local Encrypted Volumes.
+[[0;32m  OK  [0m] Stopped target [0;1;39mcryptsetup-pre.target[0m - Local Encrypted Volumes (Pre).
+[[0;32m  OK  [0m] Stopped [0;1;39mclevis-luks-askpass.path[0m - Forward Password Requests to Clevis Directory Watch.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut-initqueue.service[0m - dracut initqueue hook.
+         Starting [0;1;39mplymouth-switch-root.service[0m - Plymouth switch root service...
+         Stopping [0;1;39msystemd-pcrphase-initrd.service[0m - TPM PCR Barrier (initrd)...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-setup.service[0m - Create System Files and Directories.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut-pre-trigger.service[0m - dracut pre-trigger hook.
+         Stopping [0;1;39msystemd-udevd.service[0m - Rule-based Manager for Device Events and Files...
+[[0;32m  OK  [0m] Finished [0;1;39minitrd-cleanup.service[0m - Cleaning Up and Shutting Down Daemons.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-udevd.service[0m - Rule-based Manager for Device Events and Files.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-pcrphase-initrd.service[0m - TPM PCR Barrier (initrd).
+[[0;32m  OK  [0m] Stopped target [0;1;39mtpm2.target[0m - Trusted Platform Module.
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-udevd-varlink.socket[0m - udev Varlink Socket.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut-pre-udev.service[0m - dracut pre-udev hook.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut-cmdline.service[0m - dracut cmdline hook.
+         Starting [0;1;39minitrd-udevadm-cleanup-db.service[0m - Cleanup udev Database...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-setup-dev.service[0m - Create Static Device Nodes in /dev.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-setup-dev-early.service[0m - Create Static Device Nodes in /dev gracefully.
+[[0;32m  OK  [0m] Stopped [0;1;39mkmod-static-nodes.service[0m - Create List of Static Device Nodes.
+[[0;32m  OK  [0m] Finished [0;1;39minitrd-udevadm-cleanup-db.service[0m - Cleanup udev Database.
+[[0;32m  OK  [0m] Reached target [0;1;39minitrd-switch-root.target[0m - Switch Root.
+[[0;32m  OK  [0m] Finished [0;1;39mplymouth-switch-root.service[0m - Plymouth switch root service.
+         Starting [0;1;39minitrd-switch-root.service[0m - Switch Root...
+P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J
+[0;1;39mWelcome to [0m[0;38;2;60;110;180mFedora Linux 45 (Forty Five)[0m[0;1;39m![0m
+
+]3008;start=88df925b55d4403a807c6855bf6a476b;user=root;hostname=yubios-be10818c;machineid=be10818c8e2f469b83bed29a1dd23168;bootid=55c10298e840412aaf074d73c6c7821a;pid=1;pidfdid=1;comm=systemd;type=boot\[[0;32m  OK  [0m] Stopped [0;1;39minitrd-switch-root.service[0m - Switch Root.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-kmsconvt.slice[0m - Slice /system/kmsconvt.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-serial\x2dget…slice[0m - Slice /system/serial-getty.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-sshd\x2dkeygen.slice[0m - Slice /system/sshd-keygen.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-systemd\x2dcr…[0mcrypted Volume Units Service Slice.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-systemd\x2dfs…slice[0m - Slice /system/systemd-fsck.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-systemd\x2dzr…[0m- Slice /system/systemd-zram-setup.
+[[0;32m  OK  [0m] Created slice [0;1;39muser.slice[0m - User and Session Slice.
+[[0;32m  OK  [0m] Started [0;1;39mclevis-luks-askpass.path[0m -…Requests to Clevis Directory Watch.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-wall.…[0md Requests to Wall Directory Watch.
+[[0;32m  OK  [0m] Set up automount [0;1;39mproc-sys-fs-binfm…[0mormats File System Automount Point.
+         Expecting device [0;1;39mdev-disk-by\x2ddi…e[0m - /dev/disk/by-diskseq/4-part1...
+         Expecting device [0;1;39mdev-disk-by\x2duu…[0me326-c2f3-485f-a78b-048a2a9966c9...
+         Expecting device [0;1;39mdev-ttyS2.device[0m - /dev/ttyS2...
+         Expecting device [0;1;39mdev-zram0.device[0m - /dev/zram0...
+[[0;32m  OK  [0m] Reached target [0;1;39mclonesetup.target[0m - Local dm-clone Devices.
+[[0;32m  OK  [0m] Reached target [0;1;39mimports.target[0m - Image Downloads.
+[[0;32m  OK  [0m] Stopped target [0;1;39minitrd-switch-root.target[0m - Switch Root.
+[[0;32m  OK  [0m] Stopped target [0;1;39minitrd-fs.target[0m - Initrd File Systems.
+[[0;32m  OK  [0m] Stopped target [0;1;39minitrd-root-fs.target[0m - Initrd Root File System.
+[[0;32m  OK  [0m] Reached target [0;1;39mintegritysetup.targ…[0m Local Integrity Protected Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mslices.target[0m - Slice Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mveritysetup.target[0m - Local Verity Protected Volumes.
+[[0;32m  OK  [0m] Listening on [0;1;39mdm-event.socket[0m - Device-mapper event daemon FIFOs.
+[[0;32m  OK  [0m] Listening on [0;1;39mlvm2-lvmpolld.socket[0m - LVM2 poll daemon socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-ask-password.…[0m User Interactively for a Password.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-coredump.socket[0m - Process Core Dump Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-creds.socket[0m - Credential Encryption/Decryption.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-cryptenroll.s…[0mcryption Enrollment Service Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-factory-reset.socket[0m - Factory Reset Management.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-hostnamed.socket[0m - Hostname Service Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald-audit.socket[0m - Journal Audit Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-mute-console.…[0mnsole Output Muting Service Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-oomd.socket[0m -… Out-Of-Memory (OOM) Killer Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-pcrextend.socket[0m - TPM PCR Measurements.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-pcrlock.socket[0m - Make TPM PCR Policy.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-repart.socket[0m…Disk Repartitioning Service Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-report-basic.…[0mReport System Basic Metrics Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-report-cgroup…ket[0m - CGroup Report Varlink Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-report-files.…cket[0m - Report Files Metrics Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-report-sign-p…[0migning Socket (Local Software Key).
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-report-sign-t…ket[0m - Report Signing Socket (TPM2).
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-report.socket[0m - System Report Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-resolved-moni…t[0m - Resolve Monitor Varlink Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-resolved-varl…t[0m - Resolve Service Varlink Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-storage-block…[0mock Device Backed Storage Provider.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-storage-fs.so…[0mile System Backed Storage Provider.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-sysinstall.socket[0m - System Install Tool.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-sysupdate-not…[0m Policy on Completed System Update.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-sysupdate.socket[0m - System Updates.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-varlink.socket[0m - udev Varlink Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-userdbd.socket[0m - User Database Manager Socket.
+         Mounting [0;1;39mdev-hugepages.mount[0m - Huge Pages File System...
+         Mounting [0;1;39mdev-mqueue.mount[0m - POSIX Message Queue File System...
+         Mounting [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System...
+         Mounting [0;1;39msys-kernel-tracing.mount[0m - Kernel Trace File System...
+[[0;32m  OK  [0m] Stopped [0;1;39mbootc-root-setup.service[0m - bootc setup root.
+         Starting [0;1;39mkmod-static-nodes.service[0m…eate List of Static Device Nodes...
+         Starting [0;1;39mlvm2-monitor.service[0m - Mo…ing dmeventd or progress polling...
+         Mounting [0;1;39msys-fs-fuse-connections.mount[0m - FUSE Control File System...
+[[0;32m  OK  [0m] Stopped [0;1;39mplymouth-switch-root.service[0m - Plymouth switch root service.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-fsck-root.service[0m - File System Check on Root Device.
+         Starting [0;1;39msystemd-journald.service[0m - Journal Service...
+         Starting [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules...
+         Starting [0;1;39msystemd-network-generator…[0mk Units from Kernel Command Line...
+         Starting [0;1;39msystemd-pcrmachine.servic…[0m- TPM PCR Machine ID Measurement...
+         Starting [0;1;39msystemd-remount-fs.servic…[0munt Root and Kernel File Systems...
+         Starting [0;1;39msystemd-tpm2-setup-early.service[0m - Early TPM SRK Setup...
+         Starting [0;1;39msystemd-udev-load-credent…[0mLoad udev Rules from Credentials...
+         Starting [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices...
+[[0;32m  OK  [0m] Mounted [0;1;39mdev-hugepages.mount[0m - Huge Pages File System.
+[[0;32m  OK  [0m] Mounted [0;1;39mdev-mqueue.mount[0m - POSIX Message Queue File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-tracing.mount[0m - Kernel Trace File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-fs-fuse-connections.mount[0m - FUSE Control File System.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-network-generator…[0mork Units from Kernel Command Line.
+[[0;32m  OK  [0m] Reached target [0;1;39mnetwork-pre.target[0m - Preparation for Network.
+[[0;32m  OK  [0m] Finished [0;1;39mkmod-static-nodes.service[0m…Create List of Static Device Nodes.
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0m Device Nodes in /dev gracefully...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-remount-fs.servic…[0mmount Root and Kernel File Systems.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-load-credent…[0m- Load udev Rules from Credentials.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-pcrmachine.service[0m - TPM PCR Machine ID Measurement.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-journald.service[0m - Journal Service.
+         Starting [0;1;39msystemd-journal-flush.ser…[0msh Journal to Persistent Storage...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tpm2-setup-early.service[0m - Early TPM SRK Setup.
+[[0;32m  OK  [0m] Reached target [0;1;39mcryptsetup-pre.target[0m - Local Encrypted Volumes (Pre).
+         Starting [0;1;39msystemd-pcrproduct.servic…[0mTPM NvPCR Product ID Measurement...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules.
+         Starting [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-pcrproduct.servic…[0m- TPM NvPCR Product ID Measurement.
+[[0;32m  OK  [0m] Finished [0;1;39mlvm2-monitor.service[0m - Mo…using dmeventd or progress polling.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mic Device Nodes in /dev gracefully.
+         Starting [0;1;39mbootc-sysusers-shadow-syn…[0m/gshadow before systemd-sysusers...
+[[0;32m  OK  [0m] Finished [0;1;39mbootc-sysusers-shadow-syn…[0mtc/gshadow before systemd-sysusers.
+         Starting [0;1;39msystemd-journalctl-metric…[0m - Journal Metrics Report Socket...
+         Starting [0;1;39msystemd-journalctl.socket[0m - Journal Log Access Socket...
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0meate Static Device Nodes in /dev...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-flush.ser…[0mlush Journal to Persistent Storage.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journalctl-me…et[0m - Journal Metrics Report Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journalctl.socket[0m - Journal Log Access Socket.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mCreate Static Device Nodes in /dev.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs-pre.target[0m…Preparation for Local File Systems.
+         Starting [0;1;39msystemd-udevd.service[0m - R…ager for Device Events and Files...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices.
+         Starting [0;1;39msystemd-userdbd.service[0m - User Database Manager...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-userdbd.service[0m - User Database Manager.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-udevd.service[0m - Ru…anager for Device Events and Files.
+[[0;32m  OK  [0m] Found device [0;1;39mdev-zram0.device[0m - /dev/zram0.
+         Starting [0;1;39msystemd-zram-setup@zram0.…vice[0m - Create swap on /dev/zram0...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-zram-setup@zram0.service[0m - Create swap on /dev/zram0.
+         Activating swap [0;1;39mdev-zram0.swap[0m - Compressed Swap on /dev/zram0...
+[[0;32m  OK  [0m] Activated swap [0;1;39mdev-zram0.swap[0m - Compressed Swap on /dev/zram0.
+[[0;32m  OK  [0m] Reached target [0;1;39mswap.target[0m - Swaps.
+         Mounting [0;1;39mtmp.mount[0m - Temporary Directory /tmp...
+         Starting [0;1;39msystemd-oomd.service[0m - Us…space Out-Of-Memory (OOM) Killer...
+[[0;32m  OK  [0m] Mounted [0;1;39mtmp.mount[0m - Temporary Directory /tmp.
+[[0;32m  OK  [0m] Found device [0;1;39mdev-tpmrm0.device[0m - /dev/tpmrm0.
+         Expecting device [0;1;39mdev-tpm0.device[0m - /dev/tpm0...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-oomd.service[0m - Userspace Out-Of-Memory (OOM) Killer.
+[[0;32m  OK  [0m] Reached target [0;1;39msmartcard.target[0m - Smart Card.
+         Starting [0;1;39msystemd-cryptsetup@crypt.…e[0m - Cryptography Setup for crypt...
+         Starting [0;1;39msystemd-fsck@dev-disk-by\…[0m on /dev/disk/by-diskseq/4-part1...
+
+Please enter LUKS2 token PIN::[0;31mBluetooth: hci0: command 0xfc18 tx timeout[0m
+[0;31mBluetooth: hci0: BCM: failed to write update baudrate (-110)[0m
+[0;31mBluetooth: hci0: Failed to set baudrate[0m
+[0;31mBluetooth: hci0: command 0xfc18 tx timeout[0m
+[0;31mBluetooth: hci0: BCM: Reset failed (-110)[0m
+[2KPlease enter LUKS2 token PIN::*[2KPlease enter LUKS2 token PIN::**[2KPlease enter LUKS2 token PIN::***[2KPlease enter LUKS2 token PIN::****[2KPlease enter LUKS2 token PIN::*****[2KPlease enter LUKS2 token PIN::******[2KPlease enter LUKS2 token PIN::*******[2KPlease enter LUKS2 token PIN::********[2KPlease enter LUKS2 token PIN::*********[2KPlease enter LUKS2 token PIN::**********
+[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job systemd-cryptsetup@crypt.service/start running (6s / no limit)
+Please confirm presence on security token to unlock.
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job systemd-cryptsetup@crypt.service/start running (7s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job systemd-cryptsetup@crypt.service/start running (7s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job systemd-cryptsetup@crypt.service/start running (8s / no limit)
+
+M[K[[0m[0;31m*     [0m] Job systemd-cryptsetup@crypt.service/start running (8s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job systemd-cryptsetup@crypt.service/start running (9s / no limit)
+M[K[[0;32m  OK  [0m] Started [0;1;39mlvm-activate-lvm.service[0m -…ge -aay --autoactivation event lvm.
+[K[[0;32m  OK  [0m] Finished [0;1;39msystemd-cryptsetup@crypt.…ice[0m - Cryptography Setup for crypt.
+[[0;32m  OK  [0m] Reached target [0;1;39mblockdev@dev-mapper…[0m Preparation for /dev/mapper/crypt.
+[[0;32m  OK  [0m] Reached target [0;1;39mcryptsetup.target[0m - Local Encrypted Volumes.
+         Starting [0;1;39myubiOS-lvm-usr-overlay.se…[0mubios-root and yubios-var Mounts...
+[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job yubiOS-lvm-usr-overlay.service/start running (11s / no limit)
+M[K[[0;32m  OK  [0m] Finished [0;1;39myubiOS-lvm-usr-overlay.se…[0m yubios-root and yubios-var Mounts.
+[K[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs.target[0m - Local File Systems.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-bootctl.socke…[0mBoot Loader Control Service Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-sysext.socket[0m… System Extension Image Management.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-sysupdate-not…[0mto-Link on Completed System Update.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-sysupdate-not…[0mRefresh on Completed System Update.
+         Starting [0;1;39mplymouth-read-write.servi…[0mymouth To Write Out Runtime Data...
+         Starting [0;1;39mselinux-autorelabel-mark.…[0mthe need to relabel after reboot...
+         Starting [0;1;39msystemd-binfmt.service[0m - Set Up Additional Binary Formats...
+         Starting [0;1;39msystemd-resolved.service[0m - Network Name Resolution...
+         Starting [0;1;39msystemd-tmpfiles-setup.se…[0mate System Files and Directories...
+         Starting [0;1;39msystemd-userdb-load-crede…[0mr/group Records from Credentials...
+         Starting [0;1;39myubiOS-ostree-composefs-s…[0mdev.github.io/ostree/composefs/)...
+[[0;32m  OK  [0m] Finished [0;1;39mplymouth-read-write.servi…[0mPlymouth To Write Out Runtime Data.
+[[0;32m  OK  [0m] Finished [0;1;39mselinux-autorelabel-mark.…[0mk the need to relabel after reboot.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-userdb-load-crede…[0mser/group Records from Credentials.
+         Mounting [0;1;39mproc-sys-fs-binfmt_misc.m…[0mcutable File Formats File System...
+[[0;32m  OK  [0m] Mounted [0;1;39mproc-sys-fs-binfmt_misc.mo…[0mxecutable File Formats File System.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup.se…[0mreate System Files and Directories.
+         Starting [0;1;39mauditd.service[0m - Security Audit Logging Service...
+         Starting [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed...
+         Starting [0;1;39msystemd-tpm2-setup.service[0m - TPM SRK Setup...
+         Starting [0;1;39myubiOS-no-vfio-purge.serv…[0m/vfio is absent (ADR-031 rule 1)...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-resolved.service[0m - Network Name Resolution.
+[[0;32m  OK  [0m] Reached target [0;1;39mnss-lookup.target[0m - Host and Network Name Lookups.
+         Starting [0;1;39mrpc-statd-notify.service[0m - Notify NFS peers of a restart...
+[[0;32m  OK  [0m] Finished [0;1;39myubiOS-no-vfio-purge.serv…[0mev/vfio is absent (ADR-031 rule 1).
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-binfmt.service[0m - Set Up Additional Binary Formats.
+[[0;32m  OK  [0m] Started [0;1;39mrpc-statd-notify.service[0m - Notify NFS peers of a restart.
+[[0;32m  OK  [0m] Started [0;1;39mauditd.service[0m - Security Audit Logging Service.
+         Starting [0;1;39maudit-rules.service[0m - Load Audit Rules...
+         Starting [0;1;39msystemd-update-utmp.servi…[0mord System Boot/Shutdown in UTMP...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-utmp.servi…[0mecord System Boot/Shutdown in UTMP.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed.
+         Starting [0;1;39msystemd-boot-random-seed.…[0m- Update Boot Loader Random Seed...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tpm2-setup.service[0m - TPM SRK Setup.
+[[0;32m  OK  [0m] Finished [0;1;39maudit-rules.service[0m - Load Audit Rules.
+         Mounting [0;1;39mvar-lib-nfs-rpc_pipefs.mount[0m - RPC Pipe File System...
+[[0;32m  OK  [0m] Mounted [0;1;39mvar-lib-nfs-rpc_pipefs.mount[0m - RPC Pipe File System.
+[[0;32m  OK  [0m] Reached target [0;1;39mrpc_pipefs.target[0m.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-boot-random-seed.…e[0m - Update Boot Loader Random Seed.
+[[0;32m  OK  [0m] Reached target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Started [0;1;39myubiOS-uki-resign.path[0m - W…for UKI updates (ADR-034, OMN-212).
+[[0;32m  OK  [0m] Started [0;1;39mfstrim.timer[0m - Discard unused filesystem blocks once a week.
+[[0;32m  OK  [0m] Started [0;1;39mlogrotate.timer[0m - Daily rotation of log files.
+[[0;32m  OK  [0m] Started [0;1;39mraid-check.timer[0m - Weekly RAID setup health check.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-tmpfiles-clean.tim…[0my Cleanup of Temporary Directories.
+[[0;32m  OK  [0m] Reached target [0;1;39mpaths.target[0m - Path Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mtimers.target[0m - Timer Units.
+[[0;32m  OK  [0m] Listening on [0;1;39mavahi-daemon.socket[0m -…DNS/DNS-SD Stack Activation Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39mdbus.socket[0m - D-Bus System Message Bus Socket.
+         Starting [0;1;39mpcscd.socket[0m - PC/SC Smart Card Daemon Activation Socket...
+[[0;32m  OK  [0m] Listening on [0;1;39msshd-unix-local.socke…[0mtemd-ssh-generator, AF_UNIX Local).
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-logind-varlin…[0mer Login Management Varlink Socket.
+         Starting [0;1;39mdbus-broker.service[0m - D-Bus System Message Bus...
+         Starting [0;1;39msystemd-pcrphase-sysinit.…[0mTPM PCR Barrier (Initialization)...
+[[0;32m  OK  [0m] Listening on [0;1;39mpcscd.socket[0m - PC/SC Smart Card Daemon Activation Socket.
+[[0;32m  OK  [0m] Reached target [0;1;39msockets.target[0m - Socket Units.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-pcrphase-sysinit.…[0m- TPM PCR Barrier (Initialization).
+[[0;32m  OK  [0m] Started [0;1;39mdbus-broker.service[0m - D-Bus System Message Bus.
+[[0;32m  OK  [0m] Reached target [0;1;39mbasic.target[0m - Basic System.
+         Starting [0;1;39mNetworkManager.service[0m - Network Manager...
+         Starting [0;1;39mavahi-daemon.service[0m - Avahi mDNS/DNS-SD Stack...
+         Starting [0;1;39mchronyd.service[0m - NTP client/server...
+         Starting [0;1;39mdracut-shutdown.service[0m -…store /run/initramfs on shutdown...
+[[0;32m  OK  [0m] Started [0;1;39mirqbalance.service[0m - irqbalance daemon.
+[[0;32m  OK  [0m] Started [0;1;39mpcscd.service[0m - PC/SC Smart Card Daemon.
+         Starting [0;1;39mpolkit.service[0m - Authorization Manager...
+         Starting [0;1;39mrtkit-daemon.service[0m - Re…imeKit Scheduling Policy Service...
+[[0;32m  OK  [0m] Reached target [0;1;39msshd-keygen.target[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mnss-user-lookup.target[0m - User and Group Name Lookups.
+         Starting [0;1;39maccounts-daemon.service[0m - Accounts Service...
+         Starting [0;1;39mswitcheroo-control.servic…[0mSwitcheroo Control Proxy service...
+         Starting [0;1;39msystemd-homed.service[0m - Home Area Manager...
+         Starting [0;1;39msystemd-logind.service[0m - User Login Management...
+         Starting [0;1;39mudisks2.service[0m - Disk Manager...
+         Starting [0;1;39mupower.service[0m - Daemon for power management...
+[[0;32m  OK  [0m] Finished [0;1;39mdracut-shutdown.service[0m - Restore /run/initramfs on shutdown.
+[[0;32m  OK  [0m] Started [0;1;39mrtkit-daemon.service[0m - RealtimeKit Scheduling Policy Service.
+[[0;32m  OK  [0m] Started [0;1;39mavahi-daemon.service[0m - Avahi mDNS/DNS-SD Stack.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-homed.service[0m - Home Area Manager.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-homed-activate.service[0m - Home Area Activation.
+[[0;32m  OK  [0m] Started [0;1;39mswitcheroo-control.service[0m - Switcheroo Control Proxy service.
+[[0;32m  OK  [0m] Started [0;1;39malsa-state.service[0m - Manag…und Card State (restore and store).
+[[0;32m  OK  [0m] Reached target [0;1;39msound.target[0m - Sound Card.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-logind.service[0m - User Login Management.
+[[0;32m  OK  [0m] Started [0;1;39mchronyd.service[0m - NTP client/server.
+         Starting [0;1;39msystemd-hostnamed.service[0m - Hostname Service...
+[[0;32m  OK  [0m] Started [0;1;39mpolkit.service[0m - Authorization Manager.
+[[0;32m  OK  [0m] Started [0;1;39maccounts-daemon.service[0m - Accounts Service.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-hostnamed.service[0m - Hostname Service.
+         Starting [0;1;39mNetworkManager-dispatcher…[0manager Script Dispatcher Service...
+[[0;32m  OK  [0m] Started [0;1;39mNetworkManager.service[0m - Network Manager.
+[[0;32m  OK  [0m] Reached target [0;1;39mnetwork.target[0m - Network.
+         Starting [0;1;39mgssproxy.service[0m - GSSAPI Proxy Daemon...
+         Starting [0;1;39msshd.service[0m - OpenSSH server daemon...
+[[0;32m  OK  [0m] Started [0;1;39mudisks2.service[0m - Disk Manager.
+[[0;32m  OK  [0m] Started [0;1;39mNetworkManager-dispatcher.…[0m Manager Script Dispatcher Service.
+[[0;32m  OK  [0m] Started [0;1;39mgssproxy.service[0m - GSSAPI Proxy Daemon.
+[[0;32m  OK  [0m] Reached target [0;1;39mnfs-client.target[0m - NFS client services.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs-pre.targe…[0mreparation for Remote File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-cryptsetup.target[0m - Remote Encrypted Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs.target[0m - Remote File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-integrityset…[0mRemote Integrity Protected Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-veritysetup.…[0m - Remote Verity Protected Volumes.
+         Starting [0;1;39msystemd-pcrphase.service[0m - TPM PCR Barrier (User)...
+[[0;32m  OK  [0m] Started [0;1;39msshd.service[0m - OpenSSH server daemon.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-pcrphase.service[0m - TPM PCR Barrier (User).
+         Starting [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions.
+         Starting [0;1;39msystemd-ask-password-wall…[0morward Password Requests to Wall...
+[[0;32m  OK  [0m] Reached target [0;1;39mgetty-pre.target[0m - Preparation for Logins.
+         Starting [0;1;39mgdm.service[0m - GNOME Display Manager...
+         Starting [0;1;39mplymouth-quit-wait.servic…[0md until boot process finishes up...
+         Starting [0;1;39myubiOS-verify-sb-lockdown…[0mr Secure Boot lockdown (OMN-208)...
+         Stopping [0;1;39msystemd-ask-password-plym…[0mrd Password Requests to Plymouth...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-ask-password-plymo…[0mward Password Requests to Plymouth.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-ask-password-plymo…[0mquests to Plymouth Directory Watch.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-wall.…[0m Forward Password Requests to Wall.
+[   52.910817] verify-sb-lockdown.sh[1667]: [yubiOS] SB_LOCKDOWN_OK context=boot setupmode=0 secureboot=1 pk=owner kek=owner db=owner pk_null_leftovers=0 private_keys=0 replay=rejected:ci_pk_null,owner_pk_stale,unauth_delete notes=ci_pk_null=/usr(inert)
+[   96.050291] boot-health.sh[2628]: [yubiOS] BOOT_HEALTH_OK composefs=c002760c2f8af36b44d4225f1f54bc126442a2fb4bdfb95d2b4a9521faff1942c278f7cc3cbcb76298334be2c67ecb29c34f527ffb1db8a8efd545cc21b0a794 blessed=already
+[   97.773211] rotpk-preflight.sh[2630]: [yubiOS] BETA_HW_PREFLIGHT soc=rk3399 huk=zero-stub-no-rpmb-write sb=1 setupmode=0 tpm=tpm0+tpmrm0 rpmb_devs=mmcblk2rpmb rpmb_counter=key-not-programmed rpmb_policy=refused-zero-huk emmc_status=present counter_backend=rk3399-rpmb counter_state=blocked-zero-stub-huk usr_mount=ro usr_upper=sha256:e3b0c44298fc1c14 audit=1
+[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=56bb3dba5d2c417a91cd42d50ebd8766;user=root;hostname=yubios-be10818c;machineid=be10818c8e2f469b83bed29a1dd23168;bootid=55c10298e840412aaf074d73c6c7821a;pid=2621;pidfdid=20961;comm=(agetty);servicename=serial-getty@ttyS2.service;invocationid=d90530a8fadb4c1493b4b1f578f36666;type=service\P+q6E616D65\
+Fedora Linux 45 (Forty Five)
+Kernel 7.3.9-300.fc45.aarch64 on aarch64 (ttyS2)
+
+yubios-be10818c login: [!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;end=56bb3dba5d2c417a91cd42d50ebd8766\[[0;32m  OK  [0m] Started [0;1;39mplymouth-poweroff.service[0m - Show Plymouth Power Off Screen.
+[[0;32m  OK  [0m] Stopped [0;1;39msession-2.scope[0m - Session 2 of User yubios.
+         Stopping [0;1;39muser@60345.service[0m - User Manager for UID 60345...
+[[0;32m  OK  [0m] Stopped [0;1;39muser@60345.service[0m - User Manager for UID 60345.
+[[0;32m  OK  [0m] Unmounted [0;1;39mvar-home-yubios.mount[0m - /var/home/yubios.
+         Stopping [0;1;39msystemd-oomd.service[0m - Us…space Out-Of-Memory (OOM) Killer...
+         Stopping [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions...
+         Stopping [0;1;39muser-runtime-dir@60345.se…[0muntime Directory /run/user/60345...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-oomd.service[0m - Userspace Out-Of-Memory (OOM) Killer.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions.
+[[0;32m  OK  [0m] Unmounted [0;1;39mrun-user-60345.mount[0m - /run/user/60345.
+[[0;32m  OK  [0m] Stopped [0;1;39muser-runtime-dir@60345.ser…[0m Runtime Directory /run/user/60345.
+[[0;32m  OK  [0m] Removed slice [0;1;39muser-60345.slice[0m - User Slice of UID 60345.
+         Stopping [0;1;39msystemd-homed-activate.service[0m - Home Area Activation...
+         Stopping [0;1;39msystemd-logind.service[0m - User Login Management...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-pcrlogin@60345.ser…[0mement of User Record for UID 60345.
+[[0;32m  OK  [0m] Removed slice [0;1;39msystem-systemd\x2dpc…e[0m - Slice /system/systemd-pcrlogin.
+         Stopping [0;1;39msystemd-pcrphase.service[0m - TPM PCR Barrier (User)...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-logind.service[0m - User Login Management.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-pcrphase.service[0m - TPM PCR Barrier (User).
+[[0;32m  OK  [0m] Stopped target [0;1;39mnss-user-lookup.target[0m - User and Group Name Lookups.
+[[0;32m  OK  [0m] Stopped target [0;1;39mremote-cryptsetup.target[0m - Remote Encrypted Volumes.
+[[0;32m  OK  [0m] Stopped target [0;1;39mremote-fs.target[0m - Remote File Systems.
+[[0;32m  OK  [0m] Stopped target [0;1;39mremote-fs-pre.targe…[0mreparation for Remote File Systems.
+[[0;32m  OK  [0m] Stopped target [0;1;39mnfs-client.target[0m - NFS client services.
+         Stopping [0;1;39mgssproxy.service[0m - GSSAPI Proxy Daemon...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-userdb-load-creden…[0mser/group Records from Credentials.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-homed-activate.service[0m - Home Area Activation.
+         Stopping [0;1;39msystemd-homed.service[0m - Home Area Manager...
+[[0;32m  OK  [0m] Stopped [0;1;39mgssproxy.service[0m - GSSAPI Proxy Daemon.
+[[0;32m  OK  [0m] Stopped target [0;1;39mnetwork.target[0m - Network.
+         Stopping [0;1;39mNetworkManager.service[0m - Network Manager...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-homed.service[0m - Home Area Manager.
+[[0;32m  OK  [0m] Stopped [0;1;39mNetworkManager.service[0m - Network Manager.
+[[0;32m  OK  [0m] Stopped target [0;1;39mbasic.target[0m - Basic System.
+[[0;32m  OK  [0m] Stopped target [0;1;39mnetwork-pre.target[0m - Preparation for Network.
+[[0;32m  OK  [0m] Stopped target [0;1;39mpaths.target[0m - Path Units.
+[[0;32m  OK  [0m] Stopped target [0;1;39mslices.target[0m - Slice Units.
+[[0;32m  OK  [0m] Removed slice [0;1;39muser.slice[0m - User and Session Slice.
+[[0;32m  OK  [0m] Stopped target [0;1;39msockets.target[0m - Socket Units.
+[[0;32m  OK  [0m] Closed [0;1;39mavahi-daemon.socket[0m - Avahi…DNS/DNS-SD Stack Activation Socket.
+[[0;32m  OK  [0m] Closed [0;1;39mpcscd.socket[0m - PC/SC Smart Card Daemon Activation Socket.
+[[0;32m  OK  [0m] Closed [0;1;39msshd-unix-local.socket[0m - Op…temd-ssh-generator, AF_UNIX Local).
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-hostnamed.socket[0m - Hostname Service Socket.
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-logind-varlink.sock…[0mer Login Management Varlink Socket.
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-mute-console.socket[0m…nsole Output Muting Service Socket.
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-oomd.socket[0m - Users… Out-Of-Memory (OOM) Killer Socket.
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-repart.socket[0m - Disk Repartitioning Service Socket.
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-report-cgroup.socket[0m - CGroup Report Varlink Socket.
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-report-files.socket[0m - Report Files Metrics Socket.
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-report-sign-plain.s…[0migning Socket (Local Software Key).
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-report-sign-tpm2.socket[0m - Report Signing Socket (TPM2).
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-sysinstall.socket[0m - System Install Tool.
+         Stopping [0;1;39mdbus-broker.service[0m - D-Bus System Message Bus...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-network-generator.…[0mork Units from Kernel Command Line.
+         Stopping [0;1;39msystemd-pcrphase-sysinit.…[0mTPM PCR Barrier (Initialization)...
+[[0;32m  OK  [0m] Stopped [0;1;39mdbus-broker.service[0m - D-Bus System Message Bus.
+[[0;32m  OK  [0m] Closed [0;1;39mdbus.socket[0m - D-Bus System Message Bus Socket.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-pcrphase-sysinit.s…[0m- TPM PCR Barrier (Initialization).
+[[0;32m  OK  [0m] Stopped target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Stopped target [0;1;39mclonesetup.target[0m - Local dm-clone Devices.
+[[0;32m  OK  [0m] Stopped target [0;1;39mimports.target[0m - Image Downloads.
+[[0;32m  OK  [0m] Stopped target [0;1;39mintegritysetup.targ…[0m Local Integrity Protected Volumes.
+[[0;32m  OK  [0m] Stopped target [0;1;39mveritysetup.target[0m - Local Verity Protected Volumes.
+[[0;32m  OK  [0m] Stopped [0;1;39mselinux-autorelabel-mark.s…[0mk the need to relabel after reboot.
+         Stopping [0;1;39msystemd-binfmt.service[0m - Set Up Additional Binary Formats...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-boot-random-seed.s…e[0m - Update Boot Loader Random Seed.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-pcrmachine.service[0m - TPM PCR Machine ID Measurement.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-pcrproduct.service[0m - TPM NvPCR Product ID Measurement.
+         Stopping [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed...
+         Stopping [0;1;39msystemd-resolved.service[0m - Network Name Resolution...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tpm2-setup.service[0m - TPM SRK Setup.
+         Stopping [0;1;39msystemd-update-utmp.servi…[0mord System Boot/Shutdown in UTMP...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-resolved.service[0m - Network Name Resolution.
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-resolved-monitor.so…t[0m - Resolve Monitor Varlink Socket.
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-resolved-varlink.so…t[0m - Resolve Service Varlink Socket.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-coredump.socket[0m - Process Core Dump Socket.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-binfmt.service[0m - Set Up Additional Binary Formats.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-update-utmp.servic…[0mecord System Boot/Shutdown in UTMP.
+[[0;32m  OK  [0m] Unset automount [0;1;39mproc-sys-fs-binfmt…[0mormats File System Automount Point.
+         Stopping [0;1;39mauditd.service[0m - Security Audit Logging Service...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed.
+[[0;32m  OK  [0m] Stopped [0;1;39mauditd.service[0m - Security Audit Logging Service.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-setup.ser…[0mreate System Files and Directories.
+[[0;32m  OK  [0m] Stopped target [0;1;39mlocal-fs.target[0m - Local File Systems.
+         Unmounting [0;1;39mboot-EFI.mount[0m - /boot/EFI...
+         Unmounting [0;1;39mrun-yubiOS-ab-usr\x2da.mount[0m - /run/yubiOS/ab/usr-a...
+         Unmounting [0;1;39mrun-yubiOS-ab-usr\x2db.mount[0m - /run/yubiOS/ab/usr-b...
+         Unmounting [0;1;39mrun-yubiOS-efi.mount[0m - /run/yubiOS/efi...
+         Unmounting [0;1;39mrun-yubiOS-var\x2dbulk.mount[0m - /run/yubiOS/var-bulk...
+         Unmounting [0;1;39msysroot.mount[0m - /sysroot...
+         Unmounting [0;1;39mtmp.mount[0m - Temporary Directory /tmp...
+         Unmounting [0;1;39mvar-home.mount[0m - /var/home...
+         Unmounting [0;1;39mvar-lib-containers.mount[0m - /var/lib/containers...
+         Unmounting [0;1;39mvar-lib-yubiOS-oci.mount[0m - /var/lib/yubiOS/oci...
+         Stopping [0;1;39myubiOS-lvm-usr-overlay.se…[0mubios-root and yubios-var Mounts...
+[[0;32m  OK  [0m] Unmounted [0;1;39mboot-EFI.mount[0m - /boot/EFI.
+[[0;32m  OK  [0m] Unmounted [0;1;39mrun-yubiOS-ab-usr\x2da.mount[0m - /run/yubiOS/ab/usr-a.
+[[0;32m  OK  [0m] Unmounted [0;1;39mrun-yubiOS-ab-usr\x2db.mount[0m - /run/yubiOS/ab/usr-b.
+[[0;32m  OK  [0m] Unmounted [0;1;39mrun-yubiOS-efi.mount[0m - /run/yubiOS/efi.
+[[0;32m  OK  [0m] Unmounted [0;1;39mrun-yubiOS-var\x2dbulk.mount[0m - /run/yubiOS/var-bulk.
+[[0;32m  OK  [0m] Unmounted [0;1;39msysroot.mount[0m - /sysroot.
+[[0;32m  OK  [0m] Unmounted [0;1;39mtmp.mount[0m - Temporary Directory /tmp.
+[[0;32m  OK  [0m] Unmounted [0;1;39mvar-home.mount[0m - /var/home.
+[[0;32m  OK  [0m] Unmounted [0;1;39mvar-lib-containers.mount[0m - /var/lib/containers.
+[[0;32m  OK  [0m] Unmounted [0;1;39mvar-lib-yubiOS-oci.mount[0m - /var/lib/yubiOS/oci.
+[[0;32m  OK  [0m] Stopped target [0;1;39mswap.target[0m - Swaps.
+         Deactivating swap [0;1;39mdev-disk-by\x2dd…-5.swap[0m - /dev/disk/by-diskseq/5...
+         Unmounting [0;1;39mboot.mount[0m - EFI System Partition Automount...
+         Unmounting [0;1;39mvar.mount[0m - /var...
+[[0;32m  OK  [0m] Unmounted [0;1;39mboot.mount[0m - EFI System Partition Automount.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-fsck@dev-disk-by\x…[0mck on /dev/disk/by-diskseq/4-part1.
+[[0;32m  OK  [0m] Removed slice [0;1;39msystem-systemd\x2dfs…slice[0m - Slice /system/systemd-fsck.
+[[0;32m  OK  [0m] Deactivated swap [0;1;39mdev-disk-by\x2duu…[0m793691-f132-4245-9bc8-8aa8e08a7f0a.
+[[0;32m  OK  [0m] Deactivated swap [0;1;39mdev-disk-by\x2dla…m0.swap[0m - /dev/disk/by-label/zram0.
+[[0;32m  OK  [0m] Deactivated swap [0;1;39mdev-disk-by\x2ddi…eq-5.swap[0m - /dev/disk/by-diskseq/5.
+[[0;32m  OK  [0m] Deactivated swap [0;1;39mdev-zram0.swap[0m - Compressed Swap on /dev/zram0.
+[[0;1;31mFAILED[0m] Failed unmounting [0;1;39mvar.mount[0m - /var.
+[[0;32m  OK  [0m] Stopped target [0;1;39mlocal-fs-pre.target[0m…Preparation for Local File Systems.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-remount-fs.service[0m…mount Root and Kernel File Systems.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-setup-dev…[0mCreate Static Device Nodes in /dev.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-setup-dev…[0mic Device Nodes in /dev gracefully.
+         Stopping [0;1;39msystemd-zram-setup@zram0.…vice[0m - Create swap on /dev/zram0...
+[[0;32m  OK  [0m] Stopped [0;1;39myubiOS-lvm-usr-overlay.ser…[0m yubios-root and yubios-var Mounts.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-zram-setup@zram0.service[0m - Create swap on /dev/zram0.
+[[0;32m  OK  [0m] Removed slice [0;1;39msystem-systemd\x2dzr…[0m- Slice /system/systemd-zram-setup.
+[[0;32m  OK  [0m] Stopped target [0;1;39mcryptsetup.target[0m - Local Encrypted Volumes.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-ask-password-wall.…[0md Requests to Wall Directory Watch.
+         Stopping [0;1;39mlvm2-monitor.service[0m - Mo…ing dmeventd or progress polling...
+         Stopping [0;1;39msystemd-cryptsetup@crypt.…e[0m - Cryptography Setup for crypt...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-cryptsetup@crypt.s…ice[0m - Cryptography Setup for crypt.
+[[0;32m  OK  [0m] Stopped target [0;1;39mcryptsetup-pre.target[0m - Local Encrypted Volumes (Pre).
+[[0;32m  OK  [0m] Stopped [0;1;39mclevis-luks-askpass.path[0m -…Requests to Clevis Directory Watch.
+[[0;32m  OK  [0m] Reached target [0;1;39mumount.target[0m - Unmount All Filesystems.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tpm2-setup-early.service[0m - Early TPM SRK Setup.
+[[0;32m  OK  [0m] Stopped target [0;1;39mtpm2.target[0m - Trusted Platform Module.
+[[0;32m  OK  [0m] Stopped [0;1;39mlvm2-monitor.service[0m - Mon…using dmeventd or progress polling.
+[[0;32m  OK  [0m] Reached target [0;1;39mshutdown.target[0m - System Shutdown.
+[[0;32m  OK  [0m] Reached target [0;1;39mfinal.target[0m - Late Shutdown Services.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-poweroff.service[0m - System Power Off.
+[[0;32m  OK  [0m] Reached target [0;1;39mpoweroff.target[0m - System Power Off.
+]3008;end=88df925b55d4403a807c6855bf6a476b\[  209.654469] reboot: Power down
