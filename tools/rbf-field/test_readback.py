@@ -126,3 +126,16 @@ class Readback(unittest.TestCase):
             self.assertEqual(a["full"]["balanced"]["correct"], 6)
             self.assertEqual(len(logs["one"]["balanced"]), 8)
             self.assertEqual(a["one"]["allRows"]["correct"], 6)
+
+    def test_positive_contrast_can_collapse(self):
+        from readback_contrast import describe, details
+
+        keys = np.zeros((1, 2, 2, 2))
+        keys[0, 0, :, :] = [1, 0]
+        keys[0, 1, :, :] = [-1, 0]
+        y = np.array([[[0.8, 0.6], [0.6, 0.8]]])
+        m, p, c = details(y, keys)
+        np.testing.assert_allclose(m, p)
+        self.assertGreater(c[0], 0)
+        self.assertEqual(describe(m)["collapsePositive"], 1)
+        self.assertEqual(describe(m)["complete"], 0)

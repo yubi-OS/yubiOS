@@ -8,6 +8,7 @@ from zipfile import ZipFile
 from q48_data import digest
 from q48_model import load
 from readback_audit import audit
+from readback_contrast import fresh
 from readback_data import D, N, generate
 from readback_freeze import run
 
@@ -32,6 +33,8 @@ def replay(path):
             assert digest(root / f"{i}.f32") == lock["vectors"][str(i)]
         assert run(root) == lock
         assert audit(root) == load(D / "results.json")
+        report = load(D / "contrast.json")
+        assert fresh(root) == {key: report[key] for key in ("fresh", "sparse")}
         for key in ("plans", "receipts", "blocks"):
             assert z.read(key + ".json") == (root / (key + ".json")).read_bytes()
         print(
