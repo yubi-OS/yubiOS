@@ -21,6 +21,16 @@ on:
           - pinetab2-rk3566
           - rockpro64-rk3399
           - x86_64-uefi
+      amd64_on_rock1:
+        description: 'For x86_64-uefi, use ARM64 rock1 with verified AMD64 emulation instead of native X64/KVM'
+        required: true
+        default: true
+        type: boolean
+      preflight_only:
+        description: 'AMD64-on-rock1 only: verify target image and bootc without any removable-media writes'
+        required: true
+        default: false
+        type: boolean
       sd_device:
         description: 'Removable target block device on runner host (default /dev/mmcblk1; guarded against /, /boot, /mnt/extended, mmcblk0, nvme0n1)'
         required: true
@@ -59,17 +69,28 @@ permissions:
 jobs:
   flash-device-e2e:
     name: Flash Media & Verify (${{ inputs.board }} / SIGNKEY=${{ inputs.SIGNKEY }})
-    runs-on: ${{ (inputs.board == 'x86_64-uefi' || inputs.board == 'amd64-uefi') && fromJSON('["self-hosted", "Linux", "X64", "KVM"]') || fromJSON('["self-hosted", "Linux", "ARM64", "KVM"]') }}
+    runs-on: ${{ (inputs.board == 'x86_64-uefi' || inputs.board == 'amd64-uefi') && !inputs.amd64_on_rock1 && fromJSON('["self-hosted", "Linux", "X64", "KVM"]') || fromJSON('["self-hosted", "Linux", "ARM64", "KVM"]') }}
     timeout-minutes: 180
     steps:
       - name: Reclaim workspace before checkout (self-hosted runner can accumulate root-owned files)
+        if: ${{ !inputs.preflight_only }}
         run: sudo chown -R "$(id -u):$(id -g)" "$GITHUB_WORKSPACE" || true
 
       - name: Checkout yubiOS
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 — see PINNED.md
 
-      - name: Run signed UKI + bootc SD/USB flash + ESP loader architecture verification
+      - name: Verify AMD64 target userspace on rock1 without media access
+        if: ${{ inputs.preflight_only }}
         env:
+          FLASH_BOARD: ${{ inputs.board }}
+          FLASH_OS_IMAGE: ${{ inputs.image }}
+          FLASH_AMD64_ON_ROCK1: ${{ (inputs.board == 'x86_64-uefi' || inputs.board == 'amd64-uefi') && inputs.amd64_on_rock1 && '1' || '0' }}
+        run: bash scripts/flash-device-e2e.sh --probe-amd64-on-rock1
+
+      - name: Run signed UKI + bootc SD/USB flash + ESP loader architecture verification
+        if: ${{ !inputs.preflight_only }}
+        env:
+          FLASH_AMD64_ON_ROCK1: ${{ (inputs.board == 'x86_64-uefi' || inputs.board == 'amd64-uefi') && inputs.amd64_on_rock1 && '1' || '0' }}
           DOCKER_PASSWORD: ${{ secrets.DOCKER }}
           FLASH_SIGNKEY: ${{ inputs.SIGNKEY }}
           FLASH_BOARD: ${{ inputs.board }}
@@ -83,7 +104,7 @@ jobs:
           bash scripts/flash-device-e2e.sh
 
       - name: Upload full VM boot logs
-        if: always()
+        if: ${{ always() && !inputs.preflight_only }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2 — see PINNED.md
         with:
           name: flash-device-e2e-logs

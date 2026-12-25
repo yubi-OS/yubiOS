@@ -657,3 +657,45 @@ STUB
   [[ "$output" == *'--target-imgref="${TARGET_IMGREF}"'* ]]
   grep -q 'TARGET_IMGREF="$(resolve_target_imgref "$OS_IMAGE" "$IMAGE_CHANNEL")"' "$FLASH_SH"
 }
+
+
+# AMD64-on-rock1 stays explicit and fail-closed.
+@test "flash cross-arch mode rejects host overrides and non-rock1 runners" {
+  [ -f "$FLASH_SH" ] || skip "repo checkout not available"
+  FLASH_BOARD=x86_64-uefi FLASH_AMD64_ON_ROCK1=1 FLASH_HOST_UNAME_OVERRIDE=aarch64 RUNNER_NAME=other run bash "$FLASH_SH" --check-config
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"explicitly scoped to the real ARM64 rock1 runner"* ]]
+  FLASH_BOARD=x86_64-uefi FLASH_AMD64_ON_ROCK1=1 FLASH_HOST_UNAME_OVERRIDE=aarch64 RUNNER_NAME=rock1 run bash "$FLASH_SH" --check-config
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"explicitly scoped to the real ARM64 rock1 runner"* ]]
+}
+
+@test "flash cross-arch opt-in does not weaken native mismatch refusal" {
+  [ -f "$FLASH_SH" ] || skip "repo checkout not available"
+  FLASH_BOARD=x86_64-uefi FLASH_AMD64_ON_ROCK1=0 FLASH_HOST_UNAME_OVERRIDE=aarch64 run bash "$FLASH_SH" --check-config
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"runner host architecture is aarch64"* ]]
+  FLASH_BOARD=x86_64-uefi FLASH_AMD64_ON_ROCK1=0 FLASH_HOST_UNAME_OVERRIDE=x86_64 run bash "$FLASH_SH" --probe-amd64-on-rock1
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"AMD64 rock1 mode is not enabled"* ]]
+}
+
+@test "actual AMD64 image execution preflight precedes media operations" {
+  [ -f "$FLASH_SH" ] || skip "repo checkout not available"
+  probe="$(grep -n '^  probe_amd64_on_rock1$' "$FLASH_SH" | tail -n1 | cut -d: -f1)"
+  guard="$(grep -n '^guard_block_device "\$SD_DEVICE"$' "$FLASH_SH" | cut -d: -f1)"
+  cleanup="$(grep -n '^trap cleanup EXIT$' "$FLASH_SH" | cut -d: -f1)"
+  [ "$probe" -lt "$cleanup" ] && [ "$probe" -lt "$guard" ]
+  grep -qF -- '--network=none --read-only --cap-drop=all' "$FLASH_SH"
+  grep -qF -- 'bootc install to-filesystem --help' "$FLASH_SH"
+}
+
+@test "flash AMD64 preflight accepts a pinned child without treating it as a manifest index" {
+  [ -f "$FLASH_SH" ] || skip "repo checkout not available"
+  grep -qF 'Podman manifest inspect expects an index' "$FLASH_SH"
+  grep -qF 'sudo timeout --kill-after=30s 90m' "$FLASH_SH"
+  grep -qF 'REFUSING: unable to validate existing image store' "$FLASH_SH"
+  grep -qF 'REFUSING: concurrent Podman process' "$FLASH_SH"
+  grep -qF 'REFUSING: other rootful containers are running on rock1' "$FLASH_SH"
+  grep -qF 'REFUSING: preflight image no longer cached' "$FLASH_SH"
+}

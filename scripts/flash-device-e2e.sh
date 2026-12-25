@@ -26,6 +26,7 @@
 #       (hosted runners and laptops without /mnt/extended; avoids the 12 GiB /dev/shm image).
 #   FLASH_WORK_BASE=<dir>        work/tmp directory base used with FLASH_CONTAINERS_DIR.
 #   FLASH_HOST_UNAME_OVERRIDE=<uname -m>  declare the host arch (qemu-user binfmt builds).
+#   FLASH_AMD64_ON_ROCK1=1  explicit ARM64 rock1 -> AMD64 UEFI mode, verified before media access.
 #   FLASH_EXPECT_CHANNEL=any|production|dev  refuse an image from the other channel.
 #   FLASH_TARGET_IMGREF=<ref>    image reference the installed system tracks (bootc
 #       spec.image). Default: the floating channel tag (<repo>:latest for production,
@@ -274,6 +275,8 @@ fi
 resolve_board_target_spec "$BOARD"
 
 HOST_UNAME_M="${FLASH_HOST_UNAME_OVERRIDE:-$(uname -m)}"
+CROSS_AMD64_ACTIVE=0
+TARGET_RUN_PLATFORM=()
 
 validate_flash_config() {
   case "$SB_KEY_STAGING" in
@@ -296,17 +299,85 @@ validate_flash_config() {
       /|/var/lib/containers|/var/lib/containers/*) die "FLASH_CONTAINERS_DIR must not be / or /var/lib/containers itself" ;;
     esac
   fi
-  if [ "$HOST_UNAME_M" != "$TARGET_UNAME_M" ]; then
+  case "${FLASH_AMD64_ON_ROCK1:-0}" in
+    0) ;;
+    1)
+      [ "$TARGET_OCI_ARCH" = amd64 ] && [ "$HOST_UNAME_M" = aarch64 ] &&
+        [ "$(uname -m)" = aarch64 ] && [ "${RUNNER_NAME:-}" = rock1 ] &&
+        [ -z "${FLASH_HOST_UNAME_OVERRIDE:-}" ] ||
+        die "REFUSING: AMD64 emulation is explicitly scoped to the real ARM64 rock1 runner"
+      grep -qx enabled /proc/sys/fs/binfmt_misc/status &&
+        grep -qx enabled /proc/sys/fs/binfmt_misc/qemu-x86_64 &&
+        grep -Eq '^flags:.*F' /proc/sys/fs/binfmt_misc/qemu-x86_64 ||
+        die "REFUSING: fixed-interpreter AMD64 binfmt registration is not enabled"
+      CROSS_AMD64_ACTIVE=1
+      TARGET_RUN_PLATFORM=(--arch amd64 --pull=never)
+      ;;
+    *) die "FLASH_AMD64_ON_ROCK1 must be 0 or 1" ;;
+  esac
+  if [ "$HOST_UNAME_M" != "$TARGET_UNAME_M" ] && [ "$CROSS_AMD64_ACTIVE" != 1 ]; then
     die "REFUSING: BOARD=$BOARD targets $TARGET_UNAME_M ($TARGET_OCI_ARCH), but runner host architecture is $HOST_UNAME_M"
   fi
 }
 
 validate_flash_config
 
+# Resolve and execute only the exact target userspace, without attaching a disk,
+# mounting removable media, or invoking the installer. This runs before host
+# cleanup, signing, or guard_block_device (which may unmount target partitions).
+probe_amd64_on_rock1() {
+  local repo="docker.io/0mniteck/yubios" digest manifest arch
+  [ "$CROSS_AMD64_ACTIVE" = 1 ] || die "AMD64 rock1 mode is not enabled"
+  [[ "$OS_IMAGE" =~ ^docker\.io/0mniteck/yubios(:[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}|@sha256:[0-9a-f]{64})$ ]] ||
+    die "REFUSING: cross-architecture preflight requires an explicit yubiOS image reference"
+  # Never fall back to the small root filesystem or mount a new storage device.
+  [ "$(findmnt -no TARGET -T /var/lib/containers)" = /var/lib/containers ] &&
+    [ "$(findmnt -no MAJ:MIN -T /var/lib/containers)" = "$(findmnt -no MAJ:MIN -T /mnt/extended)" ] &&
+    [ "$(findmnt -no MAJ:MIN -T /mnt/extended)" != "$(findmnt -no MAJ:MIN -T /)" ] ||
+    die "REFUSING: rock1 needs its existing external Podman storage mounted"
+  if pgrep -x podman >/dev/null; then
+    die "REFUSING: concurrent Podman process during cross-architecture preflight"
+  fi
+  # Podman manifest inspect expects an index; an exact child digest is not an index.
+  if [[ "$OS_IMAGE" =~ @sha256:([0-9a-f]{64})$ ]]; then
+    digest="sha256:${BASH_REMATCH[1]}"
+  else
+    manifest="$(sudo timeout --kill-after=5s 60s podman manifest inspect "$OS_IMAGE")"
+    digest="$(jq -er '[.manifests[] | select(.platform.os=="linux" and .platform.architecture=="amd64") | .digest] | if length==1 then .[0] else error("expected exactly one AMD64 image") end' <<< "$manifest")"
+  fi
+  [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]] || die "Invalid AMD64 image digest"
+  CROSS_AMD64_REF="$repo@$digest"
+  local exists_rc=0
+  sudo timeout --kill-after=5s 30s podman image exists "$CROSS_AMD64_REF" || exists_rc=$?
+  case "$exists_rc" in
+    0) ;;
+    1)
+      [ "$(df -PB1 /var/lib/containers | awk 'NR==2 {print $4}')" -ge $((20 * 1024 * 1024 * 1024)) ] ||
+        die "REFUSING: external image store has less than 20 GiB available"
+      ;;
+    *) die "REFUSING: unable to validate existing image store (exit $exists_rc)" ;;
+  esac
+  sudo timeout --kill-after=30s 90m nice -n 10 ionice -c2 -n5 podman pull --retry=0 --policy missing --arch amd64 "$CROSS_AMD64_REF"
+  arch="$(sudo timeout --kill-after=5s 30s podman image inspect "$CROSS_AMD64_REF" --format '{{.Architecture}}')"
+  [ "$arch" = amd64 ] || die "REFUSING: preflight image is not AMD64"
+  sudo timeout --kill-after=10s 120s podman run --rm --pull=never --arch amd64 --network=none --read-only --cap-drop=all \
+    --entrypoint /bin/sh "$CROSS_AMD64_REF" -ec 'test "$(uname -m)" = x86_64; bootc --version; bootc install to-filesystem --help >/dev/null'
+  log "stage=amd64-bootc-no-media-preflight-pass image=$CROSS_AMD64_REF"
+}
+
+if [ "${1:-}" = "--probe-amd64-on-rock1" ]; then
+  probe_amd64_on_rock1
+  exit 0
+fi
+
 if [ "${1:-}" = "--check-config" ]; then
   printf 'BOARD=%s\nTARGET_UNAME_M=%s\nHOST_UNAME_M=%s\nSB_KEY_STAGING=%s\nEXPECT_CHANNEL=%s\nCONTAINERS_DIR=%s\nSIGN_WITH_U2F_HSM=%s\n' \
     "$BOARD" "$TARGET_UNAME_M" "$HOST_UNAME_M" "$SB_KEY_STAGING" "$EXPECT_CHANNEL" "${CONTAINERS_DIR:-<none>}" "$SIGN_WITH_U2F_HSM"
   exit 0
+fi
+
+if [ "$CROSS_AMD64_ACTIVE" = 1 ]; then
+  probe_amd64_on_rock1
 fi
 
 if [ "$PIV_TOUCH_OVERRIDE" = "auto" ] || [ -z "$PIV_TOUCH_OVERRIDE" ]; then
@@ -670,18 +741,26 @@ if [ -n "${DOCKER_PASSWORD:-}" ]; then
   printf '%s' "$DOCKER_PASSWORD" | sudo podman login --username 0mniteck42 --password-stdin docker.io
 fi
 
-sudo "${THROTTLE[@]}" podman image prune -f >/dev/null 2>&1 || true
-log "Stage 3b: Pulling $OS_IMAGE for target architecture --arch $TARGET_OCI_ARCH (BEFORE wiping $SD_DEVICE)"
-sudo env TMPDIR="$TMPDIR" "${THROTTLE[@]}" podman pull --arch "$TARGET_OCI_ARCH" "$OS_IMAGE"
-RESOLVED_OS="$(sudo podman image inspect "$OS_IMAGE" --format '{{ index .RepoDigests 0 }}')"
-PULLED_OCI_ARCH="$(sudo podman image inspect "$OS_IMAGE" --format '{{.Architecture}}')"
+PULLED_OS_REF="$OS_IMAGE"
+if [ "$CROSS_AMD64_ACTIVE" = 1 ]; then
+  PULLED_OS_REF="$CROSS_AMD64_REF"
+  # Use the exact already-executed image; do not prune the preflight image.
+  sudo podman image exists "$PULLED_OS_REF" || die "REFUSING: preflight image no longer cached"
+  RESOLVED_OS="$PULLED_OS_REF"
+else
+  sudo "${THROTTLE[@]}" podman image prune -f >/dev/null 2>&1 || true
+  log "Stage 3b: Pulling $OS_IMAGE for target architecture --arch $TARGET_OCI_ARCH (BEFORE wiping $SD_DEVICE)"
+  sudo env TMPDIR="$TMPDIR" "${THROTTLE[@]}" podman pull --arch "$TARGET_OCI_ARCH" "$OS_IMAGE"
+  RESOLVED_OS="$(sudo podman image inspect "$OS_IMAGE" --format '{{ index .RepoDigests 0 }}')"
+fi
+PULLED_OCI_ARCH="$(sudo podman image inspect "$PULLED_OS_REF" --format '{{.Architecture}}')"
 echo "Resolved OS image: $RESOLVED_OS (Architecture=$PULLED_OCI_ARCH, expected=$TARGET_OCI_ARCH)"
 [ "$PULLED_OCI_ARCH" = "$TARGET_OCI_ARCH" ] \
   || die "REFUSING to wipe $SD_DEVICE: pulled $OS_IMAGE has Architecture=$PULLED_OCI_ARCH, expected $TARGET_OCI_ARCH for BOARD=$BOARD"
 
 # Image channel (OMN-209): :dev carries the yubiOS.image.kind=dev-test label (root autologin,
 # swu2f); :latest is the production channel. The label decides; the tag is reported alongside.
-IMAGE_KIND="$(sudo podman image inspect "$OS_IMAGE" --format '{{ index .Labels "yubiOS.image.kind" }}' 2>/dev/null || true)"
+IMAGE_KIND="$(sudo podman image inspect "$PULLED_OS_REF" --format '{{ index .Labels "yubiOS.image.kind" }}' 2>/dev/null || true)"
 case "$IMAGE_KIND" in
   dev-test) IMAGE_CHANNEL="dev" ;;
   *) IMAGE_CHANNEL="production" ;;
@@ -700,7 +779,7 @@ fi
 TARGET_IMGREF="$(resolve_target_imgref "$OS_IMAGE" "$IMAGE_CHANNEL")"
 echo "[yubiOS] FLASH_TARGET_IMGREF=${TARGET_IMGREF} (installed from ${RESOLVED_OS}; bootc upgrade follows the target)"
 if [ "$IMAGE_CHANNEL" = "production" ]; then
-  sudo podman run --rm --entrypoint /bin/sh "$RESOLVED_OS" -c \
+  sudo podman run --rm "${TARGET_RUN_PLATFORM[@]}" --entrypoint /bin/sh "$RESOLVED_OS" -c \
     '! grep -rqs -- --autologin /usr/lib/systemd/system/serial-getty@.service.d /usr/lib/systemd/system/getty@.service.d && ! command -v passless >/dev/null 2>&1' \
     || die "REFUSING to wipe $SD_DEVICE: production-channel image carries a root autologin drop-in or the swu2f authenticator"
 fi
@@ -766,12 +845,19 @@ provision_sd_directly() {
 
   resolve_board_target_spec "$board_name"
   log "Stage 4: Partitioning & provisioning $dev ($board_name, arch=$TARGET_OCI_ARCH, DPS root GUID=$DPS_ROOT_PART_UUID) directly from $RESOLVED_OS"
+  if [ "$CROSS_AMD64_ACTIVE" = 1 ]; then
+    local active_containers
+    active_containers="$(sudo podman ps -q)" || die "REFUSING: unable to verify Podman is idle"
+    [ -z "$active_containers" ] || die "REFUSING: other rootful containers are running on rock1"
+  fi
   guard_block_device "$dev"
 
-  sudo podman rm -f yubios-bootc-install 2>/dev/null || true
-  for cid in $(sudo podman ps -aq 2>/dev/null || true); do
-    sudo podman rm -f "$cid" 2>/dev/null || true
-  done
+  if [ "$CROSS_AMD64_ACTIVE" = 0 ]; then
+    sudo podman rm -f yubios-bootc-install 2>/dev/null || true
+    for cid in $(sudo podman ps -aq 2>/dev/null || true); do
+      sudo podman rm -f "$cid" 2>/dev/null || true
+    done
+  fi
   sudo umount -R "$MNT_DIR" 2>/dev/null || true
   sudo umount "$p1" "$p2" 2>/dev/null || true
   # Wipe every existing partition's signatures (incl. a stale p3 LUKS2 header), then the disk.
@@ -804,7 +890,7 @@ provision_sd_directly() {
   sudo sync -f /var/lib/containers/storage/overlay /var/lib/containers /mnt/extended 2>/dev/null || true
   sudo sysctl -w vm.dirty_background_bytes=16777216 vm.dirty_bytes=67108864 >/dev/null 2>&1 || true
   PRELOAD_ENV=()
-  if command -v gcc >/dev/null 2>&1; then
+  if [ "$CROSS_AMD64_ACTIVE" = 0 ] && command -v gcc >/dev/null 2>&1; then
     cat > "$TMPDIR/nofsync.c" <<'EOF'
 int fsync(int fd) { (void)fd; return 0; }
 int fdatasync(int fd) { (void)fd; return 0; }
@@ -815,7 +901,7 @@ EOF
       PRELOAD_ENV=(-e LD_PRELOAD=/var/tmp/libnofsync.so)
     fi
   fi
-  sudo env TMPDIR="$TMPDIR" "${THROTTLE[@]}" podman run --rm --privileged --pid=host --ipc=host \
+  sudo env TMPDIR="$TMPDIR" "${THROTTLE[@]}" podman run --rm "${TARGET_RUN_PLATFORM[@]}" --privileged --pid=host --ipc=host \
     --security-opt label=type:unconfined_t \
     -v /var/lib/containers:/var/lib/containers \
     -v "$TMPDIR:/var/tmp" \
@@ -856,12 +942,12 @@ EOF
   # image. The CI private key is never read, copied or needed here.
   CI_DB_CRT="$WORK_DIR/ci-db.crt"
   # shellcheck disable=SC2024  # $WORK_DIR is owned by the invoking user; only podman needs root
-  sudo podman run --rm --entrypoint /bin/cat "$RESOLVED_OS" /usr/lib/yubiOS/secureboot/db.crt > "$CI_DB_CRT" \
+  sudo podman run --rm "${TARGET_RUN_PLATFORM[@]}" --entrypoint /bin/cat "$RESOLVED_OS" /usr/lib/yubiOS/secureboot/db.crt > "$CI_DB_CRT" \
     || die "image has no /usr/lib/yubiOS/secureboot/db.crt to verify the CI-signed loaders"
   openssl x509 -in "$CI_DB_CRT" -noout -subject -fingerprint -sha256 \
     || die "image /usr/lib/yubiOS/secureboot/db.crt is not a PEM X.509 certificate"
   if [ "$SB_KEY_STAGING" = "ci" ]; then
-    sudo podman run --rm --entrypoint /bin/sh "$RESOLVED_OS" -c 'if [ -d /usr/lib/yubiOS/secureboot ]; then tar -C /usr/lib/yubiOS/secureboot --exclude="*.key" -cf - .; fi' \
+    sudo podman run --rm "${TARGET_RUN_PLATFORM[@]}" --entrypoint /bin/sh "$RESOLVED_OS" -c 'if [ -d /usr/lib/yubiOS/secureboot ]; then tar -C /usr/lib/yubiOS/secureboot --exclude="*.key" -cf - .; fi' \
       | sudo tar -C "$MNT_DIR/boot/EFI/yubiOS/secureboot" --no-same-owner --no-same-permissions -xf -
     sudo rm -f "$MNT_DIR/boot/EFI/yubiOS/secureboot/"*.key 2>/dev/null || true
     sudo cp -f "$MNT_DIR/boot/EFI/yubiOS/secureboot/"* "$MNT_DIR/boot/EFI/yubiOS/keys/"
@@ -904,7 +990,7 @@ EOF
     drv_src_dir=/usr/lib/systemd/boot/efi/drivers
   fi
   # shellcheck disable=SC2016  # expanded inside the container shell
-  sudo podman run --rm --entrypoint /bin/sh -e DRV_DIR="$drv_src_dir" "$RESOLVED_OS" \
+  sudo podman run --rm "${TARGET_RUN_PLATFORM[@]}" --entrypoint /bin/sh -e DRV_DIR="$drv_src_dir" "$RESOLVED_OS" \
     -c 'cd "$DRV_DIR" 2>/dev/null && set -- yubios-ima-mokvar-*.efi* && [ -f "$1" ] && tar -cf - "$@" || true' \
     | sudo tar -C "$MNT_DIR/boot/EFI/systemd/drivers" --no-same-owner --no-same-permissions -xf - || true
   for drv_patched in "$MNT_DIR"/boot/EFI/systemd/drivers/*.efi.patched; do
@@ -962,7 +1048,7 @@ EOF
     "$MNT_DIR/ostree/repo/extensions" "$MNT_DIR/ostree/deploy/default/var" \
     "$MNT_DIR/ostree/deploy/default/deploy/${csum_short}.0/etc" \
     "$MNT_DIR/ostree/deploy/default/deploy/${csum_short}.0/usr/lib" "$MNT_DIR/ostree/boot.1.1/default/${bootcsum}"
-  sudo podman run --rm --entrypoint /bin/cat "$RESOLVED_OS" /usr/lib/os-release | sudo tee "$MNT_DIR/ostree/deploy/default/deploy/${csum_short}.0/usr/lib/os-release" "$MNT_DIR/ostree/deploy/default/deploy/${csum_short}.0/etc/os-release" >/dev/null || true
+  sudo podman run --rm "${TARGET_RUN_PLATFORM[@]}" --entrypoint /bin/cat "$RESOLVED_OS" /usr/lib/os-release | sudo tee "$MNT_DIR/ostree/deploy/default/deploy/${csum_short}.0/usr/lib/os-release" "$MNT_DIR/ostree/deploy/default/deploy/${csum_short}.0/etc/os-release" >/dev/null || true
   sudo tee "$MNT_DIR/ostree/repo/config" >/dev/null <<'EOF_REPO'
 [core]
 repo_version=1
