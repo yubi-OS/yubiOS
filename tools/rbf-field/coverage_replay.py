@@ -8,6 +8,7 @@ from zipfile import ZipFile
 from coverage_audit import audit
 from coverage_data import D, N, generate
 from coverage_freeze import run
+from coverage_reach import run as reach
 from coverage_sparse import simulate
 from q48_data import digest
 from q48_model import load
@@ -36,6 +37,7 @@ def replay(archive):
         result = audit(root)
         assert result == load(D / "results.json")
         assert simulate(root) == load(D / "sparse.json")
+        assert reach(root) == load(D / "reach.json")
         for name in ("plans", "blocks", "former-receipts", "names-receipts"):
             assert z.read(name + ".json") == (root / (name + ".json")).read_bytes()
         print(

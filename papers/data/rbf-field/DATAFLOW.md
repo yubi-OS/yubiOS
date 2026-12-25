@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[Q50 validation · Distinct directions](#coverage) · [MATH](MATH.md#coverage) · [Results](coverage/results.json) · [Protocol](coverage/protocol.json)
+
 [Q50 · Relative orientation](#q50) · [MATH](MATH.md#q50) · [Results](q50/results.json) · [Protocol](q50/protocol.json)
 
 [Q49 validation · Fresh replication and matched controls](#axis) · [Results](axis/results.json) · [Protocol](axis/protocol.json)
@@ -1374,7 +1376,7 @@ All 30 tests passed. The original NumPy reader and independent CPU PyTorch reade
 
 [Mathematics](MATH.md#q50) · [Protocol](q50/protocol.json) · [Inputs and planning](q50/manifest.json) · [Locked fit](q50/model.json) · [Vote and queue hashes](q50/frozen.json) · [Paired results](q50/results.json) · [Geometry](q50/geometry.json) · [Diagnostics](q50/diagnostics.json) · [Delivery](q50/delivery.json)
 
-**Keep the existing defaults.** Q50 resolved 54.01% of former/latter calls. Two-bank nearest resolved 57.68%. The gated combination lost complete pairs and failed transfer. Its queue bought more distinct directions, a separate result from total correct delivery.
+**Keep the existing defaults.** Q50 resolved 54.01% of former/latter calls. Two-bank nearest resolved 57.68%. The gated combination lost complete pairs and failed transfer. The combination of proposals and purchase order bought more distinct directions, a separate result from total correct delivery.
 
 ### S0–S1 · What was held out
 
@@ -1454,7 +1456,7 @@ Each policy spent 50 checks on each block of 100 inputs. For the Q50 queue, rank
 
 **Delivery failed.** At fixed expected-delivery purchases changing just the receiver lost 393 correct returns. With its own purchases and receiver Q50 produced 835 correct verified returns. Relative to old nearest under expected delivery, gap and uniform the changes per 100 inputs were −3.12 [−3.93, −2.32], −2.79 [−3.95, −1.63] and −1.14 [−2.16, −0.14]. All fall short of the required +5. The 1,033 negative, 844 unknown and 755 conflicting Q50 replies remained silent. Positive packets used 3,109,179 bytes and passive text used 52,531 UTF-8 bytes. There were zero unsupported emissions across all five simulated policies. The one-sided 95% upper unsafe-block bound is 3.87% assuming 76 independent blocks. A simulated exact verifier cannot establish deployment safety.
 
-**Exploratory coverage result.** With old nearest held fixed, the [Q50 queue versus expected delivery](q50/crossover.json) gained 71 distinct correct directions, or +0.93 per block [0.66, 1.21]. It lost 20 total correct returns, −0.26 per block [−1.00, 0.43]. The queue reached more different events but sacrificed repeated successes. Keep the existing defaults. A fresh test should lock the receiver, vary only the purchase policy, and predeclare separate targets for distinct coverage and total correct delivery.
+**Exploratory coverage result.** With old nearest held fixed, the [Q50 queue versus expected delivery](q50/crossover.json) gained 71 distinct correct directions, or +0.93 per block [0.66, 1.21]. It lost 20 total correct returns, −0.26 per block [−1.00, 0.43]. The [independent recount](#coverage) corrects the initial interpretation. The policy completed more ordered directions within a slightly smaller set of unordered events and delivered fewer repeated successes. Keep the existing defaults. A fresh test should lock the receiver, vary only the purchase policy, and predeclare separate targets for distinct coverage and total correct delivery.
 
 ### Audit and replay
 
@@ -1466,4 +1468,98 @@ export PYTHONPATH=tools/rbf-field
 python -m unittest test_q47 test_q48 test_q49 test_axis test_q50
 python tools/rbf-field/q50_replay.py ssm-q50-replay.zip --refit
 python tools/rbf-field/q50_crossover.py
+```
+
+<a id="coverage"></a>
+
+## Q50 validation · Does the gain in distinct directions replicate?
+
+[Counting and controls](MATH.md#coverage) · [Protocol](coverage/protocol.json) · [Manifest](coverage/manifest.json) · [Historical recount](coverage/history.json) · [Frozen decisions](coverage/blind.json) · [Fresh results](coverage/results.json)
+
+**The distinct-direction gain replicated.** The baseline recovered 174 ordered directions and Q50 recovered 232. Q50 completed both directions for 59 more events while reaching one fewer unordered event. The controlled crossover locates the gain in the proposed claims.
+
+### Recounting the original 353 versus 282
+
+We reconstructed the original passive returns by text, normalized the stored vectors, decoded by Euclidean distance to the neutral keys and counted sets of ordered triples. This bypassed the original vote arrays and delivery summaries. The exact positive request and claim IDs agreed with the original receipts. Changing which rows were purchased and changing what was asked were separate interventions.
+
+| Original schedule | Claim submitted | Verified distinct | Correct distinct / 456 | Correct including repeats |
+|---|---|---:|---:|---:|
+| Frozen value | Native | 286 | 282 | 1,072 |
+| Frozen value | Q50 | 393 | 350 | 1,038 |
+| Q50 | Native | 284 | 280 | 1,060 |
+| Q50 | Q50 | 394 | 353 | 1,052 |
+
+The original finding described a **joint change of proposal and schedule**. Calling it a queue gain alone obscures that 68 of the 71 additional directions were obtainable while keeping the old 50 selected messages per block. The two off-diagonal cells are reconstructed from the original structured source rules and frozen choices.
+
+### Independent test design
+
+We locked the [design and text hashes](https://github.com/yubi-OS/yubiOS/commit/3caf74cfcf67805d3f8c27e801052da994987685) for 52 fresh predicate families with 208 new names. Both verb forms in each family were held out from the checked Q45–Q50 inventories. They are approximate paraphrases. We retained the original former/latter grammar to isolate replication. A paired sensitivity panel repeats the names in the same positions. It shares events and returns and does not double the sample size.
+
+Each block includes five visible events and one absent event. Three visible events have evidence in both directions. The other two have unknown or conflicting evidence. Each ordered event has eight query variants, with four additional nonassertions bringing each pool to 100. We randomized message order and the ordering of candidate roles independently of the source labels. Cloudflare BGE-M3 CLS supplied 15,912 new 1,024-coordinate vectors. These comprise 5,200 reference rows, 5,200 primary inputs, 520 passive return texts and 4,992 repeated-name variants. Both panels reuse the same four nonassertions per block.
+
+All policies spent 50 checks per block. We held the positive EV02 requirement, short passive text and neutral nearest receiver fixed. Distinct coverage counts each correctly returned ordered event once within its block. A complete event requires both directions. Total correct delivery counts every correct return, including repetitions. The primary comparison is Q50 versus frozen expected delivery on former/latter. The other comparisons diagnose the result. All intervals are central 97.5% paired percentiles from 50,000 resamples of whole families, seed 51050. They assume independent families under this synthetic design.
+
+### What replicated
+
+**Distinct coverage replicated.** Q50 delivered 232/312 eligible directions (74.36%) versus 174/312 (55.77%). It gained 58 directions or 1.115 per 100 inputs [0.846, 1.385]. It won in 41 families, tied in 10 and lost in one. The two-sided sign test on the 42 non-ties gave p = 1.96 × 10⁻¹¹. Omitting any single family left a gain between 1.078 and 1.157 per 100. Averaging over all ten possible support triples per family left a gain of 0.969 [0.704, 1.223].
+
+**Total correct delivery declined.** The corresponding change was −54, or −1.038 per 100 [−2.019, −0.096]. Neither superiority on total delivery nor the previous +5 target passed. On repeated names Q50 delivered 242 distinct versus 202, +0.769 per 100 [0.442, 1.077]. It delivered 894 versus 876 including repeats, +0.346 [−1.154, 1.846].
+
+| Former/latter purchase order | Claim | Positive checks | Verified distinct | Correct distinct | Both directions / 156 | Total correct / 2,600 |
+|---|---|---:|---:|---:|---:|---:|
+| Frozen value | Native | 758 | 179 | 174 | 30 | 738 |
+| Q50 | Native | 755 | 178 | 173 | 30 | 736 |
+| Frozen value | Gated | 785 | 263 | 232 | 90 | 679 |
+| Q50 | Gated | 788 | 263 | 232 | 89 | 684 |
+| Q50 without confidence | Gated | 786 | 263 | 232 | 90 | 680 |
+| Frozen value | Position × order | 793 | 275 | 243 | 99 | 695 |
+| Frozen value | Factorial nearest | 839 | 277 | 245 | 100 | 731 |
+| Round robin within frozen value | Native | 684 | 211 | 206 | 52 | 668 |
+| Round robin within Q50 | Gated | 780 | 306 | 269 | 115 | 683 |
+| Round robin within frozen value | Factorial nearest | 842 | 311 | 274 | 119 | 738 |
+
+The fresh crossover again attributes the gain to changing the claim. Keeping the old order and submitting Q50 claims reached the same aggregate 232. Keeping native claims and changing the order lost one direction. Across the 4,160 visible inputs, native and Q50 got 2,069 and 2,162 directions right. They proposed 357 and 510 different ordered events out of 520. The difference in variety is much larger than the difference in single-call accuracy. On 2,080 opposite-direction pairs, identical outputs fell from 1,673 to 824, but complete reversals rose from 207 to 587. A verifier can reject wrong proposals and still accept another version later.
+
+On Q50's rows, independent fair direction guesses with the same unordered events would be expected to recover 238.85 distinct directions. Keeping Q50's proposal counts but shuffling their row assignments gives 225.41. Q50's observed 232 exceeds the second expectation and falls short of the first. The [exact nulls and loss partition](MATH.md#coverage) explain why more unique verifications alone are weak evidence for semantic direction.
+
+### Which events gained a direction?
+
+The [event transition tables](coverage/reach.json) separate reaching a new unordered event from completing the other direction of a known event. Originally the number reached fell from 218 to 213 while the number complete rose from 64 to 140. On fresh former/latter probes, the number reached fell from 144 to 143 out of 156. In 61 cases one correct direction became two and in two cases the reverse occurred. The number of events with both directions recovered rose from 30 to 89. With repeated names each policy reached 147 events, with complete events rising from 55 to 95. Each total counts an event once per block.
+
+### A stronger control and its limits
+
+Factorial nearest proposes the role of the most similar reference across both eight-cell construction banks within the retrieved event. The receiver still uses only the neutral keys. The round-robin control orders messages by frozen value, takes the highest-ranked example of each predicted direction, then the second of each, continuing until 50. It uses no source status, opposite probe, receipt or correct label to rank rows.
+
+This secondary control recovered **274 of the 275 readable directions**, or 274/312 eligible. It reached 155 unordered events and completed 119. It matched the baseline's 738 total returns in aggregate. The interval for total change was [−1.231, 1.231] per 100, so equal totals do not establish equivalence. On repeated names it recovered 266 distinct and 973 total. These controls share the same test families and need independent confirmation before any change to defaults.
+
+The main 50-check advantage also varied with budget. On the first 10 checks, Q50 recovered 80 distinct versus 73 [difference per family −0.115 to 0.385]. At 25 it recovered 162 versus 126 [0.385, 1.000]. Scoring all 100 proposals against the source rules gave 269 versus 206 [0.962, 1.481]. These are schedule diagnostics. The paid comparison always uses 50.
+
+### What happens without repeated evidence?
+
+In an exploratory [reduced-pool simulation](coverage/sparse.json) we sampled 256 subsets per family and retained the four nonassertions. We recomputed the schedule on the surviving rows and spent half the pool. The evaluator sampled variants by truth, then exposed only the surviving frozen scores and proposals to the policies. The outcome is computed from the known source rule and fixed readback, without claiming new paid receipts. The following numbers are means of distinct correct directions per family, out of six.
+
+| Versions per direction | Checks | Baseline | Q50 | Balanced factorial nearest |
+|---|---:|---:|---:|---:|
+| 1 | 8 | 1.907 | 1.758 | 1.901 |
+| 2 | 14 | 2.544 | 2.754 | 3.312 |
+| 4 | 26 | 3.055 | 3.796 | 4.822 |
+| 8 | 50 | 3.346 | 4.462 | 5.269 |
+
+At one version, Q50 lost 0.148 per family [−0.279, −0.025]. The balanced nearest difference was −0.005 [−0.183, 0.173]. With two forms, Q50 gained 0.210 [0.054, 0.363]. When only one true direction per unordered event was retained, Q50 still gained 0.557 [0.431, 0.684] with eight forms and lost 0.101 [−0.171, −0.034] with one. Thus the observed benefit does not require both opposite facts to be present. It depends on repeated chances to propose a readable fact. Pool size, check count and the proportion of nonassertions change together here. The [fixed-purchase sensitivity](MATH.md#coverage) finds the same reversal without changing the schedule.
+
+### Verification, limitations and replay
+
+The [blind record](https://github.com/yubi-OS/yubiOS/commit/b56dba491f609cb0317eafa7d6d48bd016951ec9) preceded the outcome join. NumPy and independent CPU PyTorch calculations agreed on 16 margins across 10,400 purchase inputs within 2.96 × 10⁻¹² and matched the original five queue checks in both panels. Euclidean readback reproduced neutral cosine decisions on all 520 returns. Set counts of exact emitted passive texts agreed with the slot counts. Of the 2,600 primary Q50 checks, 788 were positive, 752 negative, 525 unknown and 535 conflicting. No unsupported text was emitted. The upper one-sided 95% unsafe-family bound was 5.60% assuming 52 independent families. The source is simulated and exact. New templates, noisy verification and open-world reliability remain untested.
+
+Keep the existing defaults. The next independent comparison should hold the receiver fixed, vary the number of paraphrases explicitly, and compare balanced factorial nearest with frozen value on both distinct and total returns. Test receiver improvements separately on identical verified texts. Even perfect acquisition cannot recover the 37 eligible directions the present receiver misreads.
+
+The fresh archive `ssm-coverage-validation.zip` has SHA-256 `475bda71f00418dbf28d51d7dcec91c44fc3fc44c783de7ff8763813b2271fca`. It contains the raw text and float32 rows, shared reference frames, blind plans, receipts and block results. The [replay](../../../tools/rbf-field/coverage_replay.py) uses the Q50 numerical stack above. Only the historical recount requires the older unpacked `ssm-q50-replay.zip` archive.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+export PYTHONPATH=tools/rbf-field
+python -m unittest test_q47 test_q48 test_q49 test_axis test_q50 test_coverage
+python tools/rbf-field/coverage_replay.py ssm-coverage-validation.zip
+python tools/rbf-field/coverage_history.py q50raw /tmp/coverage-history.json
+cmp /tmp/coverage-history.json papers/data/rbf-field/coverage/history.json
 ```

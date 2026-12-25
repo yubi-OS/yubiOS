@@ -118,3 +118,10 @@ class Coverage(unittest.TestCase):
                 if diversify:
                     expected = balanced(expected, slots)
                 np.testing.assert_array_equal(out, expected[:14])
+
+    def test_reach_transitions(self):
+        from coverage_reach import transitions
+
+        z = transitions([([0, 0, 2, 3], [0, 1, 1, 4])])
+        self.assertEqual(z["table"], [[0, 1, 0], [0, 0, 1], [1, 0, 0]])
+        self.assertEqual(z["comparison"], {"reached": 2, "both": 1, "distinct": 3})

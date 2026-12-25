@@ -17,6 +17,7 @@ def recount(root):
     receipts = load(root / "receipts.json")
     plans = load(root / "queues.json")
     rows = []
+    ordered = []
     for i in range(N):
         path = root / f"{i}.f32"
         assert digest(path) == lock["inputs"][str(i)]
@@ -30,6 +31,7 @@ def recount(root):
             y = z[texts.index(f"Report — {b} was {v} by {a}.")]
             decoded[t] = ids[np.linalg.norm(candidates - y, axis=1).argmin() // 2]
         block_record = {}
+        ordered.append({})
         for policy in ("value", "transport"):
             queue = plans[i]["queues"][policy]
             for assignment in ("local", "candidate"):
@@ -47,6 +49,7 @@ def recount(root):
                         (j, t) for j, t, status, *_ in receipts[i][policy] if status == "yes"
                     ]
                     assert verified == receipt
+                ordered[-1][policy + "_" + assignment] = sorted({events.index(t) for t in correct})
                 block_record[policy + "_" + assignment] = [
                     len(verified),
                     len({t for _, t in verified}),
@@ -61,6 +64,7 @@ def recount(root):
         "totals": totals,
         "histogram": dict(delta),
         "byBlock": rows,
+        "orderedIDs": ordered,
     }
 
 

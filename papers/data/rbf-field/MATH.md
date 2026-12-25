@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q50
 
+[Q50 validation · Distinct directions](#coverage) · [DATAFLOW](DATAFLOW.md#coverage) · [Results](coverage/results.json) · [Protocol](coverage/protocol.json)
+
 [Q50 · Relative orientation](#q50) · [DATAFLOW](DATAFLOW.md#q50) · [Results](q50/results.json) · [Protocol](q50/protocol.json)
 
 [Q49 validation · Other projective axes](#axis) · [Results](axis/results.json) · [Protocol](axis/protocol.json)
@@ -2416,3 +2418,104 @@ Apply R to the active observation's projected residual, its transpose in the rev
 Mean squared cross-voice alignment was 0.0973 for position and 0.1392 for role. The fractions of centered query energy outside those subspaces averaged 77.61% and 83.40%. Inferred voice was correct on 4,662/6,080. With inferred voice the position reader gave 2,924 hits across voices without correction, 3,156 after a sign flip and 3,347 after rotation. Rotation introduced 332 new swaps relative to identity even as total swaps fell from 1,418 to 1,198. Staying within the inferred voice gave 3,504 hits. Supplying true voice raised the rotated and within-voice scores to 3,466 and 3,620. For role alone the corresponding blind identity, flip, rotation and within-voice hits were 3,005, 3,075, 3,023 and 3,099. The useful comparison for the next test is local position evidence within voice versus a transported position axis.
 
 Only S15 measures entropy. On balanced passive text, conditional on bank, unordered event and returned symbol, the two equiprobable inputs leave one bit precisely when they collapse. This gives 229/380 = 0.603 bits for gated, 81/380 = 0.213 for neutral nearest and 60/380 = 0.158 for scalar. A consistently reversed pair also leaves zero bits. [Correct verified delivery](DATAFLOW.md#q50) is therefore evaluated separately.
+
+<a id="coverage"></a>
+
+## Q50 validation · How many distinct directions survive verification?
+
+The original comparison changed two variables together. The schedule selects **which messages to check**. The proposal chooses **which claim to verify** for each message. Both use the same EV02 verifier, short passive renderer and old nearest receiver. The [independent replication](DATAFLOW.md#coverage) crosses the two variables before measuring the result.
+
+### Counting a direction once
+
+Let $`S`$ be a schedule of 50 distinct message indices. Each message has an ordered event $`y_j`$ or no assertion, and the policy proposes $`a_j`$. For eligible direction $`t`$, let $`R_t`$ indicate that its fixed passive rendering is read correctly. Define
+
+```math
+\begin{aligned}
+c_t &= R_t\sum_{j\in S}\mathbf{1}\{a_j=y_j=t\},\\
+H &= \sum_t c_t,\qquad D=\sum_t\mathbf{1}\{c_t>0\},\\
+H-D &= \sum_t\max(c_t-1,0).
+\end{aligned}
+```
+
+Only bound positive receipts earn credit. Here D counts distinct ordered returns within a family, unrelated to the earlier projector entry. H counts repetitions too. Re-embedding the fixed text gives one readback decision per direction. Repeated positives for that direction share the same success or failure. Treating the 50 checks as independent readback trials would understate dependence.
+
+For a chosen endpoint let $`F_{ab}`$ use schedule a and proposal b, with zero denoting frozen value and native claims, and one denoting Q50. The two orders of changing the components yield the following average contributions and interaction.
+
+```math
+\begin{aligned}
+C &= \tfrac12[(F_{01}-F_{00})+(F_{11}-F_{10})],\\
+S_* &= \tfrac12[(F_{10}-F_{00})+(F_{11}-F_{01})],\\
+C+S_* &= F_{11}-F_{00},\\
+I &= F_{11}-F_{10}-F_{01}+F_{00}.
+\end{aligned}
+```
+
+The original [receipt recount](coverage/history.json) gives 282, 350, 280 and 353 distinct directions in order 00, 01, 10, 11. The 71-direction increase splits into 70.5 from the proposed claim and 0.5 from the schedule, with interaction 5. These are averages of two controlled substitutions. The Q50 schedule itself uses estimated claims and confidence, so this arithmetic does not identify a unique causal feature of the model.
+
+### Can arbitrary signs also cover many directions?
+
+For an eligible readable direction t, keep the schedule and predicted unordered events fixed. Among m selected rows routed to its event, n truly express t. The policy assigns k of the m claims to t. Two label-free assignment mechanisms give exact conditional expectations. In the first, each row independently picks one of the two directions with equal probability. In the second, randomly reassign the k proposals among the m rows.
+
+```math
+\begin{aligned}
+\Pr_{\mathrm{coin}}(c_t>0)&=1-2^{-n},&
+\mathbb E_{\mathrm{coin}}c_t&=n/2,\\
+\Pr_{\mathrm{shuffle}}(c_t>0)&=1-\frac{\binom{m-k}{n}}{\binom{m}{n}},&
+\mathbb E_{\mathrm{shuffle}}c_t&=nk/m.
+\end{aligned}
+```
+
+Empty groups contribute zero. Sum expectations over readable eligible directions. No independence across directions is needed. The first control asks whether a fair guess plus repeated opportunities would suffice. The second also preserves the number assigned to each role. Neither reranks messages after reassignment. These are conditional diagnostics, not competing fitted systems or permutation significance tests. Three independent fair guesses already give 87.5% probability of at least one correct claim when three suitable rows are available.
+
+### Dependence on repeated statements
+
+Each direction has eight authored forms. After purchases, retaining r uniformly sampled forms out of eight gives
+
+```math
+\mathbb E D_r=\sum_t\left(1-\frac{\binom{8-c_t}{r}}{\binom{8}{r}}\right),
+\qquad \mathbb E D_1=H/8,\qquad D_8=D.
+```
+
+A binomial coefficient is zero when the sample exceeds the available population. This sensitivity calculation holds purchases fixed and credits no replacement checks. It isolates the dependence of distinct coverage on repeated wording. It does not predict how a newly optimized policy would perform in a smaller corpus.
+
+The source supports exactly three of the five visible unordered events, in both directions. We recomputed the same selected claims under all ten choices of supported triples. Every visible event is eligible in six choices. Thus the mean equals 0.6 times the score if all five were supported. This checks sensitivity to the realized support assignment, without treating ten versions of one family as ten independent observations.
+
+### Measured effects on the fresh former/latter panel
+
+For the four cells 174, 232, 173 and 232 the average proposal contribution was +58.5 and the average schedule contribution was −0.5. The interaction was +1. Per 100 inputs, paired 97.5% family intervals were [0.875, 1.375] for the claim contribution and [−0.077, 0.038] for the schedule. Holding the claim rule fixed while changing the schedule accounts for essentially none of the gain. The old policy delivered 174 distinct directions and 564 repeats. Q50 delivered 232 distinct and 452 repeats. The resulting change in total correct delivery was 58 − 112 = −54.
+
+| Conditional comparison on each policy's own selected rows | Baseline | Q50 | Balanced factorial nearest |
+|---|---:|---:|---:|
+| Observed distinct | 174 | 232 | 274 |
+| Fair direction expectation | 238.16 | 238.85 | 263.67 |
+| Count-preserving shuffle expectation | 177.55 | 225.41 | 271.17 |
+| Observed including repeats | 738 | 684 | 738 |
+| Fair direction expectation including repeats | 656.50 | 658.50 | 660.00 |
+
+On Q50's selected rows, its distinct advantage over the fair-coin expectation was −0.132 per family [−0.277, 0.010]. Against the count-preserving shuffle it was +0.127 [0.050, 0.203]. The gain over baseline therefore mixes two effects. Q50 proposes both directions much more often. Within those counts it also matches some directions to the right rows better than a shuffle. Its total correct delivery exceeded the fair-coin expectation by 0.490 per family [0.058, 0.933]. These intervals resample families around the exact expectations. They do not simulate the variance of individual random policies.
+
+When one of eight forms is credited after purchase, Q50's distinct difference is −0.130 per family [−0.252, −0.012]. With two it is +0.202 [0.043, 0.359], with four +0.731 [0.523, 0.940], and with all eight +1.115 [0.846, 1.385]. A separate [reduced-pool test](coverage/sparse.json) removes variants **before** selection and recomputes the schedule. Both tests locate the limitation in repeated opportunities. Neither shows that a single unseen sentence reliably specifies who acted.
+
+### The accounting limit at readback
+
+Of 312 eligible ordered events, the fixed receiver can read 275 correctly. For those readable events, a failure falls into the first applicable category. No selected row expressing the direction reached the right unordered event, no selected proposal named the direction, or the proposal and evidence occurred on different rows.
+
+| Disjoint count | Baseline | Q50 | Balanced factorial nearest |
+|---|---:|---:|---:|
+| Unreadable even with a correct receipt | 37 | 37 | 37 |
+| No suitable selected row | 18 | 19 | 0 |
+| No proposal for that direction | 70 | 16 | 0 |
+| Proposal and evidence on different rows | 13 | 8 | 1 |
+| Correct distinct | 174 | 232 | 274 |
+
+The 54-direction reduction in missing proposals accounts for most of the 58-direction net increase. The 37 unreadable directions are a ceiling loss over the full bank. Among directions actually verified, the receiver lost 5, 31 and 37 respectively. A policy can appear to have better readback precision by concentrating on easy directions. For balanced factorial nearest, 311 distinct directions were verified. Of the 38 still missing from correct delivery, 37 failed at readback and one at the claim step.
+
+### Did the policy reach more events?
+
+Let A be the count of unordered events for which at least one direction was returned correctly, and B the count for which both were correct. For each event the number of correct directions is zero, one or two, so
+
+```math
+D=A+B,\qquad \Delta D=\Delta A+\Delta B.
+```
+
+The [post hoc transition tables](coverage/reach.json) index events by zero, one or two correct directions under the baseline (rows) and comparison (columns). They show the same mechanism on both panels. Historically the increase was −5 + 76 = 71. On fresh former/latter probes it was −1 + 59 = 58. In the repeated-name check it was 0 + 40 = 40. The gain measures completion of both directions when both are supported. It cannot be read as discovery of more unordered events. When only one true direction is present, B must vanish. The sparse simulation still finds a benefit with multiple versions, because repeated opportunities can also increase A in that different setting.
