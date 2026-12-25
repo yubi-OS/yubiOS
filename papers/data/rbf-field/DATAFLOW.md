@@ -1650,3 +1650,128 @@ python tools/rbf-field/readback_replay.py ssm-readback-validation.zip
 python tools/rbf-field/readback_history.py covraw /tmp/readback-history.json
 cmp /tmp/readback-history.json papers/data/rbf-field/readback/history.json
 ```
+
+<a id="q51"></a>
+
+## Q51 · Estimating common directional bias from one observation
+
+[Mathematics](MATH.md#q51) · [Protocol](q51/protocol.json) · [Input manifest](q51/manifest.json) · [Historical fit](q51/model.json) · [Sealed decisions](q51/blind.json) · [Results](q51/results.json) · [Matched interventions](q51/cross.json) · [Frame audit](q51/geometry.json) · [Return check](q51/retry.json)
+
+**Keep balanced nearest and the fixed passive renderer as defaults.** Q51 delivered **497/1,374** distinct directions versus **472/1,374**. The 1.82 percentage point increase fell below the required three points. The proposal improvement was uncertain. On identical baseline receipts, changing just the receiver delivered **496**. The strongest evidence concerns reading verified passive messages, and the same receiver failed on active wording.
+
+### From Q50 to the sparse test
+
+Q50 improved distinct delivery from 282 to 353. The [first validation](#coverage) reproduced the gain as 174 to 232, including 232 with the old queue and new claims. Balanced nearest then reached 274/275 readable directions. The [second validation](#readback) reached 276/276 readable directions under repeated attempts, but only 100/300 eligible directions with one form each. Of the 200 misses, 134 were reversed proposals, 59 were unpurchased and seven were lost at the receiver.
+
+Both validations became development data for Q51. At fixed name order, 783 of the second panel's 1,002 same-answer pairs had positive contrast. This motivated estimating a common shift while tracking whether the two independently corrected scores keep their ordering. The scorer receives one embedding and a read-only reference bundle. It cannot consult the opposite statement, source status, partner score, gold class or an evaluation-set mean.
+
+### S0–S1 · Lock and acquire
+
+The [first checkpoint](https://github.com/yubi-OS/yubiOS/commit/897724b36bdeab565f471af5dafb070769567943) locked the [generator](../../../tools/rbf-field/q51_data.py), [predicate pairs](q51/predicates.txt), full text digests, sampled forms, estimators and thresholds before the new embedding calls. Six whole-family folds across 52 + 50 historical blocks selected projected context at proposal and concentration-dependent shrinkage at readback. The family standard deviations of correct proposal and delivery changes were 0.689 and 0.829. Under a planning alternative of +0.18 for each count per six directions, a Gaussian covariance simulation raised 224 families to 229 for 90.1% joint detection. This approximation covers the two lower-bound tests only. It does not guarantee passing the additional effect-size and mechanism gates.
+
+- Cloudflare BGE-M3 CLS supplied **59,998** full-width rows, 262 per family. Each block has 100 keys, 96 factorial inputs, four controls, 12 delegate statements, 12 repeated-name statements, 12 alternate wordings, six one-way statements, ten passive returns and ten symmetric roster references.
+- The 916 synthetic names and 458 full predicates are disjoint from the Q50 and validation inventories. Some earlier lexical roots recur with modifiers. The verb pairs are authored local paraphrases and can differ in nuance. All intervals condition on this encoder, author, source simulation and template inventory.
+- Each block has three supported unordered events, one conflicting, one unknown and one absent. A seeded sample includes one form for each of the 12 directions plus four controls. Spend eight checks. The evaluator owns the sampling labels. The proposer does not get pairs. One-way pools contain only one direction per event, plus four controls and five checks. The other sparse controls retain eight checks. Secondary panels share families.
+- [Blind scoring](../../../tools/rbf-field/q51_freeze.py) freezes every row's decision and the schedules before the [source join](../../../tools/rbf-field/q51_paid.py). Rank by the original Q48 value function. Round robin visits each proposed directed slot once before taking seconds. A changed proposal on a fixed row must pass its own EV02 request. Each positive packet binds the vector, ordered fact and text. Unknown, conflicting, negative or missing support cannot authorize delivery.
+
+### Primary result · 1,374 eligible directions, 1,832 checks per arm
+
+The [sealed predictions](https://github.com/yubi-OS/yubiOS/commit/dc1158d1f42ba22ed674fb969c61b3308c7f532d) preceded EV02 verification. Each interval below resamples whole families together across methods, 50,000 draws with seed 510051, central 95%. The intervals describe this synthetic design. The two primary gains were required to pass jointly.
+
+| One statement per direction | Balanced nearest | Q51 | Paired change in counts [95% interval] |
+|---|---:|---:|---:|
+| Correct before purchase | 786 | 794 | +8 [−9, 26] |
+| Verified distinct | 525 | 525 | 0 [−20, 20] |
+| Delivered distinct | 472 | 497 | +25 [4, 47] |
+| Unordered events reached | 336 | 347 | +11 |
+| Both directions delivered | 136 | 150 | +14 |
+
+Orientation rose from 57.21% to 57.79%. Delivery rose from 34.35% to 36.17%, a change of +1.82 points [0.29, 3.42]. Q51 retained 432 directions, added 65 and lost 40. It won in 44 families, tied in 159 and lost in 26. Each eligible direction was present once, so correct totals equal distinct deliveries. There were no unsupported emissions. Q51's 1,832 replies comprised 525 positives, 472 negatives, 542 unknown and 293 conflicting.
+
+| First point of loss | Baseline | Q51 |
+|---|---:|---:|
+| Wrong unordered event | 1 | 1 |
+| Reversed proposal | 587 | 579 |
+| Correct proposal left unpurchased | 261 | 269 |
+| Lost at readback | 53 | 28 |
+
+Eight fewer reversals coincided with eight more correct proposals left unpurchased. The unchanged verified count masks changes in which directions advanced.
+
+#### Separate proposal, order and receiver
+
+| Purchased row schedule | Claim | Verified | Original receiver | Q51 receiver |
+|---|---|---:|---:|---:|
+| Original | Original | 525 | 472 | 496 |
+| Original | Q51 | 528 | 475 | 499 |
+| Rebuilt for Q51 | Original | 521 | 471 | 495 |
+| Rebuilt for Q51 | Q51 | 525 | 473 | 497 |
+
+Keeping the original rows and changing the claims gained three verifications [−11, 17]. Rebuilding the queue for those claims changed delivery by −2 [−14, 10] under the original receiver. The receiver gained 24 [14, 35] on the original receipts, repairing 27 and damaging three. It gained 24 in all four cells. The observed difference of receiver gains is zero. On baseline receipts passive keys alone reached 482. The [incremental offset effect](q51/receiver.json) was +14 [6, 23], bringing delivery to 496. A single fitted sentence-mean projection reached 494. The context arm without shrinkage reached 501, an exploratory result. No arm was reselected after testing.
+
+The [independent recount](q51/recount.json) reconstructed baseline roles by Euclidean distance, rebuilt purchases from per-slot buckets, checked receipt IDs against ordered facts and reproduced all eight delivery cells. Matching the two factorial keys by their common context center also gave 786 correct sparse proposals. With rebuilt queues, one seeded fair-direction control delivered 379 and a within-event assignment shuffle delivered 387. Random row purchases with baseline proposals delivered 322. These are single control draws.
+
+#### Sparse transfer and acquisition cost
+
+| Panel | Eligible | Correct proposals, baseline → Q51 | Delivered, baseline → Q51 | Delivery change [95% interval] |
+|---|---:|---:|---:|---:|
+| Repeated names | 1,374 | 1,020 → 1,019 | 642 → 678 | +36 [17, 55] |
+| New delegate construction | 1,374 | 673 → 677 | 351 → 357 | +6 [−12, 24] |
+| One direction per event | 687 | 362 → 362 | 236 → 246 | +10 [−2, 22] |
+
+The one-way panel omitted the opposite from both the observed pool and the queue. The reference bank still offered both candidate roles. The transfer gate failed because one-way proposal accuracy did not improve. The secondary panels share events and are descriptive.
+
+For budgets of 8, 12 and 16 units per family, buying only first checks delivered 497, 699 and 753. Diverting one unit to an alternate wording and one to its check gave 386, 615 and 744. Two such diversions gave 272, 529 and 731. This specific policy selected the first one or two queued rows without knowing assertion status. The first choice was a control without alternate wording in 127 families and was charged a repeated check. The available alternatives were templated rewrites with both voice and order reversed. This does not test an independent witness or an availability-aware policy.
+
+### S2–S9 · Geometry and signed orientation
+
+The [frame study](../../../tools/rbf-field/q51_geometry.py) fits a separate offset model on historical rows at every frame, including the reference median prefix. Each transformation acts on observations and keys. The plane, sphere, curve and two edits are diagnostics evaluated in parallel. Retrieval failures, zero margins and unresolved directions count as misses. Only the paired bias and sign diagnostics condition on retrieving the correct event for both members.
+
+| Frame | All 10,992 supported proposal rows, baseline → corrected | 1,374 passive returns, baseline → corrected |
+|---|---:|---:|
+| Native | 6,217 → 6,182 | 1,241 → 1,304 |
+| Square-root dilation | 6,150 → 6,147 | 1,266 → 1,305 |
+| Full dilation | 6,149 → 6,130 | 1,263 → 1,299 |
+| Eight-bit prefix | 16 → 121 | 25 → 37 |
+| Plane | 95 → 95 | 46 → 62 |
+| Spherical lift | 57 → 60 | 55 → 72 |
+| Curve | 55 → 54 | 38 → 50 |
+| Coverage edit | 50 → 48 | 45 → 64 |
+| Origin edit | 54 → 50 | 48 → 68 |
+
+These rows test the complete wording inventory, independently of purchase. Native proposal performance fell by 35 calls in the full panel despite the eight-call gain in the sampled subset. The two dilations preserved more directional information than the chart branch. The reference scale was 7.14827. Simultaneous centered inversion and dilation agreed in Gram scores within $2.67\times10^{-15}$. The eight-bit prefix erased 817 of 1,145 passive key contrasts, including unsupported visible events. The native mean squared alignment between passive key and return contrasts was 0.589 across these visible events, versus 0.077 on the spherical lift.
+
+Swapping role keys negated the three signed interactions while leaving squared Walsh components invariant. On pairs with both events retrieved correctly, position × order gave 5,911 correct signs with raw products and 5,882 with relative orientation over 10,988 calls. Voice × (role × voice) and (voice × position) × (role × voice × position) gave 5,471 and 5,519 raw hits. The matched diagnostic measures individual interaction signs, separate from the learned Q50 reader.
+
+### S10–S11 · Classes and conserved mass
+
+The [ontology replay](q51/ontology.json) uses separate class labels and reference splits. The PR 340 subset overlaps the full Schema.org bank. Class scores use normalized native centroids, the coherent mean-length adjustment in [MATH.md](MATH.md#q51), or subtraction of the global reference mean. Numbers are top-one correct counts.
+
+| Bank | Reference / test | Native | Length adjustment | Global centering |
+|---|---:|---:|---:|---:|
+| PR 340 Schema.org | 48 / 48 | 35 | 36 | 32 |
+| Schema.org 30.1 | 404 / 254 | 205 | 208 | 173 |
+| OpenStreetMap iD | 56 / 306 | 141 | 142 | 143 |
+| O*NET titles | 442 / 430 | 274 | 271 | 250 |
+
+The two missing controls from planning were rerun. For [Onto-Explorer](integration/register.json) all 165 input texts matched the pinned digest. Regenerated vectors differed bytewise. The native, lens, vocabulary-centered and centered-plus-lensed arms reproduced 6, 9, 6 and 11 cross-vocabulary concept matches out of 18 and 51, 43, 38 and 32 same-vocabulary neighbors out of 80. For [WordNet](integration/word.json) the 68 definitions and vectors matched their hashes. The multi-parent replay reproduced 0/24 exact sets and 0.2317 ancestor F1. Neither vocabulary matching nor hierarchy recovery measures who acted on whom.
+
+The separately fitted within-event RBF log-odds arm changed proposal hits from 5,542 to 5,529. Redistributing mass between the two roles preserved each event total within $1.12\times10^{-16}$. That invariant does not guarantee correct orientation.
+
+### S12–S15 · Verification, decoding and return
+
+All primary positives were rendered from their bound EV02 records as the same short passive used in Q50. The [second Cloudflare pass](q51/retry.json) re-embedded all 567 distinct messages in the union of both positive sets. Only 103 normalized vectors were identical, but the minimum cosine to the first pass was 0.99999745 and none of the four primary delivery counts changed. CPU PyTorch reproduced both selected native margins to a maximum absolute discrepancy of $1.07\times10^{-16}$.
+
+A separate [closed-vocabulary decoder replay](q51/cross.json) used archived Q44 outputs on the same 96 cases. The learned decoder ordered 94 correctly. Nearest across voices read 94 learned and 96 fixed returns correctly. The corrected passive receiver read 24 learned and 96 fixed. All 70 lost successes were on active learned outputs. Of 86 active outputs, 84 had correct slots. Passive keys alone recovered six and offset correction raised that to 14. All six dual and four passive outputs survived both readers. The decoder was not retrained on the new verbs. The passive receiver is unsuitable as a general replacement.
+
+**Decision.** Preserve the current defaults. Independently replicate the offset on identical verified passive messages with a passive-only comparator. For proposals the next test should protect signed separation explicitly, with an independently chosen wording and a frozen rendering policy. The matched bias decomposition in [MATH.md](MATH.md#q51) explains why the two stages need separate tests.
+
+### Replay
+
+The private `ssm-q51-replay.zip` (SHA-256 `d1e95562b856db4168747d01a361f7f252c0492c351dc1da0e686572d3f557be`) includes both historical fits' inputs, Q51 vectors, reference rows, frozen predictions, EV02 request logs, frame measurements, ontology inputs and the independent return pass. No new service calls are required. Run at the PR checkout with Python 3.12, NumPy 2.3.5, SciPy 1.17 and CPU PyTorch 2.9.1. Exact floating-point digests can depend on the numerical environment.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+export PYTHONPATH=tools/rbf-field
+python -m unittest test_q47 test_q48 test_q49 test_axis test_q50 test_coverage test_readback test_q51
+python tools/rbf-field/q51_replay.py ssm-q51-replay.zip
+```

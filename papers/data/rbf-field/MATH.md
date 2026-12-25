@@ -2612,3 +2612,116 @@ For an event mean reference vector h, the centered passive score is $`(y-h)^\top
 Two nontrivial reference-only alternatives hold the retrieved event fixed. The prespecified mean of two neutral roster sentences in opposite name orders repaired 17 of the original 24 errors and lost 11 correct calls, giving 282/300. A post hoc mean of the two passive paraphrase keys with the same report prefix repaired 16 and lost seven, giving 285/300. Its gain was 0.18 per family [−0.06, 0.46]. Neither interval excludes zero. Using the true return midpoint would expose the opposite probe. It is excluded from inference.
 
 The one-form sparse run had 107 distinct verified directions. All were also verified in the dense run and the same seven failed in both. Of 193 directions verified only in the dense run, 17 failed there. The observed 93.46% sparse versus 92.00% dense conditional accuracy difference is fully accounted for by which directions reached readback.
+
+<a id="q51"></a>
+
+## Q51 · Can a single observation reveal common directional bias?
+
+[Protocol and decisions](DATAFLOW.md#q51) · [Fitted coefficients](q51/model.json) · [Frame-specific fits](q51/frames.json) · [Paired diagnostics](q51/cross.json)
+
+### A threshold can repair a collapse only when the scores are ordered
+
+Use arbitrary candidate slots $+$ and $-$ for a fixed unordered event. Let $m$ be the score for the first slot minus the score for the second. The subscripts below refer to the true slot of each probe. Holding opening, voice and the order of the two names fixed, assign the action first to one person and then to the other. This changes which of “former” and “latter” names the actor. Only the evaluator and historical training code may join these two probes.
+
+```math
+\begin{aligned}
+B&=(m_++m_-)/2,& S&=(m_+-m_-)/2,\\
+m_+&=B+S,&m_-&=B-S.
+\end{aligned}
+```
+
+A shared preference for a candidate slot contributes to $B$. A positive $S$ means the decision scores rank the two observations in the right order. It can include grammatical effects specific to the intervention. Pairing by the actor's position instead changes the order of the names and yields a different decomposition on the very same rows.
+
+Subtracting the same $b$ from both margins succeeds on both exactly when $S>|B-b|+\epsilon$, conditional on correct event retrieval. Here $\epsilon=10^{-10}$ and ties abstain. For $S\leq0$ no common translation can repair both. Observing one margin alone cannot distinguish $B+t$ and $S-t$ from $B$ and $S$ on a positive row. The estimate is a prediction under a reference distribution. It cannot identify an unrestricted offset.
+
+### Distinguish a shared translation from changing the direction signal
+
+At inference, apply $m'(x)=m(x)-\hat b(x,R)$ once. Two independent calls may predict different offsets. The exact accounting is
+
+```math
+\begin{aligned}
+B'&=B-(\hat b_++\hat b_-)/2,\\
+S'&=S-(\hat b_+-\hat b_-)/2,\\
+\min(m'_+,-m'_-)&=S'-|B'|.
+\end{aligned}
+```
+
+Reducing the mean square of $B'$ is insufficient. For example, setting $\hat b=m$ erases both quantities. The evaluator checks the strict identity on every eligible pair and recombines $(B',S)$ and $(B,S')$ separately. These hybrids require the opposite probe and cannot be deployed. Their hit changes need not add because thresholding is nonlinear.
+
+### What each call can use
+
+The [scorer](../../../tools/rbf-field/q51_model.py) first retrieves the event by maximum similarity over four neutral keys. For each role the proposal picks its own most similar key across eight variants. Its margin is $x^\top d$ for the difference $d$ between the winning endpoints, averaging tied endpoints within numerical tolerance. Different observations can select different endpoints. For the corrected receiver $d$ always compares two passive keys. The default receiver maximizes over both voices. Include the passive-only arm to separate the voice restriction from the offset.
+
+The midpoint of two unit scoring keys gives a zero offset on their own contrast since $(k_++k_-)^\top(k_+-k_-)=0$. Instead form eight context centers from references with the same wording style, voice and name order but opposite semantic roles. Reverse the actor-position index on the second slot to align name order. For center $c_j$, define $h_j=c_j^\top d$. The selected proposal uses
+
+```math
+\begin{aligned}
+x_\perp &= x-d\,\frac{x^\top d}{\max(d^\top d,\epsilon)},\\
+w_j &= \frac{\exp(120\,x_\perp^\top c_j)}
+{\sum_l\exp(120\,x_\perp^\top c_l)},\\
+f_t &= \sum_j w_j h_{j\mathbin{\oplus}t},
+\qquad t\in\{0,1,2,4\}.
+\end{aligned}
+```
+
+The index masks select the current context or toggle order, voice or wording. Other regressors project the Q43 sentence mean, Schema.org reference mean, repeated-name mean and neutral mean onto $d$. This removes the direct margin from context selection for nondegenerate fixed $d$. Winning endpoints can still depend on the observation. Swapping slots negates $d$ and all signed regressors while merely permuting the context weights. This is why the score can change sign even when the projective axis and energy stay fixed.
+
+The receiver uses unprojected context weights, additional former/latter, active and pooled-order reference projections, and one joint voice-and-style toggle. Its local estimate shrinks toward the historical sentence estimate using $\rho=\min(1,\max(0,2(\max_j w_j-1/8)))$. This is a concentration heuristic. It has no probability calibration guarantee.
+
+### Historical fitting and selection
+
+Within each training fold of [the two earlier validations](DATAFLOW.md#coverage), fit separate regressions for proposal and passive return. Each member uses only its own features $f$. For paired feature difference $\Delta f_i=f_{i+}-f_{i-}$ and stacked design $X$, the objective is
+
+```math
+\sum_i\sum_{a\in\{+,-\}}(f_{ia}^{\top}\theta-B_i)^2
++2\sum_i(\Delta f_i^\top\theta)^2
++\left(0.01\,\frac{\mathrm{tr}(X^\top X)}{p}+10^{-16}\right)\|\theta\|^2 .
+```
+
+Here $p$ is the number of features. The penalty targets variation between the two predicted offsets. An ablation drops it. Both stages have equal numbers of pairs per family within stage. Selection maximized held-out sparse delivery among corrections losing at most one percentage point of positive contrast in each stage, with orientation and smaller feature sets as tie breakers. The selected combination yielded 213 versus 194 deliveries and **337 versus 339** correct proposals in historical folds. The prespecified fresh orientation gate guards against promoting a delivery gain driven by selection.
+
+For the occupancy comparison use the difference of within-event log-sums of exponentiated factorial similarities divided by 32. Fit its offset again. With event mass $p_e$, assign the selected event $p_e\,\mathrm{sigmoid}(32m')$ and its complement within $p_e$. Keep all other events fixed. An empty event stays empty.
+
+### A related class-geometry identity
+
+For class $i$, average unit reference rows to obtain $\mu_i=r_i k_i$ where $k_i$ is the unit centroid. With scoring contrast $k_i-k_j$, the half-sum and half-difference of the two reference class mean scores are
+
+```math
+\begin{aligned}
+B^R_{ij}&=(r_i-r_j)(1-k_i^\top k_j)/2,\\
+S^R_{ij}&=(r_i+r_j)(1-k_i^\top k_j)/2 .
+\end{aligned}
+```
+
+These follow by expanding two inner products. Unequal mean lengths predict a shared score displacement on references. They can also reflect sample size and class heterogeneity. For a complete graph with equal edge weights, fitting $\phi_i-\phi_j$ to the antisymmetric offsets under $\sum_i\phi_i=0$ gives $\phi_i=C^{-1}\sum_j B^R_{ij}$ by the normal equations. Subtract $\phi_i$ from each class score before taking the maximum. Arbitrary pair offsets need not sum to zero around cycles.
+
+On [O*NET](q51/ontology.json), global mean subtraction reduced pair-offset RMSE from 0.03690 to 0.03064 and raised macro recall from 55.80% to 57.26%, yet it repaired 16 titles and damaged 40. The coherent length correction repaired one and damaged four. Class-pair bias, class balance and total correct decisions answer different questions. None of the class probes supplies role supervision.
+
+### Fresh evidence for and against the offset hypothesis
+
+The [paired audit](q51/results.json) covers all eight forms of each supported direction, independent of the one-form purchase experiment. Each pairing uses the same 10,992 statements. The sign and bias columns condition on both unordered events being retrieved correctly. Invalid event pairs cannot count as complete. Bias RMSE is the square root of the mean of the squared pair midpoints.
+
+| Pairing and score | Both events correct | Positive $S$ | Both roles correct | Same answer | Full swap | Bias RMSE × 1,000 |
+|---|---:|---:|---:|---:|---:|---:|
+| Fixed roster, nearest | 5,494 | 3,966 | 884 | 4,449 | 161 | 1.4146 |
+| Fixed roster, corrected | 5,494 | 3,911 | 871 | 4,440 | 183 | 1.4053 |
+| Fixed actor position, nearest | 5,492 | 3,112 | 2,799 | 617 | 2,076 | 0.5342 |
+| Fixed actor position, corrected | 5,492 | 3,090 | 2,759 | 662 | 2,071 | 0.5312 |
+| Passive returns, nearest across voices | 687 | 676 | 560 | 121 | 6 | 6.2789 |
+| Passive returns, passive keys | 687 | 687 | 584 | 103 | 0 | 6.7828 |
+| Passive returns, passive keys and correction | 687 | 687 | 617 | 70 | 0 | 6.0180 |
+
+On fixed rosters the proposed correction lost 97 positive contrasts and gained 42, a net −55 [−81, −29]. The lower bound was −1.47 percentage points over all 5,496 scheduled pairs, below the −1 point safeguard. The paired change in the sum of squared biases was $-1.44\times10^{-4}$ with a 95% interval from $-3.54\times10^{-4}$ to $6.01\times10^{-5}$. The unpenalized fit reduced bias RMSE further to 1.2487 in the table's units but retained only 3,817 positive contrasts. Even the single-form Brier score at fixed inverse temperature 32 moved from 0.249031 to 0.249068, counting wrong events as unit loss.
+
+The [diagnostic substitution](q51/cross.json) isolates what happened to the two coordinates. In the proposal row, both events were correctly retrieved for 5,494 pairs. At return, all 687 were. The passive comparison holds the key voice fixed.
+
+| Correct calls | Original $(B,S)$ | Common part only $(B',S)$ | Separation only $(B,S')$ | Joint $(B',S')$ |
+|---|---:|---:|---:|---:|
+| Proposal on valid pairs | 6,217 | 6,196 | 6,197 | 6,182 |
+| Passive return | 1,271 | 1,304 | 1,271 | 1,304 |
+
+At proposal the shared component alone repaired 226 and damaged 247 decisions. At return it repaired 47 and damaged 14. Replacing only the signed separation exchanged one correct and one wrong return. The aggregate gain of 33 on the full passive bank is reproduced by the common component. This substitution is diagnostic evidence for an offset effect specific to passive readback. It does not give the receiver either counterfactual.
+
+On the original 525 verified directions, [receiver-only comparisons](q51/receiver.json) separate the +24 into +10 [4, 17] from restricting keys to passive and +14 [6, 23] from correcting that margin. Compared with the simple Q43 sentence-mean correction the selected receiver gained just two [−2, 6]. On the new 525 receipts they tied. These post-hoc 95% family intervals use the primary resampling schedule without multiplicity adjustment. There is evidence for the passive offset, but little evidence here that learning the more complex context rule adds value over the global sentence control.
+
+Finally, the S15 neutral-key Gibbs distribution on all supported passive returns at inverse temperature 32 had mean event, conditional role and conditional voice entropies of 0.381, 0.985 and 0.884 bits respectively, summing before rounding to 2.249 bits. The near-one-bit role entropy describes this fixed temperature. It can coexist with high argmax accuracy when margins are small and consistently signed.
