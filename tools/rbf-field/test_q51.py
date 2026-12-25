@@ -100,6 +100,70 @@ class Q51(unittest.TestCase):
             src.ask(0, 1)
         src.ask.cache_clear()
 
+    def test_reference_offsets(self):
+        from q51_ontology import offsets
+
+        mu = np.array([[0.25, 0.0, 0.0], [0.0, 0.5, 0.0], [0.0, 0.0, 0.5]])
+        b, phi = offsets(mu)
+        self.assertAlmostEqual(b[0, 1], -0.125)
+        self.assertEqual(b[1, 2], 0)
+        self.assertAlmostEqual(phi.sum(), 0)
+        self.assertTrue(np.allclose(b, -b.T))
+        self.assertTrue(np.allclose((b - phi[:, None] + phi[None, :]).sum(1), 0))
+
+    def test_mass_preserves_empty_event(self):
+        from q51_geometry import redistribute
+
+        joint = np.array([[[0.0, 0.0], [0.2, 0.8]], [[0.3, 0.1], [0.5, 0.1]]])
+        mass = joint.sum(2)
+        after = redistribute(joint, mass, np.array([0, 1]), np.array([1.0, 0.0]))
+        self.assertTrue(np.array_equal(after[0], joint[0]))
+        self.assertTrue(np.allclose(after[1, 1], [0.3, 0.3]))
+        self.assertTrue(np.allclose(after.sum(2), mass))
+
+    def test_penalty_suppresses_disagreement(self):
+        from q51_model import fit
+
+        rng = np.random.default_rng(42)
+        x = rng.normal(size=(120, 2, 17))
+        pair = x[:, :, 0] + 0.1 * rng.normal(size=(120, 2))
+        model = fit(pair, x)
+
+        def variation(arm):
+            return np.linalg.norm(np.diff(x[:, :, :12] @ model[arm], axis=1))
+
+        self.assertLess(variation("context"), variation("free"))
+
+    def test_paired_audit_preserves_physical_roster(self):
+        from q51_audit import paired
+
+        for i in (0, 48, 128, N - 1):
+            items = block(i)[-1]
+            for fixed_position in (False, True):
+                p, r = paired(i, fixed_position)
+                self.assertEqual(p.shape, (24, 2))
+                self.assertEqual(r.shape, (3, 2))
+                for j, k in p:
+                    a, b = items[j], items[k]
+                    self.assertEqual(a[1] ^ 1, b[1])
+                    self.assertEqual(a[2:4], b[2:4])
+                    self.assertEqual(a[-1] == b[-1], fixed_position)
+                    self.assertEqual(
+                        a[0].split(" met,")[0] == b[0].split(" met,")[0],
+                        not fixed_position,
+                    )
+
+    def test_receiver_cannot_consume_opposite(self):
+        fit = self.model["fit"][1]
+        a = features(self.x, self.k, self.means, True)
+        changed = self.x.copy()
+        changed[1:] *= -1
+        b = features(changed, self.k, self.means, True)
+        for arm in fit:
+            self.assertAlmostEqual(
+                margin(a, fit, arm)[0], margin(b, fit, arm)[0], places=12
+            )
+
 
 if __name__ == "__main__":
     unittest.main()
