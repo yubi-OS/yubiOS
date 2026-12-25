@@ -1,0 +1,128 @@
+
+U-Boot TPL 2027.01-rc2-gf8d23e46a71e (Nov 23 2026 - 08:47:16)
+lpddr4_set_rate: change freq to 400MHz 0, 1
+Channel 0: LPDDR4, 400MHz
+BW=32 Col=10 Bk=8 CS0 Row=16 CS=1 Die BW=16 Size=2048MB
+Channel 1: LPDDR4, 400MHz
+BW=32 Col=10 Bk=8 CS0 Row=16 CS=1 Die BW=16 Size=2048MB
+256B stride
+lpddr4_set_rate: change freq to 800MHz 1, 0
+Trying to boot from BOOTROM
+Returning to boot ROM...
+
+U-Boot SPL 2027.01-rc2-gf8d23e46a71e (Nov 23 2026 - 08:47:16 +0000)
+Trying to boot from MMC2
+## Checking hash(es) for config config-1 ... OK
+## Checking hash(es) for Image atf-1 ... sha256+ OK
+## Checking hash(es) for Image u-boot ... sha256+ OK
+## Checking hash(es) for Image fdt-1 ... sha256+ OK
+## Checking hash(es) for Image atf-2 ... sha256+ OK
+## Checking hash(es) for Image atf-3 ... sha256+ OK
+## Checking hash(es) for Image atf-4 ... sha256+ OK
+load_simple_fit: Skip load 'atf-5': image size is 0!
+## Checking hash(es) for Image tee-1 ... sha256+ OK
+## Checking hash(es) for Image tee-2 ... sha256+ OK
+NOTICE:  BL31: v2.15.0(release):yubiOS-e2c7eb120f0fe8048f3e7e158536e39b97a4830e
+NOTICE:  BL31: Built : 2026-11-23 08:47:16 UTC
+
+
+U-Boot 2027.01-rc2-gf8d23e46a71e (Nov 23 2026 - 08:47:16 +0000)
+
+SoC: Rockchip rk3399
+Reset cause: POR
+Model: Pine64 RockPro64 v2.1
+DRAM:  4 GiB (total 3.9 GiB)
+PMIC:  RK808 
+Core:  325 devices, 37 uclasses, devicetree: separate
+MMC:   mmc@fe310000: 3, mmc@fe320000: 1, mmc@fe330000: 0
+Loading Environment from SPIFlash...SF:    Detected gd25q128 with page size 256 Bytes, erase size 4 KiB, total 16 MiB
+*** Warning - bad CRC, using default environment
+
+In:    serial,usbkbd
+Out:   serial,vidconsole
+Err:   serial,vidconsole
+Model: Pine64 RockPro64 v2.1
+Net:   eth0: ethernet@fe300000
+[?25h
+[2KHit any key to stop autoboot: 1[2KHit any key to stop autoboot: 0
+YUBIOS_TPM_OK
+7[r[999;999H[6n8Card did not respond to voltage select! : -110
+Card did not respond to voltage select! : -70
+Card did not respond to voltage select! : -70
+rpmb_get_dev_info:MMC device 0 init failed
+Booting: Label: mmc 1 Device path: /VenHw(e61d73b9-a384-4acc-aeab-82e828f3628b,0000000000000000)/SD(1)/SD(1)
+P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J]3008;start=c359399314d34903becfcb3e5b825205;user=root;hostname=fedora;machineid=e9b0f81ba4ab458bbe91aac58f4f132d;bootid=573f835abfbf49d19276d6ee991e0857;pid=1;pidfdid=1;comm=systemd;type=boot\[[0;32m  OK  [0m] Started [0;1;39mplymouth-start.service[0m - Show Plymouth Boot Screen.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-plymouth.path[0m - Forward Password Requests to Plymouth Directory Watch.
+[[0;32m  OK  [0m] Reached target [0;1;39mcryptsetup.target[0m - Local Encrypted Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mpaths.target[0m - Path Units.
+[[0;32m  OK  [0m] Reached target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Reached target [0;1;39mbasic.target[0m - Basic System.
+[0;31malg: ahash: rk-sha1 export() overran state buffer on test vector 0, cfg="import/export"[0m
+[0;31malg: ahash: rk-sha256 export() overran state buffer on test vector 0, cfg="import/export"[0m
+[0;31malg: ahash: rk-md5 export() overran state buffer on test vector 0, cfg="import/export"[0m
+[0;31mrk3399-dmc-freq ffa80000.memory-controller: Invalid operating-points in device tree.[0m
+[0;31mrk3399-dmc-freq ffa80000.memory-controller: probe with driver rk3399-dmc-freq failed with error -22[0m
+
+U-Boot TPL 2027.01-rc2-gf8d23e46a71e (Nov 23 2026 - 08:47:16)
+lpddr4_set_rate: change freq to 400MHz 0, 1
+Channel 0: LPDDR4, 400MHz
+BW=32 Col=10 Bk=8 CS0 Row=16 CS=1 Die BW=16 Size=2048MB
+Channel 1: LPDDR4, 400MHz
+BW=32 Col=10 Bk=8 CS0 Row=16 CS=1 Die BW=16 Size=2048MB
+256B stride
+lpddr4_set_rate: change freq to 800MHz 1, 0
+Trying to boot from BOOTROM
+Returning to boot ROM...
+
+U-Boot SPL 2027.01-rc2-gf8d23e46a71e (Nov 23 2026 - 08:47:16 +0000)
+Trying to boot from MMC2
+## Checking hash(es) for config config-1 ... OK
+## Checking hash(es) for Image atf-1 ... sha256+ OK
+## Checking hash(es) for Image u-boot ... sha256+ OK
+## Checking hash(es) for Image fdt-1 ... sha256+ OK
+## Checking hash(es) for Image atf-2 ... sha256+ OK
+## Checking hash(es) for Image atf-3 ... sha256+ OK
+## Checking hash(es) for Image atf-4 ... sha256+ OK
+load_simple_fit: Skip load 'atf-5': image size is 0!
+## Checking hash(es) for Image tee-1 ... sha256+ OK
+## Checking hash(es) for Image tee-2 ... sha256+ OK
+NOTICE:  BL31: v2.15.0(release):yubiOS-e2c7eb120f0fe8048f3e7e158536e39b97a4830e
+NOTICE:  BL31: Built : 2026-11-23 08:47:16 UTC
+
+
+U-Boot 2027.01-rc2-gf8d23e46a71e (Nov 23 2026 - 08:47:16 +0000)
+
+SoC: Rockchip rk3399
+Reset cause: POR
+Model: Pine64 RockPro64 v2.1
+DRAM:  4 GiB (total 3.9 GiB)
+PMIC:  RK808 
+Core:  325 devices, 37 uclasses, devicetree: separate
+MMC:   mmc@fe310000: 3, mmc@fe320000: 1, mmc@fe330000: 0
+Loading Environment from SPIFlash...SF:    Detected gd25q128 with page size 256 Bytes, erase size 4 KiB, total 16 MiB
+*** Warning - bad CRC, using default environment
+
+In:    serial,usbkbd
+Out:   serial,vidconsole
+Err:   serial,vidconsole
+Model: Pine64 RockPro64 v2.1
+Net:   eth0: ethernet@fe300000
+[?25h
+[2KHit any key to stop autoboot: 1[2KHit any key to stop autoboot: 0
+YUBIOS_TPM_OK
+7[r[999;999H[6n8Card did not respond to voltage select! : -110
+Card did not respond to voltage select! : -70
+Card did not respond to voltage select! : -70
+rpmb_get_dev_info:MMC device 0 init failed
+Booting: Label: mmc 1 Device path: /VenHw(e61d73b9-a384-4acc-aeab-82e828f3628b,0000000000000000)/SD(1)/SD(1)
+P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J]3008;start=c71e0ee969824c2ab1643bc6eb3b86f8;user=root;hostname=fedora;machineid=74261eea8def41789e9b283d8b2e9f32;bootid=cd49ff4122d74f3b9e5f0901f0a196cd;pid=1;pidfdid=1;comm=systemd;type=boot\[[0;32m  OK  [0m] Started [0;1;39mplymouth-start.service[0m - Show Plymouth Boot Screen.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-plymouth.path[0m - Forward Password Requests to Plymouth Directory Watch.
+[[0;32m  OK  [0m] Reached target [0;1;39mcryptsetup.target[0m - Local Encrypted Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mpaths.target[0m - Path Units.
+[[0;32m  OK  [0m] Reached target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Reached target [0;1;39mbasic.target[0m - Basic System.
+[0;31mrk3399-dmc-freq ffa80000.memory-controller: Invalid operating-points in device tree.[0m
+[0;31mrk3399-dmc-freq ffa80000.memory-controller: probe with driver rk3399-dmc-freq failed with error -22[0m
+[0;31malg: ahash: rk-md5 export() overran state buffer on test vector 0, cfg="import/export"[0m
+[0;31malg: ahash: rk-sha1 export() overran state buffer on test vector 0, cfg="import/export"[0m
+[0;31malg: ahash: rk-sha256 export() overran state buffer on test vector 0, cfg="import/export"[0m
