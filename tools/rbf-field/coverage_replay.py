@@ -8,6 +8,7 @@ from zipfile import ZipFile
 from coverage_audit import audit
 from coverage_data import D, N, generate
 from coverage_freeze import run
+from coverage_sparse import simulate
 from q48_data import digest
 from q48_model import load
 
@@ -34,10 +35,11 @@ def replay(archive):
         assert run(root) == lock
         result = audit(root)
         assert result == load(D / "results.json")
+        assert simulate(root) == load(D / "sparse.json")
         for name in ("plans", "blocks", "former-receipts", "names-receipts"):
             assert z.read(name + ".json") == (root / (name + ".json")).read_bytes()
         print(
-            "Reproduced fresh vectors' hashes, plans, tensor checks, EV02 replies, block counts and comparisons."
+            "Reproduced fresh vectors' hashes, plans, tensor checks, EV02 replies, block counts, reduced pools and comparisons."
         )
 
 

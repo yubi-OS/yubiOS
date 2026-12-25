@@ -102,3 +102,19 @@ class Coverage(unittest.TestCase):
                 ]
             )
             self.assertAlmostEqual(exact, out[f"retain{r}"])
+
+    def test_reduced_pool_order(self):
+        from coverage_sparse import order_pool
+
+        rng = np.random.default_rng(8700)
+        order = rng.permutation(100)
+        rank = np.argsort(order)
+        slots = rng.integers(10, size=100)
+        pools = np.array([rng.permutation(100)[:28] for _ in range(16)])
+        for diversify in (True, False):
+            selected = order_pool(pools, rank, slots, diversify)
+            for pool, out in zip(pools, selected, strict=True):
+                expected = np.array([j for j in order if j in pool])
+                if diversify:
+                    expected = balanced(expected, slots)
+                np.testing.assert_array_equal(out, expected[:14])
