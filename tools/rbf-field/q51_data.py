@@ -43,8 +43,8 @@ def names():
     return p[: 4 * N]
 
 
-def block(i):
-    rng = Random(514000 + i)
+def block(i, PRED=PRED, names=names, seed=514000):
+    rng = Random(seed + i)
     v, w = PRED[i]
     people = names()[4 * i : 4 * i + 4]
     pairs = list(combinations(people, 2))
