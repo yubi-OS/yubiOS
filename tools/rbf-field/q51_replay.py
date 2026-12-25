@@ -16,6 +16,8 @@ from q51_geometry import calibrate, evaluate
 from q51_model import D
 from q51_ontology import measure
 from q51_paid import run as pay
+from q51_recount import count
+from q51_return import check, prepare
 from q51_train import train
 
 
@@ -92,6 +94,13 @@ def replay(path):
         pay(root)
         save(root / "results.json", report(root))
         cross(root)
+        assert count(root) == load(D / "recount.json")
+        n = prepare(root)
+        for j in range(0, n, 240):
+            restore(f"retry{j}.f32")
+            assert z.read(f"retry{j}.json") == (root / f"retry{j}.json").read_bytes()
+        check(root)
+        assert load(root / "retry.json") == load(D / "retry.json")
         evaluate(root)
         save(root / "ontology.json", measure(root))
         for key in ["results", "cross", "geometry", "ontology"]:
