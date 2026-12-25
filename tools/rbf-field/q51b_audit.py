@@ -12,7 +12,7 @@ from q51_paid import evaluate
 from q51_recount import count
 from q51_return import check, prepare
 from q51b_data import SPLIT, N, block
-from q51b_model import D
+from q51b_model import OLD, D
 
 
 def details(i, out, logs):
@@ -70,6 +70,7 @@ def run(root):
     assert digest(root / "blind.json") == digest(D / "blind.json")
     seal = load(root / "blind.json")
     model = load(D / "model.json")
+    assert model["receiverFit"] == digest(OLD / "model.json")
     for name, h in seal["hashes"].items():
         assert digest(D / name) == h
     reports = []
@@ -92,7 +93,7 @@ def run(root):
     save(root / "receipts.json", logs)
     save(root / "details.json", details_all)
     for tag, start, stop in [("primary", 0, SPLIT), ("replication", SPLIT, N)]:
-        result = report(root, stop - start, D, block, start)
+        result = report(root, stop - start, D, block, start, load(OLD / "model.json"))
         save(root / "results.json", result)
         result["recount"] = count(root, stop - start, D, block, start)
         result["decomposition"] = aggregate(details_all[start:stop])

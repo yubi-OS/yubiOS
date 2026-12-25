@@ -136,7 +136,14 @@ def aggregate(rows):
     return result
 
 
-def report(root, N=N, D=D, block=block, start=0):
+def ratio_bounds(numerator, denominator):
+    """A resample without valid events cannot establish the contrast gate."""
+    if np.any(denominator <= 0):
+        return [None, None]
+    return np.quantile(numerator / denominator, [0.025, 0.975]).tolist()
+
+
+def report(root, N=N, D=D, block=block, start=0, decoder_model=None):
     model = load(D / "model.json")
     reports = load(root / "reports.json")[start : start + N]
     assert len(reports) == N
@@ -255,17 +262,16 @@ def report(root, N=N, D=D, block=block, start=0):
         mechanism["fixedSelection"] = intervals["fixedDirect"][1] > 0
         for field in ("positive", "squaredBias"):
             k = "fixedRoster_" + field
-            ratios = (
-                samples[:, list(delta).index(k)]
-                / samples[:, list(delta).index("validPairs")]
+            denominators = samples[:, list(delta).index("validPairs")]
+            estimate = (
+                intervals[k][0] / intervals["validPairs"][0]
+                if intervals["validPairs"][0]
+                else None
             )
-            intervals[k + "PerValidPair"] = [
-                intervals[k][0] / intervals["validPairs"][0],
-                *np.quantile(ratios, [0.025, 0.975]).tolist(),
-            ]
-        mechanism["positiveContrast"] = (
-            intervals["fixedRoster_positivePerValidPair"][1] > -0.01
-        )
+            bound = ratio_bounds(samples[:, list(delta).index(k)], denominators)
+            intervals[k + "PerValidPair"] = [estimate, *bound]
+        lower = intervals["fixedRoster_positivePerValidPair"][1]
+        mechanism["positiveContrast"] = lower is not None and lower > -0.01
     transfer = all(
         intervals[t + "_" + k][0] > 0
         for t in ["transfer", "oneway"]
@@ -280,7 +286,7 @@ def report(root, N=N, D=D, block=block, start=0):
         "gates": gates,
         "mechanism": mechanism,
         "transfer": transfer,
-        "decoder": old_decoder(root, model),
+        "decoder": old_decoder(root, decoder_model or model),
         "digests": {
             s: digest(root / f"{s}.json")
             for s in ["reports", "receipts", "contrasts", "blind"]

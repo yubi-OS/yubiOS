@@ -92,3 +92,10 @@ class BiasTest(unittest.TestCase):
             self.assertEqual(sum(state[t // 2] == "yes" for t in ids), 6)
             self.assertEqual(manifest["blocks"][str(i)][1], first)
             self.assertEqual(y[142:], [-1] * 4)
+
+    def test_empty_valid_resample(self):
+        from q51_audit import ratio_bounds
+
+        x = np.array([0, 1])
+        self.assertEqual(ratio_bounds(x, x), [None, None])
+        self.assertEqual(ratio_bounds(x + 1, 2 * x + 2), [0.5, 0.5])
