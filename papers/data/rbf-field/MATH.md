@@ -2613,6 +2613,8 @@ Two nontrivial reference-only alternatives hold the retrieved event fixed. The p
 
 The one-form sparse run had 107 distinct verified directions. All were also verified in the dense run and the same seven failed in both. Of 193 directions verified only in the dense run, 17 failed there. The observed 93.46% sparse versus 92.00% dense conditional accuracy difference is fully accounted for by which directions reached readback.
 
+[Jump to the Q51b follow-up](#q51b)
+
 <a id="q51"></a>
 
 ## Q51 · Can a single observation reveal common directional bias?
@@ -2725,3 +2727,90 @@ At proposal the shared component alone repaired 226 and damaged 247 decisions. A
 On the original 525 verified directions, [receiver-only comparisons](q51/receiver.json) separate the +24 into +10 [4, 17] from restricting keys to passive and +14 [6, 23] from correcting that margin. Compared with the simple Q43 sentence-mean correction the selected receiver gained just two [−2, 6]. On the new 525 receipts they tied. These post-hoc 95% family intervals use the primary resampling schedule without multiplicity adjustment. There is evidence for the passive offset, but little evidence here that learning the more complex context rule adds value over the global sentence control.
 
 Finally, the S15 neutral-key Gibbs distribution on all supported passive returns at inverse temperature 32 had mean event, conditional role and conditional voice entropies of 0.381, 0.985 and 0.884 bits respectively, summing before rounding to 2.249 bits. The near-one-bit role entropy describes this fixed temperature. It can coexist with high argmax accuracy when margins are small and consistently signed.
+
+<a id="q51b"></a>
+
+## Q51b · Estimating the offset on a grammatical axis
+
+[Experiment](DATAFLOW.md#q51b) · [Historical fit](q51b/model.json) · [Implementation](../../../tools/rbf-field/q51b_model.py)
+
+Q51 used a different winning key for each role and sometimes a different contrast vector for each query. A common shift is easier to define on a fixed axis. Q51b uses two historical axes, one for **which name is the grammatical subject** and one for **whether that subject acts or receives the action**. In “A and B met, and the former was helped by the latter,” A is the first name and the subject, yet B acts. Learning the subject alone would systematically reverse passive clauses.
+
+### A constraint that prevents erasing the entire margin
+
+For the subject fit, pair historical observations at fixed names in order, predicate, opening and voice. Put the first-name subject first in each pair. For the voice fit, keep the subject position fixed instead and put the active clause first. These are supervised contrasts constructed on Q51 history alone. For either fit, write
+
+```math
+c_i=\frac{x_{i+}+x_{i-}}2,\qquad
+d_i=\frac{x_{i+}-x_{i-}}2,\qquad
+\mu=\frac1n\sum_i c_i,\qquad d=\frac1n\sum_i d_i .
+```
+
+The direct score uses $w_0=d/(d^\top d)$ when $d\ne0$. A linear correction $b^\top(x-\mu)$ leaves mean historical half-contrast unchanged if $b^\top d=0$. Set $w=w_0-b$. The new [fit](../../../tools/rbf-field/q51b_train.py) minimizes the sum of squared midpoint offsets and squared deviations of individual half-contrasts from one, with a ridge penalty.
+
+```math
+C=\sum_i (c_i-\mu)(c_i-\mu)^\top
+  +\sum_i(d_i-d)(d_i-d)^\top + 0.01 I,
+\qquad
+\min_{w^\top d=1} w^\top C w .
+```
+
+Stationarity gives $Cw=\lambda d$. Positive definiteness and the constraint determine the solution uniquely.
+
+```math
+\boxed{w=\frac{C^{-1}d}{d^\top C^{-1}d}},
+\qquad
+\widehat B(x)=(w_0-w)^\top(x-\mu),
+\qquad
+m'(x)=w^\top(x-\mu).
+```
+
+The implementation solves a linear system and guards near-zero denominators. A zero mean contrast supplies no axis and yields a zero score. The unit constraint applies to nondegenerate fits. It protects the **mean reference contrast** only. In particular the fitted direction is also the normalized ridge discriminant obtained from all centered historical rows, since their half scatter differs from $C-0.01I$ by $n dd^\top$, constant in the constrained objective. The paired construction gives the loss a bias interpretation. Accuracy alone cannot distinguish that interpretation from ordinary supervised discrimination.
+
+### Composing one direction
+
+Retrieve the unordered event as in Q51. For each physical roster order average the four pronoun keys spanning two actors and two voices. Let $o$ be the sign of the query's similarity difference between those two averages, $v$ the corrected active-positive voice score and $t_0,t$ the direct and corrected first-subject scores.
+
+```math
+m_0=o\,\mathrm{sign}(v)\,t_0,\qquad
+m_1=o\,\mathrm{sign}(v)\,t,\qquad
+m_0-m_1=o\,\mathrm{sign}(v)\,\widehat B_{\mathrm{subject}}(x).
+```
+
+Exchanging the two event slots flips $o$ and both margins, preserving the physical claim. Neither subject nor voice is read from text or row number at inference. Two sign errors can cancel. The saved error counts therefore use three bits, weighted 4 for roster, 2 for voice and 1 for subject. Event errors are separate. The direct comparison holds both roster and the fitted voice fixed. Comparing the entire score with factorial nearest tests a change in direction estimation, since those score units differ.
+
+For a held-out role pair, let $h_\pm=m_{0,\pm}-m_{1,\pm}$. The evaluator can separate the effect of the mean correction from the effect of changing the contrast.
+
+```math
+B_1=B_0-\frac{h_++h_-}{2},\qquad
+S_1=S_0-\frac{h_+-h_-}{2},\qquad
+\text{both correct}\iff S_1>|B_1|+\epsilon .
+```
+
+The last equivalence assumes both unordered events are right and uses $\epsilon=10^{-10}$ for abstention. The two corrections need not coincide, even within one roster. The following comparisons condition on both events being right and resample whole families, recomputing the valid-pair denominator each time. Opposite messages enter only the evaluation.
+
+### What the correction recovered
+
+| Fixed roster and panel | Valid pairs | Positive $S$ | Complete | Same answer | Full swap | RMS bias | Mean $S$ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| [Primary](q51b/primary.json), direct | 5,376 | 4,424 | 1,107 | 4,048 | 221 | 3.236 | 0.646 |
+| Primary, corrected | 5,376 | 4,419 | 2,123 | 2,852 | 401 | 1.610 | 0.635 |
+| [Replication](q51b/replication.json), direct | 1,536 | 1,369 | 309 | 1,188 | 39 | 3.222 | 0.797 |
+| Replication, corrected | 1,536 | 1,363 | 550 | 912 | 74 | 1.667 | 0.760 |
+
+Mean squared bias changed by −7.878 [−9.465, −6.408] and −7.604 [−10.970, −4.765] in squared historical half-contrast units. Positive contrast changed by −0.093 [−0.428, 0.223] and −0.391 [−0.911, 0.130] percentage points, clearing the −1 point safeguard in both. The primary comparison gained 26 positive contrasts and lost 31. Replication gained 5 and lost 11. The cost of resolving same-answer pairs is visible in the increase in full swaps. In the primary run 332 of 401 swaps were active clauses, compared with 55 of 74 in replication.
+
+| Evaluator substitution on the same pairs | Direct $(B_0,S_0)$ | Offset alone $(B_1,S_0)$ | Contrast alone $(B_0,S_1)$ | Joint $(B_1,S_1)$ |
+|---|---:|---:|---:|---:|
+| Primary correct calls / 10,752 | 6,262 | 7,111 | 6,231 | 7,098 |
+| Replication correct calls / 3,072 | 1,806 | 2,026 | 1,792 | 2,012 |
+
+In this decomposition, changing the midpoint alone accounted for the full net gain and slightly more. Changing only the contrast lost 31 and 14 calls. The two effects interact at the decision boundary. In the primary panel the joint change repaired 2,476 calls and harmed 1,640. Pairing those same observations at fixed actor position changes the interpretation. Under that pairing, primary full swaps fell from 1,853 to 1,396 and replication swaps from 523 to 408. The two pairings share every observation.
+
+**The sparse mechanism gate still failed.** Keeping the direct reader's exact purchases and rechecking corrected claims changed primary verifications from 543 to 565, a gain of 22 [−20, 65]. Replication changed from 163 to 164, a gain of 1 [−24, 26]. The original nearest queue also failed the strict positive lower bound, with gains of 50 [0, 100] and 8 [−17, 33]. Thus the full paired inventory supports suppression of shared bias, while sparse, fixed-selection verification remains unresolved.
+
+### What still limits the reader
+
+The three signs can fail together. Of 10,752 supported primary calls, 6,494 had all three signs right and another 604 had two errors that canceled. Subject alone was wrong on 2,282, voice alone on 1,022 and order alone on 327. All three were wrong on 23. The corresponding replication counts were 1,905, 107, 818, 144, 97 and 1. A correct product is insufficient evidence that its grammatical components were individually recovered.
+
+On the primary one-form rows the direct reader oriented 792, the corrected reader 888, and using the raw voice sign with corrected subject oriented 910. In replication the three counts were 234, 235 and 235. These are diagnostics with no reselection. The fixed-link Brier scores use inverse temperature 32 for nearest cosine differences and 1 for the new normalized margins. They changed from 0.2481 to 0.2339 and 0.2484 to 0.2454. They depend on these choices. At the single S15 entropy checkpoint, mean event, conditional role and conditional voice entropies were 0.277, 0.984 and 0.861 bits on primary and 0.290, 0.980 and 0.802 on replication. These describe the neutral-key distribution at inverse temperature 32.
