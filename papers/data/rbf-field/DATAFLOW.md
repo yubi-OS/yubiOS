@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[Q56 validation · Direction, mention order and mutual exclusion](#q56-validation) · [MATH](MATH.md#q56-validation) · [Results](q56v/results.json) · [Pair tests](q56v/pairs.json)
+
 [Q56 · Choosing the transfer direction](#q56) · [MATH](MATH.md#q56) · [Results](q56/results.json) · [Direction pairs](q56/pair-results.json)
 
 [Q55 · Generating facts from a single vector](#q55) · [MATH](MATH.md#q55) · [Results](q55/replication-results.json) · [Open English](q55/regression.json)
@@ -2323,3 +2325,69 @@ With feedback enabled, the [CLI](../../../tools/rbf-field/ssm.py) uses Q56 autom
 [Replay harness](../../../tools/rbf-field/q56_replay.py) · [Replay checks](q56/replay.txt) · [Tests](q56/tests.txt) · [Demo](q56/kit-log.txt)
 
 **Decision.** Use Q56 for transfer proposals. Retain exact source transport for evidence that must survive unchanged. Test unseen names and verbs next, together with an acceptance rule that can admit correct paraphrases while rejecting role reversals. The current conservative rule admitted none of the fresh sample.
+
+<a id="q56-validation"></a>
+
+## Q56 independent validation · When can two readings exclude each other?
+
+**The gain over cosine repeated. The claim that only recipient-first sentences benefit did not.** The frozen selector recovered 88 of 96 directed relationships and 80 complete facts. A separate experiment shows when mutual exclusion helps. A trusted description of how two inputs are related can constrain their joint reading. Their names alone cannot supply that constraint.
+
+[Protocol](q56v/protocol.json) · [Results](q56v/results.json) · [Individual cases](q56v/rows.json) · [Offline explorer](q56v/review.html) · [Mathematics](MATH.md#q56-validation)
+
+### What stayed fixed
+
+The [original Q56](#q56) generator, direction weights, voice estimator, cosine baseline and thresholds stayed unchanged. The evaluation used a [new set of 96 descriptions](../../../tools/rbf-field/q56v_blind.json) and [256 controlled phrasings](../../../tools/rbf-field/q56v_factor.py) of 64 additional facts. The two panels exclude transfers from the earlier Q55 and Q56 test sets even when direction and polarity are ignored. They reuse the known names, verbs, items and counts. They test unfamiliar wording and combinations within this vocabulary.
+
+1. **Input.** Embed all 352 texts with Cloudflare BGE-M3 CLS on 1,024 coordinates. Each observation is processed alone. Pair membership and intended meanings remain outside the selector.
+2. **Propose and return.** Freeze the [3,168 candidate entries](q56v/lists.json) before comparison. Embed 1,642 distinct proposed strings in a separate stream. Check the [input, list and return hashes](q56v/streams.json).
+3. **Rank and restore.** Restore all 352 original text and vector records exactly through SSM1. Regenerate both choices through the shipped inference code, using the bare vector and generated cache. All 704 calls reproduced their lists and indices. [Selection seal](q56v/seal.json) · [Indices and scores](q56v/choices.json)
+4. **Score.** Parse the selected text independently. Count both roles correct only if the actor and recipient are in the right order. A complete fact must also preserve action, count, item and negation. Neither panel returned any verbatim input. All 352 inputs took the event route. The existing conservative gate declined all 352.
+
+### Fresh descriptions
+
+| Sample | Cosine roles | Q56 roles | Cosine complete | Q56 complete |
+| --- | ---: | ---: | ---: | ---: |
+| Original Q56 | 81/96 | 89/96 | 78/96 | 85/96 |
+| Independent panel | 77/96 | **88/96** | 71/96 | **80/96** |
+| Actor first, independent | 41/48 | 44/48 | 36/48 | 39/48 |
+| Recipient first, independent | 36/48 | 44/48 | 35/48 | 41/48 |
+
+Q56 fixed 13 role assignments and broke two. It fixed 11 complete facts and broke two. Both paired gains over cosine had positive lower bootstrap bounds. The independent result cleared the 75% complete-fact threshold. **The field-preservation check failed.** Count and item stayed at 96/96 and verb accuracy rose from 86 to 87, but polarity fell from 96 to 95.
+
+Case **v086** illustrates the failure. The text says Kai sold Tess eleven maps. Cosine kept the sale affirmative but reversed the people. Q56 restored their roles and denied the sale. No candidate had both the correct direction and affirmative polarity. Seven of the 16 errors lacked a correct candidate. The remaining nine passed over an available answer. In the earlier panel these counts were three and eight. Four of the five fewer complete recoveries therefore correspond to the lower candidate ceiling.
+
+A separate wording review flagged **v021** and **v035**. “Not mailed … as planned” could deny the mailing or qualify how it happened. Both methods matched both supplied labels. Removing the pair leaves 86/94 versus 75/94 roles and 78/94 versus 69/94 facts, with the same net gains. The primary analysis retains them.
+
+### Does mentioning the recipient first explain the gain?
+
+Recipient-first inputs gained eight correct directions and actor-first inputs gained three. Both finished at 44/48. The difference between gains was uncertain. The controlled panel crossed the two mention orders with active and passive voice, keeping each underlying transfer, polarity, quantity and time phrase fixed.
+
+| Construction, 64 events per row | Cosine roles | Q56 roles | Change | Q56 complete |
+| --- | ---: | ---: | ---: | ---: |
+| Active, actor first | 64 | 64 | 0 | 64 |
+| Active, recipient first | 52 | 60 | +8 | 59 |
+| Passive, actor first | 42 | 55 | +13 | 53 |
+| Passive, recipient first | 54 | 56 | +2 | 53 |
+
+Across these variants Q56 recovered 235/256 directions and 229/256 complete facts, compared with 212 and 206 for cosine. The largest gain was on the passive construction with the actor's “by” phrase before the recipient's “to” phrase. In active sentences the recipient-first form moves the indirect object to the front. These changes also affect syntax. The observed benefit depends on the construction and the baseline's room to improve.
+
+### Where mutual exclusion worked
+
+The [experimental rules](../../../tools/rbf-field/q56v_mutex.py) operate on proposed interpretations. They do not synchronize computer threads. The default CLI and source reader are unchanged.
+
+| Constraint | Comparison | Finding |
+| --- | --- | --- |
+| Force one direction from the signed role estimate, then choose by cosine | One observation, 96 descriptions | 87 correct roles and 80 complete facts versus 88 and 80 for Q56. The hard lock cost one direction. |
+| Defer when cosine and the role estimate disagree | 78 accepted | 73 correct roles and 68 complete facts. The rule withheld 15 correct directions. |
+| Rank by distance to the best opposite reading | 77 accepted by each rule | 75 correct roles versus 72 when ranked by selected cosine. Both retained 70 complete facts. This comparison sets coverage retrospectively. |
+| Require opposite directions for a known swap pair | Both outputs correct, 32 original pairs | Roles rose from 25 to 31 pairs and complete facts from 24 to 28. |
+| Require equal directions for known paraphrases | Both outputs correct, 128 pairs within voice | Roles rose from 112 to 119 pairs and complete facts from 108 to 115. |
+| Incorrectly require opposite directions for paraphrases | Same 128 pairs | Zero pairs retained both directions correctly. |
+
+The [paired experiment](q56v/pairs.json) uses extra information specifying how the observations are related. The model never had to infer that relationship. The [exploratory gap threshold](q56v/gate.json), set from the earlier 96 scores alone after seeing the new results, accepted 72/96 fresh inputs. It got 70 directions and 65 complete facts right and deferred 18 correct directions. It needs another prospective test.
+
+**Reasoning after selection.** A transfer from A to B can coexist with a later return from B to A. In [22 constructed logic cases](q56v/ledger.json), an unrestricted direction lock made six mistakes, including three false contradictions on unknowns. A lock confined to externally certified single-transfer contexts passed 22/22. The [independent enumeration](../../../tools/rbf-field/test_q56v_ledger.py) checked 7,344 policy, premise and query combinations. These checks assume exact input facts and supplied context identifiers.
+
+**Decision.** Retain Q56 as the default selector. Apply joint constraints experimentally only when the input contract supplies the relationship. For an isolated observation, investigate deferring to the source on a small direction gap. The next generator test should offer the missing direction and polarity combinations exemplified by v086, then check for newly introduced errors on fresh cases.
+
+[Replay harness](../../../tools/rbf-field/q56v_replay.py) · [Offline checks](q56v/replay.txt) · [Test suite](q56v/tests.txt)

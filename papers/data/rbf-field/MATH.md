@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q56
 
+[Q56 validation · Direction, mention order and mutual exclusion](#q56-validation) · [DATAFLOW](DATAFLOW.md#q56-validation) · [Results](q56v/results.json) · [Pair tests](q56v/pairs.json)
+
 [Q56 · Ranking directed facts](#q56) · [DATAFLOW](DATAFLOW.md#q56) · [Results](q56/results.json) · [Direction pairs](q56/pair-results.json)
 
 [Q55 · Directed events from one vector](#q55) · [DATAFLOW](DATAFLOW.md#q55) · [Results](q55/replication-results.json) · [Open English](q55/regression.json)
@@ -3384,3 +3386,101 @@ Both lower bounds exceed zero under the specified resampling. The fresh test mee
 **Two-direction sensitivity.** For each pair count success only when both independently selected outputs match their respective targets. On the 32 original matched pairs the net gain was one pair for either outcome, with a role interval from −6.25 to +15.63 points. The [secondary completion](q56/pair-results.json) adds the 32 missing counterparts without changing the selector. Over all 64 pairs the role gain was 8/64, or +12.50 points, with interval +1.56 to +23.44. The complete-fact gain was 7/64, with interval 0 to +21.88. The second analysis reuses the primary sample and cannot serve as independent confirmation.
 
 The unrestricted English result remains 32/96 correct with both selectors. Only two of 128 unrestricted inputs entered the event route. The test supports improved selection among directed transfer hypotheses within this inventory. It leaves general-purpose semantic reconstruction unresolved.
+
+<a id="q56-validation"></a>
+
+## Q56 validation · Direction, grammatical construction and mutual exclusion
+
+[Data flow](DATAFLOW.md#q56-validation) · [Protocol](q56v/protocol.json) · [Primary estimates](q56v/results.json) · [Paired constraints](q56v/pairs.json) · [Logic controls](q56v/ledger.json)
+
+### Replication and sampling units
+
+Let $`R_i`$ indicate that both people occupy the correct roles, and $`F_i`$ that all six fields agree. An absent or unreadable frame scores zero. For either outcome, $`\delta_i`$ is the Q56 indicator minus the cosine indicator on the same ordered list. Each of the 64 unordered name pairs contributes a block. In the 96-description sample a block contains one or two observations. In the controlled grammar experiment it contains four.
+
+For each of 10,000 draws with seed 5607, resample the 64 blocks with replacement. If $`n_g`$ counts rows and $`w_g`$ is the sampled multiplicity of block $`g`$, compute
+
+```math
+\widehat{\Delta}^{*}=
+\frac{\sum_g w_g\sum_{i\in g}\delta_i}
+     {\sum_g w_g n_g}.
+```
+
+Use the same calculation with a single indicator for an absolute rate. To compare with the old panel, use the same multiplicities for corresponding name pairs and separate row denominators. The intervals below are the 2.5th and 97.5th percentiles. Shared people and vocabulary limit population interpretations.
+
+| Independent sample | Roles | Complete facts |
+| --- | ---: | ---: |
+| Q56 rate | 91.67% | 83.33% |
+| 95% interval | 86.14% to 96.77% | 74.26% to 91.40% |
+| Q56 minus cosine, percentage points | +11.46 | +9.38 |
+| 95% interval, percentage points | +4.21 to +19.15 | +2.27 to +16.50 |
+| New Q56 minus earlier Q56, percentage points | −1.04 | −5.21 |
+| 95% interval, percentage points | −7.56 to +5.40 | −16.65 to +5.91 |
+
+The positive gains over cosine repeated. The historical differences include zero within their intervals. This does not establish equality. In particular, the lower limit on the complete-fact rate is below 75% even though the observed 80/96 exceeded that point target. One polarity loss failed the separate field-stability criterion.
+
+### Is the gain specific to recipient-first wording?
+
+For a given voice $`v`$ define the contrast on **role gains**, keeping the difference between methods separate from either method's final accuracy.
+
+```math
+C_v=\bar\delta_{v,\mathrm{recipient\ first}}
+    -\bar\delta_{v,\mathrm{actor\ first}}.
+```
+
+The independently worded panel uses 32 disjoint name pairs in each order. Resample blocks separately within those two strata. The recipient-first gain was 8/48 and the actor-first gain was 3/48. Their difference was **+10.42 percentage points**, with interval −4.12 to +25.53. The original concentration of all net gains in one order did not recur.
+
+In the controlled panel resample each four-row block intact. The same unordered pair supplies both orders in each voice. The signs of the two contrasts differ.
+
+```math
+\begin{aligned}
+C_{\mathrm{active}} &= (8-0)/64 = 0.125,\\
+C_{\mathrm{passive}} &= (2-13)/64 = -0.171875.
+\end{aligned}
+```
+
+The intervals in percentage points were +3.13 to +23.44 for active and −29.69 to −4.69 for passive. Pooled over voice the contrast was −2.34 points, with interval −10.16 to +5.47. An exploratory difference of contrasts was +29.69 points, with interval +12.50 to +46.88. Active fronting and passive phrase order are different grammatical interventions. These results do not imply a universal ordering rule.
+
+### Three scopes of exclusion
+
+**One observation.** Group the frozen event candidates by orientation $`d\in\{+,-\}`$ using an arbitrary fixed order of the two names. For each orientation take the best Q56 ranking score from the original list. When the near-match bypass applies, use cosine scores. Multiple phrasings of one orientation cannot vote multiple times.
+
+```math
+M_i^d=\max_{c:\,d(c)=d}J_i(c),\qquad
+m_i=M_i^+-M_i^-,\qquad
+g_i=|m_i|.
+```
+
+Q56 already returns one candidate. Requiring the selected orientation to agree with the signed role estimate alone removes cosine's ability to overturn the role preference. This [hard lock](../../../tools/rbf-field/q56v_mutex.py) repaired one role error and introduced two on the primary panel. Its net change was −1.04 points with interval −4.65 to +2.15.
+
+A different choice is to defer when $`g_i<\tau`$. The [exploratory cutoff](../../../tools/rbf-field/q56v_gate.py) took the 20th percentile of the original 96 gaps, $`\tau\approx0.03496`$. On fresh data this retained 72 observations. The distinction between precision among retained cases and correct delivery over the entire panel matters.
+
+```math
+\begin{aligned}
+\Pr_{\mathrm{sample}}(R=1\mid g\ge\tau)&=70/72,\\
+\Pr_{\mathrm{sample}}(R=1,\ g\ge\tau)&=70/96.
+\end{aligned}
+```
+
+The gap measures orientation competition only. Of these 72, seven still had a wrong field. Selecting the largest gaps at equal coverage improved direction accuracy relative to ranking by selected cosine, but both returned 70 complete facts among 77 accepted observations. A deferred decision requests evidence and carries no truth label.
+
+**Two explicitly related observations.** If a trusted source says the two descriptions swap roles, the feasible joint scores are
+
+```math
+S_{+-}=M_1^+ + M_2^-,
+\qquad
+S_{-+}=M_1^- + M_2^+ .
+```
+
+Their difference is $`m_1-m_2`$. If the two descriptions explicitly denote the same directed event, the feasible assignments are instead $`++`$ and $`--`$, with difference $`m_1+m_2`$. The solver declines missing compatible assignments and exact ties between directions. This is a two-observation inference problem. It cannot be counted toward the 88/96 single-observation result.
+
+On 32 known swaps, the opposite-direction rule raised both-role success from 25 to 31 pairs, a gain of 18.75 points with interval +6.25 to +34.38. Both complete facts survived in 28 versus 24 pairs. On the 128 same-event paraphrase pairs the equality constraint recovered both roles in 119 versus 112. An opposite-direction lock necessarily fails on these pairs because the two gold orientations agree.
+
+**A ledger with trusted event identity.** The Q55 ledger tracks independent nonnegative totals. Extend the key by a supplied scope $`s`$. For a fixed action and item, only a scope certified to contain at most one transfer between the two people permits
+
+```math
+N_{s,a,b}\,N_{s,b,a}=0 .
+```
+
+Both totals may be zero. A positive total in one direction forces zero in the other. Excluding a particular positive count still allows zero, so it cannot activate that inference. Across distinct scopes both directions remain possible.
+
+The [solver](../../../tools/rbf-field/q56v_ledger.py) tests a query and its complement for feasibility. An independent finite enumeration used only equality literals at 0 and 3 and a positivity test. Representatives $`\{0,1,3\}`$ suffice because every other positive integer behaves like 1 under those predicates. Four directional totals give $`3^4`$ worlds. Sixteen literals give 153 premise multisets of size at most two. Across three policies and 16 queries this yields $`153\times3\times16=7344`$ comparisons. All matched. This validates the logic under the supplied scope contract. It does not show that embeddings establish event identity.
