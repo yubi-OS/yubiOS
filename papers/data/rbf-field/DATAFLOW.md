@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[Q54 · Missing evidence and two-way transport](#q54) · [MATH](MATH.md#q54) · [Results](q54/results.json) · [Codec](q54/transport.json)
+
 [Q53 · Passage inference and generalization](#q53) · [MATH](MATH.md#q53) · [Results](q53/results.json) · [Fresh evaluation](q53/followup-results.json)
 
 [Q52 · Verified direction and readback](#q52) · [MATH](MATH.md#q52) · [Q51b](#q51b) · [Q51](#q51) · [Results](q52/acceptance.json)
@@ -2068,4 +2070,50 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 export PYTHONPATH=tools/rbf-field
 python -m unittest test_q47 test_q48 test_q49 test_axis test_q50 test_coverage test_readback test_q51 test_q51b test_ssm_cli test_q52 test_ssm_infer test_q53
 python tools/rbf-field/q53_replay.py ssm-q53-replay.zip
+```
+
+<a id="q54"></a>
+
+## Q54 · Missing evidence, contradiction and two-way transport
+
+**Checkpoint.** The learned reader improved on the pooled test and missed the adoption thresholds on both panels. Use the source-preserving path for faithful readback. Generated prose remains unverified.
+
+### Evidence and recognition
+
+The frozen Q53 hybrid receives the full 1,024-coordinate Cloudflare BGE-M3 CLS vector, claim and passage windows. Q54 adds coverage, polarity, value and argument-order cues. Training uses the 156 earlier Q53 groups and 72 new development groups. At inference the reader sees one passage and one claim. Only the evaluator joins the three outcomes for each claim. There is no quota or comparison of alternative passages in the prediction.
+
+Two separately authored challenges each hold 54 claims fixed while evidence supports, contradicts or leaves the claim open. Each column below counts correct predictions out of 108 per class.
+
+| Reader | Supported | Contradicted | Unknown | Both difficult cases right | All three right |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Q53 adapter | 54 | 46 | 30 | 3 | 1 |
+| Q54 | 54 | 44 | 47 | 12 | 5 |
+
+Missing evidence incorrectly labeled contradictory fell from 48 to 29. Two fewer genuine contradictions were caught. Natural prose improved from 38 to 49 correct difficult cases out of 108. The minimal contrasts improved from 38 to 42, with an interval spanning zero gain. Macro F1 reached 0.537 and 0.350 respectively. Neither reached the required 0.60 or one-third complete triplets. [Protocol](q54/protocol.json) · [Frozen scores digest](q54/seal.json) · [Results](q54/results.json) · [All decisions](q54/rows.json) · [Offline viewer](q54/review.html)
+
+### Restricted reasoning after packet readback
+
+For explicit counts, intersect integer bounds. For strict order, follow directed edges within one axis. Unsupported forms defer to the learned reader. In a separate 45-claim challenge the interpreter handled 103/135 queries correctly and deferred 32. With fallback the total was 114/135 versus 49/135 for the learned reader alone. This initial interpreter found no full parses on the original 324 free-form queries.
+
+The follow-up keys counts by subject, verb and counted object. An upper bound of 18 packed cartons permits both 17 and 18, even if exactly 18 cartons were weighed. A bound below 18 packed cartons rules out exactly 18. On 36 new controlled claims the scoped route got 108/108 judgments right versus 46/108 for the prior route with fallback and 45/108 learned alone. These short sentences assume one total per key. The score does not extend to arbitrary prose. The later optional strict guard defers mixed count and order clauses. Its checks are separate from the frozen measurements. [Transfer](q54/transfer.json) · [Ledger](q54/ledger.json) · [Witnesses](q54/ledger-traces.json)
+
+### What the codec returns
+
+| Route | Observed result |
+| --- | --- |
+| SSM1 lossless frame | 677/677 exact UTF-8 sources and float32 vectors. Stored source bytes are compressed separately. Mean size 2,527 bytes. |
+| SSM1 fixed 4,096-byte frame | 677/677 sources exact. All vectors changed under quantization. Zero of 324 decisions changed. Requires at most 1,999 compressed source bytes. |
+| Printable RBF1 | 677/677 vectors exact. This representation carries binary data in text form. |
+| Bare vector to generated caption | 178/1,032 unseen SICK captions exact, zero with rotated conditioning. The decoder lost 14 explicit negative cues and added 20. |
+| Bare vector to generated evidence and back | 0/432 authored texts exact. Re-embedding the generated text changed 216/324 decisions. |
+
+Two CPU training runs yielded identical decoder outputs. The first 128 generated captions averaged 0.9185 cosine against the original vectors, versus 0.4380 under rotation. Even at cosine at least 0.9, 75 outputs differed from the source. A checksum checks bytes. It cannot establish that a supplied vector came from a supplied text.
+
+The source-preserving CLI is in [ssm_codec.py](../../../tools/rbf-field/ssm_codec.py). [ssm_pair.py](../../../tools/rbf-field/ssm_pair.py) stores both inputs and their sentence windows for offline inference. Live embedding is opt-in. Model weights and raw vectors are outside this PR. The [feedback experiment](q54/return-plan.json) has draft candidate generation and scoring code. It was interrupted before the candidate re-embedding audit completed. There is no feedback score.
+
+[Transport](q54/transport.json) · [Decoder](q54/decoder-results.json) · [Re-embedding](q54/return.json) · [30 targeted tests](q54/tests.txt)
+
+```bash
+PYTHONPATH=tools/rbf-field python -m unittest test_q54 test_ssm_codec test_q54_decoder
+python tools/rbf-field/q54_view.py
 ```

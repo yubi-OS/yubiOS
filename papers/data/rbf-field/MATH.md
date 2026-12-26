@@ -1,4 +1,6 @@
-# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q53
+# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q54
+
+[Q54 · Missing evidence and two-way transport](#q54) · [DATAFLOW](DATAFLOW.md#q54) · [Results](q54/results.json) · [Codec](q54/transport.json)
 
 [Q53 · Passage inference and generalization](#q53) · [DATAFLOW](DATAFLOW.md#q53) · [Results](q53/results.json) · [Fresh evaluation](q53/followup-results.json)
 
@@ -3054,3 +3056,62 @@ The corresponding lower score bounds are 0.1894, 0.1813 and 0.2014. The reader a
 On the 60 fresh passages, correct-label inclusion was 53/60 for supported, 58/60 for contradicted and 49/60 for unknown. There were 7 singletons, 65 two-label sets and 108 three-label sets. The nominal 90% target was missed overall and for two individual classes. The 6/7 singleton result gives too little evidence to rely on those decisions. The forced window prediction recovered 86/180 versus 67/180 for the original reader, at the cost of 17 correct unknowns. The whole-passage control had lower log loss (1.075 versus 1.107) and recovered three complete triplets versus one. There is evidence for an adaptation gain and insufficient evidence to attribute it to the extra sentence window.
 
 **Decision.** Keep retrieval, judgment, answer-set size and readback accuracy as separate measurements. Advancing the reader requires recovering the correct distinction between absent evidence and conflicting evidence on unfamiliar passages. A high retrieval hit rate and a reversible output format cannot certify that distinction.
+
+<a id="q54"></a>
+
+## Q54 · Contradiction requires exclusion
+
+Let the labels be support, contradiction and unknown. During training let $x_i$ be an example of class $i$ within a group. For single-input logits $s$ define
+
+```math
+m_{ij}(x)=s_i(x)-s_j(x),\qquad
+\Delta_{ij}=m_{ij}(x_i)-m_{ij}(x_j).
+```
+
+The group loss adds a ranking penalty to ordinary classification. The fitted linear scores use centered, scaled and clipped features. With group weights $w_g$ normalized to mean one,
+
+```math
+L=\sum_g w_g\left[
+\sum_i -\log p_i(x_{gi})+
+\rho\sum_{i<j}\log(1+\exp(-\Delta_{gij}))
+\right]+\frac{\lambda}{2}\lVert W\rVert_F^2 .
+```
+
+Six development folds selected $\rho=0.5$, $\lambda=150$ and a 16-fold relative weight for the new development groups. Inference uses one observation. The paired term cancels a shared logit offset during training. Correct relative order alone does not determine whether either decision boundary is crossed.
+
+The pooled score counts correct three-way predictions on conflict and missing cases. Predicting support on either is an error. The gain was $(91-76)/216=6.94$ percentage points. Resampling whole claims within each panel 10,000 times gave a paired 95% percentile interval of 0.93 to 12.96 points. Removing the two [flagged claims](q54/review.json) gives 6.60 points, with two fewer correct support decisions than the adapter. The paired model ordered 80/108 conflict versus missing log odds correctly, yet both final decisions were correct for only 12/108. Removing the ranking penalty yielded 90/216 correct. The gain over Q53 cannot be assigned to that penalty alone. [Fit](q54/fit.json) · [Controls and sensitivity](q54/results.json)
+
+### Explicit feasible interpretations
+
+For a consistent set of facts let $\Omega$ be its nonempty set of admissible interpretations and let $H$ be the interpretations satisfying the claim.
+
+```math
+\begin{aligned}
+\text{Support}&\iff \Omega\subseteq H,\\
+\text{Contradiction}&\iff \Omega\cap H=\varnothing,\\
+\text{Unknown}&\iff \Omega\cap H\ne\varnothing
+\quad\text{and}\quad \Omega\setminus H\ne\varnothing .
+\end{aligned}
+```
+
+Intersect integer bounds for each event key. For an unknown count, a feasible value inside the query interval and a feasible value outside it witness the two possibilities. For strict order, a forward path implies support, a reverse path implies conflict and neither path leaves the order open. These rules assume the parser captured the complete relevant constraints. Parsing failures, empty feasible sets and cycles trigger deferral. The [count replication](q54/ledger.json) and [order challenge](q54/transfer.json) have distinct test populations from the free-form panels.
+
+### Invertibility depends on the message
+
+Let $E(t)$ be the embedding and $F$ the full frame. The exact contract is
+
+```math
+F^{-1}(F(t,x))=(t,x).
+```
+
+The frame includes the compressed UTF-8 source. Recovering $t$ from $E(t)$ alone requires a separate inverse on the chosen domain. Fixed-width finite vectors cannot be injective on unbounded strings. The direct decoder is an estimate. Its 81.20% mean token F1 on held-out captions coexisted with zero exact reconstructions among the 432 authored evidence texts. [Decoder results](q54/decoder-results.json) · [Return path](q54/return.json)
+
+For peak $a=\max_i |x_i|>0$, the fixed-width frame uses
+
+```math
+q_i=\mathrm{round}(32767x_i/a),\qquad
+\widetilde x_i=aq_i/32767,\qquad
+|x_i-\widetilde x_i|\leq a/65534 .
+```
+
+The bound precedes final float32 rounding. A zero vector is encoded separately by zero peak and coefficients. Mean cosine was 0.9999999976 across 677 records. Zero observed decision changes is an empirical result on 324 pairs. The [transport audit](q54/transport.json) also separates the legacy RBF1 float, reversible grid and lossy task modes.
