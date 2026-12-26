@@ -1,0 +1,7 @@
+{
+  "status": "Separate prospective extension after the two Q54 panels. No retuning on them.",
+  "question": "Can SSM resolve missing vs impossible when the actual claim and passage can be interpreted as explicit constraints?",
+  "scope": "45 new independently written English triplets. Integer counts, relative position and temporal order. Restricted vocabulary, never pool with unconstrained English. No oracle parses, category or other options. Lock parser before viewing data. Report full denominator including unsupported forms, parser coverage, decisions and errors.",
+  "method": "Intersect nonnegative integer intervals, compose strict directed order relations along one axis. Require consistent facts, parse all premises. Return a proof trace or defer. Compare frozen Q54 to proof route with Q54 fallback, after SSM1 readback. No claim that successful parsing establishes general understanding.",
+  "codec": "Re-embed generated captions from both earlier Q54 test panels and measure bare-vector transfer beyond the decoder's caption domain, including loss of claims or decisions."
+}
