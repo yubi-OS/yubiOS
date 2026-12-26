@@ -1,0 +1,279 @@
+"""SSM Q55. Preserve source bytes or propose unverified text from bare vectors.
+
+Examples (use --help after a command for its arguments)
+  python ssm.py pack source.txt out.ssm --embedding source.f32
+  python ssm.py unpack out.ssm recovered.txt recovered.f32
+  python ssm.py decode source.f32 --weights .
+  python ssm.py judge passage.f32 claim.f32 --weights . --cache cache.json
+  python ssm.py write pair.json record.sse --cache cache.json
+  python ssm.py read record.sse --weights . --strict
+
+Bare inputs are 1,024 little-endian float32 BGE-M3 CLS coordinates. A cache
+contains a JSON array of unique strings and a same-stem .f32 matrix in that
+order. Use generated options for decode and judge. Include selected passage
+windows for the learned judge. Use the supplied pair and passage windows for
+write. A cache lookup never adds candidates. Network access requires an
+explicit --cloudflare option.
+"""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from zipfile import BadZipFile
+
+import numpy as np
+import ssm_codec
+import ssm_pair
+from q53_model import load_weights
+from q54_model import classify
+from q55_logic import solve
+
+
+def _vectors(rows, size):
+    matrix = np.asarray(rows)
+    if matrix.dtype.kind not in "fi" or matrix.shape != (size, 1024):
+        raise ValueError("expected one 1,024-coordinate vector per string")
+    matrix = matrix.astype("<f4", copy=False)
+    if (
+        not np.isfinite(matrix).all()
+        or (np.linalg.norm(matrix.astype(float), axis=1) < 1e-8).any()
+    ):
+        raise ValueError("expected finite nonzero embeddings")
+    return matrix
+
+
+class Embeddings:
+    """Get only embeddings of requested strings. No silent live fallback."""
+
+    def __init__(self, cache, live):
+        if (cache is not None) == live:
+            raise ValueError("choose one of --cache or --cloudflare")
+        self.live = live
+        self.bank = {}
+        if cache is not None:
+            if cache.suffix != ".json":
+                raise ValueError("expected a .json cache and same-stem .f32 matrix")
+            labels = json.loads(cache.read_text(encoding="utf-8"))
+            if (
+                not isinstance(labels, list)
+                or not labels
+                or not all(isinstance(s, str) and s.strip() for s in labels)
+                or len(set(labels)) != len(labels)
+            ):
+                raise ValueError(
+                    "cache index must be an array of unique nonblank strings"
+                )
+            path = cache.with_suffix(".f32")
+            if path.stat().st_size != len(labels) * 4096:
+                raise ValueError("cache matrix length mismatch")
+            x = np.fromfile(path, dtype="<f4").reshape(-1, 1024)
+            self.bank.update(zip(labels, _vectors(x, len(labels)), strict=True))
+
+    def get(self, strings):
+        needed = list(dict.fromkeys(strings))
+        if not needed or not all(isinstance(t, str) and t.strip() for t in needed):
+            raise ValueError("expected nonempty text")
+        missing = [s for s in needed if s not in self.bank]
+        if missing:
+            if not self.live:
+                raise ValueError(
+                    f"offline cache missing {len(missing)} required text(s)"
+                )
+            from ssm_text import cloudflare
+
+            rows = _vectors(cloudflare(missing), len(missing))
+            self.bank.update(zip(missing, rows, strict=True))
+        return {s: self.bank[s] for s in needed}
+
+
+def decode(row, generator, embeddings=None):
+    """Generate first. Neither option membership nor order depends on the cache."""
+    from q55_generate import select
+
+    proposal = generator.propose(row)
+    selected = None
+    if embeddings is not None:
+        texts = [o["text"] for o in proposal["options"]]
+        bank = embeddings.get(texts)
+        selected = select(row, proposal, np.stack([bank[t] for t in texts]))
+    return {**proposal, "selected": selected, "verified": False}
+
+
+MATCH_FLOOR = 0.9995
+
+
+def eligible(selected):
+    """A high similarity filter, not an identity test or a calibrated probability."""
+    return selected["frame"] is not None and selected["cosine"] >= MATCH_FLOOR
+
+
+def judge(premise, claim, generator, embeddings, weights, conservative=False):
+    """Decode each endpoint independently and explain the conditional verdict."""
+    if embeddings is None:
+        raise ValueError("judgment requires feedback")
+    left = decode(premise, generator, embeddings)
+    right = decode(claim, generator, embeddings)
+    a, b = left["selected"], right["selected"]
+    if conservative and not (eligible(a) and eligible(b)):
+        return {
+            "decision": "abstain",
+            "reader": "deferred",
+            "reason": "Need a source record for at least one endpoint.",
+            "premise": left,
+            "claim": right,
+            "verified": False,
+        }
+    if a["frame"] is not None and b["frame"] is not None:
+        route = "event"
+        evidence = solve([a["frame"]], b["frame"])
+    else:
+        route = "learned"
+        p, h = a["caption"], b["caption"]
+        bank = embeddings.get(ssm_pair.texts(p, h))
+        hybrid = load_weights(weights / "hybrid.npz")
+        with np.load(weights / "contrast.npz", allow_pickle=False) as fp:
+            evidence = classify(p, h, bank, hybrid, dict(fp))
+    return {
+        "decision": evidence["prediction"],
+        "reader": route,
+        "evidence": evidence,
+        "premise": left,
+        "claim": right,
+        "verified": False,
+    }
+
+
+def _source(parser, required, description):
+    flags = parser.add_mutually_exclusive_group(required=required)
+    flags.add_argument(
+        "--cache", type=Path, help="Offline JSON text list and same-stem .f32 matrix"
+    )
+    flags.add_argument("--cloudflare", action="store_true", help=description)
+
+
+def _write_pair(args, embeddings):
+    if args.dst.exists():
+        raise FileExistsError(args.dst)
+    obj = json.loads(args.pair.read_text(encoding="utf-8"))
+    if not isinstance(obj, dict) or set(obj) != {"passage", "claim"}:
+        raise ValueError("expected a JSON object with passage and claim")
+    p, h = obj["passage"], obj["claim"]
+    bank = embeddings.get(ssm_pair.texts(p, h))
+    payload = ssm_pair.write_pair(p, h, bank, args.compact)
+    ssm_codec._write([(args.dst, payload)])
+
+
+CODEC = {
+    "pack": "Store UTF-8 and its vector in one SSM1 packet",
+    "unpack": "Restore UTF-8 and vector from SSM1",
+    "embed": "Encode a text with Cloudflare BGE-M3 CLS",
+    "armor": "Store the vector as printable RBF1",
+    "unarmor": "Recover a vector from printable RBF1",
+}
+
+
+def main(argv=None):
+    args = sys.argv[1:] if argv is None else argv
+    if args and args[0] in CODEC:
+        return ssm_codec.main(args)
+    if args and args[0] == "read":
+        return ssm_pair.main(args)
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        allow_abbrev=False,
+    )
+    modes = parser.add_subparsers(dest="mode", required=True)
+    for name, help_text in {
+        **CODEC,
+        "read": "Classify one stored source pair offline",
+    }.items():
+        modes.add_parser(name, help=help_text, add_help=False)
+    write = modes.add_parser(
+        "write",
+        allow_abbrev=False,
+        help="Store a passage and claim with embeddings and sentence windows",
+    )
+    write.add_argument(
+        "pair", type=Path, help="JSON object containing passage and claim strings"
+    )
+    write.add_argument("dst", type=Path, help="New SSE1 output path")
+    write.add_argument(
+        "--compact", action="store_true", help="Keep source text and quantize vectors"
+    )
+    _source(write, True, "Send passage, claim and windows to Cloudflare for embedding")
+    for name, desc in [
+        (
+            "decode",
+            "Propose sentences for one bare vector. Add --cache or --cloudflare to select one.",
+        ),
+        (
+            "judge",
+            "Judge two independently decoded vectors. Event reasoning assumes one total for each actor, recipient, verb and item. All generated judgments are unverified.",
+        ),
+    ]:
+        sub = modes.add_parser(name, help=desc, description=desc, allow_abbrev=False)
+        sub.add_argument(
+            "vector", type=Path, help="Bare vector (.f32), premise for judge"
+        )
+        if name == "judge":
+            sub.add_argument("claim", type=Path, help="Bare claim vector (.f32)")
+            sub.add_argument(
+                "--conservative",
+                action="store_true",
+                help="Abstain unless both vectors return event frames at cosine >= 0.9995. This filter cannot verify a fact.",
+            )
+        sub.add_argument(
+            "--weights",
+            type=Path,
+            required=True,
+            help="Directory containing the Q55 and Q54 .npz models",
+        )
+        _source(
+            sub,
+            name == "judge",
+            "Send generated options and any required windows to Cloudflare for feedback",
+        )
+    a = parser.parse_args(args)
+    try:
+        embeddings = (
+            Embeddings(a.cache, a.cloudflare) if a.cache or a.cloudflare else None
+        )
+        if a.mode == "write":
+            _write_pair(a, embeddings)
+            return 0
+        import torch
+        from q55_generate import Generator
+
+        torch.set_num_threads(1)
+        x = ssm_codec._raw(a.vector)
+        generator = Generator(a.weights)
+        if a.mode == "decode":
+            result = decode(x, generator, embeddings)
+        else:
+            result = judge(
+                x,
+                ssm_codec._raw(a.claim),
+                generator,
+                embeddings,
+                a.weights,
+                a.conservative,
+            )
+        print(json.dumps(result, ensure_ascii=False, allow_nan=False))
+    except (
+        ValueError,
+        KeyError,
+        TypeError,
+        OSError,
+        ImportError,
+        RuntimeError,
+        BadZipFile,
+    ) as exc:
+        print(f"ssm: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

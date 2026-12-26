@@ -1,0 +1,5 @@
+{
+  "status": "Secondary operational test defined before feedback selection. Do not change any candidate, selector, full-denominator result or acceptance threshold.",
+  "rule": "ssm.py judge --conservative defers unless both independent returns have an event frame and cosine at least 0.9995. Fixed heuristic for near-repeated coordinates, not a confidence bound. Unknown means both readings remain feasible, abstain means a source record is requested.",
+  "report": "Per panel count eligible texts, exact strings and frames among accepted, and coverage plus accuracy of accepted factorial ledger claims. Count mistaken accepted readings. Always preserve the source when feasible."
+}
