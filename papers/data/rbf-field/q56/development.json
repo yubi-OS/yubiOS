@@ -1,0 +1,6 @@
+{
+  "panel": "Historical Q55b 80 descriptions only. Exploratory tuning, excluded from new validation.",
+  "exploration": "Compared participant-local and shared role regression, matched contrast strength, grammar interactions, covariance scaling and linear vs reduced features. Tested role penalties 0.01, 0.05, 0.18 and cosine mix weights from 0.01 to 0.5, several near ties. The transferred role estimate uses one shared linear readout and one voice interaction. Keep the existing 0.9995 threshold as a near-match bypass.",
+  "selected": "Full 1024-coordinate centered vector and its product with predicted passive score. Paired swap contrasts weighted twice in the loss. Preserve raw cosine for confidence and use a separate signed rank. Lock before reading Q56 outcomes.",
+  "controls": "No voice zeroes the interaction at inference with unchanged weights. Inverted reverses the sign of the role term. Unsigned takes its absolute value, leaving the baseline ranking invariant on these lists. Unprotected removes the high-cosine bypass."
+}

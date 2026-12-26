@@ -2,12 +2,14 @@
 
 import sys
 from pathlib import Path
+
 import numpy as np
 from q53_data import HERE, load, save, sha
-from q55_data import D as PREVIOUS, embeddings
+from q55_data import D as PREVIOUS
+from q55_data import embeddings
 from q55_freeze import digest
-from q55b_run import inputs
 from q55b_regression import state
+from q55b_run import inputs
 
 D = PREVIOUS.parent / "q56"
 
@@ -92,9 +94,8 @@ def check(root, src, cache, groups, path):
             "q54_decoder.py",
         )
     }
-    if path:
-        if result != load(path):
-            raise ValueError("changed Q55b lists, vectors, generator or baseline")
+    if path and result != load(path):
+        raise ValueError("changed Q55b lists, vectors, generator or baseline")
     return result
 
 

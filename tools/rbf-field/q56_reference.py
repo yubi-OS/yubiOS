@@ -4,9 +4,10 @@ import itertools
 import random
 import sys
 from pathlib import Path
+
 from q55_data import batches
-from q55_frames import PEOPLE, NUMBERS, ITEMS, PAST
-from q55b_generate import WORDS, PART
+from q55_frames import ITEMS, NUMBERS, PAST, PEOPLE
+from q55b_generate import PART, WORDS
 
 
 def templates(v, n, obj, negative):
@@ -55,6 +56,9 @@ def templates(v, n, obj, negative):
     ]
 
 
+PASSIVE = {4, 5, 6, 7, 11, 12, 13, 14, 20, 21, 22, 23, 28, 29, 30, 31}
+
+
 def references():
     rng = random.Random(5601)
     rows = {}
@@ -84,6 +88,7 @@ def references():
                     )
                     rows[text] = {
                         "actor": a,
+                        "voice": "passive" if j in PASSIVE else "active",
                         "recipient": b,
                         "verb": v,
                         "item": obj,

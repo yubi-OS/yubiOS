@@ -1,7 +1,8 @@
 """Seal all new proposals before any Q56 ranking. No labels go to the decoder."""
 
-from pathlib import Path
 import sys
+from pathlib import Path
+
 import torch
 from q53_data import HERE, load, save, sha
 from q55_data import batches, embeddings
