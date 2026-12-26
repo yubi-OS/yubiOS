@@ -28,8 +28,14 @@ class Beam:
     @torch.inference_mode()
     def __call__(self, row, width=8):
         x = unit(row)
-        if x.shape != (1, 1024) or not 1 <= width <= 32:
-            raise ValueError("expected one vector and width 1..32")
+        if (
+            x.shape != (1, 1024)
+            or type(width) is not int
+            or not 1 <= width <= min(32, len(self.vocab) - EOS - 1)
+        ):
+            raise ValueError(
+                "expected one vector and width 1..32 within the output vocabulary"
+            )
         z = torch.FloatTensor(x - self.mean)
         ctx, prior = self.model.context(z, z @ self.weights)
         state = ctx[None]
@@ -62,7 +68,11 @@ class Beam:
 
 def choose(x, strings, candidates):
     v = unit(x)
-    if v.shape != (1, 1024) or not strings or len(strings) != len(candidates):
+    if (
+        v.shape != (1, 1024)
+        or not strings
+        or np.asarray(candidates).shape != (len(strings), 1024)
+    ):
         raise ValueError("candidate alignment")
     cos = unit(candidates) @ v[0]
     j = int(np.argmax(cos))

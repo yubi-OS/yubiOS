@@ -35,6 +35,7 @@ class SelectionTests(unittest.TestCase):
         for query, items, candidates in (
             ([x, x], ["a"], [x]),
             (x, [], []),
+            (x, ["a"] * 1024, x),
             (x, ["a", "b"], [x]),
             (x, ["a"], [np.ones(768)]),
             (x, ["a"], [np.zeros(1024)]),
