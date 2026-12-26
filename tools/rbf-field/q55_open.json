@@ -1,0 +1,258 @@
+[
+  {
+    "id": "o01",
+    "skill": "roles",
+    "claim": "Paula bought the oak dresser from Ken at Saturday's yard sale.",
+    "support": "Ken finally found a buyer for his oak chest of drawers on Saturday. Paula paid him for it at the yard sale.",
+    "conflict": "The oak dresser changed hands just once at the yard sale on Saturday. Ken was the buyer and Paula the seller.",
+    "missing": "Ken and Paula agreed on a price for the oak dresser at Saturday's yard sale. They loaded it into a van together."
+  },
+  {
+    "id": "o02",
+    "skill": "roles",
+    "claim": "Malik was the passenger on his trip to the pier with June.",
+    "support": "June drove the whole way to the pier while Malik rode beside her.",
+    "conflict": "On the ride to the pier, June was in the passenger seat and Malik drove from start to finish.",
+    "missing": "June and Malik took her car to the pier. They agreed to split the parking fee."
+  },
+  {
+    "id": "o03",
+    "skill": "roles",
+    "claim": "Rina gave Luis the red scarf for his birthday.",
+    "support": "Luis unwrapped a red scarf on his birthday. It was Rina's gift to him.",
+    "conflict": "At his birthday party Luis received the red scarf from his aunt Mona alone. Rina gave him only a book.",
+    "missing": "Rina watched Luis open a red scarf at his birthday party. He put it on for a photo."
+  },
+  {
+    "id": "o04",
+    "skill": "roles",
+    "claim": "At the arts fair, Ellen posed for a portrait that Art drew.",
+    "support": "Art sketched Ellen as she sat on a stool in his booth at the arts fair.",
+    "conflict": "There was just one portrait involving Art and Ellen at the fair. Ellen held the pencil and drew Art as he posed.",
+    "missing": "At the arts fair a portrait session brought Art and Ellen together. They both signed the back of the drawing."
+  },
+  {
+    "id": "o05",
+    "skill": "roles",
+    "claim": "Bea lent her folding table to Henry for the picnic.",
+    "support": "Henry borrowed a table that folds up from Bea and used it at the picnic.",
+    "conflict": "Henry brought his own folding table to the picnic. He borrowed nothing from Bea for the event.",
+    "missing": "Henry returned the folding table to Bea's garage after the picnic. That garage is where everyone in the building stores their picnic gear."
+  },
+  {
+    "id": "o06",
+    "skill": "roles",
+    "claim": "Omar was the one who interviewed Tess on the morning show.",
+    "support": "Tess was a guest on the morning show. Omar asked her about her new album in a ten-minute interview.",
+    "conflict": "The morning show had just one interview. Tess questioned Omar about his new album, and he was the guest.",
+    "missing": "Omar and Tess spent ten minutes on the morning show discussing a new album in an interview. The station posted a recording."
+  },
+  {
+    "id": "o07",
+    "skill": "roles",
+    "claim": "Jay hired Nia to paint the kitchen.",
+    "support": "Jay picked a painter for the kitchen job and signed a contract with her. Her name was Nia.",
+    "conflict": "Jay and Nia signed a contract for the kitchen job. Nia was the homeowner who hired Jay as the sole painter, and Jay employed nobody.",
+    "missing": "Nia and Jay met in the kitchen to settle on a color and a start date for the paint job."
+  },
+  {
+    "id": "o08",
+    "skill": "roles",
+    "claim": "Vera taught Sal how to use the new camera.",
+    "support": "Sal learned to operate the new camera in a lesson from Vera.",
+    "conflict": "Sal already knew how to operate the new camera and taught Vera instead. He learned nothing about it from her.",
+    "missing": "Vera and Sal spent the afternoon in the studio with the new camera. By dinner they could both use it."
+  },
+  {
+    "id": "o09",
+    "skill": "negation",
+    "claim": "No one used the back entrance at the Rialto during the matinee.",
+    "support": "The rear door of the Rialto went unused throughout the afternoon performance.",
+    "conflict": "Halfway through the matinee an usher entered the Rialto through the back door.",
+    "missing": "The Rialto's back door was unlocked for the afternoon performance. An usher stood nearby."
+  },
+  {
+    "id": "o10",
+    "skill": "negation",
+    "claim": "The bakery on Union Street charges extra for oat milk.",
+    "support": "At the Union Street bakery, switching from dairy to oat milk adds 50 cents to the price of a drink.",
+    "conflict": "Customers at the bakery on Union Street can substitute oat milk in any drink at no additional cost.",
+    "missing": "The Union Street bakery serves drinks with either dairy or oat milk. A large drink costs a dollar more than a small one."
+  },
+  {
+    "id": "o11",
+    "skill": "negation",
+    "claim": "Marta didn't cancel her Tuesday piano lesson.",
+    "support": "Marta thought about calling off Tuesday's piano class but kept the appointment and took the lesson as planned.",
+    "conflict": "The music school received a cancellation from Marta for her piano class on Tuesday.",
+    "missing": "On Monday, Marta called the music school to ask about its cancellation policy for Tuesday's piano class."
+  },
+  {
+    "id": "o12",
+    "skill": "negation",
+    "claim": "Cyclists may bring their bikes onto the East Bay ferry on Sundays.",
+    "support": "The East Bay ferry welcomes bicycles on board every day of the week, including Sunday.",
+    "conflict": "On Sundays the East Bay ferry carries passengers but won't take any bicycles.",
+    "missing": "Bike racks are available on the dock at the East Bay ferry terminal seven days a week."
+  },
+  {
+    "id": "o13",
+    "skill": "negation",
+    "claim": "Leo left the library without checking out a book.",
+    "support": "Leo returned two novels at the library and went home empty-handed. He hadn't borrowed a single book on that visit.",
+    "conflict": "Before heading out of the library, Leo borrowed a cookbook and put it in his bag.",
+    "missing": "Leo looked through the cookbooks at the library before leaving. He stopped at the desk to renew his card."
+  },
+  {
+    "id": "o14",
+    "skill": "negation",
+    "claim": "The Friday tour of Windmill Farm includes a stop at the barn.",
+    "support": "Visitors on Friday's walk around Windmill Farm will pause inside the barn for a demonstration.",
+    "conflict": "Friday's tour at Windmill Farm skips the barn entirely and goes straight from the orchard to the pond.",
+    "missing": "At Windmill Farm the barn opens to visitors on Friday. That day's guided walk starts at the orchard."
+  },
+  {
+    "id": "o15",
+    "skill": "negation",
+    "claim": "Nell never turned on the oven while making the pie.",
+    "support": "The oven stayed off the whole time Nell prepared the pie.",
+    "conflict": "Nell switched on the oven to preheat it as she was mixing the pie filling.",
+    "missing": "Nell checked the oven thermometer while she assembled the pie. The recipe called for a chilled filling."
+  },
+  {
+    "id": "o16",
+    "skill": "negation",
+    "claim": "An address is required to join the Maplewood garden club.",
+    "support": "The Maplewood garden club won't accept a membership application unless the applicant supplies an address.",
+    "conflict": "New members can sign up for the Maplewood garden club without giving an address of any kind.",
+    "missing": "The Maplewood garden club's membership form has spaces for an address and a phone number. The club lets applicants leave the phone number blank."
+  },
+  {
+    "id": "o17",
+    "skill": "quantity",
+    "claim": "Exactly 24 people attended the evening pottery class.",
+    "support": "Three tables were filled with eight people apiece at the evening ceramics lesson. Everyone present had a seat at one of those tables.",
+    "conflict": "The evening ceramics lesson drew 24 students and one instructor. Those 25 people were the only ones in attendance.",
+    "missing": "The studio put out 24 stools for the evening ceramics lesson. Some visitors preferred to stand."
+  },
+  {
+    "id": "o18",
+    "skill": "quantity",
+    "claim": "Fewer than 10 boxes of peaches were left at closing.",
+    "support": "The grocer's final count as the shop shut for the day came to nine unsold cartons of peaches in all.",
+    "conflict": "When the store closed, 10 full boxes of peaches remained on the shelf, plus another in the back.",
+    "missing": "The shop had 14 cartons of peaches at noon and sold several that afternoon. There were no further deliveries."
+  },
+  {
+    "id": "o19",
+    "skill": "quantity",
+    "claim": "Alina spent more than 30 dollars on the two tickets together.",
+    "support": "Alina paid 16 dollars apiece for a pair of tickets, with no other charges or discounts.",
+    "conflict": "Both tickets cost Alina 15 dollars each. Her final payment for the pair came to 30 dollars.",
+    "missing": "Alina bought two tickets at different prices. The cheaper one cost 12 dollars."
+  },
+  {
+    "id": "o20",
+    "skill": "quantity",
+    "claim": "At least half the 40 apartments in Cedar House have balconies.",
+    "support": "In Cedar House, 20 of the building's 40 flats have a balcony each and the rest have none.",
+    "conflict": "Only 19 of the 40 flats at Cedar House have a balcony.",
+    "missing": "The manager inspected 18 apartments with balconies in the 40-unit Cedar House building. Other apartments still need to be checked."
+  },
+  {
+    "id": "o21",
+    "skill": "quantity",
+    "claim": "The bus to Pine Lake made exactly 3 stops before reaching the lake.",
+    "support": "After departing, the bus paused at Elm, Birch and Ash, then went straight to Pine Lake without any other stops.",
+    "conflict": "The driver stopped at Elm, Birch and Ash on the way to Pine Lake, then made a fourth stop at Hill Road before arriving.",
+    "missing": "Elm, Birch and Ash were among the places listed as possible stops on the way to Pine Lake. The bus stopped at Elm and Birch."
+  },
+  {
+    "id": "o22",
+    "skill": "quantity",
+    "claim": "Tom delivered no more than 12 parcels on Monday.",
+    "support": "Tom's Monday route ended with a total of 12 packages delivered.",
+    "conflict": "By lunchtime on Monday Tom had already dropped off 13 packages.",
+    "missing": "Tom set out with 15 packages on Monday and brought at least one of them back undelivered."
+  },
+  {
+    "id": "o23",
+    "skill": "quantity",
+    "claim": "The cafe used exactly 6 liters of juice for the party.",
+    "support": "For the party the cafe emptied four full bottles of juice into a punch bowl. Each held 1.5 liters, and that was all the juice used.",
+    "conflict": "The cafe used the entire contents of three 1.5-liter bottles of juice for the party and didn't use any more.",
+    "missing": "The cafe stocked eight one-liter bottles of juice for the party. At least one bottle was still sealed afterward."
+  },
+  {
+    "id": "o24",
+    "skill": "quantity",
+    "claim": "More than two volunteers helped Suki set up the stall.",
+    "support": "Suki had three volunteers working alongside her as she put the stall together.",
+    "conflict": "Only two people helped Suki assemble the stall, both of them volunteers.",
+    "missing": "Five volunteers signed up to help put up Suki's stall. Two arrived early and got to work."
+  },
+  {
+    "id": "o25",
+    "skill": "order",
+    "claim": "The lights went out before the band finished its last song.",
+    "support": "The band was halfway through its final number when the lights cut out. The musicians finished playing in the dark.",
+    "conflict": "The band ended its last song while the lights were still on. The only blackout came a minute later.",
+    "missing": "The band's final number and a brief power cut both occurred during the last ten minutes of the concert."
+  },
+  {
+    "id": "o26",
+    "skill": "order",
+    "claim": "Grace picked up her keys after dropping off the dry cleaning.",
+    "support": "Grace took a suit to the cleaners, then went to the front desk to collect her keys.",
+    "conflict": "Grace collected her keys first and only then left the suit at the cleaners.",
+    "missing": "Two of Grace's errands on her way home were collecting her keys from the front desk and leaving a suit at the cleaners. She finished both by six."
+  },
+  {
+    "id": "o27",
+    "skill": "order",
+    "claim": "The ferry docked before the morning market opened.",
+    "support": "The ferry tied up at dawn. The morning market opened its gates to customers ten minutes later.",
+    "conflict": "The morning market had already been open for an hour by the time the ferry tied up.",
+    "missing": "The ferry docked shortly after sunrise. The morning market also opened sometime after sunrise."
+  },
+  {
+    "id": "o28",
+    "skill": "order",
+    "claim": "The team's group photo was taken after the medal ceremony ended.",
+    "support": "After the medal ceremony was over, the team lined up and had its picture taken.",
+    "conflict": "The photographer took the team's picture just before the first medal was presented.",
+    "missing": "The team took a group picture and held a medal ceremony during the reception. Both were over by noon."
+  },
+  {
+    "id": "o29",
+    "skill": "order",
+    "claim": "Inez mailed the invitations before she booked the hall.",
+    "support": "The invitations had already gone out in the mail when Inez reserved the hall. She had posted them herself.",
+    "conflict": "Inez had a confirmed reservation for the hall two days before she put the invitations in the mail.",
+    "missing": "Inez mailed the invitations on Wednesday. She also reserved the hall that week."
+  },
+  {
+    "id": "o30",
+    "skill": "order",
+    "claim": "The first tray of rolls came out of the oven after the bread went in.",
+    "support": "The baker slid the bread into the oven while the first batch of rolls was still baking and removed that tray a few minutes later.",
+    "conflict": "The baker removed the first tray of rolls and then put the bread into the oven.",
+    "missing": "The baker put the bread into the oven at 7 in the morning. The first tray of rolls came out sometime between 6 and 8."
+  },
+  {
+    "id": "o31",
+    "skill": "order",
+    "claim": "Rosa fastened her helmet before getting on the scooter.",
+    "support": "Rosa buckled her helmet strap while she was still standing beside the scooter. Then she climbed on.",
+    "conflict": "Rosa got onto the scooter with her helmet unfastened and buckled it for the first time once she was seated.",
+    "missing": "By the time Rosa started the engine, she was seated on the scooter with her helmet strap buckled."
+  },
+  {
+    "id": "o32",
+    "skill": "order",
+    "claim": "The bakery unlocked its doors after the first customer arrived.",
+    "support": "The first customer was waiting outside when the bakery unlocked its doors for the day.",
+    "conflict": "The bakery had already unlocked its doors for the day when the first customer showed up.",
+    "missing": "The bakery unlocked its doors within five minutes of 8 o'clock. The first customer arrived at 8 sharp."
+  }
+]
