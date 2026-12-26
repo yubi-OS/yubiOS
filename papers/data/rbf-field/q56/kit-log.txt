@@ -1,0 +1,20 @@
+Checksums, source bytes and original vector bits match.
+Source Aria sent 3 maps to Zane.
+Generated Aria sent 3 maps to Zane.
+
+Claim 3 maps were sent to Zane by Aria.
+Generated 3 maps were sent to Zane by Aria.
+Reference supported | Source event supported | Learned source reader unknown | Bare vectors supported via event (unverified)
+
+Claim 3 maps were not sent to Zane by Aria.
+Generated 3 maps were not sent to Zane by Aria.
+Reference contradicted | Source event contradicted | Learned source reader contradicted | Bare vectors contradicted via event (unverified)
+
+Claim 3 maps were sent to Aria by Zane.
+Generated 3 maps were sent to Aria by Zane.
+Reference unknown | Source event unknown | Learned source reader supported | Bare vectors unknown via event (unverified)
+
+Q56 and cosine agree on Aria sent 3 maps to Zane.
+Q56 and cosine agree on 3 maps were sent to Zane by Aria.
+Q56 and cosine agree on 3 maps were not sent to Zane by Aria.
+Q56 and cosine agree on 3 maps were sent to Aria by Zane.
