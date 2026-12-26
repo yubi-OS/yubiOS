@@ -1,4 +1,6 @@
-# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q52
+# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q53
+
+[Q53 · Passage inference and generalization](#q53) · [DATAFLOW](DATAFLOW.md#q53) · [Results](q53/results.json) · [Fresh evaluation](q53/followup-results.json)
 
 [Q52 · Verified direction and readback](#q52) · [DATAFLOW](DATAFLOW.md#q52) · [Q51b](#q51b) · [Q51](#q51) · [Results](q52/acceptance.json)
 
@@ -2943,3 +2945,112 @@ Replacing “, and” by “. Then” cost the selector 52 [30, 74] and 49 [27, 
 ### Geometry checks
 
 The [ten representations](q52/views.json) used reference-fitted transforms and fixed historical calibrations. The centered inversion versus dilation Gram discrepancy stayed below $2.6\times10^{-15}$. The Q50 raw interaction sum versus half-variance-difference identity held within $3.6\times10^{-15}$. Redistributing the selected event's mass $M_e$ as $M_e(\sigma(32m_*),1-\sigma(32m_*))$ preserved its marginal within $1.2\times10^{-16}$ and left all other events unchanged. Abstentions kept the original distribution. This checks conservation only. The resulting split has no common probability scale across the two readers. The [dataflow table](DATAFLOW.md#q52) reports actual recognition separately.
+
+<a id="q53"></a>
+
+## Q53 · Signed inference from a passage and a claim
+
+[Dataflow and sources](DATAFLOW.md#q53) · [Fixed protocol](q53/protocol.json) · [Pair features](../../../tools/rbf-field/q53_model.py) · [Evaluation](../../../tools/rbf-field/q53_audit.py) · [Results](q53/results.json)
+
+**Finding.** A scalar similarity loses information that predicts entailment in the caption domain. Retaining the signed displacement and additional pair features improved the disjoint SICK result. The improvement did not establish general inference across constructions. On two new passage panels, the same system rarely recognized contradiction and often assigned high confidence to an incorrect label.
+
+### Geometry of the inference pair
+
+Use unit embeddings $x$ for a passage and $y$ for a claim. Write
+
+```math
+c=x^\top y,\qquad d=y-x,\qquad r=\lVert d\rVert_2=\sqrt{2-2c}.
+```
+
+The cosine comparison receives $c,r$ and thirteen radial values with evenly spaced centers $t_j$ from 0.1 to 1. In exact arithmetic this comparison is a function of one scalar. The vector reader also receives a 3,072-coordinate block.
+
+```math
+\begin{aligned}
+\phi_j(c)&=\exp\left[-\left(\frac{c-t_j}{0.072}\right)^2\right],\\
+z(x,y)&=\left(\frac{d}{\max(r,10^{-6})},\ |d|,\ x\odot y\right).
+\end{aligned}
+```
+
+Only the first block of $z$ changes sign when the inputs exchange places. The final two blocks are coordinatewise symmetric. The first block vanishes at coincidence. This extends the axis, orientation and strength distinction from Q49. A projective outer product of the displacement alone maps both orders to the same axis. Neither the symmetric block nor a lexical overlap score can by itself express which statement implies the other.
+
+The hybrid adds 54 surface features including directed set coverage, bigrams, order changes, length, negation, quantities and a short list of lexical contrasts. The text-only arm uses these alone. The claim-only arm uses $y$ alone. Fitting standardizes each coordinate on training rows, clips it to five standard deviations and suppresses constant columns. A 24-unit hyperbolic tangent projection of the vector block, when present, joins the scalar and lexical features for a 40-unit hidden layer. The BGE-M3 encoder and the weights of the historical SSM readers stay fixed during training of the Q53 head.
+
+### Fit, uncertainty and overlap
+
+Let $k$ denote supported, contradicted or unknown and let $s$ be the human relatedness score on the 1–5 scale. Given three logits $\ell$ and a regression output $a$, the training loss per example and reported estimates are
+
+```math
+\begin{aligned}
+L&=-\ell_k+\log\sum_j e^{\ell_j}+0.28\left(a-(s-3)\right)^2,\\
+p_j&=\frac{\exp(\ell_j/T)}{\sum_i\exp(\ell_i/T)},\\
+\widehat s&=\min(5,\max(1,a+3)).
+\end{aligned}
+```
+
+The [fit](../../../tools/rbf-field/q53_fit.py) uses 16 epochs. The trial set fixes $T$ by log loss and the confidence cutoff by the largest whole-score prefix with at least 30 observations and at least 90% accuracy. Ties at the boundary stay together. If no prefix qualifies the cutoff is 1.01. Trial results are adaptive estimates. The standard hybrid selected 443/500 trial rows at a cutoff of 0.66659. The largest trial output discrepancy between the PyTorch and NumPy implementations was below $2.5\times10^{-6}$.
+
+For the stronger holdout, pair connectivity is transitive. If two pairs share any sentence after case folding and whitespace normalization they must be in the same fold, including when it occurs on opposite sides. Take the connected components of all train, trial and test edges and allocate each whole component, largest first, to the lightest of five folds. A scored test pair has neither endpoint in the corresponding fit or calibration. Each fold covers a different subset of the 4,927 test rows. The standard model alone supplies external predictions.
+
+| Disjoint SICK comparison | Result |
+|---|---:|
+| Hybrid accuracy | 86.73% [85.09, 87.98] |
+| Gain over cosine | +14.35 points [12.11, 16.14] |
+| Gain over claim only | +27.72 points [25.19, 29.71] |
+| Gain over vector pair | +1.89 points [0.96, 3.09] |
+| Gain over text cues | +5.99 points [3.99, 7.57] |
+| Relatedness Pearson correlation, cosine → hybrid | 0.828 → 0.870 |
+| Relatedness Spearman correlation, cosine → hybrid | 0.792 → 0.824 |
+| Hybrid relatedness mean absolute error | 0.375 |
+
+The vector pair got 4,180 correct versus 3,566 for the cosine arm. The vector comparison changes several features and model capacity together. Its gain cannot isolate the causal value of the signed block. Reversing the inputs changed 801 hybrid decisions. Reverse labels were not assumed. In a separate control, replacing premises with different held-out premises left 2,794 matches to the original labels. Such matches measure sensitivity to removing the original evidence.
+
+The intervals resample 10,000 sets of whole components or passages, retaining all predictions for each draw and dividing by the resampled number of observations. Differences are paired. These are conditional intervals for the fitted predictions. They omit refitting uncertainty and do not correct for multiple comparisons. The largest component contributes 892 test pairs.
+
+### Calibration can fail while message recovery stays perfect
+
+The reported multiclass Brier score is the mean squared Euclidean distance to the one-hot label. With ten equal-width bins on maximum probability, the empirical calibration error is
+
+```math
+\mathrm{ECE}_{10}=\frac{1}{n}\sum_b
+\left|\sum_{i\in b}
+ \left(\max_k p_{ik}-\mathbf{1}\{\widehat k_i=k_i\}\right)\right|.
+```
+
+The hybrid's error was 0.010 on disjoint SICK, 0.390 on ConjNLI, 0.451 on the CommitmentBank proxy, 0.438 on field and 0.445 on transfer. A score calibrated in the first domain was a poor basis for trusting a claim in the others. The two authored panels had a combined 141 errors among 223 retained claims.
+
+For return embedding $u$ and unlabelled candidate claims $h_j$, recover the claim by nearest cosine. For status $k$, use the normalized mean displacement of 24 separate anchors from their bare form $b_i$ to their marked form $b_{ik}$.
+
+```math
+\begin{aligned}
+j^*&=\arg\max_j u^\top h_j,\\
+v_k&=\sum_i(b_{ik}-b_i),\\
+k^*&=\arg\max_k (u-h_{j^*})^\top\frac{v_k}{\lVert v_k\rVert_2}.
+\end{aligned}
+```
+
+All 288 returned claims and statuses matched their predicted messages. A simpler nearest marked-centroid control also recovered every status. Neither result measures whether the message was justified by the passage. Only 101 of the 288 underlying predictions matched the authored labels.
+
+### Follow-up · Learn from passage supervision and keep ambiguous answers visible
+
+[Separate plan](q53/followup-plan.json) · [Adapter](../../../tools/rbf-field/q53_adapt.py) · [Fresh outcomes](q53/followup-results.json)
+
+After the original assessment, its 96 authored passages became development data. Use 72 for fitting and 24 for calibration, holding whole passages together. For each pair compute 20 features on the whole passage and another 20 on the sentence most similar to the claim. Include the similarity difference and number of candidate spans. The 42 inputs include the frozen base predictions, relatedness, content-word coverage, length and local lexical contrasts. The 20-feature control uses the entire passage alone.
+
+Standardize on the new training data and clip at three standard deviations. For feature matrix $A$ and coefficient matrix $W$, minimize
+
+```math
+\sum_i\left(\log\sum_j e^{(AW)_{ij}}-(AW)_{i,k_i}\right)
+ +12\lVert W\rVert_F^2.
+```
+
+Form a candidate set from the new softmax scores $q_k$. For each class, the 24 calibration passages each contribute one score $1-q_k$ at the true label. Use the 23rd smallest score, since $\lceil0.90(24+1)\rceil=23$.
+
+```math
+C(x)=\{k:1-q_k(x)\le s_{k,(23)}\}.
+```
+
+The corresponding lower score bounds are 0.1894, 0.1813 and 0.2014. The reader answers only on a singleton. This is class-conditional split conformal calibration. Its usual coverage statement requires exchangeability within class. The fresh panel changes skills and authoring, so the empirical coverage must be checked directly.
+
+On the 60 fresh passages, correct-label inclusion was 53/60 for supported, 58/60 for contradicted and 49/60 for unknown. There were 7 singletons, 65 two-label sets and 108 three-label sets. The nominal 90% target was missed overall and for two individual classes. The 6/7 singleton result gives too little evidence to rely on those decisions. The forced window prediction recovered 86/180 versus 67/180 for the original reader, at the cost of 17 correct unknowns. The whole-passage control had lower log loss (1.075 versus 1.107) and recovered three complete triplets versus one. There is evidence for an adaptation gain and insufficient evidence to attribute it to the extra sentence window.
+
+**Decision.** Keep retrieval, judgment, answer-set size and readback accuracy as separate measurements. Advancing the reader requires recovering the correct distinction between absent evidence and conflicting evidence on unfamiliar passages. A high retrieval hit rate and a reversible output format cannot certify that distinction.

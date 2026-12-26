@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[Q53 · Passage inference and generalization](#q53) · [MATH](MATH.md#q53) · [Results](q53/results.json) · [Fresh evaluation](q53/followup-results.json)
+
 [Q52 · Verified direction and readback](#q52) · [MATH](MATH.md#q52) · [Q51b](#q51b) · [Q51](#q51) · [Results](q52/acceptance.json)
 
 [Q50 validation · Receiver losses](#readback) · [MATH](MATH.md#readback) · [Results](readback/results.json) · [Protocol](readback/protocol.json)
@@ -1971,4 +1973,99 @@ The earlier Q51b archive supplies training and reference data. The private `ssm-
 ```bash
 python tools/rbf-field/q52_explorer.py run ssm-q52.html
 python tools/rbf-field/q52_release.py run ssm-q52-kit.zip
+```
+
+<a id="q53"></a>
+
+## Q53 · What can SSM infer from a passage it has never seen?
+
+**Retrieval worked much better than judgment.** The reader found the assigned passage first for 283 of 288 new claims. With the assigned passage provided, it judged 101 correctly. When it had to retrieve the passage and judge the claim, it got both right 97 times. An independent return pass preserved all 288 predicted labels and claim identities, including wrong judgments. A faithful return cannot fix an incorrect inference.
+
+[Mathematics](MATH.md#q53) · [Question and criteria](q53/protocol.json) · [Inputs](q53/inventory.json) · [Fit](q53/fit.json) · [Frozen predictions](q53/seal.json) · [Results](q53/results.json) · [Follow-up](q53/followup-results.json) · [CLI checks](q53/cli.json)
+
+### S0–S3 · Accept claims and passages without an event menu
+
+Q52 required a bank of named event candidates and an independent record before emitting a verified passive statement. The [new interface](../../../tools/rbf-field/ssm_infer.py) takes an English claim and either one passage or a collection. Its three judgments are supported, contradicted and unknown given the passage. Abstention is a separate decision to withhold an estimate. Neither the estimated label nor the similarity of a retrieved passage authenticates a fact. The Q52 verification path stays separate and unchanged.
+
+The [input builder](../../../tools/rbf-field/q53_data.py) recorded 8,305 Cloudflare BGE-M3 CLS embeddings at 1,024 coordinates. Original inputs are pinned by SHA-256. Five public files supplied the following panels.
+
+| Source | Use |
+|---|---|
+| [SICK, Marelli et al.](https://aclanthology.org/S14-2001/) · [pinned files](https://github.com/brmson/dataset-sts/tree/e1d3375f5b3bc24f21aa4e46f96eb379e9fc1081/data/sts/sick2014) | Fit on 4,500 train pairs, calibrate on 500 trial pairs, evaluate 4,927 test pairs. The joint targets are entailment and graded relatedness. |
+| [ConjNLI, Saha and Bansal](https://aclanthology.org/2020.emnlp-main.661/) · [development set](https://github.com/swarnaHub/ConjNLI/blob/10e0515c0d1777651b5084d9cca4664ead8162a4/data/NLI/conj_dev.tsv) | All 623 labeled development pairs used as external evaluation. No tuning or official test submission. |
+| [CommitmentBank, de Marneffe, Simons and Tonhauser](https://github.com/mcdm/CommitmentBank/tree/14ea91f56e3575b011d28fca5c37a1f5e92769b7) | Combined context and target against the prompt. Retained 435 of 1,200 items with at least 80% of ratings in one bin. Ratings +2 or +3 indicate positive commitment, −2 or −3 negative commitment, and −1 to +1 uncertainty. This is a custom projection proxy. Speaker commitment differs from textual entailment. |
+
+Two independently drafted synthetic panels add [48 field passages](../../../tools/rbf-field/q53_field.json) and [48 transfer passages](../../../tools/rbf-field/q53_transfer.json) across 12 skills. Each has three claims with one instance of each label. Each prediction sees only its own pair. The evaluator never forces a balanced output. Authored gold is subject to interpretation and lacks independent human adjudication.
+
+**Sentence reuse matters.** Relative to train plus trial, 52 test pairs repeat exactly and 49 repeat in reverse order, with overlap between these counts. Only 74 pairs have two entirely new sentences. To evaluate every test pair under stronger separation, [group linked sentences](../../../tools/rbf-field/q53_fit.py) before fitting. Treat normalized sentence strings as vertices and pairs as undirected edges. All 613 connected components are assigned intact to five folds. For each fold exclude every linked training and trial row, refit, recalibrate and score that fold's official test rows. The split uses unlabelled test connectivity. Pretraining exposure of the external encoder is unknown.
+
+### S4–S11 · What the different representations recover
+
+The [pair reader](../../../tools/rbf-field/q53_model.py) compares the signed embedding displacement, its magnitude, symmetric features, radial functions of cosine and text cues. The hybrid explicitly sees both texts. Its vector-only comparison sees just two embeddings. The lexical comparison sees surface features, and the claim-only control never sees the passage. The model produces class scores and a relatedness estimate. Q53 leaves the five-paper geometry available as prior controls. It does not rerun Q52's chart sweep or treat generated labels as EV02 evidence.
+
+| Panel | Pairs | Cosine only | Claim only | Vector pair | Text cues | Hybrid | Hybrid macro F1 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| SICK official split | 4,927 | 3,559 | 2,890 | 4,243 | 4,005 | 4,321 | 0.869 |
+| Same test, disjoint component refits | 4,927 | 3,566 | 2,907 | 4,180 | 3,978 | 4,273 | 0.860 |
+| ConjNLI dev | 623 | 217 | 261 | 271 | 209 | 265 | 0.351 |
+| CommitmentBank proxy | 435 | 140 | 135 | 141 | 140 | 145 | 0.250 |
+| Field | 144 | 48 | 53 | 59 | 46 | 51 | 0.259 |
+| Transfer | 144 | 48 | 45 | 48 | 50 | 50 | 0.251 |
+
+Rows count correct top labels before abstention. The first two rows use the same test cases. The standard fit got 66/74 correct on the two-new-sentence subset and 4,239/4,841 where neither ordered pair appeared in train or trial. In the disjoint refits the hybrid achieved **86.73%**. Omitting the largest component left 3,471/4,035 correct. Claim-only and shuffled-premise controls recovered 2,907 and 2,794 original labels respectively. Shuffling measures dependence on evidence, since the old labels need not describe the substituted premise.
+
+### S12–S13 · Evidence search and selective decisions
+
+The [commit before scoring](https://github.com/yubi-OS/yubiOS/commit/9d588ae5755b53d95d9e73d69f77a358e4c793fe) includes the [prediction code](../../../tools/rbf-field/q53_freeze.py) and digests of probabilities, retrieval rankings and outgoing statements. The [independent tally](../../../tools/rbf-field/q53_recount.py) rebuilt the labels from raw files and matched all six confusion matrices, macro F1 scores, eligible counts and selected results.
+
+| Evaluation | Retained | Correct among retained | Accuracy among retained |
+|---|---:|---:|---:|
+| SICK official split | 4,437 | 4,053 | 91.35% |
+| SICK disjoint | 4,403 | 3,991 | 90.64% |
+| ConjNLI dev | 506 | 210 | 41.50% |
+| CommitmentBank proxy | 324 | 93 | 28.70% |
+| Field | 111 | 43 | 38.74% |
+| Transfer | 112 | 39 | 34.82% |
+
+A threshold achieving 90% on SICK trial transferred poorly. On the two authored panels combined, 141 errors passed it. The hybrid identified **zero of 96 contradictions** and no complete three-claim passage. With cosine retrieval over all 96 passages, 287/288 assigned sources appeared in the top three, including 283 at rank one. Offering a perfect source choice within the top three would yield just 100 correct source-and-label decisions. Missing evidence accounts for little of the error.
+
+### S14–S15 · Check the message separately from the judgment
+
+The renderer attached one of three fixed status sentences to each claim. An independent Cloudflare pass embedded all 288 messages and 96 anchor texts. With a bank of unlabelled claims, the receiver recovered the original claim by cosine and the status from reference offsets. Both the offset reader and its simpler raw-status control recovered all 288 predicted statuses. Only one selected message carried a contradiction prediction. This is a limited closed-bank transport check. It establishes neither semantic correctness nor unrestricted text generation.
+
+### Follow-up · Can a small amount of passage supervision help?
+
+The [follow-up plan](q53/followup-plan.json) reclassified the first two authored panels as development data. Within each of the twelve skills, six passages entered the fit and two calibrated the answer sets. A [new panel](../../../tools/rbf-field/q53_followup.json) supplied 60 passages and 180 separate claims about direction, exceptions, chains, time, attribution and counts. The [adapter](../../../tools/rbf-field/q53_adapt.py) uses the whole passage plus its most similar sentence. The [follow-up seal](q53/followup-seal.json) preceded scoring.
+
+| Fresh claims | Correct / 180 | Contradictions / 60 | Complete triplets / 60 | Correct source and label / 180 |
+|---|---:|---:|---:|---:|
+| Original hybrid | 67 | 0 | 0 | 65 |
+| Adaptation on passage alone | 80 | 28 | 3 | 76 |
+| Adaptation with sentence windows | 86 | 33 | 1 | 81 |
+
+The gain over the original was 10.56 percentage points [3.33, 17.78]. The incremental gain over passage-only adaptation was 3.33 points [−1.67, 8.33]. The window model detected more contradictions but lost 17 correct unknowns relative to the original. Only 7/180 answer sets contained one label. Six were right. Another 65 contained two and 108 contained all three. The correct label was present 160 times. These results fail the promotion criteria.
+
+The [evidence interface](../../../tools/rbf-field/ssm_evidence.py) exposes the source text and possible labels, withholding a decision on a retrieval tie or any set other than a singleton. It remains experimental. The [release check](../../../tools/rbf-field/q53_release.py) reproduced all 180 base and adapted scores from single inputs within 0.00000029. It also reproduced all first choices in the 156-passage search by combining the top three from each of two 78-passage partitions. The next research target is separating a contradiction from a missing detail while retaining the entire three-claim distinction. Require new human-adjudicated passages, entity and relation swaps, and an explicit absent-source condition before using the reader for consequential decisions.
+
+### Reproduction and use
+
+The private `ssm-q53-kit.zip` includes the base and adapter weights, 180 cached trial claims and a four-passage example. In the extracted `ssm` directory run the following with Python 3.12.
+
+```bash
+python -m pip install -r requirements.txt
+python ssm_trial.py
+python ssm_trial.py --case 1
+python ssm_evidence.py sample.json
+python ssm_infer.py baseline.json
+```
+
+For your own English text, edit `live.json` and opt in with `python ssm_evidence.py live.json --cloudflare`. The adapter sends the claim, supplied passages and required sentence windows to Cloudflare Workers AI. Supply account ID and API token through the environment. The study used the connected Cloudflare service. Its authenticated command-line HTTP transport requires separate credentials. The [viewer builder](../../../tools/rbf-field/q53_explorer.py) produces `ssm-q53.html` for the original two authored panels.
+
+The private `ssm-q53-replay.zip` (SHA-256 `12903e2cccf97c718807533e5cbfb9dad0fab75da1394b82e8830e4955e6fc5d`) preserves benchmark inputs, active weights, Cloudflare vectors, individual decisions and follow-up data. Retain source attribution and original terms. The [offline replay](../../../tools/rbf-field/q53_replay.py) uses pinned numerical libraries and normal Python assertions. The [clean run](q53/replay.txt) and [99 local tests](q53/tests.txt) passed with Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0 and PyTorch 2.9.1 CPU.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+export PYTHONPATH=tools/rbf-field
+python -m unittest test_q47 test_q48 test_q49 test_axis test_q50 test_coverage test_readback test_q51 test_q51b test_ssm_cli test_q52 test_ssm_infer test_q53
+python tools/rbf-field/q53_replay.py ssm-q53-replay.zip
 ```
