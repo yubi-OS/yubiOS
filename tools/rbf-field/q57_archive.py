@@ -9,11 +9,10 @@ file writes or changes to the selector. Outputs are retrospective controls.
 """
 
 import argparse
-from hashlib import sha256
 import json
-from pathlib import Path
 import re
-
+from hashlib import sha256
+from pathlib import Path
 
 DIGESTS = {
     "rows.json": "ec0efe73925182f58692a5c961ed85fe6b6c74731dedb688c966bcd9b35ef3c9",
@@ -55,8 +54,9 @@ def signed_margins(row, choice):
     gold = [(x * delta[pos] * sign > 0) for x in delta]
 
     def margin(scores):
-        return (max(s for s, g in zip(scores, gold) if g) -
-                max(s for s, g in zip(scores, gold) if not g))
+        return max(s for s, g in zip(scores, gold) if g) - max(
+            s for s, g in zip(scores, gold) if not g
+        )
 
     values = {method: margin(choice[method]) for method in ("cos", "score")}
     if abs(values["score"] - sign * choice["gap"]) > 1e-12:
@@ -67,8 +67,10 @@ def signed_margins(row, choice):
 def gain_control(panel, rows, choices):
     from statistics import fmean
 
-    blocks = [[signed_margins(rows[i], choices[key(rows[i])]) for i in entry["ids"]]
-              for entry in panel["records"]]
+    blocks = [
+        [signed_margins(rows[i], choices[key(rows[i])]) for i in entry["ids"]]
+        for entry in panel["records"]
+    ]
     output = {}
     for method, label in (("cos", "cosine"), ("score", "q56")):
         signal = [(p[method] + q[method]) / 2 for p, q in blocks]
@@ -76,16 +78,27 @@ def gain_control(panel, rows, choices):
         count = sum(s > b for s, b in zip(signal, imbalance))
         if count != panel[label]["both_roles"]:
             raise ValueError("Pair successes changed")
-        output[label] = dict(mean_signal=fmean(signal), mean_abs_imbalance=fmean(imbalance),
-                             positive_signal=sum(s > 0 for s in signal), both_roles=count)
+        output[label] = {
+            "mean_signal": fmean(signal),
+            "mean_abs_imbalance": fmean(imbalance),
+            "positive_signal": sum(s > 0 for s in signal),
+            "both_roles": count,
+        }
     for metric in ("mean_signal", "mean_abs_imbalance"):
         output["ratio_" + metric] = output["q56"][metric] / output["cosine"][metric]
     return output
 
 
 def pair_control(records, expected, rows, choices):
-    result = dict(pairs=len(records), designed_relation_hits=0, unchanged_pairs=0,
-                  ties=0, equal_token_bags=0, positional_rule_hits=0, max_error=0.0)
+    result = {
+        "pairs": len(records),
+        "designed_relation_hits": 0,
+        "unchanged_pairs": 0,
+        "ties": 0,
+        "equal_token_bags": 0,
+        "positional_rule_hits": 0,
+        "max_error": 0.0,
+    }
     for rec in records:
         obs = [rows[i] for i in rec["ids"]]
         scores = [choices[key(r)] for r in obs]
@@ -93,8 +106,10 @@ def pair_control(records, expected, rows, choices):
         if indices["q56"] != [s["q56"] for s in scores]:
             raise ValueError("Unexpected independent choices")
 
-        def value(relation):
-            return sum(s["score"][i] for s, i in zip(scores, indices[relation], strict=True))
+        def value(relation, scores=scores, indices=indices):
+            return sum(
+                s["score"][i] for s, i in zip(scores, indices[relation], strict=True)
+            )
 
         difference = value("same") - value("opposite")
         gap = min(s["gap"] for s in scores)
@@ -145,20 +160,25 @@ def retrieval(folder, lists, rows, pairs):
             "queries": len(oriented),
             "exact_partner_top1": sum(int(ranking[i, 0] == j) for i, j in oriented),
             "exact_partner_top3": sum(int(j in ranking[i, :3]) for i, j in oriented),
-            "mutual_top1_pairs": sum(int(ranking[i, 0] == j and ranking[j, 0] == i)
-                                     for i, j in edges),
-            "pair_similarity_min_median_max": np.quantile(cos, [0, .5, 1]).tolist(),
+            "mutual_top1_pairs": sum(
+                int(ranking[i, 0] == j and ranking[j, 0] == i) for i, j in edges
+            ),
+            "pair_similarity_min_median_max": np.quantile(cos, [0, 0.5, 1]).tolist(),
         }
     singles = sorted(set(range(len(obs))) - endpoints)
     output["no_designed_partner"] = {
         "queries": len(singles),
-        "best_similarity_min_median_max": np.quantile(sim[singles].max(axis=1),
-                                                       [0, .5, 1]).tolist(),
+        "best_similarity_min_median_max": np.quantile(
+            sim[singles].max(axis=1), [0, 0.5, 1]
+        ).tolist(),
     }
     output["factor_same_event_any_variant_top1"] = sum(
-        int(obs[ranking[i, 0]]["panel"] == "factor" and
-            r["group"] == obs[ranking[i, 0]]["group"])
-        for i, r in enumerate(obs) if r["panel"] == "factor"
+        int(
+            obs[ranking[i, 0]]["panel"] == "factor"
+            and r["group"] == obs[ranking[i, 0]]["group"]
+        )
+        for i, r in enumerate(obs)
+        if r["panel"] == "factor"
     )
     return output
 
@@ -166,13 +186,20 @@ def retrieval(folder, lists, rows, pairs):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=Path("papers/data/rbf-field/q56v"))
-    parser.add_argument("--vectors", type=Path, help="Existing Q56v source .f32 directory")
+    parser.add_argument(
+        "--vectors", type=Path, help="Existing Q56v source .f32 directory"
+    )
     args = parser.parse_args()
-    data = {name: json.loads(checked(args.data / name, value)) for name, value in DIGESTS.items()}
+    data = {
+        name: json.loads(checked(args.data / name, value))
+        for name, value in DIGESTS.items()
+    }
     rows = {r["id"]: r for r in data["rows.json"]}
     pairs = data["pairs.json"]
-    result = {name: pair_control(pairs[name]["records"], rule, rows, data["choices.json"])
-              for name, rule in (("swaps", "opposite"), ("paraphrases", "same"))}
+    result = {
+        name: pair_control(pairs[name]["records"], rule, rows, data["choices.json"])
+        for name, rule in (("swaps", "opposite"), ("paraphrases", "same"))
+    }
     for name in ("swaps", "paraphrases"):
         result[name]["gain"] = gain_control(pairs[name], rows, data["choices.json"])
     if args.vectors:

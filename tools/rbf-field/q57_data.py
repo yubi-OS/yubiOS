@@ -5,11 +5,12 @@ import random
 import sys
 from pathlib import Path
 
-from q53_data import D as Q53, load, save, sha
-from q55_frames import PAST, PEOPLE, ITEMS, NUMBERS, FIELDS, challenge
-from q55_freeze import digest
-from q55b_generate import WORDS, PART
 import q57_replica
+from q53_data import D as Q53
+from q53_data import load, save, sha
+from q55_frames import FIELDS, ITEMS, NUMBERS, PAST, PEOPLE, challenge
+from q55_freeze import digest
+from q55b_generate import PART, WORDS
 
 D = Q53.parent / "q57"
 FAMILIES = (
@@ -94,14 +95,14 @@ def generate():
                 if rng.randrange(2):
                     a, b = b, a
                 while True:
-                    f = dict(
-                        actor=a,
-                        recipient=b,
-                        verb=rng.choice(list(PAST)),
-                        count=rng.choice(NUMBERS),
-                        item=rng.choice(ITEMS),
-                        negative=False,
-                    )
+                    f = {
+                        "actor": a,
+                        "recipient": b,
+                        "verb": rng.choice(list(PAST)),
+                        "count": rng.choice(NUMBERS),
+                        "item": rng.choice(ITEMS),
+                        "negative": False,
+                    }
                     if signature(f) not in used:
                         break
                 used.add(signature(f))
@@ -153,18 +154,18 @@ def generate():
                     if fam == "chain" and j == 2:
                         cue = pool[-2]["cue"]
                     pool.append(
-                        dict(
-                            text=text,
-                            time=time,
-                            cue=cue,
-                            voice=vo,
-                            order=order,
-                            gold=g,
-                            family=fam,
-                            scenario=f"{split}-{p}-{idx}",
-                            event=f"{split}-{p}-{idx}-{other}",
-                            unknown=fam == "hidden",
-                        )
+                        {
+                            "text": text,
+                            "time": time,
+                            "cue": cue,
+                            "voice": vo,
+                            "order": order,
+                            "gold": g,
+                            "family": fam,
+                            "scenario": f"{split}-{p}-{idx}",
+                            "event": f"{split}-{p}-{idx}-{other}",
+                            "unknown": fam == "hidden",
+                        }
                     )
             rng.shuffle(pool)
             pools.append(pool)
@@ -188,15 +189,15 @@ def inventory(root):
     batches(root, "window", sorted(notes, key=digest))
     save(
         root / "design.json",
-        dict(
-            scenarios={k: len(v) * 8 for k, v in data.items()},
-            rows=len(items),
-            unique=len(sources),
-            stress=len(q57_replica.stress()),
-            notes=len(notes),
-            worlds=sha(root / "worlds.json"),
-            pilot=sha(root / "pilot.json"),
-        ),
+        {
+            "scenarios": {k: len(v) * 8 for k, v in data.items()},
+            "rows": len(items),
+            "unique": len(sources),
+            "stress": len(q57_replica.stress()),
+            "notes": len(notes),
+            "worlds": sha(root / "worlds.json"),
+            "pilot": sha(root / "pilot.json"),
+        },
     )
 
 

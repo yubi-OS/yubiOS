@@ -2,16 +2,18 @@
 
 import sys
 from pathlib import Path
+
 import numpy as np
+import ssm_codec
+import ssm_pair
 import torch
-import ssm_codec, ssm_pair
 from q53_data import load, save, sha
+from q55_data import batches, embeddings
 from q55_freeze import digest
-from q55_data import embeddings, batches
 from q55b_generate import Generator, phrase
-from q56v_acquire import verify, returns
+from q56v_acquire import returns, verify
 from q56v_mutex import choose_one
-from q57_data import inventory, D
+from q57_data import D, inventory
 
 
 def stream(root, tag):
@@ -63,15 +65,15 @@ def prepare(weights, root):
     batches(root, "extra", extras)
     save(
         root / "lists.json",
-        dict(
-            source=meta,
-            window=windows,
-            weights=sha(weights / "direction.npz"),
-            proposals=sha(root / "proposals.json"),
-            options=sum(len(g["options"]) for g in groups.values()),
-            strings=len(texts),
-            extra=len(extras),
-        ),
+        {
+            "source": meta,
+            "window": windows,
+            "weights": sha(weights / "direction.npz"),
+            "proposals": sha(root / "proposals.json"),
+            "options": sum(len(g["options"]) for g in groups.values()),
+            "strings": len(texts),
+            "extra": len(extras),
+        },
     )
     print(len(texts), len(extras))
 
@@ -81,7 +83,7 @@ def rank(weights, root):
     selector = verify(weights)
     groups = load(root / "proposals.json")
     src, meta = stream(root, "source")
-    win, windows = stream(root, "window")
+    _win, windows = stream(root, "window")
     lock = load(root / "lists.json")
     if (
         lock["source"] != meta
@@ -121,17 +123,17 @@ def rank(weights, root):
     save(root / "picks.json", picks)
     save(
         root / "rank.json",
-        dict(
-            lists=sha(root / "lists.json"),
-            feedback=feedback,
-            picks=sha(root / "picks.json"),
-            ssm1=len(src),
-            sse1=sse,
-            returns=sum(len(p["return"]) for p in picks.values()),
-            unchanged=sum(
+        {
+            "lists": sha(root / "lists.json"),
+            "feedback": feedback,
+            "picks": sha(root / "picks.json"),
+            "ssm1": len(src),
+            "sse1": sse,
+            "returns": sum(len(p["return"]) for p in picks.values()),
+            "unchanged": sum(
                 j == i for p in picks.values() for i, j in enumerate(p["return"])
             ),
-        ),
+        },
     )
 
 
@@ -154,7 +156,7 @@ def expand_rank(weights, root):
         j = model.select(vectors[i], group, vectors)["index"]
         choices[digest(t)] = [i, j]
     save(root / "expanded.json", choices)
-    save(root / "more.json", dict(extra=meta, expanded=sha(root / "expanded.json")))
+    save(root / "more.json", {"extra": meta, "expanded": sha(root / "expanded.json")})
 
 
 if __name__ == "__main__":
