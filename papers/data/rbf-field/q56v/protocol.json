@@ -1,0 +1,23 @@
+{
+  "title": "Q56 independent validation and mutual exclusion probes",
+  "base": "4d2cedea0bdc668bed549d7e7c23fb0fa7f9c221",
+  "model": "Frozen Q55b generator and Q56 signed selector, same Cloudflare @cf/baai/bge-m3 CLS 1024. Check historical hashes. Separate input and generated batches. No adaptation, new candidates, or feedback beyond the original list for each new input. Seal labels and candidate order before selection and then choices before label join.",
+  "primary": {
+    "panel": "96 new descriptions, 64 cross-group name pairs including 32 matched swaps. Historical vocabulary, no old events even ignoring polarity and direction. Equal mention orders and polarities. No outcome-based filtering. Single observation, no label, panel, source text, counterpart or event ID at inference.",
+    "sha256": "9e3dd81ca1018f126ad8c6779dca371b5ff5a9be038dd99048632e414be1e1c6",
+    "targets": "Report ordered-role and exact six-field accuracy with 95% group bootstrap intervals and paired differences from frozen cosine and prior Q56. Prior 89/96 and 85/96 are observed point estimates, not guaranteed rates. Repeat Q56 thresholds for gains in both, stable count, item and polarity and >=75% complete facts. Report signed improvements and losses. No equivalence claim.",
+    "recipient": "Test cosine-to-Q56 role gains separately in each mention order. Estimate recipient-first minus actor-first gain by paired cluster resampling within strata of mention order (all rows of a name pair share order). Check whether recipient-first gain is positive, larger, and accounts for all net gains, separately. Record matched swaps."
+  },
+  "factor": {
+    "panel": "64 disjoint new events, one per unordered pair, each under both orders and both voices. Fixed words within voice up to punctuation and case. Evaluate order and paired gain contrasts within voice, plus no_voice inference control. Treat four surfaces per block as dependent.",
+    "sha256": "0f157f6da3b866f9a30bdb2e5020520912ab063d0b16afdf2a51378cae66a3dd"
+  },
+  "uncertainty": "10,000 resamples of whole unordered pairs with replacement, ratio of sums, seed 5607, percentile limits. For historical changes use common pair resamples across panels. Intervals describe the authored designs. Shared names and syntax limit inference. No pooling the two panels.",
+  "mutex": [
+    "Event-only hard lock to sign of the Q56 role score and choose highest cosine in that direction. Keep high-cosine bypass. Compare with Q56. No restriction across facts in single-observation analysis.",
+    "Abstain on cosine vs signed-role disagreement. Separately measure risk at 80% coverage, retaining largest Q56 gaps to the best opposing assignment, vs highest raw cosine. Coverage curves are retrospective. Report errors and lost correct opportunities.",
+    "Secondary joint assignment using external pair metadata only. Maximize sum of Q56 scores with one of each direction in the known swap pairs. Test damage on same-direction paraphrases of the same event using both orders within each voice, include the corresponding equality control. No paired information in primary metrics.",
+    "Separate constructed ledger test of mutual exclusion under explicit event scope. Reverse transfers are independently possible by default. No shipping decision from a constructed test."
+  ],
+  "behavior": "No change to production or default selector. Archive scripts and results with an offline replay."
+}
