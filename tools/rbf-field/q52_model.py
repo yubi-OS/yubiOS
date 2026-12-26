@@ -3,7 +3,7 @@
 from pathlib import Path
 
 import numpy as np
-from q51_model import EPS, features, margin, slots
+from q51_model import EPS, features, margin, schedule, slots
 from q51b_model import factors
 from scipy.special import expit
 
@@ -117,6 +117,36 @@ class Reader:
             "reader": "abstain" if slot < 0 else "residual" if used[0] else "nearest",
             "confidence": float(c[0]),
             "margin": float(m[0]),
+        }
+
+    def acquire(self, vectors, bank, budget, fallback=None):
+        """Buy at most budget checks. fallback gives priority ranks, smallest first."""
+        x, k = unit(vectors), unit(bank)
+        if (
+            x.ndim != 2
+            or len(x) == 0
+            or x.shape[1] != 1024
+            or type(budget) is not int
+            or not 0 <= budget <= len(x)
+        ):
+            raise ValueError("invalid query collection or budget")
+        f = bank_inputs(x, k)
+        m, c, value, sw, *_ = route(f, self.w)
+        s = slots(f, m)
+        old = np.arange(len(x)) if fallback is None else np.asarray(fallback)
+        if (
+            old.shape != (len(x),)
+            or old.dtype.kind not in "fiu"
+            or not np.isfinite(old).all()
+            or len(np.unique(old)) != len(x)
+        ):
+            raise ValueError("expected one distinct priority rank per row")
+        rank = np.argsort(np.argsort(-value, kind="stable")) if sw.any() else old
+        return {
+            "checks": schedule(rank, s, range(len(x)), budget),
+            "slots": s.tolist(),
+            "switched": sw.tolist(),
+            "confidence": c.tolist(),
         }
 
     def readback(self, x, bank):

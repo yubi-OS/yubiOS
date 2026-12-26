@@ -2,7 +2,6 @@
 
 import argparse
 from fractions import Fraction
-import hashlib
 import importlib
 import json
 from pathlib import Path
@@ -15,15 +14,9 @@ import torch.nn.functional as F
 
 import condition as c
 from reciprocal import direction
+from semantic_packet import fingerprint as fingerprint
 
 DATA = c.ROOT / "grounded"
-
-
-def fingerprint(vector):
-    v = np.asarray(vector, dtype="<f4")
-    if v.shape != (1024,) or not np.isfinite(v).all() or not v.any():
-        raise ValueError("expected one finite nonzero float32 vector")
-    return hashlib.sha256(v.tobytes()).hexdigest()
 
 
 def expand(concepts, templates):

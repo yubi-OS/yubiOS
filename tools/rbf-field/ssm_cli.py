@@ -2,6 +2,7 @@
 
     python tools/rbf-field/ssm_cli.py keys events.json
     python tools/rbf-field/ssm_cli.py propose query.json --weights reader.npz
+    python tools/rbf-field/ssm_cli.py acquire batch.json --weights reader.npz
     python tools/rbf-field/ssm_cli.py verify sourced.json --weights reader.npz
     python tools/rbf-field/ssm_cli.py readback return.json --weights reader.npz
 
@@ -119,10 +120,13 @@ def _verify(x, evidence, triple):
 def run(mode, request, reader=None):
     """The reader receives only the single embedding and its frozen key bank."""
     allowed = {"events", "key_verbs"}
-    if mode not in ("keys", "propose", "verify", "readback"):
+    if mode not in ("keys", "propose", "verify", "readback", "acquire"):
         raise ValueError("invalid mode")
     if mode != "keys":
         allowed.update(("vector", "bank"))
+    if mode == "acquire":
+        allowed.remove("vector")
+        allowed.update(("vectors", "budget", "fallback"))
     if mode == "verify":
         allowed.add("evidence")
     if not isinstance(request, dict) or not set(request) <= allowed:
@@ -132,6 +136,16 @@ def run(mode, request, reader=None):
         from q50_data import keys
 
         return [keys(*ref) for ref in refs]
+    if mode == "acquire":
+        rows = request.get("vectors")
+        if not isinstance(rows, list) or not rows:
+            raise ValueError("expected vectors")
+        return reader.acquire(
+            _vectors(rows, (len(rows), 1024)),
+            _vectors(request.get("bank"), (len(events), 20, 1024)),
+            request.get("budget"),
+            request.get("fallback"),
+        )
     x = _vectors(request.get("vector"), (1024,))
     k = _vectors(request.get("bank"), (len(events), 20, 1024))
     if mode == "readback":
@@ -178,7 +192,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("mode", choices=("keys", "propose", "verify", "readback"))
+    parser.add_argument(
+        "mode", choices=("keys", "propose", "verify", "readback", "acquire")
+    )
     parser.add_argument("input", nargs="?", default="-")
     parser.add_argument("--weights", type=Path)
     args = parser.parse_args(argv)

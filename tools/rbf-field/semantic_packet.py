@@ -4,7 +4,13 @@ from pathlib import Path
 import argparse, json, re, hashlib
 import numpy as np
 from vector_codec import encode, decode, canonical
-from grounded import fingerprint
+
+
+def fingerprint(vector):
+    v = np.asarray(vector, dtype="<f4")
+    if v.shape != (1024,) or not np.isfinite(v).all() or not v.any():
+        raise ValueError("expected one finite nonzero float32 vector")
+    return hashlib.sha256(v.tobytes()).hexdigest()
 
 
 def atom(s):
