@@ -1,0 +1,386 @@
+[
+  {
+    "id": "f01",
+    "skill": "roles",
+    "passage": "For a radio feature, a baker was interviewed by a potter. The potter conducted the entire interview alone.",
+    "entails": "The potter put questions to the baker.",
+    "contradicts": "The baker conducted the interview.",
+    "unknown": "The potter arranged the interview."
+  },
+  {
+    "id": "f02",
+    "skill": "roles",
+    "passage": "The hostel borrowed its only projector from the library. The library still owns it.",
+    "entails": "The projector at the hostel belongs to the library.",
+    "contradicts": "The library borrowed that projector from its owner, the hostel.",
+    "unknown": "The hostel can keep the projector for another week."
+  },
+  {
+    "id": "f03",
+    "skill": "roles",
+    "passage": "A volunteer guided a visitor to the gallery. At the door the visitor thanked the volunteer, who left without saying a word of thanks.",
+    "entails": "The person who gave directions received thanks.",
+    "contradicts": "The guide thanked the visitor at the door.",
+    "unknown": "The visitor went inside the gallery."
+  },
+  {
+    "id": "f04",
+    "skill": "roles",
+    "passage": "The only payment for the window display went from the café to the florist. The florist designed it and the café staff installed it.",
+    "entails": "The florist received payment from the café.",
+    "contradicts": "It was the café that received the florist's payment for the display.",
+    "unknown": "The florist picked the flowers for the display."
+  },
+  {
+    "id": "f05",
+    "skill": "roles",
+    "passage": "Of the two finalists, the violinist was selected by the panel to play the solo. The pianist was invited to introduce the winner.",
+    "entails": "The pianist lost the contest for the solo.",
+    "contradicts": "The panel chose the pianist as soloist.",
+    "unknown": "The pianist agreed to introduce the violinist."
+  },
+  {
+    "id": "f06",
+    "skill": "roles",
+    "passage": "The only complaint in the log was filed against a bus driver by a cyclist. A dispatcher recorded it.",
+    "entails": "The cyclist made the complaint about the driver.",
+    "contradicts": "The driver lodged the complaint against the cyclist.",
+    "unknown": "The dispatcher saw the incident involving the driver."
+  },
+  {
+    "id": "f07",
+    "skill": "roles",
+    "passage": "At rehearsal a cellist taught the drummer a tune. The drummer then taught that same tune to a singer, who had never heard it before.",
+    "entails": "The singer learned the tune from the drummer.",
+    "contradicts": "The drummer first learned the tune from the singer.",
+    "unknown": "The cellist wrote the tune the drummer learned."
+  },
+  {
+    "id": "f08",
+    "skill": "roles",
+    "passage": "The last pie went to the person who had brought the soup. The person who brought bread went home empty-handed. Each guest brought just one dish.",
+    "entails": "The bread donor did not get the last pie.",
+    "contradicts": "The guest who brought bread received the last pie.",
+    "unknown": "The soup donor had asked for the last pie."
+  },
+  {
+    "id": "f09",
+    "skill": "negation",
+    "passage": "The community pool closed for painting. Contrary to the notice on the gate, the changing rooms stayed open all day.",
+    "entails": "The changing rooms did not close with the pool.",
+    "contradicts": "Neither the pool nor its changing rooms was open that day.",
+    "unknown": "The notice on the gate mentioned painting."
+  },
+  {
+    "id": "f10",
+    "skill": "negation",
+    "passage": "A rumor that the choir had broken up turned out to be false. It had simply stopped meeting on Fridays.",
+    "entails": "The choir still existed after it gave up Friday meetings.",
+    "contradicts": "The choir disbanded when the Friday meetings ended.",
+    "unknown": "The choir still met every week."
+  },
+  {
+    "id": "f11",
+    "skill": "negation",
+    "passage": "The hotel offers breakfast to every guest at no extra cost. Coffee is included, but juice costs extra.",
+    "entails": "Guests pay nothing extra for coffee with breakfast.",
+    "contradicts": "There is no extra charge for juice at breakfast.",
+    "unknown": "Guests can get coffee before breakfast."
+  },
+  {
+    "id": "f12",
+    "skill": "negation",
+    "passage": "Our printer can handle envelopes. What it cannot do is print on both sides of a sheet automatically.",
+    "entails": "The printer lacks automatic two-sided printing.",
+    "contradicts": "Envelopes are beyond the printer's capabilities.",
+    "unknown": "The printer accepts envelopes of several sizes."
+  },
+  {
+    "id": "f13",
+    "skill": "negation",
+    "passage": "The club never promised a refund. Even so, it returned the full entry fee to all forty people who had signed up.",
+    "entails": "All registered entrants got their entry fees back.",
+    "contradicts": "The club kept part of each entrant's fee.",
+    "unknown": "The entrants had requested a refund."
+  },
+  {
+    "id": "f14",
+    "skill": "negation",
+    "passage": "Despite the weather, the ferry sailed as planned. No bicycles were allowed on this crossing, though passengers could bring bags.",
+    "entails": "The weather did not stop the crossing.",
+    "contradicts": "Passengers had to leave all bags behind.",
+    "unknown": "No passengers asked to bring bicycles aboard."
+  },
+  {
+    "id": "f15",
+    "skill": "negation",
+    "passage": "The tenants voted against removing the courtyard tree. The landlord accepted the vote and canceled the removal.",
+    "entails": "The plan to cut down the tree was dropped.",
+    "contradicts": "The tenants voted to have the tree removed.",
+    "unknown": "The landlord also voted against removing the tree."
+  },
+  {
+    "id": "f16",
+    "skill": "negation",
+    "passage": "The bakery has stopped selling cakes by the slice, but it still sells whole cakes. Its bread selection hasn't changed.",
+    "entails": "Customers can still buy a whole cake.",
+    "contradicts": "Customers can still buy individual slices of cake.",
+    "unknown": "The bakery sells bread by the slice."
+  },
+  {
+    "id": "f17",
+    "skill": "quantity",
+    "passage": "The workshop had twelve seats. Nine were booked, and two of those bookings were canceled without replacement.",
+    "entails": "Five seats ended up unbooked.",
+    "contradicts": "Only three seats remained unbooked after the cancellations.",
+    "unknown": "All seven people with bookings attended."
+  },
+  {
+    "id": "f18",
+    "skill": "quantity",
+    "passage": "A shelf held four pairs of boots and three single shoes. Nothing else was on it.",
+    "entails": "There were eleven individual items of footwear on the shelf.",
+    "contradicts": "There were seven individual items of footwear on the shelf.",
+    "unknown": "The three single shoes were all the same size."
+  },
+  {
+    "id": "f19",
+    "skill": "quantity",
+    "passage": "The gardener planted ten bulbs. All but three came up, and only two of the sprouts flowered.",
+    "entails": "Seven bulbs sprouted.",
+    "contradicts": "Three bulbs sprouted.",
+    "unknown": "The two flowers appeared on the same day."
+  },
+  {
+    "id": "f20",
+    "skill": "quantity",
+    "passage": "The café filled six tables with four diners each. A seventh table seated just two, and those were all the diners.",
+    "entails": "There were more than twenty-five diners.",
+    "contradicts": "Exactly twenty-four people were dining.",
+    "unknown": "The two diners at the seventh table arrived together."
+  },
+  {
+    "id": "f21",
+    "skill": "quantity",
+    "passage": "Of the thirty entries, half were photographs. Five of the photographs were in color and the rest were black and white.",
+    "entails": "Ten entries were black-and-white photographs.",
+    "contradicts": "More than half of the photographs were in color.",
+    "unknown": "All the color photographs came from different entrants."
+  },
+  {
+    "id": "f22",
+    "skill": "quantity",
+    "passage": "The stall began with eighteen apples. It sold a dozen and gave away the remaining fruit.",
+    "entails": "Six apples were given away.",
+    "contradicts": "The stall gave away more apples than it sold.",
+    "unknown": "A single customer bought the dozen apples."
+  },
+  {
+    "id": "f23",
+    "skill": "quantity",
+    "passage": "Every team submitted one design of its own. Two teams tied for first and the other five shared third place.",
+    "entails": "Seven designs were submitted.",
+    "contradicts": "Only five teams entered the competition.",
+    "unknown": "The two winning designs received equal prizes."
+  },
+  {
+    "id": "f24",
+    "skill": "quantity",
+    "passage": "The bag contained eight red marbles and twice as many blue ones. There were no other marbles.",
+    "entails": "Red marbles made up a third of the total.",
+    "contradicts": "Blue marbles accounted for half of the total.",
+    "unknown": "Together the blue marbles weighed twice as much as the red ones."
+  },
+  {
+    "id": "f25",
+    "skill": "time",
+    "passage": "The lights went out just after the curtain rose. By the time the orchestra began playing, the lights were back on.",
+    "entails": "The orchestra began after the lights returned.",
+    "contradicts": "The lights went out before the curtain rose.",
+    "unknown": "The curtain was still up when the orchestra started."
+  },
+  {
+    "id": "f26",
+    "skill": "time",
+    "passage": "A train due at noon pulled in twenty minutes late. The connecting bus left at a quarter past twelve that afternoon.",
+    "entails": "The bus left before the train arrived.",
+    "contradicts": "The train arrived five minutes before the bus left.",
+    "unknown": "The bus left on schedule."
+  },
+  {
+    "id": "f27",
+    "skill": "time",
+    "passage": "The club met on the first Monday of March. The minutes were posted the next day and corrected two days after posting.",
+    "entails": "The corrections appeared on Thursday.",
+    "contradicts": "The minutes were first posted on Monday.",
+    "unknown": "The club discussed the corrections the following Monday."
+  },
+  {
+    "id": "f28",
+    "skill": "time",
+    "passage": "The exhibition was due to close in May, but its run was extended through the end of June. It closed on June 30.",
+    "entails": "The exhibition stayed open beyond its original closing date.",
+    "contradicts": "The exhibition closed for good in May.",
+    "unknown": "The exhibition had been running for a year when it closed."
+  },
+  {
+    "id": "f29",
+    "skill": "time",
+    "passage": "The editor approved the cover before reading the last chapter. The title was already final when the cover was approved.",
+    "entails": "The title was settled before the editor read the last chapter.",
+    "contradicts": "The editor finished reading the last chapter before approving the cover.",
+    "unknown": "The title was settled before work on the cover began."
+  },
+  {
+    "id": "f30",
+    "skill": "time",
+    "passage": "The campers put up their tents in dry weather, then cooked dinner. Rain began midway through dinner and lasted until dawn.",
+    "entails": "The tents were up before the rain began.",
+    "contradicts": "It was raining when the campers started putting up the tents.",
+    "unknown": "The campers ate dinner inside the tents."
+  },
+  {
+    "id": "f31",
+    "skill": "time",
+    "passage": "The market runs from nine to noon every Saturday. Last Saturday a musician stayed there from ten until half an hour before closing.",
+    "entails": "The musician spent an hour and a half at the market.",
+    "contradicts": "The musician stayed until the market closed.",
+    "unknown": "The musician performed for the whole visit."
+  },
+  {
+    "id": "f32",
+    "skill": "time",
+    "passage": "The library reopened in August, three months after the new roof was finished. The new windows were installed in July of that year.",
+    "entails": "The roof was finished before the windows were installed.",
+    "contradicts": "The windows went in after the library reopened.",
+    "unknown": "The library closed in the month the roof was finished."
+  },
+  {
+    "id": "f33",
+    "skill": "scope",
+    "passage": "Only members can reserve a court, but anyone can watch a match. The club has both members and nonmembers among its spectators.",
+    "entails": "Some spectators cannot reserve a court.",
+    "contradicts": "Every spectator can reserve a court.",
+    "unknown": "Every club member has reserved a court."
+  },
+  {
+    "id": "f34",
+    "skill": "scope",
+    "passage": "All the green folders are marked urgent. One blue folder is also urgent, and another blue folder is marked routine instead.",
+    "entails": "Some urgent folders are not green.",
+    "contradicts": "All blue folders are urgent.",
+    "unknown": "Green folders outnumber blue folders."
+  },
+  {
+    "id": "f35",
+    "skill": "scope",
+    "passage": "Every stall sells cheese, bread or both. Two stalls sell both. No stall sells anything else.",
+    "entails": "At least one bread seller also sells cheese.",
+    "contradicts": "No cheese seller sells bread.",
+    "unknown": "Every bread seller also sells cheese."
+  },
+  {
+    "id": "f36",
+    "skill": "scope",
+    "passage": "A ticket covers every daytime talk except the opening address. Evening talks always require a separate pass.",
+    "entails": "The ticket does not cover the opening address.",
+    "contradicts": "The ticket alone admits its holder to every daytime talk.",
+    "unknown": "A separate evening pass also covers the opening address."
+  },
+  {
+    "id": "f37",
+    "skill": "scope",
+    "passage": "Every singer on the tour plays an instrument. Some musicians on the tour play instruments but are not singers.",
+    "entails": "There are instrumentalists on the tour who are not singers.",
+    "contradicts": "Some touring singers play no instrument.",
+    "unknown": "All the touring singers play the same instrument."
+  },
+  {
+    "id": "f38",
+    "skill": "scope",
+    "passage": "The gallery allows photographs in all rooms except the archive, where photography is forbidden. Flash is forbidden everywhere.",
+    "entails": "Visitors can take pictures without flash in every gallery room except the archive.",
+    "contradicts": "Turning off the flash makes photography permissible in the archive.",
+    "unknown": "The gallery allows visitors to carry cameras into the archive."
+  },
+  {
+    "id": "f39",
+    "skill": "scope",
+    "passage": "Only two households in the building own dogs. Both also own cats. Several other households own cats but no dogs.",
+    "entails": "Every household with a dog also has a cat.",
+    "contradicts": "Every household with a cat also has a dog.",
+    "unknown": "The two households with dogs each have just one cat."
+  },
+  {
+    "id": "f40",
+    "skill": "scope",
+    "passage": "The prize is open to anyone who lives or works in town. A commuter who lives elsewhere and works in town entered, as did a resident who works elsewhere.",
+    "entails": "Both entrants meet the location requirement.",
+    "contradicts": "The commuter is ineligible because of where the commuter lives.",
+    "unknown": "The resident works in the town where the commuter lives."
+  },
+  {
+    "id": "f41",
+    "skill": "reference",
+    "passage": "The kettle sat beside a stack of cups. It whistled just as the guests arrived.",
+    "entails": "The kettle made a sound when the guests arrived.",
+    "contradicts": "The kettle was silent as the guests arrived.",
+    "unknown": "The guests had brought the cups."
+  },
+  {
+    "id": "f42",
+    "skill": "reference",
+    "passage": "The twins left their coats with the usher. She hung them behind the counter, left them there and returned to her seat across the hall.",
+    "entails": "The usher put the coats behind the counter.",
+    "contradicts": "The usher kept the coats with her when she sat down.",
+    "unknown": "The twins could see their coats from their seats."
+  },
+  {
+    "id": "f43",
+    "skill": "reference",
+    "passage": "A cyclist chained her bike to a rack next to a van. When she returned, it was still chained where she had left it.",
+    "entails": "The bicycle was still at the rack on her return.",
+    "contradicts": "The bicycle had disappeared by the time its rider came back.",
+    "unknown": "The van was still next to the bicycle when she returned."
+  },
+  {
+    "id": "f44",
+    "skill": "reference",
+    "passage": "A sculptor sent a sketch to the curator. In her reply the curator said she liked the drawing but wanted a larger version of it.",
+    "entails": "The curator wanted the sculptor's sketch enlarged.",
+    "contradicts": "The curator disliked the sketch.",
+    "unknown": "The sculptor agreed to make a larger drawing."
+  },
+  {
+    "id": "f45",
+    "skill": "reference",
+    "passage": "The crew tried the front gate and the side door. The gate was locked, but the door swung open when they pushed it.",
+    "entails": "The crew pushed the side door open.",
+    "contradicts": "The side door remained shut when the crew pushed it.",
+    "unknown": "The crew locked the gate before trying the door."
+  },
+  {
+    "id": "f46",
+    "skill": "reference",
+    "passage": "The orchestra played a waltz followed by a march. The audience asked to hear the second piece again, and the musicians obliged.",
+    "entails": "The musicians repeated the march.",
+    "contradicts": "The musicians refused to play the second piece again.",
+    "unknown": "The audience also asked for another performance of the waltz."
+  },
+  {
+    "id": "f47",
+    "skill": "reference",
+    "passage": "The only items on the table were a notebook and a map, with the notebook on top. A gust blew the top item off the table while the one underneath stayed put.",
+    "entails": "The map stayed on the table.",
+    "contradicts": "The wind swept the map off the table.",
+    "unknown": "The map was unfolded on the table."
+  },
+  {
+    "id": "f48",
+    "skill": "reference",
+    "passage": "A carpenter lent a ladder to a neighbor. On returning it, the neighbor pointed out a broken rung. The carpenter replaced that rung the next morning.",
+    "entails": "The carpenter repaired the ladder after getting it back.",
+    "contradicts": "It was the neighbor alone who replaced the broken rung the next morning.",
+    "unknown": "The rung was already broken when the neighbor borrowed the ladder."
+  }
+]
