@@ -18,6 +18,7 @@ from q53_model import load_weights
 from q54_constraints import constraints
 from q54_model import classify
 from q54_scope import scoped
+from q54_strict import strict
 
 
 def texts(p, h):
@@ -61,9 +62,12 @@ def read_pair(payload):
 
 
 def infer(payload, hybrid, model, logic=False):
+    if type(logic) is not bool and logic not in ("scoped", "strict"):
+        raise ValueError("invalid reasoning mode")
     p, h, bank = read_pair(payload)
     out = classify(p, h, bank, hybrid, model)
-    witness = (scoped if logic == "scoped" else constraints)(p, h) if logic else None
+    reader = {"strict": strict, "scoped": scoped}.get(logic, constraints)
+    witness = reader(p, h) if logic else None
     return {
         "passage": p,
         "claim": h,
@@ -88,6 +92,9 @@ def main(argv=None):
     read.add_argument("src", type=Path)
     read.add_argument("--weights", type=Path, required=True)
     rules = read.add_mutually_exclusive_group()
+    rules.add_argument(
+        "--strict", action="store_true", help="Defer mixed event and order clauses"
+    )
     rules.add_argument(
         "--scoped",
         action="store_true",
@@ -122,7 +129,11 @@ def main(argv=None):
                         a.src.read_bytes(),
                         hybrid,
                         model,
-                        "scoped" if a.scoped else a.constraints,
+                        "strict"
+                        if a.strict
+                        else "scoped"
+                        if a.scoped
+                        else a.constraints,
                     ),
                     ensure_ascii=False,
                     allow_nan=False,
