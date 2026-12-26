@@ -177,11 +177,22 @@ def verify(weights, history, fresh, choices, controlled):
 
 
 def main(old, prior, previous, dest, weights):
-    from q53_data import load, save
+    from q53_data import HERE, load, save, sha
     from q55b_reference import corrected
     from q56_acquire import fresh
     from q56_lock import D, check, history
+    from q56_rank import verify_fit
 
+    verify_fit(weights)
+    if sha(dest / "choices.json") != sha(D / "choices.json"):
+        raise ValueError("changed selection indices")
+    lock = load(D / "history.json")
+    for name in ("ssm.py", "q56_select.py", *lock["code"]):
+        if sha(weights / name) != sha(HERE / name):
+            raise ValueError(f"packaged code differs from tested code in {name}")
+    for name, digest in lock["files"].items():
+        if name.endswith(".npz") and sha(weights / name) != digest:
+            raise ValueError(f"packaged model differs from frozen model in {name}")
     hist = history(old, prior, previous)
     check(previous, *hist[-3:], D / "history.json")
     current = fresh(dest)
