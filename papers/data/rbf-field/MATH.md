@@ -1,4 +1,6 @@
-# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q54
+# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q55
+
+[Q55 · Directed events from one vector](#q55) · [DATAFLOW](DATAFLOW.md#q55) · [Results](q55/replication-results.json) · [Open English](q55/regression.json)
 
 [Q54 · Missing evidence and two-way transport](#q54) · [DATAFLOW](DATAFLOW.md#q54) · [Results](q54/results.json) · [Codec](q54/transport.json) · [Decoder feedback](#q54-feedback)
 
@@ -3170,3 +3172,86 @@ Connect pairs that share a source string in either position and resample whole c
 | Gold accuracy | +2.70 [−5.63, +10.53] | −0.31 [−5.25, +4.64] |
 
 All four intervals include zero. These estimates account for shared endpoints within each panel. They do not measure uncertainty from retraining, author selection or changes in the embedding service. On the 108 distinct SICK endpoints, 90 feedback outputs reached cosine at least 0.90 and 45 of those were textually inexact. On 432 authored endpoints mean cosine rose from 0.5078 to 0.5514 with no exact reconstruction. The [decision rows](q54/decision-rows.json) and [confusion matrices](q54/judgments.json) retain the distinctions between an available string, a stable judgment and a correct answer. [Data flow and replay](DATAFLOW.md#q54-feedback)
+
+<a id="q55"></a>
+
+## Q55 · Directed events from one vector
+
+[Data flow](DATAFLOW.md#q55) · [Predeclared criteria](q55/protocol.json) · [Corrected comparison](q55/replication-plan.json) · [Paired results](q55/replication-results.json) · [Open English](q55/regression.json)
+
+### One representation, two decisions about people
+
+Separating identity from orientation lets us test whether the names are present but assigned to the wrong roles. Let $x$ be a unit-normalized 1,024-coordinate BGE-M3 observation. Fit on reference rows only. With $X$ the matrix of unit rows, $Y$ the matrix of indicator targets, $Z$ the centered rows and bars denoting column means, the linear scores are
+
+```math
+Z=X-\mathbf 1\bar x^\top,\qquad
+W_\lambda=(Z^\top Z+\lambda I)^{-1} Z^\top(Y-\mathbf 1\bar y^\top),\qquad
+s(x)=\bar y+W_\lambda^\top(x-\bar x).
+```
+
+The fixed three-way router uses $\lambda=0.5$. The corrected event generator uses $\lambda=0.08$ with separate indicator blocks for actor, recipient, verb, count, item, negation and voice. The two distinct people $a,b$ are the top two by $s_{\mathrm{actor},j}+s_{\mathrm{recipient},j}$. These scores need not be probabilities.
+
+For each person $j$, restrict the corrected training set to their appearances. Center its unit vectors at $\mu_j$ to form $Z_j$. Assign $h_{ij}=+1$ for actor and $-1$ for recipient. Fit and compare their signed responses.
+
+```math
+\begin{aligned}
+w_j &= Z_j^\top (Z_j Z_j^\top+0.18 I)^{-1}(h_j-\bar h_j\mathbf 1),\\
+r_j(x) &= \bar h_j + w_j^\top(x-\mu_j),\\
+d_{ab}(x) &= r_a(x)-r_b(x)=-d_{ba}(x).
+\end{aligned}
+```
+
+Put $a$ first if $d_{ab}\geq 0$, otherwise swap. Ties retain the initial ranking. This uses one vector and reference statistics. Antisymmetry under exchanging the *candidate names* follows algebraically. It does not guarantee that reversing a sentence reverses its predicted roles. The replication jointly changes the examples, orientation estimator and candidate list, so its gain cannot be attributed to the axis alone. [Fit](../../../tools/rbf-field/q55b_run.py) · [Generator](../../../tools/rbf-field/q55b_generate.py)
+
+### What can feedback repair?
+
+For the ordered list $C(x)=(c_1,\ldots,c_m)$, $1\le m\le9$, let $E$ be the same encoder and $F$ parse a returned string into a six-field fact or a failure symbol. Voice is a surface choice. The [unchanged Q54 selector](../../../tools/rbf-field/q54_feedback.py) uses the first maximizing index.
+
+```math
+j_*=\min\arg\max_{1\le j\le m}
+\frac{x^\top E(c_j)}{\lVert E(c_j)\rVert_2}.
+```
+
+Given a reference fact $f$ used only for evaluation, let $A$ indicate that any candidate parses to $f$ and $H$ indicate that the chosen candidate does. Then $H\le A$ and
+
+```math
+1-H=(1-A)+(A-H).
+```
+
+On the [80 independent wordings](q55/replication-rows.json), the revised list gives $80-59=(80-75)+(75-59)=5+16$. Perfect selection within these lists could recover at most **75/80**. The corrected control offered 76 and selected 52. More correct choices survived with the revision even though its ceiling fell by one. Of the revised 21 failures, 14 reversed the people, eight changed the verb and one did both. No selected count, item or polarity was wrong in this panel.
+
+### Logic and its symmetry
+
+For a directed key $k=(a,b,v,t)$, assume one nonnegative integer total $N_k$ for this ledger. A positive observation requires $N_k=n$ and a negative observation excludes exactly $n$. This interprets “did not send three” narrowly. It leaves zero and other counts possible. Let $P_k$ and $D_k$ collect the required and excluded totals. Feasible assignments factor over all observed and queried keys.
+
+```math
+L_k=(\mathbb Z_{\ge 0}\setminus D_k)
+\cap\bigcap_{n\in P_k}\{n\},\qquad
+\Omega=\prod_k L_k .
+```
+
+An empty intersection of requirements here imposes no restriction. If any factor is empty, the evidence is inconsistent. Otherwise the query $q$ has attainable values $\{q(N):N\in\Omega\}$. True alone means supported, false alone means contradicted and both mean unknown. For a single equality or its negation it suffices to test the queried count and one feasible different value, if present. The [solver](../../../tools/rbf-field/q55_logic.py) returns witnesses. Declining to decode is a separate operational outcome.
+
+The permutation $\pi(a,b,v,t)=(b,a,v,t)$ induces a bijection of assignments by $N'_{\pi(k)}=N_k$. Relabeling both premises and query therefore leaves the set of attainable truth values unchanged. This explains the [reversal control](q55/checks.json) with **768/768** correct judgments but **0/256** correct directed facts. Every endpoint needs an independent comparison with its intended fact.
+
+### Paired estimates and interpretation
+
+The outcome difference for row $i$ is $\delta_i=H_i^{\mathrm{new}}-H_i^{\mathrm{base}}$. For sampled groups $g_1,\ldots,g_G$ drawn with replacement from the observed groups, preserve every row within each occurrence.
+
+```math
+\widehat\Delta^*=
+\frac{\sum_{j=1}^{G}\sum_{i\in g_j}\delta_i}
+     {\sum_{j=1}^{G}|g_j|}.
+```
+
+Use 10,000 resamples, seed 5403, with 2.5th and 97.5th percentiles. The 80 descriptions form 64 unordered person pairs. Open English uses 32 claim groups. These descriptive intervals account for the indicated grouping. Several pairs share people and vocabulary, which limits generalization.
+
+| Outcome and comparator | Repaired | Broken | Gain in percentage points | 95% interval |
+| --- | ---: | ---: | ---: | ---: |
+| Complete fact vs corrected control | 13 | 6 | +8.75 | −1.23 to +18.39 |
+| Complete fact vs revised first proposal | 3 | 2 | +1.25 | −3.95 to +6.49 |
+| English decision agreement vs Q54 feedback | 23 | 11 | +12.50 | −1.04 to +26.04 |
+| English accuracy vs Q54 feedback | 18 | 14 | +4.17 | −6.25 to +14.58 |
+| English accuracy vs revised first proposal | 7 | 14 | −7.29 | −17.71 to +3.13 |
+
+The independently worded result was 73.75%, below the required 75%. On unrestricted English, agreement with the original reader measures preservation of its decisions, including errors. Correctness compares with independent labels. The revised feedback retained 42/96 decisions and got 32/96 labels right, below the 90% agreement requirement and the source's 53/96 correct. Cosine proximity alone supplies no certificate of semantic fidelity.

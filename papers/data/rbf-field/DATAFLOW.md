@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[Q55 · Generating facts from a single vector](#q55) · [MATH](MATH.md#q55) · [Results](q55/replication-results.json) · [Open English](q55/regression.json)
+
 [Q54 · Missing evidence and two-way transport](#q54) · [MATH](MATH.md#q54) · [Results](q54/results.json) · [Codec](q54/transport.json) · [Decoder feedback](#q54-feedback)
 
 [Q53 · Passage inference and generalization](#q53) · [MATH](MATH.md#q53) · [Results](q53/results.json) · [Fresh evaluation](q53/followup-results.json)
@@ -2169,3 +2171,80 @@ export PYTHONPATH=tools/rbf-field
 python -m unittest test_q54_feedback test_q54_judgments
 python tools/rbf-field/q54_feedback_replay.py work53 work54
 ```
+
+<a id="q55"></a>
+
+## Q55 · Generating facts from a single vector
+
+**Use the stored source whenever fidelity matters.** The corrected generator recovered all 256 controlled sentences, including their directed roles. It recovered the complete fact in 59/80 independently worded descriptions using the same vocabulary. On unrestricted English it preserved 42/96 of the source reader's decisions. General semantic reconstruction remains unproven.
+
+[Protocol](q55/protocol.json) · [Correction and replication plan](q55/replication-plan.json) · [Corrected results](q55/replication-results.json) · [Individual returns](q55/replication-rows.json) · [Offline case viewer](q55/review.html) · [Unrestricted English](q55/regression.json) · [Mathematics](MATH.md#q55)
+
+### What changed after Q54
+
+Q54's selector could choose a caption only if the decoder offered it. Q55 keeps the same [cosine selector](../../../tools/rbf-field/q54_feedback.py), full Cloudflare BGE-M3 CLS vector and nine-string limit. It changes candidate generation and adds a conditional reader for transfer events. No paired sentence, annotated fact, source text or panel identifier enters the bare-vector generator.
+
+1. **Input and routing.** A linear model fitted on reference vectors chooses a transfer event, general prose or caption generator. The three routing scores are uncalibrated. The reference sets contain 3,131 synthetic event sentences, 2,699 historical Q53/Q54 prose strings and 4,802 SICK training captions. The router remains fixed for the replication.
+2. **Proposals.** The prose route uses a newly trained CPU PyTorch GRU with Q54's training procedure. Captions retain the Q54 decoder. The revised event route uses 4,923 reference sentences. It estimates two people, their roles, action, integer count, item, polarity and surface voice. It proposes alternate phrasings and competing readings, including the reverse transfer. The exact semantic target has six fields, with voice scored separately through wording.
+3. **Return.** Embed each distinct generated string with the same encoder. Select the largest cosine to the one incoming vector. Reuse generated vectors by identical string only. The feedback cache is separate from the source cache. Each endpoint is processed independently. [Initial freeze](q55/seal.json) · [Revised freeze](q55/replication-seal.json)
+4. **Judgment.** For two event frames, the [ledger reader](../../../tools/rbf-field/q55_logic.py) compares feasible counts under one total per actor, recipient, verb and item. Otherwise the frozen Q54 classifier reads the returned texts and their sentence windows. The ledger can exhibit a count for each feasible truth value. Those witnesses apply to its input assumptions. They cannot validate an inferred actor or action.
+5. **Source and delivery.** The [CLI](../../../tools/rbf-field/ssm.py) also stores exact UTF-8 and float32 vectors in SSM1, and paired evidence in SSE1. The source event reader accepts the supported grammar directly and abstains outside it. A generated result always carries `verified: false`.
+
+### Correcting the first run
+
+The original renderer incorrectly used the simple past of *give* and *show* after a passive auxiliary. This affected 40/256 controlled rows. The [original scores](q55/results.json) and [correction](q55/correction.json) remain for audit. The 64 initial paraphrases became development evidence. The first proposal got 45/64 complete facts right and feedback reduced that to 42/64.
+
+Q55b regenerated the affected passive expressions with *given* and *shown*, embedded changed strings anew, broadened the training constructions and estimated direction separately for each participant. It tested 80 additional independently authored paraphrases drawn from 64 unordered pairs. The corrected control uses the original event weights with repaired output wording. The revised generator is the CLI default. The initial implementation is retained to reproduce the earlier runs.
+
+### Which facts survived?
+
+The controlled panel crosses 16 new participant pairs with role reversal, polarity, one of two counts and active or passive voice. Reference events pair people within two groups. Both test panels only pair people across groups. All names, six verbs, ten items and counts 2–11 are known. The test measures new combinations of known words.
+
+| Complete six-field facts | First proposal | Selected | Correct fact offered |
+| --- | ---: | ---: | ---: |
+| Corrected control, controlled | 253/256 | 256/256 | 256/256 |
+| Revised, controlled | 231/256 | 256/256 | 256/256 |
+| Corrected control, fresh wording | 55/80 | 52/80 | 76/80 |
+| Revised, fresh wording | 58/80 | 59/80 | 75/80 |
+
+The revised first proposal lost ground on controlled inputs. Feedback repaired all 25 errors. Both generators ultimately recovered the exact wording of all 256 controlled inputs. Neither recovered any of the 80 paraphrases verbatim. Revised feedback recovered both roles on 66/80, the action on 72/80 and count, item and negation each on 80/80. Fourteen role reversals and eight action errors overlap on one example.
+
+The revised generator missed the predeclared 75% transfer threshold by one fact. Of its 21 errors, five had no correct fact in the list and sixteen had one that the selector passed over. On this panel, choosing between competing readings accounts for most remaining errors. [Examples and field errors](q55/replication-rows.json)
+
+### Why count judgments and endpoints separately?
+
+For each controlled observation the test changes voice, changes voice and polarity, or changes voice and direction. These produce a supported, contradicted or unknown query respectively under the independent-total assumption. The selected frames gave **768/768** correct judgments. An additional 256/256 count-and-voice queries were correct. The comparisons reuse the same 256 observations.
+
+A systematic reversal of every sender and recipient preserves all 768 main verdicts with zero correct directed facts. [Control results](q55/checks.json) and [contrast tests](../../../tools/rbf-field/test_q55_contrasts.py) demonstrate why the pair score alone is inadequate.
+
+The optional `judge --conservative` path requires two event frames and a cosine of at least 0.9995 for both. It admitted the entire corrected factorial and declined all 80 paraphrases. Its perfect controlled score provides no accepted paraphrase evidence. An **abstention** requests the original evidence. **Unknown** means the inferred evidence permits both outcomes. The threshold is a [fixed heuristic](q55/guard.json).
+
+### Unrestricted English regression
+
+On 32 new claim groups with 128 distinct texts, each claim is paired separately with supporting, conflicting and insufficient evidence. The reader must process both returned endpoints. No knowledge of the expected label balance is supplied.
+
+| Reader input | Source decisions retained | Correct labels | Contradiction and unknown both right |
+| --- | ---: | ---: | ---: |
+| Original source | 96/96 | 53/96 | 9/32 |
+| Q54 feedback | 30/96 | 28/96 | 3/32 |
+| Q55b first proposal | 36/96 | 39/96 | 9/32 |
+| Q55b feedback | 42/96 | 32/96 | 6/32 |
+
+Mean token F1 rose from 18.30% under Q54 feedback to 36.74% under Q55b feedback, with zero exact returns. Feedback on Q55b improved agreement with the source reader while losing seven correct labels relative to its first proposal. Relative to the source, it broke 29 correct judgments and repaired eight errors. The 128-caption regression retained all Q54 selections, including 52 exact captions. [Regression data](q55/regression.json)
+
+### Running the model
+
+From the extracted inference kit, run `python demo.py`. The demo verifies checksums, exact source transport and the three ledger outcomes. For a new text, the live adapter requires explicit `--cloudflare` and the account credentials in the environment. Only generated hypotheses and necessary windows need to leave the device for bare-vector feedback. Source embedding itself sends the supplied text. The packaged examples work offline.
+
+```bash
+python ssm.py decode passage.f32 --weights . --cache generated.json
+python ssm.py judge passage.f32 reversed.f32 --weights . --cache generated.json --conservative
+python ssm.py write same.json stored.sse --cache source.json
+python ssm.py read stored.sse --events
+```
+
+Download [review.html](q55/review.html) and open it locally to inspect all 336 examples, or rebuild it from the public rows with [q55_view.py](../../../tools/rbf-field/q55_view.py).
+
+The separate private replay holds frozen models and embedding batches. It regenerates candidate lists and checks the sealed outputs for both versions. [Replay script](../../../tools/rbf-field/q55_replay.py) · [Replay checks](q55/replay.txt) · [Regression suite](q55/final-tests.txt)
+
+**Decision.** Keep exact source transport and the restricted ledger available. Treat generated facts as proposals. The next discriminating test is whether a reader can reject high-similarity role reversals without the source, measured on fresh vocabulary and constructions with the candidate lists held fixed.

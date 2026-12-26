@@ -1,0 +1,14 @@
+Ran 29 tests in 0.351s
+OK
+Matched fit.json
+Matched seal.json
+Matched results.json
+Matched checks.json
+Matched authored-returns.json
+Matched open-decisions.json
+Matched replication-fit.json
+Matched replication-seal.json
+Matched replication-results.json
+Matched replication-rows.json
+Matched regression.json
+All selected returns and audited results matched.
