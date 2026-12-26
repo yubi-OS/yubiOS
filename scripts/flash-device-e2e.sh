@@ -277,6 +277,9 @@ resolve_board_target_spec "$BOARD"
 HOST_UNAME_M="${FLASH_HOST_UNAME_OVERRIDE:-$(uname -m)}"
 CROSS_AMD64_ACTIVE=0
 TARGET_RUN_PLATFORM=()
+NATIVE_ARM64_BOOTC="${FLASH_NATIVE_ARM64_BOOTC:-0}"
+NATIVE_ARM_REF="docker.io/0mniteck/yubios@sha256:e6a99da9b56a278f471daeb949602d1db7624a5a7d23a17241591df73e66d40c"
+NATIVE_AMD_REF="docker.io/0mniteck/yubios@sha256:574c3cd362b5e481fa8f964a17d44e99eae15706af117a1cc976db957683ef93"
 
 validate_flash_config() {
   case "$SB_KEY_STAGING" in
@@ -321,6 +324,72 @@ validate_flash_config() {
 }
 
 validate_flash_config
+case "$NATIVE_ARM64_BOOTC" in
+  0) ;;
+  1)
+    [ "$CROSS_AMD64_ACTIVE" = 1 ] && [ "$(hostname -s)" = rock1 ] &&
+      [ "$BOARD" = x86_64-uefi ] && [ "$SD_DEVICE" = /dev/mmcblk1 ] &&
+      [ "$OS_IMAGE" = "$NATIVE_AMD_REF" ] && [ "$SIGNKEY" = production ] &&
+      [ "$SIGN_WITH_U2F_HSM" = false ] && [ "$SB_KEY_STAGING" = ci ] &&
+      [ "$EXPECT_CHANNEL" = dev ] && [ "$TARGET_IMGREF_OVERRIDE" = docker.io/0mniteck/yubios:dev ] &&
+      [ -z "$CONTAINERS_DIR" ] || die "Native mode is scoped to the approved same-card AMD64 dev installation"
+    ;;
+  *) die "Invalid native mode" ;;
+esac
+
+# Exact prior GPT identity from #96, compared before any target modification.
+guard_native_same_card() {
+  [ "$NATIVE_ARM64_BOOTC" = 1 ] || return 0
+  [ "$SD_DEVICE" = /dev/mmcblk1 ] && [ -b "$SD_DEVICE" ] || die "Expected same SD"
+  [ "$(cat /sys/block/mmcblk1/device/type)" = SD ] || die "Expected SD, not eMMC"
+  [ "$(sudo blockdev --getsize64 "$SD_DEVICE")" = 63864569856 ] || die "SD byte size changed"
+  [ "$(sudo blkid -p -s PTUUID -o value "$SD_DEVICE" | tr '[:upper:]' '[:lower:]')" = 2cdd1688-b895-4b72-90c9-599e83b1597a ] ||
+    die "Card GPT is not the exact previously flashed card"
+  [ "$(lsblk -dn -o RO "$SD_DEVICE")" = 0 ] || die "Target is read-only"
+  [ "$(lsblk -nrpo NAME "$SD_DEVICE" | wc -l)" = 3 ] || die "Unexpected target partition layout"
+  for part in $(lsblk -nrpo NAME "$SD_DEVICE"); do
+    ! findmnt -rn -S "$part" >/dev/null || die "Target already mounted"
+    [ -z "$(ls -A "/sys/class/block/${part##*/}/holders")" ] || die "Target has holder"
+  done
+  [ "$(lsblk -ndo PARTTYPE /dev/mmcblk1p1)" = c12a7328-f81f-11d2-ba4b-00a0c93ec93b ] &&
+    [ "$(lsblk -ndo PARTTYPE /dev/mmcblk1p2)" = 4f68bce3-e8cd-4db1-96e7-fbcaf984b709 ] || die "Unexpected prior GPT types"
+  log "stage=native-same-card-identity-verified size=63864569856 previous_gpt=2cdd1688-b895-4b72-90c9-599e83b1597a"
+}
+
+probe_native_installer() {
+  [ "$(findmnt -n -o SOURCE -T /mnt/extended)" = /dev/sda1 ] &&
+    [ "$(findmnt -n -o SOURCE -T /var/lib/containers)" = '/dev/sda1[/containers]' ] &&
+    [ "$(findmnt -n -o FSTYPE -T /mnt/extended)" = ext4 ] ||
+    die "External storage identity changed"
+  [ "$(cat /sys/fs/ext4/sda1/errors_count)" = 0 ] || die "External ext4 reports errors"
+  [ "$(df -PB1 /mnt/extended | awk 'NR==2 {print $4}')" -gt 21474836480 ] || die "Need 20 GiB external free"
+  local old=/mnt/extended/yubios-native-cross-probe.bknpYX1x
+  [ ! -e "$old/probe.img" ] || die "Prior disposable backing file remains"
+  ! findmnt -M "$old/target" >/dev/null || die "Prior disposable root mounted"
+  ! findmnt -M "$old/target/boot" >/dev/null || die "Prior disposable ESP mounted"
+  [ -z "$(pgrep -x 'bootc|podman|conmon|skopeo' || true)" ] || die "Prior installer/container activity remains"
+  sudo timeout 120s sync -f /var/lib/containers
+  [ "$(cat /sys/fs/ext4/sda1/errors_count)" = 0 ] || die "External error after sync"
+  local index
+  index="$(sudo timeout 90s skopeo inspect --raw docker://docker.io/0mniteck/yubios:dev)"
+  printf '%s' "$index" | python3 -c 'import sys,json; m=json.load(sys.stdin)["manifests"]; get=lambda a:[i["digest"] for i in m if i.get("platform",{}).get("architecture")==a and i.get("platform",{}).get("os")=="linux"]; assert get("amd64")==[sys.argv[1]] and get("arm64")==[sys.argv[2]]' "${NATIVE_AMD_REF##*@}" "${NATIVE_ARM_REF##*@}"
+  [ "$(sudo podman image inspect --format '{{.Architecture}}' "$NATIVE_ARM_REF")" = arm64 ] &&
+    [ "$(sudo podman image inspect --format '{{.Id}}' "$NATIVE_ARM_REF" | sed 's/^sha256://')" = 71d850180d8d1edb1ed0408b922424bc1680aa006397eccfc5b20c392e577992 ] ||
+    die "Native installer image identity mismatch"
+  [ "$(sudo podman image inspect --format '{{.Id}}' "$NATIVE_AMD_REF" | sed 's/^sha256://')" = e52cf12380f4b4e57e076ff5f6f1fbd451f8e276e46edb7e6272287a65240b09 ] ||
+    die "AMD64 image config mismatch"
+  sudo timeout 120s podman run --rm --pull=never --arch arm64 --network=none --read-only --cap-drop=all --entrypoint /bin/sh "$NATIVE_ARM_REF" -ec '
+    test "$(uname -m)" = aarch64
+    bootc --version
+    bootctl --version
+    bootctl --help | grep -F -- "--all-architectures"
+    bootctl --help | grep -F -- "--install-source"
+    bootctl --help | grep -F -- "--variables="
+    bootc install to-filesystem --help | grep -F -- "--source-imgref"
+  '
+  log "stage=native-arm64-flash-preflight-pass"
+  guard_native_same_card
+}
 
 # Resolve and execute only the exact target userspace, without attaching a disk,
 # mounting removable media, or invoking the installer. This runs before host
@@ -376,6 +445,9 @@ if [ "${1:-}" = "--check-config" ]; then
   exit 0
 fi
 
+if [ "$NATIVE_ARM64_BOOTC" = 1 ]; then
+  probe_native_installer
+fi
 if [ "$CROSS_AMD64_ACTIVE" = 1 ]; then
   probe_amd64_on_rock1
 fi
@@ -403,12 +475,21 @@ else
   USE_RAM_CONTAINERS=1
 fi
 
-WORK_DIR="${WORK_BASE}/yubios-flash-e2e"
+if [ "$NATIVE_ARM64_BOOTC" = 1 ]; then
+  WORK_BASE=/mnt/extended
+  WORK_DIR="$(sudo mktemp -d "$WORK_BASE"/yubios-native-physical.XXXXXXXX)"
+  [[ "$WORK_DIR" == "$WORK_BASE"/yubios-native-physical.* ]] && [ "$(realpath "$WORK_DIR")" = "$WORK_DIR" ] || die "Unexpected work directory"
+  sudo chown "$(id -u):$(id -g)" "$WORK_DIR"
+else
+  WORK_DIR="${WORK_BASE}/yubios-flash-e2e"
+fi
 export TMPDIR="${WORK_DIR}/tmp"
 KEY_DIR="${WORK_DIR}/keys"
 FW_DIR="${WORK_DIR}/firmware"
 PODMAN_RAM_IMG="/dev/shm/yubios-podman-ext4.img"
 MNT_DIR="/mnt/yubios-sd-target"
+if [ "$NATIVE_ARM64_BOOTC" = 1 ]; then MNT_DIR="$WORK_DIR/target"; fi
+NATIVE_MONITOR_PID=""
 PODMAN_LOOP=""
 SIGN_MODE="none"
 
@@ -416,18 +497,30 @@ THROTTLE=(nice -n 19 ionice -c2 -n7)
 
 cleanup() {
   set +e
-  sudo umount -R "$MNT_DIR" 2>/dev/null || true
+  if [ -n "$NATIVE_MONITOR_PID" ]; then kill "$NATIVE_MONITOR_PID" 2>/dev/null || true; wait "$NATIVE_MONITOR_PID" 2>/dev/null || true; fi
+  if [ "$NATIVE_ARM64_BOOTC" = 1 ]; then
+    if mountpoint -q "$MNT_DIR/boot"; then sudo umount "$MNT_DIR/boot" || true; fi
+    if mountpoint -q "$MNT_DIR"; then sudo umount "$MNT_DIR" || true; fi
+  else sudo umount -R "$MNT_DIR" 2>/dev/null || true; fi
   if { [ "$USE_RAM_CONTAINERS" = "1" ] || [ "$USE_BIND_CONTAINERS" = "1" ]; } && mountpoint -q /var/lib/containers; then
     sudo umount -l /var/lib/containers 2>/dev/null || true
   fi
   if [ -n "${PODMAN_LOOP:-}" ]; then
     sudo losetup --detach "$PODMAN_LOOP" 2>/dev/null || true
   fi
-  sudo rm -rf "$WORK_DIR" "$PODMAN_RAM_IMG" 2>/dev/null || true
+  if [ "$NATIVE_ARM64_BOOTC" = 1 ]; then
+    if findmnt -rn -o TARGET | grep -Fq "$WORK_DIR/"; then
+      warn "Target still mounted; preserving scoped work directory"
+    elif [[ "$WORK_DIR" == /mnt/extended/yubios-native-physical.* ]] && [ "$(realpath "$WORK_DIR")" = "$WORK_DIR" ]; then
+      sudo rm -rf -- "$WORK_DIR"
+    fi
+  else
+    sudo rm -rf "$WORK_DIR" "$PODMAN_RAM_IMG" 2>/dev/null || true
+  fi
 }
 trap cleanup EXIT
 
-sudo rm -rf "$WORK_DIR"
+if [ "$NATIVE_ARM64_BOOTC" = 0 ]; then sudo rm -rf "$WORK_DIR"; fi
 mkdir -p "$WORK_DIR" "$TMPDIR" "$KEY_DIR" "$FW_DIR"
 
 log "Configuration: BOARD=$BOARD TARGET_OCI_ARCH=$TARGET_OCI_ARCH DPS_ROOT_PART_UUID=$DPS_ROOT_PART_UUID SD_DEVICE=$SD_DEVICE SIGNKEY=$SIGNKEY PIV_TOUCH_POLICY=$PIV_TOUCH_POLICY OS_IMAGE=$OS_IMAGE WORK_DIR=$WORK_DIR SB_KEY_STAGING=$SB_KEY_STAGING EXPECT_CHANNEL=$EXPECT_CHANNEL"
@@ -438,9 +531,14 @@ log "Configuration: BOARD=$BOARD TARGET_OCI_ARCH=$TARGET_OCI_ARCH DPS_ROOT_PART_
 log "Stage 1: Host preflight & storage safety guards"
 uptime
 df -h / /dev/shm /mnt/extended 2>/dev/null || df -h / /dev/shm
-ps -eo pid,pcpu,pmem,comm,args --sort=-pcpu | head -n 10
-lsblk -o NAME,SIZE,TYPE,RM,RO,TRAN,MODEL,FSTYPE,LABEL,UUID,MOUNTPOINTS
-lsusb || true
+if [ "$NATIVE_ARM64_BOOTC" = 1 ]; then
+  guard_native_same_card
+  lsblk -o NAME,SIZE,TYPE,RM,RO,TRAN,FSTYPE,LABEL,UUID,MOUNTPOINTS "$SD_DEVICE"
+else
+  ps -eo pid,pcpu,pmem,comm,args --sort=-pcpu | head -n 10
+  lsblk -o NAME,SIZE,TYPE,RM,RO,TRAN,MODEL,FSTYPE,LABEL,UUID,MOUNTPOINTS
+  lsusb || true
+fi
 
 guard_block_device() {
   local dev="$1"
@@ -705,7 +803,11 @@ sign_efi_binary() {
 # ---------------------------------------------------------------------------
 # Stage 3: Prepare Container Storage & Pull Target-Architecture Images
 # ---------------------------------------------------------------------------
-if [ "$USE_BIND_CONTAINERS" = "1" ]; then
+if [ "$NATIVE_ARM64_BOOTC" = 1 ]; then
+  log "Stage 3: existing external store only; no binding or global cleanup"
+  sudo timeout 120s sync -f /var/lib/containers
+  [ "$(cat /sys/fs/ext4/sda1/errors_count)" = 0 ] || die "External filesystem errors before flash"
+elif [ "$USE_BIND_CONTAINERS" = "1" ]; then
   log "Stage 3: Binding $CONTAINERS_DIR onto /var/lib/containers (disk-backed podman storage, no RAM image)"
   sudo mkdir -p "$CONTAINERS_DIR" /var/lib/containers
   sudo mount --bind "$CONTAINERS_DIR" /var/lib/containers
@@ -850,6 +952,7 @@ provision_sd_directly() {
     active_containers="$(sudo podman ps -q)" || die "REFUSING: unable to verify Podman is idle"
     [ -z "$active_containers" ] || die "REFUSING: other rootful containers are running on rock1"
   fi
+  guard_native_same_card
   guard_block_device "$dev"
 
   if [ "$CROSS_AMD64_ACTIVE" = 0 ]; then
@@ -858,8 +961,10 @@ provision_sd_directly() {
       sudo podman rm -f "$cid" 2>/dev/null || true
     done
   fi
-  sudo umount -R "$MNT_DIR" 2>/dev/null || true
-  sudo umount "$p1" "$p2" 2>/dev/null || true
+  if [ "$NATIVE_ARM64_BOOTC" = 0 ]; then
+    sudo umount -R "$MNT_DIR" 2>/dev/null || true
+    sudo umount "$p1" "$p2" 2>/dev/null || true
+  fi
   # Wipe every existing partition's signatures (incl. a stale p3 LUKS2 header), then the disk.
   for part in $(lsblk -lnpo NAME,TYPE "$dev" 2>/dev/null | awk '$2 == "part" { print $1 }'); do
     sudo wipefs -a "$part" 2>/dev/null || true
@@ -874,6 +979,10 @@ provision_sd_directly() {
   sleep 2
   [ -b "$p1" ] || die "ESP partition $p1 did not appear on $dev"
   [ -b "$p2" ] || die "Root partition $p2 did not appear on $dev"
+  if [ "$NATIVE_ARM64_BOOTC" = 1 ]; then
+    for p in "$p1" "$p2"; do [ "$(lsblk -ndo PKNAME "$p")" = mmcblk1 ] || die "Partition parent mismatch"; done
+    [ "$(lsblk -ndo PARTTYPE "$p1")" = c12a7328-f81f-11d2-ba4b-00a0c93ec93b ] && [ "$(lsblk -ndo PARTTYPE "$p2")" = 4f68bce3-e8cd-4db1-96e7-fbcaf984b709 ] || die "Wrong new GPT layout"
+  fi
   wipe_stale_tail "$dev" "$p2"
 
   sudo "${THROTTLE[@]}" mkfs.vfat -F 32 -n EFI "$p1"
@@ -881,14 +990,24 @@ provision_sd_directly() {
   # needing a full fsck) and a 1% root reserve instead of the 5% default.
   sudo "${THROTTLE[@]}" mkfs.ext4 -F -q -O verity -J size=64 -m 1 -E lazy_itable_init=1,nodiscard -L yubiOS-root "$p2"
   sudo mkdir -p "$MNT_DIR"
-  sudo mount -o noatime,nobarrier "$p2" "$MNT_DIR"
+  if [ "$NATIVE_ARM64_BOOTC" = 1 ]; then
+    [ "$(lsblk -ndo PARTTYPE "$p2")" = 4f68bce3-e8cd-4db1-96e7-fbcaf984b709 ] || die "Wrong new AMD64 partition"
+    sudo mount -o noatime "$p2" "$MNT_DIR"
+  else
+    sudo mount -o noatime,nobarrier "$p2" "$MNT_DIR"
+  fi
   sudo install -d -m 0755 "$MNT_DIR/boot"
   sudo mount "$p1" "$MNT_DIR/boot"
 
   log "Running bootc install to-filesystem directly onto $dev ($board_name)"
-  sudo sync -f /var/lib/containers/storage/overlay /var/lib/containers /mnt/extended 2>/dev/null || true
-  sudo sync -f /var/lib/containers/storage/overlay /var/lib/containers /mnt/extended 2>/dev/null || true
-  sudo sysctl -w vm.dirty_background_bytes=16777216 vm.dirty_bytes=67108864 >/dev/null 2>&1 || true
+  if [ "$NATIVE_ARM64_BOOTC" = 0 ]; then
+    sudo sync -f /var/lib/containers/storage/overlay /var/lib/containers /mnt/extended 2>/dev/null || true
+    sudo sync -f /var/lib/containers/storage/overlay /var/lib/containers /mnt/extended 2>/dev/null || true
+    sudo sysctl -w vm.dirty_background_bytes=16777216 vm.dirty_bytes=67108864 >/dev/null 2>&1 || true
+  else
+    sudo timeout 120s sync -f /var/lib/containers
+    [ "$(cat /sys/fs/ext4/sda1/errors_count)" = 0 ] || die "External store error"
+  fi
   PRELOAD_ENV=()
   if [ "$CROSS_AMD64_ACTIVE" = 0 ] && command -v gcc >/dev/null 2>&1; then
     cat > "$TMPDIR/nofsync.c" <<'EOF'
@@ -901,32 +1020,70 @@ EOF
       PRELOAD_ENV=(-e LD_PRELOAD=/var/tmp/libnofsync.so)
     fi
   fi
-  sudo env TMPDIR="$TMPDIR" "${THROTTLE[@]}" podman run --rm "${TARGET_RUN_PLATFORM[@]}" --privileged --pid=host --ipc=host \
-    --security-opt label=type:unconfined_t \
-    -v /var/lib/containers:/var/lib/containers \
-    -v "$TMPDIR:/var/tmp" \
-    -e TMPDIR=/var/tmp \
-    -e TOKIO_WORKER_THREADS=1 \
-    -e RAYON_NUM_THREADS=1 \
-    "${PRELOAD_ENV[@]}" \
-    -v /dev:/dev \
-    -v "$MNT_DIR:/target" \
-    "$RESOLVED_OS" \
-    taskset -c 0 bootc install to-filesystem \
-      --source-imgref="containers-storage:${RESOLVED_OS}" \
-      --target-imgref="${TARGET_IMGREF}" \
-      --composefs-backend \
-      --disable-selinux \
-      --bootloader=systemd \
-      --root-mount-spec="" \
-      --skip-finalize \
-      /target
+  if [ "$NATIVE_ARM64_BOOTC" = 1 ]; then
+    [ "$(findmnt -n -o SOURCE -T "$MNT_DIR")" = "$p2" ] &&
+      [ "$(findmnt -n -o SOURCE -T "$MNT_DIR/boot")" = "$p1" ] || die "Target mount identity mismatch"
+    mkdir "$WORK_DIR/native-bin"
+    cat > "$WORK_DIR/native-bin/bootctl" <<'EOF_BOOTCTL'
+#!/bin/sh
+set -eu
+case "${1:-}" in
+  install) exec /usr/bin/bootctl "$@" --all-architectures --install-source=image --variables=no ;;
+  --help|--version) exec /usr/bin/bootctl "$@" ;;
+  *) echo "Unexpected bootctl invocation; refusing" >&2; exit 64 ;;
+esac
+EOF_BOOTCTL
+    chmod 0755 "$WORK_DIR/native-bin/bootctl"
+    (
+      while sleep 60; do
+        [ -r /sys/class/block/mmcblk1/stat ] || exit 0
+        awk '{printf "stage=native-card-progress read_sectors=%s written_sectors=%s in_flight=%s io_ms=%s\n",$3,$7,$9,$10}' /sys/class/block/mmcblk1/stat
+      done
+    ) &
+    NATIVE_MONITOR_PID=$!
+    sudo timeout --kill-after=30s 120m nice -n 10 ionice -c2 -n5 podman run --rm --pull=never --arch arm64 --privileged --pid=host --ipc=host \
+      --security-opt label=type:unconfined_t \
+      -v /var/lib/containers:/var/lib/containers -v "$TMPDIR:/var/tmp" \
+      -v "$WORK_DIR/native-bin:/native-probe-bin:ro" -v "$MNT_DIR:/target" \
+      -e PATH=/native-probe-bin:/usr/sbin:/usr/bin:/sbin:/bin -e TMPDIR=/var/tmp -e TOKIO_WORKER_THREADS=1 -e RAYON_NUM_THREADS=1 \
+      --entrypoint /bin/sh "$NATIVE_ARM_REF" -ec '
+        test "$(uname -m)" = aarch64
+        test "$(command -v bootctl)" = /native-probe-bin/bootctl
+        exec taskset -c 0 bootc install to-filesystem --source-imgref="$1" --target-imgref="$2" --composefs-backend --disable-selinux --bootloader=systemd --generic-image --root-mount-spec="" --skip-finalize /target
+      ' native-flash "containers-storage:$RESOLVED_OS" "$TARGET_IMGREF"
+    kill "$NATIVE_MONITOR_PID" 2>/dev/null || true
+    wait "$NATIVE_MONITOR_PID" 2>/dev/null || true
+    NATIVE_MONITOR_PID=""
+    log "stage=native-arm64-bootc-amd64-install-pass"
+  else
+    sudo env TMPDIR="$TMPDIR" "${THROTTLE[@]}" podman run --rm "${TARGET_RUN_PLATFORM[@]}" --privileged --pid=host --ipc=host \
+      --security-opt label=type:unconfined_t \
+      -v /var/lib/containers:/var/lib/containers \
+      -v "$TMPDIR:/var/tmp" \
+      -e TMPDIR=/var/tmp \
+      -e TOKIO_WORKER_THREADS=1 \
+      -e RAYON_NUM_THREADS=1 \
+      "${PRELOAD_ENV[@]}" \
+      -v /dev:/dev \
+      -v "$MNT_DIR:/target" \
+      "$RESOLVED_OS" \
+      taskset -c 0 bootc install to-filesystem \
+        --source-imgref="containers-storage:${RESOLVED_OS}" \
+        --target-imgref="${TARGET_IMGREF}" \
+        --composefs-backend \
+        --disable-selinux \
+        --bootloader=systemd \
+        --root-mount-spec="" \
+        --skip-finalize \
+        /target
+  fi
 
   entry="$(sudo find "$MNT_DIR/boot" -type f -path '*/loader/entries/*.conf' | head -n1 || true)"
   [ -n "$entry" ] || die "No BLS entry created under $MNT_DIR/boot/loader/entries"
   sudo cat "$entry"
   uki_rel="$(sudo awk '$1 == "uki" || $1 == "efi" {sub(/^(uki|efi)[[:space:]]+/, ""); print}' "$entry" | head -n1 || true)"
   [ -n "$uki_rel" ] || die "No uki/efi path found in $entry"
+  if [ "$NATIVE_ARM64_BOOTC" = 1 ]; then [[ "$uki_rel" == /EFI/* && "$uki_rel" != *..* ]] || die "Unexpected signed UKI path"; sudo test ! -e "$MNT_DIR/boot/EFI/BOOT/BOOTAA64.EFI" || die "Unexpected ARM64 EFI fallback"; fi
 
   log "Verifying installed ESP loaders & UKI match target architecture ($TARGET_UNAME_M / PE Machine $EXPECTED_PE_MACHINE_HEX)"
   verify_esp_loader_arch "$MNT_DIR/boot" "$board_name" "$MNT_DIR/boot${uki_rel}"
@@ -936,6 +1093,9 @@ EOF
   cd_digest="$(printf '%s' "$installed_cmdline" | grep -oE 'composefs(\.digest=v[12]-sha(256|512)-[0-9]+:|=)\??[0-9a-f]{64,128}' | head -1 | sed -E 's/^.*[:=]\??//' || true)"
   [ -n "$cd_digest" ] || die "Could not extract composefs digest from installed UKI/BLS entry"
   echo "Verified installed composefs digest: $cd_digest"
+  if [ "$NATIVE_ARM64_BOOTC" = 1 ]; then
+    sudo python3 -c 'import configparser,pathlib,sys; root=pathlib.Path(sys.argv[1]); a=list((root/"state/deploy").glob("*/*.origin")); assert len(a)==1,a; assert a[0].parent.name==sys.argv[4]; c=configparser.ConfigParser(); c.read(a[0]); assert c["image"]["manifest_digest"]==sys.argv[2]; assert any(v.endswith("docker://"+sys.argv[3]) or v.endswith("registry:"+sys.argv[3]) or v.endswith(":"+sys.argv[3]) for v in c["origin"].values()); print("stage=native-cross-origin-verified",c["image"]["manifest_digest"],sys.argv[3])' "$MNT_DIR" "${NATIVE_AMD_REF##*@}" "$TARGET_IMGREF" "$cd_digest"
+  fi
 
   sudo mkdir -p "$MNT_DIR/boot/EFI/yubiOS/secureboot" "$MNT_DIR/boot/EFI/yubiOS/keys" "$MNT_DIR/boot/EFI/yubiOS/firmware"
   # CI db certificate (public) for sbverify of the CI-signed loaders, read straight from the
@@ -1031,8 +1191,24 @@ EOF
 
   bls_name="$(basename "$entry")"
   bls_content="$(sudo cat "$entry")"
-  sudo sync
+  if [ "$NATIVE_ARM64_BOOTC" = 1 ]; then
+    sudo timeout 120s sync -f "$MNT_DIR/boot"
+    sudo timeout 120s sync -f "$MNT_DIR"
+    sudo sha256sum "$MNT_DIR/boot/$EXPECTED_EFI_BOOT_LOADER" "$MNT_DIR/boot/$EXPECTED_SDBOOT_LOADER" "$MNT_DIR/boot$uki_rel" > "$WORK_DIR/efi.sha256"
+  else
+    sudo sync
+  fi
   sudo umount "$MNT_DIR/boot"
+  if [ "$NATIVE_ARM64_BOOTC" = 1 ]; then
+    sudo mount -o ro "$p1" "$MNT_DIR/boot"
+    sudo sha256sum -c "$WORK_DIR/efi.sha256"
+    verify_esp_loader_arch "$MNT_DIR/boot" "$board_name" "$MNT_DIR/boot$uki_rel"
+    sudo sbverify --cert "$CI_DB_CRT" "$MNT_DIR/boot/$EXPECTED_EFI_BOOT_LOADER"
+    sudo sbverify --cert "$CI_DB_CRT" "$MNT_DIR/boot/$EXPECTED_SDBOOT_LOADER"
+    sudo sbverify --cert "$CI_DB_CRT" "$MNT_DIR/boot$uki_rel"
+    sudo umount "$MNT_DIR/boot"
+    log "stage=native-cross-signed-x64-esp-readback-verified"
+  fi
   sudo mkdir -p "$MNT_DIR/boot/loader.1/entries" "$MNT_DIR/boot/EFI" "$MNT_DIR/efi"
   if [ -f "$fw_bin" ]; then
     sudo cp -f "$fw_bin" "$MNT_DIR/boot/u-boot-rockchip.bin"
@@ -1072,7 +1248,10 @@ EOF_ORIG
     printf 'options ostree=/ostree/boot.1/default/%s/0\n' "$bootcsum"
   } | sudo tee "$MNT_DIR/boot/loader.1/entries/$bls_name" >/dev/null
   sudo cp -f "$MNT_DIR/boot/loader.1/entries/$bls_name" "$MNT_DIR/boot/loader.1/entries/ostree-1.conf"
-  sudo sync
+  if [ "$NATIVE_ARM64_BOOTC" = 1 ]; then
+    sudo timeout 120s sync -f "$MNT_DIR"
+    [ "$(cat /sys/fs/ext4/sda1/errors_count)" = 0 ] || die "External ext4 error"
+  else sudo sync; fi
   sudo umount "$MNT_DIR"
 
   if [ "$NEEDS_ROCKCHIP_SPL" = "0" ]; then
@@ -1102,6 +1281,6 @@ if [ -n "${PODMAN_LOOP:-}" ]; then
   sudo losetup --detach "$PODMAN_LOOP" 2>/dev/null || true
   PODMAN_LOOP=""
 fi
-sudo rm -f "$PODMAN_RAM_IMG"
+if [ "$NATIVE_ARM64_BOOTC" = 0 ]; then sudo rm -f "$PODMAN_RAM_IMG"; fi
 
 log "COMPLETE: flash-device-e2e ($BOARD -> $SD_DEVICE, key staging $SB_KEY_STAGING, channel $IMAGE_CHANNEL) finished successfully."
