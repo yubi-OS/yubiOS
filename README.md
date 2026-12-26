@@ -318,3 +318,5 @@ graph TD
 ```
 
 All decisions are recorded in [ADR.md](docs/ADR.md), with source-backed research in [refs/](refs/).
+
+<sub>YubiKey® is a trademark of Yubico AB.</sub>
