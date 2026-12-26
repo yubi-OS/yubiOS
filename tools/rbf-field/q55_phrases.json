@@ -1,0 +1,642 @@
+[
+  {
+    "id": "h01",
+    "actor": "Aria",
+    "recipient": "Zane",
+    "verb": "send",
+    "count": 10,
+    "item": "cards",
+    "negative": false,
+    "text": "Inside the parcel bound for the campsite, Aria sent Zane ten cards."
+  },
+  {
+    "id": "h02",
+    "actor": "June",
+    "recipient": "Aria",
+    "verb": "lend",
+    "count": 4,
+    "item": "books",
+    "negative": true,
+    "text": "The answer to “Did June lend Aria four books for the trip?” is no."
+  },
+  {
+    "id": "h03",
+    "actor": "Aria",
+    "recipient": "Kai",
+    "verb": "sell",
+    "count": 10,
+    "item": "tickets",
+    "negative": true,
+    "text": "Aria never sold Kai 10 tickets, even though the invoice says otherwise."
+  },
+  {
+    "id": "h04",
+    "actor": "Cleo",
+    "recipient": "Aria",
+    "verb": "give",
+    "count": 8,
+    "item": "keys",
+    "negative": false,
+    "text": "All 8 keys that Aria was given came from Cleo."
+  },
+  {
+    "id": "h05",
+    "actor": "Aria",
+    "recipient": "Luca",
+    "verb": "mail",
+    "count": 9,
+    "item": "cards",
+    "negative": true,
+    "text": "The claim that Aria mailed Luca nine cards is false."
+  },
+  {
+    "id": "h06",
+    "actor": "Esme",
+    "recipient": "Aria",
+    "verb": "show",
+    "count": 7,
+    "item": "photos",
+    "negative": false,
+    "text": "What Esme showed Aria at lunch was a set of seven photos."
+  },
+  {
+    "id": "h07",
+    "actor": "Aria",
+    "recipient": "David",
+    "verb": "lend",
+    "count": 2,
+    "item": "posters",
+    "negative": false,
+    "text": "It was Aria who lent David the 2 posters for the display."
+  },
+  {
+    "id": "h08",
+    "actor": "Priya",
+    "recipient": "Aria",
+    "verb": "send",
+    "count": 8,
+    "item": "letters",
+    "negative": true,
+    "text": "Aria was never sent 8 letters by Priya."
+  },
+  {
+    "id": "h09",
+    "actor": "Hugo",
+    "recipient": "Zane",
+    "verb": "give",
+    "count": 10,
+    "item": "coins",
+    "negative": true,
+    "text": "Hugo didn't give Zane ten coins, despite what the guide says."
+  },
+  {
+    "id": "h10",
+    "actor": "June",
+    "recipient": "Hugo",
+    "verb": "sell",
+    "count": 5,
+    "item": "stamps",
+    "negative": false,
+    "text": "At the fair, June sold Hugo a set of five stamps."
+  },
+  {
+    "id": "h11",
+    "actor": "Hugo",
+    "recipient": "Kai",
+    "verb": "show",
+    "count": 7,
+    "item": "maps",
+    "negative": false,
+    "text": "Kai was shown 7 maps, all by Hugo."
+  },
+  {
+    "id": "h12",
+    "actor": "Cleo",
+    "recipient": "Hugo",
+    "verb": "mail",
+    "count": 2,
+    "item": "photos",
+    "negative": true,
+    "text": "No, Cleo didn't mail those 2 photos to Hugo."
+  },
+  {
+    "id": "h13",
+    "actor": "Hugo",
+    "recipient": "Luca",
+    "verb": "send",
+    "count": 6,
+    "item": "tickets",
+    "negative": false,
+    "text": "By email, Hugo sent Luca a total of six tickets."
+  },
+  {
+    "id": "h14",
+    "actor": "Esme",
+    "recipient": "Hugo",
+    "verb": "lend",
+    "count": 3,
+    "item": "keys",
+    "negative": true,
+    "text": "The story about Esme lending Hugo three keys isn't true."
+  },
+  {
+    "id": "h15",
+    "actor": "Hugo",
+    "recipient": "David",
+    "verb": "show",
+    "count": 4,
+    "item": "cards",
+    "negative": true,
+    "text": "At no point did Hugo show David 4 cards."
+  },
+  {
+    "id": "h16",
+    "actor": "Priya",
+    "recipient": "Hugo",
+    "verb": "give",
+    "count": 3,
+    "item": "books",
+    "negative": false,
+    "text": "The answer to “Who gave Hugo 3 books?” is Priya."
+  },
+  {
+    "id": "h17",
+    "actor": "Zane",
+    "recipient": "Iris",
+    "verb": "mail",
+    "count": 4,
+    "item": "posters",
+    "negative": false,
+    "text": "Four posters in all were mailed to Iris by Zane."
+  },
+  {
+    "id": "h18",
+    "actor": "Iris",
+    "recipient": "June",
+    "verb": "send",
+    "count": 7,
+    "item": "stamps",
+    "negative": true,
+    "text": "Contrary to the note in the ledger, Iris did not send June seven stamps."
+  },
+  {
+    "id": "h19",
+    "actor": "Kai",
+    "recipient": "Iris",
+    "verb": "give",
+    "count": 2,
+    "item": "tickets",
+    "negative": true,
+    "text": "It's untrue that Kai gave Iris 2 tickets to the play."
+  },
+  {
+    "id": "h20",
+    "actor": "Iris",
+    "recipient": "Cleo",
+    "verb": "sell",
+    "count": 4,
+    "item": "coins",
+    "negative": false,
+    "text": "The number of coins Iris sold Cleo was 4."
+  },
+  {
+    "id": "h21",
+    "actor": "Luca",
+    "recipient": "Iris",
+    "verb": "show",
+    "count": 11,
+    "item": "letters",
+    "negative": true,
+    "text": "It isn't true that Luca showed Iris eleven letters."
+  },
+  {
+    "id": "h22",
+    "actor": "Iris",
+    "recipient": "Esme",
+    "verb": "lend",
+    "count": 4,
+    "item": "maps",
+    "negative": false,
+    "text": "For the duration of the hike, Esme was lent four maps by Iris."
+  },
+  {
+    "id": "h23",
+    "actor": "David",
+    "recipient": "Iris",
+    "verb": "mail",
+    "count": 11,
+    "item": "cards",
+    "negative": false,
+    "text": "In all, 11 cards were mailed by David to Iris."
+  },
+  {
+    "id": "h24",
+    "actor": "Iris",
+    "recipient": "Priya",
+    "verb": "sell",
+    "count": 5,
+    "item": "photos",
+    "negative": true,
+    "text": "The answer is no when asked whether Iris sold Priya 5 photos."
+  },
+  {
+    "id": "h25",
+    "actor": "Zane",
+    "recipient": "Milo",
+    "verb": "lend",
+    "count": 5,
+    "item": "books",
+    "negative": true,
+    "text": "There is no truth to the report that Zane lent Milo five books."
+  },
+  {
+    "id": "h26",
+    "actor": "Milo",
+    "recipient": "June",
+    "verb": "give",
+    "count": 2,
+    "item": "cards",
+    "negative": false,
+    "text": "On the platform, Milo gave June exactly two cards."
+  },
+  {
+    "id": "h27",
+    "actor": "Kai",
+    "recipient": "Milo",
+    "verb": "send",
+    "count": 8,
+    "item": "coins",
+    "negative": false,
+    "text": "In a single shipment, Kai sent Milo exactly 8 coins."
+  },
+  {
+    "id": "h28",
+    "actor": "Milo",
+    "recipient": "Cleo",
+    "verb": "mail",
+    "count": 10,
+    "item": "letters",
+    "negative": true,
+    "text": "Milo never mailed Cleo the 10 letters in question."
+  },
+  {
+    "id": "h29",
+    "actor": "Luca",
+    "recipient": "Milo",
+    "verb": "show",
+    "count": 3,
+    "item": "keys",
+    "negative": false,
+    "text": "In the lobby, Luca showed Milo exactly three keys."
+  },
+  {
+    "id": "h30",
+    "actor": "Milo",
+    "recipient": "Esme",
+    "verb": "sell",
+    "count": 8,
+    "item": "cards",
+    "negative": true,
+    "text": "Esme was not sold eight cards by Milo."
+  },
+  {
+    "id": "h31",
+    "actor": "David",
+    "recipient": "Milo",
+    "verb": "send",
+    "count": 11,
+    "item": "coins",
+    "negative": true,
+    "text": "It is false that David sent 11 coins to Milo."
+  },
+  {
+    "id": "h32",
+    "actor": "Milo",
+    "recipient": "Priya",
+    "verb": "lend",
+    "count": 3,
+    "item": "posters",
+    "negative": false,
+    "text": "The answer to “How many posters did Milo lend Priya for the raffle?” is 3."
+  },
+  {
+    "id": "h33",
+    "actor": "Nora",
+    "recipient": "Zane",
+    "verb": "sell",
+    "count": 10,
+    "item": "tickets",
+    "negative": false,
+    "text": "The 10 concert tickets Zane bought were all sold to him by Nora."
+  },
+  {
+    "id": "h34",
+    "actor": "June",
+    "recipient": "Nora",
+    "verb": "give",
+    "count": 4,
+    "item": "maps",
+    "negative": true,
+    "text": "No matter what the log says, June didn't give Nora 4 maps."
+  },
+  {
+    "id": "h35",
+    "actor": "Nora",
+    "recipient": "Kai",
+    "verb": "mail",
+    "count": 6,
+    "item": "books",
+    "negative": true,
+    "text": "Despite the rumor, Nora didn't mail Kai six books."
+  },
+  {
+    "id": "h36",
+    "actor": "Cleo",
+    "recipient": "Nora",
+    "verb": "show",
+    "count": 3,
+    "item": "photos",
+    "negative": false,
+    "text": "The photos Cleo showed Nora at breakfast numbered three."
+  },
+  {
+    "id": "h37",
+    "actor": "Nora",
+    "recipient": "Luca",
+    "verb": "lend",
+    "count": 11,
+    "item": "photos",
+    "negative": true,
+    "text": "The claim that Nora lent Luca 11 photos is wrong."
+  },
+  {
+    "id": "h38",
+    "actor": "Esme",
+    "recipient": "Nora",
+    "verb": "send",
+    "count": 10,
+    "item": "keys",
+    "negative": false,
+    "text": "In a single envelope Esme sent Nora 10 keys."
+  },
+  {
+    "id": "h39",
+    "actor": "Nora",
+    "recipient": "David",
+    "verb": "give",
+    "count": 2,
+    "item": "posters",
+    "negative": false,
+    "text": "It was David to whom Nora gave the two posters."
+  },
+  {
+    "id": "h40",
+    "actor": "Priya",
+    "recipient": "Nora",
+    "verb": "sell",
+    "count": 7,
+    "item": "stamps",
+    "negative": true,
+    "text": "In fact, Priya didn't sell Nora seven stamps."
+  },
+  {
+    "id": "h41",
+    "actor": "Omar",
+    "recipient": "Zane",
+    "verb": "show",
+    "count": 6,
+    "item": "tickets",
+    "negative": true,
+    "text": "Contrary to the rumor, Omar never showed Zane 6 tickets."
+  },
+  {
+    "id": "h42",
+    "actor": "June",
+    "recipient": "Omar",
+    "verb": "mail",
+    "count": 6,
+    "item": "letters",
+    "negative": false,
+    "text": "The 6 letters addressed to Omar were all mailed by June."
+  },
+  {
+    "id": "h43",
+    "actor": "Omar",
+    "recipient": "Kai",
+    "verb": "lend",
+    "count": 9,
+    "item": "cards",
+    "negative": false,
+    "text": "It was nine cards in total that Omar lent Kai during the game."
+  },
+  {
+    "id": "h44",
+    "actor": "Cleo",
+    "recipient": "Omar",
+    "verb": "send",
+    "count": 5,
+    "item": "books",
+    "negative": true,
+    "text": "Cleo didn't send five books to Omar after all."
+  },
+  {
+    "id": "h45",
+    "actor": "Omar",
+    "recipient": "Luca",
+    "verb": "sell",
+    "count": 5,
+    "item": "maps",
+    "negative": false,
+    "text": "The buyer was Luca, and what Omar sold him was a set of 5 maps."
+  },
+  {
+    "id": "h46",
+    "actor": "Esme",
+    "recipient": "Omar",
+    "verb": "give",
+    "count": 5,
+    "item": "coins",
+    "negative": true,
+    "text": "It simply isn't the case that Esme gave Omar 5 coins."
+  },
+  {
+    "id": "h47",
+    "actor": "Omar",
+    "recipient": "David",
+    "verb": "show",
+    "count": 2,
+    "item": "keys",
+    "negative": true,
+    "text": "On the question of whether Omar showed David two keys, the answer is no."
+  },
+  {
+    "id": "h48",
+    "actor": "Priya",
+    "recipient": "Omar",
+    "verb": "mail",
+    "count": 5,
+    "item": "maps",
+    "negative": false,
+    "text": "From the seaside post office, Priya mailed Omar five maps."
+  },
+  {
+    "id": "h49",
+    "actor": "Zane",
+    "recipient": "Ravi",
+    "verb": "give",
+    "count": 9,
+    "item": "books",
+    "negative": false,
+    "text": "Of the books on the desk, Zane gave Ravi exactly 9."
+  },
+  {
+    "id": "h50",
+    "actor": "Ravi",
+    "recipient": "June",
+    "verb": "sell",
+    "count": 3,
+    "item": "posters",
+    "negative": true,
+    "text": "The statement that Ravi sold June 3 posters is incorrect."
+  },
+  {
+    "id": "h51",
+    "actor": "Kai",
+    "recipient": "Ravi",
+    "verb": "send",
+    "count": 6,
+    "item": "coins",
+    "negative": true,
+    "text": "The answer to “Did Kai send Ravi six coins?” is no."
+  },
+  {
+    "id": "h52",
+    "actor": "Ravi",
+    "recipient": "Cleo",
+    "verb": "mail",
+    "count": 11,
+    "item": "letters",
+    "negative": false,
+    "text": "To Cleo, Ravi mailed eleven letters in all."
+  },
+  {
+    "id": "h53",
+    "actor": "Luca",
+    "recipient": "Ravi",
+    "verb": "show",
+    "count": 3,
+    "item": "stamps",
+    "negative": true,
+    "text": "Ravi was never shown 3 stamps by Luca."
+  },
+  {
+    "id": "h54",
+    "actor": "Ravi",
+    "recipient": "Esme",
+    "verb": "lend",
+    "count": 9,
+    "item": "tickets",
+    "negative": false,
+    "text": "For the rehearsal, Ravi lent Esme all 9 tickets."
+  },
+  {
+    "id": "h55",
+    "actor": "David",
+    "recipient": "Ravi",
+    "verb": "sell",
+    "count": 7,
+    "item": "photos",
+    "negative": false,
+    "text": "Seven photos changed hands when David sold them to Ravi."
+  },
+  {
+    "id": "h56",
+    "actor": "Ravi",
+    "recipient": "Priya",
+    "verb": "give",
+    "count": 4,
+    "item": "maps",
+    "negative": true,
+    "text": "At no time did Ravi give four maps to Priya."
+  },
+  {
+    "id": "h57",
+    "actor": "Zane",
+    "recipient": "Tess",
+    "verb": "lend",
+    "count": 7,
+    "item": "maps",
+    "negative": true,
+    "text": "Tess wasn't lent 7 maps by Zane at any point."
+  },
+  {
+    "id": "h58",
+    "actor": "Tess",
+    "recipient": "June",
+    "verb": "send",
+    "count": 2,
+    "item": "stamps",
+    "negative": false,
+    "text": "All told, June was sent 2 stamps by Tess."
+  },
+  {
+    "id": "h59",
+    "actor": "Kai",
+    "recipient": "Tess",
+    "verb": "give",
+    "count": 6,
+    "item": "letters",
+    "negative": false,
+    "text": "Six letters were what Kai gave Tess on the train."
+  },
+  {
+    "id": "h60",
+    "actor": "Tess",
+    "recipient": "Cleo",
+    "verb": "sell",
+    "count": 9,
+    "item": "keys",
+    "negative": true,
+    "text": "The account of Tess selling Cleo nine keys is false."
+  },
+  {
+    "id": "h61",
+    "actor": "Luca",
+    "recipient": "Tess",
+    "verb": "show",
+    "count": 11,
+    "item": "books",
+    "negative": false,
+    "text": "It was Luca who showed exactly 11 books to Tess."
+  },
+  {
+    "id": "h62",
+    "actor": "Tess",
+    "recipient": "Esme",
+    "verb": "mail",
+    "count": 9,
+    "item": "posters",
+    "negative": true,
+    "text": "As for those 9 posters, Tess never mailed them to Esme."
+  },
+  {
+    "id": "h63",
+    "actor": "David",
+    "recipient": "Tess",
+    "verb": "send",
+    "count": 8,
+    "item": "tickets",
+    "negative": true,
+    "text": "It would be wrong to say that David sent Tess eight tickets."
+  },
+  {
+    "id": "h64",
+    "actor": "Tess",
+    "recipient": "Priya",
+    "verb": "lend",
+    "count": 8,
+    "item": "coins",
+    "negative": false,
+    "text": "The number of coins Tess lent Priya for the exhibit was eight."
+  }
+]
