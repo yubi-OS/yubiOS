@@ -5,7 +5,7 @@ permissions:
   contents: read
 jobs:
   native-cross-timeout-diagnosis:
-    name: Read-only diagnosis of native bootc probe 99
+    name: Read-only journal stack diagnosis of native bootc probe 99
     if: github.ref == 'refs/heads/rock1-native-bootc-probe-20261225'
     runs-on: [self-hosted, Linux, ARM64, KVM]
     timeout-minutes: 5
@@ -43,5 +43,6 @@ jobs:
           echo "stage=relevant-process-state"
           ps -eo pid,ppid,stat,etime,comm,wchan:24 | awk 'NR==1 || $5 ~ /^(bootc|podman|conmon|skopeo|fuse-overlayfs|systemd-mount|mount|umount)$/'
           echo "stage=bounded-kernel-events"
-          sudo timeout 20s journalctl -k --utc --since '2026-12-25 23:58:38 UTC' --until '2026-12-26 00:42:00 UTC' --no-pager | grep -Ei 'oom|out of memory|killed process|blocked for more than|hung task|I/O error|EXT4-fs.*(error|warn)|overlayfs.*(error|warn)|sda.*(reset|error|timeout)|loop7.*(error|warn)' | tail -n 100 || true
+          sudo timeout 20s journalctl -k --utc --since '2026-12-26 00:19:24 UTC' --until '2026-12-26 00:19:28 UTC' --no-pager | awk '/INFO: task jbd2\/loop7p2-8:19580 blocked/{n=40} n>0 {print; n--}' || true
+          sudo timeout 20s journalctl -k --utc --since '2026-12-26 00:35:25 UTC' --until '2026-12-26 00:35:29 UTC' --no-pager | awk '/INFO: task jbd2\/loop7p2-8:19580 blocked/{n=40} n>0 {print; n--}' || true
           echo "stage=read-only-diagnosis-complete"
