@@ -18,7 +18,7 @@ from q53_data import HERE, load, sha
 from q54_kit import RESULTS as Q54
 from q54_kit import bank, checked
 from q55_frames import ITEMS, PAST, PEOPLE, challenge
-from q55_generate import Generator
+from q55b_generate import Generator
 
 Q55 = Q54.parent / "q55"
 MODULES = (
@@ -36,6 +36,7 @@ MODULES = (
     "q54_feedback",
     "q55_frames",
     "q55_generate",
+    "q55b_generate",
     "q55_logic",
 )
 EXAMPLES = {
@@ -103,6 +104,7 @@ python ssm.py pack passage.txt original.ssm --embedding passage.f32
 python ssm.py unpack original.ssm restored.txt restored.f32
 python ssm.py write same.json evidence.sse --cache source.json
 python ssm.py read evidence.sse --weights .
+python ssm.py read evidence.sse --events
 ```
 
 Choose fresh output paths. The full SSM1 packet stores compressed UTF-8
@@ -110,7 +112,8 @@ and all vector bits. Only use offline vectors that correspond to their
 supplied texts. The optional --compact flag preserves the text but rounds
 the vector. SSE1 stores a passage, claim and sentence windows. The read
 command classifies the supplied source with the Q54 reader, which can
-disagree with the judgment from decoded event frames.
+disagree with the judgment from decoded event frames. The --events option
+uses only the two stored canonical sentences and abstains on unfamiliar syntax.
 
 ## Scope and input formats
 
@@ -205,7 +208,10 @@ def demo():
             original = run("read", archive, "--weights", root)
             if any(original[name] != source[name] for name in ("passage", "claim")):
                 raise ValueError("Source pair mismatch")
-            judged = run("judge", raw, root / (key + ".f32"), *args)
+            direct = run("read", archive, "--events")
+            judged = run("judge", raw, root / (key + ".f32"), *args, "--conservative")
+            if direct["decision"] != label or judged["decision"] != label:
+                raise ValueError(f"event judgment mismatch for {key}")
             if (
                 judged["verified"]
                 or judged["premise"]["selected"] != result["selected"]
@@ -258,6 +264,9 @@ def contents(old, prior, root):
     ).encode()
     for n in ("event.npz", "language.npz", "decoder.npz"):
         files[n] = checked(root / n, fit["models"][n])
+    files["roles.npz"] = checked(
+        root / "roles.npz", load(Q55 / "replication-fit.json")["roles"]
+    )
     files["hybrid.npz"] = checked(
         old / "hybrid.npz", historical["historical"]["hybrid.npz"]
     )
@@ -291,7 +300,11 @@ def contents(old, prior, root):
             t = candidate["text"]
             requested.update([t, *spans(t)])
     cache(files, "source", {t for s in sample.values() for t in [s, *spans(s)]}, source)
-    cache(files, "generated", requested, bank(root, seal["pick"], "pick"))
+    selected = bank(root, seal["pick"], "pick")
+    selected.update(
+        bank(root, load(root / "replication-seal.json")["verify"], "verify")
+    )
+    cache(files, "generated", requested, selected)
     return files
 
 

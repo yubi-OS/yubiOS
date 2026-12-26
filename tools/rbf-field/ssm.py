@@ -7,6 +7,7 @@ Examples (use --help after a command for its arguments)
   python ssm.py judge passage.f32 claim.f32 --weights . --cache cache.json
   python ssm.py write pair.json record.sse --cache cache.json
   python ssm.py read record.sse --weights . --strict
+  python ssm.py read record.sse --events
 
 Bare inputs are 1,024 little-endian float32 BGE-M3 CLS coordinates. A cache
 contains a JSON array of unique strings and a same-stem .f32 matrix in that
@@ -178,7 +179,34 @@ def main(argv=None):
     if args and args[0] in CODEC:
         return ssm_codec.main(args)
     if args and args[0] == "read":
-        return ssm_pair.main(args)
+        if "--events" not in args:
+            return ssm_pair.main(args)
+        events = argparse.ArgumentParser(prog="ssm.py read")
+        events.add_argument("source", type=Path)
+        events.add_argument("--events", action="store_true")
+        r = events.parse_args(args[1:])
+        from q55b_generate import parse
+
+        try:
+            p, h, _ = ssm_pair.read_pair(r.source.read_bytes())
+            a, b = parse(p), parse(h)
+            proof = solve([a], b) if a and b else None
+            print(
+                json.dumps(
+                    {
+                        "passage": p,
+                        "claim": h,
+                        "decision": proof["prediction"] if proof else "abstain",
+                        "reader": "source_event",
+                        "evidence": proof,
+                        "verified": False,
+                    }
+                )
+            )
+            return 0
+        except (OSError, ValueError) as exc:
+            print(f"ssm: {exc}", file=sys.stderr)
+            return 2
     parser = argparse.ArgumentParser(
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -244,7 +272,7 @@ def main(argv=None):
             _write_pair(a, embeddings)
             return 0
         import torch
-        from q55_generate import Generator
+        from q55b_generate import Generator
 
         torch.set_num_threads(1)
         x = ssm_codec._raw(a.vector)

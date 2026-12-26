@@ -11,7 +11,7 @@ from unittest.mock import Mock, patch
 import numpy as np
 import ssm
 from q55_frames import VALUES
-from q55_generate import Generator
+from q55b_generate import Generator
 from ssm_pair import read_pair
 
 
@@ -39,6 +39,15 @@ class TestRuntime(unittest.TestCase):
             route_mean=np.zeros(1024),
             route_weights=np.zeros((1024, 3)),
             route_offset=np.array([1.0, 0, 0]),
+        )
+        np.savez(
+            self.root / "roles.npz",
+            mean=np.zeros(1024),
+            weights=w,
+            offset=offset,
+            centers=np.zeros((16, 1024)),
+            axes=np.zeros((16, 1024)),
+            bias=np.arange(16, 0, -1),
         )
         self.model = Generator(self.root)
 
