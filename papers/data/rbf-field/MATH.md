@@ -1,4 +1,6 @@
-# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q56
+# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q57
+
+[Q57 · Signed gain and scoped inference](#q57) · [DATAFLOW](DATAFLOW.md#q57) · [Results and replay](q57/README.md) · [Source tests](q57/ledger.json)
 
 [Q56 validation · Direction, mention order and mutual exclusion](#q56-validation) · [DATAFLOW](DATAFLOW.md#q56-validation) · [Results](q56v/results.json) · [Pair tests](q56v/pairs.json)
 
@@ -3484,3 +3486,114 @@ N_{s,a,b}\,N_{s,b,a}=0 .
 Both totals may be zero. A positive total in one direction forces zero in the other. Excluding a particular positive count still allows zero, so it cannot activate that inference. Across distinct scopes both directions remain possible.
 
 The [solver](../../../tools/rbf-field/q56v_ledger.py) tests a query and its complement for feasibility. An independent finite enumeration used only equality literals at 0 and 3 and a positivity test. Representatives $`\{0,1,3\}`$ suffice because every other positive integer behaves like 1 under those predicates. Four directional totals give $`3^4`$ worlds. Sixteen literals give 153 premise multisets of size at most two. Across three policies and 16 queries this yields $`153\times3\times16=7344`$ comparisons. All matched. This validates the logic under the supplied scope contract. It does not show that embeddings establish event identity.
+
+<a id="q57"></a>
+## Q57 · Inferred events, selective gain and conditional exclusion
+
+[Data flow](DATAFLOW.md#q57) · [Protocol](q57/protocol.json) · [Calibration](q57/calibration.json) · [Signed reader](../../../tools/rbf-field/q57_gain.py) · [Logic](../../../tools/rbf-field/q57_ledger.py)
+
+### Which relation does a link describe?
+
+For reports $`i,j`$, distinguish three statements. The reports refer to the same occurrence. Their asserted roles have the same ordering. The relevant scope permits at most one handoff. Write the first indicator as $`I_{ij}`$, the relative sign as $`R_{ij}=d_i d_j`$, and the third indicator as $`U_s`$. The role signs use a common canonical order of the proposed names. A denial keeps the roles and changes the polarity.
+
+Two different transfers can have the same direction. Witnesses can disagree about one transfer. A repeated sentence can refer to two different days. Thus the sign, the event partition and the logical license have distinct targets. Q57 estimates the first two and requires observable evidence for the third.
+
+**A no-change control.** Recall Q56’s best directional scores $`M_i^\pm`$. Let $`m_i=M_i^+-M_i^-`$ and $`b_i=(M_i^++M_i^-)/2`$. The maximum for fixed relative sign $`r`$ is
+
+```math
+S_r=b_i+b_j+\tfrac12|m_i+r m_j|,
+\qquad r\in\{-1,+1\}.
+```
+
+Subtracting gives an exact identity.
+
+```math
+S_{+1}-S_{-1}=\mathrm{sign}(m_i m_j)\min(|m_i|,|m_j|).
+```
+
+Both orientations must be available. If one independently maximizes both endpoints, their joint assignment is already feasible under the preferred sign. An additional bonus favoring the other sign must exceed the weaker absolute margin to change the optimum. A tie supplies no orientation evidence. On the [old paired archive](../../../tools/rbf-field/q57_archive.py) the rule recovered 142/160 designated signs and changed no decisions. The same-sign-of-the-winners control reproduced every Q56 choice in both fresh waves.
+
+### S2–S11 · Identity is a partition
+
+For an undirected candidate edge from either endpoint’s three nearest neighbors, estimate $`p_{ij}`$ from native cosine and its square, agreement of the proposed participant set and agreement of action, item, count and polarity. A second fitted model adds time-vector cosine when both windows were obtained. Training labels exclude disputed and hidden contexts from the occurrence fit. The truth labels never enter search.
+
+For threshold $`\tau`$, optimize the following score over partitions $`\mathcal P`$.
+
+```math
+\begin{aligned}
+w_{ij}&=\log\frac{p_{ij}}{1-p_{ij}}-\log\frac{\tau}{1-\tau},\\
+F(\mathcal P)&=\sum_{C\in\mathcal P}\sum_{i<j,\ i,j\in C} w_{ij}.
+\end{aligned}
+```
+
+The solver floors each probability and its complement at $`10^{-12}`$ before taking logs. Missing edges forbid a joint cluster. A singleton contributes zero. This is a decision objective over dependent edges. It is not a normalized posterior over partitions. The [subset solver](../../../tools/rbf-field/q57_partition.py) splits disconnected positive-edge components, enumerates feasible blocks containing a fixed vertex, and recurses on the remainder. Ties prefer more clusters, then fewer joined pairs. Above eight vertices a conservative complete-link merge is available. Neither evaluation wave used it.
+
+Calibration chose $`\tau=0.8`$ by prioritizing nonempty precision of at least 95%, then pair F1. It joined 40 true and two false pairs among 100 true pairs. The [comparison](q57/compare.json) holds the two-false-pair allowance fixed on calibration only. In the first wave 72 of 73 joins were correct, but 128 of 200 true links remained split. In replication 59 of 59 were correct, with 141 of 200 missed. The [clock stress](q57/clock.json) shows why pair recall alone is inadequate. With complete context, coarsening every observed time in a pool to one stamp retained 200 true joins per wave while raising false joins from 1 to 82 and 0 to 80.
+
+The S4 scale-2 lens obeyed the Q48 product-of-endpoint-factors identity within $`1.6\times10^{-15}`$. S11’s normalized allocation conserved mass within $`4.5\times10^{-16}`$. Adding a copy increased its source’s combined mass by about 0.140 and 0.152 on average in the selected field. Splitting that source's original weight equally over the two copies restored the allocation to numerical precision. Duplicated evidence can distort an exactly conserved sum. The role reader prevents any repeated input vector from transmitting a message.
+
+### S12–S13 · A bounded incremental signal
+
+The independent local log odds $`L_i`$ are fitted from the Q56 margin on reference pools with sign reversal augmentation. Q56 ranking units are not log odds. The calibrated slope was about 55.82. Fit a separate comparison probability $`a_{ij}`$ for related reports, allowing a real return or conflicting account to be comparable. The parity fit uses comparable reports with compatible proposed participants.
+
+Let $`z`$ contain signed products, the signed weaker gap and absolute sum and difference of the local margins. Additional features $`h`$ describe cosine, proposed fields and, when paid for, time agreement and signed-copy contrasts. Subtract the reference log odds already predicted by the local profiles. With $`\ell`$ denoting a fitted logit,
+
+```math
+\begin{aligned}
+\delta_{ij}&=\ell_{\mathrm{aug}}(z,h)-\ell_{\mathrm{local}}(z),\\
+\kappa_{ij}&=\rho\,a_{ij}\tanh(\delta_{ij}/2),\\
+\psi_{ij}(d_i,d_j)&=1+\kappa_{ij}d_i d_j .
+\end{aligned}
+```
+
+This residual is a modeling choice. Shared errors and imperfect calibration can remain. The primary rule permits comparable distinct occurrences. An ablation allows only same-cluster pairs. The fit uses fixed reference features, standardized ridge logistic regressions and a disjoint calibration set. No evaluation outcomes tune the parameters. Among positive doses 0.25, 0.5, 0.75 and 1, calibration selected $`\rho=0.5`$ with 252/320 complete facts versus 249 for Q56. A positive dose was chosen for comparison. Changing the default required both held-out gates.
+
+For disjoint selected edges, sum the factor times the neighbor potential $`\exp(L_jd_j/2)`$ over $`d_j`$. This gives the exact one-edge log-odds increment for this model.
+
+```math
+\begin{aligned}
+\Delta L_i&=\log\frac{1+\kappa_{ij}\tanh(L_j/2)}
+                         {1-\kappa_{ij}\tanh(L_j/2)},\\
+\left.\frac{\partial\Delta L_i}{\partial L_j}\right|_{L_j=0}
+ &=\kappa_{ij},\\
+|\Delta L_i|&\le\min\left(|L_j|,\log\frac{1+|\kappa_{ij}|}{1-|\kappa_{ij}|}\right)
+ \le\log 3 .
+\end{aligned}
+```
+
+The last bound applies to the primary dose. Zero evidence sends zero. The sign of $`L_i+\Delta L_i`$ chooses the orientation, retaining the best original candidate in that direction. Protected near matches and unsupported rows stay unchanged. Process eligible pairs once, ordered by decreasing absolute coupling. A signed hard cycle would require $`\prod R_{ij}=+1`$ because each endpoint occurs twice. No strong inconsistent cycle appeared in the primary audit. There is no iterative controller or assumption that a returned caption is an independent observation.
+
+### S14–S15 · Measure net gain after return
+
+A case is successful only if all six fields are recovered. Let $`F_i^a`$ be that indicator under method $`a`$. For a matched sample,
+
+```math
+\widehat{\Delta}=
+\frac{1}{N}\sum_i(F_i^{57}-F_i^{56})
+=\frac{n_{\mathrm{repaired}}-n_{\mathrm{harmed}}}{N}.
+```
+
+[Fresh generation from the returned vector](q57/regenerated.json) gave the following results. Intervals use 10,000 paired resamples of 40 complete search pools per wave, seed 57038. Each pool contributes 16 reports. Repeated mentions stay together.
+
+| Complete facts | Q56 | Q57 | Repaired / harmed | Change in percentage points, 95% interval |
+| --- | ---: | ---: | ---: | ---: |
+| First wave | 492/640 | 499/640 | 8 / 1 | +1.09 [0.16, 2.03] |
+| Independent wording | 595/640 | 596/640 | 1 / 0 | +0.16 [0.00, 0.47] |
+
+Against the local reader given the same windows, the changes were +0.94 [0.00, 2.03] and +0.31 [0.00, 0.78] points. The separate vector-only gain returned 499 and 595 complete facts. Forcing predicted parity reduced these to 446 and 513. The principal decoding gate failed on replication. Exact field retention on generated text can preserve an incorrect judgment.
+
+### When can the ledger exclude the reverse?
+
+Let $`s`$ bind day, shift, unordered people, action and item. Each nonnegative integer total $`N_{s,a,b}`$ describes one directed amount. Apply the following necessary condition only under a parsed and applicable at-most-one rule.
+
+```math
+U_s=1\ \Longrightarrow\ N_{s,a,b}N_{s,b,a}=0 .
+```
+
+This constrains direction, not the number of transfers in one direction. Both totals may be zero. A denial $`N_{s,a,b}\ne3`$ still permits zero. A forced positive amount rules out a positive reverse amount within a licensed scope. Separate shifts need separate variables.
+
+For each permissible time assignment $`b`$, enumerate feasible truth values of a query $`q`$ under the premises. Take their union over assignments. Only true gives support, only false gives contradiction, both give unknown, and the empty set means inconsistent premises. Truncated search or unsupported wording defers. The independent count enumeration needs zero, every mentioned literal and one other positive representative, since the predicates test equality and positivity. The [logic tests](../../../tools/rbf-field/test_q57_ledger.py) check those semantics independently.
+
+On each [controlled source wave](q57/ledger.json), applying a parsed restriction repaired 160 and harmed zero of 640 judgments relative to ignoring it. Each block has the same contrast by construction, so the degenerate bootstrap interval cannot measure template generalization. Zero false exclusions among 300 negative controls per wave gives a one-sided 95% upper bound $`1-0.05^{1/300}\approx0.994\%`$ only under independent common-risk sampling. The examples share templates.
+
+The [linked intervention](q57/bridge.json) holds the query and a hypothetical restriction fixed. It tests the predicted cluster and decoded premises. Linked readings improved accuracy but produced eight and four false exclusions in the main subsets. No new false exclusions arose from enabling the restriction in those two linked Q57 comparisons. The source-only result therefore does not certify reasoning over generated text.

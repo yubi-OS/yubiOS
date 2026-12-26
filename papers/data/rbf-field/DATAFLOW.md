@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[Q57 · Event identity and conditional exclusion](#q57) · [MATH](MATH.md#q57) · [Results and replay](q57/README.md) · [Source tests](q57/ledger.json)
+
 [Q56 validation · Direction, mention order and mutual exclusion](#q56-validation) · [MATH](MATH.md#q56-validation) · [Results](q56v/results.json) · [Pair tests](q56v/pairs.json)
 
 [Q56 · Choosing the transfer direction](#q56) · [MATH](MATH.md#q56) · [Results](q56/results.json) · [Direction pairs](q56/pair-results.json)
@@ -2391,3 +2393,91 @@ The [paired experiment](q56v/pairs.json) uses extra information specifying how t
 **Decision.** Retain Q56 as the default selector. Apply joint constraints experimentally only when the input contract supplies the relationship. For an isolated observation, investigate deferring to the source on a small direction gap. The next generator test should offer the missing direction and polarity combinations exemplified by v086, then check for newly introduced errors on fresh cases.
 
 [Replay harness](../../../tools/rbf-field/q56v_replay.py) · [Offline checks](q56v/replay.txt) · [Test suite](q56v/tests.txt)
+
+<a id="q57"></a>
+## Q57 · How much can a related report tell us?
+
+[Mathematics](MATH.md#q57) · [Frozen protocol](q57/protocol.json) · [Data and replay](q57/README.md) · [First wave](q57/test-results.json) · [Replication](q57/replica-results.json) · [Every changed decision](q57/switches.json)
+
+**Keep Q56 as the default.** Q57 linked reports without supplied partners or event IDs. Additional context improved event matching in both waves. The increase in complete facts was small and its lower confidence bound reached zero on replication. The ledger safely excluded reverse transfers on a restricted source grammar. A mistaken decoded premise could still produce a false exclusion.
+
+### S0–S1 · What the system received
+
+The [retired pilot and overlap audit](q57/audit.json) cover 48 pilot scenarios. A separate blind reading left 12 of 54 plausible pairs unresolved. Six had no context and six contained opposing accounts in one shift. Excluding both families from identity scoring was a design decision made before scoring. Keep them in retrieval, role, complete-fact and conflict tests. A report with no known match may start a new cluster.
+
+The [generator](../../../tools/rbf-field/q57_data.py) created 640 reference and 160 calibration scenarios. Two fresh waves each contained 320 scenarios in 40 shuffled pools of 16 reports. Each pool contained shared reports, repeated transfers, returns, a dispute, denial, a singleton, a quotation chain and a case with missing context. The [replication](../../../tools/rbf-field/q57_replica.py) used independently written constructions and two recurring participant pairs per pool instead of four. Both waves used the existing vocabulary and authored templates. Neither reused an earlier six-field event signature, even ignoring polarity and direction. The wording and distractor changes prevent a causal comparison of the two waves.
+
+Search starts with unit-normalized Cloudflare BGE-M3 CLS vectors, all 1,024 coordinates. The selector receives no source prose, world label, pair ID, desired sign, number of events or counterfactual answer. The optional context consists of separately embedded shift and office wording plus a signed-copy note with a nominal 20% reversal rate. A request costs one window even if it returns nothing. Four requests per pool yielded 142 and 130 usable windows out of 160. The complete-context diagnostic requested all 640 per wave and received 560.
+
+### S2–S11 · What survived the geometry
+
+These [first-wave probes](q57/test-probes.json) and [replication probes](q57/replica-probes.json) run beside the frozen decoder. There are 480 identifiable reports per wave, including 280 with a counterpart and 200 singletons. The remaining 160 reports still compete in search. Pair counts and report counts have different denominators.
+
+| Stage | First wave | Replication | Reading |
+| --- | ---: | ---: | --- |
+| S2 · Reference frame | 640 voice, 630 order | 577 voice, 456 order | Correct out of 640. The reference grammar readout transferred unevenly. |
+| S3 · Native search | 272/280 | 269/280 | A correct neighbor ranked first. Top three reached 280/280 in each wave. |
+| S4 · Lens | 272/280 | 270/280 | Scale 2 won calibration. Matched distance reweighting agreed within 1.6 × 10⁻¹⁵. |
+| S5 · Two-dimensional chart | 161/280 | 138/280 | The chart lost many usable neighbors. |
+| S6 · Curve | 0/40 eligible | 0/40 eligible | The leading two bit PCs explained 30.25%, below the 40% gate. No curve effect was estimated. |
+| S7 · Optional bit addition | 147/280 | 126/280 | Reducing chart distance hurt retrieval relative to S5. |
+| S8 · Shuffled top-one mean | 214.85 | 223.23 | 128 restricted permutations per wave. The old two-position shortcut got only 39/80 and 40/80 on the shared-versus-return controls. |
+| S9 · Signed factorial contrasts | 16/32 cells | 16/32 cells | Report only contrasts with complete strata. Missing combinations prevent a full decomposition. |
+| S10 · Action centroid | 397/640 | 409/640 | Recognizing an action type leaves the particular occurrence unresolved. |
+| S11 · Selected occupancy | 171 links, 70 singletons | 180 links, 75 singletons | Correct out of 280 and 200 respectively. The native setting retained 182 and 194 singletons. Conservation did not ensure reliable rejection. |
+
+### S12–S13 · Link identity and transmit direction separately
+
+[Calibration](q57/calibration.json) fixed the link threshold at 0.8 and the positive gain multiplier at 0.5. The [stream reader](../../../tools/rbf-field/q57_runtime.py) forms the union of directed top-three neighborhoods and solves a transitive partition. The orientation reader can also use related but distinct reports. It only couples disjoint comparisons of the same proposed people. Repeated vectors cannot transmit votes. No role message is a uniqueness certificate. No large-component fallback was needed, and reversing each pool changed zero primary candidate choices.
+
+| Information available | First wave, true / false links | Replication, true / false links |
+| --- | ---: | ---: |
+| Bare vectors | 43 / 1 | 40 / 0 |
+| 10% context budget | 47 / 1 | 43 / 0 |
+| 25%, randomly assigned | 51 / 1 | 47 / 0 |
+| **25%, weaker direction first** | **72 / 1** | **59 / 0** |
+| 25%, permuted context | 41 / 3 | 39 / 4 |
+| All available windows | 200 / 1 | 200 / 0 |
+| All windows, one common stamp per pool | 200 / 82 | 200 / 80 |
+
+There were 200 true links in each wave. All were reachable. The primary rule recovered 36.0% and 29.5%, with precision 98.63% and 100%. It recovered exactly 253 and 246 of 320 identifiable event clusters, including singletons. Only 191 and 222 exact clusters also preserved every reported field. [First link audit](q57/test-links.json) · [Replication link audit](q57/replica-links.json)
+
+**Shortcut and stress checks.** Equal stamps alone identify all 280 pre-paired comparable cases when all context is visible. Missing both notes perfectly identifies the hidden family. The [shared-stamp stress](q57/clock.json) changed only time vectors, preserving missing windows and signed-copy cues. At the primary budget false merges rose to 16 and 18. The high full-context result depends on the synthetic clock. An exploratory uncertainty-based purchase recovered 70 and 62 links at the same budget. The [matched calibration controls](q57/compare.json) allowed two false calibration pairs. Cosine and type-only thresholds made no joins under that limit. A type-plus-clock shortcut recovered 40 and 25 true links with zero false links. Held-out false counts were free to vary.
+
+### S14–S15 · What changed on return?
+
+Freeze [22,470 candidate entries](q57/lists.json) over 2,497 distinct input texts including 24 open-language stresses. Re-embed 18,069 distinct proposals. All 22,470 returned to themselves when reread against the same list. This easy check says little about reconstruction. Generate new lists from the selected vectors and obtain [2,066 missing candidate embeddings](q57/reread-plan.json) after sealing choices. The [fresh-list replay](q57/regenerated.json) retained the selected six fields on 640/640 in each Q57 wave, including errors. The selected wording survived in 631/640 per wave. This measures generated-caption stability. Source text travels separately in lossless packets.
+
+| Rule on the same reports | First roles | First complete | Replica roles | Replica complete |
+| --- | ---: | ---: | ---: | ---: |
+| Cosine | 512 | 437 | 552 | 534 |
+| Q56 independent | 570 | 492 | 613 | 595 |
+| Q57 vector-only gain | 577 | 499 | 614 | 595 |
+| Local evidence, same 25% windows | 571 | 493 | 613 | 594 |
+| **Q57 selective gain, 25%** | **577** | **499** | **615** | **596** |
+| Couple only within predicted clusters | 574 | 496 | 613 | 595 |
+| Force predicted parity on eligible comparisons | 519 | 446 | 528 | 513 |
+| Q57 with permuted windows | 578 | 500 | 614 | 595 |
+| Post-lock direction × polarity expansion with Q56 | 571 | 488 | 613 | 595 |
+
+Each denominator is 640. The primary trial repaired eight complete facts and broke one. Replication repaired one and broke none. Neither wave lost polarity, count or item relative to Q56. The added windows helped identify occurrences, but the decoding effect over vector-only gain was zero and one fact. Shuffling also failed to establish a consistent effect on complete facts. The proposed list expansion did not raise availability above 597 and 636. The old conservative gate accepted no evaluation reports and none of the 24 unsupported-name or predicate cases. Twenty of those 24 entered the event route. Candidate accuracy is not a verified production delivery rate.
+
+**Where identity disappears.** Among 40 pairs with identical facts but different occurrences, 28 and 23 pairs produced identical captions. Six and five of these collisions were new. Keeping purchased timestamps alongside the captions left 23 and 20 indistinguishable pairs. Full timestamps separated every such pair by construction. Source-and-vector recovery and generated-caption recovery are distinct. [SSM1 and SSE1 checks](q57/rank.json) restored 2,497 source records and 2,497 paired packets. [Runtime replay](q57/runtime.json) matched all 2,560 decisions and clusters across two budgets.
+
+### Scope, contradiction and the limits of a mutex
+
+The [controlled source reader](../../../tools/rbf-field/q57_ledger.py) parses participants, item, action, day, time window and a restriction from complete sentences. It retains evidence spans. A plan for one shipment does not certify only one occurred. When an ambiguous time permits both truth values, the query remains unknown. Incompatible testimony stays visible. Unrecognized wording or an exhausted search budget produces deferral.
+
+| [Source test](q57/ledger.json), per wave | Active | Passive |
+| --- | ---: | ---: |
+| Ignore uniqueness, preserve scopes | 480/640 | 480/640 |
+| Global direction lock | 320/640 | 320/640 |
+| Apply only the parsed restriction | 640/640 | 640/640 |
+| False exclusions on separate negative controls | 0/300 | 0/300 |
+| Equivalent “fewer than two” wording outside the parser | 40/40 deferred | 40/40 deferred |
+
+The conditional rule recovered all 40 true reverse exclusions, all 40 matched contradiction/unknown controls and all 80 inconsistent judgments per wave. Shared templates limit the finding. Independent finite-world checks cover the grammar’s count and time semantics.
+
+**The end-to-end result is weaker.** In the [post hoc linked test](q57/bridge.json), a reference-generated reverse query and hypothetical single-transfer restriction were held fixed. Only purchased same-stamp reports in the predicted cluster supplied additional decoded premises. The restriction was an intervention. The linker never inferred exclusivity from a clock. With usable non-disputed stamps, adding linked reports raised correct judgments from 79 to 93 of 120 and from 88 to 98 of 109. There were still eight and four false exclusions. These judgments were already wrong before applying the conditional rule. Four conflicts were missed per wave on the separate dispute cases. These selected subsets cannot be pooled with the source-only results.
+
+**Decision.** Leave the shipped reader unchanged. Retain the conditional source rule as an opt-in research path and require independently checkable evidence for each exclusion. Prioritize ambiguous, overlapping time windows and verification of decoded premises before enabling automatic cross-report exclusions.
