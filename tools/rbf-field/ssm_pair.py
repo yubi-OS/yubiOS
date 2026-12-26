@@ -17,6 +17,7 @@ from q53_adapt import spans
 from q53_model import load_weights
 from q54_constraints import constraints
 from q54_model import classify
+from q54_scope import scoped
 
 
 def texts(p, h):
@@ -62,7 +63,7 @@ def read_pair(payload):
 def infer(payload, hybrid, model, logic=False):
     p, h, bank = read_pair(payload)
     out = classify(p, h, bank, hybrid, model)
-    witness = constraints(p, h) if logic else None
+    witness = (scoped if logic == "scoped" else constraints)(p, h) if logic else None
     return {
         "passage": p,
         "claim": h,
@@ -86,7 +87,13 @@ def main(argv=None):
     read = modes.add_parser("read", help="Offline decision from a single framed record")
     read.add_argument("src", type=Path)
     read.add_argument("--weights", type=Path, required=True)
-    read.add_argument(
+    rules = read.add_mutually_exclusive_group()
+    rules.add_argument(
+        "--scoped",
+        action="store_true",
+        help="Bind counts to subject, verb and item, with order and inventory fallback",
+    )
+    rules.add_argument(
         "--constraints",
         action="store_true",
         help="Enable the restricted integer and strict-order fragment",
@@ -111,7 +118,12 @@ def main(argv=None):
                 model = dict(fp)
             print(
                 json.dumps(
-                    infer(a.src.read_bytes(), hybrid, model, a.constraints),
+                    infer(
+                        a.src.read_bytes(),
+                        hybrid,
+                        model,
+                        "scoped" if a.scoped else a.constraints,
+                    ),
                     ensure_ascii=False,
                     allow_nan=False,
                 )

@@ -1,0 +1,290 @@
+[
+  {
+    "id": "l01",
+    "skill": "verb",
+    "claim": "Ada packed exactly 18 cartons.",
+    "support": "Ada packed at least 18 cartons. Ada packed at most 18 cartons. Ada weighed exactly 20 cartons.",
+    "conflict": "Ada weighed exactly 18 cartons. Ada packed fewer than 18 cartons.",
+    "missing": "Ada packed at most 18 cartons. Ada weighed exactly 18 cartons."
+  },
+  {
+    "id": "l02",
+    "skill": "verb",
+    "claim": "Bruno inspected more than 31 helmets.",
+    "support": "Bruno repaired exactly 29 helmets. Bruno inspected at least 32 helmets.",
+    "conflict": "Bruno inspected exactly 31 helmets. Bruno repaired at least 32 helmets.",
+    "missing": "Bruno repaired exactly 31 helmets. Bruno inspected at least 30 helmets."
+  },
+  {
+    "id": "l03",
+    "skill": "verb",
+    "claim": "Celia painted fewer than 9 chairs.",
+    "support": "Celia painted exactly 8 chairs. Celia sanded more than 9 chairs.",
+    "conflict": "Celia sanded exactly 8 chairs. Celia painted at least 9 chairs.",
+    "missing": "Celia painted at least 7 chairs. Celia sanded exactly 8 chairs."
+  },
+  {
+    "id": "l04",
+    "skill": "verb",
+    "claim": "Dorian printed at most 75 posters.",
+    "support": "Dorian printed between 63 and 75 posters, inclusive. Dorian framed exactly 80 posters.",
+    "conflict": "Dorian printed more than 75 posters. Dorian framed exactly 70 posters.",
+    "missing": "Dorian framed exactly 75 posters. Dorian printed between 70 and 80 posters, inclusive."
+  },
+  {
+    "id": "l05",
+    "skill": "verb",
+    "claim": "Esme sorted at least 24 parcels.",
+    "support": "Esme sorted more than 23 parcels. Esme delivered exactly 19 parcels.",
+    "conflict": "Esme delivered exactly 24 parcels. Esme sorted at most 23 parcels.",
+    "missing": "Esme delivered exactly 24 parcels. Esme sorted at most 26 parcels."
+  },
+  {
+    "id": "l06",
+    "skill": "verb",
+    "claim": "Felix bought between 10 and 16 jackets, inclusive.",
+    "support": "Felix sold exactly 19 jackets. Felix bought exactly 10 jackets.",
+    "conflict": "Felix sold exactly 10 jackets. Felix bought more than 16 jackets.",
+    "missing": "Felix bought fewer than 18 jackets. Felix sold exactly 16 jackets."
+  },
+  {
+    "id": "l07",
+    "skill": "verb",
+    "claim": "Galen scanned exactly 42 tickets.",
+    "support": "Galen scanned more than 41 tickets. Galen scanned fewer than 43 tickets.",
+    "conflict": "Galen issued exactly 42 tickets. Galen scanned exactly 43 tickets.",
+    "missing": "Galen issued exactly 42 tickets. Galen scanned fewer than 43 tickets."
+  },
+  {
+    "id": "l08",
+    "skill": "verb",
+    "claim": "Helix rented more than 6 vans.",
+    "support": "Helix rented exactly 7 vans. Helix serviced exactly 6 vans.",
+    "conflict": "Helix rented at most 6 vans. Helix serviced exactly 7 vans.",
+    "missing": "Helix serviced more than 6 vans. Helix rented at least 6 vans."
+  },
+  {
+    "id": "l09",
+    "skill": "verb",
+    "claim": "Indigo shipped at least 125 boxes.",
+    "support": "Indigo counted exactly 119 boxes. Indigo shipped exactly 125 boxes.",
+    "conflict": "Indigo counted exactly 125 boxes. Indigo shipped fewer than 125 boxes.",
+    "missing": "Indigo shipped more than 119 boxes. Indigo counted exactly 125 boxes."
+  },
+  {
+    "id": "l10",
+    "skill": "verb",
+    "claim": "Jules tested fewer than 40 batteries.",
+    "support": "Jules tested at most 39 batteries. Jules charged at least 40 batteries.",
+    "conflict": "Jules tested between 40 and 49 batteries, inclusive. Jules charged exactly 33 batteries.",
+    "missing": "Jules charged exactly 40 batteries. Jules tested between 30 and 40 batteries, inclusive."
+  },
+  {
+    "id": "l11",
+    "skill": "verb",
+    "claim": "Keiko translated at most 12 letters.",
+    "support": "Keiko translated fewer than 13 letters. Keiko mailed exactly 20 letters.",
+    "conflict": "Keiko mailed exactly 12 letters. Keiko translated at least 13 letters.",
+    "missing": "Keiko translated more than 10 letters. Keiko mailed exactly 12 letters."
+  },
+  {
+    "id": "l12",
+    "skill": "verb",
+    "claim": "Lumen donated between 50 and 60 blankets, inclusive.",
+    "support": "Lumen donated at least 50 blankets. Lumen donated fewer than 61 blankets.",
+    "conflict": "Lumen donated more than 60 blankets. Lumen purchased exactly 55 blankets.",
+    "missing": "Lumen purchased exactly 55 blankets. Lumen donated at least 50 blankets."
+  },
+  {
+    "id": "l13",
+    "skill": "bound",
+    "claim": "Maren sewed exactly 27 cushions.",
+    "support": "Maren sewed more than 26 cushions. Maren sewed at most 27 cushions.",
+    "conflict": "Maren sewed at least 28 cushions. Maren sewed fewer than 36 cushions.",
+    "missing": "Maren sewed at least 26 cushions. Maren sewed fewer than 29 cushions."
+  },
+  {
+    "id": "l14",
+    "skill": "bound",
+    "claim": "Nico baked between 48 and 56 rolls, inclusive.",
+    "support": "Nico baked at least 48 rolls. Nico baked fewer than 57 rolls.",
+    "conflict": "Nico baked more than 40 rolls. Nico baked fewer than 48 rolls.",
+    "missing": "Nico baked more than 46 rolls. Nico baked at most 56 rolls."
+  },
+  {
+    "id": "l15",
+    "skill": "bound",
+    "claim": "Opal sold more than 93 lamps.",
+    "support": "Opal sold between 94 and 101 lamps, inclusive.",
+    "conflict": "Opal sold between 86 and 93 lamps, inclusive.",
+    "missing": "Opal sold between 93 and 101 lamps, inclusive."
+  },
+  {
+    "id": "l16",
+    "skill": "bound",
+    "claim": "Pietro carved at least 14 figures.",
+    "support": "Pietro carved more than 13 figures. Pietro carved at most 25 figures.",
+    "conflict": "Pietro carved at least 9 figures. Pietro carved fewer than 14 figures.",
+    "missing": "Pietro carved at least 9 figures. Pietro carved at most 14 figures."
+  },
+  {
+    "id": "l17",
+    "skill": "bound",
+    "claim": "Quinn collected fewer than 63 shells.",
+    "support": "Quinn collected more than 50 shells. Quinn collected at most 62 shells.",
+    "conflict": "Quinn collected more than 62 shells. Quinn collected fewer than 78 shells.",
+    "missing": "Quinn collected at least 62 shells. Quinn collected fewer than 78 shells."
+  },
+  {
+    "id": "l18",
+    "skill": "bound",
+    "claim": "Rosa folded at most 100 cranes.",
+    "support": "Rosa folded exactly 100 cranes.",
+    "conflict": "Rosa folded exactly 101 cranes.",
+    "missing": "Rosa folded at least 100 cranes."
+  },
+  {
+    "id": "l19",
+    "skill": "bound",
+    "claim": "Sable assembled exactly 35 pumps.",
+    "support": "Sable assembled at least 35 pumps. Sable assembled fewer than 36 pumps.",
+    "conflict": "Sable assembled at least 30 pumps. Sable assembled fewer than 35 pumps.",
+    "missing": "Sable assembled at least 30 pumps. Sable assembled fewer than 36 pumps."
+  },
+  {
+    "id": "l20",
+    "skill": "bound",
+    "claim": "Tomas drew between 17 and 22 portraits, inclusive.",
+    "support": "Tomas drew exactly 22 portraits.",
+    "conflict": "Tomas drew exactly 16 portraits.",
+    "missing": "Tomas drew at most 22 portraits."
+  },
+  {
+    "id": "l21",
+    "skill": "bound",
+    "claim": "Uma planted at least 80 tulips.",
+    "support": "Uma planted between 80 and 89 tulips, inclusive.",
+    "conflict": "Uma planted between 72 and 79 tulips, inclusive.",
+    "missing": "Uma planted between 79 and 89 tulips, inclusive."
+  },
+  {
+    "id": "l22",
+    "skill": "bound",
+    "claim": "Vega issued more than 250 passes.",
+    "support": "Vega issued at least 251 passes. Vega issued fewer than 265 passes.",
+    "conflict": "Vega issued at most 250 passes. Vega issued more than 235 passes.",
+    "missing": "Vega issued at most 251 passes. Vega issued more than 235 passes."
+  },
+  {
+    "id": "l23",
+    "skill": "bound",
+    "claim": "Willa labeled fewer than 15 jars.",
+    "support": "Willa labeled exactly 14 jars.",
+    "conflict": "Willa labeled exactly 15 jars.",
+    "missing": "Willa labeled at most 15 jars."
+  },
+  {
+    "id": "l24",
+    "skill": "bound",
+    "claim": "Xavier washed at most 46 plates.",
+    "support": "Xavier washed more than 40 plates. Xavier washed fewer than 47 plates.",
+    "conflict": "Xavier washed more than 46 plates. Xavier washed fewer than 53 plates.",
+    "missing": "Xavier washed more than 40 plates. Xavier washed fewer than 53 plates."
+  },
+  {
+    "id": "l25",
+    "skill": "distractor",
+    "claim": "Yara scored exactly 21 points.",
+    "support": "Yara scored at least 21 points. Zoe scored exactly 22 points. Yara scored at most 21 points.",
+    "conflict": "Zoe scored exactly 21 points. Yara scored exactly 22 points.",
+    "missing": "Yara scored at most 22 points. Zoe scored exactly 21 points."
+  },
+  {
+    "id": "l26",
+    "skill": "distractor",
+    "claim": "Atlas ordered at least 36 monitors.",
+    "support": "Atlas ordered exactly 36 monitors. Atlas ordered fewer than 36 keyboards.",
+    "conflict": "Atlas ordered fewer than 36 monitors. Atlas ordered exactly 36 keyboards.",
+    "missing": "Atlas ordered at most 36 monitors. Atlas ordered exactly 36 keyboards."
+  },
+  {
+    "id": "l27",
+    "skill": "distractor",
+    "claim": "Bianca polished fewer than 28 spoons.",
+    "support": "Bianca polished exactly 27 spoons. Carla polished exactly 28 spoons.",
+    "conflict": "Bianca polished exactly 28 spoons. Carla polished exactly 27 spoons.",
+    "missing": "Carla polished exactly 27 spoons. Bianca polished at least 27 spoons."
+  },
+  {
+    "id": "l28",
+    "skill": "distractor",
+    "claim": "Cobalt produced between 32 and 38 valves, inclusive.",
+    "support": "Cobalt produced exactly 32 valves. Cobalt produced exactly 39 gears.",
+    "conflict": "Cobalt produced exactly 39 valves. Cobalt produced exactly 32 gears.",
+    "missing": "Cobalt produced at least 32 valves. Cobalt produced exactly 38 gears."
+  },
+  {
+    "id": "l29",
+    "skill": "distractor",
+    "claim": "Dev counted more than 55 bicycles.",
+    "support": "Dev counted at least 56 bicycles. Ivo counted at most 55 bicycles.",
+    "conflict": "Ivo counted at least 56 bicycles. Dev counted at most 55 bicycles.",
+    "missing": "Dev counted at least 55 bicycles. Ivo counted more than 55 bicycles."
+  },
+  {
+    "id": "l30",
+    "skill": "distractor",
+    "claim": "Elena checked at most 17 passports.",
+    "support": "Elena checked exactly 17 passports. Elena checked more than 17 permits.",
+    "conflict": "Elena checked exactly 17 permits. Elena checked more than 17 passports.",
+    "missing": "Elena checked at least 17 passports. Elena checked exactly 17 permits."
+  },
+  {
+    "id": "l31",
+    "skill": "distractor",
+    "claim": "Fiona recorded exactly 33 songs.",
+    "support": "Fiona recorded more than 32 songs. Fiona recorded fewer than 34 songs. Hugo recorded exactly 31 songs.",
+    "conflict": "Fiona recorded at most 32 songs. Hugo recorded exactly 33 songs.",
+    "missing": "Hugo recorded exactly 33 songs. Fiona recorded fewer than 35 songs."
+  },
+  {
+    "id": "l32",
+    "skill": "distractor",
+    "claim": "Granite exported between 70 and 85 engines, inclusive.",
+    "support": "Granite exported at least 70 engines. Granite exported at most 85 engines. Granite exported exactly 86 turbines.",
+    "conflict": "Granite exported fewer than 70 engines. Granite exported exactly 85 turbines.",
+    "missing": "Granite exported at most 85 engines. Granite exported exactly 70 turbines."
+  },
+  {
+    "id": "l33",
+    "skill": "distractor",
+    "claim": "Hana mailed at least 58 cards.",
+    "support": "Hana mailed exactly 60 cards. Lucia mailed exactly 57 cards.",
+    "conflict": "Hana mailed exactly 57 cards. Lucia mailed exactly 60 cards.",
+    "missing": "Lucia mailed exactly 60 cards. Hana mailed more than 56 cards."
+  },
+  {
+    "id": "l34",
+    "skill": "distractor",
+    "claim": "Iris picked fewer than 91 apples.",
+    "support": "Iris picked at most 90 apples. Iris picked exactly 91 pears.",
+    "conflict": "Iris picked at least 91 apples. Iris picked at most 90 pears.",
+    "missing": "Iris picked at most 90 pears. Iris picked at least 90 apples."
+  },
+  {
+    "id": "l35",
+    "skill": "distractor",
+    "claim": "Jonah donated more than 11 coats.",
+    "support": "Jonah donated between 12 and 16 coats, inclusive. Naomi donated exactly 11 coats.",
+    "conflict": "Jonah donated exactly 11 coats. Naomi donated between 12 and 16 coats, inclusive.",
+    "missing": "Jonah donated between 10 and 16 coats, inclusive. Naomi donated exactly 11 coats."
+  },
+  {
+    "id": "l36",
+    "skill": "distractor",
+    "claim": "Kestrel purchased at most 64 desks.",
+    "support": "Kestrel purchased fewer than 65 desks. Kestrel purchased exactly 65 cabinets.",
+    "conflict": "Kestrel purchased exactly 65 desks. Kestrel purchased fewer than 65 cabinets.",
+    "missing": "Kestrel purchased at least 64 desks. Kestrel purchased exactly 65 cabinets."
+  }
+]
