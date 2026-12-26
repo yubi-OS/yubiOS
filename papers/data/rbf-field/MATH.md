@@ -1,6 +1,6 @@
 # SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q54
 
-[Q54 · Missing evidence and two-way transport](#q54) · [DATAFLOW](DATAFLOW.md#q54) · [Results](q54/results.json) · [Codec](q54/transport.json)
+[Q54 · Missing evidence and two-way transport](#q54) · [DATAFLOW](DATAFLOW.md#q54) · [Results](q54/results.json) · [Codec](q54/transport.json) · [Decoder feedback](#q54-feedback)
 
 [Q53 · Passage inference and generalization](#q53) · [DATAFLOW](DATAFLOW.md#q53) · [Results](q53/results.json) · [Fresh evaluation](q53/followup-results.json)
 
@@ -3115,3 +3115,58 @@ q_i=\mathrm{round}(32767x_i/a),\qquad
 ```
 
 The bound precedes final float32 rounding. A zero vector is encoded separately by zero peak and coefficients. Mean cosine was 0.9999999976 across 677 records. Zero observed decision changes is an empirical result on 324 pairs. The [transport audit](q54/transport.json) also separates the legacy RBF1 float, reversible grid and lossy task modes.
+
+<a id="q54-feedback"></a>
+
+### Q54 feedback · Exact recovery and semantic retention
+
+For a bare vector $x=E(t)$, form an ordered list $C(x)$ of the greedy caption followed by distinct width-eight beam captions. Define
+
+```math
+s_x(c)=\frac{x^\top E(c)}{\lVert x\rVert_2\lVert E(c)\rVert_2},
+\qquad
+\hat t(x)=\underset{c\in C(x)}{\mathrm{argmax}}\ s_x(c).
+```
+
+Use the first maximum. Since greedy remains eligible, the selected cosine cannot decrease relative to greedy **on this cache**. That property follows from selection. It supplies no bound on textual or semantic error. The exact reconstruction rate has a different bound.
+
+```math
+\begin{aligned}
+A &= \Pr[t\in C(x)],\\
+R &= \Pr[\hat t(x)=t]\le A,\\
+A-R &= \Pr[t\in C(x),\ \hat t(x)\ne t].
+\end{aligned}
+```
+
+On the [frozen sample](q54/feedback.json), $R=A=52/128$ for captions. All 76 failures were missing proposals. The authored sample had zero exact selections and zero available matches in 64 trials, so conditional selection accuracy given an available exact match is undefined. For the paired audit, both source strings were available in 16/74 SICK pairs and 0/324 authored pairs. Feedback attained those two ceilings. A paraphrase may preserve meaning without matching the source verbatim.
+
+The token score measures multiset overlap after case folding and tokenization. With multiplicity $n_w$ and token count $|t|$,
+
+```math
+F_1(t,c)=\frac{2\sum_w\min\{n_w(t),n_w(c)\}}{|t|+|c|}.
+```
+
+This score is insensitive to reordering. To assess the return path, let $b_i$ be the original forced decision on pair $i$, $r_i$ the returned decision of the same frozen reader and $y_i$ the gold label. Each endpoint is decoded on its own. For indicator brackets,
+
+```math
+\begin{aligned}
+P(r)&=\frac{1}{N}\sum_i [r_i=b_i],\\
+G(r)&=\frac{1}{N}\sum_i [r_i=y_i],\\
+N\bigl(G(r)-G(b)\bigr)
+&=\sum_i[b_i\ne y_i,\ r_i=y_i]
+-\sum_i[b_i=y_i,\ r_i\ne y_i].
+\end{aligned}
+```
+
+Preserving an incorrect decision increases the agreement count without increasing correctness. On the authored panel, the change from the original reader to feedback was $57-93=-36$ correct decisions. Comparing feedback to **greedy** instead gives $41-42=-1$. On SICK those comparisons give $3-7=-4$ and $5-3=2$ respectively.
+
+#### Paired uncertainty
+
+Connect pairs that share a source string in either position and resample whole connected components with replacement, separately by panel. Each bootstrap estimate divides the sum of the sampled changes by the number of sampled pairs. With 10,000 draws, seed 5403, the 2.5th and 97.5th percentiles give the following descriptive intervals in percentage points.
+
+| Feedback minus greedy | SICK, 37 components | Authored, 108 components |
+| --- | ---: | ---: |
+| Original decision agreement | +5.41 [−2.41, +12.99] | +1.54 [−4.94, +8.33] |
+| Gold accuracy | +2.70 [−5.63, +10.53] | −0.31 [−5.25, +4.64] |
+
+All four intervals include zero. These estimates account for shared endpoints within each panel. They do not measure uncertainty from retraining, author selection or changes in the embedding service. On the 108 distinct SICK endpoints, 90 feedback outputs reached cosine at least 0.90 and 45 of those were textually inexact. On 432 authored endpoints mean cosine rose from 0.5078 to 0.5514 with no exact reconstruction. The [decision rows](q54/decision-rows.json) and [confusion matrices](q54/judgments.json) retain the distinctions between an available string, a stable judgment and a correct answer. [Data flow and replay](DATAFLOW.md#q54-feedback)

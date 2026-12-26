@@ -1,0 +1,9 @@
+Ran 11 tests in 0.082s
+OK
+Matched fit.json
+Matched feedback.json
+Independent recount matched 192 selections.
+Matched return-seal.json
+Matched judgments.json
+Matched decision-rows.json
+Offline replay complete. All decisions matched.

@@ -1,6 +1,6 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
-[Q54 · Missing evidence and two-way transport](#q54) · [MATH](MATH.md#q54) · [Results](q54/results.json) · [Codec](q54/transport.json)
+[Q54 · Missing evidence and two-way transport](#q54) · [MATH](MATH.md#q54) · [Results](q54/results.json) · [Codec](q54/transport.json) · [Decoder feedback](#q54-feedback)
 
 [Q53 · Passage inference and generalization](#q53) · [MATH](MATH.md#q53) · [Results](q53/results.json) · [Fresh evaluation](q53/followup-results.json)
 
@@ -2076,7 +2076,7 @@ python tools/rbf-field/q53_replay.py ssm-q53-replay.zip
 
 ## Q54 · Missing evidence, contradiction and two-way transport
 
-**Checkpoint.** The learned reader improved on the pooled test and missed the adoption thresholds on both panels. Use the source-preserving path for faithful readback. Generated prose remains unverified.
+**Scope.** The learned reader improved on the pooled test and missed the adoption thresholds on both panels. Use the source-preserving path for faithful readback. Generated prose remains unverified.
 
 ### Evidence and recognition
 
@@ -2109,11 +2109,63 @@ The follow-up keys counts by subject, verb and counted object. An upper bound of
 
 Two CPU training runs yielded identical decoder outputs. The first 128 generated captions averaged 0.9185 cosine against the original vectors, versus 0.4380 under rotation. Even at cosine at least 0.9, 75 outputs differed from the source. A checksum checks bytes. It cannot establish that a supplied vector came from a supplied text.
 
-The source-preserving CLI is in [ssm_codec.py](../../../tools/rbf-field/ssm_codec.py). [ssm_pair.py](../../../tools/rbf-field/ssm_pair.py) stores both inputs and their sentence windows for offline inference. Live embedding is opt-in. Model weights and raw vectors are outside this PR. The [feedback experiment](q54/return-plan.json) has draft candidate generation and scoring code. It was interrupted before the candidate re-embedding audit completed. There is no feedback score.
+The source-preserving CLI is in [ssm_codec.py](../../../tools/rbf-field/ssm_codec.py). [ssm_pair.py](../../../tools/rbf-field/ssm_pair.py) stores both inputs and their sentence windows for offline inference. Live embedding is opt-in. Model weights and raw vectors are outside this PR. The [completed feedback experiment](#q54-feedback) extends this greedy baseline with a second encoding pass.
 
 [Transport](q54/transport.json) · [Decoder](q54/decoder-results.json) · [Re-embedding](q54/return.json) · [30 targeted tests](q54/tests.txt)
 
 ```bash
 PYTHONPATH=tools/rbf-field python -m unittest test_q54 test_ssm_codec test_q54_decoder
 python tools/rbf-field/q54_view.py
+```
+
+<a id="q54-feedback"></a>
+
+### Q54 feedback · Can re-embedding recover the source and its judgment?
+
+**Result.** Feedback recovered 28 more exact SICK captions than greedy decoding. It found every exact match available in the frozen candidate lists. The decoder offered no exact matches for the authored prose. Neither panel established a reliable improvement in semantic judgment.
+
+#### From one vector to candidate text
+
+1. Feed one bare 1,024-coordinate vector to the frozen decoder. Keep the greedy string and up to eight beam hypotheses. Completed sequences retain their cumulative log probability, with no length adjustment.
+2. Remove duplicate strings within each list, preserving greedy first. Re-embed generated strings with Cloudflare BGE-M3 CLS and choose maximum cosine to that vector. The picker receives no original text, class, paired sentence or reference bank.
+3. Decode passage and claim independently. Freeze the two selected strings before evaluating the pair. Reuse identical generated embeddings across methods and re-embed any missing sentence windows. Rerun the original reader on the generated text and its vectors.
+4. Measure agreement with the source decision and correctness against the reference label separately. The reader can preserve a mistake or accidentally recover a label after the meaning has changed.
+
+The [frozen text study](q54/return-plan.json) used SICK hash ranks 129–256 and the first 64 authored texts by SHA-256. These are previously evaluated decoder test examples. The 128 captions are disjoint from the first 128 live returns above. There were 1,580 list entries and 1,575 unique generated strings in ten completed embedding batches. An independent scorer reproduced [all 192 selections](q54/feedback-check.json).
+
+| Text panel | Greedy exact | Beam first exact | Feedback exact | Exact match offered | Token F1, greedy → feedback |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| SICK captions | 24/128 | 28/128 | 52/128 | 52/128 | 81.13% → 87.88% |
+| Authored prose | 0/64 | 0/64 | 0/64 | 0/64 | 19.69% → 20.17% |
+
+Feedback lost none of the 24 exact greedy captions. Presence of an explicit negation cue changed in 3 captions versus 4 with greedy decoding and 5 with beam first. Cue presence cannot establish polarity or scope. [Reconstruction results](q54/feedback.json)
+
+#### Did both endpoints keep their meaning?
+
+The [separate paired test](q54/judgment-plan.json) includes all 74 SICK test pairs whose **two** endpoints were held out from decoder training and trial, plus the original 324 authored pairs. They contain 108 and 432 distinct source strings, respectively. These panels overlap the text study and must not be added to it. Another 3,858 generated strings and windows brought the full shared cache to 5,433. The [return manifest](q54/return-seal.json) pins the proposals, selections and vector batches.
+
+Use Q53 hybrid on SICK and Q54 contrast on authored pairs, with forced three-way decisions throughout and no symbolic overrides. The unchanged source readers scored 66/74 and 145/324 respectively. The table counts matches to those readers and to the independently supplied labels.
+
+| Panel and measure | Greedy | Beam first | Feedback |
+| --- | ---: | ---: | ---: |
+| SICK, both sentences exact | 5/74 | 6/74 | 16/74 |
+| SICK, original decision retained | 60/74 | 63/74 | 64/74 |
+| SICK, correct label | 60/74 | 63/74 | 62/74 |
+| Authored, both texts exact | 0/324 | 0/324 | 0/324 |
+| Authored, original decision retained | 108/324 | 111/324 | 113/324 |
+| Authored, correct label | 110/324 | 120/324 | 109/324 |
+
+On SICK, feedback broke 7 originally correct decisions and corrected 3 errors. It recovered 5 of the 7 contradiction labels, versus 2 with greedy decoding. That small subset is descriptive. On authored pairs it broke 93 originally correct decisions and corrected 57 errors. Of the 113 preserved decisions, 61 were already wrong. Feedback recovered 28/108 contradictions and 62/108 unknowns, versus 33 and 58 for greedy. The original reader recovered 44 and 47.
+
+**Decision.** Keep feedback as an optional caption proposal. Preserve the source frame for evidence and verification. On the authored panel the immediate obstacle is candidate generation. Rescoring this same list cannot recover an absent sentence. A useful next test would change generation while holding the selector and both readers fixed, with fresh checks for lost roles, negation and quantities.
+
+[Judgments and uncertainty](q54/judgments.json) · [398 decision rows](q54/decision-rows.json) · [Mathematics](MATH.md#q54-feedback) · [140 passing tests](q54/feedback-tests.txt) · [Offline replay](../../../tools/rbf-field/q54_feedback_replay.py)
+
+The private replay contains the cached inputs and weights. The CLI lists candidate strings offline. Add `--cloudflare` to submit generated candidates for live scoring. Live embeddings can vary. The candidate selection always carries `verified: false`.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+export PYTHONPATH=tools/rbf-field
+python -m unittest test_q54_feedback test_q54_judgments
+python tools/rbf-field/q54_feedback_replay.py work53 work54
 ```
