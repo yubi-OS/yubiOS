@@ -2631,7 +2631,7 @@ The one-form sparse run had 107 distinct verified directions. All were also veri
 
 ### A threshold can repair a collapse only when the scores are ordered
 
-Use arbitrary candidate slots $+$ and $-$ for a fixed unordered event. Let $m$ be the score for the first slot minus the score for the second. The subscripts below refer to the true slot of each probe. Holding opening, voice and the order of the two names fixed, assign the action first to one person and then to the other. This changes which of “former” and “latter” names the actor. Only the evaluator and historical training code may join these two probes.
+Use arbitrary candidate slots $`+`$ and $`-`$ for a fixed unordered event. Let $`m`$ be the score for the first slot minus the score for the second. The subscripts below refer to the true slot of each probe. Holding opening, voice and the order of the two names fixed, assign the action first to one person and then to the other. This changes which of “former” and “latter” names the actor. Only the evaluator and historical training code may join these two probes.
 
 ```math
 \begin{aligned}
@@ -2640,13 +2640,13 @@ m_+&=B+S,&m_-&=B-S.
 \end{aligned}
 ```
 
-A shared preference for a candidate slot contributes to $B$. A positive $S$ means the decision scores rank the two observations in the right order. It can include grammatical effects specific to the intervention. Pairing by the actor's position instead changes the order of the names and yields a different decomposition on the very same rows.
+A shared preference for a candidate slot contributes to $`B`$. A positive $`S`$ means the decision scores rank the two observations in the right order. It can include grammatical effects specific to the intervention. Pairing by the actor's position instead changes the order of the names and yields a different decomposition on the very same rows.
 
-Subtracting the same $b$ from both margins succeeds on both exactly when $S>|B-b|+\epsilon$, conditional on correct event retrieval. Here $\epsilon=10^{-10}$ and ties abstain. For $S\leq0$ no common translation can repair both. Observing one margin alone cannot distinguish $B+t$ and $S-t$ from $B$ and $S$ on a positive row. The estimate is a prediction under a reference distribution. It cannot identify an unrestricted offset.
+Subtracting the same $`b`$ from both margins succeeds on both exactly when $`S>|B-b|+\epsilon`$, conditional on correct event retrieval. Here $`\epsilon=10^{-10}`$ and ties abstain. For $`S\leq0`$ no common translation can repair both. Observing one margin alone cannot distinguish $`B+t`$ and $`S-t`$ from $`B`$ and $`S`$ on a positive row. The estimate is a prediction under a reference distribution. It cannot identify an unrestricted offset.
 
 ### Distinguish a shared translation from changing the direction signal
 
-At inference, apply $m'(x)=m(x)-\hat b(x,R)$ once. Two independent calls may predict different offsets. The exact accounting is
+At inference, apply $`m'(x)=m(x)-\hat b(x,R)`$ once. Two independent calls may predict different offsets. The exact accounting is
 
 ```math
 \begin{aligned}
@@ -2656,13 +2656,13 @@ S'&=S-(\hat b_+-\hat b_-)/2,\\
 \end{aligned}
 ```
 
-Reducing the mean square of $B'$ is insufficient. For example, setting $\hat b=m$ erases both quantities. The evaluator checks the strict identity on every eligible pair and recombines $(B',S)$ and $(B,S')$ separately. These hybrids require the opposite probe and cannot be deployed. Their hit changes need not add because thresholding is nonlinear.
+Reducing the mean square of $`B'`$ is insufficient. For example, setting $`\hat b=m`$ erases both quantities. The evaluator checks the strict identity on every eligible pair and recombines $`(B',S)`$ and $`(B,S')`$ separately. These hybrids require the opposite probe and cannot be deployed. Their hit changes need not add because thresholding is nonlinear.
 
 ### What each call can use
 
-The [scorer](../../../tools/rbf-field/q51_model.py) first retrieves the event by maximum similarity over four neutral keys. For each role the proposal picks its own most similar key across eight variants. Its margin is $x^\top d$ for the difference $d$ between the winning endpoints, averaging tied endpoints within numerical tolerance. Different observations can select different endpoints. For the corrected receiver $d$ always compares two passive keys. The default receiver maximizes over both voices. Include the passive-only arm to separate the voice restriction from the offset.
+The [scorer](../../../tools/rbf-field/q51_model.py) first retrieves the event by maximum similarity over four neutral keys. For each role the proposal picks its own most similar key across eight variants. Its margin is $`x^\top d`$ for the difference $`d`$ between the winning endpoints, averaging tied endpoints within numerical tolerance. Different observations can select different endpoints. For the corrected receiver $`d`$ always compares two passive keys. The default receiver maximizes over both voices. Include the passive-only arm to separate the voice restriction from the offset.
 
-The midpoint of two unit scoring keys gives a zero offset on their own contrast since $(k_++k_-)^\top(k_+-k_-)=0$. Instead form eight context centers from references with the same wording style, voice and name order but opposite semantic roles. Reverse the actor-position index on the second slot to align name order. For center $c_j$, define $h_j=c_j^\top d$. The selected proposal uses
+The midpoint of two unit scoring keys gives a zero offset on their own contrast since $`(k_++k_-)^\top(k_+-k_-)=0`$. Instead form eight context centers from references with the same wording style, voice and name order but opposite semantic roles. Reverse the actor-position index on the second slot to align name order. For center $`c_j`$, define $`h_j=c_j^\top d`$. The selected proposal uses
 
 ```math
 \begin{aligned}
@@ -2674,27 +2674,29 @@ f_t &= \sum_j w_j h_{j\mathbin{\oplus}t},
 \end{aligned}
 ```
 
-The index masks select the current context or toggle order, voice or wording. Other regressors project the Q43 sentence mean, Schema.org reference mean, repeated-name mean and neutral mean onto $d$. This removes the direct margin from context selection for nondegenerate fixed $d$. Winning endpoints can still depend on the observation. Swapping slots negates $d$ and all signed regressors while merely permuting the context weights. This is why the score can change sign even when the projective axis and energy stay fixed.
+The index masks select the current context or toggle order, voice or wording. Other regressors project the Q43 sentence mean, Schema.org reference mean, repeated-name mean and neutral mean onto $`d`$. This removes the direct margin from context selection for nondegenerate fixed $`d`$. Winning endpoints can still depend on the observation. Swapping slots negates $`d`$ and all signed regressors while merely permuting the context weights. This is why the score can change sign even when the projective axis and energy stay fixed.
 
-The receiver uses unprojected context weights, additional former/latter, active and pooled-order reference projections, and one joint voice-and-style toggle. Its local estimate shrinks toward the historical sentence estimate using $\rho=\min(1,\max(0,2(\max_j w_j-1/8)))$. This is a concentration heuristic. It has no probability calibration guarantee.
+The receiver uses unprojected context weights, additional former/latter, active and pooled-order reference projections, and one joint voice-and-style toggle. Its local estimate shrinks toward the historical sentence estimate using $`\rho=\min(1,\max(0,2(\max_j w_j-1/8)))`$. This is a concentration heuristic. It has no probability calibration guarantee.
 
 ### Historical fitting and selection
 
-Within each training fold of [the two earlier validations](DATAFLOW.md#coverage), fit separate regressions for proposal and passive return. Each member uses only its own features $f$. For paired feature difference $\Delta f_i=f_{i+}-f_{i-}$ and stacked design $X$, the objective is
+Within each training fold of [the two earlier validations](DATAFLOW.md#coverage), fit separate regressions for proposal and passive return. Each member uses only its own features $`f`$. For paired feature difference $`\Delta f_i=f_{i+}-f_{i-}`$ and stacked design $`X`$, the objective is
 
 ```math
-\sum_i\sum_{a\in\{+,-\}}(f_{ia}^{\top}\theta-B_i)^2
-+2\sum_i(\Delta f_i^\top\theta)^2
-+\left(0.01\,\frac{\mathrm{tr}(X^\top X)}{p}+10^{-16}\right)\|\theta\|^2 .
+\begin{aligned}
+&\sum_i\sum_{a\in\{+,-\}}(f_{ia}^{\top}\theta-B_i)^2\\
+&\quad +2\sum_i(\Delta f_i^\top\theta)^2\\
+&\quad +\left(0.01\,\frac{\mathrm{tr}(X^\top X)}{p}+10^{-16}\right)\|\theta\|^2 .
+\end{aligned}
 ```
 
-Here $p$ is the number of features. The penalty targets variation between the two predicted offsets. An ablation drops it. Both stages have equal numbers of pairs per family within stage. Selection maximized held-out sparse delivery among corrections losing at most one percentage point of positive contrast in each stage, with orientation and smaller feature sets as tie breakers. The selected combination yielded 213 versus 194 deliveries and **337 versus 339** correct proposals in historical folds. The prespecified fresh orientation gate guards against promoting a delivery gain driven by selection.
+Here $`p`$ is the number of features. The penalty targets variation between the two predicted offsets. An ablation drops it. Both stages have equal numbers of pairs per family within stage. Selection maximized held-out sparse delivery among corrections losing at most one percentage point of positive contrast in each stage, with orientation and smaller feature sets as tie breakers. The selected combination yielded 213 versus 194 deliveries and **337 versus 339** correct proposals in historical folds. The prespecified fresh orientation gate guards against promoting a delivery gain driven by selection.
 
-For the occupancy comparison use the difference of within-event log-sums of exponentiated factorial similarities divided by 32. Fit its offset again. With event mass $p_e$, assign the selected event $p_e\,\mathrm{sigmoid}(32m')$ and its complement within $p_e$. Keep all other events fixed. An empty event stays empty.
+For the occupancy comparison use the difference of within-event log-sums of exponentiated factorial similarities divided by 32. Fit its offset again. With event mass $`p_e`$, assign the selected event $`p_e\,\mathrm{sigmoid}(32m')`$ and its complement within $`p_e`$. Keep all other events fixed. An empty event stays empty.
 
 ### A related class-geometry identity
 
-For class $i$, average unit reference rows to obtain $\mu_i=r_i k_i$ where $k_i$ is the unit centroid. With scoring contrast $k_i-k_j$, the half-sum and half-difference of the two reference class mean scores are
+For class $`i`$, average unit reference rows to obtain $`\mu_i=r_i k_i`$ where $`k_i`$ is the unit centroid. With scoring contrast $`k_i-k_j`$, the half-sum and half-difference of the two reference class mean scores are
 
 ```math
 \begin{aligned}
@@ -2703,7 +2705,7 @@ S^R_{ij}&=(r_i+r_j)(1-k_i^\top k_j)/2 .
 \end{aligned}
 ```
 
-These follow by expanding two inner products. Unequal mean lengths predict a shared score displacement on references. They can also reflect sample size and class heterogeneity. For a complete graph with equal edge weights, fitting $\phi_i-\phi_j$ to the antisymmetric offsets under $\sum_i\phi_i=0$ gives $\phi_i=C^{-1}\sum_j B^R_{ij}$ by the normal equations. Subtract $\phi_i$ from each class score before taking the maximum. Arbitrary pair offsets need not sum to zero around cycles.
+These follow by expanding two inner products. Unequal mean lengths predict a shared score displacement on references. They can also reflect sample size and class heterogeneity. For a complete graph with equal edge weights, fitting $`\phi_i-\phi_j`$ to the antisymmetric offsets under $`\sum_i\phi_i=0`$ gives $`\phi_i=C^{-1}\sum_j B^R_{ij}`$ by the normal equations. Subtract $`\phi_i`$ from each class score before taking the maximum. Arbitrary pair offsets need not sum to zero around cycles.
 
 On [O*NET](q51/ontology.json), global mean subtraction reduced pair-offset RMSE from 0.03690 to 0.03064 and raised macro recall from 55.80% to 57.26%, yet it repaired 16 titles and damaged 40. The coherent length correction repaired one and damaged four. Class-pair bias, class balance and total correct decisions answer different questions. None of the class probes supplies role supervision.
 
@@ -2711,7 +2713,7 @@ On [O*NET](q51/ontology.json), global mean subtraction reduced pair-offset RMSE 
 
 The [paired audit](q51/results.json) covers all eight forms of each supported direction, independent of the one-form purchase experiment. Each pairing uses the same 10,992 statements. The sign and bias columns condition on both unordered events being retrieved correctly. Invalid event pairs cannot count as complete. Bias RMSE is the square root of the mean of the squared pair midpoints.
 
-| Pairing and score | Both events correct | Positive $S$ | Both roles correct | Same answer | Full swap | Bias RMSE × 1,000 |
+| Pairing and score | Both events correct | Positive $`S`$ | Both roles correct | Same answer | Full swap | Bias RMSE × 1,000 |
 |---|---:|---:|---:|---:|---:|---:|
 | Fixed roster, nearest | 5,494 | 3,966 | 884 | 4,449 | 161 | 1.4146 |
 | Fixed roster, corrected | 5,494 | 3,911 | 871 | 4,440 | 183 | 1.4053 |
@@ -2721,11 +2723,11 @@ The [paired audit](q51/results.json) covers all eight forms of each supported di
 | Passive returns, passive keys | 687 | 687 | 584 | 103 | 0 | 6.7828 |
 | Passive returns, passive keys and correction | 687 | 687 | 617 | 70 | 0 | 6.0180 |
 
-On fixed rosters the proposed correction lost 97 positive contrasts and gained 42, a net −55 [−81, −29]. The lower bound was −1.47 percentage points over all 5,496 scheduled pairs, below the −1 point safeguard. The paired change in the sum of squared biases was $-1.44\times10^{-4}$ with a 95% interval from $-3.54\times10^{-4}$ to $6.01\times10^{-5}$. The unpenalized fit reduced bias RMSE further to 1.2487 in the table's units but retained only 3,817 positive contrasts. Even the single-form Brier score at fixed inverse temperature 32 moved from 0.249031 to 0.249068, counting wrong events as unit loss.
+On fixed rosters the proposed correction lost 97 positive contrasts and gained 42, a net −55 [−81, −29]. The lower bound was −1.47 percentage points over all 5,496 scheduled pairs, below the −1 point safeguard. The paired change in the sum of squared biases was $`-1.44\times10^{-4}`$ with a 95% interval from $`-3.54\times10^{-4}`$ to $`6.01\times10^{-5}`$. The unpenalized fit reduced bias RMSE further to 1.2487 in the table's units but retained only 3,817 positive contrasts. Even the single-form Brier score at fixed inverse temperature 32 moved from 0.249031 to 0.249068, counting wrong events as unit loss.
 
 The [diagnostic substitution](q51/cross.json) isolates what happened to the two coordinates. In the proposal row, both events were correctly retrieved for 5,494 pairs. At return, all 687 were. The passive comparison holds the key voice fixed.
 
-| Correct calls | Original $(B,S)$ | Common part only $(B',S)$ | Separation only $(B,S')$ | Joint $(B',S')$ |
+| Correct calls | Original $`(B,S)`$ | Common part only $`(B',S)`$ | Separation only $`(B,S')`$ | Joint $`(B',S')`$ |
 |---|---:|---:|---:|---:|
 | Proposal on valid pairs | 6,217 | 6,196 | 6,197 | 6,182 |
 | Passive return | 1,271 | 1,304 | 1,271 | 1,304 |
@@ -2749,57 +2751,62 @@ Q51 used a different winning key for each role and sometimes a different contras
 For the subject fit, pair historical observations at fixed names in order, predicate, opening and voice. Put the first-name subject first in each pair. For the voice fit, keep the subject position fixed instead and put the active clause first. These are supervised contrasts constructed on Q51 history alone. For either fit, write
 
 ```math
-c_i=\frac{x_{i+}+x_{i-}}2,\qquad
-d_i=\frac{x_{i+}-x_{i-}}2,\qquad
-\mu=\frac1n\sum_i c_i,\qquad d=\frac1n\sum_i d_i .
+\begin{aligned}
+c_i&=\frac{x_{i+}+x_{i-}}2,& d_i&=\frac{x_{i+}-x_{i-}}2,\\
+\mu&=\frac1n\sum_i c_i,& d&=\frac1n\sum_i d_i .
+\end{aligned}
 ```
 
-The direct score uses $w_0=d/(d^\top d)$ when $d\ne0$. A linear correction $b^\top(x-\mu)$ leaves mean historical half-contrast unchanged if $b^\top d=0$. Set $w=w_0-b$. The new [fit](../../../tools/rbf-field/q51b_train.py) minimizes the sum of squared midpoint offsets and squared deviations of individual half-contrasts from one, with a ridge penalty.
+The direct score uses $`w_0=d/(d^\top d)`$ when $`d\ne0`$. A linear correction $`b^\top(x-\mu)`$ leaves mean historical half-contrast unchanged if $`b^\top d=0`$. Set $`w=w_0-b`$. The new [fit](../../../tools/rbf-field/q51b_train.py) minimizes the sum of squared midpoint offsets and squared deviations of individual half-contrasts from one, with a ridge penalty.
 
 ```math
-C=\sum_i (c_i-\mu)(c_i-\mu)^\top
-  +\sum_i(d_i-d)(d_i-d)^\top + 0.01 I,
-\qquad
+\begin{gathered}
+C=\sum_i (c_i-\mu)(c_i-\mu)^\top +\sum_i(d_i-d)(d_i-d)^\top + 0.01 I,\\
 \min_{w^\top d=1} w^\top C w .
+\end{gathered}
 ```
 
-Stationarity gives $Cw=\lambda d$. Positive definiteness and the constraint determine the solution uniquely.
+Stationarity gives $`Cw=\lambda d`$. Positive definiteness and the constraint determine the solution uniquely.
 
 ```math
-\boxed{w=\frac{C^{-1}d}{d^\top C^{-1}d}},
-\qquad
-\widehat B(x)=(w_0-w)^\top(x-\mu),
-\qquad
+\begin{gathered}
+\boxed{w=\frac{C^{-1}d}{d^\top C^{-1}d}},\\
+\widehat B(x)=(w_0-w)^\top(x-\mu),\\
 m'(x)=w^\top(x-\mu).
+\end{gathered}
 ```
 
-The implementation solves a linear system and guards near-zero denominators. A zero mean contrast supplies no axis and yields a zero score. The unit constraint applies to nondegenerate fits. It protects the **mean reference contrast** only. In particular the fitted direction is also the normalized ridge discriminant obtained from all centered historical rows, since their half scatter differs from $C-0.01I$ by $n dd^\top$, constant in the constrained objective. The paired construction gives the loss a bias interpretation. Accuracy alone cannot distinguish that interpretation from ordinary supervised discrimination.
+The implementation solves a linear system and guards near-zero denominators. A zero mean contrast supplies no axis and yields a zero score. The unit constraint applies to nondegenerate fits. It protects the **mean reference contrast** only. In particular the fitted direction is also the normalized ridge discriminant obtained from all centered historical rows, since their half scatter differs from $`C-0.01I`$ by $`n dd^\top`$, constant in the constrained objective. The paired construction gives the loss a bias interpretation. Accuracy alone cannot distinguish that interpretation from ordinary supervised discrimination.
 
 ### Composing one direction
 
-Retrieve the unordered event as in Q51. For each physical roster order average the four pronoun keys spanning two actors and two voices. Let $o$ be the sign of the query's similarity difference between those two averages, $v$ the corrected active-positive voice score and $t_0,t$ the direct and corrected first-subject scores.
+Retrieve the unordered event as in Q51. For each physical roster order average the four pronoun keys spanning two actors and two voices. Let $`o`$ be the sign of the query's similarity difference between those two averages, $`v`$ the corrected active-positive voice score and $`t_0,t`$ the direct and corrected first-subject scores.
 
 ```math
-m_0=o\,\mathrm{sign}(v)\,t_0,\qquad
-m_1=o\,\mathrm{sign}(v)\,t,\qquad
-m_0-m_1=o\,\mathrm{sign}(v)\,\widehat B_{\mathrm{subject}}(x).
+\begin{aligned}
+m_0&=o\,\mathrm{sign}(v)\,t_0,\\
+m_1&=o\,\mathrm{sign}(v)\,t,\\
+m_0-m_1&=o\,\mathrm{sign}(v)\,\widehat B_{\mathrm{subject}}(x).
+\end{aligned}
 ```
 
-Exchanging the two event slots flips $o$ and both margins, preserving the physical claim. Neither subject nor voice is read from text or row number at inference. Two sign errors can cancel. The saved error counts therefore use three bits, weighted 4 for roster, 2 for voice and 1 for subject. Event errors are separate. The direct comparison holds both roster and the fitted voice fixed. Comparing the entire score with factorial nearest tests a change in direction estimation, since those score units differ.
+Exchanging the two event slots flips $`o`$ and both margins, preserving the physical claim. Neither subject nor voice is read from text or row number at inference. Two sign errors can cancel. The saved error counts therefore use three bits, weighted 4 for roster, 2 for voice and 1 for subject. Event errors are separate. The direct comparison holds both roster and the fitted voice fixed. Comparing the entire score with factorial nearest tests a change in direction estimation, since those score units differ.
 
-For a held-out role pair, let $h_\pm=m_{0,\pm}-m_{1,\pm}$. The evaluator can separate the effect of the mean correction from the effect of changing the contrast.
+For a held-out role pair, let $`h_\pm=m_{0,\pm}-m_{1,\pm}`$. The evaluator can separate the effect of the mean correction from the effect of changing the contrast.
 
 ```math
-B_1=B_0-\frac{h_++h_-}{2},\qquad
-S_1=S_0-\frac{h_+-h_-}{2},\qquad
-\text{both correct}\iff S_1>|B_1|+\epsilon .
+\begin{aligned}
+B_1&=B_0-\frac{h_++h_-}{2},\\
+S_1&=S_0-\frac{h_+-h_-}{2},\\
+\text{both correct}&\iff S_1>|B_1|+\epsilon .
+\end{aligned}
 ```
 
-The last equivalence assumes both unordered events are right and uses $\epsilon=10^{-10}$ for abstention. The two corrections need not coincide, even within one roster. The following comparisons condition on both events being right and resample whole families, recomputing the valid-pair denominator each time. Opposite messages enter only the evaluation.
+The last equivalence assumes both unordered events are right and uses $`\epsilon=10^{-10}`$ for abstention. The two corrections need not coincide, even within one roster. The following comparisons condition on both events being right and resample whole families, recomputing the valid-pair denominator each time. Opposite messages enter only the evaluation.
 
 ### What the correction recovered
 
-| Fixed roster and panel | Valid pairs | Positive $S$ | Complete | Same answer | Full swap | RMS bias | Mean $S$ |
+| Fixed roster and panel | Valid pairs | Positive $`S`$ | Complete | Same answer | Full swap | RMS bias | Mean $`S`$ |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | [Primary](q51b/primary.json), direct | 5,376 | 4,424 | 1,107 | 4,048 | 221 | 3.236 | 0.646 |
 | Primary, corrected | 5,376 | 4,419 | 2,123 | 2,852 | 401 | 1.610 | 0.635 |
@@ -2808,7 +2815,7 @@ The last equivalence assumes both unordered events are right and uses $\epsilon=
 
 Mean squared bias changed by −7.878 [−9.465, −6.408] and −7.604 [−10.970, −4.765] in squared historical half-contrast units. Positive contrast changed by −0.093 [−0.428, 0.223] and −0.391 [−0.911, 0.130] percentage points, clearing the −1 point safeguard in both. The primary comparison gained 26 positive contrasts and lost 31. Replication gained 5 and lost 11. The cost of resolving same-answer pairs is visible in the increase in full swaps. In the primary run 332 of 401 swaps were active clauses, compared with 55 of 74 in replication.
 
-| Evaluator substitution on the same pairs | Direct $(B_0,S_0)$ | Offset alone $(B_1,S_0)$ | Contrast alone $(B_0,S_1)$ | Joint $(B_1,S_1)$ |
+| Evaluator substitution on the same pairs | Direct $`(B_0,S_0)`$ | Offset alone $`(B_1,S_0)`$ | Contrast alone $`(B_0,S_1)`$ | Joint $`(B_1,S_1)`$ |
 |---|---:|---:|---:|---:|
 | Primary correct calls / 10,752 | 6,262 | 7,111 | 6,231 | 7,098 |
 | Replication correct calls / 3,072 | 1,806 | 2,026 | 1,792 | 2,012 |
@@ -2833,26 +2840,28 @@ On the primary one-form rows the direct reader oriented 792, the corrected reade
 
 ### One observation and a fixed bank
 
-Write $x$ for the unit query and $e$ for the event selected by maximum similarity to four short keys. The two slots of $e$ are $+$ and $-$. Let $K_{e,+},K_{e,-}$ each contain the eight corresponding longer keys. The nearest margin is
+Write $`x`$ for the unit query and $`e`$ for the event selected by maximum similarity to four short keys. The two slots of $`e`$ are $`+`$ and $`-`$. Let $`K_{e,+},K_{e,-}`$ each contain the eight corresponding longer keys. The nearest margin is
 
 ```math
 m_N(x)=\max_{k\in K_{e,+}} x^\top k-\max_{k\in K_{e,-}} x^\top k .
 ```
 
-Within the eight former/latter keys across both roles and voices, average separately by the physical order of the two names. Let $c_+$ put the canonical first name first and $c_-$ put it second. The residual and roster contrast are
+Within the eight former/latter keys across both roles and voices, average separately by the physical order of the two names. Let $`c_+`$ put the canonical first name first and $`c_-`$ put it second. The residual and roster contrast are
 
 ```math
 z=x-\frac{c_++c_-}{2},\qquad o=x^\top(c_+-c_-).
 ```
 
-The reference centroid is available before inference. It does not require a second sentence. On historical rows fit four affine scores of $z$ for voice $v$, subject position $t$, construction $g$ and assertion $a$. With $V=1$ for passive and $L=1$ for the actor listed last, the voice and subject targets are $1-2V$ and $1-2(L\oplus V)$. In particular, passive voice reverses the correspondence between subject and actor. The first two scores use former/latter training examples. The other two use all historical training rows. Centered ridge penalties are 0.01 and 0.1 respectively, with unpenalized intercepts.
+The reference centroid is available before inference. It does not require a second sentence. On historical rows fit four affine scores of $`z`$ for voice $`v`$, subject position $`t`$, construction $`g`$ and assertion $`a`$. With $`V=1`$ for passive and $`L=1`$ for the actor listed last, the voice and subject targets are $`1-2V`$ and $`1-2(L\oplus V)`$. In particular, passive voice reverses the correspondence between subject and actor. The first two scores use former/latter training examples. The other two use all historical training rows. Centered ridge penalties are 0.01 and 0.1 respectively, with unpenalized intercepts.
 
 ```math
-u=\mathrm{sign}(o)\,\mathrm{sign}(v)\,t,\qquad
-h=(|t|, |v|, |o|, m_N\,\mathrm{sign}(u), |m_N|,g).
+\begin{aligned}
+u&=\mathrm{sign}(o)\,\mathrm{sign}(v)\,t,\\
+h&=(|t|, |v|, |o|, m_N\,\mathrm{sign}(u), |m_N|,g).
+\end{aligned}
 ```
 
-On the separate calibration families, fit a logistic prediction $p$ of the candidate sign being correct, conditional on a visible and correctly retrieved former/latter event. Standardize $h$ on those rows and minimize summed log loss plus the squared coefficient norm including the intercept. With numerical tolerance $\epsilon=10^{-10}$ the trust and switch indicators are
+On the separate calibration families, fit a logistic prediction $`p`$ of the candidate sign being correct, conditional on a visible and correctly retrieved former/latter event. Standardize $`h`$ on those rows and minimize summed log loss plus the squared coefficient norm including the intercept. With numerical tolerance $`\epsilon=10^{-10}`$ the trust and switch indicators are
 
 ```math
 \begin{aligned}
@@ -2862,19 +2871,19 @@ m_* &= (1-I)m_N+Iu.
 \end{aligned}
 ```
 
-A tied event or $|m_*|\le\epsilon$ abstains. Exchanging slot conventions negates $o,m_N,u,m_*$ and leaves $z,h,p,T,I$ unchanged. This is an equivariance check. A correct sign can still arise from two factor errors. The cosine difference and ridge output have different units. Use the sign for the switching decision. Combining their squared magnitudes into one bias estimate would be invalid.
+A tied event or $`|m_*|\le\epsilon`$ abstains. Exchanging slot conventions negates $`o,m_N,u,m_*`$ and leaves $`z,h,p,T,I`$ unchanged. This is an equivariance check. A correct sign can still arise from two factor errors. The cosine difference and ridge output have different units. Use the sign for the switching decision. Combining their squared magnitudes into one bias estimate would be invalid.
 
-Under $T=1$, use $c=p$ when $u$ and $m_*$ agree in sign and $c=1-p$ otherwise. Outside trust use $c=\sigma(\min(350|m_N|,2))$, with $\sigma$ the logistic function. Abstentions have zero confidence. If a switch occurs anywhere in the pool the experimental priority is $c\,\sigma(4a)$, descending. Otherwise retain the Q48 ranks. Each round considers one observation per proposed slot. This score ranks checks and has no guarantee of factual calibration. Proposals are single-observation functions. A purchase decision also depends on the competing proposals and budget.
+Under $`T=1`$, use $`c=p`$ when $`u`$ and $`m_*`$ agree in sign and $`c=1-p`$ otherwise. Outside trust use $`c=\sigma(\min(350|m_N|,2))`$, with $`\sigma`$ the logistic function. Abstentions have zero confidence. If a switch occurs anywhere in the pool the experimental priority is $`c\,\sigma(4a)`$, descending. Otherwise retain the Q48 ranks. Each round considers one observation per proposed slot. This score ranks checks and has no guarantee of factual calibration. Proposals are single-observation functions. A purchase decision also depends on the competing proposals and budget.
 
 ### Separating the three interventions
 
-Let $D_{ijk}$ count distinct supported directions surviving schedule $i$, proposal $j$ and reader $k$. Zero denotes the nearest baseline at each stage. One denotes the experimental schedule, experimental proposal or passive correction, respectively. Every schedule and proposal combination gets its own source checks. The receiver operates on the verified passive output alone with its bank. For fixed base and experimental schedules the matrices below use proposal as the row and receiver as the column.
+Let $`D_{ijk}`$ count distinct supported directions surviving schedule $`i`$, proposal $`j`$ and reader $`k`$. Zero denotes the nearest baseline at each stage. One denotes the experimental schedule, experimental proposal or passive correction, respectively. Every schedule and proposal combination gets its own source checks. The receiver operates on the verified passive output alone with its bank. For fixed base and experimental schedules the matrices below use proposal as the row and receiver as the column.
 
 ```math
 \begin{aligned}
-D_{0,:,:}^{\mathrm{primary}}&=\begin{pmatrix}198&208\\243&258\end{pmatrix},&
+D_{0,:,:}^{\mathrm{primary}}&=\begin{pmatrix}198&208\\243&258\end{pmatrix},\\
 D_{1,:,:}^{\mathrm{primary}}&=\begin{pmatrix}242&255\\314&330\end{pmatrix},\\
-D_{0,:,:}^{\mathrm{replication}}&=\begin{pmatrix}219&237\\215&234\end{pmatrix},&
+D_{0,:,:}^{\mathrm{replication}}&=\begin{pmatrix}219&237\\215&234\end{pmatrix},\\
 D_{1,:,:}^{\mathrm{replication}}&=\begin{pmatrix}221&242\\223&243\end{pmatrix}.
 \end{aligned}
 ```
@@ -2882,11 +2891,14 @@ D_{1,:,:}^{\mathrm{replication}}&=\begin{pmatrix}221&242\\223&243\end{pmatrix}.
 Changing receiver, then proposal, then schedule gives the exact telescoping comparison
 
 ```math
-D_{111}-D_{000}=
-(D_{001}-D_{000})+(D_{011}-D_{001})+(D_{111}-D_{011}).
+\begin{aligned}
+D_{111}-D_{000}&=(D_{001}-D_{000})\\
+&\quad +(D_{011}-D_{001})\\
+&\quad +(D_{111}-D_{011}).
+\end{aligned}
 ```
 
-This gives $132=10+50+72$ in primary and $24=18-3+9$ in replication. The terms depend on path. In particular $D_{111}-D_{110}$ gives 16 and 20 on the new purchases. On identical original evidence the gains were 10 [3, 18] and 18 [8, 28] with paired family resampling. The default therefore uses $D_{001}$. It keeps all original source costs. Both the passive-key restriction and Q51 shrinkage change relative to the nearest receiver. These counts identify their joint effect.
+This gives $`132=10+50+72`$ in primary and $`24=18-3+9`$ in replication. The terms depend on path. In particular $`D_{111}-D_{110}`$ gives 16 and 20 on the new purchases. On identical original evidence the gains were 10 [3, 18] and 18 [8, 28] with paired family resampling. The default therefore uses $`D_{001}`$. It keeps all original source costs. Both the passive-key restriction and Q51 shrinkage change relative to the nearest receiver. These counts identify their joint effect.
 
 ### Bias and signed separation
 
@@ -2896,7 +2908,7 @@ For a common physical roster and voice, order the two role observations by true 
 B=\frac{m_++m_-}{2},\qquad S=\frac{m_+-m_-}{2}.
 ```
 
-If predictions subtract $b_+,b_-$ obtained independently for each input, the resulting pair is correct exactly when both events are right and
+If predictions subtract $`b_+,b_-`$ obtained independently for each input, the resulting pair is correct exactly when both events are right and
 
 ```math
 S-\frac{b_+-b_-}{2}>
@@ -2948,7 +2960,7 @@ Replacing “, and” by “. Then” cost the selector 52 [30, 74] and 49 [27, 
 
 ### Geometry checks
 
-The [ten representations](q52/views.json) used reference-fitted transforms and fixed historical calibrations. The centered inversion versus dilation Gram discrepancy stayed below $2.6\times10^{-15}$. The Q50 raw interaction sum versus half-variance-difference identity held within $3.6\times10^{-15}$. Redistributing the selected event's mass $M_e$ as $M_e(\sigma(32m_*),1-\sigma(32m_*))$ preserved its marginal within $1.2\times10^{-16}$ and left all other events unchanged. Abstentions kept the original distribution. This checks conservation only. The resulting split has no common probability scale across the two readers. The [dataflow table](DATAFLOW.md#q52) reports actual recognition separately.
+The [ten representations](q52/views.json) used reference-fitted transforms and fixed historical calibrations. The centered inversion versus dilation Gram discrepancy stayed below $`2.6\times10^{-15}`$. The Q50 raw interaction sum versus half-variance-difference identity held within $`3.6\times10^{-15}`$. Redistributing the selected event's mass $`M_e`$ as $`M_e(\sigma(32m_*),1-\sigma(32m_*))`$ preserved its marginal within $`1.2\times10^{-16}`$ and left all other events unchanged. Abstentions kept the original distribution. This checks conservation only. The resulting split has no common probability scale across the two readers. The [dataflow table](DATAFLOW.md#q52) reports actual recognition separately.
 
 <a id="q53"></a>
 
@@ -2960,13 +2972,13 @@ The [ten representations](q52/views.json) used reference-fitted transforms and f
 
 ### Geometry of the inference pair
 
-Use unit embeddings $x$ for a passage and $y$ for a claim. Write
+Use unit embeddings $`x`$ for a passage and $`y`$ for a claim. Write
 
 ```math
 c=x^\top y,\qquad d=y-x,\qquad r=\lVert d\rVert_2=\sqrt{2-2c}.
 ```
 
-The cosine comparison receives $c,r$ and thirteen radial values with evenly spaced centers $t_j$ from 0.1 to 1. In exact arithmetic this comparison is a function of one scalar. The vector reader also receives a 3,072-coordinate block.
+The cosine comparison receives $`c,r`$ and thirteen radial values with evenly spaced centers $`t_j`$ from 0.1 to 1. In exact arithmetic this comparison is a function of one scalar. The vector reader also receives a 3,072-coordinate block.
 
 ```math
 \begin{aligned}
@@ -2975,13 +2987,13 @@ z(x,y)&=\left(\frac{d}{\max(r,10^{-6})},\ |d|,\ x\odot y\right).
 \end{aligned}
 ```
 
-Only the first block of $z$ changes sign when the inputs exchange places. The final two blocks are coordinatewise symmetric. The first block vanishes at coincidence. This extends the axis, orientation and strength distinction from Q49. A projective outer product of the displacement alone maps both orders to the same axis. Neither the symmetric block nor a lexical overlap score can by itself express which statement implies the other.
+Only the first block of $`z`$ changes sign when the inputs exchange places. The final two blocks are coordinatewise symmetric. The first block vanishes at coincidence. This extends the axis, orientation and strength distinction from Q49. A projective outer product of the displacement alone maps both orders to the same axis. Neither the symmetric block nor a lexical overlap score can by itself express which statement implies the other.
 
-The hybrid adds 54 surface features including directed set coverage, bigrams, order changes, length, negation, quantities and a short list of lexical contrasts. The text-only arm uses these alone. The claim-only arm uses $y$ alone. Fitting standardizes each coordinate on training rows, clips it to five standard deviations and suppresses constant columns. A 24-unit hyperbolic tangent projection of the vector block, when present, joins the scalar and lexical features for a 40-unit hidden layer. The BGE-M3 encoder and the weights of the historical SSM readers stay fixed during training of the Q53 head.
+The hybrid adds 54 surface features including directed set coverage, bigrams, order changes, length, negation, quantities and a short list of lexical contrasts. The text-only arm uses these alone. The claim-only arm uses $`y`$ alone. Fitting standardizes each coordinate on training rows, clips it to five standard deviations and suppresses constant columns. A 24-unit hyperbolic tangent projection of the vector block, when present, joins the scalar and lexical features for a 40-unit hidden layer. The BGE-M3 encoder and the weights of the historical SSM readers stay fixed during training of the Q53 head.
 
 ### Fit, uncertainty and overlap
 
-Let $k$ denote supported, contradicted or unknown and let $s$ be the human relatedness score on the 1–5 scale. Given three logits $\ell$ and a regression output $a$, the training loss per example and reported estimates are
+Let $`k`$ denote supported, contradicted or unknown and let $`s`$ be the human relatedness score on the 1–5 scale. Given three logits $`\ell`$ and a regression output $`a`$, the training loss per example and reported estimates are
 
 ```math
 \begin{aligned}
@@ -2991,7 +3003,7 @@ p_j&=\frac{\exp(\ell_j/T)}{\sum_i\exp(\ell_i/T)},\\
 \end{aligned}
 ```
 
-The [fit](../../../tools/rbf-field/q53_fit.py) uses 16 epochs. The trial set fixes $T$ by log loss and the confidence cutoff by the largest whole-score prefix with at least 30 observations and at least 90% accuracy. Ties at the boundary stay together. If no prefix qualifies the cutoff is 1.01. Trial results are adaptive estimates. The standard hybrid selected 443/500 trial rows at a cutoff of 0.66659. The largest trial output discrepancy between the PyTorch and NumPy implementations was below $2.5\times10^{-6}$.
+The [fit](../../../tools/rbf-field/q53_fit.py) uses 16 epochs. The trial set fixes $`T`$ by log loss and the confidence cutoff by the largest whole-score prefix with at least 30 observations and at least 90% accuracy. Ties at the boundary stay together. If no prefix qualifies the cutoff is 1.01. Trial results are adaptive estimates. The standard hybrid selected 443/500 trial rows at a cutoff of 0.66659. The largest trial output discrepancy between the PyTorch and NumPy implementations was below $`2.5\times10^{-6}`$.
 
 For the stronger holdout, pair connectivity is transitive. If two pairs share any sentence after case folding and whitespace normalization they must be in the same fold, including when it occurs on opposite sides. Take the connected components of all train, trial and test edges and allocate each whole component, largest first, to the lightest of five folds. A scored test pair has neither endpoint in the corresponding fit or calibration. Each fold covers a different subset of the 4,927 test rows. The standard model alone supplies external predictions.
 
@@ -3022,7 +3034,7 @@ The reported multiclass Brier score is the mean squared Euclidean distance to th
 
 The hybrid's error was 0.010 on disjoint SICK, 0.390 on ConjNLI, 0.451 on the CommitmentBank proxy, 0.438 on field and 0.445 on transfer. A score calibrated in the first domain was a poor basis for trusting a claim in the others. The two authored panels had a combined 141 errors among 223 retained claims.
 
-For return embedding $u$ and unlabelled candidate claims $h_j$, recover the claim by nearest cosine. For status $k$, use the normalized mean displacement of 24 separate anchors from their bare form $b_i$ to their marked form $b_{ik}$.
+For return embedding $`u`$ and unlabelled candidate claims $`h_j`$, recover the claim by nearest cosine. For status $`k`$, use the normalized mean displacement of 24 separate anchors from their bare form $`b_i`$ to their marked form $`b_{ik}`$.
 
 ```math
 \begin{aligned}
@@ -3040,14 +3052,14 @@ All 288 returned claims and statuses matched their predicted messages. A simpler
 
 After the original assessment, its 96 authored passages became development data. Use 72 for fitting and 24 for calibration, holding whole passages together. For each pair compute 20 features on the whole passage and another 20 on the sentence most similar to the claim. Include the similarity difference and number of candidate spans. The 42 inputs include the frozen base predictions, relatedness, content-word coverage, length and local lexical contrasts. The 20-feature control uses the entire passage alone.
 
-Standardize on the new training data and clip at three standard deviations. For feature matrix $A$ and coefficient matrix $W$, minimize
+Standardize on the new training data and clip at three standard deviations. For feature matrix $`A`$ and coefficient matrix $`W`$, minimize
 
 ```math
 \sum_i\left(\log\sum_j e^{(AW)_{ij}}-(AW)_{i,k_i}\right)
  +12\lVert W\rVert_F^2.
 ```
 
-Form a candidate set from the new softmax scores $q_k$. For each class, the 24 calibration passages each contribute one score $1-q_k$ at the true label. Use the 23rd smallest score, since $\lceil0.90(24+1)\rceil=23$.
+Form a candidate set from the new softmax scores $`q_k`$. For each class, the 24 calibration passages each contribute one score $`1-q_k`$ at the true label. Use the 23rd smallest score, since $`\lceil0.90(24+1)\rceil=23`$.
 
 ```math
 C(x)=\{k:1-q_k(x)\le s_{k,(23)}\}.
@@ -3063,29 +3075,32 @@ On the 60 fresh passages, correct-label inclusion was 53/60 for supported, 58/60
 
 ## Q54 · Contradiction requires exclusion
 
-Let the labels be support, contradiction and unknown. During training let $x_i$ be an example of class $i$ within a group. For single-input logits $s$ define
+Let the labels be support, contradiction and unknown. During training let $`x_i`$ be an example of class $`i`$ within a group. For single-input logits $`s`$ define
 
 ```math
 m_{ij}(x)=s_i(x)-s_j(x),\qquad
 \Delta_{ij}=m_{ij}(x_i)-m_{ij}(x_j).
 ```
 
-The group loss adds a ranking penalty to ordinary classification. The fitted linear scores use centered, scaled and clipped features. With group weights $w_g$ normalized to mean one,
+The group loss adds a ranking penalty to ordinary classification. The fitted linear scores use centered, scaled and clipped features. With group weights $`w_g`$ normalized to mean one,
 
 ```math
-L=\sum_g w_g\left[
-\sum_i -\log p_i(x_{gi})+
-\rho\sum_{i<j}\log(1+\exp(-\Delta_{gij}))
-\right]+\frac{\lambda}{2}\lVert W\rVert_F^2 .
+\begin{aligned}
+L&=\sum_g w_g\bigl[
+\sum_i -\log p_i(x_{gi})\\
+&\quad +\rho\sum_{i<j}\log(1+\exp(-\Delta_{gij}))
+\bigr]\\
+&\quad +\frac{\lambda}{2}\lVert W\rVert_F^2 .
+\end{aligned}
 ```
 
-Six development folds selected $\rho=0.5$, $\lambda=150$ and a 16-fold relative weight for the new development groups. Inference uses one observation. The paired term cancels a shared logit offset during training. Correct relative order alone does not determine whether either decision boundary is crossed.
+Six development folds selected $`\rho=0.5`$, $`\lambda=150`$ and a 16-fold relative weight for the new development groups. Inference uses one observation. The paired term cancels a shared logit offset during training. Correct relative order alone does not determine whether either decision boundary is crossed.
 
-The pooled score counts correct three-way predictions on conflict and missing cases. Predicting support on either is an error. The gain was $(91-76)/216=6.94$ percentage points. Resampling whole claims within each panel 10,000 times gave a paired 95% percentile interval of 0.93 to 12.96 points. Removing the two [flagged claims](q54/review.json) gives 6.60 points, with two fewer correct support decisions than the adapter. The paired model ordered 80/108 conflict versus missing log odds correctly, yet both final decisions were correct for only 12/108. Removing the ranking penalty yielded 90/216 correct. The gain over Q53 cannot be assigned to that penalty alone. [Fit](q54/fit.json) · [Controls and sensitivity](q54/results.json)
+The pooled score counts correct three-way predictions on conflict and missing cases. Predicting support on either is an error. The gain was $`(91-76)/216=6.94`$ percentage points. Resampling whole claims within each panel 10,000 times gave a paired 95% percentile interval of 0.93 to 12.96 points. Removing the two [flagged claims](q54/review.json) gives 6.60 points, with two fewer correct support decisions than the adapter. The paired model ordered 80/108 conflict versus missing log odds correctly, yet both final decisions were correct for only 12/108. Removing the ranking penalty yielded 90/216 correct. The gain over Q53 cannot be assigned to that penalty alone. [Fit](q54/fit.json) · [Controls and sensitivity](q54/results.json)
 
 ### Explicit feasible interpretations
 
-For a consistent set of facts let $\Omega$ be its nonempty set of admissible interpretations and let $H$ be the interpretations satisfying the claim.
+For a consistent set of facts let $`\Omega`$ be its nonempty set of admissible interpretations and let $`H`$ be the interpretations satisfying the claim.
 
 ```math
 \begin{aligned}
@@ -3100,20 +3115,22 @@ Intersect integer bounds for each event key. For an unknown count, a feasible va
 
 ### Invertibility depends on the message
 
-Let $E(t)$ be the embedding and $F$ the full frame. The exact contract is
+Let $`E(t)`$ be the embedding and $`F`$ the full frame. The exact contract is
 
 ```math
 F^{-1}(F(t,x))=(t,x).
 ```
 
-The frame includes the compressed UTF-8 source. Recovering $t$ from $E(t)$ alone requires a separate inverse on the chosen domain. Fixed-width finite vectors cannot be injective on unbounded strings. The direct decoder is an estimate. Its 81.20% mean token F1 on held-out captions coexisted with zero exact reconstructions among the 432 authored evidence texts. [Decoder results](q54/decoder-results.json) · [Return path](q54/return.json)
+The frame includes the compressed UTF-8 source. Recovering $`t`$ from $`E(t)`$ alone requires a separate inverse on the chosen domain. Fixed-width finite vectors cannot be injective on unbounded strings. The direct decoder is an estimate. Its 81.20% mean token F1 on held-out captions coexisted with zero exact reconstructions among the 432 authored evidence texts. [Decoder results](q54/decoder-results.json) · [Return path](q54/return.json)
 
-For peak $a=\max_i |x_i|>0$, the fixed-width frame uses
+For peak $`a=\max_i |x_i|>0`$, the fixed-width frame uses
 
 ```math
-q_i=\mathrm{round}(32767x_i/a),\qquad
-\widetilde x_i=aq_i/32767,\qquad
-|x_i-\widetilde x_i|\leq a/65534 .
+\begin{aligned}
+q_i&=\mathrm{round}(32767x_i/a),\\
+\widetilde x_i&=aq_i/32767,\\
+|x_i-\widetilde x_i|&\leq a/65534 .
+\end{aligned}
 ```
 
 The bound precedes final float32 rounding. A zero vector is encoded separately by zero peak and coefficients. Mean cosine was 0.9999999976 across 677 records. Zero observed decision changes is an empirical result on 324 pairs. The [transport audit](q54/transport.json) also separates the legacy RBF1 float, reversible grid and lossy task modes.
@@ -3122,7 +3139,7 @@ The bound precedes final float32 rounding. A zero vector is encoded separately b
 
 ### Q54 feedback · Exact recovery and semantic retention
 
-For a bare vector $x=E(t)$, form an ordered list $C(x)$ of the greedy caption followed by distinct width-eight beam captions. Define
+For a bare vector $`x=E(t)`$, form an ordered list $`C(x)`$ of the greedy caption followed by distinct width-eight beam captions. Define
 
 ```math
 s_x(c)=\frac{x^\top E(c)}{\lVert x\rVert_2\lVert E(c)\rVert_2},
@@ -3140,27 +3157,27 @@ A-R &= \Pr[t\in C(x),\ \hat t(x)\ne t].
 \end{aligned}
 ```
 
-On the [frozen sample](q54/feedback.json), $R=A=52/128$ for captions. All 76 failures were missing proposals. The authored sample had zero exact selections and zero available matches in 64 trials, so conditional selection accuracy given an available exact match is undefined. For the paired audit, both source strings were available in 16/74 SICK pairs and 0/324 authored pairs. Feedback attained those two ceilings. A paraphrase may preserve meaning without matching the source verbatim.
+On the [frozen sample](q54/feedback.json), $`R=A=52/128`$ for captions. All 76 failures were missing proposals. The authored sample had zero exact selections and zero available matches in 64 trials, so conditional selection accuracy given an available exact match is undefined. For the paired audit, both source strings were available in 16/74 SICK pairs and 0/324 authored pairs. Feedback attained those two ceilings. A paraphrase may preserve meaning without matching the source verbatim.
 
-The token score measures multiset overlap after case folding and tokenization. With multiplicity $n_w$ and token count $|t|$,
+The token score measures multiset overlap after case folding and tokenization. With multiplicity $`n_w`$ and token count $`|t|`$,
 
 ```math
 F_1(t,c)=\frac{2\sum_w\min\{n_w(t),n_w(c)\}}{|t|+|c|}.
 ```
 
-This score is insensitive to reordering. To assess the return path, let $b_i$ be the original forced decision on pair $i$, $r_i$ the returned decision of the same frozen reader and $y_i$ the gold label. Each endpoint is decoded on its own. For indicator brackets,
+This score is insensitive to reordering. To assess the return path, let $`b_i`$ be the original forced decision on pair $`i`$, $`r_i`$ the returned decision of the same frozen reader and $`y_i`$ the gold label. Each endpoint is decoded on its own. For indicator brackets,
 
 ```math
 \begin{aligned}
 P(r)&=\frac{1}{N}\sum_i [r_i=b_i],\\
 G(r)&=\frac{1}{N}\sum_i [r_i=y_i],\\
 N\bigl(G(r)-G(b)\bigr)
-&=\sum_i[b_i\ne y_i,\ r_i=y_i]
--\sum_i[b_i=y_i,\ r_i\ne y_i].
+&=\sum_i[b_i\ne y_i,\ r_i=y_i]\\
+&\quad -\sum_i[b_i=y_i,\ r_i\ne y_i].
 \end{aligned}
 ```
 
-Preserving an incorrect decision increases the agreement count without increasing correctness. On the authored panel, the change from the original reader to feedback was $57-93=-36$ correct decisions. Comparing feedback to **greedy** instead gives $41-42=-1$. On SICK those comparisons give $3-7=-4$ and $5-3=2$ respectively.
+Preserving an incorrect decision increases the agreement count without increasing correctness. On the authored panel, the change from the original reader to feedback was $`57-93=-36`$ correct decisions. Comparing feedback to **greedy** instead gives $`41-42=-1`$. On SICK those comparisons give $`3-7=-4`$ and $`5-3=2`$ respectively.
 
 #### Paired uncertainty
 
@@ -3181,17 +3198,19 @@ All four intervals include zero. These estimates account for shared endpoints wi
 
 ### One representation, two decisions about people
 
-Separating identity from orientation lets us test whether the names are present but assigned to the wrong roles. Let $x$ be a unit-normalized 1,024-coordinate BGE-M3 observation. Fit on reference rows only. With $X$ the matrix of unit rows, $Y$ the matrix of indicator targets, $Z$ the centered rows and bars denoting column means, the linear scores are
+Separating identity from orientation lets us test whether the names are present but assigned to the wrong roles. Let $`x`$ be a unit-normalized 1,024-coordinate BGE-M3 observation. Fit on reference rows only. With $`X`$ the matrix of unit rows, $`Y`$ the matrix of indicator targets, $`Z`$ the centered rows and bars denoting column means, the linear scores are
 
 ```math
-Z=X-\mathbf 1\bar x^\top,\qquad
-W_\lambda=(Z^\top Z+\lambda I)^{-1} Z^\top(Y-\mathbf 1\bar y^\top),\qquad
-s(x)=\bar y+W_\lambda^\top(x-\bar x).
+\begin{aligned}
+Z&=X-\mathbf 1\bar x^\top,\\
+W_\lambda&=(Z^\top Z+\lambda I)^{-1} Z^\top(Y-\mathbf 1\bar y^\top),\\
+s(x)&=\bar y+W_\lambda^\top(x-\bar x).
+\end{aligned}
 ```
 
-The fixed three-way router uses $\lambda=0.5$. The corrected event generator uses $\lambda=0.08$ with separate indicator blocks for actor, recipient, verb, count, item, negation and voice. The two distinct people $a,b$ are the top two by $s_{\mathrm{actor},j}+s_{\mathrm{recipient},j}$. These scores need not be probabilities.
+The fixed three-way router uses $`\lambda=0.5`$. The corrected event generator uses $`\lambda=0.08`$ with separate indicator blocks for actor, recipient, verb, count, item, negation and voice. The two distinct people $`a,b`$ are the top two by $`s_{\mathrm{actor},j}+s_{\mathrm{recipient},j}`$. These scores need not be probabilities.
 
-For each person $j$, restrict the corrected training set to their appearances. Center its unit vectors at $\mu_j$ to form $Z_j$. Assign $h_{ij}=+1$ for actor and $-1$ for recipient. Fit and compare their signed responses.
+For each person $`j`$, restrict the corrected training set to their appearances. Center its unit vectors at $`\mu_j`$ to form $`Z_j`$. Assign $`h_{ij}=+1`$ for actor and $`-1`$ for recipient. Fit and compare their signed responses.
 
 ```math
 \begin{aligned}
@@ -3201,28 +3220,28 @@ d_{ab}(x) &= r_a(x)-r_b(x)=-d_{ba}(x).
 \end{aligned}
 ```
 
-Put $a$ first if $d_{ab}\geq 0$, otherwise swap. Ties retain the initial ranking. This uses one vector and reference statistics. Antisymmetry under exchanging the *candidate names* follows algebraically. It does not guarantee that reversing a sentence reverses its predicted roles. The replication jointly changes the examples, orientation estimator and candidate list, so its gain cannot be attributed to the axis alone. [Fit](../../../tools/rbf-field/q55b_run.py) · [Generator](../../../tools/rbf-field/q55b_generate.py)
+Put $`a`$ first if $`d_{ab}\geq 0`$, otherwise swap. Ties retain the initial ranking. This uses one vector and reference statistics. Antisymmetry under exchanging the *candidate names* follows algebraically. It does not guarantee that reversing a sentence reverses its predicted roles. The replication jointly changes the examples, orientation estimator and candidate list, so its gain cannot be attributed to the axis alone. [Fit](../../../tools/rbf-field/q55b_run.py) · [Generator](../../../tools/rbf-field/q55b_generate.py)
 
 ### What can feedback repair?
 
-For the ordered list $C(x)=(c_1,\ldots,c_m)$, $1\le m\le9$, let $E$ be the same encoder and $F$ parse a returned string into a six-field fact or a failure symbol. Voice is a surface choice. The [unchanged Q54 selector](../../../tools/rbf-field/q54_feedback.py) uses the first maximizing index.
+For the ordered list $`C(x)=(c_1,\ldots,c_m)`$, $`1\le m\le9`$, let $`E`$ be the same encoder and $`F`$ parse a returned string into a six-field fact or a failure symbol. Voice is a surface choice. The [unchanged Q54 selector](../../../tools/rbf-field/q54_feedback.py) uses the first maximizing index.
 
 ```math
 j_*=\min\arg\max_{1\le j\le m}
 \frac{x^\top E(c_j)}{\lVert E(c_j)\rVert_2}.
 ```
 
-Given a reference fact $f$ used only for evaluation, let $A$ indicate that any candidate parses to $f$ and $H$ indicate that the chosen candidate does. Then $H\le A$ and
+Given a reference fact $`f`$ used only for evaluation, let $`A`$ indicate that any candidate parses to $`f`$ and $`H`$ indicate that the chosen candidate does. Then $`H\le A`$ and
 
 ```math
 1-H=(1-A)+(A-H).
 ```
 
-On the [80 independent wordings](q55/replication-rows.json), the revised list gives $80-59=(80-75)+(75-59)=5+16$. Perfect selection within these lists could recover at most **75/80**. The corrected control offered 76 and selected 52. More correct choices survived with the revision even though its ceiling fell by one. Of the revised 21 failures, 14 reversed the people, eight changed the verb and one did both. No selected count, item or polarity was wrong in this panel.
+On the [80 independent wordings](q55/replication-rows.json), the revised list gives $`80-59=(80-75)+(75-59)=5+16`$. Perfect selection within these lists could recover at most **75/80**. The corrected control offered 76 and selected 52. More correct choices survived with the revision even though its ceiling fell by one. Of the revised 21 failures, 14 reversed the people, eight changed the verb and one did both. No selected count, item or polarity was wrong in this panel.
 
 ### Logic and its symmetry
 
-For a directed key $k=(a,b,v,t)$, assume one nonnegative integer total $N_k$ for this ledger. A positive observation requires $N_k=n$ and a negative observation excludes exactly $n$. This interprets “did not send three” narrowly. It leaves zero and other counts possible. Let $P_k$ and $D_k$ collect the required and excluded totals. Feasible assignments factor over all observed and queried keys.
+For a directed key $`k=(a,b,v,t)`$, assume one nonnegative integer total $`N_k`$ for this ledger. A positive observation requires $`N_k=n`$ and a negative observation excludes exactly $`n`$. This interprets “did not send three” narrowly. It leaves zero and other counts possible. Let $`P_k`$ and $`D_k`$ collect the required and excluded totals. Feasible assignments factor over all observed and queried keys.
 
 ```math
 L_k=(\mathbb Z_{\ge 0}\setminus D_k)
@@ -3230,13 +3249,13 @@ L_k=(\mathbb Z_{\ge 0}\setminus D_k)
 \Omega=\prod_k L_k .
 ```
 
-An empty intersection of requirements here imposes no restriction. If any factor is empty, the evidence is inconsistent. Otherwise the query $q$ has attainable values $\{q(N):N\in\Omega\}$. True alone means supported, false alone means contradicted and both mean unknown. For a single equality or its negation it suffices to test the queried count and one feasible different value, if present. The [solver](../../../tools/rbf-field/q55_logic.py) returns witnesses. Declining to decode is a separate operational outcome.
+An empty intersection of requirements here imposes no restriction. If any factor is empty, the evidence is inconsistent. Otherwise the query $`q`$ has attainable values $`\{q(N):N\in\Omega\}`$. True alone means supported, false alone means contradicted and both mean unknown. For a single equality or its negation it suffices to test the queried count and one feasible different value, if present. The [solver](../../../tools/rbf-field/q55_logic.py) returns witnesses. Declining to decode is a separate operational outcome.
 
-The permutation $\pi(a,b,v,t)=(b,a,v,t)$ induces a bijection of assignments by $N'_{\pi(k)}=N_k$. Relabeling both premises and query therefore leaves the set of attainable truth values unchanged. This explains the [reversal control](q55/checks.json) with **768/768** correct judgments but **0/256** correct directed facts. Every endpoint needs an independent comparison with its intended fact.
+The permutation $`\pi(a,b,v,t)=(b,a,v,t)`$ induces a bijection of assignments by $`N'_{\pi(k)}=N_k`$. Relabeling both premises and query therefore leaves the set of attainable truth values unchanged. This explains the [reversal control](q55/checks.json) with **768/768** correct judgments but **0/256** correct directed facts. Every endpoint needs an independent comparison with its intended fact.
 
 ### Paired estimates and interpretation
 
-The outcome difference for row $i$ is $\delta_i=H_i^{\mathrm{new}}-H_i^{\mathrm{base}}$. For sampled groups $g_1,\ldots,g_G$ drawn with replacement from the observed groups, preserve every row within each occurrence.
+The outcome difference for row $`i`$ is $`\delta_i=H_i^{\mathrm{new}}-H_i^{\mathrm{base}}`$. For sampled groups $`g_1,\ldots,g_G`$ drawn with replacement from the observed groups, preserve every row within each occurrence.
 
 ```math
 \widehat\Delta^*=
