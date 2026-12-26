@@ -13,7 +13,7 @@ base=/mnt/extended
 errors=/sys/fs/ext4/sda1/errors_count
 [ "$(cat "$errors")" = 0 ] || die "External filesystem has errors"
 [ "$(df -PB1 "$base" | awk 'NR==2 {print $4}')" -gt 34359738368 ] || die "Need 32 GiB free"
-for t in podman skopeo losetup sfdisk partprobe mkfs.vfat mkfs.ext4 sbverify python3 timeout; do
+for t in podman skopeo losetup sfdisk partprobe mkfs.vfat mkfs.ext4 sbverify python3 timeout fallocate; do
   command -v "$t" >/dev/null || die "Missing $t"
 done
 sudo timeout 120s sync -f /var/lib/containers
@@ -50,6 +50,7 @@ sudo chown "$(id -u):$(id -g)" "$work"
 raw="$work/probe.img"
 mnt="$work/target"
 loop=""
+monitor_pid=""
 loop_owned() {
   [[ "$loop" =~ ^/dev/loop[0-9]+$ ]] &&
   [ "$(sudo losetup --noheadings --output BACK-FILE "$loop" | xargs)" = "$raw" ]
@@ -57,6 +58,7 @@ loop_owned() {
 cleanup(){
   rc=$?
   trap - EXIT
+  if [ -n "$monitor_pid" ]; then kill "$monitor_pid" 2>/dev/null || true; wait "$monitor_pid" 2>/dev/null || true; fi
   if [ -n "$loop" ]; then
     if ! loop_owned; then echo "Cleanup refused: loop identity differs" >&2; exit 1; fi
     if mountpoint -q "$mnt/boot"; then sudo umount "$mnt/boot" || { echo "ESP still mounted; preserving $work"; exit 1; }; fi
@@ -88,9 +90,15 @@ chmod 0755 "$work/bin/bootctl"
 # Extract public certificate only. This read-only AMD64 command does not use namespaces.
 sudo timeout 120s podman run --rm --pull=never --arch amd64 --network=none --read-only --cap-drop=all --entrypoint /bin/cat "$amd" /usr/lib/yubiOS/secureboot/db.crt > "$work/ci-db.crt"
 openssl x509 -in "$work/ci-db.crt" -noout -fingerprint -sha256
-truncate -s 16928M "$raw"
-loop="$(sudo losetup --find --show --partscan "$raw")"
+[[ ! -e "$raw" ]] || die "Disposable backing file already exists"
+# Reserve extents before I/O, then bypass the outer file page cache. Preserve ext4 journal/flushes.
+timeout 120s fallocate -l 16928M "$raw"
+[ "$(stat -c %s "$raw")" = 17750294528 ] || die "Disposable size mismatch"
+[ "$(df -PB1 "$base" | awk 'NR==2 {print $4}')" -gt 17179869184 ] || die "Need 16 GiB remaining after allocation"
+loop="$(sudo losetup --find --show --partscan --direct-io=on "$raw")"
 loop_owned || die "Not the disposable backing file"
+[ "$(sudo losetup --noheadings --output DIO "$loop" | xargs)" = 1 ] || die "Direct I/O not active; no buffered fallback"
+echo "stage=disposable-direct-io-verified"
 echo "stage=disposable-loop-identity-verified device=$loop"
 # Exact x86_64 layout from the existing flasher, never any physical device.
 cat <<'EOF' | sudo sfdisk "$loop"
@@ -114,6 +122,14 @@ sudo mkdir "$mnt/boot"
 sudo mount "$p1" "$mnt/boot"
 [ "$(findmnt -n -o SOURCE -T "$mnt")" = "$p2" ] && [ "$(findmnt -n -o SOURCE -T "$mnt/boot")" = "$p1" ] || die "Disposable mount identity differs"
 loop_owned || die "Loop identity changed"
+# Read only the exact new loop device counters; no directory traversal or bulk diagnostics.
+(
+  while sleep 60; do
+    [ -r "/sys/class/block/${loop##*/}/stat" ] || exit 0
+    awk -v dev="${loop##*/}" '{printf "stage=disposable-loop-progress device=%s read_sectors=%s written_sectors=%s in_flight=%s io_ms=%s\n",dev,$3,$7,$9,$10}' "/sys/class/block/${loop##*/}/stat"
+  done
+) &
+monitor_pid=$!
 # Native bootc reads the cached, digest-pinned AMD64 OCI; no target media other than loop.
 sudo timeout --kill-after=30s 40m nice -n 10 ionice -c2 -n5 podman run --rm --pull=never --arch arm64 --privileged --pid=host --ipc=host \
   --security-opt label=type:unconfined_t \
@@ -125,6 +141,9 @@ sudo timeout --kill-after=30s 40m nice -n 10 ionice -c2 -n5 podman run --rm --pu
     test "$(command -v bootctl)" = /native-probe-bin/bootctl
     exec taskset -c 0 bootc install to-filesystem --source-imgref="$1" --target-imgref="$2" --composefs-backend --disable-selinux --bootloader=systemd --generic-image --root-mount-spec="" --skip-finalize /target
   ' native-probe "containers-storage:$amd" "$repo:dev"
+kill "$monitor_pid" 2>/dev/null || true
+wait "$monitor_pid" 2>/dev/null || true
+monitor_pid=""
 echo "stage=native-arm64-bootc-amd64-install-pass"
 loop_owned || die "Loop identity changed"
 [ "$(findmnt -n -o SOURCE -T "$mnt/boot")" = "$p1" ] || die "ESP mount lost"
