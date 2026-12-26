@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[Q52 · Verified direction and readback](#q52) · [MATH](MATH.md#q52) · [Q51b](#q51b) · [Q51](#q51) · [Results](q52/acceptance.json)
+
 [Q50 validation · Receiver losses](#readback) · [MATH](MATH.md#readback) · [Results](readback/results.json) · [Protocol](readback/protocol.json)
 
 [Q50 validation · Distinct directions](#coverage) · [MATH](MATH.md#coverage) · [Results](coverage/results.json) · [Protocol](coverage/protocol.json)
@@ -1861,4 +1863,112 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 export PYTHONPATH=tools/rbf-field
 python -m unittest test_q47 test_q48 test_q49 test_axis test_q50 test_coverage test_readback test_q51 test_q51b
 python tools/rbf-field/q51b_replay.py ssm-q51b-replay.zip
+```
+
+<a id="q52"></a>
+
+## Q52 · Which directed claims survive a complete round trip?
+
+**Use nearest proposals and the Q51 corrected receiver for the fixed short passive.** This combination kept the same checks, claims, evidence and emitted text. It preserved 10 more directions on the primary panel and 18 more on replication. The larger experimental gain involved a different proposal and queue. Its orientation advantage failed to replicate. Neither policy establishes facts from the embedding alone.
+
+[Derivation and failure analysis](MATH.md#q52) · [Locked question](q52/protocol.json) · [Historical fit](q52/fit.json) · [Input manifest](q52/manifest.json) · [Blind decisions](q52/blind.json) · [Primary](q52/primary.json) · [Replication](q52/replication.json) · [Second pass](q52/retry.json) · [CLI acceptance](q52/acceptance.json)
+
+### S0–S3 · Freeze references, then collect both panels
+
+The [reader](../../../tools/rbf-field/q52_model.py) receives one Cloudflare BGE-M3 CLS vector and a reference bank. All 1,024 coordinates enter the main comparison. Each visible event has four short reference keys and sixteen keys varying role, voice, order and construction. The event search sees only the four short keys per event. The direction search is confined to the selected event. It receives no opposite observation, template ID, truth, receipt or source status.
+
+The [historical fit](../../../tools/rbf-field/q52_fit.py) used 229 Q51 and 160 Q51b families, then 80 separate Q51b families for calibration. A final 48 Q51b families served as a development check. On their visible former/latter observations nearest got 2,186/3,840 and the selector 3,033. This development result did not count toward either test.
+
+The [generator](../../../tools/rbf-field/q52_data.py) created 192 new synthetic families of four names and six unordered pairs. Three pairs had support in both directions. One had unknown evidence, one had contradictory evidence and one was absent from the bank. Each family contributed 100 keys, 58 shuffled observations and ten possible return texts, for **32,256 distinct inputs**. The [predicate inventory](q52/predicates.txt) and names exclude exact matches to the checked Q50–Q51b inventories. Base verbs recur. The second panel used [separately authored wording](../../../tools/rbf-field/q52_replication.py). The two panels share a generator, model and source simulator. This tests wording changes within synthetic English.
+
+The primary endpoint mixes three whole former/latter pairs with three whole repeated-name pairs, assigned independently of support. Four controls bring each pool to 16 observations. Each policy can check eight. Each panel has 96 families, 1,536 observations and 576 eligible directions. A hit requires the correct event and the correct role. Unchecked, rejected or misread claims cannot count as delivered. Auxiliary pools overlap and are reported separately.
+
+### S4–S11 · Geometry and orientation
+
+The [geometry replay](q52/views.json) refitted each proposal and calibration on transformed historical observations before scoring. Strict hits include ties and abstentions as misses. Readback here tests all supported possible returns, ahead of the purchase filter.
+
+| Representation | Mixed selector, primary / replication | Passive correction, primary / replication |
+|---|---:|---:|
+| Native | 454 / 356 | 527 / 533 |
+| Intermediate lens | 454 / 356 | 524 / 524 |
+| Full lens | 459 / 350 | 523 / 521 |
+| Eight median bits | 1 / 2 | 14 / 13 |
+| Plane | 5 / 6 | 14 / 21 |
+| Sphere | 1 / 7 | 29 / 28 |
+| Harmonic curve | 4 / 3 | 21 / 16 |
+| Coverage move | 3 / 5 | 28 / 25 |
+| Origin move | 3 / 2 | 23 / 27 |
+| Conserved mass with native selector | 454 / 356 | 527 / 533 |
+
+Each denominator is 576. The separate RBF log-odds reader got 347 and 358. The lens changed the two panels in opposite directions. Coarse charts lost most strict slot distinctions. These are diagnostics. Only the native route continued through purchase and verification. The historical ontology and learned free-text decoder experiments remain separate.
+
+### S12–S13 · Proposal, purchase and verification
+
+The [frozen schedules](../../../tools/rbf-field/q52_freeze.py) use one observation per proposed slot per round. Nearest orders within rounds by Q48 priority. The selector can change the proposal and rank by orientation confidence times a soft assertion score. If a pool has no switches it keeps the old ranks. Prediction hashes were [committed before evaluation](https://github.com/yubi-OS/yubiOS/commit/39366b9afa207da3e19f6b39b20b4282fb414df7). The [evaluator](../../../tools/rbf-field/q52_evaluate.py) checks each proposed claim afresh on the paid rows. A separate [recount](../../../tools/rbf-field/q52_recount.py) reconstructed the baseline by Euclidean distance, rebuilt the queues and checked all eight combinations of order, claim and receiver.
+
+| Panel and policy | Oriented | Verified | Delivered | Both directions delivered, pairs |
+|---|---:|---:|---:|---:|
+| Primary, nearest throughout | 375 | 227 | 198 | 49 |
+| Primary, nearest with passive correction | 375 | 227 | 208 | 52 |
+| Primary, experimental selector with correction | 454 | 358 | 330 | 97 |
+| Replication, nearest throughout | 361 | 255 | 219 | 48 |
+| Replication, nearest with passive correction | 361 | 255 | 237 | 60 |
+| Replication, experimental selector with correction | 356 | 261 | 243 | 60 |
+
+All six rows spent 768 checks each. The source is a simulated EV02 record bound to the observation. Only an exact, affirmative, nonconflicting claim can produce text. No unsupported output passed. Check count is the budget unit. Positive payload bytes rose from 606,831 to 956,691 and 681,642 to 697,616 for the experimental policy. The default uses the original payloads.
+
+Paired 95% intervals below resample 96 whole families 50,000 times per panel. Entries are changes in counts relative to nearest throughout unless a row specifies a fixed comparison.
+
+| Intervention | Primary | Replication |
+|---|---:|---:|
+| Default passive reader alone, delivered | +10 [3, 18] | +18 [8, 28] |
+| Experimental selector, oriented | +79 [60, 97] | −5 [−13, 2] |
+| Selector claim on unchanged nearest purchases, verified | +50 [33, 67] | −3 [−12, 6] |
+| Experimental policy, verified | +131 [98, 164] | +6 [−8, 20] |
+| New ranking versus Q48 on selector claims, delivered | +35 [13, 57] | +8 [−4, 21] |
+| Experimental policy, delivered | +132 [100, 164] | +24 [8, 41] |
+
+The experimental policy passed the primary criteria. On replication, 16 repairs and 21 harms failed the orientation requirement despite better delivery. The receiver alone accounts for 18 of the 24 extra deliveries along the path that changes the reader first. The other six include both changes to claims and purchases. These comparisons share observations and cannot be added as independent effects.
+
+| Separate control | Primary oriented | Primary delivered | Replication oriented | Replication delivered |
+|---|---:|---:|---:|---:|
+| Former/latter | 325 → 459 | 162 → 338 | 294 → 295 | 148 → 181 |
+| Opposite voice | 327 → 454 | 181 → 332 | 304 → 306 | 143 → 187 |
+| Repeated names | 432 → 432 | 246 → 259 | 416 → 416 | 244 → 267 |
+| Unfamiliar slot or color descriptions | 282 → 282 | 116 → 123 | 280 → 280 | 107 → 121 |
+| One direction only | 142 → 147 | 82 → 107 | 137 → 137 | 83 → 89 |
+
+Arrows compare nearest throughout with the experimental policy. The last row allows five checks per ten observations, 288 eligible per panel. Each other row has 576 eligible. The selector made zero eligible switches on repeated names or unfamiliar descriptions. This avoids the Q51b regression. Unfamiliar orientation remained unchanged, so the transfer criterion failed.
+
+### S14–S15 · Verified text and independent return
+
+The fixed renderer emits a short passive sentence after verification. A fresh receiver sees the new embedding and bank alone. A separate Cloudflare pass re-embedded all **703** distinct verified messages in the union of the two mixed schedules. Minimum cosine to the first pass was 0.99999719. Neither reader changed a slot. The [CLI audit](../../../tools/rbf-field/q52_acceptance.py) repeated 6,144 individual proposals and 3,072 checks across the default and experimental policies, including exact emitted strings and both readback passes.
+
+The experimental primary losses were 2 wrong events, 120 reversed directions, 96 correct proposals left unchecked and 28 readback misses. Replication lost 0, 220, 95 and 18 respectively. The next bottleneck is locating the grammatical subject across changes in clause structure. Test it independently of purchases, with new verbs and genuinely different constructions. Keep the default until a proposal gain replicates.
+
+### How to run it
+
+The private `ssm-q52-kit.zip` contains the 101,044-byte reader, two cached families, a [demo](../../../tools/rbf-field/ssm_demo.py), the [vector CLI](../../../tools/rbf-field/ssm_cli.py) and an optional [text adapter](../../../tools/rbf-field/ssm_text.py). From the extracted `ssm` directory run the following with Python 3.12.
+
+```bash
+python -m pip install -r requirements.txt
+python ssm_demo.py
+```
+
+The demonstration compares both policies. In the CLIs the default is nearest with corrected passive readback. Use `--experimental-selector` to try the alternative. The study and demo supply Q48 priorities. The general batch API accepts priority ranks and falls back to input order if omitted. This can change results. To use new text, supply a candidate bank, an authorized Cloudflare account and an independent record for verification. The optional adapter sends the observation, reference sentences and any verified passive text to Cloudflare. The source record stays local. A matching fingerprint binds evidence to a vector but does not authenticate its origin. The caller must establish source trust. The sample is simulated. On saved Cloudflare vectors the default withheld its wrong proposal and the experimental reader recovered the right one. Live token-based HTTP access was not exercised by the offline tests.
+
+For the [full replay](../../../tools/rbf-field/q52_replay.py), use Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0 and PyTorch 2.9.1 CPU. Pin numerical libraries for exact hashes. Use normal Python with assertions enabled. The [test record](q52/tests.txt) covers Q47 through Q52 and the CLI. A [clean replay](q52/replay.txt) regenerated the fit and matched the committed results.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+export PYTHONPATH=tools/rbf-field
+python -m unittest test_q47 test_q48 test_q49 test_axis test_q50 test_coverage test_readback test_q51 test_q51b test_ssm_cli test_q52
+python tools/rbf-field/q52_replay.py ssm-q51b-replay.zip ssm-q52-replay.zip
+```
+
+The earlier Q51b archive supplies training and reference data. The private `ssm-q52-replay.zip` (SHA-256 `5c9386c48817dde5f679dc429b1c22b74ee6459d3af830638b2dc282408b4f13`) contains the fresh vectors, frozen decisions, individual receipts, both return passes, and the [matched syntax intervention](MATH.md#q52). To rebuild the [case viewer](../../../tools/rbf-field/q52_explorer.py) or [reader kit](../../../tools/rbf-field/q52_release.py), extract the Q52 archive into a new directory named `run`.
+
+```bash
+python tools/rbf-field/q52_explorer.py run ssm-q52.html
+python tools/rbf-field/q52_release.py run ssm-q52-kit.zip
 ```

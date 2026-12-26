@@ -1,4 +1,6 @@
-# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q50
+# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q52
+
+[Q52 · Verified direction and readback](#q52) · [DATAFLOW](DATAFLOW.md#q52) · [Q51b](#q51b) · [Q51](#q51) · [Results](q52/acceptance.json)
 
 [Q50 validation · Receiver losses](#readback) · [DATAFLOW](DATAFLOW.md#readback) · [Results](readback/results.json) · [Protocol](readback/protocol.json)
 
@@ -2814,3 +2816,130 @@ In this decomposition, changing the midpoint alone accounted for the full net ga
 The three signs can fail together. Of 10,752 supported primary calls, 6,494 had all three signs right and another 604 had two errors that canceled. Subject alone was wrong on 2,282, voice alone on 1,022 and order alone on 327. All three were wrong on 23. The corresponding replication counts were 1,905, 107, 818, 144, 97 and 1. A correct product is insufficient evidence that its grammatical components were individually recovered.
 
 On the primary one-form rows the direct reader oriented 792, the corrected reader 888, and using the raw voice sign with corrected subject oriented 910. In replication the three counts were 234, 235 and 235. These are diagnostics with no reselection. The fixed-link Brier scores use inverse temperature 32 for nearest cosine differences and 1 for the new normalized margins. They changed from 0.2481 to 0.2339 and 0.2484 to 0.2454. They depend on these choices. At the single S15 entropy checkpoint, mean event, conditional role and conditional voice entropies were 0.277, 0.984 and 0.861 bits on primary and 0.290, 0.980 and 0.802 on replication. These describe the neutral-key distribution at inverse temperature 32.
+
+<a id="q52"></a>
+
+## Q52 · A single-observation choice between two signed readers
+
+[Dataflow and denominators](DATAFLOW.md#q52) · [Model](../../../tools/rbf-field/q52_model.py) · [Fitting](../../../tools/rbf-field/q52_fit.py) · [Protocol](q52/protocol.json) · [Paired diagnostics](q52/diagnosis.json) · [Wording control](q52/bridge.json)
+
+**The corrected passive receiver improved both held-out panels on identical evidence.** The proposed grammar-dependent switch helped substantially on one panel. The other panel lost five correct proposals. This separates recovery of an already verified direction from inferring that direction in the first place.
+
+### One observation and a fixed bank
+
+Write $x$ for the unit query and $e$ for the event selected by maximum similarity to four short keys. The two slots of $e$ are $+$ and $-$. Let $K_{e,+},K_{e,-}$ each contain the eight corresponding longer keys. The nearest margin is
+
+```math
+m_N(x)=\max_{k\in K_{e,+}} x^\top k-\max_{k\in K_{e,-}} x^\top k .
+```
+
+Within the eight former/latter keys across both roles and voices, average separately by the physical order of the two names. Let $c_+$ put the canonical first name first and $c_-$ put it second. The residual and roster contrast are
+
+```math
+z=x-\frac{c_++c_-}{2},\qquad o=x^\top(c_+-c_-).
+```
+
+The reference centroid is available before inference. It does not require a second sentence. On historical rows fit four affine scores of $z$ for voice $v$, subject position $t$, construction $g$ and assertion $a$. With $V=1$ for passive and $L=1$ for the actor listed last, the voice and subject targets are $1-2V$ and $1-2(L\oplus V)$. In particular, passive voice reverses the correspondence between subject and actor. The first two scores use former/latter training examples. The other two use all historical training rows. Centered ridge penalties are 0.01 and 0.1 respectively, with unpenalized intercepts.
+
+```math
+u=\mathrm{sign}(o)\,\mathrm{sign}(v)\,t,\qquad
+h=(|t|, |v|, |o|, m_N\,\mathrm{sign}(u), |m_N|,g).
+```
+
+On the separate calibration families, fit a logistic prediction $p$ of the candidate sign being correct, conditional on a visible and correctly retrieved former/latter event. Standardize $h$ on those rows and minimize summed log loss plus the squared coefficient norm including the intercept. With numerical tolerance $\epsilon=10^{-10}$ the trust and switch indicators are
+
+```math
+\begin{aligned}
+T &= \mathbf{1}\{g\ge 0.45,\ |v|>0.12,\ |o|>\epsilon,\ |u|>\epsilon\},\\
+I &= T\,\mathbf{1}\{p\ge 0.55,\ m_N u<0\},\\
+m_* &= (1-I)m_N+Iu.
+\end{aligned}
+```
+
+A tied event or $|m_*|\le\epsilon$ abstains. Exchanging slot conventions negates $o,m_N,u,m_*$ and leaves $z,h,p,T,I$ unchanged. This is an equivariance check. A correct sign can still arise from two factor errors. The cosine difference and ridge output have different units. Use the sign for the switching decision. Combining their squared magnitudes into one bias estimate would be invalid.
+
+Under $T=1$, use $c=p$ when $u$ and $m_*$ agree in sign and $c=1-p$ otherwise. Outside trust use $c=\sigma(\min(350|m_N|,2))$, with $\sigma$ the logistic function. Abstentions have zero confidence. If a switch occurs anywhere in the pool the experimental priority is $c\,\sigma(4a)$, descending. Otherwise retain the Q48 ranks. Each round considers one observation per proposed slot. This score ranks checks and has no guarantee of factual calibration. Proposals are single-observation functions. A purchase decision also depends on the competing proposals and budget.
+
+### Separating the three interventions
+
+Let $D_{ijk}$ count distinct supported directions surviving schedule $i$, proposal $j$ and reader $k$. Zero denotes the nearest baseline at each stage. One denotes the experimental schedule, experimental proposal or passive correction, respectively. Every schedule and proposal combination gets its own source checks. The receiver operates on the verified passive output alone with its bank. For fixed base and experimental schedules the matrices below use proposal as the row and receiver as the column.
+
+```math
+\begin{aligned}
+D_{0,:,:}^{\mathrm{primary}}&=\begin{pmatrix}198&208\\243&258\end{pmatrix},&
+D_{1,:,:}^{\mathrm{primary}}&=\begin{pmatrix}242&255\\314&330\end{pmatrix},\\
+D_{0,:,:}^{\mathrm{replication}}&=\begin{pmatrix}219&237\\215&234\end{pmatrix},&
+D_{1,:,:}^{\mathrm{replication}}&=\begin{pmatrix}221&242\\223&243\end{pmatrix}.
+\end{aligned}
+```
+
+Changing receiver, then proposal, then schedule gives the exact telescoping comparison
+
+```math
+D_{111}-D_{000}=
+(D_{001}-D_{000})+(D_{011}-D_{001})+(D_{111}-D_{011}).
+```
+
+This gives $132=10+50+72$ in primary and $24=18-3+9$ in replication. The terms depend on path. In particular $D_{111}-D_{110}$ gives 16 and 20 on the new purchases. On identical original evidence the gains were 10 [3, 18] and 18 [8, 28] with paired family resampling. The default therefore uses $D_{001}$. It keeps all original source costs. Both the passive-key restriction and Q51 shrinkage change relative to the nearest receiver. These counts identify their joint effect.
+
+### Bias and signed separation
+
+For a common physical roster and voice, order the two role observations by true canonical slot **only in evaluation**. For any one reader with consistent units define
+
+```math
+B=\frac{m_++m_-}{2},\qquad S=\frac{m_+-m_-}{2}.
+```
+
+If predictions subtract $b_+,b_-$ obtained independently for each input, the resulting pair is correct exactly when both events are right and
+
+```math
+S-\frac{b_+-b_-}{2}>
+\left|B-\frac{b_++b_-}{2}\right|+\epsilon.
+```
+
+A truly shared correction cancels in the left side. A single-observation estimator can differ between the two inputs. Measuring only the mean squared midpoint misses that difference.
+
+The [post-hoc audit](../../../tools/rbf-field/q52_diagnose.py) compares the historical direct and Q51b corrected subject axes in their common units. Both events were correct on every one of the 288 supported former/latter pairs per panel.
+
+| Direct → Q51b | Primary | Replication |
+|---|---:|---:|
+| Mean squared midpoint | 12.670 → 6.302 | 37.717 → 20.851 |
+| Positive separation, pairs | 214 → 215 | 159 → 156 |
+| Both directions correct, pairs | 45 → 67 | 10 → 14 |
+| Correct individual directions | 317 → 344 | 286 → 287 |
+
+The paired changes in mean squared midpoint were −6.37 [−9.31, −3.64] and −16.87 [−22.85, −11.19]. Changes in positive separation were +0.35 [−0.69, +1.74] and −1.04 [−2.43, 0] percentage points. Replication failed the previous one-point preservation safeguard. On the direct mixed purchases the selector verified 94 [71, 117] and 91 [65, 117] more claims than direct. That contrast changes the estimator and its scale. It cannot identify bias removal as the mechanism.
+
+### Where the grammatical estimate broke
+
+On 576 eligible former/latter observations per panel, event retrieval was perfect. The three factors had the following outcomes.
+
+| Quantity | Primary | Replication |
+|---|---:|---:|
+| Correct roster order | 548 | 483 |
+| Correct voice | 576 | 444 |
+| Correct subject position | 481 | 355 |
+| All three correct | 457 | 211 |
+| Two errors cancelling | 4 | 71 |
+| Correct ungated product | 461 | 282 |
+| Construction score at least 0.45 | 576 | 236 |
+| Switch repairs / harms | 179 / 45 | 34 / 33 |
+
+The product can conceal deteriorating factors. Even removing the gate entirely would have given only 282 correct on replication, below nearest at 294. This rules out a threshold-only explanation.
+
+### Matched wording check
+
+After seeing the panel difference we [fixed a separate comparison](q52/bridge-plan.json) and embedded 9,216 additional texts. The [test](../../../tools/rbf-field/q52_bridge.py) reused the same 192 rosters, predicates, voices, roles and reference banks. It held the opening “Earlier that day” constant and crossed the roster verb with a clause boundary. Each column below counts correct directions over 576 eligible cases per roster. No purchases or model changes enter this check.
+
+| Roster wording before the target action | Primary nearest / selector | Replication nearest / selector |
+|---|---:|---:|
+| met, and | 331 / 464 | 318 / 440 |
+| spoke, and | 310 / 481 | 300 / 439 |
+| met. Then | 329 / 412 | 323 / 428 |
+| spoke. Then | 304 / 432 | 301 / 424 |
+
+Replacing “, and” by “. Then” cost the selector 52 [30, 74] and 49 [27, 70] primary hits for met and spoke. Replication losses were 12 [−4, 28] and 15 [−3, 33]. Changing the roster verb alone gave intervals spanning zero in all four selector comparisons. The replication roster reached 440 with a familiar clause structure, versus 295 with its original wording. That last change alters several features together. The controlled comparison supports sensitivity to clause structure and leaves the full source of the gap open. These data reuse test families and do not count as an independent third panel.
+
+### Geometry checks
+
+The [ten representations](q52/views.json) used reference-fitted transforms and fixed historical calibrations. The centered inversion versus dilation Gram discrepancy stayed below $2.6\times10^{-15}$. The Q50 raw interaction sum versus half-variance-difference identity held within $3.6\times10^{-15}$. Redistributing the selected event's mass $M_e$ as $M_e(\sigma(32m_*),1-\sigma(32m_*))$ preserved its marginal within $1.2\times10^{-16}$ and left all other events unchanged. Abstentions kept the original distribution. This checks conservation only. The resulting split has no common probability scale across the two readers. The [dataflow table](DATAFLOW.md#q52) reports actual recognition separately.
