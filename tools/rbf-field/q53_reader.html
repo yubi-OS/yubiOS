@@ -35,7 +35,7 @@ button{font-weight:620}
 button:hover:not(:disabled),select:hover{border-color:var(--sea);background:#f4faf6}
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #aa5324;outline-offset:3px}
 button:disabled{opacity:.45;cursor:default}
-.filters{display:grid;grid-template-columns:minmax(210px,1.8fr) 1fr 1fr 1.25fr auto;gap:9px;border-top:1px solid var(--stroke);padding-top:19px}
+.notice{background:#fff1dd;color:#72401e;border:1px solid #f1d9b4;border-radius:8px;padding:11px 15px;margin-bottom:15px;font-size:14px}.filters{display:grid;grid-template-columns:minmax(210px,1.8fr) 1fr 1fr 1.25fr auto;gap:9px;border-top:1px solid var(--stroke);padding-top:19px}
 .filters input,.filters select{width:100%;height:42px}
 .filters label{min-width:0;display:flex;flex-direction:column;gap:5px}
 .filters .search{position:relative}
@@ -169,6 +169,7 @@ h3.decision{font-size:28px}
       <div><span class="tag">Top retrieval</span><strong id="retrieval"></strong><p id="found"></p></div>
     </div>
   </section>
+  <p class="notice" id="notice"></p>
   <section aria-label="Filter recorded claims">
     <div class="filters">
       <label class="search"><span class="tag">Search the gallery</span>
@@ -237,10 +238,10 @@ h3.decision{font-size:28px}
     </table>
     <p class="small">Reader and baseline show accuracy and correct counts. Gain is the difference in percentage points. Filters apply only to the gallery.</p>
     <details><summary>How to interpret the replay</summary>
-      <p>The gallery uses held-out, authored examples. Each claim has one assigned passage. The reference answer describes what follows from that passage. “Unknown” means the passage leaves the claim undecided.</p>
+      <p>The gallery uses held-out, authored examples. Each retrieval searches the same 96 authored passages. Public benchmark passages are excluded from this search. Each claim has one assigned passage. The reference answer describes what follows from that passage. “Unknown” means the passage leaves the claim undecided.</p>
       <p>Reader errors compare the model’s prediction on the given passage with the reference answer. High-score errors also passed the study’s confidence threshold. A prediction below threshold can still be correct.</p>
       <p>Retrieval ranks passages by cosine similarity. The retrieval score measures textual similarity. A different passage may leave the claim undecided even when the assigned passage supports it.</p>
-      <p>Both headline statistics cover the entire gallery. This offline page uses stored scores and sends no requests. Search filters the saved text only.</p>
+      <p>The two SICK rows score the same test pairs. The disjoint version keeps linked sentences out of training for the fold being scored. CommitmentBank uses a custom label mapping. Macro F1 averages the three class F1 scores equally.</p><p>Both headline statistics cover the entire gallery. This offline page uses stored scores and sends no requests. Search filters the saved text only.</p>
     </details>
   </section>
   <footer>Small Semantic Model · Q53 &nbsp; / &nbsp; Recorded evaluation</footer>
@@ -248,7 +249,7 @@ h3.decision{font-size:28px}
 <script type="application/json" id="data">@@DATA@@</script>
 <script>
 'use strict';
-const {labels,panels,examples,macroLabel}=JSON.parse(document.getElementById('data').textContent);
+const {labels,panels,examples,macroLabel,transferPassed}=JSON.parse(document.getElementById('data').textContent);
 const $=id=>document.getElementById(id);
 const pct=x=>(100*x).toFixed(1)+'%';
 const title=s=>s[0].toUpperCase()+s.slice(1).replaceAll('_',' ');
@@ -258,6 +259,8 @@ const ids=new Set(examples.map(x=>x.id));
 const assigned=(x,entry)=>entry.id===x.id;
 const found=examples.filter(x=>assigned(x,x.top[0])).length;
 const hits=examples.filter(x=>x.pred===x.gold).length;
+const joint=examples.filter(x=>assigned(x,x.top[0])&&x.top[0].pred===x.gold).length;
+text('notice',(transferPassed?'':'Q53 failed the transfer criteria. ')+'The reader found the assigned passage and judged the claim correctly in '+joint+' of '+examples.length+' cases. Predictions are unverified.');
 text('accuracy',pct(hits/examples.length));
 text('correct',hits+' of '+examples.length+' correct');
 text('retrieval',pct(found/examples.length));
@@ -318,8 +321,9 @@ function showEvidence(){
   $('decision').className='decision c'+y.pred;
   $('decision').innerHTML='<svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/>'+symbols[y.pred]+'</svg>'+esc(title(labels[y.pred]));
   $('bars').innerHTML=labels.map((label,k)=>'<div class="meter c'+k+'"><div class="split"><span>'+esc(title(label))+'</span><strong>'+pct(y.prob[k])+'</strong></div><div class="track"><div class="fill" style="width:'+pct(y.prob[k])+'"></div></div></div>').join('');
-  text('threshold',retrieving?'Retrieved evidence':x.select?'Passed the confidence threshold':'Below the confidence threshold');
-  text('detail',retrieving?'Threshold decisions apply only to the given passage. Reveal the answer to check which passage was assigned.':'The threshold controls which predictions to retain. A high score alone cannot verify a claim.');
+  const cut=x.cut==null?'':(' of '+pct(x.cut));
+  text('threshold',retrieving?'Retrieved evidence':(x.select?'Passed the threshold':'Below the threshold')+cut);
+  text('detail',retrieving?'The threshold indicator is shown with the given passage. Reveal the answer to check whether this rank found the assigned passage.':'The threshold controls which predictions to retain. A high score alone cannot verify a claim.');
   showAnswer();
 }
 function browse(n){

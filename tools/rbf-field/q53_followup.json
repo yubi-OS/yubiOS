@@ -1,0 +1,482 @@
+[
+  {
+    "id": "z01",
+    "skill": "direction",
+    "passage": "The garden gate swings into the yard. Standing in the alley outside, I can open it only by pushing.",
+    "entails": "Someone opening the gate from the alley has to push it away.",
+    "contradicts": "The gate opens out into the alley.",
+    "unknown": "The latch is on the alley side of the gate."
+  },
+  {
+    "id": "z02",
+    "skill": "direction",
+    "passage": "On the wall map, north is up. The pier is directly below the mill, with a little sketch of a gull beside it.",
+    "entails": "The mill lies north of the pier.",
+    "contradicts": "The pier is due north of the mill.",
+    "unknown": "The gull appears west of the pier."
+  },
+  {
+    "id": "z03",
+    "skill": "direction",
+    "passage": "In the only trade of the day, Niko handed Bea his kite in exchange for her blue marble.",
+    "entails": "Bea gave Niko a marble.",
+    "contradicts": "Bea was the one who parted with a kite in the trade.",
+    "unknown": "Bea had owned the marble longer than Niko had owned the kite."
+  },
+  {
+    "id": "z04",
+    "skill": "direction",
+    "passage": "“Which way does the water go?” I asked. The little leaf I dropped in the steady current drifted from the footbridge toward the bend.",
+    "entails": "The current carried the leaf away from the footbridge.",
+    "contradicts": "The leaf drifted upstream against the current.",
+    "unknown": "The leaf made it all the way to the bend."
+  },
+  {
+    "id": "z05",
+    "skill": "direction",
+    "passage": "A single beam of sunlight came through the skylight and hit the mirror, which sent it onto the stage floor.",
+    "entails": "The mirror reflected light toward the floor.",
+    "contradicts": "The beam reached the stage floor before it first hit the mirror.",
+    "unknown": "The reflected beam landed near the front of the stage."
+  },
+  {
+    "id": "z06",
+    "skill": "direction",
+    "passage": "During the final stretch of the race, Jo passed Kim and stayed ahead of her all the way to the finish. Both finished.",
+    "entails": "Kim finished behind Jo.",
+    "contradicts": "Kim crossed the finish line ahead of Jo.",
+    "unknown": "Jo finished second in the race."
+  },
+  {
+    "id": "z07",
+    "skill": "direction",
+    "passage": "The birthday photo shows the twins facing the camera. In the print, the only twin wearing stripes is on the viewer’s right and the other twin is on the viewer’s left.",
+    "entails": "From the viewer’s perspective, the twin without stripes is to the left of the striped twin.",
+    "contradicts": "The striped twin appears to the viewer’s left of the other twin.",
+    "unknown": "The twin in stripes is the older of the two."
+  },
+  {
+    "id": "z08",
+    "skill": "direction",
+    "passage": "To make the small print, we reduced a large drawing to half its original width without changing its proportions.",
+    "entails": "The drawing is twice as wide as the print.",
+    "contradicts": "The print is taller than the original drawing.",
+    "unknown": "The small print is wider than it is tall."
+  },
+  {
+    "id": "z09",
+    "skill": "direction",
+    "passage": "“Was the parcel for Kit?” No, Kit was the sole sender and Lou was the sole addressee.",
+    "entails": "The parcel was addressed to Lou.",
+    "contradicts": "Lou sent this parcel to Kit.",
+    "unknown": "Lou received the parcel Kit sent."
+  },
+  {
+    "id": "z10",
+    "skill": "direction",
+    "passage": "The wind blew straight from the orchard toward the barn from noon until sunset. At noon the big weather vane pointed directly into the wind.",
+    "entails": "At noon the vane pointed toward the orchard.",
+    "contradicts": "The barn was upwind of the orchard that afternoon.",
+    "unknown": "The weather vane stood on the barn roof."
+  },
+  {
+    "id": "z11",
+    "skill": "exceptions",
+    "passage": "Every seat in the hall has a folding desk except the aisle seats, which have none. Seat 14 is on the aisle.",
+    "entails": "Seat 14 lacks a folding desk.",
+    "contradicts": "All the seats on the aisle have folding desks.",
+    "unknown": "Seat 14 is in the front row."
+  },
+  {
+    "id": "z12",
+    "skill": "exceptions",
+    "passage": "The tray holds two distinct kinds of muffins, lemon and plum. All the muffins contain oats except the lemon ones, which are oat-free.",
+    "entails": "The plum muffins on the tray contain oats.",
+    "contradicts": "Some of the lemon muffins on the tray have oats in them.",
+    "unknown": "The tray holds more plum muffins than lemon muffins."
+  },
+  {
+    "id": "z13",
+    "skill": "exceptions",
+    "passage": "Our workshop fee covers all materials except clay. If you use clay, you pay for it separately. Paint is one of the workshop materials.",
+    "entails": "Paint is included in the workshop fee.",
+    "contradicts": "The fee includes the clay that participants use.",
+    "unknown": "The fee also pays for lunch."
+  },
+  {
+    "id": "z14",
+    "skill": "exceptions",
+    "passage": "“Do you open every day?” The pool is open daily in June with one exception, the first Monday, when it stays closed for cleaning.",
+    "entails": "The pool opens on the second Monday in June.",
+    "contradicts": "The pool opens for part of the first Monday in June.",
+    "unknown": "The pool stays closed on the first Monday in July."
+  },
+  {
+    "id": "z15",
+    "skill": "exceptions",
+    "passage": "At the swap, a green dot meant a book was free to take unless it also had a gold star. Starred books were reserved and off limits. The atlas had both marks.",
+    "entails": "The atlas was reserved.",
+    "contradicts": "Anyone at the swap could take the atlas for free.",
+    "unknown": "The atlas was reserved for a teacher."
+  },
+  {
+    "id": "z16",
+    "skill": "exceptions",
+    "passage": "The first row was set aside for guests, but the two end seats were for ushers only. Val sat in the middle of that row.",
+    "entails": "Val sat in a seat set aside for guests.",
+    "contradicts": "Every seat in the first row was set aside for guests.",
+    "unknown": "Val was one of the invited guests."
+  },
+  {
+    "id": "z17",
+    "skill": "exceptions",
+    "passage": "We stamped every postcard in the box but one. The card with the lighthouse was the one we left unstamped.",
+    "entails": "The lighthouse postcard was the only card in the box we skipped.",
+    "contradicts": "We put a stamp on the lighthouse card.",
+    "unknown": "We mailed the stamped postcards that afternoon."
+  },
+  {
+    "id": "z18",
+    "skill": "exceptions",
+    "passage": "Visitors may take pictures anywhere in the house, including the kitchen, except in the study. Only staff may take pictures there. Teo is a visitor and is not on staff.",
+    "entails": "Teo may photograph the kitchen in the house.",
+    "contradicts": "Teo has permission to take pictures in the study.",
+    "unknown": "Teo took a picture of the kitchen."
+  },
+  {
+    "id": "z19",
+    "skill": "exceptions",
+    "passage": "In our game a pair earns five points, with a special rule for a pair of aces. Those earn eight points instead. I drew two queens.",
+    "entails": "My pair of queens is worth five points.",
+    "contradicts": "A pair of aces earns thirteen points under our rules.",
+    "unknown": "A pair of queens is enough to win this game."
+  },
+  {
+    "id": "z20",
+    "skill": "exceptions",
+    "passage": "All the pots under the awning escaped the rain. One of them, the pot by the door, got wet from a dripping hose. The basil was in that pot.",
+    "entails": "The basil pot got wet despite being sheltered from the rain.",
+    "contradicts": "Rain soaked the pot by the door.",
+    "unknown": "The dripping hose got the basil leaves wet."
+  },
+  {
+    "id": "z21",
+    "skill": "chains",
+    "passage": "A little brass key is in the side pocket of my backpack. The backpack is zipped inside the large suitcase.",
+    "entails": "The large suitcase contains a key.",
+    "contradicts": "The brass key is outside the suitcase.",
+    "unknown": "The suitcase is in the trunk of a car."
+  },
+  {
+    "id": "z22",
+    "skill": "chains",
+    "passage": "Each person on the mural team got a green apron. Anyone who got a green apron also got a brush. Liv was on the mural team.",
+    "entails": "Liv received both a brush and an apron.",
+    "contradicts": "Liv got an apron but went without a brush.",
+    "unknown": "Everyone who got a brush was on the mural team."
+  },
+  {
+    "id": "z23",
+    "skill": "chains",
+    "passage": "The bakery costs less to rent than the corner shop. The corner shop, in turn, rents for less than the studio.",
+    "entails": "Of these three places the studio has the highest rent.",
+    "contradicts": "Renting the bakery costs more than renting the studio.",
+    "unknown": "The studio rent is double the bakery rent."
+  },
+  {
+    "id": "z24",
+    "skill": "chains",
+    "passage": "“Where’s the book club meeting?” It’s in the same room as yesterday’s chess lesson. That lesson was in the library’s only upstairs room.",
+    "entails": "The book club is meeting upstairs in the library.",
+    "contradicts": "The book club meeting is on the library’s ground floor.",
+    "unknown": "The chess teacher belongs to the book club."
+  },
+  {
+    "id": "z25",
+    "skill": "chains",
+    "passage": "Mara’s only sibling is her brother Quinn. Quinn is the father of a girl named Pia.",
+    "entails": "Mara is a sibling of Pia’s father.",
+    "contradicts": "Pia’s father is an only child.",
+    "unknown": "Pia is Quinn’s only daughter."
+  },
+  {
+    "id": "z26",
+    "skill": "chains",
+    "passage": "All the apples from the west tree went into the red basket. We used every apple in that basket for pies and none for juice. This big apple came from the west tree.",
+    "entails": "We used the big apple for pies.",
+    "contradicts": "The big apple was used for juice.",
+    "unknown": "The pies contained only apples from the west tree."
+  },
+  {
+    "id": "z27",
+    "skill": "chains",
+    "passage": "The band plays right after the choir, and the choir performs later in the day than the puppet show. All three acts use the same stage.",
+    "entails": "The puppet show comes before the band.",
+    "contradicts": "The band takes the stage before the puppet show.",
+    "unknown": "The choir starts immediately after the puppet show."
+  },
+  {
+    "id": "z28",
+    "skill": "chains",
+    "passage": "Our tour stops at each town along the branch line. Every town on the line has a public fountain. Fernwick is one of the towns on that line.",
+    "entails": "Fernwick has a fountain and is a stop on the tour.",
+    "contradicts": "The tour skips Fernwick.",
+    "unknown": "The tour stops at Fernwick’s fountain."
+  },
+  {
+    "id": "z29",
+    "skill": "chains",
+    "passage": "The pattern on the curtain matches the pattern on the cushion exactly. The cushion has the same pattern as the rug, a row of red boats on white.",
+    "entails": "The curtain has a pattern of red boats.",
+    "contradicts": "The curtain and the rug have different patterns.",
+    "unknown": "The curtain is made of the same fabric as the cushion."
+  },
+  {
+    "id": "z30",
+    "skill": "chains",
+    "passage": "Every parcel bound for the island travels on the ferry. All parcels on the ferry go through the dock office first. The box of yarn is a parcel bound for the island.",
+    "entails": "The yarn parcel goes through the dock office before its ferry ride.",
+    "contradicts": "The yarn parcel bypasses the dock office on the way to the ferry.",
+    "unknown": "The box of yarn is the first parcel loaded onto the ferry."
+  },
+  {
+    "id": "z31",
+    "skill": "time",
+    "passage": "The museum clock showed ten past four when it stopped this afternoon. It was five minutes slow at that instant.",
+    "entails": "The actual time was 4:15 p.m. when the clock stopped.",
+    "contradicts": "The clock stopped at 4:05 p.m. by the correct time.",
+    "unknown": "The museum clock was five minutes slow this morning."
+  },
+  {
+    "id": "z32",
+    "skill": "time",
+    "passage": "“I’ll call you tomorrow,” said June on Friday. She kept that promise just before lunch.",
+    "entails": "June made the promised call on Saturday.",
+    "contradicts": "June made the promised call on Sunday.",
+    "unknown": "June made the promised call before ten on Saturday morning."
+  },
+  {
+    "id": "z33",
+    "skill": "time",
+    "passage": "The show was due to start at seven, but the curtain went up twenty minutes late. The first act ran for exactly forty minutes from curtain up.",
+    "entails": "The first act ended at eight.",
+    "contradicts": "The first act was over by a quarter to eight.",
+    "unknown": "The audience had a twenty-minute break after the first act."
+  },
+  {
+    "id": "z34",
+    "skill": "time",
+    "passage": "In May I moved out of the flat above the bakery and went to live on the coast. By July I was back in town, living in my new flat above the florist.",
+    "entails": "The move to the coast came before my return to town.",
+    "contradicts": "I first moved out of the bakery flat that July.",
+    "unknown": "I moved back to town in June."
+  },
+  {
+    "id": "z35",
+    "skill": "time",
+    "passage": "It was still dark when we left the campsite. The sun rose while we were crossing the meadow, well before we reached the lake.",
+    "entails": "Sunrise came after we left camp and before we got to the lake.",
+    "contradicts": "We had already reached the lake when the sun came up.",
+    "unknown": "We spent an hour crossing the meadow."
+  },
+  {
+    "id": "z36",
+    "skill": "time",
+    "passage": "The bus calls at my stop every fifteen minutes from 8 a.m. until noon. This morning it ran exactly on schedule. I reached the stop at 8:16 a.m.",
+    "entails": "The next scheduled bus after I arrived was at 8:30 a.m.",
+    "contradicts": "There was a scheduled bus at 8:20 a.m.",
+    "unknown": "I took the 8:30 a.m. bus."
+  },
+  {
+    "id": "z37",
+    "skill": "time",
+    "passage": "The paint was still wet at noon. It dried completely sometime between noon and two and stayed dry for the rest of the day.",
+    "entails": "At three that afternoon the paint was dry.",
+    "contradicts": "The paint was already dry at noon.",
+    "unknown": "The paint was wet at one that afternoon."
+  },
+  {
+    "id": "z38",
+    "skill": "time",
+    "passage": "Yesterday was the last day of April. The new reading room opened two days ago.",
+    "entails": "The reading room opened on April 29.",
+    "contradicts": "The reading room opened on the first day of May.",
+    "unknown": "The reading room opened on a weekday."
+  },
+  {
+    "id": "z39",
+    "skill": "time",
+    "passage": "“Did the rain last through the picnic?” It started halfway through and kept falling for an hour after we packed up at the end.",
+    "entails": "It was raining when we packed up.",
+    "contradicts": "The rain ended before the picnic did.",
+    "unknown": "The rain lasted two hours in all."
+  },
+  {
+    "id": "z40",
+    "skill": "time",
+    "passage": "On Monday the shop rescheduled its Friday delivery for two days earlier. On Tuesday it delayed that new delivery by one day, and the order arrived on the revised date.",
+    "entails": "The order arrived on Thursday.",
+    "contradicts": "Wednesday was the final delivery day.",
+    "unknown": "The shop notified the customer of both changes."
+  },
+  {
+    "id": "z41",
+    "skill": "attribution",
+    "passage": "“That’s a heron,” said Nell. “A crane, surely,” replied Gus. Neither got a clear look before the bird flew off.",
+    "entails": "Gus suggested the bird was a crane.",
+    "contradicts": "Nell called the bird a crane in the quoted exchange.",
+    "unknown": "The bird that flew off was a heron."
+  },
+  {
+    "id": "z42",
+    "skill": "attribution",
+    "passage": "In his review, Ben praised the sets but called the music dull. His sister found the music thrilling and thought it was the best part.",
+    "entails": "Ben and his sister had different opinions of the music.",
+    "contradicts": "Ben’s review described the music as exciting.",
+    "unknown": "Ben’s sister liked the sets as much as he did."
+  },
+  {
+    "id": "z43",
+    "skill": "attribution",
+    "passage": "The guidebook lists the walk as easy. Our host disagrees and rates it difficult, even in dry weather.",
+    "entails": "Our host considers the walk difficult in dry conditions.",
+    "contradicts": "The guidebook and our host give the walk the same rating.",
+    "unknown": "We found the walk easy in dry weather."
+  },
+  {
+    "id": "z44",
+    "skill": "attribution",
+    "passage": "“I heard from Pat that the café is moving,” said Ira. “I haven’t checked that myself.”",
+    "entails": "Ira credited Pat as the source of the news about the café.",
+    "contradicts": "Ira claimed to have personally verified the move.",
+    "unknown": "The café is moving to a new location."
+  },
+  {
+    "id": "z45",
+    "skill": "attribution",
+    "passage": "Ada wrote the words to the play, and Mo directed it. A misprint in the program credited Mo alone with writing it.",
+    "entails": "The program named Mo as the sole writer.",
+    "contradicts": "The program credited Ada with writing the play.",
+    "unknown": "Ada also acted in the play."
+  },
+  {
+    "id": "z46",
+    "skill": "attribution",
+    "passage": "The baker blames the flat loaf on old yeast. His assistant insists the yeast was fresh and blames a cold kitchen instead.",
+    "entails": "The assistant thinks the kitchen temperature caused the problem.",
+    "contradicts": "The baker and his assistant agree that stale yeast was to blame.",
+    "unknown": "The yeast used in the loaf was fresh."
+  },
+  {
+    "id": "z47",
+    "skill": "attribution",
+    "passage": "“Who suggested the picnic?” Lee pointed at Sal, but Sal shook her head and said, “It was your idea alone, Lee.”",
+    "entails": "Sal attributed the picnic idea to Lee.",
+    "contradicts": "Sal claimed the picnic was her own idea.",
+    "unknown": "Lee was the first person to suggest the picnic."
+  },
+  {
+    "id": "z48",
+    "skill": "attribution",
+    "passage": "The newspaper predicted a draw. On the radio, an announcer predicted a home win. In the end the visitors won.",
+    "entails": "The radio announcer picked the home side to win.",
+    "contradicts": "The newspaper correctly predicted the result.",
+    "unknown": "The visiting side won by a single goal."
+  },
+  {
+    "id": "z49",
+    "skill": "attribution",
+    "passage": "At the meeting, Pia read aloud a note written by Dev opposing the change. Pia then spoke in favor of it.",
+    "entails": "Pia voiced support for the change after reading Dev’s objection.",
+    "contradicts": "Dev’s note argued in favor of the change.",
+    "unknown": "Pia had supported the change before the meeting."
+  },
+  {
+    "id": "z50",
+    "skill": "attribution",
+    "passage": "“I wish the ferry ran later,” said Oli. Ruth replied that the current last sailing suited her perfectly.",
+    "entails": "Ruth was happy with the time of the last sailing.",
+    "contradicts": "Oli’s quoted wish was for an earlier last sailing.",
+    "unknown": "Ruth usually takes the last ferry."
+  },
+  {
+    "id": "z51",
+    "skill": "count",
+    "passage": "I bought a dozen rolls and set aside three for later. I split the rest evenly among three baskets.",
+    "entails": "Each basket got three rolls.",
+    "contradicts": "Four rolls went into each basket.",
+    "unknown": "The three rolls I set aside were all plain."
+  },
+  {
+    "id": "z52",
+    "skill": "count",
+    "passage": "Six friends turned up for the walk. Two brought one dog each and a third brought a pair of dogs. The other three came without pets.",
+    "entails": "The six friends brought four dogs in all.",
+    "contradicts": "Most of the six friends brought a dog.",
+    "unknown": "The two dogs brought by the same person were the same breed."
+  },
+  {
+    "id": "z53",
+    "skill": "count",
+    "passage": "There were eight names on the list. We removed two, then added one new name. Nobody appeared twice.",
+    "entails": "Seven names remained on the list.",
+    "contradicts": "The changes left the number of names unchanged.",
+    "unknown": "The new name came last in alphabetical order."
+  },
+  {
+    "id": "z54",
+    "skill": "count",
+    "passage": "“How many jars did we fill?” We filled six jars in each of two boxes, plus another five jars that didn’t fit in either box.",
+    "entails": "We filled seventeen jars altogether.",
+    "contradicts": "Fewer than fifteen jars were filled.",
+    "unknown": "We had an empty box for the five extra jars."
+  },
+  {
+    "id": "z55",
+    "skill": "count",
+    "passage": "Of the ten children in art class, exactly seven chose crayons and exactly six chose paints. Every child chose at least one of the two.",
+    "entails": "Three children chose both crayons and paints.",
+    "contradicts": "None of the children chose both paints and crayons.",
+    "unknown": "A child who chose both used the paints first."
+  },
+  {
+    "id": "z56",
+    "skill": "count",
+    "passage": "The café has four tables, each with two seats, and no other seating. At noon three tables were full of customers, and a lone customer sat opposite an empty seat at the fourth.",
+    "entails": "One of the eight seats was empty at noon.",
+    "contradicts": "At noon there were six seated customers in all.",
+    "unknown": "The customer sitting alone ordered coffee."
+  },
+  {
+    "id": "z57",
+    "skill": "count",
+    "passage": "I started the week with five library books, returned them all on Monday and borrowed three others on Wednesday. Those were my only library transactions that week.",
+    "entails": "I borrowed fewer books than I returned that week.",
+    "contradicts": "I returned exactly three books on Monday.",
+    "unknown": "I read all five books before returning them."
+  },
+  {
+    "id": "z58",
+    "skill": "count",
+    "passage": "The blue ribbon is 30 centimeters long. I cut the red ribbon into three equal pieces, each exactly as long as the blue ribbon. There were no scraps.",
+    "entails": "The red ribbon measured 90 centimeters before I cut it.",
+    "contradicts": "The original red ribbon was twice the length of the blue one.",
+    "unknown": "The red ribbon was the same width as the blue one."
+  },
+  {
+    "id": "z59",
+    "skill": "count",
+    "passage": "Our club has twenty members. Exactly a quarter of them missed the vote, and everyone else cast one ballot.",
+    "entails": "Fifteen ballots were cast by club members.",
+    "contradicts": "Only five members cast ballots.",
+    "unknown": "Eight members voted in favor of the proposal."
+  },
+  {
+    "id": "z60",
+    "skill": "count",
+    "passage": "The first tray held nine biscuits and the second held five. I moved two biscuits from the first tray to the second without eating any.",
+    "entails": "The two trays ended up with equal numbers of biscuits.",
+    "contradicts": "The first tray still had two more biscuits than the second.",
+    "unknown": "The two biscuits I moved were the same size."
+  }
+]
