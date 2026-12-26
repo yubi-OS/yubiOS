@@ -6,6 +6,8 @@
     python tools/rbf-field/ssm_cli.py verify sourced.json --weights reader.npz
     python tools/rbf-field/ssm_cli.py readback return.json --weights reader.npz
 
+Default proposals use balanced nearest and readback uses the corrected passive
+reader. Pass --experimental-selector to use the Q52 proposal and queue.
 Use "-" for stdin. Start with {"events":[["Aya","helped","Bea"]]} and optionally
 "key_verbs":["assisted"]. Each verb must work unchanged in past and passive.
 The event order defines the bank. Slot 2*i is left acting on right, 2*i+1
@@ -33,6 +35,78 @@ import sys
 from pathlib import Path
 
 import numpy as np
+
+
+class NearestReader:
+    """Use nearest margins and the supplied priority order. Keep passive readback."""
+
+    def __init__(self, reader):
+        self.readback = reader.readback
+        self._inputs = reader._inputs
+
+    @staticmethod
+    def _nearest(x, bank):
+        from q52_model import bank_inputs, slots
+        from scipy.special import expit
+
+        f = bank_inputs(x, bank)
+        margin = f["base"]
+        s = slots(f, margin)
+        # Same bounded nearest score used by the study for uncertain queries.
+        c = np.where(s < 0, 0, expit(np.minimum(350 * abs(margin), 2)))
+        return s, margin, c
+
+    def propose(self, x, bank):
+        s, m, c = self._nearest(*self._inputs(x, bank))
+        return {
+            "slot": int(s[0]),
+            "reader": "abstain" if s[0] < 0 else "nearest",
+            "margin": float(m[0]),
+            "confidence": float(c[0]),
+        }
+
+    def acquire(self, vectors, bank, budget, fallback=None):
+        from q52_model import schedule, unit
+
+        x = unit(vectors)
+        if (
+            x.ndim != 2
+            or not len(x)
+            or x.shape[1] != 1024
+            or type(budget) is not int
+            or not 0 <= budget <= len(x)
+        ):
+            raise ValueError("invalid query collection or budget")
+        rank = np.arange(len(x)) if fallback is None else np.asarray(fallback)
+        if (
+            rank.shape != (len(x),)
+            or rank.dtype.kind not in "fiu"
+            or not np.isfinite(rank).all()
+            or len(np.unique(rank)) != len(x)
+        ):
+            raise ValueError("expected one distinct priority rank per row")
+        s, _, c = self._nearest(x, unit(bank))
+        return {
+            "checks": schedule(rank, s, range(len(x)), budget),
+            "slots": s.tolist(),
+            "switched": [False] * len(x),
+            "confidence": c.tolist(),
+        }
+
+
+def add_selector_flag(parser):
+    parser.add_argument(
+        "--experimental-selector",
+        action="store_true",
+        help="Use the experimental Q52 proposal and acquisition policy instead of balanced nearest.",
+    )
+
+
+def load_reader(args):
+    from q52_model import Reader
+
+    reader = Reader(args.weights)
+    return reader if args.experimental_selector else NearestReader(reader)
 
 
 def _events(request):
@@ -197,6 +271,7 @@ def main(argv=None):
     )
     parser.add_argument("input", nargs="?", default="-")
     parser.add_argument("--weights", type=Path)
+    add_selector_flag(parser)
     args = parser.parse_args(argv)
     if args.mode != "keys" and not args.weights:
         parser.error("--weights is required for inference")
@@ -209,9 +284,7 @@ def main(argv=None):
         request = json.loads(text, object_pairs_hook=_unique)
         reader = None
         if args.mode != "keys":
-            from q52_model import Reader
-
-            reader = Reader(args.weights)
+            reader = load_reader(args)
         print(
             json.dumps(
                 run(args.mode, request, reader), ensure_ascii=False, allow_nan=False

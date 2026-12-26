@@ -10,8 +10,7 @@ from urllib.error import URLError
 from urllib.request import Request, urlopen
 
 import numpy as np
-from q52_model import Reader
-from ssm_cli import _unique, run
+from ssm_cli import _unique, add_selector_flag, load_reader, run
 
 
 def cloudflare(texts):
@@ -102,13 +101,12 @@ def main():
         required=True,
         help="Send the observation, reference sentences and any verified passive to Cloudflare Workers AI for embedding.",
     )
+    add_selector_flag(ap)
     args = ap.parse_args()
     try:
         data = json.loads(args.request.read_text(), object_pairs_hook=_unique)
         print(
-            json.dumps(
-                process(data, Reader(args.weights), cloudflare), ensure_ascii=False
-            )
+            json.dumps(process(data, load_reader(args), cloudflare), ensure_ascii=False)
         )
     except (OSError, ValueError, TypeError, URLError) as error:
         print(json.dumps({"status": "error", "reason": str(error)}), file=sys.stderr)

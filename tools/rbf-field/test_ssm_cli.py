@@ -154,9 +154,8 @@ class CLI(unittest.TestCase):
         # Exercise the CLI with real serialized floats and the packet round trip.
         def call(mode, data, slot):
             stream = io.StringIO()
-            module = type("TestModel", (), {"Reader": lambda path: Stub(slot)})
             with (
-                patch.dict("sys.modules", {"q52_model": module}),
+                patch("ssm_cli.load_reader", return_value=Stub(slot)),
                 patch("sys.stdin", io.StringIO(json.dumps(data))),
                 redirect_stdout(stream),
             ):
@@ -202,3 +201,64 @@ class CLI(unittest.TestCase):
         with self.assertRaises(ValueError):
             process(dict(data, observation="Bea helped Aya."), Stub(), embed)
         self.assertEqual(len(calls), 1)
+
+    def test_default_nearest_policy(self):
+        from q52_model import Reader
+        from ssm_cli import NearestReader
+
+        base = Reader.__new__(Reader)
+        reader = NearestReader(base)
+        self.assertEqual(reader.readback, base.readback)
+        x, y = np.eye(2, 1024)
+        bank = np.tile(y, (1, 20, 1))
+        bank[0, 4:8] = x
+        bank[0, 12:16] = x
+        self.assertEqual(reader.propose(x, bank)["reader"], "nearest")
+        self.assertEqual(reader.propose(x + y, bank)["slot"], -1)
+        vectors = [x, x, y]
+        a = reader.acquire(vectors, bank, 2)
+        self.assertEqual(a["checks"], [0, 2])
+        self.assertEqual(a["slots"], [0, 0, 1])
+        self.assertEqual(a["switched"], [False] * 3)
+        self.assertEqual(
+            reader.acquire(vectors, bank, 2, [20, 10, 5])["checks"], [2, 1]
+        )
+        for ranks in [[1, 1, 3], [1, 2], [0, 1, float("nan")], ["1", "2", "3"]]:
+            with self.assertRaises(ValueError):
+                reader.acquire(vectors, bank, 2, ranks)
+        for budget in [True, 4, -1]:
+            with self.assertRaises(ValueError):
+                reader.acquire(vectors, bank, budget)
+        with self.assertRaises(ValueError):
+            reader.acquire([x, 0 * x], bank, 1)
+
+    def test_selector_requires_opt_in(self):
+        import ssm_text
+        from ssm_cli import NearestReader
+
+        for flag in [[], ["--experimental-selector"]]:
+            with (
+                patch("q52_model.Reader") as model,
+                patch("ssm_cli.run", return_value={}) as process,
+                patch("sys.stdin", io.StringIO("{}")),
+                redirect_stdout(io.StringIO()),
+            ):
+                self.assertEqual(
+                    main(["propose", "-", "--weights", "reader.npz", *flag]), 0
+                )
+                actual = process.call_args.args[2]
+                self.assertEqual(actual is model.return_value, bool(flag))
+                if not flag:
+                    self.assertIsInstance(actual, NearestReader)
+            with (
+                patch("q52_model.Reader") as model,
+                patch("ssm_text.process", return_value={}) as process,
+                patch("pathlib.Path.read_text", return_value="{}"),
+                patch("sys.argv", ["ssm_text.py", "query.json", "--cloudflare", *flag]),
+                redirect_stdout(io.StringIO()),
+            ):
+                self.assertEqual(ssm_text.main(), 0)
+                actual = process.call_args.args[1]
+                self.assertEqual(actual is model.return_value, bool(flag))
+                if not flag:
+                    self.assertIsInstance(actual, NearestReader)
