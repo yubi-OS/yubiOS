@@ -4,20 +4,44 @@ on:
 permissions:
   contents: read
 jobs:
-  native-cross-disposable-probe:
-    name: Native ARM64 bootc AMD64 OCI disposable probe (no card, no VM)
+  native-cross-timeout-diagnosis:
+    name: Read-only diagnosis of native bootc probe 99
     if: github.ref == 'refs/heads/rock1-native-bootc-probe-20261225'
     runs-on: [self-hosted, Linux, ARM64, KVM]
-    timeout-minutes: 100
+    timeout-minutes: 5
     concurrency:
       group: rock1-native-cross-disposable-probe
       cancel-in-progress: false
     steps:
-      - name: Checkout the isolated probe branch
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - name: Run the disposable-only native installer probe
+      - name: Inspect only the retained disposable test and bounded kernel events
+        shell: bash
         run: |
-          bash -n scripts/probe-native-arm64-bootc-amd64.sh
-          bash scripts/probe-native-arm64-bootc-amd64.sh
+          set -euo pipefail
+          export PATH="/usr/sbin:/sbin:$PATH"
+          [[ "$(hostname -s)" == rock1 && "$(uname -m)" == aarch64 ]]
+          base=/mnt/extended
+          work="$base/yubios-native-cross-probe.AQIT3oAW"
+          [[ "$(findmnt -n -o SOURCE -T "$base")" == /dev/sda1 ]]
+          [[ "$(findmnt -n -o SOURCE -T /var/lib/containers)" == '/dev/sda1[/containers]' ]]
+          echo "stage=external-store-status"
+          cat /sys/fs/ext4/sda1/errors_count
+          df -h "$base"
+          uptime
+          if [[ -d "$work" ]]; then
+            [[ "$(realpath "$work")" == "$work" ]]
+            sudo timeout 10s find "$work" -maxdepth 2 -printf '%y %s %p\n' | head -n 60 || true
+            for m in "$work/target" "$work/target/boot"; do
+              findmnt -M "$m" -n -o SOURCE,FSTYPE,TARGET || true
+            done
+            if [[ -f "$work/probe.img" ]]; then
+              sudo timeout 10s losetup -j "$work/probe.img" || true
+              stat -c 'size=%s allocated_blocks=%b' "$work/probe.img"
+            fi
+          else
+            echo "Retained test directory no longer exists"
+          fi
+          echo "stage=relevant-process-state"
+          ps -eo pid,ppid,stat,etime,comm,wchan:24 | awk 'NR==1 || $5 ~ /^(bootc|podman|conmon|skopeo|fuse-overlayfs|systemd-mount|mount|umount)$/'
+          echo "stage=bounded-kernel-events"
+          sudo timeout 20s journalctl -k --utc --since '2026-12-25 23:58:38 UTC' --until '2026-12-26 00:42:00 UTC' --no-pager | grep -Ei 'oom|out of memory|killed process|blocked for more than|hung task|I/O error|EXT4-fs.*(error|warn)|overlayfs.*(error|warn)|sda.*(reset|error|timeout)|loop7.*(error|warn)' | tail -n 100 || true
+          echo "stage=read-only-diagnosis-complete"
