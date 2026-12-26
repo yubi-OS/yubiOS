@@ -6,12 +6,15 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
+import q52_acceptance
+import q52_bridge
 import q52_data
+import q52_diagnose
 import q52_evaluate
 import q52_fit
 import q52_freeze
 import q52_views
-from q48_data import digest
+from q48_data import digest, save
 from q52_model import D
 
 
@@ -69,17 +72,40 @@ def score(new, history, root):
             unpack(z, root, f"return{i}.f32")
         q52_evaluate.retry(root)
         q52_views.run(history, root)
-        for name in ["primary.json", "replication.json", "views.json", "retry.json"]:
+        q52_bridge.generate(root)
+        assert digest(root / "bridge-plan.json") == digest(D / "bridge-plan.json")
+        for i in range(0, q52_data.N, q52_bridge.BATCH):
+            unpack(z, root, f"syntax{i}.f32")
+        q52_bridge.run(root)
+        q52_diagnose.run(root)
+        save(root / "acceptance.json", q52_acceptance.acceptance(root))
+        for name in [
+            "primary.json",
+            "replication.json",
+            "views.json",
+            "retry.json",
+            "bridge.json",
+            "diagnosis.json",
+            "acceptance.json",
+        ]:
+            assert (root / name).read_bytes() == z.read(name), name
             assert digest(root / name) == digest(D / name), name
-        for name in ["reports.json", "receipts.json", "groups.json"]:
+        for name in [
+            "reports.json",
+            "receipts.json",
+            "groups.json",
+            "bridge-rows.json",
+        ]:
             assert (root / name).read_bytes() == z.read(name), name
         print(
-            "Reproduced EV02 receipts, paired statistics, independent recount, all views and return pass.",
+            "Reproduced EV02 receipts, paired statistics, independent recount, all views, return pass, syntax controls, diagnosis and CLI checks.",
             flush=True,
         )
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Replay requires Python assertions enabled")
     with TemporaryDirectory() as tmp:
         history, root = Path(tmp) / "history", Path(tmp) / "study"
         prepare(Path(sys.argv[1]), history, root)

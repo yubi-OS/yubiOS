@@ -69,7 +69,11 @@ def build(root, path):
                 "confidence": blind["confidence"][j],
                 "abstain": blind["slots"]["selector"][j] == -1,
             }
-            for pos, arm in enumerate(arms):
+            for label, pos, arm in [
+                ("nearest", 0, "nearest"),
+                ("safe", 0, "nearest"),
+                ("selector", 1, "selector"),
+            ]:
                 slot = blind["slots"][arm][j]
                 asked, reply = checks[arm].get(j, (slot, "skipped"))
                 if asked != slot:
@@ -78,7 +82,7 @@ def build(root, path):
                 if reply == "yes":
                     if not groups[i, slot][pos] or slot == -1:
                         raise ValueError("Missing verified message")
-                    key = "nearest" if pos == 0 else "shrink"
+                    key = "nearest" if label == "nearest" else "shrink"
                     first = blind["read"][key][slot]
                     before, second = changes.get((i, slot, key), (first, first))
                     if before != first:
@@ -89,7 +93,7 @@ def build(root, path):
                         second=second == slot,
                         decoded=claim(second),
                     )
-                row[arm] = item
+                row[label] = item
             rows.append(row)
         panels.append(
             {
@@ -99,6 +103,16 @@ def build(root, path):
                 "eligible": totals["selector"]["eligible"],
                 "checks": totals["selector"]["checks"],
                 "metrics": metrics,
+                "safeMetrics": [[label, a, a, 0, 0, 0] for label, a, *_ in metrics[:2]]
+                + [
+                    [
+                        "Delivered",
+                        totals["nearest"]["nearest"],
+                        totals["nearest"]["shrink"],
+                        *report["deltaAnd95"]["mixed"]["reader"],
+                    ]
+                ],
+                "safeSecond": retry["counts"][number][0],
                 "rows": rows,
                 "second": [retry["counts"][number][j][j] for j in (0, 1)],
             }
@@ -131,7 +145,7 @@ table{width:100%;border-collapse:collapse;margin:9px 0 6px;font-size:14px}
 th,td{text-align:right;padding:3px 0}th:first-child,td:first-child{text-align:left}
 td{border-top:1px solid #e1e6e2}td:nth-child(3){color:#006253;font-weight:700}
 .panel p{font-size:12px}.note{margin:10px 0 24px;font-size:13px}
-.bar{margin-bottom:12px;flex-wrap:wrap}.bar button{padding:6px 14px;border-radius:6px}
+.modes{display:flex;gap:8px}.modes button{padding:8px 13px;font-weight:650;font-size:14px}.modes button[aria-pressed=true]{background:#102e32;color:white}#summary{margin:10px 0 18px;color:#173e3a}.bar{margin-bottom:12px;flex-wrap:wrap}.bar button{padding:6px 14px;border-radius:6px}
 .bar nav{display:flex;gap:7px;align-items:center}button:disabled{cursor:default;opacity:.4}
 #position{font:13px ui-monospace,monospace;min-width:64px;text-align:center}
 .work{display:grid;grid-template-columns:minmax(240px,31%) minmax(0,1fr);background:white;border:1px solid #cfd9d4;border-radius:12px;overflow:hidden}
@@ -162,7 +176,9 @@ article{padding:15px}table{font-size:12px}th{font-size:9px;letter-spacing:0}.sid
 <path d="M12 10h15l-4-4m-3 16H5l4 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
 Small Semantic Model</strong><span class="tag">Q52 · Offline replay</span></div></header>
 <main><h1>Direction and delivery</h1>
-<p class="lead">Follow one observation through a recorded experiment. Compare the nearest reference with the reader selected by SSM.</p>
+<p class="lead">Compare two ways to preserve who did what to whom. Choose a policy and follow a recorded observation from proposal to readback.</p>
+<div class="modes"><button id="safe">Default reader</button><button id="selector">Experimental selector</button></div>
+<p id="summary" aria-live="polite"></p>
 <div class="grid" id="panels" aria-label="Choose a test panel"></div>
 <p class="note">Full mixed panels · Sealed counts of eligible directions. Changes and 95% intervals use paired family resampling. The second pass re-embedded verified messages separately.</p>
 <div class="bar"><h2 id="heading"></h2><nav aria-label="Browse observations"><button id="prev">← Previous</button><span id="position"></span><button id="next">Next →</button></nav></div>
@@ -175,17 +191,25 @@ Small Semantic Model</strong><span class="tag">Q52 · Offline replay</span></div
 </main>
 <script type="application/json" id="records">@@PANELS@@</script>
 <script>
-const panels=JSON.parse(document.getElementById('records').textContent), $=id=>document.getElementById(id);
+const source=JSON.parse(document.getElementById('records').textContent), $=id=>document.getElementById(id);
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const sign=x=>x>0?'+'+x:String(x).replace('-','−');
 const pill=(s,c='')=>'<span class="pill '+c+'">'+esc(s)+'</span>';
 const labels={yes:'Verified',no:'Rejected',unknown:'Unknown',conflict:'Conflict',skipped:'Unchecked'};
 const color=s=>s==='yes'?'good':s==='skipped'?'':'bad';
-let p=0,j=0;
+let p=0,j=0,panels=[],policy='safe';
+function change(mode){
+ policy=mode;
+ const safe=mode==='safe', previous=j;
+ panels=source.map(a=>({...a,metrics:safe?a.safeMetrics:a.metrics,second:safe?a.safeSecond:a.second,rows:a.rows.map(r=>safe?{...r,selector:r.safe,switch:false,abstain:r.nearest.claim==='Abstained'}:r)}));
+ for(const id of ['safe','selector'])$(id).setAttribute('aria-pressed',id===mode);
+ $('summary').textContent=safe?'Changing only the passive reader preserved 10 more directions on the primary panel and 18 more on replication. Both policies checked the same observations.':'The selector changed proposals and purchases. Delivery rose on both panels, but it oriented five fewer directions on replication.';
+ $('panels').replaceChildren();panels.forEach(panel);choose(p);show(previous);
+}
 function panel(a,i){
  const b=document.createElement('button');b.className='panel';
  b.innerHTML=`<span class="flex"><b>${a.name}</b><span class="tag pick"></span></span>
- <p>${a.n} families · ${a.eligible} eligible directions · ${a.checks} selector checks</p>
+ <p>${a.n} families · ${a.eligible} eligible directions · ${a.checks} checks per policy</p>
  <table><thead><tr><th>Sealed</th><th>Nearest</th><th>SSM</th><th>Change</th><th>95% interval</th></tr></thead><tbody>${a.metrics.map(([label,x,y,d,lo,hi])=>`<tr><td>${label}</td><td>${x}</td><td>${y}</td><td>${sign(d)}</td><td>[${sign(lo)}, ${sign(hi)}]</td></tr>`).join('')}</tbody></table>
  <p>Second pass delivered &nbsp; <b>${a.second[0]}</b> nearest &nbsp;·&nbsp; <b>${a.second[1]}</b> SSM</p>`;
  b.onclick=()=>choose(i);$('panels').append(b);
@@ -214,10 +238,10 @@ function show(n){
  if(rect.bottom>box.bottom||rect.top<box.top)list.scrollTop+=rect.top-box.top;
  if(rect.right>box.right||rect.left<box.left)list.scrollLeft+=rect.left-box.left;
  $('trace').innerHTML=`<div class="flex"><small>Observation · index ${r.index}</small>${pill(r.abstain?'Abstained':r.switch?'Switched direction':'Kept nearest',r.switch?'bad':'')}</div>
- <div class="quote">${esc(r.input)}</div><div class="choice">${side(r.nearest,'Nearest baseline')}${side(r.selector,r.abstain?'SSM · abstained':r.switch?'SSM · grammatical':'SSM · nearest')}</div>
- <p class="explain">SSM orientation score <strong>${r.confidence.toFixed(3)}</strong> · Each policy chooses its own checks. The SSM receiver uses the corrected passive reader even when the proposal stays with nearest.</p>`;
+ <div class="quote">${esc(r.input)}</div><div class="choice">${side(r.nearest,'Nearest baseline')}${side(r.selector,policy==='safe'?'SSM · default reader':r.abstain?'SSM · abstained':r.switch?'SSM · grammatical':'SSM · nearest')}</div>
+ <p class="explain">${policy==='safe'?'The default keeps the baseline claim, source check and text. It changes how the independently embedded passive sentence is read.':'Experimental orientation score '+r.confidence.toFixed(3)+' · Each policy chooses its own checks. SSM uses the corrected passive reader.'}</p>`;
 }
-panels.forEach(panel);$('prev').onclick=()=>show(j-1);$('next').onclick=()=>show(j+1);choose(0);
+$('safe').onclick=()=>change('safe');$('selector').onclick=()=>change('selector');$('prev').onclick=()=>show(j-1);$('next').onclick=()=>show(j+1);change('safe');
 </script></body></html>"""
 
 

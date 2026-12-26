@@ -5,19 +5,22 @@ from pathlib import Path
 
 import numpy as np
 from q52_model import Reader
-from ssm_cli import run
+from ssm_cli import NearestReader, run
 
 
-def demo(folder, tag, reader):
+def demo(folder, tag, reader, experimental=False):
+    if not experimental:
+        reader = NearestReader(reader)
+    policy = "experimental" if experimental else "default"
     with np.load(folder / (tag + ".npz"), allow_pickle=False) as f:
         bank, x, y = f["bank"], f["vectors"], f["returns"]
     sample = json.loads((folder / (tag + ".json")).read_text())
     events = sample["events"]
     queue = reader.acquire(x, bank, 8, sample["fallback"])
-    assert queue["checks"] == sample["checks"]
-    assert list(queue["slots"]) == sample["slots"]
+    assert queue["checks"] == sample["checks" if experimental else "nearestChecks"]
+    assert list(queue["slots"]) == sample["slots" if experimental else "nearestSlots"]
     print(
-        f"\n{tag.upper()}   |   {len(x)} observations   |   {len(queue['checks'])} checks"
+        f"\n{tag.upper()}   ·   {policy}   |   {len(x)} observations   |   {len(queue['checks'])} checks"
     )
     print(
         "The statements below come from the source simulator. The reader sees only vectors."
@@ -68,6 +71,7 @@ def main():
     print("Small Semantic Model   /   Q52   /   historical experiment")
     for name in ["primary", "replication"]:
         demo(folder, name, reader)
+        demo(folder, name, reader, True)
 
 
 if __name__ == "__main__":

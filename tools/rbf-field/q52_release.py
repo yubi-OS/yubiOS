@@ -49,7 +49,8 @@ python -m pip install -r requirements.txt
 python ssm_demo.py
 ```
 
-The demo uses cached vectors and simulated sources from the first family in
+The demo runs the default reader first, then the experimental selector.
+It uses cached vectors and simulated sources from the first family in
 each test panel. Neither an API key nor network inference is required. The
 demo selects eight of sixteen observations, checks evidence for each chosen
 slot and reads the verified short passive back from a separate Cloudflare
@@ -69,6 +70,17 @@ Only run this on content authorized for that service.
 python ssm_text.py --cloudflare sample.json
 ```
 
+The default reader withholds this sample because its proposed direction
+disagrees with the simulated source. Try the experimental selector on the same input.
+
+```bash
+python ssm_text.py --cloudflare --experimental-selector sample.json
+```
+
+On the recorded vectors the selector proposed Sera as the actor and the passive
+reader preserved the claim. Model responses may change. On the larger second
+panel the selector made 5 more orientation errors than nearest. It is opt-in.
+The default keeps nearest proposals and uses the corrected passive receiver.
 The sample is a simulated source record. The adapter checks that the record
 is for exactly the supplied observation. Omit record to get only an unverified
 proposal. An independent source is required for verification. The application
@@ -98,7 +110,9 @@ Confidence is a ranking score, not a factual probability.
 For batch.json replace vector with vectors (one row per observation) and add
 an integer budget. Optional fallback contains one unique priority per row,
 lower first. The study used Q48 ranks. If omitted the fallback is input order.
-The acquire command selects checks but never emits verified statements.
+Both CLIs accept --experimental-selector. The default preserves the supplied
+priority order within rounds. The experimental selector ranks by estimated
+value when any row switches direction. The acquire command selects checks but never emits verified statements.
 
 For sourced.json supply the original query plus an evidence object from an
 independent trusted source. Its fields are source, vector_sha256 (SHA-256 of
@@ -182,8 +196,8 @@ def build(root, folder):
                 }
             )
         y = np.zeros_like(z[158:])
-        for k, (family, slot, _, new) in enumerate(groups):
-            if i == family and new:
+        for k, (family, slot, _, _) in enumerate(groups):
+            if i == family:
                 y[slot] = rerun[k]
         np.savez_compressed(
             folder / (name + ".npz"),
@@ -199,11 +213,16 @@ def build(root, folder):
                 "evidence": evidence,
                 "texts": block(i)[0][158:],
                 "slots": [out["slots"]["selector"][j] for j in pool],
+                "nearestSlots": [out["slots"]["nearest"][j] for j in pool],
+                "nearestChecks": [
+                    pool.index(j) for j in out["plans"]["mixed"]["nearest"]
+                ],
                 "checks": [pool.index(j) for j in out["plans"]["mixed"]["selector"]],
                 "fallback": [out["ranks"]["old"][j] for j in pool],
             },
         )
-        demo(folder, name, reader)
+        demo(folder, name, reader, False)
+        demo(folder, name, reader, True)
     save(
         folder / "checksums.json",
         {p.name: digest(p) for p in sorted(folder.iterdir()) if p.is_file()},
