@@ -1,0 +1,434 @@
+[
+  {
+    "id": "n01",
+    "skill": "roles",
+    "claim": "The pottery guild lent the blue kiln to the college.",
+    "support": "The college has the blue kiln on loan from the pottery guild until the end of term.",
+    "conflict": "There was a single loan of the blue kiln. The college was the lender and the pottery guild the borrower.",
+    "missing": "The pottery guild and the college signed a loan agreement for the blue kiln. Both institutions have kilns on loan to the other."
+  },
+  {
+    "id": "n02",
+    "skill": "roles",
+    "claim": "Nadia did not conduct the orchestra at the opening concert.",
+    "support": "Nadia took a seat in the viola section for the opening concert. Tomas alone directed the orchestra that night.",
+    "conflict": "For the opening concert, Nadia put down her viola and led the orchestra from the conductor’s podium.",
+    "missing": "Nadia conducted the orchestra at the last rehearsal before the opening concert. Tomas was on hand as a substitute for the performance."
+  },
+  {
+    "id": "n03",
+    "skill": "roles",
+    "claim": "Hector interviewed Sal for the first episode.",
+    "support": "Sal was the guest on the first episode, answering Hector’s interview questions about life on the canal.",
+    "conflict": "In the first episode’s only interview, Sal asked all the questions and Hector was the guest.",
+    "missing": "Hector and Sal recorded an interview together for the first episode. Both have taken turns hosting the series."
+  },
+  {
+    "id": "n04",
+    "skill": "roles",
+    "claim": "The mural committee picked June as its chair.",
+    "support": "At the mural committee election, June won the vote to preside over the group.",
+    "conflict": "June chaired the election meeting, but the mural committee chose Wei over her for its sole chair position.",
+    "missing": "June and Wei were the two nominees for chair of the mural committee. June announced the result to the waiting crowd."
+  },
+  {
+    "id": "n05",
+    "skill": "roles",
+    "claim": "Dora was not the recipient of the studio’s first postcard.",
+    "support": "The studio’s first postcard went from Dora to her brother Felix, its sole recipient.",
+    "conflict": "Felix sent the studio’s first postcard to Dora, who received it on her birthday.",
+    "missing": "Dora illustrated the studio’s first postcard. Felix took it to the post office on the day the studio opened."
+  },
+  {
+    "id": "n06",
+    "skill": "roles",
+    "claim": "In the final game, Birch beat Ash.",
+    "support": "Ash made a late comeback in the final game but still lost to Birch by a single point.",
+    "conflict": "Birch finished one point behind Ash in the final game, handing Ash the victory.",
+    "missing": "Birch led Ash by one point at halftime in the final game. A single point also separated the teams at the finish."
+  },
+  {
+    "id": "n07",
+    "skill": "roles",
+    "claim": "The museum did not commission the bronze owl.",
+    "support": "A neighborhood club was the sole patron that ordered the bronze owl from the sculptor. The museum later accepted it as a gift.",
+    "conflict": "The sculptor made the bronze owl to order for the museum under a commission signed by its director.",
+    "missing": "The museum unveiled the bronze owl in its courtyard. The sculptor spoke briefly about the commission at the ceremony."
+  },
+  {
+    "id": "n08",
+    "skill": "roles",
+    "claim": "Lucia translated the play into Italian.",
+    "support": "The Italian version of the play is Lucia’s translation from the original Greek.",
+    "conflict": "Lucia wrote the Greek original. Paolo alone translated the play into Italian, and no other Italian translation was made.",
+    "missing": "Lucia edited the Italian translation of the play and wrote a short note on the challenges of rendering the Greek dialogue."
+  },
+  {
+    "id": "n09",
+    "skill": "roles",
+    "claim": "The bakery owed the florist money when the fair ended.",
+    "support": "At the close of the fair, the florist was still waiting for payment on an outstanding debt from the bakery.",
+    "conflict": "When the fair closed, the bakery had paid the florist in full. The only unpaid bill between them was for bread the florist had bought.",
+    "missing": "The baker and the florist compared their accounts at the end of the fair. One still owed the other for a delivery that morning."
+  },
+  {
+    "id": "n10",
+    "skill": "polarity",
+    "claim": "The council declined to renew the ferry contract.",
+    "support": "After a long debate, the council voted against extending the ferry contract and let it expire.",
+    "conflict": "The ferry contract came up for renewal, and the council approved another five years on the same terms.",
+    "missing": "The council rejected a proposed change to the ferry contract before taking up the question of renewal."
+  },
+  {
+    "id": "n11",
+    "skill": "polarity",
+    "claim": "No one rang the chapel bell during the procession.",
+    "support": "The chapel bell hung still and silent from the moment the procession set out until it ended.",
+    "conflict": "As the procession crossed the square, a volunteer gave the chapel bell a single loud peal.",
+    "missing": "The chapel bell rang just before the procession set off. The volunteers stayed in the bell tower until the last marcher returned."
+  },
+  {
+    "id": "n12",
+    "skill": "polarity",
+    "claim": "The new atlas includes a street index.",
+    "support": "At the back of the new atlas, an alphabetical list of streets gives the map page and grid reference for each.",
+    "conflict": "The publisher kept the town index in the new atlas but omitted the street index entirely.",
+    "missing": "The publisher dropped the separate booklet that used to contain the street index. The new atlas has extra pages at the back."
+  },
+  {
+    "id": "n13",
+    "skill": "polarity",
+    "claim": "Visitors are not allowed to sketch in the tapestry room.",
+    "support": "The gallery permits drawing in every room except the tapestry room, where a ban on sketching applies to all visitors.",
+    "conflict": "Visitors may sketch the exhibits in the tapestry room as long as they use pencil.",
+    "missing": "Visitors must leave ink pens and paint at the entrance to the tapestry room. Pencils are available at the information desk."
+  },
+  {
+    "id": "n14",
+    "skill": "polarity",
+    "claim": "Ravi kept the original ending in the published story.",
+    "support": "The editor proposed a different final scene, but Ravi refused to change the ending and it appeared in print exactly as drafted.",
+    "conflict": "Ravi replaced the original ending with a new final scene for publication. The discarded ending survives in his notebook.",
+    "missing": "Ravi rewrote the opening of the story for publication. His editor had also suggested a change to the ending."
+  },
+  {
+    "id": "n15",
+    "skill": "polarity",
+    "claim": "The observatory never opened to the public in April.",
+    "support": "April was reserved entirely for staff at the observatory, with public access suspended for the whole month.",
+    "conflict": "The observatory was closed to the public for most of April but admitted walk-in visitors on the last Sunday.",
+    "missing": "The observatory canceled every guided tour in April. In March the public could also visit without a guide."
+  },
+  {
+    "id": "n16",
+    "skill": "polarity",
+    "claim": "The baker used butter in the festival loaf.",
+    "support": "The festival loaf owed its golden crust to the melted butter the baker brushed over the dough.",
+    "conflict": "The baker made the festival loaf entirely without butter, using olive oil for both the dough and the glaze.",
+    "missing": "The baker set out butter to serve alongside the festival loaf and explained how long the dough had risen."
+  },
+  {
+    "id": "n17",
+    "skill": "polarity",
+    "claim": "The cast did not perform an encore on Friday night.",
+    "support": "On Friday night the cast took three bows and left the stage for good, despite calls for another song. There was no encore.",
+    "conflict": "Friday night’s audience got an unexpected encore when the cast returned to sing the opening number again.",
+    "missing": "An encore was absent from Friday night’s printed program, though the cast had rehearsed an extra song."
+  },
+  {
+    "id": "n18",
+    "skill": "polarity",
+    "claim": "The panel upheld the original decision on appeal.",
+    "support": "The panel dismissed the appeal, leaving the initial ruling in force without amendment.",
+    "conflict": "After hearing the appeal, the panel overturned the original decision in full.",
+    "missing": "The panel agreed to hear the appeal and declined to suspend the original decision while the review was under way."
+  },
+  {
+    "id": "n19",
+    "skill": "quantity",
+    "claim": "More than half of the 30 quilts on display were handmade.",
+    "support": "Of the 30 quilts exhibited, 16 were sewn entirely by hand and the rest were machine-made.",
+    "conflict": "The 30 displayed quilts were split evenly between handmade and machine-made pieces.",
+    "missing": "Volunteers hung 30 quilts for the show, including a group of 14 handmade quilts from a single village."
+  },
+  {
+    "id": "n20",
+    "skill": "quantity",
+    "claim": "The canoe trip took no more than two hours.",
+    "support": "The group completed the canoe trip in exactly 120 minutes, including a rest on the bank.",
+    "conflict": "The canoe trip lasted two hours and five minutes from launch to landing.",
+    "missing": "The guide allowed two hours for the canoe trip. The group made good time on the outward leg but faced a headwind on the way back."
+  },
+  {
+    "id": "n21",
+    "skill": "quantity",
+    "claim": "The archive received exactly a dozen boxes on Monday.",
+    "support": "Monday’s only deliveries to the archive were a shipment of nine boxes and a second one of three.",
+    "conflict": "A dozen boxes reached the archive on Monday morning, followed by another two that afternoon.",
+    "missing": "The archive received nine boxes on Monday morning. The afternoon delivery contained the remaining boxes from the same collection."
+  },
+  {
+    "id": "n22",
+    "skill": "quantity",
+    "claim": "The green ribbon is shorter than the gold one.",
+    "support": "The gold ribbon measures a meter. The green one falls eight centimeters short of that length.",
+    "conflict": "The green and gold ribbons are both 92 centimeters long, though the gold one is wider.",
+    "missing": "The green ribbon is 92 centimeters long. The gold ribbon was cut from a roll a meter long."
+  },
+  {
+    "id": "n23",
+    "skill": "quantity",
+    "claim": "Fewer than six booths at the market sold honey.",
+    "support": "Only five of the market’s twenty booths offered honey for sale.",
+    "conflict": "Six booths at the market sold honey from local hives, and two more sold imported honey.",
+    "missing": "Five booths at the market sold honey from local hives. Several other vendors stocked imported foods."
+  },
+  {
+    "id": "n24",
+    "skill": "quantity",
+    "claim": "At noon there were fewer than 50 liters of water in the tank.",
+    "support": "At noon the 60-liter tank was three quarters full of water.",
+    "conflict": "The noon reading showed precisely 50 liters of water in the tank, ten liters below capacity.",
+    "missing": "The tank can hold 60 liters of water. At noon it was more than half full but still below capacity."
+  },
+  {
+    "id": "n25",
+    "skill": "quantity",
+    "claim": "The matinee sold twice as many tickets as the evening show.",
+    "support": "Final ticket sales came to 84 for the matinee and 42 for the evening performance.",
+    "conflict": "The evening show sold 42 tickets, just two fewer than the matinee.",
+    "missing": "The theater sold 126 tickets across the two performances. The matinee outsold the evening show."
+  },
+  {
+    "id": "n26",
+    "skill": "quantity",
+    "claim": "At least three of the eight finalists were first-time entrants.",
+    "support": "Five of the eight finalists had entered before. The other three were making their debut in the competition.",
+    "conflict": "Only two first-time entrants reached the final alongside six returning competitors.",
+    "missing": "Two first-time entrants won prizes among the eight finalists. The other six finalists went home empty-handed."
+  },
+  {
+    "id": "n27",
+    "skill": "quantity",
+    "claim": "The tailor did not spend more than £40 on cloth for the coat.",
+    "support": "After a £5 discount, the tailor paid £38 in total for the coat fabric.",
+    "conflict": "For the coat, the tailor paid £38 for a length of wool and another £5 for a strip of contrasting cloth for the collar.",
+    "missing": "The tailor paid £43 for the coat’s cloth and buttons together. The receipt gives no separate prices."
+  },
+  {
+    "id": "n28",
+    "skill": "time",
+    "claim": "The tide turned before the fishing fleet left the harbor.",
+    "support": "The fishing fleet sailed out of the harbor an hour after the turn of the tide.",
+    "conflict": "The fishing fleet left the harbor at dawn. The tide did not turn until an hour after the boats departed.",
+    "missing": "The fishing fleet left the harbor shortly after dawn. The tide turned sometime between dawn and breakfast."
+  },
+  {
+    "id": "n29",
+    "skill": "time",
+    "claim": "The library had not reopened by the end of May.",
+    "support": "The library remained closed for repairs throughout May and welcomed readers back on June 1.",
+    "conflict": "The library reopened on the last afternoon of May, a day ahead of schedule.",
+    "missing": "Repairs at the library finished on May 28. The first author talk after reopening took place on June 4."
+  },
+  {
+    "id": "n30",
+    "skill": "time",
+    "claim": "The violin lesson overlapped with choir practice.",
+    "support": "Choir practice ran from four to five on Tuesday afternoon. The violin lesson began at half past four that same day and lasted forty minutes.",
+    "conflict": "The violin lesson ended at four on Tuesday afternoon, a full half hour before choir practice began.",
+    "missing": "On Tuesday the violin lesson started at four in the afternoon and choir practice at half past four. The teacher had shortened the lesson that day."
+  },
+  {
+    "id": "n31",
+    "skill": "time",
+    "claim": "The ferry arrived on the same calendar day it departed.",
+    "support": "The ferry left at six on Saturday morning and docked at its destination just before midnight that Saturday.",
+    "conflict": "After leaving late on Saturday evening, the ferry reached the opposite shore ten minutes into Sunday.",
+    "missing": "The ferry set off at eleven on Saturday night. Its usual crossing time is an hour, with some variation due to the tide."
+  },
+  {
+    "id": "n32",
+    "skill": "time",
+    "claim": "The ballot box was sealed no later than noon.",
+    "support": "As the town clock struck twelve at midday, the clerk sealed the ballot box.",
+    "conflict": "The clerk left the ballot box unsealed until a quarter past noon, then applied the seal.",
+    "missing": "Voting ended at eleven in the morning. By one that afternoon the clerk had sealed the ballot box."
+  },
+  {
+    "id": "n33",
+    "skill": "time",
+    "claim": "The first frost came after the last apple was picked.",
+    "support": "The orchard crew finished picking every apple on Thursday. The season’s first frost arrived two mornings later.",
+    "conflict": "The first frost caught the crew with a row of apples still on the trees. They picked the last of them the next day.",
+    "missing": "The orchard crew started picking apples a week before the first frost. The last crate went to market a week after it."
+  },
+  {
+    "id": "n34",
+    "skill": "time",
+    "claim": "The lighthouse was still in service when the bridge opened.",
+    "support": "The bridge opened in 1987, midway through the lighthouse’s uninterrupted service from 1960 to 2002.",
+    "conflict": "The lighthouse went out of service for good in 1985. The bridge opened two years later.",
+    "missing": "The lighthouse was built in 1960 and demolished in 2002. The bridge opened in 1987, while the tower still stood."
+  },
+  {
+    "id": "n35",
+    "skill": "time",
+    "claim": "The parcel did not arrive the day after it was posted.",
+    "support": "Posted on Wednesday, the parcel spent all of Thursday in transit and arrived on Friday.",
+    "conflict": "The parcel reached its destination on Thursday morning after being mailed the previous evening.",
+    "missing": "The parcel was posted on Wednesday for next-day delivery. Its recipient opened it on Friday morning."
+  },
+  {
+    "id": "n36",
+    "skill": "time",
+    "claim": "The sculpture was installed between the two exhibitions.",
+    "support": "Workers installed the sculpture after the spring exhibition closed and before the summer exhibition opened.",
+    "conflict": "The sculpture was already in place a week before the spring exhibition began and stayed there through the summer exhibition without being moved.",
+    "missing": "The sculpture arrived at the gallery during the spring exhibition. It was in place by the opening of the summer exhibition."
+  },
+  {
+    "id": "n37",
+    "skill": "scope",
+    "claim": "Every cabin on the upper deck has a window.",
+    "support": "Even the smallest cabins on the upper deck have windows, as do all the larger ones.",
+    "conflict": "Most upper-deck cabins have windows, but the two beside the stairs get all their light from lamps and have no windows.",
+    "missing": "Every cabin along the outer edge of the upper deck has a window. The upper deck also has a row of interior cabins."
+  },
+  {
+    "id": "n38",
+    "skill": "scope",
+    "claim": "Only members may borrow tools from the workshop.",
+    "support": "The workshop lets anyone use tools on the premises, but it requires workshop membership for all tool loans.",
+    "conflict": "Members borrow tools for free. The workshop also lends tools to nonmembers who leave a deposit.",
+    "missing": "All members of the workshop can borrow tools for a week. Nonmembers can attend the weekend repair sessions."
+  },
+  {
+    "id": "n39",
+    "skill": "scope",
+    "claim": "Some of the poems in the anthology have never appeared in print before.",
+    "support": "The anthology pairs familiar poems with three pieces making their print debut in this volume.",
+    "conflict": "Every poem in the anthology was first printed in a literary magazine years before this collection came out.",
+    "missing": "A few poems in the anthology have never appeared in a book before. Most of the others were reprinted from magazines."
+  },
+  {
+    "id": "n40",
+    "skill": "scope",
+    "claim": "Not every runner who started the race crossed the finish line.",
+    "support": "Of the runners who set off, all but one crossed the finish line. The remaining runner withdrew at the halfway mark.",
+    "conflict": "Every starter crossed the finish line, even the last runner who arrived well after the awards ceremony.",
+    "missing": "Several registered runners never reached the finish line. The organizers also recorded some absences at the start."
+  },
+  {
+    "id": "n41",
+    "skill": "scope",
+    "claim": "None of the oak tables in the dining hall is round.",
+    "support": "The dining hall has round tables made of pine and rectangular tables made of oak. Those are the only two kinds there.",
+    "conflict": "A single round oak table stands among the long rectangular ones in the dining hall.",
+    "missing": "The oak tables by the dining hall windows are all rectangular. There are round tables of several woods near the door."
+  },
+  {
+    "id": "n42",
+    "skill": "scope",
+    "claim": "Each of the four teams won at least one round.",
+    "support": "The four teams took turns winning the first four rounds, with a different team coming first each time.",
+    "conflict": "The tournament’s six rounds were split evenly among three teams. The fourth team finished second every time and never won.",
+    "missing": "Each of the four teams reached the top two in at least one of the six rounds. No team won more than twice."
+  },
+  {
+    "id": "n43",
+    "skill": "scope",
+    "claim": "At least one guidebook covers all three islands together.",
+    "support": "One volume in the travel section is a guidebook to the entire group of three islands, with a chapter on each.",
+    "conflict": "Each of the three islands has its own guidebook, but no guidebook covers more than one of them.",
+    "missing": "The travel section has guidebooks for all three islands. Several of the books cover two islands together."
+  },
+  {
+    "id": "n44",
+    "skill": "scope",
+    "claim": "No apprentice worked both weekend shifts.",
+    "support": "Apprentices staffed the Saturday and Sunday shifts, with entirely different people on the two days.",
+    "conflict": "Lea was the only apprentice on Saturday and joined two other apprentices for Sunday’s shift as well.",
+    "missing": "Three apprentices worked on Saturday and three on Sunday. The shop employs eight apprentices in all."
+  },
+  {
+    "id": "n45",
+    "skill": "scope",
+    "claim": "At least one of the garden paths has neither steps nor a slope.",
+    "support": "The rose walk is a garden path that stays level from end to end without a single step.",
+    "conflict": "Every garden path either climbs a slope or includes a flight of steps, and some have both.",
+    "missing": "Two paths in the garden are free of steps. A third has steps at its entrance and is level beyond them."
+  },
+  {
+    "id": "n46",
+    "skill": "paraphrase",
+    "claim": "The inn provides breakfast at no extra charge.",
+    "support": "The price of a room at the inn includes the morning meal for every guest.",
+    "conflict": "Guests at the inn must pay a separate fee for breakfast, whatever room rate they book.",
+    "missing": "The inn serves breakfast in the dining room each morning. Tea and coffee are included in the room rate."
+  },
+  {
+    "id": "n47",
+    "skill": "paraphrase",
+    "claim": "The theater’s lease has expired.",
+    "support": "The theater’s rental agreement ran out last week and has yet to be renewed.",
+    "conflict": "The theater has another year to run on its current lease before the term ends.",
+    "missing": "The theater and its landlord are discussing a fresh rental agreement. Their talks have already lasted several weeks."
+  },
+  {
+    "id": "n48",
+    "skill": "paraphrase",
+    "claim": "The novelist did not publish her first novel under her own name.",
+    "support": "For her first novel she adopted a pen name, which appeared in place of her real name on every published copy.",
+    "conflict": "She used her real name for her first published novel and adopted a pseudonym only for the sequel.",
+    "missing": "The novelist considered using a pen name for her debut. Her publisher had two proofs made, one with each name on the cover."
+  },
+  {
+    "id": "n49",
+    "skill": "paraphrase",
+    "claim": "The cobbler fixed the boots without replacing their soles.",
+    "support": "The cobbler mended the torn uppers and left the original soles in place, returning the boots in working order.",
+    "conflict": "To repair the boots, the cobbler stripped off the worn soles and fitted a new pair.",
+    "missing": "The cobbler repaired the boots and put in new laces. The estimate had included an optional charge for resoling."
+  },
+  {
+    "id": "n50",
+    "skill": "paraphrase",
+    "claim": "The new footbridge is open in both directions.",
+    "support": "Pedestrians can now cross the new footbridge from either bank to the other.",
+    "conflict": "For now, the new footbridge carries one-way pedestrian traffic from the west bank to the east bank only.",
+    "missing": "There are signs giving the opening hours at both ends of the new footbridge. People were crossing from west to east this morning."
+  },
+  {
+    "id": "n51",
+    "skill": "paraphrase",
+    "claim": "The notebooks are no longer produced.",
+    "support": "The manufacturer has discontinued the notebooks for good. Shops are selling off the last of the stock.",
+    "conflict": "The factory continues to turn out fresh batches of the notebooks every month, despite a drop in orders.",
+    "missing": "The stationer has stopped stocking the notebooks. A few unused copies remain on the clearance shelf."
+  },
+  {
+    "id": "n52",
+    "skill": "paraphrase",
+    "claim": "The orchestra lacks a permanent home.",
+    "support": "With no settled base of its own, the orchestra moves from one temporary venue to another.",
+    "conflict": "The orchestra has a permanent base at the civic hall, even though it often tours other venues.",
+    "missing": "The orchestra rents the civic hall for its winter concerts and travels widely in the summer."
+  },
+  {
+    "id": "n53",
+    "skill": "paraphrase",
+    "claim": "The café broke even in its first year.",
+    "support": "In its first year of business the café earned exactly enough to cover all its expenses, down to the last penny.",
+    "conflict": "The café ended its first year with a modest profit after all expenses had been paid.",
+    "missing": "The café’s first year brought in enough to cover rent and wages. The owners also had to pay for supplies and utilities."
+  },
+  {
+    "id": "n54",
+    "skill": "paraphrase",
+    "claim": "The Wednesday class has no vacancies.",
+    "support": "Every place in the Wednesday class is taken, so new applicants go on a waiting list.",
+    "conflict": "Two places are still up for grabs in the Wednesday class after a pair of cancellations.",
+    "missing": "The Wednesday class was fully booked until two people canceled. The teacher has since contacted everyone on the waiting list."
+  }
+]
