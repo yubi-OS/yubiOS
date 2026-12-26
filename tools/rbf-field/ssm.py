@@ -1,9 +1,11 @@
-"""SSM Q55. Preserve source bytes or propose unverified text from bare vectors.
+"""SSM Q56. Preserve source bytes or propose unverified text from bare vectors.
 
 Examples (use --help after a command for its arguments)
   python ssm.py pack source.txt out.ssm --embedding source.f32
   python ssm.py unpack out.ssm recovered.txt recovered.f32
   python ssm.py decode source.f32 --weights .
+  python ssm.py decode source.f32 --weights . --cache cache.json --selector q56
+  python ssm.py decode source.f32 --weights . --cache cache.json --selector cosine
   python ssm.py judge passage.f32 claim.f32 --weights . --cache cache.json
   python ssm.py write pair.json record.sse --cache cache.json
   python ssm.py read record.sse --weights . --strict
@@ -14,12 +16,14 @@ contains a JSON array of unique strings and a same-stem .f32 matrix in that
 order. Use generated options for decode and judge. Include selected passage
 windows for the learned judge. Use the supplied pair and passage windows for
 write. A cache lookup never adds candidates. Network access requires an
-explicit --cloudflare option.
+explicit --cloudflare option. Feedback uses Q56 if direction.npz is installed.
+Pass --selector cosine to replay Q55b or --selector q56 to require Q56.
 """
 
 import argparse
 import json
 import sys
+from copy import deepcopy
 from pathlib import Path
 from zipfile import BadZipFile
 
@@ -88,16 +92,54 @@ class Embeddings:
         return {s: self.bank[s] for s in needed}
 
 
-def decode(row, generator, embeddings=None):
-    """Generate first. Neither option membership nor order depends on the cache."""
+def _selector(mode, weights):
+    if mode == "cosine":
+        return None
+    file = weights / "direction.npz"
+    if not file.exists() and mode == "auto":
+        return None
+    if not file.is_file():
+        raise ValueError(f"Q56 requires {file}")
+    from q56_select import Selector
+
+    return Selector(weights)
+
+
+def _pick(row, proposal, vectors, selector):
+    """Keep the candidate list fixed and guard on the actual selected cosine."""
+    from q54_decoder import unit
     from q55_generate import select
 
+    if selector is None:
+        return {**select(row, proposal, vectors), "selector": "cosine"}
+    choice = selector.select(row, deepcopy(proposal), vectors)
+    i = choice["index"]
+    options = proposal["options"]
+    if (
+        type(i) is not int
+        or not 0 <= i < len(options)
+        or choice["caption"] != options[i]["text"]
+        or choice["frame"] != options[i]["frame"]
+        or choice["route"] != proposal["route"]
+        or choice["verified"] is not False
+    ):
+        raise ValueError("selector returned an invalid candidate")
+    cosine = float(unit(vectors[i])[0] @ unit(row)[0])
+    if not np.isclose(choice["cosine"], cosine, rtol=0, atol=1e-10):
+        raise ValueError("selected cosine disagrees with the candidate embedding")
+    return choice
+
+
+def decode(row, generator, embeddings=None, *, selector=None):
+    """Generate first. Neither option membership nor order depends on the cache."""
+    if selector is not None and embeddings is None:
+        raise ValueError("selection requires feedback")
     proposal = generator.propose(row)
     selected = None
     if embeddings is not None:
         texts = [o["text"] for o in proposal["options"]]
         bank = embeddings.get(texts)
-        selected = select(row, proposal, np.stack([bank[t] for t in texts]))
+        selected = _pick(row, proposal, np.stack([bank[t] for t in texts]), selector)
     return {**proposal, "selected": selected, "verified": False}
 
 
@@ -109,12 +151,14 @@ def eligible(selected):
     return selected["frame"] is not None and selected["cosine"] >= MATCH_FLOOR
 
 
-def judge(premise, claim, generator, embeddings, weights, conservative=False):
+def judge(
+    premise, claim, generator, embeddings, weights, conservative=False, *, selector=None
+):
     """Decode each endpoint independently and explain the conditional verdict."""
     if embeddings is None:
         raise ValueError("judgment requires feedback")
-    left = decode(premise, generator, embeddings)
-    right = decode(claim, generator, embeddings)
+    left = decode(premise, generator, embeddings, selector=selector)
+    right = decode(claim, generator, embeddings, selector=selector)
     a, b = left["selected"], right["selected"]
     if conservative and not (eligible(a) and eligible(b)):
         return {
@@ -256,7 +300,13 @@ def main(argv=None):
             "--weights",
             type=Path,
             required=True,
-            help="Directory containing the Q55 and Q54 .npz models",
+            help="Model directory with Q55b weights and optional Q56 direction.npz",
+        )
+        sub.add_argument(
+            "--selector",
+            choices=("auto", "cosine", "q56"),
+            default="auto",
+            help="Use Q56 when installed (auto), reproduce Q55b (cosine), or require Q56 (q56). Explicit selection requires --cache or --cloudflare.",
         )
         _source(
             sub,
@@ -271,6 +321,9 @@ def main(argv=None):
         if a.mode == "write":
             _write_pair(a, embeddings)
             return 0
+        if embeddings is None and a.selector != "auto":
+            raise ValueError("--selector needs --cache or --cloudflare")
+        selector = _selector(a.selector, a.weights) if embeddings is not None else None
         import torch
         from q55b_generate import Generator
 
@@ -278,7 +331,7 @@ def main(argv=None):
         x = ssm_codec._raw(a.vector)
         generator = Generator(a.weights)
         if a.mode == "decode":
-            result = decode(x, generator, embeddings)
+            result = decode(x, generator, embeddings, selector=selector)
         else:
             result = judge(
                 x,
@@ -287,6 +340,7 @@ def main(argv=None):
                 embeddings,
                 a.weights,
                 a.conservative,
+                selector=selector,
             )
         print(json.dumps(result, ensure_ascii=False, allow_nan=False))
     except (
