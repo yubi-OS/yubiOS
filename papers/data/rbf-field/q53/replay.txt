@@ -1,0 +1,9 @@
+Recreated inputs and checked source hashes.
+fold -1 4500 4927 {'maxTorchError': 1.430511474609375e-06, 'trialN': 500, 'trialCorrect': 429, 'temperature': 1.9852316235366807, 'cut': 0.6665873440114699, 'selected': 443}
+fold 0 3564 947 {'maxTorchError': 1.7285346984863281e-06, 'trialN': 394, 'trialCorrect': 328, 'temperature': 1.933519656542458, 'cut': 0.6468633958422844, 'selected': 344}
+fold 1 3636 1029 {'maxTorchError': 1.430511474609375e-06, 'trialN': 406, 'trialCorrect': 347, 'temperature': 2.0287930248142096, 'cut': 0.6589744612345005, 'selected': 366}
+fold 2 3591 969 {'maxTorchError': 1.1920928955078125e-06, 'trialN': 394, 'trialCorrect': 338, 'temperature': 2.1067583838322985, 'cut': 0.6604845755723057, 'selected': 342}
+fold 3 3619 1009 {'maxTorchError': 1.430511474609375e-06, 'trialN': 406, 'trialCorrect': 355, 'temperature': 1.8925858067943253, 'cut': 0.6495556839642623, 'selected': 373}
+fold 4 3590 973 {'maxTorchError': 1.1920928955078125e-06, 'trialN': 400, 'trialCorrect': 345, 'temperature': 1.8937567134124307, 'cut': 0.6277904210904834, 'selected': 368}
+Matched six fits, all probabilities, labels, retrieval and readback.
+Matched adapter, fresh decisions, label sets and retrieval.
