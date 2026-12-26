@@ -1,0 +1,578 @@
+[
+  {
+    "id": "t01",
+    "skill": "time",
+    "claim": "The final ferry leaves Port Gable at 9 pm tonight.",
+    "support": "Tonight's last sailing out of Port Gable departs at nine in the evening.",
+    "conflict": "The final ferry out of Port Gable tonight leaves at 8 pm, an hour earlier than usual.",
+    "missing": "The final ferry reaches Port Gable at 9 pm tonight."
+  },
+  {
+    "id": "t02",
+    "skill": "time",
+    "claim": "The jury returned its verdict on Friday.",
+    "support": "The jury took three days to deliberate and delivered its verdict Friday.",
+    "conflict": "The jury returned its verdict on Thursday. The court released the transcript Friday.",
+    "missing": "The jury began deliberations on Thursday. A verdict was expected by Friday."
+  },
+  {
+    "id": "t03",
+    "skill": "time",
+    "claim": "The kiln had cooled before Luca opened it.",
+    "support": "Luca waited until the kiln was cool and then opened it.",
+    "conflict": "Luca opened the kiln while it was still hot. It cooled later.",
+    "missing": "Luca opened the kiln after checking the temperature."
+  },
+  {
+    "id": "t04",
+    "skill": "time",
+    "claim": "This year's retreat starts in June.",
+    "support": "The retreat kicks off on June 30 this year and runs into July.",
+    "conflict": "This year's retreat starts in July. The earlier June date fell through.",
+    "missing": "Registration for this year's retreat starts in June."
+  },
+  {
+    "id": "t05",
+    "skill": "time",
+    "claim": "The lab received the swab within 24 hours of collection.",
+    "support": "A courier took the swab to the lab, which received it 18 hours after collection.",
+    "conflict": "It took 26 hours from collection for the lab to receive the swab.",
+    "missing": "The lab completed its analysis within 24 hours of receiving the swab from the collection team."
+  },
+  {
+    "id": "t06",
+    "skill": "time",
+    "claim": "Nell paid the bill after the reminder arrived.",
+    "support": "The reminder arrived Monday. Nell settled the bill the next day.",
+    "conflict": "Nell had already paid the bill when the reminder arrived on Monday.",
+    "missing": "Nell paid the bill on Monday. A reminder had gone into the mail over the weekend."
+  },
+  {
+    "id": "t07",
+    "skill": "time",
+    "claim": "The second heat began at noon.",
+    "support": "The starting gun for the second heat went off at exactly twelve midday.",
+    "conflict": "The second heat was due at noon but actually began at half past twelve.",
+    "missing": "The second heat was scheduled to start at noon. An official checked the track at eleven."
+  },
+  {
+    "id": "t08",
+    "skill": "time",
+    "claim": "The library was closed throughout March.",
+    "support": "The library shut on February 22 and stayed closed until April 3.",
+    "conflict": "For most of March the library was closed, but it opened on March 18.",
+    "missing": "The library was closed for the first two weeks of March."
+  },
+  {
+    "id": "t09",
+    "skill": "time",
+    "claim": "The orchard's first harvest was in 2016.",
+    "support": "The trees were planted in 2012 and the orchard yielded its first harvest four years later.",
+    "conflict": "The orchard's first harvest came in 2015, followed by a much bigger crop in 2016.",
+    "missing": "The orchard produced a record harvest in 2016."
+  },
+  {
+    "id": "t10",
+    "skill": "time",
+    "claim": "The alarm sounded twice before dawn.",
+    "support": "The alarm sounded twice before dawn and then fell silent.",
+    "conflict": "Of the alarm's two calls, one came before dawn and the other just after sunrise.",
+    "missing": "The alarm sounded twice, the first time an hour before dawn."
+  },
+  {
+    "id": "t11",
+    "skill": "time",
+    "claim": "The council postponed the hearing until Wednesday.",
+    "support": "The council moved Tuesday's hearing back one day to Wednesday.",
+    "conflict": "The council brought the hearing forward from Wednesday to Tuesday instead of postponing it.",
+    "missing": "On Wednesday the council confirmed that it had postponed the hearing by one day."
+  },
+  {
+    "id": "t12",
+    "skill": "time",
+    "claim": "The storm ended before the train left.",
+    "support": "The storm had passed by the time the train pulled out.",
+    "conflict": "The train left in the middle of the storm, which ended an hour later.",
+    "missing": "The storm ended before the train reached its destination that night."
+  },
+  {
+    "id": "t13",
+    "skill": "quantity",
+    "claim": "The crate holds exactly twelve jars.",
+    "support": "There are a dozen jars in the crate and nothing else.",
+    "conflict": "The crate contains eleven jars and a spare lid.",
+    "missing": "The crate has dividers for twelve jars. A spare lid rests on top."
+  },
+  {
+    "id": "t14",
+    "skill": "quantity",
+    "claim": "At least ten runners finished the race.",
+    "support": "Eleven runners made it across the finish line before the race ended.",
+    "conflict": "Only nine of the ten runners finished the race.",
+    "missing": "Ten runners were still on the course a mile from the finish."
+  },
+  {
+    "id": "t15",
+    "skill": "quantity",
+    "claim": "The red cable is longer than 30 metres.",
+    "support": "The red cable measures 31 metres from end to end.",
+    "conflict": "The red cable is exactly 30 metres long.",
+    "missing": "The red cable came on a reel marked with a maximum capacity of 30 metres."
+  },
+  {
+    "id": "t16",
+    "skill": "quantity",
+    "claim": "The hotel has six accessible rooms.",
+    "support": "The hotel's six accessible rooms are all on the ground floor.",
+    "conflict": "Only four of the hotel's six ground-floor rooms are accessible, and there are none upstairs.",
+    "missing": "The hotel booked six accessible vans for guests staying in its ground-floor rooms."
+  },
+  {
+    "id": "t17",
+    "skill": "quantity",
+    "claim": "The amended dues are less than $50 a month.",
+    "support": "With the amendment, monthly dues drop from $55 to $48.",
+    "conflict": "The amended dues are $50 per month, down from $55.",
+    "missing": "The amendment cuts monthly dues by $5. The initiation fee remains $50."
+  },
+  {
+    "id": "t18",
+    "skill": "quantity",
+    "claim": "The entire shipment weighs 80 kilograms.",
+    "support": "The shipment consists of four boxes weighing 20 kilograms each, including all packaging.",
+    "conflict": "All five boxes in the shipment weigh 20 kilograms each, for a total of 100 kilograms.",
+    "missing": "The shipment's weight limit was 80 kilograms. The clerk weighed it before dispatch."
+  },
+  {
+    "id": "t19",
+    "skill": "quantity",
+    "claim": "Exactly half the votes were cast for Green.",
+    "support": "Green received 36 of the 72 votes cast.",
+    "conflict": "Of the 72 votes cast, 35 went to Green and 37 to Moss.",
+    "missing": "Green needed 36 of the 72 votes to secure half the vote. Counting began at six."
+  },
+  {
+    "id": "t20",
+    "skill": "quantity",
+    "claim": "The studio sold fewer than eight prints in total during the sale.",
+    "support": "The studio managed to sell only seven prints during the sale.",
+    "conflict": "During the sale the studio sold eight prints and donated another two.",
+    "missing": "The studio sold fewer than eight framed prints during the sale. It sold unframed prints too."
+  },
+  {
+    "id": "t21",
+    "skill": "quantity",
+    "claim": "The east tank contains 300 litres of water.",
+    "support": "A gauge shows 300 litres of water in the east tank.",
+    "conflict": "The east tank can hold 300 litres of water but is only half full.",
+    "missing": "The west tank holds 300 litres of water. The east tank has the same capacity."
+  },
+  {
+    "id": "t22",
+    "skill": "quantity",
+    "claim": "The proposal needs a two-thirds majority to pass.",
+    "support": "A two-thirds majority is required for the proposal to pass.",
+    "conflict": "A simple majority is enough to pass the proposal. The two-thirds rule was dropped.",
+    "missing": "The proposal passed with a two-thirds majority after the final count."
+  },
+  {
+    "id": "t23",
+    "skill": "quantity",
+    "claim": "The baker used three eggs for the cake.",
+    "support": "The baker cracked three eggs into the cake batter, the full amount used.",
+    "conflict": "The recipe called for three eggs, but the baker used only two for the cake.",
+    "missing": "The baker set aside three eggs for the cake before starting work."
+  },
+  {
+    "id": "t24",
+    "skill": "quantity",
+    "claim": "At most five hikers stayed overnight.",
+    "support": "Four hikers spent the night and all the others went home.",
+    "conflict": "Six hikers stayed overnight, five in tents and one in the cabin.",
+    "missing": "Five hikers stayed overnight in tents. Others had booked beds in the cabin."
+  },
+  {
+    "id": "t25",
+    "skill": "identity",
+    "claim": "The winning entry was a photograph.",
+    "support": "A black-and-white photograph of the pier took first prize.",
+    "conflict": "The sole winning entry was a pencil sketch of the pier, not a photograph.",
+    "missing": "A photograph of the pier appeared on the cover of the catalogue of entries."
+  },
+  {
+    "id": "t26",
+    "skill": "identity",
+    "claim": "Mara is the sole tenant of Unit 8.",
+    "support": "Only Mara rents Unit 8. The lease is in her name alone.",
+    "conflict": "Mara and Jo are both tenants of Unit 8 under a joint lease.",
+    "missing": "Mara paid this month's rent for Unit 8 at the tenants' office."
+  },
+  {
+    "id": "t27",
+    "skill": "identity",
+    "claim": "The caller identified himself as Felix.",
+    "support": "The man on the phone gave his name as Felix.",
+    "conflict": "The caller asked for Felix and identified himself only as Glenn.",
+    "missing": "Felix took the caller's message and wrote down the man's name."
+  },
+  {
+    "id": "t28",
+    "skill": "identity",
+    "claim": "The recovered bicycle belongs to Dev.",
+    "support": "Police returned the recovered bicycle to its owner, Dev.",
+    "conflict": "Dev recovered the bicycle for its owner, Bea. It belongs to her alone.",
+    "missing": "Dev reported the recovered bicycle to police and sent them the owner's address."
+  },
+  {
+    "id": "t29",
+    "skill": "identity",
+    "claim": "The lost bag was made of leather.",
+    "support": "The bag that went missing was a brown leather satchel.",
+    "conflict": "The lost bag looked like leather but was made entirely of vinyl.",
+    "missing": "A leather wallet was inside the bag when it went missing."
+  },
+  {
+    "id": "t30",
+    "skill": "identity",
+    "claim": "Daisy is the name of the mare.",
+    "support": "The stable lists the mare under the name Daisy.",
+    "conflict": "Daisy is the foal. The mare's only name is Clover.",
+    "missing": "Daisy painted the mare's name on the stable door."
+  },
+  {
+    "id": "t31",
+    "skill": "identity",
+    "claim": "The specimen came from Lake Alder.",
+    "support": "The collector took the specimen from the water at Lake Alder.",
+    "conflict": "The specimen came from Lake Reed, not Lake Alder as the tag suggested.",
+    "missing": "The specimen was examined at a field station on Lake Alder."
+  },
+  {
+    "id": "t32",
+    "skill": "identity",
+    "claim": "The old depot is now a museum.",
+    "support": "The city converted the old depot into the museum that occupies it today.",
+    "conflict": "The old depot now houses a market and has never been a museum.",
+    "missing": "Visitors to the museum can take a walking tour that includes the old depot."
+  },
+  {
+    "id": "t33",
+    "skill": "identity",
+    "claim": "The envelope contained the original deed.",
+    "support": "The original deed was inside the envelope along with a copy.",
+    "conflict": "The envelope contained only a copy. The original deed stayed in the safe.",
+    "missing": "The original deed lay beside the sealed envelope in the safe."
+  },
+  {
+    "id": "t34",
+    "skill": "identity",
+    "claim": "The northern trail is marked with blue triangles.",
+    "support": "Blue triangles painted on trees mark the northern trail.",
+    "conflict": "Red squares alone mark the northern trail. Blue triangles identify the southern route.",
+    "missing": "A map at the northern trailhead explains the meaning of blue triangles and red squares."
+  },
+  {
+    "id": "t35",
+    "skill": "identity",
+    "claim": "Nico wrote the unsigned column.",
+    "support": "The editor confirmed Nico's authorship of the unsigned column.",
+    "conflict": "Nico edited the unsigned column. Its only writer was Inez.",
+    "missing": "Nico submitted the unsigned column to the editor on behalf of the magazine."
+  },
+  {
+    "id": "t36",
+    "skill": "identity",
+    "claim": "The third sample is pure copper.",
+    "support": "Analysis found nothing but copper in the third sample.",
+    "conflict": "The third sample is an alloy of copper and zinc.",
+    "missing": "The third sample passed a test for the presence of copper."
+  },
+  {
+    "id": "t37",
+    "skill": "role",
+    "claim": "Anya lent Pavel the ladder.",
+    "support": "Pavel borrowed the ladder from Anya for the afternoon.",
+    "conflict": "In their only loan, Pavel lent the ladder to Anya, not the other way around.",
+    "missing": "Anya and Pavel arranged a loan of the ladder for the afternoon."
+  },
+  {
+    "id": "t38",
+    "skill": "role",
+    "claim": "Reed interviewed Kim for the vacancy.",
+    "support": "Kim was interviewed by Reed for the vacant post.",
+    "conflict": "Kim alone interviewed the candidates for the vacancy. Reed was one of those candidates.",
+    "missing": "Reed and Kim met to discuss an interview for the vacancy."
+  },
+  {
+    "id": "t39",
+    "skill": "role",
+    "claim": "The cyclist was overtaken by the bus.",
+    "support": "The bus pulled out and overtook the cyclist.",
+    "conflict": "The cyclist overtook the bus, which never once passed the cyclist.",
+    "missing": "The bus and the cyclist approached the same bend in the road."
+  },
+  {
+    "id": "t40",
+    "skill": "role",
+    "claim": "Ira sent the parcel to Tess.",
+    "support": "Tess received the parcel that Ira had sent her.",
+    "conflict": "Tess sent the parcel to Ira. She was its only sender.",
+    "missing": "Ira and Tess exchanged messages about sending the parcel."
+  },
+  {
+    "id": "t41",
+    "skill": "role",
+    "claim": "The rescue team guided the climbers down.",
+    "support": "The climbers were led down the mountain by the rescue team.",
+    "conflict": "The climbers found their own way down without any guidance from the rescue team.",
+    "missing": "The rescue team met the climbers at the foot of the mountain after the descent."
+  },
+  {
+    "id": "t42",
+    "skill": "role",
+    "claim": "Lin nominated Omar for the board.",
+    "support": "Omar's nomination for the board came from Lin.",
+    "conflict": "Omar nominated Lin for the board. Lin made no nominations.",
+    "missing": "Lin seconded a motion to open nominations for the board, and Omar recorded the vote."
+  },
+  {
+    "id": "t43",
+    "skill": "role",
+    "claim": "A chef taught the students to make pasta.",
+    "support": "The students learned how to make pasta from a visiting chef.",
+    "conflict": "Only the students taught the pasta class. The chef was there to learn from them.",
+    "missing": "The chef and the students made pasta together in the teaching kitchen."
+  },
+  {
+    "id": "t44",
+    "skill": "role",
+    "claim": "The gallery bought the vase from Ren.",
+    "support": "Ren sold the vase to the gallery at auction after a brief bidding war.",
+    "conflict": "The gallery never bought the vase from Ren. He bought it from the gallery.",
+    "missing": "Ren was at the gallery when the vase was sold at auction."
+  },
+  {
+    "id": "t45",
+    "skill": "role",
+    "claim": "The puppy followed the mare into the barn.",
+    "support": "The mare entered the barn with the puppy following her.",
+    "conflict": "The mare followed the puppy into the barn on their only trip inside.",
+    "missing": "The puppy and the mare went into the barn through the same door."
+  },
+  {
+    "id": "t46",
+    "skill": "role",
+    "claim": "Jules hired Pat to repair the roof.",
+    "support": "Pat was engaged by Jules to fix the roof.",
+    "conflict": "Jules applied for the roof repair job and Pat hired him. Pat was never hired to do the work.",
+    "missing": "Pat and Jules were on the roof when the repair crew arrived."
+  },
+  {
+    "id": "t47",
+    "skill": "role",
+    "claim": "The principal thanked the volunteers.",
+    "support": "The volunteers received a note of thanks from the principal.",
+    "conflict": "The volunteers thanked the principal, who never thanked them in return.",
+    "missing": "The principal read aloud a thank-you note from the volunteers at assembly."
+  },
+  {
+    "id": "t48",
+    "skill": "role",
+    "claim": "A nurse warned the driver about the spill.",
+    "support": "The driver was alerted to the spill by a nurse.",
+    "conflict": "A mechanic warned the driver about the spill. No nurse did.",
+    "missing": "A nurse and the driver both received a warning about the spill."
+  },
+  {
+    "id": "t49",
+    "skill": "polarity",
+    "claim": "The permit allows overnight parking.",
+    "support": "Drivers with this permit may leave their cars overnight in the designated spaces.",
+    "conflict": "The permit forbids overnight parking.",
+    "missing": "The permit covers all parking from breakfast until sunset."
+  },
+  {
+    "id": "t50",
+    "skill": "polarity",
+    "claim": "No students missed the rehearsal.",
+    "support": "All the students attended the rehearsal, including both understudies.",
+    "conflict": "The rehearsal went ahead even though one student missed it.",
+    "missing": "No teachers missed the rehearsal. The students were invited, too."
+  },
+  {
+    "id": "t51",
+    "skill": "polarity",
+    "claim": "The bridge is open to pedestrians.",
+    "support": "People on foot may still cross the bridge while the road is being repaired.",
+    "conflict": "For the duration of the repairs the bridge is closed to pedestrians.",
+    "missing": "The bridge is closed to cars. Pedestrians can also take a ferry."
+  },
+  {
+    "id": "t52",
+    "skill": "polarity",
+    "claim": "The manager rejected the refund request.",
+    "support": "The manager turned down the request for a refund in a written decision.",
+    "conflict": "The manager approved the refund request outright.",
+    "missing": "The manager sent a decision on the refund request Monday."
+  },
+  {
+    "id": "t53",
+    "skill": "polarity",
+    "claim": "The camera was recording during the vote.",
+    "support": "Footage from the camera shows the entire vote, from the first ballot to the last.",
+    "conflict": "The camera switched off before the vote and stayed off throughout.",
+    "missing": "The camera was recording the debate. The vote took place shortly after the debate ended."
+  },
+  {
+    "id": "t54",
+    "skill": "polarity",
+    "claim": "The cat never entered the kitchen that night.",
+    "support": "The cat stayed outside the kitchen all night despite the smell of fish.",
+    "conflict": "The cat entered the kitchen once that night.",
+    "missing": "The cat was asleep outside the kitchen at midnight that night."
+  },
+  {
+    "id": "t55",
+    "skill": "polarity",
+    "claim": "Membership includes admission to the pool.",
+    "support": "Members receive admission to the pool as part of their annual membership.",
+    "conflict": "Membership covers the gym but explicitly excludes admission to the pool.",
+    "missing": "Admission to the gym next to the pool comes with membership."
+  },
+  {
+    "id": "t56",
+    "skill": "polarity",
+    "claim": "None of the labels survived the wash.",
+    "support": "Every label peeled away and disintegrated in the wash.",
+    "conflict": "Two of the labels survived the wash despite the heat.",
+    "missing": "None of the labels had faded before the wash. The men checked them again afterward."
+  },
+  {
+    "id": "t57",
+    "skill": "polarity",
+    "claim": "The festival went ahead despite the rain.",
+    "support": "It rained all day, yet the festival took place as planned in the square.",
+    "conflict": "Rain forced the festival's cancellation just before the gates were due to open.",
+    "missing": "Forecasts warned of rain, and the festival organisers discussed whether to go ahead."
+  },
+  {
+    "id": "t58",
+    "skill": "polarity",
+    "claim": "The final report omits the cost of fuel.",
+    "support": "The final report lists wages and repairs but leaves fuel costs out of its figures.",
+    "conflict": "The final report includes the cost of fuel under operating expenses.",
+    "missing": "The draft report omitted the cost of fuel. The final report incorporates several revisions."
+  },
+  {
+    "id": "t59",
+    "skill": "polarity",
+    "claim": "The guide carried no food.",
+    "support": "The guide's only belongings were a torch and a map. She carried nothing to eat.",
+    "conflict": "The guide carried a sandwich in her pack for lunch.",
+    "missing": "The guide carried no water. Everyone had been advised to bring food for the journey."
+  },
+  {
+    "id": "t60",
+    "skill": "polarity",
+    "claim": "The councillor voted against the motion.",
+    "support": "The councillor opposed the motion and cast a vote to defeat it.",
+    "conflict": "The councillor abstained from the vote.",
+    "missing": "The councillor spoke against the motion before the vote."
+  },
+  {
+    "id": "t61",
+    "skill": "relation",
+    "claim": "The pharmacy is north of the bakery.",
+    "support": "Walk due north from the bakery to reach the pharmacy on the next block.",
+    "conflict": "The pharmacy is south of the bakery.",
+    "missing": "The pharmacy and the bakery are both north of the library."
+  },
+  {
+    "id": "t62",
+    "skill": "relation",
+    "claim": "The brass key is heavier than the steel key.",
+    "support": "On the scales the steel key weighs less than the brass one.",
+    "conflict": "The brass key and the steel key weigh exactly the same.",
+    "missing": "The brass and steel keys each weigh more than the small aluminium key."
+  },
+  {
+    "id": "t63",
+    "skill": "relation",
+    "claim": "The pond lies inside the fenced area.",
+    "support": "A fence encloses the entire pond along with a narrow strip of grass.",
+    "conflict": "The new fence encloses the garden but the pond is entirely outside it.",
+    "missing": "A path runs from the pond to a gate in the fence around the garden."
+  },
+  {
+    "id": "t64",
+    "skill": "relation",
+    "claim": "The red team scored more points than the blue team.",
+    "support": "The blue team scored twelve points. The red team finished with three points more than the blue team.",
+    "conflict": "The blue team outscored the red team by three points in the final tally.",
+    "missing": "The red team improved its score by three points. Blue improved too."
+  },
+  {
+    "id": "t65",
+    "skill": "relation",
+    "claim": "The clinic is closer to the station than the school is.",
+    "support": "The distance from the station to the clinic is shorter than the distance from the station to the school.",
+    "conflict": "The school is nearer the station than the clinic is.",
+    "missing": "The school and the clinic are both near the station."
+  },
+  {
+    "id": "t66",
+    "skill": "relation",
+    "claim": "The first edition costs twice as much as the reprint.",
+    "support": "At $60, the first edition sells for double the reprint's price of $30.",
+    "conflict": "The first edition and the reprint both cost $30.",
+    "missing": "The first edition costs twice as much as the print shop's delivery fee for the reprint."
+  },
+  {
+    "id": "t67",
+    "skill": "relation",
+    "claim": "The mural hangs above the fireplace.",
+    "support": "The fireplace is directly beneath the mural on the wall of the main hall.",
+    "conflict": "Above the mural hangs an electric fireplace, the only fireplace in the room.",
+    "missing": "The mural hangs above a shelf on the same wall as the fireplace."
+  },
+  {
+    "id": "t68",
+    "skill": "relation",
+    "claim": "The amber wire connects directly to terminal B.",
+    "support": "Terminal B takes the amber wire with no intervening connector or component.",
+    "conflict": "Only the white wire connects directly to terminal B.",
+    "missing": "The amber wire runs past terminal B."
+  },
+  {
+    "id": "t69",
+    "skill": "relation",
+    "claim": "The island is between the two bridges.",
+    "support": "The island lies midway along the stretch of river bounded by the two bridges.",
+    "conflict": "Both bridges lie upstream of the island.",
+    "missing": "The island and the lower bridge are both downstream of the upper bridge."
+  },
+  {
+    "id": "t70",
+    "skill": "relation",
+    "claim": "Mae finished immediately ahead of Sol.",
+    "support": "Sol came fourth and Mae took third, with no ties in the race.",
+    "conflict": "Mae came second and Sol came fourth, with Kai third.",
+    "missing": "Mae finished ahead of Sol by less than a minute."
+  },
+  {
+    "id": "t71",
+    "skill": "relation",
+    "claim": "The two workshops overlap in time.",
+    "support": "One workshop runs from 2 pm to 4 pm and the other from 3 pm to 5 pm on the same day.",
+    "conflict": "The second workshop begins an hour after the first ends.",
+    "missing": "Both workshops run for two hours on the same afternoon."
+  },
+  {
+    "id": "t72",
+    "skill": "relation",
+    "claim": "The west gate is wider than the east gate.",
+    "support": "The east gate measures two metres across. The west gate is half a metre wider.",
+    "conflict": "The west gate is narrower than the east gate.",
+    "missing": "The west gate was widened when the east gate was rebuilt."
+  }
+]
