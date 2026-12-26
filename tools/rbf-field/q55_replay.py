@@ -8,6 +8,9 @@ from pathlib import Path
 import q55_audit
 import q55_checks
 import q55_freeze
+import q55b_audit
+import q55b_regression
+import q55b_run
 from q53_data import load, sha
 from q55_data import D
 
@@ -23,6 +26,11 @@ def replay(old, prior, cache):
             "eval*.json",
             "eval*.f32",
             "pick*.f32",
+            "fresh*.json",
+            "fresh*.f32",
+            "verify*.f32",
+            "check*.f32",
+            "replication-fit.json",
             "fit.json",
         ):
             for f in cache.glob(mask):
@@ -48,6 +56,16 @@ def replay(old, prior, cache):
             "open-decisions.json",
         ):
             verify(f)
+        verify("replication-fit.json")
+        q55b_run.prepare(old, prior, root)
+        q55b_run.freeze(old, prior, root)
+        verify("replication-seal.json")
+        q55b_audit.run(old, prior, root)
+        verify("replication-results.json")
+        verify("replication-rows.json")
+        q55b_regression.prepare(old, prior, root)
+        q55b_regression.score(old, prior, root)
+        verify("regression.json")
         print("All selected returns and audited results matched.")
 
 

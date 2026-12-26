@@ -132,6 +132,12 @@ inventory is limited to these values.
 - Items include {items}.
 - Counts range from 2 through 11. Voice and negation vary.
 
+The controlled benchmark recovered all 256 preformatted messages. On 80
+independently worded descriptions with the same vocabulary, 59 returned
+all six fields correctly, 14 swapped the two people, and the conservative
+gate accepted none. The gate limits use to very close returns. It cannot
+verify identity. Use the stored source for any factual decision.
+
 The prose and caption routes can invent or omit information. Routing and
 cosine scores are not calibrated confidence levels. Keep original messages
 for any use requiring fidelity. The research PR contains the study
@@ -223,7 +229,9 @@ def demo():
             print(
                 "Reference",
                 label,
-                "| Source reader",
+                "| Source event",
+                direct["decision"],
+                "| Learned source reader",
                 original["decision"],
                 "| Bare vectors",
                 judged["decision"],
