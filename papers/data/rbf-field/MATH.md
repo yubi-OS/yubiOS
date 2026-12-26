@@ -1,4 +1,6 @@
-# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q55
+# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q56
+
+[Q56 · Ranking directed facts](#q56) · [DATAFLOW](DATAFLOW.md#q56) · [Results](q56/results.json) · [Direction pairs](q56/pair-results.json)
 
 [Q55 · Directed events from one vector](#q55) · [DATAFLOW](DATAFLOW.md#q55) · [Results](q55/replication-results.json) · [Open English](q55/regression.json)
 
@@ -3274,3 +3276,111 @@ Use 10,000 resamples, seed 5403, with 2.5th and 97.5th percentiles. The 80 descr
 | English accuracy vs revised first proposal | 7 | 14 | −7.29 | −17.71 to +3.13 |
 
 The independently worded result was 73.75%, below the required 75%. On unrestricted English, agreement with the original reader measures preservation of its decisions, including errors. Correctness compares with independent labels. The revised feedback retained 42/96 decisions and got 32/96 labels right, below the 90% agreement requirement and the source's 53/96 correct. Cosine proximity alone supplies no certificate of semantic fidelity.
+
+<a id="q56"></a>
+
+## Q56 · Ranking directed facts on a fixed list
+
+[Data flow](DATAFLOW.md#q56) · [Protocol](q56/protocol.json) · [Reference fit](../../../tools/rbf-field/q56_fit.py) · [Selection](../../../tools/rbf-field/q56_select.py) · [Observed results](q56/results.json)
+
+Q55b often proposed both assignments of the two people. Q56 asks whether signed evidence can choose the correct assignment when every candidate, embedding and list position is fixed.
+
+### Training on the effect of a role swap
+
+Let $`x_i`$ be the unit CLS vector of training sentence $`i`$, $`z_i=x_i-\bar x`$ its centered coordinates and $`Z`$ the matrix of centered rows. Use a 16-coordinate target $`y_i=e_{a_i}-e_{b_i}`$ for actor $`a_i`$ and recipient $`b_i`$. Other people have target zero. The reference voice label $`h_i`$ is $`+1/2`$ for passive and $`-1/2`$ for active. At inference a ridge estimate supplies that coordinate.
+
+```math
+\begin{aligned}
+u &= (Z^\top Z+0.2I)^{-1} Z^\top(h-\bar h\mathbf 1),\\
+\widehat h(x)&=\bar h+u^\top(x-\bar x).
+\end{aligned}
+```
+
+The voice score is unbounded. The second feature block allows the role map to vary with voice. Training uses known reference voice. Inference uses the single observation's predicted voice.
+
+```math
+\phi_i=\begin{bmatrix}z_i\\h_i z_i\end{bmatrix},
+\qquad
+\phi(x)=\begin{bmatrix}z\\\widehat h(x)z\end{bmatrix},
+\qquad z=x-\bar x .
+```
+
+There are 8,507 reference rows, including 1,792 matched pairs. Within such a pair $`(i,j)`$ everything except the assignment of names is fixed, so $`y_j=-y_i`$. Write $`\Phi,Y`$ for the matrices of feature and target rows. For each pair put the following rows into $`D,T`$.
+
+```math
+D_{p,:}=\tfrac12(\phi_i-\phi_j)^\top,
+\qquad
+T_{p,:}=\tfrac12(y_i-y_j)^\top=y_i^\top .
+```
+
+The two original rows remain in the first term. The second term adds weight to their signed difference. With $`W`$ of shape $`2048\times16`$, the fit minimizes
+
+```math
+\begin{aligned}
+L(W)={}&\lVert\Phi W-Y\rVert_F^2\\
+       &+2\lVert DW-T\rVert_F^2+0.05\lVert W\rVert_F^2 .
+\end{aligned}
+```
+
+The implementation solves the positive definite linear system
+
+```math
+\begin{aligned}
+A&=\Phi^\top\Phi+2D^\top D+0.05I,\\
+AW&=\Phi^\top Y+2D^\top T.
+\end{aligned}
+```
+
+At inference the person scores are $`r=W^\top\phi(x)`$. In particular, evaluating $`r`$ requires neither the reversed sentence nor its vector. The [matched examples](../../../tools/rbf-field/q56_reference.py) supply a training constraint only.
+
+### Which candidate can change?
+
+For candidate $`c`$, let $`k_c`$ be its unit re-embedding and $`a_c,b_c`$ its proposed actor and recipient. The base similarity is $`s_c=x^\top k_c`$. Outside the event route, or when $`\max_c s_c\ge 0.9995`$, retain the first cosine maximizer. Otherwise choose the first maximizer of
+
+```math
+\begin{aligned}
+d_c &= r_{a_c}-r_{b_c},\\
+J_c &= s_c+0.025\,d_c .
+\end{aligned}
+```
+
+The magnitude of $`J_c`$ is neither a probability nor a cosine. The conservative gate uses the original $`s_c`$ of the selected text. It requires two event frames and two scores of at least 0.9995.
+
+Two candidates with the same direction receive the same increment. For opposite assignments of the same two names, let $`m_{ab}`$ be the maximum cosine among all candidates oriented from $`a`$ to $`b`$. When both directions are present, their adjusted margin is
+
+```math
+\begin{aligned}
+\Delta J
+&=(m_{ab}-m_{ba})+0.05(r_a-r_b).
+\end{aligned}
+```
+
+This explains why a change in direction can also change the selected verb. The candidate with the highest cosine in the other orientation can encode a different action. The 96 fresh cases retained all baseline verb choices. The 80 development cases lost one correct verb.
+
+**Sign control.** Replacing $`d_c`$ by $`|d_c|`$ adds the same constant to every candidate sharing an unordered pair. This preserves the cosine order in exact arithmetic. All event lists here have this property, and the replay checked equality of the chosen indices. With multiple unordered pairs in one list, the conclusion need not hold.
+
+### What the locked experiment established
+
+| Rule on the 96 fresh observations | Correct roles | All six fields correct |
+| --- | ---: | ---: |
+| First candidate | 79 | 76 |
+| Cosine alone | 81 | 78 |
+| Absolute role margin | 81 | 78 |
+| Sign reversed | 9 | 7 |
+| Voice interaction zeroed at inference | 88 | 85 |
+| Full Q56 | **89** | **85** |
+
+The signed term helped on this panel. The added effect of voice is uncertain. Zeroing the interaction with weights fixed lost one net role assignment and no net complete facts. Removing the near-match bypass left all 256 controlled returns exact. The guard therefore cannot explain the measured gains. The mean selected cosine fell from 0.93911 to 0.93858 on the fresh panel while more facts survived.
+
+Using the Q55 paired bootstrap, resample 64 unordered name pairs with replacement, retaining both rows for the 32 matched pairs and one row for each singleton. Each replicate divides the sum of paired differences by its sampled row count. With 10,000 draws and seed 5403, the observed changes were
+
+| Q56 minus cosine | Fixed | Broken | Percentage point change | 95% percentile interval |
+| --- | ---: | ---: | ---: | ---: |
+| Ordered roles | 10 | 2 | +8.33 | +2.00 to +15.73 |
+| Complete fact | 9 | 2 | +7.29 | +1.03 to +14.43 |
+
+Both lower bounds exceed zero under the specified resampling. The fresh test meets the 75% complete-fact target with 85/96. These intervals describe this authored design. Names recur between groups, and the vocabulary is fixed.
+
+**Two-direction sensitivity.** For each pair count success only when both independently selected outputs match their respective targets. On the 32 original matched pairs the net gain was one pair for either outcome, with a role interval from −6.25 to +15.63 points. The [secondary completion](q56/pair-results.json) adds the 32 missing counterparts without changing the selector. Over all 64 pairs the role gain was 8/64, or +12.50 points, with interval +1.56 to +23.44. The complete-fact gain was 7/64, with interval 0 to +21.88. The second analysis reuses the primary sample and cannot serve as independent confirmation.
+
+The unrestricted English result remains 32/96 correct with both selectors. Only two of 128 unrestricted inputs entered the event route. The test supports improved selection among directed transfer hypotheses within this inventory. It leaves general-purpose semantic reconstruction unresolved.

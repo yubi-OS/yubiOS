@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[Q56 · Choosing the transfer direction](#q56) · [MATH](MATH.md#q56) · [Results](q56/results.json) · [Direction pairs](q56/pair-results.json)
+
 [Q55 · Generating facts from a single vector](#q55) · [MATH](MATH.md#q55) · [Results](q55/replication-results.json) · [Open English](q55/regression.json)
 
 [Q54 · Missing evidence and two-way transport](#q54) · [MATH](MATH.md#q54) · [Results](q54/results.json) · [Codec](q54/transport.json) · [Decoder feedback](#q54-feedback)
@@ -2248,3 +2250,76 @@ Download [review.html](q55/review.html) and open it locally to inspect all 336 e
 The separate private replay holds frozen models and embedding batches. It regenerates candidate lists and checks the sealed outputs for both versions. [Replay script](../../../tools/rbf-field/q55_replay.py) · [Replay checks](q55/replay.txt) · [Regression suite](q55/final-tests.txt)
 
 **Decision.** Keep exact source transport and the restricted ledger available. Treat generated facts as proposals. The next discriminating test is whether a reader can reject high-similarity role reversals without the source, measured on fresh vocabulary and constructions with the candidate lists held fixed.
+
+<a id="q56"></a>
+
+## Q56 · Preserve direction when choosing among fixed candidates
+
+**Q56 cut sender–recipient reversals from 15 to 7 on 96 fresh descriptions.** It recovered 85 complete facts, up from 78 with cosine alone. All eight net role recoveries came from sentences that named the recipient first. On unrestricted English, the system still got 32 of 96 judgments right.
+
+[Protocol](q56/protocol.json) · [Selector](../../../tools/rbf-field/q56_select.py) · [Mathematics](MATH.md#q56) · [Results](q56/results.json) · [Cases](q56/rows.json) · [Offline viewer](q56/review.html)
+
+### S0–S3 · Separate observations, references and proposed texts
+
+We reused the corrected Q55b checkpoint. The [historical lock](q56/history.json) covers 592 incoming vectors and 5,137 ordered candidate entries. It includes 256 controlled transfers, 80 earlier paraphrases, 128 open English texts and 128 captions. The 80 earlier paraphrases informed [model selection](q56/development.json). Treat them as development data.
+
+The [fresh panel](../../../tools/rbf-field/q56_blind.json) added 96 separately authored descriptions, all using the known vocabulary. They cover all 64 cross-group name pairs. For 32 pairs, two sentences exchange just the names. The other 32 pairs occur once. Each of six verbs appears equally often in each polarity and mention order. A [fixture check](../../../tools/rbf-field/test_q56_blind.py) excludes earlier prompts and directed facts even if polarity changes.
+
+The unmodified generator produced nine candidates per new input, with 737 distinct strings across the 864 entries. We froze the [lists](q56/lists.json) and [feedback vectors](q56/new-lock.json) before comparison. Source and generated text use separate Cloudflare BGE-M3 CLS batches. Every arm sees the same 6,001 ordered entries across the 688 primary observations. The selector receives one vector, one proposed list and its feedback vectors. Only the evaluator links two observations or consults the intended fact.
+
+### S4–S11 · Estimate which person acted
+
+The [reference fit](../../../tools/rbf-field/q56_fit.py) uses all 1,024 coordinates. It combines 4,923 historical reference events with 1,792 [matched swaps](../../../tools/rbf-field/q56_reference.py) in both directions. All training pairs stay within a name group. The model learns a signed score for each person and a correction that depends on predicted grammatical voice. Matched differences give extra weight to the effect of swapping names without changing the remaining words.
+
+The Q55b input representation, route decisions, decoder weights, generated text and feedback requests stay fixed. The experiment changes the final ranking. It introduces no new lens, chart, entropy objective or embedding request at inference. [Fit and code digests](q56/fit.json)
+
+### S12–S13 · Rank and check the selected fact
+
+The selector adds a signed actor-minus-recipient term to cosine similarity for transfer events. At a best cosine of 0.9995 or higher it retains the original top candidate. Prose and caption routes retain cosine throughout. The optional conservative gate always uses the actual selected cosine. The adjusted score is uncalibrated. Each return remains unverified. The [sealed choices](q56/choices.json) are zero-based indices into the original lists.
+
+| Evaluation | Q55b cosine | Q56 |
+| --- | ---: | ---: |
+| Development, ordered roles | 66/80 | 75/80 |
+| Development, six fields correct | 59/80 | 66/80 |
+| Fresh, ordered roles | 81/96 | **89/96** |
+| Fresh, six fields correct | 78/96 | **85/96** |
+| Fresh, actor mentioned first, roles | 46/48 | 46/48 |
+| Fresh, recipient mentioned first, roles | 35/48 | **43/48** |
+| Fresh, both directions correct on original matched pairs | 25/32 | 26/32 |
+| Fresh, both complete facts correct on original matched pairs | 24/32 | 25/32 |
+
+The six fields are actor, recipient, verb, count, item and negation. On the fresh panel, Q56 repaired ten role errors and introduced two. It repaired nine complete facts and broke two. Both methods recovered the same 93 verbs, 94 polarities, 96 counts and 96 items. On development data verb accuracy fell from 72 to 71. No fresh paraphrase was reproduced verbatim.
+
+For example, the input in **f006** says “On that occasion, Kai was not given five stamps by Hugo.” Cosine chose Kai as the giver. Q56 restored Hugo as the giver and kept the denial. In **f050**, Q56 reversed a correct reading of June showing keys to Iris under negation. Use the viewer to inspect the full list for either case.
+
+A correct fact was available on 93 of the 96 fresh lists. Of 11 remaining errors, eight came from choosing the wrong candidate and three from lacking a correct candidate. This establishes a gain in selection under this vocabulary and split. It leaves both sources of error open.
+
+### S14–S15 · Deliver, restore and judge
+
+The [runtime check](q56/runtime.json) regenerated every primary list, reproduced both selectors' indices on all 688 inputs, restored 688 SSM1 text and vector records exactly and checked 1,120 SSE1 passage–claim packets with their windows. Generated judgments use the independently decoded endpoints. The lossless path uses stored source bytes.
+
+| Return path | Result |
+| --- | --- |
+| Controlled transfers | Both selectors recovered 256/256 strings and facts. The ledger got 768/768 main judgments and 256/256 quantity contrasts right. These comparisons reuse the same endpoints. |
+| Conservative mode | Accepted all 256 controlled inputs and declined all 96 fresh descriptions and all 80 development descriptions. The fresh gains concern unverified proposals. |
+| SICK caption regression | All 128 choices were unchanged, including 52 verbatim matches. |
+| Open English | Two of 128 returned texts changed. No original wording was recovered exactly. Both selectors preserved 42/96 source decisions and got 32/96 judgments right. The source reader got 53/96 right. |
+
+**Follow-up with both directions.** The predeclared paired comparison improved by one pair. After reading that result, we [froze a second list set](q56/mirror-lock.json) for the 32 remaining descriptions with their names exchanged. The original 96 choices and model stayed fixed. Across the resulting 64 pairs, both ordered roles were correct in 53 versus 45 pairs, and both complete facts in 51 versus 44. The added endpoints alone yielded 28 versus 27 correct role assignments. This is a dependent sensitivity check. [Pair results](q56/pair-results.json) · [Additional cases](q56/mirror-rows.json)
+
+### Reproduce the comparison
+
+From the extracted inference kit, run the offline demonstration and compare the two selectors with one cached input.
+
+```bash
+python demo.py
+python ssm.py decode passage.f32 --weights . --cache generated.json --selector cosine
+python ssm.py decode passage.f32 --weights . --cache generated.json --selector q56
+python ssm.py judge passage.f32 reversed.f32 --weights . --cache generated.json --conservative
+```
+
+With feedback enabled, the [CLI](../../../tools/rbf-field/ssm.py) uses Q56 automatically when `direction.npz` is installed. Legacy kits keep cosine. Explicit Q56 selection requires the fitted checkpoint. The private replay includes the reference and feedback caches. It refits Q56 offline and checks the archived choices before comparing outcomes. Download [review.html](q56/review.html) and open it locally to compare all 432 primary transfer descriptions.
+
+[Replay harness](../../../tools/rbf-field/q56_replay.py) · [Replay checks](q56/replay.txt) · [Tests](q56/tests.txt) · [Demo](q56/kit-log.txt)
+
+**Decision.** Use Q56 for transfer proposals. Retain exact source transport for evidence that must survive unchanged. Test unseen names and verbs next, together with an acceptance rule that can admit correct paraphrases while rejecting role reversals. The current conservative rule admitted none of the fresh sample.
