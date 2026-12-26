@@ -172,3 +172,33 @@ class CLI(unittest.TestCase):
         )
         self.assertNotEqual(record["slot"], readback["slot"])
         self.assertEqual(readback["status"], "readback")
+
+    def test_text_adapter(self):
+        from ssm_text import process
+
+        calls = []
+
+        def embed(texts):
+            calls.append(texts)
+            return np.tile(self.vector, (len(texts), 1))
+
+        data = {
+            "observation": "Aya helped Bea.",
+            "events": self.request["events"],
+            "record": {
+                "observation": "Aya helped Bea.",
+                "source": "case-01",
+                "claims": [self.claim],
+            },
+        }
+        result = process(data, Stub(), embed)
+        self.assertTrue(result["preserved"])
+        self.assertEqual([len(t) for t in calls], [21, 1])
+        self.assertEqual(calls[-1], ["Report — Bea was helped by Aya."])
+        self.assertNotIn("case-01", str(calls))
+        calls.clear()
+        self.assertEqual(process(data, Stub(1), embed)["status"], "no")
+        self.assertEqual(len(calls), 1)
+        with self.assertRaises(ValueError):
+            process(dict(data, observation="Bea helped Aya."), Stub(), embed)
+        self.assertEqual(len(calls), 1)
