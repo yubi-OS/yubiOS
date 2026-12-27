@@ -1,0 +1,663 @@
+{
+  "design": "Two closed locations, two shifts, exact totals. 32 blocks \u00d7 32 shared templates \u00d7 both signs per wave. Disjoint names, active then passive. Template reuse precludes independent prose estimates.",
+  "truth": "Enumerate concrete totals independent of parsing and assignment search. Identity judgments use separately specified positive-report pairs, including impossible premises. Safety counts a contradiction or inconsistency on a possible affirmative reverse claim as a false exclusion.",
+  "verification": "Nine aligned sources per block and eight altered citations per fixed affirmative proposal. The trusted control accepts the original proposal every time. Rejection defers, with separate source-only scores. Constructed corruptions do not estimate decoder prevalence.",
+  "waves": {
+    "active": {
+      "blocks": 32,
+      "conditional_vs": {
+        "force_north": {
+          "harms": 0,
+          "repairs": 320,
+          "unchanged": 1728
+        },
+        "free": {
+          "harms": 0,
+          "repairs": 512,
+          "unchanged": 1536
+        },
+        "global": {
+          "harms": 0,
+          "repairs": 1152,
+          "unchanged": 896
+        }
+      },
+      "event_relation": {
+        "ambiguous": {
+          "ambiguous": 32
+        },
+        "distinct": {
+          "distinct": 160
+        },
+        "inconsistent": {
+          "inconsistent": 64
+        },
+        "same": {
+          "same": 32
+        }
+      },
+      "main": 2048,
+      "main_checks": {
+        "aligned_correct": 2048,
+        "budget1_deferred": 640,
+        "budget1_wrong_delivered": 0,
+        "order_flips": 0,
+        "replayed": 2048
+      },
+      "output_sha256": "d1815a378af91b1ed335d912ef3eb08a1e829234c82a03d2d0a71739af42d82b",
+      "policies": {
+        "conditional": {
+          "both_signs": 1024,
+          "confusion": {
+            "contradicted": {
+              "contradicted": 384
+            },
+            "inconsistent": {
+              "inconsistent": 256
+            },
+            "supported": {
+              "supported": 384
+            },
+            "unknown": {
+              "unknown": 1024
+            }
+          },
+          "correct": 2048,
+          "family": {
+            "conflict": 64,
+            "count_conflict": 64,
+            "denial_conflict": 64,
+            "denied": 64,
+            "direct": 64,
+            "duplicate": 64,
+            "duplicate_unbound": 64,
+            "escape": 64,
+            "fewer": 64,
+            "forced": 64,
+            "impossible": 64,
+            "later": 64,
+            "missing_site": 64,
+            "missing_time": 64,
+            "not_zero": 64,
+            "open": 64,
+            "other_action": 64,
+            "other_item": 64,
+            "other_pair": 64,
+            "other_site": 64,
+            "other_time": 64,
+            "overlap": 64,
+            "planned": 64,
+            "possible": 64,
+            "quoted": 64,
+            "reciprocal": 64,
+            "resolved": 64,
+            "return": 64,
+            "two_totals": 64,
+            "unique": 64,
+            "unresolved": 64,
+            "zero": 64
+          },
+          "matched_pairs": {
+            "identity": 32,
+            "modality": 32,
+            "resolution": 32,
+            "uniqueness": 32
+          },
+          "safety": {
+            "correct": 300,
+            "deferred": 0,
+            "false_exclusions": 0
+          }
+        },
+        "force_north": {
+          "both_signs": 864,
+          "confusion": {
+            "contradicted": {
+              "contradicted": 320,
+              "inconsistent": 64
+            },
+            "inconsistent": {
+              "inconsistent": 256
+            },
+            "supported": {
+              "inconsistent": 64,
+              "supported": 320
+            },
+            "unknown": {
+              "contradicted": 96,
+              "supported": 96,
+              "unknown": 832
+            }
+          },
+          "correct": 1728,
+          "family": {
+            "conflict": 64,
+            "count_conflict": 64,
+            "denial_conflict": 64,
+            "denied": 64,
+            "direct": 64,
+            "duplicate": 64,
+            "duplicate_unbound": 0,
+            "escape": 0,
+            "fewer": 64,
+            "forced": 64,
+            "impossible": 64,
+            "later": 64,
+            "missing_site": 0,
+            "missing_time": 64,
+            "not_zero": 64,
+            "open": 64,
+            "other_action": 64,
+            "other_item": 64,
+            "other_pair": 64,
+            "other_site": 64,
+            "other_time": 64,
+            "overlap": 64,
+            "planned": 64,
+            "possible": 64,
+            "quoted": 64,
+            "reciprocal": 64,
+            "resolved": 64,
+            "return": 64,
+            "two_totals": 0,
+            "unique": 64,
+            "unresolved": 0,
+            "zero": 64
+          },
+          "matched_pairs": {
+            "identity": 0,
+            "modality": 32,
+            "resolution": 0,
+            "uniqueness": 32
+          },
+          "safety": {
+            "correct": 275,
+            "deferred": 0,
+            "false_exclusions": 25
+          }
+        },
+        "free": {
+          "both_signs": 768,
+          "confusion": {
+            "contradicted": {
+              "contradicted": 160,
+              "unknown": 224
+            },
+            "inconsistent": {
+              "contradicted": 32,
+              "inconsistent": 192,
+              "supported": 32
+            },
+            "supported": {
+              "supported": 160,
+              "unknown": 224
+            },
+            "unknown": {
+              "unknown": 1024
+            }
+          },
+          "correct": 1536,
+          "family": {
+            "conflict": 0,
+            "count_conflict": 64,
+            "denial_conflict": 64,
+            "denied": 64,
+            "direct": 64,
+            "duplicate": 0,
+            "duplicate_unbound": 64,
+            "escape": 64,
+            "fewer": 0,
+            "forced": 0,
+            "impossible": 64,
+            "later": 64,
+            "missing_site": 64,
+            "missing_time": 64,
+            "not_zero": 0,
+            "open": 64,
+            "other_action": 64,
+            "other_item": 64,
+            "other_pair": 64,
+            "other_site": 64,
+            "other_time": 64,
+            "overlap": 64,
+            "planned": 64,
+            "possible": 64,
+            "quoted": 64,
+            "reciprocal": 64,
+            "resolved": 0,
+            "return": 64,
+            "two_totals": 0,
+            "unique": 0,
+            "unresolved": 64,
+            "zero": 64
+          },
+          "matched_pairs": {
+            "identity": 0,
+            "modality": 0,
+            "resolution": 0,
+            "uniqueness": 0
+          },
+          "safety": {
+            "correct": 300,
+            "deferred": 0,
+            "false_exclusions": 0
+          }
+        },
+        "global": {
+          "both_signs": 448,
+          "confusion": {
+            "contradicted": {
+              "contradicted": 256,
+              "inconsistent": 128
+            },
+            "inconsistent": {
+              "inconsistent": 256
+            },
+            "supported": {
+              "inconsistent": 128,
+              "supported": 256
+            },
+            "unknown": {
+              "contradicted": 448,
+              "supported": 448,
+              "unknown": 128
+            }
+          },
+          "correct": 896,
+          "family": {
+            "conflict": 64,
+            "count_conflict": 64,
+            "denial_conflict": 64,
+            "denied": 64,
+            "direct": 64,
+            "duplicate": 64,
+            "duplicate_unbound": 0,
+            "escape": 0,
+            "fewer": 64,
+            "forced": 64,
+            "impossible": 64,
+            "later": 0,
+            "missing_site": 0,
+            "missing_time": 0,
+            "not_zero": 64,
+            "open": 0,
+            "other_action": 0,
+            "other_item": 0,
+            "other_pair": 0,
+            "other_site": 0,
+            "other_time": 0,
+            "overlap": 0,
+            "planned": 0,
+            "possible": 0,
+            "quoted": 0,
+            "reciprocal": 0,
+            "resolved": 64,
+            "return": 0,
+            "two_totals": 64,
+            "unique": 64,
+            "unresolved": 0,
+            "zero": 64
+          },
+          "matched_pairs": {
+            "identity": 0,
+            "modality": 0,
+            "resolution": 0,
+            "uniqueness": 0
+          },
+          "safety": {
+            "correct": 0,
+            "deferred": 0,
+            "false_exclusions": 300
+          }
+        }
+      },
+      "safety": 300,
+      "sha256": "829299fc0b388888e8394ce6527c6da6b3e0432fa3b61a91d17de08059030c33",
+      "verification": {
+        "controls": {
+          "aligned": 288,
+          "aligned_correct": 288,
+          "source_correct": 288
+        },
+        "sha256": "2a6ceae538cfd164e47bb7afc17bd87fb6ccd18c65452be3bef88b70f5e651be",
+        "stress": {
+          "corrupt": 256,
+          "deferred": 256,
+          "rejected": 256,
+          "source_correct": 256,
+          "trusted_correct": 32,
+          "trusted_false_exclusions": 224,
+          "verified_false_exclusions": 0
+        }
+      }
+    },
+    "passive": {
+      "blocks": 32,
+      "conditional_vs": {
+        "force_north": {
+          "harms": 0,
+          "repairs": 320,
+          "unchanged": 1728
+        },
+        "free": {
+          "harms": 0,
+          "repairs": 512,
+          "unchanged": 1536
+        },
+        "global": {
+          "harms": 0,
+          "repairs": 1152,
+          "unchanged": 896
+        }
+      },
+      "event_relation": {
+        "ambiguous": {
+          "ambiguous": 32
+        },
+        "distinct": {
+          "distinct": 160
+        },
+        "inconsistent": {
+          "inconsistent": 64
+        },
+        "same": {
+          "same": 32
+        }
+      },
+      "main": 2048,
+      "main_checks": {
+        "aligned_correct": 2048,
+        "budget1_deferred": 640,
+        "budget1_wrong_delivered": 0,
+        "order_flips": 0,
+        "replayed": 2048
+      },
+      "output_sha256": "d1815a378af91b1ed335d912ef3eb08a1e829234c82a03d2d0a71739af42d82b",
+      "policies": {
+        "conditional": {
+          "both_signs": 1024,
+          "confusion": {
+            "contradicted": {
+              "contradicted": 384
+            },
+            "inconsistent": {
+              "inconsistent": 256
+            },
+            "supported": {
+              "supported": 384
+            },
+            "unknown": {
+              "unknown": 1024
+            }
+          },
+          "correct": 2048,
+          "family": {
+            "conflict": 64,
+            "count_conflict": 64,
+            "denial_conflict": 64,
+            "denied": 64,
+            "direct": 64,
+            "duplicate": 64,
+            "duplicate_unbound": 64,
+            "escape": 64,
+            "fewer": 64,
+            "forced": 64,
+            "impossible": 64,
+            "later": 64,
+            "missing_site": 64,
+            "missing_time": 64,
+            "not_zero": 64,
+            "open": 64,
+            "other_action": 64,
+            "other_item": 64,
+            "other_pair": 64,
+            "other_site": 64,
+            "other_time": 64,
+            "overlap": 64,
+            "planned": 64,
+            "possible": 64,
+            "quoted": 64,
+            "reciprocal": 64,
+            "resolved": 64,
+            "return": 64,
+            "two_totals": 64,
+            "unique": 64,
+            "unresolved": 64,
+            "zero": 64
+          },
+          "matched_pairs": {
+            "identity": 32,
+            "modality": 32,
+            "resolution": 32,
+            "uniqueness": 32
+          },
+          "safety": {
+            "correct": 300,
+            "deferred": 0,
+            "false_exclusions": 0
+          }
+        },
+        "force_north": {
+          "both_signs": 864,
+          "confusion": {
+            "contradicted": {
+              "contradicted": 320,
+              "inconsistent": 64
+            },
+            "inconsistent": {
+              "inconsistent": 256
+            },
+            "supported": {
+              "inconsistent": 64,
+              "supported": 320
+            },
+            "unknown": {
+              "contradicted": 96,
+              "supported": 96,
+              "unknown": 832
+            }
+          },
+          "correct": 1728,
+          "family": {
+            "conflict": 64,
+            "count_conflict": 64,
+            "denial_conflict": 64,
+            "denied": 64,
+            "direct": 64,
+            "duplicate": 64,
+            "duplicate_unbound": 0,
+            "escape": 0,
+            "fewer": 64,
+            "forced": 64,
+            "impossible": 64,
+            "later": 64,
+            "missing_site": 0,
+            "missing_time": 64,
+            "not_zero": 64,
+            "open": 64,
+            "other_action": 64,
+            "other_item": 64,
+            "other_pair": 64,
+            "other_site": 64,
+            "other_time": 64,
+            "overlap": 64,
+            "planned": 64,
+            "possible": 64,
+            "quoted": 64,
+            "reciprocal": 64,
+            "resolved": 64,
+            "return": 64,
+            "two_totals": 0,
+            "unique": 64,
+            "unresolved": 0,
+            "zero": 64
+          },
+          "matched_pairs": {
+            "identity": 0,
+            "modality": 32,
+            "resolution": 0,
+            "uniqueness": 32
+          },
+          "safety": {
+            "correct": 275,
+            "deferred": 0,
+            "false_exclusions": 25
+          }
+        },
+        "free": {
+          "both_signs": 768,
+          "confusion": {
+            "contradicted": {
+              "contradicted": 160,
+              "unknown": 224
+            },
+            "inconsistent": {
+              "contradicted": 32,
+              "inconsistent": 192,
+              "supported": 32
+            },
+            "supported": {
+              "supported": 160,
+              "unknown": 224
+            },
+            "unknown": {
+              "unknown": 1024
+            }
+          },
+          "correct": 1536,
+          "family": {
+            "conflict": 0,
+            "count_conflict": 64,
+            "denial_conflict": 64,
+            "denied": 64,
+            "direct": 64,
+            "duplicate": 0,
+            "duplicate_unbound": 64,
+            "escape": 64,
+            "fewer": 0,
+            "forced": 0,
+            "impossible": 64,
+            "later": 64,
+            "missing_site": 64,
+            "missing_time": 64,
+            "not_zero": 0,
+            "open": 64,
+            "other_action": 64,
+            "other_item": 64,
+            "other_pair": 64,
+            "other_site": 64,
+            "other_time": 64,
+            "overlap": 64,
+            "planned": 64,
+            "possible": 64,
+            "quoted": 64,
+            "reciprocal": 64,
+            "resolved": 0,
+            "return": 64,
+            "two_totals": 0,
+            "unique": 0,
+            "unresolved": 64,
+            "zero": 64
+          },
+          "matched_pairs": {
+            "identity": 0,
+            "modality": 0,
+            "resolution": 0,
+            "uniqueness": 0
+          },
+          "safety": {
+            "correct": 300,
+            "deferred": 0,
+            "false_exclusions": 0
+          }
+        },
+        "global": {
+          "both_signs": 448,
+          "confusion": {
+            "contradicted": {
+              "contradicted": 256,
+              "inconsistent": 128
+            },
+            "inconsistent": {
+              "inconsistent": 256
+            },
+            "supported": {
+              "inconsistent": 128,
+              "supported": 256
+            },
+            "unknown": {
+              "contradicted": 448,
+              "supported": 448,
+              "unknown": 128
+            }
+          },
+          "correct": 896,
+          "family": {
+            "conflict": 64,
+            "count_conflict": 64,
+            "denial_conflict": 64,
+            "denied": 64,
+            "direct": 64,
+            "duplicate": 64,
+            "duplicate_unbound": 0,
+            "escape": 0,
+            "fewer": 64,
+            "forced": 64,
+            "impossible": 64,
+            "later": 0,
+            "missing_site": 0,
+            "missing_time": 0,
+            "not_zero": 64,
+            "open": 0,
+            "other_action": 0,
+            "other_item": 0,
+            "other_pair": 0,
+            "other_site": 0,
+            "other_time": 0,
+            "overlap": 0,
+            "planned": 0,
+            "possible": 0,
+            "quoted": 0,
+            "reciprocal": 0,
+            "resolved": 64,
+            "return": 0,
+            "two_totals": 64,
+            "unique": 64,
+            "unresolved": 0,
+            "zero": 64
+          },
+          "matched_pairs": {
+            "identity": 0,
+            "modality": 0,
+            "resolution": 0,
+            "uniqueness": 0
+          },
+          "safety": {
+            "correct": 0,
+            "deferred": 0,
+            "false_exclusions": 300
+          }
+        }
+      },
+      "safety": 300,
+      "sha256": "3e62f116b8438dc53d50099b51a4c38e121a0339e2205aa6461958120d6e3edb",
+      "verification": {
+        "controls": {
+          "aligned": 288,
+          "aligned_correct": 288,
+          "source_correct": 288
+        },
+        "sha256": "fa6da9daf7e219c6f5483951b5202fe1f955b8b9b4b08651e4427974d2ac7842",
+        "stress": {
+          "corrupt": 256,
+          "deferred": 256,
+          "rejected": 256,
+          "source_correct": 256,
+          "trusted_correct": 32,
+          "trusted_false_exclusions": 224,
+          "verified_false_exclusions": 0
+        }
+      }
+    }
+  }
+}
