@@ -11,6 +11,27 @@ OK
 ruff check on Q58 scripts, tests and q56_math_check.py
 All checks passed!
 
+Single-file verification at 1f2bc75136598229b896f626084ef08a5220b961
+MATH.md SHA-256 000da5df599f7d97075f1f8f56822a9818231696f8b453fab426a6e7561c43a2
+The combined file has all 1,335 TeX expressions in the same order as the
+two chapters at 14fcf2cd. Compared with the original file at 11eb903a, only
+spacing around less-than signs changed in seven display expressions.
+
+python tools/rbf-field/q56_math_check.py with cmarkgfm 2025.10.22 and MathJax 3.2.2
+MATH.md passed GFM and MathJax for 1093 inline and 242 display expressions (1335 total)
+DATAFLOW.md passed GFM and MathJax for 222 inline and 1 display expressions (223 total)
+Local Chromium with MathJax CHTML rendered all 1,335 expressions without
+errors or images at 1050px light and 375px dark. Horizontal scrolling was
+needed for 31 displays at the narrow width and none at the larger width.
+
+The GitHub file preview in the test browser rendered 953 of 1,335 on both
+the initial load and a reload. Expressions 954 through 1,335 showed "Unable
+to render expression." The five earlier subscript errors were gone. These
+observations do not establish the cause or a universal limit. The DATAFLOW
+preview rendered 223 of 223. All 102 internal math links and 76 incoming
+links from DATAFLOW matched targets in the combined GitHub preview.
+Q52–Q58 regression suite passed all 163 tests.
+
 Historical split preview at 473cb9f56328f74aeb3092c25c1b1f5c8d1c9dc7
 python tools/rbf-field/q56_math_check.py with cmarkgfm 2025.10.22 and MathJax 3.2.2
 File                  Inline   Display   GitHub MathML   Missing   Errors
