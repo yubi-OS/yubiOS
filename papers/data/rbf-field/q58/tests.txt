@@ -10,7 +10,29 @@ OK
 
 ruff check on Q58 scripts, tests and q56_math_check.py
 All checks passed!
-Native math revision
+
+GitHub preview verification at 473cb9f56328f74aeb3092c25c1b1f5c8d1c9dc7
+python tools/rbf-field/q56_math_check.py with cmarkgfm 2025.10.22 and MathJax 3.2.2
+File                  Inline   Display   GitHub MathML   Missing   Errors
+MATH-Q1-Q44.md           586       122         708/708         0        0
+MATH.md                  507       120         627/627         0        0
+DATAFLOW.md              222         1         223/223         0        0
+Checked the three live GitHub file previews sequentially. Counted rendered
+math elements inside the article against source expressions. No merror,
+error banners or "Unable to render expression." messages remained. All 187
+links to math fragments across the three previews had matching targets.
+
+Before the split, 5 display subscripts failed and the last 382 expressions
+failed together beginning at expression 954. On an intermediate revision,
+opening both pages together produced a transient cutoff on the earlier page.
+It passed on reload. The cutoff varied and is not a fixed GitHub limit.
+Compared with 11eb903a, all 1,335 math expressions retain their order and
+TeX after normalizing spaces around less-than signs. DATAFLOW retained all
+223 formulas. Its previous preview created 216 math elements and one of
+those failed on the escaped underscore in frame_id. The new preview shows
+the complete identifier. The archived exporter restored Q50–Q57 exactly.
+
+Earlier local native math revision at 11eb903a5de5aa6ff55b636ee99f34e4e0c19f5a
 python tools/rbf-field/q56_math_check.py with cmarkgfm 2025.10.22 and MathJax 3.2.2
 Q50 onward passed GFM and MathJax for 336 inline and 83 display expressions.
 The whole file passed the same check with 1093 inline and 242 display expressions.
