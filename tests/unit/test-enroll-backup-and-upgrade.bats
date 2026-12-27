@@ -828,12 +828,13 @@ esac'
   [ "$output" = "[yubiOS] UPGRADE_STATUS booted=aaaa1111 staged=none rollback=none signers=bootc-a=db bootcount=blessed" ]
 }
 
-@test "yubios-upgrade upgrade: re-signs the bootc staged UKI in place, verifies staged + rollback, then says reboot is safe" {
+@test "yubios-upgrade upgrade: verifies both UKIs and arms the staged entry even when IMA evidence is unavailable" {
   upgrade_env
   run "$UPG" upgrade
   [ "$status" -eq 0 ]
   [[ "$output" == *"[yubiOS] UPGRADE_STAGED digest=bbbb2222 signer=piv-slot-9a:db rollback=aaaa1111 rollback_signer=db tries=3 entry=bootc-b+3.conf"* ]]
-  [[ "$output" == *"Reboot is safe"* ]]
+  [[ "$output" == *"ima_driver_sync=unavailable"* ]]
+  [[ "$output" != *"Reboot is safe"* ]]
   grep -q 'SIG:db.crt' "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-bbbb2222.efi"
   [ ! -e "$YUBIOS_ESP/loader/entries/bootc-b.conf" ]
   grep -qx 'uki /EFI/Linux/bootc/bootc_composefs-bbbb2222.efi' "$YUBIOS_ESP/loader/entries/bootc-b+3.conf"
@@ -1159,7 +1160,7 @@ esac'
   refute grep -qx 'bootc upgrade' "$STUB_LOG"
   [[ "$output" == *"UPGRADE_SWITCH from=docker.io/0mniteck/yubios@sha256:11815701"*" to=docker.io/0mniteck/yubios:latest reason=pinned"* ]]
   [[ "$output" == *"UPGRADE_STAGED digest=bbbb2222 signer=piv-slot-9a:db rollback=aaaa1111 rollback_signer=db tries=3"* ]]
-  [[ "$output" == *"Reboot is safe"* ]]
+  [[ "$output" == *"ima_driver_sync=unavailable"* ]]
   grep -q 'SIG:db.crt' "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-bbbb2222.efi"
 }
 
@@ -1296,6 +1297,19 @@ esac'
   grep -q 'SIG:db.crt' "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-bbbb2222.efi"
   [ -f "$YUBIOS_ESP/loader/entries.staged/bootc_fedora-45-1+3.conf" ]
   grep -qx 'staged_digest=bbbb2222' "$YUBIOS_STATE_DIR/upgrade.state"
+}
+
+@test "yubios-upgrade resign: a driver error propagates after the UKI checks" {
+  staged_dir_env; bootc upgrade
+  mkdir -p "$YUBIOS_SDBOOT_DRIVERS_DIR" "$YUBIOS_IMA_DIR"
+  echo ci > "$YUBIOS_SDBOOT_DRIVERS_DIR/yubios-ima-mokvar-aa64.efi"
+  echo ca > "$YUBIOS_IMA_DIR/yubios-ima-mokvar-aa64.efi.patched"
+  sed -i '2i case "${!#}" in */signed-drv-*) exit 1 ;; esac' "$W/bin/systemd-sbsign"
+  run "$UPG" resign
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"UPGRADE_RESIGN_FAIL reason=driver-sync"* ]]
+  [[ "$output" != *"UPGRADE_RESIGN_OK"* ]]
+  [ -f "$YUBIOS_ESP/loader/entries.staged/bootc_fedora-45-1+3.conf" ]
 }
 
 @test "yubios-upgrade status: bootcount reports +N, +L-D and exhausted from the booted entry" {
@@ -1501,6 +1515,8 @@ esac'
   refute grep -q 'patched-driver-ca-booted' "$drv"
   [[ "$output" == *"IMA_DRIVER_SYNCED name=yubios-ima-mokvar-aa64.efi src=$W/run/.deploy-root."*".bbbb2222/root/usr/lib/yubiOS/ima/yubios-ima-mokvar-aa64.efi.patched"* ]]
   [[ "$output" == *"IMA_DRIVER_SYNC target=bbbb2222 reason=yubios-upgrade"* ]]
+  [[ "$output" == *"UPGRADE_STAGED digest=bbbb2222"*"ima_driver_sync=verified"* ]]
+  grep -Fxq "sbverify --cert $W/keys/db.crt $drv" "$STUB_LOG"
   [[ "$output" == *"Reboot is safe"* ]]
   grep -q "^mount -t erofs -o ro $W/sysroot/composefs/images/bbbb2222 " "$STUB_LOG"
   grep -q "^mount -t overlay overlay -o ro,metacopy=on,redirect_dir=on,lowerdir=.*::$W/sysroot/composefs/objects,verity=require " "$STUB_LOG"
@@ -1520,6 +1536,7 @@ esac'
   [ "$status" -eq 0 ]
   refute grep -q '^mount ' "$STUB_LOG"
   [[ "$output" == *"IMA_DRIVER_SYNC_SKIP target=bbbb2222"* ]]
+  [[ "$output" != *"IMA_DRIVER_SYNC target="* ]]
   grep -q 'patched-driver-ca-booted' "$YUBIOS_ESP/EFI/systemd/drivers/yubios-ima-mokvar-aa64.efi"
 }
 
@@ -1543,7 +1560,118 @@ esac'
   [ "$status" -eq 0 ]
   [[ "$output" == *"ROLLBACK_SVN_GATE target=rollback:cccc3333 image_svn=2 floor=2 result=allow"* ]]
   [[ "$output" == *"IMA_DRIVER_SYNC target=cccc3333 reason=yubios-rollback"* ]]
+  [[ "$output" == *"ROLLBACK_STAGED target=cccc3333"*"ima_driver_sync=verified"* ]]
   grep -q 'patched-driver-ca-rollback' "$YUBIOS_ESP/EFI/systemd/drivers/yubios-ima-mokvar-aa64.efi"
   grep -q 'SIG:db.crt' "$YUBIOS_ESP/EFI/systemd/drivers/yubios-ima-mokvar-aa64.efi"
   [[ "$output" == *"ROLLBACK_STAGED target=cccc3333"* ]]
+}
+
+# Even a signer that left verifiable bytes behind must not be credited on error.
+fail_driver_signing() {
+  echo 'case "${!#}" in */signed-drv-*) exit 7 ;; esac' >> "$W/bin/systemd-sbsign"
+  mkdir -p "$YUBIOS_ESP/EFI/systemd/drivers"
+  echo 'old-ca SIG:db.crt' > "$YUBIOS_ESP/EFI/systemd/drivers/yubios-ima-mokvar-aa64.efi"
+}
+
+@test "yubios-upgrade upgrade: failed driver signing cannot borrow the old driver's owner signature" {
+  upgrade_env; stub_composefs_mount; composefs_deployment bbbb2222
+  fail_driver_signing
+  run "$UPG" upgrade
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"IMA_DRIVER_SYNC_FAIL target=bbbb2222 reason=yubios-upgrade"* ]]
+  [[ "$output" == *"UPGRADE_STAGED digest=bbbb2222"*"ima_driver_sync=failed"* ]]
+  [[ "$output" != *"IMA_DRIVER_SYNC target="* && "$output" != *"IMA_DRIVER_SYNCED "* ]]
+  [[ "$output" != *"Reboot is safe"* && "$output" != *"UPGRADE_NOT_SAFE"* ]]
+  grep -qx 'old-ca SIG:db.crt' "$YUBIOS_ESP/EFI/systemd/drivers/yubios-ima-mokvar-aa64.efi"
+  grep -q 'SIG:db.crt' "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-bbbb2222.efi"
+  refute compgen -G "$W/keys/signed-*.efi"
+}
+
+@test "yubios-upgrade rollback: driver failure is reported separately from a valid rollback UKI" {
+  upgrade_env; stub_composefs_mount; composefs_deployment cccc3333
+  echo '{"status":{"booted":{"composefs":{"verity":"aaaa1111"}},"rollback":{"composefs":{"verity":"cccc3333"}}}}' > "$W/bootc.json"
+  echo "rollback SIG:db.crt" > "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-cccc3333.efi"
+  fail_driver_signing
+  run "$UPG" rollback
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"IMA_DRIVER_SYNC_FAIL target=cccc3333 reason=yubios-rollback"* ]]
+  [[ "$output" == *"ROLLBACK_STAGED target=cccc3333"*"ima_driver_sync=failed"* ]]
+  [[ "$output" != *"IMA_DRIVER_SYNC target="* && "$output" != *"ROLLBACK_NOT_SAFE"* ]]
+  grep -qx 'old-ca SIG:db.crt' "$YUBIOS_ESP/EFI/systemd/drivers/yubios-ima-mokvar-aa64.efi"
+}
+
+@test "yubios-upgrade upgrade: a different patched driver cannot stand in for a missing IMA payload" {
+  upgrade_env; stub_composefs_mount; composefs_deployment bbbb2222
+  lib="$W/tree-bbbb2222/usr/lib"
+  mv "$lib/yubiOS/ima/yubios-ima-mokvar-aa64.efi.patched" "$lib/yubiOS/ima/other.efi.patched"
+  touch "$lib/systemd/boot/efi/drivers/other.efi"
+  run "$UPG" upgrade
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"IMA_DRIVER_SYNC_SKIP target=bbbb2222"* ]]
+  [[ "$output" != *"IMA_DRIVER_SYNC target="* && "$output" != *"IMA_DRIVER_SYNCED "* ]]
+  [ ! -e "$YUBIOS_ESP/EFI/systemd/drivers/yubios-ima-mokvar-aa64.efi" ]
+}
+
+@test "yubios-upgrade upgrade: an owner-signed stale driver substituted after helper success fails readback" {
+  upgrade_env; stub_composefs_mount; composefs_deployment bbbb2222
+  export REAL_SYNC="$SYNC_SH" YUBIOS_UKI_SYNC_SH="$W/bin/replace-driver"
+  stub replace-driver '"$REAL_SYNC" "$@" || exit $?
+echo "old-ca SIG:db.crt" > "$YUBIOS_ESP/EFI/systemd/drivers/yubios-ima-mokvar-aa64.efi"'
+  run "$UPG" upgrade
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"IMA_DRIVER_SYNC_FAIL target=bbbb2222"* ]]
+  [[ "$output" != *"IMA_DRIVER_SYNC target="* && "$output" != *"Reboot is safe"* ]]
+}
+
+@test "yubios-upgrade upgrade: the ESP driver must pass sbverify even when its signed hash matches" {
+  upgrade_env; stub_composefs_mount; composefs_deployment bbbb2222
+  stub sbverify 'case "${!#}" in */EFI/systemd/drivers/*) exit 1 ;; esac
+grep -q "SIG:$(basename "$2")" "${!#}"'
+  run "$UPG" upgrade
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"IMA_DRIVER_SYNC_FAIL target=bbbb2222 reason=yubios-upgrade detail=esp-verification"* ]]
+  [[ "$output" != *"IMA_DRIVER_SYNC target="* && "$output" != *"IMA_DRIVER_SYNCED "* ]]
+}
+
+@test "yubios-upgrade upgrade: no receipt from an older helper is unavailable even with a valid old driver" {
+  upgrade_env; stub_composefs_mount; composefs_deployment bbbb2222
+  mkdir -p "$YUBIOS_ESP/EFI/systemd/drivers"
+  echo 'old-ca SIG:db.crt' > "$YUBIOS_ESP/EFI/systemd/drivers/yubios-ima-mokvar-aa64.efi"
+  stub old-sync 'echo "SIG:db.crt" >> "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-bbbb2222.efi"'
+  run env YUBIOS_UKI_SYNC_SH="$W/bin/old-sync" "$UPG" upgrade
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"IMA_DRIVER_SYNC_SKIP target=bbbb2222"*"ima_driver_sync=unavailable"* ]]
+  [[ "$output" != *"IMA_DRIVER_SYNC target="* && "$output" != *"Reboot is safe"* ]]
+}
+
+@test "yubios-upgrade rollback: missing driver still checks other entry UKIs" {
+  upgrade_env; stub_composefs_mount; composefs_deployment cccc3333
+  rm "$W/tree-cccc3333/usr/lib/systemd/boot/efi/drivers/yubios-ima-mokvar-aa64.efi"
+  echo '{"status":{"booted":{"composefs":{"verity":"aaaa1111"}},"rollback":{"composefs":{"verity":"cccc3333"}}}}' > "$W/bootc.json"
+  echo 'rollback SIG:db.crt' > "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-cccc3333.efi"
+  echo 'other SIG:ci' > "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-aaaa1111.efi"
+  run "$UPG" rollback
+  [ "$status" -eq 0 ]
+  grep -q 'SIG:db.crt' "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-aaaa1111.efi"
+  [[ "$output" == *"IMA_DRIVER_SYNC_SKIP target=cccc3333"*"ROLLBACK_STAGED"*"ima_driver_sync=unavailable"* ]]
+  [[ "$output" != *"IMA_DRIVER_SYNC target="* ]]
+}
+
+@test "yubios-upgrade upgrade: rebuilt UKI and x64 driver verify with the backup key" {
+  upgrade_env; stub_composefs_mount; composefs_deployment bbbb2222
+  export YUBIOS_ARCH=x86_64
+  mkkey backup; cp "$W/k/backup.crt" "$W/keys/db-backup.crt"; yk 0 backup current
+  lib="$W/tree-bbbb2222/usr/lib"
+  echo ci > "$lib/systemd/boot/efi/drivers/yubios-ima-mokvar-x64.efi"
+  echo ca-x64 > "$lib/yubiOS/ima/yubios-ima-mokvar-x64.efi.patched"
+  echo '{"status":{"booted":{"composefs":{"verity":"aaaa1111"}},"staged":{"composefs":{"verity":"bbbb2222"}}}}' > "$W/bootc.json"
+  stub bootc 'if [ "$1" = status ]; then cat "$W/bootc.json"; fi'
+  run "$UPG" upgrade
+  [ "$status" -eq 0 ]
+  grep -q '^ukify build ' "$STUB_LOG"
+  drv="$YUBIOS_ESP/EFI/systemd/drivers/yubios-ima-mokvar-x64.efi"
+  grep -qx ca-x64 "$drv"
+  grep -Fxq "sbverify --cert $W/keys/db-backup.crt $drv" "$STUB_LOG"
+  [[ "$output" == *"IMA_DRIVER_SYNC target=bbbb2222"*"name=yubios-ima-mokvar-x64.efi sha256=$(sha256sum < "$drv" | cut -d' ' -f1)"* ]]
+  [[ "$output" == *"UPGRADE_STAGED digest=bbbb2222 signer=piv-slot-9a:db-backup"*"ima_driver_sync=verified"* ]]
 }
