@@ -1,4 +1,4 @@
-"""Check the SSM math pages and DATAFLOW with GFM and MathJax 3 (base + AMS).
+"""Check all of MATH.md and DATAFLOW.md with GFM and MathJax 3 (base + AMS).
 
 Install outside the checkout and run from its root with Python and Node.js.
 
@@ -7,21 +7,20 @@ Install outside the checkout and run from its root with Python and Node.js.
     npm install --prefix "$deps" --ignore-scripts mathjax-full@3.2.2
     PYTHONPATH="$deps" NODE_PATH="$deps/node_modules" python tools/rbf-field/q56_math_check.py
 
-Also inspect the live GitHub previews. A successful local parse does not test
-GitHub's rendering budget. Compare the counts below with the live pages.
+Compare the counts below with the live GitHub previews. A successful local
+parse alone does not verify the rendered pages.
 """
 
 import html
 import json
 import re
 import subprocess
-import sys
 from pathlib import Path
 
 from cmarkgfm import github_flavored_markdown_to_html
 
 MATH = Path(__file__).resolve().parents[2] / "papers/data/rbf-field/MATH.md"
-PAGES = (MATH.with_name("MATH-Q1-Q44.md"), MATH, MATH.with_name("DATAFLOW.md"))
+PAGES = (MATH, MATH.with_name("DATAFLOW.md"))
 ANCHOR = '<a id="q50"></a>'
 CODE = re.compile(r"^```([^\n`]+)\n.*?^```$", re.MULTILINE | re.DOTALL)
 SOURCE = re.compile(r"^```math\n(.+?)\n```$|\$`([^`\n]+)`\$", re.MULTILINE | re.DOTALL)
@@ -51,8 +50,11 @@ for (const [line, display, body] of JSON.parse(require('fs').readFileSync(0, 'ut
 
 
 def check(text, name=MATH.name):
-    if name == MATH.name and ANCHOR not in text:
-        raise ValueError("Missing Q50 anchor")
+    if name == MATH.name:
+        # Keep early and recent derivations together. Index links alone do not count.
+        for marker in ('<a id="geometry"></a>', ANCHOR, '<a id="q58"></a>'):
+            if text.splitlines().count(marker) != 1:
+                raise ValueError(f"{name}: expected one standalone {marker}")
     if "q58/math/" in text or "q58/math-source.md" in text:
         raise ValueError("Keep the static equation export outside the live document")
     # Shell examples in DATAFLOW contain dollar signs. Keep line numbers intact.
@@ -90,12 +92,6 @@ def check(text, name=MATH.name):
         f"{name} passed GFM and MathJax for {len(rows) - displays} inline "
         f"and {displays} display expressions ({len(rows)} total)"
     )
-    # Local early warning. GitHub does not document a fixed expression limit.
-    if len(rows) > 800:
-        print(
-            f"{name} is growing large. Check the last section on GitHub.",
-            file=sys.stderr,
-        )
 
 
 if __name__ == "__main__":

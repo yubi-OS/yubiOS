@@ -48,10 +48,10 @@ The replay reconstructs the 11 reference JSON files, including the expected hash
 
 ### Equation formatting
 
-[MATH.md](../MATH.md) indexes all questions and contains Q45–Q58. [Q1–Q44 and the foundations](../MATH-Q1-Q44.md) have their own page. The original single page passed local checks, but GitHub stopped rendering during the Q50 validation.
+[MATH.md](../MATH.md) contains the complete index and all derivations from [Q1](../MATH.md#geometry) through [Q58](../MATH.md#q58). Keep them in this one file.
 
 Edit the TeX in the Markdown files. Follow [GitHub’s math syntax](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions) with dollar signs around backtick-delimited inline math and fenced `math` blocks for displays. In displays, write `i < j` with a space after the less-than sign. GitHub lost parts of subscripts when the sign touched the following letter.
 
-Run the [GFM and MathJax check](../../../../tools/rbf-field/q56_math_check.py) on both math pages and [DATAFLOW.md](../DATAFLOW.md). Then open the three GitHub previews individually. In each rendered article, check that the number of math elements matches the local count and that the final section renders without errors. See the [verification record](tests.txt).
+Run the [GFM and MathJax check](../../../../tools/rbf-field/q56_math_check.py) on MATH.md and [DATAFLOW.md](../DATAFLOW.md). In each GitHub preview, check that the number of rendered expressions matches the local count and inspect the final section. Record any preview failures separately from syntax errors. See the [verification record](tests.txt).
 
 The [archived static exporter](../../../../tools/rbf-field/archive/q58-static-math/README.md) includes instructions for reproducing the earlier SVG edition in a separate directory and restoring its TeX. The live document has no dependency on the exporter or its images.
