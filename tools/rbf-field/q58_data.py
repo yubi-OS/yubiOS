@@ -6,15 +6,17 @@ import random
 import sys
 from pathlib import Path
 
-from q53_data import save, load, sha
-from q55_frames import PEOPLE, PAST, NUMBERS, ITEMS
+from q53_data import load, save, sha
+from q55_frames import ITEMS, NUMBERS, PAST, PEOPLE
 from q55_freeze import digest
 from q55b_generate import PART
-from q57_data import DAYS, D as PREV, generate as previous, note, signature, stamp
+from q57_data import DAYS, note, signature, stamp
+from q57_data import D as PREV
+from q57_data import generate as previous
 from q57_ledger import NOUN
 
 D = PREV.parent / "q58"
-SPLITS = dict(reference=12, calibration=8, test=24, replica=24)
+SPLITS = {"reference": 12, "calibration": 8, "test": 24, "replica": 24}
 # Latent targets for positive forward and reverse exact-total questions at the named site.
 # The open case contains *both* transfers. No license covers either direction.
 CASES = {
@@ -67,14 +69,14 @@ def generate():
             for j, case in enumerate(rng.sample(list(CASES), 8)):
                 a, b = rng.sample(people[2 * (j % 4) : 2 * (j % 4) + 2], 2)
                 while True:
-                    f = dict(
-                        actor=a,
-                        recipient=b,
-                        verb=rng.choice(list(PAST)),
-                        item=rng.choice(ITEMS),
-                        count=rng.choice(NUMBERS),
-                        negative=False,
-                    )
+                    f = {
+                        "actor": a,
+                        "recipient": b,
+                        "verb": rng.choice(list(PAST)),
+                        "item": rng.choice(ITEMS),
+                        "count": rng.choice(NUMBERS),
+                        "negative": False,
+                    }
                     key = signature(f)[:-1]
                     if signature(f) not in used and key not in keys:
                         break
@@ -93,12 +95,12 @@ def generate():
                     limit = f"No more than one {noun} of {item} between {a} and {b} was planned on {when}."
                 sid = f"{wave}-{p}-{j}"
                 queries.append(
-                    dict(
-                        rule=limit,
-                        claims=[sentence(h, when) for h in (f, switch(f))],
-                        family=case,
-                        scenario=sid,
-                    )
+                    {
+                        "rule": limit,
+                        "claims": [sentence(h, when) for h in (f, switch(f))],
+                        "family": case,
+                        "scenario": sid,
+                    }
                 )
                 first = rng.randrange(2)
                 for i in range(2):
@@ -135,24 +137,24 @@ def generate():
                         else ""
                     )
                     pool.append(
-                        dict(
-                            text=text,
-                            time=time,
-                            cue=note(g[speaker], kind) if place else "",
-                            voice="passive" if passive else "active",
-                            order="recipient_first" if passive else "actor_first",
-                            gold=g,
-                            family=case,
-                            scenario=sid,
-                            event=sid
+                        {
+                            "text": text,
+                            "time": time,
+                            "cue": note(g[speaker], kind) if place else "",
+                            "voice": "passive" if passive else "active",
+                            "order": "recipient_first" if passive else "actor_first",
+                            "gold": g,
+                            "family": case,
+                            "scenario": sid,
+                            "event": sid
                             + "-"
                             + str(
                                 int(
                                     remote or (i and case in ("open", "missing_return"))
                                 )
                             ),
-                            unknown=CASES[case][2] not in ("same", "distinct"),
-                        )
+                            "unknown": CASES[case][2] not in ("same", "distinct"),
+                        }
                     )
             rng.shuffle(pool)
             rng.shuffle(queries)
@@ -173,15 +175,15 @@ def inventory(root):
     notes.update(r["time"] for r in records if r["time"])
     batches(root, "source", texts)
     batches(root, "window", sorted(notes, key=digest))
-    design = dict(
-        pools=SPLITS,
-        rows=len(records),
-        distinct=len(texts),
-        notes=len(notes),
-        worlds=sha(root / "worlds.json"),
-        queries=sha(root / "questions.json"),
-        targets=CASES,
-    )
+    design = {
+        "pools": SPLITS,
+        "rows": len(records),
+        "distinct": len(texts),
+        "notes": len(notes),
+        "worlds": sha(root / "worlds.json"),
+        "queries": sha(root / "questions.json"),
+        "targets": CASES,
+    }
     save(root / "design.json", design)
     if (D / "design.json").exists() and load(root / "design.json") != load(
         D / "design.json"
