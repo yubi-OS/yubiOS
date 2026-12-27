@@ -1,6 +1,6 @@
 # Installing yubiOS v0.9.0-beta.1
 
-Last reviewed: 2026-12-16
+Last reviewed: 2026-12-27 (media, recovery and upgrade checks)
 Covers: OMN-213 (self-service media), OMN-221 (Beta quick start), OMN-210 (backup key), OMN-212 (day-2 upgrades)
 
 This guide takes an operator from a downloaded release to an owner-enrolled yubiOS device. It needs no self-hosted runner, no repository secret and no CI key. The media carry no Secure Boot keys, so the first boot enrolls your own U2F/HSM as the platform owner (`owner-setup-mode`, [ADR-036](ADR.md)).
@@ -8,7 +8,7 @@ This guide takes an operator from a downloaded release to an owner-enrolled yubi
 ## 1. What you need
 
 - A supported board or PC from the hardware matrix in section 9.
-- A 16 GB or larger SD card (ARM64 boards) or USB stick (x86_64). The image is 8720 MiB once decompressed.
+- An SD card (ARM64) or USB stick (x86_64) large enough for the decompressed image. Check the manifest’s `decompressed_size_bytes` against the device capacity. The default build is 16,928 MiB, so use a 32 GB or larger device for that image.
 - A primary U2F/HSM with PIV and FIDO2 (YubiKey 5 class), and a second one if you want a backup key (section 6).
 - For ARM64 boards, a 3.3 V USB UART adapter. ROCK 5B and RockPro64 print U-Boot and the enrollment wizard on UART2 (`ttyS2`) at 115200 8N1.
 - A Linux, macOS or Windows host with `zstd`, `sha256sum` and `cosign` v3.1.4 (PINNED.md lists its SHA-512).
@@ -77,15 +77,16 @@ sudo yubiOS-enroll-backup
 sudo yubiOS-verify-backup
 ```
 
-`yubiOS-enroll-backup` first asks for the backup key alone, then for both keys. It adds the backup to LUKS2, systemd-homed, SSH, `pam_u2f` and the Secure Boot `db` and `KEK` (a two-entry list signed by the primary key, [ADR-002](ADR.md)). `yubiOS-verify-backup` reads every boundary without writing and prints `[yubiOS] BACKUP_READY` with a count of 2 for each. The backup key can sign UKIs after the primary is lost; replacing `PK` itself needs a Setup Mode re-enrollment.
+Use a backup key compatible with homed (firmware 5.4.3 or newer for the standard flow). Check the individual LUKS2, homed, SSH, PAM and Secure Boot db results. Check KEK when enrolled ([ADR-002](ADR.md)). `BACKUP_READY` reports recorded state. Inspect skipped or unavailable fields. With the primary safely set aside, verify actual backup-only access and UKI signing before relying on recovery. Replacing PK requires Setup Mode re-enrollment.
 
 ## 7. Day-2 upgrades and /usr changes
 
 Image upgrades go through `yubiOS-upgrade`, which keeps the previous deployment bootable:
 
 ```sh
-sudo yubiOS-upgrade --check      # bootc state and the signer of every boot entry
+sudo yubiOS-upgrade check        # look for a newer image and report deployment status
 sudo yubiOS-upgrade --apply      # bootc upgrade, then an attended slot 9a re-sign of the staged UKI
+# Continue only after successful staging and verification of both signed UKIs.
 sudo systemctl reboot
 sudo yubiOS-upgrade --verify     # UPGRADE_BOOT_OK, or UPGRADE_BOOT_ROLLED_BACK
 sudo yubiOS-upgrade --rollback   # bootc rollback, re-signing the rollback UKI if needed
@@ -94,7 +95,7 @@ sudo yubiOS-upgrade --rollback   # bootc rollback, re-signing the rollback UKI i
 `--apply` reports a safe reboot only when the staged UKI and the rollback UKI both verify against your certificates. It then arms the staged boot entry with three tries ([ADR-039](ADR.md)):
 
 - `yubiOS-boot-health.service` marks the new deployment good once the root filesystem, `systemd-homed`, the encrypted `/usr` overlay and GDM are up.
-- A deployment that panics (`panic=10`), hangs (hardware watchdog, `RuntimeWatchdogSec=30s`) or fails that check reboots, and after three tries the board boots the previous deployment by itself.
+- If a deployment panics (`panic=10`), hangs (hardware watchdog, `RuntimeWatchdogSec=30s`) or fails that check, the design calls for a reboot and fallback to the previous deployment after three tries. Physical verification is pending on both ARM64 boards (OMN-212).
 - `sudo yubiOS-upgrade status` shows `bootcount=` for the booted entry; `--verify` reports `UPGRADE_BOOT_ROLLED_BACK ... auto_fallback=yes` after an automatic fallback.
 - A plain `sudo bootc upgrade` leaves the staged UKI CI-signed. At shutdown `yubiOS-bootcount-finalize.service` keeps the owner-signed deployment as the default until you run `sudo yubiOS-upgrade resign`.
 
@@ -125,10 +126,10 @@ sudo FLASH_CONTAINERS_DIR=/var/tmp/yubios-containers \
 
 | Target | Tier | Media | Beta notes |
 |---|---|---|---|
-| Radxa ROCK 5B (`rk3588`) | Primary | `yubios-rock5b-rk3588.img.zst` when `publish_rk3588_tpl=true` | OP-TEE at the pinned ref burns a per-device OTP HUK on first boot (ADR-038 gates future auto-fuse); eMMC module fitted, RPMB proof waits on a reseat (`-110` on `fe2e0000`); anti-rollback counter in RK3588 OTP |
+| Radxa ROCK 5B (`rk3588`) | Primary | `yubios-rock5b-rk3588.img.zst` when `publish_rk3588_tpl=true` | Normal builds preserve existing HUKs and leave blank OTP HUK words untouched (ADR-038); eMMC module fitted, RPMB proof waits on a reseat (`-110` on `fe2e0000`); anti-rollback counter in RK3588 OTP |
 | Pine64 RockPro64 v2.1 (`rk3399`) | Primary | `yubios-rockpro64-rk3399.img.zst` | Zero HUK: no RPMB key programming, Secure Boot variables come from the ESP |
 | x86_64 UEFI in Setup Mode | Primary | `yubios-x86_64-uefi.img.zst` (USB disk image) | Vendor firmware holds the Secure Boot variables; no hybrid ISO in Beta |
-| Pine64 PineTab2 (`rk3566`) | Experimental | build it yourself (section 8) | Onboard eMMC and OTP HUK; blob-free TPL bring-up continues (OMN-167) |
+| Pine64 PineTab2 (`rk3566`) | Experimental | build it yourself (section 8) | Onboard eMMC. First secure-storage use can irreversibly provision a blank OTP HUK; blob-free TPL bring-up continues (OMN-167) |
 
 ## 10. Known limitations and recovery
 

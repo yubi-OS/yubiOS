@@ -299,20 +299,23 @@ Enroll a second U2F/HSM while the primary still works:
 
 ```bash
 sudo yubiOS-enroll-backup     # backup key across LUKS2, systemd-homed, SSH, pam_u2f and the Secure Boot db/KEK
-sudo yubiOS-verify-backup     # read-only; prints [yubiOS] BACKUP_READY with a count of 2 per boundary
+sudo yubiOS-verify-backup     # inspect each field, including skipped or unavailable checks
 ```
+
+Check backup-only login and UKI signing separately. `BACKUP_READY` reports recorded state.
 
 Upgrade the image and keep the previous deployment bootable ([ADR-034](ADR.md)):
 
 ```bash
-sudo yubiOS-upgrade --check      # bootc state and the signer of every boot entry
+sudo yubiOS-upgrade check        # look for a newer image and report deployment status
 sudo yubiOS-upgrade --apply      # bootc upgrade, then an attended slot 9a re-sign of the staged UKI
+# Continue only after successful staging and verification of both signed UKIs.
 sudo systemctl reboot
 sudo yubiOS-upgrade --verify     # UPGRADE_BOOT_OK, or UPGRADE_BOOT_ROLLED_BACK
 sudo yubiOS-upgrade --rollback   # bootc rollback, re-signing the rollback UKI if needed
 ```
 
-`--apply` arms the staged boot entry with three tries ([ADR-039](ADR.md)). A staged deployment that panics, hangs or fails `yubiOS-boot-health.service` falls back to the previous owner-signed deployment by itself, and `--verify` then reports `auto_fallback=yes`.
+`--apply` arms the staged boot entry with three tries ([ADR-039](ADR.md)). After failed trials the expected result is a return to the previous owner-signed deployment with `auto_fallback=yes`. Hardware proof on both boards is pending (OMN-212).
 
 The `/usr` overlay is read-only by default ([ADR-035](ADR.md)). Package changes run inside one owner transaction:
 

@@ -204,8 +204,15 @@ PY
 
 @test "release mode passes R2 once every P0 and P1 row is Closed with resolvable evidence" {
   sed -i -E 's/^(\| OMN-[0-9]+ \| P[01] \| )(Open|Code Shipped \(Hardware Proof Pending\))( \|)/\1Closed\3/' "$FAKE/docs/BETA.md"
+  sed -i '/^| OMN-215 |/s/Closed |/Closed | run 12345678901, /' "$FAKE/docs/BETA.md"
+  sed -i -E 's/^- \[ \] P([01]):/- [x] P\1:/' "$FAKE/docs/TODO.md"
+  sed -i -E '/^\| B-BETA-P[01] \|/d' "$FAKE/docs/BLOCKERS.md"
   verify --offline --release-tag v0.9.0-beta.1 --no-network
+  echo "$output"
+  [ "$status" -eq 0 ]
   [[ "$output" == *"PASS R2 release-gate-status"* ]]
+  [[ "$output" == *"PASS R3 release-registers"* ]]
+  [[ "$output" == *"phase=preflight release_verified=False"* ]]
 }
 
 @test "usage errors exit 2" {
@@ -227,4 +234,26 @@ print("REPORT_OK", r["ok"])
 ' "$BATS_TEST_TMPDIR/report.json"
   [ "$status" -eq 0 ]
   [[ "$output" == REPORT_OK* ]]
+}
+
+@test "OMN-215 release preflight and independent completion checks" {
+  run python3 "$REPO_ROOT/tests/unit/test_beta_release.py"
+  echo "$output"
+  [ "$status" -eq 0 ]
+}
+
+@test "OMN-215 cannot be closed on source paths alone" {
+  sed -i -E 's/^(\| OMN-215 \| P1 \| )Code Shipped \(Hardware Proof Pending\)/\1Closed/' "$FAKE/docs/BETA.md"
+  verify --offline
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"OMN-215: Closed needs a prior main rehearsal run"* ]]
+}
+
+@test "OMN-215 release verification rejects partial and offline finalization" {
+  verify --release-tag v0.9.0-beta.1 --finalize-run 123
+  [ "$status" -eq 2 ]
+  verify --release-tag v0.9.0-beta.1 --finalize-run 123 --installer-run 456 --sha "$(printf 'a%.0s' {1..40})" --no-network
+  [ "$status" -eq 2 ]
+  verify --release-tag v0.9.0-beta.1 --skip R2
+  [ "$status" -eq 2 ]
 }
