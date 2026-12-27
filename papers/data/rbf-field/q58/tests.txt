@@ -1,0 +1,43 @@
+Q58 checks on Linux x86-64, Python 3.12.16, PyTorch 2.10.0+cpu, NumPy 2.3.5, SciPy 1.17.0
+Single-thread BLAS and CPU model. PYTHONPATH includes tools/rbf-field.
+
+python -m unittest discover -s tools/rbf-field -p 'test_q5[2-8]*.py'
+...................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 163 tests in 6.654s
+
+OK
+
+ruff check on Q58 scripts, tests and q56_math_check.py
+All checks passed!
+python tools/rbf-field/q58_math.py
+Q50–Q57 verified 315 inline expressions and 80 local SVG displays
+python tools/rbf-field/q56_math_check.py with cmarkgfm and MathJax 3
+Q50 onward passed GFM and MathJax for 315 inline and 80 display expressions
+Local Chromium check on the GFM excerpt. Light at 1050px, dark at 375px. The GitHub website itself was not tested.
+Reconstructed Q50–57 byte length and SHA256 101691 78ce4ba66ab745c551629f26fd29d85bffcdae96079f27a2800d7c18904de8a8
+GFM 80 315 38 176 18
+light image failures []
+dark image failures []
+
+Clean extraction of private ssm-q58-replay.zip
+171 checksums
+02843c0af1c6f9a82201f42cfa8c4ec11abf8566483793ced4cb4d97aad9d667  ssm-q58-replay.zip
+python -m unittest discover -s tools/rbf-field -p 'test_q58*.py'
+----------------------------------------------------------------------
+Ran 21 tests in 4.889s
+
+OK
+python tools/rbf-field/q58_replay.py work56/ssm-q56 work58
+Matched design.json
+Matched lists.json
+Matched rank.json
+Matched seal.json
+Matched reread-plan.json
+Matched test-probes.json
+Matched replica-probes.json
+Matched results.json
+Matched challenge.json
+Matched audit.json
+Matched history.json
+All 11 Q58 comparisons matched.

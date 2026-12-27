@@ -1,4 +1,6 @@
-# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q57
+# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q58
+
+[Q58 · Joint bindings and premise verification](#q58) · [DATAFLOW](DATAFLOW.md#q58) · [Results and replay](q58/README.md) · [Source tests](q58/challenge.json)
 
 [Q57 · Signed gain and scoped inference](#q57) · [DATAFLOW](DATAFLOW.md#q57) · [Results and replay](q57/README.md) · [Source tests](q57/ledger.json)
 
@@ -3254,3 +3256,62 @@ On each [controlled source wave](q57/ledger.json), applying a parsed restriction
 
 The [linked intervention](q57/bridge.json) holds the query and a hypothetical restriction fixed. It tests the predicted cluster and decoded premises. Linked readings improved accuracy but produced eight and four false exclusions in the main subsets. No new false exclusions arose from enabling the restriction in those two linked Q57 comparisons. The source-only result therefore does not certify reasoning over generated text.
 <!-- end of Q50–Q57 equations -->
+
+<a id="q58"></a>
+
+## Q58 · What does the evidence force when event identity is ambiguous?
+
+[Data flow](DATAFLOW.md#q58) · [Ledger](../../../tools/rbf-field/q58_ledger.py) · [Independent count oracle](../../../tools/rbf-field/q58_challenge.py) · [Measured comparisons](q58/results.json)
+
+### Keep the assignment joint
+
+Let <i>k</i> denote (day, shift, site, unordered participant pair, action, item). Let <i>n<sub>k,+</sub></i> and <i>n<sub>k,−</sub></i> be nonnegative integer totals for the two directions in a fixed name order. A report of exactly <i>c</i> asserts equality, and its denial asserts inequality. The model treats a report as an aggregate in one scope. A missing office means one unspecified office among North and South. A report with two possible shifts and two possible offices has four candidate keys.
+
+Let <i>K<sub>i</sub></i> be the candidate keys of report <i>i</i>. A binding <i>b</i> chooses one key per report. Keep all choices within a binding together. The directly stated at-most-one occurrence restriction applies only to its explicit scope. For this question, each occurrence has one direction and positive quantity. A single occurrence can move many objects. The restriction implies
+
+> <i>n<sub>k,+</sub> n<sub>k,−</sub> = 0</i> for each licensed <i>k</i>.
+
+This is the projection of the occurrence restriction onto allowed directional totals. The converse fails for individual histories. Several shipments in one direction also give product zero. The ledger therefore retains the actual occurrence restriction for identity checks. Neither a shared clock nor the product test alone supplies it.
+
+Write <i>W(b)</i> for count assignments satisfying all reports under <i>b</i> and the licensed products. For an exact claim <i>q</i>, compute
+
+> <i>T(q) = ⋃<sub>b ∈ ∏ᵢ Kᵢ</sub> { 1[q(n)] ∣ n ∈ W(b) }</i>.
+
+| Possible truth values | Judgment |
+| --- | --- |
+| {1} | Supported |
+| {0} | Contradicted |
+| {0, 1} | Unknown |
+| ∅ | Inconsistent |
+
+A missing proof because the algorithm stopped early is a **deferral**. It is not an empty truth set. The reader checks the product of the candidate counts before enumeration, with a default maximum of 256 bindings. The [source oracle](q58/challenge.json) enumerates concrete totals independently. Zero, all mentioned positive literals and one other positive value suffice because each atomic test asks only about equality to a literal or positivity. With a budget of one binding, 640 of 2,048 questions deferred in each wave. No wrong judgments escaped.
+
+**Why joint bindings matter.** Consider two exact forward totals of three and four at the same time for the same item and people, both unlocated. The feasible office assignments are (North, South) and (South, North). Projecting either report alone still gives {North, South}. Taking the product of those marginal sets reintroduces (South, South), which violates the unequal totals. A North-only bound excludes a positive reverse at North in both feasible assignments. Equal duplicate reports would still permit (South, South). This is the difference between the two-totals and duplicate controls.
+
+### Identity and premise checks
+
+For two positive reports, a shared directed occurrence is established only when every feasible joint assignment puts them in the same licensed scope and direction. Disjoint windows or opposing directed witnesses distinguish occurrences. Denials and zero totals do not witness a transfer. Conflicting premises take precedence. The reader makes no identity inference between unrelated action or item categories within a shared physical window. A [matched intervention](q58/audit.json) kept all report embeddings fixed and changed an actual occurrence limit to a plan. In all 24 copy cases per wave, “same” became “ambiguous” and the reverse judgment changed from “contradicted” to “unknown.” No deterministic function of the unchanged report vectors alone can distinguish both versions.
+
+Let <i>F(s<sub>i</sub>)</i> be the six fields parsed from the source and <i>G(c)</i> those recovered by parsing candidate text. Let <i>C<sub>i</sub></i> be the original frozen list, with the winner checked first. For the relevant indexed reports <i>I(q)</i> and available citations <i>A</i>, the verification gate requires
+
+> <i>I(q) ⊆ A</i> and, for every <i>i ∈ I(q)</i>, some <i>c ∈ C<sub>i</sub></i> with <i>G(c) = F(s<sub>i</sub>)</i>.
+
+Both parses must succeed. Actor and recipient are ordered. Verification also checks verb, item, exact amount and polarity. Scope alternatives still come from the report. The index includes all reports sharing day, unordered pair, verb and item across shifts and sites. Conflicts on other indexed subjects are outside this local question. Rejection of a relevant premise defers the bundle because silently deleting a premise can turn a conflict into an apparently decisive answer.
+
+The gate is a test of agreement with available evidence. Because the source parser already supplies all six fields, direct source reasoning is the appropriate control. The verified list path measures whether the decoder offered an interpretation consistent with that evidence. It supplies no independent proof of source truth.
+
+### What changed quantitatively?
+
+The independent selector recovered 692/768 complete facts. The frozen vector-only Q57 interaction recovered 704/768. Returning the 768 selected Q56 captions through embedding and a fresh proposal list preserved all 692 successes and all 76 mistakes. The return test measures stability around the chosen captions. It cannot certify the source.
+
+For each question let <i>z = 1</i> for a correct answer and zero for a wrong answer or deferral. The paired change is the mean of <i>z<sub>list</sub> − z<sub>trust</sub></i>. Resample the 24 pools within each wave 10,000 times, keeping both members of every pair and all queries in a pool together. These are descriptive percentile intervals for this synthetic design.
+
+| Checked lists compared with trusting the winner | First | Replica |
+| --- | ---: | ---: |
+| Repaired / previously correct now deferred | 43 / 0 | 38 / 2 |
+| Change in full-denominator accuracy | +11.20 points | +9.38 points |
+| Paired 95% interval in percentage points | +7.55 to +15.36 | +4.69 to +13.80 |
+| Both directions right, trust → checked list | 167 → 191 of 192 | 169 → 191 of 192 |
+| False exclusions on possible claims, trust → checked list | 11 → 0 of 240 | 9 → 0 of 240 |
+
+The [earlier-data exclusion check](q58/history.json) retains 344 and 358 correct among 346 and 360 questions. On the full panels the verified list coverage is 382/384 in each wave with zero observed error among delivered answers. The repeated templates, closed two-site domain, complete source index and explicit occurrence language limit generalization. There is no basis here for treating a high embedding similarity or a verified caption as a general event identifier.

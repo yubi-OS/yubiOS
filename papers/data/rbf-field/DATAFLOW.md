@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[Q58 · Ambiguous events and verified premises](#q58) · [MATH](MATH.md#q58) · [Results and replay](q58/README.md) · [Source tests](q58/challenge.json)
+
 [Q57 · Event identity and conditional exclusion](#q57) · [MATH](MATH.md#q57) · [Results and replay](q57/README.md) · [Source tests](q57/ledger.json)
 
 [Q56 validation · Direction, mention order and mutual exclusion](#q56-validation) · [MATH](MATH.md#q56-validation) · [Results](q56v/results.json) · [Pair tests](q56v/pairs.json)
@@ -2481,3 +2483,84 @@ The conditional rule recovered all 40 true reverse exclusions, all 40 matched co
 **The end-to-end result is weaker.** In the [post hoc linked test](q57/bridge.json), a reference-generated reverse query and hypothetical single-transfer restriction were held fixed. Only purchased same-stamp reports in the predicted cluster supplied additional decoded premises. The restriction was an intervention. The linker never inferred exclusivity from a clock. With usable non-disputed stamps, adding linked reports raised correct judgments from 79 to 93 of 120 and from 88 to 98 of 109. There were still eight and four false exclusions. These judgments were already wrong before applying the conditional rule. Four conflicts were missed per wave on the separate dispute cases. These selected subsets cannot be pooled with the source-only results.
 
 **Decision.** Leave the shipped reader unchanged. Retain the conditional source rule as an opt-in research path and require independently checkable evidence for each exclusion. Prioritize ambiguous, overlapping time windows and verification of decoded premises before enabling automatic cross-report exclusions.
+
+<a id="q58"></a>
+
+## Q58 · Which reports describe one transfer, and which premises can we verify?
+
+**Read the cited evidence before excluding the reverse direction.** On each of two waves, searching the frozen list for a caption that agreed with every cited fact gave **382 correct judgments, two deferrals and no wrong answers in 384 questions**. The complete controlled source reader answered all 384. Both methods require source access. Neither score measures reconstruction from a bare vector.
+
+[Protocol](q58/PLAN.md) · [Mathematics](MATH.md#q58) · [Reader and replay](q58/README.md) · [Measurements](q58/results.json)
+
+### Start with event identity
+
+Consider two reports of exactly three maps going from Aria to June on Monday morning. The office is unspecified. North and South are the only possible offices. A North record permits at most one such shipment that morning. Both reports could refer to South, so a return from June at North remains **unknown**. Change one reported total to four. The two exact totals cannot describe the same directed total at one office. One must be at North, so the positive return there is **contradicted**. We still cannot say which report came from North.
+
+The [source reader](../../../tools/rbf-field/q58_ledger.py) keeps every feasible assignment. It distinguishes a shared occurrence, distinct transfers, unresolved identity and conflicting reports. It recognizes Q57’s missed “fewer than two … occurred” wording. A plan, possibility or quotation cannot supply that bound. A denial of exactly three leaves other quantities possible. A failed verification or an exhausted search defers the whole relevant question.
+
+The [independent source challenge](q58/challenge.json) uses a separate count enumerator and two disjoint sets of names. Each panel has 32 blocks, 32 conditions and both claim signs. The second uses passive constructions. Results were identical across panels.
+
+| Policy | Correct per 2,048 | False exclusions per 300 separate controls |
+| --- | ---: | ---: |
+| Ignore the bound | 1,536 | 0 |
+| Enforce one direction globally | 896 | 300 |
+| Assign an omitted office to North | 1,728 | 25 |
+| Enumerate bindings and apply the scoped bound | **2,048** | **0** |
+
+Each panel also gave 288/288 correct relationship judgments. A one-assignment budget caused 640 deferrals with zero wrong deliveries. Across eight deliberate citation corruptions per block the verifier rejected 256/256 mismatches per panel. Trusting the original proposal despite the changed source falsely excluded 224 possible transfers. The interventions measure sensitivity to chosen errors. They do not estimate how often decoding makes those errors.
+
+### S0–S11 · Can geometry find the right mentions?
+
+The [design](q58/design.json) contains 12 reference pools, eight calibration pools and two evaluation waves of 24 pools. Every pool has 16 shuffled reports sharing a clock, with repeated participants and no supplied pair or occurrence IDs. The first wave varies voice inside pairs. The replica holds it fixed and includes literal duplicate mentions. Each wave asks both directions of 192 cases. The day, office when known, and exact amount appear in the source sentences. Explicit limits and questions enter the source reader only. The generator and selector see the 1,024-coordinate Cloudflare BGE-M3 CLS input. The Q57 fit stays frozen.
+
+| Probe | First | Replica |
+| --- | ---: | ---: |
+| S2–S3 · Native nearest neighbor finds a true partner when one exists | 48/48 | 48/48 |
+| S4–S5 · Two-dimensional sphere chart finds that partner | 40/48 | 47/48 |
+| S6–S7 · After the bit intervention | 38/48 | 46/48 |
+| S8 · Mean hits after restricted permutation | 34.67 | 38.91 |
+| S9 · Occupied identity, direction, polarity, voice and order cells | 3/32 | 3/32 |
+| S10 · Action centroid | 160/384 | 150/384 |
+| S11 · Calibrated lens, correct links among paired mentions | 0/48 | 48/48 |
+| S11 · Calibrated lens, false links among determinate singletons | 0/192 | 74/192 |
+
+[First probes](q58/test-probes.json) · [Replica probes](q58/replica-probes.json). The leading two binary components carried 32.40% of variance, below the 40% curve threshold. The bit edit still ran. Only three occupied cells leave most signed interactions unidentified. Occupancy conserved mass within 4.45 × 10<sup>−16</sup>. Nearest-neighbor success conditions on having a partner. It cannot tell us when two similar reports must stay separate.
+
+### S12–S13 · Link, verify and reason
+
+| Frozen Q57 window requests | First true / false / unresolved links | Replica true / false / unresolved links |
+| --- | ---: | ---: |
+| None | 0 / 0 / 6 | 0 / 0 / 0 |
+| Four per pool | 7 / 8 / 17 | 4 / 3 / 18 |
+| Sixteen per pool | 24 / 26 / 48 | 24 / 24 / 48 |
+
+There are 24 determinate shared pairs per wave. Links touching a denial, unresolved same-direction report or conflicting account are tallied separately. The four-request policy received 76 and 74 of 96 requested clock and copy notes. Full acquisition received 288 of 384 per wave. [Reviewing the false joins](q58/audit.json) located 24 per wave in the same condition. **Every pair of genuine reciprocal transfers at the same time and site was merged** when the only bound concerned plans. Two additional first-wave joins crossed groups.
+
+The [source index](../../../tools/rbf-field/q58_runtime.py) reads the whole corpus and groups by day, unordered participants, action and item. It preserves alternate sites, shifts and conflicting accounts. It derives these fields from the source. It receives no event identifier. Verification requires actor, recipient, verb, item, exact count and polarity to match the cited sentence. The same verification runs on every relevant premise before the ledger can decide. A verified match establishes what the source said. It does not establish that the statement is true.
+
+| Same source index and questions | First correct / deferred / wrong | Replica correct / deferred / wrong |
+| --- | ---: | ---: |
+| Trust Q56 winners with observed scope | 339 / 0 / 45 | 346 / 0 / 38 |
+| Omit rejected winners | 354 / 0 / 30 | 347 / 0 / 37 |
+| Require every winner to match | 318 / 66 / 0 | 324 / 60 / 0 |
+| Search each frozen list for a match | **382 / 2 / 0** | **382 / 2 / 0** |
+| Read the original sentences directly | 384 / 0 / 0 | 384 / 0 / 0 |
+
+Trusting winners falsely excluded 11 and 9 of 240 possible positive claims per wave, including 6 and 1 of 96 possible reverse claims. A false exclusion here includes declaring the premises inconsistent when the claim is possible. Searching the lists eliminated all observed false exclusions and gave correct relationship judgments in 191/192 cases in each wave. One case in each wave lacked the correct combination of verb and roles, affecting both questions. Of 48 true conflicts, the list path recovered 46 and 48. All 764 delivered answers replayed from their citations.
+
+**Sparse verification.** When only the four report positions requested by Q57 could be cited, list verification delivered 96/384 correct per wave. It deferred the rest. Spending four checks on whole groups in fixed order gave 94 and 96. These are citation budgets after reading the index. They do not measure the cost of discovering evidence from vectors alone.
+
+### S14–S15 · Choose a caption and return through the codec
+
+| Reader | First roles / complete facts | Replica roles / complete facts |
+| --- | ---: | ---: |
+| Q56 independent | 359 / 349 | 356 / 343 |
+| Q57 vector-only gain | 368 / 358 | 359 / 346 |
+| Q57 four window requests | 367 / 357 | 359 / 346 |
+| Q57 all window requests | 365 / 355 | 359 / 346 |
+
+Each denominator is 384. Across the [9,144 entries](q58/lists.json), 383/384 reports per evaluation wave had a correct candidate. Both missing facts used “given.” The first list lacked that verb. The replica offered it only with reversed roles. The winners instead used “lent” and “sent,” respectively. The [return checks](q58/rank.json) covered 1,016 unique source vectors, 1,016 paired packets and 7,290 distinct candidate texts. SSM1 and SSE1 preserved the stored inputs exactly. After sealing decisions, [892 additional keys](q58/reread-plan.json) completed new candidate lists generated from the selected captions. The near-match rule retained the wording of all 768 Q56 selections, including 76 incorrect facts.
+
+The [overlap audit](q58/history.json) found no identical report text in the reviewed Q55–Q57 inventory. Excluding whole cases with a repeated unordered pair, action, item and count left 344/346 and 358/360 correct with list verification. The other two judgments per wave deferred. This retrospective subset retains the original search neighbors.
+
+**Decision.** Keep Q56 as the default selector. Use Q58 as an opt-in verifier where controlled source sentences are available. Prefer direct source reasoning when that is the task. The next test should vary the number of reports per occurrence, mix quoted and incomplete accounts, and withhold source fields before indexing. Measure which evidence SSM must acquire to separate two same-time transfers without reading the whole record first.
