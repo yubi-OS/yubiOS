@@ -46,6 +46,8 @@ python tools/rbf-field/q58_replay.py work56/ssm-q56 work58
 
 The replay reconstructs the 11 reference JSON files, including the expected hashes of detailed per-case traces. Compare the saved and regenerated files in `saved/` and `work58/`. Platform or numerical library differences can change exact floating-point hashes.
 
-### Q50–Q57 rendering
+### Equation formatting
 
-The original 395 expressions remain in [math-source.md](math-source.md). The main chapters use selectable inline text and self-contained display images. Run `python tools/rbf-field/q58_math.py` for the dependency-free check. The `--restore` option prints the original chapters. Use `--render` only with trusted local TeX, pdfLaTeX and PyMuPDF. The separate `q56_math_check.py` tests the restored expressions through GFM and MathJax.
+[Q50 through Q58](../MATH.md#q50) use native GitHub math. Edit the TeX directly in MATH.md. Use the same protected inline delimiters and fenced math blocks as the preceding chapters. The [GFM and MathJax check](../../../../tools/rbf-field/q56_math_check.py) reads the live document directly.
+
+The [archived static exporter](../../../../tools/rbf-field/archive/q58-static-math/README.md) includes instructions for reproducing the earlier SVG edition in a separate directory and restoring its TeX. The live document has no dependency on the exporter or its images.

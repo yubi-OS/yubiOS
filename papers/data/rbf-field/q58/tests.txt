@@ -10,6 +10,18 @@ OK
 
 ruff check on Q58 scripts, tests and q56_math_check.py
 All checks passed!
+Native math revision
+python tools/rbf-field/q56_math_check.py with cmarkgfm 2025.10.22 and MathJax 3.2.2
+Q50 onward passed GFM and MathJax for 336 inline and 83 display expressions.
+The whole file passed the same check with 1093 inline and 242 display expressions.
+Local Chromium and MathJax CHTML rendered 419 Q50–Q58 expressions with zero
+images, errors or horizontally scrolling displays at 1050px light and 375px dark.
+The Q50–Q57 prose, inline TeX and formula order match the original. Display
+changes are limited to alignment, spacing and line wraps. Q1–Q49 is unchanged.
+The archived exporter reproduced all 80 previous SVG files byte for byte from
+the historical TeX. Its new output restored the current Q50–Q57 source exactly.
+
+Historical static edition at 5654cce5d072294c6b3511def66f94732185a544
 python tools/rbf-field/q58_math.py
 Q50–Q57 verified 315 inline expressions and 80 local SVG displays
 python tools/rbf-field/q56_math_check.py with cmarkgfm and MathJax 3
