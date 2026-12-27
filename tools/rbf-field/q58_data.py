@@ -23,9 +23,9 @@ CASES = {
     "return": ("supported", "contradicted", "distinct"),
     "dispute": ("inconsistent", "inconsistent", "inconsistent"),
     "deny": ("contradicted", "unknown", "ambiguous"),
-    "open": ("supported", "supported", "ambiguous"),
+    "open": ("supported", "supported", "distinct"),
     "missing": ("unknown", "unknown", "ambiguous"),
-    "missing_return": ("unknown", "unknown", "ambiguous"),
+    "missing_return": ("unknown", "unknown", "distinct"),
 }
 
 
@@ -144,8 +144,14 @@ def generate():
                             gold=g,
                             family=case,
                             scenario=sid,
-                            event=sid + "-" + str(int(remote)),
-                            unknown=case not in ("copy", "parallel", "return"),
+                            event=sid
+                            + "-"
+                            + str(
+                                int(
+                                    remote or (i and case in ("open", "missing_return"))
+                                )
+                            ),
+                            unknown=CASES[case][2] not in ("same", "distinct"),
                         )
                     )
             rng.shuffle(pool)
