@@ -6,7 +6,8 @@ discovery cost. A day is unambiguous in this grammar. Keep *all* bindings
 of a selected day, including unlicensed locations and conflicting accounts.
 """
 
-from q55b_generate import parse
+import json
+
 from q58_ledger import _sentence, read, relation, verify
 
 
@@ -57,6 +58,8 @@ class SourceIndex:
         frames = None
         chosen = []
         if candidates is not None:
+            from q55b_generate import parse
+
             frames = []
             for i in records:
                 match = None
@@ -74,6 +77,13 @@ class SourceIndex:
             [self.lines[i] for i in indices], query, policy, budget, proposals=frames
         )
         return dict(result, indices=indices, records=records, chosen=chosen)
+
+    def replay(self, query, answer, **kwargs):
+        """Repeat retrieval too, including index positions and candidate choices."""
+        if not isinstance(answer, dict) or not answer.get("certificate"):
+            return False
+        fresh = self.answer(query, **kwargs)
+        return json.dumps(fresh, sort_keys=True) == json.dumps(answer, sort_keys=True)
 
 
 def source_verdict(lines, query, **kwargs):
