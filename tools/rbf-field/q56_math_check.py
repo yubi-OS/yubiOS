@@ -7,7 +7,8 @@ Install outside the checkout and run from its root with Python and Node.js.
     npm install --prefix "$deps" --ignore-scripts mathjax-full@3.2.2
     PYTHONPATH="$deps" NODE_PATH="$deps/node_modules" python tools/rbf-field/q56_math_check.py
 
-This checks the document's protected inline and fenced display conventions.
+This checks protected inline and fenced display conventions. For the Q58
+static edition, also validate the local assets and reassemble Q50–Q57.
 It cannot reproduce GitHub's entire server-side macro policy or browser layout.
 """
 
@@ -48,6 +49,17 @@ for (const [line, display, body] of JSON.parse(require('fs').readFileSync(0, 'ut
 
 
 def check(text):
+    if "<!-- end of Q50–Q57 equations -->" in text:
+        import q58_math
+
+        prefix, rest = text.split(ANCHOR, 1)
+        chapter, tail = rest.split(q58_math.END, 1)
+        raw = ANCHOR + chapter
+        actual, images, _ = q58_math.transform(raw)
+        if actual != raw:
+            raise ValueError("Q50–Q57 differ from canonical equation source")
+        q58_math.check(images)
+        text = prefix + q58_math.transform(raw, restore=True)[0] + tail
     prefix, anchor, section = text.partition(ANCHOR)
     if not anchor:
         raise ValueError("Missing Q50 anchor")
