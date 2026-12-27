@@ -42,7 +42,7 @@
 
 [Q45 · Which relationship should SSM check?](#q45) · [Results](verification/REPORT.md) · [Mathematics](MATH.md#q45)
 
-[Signed products across the dataflow](#signed-products-across-the-dataflow) tests where orientation is lost and whether it survives a text round trip. [Evidence](phase/REPORT.md) · [Derivation](MATH.md#signed-products-and-semantic-direction)
+[Signed products across the dataflow](#signed-products-across-the-dataflow) tests where orientation is lost and whether it survives a text round trip. [Evidence](phase/REPORT.md) · [Derivation](MATH-Q1-Q44.md#signed-products-and-semantic-direction)
 
 The unnumbered [group action study](#group-actions-across-the-dataflow) follows actor identity and voice from S0 through S15. See its [results](symmetry/REPORT.md) and [offline reader](../../../tools/rbf-field/GROUPS.md).
 
@@ -601,7 +601,7 @@ Start with the title alone. Embed it, fit both charts on reference occupations, 
 
 The independent O*NET test used 442 reference and 430 held-out titles. Of 218 eligible first offers, each method bought 109. Full repaired 21 and harmed 11. Information repaired 20 and harmed 10. Both reached 110/218 eligible or 289/430 overall. The paired group test gave $p=.6119$. Raw Q24 reached 119/218. Across all eligible offers the full model expected 10.21 harms and 19 occurred. The geometric and spectral blocks did not demonstrate added ordering value. Separate event measurement remains useful for auditing a net forecast.
 
-[Mathematical advancement](MATH.md#calibration) · [Locked protocol](repair/PLAN.md) · [Results](repair/REPORT.md) · [Event diagnostic](repair/diagnostics.json) · [Run the reviewer](../../../tools/rbf-field/REPAIR.md)
+[Mathematical advancement](MATH-Q1-Q44.md#calibration) · [Locked protocol](repair/PLAN.md) · [Results](repair/REPORT.md) · [Event diagnostic](repair/diagnostics.json) · [Run the reviewer](../../../tools/rbf-field/REPAIR.md)
 
 ### 27. Can the direction of a change distinguish a repair from a move between wrong classes?
 
@@ -609,7 +609,7 @@ From Q26's free winner, enumerate both possible outcomes of each binary question
 
 Across 430 held-out titles and 35 new skills, the model expected 835.43 moves and 818 occurred. These comprised 327 repairs, 186 harms and 305 wrong-to-wrong moves. On initially wrong switches, the full correction scored .24954 Brier loss versus .21991 direct and .25355 for the base fit. Neither planned comparison passed. With 106 purchases the full order reached 294/430 versus 293 raw and 289 information. Among the 151 initial errors only 48 could be repaired by any single recorded skill answer, even with hindsight.
 
-[Mathematics](MATH.md#transitions) · [Protocol](transitions/PLAN.md) · [Findings](transitions/REPORT.md) · [One-answer bounds](transitions/bounds.json) · [Reader](../../../tools/rbf-field/TRANSITION.md)
+[Mathematics](MATH-Q1-Q44.md#transitions) · [Protocol](transitions/PLAN.md) · [Findings](transitions/REPORT.md) · [One-answer bounds](transitions/bounds.json) · [Reader](../../../tools/rbf-field/TRANSITION.md)
 
 ### 28. Can several answers recover a class that no one answer can reach?
 
@@ -617,11 +617,11 @@ Across 430 held-out titles and 35 new skills, the model expected 835.43 moves an
 
 The two paths through this experiment use different information. The retrospective path checks which subsets can win against every rival. The reader uses only the title vector and reference rates to rank questions over possible answers. It locks the choice, then accepts verified ratings. Only the evaluation joins the gold class and minimum budget. Signed degree two improved pair ranking on the 23 minimum-two titles (.9580 to .9606 AUC). Choosing one pair for every title reached 287/430 versus 299 for expected joint gain. Triple evidence did not clear the planned incremental tests. Use the first path to measure opportunity and the second to assess whether it can be realized.
 
-[Mathematics](MATH.md#reachability) · [Study and limits](reachability/REPORT.md) · [Run the reader](../../../tools/rbf-field/REACHABILITY.md) · [Evidence](reachability/results.json)
+[Mathematics](MATH-Q1-Q44.md#reachability) · [Study and limits](reachability/REPORT.md) · [Run the reader](../../../tools/rbf-field/REACHABILITY.md) · [Evidence](reachability/results.json)
 
 #### Where the two panels meet
 
-The title vector and frozen references fix the native RBF prior. The 595 embedded skill pairs supply cosine controls only. A selected rating changes mass over 22 classes, leaving all 1,024 title coordinates fixed. [Square-root coordinates](MATH.md#fusion-on-the-class-sphere) put that update on $S^{21}$. The [three hyperspherical fusion papers](SOURCES.md#hyperspherical-fusion) instead combine features. The [reader contracts](../../../tools/point-map/ENDPOINTS.md#q28-and-q29-research-inputs) separate the embedding service from local decisions.
+The title vector and frozen references fix the native RBF prior. The 595 embedded skill pairs supply cosine controls only. A selected rating changes mass over 22 classes, leaving all 1,024 title coordinates fixed. [Square-root coordinates](MATH-Q1-Q44.md#fusion-on-the-class-sphere) put that update on $S^{21}$. The [three hyperspherical fusion papers](SOURCES.md#hyperspherical-fusion) instead combine features. The [reader contracts](../../../tools/point-map/ENDPOINTS.md#q28-and-q29-research-inputs) separate the embedding service from local decisions.
 
 In hindsight, combining the two menus raises the Q28 ceiling from 405 titles reachable through either panel separately to 419 of 430. The [14 extra titles](reachability/REPLAY.md) require 7–22 answers. The frozen Q28 reader selects within one panel only. The mixed calculation receives the recorded answers and target class at evaluation time.
 
@@ -631,9 +631,9 @@ In hindsight, combining the two menus raises the Q28 ceiling from 405 titles rea
 
 On 430 original titles the one-step rule reached 307 correct with 603 answers, two-step replanning reached 308 with 1,444 and longer search reached 300 with 2,229. At the planned price the one-step rule retained the most utility of these three. Among 200 titles with zero immediate gain for every single field, long search asked on 82 and made two repairs and four harms. Across the whole split it first recovered 63 errors and subsequently lost 17. None of its prefixes reached the correct class on the 14 Q28 mixed-only opportunities. These are known titles and a fitted rating model. The reader remains advisory.
 
-[Math](MATH.md#adaptive-stopping) · [Study](adaptive/REPORT.md) · [Offline reader](../../../tools/rbf-field/ADAPTIVE.md) · [Paths](adaptive/review.html)
+[Math](MATH-Q1-Q44.md#adaptive-stopping) · [Study](adaptive/REPORT.md) · [Offline reader](../../../tools/rbf-field/ADAPTIVE.md) · [Paths](adaptive/review.html)
 
-**Follow-up on the same 430 titles.** Re-solving Q28 under the Q29 paired likelihood gives 421 reachable titles without a cap and 419 at 22 answers. Two titles enter and two leave the capped set. Long search bought enough fields in count for 113 of the 151 initial errors. Only 81 had a winning subset among those fields, 63 reached it along the actual sequence and 46 finished correct. For the original 14 mixed-only errors, none of the three rules bought a winning subset. Reconsidering past predictions alone cannot recover those cases. [Paired audit](reachability/PAIRED.md) · [Derivation](MATH.md#minimum-cost-with-paired-answers)
+**Follow-up on the same 430 titles.** Re-solving Q28 under the Q29 paired likelihood gives 421 reachable titles without a cap and 419 at 22 answers. Two titles enter and two leave the capped set. Long search bought enough fields in count for 113 of the 151 initial errors. Only 81 had a winning subset among those fields, 63 reached it along the actual sequence and 46 finished correct. For the original 14 mixed-only errors, none of the three rules bought a winning subset. Reconsidering past predictions alone cannot recover those cases. [Paired audit](reachability/PAIRED.md) · [Derivation](MATH-Q1-Q44.md#minimum-cost-with-paired-answers)
 
 ### 30. Do the hyperspherical fusion references help the reader decide when to ask?
 
@@ -643,7 +643,7 @@ First test all remaining single fields. If none pays, compare stopping with cont
 
 At 705 answers, spherical planning reached **308/430**, arithmetic 306 and Q29 one-step 309. At price .005, spherical planning tied Q29 one-step at 307 while using 1,552 additional answers. Among 160 titles with no immediate single-field gain, the policy asked on 43, repaired one and harmed two. The planned utility tests failed. The earlier 419/430 limit belongs to a paired hindsight calculation. Q30 has a different update and no measured oracle ceiling.
 
-[Equations](MATH.md#conditional-fusion) · [Protocol](fusion/PLAN.md) · [Study](fusion/REPORT.md) · [Scores](fusion/results.json) · [Reader and replay](../../../tools/rbf-field/FUSION.md)
+[Equations](MATH-Q1-Q44.md#conditional-fusion) · [Protocol](fusion/PLAN.md) · [Study](fusion/REPORT.md) · [Scores](fusion/results.json) · [Reader and replay](../../../tools/rbf-field/FUSION.md)
 
 ### 31. Can we tell whether to accept the next class?
 
@@ -667,7 +667,7 @@ flowchart TD
 
 **Result.** Among priced raw changes involving the correct class, the weight ranked recoveries above harms with AUC .672 on the original split and .547 in reverse. The reverse interval included chance. At unchanged cost, Q30 → Q31 went from 307 to 308 correct out of 430 and from 271 to 267 out of 442. At 705 checks both tied in each direction. Adding the S4 feature gave the same final correct counts as the full gate. Keep this advisory. The 419/430 hindsight figure belongs to an earlier evidence law.
 
-[Equations](MATH.md#switch-trust) · [Protocol](switch/PLAN.md) · [Papers, outcomes and failure cases](switch/REPORT.md) · [Scores](switch/results.json)
+[Equations](MATH-Q1-Q44.md#switch-trust) · [Protocol](switch/PLAN.md) · [Papers, outcomes and failure cases](switch/REPORT.md) · [Scores](switch/results.json)
 
 ### 32. Can the reader learn which evidence to acquire, combine and retain?
 
@@ -689,7 +689,7 @@ At 705 checks, the policy scored **306/430** against 309 for greedy and **261/44
 
 The [interventions](retention/REPORT.md#what-the-interventions-identify) distinguish a subset that reproduces a vote from the information needed to select that subset. The [research review](SOURCES.md#mechanistic-interpretability-and-acquisition) covers the limits of attributing mechanism from deletion or a successful alternative path. The experiment observes the downstream reader only.
 
-[Equations](MATH.md#learning-which-evidence-to-keep) · [Plan](retention/PLAN.md) · [Study](retention/REPORT.md) · [Scores](retention/results.json) · [Gap](retention/gap.json)
+[Equations](MATH-Q1-Q44.md#learning-which-evidence-to-keep) · [Plan](retention/PLAN.md) · [Study](retention/REPORT.md) · [Scores](retention/results.json) · [Gap](retention/gap.json)
 
 ### 33. Can a question help before it changes the winner?
 
@@ -699,7 +699,7 @@ At S1 add [three frozen descriptions per major group](allocation/anchors.json) a
 
 **Hindsight and measured recognition.** On the original split, 342 correct votes were possible with the purchased fields. With all 76 ratings per title, the earlier retrospective result was 421. The reader achieved 323 with all ratings. Its top-ranked group was attainable for every title in the full-information experiment. That leaves the choice of group as a measurable limitation even when no answers are missing.
 
-[Study and examples](allocation/REPORT.md) · [Equations](MATH.md#directed-allocation) · [Scores](allocation/results.json) · [Reader](../../../tools/rbf-field/ALLOCATE.md)
+[Study and examples](allocation/REPORT.md) · [Equations](MATH-Q1-Q44.md#directed-allocation) · [Scores](allocation/results.json) · [Reader](../../../tools/rbf-field/ALLOCATE.md)
 
 ### 34. Can the reader choose the right group from three plausible candidates?
 
@@ -709,7 +709,7 @@ Keep Q33’s purchases and title vectors fixed. At S2 build profiles from refere
 
 **Where to intervene.** On the original 705-check histories, 398 titles had the right group in the three, but only 338 could produce it under the vote. Four more were attainable outside the three. Another 79 separate the paid ceiling of 342 from uncapped hindsight at 421. Improving purchase decisions is necessary to reach those 79 under the same voting rule.
 
-[Study](contrast/REPORT.md) · [Equations](MATH.md#pairwise-discrimination) · [Scores](contrast/results.json) · [Replay](../../../tools/rbf-field/CONTRAST.md)
+[Study](contrast/REPORT.md) · [Equations](MATH-Q1-Q44.md#pairwise-discrimination) · [Scores](contrast/results.json) · [Replay](../../../tools/rbf-field/CONTRAST.md)
 
 ### 35. Can we forecast which answer will make the correct competitor attainable?
 
@@ -719,7 +719,7 @@ At S2 fit next-answer probabilities on reference families. At S11 use Q34 to red
 
 **Where the original 96 cases remain.** Of the gap to 421 uncapped hindsight, 73 are unavailable with these purchases. Fifteen initial votes were harmed and eight attainable repairs were missed. Three of those eight had been selected correctly earlier. On these histories both which evidence to acquire and which previous decision to keep matter.
 
-[Plan](attainment/PLAN.md) · [Study](attainment/REPORT.md) · [Equations](MATH.md#forecasting-attainment) · [Scores](attainment/results.json) · [Replay](../../../tools/rbf-field/ATTAIN.md)
+[Plan](attainment/PLAN.md) · [Study](attainment/REPORT.md) · [Equations](MATH-Q1-Q44.md#forecasting-attainment) · [Scores](attainment/results.json) · [Replay](../../../tools/rbf-field/ATTAIN.md)
 
 ### 36. Can the reader preserve earlier correct votes while allowing genuine recoveries?
 
@@ -729,7 +729,7 @@ At S2 simulate reference histories with Q33 refitted outside each query family. 
 
 **Boundary.** Choosing perfectly among the groups Q35 ever selected could reach 343 and 308. Searching all paid subsets in hindsight gives 348 and 310. Keep Q35 as the baseline.
 
-[Plan](memory/PLAN.md) · [All nine trajectories](memory/REPORT.md) · [Math](MATH.md#preserving-earlier-votes) · [Scores](memory/results.json) · [Replay](../../../tools/rbf-field/MEMORY.md)
+[Plan](memory/PLAN.md) · [All nine trajectories](memory/REPORT.md) · [Math](MATH-Q1-Q44.md#preserving-earlier-votes) · [Scores](memory/results.json) · [Replay](../../../tools/rbf-field/MEMORY.md)
 
 ### 36b. Can evidence alone distinguish a repair from a destructive switch?
 
@@ -737,7 +737,7 @@ At S2 reuse Q36's reference-family folds and train on proposed changes, weightin
 
 **Same 705 checks per panel.** Evidence alone rejected 11 of 65 harmful changes and 17 of 151 repairs on the fixed proposals. In sequential replay it finished at 321/430 and 285/442 versus Q35's 325 and 287. It rescued none of Q36's nine lost repairs. Adding evidence to confidence, history and geometry worsened the three-outcome Brier score in both directions. Keep Q35 as the benchmark.
 
-[Plan](reliability/PLAN.md) · [Report](reliability/REPORT.md) · [Math](MATH.md#switch-reliability) · [Scores](reliability/results.json) · [Replay](../../../tools/rbf-field/RELY.md)
+[Plan](reliability/PLAN.md) · [Report](reliability/REPORT.md) · [Math](MATH-Q1-Q44.md#switch-reliability) · [Scores](reliability/results.json) · [Replay](../../../tools/rbf-field/RELY.md)
 
 ### 37. Does a measured second rating improve the choice of group?
 
@@ -745,7 +745,7 @@ At S0 restore O*NET Importance and Level from the original workbooks. At S2 trai
 
 **Release transfer.** At 705 paired fields Q37 reached 92/117 and 84/126 versus 92 and 81 for Q35. At 705 individual readings it reached 92 and 82. The primary confidence bounds missed the planned criterion. Only two of 1,319 usable paid pairs had below-threshold Importance and high Level. This is a new rating release on familiar titles. The previous 421 ceiling belongs to another panel.
 
-[Plan](quaternary/PLAN.md) · [Workbook sources](quaternary/SOURCES.md) · [Study](quaternary/REPORT.md) · [Equations](MATH.md#quaternary-ratings) · [Scores](quaternary/results.json) · [Reader](../../../tools/rbf-field/FOUR.md)
+[Plan](quaternary/PLAN.md) · [Workbook sources](quaternary/SOURCES.md) · [Study](quaternary/REPORT.md) · [Equations](MATH-Q1-Q44.md#quaternary-ratings) · [Scores](quaternary/results.json) · [Reader](../../../tools/rbf-field/FOUR.md)
 
 ### 38. Can the reference ratings teach us which distinctions to keep?
 
@@ -753,7 +753,7 @@ At S2 fit rating scales, projection directions and quantile cuts inside each ref
 
 **At 705 paired fields per panel**, both adaptive bins and continuous ratings reached 92/117 and 82/126 versus 91 and 81 with matched fixed cuts. The lower confidence bounds were zero. At 705 scalar requests adaptive bins reached 93 and 80. The two costs have different paid ceilings. Four correct reverse first choices had no possible winning subset of their purchased fields. The reference objective selected two bins in 151 of 152 fits, falling to 125 after a separate scale adjustment. These results reuse the Q37 release comparison.
 
-[Plan](alphabet/PLAN.md) · [Study](alphabet/REPORT.md) · [Math](MATH.md#rating-geometry) · [Scores](alphabet/results.json) · [Replay](../../../tools/rbf-field/ALPHABET.md)
+[Plan](alphabet/PLAN.md) · [Study](alphabet/REPORT.md) · [Math](MATH-Q1-Q44.md#rating-geometry) · [Scores](alphabet/results.json) · [Replay](../../../tools/rbf-field/ALPHABET.md)
 
 ### 39. Does persistent memory or masked decoding preserve more of the source?
 
@@ -761,7 +761,7 @@ S2 fits native and powered frames on 404 reference definitions. S14 reads a full
 
 Verified blocks raised source cosine from 0.6448 to 0.6717, with a four-comparison adjusted interval for the gain of +0.0134 to +0.0411. Powered-chart family hits rose from 116 to 123. D had 124 hits and a median 2.29× total speedup on 32 CPU queries. None of the five recovered a complete defining fact in the 24-term audit. A close return can still omit the decisive relation.
 
-[Plan](conditioning/PLAN.md) · [Study](conditioning/REPORT.md) · [Math](MATH.md#persistent-decoding) · [Scores](conditioning/results.json) · [Reader](../../../tools/rbf-field/CONDITION.md) · [Offline comparison](conditioning/review.html)
+[Plan](conditioning/PLAN.md) · [Study](conditioning/REPORT.md) · [Math](MATH-Q1-Q44.md#persistent-decoding) · [Scores](conditioning/results.json) · [Reader](../../../tools/rbf-field/CONDITION.md) · [Offline comparison](conditioning/review.html)
 
 ### 40. Can verified evidence preserve defining relationships and reciprocal orientation?
 
@@ -769,7 +769,7 @@ S0 binds a source and its verified fields to a vector. S14 permits only statemen
 
 Ordered amounts gave all six explicit sides, three swaps and equality on Q15 and Q16. S15 still lost direction. On twelve fresh pairs, comparing the powered signed return with a second statement generated by swapping only the amounts raised correct sides from 13/24 to 22/24 and complete swaps from 1/12 to 11/12. Both orders of 97 and 101 failed. Retain the typed evidence and flag disagreement for review. This local research reader adds no hosted endpoint.
 
-[Plan](grounded/PLAN.md) · [Study](grounded/REPORT.md) · [Math](MATH.md#verified-evidence) · [Scores](grounded/results.json) · [Reversal audit](grounded/reversal-results.json) · [Run the reader](../../../tools/rbf-field/GROUNDED.md)
+[Plan](grounded/PLAN.md) · [Study](grounded/REPORT.md) · [Math](MATH-Q1-Q44.md#verified-evidence) · [Scores](grounded/results.json) · [Reversal audit](grounded/reversal-results.json) · [Run the reader](../../../tools/rbf-field/GROUNDED.md)
 
 ### 41. Can we recover who did what to whom without a verified relation?
 
@@ -777,7 +777,7 @@ At S1 provide the unit embedding and a roster. S2 fits the even action and odd r
 
 On 288 synthetic statements with twelve known verbs, cosine recovered 165 complete triples, learned pooled inference 219 and combined source inference 264. The marker-only control got all 288 on 24 phrasings. The adaptive rule requested 247 sources and recovered 263 triples. On 48 additional phrasings, combined got 82/96 and marker-only 84/96. The source readers agreed on 12 wrong answers. Consistent reversal alone cannot certify a claim.
 
-[Plan](relations/PLAN.md) · [Study](relations/REPORT.md) · [Math](MATH.md#semantic-roles) · [Scores](relations/results.json) · [Run and inspect decisions](../../../tools/rbf-field/RELATIONS.md)
+[Plan](relations/PLAN.md) · [Study](relations/REPORT.md) · [Math](MATH-Q1-Q44.md#semantic-roles) · [Scores](relations/results.json) · [Run and inspect decisions](../../../tools/rbf-field/RELATIONS.md)
 
 ### 42. Which combinations of evidence justify their cost?
 
@@ -787,12 +787,12 @@ At 705 checks Q42 scored 315/430 and 280/442. Q35 retained the lead at 325 and 2
 
 A separate Q41 simulation gave the reader a roster pair and three noisy records. A learned joint distribution discovered two useful links that were uninformative individually. The simulation exercises the acquisition policy with known source relationships. It adds no verified facts to S14.
 
-[Plan](corroboration/PLAN.md) · [Study](corroboration/REPORT.md) · [Math](MATH.md#corroboration) · [Recorded evidence](corroboration/occupations.json) · [Simulation](corroboration/discovery.json) · [Run and review](../../../tools/rbf-field/CORROBORATE.md)
+[Plan](corroboration/PLAN.md) · [Study](corroboration/REPORT.md) · [Math](MATH-Q1-Q44.md#corroboration) · [Recorded evidence](corroboration/occupations.json) · [Simulation](corroboration/discovery.json) · [Run and review](../../../tools/rbf-field/CORROBORATE.md)
 
 <a id="formation"></a>
 ### 43. Where does semantic information become usable?
 
-[Study and decisions](formation/REPORT.md) · [Plan](formation/PLAN.md) · [Derivation](MATH.md#formation) · [Interactive review](formation/review.html) · [Run locally](../../../tools/rbf-field/FORMATION.md) · [Ambrogioni pilot](formation/pilot/PR342-Ambrogioni.html) · [29 references](formation/pilot/reading.tsv)
+[Study and decisions](formation/REPORT.md) · [Plan](formation/PLAN.md) · [Derivation](MATH-Q1-Q44.md#formation) · [Interactive review](formation/review.html) · [Run locally](../../../tools/rbf-field/FORMATION.md) · [Ambrogioni pilot](formation/pilot/PR342-Ambrogioni.html) · [29 references](formation/pilot/reading.tsv)
 
 Q43 instruments the entire dataflow around the existing direct reader. Precision in a clean sweep, steps in an added trajectory, purchase counts, layer depth and token positions are separate variables. The original Q1–42 decisions, model weights, routes and endpoint contracts are unchanged.
 
@@ -809,7 +809,7 @@ Keep the direct vote and the typed roles available for review. A stable or confi
 <a id="transport"></a>
 ### 44. What survives decoding and re-embedding?
 
-[Study](transport/REPORT.md) · [Plan](transport/PLAN.md) · [Equations](MATH.md#transport) · [Interactive cases](transport/review.html) · [Use and replay](../../../tools/rbf-field/TRANSPORT.md) · [Scores](transport/results.json)
+[Study](transport/REPORT.md) · [Plan](transport/PLAN.md) · [Equations](MATH-Q1-Q44.md#transport) · [Interactive cases](transport/review.html) · [Use and replay](../../../tools/rbf-field/TRANSPORT.md) · [Scores](transport/results.json)
 
 Q44 separates the sender's prediction, the text that expresses it and the receiver's reading. The recipient sees a newly encoded string through its embedding and a fixed reference bank. No source vector, marker state, expected answer or proposal travels alongside it.
 
@@ -994,7 +994,7 @@ The original Q46 result remains a post-join observation. The fresh data support 
 
 ## Integrated revision across S0–S15
 
-[Results](integration/REPORT.md) · [Scope](integration/PLAN.md) · [Math](MATH.md#integrated-revision--geometry-to-readback) · [Replay](../../../tools/rbf-field/INTEGRATION.md)
+[Results](integration/REPORT.md) · [Scope](integration/PLAN.md) · [Math](MATH-Q1-Q44.md#integrated-revision--geometry-to-readback) · [Replay](../../../tools/rbf-field/INTEGRATION.md)
 
 1. Preserve the source, exact identifiers, roles and provenance alongside the embedding. Encode a dense bank losslessly for audit or use a declared grid and model identifier for transmission.
 2. Fit the reference pole, optional source correction, tangent whitening or supervised projection before evaluating placement. Keep class prior and reference count explicit. Expose concentration, normalized direction, novel mass and supported ancestors together. The unknown-depth path cannot read the held node or its edges.
@@ -1006,7 +1006,7 @@ The new programs operate offline except explicit bank generation. Existing produ
 
 ## Semantic reconstruction revision
 
-[Study design](reconstruction/PLAN.md) · [Results and limits](reconstruction/REPORT.md) · [Reader and replay](../../../tools/rbf-field/RECONSTRUCTION.md) · [Math](MATH.md#semantic-reconstruction-revision)
+[Study design](reconstruction/PLAN.md) · [Results and limits](reconstruction/REPORT.md) · [Reader and replay](../../../tools/rbf-field/RECONSTRUCTION.md) · [Math](MATH-Q1-Q44.md#semantic-reconstruction-revision)
 
 1. Check the encoder and row width. Preserve the exact received row and hash it before any normalization.
 2. If the caller supplies a source-bound fact record, check the binding and schema, reject inconsistent claims, preserve event identity, role order, polarity and units, and render only those claims. An empty record abstains.
@@ -1018,7 +1018,7 @@ The offline interface returns an abstention for unverified inputs. Its optional 
 
 ## Group actions across the dataflow
 
-This branch tests three operations within the existing stages. Learn transformations of a single observation, separate role from voice, and compare relative attention with simple pooling and actual decoder interventions. The [derivation](MATH.md#group-actions-and-semantic-transport), [study](symmetry/REPORT.md) and [offline reader](../../../tools/rbf-field/GROUPS.md) preserve the distinction between a bare vector, a vector with candidate text, and a vector with supplied evidence.
+This branch tests three operations within the existing stages. Learn transformations of a single observation, separate role from voice, and compare relative attention with simple pooling and actual decoder interventions. The [derivation](MATH-Q1-Q44.md#group-actions-and-semantic-transport), [study](symmetry/REPORT.md) and [offline reader](../../../tools/rbf-field/GROUPS.md) preserve the distinction between a bare vector, a vector with candidate text, and a vector with supplied evidence.
 
 ```mermaid
 flowchart TD
@@ -1056,7 +1056,7 @@ On the shortlist, group-relative attention improves exact directed recognition f
 
 ## Signed products across the dataflow
 
-This unnumbered extension keeps the two existing panels and the evidence boundary. The primary reader uses two geometric frames. Its strongest first-pass control uses only the native frame. [Mathematics](MATH.md#signed-products-and-semantic-direction) · [Results and limitations](phase/REPORT.md) · [Replay](../../../tools/rbf-field/GROUPS.md#signed-products)
+This unnumbered extension keeps the two existing panels and the evidence boundary. The primary reader uses two geometric frames. Its strongest first-pass control uses only the native frame. [Mathematics](MATH-Q1-Q44.md#signed-products-and-semantic-direction) · [Results and limitations](phase/REPORT.md) · [Replay](../../../tools/rbf-field/GROUPS.md#signed-products)
 
 | Stage | Computation | What the measurement can establish |
 |---|---|---|
