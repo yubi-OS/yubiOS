@@ -13,7 +13,7 @@ from q55b_generate import parse
 from q59_direct import verify
 from q59_fusion import POWERS, ROOT, development, scores
 from q59_results import dump
-from turn_field import crossings
+from turn_field import crossings, field, inputs
 from turn_read import readout
 
 
@@ -107,6 +107,7 @@ def controls(folder, dev):
                 raise ValueError("not a deliverable caption")
             fact = parse(caption)
             row[tag] = int(fact["actor"] < fact["recipient"])
+            row["fact_" + tag] = fact == gold
         rows.append(row)
     y = np.array([r["truth"] for r in rows])
     target = np.where(y == [r["first"] for r in rows], -1, 1)
@@ -167,6 +168,13 @@ def controls(folder, dev):
         "motion": geometry(g, target),
         "prior_and_phase": stats,
         "strata": strata,
+        "polarity": {
+            label: {
+                key: sum(r[key] for r in rows if r["negative"] == neg)
+                for key in ("available", "fact_linear", "fact_q56")
+            }
+            for label, neg in (("affirmative", False), ("negated", True))
+        },
         "available": sum(r["available"] for r in rows),
         "differences": {
             a + "__" + b: sum(d[a] != d[b] for d in selected.values())
@@ -181,10 +189,7 @@ def controls(folder, dev):
 
 
 def crossings_for_original(g):
-    from turn_field import inputs
-
     h = np.diff(np.exp2(np.arange(15) / 2))
-    from turn_field import field
 
     data = inputs(g, ORIGINAL)
     t = crossings(data, h)

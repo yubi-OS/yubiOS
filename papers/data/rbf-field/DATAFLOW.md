@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[Q59 · Joint identity and evidence cost](#q59) · [Math](MATH.md#q59) · [Pilot and replay](q59/README.md)
+
 [Projected readers · Direction and relative clauses](#projected-readers) · [MATH](MATH.md#projected-readers) · [SSM workflow](turn/README.md)
 
 [Powers and ratios · Selector and workbook tests](#powers-and-ratios) · [MATH](MATH.md#powers-and-ratios) · [Replay](powers/README.md)
@@ -2650,7 +2652,7 @@ Keep Q56 as the default selector and Q58 as an opt-in source verifier. Where the
 
 [Mathematics](MATH.md#nexus-validation) · [Frozen design](nexus/PLAN.md) · [Evidence and offline replay](nexus/README.md)
 
-**Changing the prior reversed every decision again. It took correct directions from 269 to 83 out of 352.** The original field favored the direction with eight captions under equal weight per caption. Equal total prior weight per direction made it favor the single reversed caption. The frozen Q56 selector, which uses a signed role score, got 314 directions right. The reversal measures sensitivity to how the generator represents alternatives. Keep Q56 as the selector and require verified premises for Q58 exclusion. Q59 remains on hold.
+**Changing the prior reversed every decision again. It took correct directions from 269 to 83 out of 352.** The original field favored the direction with eight captions under equal weight per caption. Equal total prior weight per direction made it favor the single reversed caption. The frozen Q56 selector, which uses a signed role score, got 314 directions right. The reversal measures sensitivity to how the generator represents alternatives. Keep Q56 as the selector and require verified premises for Q58 exclusion. Q59 was on hold during this experiment.
 
 ### S0–S3 · What was fresh and what stayed fixed?
 
@@ -2715,7 +2717,7 @@ Preserve the original evidence, distinguish wordings from witnesses, and compare
 <a id="powers-and-ratios"></a>
 ## Powers and ratios · Scale, phase and directional evidence
 
-**Keep the Q56 selector. Q59 remains on hold.** The new reader compared six pairs of opposite wordings per report. It repaired five directions and broke twelve. The strongest effect came from the weight put on each candidate before feedback. Changing that weight alone reversed all 512 final choices in the moving field. These are separate experiments.
+**Keep the Q56 selector. Q59 was on hold during this experiment.** The new reader compared six pairs of opposite wordings per report. It repaired five directions and broke twelve. The strongest effect came from the weight put on each candidate before feedback. Changing that weight alone reversed all 512 final choices in the moving field. These are separate experiments.
 
 [Mathematics](MATH.md#powers-and-ratios) · [Spreadsheet](../../ratios-of-ratios.xlsx) · [Pre-scoring plan](powers/PLAN.md) · [Inputs, code and replay](powers/README.md)
 
@@ -2792,7 +2794,7 @@ Keep signed scores, class multiplicities and source citations available for sepa
 <a id="projected-readers"></a>
 ## Projected readers · Direction, grammar and the return path
 
-**The clearest gain came from recognizing a specific grammatical construction.** On a second fresh panel, two extra probes raised recipient-first active directions from 51/64 with projection to 60/64 and left all 192 control choices unchanged. Q56 remains the default. Both new readers are opt-in and Q59 remains paused.
+**The clearest gain came from recognizing a specific grammatical construction.** On a second fresh panel, two extra probes raised recipient-first active directions from 51/64 with projection to 60/64 and left all 192 control choices unchanged. Q56 remains the default. Both new readers are opt-in. Q59 was on hold during this experiment.
 
 [Workflow and offline example](turn/README.md) · [Mathematics](MATH.md#projected-readers) · [Primary plan](turn/PLAN.md) · [Follow-up plan](turn/relative/PLAN.md)
 
@@ -2876,3 +2878,99 @@ On the [first panel](turn/workflow.json), Q56 and projection both recognized 183
 Across the [first](turn/transport.json) and [second](turn/relative/transport.json) caption inventories, Q56 preserved 308/308 and 171/172 selected frames. In case `relative-200`, all readers chose “Aria showed June nine coins.” On return that string was missing from the nine original options. The best opposite caption scored 0.9800 and the correct-side candidate scored 0.9615. Q56 reversed the names. Both new receivers retained all 308 and 172 selected frames, including wrong ones. They recovered 300 and 166 exact strings respectively. All 14 unanchored inputs appeared among the generated mirrors. This is a constrained readback check. For exact text, keep the lossless source record.
 
 Use the [offline CLI example](turn/README.md) to inspect the new paths. Before changing a default, test less predictable prose, unfamiliar participants, role-swapped hard negatives and cases with no matching generated mirror.
+
+<a id="q59"></a>
+## Q59 · Which reports belong together and how much evidence settles the question?
+
+**Can SSM preserve who acted across unfamiliar grammar, keep all jointly feasible event assignments and find the cheapest evidence that settles a particular question?** A directional reader proposes a fact. Only checked evidence can settle which occurrence it describes or whether a reverse transfer is excluded.
+
+[Derivation](MATH.md#q59) · [Pilot commitments](q59/PLAN.md) · [Workflow and replay](q59/README.md) · [Worked source examples](q59/joint.md) · [Fresh grammar results](q59/results.json)
+
+Q58 validation found the genuine partner in 48/48 eligible nearest-neighbor queries per wave. Full window acquisition still merged all 48 same-site reciprocal pairs across both waves. In 40 pairs both decoded facts were already correct. Verified list search answered 768/768 questions **after** reading the index. Hiding fields had changed which answers were possible. These findings motivate two linked tests. How reliably can a reader preserve roles? How much must it inspect before certifying a joint answer?
+
+**Pilot decision.** Keep Q56 as the default and Q58 as the source verifier. Test a rule locator next. In the finite source experiment, free verified rule locations saved about six times as many reads as free verified directions. A live locator also has a cost. None of the new directional scores cleared the improvement gate against Q56. The pilots below do not establish open-corpus discovery or reliable recovery of arbitrary prose.
+
+### S0–S3 · What was available to each reader?
+
+- **Vector pilot.** [32 fresh events](q59/panel.json) each have two true role orders, two voices and two actor positions. Sixteen events negate the transfer. The [screen](q59/audit.json) found no repeats against 79,100 texts and 15,892 unordered transfer signatures. Vocabulary, people and some clause fragments recur. The focus constructions combine familiar elements in new ways. The 768 earlier projected-reader reports are development data only. All 32 name pairs recur in the first development panel.
+- **Source pilot.** The reader knows a six-slot manifest with three transfer reports and three shuffled policy slots. The policy slots contain a North record, a South record and an irrelevant item. A limit can concern actual occurrences, a plan or a quotation. Each opening costs one before indexing. The exact count, clock, vocabulary, participants and possible sites are known. The source experiment uses a different vocabulary and tests a bounded logical problem.
+- **Transport.** Cloudflare BGE-M3 CLS supplied all 1,024 coordinates per new observation. SSM1 reproduced all 256 source strings and vectors exactly. The frozen Q55b generator supplied 2,304 entries. All nine original options per report remained eligible. Feedback used 612 distinct original wordings, 84 additional swapped keys and 74 relative probes. All lists had both names. Only 238/256 contained the complete target. In the [polarity breakdown](q59/controls.json), 127/128 affirmative lists contained the target versus 111/128 negated lists. The linear reader selected 109 and 81 correct facts respectively. Its 66 errors comprised 18 unavailable targets and 48 selection misses. The polarity groups contain different events, so this cannot isolate an effect of negation. The scores see no opposite observation, grammar label or verification outcome.
+
+### S4–S9 · What survives projection, spreading and rotation?
+
+The [chart check](q59/transport.json) fit axes and thresholds only on the 768 development sources. The first two components explained 16.67%, below the 40% curve gate. They retained the native nearest reference only 6/256 times. A common eighth-turn changed no planar neighbor. Turning only the keys changed all 256. The half-bit occupancy test stopped at seven bits. Exact prefix search retained 41/256 native neighbors in 1,745 reference visits. A one-bit radius retained 136/256 in 12,376 visits. The expected counts under neighbor permutation were 3.29 and 19.22. These are retrieval diagnostics. Selection used the full vectors.
+
+The [lens controls](q59/controls.json) applied the same pole and power to the source and keys. Concentration is the mean resultant length of the eight same-order keys. Pair accuracy compares one literal caption with its exact role swap. The final columns concern the different eight-against-one moving field at equal total prior per direction.
+
+| Lens power | Concentration | Pair correct /256 | Final winning mass | Mass after matching chord scale | Moving correct /256 |
+|---:|---:|---:|---:|---:|---:|
+| ½ | 0.9926 | 175 | 0.657 | 0.833 | 84 |
+| 1 | 0.9762 | 174 | 0.833 | 0.833 | 84 |
+| 2 | 0.9519 | 179 | 0.933 | 0.833 | 84 |
+| 4 | 0.9592 | 181 | 0.913 | 0.832 | 84 |
+
+Power 2 spread every list out. It fixed ten pair decisions and broke five. The paired 95% interval for the difference was −1.17 to +5.08 percentage points. This follows the direction of the earlier Nexus pair result, with substantial uncertainty. Power 4 spread the keys less and got two more right. In a synthetic control we held every source score and singleton similarity fixed, then made the other residuals orthogonal. Concentration fell on all 256 lists. Equal-caption moving accuracy fell from 172 to 165. The static count stayed 177. Spreading alone is an unreliable objective.
+
+A half-turn of the projected reader’s two signed channels preserved their norm and cut correct directions from 204 to 58. Gains from ½ to 2 gave 201–205. The learned interaction model put 74.93% of its score energy in terms containing role, versus 68.88% for the linear model, yet got seven fewer directions right. Spectral power cannot tell whether a sign points to the right actor.
+
+### S10–S11 · Velocity and dependence
+
+**Velocity depends on the path.** With seven precision doublings from 1 to 128 and equal direction mass, the native posterior mean grew in norm on all 1,792 updates. Log odds moved away from the correct actor on 1,204. Static accuracy was 135/256 and moving accuracy 84/256. On the separate fourteen half-step path, raising the reverse-to-each-forward prior ratio from 1 to 8 switched every decision. The median crossover was 2.898. Applying the signed projection after the field reduced switches to 44. Both endpoints got 196 right, with different errors.
+
+**Agreement and independence.** The same source generates all votes. The table varies the first vote while retaining maximum cosine and the hard role vote. Expected shared mistakes use the product of fitted error rates within actor, mention order and voice cells. The variance ratio includes conditional cross-covariances in the numerator. A value above one indicates positive aggregate dependence.
+
+| First vote | Unanimous /256 | All wrong | Expected if independent | Variance ratio | Majority correct /256 |
+|---|---:|---:|---:|---:|---:|
+| Initial proposal | 157 | 23 | 7.56 | 1.63 | 196 |
+| Native literal pair | 163 | 22 | 10.45 | 1.57 | 190 |
+| Power-2 pair | 163 | 21 | 10.23 | 1.53 | 193 |
+| Power-4 pair | 161 | 21 | 10.05 | 1.48 | 197 |
+| Linear score | 180 | 24 | 5.68 | 1.74 | 211 |
+
+Flipping one uniformly chosen original vote with probability ½ lowered expected unanimity to 95 and expected correct majorities to 187.67. The original variance ratio had a 95% event-block interval of 1.40–1.87. Reviewing the 99 original disagreements exposed 27 of Q56’s 50 errors. Reviewing 99 low-gap rows exposed 34. The 211 is an exploratory direction vote only. It has no independently validated caption or safety advantage.
+
+### S12–S13 · Keep the grouping and the claim together
+
+Consider a forward North report, a reverse South report and a reverse report with site omitted. North has a plan. South has a real one-shipment bound. If the final two reports name different occurrences, the last must be at North. If they describe the same occurrence, a North reverse remains open. Returning “unknown” alongside a list of feasible groupings loses this conditional fact.
+
+The Q58-based solver and an independent occurrence enumerator agreed on all [11,664 bundles](q59/joint.json). There were 1,152 conflicts, 2,556 single feasible groupings and 7,956 cases with several groupings. Perfect pairwise statuses alone admitted extra partitions on 156 bundles. Even exact partition sets and exact claim possibilities, recombined independently, admitted impossible combinations on **384**. Preserve the feasible pairs of grouping and claim truth. A certified ambiguous answer is a success. Deferral means unseen evidence could still change the answer.
+
+| Target | Mean shortest proof with hindsight | Mean adaptive reads | Mean facts first | Adaptive answers by four reads |
+|---|---:|---:|---:|---:|
+| Reverse claim | 3.511 | 4.281 | 4.355 | 6,660 |
+| Feasible groupings | 3.961 | 4.856 | 4.893 | 4,656 |
+| Both summaries separately | 4.077 | 4.995 | 5.032 | 3,846 |
+| Grouping with associated truth | 4.122 | 5.043 | 5.080 | 3,564 |
+
+Every joint answer had a proof using at most five slots. An adaptive policy minimizing expected reads still needed six on 4,212 bundles. A separate budget optimization confirmed that no policy with this information can certify more than 7,452 by five reads under the uniform catalogue. With one known slot withheld and the other five visible, 46,764 of 69,984 masks required deferral. No wrong answer was delivered. This assumes the manifest itself is complete.
+
+**Which information is worth finding?** A [second cost calculation](q59/information.json) used sets of compatible bundles. It recovered 5.043 reads with no hint. Supplying all three verified directions for free reduced this to 4.907. Supplying all three site fields, including omissions, gave 4.901. Locating both rule cards and the distractor without revealing their contents gave **4.225**. Knowing which limits actually bind gave 2.963. These are separate idealized interventions. A perfect locator breaks even near 0.818 equivalent reads per bundle against the adaptive baseline here.
+
+### S14–S15 · Signed selection, fusion and return
+
+The [sealed readers](q59/selected.json) predict one observation at a time. “Both” counts opposite directions correct at fixed voice and actor position. The last four columns count correct directions in each construction. Each has 64 examples.
+
+| Reader | Direction /256 | Fact /256 | Both /128 | Actor first active | Recipient first active | Actor first passive | Recipient first passive |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Q56 | 206 | 188 | 78 | 64 | 42 | 44 | 56 |
+| Projected | 204 | 187 | 76 | 64 | 40 | 42 | 58 |
+| Relative | 179 | 164 | 64 | 29 | 54 | 38 | 58 |
+| Projected + power-2 gap | 205 | 188 | 77 | 64 | 40 | 43 | 58 |
+| Q56 + power-2 gap | 207 | 189 | 79 | 64 | 41 | 44 | 58 |
+| Learned linear | 208 | 190 | 80 | 60 | 47 | 43 | 58 |
+| Learned interactions | 201 | 187 | 76 | 54 | 51 | 38 | 58 |
+
+The relative probe fired on 45 actor-first active reports. It changed 35 previously correct directions, all to errors. For example, in `q59-000`, “it was Esme who lent 8 letters to Ravi.” Q56 and the linear reader retained Esme as actor. The relative reader reversed the names. The linear score repaired 15 Q56 directions and harmed 13. It repaired 14 complete facts and harmed 12. Both differences were +0.78 points with paired 95% intervals of −3.13 to +4.69 from 20,000 whole-event draws. Omitting the query name pair during interaction fitting gave 200 directions and 186 facts. The observed gain cannot support a default change.
+
+**What did the lens add?** With projection, the native, gain-only and power-2 fusions produced identical captions on all 256 inputs. With Q56, the full lens beat the native fusion by one direction and the gain-only version by two. Its gain against Q56 was one direction and one fact, with intervals spanning zero. Adding the lensed gap to the learned interactions changed no choices. An [independent full-coordinate check](q59/direct.json) reproduced every projected fusion choice.
+
+**Return and feasibility.** The common Q56 return path used 137 additional keys. Of 171 distinct selected strings it returned 169 exactly and all 171 as the same frame. This preserved all 66 linear-reader fact errors. In conditional frame reasoning, the linear reader returned unknown on 82/128 reversals and supported on 94/128 voice changes. Both decoded frames were correct in only 72 and 81 of those cases, respectively. No generated text became verified.
+
+A [post-lock stress test](q59/bridge.json) applied the direction errors of the 16 affirmative cubes to the three report slots, rotating the available wordings. It held sites and policy evidence exact. Trusting Q56 signs excluded 17,730 of 602,496 possible claims, the linear score 13,536 and the relative reader 37,110. These are repeated synthetic combinations of the same errors. They measure sensitivity to trusting signs and do not estimate deployment rates.
+
+### Next Q59 experiment · Find and pay for the evidence
+
+1. **S0–S3.** Freeze disjoint people, verbs, free prose and construction families. Hide card positions, vary report count and add unlisted omissions. Retain a separate manifest completeness check. Charge retrieval, failed requests and verification from the first lookup.
+2. **S4–S9.** Learn which argument is in focus using paired actor and recipient controls. Compare the signed linear reference with an equivariant grammar model. Cross identical events with affirmation and negation. Test unseen negated passives, pronouns and unfamiliar names. Keep the candidate ceiling, matched native gain and sign-flip controls.
+3. **S10–S13.** Rank potential rule and scope citations by the expected reduction in remaining decision cost. Compare an imperfect locator to facts-first, the finite optimal policy and equal-budget low-gap review. Never discard a feasible assignment on a vector score. Test forged, quoted, stale, conflicting and missing rules.
+4. **S14–S15.** Deliver the claim with its compatible groupings, source spans, cost and unresolved alternatives. Replay after re-embedding and after removing each required citation. Require positive paired lower bounds on directions and complete facts against the frozen comparator, no loss of certified coverage at equal total cost and zero false exclusions on independent controls before any promotion.

@@ -1,5 +1,7 @@
-# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q58
+# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q59
 If GitHub fails to render the math, **[open the full equation PDF](SSM-Tectonic-recheck.pdf)**.\
+[Q59 · Joint evidence and signed grammar](#q59) · [Dataflow](DATAFLOW.md#q59) · [Pilot and replay](q59/README.md)
+
 [Projected readers · Local axes, gain and feedback](#projected-readers) · [DATAFLOW](DATAFLOW.md#projected-readers) · [Workflow](turn/README.md)
 
 [Powers and ratios · Scale, phase and directional evidence](#powers-and-ratios) · [DATAFLOW](DATAFLOW.md#powers-and-ratios) · [Replay](powers/README.md)
@@ -3765,7 +3767,7 @@ Changing only an occurrence rule leaves the vector system’s input unchanged. F
 
 [Data flow and outcomes](DATAFLOW.md#nexus-validation) · [Frozen design](nexus/PLAN.md) · [Replay](nexus/README.md)
 
-This unnumbered check uses 352 fresh reports in the Q56 vocabulary and a separate Q58 source panel. Q59 remains on hold. The field is the deterministic Q43 update. The tests establish statements about these lists and schedules. They do not calibrate a forecasting model or supply an independent semantic witness.
+This unnumbered check uses 352 fresh reports in the Q56 vocabulary and a separate Q58 source panel. Q59 was on hold during this experiment. The field is the deterministic Q43 update. The tests establish statements about these lists and schedules. They do not calibrate a forecasting model or supply an independent semantic witness.
 
 ### Direction and the effect of a prior
 
@@ -3915,7 +3917,7 @@ The [return experiment](nexus/delivery.json) preserved every selected frame but 
 
 [Dataflow and outcomes](DATAFLOW.md#powers-and-ratios) · [Workbook](../../ratios-of-ratios.xlsx) · [Offline replay](powers/README.md)
 
-This is an unnumbered check of the real and complex power discussions. Q59 stays paused. The common identity is a polar decomposition. With the principal square root,
+This is an unnumbered check of the real and complex power discussions. Q59 was on hold during this experiment. The common identity is a polar decomposition. With the principal square root,
 
 ```math
 r=\sqrt{2},\qquad \zeta=\sqrt{i}=\frac{1+i}{r}=e^{i\pi/4},
@@ -4077,7 +4079,7 @@ A correct round trip of the selected frame certifies stability under this return
 
 [Dataflow and findings](DATAFLOW.md#projected-readers) · [Executable workflow](turn/README.md) · [Predeclared comparison](turn/PLAN.md)
 
-Q59 remains paused. This study uses a swap-invariant local reference to center a signed measurement. A second experiment compares the reliability of that measurement with a matched relative clause. Both operate on a single observation.
+Q59 was on hold during this experiment. This study uses a swap-invariant local reference to center a signed measurement. A second experiment compares the reliability of that measurement with a matched relative clause. Both operate on a single observation.
 
 ### Remove the shared axis and retain the signed query
 
@@ -4210,3 +4212,139 @@ On the [256-report follow-up](turn/relative/results.json), the new contrast fire
 ### Scope of the comparisons
 
 The primary intervals use 20,000 stratified paired block resamples, seed 271230, drawing 32 events per wording half with replacement. The follow-up uses seed 271232 and 16 events per half. Eight reports from one event travel together. The original comparison required four positive lower bounds and no within-half losses. It failed. The targeted comparison cleared both bounds against projection but neither against Q56. Report those results separately. The relative probe was developed after examining the first panel and has no independent first-panel estimate.
+
+<a id="q59"></a>
+## Q59 · Joint event identity, minimum evidence and grammatical direction
+
+**Find the least costly evidence that fixes the answer to a specified question while keeping semantic direction signed.** Q58 established that facts can be individually correct while their grouping is impossible. Nexus separated geometry from dependence. Powers and the projected readers showed that a change of prior or phase can reverse a decision even when a geometric quantity is preserved. We therefore use different objects for the vector proposal, the joint logical answer and the cost of certifying it.
+
+[Dataflow and plan](DATAFLOW.md#q59) · [Replay](q59/README.md) · [Source examples](q59/joint.md) · [Before collection](q59/PLAN.md)
+
+### What must be preserved jointly?
+
+Let $`w`$ be a complete bundle of records, including the status of each rule. A feasible world $`z`$ assigns sites and occurrences to reports and satisfies all checked premises. Write $`\pi(z)`$ for the partition of mentions into occurrences and $`t_q(z)`$ for the truth bit of claim $`q`$. The downstream object is
+
+```math
+J_q(w)=\{(\pi(z),t_q(z)):z\in\Omega(w)\}.
+```
+
+An empty set denotes conflict. The truth projection is $`\{1\}`$ for support, $`\{0\}`$ for contradiction and $`\{0,1\}`$ for unknown. A singleton partition projection fixes the grouping. With several possible partitions, mentions coincide only if they share a block in every feasible partition. Test feasibility before making any universal claim.
+
+There are two distinct losses. For feasible bundles, taking each pair’s possible equality bits and recombining them under transitivity can enlarge the partition set. The [exhaustive pilot](q59/joint.json) found this in 156 of 11,664 bundles. Even exact separate projections can lose their dependence.
+
+```math
+J_q\subseteq P_q\times T_q,\qquad
+P_q=\{\pi:\exists t,\ (\pi,t)\in J_q\},\qquad
+T_q=\{t:\exists\pi,\ (\pi,t)\in J_q\}.
+```
+
+The inclusion was strict in 384 bundles. For example, the admissible pairs can be $`(011,0),(011,1),(012,1)`$. Here 011 groups the last two reports. Knowing that all three occurrences are distinct would settle the claim even though its unconditional status is unknown. A richer downstream question, such as the actual site, may require retaining more of the original worlds.
+
+### A minimum certificate and the cost of finding it
+
+Fix the target $`f`$ first. It can be the claim alone, the partition set, both projections or the coupled set $`J_q`$. Let $`\mathcal W`$ be the known finite catalogue of complete input bundles. A partial observation $`h`$ fixes only the paid slots. $`C(h)`$ is the nonempty set of compatible complete inputs. These are alternatives for unread **records**. The worlds in $`\Omega(w)`$ are alternatives for interpreting one complete input. Stop exactly when
+
+```math
+\left|\{f(w):w\in C(h)\}\right|=1.
+```
+
+A single certified output may contain several feasible groupings. A missing required slot with differing possible outputs demands deferral. An input outside the assumed catalogue also requires a separate failure path.
+
+For a specific complete input define $`D(w,v)=\{i:w_i\ne v_i\}`$. A set of slots certifies its answer precisely when it intersects every difference set against a different answer. Otherwise that rival remains possible. Conversely, intersecting every such set removes every rival answer.
+
+```math
+c_f^*(w)=
+\min_{S}\left\{\sum_{i\in S}c_i:
+S\cap D(w,v)\ne\varnothing\ \text{for every }v\text{ with }f(v)\ne f(w)\right\}.
+```
+
+This is a hindsight lower bound. For a reader that sees only $`h`$, the expected remaining cost is zero at a certified state. Otherwise the finite decision recursion is
+
+```math
+V_f(h)=\min_{i\ \text{unread}}
+\left[c_i+\sum_a \Pr(w_i=a\mid h)\,V_f(h\cup\{i=a\})\right].
+```
+
+For the uniform catalogue multiply by $`|C(h)|`$. Each branch then contributes its total remaining cost. Restrict to nonempty branches. For a unit-cost budget $`b`$, an independent recursion counts the maximum number of certified completions. Use $`K_b(h)=|C(h)|`$ at a certified state, zero at an uncertified state with no budget, and otherwise
+
+```math
+K_b(h)=\max_{i\ \text{unread}}\sum_a K_{b-1}(h\cup\{i=a\}).
+```
+
+The expected-cost policy reached the budget optimum at every tested budget in this catalogue. Those objectives need not coincide in general. For the coupled target the mean minimum was 4.1224, versus 5.0432 for adaptive discovery. At five reads $`K_5=7452`$ even though every bundle had some certificate of size five or less.
+
+For a free verified hint $`H`$ with values $`a`$, compare the initial optimum with the weighted optima restricted to the corresponding subcatalogues.
+
+```math
+\Delta(H)=V_f(\varnothing)-\sum_a \Pr(H=a)\,V_f(\varnothing\mid H=a).
+```
+
+The [independent subset calculation](q59/information.json) saved $`1593/11664`$ reads for three known direction bits and $`9540/11664`$ for the policy-slot permutation. The ratio is 5.99. The saving from a perfect locator bounds the gross benefit of an imperfect locator derived solely from that permutation, under the same acquisition model. Pay for finding and checking the hint before claiming a net benefit. A noisy guess may change search order. It cannot remove a feasible completion without a sound exclusion rule.
+
+### Which part of the Möbius lens changes direction?
+
+Let $`x,a,b,p`$ be the unit query, literal proposal, literal swap and fixed Q56 pole. Write $`d_a=1-x^\top a`$, $`d_b=1-x^\top b`$ and $`\delta=d_b-d_a`$, positive toward the proposal. For dilation $`k>0`$ each endpoint factor is positive.
+
+```math
+c_u=\frac{2k}{1+p^\top u+k^2(1-p^\top u)},\qquad
+d'_a=c_xc_a d_a,\qquad d'_b=c_xc_b d_b .
+```
+
+The transformed gap has an exact decomposition.
+
+```math
+\delta'=c_x\frac{c_a+c_b}{2}\,\delta
+          +c_x\frac{c_b-c_a}{2}(d_a+d_b).
+```
+
+Only the second term can reverse a nonzero literal-pair sign. For the [Powers cross-ratio](#powers-and-ratios), each endpoint occurs once on each side. On all 256 quadruples the maximum relative drift of the squared cross-ratio across the four powers was below $`2.4\times10^{-14}`$. Pair ranking lacks that cancellation.
+
+Let $`r`$ be the native median squared chord divided by the transformed median over the 36 pairs of original keys. Add $`r\delta'/2`$ to the unmodified projected gap. Compare the native addition $`\delta/2`$ and the first term alone scaled by $`r/2`$. Fuse directions only, then take the highest native cosine on the chosen side. This does not add any caption to the original nine.
+
+The [direct calculation](q59/direct.json) used full coordinates and a homogeneous lift followed by dehomogenization. It reproduced 256/256 fused captions, with maximum inverse-coordinate error below $`8.4\times10^{-17}`$. All three projected fusions selected identical captions. Starting at Q56 yielded 207, 206 and 205 correct directions for the full, native and gain-only additions, respectively. These small differences do not establish a reliable advantage.
+
+### Learning a grammar-dependent signed map
+
+For each of six matched wordings and one auxiliary relative clause, take a forward and reverse cosine $`a_j,b_j`$. Use seven signed differences and the two projected role terms $`U,V`$ from [the preceding reader](#projected-readers). Average each pair to produce an orientation-invariant context.
+
+```math
+s=(a_1-b_1,\ldots,a_7-b_7,U,V),\qquad
+e_j=(a_j+b_j)/2.
+```
+
+The linear model uses $`s`$ alone. The interaction model also uses products of every signed channel with each centered context component. An additional ablation appends $`r\delta'`$ to the signed inputs. Fit the mean and per-column root mean square only on training examples. For diagonal RMS matrix $`D`$,
+
+```math
+\phi(s,e)=D^{-1}
+\begin{bmatrix}s\\s\otimes(e-\bar e)\end{bmatrix},
+\qquad m(s,e)=\beta^\top\phi(s,e).
+```
+
+```math
+\widehat\beta=\arg\min_\beta
+\left[\frac1n\sum_i(y_i-\beta^\top\phi_i)^2+0.1\|\beta\|_2^2\right].
+```
+
+The target is +1 when the first proposal has the correct actor and −1 for the reverse. With no intercept or even-only term, $`m(-s,e)=-m(s,e)`$. This guarantees equivariance under an exchange of the evidence channels. Rewriting a real sentence can change both $`s`$ and $`e`$. Equivariance in score space alone cannot ensure grammatical generalization.
+
+After freezing decisions, orient scores toward the alphabetically earlier actor. For the two opposite true roles at fixed voice and actor position use $`B=(m_++m_-)/2`$ and $`S=(m_+-m_-)/2`$. The two signs are correct exactly when $`S>|B|`$. The [signed audit](q59/transport.json) separates the two ways a pair can fail.
+
+| Reader | Nonpositive S | Positive S overwhelmed by bias | Both correct /128 | Role energy | Pure role energy | Truth cosine |
+|---|---:|---:|---:|---:|---:|---:|
+| Q56 | 6 | 44 | 78 | 57.25% | 41.94% | 0.629 |
+| Projected | 6 | 46 | 76 | 63.44% | 46.43% | 0.662 |
+| Projected fusion | 7 | 44 | 77 | 64.80% | 46.84% | 0.664 |
+| Learned linear | 7 | 41 | 80 | 68.88% | 47.47% | 0.653 |
+| Learned interactions | 12 | 40 | 76 | 74.93% | 43.84% | 0.609 |
+
+The role share includes interactions with voice and position. It can rise while signed alignment falls. Negating alternate whole blocks left the linear model’s spectral powers unchanged and reduced its correct directions from 208 to 130. This is a controlled sign intervention. The 32 opposite-role blocks are evaluation instruments only.
+
+### Five diagnostics to keep separate
+
+1. **Semantic direction.** Score the actor and recipient, both signs per swap and the entire frame separately. The linear reader got 208 directions and 190 facts, with 80 complete directional pairs. It returned all 66 incorrect facts unchanged through the common Q56 receiver.
+2. **Geometric concentration.** For the eight unit keys on the proposal side, $`\rho=\|\sum_j u_j/8\|`$. Power 2 lowered mean $`\rho`$ from 0.9762 to 0.9519, yet increased mean winning posterior mass from 0.833 to 0.933 under balanced direction priors. Matching chord scale brought the mass back to 0.833.
+3. **Evidence independence.** Let $`E_j`$ indicate reader error and subtract the mean in each actor, mention-order and voice cell to obtain residuals $`R_j`$. The pooled diagnostic is $`\|\sum_j R_j\|^2/\sum_j\|R_j\|^2`$ when the denominator is positive. The original three readers gave 1.63 and 23 shared errors against 7.56 under fitted independence. A ratio near one would only show small aggregate cross-covariance. Reversing one randomly selected vote with probability ½ lowered expected correct majorities from 196 to 187.67.
+4. **Semantic velocity.** With $`L`$ the reverse log odds, take $`y=+1`$ for a true reverse and $`-1`$ otherwise. The signed velocity along a precision interval is $`y(L_{j+1}-L_j)/(\beta_{j+1}-\beta_j)`$. On the native seven-step path with equal direction mass, 1,204 of 1,792 increments were adverse while the posterior mean norm always grew. The signed phase control, gain sweep and fourteen-step prior path are separate interventions.
+5. **Logical feasibility.** Only checked premises restrict $`\Omega(w)`$. Reversing the first trusted report changed 4,008 claim answers and 10,512 sets of partitions. In the [direction-only stress test](q59/bridge.json), transferring errors from real affirmative grammar blocks into otherwise exact catalogues also caused false exclusions. Treat directional scores as priorities for checking evidence.
+
+The next test must price discovery before the index exists. Estimate the value of each read from compatible completions, retain the joint answer and its source citations, and test proposals against matched acquisition budgets. The [stage plan](DATAFLOW.md#q59) separates this next experiment from the finite calculations above.

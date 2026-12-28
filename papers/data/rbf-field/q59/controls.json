@@ -490,6 +490,18 @@
       }
     }
   },
+  "polarity": {
+    "affirmative": {
+      "available": 127,
+      "fact_linear": 109,
+      "fact_q56": 108
+    },
+    "negated": {
+      "available": 111,
+      "fact_linear": 81,
+      "fact_q56": 80
+    }
+  },
   "prior_and_phase": {
     "corrected": {
       "at_eight": 196,

@@ -133,7 +133,10 @@ def extract():
 rows, files = extract()
 N = len(rows)
 has_nexus = any(d["nexus_line"] is not None for d in files.values())
-coverage = "Q1–Q58" + ("  ·  Nexus validation" if has_nexus else "")
+has_q59 = any(r["title"].startswith("Q59 ") for r in rows)
+coverage = "Q1–Q59" if has_q59 else "Q1–Q58"
+if has_nexus:
+    coverage += "  ·  Nexus validation"
 has_powers = any(r["title"].startswith("Powers and ratios") for r in rows)
 if has_powers:
     coverage += "  ·  Powers and ratios"
@@ -328,6 +331,8 @@ if has_powers:
     jump.append(("Powers", "Scale, phase and directional evidence"))
 if has_projection:
     jump.append(("Projected", "Local axes and relative clauses"))
+if has_q59:
+    jump.append(("Q59", "Joint evidence and signed grammar"))
 y = 290
 for tag, label in jump:
     i = next(
@@ -346,13 +351,13 @@ for tag, label in jump:
     if i is None:
         continue
     if tag == jump[-1][0]:
-        rect(36, y - 16, 540, 24, PALE)
+        rect(36, y - 14 if has_q59 else y - 16, 540, 20 if has_q59 else 24, PALE)
     text(46, y, tag, 10.1, "bold", TEAL)
     text(158, y, label, 10.5, "plex", NAVY)
     text(565, y, f"p. {positions[i]}", 9, "mono", TEAL, True)
     line(y + 8)
-    links.append((1, (36, y - 16, 576, y + 8), positions[i]))
-    y += 22 if has_projection else 24
+    links.append((1, (36, y - 12 if has_q59 else y - 16, 576, y + 8), positions[i]))
+    y += 20 if has_q59 else 22 if has_projection else 24
 text(36, 527, "How to use this copy", 15, "bold", NAVY)
 for i, s in enumerate(
     [
@@ -462,7 +467,7 @@ preview.update(
     positions[i]
     for i, r in enumerate(rows)
     if "nexus" in r["title"].lower()
-    or r["title"].startswith(("Powers and ratios", "Projected readers"))
+    or r["title"].startswith(("Powers and ratios", "Projected readers", "Q59 "))
 )
 for number in preview:
     doc[number - 1].get_pixmap().save(f"page{number}.png")
