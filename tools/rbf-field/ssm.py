@@ -1,4 +1,4 @@
-"""SSM Q60. Preserve source bytes or propose unverified text from bare vectors.
+"""SSM Q61. Preserve source bytes or propose unverified events and captions.
 
 Examples (use --help after a command for its arguments)
   python ssm.py pack source.txt out.ssm --embedding source.f32
@@ -6,6 +6,7 @@ Examples (use --help after a command for its arguments)
   python ssm.py decode source.f32 --weights .
   python ssm.py decode source.f32 --weights . --cache cache.json --selector q56
   python ssm.py decode source.f32 --weights . --cache cache.json --selector cosine
+  python ssm.py events report.txt --weights . --cache cache.json
   python ssm.py judge passage.f32 claim.f32 --weights . --cache cache.json
   python ssm.py write pair.json record.sse --cache cache.json
   python ssm.py read record.sse --weights . --strict
@@ -26,6 +27,8 @@ Use --selector relative to add two relative-clause probes after projection.
 Use --selector linear59 or focus with q59-focus.npz and the same extra probes.
 Use --selector joint60 for the Q60 model trained on 1,536 reference reports.
 It requires q60.npz and the original Q56 feedback keys.
+Use events to propose up to two transfers from source text. Each predicted
+span needs its carrier and Q55b feedback keys. Q56 selection is mandatory.
 Use discover for a closed Q59 inventory. The caller must authenticate the manifest.
 For check-transfer provide premise and claim strings, optionally two captions,
 in one JSON object. Only the matched transfer grammar is supported.
@@ -320,6 +323,26 @@ def main(argv=None):
         "--compact", action="store_true", help="Keep source text and quantize vectors"
     )
     _source(write, True, "Send passage, claim and windows to Cloudflare for embedding")
+    extract = modes.add_parser(
+        "events",
+        allow_abbrev=False,
+        help="Propose up to two unverified transfers from source text",
+        description="Learned Q61 spans and per-span Q56 selection. Offsets are half-open character intervals in the original UTF-8 report.",
+    )
+    extract.add_argument(
+        "report", type=Path, help="UTF-8 report, up to 4096 characters"
+    )
+    extract.add_argument(
+        "--weights",
+        type=Path,
+        required=True,
+        help="Q55b model directory with Q56 direction.npz",
+    )
+    _source(
+        extract,
+        True,
+        "Send wrapped source spans and generated captions to Cloudflare for embedding",
+    )
     for name, desc in [
         (
             "decode",
@@ -415,6 +438,22 @@ def main(argv=None):
         )
         if a.mode == "write":
             _write_pair(a, embeddings)
+            return 0
+        if a.mode == "events":
+            from q55b_generate import Generator
+            from q61_boundary import fit
+            from q61_events import decode_events
+
+            with a.report.open("r", encoding="utf-8", newline="") as report:
+                text = report.read(4097)
+            result = decode_events(
+                text,
+                fit(),
+                Generator(a.weights),
+                embeddings,
+                _selector("q56", a.weights),
+            )
+            print(json.dumps(result, ensure_ascii=False, allow_nan=False))
             return 0
         if embeddings is None and a.selector != "auto":
             raise ValueError("--selector needs --cache or --cloudflare")
