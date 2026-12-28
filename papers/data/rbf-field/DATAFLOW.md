@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[Install and verify the SSM model weights](weights/README.md)
+
 [Q64b · Which action was negated?](#q64b) · [Math](MATH.md#q64b) · [Replay](q64b/README.md)
 
 [Q64 · Integrated reader on fresh prose](#q64) · [Math](MATH.md#q64) · [Replay](q64/README.md)

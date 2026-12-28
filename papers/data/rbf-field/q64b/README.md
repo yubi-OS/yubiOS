@@ -16,7 +16,7 @@ printf '%s  %s\n' 'd4493f38e78e21a8c725f82a11b24ba0d595b6776ab3ce62e1d35fe6828cc
   cp -n "$checkpoint" "${weights:?Set weights to the Q63 weights directory}/q64b-sign.json"
 ```
 
-Pass that directory to [the SSM CLI](../../../../tools/rbf-field/ssm.py) with `--weights "$weights" --selector q64b`. The reader checks the file against the original receipt. The raw observations and other model weights remain in the separate replay kit.
+Pass that directory to [the SSM CLI](../../../../tools/rbf-field/ssm.py) with `--weights "$weights" --selector q64b`. The reader checks the file against the original receipt. The [public weight installer](../weights/README.md) now supplies the remaining checkpoints. Use its `--replay-layout` option for the frozen numerical replay. The raw observations and feedback cache stay private.
 
 ## Reproduce
 
