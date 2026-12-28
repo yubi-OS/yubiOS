@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[Projected readers · Direction and relative clauses](#projected-readers) · [MATH](MATH.md#projected-readers) · [SSM workflow](turn/README.md)
+
 [Powers and ratios · Selector and workbook tests](#powers-and-ratios) · [MATH](MATH.md#powers-and-ratios) · [Replay](powers/README.md)
 
 [Nexus validation · Fresh reversal and reader tests](#nexus-validation) · [MATH](MATH.md#nexus-validation) · [Replay](nexus/README.md)
@@ -2786,3 +2788,91 @@ The [return and spectral measurements](powers/results.json) give a second warnin
 In the separate source test, 24 scenarios crossed four rule conditions, two evidence conditions and 1, 4, 8, 12 or 24 copies of the forward line. All 1,920 judgments and certificate replays passed. Reordering changed none of 1,680 checked judgments. Fact citations grew from 576 to 9,408 between the endpoint counts. Withholding a required citation caused 960/960 deferrals. Removing the rule before indexing turned 120 contradictions into unknowns and 120 inconsistent cases into support for the reverse. These are dependent controlled cases.
 
 Keep signed scores, class multiplicities and source citations available for separate checks. Use half-steps to locate sensitivity and phase to diagnose role loss. Retain the existing reader and verified source path. The experiment gives no basis for a new deployment prior, a universal grammatical rotation or a change to Q58’s proof requirements.
+
+<a id="projected-readers"></a>
+## Projected readers · Direction, grammar and the return path
+
+**The clearest gain came from recognizing a specific grammatical construction.** On a second fresh panel, two extra probes raised recipient-first active directions from 51/64 with projection to 60/64 and left all 192 control choices unchanged. Q56 remains the default. Both new readers are opt-in and Q59 remains paused.
+
+[Workflow and offline example](turn/README.md) · [Mathematics](MATH.md#projected-readers) · [Primary plan](turn/PLAN.md) · [Follow-up plan](turn/relative/PLAN.md)
+
+### How a single observation travels
+
+| Stage | Change or test |
+|---|---|
+| S0–S1 · Input | One 1,024-coordinate Cloudflare BGE-M3 CLS vector enters inference. SSM1 restored all 512 primary and 256 follow-up source records exactly. The source text, event labels, opposite report and other group members are unavailable to selection. |
+| S2–S6 · Geometry | Keep the frozen Q56 voice estimate and axes. Form the mean of six generated wording pairs and project its direction out of the unit query for role scoring only. Keep the original cosines. Work in the full ambient space. The prior PCA chart, prefix gate, Möbius lens and curve defaults are unchanged. |
+| S7–S8 · Alternatives and controls | Each Q55b event has nine options. Five extra role swaps complete the six pairs. Two more probes test a relative clause. They can choose a side. Only an original option can be delivered. Count harms, misses and returned errors. |
+| S9 · Signed evidence | Rotate the main and voice contributions while holding their squared norm fixed. Inspect grammar cubes after sealing decisions. Separate shared bias, role separation and interactions. |
+| S10–S11 · Classes and feedback | Sweep the mass of the reverse relative to each of eight initial-order captions. Vary feedback strength, terminal precision and multiplicity. The optional readers keep the static candidate comparison. |
+| S12 · Verdict | Compare independently selected endpoints through the existing event ledger. Preserve the source requirement for verification and the conservative similarity gate. |
+| S13–S14 · Selection | `--selector projected` changes the signed role score. `--selector relative` can replace its directional decision with a stronger matched construction. The highest original cosine on that side decides the caption, including possible changes of verb or polarity. |
+| S15 → S12 · Return | Re-embed the union of selected captions and regenerate with the same Q56 receiver for the planned comparisons. Separately rerun both new readers on those same returns. |
+
+### First panel · Does removing a common component help?
+
+On the earlier Powers and Nexus reports, projection with the original cosine gap gave 495/512 and 319/352 directions against Q56’s 478 and 314. These data informed the choice of estimator. The [new panel](turn/audit.json) had zero overlaps against 75,422 historical texts and 15,524 event signatures. It crossed 64 new events with both roles, voices and actor positions. Half used the earlier syntax. The rest included double objects, recipient relatives and embedded passives. People and vocabulary recur. The two halves match predicate, item and quantity marginals but use different participant pairs.
+
+All 4,608 original entries were frozen before feedback. Their 1,336 distinct wordings required 152 additional distinct mirror keys across the batch. All 512 reports had both participants available. Only 474 lists contained the complete target. All 512 calls used projection without fallback. A [separate full-coordinate calculation](turn/direct.json) reproduced each choice.
+
+| Reader | Direction /512 | Fact /512 | Both directions /256 | Both facts /256 | All eight facts /64 |
+|---|---:|---:|---:|---:|---:|
+| Previous six-pair reader | 433 | 379 | 182 | 151 | 15 |
+| Q56 | 437 | 384 | 183 | 153 | 18 |
+| Projected | 441 | 388 | 189 | 159 | 19 |
+
+“Both” means success on opposite roles with voice and actor position held fixed. The [primary comparisons](turn/results.json) used 20,000 paired resamples of whole event blocks within each half. The predeclared promotion rule required positive lower bounds on all four comparisons and no point loss within either half.
+
+| Projected minus baseline | Repairs | Harms | Change, percentage points | Paired 95% interval |
+|---|---:|---:|---:|---:|
+| Six-pair direction | 19 | 11 | +1.56 | [−0.20, +3.32] |
+| Six-pair fact | 17 | 8 | +1.76 | [0.00, +3.52] |
+| Q56 direction | 15 | 11 | +0.78 | [−0.98, +2.54] |
+| Q56 fact | 12 | 8 | +0.78 | [−0.78, +2.34] |
+
+Projection tied Q56 on the original wording at 240 directions and 205 facts out of 256. On changed wording it reached 201 and 183 versus 197 and 179. None of the four intervals cleared the promotion rule. Recipient-first active relatives were especially difficult. Projection got 29/64 correct, versus 59/64 for recipient-first active wording in the first half. This comparison is descriptive because the events differ.
+
+**Controls.** Centers built from one, two, four and six matched pairs gave 439, 443, 442 and 441 directions. The one-pair center needed no new keys. Using only the forward wordings fell to 368. Direct subtraction gave 442, as did retaining the old matched cosine term with projection. Dropping the voice interaction gave 444. These small differences are exploratory. The frozen projection remains the comparison point.
+
+### Feedback, gain and phase
+
+The [crossing study](turn/field.json) located the prior ratio at which the two directions have equal terminal mass. On the previous 512 Powers reports the median was 2.839 at precision 128. Only 208/512 crossings fell within one eighth of a bit of √8. On the new 512 it was 2.841, with 5th and 95th percentiles of 1.881 and 3.551.
+
+| Controlled change on the earlier Powers reports | Median crossing ratio |
+|---|---:|
+| Terminal precision 64 / 128 / 256 | 3.900 / 2.839 / 2.085 |
+| Feedback gain 0 / ¼ / ½ / 1 at 128 | 5.290 / 4.154 / 3.477 / 2.839 |
+| Seven / fourteen / twenty-eight steps at 128 | 2.919 / 2.839 / 2.777 |
+| Reversed fourteen increments | 2.848 |
+| Six original wordings against one reverse | 2.801 |
+| Eight copies of a single wording against one reverse | 8.019 |
+| Six matched wordings per side | 1.007 |
+
+With equal inputs, changing the list composition can move the threshold several times over. On the new panel, varying the prior ratio from 1 to 8 changed 333, 504 and 512 decisions as feedback gain went from 0 to ½ to 1. Applying the projected signed margin **after** the field reduced those counts to 41, 48 and 75. At full feedback it got 437 directions at ratio 1 and 422 at 8. With matched six-per-side mass, static and full feedback gave 403 and 265 directions unaided, or 444 and 443 with the correction. Stability and accuracy need separate checks.
+
+Holding the signed head’s two-channel norm fixed, eighth-turn rotations from 0° through 315° gave 441, 443, 404, 229, 84, 78, 139 and 349 correct directions. Scaling its gain by ½, 1/√2, 1, √2 and 2 gave 437, 439, 441, 442 and 442. Reversing the head changed decisions far more than rescaling it. The angles are interventions on scores, not inferred physical rotations of language.
+
+### Second panel · Can the reader recognize a recipient-first clause?
+
+The [development probe](turn/transport.json) used the first 512 reports after their planned comparison. It raised the 29/64 result to 59/64. A separate [challenge](turn/relative/audit.json) then held out 32 new event signatures, with no overlap against 77,714 texts or 15,758 historical signatures. Each half has 32 recipient-first active examples and 96 control reports. One uses “it was … to whom” and the other “is the person to whom”. The probe uses “was the one to whom” with no time phrase. None equaled a source string.
+
+The 2,304 entries gave 678 original strings, 78 additional mirror keys and 80 relative probes after reuse. The complete target was available on 248/256 lists. The [distance cross-check](turn/relative/direct.json) reproduced all 256 gate decisions.
+
+| Reader | Target directions /64 | Control directions /192 | All directions /256 | Facts /256 | Both facts /128 |
+|---|---:|---:|---:|---:|---:|
+| Previous six-pair reader | 48 | 181 | 229 | 215 | 92 |
+| Q56 | 50 | 182 | 232 | 218 | 95 |
+| Projected | 51 | 180 | 231 | 215 | 93 |
+| Relative | 60 | 180 | 240 | 223 | 100 |
+
+The gate fired on 59/64 target rows and 0/192 controls. It changed 15 choices from projection, repairing 12 directions and harming three. Whole facts had 11 repairs and three harms. Direction rose from 24 to 28 out of 32 on clefts and from 27 to 32 on person-relatives.
+
+The [paired differences](turn/relative/results.json) versus projection were +3.52 points [0.78, 6.25] for direction and +3.13 [0.39, 5.86] for facts. Against Q56 the differences were +3.13 [−1.17, 7.42] and +1.95 [−1.95, 5.86]. Q56 got two more directions and two more facts on the 192 controls than either new reader. This panel intentionally overrepresents a known weakness. Keep the grammar probe optional and the two panels separate.
+
+### Conditional judgments and return errors
+
+On the [first panel](turn/workflow.json), Q56 and projection both recognized 183/256 same-event voice changes as support. Correct unknowns on role reversal increased from 189 to 196. In 37 of those 196 cases, one or both selected frames were wrong. Negating the decoded voice partner as a separate frame-level control yielded 183/256 contradictions for both readers. This was a constructed intervention. No actual two-vector comparison met the conservative gate for both endpoints. On the second panel the relative reader recognized 113/128 reversals as unknown and 104/128 voice changes as support. A reversed transfer can coexist with the original in the absence of an applicable exclusion rule.
+
+Across the [first](turn/transport.json) and [second](turn/relative/transport.json) caption inventories, Q56 preserved 308/308 and 171/172 selected frames. In case `relative-200`, all readers chose “Aria showed June nine coins.” On return that string was missing from the nine original options. The best opposite caption scored 0.9800 and the correct-side candidate scored 0.9615. Q56 reversed the names. Both new receivers retained all 308 and 172 selected frames, including wrong ones. They recovered 300 and 166 exact strings respectively. All 14 unanchored inputs appeared among the generated mirrors. This is a constrained readback check. For exact text, keep the lossless source record.
+
+Use the [offline CLI example](turn/README.md) to inspect the new paths. Before changing a default, test less predictable prose, unfamiliar participants, role-swapped hard negatives and cases with no matching generated mirror.

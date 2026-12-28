@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q58
 If GitHub fails to render the math, **[open the full equation PDF](SSM-Tectonic-recheck.pdf)**.\
+[Projected readers · Local axes, gain and feedback](#projected-readers) · [DATAFLOW](DATAFLOW.md#projected-readers) · [Workflow](turn/README.md)
+
 [Powers and ratios · Scale, phase and directional evidence](#powers-and-ratios) · [DATAFLOW](DATAFLOW.md#powers-and-ratios) · [Replay](powers/README.md)
 
 [Nexus validation · Five measurements](#nexus-validation) · [DATAFLOW](DATAFLOW.md#nexus-validation) · [Replay](nexus/README.md)
@@ -4069,3 +4071,142 @@ Both change sign on exchanging the two sets. Only G cancels precision exactly fo
 At precision 128 the [native calculation](powers/results.json) reproduced G to within $`1.74\times10^{-18}`$. The primary reader replaced the Q56 best-of-eight minus singleton term by G and kept the same signed offset $`+o,-o`$ on opposite sides, giving $`G+2o`$. Independent full-coordinate scoring agreed within $`1.49\times10^{-15}`$. G and H alone gave 415 and 433 correct directions. Adding the correction gave 471 and 472 against 478 for Q56. The [predeclared comparison](powers/PLAN.md) was G with the correction. The H comparison is exploratory.
 
 A correct round trip of the selected frame certifies stability under this return path. It does not certify agreement with the source. All 71 baseline and 78 primary fact errors persisted. Likewise, [repeating a cited premise](powers/logic.json) alters multiplicity without supplying a missing constraint. Keep scale, signed evidence, candidate mass and logical support separate.
+
+<a id="projected-readers"></a>
+## Projected readers · Local axes, gain and feedback
+
+[Dataflow and findings](DATAFLOW.md#projected-readers) · [Executable workflow](turn/README.md) · [Predeclared comparison](turn/PLAN.md)
+
+Q59 remains paused. This study uses a swap-invariant local reference to center a signed measurement. A second experiment compares the reliability of that measurement with a matched relative clause. Both operate on a single observation.
+
+### Remove the shared axis and retain the signed query
+
+Let $`x`$ be the unit observation. Six generated wordings of the first proposed event give unit keys $`u_j`$. Literal swaps give $`v_j`$. The pair mean is even under the exchange and the half-difference is odd. For unit inputs these two vectors are orthogonal.
+
+```math
+m_j=\frac{u_j+v_j}{2},\qquad d_j=\frac{u_j-v_j}{2},
+\qquad m_j^\top d_j=0,\qquad M=\frac16\sum_{j=1}^6 m_j .
+```
+
+Individual orthogonality does not imply that every difference is orthogonal to the pooled mean. Remove only the component along M. Compute the projection as a dot product and scaled subtraction in 1,024 dimensions.
+
+```math
+P_M=\frac{MM^\top}{M^\top M},\qquad
+z=(I-P_M)x,\qquad M^\top z=0.
+```
+
+This is a tangent vector at $`M/\lVert M\rVert`$ on the unit sphere. It is generally shorter than x. Renormalizing would change the gain. The shared direction is estimated from this event’s own proposals. It can include useful signal. Projection is an empirical choice, with subtraction and fewer pairs tested separately.
+
+Let $`\mu`$ denote the frozen Q56 mean. Keep its original query voice estimate $`h=(x-\mu)^\top w+b`$. For the first proposed actor and recipient let $`a_0,a_1`$ be the corresponding column differences of the two fitted role matrices. Set
+
+```math
+U=0.05\,z^\top a_0,\qquad V=0.05\,h\,z^\top a_1,
+\qquad T=U+V .
+```
+
+Write $`C_+,C_-`$ for the sets of original candidate vectors on the first and opposite sides. The frozen list has eight entries and one entry respectively. With the original cosine gap g,
+
+```math
+g=\max_{c\in C_+} x^\top c-\max_{c\in C_-}x^\top c,
+\qquad m_{\rm proj}=g+T.
+```
+
+Each original candidate receives half T with its side’s sign. Swapping the labels of the two participants negates the role axes and preserves the center. Re-embedding a reversed statement can also change x, h and the generated inventory. Test both directions explicitly. Q56 uses $`x-\mu`$ in the role term. The earlier six-pair reader also replaces g by the mean matched gap G. The [controls](turn/results.json) separate the effect of the center from the effect of changing g.
+
+The selector keeps Q56 when $`M^\top M\le 10^{-12}`$ or the absolute directional margin is at most $`10^{-12}`$. It also keeps Q56 for non-events and original cosine matches at least 0.9995. These numerical safeguards give no proof that a high-scoring generated fact is true.
+
+### What improved on the first 512 reports?
+
+After decisions were sealed, orient each gap toward the alphabetically earlier participant. For the two true role orders at fixed voice and position, write
+
+```math
+B=\frac{m_++m_-}{2},\qquad S=\frac{m_+-m_-}{2},
+\qquad m_+>0>m_-\ \Longleftrightarrow\ S>\lvert B\rvert .
+```
+
+The strict test counts only two signed successes. The reader never sees the opposite observation during inference.
+
+| Reader | Mean absolute B | Mean S | Nonpositive S | Positive S overwhelmed by bias | Complete /256 |
+|---|---:|---:|---:|---:|---:|
+| Q56 | 0.02821 | 0.04601 | 18 | 55 | 183 |
+| Six-pair | 0.02646 | 0.04223 | 17 | 57 | 182 |
+| Projected | 0.02613 | 0.04606 | 17 | 50 | 189 |
+
+Relative to Q56, mean absolute bias fell about 7.4% with nearly unchanged mean separation. The six-pair reader’s reduced mean separation helps explain why lower bias alone failed. Relative to that reader, projection retained larger signed separation and recovered seven more complete pairs. This decomposition is retrospective.
+
+### Phase and scale can be controlled separately
+
+Represent the two signed contributions as $`Z=U+iV`$. An intervention with scalar gain $`\lambda`$ and angle $`\theta`$ gives
+
+```math
+m(\lambda,\theta)=g+\lambda\big[(U+V)\cos\theta+(U-V)\sin\theta\big].
+```
+
+Rotating Z at fixed gain preserves $`U^2+V^2`$ but changes the linear readout. At $`\pi/4`$ the correction becomes $`\sqrt2\,U`$. At $`\pi`$ it becomes $`-T`$. This explains why the first eighth-turn and removing the voice contribution are related controls. They differ by a gain factor. The [measured direction counts](turn/results.json) were 441 at zero, 443 after one eighth-turn, 444 without voice at unit gain and 84 after a half-turn. Changing gain by a factor of four at zero angle moved the count from 437 to 442.
+
+For each of the 64 diagnostic cubes, compare the role-containing Walsh energy with the signed score’s alignment to truth. Projection increased the pooled role-containing share from 68.50% to 72.56% and the pure role share from 54.85% to 58.12% relative to Q56. Truth cosine rose from 0.713 to 0.735. Negating alternate complete projected blocks preserved their powers and reduced the hit count to 263. These are controlled score transformations. The complex coordinate labels two head contributions, not an intrinsic phase of the original text.
+
+### Why the prior crossover moves
+
+For one reverse key b and n first-order keys $`a_i`$, let F be prior mass per reverse caption divided by mass per first-order caption. In the original case $`n=8`$. At the current precision let $`p`$ be reverse probability, $`w_i`$ the conditional softmax weights within the first side, $`a=\sum_i w_i a_i`$, and $`L`$ the reverse log odds. An increment h advances the unnormalized field state by
+
+```math
+h u,\qquad u=(1-\gamma)x+\gamma\big[(1-p)a+p b\big].
+```
+
+Here $`\gamma=0`$ gives repeated source evidence, equivalent to the static terminal score. At $`\gamma=1`$ the previous distribution supplies the entire update. The prior enters once in the initial logits. Writing $`w'`$ for the updated conditional weights, the exact step is
+
+```math
+\Delta L=h\,u^\top(b-a)-D_{\rm KL}(w\Vert w').
+```
+
+Indeed the change in the first side’s log partition is $`h\,u^\top a+D_{\rm KL}(w\Vert w')`$, obtained by averaging the log ratio of the two conditional softmax vectors under w. For unit keys at full feedback this gives
+
+```math
+\Delta L=
+\frac h2(1-\lVert a\rVert^2)
++h\left(p-\frac12\right)\lVert b-a\rVert^2
+-D_{\rm KL}(w\Vert w').
+```
+
+The first term measures within-side spread. The second measures reinforcement of the current mass difference. The last corrects for redistribution among the first-side wordings. A singleton has no within-side spread. This asymmetry can increase its log odds even while it has less than half the mass.
+
+Let $`F_*`$ denote a terminal tie and let $`L_0=\log(F/n)+\delta_0`$ with $`\delta_0`$ the initial reverse logit minus the log mean exponential first-side logit. Along that tie trajectory,
+
+```math
+\log(n/F_*)=\delta_0+\sum_j \Delta L_j .
+```
+
+On the earlier Powers panel, dividing by the natural logarithm of two gave the mean bit contributions below. Each row has its own tie before averaging.
+
+| Initial | Spread | Reinforcement | Redistribution | Mean total |
+|---:|---:|---:|---:|---:|
+| +0.028 | +2.100 | −0.461 | −0.149 | 1.518 |
+
+[Across all 864 earlier reports](turn/field.json), reverse probability was below one half at each preterminal step of the original full-feedback tie trajectory. The maximum absolute decomposition residual was below $`6.35\times10^{-13}`$ in natural units. Terminal log odds increased on a 97-point grid from 1 through 8 with a minimum sampled derivative of 1.138 with respect to log F, rounded. Bisection locates the observed crossings. These finite checks provide no general uniqueness theorem.
+
+Replicating every first-side key k times with unchanged per-copy mass multiplies the total first-side weight by k at any common state. Multiplying F by k restores the same aggregate weights at every step, so the corresponding crossing becomes $`k F_*`$. Splitting each original mass among the copies preserves the old crossing. Doubling the list shifted the tie by one bit with terminal log-odds residual under $`2.79\times10^{-13}`$. The earlier proximity to $`\sqrt8`$ depends on geometry, precision and feedback.
+
+In a separate control the projected score was applied once **after** the trajectory, with the forward sign convention $`T-L_{\rm final}/128`$. Moving F from 1 to 8 switched 75/512 full-feedback decisions, down from 512/512 without the signed correction. The correction does not alter the preceding trajectory. It cannot guarantee a correct sign.
+
+### A conditional relative-clause measurement
+
+The second study adds two matched keys from the same proposed frame and its role reversal. Let $`r_+,r_-`$ be their cosines and let c be the maximum over the earlier fourteen keys. After the projection safeguards, use
+
+```math
+m_{\rm rel}=
+\begin{cases}
+r_+-r_- & \max(r_+,r_-)>c+\epsilon,\quad
+\lvert r_+-r_-\rvert>\epsilon,\\
+m_{\rm proj} & \text{otherwise},
+\end{cases}
+\qquad \epsilon=10^{-12}.
+```
+
+A common criterion controls access to the new contrast. The signed difference selects direction. The final caption must still come from the original nine. Neither a grammatical tag nor the source words are supplied at inference.
+
+On the [256-report follow-up](turn/relative/results.json), the new contrast fired 59 times, changed 15 choices and improved nine net directions and eight net facts over projection. No control choice changed. The [unchanged receiver](turn/relative/transport.json) kept 222 of the 223 correct facts. The projected and relative receivers kept all 223, and also retained every wrong frame.
+
+### Scope of the comparisons
+
+The primary intervals use 20,000 stratified paired block resamples, seed 271230, drawing 32 events per wording half with replacement. The follow-up uses seed 271232 and 16 events per half. Eight reports from one event travel together. The original comparison required four positive lower bounds and no within-half losses. It failed. The targeted comparison cleared both bounds against projection but neither against Q56. Report those results separately. The relative probe was developed after examining the first panel and has no independent first-panel estimate.

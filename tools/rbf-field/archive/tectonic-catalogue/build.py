@@ -137,6 +137,9 @@ coverage = "Q1–Q58" + ("  ·  Nexus validation" if has_nexus else "")
 has_powers = any(r["title"].startswith("Powers and ratios") for r in rows)
 if has_powers:
     coverage += "  ·  Powers and ratios"
+has_projection = any(r["title"].startswith("Projected readers") for r in rows)
+if has_projection:
+    coverage += "  ·  Projected readers"
 Path("inventory.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n")
 with Path("Expressions.tex").open("w") as out:
     out.write(r"""\documentclass[12pt]{article}
@@ -323,6 +326,8 @@ if has_nexus:
     jump.append(("Nexus", "Independent validation"))
 if has_powers:
     jump.append(("Powers", "Scale, phase and directional evidence"))
+if has_projection:
+    jump.append(("Projected", "Local axes and relative clauses"))
 y = 290
 for tag, label in jump:
     i = next(
@@ -347,7 +352,7 @@ for tag, label in jump:
     text(565, y, f"p. {positions[i]}", 9, "mono", TEAL, True)
     line(y + 8)
     links.append((1, (36, y - 16, 576, y + 8), positions[i]))
-    y += 24
+    y += 22 if has_projection else 24
 text(36, 527, "How to use this copy", 15, "bold", NAVY)
 for i, s in enumerate(
     [
@@ -456,7 +461,8 @@ preview = {1, 2, len(doc), positions[first("DATAFLOW.md") - 1]}
 preview.update(
     positions[i]
     for i, r in enumerate(rows)
-    if "nexus" in r["title"].lower() or r["title"].startswith("Powers and ratios")
+    if "nexus" in r["title"].lower()
+    or r["title"].startswith(("Powers and ratios", "Projected readers"))
 )
 for number in preview:
     doc[number - 1].get_pixmap().save(f"page{number}.png")
