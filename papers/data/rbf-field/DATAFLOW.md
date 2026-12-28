@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[G5 · Archimedes, displacement and Basel](#g5) · [Math](MATH.md#g5) · [Replay](constants/archimedes/README.md)
+
 [pi_phi.md · 24 equations and receiver calibration](#pi-phi) · [Math](MATH.md#pi-phi) · [Equation index](constants/transfer/pi-phi/README.md)
 
 [Seven transfer tests · Direction and event identity](#transfer) · [Math](MATH.md#transfer) · [Replay](constants/transfer/README.md)
@@ -3778,3 +3780,93 @@ Among affected cases alone, the product assigned 13.770% on average to forbidden
 The weighted nine-report cycle has 76 feasible partitions. Only three maximize reward at 8. They remain tied as the inverse temperature rises. Effective partition count fell from 76 to 28.48, 9.55, 3.84 and 3.02 at inverse temperatures 0, 1, 2, 4 and 8. The limit is three. At every finite setting every feasible partition still carries positive mass. Independent enumeration of all matchings agreed with the recurrence for the expected score, pair marginals and partition entropy to within 1.7 × 10⁻¹⁴.
 
 **Workflow decision.** Keep the calibrated comparison opt-in through `ssm.py pi-phi`. Preserve signed decisions, report identity and the joint support alongside entropy and spectral summaries. For an independent test of the correction, lock the reference receipts before creating any test templates and change people, predicates and station registries separately. The current comparison establishes a threshold effect in the controlled receiver. It leaves transfer to new registries open.
+
+<a id="g5"></a>
+
+## G5 · When does a reference pair preserve the sender?
+
+[Plan](constants/archimedes/PLAN.md) · [Mathematics](MATH.md#g5) · [Replay and individual results](constants/archimedes/README.md) · [Previous calibration](#pi-phi)
+
+**Decision.** Keep Q56 as the default. Two opposing passive receipts improved readback of the same receipt form on both new panels. On differently worded original reports, the same reader reversed both directions more often and failed one of the planned statistical checks. Its optional single-query interface returns an unverified sender proposal.
+
+### What changed between the two rounds
+
+The [historical replay](constants/archimedes/history.json) checked the earlier private experiment. Reserve one pair of references per registry and remove it from evaluation. On the 384 remaining pairs, the old zero threshold recovered both directions 59 times. Moving the threshold using the references recovered 263. Even optimizing a separate threshold per registry with the answers available could reach only 332. Taking the **difference between the two reference embeddings as the new decision direction** recovered 350, with 98 gains and 11 losses relative to the offset. On original wording it recovered 534/1,148 against 323/1,148 but fully reversed 38 against nine. Of the 38, 33 were active sentences naming the recipient first. These observations motivated G5 and stay out of the new counts.
+
+The new tests used 24 registries, each with two named people, one known predicate and four stations. The two panels have disjoint registries and separately written sentence families. Freeze the two receipts for two crates at station one, then test all 15 other count–station combinations. Use four of these contexts for original reports, with eight forms apiece. Reverse only the participants within each pair. A reader sees one vector. Pairing, grammar and correctness enter at scoring. No test observation sets the reference axis. All 3,264 main texts and 1,536 subsequent wording controls used 1,024-coordinate Cloudflare BGE-M3 CLS vectors. Each record passed a byte-for-byte source and vector round trip.
+
+### Fresh comparison · Both opposing statements must be right
+
+| Panel and wording | Pairs | Old zero | Old offset | Old best threshold in hindsight | New direction | Both reversed, offset → new | Gain in points, 95% interval | Two-sided p |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Primary receipts | 180 | 86 | 149 | 168 | 174 | 0 → 0 | +13.89 [3.33, 23.89] | .046875 |
+| Replica receipts | 180 | 40 | 150 | 174 | 176 | 0 → 0 | +14.44 [6.11, 24.44] | .003906 |
+| Primary originals | 384 | 97 | 121 | 223 | 200 | 0 → 7 | +20.57 [2.08, 38.54] | .062500 |
+| Replica originals | 384 | 44 | 108 | 174 | 196 | 10 → 13 | +22.92 [10.68, 35.42] | .0078125 |
+
+The historical 350/384 and fresh 350/360 happen to share a numerator. The fresh test used an assigned enrollment context instead of selecting the reference by text digest. It recovered 710/720 individual receipt directions. The remaining ten pairs chose one sender twice. All 360 had the correct relative order. The zero and offset comparisons use the mean contrast over 16 reference keys. The nearest receipt uses only the enrolled two vectors. Each hindsight bound maximizes one threshold per registry on the old scalar scores.
+
+The paired intervals use 20,000 bootstrap resamples of whole registries. Sign flips enumerate all 4,096 patterns on the 12 registry differences per panel. They assume symmetric differences under the null. Both receipt panels cleared the [predeclared comparison](constants/archimedes/PLAN.md), including a positive lower limit and a tail at most .05 on each. Primary original wording failed the tail criterion. Reversals also rose on both panels. Treat grammar splits and additional reference variants as descriptive.
+
+| Original construction | Offset both right / 192 | New both right / 192 | Offset both wrong | New both wrong |
+|---|---:|---:|---:|---:|
+| Active, actor first | 43 | 92 | 2 | 7 |
+| Active, recipient first | 23 | 48 | 8 | 13 |
+| Passive, actor first | 96 | 129 | 0 | 0 |
+| Passive, recipient first | 67 | 127 | 0 | 0 |
+
+**Matched Q56 control.** The original selector requires a closed name and verb vocabulary. A separate test used 16 new pair–predicate combinations in that vocabulary and 256 fresh reports. Both readers ranked exactly the same two passive options with the count, object, polarity and predicate supplied. Q56 recovered 103/128 opposing pairs and 231/256 individual senders. Nearest receipt recovered 47/128 and 162/256. It gained five complete pairs, lost 61 and fully reversed 13 against zero. No near-match shortcut fired. This tests ranking with the correct option already available. It leaves generation and predicate discovery untested. [Scores by construction](constants/archimedes/q56.json)
+
+### Holding reference cost and shipment details fixed
+
+The single passive pair scored 200 and 196 complete original pairs in the two panels. Centering on four passive pairs and averaging their directions scored 239 and 207. A four-pair bank spanning both voices and both mention orders scored 221 and 295. Adjusting that mean for the covariance of the reference midpoints scored 221 and 300 and fully reversed 57 and one respectively. Selecting the closest midpoint within that mixed bank scored 190 and 291, with 63 and six full reversals. No reference policy qualified for replacement on the basis of these secondary counts.
+
+The [wording exchange](constants/archimedes/CROSS.md) followed this discrepancy. Each of the same 24 registries received both sets of sentences. Keep people, predicate, count, station, actor, voice, first mention and template slot fixed. This adds 1,536 embeddings and reuses the original reports. The effect below concerns the **four-pair mixed reader with nearest midpoint selection**. It is separate from the main two-reference result.
+
+| Active recipient-first, 192 pairs per wording | Explicitly names recipient | Fronts “to” phrase |
+|---|---:|---:|
+| Offset on old axis | 17 | 27 |
+| Single passive reference pair | 27 | 72 |
+| Nearest of four passive midpoints | 57 | 79 |
+| Nearest of four mixed midpoints | 3 | 183 |
+| Mixed reader, both wrong | 104 | 0 |
+| Force the known active recipient-first reference for diagnosis | 0 | 190 |
+
+All 24 registries improved on that mixed-reader cell, with 180 pair gains and zero losses. Forcing the reference with the correct voice and mention order still fully reversed 114 pairs in the first wording family. Thus a routing mistake alone cannot explain the loss. Across these same wordings the mixed reader's passive recipient-first score fell from 95 to 42 of 192. The two sets also differ in clause structure and surrounding words. No single token can be credited with the effect. This is a post hoc intervention on existing content. [Full paired switches](constants/archimedes/exchange.json)
+
+### S0–S15 · Where the error enters and whether it survives
+
+Each entry below counts correct individual senders out of 768 original observations per panel. S0 is a lexical observer. S1–S11 retain the earlier query-to-key route. S12 repeats the S11 field sign by construction. At S13 the learned source mask allows only one sender per report. All 1,440 correct S13 choices come from this source information. S14 measures the rendered receipt lexically. S15 receives the embedding of that receipt and the enrolled pair alone. Both potential receipt texts were encoded once and only the selected embedding reaches the receiver. See the [primary trace](constants/archimedes/primary-flow.json) and [replica trace](constants/archimedes/replica-flow.json).
+
+| Stage | Primary | Replica | Stage | Primary | Replica |
+|---|---:|---:|---|---:|---:|
+| S0 text | 485 | 524 | S8 permutation baseline | 395 | 415 |
+| S1 CLS | 445 | 504 | S9 signed Walsh | 395 | 415 |
+| S2 centered frame | 456 | 521 | S10 key mass | 420 | 423 |
+| S3 prefix | 473 | 514 | S11 field | 395 | 401 |
+| S4 lens | 467 | 514 | S12 reader | 395 | 401 |
+| S5 chart | 447 | 463 | S13 source evidence | 672 | 768 |
+| S6 curve | 460 | 462 | S14 wording | 672 | 768 |
+| S7 edit | 395 | 415 | S15 new receiver | 660 | 760 |
+
+Group the reports into 384 four-entry journals. Compare all senders and the complete permitted table of partitions and focal sender–site answers separately. Counts and locations come from the registered text parser in every arm. Table checks enumerate support from the final proposed senders. They permit more than one grouping. Correct focal tables can coexist with errors on other lines.
+
+| Proposal → receiver | Proposed / 1,536 | Delivered / 1,536 | Lost | Rescued | All four senders / 384 | Exact conditional tables / 384 |
+|---|---:|---:|---:|---:|---:|---:|
+| Field → field | 796 | 778 | 121 | 103 | 47 | 91 |
+| Offset → offset | 987 | 974 | 30 | 17 | 79 | 93 |
+| New direction → new direction | 1,144 | 1,137 | 7 | 0 | 123 | 134 |
+| Source → field | 1,440 | 796 | 690 | 46 | 53 | 100 |
+| Source → offset | 1,440 | 1,344 | 104 | 8 | 241 | 254 |
+| Source → new direction | 1,440 | 1,420 | 22 | 2 | 278 | 281 |
+
+The source mask admitted at least one forbidden entry in 96 primary journals and zero replica journals. The source and the vector reader have different evidence. When the new vector reader made both decisions, every one of its 392 initially incorrect roles survived reconstruction. The return path supplied no independent evidence to repair them.
+
+### D1–D4 · Displacement and selective review
+
+- **D1, key mass.** From static normalized Gaussian weighting, changing the stored radius, expanding the lens and contracting it gave 891, 874 and 897 correct sender calls respectively, against 890/1,536. Signed Walsh reconstruction preserved all calls. Reversing the role coefficients gave 646 correct. Stored-radius variation alone gave 787. The original encoder radii before normalization are unavailable.
+- **D2, ties.** Checking the closest quarter of proposals to the nearest-receipt decision boundary in each registry would reach 91 and 76 actual errors, against random expectations of 47.75 and 50.25. That is 167 of 392 errors in 384 inspections. This measures targeting with a hypothetical perfect check. No corrections are credited.
+- **D3, precision.** Clipped golden, Fibonacci, log and linear grids with six updates, and doubling and linear grids with four, all ended at 429 and 427 correct by field mass. Using the enrolled direction at their endpoints gave 402 and 395. The golden reversal rule predicted every strict switch, including 628 switches in 7,680 full golden updates. The remaining 17 switches occurred on the clipped final step. As a separate control, holding the updating means at precision 64 on the golden grid gave 428 and 419 correct by mass, and 400 and 393 by direction. The golden grid supplied no unique accuracy gain.
+- **D4, movement.** In the new-direction round trip, mean perpendicular displacement was 0.390 and 0.429 against 0.0246 and 0.0255 parallel to the decision direction. Substantial embedding movement left most signs intact. [Primary measurements](constants/archimedes/primary-movement.json) and [replica measurements](constants/archimedes/replica-movement.json) include Fisher retracing, velocity, acceleration and separate changes of query, offset and axis.
+
+**Next test.** Hold surrounding words fixed and vary only how the recipient is introduced. Compare an explicit role cue with a fronted preposition and a recipient relative clause. Require a gain in complete pairs without increased reversals on disjoint registries. Test whether an independent source check on the closest quarter of cases actually corrects errors before allowing a change to the default.

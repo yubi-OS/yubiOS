@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q63
 If GitHub fails to render the math, **[open the full equation PDF](SSM-Tectonic-recheck.pdf)**.\
+[G5 · Archimedes, displacement and Basel](#g5) · [Dataflow](DATAFLOW.md#g5) · [Replay](constants/archimedes/README.md)
+
 [pi_phi.md · 24 equations and receiver calibration](#pi-phi) · [Dataflow](DATAFLOW.md#pi-phi) · [Equation index](constants/transfer/pi-phi/README.md)
 
 [Seven transfer tests · Direction and event identity](#transfer) · [Dataflow](DATAFLOW.md#transfer) · [Replay](constants/transfer/README.md)
@@ -5657,3 +5659,132 @@ N_{\rm eff}=2^{H_2(p_\beta)}.
 ```
 
 The entropy expressions here use bits. A product of marginals is a particular probability law over projected alternatives. It assigns zero weight to cells in entirely absent rows or columns. That is why the number of additional cells differs from filling every zero with a common finite weight. A concentration increase under a Gibbs reweighting can shrink the effective count while preserving every possible partition.
+
+<a id="g5"></a>
+
+## G5 · Signed reference directions, displacement and Basel
+
+[Stage measurements](DATAFLOW.md#g5) · [Replay](constants/archimedes/README.md) · [Geometric controls](constants/archimedes/geometry.json)
+
+### What a threshold can change
+
+Let $`x`$ be the unit query, $`a,b`$ two ordered unit reference receipts and $`d`$ the difference of the two group means, each averaging eight unit keys. The three readers use
+
+```math
+m_0=x^\top d,\qquad
+m_c=\left(x-\frac{a+b}{2}\right)^\top d,\qquad
+m_r=x^\top(a-b).
+```
+
+The last reader chooses the nearest reference in chord distance. Its threshold is zero because the references have the same norm. In the old frame the middle expression changes only the threshold. In the new frame, displacements perpendicular to d can affect the decision. The two readers agree on every unit query if their effective hyperplanes and positive sides coincide.
+
+For two evaluation queries, $`x_+`$ and $`x_-`$, the sender-zero and sender-one scores under the old projection are $`m_+,m_-`$. Define $`B=(m_++m_-)/2`$ and $`S=(m_+-m_-)/2`$. A common threshold c changes B by minus c and leaves S fixed. Ties select sender zero. One threshold per registry can recover at most
+
+```math
+N_*=\max_c\sum_i \mathbf{1}\{m_{i,-} < c\le m_{i,+}\}.
+```
+
+At a maximum with a nonempty set of successful pairs, choose the smallest upper endpoint among them. It satisfies every participating interval. Scanning upper endpoints therefore gives the exact count. The implementation also sweeps sorted endpoints, removing intervals before adding new ones at the same position. A third calculation averages the opening and grammatical dimensions directly. All three agree. On the 360 new receipt pairs, the old projection allowed at most 342 pair successes. The new direction obtained 350. The bound gives the old projection access to all answers, and applies only to a shared scalar threshold per registry.
+
+**Additional reference banks.** For each ordered pair j let $`h_j=(a_j+b_j)/2`$ and $`d_j=a_j-b_j`$. Compare the centered mean direction against the individual direction whose midpoint is closest to the query. The latter selects the index minimizing $`\lVert x-h_j\rVert^2`$ and uses $`x^\top d_j`$. For a third reader, let the matrix U have rows $`(h_j-\bar h)^\top`$ and $`s=\lVert U\rVert_F^2>0`$. Use the centered mean score with adjusted direction
+
+```math
+d_*=\left[I-U^\top(UU^\top+sI)^{-1}U\right]\bar d
+=s(U^\top U+sI)^{-1}\bar d.
+```
+
+The ridge is fixed by the reference midpoint spread. The comparison uses two or four enrolled pairs, with passive-only controls at each budget. Every pair describes the same quantity and location. A grammar label never selects the live reference.
+
+### Why equal heat smoothing cannot change the pooled sign
+
+The 16 keys form a four-bit cube indexed by opening, sender, voice and roster position. Let A connect Hamming neighbors, $`L=4I-A`$ and Y take values +1 or −1 for sender. Three neighbors keep the sender and one changes it, so $`AY=2Y`$. For score vector s, symmetry gives
+
+```math
+LY=2Y,\qquad
+\frac{Y^\top e^{-tL}s}{8}=e^{-2t}\frac{Y^\top s}{8}.
+```
+
+This is the degree-one case of the [Boolean noise operator, Proposition 2.47](https://www.cs.cmu.edu/~odonnell/papers/Analysis-of-Boolean-Functions-by-Ryan-ODonnell.pdf#page=55). At finite t the factor is positive. Scaling the enrollment scores in the same way preserves the corrected sign. On the original panels and the fresh main comparison at 0, 1/8, 1/2, 1 and 2, no raw or offset decision changed. The largest fresh discrepancy was below $`5.0\times10^{-16}`$. This statement concerns linear pooling with this graph. Neither an arbitrary learned graph nor nonlinear pooling inherits it automatically.
+
+For each of the eight matched key contrasts take its average across an opposing pair of queries. Subtract the within-registry column means, stack as E and set $`G=E^\top E`$. The ratio of the variance of the sum to the diagonal-only estimate is
+
+```math
+R=\frac{\mathbf{1}^\top G\mathbf{1}}{\mathrm{tr}(G)}
+=1+\frac{2\sum_{i < j}G_{ij}}{\sum_iG_{ii}}.
+```
+
+The archived receipts gave 2.891. Fresh receipts gave 3.339 and 2.468, and original reports gave 4.858 and 3.932. The off-diagonal terms matter even after removing registry means. No inverse-square variance law has been established for these contrasts.
+
+### Archimedes and Basel controls · geometry, storage and signal energy
+
+The public replay uses synthetic inputs and the same axial lens as the SSM route. For 961 pairs of unequal arcs on a 64-point circle, including 465 longer arcs spanning more than a semicircle, project the midpoint of the arc through B onto the chord BC at F. With BC longer than AB, the [broken-chord theorem](https://demonstrations.wolfram.com/TheBrokenChordOfArchimedes/) gives the half-sum FC and half-difference BF. The maximum error in AB + BF = FC was below $`1.3\times10^{-15}`$. For arbitrary unit keys $`a,b`$ and query $`x`$, set $`u=\lVert x-a\rVert`$ and $`v=\lVert x-b\rVert`$. Direct expansion gives
+
+```math
+x^\top(a-b)=2\left(\frac{v+u}{2}\right)\left(\frac{v-u}{2}\right),
+\qquad
+\frac{v-u}{v+u}=\tanh\left(\tfrac12\log(v/u)\right)\quad (u,v>0).
+```
+
+The signed difference keeps the key order. Under the half-sum and half-difference transformation, the Q50 coordinate $`Z=(a+ib)^2/(a^2+b^2)`$ for real scores becomes $`i\overline Z`$. All 1,088 nonzero signed pairs on the integer square from −16 through 16 exchanged the two coordinates exactly. Negating both inputs still gives the same Z. At ratio $`\varphi`$ the half-sum to half-difference ratio is $`\varphi^3`$. Consecutive Fibonacci inputs yield $`F_{n+2}/F_{n-1}`$ for $`n\ge2`$. Integer checks through 64 preserve the alternating unit quadratic while its normalized magnitude falls from 0.2 to $`2.46\times10^{-27}`$.
+
+For four successive regular pentagon vertices on the complex unit circle, the ordered cross-ratio $`(a-c)(b-d)/((a-d)(b-c))`$ remained $`\varphi`$ within $`5.5\times10^{-16}`$ at axial lens scales 1/4, 1 and 4. At scale 4, the diagonal-to-side ratio spanned 0.651–4.023. A single chord ratio therefore cannot stand in for this invariant.
+
+**Stereographic storage.** With $`q=2\theta/\pi`$, compare radii $`1+q,\varphi^q,2^q`$ at 257 shared angles through two turns. They end at 9, 46.979 and 256. Unit normalization makes their phases coincide. For unit directions U and V, the radial and angular factors of the Gaussian are
+
+```math
+e^{-\gamma\lVert rU-sV\rVert^2}
+=e^{-\gamma(r-s)^2}e^{-\gamma rs\lVert U-V\rVert^2}.
+```
+
+Across 296,835 unordered sample pairs and three precision settings, the two evaluations differed by less than $`3.7\times10^{-15}`$. Normalizing also removes the multiplier $`rs`$ in the angular factor. The chart encodes its own radius. It cannot restore an encoder norm lost before this step.
+
+For a stereographic lift with height $`z=2/(1+r^2)-1`$ and transverse norm $`h=2r/(1+r^2)`$, decode using $`h/(1+z)`$ for nonnegative height and $`(1-z)/h`$ for negative height. A rounded south pole with zero transverse norm is missing. With storage after a float64 lift of the horizontal chart points $`r=2^k`$ for k from 0 through 30 and float64 decoding, the table gives the first exponent at which a radius could no longer be decoded.
+
+| Stored coordinates | float16 | float32 | float64 |
+|---|---:|---:|---:|
+| Height alone | 7 | 13 | 28 |
+| Full lift | 26 | None | None |
+
+The direct height quotient $`(1-r^2)/(1+r^2)`$ already rounds to −1 at exponent 27 in float64. This test concerns chart coordinates and finite storage. It gives no accuracy estimate on language data.
+
+**Basel controls.** The [inverse-square sum](https://dlmf.nist.gov/25.6) enters when the mode amplitudes decay as $`1/n`$. At 256 terms the unit sawtooth mean square was 0.332543, with a sum remainder of 0.003899 before multiplying by $`2/\pi^2`$. The heat equation on a length-two rod with diffusivity 1/4 and initial profile x has sine amplitudes $`4(-1)^{n+1}e^{-n^2\pi^2t/16}/(n\pi)`$. The initial condition holds in mean square, with zero endpoints for positive time. Energy squares the exponential. The truncated squared integral fell from 2.66035 at zero to 0.47501 at time 1. Discrete integration and Parseval agreed within $`1.2\times10^{-15}`$.
+
+Enumerating 512 sign combinations for eight contributions with variances $`1/n^2`$ gave total variance 1.52742 under independence. Allocating a quarter of each variance to a shared sign increased the total to 2.99225. Include cross-covariances before interpreting the sum. These examples impose an inverse-square spectrum. The replay also certifies the two 216-digit floors $`\lfloor\pi^{434}\rfloor`$ and $`\lfloor10^{215}\pi^2/6\rfloor`$ by rational alternating-series bounds in Machin’s formula. Neither integer sets a model hyperparameter.
+
+### D1–D4 · Where does the signal move?
+
+**D1.** Keep the same 16 labeled keys for every observation. Use the normalized Gaussian field at precision 64 as the baseline, with kernel exponent coefficient 32. Compare stored radii, the two factors separately, Möbius scales $`\sqrt 2`$ and $`1/\sqrt 2`$ about the normalized reference mean, signed Walsh reconstruction, reversal of all actor-bearing coefficients and the emitted receipt. The Gaussian sender choice sums mass for each sender. A tie selects sender zero. For old and new weights and reference matrices, the exact identities are
+
+```math
+T=\frac12\sum_i\lvert q_i-p_i\rvert,\qquad
+qR'-pR=(q-p)R+q(R'-R),\qquad
+\lVert(q-p)R\rVert\le T\,\mathrm{diam}(R).
+```
+
+Positive and negative weight changes each have mass T. For positive T, normalizing each part gives weights for two convex combinations of the old references, which proves the bound by subtraction. Efficiency divides the first displacement norm by twice T when T exceeds $`10^{-12}`$. The bound applies to reweighting alone when the keys also move. Record inflow and outflow on keys naming the correct sender separately.
+
+**D2.** For a fixed affine score $`m=x^\top d-c`$, unit query and $`n=d/\lVert d\rVert`$, orthogonal projection gives the unrestricted tie distance. On the sphere, the nearest tie lies on a common meridian if the boundary intersects it.
+
+```math
+D=\frac{\lvert m\rvert}{\lVert d\rVert},\qquad
+\theta=\left\lvert\arccos(x^\top n)-\arccos(c/\lVert d\rVert)\right\rvert.
+```
+
+For zero offset the angle reduces to the arcsine of D. Reaching a tie does not ensure a strict reversal. Use smaller D at launch to rank initial errors, decision switches, losses among correct proposals and rescues among errors. AUC splits ties and is undefined for a single class. Count errors accessible to a hypothetical perfect check on the closest quarter per registry, rounding the budget down and sharing boundary ties equally. This is a targeting diagnostic only.
+
+**D3.** Integrate the unnormalized Q43 field from precision 4 to 64. Compare six updates on a clipped golden schedule, clipped Fibonacci schedule (4, 8, 12, 20, 32, 52, 64), log spacing and linear spacing. Doubling is the four-step log control and is paired with four linear steps. A separate golden control evaluates every updating mean at precision 64. All paths read the mass at each grid point's precision. Cross-check direct embeddings against the Gram recurrence. For ratio r greater than one and current and mean scores a and b on the same affine reader,
+
+```math
+m_{\mathrm{next}}=\frac{a+(r-1)b}{r},\qquad
+a\,m_{\mathrm{next}}<0\iff -\mathrm{sign}(a)b>\frac{\lvert a\rvert}{r-1}.
+```
+
+The strict equivalence assumes nonzero a. The threshold multiplier equals the ratio only at the golden ratio. Check full golden steps separately and use the actual last ratio for clipped steps. Exclude endpoint margins within $`10^{-12}`$ of zero from strict crossing checks. Count switches during updates separately from endpoint differences. Compute velocity by dividing each embedding increment by its precision interval. Divide successive velocity differences by the midpoint spacing for acceleration. Average norms over observations and intervals. Keep the fixed reference-axis score separate from the sender mass read at 64.
+
+**D4.** In a common embedding frame compare launch to actual re-embedding. Also measure a diagnostic polyline through the nearest frozen reference receipt, with correctly and incorrectly selected senders separated. Keep the precision sweep as a separate intervention. No geometric distance is assigned between text and an embedding. Along the binary sender-mass path, use the Fisher coordinate $`u=2\arcsin\sqrt{p_0}`$. Half of the excess path length over absolute endpoint change measures exact retracing on that line. In multiple dimensions a curved path also has excess length. To compare the old offset at launch and the receipt direction at return, assign the interaction term to the new query.
+
+```math
+m'-m=(x'-x)^\top d+x'^\top(d'-d)-(c'-c).
+```
+
+Only the component parallel to the old axis contributes to the first term. Report magnitudes before averaging. A large change perpendicular to the old direction need not change its sign.
