@@ -1,0 +1,27 @@
+{
+  "actual_limits": {
+    "mean": 2.962962962962963,
+    "states": 4,
+    "total": 34560
+  },
+  "directions": {
+    "mean": 4.906635802469136,
+    "states": 8,
+    "total": 57231
+  },
+  "locator": {
+    "mean": 4.2253086419753085,
+    "states": 6,
+    "total": 49284
+  },
+  "none": {
+    "mean": 5.04320987654321,
+    "states": 1,
+    "total": 58824
+  },
+  "sites": {
+    "mean": 4.901234567901234,
+    "states": 27,
+    "total": 57168
+  }
+}
