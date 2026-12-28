@@ -19,6 +19,7 @@ def ridge(x, y, penalty=0.1):
         or y.shape != (len(x),)
         or not np.isfinite(x).all()
         or not np.isfinite(y).all()
+        or not np.isfinite(penalty)
         or penalty <= 0
     ):
         raise ValueError("invalid reference")

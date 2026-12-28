@@ -1,4 +1,4 @@
-"""SSM Q56. Preserve source bytes or propose unverified text from bare vectors.
+"""SSM Q59. Preserve source bytes or propose unverified text from bare vectors.
 
 Examples (use --help after a command for its arguments)
   python ssm.py pack source.txt out.ssm --embedding source.f32
@@ -10,6 +10,8 @@ Examples (use --help after a command for its arguments)
   python ssm.py write pair.json record.sse --cache cache.json
   python ssm.py read record.sse --weights . --strict
   python ssm.py read record.sse --events
+  python ssm.py discover journal.json --policy value --budget 62
+  python ssm.py check-transfer pair.json
 
 Bare inputs are 1,024 little-endian float32 BGE-M3 CLS coordinates. A cache
 contains a JSON array of unique strings and a same-stem .f32 matrix in that
@@ -23,6 +25,8 @@ weights and five extra swap keys for a non-anchored event. Auto stays unchanged.
 Use --selector relative to add two relative-clause probes after projection.
 Use --selector linear59 or focus with q59-focus.npz and the same extra probes.
 Use discover for a closed Q59 inventory. The caller must authenticate the manifest.
+For check-transfer provide premise and claim strings, optionally two captions,
+in one JSON object. Only the matched transfer grammar is supported.
 """
 
 import argparse
@@ -355,6 +359,11 @@ def main(argv=None):
             name == "judge",
             "Send generated options and any required windows to Cloudflare for feedback",
         )
+    check = modes.add_parser(
+        "check-transfer",
+        help="Check two matched source assertions and optional captions",
+    )
+    check.add_argument("pair", type=Path)
     from q59d_reader import POLICIES, discover
 
     reader = modes.add_parser(
@@ -365,6 +374,29 @@ def main(argv=None):
     reader.add_argument("--budget", type=int, default=102)
     a = parser.parse_args(args)
     try:
+        if a.mode == "check-transfer":
+            from q59m_verify import judge as check_pair
+
+            pair = json.loads(a.pair.read_text(encoding="utf-8"))
+            if (
+                not isinstance(pair, dict)
+                or set(pair)
+                not in ({"premise", "claim"}, {"premise", "claim", "captions"})
+                or ("captions" in pair and not isinstance(pair["captions"], list))
+            ):
+                raise ValueError("expected premise, claim and optional caption pair")
+            evidence = check_pair(**pair)
+            print(
+                json.dumps(
+                    {
+                        "decision": evidence["prediction"] if evidence else "defer",
+                        "reader": "matched_source",
+                        "evidence": evidence,
+                        "verified": False,
+                    }
+                )
+            )
+            return 0
         if a.mode == "discover":
             bundle = json.loads(a.bundle.read_text(encoding="utf-8"))
             answer = discover(bundle, policy=a.policy, budget=a.budget)

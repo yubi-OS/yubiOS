@@ -1,0 +1,2711 @@
+{
+  "arms": {
+    "early": {
+      "direction": {
+        "both_roles": 134,
+        "both_signs": 182,
+        "both_signs_by_family": [
+          103,
+          79
+        ],
+        "by_cell": [
+          118,
+          88,
+          109,
+          68
+        ],
+        "family": [
+          211,
+          172
+        ],
+        "hits": 383,
+        "perfect_blocks": 2,
+        "polarity": [
+          191,
+          192
+        ]
+      },
+      "fact": {
+        "both_roles": 110,
+        "both_signs": 143,
+        "both_signs_by_family": [
+          84,
+          59
+        ],
+        "by_cell": [
+          93,
+          77,
+          94,
+          58
+        ],
+        "family": [
+          184,
+          138
+        ],
+        "hits": 322,
+        "perfect_blocks": 1,
+        "polarity": [
+          169,
+          153
+        ]
+      },
+      "item_count": 512,
+      "lost_available": 162,
+      "negation_changes_actor": 19,
+      "negation_changes_verb": 35,
+      "only_role_error": 99,
+      "only_verb_error": 61,
+      "polarity": {
+        "both_roles": 256,
+        "both_signs": 256,
+        "both_signs_by_family": [
+          128,
+          128
+        ],
+        "by_cell": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "family": [
+          256,
+          256
+        ],
+        "hits": 512,
+        "perfect_blocks": 32,
+        "polarity": [
+          256,
+          256
+        ]
+      },
+      "retained_errors": 190,
+      "return_frame": 512,
+      "returned_correct": 322,
+      "role_and_verb_error": 30,
+      "verb": {
+        "both_roles": 201,
+        "both_signs": 195,
+        "both_signs_by_family": [
+          105,
+          90
+        ],
+        "by_cell": [
+          101,
+          106,
+          108,
+          106
+        ],
+        "family": [
+          223,
+          198
+        ],
+        "hits": 421,
+        "perfect_blocks": 20,
+        "polarity": [
+          221,
+          200
+        ]
+      },
+      "verb_confusion": {
+        "give>lend": 45,
+        "give>send": 23,
+        "give>show": 2,
+        "lend>send": 5,
+        "sell>mail": 3,
+        "send>lend": 4,
+        "show>lend": 1,
+        "show>send": 8
+      }
+    },
+    "focus": {
+      "direction": {
+        "both_roles": 162,
+        "both_signs": 175,
+        "both_signs_by_family": [
+          99,
+          76
+        ],
+        "by_cell": [
+          101,
+          100,
+          67,
+          120
+        ],
+        "family": [
+          215,
+          173
+        ],
+        "hits": 388,
+        "perfect_blocks": 3,
+        "polarity": [
+          202,
+          186
+        ]
+      },
+      "fact": {
+        "both_roles": 133,
+        "both_signs": 137,
+        "both_signs_by_family": [
+          81,
+          56
+        ],
+        "by_cell": [
+          81,
+          82,
+          60,
+          102
+        ],
+        "family": [
+          187,
+          138
+        ],
+        "hits": 325,
+        "perfect_blocks": 2,
+        "polarity": [
+          181,
+          144
+        ]
+      },
+      "item_count": 512,
+      "lost_available": 159,
+      "negation_changes_actor": 38,
+      "negation_changes_verb": 33,
+      "only_role_error": 99,
+      "only_verb_error": 63,
+      "polarity": {
+        "both_roles": 256,
+        "both_signs": 256,
+        "both_signs_by_family": [
+          128,
+          128
+        ],
+        "by_cell": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "family": [
+          256,
+          256
+        ],
+        "hits": 512,
+        "perfect_blocks": 32,
+        "polarity": [
+          256,
+          256
+        ]
+      },
+      "retained_errors": 187,
+      "return_frame": 512,
+      "returned_correct": 325,
+      "role_and_verb_error": 25,
+      "verb": {
+        "both_roles": 203,
+        "both_signs": 197,
+        "both_signs_by_family": [
+          104,
+          93
+        ],
+        "by_cell": [
+          101,
+          107,
+          108,
+          108
+        ],
+        "family": [
+          222,
+          202
+        ],
+        "hits": 424,
+        "perfect_blocks": 20,
+        "polarity": [
+          222,
+          202
+        ]
+      },
+      "verb_confusion": {
+        "give>lend": 46,
+        "give>send": 20,
+        "give>show": 3,
+        "lend>send": 6,
+        "sell>mail": 3,
+        "send>lend": 1,
+        "show>lend": 1,
+        "show>send": 8
+      }
+    },
+    "fusion": {
+      "direction": {
+        "both_roles": 167,
+        "both_signs": 197,
+        "both_signs_by_family": [
+          107,
+          90
+        ],
+        "by_cell": [
+          116,
+          100,
+          86,
+          116
+        ],
+        "family": [
+          223,
+          195
+        ],
+        "hits": 418,
+        "perfect_blocks": 6,
+        "polarity": [
+          208,
+          210
+        ]
+      },
+      "fact": {
+        "both_roles": 131,
+        "both_signs": 151,
+        "both_signs_by_family": [
+          88,
+          63
+        ],
+        "by_cell": [
+          90,
+          82,
+          74,
+          99
+        ],
+        "family": [
+          196,
+          149
+        ],
+        "hits": 345,
+        "perfect_blocks": 4,
+        "polarity": [
+          183,
+          162
+        ]
+      },
+      "item_count": 512,
+      "lost_available": 139,
+      "negation_changes_actor": 24,
+      "negation_changes_verb": 34,
+      "only_role_error": 79,
+      "only_verb_error": 73,
+      "polarity": {
+        "both_roles": 256,
+        "both_signs": 256,
+        "both_signs_by_family": [
+          128,
+          128
+        ],
+        "by_cell": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "family": [
+          256,
+          256
+        ],
+        "hits": 512,
+        "perfect_blocks": 32,
+        "polarity": [
+          256,
+          256
+        ]
+      },
+      "retained_errors": 167,
+      "return_frame": 512,
+      "returned_correct": 345,
+      "role_and_verb_error": 15,
+      "verb": {
+        "both_roles": 202,
+        "both_signs": 197,
+        "both_signs_by_family": [
+          105,
+          92
+        ],
+        "by_cell": [
+          99,
+          107,
+          109,
+          109
+        ],
+        "family": [
+          222,
+          202
+        ],
+        "hits": 424,
+        "perfect_blocks": 19,
+        "polarity": [
+          222,
+          202
+        ]
+      },
+      "verb_confusion": {
+        "give>lend": 45,
+        "give>send": 20,
+        "give>show": 3,
+        "lend>send": 7,
+        "sell>mail": 3,
+        "send>lend": 1,
+        "show>lend": 1,
+        "show>send": 8
+      }
+    },
+    "gain_fusion": {
+      "direction": {
+        "both_roles": 167,
+        "both_signs": 197,
+        "both_signs_by_family": [
+          107,
+          90
+        ],
+        "by_cell": [
+          116,
+          100,
+          87,
+          116
+        ],
+        "family": [
+          223,
+          196
+        ],
+        "hits": 419,
+        "perfect_blocks": 6,
+        "polarity": [
+          208,
+          211
+        ]
+      },
+      "fact": {
+        "both_roles": 131,
+        "both_signs": 151,
+        "both_signs_by_family": [
+          88,
+          63
+        ],
+        "by_cell": [
+          90,
+          82,
+          75,
+          99
+        ],
+        "family": [
+          196,
+          150
+        ],
+        "hits": 346,
+        "perfect_blocks": 4,
+        "polarity": [
+          183,
+          163
+        ]
+      },
+      "item_count": 512,
+      "lost_available": 138,
+      "negation_changes_actor": 25,
+      "negation_changes_verb": 34,
+      "only_role_error": 78,
+      "only_verb_error": 73,
+      "polarity": {
+        "both_roles": 256,
+        "both_signs": 256,
+        "both_signs_by_family": [
+          128,
+          128
+        ],
+        "by_cell": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "family": [
+          256,
+          256
+        ],
+        "hits": 512,
+        "perfect_blocks": 32,
+        "polarity": [
+          256,
+          256
+        ]
+      },
+      "retained_errors": 166,
+      "return_frame": 512,
+      "returned_correct": 346,
+      "role_and_verb_error": 15,
+      "verb": {
+        "both_roles": 202,
+        "both_signs": 197,
+        "both_signs_by_family": [
+          105,
+          92
+        ],
+        "by_cell": [
+          99,
+          107,
+          109,
+          109
+        ],
+        "family": [
+          222,
+          202
+        ],
+        "hits": 424,
+        "perfect_blocks": 19,
+        "polarity": [
+          222,
+          202
+        ]
+      },
+      "verb_confusion": {
+        "give>lend": 45,
+        "give>send": 20,
+        "give>show": 3,
+        "lend>send": 7,
+        "sell>mail": 3,
+        "send>lend": 1,
+        "show>lend": 1,
+        "show>send": 8
+      }
+    },
+    "late": {
+      "direction": {
+        "both_roles": 143,
+        "both_signs": 159,
+        "both_signs_by_family": [
+          87,
+          72
+        ],
+        "by_cell": [
+          81,
+          98,
+          64,
+          122
+        ],
+        "family": [
+          199,
+          166
+        ],
+        "hits": 365,
+        "perfect_blocks": 0,
+        "polarity": [
+          195,
+          170
+        ]
+      },
+      "fact": {
+        "both_roles": 117,
+        "both_signs": 126,
+        "both_signs_by_family": [
+          70,
+          56
+        ],
+        "by_cell": [
+          67,
+          80,
+          57,
+          103
+        ],
+        "family": [
+          171,
+          136
+        ],
+        "hits": 307,
+        "perfect_blocks": 0,
+        "polarity": [
+          175,
+          132
+        ]
+      },
+      "item_count": 512,
+      "lost_available": 177,
+      "negation_changes_actor": 47,
+      "negation_changes_verb": 32,
+      "only_role_error": 118,
+      "only_verb_error": 58,
+      "polarity": {
+        "both_roles": 256,
+        "both_signs": 256,
+        "both_signs_by_family": [
+          128,
+          128
+        ],
+        "by_cell": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "family": [
+          256,
+          256
+        ],
+        "hits": 512,
+        "perfect_blocks": 32,
+        "polarity": [
+          256,
+          256
+        ]
+      },
+      "retained_errors": 205,
+      "return_frame": 512,
+      "returned_correct": 307,
+      "role_and_verb_error": 29,
+      "verb": {
+        "both_roles": 204,
+        "both_signs": 198,
+        "both_signs_by_family": [
+          104,
+          94
+        ],
+        "by_cell": [
+          102,
+          107,
+          108,
+          108
+        ],
+        "family": [
+          222,
+          203
+        ],
+        "hits": 425,
+        "perfect_blocks": 21,
+        "polarity": [
+          223,
+          202
+        ]
+      },
+      "verb_confusion": {
+        "give>lend": 46,
+        "give>send": 20,
+        "give>show": 3,
+        "lend>send": 6,
+        "sell>mail": 3,
+        "send>lend": 1,
+        "show>send": 8
+      }
+    },
+    "linear59": {
+      "direction": {
+        "both_roles": 159,
+        "both_signs": 184,
+        "both_signs_by_family": [
+          102,
+          82
+        ],
+        "by_cell": [
+          100,
+          102,
+          81,
+          120
+        ],
+        "family": [
+          218,
+          185
+        ],
+        "hits": 403,
+        "perfect_blocks": 6,
+        "polarity": [
+          205,
+          198
+        ]
+      },
+      "fact": {
+        "both_roles": 132,
+        "both_signs": 147,
+        "both_signs_by_family": [
+          84,
+          63
+        ],
+        "by_cell": [
+          82,
+          84,
+          72,
+          102
+        ],
+        "family": [
+          191,
+          149
+        ],
+        "hits": 340,
+        "perfect_blocks": 5,
+        "polarity": [
+          184,
+          156
+        ]
+      },
+      "item_count": 512,
+      "lost_available": 144,
+      "negation_changes_actor": 35,
+      "negation_changes_verb": 33,
+      "only_role_error": 86,
+      "only_verb_error": 63,
+      "polarity": {
+        "both_roles": 256,
+        "both_signs": 256,
+        "both_signs_by_family": [
+          128,
+          128
+        ],
+        "by_cell": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "family": [
+          256,
+          256
+        ],
+        "hits": 512,
+        "perfect_blocks": 32,
+        "polarity": [
+          256,
+          256
+        ]
+      },
+      "retained_errors": 172,
+      "return_frame": 512,
+      "returned_correct": 340,
+      "role_and_verb_error": 23,
+      "verb": {
+        "both_roles": 205,
+        "both_signs": 198,
+        "both_signs_by_family": [
+          104,
+          94
+        ],
+        "by_cell": [
+          102,
+          107,
+          109,
+          108
+        ],
+        "family": [
+          222,
+          204
+        ],
+        "hits": 426,
+        "perfect_blocks": 21,
+        "polarity": [
+          224,
+          202
+        ]
+      },
+      "verb_confusion": {
+        "give>lend": 46,
+        "give>send": 19,
+        "give>show": 3,
+        "lend>send": 6,
+        "sell>mail": 3,
+        "send>lend": 1,
+        "show>send": 8
+      }
+    },
+    "matched": {
+      "direction": {
+        "both_roles": 158,
+        "both_signs": 195,
+        "both_signs_by_family": [
+          108,
+          87
+        ],
+        "by_cell": [
+          115,
+          96,
+          89,
+          112
+        ],
+        "family": [
+          219,
+          193
+        ],
+        "hits": 412,
+        "perfect_blocks": 6,
+        "polarity": [
+          202,
+          210
+        ]
+      },
+      "fact": {
+        "both_roles": 127,
+        "both_signs": 152,
+        "both_signs_by_family": [
+          90,
+          62
+        ],
+        "by_cell": [
+          89,
+          81,
+          78,
+          95
+        ],
+        "family": [
+          192,
+          151
+        ],
+        "hits": 343,
+        "perfect_blocks": 4,
+        "polarity": [
+          179,
+          164
+        ]
+      },
+      "item_count": 512,
+      "lost_available": 141,
+      "negation_changes_actor": 22,
+      "negation_changes_verb": 36,
+      "only_role_error": 81,
+      "only_verb_error": 69,
+      "polarity": {
+        "both_roles": 256,
+        "both_signs": 256,
+        "both_signs_by_family": [
+          128,
+          128
+        ],
+        "by_cell": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "family": [
+          256,
+          256
+        ],
+        "hits": 512,
+        "perfect_blocks": 32,
+        "polarity": [
+          256,
+          256
+        ]
+      },
+      "retained_errors": 169,
+      "return_frame": 512,
+      "returned_correct": 343,
+      "role_and_verb_error": 19,
+      "verb": {
+        "both_roles": 203,
+        "both_signs": 196,
+        "both_signs_by_family": [
+          105,
+          91
+        ],
+        "by_cell": [
+          100,
+          107,
+          109,
+          108
+        ],
+        "family": [
+          223,
+          201
+        ],
+        "hits": 424,
+        "perfect_blocks": 20,
+        "polarity": [
+          224,
+          200
+        ]
+      },
+      "verb_confusion": {
+        "give>lend": 45,
+        "give>send": 20,
+        "give>show": 3,
+        "lend>send": 6,
+        "sell>mail": 4,
+        "send>lend": 2,
+        "show>send": 8
+      }
+    },
+    "native_fusion": {
+      "direction": {
+        "both_roles": 167,
+        "both_signs": 197,
+        "both_signs_by_family": [
+          107,
+          90
+        ],
+        "by_cell": [
+          116,
+          100,
+          87,
+          116
+        ],
+        "family": [
+          223,
+          196
+        ],
+        "hits": 419,
+        "perfect_blocks": 6,
+        "polarity": [
+          208,
+          211
+        ]
+      },
+      "fact": {
+        "both_roles": 131,
+        "both_signs": 151,
+        "both_signs_by_family": [
+          88,
+          63
+        ],
+        "by_cell": [
+          90,
+          82,
+          75,
+          99
+        ],
+        "family": [
+          196,
+          150
+        ],
+        "hits": 346,
+        "perfect_blocks": 4,
+        "polarity": [
+          183,
+          163
+        ]
+      },
+      "item_count": 512,
+      "lost_available": 138,
+      "negation_changes_actor": 25,
+      "negation_changes_verb": 34,
+      "only_role_error": 78,
+      "only_verb_error": 73,
+      "polarity": {
+        "both_roles": 256,
+        "both_signs": 256,
+        "both_signs_by_family": [
+          128,
+          128
+        ],
+        "by_cell": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "family": [
+          256,
+          256
+        ],
+        "hits": 512,
+        "perfect_blocks": 32,
+        "polarity": [
+          256,
+          256
+        ]
+      },
+      "retained_errors": 166,
+      "return_frame": 512,
+      "returned_correct": 346,
+      "role_and_verb_error": 15,
+      "verb": {
+        "both_roles": 202,
+        "both_signs": 197,
+        "both_signs_by_family": [
+          105,
+          92
+        ],
+        "by_cell": [
+          99,
+          107,
+          109,
+          109
+        ],
+        "family": [
+          222,
+          202
+        ],
+        "hits": 424,
+        "perfect_blocks": 19,
+        "polarity": [
+          222,
+          202
+        ]
+      },
+      "verb_confusion": {
+        "give>lend": 45,
+        "give>send": 20,
+        "give>show": 3,
+        "lend>send": 7,
+        "sell>mail": 3,
+        "send>lend": 1,
+        "show>lend": 1,
+        "show>send": 8
+      }
+    },
+    "order_given": {
+      "direction": {
+        "both_roles": 195,
+        "both_signs": 211,
+        "both_signs_by_family": [
+          99,
+          112
+        ],
+        "by_cell": [
+          118,
+          98,
+          109,
+          122
+        ],
+        "family": [
+          214,
+          233
+        ],
+        "hits": 447,
+        "perfect_blocks": 8,
+        "polarity": [
+          223,
+          224
+        ]
+      },
+      "fact": {
+        "both_roles": 155,
+        "both_signs": 163,
+        "both_signs_by_family": [
+          80,
+          83
+        ],
+        "by_cell": [
+          93,
+          80,
+          94,
+          103
+        ],
+        "family": [
+          184,
+          186
+        ],
+        "hits": 370,
+        "perfect_blocks": 5,
+        "polarity": [
+          197,
+          173
+        ]
+      },
+      "item_count": 512,
+      "lost_available": 114,
+      "negation_changes_actor": 25,
+      "negation_changes_verb": 34,
+      "only_role_error": 54,
+      "only_verb_error": 77,
+      "polarity": {
+        "both_roles": 256,
+        "both_signs": 256,
+        "both_signs_by_family": [
+          128,
+          128
+        ],
+        "by_cell": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "family": [
+          256,
+          256
+        ],
+        "hits": 512,
+        "perfect_blocks": 32,
+        "polarity": [
+          256,
+          256
+        ]
+      },
+      "retained_errors": 142,
+      "return_frame": 512,
+      "returned_correct": 370,
+      "role_and_verb_error": 11,
+      "verb": {
+        "both_roles": 203,
+        "both_signs": 197,
+        "both_signs_by_family": [
+          104,
+          93
+        ],
+        "by_cell": [
+          101,
+          107,
+          108,
+          108
+        ],
+        "family": [
+          222,
+          202
+        ],
+        "hits": 424,
+        "perfect_blocks": 20,
+        "polarity": [
+          223,
+          201
+        ]
+      },
+      "verb_confusion": {
+        "give>lend": 45,
+        "give>send": 20,
+        "give>show": 3,
+        "lend>send": 6,
+        "sell>mail": 2,
+        "send>lend": 3,
+        "show>lend": 1,
+        "show>send": 8
+      }
+    },
+    "pair_native": {
+      "direction": {
+        "both_roles": 99,
+        "both_signs": 133,
+        "both_signs_by_family": [
+          65,
+          68
+        ],
+        "by_cell": [
+          65,
+          77,
+          65,
+          112
+        ],
+        "family": [
+          167,
+          152
+        ],
+        "hits": 319,
+        "perfect_blocks": 0,
+        "polarity": [
+          169,
+          150
+        ]
+      },
+      "fact": {
+        "both_roles": 73,
+        "both_signs": 99,
+        "both_signs_by_family": [
+          50,
+          49
+        ],
+        "by_cell": [
+          50,
+          60,
+          55,
+          92
+        ],
+        "family": [
+          139,
+          118
+        ],
+        "hits": 257,
+        "perfect_blocks": 0,
+        "polarity": [
+          146,
+          111
+        ]
+      },
+      "item_count": 512,
+      "lost_available": 227,
+      "negation_changes_actor": 53,
+      "negation_changes_verb": 38,
+      "only_role_error": 160,
+      "only_verb_error": 62,
+      "polarity": {
+        "both_roles": 256,
+        "both_signs": 256,
+        "both_signs_by_family": [
+          128,
+          128
+        ],
+        "by_cell": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "family": [
+          256,
+          256
+        ],
+        "hits": 512,
+        "perfect_blocks": 32,
+        "polarity": [
+          256,
+          256
+        ]
+      },
+      "retained_errors": 255,
+      "return_frame": 512,
+      "returned_correct": 257,
+      "role_and_verb_error": 33,
+      "verb": {
+        "both_roles": 199,
+        "both_signs": 191,
+        "both_signs_by_family": [
+          101,
+          90
+        ],
+        "by_cell": [
+          100,
+          102,
+          108,
+          107
+        ],
+        "family": [
+          218,
+          199
+        ],
+        "hits": 417,
+        "perfect_blocks": 19,
+        "polarity": [
+          221,
+          196
+        ]
+      },
+      "verb_confusion": {
+        "give>lend": 46,
+        "give>send": 21,
+        "give>show": 3,
+        "lend>send": 9,
+        "sell>mail": 4,
+        "send>lend": 3,
+        "show>lend": 1,
+        "show>send": 8
+      }
+    },
+    "pair_two": {
+      "direction": {
+        "both_roles": 103,
+        "both_signs": 134,
+        "both_signs_by_family": [
+          66,
+          68
+        ],
+        "by_cell": [
+          64,
+          77,
+          67,
+          113
+        ],
+        "family": [
+          168,
+          153
+        ],
+        "hits": 321,
+        "perfect_blocks": 0,
+        "polarity": [
+          170,
+          151
+        ]
+      },
+      "fact": {
+        "both_roles": 80,
+        "both_signs": 98,
+        "both_signs_by_family": [
+          49,
+          49
+        ],
+        "by_cell": [
+          49,
+          61,
+          58,
+          93
+        ],
+        "family": [
+          142,
+          119
+        ],
+        "hits": 261,
+        "perfect_blocks": 0,
+        "polarity": [
+          148,
+          113
+        ]
+      },
+      "item_count": 512,
+      "lost_available": 223,
+      "negation_changes_actor": 53,
+      "negation_changes_verb": 36,
+      "only_role_error": 158,
+      "only_verb_error": 60,
+      "polarity": {
+        "both_roles": 256,
+        "both_signs": 256,
+        "both_signs_by_family": [
+          128,
+          128
+        ],
+        "by_cell": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "family": [
+          256,
+          256
+        ],
+        "hits": 512,
+        "perfect_blocks": 32,
+        "polarity": [
+          256,
+          256
+        ]
+      },
+      "retained_errors": 251,
+      "return_frame": 512,
+      "returned_correct": 261,
+      "role_and_verb_error": 33,
+      "verb": {
+        "both_roles": 200,
+        "both_signs": 193,
+        "both_signs_by_family": [
+          103,
+          90
+        ],
+        "by_cell": [
+          101,
+          103,
+          108,
+          107
+        ],
+        "family": [
+          220,
+          199
+        ],
+        "hits": 419,
+        "perfect_blocks": 19,
+        "polarity": [
+          221,
+          198
+        ]
+      },
+      "verb_confusion": {
+        "give>lend": 46,
+        "give>send": 21,
+        "give>show": 3,
+        "lend>send": 7,
+        "sell>mail": 4,
+        "send>lend": 3,
+        "show>lend": 1,
+        "show>send": 8
+      }
+    },
+    "pooled": {
+      "direction": {
+        "both_roles": 161,
+        "both_signs": 189,
+        "both_signs_by_family": [
+          104,
+          85
+        ],
+        "by_cell": [
+          108,
+          99,
+          86,
+          116
+        ],
+        "family": [
+          221,
+          188
+        ],
+        "hits": 409,
+        "perfect_blocks": 5,
+        "polarity": [
+          204,
+          205
+        ]
+      },
+      "fact": {
+        "both_roles": 132,
+        "both_signs": 149,
+        "both_signs_by_family": [
+          86,
+          63
+        ],
+        "by_cell": [
+          87,
+          82,
+          77,
+          99
+        ],
+        "family": [
+          194,
+          151
+        ],
+        "hits": 345,
+        "perfect_blocks": 4,
+        "polarity": [
+          183,
+          162
+        ]
+      },
+      "item_count": 512,
+      "lost_available": 139,
+      "negation_changes_actor": 31,
+      "negation_changes_verb": 32,
+      "only_role_error": 82,
+      "only_verb_error": 64,
+      "polarity": {
+        "both_roles": 256,
+        "both_signs": 256,
+        "both_signs_by_family": [
+          128,
+          128
+        ],
+        "by_cell": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "family": [
+          256,
+          256
+        ],
+        "hits": 512,
+        "perfect_blocks": 32,
+        "polarity": [
+          256,
+          256
+        ]
+      },
+      "retained_errors": 167,
+      "return_frame": 512,
+      "returned_correct": 345,
+      "role_and_verb_error": 21,
+      "verb": {
+        "both_roles": 205,
+        "both_signs": 199,
+        "both_signs_by_family": [
+          105,
+          94
+        ],
+        "by_cell": [
+          102,
+          107,
+          109,
+          109
+        ],
+        "family": [
+          223,
+          204
+        ],
+        "hits": 427,
+        "perfect_blocks": 21,
+        "polarity": [
+          224,
+          203
+        ]
+      },
+      "verb_confusion": {
+        "give>lend": 46,
+        "give>send": 19,
+        "give>show": 3,
+        "lend>send": 5,
+        "sell>mail": 3,
+        "send>lend": 1,
+        "show>send": 8
+      }
+    },
+    "projected": {
+      "direction": {
+        "both_roles": 165,
+        "both_signs": 199,
+        "both_signs_by_family": [
+          109,
+          90
+        ],
+        "by_cell": [
+          115,
+          99,
+          88,
+          115
+        ],
+        "family": [
+          223,
+          194
+        ],
+        "hits": 417,
+        "perfect_blocks": 8,
+        "polarity": [
+          206,
+          211
+        ]
+      },
+      "fact": {
+        "both_roles": 129,
+        "both_signs": 152,
+        "both_signs_by_family": [
+          90,
+          62
+        ],
+        "by_cell": [
+          89,
+          81,
+          76,
+          98
+        ],
+        "family": [
+          196,
+          148
+        ],
+        "hits": 344,
+        "perfect_blocks": 5,
+        "polarity": [
+          181,
+          163
+        ]
+      },
+      "item_count": 512,
+      "lost_available": 140,
+      "negation_changes_actor": 19,
+      "negation_changes_verb": 34,
+      "only_role_error": 80,
+      "only_verb_error": 73,
+      "polarity": {
+        "both_roles": 256,
+        "both_signs": 256,
+        "both_signs_by_family": [
+          128,
+          128
+        ],
+        "by_cell": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "family": [
+          256,
+          256
+        ],
+        "hits": 512,
+        "perfect_blocks": 32,
+        "polarity": [
+          256,
+          256
+        ]
+      },
+      "retained_errors": 168,
+      "return_frame": 512,
+      "returned_correct": 344,
+      "role_and_verb_error": 15,
+      "verb": {
+        "both_roles": 202,
+        "both_signs": 197,
+        "both_signs_by_family": [
+          105,
+          92
+        ],
+        "by_cell": [
+          99,
+          107,
+          109,
+          109
+        ],
+        "family": [
+          222,
+          202
+        ],
+        "hits": 424,
+        "perfect_blocks": 19,
+        "polarity": [
+          222,
+          202
+        ]
+      },
+      "verb_confusion": {
+        "give>lend": 45,
+        "give>send": 20,
+        "give>show": 3,
+        "lend>send": 7,
+        "sell>mail": 3,
+        "send>lend": 1,
+        "show>lend": 1,
+        "show>send": 8
+      }
+    },
+    "q56": {
+      "direction": {
+        "both_roles": 155,
+        "both_signs": 191,
+        "both_signs_by_family": [
+          106,
+          85
+        ],
+        "by_cell": [
+          115,
+          93,
+          88,
+          113
+        ],
+        "family": [
+          220,
+          189
+        ],
+        "hits": 409,
+        "perfect_blocks": 4,
+        "polarity": [
+          204,
+          205
+        ]
+      },
+      "fact": {
+        "both_roles": 120,
+        "both_signs": 147,
+        "both_signs_by_family": [
+          88,
+          59
+        ],
+        "by_cell": [
+          89,
+          75,
+          77,
+          95
+        ],
+        "family": [
+          191,
+          145
+        ],
+        "hits": 336,
+        "perfect_blocks": 2,
+        "polarity": [
+          180,
+          156
+        ]
+      },
+      "item_count": 512,
+      "lost_available": 148,
+      "negation_changes_actor": 27,
+      "negation_changes_verb": 37,
+      "only_role_error": 88,
+      "only_verb_error": 73,
+      "polarity": {
+        "both_roles": 256,
+        "both_signs": 256,
+        "both_signs_by_family": [
+          128,
+          128
+        ],
+        "by_cell": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "family": [
+          256,
+          256
+        ],
+        "hits": 512,
+        "perfect_blocks": 32,
+        "polarity": [
+          256,
+          256
+        ]
+      },
+      "retained_errors": 176,
+      "return_frame": 512,
+      "returned_correct": 336,
+      "role_and_verb_error": 15,
+      "verb": {
+        "both_roles": 203,
+        "both_signs": 196,
+        "both_signs_by_family": [
+          105,
+          91
+        ],
+        "by_cell": [
+          100,
+          107,
+          109,
+          108
+        ],
+        "family": [
+          223,
+          201
+        ],
+        "hits": 424,
+        "perfect_blocks": 19,
+        "polarity": [
+          223,
+          201
+        ]
+      },
+      "verb_confusion": {
+        "give>lend": 44,
+        "give>send": 20,
+        "give>show": 4,
+        "lend>send": 6,
+        "sell>mail": 4,
+        "send>lend": 1,
+        "show>lend": 1,
+        "show>send": 8
+      }
+    },
+    "relative": {
+      "direction": {
+        "both_roles": 156,
+        "both_signs": 177,
+        "both_signs_by_family": [
+          108,
+          69
+        ],
+        "by_cell": [
+          84,
+          110,
+          79,
+          115
+        ],
+        "family": [
+          222,
+          166
+        ],
+        "hits": 388,
+        "perfect_blocks": 7,
+        "polarity": [
+          192,
+          196
+        ]
+      },
+      "fact": {
+        "both_roles": 128,
+        "both_signs": 139,
+        "both_signs_by_family": [
+          89,
+          50
+        ],
+        "by_cell": [
+          67,
+          92,
+          69,
+          98
+        ],
+        "family": [
+          195,
+          131
+        ],
+        "hits": 326,
+        "perfect_blocks": 5,
+        "polarity": [
+          172,
+          154
+        ]
+      },
+      "item_count": 512,
+      "lost_available": 158,
+      "negation_changes_actor": 34,
+      "negation_changes_verb": 32,
+      "only_role_error": 98,
+      "only_verb_error": 62,
+      "polarity": {
+        "both_roles": 256,
+        "both_signs": 256,
+        "both_signs_by_family": [
+          128,
+          128
+        ],
+        "by_cell": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "family": [
+          256,
+          256
+        ],
+        "hits": 512,
+        "perfect_blocks": 32,
+        "polarity": [
+          256,
+          256
+        ]
+      },
+      "retained_errors": 186,
+      "return_frame": 512,
+      "returned_correct": 326,
+      "role_and_verb_error": 26,
+      "verb": {
+        "both_roles": 202,
+        "both_signs": 198,
+        "both_signs_by_family": [
+          105,
+          93
+        ],
+        "by_cell": [
+          100,
+          107,
+          108,
+          109
+        ],
+        "family": [
+          222,
+          202
+        ],
+        "hits": 424,
+        "perfect_blocks": 20,
+        "polarity": [
+          222,
+          202
+        ]
+      },
+      "verb_confusion": {
+        "give>lend": 45,
+        "give>send": 21,
+        "give>show": 3,
+        "lend>send": 7,
+        "sell>mail": 3,
+        "send>lend": 1,
+        "show>send": 8
+      }
+    },
+    "reverse_sign": {
+      "direction": {
+        "both_roles": 30,
+        "both_signs": 43,
+        "both_signs_by_family": [
+          12,
+          31
+        ],
+        "by_cell": [
+          27,
+          28,
+          61,
+          8
+        ],
+        "family": [
+          41,
+          83
+        ],
+        "hits": 124,
+        "perfect_blocks": 0,
+        "polarity": [
+          54,
+          70
+        ]
+      },
+      "fact": {
+        "both_roles": 21,
+        "both_signs": 29,
+        "both_signs_by_family": [
+          8,
+          21
+        ],
+        "by_cell": [
+          18,
+          23,
+          47,
+          6
+        ],
+        "family": [
+          31,
+          63
+        ],
+        "hits": 94,
+        "perfect_blocks": 0,
+        "polarity": [
+          40,
+          54
+        ]
+      },
+      "item_count": 512,
+      "lost_available": 390,
+      "negation_changes_actor": 38,
+      "negation_changes_verb": 36,
+      "only_role_error": 313,
+      "only_verb_error": 30,
+      "polarity": {
+        "both_roles": 256,
+        "both_signs": 256,
+        "both_signs_by_family": [
+          128,
+          128
+        ],
+        "by_cell": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "family": [
+          256,
+          256
+        ],
+        "hits": 512,
+        "perfect_blocks": 32,
+        "polarity": [
+          256,
+          256
+        ]
+      },
+      "retained_errors": 418,
+      "return_frame": 512,
+      "returned_correct": 94,
+      "role_and_verb_error": 75,
+      "verb": {
+        "both_roles": 191,
+        "both_signs": 189,
+        "both_signs_by_family": [
+          100,
+          89
+        ],
+        "by_cell": [
+          102,
+          100,
+          105,
+          100
+        ],
+        "family": [
+          212,
+          195
+        ],
+        "hits": 407,
+        "perfect_blocks": 20,
+        "polarity": [
+          213,
+          194
+        ]
+      },
+      "verb_confusion": {
+        "give>lend": 44,
+        "give>send": 34,
+        "give>show": 2,
+        "lend>send": 8,
+        "sell>mail": 1,
+        "send>lend": 7,
+        "show>send": 9
+      }
+    },
+    "swap_gate": {
+      "direction": {
+        "both_roles": 142,
+        "both_signs": 183,
+        "both_signs_by_family": [
+          105,
+          78
+        ],
+        "by_cell": [
+          116,
+          89,
+          111,
+          75
+        ],
+        "family": [
+          220,
+          171
+        ],
+        "hits": 391,
+        "perfect_blocks": 5,
+        "polarity": [
+          195,
+          196
+        ]
+      },
+      "fact": {
+        "both_roles": 119,
+        "both_signs": 145,
+        "both_signs_by_family": [
+          87,
+          58
+        ],
+        "by_cell": [
+          92,
+          78,
+          96,
+          65
+        ],
+        "family": [
+          194,
+          137
+        ],
+        "hits": 331,
+        "perfect_blocks": 3,
+        "polarity": [
+          174,
+          157
+        ]
+      },
+      "item_count": 512,
+      "lost_available": 153,
+      "negation_changes_actor": 25,
+      "negation_changes_verb": 35,
+      "only_role_error": 90,
+      "only_verb_error": 60,
+      "polarity": {
+        "both_roles": 256,
+        "both_signs": 256,
+        "both_signs_by_family": [
+          128,
+          128
+        ],
+        "by_cell": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "family": [
+          256,
+          256
+        ],
+        "hits": 512,
+        "perfect_blocks": 32,
+        "polarity": [
+          256,
+          256
+        ]
+      },
+      "retained_errors": 181,
+      "return_frame": 512,
+      "returned_correct": 331,
+      "role_and_verb_error": 31,
+      "verb": {
+        "both_roles": 201,
+        "both_signs": 195,
+        "both_signs_by_family": [
+          105,
+          90
+        ],
+        "by_cell": [
+          101,
+          106,
+          108,
+          106
+        ],
+        "family": [
+          223,
+          198
+        ],
+        "hits": 421,
+        "perfect_blocks": 20,
+        "polarity": [
+          221,
+          200
+        ]
+      },
+      "verb_confusion": {
+        "give>lend": 45,
+        "give>send": 23,
+        "give>show": 2,
+        "lend>send": 5,
+        "sell>mail": 3,
+        "send>lend": 4,
+        "show>lend": 1,
+        "show>send": 8
+      }
+    }
+  },
+  "ceiling": {
+    "first_match": {
+      "0": 297,
+      "5": 118,
+      "6": 69,
+      "absent": 28
+    },
+    "frozen": {
+      "both_roles": 235,
+      "both_signs": 233,
+      "both_signs_by_family": [
+        119,
+        114
+      ],
+      "by_cell": [
+        121,
+        119,
+        122,
+        122
+      ],
+      "family": [
+        246,
+        238
+      ],
+      "hits": 484,
+      "perfect_blocks": 26,
+      "polarity": [
+        251,
+        233
+      ]
+    },
+    "plus_all_swaps": {
+      "both_roles": 243,
+      "both_signs": 239,
+      "both_signs_by_family": [
+        120,
+        119
+      ],
+      "by_cell": [
+        122,
+        122,
+        124,
+        125
+      ],
+      "family": [
+        248,
+        245
+      ],
+      "hits": 493,
+      "perfect_blocks": 28,
+      "polarity": [
+        254,
+        239
+      ]
+    },
+    "plus_reverse_polarity": {
+      "both_roles": 235,
+      "both_signs": 233,
+      "both_signs_by_family": [
+        119,
+        114
+      ],
+      "by_cell": [
+        121,
+        119,
+        122,
+        122
+      ],
+      "family": [
+        246,
+        238
+      ],
+      "hits": 484,
+      "perfect_blocks": 26,
+      "polarity": [
+        251,
+        233
+      ]
+    },
+    "plus_reverse_verb": {
+      "both_roles": 243,
+      "both_signs": 239,
+      "both_signs_by_family": [
+        120,
+        119
+      ],
+      "by_cell": [
+        122,
+        122,
+        124,
+        125
+      ],
+      "family": [
+        248,
+        245
+      ],
+      "hits": 493,
+      "perfect_blocks": 28,
+      "polarity": [
+        254,
+        239
+      ]
+    }
+  },
+  "comparisons": {
+    "focus__linear59": {
+      "both_signs": {
+        "change_pp": -3.90625,
+        "harms": 15,
+        "matched95": [
+          -7.03125,
+          -0.78125
+        ],
+        "repairs": 5,
+        "stratified95": [
+          -7.03125,
+          -0.78125
+        ]
+      },
+      "direction": {
+        "change_pp": -2.9296875,
+        "harms": 28,
+        "matched95": [
+          -5.078125,
+          -0.9765625
+        ],
+        "repairs": 13,
+        "stratified95": [
+          -5.078125,
+          -0.78125
+        ]
+      },
+      "fact": {
+        "change_pp": -2.9296875,
+        "harms": 25,
+        "matched95": [
+          -4.8828125,
+          -1.171875
+        ],
+        "repairs": 10,
+        "stratified95": [
+          -5.078125,
+          -0.9765625
+        ]
+      }
+    },
+    "focus__order_given": {
+      "both_signs": {
+        "change_pp": -10.15625,
+        "harms": 30,
+        "matched95": [
+          -14.84375,
+          -5.859375
+        ],
+        "repairs": 4,
+        "stratified95": [
+          -14.453125,
+          -5.859375
+        ]
+      },
+      "direction": {
+        "change_pp": -11.5234375,
+        "harms": 67,
+        "matched95": [
+          -14.84375,
+          -8.203125
+        ],
+        "repairs": 8,
+        "stratified95": [
+          -15.0390625,
+          -8.0078125
+        ]
+      },
+      "fact": {
+        "change_pp": -8.7890625,
+        "harms": 53,
+        "matched95": [
+          -12.3046875,
+          -5.6640625
+        ],
+        "repairs": 8,
+        "stratified95": [
+          -12.109375,
+          -5.46875
+        ]
+      }
+    },
+    "focus__pooled": {
+      "both_signs": {
+        "change_pp": -4.6875,
+        "harms": 19,
+        "matched95": [
+          -8.984375,
+          -0.78125
+        ],
+        "repairs": 7,
+        "stratified95": [
+          -8.59375,
+          -1.171875
+        ]
+      },
+      "direction": {
+        "change_pp": -4.1015625,
+        "harms": 35,
+        "matched95": [
+          -7.6171875,
+          -0.5859375
+        ],
+        "repairs": 14,
+        "stratified95": [
+          -7.03125,
+          -1.171875
+        ]
+      },
+      "fact": {
+        "change_pp": -3.90625,
+        "harms": 31,
+        "matched95": [
+          -7.03125,
+          -0.78125
+        ],
+        "repairs": 11,
+        "stratified95": [
+          -6.4453125,
+          -1.3671875
+        ]
+      }
+    },
+    "focus__q56": {
+      "both_signs": {
+        "change_pp": -3.90625,
+        "harms": 31,
+        "matched95": [
+          -9.765625,
+          2.734375
+        ],
+        "repairs": 21,
+        "stratified95": [
+          -8.984375,
+          1.953125
+        ]
+      },
+      "direction": {
+        "change_pp": -4.1015625,
+        "harms": 62,
+        "matched95": [
+          -9.765625,
+          2.34375
+        ],
+        "repairs": 41,
+        "stratified95": [
+          -9.1796875,
+          1.5625
+        ]
+      },
+      "fact": {
+        "change_pp": -2.1484375,
+        "harms": 50,
+        "matched95": [
+          -7.2265625,
+          3.7109375
+        ],
+        "repairs": 39,
+        "stratified95": [
+          -6.8359375,
+          3.125
+        ]
+      }
+    },
+    "focus__swap_gate": {
+      "both_signs": {
+        "change_pp": -3.125,
+        "harms": 40,
+        "matched95": [
+          -8.59375,
+          2.34375
+        ],
+        "repairs": 32,
+        "stratified95": [
+          -7.8125,
+          1.953125
+        ]
+      },
+      "direction": {
+        "change_pp": -0.5859375,
+        "harms": 79,
+        "matched95": [
+          -5.859375,
+          4.4921875
+        ],
+        "repairs": 76,
+        "stratified95": [
+          -5.078125,
+          3.7109375
+        ]
+      },
+      "fact": {
+        "change_pp": -1.171875,
+        "harms": 67,
+        "matched95": [
+          -6.0546875,
+          3.515625
+        ],
+        "repairs": 61,
+        "stratified95": [
+          -5.46875,
+          2.9296875
+        ]
+      }
+    },
+    "fusion__gain_fusion": {
+      "both_signs": {
+        "change_pp": 0.0,
+        "harms": 0,
+        "matched95": [
+          0.0,
+          0.0
+        ],
+        "repairs": 0,
+        "stratified95": [
+          0.0,
+          0.0
+        ]
+      },
+      "direction": {
+        "change_pp": -0.1953125,
+        "harms": 1,
+        "matched95": [
+          -0.5859375,
+          0.0
+        ],
+        "repairs": 0,
+        "stratified95": [
+          -0.5859375,
+          0.0
+        ]
+      },
+      "fact": {
+        "change_pp": -0.1953125,
+        "harms": 1,
+        "matched95": [
+          -0.5859375,
+          0.0
+        ],
+        "repairs": 0,
+        "stratified95": [
+          -0.5859375,
+          0.0
+        ]
+      }
+    },
+    "fusion__native_fusion": {
+      "both_signs": {
+        "change_pp": 0.0,
+        "harms": 0,
+        "matched95": [
+          0.0,
+          0.0
+        ],
+        "repairs": 0,
+        "stratified95": [
+          0.0,
+          0.0
+        ]
+      },
+      "direction": {
+        "change_pp": -0.1953125,
+        "harms": 1,
+        "matched95": [
+          -0.5859375,
+          0.0
+        ],
+        "repairs": 0,
+        "stratified95": [
+          -0.5859375,
+          0.0
+        ]
+      },
+      "fact": {
+        "change_pp": -0.1953125,
+        "harms": 1,
+        "matched95": [
+          -0.5859375,
+          0.0
+        ],
+        "repairs": 0,
+        "stratified95": [
+          -0.5859375,
+          0.0
+        ]
+      }
+    },
+    "fusion__projected": {
+      "both_signs": {
+        "change_pp": -0.390625,
+        "harms": 2,
+        "matched95": [
+          -1.171875,
+          0.0
+        ],
+        "repairs": 1,
+        "stratified95": [
+          -1.5625,
+          0.78125
+        ]
+      },
+      "direction": {
+        "change_pp": 0.1953125,
+        "harms": 4,
+        "matched95": [
+          -0.5859375,
+          0.9765625
+        ],
+        "repairs": 5,
+        "stratified95": [
+          -0.9765625,
+          1.5625
+        ]
+      },
+      "fact": {
+        "change_pp": 0.1953125,
+        "harms": 4,
+        "matched95": [
+          -0.5859375,
+          0.9765625
+        ],
+        "repairs": 5,
+        "stratified95": [
+          -0.9765625,
+          1.5625
+        ]
+      }
+    },
+    "fusion__q56": {
+      "both_signs": {
+        "change_pp": 1.5625,
+        "harms": 12,
+        "matched95": [
+          -3.515625,
+          6.640625
+        ],
+        "repairs": 16,
+        "stratified95": [
+          -2.734375,
+          6.25
+        ]
+      },
+      "direction": {
+        "change_pp": 1.7578125,
+        "harms": 20,
+        "matched95": [
+          -2.34375,
+          6.4453125
+        ],
+        "repairs": 29,
+        "stratified95": [
+          -1.953125,
+          5.859375
+        ]
+      },
+      "fact": {
+        "change_pp": 1.7578125,
+        "harms": 17,
+        "matched95": [
+          -2.1484375,
+          6.25
+        ],
+        "repairs": 26,
+        "stratified95": [
+          -1.5625,
+          5.46875
+        ]
+      }
+    },
+    "linear59__q56": {
+      "both_signs": {
+        "change_pp": 0.0,
+        "harms": 22,
+        "matched95": [
+          -5.869140624999991,
+          7.03125
+        ],
+        "repairs": 22,
+        "stratified95": [
+          -5.859375,
+          6.25
+        ]
+      },
+      "direction": {
+        "change_pp": -1.171875,
+        "harms": 46,
+        "matched95": [
+          -6.640625,
+          4.8828125
+        ],
+        "repairs": 40,
+        "stratified95": [
+          -6.640625,
+          4.4921875
+        ]
+      },
+      "fact": {
+        "change_pp": 0.78125,
+        "harms": 34,
+        "matched95": [
+          -4.4921875,
+          6.640625
+        ],
+        "repairs": 38,
+        "stratified95": [
+          -4.296875,
+          6.25
+        ]
+      }
+    },
+    "native_fusion__q56": {
+      "both_signs": {
+        "change_pp": 1.5625,
+        "harms": 12,
+        "matched95": [
+          -3.515625,
+          6.640625
+        ],
+        "repairs": 16,
+        "stratified95": [
+          -2.734375,
+          6.25
+        ]
+      },
+      "direction": {
+        "change_pp": 1.953125,
+        "harms": 19,
+        "matched95": [
+          -2.1533203124999956,
+          6.640625
+        ],
+        "repairs": 29,
+        "stratified95": [
+          -1.7578125,
+          6.0546875
+        ]
+      },
+      "fact": {
+        "change_pp": 1.953125,
+        "harms": 16,
+        "matched95": [
+          -1.953125,
+          6.4453125
+        ],
+        "repairs": 26,
+        "stratified95": [
+          -1.3671875,
+          5.6640625
+        ]
+      }
+    },
+    "pair_two__pair_native": {
+      "both_signs": {
+        "change_pp": -0.390625,
+        "harms": 6,
+        "matched95": [
+          -3.125,
+          2.34375
+        ],
+        "repairs": 5,
+        "stratified95": [
+          -3.125,
+          1.953125
+        ]
+      },
+      "direction": {
+        "change_pp": 0.390625,
+        "harms": 17,
+        "matched95": [
+          -1.5625,
+          2.34375
+        ],
+        "repairs": 19,
+        "stratified95": [
+          -1.953125,
+          2.734375
+        ]
+      },
+      "fact": {
+        "change_pp": 0.78125,
+        "harms": 12,
+        "matched95": [
+          -0.9765625,
+          2.5390625
+        ],
+        "repairs": 16,
+        "stratified95": [
+          -0.9765625,
+          2.734375
+        ]
+      }
+    },
+    "pooled__linear59": {
+      "both_signs": {
+        "change_pp": 0.78125,
+        "harms": 4,
+        "matched95": [
+          -1.5625,
+          3.125
+        ],
+        "repairs": 6,
+        "stratified95": [
+          -1.5625,
+          3.125
+        ]
+      },
+      "direction": {
+        "change_pp": 1.171875,
+        "harms": 7,
+        "matched95": [
+          -0.78125,
+          2.9296875
+        ],
+        "repairs": 13,
+        "stratified95": [
+          -0.78125,
+          3.125
+        ]
+      },
+      "fact": {
+        "change_pp": 0.9765625,
+        "harms": 5,
+        "matched95": [
+          -0.78125,
+          2.5390625
+        ],
+        "repairs": 10,
+        "stratified95": [
+          -0.78125,
+          2.734375
+        ]
+      }
+    },
+    "pooled__q56": {
+      "both_signs": {
+        "change_pp": 0.78125,
+        "harms": 21,
+        "matched95": [
+          -5.46875,
+          7.8125
+        ],
+        "repairs": 23,
+        "stratified95": [
+          -5.078125,
+          6.640625
+        ]
+      },
+      "direction": {
+        "change_pp": 0.0,
+        "harms": 41,
+        "matched95": [
+          -5.6640625,
+          6.0546875
+        ],
+        "repairs": 41,
+        "stratified95": [
+          -5.078125,
+          5.46875
+        ]
+      },
+      "fact": {
+        "change_pp": 1.7578125,
+        "harms": 31,
+        "matched95": [
+          -3.515625,
+          7.421875
+        ],
+        "repairs": 40,
+        "stratified95": [
+          -3.125,
+          6.8359375
+        ]
+      }
+    }
+  },
+  "order": {
+    "both_roles": 164,
+    "both_signs": 161,
+    "both_signs_by_family": [
+      97,
+      64
+    ],
+    "by_cell": [
+      49,
+      128,
+      33,
+      128
+    ],
+    "family": [
+      210,
+      128
+    ],
+    "hits": 338,
+    "perfect_blocks": 4,
+    "polarity": [
+      168,
+      170
+    ]
+  },
+  "same_frame": 354,
+  "same_text": 342,
+  "unique": 354
+}
