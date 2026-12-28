@@ -1,0 +1,114 @@
+{
+  "budgets": [
+    42,
+    52,
+    62,
+    72,
+    82,
+    102
+  ],
+  "credits": {
+    "attempt": 7,
+    "manifest": 2,
+    "per_title": 1,
+    "verification": 3
+  },
+  "policies": [
+    "fixed",
+    "facts",
+    "low_gap",
+    "value",
+    "value_no_titles"
+  ],
+  "seed": 590501,
+  "split": {
+    "calibration": {
+      "answers_input": "571db3bba3020b15ec193909001bc4886897c736168b03e9860a3072f5bfa966",
+      "bundles": 192,
+      "by_reports": {
+        "2": 64,
+        "3": 64,
+        "4": 64
+      },
+      "inputs": "6fa7036178b3b352eee660f1219aea6126cb317a2a0708e85ed1d8d62790aa4e",
+      "records": 1536
+    },
+    "test": {
+      "answers_input": "647c6489ce352ff50e97d098efbf27d26851fc497964ed1290221ab46c6045a5",
+      "bundles": 384,
+      "by_reports": {
+        "2": 128,
+        "3": 128,
+        "4": 128
+      },
+      "inputs": "bca5ea3a1845b8330111c742687b9cf37b8003705079c134f2f117b1369e568a",
+      "records": 3072
+    }
+  },
+  "status": [
+    "actual",
+    "plan",
+    "quote",
+    "stale"
+  ],
+  "test": [
+    [
+      "Lale",
+      "Noor",
+      "Oscar",
+      "Manu",
+      "Uma",
+      "Reid",
+      "Tao",
+      "Isa",
+      "Vera",
+      "Gemma",
+      "Korbin",
+      "Enid"
+    ],
+    [
+      "mail",
+      "give",
+      "show"
+    ],
+    [
+      "vases",
+      "trays",
+      "badges",
+      "satchels",
+      "shawls",
+      "patches"
+    ]
+  ],
+  "title_model": "0.67 matching class, 0.18 generic, 0.15 uniformly drawn from the four class titles",
+  "titles": [
+    "Dispatch journal",
+    "North desk circular",
+    "South desk circular",
+    "Inventory memo",
+    "Shift report"
+  ],
+  "train": [
+    [
+      "Amaya",
+      "Bruno",
+      "Cato",
+      "Dima",
+      "Edda",
+      "Faye",
+      "Gideon",
+      "Haru"
+    ],
+    [
+      "send",
+      "sell",
+      "lend"
+    ],
+    [
+      "plates",
+      "rugs",
+      "pins",
+      "forks"
+    ]
+  ]
+}
