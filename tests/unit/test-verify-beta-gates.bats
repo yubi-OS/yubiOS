@@ -22,6 +22,15 @@ verify() { run python3 "$SCRIPT" --repo "$FAKE" "$@"; }
 
 zeros() { printf '0%.0s' $(seq 64); }
 
+close_omn215_fixture() {
+  # Replace the evidence as well as the status so neither case inherits a real run.
+  local evidence='`scripts/verify-beta-gates.py`, `tests/unit/test-verify-beta-gates.bats`, `tests/unit/test_beta_release.py`'
+  if [ -n "${1:-}" ]; then
+    evidence="run $1, $evidence"
+  fi
+  sed -i -E "s#^(\| OMN-215 \| P1 \| )[^|]*\|[^|]*\|#\1Closed | $evidence |#" "$FAKE/docs/BETA.md"
+}
+
 @test "offline gates pass on the repository as committed" {
   run python3 "$SCRIPT" --repo "$REPO_ROOT" --offline
   echo "$output"
@@ -204,7 +213,7 @@ PY
 
 @test "release mode passes R2 once every P0 and P1 row is Closed with resolvable evidence" {
   sed -i -E 's/^(\| OMN-[0-9]+ \| P[01] \| )(Open|Code Shipped \(Hardware Proof Pending\))( \|)/\1Closed\3/' "$FAKE/docs/BETA.md"
-  sed -i '/^| OMN-215 |/s/Closed |/Closed | run 12345678901, /' "$FAKE/docs/BETA.md"
+  close_omn215_fixture 12345678901
   sed -i -E 's/^- \[ \] P([01]):/- [x] P\1:/' "$FAKE/docs/TODO.md"
   sed -i -E '/^\| B-BETA-P[01] \|/d' "$FAKE/docs/BLOCKERS.md"
   verify --offline --release-tag v0.9.0-beta.1 --no-network
@@ -243,7 +252,7 @@ print("REPORT_OK", r["ok"])
 }
 
 @test "OMN-215 cannot be closed on source paths alone" {
-  sed -i -E 's/^(\| OMN-215 \| P1 \| )Code Shipped \(Hardware Proof Pending\)/\1Closed/' "$FAKE/docs/BETA.md"
+  close_omn215_fixture
   verify --offline
   [ "$status" -eq 1 ]
   [[ "$output" == *"OMN-215: Closed needs a prior main rehearsal run"* ]]
