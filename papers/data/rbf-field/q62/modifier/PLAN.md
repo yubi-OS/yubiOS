@@ -1,0 +1,3 @@
+# Q62b · One-word sensitivity after the placement result
+
+Hold all readers, event fields, controls and gate thresholds fixed. Insert “actually” before the lexical verb of every asserted transfer on the matched placement panel. This adverb appeared in Q62 training, and caused a boundary failure in Q61. Test the bare-vector selector here, separate from source extraction. Use fresh full-report encodings. Rebuild lists and seal them before caption feedback, then seal choices before scoring. Repeat the placement gate and measure decision changes and changes in coverage on the same ordered reports. This is a paired sensitivity check on existing events, not independent replication on new dyads. Keep the original Q62 loss and Q62b result regardless of this outcome.

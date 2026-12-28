@@ -22,7 +22,8 @@ ARMS = ("q56", "matched", "q62", "roles", "ungated", "fusion")
 
 def fixed(folder, name):
     p = folder / (name + ".json")
-    if sha(p) != sha(DEST / p.name):
+    archive = DEST.parent / "modifier" if folder.name == "modifier" else DEST
+    if sha(p) != sha(archive / p.name):
         raise ValueError("placement lock " + name)
     return load(p)
 
