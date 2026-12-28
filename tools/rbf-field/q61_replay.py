@@ -11,6 +11,8 @@ import q61_challenge as challenge
 import q61_evaluate as evaluation
 import q61_events
 import q61_geometry as geometry
+import q61_modifier as modifier
+import q61_modifier_run as followup
 import q61_run as run
 import q61_scope as scope
 import q61_slots
@@ -45,6 +47,13 @@ def public():
     diagnostic["holdout"] = sha(path)
     check("scope-fit", diagnostic["fit"])
     check("scope", diagnostic)
+    with TemporaryDirectory() as scratch:
+        folder = Path(scratch)
+        modifier.prepare(folder)
+        if sha(folder / "audit.json") != sha(modifier.ROOT / "audit.json"):
+            raise ValueError("different modifier fixture or fit")
+    check("modifier/diagnostic", modifier.diagnostics())
+    check("modifier/results", followup.evaluate())
     print("Public Q61 replay passed")
 
 
@@ -114,6 +123,16 @@ def private(raw, folder):
         "bias",
     )
     compare(runtime(raw, folder), load(ROOT / "runtime.json"), "runtime")
+    alt = folder / "modifier"
+    modifier.prepare(alt)
+    for f in (raw / "modifier").glob("*.f32"):
+        shutil.copyfile(f, alt / f.name)
+    followup.propose(raw, alt)
+    followup.select(raw, alt)
+    for name in ("audit", "panel", "cuts", "menu", "lists", "choices", "selected"):
+        f = name + ".json"
+        if sha(alt / f) != sha(modifier.ROOT / f):
+            raise ValueError("modifier drift " + name)
     print("Private Q61 replay passed")
 
 

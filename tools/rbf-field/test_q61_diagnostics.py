@@ -66,3 +66,34 @@ class Diagnostics(unittest.TestCase):
         for ix in (None, -1, True, 9):
             with self.assertRaises(ValueError):
                 caption(["caption"] * 9, ix)
+
+
+class Modifier(unittest.TestCase):
+    def test_augmented_offsets(self):
+        from q61_modifier import _insert
+
+        x, y = "3 coins were not sold to Tess by Milo", "Aria gave Iris 4 books"
+        report = x + ", while " + y
+        text, new = _insert(
+            report, {(0, len(x)): True, (len(x) + 8, len(report)): False}, "recently"
+        )
+        self.assertEqual(
+            [text[a:b] for a, b in new],
+            [
+                "3 coins were not recently sold to Tess by Milo",
+                "Aria recently gave Iris 4 books",
+            ],
+        )
+        self.assertEqual(list(new.values()), [True, False])
+
+    def test_training_isolation(self):
+        import q61_boundary
+        from q61_modifier import TEST, TRAIN, fit, generate
+
+        self.assertFalse(set(TRAIN) & set(TEST))
+        self.assertFalse(set(TEST) & set(q61_boundary.TAG))
+        self.assertEqual(len({r["text"] for r in generate()}), 128)
+        base = q61_boundary.fit()
+        updated = fit()
+        np.testing.assert_array_equal(base["scope"], updated["scope"])
+        self.assertFalse(np.array_equal(base["boundary"], updated["boundary"]))
