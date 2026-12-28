@@ -135,6 +135,7 @@ N = len(rows)
 has_nexus = any(d["nexus_line"] is not None for d in files.values())
 has_q59 = any(r["title"].startswith("Q59 ") for r in rows)
 has_q60 = any(r["title"].startswith("Q60 ") for r in rows)
+has_companions = any(r["title"].startswith("G1–G4 ") for r in rows)
 has_q63 = any(r["title"].startswith("Q63 ") for r in rows)
 has_q62 = any(r["title"].startswith("Q62 ") for r in rows)
 has_q61 = any(r["title"].startswith("Q61 ") for r in rows)
@@ -145,6 +146,8 @@ if has_q62:
     coverage = "Q1–Q62"
 if has_q63:
     coverage = "Q1–Q63"
+if has_companions:
+    coverage += " + G1–G4"
 if has_nexus:
     coverage += "  ·  Nexus validation"
 has_powers = any(r["title"].startswith("Powers and ratios") for r in rows)
@@ -351,6 +354,8 @@ if has_q62:
     jump.append(("Q62", "Competing predicates and event identity"))
 if has_q63:
     jump.append(("Q63", "Predicate coverage and grammatical order"))
+if has_companions:
+    jump.append(("G1–G4", "Exclusion, phase and constrained growth"))
 y = 290
 stride = min(24, 220 // len(jump))
 for tag, label in jump:
@@ -495,6 +500,7 @@ preview.update(
             "Q61 ",
             "Q62 ",
             "Q63 ",
+            "G1–G4 ",
         )
     )
 )
