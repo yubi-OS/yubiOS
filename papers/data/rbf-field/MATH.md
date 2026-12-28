@@ -1,5 +1,5 @@
 # SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q58
-
+If GitHub fails to render the math, **[open the 79-page equation PDF](SSM-Tectonic-recheck.pdf)**.\
 [Q58 validation · Joint event assignments](#q58-validation) · [DATAFLOW](DATAFLOW.md#q58-validation) · [Independent reference](q58v/worlds.json) · [Grouped reports](q58v/partitions.json)
 
 [Q58 · Joint bindings and premise verification](#q58) · [DATAFLOW](DATAFLOW.md#q58) · [Results and replay](q58/README.md) · [Source tests](q58/challenge.json)
