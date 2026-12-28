@@ -105,6 +105,8 @@ def by_view(rows, pred, options):
         offered = target in menu
         stats["offered"] += offered
         stats["missed_available"] += offered and f != target
+        # Post hoc bound on a selector constrained to the chosen direction.
+        stats["offered_at_chosen_role"] += offered and roles(f) == roles(target)
         stats["role"] += roles(f) == roles(target)
         stats["payload"] += payload(f) == payload(target)
         stats["polarity"] += bool(f and f["negative"] == target["negative"])
@@ -115,6 +117,15 @@ def by_view(rows, pred, options):
             stats["proposed_verb"] += bool(f and f["verb"] == r["plan"])
         if r["kind"] in FAMILIES["dual"]:
             other = r["evening"]
+            sign = "opposite" if target["negative"] != other["negative"] else "same"
+            stats[sign + "_sign_rows"] += 1
+            stats[sign + "_sign_polarity"] += bool(
+                f and f["negative"] == target["negative"]
+            )
+            stats[sign + "_sign_fact"] += f == target
+            stats["either_at_chosen_role"] += any(
+                a in menu and roles(a) == roles(f) for a in (target, other)
+            )
             if len({payload(o) for o in menu}) > 1:
                 raise ValueError("menu no longer fixes the payload")
             stats["binding_" + binding(target, other, f)] += 1

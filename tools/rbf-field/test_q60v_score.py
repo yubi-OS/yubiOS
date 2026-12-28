@@ -27,6 +27,13 @@ class Validation(unittest.TestCase):
         metrics = by_view([row], [crossed], [[crossed]])
         self.assertEqual(metrics["crossed_count_item"], 1)
         self.assertEqual(metrics["neither_offered"], 1)
+        self.assertEqual(metrics["either_at_chosen_role"], 0)
+        other = dict(a, actor=b["actor"], recipient=b["recipient"])
+        menu = [[a, other]]
+        self.assertEqual(by_view([row], [other], menu)["offered_at_chosen_role"], 0)
+        self.assertEqual(by_view([row], [a], menu)["offered_at_chosen_role"], 1)
+        changed = dict(row, evening=dict(b, negative=not a["negative"]))
+        self.assertEqual(by_view([changed], [a], menu)["opposite_sign_fact"], 1)
         with self.assertRaises(ValueError):
             by_view([row], [a], [[a, b]])
 
