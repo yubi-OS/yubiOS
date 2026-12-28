@@ -1269,11 +1269,10 @@ The three fitted directions have positive scale. With memory score <i>m</i>, Q41
 ```math
 \begin{gathered}
 z=\begin{cases}
-\ell & g\le0,\quad \ell t>0, \\
-|\ell|\ge |t|,\\
+\ell & g\le0,\quad \ell t>0,\quad |\ell|\ge |t|, \\
 t+u(\ell-t)&\text{otherwise},
-\end{cases}
-\qquad h'_\pm=h_\pm\pm\tfrac12(\sigma z-a^\top\delta)a .
+\end{cases}\\
+h'_\pm=h_\pm\pm\tfrac12(\sigma z-a^\top\delta)a .
 \end{gathered}
 ```
 
