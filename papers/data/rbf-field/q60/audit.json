@@ -1,0 +1,193 @@
+{
+  "background_denial_rows_inclusive": [
+    [
+      128,
+      255
+    ],
+    [
+      384,
+      511
+    ]
+  ],
+  "blocks": 32,
+  "family_ranges_inclusive": {
+    "emphatic_past": [
+      0,
+      255
+    ],
+    "present_perfect": [
+      256,
+      511
+    ]
+  },
+  "keys": 16141,
+  "literal_captions": 0,
+  "marginal_blocks": {
+    "count": {
+      "2": 4,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3,
+      "8": 3,
+      "9": 3,
+      "10": 3,
+      "11": 4
+    },
+    "item": {
+      "books": 3,
+      "cards": 4,
+      "coins": 3,
+      "keys": 3,
+      "letters": 3,
+      "maps": 3,
+      "photos": 3,
+      "posters": 3,
+      "stamps": 4,
+      "tickets": 3
+    },
+    "verb": {
+      "give": 6,
+      "lend": 5,
+      "mail": 5,
+      "sell": 5,
+      "send": 6,
+      "show": 5
+    }
+  },
+  "marginal_blocks_by_stratum": [
+    {
+      "count": {
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "6": 1,
+        "7": 1,
+        "8": 1,
+        "9": 1,
+        "11": 1
+      },
+      "item": {
+        "books": 1,
+        "cards": 1,
+        "keys": 1,
+        "letters": 1,
+        "maps": 1,
+        "photos": 1,
+        "stamps": 1,
+        "tickets": 1
+      },
+      "verb": {
+        "give": 2,
+        "lend": 1,
+        "mail": 1,
+        "sell": 1,
+        "send": 2,
+        "show": 1
+      }
+    },
+    {
+      "count": {
+        "2": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "8": 1,
+        "9": 1,
+        "10": 1,
+        "11": 1
+      },
+      "item": {
+        "books": 1,
+        "cards": 1,
+        "coins": 1,
+        "maps": 1,
+        "photos": 1,
+        "posters": 1,
+        "stamps": 1,
+        "tickets": 1
+      },
+      "verb": {
+        "give": 1,
+        "lend": 2,
+        "mail": 2,
+        "sell": 1,
+        "send": 1,
+        "show": 1
+      }
+    },
+    {
+      "count": {
+        "2": 1,
+        "3": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "9": 1,
+        "10": 1,
+        "11": 1
+      },
+      "item": {
+        "books": 1,
+        "cards": 1,
+        "coins": 1,
+        "keys": 1,
+        "letters": 1,
+        "posters": 1,
+        "stamps": 1,
+        "tickets": 1
+      },
+      "verb": {
+        "give": 1,
+        "lend": 1,
+        "mail": 1,
+        "sell": 2,
+        "send": 1,
+        "show": 2
+      }
+    },
+    {
+      "count": {
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "7": 1,
+        "8": 1,
+        "10": 1,
+        "11": 1
+      },
+      "item": {
+        "cards": 1,
+        "coins": 1,
+        "keys": 1,
+        "letters": 1,
+        "maps": 1,
+        "photos": 1,
+        "posters": 1,
+        "stamps": 1
+      },
+      "verb": {
+        "give": 2,
+        "lend": 1,
+        "mail": 1,
+        "sell": 1,
+        "send": 2,
+        "show": 1
+      }
+    }
+  ],
+  "matched_pairs": 256,
+  "negative_rows": 256,
+  "overlap": {
+    "exact_fact": 0,
+    "exact_text": 0,
+    "signature": 0
+  },
+  "previous_panel_pair_overlap": 0,
+  "rows": 512,
+  "seed": 600731,
+  "sha256": "e1033bfc56c8cbc37c9b798f6bdaba10dfd4b82e2112ac058584e21b8bcab9ff",
+  "texts": 85640
+}
