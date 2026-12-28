@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[Q60 validation · Competing predicates and two transfers](#q60-validation) · [Math](MATH.md#q60-validation) · [Replay](q60/validation/README.md)
+
 [Q60 · Comparing selectors and resolving scope](#q60) · [Math](MATH.md#q60) · [Protocol](q60/PLAN.md)
 
 [Q59 implementation · Discovery and matched negation](#q59-full) · [Math](MATH.md#q59-full) · [Replay](q59/full/README.md)
@@ -3147,4 +3149,44 @@ These are [diagnostics on already scored constructions](q60/FOLLOWUP.md). Every 
 
 **Replay boundary.** The [original published choices](q60/selected.json) and [replica choices](q60/replica/selected.json) remain the basis for the frozen comparison. On resumption the 1,536-reference head, every menu and both receiver tables reproduced exactly. Seven of 33 refreshed embedding batches had different byte digests, including one source batch. One main Q60 wording changed at each width with the same meaning. All 3,072 Q56 and Q60 frame choices were unchanged. Two auxiliary grid comparisons changed a frame on the main panel. [Main differences](q60/recollection.json) and [replica differences](q60/replica/recollection.json) distinguish this from a byte-identical replay. The actual SSM judgment path reproduced all four raw and checked contradiction counts. Every pair had an endpoint below the conservative similarity gate. See [main judgments](q60/judge.json), [replica judgments](q60/replica/judge.json) and [replay instructions](q60/README.md).
 
-**Next test.** Freeze the adapted direction model and the field scorer before generating new participant pairs, clocks and constructions. Compare them against equally trained Q56 at each menu width. Test two transfers in one sentence, competing predicates and a denial referring to the other event. Measure polarity and predicate errors separately from direction. Use an independently checked source for any exclusion. A mixed reader can establish a gain in facts at fixed direction. Beating the direction baseline requires a separate improvement in role inference.
+**[Tested below](#q60-validation).** Freeze the adapted direction model and the field scorer before generating new participant pairs, clocks and constructions. Compare them against equally trained Q56 at each menu width. Test two transfers in one sentence, competing predicates and a denial referring to the other event. Measure polarity and predicate errors separately from direction. Use an independently checked source for any exclusion. A mixed reader can establish a gain in facts at fixed direction. Beating the direction baseline requires a separate improvement in role inference.
+
+<a id="q60-validation"></a>
+
+## Q60 validation · Can the mixed reader keep two events separate?
+
+[Mathematics](MATH.md#q60-validation) · [Protocol and replay](q60/validation/README.md) · [All outcomes](q60/validation/results.json)
+
+**Keep Q56 as the default.** The earlier gain in complete facts did not replicate under the [frozen rule](q60/validation/PLAN.md). Mixing helped most when a proposal introduced another verb. When a sentence asserted two transfers, the largest loss happened before the selector received its candidates.
+
+### S0–S4 · New reports and shared inputs
+
+We fit the earlier recipe once on all six development panels. The test uses the eight disjoint name pairs left after those panels, with familiar words and new sentence forms. Each pair has six verbs, two directions, two voices and two polarities. Each of the resulting 384 cases has six versions. No test text matched a screened source or available prior caption. Earlier pretraining can include these names and pairings. Repeated versions share an event and do not supply additional independent name pairs.
+
+All 2,304 source packets preserved text and vector bytes. We kept the same 1,024-coordinate Cloudflare BGE-M3 CLS representation. Each reader received a single report vector and the same caption vectors at its assigned width. The clock, source text, companion reports and answers were unavailable to selection. We changed no lens or runtime defaults.
+
+### S5–S11 · What can the selector repair?
+
+All reports reached the event route. We fixed the Q55b lists and four extra Q60 candidates before embedding the 3,523 distinct captions. The [choices](q60/validation/selected.json) cover four readers at each of two widths. The primary comparison uses thirteen captions and equal training examples. A fact needs the correct actor, recipient, verb, count, item and polarity. The morning assertion is the target even when it appears second.
+
+| Test | Mixed | Adapted Q56 | Repairs / losses | Difference in points, 95% paired interval | Two-sided tail |
+|---|---:|---:|---:|---:|---:|
+| Morning alone | 370/384 | 368/384 | 2 / 0 | +0.52 [0.00, 1.56] | 1.00 |
+| Competing proposal, both signs | 570/768 | 541/768 | 53 / 24 | +3.78 [−1.43, 9.11] | 0.25 |
+| Two assertions, both orders | 31/768 | 32/768 | 7 / 8 | −0.13 [−1.69, 1.43] | 1.00 |
+
+The mixed reader inherited every adapted Q56 direction at both widths. It has no way to improve those choices. Only one name pair contributed the two morning gains. The proposal gains ranged from −9 to +16 facts per pair. The [independent recount](q60/validation/independent.json) confirms the paired totals. None of the three comparisons cleared both thresholds.
+
+**Competing verbs.** Both readers kept the count, item and transfer polarity on 768/768 reports. The mixture chose the proposed verb 117 times against 157 for adapted Q56. Adding “not” to the proposal changed 38/384 mixed frames, including 29 verbs and ten directions, with overlap. No transfer polarity flipped. A stable sign can coexist with a wrong predicate.
+
+**Two assertions.** The menu offered the full morning fact on 113/384 reports when it came first and 38/384 when it came second. The mixture recovered 28 and three respectively. [Holding the first list fixed](q60/validation/changes.json) while reversing clause order left 23 correct. Regenerating the list reduced that to three. In total, reversing order changed 239/384 frames, including 183 count–item pairs. With matching signs, morning polarity survived 384/384 times. With opposing signs, it survived 212/384 times and only eight complete morning facts survived. These strata differ in their examples.
+
+### S12–S15 · Which details belong together?
+
+Allowing **either** assertion as a success removes the need to guess which clock the evaluator wanted. Only 332/768 lists offered either full assertion. Of those, 162 offered one in the chosen direction. The mixture returned 64 exact assertions, 57 from the first clause and seven from the second. Adapted Q56 returned 71. The single-output interface cannot emit two distinct facts in one selection.
+
+In a follow-up check, 659 of the 704 unsupported mixed outputs used only field values present in the two assertions. The remaining 45 introduced a different verb. In 289 reports the entire list paired one assertion's count with the other's item. For example, in `v010-morning_first` Aria gave Tess three photos and Tess did not show Aria seven coins. The selected caption was “3 coins were not shown to Tess by Aria.” The error involves how details are bound to events.
+
+**Two source reads.** The [bounded parser](../../../tools/rbf-field/q60v_source.py) checked all 2,304 reports, kept proposals outside the asserted facts and recovered both clock labels in either order. We then decoded the two standalone clause vectors separately, using the existing exact text keys. Count both reads and count the two orders only once. Of 384 pairs, 383 had both answers available on separate thirteen-caption lists. The mixture recovered both in **343/384**, adapted Q56 in **344/384** and original Q56 in **358/384**. Original Q56 with its usual nine captions recovered **359/384**. The mixture got one clock right in 40 cases and neither in one. These [joint results](q60/validation/split.json) require source access and a known grammar.
+
+The [decoder replay](q60/validation/runtime.json) used an independent field calculation and reproduced all 4,608 mixed selections across both widths. The outputs remained unverified. No caption authorized a contradiction or exclusion. The next useful comparison is to generate separate candidate lists per event, retain the link between each list and its supporting clause, and test learned boundaries against the explicit split at equal cost. Include reports without clock labels, repeated participants and proposals that resemble assertions.

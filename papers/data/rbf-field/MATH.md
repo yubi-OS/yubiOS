@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q60
 If GitHub fails to render the math, **[open the full equation PDF](SSM-Tectonic-recheck.pdf)**.\
+[Q60 validation · Competing predicates and two transfers](#q60-validation) · [Dataflow](DATAFLOW.md#q60-validation) · [Replay](q60/validation/README.md)
+
 [Q60 · Comparing selectors and resolving scope](#q60) · [Dataflow](DATAFLOW.md#q60) · [Replay](q60/README.md)
 
 [Q59 implementation · Certification and matched negation](#q59-full) · [Dataflow](DATAFLOW.md#q59-full) · [Replay](q59/full/README.md)
@@ -4597,3 +4599,99 @@ C(E)\ne\varnothing,
 ```
 
 An empty set of admissible completions must not create a vacuous proof. Equal marginal verdicts can hide distinct groupings. A missing North rule admits two alternatives and a missing report admits six. Exhausting those alternatives made the answer invariant in 95/192 and 9/192 journals respectively. [Archive recovery](q60/discovery/README.md) narrows the set only after checking a body against its independent receipt. The proof is conditional on the register being trustworthy.
+
+<a id="q60-validation"></a>
+
+## Q60 validation · What changes when a second predicate appears?
+
+[Results](DATAFLOW.md#q60-validation) · [Frozen plan](q60/validation/PLAN.md) · [Recount](q60/validation/independent.json)
+
+### A constrained comparison
+
+The original follow-up fit a different reader for each fold. Here one pair of heads is fit on all historical rows and both Q60 panels, with the same weighting rule. The eight name pairs absent from these six panels supply only test data for this fit. For the menu $`K(x)`$ and fixed adapted Q56 direction $`a^*(x,K)`$, write
+
+```math
+\begin{aligned}
+i_R &= \arg\max_{i\in K} r_i,\\
+i_M &= \arg\max_{i\in K:\,a_i=a^*}(F_i,c_i).
+\end{aligned}
+```
+
+Here the first index uses the adapted Q56 rank and fixes the actor for the second. Retain the direct cosine anchor when it fires and the base rank on a vanishing Q60 direction gap. The second maximum uses lexicographic order. The two choices have the same ordered participants by construction. For unit keys $`z_i`$ and a unit source $`x`$, the same field ranking follows from minimizing
+
+```math
+25\lVert x-z_{k(v_i)}\rVert^2-u_{v_i}-n_i u_{\mathrm{neg}}
+```
+
+with squared chord distance to the individual caption as the tie breaker. Here $`k(v_i)`$ denotes the prototype index defined in Q60. Expanding the square gives a candidate-independent constant minus the original field score. The polarity indicator is one for a denial and zero otherwise. This gives an independent check of the field arithmetic.
+
+### Repeated reports are paired observations
+
+For dyad $`g`$ and family $`A`$ let $`d_g`$ sum the differences between the mixture and adapted Q56 in exact morning hits across all variants in that family. Each family has $`m_A`$ views of the same 48 cases per dyad. The morning-only test uses one, the proposal and clause-order tests each use two.
+
+```math
+\widehat{\Delta}_A=\frac{100}{8\cdot48m_A}
+\sum_{g=1}^8 d_g .
+```
+
+Use 20,000 paired resamples of eight dyads, retaining both views and all six predicates in each draw. The exact two-sided tail enumerates all 256 assignments of signs to dyad totals, including zero totals. The sign-flip test assumes exchangeability at that level. A family passes only with a positive lower 95% percentile bound and a tail below 0.05. All three families must pass. The limited vocabulary and shared sentence forms restrict interpretation even when both checks pass.
+
+The [three estimates](q60/validation/results.json) are +0.52, +3.78 and −0.13 percentage points. Their lower limits are 0.00, −1.43 and −1.69 points. The proposal totals by pair are (2, 6, 2, −1, 16, −9, 12, 1). Their sum is 29, with 64 of the 256 sign assignments at least as extreme. No family passes. These tests concern complete facts at fixed direction.
+
+### A bound for any field selector
+
+For this bound, identify each menu with its set of distinct frames. For each input let $`T`$ contain the acceptable complete facts. Use the morning fact alone for the primary test and both asserted facts for the more permissive dual diagnostic. Let $`K_a`$ be the subset of the candidate list with the chosen ordered participants. For a selected frame $`f\in K_a`$ define
+
+```math
+\begin{aligned}
+C&=\mathbf{1}\{K\cap T\ne\varnothing\},\\
+R&=\mathbf{1}\{K_a\cap T\ne\varnothing\},\\
+H&=\mathbf{1}\{f\in T\}.
+\end{aligned}
+```
+
+Since $`H\le R\le C`$, the three terms in
+
+```math
+1-H=(1-C)+(C-R)+(R-H)
+```
+
+are mutually exclusive misses. The first counts absence from the menu. The second counts an available answer blocked by the role decision. The third counts an available answer in that direction lost by field selection. This diagnostic uses the gold frames only after selection.
+
+| Mixed reader at thirteen | Missing | Blocked by roles | Field miss | Exact |
+|---|---:|---:|---:|---:|
+| Morning alone | 0 | 12 | 2 | 370 |
+| Proposal | 4 | 90 | 104 | 570 |
+| Dual, morning required | 617 | 76 | 44 | 31 |
+| Dual, either allowed | 436 | 170 | 98 | 64 |
+
+The last two rows rescore the same outputs. Even perfect reranking within the inherited direction could recover the morning assertion on at most 75 of 768 reports. Allowing either assertion raises the ceiling to 162. The proposal case leaves 104 recoverable field misses, a different intervention target.
+
+For the two asserted frames $`m,e`$, let $`B=\prod_j\{m_j,e_j\}`$ be the Cartesian product of the field values present. An unsupported recombination lies in $`B\setminus\{m,e\}`$. The mixture had 659 such outputs, 45 outside $`B`$ and 64 exact. For the projection $`p(f)=(\mathrm{count},\mathrm{item})`$ every caption in a given menu shares a single value. If that value is outside $`\{p(m),p(e)\}`$, neither assertion can be present. All 289 crossed count–item pairs satisfy this sufficient condition. They overlap the error categories above.
+
+### Where the output changes
+
+For a one-word proposal edit or an order swap, let $`x_0,x_1`$ be the two source vectors and $`K_0,K_1`$ their independently generated menus. Let $`h(x,K)`$ be the exact morning hit for that choice. A retrospective comparison holds the first menu fixed.
+
+```math
+\begin{aligned}
+h(x_1,K_1)-h(x_0,K_0)
+={}& h(x_1,K_0)-h(x_0,K_0)\\
+ &+h(x_1,K_1)-h(x_1,K_0).
+\end{aligned}
+```
+
+This identity adds **signed changes in correctness**. Counts of changed frames need not add, since a second change can undo the first. Attribution depends on the intervention order. The [fixed-menu diagnostic](q60/validation/changes.json) uses a companion report unavailable to ordinary inference.
+
+The mixed morning counts along this path were 277 → 297 → 293 after negating the proposal and 28 → 23 → 3 after moving the morning assertion second. Thus the two steps contributed +20 and −4 hits for the proposal, and −5 and −20 for the order swap.
+
+A Q60 menu fixes the count and item across all candidates. The two assertions in each dual report have distinct count–item pairs. Consequently the chance to offer both full frames on one such menu is exactly zero, regardless of the field scores. With two separately keyed clauses, let $`H_m,H_e`$ indicate complete morning and evening recovery. Then
+
+```math
+\Pr(H_m=H_e=1)=
+\Pr(H_m=1)\Pr(H_e=1)+\mathrm{Cov}(H_m,H_e).
+```
+
+The [clause replay](q60/validation/split.json) counts the joint event directly, once per underlying pair. Clock assignment comes from the text. Swapping clause order adds a sensitivity test and no new independent pair.
+
+For the mixture the joint proportion was 343/384. The marginal product was (370/384)(356/384), giving empirical covariance about −0.000054. This near equality on the controlled panel does not establish independence. The source split changes both the available evidence and the number of reads.
