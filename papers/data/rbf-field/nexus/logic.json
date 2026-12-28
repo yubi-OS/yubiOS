@@ -1,0 +1,207 @@
+{
+  "blocks": 24,
+  "columns": [
+    "forward",
+    "reverse",
+    "positive_pair_if_applicable"
+  ],
+  "defer_checks": {
+    "budget_deferrals": 96,
+    "budget_trials": 96,
+    "citation_deferrals": 768,
+    "citation_trials": 768
+  },
+  "inputs_sha256": "c4e42d4f14103ae3c768851d9e090c83e10dc954b1bc7452644751eb941b411e",
+  "labels": {
+    "contradicted": 216,
+    "inconsistent": 240,
+    "supported": 720,
+    "unknown": 360
+  },
+  "pairs": {
+    "ambiguous": 72,
+    "distinct": 264,
+    "inconsistent": 24,
+    "same": 24
+  },
+  "per_block": {
+    "actual": {
+      "deny_forward": [
+        "inconsistent",
+        "inconsistent",
+        null
+      ],
+      "deny_reverse": [
+        "supported",
+        "contradicted",
+        null
+      ],
+      "duplicate": [
+        "supported",
+        "contradicted",
+        "same"
+      ],
+      "elsewhere": [
+        "supported",
+        "contradicted",
+        "distinct"
+      ],
+      "quoted_reverse": [
+        "supported",
+        "contradicted",
+        null
+      ],
+      "reverse": [
+        "inconsistent",
+        "inconsistent",
+        "inconsistent"
+      ],
+      "single": [
+        "supported",
+        "contradicted",
+        null
+      ],
+      "unspecified": [
+        "supported",
+        "contradicted",
+        "distinct"
+      ]
+    },
+    "omitted": {
+      "deny_forward": [
+        "inconsistent",
+        "inconsistent",
+        null
+      ],
+      "deny_reverse": [
+        "supported",
+        "contradicted",
+        null
+      ],
+      "duplicate": [
+        "supported",
+        "unknown",
+        "ambiguous"
+      ],
+      "elsewhere": [
+        "supported",
+        "unknown",
+        "distinct"
+      ],
+      "quoted_reverse": [
+        "supported",
+        "unknown",
+        null
+      ],
+      "reverse": [
+        "supported",
+        "supported",
+        "distinct"
+      ],
+      "single": [
+        "supported",
+        "unknown",
+        null
+      ],
+      "unspecified": [
+        "supported",
+        "unknown",
+        "distinct"
+      ]
+    },
+    "planned": {
+      "deny_forward": [
+        "inconsistent",
+        "inconsistent",
+        null
+      ],
+      "deny_reverse": [
+        "supported",
+        "contradicted",
+        null
+      ],
+      "duplicate": [
+        "supported",
+        "unknown",
+        "ambiguous"
+      ],
+      "elsewhere": [
+        "supported",
+        "unknown",
+        "distinct"
+      ],
+      "quoted_reverse": [
+        "supported",
+        "unknown",
+        null
+      ],
+      "reverse": [
+        "supported",
+        "supported",
+        "distinct"
+      ],
+      "single": [
+        "supported",
+        "unknown",
+        null
+      ],
+      "unspecified": [
+        "supported",
+        "unknown",
+        "distinct"
+      ]
+    },
+    "quoted": {
+      "deny_forward": [
+        "inconsistent",
+        "inconsistent",
+        null
+      ],
+      "deny_reverse": [
+        "supported",
+        "contradicted",
+        null
+      ],
+      "duplicate": [
+        "supported",
+        "unknown",
+        "ambiguous"
+      ],
+      "elsewhere": [
+        "supported",
+        "unknown",
+        "distinct"
+      ],
+      "quoted_reverse": [
+        "supported",
+        "unknown",
+        null
+      ],
+      "reverse": [
+        "supported",
+        "supported",
+        "distinct"
+      ],
+      "single": [
+        "supported",
+        "unknown",
+        null
+      ],
+      "unspecified": [
+        "supported",
+        "unknown",
+        "distinct"
+      ]
+    }
+  },
+  "totals": {
+    "bundles": 768,
+    "correct": 1536,
+    "false_exclusions": 0,
+    "pair_correct": 384,
+    "pairs": 384,
+    "possible": 1080,
+    "queries": 1536,
+    "replayed": 1536
+  }
+}
