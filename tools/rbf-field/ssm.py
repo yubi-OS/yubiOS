@@ -121,7 +121,9 @@ def _pick(row, proposal, vectors, selector, embeddings=None):
     if selector is None:
         return {**select(row, proposal, vectors), "selector": "cosine"}
     extra = (
-        {"embeddings": embeddings} if getattr(selector, "needs_mirrors", False) else {}
+        {"embeddings": embeddings}
+        if getattr(selector, "needs_mirrors", False) is True
+        else {}
     )
     choice = selector.select(row, deepcopy(proposal), vectors, **extra)
     i = choice["index"]
