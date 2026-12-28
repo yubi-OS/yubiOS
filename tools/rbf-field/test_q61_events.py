@@ -112,6 +112,17 @@ class EventCommand(unittest.TestCase):
             )
             self.assertNotIn(TEXT, self.bank)
 
+    def test_alternate_boundary_fit_is_opt_in(self):
+        modified = "Aria recently sent 2 maps to Hugo"
+        self.report.write_text(modified + ".")
+        self.assertEqual(self.command("--cache", str(self.cache))["events"], [])
+        self.bank[carrier(modified, 0, len(modified))] = self.bank[FIRST + "."]
+        self.cache.write_text(json.dumps(list(self.bank)))
+        np.stack(list(self.bank.values())).tofile(self.cache.with_suffix(".f32"))
+        detected = self.command("--cache", str(self.cache), "--modifiers")["events"]
+        self.assertEqual([x["text"] for x in detected], [modified])
+        self.assertFalse(detected[0]["verified"])
+
     def test_non_event_keeps_offset_without_caption_feedback(self):
         gen, bank = Mock(), Mock()
         gen.propose.return_value = {"route": "prose", "options": []}

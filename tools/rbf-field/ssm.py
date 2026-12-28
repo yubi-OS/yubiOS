@@ -29,6 +29,8 @@ Use --selector joint60 for the Q60 model trained on 1,536 reference reports.
 It requires q60.npz and the original Q56 feedback keys.
 Use events to propose up to two transfers from source text. Each predicted
 span needs its carrier and Q55b feedback keys. Q56 selection is mandatory.
+Pass events --modifiers to try the separate adverb-augmented boundary fit.
+Neither mode can reliably distinguish asserted events from rumors or questions.
 Use discover for a closed Q59 inventory. The caller must authenticate the manifest.
 For check-transfer provide premise and claim strings, optionally two captions,
 in one JSON object. Only the matched transfer grammar is supported.
@@ -333,6 +335,11 @@ def main(argv=None):
         "report", type=Path, help="UTF-8 report, up to 4096 characters"
     )
     extract.add_argument(
+        "--modifiers",
+        action="store_true",
+        help="Experimental boundary fit with adverbs. Assertion scope remains limited.",
+    )
+    extract.add_argument(
         "--weights",
         type=Path,
         required=True,
@@ -441,8 +448,12 @@ def main(argv=None):
             return 0
         if a.mode == "events":
             from q55b_generate import Generator
-            from q61_boundary import fit
             from q61_events import decode_events
+
+            if a.modifiers:
+                from q61_modifier import fit
+            else:
+                from q61_boundary import fit
 
             with a.report.open("r", encoding="utf-8", newline="") as report:
                 text = report.read(4097)

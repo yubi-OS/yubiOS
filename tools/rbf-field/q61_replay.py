@@ -20,6 +20,7 @@ import q61_sources as sources
 import torch
 from nexus_replay import compare
 from q53_data import HERE, load, sha
+from q55_freeze import digest
 from q55b_generate import Generator, parse
 from q56v_acquire import verify
 from q57_cache import stream
@@ -91,6 +92,32 @@ def runtime(raw, folder):
     return {"reports": len(rows), "attempted": count, "verified": 0}
 
 
+def check_modifier(raw, folder):
+    model = modifier.fit()
+    gen = Generator(raw / "weights")
+    selector = verify(raw / "weights")
+    v, _ = stream(folder, "variant")
+    bank, _ = stream(folder, "probe")
+    cache = run.Frozen(v | bank)
+    cuts = load(folder / "cuts.json")
+    picks = load(folder / "selected.json")
+    menus = load(folder / "menu.json")
+    for r in load(folder / "panel.json"):
+        t = r["text"]
+        out = q61_events.decode_events(t, model, gen, cache, selector)
+        for e, s in zip(out["events"], cuts[r["id"]]["learned"], strict=True):
+            k = digest(sources.carrier(t, *s))
+            if (
+                out["verified"]
+                or e["verified"]
+                or e["span"] != s
+                or e["index"] != picks[k]
+                or e["options"] != menus[k]
+                or e["frame"] != parse(evaluation.caption(menus[k], picks[k]))
+            ):
+                raise ValueError("modifier runtime mismatch")
+
+
 def private(raw, folder):
     for f in (raw / "q61").glob("*.f32"):
         shutil.copyfile(f, folder / f.name)
@@ -133,6 +160,7 @@ def private(raw, folder):
         f = name + ".json"
         if sha(alt / f) != sha(modifier.ROOT / f):
             raise ValueError("modifier drift " + name)
+    check_modifier(raw, alt)
     print("Private Q61 replay passed")
 
 

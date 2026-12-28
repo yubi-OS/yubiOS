@@ -1,5 +1,7 @@
-# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q60
+# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q61
 If GitHub fails to render the math, **[open the full equation PDF](SSM-Tectonic-recheck.pdf)**.\
+[Q61 · Event boundaries and assertion scope](#q61) · [Dataflow](DATAFLOW.md#q61) · [Replay](q61/README.md)
+
 [Q60 validation · Competing predicates and two transfers](#q60-validation) · [Dataflow](DATAFLOW.md#q60-validation) · [Replay](q60/validation/README.md)
 
 [Q60 · Comparing selectors and resolving scope](#q60) · [Dataflow](DATAFLOW.md#q60) · [Replay](q60/README.md)
@@ -4695,3 +4697,112 @@ A Q60 menu fixes the count and item across all candidates. The two assertions in
 The [clause replay](q60/validation/split.json) counts the joint event directly, once per underlying pair. Clock assignment comes from the text. Swapping clause order adds a sensitivity test and no new independent pair.
 
 For the mixture the joint proportion was 343/384. The marginal product was (370/384)(356/384), giving empirical covariance about −0.000054. This near equality on the controlled panel does not establish independence. The source split changes both the available evidence and the number of reads.
+
+<a id="q61"></a>
+
+## Q61 · Does separating events before selection preserve their bindings?
+
+[Measured dataflow](DATAFLOW.md#q61) · [Frozen plan](q61/PLAN.md) · [Replay](q61/README.md)
+
+### The unit of recovery
+
+Let $`G=(f_1,\ldots,f_m)`$ list the asserted frames in textual order. Each frame contains the actor, recipient, predicate, count, item and polarity. The source detector proposes $`k`$ spans. The decoder gives each position its own candidate set $`K_i`$ and selects $`\hat f_i`$. A failed route contributes an empty menu and a missing output at that position. For a complete report define
+
+```math
+\begin{aligned}
+L &= \mathbf{1}\{k=m\},\\
+C &= L\prod_{i=1}^{m}\mathbf{1}\{f_i\in K_i\},\\
+H &= L\prod_{i=1}^{m}\mathbf{1}\{\hat f_i=f_i\}.
+\end{aligned}
+```
+
+Evaluate the products only when the lengths match. The empty product is one. A report with zero assertions is correct only for an empty prediction. Since $`H\le C\le L`$,
+
+```math
+1-H=(1-L)+(L-C)+(C-H).
+```
+
+The terms count a cardinality error, an unavailable answer at the right cardinality, and a missed available answer. A wrong cut can contribute to any of the three. Exact span recovery therefore has its own score. For unordered recovery compare multisets of complete frames, retaining duplicates. Matching each field independently across the report would allow the Q60 recombination error.
+
+### Learned source boundaries
+
+For a window $`s=[a,b)`$, use separate features $`x_s`$ for completeness and $`z_s`$ for assertion. Completeness uses endpoint types and clipped counts of familiar lexical categories. Assertion sees cue words among the preceding three tokens and the presence of “might” within the window. On each training set fit its own weights with labels $`y_i\in\{-1,1\}`$ by twelve Newton steps from zero.
+
+```math
+\mathcal{L}(w)=\sum_i\log(1+\exp(-y_i w^\top x_i))
++\tfrac12\lVert w\rVert^2 .
+```
+
+The penalty includes the intercept. The assertion fit uses only complete training clauses. For detection, rank spans by
+
+```math
+s^\star=\min(w_c^\top x_s,w_a^\top z_s).
+```
+
+Keep positive scores only. Greedy selection takes at most two disjoint spans, breaking ties by earlier offsets. Restore textual order before embedding. This local rule has no global optimality guarantee. Crucially, when two contexts have identical features, a deterministic head must give them the same logit. A trailing qualifier outside both feature sets cannot change that candidate's score.
+
+### A two-output control from a single vector
+
+For each historical report use the unit whole-report embedding as input and concatenate the two unit standalone embeddings in textual order as the target. With centered matrices $`Z`$ and $`Y_c`$ and input and target means $`\mu,\nu`$, the [ridge control](../../../tools/rbf-field/q61_slots.py) computes
+
+```math
+\begin{aligned}
+W &= Z^\top(ZZ^\top+0.01I)^{-1}Y_c,\\
+(p_1,p_2) &= (x-\mu)^\top W+\nu^\top,\\
+v_i &= p_i/\lVert p_i\rVert .
+\end{aligned}
+```
+
+The last normalization applies separately to each half. This control always emits two vectors. It cannot learn whether a report contains a second assertion. A Q56 list for each vector tests whether the positions are usable.
+
+Given standalone evaluation keys $`u_1,u_2`$, define the signed advantage of matching the original order over swapping the references.
+
+```math
+\begin{aligned}
+D &= (v_1-v_2)^\top(u_1-u_2),\\
+  &= v_1^\top u_1+v_2^\top u_2-v_1^\top u_2-v_2^\top u_1 .
+\end{aligned}
+```
+
+For unit vectors $`2D`$ is the swapped minus direct sum of squared distances. The signed cosine normalizes $`D`$ by both difference lengths. Squaring gives the projective alignment and discards the sign. Omit collapsed differences from these two means and count them separately. The standalone references are an evaluation aid. A positive margin alone cannot identify the correct fields.
+
+### Paired comparison
+
+Each of sixteen base event pairs contributes 32 dual reports from four constructions, two orders and four polarity combinations. Define $`d_b`$ as the within-block sum of learned minus separator complete hits. The point estimate in percentage points is
+
+```math
+\widehat\Delta=\frac{100}{512}\sum_{b=1}^{16}d_b.
+```
+
+Resample sixteen whole blocks with replacement 20,000 times. For the exact two-sided sign-flip tail use all 65,536 assignments, including ties. This assumes block sign exchangeability. Repeated names and sentence constructions limit population claims. The primary gate requires a strictly positive lower 95% percentile limit and a tail below 0.05. Two reads are available to both arms. Compare realized costs separately.
+
+The learned-minus-separator change was −3.125 points with interval [−8.20, 1.95]. Exactly 19,200 of 65,536 assignments were at least as extreme. For the learned method the 140 misses split into 128 cardinality errors, zero further availability errors and 12 selection errors. For the separator the corresponding counts were 0, 87 and 37. The annotated comparison left sixteen selection errors. No learned method received those annotated offsets.
+
+### Where the signed order signal went
+
+Compare a report and its order-reversed companion only after prediction. Write $`D_f,D_r`$ for the advantages calculated in each report's own order. In a fixed coordinate system the margins are $`D_f,-D_r`$, so the Q51 decomposition is
+
+```math
+B=\frac{D_f-D_r}{2},\qquad S=\frac{D_f+D_r}{2},
+\qquad \min(D_f,D_r)=S-|B|.
+```
+
+Both assignments favor the correct order exactly when $`S>|B|`$. The [retrospective check](q61/bias.json) found positive separation on 254/256 pairs but only 62 satisfying the stronger criterion. Mean absolute bias was 0.2041 against mean separation 0.0902. The [geometric diagnostic](q61/geometry.json) found mean signed cosine 0.0710 and mean squared alignment 0.0465, with no collapsed differences. Even a correct assignment of two poor vectors can have a positive margin.
+
+A shared adjustment subtracts a reference difference $`b_0`$ from the predicted difference before taking the inner product. It changes the bias by $`-b_0^\top(u_1-u_2)`$ and preserves separation because the evaluation reference order also reverses. We tried the difference of separately normalized training target means. Both orders occur equally often, so each position has the same population of targets. The offset norm was below $`2\times10^{-16}`$ and no assignments changed. This is a control on a score computed with standalone reference clauses. It supplies no operational access to the opposite report.
+
+### Assertion scope and stability
+
+A filter that only removes proposed intervals cannot increase span recall. In the [separate scope test](q61/scope.json) define $`P`$ as the set of detected intervals and $`T`$ as the annotated set. For the two-sided filter $`P'\subseteq P`$, so
+
+```math
+|P'\cap T|\le |P\cap T|,\qquad |P'\setminus T|\le |P\setminus T|.
+```
+
+True positives fell from 35 to 10 and extras from 24 to five. Counting false alarms alone would reward returning nothing. On the numerical return path, preserving 978/980 distinct frames imposed no truth requirement on the original selection. In particular, all 111 wrong nonempty learned reports were stable.
+
+### Sensitivity to a single additional token
+
+The [modifier experiment](q61/modifier/PLAN.md) duplicated the 1,024 reference reports, inserting one adverb into each labeled clause in the second copy. Only the completeness weights changed. Its design matrix had 14,232 candidate rows, including 2,484 complete spans. The indicator for the number of miscellaneous words changes when an adverb enters the window. Because this count is clipped and categorical, the model can give unrelated weights to zero and one. A fresh lexical form mapped to the same category tests the same representation.
+
+On 128 follow-up reports the separator and the augmented detector both made 256 reads. The augmented reader gained 35 complete reports with no losses, or 27.34 points. The paired interval was [10.94, 45.31] points. The exact two-sided tail was 512/65,536, or 0.0078125. The [observed gain](q61/modifier/results.json) was 31 reports with attribution on both clauses and four with a single introduction. The four availability misses and four selection misses all involved the verb. This targeted panel was designed after the primary loss. It establishes a conditional result under explicit assertion and known vocabulary. The primary decision is unchanged.

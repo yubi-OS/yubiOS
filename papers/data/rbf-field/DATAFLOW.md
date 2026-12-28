@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[Q61 · Event boundaries and assertion scope](#q61) · [Math](MATH.md#q61) · [Replay](q61/README.md)
+
 [Q60 validation · Competing predicates and two transfers](#q60-validation) · [Math](MATH.md#q60-validation) · [Replay](q60/validation/README.md)
 
 [Q60 · Comparing selectors and resolving scope](#q60) · [Math](MATH.md#q60) · [Protocol](q60/PLAN.md)
@@ -3190,3 +3192,70 @@ In a follow-up check, 659 of the 704 unsupported mixed outputs used only field v
 **Two source reads.** The [bounded parser](../../../tools/rbf-field/q60v_source.py) checked all 2,304 reports, kept proposals outside the asserted facts and recovered both clock labels in either order. We then decoded the two standalone clause vectors separately, using the existing exact text keys. Count both reads and count the two orders only once. Of 384 pairs, 383 had both answers available on separate thirteen-caption lists. The mixture recovered both in **343/384**, adapted Q56 in **344/384** and original Q56 in **358/384**. Original Q56 with its usual nine captions recovered **359/384**. The mixture got one clock right in 40 cases and neither in one. These [joint results](q60/validation/split.json) require source access and a known grammar.
 
 The [decoder replay](q60/validation/runtime.json) used an independent field calculation and reproduced all 4,608 mixed selections across both widths. The outputs remained unverified. No caption authorized a contradiction or exclusion. The next useful comparison is to generate separate candidate lists per event, retain the link between each list and its supporting clause, and test learned boundaries against the explicit split at equal cost. Include reports without clock labels, repeated participants and proposals that resemble assertions.
+
+<a id="q61"></a>
+
+## Q61 · Can SSM find the events before deciding what happened?
+
+[Mathematics](MATH.md#q61) · [Protocol](q61/PLAN.md) · [Reproduction](q61/README.md) · [All six readers](q61/results.json)
+
+**A separate candidate list for each clause prevents many binding errors. Learning the boundaries did not beat a simple separator on the primary test.** The learned reader recovered both transfers in 372/512 reports, against 388/512 for the separator. Supplying the annotated spans to the same Q55b generator and Q56 selector recovered 496/512. The new source reader is available through `ssm.py events`. Keep Q56 as the automatic selector. The reader proposes possible events and has no authority to certify them.
+
+### S0–S4 · Which information can the reader see?
+
+We froze [704 clock-free reports](q61/panel.json), the training recipe and boundary cuts before encoding. Each of 16 underlying event pairs supplies four dual constructions, both textual orders and all four polarity combinations. Eight blocks reverse the participants, four share one person and four use disjoint pairs. This is a controlled vocabulary with recurring names. Full reports were absent from the seven screened panels. The same people and sentence fragments can occur in training. The other 192 reports test a single transfer, a conditional beside an assertion, a rumor beside an assertion and an unconfirmed possibility.
+
+The source reader uses 1,024 synthetic training reports. It predicts up to two disjoint character intervals, keeps their original order and encodes each in the same short carrier to avoid exact matches to feedback captions. The separator knows the conjunctions and punctuation and retains surrounding attribution. The grammar control finds phrases accepted by Q55b without checking assertion. Only the annotated control sees true offsets.
+
+The two bare-vector controls receive one full report vector each. One runs ordinary Q56 once. The other uses ridge regression trained on the prior Q60 paired reports to emit two ordered vectors. The number two is fixed, including when a report contains fewer events. All arms retain 1,024 coordinates, the original Q56 checkpoint and the unchanged geometry. The [source and candidate receipts](q61/lists.json) cover 1,184 unique lossless text/vector packets, 2,592 frozen lists and 6,014 distinct feedback captions.
+
+### S5–S11 · Separate coverage from selection
+
+Each detected slot receives an independent nine-caption list. No slot can borrow another slot's candidate during ranking. A hit requires both complete facts in textual order. Each fact includes both participants, predicate, count, object and polarity. Report-level success also requires the correct number of events.
+
+| Input and method | Logical encoder reads on 512 dual reports | Both offered | Both exact | Exact over all 704 |
+|---|---:|---:|---:|---:|
+| Whole vector, one Q56 list | 512 | 0 | 0 | 41 |
+| Whole vector, two fitted outputs | 512 | 0 | 0 | 0 |
+| Separator | 1,024 | 425 | 388 | 406 |
+| Bounded phrase grammar | 768 | 384 | 372 | 403 |
+| Learned source spans | 768 | 384 | 372 | 465 |
+| Annotated source spans | 1,024 | 512 | 496 | 683 |
+
+Each arm could use up to two outputs. The single-list control can emit only one by design. Logical reads count report or clause embeddings before deduplication and exclude caption feedback. The learned reader spent fewer reads because it omitted both clauses in 128 reports. Unordered scoring gave the same dual totals. Its 92 repairs and 108 losses relative to the separator imply a −3.125 percentage point difference, paired 95% interval [−8.20, +1.95], exact two-sided tail 0.293. The [frozen rule](q61/PLAN.md) failed. The mixed 704-report total is descriptive and depends on the mixture of report types.
+
+| Dual construction, 128 each | Separator | Learned | Annotated |
+|---|---:|---:|---:|
+| “while” linking transfers | 124 | 124 | 124 |
+| “but” linking transfers | 124 | 124 | 124 |
+| Two attributed assertions | 34 | 124 | 124 |
+| “actually” inside both clauses | 106 | 0 | 124 |
+
+The learner improved attribution by 90 reports but lost 106 when an unfamiliar word appeared before the verb. All 768 retained dual spans had exact boundaries and offered their intended fact. Their twelve wrong selections reversed participants. The 372 exact reports represent 186 of 256 matched pairs recovered in **both** orders. The separator recovered 176 such pairs and the annotated method 248. The same clause keys recur, so repeated successes do not constitute independent observations.
+
+**What one vector retained.** The single list returned either complete assertion 69 times, recombined familiar values 315 times and introduced an unseen field value 128 times. The two-output fit offered the correct positional frame on only 2/1,024 slots. Neither was selected. The [geometric check](q61/geometry.json) favored the correct assignment in 318/512 reports, but only 62/256 cases in both orders. [Paired separation](q61/bias.json) was positive in 254/256. This is evidence of relative movement under a controlled swap. It does not provide a second report to an operating decoder.
+
+### S12–S15 · Did the source assert the transfer?
+
+A source interval identifies a mention. Event identity and logical exclusion still require evidence. With a conditional beside an assertion the learner recovered 62/64 reports. With an unverified rumor beside an assertion it admitted an extra span on 64/64. It also admitted a transfer in all 32 unconfirmed possibilities. No proposed event enters the verified ledger. The study scores distinct assertions in source order and does not resolve whether two mentions refer to the same real event.
+
+A separate [handwritten challenge](q61/challenge.json) isolated the detector. It located 38/40 asserted spans, including all 13 denials, but returned 28 extras. It fired on 23/32 reports with no assertion, including every question and rumor. The two missed clauses used the past perfect. This check measured boundaries without encoding or selecting captions.
+
+We froze two supplemental filters after that challenge. They saw the same 59 labeled contexts. One read the preceding words and one read both sides of a proposed span. On [56 further reports](../../../tools/rbf-field/q61_holdout.json), the original detector recovered 35/35 asserted spans with false alarms on 21/28 empty reports. The preceding-context filter recovered 7/35 with two false alarms. Reading both sides recovered 10/35 with five. Exact reports fell from 32 to 30 and 29 respectively. The [filters](q61/scope.json) remain diagnostic. These cases were authored separately without model evaluation, with prior design context available to the author.
+
+**Return path.** Re-embedding the [980 distinct selections](q61/transport.json) preserved 948 wordings and 978 frames. All learned-source outputs remained stable, including 111 wrong nonempty reports. Replay through the [opt-in decoder](q61/runtime.json) reproduced all 1,024 attempted slots across the 704 reports. Every result remained unverified.
+
+### Modifier follow-up · Can a word inside the clause erase both events?
+
+We [froze a separate comparison](q61/modifier/PLAN.md) after seeing the failure on “actually”. We refit only the completeness classifier with a second version of each reference report. Each labeled clause in the added version included one adverb before the lexical verb. The original assertion head and Q56 weights stayed fixed. The test used 128 new reports with two explicit assertions, sixteen event blocks and four different adverbs. The classifier treats these words as one miscellaneous category. This probes tolerance of an extra word. The six-field output omits timing and cannot turn a time-qualified denial into an unrestricted denial.
+
+| Fresh dual reports | Both spans exact | Both facts offered | Both facts recovered |
+|---|---:|---:|---:|
+| Original detector | 0 | 0 | 0 |
+| Separator | 0 | 112 | 85 |
+| Augmented detector | 128 | 124 | 120 |
+| Annotated spans | 128 | 124 | 120 |
+
+The [augmented reader](q61/modifier/results.json) and separator each used 256 logical reads. Across 64 matched pairs the augmented reader recovered both textual orders 60 times and the separator 36. All eight augmented errors concerned verbs. The detector recovered all the original “actually” boundaries on [retrospective inspection](q61/modifier/diagnostic.json), but damaged 16 previously exact “but” reports. It still admitted every unverified rumor and possibility in those controls. This extension is available as `events --modifiers` for experiments.
+
+**Next experiment.** Preserve the original source and offsets for each candidate. Learn which words govern assertion across the whole clause, including qualifiers after the verb. Test matched confirmed, questioned, planned and unverified versions of the same transfer. Require fewer unsupported assertions while retaining true transfers and explicit denials. Score event identity separately when two clauses may describe one transfer.
