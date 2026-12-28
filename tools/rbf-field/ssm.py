@@ -28,6 +28,7 @@ Use --selector linear59 or focus with q59-focus.npz and the same extra probes.
 Use --selector joint60 for the Q60 model trained on 1,536 reference reports.
 It requires q60.npz and the original Q56 feedback keys.
 Use --selector q62 with q62.npz to expand event menus to thirteen captions.
+Use --selector q62b with q62.npz and q62-presence.npy for guarded verb fusion.
 Use events to propose up to two transfers from source text. Each predicted
 span needs its carrier and Q55b feedback keys. Q56 selection is mandatory.
 Pass events --modifiers to try the separate adverb-augmented boundary fit.
@@ -121,6 +122,7 @@ def _selector(mode, weights):
         "linear59",
         "joint60",
         "q62",
+        "q62b",
     ):
         raise ValueError("unknown selector")
     if mode == "cosine":
@@ -130,6 +132,10 @@ def _selector(mode, weights):
         return None
     if not file.is_file():
         raise ValueError(f"Q56 requires {file}")
+    if mode == "q62b":
+        from q62_fusion import Fusion
+
+        return Fusion(weights)
     if mode == "q62":
         from q62_selector import Reader
 
@@ -402,9 +408,10 @@ def main(argv=None):
                 "linear59",
                 "joint60",
                 "q62",
+                "q62b",
             ),
             default="auto",
-            help="Auto uses Q56 when installed. Joint60 uses q60.npz with the original keys. Projected adds five swap keys per unanchored event. Relative adds two more probes. Q62 expands to thirteen event candidates. Explicit selection requires --cache or --cloudflare.",
+            help="Auto uses Q56 when installed. Joint60 uses q60.npz with the original keys. Projected adds five swap keys per unanchored event. Relative adds two more probes. Q62 and Q62b expand to thirteen event candidates. Explicit selection requires --cache or --cloudflare.",
         )
         _source(
             sub,
@@ -502,7 +509,7 @@ def main(argv=None):
         torch.set_num_threads(1)
         x = ssm_codec._raw(a.vector)
         generator = Generator(a.weights)
-        if a.selector == "q62":
+        if a.selector in ("q62", "q62b"):
             from q62_events import Expanded
 
             generator = Expanded(generator)
