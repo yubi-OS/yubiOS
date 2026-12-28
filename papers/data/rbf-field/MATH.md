@@ -1,5 +1,7 @@
-# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q61
+# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q62
 If GitHub fails to render the math, **[open the full equation PDF](SSM-Tectonic-recheck.pdf)**.\
+[Q62 · Competing predicates and event identity](#q62) · [Dataflow](DATAFLOW.md#q62) · [Replay](q62/README.md)
+
 [Q61 · Event boundaries and assertion scope](#q61) · [Dataflow](DATAFLOW.md#q61) · [Replay](q61/README.md)
 
 [Q60 validation · Competing predicates and two transfers](#q60-validation) · [Dataflow](DATAFLOW.md#q60-validation) · [Replay](q60/validation/README.md)
@@ -4806,3 +4808,115 @@ True positives fell from 35 to 10 and extras from 24 to five. Counting false ala
 The [modifier experiment](q61/modifier/PLAN.md) duplicated the 1,024 reference reports, inserting one adverb into each labeled clause in the second copy. Only the completeness weights changed. Its design matrix had 14,232 candidate rows, including 2,484 complete spans. The indicator for the number of miscellaneous words changes when an adverb enters the window. Because this count is clipped and categorical, the model can give unrelated weights to zero and one. A fresh lexical form mapped to the same category tests the same representation.
 
 On 128 follow-up reports the separator and the augmented detector both made 256 reads. The augmented reader gained 35 complete reports with no losses, or 27.34 points. The paired interval was [10.94, 45.31] points. The exact two-sided tail was 512/65,536, or 0.0078125. The [observed gain](q61/modifier/results.json) was 31 reports with attribution on both clauses and four with a single introduction. The four availability misses and four selection misses all involved the verb. This targeted panel was designed after the primary loss. It establishes a conditional result under explicit assertion and known vocabulary. The primary decision is unchanged.
+
+<a id="q62"></a>
+
+## Q62 · Which transfer did the source assert?
+
+[Dataflow](DATAFLOW.md#q62) · [Frozen comparison](q62/PLAN.md) · [Readout](../../../tools/rbf-field/q62_selector.py) · [Source classifier](../../../tools/rbf-field/q62_context.py)
+
+### Two information sets
+
+A vector reader observes a unit vector and one ordered list of caption vectors and frames. A source reader can additionally locate mentions and read their context. Keep these tests separate. For a candidate list $`K`$ with a chosen member $`\hat f`$, let $`f`$ denote the target six-field frame. Define $`C`$ as the indicator that the list contains $`f`$ and $`H`$ as the indicator of correct selection. A missing list scores zero on both.
+
+```math
+1-H=(1-C)+(C-H),\qquad 0\le H\le C\le1.
+```
+
+On a fixed list the first term cannot change between readers. Q60's thirteen candidates complete the two directions, two proposed verbs and two signs. The count and item are common to all frames. A wrong payload or both verbs missing places the target outside the list.
+
+### Matched roles and grammatical style
+
+Center each training vector at the original Q56 mean. Let $`z`$ be that row and $`h`$ be $`-1/2`$ for active and dative forms, $`+1/2`$ for the two passive forms. Stack $`[z,hz]`$ into $`X`$ and the signed actor-minus-recipient indicators into $`Y`$. For each reversal pair take the half-difference $`D`$ of the two rows and the first signed target $`R`$. With $`A_0`$ the historical Q56 axes, the matched control solves
+
+```math
+\min_A\ \lVert XA-Y\rVert_F^2
++2\lVert DA-R\rVert_F^2
++0.05\lVert A-A_0\rVert_F^2.
+```
+
+Inference uses Q56's continuous voice estimate. Q62 also fits a four-way style readout on vectors centered at the reference mean. Regress centered one-hot targets with ridge 0.05 and take the largest output. For each style refit the paired objective on its own centered vectors with penalty 0.025 toward the corresponding matched axes evaluated at the training sign. Average that style's signed person scores with the matched scores. Denote the result by $`r`$. A candidate with actor $`a`$, recipient $`b`$ and unit caption vector $`v_j`$ receives
+
+```math
+s_j=x^\top v_j+0.025(r_a-r_b).
+```
+
+The maximizing caption fixes direction. All readers preserve the cosine choice when its cosine is at least 0.9995. The matched comparator sees the same examples as Q62 and keeps Q56's historical voice mechanism. Q62 uses more supervision, including style, predicate and polarity labels.
+
+### Learning invariance to a competing proposal
+
+Now center the unit rows at the new reference mean to obtain $`Z`$. Let $`Y_c`$ contain centered targets for the six verbs and a signed denial indicator. For each training event subtract its clean embedding from each proposal variant and stack the differences into $`U`$. A separate field readout solves
+
+```math
+W=(Z^\top Z+U^\top U+0.025I)^{-1}Z^\top Y_c.
+```
+
+This penalizes response to the paired edit through $`\lVert UW\rVert_F^2`$. The edit includes the surrounding words. It does not isolate a single word. At inference, add back the target means. For every frame in the selected direction sum its verb score and the signed denial output when the candidate is negative. Choose the maximum, breaking ties by cosine and then earlier list position. The readout receives one observation. It cannot look up the corresponding clean report. The scores do not represent calibrated probabilities.
+
+### Joint assertion scope and identity
+
+The source detector proposes complete phrases with a bounded part-of-speech grammar. For two mentions score all $`6^2\cdot3=108`$ combinations of local stance and event relation. In addition to assertion, planning, hypothesis, unverified reporting and questioning, the model may return unknown. A denied transfer has asserted scope when the writer directly denies it. Its polarity remains a separate field.
+
+Define $`c=(s_1,s_2,r)`$, with $`r`$ here meaning same, distinct or unresolved. Let $`u`$ denote a reference tuple. Learn a ridge predictor of a utility for each candidate state.
+
+```math
+T(u,c)=\sum_{j=1}^{3}\mathbf{1}\{u_j=c_j\}+\mathbf{1}\{u=c\}.
+```
+
+With masked context features $`F`$, the weights are $`(F^\top F+2I)^{-1}F^\top T`$. Choose the highest allowed output. An explicit cue is necessary to claim a link or a distinction. With no recognized local features only unknown scope is allowed. One mention uses a separate six-state fit. Its two constant matching placeholders add the same offset to each target.
+
+For unresolved identity retain both possible partitions. Matching descriptions alone do not establish a shared event. Signed differences on a matched six-field projection are diagnostics. In particular, denying a qualified action can leave the unqualified action possible. Keep the source offsets and withhold logical verification.
+
+### Q62b · Change the predicate while preserving direction and polarity
+
+The original field fit changed some correct transfer polarities. On the primary prefix panel with competition, complete hits fell from 657 with role scoring alone to 643 with field selection. Matched Q56 had 644. On the suffix panel Q62 obtained 899 against 743. The primary criterion therefore failed. The two panels had different grammatical modifiers, participants and proposal language.
+
+The [follow-up selector](../../../tools/rbf-field/q62_fusion.py) uses the role-adjusted winner as its anchor $`j_0`$. Preserve the near-exact match rule. For other event inputs let $`p`$ flag a proposal in the reference examples and let $`z=x-\bar x`$ use the new reference mean. Estimate proposal presence by ridge regression with an unpenalized intercept. The reference design has $`\bar p=2/3`$.
+
+```math
+w=(Z^\top Z+0.05I)^{-1}Z^\top(p-\bar p\mathbf{1}),
+\qquad
+g(x)=\mathbf{1}\{z^\top w+\bar p\ge 1/2\}.
+```
+
+If the gate is closed, keep the anchor. Otherwise let $`b_j`$ name candidate $`j`$'s verb and $`y_b`$ be the fitted field score for verb $`b`$. Pool cosine evidence over all renderings of that verb, including the other direction and sign. Restrict the final choice to the anchor's ordered participants and polarity, denoted by $`L(j_0)`$.
+
+```math
+B_b=\max_{k\in K:\, b_k=b} x^\top v_k+0.045y_b,
+\qquad
+\hat j=\arg\max_{j\in L(j_0)}
+\left(B_{b_j},x^\top v_j,-j\right).
+```
+
+The maximization is lexicographic. The list has a common count, item and unordered pair of people. Fusion can change only the verb and its wording. It cannot correct reversed participants, sign errors or missing verbs. We selected the weight using the failed primary panels and froze it before [matched evaluation](q62/placement/PLAN.md). The transfer and proposal are now identical across positions apart from punctuation and capitalization.
+
+### Paired uncertainty and error accounting
+
+For each position, form the mean paired hit difference $`d_i`$ within participant pair $`i`$. Resample 16 entire pairs 20,000 times with seed 620342. Report the 2.5th and 97.5th percentiles of the mean in percentage points. The two-sided test sums over all 65,536 signs and counts ties.
+
+```math
+\Delta=\frac{100}{16}\sum_{i=1}^{16}d_i,
+\qquad
+p_{\rm flip}=2^{-16}\sum_{e\in\{-1,1\}^{16}}
+\mathbf{1}\!\left\{
+\left|\sum_i e_i d_i\right|\ge
+\left|\sum_i d_i\right|
+\right\}.
+```
+
+Require a positive lower limit and a tail below 0.05 on complete facts versus each control at both positions. For direction require a lower limit above −2 points. The follow-up also requires no decline in clean fact counts. This is a conjunction of tests conditional on the paired design. Sign exchangeability is an assumption. Names recur across pairs, and five versions of a clause do not supply five independent trials.
+
+| Q62b complete facts | Baseline | Gain in points | 95% block interval | Two-sided tail |
+|---|---|---:|---:|---:|
+| Proposal first | Q56 | 21.09 | [13.09, 29.20] | 0.000244 |
+| Proposal last | Q56 | 19.34 | [12.40, 26.07] | 0.000244 |
+| Proposal first | Matched Q56 | 12.01 | [5.57, 19.04] | 0.002930 |
+| Proposal last | Matched Q56 | 10.94 | [5.76, 16.41] | 0.000244 |
+
+On [matched transfers](q62/placement/results.json), the direction gains over matched Q56 were 0.78 and 1.07 points with tails 0.125 and 0.102. These meet noninferiority only. Clean complete hits were 499 versus 496 matched and 477 original. Full Q62 scored 921 and 855 competing hits versus Q62b's 917 and 862. Neither comparison establishes a Q62b advantage over full Q62.
+
+Across both positions the 269 errors split into 185 unavailable answers and 84 selection failures. Q62b's 55 fewer hits with the proposal last equal 63 fewer offered targets offset by eight fewer selection failures. On the [same events with “actually”](q62/modifier/results.json), the matched gains were 12.50 points [6.54, 19.14] and 10.16 points [5.57, 15.04]. A net loss of five over all views concealed 121 changed answers. This checks sensitivity to one edit without adding independent pairs.
+
+The joint model learned the scope of 1,168 of 1,184 mentions but identified only 128 of 512 relations. The [local alternative](../../../tools/rbf-field/q62_identity.py) masks both mentions and retains cues modifying event nouns. It fits three one-hot relation targets with ridge 0.25. Absent cues, explicit uncertainty or recognized negations of identity force deferral. The cue vocabulary and examples were extended after the primary results.
+
+On the [fresh link test](q62/identity.json) the local model correctly resolved 14 of 32 determinate relations and deferred on the rest. It also deferred on all 16 unresolved cases. Thus 30/48 correct includes 16 appropriate deferrals. The joint reader got 27/48 correct. Only five of 16 local triplets and three joint triplets were entirely correct. This evidence supports carrying alternatives forward and retaining source provenance.

@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[Q62 · Competing predicates and event identity](#q62) · [Math](MATH.md#q62) · [Replay](q62/README.md)
+
 [Q61 · Event boundaries and assertion scope](#q61) · [Math](MATH.md#q61) · [Replay](q61/README.md)
 
 [Q60 validation · Competing predicates and two transfers](#q60-validation) · [Math](MATH.md#q60-validation) · [Replay](q60/validation/README.md)
@@ -3259,3 +3261,82 @@ We [froze a separate comparison](q61/modifier/PLAN.md) after seeing the failure 
 The [augmented reader](q61/modifier/results.json) and separator each used 256 logical reads. Across 64 matched pairs the augmented reader recovered both textual orders 60 times and the separator 36. All eight augmented errors concerned verbs. The detector recovered all the original “actually” boundaries on [retrospective inspection](q61/modifier/diagnostic.json), but damaged 16 previously exact “but” reports. It still admitted every unverified rumor and possibility in those controls. This extension is available as `events --modifiers` for experiments.
 
 **Next experiment.** Preserve the original source and offsets for each candidate. Learn which words govern assertion across the whole clause, including qualifiers after the verb. Test matched confirmed, questioned, planned and unverified versions of the same transfer. Require fewer unsupported assertions while retaining true transfers and explicit denials. Score event identity separately when two clauses may describe one transfer.
+
+<a id="q62"></a>
+
+## Q62 · Can SSM separate the transfer from a competing proposal?
+
+[Mathematics](MATH.md#q62) · [Primary plan](q62/PLAN.md) · [Placement plan](q62/placement/PLAN.md) · [Replay](q62/README.md)
+
+**Q62 missed the original criterion. Q62b cleared the follow-up criterion on matched transfers.** Keep Q56 as the automatic selector. The follow-up tests a bounded six-verb inventory, two proposal patterns and repeated identities. It does not validate unrestricted source interpretation.
+
+### S0–S4 · Preserve the observation and its context
+
+The [training set](../../../tools/rbf-field/q62_reference.py) comprises 5,376 reports from 56 participant pairs. Each transfer occurs in both directions and both polarities, alone or with a positive or negative proposal to do something else. Use the original Q55b vocabulary, four grammatical forms, full 1,024-coordinate Cloudflare BGE-M3 CLS vectors and the existing geometry. The primary [input receipt](q62/audit.json) screens for exact text overlap. The new vector training uses within-half pairs of names. All evaluation pairs cross the two halves. The names remain familiar and earlier work used some of these pairs.
+
+The [bare-vector panels](q62/panel.json) have 3,072 reports. The prefix and suffix panels use different pairs, qualifiers and wording. Their difference cannot isolate position. Separately, 672 [source reports](q62/reports.json) vary the stance toward one or two mentions and the evidence for a shared event. The source method retains half-open character offsets. A mention can be a direct assertion, a plan, a hypothetical, an unverified report, a question or unresolved. Direct denials are assertions with negative polarity. Their source may still limit when or how the denial applies.
+
+The 3,072 report vectors and 96 unique clause vectors all passed lossless packet checks. Each span gets its own Q55b list. Freeze the [3,168 lists](q62/lists.json) before collecting feedback for 4,250 distinct captions. Readers share all candidate vectors at a given width. A vector selector receives one observation, never the original text, an opposite observation, polarity labels or verified outcomes.
+
+### S5–S11 · Compare like-for-like candidates
+
+Q56 is the original checkpoint. Matched Q56 refits the role axes on the same references used by Q62 and retains Q56's voice readout. Q62 learns four style-specific role estimates, a verb readout and a polarity readout. The primary comparison uses thirteen candidates. The ordinary nine and all component tests remain in the [results](q62/results.json). A complete hit requires both participants in order, predicate, count, object and polarity. Count all reports, even when the right answer is missing from the list.
+
+| Primary panel | Reports | Offered | Q56 | Matched Q56 | Q62 roles alone | Full Q62 |
+|---|---:|---:|---:|---:|---:|---:|
+| Prefix, no competing proposal | 512 | 460 | 382 | 397 | 404 | 302 |
+| Prefix, competing proposal | 1,024 | 937 | 624 | 644 | 657 | 643 |
+| Suffix, no competing proposal | 512 | 512 | 475 | 481 | 481 | 487 |
+| Suffix, competing proposal | 1,024 | 959 | 729 | 743 | 748 | 899 |
+
+With a proposal first, Q62 repaired 147 matched Q56 errors and introduced 148. With it last, Q62 repaired 178 and introduced 22. Both directions met the two-point noninferiority rule. The prefix fact comparison failed. Width nine likewise gave 609 versus 610 matched Q56 facts on prefix reports and 867 versus 751 on suffix reports.
+
+**What broke.** On prefix reports with competing verbs, retaining the style-based role choice and cosine-selected fields gave 657 hits. The new field readout raised verb accuracy from 713 to 744 but dropped correct polarities from 1,024 to 970. On the prefix clean control it cut correct verbs from 441 to 329. Consequently the follow-up preserves both the role choice and its polarity. It revisits the verb only when a detector trained on the reference views predicts a proposal. The weight was selected after inspecting combinations on the original panels. Replaying Q62b on those [development rows](q62/posthoc.json) yielded 717 and 899 competing facts, and 404 and 481 clean facts.
+
+### Q62b · Move the proposal without changing its words
+
+The [placement panel](q62/placement/panel.json) uses the 16 remaining cross-half pairs in this design. Each of 512 unmodified transfer clauses appears alone and with each proposal sign before and after the transfer. Only casing, punctuation and position change within each sign. The 2,560 whole vectors all round-tripped, all entered the event route and used the same thirteen choices per observation across readers. There were 1,776 unique caption keys. We locked the [choices](q62/placement/choices.json) before the [score calculation](q62/placement/results.json).
+
+| Fresh matched reports | Offered | Q56 | Matched Q56 | Q62 | Q62b | Q62b directions |
+|---|---:|---:|---:|---:|---:|---:|
+| Alone, 512 | 510 | 477 | 496 | 488 | **499** | 505 |
+| Proposal first, 1,024 | 963 | 701 | 794 | 921 | **917** | 1,005 |
+| Proposal last, 1,024 | 900 | 664 | 750 | 855 | **862** | 994 |
+
+Against matched Q56 the first-position result combined 128 repairs with five losses. The last-position result combined 115 repairs with three losses. Both fact comparisons cleared the paired criteria against both controls. Direction met noninferiority. The differences of eight and eleven correct directions over matched Q56 did not establish strict superiority. Q62b also did not establish a gain over full Q62 on competing examples. The [independent recount](q62/placement/recount.json) identified the five versions by their literal transfer text and reproduced all sixteen paired effects from the saved lists.
+
+**What mattered.** Compared with the role-only reader, changing only the verb restored a net 116 and 102 reports. The presence detector activated on all 2,048 competing reports and none of the 512 clean reports. Consequently gating changed no competing outcomes relative to always applying verb fusion. It protected five clean hits. Q62b kept the transfer sign on all 2,560 reports. Changing only the proposal's sign still changed 35 and 28 complete predictions, versus 61 and 62 with matched Q56. Moving the proposal changed 112 of 1,024 Q62b predictions versus 139 matched Q56 predictions. Swapping position can also change candidate availability. Of the 55-hit drop from first to last, availability fell by 63 while missed selections among offered answers fell from 46 to 38.
+
+**Reversing the participants.** On [paired reversals](q62/contrasts.json), require both members of each pair to be right. With the proposal first and last respectively, Q62b kept both directions on 493 and 482 of 512 pairs. Both complete facts survived on 442 and 414 pairs, compared with 368 and 343 for matched Q56 and 277 and 260 for original Q56. Across the 2,048 competing reports, Q62b missed 269 facts. The correct answer was absent 185 times and available but missed 84 times. Expanding predicate coverage is now at least as important as ranking.
+
+**One-word sensitivity.** Insert “actually” before the transfer verb in every matched report and rebuild the lists from fresh embeddings. This word appeared in training and had disrupted Q61 segmentation. The [test](q62/modifier/PLAN.md) measures vector selection only. It reuses the same events. The [results](q62/modifier/results.json) and [recount](q62/modifier/recount.json) again clear both Q56 comparisons.
+
+| With “actually” | Offered | Q56 | Matched Q56 | Q62 | Q62b |
+|---|---:|---:|---:|---:|---:|
+| Alone, 512 | 510 | 478 | 493 | 482 | 495 |
+| Proposal first, 1,024 | 952 | 703 | 791 | 924 | 919 |
+| Proposal last, 1,024 | 907 | 675 | 755 | 866 | 859 |
+
+Q62b kept all 2,560 transfer polarities. The edit changed 121 frames, repairing 44, losing 49 and replacing 28 wrong answers with other errors. Complete reversal pairs reached 445 and 409 of 512. Forcing verb fusion on clean reports yielded 497 correct instead of 495, so skipping fusion offers no uniform benefit.
+
+### S12–S15 · Assertion, identity, and the return path
+
+Separate source access from bare-vector reconstruction. The [source workflow](../../../tools/rbf-field/q62_events.py) retains each mention and its own candidate list even when the source questions or merely reports it. A source assertion is a claim about what the text says. Nothing enters the verified ledger and no predicted relation authorizes exclusion. When identity is unknown both event groupings remain possible.
+
+| Source reader on 672 reports | Logical reads | True asserted spans out of 800 | Extras | Empty reports with false alarms out of 128 | Exact assertion reports with Q56 | With Q62 |
+|---|---:|---:|---:|---:|---:|---:|
+| Q61 | 448 | 256 | 192 | 0 | 128 | 128 |
+| Q61 with modifiers | 1,088 | 800 | 288 | 96 | 305 | 318 |
+| Q62 joint context | 1,184 | 800 | 16 | 0 | 536 | 556 |
+
+An exact assertion report needs the right number of asserted frames, all fields in source order and no extras. The 128 empty reports account for every Q61 success in this comparison. Q62's extra assertions were all plans next to another assertion. It recovered 428 of the 544 nonempty reports and 208 of the 256 dual assertions. With the Q62 detector fixed, changing the selector from Q56 to Q62 raised the full-panel count by 20. The larger gain over Q61 came from the source reader. It reads more spans.
+
+**Identity was much harder.** Q62 got 1,168/1,184 scope labels right but only 128/512 identities. It called 352 explicit distinctions unknown and 32 of them the same event. Requiring exact scope, offsets, identity and every decoded mention reduced the joint total to 234/672. Restricting relation evidence to phrases about events recovered 480/512 identities retrospectively. The joint total then reached 477 with Q56, 506 with Q62 and 497 with Q62b. These are [exploratory replays](q62/posthoc.json) on known reports. The projected polarity check found 26 of 32 opposite-sign same-event pairs with Q62. A qualifier such as “willingly” can change the meaning of a denial. This count does not establish logical conflict.
+
+**Independent wording.** On the separately [authored challenge](../../../tools/rbf-field/q62_challenge.json), Q62 proposed all 102 complete mentions and classified 82 scopes correctly. It recovered 33 of 40 asserted spans with three extras. The modifier-trained Q61 recovered 39 with 56 extras. Empty reports with false alarms fell from 33/42 to 2/42. Exact assertion lists rose from 25 to 62 out of 72. Only 45 reports had both exact stance and identity. These are source-only tests. On the [earlier Q61 challenges](q62/historical.json), false alarms fell from 23 to two of 32 and from 21 to three of 28. The cost was substantial. True spans fell from 38 to 24 of 40 and from 35 to 24 of 35.
+
+The [relation-only comparison](q62/identity.json) raised accuracy from 22/36 to 27/36 on the known challenge. On 16 [fresh triplets](../../../tools/rbf-field/q62_links.json) each pair of descriptions carries identical fields. Only the link evidence varies. The joint and local readers got 27 and 30 of 48 relations right. The local reader left all 16 ambiguous cases unresolved and made no wrong positive link, but also deferred on 18 determinate cases. It solved 5/16 entire triplets versus 3/16. This is insufficient for automatic merging.
+
+**Return path.** On the [1,347 distinct primary selections](q62/transport.json), both receivers retained 1,301 exact wordings. Q56 retained 1,344 frames and Q62 retained 1,343. Q62 preserved 738 of its 741 incorrect whole-report answers. Source-preserving packets remain necessary when exact wording matters.
+
+**Next test.** Hold the event and source wording fixed, vary only the evidence linking mentions, and estimate when explicit evidence justifies resolving identity. Pair direct denials with negated confirmation and qualified actions. Measure missed true assertions alongside false links. Replicate the selector comparison on independently phrased transfers and unfamiliar predicates before changing the default.

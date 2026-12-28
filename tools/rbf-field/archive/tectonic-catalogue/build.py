@@ -135,10 +135,13 @@ N = len(rows)
 has_nexus = any(d["nexus_line"] is not None for d in files.values())
 has_q59 = any(r["title"].startswith("Q59 ") for r in rows)
 has_q60 = any(r["title"].startswith("Q60 ") for r in rows)
+has_q62 = any(r["title"].startswith("Q62 ") for r in rows)
 has_q61 = any(r["title"].startswith("Q61 ") for r in rows)
 coverage = "Q1–Q60" if has_q60 else "Q1–Q59" if has_q59 else "Q1–Q58"
 if has_q61:
     coverage = "Q1–Q61"
+if has_q62:
+    coverage = "Q1–Q62"
 if has_nexus:
     coverage += "  ·  Nexus validation"
 has_powers = any(r["title"].startswith("Powers and ratios") for r in rows)
@@ -341,6 +344,8 @@ if has_q60:
     jump.append(("Q60", "Selection, scope and evidence discovery"))
 if has_q61:
     jump.append(("Q61", "Event boundaries and assertion scope"))
+if has_q62:
+    jump.append(("Q62", "Competing predicates and event identity"))
 y = 290
 stride = min(24, 220 // len(jump))
 for tag, label in jump:
@@ -477,7 +482,7 @@ preview.update(
     for i, r in enumerate(rows)
     if "nexus" in r["title"].lower()
     or r["title"].startswith(
-        ("Powers and ratios", "Projected readers", "Q59 ", "Q60 ", "Q61 ")
+        ("Powers and ratios", "Projected readers", "Q59 ", "Q60 ", "Q61 ", "Q62 ")
     )
 )
 for number in preview:
