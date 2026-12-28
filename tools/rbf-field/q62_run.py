@@ -9,7 +9,8 @@ from q55b_generate import Generator, parse
 from q56v_acquire import verify
 from q57_cache import stream
 from q60_acquire import expand
-from q61_run import choose, keys, menus_for
+from q61_run import choose, keys
+from q62_events import Expanded
 from q62_reference import ROOT
 from q62_selector import MODES, Reader
 
@@ -131,7 +132,13 @@ def select(weights, folder):
         },
         key=digest,
     )
-    returned = menus_for(Generator(weights), {digest(t): bank[t] for t in chosen})
+    generator = Expanded(Generator(weights))
+    returned = {}
+    for t in chosen:
+        g = generator.propose(bank[t])
+        returned[digest(t)] = (
+            [o["text"] for o in g["options"]] if g["route"] == "event" else []
+        )
     save(folder / "return.json", returned)
     extra = sorted(set(keys(returned)) - set(bank), key=digest)
     if extra:
@@ -158,7 +165,7 @@ def receive(weights, folder):
     ):
         raise ValueError("changed return keys")
     inputs = {digest(t): x for t, x in bank.items() if digest(t) in menus}
-    generator = Generator(weights)
+    generator = Expanded(Generator(weights))
     methods = readers(weights, folder)
     picks = {
         k: choose(generator, methods[k], bank | extra, inputs, menus)

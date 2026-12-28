@@ -27,10 +27,12 @@ Use --selector relative to add two relative-clause probes after projection.
 Use --selector linear59 or focus with q59-focus.npz and the same extra probes.
 Use --selector joint60 for the Q60 model trained on 1,536 reference reports.
 It requires q60.npz and the original Q56 feedback keys.
+Use --selector q62 with q62.npz to expand event menus to thirteen captions.
 Use events to propose up to two transfers from source text. Each predicted
 span needs its carrier and Q55b feedback keys. Q56 selection is mandatory.
 Pass events --modifiers to try the separate adverb-augmented boundary fit.
-Neither mode can reliably distinguish asserted events from rumors or questions.
+Use events --scoped with q62.npz to retain separate mentions, assertion
+scope and possible groupings. None of these modes verifies an event.
 Use discover for a closed Q59 inventory. The caller must authenticate the manifest.
 For check-transfer provide premise and claim strings, optionally two captions,
 in one JSON object. Only the matched transfer grammar is supported.
@@ -118,6 +120,7 @@ def _selector(mode, weights):
         "focus",
         "linear59",
         "joint60",
+        "q62",
     ):
         raise ValueError("unknown selector")
     if mode == "cosine":
@@ -127,6 +130,10 @@ def _selector(mode, weights):
         return None
     if not file.is_file():
         raise ValueError(f"Q56 requires {file}")
+    if mode == "q62":
+        from q62_selector import Reader
+
+        return Reader(weights)
     if mode == "joint60":
         from q60_selector import Joint
 
@@ -329,12 +336,18 @@ def main(argv=None):
         "events",
         allow_abbrev=False,
         help="Propose up to two unverified transfers from source text",
-        description="Learned Q61 spans and per-span Q56 selection. Offsets are half-open character intervals in the original UTF-8 report.",
+        description="Q61 with per-span Q56 selection or experimental Q62 with --scoped. Offsets are half-open character intervals in the original UTF-8 report.",
     )
     extract.add_argument(
         "report", type=Path, help="UTF-8 report, up to 4096 characters"
     )
-    extract.add_argument(
+    variants = extract.add_mutually_exclusive_group()
+    variants.add_argument(
+        "--scoped",
+        action="store_true",
+        help="Q62 scope, identity and thirteen candidates per mention. Requires q62.npz.",
+    )
+    variants.add_argument(
         "--modifiers",
         action="store_true",
         help="Experimental boundary fit with adverbs. Assertion scope remains limited.",
@@ -388,9 +401,10 @@ def main(argv=None):
                 "focus",
                 "linear59",
                 "joint60",
+                "q62",
             ),
             default="auto",
-            help="Auto uses Q56 when installed. Joint60 uses q60.npz with the original keys. Projected adds five swap keys per unanchored event. Relative adds two more probes. Explicit selection requires --cache or --cloudflare.",
+            help="Auto uses Q56 when installed. Joint60 uses q60.npz with the original keys. Projected adds five swap keys per unanchored event. Relative adds two more probes. Q62 expands to thirteen event candidates. Explicit selection requires --cache or --cloudflare.",
         )
         _source(
             sub,
@@ -450,13 +464,26 @@ def main(argv=None):
             from q55b_generate import Generator
             from q61_events import decode_events
 
+            with a.report.open("r", encoding="utf-8", newline="") as report:
+                text = report.read(4097)
+            if a.scoped:
+                from q62_context import fit
+                from q62_events import decode_scoped
+
+                result = decode_scoped(
+                    text,
+                    fit(),
+                    Generator(a.weights),
+                    embeddings,
+                    _selector("q62", a.weights),
+                )
+                print(json.dumps(result, ensure_ascii=False, allow_nan=False))
+                return 0
             if a.modifiers:
                 from q61_modifier import fit
             else:
                 from q61_boundary import fit
 
-            with a.report.open("r", encoding="utf-8", newline="") as report:
-                text = report.read(4097)
             result = decode_events(
                 text,
                 fit(),
@@ -475,6 +502,10 @@ def main(argv=None):
         torch.set_num_threads(1)
         x = ssm_codec._raw(a.vector)
         generator = Generator(a.weights)
+        if a.selector == "q62":
+            from q62_events import Expanded
+
+            generator = Expanded(generator)
         if a.mode == "decode":
             result = decode(x, generator, embeddings, selector=selector)
         else:
