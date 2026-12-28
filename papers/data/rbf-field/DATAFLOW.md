@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[Powers and ratios · Selector and workbook tests](#powers-and-ratios) · [MATH](MATH.md#powers-and-ratios) · [Replay](powers/README.md)
+
 [Nexus validation · Fresh reversal and reader tests](#nexus-validation) · [MATH](MATH.md#nexus-validation) · [Replay](nexus/README.md)
 
 [Q58 validation · Ambiguous event identity](#q58-validation) · [MATH](MATH.md#q58-validation) · [Results and replay](q58v/README.md) · [Fresh panels](q58v/results.json)
@@ -2707,3 +2709,80 @@ An asserted same-site reverse under a verified single-occurrence rule produced 2
 The SSM1 lossless route restored 352/352 original texts and float32 vectors exactly. Q56 recovered 90/96 and 224/256 directions, with 87 and 205 complete facts. Of the 60 fact misses, 17 were unavailable in the original lists and 43 were available but missed by selection. Returning each selected caption to the fixed list retained 352/352 indices. Regenerating from its embedding required [272 further unique keys](nexus/return-lock.json). The [second decode](nexus/delivery.json) reproduced 346 captions and all 352 selected frames, including **all 60 wrong facts**. No source verification was gained on this path.
 
 Preserve the original evidence, distinguish wordings from witnesses, and compare a moving field against the same static read. The clearest lens gain came from comparing a caption with its literal role swap. Test any proposed use of that signal against the signed selector on independently held-out constructions before changing runtime behavior.
+
+<a id="powers-and-ratios"></a>
+## Powers and ratios · Scale, phase and directional evidence
+
+**Keep the Q56 selector. Q59 remains on hold.** The new reader compared six pairs of opposite wordings per report. It repaired five directions and broke twelve. The strongest effect came from the weight put on each candidate before feedback. Changing that weight alone reversed all 512 final choices in the moving field. These are separate experiments.
+
+[Mathematics](MATH.md#powers-and-ratios) · [Spreadsheet](../../ratios-of-ratios.xlsx) · [Pre-scoring plan](powers/PLAN.md) · [Inputs, code and replay](powers/README.md)
+
+### What the two discussions add
+
+Powers of the square root of two give a half-bit step between successive doublings. They let us vary the resolution of a search or a feedback path while fixing its endpoints. Powers of the imaginary unit and its square root supply quarter-turn and eighth-turn rotations. They give an exact way to track the sign changes that disappear when we retain only spectral power.
+
+The [workbook audit](powers/workbook.json) checked all 303 formulas on 70 rows. Sets 1, 2, 3 and 7 hold the ratio B/A near 8, 24, 12 and 4 respectively. Sets 4, 5 and 6 hold A at 8, 24 and 12 while replaying the B values from the first three tabs. Only Set 7 doubles B at every step. Across tabs, 49 of 63 adjacent steps double. The single small deviation from a nominal fixed ratio comes from the stored decimal in Set 3, cell A9. The workbook is unchanged.
+
+This extends the Q14–16 distinction between reading two calibrated coordinates and learning what two sentences mean. All [2,100 scale and swap checks](powers/reciprocal.json) preserved the numeric rule, including three equality rows. The language test below asks whether that rule helps a reader that gets only one report.
+
+### What ran through SSM
+
+| Stage | Measurement | What survived |
+|---|---|---|
+| S0–S1 · Acquire and embed | [64 events](powers/panel.json) × both directions × two voices × two participant orders. Cloudflare BGE-M3 CLS, 1,024 coordinates. | [Zero overlaps](powers/audit.json) against 73,242 earlier texts and 15,289 keys that ignore direction and polarity. Vocabulary and templates recur. The 512 reports form 64 dependent blocks. |
+| S2–S3 · Frame and focus | Fit PCA axes and strict median cuts on 8,507 reference rows. Require a half-bit of occupied-prefix growth at every step. | Prefix counts grew from 1,599 to 2,355 to 2,939. Depth 13 passed and 14 failed. Fitting on the queries would have stopped at six. |
+| S4 · Lens | Transform the source and keys about the frozen Q56 mean. For selector comparisons, restore each list’s native median squared chord scale across its 36 original candidate pairs. | At power √2 both signed readers kept their original choices. At 2, Q56 reached 479 directions and 442 facts, one repair with a confidence interval including zero. The new reader reached 472 and 435. |
+| S5–S6 · Chart and curve | Apply a 45° rotation in the first two reference PCs. | Rotating both sides preserved all planar neighbors. Rotating only keys changed all 512. Neither planar result recovered any native nearest reference. The plane explained 16.60% of variance and failed the 40% curve gate. |
+| S7–S8 · Candidate search and null | Search the [13-bit gallery](powers/chart.json) with zero or one bit of tolerance. | Exact buckets were nonempty for 189 reports and retained 21 native nearest references in 777 visits. One-bit search reached 502 reports and retained 74 in 10,109 visits, versus 1.99 expected with permuted assignments. This search did not filter the decoder. |
+| S9 · Spectra | Compare signed Walsh coefficients with four- and eight-point Fourier transforms on complete groups after scoring. | Flipping every other event block preserved every block’s power spectrum and reduced correct directions from 478 to 254. A single report cannot supply this diagnostic by itself. |
+| S10–S11 · Classes and occupancy | Separate the two proposed directions. Vary the prior on the same nine entries, then compare a static score with a moving state. | Rescaling both spreadsheet columns together changed zero decisions. Changing their ratio could send every moving decision to the opposite side. |
+| S12 · Verdict | Independently replay [source and citation cases](powers/logic.json) through Q58. | Repetition made the evidence longer. Only the applicable verified constraint licensed exclusion of a reverse transfer from a single forward fact in these cases. |
+| S13–S14 · Read and decode | Freeze nine proposals per report and compare the existing signed reader with six matched log ratios. | Both participants were available in all lists. The complete target was present in 482/512. Thirty facts were unreachable by selection alone. |
+| S15 → S12 · Return | Re-embed both sets of chosen captions and regenerate with Q56. Check SSM1 separately on the original source records. | Each arm recovered 505/512 exact selected strings and 512/512 selected frames. Every wrong frame survived. Lossless source and vector recovery passed 512/512. |
+
+The chart, spectrum, field and source checks are parallel diagnostics. The selector test used the full vectors. No query-derived chart, opposite report, verification result or group label entered a decision. The only role swaps available to the reader were constructed from its own proposals.
+
+### Single-report comparison
+
+[4,608 proposal entries](powers/lists.json) contained 1,250 distinct strings. Each list had eight entries with the initial role order and one with the opposite order. Six of the eight described the same complete fact. Pairing those six with literal swaps required 115 additional distinct keys. They could change a score but could never be delivered. Both signed readers used the same Q56 correction and kept the strongest original caption on the winning side.
+
+| Native reader | Direction /512 | Whole fact /512 | Both directions /256 | Both facts /256 |
+|---|---:|---:|---:|---:|
+| Best original cosine | 418 | 387 | 166 | 152 |
+| One literal pair | 412 | 380 | 166 | 150 |
+| Six mean log ratios | 415 | 381 | 161 | 144 |
+| One pair plus Q56 correction | 471 | 434 | 215 | 195 |
+| Six plus Q56 correction, primary | 471 | 434 | 215 | 195 |
+| Frozen Q56 | **478** | **441** | **222** | **202** |
+
+“Both” requires success on each role reversal at fixed event, voice and actor position. Q56 completed all eight directions in 44/64 blocks and all eight facts in 38. The primary reader completed 40 and 34. For active actor-first, active recipient-first, passive actor-first and passive recipient-first reports, Q56 scored 128, 118, 115 and 117 out of 128. The primary reader scored 125, 116, 113 and 117.
+
+On each endpoint, the primary difference was −1.37 percentage points with a paired 95% interval of [−3.71, +0.59] from 10,000 whole-block resamples, seed 271228. Both lower bounds had to exceed zero. Neither did. The two signed alternatives tied in totals but disagreed on eight choices. An [independent calculation](powers/direct.json) using squared Euclidean distances verified all 3,072 swaps and reproduced the counts. This checks arithmetic on the same vectors.
+
+An exploratory Q16-style check changed the order of averaging. At precision 128, the log ratio of mean kernel responses gave 433 directions versus 415 for the mean log ratio. Adding the frozen correction narrowed that difference to 472 versus 471, still below Q56. All [15 precision settings](powers/reciprocal.json) are reported. This follow-up measured direction only.
+
+### Why the moving field reversed
+
+For the [workbook sensitivity test](powers/stress.json), assign A units of prior mass to **each** of the eight initial-order captions and B to the singleton reverse. This is an experimental use of the spreadsheet. A ratio of 1 gives each caption equal weight. A ratio of 8 gives each direction equal total weight. “Reverse” means opposite the first proposal, regardless of truth.
+
+| B/A | Static reverse /512 | Moving reverse /512 | Moving correct /512 |
+|---:|---:|---:|---:|
+| 1 | 7 | 0 | 398 |
+| √2 | 27 | 3 | 395 |
+| 2 | 72 | 18 | 382 |
+| 2√2 | 120 | 255 | 281 |
+| 4 | 182 | 509 | 115 |
+| 4√2 | 274 | 512 | 114 |
+| 8 | 343 | 512 | 114 |
+
+Both paths ended at precision 128. The moving field recalculated its state after each of 14 steps. It amplified the change between 2 and 4 much more than a fixed read. Ratios 12 and 24 also selected all 512 reverses. The nearly even split at the geometric midpoint of 1 and 8 gave only 281 correct directions. An even split alone is a poor calibration target.
+
+The [older Nexus replay](powers/schedule.json) gave all 352 reversals between the two endpoint priors with 7, 14 or 28 increments and with the 14 increments reversed. Equal caption mass got 269 right and equal direction mass got 83. A literal pair stayed at 288. With six wordings per side the fixed read got 297, while the three forward schedules got 159, 160 and 161. Reversing the 14 increments repaired two and harmed one relative to forward order. Under equal direction mass the squared mean norm grew on all 4,928 forward half-step updates. Log odds moved against truth on 3,766 of those steps.
+
+### What to preserve
+
+The [return and spectral measurements](powers/results.json) give a second warning about confidence. After re-embedding, Q56’s role-sensitive power rose from 76.24% to 79.81% while the signed score’s cosine with truth fell from 0.814 to 0.695. The 285 distinct selected captions across both readers preserved all 71 Q56 fact errors and all 78 primary errors.
+
+In the separate source test, 24 scenarios crossed four rule conditions, two evidence conditions and 1, 4, 8, 12 or 24 copies of the forward line. All 1,920 judgments and certificate replays passed. Reordering changed none of 1,680 checked judgments. Fact citations grew from 576 to 9,408 between the endpoint counts. Withholding a required citation caused 960/960 deferrals. Removing the rule before indexing turned 120 contradictions into unknowns and 120 inconsistent cases into support for the reverse. These are dependent controlled cases.
+
+Keep signed scores, class multiplicities and source citations available for separate checks. Use half-steps to locate sensitivity and phase to diagnose role loss. Retain the existing reader and verified source path. The experiment gives no basis for a new deployment prior, a universal grammatical rotation or a change to Q58’s proof requirements.

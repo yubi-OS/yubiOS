@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q58
 If GitHub fails to render the math, **[open the full equation PDF](SSM-Tectonic-recheck.pdf)**.\
+[Powers and ratios · Scale, phase and directional evidence](#powers-and-ratios) · [DATAFLOW](DATAFLOW.md#powers-and-ratios) · [Replay](powers/README.md)
+
 [Nexus validation · Five measurements](#nexus-validation) · [DATAFLOW](DATAFLOW.md#nexus-validation) · [Replay](nexus/README.md)
 
 [Q58 validation · Joint event assignments](#q58-validation) · [DATAFLOW](DATAFLOW.md#q58-validation) · [Independent reference](q58v/worlds.json) · [Grouped reports](q58v/partitions.json)
@@ -3905,3 +3907,165 @@ T(c)=\{\,\mathbf 1[c(w)] : w\in\mathcal W\,\}.
 An empty set means the premises are inconsistent. If the claim is true in every surviving world, it is supported. If false in every surviving world, it is contradicted. Both values leave the claim unknown. Missing required citations or an incomplete binding search require deferral before using this rule. The [independent reference](nexus/logic.json) represents zero, the named total and any other positive total for each of two directions at two sites, giving $`3^4=81`$ assignments. Only an asserted, applicable single-occurrence limit excludes a reverse from the positive forward premise alone. Duplicate occurrence identity is checked separately. The source verifier matched 1,536 judgments and 384 pair statuses. These tests use controlled language.
 
 The [return experiment](nexus/delivery.json) preserved every selected frame but only 292/352 were correct. Agreement across repeated deterministic decodes is compatible with a stable wrong answer. Preserve the original source and require evidence for a correction.
+
+<a id="powers-and-ratios"></a>
+## Powers and ratios · Scale, phase and directional evidence
+
+[Dataflow and outcomes](DATAFLOW.md#powers-and-ratios) · [Workbook](../../ratios-of-ratios.xlsx) · [Offline replay](powers/README.md)
+
+This is an unnumbered check of the real and complex power discussions. Q59 stays paused. The common identity is a polar decomposition. With the principal square root,
+
+```math
+r=\sqrt{2},\qquad \zeta=\sqrt{i}=\frac{1+i}{r}=e^{i\pi/4},
+\qquad (1+i)^n=r^n\zeta^n.
+```
+
+Multiplication by $`1+i`$ doubles squared length and advances phase by one eighth of a turn. Squaring either root of $`i`$ gives $`i`$, so $`(\pm\zeta)^{2n}=i^n`$. The unsquared roots give different odd powers. These are useful controls for gain and orientation, which can change independently in SSM.
+
+### Sequences, sums and normalization
+
+The sequence $`r^n`$ grows without bound. Summing from zero through N gives N+1 terms. The normalization convention matters.
+
+```math
+S_N=\sum_{n=0}^{N} r^n=\frac{r^{N+1}-1}{r-1},
+\qquad \frac{S_N}{r^{N+1}}=\frac{1-r^{-(N+1)}}{r-1}
+\longrightarrow 1+r.
+```
+
+Division by the last term $`r^N`$ gives limit $`2+r`$. Dividing the sequence itself by $`r^n`$ gives 1. At N = 64 the first normalized sum is 2.414213561976. Continuing the rational function to $`1/(1-r)=-(1+r)`$ assigns a different quantity. The damped series in $`tr`$ hits a pole at $`t=1/r`$ before 1. There is no ordinary sum or Abel sum at 1 here. The zeta continuation associated with the positive integers addresses a different series.
+
+For $`z\in\{i,\zeta,-\zeta\}`$, the powers cycle with period L equal to 4, 8 and 8 respectively. They have unit magnitude and zero mean over a full period. Neither the sequence nor its ordinary partial sums converge. Averaging the **partial sums** yields a different result from averaging the terms.
+
+```math
+\frac1L\sum_{j=0}^{L-1}\sum_{n=0}^j z^n
+=\frac{1}{1-z}
+=\lim_{t\uparrow1}\sum_{n=0}^{\infty}(tz)^n .
+```
+
+The left identity follows because the sum of the L successive powers starting at 1 vanishes. Periodicity gives the same Cesàro limit over arbitrary growing prefixes. On the right, $`0\le t < 1`$ gives absolute convergence. The three values in order are
+
+```math
+\frac{1+i}{2},\qquad
+\frac{1+(1+r)i}{2},\qquad
+\frac{1+(1-r)i}{2}.
+```
+
+Twice the imaginary part of the principal value equals the real normalized limit. The shared constant follows from the same square root. It does not estimate a class prior. The [finite checks](powers/series.json) through N = 64 had maximum recorded residual below $`3.9\times10^{-14}`$.
+
+### Q14–16 · What the spreadsheet preserves
+
+For positive row inputs the [seven sheets](powers/workbook.json) use
+
+```math
+D=AB,\quad E=A/B,\quad F=B/A,\qquad
+DE=A^2,\quad DF=B^2,\quad EF=1.
+```
+
+The product gives joint scale and one quotient gives balance. Positivity picks the two positive square roots. Without that restriction a simultaneous sign flip is invisible. Write $`s=\log_2 D`$ and $`b=\log_2 F`$. Swapping A and B sends $`(s,b)`$ to $`(s,-b)`$. Multiplying both by $`r^k`$ sends it to $`(s+k,b)`$. This is one bit of product growth per half-bit of input growth. The [70 rows × 15 powers × two orders](powers/reciprocal.json) agreed within $`3.56\times10^{-15}`$ bits.
+
+At fixed F, doubling B also doubles A and quadruples D. At fixed A, doubling B doubles both D and F. In the paired tabs 1/4, 2/5 and 3/6, the fixed-A sheet’s F reproduces the other sheet’s A exactly on 31/32 rows. Set 3 stores 5.33333333333333 in A9, so $`B-12A=4\times10^{-14}`$ there. The largest relative discrepancy against a stored formula result was $`3.2\times10^{-15}`$.
+
+Arrange the first F values by sheets (7, 1) and (3, 2). This is a chosen ordering of the four nominal scales.
+
+```math
+\begin{pmatrix}4&8\\12&24\end{pmatrix}
+=\begin{pmatrix}1\\3\end{pmatrix}\begin{pmatrix}4&8\end{pmatrix},
+\qquad \frac{24/12}{8/4}=1.
+```
+
+The grid has rank one. Its square roots step by $`\sqrt2`$ across and $`\sqrt3`$ down. A ratio of ratios of one means the multiplicative effect is the same in both rows. It imposes no law on the 14 adjacent B steps that depart from doubling.
+
+For a synthetic extension replace the inputs by $`A\zeta^j,B\zeta^k`$. The multipliers of D, E and F are $`\zeta^{j+k},\zeta^{j-k},\zeta^{k-j}`$. A common turn gives the product a factor $`i^j`$ and leaves both quotients unchanged. A conjugated first factor in the product cancels a common turn as well. The 64 phase pairs yield 32 distinct triples per row because adding four to both indices changes neither product nor quotient. All 4,480 lifted cases passed. The workbook contains real inputs.
+
+### S2–S8 · Half-bit focus and the lens
+
+If $`N_d`$ counts occupied prefixes, continuing one level requires
+
+```math
+\log_2(N_d/N_{d-1})\ge\tfrac12
+\quad\Longleftrightarrow\quad N_d^2\ge2N_{d-1}^2 .
+```
+
+This allows an exact integer test. Positive integer counts cannot give equality. Checking every level implies $`N_d\ge 2^{d/2}N_0`$. The endpoint bound alone can hide a failed intermediate level. The [reference path](powers/chart.json) first failed at 14. Common multiplication by $`\zeta`$ in the PC plane preserved squared distances to within $`2.23\times10^{-16}`$. Projection to that plane had already lost the native nearest neighbors.
+
+Under a fixed-pole stereographic dilation, each squared chord transforms by two endpoint factors, $`(d'_{ij})^2=c_i c_j d_{ij}^2`$, with positive factors. Each point appears once above and below in
+
+```math
+C=\frac{d(x,a)\,d(b,c)}{d(x,b)\,d(a,c)},\qquad C'=C .
+```
+
+Here a is the initial wording, b its literal swap and c the second wording. All 352 earlier quadruples were nondegenerate. At lens powers 1, √2 and 2 the maximum relative error was below $`2.45\times10^{-15}`$. In the two-way distance ratio a factor $`\sqrt{c_a/c_b}`$ remains. Literal-pair hits on the 256 grammatical reports rose from 204 to 208 to 214 while the prose count stayed at 84/96. The four-point invariant and the two-way decision measure different quantities.
+
+### S9 · Quarter turns, eighth turns and Q50
+
+Use the decision margin x signed toward the alphabetically earlier actor. For a fixed role, visit the (voice, actor position) square in the order $`(+,+),(+,-),(-,-),(-,+)`$. Let M, V, P and J be the means of x multiplied respectively by 1, voice, position and their product. For the negative-exponent DFT divided by four,
+
+```math
+f_0=M,\qquad \sqrt2\,\zeta f_1=V+iP,\qquad
+f_2=J,\qquad f_3=\overline{f_1}.
+```
+
+The interaction is a log ratio of ratios. The exponentials here express an algebraic identity for real scores. No probability calibration is assumed.
+
+```math
+4J=(x_0-x_1)-(x_3-x_2)
+=\log\left(\frac{e^{x_0}/e^{x_1}}{e^{x_3}/e^{x_2}}\right).
+```
+
+For a nonzero first harmonic, the Q50 balance and relative orientation are the real and imaginary parts of the doubled phase,
+
+```math
+\frac{(V+iP)^2}{V^2+P^2}
+=i\,\frac{f_1^2}{\lvert f_1\rvert^2}.
+```
+
+It is undefined at zero. Simultaneously negating V and P leaves it unchanged. Keep the signed coefficients when an absolute orientation is needed.
+
+Stack the two squares in role order + then −. Denote the length-eight transform divided by eight by $`F_k`$ and the four square coefficients by $`w_\pm=(M,V,P,J)_\pm`$. A shift of four multiplies mode k by $`(-1)^k`$. Parseval applied to the half-difference gives
+
+```math
+\sum_{k\in\{1,3,5,7\}}\lvert F_k\rvert^2
+=\left\lVert\frac{w_+-w_-}{2}\right\rVert^2 .
+```
+
+This is the energy of all Walsh terms containing role, including interactions. The underlying factors are three binary switches. The eight-cycle specifies a traversal. Across all 24 common permutations of the four forms, the fundamental pair alone covered 51.88–70.93% of Q56 energy. The sum over odd modes stayed at 76.24%. Holding the first-mentioned name fixed replaces position by role times position and changes the odd share to 73.70%.
+
+[Power and sign control](powers/results.json) pools energy before division. Negating the margins on alternating sorted blocks left every squared Fourier magnitude fixed and moved correct directions from 478 to 254. After readback, the pure role share fell from 69.27% to 64.47% even as total odd share rose to 79.81%. Role-by-voice energy alone grew from 2.91% to 12.12%. This explains how an increase in role-sensitive energy can accompany weaker signed alignment.
+
+### S10–S13 · Scale, prior mass and the moving field
+
+For Q43 precision s and current weighted mean $`m_s`$, let $`s_j=2^{j/2}`$ for j from 0 through 14 and $`h_j=s_{j+1}-s_j`$. With $`y_1=x`$,
+
+```math
+y_{s+h}=\frac{s y_s+h m_s}{s+h},
+\qquad
+y_{128}=\frac{x+\sum_{j=0}^{13}h_j m_{s_j}}{128}.
+```
+
+The samples sum to 434.605122421. The increments sum to 127. The latter give the actual update weights, leaving the source coefficient at 1/128. A changing mean makes step order consequential. The [schedule check](powers/schedule.json) compares the same endpoint under different partitions and orders.
+
+In the [prior experiment](powers/stress.json) let u denote logits at a **fixed state**. Give each initial-order entry mass A and the singleton reverse mass B. Its log odds against the eight alternatives are
+
+```math
+L=u_{\rm rev}-\log\sum_{j=1}^{8}e^{u_j}+\log F,
+\qquad F=B/A .
+```
+
+When all logits tie, reverse probability is $`F/(8+F)`$. Equal per-caption mass uses 1 and equal per-direction mass uses 8. The log midpoint is $`\sqrt8`$. No identity requires the evolving state to split decisions there. Across 70 rows and 864 lists, replacing (A,B) by (1,F) changed zero decisions and changed final probabilities by at most $`1.66\times10^{-14}`$. Changing F feeds back into each subsequent mean. The fixed-state log shift cannot predict the full trajectory by itself.
+
+### S13–S15 · Two ways to aggregate reciprocal evidence
+
+For six matched forms let $`a_j,b_j`$ be source cosines minus one for the proposed and reversed wording. Take $`A_j=e^{\beta a_j}, B_j=e^{\beta b_j}`$ with positive precision. The planned margin and a Q16-style follow-up are
+
+```math
+G=\frac{1}{6\beta}\sum_{j=1}^6\log\frac{A_j}{B_j}
+=\frac16\sum_{j=1}^6(a_j-b_j),
+\qquad
+H=\frac{1}{\beta}\log\frac{\sum_j A_j}{\sum_j B_j}.
+```
+
+Both change sign on exchanging the two sets. Only G cancels precision exactly for arbitrary inputs. H approaches G as precision tends to zero and the difference of the two maxima as precision grows. An actual reversed sentence changes the embedding, so exchanging labels in a calculation does not guarantee both sentences decode correctly.
+
+At precision 128 the [native calculation](powers/results.json) reproduced G to within $`1.74\times10^{-18}`$. The primary reader replaced the Q56 best-of-eight minus singleton term by G and kept the same signed offset $`+o,-o`$ on opposite sides, giving $`G+2o`$. Independent full-coordinate scoring agreed within $`1.49\times10^{-15}`$. G and H alone gave 415 and 433 correct directions. Adding the correction gave 471 and 472 against 478 for Q56. The [predeclared comparison](powers/PLAN.md) was G with the correction. The H comparison is exploratory.
+
+A correct round trip of the selected frame certifies stability under this return path. It does not certify agreement with the source. All 71 baseline and 78 primary fact errors persisted. Likewise, [repeating a cited premise](powers/logic.json) alters multiplicity without supplying a missing constraint. Keep scale, signed evidence, candidate mass and logical support separate.
