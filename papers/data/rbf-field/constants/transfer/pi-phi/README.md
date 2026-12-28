@@ -50,4 +50,15 @@ The first command regenerates the cut controls, corpus diagnostics, historical s
 - [Support](support.json) omits empty supports from probability means and includes their count. Each nonempty historical table has equal weight. The cycle enumerates matchings independently.
 - [Corpus](corpus.json) compares each original with two renderings. Reversal changes every sender while preserving both names. Tokens can repeat.
 - [Geometry](geometry.json) reports both mention counts and distinct paired wordings. The reader sees one query. The pair is available only for measurement.
-- [Stages](stages.json) reports bits per observation or per triple as specified in MATH.md. For each triple, `roles` counts correct individual senders across all eight interventions and `exact` counts correct three-sender outputs. `nonzero` counts triples with positive mean directional loss above 1e-10. `calibration` contains additional two-fold estimates within each registry. The experimental calibration needs other pairs in the same receipt format. `foreign_registry` pools all the other registries in that panel. `one_other_pair_expected` sums the exact probability of success for each distinct query pair when the offset uses one uniformly chosen different pair from its registry.
+- [Stages](stages.json) reports bits per observation or per triple as specified in MATH.md. For each triple, `roles` counts correct individual senders across all eight interventions and `exact` counts correct three-sender outputs. `nonzero` counts triples with positive mean directional loss above 1e-10. `calibration` contains additional two-fold estimates within each registry. The experimental calibration needs other pairs in the same receipt format. Each authored registry draws those from a single journal. The two-fold test assumes a known inventory for routing. The additional fixed-reference test excludes the first pair by digest per registry, then uses the same offset on every remaining query for that registry. `foreign_registry` pools all the other registries in that panel. `one_other_pair_expected` sums the exact probability of success for each distinct query pair when the offset uses one uniformly chosen different pair from its registry.
+
+### Apply the single-reference readout
+
+With tools/rbf-field on the Python path, supply the frozen 16 keys in the order used by ssm_cross_panel.keys and a separate pair of receipt embeddings, one for each sender in the same registry. Use the same encoder and dimensionality throughout. The score is the mean cosine contrast minus the balanced reference midpoint. A negative score proposes the second sender. This optional readout does not verify an event.
+
+```python
+from ssm_pi_stages import fixed_receiver
+
+score = fixed_receiver(key_vectors, reference_receipts)
+sender = int(score(query_vector) < 0)
+```

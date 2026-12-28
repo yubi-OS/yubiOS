@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[pi_phi.md · 24 equations and receiver calibration](#pi-phi) · [Math](MATH.md#pi-phi) · [Equation index](constants/transfer/pi-phi/README.md)
+
 [Seven transfer tests · Direction and event identity](#transfer) · [Math](MATH.md#transfer) · [Replay](constants/transfer/README.md)
 
 [G1–G4 · Exclusion, phase and constrained growth](#constants) · [Math](MATH.md#constants) · [Replay](constants/README.md)
@@ -3674,3 +3676,105 @@ The most likely words-only grouping recovered 86 and 76 links with 31 and 29 fal
 ### Workflow decision
 
 Use whole-group checks when reports have alternative locations. Preserve the source and labels when transferring a judgment. Neither a stronger field response nor a matching spectrum can validate the sender. Keep the seven results as a research comparison. The approval criterion for a reader change failed, and the prose challenge remains small and restricted to registered affirmative shipments.
+
+<a id="pi-phi"></a>
+
+## G1–G4 · What the 24 equations in pi_phi.md reveal about the receiver
+
+[Equation index and replay](constants/transfer/pi-phi/README.md) · [Derivation](MATH.md#pi-phi) · [Original panels](#transfer)
+
+**The vector retained a distinction the decision often missed.** Across 413 distinct pairs of canonical receipts, the mean cosine margin was always larger for sender zero when the receipt actually named sender zero. A fixed zero threshold recovered both directions for only 66 pairs. Moving the threshold with references from the same registry recovered both for 324. These are exploratory measurements on the existing transfer panels. The procedure uses additional balanced reference receipts and is not a replacement for Q56.
+
+The earlier [Q63 comparison](#constants) tested the score transformations and the lexical statistics. This follow-up tests the same three families against the seven investigations. It adds a directed cut search, role interventions and a test of which reference information is useful at readback. The note's transition probabilities, angular units and rank normalization have different meanings.
+
+### G2.5 and G3.6 · Geometry at S1 and after S14–S15
+
+Replay the same 16 keys on each original and both passive receipts, retaining 7,860 lists and 125,760 key comparisons with multiplicity. Each vector reader sees one observation. The learned hard source selects the actual receipt beforehand. The second receipt is an evaluation control.
+
+None of the score transformations changed a first-ranked key. Both GELU variants changed lower ordering on every list. The maximum approximation error was below 0.000474. Pooling scores by sender changes the result. Relative to mean cosine, angular similarity changed two of the 2,620 selected receipt decisions, sigmoid one, and GELU 485. Shared-scale Gaussian log densities changed zero. A mixture of densities changed 442.
+
+| Readout | Correct original, primary / replica / authored | Correct after return | Both opposing receipts correct, distinct pairs |
+|---|---:|---:|---:|
+| Mean cosine | 663 / 757 / 37 | 640 / 776 / 40 | 0 / 36 / 30 |
+| Passive references, centered | 618 / 665 / 33 | 708 / 882 / 42 | 18 / 65 / 23 |
+| Frozen field | 653 / 666 / 34 | 732 / 578 / 34 | 26 / 4 / 10 |
+| Denominators | 1,280 / 1,280 / 60 | 1,280 / 1,280 / 60 | 179 / 176 / 58 |
+
+Opposite receipts had distinct vectors in all 413 distinct text pairs. Median cosine by mention was 0.99565, 0.99492 and 0.99335. Mean cosine contrasts ordered the two margins correctly in all 413 pairs, but the same sender won twice in 347. The field retained correct relative ordering on 305/413. On the less uniform original sentences, mean cosine ordered 602/640 and 588/640 reversals correctly. Receiver accuracy above compares against the intended sender. On authored text the passive-centered receiver retained 45/60 emitted senders and matched 42/60 intended senders. These comparisons use the same frozen panels and carry no new selection authority.
+
+### G1.5, G2.5 and G3.6 · How much does the reference set matter?
+
+Use the same native cosine contrast for every query. Group by people, predicate and station registry. Within each registry deduplicate the canonical receipt pairs and assign alternating pairs, sorted by text digest, to two folds. Both directions and every repeat of one pair stay together. Subtract the mean score of both directions of the other fold. At inference the reader uses one vector, its 16 keys and the offset for its fold. The evaluator knows the registry and which pair belongs to which fold. The fold assignment uses the full template inventory and cannot be inferred from a bare vector alone. Each authored registry is one journal, so that calibration uses other lines of the same journal.
+
+| Complete pairs | Primary / 179 | Replica / 176 | Authored origins / 58 | Total / 413 |
+|---|---:|---:|---:|---:|
+| Uncorrected cosine | 0 | 36 | 30 | 66 |
+| Offset from other registries in the panel | 21 | 54 | 28 | 103 |
+| Same registry, one other pair, expected count | 118.97 | 126.86 | 50.33 | 296.16 |
+| Same registry, other fold | 134 | 138 | 52 | 324 |
+| Frozen field without correction | 26 | 4 | 10 | 40 |
+| Frozen field with other-fold offset | 74 | 72 | 21 | 167 |
+
+The one-pair control averages over every possible different reference pair. It measures the expected result for a random choice. The other-fold cosine improved 22 registries, tied six and declined in one. These registries jointly vary the people, verb and sites. The comparison does not isolate which feature transfers the offset. Repeating the correction on the field exposed 52 double reversals, up from 29, because subtracting a constant cannot repair negative separation.
+
+**One fixed reference pair per registry.** A second check removes the need to route queries by fold. Take the first pair by the same digest order in each registry and set the threshold to its midpoint. Exclude both of its sentences and all their repeats from scoring. This leaves 384 pairs. The readout takes one vector at a time under one fixed threshold per registry. Complete pairs rose from 0 to 98 of 171 on primary, 35 to 124 of 168 on replica and 24 to 41 of 45 on authored origins. Overall the comparison is 59 to 263 of 384. The procedure still requires the right registry and two additional reference vectors per registry.
+
+**Sending the selected reading under the two-fold correction.** Weighting each report once, the corrected cosine reader recovered 1,122/1,280, 1,132/1,280 and 50/60 intended senders. On authored inputs it agreed with 55/60 emitted senders. With quantities and sites supplied by the registry parser, the corresponding exact tables were 150/256, 170/256 and 5/13. The earlier frozen field returned 76, 64 and 4. The 320 versus 140 comparison on controlled journals changes both the reader and its calibration data. It cannot isolate the offset effect by itself. The 66 versus 324 comparison above holds the cosine reader fixed. The authored-origin receipts are standardized renderings, not free-form paraphrases.
+
+### G3.5 · Which stages carry a sender bit?
+
+The [stage replay](constants/transfer/pi-phi/stages.json) records the sender confusion table, empirical mutual information and residual uncertainty at all 16 stages. In the controlled panels it also fixes a matched reversal pair before measuring dependence. A reader that always gives the opposite sender retains one conditional bit. The number of pairs with both decisions correct resolves that ambiguity.
+
+| Field observer or selected output | Primary MI, bits | Replica MI, bits | Primary / replica MI conditional on pair |
+|---|---:|---:|---:|
+| S0 text | 0.35434 | 0.24508 | 0.84219 / 0.77813 |
+| S1 CLS | 0.01308 | 0.10322 | 0.13594 / 0.37031 |
+| S4 lens | 0.02685 | 0.08189 | 0.19531 / 0.35000 |
+| S9 signed Walsh | 0.01124 | 0.03097 | 0.22031 / 0.21563 |
+| S12 field choice | 0.00031 | 0.00122 | 0.12031 / 0.13438 |
+| S13 learned source mask | 1 | 1 | 1 / 1 |
+| S14 receipt overlap | 0.84820 | 1 | 0.94688 / 1 |
+| S15 frozen field receiver | 0.01727 | 0.00694 | 0.15000 / 0.14063 |
+
+On the replica, 90 pairs produced different sender decisions at S15. Only 14 were both correct and 76 were both reversed. These statistics describe a binary readout. They do not bound the information in all 1,024 coordinates. The source enters separately at S13.
+
+### G1.5 and G3.5 · Does a plausible corpus preserve a shipment?
+
+Compare the original S0 reports with the passive S14 receipts emitted under the learned hard mask. Then deliberately exchange sender and recipient in each receipt, keeping the report index and gold sender fixed. No opposite receipt is supplied to the reader. Every receipt changed and kept its own token counts.
+
+| Split | Source → receipt types | Unigram perplexity | Zipf exponent | Heaps exponent | Adjacent MI in bits | Correct sender, emitted → reversed |
+|---|---:|---:|---:|---:|---:|---:|
+| Primary | 100 → 69 | 61.42 → 34.52 | .74 → .85 | .201 → .209 | 3.510 → 3.399 | 1,280 → 0 |
+| Replica | 101 → 70 | 62.22 → 35.20 | .74 → .85 | .196 → .198 | 3.530 → 3.450 | 1,280 → 0 |
+| Authored | 164 → 97 | 81.59 → 39.39 | .82 → .92 | .665 → .581 | 4.093 → 3.521 | 53 → 7 |
+
+The two balanced panels preserved even the complete multiset of receipt strings under reversal. Each sender decision changed from right to wrong while mutual information with the gold sender stayed at one bit. On authored reports the receipt multiset changed and 128 of 784 adjacent-pair counts moved between labeled cells. Sender mutual information stayed at 0.480053 bits and adjacent-token mutual information stayed at 3.521057 bits. Keep the report index, participant names and signed correctness with the text. These counts describe the emitted wording before the vector receiver reads it.
+
+### G3.3 · Do interactions improve readback?
+
+Apply the note's information equations to an explicit sender channel. For each three-report subset of each journal, intervene on the sender of each canonical receipt in all eight combinations. The independent arm reads each vector separately. The grouping arm uses the same field logits and marginalizes over groupings compatible with the reported quantities and stations, without receiving the sender assignment. This arm lets reports interact. Each triple is evaluated in isolation. Reports and vectors recur, so the 41,760 assignments are repeated measurements.
+
+| Readback within triples | Correct three-sender outputs / 41,760 | Correct individual roles / 125,280 | Triples with positive mean directional loss / 5,220 |
+|---|---:|---:|---:|
+| Separate | 6,853 | 64,152 | 0 |
+| With grouping | 6,014 | 62,951 | 53 |
+
+The grouping arm sometimes coupled sender decisions. It lost 839 exact outputs overall. Mean effective information in bits per triple went from 0.450 to 0.320 on primary, 0.422 to 0.402 on replica and 0.900 to 0.564 on authored origins. A nonzero cut cost is evidence of dependence in this finite map. It does not certify that any particular shipment occurred.
+
+On the separate original exclusion sweep, mean entropy over latent states fell from 9.314 to 2.734 bits on primary, 9.007 to 2.802 on replica and 8.134 to 2.156 on authored journals from zero penalty to the hard learned mask. The hard mask still put all its probability on reference-impossible states in seven authored journals. Fewer alternatives do not imply better premises.
+
+### G3.2 and G4.7 · Which possibilities does independence invent?
+
+Each of the eight historical streams reproduced its ordered digest over case identifiers, row labels and truth masks. Among 36,328 cases, 6,800 admitted no cell. Probability diagnostics are undefined there. Keep those cases for logical testing and exclude them from probability averages. Give every remaining case one vote. Within a case give every admitted row–truth pair equal mass. Replacing this law by the product of its marginals retains both marginals, and the entropy increase equals both the mutual information and the forward KL divergence in bits.
+
+| Family | Nonempty | Cases admitting extra cells | Added cells | Mean invalid mass | Mean entropy increase, bits |
+|---|---:|---:|---:|---:|---:|
+| Q58 and validation | 7,536 | 1,442 | 42,474 | 2.983% | 0.067014 |
+| Q59 | 21,992 | 1,352 | 2,277 | 0.727% | 0.016821 |
+| All | 29,528 | 2,794 | 44,751 | 1.303% | 0.029631 |
+
+Among affected cases alone, the product assigned 13.770% on average to forbidden cells and increased entropy by 0.313148 bits. The Q58 validation worlds accounted for 40,368 added cells in 288 cases. Counting cells gives these large tables disproportionate influence. The earlier 100,150 extra links counted *all* forbidden entries assigned finite weight. Independence gives zero mass to unrepresented rows or columns. These results use a stated observational prior and measure what projection permits.
+
+The weighted nine-report cycle has 76 feasible partitions. Only three maximize reward at 8. They remain tied as the inverse temperature rises. Effective partition count fell from 76 to 28.48, 9.55, 3.84 and 3.02 at inverse temperatures 0, 1, 2, 4 and 8. The limit is three. At every finite setting every feasible partition still carries positive mass. Independent enumeration of all matchings agreed with the recurrence for the expected score, pair marginals and partition entropy to within 1.7 × 10⁻¹⁴.
+
+**Workflow decision.** Keep the calibrated comparison opt-in through `ssm.py pi-phi`. Preserve signed decisions, report identity and the joint support alongside entropy and spectral summaries. For an independent test of the correction, lock the reference receipts before creating any test templates and change people, predicates and station registries separately. The current comparison establishes a threshold effect in the controlled receiver. It leaves transfer to new registries open.

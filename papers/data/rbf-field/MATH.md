@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q63
 If GitHub fails to render the math, **[open the full equation PDF](SSM-Tectonic-recheck.pdf)**.\
+[pi_phi.md · 24 equations and receiver calibration](#pi-phi) · [Dataflow](DATAFLOW.md#pi-phi) · [Equation index](constants/transfer/pi-phi/README.md)
+
 [Seven transfer tests · Direction and event identity](#transfer) · [Dataflow](DATAFLOW.md#transfer) · [Replay](constants/transfer/README.md)
 
 [G1–G4 · Exclusion, phase and constrained growth](#constants) · [Dataflow](DATAFLOW.md#constants) · [Replay](constants/README.md)
@@ -5537,3 +5539,121 @@ P(u\sim v)=\frac{\sum_{K\in\mathcal K_u(V),\ v\in K}e^{\beta W(K)} Z(V\setminus 
 ```
 
 The solver compares binary floating-point rewards as exact integer multiples of a shared unit. It stores log mass relative to the maximum, keeping ties visible even when absolute log mass is large. Tiny probabilities may underflow while the combinatorial count remains exact. Enumerating all subsets and anchored subgroups takes up to $`O(3^n+n^2 2^n)`$ operations. The implementation limits inference to ten vertices and explicit support enumeration to seven. A path permits only singleton or neighboring blocks and recovers the earlier Fibonacci recurrence. Dense or branching observations require the more general sum. A weighted pair score is a model assumption. Marginalizing the model produces no additional observations.
+
+<a id="pi-phi"></a>
+
+## G1–G4 · Applying pi_phi.md to the seven transfer tests
+
+[Results by stage](DATAFLOW.md#pi-phi) · [All 24 equations in source order](constants/transfer/pi-phi/README.md) · [Original controls](#constants)
+
+The source uses similar symbols for unrelated objects. Here $`T`$ is a transition law, $`\pi`$ is the angle constant, $`\varphi`$ denotes the golden ratio, and $`L`$ measures a loss under a specified cut. The 24 displays form three sets of diagnostics. We can test the supplied probability equations on an explicit finite sender channel without inferring the causal structure of an encoder.
+
+### Displays 1–7 · What does a cut measure?
+
+For a system of three binary variables, assign input $`x`$ probability $`1/8`$. Given a row-stochastic transition $`T_{xy}`$, the unconstrained output law and the posterior over inputs for reachable state $`s`$ are
+
+```math
+b_y=\frac18\sum_x T_{xy},\qquad
+C_s(x)=\frac{T_{xs}}{8b_s},\qquad
+E(s)=D_2(C_s\Vert U_8).
+```
+
+A transition column is already a posterior only when its sum is one. Discard unreachable outputs from these state averages. In a deterministic channel $`Y=f(X)`$, the average of $`E(s)`$ under $`b`$ equals $`I(X;Y)=H_2(Y)`$. The numerical replay checks this equality for every distinct sender map. A bijective reversal carries the same information as a perfect copy.
+
+**Earlier partition criterion.** Within each block average over the other inputs and sum out the other outputs. Multiply the resulting block channels, normalize the observed column and compare that posterior with $`C_s`$. For the four proper partitions search by the normalized KL cost above. The [2008 definition](https://doi.org/10.1371/journal.pcbi.1000091) additionally assigns the total partition cost $`E(s)`$ and normalizer 3. Include it here and resolve normalized ties by smaller raw loss. The earlier three-bit result at 010 is unchanged.
+
+**Directional criterion.** Use the state and cut equations of [Albantakis et al., 2023, Eqs. 5–9 and 14–23](https://doi.org/10.1371/journal.pcbi.1011465). The intrinsic cause score weights a **forward likelihood ratio** by a posterior probability. The effect score weights a forward ratio by an effect probability. In particular, the shorter formula in the supplied note needs a side and a baseline.
+
+```math
+i_c(s,x)=C_s(x)\log_2\frac{T_{xs}}{b_s},\qquad
+i_e(s,y)=T_{sy}\log_2\frac{T_{sy}}{b_y}.
+```
+
+Choose maximizing states on each side before comparing a cut. For each block cut its incoming connections, outgoing connections or both. There are $`3\cdot3^2+3^3=54`$ assignments, yielding 22 distinct sets of directed connections. For each output bit, independently average over the input bits cut from that output. Multiply these unit probabilities to obtain $`T^\theta`$. The uncut product must reproduce the original transition. This assumption holds for the independent output noise controls and deterministic intervention maps. It need not hold for a generic stochastic channel.
+
+For the selected cause and effect, retain the positive part of each logarithm. In ties for maximal intrinsic information use the larger corresponding loss for that cut.
+
+```math
+\begin{aligned}
+L_c(\theta)&=C_s(x)\left[\log_2\frac{T_{xs}}{T^\theta_{xs}}\right]_+,\\
+L_e(\theta)&=T_{sy}\left[\log_2\frac{T_{sy}}{T^\theta_{sy}}\right]_+,\\
+L(\theta)&=\min\{L_c(\theta),L_e(\theta)\}.
+\end{aligned}
+```
+
+Minimize $`L(\theta)/n_\theta`$, where $`n_\theta`$ counts potential directed connections severed. Resolve normalized ties by the **larger** raw loss and report that loss. The [finite check](constants/transfer/pi-phi/cuts.json) compares all reachable states. At 010, with independent output flip rates 0.05, 0.10 and 0.15, each channel gives 1.634767 bits of effective information.
+
+| Update on direction, polarity, cue | Earlier minimum KL cost | Directional zero cuts / 22 | Directional minimum, intrinsic bits |
+|---|---:|---:|---:|
+| Copy | 0 | 22 | 0 |
+| Previous coupled chain | 0.390160 | 2 | 0 |
+| Rotate the three bits by one position | 1.634767 | 0 | 1.172634 |
+
+The previous 0.556352 value is the pointwise loss at the earlier **fixed symmetric** cut. The chain sends cross-bit influence from polarity to cue to direction. A cut of incoming connections to polarity leaves its own update unchanged and does not cut its outputs. The directional minimum is consequently zero. The ring tests the converse with a recurrent channel. The calculation stops at these finite system-level quantities. It performs no complex selection, mechanism search or structure calculation.
+
+**Sender interventions.** Enumerate all eight choices of sender on every triple of reports while holding its other fields fixed. Map the three choices to the three independently decoded sender bits. As a separate intervention, reuse the S13 partition prior for those three reports, allow joins based on the registered quantities and sites and marginalize sender assignments using the three receipt logits. The grouping arm omits the observed-sender feature by setting the disagreement indicator to zero. The model still enforces one latent sender per group. The input and output alphabets both use the same three bit positions. Averages use the output law induced by the uniform intervention, then equal weight per triple. The cut scores characterize these specified input-output maps. None estimates consciousness or an internal transition law of BGE-M3.
+
+### Displays 8–13 and 24 · Which scores preserve a sender contrast?
+
+With unit vectors, let $`c_i`$ be native cosine for key $`i`$ and $`y_i`$ its signed sender. Compare the best individual key with the difference between mean scores of the two senders. Use the angular, Gaussian and activation formulas above, standardizing only sigmoid and GELU within a list. For a shared variance of $`1/1024`$ the scalar radial and full isotropic log densities equal $`1024c_i`$ plus a constant. Their pooled signs match cosine. Exponentiating before pooling instead gives the sign of a softmax contrast at precision 1024. Even a strictly increasing nonlinear score can change a pooled decision.
+
+For either the full or passive-only bank let $`a,b`$ be the two means and $`u`$ the unit observation. Compare the raw margin, the midpoint correction and equal-prior Gaussian log odds.
+
+```math
+d=a-b,\quad h=(a+b)/2,\qquad
+m=u^\top d,\quad m_c=(u-h)^\top d,\quad
+m_G=(u-h)^\top\Sigma^{-1}d.
+```
+
+Use the average within-sender outer product of residuals plus $`I/1024`$ for the common covariance. The same determinant cancels. Neither correction observes an opposite receipt. Only the evaluator computes $`B=(m_0+m_1)/2`$ and $`S=(m_0-m_1)/2`$ on opposing receipts. Subtracting a shared reference offset changes $`B`$ and preserves $`S`$. A positive $`S`$ alone cannot ensure that zero separates the margins. Centering with the **actual** pair midpoint would require both observations.
+
+**How to remove an offset without seeing the test pair.** Split distinct potential receipt pairs within each registry in two. Both directions of a pair and every duplicated instance have the same fold. For an enrolled set $`R`$ in the other fold, use
+
+```math
+\widehat B_R=\frac{1}{2|R|}\sum_{j\in R}(m_{j0}+m_{j1}),\qquad
+m'_i=m_i-\widehat B_R,\qquad S'=S,\quad B'=B-\widehat B_R.
+```
+
+The fold assignment uses the full known inventory before scoring. The separate one-reference deployment simulation fixes the first pair by digest for each registry and excludes it from that registry’s evaluation. No query logit, corresponding opposite logit or gold sender enters its own offset. With ties resolved toward zero, both decisions are correct exactly when $`m_1 < \widehat B_R\le m_0`$. Away from ties this is $`S>|B-\widehat B_R|`$. The diagnostic checking one random reference instead computes the fraction of other pair midpoints inside that interval for each query and sums the fractions. No choice of shared threshold can recover a pair when $`S\le 0`$.
+
+With mean cosine, all 413 distinct pairs had $`S>0`$, yet only 66 initially straddled zero. The other-fold correction made 324 straddle zero. The field had positive separation in 305 pairs. Its corrected count was 167, with 52 pairs now straddling zero **in the wrong order**. A correction can expose a pre-existing reversed contrast. Keep the interval and the sign alongside magnitude and the absolute bias.
+
+### Displays 14–24 · Reversal as a relabeling of the receipt corpus
+
+In these registries each name belongs to a single pair. A permutation matrix $`P`$ exchanges the two names in each pair and fixes all other tokens. For the within-report adjacent-token count matrix $`C`$ and the gold-by-emitted sender table $`A`$, the reversal gives
+
+```math
+C'=PCP^\top,\qquad
+A'=A\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+\mathrm{tr}(A')=n-\mathrm{tr}(A).
+```
+
+Mutual information is invariant under these bijections. Word and context marginals, observed PMI cells and their optimal unconstrained skip-gram scores permute together. We verified the name mapping token by token. That also preserves the number of distinct types at each prefix length and the fitted Heaps curve. Finite rank probabilities, Shannon entropy and unigram perplexity agree exactly for both receipt directions. We retain panel order and report multiplicity, using the Q63 tokenizer for English letter runs and decimal runs. Prefix exponents depend on the corpus order and template inventory.
+
+The Zipf–Mandelbrot grid selected offsets 2, 2 and 1 on the three source sets and 8 for all receipts. For each observed vocabulary size $`N`$, the exponent-two Basel remainder lay strictly between $`1/(N+1)`$ and $`1/N`$. With five expected negative samples and noise proportional to context frequency to the power 0.75, the largest uncorrected sigmoid discrepancy was 0.155796. The corrected expression above restored agreement within $`2.3\times10^{-16}`$. The scores check individual word-context cells without fitting a new neural model.
+
+**Stage-wise information.** Within a matched reversal pair $`J`$, both senders $`A`$ occur once. If $`D_t`$ is a deterministic binary decision at stage $`t`$, its conditional information in bits is
+
+```math
+I(A;D_t\mid J)=\frac{1}{N}\sum_{j=1}^{N}
+\mathbf{1}_{D_t(j,0)\ne D_t(j,1)}.
+```
+
+This follows from $`H(D_t\mid A,J)=0`$ and from the two possible empirical output entropies per pair. It counts a double reversal exactly as it counts a correct pair. The [trace](constants/transfer/pi-phi/stages.json) also records ordinary mutual information and residual sender uncertainty in each split. The learned hard mask forces the source choices, so at S13 the source accuracy determines correctness. No complementary pair is imputed on authored prose.
+
+**Dependence and effective grouping count.** For joint law P and product Q with matching marginals,
+
+```math
+H_2(Q)-H_2(P)=D_2(P\Vert Q)=I_2(R;T),\qquad
+P=M/\sum_{i,j}M_{ij},\quad Q_{ij}=P_{i+}P_{+j}.
+```
+
+Write W for total within-group reward and Z for the Gibbs partition function. The expected reward is a weighted sum of join probabilities from the subset recurrence. Measure entropy and effective support by
+
+```math
+H_2(p_\beta)=\frac{\ln Z-\beta\,\mathbb E_{p_\beta}[W]}{\ln 2},
+\qquad
+N_{\rm eff}=2^{H_2(p_\beta)}.
+```
+
+The entropy expressions here use bits. A product of marginals is a particular probability law over projected alternatives. It assigns zero weight to cells in entirely absent rows or columns. That is why the number of additional cells differs from filling every zero with a common finite weight. A concentration increase under a Gibbs reweighting can shrink the effective count while preserving every possible partition.

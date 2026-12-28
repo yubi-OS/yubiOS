@@ -98,3 +98,20 @@ def test_source_check_and_aggregate_identity(tmp_path):
     g["primary"]["readers"]["field"]["correct"] += 1
     with pytest.raises(ValueError, match="receiver"):
         audit.audit(s, g, c)
+
+
+def test_single_query_receiver():
+    from ssm_cross_route import Y
+    from ssm_pi_stages import fixed_receiver
+
+    keys = np.column_stack([Y, np.ones(16)])
+    anchor = np.array([[1.0, 0.0], [0.0, 1.0]])
+    read = fixed_receiver(keys, anchor)
+    assert read([4.0, 3.0]) > 0 and read([1.0, 5.0]) < 0
+    assert read([40.0, 30.0]) == pytest.approx(read([4.0, 3.0]))
+    swapped = fixed_receiver(keys, anchor[::-1])
+    assert read([1.0, 2.0]) == pytest.approx(swapped([1.0, 2.0]))
+    with pytest.raises(ValueError):
+        read(anchor)
+    with pytest.raises(ValueError):
+        read(np.zeros(2))

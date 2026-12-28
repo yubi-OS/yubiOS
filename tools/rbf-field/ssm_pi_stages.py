@@ -89,6 +89,34 @@ def trace(rows, values, model, archive):
     return {"stages": stages, "means": penalties}
 
 
+def fixed_receiver(ref, anchor):
+    """Construct a readout from 16 keys and two opposite reference receipts.
+
+    Each application has just one input vector. The two reference sentences are
+    additional evidence and must be distinct from the query being evaluated.
+    """
+    ref = np.asarray(ref, float)
+    anchor = np.asarray(anchor, float)
+    if ref.ndim != 2 or len(ref) != 16 or anchor.shape != (2, ref.shape[1]):
+        raise ValueError("expected 16 keys and two aligned reference vectors")
+
+    def normalized(x):
+        if not np.isfinite(x).all() or np.any(np.linalg.norm(x, axis=-1) < 1e-12):
+            raise ValueError("expected finite, nonzero vectors")
+        return unit(x)
+
+    direction = normalized(ref).T @ Y / 8
+    offset = float((normalized(anchor) @ direction).mean())
+
+    def score(vector):
+        x = np.asarray(vector, float)
+        if x.shape != direction.shape:
+            raise ValueError("expected one query vector")
+        return float(normalized(x) @ direction - offset)
+
+    return score
+
+
 def reference_shift(pairs, names):
     """Supplementary cross-fit. Hold both directions and all duplicate queries together.
 
@@ -121,6 +149,7 @@ def calibration(rows, bank, values, model):
             if block.setdefault(names, field) != field:
                 raise ValueError("inconsistent repeated receipt")
     by_receipt = {}
+    fixed = []
     collected = {"cosine": [], "field": []}
     for b in groups(rows):
         ref = unit(np.stack([bank[k] for k in keys(b[0])]).astype(float))
@@ -128,6 +157,18 @@ def calibration(rows, bank, values, model):
         names = list(data)
         q = unit(np.stack([[bank[a], bank[z]] for a, z in names]).astype(float))
         cos = q @ (ref.T @ Y / 8)
+        # One fixed reference for the entire registry. The first digest is also
+        # part of the previous two-fold design. Exclude both texts from testing.
+        first = min(range(len(names)), key=lambda j: digest("\n".join(names[j])))
+        read = fixed_receiver(ref, q[first])
+        seen = set(names[first])
+        for j, pair in enumerate(names):
+            if j == first:
+                continue
+            if seen.intersection(pair):
+                raise ValueError("anchor reused as test query")
+            fixed.append([*cos[j], read(bank[pair[0]]), read(bank[pair[1]])])
+
         for key, m in (("cosine", cos), ("field", np.array(list(data.values())))):
             adj = reference_shift(m, names)
             if not np.allclose(np.diff(m), np.diff(adj), rtol=0, atol=1e-12):
@@ -165,6 +206,13 @@ def calibration(rows, bank, values, model):
             for a in cases
         )
         out[k] = item
+    a = np.asarray(fixed)
+    out["fixed_single_reference"] = {
+        "test_pairs": len(a),
+        "anchors": len(by_block),
+        "raw": _paired(a[:, :2]),
+        "calibrated": _paired(a[:, 2:]),
+    }
     # Rebind with parsed sites and quantities held fixed, changing only receipt roles.
     results = Counter()
     for r in rows:
