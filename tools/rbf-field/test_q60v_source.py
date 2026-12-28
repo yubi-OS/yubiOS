@@ -8,12 +8,22 @@ from q60v_source import plan, read, split
 
 MORNING = "The morning register records that Aria gave 3 books to Hugo."
 EVENING = "The evening register records that 3 books were not shown to Aria by Hugo."
-GIVE = dict(
-    actor="Aria", recipient="Hugo", verb="give", count=3, item="books", negative=False
-)
-SHOW = dict(
-    actor="Hugo", recipient="Aria", verb="show", count=3, item="books", negative=True
-)
+GIVE = {
+    "actor": "Aria",
+    "recipient": "Hugo",
+    "verb": "give",
+    "count": 3,
+    "item": "books",
+    "negative": False,
+}
+SHOW = {
+    "actor": "Hugo",
+    "recipient": "Aria",
+    "verb": "show",
+    "count": 3,
+    "item": "books",
+    "negative": True,
+}
 
 
 def pair(a, b):

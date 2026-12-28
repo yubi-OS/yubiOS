@@ -52,9 +52,14 @@ def _fact(body):
         or item not in ITEMS
     ):
         return None
-    return dict(
-        actor=a, recipient=b, verb=verb, count=COUNTS[n], item=item, negative=bool(neg)
-    )
+    return {
+        "actor": a,
+        "recipient": b,
+        "verb": verb,
+        "count": COUNTS[n],
+        "item": item,
+        "negative": bool(neg),
+    }
 
 
 def _parse(text):
@@ -86,7 +91,7 @@ def _parse(text):
                 or p[3] != fact["item"]
             ):
                 return None
-            proposal = dict(verb=p[2], negative=bool(p[1]))
+            proposal = {"verb": p[2], "negative": bool(p[1])}
         facts[clock] = fact
         sentences[clock] = f"The {core}."
     return facts, sentences, proposal
