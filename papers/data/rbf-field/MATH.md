@@ -1,5 +1,7 @@
-# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q59
+# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q60
 If GitHub fails to render the math, **[open the full equation PDF](SSM-Tectonic-recheck.pdf)**.\
+[Q60 · Comparing selectors and resolving scope](#q60) · [Dataflow](DATAFLOW.md#q60) · [Protocol](q60/PLAN.md)
+
 [Q59 implementation · Certification and matched negation](#q59-full) · [Dataflow](DATAFLOW.md#q59-full) · [Replay](q59/full/README.md)
 
 [Q59 · Joint evidence and signed grammar](#q59) · [Dataflow](DATAFLOW.md#q59) · [Pilot and replay](q59/README.md)
@@ -4462,3 +4464,89 @@ For assertion $`F`$ about an exact total, a denial means $`\neg F`$. It leaves a
 The post-lock test derived two active and two passive unscoped keys from the query, swapping only the participants in each pair. Let $`d_A,d_P`$ be their signed cosine differences on a retrieved report. For the combined probe use $`(d_A+d_P)/2`$. Preserve the chosen retrieval trace, source sites, policy effects, identities of the report slots and unread slots. Replace only the direction bit and rerun the completion test. No extra reads repair an incomplete result.
 
 A false exclusion occurs when the original joint set admits a true claim and the substituted certificate exists but admits none. A deferral is counted separately. Averaging improved the local sign count to 964/1,140 but retained the full joint set on just 253/384 journals and falsely excluded 5/335 possible claims. In the [transport experiment](q59/full/discovery/journal.json), restoring the original text and vectors against the same inventory reproduced 384/384 proofs. The evidence rule is therefore asymmetric. A score can prioritize a read. Only a checked premise can remove a possible world.
+
+<a id="q60"></a>
+
+## Q60 · Separating role, predicate and scope
+
+[Dataflow and counts](DATAFLOW.md#q60) · [Design](q60/PLAN.md) · [Ridge implementation](../../../tools/rbf-field/q60_head.py) · [Independent calculation](../../../tools/rbf-field/q60_dual.py)
+
+### What the joint reader learns
+
+Let the rows of $`X`$ be 1,536 unit reference vectors with 1,024 coordinates. Subtract their mean $`\mu`$ to form $`Z`$. Each row of $`Y`$ concatenates sixteen signed person entries (actor +1 and recipient −1), six verb indicators and a final sign (+1 for a denied transfer, −1 otherwise). With $`\lambda=0.01`$ the head minimizes a **sum** of squared residuals plus a quadratic penalty, without a fitted intercept.
+
+```math
+\begin{aligned}
+W &= (Z^\top Z+\lambda I)^{-1}Z^\top Y \\
+  &= Z^\top(ZZ^\top+\lambda I)^{-1}Y,\\
+u(x)&=(x-\mu)^\top W .
+\end{aligned}
+```
+
+The two expressions agree by multiplying $`(Z^\top Z+\lambda I)Z^\top=Z^\top(ZZ^\top+\lambda I)`$ by the inverses. The numerical check used the second system and squared chord distances. Across both panels it reproduced every Q56 and Q60 decision at both widths. The largest absolute score difference was below $`1.04\times10^{-12}`$.
+
+The term “joint” refers to a common input and a single solve. The loss separates by output column.
+
+```math
+\lVert ZW-Y\rVert_F^2+\lambda\lVert W\rVert_F^2
+=\sum_j\left(\lVert Zw_j-y_j\rVert_2^2
++\lambda\lVert w_j\rVert_2^2\right).
+```
+
+No term binds a denial to the verb it modifies. Adding verb columns alone cannot change the fitted polarity vector.
+
+### What the menu allows
+
+Write $`A,B`$ for the first proposal's actor and recipient. Let $`a_i`$ be +1 for that orientation and −1 for its reverse. For cosine $`c_i`$ and the Q56 voice-conditioned person scores $`h`$, compute the original rank and the new signed gap.
+
+```math
+\begin{aligned}
+r_i &= c_i + 0.025\,a_i(h_A-h_B),\\
+g &= u_A-u_B+10\left(
+  \max_{a_i=1}r_i-\max_{a_i=-1}r_i\right).
+\end{aligned}
+```
+
+For an event below the 0.9995 cosine anchor, choose the sign of $`g`$, falling back to Q56 when $`|g|\leq 10^{-12}`$. For predicate $`v`$ let $`k(v)`$ be the matched prototype at zero-based index 0 or 6. Within the chosen orientation maximize the following score, breaking ties by cosine. Here $`n_i`$ is 1 for a denial and 0 otherwise.
+
+```math
+F_i=u_{v_i}+50c_{k(v_i)}+
+  \tfrac12(2n_i-1)u_{\mathrm{neg}}.
+```
+
+Where both signs of the same verb are offered, $`F_{\mathrm{denied}}-F_{\mathrm{affirmed}}=u_{\mathrm{neg}}`$. The predicate evidence cancels. With the full eight-frame product the polarity decision is the same for every actor and verb away from ties. Nine captions give only four frames and just one reversed frame. The constraints can conceal an incorrect sign, or prevent a correct field score from being used.
+
+Let $`R`$ denote the number of reports offering the true frame and $`H`$ the number chosen correctly among $`N`$ reports. Then
+
+```math
+N-H=(N-R)+(R-H).
+```
+
+On the main panel the nine-caption Q60 errors split into 134 unreachable and 176 missed among those available. With thirteen captions the split was 44 and 260. Adding 90 reachable cases yielded only six net additional facts. The number of sign losses on the unrelated denial intervention rose from 177 to 245. Both panels used all reports in the denominator.
+
+### How much evidence would justify replacing Q56?
+
+For either endpoint, let $`d_b`$ be the sum of paired differences in correctness over the sixteen variants of event $`b`$. With $`B`$ whole events, the estimated gain in percentage points and exact two-sided sign-flip tail under independent block sign exchangeability are
+
+```math
+\begin{aligned}
+\widehat{\Delta} &= \frac{100}{16B}\sum_b d_b,\\
+p &= 2^{-B}\sum_{\epsilon\in\{-1,1\}^B}
+\mathbf{1}\left\{\left|\sum_b\epsilon_b d_b\right|
+\geq\left|\sum_b d_b\right|\right\}.
+\end{aligned}
+```
+
+The [scorer](../../../tools/rbf-field/q60_score.py) computes the tail by integer convolution, retaining ties. The separate percentile intervals resample eight blocks per grammar and background stratum with replacement 20,000 times. The main fact change was −15.625 points (two-sided tail 0.000180). The replica change was −3.125 points (0.596). Neither panel passed the two-endpoint rule. Reusing templates, vocabulary and an encoder limits population inference. Secondary arms and post-lock diagnostics cannot satisfy the frozen gate.
+
+### Which missing premises matter?
+
+Let $`C(E)`$ be the allowed completions of independently registered slots after checking evidence $`E`$. For each completion $`c`$ preserve the entire Q59 set $`J_q(c)`$ of grouping–truth pairs, including an empty set if inconsistent. The reader may issue a joint answer $`J`$ exactly when its trusted inputs and budget checks pass and
+
+```math
+C(E)\ne\varnothing,
+\qquad
+\{J_q(c):c\in C(E)\}=\{J\}.
+```
+
+An empty set of admissible completions must not create a vacuous proof. Equal marginal verdicts can hide distinct groupings. A missing North rule admits two alternatives and a missing report admits six. Exhausting those alternatives made the answer invariant in 95/192 and 9/192 journals respectively. [Archive recovery](q60/discovery/README.md) narrows the set only after checking a body against its independent receipt. The proof is conditional on the register being trustworthy.

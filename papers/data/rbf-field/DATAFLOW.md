@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[Q60 · Comparing selectors and resolving scope](#q60) · [Math](MATH.md#q60) · [Protocol](q60/PLAN.md)
+
 [Q59 implementation · Discovery and matched negation](#q59-full) · [Math](MATH.md#q59-full) · [Replay](q59/full/README.md)
 
 [Q59 · Joint identity and evidence cost](#q59) · [Math](MATH.md#q59) · [Pilot and replay](q59/README.md)
@@ -3065,3 +3067,52 @@ The constrained source check recovered 512/512 frames and 256/256 opposite asser
 For the mean, **71 verdicts hid a changed grouping–truth answer**. The improvement from averaging does not make a predicted direction safe to use for exclusion. These probes assume the participants and predicate are present in the query. They do not demonstrate unconstrained decoding.
 
 **Decision.** Keep Q56 automatic. Expose the signed models as optional readers. Require a trusted inventory to issue a discovery certificate. Next, separate clause-local negation, role order and predicate selection on disjoint prose with explicit distractor negations. Validate the inventory against a second authority before attempting open-corpus exclusions. The source grammar, positive journal reports and matched denial test have different scopes. Their separate success rates cannot be multiplied into a general-purpose accuracy.
+
+<a id="q60"></a>
+
+## Q60 · What would it take to beat Q56?
+
+[Protocol](q60/PLAN.md) · [Research and sources](q60/RESEARCH.md) · [Controls](q60/CONTROLS.md) · [Mathematics](MATH.md#q60) · [Main results](q60/results.json) · [Replication](q60/replica/results.json)
+
+**Keep Q56 automatic.** The experimental `joint60` selector lost 80 complete facts on the main panel and eight on the replica. Most of the main loss came from choosing the predicate and polarity once a direction had been chosen. On the replica both readers got every polarity right. There, the main obstacle was identifying the actor.
+
+### S0–S1 · Hold the observations and captions fixed
+
+We trained the new reader on 1,536 earlier Turn and Q59 reports. Holding out one development family at a time gave 1,413 correct directions and 1,300 complete facts against 1,284 and 1,126 for Q56. These [development comparisons](q60/development.json) informed model choices. We froze the [head](q60/model.json) before the independent relative construction was generated. The [main](q60/audit.json) and [replica](q60/replica/audit.json) blocks use different pairs of people from those four panels, with a shared vocabulary. Q56 has its own earlier training history. This tests transfer to constructions and combinations within a controlled domain.
+
+Each event has sixteen reports crossing participant reversal, voice, first mention and transfer polarity. There are 32 main events and 16 replication events. An unrelated sentence is affirmative or denied. The main panel crosses that context with emphatic past or present perfect wording. The replica names a participant in a relative construction. Inference gets one 1,024-coordinate BGE-M3 CLS vector, with no opposite, source text, template ID or answer. Q55b offered nine captions per report. Both readers saw identical keys in identical order. All 768 inputs took the event route, none reached the cosine anchor, and all source packets returned the original text and float32 bytes.
+
+### S12–S14 · Where the extra errors entered
+
+A fact requires actor, recipient, predicate, count, item and polarity. All four runs below kept every count and item. The last column requires both halves of a matched affirmative and denial to be entirely correct.
+
+| Panel and selector | Direction | Predicate | Polarity | Complete fact | Both halves |
+|---|---:|---:|---:|---:|---:|
+| Main Q56 | 425/512 | 368 | 469 | 282 | 112/256 |
+| Main Q60 | 421/512 | 319 | 388 | 202 | 56/256 |
+| Replica Q56 | 173/256 | 234 | 256 | 160 | 72/128 |
+| Replica Q60 | 168/256 | 230 | 256 | 152 | 70/128 |
+
+The frozen comparison required positive lower 95% bounds for **both** endpoints on **each** panel. In percentage points, direction changed by −0.78 [−6.05, 4.49] and facts by −15.63 [−22.07, −9.77] on the main panel. Replication gave −1.95 [−11.72, 8.59] and −3.13 [−12.11, 7.03]. Q60 fixed 43 directions and spoiled 47 on the main panel. For facts it fixed 26 and spoiled 106. Replica counts were 23 against 28 and 22 against 30. The [independent dual calculation](q60/dual.json) and its [replica](q60/replica/dual.json) reproduced all 3,072 choices across both readers and menu sizes. This checks the arithmetic, with the same observations.
+
+- **Selection.** Keeping Q56 directions and substituting Q60 fields gave 199 and 160 facts. Using Q60 direction with within-direction cosine gave 282 and 153. Permuting development targets gave 119 and 90. The learned scores carry information but can displace a stronger local comparison.
+- **Availability.** Four extra captions completed the eight combinations of two directions, two verbs and two polarities. Offered facts rose from 378 to 468 and 240 to 247. Q56 reached 305 and 162, Q60 reached 208 and 156. The expanded main menu still left Q60 missing 260 available facts. Additional matched wording probes scored by maximum cosine produced 300 and 141 on the expanded menus.
+- **Training.** With 512, 768, 1,024 and 1,536 historical labels, Q60 recovered 235, 223, 203 and 202 main facts, versus 128, 128, 142 and 152 on replication. Composition changes with sample size. A Q56 refit regularized toward its original axes got 434 directions and 293 facts on the main panel but 171 and 158 on replication. See [main refits](q60/refits.json) and [replica refits](q60/replica/refits.json).
+
+### S14 · Does a denial belong to the transfer?
+
+We changed only the background sentence for each report and kept its original menu. With an affirmative background Q60 got 493 main polarities right. With a denied background it got 316. All 177 changes were losses. Q56 fell from 512 to 462. Main facts fell from 276 to 142 for Q60 and 312 to 264 for Q56. With thirteen captions Q60 lost **245** polarities. On the relative panel neither reader changed a polarity, though Q60 changed 24 frames on nine captions. Background position, predicate forms and construction vary between panels. The [paired edit](q60/context.json) isolates the background within a report, while the [replica](q60/replica/context.json) tests how far that effect transfers.
+
+Regenerating separately changed 337 main menus. Nine-caption reach fell from 414 to 341, while expanded reach rose from 458 to 478. The extra choices can repair proposal coverage while increasing the selector's sensitivity to unrelated words.
+
+### S12–S13 · What can a missing journal record change?
+
+For [192 fresh journals under nine disruptions](q60/discovery/README.md), the answer includes both event grouping and claim truth. Without the North rule, 95 answers were invariant to either status. Without the first report, only nine survived every permitted replacement. At 62 credits, checked archive lookup certified 103 and 113 respectively, versus zero for the strict Q59 inventory check. At 122 it restored all 192 in both trials when the archive was available. An unavailable archive left the missing-rule limit at 95.
+
+The checker replayed 1,342 certificates and rejected 5,146 single deletions and 5,146 citation edits. Authenticated answers had no wrong joint results at any tested budget. Replacing both the rule and its supposedly independent register produced 97 wrong joint answers and falsely excluded 49 of 165 possible claims. A trustworthy register defining the slots is an assumption. These results cover incomplete search over a bounded directory.
+
+### S15 · Stable output still needs a source
+
+The [source check](q60/verification.json) and [replica check](q60/replica/verification.json) recovered all 768 scoped assertions in this grammar. Reading any occurrence of “not” as transfer denial got 576 polarities right. A changed clock, quotation or missing text triggered deferral. Of 159 apparent Q56 contradictions on the main panel, 112 matched both sources. For Q60 it was 56 of 85. On replication the figures were 72 of 109 and 70 of 112. The verifier deferred on unsupported pairs.
+
+Across all treatments the common Q56 receiver preserved the frame of every distinct selected string on re-embedding, 311/311 and 225/225. Exact wording survived 311 and 222 times. Every wrong Q60 fact also survived. Reserve exclusion for checked premises. The source-preserving codec is available when exact recovery matters.
