@@ -302,14 +302,16 @@ validate_flash_config() {
   case "${FLASH_AMD64_ON_ROCK1:-0}" in
     0) ;;
     1)
-      [ "$TARGET_OCI_ARCH" = amd64 ] && [ "$HOST_UNAME_M" = aarch64 ] &&
-        [ "$(uname -m)" = aarch64 ] && [ "${RUNNER_NAME:-}" = rock1 ] &&
-        [ -z "${FLASH_HOST_UNAME_OVERRIDE:-}" ] ||
+      if [ "$TARGET_OCI_ARCH" != amd64 ] || [ "$HOST_UNAME_M" != aarch64 ] ||
+         [ "$(uname -m)" != aarch64 ] || [ "${RUNNER_NAME:-}" != rock1 ] ||
+         [ -n "${FLASH_HOST_UNAME_OVERRIDE:-}" ]; then
         die "REFUSING: AMD64 emulation is explicitly scoped to the real ARM64 rock1 runner"
-      grep -qx enabled /proc/sys/fs/binfmt_misc/status &&
-        grep -qx enabled /proc/sys/fs/binfmt_misc/qemu-x86_64 &&
-        grep -Eq '^flags:.*F' /proc/sys/fs/binfmt_misc/qemu-x86_64 ||
+      fi
+      if ! grep -qx enabled /proc/sys/fs/binfmt_misc/status ||
+         ! grep -qx enabled /proc/sys/fs/binfmt_misc/qemu-x86_64 ||
+         ! grep -Eq '^flags:.*F' /proc/sys/fs/binfmt_misc/qemu-x86_64; then
         die "REFUSING: fixed-interpreter AMD64 binfmt registration is not enabled"
+      fi
       CROSS_AMD64_ACTIVE=1
       TARGET_RUN_PLATFORM=(--arch amd64 --pull=never)
       ;;
@@ -331,10 +333,16 @@ probe_amd64_on_rock1() {
   [[ "$OS_IMAGE" =~ ^docker\.io/0mniteck/yubios(:[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}|@sha256:[0-9a-f]{64})$ ]] ||
     die "REFUSING: cross-architecture preflight requires an explicit yubiOS image reference"
   # Never fall back to the small root filesystem or mount a new storage device.
-  [ "$(findmnt -no TARGET -T /var/lib/containers)" = /var/lib/containers ] &&
-    [ "$(findmnt -no MAJ:MIN -T /var/lib/containers)" = "$(findmnt -no MAJ:MIN -T /mnt/extended)" ] &&
-    [ "$(findmnt -no MAJ:MIN -T /mnt/extended)" != "$(findmnt -no MAJ:MIN -T /)" ] ||
+  local containers_mount containers_dev extended_dev root_dev
+  if ! containers_mount="$(findmnt -no TARGET -T /var/lib/containers)" ||
+     [ "$containers_mount" != /var/lib/containers ] ||
+     ! containers_dev="$(findmnt -no MAJ:MIN -T /var/lib/containers)" ||
+     ! extended_dev="$(findmnt -no MAJ:MIN -T /mnt/extended)" ||
+     ! root_dev="$(findmnt -no MAJ:MIN -T /)" ||
+     [ -z "$extended_dev" ] || [ -z "$root_dev" ] ||
+     [ "$containers_dev" != "$extended_dev" ] || [ "$extended_dev" = "$root_dev" ]; then
     die "REFUSING: rock1 needs its existing external Podman storage mounted"
+  fi
   if pgrep -x podman >/dev/null; then
     die "REFUSING: concurrent Podman process during cross-architecture preflight"
   fi
