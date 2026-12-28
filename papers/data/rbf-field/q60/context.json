@@ -1,0 +1,982 @@
+{
+  "batches": {
+    "background0": [
+      "a0eb15880e15e6271c41720d2761fb3d879f6e12924a7744d4a31002ecf53075",
+      "62643427d9a850c1e68f3a8ac718eef62199116caa2766d068efe872413f3eb7"
+    ],
+    "background192": [
+      "b0aa8d57dae71b7dde998bb745825d64c30ef02276699793a6da15e656996a32",
+      "388a76027a917de89f7089ca8a00789d4a3ff1069e671ee6063844c128cfef23"
+    ],
+    "background384": [
+      "d192d0ecb96db1938f4781755432e9bc03686e6bd111467ec6d74afb7863e211",
+      "bc1856fbf0a6b0cecdbe6bf7787ef5822db52710c85704b1a11c438264bbceaf"
+    ]
+  },
+  "fixed": {
+    "joint60_13": {
+      "all": {
+        "available": 468,
+        "caption_changes": 294,
+        "direction": {
+          "both": 414,
+          "changed": 26,
+          "clear": 432,
+          "denied": 422,
+          "edited": 433,
+          "gained": 8,
+          "lost": 18,
+          "original": 421
+        },
+        "fact": {
+          "both": 119,
+          "changed": 273,
+          "clear": 293,
+          "denied": 126,
+          "edited": 211,
+          "gained": 7,
+          "lost": 174,
+          "original": 208
+        },
+        "non_event": 0,
+        "polarity": {
+          "both": 267,
+          "changed": 245,
+          "clear": 512,
+          "denied": 267,
+          "edited": 391,
+          "gained": 0,
+          "lost": 245,
+          "original": 388
+        },
+        "rows": 512,
+        "verb": {
+          "both": 318,
+          "changed": 26,
+          "clear": 336,
+          "denied": 325,
+          "edited": 335,
+          "gained": 7,
+          "lost": 18,
+          "original": 326
+        }
+      },
+      "by_original": {
+        "clear": {
+          "available": 234,
+          "caption_changes": 146,
+          "direction": {
+            "both": 205,
+            "changed": 15,
+            "clear": 212,
+            "denied": 213,
+            "edited": 213,
+            "gained": 8,
+            "lost": 7,
+            "original": 212
+          },
+          "fact": {
+            "both": 56,
+            "changed": 137,
+            "clear": 145,
+            "denied": 63,
+            "edited": 63,
+            "gained": 7,
+            "lost": 89,
+            "original": 145
+          },
+          "non_event": 0,
+          "polarity": {
+            "both": 135,
+            "changed": 121,
+            "clear": 256,
+            "denied": 135,
+            "edited": 135,
+            "gained": 0,
+            "lost": 121,
+            "original": 256
+          },
+          "rows": 256,
+          "verb": {
+            "both": 159,
+            "changed": 16,
+            "clear": 167,
+            "denied": 166,
+            "edited": 166,
+            "gained": 7,
+            "lost": 8,
+            "original": 167
+          }
+        },
+        "denied": {
+          "available": 234,
+          "caption_changes": 148,
+          "direction": {
+            "both": 209,
+            "changed": 11,
+            "clear": 220,
+            "denied": 209,
+            "edited": 220,
+            "gained": 0,
+            "lost": 11,
+            "original": 209
+          },
+          "fact": {
+            "both": 63,
+            "changed": 136,
+            "clear": 148,
+            "denied": 63,
+            "edited": 148,
+            "gained": 0,
+            "lost": 85,
+            "original": 63
+          },
+          "non_event": 0,
+          "polarity": {
+            "both": 132,
+            "changed": 124,
+            "clear": 256,
+            "denied": 132,
+            "edited": 256,
+            "gained": 0,
+            "lost": 124,
+            "original": 132
+          },
+          "rows": 256,
+          "verb": {
+            "both": 159,
+            "changed": 10,
+            "clear": 169,
+            "denied": 159,
+            "edited": 169,
+            "gained": 0,
+            "lost": 10,
+            "original": 159
+          }
+        }
+      },
+      "by_target": {
+        "affirm": {
+          "available": 245,
+          "caption_changes": 246,
+          "direction": {
+            "both": 211,
+            "changed": 14,
+            "clear": 222,
+            "denied": 214,
+            "edited": 220,
+            "gained": 3,
+            "lost": 11,
+            "original": 216
+          },
+          "fact": {
+            "both": 6,
+            "changed": 246,
+            "clear": 169,
+            "denied": 6,
+            "edited": 83,
+            "gained": 0,
+            "lost": 163,
+            "original": 92
+          },
+          "non_event": 0,
+          "polarity": {
+            "both": 11,
+            "changed": 245,
+            "clear": 256,
+            "denied": 11,
+            "edited": 135,
+            "gained": 0,
+            "lost": 245,
+            "original": 132
+          },
+          "rows": 256,
+          "verb": {
+            "both": 183,
+            "changed": 11,
+            "clear": 192,
+            "denied": 184,
+            "edited": 188,
+            "gained": 1,
+            "lost": 9,
+            "original": 188
+          }
+        },
+        "deny": {
+          "available": 223,
+          "caption_changes": 48,
+          "direction": {
+            "both": 203,
+            "changed": 12,
+            "clear": 210,
+            "denied": 208,
+            "edited": 213,
+            "gained": 5,
+            "lost": 7,
+            "original": 205
+          },
+          "fact": {
+            "both": 113,
+            "changed": 27,
+            "clear": 124,
+            "denied": 120,
+            "edited": 128,
+            "gained": 7,
+            "lost": 11,
+            "original": 116
+          },
+          "non_event": 0,
+          "polarity": {
+            "both": 256,
+            "changed": 0,
+            "clear": 256,
+            "denied": 256,
+            "edited": 256,
+            "gained": 0,
+            "lost": 0,
+            "original": 256
+          },
+          "rows": 256,
+          "verb": {
+            "both": 135,
+            "changed": 15,
+            "clear": 144,
+            "denied": 141,
+            "edited": 147,
+            "gained": 6,
+            "lost": 9,
+            "original": 138
+          }
+        }
+      }
+    },
+    "joint60_9": {
+      "all": {
+        "available": 378,
+        "caption_changes": 236,
+        "direction": {
+          "both": 411,
+          "changed": 34,
+          "clear": 433,
+          "denied": 423,
+          "edited": 435,
+          "gained": 12,
+          "lost": 22,
+          "original": 421
+        },
+        "fact": {
+          "both": 137,
+          "changed": 215,
+          "clear": 276,
+          "denied": 142,
+          "edited": 216,
+          "gained": 5,
+          "lost": 139,
+          "original": 202
+        },
+        "non_event": 0,
+        "polarity": {
+          "both": 316,
+          "changed": 177,
+          "clear": 493,
+          "denied": 316,
+          "edited": 421,
+          "gained": 0,
+          "lost": 177,
+          "original": 388
+        },
+        "rows": 512,
+        "verb": {
+          "both": 292,
+          "changed": 48,
+          "clear": 324,
+          "denied": 307,
+          "edited": 312,
+          "gained": 15,
+          "lost": 32,
+          "original": 319
+        }
+      },
+      "by_original": {
+        "clear": {
+          "available": 208,
+          "caption_changes": 108,
+          "direction": {
+            "both": 204,
+            "changed": 16,
+            "clear": 211,
+            "denied": 213,
+            "edited": 213,
+            "gained": 9,
+            "lost": 7,
+            "original": 211
+          },
+          "fact": {
+            "both": 76,
+            "changed": 99,
+            "clear": 141,
+            "denied": 81,
+            "edited": 81,
+            "gained": 5,
+            "lost": 65,
+            "original": 141
+          },
+          "non_event": 0,
+          "polarity": {
+            "both": 184,
+            "changed": 72,
+            "clear": 256,
+            "denied": 184,
+            "edited": 184,
+            "gained": 0,
+            "lost": 72,
+            "original": 256
+          },
+          "rows": 256,
+          "verb": {
+            "both": 146,
+            "changed": 23,
+            "clear": 163,
+            "denied": 151,
+            "edited": 151,
+            "gained": 5,
+            "lost": 17,
+            "original": 163
+          }
+        },
+        "denied": {
+          "available": 170,
+          "caption_changes": 128,
+          "direction": {
+            "both": 207,
+            "changed": 18,
+            "clear": 222,
+            "denied": 210,
+            "edited": 222,
+            "gained": 3,
+            "lost": 15,
+            "original": 210
+          },
+          "fact": {
+            "both": 61,
+            "changed": 116,
+            "clear": 135,
+            "denied": 61,
+            "edited": 135,
+            "gained": 0,
+            "lost": 74,
+            "original": 61
+          },
+          "non_event": 0,
+          "polarity": {
+            "both": 132,
+            "changed": 105,
+            "clear": 237,
+            "denied": 132,
+            "edited": 237,
+            "gained": 0,
+            "lost": 105,
+            "original": 132
+          },
+          "rows": 256,
+          "verb": {
+            "both": 146,
+            "changed": 25,
+            "clear": 161,
+            "denied": 156,
+            "edited": 161,
+            "gained": 10,
+            "lost": 15,
+            "original": 156
+          }
+        }
+      },
+      "by_target": {
+        "affirm": {
+          "available": 178,
+          "caption_changes": 190,
+          "direction": {
+            "both": 208,
+            "changed": 22,
+            "clear": 223,
+            "denied": 215,
+            "edited": 222,
+            "gained": 7,
+            "lost": 15,
+            "original": 216
+          },
+          "fact": {
+            "both": 26,
+            "changed": 190,
+            "clear": 154,
+            "denied": 26,
+            "edited": 92,
+            "gained": 0,
+            "lost": 128,
+            "original": 88
+          },
+          "non_event": 0,
+          "polarity": {
+            "both": 60,
+            "changed": 177,
+            "clear": 237,
+            "denied": 60,
+            "edited": 165,
+            "gained": 0,
+            "lost": 177,
+            "original": 132
+          },
+          "rows": 256,
+          "verb": {
+            "both": 159,
+            "changed": 34,
+            "clear": 182,
+            "denied": 169,
+            "edited": 169,
+            "gained": 10,
+            "lost": 23,
+            "original": 182
+          }
+        },
+        "deny": {
+          "available": 200,
+          "caption_changes": 46,
+          "direction": {
+            "both": 203,
+            "changed": 12,
+            "clear": 210,
+            "denied": 208,
+            "edited": 213,
+            "gained": 5,
+            "lost": 7,
+            "original": 205
+          },
+          "fact": {
+            "both": 111,
+            "changed": 25,
+            "clear": 122,
+            "denied": 116,
+            "edited": 124,
+            "gained": 5,
+            "lost": 11,
+            "original": 114
+          },
+          "non_event": 0,
+          "polarity": {
+            "both": 256,
+            "changed": 0,
+            "clear": 256,
+            "denied": 256,
+            "edited": 256,
+            "gained": 0,
+            "lost": 0,
+            "original": 256
+          },
+          "rows": 256,
+          "verb": {
+            "both": 133,
+            "changed": 14,
+            "clear": 142,
+            "denied": 138,
+            "edited": 143,
+            "gained": 5,
+            "lost": 9,
+            "original": 137
+          }
+        }
+      }
+    },
+    "q56_13": {
+      "all": {
+        "available": 468,
+        "caption_changes": 144,
+        "direction": {
+          "both": 406,
+          "changed": 42,
+          "clear": 434,
+          "denied": 420,
+          "edited": 432,
+          "gained": 14,
+          "lost": 28,
+          "original": 422
+        },
+        "fact": {
+          "both": 266,
+          "changed": 115,
+          "clear": 339,
+          "denied": 276,
+          "edited": 310,
+          "gained": 10,
+          "lost": 73,
+          "original": 305
+        },
+        "non_event": 0,
+        "polarity": {
+          "both": 462,
+          "changed": 50,
+          "clear": 512,
+          "denied": 462,
+          "edited": 490,
+          "gained": 0,
+          "lost": 50,
+          "original": 484
+        },
+        "rows": 512,
+        "verb": {
+          "both": 372,
+          "changed": 36,
+          "clear": 399,
+          "denied": 377,
+          "edited": 387,
+          "gained": 5,
+          "lost": 27,
+          "original": 389
+        }
+      },
+      "by_original": {
+        "clear": {
+          "available": 234,
+          "caption_changes": 73,
+          "direction": {
+            "both": 209,
+            "changed": 18,
+            "clear": 219,
+            "denied": 217,
+            "edited": 217,
+            "gained": 8,
+            "lost": 10,
+            "original": 219
+          },
+          "fact": {
+            "both": 136,
+            "changed": 56,
+            "clear": 170,
+            "denied": 141,
+            "edited": 141,
+            "gained": 5,
+            "lost": 34,
+            "original": 170
+          },
+          "non_event": 0,
+          "polarity": {
+            "both": 234,
+            "changed": 22,
+            "clear": 256,
+            "denied": 234,
+            "edited": 234,
+            "gained": 0,
+            "lost": 22,
+            "original": 256
+          },
+          "rows": 256,
+          "verb": {
+            "both": 183,
+            "changed": 24,
+            "clear": 199,
+            "denied": 187,
+            "edited": 187,
+            "gained": 4,
+            "lost": 16,
+            "original": 199
+          }
+        },
+        "denied": {
+          "available": 234,
+          "caption_changes": 71,
+          "direction": {
+            "both": 197,
+            "changed": 24,
+            "clear": 215,
+            "denied": 203,
+            "edited": 215,
+            "gained": 6,
+            "lost": 18,
+            "original": 203
+          },
+          "fact": {
+            "both": 130,
+            "changed": 59,
+            "clear": 169,
+            "denied": 135,
+            "edited": 169,
+            "gained": 5,
+            "lost": 39,
+            "original": 135
+          },
+          "non_event": 0,
+          "polarity": {
+            "both": 228,
+            "changed": 28,
+            "clear": 256,
+            "denied": 228,
+            "edited": 256,
+            "gained": 0,
+            "lost": 28,
+            "original": 228
+          },
+          "rows": 256,
+          "verb": {
+            "both": 189,
+            "changed": 12,
+            "clear": 200,
+            "denied": 190,
+            "edited": 200,
+            "gained": 1,
+            "lost": 11,
+            "original": 190
+          }
+        }
+      },
+      "by_target": {
+        "affirm": {
+          "available": 245,
+          "caption_changes": 83,
+          "direction": {
+            "both": 206,
+            "changed": 21,
+            "clear": 217,
+            "denied": 216,
+            "edited": 219,
+            "gained": 10,
+            "lost": 11,
+            "original": 214
+          },
+          "fact": {
+            "both": 142,
+            "changed": 74,
+            "clear": 186,
+            "denied": 149,
+            "edited": 170,
+            "gained": 7,
+            "lost": 44,
+            "original": 165
+          },
+          "non_event": 0,
+          "polarity": {
+            "both": 206,
+            "changed": 50,
+            "clear": 256,
+            "denied": 206,
+            "edited": 234,
+            "gained": 0,
+            "lost": 50,
+            "original": 228
+          },
+          "rows": 256,
+          "verb": {
+            "both": 209,
+            "changed": 10,
+            "clear": 215,
+            "denied": 212,
+            "edited": 213,
+            "gained": 3,
+            "lost": 6,
+            "original": 214
+          }
+        },
+        "deny": {
+          "available": 223,
+          "caption_changes": 61,
+          "direction": {
+            "both": 200,
+            "changed": 21,
+            "clear": 217,
+            "denied": 204,
+            "edited": 213,
+            "gained": 4,
+            "lost": 17,
+            "original": 208
+          },
+          "fact": {
+            "both": 124,
+            "changed": 41,
+            "clear": 153,
+            "denied": 127,
+            "edited": 140,
+            "gained": 3,
+            "lost": 29,
+            "original": 140
+          },
+          "non_event": 0,
+          "polarity": {
+            "both": 256,
+            "changed": 0,
+            "clear": 256,
+            "denied": 256,
+            "edited": 256,
+            "gained": 0,
+            "lost": 0,
+            "original": 256
+          },
+          "rows": 256,
+          "verb": {
+            "both": 163,
+            "changed": 26,
+            "clear": 184,
+            "denied": 165,
+            "edited": 174,
+            "gained": 2,
+            "lost": 21,
+            "original": 175
+          }
+        }
+      }
+    },
+    "q56_9": {
+      "all": {
+        "available": 378,
+        "caption_changes": 130,
+        "direction": {
+          "both": 408,
+          "changed": 37,
+          "clear": 431,
+          "denied": 422,
+          "edited": 428,
+          "gained": 14,
+          "lost": 23,
+          "original": 425
+        },
+        "fact": {
+          "both": 259,
+          "changed": 101,
+          "clear": 312,
+          "denied": 264,
+          "edited": 294,
+          "gained": 5,
+          "lost": 53,
+          "original": 282
+        },
+        "non_event": 0,
+        "polarity": {
+          "both": 462,
+          "changed": 50,
+          "clear": 512,
+          "denied": 462,
+          "edited": 505,
+          "gained": 0,
+          "lost": 50,
+          "original": 469
+        },
+        "rows": 512,
+        "verb": {
+          "both": 334,
+          "changed": 57,
+          "clear": 364,
+          "denied": 356,
+          "edited": 352,
+          "gained": 22,
+          "lost": 30,
+          "original": 368
+        }
+      },
+      "by_original": {
+        "clear": {
+          "available": 208,
+          "caption_changes": 56,
+          "direction": {
+            "both": 207,
+            "changed": 17,
+            "clear": 217,
+            "denied": 214,
+            "edited": 214,
+            "gained": 7,
+            "lost": 10,
+            "original": 217
+          },
+          "fact": {
+            "both": 142,
+            "changed": 39,
+            "clear": 164,
+            "denied": 146,
+            "edited": 146,
+            "gained": 4,
+            "lost": 22,
+            "original": 164
+          },
+          "non_event": 0,
+          "polarity": {
+            "both": 249,
+            "changed": 7,
+            "clear": 256,
+            "denied": 249,
+            "edited": 249,
+            "gained": 0,
+            "lost": 7,
+            "original": 256
+          },
+          "rows": 256,
+          "verb": {
+            "both": 177,
+            "changed": 23,
+            "clear": 192,
+            "denied": 180,
+            "edited": 180,
+            "gained": 3,
+            "lost": 15,
+            "original": 192
+          }
+        },
+        "denied": {
+          "available": 170,
+          "caption_changes": 74,
+          "direction": {
+            "both": 201,
+            "changed": 20,
+            "clear": 214,
+            "denied": 208,
+            "edited": 214,
+            "gained": 7,
+            "lost": 13,
+            "original": 208
+          },
+          "fact": {
+            "both": 117,
+            "changed": 62,
+            "clear": 148,
+            "denied": 118,
+            "edited": 148,
+            "gained": 1,
+            "lost": 31,
+            "original": 118
+          },
+          "non_event": 0,
+          "polarity": {
+            "both": 213,
+            "changed": 43,
+            "clear": 256,
+            "denied": 213,
+            "edited": 256,
+            "gained": 0,
+            "lost": 43,
+            "original": 213
+          },
+          "rows": 256,
+          "verb": {
+            "both": 157,
+            "changed": 34,
+            "clear": 172,
+            "denied": 176,
+            "edited": 172,
+            "gained": 19,
+            "lost": 15,
+            "original": 176
+          }
+        }
+      },
+      "by_target": {
+        "affirm": {
+          "available": 178,
+          "caption_changes": 72,
+          "direction": {
+            "both": 208,
+            "changed": 17,
+            "clear": 215,
+            "denied": 218,
+            "edited": 216,
+            "gained": 10,
+            "lost": 7,
+            "original": 217
+          },
+          "fact": {
+            "both": 134,
+            "changed": 63,
+            "clear": 160,
+            "denied": 136,
+            "edited": 153,
+            "gained": 2,
+            "lost": 26,
+            "original": 143
+          },
+          "non_event": 0,
+          "polarity": {
+            "both": 206,
+            "changed": 50,
+            "clear": 256,
+            "denied": 206,
+            "edited": 249,
+            "gained": 0,
+            "lost": 50,
+            "original": 213
+          },
+          "rows": 256,
+          "verb": {
+            "both": 170,
+            "changed": 35,
+            "clear": 182,
+            "denied": 190,
+            "edited": 178,
+            "gained": 20,
+            "lost": 12,
+            "original": 194
+          }
+        },
+        "deny": {
+          "available": 200,
+          "caption_changes": 58,
+          "direction": {
+            "both": 200,
+            "changed": 20,
+            "clear": 216,
+            "denied": 204,
+            "edited": 212,
+            "gained": 4,
+            "lost": 16,
+            "original": 208
+          },
+          "fact": {
+            "both": 125,
+            "changed": 38,
+            "clear": 152,
+            "denied": 128,
+            "edited": 141,
+            "gained": 3,
+            "lost": 27,
+            "original": 139
+          },
+          "non_event": 0,
+          "polarity": {
+            "both": 256,
+            "changed": 0,
+            "clear": 256,
+            "denied": 256,
+            "edited": 256,
+            "gained": 0,
+            "lost": 0,
+            "original": 256
+          },
+          "rows": 256,
+          "verb": {
+            "both": 164,
+            "changed": 22,
+            "clear": 182,
+            "denied": 166,
+            "edited": 174,
+            "gained": 2,
+            "lost": 18,
+            "original": 174
+          }
+        }
+      }
+    }
+  },
+  "indices": "ba06d2d9642757553bdde3d7feaa586d0a46978672129a886e70965db5bf7232",
+  "lock": {
+    "count": 512,
+    "keys": "f0222ecfe0c74b0a5dc71491bdcaea7d03cefb5a331a67ccd22f9e5b7ff52fcd",
+    "pairs": "f5633a17cf92a9806a1671cdeccadf24a9d84e7ca48d84d905a26151c421aaf0",
+    "panel": "e1033bfc56c8cbc37c9b798f6bdaba10dfd4b82e2112ac058584e21b8bcab9ff",
+    "scope": "toggle background only, freeze original menus, compare source and edited vector, independently recompute proposal reach"
+  },
+  "regenerated": {
+    "expanded_clear": 458,
+    "expanded_denied": 478,
+    "expanded_gained": 21,
+    "expanded_lost": 1,
+    "frozen_clear": 414,
+    "frozen_denied": 341,
+    "frozen_gained": 5,
+    "frozen_lost": 78,
+    "menu_changes": 337,
+    "route_changes": 0
+  }
+}

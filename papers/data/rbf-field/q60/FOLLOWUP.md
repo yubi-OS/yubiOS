@@ -1,0 +1,6 @@
+# Q60 diagnostic follow-up after the primary scores
+
+The nine-caption reader missed its improvement gate on both fresh panels. Keep the primary results and Q56 default fixed. Use two interventions to locate the failure. These are explanatory experiments on previously scored families. They are ineligible for a replication claim.
+
+1. **Sentence selection.** Isolate the unique sentence containing two known participants and a known transfer predicate. Discard no words inside it. Pay for one additional CLS vector per report and rerank the original menus with both readers. Regenerate proposals to test coverage separately. No target, actor order, amount or polarity may choose the sentence. This requires source access.
+2. **Matched supervision.** Use event block index modulo eight for folds within each dataset, holding out an entire 16-row dyad and its context edits. Refit the same predictor using 1,536 earlier references plus the other seven eighths of the original panel. Compare the ordinary fit, a twice-weighted paired role half-difference penalty on the added examples and a fit with original and background-edited training views each weighted one half. Also test training on the other primary construction family. Do not tune. Fold predictions share training data, so treat resampling as descriptive. Report what changes when the style is represented in training.
