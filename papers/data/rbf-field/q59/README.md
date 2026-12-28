@@ -1,8 +1,8 @@
 # Q59 · Pilot and offline replay
 
-[Dataflow and next steps](../DATAFLOW.md#q59) · [Mathematical derivation](../MATH.md#q59) · [Pilot plan](PLAN.md) · [Source examples](joint.md)
+[Pilot dataflow](../DATAFLOW.md#q59) · [Mathematical derivation](../MATH.md#q59) · [Pilot plan](PLAN.md) · [Source examples](joint.md)
 
-Q59 tests the cost of identifying events and the transport of directional evidence. The source pilot and focused grammar panel are separate. The only connection that feeds vector errors into the source pilot is an explicit sensitivity calculation. No live selector, acquisition policy, verifier or default has changed.
+Q59 tests the cost of identifying events and the transport of directional evidence. The source pilot and focused grammar panel are separate. The only connection that feeds vector errors into the source pilot is an explicit sensitivity calculation. The pilot left runtime behavior unchanged. See the [full implementation](full/README.md) for the subsequent opt-in commands and paid search.
 
 ## Decisions and evidence
 

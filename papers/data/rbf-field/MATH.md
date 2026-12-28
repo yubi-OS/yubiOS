@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q59
 If GitHub fails to render the math, **[open the full equation PDF](SSM-Tectonic-recheck.pdf)**.\
+[Q59 implementation · Certification and matched negation](#q59-full) · [Dataflow](DATAFLOW.md#q59-full) · [Replay](q59/full/README.md)
+
 [Q59 · Joint evidence and signed grammar](#q59) · [Dataflow](DATAFLOW.md#q59) · [Pilot and replay](q59/README.md)
 
 [Projected readers · Local axes, gain and feedback](#projected-readers) · [DATAFLOW](DATAFLOW.md#projected-readers) · [Workflow](turn/README.md)
@@ -4347,4 +4349,116 @@ The role share includes interactions with voice and position. It can rise while 
 4. **Semantic velocity.** With $`L`$ the reverse log odds, take $`y=+1`$ for a true reverse and $`-1`$ otherwise. The signed velocity along a precision interval is $`y(L_{j+1}-L_j)/(\beta_{j+1}-\beta_j)`$. On the native seven-step path with equal direction mass, 1,204 of 1,792 increments were adverse while the posterior mean norm always grew. The signed phase control, gain sweep and fourteen-step prior path are separate interventions.
 5. **Logical feasibility.** Only checked premises restrict $`\Omega(w)`$. Reversing the first trusted report changed 4,008 claim answers and 10,512 sets of partitions. In the [direction-only stress test](q59/bridge.json), transferring errors from real affirmative grammar blocks into otherwise exact catalogues also caused false exclusions. Treat directional scores as priorities for checking evidence.
 
-The next test must price discovery before the index exists. Estimate the value of each read from compatible completions, retain the joint answer and its source citations, and test proposals against matched acquisition budgets. The [stage plan](DATAFLOW.md#q59) separates this next experiment from the finite calculations above.
+The pilot called for pricing discovery before the index exists. Estimate the value of each read from compatible completions, retain the joint answer and its source citations, and test proposals against matched acquisition budgets. The [stage plan](DATAFLOW.md#q59) separates the follow-up experiment from the finite calculations above.
+
+<a id="q59-full"></a>
+
+## Q59 implementation · Certification cost and matched negation
+
+The [full run](DATAFLOW.md#q59-full) extends the pilot in two ways. The source store hides the location of rules and charges for searches. The vector panel holds the transfer fixed while changing polarity. The two arms answer different questions. A later [transport control](q59/full/discovery/journal.json) asks what happens if a vector estimate supplies direction inside the purchased evidence.
+
+### A joint certificate is a statement about all compatible completions
+
+Write $`h`$ for verified observations and $`C(h)`$ for the nonempty set of complete slot assignments allowed by the trusted inventory. Each complete assignment $`w`$ produces a set of feasible pairs $`J_q(w)`$ as in the pilot. Keep the set of sets until stopping.
+
+```math
+\mathcal A_q(h)=\{J_q(w): w\in C(h)\},
+\qquad
+\text{stop}(h)\iff |\mathcal A_q(h)|=1.
+```
+
+A singleton whose only member is the empty set certifies inconsistency. A single feasible answer containing both truth values certifies ambiguity. Multiple distinct answers require more evidence even when their truth projections agree. A failed inventory or missing receipt produces deferral outside this calculation. In particular, the union of possible pairs over completions cannot justify stopping.
+
+The journal has two sites, two directions and a reported total of three indivisible units. Each positive mention chooses its stated site or one of the two sites if unspecified. A block in the partition must share one site and direction. Repeated mentions may share a witness. A site with a binding one-occurrence limit cannot host both directions or two distinct witnesses. Otherwise at most three different positive witnesses can share a directed total of three. These conditions suffice here. Assign one unit per witness and put the remainder on one of them. An unmentioned queried direction can be realized or omitted unless an opposite witness exhausts the site limit. This construction assumes that the manifest grammar and its exact totals exhaust the constraints. A separate count model agreed on all $`4(6^2+6^3+6^4)=6192`$ complete inputs.
+
+### Minimum proof, optimal slot choice and paid search
+
+For a realized complete inventory, a minimum certificate knows which values will be found. For known slot locations, an optimal policy knows the prior and must acquire values. These give distinct benchmarks.
+
+```math
+k^*(w)=\min_{I}\{|I|:|\mathcal A_q(w_I)|=1\}.
+```
+
+```math
+V(h)=
+\begin{cases}
+0 & |\mathcal A_q(h)|=1,\\
+1+\min_{i}\sum_v p_i(v)V(h,i=v) & \text{otherwise}.
+\end{cases}
+```
+
+The minimum ranges over unread semantic slots. Each report has six equally likely direction and site codes, including the unspecified site. Each notice binds with probability one quarter. The expected known-location costs for two, three and four reports are 2.757, 4.200 and 5.235 body reads. These priors affect **search order only**. The proof checks every completion. After search, the reader minimizes the cited subset among opened slots. The global hindsight bound can be smaller.
+
+For address $`a`$ with title $`t_a`$, let $`n_c`$ count remaining cards of class $`c`$ and $`L_c`$ be the add-one title likelihood on calibration records. Set
+
+```math
+p_a(c)=\frac{n_c L_c(t_a)}{\sum_d n_d L_d(t_a)},
+\qquad
+g_i=V(h)-\sum_v p_i(v)V(h,i=v).
+```
+
+```math
+a^*=\arg\max_a\sum_c p_a(c)\,\bar g_c.
+```
+
+Use the average remaining report gain for a report, the corresponding site gain for its notice and zero for a distractor. This heuristic uses one title at a time. It ignores dependence among unseen locations and the secondary information gained by eliminating a distractor. It has no global optimality guarantee for hidden locations. The expected number of reads saved in the known-location calculation and the paid credit difference use different units.
+
+```math
+K=2N_{\mathrm{inventory}}+N_{\mathrm{title}}
+ +7N_{\mathrm{attempt}}+3N_{\mathrm{verify}}.
+```
+
+A failed fetch costs seven. A returned but rejected body also incurs verification. Reserve ten before attempting a body. Across 384 value-policy runs the totals were 768, 3,072, 13,461 and 5,769 credits, respectively, or 60.078 per certificate. [The experiment](q59/full/discovery/results.json) separates this from the fixed-order mean 72.938, report-first mean 61.432 and hindsight 42.16. Model fitting, embedding, audit and computation are outside these modeled costs. Omitting both a rule and its authoritative trace cannot be detected from the remaining journal alone.
+
+### A signed transformation with a learned order weight
+
+For one normalized observation $`x`$, let $`s`$ contain six original-versus-swap cosine differences, one matched relative-clause difference and two projected role contributions. Positive scores favor proposal zero. A linear fit uses training-only RMS normalization with no intercept. For a training design $`X`$, column RMS matrix $`D`$ and labels $`y`$, use
+
+```math
+Z=XD^{-1},\qquad
+b_\lambda=D^{-1}(Z^\top Z+n\lambda I)^{-1}Z^\top y.
+```
+
+Train two experts on earlier actor-first and recipient-first examples separately with $`\lambda=0.1`$. Fit the gate on the 1,024 centered reference vectors with $`\lambda=1`$ and labels $`+1,-1`$ for actor first or second. The clipped value is an interpolation weight. No probability calibration is assumed.
+
+```math
+p(x)=\min\{1,\max\{0,(1+(x-\bar x)^\top b_1)/2\}\}.
+```
+
+```math
+m(s,x)=p(x)s^\top b_A+(1-p(x))s^\top b_R,
+\qquad m(-s,x)=-m(s,x).
+```
+
+The identity holds at fixed input and fixed gate. Rewriting a sentence can move both. A negative margin selects the unique reversed caption. A positive margin retains the highest-cosine original-side option. A tie, unusable center, non-event or near-exact anchor falls back to Q56. No tested margin tied. Two independent implementations matched all 1,024 opt-in decisions within $`2.0\times10^{-14}`$ in score. The separate direct-coordinate check reproduced all 512 power-two fusion selections.
+
+The gate’s 338/512 correct positions hide a complete collapse to recipient first on the 256 focused relatives. Given true order the experts achieved 447 directions and 370 facts. With estimated order these fell to 388 and 325, versus 409 and 345 for a pooled refit. Against that refit the differences were −4.10 and −3.91 points, with paired 95% intervals [−7.03, −1.17] and [−6.45, −1.37]. [Intervals](q59/full/results.json) resample 16 whole events in each family 20,000 times. A sensitivity check instead draws 16 matched cross-family blocks. These are pointwise, conditional results for two grammar families. They cannot establish a population effect over new grammars.
+
+### Detecting a negation and binding its scope
+
+For each matched wording, orient the two role margins toward the same named actor. Let $`m_+`$ denote the affirmative margin and $`m_-`$ the negative. A role-preserving response to polarity has a small odd component, but could still be wrong in both cases.
+
+```math
+e=\frac{m_++m_-}{2},\qquad
+o=\frac{m_+-m_-}{2},\qquad
+\frac{m_+^2+m_-^2}{2}=e^2+o^2.
+```
+
+For true role sign $`y`$, both role judgments are strictly correct exactly when $`ye>|o|`$. The [spectral audit](q59/full/geometry.json) found polarity-odd energy shares of 2.93% for Q56 and 5.88% for the order mixture. The latter’s negative role-odd power increased while its pure role power and signed accuracy fell. Squared coefficients cannot recover the sign.
+
+In an exploratory chart diagnostic, orient the leading reference eigenvector $`u`$ on training polarity and threshold at its reference median. With $`\Delta_i=x_{i,-}-x_{i,+}`$,
+
+```math
+\frac{\sum_i (u^\top\Delta_i)^2}{\sum_i\|\Delta_i\|^2}
+=0.64556.
+```
+
+This measures energy in **paired differences**. It is compatible with only 15.88% of total reference variance in the first two axes. The relative change of the squared chord cross-ratio was at most $`1.80\times10^{-14}`$ through the tested lenses even though nearest-direction scores changed. Perfect sign classification on 512 matched sentences did not settle the scope of a background denial on unfamiliar prose. Likewise, concentration, dependence, signed velocity and feasibility differed independently in the [five diagnostic checks](DATAFLOW.md#q59-full).
+
+For assertion $`F`$ about an exact total, a denial means $`\neg F`$. It leaves all other totals open. Suppose the two independently decoded assertions refer to keys $`\hat k_+, \hat k_-`$ containing participants, predicate, item and amount. A claim of scoped contradiction needs the original clocks, tense and source assertions as well as opposite polarities. Equality $`\hat k_+=\hat k_-`$ alone permits the same mistaken role swap or predicate on both sides. Q56 produced 199 conditional contradictions but only 147 that matched both sources. All 176 wrong single frames survived re-embedding.
+
+### Propagating direction through a proof
+
+The post-lock test derived two active and two passive unscoped keys from the query, swapping only the participants in each pair. Let $`d_A,d_P`$ be their signed cosine differences on a retrieved report. For the combined probe use $`(d_A+d_P)/2`$. Preserve the chosen retrieval trace, source sites, policy effects, identities of the report slots and unread slots. Replace only the direction bit and rerun the completion test. No extra reads repair an incomplete result.
+
+A false exclusion occurs when the original joint set admits a true claim and the substituted certificate exists but admits none. A deferral is counted separately. Averaging improved the local sign count to 964/1,140 but retained the full joint set on just 253/384 journals and falsely excluded 5/335 possible claims. In the [transport experiment](q59/full/discovery/journal.json), restoring the original text and vectors against the same inventory reproduced 384/384 proofs. The evidence rule is therefore asymmetric. A score can prioritize a read. Only a checked premise can remove a possible world.

@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[Q59 implementation · Discovery and matched negation](#q59-full) · [Math](MATH.md#q59-full) · [Replay](q59/full/README.md)
+
 [Q59 · Joint identity and evidence cost](#q59) · [Math](MATH.md#q59) · [Pilot and replay](q59/README.md)
 
 [Projected readers · Direction and relative clauses](#projected-readers) · [MATH](MATH.md#projected-readers) · [SSM workflow](turn/README.md)
@@ -2968,9 +2970,98 @@ The relative probe fired on 45 actor-first active reports. It changed 35 previou
 
 A [post-lock stress test](q59/bridge.json) applied the direction errors of the 16 affirmative cubes to the three report slots, rotating the available wordings. It held sites and policy evidence exact. Trusting Q56 signs excluded 17,730 of 602,496 possible claims, the linear score 13,536 and the relative reader 37,110. These are repeated synthetic combinations of the same errors. They measure sensitivity to trusting signs and do not estimate deployment rates.
 
-### Next Q59 experiment · Find and pay for the evidence
+### Q59 pilot commitments · Find and pay for the evidence
 
 1. **S0–S3.** Freeze disjoint people, verbs, free prose and construction families. Hide card positions, vary report count and add unlisted omissions. Retain a separate manifest completeness check. Charge retrieval, failed requests and verification from the first lookup.
 2. **S4–S9.** Learn which argument is in focus using paired actor and recipient controls. Compare the signed linear reference with an equivariant grammar model. Cross identical events with affirmation and negation. Test unseen negated passives, pronouns and unfamiliar names. Keep the candidate ceiling, matched native gain and sign-flip controls.
 3. **S10–S13.** Rank potential rule and scope citations by the expected reduction in remaining decision cost. Compare an imperfect locator to facts-first, the finite optimal policy and equal-budget low-gap review. Never discard a feasible assignment on a vector score. Test forged, quoted, stale, conflicting and missing rules.
 4. **S14–S15.** Deliver the claim with its compatible groupings, source spans, cost and unresolved alternatives. Replay after re-embedding and after removing each required citation. Require positive paired lower bounds on directions and complete facts against the frozen comparator, no loss of certified coverage at equal total cost and zero false exclusions on independent controls before any promotion.
+
+<a id="q59-full"></a>
+
+## Q59 implementation · Find the rule and check what was negated
+
+**A proof needs a reliable record of which documents exist. A signed score needs a reliable account of which participants and which assertion its sign belongs to.** We tested these requirements separately and then replayed the purchased evidence through the codec. The [locked protocol](q59/full/PLAN.md), [replay guide](q59/full/README.md) and [derivations](MATH.md#q59-full) extend the [pilot](#q59). Q56 remains the automatic selector.
+
+### S0–S1 · Inputs and candidate availability
+
+The [new panel](q59/full/panel.json) has 32 event blocks. Each crosses role reversal, active or passive voice, actor or recipient first, and affirmation or denial. Within each of 256 pairs only the word “not” changes. The first 16 blocks use past perfect and the rest use present perfect relative constructions. The halves match verb, object, count, number spelling and time phrase across different name pairs. This is a controlled test of exact transfer totals over shared intervals. A denial excludes the stated total, leaving other quantities open.
+
+The [overlap audit](q59/full/audit.json) found no repeated source sentence or event signature against 80,257 texts and 16,009 signatures. The vocabulary recurs. We embedded each text with Cloudflare BGE-M3 CLS, retained all 1,024 coordinates and froze [4,608 deliverable candidates](q59/full/menu.json) before feedback. The nine captions per row used 924 distinct keys. Another 149 swap keys and 150 relative probes could influence scores only.
+
+* **484/512** full facts were present, including **251/256 affirmations** and **233/256 denials**. Both facts were available in 233 pairs. Of 28 absent targets, 23 were negative. These are retrieval failures before selection.
+* Of the 484 available facts, 297 matched the primary frame, 118 needed its reversal and 69 needed the alternative verb. Adding a reversal of just the alternative verb would raise availability to 493. Reversing just the polarity alternative would add zero. Neither change was made to the candidate bank.
+* The [separate prose test](q59/full/prose/README.md) used unfamiliar names and predicates. Q55b offered **zero correct frames and zero correct participant pairs on 32 targets** across 48 passages, including 16 guards. It routed 41 passages to prose and seven to events. A constrained source reader with an expanded lexicon read 28/32 correctly, including all eight single-antecedent pronouns, and deferred on four targets and all 16 guards. Both signs were right on 14/16 pairs. Mention order and global negation gave 16/32 facts and 7/16 pairs. The author of the cases also wrote the expanded grammar.
+
+### S2–S9 · Where the sign survives
+
+The [geometry measurements](q59/full/geometry.json) are diagnostics. None removed a caption, filtered a journal or supplied an occurrence limit.
+
+| Stage | Intervention and observation |
+|---|---|
+| S2–S3 · Chart | Fit the reference axes and medians on 1,024 earlier vectors. All 256 polarity edits changed the seven-bit prefix. In a retrospective check, the first bit tracked polarity on 1,024/1,024 references and 512/512 matched reports. Flipping just that address bit recovered 210/256 partner prefixes. It did not reconstruct a sentence. |
+| S4 · Möbius lens | Power two reduced mean candidate concentration from 0.97440 to 0.94885 and lowered it on every row. With matched bandwidth and equal total prior per direction, the moving field ended with 131/512 correct at each of the four powers (0.5, 1, 2 and 4). During the power-two trajectory, the posterior mean norm rose on all 3,584 updates while 2,667 moved away from the correct sign. |
+| S5–S6 · Alignment | A shared plane rotation preserved all neighbors within that plane. Rotating keys alone changed all 512 planar neighbors. The native and planar neighbors agreed on only one query. The plane captured 15.88% of reference variance, below the 40% gate. The curve stage therefore stopped before fitting. |
+| S7–S8 · Occupancy and retrieval | At depth seven, the exact bucket retained 71 full-space nearest neighbors in 5,864 reference visits. A one-bit neighborhood retained 286 in 35,672. Permuted membership predicted 6.52 and 40.36 respectively. These are retrieval counts. |
+| S9 · Signed evidence | The order mixture’s role-odd share increased from 66.93% to 80.64% under negation, but its pure role share fell from 40.96% to 32.24%. Correct directions fell from 202 to 186. Negating the latter scores preserved within-polarity power and left 70 correct. |
+
+**Scope matters.** The first principal direction carried 64.56% of the squared matched difference. Its reference threshold transferred to 31/32 prose targets. B05 says “The terminal was not online. Lina granted Paz exactly ten credits.” The bit signaled negation for both versions. The local reader distinguished which clause was denied. This exploratory association does not establish a universal negation coordinate.
+
+### S10–S11 · Check dependence and motion
+
+**Reducing agreement.** Q56, linear and the order mixture agreed on 397 rows, including 57 shared errors against 20.38 expected under the conditional independence calculation. Replacing linear with the power-two pair reduced unanimity to 301 and majority hits from 405 to 393. Flipping one uniformly chosen vote per row with probability ½ gives 400 expected hits. With all source cosines held fixed, making key residuals mutually orthogonal reduced the moving per-caption result from 381 to 313. Neither intervention justifies promoting disagreement or dispersion as an objective.
+
+### S12–S13 · Pay for the evidence that changes the joint answer
+
+[Discovery](q59/full/discovery/README.md) uses 192 calibration journals and 384 held-out journals, each with two to four positive reports, two site notices and three distractors in shuffled locations. The query concerns an exact total of three at North. A current binding notice limits occurrences at one site. A plan, quote or stale limit cannot authorize an exclusion. The reader receives a caller-trusted complete inventory and buys titles, bodies and verification. No title can certify a fact.
+
+At each step the reader retains every possible grouping **paired with** its claim truth value. It stops only when every possible completion of unread slots gives the same set. In the [example](q59/full/discovery/example-receipt.json), both `001` and `012` still admit both truth values. Five purchases, including a distractor, cost 60 credits. Four citations prove the ambiguity. Removing one required citation invalidates the proof. Deferring for insufficient evidence is a different outcome.
+
+| Policy | Certified at 42 | 52 | 62 | 72 | 82 | 102 | Mean cost to certify |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Fixed or value without titles | 20 | 52 | 112 | 216 | 324 | 384 | 72.94 |
+| Lowest title gap | 23 | 74 | 157 | 227 | 261 | 384 | 72.50 |
+| Facts first | 63 | 137 | 224 | 312 | 356 | 384 | 61.43 |
+| Expected value | 75 | 154 | 244 | 317 | 357 | 384 | 60.08 |
+| Shortest certificate with hindsight | 244 | 342 | 384 | 384 | 384 | 384 | 42.16 |
+
+The [full results](q59/full/discovery/results.json) include all attempted retrieval and verification costs. Expected value saved **1.35 credits versus facts first** (paired 95% interval 0.63–2.14) and 12.86 versus fixed order. At 62 credits the gain over facts first was 5.21 percentage points (1.56–8.85). The interval at 72 includes zero. The shortest certificates needed two, three, four, five or six bodies in 24, 128, 92, 98 and 42 journals respectively. The pilot’s roughly sixfold comparison concerned two free information interventions. This experiment charged for noisy locations. The policy still paid 17.92 credits above the hindsight mean.
+
+All delivered joint sets were exact under the stated inventory assumptions. At full budget, 139 claims were supported, 22 contradicted, 196 certified unknown and 27 inconsistent. A second occurrence model agreed on all 6,192 complete semantic configurations. All 1,542 required citation deletions invalidated the corresponding proof. Failed fetches and altered bodies each caused 1,692 deferrals, with 64,547 and 69,623 credits spent respectively. The reader also deferred on 768 missing records listed by the manifest and on 384 missing inventories. **If the authority itself was replaced**, changing a binding rule to a quote and updating its matching receipt changed 88/172 joint sets and 56/172 verdicts. A digest alone cannot establish the inventory’s completeness or independence.
+
+### S14–S15 · Select, verify and return
+
+The [sealed choices](q59/full/selected.json) were computed one report at a time. “Both” requires both complete facts in a matched affirmative and negative pair. The last two columns count correct directions. Known order is available only to the evaluator.
+
+| Reader | Direction /512 | Fact /512 | Both /256 | Past perfect /256 | Focused relative /256 |
+|---|---:|---:|---:|---:|---:|
+| Q56 | 409 | 336 | 147 | 220 | 189 |
+| Projected | 417 | 344 | 152 | 223 | 194 |
+| Relative | 388 | 326 | 139 | 222 | 166 |
+| Linear, 768 references | 403 | 340 | 147 | 218 | 185 |
+| Pooled, 1,024 references | 409 | 345 | 149 | 221 | 188 |
+| Learned order mixture | 388 | 325 | 137 | 215 | 173 |
+| Swapped gate | 391 | 331 | 145 | 220 | 171 |
+| Given true order | 447 | 370 | 163 | 214 | 233 |
+| Projected + native gap | 419 | 346 | 151 | 223 | 196 |
+| Projected + gain only | 419 | 346 | 151 | 223 | 196 |
+| Projected + power-two gap | 418 | 345 | 151 | 223 | 195 |
+
+**The gate failed to transfer.** It recognized actor position on 210/256 past perfect rows and 128/256 focused relatives, choosing recipient first throughout the latter family. Supplying the true order gained 60 directions in that family but lost one in past perfect. This is evidence for improving the recognition of order and the specificity of the experts. Reversing the mixture’s sign left 124 correct directions. The [paired comparisons](q59/full/results.json) leave the native fusion’s gains of 1.95 points over Q56 uncertain for both direction (−1.76 to +6.05) and fact (−1.37 to +5.66). No new default passed.
+
+**What went wrong despite perfect polarity?** Q56 changed the predicted actor on 27 and the verb on 37 of the 256 matched insertions. Its 176 fact errors split into 88 with only the roles wrong, 73 with only the verb wrong and 15 with both wrong. The quantity, object and polarity were correct throughout. Of 88 verb mistakes, 68 involved “give.” The [runtime](q59/full/runtime.json) called 199 pairs contradictory. [Source replay](q59/full/verify.json) justified only 147 of those calls. Two wrong captions can contradict each other. None of the 256 pairs passed both near-match thresholds.
+
+The constrained source check recovered 512/512 frames and 256/256 opposite assertions in both query orders. It deferred after all 512 source removals and all 256 quotation and 256 clock changes. Swapping participants made all 256 claims unknown. Rechecking the entire frozen list against source permitted 233 complete pairs. The [return](q59/full/delivery-lock.json) used 325 additional keys. Of 354 distinct selections, 342 returned verbatim and all 354 as the same frame, preserving all 176 Q56 errors too.
+
+**How much can an unverified direction change the answer?** The [journal replay](q59/full/discovery/journal.json) carried all 384 queries and 1,923 purchased bodies through lossless SSM1 and checked the proofs against the same manifests. All 384 joint answers and acquisition traces reproduced. Separately, we derived two direction pairs from each query, one active and one passive, without site or time. We substituted the resulting signs in the 1,140 purchased report slots, holding every other field and the purchase trace fixed. No probe controlled the operational verifier.
+
+| Direction source | Reports correct /1,140 | Exact joint /384 | Same verdict /384 | Deferred | False exclusions /335 possible |
+|---|---:|---:|---:|---:|---:|
+| Checked text | 1,140 | 384 | 384 | 0 | 0 |
+| Active keys | 820 | 162 | 289 | 23 | 8 |
+| Passive keys | 858 | 180 | 282 | 21 | 8 |
+| Mean of signed gaps | 964 | 253 | 324 | 11 | 5 |
+
+For the mean, **71 verdicts hid a changed grouping–truth answer**. The improvement from averaging does not make a predicted direction safe to use for exclusion. These probes assume the participants and predicate are present in the query. They do not demonstrate unconstrained decoding.
+
+**Decision.** Keep Q56 automatic. Expose the signed models as optional readers. Require a trusted inventory to issue a discovery certificate. Next, separate clause-local negation, role order and predicate selection on disjoint prose with explicit distractor negations. Validate the inventory against a second authority before attempting open-corpus exclusions. The source grammar, positive journal reports and matched denial test have different scopes. Their separate success rates cannot be multiplied into a general-purpose accuracy.
