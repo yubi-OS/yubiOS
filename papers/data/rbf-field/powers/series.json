@@ -1,0 +1,114 @@
+{
+  "base": 1.4142135623730951,
+  "bridge_residual": 0.0,
+  "continued_function": -2.4142135623730945,
+  "cycles": {
+    "i": {
+      "abel": [
+        {
+          "distance": 0.31622776601683794,
+          "radius": 0.5
+        },
+        {
+          "distance": 0.0525588331227636,
+          "radius": 0.9
+        },
+        {
+          "distance": 0.005025062182388628,
+          "radius": 0.99
+        },
+        {
+          "distance": 5.0002499882976037e-05,
+          "radius": 0.9999
+        }
+      ],
+      "cycle_sum": [
+        0.0,
+        0.0
+      ],
+      "max_partial_norm": 1.4142135623730951,
+      "mean_partial_sums": [
+        0.5,
+        0.5
+      ],
+      "period": 4,
+      "regularized": [
+        0.5,
+        0.5
+      ]
+    },
+    "negative": {
+      "abel": [
+        {
+          "distance": 0.193427136200913,
+          "radius": 0.5
+        },
+        {
+          "distance": 0.03082354123884125,
+          "radius": 0.9
+        },
+        {
+          "distance": 0.002943644063623199,
+          "radius": 0.99
+        },
+        {
+          "distance": 2.929078710140258e-05,
+          "radius": 0.9999
+        }
+      ],
+      "cycle_sum": [
+        4.440892098500626e-16,
+        -2.220446049250313e-16
+      ],
+      "max_partial_norm": 1.0823922002923938,
+      "mean_partial_sums": [
+        0.5,
+        -0.20710678118654757
+      ],
+      "period": 8,
+      "regularized": [
+        0.5,
+        -0.20710678118654752
+      ]
+    },
+    "principal": {
+      "abel": [
+        {
+          "distance": 0.8866314650100227,
+          "radius": 0.5
+        },
+        {
+          "distance": 0.17826217099173647,
+          "radius": 0.9
+        },
+        {
+          "distance": 0.017155589649247866,
+          "radius": 0.99
+        },
+        {
+          "distance": 0.00017071921389193243,
+          "radius": 0.9999
+        }
+      ],
+      "cycle_sum": [
+        3.3306690738754696e-16,
+        1.1102230246251565e-15
+      ],
+      "max_partial_norm": 2.6131259297527527,
+      "mean_partial_sums": [
+        0.5000000000000002,
+        1.2071067811865477
+      ],
+      "period": 8,
+      "regularized": [
+        0.5000000000000002,
+        1.2071067811865475
+      ]
+    }
+  },
+  "max_residual": 3.8783781355302656e-14,
+  "normalized_at_64": 2.4142135619756275,
+  "normalized_limit": 2.414213562373095,
+  "positive_pole_in_damping_radius": 0.7071067811865475,
+  "through_n": 64
+}
