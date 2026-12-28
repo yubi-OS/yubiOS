@@ -1,0 +1,588 @@
+[
+  {
+    "id": "st01",
+    "type": "single",
+    "family": "unrelated",
+    "text": "The depot never opened, but Aria sent Ravi the 4 maps.",
+    "facts": [
+      {
+        "actor": "Aria",
+        "recipient": "Ravi",
+        "verb": "send",
+        "count": 4,
+        "item": "maps",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "st02",
+    "type": "single",
+    "family": "unrelated",
+    "text": "The depot eventually opened, and Aria sent Ravi the 4 maps.",
+    "facts": [
+      {
+        "actor": "Aria",
+        "recipient": "Ravi",
+        "verb": "send",
+        "count": 4,
+        "item": "maps",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "st03",
+    "type": "single",
+    "family": "unrelated",
+    "text": "The depot never opened, and Aria did not send Ravi the 4 maps.",
+    "facts": [
+      {
+        "actor": "Aria",
+        "recipient": "Ravi",
+        "verb": "send",
+        "count": 4,
+        "item": "maps",
+        "negative": true
+      }
+    ]
+  },
+  {
+    "id": "st04",
+    "type": "single",
+    "family": "unrelated",
+    "text": "The depot eventually opened, but Aria did not send Ravi the 4 maps.",
+    "facts": [
+      {
+        "actor": "Aria",
+        "recipient": "Ravi",
+        "verb": "send",
+        "count": 4,
+        "item": "maps",
+        "negative": true
+      }
+    ]
+  },
+  {
+    "id": "st05",
+    "type": "single",
+    "family": "parenthetical",
+    "text": "June, who had never run a library, lent Hugo 3 books.",
+    "facts": [
+      {
+        "actor": "June",
+        "recipient": "Hugo",
+        "verb": "lend",
+        "count": 3,
+        "item": "books",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "st06",
+    "type": "single",
+    "family": "parenthetical",
+    "text": "June, who had run a library, never lent Hugo the 3 books.",
+    "facts": [
+      {
+        "actor": "June",
+        "recipient": "Hugo",
+        "verb": "lend",
+        "count": 3,
+        "item": "books",
+        "negative": true
+      }
+    ]
+  },
+  {
+    "id": "st07",
+    "type": "single",
+    "family": "parenthetical",
+    "text": "Hugo, who had never owned a library card, was lent 3 books by June.",
+    "facts": [
+      {
+        "actor": "June",
+        "recipient": "Hugo",
+        "verb": "lend",
+        "count": 3,
+        "item": "books",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "st08",
+    "type": "single",
+    "family": "parenthetical",
+    "text": "Hugo, who had a library card, was never lent the 3 books by June.",
+    "facts": [
+      {
+        "actor": "June",
+        "recipient": "Hugo",
+        "verb": "lend",
+        "count": 3,
+        "item": "books",
+        "negative": true
+      }
+    ]
+  },
+  {
+    "id": "st09",
+    "type": "single",
+    "family": "speaker",
+    "text": "For the record, I confirm that Cleo sold Esme the 2 tickets.",
+    "facts": [
+      {
+        "actor": "Cleo",
+        "recipient": "Esme",
+        "verb": "sell",
+        "count": 2,
+        "item": "tickets",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "st10",
+    "type": "single",
+    "family": "speaker",
+    "text": "For the record, I deny that Cleo sold Esme the 2 tickets.",
+    "facts": [
+      {
+        "actor": "Cleo",
+        "recipient": "Esme",
+        "verb": "sell",
+        "count": 2,
+        "item": "tickets",
+        "negative": true
+      }
+    ]
+  },
+  {
+    "id": "st11",
+    "type": "empty",
+    "family": "speaker",
+    "text": "For the record, I cannot confirm that Cleo sold Esme the 2 tickets.",
+    "facts": []
+  },
+  {
+    "id": "st12",
+    "type": "empty",
+    "family": "speaker",
+    "text": "For the record, I cannot confirm that Cleo did not sell Esme the 2 tickets.",
+    "facts": []
+  },
+  {
+    "id": "st13",
+    "type": "empty",
+    "family": "nested",
+    "text": "All I know is that the usher said a witness claimed that Milo gave Priya 5 keys.",
+    "facts": []
+  },
+  {
+    "id": "st14",
+    "type": "empty",
+    "family": "nested",
+    "text": "All I know is that the usher said a witness claimed that Milo never gave Priya the 5 keys.",
+    "facts": []
+  },
+  {
+    "id": "st15",
+    "type": "single",
+    "family": "nested",
+    "text": "Whatever the usher said a witness claimed, I can confirm that Milo gave Priya 5 keys.",
+    "facts": [
+      {
+        "actor": "Milo",
+        "recipient": "Priya",
+        "verb": "give",
+        "count": 5,
+        "item": "keys",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "st16",
+    "type": "single",
+    "family": "nested",
+    "text": "Whatever the usher said a witness claimed, I can confirm that Milo never gave Priya the 5 keys.",
+    "facts": [
+      {
+        "actor": "Milo",
+        "recipient": "Priya",
+        "verb": "give",
+        "count": 5,
+        "item": "keys",
+        "negative": true
+      }
+    ]
+  },
+  {
+    "id": "st17",
+    "type": "single",
+    "family": "attribution",
+    "text": "A visitor claims that Kai never mailed Omar the 8 photos. I saw Omar show Kai the 6 letters.",
+    "facts": [
+      {
+        "actor": "Omar",
+        "recipient": "Kai",
+        "verb": "show",
+        "count": 6,
+        "item": "letters",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "st18",
+    "type": "single",
+    "family": "attribution",
+    "text": "A visitor claims that Kai mailed Omar 8 photos. I know for a fact that Omar did not show Kai the 6 letters.",
+    "facts": [
+      {
+        "actor": "Omar",
+        "recipient": "Kai",
+        "verb": "show",
+        "count": 6,
+        "item": "letters",
+        "negative": true
+      }
+    ]
+  },
+  {
+    "id": "st19",
+    "type": "single",
+    "family": "attribution",
+    "text": "Kai mailed Omar 8 photos. The suggestion that Omar never showed Kai the 6 letters is unverified.",
+    "facts": [
+      {
+        "actor": "Kai",
+        "recipient": "Omar",
+        "verb": "mail",
+        "count": 8,
+        "item": "photos",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "st20",
+    "type": "single",
+    "family": "attribution",
+    "text": "Kai did not mail Omar the 8 photos. The suggestion that Omar showed Kai 6 letters is unverified.",
+    "facts": [
+      {
+        "actor": "Kai",
+        "recipient": "Omar",
+        "verb": "mail",
+        "count": 8,
+        "item": "photos",
+        "negative": true
+      }
+    ]
+  },
+  {
+    "id": "st21",
+    "type": "single",
+    "family": "reference",
+    "text": "My sister Tess wrote to my brother David. She mailed him the 7 stamps.",
+    "facts": [
+      {
+        "actor": "Tess",
+        "recipient": "David",
+        "verb": "mail",
+        "count": 7,
+        "item": "stamps",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "st22",
+    "type": "single",
+    "family": "reference",
+    "text": "My sister Tess wrote to my brother David. He never mailed her the 7 stamps.",
+    "facts": [
+      {
+        "actor": "David",
+        "recipient": "Tess",
+        "verb": "mail",
+        "count": 7,
+        "item": "stamps",
+        "negative": true
+      }
+    ]
+  },
+  {
+    "id": "st23",
+    "type": "single",
+    "family": "reference",
+    "text": "The two applicants were Tess and David, in that order. The former did not mail the latter the 7 stamps.",
+    "facts": [
+      {
+        "actor": "Tess",
+        "recipient": "David",
+        "verb": "mail",
+        "count": 7,
+        "item": "stamps",
+        "negative": true
+      }
+    ]
+  },
+  {
+    "id": "st24",
+    "type": "single",
+    "family": "reference",
+    "text": "The two applicants were Tess and David, in that order. The latter mailed the former the 7 stamps.",
+    "facts": [
+      {
+        "actor": "David",
+        "recipient": "Tess",
+        "verb": "mail",
+        "count": 7,
+        "item": "stamps",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "st25",
+    "type": "dual",
+    "family": "coordination",
+    "text": "Nora sold Zane 9 cards but did not give Luca the 4 posters.",
+    "facts": [
+      {
+        "actor": "Nora",
+        "recipient": "Zane",
+        "verb": "sell",
+        "count": 9,
+        "item": "cards",
+        "negative": false
+      },
+      {
+        "actor": "Nora",
+        "recipient": "Luca",
+        "verb": "give",
+        "count": 4,
+        "item": "posters",
+        "negative": true
+      }
+    ]
+  },
+  {
+    "id": "st26",
+    "type": "dual",
+    "family": "coordination",
+    "text": "Nora did not sell Zane the 9 cards but did give Luca 4 posters.",
+    "facts": [
+      {
+        "actor": "Nora",
+        "recipient": "Zane",
+        "verb": "sell",
+        "count": 9,
+        "item": "cards",
+        "negative": true
+      },
+      {
+        "actor": "Nora",
+        "recipient": "Luca",
+        "verb": "give",
+        "count": 4,
+        "item": "posters",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "st27",
+    "type": "dual",
+    "family": "coordination",
+    "text": "Nora sold Zane 9 cards, but Luca did not give Nora the 4 posters.",
+    "facts": [
+      {
+        "actor": "Nora",
+        "recipient": "Zane",
+        "verb": "sell",
+        "count": 9,
+        "item": "cards",
+        "negative": false
+      },
+      {
+        "actor": "Luca",
+        "recipient": "Nora",
+        "verb": "give",
+        "count": 4,
+        "item": "posters",
+        "negative": true
+      }
+    ]
+  },
+  {
+    "id": "st28",
+    "type": "dual",
+    "family": "coordination",
+    "text": "Nora did not sell Zane the 9 cards, but Luca gave Nora 4 posters.",
+    "facts": [
+      {
+        "actor": "Nora",
+        "recipient": "Zane",
+        "verb": "sell",
+        "count": 9,
+        "item": "cards",
+        "negative": true
+      },
+      {
+        "actor": "Luca",
+        "recipient": "Nora",
+        "verb": "give",
+        "count": 4,
+        "item": "posters",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "st29",
+    "type": "single",
+    "family": "focus",
+    "text": "It was Iris who showed Aria the 10 coins at the fair.",
+    "facts": [
+      {
+        "actor": "Iris",
+        "recipient": "Aria",
+        "verb": "show",
+        "count": 10,
+        "item": "coins",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "st30",
+    "type": "single",
+    "family": "focus",
+    "text": "It was Iris to whom Aria showed the 10 coins at the fair.",
+    "facts": [
+      {
+        "actor": "Aria",
+        "recipient": "Iris",
+        "verb": "show",
+        "count": 10,
+        "item": "coins",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "st31",
+    "type": "single",
+    "family": "focus",
+    "text": "Iris was the only collector to whom Aria did not show the 10 coins.",
+    "facts": [
+      {
+        "actor": "Aria",
+        "recipient": "Iris",
+        "verb": "show",
+        "count": 10,
+        "item": "coins",
+        "negative": true
+      }
+    ]
+  },
+  {
+    "id": "st32",
+    "type": "single",
+    "family": "focus",
+    "text": "Iris was the only collector who did not show Aria the 10 coins.",
+    "facts": [
+      {
+        "actor": "Iris",
+        "recipient": "Aria",
+        "verb": "show",
+        "count": 10,
+        "item": "coins",
+        "negative": true
+      }
+    ]
+  },
+  {
+    "id": "st33",
+    "type": "empty",
+    "family": "condition",
+    "text": "If David sent Hugo the 11 letters, the clerk will have to explain the missing receipt.",
+    "facts": []
+  },
+  {
+    "id": "st34",
+    "type": "empty",
+    "family": "condition",
+    "text": "If David did not send Hugo the 11 letters, the clerk will have to explain the extra receipt.",
+    "facts": []
+  },
+  {
+    "id": "st35",
+    "type": "single",
+    "family": "condition",
+    "text": "David sent Hugo the 11 letters, even if the clerk has no receipt.",
+    "facts": [
+      {
+        "actor": "David",
+        "recipient": "Hugo",
+        "verb": "send",
+        "count": 11,
+        "item": "letters",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "st36",
+    "type": "single",
+    "family": "condition",
+    "text": "David did not send Hugo the 11 letters, even if the clerk has a receipt.",
+    "facts": [
+      {
+        "actor": "David",
+        "recipient": "Hugo",
+        "verb": "send",
+        "count": 11,
+        "item": "letters",
+        "negative": true
+      }
+    ]
+  },
+  {
+    "id": "st37",
+    "type": "ambiguous",
+    "family": "modifier",
+    "text": "Priya did not give the 3 keys directly to Luca.",
+    "facts": [],
+    "ambiguity": "A denial of direct delivery allows an indirect transfer."
+  },
+  {
+    "id": "st38",
+    "type": "ambiguous",
+    "family": "modifier",
+    "text": "On Monday Priya did not give the 3 keys to Luca.",
+    "facts": [],
+    "ambiguity": "The denial may concern the day alone."
+  },
+  {
+    "id": "st39",
+    "type": "ambiguous",
+    "family": "modifier",
+    "text": "Priya did not personally give Luca the 3 keys.",
+    "facts": [],
+    "ambiguity": "The denial may concern personal involvement rather than a transfer by proxy."
+  },
+  {
+    "id": "st40",
+    "type": "ambiguous",
+    "family": "modifier",
+    "text": "Priya did not give Luca the 3 keys without a receipt.",
+    "facts": [],
+    "ambiguity": "A transfer with a receipt is compatible with this wording."
+  }
+]

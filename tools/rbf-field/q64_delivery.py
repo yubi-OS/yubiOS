@@ -19,7 +19,7 @@ from q64_run import ARMS, chart, frozen, inputs
 from q64_score import groups, record
 
 
-def stages(rows, data, bank, options):
+def stages(rows, data, bank, options, *, group_fn=groups):
     """The chart observer sees a proposed dyad, never the correct role or verb."""
     parts = defaultdict(list)
     out = {}
@@ -48,7 +48,7 @@ def stages(rows, data, bank, options):
         for t, s in zip(texts, scores, strict=True):
             out[digest(t)] = [pair[int(v < 0)] for v in s]
     counts = {}
-    for name, rs in groups(rows):
+    for name, rs in group_fn(rows):
         if any(len(r["facts"]) != 1 for r in rs):
             continue
         hits = Counter()
