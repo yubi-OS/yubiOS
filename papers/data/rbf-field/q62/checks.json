@@ -1,0 +1,92 @@
+{
+  "tested_revision": "0d84001ab2f7a17b704234a6db943e2ddf94b2c6",
+  "scope": "Targeted Python checks for Q58 through Q62 and SSM, numerical replay and offline document rendering. Excludes full repository CI and the live GitHub preview.",
+  "environment": {
+    "python": "3.12.16",
+    "torch": "2.10.0+cpu",
+    "numpy": "2.3.5",
+    "threads": 1
+  },
+  "pytest": {
+    "files": [
+      "tools/rbf-field/test_q58_ledger.py",
+      "tools/rbf-field/test_q59_fusion.py",
+      "tools/rbf-field/test_q59_joint.py",
+      "tools/rbf-field/test_q59d_reader.py",
+      "tools/rbf-field/test_q59m_geometry.py",
+      "tools/rbf-field/test_q59m_verify.py",
+      "tools/rbf-field/test_q60_ablate.py",
+      "tools/rbf-field/test_q60_context.py",
+      "tools/rbf-field/test_q60_crop.py",
+      "tools/rbf-field/test_q60_dual.py",
+      "tools/rbf-field/test_q60_geometry.py",
+      "tools/rbf-field/test_q60_head.py",
+      "tools/rbf-field/test_q60_matched.py",
+      "tools/rbf-field/test_q60_mix.py",
+      "tools/rbf-field/test_q60_panel.py",
+      "tools/rbf-field/test_q60_replica.py",
+      "tools/rbf-field/test_q60_verify.py",
+      "tools/rbf-field/test_q60d_reader.py",
+      "tools/rbf-field/test_q60v_audit.py",
+      "tools/rbf-field/test_q60v_fit.py",
+      "tools/rbf-field/test_q60v_score.py",
+      "tools/rbf-field/test_q60v_source.py",
+      "tools/rbf-field/test_q60v_split.py",
+      "tools/rbf-field/test_q61_boundary.py",
+      "tools/rbf-field/test_q61_challenge.py",
+      "tools/rbf-field/test_q61_diagnostics.py",
+      "tools/rbf-field/test_q61_events.py",
+      "tools/rbf-field/test_q61_score.py",
+      "tools/rbf-field/test_q61_slots.py",
+      "tools/rbf-field/test_q62_context.py",
+      "tools/rbf-field/test_q62_recount.py",
+      "tools/rbf-field/test_q62_workflow.py",
+      "tools/rbf-field/test_q62b_recount.py",
+      "tools/rbf-field/test_q62b_workflow.py",
+      "tools/rbf-field/test_ssm.py",
+      "tools/rbf-field/test_ssm_cli.py",
+      "tools/rbf-field/test_ssm_codec.py"
+    ],
+    "passed": 218,
+    "subtests_passed": 60,
+    "failed": 0
+  },
+  "replay": {
+    "public": "passed",
+    "private": "passed",
+    "package": "ssm-q62-inputs.zip",
+    "sha256": "cf96f968c84d645e54ae4974a9cdcaa60f550187083e4a8fd6354170b312c42e",
+    "entries_checked": 139,
+    "primary_inputs": 3168,
+    "primary_runtime": {
+      "whole": 3072,
+      "reports": 672,
+      "mentions": 1184,
+      "verified": 0
+    },
+    "placement_inputs": 2560,
+    "modifier_inputs": 2560,
+    "cli_examples": {
+      "q62": {
+        "caption": "Aria lent 4 stamps to Zane.",
+        "verified": false
+      },
+      "q62b": {
+        "caption": "Aria lent 4 stamps to Zane.",
+        "verified": false
+      },
+      "scoped": {
+        "identity": "unknown",
+        "asserted": 2,
+        "verified": false
+      },
+      "scoped-local": {
+        "identity": "distinct",
+        "asserted": 2,
+        "verified": false
+      }
+    }
+  },
+  "ruff": "Check and format passed for 23 Python files including ssm.py and the catalogue builder",
+  "equations": "equations.json"
+}
