@@ -1,0 +1,32 @@
+Q59 pilot verification
+Source revision ee68838a60f87840b0b0fc483de45314b4d5d99c
+Python 3.12.16 / NumPy 2.3.5 / PyTorch 2.10.0 CPU
+
+From the checkout root
+
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+t=tools/rbf-field
+export PYTHONPATH="$t"
+files=$(find "$t" -maxdepth 1 -type f \( -name 'test_turn*.py' -o -name 'test_powers*.py' -o -name 'test_nexus*.py' -o -name 'test_ssm*.py' -o -name 'test_q5[0-9]*.py' \) -printf '%f\n' | sort | sed 's/\.py$//')
+python -B -m unittest $files
+
+Ran 348 tests
+OK
+
+ruff check tools/rbf-field/{test_,}q59*.py
+ruff format --check tools/rbf-field/{test_,}q59*.py
+All 13 files passed.
+
+Full replay from the extracted ssm-q59-inputs.zip (see README.md)
+Reproduced all three vector panels, held-out captions, controls and returns.
+Checked results
+Checked bridge
+Checked joint
+Checked information
+
+The local GFM, MathJax 3.2.2 and Tectonic 0.17.0 checks covered 1,828 expressions.
+MATH.md 1,307 inline and 298 display
+DATAFLOW.md 222 inline and 1 display
+The prior 1,759 expressions are unchanged and in the same order.
+90 pages, 1,828 source links, zero TeX warnings. See equations.json.
+These checks do not exercise GitHub's live browser renderer.
