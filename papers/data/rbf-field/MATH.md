@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q58
 
+[Q58 validation · Joint event assignments](#q58-validation) · [DATAFLOW](DATAFLOW.md#q58-validation) · [Independent reference](q58v/worlds.json) · [Grouped reports](q58v/partitions.json)
+
 [Q58 · Joint bindings and premise verification](#q58) · [DATAFLOW](DATAFLOW.md#q58) · [Results and replay](q58/README.md) · [Source tests](q58/challenge.json)
 
 [Q57 · Signed gain and scoped inference](#q57) · [DATAFLOW](DATAFLOW.md#q57) · [Results and replay](q57/README.md) · [Source tests](q57/ledger.json)
@@ -3674,3 +3676,80 @@ For each question let $`z = 1`$ for a correct answer and zero for a wrong answer
 | False exclusions on possible claims, trust → checked list | 11 → 0 of 240 | 9 → 0 of 240 |
 
 The [earlier-data exclusion check](q58/history.json) retains 344 and 358 correct among 346 and 360 questions. On the full panels the verified list coverage is 382/384 in each wave with zero observed error among delivered answers. The repeated templates, closed two-site domain, complete source index and explicit occurrence language limit generalization. There is no basis here for treating a high embedding similarity or a verified caption as a general event identifier.
+
+<a id="q58-validation"></a>
+
+## Q58 validation · What information disappears in pairwise event labels?
+
+[Data flow](DATAFLOW.md#q58-validation) · [Protocol](q58v/PLAN.md) · [Truth tables](q58v/worlds.json) · [Partitions](q58v/partitions.json) · [Exploratory checks](q58v/followup.json)
+
+### Keep the alternatives together
+
+Suppose North and South each recorded a shipment on Wednesday morning, with at most one shipment at each office. A third report gives the same participants, action, item and exact positive total but omits the office. The third report could match either of the first two. It **must** match one of them. The two statements “possibly North” and “possibly South” alone do not express that requirement.
+
+Let $`\mathcal P`$ be the set of feasible partitions of the positive mentions into occurrences. Write $`i\sim_\pi j`$ when two mentions occupy the same block of partition $`\pi`$. The pairwise projection and the set obtained by imposing all of its constraints are
+
+```math
+\begin{gathered}
+R_{ij}=\{\mathbf{1}[i\sim_\pi j]\mid\pi\in\mathcal P\},\\
+\widehat{\mathcal P}=
+\{\pi\mid \mathbf{1}[i\sim_\pi j]\in R_{ij}
+\text{ for every } i < j\},\\
+\mathcal P\subseteq\widehat{\mathcal P}.
+\end{gathered}
+```
+
+The second line ranges over actual set partitions, so transitivity is already enforced. In the example the joint alternatives are $`\{1,3\},\{2\}`$ or $`\{1\},\{2,3\}`$. The reconstruction also admits three separate events. With two unspecified copies, four joint assignments become ten pair-compatible groupings.
+
+In the [closed-slot test](q58v/PARTITIONS.md), each of $`k`$ occupied slots has a named positive report and an applicable one-occurrence bound. All reports have the same directed positive total. Each extra mention $`j`$ can choose from a set $`A_j`$ of occupied slots independently, so $`|\mathcal P|=\prod_j |A_j|`$. The existing reports already require $`k`$ separate events. Imposing at most $`k`$ groups therefore forces every extra report to join an allowed existing group. This explains why a simple count bound sufficed here.
+
+| Representation on six designs with eight realizations each | Exact sets / 48 | Alternatives summed over blocks | Extra | Missed |
+| --- | ---: | ---: | ---: | ---: |
+| Q58 joint certificate | 48 | 248 | 0 | 0 |
+| Perfect pair labels with transitivity | 8 | 440 | 192 | 0 |
+| Perfect pairs plus the known slot bound | 48 | 248 | 0 | 0 |
+
+All 440 binary judgments and 288 directional judgments were correct. The 192 extra alternatives are groupings permitted by the projection. They are not 192 mistakes by the Q58 reader. Here counts refer to events **represented by the mentions**. They do not count unrelated, unseen events.
+
+### What if no report fixes an office and shift?
+
+An [exploratory counterexample](q58v/FOLLOWUP.md) uses four equal positive reports and three licensed slots. M means morning at either office. N means North on either shift. The intersection is North in the morning. All six pairs are ambiguous in both designs. Both have a tight maximum of three represented events.
+
+| Report scopes | Pair labels alone | Add the maximum of three | Jointly feasible |
+| --- | ---: | ---: | ---: |
+| M, M, M, N | 15 | 14 | 11 |
+| M, M, N, N | 15 | 14 | 12 |
+
+In the first design the three M reports cannot occupy three different morning offices. In the second, two separate groups each containing an M and an N would both need North in the morning. Its occurrence limit forbids that. **The same pair labels and the same tight count bound can correspond to different feasible sets.**
+
+For these equal totals with every possible slot licensed, a proposed partition is feasible exactly when its groups can occupy distinct compatible slots. If $`K_i`$ is the scope set of mention $`i`$, each group $`G`$ has choices
+
+```math
+C_G=\bigcap_{i\in G}K_i,\qquad
+s_G\in C_G,\qquad s_G\ne s_H\ \text{for }G\ne H.
+```
+
+Necessity follows from the common scope and its one-occurrence limit. For sufficiency, realize one transfer of the stated amount in each assigned slot. This construction assumes no other facts constrain those slots. Both the assignment check and the original Q58 certificate recovered the feasible sets across the two patterns. The reader passed all 16 surface realizations. Denials, heterogeneous totals and unlicensed windows require the more general count reasoning.
+
+### What evidence is needed to prove sameness?
+
+The independent [reference](../../../tools/rbf-field/q58v_worlds.py) enumerates four classes of totals for each of eight directed coordinates. Zero, one, the block’s larger count and another positive value suffice for the literals used here. This gives $`4^8=65{,}536`$ world classes. Each report needs a compatible reading in the **same** world. This enumeration is independent of the reader’s search over report bindings. Five fully unspecified reports instead cost the reader $`4^5=1{,}024`$ bindings before pruning.
+
+For the 144 masked pairs forced to be the same, keep the pair and all occurrence limits fixed. Let $`F`$ be the available fact reports and $`R_{ij}(S)`$ the identity alternatives under a subset. Define the hindsight minimum
+
+```math
+h_{ij}=\min_{S\subseteq F\setminus\{i,j\}}
+\{|S|\mid R_{ij}(S\cup\{i,j\})=\{1\}\}.
+```
+
+| Additional fact reports | 0 | 1 | 2 | 3 |
+| --- | ---: | ---: | ---: | ---: |
+| Masked shared pairs | 24 | 0 | 24 | 96 |
+
+The reader agreed with the independent reference in all 1,584 subset checks. The minimum is conditional on the rules being available and on knowing which subset to select. It measures required context, not the cost of discovering it. A separate sensitivity check would resolve 48 more ambiguous pair observations if every occurrence must carry a positive integer quantity. Under that stronger interpretation a total of one forces a single occurrence. The primary score retains the original explicit-limit convention.
+
+### Matched replication and interpretation
+
+On the [fresh vector panels](q58v/results.json) the checked list repaired 44 and 18 trusted-winner errors with zero harms. The paired changes were +11.46 and +4.69 percentage points. Resampling the 24 pools within each wave 10,000 times gave descriptive 95% intervals of +7.03 to +16.15 and +2.34 to +7.29 points. The comparison uses the same observed scopes and includes deferrals. All correct captions were available somewhere in the lists. The original single missing fact per wave, which cost two answers, did not recur.
+
+Changing only an occurrence rule leaves the vector system’s input unchanged. For two otherwise identical inputs with different required labels, a fixed single-label function of that input can get at most one of the two right. That bound applies to an equally weighted pair of incompatible targets. It does not give a chance rate for the full panel. The [paired interventions](DATAFLOW.md#q58-validation) show exactly which missing premise changes the answer.

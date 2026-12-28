@@ -1,0 +1,45 @@
+Q58 independent validation on Linux x86-64
+Python 3.12.16, PyTorch 2.10.0+cpu, SciPy 1.17.0, NumPy 2.3.5
+Single-thread BLAS and CPU inference. PYTHONPATH includes tools/rbf-field.
+All grounded judgments use the unchanged reader from 6953219c.
+
+Protocol checkpoints on PR 342
+cdc88ab6  Inputs, independent count and partition references
+3720ec72  Source outcomes and immutable candidate inventory
+aae9d478  Blind choices, post-lock return inventory and scoring code
+7d3caa57  Fresh matched replication results
+6957ab1d  Post-replication diagnostic protocol
+af05915c  Subset and assignment checks
+
+python -m unittest discover -s tools/rbf-field -p 'test_q5[2-8]*.py'
+Ran 178 tests in 11.979s
+OK
+
+Ruff check and format --check passed on all 11 validation scripts and tests.
+Separate python -S runs of q58v_worlds.py and q58v_partitions.py reproduced
+the two source reports byte-for-byte without third-party dependencies.
+
+Offline replay from a new extraction of ssm-q58-validation-replay.zip
+SHA-256 102b6c354a930ae4d819c180bc51cd377ddaed14c3ff357c21db0ce71b3a0eae
+All 56 archived inputs and traces passed SHA256SUMS.
+Matched worlds.json
+Matched partitions.json
+Matched design.json
+Matched lists.json
+Matched rank.json
+Matched seal.json
+Matched reread-plan.json
+Matched crossed-probes.json
+Matched matched-probes.json
+Matched results.json
+Matched followup.json
+All validation artifacts matched.
+All nine saved inputs and traces matched the regenerated copies byte-for-byte.
+
+python tools/rbf-field/q56_math_check.py with cmarkgfm 2025.10.22 and MathJax 3.2.2
+MATH.md passed GFM and MathJax for 1111 inline and 245 display expressions (1356 total)
+DATAFLOW.md passed GFM and MathJax for 222 inline and 1 display expressions (223 total)
+Local Chromium rendered all 1,356 expressions in the unified MATH.md at
+1050px light and 375px dark with zero formula errors or images. The same
+31 earlier displays needed horizontal scrolling at 375px. These local
+results do not establish that every GitHub preview will finish rendering.

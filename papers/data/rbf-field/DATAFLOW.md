@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[Q58 validation · Ambiguous event identity](#q58-validation) · [MATH](MATH.md#q58-validation) · [Results and replay](q58v/README.md) · [Fresh panels](q58v/results.json)
+
 [Q58 · Ambiguous events and verified premises](#q58) · [MATH](MATH.md#q58) · [Results and replay](q58/README.md) · [Source tests](q58/challenge.json)
 
 [Q57 · Event identity and conditional exclusion](#q57) · [MATH](MATH.md#q57) · [Results and replay](q57/README.md) · [Source tests](q57/ledger.json)
@@ -2566,3 +2568,72 @@ Each denominator is 384. Across the [9,144 entries](q58/lists.json), 383/384 rep
 The [overlap audit](q58/history.json) found no identical report text in the reviewed Q55–Q57 inventory. Excluding whole cases with a repeated unordered pair, action, item and count left 344/346 and 358/360 correct with list verification. The other two judgments per wave deferred. This retrospective subset retains the original search neighbors.
 
 **Decision.** Keep Q56 as the default selector. Use Q58 as an opt-in verifier where controlled source sentences are available. Prefer direct source reasoning when that is the task. The next test should vary the number of reports per occurrence, mix quoted and incomplete accounts, and withhold source fields before indexing. Measure which evidence SSM must acquire to separate two same-time transfers without reading the whole record first.
+
+<a id="q58-validation"></a>
+
+## Q58 validation · When do several reports identify one event?
+
+**The verified reader replicated. The vector grouping error also replicated.** Searching the frozen candidate lists against the source gave **384/384** correct answers in each fresh wave, compared with 382/384 in each original wave. With all timing and copy notes requested, the vector system merged every same-site reciprocal pair, even when both decoded facts were correct in 40 of those 48 pairs.
+
+[Protocol](q58v/PLAN.md) · [Math](MATH.md#q58-validation) · [Code and replay](q58v/README.md) · [Paired results](q58v/results.json) · [Verification](q58v/tests.txt)
+
+### S0–S11 · Retrieval and identity have different denominators
+
+We froze the [inputs](q58v/design.json) before collecting embeddings. Each wave contained 24 shuffled pools of 16 reports. None of the 384 new transfer combinations repeated the unordered participants, verb, item and quantity together in the screened Q55–Q58 inventory or another case. Vocabulary and controlled grammar were familiar. The crossed wave changed voice within a pair. The matched wave kept it fixed and included 72 literal duplicate pairs. The transfer combinations and rule wording differed too, so the contrast cannot isolate voice.
+
+[Crossed probes](q58v/crossed-probes.json) · [Matched probes](q58v/matched-probes.json). Diagnostic fits used the original Q58 reference and calibration pools. No evaluation labels entered vector inference.
+
+| Probe | Crossed | Matched |
+| --- | ---: | ---: |
+| S2–S3 · Native top neighbor finds the partner when one exists | 48/48 | 48/48 |
+| S4–S5 · Sphere chart finds the partner | 33/48 | 44/48 |
+| S6–S7 · After the bit edit | 35/48 | 41/48 |
+| S8 · Mean hits under restricted permutation | 36.14 | 39.88 |
+| S9 · Occupied interaction cells | 3/32 | 3/32 |
+| S10 · Action centroid correct | 169/384 | 149/384 |
+| S11 · Calibrated lens, true links among paired mentions | 0/48 | 48/48 |
+| S11 · Calibrated lens, false links among determinate singletons | 0/192 | 74/192 |
+
+### S12–S13 · Verify the occurrence limit separately
+
+The [frozen Q57 grouping](q58v/results.json) linked none of the 24 true copies in either wave with bare vectors. Four window requests per pool produced 9 true and 4 false joins in the crossed wave, then 5 true and 7 false in the matched wave. Requesting all 16 windows returned 288 of 384 notes per wave. It joined all 24 copies **and all 24 genuine reciprocal pairs** in each wave. It also joined 24 denial pairs and 24 conflicting pairs per wave, excluded from determinate link accuracy. No different-site return pair was merged.
+
+The [follow-up](q58v/followup.json) checked each direction against the original fact. Of the 48 falsely merged reciprocal pairs, both full-window readings were correct in 19 crossed and 21 matched pairs. Improving actor selection alone cannot resolve these cases.
+
+| Same questions and source index | Crossed correct / deferred / wrong | Matched correct / deferred / wrong |
+| --- | ---: | ---: |
+| Trust the Q56 winner with the observed time and site | 340 / 0 / 44 | 366 / 0 / 18 |
+| Drop mismatched winners | 358 / 0 / 26 | 366 / 0 / 18 |
+| Require every winner to verify | 312 / 72 / 0 | 340 / 44 / 0 |
+| Search each frozen list for a verified match | **384 / 0 / 0** | **384 / 0 / 0** |
+| Read the source directly | 384 / 0 / 0 | 384 / 0 / 0 |
+| Allow four list citations per pool after indexing | 96 / 288 / 0 | 96 / 288 / 0 |
+
+The checked lists contained a correct candidate for every report. They recovered all 48 conflicts per wave and replayed all 768 answers. Trusting winners falsely excluded 16 and 2 of 240 possible claims, including 8 and 0 of 96 possible reverse claims. Checked lists made zero such exclusions. At four citations per pool the whole-group control also delivered 96 answers per wave. The index had already read the corpus.
+
+The original 191/192 relationship score counted denials and conflicts. The new score was 192/192 in each wave. Restricting to feasible positive pairs gave **144/144 per wave**. Of these, 24 had to be the same, 96 had to be distinct and 24 remained ambiguous. A correct ambiguity judgment does not recover a hidden event ID.
+
+**Hold the reports fixed.** We changed only the rule before indexing. With two identical positive totals at a named office, an actual occurrence limit made the reports refer to one transfer and excluded a return. Replacing the rule with a plan, a quote or silence left both questions open. For opposite positive reports, a real limit exposed a conflict. With the plan, quote or omitted rule, both positive claims were supported. The source and checked-list readers both got the reverse claim and relationship right under all four variants in all 96 cases. The vector system never saw the rule.
+
+### More than two reports · Which evidence settles an identity?
+
+A separate [truth-table experiment](q58v/WORLDS.md) used new names and objects, 17 patterns, 24 name pairs, and three to six fact reports per bundle. We hid site or shift information **before** indexing and recomputed the reference for the remaining evidence. Quoted statements, plans, denials and unrelated items appeared alongside the relevant facts.
+
+| [Indexed reader](q58v/worlds.json) | Correct | Deferred | Wrong |
+| --- | ---: | ---: | ---: |
+| Directed judgments, intact | 816/816 | 0 | 0 |
+| Directed judgments, masked | 768/816 | 48 | 0 |
+| Positive mention pairs, intact | 1,608/1,608 | 0 | 0 |
+| Positive mention pairs, masked | 1,368/1,608 | 240 | 0 |
+
+Hiding fields turned 456 of 600 formerly shared pairs and 168 of 624 formerly distinct pairs into ambiguous ones. **The evidence changed what could be known.** All deferrals came from five reports with four possible scopes each. Raising the binding budget from 256 to 1,024 on those cases recovered all 48 answers and 240 pair judgments. The default made zero false exclusions on 912 possible claims. Forcing North made 156 and applying a global mutex made 456.
+
+A missing record can still hide a conflict. Silently removing the applicable limit before indexing changed all 48 judgments in the intact collision cases from inconsistent to supported. Withholding a known required citation after indexing caused 48 deferrals. Verification depends on what entered the index.
+
+In the [exploratory minimum-evidence check](q58v/followup.json), 120 of the 144 masked pairs known to be identical needed other reports to establish that fact. The [joint grouping tests](q58v/partitions.json) also found that even perfect pairwise labels allowed impossible combinations. Keep feasible assignments until the downstream question is answered. [Worked examples and limits](MATH.md#q58-validation)
+
+### S14–S15 · Transport and decision
+
+The [6,264 frozen candidates](q58v/lists.json) used 5,004 different caption texts. The independent Q56 readings recovered 346 and 358 complete facts out of 384. Q57 recovered 349 and 362 at each request budget. [SSM1 and SSE1](q58v/rank.json) round-tripped all 696 distinct inputs and corresponding pairs. After [835 additional return keys](q58v/reread-plan.json), regeneration retained all 768 Q56 choices, including **64 incorrect facts**.
+
+Keep Q56 as the default selector and Q58 as an opt-in source verifier. Where the original controlled reports are available, direct reading achieved the same accuracy without candidate search. The next evidence test should charge for finding the other reports and the applicable rule before indexing. It should include a way to tell that evidence is missing.
