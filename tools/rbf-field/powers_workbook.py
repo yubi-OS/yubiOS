@@ -100,7 +100,7 @@ def phase_lift(rows):
     }
 
 
-def audit(path=BOOK):
+def sheets_from(path):
     with ZipFile(path) as z:
         rels = {
             r.get("Id"): r.get("Target").lstrip("/")
@@ -115,6 +115,11 @@ def audit(path=BOOK):
             sheets[name] = sheet(z, name, rels[ref])
     if list(sheets) != [f"Set {j}" for j in range(1, 8)]:
         raise ValueError("unexpected worksheet inventory")
+    return sheets
+
+
+def audit(path=BOOK):
+    sheets = sheets_from(path)
     result = {}
     exceptions = []
     data = {}

@@ -6,6 +6,7 @@ from pathlib import Path
 
 import numpy as np
 import powers_series
+import powers_stress
 from nexus_field import load, read
 from powers_panel import check
 from powers_read import BOTH, ORIGINAL, readout, score
@@ -14,6 +15,16 @@ ROOT = Path(__file__).resolve().parents[2] / "papers/data/rbf-field/powers"
 
 
 class Powers(unittest.TestCase):
+    def test_workbook_prior_scaling(self):
+        # Identical sources and keys give a known 8 versus 1 result at all steps.
+        g = np.ones((3, 16, 16))
+        for ratio in (1, 2**1.5, 4, 8, 12, 24):
+            m = powers_stress.run(g, 1, ratio)
+            np.testing.assert_allclose(m, ratio / (8 + ratio), atol=1e-13, rtol=0)
+            np.testing.assert_allclose(
+                m, powers_stress.run(g, 3, 3 * ratio), atol=1e-13, rtol=0
+            )
+
     def test_geometric(self):
         data = powers_series.report()
         self.assertAlmostEqual(data["normalized_limit"], 1 + math.sqrt(2))
