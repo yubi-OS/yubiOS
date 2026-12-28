@@ -1,0 +1,39 @@
+SSM Q59 full implementation on PR 342
+Source and document revision 135dc5e0ca99e322e9e72bccf080d50adfc87e59
+Python 3.12.16, NumPy 2.3.5, PyTorch 2.10.0+cpu
+PYTHONPATH includes tools/rbf-field. OMP_NUM_THREADS, MKL_NUM_THREADS and OPENBLAS_NUM_THREADS set to one.
+Tests include Q50 through Q59, SSM, Nexus, Powers and Turn.
+
+t=tools/rbf-field
+files=$(find "$t" -maxdepth 1 -type f \( -name 'test_turn*.py' -o -name 'test_powers*.py' -o -name 'test_nexus*.py' -o -name 'test_ssm*.py' -o -name 'test_q5[0-9]*.py' \) -printf '%f\n' | sort | sed 's/\.py$//')
+python -B -m unittest $files
+Ran 386 tests in 27.624s
+OK
+
+ruff check tools/rbf-field/*59[mdp]*py tools/rbf-field/ssm.py
+All checks passed!
+22 files already formatted
+
+python -B tools/rbf-field/q59m_replay.py --private "$cache"
+Private archive extracted outside the repository. All entries in SHA256SUMS passed.
+Checked results
+Checked verify
+Checked prose/results
+Checked discovery/results
+Checked discovery/example-receipt
+Checked discovery/journal-lock
+Checked prose/citation-lock
+Reproduced first lists and projections
+Reproduced second lists and projections
+Reproduced challenge lists and projections
+Reproduced matched lists and projections
+Reproduced geometry
+Reproduced runtime
+Reproduced prose/transport
+Reproduced discovery/journal
+
+python -B tools/rbf-field/q56_math_check.py
+MATH.md passed GFM and MathJax for 1339 inline and 309 display expressions (1648 total)
+DATAFLOW.md passed GFM and MathJax for 222 inline and 1 display expressions (223 total)
+Tectonic 0.17.0 and MathJax 3.2.2 validated 1871 expressions and source links on 92 pages.
+No TeX warnings. Local checks do not establish GitHub client rendering.
