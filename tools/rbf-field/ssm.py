@@ -3,6 +3,7 @@
 Examples (use --help after a command for its arguments)
   python ssm.py constants
   python ssm.py transfer
+  python ssm.py pi-phi
   python ssm.py pack source.txt out.ssm --embedding source.f32
   python ssm.py unpack out.ssm recovered.txt recovered.f32
   python ssm.py decode source.f32 --weights .
@@ -295,6 +296,10 @@ CODEC = {
 
 def main(argv=None):
     args = sys.argv[1:] if argv is None else argv
+    if args and args[0] == "pi-phi":
+        import ssm_pi_phi
+
+        return ssm_pi_phi.main(args[1:])
     if args and args[0] == "transfer":
         import ssm_cross_study
 
@@ -342,6 +347,7 @@ def main(argv=None):
     modes = parser.add_subparsers(dest="mode", required=True)
     for name, help_text in {
         **CODEC,
+        "pi-phi": "Check the pi_phi information, geometry and signed transfer results",
         "transfer": "Replay the seven cross-grammar tests or read a registered journal",
         "constants": "Replay G1–G4 constraints, phase and information diagnostics",
         "read": "Classify one stored source pair offline",
