@@ -10,6 +10,7 @@ from q53_data import HERE, load
 from q55_data import batches
 from q55_freeze import digest
 from q62_reference import references
+from q63_diagnostics import examine
 from q63_identity import evaluate as identity
 from q63_panel import ROOT, prepare
 from q63_run import frozen, propose, refit, select
@@ -39,6 +40,7 @@ def public():
     compare("results", scores)
     compare("recount", counts)
     compare("order-results", order.evaluate())
+    compare("diagnostics", examine())
     compare("delivery", delivery.metrics(ROOT))
     print("Q63 public replay passed")
 
