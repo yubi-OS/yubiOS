@@ -30,7 +30,8 @@ It requires q60.npz and the original Q56 feedback keys.
 Use --selector q62 with q62.npz to expand event menus to thirteen captions.
 Use --selector q62b with q62.npz and q62-presence.npy for guarded verb fusion.
 Use --selector q63 with Q62b weights plus q63-background.npy for all six
-verbs. Events --scoped-q63 uses the same selector with source link cues.
+verbs. Use --selector q62b-wide for the wider Q62b control with that kit.
+Events --scoped-q63 uses the Q63 selector with source link cues.
 Use events to propose up to two transfers from source text. Each predicted
 span needs its carrier and feedback keys. The default uses Q56.
 Pass events --modifiers to try the separate adverb-augmented boundary fit.
@@ -127,6 +128,7 @@ def _selector(mode, weights):
         "q62",
         "q62b",
         "q63",
+        "q62b-wide",
     ):
         raise ValueError("unknown selector")
     if mode == "cosine":
@@ -136,10 +138,10 @@ def _selector(mode, weights):
         return None
     if not file.is_file():
         raise ValueError(f"Q56 requires {file}")
-    if mode == "q63":
+    if mode in ("q63", "q62b-wide"):
         from q63_predicate import Predicate
 
-        return Predicate(weights)
+        return Predicate(weights, "wide" if mode == "q62b-wide" else "q63")
     if mode == "q62b":
         from q62_fusion import Fusion
 
@@ -428,9 +430,10 @@ def main(argv=None):
                 "q62",
                 "q62b",
                 "q63",
+                "q62b-wide",
             ),
             default="auto",
-            help="Auto uses Q56 when installed. Joint60 uses q60.npz with the original keys. Projected adds five swap keys per unanchored event. Relative adds two more probes. Q62 and Q62b use thirteen event candidates. Q63 uses 29. Explicit selection requires --cache or --cloudflare.",
+            help="Auto uses Q56 when installed. Joint60 uses q60.npz with the original keys. Projected adds five swap keys per unanchored event. Relative adds two more probes. Q62 and Q62b use thirteen event candidates. Q63 and q62b-wide use 29 with the Q63 kit. Explicit selection requires --cache or --cloudflare.",
         )
         _source(
             sub,
@@ -543,7 +546,7 @@ def main(argv=None):
             from q62_events import Expanded
 
             generator = Expanded(generator)
-        if a.selector == "q63":
+        if a.selector in ("q63", "q62b-wide"):
             from q63_predicate import AllVerbs
 
             generator = AllVerbs(generator)
