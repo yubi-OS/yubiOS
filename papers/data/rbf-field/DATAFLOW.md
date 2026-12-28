@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[Nexus validation · Fresh reversal and reader tests](#nexus-validation) · [MATH](MATH.md#nexus-validation) · [Replay](nexus/README.md)
+
 [Q58 validation · Ambiguous event identity](#q58-validation) · [MATH](MATH.md#q58-validation) · [Results and replay](q58v/README.md) · [Fresh panels](q58v/results.json)
 
 [Q58 · Ambiguous events and verified premises](#q58) · [MATH](MATH.md#q58) · [Results and replay](q58/README.md) · [Source tests](q58/challenge.json)
@@ -2637,3 +2639,71 @@ In the [exploratory minimum-evidence check](q58v/followup.json), 120 of the 144 
 The [6,264 frozen candidates](q58v/lists.json) used 5,004 different caption texts. The independent Q56 readings recovered 346 and 358 complete facts out of 384. Q57 recovered 349 and 362 at each request budget. [SSM1 and SSE1](q58v/rank.json) round-tripped all 696 distinct inputs and corresponding pairs. After [835 additional return keys](q58v/reread-plan.json), regeneration retained all 768 Q56 choices, including **64 incorrect facts**.
 
 Keep Q56 as the default selector and Q58 as an opt-in source verifier. Where the original controlled reports are available, direct reading achieved the same accuracy without candidate search. The next evidence test should charge for finding the other reports and the applicable rule before indexing. It should include a way to tell that evidence is missing.
+
+<a id="nexus-validation"></a>
+
+## Nexus validation · Which changes preserve who acted?
+
+[Mathematics](MATH.md#nexus-validation) · [Frozen design](nexus/PLAN.md) · [Evidence and offline replay](nexus/README.md)
+
+**Changing the prior reversed every decision again. It took correct directions from 269 to 83 out of 352.** The original field favored the direction with eight captions under equal weight per caption. Equal total prior weight per direction made it favor the single reversed caption. The frozen Q56 selector, which uses a signed role score, got 314 directions right. The reversal measures sensitivity to how the generator represents alternatives. Keep Q56 as the selector and require verified premises for Q58 exclusion. Q59 remains on hold.
+
+### S0–S3 · What was fresh and what stayed fixed?
+
+The earlier Nexus review replayed Q56 validation. This replication used [96 new prose reports and 256 controlled grammar reports](nexus/panel.json). Each panel covers the same 64 unordered name pairs. Prose contains 32 role-swap pairs and 32 single reports. Grammar crosses active and passive voice with actor-first and recipient-first mention order for each of 64 facts. The [overlap check](nexus/panel-audit.json) found zero matches among 70,469 historical strings and 14,919 event signatures. A signature ignores direction and negation and includes the unordered people, verb, object and count. There are 128 fresh signatures. Names, vocabulary and model family recur. The 352 rows are dependent.
+
+Cloudflare BGE-M3 CLS supplied all 1,024 coordinates per input. The unchanged Q55b generator produced [3,168 proposals](nexus/lists.json) in 352 event lists. All lists recovered the two people. A correct complete frame was available in 95/96 and 240/256. Candidate feedback used 1,620 unique strings. A separate matched control needed 547 additional unique strings. The list inventory was sealed before requesting those vectors. The [blind reader](../../../tools/rbf-field/nexus_blind.py) recorded its [choices](nexus/rank.json) before the [truth join](nexus/rows.json). The controlled source test below uses a separate vocabulary and no vector answers.
+
+### S4–S11 · Direction, concentration and velocity
+
+**Direction.** Six original captions express the first fact. One changes the verb, one changes polarity and one swaps the participants. Only the swap reverses direction. A correct direction can still have a wrong count, verb, item or polarity. Each cell below gives the number of correct directions. The static read keeps the source fixed at final precision 128. The moving read updates the Q43 state while doubling precision from 1 through 128.
+
+| Candidate comparison | Static prose / 96 | Moving prose / 96 | Static grammar / 256 | Moving grammar / 256 |
+|---|---:|---:|---:|---:|
+| Eight to one, equal caption weights | 73 | 72 | 201 | 197 |
+| Eight to one, equal direction weights | 61 | 24 | 139 | 59 |
+| Six to one, verb and polarity fixed, equal direction weights | 68 | 24 | 150 | 59 |
+| One matched pair | 84 | 84 | 204 | 204 |
+| Six matched pairs with equal direction weights | 86 | 52 | 211 | 107 |
+
+Both [step schedules](nexus/field.json) gave **352/352** switches between the first two rows with no ties or exclusions, including the finer 28 updates. At initial precision, equal direction weights already favored the singleton in 94 prose and 252 grammar cases. Only six additional rows crossed during feedback. All six changed from right to wrong. Splitting one caption’s weight among eight identical copies preserved the one-pair trajectory. Giving both directions six real wordings removed the universal switch but moving the state reduced accuracy from 297 to 159 correct. At 28 steps the latter became 161. A matched candidate inventory and a useful update rule are separate requirements.
+
+**Concentration.** The Möbius lens used the fixed Q56 training mean as pole for both query and keys. The table reports mean resultant length of the eight keys sharing the first direction, followed by correct directions and whole facts. Each entry gives the prose result first and the grammar result second. The last two columns replace only the cosine term in the frozen selector, preserving its signed role contribution. The pair column compares the original caption and its literal swap.
+
+| Lens power | Resultant length | Pair correct | Selector direction | Selector whole fact |
+|---:|---:|---:|---:|---:|
+| 0.5 | 0.9926 / 0.9926 | 83 / 204 | 90 / 225 | 87 / 206 |
+| 1 | 0.9762 / 0.9761 | 84 / 204 | 90 / 224 | 87 / 205 |
+| 2 | 0.9522 / 0.9517 | 84 / 214 | 90 / 222 | 87 / 204 |
+| 4 | 0.9597 / 0.9589 | 85 / 221 | 90 / 222 | 88 / 204 |
+
+The planned power 2 lowered concentration on every list. The pair repaired 12 grammar errors and caused two, with no prose changes. Its paired grammar gain was 3.91 percentage points with a descriptive 95% block interval of 0.78 to 7.42 points. The full selector instead lost two grammar directions and one whole fact. Matching the original median squared chord scale restored the two directions but left the lost fact. Power 4 was less dispersed than power 2 yet gave a stronger pair result. Neither power beat Q56 on both panels. In an exploratory breakdown the power-2 pair gained 1, 3, 3 and 3 correct on actor-first active, recipient-first active, actor-first passive and recipient-first passive reports, respectively. It still got only 37/64 actor-first passives right versus Q56’s 53/64. Keep this comparison as a diagnostic.
+
+The original prior switch survived all four powers, both raw and scale-matched. Under equal direction weighting, power 2 raised the average winning role mass from 0.828 / 0.831 to 0.930 / 0.930. Matching scale brought it back to 0.828 / 0.832. Quartering native precision instead lowered the mass to 0.631 / 0.633 with the same 83 correct directions. Quadrupling it raised mass to 0.982 / 0.980, again with 83 correct. Under equal caption weighting the latter temperature control changed one grammar answer. A larger spatial spread can coexist with a more concentrated posterior.
+
+An [exploratory geometry control](nexus/controls.json) kept every source score and every score against the singleton fixed. Making the remaining components of the eight keys orthogonal decreased concentration in all 352 lists. Under equal caption weights this moved 45 decisions to the singleton, repairing 14 and harming 31. Prose stayed at 72 correct and grammar fell from 197 to 180. Aligning the components increased concentration on every list and restored the original counts. Under equal direction weights the singleton still won every time. These synthetic changes isolate interactions among keys. They do not correspond to newly observed sentences.
+
+**Velocity.** With equal direction weights the posterior mean vector grew in norm on all 2,464 native updates. The log odds moved away from the true actor on 504/672 prose and 1,379/1,792 grammar steps. Independent calculations in [native coordinates](nexus/direct.json) and [projected coordinates](nexus/projection.json) agreed with the compact field on terminal signs. The projected check covered 11,264 comparisons. Motion along an imposed precision schedule measures feedback sensitivity. An independent witness would require additional evidence.
+
+### S12–S13 · Reader dependence and logical feasibility
+
+**Dependence.** The first proposal, maximum return cosine and hard role decision share input and candidates. Q56 combines scores from this system, so it is the comparator. The [conditional error audit](nexus/agreement.json) grouped rows by actor bit and mention order, adding voice in the grammar panel. Both lower interval endpoints exceeded the prespecified threshold of one.
+
+| Panel | All three wrong | Expected under fitted independence | Variance ratio, 95% interval | Majority correct | Q56 correct |
+|---|---:|---:|---:|---:|---:|
+| Prose | 4 | 0.25 | 1.89 [1.53, 2.21] | 84/96 | 90/96 |
+| Grammar | 19 | 1.92 | 2.00 [1.68, 2.29] | 213/256 | 224/256 |
+
+**Decreasing agreement.** Replacing the first proposal with the matched-pair comparison improved majority accuracy to 89 and 216. Unanimity rose from 74 to 79 in prose and fell from 198 to 192 in grammar. Replacing cosine with the no-voice reader produced 86 and 215 correct with 75 and 206 unanimous decisions. Giving the first two readers one joint vote with the signed reader resolving ties reduced to the hard reader alone, scoring 91 and 223. None surpassed Q56 on both panels.
+
+As a negative control, with probability one half reverse a uniformly chosen vote. Expected unanimity dropped to 40.67 and 108.67 and expected majority accuracy fell to 82 and 209.67 correct. The control creates dissent without supplying information. Reviewing the 22 and 58 original disagreements would reach just 2/6 and 13/32 Q56 errors. Reviewing the smallest opposite-direction score gaps at equal budgets reached 4/6 and 15/32. These are ceilings on errors exposed. An audit confined to dissent misses shared errors.
+
+**Logical feasibility.** The [independent source panel](nexus/logic.json) varied 24 blocks, four occurrence-rule states and eight companion records. Q58 matched the independent 81-assignment reference on 1,536/1,536 directional judgments and 384/384 pair statuses. All certificates replayed. There were zero false exclusions in 1,080 possible cases. Withholding a required citation forced 768/768 deferrals. Allowing one binding where two were needed forced 96/96 deferrals.
+
+An asserted same-site reverse under a verified single-occurrence rule produced 24 conflicts. A reverse elsewhere described a separate event. With a planned, quoted or missing rule, both same-site directions could be supported as distinct events. A duplicate or paraphrase alone left occurrence identity ambiguous in 72 cases. The verified rule resolved the other 24 as the same event. Agreement and opposition each require scope and a premise check. These are controlled source results, separate from the embedding experiment.
+
+### S14–S15 · What came back?
+
+The SSM1 lossless route restored 352/352 original texts and float32 vectors exactly. Q56 recovered 90/96 and 224/256 directions, with 87 and 205 complete facts. Of the 60 fact misses, 17 were unavailable in the original lists and 43 were available but missed by selection. Returning each selected caption to the fixed list retained 352/352 indices. Regenerating from its embedding required [272 further unique keys](nexus/return-lock.json). The [second decode](nexus/delivery.json) reproduced 346 captions and all 352 selected frames, including **all 60 wrong facts**. No source verification was gained on this path.
+
+Preserve the original evidence, distinguish wordings from witnesses, and compare a moving field against the same static read. The clearest lens gain came from comparing a caption with its literal role swap. Test any proposed use of that signal against the signed selector on independently held-out constructions before changing runtime behavior.

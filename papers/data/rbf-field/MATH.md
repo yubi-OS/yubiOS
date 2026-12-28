@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q58
-If GitHub fails to render the math, **[open the 79-page equation PDF](SSM-Tectonic-recheck.pdf)**.\
+If GitHub fails to render the math, **[open the full equation PDF](SSM-Tectonic-recheck.pdf)**.\
+[Nexus validation · Five measurements](#nexus-validation) · [DATAFLOW](DATAFLOW.md#nexus-validation) · [Replay](nexus/README.md)
+
 [Q58 validation · Joint event assignments](#q58-validation) · [DATAFLOW](DATAFLOW.md#q58-validation) · [Independent reference](q58v/worlds.json) · [Grouped reports](q58v/partitions.json)
 
 [Q58 · Joint bindings and premise verification](#q58) · [DATAFLOW](DATAFLOW.md#q58) · [Results and replay](q58/README.md) · [Source tests](q58/challenge.json)
@@ -3752,3 +3754,154 @@ The reader agreed with the independent reference in all 1,584 subset checks. The
 On the [fresh vector panels](q58v/results.json) the checked list repaired 44 and 18 trusted-winner errors with zero harms. The paired changes were +11.46 and +4.69 percentage points. Resampling the 24 pools within each wave 10,000 times gave descriptive 95% intervals of +7.03 to +16.15 and +2.34 to +7.29 points. The comparison uses the same observed scopes and includes deferrals. All correct captions were available somewhere in the lists. The original single missing fact per wave, which cost two answers, did not recur.
 
 Changing only an occurrence rule leaves the vector system’s input unchanged. For two otherwise identical inputs with different required labels, a fixed single-label function of that input can get at most one of the two right. That bound applies to an equally weighted pair of incompatible targets. It does not give a chance rate for the full panel. The [paired interventions](DATAFLOW.md#q58-validation) show exactly which missing premise changes the answer.
+
+<a id="nexus-validation"></a>
+
+## Nexus validation · Direction, concentration, dependence, velocity and feasibility
+
+[Data flow and outcomes](DATAFLOW.md#nexus-validation) · [Frozen design](nexus/PLAN.md) · [Replay](nexus/README.md)
+
+This unnumbered check uses 352 fresh reports in the Q56 vocabulary and a separate Q58 source panel. Q59 remains on hold. The field is the deterministic Q43 update. The tests establish statements about these lists and schedules. They do not calibrate a forecasting model or supply an independent semantic witness.
+
+### Direction and the effect of a prior
+
+For unit caption keys $`u_i`$, let $`A`$ contain the first proposed orientation and $`B`$ its opposite. The first direction need not be correct. Start at the unit source $`y_1=x`$ and let $`s`$ denote precision. Write $`w_i`$ for normalized key weights, $`m`$ for their vector mean, $`p`$ for reverse mass and $`D`$ for reverse log odds.
+
+```math
+w_i(s)=\frac{\pi_i\exp(s\,u_i^\top y_s)}
+{\sum_j\pi_j\exp(s\,u_j^\top y_s)},\qquad
+m=\sum_i w_i u_i,\qquad
+p=\sum_{i\in B}w_i,\qquad D=\log\frac{p}{1-p}.
+```
+
+```math
+y_{s+h}=\frac{s\,y_s+h\,m}{s+h},
+\qquad z_i=s\,u_i^\top y_s,
+\qquad z_i'=z_i+h\,u_i^\top m.
+```
+
+The moving state stays unnormalized. The common squared-distance term cancels because all keys are unit. Equal caption priors set every weight before likelihood to the same value. Equal direction priors assign each member of group $`g`$ a prior of $`1/(2|g|)`$. At a **fixed** state and precision the prior change is exact.
+
+```math
+D_{\rm direction}-D_{\rm caption}=\log\frac{|A|}{|B|}.
+```
+
+With eight against one the offset is $`\log 8`$. After the first update the two states can differ. At precision 1 the two priors already disagreed on 346/352 reports. At precision 128 all 352 disagreed, on both seven doublings and 28 quarter-octaves, with a mass tie tolerance of $`10^{-10}`$. Equal caption weighting recovered 72/96 and 197/256 directions. Equal direction weighting recovered 24/96 and 59/256. The historical Nexus replay had 73 and 196 versus 23 and 60. The equal aggregate counts conceal changed panel results. These reversals compare two priors on the same observation. They are distinct from exchanging participants in the input.
+
+For one matched pair, equal prior and unit keys give a useful sign invariant.
+
+```math
+D'=D+h\left(p-\tfrac12\right)\|u_B-u_A\|^2 .
+```
+
+The change has the current sign or is zero. A positive step cannot reverse the preference. Splitting one key into identical copies whose masses sum to its old mass leaves all means and all later probabilities unchanged by induction. The [one-pair and split-copy trajectories](nexus/field.json) agreed. They yielded 84 and 204 correct. With six different phrasings against one, even with verb and polarity matched, all 352 selected the singleton under equal direction priors. Six phrasings on each side gave 86 and 211 correct at the fixed source and 52 and 107 after seven updates. The first list mixes surface diversity, role and other fact changes. A copy control alone cannot resolve all three.
+
+### Concentration, lens scale and pair ordering
+
+For group $`A`$ define the unweighted resultant length and dispersion by
+
+```math
+\rho_A=\left\|\frac{1}{|A|}\sum_{i\in A}u_i\right\|,
+\qquad 1-\rho_A^2=\frac{1}{2|A|^2}
+\sum_{i,j\in A}\|u_i-u_j\|^2 .
+```
+
+These depend on the key geometry. The posterior mean length $`\|m\|`$ and winning direction mass $`\max(p,1-p)`$ depend also on the query, priors and precision. Let $`e`$ be the normalized Q56 reference mean, $`H_i=e^\top u_i`$, and $`G`$ the Gram matrix including the source. Stereographic dilation by positive power $`a`$ acts on unit vectors by the chord identity
+
+```math
+c_i(a)=\frac{2a}{1+H_i+a^2(1-H_i)},\qquad
+1-G'_{ij}=c_i(a)c_j(a)(1-G_{ij}).
+```
+
+For a matched pair the source factor cancels from the comparison. The opposite wins exactly when
+
+```math
+c_B(a)(1-G_{xB}) < c_A(a)(1-G_{xA}).
+```
+
+This explains how a lens can change a pair preference even though a uniform positive temperature multiplier cannot. A power increase need not lower concentration monotonically. With poles fixed, the common scale control multiplies precision by the ratio of native to transformed median squared chord over the 36 original key pairs in each list. It uses the same ratio for every split of that list. For the selector only the cosine term is transformed and scaled. Its existing signed score contribution remains fixed.
+
+Power 2 lowered $`\rho_A`$ on every list. Mean dispersion rose from 0.0469 to 0.0932 on prose and from 0.0472 to 0.0941 on grammar. At the same time, the mean winning mass under direction weighting rose from 0.828 and 0.831 to about 0.930 on both. Scale matching removed nearly all of the mass increase. The full eight-to-one sign switch survived all powers. The pair gained ten grammar directions and zero prose directions. The signed selector lost two grammar directions at raw scale. [All powers and controls](nexus/controls.json)
+
+An exploratory control fixes both anchors. Project each key in $`A`$ onto the span of the source and the singleton, calling the projection $`v_i`$ and the residual length $`r_i`$. Replace only the within-group block by
+
+```math
+\widetilde G_{ij}=v_i^\top v_j+r_i r_j K_{ij},
+\qquad K=I\quad\text{or}\quad K=\mathbf 1\mathbf 1^\top .
+```
+
+Orthogonal or parallel unit residuals realize these two positive semidefinite choices in the complement. Unit norm and all source and singleton scores stay fixed. Orthogonal residuals lowered concentration on all 352 lists and made 45 equal-caption decisions cross to the singleton, with 14 repairs and 31 harms. Parallel residuals raised concentration on all lists with no sign changes. Equal direction weighting still chose the singleton throughout. The intervention changes the whole residual correlation structure, so a scalar concentration statistic alone does not identify its effect.
+
+### Finite semantic velocity along precision
+
+Let $`a_g`$ be the within-group conditional distribution, $`\mu_g`$ its mean and $`K_g`$ the forward divergence from the current to the next conditional distribution. Here $`a_g`$ is unrelated to lens power. Each group log partition changes by its old average logit increment plus the forward divergence. Subtracting the two identities gives an exact finite-step result.
+
+```math
+K_g=\sum_{i\in g}a_{g,i}\log\frac{a_{g,i}}{a'_{g,i}},
+\qquad
+\Delta D=h(\mu_B-\mu_A)^\top m+K_B-K_A .
+```
+
+```math
+\Delta D=
+\frac{h}{2}\left(\|\mu_B\|^2-\|\mu_A\|^2\right)
++h\left(p-\tfrac12\right)\|\mu_B-\mu_A\|^2+K_B-K_A .
+```
+
+For a singleton $`B`$, the first contribution is nonnegative and $`K_B=0`$. At a tie, the divergence terms vanish to first order, so the local derivative favors the group with the longer conditional mean. A finite step also includes the divergence correction. On the fresh equal-direction paths the average seven-step sums of the three terms were +1.485, +0.351, −0.241 in prose and +1.511, +0.383, −0.249 in grammar. They took mean reverse log odds from 0.017 to 1.612 and from 0.019 to 1.664. Concentration bias and reinforcement both mattered.
+
+For the full posterior, symmetric divergence $`J`$ controls mean growth. The normalization constant cancels because the weights sum to one.
+
+```math
+J=\sum_i(w'_i-w_i)\log\frac{w'_i}{w_i}
+=h(m'-m)^\top m,\qquad
+\|m'\|^2-\|m\|^2=\frac{2J}{h}+\|m'-m\|^2\ge 0 .
+```
+
+For truth sign $`t=+1`$ when the reverse is correct and $`t=-1`$ otherwise, measure signed step velocity, the endpoint secant and accumulated binary Fisher distance separately.
+
+```math
+v_s=t\,\frac{\Delta D}{h},\qquad
+\bar v=t\,\frac{D_{128}-D_1}{127},\qquad
+L=2\sum_s\left|\arcsin\sqrt{p'}-\arcsin\sqrt p\right| .
+```
+
+The field uses no truth sign during inference. Under native equal direction weighting, mean signed secants were −0.00597 and −0.00724 per unit precision. The corresponding mean binary path lengths were 0.713 and 0.726 radians. Mean lengths of the state paths were 0.371 and 0.439. Mean norm increased while the odds moved against truth on 1,883/2,464 updates. The [independent Euclidean computation](nexus/direct.json) closed the log-odds and mean-growth identities within $`1.65\times10^{-14}`$ and $`8.77\times10^{-16}`$. The [explicit sphere replay](nexus/projection.json) matched all 11,264 terminal signs within a maximum reverse probability discrepancy of $`6.04\times10^{-14}`$. Precision is the path coordinate. No elapsed-time or newly acquired evidence interpretation follows.
+
+### Evidence dependence and manufactured dissent
+
+Encode the alphabetically earlier actor as one. Let $`e`$ now denote the three predicted bits minus the truth bit for first proposal, cosine and hard role. In a cell $`g`$ of fixed truth and mention order, also fixing voice where annotated, use covariance $`V_g`$ with divisor $`n_g`$. Compare variance of the mean error to the diagonal-only variance. For an independent-error benchmark multiply the three fitted within-cell miss rates $`q_{gj}`$.
+
+```math
+F=\frac{\sum_g n_g\,\mathbf 1^\top V_g\mathbf 1}
+{\sum_g n_g\,\mathrm{tr}(V_g)},\qquad
+E_{\rm all}=\sum_g n_g\prod_{j=1}^3 q_{gj}.
+```
+
+| New panel | Diagonal only | With cross terms | Ratio and 95% interval | Joint misses / expected |
+|---|---:|---:|---:|---:|
+| Prose | 0.03636 | 0.06887 | 1.894 [1.532, 2.208] | 4 / 0.254 |
+| Grammar | 0.04645 | 0.09300 | 2.002 [1.682, 2.287] | 19 / 1.922 |
+
+The historical ratios were 1.85 and 1.60. Both new intervals exceed one using 10,000 draws of whole unordered name pairs per panel, seed 5607. The fitted expectations are descriptive. Recurring names and templates limit generalization. The first-proposal and cosine pair accounted for 52.8% and 43.6% of the excess variance. This is an aggregate conditional covariance finding. Neither agreement nor the variance ratio measures the truth of an individual vote.
+
+With probability $`q`$ flip a uniformly sampled vote. Let $`U`$ count unanimous rows out of $`N`$, and let $`W,C`$ count originally wrong and correct majorities among split rows. For original majority hits $`H`$,
+
+```math
+\mathbb E[U']=(1-q)U+\frac{q}{3}(N-U),
+\qquad \mathbb E[H']=H+\frac{2q}{3}(W-C).
+```
+
+Only flipping one of the two majority votes on a split can change its winner. At half probability expected correct counts fell from 84 and 213 to 82 and 209.67. The matched-pair substitution improved the majority in both panels while unanimity changed in opposite directions. The [reader experiment](nexus/agreement.json) therefore supports measuring incremental repairs and harms alongside dependence.
+
+### Feasibility and the return path
+
+For a binding of the source records, retain all worlds meeting the applicable premises. Union the surviving worlds across admitted bindings into $`\mathcal W`$. For each controlled claim $`c`$ the answer is determined by its possible truth values.
+
+```math
+T(c)=\{\,\mathbf 1[c(w)] : w\in\mathcal W\,\}.
+```
+
+An empty set means the premises are inconsistent. If the claim is true in every surviving world, it is supported. If false in every surviving world, it is contradicted. Both values leave the claim unknown. Missing required citations or an incomplete binding search require deferral before using this rule. The [independent reference](nexus/logic.json) represents zero, the named total and any other positive total for each of two directions at two sites, giving $`3^4=81`$ assignments. Only an asserted, applicable single-occurrence limit excludes a reverse from the positive forward premise alone. Duplicate occurrence identity is checked separately. The source verifier matched 1,536 judgments and 384 pair statuses. These tests use controlled language.
+
+The [return experiment](nexus/delivery.json) preserved every selected frame but only 292/352 were correct. Agreement across repeated deterministic decodes is compatible with a stable wrong answer. Preserve the original source and require evidence for a correction.
