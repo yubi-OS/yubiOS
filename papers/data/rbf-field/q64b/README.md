@@ -4,6 +4,20 @@
 
 Q64b passed its single-vector comparison and failed two source criteria. Q56 stays the default. On the two competing-action panels Q64b recovered 275 and 240 complete facts out of 512, compared with 194 and 190 for shipped Q56. On 40 separately authored single assertions it recovered 21, compared with 14. The source reader recovered 56 of 80 authored reports, including 15 correct empty responses. It mistook one possibility for an assertion.
 
+## Published polarity weights
+
+[q64b-sign.json](q64b-sign.json) contains the 1,024 learned coefficients and intercept used in the original evaluation. The checkpoint was released after the experiment. Its SHA-256 matches the [original receipt](polarity.json). The training plan and controls record the original storage decision.
+
+To use the checkpoint with an existing Q63 weights directory, set `weights` to that directory and run the following from the repository root. The Q64b replay kit already includes the same file.
+
+```bash
+checkpoint=papers/data/rbf-field/q64b/q64b-sign.json
+printf '%s  %s\n' 'd4493f38e78e21a8c725f82a11b24ba0d595b6776ab3ce62e1d35fe6828cca90' "$checkpoint" | sha256sum -c - &&
+  cp -n "$checkpoint" "${weights:?Set weights to the Q63 weights directory}/q64b-sign.json"
+```
+
+Pass that directory to [the SSM CLI](../../../../tools/rbf-field/ssm.py) with `--weights "$weights" --selector q64b`. The reader checks the file against the original receipt. The raw observations and other model weights remain in the separate replay kit.
+
 ## Reproduce
 
 Run at repository root with Python 3.12, NumPy 2.3.5, SciPy 1.17.0 and PyTorch 2.10.0 CPU. Both replays run offline. The public path rebuilds the panel, scope, arguments, source decisions and stress challenge. It checks the archived menu and pick indices, scores them and independently recomputes the paired tests. It reads the archived vector selections. The private path additionally refits the sign model, regenerates the candidates from the original vectors, reruns the readers and controls, and checks the evidence and both readback paths.
