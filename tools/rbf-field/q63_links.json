@@ -1,0 +1,362 @@
+[
+  {
+    "group": 0,
+    "text": "The till roll states, “Cleo sold 7 tickets to Ravi.” The invoice says, “Ravi was sold seven tickets by Cleo.” The papers have different numbers. The store numbers its forms, not its sales.",
+    "identity": "unknown"
+  },
+  {
+    "group": 0,
+    "text": "The till roll states, “Cleo sold 7 tickets to Ravi.” The invoice says, “Ravi was sold seven tickets by Cleo.” The papers share a filing number but document separate sales.",
+    "identity": "distinct"
+  },
+  {
+    "group": 0,
+    "text": "The till roll states, “Cleo sold 7 tickets to Ravi.” The invoice says, “Ravi was sold seven tickets by Cleo.” The papers have different numbers but document the same sale.",
+    "identity": "same"
+  },
+  {
+    "group": 1,
+    "text": "Two clerks filled out these forms. Neither included a loan date. The ledger says, “Hugo lent Priya 5 books.” The library slip says, “Five books were lent to Priya by Hugo.”",
+    "identity": "unknown"
+  },
+  {
+    "group": 1,
+    "text": "The clerk recorded two loans, one on each form. The ledger says, “Hugo lent Priya 5 books.” The library slip says, “Five books were lent to Priya by Hugo.”",
+    "identity": "distinct"
+  },
+  {
+    "group": 1,
+    "text": "Two clerks independently recorded a single loan. The ledger says, “Hugo lent Priya 5 books.” The library slip says, “Five books were lent to Priya by Hugo.”",
+    "identity": "same"
+  },
+  {
+    "group": 2,
+    "text": "The courier wrote, “Nora sent 3 maps to Luca.” A different archivist made an entry on a fresh page. Its shipment number is missing. The archive entry reads, “Nora sent Luca three maps.”",
+    "identity": "unknown"
+  },
+  {
+    "group": 2,
+    "text": "The courier wrote, “Nora sent 3 maps to Luca.” An archivist recorded another shipment of the same size to the same address. The archive entry reads, “Nora sent Luca three maps.”",
+    "identity": "distinct"
+  },
+  {
+    "group": 2,
+    "text": "The courier wrote, “Nora sent 3 maps to Luca.” An archivist later described that very shipment in a different register. The archive entry reads, “Nora sent Luca three maps.”",
+    "identity": "same"
+  },
+  {
+    "group": 3,
+    "text": "The first note reads, “Tess gave 10 stamps to Kai.” The second reads, “Ten stamps were given to Kai by Tess.” The same person wrote both notes, on different sheets of paper.",
+    "identity": "unknown"
+  },
+  {
+    "group": 3,
+    "text": "The first note reads, “Tess gave 10 stamps to Kai.” The second reads, “Ten stamps were given to Kai by Tess.” Both notes describe the same gift, despite the different handwriting.",
+    "identity": "same"
+  },
+  {
+    "group": 3,
+    "text": "The first note reads, “Tess gave 10 stamps to Kai.” The second reads, “Ten stamps were given to Kai by Tess.” The same person wrote both notes about two separate gifts.",
+    "identity": "distinct"
+  },
+  {
+    "group": 4,
+    "text": "Esme mailed 11 photos to Milo. The recipient recalled a second mailing in these words. Milo was mailed eleven photos by Esme.",
+    "identity": "distinct"
+  },
+  {
+    "group": 4,
+    "text": "Esme mailed 11 photos to Milo. The recipient recalled that very mailing in these words. Milo was mailed eleven photos by Esme.",
+    "identity": "same"
+  },
+  {
+    "group": 4,
+    "text": "Esme mailed 11 photos to Milo. The recipient kept this undated note among the letters. Milo was mailed eleven photos by Esme.",
+    "identity": "unknown"
+  },
+  {
+    "group": 5,
+    "text": "The guide noted, “David showed 6 posters to Iris.” The caption describes a repeat of the demonstration for the same visitor. The caption reads, “Iris was shown six posters by David.”",
+    "identity": "distinct"
+  },
+  {
+    "group": 5,
+    "text": "The guide noted, “David showed 6 posters to Iris.” The caption was written later. Its author did not specify which visit it covers. The caption reads, “Iris was shown six posters by David.”",
+    "identity": "unknown"
+  },
+  {
+    "group": 5,
+    "text": "The guide noted, “David showed 6 posters to Iris.” The caption describes it from the visitor’s point of view. The caption reads, “Iris was shown six posters by David.”",
+    "identity": "same"
+  },
+  {
+    "group": 6,
+    "text": "June sold Omar 4 cards. Here is what happened when the buyer returned for another purchase. Four cards were sold to Omar by June.",
+    "identity": "distinct"
+  },
+  {
+    "group": 6,
+    "text": "June sold Omar 4 cards. Here is a line from the buyer’s undated diary. Four cards were sold to Omar by June.",
+    "identity": "unknown"
+  },
+  {
+    "group": 6,
+    "text": "June sold Omar 4 cards. Here is how the buyer recounted that sale. Four cards were sold to Omar by June.",
+    "identity": "same"
+  },
+  {
+    "group": 7,
+    "text": "Zane lent 8 coins to Aria. That loan is the one described in the museum catalogue below. Aria was lent eight coins by Zane.",
+    "identity": "same"
+  },
+  {
+    "group": 7,
+    "text": "Zane lent 8 coins to Aria. A subsequent loan is described in the museum catalogue below. Aria was lent eight coins by Zane.",
+    "identity": "distinct"
+  },
+  {
+    "group": 7,
+    "text": "Zane lent 8 coins to Aria. The museum catalogue contains the following description, with no date or reference number. Aria was lent eight coins by Zane.",
+    "identity": "unknown"
+  },
+  {
+    "group": 8,
+    "text": "One finding reads, “Ravi did not send 9 letters to Tess.” The other reads, “Nine letters were not sent to Tess by Ravi.” The findings do not concern the same incident. Each addresses a separate alleged dispatch.",
+    "identity": "distinct"
+  },
+  {
+    "group": 8,
+    "text": "One finding reads, “Ravi did not send 9 letters to Tess.” The other reads, “Nine letters were not sent to Tess by Ravi.” The findings do not concern different incidents. They address the same allegation about a single dispatch.",
+    "identity": "same"
+  },
+  {
+    "group": 8,
+    "text": "One finding reads, “Ravi did not send 9 letters to Tess.” The other reads, “Nine letters were not sent to Tess by Ravi.” There is no evidence establishing whether the findings concern the same alleged dispatch.",
+    "identity": "unknown"
+  },
+  {
+    "group": 9,
+    "text": "The supervisor could not determine whether the later entry was a duplicate or a new gift. The entries read, “Omar gave Esme 3 keys.” “Three keys were given to Esme by Omar.”",
+    "identity": "unknown"
+  },
+  {
+    "group": 9,
+    "text": "The duplicate entry is not evidence of another gift. The clerk recorded the original gift twice. The entries read, “Omar gave Esme 3 keys.” “Three keys were given to Esme by Omar.”",
+    "identity": "same"
+  },
+  {
+    "group": 9,
+    "text": "The later entry is not a duplicate. It records a new gift. The entries read, “Omar gave Esme 3 keys.” “Three keys were given to Esme by Omar.”",
+    "identity": "distinct"
+  },
+  {
+    "group": 10,
+    "text": "The first witness wrote, “Kai did not mail 5 tickets to Nora.” The other wrote, “Nora was not mailed five tickets by Kai.” Neither witness was asked about any mailing except the one alleged in count A.",
+    "identity": "same"
+  },
+  {
+    "group": 10,
+    "text": "The first witness wrote, “Kai did not mail 5 tickets to Nora.” The other wrote, “Nora was not mailed five tickets by Kai.” The witnesses did not identify which alleged mailing each was denying.",
+    "identity": "unknown"
+  },
+  {
+    "group": 10,
+    "text": "The first witness wrote, “Kai did not mail 5 tickets to Nora.” The other wrote, “Nora was not mailed five tickets by Kai.” The witnesses were not asked about a common incident. Their denials address different alleged mailings.",
+    "identity": "distinct"
+  },
+  {
+    "group": 11,
+    "text": "The transcript reads, “Aria showed 2 books to Hugo.” The summary reads, “Aria showed Hugo two books.” There was no second demonstration. Both passages cover the original showing.",
+    "identity": "same"
+  },
+  {
+    "group": 11,
+    "text": "The transcript reads, “Aria showed 2 books to Hugo.” The summary reads, “Aria showed Hugo two books.” The summary does not refer back to the first showing. It covers another demonstration.",
+    "identity": "distinct"
+  },
+  {
+    "group": 11,
+    "text": "The transcript reads, “Aria showed 2 books to Hugo.” The summary reads, “Aria showed Hugo two books.” The editor did not rule out a second demonstration. The summary may describe either showing.",
+    "identity": "unknown"
+  },
+  {
+    "group": 12,
+    "text": "The shop log says, “Iris sold June 6 photos.” The cashier’s sheet says, “June was sold six photos by Iris.” The cashier withdrew the claim that there were two sales. The audit left the relationship unresolved.",
+    "identity": "unknown"
+  },
+  {
+    "group": 12,
+    "text": "The shop log says, “Iris sold June 6 photos.” The cashier’s sheet says, “June was sold six photos by Iris.” The cashier withdrew the claim that there were two sales. The final audit traced both entries to one purchase.",
+    "identity": "same"
+  },
+  {
+    "group": 12,
+    "text": "The shop log says, “Iris sold June 6 photos.” The cashier’s sheet says, “June was sold six photos by Iris.” The cashier withdrew the claim that both entries described one purchase. The audit found two sales, one per entry.",
+    "identity": "distinct"
+  },
+  {
+    "group": 13,
+    "text": "The first reviewer counted one loan. A binding correction identifies a separate loan in each statement. The statements read, “Milo lent 10 stamps to David.” “Ten stamps were lent to David by Milo.”",
+    "identity": "distinct"
+  },
+  {
+    "group": 13,
+    "text": "The first reviewer counted two loans. A binding correction identifies both statements as accounts of one loan. The statements read, “Milo lent 10 stamps to David.” “Ten stamps were lent to David by Milo.”",
+    "identity": "same"
+  },
+  {
+    "group": 13,
+    "text": "One reviewer counted two loans and the other counted one. No ruling settled their dispute. The statements read, “Milo lent 10 stamps to David.” “Ten stamps were lent to David by Milo.”",
+    "identity": "unknown"
+  },
+  {
+    "group": 14,
+    "text": "The clerk wrote, “Luca sent 4 posters to Cleo.” The courier wrote, “Cleo was sent four posters by Luca.” A draft called the shipment a single event. The signed correction confirms that the two writers described different shipments.",
+    "identity": "distinct"
+  },
+  {
+    "group": 14,
+    "text": "The clerk wrote, “Luca sent 4 posters to Cleo.” The courier wrote, “Cleo was sent four posters by Luca.” A draft called the shipments separate. That passage was deleted as unsupported, and the signed record offers no conclusion.",
+    "identity": "unknown"
+  },
+  {
+    "group": 14,
+    "text": "The clerk wrote, “Luca sent 4 posters to Cleo.” The courier wrote, “Cleo was sent four posters by Luca.” A draft called the shipments separate. The signed correction confirms that the two writers described the same shipment.",
+    "identity": "same"
+  },
+  {
+    "group": 15,
+    "text": "The first record says, “Priya gave Zane 7 maps.” The second says, “Seven maps were given to Zane by Priya.” An early annotation questioned the link. The archivist subsequently verified that both records concern one handover.",
+    "identity": "same"
+  },
+  {
+    "group": 15,
+    "text": "The first record says, “Priya gave Zane 7 maps.” The second says, “Seven maps were given to Zane by Priya.” An early annotation linked the records to one handover. A later annotation disputed the link. Both remain unverified.",
+    "identity": "unknown"
+  },
+  {
+    "group": 15,
+    "text": "The first record says, “Priya gave Zane 7 maps.” The second says, “Seven maps were given to Zane by Priya.” An early annotation questioned the link. The archivist subsequently verified that each record concerns a different handover.",
+    "identity": "distinct"
+  },
+  {
+    "group": 16,
+    "text": "Every mailing has a unique permanent code, and no mailing has two codes. The first slip says, “David mailed 8 letters to Priya.” The second says, “Priya was mailed eight letters by David.” The first slip lists mailing code HT. The code on the second is illegible.",
+    "identity": "unknown"
+  },
+  {
+    "group": 16,
+    "text": "Every mailing has a unique permanent code, and no mailing has two codes. The first slip says, “David mailed 8 letters to Priya.” The second says, “Priya was mailed eight letters by David.” The first slip lists mailing code HT and the second lists mailing code JW.",
+    "identity": "distinct"
+  },
+  {
+    "group": 16,
+    "text": "Every mailing has a unique permanent code, and no mailing has two codes. The first slip says, “David mailed 8 letters to Priya.” The second says, “Priya was mailed eight letters by David.” Both slips list HT as the mailing code.",
+    "identity": "same"
+  },
+  {
+    "group": 17,
+    "text": "The gallery log reads, “Nora showed Milo 9 photos.” The docent’s log reads, “Nine photos were shown to Milo by Nora.” The gallery log covers the morning showing and the docent’s log covers the evening one.",
+    "identity": "distinct"
+  },
+  {
+    "group": 17,
+    "text": "The gallery log reads, “Nora showed Milo 9 photos.” The docent’s log reads, “Nine photos were shown to Milo by Nora.” Each log describes the sole showing held that morning.",
+    "identity": "same"
+  },
+  {
+    "group": 17,
+    "text": "The gallery log reads, “Nora showed Milo 9 photos.” The docent’s log reads, “Nine photos were shown to Milo by Nora.” The gallery log was written in the morning and the docent’s log in the evening. Neither dates the showing.",
+    "identity": "unknown"
+  },
+  {
+    "group": 18,
+    "text": "Each purchase has exactly one receipt number that is never reused. A note reads, “Hugo sold 11 coins to Omar.” The other says, “Omar was sold eleven coins by Hugo.” Both notes cite receipt number 531.",
+    "identity": "same"
+  },
+  {
+    "group": 18,
+    "text": "Each purchase has exactly one receipt number that is never reused. A note reads, “Hugo sold 11 coins to Omar.” The other says, “Omar was sold eleven coins by Hugo.” The notes carry different page numbers. Neither cites a receipt number.",
+    "identity": "unknown"
+  },
+  {
+    "group": 18,
+    "text": "Each purchase has exactly one receipt number that is never reused. A note reads, “Hugo sold 11 coins to Omar.” The other says, “Omar was sold eleven coins by Hugo.” The first note cites receipt number 531. The other cites receipt number 532.",
+    "identity": "distinct"
+  },
+  {
+    "group": 19,
+    "text": "The register reads, “Tess lent 2 keys to Aria.” The inventory reads, “Tess lent Aria two keys.” Both entries concern the only loan that began on Friday.",
+    "identity": "same"
+  },
+  {
+    "group": 19,
+    "text": "The register reads, “Tess lent 2 keys to Aria.” The inventory reads, “Tess lent Aria two keys.” The register was updated on Friday and the inventory on Saturday. Neither lists when the loan began.",
+    "identity": "unknown"
+  },
+  {
+    "group": 19,
+    "text": "The register reads, “Tess lent 2 keys to Aria.” The inventory reads, “Tess lent Aria two keys.” The loan in the register began on Friday. The loan in the inventory began on Saturday.",
+    "identity": "distinct"
+  },
+  {
+    "group": 20,
+    "text": "The sender wrote, “Esme sent Kai 6 cards.” The recipient wrote, “Six cards were sent to Kai by Esme.” The route is known, but whether the two accounts refer to a single dispatch is uncertain.",
+    "identity": "unknown"
+  },
+  {
+    "group": 20,
+    "text": "The sender wrote, “Esme sent Kai 6 cards.” The recipient wrote, “Six cards were sent to Kai by Esme.” The route is uncertain, but the two accounts refer to a single dispatch.",
+    "identity": "same"
+  },
+  {
+    "group": 20,
+    "text": "The sender wrote, “Esme sent Kai 6 cards.” The recipient wrote, “Six cards were sent to Kai by Esme.” The route is uncertain, but the accounts refer to different dispatches.",
+    "identity": "distinct"
+  },
+  {
+    "group": 21,
+    "text": "The first journal states, “Zane gave 4 books to Iris.” The other states, “Iris was given four books by Zane.” No one knows who wrote the journals. Each account has been traced to a separate donation.",
+    "identity": "distinct"
+  },
+  {
+    "group": 21,
+    "text": "The first journal states, “Zane gave 4 books to Iris.” The other states, “Iris was given four books by Zane.” The journals are by the same author. No one knows whether they describe one donation or more.",
+    "identity": "unknown"
+  },
+  {
+    "group": 21,
+    "text": "The first journal states, “Zane gave 4 books to Iris.” The other states, “Iris was given four books by Zane.” No one knows who wrote the journals. Both accounts have been traced to the same donation.",
+    "identity": "same"
+  },
+  {
+    "group": 22,
+    "text": "Only the postage is in dispute. The notices describe one and the same mailing. The notices read, “Cleo mailed Ravi 7 stamps.” “Seven stamps were mailed to Ravi by Cleo.”",
+    "identity": "same"
+  },
+  {
+    "group": 22,
+    "text": "Only the postage is in dispute. The notices describe two different mailings, one apiece. The notices read, “Cleo mailed Ravi 7 stamps.” “Seven stamps were mailed to Ravi by Cleo.”",
+    "identity": "distinct"
+  },
+  {
+    "group": 22,
+    "text": "The postage is identical on both notices. The number of mailings remains in dispute. The notices read, “Cleo mailed Ravi 7 stamps.” “Seven stamps were mailed to Ravi by Cleo.”",
+    "identity": "unknown"
+  },
+  {
+    "group": 23,
+    "text": "One statement reads, “June showed 5 maps to Luca.” Another reads, “Luca was shown five maps by June.” The witnesses disagree about the room but agree that both statements describe the same presentation.",
+    "identity": "same"
+  },
+  {
+    "group": 23,
+    "text": "One statement reads, “June showed 5 maps to Luca.” Another reads, “Luca was shown five maps by June.” The witnesses disagree about the room but agree that the statements describe separate presentations.",
+    "identity": "distinct"
+  },
+  {
+    "group": 23,
+    "text": "One statement reads, “June showed 5 maps to Luca.” Another reads, “Luca was shown five maps by June.” The witnesses agree about the room but disagree over whether the statements describe the same presentation.",
+    "identity": "unknown"
+  }
+]
