@@ -142,13 +142,15 @@ def _table(codes):
     return inspect_matrix(inc.matrix(codes))
 
 
-def _audit(source):
+def _audit(source, distinct=None):
     counts = Counter()
     shapes = Counter()
     ranks = {k: Counter() for k in WEIGHTS}
     errors = {k: 0.0 for k in WEIGHTS}
     digest = sha256()
     for identity, labels, codes in source:
+        if distinct is not None:
+            distinct.add(tuple(codes))
         if len(set(labels)) != len(codes) or len(labels) != len(codes):
             raise ValueError("label collision")
         row = _table(codes)
@@ -283,11 +285,13 @@ def run():
         "journal": _claims(inc.journal),
         "extended": _claims(inc.extended),
     }
-    result = {name: _audit(rows) for name, rows in data.items()}
+    distinct = set()
+    result = {name: _audit(rows, distinct) for name, rows in data.items()}
     return {
         "powers": list(POWERS),
         "zero_fills": WEIGHTS,
         "q58_rule_copies": rules,
         "explicit_masks": explicit,
         "catalogue": result,
+        "distinct_supports": len(distinct),
     }
