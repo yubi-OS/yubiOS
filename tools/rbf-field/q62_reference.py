@@ -45,14 +45,14 @@ def references():
                         ("clean", "yes", "no"), (False, True), (False, True)
                     ):
                         actor, recipient = (b, a) if flip else (a, b)
-                        fact = dict(
-                            actor=actor,
-                            recipient=recipient,
-                            verb=v,
-                            count=count,
-                            item=item,
-                            negative=neg,
-                        )
+                        fact = {
+                            "actor": actor,
+                            "recipient": recipient,
+                            "verb": v,
+                            "count": count,
+                            "item": item,
+                            "negative": neg,
+                        }
                         body = core(fact, style, word)
                         text = f"The file reports that {body}."
                         if noise != "clean":
@@ -63,7 +63,7 @@ def references():
                                 text = f"Despite a suggestion {proposal}, the file reports that {body}."
                             else:
                                 text = f"The file reports that {body}, despite a proposal {proposal}."
-                        rows.append(dict(text=text, gold=fact, style=style))
+                        rows.append({"text": text, "gold": fact, "style": style})
     if len({r["text"] for r in rows}) != 5376:
         raise ValueError("duplicate reference")
     return rows
