@@ -1,9 +1,10 @@
-"""Compare ten public Q58 validation artifacts from a clean offline replay."""
+"""Compare eleven public Q58 validation artifacts from a clean offline replay."""
 
 import json
 import sys
 from pathlib import Path
 
+import q58v_followup
 import q58v_partitions
 import q58v_worlds
 from q53_data import sha
@@ -40,6 +41,8 @@ def replay(weights, root):
     compare(root, "rank", "seal", "reread-plan")
     measure(weights, root)
     compare(root, "crossed-probes", "matched-probes", "results")
+    q58v_followup.score(root)
+    compare(root, "followup")
     print("All validation artifacts matched.")
 
 
