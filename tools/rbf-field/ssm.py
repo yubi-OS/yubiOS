@@ -21,6 +21,8 @@ Pass --selector cosine to replay Q55b or --selector q56 to require Q56.
 Use --selector projected for the optional signed reader. It needs the Q56
 weights and five extra swap keys for a non-anchored event. Auto stays unchanged.
 Use --selector relative to add two relative-clause probes after projection.
+Use --selector linear59 or focus with q59-focus.npz and the same extra probes.
+Use discover for a closed Q59 inventory. The caller must authenticate the manifest.
 """
 
 import argparse
@@ -96,7 +98,15 @@ class Embeddings:
 
 
 def _selector(mode, weights):
-    if mode not in ("auto", "cosine", "q56", "projected", "relative"):
+    if mode not in (
+        "auto",
+        "cosine",
+        "q56",
+        "projected",
+        "relative",
+        "focus",
+        "linear59",
+    ):
         raise ValueError("unknown selector")
     if mode == "cosine":
         return None
@@ -105,6 +115,10 @@ def _selector(mode, weights):
         return None
     if not file.is_file():
         raise ValueError(f"Q56 requires {file}")
+    if mode in ("linear59", "focus"):
+        from q59m_focus import Focus
+
+        return Focus(weights, mode)
     if mode == "relative":
         from turn_relative import Relative
 
@@ -324,7 +338,15 @@ def main(argv=None):
         )
         sub.add_argument(
             "--selector",
-            choices=("auto", "cosine", "q56", "projected", "relative"),
+            choices=(
+                "auto",
+                "cosine",
+                "q56",
+                "projected",
+                "relative",
+                "focus",
+                "linear59",
+            ),
             default="auto",
             help="Auto uses Q56 when installed. Projected adds five swap keys per unanchored event. Relative adds two more probes. Explicit selection requires --cache or --cloudflare.",
         )
@@ -333,8 +355,21 @@ def main(argv=None):
             name == "judge",
             "Send generated options and any required windows to Cloudflare for feedback",
         )
+    from q59d_reader import POLICIES, discover
+
+    reader = modes.add_parser(
+        "discover", help="Read a closed event inventory with a caller-trusted manifest"
+    )
+    reader.add_argument("bundle", type=Path)
+    reader.add_argument("--policy", choices=POLICIES, default="value")
+    reader.add_argument("--budget", type=int, default=102)
     a = parser.parse_args(args)
     try:
+        if a.mode == "discover":
+            bundle = json.loads(a.bundle.read_text(encoding="utf-8"))
+            answer = discover(bundle, policy=a.policy, budget=a.budget)
+            print(json.dumps(answer))
+            return 0
         embeddings = (
             Embeddings(a.cache, a.cloudflare) if a.cache or a.cloudflare else None
         )
