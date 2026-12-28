@@ -1,0 +1,35 @@
+{
+  "revision": "7058fafa4f979db3a19300eb9236812c088a01ba",
+  "documents": {
+    "MATH.md": {
+      "sha256": "950c652bbce7e0657fb25db5a61d26d77bd2bdca7c364a900f122b967836dc46",
+      "total": 1740,
+      "nexus_line": 3772,
+      "nexus_equations": 64,
+      "inline": 1413,
+      "display": 327,
+      "page": 2
+    },
+    "DATAFLOW.md": {
+      "sha256": "467c63609c84900ef2e4b7f07cad6c7c2bc695b9e2c2c1ffa2aad10b8479b048",
+      "total": 223,
+      "nexus_line": 2657,
+      "nexus_equations": 0,
+      "inline": 222,
+      "display": 1,
+      "page": 88
+    }
+  },
+  "expressions": 1963,
+  "source_links": 1963,
+  "pages": 97,
+  "bookmarks": 74,
+  "links": 2078,
+  "tectonic": "Tectonic 0.17.0",
+  "mathjax": "3.2.2",
+  "tex_warnings": 0,
+  "reduced_for_width": 2,
+  "minimum_scale": 0.8929533818002182,
+  "pdf_sha256": "0c4004aafbee857abfe9c767150af50e68ce69b8aa75611a458165c89a8ce78b",
+  "pdf_bytes": 1373187
+}
