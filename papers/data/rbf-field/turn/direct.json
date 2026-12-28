@@ -1,0 +1,101 @@
+{
+  "arms": {
+    "matched": {
+      "complete_cubes": 15,
+      "complete_swaps": 151,
+      "fact": 379,
+      "returned_facts": 379,
+      "role": 433,
+      "same_frame": 512
+    },
+    "projected": {
+      "complete_cubes": 19,
+      "complete_swaps": 159,
+      "fact": 388,
+      "returned_facts": 388,
+      "role": 441,
+      "same_frame": 512
+    },
+    "q56": {
+      "complete_cubes": 18,
+      "complete_swaps": 153,
+      "fact": 384,
+      "returned_facts": 384,
+      "role": 437,
+      "same_frame": 512
+    }
+  },
+  "max_receiver_error": 9.020562075079397e-16,
+  "passed": false,
+  "projected_vs": {
+    "matched": {
+      "fact": {
+        "baseline": 379,
+        "correct": 388,
+        "delta": 0.017578125,
+        "harms": 8,
+        "interval": [
+          0.0,
+          0.03515625
+        ],
+        "partition_delta": [
+          0.01171875,
+          0.0234375
+        ],
+        "repairs": 17
+      },
+      "role": {
+        "baseline": 433,
+        "correct": 441,
+        "delta": 0.015625,
+        "harms": 11,
+        "interval": [
+          -0.001953125,
+          0.033203125
+        ],
+        "partition_delta": [
+          0.01171875,
+          0.01953125
+        ],
+        "repairs": 19
+      }
+    },
+    "q56": {
+      "fact": {
+        "baseline": 384,
+        "correct": 388,
+        "delta": 0.0078125,
+        "harms": 8,
+        "interval": [
+          -0.0078125,
+          0.0234375
+        ],
+        "partition_delta": [
+          0.0,
+          0.015625
+        ],
+        "repairs": 12
+      },
+      "role": {
+        "baseline": 437,
+        "correct": 441,
+        "delta": 0.0078125,
+        "harms": 11,
+        "interval": [
+          -0.009765625,
+          0.025390625
+        ],
+        "partition_delta": [
+          0.0,
+          0.015625
+        ],
+        "repairs": 15
+      }
+    }
+  },
+  "sources": 512,
+  "status": {
+    "projected": 512
+  },
+  "unique_returns": 308
+}

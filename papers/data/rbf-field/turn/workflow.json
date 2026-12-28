@@ -1,0 +1,78 @@
+{
+  "conditional": {
+    "matched": {
+      "reverse": {
+        "correct": 191,
+        "correct_with_wrong_frame": 40,
+        "supported": 65,
+        "unknown": 191
+      },
+      "voice": {
+        "correct": 179,
+        "correct_with_wrong_frame": 23,
+        "supported": 179,
+        "unknown": 77
+      },
+      "voice_negated": {
+        "contradicted": 179,
+        "correct": 179,
+        "correct_with_wrong_frame": 23,
+        "unknown": 77
+      }
+    },
+    "projected": {
+      "reverse": {
+        "correct": 196,
+        "correct_with_wrong_frame": 37,
+        "supported": 60,
+        "unknown": 196
+      },
+      "voice": {
+        "correct": 183,
+        "correct_with_wrong_frame": 21,
+        "supported": 183,
+        "unknown": 73
+      },
+      "voice_negated": {
+        "contradicted": 183,
+        "correct": 183,
+        "correct_with_wrong_frame": 21,
+        "unknown": 73
+      }
+    },
+    "q56": {
+      "reverse": {
+        "correct": 189,
+        "correct_with_wrong_frame": 36,
+        "supported": 67,
+        "unknown": 189
+      },
+      "voice": {
+        "correct": 183,
+        "correct_with_wrong_frame": 22,
+        "supported": 183,
+        "unknown": 73
+      },
+      "voice_negated": {
+        "contradicted": 183,
+        "correct": 183,
+        "correct_with_wrong_frame": 22,
+        "unknown": 73
+      }
+    }
+  },
+  "runtime": {
+    "projected": {
+      "calls": 512,
+      "eligible": 0,
+      "reverse": 196,
+      "voice": 183
+    },
+    "q56": {
+      "calls": 512,
+      "eligible": 0,
+      "reverse": 189,
+      "voice": 183
+    }
+  }
+}

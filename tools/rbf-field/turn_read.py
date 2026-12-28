@@ -1,4 +1,4 @@
-"""Rebuild the projected score and controls from public inner products only."""
+"""Rebuild the projected score and controls from cached inner products."""
 
 from pathlib import Path
 
