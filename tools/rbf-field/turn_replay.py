@@ -16,6 +16,7 @@ from turn_followup import evaluate as followup
 from turn_followup import verify_gate
 from turn_read import ROOT
 from turn_results import evaluate
+from turn_return import report as transport
 from turn_run import choose, probes, source
 from turn_workflow import live, replay
 
@@ -43,10 +44,15 @@ def raw(cache):
                 shutil.copyfile(public / name, folder / name)
             source(folder)
             propose(weights, folder)
-            if second:
-                probes(folder)
+            # The first relative batch is used only in the later pilot.
+            probes(folder)
             choose(weights, folder, relative=second)
             finish(weights, folder)
+            compare(
+                transport(weights, folder, pilot=not second),
+                load(public / "transport.json"),
+                "return controls",
+            )
             common = [
                 "lists",
                 "rank",

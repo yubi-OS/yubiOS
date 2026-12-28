@@ -1,0 +1,56 @@
+{
+  "captions": 172,
+  "keys": {
+    "relative0": [
+      "30fb72913c9acf544d89c8873b5e4c438f196b49fbc82b4e2c762dae01f9d9f8",
+      "e97133a024868840a9c0ffb649c4d329f98f5d5b23e4d0b2a30e90120575b162"
+    ]
+  },
+  "projected": {
+    "anchored": 166,
+    "errors": [],
+    "facts_after": {
+      "matched": 215,
+      "projected": 215,
+      "q56": 218,
+      "relative": 223
+    },
+    "same_frame": 172,
+    "same_text": 166,
+    "unanchored_in_mirrors": 6
+  },
+  "q56": {
+    "anchored": 166,
+    "errors": [
+      {
+        "best_cosine": 0.9800314132997607,
+        "from": "Aria showed June nine coins.",
+        "mirror": true,
+        "reverse_cosine": 0.9615413132838877,
+        "to": "June showed Aria nine coins."
+      }
+    ],
+    "facts_after": {
+      "matched": 214,
+      "projected": 214,
+      "q56": 217,
+      "relative": 222
+    },
+    "same_frame": 171,
+    "same_text": 166,
+    "unanchored_in_mirrors": 6
+  },
+  "relative": {
+    "anchored": 166,
+    "errors": [],
+    "facts_after": {
+      "matched": 215,
+      "projected": 215,
+      "q56": 218,
+      "relative": 223
+    },
+    "same_frame": 172,
+    "same_text": 166,
+    "unanchored_in_mirrors": 6
+  }
+}

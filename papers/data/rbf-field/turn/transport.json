@@ -1,0 +1,59 @@
+{
+  "captions": 308,
+  "keys": {
+    "relative0": [
+      "ff72ad1041970e6ac6020686e6de1d24c79c02b60d5cc4f10cfe26c65547daef",
+      "676efc87902631ebbddccf3f61f78f7878746a54da506d43c866ba8c59c7bf9e"
+    ]
+  },
+  "pilot": {
+    "control": {
+      "facts": 362,
+      "n": 448,
+      "roles": 411,
+      "used": 2
+    },
+    "relative": {
+      "facts": 51,
+      "n": 64,
+      "roles": 59,
+      "used": 64
+    }
+  },
+  "projected": {
+    "anchored": 300,
+    "errors": [],
+    "facts_after": {
+      "matched": 379,
+      "projected": 388,
+      "q56": 384
+    },
+    "same_frame": 308,
+    "same_text": 300,
+    "unanchored_in_mirrors": 8
+  },
+  "q56": {
+    "anchored": 300,
+    "errors": [],
+    "facts_after": {
+      "matched": 379,
+      "projected": 388,
+      "q56": 384
+    },
+    "same_frame": 308,
+    "same_text": 300,
+    "unanchored_in_mirrors": 8
+  },
+  "relative": {
+    "anchored": 300,
+    "errors": [],
+    "facts_after": {
+      "matched": 379,
+      "projected": 388,
+      "q56": 384
+    },
+    "same_frame": 308,
+    "same_text": 300,
+    "unanchored_in_mirrors": 8
+  }
+}
