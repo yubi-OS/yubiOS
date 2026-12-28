@@ -20,6 +20,7 @@ explicit --cloudflare option. Feedback uses Q56 if direction.npz is installed.
 Pass --selector cosine to replay Q55b or --selector q56 to require Q56.
 Use --selector projected for the optional signed reader. It needs the Q56
 weights and five extra swap keys for a non-anchored event. Auto stays unchanged.
+Use --selector relative to add two relative-clause probes after projection.
 """
 
 import argparse
@@ -95,7 +96,7 @@ class Embeddings:
 
 
 def _selector(mode, weights):
-    if mode not in ("auto", "cosine", "q56", "projected"):
+    if mode not in ("auto", "cosine", "q56", "projected", "relative"):
         raise ValueError("unknown selector")
     if mode == "cosine":
         return None
@@ -104,6 +105,10 @@ def _selector(mode, weights):
         return None
     if not file.is_file():
         raise ValueError(f"Q56 requires {file}")
+    if mode == "relative":
+        from turn_relative import Relative
+
+        return Relative(weights)
     if mode == "projected":
         from turn_select import Projected
 
@@ -319,9 +324,9 @@ def main(argv=None):
         )
         sub.add_argument(
             "--selector",
-            choices=("auto", "cosine", "q56", "projected"),
+            choices=("auto", "cosine", "q56", "projected", "relative"),
             default="auto",
-            help="Auto uses Q56 when installed. Projected adds five swap keys per unanchored event. Explicit selection requires --cache or --cloudflare.",
+            help="Auto uses Q56 when installed. Projected adds five swap keys per unanchored event. Relative adds two more probes. Explicit selection requires --cache or --cloudflare.",
         )
         _source(
             sub,

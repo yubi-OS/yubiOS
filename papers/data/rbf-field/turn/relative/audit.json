@@ -1,0 +1,29 @@
+{
+  "blocks": 32,
+  "keys": 15758,
+  "literal_captions": 0,
+  "literal_one_to_whom_probes": 0,
+  "negative_blocks_per_split": 8,
+  "new_control_groups_per_split": 8,
+  "old_control_groups_per_split": 8,
+  "overlap": {
+    "exact_fact": 0,
+    "exact_text": 0,
+    "signature": 0
+  },
+  "recipient_active_per_split": 32,
+  "rows": 256,
+  "seed": 271231,
+  "sha256": "5b937d0c0b1bd386af09bb1df329ff71e20fa991c9c965d9a0b7ae01fa53d78c",
+  "split_rows": {
+    "cleft": [
+      0,
+      127
+    ],
+    "person_relative": [
+      128,
+      255
+    ]
+  },
+  "texts": 77714
+}
