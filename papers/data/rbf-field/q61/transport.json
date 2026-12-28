@@ -1,0 +1,51 @@
+{
+  "arms": {
+    "learned": {
+      "changed": 0,
+      "original_exact": 465,
+      "reports": 704,
+      "return_exact": 465,
+      "stable_wrong_nonempty": 111
+    },
+    "naive": {
+      "changed": 0,
+      "original_exact": 406,
+      "reports": 704,
+      "return_exact": 406,
+      "stable_wrong_nonempty": 298
+    },
+    "oracle": {
+      "changed": 0,
+      "original_exact": 683,
+      "reports": 704,
+      "return_exact": 683,
+      "stable_wrong_nonempty": 21
+    },
+    "slots": {
+      "changed": 2,
+      "original_exact": 0,
+      "reports": 704,
+      "return_exact": 0,
+      "stable_wrong_nonempty": 702
+    },
+    "syntax": {
+      "changed": 0,
+      "original_exact": 403,
+      "reports": 704,
+      "return_exact": 403,
+      "stable_wrong_nonempty": 173
+    },
+    "whole": {
+      "changed": 1,
+      "original_exact": 41,
+      "reports": 704,
+      "return_exact": 41,
+      "stable_wrong_nonempty": 662
+    }
+  },
+  "distinct": {
+    "captions": 980,
+    "same_frame": 978,
+    "same_words": 948
+  }
+}
