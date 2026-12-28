@@ -23,9 +23,7 @@ SIZES = {"q56": 9, "joint60": 9, "q56x": 13, "joint60x": 13}
 def crop(text):
     """Keep a unique, intact sentence in the two-period report grammar."""
     sentences = re.split(r"(?<=\.) +", text)
-    if len(sentences) != 2 or any(
-        not re.fullmatch(r"[^.?!]+\.", s) for s in sentences
-    ):
+    if len(sentences) != 2 or any(not re.fullmatch(r"[^.?!]+\.", s) for s in sentences):
         raise ValueError("expected two declarative sentences")
     found = []
     for sentence in sentences:
@@ -108,8 +106,7 @@ def score(root, indices, baseline_indices=None):
             if any(type(j) is not int or not 0 <= j < size for j in table[arm]):
                 raise ValueError("selection outside menu")
         return {
-            a: [m[j] for m, j in zip(menus, ix, strict=True)]
-            for a, ix in table.items()
+            a: [m[j] for m, j in zip(menus, ix, strict=True)] for a, ix in table.items()
         }
 
     sealed = {a: [old[a] for old in original] for a in SIZES}

@@ -1,0 +1,19 @@
+{
+  "pairs": 256,
+  "readers": {
+    "joint60": {
+      "below_gate": 256,
+      "contradicted": 85,
+      "source_checked": 56,
+      "supported": 98,
+      "unknown": 73
+    },
+    "q56": {
+      "below_gate": 256,
+      "contradicted": 159,
+      "source_checked": 112,
+      "supported": 29,
+      "unknown": 68
+    }
+  }
+}

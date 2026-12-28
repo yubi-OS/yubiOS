@@ -119,7 +119,7 @@ def signed(first, gap, cosine, rank):
     def split(v):
         return first * (max(max(v[:5]), max(v[6:])) - v[5])
 
-    return dict(cosine=split(cosine), q56=split(rank), joint60=first * gap)
+    return {"cosine": split(cosine), "q56": split(rank), "joint60": first * gap}
 
 
 def report(refs, weights, folder):
@@ -190,9 +190,7 @@ def report(refs, weights, folder):
     background = (np.arange(len(rows)) // 128) % 2 == 1
     return {
         "chart": atlas,
-        "scope": scope(
-            x, edit, background, pc1, state["center"], state["coef"][:, -1]
-        ),
+        "scope": scope(x, edit, background, pc1, state["center"], state["coef"][:, -1]),
         "return_lock_sha256": sha(folder / "return-lock.json"),
         "source": load(folder / "lists.json")["source"],
         "background": batches,

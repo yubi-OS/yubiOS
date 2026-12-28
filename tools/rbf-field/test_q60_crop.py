@@ -6,7 +6,16 @@ from tempfile import TemporaryDirectory
 
 from q53_data import load, save
 from q55_freeze import digest
-from q60_crop import SIZES, _changed, availability, crop, inventory, miss, prepare, score
+from q60_crop import (
+    SIZES,
+    _changed,
+    availability,
+    crop,
+    inventory,
+    miss,
+    prepare,
+    score,
+)
 from q60_panel import ROOT
 from q60_score import read
 
@@ -84,9 +93,7 @@ class TestCrop(unittest.TestCase):
         for root in (ROOT, ROOT / "replica"):
             _, menus, choices, _ = read(root)
             indices = {
-                arm: [
-                    m.index(c[arm]) for m, c in zip(menus, choices, strict=True)
-                ]
+                arm: [m.index(c[arm]) for m, c in zip(menus, choices, strict=True)]
                 for arm in SIZES
             }
             replay = score(root, indices)
