@@ -18,6 +18,8 @@ windows for the learned judge. Use the supplied pair and passage windows for
 write. A cache lookup never adds candidates. Network access requires an
 explicit --cloudflare option. Feedback uses Q56 if direction.npz is installed.
 Pass --selector cosine to replay Q55b or --selector q56 to require Q56.
+Use --selector projected for the optional signed reader. It needs the Q56
+weights and five extra swap keys for a non-anchored event. Auto stays unchanged.
 """
 
 import argparse
@@ -93,6 +95,8 @@ class Embeddings:
 
 
 def _selector(mode, weights):
+    if mode not in ("auto", "cosine", "q56", "projected"):
+        raise ValueError("unknown selector")
     if mode == "cosine":
         return None
     file = weights / "direction.npz"
@@ -100,19 +104,26 @@ def _selector(mode, weights):
         return None
     if not file.is_file():
         raise ValueError(f"Q56 requires {file}")
+    if mode == "projected":
+        from turn_select import Projected
+
+        return Projected(weights)
     from q56_select import Selector
 
     return Selector(weights)
 
 
-def _pick(row, proposal, vectors, selector):
+def _pick(row, proposal, vectors, selector, embeddings=None):
     """Keep the candidate list fixed and guard on the actual selected cosine."""
     from q54_decoder import unit
     from q55_generate import select
 
     if selector is None:
         return {**select(row, proposal, vectors), "selector": "cosine"}
-    choice = selector.select(row, deepcopy(proposal), vectors)
+    extra = (
+        {"embeddings": embeddings} if getattr(selector, "needs_mirrors", False) else {}
+    )
+    choice = selector.select(row, deepcopy(proposal), vectors, **extra)
     i = choice["index"]
     options = proposal["options"]
     if (
@@ -139,7 +150,9 @@ def decode(row, generator, embeddings=None, *, selector=None):
     if embeddings is not None:
         texts = [o["text"] for o in proposal["options"]]
         bank = embeddings.get(texts)
-        selected = _pick(row, proposal, np.stack([bank[t] for t in texts]), selector)
+        selected = _pick(
+            row, proposal, np.stack([bank[t] for t in texts]), selector, embeddings
+        )
     return {**proposal, "selected": selected, "verified": False}
 
 
@@ -304,9 +317,9 @@ def main(argv=None):
         )
         sub.add_argument(
             "--selector",
-            choices=("auto", "cosine", "q56"),
+            choices=("auto", "cosine", "q56", "projected"),
             default="auto",
-            help="Use Q56 when installed (auto), reproduce Q55b (cosine), or require Q56 (q56). Explicit selection requires --cache or --cloudflare.",
+            help="Auto uses Q56 when installed. Projected adds five swap keys per unanchored event. Explicit selection requires --cache or --cloudflare.",
         )
         _source(
             sub,
