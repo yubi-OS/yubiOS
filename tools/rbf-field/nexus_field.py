@@ -6,6 +6,7 @@ The last coordinate is a Gram index, not a truncated embedding dimension.
 """
 
 import hashlib
+import itertools
 import json
 import sys
 from pathlib import Path
@@ -124,7 +125,7 @@ def path(gram, split=ORIGINAL, balanced=True, steps=7, multiplier=1.0):
     mid = []
     paths = [w[:, k:].sum(1)]
     error = 0.0
-    for s, t in zip(grid, grid[1:]):
+    for s, t in itertools.pairwise(grid):
         step = (t - s) * s0
         a = 1 - s / t
         m2 = dot(w, m)
@@ -159,26 +160,26 @@ def path(gram, split=ORIGINAL, balanced=True, steps=7, multiplier=1.0):
     residual = float(np.max(abs(D - start - spread - reinforce - adjust)))
     if max(residual, error) > 1e-9:
         raise ArithmeticError("field identity")
-    return dict(
-        p=paths[-1],
-        initial=paths[0],
-        probs=np.stack(paths, 1),
-        raw=static,
-        sign=sign(paths[-1]),
-        D=D,
-        start=start,
-        spread=spread,
-        reinforce=reinforce,
-        adjust=adjust,
-        mean_norm=np.sqrt(dot(w, m)),
-        state_length=length,
-        fisher=fisher,
-        velocity=(D - start) / (127 * s0),
-        changes=np.stack(delta, 1),
-        growth=np.stack(mid, 1),
-        identity_error=error,
-        odds_error=residual,
-    )
+    return {
+        "p": paths[-1],
+        "initial": paths[0],
+        "probs": np.stack(paths, 1),
+        "raw": static,
+        "sign": sign(paths[-1]),
+        "D": D,
+        "start": start,
+        "spread": spread,
+        "reinforce": reinforce,
+        "adjust": adjust,
+        "mean_norm": np.sqrt(dot(w, m)),
+        "state_length": length,
+        "fisher": fisher,
+        "velocity": (D - start) / (127 * s0),
+        "changes": np.stack(delta, 1),
+        "growth": np.stack(mid, 1),
+        "identity_error": error,
+        "odds_error": residual,
+    }
 
 
 def rate(a):
@@ -190,7 +191,11 @@ def num(x):
 
 
 def repairs(hits, base):
-    return dict(correct=num(hits), repairs=num(hits & ~base), harms=num(base & ~hits))
+    return {
+        "correct": num(hits),
+        "repairs": num(hits & ~base),
+        "harms": num(base & ~hits),
+    }
 
 
 def summary(r, target, valid, base):
@@ -247,13 +252,13 @@ def evaluate(gram, obs, rows, reference=None):
     base = valid & (np.where(q56 == 5, 1, -1) == target)
     facts = correct[np.arange(n), q56]
     native = lens(gram, 1)
-    out = dict(
-        lists=n,
-        correct_participants=num(valid),
-        available=num(correct.any(1)),
-        q56_roles=num(base),
-        q56_facts=num(facts),
-    )
+    out = {
+        "lists": n,
+        "correct_participants": num(valid),
+        "available": num(correct.any(1)),
+        "q56_roles": num(base),
+        "q56_facts": num(facts),
+    }
     native_scale = scale(native)
     for steps in [7, 28]:
         cases = {}
@@ -302,12 +307,12 @@ def evaluate(gram, obs, rows, reference=None):
         g = lens(gram, power)
         rho = np.sqrt(np.maximum(0, g[:, init, :][:, :, init].mean((1, 2))))
         match = native_scale / scale(g)
-        st = dict(
-            rho=rate(rho),
-            lower_rho=num(rho < rho0 - 1e-12),
-            mean_dispersion=rate(1 - rho**2),
-            median_multiplier=float(np.median(match)),
-        )
+        st = {
+            "rho": rate(rho),
+            "lower_rho": num(rho < rho0 - 1e-12),
+            "mean_dispersion": rate(1 - rho**2),
+            "median_multiplier": float(np.median(match)),
+        }
         out["scales"][str(power)] = st
         for rule, factor in (("raw", np.ones(n)), ("matched", match)):
             cases = {}
@@ -328,14 +333,14 @@ def evaluate(gram, obs, rows, reference=None):
                 raise ArithmeticError("native head mismatch")
             hit = valid & (np.where(j == 5, 1, -1) == target)
             complete = correct[np.arange(n), j]
-            st[rule] = dict(
-                switches=num((c["sign"] == -1) & (d["sign"] == 1)),
-                frozen_role_head=repairs(hit, base),
-                frozen_full_head=repairs(complete, facts),
-                delta_role_interval=bootstrap(hit, base, group),
-                delta_fact_interval=bootstrap(complete, facts, group),
-                arms={k: summary(r, target, valid, base) for k, r in cases.items()},
-            )
+            st[rule] = {
+                "switches": num((c["sign"] == -1) & (d["sign"] == 1)),
+                "frozen_role_head": repairs(hit, base),
+                "frozen_full_head": repairs(complete, facts),
+                "delta_role_interval": bootstrap(hit, base, group),
+                "delta_fact_interval": bootstrap(complete, facts, group),
+                "arms": {k: summary(r, target, valid, base) for k, r in cases.items()},
+            }
     out["temperature"] = {
         str(s): {
             tag: summary(

@@ -12,7 +12,6 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import quantiles
 
-
 TRIPLES = {
     "base": ("first", "cosine", "hard"),
     "matched": ("pair", "cosine", "hard"),
@@ -195,7 +194,10 @@ def report(rows):
         "seed": SEED,
         "unit": "unordered name pair",
         "within": ["truth", "order", "voice"],
-        **{p: panel([r for r in rows if r["panel"] == p]) for p in ("primary", "factor")},
+        **{
+            p: panel([r for r in rows if r["panel"] == p])
+            for p in ("primary", "factor")
+        },
     }
 
 

@@ -1,0 +1,1188 @@
+{
+  "factor": {
+    "concentration": {
+      "aligned": {
+        "caption": {
+          "correct": 197,
+          "initial_reverse": 0,
+          "mean_reverse_mass": 0.014878960696629424,
+          "reverse": 0,
+          "spread": 0.3825286572361524,
+          "static_correct": 201,
+          "steps_growing": 1792
+        },
+        "direction": {
+          "correct": 59,
+          "initial_reverse": 252,
+          "mean_reverse_mass": 0.5963738933017897,
+          "reverse": 256,
+          "spread": 0.32365566895731757,
+          "static_correct": 139,
+          "steps_growing": 1792
+        },
+        "higher": 256,
+        "lower": 0,
+        "mean_rho": 0.9940374726517327
+      },
+      "original": {
+        "caption": {
+          "correct": 197,
+          "initial_reverse": 0,
+          "mean_reverse_mass": 0.16990474430876393,
+          "reverse": 0,
+          "spread": 1.5595235103845466,
+          "static_correct": 201,
+          "steps_growing": 1792
+        },
+        "direction": {
+          "correct": 59,
+          "initial_reverse": 252,
+          "mean_reverse_mass": 0.8314791344495502,
+          "reverse": 256,
+          "spread": 1.5109416057981033,
+          "static_correct": 139,
+          "steps_growing": 1792
+        },
+        "higher": 0,
+        "lower": 0,
+        "mean_rho": 0.9761243204468819
+      },
+      "orthogonal": {
+        "caption": {
+          "correct": 180,
+          "initial_reverse": 0,
+          "mean_reverse_mass": 0.4194828161884815,
+          "reverse": 39,
+          "spread": 2.2475858915299516,
+          "static_correct": 201,
+          "steps_growing": 1792
+        },
+        "direction": {
+          "correct": 59,
+          "initial_reverse": 252,
+          "mean_reverse_mass": 0.8788621738745268,
+          "reverse": 256,
+          "spread": 2.1839684679468534,
+          "static_correct": 139,
+          "steps_growing": 1792
+        },
+        "higher": 0,
+        "lower": 256,
+        "mean_rho": 0.9693356339911459
+      }
+    },
+    "covariance": {
+      "matrix": [
+        [
+          0.1737060546875,
+          0.0914306640625,
+          0.0567626953125
+        ],
+        [
+          0.0914306640625,
+          0.1358642578125,
+          0.061279296875
+        ],
+        [
+          0.0567626953125,
+          0.061279296875,
+          0.1085205078125
+        ]
+      ],
+      "readers": [
+        "first",
+        "cosine",
+        "hard"
+      ],
+      "shares": [
+        0.4364801864801865,
+        0.270979020979021,
+        0.2925407925407925
+      ]
+    },
+    "lenses": {
+      "0.5": {
+        "pair_by_form": {
+          "active/actor_first": {
+            "harms": 0,
+            "lens": 62,
+            "n": 64,
+            "native": 62,
+            "q56": 61,
+            "repairs": 0
+          },
+          "active/recipient_first": {
+            "harms": 0,
+            "lens": 52,
+            "n": 64,
+            "native": 52,
+            "q56": 53,
+            "repairs": 0
+          },
+          "passive/actor_first": {
+            "harms": 1,
+            "lens": 34,
+            "n": 64,
+            "native": 34,
+            "q56": 53,
+            "repairs": 1
+          },
+          "passive/recipient_first": {
+            "harms": 0,
+            "lens": 56,
+            "n": 64,
+            "native": 56,
+            "q56": 57,
+            "repairs": 0
+          }
+        },
+        "pair_matched": {
+          "correct": 204,
+          "harms": 1,
+          "interval": [
+            -0.01171875,
+            0.01171875
+          ],
+          "repairs": 1,
+          "ties": 0
+        },
+        "pair_raw": {
+          "correct": 204,
+          "harms": 1,
+          "interval": [
+            -0.01171875,
+            0.01171875
+          ],
+          "repairs": 1,
+          "ties": 0
+        },
+        "pair_static": {
+          "correct": 204,
+          "harms": 1,
+          "interval": [
+            -0.01171875,
+            0.01171875
+          ],
+          "repairs": 1,
+          "ties": 0
+        },
+        "symmetric_matched": {
+          "correct": 108,
+          "harms": 1,
+          "interval": [
+            -0.01171875,
+            0.0234375
+          ],
+          "repairs": 2,
+          "ties": 0
+        },
+        "symmetric_raw": {
+          "correct": 109,
+          "harms": 10,
+          "interval": [
+            -0.04296875,
+            0.05859375
+          ],
+          "repairs": 12,
+          "ties": 0
+        },
+        "symmetric_static": {
+          "correct": 201,
+          "harms": 17,
+          "interval": [
+            -0.0859375,
+            0.00390625
+          ],
+          "repairs": 7,
+          "ties": 0
+        },
+        "vote": {
+          "all_wrong": 14,
+          "independence_expected_all_wrong": 2.318359375,
+          "majority": {
+            "correct": 215,
+            "harms_vs_q56": 15,
+            "repairs_vs_q56": 6
+          },
+          "miss_patterns": {
+            "000": 179,
+            "001": 8,
+            "010": 8,
+            "011": 9,
+            "100": 20,
+            "101": 2,
+            "110": 16,
+            "111": 14
+          },
+          "readers": [
+            "pair",
+            "cosine",
+            "hard"
+          ],
+          "review": {
+            "budget": 63,
+            "q56_errors_at_equal_budget_low_gap": 17.0,
+            "q56_errors_at_equal_budget_random": 7.875,
+            "q56_errors_in_disagreements": 18,
+            "q56_errors_in_unanimity": 14
+          },
+          "unanimous": 193,
+          "variance_ratio": 1.8069948186528497,
+          "within_variance_of_mean": 0.07568359375,
+          "without_cross_covariance": 0.04188368055555555
+        }
+      },
+      "1.0": {
+        "pair_by_form": {
+          "active/actor_first": {
+            "harms": 0,
+            "lens": 62,
+            "n": 64,
+            "native": 62,
+            "q56": 61,
+            "repairs": 0
+          },
+          "active/recipient_first": {
+            "harms": 0,
+            "lens": 52,
+            "n": 64,
+            "native": 52,
+            "q56": 53,
+            "repairs": 0
+          },
+          "passive/actor_first": {
+            "harms": 0,
+            "lens": 34,
+            "n": 64,
+            "native": 34,
+            "q56": 53,
+            "repairs": 0
+          },
+          "passive/recipient_first": {
+            "harms": 0,
+            "lens": 56,
+            "n": 64,
+            "native": 56,
+            "q56": 57,
+            "repairs": 0
+          }
+        },
+        "pair_matched": {
+          "correct": 204,
+          "harms": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "repairs": 0,
+          "ties": 0
+        },
+        "pair_raw": {
+          "correct": 204,
+          "harms": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "repairs": 0,
+          "ties": 0
+        },
+        "pair_static": {
+          "correct": 204,
+          "harms": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "repairs": 0,
+          "ties": 0
+        },
+        "symmetric_matched": {
+          "correct": 107,
+          "harms": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "repairs": 0,
+          "ties": 0
+        },
+        "symmetric_raw": {
+          "correct": 107,
+          "harms": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "repairs": 0,
+          "ties": 0
+        },
+        "symmetric_static": {
+          "correct": 211,
+          "harms": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "repairs": 0,
+          "ties": 0
+        },
+        "vote": {
+          "all_wrong": 14,
+          "independence_expected_all_wrong": 2.306640625,
+          "majority": {
+            "correct": 216,
+            "harms_vs_q56": 15,
+            "repairs_vs_q56": 7
+          },
+          "miss_patterns": {
+            "000": 178,
+            "001": 9,
+            "010": 8,
+            "011": 9,
+            "100": 21,
+            "101": 1,
+            "110": 16,
+            "111": 14
+          },
+          "readers": [
+            "pair",
+            "cosine",
+            "hard"
+          ],
+          "review": {
+            "budget": 64,
+            "q56_errors_at_equal_budget_low_gap": 17.0,
+            "q56_errors_at_equal_budget_random": 8.0,
+            "q56_errors_in_disagreements": 18,
+            "q56_errors_in_unanimity": 14
+          },
+          "unanimous": 192,
+          "variance_ratio": 1.7878001297858532,
+          "within_variance_of_mean": 0.0747341579861111,
+          "without_cross_covariance": 0.041802300347222224
+        }
+      },
+      "2.0": {
+        "pair_by_form": {
+          "active/actor_first": {
+            "harms": 0,
+            "lens": 63,
+            "n": 64,
+            "native": 62,
+            "q56": 61,
+            "repairs": 1
+          },
+          "active/recipient_first": {
+            "harms": 1,
+            "lens": 55,
+            "n": 64,
+            "native": 52,
+            "q56": 53,
+            "repairs": 4
+          },
+          "passive/actor_first": {
+            "harms": 1,
+            "lens": 37,
+            "n": 64,
+            "native": 34,
+            "q56": 53,
+            "repairs": 4
+          },
+          "passive/recipient_first": {
+            "harms": 0,
+            "lens": 59,
+            "n": 64,
+            "native": 56,
+            "q56": 57,
+            "repairs": 3
+          }
+        },
+        "pair_matched": {
+          "correct": 214,
+          "harms": 2,
+          "interval": [
+            0.0078125,
+            0.07421875
+          ],
+          "repairs": 12,
+          "ties": 0
+        },
+        "pair_raw": {
+          "correct": 214,
+          "harms": 2,
+          "interval": [
+            0.0078125,
+            0.07421875
+          ],
+          "repairs": 12,
+          "ties": 0
+        },
+        "pair_static": {
+          "correct": 214,
+          "harms": 2,
+          "interval": [
+            0.0078125,
+            0.07421875
+          ],
+          "repairs": 12,
+          "ties": 0
+        },
+        "symmetric_matched": {
+          "correct": 112,
+          "harms": 0,
+          "interval": [
+            0.0,
+            0.046875
+          ],
+          "repairs": 5,
+          "ties": 0
+        },
+        "symmetric_raw": {
+          "correct": 114,
+          "harms": 15,
+          "interval": [
+            -0.04296875,
+            0.09765625
+          ],
+          "repairs": 22,
+          "ties": 0
+        },
+        "symmetric_static": {
+          "correct": 213,
+          "harms": 5,
+          "interval": [
+            -0.01953125,
+            0.03515625
+          ],
+          "repairs": 7,
+          "ties": 0
+        },
+        "vote": {
+          "all_wrong": 11,
+          "independence_expected_all_wrong": 1.9384765625,
+          "majority": {
+            "correct": 219,
+            "harms_vs_q56": 13,
+            "repairs_vs_q56": 8
+          },
+          "miss_patterns": {
+            "000": 182,
+            "001": 10,
+            "010": 10,
+            "011": 12,
+            "100": 17,
+            "110": 14,
+            "111": 11
+          },
+          "readers": [
+            "pair",
+            "cosine",
+            "hard"
+          ],
+          "review": {
+            "budget": 63,
+            "q56_errors_at_equal_budget_low_gap": 17.0,
+            "q56_errors_at_equal_budget_random": 7.875,
+            "q56_errors_in_disagreements": 21,
+            "q56_errors_in_unanimity": 11
+          },
+          "unanimous": 193,
+          "variance_ratio": 1.7202749140893472,
+          "within_variance_of_mean": 0.0678982204861111,
+          "without_cross_covariance": 0.039469401041666664
+        }
+      },
+      "4.0": {
+        "pair_by_form": {
+          "active/actor_first": {
+            "harms": 0,
+            "lens": 63,
+            "n": 64,
+            "native": 62,
+            "q56": 61,
+            "repairs": 1
+          },
+          "active/recipient_first": {
+            "harms": 2,
+            "lens": 56,
+            "n": 64,
+            "native": 52,
+            "q56": 53,
+            "repairs": 6
+          },
+          "passive/actor_first": {
+            "harms": 1,
+            "lens": 41,
+            "n": 64,
+            "native": 34,
+            "q56": 53,
+            "repairs": 8
+          },
+          "passive/recipient_first": {
+            "harms": 0,
+            "lens": 61,
+            "n": 64,
+            "native": 56,
+            "q56": 57,
+            "repairs": 5
+          }
+        },
+        "pair_matched": {
+          "correct": 221,
+          "harms": 3,
+          "interval": [
+            0.0234375,
+            0.11328125
+          ],
+          "repairs": 20,
+          "ties": 0
+        },
+        "pair_raw": {
+          "correct": 221,
+          "harms": 3,
+          "interval": [
+            0.0234375,
+            0.11328125
+          ],
+          "repairs": 20,
+          "ties": 0
+        },
+        "pair_static": {
+          "correct": 221,
+          "harms": 3,
+          "interval": [
+            0.0234375,
+            0.11328125
+          ],
+          "repairs": 20,
+          "ties": 0
+        },
+        "symmetric_matched": {
+          "correct": 113,
+          "harms": 4,
+          "interval": [
+            -0.015625,
+            0.06640625
+          ],
+          "repairs": 10,
+          "ties": 0
+        },
+        "symmetric_raw": {
+          "correct": 120,
+          "harms": 15,
+          "interval": [
+            -0.0234375,
+            0.125
+          ],
+          "repairs": 28,
+          "ties": 0
+        },
+        "symmetric_static": {
+          "correct": 214,
+          "harms": 7,
+          "interval": [
+            -0.01953125,
+            0.04296875
+          ],
+          "repairs": 10,
+          "ties": 0
+        },
+        "vote": {
+          "all_wrong": 11,
+          "independence_expected_all_wrong": 1.5927734375,
+          "majority": {
+            "correct": 221,
+            "harms_vs_q56": 11,
+            "repairs_vs_q56": 8
+          },
+          "miss_patterns": {
+            "000": 187,
+            "001": 10,
+            "010": 12,
+            "011": 12,
+            "100": 12,
+            "110": 12,
+            "111": 11
+          },
+          "readers": [
+            "pair",
+            "cosine",
+            "hard"
+          ],
+          "review": {
+            "budget": 58,
+            "q56_errors_at_equal_budget_low_gap": 15.0,
+            "q56_errors_at_equal_budget_random": 7.25,
+            "q56_errors_in_disagreements": 21,
+            "q56_errors_in_unanimity": 11
+          },
+          "unanimous": 198,
+          "variance_ratio": 1.7751332149200711,
+          "within_variance_of_mean": 0.0677761501736111,
+          "without_cross_covariance": 0.03818088107638889
+        }
+      }
+    }
+  },
+  "primary": {
+    "concentration": {
+      "aligned": {
+        "caption": {
+          "correct": 72,
+          "initial_reverse": 0,
+          "mean_reverse_mass": 0.015172532645726303,
+          "reverse": 0,
+          "spread": 0.3791991413343572,
+          "static_correct": 73,
+          "steps_growing": 672
+        },
+        "direction": {
+          "correct": 24,
+          "initial_reverse": 94,
+          "mean_reverse_mass": 0.5954192462679435,
+          "reverse": 96,
+          "spread": 0.32302385334389344,
+          "static_correct": 61,
+          "steps_growing": 672
+        },
+        "higher": 96,
+        "lower": 0,
+        "mean_rho": 0.993815342220629
+      },
+      "original": {
+        "caption": {
+          "correct": 72,
+          "initial_reverse": 0,
+          "mean_reverse_mass": 0.16959789283306334,
+          "reverse": 0,
+          "spread": 1.5323431206225961,
+          "static_correct": 73,
+          "steps_growing": 672
+        },
+        "direction": {
+          "correct": 24,
+          "initial_reverse": 94,
+          "mean_reverse_mass": 0.827907334670338,
+          "reverse": 96,
+          "spread": 1.4847677642854642,
+          "static_correct": 61,
+          "steps_growing": 672
+        },
+        "higher": 0,
+        "lower": 0,
+        "mean_rho": 0.9762459464431877
+      },
+      "orthogonal": {
+        "caption": {
+          "correct": 72,
+          "initial_reverse": 0,
+          "mean_reverse_mass": 0.3983211464718011,
+          "reverse": 6,
+          "spread": 2.1714252882468554,
+          "static_correct": 73,
+          "steps_growing": 672
+        },
+        "direction": {
+          "correct": 24,
+          "initial_reverse": 94,
+          "mean_reverse_mass": 0.8772856535741597,
+          "reverse": 96,
+          "spread": 2.1052795128629445,
+          "static_correct": 61,
+          "steps_growing": 672
+        },
+        "higher": 0,
+        "lower": 96,
+        "mean_rho": 0.9700729905719495
+      }
+    },
+    "covariance": {
+      "matrix": [
+        [
+          0.16319444444444456,
+          0.07725694444444445,
+          0.03559027777777776
+        ],
+        [
+          0.07725694444444445,
+          0.11588541666666681,
+          0.03342013888888888
+        ],
+        [
+          0.03559027777777776,
+          0.03342013888888888,
+          0.04817708333333339
+        ]
+      ],
+      "readers": [
+        "first",
+        "cosine",
+        "hard"
+      ],
+      "shares": [
+        0.5281899109792285,
+        0.24332344213649842,
+        0.22848664688427295
+      ]
+    },
+    "lenses": {
+      "0.5": {
+        "pair_by_form": {
+          "prose/actor_first": {
+            "harms": 0,
+            "lens": 39,
+            "n": 48,
+            "native": 39,
+            "q56": 46,
+            "repairs": 0
+          },
+          "prose/recipient_first": {
+            "harms": 1,
+            "lens": 44,
+            "n": 48,
+            "native": 45,
+            "q56": 44,
+            "repairs": 0
+          }
+        },
+        "pair_matched": {
+          "correct": 83,
+          "harms": 1,
+          "interval": [
+            -0.03260869565217391,
+            0.0
+          ],
+          "repairs": 0,
+          "ties": 0
+        },
+        "pair_raw": {
+          "correct": 83,
+          "harms": 1,
+          "interval": [
+            -0.03260869565217391,
+            0.0
+          ],
+          "repairs": 0,
+          "ties": 0
+        },
+        "pair_static": {
+          "correct": 83,
+          "harms": 1,
+          "interval": [
+            -0.03260869565217391,
+            0.0
+          ],
+          "repairs": 0,
+          "ties": 0
+        },
+        "symmetric_matched": {
+          "correct": 51,
+          "harms": 1,
+          "interval": [
+            -0.03260869565217391,
+            0.0
+          ],
+          "repairs": 0,
+          "ties": 0
+        },
+        "symmetric_raw": {
+          "correct": 53,
+          "harms": 5,
+          "interval": [
+            -0.052083333333333336,
+            0.07142857142857142
+          ],
+          "repairs": 6,
+          "ties": 0
+        },
+        "symmetric_static": {
+          "correct": 84,
+          "harms": 4,
+          "interval": [
+            -0.07368421052631578,
+            0.030303030303030304
+          ],
+          "repairs": 2,
+          "ties": 0
+        },
+        "vote": {
+          "all_wrong": 3,
+          "independence_expected_all_wrong": 0.1076388888888889,
+          "majority": {
+            "correct": 89,
+            "harms_vs_q56": 3,
+            "repairs_vs_q56": 2
+          },
+          "miss_patterns": {
+            "000": 75,
+            "001": 1,
+            "010": 6,
+            "011": 1,
+            "100": 7,
+            "110": 3,
+            "111": 3
+          },
+          "readers": [
+            "pair",
+            "cosine",
+            "hard"
+          ],
+          "review": {
+            "budget": 18,
+            "q56_errors_at_equal_budget_low_gap": 4.0,
+            "q56_errors_at_equal_budget_random": 1.125,
+            "q56_errors_in_disagreements": 3,
+            "q56_errors_in_unanimity": 3
+          },
+          "unanimous": 78,
+          "variance_ratio": 1.7332293291731666,
+          "within_variance_of_mean": 0.053578317901234566,
+          "without_cross_covariance": 0.030912422839506175
+        }
+      },
+      "1.0": {
+        "pair_by_form": {
+          "prose/actor_first": {
+            "harms": 0,
+            "lens": 39,
+            "n": 48,
+            "native": 39,
+            "q56": 46,
+            "repairs": 0
+          },
+          "prose/recipient_first": {
+            "harms": 0,
+            "lens": 45,
+            "n": 48,
+            "native": 45,
+            "q56": 44,
+            "repairs": 0
+          }
+        },
+        "pair_matched": {
+          "correct": 84,
+          "harms": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "repairs": 0,
+          "ties": 0
+        },
+        "pair_raw": {
+          "correct": 84,
+          "harms": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "repairs": 0,
+          "ties": 0
+        },
+        "pair_static": {
+          "correct": 84,
+          "harms": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "repairs": 0,
+          "ties": 0
+        },
+        "symmetric_matched": {
+          "correct": 52,
+          "harms": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "repairs": 0,
+          "ties": 0
+        },
+        "symmetric_raw": {
+          "correct": 52,
+          "harms": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "repairs": 0,
+          "ties": 0
+        },
+        "symmetric_static": {
+          "correct": 86,
+          "harms": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "repairs": 0,
+          "ties": 0
+        },
+        "vote": {
+          "all_wrong": 3,
+          "independence_expected_all_wrong": 0.10243055555555555,
+          "majority": {
+            "correct": 89,
+            "harms_vs_q56": 3,
+            "repairs_vs_q56": 2
+          },
+          "miss_patterns": {
+            "000": 76,
+            "001": 1,
+            "010": 6,
+            "011": 1,
+            "100": 6,
+            "110": 3,
+            "111": 3
+          },
+          "readers": [
+            "pair",
+            "cosine",
+            "hard"
+          ],
+          "review": {
+            "budget": 17,
+            "q56_errors_at_equal_budget_low_gap": 4.0,
+            "q56_errors_at_equal_budget_random": 1.0625,
+            "q56_errors_in_disagreements": 3,
+            "q56_errors_in_unanimity": 3
+          },
+          "unanimous": 79,
+          "variance_ratio": 1.7709677419354837,
+          "within_variance_of_mean": 0.05295138888888889,
+          "without_cross_covariance": 0.029899691358024696
+        }
+      },
+      "2.0": {
+        "pair_by_form": {
+          "prose/actor_first": {
+            "harms": 0,
+            "lens": 39,
+            "n": 48,
+            "native": 39,
+            "q56": 46,
+            "repairs": 0
+          },
+          "prose/recipient_first": {
+            "harms": 0,
+            "lens": 45,
+            "n": 48,
+            "native": 45,
+            "q56": 44,
+            "repairs": 0
+          }
+        },
+        "pair_matched": {
+          "correct": 84,
+          "harms": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "repairs": 0,
+          "ties": 0
+        },
+        "pair_raw": {
+          "correct": 84,
+          "harms": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "repairs": 0,
+          "ties": 0
+        },
+        "pair_static": {
+          "correct": 84,
+          "harms": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "repairs": 0,
+          "ties": 0
+        },
+        "symmetric_matched": {
+          "correct": 51,
+          "harms": 2,
+          "interval": [
+            -0.03260869565217391,
+            0.0
+          ],
+          "repairs": 1,
+          "ties": 0
+        },
+        "symmetric_raw": {
+          "correct": 51,
+          "harms": 5,
+          "interval": [
+            -0.056179775280898875,
+            0.03296703296703297
+          ],
+          "repairs": 4,
+          "ties": 0
+        },
+        "symmetric_static": {
+          "correct": 87,
+          "harms": 2,
+          "interval": [
+            -0.04,
+            0.07
+          ],
+          "repairs": 3,
+          "ties": 0
+        },
+        "vote": {
+          "all_wrong": 3,
+          "independence_expected_all_wrong": 0.10243055555555555,
+          "majority": {
+            "correct": 89,
+            "harms_vs_q56": 3,
+            "repairs_vs_q56": 2
+          },
+          "miss_patterns": {
+            "000": 76,
+            "001": 1,
+            "010": 6,
+            "011": 1,
+            "100": 6,
+            "110": 3,
+            "111": 3
+          },
+          "readers": [
+            "pair",
+            "cosine",
+            "hard"
+          ],
+          "review": {
+            "budget": 17,
+            "q56_errors_at_equal_budget_low_gap": 4.0,
+            "q56_errors_at_equal_budget_random": 1.0625,
+            "q56_errors_in_disagreements": 3,
+            "q56_errors_in_unanimity": 3
+          },
+          "unanimous": 79,
+          "variance_ratio": 1.7709677419354837,
+          "within_variance_of_mean": 0.05295138888888889,
+          "without_cross_covariance": 0.029899691358024696
+        }
+      },
+      "4.0": {
+        "pair_by_form": {
+          "prose/actor_first": {
+            "harms": 0,
+            "lens": 39,
+            "n": 48,
+            "native": 39,
+            "q56": 46,
+            "repairs": 0
+          },
+          "prose/recipient_first": {
+            "harms": 0,
+            "lens": 46,
+            "n": 48,
+            "native": 45,
+            "q56": 44,
+            "repairs": 1
+          }
+        },
+        "pair_matched": {
+          "correct": 85,
+          "harms": 0,
+          "interval": [
+            0.0,
+            0.03260869565217391
+          ],
+          "repairs": 1,
+          "ties": 0
+        },
+        "pair_raw": {
+          "correct": 85,
+          "harms": 0,
+          "interval": [
+            0.0,
+            0.03260869565217391
+          ],
+          "repairs": 1,
+          "ties": 0
+        },
+        "pair_static": {
+          "correct": 85,
+          "harms": 0,
+          "interval": [
+            0.0,
+            0.03260869565217391
+          ],
+          "repairs": 1,
+          "ties": 0
+        },
+        "symmetric_matched": {
+          "correct": 51,
+          "harms": 4,
+          "interval": [
+            -0.056179775280898875,
+            0.03260869565217391
+          ],
+          "repairs": 3,
+          "ties": 0
+        },
+        "symmetric_raw": {
+          "correct": 50,
+          "harms": 5,
+          "interval": [
+            -0.06382978723404255,
+            0.020618556701030927
+          ],
+          "repairs": 3,
+          "ties": 0
+        },
+        "symmetric_static": {
+          "correct": 86,
+          "harms": 2,
+          "interval": [
+            -0.043010752688172046,
+            0.05434782608695652
+          ],
+          "repairs": 2,
+          "ties": 0
+        },
+        "vote": {
+          "all_wrong": 3,
+          "independence_expected_all_wrong": 0.09722222222222222,
+          "majority": {
+            "correct": 89,
+            "harms_vs_q56": 3,
+            "repairs_vs_q56": 2
+          },
+          "miss_patterns": {
+            "000": 77,
+            "001": 1,
+            "010": 6,
+            "011": 1,
+            "100": 5,
+            "110": 3,
+            "111": 3
+          },
+          "readers": [
+            "pair",
+            "cosine",
+            "hard"
+          ],
+          "review": {
+            "budget": 16,
+            "q56_errors_at_equal_budget_low_gap": 4.0,
+            "q56_errors_at_equal_budget_random": 1.0,
+            "q56_errors_in_disagreements": 3,
+            "q56_errors_in_unanimity": 3
+          },
+          "unanimous": 80,
+          "variance_ratio": 1.814070351758794,
+          "within_variance_of_mean": 0.05222800925925926,
+          "without_cross_covariance": 0.02879050925925926
+        }
+      }
+    }
+  }
+}

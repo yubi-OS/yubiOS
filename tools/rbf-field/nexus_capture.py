@@ -4,8 +4,8 @@ Input order is the sorted source digest, independent of gold and grammar.
 Original option indices are 0..8. Five new mirrors follow the original nine.
 """
 
-from pathlib import Path
 import sys
+from pathlib import Path
 
 import numpy as np
 from nexus_blind import mirror, prep
@@ -39,7 +39,7 @@ def capture(root, weights):
         g = groups[k]
         p = picks[k]
         if g["route"] != "event":
-            observations.append(dict(key=k, route=g["route"]))
+            observations.append({"key": k, "route": g["route"]})
             continue
         opts = g["options"]
         extra = mirror(g)[1:]
@@ -58,31 +58,31 @@ def capture(root, weights):
             offset, np.where(np.arange(9) == 5, -offset[0], offset[0]), atol=1e-12
         ):
             raise ValueError("score decomposition")
-        entry = dict(
-            key=k,
-            route="event",
-            gram=len(grams),
-            offset=float(offset[0]),
-            choices={
+        entry = {
+            "key": k,
+            "route": "event",
+            "gram": len(grams),
+            "offset": float(offset[0]),
+            "choices": {
                 a: p[a] for a in ("first", "cosine", "hard", "q56", "no_voice", "back")
             },
-            gap=p["gap"],
-            frames=[opts[j]["frame"] for j in (0, 5, 6, 7)],
-        )
+            "gap": p["gap"],
+            "frames": [opts[j]["frame"] for j in (0, 5, 6, 7)],
+        }
         observations.append(entry)
         grams.append(G[np.triu_indices(16)])
     save(root / "observations.json", observations)
     np.savez_compressed(root / "geometry.npz", upper=np.asarray(grams))
     save(
         root / "capture.json",
-        dict(
-            rows=len(src),
-            events=len(grams),
-            pole="Q56 reference mean",
-            rank=sha(root / "rank.json"),
-            observations=sha(root / "observations.json"),
-            matrix=sha(root / "geometry.npz"),
-        ),
+        {
+            "rows": len(src),
+            "events": len(grams),
+            "pole": "Q56 reference mean",
+            "rank": sha(root / "rank.json"),
+            "observations": sha(root / "observations.json"),
+            "matrix": sha(root / "geometry.npz"),
+        },
     )
 
 
@@ -136,6 +136,10 @@ def delivered(root):
     panel = {digest(r["text"]): r for r in load(root / "panel.json")}
     groups = load(root / "proposals.json")
     picks = load(root / "picks.json")
+    save(
+        root / "selected.json",
+        {k: g["options"][picks[k]["q56"]]["text"] for k, g in groups.items()},
+    )
     results = {name: Counter() for name in ("primary", "factor")}
     for k, r in panel.items():
         base = groups[k]["options"][picks[k]["q56"]]

@@ -8,14 +8,14 @@ import sys
 from pathlib import Path
 
 import numpy as np
-import torch
 import ssm
 import ssm_codec
-from q53_data import save, load, sha
+import torch
+from q53_data import load, save, sha
 from q55_data import batches
 from q55_freeze import digest
 from q55b_generate import Generator, parse
-from q56v_acquire import verify, returns
+from q56v_acquire import returns, verify
 from q56v_mutex import choose_one
 from q57_cache import stream
 
@@ -62,18 +62,18 @@ def propose(weights, root):
     )
     batches(root, "feedback", primary)
     batches(root, "mirror", new)
-    info = dict(
-        source=meta,
-        weights=sha(weights / "direction.npz"),
-        proposals=sha(root / "proposals.json"),
-        rows=len(src),
-        events=sum(g["route"] == "event" for g in groups.values()),
-        entries=sum(len(g["options"]) for g in groups.values()),
-        strings=len(primary),
-        extra=len(new),
-        primary=digest("\n".join(primary)),
-        mirrors=digest("\n".join(new)),
-    )
+    info = {
+        "source": meta,
+        "weights": sha(weights / "direction.npz"),
+        "proposals": sha(root / "proposals.json"),
+        "rows": len(src),
+        "events": sum(g["route"] == "event" for g in groups.values()),
+        "entries": sum(len(g["options"]) for g in groups.values()),
+        "strings": len(primary),
+        "extra": len(new),
+        "primary": digest("\n".join(primary)),
+        "mirrors": digest("\n".join(new)),
+    }
     save(root / "lists.json", info)
     print(info)
 
@@ -93,7 +93,7 @@ def prep(root):
     for texts, key in [(bank, "primary"), (extra, "mirrors")]:
         if lock[key] != digest("\n".join(texts)):
             raise ValueError(key)
-    return src, groups, {**bank, **extra}, dict(feedback=fmeta, mirrors=emeta)
+    return src, groups, {**bank, **extra}, {"feedback": fmeta, "mirrors": emeta}
 
 
 class Offline:
@@ -152,7 +152,7 @@ def rank(weights, root):
 
 
 def finish(weights, root):
-    src, groups, bank, meta = prep(root)
+    _src, groups, bank, meta = prep(root)
     lock = load(root / "rank.json")
     if (
         lock["lists"] != sha(root / "lists.json")
@@ -178,11 +178,11 @@ def finish(weights, root):
     save(root / "received.json", received)
     save(
         root / "return-lock.json",
-        dict(
-            rank=sha(root / "rank.json"),
-            cache=keymeta,
-            received=sha(root / "received.json"),
-        ),
+        {
+            "rank": sha(root / "rank.json"),
+            "cache": keymeta,
+            "received": sha(root / "received.json"),
+        },
     )
 
 
