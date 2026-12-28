@@ -1,0 +1,404 @@
+{
+  "bundles": 11664,
+  "claim": {
+    "contradicted": 1098,
+    "inconsistent": 1152,
+    "supported": 4518,
+    "unknown": 4896
+  },
+  "claim_partition_coupled": 384,
+  "extra_partitions": 156,
+  "first_role_flipped": {
+    "claim_changed": 4008,
+    "false_exclusion": 774,
+    "partitions_changed": 10512,
+    "possible": 9414
+  },
+  "pairwise_overadmission_bundles": 156,
+  "partition_set_sizes": {
+    "0": 1152,
+    "1": 2556,
+    "2": 6048,
+    "3": 576,
+    "4": 84,
+    "5": 1248
+  },
+  "targets": {
+    "both": {
+      "comparison": {
+        "adaptive": {
+          "delivered_by_budget": [
+            0,
+            0,
+            0,
+            144,
+            3846,
+            7734,
+            11664
+          ],
+          "mean_reads": 4.994856
+        },
+        "facts_first": {
+          "delivered_by_budget": [
+            0,
+            0,
+            0,
+            0,
+            3702,
+            7590,
+            11664
+          ],
+          "mean_reads": 5.031893
+        },
+        "oracle": {
+          "delivered_by_budget": [
+            0,
+            0,
+            0,
+            1080,
+            9690,
+            11664,
+            11664
+          ],
+          "mean_reads": 4.076646
+        },
+        "policies_first": {
+          "delivered_by_budget": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            432,
+            11664
+          ],
+          "mean_reads": 5.962963
+        }
+      },
+      "defer_if_one_withheld": {
+        "fact": 33696,
+        "policy": 12222
+      },
+      "optimal_by_budget": [
+        0,
+        0,
+        0,
+        144,
+        3846,
+        7734,
+        11664
+      ],
+      "oracle_gap_example": [
+        {
+          "adaptive": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "answer": [
+            "contradicted",
+            [
+              "000"
+            ]
+          ],
+          "cards": [
+            0,
+            0,
+            0,
+            3,
+            0,
+            6
+          ],
+          "oracle": [
+            0,
+            1,
+            2,
+            4
+          ]
+        }
+      ]
+    },
+    "claim": {
+      "comparison": {
+        "adaptive": {
+          "delivered_by_budget": [
+            0,
+            0,
+            0,
+            4122,
+            6660,
+            9270,
+            11664
+          ],
+          "mean_reads": 4.280864
+        },
+        "facts_first": {
+          "delivered_by_budget": [
+            0,
+            0,
+            0,
+            3834,
+            6372,
+            8982,
+            11664
+          ],
+          "mean_reads": 4.354938
+        },
+        "oracle": {
+          "delivered_by_budget": [
+            0,
+            0,
+            0,
+            6354,
+            11016,
+            11664,
+            11664
+          ],
+          "mean_reads": 3.510802
+        },
+        "policies_first": {
+          "delivered_by_budget": [
+            0,
+            0,
+            0,
+            0,
+            864,
+            2520,
+            11664
+          ],
+          "mean_reads": 5.709877
+        }
+      },
+      "defer_if_one_withheld": {
+        "fact": 27432,
+        "policy": 8046
+      },
+      "optimal_by_budget": [
+        0,
+        0,
+        0,
+        4122,
+        6660,
+        9270,
+        11664
+      ],
+      "oracle_gap_example": [
+        {
+          "adaptive": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "answer": "contradicted",
+          "cards": [
+            0,
+            0,
+            0,
+            3,
+            0,
+            6
+          ],
+          "oracle": [
+            0,
+            1,
+            2,
+            4
+          ]
+        }
+      ]
+    },
+    "envelope": {
+      "comparison": {
+        "adaptive": {
+          "delivered_by_budget": [
+            0,
+            0,
+            0,
+            144,
+            3564,
+            7452,
+            11664
+          ],
+          "mean_reads": 5.04321
+        },
+        "facts_first": {
+          "delivered_by_budget": [
+            0,
+            0,
+            0,
+            0,
+            3420,
+            7308,
+            11664
+          ],
+          "mean_reads": 5.080247
+        },
+        "oracle": {
+          "delivered_by_budget": [
+            0,
+            0,
+            0,
+            1080,
+            9156,
+            11664,
+            11664
+          ],
+          "mean_reads": 4.122428
+        },
+        "policies_first": {
+          "delivered_by_budget": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            432,
+            11664
+          ],
+          "mean_reads": 5.962963
+        }
+      },
+      "defer_if_one_withheld": {
+        "fact": 33696,
+        "policy": 13068
+      },
+      "optimal_by_budget": [
+        0,
+        0,
+        0,
+        144,
+        3564,
+        7452,
+        11664
+      ],
+      "oracle_gap_example": [
+        {
+          "adaptive": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "answer": [
+            [
+              "000",
+              false
+            ]
+          ],
+          "cards": [
+            0,
+            0,
+            0,
+            3,
+            0,
+            6
+          ],
+          "oracle": [
+            0,
+            1,
+            2,
+            4
+          ]
+        }
+      ]
+    },
+    "partitions": {
+      "comparison": {
+        "adaptive": {
+          "delivered_by_budget": [
+            0,
+            0,
+            0,
+            144,
+            4656,
+            8544,
+            11664
+          ],
+          "mean_reads": 4.855967
+        },
+        "facts_first": {
+          "delivered_by_budget": [
+            0,
+            0,
+            0,
+            0,
+            4512,
+            8400,
+            11664
+          ],
+          "mean_reads": 4.893004
+        },
+        "oracle": {
+          "delivered_by_budget": [
+            0,
+            0,
+            0,
+            1080,
+            11040,
+            11664,
+            11664
+          ],
+          "mean_reads": 3.960905
+        },
+        "policies_first": {
+          "delivered_by_budget": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            432,
+            11664
+          ],
+          "mean_reads": 5.962963
+        }
+      },
+      "defer_if_one_withheld": {
+        "fact": 33696,
+        "policy": 9792
+      },
+      "optimal_by_budget": [
+        0,
+        0,
+        0,
+        144,
+        4656,
+        8544,
+        11664
+      ],
+      "oracle_gap_example": [
+        {
+          "adaptive": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "answer": [
+            "000"
+          ],
+          "cards": [
+            0,
+            0,
+            0,
+            3,
+            0,
+            6
+          ],
+          "oracle": [
+            0,
+            1,
+            2,
+            4
+          ]
+        }
+      ]
+    }
+  }
+}
