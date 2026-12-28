@@ -1,0 +1,1332 @@
+{
+  "arms": {
+    "cosine": {
+      "fact": {
+        "both_roles": 152,
+        "by_voice_and_position": [
+          [
+            113,
+            100
+          ],
+          [
+            76,
+            98
+          ]
+        ],
+        "complete_blocks": 15,
+        "correct": 387,
+        "delta": -0.10546875,
+        "harms": 67,
+        "interval": [
+          -0.14453125,
+          -0.0703125
+        ],
+        "repairs": 13
+      },
+      "role": {
+        "both_roles": 166,
+        "by_voice_and_position": [
+          [
+            121,
+            104
+          ],
+          [
+            86,
+            107
+          ]
+        ],
+        "complete_blocks": 18,
+        "correct": 418,
+        "delta": -0.1171875,
+        "harms": 74,
+        "interval": [
+          -0.15625,
+          -0.080078125
+        ],
+        "repairs": 14
+      },
+      "ties": 0
+    },
+    "cosine_half": {
+      "fact": {
+        "both_roles": 151,
+        "by_voice_and_position": [
+          [
+            112,
+            100
+          ],
+          [
+            76,
+            98
+          ]
+        ],
+        "complete_blocks": 14,
+        "correct": 386,
+        "delta": -0.107421875,
+        "harms": 69,
+        "interval": [
+          -0.146484375,
+          -0.072265625
+        ],
+        "repairs": 14
+      },
+      "role": {
+        "both_roles": 164,
+        "by_voice_and_position": [
+          [
+            120,
+            104
+          ],
+          [
+            85,
+            107
+          ]
+        ],
+        "complete_blocks": 16,
+        "correct": 416,
+        "delta": -0.12109375,
+        "harms": 77,
+        "interval": [
+          -0.16015625,
+          -0.083984375
+        ],
+        "repairs": 15
+      },
+      "ties": 0
+    },
+    "cosine_two": {
+      "fact": {
+        "both_roles": 152,
+        "by_voice_and_position": [
+          [
+            112,
+            101
+          ],
+          [
+            77,
+            98
+          ]
+        ],
+        "complete_blocks": 15,
+        "correct": 388,
+        "delta": -0.103515625,
+        "harms": 68,
+        "interval": [
+          -0.142578125,
+          -0.06640625
+        ],
+        "repairs": 15
+      },
+      "role": {
+        "both_roles": 166,
+        "by_voice_and_position": [
+          [
+            120,
+            105
+          ],
+          [
+            86,
+            107
+          ]
+        ],
+        "complete_blocks": 18,
+        "correct": 418,
+        "delta": -0.1171875,
+        "harms": 76,
+        "interval": [
+          -0.15625,
+          -0.078125
+        ],
+        "repairs": 16
+      },
+      "ties": 0
+    },
+    "matched": {
+      "fact": {
+        "both_roles": 195,
+        "by_voice_and_position": [
+          [
+            116,
+            111
+          ],
+          [
+            101,
+            106
+          ]
+        ],
+        "complete_blocks": 34,
+        "correct": 434,
+        "delta": -0.013671875,
+        "harms": 12,
+        "interval": [
+          -0.037109375,
+          0.005859375
+        ],
+        "repairs": 5
+      },
+      "role": {
+        "both_roles": 215,
+        "by_voice_and_position": [
+          [
+            125,
+            116
+          ],
+          [
+            113,
+            117
+          ]
+        ],
+        "complete_blocks": 40,
+        "correct": 471,
+        "delta": -0.013671875,
+        "harms": 12,
+        "interval": [
+          -0.037109375,
+          0.005859375
+        ],
+        "repairs": 5
+      },
+      "ties": 0
+    },
+    "matched_half": {
+      "fact": {
+        "both_roles": 195,
+        "by_voice_and_position": [
+          [
+            116,
+            111
+          ],
+          [
+            101,
+            106
+          ]
+        ],
+        "complete_blocks": 34,
+        "correct": 434,
+        "delta": -0.013671875,
+        "harms": 12,
+        "interval": [
+          -0.037109375,
+          0.005859375
+        ],
+        "repairs": 5
+      },
+      "role": {
+        "both_roles": 215,
+        "by_voice_and_position": [
+          [
+            125,
+            116
+          ],
+          [
+            113,
+            117
+          ]
+        ],
+        "complete_blocks": 40,
+        "correct": 471,
+        "delta": -0.013671875,
+        "harms": 12,
+        "interval": [
+          -0.037109375,
+          0.005859375
+        ],
+        "repairs": 5
+      },
+      "ties": 0
+    },
+    "matched_two": {
+      "fact": {
+        "both_roles": 196,
+        "by_voice_and_position": [
+          [
+            116,
+            111
+          ],
+          [
+            102,
+            106
+          ]
+        ],
+        "complete_blocks": 34,
+        "correct": 435,
+        "delta": -0.01171875,
+        "harms": 11,
+        "interval": [
+          -0.03515625,
+          0.0078125
+        ],
+        "repairs": 5
+      },
+      "role": {
+        "both_roles": 216,
+        "by_voice_and_position": [
+          [
+            125,
+            116
+          ],
+          [
+            114,
+            117
+          ]
+        ],
+        "complete_blocks": 40,
+        "correct": 472,
+        "delta": -0.01171875,
+        "harms": 11,
+        "interval": [
+          -0.03515625,
+          0.0078125
+        ],
+        "repairs": 5
+      },
+      "ties": 0
+    },
+    "mean": {
+      "fact": {
+        "both_roles": 144,
+        "by_voice_and_position": [
+          [
+            105,
+            94
+          ],
+          [
+            88,
+            94
+          ]
+        ],
+        "complete_blocks": 14,
+        "correct": 381,
+        "delta": -0.1171875,
+        "harms": 81,
+        "interval": [
+          -0.16015625,
+          -0.072265625
+        ],
+        "repairs": 21
+      },
+      "role": {
+        "both_roles": 161,
+        "by_voice_and_position": [
+          [
+            113,
+            100
+          ],
+          [
+            99,
+            103
+          ]
+        ],
+        "complete_blocks": 19,
+        "correct": 415,
+        "delta": -0.123046875,
+        "harms": 86,
+        "interval": [
+          -0.169921875,
+          -0.076171875
+        ],
+        "repairs": 23
+      },
+      "ties": 0
+    },
+    "mean_half": {
+      "fact": {
+        "both_roles": 146,
+        "by_voice_and_position": [
+          [
+            105,
+            96
+          ],
+          [
+            88,
+            95
+          ]
+        ],
+        "complete_blocks": 16,
+        "correct": 384,
+        "delta": -0.111328125,
+        "harms": 79,
+        "interval": [
+          -0.15625,
+          -0.06640625
+        ],
+        "repairs": 22
+      },
+      "role": {
+        "both_roles": 163,
+        "by_voice_and_position": [
+          [
+            113,
+            102
+          ],
+          [
+            99,
+            104
+          ]
+        ],
+        "complete_blocks": 21,
+        "correct": 418,
+        "delta": -0.1171875,
+        "harms": 84,
+        "interval": [
+          -0.166015625,
+          -0.0703125
+        ],
+        "repairs": 24
+      },
+      "ties": 0
+    },
+    "mean_two": {
+      "fact": {
+        "both_roles": 147,
+        "by_voice_and_position": [
+          [
+            106,
+            95
+          ],
+          [
+            89,
+            95
+          ]
+        ],
+        "complete_blocks": 17,
+        "correct": 385,
+        "delta": -0.109375,
+        "harms": 78,
+        "interval": [
+          -0.15625,
+          -0.064453125
+        ],
+        "repairs": 22
+      },
+      "role": {
+        "both_roles": 164,
+        "by_voice_and_position": [
+          [
+            114,
+            101
+          ],
+          [
+            100,
+            104
+          ]
+        ],
+        "complete_blocks": 22,
+        "correct": 419,
+        "delta": -0.115234375,
+        "harms": 83,
+        "interval": [
+          -0.1640625,
+          -0.06640625
+        ],
+        "repairs": 24
+      },
+      "ties": 0
+    },
+    "pair": {
+      "fact": {
+        "both_roles": 150,
+        "by_voice_and_position": [
+          [
+            108,
+            103
+          ],
+          [
+            61,
+            108
+          ]
+        ],
+        "complete_blocks": 7,
+        "correct": 380,
+        "delta": -0.119140625,
+        "harms": 77,
+        "interval": [
+          -0.158203125,
+          -0.083984375
+        ],
+        "repairs": 16
+      },
+      "role": {
+        "both_roles": 166,
+        "by_voice_and_position": [
+          [
+            116,
+            108
+          ],
+          [
+            70,
+            118
+          ]
+        ],
+        "complete_blocks": 9,
+        "correct": 412,
+        "delta": -0.12890625,
+        "harms": 83,
+        "interval": [
+          -0.16796875,
+          -0.091796875
+        ],
+        "repairs": 17
+      },
+      "ties": 0
+    },
+    "pair_half": {
+      "fact": {
+        "both_roles": 151,
+        "by_voice_and_position": [
+          [
+            107,
+            102
+          ],
+          [
+            61,
+            110
+          ]
+        ],
+        "complete_blocks": 6,
+        "correct": 380,
+        "delta": -0.119140625,
+        "harms": 76,
+        "interval": [
+          -0.16015625,
+          -0.08203125
+        ],
+        "repairs": 15
+      },
+      "role": {
+        "both_roles": 167,
+        "by_voice_and_position": [
+          [
+            115,
+            107
+          ],
+          [
+            70,
+            120
+          ]
+        ],
+        "complete_blocks": 8,
+        "correct": 412,
+        "delta": -0.12890625,
+        "harms": 82,
+        "interval": [
+          -0.169921875,
+          -0.091796875
+        ],
+        "repairs": 16
+      },
+      "ties": 0
+    },
+    "pair_head": {
+      "fact": {
+        "both_roles": 195,
+        "by_voice_and_position": [
+          [
+            117,
+            111
+          ],
+          [
+            100,
+            106
+          ]
+        ],
+        "complete_blocks": 33,
+        "correct": 434,
+        "delta": -0.013671875,
+        "harms": 10,
+        "interval": [
+          -0.033203125,
+          0.00390625
+        ],
+        "repairs": 3
+      },
+      "role": {
+        "both_roles": 215,
+        "by_voice_and_position": [
+          [
+            126,
+            116
+          ],
+          [
+            112,
+            117
+          ]
+        ],
+        "complete_blocks": 39,
+        "correct": 471,
+        "delta": -0.013671875,
+        "harms": 10,
+        "interval": [
+          -0.033203125,
+          0.00390625
+        ],
+        "repairs": 3
+      },
+      "ties": 0
+    },
+    "pair_head_half": {
+      "fact": {
+        "both_roles": 195,
+        "by_voice_and_position": [
+          [
+            117,
+            111
+          ],
+          [
+            100,
+            106
+          ]
+        ],
+        "complete_blocks": 33,
+        "correct": 434,
+        "delta": -0.013671875,
+        "harms": 10,
+        "interval": [
+          -0.033203125,
+          0.00390625
+        ],
+        "repairs": 3
+      },
+      "role": {
+        "both_roles": 215,
+        "by_voice_and_position": [
+          [
+            126,
+            116
+          ],
+          [
+            112,
+            117
+          ]
+        ],
+        "complete_blocks": 39,
+        "correct": 471,
+        "delta": -0.013671875,
+        "harms": 10,
+        "interval": [
+          -0.033203125,
+          0.00390625
+        ],
+        "repairs": 3
+      },
+      "ties": 0
+    },
+    "pair_head_two": {
+      "fact": {
+        "both_roles": 196,
+        "by_voice_and_position": [
+          [
+            117,
+            111
+          ],
+          [
+            101,
+            106
+          ]
+        ],
+        "complete_blocks": 34,
+        "correct": 435,
+        "delta": -0.01171875,
+        "harms": 9,
+        "interval": [
+          -0.029296875,
+          0.005859375
+        ],
+        "repairs": 3
+      },
+      "role": {
+        "both_roles": 216,
+        "by_voice_and_position": [
+          [
+            126,
+            116
+          ],
+          [
+            113,
+            117
+          ]
+        ],
+        "complete_blocks": 40,
+        "correct": 472,
+        "delta": -0.01171875,
+        "harms": 9,
+        "interval": [
+          -0.029296875,
+          0.005859375
+        ],
+        "repairs": 3
+      },
+      "ties": 0
+    },
+    "pair_two": {
+      "fact": {
+        "both_roles": 151,
+        "by_voice_and_position": [
+          [
+            106,
+            102
+          ],
+          [
+            61,
+            110
+          ]
+        ],
+        "complete_blocks": 7,
+        "correct": 379,
+        "delta": -0.12109375,
+        "harms": 78,
+        "interval": [
+          -0.162109375,
+          -0.083984375
+        ],
+        "repairs": 16
+      },
+      "role": {
+        "both_roles": 167,
+        "by_voice_and_position": [
+          [
+            114,
+            107
+          ],
+          [
+            70,
+            120
+          ]
+        ],
+        "complete_blocks": 9,
+        "correct": 411,
+        "delta": -0.130859375,
+        "harms": 84,
+        "interval": [
+          -0.171875,
+          -0.09375
+        ],
+        "repairs": 17
+      },
+      "ties": 0
+    },
+    "q56": {
+      "fact": {
+        "both_roles": 202,
+        "by_voice_and_position": [
+          [
+            119,
+            113
+          ],
+          [
+            103,
+            106
+          ]
+        ],
+        "complete_blocks": 38,
+        "correct": 441,
+        "delta": 0.0,
+        "harms": 0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "repairs": 0
+      },
+      "role": {
+        "both_roles": 222,
+        "by_voice_and_position": [
+          [
+            128,
+            118
+          ],
+          [
+            115,
+            117
+          ]
+        ],
+        "complete_blocks": 44,
+        "correct": 478,
+        "delta": 0.0,
+        "harms": 0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "repairs": 0
+      },
+      "ties": 0
+    },
+    "q56_half": {
+      "fact": {
+        "both_roles": 202,
+        "by_voice_and_position": [
+          [
+            119,
+            113
+          ],
+          [
+            103,
+            106
+          ]
+        ],
+        "complete_blocks": 38,
+        "correct": 441,
+        "delta": 0.0,
+        "harms": 0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "repairs": 0
+      },
+      "role": {
+        "both_roles": 222,
+        "by_voice_and_position": [
+          [
+            128,
+            118
+          ],
+          [
+            115,
+            117
+          ]
+        ],
+        "complete_blocks": 44,
+        "correct": 478,
+        "delta": 0.0,
+        "harms": 0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "repairs": 0
+      },
+      "ties": 0
+    },
+    "q56_two": {
+      "fact": {
+        "both_roles": 203,
+        "by_voice_and_position": [
+          [
+            119,
+            113
+          ],
+          [
+            104,
+            106
+          ]
+        ],
+        "complete_blocks": 39,
+        "correct": 442,
+        "delta": 0.001953125,
+        "harms": 0,
+        "interval": [
+          0.0,
+          0.005859375
+        ],
+        "repairs": 1
+      },
+      "role": {
+        "both_roles": 223,
+        "by_voice_and_position": [
+          [
+            128,
+            118
+          ],
+          [
+            116,
+            117
+          ]
+        ],
+        "complete_blocks": 45,
+        "correct": 479,
+        "delta": 0.001953125,
+        "harms": 0,
+        "interval": [
+          0.0,
+          0.005859375
+        ],
+        "repairs": 1
+      },
+      "ties": 0
+    }
+  },
+  "available": 482,
+  "n": 512,
+  "participants": 512,
+  "phase": {
+    "matched": {
+      "alternating_flip_hits": 261,
+      "alternating_flip_power_error": 0.0,
+      "fair_flip_mean_sd": 0.006079757430079821,
+      "hits": 471,
+      "mention": {
+        "c4_share": [
+          0.8861326010559851,
+          0.03978633989521886,
+          0.034294719153577256,
+          0.03978633989521886
+        ],
+        "c4_undefined_circle": 0,
+        "c8_first_pair_range": [
+          0.5436240258363804,
+          0.6349712895940279
+        ],
+        "c8_odd_share": 0.7173526388116628,
+        "c8_share": [
+          0.20772727166328203,
+          0.30428836477035265,
+          0.024393476401953003,
+          0.05438795463547887,
+          0.02613313672114917,
+          0.05438795463547887,
+          0.024393476401953003,
+          0.30428836477035265
+        ],
+        "max_abs_errors": {
+          "c4_circle": 4.965068306494546e-16,
+          "c4_interaction": 0.0,
+          "c4_inverse": 2.7755575615628914e-17,
+          "c4_log_ratio": 2.0816681711721685e-17,
+          "c4_mean": 0.0,
+          "c4_parseval": 8.673617379884035e-19,
+          "c4_rotated_contrasts": 0.0,
+          "c8_inverse": 2.7755575615628914e-17,
+          "c8_role_swap": 0.0,
+          "odd": 1.734723475976807e-18,
+          "odd_permutations": 8.673617379884035e-19,
+          "parseval": 1.734723475976807e-18,
+          "walsh_inverse": 2.7755575615628914e-17
+        },
+        "walsh_share": {
+          "mean": 0.20772727166328203,
+          "mention": 0.0071408631964865465,
+          "role": 0.678405329392703,
+          "role_mention": 0.004676046413325791,
+          "role_voice": 0.02610968057320586,
+          "role_voice_mention": 0.008161582432428106,
+          "voice": 0.04164608960741946,
+          "voice_mention": 0.02613313672114917
+        }
+      },
+      "position": {
+        "c4_share": [
+          0.8861326010559851,
+          0.03978633989521886,
+          0.034294719153577256,
+          0.03978633989521886
+        ],
+        "c4_undefined_circle": 0,
+        "c8_first_pair_range": [
+          0.5171628961807291,
+          0.6818522043202896
+        ],
+        "c8_odd_share": 0.7377890098835446,
+        "c8_share": [
+          0.207727271663282,
+          0.29377897803793024,
+          0.023161068010372623,
+          0.0751155269038421,
+          0.008161582432428104,
+          0.0751155269038421,
+          0.023161068010372623,
+          0.29377897803793024
+        ],
+        "max_abs_errors": {
+          "c4_circle": 4.965068306494546e-16,
+          "c4_interaction": 0.0,
+          "c4_inverse": 2.7755575615628914e-17,
+          "c4_log_ratio": 2.0816681711721685e-17,
+          "c4_mean": 0.0,
+          "c4_parseval": 8.673617379884035e-19,
+          "c4_rotated_contrasts": 0.0,
+          "c8_inverse": 2.7755575615628914e-17,
+          "c8_role_swap": 0.0,
+          "odd": 1.3010426069826053e-18,
+          "odd_permutations": 1.3010426069826053e-18,
+          "parseval": 1.734723475976807e-18,
+          "walsh_inverse": 2.7755575615628914e-17
+        },
+        "walsh_share": {
+          "mean": 0.20772727166328203,
+          "position": 0.004676046413325791,
+          "role": 0.678405329392703,
+          "role_position": 0.0071408631964865465,
+          "role_voice": 0.02610968057320586,
+          "role_voice_position": 0.02613313672114917,
+          "voice": 0.04164608960741946,
+          "voice_position": 0.008161582432428106
+        }
+      },
+      "signed_mean": 0.04774660011688685,
+      "ties": 0,
+      "truth_cosine": 0.8085573673482395
+    },
+    "pair": {
+      "alternating_flip_hits": 270,
+      "alternating_flip_power_error": 0.0,
+      "fair_flip_mean_sd": 0.0006272505653398507,
+      "hits": 412,
+      "mention": {
+        "c4_share": [
+          0.6588778116418886,
+          0.11518492599025897,
+          0.11075233637759345,
+          0.11518492599025897
+        ],
+        "c4_undefined_circle": 0,
+        "c8_first_pair_range": [
+          0.34886204299185203,
+          0.5479970835549777
+        ],
+        "c8_odd_share": 0.6593172338653565,
+        "c8_share": [
+          0.19248596146674915,
+          0.2664850926512911,
+          0.032786328987676895,
+          0.0631735242813871,
+          0.08262414669254074,
+          0.0631735242813871,
+          0.032786328987676895,
+          0.2664850926512911
+        ],
+        "max_abs_errors": {
+          "c4_circle": 5.558049685633556e-16,
+          "c4_interaction": 0.0,
+          "c4_inverse": 0.0,
+          "c4_log_ratio": 0.0,
+          "c4_mean": 0.0,
+          "c4_parseval": 2.710505431213761e-20,
+          "c4_rotated_contrasts": 0.0,
+          "c8_inverse": 3.469446951953614e-18,
+          "c8_role_swap": 0.0,
+          "odd": 2.710505431213761e-20,
+          "odd_permutations": 2.0328790734103208e-20,
+          "parseval": 5.421010862427522e-20,
+          "walsh_inverse": 0.0
+        },
+        "walsh_share": {
+          "mean": 0.19248596146674915,
+          "mention": 0.021210349223123374,
+          "role": 0.4663918501751395,
+          "role_mention": 0.01179069343335948,
+          "role_voice": 0.15300650057180468,
+          "role_voice_mention": 0.02812818968505262,
+          "voice": 0.04436230875223043,
+          "voice_mention": 0.08262414669254074
+        }
+      },
+      "position": {
+        "c4_share": [
+          0.6588778116418886,
+          0.11518492599025897,
+          0.11075233637759345,
+          0.11518492599025897
+        ],
+        "c4_undefined_circle": 0,
+        "c8_first_pair_range": [
+          0.34589778454399134,
+          0.6486998076515507
+        ],
+        "c8_odd_share": 0.7232328466626081,
+        "c8_share": [
+          0.19248596146674915,
+          0.29120351929036153,
+          0.02807650109279496,
+          0.0704129040409426,
+          0.02812818968505262,
+          0.0704129040409426,
+          0.02807650109279496,
+          0.29120351929036153
+        ],
+        "max_abs_errors": {
+          "c4_circle": 5.558049685633556e-16,
+          "c4_interaction": 0.0,
+          "c4_inverse": 0.0,
+          "c4_log_ratio": 0.0,
+          "c4_mean": 0.0,
+          "c4_parseval": 2.710505431213761e-20,
+          "c4_rotated_contrasts": 0.0,
+          "c8_inverse": 3.469446951953614e-18,
+          "c8_role_swap": 0.0,
+          "odd": 8.131516293641283e-20,
+          "odd_permutations": 2.0328790734103208e-20,
+          "parseval": 1.0842021724855044e-19,
+          "walsh_inverse": 0.0
+        },
+        "walsh_share": {
+          "mean": 0.19248596146674915,
+          "position": 0.01179069343335948,
+          "role": 0.4663918501751395,
+          "role_position": 0.021210349223123374,
+          "role_voice": 0.15300650057180468,
+          "role_voice_position": 0.08262414669254074,
+          "voice": 0.04436230875223043,
+          "voice_position": 0.02812818968505262
+        }
+      },
+      "signed_mean": 0.004292328924134649,
+      "ties": 0,
+      "truth_cosine": 0.5841675422736055
+    },
+    "q56": {
+      "alternating_flip_hits": 254,
+      "alternating_flip_power_error": 0.0,
+      "fair_flip_mean_sd": 0.00671455955552256,
+      "hits": 478,
+      "mention": {
+        "c4_share": [
+          0.8842254849182172,
+          0.03592769839966122,
+          0.043919118282459965,
+          0.03592769839966122
+        ],
+        "c4_undefined_circle": 0,
+        "c8_first_pair_range": [
+          0.5503499975970377,
+          0.6559219220942277
+        ],
+        "c8_odd_share": 0.7370286577137348,
+        "c8_share": [
+          0.191565076150851,
+          0.3136259885919684,
+          0.018685033197003566,
+          0.054888340264899124,
+          0.03403619974140706,
+          0.054888340264899124,
+          0.018685033197003566,
+          0.3136259885919684
+        ],
+        "max_abs_errors": {
+          "c4_circle": 5.551115123125783e-16,
+          "c4_interaction": 0.0,
+          "c4_inverse": 0.0,
+          "c4_log_ratio": 0.0,
+          "c4_mean": 0.0,
+          "c4_parseval": 4.336808689942018e-19,
+          "c4_rotated_contrasts": 0.0,
+          "c8_inverse": 2.7755575615628914e-17,
+          "c8_role_swap": 0.0,
+          "odd": 2.6020852139652106e-18,
+          "odd_permutations": 2.6020852139652106e-18,
+          "parseval": 3.469446951953614e-18,
+          "walsh_inverse": 0.0
+        },
+        "walsh_share": {
+          "mean": 0.191565076150851,
+          "mention": 0.006614244385277349,
+          "role": 0.6926604087673665,
+          "role_mention": 0.005435106778763512,
+          "role_voice": 0.029050223626551776,
+          "role_voice_mention": 0.009882918541052887,
+          "voice": 0.03075582200872978,
+          "voice_mention": 0.03403619974140706
+        }
+      },
+      "position": {
+        "c4_share": [
+          0.8842254849182172,
+          0.03592769839966122,
+          0.043919118282459965,
+          0.03592769839966122
+        ],
+        "c4_undefined_circle": 0,
+        "c8_first_pair_range": [
+          0.5187587930004175,
+          0.7093199279760672
+        ],
+        "c8_odd_share": 0.7623610765206027,
+        "c8_share": [
+          0.191565076150851,
+          0.3028134993837885,
+          0.018095464393746652,
+          0.07836703887651286,
+          0.009882918541052887,
+          0.07836703887651286,
+          0.018095464393746652,
+          0.3028134993837885
+        ],
+        "max_abs_errors": {
+          "c4_circle": 5.551115123125783e-16,
+          "c4_interaction": 0.0,
+          "c4_inverse": 0.0,
+          "c4_log_ratio": 0.0,
+          "c4_mean": 0.0,
+          "c4_parseval": 4.336808689942018e-19,
+          "c4_rotated_contrasts": 0.0,
+          "c8_inverse": 2.7755575615628914e-17,
+          "c8_role_swap": 0.0,
+          "odd": 2.6020852139652106e-18,
+          "odd_permutations": 1.734723475976807e-18,
+          "parseval": 2.6020852139652106e-18,
+          "walsh_inverse": 0.0
+        },
+        "walsh_share": {
+          "mean": 0.191565076150851,
+          "position": 0.005435106778763512,
+          "role": 0.6926604087673665,
+          "role_position": 0.006614244385277349,
+          "role_voice": 0.029050223626551776,
+          "role_voice_position": 0.03403619974140706,
+          "voice": 0.03075582200872978,
+          "voice_position": 0.009882918541052887
+        }
+      },
+      "signed_mean": 0.05251281582570526,
+      "ties": 0,
+      "truth_cosine": 0.8136131734177922
+    },
+    "returned": {
+      "alternating_flip_hits": 254,
+      "alternating_flip_power_error": 0.0,
+      "fair_flip_mean_sd": 0.0013904351097883182,
+      "hits": 478,
+      "mention": {
+        "c4_share": [
+          0.746708660107095,
+          0.09985577385061854,
+          0.053579792191668474,
+          0.09985577385061854
+        ],
+        "c4_undefined_circle": 2,
+        "c8_first_pair_range": [
+          0.556391368507863,
+          0.6838876652761552
+        ],
+        "c8_odd_share": 0.818926433146568,
+        "c8_share": [
+          0.10200058642508882,
+          0.33106971748385644,
+          0.03139156010640663,
+          0.07839349908942758,
+          0.016289860215529955,
+          0.07839349908942758,
+          0.03139156010640663,
+          0.33106971748385644
+        ],
+        "max_abs_errors": {
+          "c4_circle": 5.79553433516819e-16,
+          "c4_interaction": 0.0,
+          "c4_inverse": 0.0,
+          "c4_log_ratio": 0.0,
+          "c4_mean": 0.0,
+          "c4_parseval": 1.0842021724855044e-19,
+          "c4_rotated_contrasts": 0.0,
+          "c8_inverse": 1.3877787807814457e-17,
+          "c8_role_swap": 0.0,
+          "odd": 3.2526065174565133e-19,
+          "odd_permutations": 8.131516293641283e-20,
+          "parseval": 2.168404344971009e-19,
+          "walsh_inverse": 0.0
+        },
+        "walsh_share": {
+          "mean": 0.10200058642508882,
+          "mention": 0.015905184011243863,
+          "role": 0.6447080736820058,
+          "role_mention": 0.01573802800213357,
+          "role_voice": 0.12119039948629005,
+          "role_voice_mention": 0.03728993197613851,
+          "voice": 0.04687793620156941,
+          "voice_mention": 0.016289860215529955
+        }
+      },
+      "position": {
+        "c4_share": [
+          0.746708660107095,
+          0.09985577385061854,
+          0.053579792191668474,
+          0.09985577385061854
+        ],
+        "c4_undefined_circle": 2,
+        "c8_first_pair_range": [
+          0.5555359108805286,
+          0.6869163866778217
+        ],
+        "c8_odd_share": 0.7980935173950698,
+        "c8_share": [
+          0.10200058642508882,
+          0.3269132960357195,
+          0.031307982101851484,
+          0.07213346266181539,
+          0.03728993197613851,
+          0.07213346266181539,
+          0.031307982101851484,
+          0.3269132960357195
+        ],
+        "max_abs_errors": {
+          "c4_circle": 5.79553433516819e-16,
+          "c4_interaction": 0.0,
+          "c4_inverse": 0.0,
+          "c4_log_ratio": 0.0,
+          "c4_mean": 0.0,
+          "c4_parseval": 1.0842021724855044e-19,
+          "c4_rotated_contrasts": 0.0,
+          "c8_inverse": 8.673617379884035e-18,
+          "c8_role_swap": 0.0,
+          "odd": 2.168404344971009e-19,
+          "odd_permutations": 8.131516293641283e-20,
+          "parseval": 2.168404344971009e-19,
+          "walsh_inverse": 0.0
+        },
+        "walsh_share": {
+          "mean": 0.10200058642508882,
+          "position": 0.01573802800213357,
+          "role": 0.6447080736820058,
+          "role_position": 0.015905184011243863,
+          "role_voice": 0.12119039948629005,
+          "role_voice_position": 0.016289860215529955,
+          "voice": 0.04687793620156941,
+          "voice_position": 0.03728993197613851
+        }
+      },
+      "signed_mean": 0.009633638401153935,
+      "ties": 0,
+      "truth_cosine": 0.6953943902598929
+    }
+  },
+  "primary_pass": false,
+  "ratio_residuals": {
+    "_half": {
+      "log_reciprocal": 2.220446049250313e-16,
+      "ratio_margin": 1.734723475976807e-18,
+      "ratio_product": 2.220446049250313e-16,
+      "recover_A_relative": 2.220446049250313e-16,
+      "recover_B_relative": 2.220446049250313e-16,
+      "summed_amount": 0.0
+    },
+    "_two": {
+      "log_reciprocal": 4.440892098500626e-16,
+      "ratio_margin": 8.673617379884035e-19,
+      "ratio_product": 2.220446049250313e-16,
+      "recover_A_relative": 2.220446049250313e-16,
+      "recover_B_relative": 2.220446049250313e-16,
+      "summed_amount": 0.0
+    },
+    "native": {
+      "log_reciprocal": 4.440892098500626e-16,
+      "ratio_margin": 1.734723475976807e-18,
+      "ratio_product": 2.220446049250313e-16,
+      "recover_A_relative": 2.220446049250313e-16,
+      "recover_B_relative": 2.220446049250313e-16,
+      "summed_amount": 0.0
+    }
+  },
+  "return": {
+    "matched": {
+      "fact": 434,
+      "harm": 0,
+      "n": 512,
+      "persistent_wrong": 78,
+      "repair": 0,
+      "role": 471,
+      "same_fact": 512,
+      "same_text": 505
+    },
+    "q56": {
+      "fact": 441,
+      "harm": 0,
+      "n": 512,
+      "persistent_wrong": 71,
+      "repair": 0,
+      "role": 478,
+      "same_fact": 512,
+      "same_text": 505
+    }
+  }
+}
