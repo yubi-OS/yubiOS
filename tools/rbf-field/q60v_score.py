@@ -71,6 +71,16 @@ def payload(f):
     return (f["count"], f["item"]) if f else None
 
 
+def binding(morning, evening, f):
+    """Post hoc classification of a dual-report error, independent of field order."""
+    if f is None:
+        return "deferred"
+    if f in (morning, evening):
+        return "exact"
+    new = sorted(k for k in morning if f[k] not in (morning[k], evening[k]))
+    return "new_" + "_".join(new) if new else "recombined"
+
+
 def diagnostic(rows, preds):
     groups = [preds[i : i + len(KINDS)] for i in range(0, len(preds), len(KINDS))]
     change = Counter()
@@ -105,6 +115,14 @@ def by_view(rows, pred, options):
             stats["proposed_verb"] += bool(f and f["verb"] == r["plan"])
         if r["kind"] in FAMILIES["dual"]:
             other = r["evening"]
+            if len({payload(o) for o in menu}) > 1:
+                raise ValueError("menu no longer fixes the payload")
+            stats["binding_" + binding(target, other, f)] += 1
+            stats["crossed_count_item"] += bool(
+                f
+                and payload(f)
+                in ((target["count"], other["item"]), (other["count"], target["item"]))
+            )
             stats["evening"] += f == other
             stats["either"] += f in (target, other)
             stats["evening_payload"] += payload(f) == payload(other)

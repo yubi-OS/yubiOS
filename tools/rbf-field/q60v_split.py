@@ -49,9 +49,7 @@ def pairs(rows):
 
 
 def summary(gold, predictions, matched):
-    hits = [
-        (m == a, e == b) for (m, e), (a, b) in zip(gold, predictions, strict=True)
-    ]
+    hits = [(m == a, e == b) for (m, e), (a, b) in zip(gold, predictions, strict=True)]
     count = Counter(map(sum, hits))
     return {
         "morning": sum(m for m, _ in hits),

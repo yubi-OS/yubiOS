@@ -59,9 +59,11 @@ class Split(unittest.TestCase):
             k = digest(r["text"])
             f = r["morning"] or r["evening"]
             other = dict(f, negative=not f["negative"])
-            menus[k] = [phrase(f), phrase(other)] + [
-                phrase(dict(f, count=j)) for j in range(2, 12) if j != f["count"]
-            ] + [phrase(f, "passive"), phrase(other, "passive")]
+            menus[k] = (
+                [phrase(f), phrase(other)]
+                + [phrase(dict(f, count=j)) for j in range(2, 12) if j != f["count"]]
+                + [phrase(f, "passive"), phrase(other, "passive")]
+            )
             picks[k] = dict.fromkeys(ARMS, 0)
             if i == 0:
                 picks[k]["q56_13"] = 1

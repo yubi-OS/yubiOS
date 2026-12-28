@@ -1,0 +1,605 @@
+{
+  "families": {
+    "dual": {
+      "difference_pp": -0.13020833333333334,
+      "dyad_deltas": [
+        4,
+        -4,
+        0,
+        0,
+        0,
+        1,
+        -1,
+        -1
+      ],
+      "harms": 8,
+      "repairs": 7,
+      "sign_flip_two_sided": 1.0
+    },
+    "proposal": {
+      "difference_pp": 3.7760416666666665,
+      "dyad_deltas": [
+        2,
+        6,
+        2,
+        -1,
+        16,
+        -9,
+        12,
+        1
+      ],
+      "harms": 24,
+      "repairs": 53,
+      "sign_flip_two_sided": 0.25
+    },
+    "solo": {
+      "difference_pp": 0.5208333333333334,
+      "dyad_deltas": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "harms": 0,
+      "repairs": 2,
+      "sign_flip_two_sided": 1.0
+    }
+  },
+  "groups": [
+    "Aria/Tess",
+    "Cleo/David",
+    "Esme/June",
+    "Hugo/Omar",
+    "Iris/Milo",
+    "Kai/Priya",
+    "Luca/Zane",
+    "Nora/Ravi"
+  ],
+  "kinds": {
+    "evening": {
+      "arms": {
+        "base_13": {
+          "direction": 378,
+          "fact": 375,
+          "other_fact": 0,
+          "payload": 384,
+          "polarity": 384,
+          "verb": 381
+        },
+        "base_9": {
+          "direction": 378,
+          "fact": 375,
+          "other_fact": 0,
+          "payload": 384,
+          "polarity": 384,
+          "verb": 381
+        },
+        "mix_13": {
+          "direction": 362,
+          "fact": 356,
+          "other_fact": 0,
+          "payload": 384,
+          "polarity": 384,
+          "verb": 378
+        },
+        "mix_9": {
+          "direction": 362,
+          "fact": 356,
+          "other_fact": 0,
+          "payload": 384,
+          "polarity": 384,
+          "verb": 378
+        },
+        "q56_13": {
+          "direction": 362,
+          "fact": 359,
+          "other_fact": 0,
+          "payload": 384,
+          "polarity": 384,
+          "verb": 381
+        },
+        "q56_9": {
+          "direction": 362,
+          "fact": 359,
+          "other_fact": 0,
+          "payload": 384,
+          "polarity": 384,
+          "verb": 381
+        },
+        "q60_13": {
+          "direction": 357,
+          "fact": 351,
+          "other_fact": 0,
+          "payload": 384,
+          "polarity": 384,
+          "verb": 378
+        },
+        "q60_9": {
+          "direction": 357,
+          "fact": 351,
+          "other_fact": 0,
+          "payload": 384,
+          "polarity": 384,
+          "verb": 378
+        }
+      },
+      "mix_13_vs_q56_13": {
+        "difference_pp": -0.78125,
+        "dyad_deltas": [
+          0,
+          0,
+          -2,
+          0,
+          0,
+          0,
+          0,
+          -1
+        ],
+        "harms": 3,
+        "repairs": 0,
+        "sign_flip_two_sided": 0.5
+      },
+      "non_event": 0,
+      "offered": {
+        "13": 383,
+        "9": 382
+      },
+      "rows": 384
+    },
+    "evening_first": {
+      "arms": {
+        "base_13": {
+          "direction": 175,
+          "fact": 3,
+          "other_fact": 37,
+          "payload": 59,
+          "polarity": 285,
+          "verb": 157
+        },
+        "base_9": {
+          "direction": 177,
+          "fact": 3,
+          "other_fact": 37,
+          "payload": 59,
+          "polarity": 287,
+          "verb": 166
+        },
+        "mix_13": {
+          "direction": 187,
+          "fact": 3,
+          "other_fact": 29,
+          "payload": 59,
+          "polarity": 281,
+          "verb": 158
+        },
+        "mix_9": {
+          "direction": 186,
+          "fact": 3,
+          "other_fact": 29,
+          "payload": 59,
+          "polarity": 286,
+          "verb": 161
+        },
+        "q56_13": {
+          "direction": 187,
+          "fact": 3,
+          "other_fact": 34,
+          "payload": 59,
+          "polarity": 284,
+          "verb": 160
+        },
+        "q56_9": {
+          "direction": 186,
+          "fact": 2,
+          "other_fact": 34,
+          "payload": 59,
+          "polarity": 287,
+          "verb": 163
+        },
+        "q60_13": {
+          "direction": 171,
+          "fact": 3,
+          "other_fact": 29,
+          "payload": 59,
+          "polarity": 281,
+          "verb": 158
+        },
+        "q60_9": {
+          "direction": 171,
+          "fact": 3,
+          "other_fact": 29,
+          "payload": 59,
+          "polarity": 285,
+          "verb": 160
+        }
+      },
+      "mix_13_vs_q56_13": {
+        "difference_pp": 0.0,
+        "dyad_deltas": [
+          1,
+          -2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "harms": 2,
+        "repairs": 2,
+        "sign_flip_two_sided": 1.0
+      },
+      "non_event": 0,
+      "offered": {
+        "13": 38,
+        "9": 21
+      },
+      "rows": 384
+    },
+    "morning_first": {
+      "arms": {
+        "base_13": {
+          "direction": 212,
+          "fact": 35,
+          "other_fact": 6,
+          "payload": 166,
+          "polarity": 296,
+          "verb": 207
+        },
+        "base_9": {
+          "direction": 209,
+          "fact": 34,
+          "other_fact": 6,
+          "payload": 166,
+          "polarity": 295,
+          "verb": 213
+        },
+        "mix_13": {
+          "direction": 198,
+          "fact": 28,
+          "other_fact": 4,
+          "payload": 166,
+          "polarity": 315,
+          "verb": 211
+        },
+        "mix_9": {
+          "direction": 201,
+          "fact": 30,
+          "other_fact": 6,
+          "payload": 166,
+          "polarity": 304,
+          "verb": 213
+        },
+        "q56_13": {
+          "direction": 198,
+          "fact": 29,
+          "other_fact": 5,
+          "payload": 166,
+          "polarity": 297,
+          "verb": 205
+        },
+        "q56_9": {
+          "direction": 201,
+          "fact": 29,
+          "other_fact": 5,
+          "payload": 166,
+          "polarity": 294,
+          "verb": 208
+        },
+        "q60_13": {
+          "direction": 204,
+          "fact": 31,
+          "other_fact": 4,
+          "payload": 166,
+          "polarity": 315,
+          "verb": 211
+        },
+        "q60_9": {
+          "direction": 205,
+          "fact": 31,
+          "other_fact": 6,
+          "payload": 166,
+          "polarity": 303,
+          "verb": 212
+        }
+      },
+      "mix_13_vs_q56_13": {
+        "difference_pp": -0.2604166666666667,
+        "dyad_deltas": [
+          3,
+          -2,
+          -1,
+          0,
+          0,
+          1,
+          -1,
+          -1
+        ],
+        "harms": 6,
+        "repairs": 5,
+        "sign_flip_two_sided": 1.0
+      },
+      "non_event": 0,
+      "offered": {
+        "13": 113,
+        "9": 78
+      },
+      "rows": 384
+    },
+    "plan_no": {
+      "arms": {
+        "base_13": {
+          "direction": 339,
+          "fact": 278,
+          "other_fact": 0,
+          "payload": 384,
+          "polarity": 384,
+          "verb": 316
+        },
+        "base_9": {
+          "direction": 331,
+          "fact": 274,
+          "other_fact": 0,
+          "payload": 384,
+          "polarity": 372,
+          "verb": 331
+        },
+        "mix_13": {
+          "direction": 343,
+          "fact": 293,
+          "other_fact": 0,
+          "payload": 384,
+          "polarity": 384,
+          "verb": 328
+        },
+        "mix_9": {
+          "direction": 349,
+          "fact": 288,
+          "other_fact": 0,
+          "payload": 384,
+          "polarity": 358,
+          "verb": 339
+        },
+        "q56_13": {
+          "direction": 343,
+          "fact": 284,
+          "other_fact": 0,
+          "payload": 384,
+          "polarity": 384,
+          "verb": 313
+        },
+        "q56_9": {
+          "direction": 349,
+          "fact": 279,
+          "other_fact": 0,
+          "payload": 384,
+          "polarity": 358,
+          "verb": 330
+        },
+        "q60_13": {
+          "direction": 350,
+          "fact": 297,
+          "other_fact": 0,
+          "payload": 384,
+          "polarity": 384,
+          "verb": 328
+        },
+        "q60_9": {
+          "direction": 350,
+          "fact": 289,
+          "other_fact": 0,
+          "payload": 384,
+          "polarity": 355,
+          "verb": 342
+        }
+      },
+      "mix_13_vs_q56_13": {
+        "difference_pp": 2.34375,
+        "dyad_deltas": [
+          0,
+          1,
+          0,
+          -1,
+          10,
+          -5,
+          4,
+          0
+        ],
+        "harms": 15,
+        "repairs": 24,
+        "sign_flip_two_sided": 0.6875
+      },
+      "non_event": 0,
+      "offered": {
+        "13": 382,
+        "9": 337
+      },
+      "rows": 384
+    },
+    "plan_yes": {
+      "arms": {
+        "base_13": {
+          "direction": 341,
+          "fact": 261,
+          "other_fact": 0,
+          "payload": 384,
+          "polarity": 384,
+          "verb": 298
+        },
+        "base_9": {
+          "direction": 340,
+          "fact": 270,
+          "other_fact": 0,
+          "payload": 384,
+          "polarity": 384,
+          "verb": 307
+        },
+        "mix_13": {
+          "direction": 335,
+          "fact": 277,
+          "other_fact": 0,
+          "payload": 384,
+          "polarity": 384,
+          "verb": 320
+        },
+        "mix_9": {
+          "direction": 335,
+          "fact": 285,
+          "other_fact": 0,
+          "payload": 384,
+          "polarity": 384,
+          "verb": 329
+        },
+        "q56_13": {
+          "direction": 335,
+          "fact": 257,
+          "other_fact": 0,
+          "payload": 384,
+          "polarity": 384,
+          "verb": 293
+        },
+        "q56_9": {
+          "direction": 335,
+          "fact": 270,
+          "other_fact": 0,
+          "payload": 384,
+          "polarity": 384,
+          "verb": 312
+        },
+        "q60_13": {
+          "direction": 342,
+          "fact": 285,
+          "other_fact": 0,
+          "payload": 384,
+          "polarity": 384,
+          "verb": 320
+        },
+        "q60_9": {
+          "direction": 341,
+          "fact": 291,
+          "other_fact": 0,
+          "payload": 384,
+          "polarity": 384,
+          "verb": 328
+        }
+      },
+      "mix_13_vs_q56_13": {
+        "difference_pp": 5.208333333333333,
+        "dyad_deltas": [
+          2,
+          5,
+          2,
+          0,
+          6,
+          -4,
+          8,
+          1
+        ],
+        "harms": 9,
+        "repairs": 29,
+        "sign_flip_two_sided": 0.125
+      },
+      "non_event": 0,
+      "offered": {
+        "13": 382,
+        "9": 374
+      },
+      "rows": 384
+    },
+    "solo": {
+      "arms": {
+        "base_13": {
+          "direction": 371,
+          "fact": 367,
+          "other_fact": 0,
+          "payload": 384,
+          "polarity": 384,
+          "verb": 380
+        },
+        "base_9": {
+          "direction": 371,
+          "fact": 368,
+          "other_fact": 0,
+          "payload": 384,
+          "polarity": 384,
+          "verb": 381
+        },
+        "mix_13": {
+          "direction": 372,
+          "fact": 370,
+          "other_fact": 0,
+          "payload": 384,
+          "polarity": 384,
+          "verb": 382
+        },
+        "mix_9": {
+          "direction": 372,
+          "fact": 371,
+          "other_fact": 0,
+          "payload": 384,
+          "polarity": 384,
+          "verb": 383
+        },
+        "q56_13": {
+          "direction": 372,
+          "fact": 368,
+          "other_fact": 0,
+          "payload": 384,
+          "polarity": 384,
+          "verb": 380
+        },
+        "q56_9": {
+          "direction": 372,
+          "fact": 369,
+          "other_fact": 0,
+          "payload": 384,
+          "polarity": 384,
+          "verb": 381
+        },
+        "q60_13": {
+          "direction": 370,
+          "fact": 368,
+          "other_fact": 0,
+          "payload": 384,
+          "polarity": 384,
+          "verb": 382
+        },
+        "q60_9": {
+          "direction": 370,
+          "fact": 369,
+          "other_fact": 0,
+          "payload": 384,
+          "polarity": 384,
+          "verb": 383
+        }
+      },
+      "mix_13_vs_q56_13": {
+        "difference_pp": 0.5208333333333334,
+        "dyad_deltas": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "harms": 0,
+        "repairs": 2,
+        "sign_flip_two_sided": 1.0
+      },
+      "non_event": 0,
+      "offered": {
+        "13": 384,
+        "9": 384
+      },
+      "rows": 384
+    }
+  },
+  "rows": 2304
+}

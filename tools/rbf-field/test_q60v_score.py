@@ -11,10 +11,25 @@ from q60v_changes import tally
 from q60v_panel import SEED, generate, texts, unused
 from q60v_run import rank
 from q60v_runtime import MixedCheck
-from q60v_score import contrast
+from q60v_score import binding, by_view, contrast
 
 
 class Validation(unittest.TestCase):
+    def test_binding_is_joint(self):
+        row = generate()[4]
+        a, b = row["morning"], row["evening"]
+        crossed = dict(a, count=b["count"])
+        self.assertEqual(binding(a, b, a), "exact")
+        self.assertEqual(binding(a, b, b), "exact")
+        self.assertEqual(binding(a, b, None), "deferred")
+        self.assertEqual(binding(a, b, crossed), "recombined")
+        self.assertEqual(binding(a, b, dict(crossed, verb="other")), "new_verb")
+        metrics = by_view([row], [crossed], [[crossed]])
+        self.assertEqual(metrics["crossed_count_item"], 1)
+        self.assertEqual(metrics["neither_offered"], 1)
+        with self.assertRaises(ValueError):
+            by_view([row], [a], [[a, b]])
+
     def test_pair_population(self):
         self.assertEqual(set(sum(unused(), ())), set(PEOPLE))
         rows = generate()
