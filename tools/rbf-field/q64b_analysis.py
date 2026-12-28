@@ -11,6 +11,36 @@ from q64b_score import groups, paired, predictions, record
 METHODS = ("q64", "originals", "augmented", "q64b")
 
 
+def four_cells(group, selected):
+    """Count only complete polarity squares, including absent routes as misses."""
+    grid = {}
+    for r in group:
+        group_id = (r["block"], r["form"], r["flip"])
+        key = (r["facts"][0]["negative"], r["view"])
+        grid.setdefault(group_id, {})[key] = (
+            r["facts"][0],
+            selected[digest(r["text"])],
+        )
+    if len(grid) != 128 or any(len(x) != 4 for x in grid.values()):
+        raise ValueError("incomplete sign contrast")
+    out = {}
+    for name in METHODS:
+        hits = Counter()
+        for square in grid.values():
+            hits["n"] += 1
+            hits["sign"] += all(
+                f["negative"] == s.get(name, {}).get("negative")
+                for f, s in square.values()
+            )
+            hits["exact"] += all(f == s.get(name) for f, s in square.values())
+            for neg in (False, True):
+                f, g = [square[neg, view][1].get(name) for view in ("cue", "neutral")]
+                hits["comparable"] += bool(f and g)
+                hits["flip"] += bool(f and g and f["negative"] != g["negative"])
+        out[name] = hits
+    return out
+
+
 def analyze(folder):
     data, bank = record(folder)
     variants = frozen(folder, "controls")
@@ -34,6 +64,7 @@ def analyze(folder):
         if any(dict(base, negative=f["negative"]) != f for f in (one, two)):
             raise ValueError("control changed a protected field")
         selected[k] = dict(zip(METHODS, (base, one, two, frames["q64b"]), strict=True))
+    squares = {}
     summary = {}
     intervention = {}
     misses = {}
@@ -79,6 +110,7 @@ def analyze(folder):
         summary[name] = c
         if name not in PANELS:
             continue
+        squares[name] = four_cells(group, selected)
         intervention[name] = {}
         for sign in ("affirmative", "denied"):
             cue = [
@@ -107,6 +139,11 @@ def analyze(folder):
             ):
                 raise ValueError("fixed menu audit")
             intervention[name][sign] = test
-    result = {"sign": summary, "fixed": intervention, "errors": misses}
+    result = {
+        "four_cells": squares,
+        "sign": summary,
+        "fixed": intervention,
+        "errors": misses,
+    }
     save(folder / "analysis.json", result)
     return result
