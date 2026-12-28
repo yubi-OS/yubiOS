@@ -20,7 +20,7 @@ VIEWS = {
 }
 
 
-def _group(rows):
+def _group(rows, modifier=False):
     """Independently identify five views of each literal transfer."""
     groups = defaultdict(dict)
     dyads = defaultdict(set)
@@ -55,9 +55,12 @@ def _group(rows):
             ):
                 raise ValueError("proposal wording or sign")
         clause = clause[0].upper() + clause[1:] + "."
-        if not r["text"].endswith(".") or clause.split(" that ", 1)[1] != phrase(
-            g, r["style"]
-        ):
+        target = clause.split(" that ", 1)[1]
+        if modifier:
+            if target.count("actually ") != 1:
+                raise ValueError("missing modifier")
+            target = target.replace("actually ", "")
+        if not r["text"].endswith(".") or target != phrase(g, r["style"]):
             raise ValueError("target mismatch")
         if view in groups[clause]:
             raise ValueError("duplicate view")
@@ -112,7 +115,7 @@ def verify(folder):
         lock = read(receipt)
         if any(sha(folder / (k + ".json")) != lock[k] for k in files):
             raise ValueError("broken receipt " + receipt)
-    groups = _group(read("panel"))
+    groups = _group(read("panel"), modifier=read("freeze").get("edit") == "actually")
     captions, menus, picks = read("captions"), read("menu"), read("picks")
     if menus.keys() != picks.keys() or len(menus) != 2560:
         raise ValueError("missing predictions")

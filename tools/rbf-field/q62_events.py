@@ -49,10 +49,14 @@ def summarize(events, relation):
     }
 
 
-def decode_scoped(text, model, generator, embeddings, selector):
+def decode_scoped(text, model, generator, embeddings, selector, *, identity_model=None):
     if embeddings is None or selector is None:
         raise ValueError("scoped events require candidate feedback")
     status = infer(model, text)
+    if identity_model is not None:
+        from q62_identity import relation
+
+        status["identity"] = relation(identity_model, text, status["mentions"])
     events = []
     for m in status["mentions"]:
         a, b = m["span"]

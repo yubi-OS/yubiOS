@@ -30,10 +30,11 @@ It requires q60.npz and the original Q56 feedback keys.
 Use --selector q62 with q62.npz to expand event menus to thirteen captions.
 Use --selector q62b with q62.npz and q62-presence.npy for guarded verb fusion.
 Use events to propose up to two transfers from source text. Each predicted
-span needs its carrier and Q55b feedback keys. Q56 selection is mandatory.
+span needs its carrier and feedback keys. The default uses Q56.
 Pass events --modifiers to try the separate adverb-augmented boundary fit.
 Use events --scoped with q62.npz to retain separate mentions, assertion
-scope and possible groupings. None of these modes verifies an event.
+scope and possible groupings. Use --scoped-local for Q62b with local
+identity cues. None of these modes verifies an event.
 Use discover for a closed Q59 inventory. The caller must authenticate the manifest.
 For check-transfer provide premise and claim strings, optionally two captions,
 in one JSON object. Only the matched transfer grammar is supported.
@@ -349,6 +350,11 @@ def main(argv=None):
     )
     variants = extract.add_mutually_exclusive_group()
     variants.add_argument(
+        "--scoped-local",
+        action="store_true",
+        help="Q62b with local identity cues and guarded verb fusion. Also requires q62-presence.npy.",
+    )
+    variants.add_argument(
         "--scoped",
         action="store_true",
         help="Q62 scope, identity and thirteen candidates per mention. Requires q62.npz.",
@@ -473,16 +479,18 @@ def main(argv=None):
 
             with a.report.open("r", encoding="utf-8", newline="") as report:
                 text = report.read(4097)
-            if a.scoped:
+            if a.scoped or a.scoped_local:
                 from q62_context import fit
                 from q62_events import decode_scoped
+                from q62_identity import relation_model
 
                 result = decode_scoped(
                     text,
                     fit(),
                     Generator(a.weights),
                     embeddings,
-                    _selector("q62", a.weights),
+                    _selector("q62b" if a.scoped_local else "q62", a.weights),
+                    identity_model=relation_model() if a.scoped_local else None,
                 )
                 print(json.dumps(result, ensure_ascii=False, allow_nan=False))
                 return 0

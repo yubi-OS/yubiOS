@@ -6,7 +6,13 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import q62_context
+import q62_identity
+import q62_matched
+import q62_modifier
+import q62_placement
 import q62_run as run
+import q62b_diagnostics as checks
+import q62b_recount
 import ssm
 from q53_data import HERE, load, sha
 from q55_freeze import digest
@@ -155,7 +161,24 @@ def public():
     ):
         if value != load(ROOT / (k + ".json")):
             raise ValueError(k + " drift")
-    print("Public Q62 replay passed")
+    for name, generate in (
+        ("placement", q62_matched.generate),
+        ("modifier", q62_modifier.generate_modified),
+    ):
+        path = ROOT / name
+        if list(generate()) != load(path / "panel.json"):
+            raise ValueError("matched fixture drift")
+        if q62_placement.evaluate(path) != load(
+            path / "results.json"
+        ) or q62b_recount.verify(path) != load(path / "recount.json"):
+            raise ValueError("placement score drift")
+    if q62_identity.evaluate() != load(
+        ROOT / "identity.json"
+    ) or checks.contrasts() != load(ROOT / "contrasts.json"):
+        raise ValueError("identity or modifier drift")
+    if checks.revisit(load(ROOT / "posthoc-picks.json")) != load(ROOT / "posthoc.json"):
+        raise ValueError("retrospective score drift")
+    print("Public Q62 and Q62b replay passed")
 
 
 def private(raw):
@@ -180,7 +203,24 @@ def private(raw):
             or runtime(weights, folder) != load(ROOT / "runtime.json")
         ):
             raise ValueError("numerical replay drift")
-    print("Private Q62 replay passed")
+        for name in ("placement", "modifier"):
+            work = folder / name
+            work.mkdir()
+            for f in (raw / name).glob("*.f32"):
+                (work / f.name).symlink_to(f.resolve(strict=True))
+            if name == "placement":
+                q62_matched.prepare(folder, work)
+            else:
+                q62_modifier.prepare(folder / "placement", work)
+            if sha(work / "q62-presence.npy") != sha(weights / "q62-presence.npy"):
+                raise ValueError("presence drift")
+            q62_placement.propose(weights, work)
+            q62_placement.select(weights, folder, work)
+            if q62_placement.evaluate(work) != load(ROOT / name / "results.json"):
+                raise ValueError("matched replay drift")
+        if checks.retrospective(weights, folder) != load(ROOT / "posthoc-picks.json"):
+            raise ValueError("scoped-local runtime drift")
+    print("Private Q62 and Q62b replay passed")
 
 
 if __name__ == "__main__":
