@@ -3072,7 +3072,7 @@ For the mean, **71 verdicts hid a changed grouping–truth answer**. The improve
 
 ## Q60 · What would it take to beat Q56?
 
-[Protocol](q60/PLAN.md) · [Research and sources](q60/RESEARCH.md) · [Controls](q60/CONTROLS.md) · [Mathematics](MATH.md#q60) · [Main results](q60/results.json) · [Replication](q60/replica/results.json)
+[Replay](q60/README.md) · [Protocol](q60/PLAN.md) · [Research and sources](q60/RESEARCH.md) · [Controls](q60/CONTROLS.md) · [Mathematics](MATH.md#q60) · [Main results](q60/results.json) · [Replication](q60/replica/results.json)
 
 **Keep Q56 automatic.** The experimental `joint60` selector lost 80 complete facts on the main panel and eight on the replica. Most of the main loss came from choosing the predicate and polarity once a direction had been chosen. On the replica both readers got every polarity right. There, the main obstacle was identifying the actor.
 
@@ -3081,6 +3081,15 @@ For the mean, **71 verdicts hid a changed grouping–truth answer**. The improve
 We trained the new reader on 1,536 earlier Turn and Q59 reports. Holding out one development family at a time gave 1,413 correct directions and 1,300 complete facts against 1,284 and 1,126 for Q56. These [development comparisons](q60/development.json) informed model choices. We froze the [head](q60/model.json) before the independent relative construction was generated. The [main](q60/audit.json) and [replica](q60/replica/audit.json) blocks use different pairs of people from those four panels, with a shared vocabulary. Q56 has its own earlier training history. This tests transfer to constructions and combinations within a controlled domain.
 
 Each event has sixteen reports crossing participant reversal, voice, first mention and transfer polarity. There are 32 main events and 16 replication events. An unrelated sentence is affirmative or denied. The main panel crosses that context with emphatic past or present perfect wording. The replica names a participant in a relative construction. Inference gets one 1,024-coordinate BGE-M3 CLS vector, with no opposite, source text, template ID or answer. Q55b offered nine captions per report. Both readers saw identical keys in identical order. All 768 inputs took the event route, none reached the cosine anchor, and all source packets returned the original text and float32 bytes.
+
+### S2–S11 · Does geometry preserve the information we need?
+
+The [main diagnostics](q60/geometry.json) and [replica diagnostics](q60/replica/geometry.json) use the resumed encoder batches described below. They have no effect on selection.
+
+- **S2–S3 and S5–S8.** The leading plane captured 14.47% of reference variance, below the 40% gate for fitting a curve. Rotating both sides in the plane preserved every planar neighbor. Rotating only keys changed 481 and 246. At depth eight, searching codes within one bit retained 154/512 and 118/256 full-space nearest neighbors at 28,552 and 15,868 reference visits.
+- **S4 and S9.** The power-two Möbius lens lowered mean concentration among the eight same-direction keys from 0.976 to 0.951 and 0.952. After matching median squared chord scale, static direction counts rose from 212 to 214 and 148 to 149. Across powers 0.5, 1, 2 and 4, the seven-step field with equal total prior per direction ended at 98 and 111 correct. Native equal weight per caption gave 414 and 145. Changing residual directions while holding every source cosine fixed left the balanced counts unchanged. These are field controls, separate from Q56 and Q60.
+- **S10–S11.** The Q60 pure role share of score energy was 60.2% affirmative and 50.9% denied on the main panel, versus 16.8% and 14.2% on the replica. Reversing every denial score preserved within-denial spectral power. Q60 changed direction on only 19 and six polarity pairs, versus 27 and nine for Q56. Stability alone would favor the weaker reader.
+- **Dependence and motion.** Cosine, Q56 and Q60 were unanimously wrong 40 and 46 times. Products of error rates within construction, background, polarity, role, voice and position cells predict 9.14 and 15.19 under conditional independence. Randomly flipping one uniformly selected vote half the time reduced expected majority hits from 417 to 406.7 and 166 to 165. Native balanced log odds moved away from the true direction on 2,898/3,584 and 1,015/1,792 steps even though the field's growth statistic increased at every step.
 
 ### S12–S14 · Where the extra errors entered
 
@@ -3116,3 +3125,26 @@ The checker replayed 1,342 certificates and rejected 5,146 single deletions and 
 The [source check](q60/verification.json) and [replica check](q60/replica/verification.json) recovered all 768 scoped assertions in this grammar. Reading any occurrence of “not” as transfer denial got 576 polarities right. A changed clock, quotation or missing text triggered deferral. Of 159 apparent Q56 contradictions on the main panel, 112 matched both sources. For Q60 it was 56 of 85. On replication the figures were 72 of 109 and 70 of 112. The verifier deferred on unsupported pairs.
 
 Across all treatments the common Q56 receiver preserved the frame of every distinct selected string on re-embedding, 311/311 and 225/225. Exact wording survived 311 and 222 times. Every wrong Q60 fact also survived. Reserve exclusion for checked premises. The source-preserving codec is available when exact recovery matters.
+
+### After the lock · Which intervention helped?
+
+These are [diagnostics on already scored constructions](q60/FOLLOWUP.md). Every comparison below uses identical candidate texts for the two readers. Entries are **correct directions / complete facts**. The labels in the left column identify the extra information available.
+
+| Intervention | Main Q56 | Main Q60 | Replica Q56 | Replica Q60 |
+|---|---:|---:|---:|---:|
+| Original nine, frozen readers | 425 / 282 | 421 / 202 | 173 / 160 | 168 / 152 |
+| Transfer sentence only, nine | 480 / 332 | 498 / 365 | 200 / 185 | 189 / 177 |
+| Transfer sentence only, thirteen | 492 / 397 | 501 / 449 | 200 / 189 | 189 / 181 |
+| Same grammar in training, nine | 487 / 311 | 477 / 351 | 222 / 201 | 209 / 198 |
+| Both training backgrounds, nine | 489 / 312 | 483 / 358 | 229 / 207 | 213 / 202 |
+| Both training backgrounds, thirteen | 490 / 360 | 485 / 416 | 229 / 210 | 213 / 206 |
+
+**Source access.** One extra CLS call per report encoded the unique sentence containing two known people and a transfer word. Both frozen readers improved on the original nine. In a separate regeneration check, reach rose from 378 to 490 and 240 to 254. Of the original misses, 90 and seven lacked a combination of fields, while 44 and nine lacked the predicate. After cropping, all 22 and two remaining misses lacked “give”. This test requires the original sentences and a bounded lexicon. See [sentence selection](q60/crop.json) and [replication](q60/replica/crop.json).
+
+**Matched training.** Eight folds held out whole event pairs, including both backgrounds and every reversal. Each fit added 448 or 224 labeled reports to the 1,536 references. The two-view variant split the new training weight evenly between the original and its background edit. At inference the model still saw only a single full-report vector. Relative to the *frozen* baseline the gains look substantial. With [the same examples](q60/matched.json) on [both panels](q60/replica/matched.json), adapted Q56 won direction throughout and Q60 won facts only on the main panel. Training Q60 only on the other main construction yielded 429 directions and 261 facts, below Q56's 282 facts. Adding the paired role penalty in the within-panel fits produced 480 / 351 and 210 / 199. See [adaptation](q60/adapt.json) and [replication](q60/replica/adapt.json).
+
+**Combining the two decisions.** The [mixed reader](q60/mix.json) uses adapted Q56 for direction and background-balanced Q60 for the remaining fields. At nine it preserved every adapted Q56 direction and reached **358 and 214** facts, repairing 46 and seven without spoiling any. At thirteen it reached **418 and 220**, versus 360 and 210 for equally trained Q56. It repaired 61 and harmed three on the main panel, and [repaired ten with zero harms on the replica](q60/replica/mix.json). Descriptive paired intervals for the gains were [5.27, 18.36] and [0, 7.81] percentage points. Both halves of 191/256 and 104/128 negation pairs were correct. The folds share training data. This comparison was chosen after the main results, and by design it cannot strictly improve on the direction source.
+
+**Replay boundary.** The [original published choices](q60/selected.json) and [replica choices](q60/replica/selected.json) remain the basis for the frozen comparison. On resumption the 1,536-reference head, every menu and both receiver tables reproduced exactly. Seven of 33 refreshed embedding batches had different byte digests, including one source batch. One main Q60 wording changed at each width with the same meaning. All 3,072 Q56 and Q60 frame choices were unchanged. Two auxiliary grid comparisons changed a frame on the main panel. [Main differences](q60/recollection.json) and [replica differences](q60/replica/recollection.json) distinguish this from a byte-identical replay. The actual SSM judgment path reproduced all four raw and checked contradiction counts. Every pair had an endpoint below the conservative similarity gate. See [main judgments](q60/judge.json), [replica judgments](q60/replica/judge.json) and [replay instructions](q60/README.md).
+
+**Next test.** Freeze the adapted direction model and the field scorer before generating new participant pairs, clocks and constructions. Compare them against equally trained Q56 at each menu width. Test two transfers in one sentence, competing predicates and a denial referring to the other event. Measure polarity and predicate errors separately from direction. Use an independently checked source for any exclusion. A mixed reader can establish a gain in facts at fixed direction. Beating the direction baseline requires a separate improvement in role inference.

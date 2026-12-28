@@ -1,6 +1,6 @@
 # SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q60
 If GitHub fails to render the math, **[open the full equation PDF](SSM-Tectonic-recheck.pdf)**.\
-[Q60 · Comparing selectors and resolving scope](#q60) · [Dataflow](DATAFLOW.md#q60) · [Protocol](q60/PLAN.md)
+[Q60 · Comparing selectors and resolving scope](#q60) · [Dataflow](DATAFLOW.md#q60) · [Replay](q60/README.md)
 
 [Q59 implementation · Certification and matched negation](#q59-full) · [Dataflow](DATAFLOW.md#q59-full) · [Replay](q59/full/README.md)
 
@@ -4523,6 +4523,53 @@ N-H=(N-R)+(R-H).
 ```
 
 On the main panel the nine-caption Q60 errors split into 134 unreachable and 176 missed among those available. With thirteen captions the split was 44 and 260. Adding 90 reachable cases yielded only six net additional facts. The number of sign losses on the unrelated denial intervention rose from 177 to 245. Both panels used all reports in the denominator.
+
+### Scope is a comparison across contexts
+
+For the same event, voice, order and role, write $`x_{tb}`$ for the unit embedding with transfer denial $`t`$ and background denial $`b`$, both in $`\{0,1\}`$. The original report and background edit supply the two columns. Matched affirmative and denied transfers supply the two rows. This quartet is for evaluation only. Let $`y_{tb}=u_{\mathrm{neg}}(x_{tb})`$. Two different tests of separation are
+
+```math
+\begin{aligned}
+G_i &= \min_b y_{1b}^{(i)}-\max_b y_{0b}^{(i)},\\
+G_{\mathrm{pool}} &= \min_{i,b}y_{1b}^{(i)}-\max_{i,b}y_{0b}^{(i)}.
+\end{aligned}
+```
+
+A strictly separating threshold shared by all contexts exists exactly when $`G_{\mathrm{pool}}>0`$. It can lie anywhere strictly between the two extrema. Every matched quartet had positive $`G_i`$, with minima 0.365 and 0.980. On the main panel the lowest denial scored 0.510 and the highest affirmation 0.534. The pooled gap was −0.024. On the replica it was +0.767. A local comparison preserves information that a fixed zero cutoff loses. None of these extrema is available as a calibration input at inference.
+
+From the common affirmative report, compare the directions of the two edits.
+
+```math
+\begin{aligned}
+d_T &= x_{10}-x_{00},\quad d_B=x_{01}-x_{00},\\
+c &= \frac{d_T^\top d_B}{\lVert d_T\rVert_2\lVert d_B\rVert_2},\\
+I &= (y_{11}-y_{01})-(y_{10}-y_{00}).
+\end{aligned}
+```
+
+The mean edit cosine was 0.743 on the [main panel](q60/geometry.json) and 0.239 on the [replica](q60/replica/geometry.json). All 384 cosines were positive. A background denial raised the main head score by 1.143 on affirmative transfers and 0.312 on denied transfers, so mean $`I`$ was −0.831. On the replica those shifts were 0.465 and 0.052. Even a linear readout can have a nonzero interaction because the input embeddings change nonadditively. These are within-report effects for one encoder. The size difference across panels does not isolate sentence position from grammar.
+
+### What the matched fits isolate
+
+Within each panel, hold out all variants of dyad block $`i`$ in fold $`i\bmod 8`$. Keep the 1,536 historical examples at unit weight. Use either one original report at unit weight or both background views at half weight per added training case. For Q60 use the weighted input mean and diagonal weight matrix $`D`$.
+
+```math
+W_D=(Z_D^\top D Z_D+0.01I)^{-1}Z_D^\top D Y .
+```
+
+For adapted Q56 write $`z_i`$ for the input centered at the frozen Q56 mean, $`v_i=+1`$ for active and $`-1`$ for passive, and $`r_i`$ for the signed person target vector. Training uses $`\phi_i=(z_i,-v_i z_i/2)`$. For each oriented reciprocal pair in the same view, $`\delta_i=(\phi_i-\phi_{\bar i})/2`$. With $`A_0`$ the original axes, minimize
+
+```math
+\begin{aligned}
+L(A)={}&\sum_i w_i\lVert A^\top\phi_i-r_i\rVert^2\\
+&+2\sum_{i\in P} w_i\lVert A^\top\delta_i-r_i\rVert^2\\
+&+0.05\lVert A-A_0\rVert_F^2 .
+\end{aligned}
+```
+
+Here $`P`$ counts each matched pair once. Voice at test time comes from the original estimator. Equal reports and views still permit different targets, priors and objectives. The exploratory mixture first chooses the adapted Q56 direction $`a^*`$ at the given width and then maximizes $`(F_i,c_i)`$ lexicographically among captions in that direction. The replay requires the same ordered participants as adapted Q56 on every row.
+
+The net thirteen-caption gain in facts is $`(61-3)/512`$ on the main panel and $`(10-0)/256`$ on the replica. Of the 94 main errors, 44 lacked any correct candidate and 50 missed an available one. The replica split is nine and 27. The paired block intervals in [the comparison](DATAFLOW.md#q60) condition on overlapping fits. They describe the observed gains and cannot establish a win on new grammar. The mixture's direction difference from the matched Q56 control is identically zero.
 
 ### How much evidence would justify replacing Q56?
 
