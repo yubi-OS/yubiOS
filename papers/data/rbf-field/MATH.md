@@ -1,5 +1,7 @@
-# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q63
+# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q64
 If GitHub fails to render the math, **[open the full equation PDF](SSM-Tectonic-recheck.pdf)**.\
+[Q64 · Field switching and assertion scope](#q64) · [Dataflow](DATAFLOW.md#q64) · [Replay](q64/README.md)
+
 [G5 · Archimedes, displacement and Basel](#g5) · [Dataflow](DATAFLOW.md#g5) · [Replay](constants/archimedes/README.md)
 
 [pi_phi.md · 24 equations and receiver calibration](#pi-phi) · [Dataflow](DATAFLOW.md#pi-phi) · [Equation index](constants/transfer/pi-phi/README.md)
@@ -5788,3 +5790,96 @@ m'-m=(x'-x)^\top d+x'^\top(d'-d)-(c'-c).
 ```
 
 Only the component parallel to the old axis contributes to the first term. Report magnitudes before averaging. A large change perpendicular to the old direction need not change its sign.
+
+<a id="q64"></a>
+
+## Q64 · When should two readers exchange a field?
+
+[Dataflow](DATAFLOW.md#q64) · [Fixed comparison](q64/PLAN.md) · [Router coefficients](q64/router.json) · [Reproduction](q64/README.md)
+
+### One observation, two readers, one feasible candidate
+
+A report vector and its frozen feedback vectors define the observation. Let A be Q56 and B be wide Q62b. Both choose from the same ordered 29 captions. All choices share the proposed participants as an unordered pair, the quantity and item. The menu covers six verbs, two directions and two polarities. Several captions can express the same fact. This gives 24 distinct frames. If those shared fields are wrong, choosing a different caption cannot recover the fact.
+
+Write D for the ordered roles and V for the verb. A direction decision exchanges both participants together. Use the original Q56 polarity. At disagreement on field j, train on the signed change in correctness.
+
+```math
+y_{ij}=\mathbf{1}\{B_{ij}=g_{ij}\}-\mathbf{1}\{A_{ij}=g_{ij}\},
+\qquad j\in\{D,V\}.
+```
+
+The direction fit uses the actor as its binary target within the proposed pair. Evaluation requires **both** names in order. The fits use only archived Q63 disagreements. For direction, B won 110 and lost 56. For verbs, B won 510 and lost 95. Another 120 disagreements had neither proposed verb correct. Assign those rows zero. Discarding them would estimate a benefit conditional on at least one reader being right.
+
+The eleven features are the voice score, proposal strength, gap between the top two construction scores, three signed role contrasts, the cosine role gap, the cosine and learned verb gaps, the best cosine and Q56 polarity. The role contrasts point from B's proposed recipient toward its actor. Each verb gap compares B to A. Compute each column mean and population standard deviation on the corresponding disagreement set, flooring the latter at one millionth. With standardized design Z, the two ridge fits are
+
+```math
+w_j=(Z_j^\top Z_j+16I)^{-1}Z_j^\top(y_j-\bar y_j\mathbf{1}),
+\qquad
+\widehat{\Delta}_j(x)=\bar y_j+z_j(x)^\top w_j.
+```
+
+Switch only on disagreement and strictly positive estimated gain. Retain A on ties. Within the resulting frame, maximize cosine and use the earlier index for exact ties. This prediction is a regression score. It need not lie between zero and one. No opposite observation, exposed text, source proof or evaluation label supplies a feature.
+
+### Why gains on individual fields can fail to add up
+
+Let H mean that the shared payload, unordered participant set and retained polarity are correct. Let d and v be binary correctness indicators under A and let their changes after switching be u and w. The exact change in complete-fact correctness is
+
+```math
+\Delta_{\mathrm{fact}}=\mathbf{1}_H\left[(d+u)(v+w)-dv\right]
+=\mathbf{1}_H(uv+dw+uw).
+```
+
+The cross term matters. Repairing only one of two wrong fields can leave the fact wrong. Correcting both can succeed even if each switch alone would bring zero complete-fact gain. A gate trained on field correctness optimizes a different target from complete reports with several assertions.
+
+### From reports to evidence and back
+
+For each accepted source span the reader buys a separate embedding and a separate menu. Exact source success requires equal cardinality and equality of the ordered six-field lists. The reader keeps both partitions 00 and 01 for two proposed events, even when Q63 prefers one. Only an independently supplied closed inventory can authorize the Q59 proof. The journal branch transmits the labeled feasible relation J through G1–G4. Splitting it into independent lists introduces a precisely countable excess.
+
+```math
+N_{\mathrm{extra}}=|\mathrm{proj}_1 J|\,|\mathrm{proj}_2 J|-|J|.
+```
+
+An empty feasible set signals conflict. A deferred search returns no certified set. This distinction survives transport. For a selected frame, the G5 test renders a passive sentence and compares its unit embedding x with two unit passive references, sorted by sender. Change the count to two, or three when the emitted count is two. The reference pair uses only the proposed participants, action, item and polarity. Its signed comparison and the accounting check are
+
+```math
+m=x^\top(r_0-r_1),\qquad
+\hat a=\mathbf{1}\{m<0\},\qquad
+C_{\mathrm{out}}=C_{\mathrm{in}}-L+R.
+```
+
+L counts lost correct directions and R counts repairs. The test transmits one role bit conditional on the other predicted fields. A separate return test regenerates all alternatives from the selected caption embedding and reselects the complete frame. Neither return supplies independent evidence.
+
+### Inference across repeated views
+
+For each controlled panel, each of 16 participant blocks contributes 32 competing observations and 16 clean ones. Let b be the 16-vector of net gains in correct reports. The comparison uses all sign patterns and a 20,000-draw block bootstrap of the mean gain per report.
+
+```math
+p=2^{-16}\sum_{\epsilon\in\{-1,1\}^{16}}
+\mathbf{1}\left\{\left|\epsilon^\top b\right|\ge
+\left|\mathbf{1}^\top b\right|\right\}.
+```
+
+An independent recount convolves the two point masses for each block. Sign flips require symmetry under the null. Whole pairs recur in both polarities and both directions. People also recur across blocks. Interpret these tests conditionally on the chosen names, vocabulary and constructions. The separately written challenge is descriptive.
+
+### What accounted for the observed gain?
+
+The [field decomposition](q64/diagnostics.json) reproduces the exact differences from Q56 at width 29. The columns are sums over the 512 competing observations in each panel. A missing event contributes zero to the paired difference because neither selector can recover it.
+
+| Panel | Role term | Verb term | Interaction | Net complete facts |
+|---|---:|---:|---:|---:|
+| Dispatches | +5 | +76 | +2 | +83 |
+| Minutes | 0 | +21 | −2 | +19 |
+
+Of the 39 dispatch recombinations different from both original frames, five were correct. In minutes the corresponding count was four of 19. A correct input reader was available on 359 dispatches and 134 minutes reports, but the router missed 59 and 16 of those respectively. This gives the independent accounting check 359 − 59 + 5 = 305 and 134 − 16 + 4 = 122. The first term is a hindsight diagnostic.
+
+**Polarity limits the router.** All minutes reports offered the right answer. The preserved sign was wrong on 255 of 512. Even perfect direction and verb choices could recover at most 257 complete facts under the retained polarity. The original result was 122. Holding the original roles, object, count and verb fixed, take the sign from the follow-up reading containing “almost” in place of “never”. If K indicates that every field except polarity was originally correct and p denotes correctness of the sign, the isolated count change is
+
+```math
+\sum_i K_i(p_i^{\mathrm{edit}}-p_i^{\mathrm{original}})=141.
+```
+
+This intervention gave 263 correct frames, six above the original fixed-sign ceiling. It used a second reading. Replacing all fields gave 280. Removing the motion entirely and regenerating candidates gave Q64 434 and same-width Q56 446. Isolating the relevant clause accounted for a larger change here than switching readers.
+
+**Transport check.** Q64 preserved 1,018 of 1,018 emitted competitive frames through caption feedback, including all 591 wrong frames. For the passive reference receiver there were 782 correct directions at entry and 778 at exit. All four switches were losses. Stability is measurable without ground truth, while semantic accuracy requires a separate reference.
+
+[Full observations, source controls and decision](DATAFLOW.md#q64) · [Recount](q64/recount.json) · [Wording intervention](q64/edit.json)

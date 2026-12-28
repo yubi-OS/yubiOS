@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[Q64 · Integrated reader on fresh prose](#q64) · [Math](MATH.md#q64) · [Replay](q64/README.md)
+
 [G5 · Archimedes, displacement and Basel](#g5) · [Math](MATH.md#g5) · [Replay](constants/archimedes/README.md)
 
 [pi_phi.md · 24 equations and receiver calibration](#pi-phi) · [Math](MATH.md#pi-phi) · [Equation index](constants/transfer/pi-phi/README.md)
@@ -3870,3 +3872,101 @@ The source mask admitted at least one forbidden entry in 96 primary journals and
 - **D4, movement.** In the new-direction round trip, mean perpendicular displacement was 0.390 and 0.429 against 0.0246 and 0.0255 parallel to the decision direction. Substantial embedding movement left most signs intact. [Primary measurements](constants/archimedes/primary-movement.json) and [replica measurements](constants/archimedes/replica-movement.json) include Fisher retracing, velocity, acceleration and separate changes of query, offset and axis.
 
 **Next test.** Hold surrounding words fixed and vary only how the recipient is introduced. Compare an explicit role cue with a fronted preposition and a recipient relative clause. Require a gain in complete pairs without increased reversals on disjoint registries. Test whether an independent source check on the closest quarter of cases actually corrects errors before allowing a change to the default.
+
+<a id="q64"></a>
+
+## Q64 · Can a combined reader beat Q56 on unfamiliar prose?
+
+[Mathematics](MATH.md#q64) · [Registered plan](q64/PLAN.md) · [Replay](q64/README.md) · [Counts](q64/results.json) · [Independent recount](q64/recount.json)
+
+**Keep Q56 as the default.** The combined vector reader recovered more complete transfers on both controlled panels with competing actions. It tied the same-width Q56 on individually written single assertions and lost one to the shipped nine-caption version. The integrated source reader suppressed all twelve false alarms but missed most of the single assertions. The strongest finding came from changing a single word in a different sentence.
+
+### S0–S1 · Fresh inputs and frozen decisions
+
+The [fixture](../../../tools/rbf-field/q64_panel.py) has 1,672 reports. Dispatches and minutes each have 16 participant pairs, four constructions, two directions, two transfer polarities and three versions of each underlying report. One version is clean. Two include opposing recommendations about a different action. Each fixed pair contributes 48 observations. These are controlled, newly composed examples using the existing 16 names, six verbs and ten items. The participants and the situations recur. The controlled dyads are disjoint across panels and from Q63 router training. Earlier Q62 tests used them.
+
+A separate author wrote [72 short reports](../../../tools/rbf-field/q64_prose.json) without access to the new reader or predictions. They include 40 single assertions in vocabulary, twelve dual reports, twelve guards and eight transfers with unknown names and verbs. The remaining 64 literal reports isolate Q58 premise verification. No report text matched the [screened archives](q64/design.json). Seven handwritten singles share a participant pair with Q63 training. One additional single repeats a Q55 training fact in new words. Retain them in the primary comparison and show the sensitivity below.
+
+We collected 2,241 distinct original and wrapped source observations, 10,566 distinct candidate captions, 1,296 diagnostic keys and 2,714 additional return keys. The follow-up used 512 more observations. All 17,329 embedding requests counted here are rows after deduplication within each collection. They used Cloudflare BGE-M3 CLS with 1,024 coordinates. The codec restored text and float32 bytes for all 2,241 source observations and 512 wording edits. The [menu lock](q64/lists.json) preceded feedback. We saved [decisions](q64/choices.json) before scoring.
+
+### S2–S11 · Where the sender is readable
+
+The [diagnostic path](q64/delivery.json) constructs 16 references from the two proposed names, changing the opening, sender, voice and roster order. Every reference describes sending one parcel. Correctness requires the correct unordered pair and sender. A failed event route scores zero. Each column below counts the same 512 competitive reports or 40 authored singles. S0 sees text. S1–S11 form a chained geometric measurement on the report vector. The live selectors branch from S1 and use the original candidate embeddings. The diagnostic scores never enter the router.
+
+| Stage | Dispatches | Minutes | Authored singles |
+|---|---:|---:|---:|
+| S0 trigram contrast | 430 | 358 | 30 |
+| S1 native CLS | 275 | 295 | 24 |
+| S2 centered frame | 296 | 308 | 24 |
+| S3 bit prefix | 277 | 315 | 24 |
+| S4 Möbius lens | 267 | 314 | 23 |
+| S5 chart | 263 | 291 | 20 |
+| S6 curve | 256 | 280 | 18 |
+| S7 address edit | 267 | 278 | 20 |
+| S8 permutation mean removed | 267 | 278 | 20 |
+| S9 signed Walsh reconstruction | 267 | 278 | 20 |
+| S10 class mass | 283 | 288 | 19 |
+| S11 field | 275 | 277 | 20 |
+| S11 after erasing nonconstant Walsh signs | 253 | 251 | 20 |
+| S12 Q64 on the original report vector | 383 | 399 | 39 |
+
+All 80 full-report reference banks passed the curve variance check. One more bank was collected for source spans. The largest absolute Walsh reconstruction error was below 3.4 × 10⁻¹⁶. Keeping the signs helped the controlled field. The field still trailed the learned selectors. No lens, prefix or field setting changed.
+
+### S12 · Matched vector comparison
+
+A complete fact needs actor, recipient, verb, count, item and polarity. Each reader saw one whole-report embedding, without words or a second observation. Q56 at nine is the shipped selector. The other four see the same 29 options. Refit Q56 shares the Q62 training references. Wide Q62b searches all six verbs. Q64 learns which direction and verb to take from Q56 and wide Q62b on archived Q63 disagreements. It retains Q56 polarity. Recombination must return an existing option. This adds historical labeled data and two score computations, with no additional key requests at width 29.
+
+| Exact reports | Shipped Q56 | Q56 at 29 | Refit Q56 | Wide Q62b | Q64 |
+|---|---:|---:|---:|---:|---:|
+| Dispatches with competition /512 | 244 | 222 | 232 | 302 | **305** |
+| Minutes with competition /512 | 108 | 103 | 97 | 117 | **122** |
+| Clean dispatches /256 | **212** | 196 | 195 | 200 | 200 |
+| Clean minutes /256 | 222 | **223** | **223** | 220 | 217 |
+| Handwritten singles /40 | **32** | 31 | 29 | 29 | 31 |
+| Screened singles /32 | **27** | **27** | 26 | 24 | 26 |
+| Unknown names and verbs /8 | 0 | 0 | 0 | 0 | 0 |
+
+On dispatches Q64 repaired 129 and lost 46 relative to same-width Q56. The gain was 16.21 percentage points with a paired 95% interval of 7.81 to 24.41 and two-sided tail .00372. Against the refit it gained 73 facts but lost 14 directions. The lower direction bound was −5.27 points, below the allowed −2. On minutes the 19-fact gain over same-width Q56 had a tail of .05127, and Q64 lost six clean hits. It gained only three and five competing facts over wide Q62b, with both intervals spanning zero. The [predeclared criteria](q64/PLAN.md) failed. No pooled count overrides those comparisons.
+
+Requiring both reversed facts to be correct gave Q64 112/256 and 42/256, versus 71 and 34 for same-width Q56. On handwritten singles Q64 recovered 39/40 directions. Eight of its nine misses involved only the verb. The right frame was available on all 40. None of the eight unfamiliar-vocabulary targets was offered. Four routed outside transfer selection and four offered the wrong people. Their zero measures the closed generator's limit.
+
+### S13 · Source evidence, assertion scope and joint support
+
+The opt-in source reader identifies Q61 modifier spans and checks Q62 assertion scope. It uses a covering Q61 span if it covers exactly one asserted core, otherwise the Q62 core. It keeps Q63 identity hints separate from feasibility. Each accepted span gets its own carrier, menu and selection. Q61 and Q62 agreed on 1,175 of 1,176 accepted spans. The sole remaining span used the Q62 core. The boundary stage therefore contributed little independent information after this filter.
+
+| On 72 authored reports | Singles /40 | Both assertions /12 | False alarms /12 | Unknown vocabulary /8 | Exact reports /72 |
+|---|---:|---:|---:|---:|---:|
+| Shipped Q56, one vector | 32 | 0 | 12 | 0 | 32 |
+| Q64, one vector | 31 | 0 | 12 | 0 | 31 |
+| Q61 boundaries with shipped Q56 | 22 | 8 | 8 | 0 | 34 |
+| Q61 boundaries with Q64 | 21 | 7 | 8 | 0 | 32 |
+| Scoped spans with same-width Q56 | 10 | 4 | 0 | 0 | 26 |
+| Scoped spans with Q64 | 10 | 4 | 0 | 0 | 26 |
+
+A single list cannot emit two transfers. The scoped path emitted 24 frames from 72 reports. It got all ten admitted singles right while missing thirty. Its twelve correct empty outputs count toward the 26 exact reports. Treat them as absence of a proposed assertion. They establish no denial. Whole-vector Q64 used 72 input reads and 1,972 event-caption requests before deduplication, excluding unrelated prose completions. Scoped Q64 used text plus 24 carrier reads and 696 caption requests, then 72 receipt and reference lookups. Lower cost partly reflects missed assertions.
+
+With competing actions, the scoped route recovered 380/512 dispatches and 344/512 minutes, compared with 366 and 350 using Q56 at 29 on those same spans. Each panel lost all 128 instances of a construction at the scope stage. The missed forms fronted the recipient or inserted “acting for the club” between the actor and verb. On dispatches the Q61 boundary path alone reached 410/512 with Q64. Separate the benefit of isolating the clause from the cost of rejecting it.
+
+**Premises.** Q58 confirmed 54/64 Q64 single-vector proposals against complete, uniquely scoped literal sources, matching the count of correct facts. No quoted variant passed. Shipped Q56 got 57. The strict scope route accepted none of these 64 sentences containing “exactly”. This is a separate verification control with direct source access. Its success cannot be credited to the scoped path.
+
+**Event identity and discovery.** On 16 controlled triplets the identity reader recovered 48/48 relations. Adding “The typist's name is uncertain” left all mentions detectable but caused all 32 determinate links to be deferred. Both possible groupings remain available for unverified pairs. An independently supplied complete inventory is required to apply the [charged journal reader](q64/ledger.json). Across 48 underlying journals with four different North notices, all three policies certified all 192 joint tables at full budget. At 62 credits the expected-value policy certified 97, facts first 94 and fixed order 69. Total costs to finish were 12,140, 12,530 and 13,894 respectively. All 576 missing-body, altered-body and shortened-proof controls held. Weakening the binding notice changed 29/48 joint tables and 18 verdicts. Independent projections would have invented five cells in three tables. These are closed inventories with a trusted manifest. They do not test discovery on the public web.
+
+### S14–S15 · What survives readback?
+
+For all 1,018 emitted competitive Q64 captions, decoding the caption embedding again preserved the selected frame. That included **591 incorrect facts**. The separate G5 passive receiver used two ordered references with a different count. It lost two correct senders on each panel and repaired none. Applied to the scoped path, its final exact counts were 378/512 dispatches, 342/512 minutes and 26/72 authored reports. G5 receives reference information derived from the proposed fields. This is sender transport conditional on those fields.
+
+### Follow-up · Can an unrelated “never” reverse an assertion?
+
+The [wording check](q64/EDIT.md) followed the primary result. In the minutes panel each competing motion “never came to a vote”. Q64 called 511/512 transfers negative, including 255 of the 256 affirmative transfers. All 512 correct frames were on the menu. Changing only “never” to “almost” in that other sentence raised affirmative recognition from 1/256 to 244/256 and kept all 256 denials correct.
+
+| Same 512 targets | Q56 at 29, exact | Q64 exact | Q64 polarity | Q64 roles | Q64 verb |
+|---|---:|---:|---:|---:|---:|
+| Original motion | 103 | 122 | 257 | 399 | 342 |
+| Edited motion, fixed menu | 213 | 280 | 500 | 408 | 360 |
+| Use only the edited polarity | 196 | 263 | 500 | 399 | 342 |
+| Remove motion, fixed menu | 433 | 415 | 512 | 445 | 478 |
+| Remove motion, rebuild menu | 446 | 434 | 512 | 448 | 494 |
+
+Taking only the edited sign repaired 141 complete facts with zero losses. Taking all edited fields repaired 176 and lost 18. Removing the entire motion reused 256 clean texts twice, once per proposal sign. Each intervention needs the source and a second observation. The [results](q64/edit.json) measure sensitivity to this wording in these reports. They do not authorize deleting a negation in general prose.
+
+**Next experiment.** Test whether a reader can assign negation to the right predicate while keeping the original words. Cross affirmative and denied actions with unrelated negative sentences, reported denials and negated confirmation. Require fewer false assertions without losing genuine ones, and compare against clause extraction with shipped Q56 at the same read budget.
