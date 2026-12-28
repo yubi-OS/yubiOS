@@ -1,5 +1,7 @@
-# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q64
+# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q64b
 If GitHub fails to render the math, **[open the full equation PDF](SSM-Tectonic-recheck.pdf)**.\
+[Q64b · Predicate-local binding](#q64b) · [Dataflow](DATAFLOW.md#q64b) · [Replay](q64b/README.md)
+
 [Q64 · Field switching and assertion scope](#q64) · [Dataflow](DATAFLOW.md#q64) · [Replay](q64/README.md)
 
 [G5 · Archimedes, displacement and Basel](#g5) · [Dataflow](DATAFLOW.md#g5) · [Replay](constants/archimedes/README.md)
@@ -5883,3 +5885,104 @@ This intervention gave 263 correct frames, six above the original fixed-sign cei
 **Transport check.** Q64 preserved 1,018 of 1,018 emitted competitive frames through caption feedback, including all 591 wrong frames. For the passive reference receiver there were 782 correct directions at entry and 778 at exit. All four switches were losses. Stability is measurable without ground truth, while semantic accuracy requires a separate reference.
 
 [Full observations, source controls and decision](DATAFLOW.md#q64) · [Recount](q64/recount.json) · [Wording intervention](q64/edit.json)
+
+<a id="q64b"></a>
+
+## Q64b · Which predicate owns the negation?
+
+[Experiment and limits](DATAFLOW.md#q64b) · [Plan](q64b/PLAN.md) · [Additional controls](q64b/CONTROLS.md)
+
+### A signed decision from one observation
+
+A background denial can coexist with either sign of a transfer. Index the target sign by a and the background cue by c. For a fixed construction, set a to +1 for a denied transfer and −1 for an affirmative transfer. Set c to +1 when the background cue is present and −1 for its replacement. The signed score has the exact two-bit expansion
+
+```math
+s(a,c)=\mu+\alpha a+\beta c+\gamma ac,
+\qquad
+(\mu,\alpha,\beta,\gamma)=
+\frac14\sum_{a,c\in\{-1,1\}}s(a,c)(1,a,c,ac).
+```
+
+At a given c the common offset is the sum of the constant and background terms. The target separation includes the interaction. With strict decisions, correct classification of all four cells is equivalent to
+
+```math
+\alpha+\gamma>|\mu+\beta|,
+\qquad
+\alpha-\gamma>|\mu-\beta|.
+```
+
+A change in c can shift both the offset and the separation. Small sensitivity to the background alone cannot establish that either inequality holds. These score identities concern the linear reader before its near-match guard. We also count all four final decisions together.
+
+Let X contain the 1,536 historical unit CLS vectors from both Q64 controlled panels plus 512 reworded observations. The rows of D are the 512 original-minus-edited differences in those minutes. The unpenalized intercept is b. Let y contain the signed target labels. Center X and y over all 2,048 rows to form Z and u. Fit the [polarity reader](../../../tools/rbf-field/q64b_sign.py) with
+
+```math
+\begin{aligned}
+L(w,b)&=\|Xw+b\mathbf 1-y\|^2+8\|w\|^2+\|Dw\|^2,\\
+w&=(Z^\top Z+8I+D^\top D)^{-1}Z^\top u,\\
+b&=\bar y-\bar x^\top w.
+\end{aligned}
+```
+
+The implementation solves a positive definite linear system. A paired difference cancels the intercept. For an equally weighted four-cell block the mean squared change across c is
+
+```math
+\frac12\sum_{a=\pm1}\bigl(s(a,1)-s(a,-1)\bigr)^2
+=4(\beta^2+\gamma^2).
+```
+
+The penalty can discourage both background drift and sign-dependent background effects. It cannot remove a shared offset or force the target coefficient to be positive. The comparisons remove the D term first and then the edited rows. Ridge 8 was selected on historical development material. The extra rows increase the weight of the old minutes relative to dispatches.
+
+At inference use only one unedited x. Positive margin predicts denial. Preserve Q64 for zero margin, a maximum candidate cosine at least 0.9995, or a non-event route. Otherwise select the nearest existing realization of the requested sign at fixed roles, predicate and payload. For a single target let K indicate that those other fields were correct. With C indicating sign correctness, the complete-fact change is exactly
+
+```math
+\Delta_{\mathrm{fact}}=K(C_{\mathrm{new}}-C_{\mathrm{old}}).
+```
+
+It follows that a successful sign repair need not improve the emitted fact. There is no role improvement available from this operation.
+
+### Predicate-local decisions with an intact source
+
+The [source reader](../../../tools/rbf-field/q64b_bind.py) first locates predicate and argument spans by grammar. For each candidate predicate it fits separate signed decisions for whether the first named participant is the actor, local denial and assertion. For a binary task h, F contains the task’s features including a constant column. The three ridge fits use the same 2,416 synthetic examples and penalize the constant too.
+
+```math
+w_h=(F_h^\top F_h+I)^{-1}F_h^\top y_h,
+\qquad
+\widehat y_h=\mathbf 1\{f_h^\top w_h>0\}.
+```
+
+The role features encode order, prepositions and passive markers. Polarity cues are distinguished by prefix, verb chain and suffix. Commitment features distinguish reporting, uncertainty, negated verification, intent and conditionals. Quotation and question checks can override a positive assertion score. Lexical argument discovery, cue families, source segmentation and these vetoes are explicit design choices.
+
+For an admitted predicate j, let B be its complete predicted frame and let M contain the distinct frames offered by its span embedding. The combined reader either emits B or defers.
+
+```math
+\widehat f_j=
+\begin{cases}
+B_j,& B_j\in M_j,\\
+\bot,& B_j\notin M_j.
+\end{cases}
+\qquad
+E_{\mathrm{bound}}=E_{\mathrm{text}}\prod_{j=1}^{\hat n}\mathbf{1}\{B_j\in M_j\}.
+```
+
+Here E means exact ordered report including cardinality. An unsupported assertion leaves an unresolved slot, so it never turns into a correct empty answer. The empty product is one. This proves that this specific menu check can only preserve or lower exact text accuracy. It can still withhold a wrong assertion. A useful corrective reader would need alternatives or additional evidence. The Q64 joint relation and independent proof requirements continue to apply.
+
+### What did each term buy?
+
+The [ablation](q64b/analysis.json) keeps Q64’s role, predicate and payload fixed. Each cell counts successes on the same reports. “All four” requires a correct decision on both target signs in both background conditions for the same predicate, payload and direction.
+
+| Measure | Q64 | Fit originals | Add edited rows | Add paired penalty |
+|---|---:|---:|---:|---:|
+| Request polarity /512 | 383 | 502 | 502 | 508 |
+| Proposal polarity /512 | 384 | 468 | 473 | 494 |
+| Request complete /512 | 206 | 272 | 272 | 275 |
+| Proposal complete /512 | 177 | 227 | 232 | 240 |
+| All four request signs /128 | 0 | 118 | 118 | 124 |
+| All four proposal signs /128 | 0 | 90 | 89 | 111 |
+| Authored single signs /40 | 27 | 34 | 34 | 37 |
+| Authored single complete /40 | 15 | 19 | 19 | 21 |
+
+Most of the improvement already appeared with the original training reports. At fixed augmented training, penalizing differences raised sign accuracy by 6 and 21 reports, and complete facts by 3 and 8. Those incremental differences are descriptive. The penalty reduced background-induced sign changes from 10 to 4 on requests and from 39 to 18 on proposals, each out of 256 matched transfers. The Q64 counts were 129 and 128. Even with all four signs correct on 124 and 111 blocks, only 33 and 34 blocks had four complete facts.
+
+The [paired audit](q64b/recount.json) checked the sign-flip sums independently by discrete convolution. Relative to Q64 the new sign repaired 69 complete requests with zero losses, and 64 proposals with one loss. The corresponding 95% intervals for the net change were 10.55 to 16.21 and 9.38 to 15.23 percentage points. Preserving direction in the code explains the zero direction change against Q64. It says nothing about which participant is the actor when the original choice is wrong.
+
+Only four of sixteen pair blocks improved in the source comparison on requests. With four nonzero blocks and every nonzero difference positive, the smallest possible two-sided tail here is 2/16 = 0.125. A perfect final score of 512/512 therefore did not satisfy the predeclared paired condition. The second source failure was one false assertion on the authored guards. [See both evaluations and readback](DATAFLOW.md#q64b).

@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[Q64b · Which action was negated?](#q64b) · [Math](MATH.md#q64b) · [Replay](q64b/README.md)
+
 [Q64 · Integrated reader on fresh prose](#q64) · [Math](MATH.md#q64) · [Replay](q64/README.md)
 
 [G5 · Archimedes, displacement and Basel](#g5) · [Math](MATH.md#g5) · [Replay](constants/archimedes/README.md)
@@ -3970,3 +3972,94 @@ The [wording check](q64/EDIT.md) followed the primary result. In the minutes pan
 Taking only the edited sign repaired 141 complete facts with zero losses. Taking all edited fields repaired 176 and lost 18. Removing the entire motion reused 256 clean texts twice, once per proposal sign. Each intervention needs the source and a second observation. The [results](q64/edit.json) measure sensitivity to this wording in these reports. They do not authorize deleting a negation in general prose.
 
 **Next experiment.** Test whether a reader can assign negation to the right predicate while keeping the original words. Cross affirmative and denied actions with unrelated negative sentences, reported denials and negated confirmation. Require fewer false assertions without losing genuine ones, and compare against clause extraction with shipped Q56 at the same read budget.
+
+<a id="q64b"></a>
+
+## Q64b · Can the reader tell which action was negated?
+
+[Mathematics](MATH.md#q64b) · [Plan](q64b/PLAN.md) · [Supplementary controls](q64b/CONTROLS.md) · [Replay](q64b/README.md)
+
+**The single-vector reader passed the registered comparison. The source workflow missed two criteria.** Q64b recovered 275 and 240 complete facts on two panels of 512 reports, versus 194 and 190 for shipped Q56. The largest remaining error was choosing the wrong verb.
+
+### S0–S1 · Fresh evidence
+
+Q64’s minutes suggested that an incidental “never” could reverse an affirmative transfer. Q64b tests whether that effect survives different background predicates and whether sign can be recovered from one unedited embedding. The two source modes can also inspect words and offsets. Keep their results separate from single-vector inference.
+
+The [new panel](../../../tools/rbf-field/q64b_panel.py) contains 1,872 reports. No exact text matched the [screened earlier archives](q64b/inventory.json) or the 2,416 source-training examples.
+
+* Each family uses 16 participant pairs, four constructions, both directions, both target signs and three contexts. For every clean report add a competing sentence before or after it. In one family a request “never” or “almost” reached the office. In the other a proposal was “not” or “widely” circulated. Each change affects the background event, leaving the asserted transfer fixed. They test two specific word substitutions. Their effects need not be equal.
+* The 32 controlled pairs are disjoint from Q63 router training and Q64 controlled polarity training. The 16 names, six predicates, counts and items remain familiar. Earlier references or panels contain an identical fact for 30 of the 768 first-family reports and three of the 768 second-family reports. Multiple wordings and reversals are related observations.
+* Another 128 reports each contain one affirmative and one denied assertion. A further 128 supply only unconfirmed, interrogative, reported or conditional content. The [independently authored challenge](../../../tools/rbf-field/q64b_prose.json) has 40 singles, 16 doublets, 16 guards and eight open-vocabulary cases. A second, [source-only challenge](../../../tools/rbf-field/q64b_stress.json) probes more difficult constructions outside the registered decision.
+* The controlled comparison groups 32 competing observations per participant pair. Report paired gains, 20,000 whole-pair bootstrap intervals and all 65,536 sign flips per family. The test assumes sign symmetry. Shared names and templates limit generalization. Authored results are descriptive.
+
+### S2–S11 · Representation and retrieval
+
+The codec recovered the original strings and float32 bytes for all 1,872 reports and 766 distinct wrapped source spans. Cloudflare BGE-M3 used CLS pooling and all 1,024 coordinates. From those inputs the frozen generator requested 13,900 distinct captions and 1,040 diagnostic references. No caption or reference duplicated a source observation. The diagnostic chart used only the proposed participant set. Its scores stayed outside both new readers.
+
+The S0–S11 diagnostic passed the variance check for all 61 full-report reference banks. Maximum absolute Walsh reconstruction error was 2.23 × 10⁻¹⁶ or less. These counts measure sender recovery, requiring the right participant set. They are separate from complete-fact accuracy.
+
+| Correct direction | Requests /512 | Proposals /512 | Authored singles /40 |
+|---|---:|---:|---:|
+| CLS | 290 | 325 | 25 |
+| Frame | 297 | 319 | 21 |
+| Prefix | 283 | 298 | 23 |
+| Möbius lens | 282 | 295 | 23 |
+| Plane | 282 | 291 | 22 |
+| Curve | 288 | 288 | 20 |
+| Edit, null and signed Walsh, each | 259 | 286 | 25 |
+| Class mass | 255 | 275 | 24 |
+| Signed field | 254 | 271 | 24 |
+| Field with nonconstant signs removed | 256 | 258 | 18 |
+| Q64 and Q64b on the original vector | 425 | 448 | 36 |
+
+The signed-field gain varied by construction. The experiment kept lens and field settings unchanged.
+
+### S12 · One unedited vector
+
+The [polarity reader](../../../tools/rbf-field/q64b_sign.py) fits historical Q64 examples and their background edits. It can change only the sign of a transfer already selected by Q64. It receives no report text, opposite statement, alternate wording, proof or evaluation labels. The two input variants meet only in the diagnostic comparison.
+
+**The background effect replicated twice.** On each family’s 128 affirmative transfers, Q64 got the sign right 0 times with the cue and 128 times with the replacement, keeping the original cue menu fixed. Both two-sided block tails were 0.000031. On 128 actual denials the corresponding counts were 128 to 127 for “never” and 128 to 128 for “not”. The [fixed-menu check](q64b/recount.json) isolates sensitivity to the alternate embedding. The following table uses each observation’s own regenerated menu. Shipped Q56 requests up to nine captions per observation, while each wider reader requests 29. The correct fact appeared among the nine on 379/512 requests and 377/512 proposals, and among the 29 on all 1,024 reports.
+
+| Complete six-field facts | Shipped Q56 at 9 | Q56 at 29 | Refit Q56 at 29 | Wide Q62b | Q64 | Q64b |
+|---|---:|---:|---:|---:|---:|---:|
+| Requests, both backgrounds /512 | 194 | 175 | 170 | 221 | 206 | **275** |
+| Proposals, both backgrounds /512 | 190 | 178 | 182 | 178 | 177 | **240** |
+| Clean requests panel /256 | **238** | 230 | 231 | 233 | 233 | 233 |
+| Clean proposals panel /256 | 230 | **233** | 229 | 229 | **233** | **233** |
+| Independently written singles /40 | 14 | 15 | 14 | 14 | 15 | **21** |
+
+**The vector reader passed its [registered criteria](q64b/PLAN.md).** Relative to same-width Q56 the net gains were 100 and 62 complete facts, with 95% block intervals of 15.04 to 24.41 and 5.27 to 18.75 percentage points. Against shipped Q56 it repaired 105 and lost 24 on requests, repaired 124 and lost 74 on proposals. The respective two-sided tails were 0.00031 and 0.02765. Shipped Q56 used fewer captions and won by five on clean requests. The clean safeguard was against the matched controls and Q64. Shipped Q56 remains the default.
+
+With the competing negative cue, Q64b got 124/128 and 112/128 affirmative signs right while retaining 128/128 denials in each family. It dropped two genuine denials in the “widely” condition. On authored singles sign accuracy improved from Q64’s 27/40 to 37/40, including all 20 denials. The gain of six complete reports over Q64 is descriptive on this small set. Each authored single offered the correct frame. Q64b got both people in order on 36/40. Twelve of the 19 failures involved the verb alone.
+
+Across both competing families, 1,002/1,024 signs were correct, yet only 515 complete facts were right. The verb alone accounted for 339 of the 509 errors. Direction was unchanged from Q64 by design. The vector path cannot separate two events and proposed an event for 15 of the 16 authored guards.
+
+### S13 · With the original words
+
+The [source reader](../../../tools/rbf-field/q64b_events.py) segments around transfer predicates, identifies arguments and learns role order, local sign and speaker commitment. Each admitted span keeps its source offsets and receives its own menu. The combined reader requires exact agreement between the source proposal and an available caption before selecting the closest compatible wording. A failed check leaves an unresolved slot. Empty output never proves a denial.
+
+| Exact ordered reports | Q64 old scope | New spans + shipped Q56 | New spans + Q64 | New spans + Q64b vector | Combined Q64b | Source alone |
+|---|---:|---:|---:|---:|---:|---:|
+| Requests /512 | 500 | 506 | 500 | 500 | 512 | 512 |
+| Proposals /512 | 224 | 370 | 352 | 352 | 512 | 512 |
+| Opposite-sign doublets /128 | 87 | 123 | 118 | 118 | 128 | 128 |
+| Controlled guards /128 | 128 | 128 | 128 | 128 | 128 | 128 |
+| Authored singles /40 | 10 | 27 | 29 | 28 | 30 | 30 |
+| Authored doublets /16 | 3 | 10 | 10 | 10 | 11 | 11 |
+| Authored guards /16 | 13 | 15 | 15 | 15 | 15 | 15 |
+| Unfamiliar vocabulary /8 | 0 | 0 | 0 | 0 | 0 | 0 |
+| All authored /80 | 26 | 52 | 54 | 53 | **56** | **56** |
+
+**The source reader failed two checks.** The gain of 12 on requests was concentrated in too few participant blocks to pass the exact paired test (p = 0.125). The 288-report gain on proposals did pass (p = 0.000031). The line “It is possible, though far from certain, that Aria lent Zane 11 posters” produced a false assertion. Nine single assertions were missed entirely. One reversed the parties. Five doublets lost an event.
+
+On the proposals panel Q64 on new spans got 352. Replacing only the sign left 352, binding the roles too gave 478, and requiring the full source frame gave 512. The source model matched the combined path throughout the primary panels. No additional frame was recovered by the menu check. On 80 authored reports this check used 59 span embeddings and 1,711 caption requests before deduplication, plus three passive lookups per emitted proposal. Reading the text alone required no embeddings.
+
+The [supplementary grammar test](q64b/stress.json) recovered 28/36 source-only reports, including 18/26 singles, 4/4 doublets and 6/6 guards. The reader missed all four cross-sentence references and one witnessed action, reversed two “to whom” constructions and interpreted one speaker denial as affirmation. Four predesignated ambiguous cases all became unqualified denials, losing restrictions on manner, time, personal involvement or a receipt. Exclude those four from the exact score. Do not use generated denials to exclude a possible event.
+
+### S14–S15 · Evidence, rendering and re-embedding
+
+The live [source path and return checks](q64b/delivery.json) agreed with the offline choices across all 1,872 reports. They emitted 1,851 unverified proposals. All 139 two-slot outputs kept both possible partitions. The unchanged Q64 closed-journal regression again certified 192/192 joint tables at full budget and passed all 576 negative checks. Its independent inventory remains a prerequisite. These are regression controls, separate from the new prose.
+
+The return path used another 3,343 distinct embeddings. Re-decoding the selected captions preserved 1,024/1,024 competing Q64b frames, including 509 errors. The separate G5 passive sender reader changed nine roles, lost three complete facts and repaired none. On the bound source path it reduced complete competing reports from 1,024 to 1,020 and the controlled doublets from 128 to 127. The authored set stayed at 56/80. A stable reading supplies no new proof.
+
+**Decision.** Use Q64b as an experimental vector option when a single transfer competes with background material. For the source option, retain original language and flag qualifications, attribution and unresolved references for review. The next useful test is predicate selection with sign frozen. Cross competing verbs with the same four target/background sign combinations. Test meaning-preserving paraphrases, shared arguments and embedded speech on an independently authored set. Include a text-only comparator and a prospective repeat before reconsidering defaults.
