@@ -56,3 +56,7 @@ python -B tools/rbf-field/ssm.py constants --q50 "$q50" --q63 "$q63" --fresh "$f
 | G4 | [Recurrence](recurrence.json) includes exact enumeration, weighted marginals, precision limits, repeated evidence, Q63 identity and prefix controls. [Information](information.json) separates interventional, lexical, vector and decision measurements. |
 
 Only the two primary wording tests carry the planned screen. They share the same 24 predicate blocks. Confidence intervals are descriptive per contrast, without a familywise claim. The roster and joint-table tests follow the primary comparison. Grammar, vocabulary, query menus and scope are controlled. No result establishes open-domain comprehension.
+
+### Original Q50 control
+
+The primary comparison uses ordinary cosine scores, all twenty references for event retrieval, and a common standardized ridge protocol. A separate [centered comparison](centered.json) calls the original Q50 feature builder, checks the reconstructed 54-column gate against it and verifies the original coefficient predictions before substituting the new circle measurements. The original logistic controls and the new gated readers use the first 32 development blocks with four block folds. This check used SciPy 1.17.0. Refit and verify the historical control with `--q50` and recompute its evaluation on the new wording with `--fresh`. These results are secondary.

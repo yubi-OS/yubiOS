@@ -302,15 +302,33 @@ def execute(q50=None, q63=None, gold=None, output=None):
         compare(previous, json.loads(json.dumps(recurrence)), "recurrence")
         print("public recurrence passed")
     fit = load(ROOT / "fit.json")
+    if q50 or gold:
+        import ssm_phase_q50
+
+        centered = load(ROOT / "centered.json")
     if q50:
         compare(fit, reader.fit(q50), "fit")
-        old = trace(reader.retrospective(q50), fit)
+        historical = reader.retrospective(q50)
+        compare(centered["model"], ssm_phase_q50.train(q50), "Q50 centered fit")
+        compare(
+            centered["archive"],
+            ssm_phase_q50.run(historical, centered["model"]),
+            "Q50 archive",
+        )
+        print("Centered Q50 historical replay passed")
+        old = trace(historical, fit)
         verify("archive", {k: summarize(t) for k, t in old.items()})
     if gold:
         import ssm_phase_geometry
         import ssm_phase_joint
 
         data, receipt = fresh(gold)
+        compare(
+            centered["fresh"],
+            ssm_phase_q50.run(data, centered["model"]),
+            "Q50 new panels",
+        )
+        print("Centered Q50 fresh replay passed")
         verify("capture", receipt)
         traces = trace(data, fit)
         verify("predictions", traces)
