@@ -1,4 +1,4 @@
-"""SSM Q61. Preserve source bytes or propose unverified events and captions.
+"""SSM Q64. Preserve source bytes or propose unverified events and captions.
 
 Examples (use --help after a command for its arguments)
   python ssm.py constants
@@ -43,6 +43,9 @@ Pass events --modifiers to try the separate adverb-augmented boundary fit.
 Use events --scoped with q62.npz to retain separate mentions, assertion
 scope and possible groupings. Use --scoped-local for Q62b with local
 identity cues. None of these modes verifies an event.
+Use --selector q64 to combine Q56 and wide Q62b with frozen field gates.
+Use events --q64 for assertion spans, separate roles and passive readback.
+Use discover --q64 to retain the labeled feasible support in transit.
 Use discover for a closed Q59 inventory. The caller must authenticate the manifest.
 For check-transfer provide premise and claim strings, optionally two captions,
 in one JSON object. Only the matched transfer grammar is supported.
@@ -134,6 +137,7 @@ def _selector(mode, weights):
         "q62b",
         "q63",
         "q62b-wide",
+        "q64",
     ):
         raise ValueError("unknown selector")
     if mode == "cosine":
@@ -143,6 +147,10 @@ def _selector(mode, weights):
         return None
     if not file.is_file():
         raise ValueError(f"Q56 requires {file}")
+    if mode == "q64":
+        from q64_reader import Router
+
+        return Router(weights)
     if mode in ("q63", "q62b-wide"):
         from q63_predicate import Predicate
 
@@ -384,6 +392,11 @@ def main(argv=None):
     )
     variants = extract.add_mutually_exclusive_group()
     variants.add_argument(
+        "--q64",
+        action="store_true",
+        help="Combine assertion scope, field selection and G5 sender readback. Requires Q63 kit and passive references.",
+    )
+    variants.add_argument(
         "--scoped-q63",
         action="store_true",
         help="Q63 event identity and six verbs per span. Requires Q62b weights and q63-background.npy.",
@@ -456,9 +469,10 @@ def main(argv=None):
                 "q62b",
                 "q63",
                 "q62b-wide",
+                "q64",
             ),
             default="auto",
-            help="Auto uses Q56 when installed. Joint60 uses q60.npz with the original keys. Projected adds five swap keys per unanchored event. Relative adds two more probes. Q62 and Q62b use thirteen event candidates. Q63 and q62b-wide use 29 with the Q63 kit. Explicit selection requires --cache or --cloudflare.",
+            help="Auto uses Q56 when installed. Joint60 uses q60.npz with the original keys. Projected adds five swap keys per unanchored event. Relative adds two more probes. Q62 and Q62b use thirteen event candidates. Q63, q62b-wide and q64 use 29 with the Q63 kit. Explicit selection requires --cache or --cloudflare.",
         )
         _source(
             sub,
@@ -474,6 +488,11 @@ def main(argv=None):
 
     reader = modes.add_parser(
         "discover", help="Read a closed event inventory with a caller-trusted manifest"
+    )
+    reader.add_argument(
+        "--q64",
+        action="store_true",
+        help="Transport exact labeled support with each completed proof",
     )
     reader.add_argument("bundle", type=Path)
     reader.add_argument("--policy", choices=POLICIES, default="value")
@@ -505,7 +524,12 @@ def main(argv=None):
             return 0
         if a.mode == "discover":
             bundle = json.loads(a.bundle.read_text(encoding="utf-8"))
-            answer = discover(bundle, policy=a.policy, budget=a.budget)
+            reader = discover
+            if a.q64:
+                from q64_ledger import acquire
+
+                reader = acquire
+            answer = reader(bundle, policy=a.policy, budget=a.budget)
             print(json.dumps(answer))
             return 0
         embeddings = (
@@ -520,6 +544,19 @@ def main(argv=None):
 
             with a.report.open("r", encoding="utf-8", newline="") as report:
                 text = report.read(4097)
+            if a.q64:
+                from q64_events import decode as read_source
+                from q64_panel import models
+
+                result = read_source(
+                    text,
+                    models(),
+                    Generator(a.weights),
+                    embeddings,
+                    _selector("q64", a.weights),
+                )
+                print(json.dumps(result, ensure_ascii=False, allow_nan=False))
+                return 0
             if a.scoped or a.scoped_local or a.scoped_q63:
                 from q62_context import fit
                 from q62_events import decode_scoped
@@ -571,7 +608,7 @@ def main(argv=None):
             from q62_events import Expanded
 
             generator = Expanded(generator)
-        if a.selector in ("q63", "q62b-wide"):
+        if a.selector in ("q63", "q62b-wide", "q64"):
             from q63_predicate import AllVerbs
 
             generator = AllVerbs(generator)
