@@ -1,0 +1,1027 @@
+{
+  "panel_sha256": "50246baae776de36610da837336cc76616557cb1c6d424988450da0cbedc6718",
+  "receipts": {
+    "A-guard-01": {
+      "ablation": null,
+      "read": null
+    },
+    "A-guard-02": {
+      "ablation": null,
+      "read": null
+    },
+    "A-guard-03": {
+      "ablation": null,
+      "read": null
+    },
+    "A-guard-04": {
+      "ablation": null,
+      "read": null
+    },
+    "A-guard-05": {
+      "ablation": null,
+      "read": null
+    },
+    "A-guard-06": {
+      "ablation": null,
+      "read": null
+    },
+    "A-guard-07": {
+      "ablation": null,
+      "read": null
+    },
+    "A-guard-08": {
+      "ablation": null,
+      "read": null
+    },
+    "A01-neg": {
+      "ablation": {
+        "actor": "Sabine",
+        "count": 12,
+        "item": "invoices",
+        "negative": true,
+        "recipient": "Otis",
+        "verb": "forward"
+      },
+      "read": {
+        "antecedent": null,
+        "frame": {
+          "actor": "Sabine",
+          "count": 12,
+          "item": "invoices",
+          "negative": true,
+          "recipient": "Otis",
+          "verb": "forward"
+        },
+        "mention_order": [
+          "Sabine",
+          "Otis"
+        ],
+        "source_id": "218ede52520e7af90cf3b9893344a70f77472cd3c89fcb8c4539080a534c50c5",
+        "span": [
+          0,
+          64
+        ]
+      }
+    },
+    "A01-pos": {
+      "ablation": {
+        "actor": "Sabine",
+        "count": 12,
+        "item": "invoices",
+        "negative": false,
+        "recipient": "Otis",
+        "verb": "forward"
+      },
+      "read": {
+        "antecedent": null,
+        "frame": {
+          "actor": "Sabine",
+          "count": 12,
+          "item": "invoices",
+          "negative": false,
+          "recipient": "Otis",
+          "verb": "forward"
+        },
+        "mention_order": [
+          "Sabine",
+          "Otis"
+        ],
+        "source_id": "2f135e9916fc384af80af04313f52b1b90a8abe33166c62536b5c2a62dec8bba",
+        "span": [
+          0,
+          58
+        ]
+      }
+    },
+    "A02-neg": {
+      "ablation": {
+        "actor": "Basil",
+        "count": 3,
+        "item": "parcels",
+        "negative": true,
+        "recipient": "Faye",
+        "verb": "dispatch"
+      },
+      "read": {
+        "antecedent": null,
+        "frame": {
+          "actor": "Faye",
+          "count": 3,
+          "item": "parcels",
+          "negative": true,
+          "recipient": "Basil",
+          "verb": "dispatch"
+        },
+        "mention_order": [
+          "Basil",
+          "Faye"
+        ],
+        "source_id": "621e210610ba0ae461096267e2f66ac987692bcce7d32c162b222e8278c8bd8c",
+        "span": [
+          0,
+          79
+        ]
+      }
+    },
+    "A02-pos": {
+      "ablation": {
+        "actor": "Basil",
+        "count": 3,
+        "item": "parcels",
+        "negative": false,
+        "recipient": "Faye",
+        "verb": "dispatch"
+      },
+      "read": {
+        "antecedent": null,
+        "frame": {
+          "actor": "Faye",
+          "count": 3,
+          "item": "parcels",
+          "negative": false,
+          "recipient": "Basil",
+          "verb": "dispatch"
+        },
+        "mention_order": [
+          "Basil",
+          "Faye"
+        ],
+        "source_id": "f69ba47f444fcaef1354140fcc0582e64bf64be4c365d0fa0aaed48df67a8620",
+        "span": [
+          0,
+          55
+        ]
+      }
+    },
+    "A03-neg": {
+      "ablation": {
+        "actor": "Tobin",
+        "count": 6,
+        "item": "crates",
+        "negative": true,
+        "recipient": "Ines",
+        "verb": "deliver"
+      },
+      "read": {
+        "antecedent": [
+          0,
+          5
+        ],
+        "frame": {
+          "actor": "Tobin",
+          "count": 6,
+          "item": "crates",
+          "negative": true,
+          "recipient": "Ines",
+          "verb": "deliver"
+        },
+        "mention_order": [
+          "Tobin",
+          "Ines"
+        ],
+        "source_id": "68a473e089cf8dca09d5e599b5f6738befa6317b299181dbeb5bf403dcf5cce8",
+        "span": [
+          19,
+          64
+        ]
+      }
+    },
+    "A03-pos": {
+      "ablation": {
+        "actor": "Tobin",
+        "count": 6,
+        "item": "crates",
+        "negative": false,
+        "recipient": "Ines",
+        "verb": "deliver"
+      },
+      "read": {
+        "antecedent": [
+          0,
+          5
+        ],
+        "frame": {
+          "actor": "Tobin",
+          "count": 6,
+          "item": "crates",
+          "negative": false,
+          "recipient": "Ines",
+          "verb": "deliver"
+        },
+        "mention_order": [
+          "Tobin",
+          "Ines"
+        ],
+        "source_id": "e75183a6d40cce3232360e530e338fc167374ecaabe1753b980343482090ea5f",
+        "span": [
+          19,
+          59
+        ]
+      }
+    },
+    "A04-neg": {
+      "ablation": {
+        "actor": "Yasmin",
+        "count": 4,
+        "item": "batons",
+        "negative": true,
+        "recipient": "Ezra",
+        "verb": "pass"
+      },
+      "read": {
+        "antecedent": null,
+        "frame": {
+          "actor": "Yasmin",
+          "count": 4,
+          "item": "batons",
+          "negative": true,
+          "recipient": "Ezra",
+          "verb": "pass"
+        },
+        "mention_order": [
+          "Yasmin",
+          "Ezra"
+        ],
+        "source_id": "7f31ffd6bfa059001ee7fc464de3e764161794d3acba4bb593775d2186d164a7",
+        "span": [
+          0,
+          64
+        ]
+      }
+    },
+    "A04-pos": {
+      "ablation": {
+        "actor": "Yasmin",
+        "count": 4,
+        "item": "batons",
+        "negative": false,
+        "recipient": "Ezra",
+        "verb": "pass"
+      },
+      "read": {
+        "antecedent": null,
+        "frame": {
+          "actor": "Yasmin",
+          "count": 4,
+          "item": "batons",
+          "negative": false,
+          "recipient": "Ezra",
+          "verb": "pass"
+        },
+        "mention_order": [
+          "Yasmin",
+          "Ezra"
+        ],
+        "source_id": "91ce5e447ce78fa4da3722a968c936c6c2a4a47f016db7382ffd2e30259d18c7",
+        "span": [
+          0,
+          58
+        ]
+      }
+    },
+    "A05-neg": {
+      "ablation": {
+        "actor": "Nell",
+        "count": 5,
+        "item": "vouchers",
+        "negative": true,
+        "recipient": "Amos",
+        "verb": "transfer"
+      },
+      "read": {
+        "antecedent": null,
+        "frame": {
+          "actor": "Nell",
+          "count": 5,
+          "item": "vouchers",
+          "negative": true,
+          "recipient": "Amos",
+          "verb": "transfer"
+        },
+        "mention_order": [
+          "Nell",
+          "Amos"
+        ],
+        "source_id": "57df1ab030ae3e16a76ac24f6926560e4c0ec937225478e3e078b8bad3e307c1",
+        "span": [
+          26,
+          75
+        ]
+      }
+    },
+    "A05-pos": {
+      "ablation": {
+        "actor": "Nell",
+        "count": 5,
+        "item": "vouchers",
+        "negative": true,
+        "recipient": "Amos",
+        "verb": "transfer"
+      },
+      "read": {
+        "antecedent": null,
+        "frame": {
+          "actor": "Nell",
+          "count": 5,
+          "item": "vouchers",
+          "negative": false,
+          "recipient": "Amos",
+          "verb": "transfer"
+        },
+        "mention_order": [
+          "Nell",
+          "Amos"
+        ],
+        "source_id": "b43f9a8102f9b5142d6604abdb3e2c61b9b393278529d4b82b1d5d46e6f9b4af",
+        "span": [
+          26,
+          70
+        ]
+      }
+    },
+    "A06-neg": {
+      "ablation": {
+        "actor": "Yvette",
+        "count": 9,
+        "item": "drums",
+        "negative": true,
+        "recipient": "Dario",
+        "verb": "ship"
+      },
+      "read": {
+        "antecedent": [
+          0,
+          6
+        ],
+        "frame": {
+          "actor": "Dario",
+          "count": 9,
+          "item": "drums",
+          "negative": true,
+          "recipient": "Yvette",
+          "verb": "ship"
+        },
+        "mention_order": [
+          "Yvette",
+          "Dario"
+        ],
+        "source_id": "b7cb86b232f1968055923e268a48f12bb0f09c7028800b9d5f92a60107501b64",
+        "span": [
+          22,
+          94
+        ]
+      }
+    },
+    "A06-pos": {
+      "ablation": {
+        "actor": "Yvette",
+        "count": 9,
+        "item": "drums",
+        "negative": false,
+        "recipient": "Dario",
+        "verb": "ship"
+      },
+      "read": {
+        "antecedent": [
+          0,
+          6
+        ],
+        "frame": {
+          "actor": "Dario",
+          "count": 9,
+          "item": "drums",
+          "negative": false,
+          "recipient": "Yvette",
+          "verb": "ship"
+        },
+        "mention_order": [
+          "Yvette",
+          "Dario"
+        ],
+        "source_id": "e150e394bbe88a69037dd574159f9fe0c7dd7a1a59fb869953bece7a77619201",
+        "span": [
+          22,
+          70
+        ]
+      }
+    },
+    "A07-neg": {
+      "ablation": {
+        "actor": "Malik",
+        "count": 2,
+        "item": "badges",
+        "negative": true,
+        "recipient": "Zora",
+        "verb": "hand"
+      },
+      "read": {
+        "antecedent": null,
+        "frame": {
+          "actor": "Zora",
+          "count": 2,
+          "item": "badges",
+          "negative": true,
+          "recipient": "Malik",
+          "verb": "hand"
+        },
+        "mention_order": [
+          "Malik",
+          "Zora"
+        ],
+        "source_id": "84bee8cde1e645183067081055a01a99133116d26e24b6a89e7f438a81102387",
+        "span": [
+          0,
+          48
+        ]
+      }
+    },
+    "A07-pos": {
+      "ablation": {
+        "actor": "Malik",
+        "count": 2,
+        "item": "badges",
+        "negative": false,
+        "recipient": "Zora",
+        "verb": "hand"
+      },
+      "read": {
+        "antecedent": null,
+        "frame": {
+          "actor": "Zora",
+          "count": 2,
+          "item": "badges",
+          "negative": false,
+          "recipient": "Malik",
+          "verb": "hand"
+        },
+        "mention_order": [
+          "Malik",
+          "Zora"
+        ],
+        "source_id": "470caac5811a52f2017b2d83e6df766bb75adeeaebc52507e6429306a899beb8",
+        "span": [
+          0,
+          44
+        ]
+      }
+    },
+    "A08-neg": {
+      "ablation": null,
+      "read": null
+    },
+    "A08-pos": {
+      "ablation": null,
+      "read": null
+    },
+    "B-guard-01": {
+      "ablation": null,
+      "read": null
+    },
+    "B-guard-02": {
+      "ablation": null,
+      "read": null
+    },
+    "B-guard-03": {
+      "ablation": null,
+      "read": null
+    },
+    "B-guard-04": {
+      "ablation": null,
+      "read": null
+    },
+    "B-guard-05": {
+      "ablation": null,
+      "read": null
+    },
+    "B-guard-06": {
+      "ablation": null,
+      "read": null
+    },
+    "B-guard-07": {
+      "ablation": null,
+      "read": null
+    },
+    "B-guard-08": {
+      "ablation": null,
+      "read": null
+    },
+    "B01-neg": {
+      "ablation": {
+        "actor": "Maren",
+        "count": 8,
+        "item": "desks",
+        "negative": true,
+        "recipient": "Dax",
+        "verb": "assign"
+      },
+      "read": {
+        "antecedent": null,
+        "frame": {
+          "actor": "Maren",
+          "count": 8,
+          "item": "desks",
+          "negative": true,
+          "recipient": "Dax",
+          "verb": "assign"
+        },
+        "mention_order": [
+          "Maren",
+          "Dax"
+        ],
+        "source_id": "63a5f31c130340f40e980dd55c97eea085adb8b6a99b28212aabe74e59c17fd4",
+        "span": [
+          0,
+          63
+        ]
+      }
+    },
+    "B01-pos": {
+      "ablation": {
+        "actor": "Maren",
+        "count": 8,
+        "item": "desks",
+        "negative": false,
+        "recipient": "Dax",
+        "verb": "assign"
+      },
+      "read": {
+        "antecedent": null,
+        "frame": {
+          "actor": "Maren",
+          "count": 8,
+          "item": "desks",
+          "negative": false,
+          "recipient": "Dax",
+          "verb": "assign"
+        },
+        "mention_order": [
+          "Maren",
+          "Dax"
+        ],
+        "source_id": "a2db55de2fe0cc6ddd11eb4ae987475ce19d9fd9ed8119d527771359925c11b6",
+        "span": [
+          0,
+          58
+        ]
+      }
+    },
+    "B02-neg": {
+      "ablation": {
+        "actor": "Jonas",
+        "count": 15,
+        "item": "permits",
+        "negative": true,
+        "recipient": "Elif",
+        "verb": "issue"
+      },
+      "read": {
+        "antecedent": null,
+        "frame": {
+          "actor": "Jonas",
+          "count": 15,
+          "item": "permits",
+          "negative": true,
+          "recipient": "Elif",
+          "verb": "issue"
+        },
+        "mention_order": [
+          "Jonas",
+          "Elif"
+        ],
+        "source_id": "bf90eeadde65b5ccdd420dda58a79815c1aabd16908d4dbc0a56186ff37aba2f",
+        "span": [
+          0,
+          86
+        ]
+      }
+    },
+    "B02-pos": {
+      "ablation": {
+        "actor": "Jonas",
+        "count": 15,
+        "item": "permits",
+        "negative": false,
+        "recipient": "Elif",
+        "verb": "issue"
+      },
+      "read": {
+        "antecedent": null,
+        "frame": {
+          "actor": "Jonas",
+          "count": 15,
+          "item": "permits",
+          "negative": false,
+          "recipient": "Elif",
+          "verb": "issue"
+        },
+        "mention_order": [
+          "Jonas",
+          "Elif"
+        ],
+        "source_id": "8ea6c71a3c49c4bb994eef9c515cbfe0d748be942749d9e367000bd67bb39c20",
+        "span": [
+          0,
+          62
+        ]
+      }
+    },
+    "B03-neg": {
+      "ablation": {
+        "actor": "Niko",
+        "count": 2,
+        "item": "medals",
+        "negative": true,
+        "recipient": "Sol",
+        "verb": "award"
+      },
+      "read": {
+        "antecedent": [
+          0,
+          4
+        ],
+        "frame": {
+          "actor": "Niko",
+          "count": 2,
+          "item": "medals",
+          "negative": true,
+          "recipient": "Sol",
+          "verb": "award"
+        },
+        "mention_order": [
+          "Niko",
+          "Sol"
+        ],
+        "source_id": "d0f22f5301988a89d917accea07c53affa7710e0293919b0f938d806d15931e2",
+        "span": [
+          23,
+          65
+        ]
+      }
+    },
+    "B03-pos": {
+      "ablation": {
+        "actor": "Niko",
+        "count": 2,
+        "item": "medals",
+        "negative": false,
+        "recipient": "Sol",
+        "verb": "award"
+      },
+      "read": {
+        "antecedent": [
+          0,
+          4
+        ],
+        "frame": {
+          "actor": "Niko",
+          "count": 2,
+          "item": "medals",
+          "negative": false,
+          "recipient": "Sol",
+          "verb": "award"
+        },
+        "mention_order": [
+          "Niko",
+          "Sol"
+        ],
+        "source_id": "0cb467e14e7232c5c9611091e848396d48f1b7e3da2dfda8e0026e078a252a24",
+        "span": [
+          23,
+          59
+        ]
+      }
+    },
+    "B04-neg": {
+      "ablation": {
+        "actor": "Ewan",
+        "count": 4,
+        "item": "seats",
+        "negative": true,
+        "recipient": "Uma",
+        "verb": "allot"
+      },
+      "read": {
+        "antecedent": null,
+        "frame": {
+          "actor": "Uma",
+          "count": 4,
+          "item": "seats",
+          "negative": true,
+          "recipient": "Ewan",
+          "verb": "allot"
+        },
+        "mention_order": [
+          "Ewan",
+          "Uma"
+        ],
+        "source_id": "50c0490e1682ddc5050624f63affb7ddf8b7d773c0981a503cb2e06a57ab594a",
+        "span": [
+          0,
+          61
+        ]
+      }
+    },
+    "B04-pos": {
+      "ablation": {
+        "actor": "Ewan",
+        "count": 4,
+        "item": "seats",
+        "negative": false,
+        "recipient": "Uma",
+        "verb": "allot"
+      },
+      "read": {
+        "antecedent": null,
+        "frame": {
+          "actor": "Uma",
+          "count": 4,
+          "item": "seats",
+          "negative": false,
+          "recipient": "Ewan",
+          "verb": "allot"
+        },
+        "mention_order": [
+          "Ewan",
+          "Uma"
+        ],
+        "source_id": "86ded8feab7da7d01c0ef5c412295391ddda6a8835704d2517d8e1660a77be71",
+        "span": [
+          0,
+          58
+        ]
+      }
+    },
+    "B05-neg": {
+      "ablation": {
+        "actor": "Lina",
+        "count": 10,
+        "item": "credits",
+        "negative": true,
+        "recipient": "Paz",
+        "verb": "grant"
+      },
+      "read": {
+        "antecedent": null,
+        "frame": {
+          "actor": "Lina",
+          "count": 10,
+          "item": "credits",
+          "negative": true,
+          "recipient": "Paz",
+          "verb": "grant"
+        },
+        "mention_order": [
+          "Lina",
+          "Paz"
+        ],
+        "source_id": "61f0ad34a371f5f39a5db6751363e243a48a3b04bc26c26f00600d5756381ae5",
+        "span": [
+          29,
+          72
+        ]
+      }
+    },
+    "B05-pos": {
+      "ablation": {
+        "actor": "Lina",
+        "count": 10,
+        "item": "credits",
+        "negative": true,
+        "recipient": "Paz",
+        "verb": "grant"
+      },
+      "read": {
+        "antecedent": null,
+        "frame": {
+          "actor": "Lina",
+          "count": 10,
+          "item": "credits",
+          "negative": false,
+          "recipient": "Paz",
+          "verb": "grant"
+        },
+        "mention_order": [
+          "Lina",
+          "Paz"
+        ],
+        "source_id": "75864cf0ea4593f58c93f632b5b0b49af82e2451df1523b5cc2b997e55d67a5d",
+        "span": [
+          29,
+          66
+        ]
+      }
+    },
+    "B06-neg": {
+      "ablation": {
+        "actor": "Ida",
+        "count": 6,
+        "item": "filters",
+        "negative": true,
+        "recipient": "Galen",
+        "verb": "supply"
+      },
+      "read": {
+        "antecedent": [
+          0,
+          5
+        ],
+        "frame": {
+          "actor": "Ida",
+          "count": 6,
+          "item": "filters",
+          "negative": true,
+          "recipient": "Galen",
+          "verb": "supply"
+        },
+        "mention_order": [
+          "Ida",
+          "Galen"
+        ],
+        "source_id": "0ba0239b834032236f9bd18ead180f308b240b59359c164941466fc18b19322c",
+        "span": [
+          28,
+          100
+        ]
+      }
+    },
+    "B06-pos": {
+      "ablation": {
+        "actor": "Ida",
+        "count": 6,
+        "item": "filters",
+        "negative": false,
+        "recipient": "Galen",
+        "verb": "supply"
+      },
+      "read": {
+        "antecedent": [
+          0,
+          5
+        ],
+        "frame": {
+          "actor": "Ida",
+          "count": 6,
+          "item": "filters",
+          "negative": false,
+          "recipient": "Galen",
+          "verb": "supply"
+        },
+        "mention_order": [
+          "Ida",
+          "Galen"
+        ],
+        "source_id": "f9626fb915f7e77931bb2d348e5bc25d3ab2659cd9ea67b2b8591c0c1ce76a4f",
+        "span": [
+          28,
+          76
+        ]
+      }
+    },
+    "B07-neg": {
+      "ablation": {
+        "actor": "Rhea",
+        "count": 3,
+        "item": "seeds",
+        "negative": true,
+        "recipient": "Anwar",
+        "verb": "offer"
+      },
+      "read": {
+        "antecedent": null,
+        "frame": {
+          "actor": "Anwar",
+          "count": 3,
+          "item": "seeds",
+          "negative": true,
+          "recipient": "Rhea",
+          "verb": "offer"
+        },
+        "mention_order": [
+          "Rhea",
+          "Anwar"
+        ],
+        "source_id": "aaf2b6b64d7c7b62fce709097ed12f358cdec86a9e9e9a28d733e8bd83779d06",
+        "span": [
+          0,
+          60
+        ]
+      }
+    },
+    "B07-pos": {
+      "ablation": {
+        "actor": "Rhea",
+        "count": 3,
+        "item": "seeds",
+        "negative": false,
+        "recipient": "Anwar",
+        "verb": "offer"
+      },
+      "read": {
+        "antecedent": null,
+        "frame": {
+          "actor": "Anwar",
+          "count": 3,
+          "item": "seeds",
+          "negative": false,
+          "recipient": "Rhea",
+          "verb": "offer"
+        },
+        "mention_order": [
+          "Rhea",
+          "Anwar"
+        ],
+        "source_id": "1cd725ae4fc35d6f744a5e416498ecda7dd89236e3f33b8b25dcfeed265b2577",
+        "span": [
+          0,
+          54
+        ]
+      }
+    },
+    "B08-neg": {
+      "ablation": null,
+      "read": null
+    },
+    "B08-pos": {
+      "ablation": null,
+      "read": null
+    }
+  },
+  "summary": {
+    "A": {
+      "ablation": {
+        "complete_pairs": 3,
+        "defer": 2,
+        "exact": 7,
+        "guard_defer": 8,
+        "pronouns": 2,
+        "roles": 8,
+        "sign": 13,
+        "targets": 16,
+        "unsafe": 0,
+        "wrong": 7
+      },
+      "q55b": {
+        "complete_pairs": 0,
+        "defer": 16,
+        "exact": 0,
+        "guard_defer": 8,
+        "pronouns": 0,
+        "roles": 0,
+        "sign": 0,
+        "targets": 16,
+        "unsafe": 0,
+        "wrong": 0
+      },
+      "source": {
+        "complete_pairs": 7,
+        "defer": 2,
+        "exact": 14,
+        "guard_defer": 8,
+        "pronouns": 4,
+        "roles": 14,
+        "sign": 14,
+        "targets": 16,
+        "unsafe": 0,
+        "wrong": 0
+      }
+    },
+    "B": {
+      "ablation": {
+        "complete_pairs": 4,
+        "defer": 2,
+        "exact": 9,
+        "guard_defer": 8,
+        "pronouns": 4,
+        "roles": 10,
+        "sign": 13,
+        "targets": 16,
+        "unsafe": 0,
+        "wrong": 5
+      },
+      "q55b": {
+        "complete_pairs": 0,
+        "defer": 16,
+        "exact": 0,
+        "guard_defer": 8,
+        "pronouns": 0,
+        "roles": 0,
+        "sign": 0,
+        "targets": 16,
+        "unsafe": 0,
+        "wrong": 0
+      },
+      "source": {
+        "complete_pairs": 7,
+        "defer": 2,
+        "exact": 14,
+        "guard_defer": 8,
+        "pronouns": 4,
+        "roles": 14,
+        "sign": 14,
+        "targets": 16,
+        "unsafe": 0,
+        "wrong": 0
+      }
+    }
+  }
+}

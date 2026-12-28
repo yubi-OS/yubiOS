@@ -21,7 +21,20 @@ TRAIN = (
     ("plates", "rugs", "pins", "forks"),
 )
 TEST = (
-    ["Lale", "Noor", "Oscar", "Manu", "Uma", "Reid", "Tao", "Isa", "Vera", "Gemma", "Korbin", "Enid"],
+    [
+        "Lale",
+        "Noor",
+        "Oscar",
+        "Manu",
+        "Uma",
+        "Reid",
+        "Tao",
+        "Isa",
+        "Vera",
+        "Gemma",
+        "Korbin",
+        "Enid",
+    ],
     ("mail", "give", "show"),
     ("vases", "trays", "badges", "satchels", "shawls", "patches"),
 )

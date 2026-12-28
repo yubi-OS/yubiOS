@@ -1,0 +1,734 @@
+{
+  "bounds": {
+    "hindsight_ceiling": {
+      "102": 384,
+      "42": 244,
+      "52": 342,
+      "62": 384,
+      "72": 384,
+      "82": 384
+    },
+    "mean_hindsight_credits": 42.15625,
+    "min_body_counts": {
+      "2": 24,
+      "3": 128,
+      "4": 92,
+      "5": 98,
+      "6": 42
+    },
+    "perfect_semantic_slot_reads": {
+      "2": 2.756944444444444,
+      "3": 4.200231481481481,
+      "4": 5.234567901234567
+    },
+    "pilot_perfect_positions": 4.2253086419753085
+  },
+  "bundles": 384,
+  "complete_scenarios_checked": 6192,
+  "interventions": {
+    "absent_manifest": 384,
+    "claim_changed_with_bad_authority": 56,
+    "failed_total_cost": 64547,
+    "forged_facts": 1140,
+    "forged_notices": 552,
+    "forged_total_cost": 69623,
+    "joint_changed_with_bad_authority": 88,
+    "proof_removed": 1542,
+    "read_failures": 1692,
+    "substituted_authority": 172,
+    "unlisted_omission": 768
+  },
+  "notice_types": {
+    "actual": 172,
+    "plan": 195,
+    "quote": 198,
+    "stale": 203
+  },
+  "scores": {
+    "facts": {
+      "by_budget": {
+        "102": {
+          "contradicted": 22,
+          "credits": 23590,
+          "delivered": 384,
+          "false_exclusions": 0,
+          "inconsistent": 27,
+          "supported": 139,
+          "unknown": 196,
+          "wrong": 0
+        },
+        "42": {
+          "contradicted": 3,
+          "credits": 15240,
+          "defer": 321,
+          "deferred_credits": 12901,
+          "delivered": 63,
+          "false_exclusions": 0,
+          "inconsistent": 2,
+          "supported": 15,
+          "unknown": 43,
+          "wrong": 0
+        },
+        "52": {
+          "contradicted": 5,
+          "credits": 18450,
+          "defer": 247,
+          "deferred_credits": 12452,
+          "delivered": 137,
+          "false_exclusions": 0,
+          "inconsistent": 6,
+          "supported": 44,
+          "unknown": 82,
+          "wrong": 0
+        },
+        "62": {
+          "contradicted": 11,
+          "credits": 20920,
+          "defer": 160,
+          "deferred_credits": 9692,
+          "delivered": 224,
+          "false_exclusions": 0,
+          "inconsistent": 13,
+          "supported": 79,
+          "unknown": 121,
+          "wrong": 0
+        },
+        "72": {
+          "contradicted": 16,
+          "credits": 22520,
+          "defer": 72,
+          "deferred_credits": 5081,
+          "delivered": 312,
+          "false_exclusions": 0,
+          "inconsistent": 21,
+          "supported": 106,
+          "unknown": 169,
+          "wrong": 0
+        },
+        "82": {
+          "contradicted": 19,
+          "credits": 23240,
+          "defer": 28,
+          "deferred_credits": 2256,
+          "delivered": 356,
+          "false_exclusions": 0,
+          "inconsistent": 27,
+          "supported": 125,
+          "unknown": 185,
+          "wrong": 0
+        }
+      },
+      "charges": {
+        "manifest": 768,
+        "retrieval": 13825,
+        "titles": 3072,
+        "verification": 5925
+      },
+      "joint_targets": {
+        "contradicted": 22,
+        "inconsistent": 27,
+        "supported": 139,
+        "unknown": 196
+      },
+      "mean_by_reports": {
+        "2": 46.109375,
+        "3": 64.21875,
+        "4": 73.96875
+      },
+      "mean_cost": 61.432291666666664,
+      "proof_sizes": {
+        "2": 24,
+        "3": 128,
+        "4": 92,
+        "5": 98,
+        "6": 42
+      }
+    },
+    "fixed": {
+      "by_budget": {
+        "102": {
+          "contradicted": 22,
+          "credits": 28008,
+          "delivered": 384,
+          "false_exclusions": 0,
+          "inconsistent": 27,
+          "supported": 139,
+          "unknown": 196,
+          "wrong": 0
+        },
+        "42": {
+          "credits": 16048,
+          "defer": 364,
+          "deferred_credits": 15288,
+          "delivered": 20,
+          "false_exclusions": 0,
+          "inconsistent": 1,
+          "supported": 5,
+          "unknown": 14,
+          "wrong": 0
+        },
+        "52": {
+          "contradicted": 3,
+          "credits": 19688,
+          "defer": 332,
+          "deferred_credits": 17264,
+          "delivered": 52,
+          "false_exclusions": 0,
+          "inconsistent": 3,
+          "supported": 13,
+          "unknown": 33,
+          "wrong": 0
+        },
+        "62": {
+          "contradicted": 7,
+          "credits": 23008,
+          "defer": 272,
+          "deferred_credits": 16864,
+          "delivered": 112,
+          "false_exclusions": 0,
+          "inconsistent": 7,
+          "supported": 29,
+          "unknown": 69,
+          "wrong": 0
+        },
+        "72": {
+          "contradicted": 10,
+          "credits": 25728,
+          "defer": 168,
+          "deferred_credits": 12096,
+          "delivered": 216,
+          "false_exclusions": 0,
+          "inconsistent": 16,
+          "supported": 64,
+          "unknown": 126,
+          "wrong": 0
+        },
+        "82": {
+          "contradicted": 17,
+          "credits": 27408,
+          "defer": 60,
+          "deferred_credits": 4920,
+          "delivered": 324,
+          "false_exclusions": 0,
+          "inconsistent": 24,
+          "supported": 110,
+          "unknown": 173,
+          "wrong": 0
+        }
+      },
+      "charges": {
+        "manifest": 768,
+        "retrieval": 19068,
+        "titles": 0,
+        "verification": 8172
+      },
+      "joint_targets": {
+        "contradicted": 22,
+        "inconsistent": 27,
+        "supported": 139,
+        "unknown": 196
+      },
+      "mean_by_reports": {
+        "2": 60.671875,
+        "3": 74.734375,
+        "4": 83.40625
+      },
+      "mean_cost": 72.9375,
+      "proof_sizes": {
+        "2": 24,
+        "3": 128,
+        "4": 92,
+        "5": 98,
+        "6": 42
+      }
+    },
+    "low_gap": {
+      "by_budget": {
+        "102": {
+          "contradicted": 22,
+          "credits": 27840,
+          "delivered": 384,
+          "false_exclusions": 0,
+          "inconsistent": 27,
+          "supported": 139,
+          "unknown": 196,
+          "wrong": 0
+        },
+        "42": {
+          "contradicted": 1,
+          "credits": 15320,
+          "defer": 361,
+          "deferred_credits": 14463,
+          "delivered": 23,
+          "false_exclusions": 0,
+          "supported": 5,
+          "unknown": 17,
+          "wrong": 0
+        },
+        "52": {
+          "contradicted": 3,
+          "credits": 18930,
+          "defer": 310,
+          "deferred_credits": 15565,
+          "delivered": 74,
+          "false_exclusions": 0,
+          "inconsistent": 4,
+          "supported": 14,
+          "unknown": 53,
+          "wrong": 0
+        },
+        "62": {
+          "contradicted": 9,
+          "credits": 22030,
+          "defer": 227,
+          "deferred_credits": 13730,
+          "delivered": 157,
+          "false_exclusions": 0,
+          "inconsistent": 7,
+          "supported": 42,
+          "unknown": 99,
+          "wrong": 0
+        },
+        "72": {
+          "contradicted": 13,
+          "credits": 24300,
+          "defer": 157,
+          "deferred_credits": 11073,
+          "delivered": 227,
+          "false_exclusions": 0,
+          "inconsistent": 13,
+          "supported": 68,
+          "unknown": 133,
+          "wrong": 0
+        },
+        "82": {
+          "contradicted": 17,
+          "credits": 25870,
+          "defer": 123,
+          "deferred_credits": 9921,
+          "delivered": 261,
+          "false_exclusions": 0,
+          "inconsistent": 17,
+          "supported": 77,
+          "unknown": 150,
+          "wrong": 0
+        }
+      },
+      "charges": {
+        "manifest": 768,
+        "retrieval": 16800,
+        "titles": 3072,
+        "verification": 7200
+      },
+      "joint_targets": {
+        "contradicted": 22,
+        "inconsistent": 27,
+        "supported": 139,
+        "unknown": 196
+      },
+      "mean_by_reports": {
+        "2": 53.6875,
+        "3": 73.75,
+        "4": 90.0625
+      },
+      "mean_cost": 72.5,
+      "proof_sizes": {
+        "2": 24,
+        "3": 128,
+        "4": 92,
+        "5": 98,
+        "6": 42
+      }
+    },
+    "value": {
+      "by_budget": {
+        "102": {
+          "contradicted": 22,
+          "credits": 23070,
+          "delivered": 384,
+          "false_exclusions": 0,
+          "inconsistent": 27,
+          "supported": 139,
+          "unknown": 196,
+          "wrong": 0
+        },
+        "42": {
+          "contradicted": 2,
+          "credits": 15260,
+          "defer": 309,
+          "deferred_credits": 12431,
+          "delivered": 75,
+          "false_exclusions": 0,
+          "inconsistent": 3,
+          "supported": 15,
+          "unknown": 55,
+          "wrong": 0
+        },
+        "52": {
+          "contradicted": 5,
+          "credits": 18350,
+          "defer": 230,
+          "deferred_credits": 11598,
+          "delivered": 154,
+          "false_exclusions": 0,
+          "inconsistent": 14,
+          "supported": 44,
+          "unknown": 91,
+          "wrong": 0
+        },
+        "62": {
+          "contradicted": 11,
+          "credits": 20650,
+          "defer": 140,
+          "deferred_credits": 8477,
+          "delivered": 244,
+          "false_exclusions": 0,
+          "inconsistent": 20,
+          "supported": 77,
+          "unknown": 136,
+          "wrong": 0
+        },
+        "72": {
+          "contradicted": 16,
+          "credits": 22050,
+          "defer": 67,
+          "deferred_credits": 4725,
+          "delivered": 317,
+          "false_exclusions": 0,
+          "inconsistent": 23,
+          "supported": 108,
+          "unknown": 170,
+          "wrong": 0
+        },
+        "82": {
+          "contradicted": 19,
+          "credits": 22720,
+          "defer": 27,
+          "deferred_credits": 2176,
+          "delivered": 357,
+          "false_exclusions": 0,
+          "inconsistent": 27,
+          "supported": 125,
+          "unknown": 186,
+          "wrong": 0
+        }
+      },
+      "charges": {
+        "manifest": 768,
+        "retrieval": 13461,
+        "titles": 3072,
+        "verification": 5769
+      },
+      "joint_targets": {
+        "contradicted": 22,
+        "inconsistent": 27,
+        "supported": 139,
+        "unknown": 196
+      },
+      "mean_by_reports": {
+        "2": 45.25,
+        "3": 63.125,
+        "4": 71.859375
+      },
+      "mean_cost": 60.078125,
+      "proof_sizes": {
+        "2": 24,
+        "3": 128,
+        "4": 92,
+        "5": 98,
+        "6": 42
+      }
+    },
+    "value_no_titles": {
+      "by_budget": {
+        "102": {
+          "contradicted": 22,
+          "credits": 28008,
+          "delivered": 384,
+          "false_exclusions": 0,
+          "inconsistent": 27,
+          "supported": 139,
+          "unknown": 196,
+          "wrong": 0
+        },
+        "42": {
+          "credits": 16048,
+          "defer": 364,
+          "deferred_credits": 15288,
+          "delivered": 20,
+          "false_exclusions": 0,
+          "inconsistent": 1,
+          "supported": 5,
+          "unknown": 14,
+          "wrong": 0
+        },
+        "52": {
+          "contradicted": 3,
+          "credits": 19688,
+          "defer": 332,
+          "deferred_credits": 17264,
+          "delivered": 52,
+          "false_exclusions": 0,
+          "inconsistent": 3,
+          "supported": 13,
+          "unknown": 33,
+          "wrong": 0
+        },
+        "62": {
+          "contradicted": 7,
+          "credits": 23008,
+          "defer": 272,
+          "deferred_credits": 16864,
+          "delivered": 112,
+          "false_exclusions": 0,
+          "inconsistent": 7,
+          "supported": 29,
+          "unknown": 69,
+          "wrong": 0
+        },
+        "72": {
+          "contradicted": 10,
+          "credits": 25728,
+          "defer": 168,
+          "deferred_credits": 12096,
+          "delivered": 216,
+          "false_exclusions": 0,
+          "inconsistent": 16,
+          "supported": 64,
+          "unknown": 126,
+          "wrong": 0
+        },
+        "82": {
+          "contradicted": 17,
+          "credits": 27408,
+          "defer": 60,
+          "deferred_credits": 4920,
+          "delivered": 324,
+          "false_exclusions": 0,
+          "inconsistent": 24,
+          "supported": 110,
+          "unknown": 173,
+          "wrong": 0
+        }
+      },
+      "charges": {
+        "manifest": 768,
+        "retrieval": 19068,
+        "titles": 0,
+        "verification": 8172
+      },
+      "joint_targets": {
+        "contradicted": 22,
+        "inconsistent": 27,
+        "supported": 139,
+        "unknown": 196
+      },
+      "mean_by_reports": {
+        "2": 60.671875,
+        "3": 74.734375,
+        "4": 83.40625
+      },
+      "mean_cost": 72.9375,
+      "proof_sizes": {
+        "2": 24,
+        "3": 128,
+        "4": 92,
+        "5": 98,
+        "6": 42
+      }
+    }
+  },
+  "title_confusion": [
+    [
+      893,
+      56,
+      33,
+      170
+    ],
+    [
+      35,
+      277,
+      12,
+      60
+    ],
+    [
+      39,
+      16,
+      256,
+      73
+    ],
+    [
+      114,
+      41,
+      31,
+      966
+    ]
+  ],
+  "value_vs": {
+    "facts": {
+      "cheaper": 75,
+      "costlier": 40,
+      "credits_saved": {
+        "interval": [
+          0.625,
+          2.1354166666666665
+        ],
+        "mean": 1.3541666666666667
+      },
+      "more_at_budget": {
+        "102": {
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "42": {
+          "interval": [
+            0.0026041666666666665,
+            0.059895833333333336
+          ],
+          "mean": 0.03125
+        },
+        "52": {
+          "interval": [
+            0.013020833333333334,
+            0.07552083333333333
+          ],
+          "mean": 0.044270833333333336
+        },
+        "62": {
+          "interval": [
+            0.015625,
+            0.08854166666666667
+          ],
+          "mean": 0.052083333333333336
+        },
+        "72": {
+          "interval": [
+            -0.0078125,
+            0.033854166666666664
+          ],
+          "mean": 0.013020833333333334
+        },
+        "82": {
+          "interval": [
+            0.0,
+            0.0078125
+          ],
+          "mean": 0.0026041666666666665
+        }
+      }
+    },
+    "fixed": {
+      "cheaper": 329,
+      "costlier": 55,
+      "credits_saved": {
+        "interval": [
+          11.479166666666666,
+          14.213541666666666
+        ],
+        "mean": 12.859375
+      },
+      "more_at_budget": {
+        "102": {
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "42": {
+          "interval": [
+            0.109375,
+            0.17708333333333334
+          ],
+          "mean": 0.14322916666666666
+        },
+        "52": {
+          "interval": [
+            0.21875,
+            0.3125
+          ],
+          "mean": 0.265625
+        },
+        "62": {
+          "interval": [
+            0.2916666666666667,
+            0.3958333333333333
+          ],
+          "mean": 0.34375
+        },
+        "72": {
+          "interval": [
+            0.21614583333333334,
+            0.3098958333333333
+          ],
+          "mean": 0.2630208333333333
+        },
+        "82": {
+          "interval": [
+            0.052083333333333336,
+            0.11979166666666667
+          ],
+          "mean": 0.0859375
+        }
+      }
+    },
+    "low_gap": {
+      "cheaper": 228,
+      "costlier": 16,
+      "credits_saved": {
+        "interval": [
+          11.041666666666666,
+          13.802083333333334
+        ],
+        "mean": 12.421875
+      },
+      "more_at_budget": {
+        "102": {
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "42": {
+          "interval": [
+            0.1015625,
+            0.16927083333333334
+          ],
+          "mean": 0.13541666666666666
+        },
+        "52": {
+          "interval": [
+            0.16666666666666666,
+            0.25
+          ],
+          "mean": 0.20833333333333334
+        },
+        "62": {
+          "interval": [
+            0.1875,
+            0.2682291666666667
+          ],
+          "mean": 0.2265625
+        },
+        "72": {
+          "interval": [
+            0.1953125,
+            0.2734375
+          ],
+          "mean": 0.234375
+        },
+        "82": {
+          "interval": [
+            0.2109375,
+            0.2890625
+          ],
+          "mean": 0.25
+        }
+      }
+    }
+  }
+}
