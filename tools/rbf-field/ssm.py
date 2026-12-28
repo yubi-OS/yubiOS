@@ -1,4 +1,4 @@
-"""SSM Q59. Preserve source bytes or propose unverified text from bare vectors.
+"""SSM Q60. Preserve source bytes or propose unverified text from bare vectors.
 
 Examples (use --help after a command for its arguments)
   python ssm.py pack source.txt out.ssm --embedding source.f32
@@ -24,6 +24,8 @@ Use --selector projected for the optional signed reader. It needs the Q56
 weights and five extra swap keys for a non-anchored event. Auto stays unchanged.
 Use --selector relative to add two relative-clause probes after projection.
 Use --selector linear59 or focus with q59-focus.npz and the same extra probes.
+Use --selector joint60 for the Q60 model trained on 1,536 reference reports.
+It requires q60.npz and the original Q56 feedback keys.
 Use discover for a closed Q59 inventory. The caller must authenticate the manifest.
 For check-transfer provide premise and claim strings, optionally two captions,
 in one JSON object. Only the matched transfer grammar is supported.
@@ -110,6 +112,7 @@ def _selector(mode, weights):
         "relative",
         "focus",
         "linear59",
+        "joint60",
     ):
         raise ValueError("unknown selector")
     if mode == "cosine":
@@ -119,6 +122,10 @@ def _selector(mode, weights):
         return None
     if not file.is_file():
         raise ValueError(f"Q56 requires {file}")
+    if mode == "joint60":
+        from q60_selector import Joint
+
+        return Joint(weights)
     if mode in ("linear59", "focus"):
         from q59m_focus import Focus
 
@@ -350,9 +357,10 @@ def main(argv=None):
                 "relative",
                 "focus",
                 "linear59",
+                "joint60",
             ),
             default="auto",
-            help="Auto uses Q56 when installed. Projected adds five swap keys per unanchored event. Relative adds two more probes. Explicit selection requires --cache or --cloudflare.",
+            help="Auto uses Q56 when installed. Joint60 uses q60.npz with the original keys. Projected adds five swap keys per unanchored event. Relative adds two more probes. Explicit selection requires --cache or --cloudflare.",
         )
         _source(
             sub,
