@@ -1,0 +1,3 @@
+# Follow-up after inspecting the first G5 results
+
+Primary and replica simultaneously changed registry and wording. The mixed four-pair nearest-midpoint reader had opposite behavior on recipient-first active reports across the two panels. Test both sets of eight templates on each of the same 24 registries and four contexts. Reuse enrolled references and the frozen primary scoring methods, with no new coefficients. Report both-correct and fully reversed by cell under the exchange, including switches. This paired diagnostic isolates the wording intervention at fixed content. It was chosen after seeing the primary comparison. Keep its additional rows out of the predeclared acceptance statistics.
