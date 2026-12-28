@@ -1,0 +1,650 @@
+{
+    "train_source_types": 72,
+    "splits": {
+        "primary": {
+            "texts": {
+                "source": {
+                    "tokens": 19782,
+                    "types": 100,
+                    "entropy_bits": 5.940534277422259,
+                    "entropy_nats": 4.11766458541495,
+                    "perplexity": 61.41564365860629,
+                    "perplexity_nats": 61.415643658606236,
+                    "zipf": {
+                        "cross_bits": 5.994052817665617,
+                        "exponent": 0.74,
+                        "offset": 0
+                    },
+                    "mandelbrot": {
+                        "cross_bits": 5.977600861290528,
+                        "exponent": 0.95,
+                        "offset": 2
+                    },
+                    "basel_gap": 0.009950166663333482,
+                    "heaps": {
+                        "exponent": 0.20113730055172288,
+                        "scale": 12.200557901536676,
+                        "tokens": [
+                            32,
+                            57,
+                            103,
+                            185,
+                            331,
+                            594,
+                            1066,
+                            1911,
+                            3428,
+                            6149,
+                            11029,
+                            19782
+                        ],
+                        "vocabulary": [
+                            20,
+                            30,
+                            33,
+                            38,
+                            44,
+                            47,
+                            48,
+                            49,
+                            58,
+                            65,
+                            79,
+                            100
+                        ]
+                    },
+                    "context": {
+                        "pairs": 18502,
+                        "observed_cells": 685,
+                        "mi_bits": 3.5097277098101047,
+                        "mean_pmi_bits": 3.509727709810104,
+                        "negatives": 5,
+                        "unigram_residual": 2.220446049250313e-16,
+                        "powered_residual": 0.104489873248089,
+                        "adjusted_residual": 2.220446049250313e-16
+                    },
+                    "shuffled_bits": 0.7092708917090876,
+                    "unseen_types": 88,
+                    "unseen_tokens": 11578
+                },
+                "receipt": {
+                    "tokens": 18048,
+                    "types": 69,
+                    "entropy_bits": 5.109510836234862,
+                    "entropy_nats": 3.5416430301766826,
+                    "perplexity": 34.523595927229216,
+                    "perplexity_nats": 34.5235959272292,
+                    "zipf": {
+                        "cross_bits": 5.304072097938221,
+                        "exponent": 0.85,
+                        "offset": 0
+                    },
+                    "mandelbrot": {
+                        "cross_bits": 5.203931835786765,
+                        "exponent": 1.8,
+                        "offset": 8
+                    },
+                    "basel_gap": 0.01438824099085978,
+                    "heaps": {
+                        "exponent": 0.20897367913119091,
+                        "scale": 5.828623737180314,
+                        "tokens": [
+                            32,
+                            57,
+                            101,
+                            180,
+                            320,
+                            570,
+                            1014,
+                            1803,
+                            3207,
+                            5704,
+                            10146,
+                            18048
+                        ],
+                        "vocabulary": [
+                            14,
+                            17,
+                            17,
+                            17,
+                            18,
+                            18,
+                            19,
+                            20,
+                            27,
+                            34,
+                            48,
+                            69
+                        ]
+                    },
+                    "context": {
+                        "pairs": 16768,
+                        "observed_cells": 171,
+                        "mi_bits": 3.3994709526016695,
+                        "mean_pmi_bits": 3.399470952601671,
+                        "negatives": 5,
+                        "unigram_residual": 1.1102230246251565e-16,
+                        "powered_residual": 0.13705448005199006,
+                        "adjusted_residual": 1.1102230246251565e-16
+                    },
+                    "shuffled_bits": 0.4694375213029185,
+                    "unseen_types": 57,
+                    "unseen_tokens": 7104
+                },
+                "reverse": {
+                    "tokens": 18048,
+                    "types": 69,
+                    "entropy_bits": 5.109510836234862,
+                    "entropy_nats": 3.5416430301766826,
+                    "perplexity": 34.523595927229216,
+                    "perplexity_nats": 34.5235959272292,
+                    "zipf": {
+                        "cross_bits": 5.304072097938221,
+                        "exponent": 0.85,
+                        "offset": 0
+                    },
+                    "mandelbrot": {
+                        "cross_bits": 5.203931835786765,
+                        "exponent": 1.8,
+                        "offset": 8
+                    },
+                    "basel_gap": 0.01438824099085978,
+                    "heaps": {
+                        "exponent": 0.20897367913119091,
+                        "scale": 5.828623737180314,
+                        "tokens": [
+                            32,
+                            57,
+                            101,
+                            180,
+                            320,
+                            570,
+                            1014,
+                            1803,
+                            3207,
+                            5704,
+                            10146,
+                            18048
+                        ],
+                        "vocabulary": [
+                            14,
+                            17,
+                            17,
+                            17,
+                            18,
+                            18,
+                            19,
+                            20,
+                            27,
+                            34,
+                            48,
+                            69
+                        ]
+                    },
+                    "context": {
+                        "pairs": 16768,
+                        "observed_cells": 171,
+                        "mi_bits": 3.3994709526016695,
+                        "mean_pmi_bits": 3.399470952601671,
+                        "negatives": 5,
+                        "unigram_residual": 1.1102230246251565e-16,
+                        "powered_residual": 0.13705448005199006,
+                        "adjusted_residual": 1.1102230246251565e-16
+                    },
+                    "shuffled_bits": 0.4694375213029184,
+                    "unseen_types": 57,
+                    "unseen_tokens": 7104
+                }
+            },
+            "reports": 1280,
+            "changed_receipts": 1280,
+            "unchanged_token_bags": 1280,
+            "same_receipt_multiset": true,
+            "pair_count_moved": 0,
+            "sender_table": [
+                [
+                    640,
+                    0
+                ],
+                [
+                    0,
+                    640
+                ]
+            ],
+            "correct": 1280,
+            "reverse_correct": 0,
+            "sender_bits": 1.0,
+            "reverse_sender_bits": 1.0
+        },
+        "replica": {
+            "texts": {
+                "source": {
+                    "tokens": 19868,
+                    "types": 101,
+                    "entropy_bits": 5.959330962231162,
+                    "entropy_nats": 4.130693454494114,
+                    "perplexity": 62.22105544834393,
+                    "perplexity_nats": 62.22105544834383,
+                    "zipf": {
+                        "cross_bits": 6.011521115433404,
+                        "exponent": 0.74,
+                        "offset": 0
+                    },
+                    "mandelbrot": {
+                        "cross_bits": 5.996336633850582,
+                        "exponent": 0.95,
+                        "offset": 2
+                    },
+                    "basel_gap": 0.00985213705839283,
+                    "heaps": {
+                        "exponent": 0.19597244537015499,
+                        "scale": 12.710333063040084,
+                        "tokens": [
+                            32,
+                            57,
+                            103,
+                            185,
+                            332,
+                            595,
+                            1068,
+                            1917,
+                            3439,
+                            6171,
+                            11072,
+                            19868
+                        ],
+                        "vocabulary": [
+                            24,
+                            29,
+                            31,
+                            38,
+                            42,
+                            47,
+                            48,
+                            50,
+                            58,
+                            65,
+                            80,
+                            101
+                        ]
+                    },
+                    "context": {
+                        "pairs": 18588,
+                        "observed_cells": 688,
+                        "mi_bits": 3.5295019299885224,
+                        "mean_pmi_bits": 3.5295019299885224,
+                        "negatives": 5,
+                        "unigram_residual": 1.1102230246251565e-16,
+                        "powered_residual": 0.10944038722743565,
+                        "adjusted_residual": 2.220446049250313e-16
+                    },
+                    "shuffled_bits": 0.7149447449187107,
+                    "unseen_types": 89,
+                    "unseen_tokens": 11646
+                },
+                "receipt": {
+                    "tokens": 18208,
+                    "types": 70,
+                    "entropy_bits": 5.137355187827166,
+                    "entropy_nats": 3.5609432639774066,
+                    "perplexity": 35.19638097039717,
+                    "perplexity_nats": 35.196380970397115,
+                    "zipf": {
+                        "cross_bits": 5.329047354260594,
+                        "exponent": 0.85,
+                        "offset": 0
+                    },
+                    "mandelbrot": {
+                        "cross_bits": 5.232152531243911,
+                        "exponent": 1.78,
+                        "offset": 8
+                    },
+                    "basel_gap": 0.014184159358206827,
+                    "heaps": {
+                        "exponent": 0.19781602198917364,
+                        "scale": 6.391855394518122,
+                        "tokens": [
+                            32,
+                            57,
+                            101,
+                            181,
+                            321,
+                            572,
+                            1018,
+                            1813,
+                            3228,
+                            5746,
+                            10228,
+                            18208
+                        ],
+                        "vocabulary": [
+                            17,
+                            17,
+                            17,
+                            17,
+                            18,
+                            18,
+                            19,
+                            20,
+                            27,
+                            34,
+                            49,
+                            70
+                        ]
+                    },
+                    "context": {
+                        "pairs": 16928,
+                        "observed_cells": 171,
+                        "mi_bits": 3.4496778990465544,
+                        "mean_pmi_bits": 3.4496778990465518,
+                        "negatives": 5,
+                        "unigram_residual": 1.1102230246251565e-16,
+                        "powered_residual": 0.1279798472812188,
+                        "adjusted_residual": 1.1102230246251565e-16
+                    },
+                    "shuffled_bits": 0.48359455705320936,
+                    "unseen_types": 58,
+                    "unseen_tokens": 7264
+                },
+                "reverse": {
+                    "tokens": 18208,
+                    "types": 70,
+                    "entropy_bits": 5.137355187827166,
+                    "entropy_nats": 3.5609432639774066,
+                    "perplexity": 35.19638097039717,
+                    "perplexity_nats": 35.196380970397115,
+                    "zipf": {
+                        "cross_bits": 5.329047354260594,
+                        "exponent": 0.85,
+                        "offset": 0
+                    },
+                    "mandelbrot": {
+                        "cross_bits": 5.232152531243911,
+                        "exponent": 1.78,
+                        "offset": 8
+                    },
+                    "basel_gap": 0.014184159358206827,
+                    "heaps": {
+                        "exponent": 0.19781602198917364,
+                        "scale": 6.391855394518122,
+                        "tokens": [
+                            32,
+                            57,
+                            101,
+                            181,
+                            321,
+                            572,
+                            1018,
+                            1813,
+                            3228,
+                            5746,
+                            10228,
+                            18208
+                        ],
+                        "vocabulary": [
+                            17,
+                            17,
+                            17,
+                            17,
+                            18,
+                            18,
+                            19,
+                            20,
+                            27,
+                            34,
+                            49,
+                            70
+                        ]
+                    },
+                    "context": {
+                        "pairs": 16928,
+                        "observed_cells": 171,
+                        "mi_bits": 3.4496778990465544,
+                        "mean_pmi_bits": 3.4496778990465518,
+                        "negatives": 5,
+                        "unigram_residual": 1.1102230246251565e-16,
+                        "powered_residual": 0.1279798472812188,
+                        "adjusted_residual": 1.1102230246251565e-16
+                    },
+                    "shuffled_bits": 0.48359455705320936,
+                    "unseen_types": 58,
+                    "unseen_tokens": 7264
+                }
+            },
+            "reports": 1280,
+            "changed_receipts": 1280,
+            "unchanged_token_bags": 1280,
+            "same_receipt_multiset": true,
+            "pair_count_moved": 0,
+            "sender_table": [
+                [
+                    640,
+                    0
+                ],
+                [
+                    0,
+                    640
+                ]
+            ],
+            "correct": 1280,
+            "reverse_correct": 0,
+            "sender_bits": 1.0,
+            "reverse_sender_bits": 1.0
+        },
+        "prose": {
+            "texts": {
+                "source": {
+                    "tokens": 744,
+                    "types": 164,
+                    "entropy_bits": 6.350243800194764,
+                    "entropy_nats": 4.401653585973273,
+                    "perplexity": 81.58566609776022,
+                    "perplexity_nats": 81.58566609776022,
+                    "zipf": {
+                        "cross_bits": 6.397599811041885,
+                        "exponent": 0.82,
+                        "offset": 0
+                    },
+                    "mandelbrot": {
+                        "cross_bits": 6.391125242087572,
+                        "exponent": 0.93,
+                        "offset": 1
+                    },
+                    "basel_gap": 0.006079008635209826,
+                    "heaps": {
+                        "exponent": 0.6645146352507609,
+                        "scale": 2.0978450425861337,
+                        "tokens": [
+                            32,
+                            43,
+                            57,
+                            75,
+                            100,
+                            134,
+                            178,
+                            237,
+                            315,
+                            420,
+                            559,
+                            744
+                        ],
+                        "vocabulary": [
+                            21,
+                            26,
+                            31,
+                            38,
+                            42,
+                            53,
+                            64,
+                            81,
+                            99,
+                            121,
+                            141,
+                            164
+                        ]
+                    },
+                    "context": {
+                        "pairs": 684,
+                        "observed_cells": 462,
+                        "mi_bits": 4.0931087757922855,
+                        "mean_pmi_bits": 4.093108775792286,
+                        "negatives": 5,
+                        "unigram_residual": 2.220446049250313e-16,
+                        "powered_residual": 0.12519184737829048,
+                        "adjusted_residual": 1.1102230246251565e-16
+                    },
+                    "shuffled_bits": 3.5592074374558713,
+                    "unseen_types": 150,
+                    "unseen_tokens": 452
+                },
+                "receipt": {
+                    "tokens": 844,
+                    "types": 97,
+                    "entropy_bits": 5.299738527162233,
+                    "entropy_nats": 3.673498817807419,
+                    "perplexity": 39.38948166349161,
+                    "perplexity_nats": 39.38948166349162,
+                    "zipf": {
+                        "cross_bits": 5.526838923047916,
+                        "exponent": 0.92,
+                        "offset": 0
+                    },
+                    "mandelbrot": {
+                        "cross_bits": 5.428962287699112,
+                        "exponent": 1.81,
+                        "offset": 8
+                    },
+                    "basel_gap": 0.01025632035036006,
+                    "heaps": {
+                        "exponent": 0.581432423237509,
+                        "scale": 1.7222814637174397,
+                        "tokens": [
+                            32,
+                            43,
+                            58,
+                            78,
+                            105,
+                            142,
+                            191,
+                            257,
+                            346,
+                            466,
+                            627,
+                            844
+                        ],
+                        "vocabulary": [
+                            16,
+                            16,
+                            16,
+                            22,
+                            24,
+                            29,
+                            31,
+                            42,
+                            51,
+                            64,
+                            76,
+                            97
+                        ]
+                    },
+                    "context": {
+                        "pairs": 784,
+                        "observed_cells": 220,
+                        "mi_bits": 3.521057245805556,
+                        "mean_pmi_bits": 3.521057245805556,
+                        "negatives": 5,
+                        "unigram_residual": 1.1102230246251565e-16,
+                        "powered_residual": 0.15579562803180158,
+                        "adjusted_residual": 1.1102230246251565e-16
+                    },
+                    "shuffled_bits": 1.8807155315910284,
+                    "unseen_types": 85,
+                    "unseen_tokens": 332
+                },
+                "reverse": {
+                    "tokens": 844,
+                    "types": 97,
+                    "entropy_bits": 5.299738527162233,
+                    "entropy_nats": 3.673498817807419,
+                    "perplexity": 39.38948166349161,
+                    "perplexity_nats": 39.38948166349162,
+                    "zipf": {
+                        "cross_bits": 5.526838923047916,
+                        "exponent": 0.92,
+                        "offset": 0
+                    },
+                    "mandelbrot": {
+                        "cross_bits": 5.428962287699112,
+                        "exponent": 1.81,
+                        "offset": 8
+                    },
+                    "basel_gap": 0.01025632035036006,
+                    "heaps": {
+                        "exponent": 0.581432423237509,
+                        "scale": 1.7222814637174397,
+                        "tokens": [
+                            32,
+                            43,
+                            58,
+                            78,
+                            105,
+                            142,
+                            191,
+                            257,
+                            346,
+                            466,
+                            627,
+                            844
+                        ],
+                        "vocabulary": [
+                            16,
+                            16,
+                            16,
+                            22,
+                            24,
+                            29,
+                            31,
+                            42,
+                            51,
+                            64,
+                            76,
+                            97
+                        ]
+                    },
+                    "context": {
+                        "pairs": 784,
+                        "observed_cells": 220,
+                        "mi_bits": 3.5210572458055562,
+                        "mean_pmi_bits": 3.5210572458055553,
+                        "negatives": 5,
+                        "unigram_residual": 1.1102230246251565e-16,
+                        "powered_residual": 0.15579562803180158,
+                        "adjusted_residual": 1.1102230246251565e-16
+                    },
+                    "shuffled_bits": 1.8807155315910287,
+                    "unseen_types": 85,
+                    "unseen_tokens": 332
+                }
+            },
+            "reports": 60,
+            "changed_receipts": 60,
+            "unchanged_token_bags": 60,
+            "same_receipt_multiset": false,
+            "pair_count_moved": 128,
+            "sender_table": [
+                [
+                    25,
+                    4
+                ],
+                [
+                    3,
+                    28
+                ]
+            ],
+            "correct": 53,
+            "reverse_correct": 7,
+            "sender_bits": 0.48005322503916636,
+            "reverse_sender_bits": 0.4800532250391663
+        }
+    }
+}

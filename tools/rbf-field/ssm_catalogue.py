@@ -257,6 +257,20 @@ def _partitions():
             yield _indexed(index, q, target, (name, block, i))
 
 
+def streams():
+    """Regenerate the eight ordered source streams, keeping every trial label."""
+    return {
+        "challenge": _challenge(),
+        "q58": _pools(q58_data),
+        "q58v": _pools(q58v_data),
+        "worlds": _worlds(),
+        "partitions": _partitions(),
+        "pilot": _claims(inc.pilot),
+        "journal": _claims(inc.journal),
+        "extended": _claims(inc.extended),
+    }
+
+
 def run():
     rules = {}
     for k, m in _repeat_rule().items():
@@ -275,16 +289,7 @@ def run():
         )
         for m in MASKS
     }
-    data = {
-        "challenge": _challenge(),
-        "q58": _pools(q58_data),
-        "q58v": _pools(q58v_data),
-        "worlds": _worlds(),
-        "partitions": _partitions(),
-        "pilot": _claims(inc.pilot),
-        "journal": _claims(inc.journal),
-        "extended": _claims(inc.extended),
-    }
+    data = streams()
     distinct = set()
     result = {name: _audit(rows, distinct) for name, rows in data.items()}
     return {
