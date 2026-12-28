@@ -135,6 +135,8 @@ N = len(rows)
 has_nexus = any(d["nexus_line"] is not None for d in files.values())
 has_q59 = any(r["title"].startswith("Q59 ") for r in rows)
 has_q60 = any(r["title"].startswith("Q60 ") for r in rows)
+has_q64 = any(r["title"].startswith("Q64 ") for r in rows)
+has_g5 = any(r["title"].startswith("G5 ") for r in rows)
 has_companions = any(r["title"].startswith("G1–G4 ") for r in rows)
 has_q63 = any(r["title"].startswith("Q63 ") for r in rows)
 has_q62 = any(r["title"].startswith("Q62 ") for r in rows)
@@ -146,8 +148,10 @@ if has_q62:
     coverage = "Q1–Q62"
 if has_q63:
     coverage = "Q1–Q63"
+if has_q64:
+    coverage = "Q1–Q64"
 if has_companions:
-    coverage += " + G1–G4"
+    coverage += " + G1–G5" if has_g5 else " + G1–G4"
 if has_nexus:
     coverage += "  ·  Nexus validation"
 has_powers = any(r["title"].startswith("Powers and ratios") for r in rows)
@@ -356,6 +360,10 @@ if has_q63:
     jump.append(("Q63", "Predicate coverage and grammatical order"))
 if has_companions:
     jump.append(("G1–G4", "Exclusion, phase and constrained growth"))
+if has_g5:
+    jump.append(("G5", "Signed reference directions and displacement"))
+if has_q64:
+    jump.append(("Q64", "Integrated inference on unfamiliar prose"))
 y = 290
 stride = min(24, 220 // len(jump))
 for tag, label in jump:
@@ -375,12 +383,12 @@ for tag, label in jump:
     if i is None:
         continue
     if tag == jump[-1][0]:
-        rect(36, y + 8 - stride, 540, stride, PALE)
+        rect(36, y + 3 - stride, 540, stride, PALE)
     text(46, y, tag, 10.1, "bold", TEAL)
     text(158, y, label, 10.5, "plex", NAVY)
     text(565, y, f"p. {positions[i]}", 9, "mono", TEAL, True)
-    line(y + 8)
-    links.append((1, (36, y + 8 - stride, 576, y + 8), positions[i]))
+    line(y + 3)
+    links.append((1, (36, y + 3 - stride, 576, y + 3), positions[i]))
     y += stride
 text(36, 527, "How to use this copy", 15, "bold", NAVY)
 for i, s in enumerate(
@@ -501,6 +509,8 @@ preview.update(
             "Q62 ",
             "Q63 ",
             "G1–G4 ",
+            "G5 ",
+            "Q64 ",
         )
     )
 )
