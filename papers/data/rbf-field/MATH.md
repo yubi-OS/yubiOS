@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q63
 If GitHub fails to render the math, **[open the full equation PDF](SSM-Tectonic-recheck.pdf)**.\
+[G1–G4 · Exclusion, phase and constrained growth](#constants) · [Dataflow](DATAFLOW.md#constants) · [Replay](constants/README.md)
+
 [Q63 · Predicate coverage and grammatical order](#q63) · [Dataflow](DATAFLOW.md#q63) · [Replay](q63/README.md)
 
 [Q62 · Competing predicates and event identity](#q62) · [Dataflow](DATAFLOW.md#q62) · [Replay](q62/README.md)
@@ -5003,3 +5005,339 @@ s=W^\top f.
 Mask the two transfer mentions. Explicit uncertainty in the remaining text blocks a decision. Accept a known cue only if its best class is definite and its lead over the runner-up is at least 0.25. Require a nonempty unanimous set of such votes. Otherwise keep both partitions possible. This margin measures a score difference and does not give a probability of correctness.
 
 The [fresh challenge](q63/identity.json) yielded 18 correct definite calls in 48 determinate cases, 30 missed links and 24 correct deferrals on ambiguous evidence. Overall accuracy was $`(18+24)/72`$, resolution of determinate links was $`18/48`$, and accuracy conditional on making a definite call was $`18/18`$. Only seven of 24 triplets were entirely correct. Zero observed false calls in this small, grouped sample cannot justify automatic verification.
+
+<a id="constants"></a>
+
+## G1–G4 · Exclusion, phase and constrained growth
+
+[Measured effects at S0–S15](DATAFLOW.md#constants) · [Code and replay](constants/README.md) · [Plan](constants/PLAN.md)
+
+**Three different objects can share a number.** A compatibility matrix describes which combinations can occur. A signed margin describes how a reader ranks the alternatives. A probability law allocates mass to them. The golden ratio $`\varphi`$ arises exactly for particular supports. A good spectral match alone leaves the labels undetermined. Below $`\pi`$ denotes the circle constant, $`\mathcal P`$ a grouping and $`T`$ a transition law. Integrated information uses its own measure and symbols.
+
+### G1 · Golden ratio, exclusion and signed semantic transport
+
+The Q58 restriction $`n_{k,+}n_{k,-}=0`$ applies under the verified site rule. In the Q59 [worked example](constants/pilot.json) the corresponding joint question has a different pair of axes. Its rows are groupings and columns are truth values.
+
+```math
+J_q=\{(011,0),(011,1),(012,1)\}.
+```
+
+#### A local spectral signature of a forbidden combination
+
+At a verified Q58 site limit, encode zero and positive totals by 0 and 1. The table of compatible forward and reverse activity is
+
+```math
+C=\begin{pmatrix}1&1\\1&0\end{pmatrix},
+\qquad C^2=C+I,\qquad
+\lambda_\pm=\frac{1\pm\sqrt5}{2}.
+```
+
+The same support appears in Q48's binary example. Here the zero comes from a verified constraint. It cannot be inferred from missing evidence. The product restriction alone permits several events in one direction. Keep the occurrence restriction separately. Arithmetic squaring counts two-step walks, Boolean composition allows all four endpoint pairs, and reapplying the same binary evidence entrywise leaves the table unchanged.
+
+Write $`\varphi=(1+\sqrt5)/2`$. The projectors $`P_+=(C+I/\varphi)/\sqrt5`$ and $`P_-=I-P_+`$ give the integer-power decomposition
+
+```math
+C^n=e^{n\ln\varphi}P_++e^{-n\ln\varphi+in\pi}P_-.
+```
+
+With vertices in the two parts ordered by partition and truth, a three-edge example in Q59 gives
+
+```math
+B=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+BB^\top=C^2,\qquad
+A=\begin{pmatrix}0&B\\B^\top&0\end{pmatrix}.
+```
+
+The singular values of B are $`\varphi,1/\varphi`$. The eigenvalues of the path adjacency $`A`$ are $`2\cos(k\pi/5)`$ for $`k=1,\ldots,4`$. Filling the missing cell produces the four-cycle with modes $`2\cos(k\pi/2)`$ for $`k=0,\ldots,3`$. The incidence rank falls from two to one. Its singular values become 2 and 0. All four choices of missing corner have identical singular values. Decoding requires the labeled incidence or comparably informative coordinates.
+
+For $`n\ge1`$, ordinary powers, alternating walks and total adjacency walks obey different laws.
+
+```math
+B^n=\begin{pmatrix}1&n\\0&1\end{pmatrix},\qquad
+(BB^\top)^n=\begin{pmatrix}F_{2n+1}&F_{2n}\\F_{2n}&F_{2n-1}\end{pmatrix}.
+```
+
+```math
+W_{P_4}(n)=2F_{n+3},\qquad W_{C_4}(n)=4\cdot2^n.
+```
+
+The replay checked the identities through 24 steps. At length ten the counts were 466 and 4,096. Walks can revisit the same evidence.
+
+#### Which bundles have that signature?
+
+Let $`x,y,z`$ count false-only, true-only and both-possible grouping rows in the labeled two-column incidence $`M`$. If both truths occur, independent recombination adds $`x+y`$ edges. The number of three-edge minors is $`z(x+y)`$. The Gram determinant also counts the $`xy`$ two-edge minors with opposite singleton truths.
+
+```math
+M^\top M=\begin{pmatrix}x+z&z\\z&y+z\end{pmatrix},
+\qquad
+\det(M^\top M)=xy+z(x+y).
+```
+
+In the uniform Q59 pilot, any attainable truth permits a common grouping. Within each direction bind all explicitly located mentions at a site to one witness there. Attach every unlocated mention of that direction to one of the fixed groups by a consistent site order. If there is no fixed group, join those mentions into one block at any available witness. These reassignments neither alter directed totals nor require new occurrences. Because the reports permit sharing, the resulting partition of mention indices is independent of the truth. Thus $`z>0`$ whenever both truths occur, and strict dependence guarantees a three-edge minor.
+
+| Complete source catalogue | Bundles | Coupled | Three-edge minors | Whole table has three edges in two rows | Coupled without a witness | False pairs after projection |
+|---|---:|---:|---:|---:|---:|---:|
+| Q59 pilot | 11,664 | 384 | 624 | 288 | 0 | 624 |
+| Q59 journals, two to four reports | 6,192 | 266 | 1,358 | 72 | 0 | 629 |
+| Three-site control | 10,000 | 702 | 1,320 | 388 | 36 | 1,024 |
+
+An independent enumeration formed occurrence blocks first, intersected allowed sites, reconciled directed totals and required at least one unit per distinct witness. It matched every original source certificate and complete journal response. The fresh control alternated two literal templates for “dispatched” and “routed”, varied four reports over five allowed site sets, crossed all eight site-limit masks and used two schedules of totals and directions. A second enumerator built actual occurrence counts first. Both agreed in every case. This finite parser explicitly supports these templates.
+
+For example, let the four same-direction reports have totals 1, 1, 2, 2 and site domains $`\{N,S\},\{S,E\},\{N,S\},\{S,E\}`$ in order. No site is capped. The claim of a total of two at N gives exactly $`\{(0012,1),(0122,0),(0123,0)\}`$. There is dependence without a common row. Singular values are $`\sqrt2,1`$. The golden ratio is local to a particular support pattern.
+
+#### Soft exclusion and conditional recognition
+
+Replace the zero of $`C`$ by $`r=e^{-\Delta/\tau}`$ with $`\tau>0`$. Then
+
+```math
+\lambda_\pm(r)=\frac{1+r\pm\sqrt{(1-r)^2+4}}2,
+\qquad p_{\rm forbidden}=\frac{r}{3+r}.
+```
+
+At zero penalty the softened symmetric matrix has singular values 2 and 0. As $`\Delta/\tau\to\infty`$, its eigenvalues tend to $`\varphi,-1/\varphi`$. The mass assumes equal unit weights on legal cells. The determinant is $`r-1`$. Rank is one at zero penalty and two at every strictly positive penalty. Logical support stays full for every finite penalty even if a numeric exponential underflows. On the 624 pilot grouping rows that would lose a forced truth after projection, give the direction of the first report prior odds 3 to 1 and penalize the forbidden choice. The maximum-weight decision was right 552 times at relative penalties 0 and 1, then 624 at 2 and 4. Raising the prior log odds to six reduced the last two counts to 552. All finite settings still admitted the wrong truth in every such row. Only a hard mask certified all 624. This tests ranking after a grouping is supplied and a constraint is known.
+
+### G2 · Spectral geometry of exclusion, phase and direction
+
+**Why the fifth angle?** On a path of $`n`$ vertices the adjacency eigenvector recurrence $`u_{j-1}+u_{j+1}=\lambda u_j`$ with $`u_0=u_{n+1}=0`$ admits $`u_j=\sin(jk\pi/(n+1))`$ and $`\lambda=2\cos(k\pi/(n+1))`$. Periodic boundary conditions instead give $`2\cos(2\pi k/n)`$. For four vertices the missing edge changes the boundary condition. Euler's formula $`e^{it}=\cos t+i\sin t`$ gives $`e^{i\pi}+1=0`$. The path selects the angle. Euler's identity alone leaves that choice open.
+
+**Can the spectrum specify a decision?** For labeled two-by-two tables with full projections there are two perfect matchings, four ways to remove one edge and one complete table. Within each family the singular values agree, respectively $`(1,1)`$, $`(\varphi,\varphi^{-1})`$ and $`(2,0)`$. The determinant magnitude is one in the first two families and zero in the third. Under the uniform seven-table design, even a perfect spectrum alone permits at most $`3/7`$ exact retrieval from those seven alternatives. Projections alone permit $`1/7`$. On the 168 [new readings](constants/joint.json), cosine matched 71 spectra but recovered only 22 labeled tables. Full SVD preserves orientation via its singular vectors. Retaining singular values alone loses that correspondence.
+
+#### Phase and the missing cross term
+
+Write $`z_n=e^{i\pi/n}`$. Then $`z_n^n=-1`$ and $`z_n+z_n^{-1}=2\cos(\pi/n)`$. The values at n = 2, 3, 4, 5, 6 and 8 are $`0,1,\sqrt2,\varphi,\sqrt3,\sqrt{2+\sqrt2}`$ and the limit is 2. At n = 5, set $`z=z_5`$, remove the nonvanishing factor $`z+1`$ from $`z^5+1`$ and divide $`z^4-z^3+z^2-z+1=0`$ by $`z^2`$ to get $`x^2-x-1=0`$ for $`x=z+z^{-1}`$. Also $`2\cos(2\pi/5)=1/\varphi`$. At n = 4, $`z_4=(1+i)/\sqrt2=\sqrt i`$ on the principal branch, with fourth power −1 and eighth power 1. We checked reciprocal sums for 2 through 32 and $`(1+i)^m=(\sqrt2)^m e^{im\pi/4}`$ for integer m from −16 through 16.
+
+In the symmetric Q58 ordering set $`v=(a,b)^\top`$. For $`Q(v)=v^\top Gv`$ and the orthogonal spectral projectors of C,
+
+```math
+\begin{gathered}
+G=\begin{pmatrix}1&-1/2\\-1/2&-1\end{pmatrix},
+\quad P_+=\frac{C+\varphi^{-1}I}{\sqrt5},\quad P_-=I-P_+,\\
+P_\pm G P_\pm=0,\qquad Q(v)=2(P_+v)^\top G(P_-v),\\
+(C^m)^\top G C^m=(-1)^m G,\qquad Q(-b,a)=Q(a+b,a)=-Q(a,b).
+\end{gathered}
+```
+
+**Each mode alone has zero quadratic.** Keeping the expanding mode and dropping the contracting one destroys the entire cross term. The product of their eigenvalues is −1, explaining the alternating sign. This eigenspace statement uses the symmetric ordering of C. It need not hold after independently reindexing rows and columns. We checked the matrix identity using integer $`2G`$ through power 64. Over 360 angles with $`a+ib=re^{i\theta}`$ and $`r>0`$,
+
+```math
+U+iV=e^{2i\theta},\qquad
+\frac{Q}{r^2}=\frac{\sqrt5}{2}\cos\left(2\theta+\arctan(1/2)\right).
+```
+
+A quarter-turn negates the doubled phase. A half-turn preserves it while negating the raw phase. Walsh characters $`\chi_S(b)=e^{i\pi\sum_{j\in S} b_j}`$ square to one on all 65,536 character/input combinations of the eight-bit cube. For $`\Psi_j=e^{-E_j/\tau+i\theta_j}`$ the normalized sum is the Gibbs average of unit phases. With phases 0 and $`\pi`$ it equals $`\tanh((E_--E_+)/(2\tau))=2\sigma(M)-1`$ for $`M=(E_--E_+)/\tau`$. Three equal weights at equally spaced angles cancel. A vanishing resultant alone cannot distinguish cancellation from missing evidence.
+
+The 36 numerical checks had maximum residual below $`7.2\times10^{-15}`$ in this replay. They cover Q1 Gaussian normalization, Q7 cycle heat traces on 3–32 sites, Q10 log inversion, Q12 Fourier addresses and the unit spherical norm of the degree-three probe, Q20 heat composition and Walsh kernels, Q31's equal-mass angle, Q37's full 64-word Hamming spectrum and Q43's $`\partial_y m=sC_{\rm cov}`$ at eight golden-ratio precisions. The Q31 example with challenger masses .10 and .65 crosses $`\pi/4`$ at arc fraction .75268. The Q48 binary example reproduces C as **support** while its nonzero population variances are $`1/3,2/9,1/9`$. The fixed-pole lens composes by adding log-scales, while planar rotations preserve relative dot products. These are algebraic controls, with no additional recognition trials.
+
+#### Which part of the quadratic carries direction?
+
+For a Q50 character pair $`(A,YA)`$ with $`A\in\{P,V,PV\}`$, set $`a=s_A`$, $`b=s_{YA}`$, $`L=a^2+b^2`$ and $`E=\sum_{A\ne\varnothing}s_A^2`$ per bank. Use a zero contribution where a denominator vanishes. The circle ordinate $`V_{ij}`$ is distinct from the voice character. In the preceding phase equations we abbreviated it by V.
+
+```math
+U=\frac{a^2-b^2}{L},\qquad V_{ij}=\frac{2ab}{L},\qquad
+D_{ij}=\frac{L}{E}V_{ij},\qquad
+g(a,b)=\frac{a^2-ab-b^2}{L}=U-\frac12 V_{ij}.
+```
+
+For the unnormalized quadratic $`Q`$ the two null slopes satisfy $`a/b\in\{\varphi,-1/\varphi\}`$ when $`b\ne0`$. Both $`|Q|`$ and $`Q^2`$ survive a Fibonacci step. Its squared Euclidean length changes to $`(a+b)^2+a^2`$. A quarter-turn has the same effect on the sign of Q but preserves length. A joint half-turn leaves Q unchanged. Relabeling participants is a different operation. It maps $`(a,b)`$ to $`(a,-b)`$.
+
+```math
+\frac{g(a,b)+g(a,-b)}{2}=U,\qquad
+\frac{g(a,b)-g(a,-b)}{2}=-\frac12V_{ij}.
+```
+
+Thus the entire part that changes sign is already in Q50. Paired columns $`(V_{ij},g)`$ and $`(V_{ij},U)`$ span the same space. Standardization and a Euclidean ridge penalty can make fitted coefficients differ across these bases. Even a purely odd feature can acquire an offset when its training mean is subtracted. Antisymmetrizing a fitted margin $`m`$ amounts to $`[m(h)-m(R_Yh)]/2`$ on one observation. It removes this bias but retains the fitted slopes. Refitting on standardized $`-V_{ij}/2`$ reproduced V scores exactly. These tests explain the [participant exchange failures](constants/orientation.json).
+
+The [first fit](constants/fit.json) computes Walsh coefficients of the eight cosines per construction. With standardized row $`z_i`$ and sign $`y_i`$ it minimizes
+
+```math
+\frac{1}{N}\sum_i(y_i-z_i^\top w)^2+0.01\lVert w\rVert^2.
+```
+
+It compares six raw products, six D, six V, six U, three choices of $`U-cV_{ij}`$ with $`c=1/2,1,2`$, a direct role pair, 18 within-pair monomials and combined features. Uncentered cosine removes only the constant mode when forming nonempty coefficients. Q50 instead uses $`(x-\bar k)^\top(k_g-\bar k)`$. The nonconstant modes therefore differ by $`\bar k^\top\widehat k_A`$. The [secondary control](constants/centered.json) reinstates that subtraction, neutral retrieval, the original even gate, training RMS, routing, logistic objective and four-fold choice of penalty. It checks the historical weights and 1,195 complete pairs before applying the same gate to alternative features. Nonzero even terms in the golden input break the gate's role symmetry. An improvement in pair count can coexist with that defect.
+
+### G3 · Exponential geometry and conservation of direction
+
+**Transport controls.** An exponent can describe attenuation, geometric growth or rotation. This table identifies what was checked in [identities](constants/identities.json) and [the fresh field replay](constants/geometry.json). The common radial kernel is $`e^{-\gamma\lVert x-y\rVert^2}`$. There is no fitted universal value of the scale.
+
+| Earlier stage | Identity and its use |
+|---|---|
+| Q1 and Q10 | Normalize $`e^{-(t-t_j)^2/(2h^2)}`$ after dropping any query-only factor. For unit vectors recover $`x^\top r=1+\ln K/s`$ from $`K=e^{-s\lVert x-r\rVert^2/2}`$ when $`s>0`$ and K is representable. |
+| Q7 and finite-cycle instability | The cycle Laplacian has $`\lambda_k=4\sin^2(\pi k/N)`$. Its heat trace $`\sum_k e^{-t\lambda_k}`$ matches direct eigenanalysis. These are Laplacian modes, distinct from adjacency modes. |
+| Q12 and Q20 | Check $`e^{2\pi ift}`$ against cosine and sine addresses. The real degree-three probe $`\sqrt{70/(64\pi)}\sin^3\theta\cos(3\psi)`$ integrates to unit squared norm. Spherical heat multiplies degree $`\ell`$ by $`e^{-\ell(\ell+1)t}`$. |
+| Q15 and group actions | Dilation multiplies chart coordinates by $`e^u`$. Log scales add at a common pole. A planar rotation $`\exp(uA)`$ for the unit quarter-turn generator adds phase. Simultaneous rotation preserves dot products. Relative rotation need not. |
+| Q31 | The two-component square-root probability vector reaches equal mass at $`\pi/4`$. A shortest arc with endpoints $`\alpha\le\pi/4\le\beta`$ crosses at $`(\pi/4-\alpha)/(\beta-\alpha)`$ for distinct endpoints. |
+| Q37 | With $`\rho=e^{-\gamma}`$ per mismatch, the unnormalized four-symbol Hamming kernel on three coordinates has eigenvalues $`(1+3\rho)^{3-j}(1-\rho)^j`$ of multiplicity $`\binom3j3^j`$. |
+| Q43 and Gibbs measurements | Normalize $`p_j\propto p_j^0e^{-E_j/\tau}`$. For the reference mean $`m_s(y)`$ with $`E_j/\tau=s\lVert y-r_j\rVert^2/2`$, the Jacobian is $`s\,\mathrm{Cov}_p(r)`$. Positive instantaneous growth tests the largest eigenvalue against one. |
+
+For unit references and pole p, set $`c=p^\top x`$. The lens and fixed-mean update in the two independent arms are
+
+```math
+L_a(x)=\frac{[1+c-a^2(1-c)]p+2a(x-cp)}{1+c+a^2(1-c)},
+\qquad a>0,
+```
+
+```math
+k_{j+1}=(1-h_j)k_j+h_j p_j^\top K,\qquad
+p_j=\mathrm{softmax}(s_j k_j),\qquad h_j=1-s_j/s_{j+1}.
+```
+
+Here $`k_j`$ is the row of query–key products, $`K`$ the fixed reference Gram matrix and $`p_j`$ a column of weights. The implementation also tracks the evolving vector norm and angular displacement from launch. The reference RMS scale sets $`a^{-2}`$ to the reference mean of $`(1-c)/(1+c)`$. Matching precision multiplies 64 by the native-to-transformed median squared chord ratio. The geometric grid clips its final interval to 64. On that interval the constant-step identity no longer holds.
+
+Euler's formula separates magnitude and phase as follows.
+
+```math
+e^{a+ib}=e^a(\cos b+i\sin b),\qquad
+\lvert\Psi_j\rvert=e^{-E_j/\tau},\qquad
+\arg\Psi_j=\theta_j\pmod{2\pi}.
+```
+
+For nonzero total weight, the normalized resultant divides by the sum of magnitudes. With two opposite phases the contrast becomes
+
+```math
+\frac{e^{-E_+/\tau}-e^{-E_-/\tau}}{e^{-E_+/\tau}+e^{-E_-/\tau}}
+=p_+-p_-=\tanh(M/2).
+```
+
+The primary binary Gibbs contrast sums positive and negative key masses at precision 64. Taking the log ratio of the two sums as M yields the exact Euler and logistic identities above. The multicomponent reader rotates the three fitted V contributions in each bank by $`0,\pi/5,\pi/4`$ and reads the real part. This equals the [matched real projection](constants/directions.json) $`\sum_j c_j\cos\theta_j`$ within $`7\times10^{-17}`$. A full half-turn negates the real margin. Norm, power, conserved probability and direction answer different questions.
+
+### G4 · Fibonacci recurrence, spectral phase and constrained information
+
+**From source support to walks.** Use C and B in the order fixed in G1. Set $`F_0=0`$ and $`F_1=1`$. For $`n\ge1`$,
+
+```math
+\begin{gathered}
+C^n=\begin{pmatrix}F_{n+1}&F_n\\F_n&F_{n-1}\end{pmatrix},
+\qquad B^n=\begin{pmatrix}1&n\\0&1\end{pmatrix},
+\qquad (BB^\top)^n=C^{2n},\\
+F_n=\frac{e^{n\log\varphi}-e^{-n\log\varphi+in\pi}}{\sqrt5}
+=\frac{(2\cos(\pi/5))^n-(2\cos(3\pi/5))^n}{\sqrt5}.
+\end{gathered}
+```
+
+From $`C^2=C+I`$ obtain $`C^{n+2}=C^{n+1}+C^n`$. Diagonalizing gives $`F_n=(\varphi^n-(-\varphi^{-1})^n)/\sqrt5`$ and $`F_{n+1}/F_n\to\varphi`$. The identity $`\det C^n=F_{n+1}F_{n-1}-F_n^2=(-1)^n`$ supplies a signed check independent of a floating-point eigensolver. Integer powers matched through 32. Both closed forms matched within $`3.2\times10^{-15}`$ relative error through 64. Ordered composition matters. Two successive exclusions with a free middle variable give five numerical walks and four Boolean endpoint pairs. Reasserting a rule on the **same** variables gives $`C\land C=C`$. Across all four assignments of zero or three maps in each direction, Q58 verified and replayed 16 cases. Zero copies of the North rule allowed four assignments. One, two and six copies each allowed the same three. Counting a repeated rule as a new transition would wrongly admit both directions.
+
+**Q15 and Q43.** The scalar reciprocal involution has fixed points $`\pm1`$. The added shift gives $`T(x)=1+1/x`$ with projective orbit $`0\to\infty\to1`$, fixed points $`\varphi,-1/\varphi`$ and $`T^n(\infty)=F_{n+1}/F_n`$ for positive n. For $`r>1`$, a normalized geometric sum tends to r only at $`r=\varphi`$. The Q43 schedule $`s_j=s_0\varphi^j`$ gives
+
+```math
+\begin{gathered}
+\frac{\sum_{k=0}^{N}r^k}{r^{N+1}}=\frac{1-r^{-N-1}}{r-1}
+\longrightarrow\frac1{r-1},\\
+s_{j+1}-s_j=s_{j-1}\quad(j\ge1),\qquad
+h_j=1-\frac{s_j}{s_{j+1}}=\varphi^{-2}.
+\end{gathered}
+```
+
+**Q50 precision control.** For $`(a,b)=(F_{n+1},F_n)`$, Cassini's identity separates sign from margin.
+
+```math
+\begin{gathered}
+Q=a^2-ab-b^2=(-1)^n=e^{in\pi},\qquad a^2+b^2=F_{2n+1},\\
+U-\tfrac12 V_{ij}=\frac{Q}{a^2+b^2}=\frac{(-1)^n}{F_{2n+1}}.
+\end{gathered}
+```
+
+The first lost sign was at n = 18 in float32 and 40 in float64 for both direct subtraction and the normalized circle difference. Evaluating the exact numerator before division preserved every tested sign through 64. This sequence tests cancellation. An alternating sign here describes iteration parity.
+
+**Q57 partitions.** A chordless ordered path allows only singletons and disjoint adjacent joins. For edge j between vertices j and j + 1 (one-based), let $`w_j=-E_j`$ be additive reward, $`a_j=e^{\beta w_j}`$ its activity. Use reward for optimization and activity for summation. The final vertex is alone or joins its predecessor, giving
+
+```math
+\begin{gathered}
+A_0=A_1=Z_0=Z_1=1,\quad S_0=S_1=0,\\
+A_n=A_{n-1}+A_{n-2}=F_{n+1},\\
+S_n=\max(S_{n-1},S_{n-2}+w_{n-1}),\qquad Z_n=Z_{n-1}+a_{n-1}Z_{n-2},\\
+P(j\text{ joined})=\frac{a_j Z^{L}_{j-1}Z^{R}_{n-j-1}}{Z_n},
+\qquad \lambda_+(a)=\frac{1+\sqrt{1+4a}}{2}.
+\end{gathered}
+```
+
+Left and right factors omit both endpoints. For constant energy $`E`$ the root equation is $`\lambda^2-\lambda-e^{-\beta E}=0`$. The growth rate for constant activity equals $`\varphi`$ at unit activity. The diagnostic uses exact integer comparisons of binary scores and log mass relative to the best score. It needs linear recurrence steps and vertices in path order. Exhaustive set partitions through nine vertices confirmed 55 feasible groupings in Q57's nine-report path and 275 in the full fixture including a triangle and an isolate. Changing the nine-vertex topology gives 9 for a star, 76 for a cycle and 21,147 for a complete graph. A cycle of length at least four adds the closing-edge case $`F_{n-1}`$ to $`F_{n+1}`$.
+
+On unit rewards at $`\beta=1`$, one of five tied maxima carries only 6.40% of total mass. Rewards (3,4,3,1,1,1,1,1) gave 7 under Q57's large-component fallback and 8 exactly. Exhaustive masks confirmed masses and marginals for three reward patterns at $`\beta=0,1,4`$. This special solver leaves general-graph policy unchanged.
+
+**Archived identity check.** On the 72 Q63 challenge reports, encode same, unknown and distinct as +1, 0 and −1 on a two-vertex path. Maximizing forces even zero rewards to a distinct decision under the Q57 tie rule. With Q63 inputs this scored 33/48 determinate cases while forcing all 24 unresolved cases. Deferring at equal mass for positive inverse temperature recovered 18/18 issued calls, left 30 determinate cases unresolved and made zero calls on the 24 unknowns. On the 48 determinate labels, squared probability error at $`\beta=0,1,4`$ was .250/.183/.156 for Q63, .250/.228/.252 for local and .250/.254/.288 for joint. These are illustrative scores from archived decisions. Sharpening helped only some readers and supplied no additional evidence.
+
+**Q2 empirical control.** Forbidding consecutive joins gives $`N_d=F_{d+2}`$ and $`\Delta D_0(d)\to\log_2\varphi\approx0.69424`$ bits, against one bit unrestricted. The Q2 cutoff $`N_d/N_{d-1}\ge\sqrt2`$ remains a separate empirical continuation rule. The eight link bits have 55 legal words. At 16 bits there are 2,584 legal words out of 65,536. We fit 16 PCs on normalized 1,024-coordinate Q62 references only, orient each largest loading positive and freeze reference medians for Q63. Each cell shows occupied prefixes at depth 16 and the Q2 half-bit horizon. Controls average 32 matched-size draws (seed 570263), independently shuffling each bit column or sampling complete words uniformly with replacement.
+
+| Rows | Measured | Bit shuffle | Binary | No adjacent ones |
+|---|---:|---:|---:|---:|
+| Q62 reference (5,376) | 2,248 / 11 | 5,160.3 / 12 | 5,163.0 / 12 | 2,264.4 / 16 |
+| Q63 test (2,560) | 430 / 8 | 2,495.8 / 11 | 2,511.3 / 11 | 1,621.6 / 14 |
+
+The reference count resembles the constrained count, yet all four adjacent bit pairs appeared at every position in both sets. Consecutive ones occurred in 5,120 references and 2,388 test rows. Dependence reduces occupancy without establishing the path constraint. Retain the Q2 half-bit gate.
+
+### What the additional probability and information equations measure
+
+The [numerical controls](constants/information.json) cover the probability and corpus equations from the supplied `pi_phi.md`. The symbol used for transition probabilities in that note carries no geometric factor of pi.
+
+**A finite intervention.** Keep the golden ratio, the circular constant and the transition law distinct. Denote the latter by $`T`$. Let $`(d,p,r)`$ represent an orientation, polarity and reversal cue. Compare the identity update to $`(d\oplus r,p,r\oplus p)`$, then independently flip their output bits with probabilities 0.05, 0.10 and 0.15. Both updates are permutations before noise. With uniform interventions these channels are doubly stochastic, so the posterior over past states at $`s=010`$ is the column $`T_{:,s}`$ and the effect repertoire is the row $`T_{s,:}`$. Use bits, skip zero numerator terms and retain infinite divergence on a positive mass facing a zero denominator.
+
+```math
+D(P\Vert Q)=\sum_i P_i\log_2\frac{P_i}{Q_i},
+\qquad E(s)=D(T_{:,s}\Vert U_8).
+```
+
+For each of the four nontrivial set partitions, uniformly randomize the inputs outside each block, marginalize the outside outputs and multiply the resulting channels. This constructs $`T^A`$ for partition $`A`$. Use the product of block posteriors for the past. Here those posteriors coincide with the corresponding column of the cut channel. The partition is chosen by normalized divergence and the reported cost is unnormalized.
+
+```math
+N_A=(|A|-1)\min_{B\in A}|B|,\qquad
+L_A=D(T_{:,s}\Vert T^A_{:,s}),\qquad
+A_* = \arg\min_A L_A/N_A.
+```
+
+Both channels give $`E=1.634767`$ bits. Cutting the independent channel costs zero within floating-point precision. The coupled example's minimizing cut separates the polarity bit and costs 0.390160 bits. This is a bounded analogue of an early minimum-information-partition calculation.
+
+For each past and future law $`P`$, select a state $`j`$ maximizing the pointwise intrinsic score against the uniform baseline. Holding that state and the earlier partition fixed, let $`Q`$ be the corresponding cut law.
+
+```math
+i_j=P_j\log_2(8P_j),\qquad
+l_j=P_j\log_2(P_j/Q_j),\qquad
+L_{\min}=\min(l_{\rm cause},l_{\rm effect}).
+```
+
+Past 111 and future 011 each give 1.845604 intrinsic bits and 0.556352 cut bits for the coupled channel. The latter is a pointwise score, distinct from KL summed over outcomes. These calculations borrow pointwise terms from the supplied IIT discussion. The experiment does not implement the full IIT 4.0 partition search, system selection or structure measure.
+
+**Geometry.** For nonzero vectors use $`c=u^\top v/(\lVert u\rVert\lVert v\rVert)`$, $`d_{\rm ang}=\arccos(c)/\pi`$ and similarity $`1-d_{\rm ang}`$. Clamp $`c`$ to the cosine range for inverse trigonometry. A Gaussian with positive definite covariance and $`\delta=x-\mu`$ has log density
+
+```math
+\log p(x)=-\frac12\left[d\log(2\pi)+\log\det\Sigma+\delta^\top\Sigma^{-1}\delta\right].
+```
+
+For one coordinate this gives $`p(x)=e^{-(x-\mu)^2/(2\sigma^2)}/\sqrt{2\pi\sigma^2}`$. On unit vectors, squared chord distance is $`2(1-c)`$. Both the scalar density at that chord length and the 1,024-dimensional density with shared variance $`1/1024`$ per axis rank by cosine. A two-coordinate counterexample uses $`\delta=(0.1,0)`$ and a covariance with unit diagonal and correlation 0.5 versus 0.01 times that matrix. The bare kernel favors the broader component. The normalized density favors the narrower one. Angular rescaling need not preserve a weighted sum with another score either.
+
+For within-list standardized cosines $`z`$, use zero for a constant list. Compare $`\sigma(z)=(1+e^{-z})^{-1}`$ and exact GELU $`z\Pr(Z\le z)`$ for standard normal $`Z`$ with
+
+```math
+\widetilde G(z)=\frac z2\left[1+\tanh\left(\sqrt{2/\pi}\,(z+0.044715z^3)\right)\right].
+```
+
+The largest absolute GELU approximation difference on these scores was 0.00047324. Negative inputs can change ordering. A standardized list has a nonnegative maximum.
+
+**Corpus diagnostics.** For observed ranks $`1\le r\le N`$, estimate a finite rank model by minimum in-sample cross entropy for exponents from zero through three in steps of 0.01 and shifts 0, 0.25, 0.5, 1, 2, 4, 8 and 16.
+
+```math
+q_r=\frac{(r+b)^{-s}}{\sum_{j=1}^{N}(j+b)^{-s}},\qquad
+H_{N,s}=\sum_{j=1}^{N}j^{-s},\qquad V(n)\approx K n^\beta.
+```
+
+At zero shift this is Zipf's law, with normalizer $`H_{N,s}`$. The shifted family is Zipf–Mandelbrot. Only the infinite sum at exponent two gives $`\pi^2/6`$. At the source inventory size $`\pi^2/6-H_{81,2}=0.012270`$. Fit the Heaps exponent by log-log least squares at twelve geometrically spaced prefix sizes from 32 through the entire corpus.
+
+```math
+H_b=-\sum_i p_i\log_b p_i,\qquad
+\mathrm{PP}=2^{H_2}=e^{H_e},\qquad
+I(W;C)=\mathbb{E}\!\left[\log_2\frac{p(W,C)}{p(W)p(C)}\right].
+```
+
+For the 42,208 ordered adjacent token pairs inside reports, mutual information equals average pointwise mutual information. For an independently adjustable skip-gram score $`z_{wc}`$ at an observed pair, $`k`$ expected negative samples and noise law $`q`$, the stationary logistic discriminator has
+
+```math
+z_{wc}^*=\ln\frac{p(w,c)}{k\,p(w)q(c)}
+=\mathrm{PMI}_{e}(w,c)-\ln k+\ln\frac{p(c)}{q(c)}.
+```
+
+With $`k=5`$ and the context marginal as noise, the shift alone matches the target sigmoid within $`2.3\times10^{-16}`$. With noise proportional to $`p(c)^{3/4}`$, omitting the last correction creates a maximum probability discrepancy of 0.13446. Restoring it recovers numerical agreement. These are unconstrained cell optima. Low-rank learned vectors and BGE-M3 have no such equality guarantee.
+
+### Sources and limits
+
+The [graph spectrum reference](https://aeb.win.tue.nl/2WF02/spectra.pdf#page=19), [Fibonacci matrix](https://mathworld.wolfram.com/FibonacciQ-Matrix.html) and [Binet formula](https://mathworld.wolfram.com/BinetsFormula.html) give the background identities. The source enumeration, margin symmetry tests and measurements above concern the specified SSM experiments.
+
+The finite intervention uses concepts from [Balduzzi and Tononi](https://doi.org/10.1371/journal.pcbi.1000091) and [Albantakis and colleagues](https://doi.org/10.1371/journal.pcbi.1011465). The lexical controls use [Levy and Goldberg](https://papers.nips.cc/paper_files/paper/2014/file/b78666971ceae55a8e87efb7cbfd9ad4-Paper.pdf) and the [GELU definition](https://arxiv.org/abs/1606.08415). Exponents fitted on templates describe the observed inventory. They do not establish a universal language law, an internal mechanism of the encoder or a semantic decision threshold.

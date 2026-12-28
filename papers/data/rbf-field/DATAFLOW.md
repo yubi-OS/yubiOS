@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[G1–G4 · Exclusion, phase and constrained growth](#constants) · [Math](MATH.md#constants) · [Replay](constants/README.md)
+
 [Q63 · Predicate coverage and grammatical order](#q63) · [Math](MATH.md#q63) · [Replay](q63/README.md)
 
 [Q62 · Competing predicates and event identity](#q62) · [Math](MATH.md#q62) · [Replay](q62/README.md)
@@ -3403,3 +3405,140 @@ Q63 passed the [source criterion](q63/identity.json) for further validation but 
 The [integrated replay](q63/delivery.json) used 48 distinct mention inputs across 144 occurrences. It recovered 138 six-field frames and both frames in 66/72 reports. Requiring the correct identity as well left 37/72. The scope predictions varied within two triplets. These reports label identity, so the joint score cannot certify the writer's stance or truth. The return test decoded each of 521 distinct selected captions from its feedback embedding. It retained 515 exact wordings and 520 frames, including stable frames for all 654 incorrect Q63 decisions across clean and competing views.
 
 **Next test.** Freeze wide Q62b. Cross the same verbs and payloads with agent-first and recipient-first passives on new pairs. Compare separate role and predicate readings against a single reading, charge the second observation explicitly and require the gain to survive clean controls. For identity, vary uncertainty about the event independently of uncertainty about dates, records and witnesses.
+
+<a id="constants"></a>
+
+## G1–G4 · Can SSM preserve which interpretations are possible?
+
+[Mathematics](MATH.md#constants) · [Run it](constants/README.md) · [Frozen plan](constants/PLAN.md) · [Follow-up](constants/FOLLOWUP.md)
+
+**Keep the labels on the evidence.** If two reports describe one event, a claim might still be open. If they describe different events, the very same claim might be forced. In [one actual Q59 deck](constants/pilot.json), grouping 011 allows false and true while 012 allows only true. Storing a list of groupings and a separate list of truth values invents a fourth answer. Both lists appear complete.
+
+Four companion questions study this failure from different angles. They leave the numbered sequence at Q63. The work adds an offline `ssm.py constants` command, a solver for ordered paths, a reader for complete pilot decks and an experimental single-vector comparison. The production defaults, half-bit horizon, lens, precision schedule, Q56 selector and verification boundary remain unchanged.
+
+### What was tested at each stage?
+
+The [new text panel](constants/panel.json) uses 24 predicates and 72 names disjoint from the specified earlier inventories. Each predicate block contains three unordered relationships. The predicate is given by the block. A query varies the actor, voice and position of that actor in the initial roster. One construction names the participants again in a cleft. The other refers to the first and second entrants. Each has 576 probes in 288 opposite-direction pairs. The panels share blocks. They are two wording tests of controlled relationships. A separate experiment asks what happens to all seven possible two-by-two relations that have identical projections.
+
+| Stage | Operation and observed result |
+|---|---|
+| S0 · Inputs | Lock all 1,440 reference keys, 1,152 queries and 144 possible returns before scoring. The follow-up adds 672 texts describing explicitly enumerated alternatives. |
+| S1 · Embedding | Use Cloudflare BGE-M3 CLS, all 1,024 coordinates. The lossless codec restored the original strings and float32 bytes for 2,736/2,736 primary records. Only the vector enters similarity inference. |
+| S2 · Frame | Fit the pole, principal components and cuts within each predicate's 60 references. Withhold query labels, opposite probes and event IDs. Refit the separate prefix study on Q62 references only. |
+| S3 · Focus | Apply the original half-bit rule to occupied prefixes. The fresh reference horizons span four to six bits. The separate Q63 transfer check below tests whether the observed prefix language forbids adjacent ones. |
+| S4 · Lens | Apply the reference RMS dilation and its reciprocal to both queries and keys. Undo each on the same pole. Maximum coordinate error was below 2.4 × 10⁻¹⁵. Readout changes before inversion were substantial. |
+| S5 · Chart | Standardize the retained bits. All 24 reference planes passed the 40% two-component gate. The bit sphere recovered 468/576 and 441/576 unordered events. Native cosine retrieved every event in both panels. |
+| S6 · Curve | Fit three sine and cosine pairs by ridge on reference PC1, predict the two plane coordinates, lift and score against unchanged sphere keys. Complete directional hits fell to 181 and 139. |
+| S7 · One-bit edit | Include a no-op and minimize query chord distance to the chart pole. Distance improved on 438 and 521 queries. Joint hits fell from 252 to 112 and from 221 to 166. **Closer to the pole was a poor objective.** |
+| S8 · Nulls | Reference occupancy entropy averaged 4.432 bits versus 4.627 under 128 fixed-margin samples per block. Four short chains of row trades give a descriptive control. A separate sign shuffle preserves ten keys of each orientation per event. |
+| S9 · Spectra | Invert the signed Walsh coefficients of each factorial bank. Score and Parseval residuals were below 4.5 × 10⁻¹⁶. Removing their signs or reversing the role terms tested which decisions survived. |
+| S10 · Classes | Select the unordered event by its strongest key. For the Gibbs comparison normalize over its 20 keys and sum ten weights per direction. Direction is evaluated only as a success with the correct event. |
+| S11 · Occupancy | Total weight over each 576-query panel stayed at 576. At precisions 4, 16 and 64, positive initial growth occurred on 0, 2 and 73 clefts and 0, 0 and 68 ordinal probes. See the feedback controls below. |
+| S12 · Recognition | Compare frozen scores, both members of each reversal, and reindexing the very same reference bank. The golden reader missed the adoption rule. Holding roster order fixed exposed a second failure. |
+| S13 · Evidence | In a separate source path, enumerate verified restrictions and transport the full set of grouping–truth pairs. A soft weight can rank a forbidden alternative last while leaving it possible. No vector verdict enters the ledger. |
+| S14 · Rendering | Map each predicted local event and orientation to its fixed passive text. The joint test renders the complete predicted set. These closed menus isolate transport from open-ended generation. |
+| S15 · Return | Re-embed each possible return once. Feed only that embedding and the same bank to the corresponding receiver. Count correct delivery, repaired decisions and retained mistakes separately. |
+
+The experiments deliberately branch. The projection, lens and field arms each start from the same observation. The original source reader has access to words and rules. Measurements across different branches cannot be multiplied into a single accuracy.
+
+### G1 · Golden ratio, exclusion and signed semantic transport
+
+**A local prediction held in every coupled pilot case.** An independent solver partitions occurrences before assigning sites, intersects site domains and checks totals and capacities. It matched the original solvers on all 11,664 pilot bundles and 6,192 complete journals. The [incidence audit](constants/incidence.json) also covers 10,000 three-site bundles checked by a second occurrence-count enumeration. The catalogue includes repeated logical configurations and inconsistent bundles. These are finite enumerations.
+
+| Source | Coupled | Contains a three-edge subtable | Entire table has that form | False edges after separate projection |
+|---|---:|---:|---:|---:|
+| Q59 pilot | 384 | 384 | 288 | 624 |
+| Q59 complete journals | 266 | 266 | 72 | 629 |
+| Three sites and variable totals | 702 | 666 | 388 | 1,024 |
+
+Labeled truth masks reconstructed all 27,856 inputs, including empty supports. Full singular reconstruction recovered the same relations. Pilot projection spoiled 624 of 22,956 conditional answers. Positive support of the leading singular mode introduced the same 624 impossible pairs. Thresholding that mode above one half repaired the simple cases and removed 96 real edges elsewhere. The 36 coupled counterexamples in the extended test have no three-edge subtable. They demonstrate where the proposed generalization fails.
+
+**Can a signed reader use the quadratic?** The [locked comparison](constants/directions.json) fitted standardized ridge slopes on 6,400 earlier probes. Both constructions use the same 20-key retrieval, two eight-key factorial banks and a fixed tie convention. “Both” requires the right event and direction for both actors at fixed voice and actor position. “Relabel failures” count decisions that fail to reverse when the names of the two candidate slots are exchanged without changing the probe. “Return” measures final correctness against the original target.
+
+| Reader | Cleft hits / 576 | Both / 288 | Ordinal hits / 576 | Both / 288 | Relabel failures, cleft / ordinal | Return hits, cleft / ordinal |
+|---|---:|---:|---:|---:|---:|---:|
+| Nearest key | 355 | 72 | 288 | 108 | 0 / 0 | 347 / 290 |
+| Gibbs mass | 382 | 94 | 283 | 23 | 0 / 0 | 366 / 284 |
+| Direct signed role | 372 | 86 | 290 | 31 | 43 / 44 | 334 / 288 |
+| Raw products | 322 | 55 | 294 | 37 | 34 / 60 | 301 / 292 |
+| Energy-weighted D | 311 | 47 | 291 | 37 | 17 / 12 | 306 / 292 |
+| Circle ordinate V | 310 | 50 | 289 | 45 | 8 / 6 | 307 / 288 |
+| Golden U − V/2 | 297 | 37 | 287 | 23 | 411 / 459 | 294 / 287 |
+| Learned pair quadratics | 318 | 49 | 286 | 32 | 89 / 166 | 297 / 289 |
+| Role + D + V | 354 | 68 | 288 | 29 | 29 / 27 | 319 / 286 |
+| Same plus golden term | 354 | 69 | 289 | 32 | 56 / 39 | 325 / 286 |
+
+Resampling 24 whole predicate blocks together across readers 20,000 times gave changes of **−13** [−33, 8] and **−22** [−39, −4] complete pairs for golden minus V. Against raw products the changes were −18 [−39, 4] and −14 [−27, 1]. Adding the term to the combined reader gave +1 [−7, 10] and +3 [−3, 9]. No comparison cleared both lower bounds, individual-hit and relabel requirements. The intervals are in counts at the original panel size. Grammar variants within a block are dependent.
+
+**Historical check.** The [ordinary-cosine archive replay](constants/archive.json) obtained 488, 662 and 346 complete pairs with the golden score, against 655, 1,149 and 479 with V, on 3,040 pairs per Q50 primary, repeated-name and ordinal set. It uses all visible-event probes. Missing-event screening, the purchase queue and the original fitted gate are outside this comparison.
+
+**Original Q50 control.** A separate [centered replay](constants/centered.json) restores neutral-key retrieval, per-bank centering, the routing scale of 120, 54-column reliability gate and original logistic fitting procedure. The historical gated baseline reproduced 3,284 hits and 1,195 complete pairs. Golden substitution yielded 3,234 and 1,036. On fresh clefts the gated and golden scores recovered 47 and 50 pairs, respectively. On ordinal probes they recovered 52 and 87. However, the golden score failed participant exchange on 288 clefts and 248 ordinal probes, compared with zero for the original gate. This secondary result leaves the selection decision unchanged.
+
+### G2 · Spectral geometry of exclusion, phase and direction
+
+**What does a reversal test hold constant?** The [secondary pairing check](constants/orientation.json) uses the very same predictions. A fixed actor position swaps the roster when roles reverse. A fixed roster swaps the actor position. Ordinal nearest-key success was **108/288 versus 7/288** under the two pairings, with exactly the same 288/576 individual hits. On clefts it was 72 versus 70. None of the seven inspected readers got all eight variants right on any ordinal event. An intervention that merely exchanges reference labels cannot test comprehension of a rewritten sentence.
+
+Antisymmetrizing the fitted golden margin by scoring each probe against both slot orderings increased fixed-position pairs from 37 to 54 and from 23 to 49. With the roster fixed it recovered 51 and 21 pairs. This exploratory correction removes the even component. It retains slopes learned under the original objective. Directly training on the odd component instead exactly reproduced V.
+
+**Can a vector remember which corner is missing?** In the [explicit-alternatives test](constants/joint.json), all seven possible relations share both rows and both columns. Each predicate contributes two perfect matchings, four single omissions and a full table. The texts specify possible combinations of report identity and direction. The caller supplies the seven reference readings. The model gets one query at a time.
+
+| Readout | Correct spectrum / 168 | Exact table / 168 | Exact missing corner / 96 | Conditional answers / 336 | Invented / omitted edges |
+|---|---:|---:|---:|---:|---:|
+| Labeled rows | 168 | 168 | 96 | 336 | 0 / 0 |
+| Product of projections | 24 | 24 | 0 | 144 | 192 / 0 |
+| Nearest cosine | 71 | 22 | 6 | 94 | 125 / 228 |
+| Centered on the seven keys | 65 | 23 | 3 | 97 | 121 / 228 |
+| Same alternatives in reverse order, cosine | 71 | 38 | 6 | 133 | 85 / 189 |
+| Cosine after rendering and return | 65 | 24 | 8 | 112 | 128 / 174 |
+
+Reversing clause order changed 35 cosine decisions. The return preserved 86 wrong cosine choices. The labeled control directly carries a supplied relation. The vector experiment has to recover it from a paraphrase. Neither performs open journal discovery. In this balanced design a uniform guess expects 24 correct tables. The exact source relation remains necessary for hard exclusion.
+
+### G3 · Exponential geometry and conservation of semantic direction
+
+The [geometry replay](constants/geometry.json) uses the same Gibbs decision for every arm. Collision is the sum of squared key probabilities within the retrieved event, averaged across queries. Higher values indicate greater concentration. The two columns of counts below give correct single decisions and correct opposite-direction pairs.
+
+| Intervention | Cleft hits / pairs | Ordinal hits / pairs | Mean collision, cleft / ordinal |
+|---|---:|---:|---:|
+| Native or exact signed Walsh return | 382 / 94 | 283 / 23 | .078 / .086 |
+| Absolute nonconstant coefficients | 287 / 2 | 289 / 4 | .079 / .086 |
+| Reverse all role-bearing coefficients | 197 / 0 | 286 / 20 | .078 / .086 |
+| Shuffle key signs within event | 293 / 10 | 290 / 12 | .078 / .086 |
+| RMS dilation | 356 / 72 | 286 / 45 | .453 / .398 |
+| Reciprocal dilation | 354 / 69 | 284 / 14 | .051 / .051 |
+| RMS, matched median chord scale | 354 / 69 | 289 / 26 | .141 / .166 |
+| Reciprocal, matched scale | 381 / 93 | 284 / 27 | .083 / .093 |
+
+Dropping sign nearly preserved ordinal individual accuracy while reducing complete pairs from 23 to 4. Role reversal changed 533 cleft and 485 ordinal decisions at identical collision. The four neutral keys remained intact. These are new interventions, separate from the earlier Powers block flips (478 to 254) and projected half-turn (441 to 84). A global half-turn of the fitted V score gave 266 and 287 hits. Its absolute value yielded 288 in each set, zero complete pairs and 288 stable mistakes each. A stable receiver can preserve a constant decision perfectly.
+
+Gibbs, binary Euler and logistic scores agreed within 2.3 × 10⁻¹⁶. Rotating three component contributions by 0°, 36° and 45° and taking the real part produced 306 and 295 hits. A real cosine weighting gave the same decisions. The extra phase notation supplied no independent evidence.
+
+**Field formation.** Varying precision from 4 to 64 uses all 60 keys for each update. The six-step golden schedule gave 289/249 hits (cleft/ordinal), versus 287/247 on six equal log steps and 289/247 on six equal linear steps. Four doubling steps gave 282/248 and eight square-root-of-two steps gave 294/251. A 256-step log reference gave 289/253. Even with the same cleft total, the golden path differed from that fine path on 55 decisions. Using precision 64 inside every update on the golden grid gave 319/286. The corresponding six-step log control gave exactly those totals. Matching interval, step count and field precision prevents attributing a step-size effect to a special constant.
+
+### G4 · Fibonacci recurrence and constrained information
+
+`ssm.py constants --case papers/data/rbf-field/constants/path.json` treats the nine reports as an ordered path. The solver found 55 possible partitions and raised the weighted example's best score from the existing fallback's 7 to 8. It also reports each adjacent join probability. Triangles and general inventories require other logic. In the [prefix and identity study](constants/recurrence.json), Q62 reference occupancy at depth 16 looked like a Fibonacci language, yet the supposedly forbidden adjacency occurred in 5,120 of 5,376 reference words. Similar counts do not establish the same admissible words.
+
+### What the additional information equations measure
+
+The [information replay](constants/information.json) separates corpus regularity, score ordering, decision dependence and sensitivity to an intervention.
+
+**Sources and return text.** Sort the 2,560 archived Q63 reports by text digest, retain multiplicity, lowercase English letters and count decimal runs as single tokens. Compare the same observations after decoding at width 29. These are in-sample unigram statistics of controlled text. They cannot estimate the probability that a particular event is true.
+
+| Text | Tokens | Types | Bits per token | Perplexity | Rank exponent | Vocabulary growth exponent |
+|---|---:|---:|---:|---:|---:|---:|
+| Source reports | 44,768 | 81 | 5.718 | 52.65 | 0.73 | 0.140 |
+| Q56 captions | 19,234 | 58 | 5.365 | 41.22 | 0.68 | 0.122 |
+| Wide Q62b captions | 19,254 | 57 | 5.360 | 41.07 | 0.67 | 0.123 |
+| Q63 captions | 19,266 | 57 | 5.347 | 40.69 | 0.68 | 0.129 |
+
+The rank shift fit chose zero throughout. The source vocabulary saturated at 81 types by token 1,664, so the low growth exponent reflects the generator's closed inventory. Adjacent-token mutual information fell from 3.391 to 0.463 bits after a within-report shuffle. This shuffle preserves every report's word counts. It leaves some dependence because words still share a topic and a template.
+
+**Embedding and feedback.** On 74,240 source-caption scores, angular similarity, fixed-scale isotropic Gaussian log densities and the logistic sigmoid preserved every cosine ordering. Exact and approximate GELU changed lower ranks in all 2,560 lists and preserved every winner. All seven raw-score rules recovered the same 1,506 full frames. This diagnostic excludes the role readout and tests score transformations outside the embedding model.
+
+**Signed recognition.** Code direction by whether the actor sorts before the recipient, after confirming that both participants are correct as an unordered pair. Wide Q62b recovered 2,413 directions. Swapping the selected participants left just 147 correct. Mutual information with the gold orientation stayed at 0.693473 bits, because relabeling the columns of a joint table leaves its mutual information invariant. This value depends on the observed confusion matrix. Its proximity to the Fibonacci growth rate has no demonstrated mechanistic significance. The corresponding association between direction and verb error indicators was 0.010212 bits. These descriptive counts include clean and competing views.
+
+**Logical dependence.** In Q59's three-cell example, placing equal probability on each permitted identity-truth pair gives 0.251629 bits of dependence. Replacing the joint with the product of its marginals allocates 1/9 of its mass to the forbidden outcome. Uniformly redistributing over all four support cells instead would allocate 1/4. These answers differ because projection alone supplies no probability measure. A separate three-bit intervention distinguishes information about the past from sensitivity to cutting connections. It models only a specified finite channel and makes no inference about consciousness or the internal causal structure of SSM.
+
+### What to preserve in the workflow
+
+Keep each labeled set of allowed truth values with its grouping through readback. Use the exact path recurrence only when adjacent joins exhaust the permitted links. For directional selection, require the output to track the actor both when the roster changes and when it stays fixed. The next useful comparison would cross the same content with unseen grammar while independently balancing role, roster order, voice and alternative order. Score both reversal definitions and the exact missing edge before considering a default change.
