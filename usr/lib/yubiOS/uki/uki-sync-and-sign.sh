@@ -366,21 +366,26 @@ sign_and_verify_pe() {
       rm -f "$probe"
     fi
     local tmp_signed
-    tmp_signed="$(mktemp "$KEYDIR/signed-uki-XXXXXX.efi")"
+    tmp_signed="$(mktemp "$KEYDIR/signed-uki-XXXXXX.efi")" || return 1
+    # Callers use this function in conditionals, where Bash disables errexit.
     yubiOS_log "Signing $(basename "$pe_path") with U2F/HSM PIV slot 9a $tag key ($sign_uri)" >&2
-    systemd-sbsign sign \
+    if ! systemd-sbsign sign \
       --private-key "$sign_uri" \
       --private-key-source "provider:pkcs11" \
       --certificate "$sign_cert" \
       --certificate-source file \
       --output "$tmp_signed" \
-      "$pe_path"
+      "$pe_path"; then
+      rm -f "$tmp_signed"
+      yubiOS_log "Signing failed for $pe_path" >&2
+      return 1
+    fi
     if ! sbverify --cert "$sign_cert" "$tmp_signed" >/dev/null; then
       rm -f "$tmp_signed"
       yubiOS_log "Signature verification against $sign_cert failed for $pe_path" >&2
       return 1
     fi
-    mv -f "$tmp_signed" "$pe_path"
+    mv -f "$tmp_signed" "$pe_path" || { rm -f "$tmp_signed"; return 1; }
     signer_tag="piv-slot-9a"
     [ "$tag" = db ] || signer_tag="piv-slot-9a:$tag"
   elif [ -f "$ENROLLED_MARK" ]; then
@@ -406,32 +411,42 @@ sync_sdboot_drivers_to_esp() {
   local src_dir="${YUBIOS_SDBOOT_DRIVERS_DIR:-/usr/lib/systemd/boot/efi/drivers}"
   local ima_dir="${YUBIOS_IMA_DIR:-/usr/lib/yubiOS/ima}"
   local force="${YUBIOS_FORCE_DRIVER_SYNC:-0}"
-  local f name dst tmp
+  local f name dst tmp signed_hash
+  # An attended deployment requests just its native driver. FD 3 carries the
+  # digest of the freshly signed bytes, separate from logs and PIN prompts.
+  local receipt_for="${YUBIOS_IMA_RECEIPT_FOR:-}"
   [ -d "$src_dir" ] || return 0
-  mkdir -p "$ESP/EFI/systemd/drivers"
+  mkdir -p "$ESP/EFI/systemd/drivers" || return 1
   for f in "$src_dir"/*.efi; do
     [ -f "$f" ] || continue
     name="$(basename "$f")"
     dst="$ESP/EFI/systemd/drivers/$name"
+    if [[ -n "$receipt_for" ]]; then
+      [[ "$name" == "$receipt_for" && -s "$ima_dir/$name.patched" ]] || continue
+    fi
     if [ "$FROM_SIGNED_ESP" != "1" ] && [ -f "$KEYDIR/db.crt" ] && [ -f "$ima_dir/$name.patched" ]; then
       if [ "$force" != 1 ] && [ -f "$dst" ] && owner_verifies "$dst"; then
         continue
       fi
-      tmp="$(mktemp "$KEYDIR/signed-drv-XXXXXX.efi")"
-      cp -f "$ima_dir/$name.patched" "$tmp"
-      if sign_and_verify_pe "$tmp" >/dev/null; then
-        mv -f "$tmp" "$dst"
-        yubiOS_log "Signed systemd-boot driver $name onto $dst"
-        if [ "$force" = 1 ]; then
-          yubiOS_milestone "IMA_DRIVER_SYNCED name=$name src=$ima_dir/$name.patched"
-        fi
-      else
-        rm -f "$tmp"
+      tmp="$(mktemp "$KEYDIR/signed-drv-XXXXXX.efi")" || return 1
+      TMP_PATHS+=("$tmp")
+      if ! cp -f "$ima_dir/$name.patched" "$tmp" || ! sign_and_verify_pe "$tmp" >/dev/null; then
         yubiOS_log "Could not sign systemd-boot driver $name; leaving $dst unchanged" >&2
         return 1
       fi
+      if [[ -n "$receipt_for" ]]; then
+        signed_hash="$(sha256sum < "$tmp")" || return 1
+      fi
+      mv -fT "$tmp" "$dst" || return 1
+      yubiOS_log "Signed systemd-boot driver $name onto $dst"
+      if [[ -n "$receipt_for" ]]; then
+        printf '%s\n' "${signed_hash%% *}" >&3 || return 1
+      elif [[ "$force" == 1 && "$name" == yubios-ima-mokvar-*.efi ]]; then
+        owner_verifies "$dst" || return 1
+        yubiOS_milestone "IMA_DRIVER_SYNCED name=$name src=$ima_dir/$name.patched"
+      fi
     elif [ ! -f "$dst" ]; then
-      cp -f "$f" "$dst"
+      cp -f "$f" "$dst" || return 1
       yubiOS_log "Staged systemd-boot driver $name onto $dst"
     fi
   done
@@ -739,7 +754,8 @@ check_or_resign_entry_ukis() {
 }
 
 main() {
-  local kver
+  # Exit 11 distinguishes a driver error from a UKI signing failure.
+  local kver driver_rc=0
   if [ "$CHECK_ONLY" = 1 ]; then
     local rc=0
     check_or_resign_entry_ukis check || rc=$?
@@ -747,9 +763,9 @@ main() {
   fi
   if [ "$RESIGN_ENTRIES_ONLY" = 1 ]; then
     check_or_resign_entry_ukis resign || exit 1
-    sync_sdboot_drivers_to_esp || true
+    sync_sdboot_drivers_to_esp || driver_rc=11
     sync -f "$ESP" 2>/dev/null || sync
-    exit 0
+    exit "$driver_rc"
   fi
   kver="$(resolve_kver)"
 
@@ -797,12 +813,13 @@ main() {
   commit_to_local_oci_repo "$staged_uki" "$kver" "$cfs_digest" "$signer_tag"
   deploy_uki_to_esp_and_bls "$staged_uki" "$kver" "$cfs_digest"
   rm -f "$staged_uki"
-  sync_sdboot_drivers_to_esp
+  sync_sdboot_drivers_to_esp || driver_rc=11
   # The rollback/staged entries must stay bootable under the owner db as well.
   if [ "$signer_tag" != unsigned ]; then
     check_or_resign_entry_ukis resign || exit 1
   fi
   sync -f "$ESP" 2>/dev/null || true
+  return "$driver_rc"
 }
 
 main "$@"

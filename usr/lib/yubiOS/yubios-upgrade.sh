@@ -29,8 +29,8 @@
 #                         /etc/yubiOS/dev-mode exists, else latest)
 #   --image <ref>         track exactly this image reference instead
 #
-# "Reboot is safe" is printed only when the staged AND the rollback UKI verify
-# against an owner certificate. Every result is one [yubiOS] milestone line.
+# "Reboot is safe" also requires readback of the target's owner-signed IMA
+# driver. A driver error is reported separately from UKI verification.
 #
 # Anti-rollback (ADR-038, OMN-46): when the OP-TEE rollback PTA is present,
 # status appends rollback_svn=<hardware floor>; upgrade reads the candidate's
@@ -389,20 +389,49 @@ deployment_svn() {
   return 0
 }
 
-# OMN-212: re-sign the yubios-ima-mokvar driver of deployment $1 (its IMA CA) onto
-# the ESP with the owner key. $2 is the milestone reason. Without a readable
-# deployment root the ESP driver is left as it is (logged).
-sync_deployment_ima_driver() {
-  local d="$1" why="$2" root
+# OMN-212: the booted build's driver can also verify against db. Require both
+# the signed digest from this invocation and an owner signature on the ESP.
+ima_driver_sync=unavailable
+sync_deployment_ukis() {
+  local d="$1" why="$2" root name='' drivers=/dev/null expected actual dst rc=0
+  shift 2
   root="$(deployment_root "$d")"
-  if [[ -z "$root" || ! -d "$root/usr/lib/yubiOS/ima" ]]; then
-    yubiOS_milestone "IMA_DRIVER_SYNC_SKIP target=$d reason=$why (deployment root not readable; ESP driver unchanged)"
+  case "${YUBIOS_ARCH:-$(uname -m)}" in
+    aarch64|arm64) name=yubios-ima-mokvar-aa64.efi ;;
+    x86_64|amd64) name=yubios-ima-mokvar-x64.efi ;;
+  esac
+  # Never substitute the booted build's drivers when the target is unavailable.
+  if [[ -n "$root" && -n "$name" && -f "$KEYDIR/db.crt" &&
+        -f "$root/usr/lib/systemd/boot/efi/drivers/$name" && -s "$root/usr/lib/yubiOS/ima/$name.patched" ]]; then
+    drivers="$root/usr/lib/systemd/boot/efi/drivers"
+  elif [[ "$why" == yubios-rollback && ( -z "$root" || ! -d "$root/usr/lib/yubiOS/ima" || ! -f "$KEYDIR/db.crt" ) ]]; then
+    yubiOS_milestone "IMA_DRIVER_SYNC_SKIP target=$d reason=$why detail=target-unavailable"
     return 0
   fi
-  YUBIOS_ESP="$ESP" YUBIOS_SB_KEYDIR="$KEYDIR" YUBIOS_FORCE_DRIVER_SYNC=1 \
-    YUBIOS_IMA_DIR="$root/usr/lib/yubiOS/ima" YUBIOS_SDBOOT_DRIVERS_DIR="$root/usr/lib/systemd/boot/efi/drivers" \
-    "$UKI_SYNC" --resign-entries --esp "$ESP" --keydir "$KEYDIR" --reason "$why"
-  yubiOS_milestone "IMA_DRIVER_SYNC target=$d reason=$why root=$root"
+  # Capture only FD 3. Keep the helper's stdout live for attended signing.
+  {
+    expected="$(YUBIOS_ESP="$ESP" YUBIOS_SB_KEYDIR="$KEYDIR" YUBIOS_FORCE_DRIVER_SYNC=1 \
+      YUBIOS_IMA_DIR="$root/usr/lib/yubiOS/ima" YUBIOS_SDBOOT_DRIVERS_DIR="$drivers" \
+      YUBIOS_IMA_RECEIPT_FOR="$name" "$UKI_SYNC" "$@" --esp "$ESP" --keydir "$KEYDIR" --reason "$why" 3>&1 >&4)" || rc=$?
+  } 4>&1
+  dst="$ESP/EFI/systemd/drivers/$name"
+  if [[ "$rc" == 11 ]]; then
+    ima_driver_sync=failed
+    yubiOS_milestone "IMA_DRIVER_SYNC_FAIL target=$d reason=$why detail=driver-sync"
+  elif [[ "$rc" != 0 ]]; then
+    yubiOS_milestone "IMA_DRIVER_SYNC_SKIP target=$d reason=$why detail=helper-error rc=$rc"
+    return "$rc"
+  elif [[ "$drivers" == /dev/null || -z "$expected" ]]; then
+    yubiOS_milestone "IMA_DRIVER_SYNC_SKIP target=$d reason=$why detail=no-evidence"
+  elif [[ "$expected" =~ ^[0-9a-f]{64}$ && -f "$dst" ]] &&
+       actual="$(sha256sum < "$dst")" && [[ "${actual%% *}" == "$expected" ]] && owner_signed "$dst"; then
+    ima_driver_sync=verified
+    yubiOS_milestone "IMA_DRIVER_SYNCED name=$name src=$root/usr/lib/yubiOS/ima/$name.patched"
+    yubiOS_milestone "IMA_DRIVER_SYNC target=$d reason=$why root=$root name=$name sha256=$expected"
+  else
+    ima_driver_sync=failed
+    yubiOS_milestone "IMA_DRIVER_SYNC_FAIL target=$d reason=$why detail=esp-verification"
+  fi
 }
 
 # Refuses (exit 3) to continue when image SVN $2 of $1 is below the hardware floor.
@@ -487,7 +516,9 @@ verify_pair() {
 cmd_resign() {
   need_root resign
   [[ -f "$KEYDIR/db.crt" ]] || yubiOS_die "Owner Secure Boot keys are not enrolled ($KEYDIR/db.crt missing)."
-  YUBIOS_ESP="$ESP" YUBIOS_SB_KEYDIR="$KEYDIR" "$UKI_SYNC" --resign-entries --esp "$ESP" --keydir "$KEYDIR" --reason yubios-upgrade-resign
+  local rc=0
+  YUBIOS_ESP="$ESP" YUBIOS_SB_KEYDIR="$KEYDIR" "$UKI_SYNC" --resign-entries --esp "$ESP" --keydir "$KEYDIR" --reason yubios-upgrade-resign || rc=$?
+  [[ "$rc" == 0 || "$rc" == 11 ]] || return "$rc"
   local conf f bad=0
   while IFS=$'\t' read -r conf f; do
     owner_signed "$f" || { bad=$((bad + 1)); yubiOS_warn "Still not owner-signed: $f ($(basename "$conf"))"; }
@@ -507,6 +538,10 @@ cmd_resign() {
     fi
   fi
   sync -f "$ESP" 2>/dev/null || sync
+  if [[ "$rc" == 11 ]]; then
+    yubiOS_milestone "UPGRADE_RESIGN_FAIL reason=driver-sync"
+    return 1
+  fi
   yubiOS_milestone "UPGRADE_RESIGN_OK esp=$ESP${armed:+ bootcount_entry=$armed tries=$BOOT_TRIES}"
 }
 
@@ -548,31 +583,14 @@ cmd_upgrade() {
     return 0
   fi
   staged_uki="$(uki_for_digest "$s")"
-  # OMN-212: the same attended run re-signs the staged deployment's IMA mokvar
-  # driver (its IMA CA) from the staged deployment's read-only root.
-  local sroot drv_env=()
-  sroot="$(deployment_root "$s")"
-  if [[ -n "$sroot" && -d "$sroot/usr/lib/yubiOS/ima" ]]; then
-    drv_env=(YUBIOS_FORCE_DRIVER_SYNC=1 "YUBIOS_IMA_DIR=$sroot/usr/lib/yubiOS/ima"
-      "YUBIOS_SDBOOT_DRIVERS_DIR=$sroot/usr/lib/systemd/boot/efi/drivers")
-  fi
   if [[ -n "$staged_uki" ]]; then
     # bootc wrote the staged UKI (CI-signed): re-sign it in place, keep bootc's entry.
-    env YUBIOS_ESP="$ESP" YUBIOS_SB_KEYDIR="$KEYDIR" ${drv_env[@]+"${drv_env[@]}"} \
-      "$UKI_SYNC" --resign-entries --esp "$ESP" --keydir "$KEYDIR" --reason yubios-upgrade
+    sync_deployment_ukis "$s" yubios-upgrade --resign-entries
   else
     # No UKI on the ESP for the staged digest: build one (kargs.d cmdline,
     # --devicetree-auto) for that digest and sign it.
-    env YUBIOS_ESP="$ESP" YUBIOS_SB_KEYDIR="$KEYDIR" YUBIOS_COMPOSEFS_DIGEST="$s" \
-      ${YUBIOS_ROOTFS_FOR_UKIFY:+YUBIOS_ROOTFS_FOR_UKIFY="$YUBIOS_ROOTFS_FOR_UKIFY"} \
-      ${drv_env[@]+"${drv_env[@]}"} \
-      "$UKI_SYNC" --esp "$ESP" --keydir "$KEYDIR" --reason yubios-upgrade
+    YUBIOS_COMPOSEFS_DIGEST="$s" sync_deployment_ukis "$s" yubios-upgrade
     staged_uki="$(uki_for_digest "$s")"
-  fi
-  if [[ "${#drv_env[@]}" -gt 0 ]]; then
-    yubiOS_milestone "IMA_DRIVER_SYNC target=$s reason=yubios-upgrade root=$sroot"
-  else
-    yubiOS_milestone "IMA_DRIVER_SYNC_SKIP target=$s reason=yubios-upgrade (deployment root not readable; ESP driver unchanged)"
   fi
   [[ -n "$staged_uki" ]] || yubiOS_die "No UKI for staged digest $s on $ESP after re-sign."
   rollback_uki="$(uki_for_digest "$b0")"
@@ -590,8 +608,13 @@ cmd_upgrade() {
   armed="$(arm_staged_boot_counter "$s")"
   sync -f "$ESP" 2>/dev/null || sync
   write_state "$s" "$b0"
-  yubiOS_milestone "UPGRADE_STAGED digest=$s signer=piv-slot-9a:$ss rollback=$b0 rollback_signer=$rs tries=$BOOT_TRIES${armed:+ entry=$armed}"
-  echo "Reboot is safe: staged and rollback UKIs verify against the owner db."
+  yubiOS_milestone "UPGRADE_STAGED digest=$s signer=piv-slot-9a:$ss rollback=$b0 rollback_signer=$rs tries=$BOOT_TRIES${armed:+ entry=$armed} ima_driver_sync=$ima_driver_sync"
+  if [[ "$ima_driver_sync" == verified ]]; then
+    echo "Reboot is safe: staged and rollback UKIs verify against the owner db."
+  else
+    yubiOS_warn "UKI checks passed. IMA driver sync $ima_driver_sync. Check the target driver before rebooting."
+    [[ "$ima_driver_sync" != failed ]]
+  fi
 }
 
 cmd_rollback() {
@@ -604,13 +627,12 @@ cmd_rollback() {
   fi
   clear_etc_ima_xattr_for_merge warn
   bootc rollback
-  if [[ -n "$r" && "$r" != none && "$r" != unknown && -f "$KEYDIR/db.crt" ]]; then
-    sync_deployment_ima_driver "$r" yubios-rollback
-  fi
+  sync_deployment_ukis "$r" yubios-rollback --resign-entries
   uki="$(uki_for_digest "$r")"
   if [[ -n "$uki" ]] && ! owner_signed "$uki"; then
     yubiOS_log "Rollback UKI is not owner-signed; re-signing (PIN + touch)."
-    YUBIOS_ESP="$ESP" YUBIOS_SB_KEYDIR="$KEYDIR" "$UKI_SYNC" --resign-entries --esp "$ESP" --keydir "$KEYDIR" --reason yubios-rollback
+    YUBIOS_ESP="$ESP" YUBIOS_SB_KEYDIR="$KEYDIR" YUBIOS_SDBOOT_DRIVERS_DIR=/dev/null \
+      "$UKI_SYNC" --resign-entries --esp "$ESP" --keydir "$KEYDIR" --reason yubios-rollback
   fi
   if [[ -n "$uki" ]] && ! owner_signed "$uki"; then
     yubiOS_milestone "ROLLBACK_NOT_SAFE target=$r signer=$(pe_signer "$uki")"
@@ -618,7 +640,8 @@ cmd_rollback() {
   fi
   sync -f "$ESP" 2>/dev/null || sync
   write_state "$r" "$b0"
-  yubiOS_milestone "ROLLBACK_STAGED target=${r:-unknown} signer=$([[ -n "$uki" ]] && pe_signer "$uki" || echo unknown) from=$b0"
+  yubiOS_milestone "ROLLBACK_STAGED target=${r:-unknown} signer=$([[ -n "$uki" ]] && pe_signer "$uki" || echo unknown) from=$b0 ima_driver_sync=$ima_driver_sync"
+  [[ "$ima_driver_sync" != failed ]]
 }
 
 cmd_verify() {
