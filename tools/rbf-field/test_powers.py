@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 
 import numpy as np
+import powers_reciprocal as reciprocal
 import powers_series
 import powers_stress
 from nexus_field import load, read
@@ -15,6 +16,23 @@ ROOT = Path(__file__).resolve().parents[2] / "papers/data/rbf-field/powers"
 
 
 class Powers(unittest.TestCase):
+    def test_log_mean_is_not_mean_log(self):
+        a, b = np.array([[0.0, -1.0]]), np.array([[-0.25, -0.25]])
+        self.assertLess(float((a - b).mean()), 0)
+        self.assertGreater(reciprocal.gap(a, b, 128)[0], 0)
+        for beta in (1, 2**0.5, 128):
+            x = reciprocal.gap(a, b, beta)
+            np.testing.assert_allclose(x, -reciprocal.gap(b, a, beta))
+            np.testing.assert_allclose(x, reciprocal.gap(a - 3, b - 3, beta))
+            np.testing.assert_allclose(x, reciprocal.gap(a[:, ::-1], b, beta))
+        with self.assertRaises(ValueError):
+            reciprocal.gap(a, b, 0)
+
+    def test_calibrated_reciprocal(self):
+        audit = reciprocal.workbook()
+        self.assertEqual(audit["checks"], 2100)
+        self.assertLess(audit["max_absolute_error_bits"], 1e-12)
+
     def test_workbook_prior_scaling(self):
         # Identical sources and keys give a known 8 versus 1 result at all steps.
         g = np.ones((3, 16, 16))

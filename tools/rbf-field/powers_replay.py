@@ -8,6 +8,7 @@ from pathlib import Path
 import powers_chart
 import powers_direct
 import powers_logic
+import powers_reciprocal
 import powers_results
 import powers_return
 import powers_schedule
@@ -32,6 +33,7 @@ def compact():
 
     verify("workbook", powers_workbook.audit())
     verify("series", powers_series.report())
+    verify("reciprocal", powers_reciprocal.report(ROOT))
     verify("schedule", powers_schedule.report(BANK / "nexus"))
     verify("stress", powers_stress.report(ROOT, BANK / "nexus"))
     verify("logic", powers_logic.report())
