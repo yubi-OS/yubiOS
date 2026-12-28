@@ -16,7 +16,8 @@ from q55b_generate import PART
 from q60_crop import screen
 from q61_sources import carrier
 from q62_panel import pair
-from q62_reference import ROOT as PRIOR, references
+from q62_reference import ROOT as PRIOR
+from q62_reference import references
 
 ROOT = PRIOR.parent / "q64"
 PROSE = HERE / "q64_prose.json"
@@ -35,7 +36,14 @@ def generate():
                 v, w = verbs[form], verbs[(form + 3) % 6]
                 a, b = people[::-1] if flip else people
                 n, t = counts[form], items[form]
-                f = dict(actor=a, recipient=b, verb=v, count=n, item=t, negative=neg)
+                f = {
+                    "actor": a,
+                    "recipient": b,
+                    "verb": v,
+                    "count": n,
+                    "item": t,
+                    "negative": neg,
+                }
                 active = "did not " + v if neg else PAST[v]
                 passive = ("not " if neg else "") + PART[v]
                 core = (
@@ -64,16 +72,16 @@ def generate():
                     before = (form + block) % 2 == 0
                     if noise != "clean":
                         body = extra + " " + body if before else body + " " + extra
-                    yield dict(
-                        id=f"{panel}-{block}-{form}-{int(neg)}-{int(flip)}-{noise}",
-                        type=panel,
-                        block=block,
-                        form=form,
-                        noise=noise,
-                        position="first" if before else "last",
-                        text=body,
-                        facts=[f],
-                    )
+                    yield {
+                        "id": f"{panel}-{block}-{form}-{int(neg)}-{int(flip)}-{noise}",
+                        "type": panel,
+                        "block": block,
+                        "form": form,
+                        "noise": noise,
+                        "position": "first" if before else "last",
+                        "text": body,
+                        "facts": [f],
+                    }
 
     yield from load(PROSE)
     for i in range(64):
@@ -86,10 +94,17 @@ def generate():
         neg = bool(i % 4 >= 2)
         verb = "did not " + v if neg else PAST[v]
         text = f"On Tuesday morning at North, {a} {verb} exactly {n} {t} to {b}."
-        f = dict(actor=a, recipient=b, verb=v, count=n, item=t, negative=neg)
+        f = {
+            "actor": a,
+            "recipient": b,
+            "verb": v,
+            "count": n,
+            "item": t,
+            "negative": neg,
+        }
         if not q58_ledger.verify(text, f)["unique"]:
             raise ValueError("literal challenge grammar")
-        yield dict(id=f"l{i:02}", type="literal", text=text, facts=[f])
+        yield {"id": f"l{i:02}", "type": "literal", "text": text, "facts": [f]}
 
 
 def models():
@@ -117,12 +132,12 @@ def spans(text, fitted):
         ]
         c, d = cover[0] if len(cover) == 1 else (a, b)
         accepted.append([c, d])
-    return dict(
-        boundary=[list(i) for i in cuts],
-        mentions=mentions,
-        identity=identity,
-        accepted=accepted,
-    )
+    return {
+        "boundary": [list(i) for i in cuts],
+        "mentions": mentions,
+        "identity": identity,
+        "accepted": accepted,
+    }
 
 
 def prepare(folder):
