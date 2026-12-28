@@ -7,6 +7,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import q64_delivery
+import q64_edit
+import q64_failures
 import q64_ledger
 import q64_reader
 import q64_run
@@ -35,6 +37,7 @@ def restore(folder, kit, tag):
 def run(folder, kit=None):
     prepare(folder)
     same(folder, "design")
+    q64_edit.prepare(folder)
     if kit:
         weights = kit / "weights"
         q64_reader.train(kit / "q63", weights, folder / "router.json")
@@ -48,13 +51,20 @@ def run(folder, kit=None):
         restore(folder, kit, "extra")
         q64_delivery.deliver(folder, weights)
         same(folder, "delivery")
+        restore(folder, kit, "edit")
+        q64_edit.score(folder, weights)
+        same(folder, "edit-picks", "edit")
     else:
         for f in ("menu", "captions", "lists", "picks", "choices"):
             shutil.copyfile(ROOT / (f + ".json"), folder / (f + ".json"))
+        shutil.copyfile(ROOT / "edit-picks.json", folder / "edit-picks.json")
+        q64_edit.count(folder, load(ROOT / "edit.json")["data"])
+        same(folder, "edit")
     summary = q64_score.summarize(folder)
+    q64_failures.diagnostics(folder)
     save(folder / "ledger.json", q64_ledger.benchmark())
     save(folder / "recount.json", recount(folder))
-    same(folder, "results", "ledger", "recount")
+    same(folder, "results", "ledger", "recount", "diagnostics")
     return {
         "numerical": bool(kit),
         "passed_replay": True,
