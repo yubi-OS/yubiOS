@@ -74,9 +74,14 @@ def blocks():
                         rng.choice(ITEMS),
                         rng.choice(NUMBERS),
                     )
-                    f = dict(
-                        actor=a, recipient=b, verb=v, item=t, count=c, negative=False
-                    )
+                    f = {
+                        "actor": a,
+                        "recipient": b,
+                        "verb": v,
+                        "item": t,
+                        "count": c,
+                        "negative": False,
+                    }
                     sig = signature(f)
                     if sig not in seen and sig[:-1] not in local:
                         break
@@ -93,14 +98,14 @@ def blocks():
                 plan = f"No more than one {rel} was planned on {when}."
                 sid = f"{wave}-{p}-{j}"
                 queries.append(
-                    dict(
-                        scenario=sid,
-                        family=family,
-                        rule=actual if licensed else plan,
-                        actual=actual,
-                        plan=plan,
-                        claims=[sentence(x, when) for x in (f, switch(f))],
-                    )
+                    {
+                        "scenario": sid,
+                        "family": family,
+                        "rule": actual if licensed else plan,
+                        "actual": actual,
+                        "plan": plan,
+                        "claims": [sentence(x, when) for x in (f, switch(f))],
+                    }
                 )
                 first = rng.choice([True, False])
                 for i in (0, 1):
@@ -117,24 +122,27 @@ def blocks():
                     speaker = rng.choice(["actor", "recipient"])
                     outgoing = (speaker == "actor") ^ (rng.random() < 0.2)
                     pool.append(
-                        dict(
-                            text=text,
-                            gold=g,
-                            scenario=sid,
-                            family=family,
-                            time=stamp(
+                        {
+                            "text": text,
+                            "gold": g,
+                            "scenario": sid,
+                            "family": family,
+                            "time": stamp(
                                 (day, "early" if early else "late", office.lower())
                             )
                             if office
                             else "",
-                            cue=note(g[speaker], "outgoing" if outgoing else "incoming")
+                            "cue": note(
+                                g[speaker], "outgoing" if outgoing else "incoming"
+                            )
                             if office
                             else "",
-                            voice="passive" if passive else "active",
-                            order="recipient_first" if passive else "actor_first",
-                            unknown=CASES[family][-1] in ("ambiguous", "inconsistent"),
-                            event=sid + ("-0" if family == "copy" else f"-{i}"),
-                        )
+                            "voice": "passive" if passive else "active",
+                            "order": "recipient_first" if passive else "actor_first",
+                            "unknown": CASES[family][-1]
+                            in ("ambiguous", "inconsistent"),
+                            "event": sid + ("-0" if family == "copy" else f"-{i}"),
+                        }
                     )
             rng.shuffle(pool)
             rng.shuffle(queries)

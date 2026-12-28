@@ -1,0 +1,221 @@
+{
+  "designs": {
+    "crossed": {
+      "blocks": 8,
+      "checks": {
+        "all_queries_exact": 8,
+        "correct": 64,
+        "pairs": 120,
+        "pairs_correct": 120,
+        "queries": 64,
+        "replayed": 64
+      },
+      "joint": {
+        "all_attached": 8,
+        "count_forced": 8,
+        "exact": 8,
+        "extra": 0,
+        "missed": 0
+      },
+      "oracle_pairs": {
+        "all_attached": 0,
+        "count_forced": 0,
+        "exact": 0,
+        "extra": 48,
+        "missed": 0
+      },
+      "oracle_pairs_and_cap": {
+        "all_attached": 8,
+        "count_forced": 8,
+        "exact": 8,
+        "extra": 0,
+        "missed": 0
+      },
+      "pair_only_per_block": 10,
+      "reports": 6,
+      "slots": 4,
+      "truth_per_block": 4
+    },
+    "quad": {
+      "blocks": 8,
+      "checks": {
+        "all_queries_exact": 8,
+        "correct": 32,
+        "pairs": 48,
+        "pairs_correct": 48,
+        "queries": 32,
+        "replayed": 32
+      },
+      "joint": {
+        "all_attached": 8,
+        "count_forced": 8,
+        "exact": 8,
+        "extra": 0,
+        "missed": 0
+      },
+      "oracle_pairs": {
+        "all_attached": 0,
+        "count_forced": 0,
+        "exact": 0,
+        "extra": 48,
+        "missed": 0
+      },
+      "oracle_pairs_and_cap": {
+        "all_attached": 8,
+        "count_forced": 8,
+        "exact": 8,
+        "extra": 0,
+        "missed": 0
+      },
+      "pair_only_per_block": 10,
+      "reports": 4,
+      "slots": 2,
+      "truth_per_block": 4
+    },
+    "specified_control": {
+      "blocks": 8,
+      "checks": {
+        "all_queries_exact": 8,
+        "correct": 32,
+        "pairs": 48,
+        "pairs_correct": 48,
+        "queries": 32,
+        "replayed": 32
+      },
+      "joint": {
+        "all_attached": 8,
+        "count_forced": 8,
+        "exact": 8,
+        "extra": 0,
+        "missed": 0
+      },
+      "oracle_pairs": {
+        "all_attached": 8,
+        "count_forced": 8,
+        "exact": 8,
+        "extra": 0,
+        "missed": 0
+      },
+      "oracle_pairs_and_cap": {
+        "all_attached": 8,
+        "count_forced": 8,
+        "exact": 8,
+        "extra": 0,
+        "missed": 0
+      },
+      "pair_only_per_block": 1,
+      "reports": 4,
+      "slots": 2,
+      "truth_per_block": 1
+    },
+    "triad": {
+      "blocks": 8,
+      "checks": {
+        "all_queries_exact": 8,
+        "correct": 32,
+        "pairs": 24,
+        "pairs_correct": 24,
+        "queries": 32,
+        "replayed": 32
+      },
+      "joint": {
+        "all_attached": 8,
+        "count_forced": 8,
+        "exact": 8,
+        "extra": 0,
+        "missed": 0
+      },
+      "oracle_pairs": {
+        "all_attached": 0,
+        "count_forced": 0,
+        "exact": 0,
+        "extra": 8,
+        "missed": 0
+      },
+      "oracle_pairs_and_cap": {
+        "all_attached": 8,
+        "count_forced": 8,
+        "exact": 8,
+        "extra": 0,
+        "missed": 0
+      },
+      "pair_only_per_block": 3,
+      "reports": 3,
+      "slots": 2,
+      "truth_per_block": 2
+    },
+    "two_shifts_one": {
+      "blocks": 8,
+      "checks": {
+        "all_queries_exact": 8,
+        "correct": 64,
+        "pairs": 80,
+        "pairs_correct": 80,
+        "queries": 64,
+        "replayed": 64
+      },
+      "joint": {
+        "all_attached": 8,
+        "count_forced": 8,
+        "exact": 8,
+        "extra": 0,
+        "missed": 0
+      },
+      "oracle_pairs": {
+        "all_attached": 0,
+        "count_forced": 0,
+        "exact": 0,
+        "extra": 8,
+        "missed": 0
+      },
+      "oracle_pairs_and_cap": {
+        "all_attached": 8,
+        "count_forced": 8,
+        "exact": 8,
+        "extra": 0,
+        "missed": 0
+      },
+      "pair_only_per_block": 5,
+      "reports": 5,
+      "slots": 4,
+      "truth_per_block": 4
+    },
+    "two_shifts_two": {
+      "blocks": 8,
+      "checks": {
+        "all_queries_exact": 8,
+        "correct": 64,
+        "pairs": 120,
+        "pairs_correct": 120,
+        "queries": 64,
+        "replayed": 64
+      },
+      "joint": {
+        "all_attached": 8,
+        "count_forced": 8,
+        "exact": 8,
+        "extra": 0,
+        "missed": 0
+      },
+      "oracle_pairs": {
+        "all_attached": 0,
+        "count_forced": 0,
+        "exact": 0,
+        "extra": 80,
+        "missed": 0
+      },
+      "oracle_pairs_and_cap": {
+        "all_attached": 8,
+        "count_forced": 8,
+        "exact": 8,
+        "extra": 0,
+        "missed": 0
+      },
+      "pair_only_per_block": 26,
+      "reports": 6,
+      "slots": 4,
+      "truth_per_block": 16
+    }
+  },
+  "inputs_sha256": "f8e2650c0adc68f3229e34847d78bee7252b06edfaa7424c5ada7a9a0da6d0e3"
+}

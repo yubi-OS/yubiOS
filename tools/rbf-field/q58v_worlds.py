@@ -202,3 +202,182 @@ def digest(obj):
 
 def expected(row):
     return reference(row["facts"], row["limits"], row["targets"])
+
+
+def record(counts, gold, call):
+    counts["n"] += 1
+    counts["right"] += int(gold == call)
+    counts["defer"] += int(call == "defer")
+    counts["wrong"] += int(call != "defer" and call != gold)
+
+
+def query_score(counts, gold, call):
+    record(counts, gold, call)
+    possible = gold in ("unknown", "supported")
+    counts["possible"] += int(possible)
+    counts["false_exclusion"] += int(
+        possible and call in ("contradicted", "inconsistent")
+    )
+
+
+def completeness(row, queries, out):
+    """Compare to the complete bundle only. Missing rows change the visible truth."""
+    from q58_runtime import SourceIndex
+
+    rows = row["lines"]
+    index = SourceIndex(rows)
+    reverse = [
+        i for i, f in zip(row["positions"], row["facts"], strict=True) if f.direction
+    ]
+    clipped = rows.copy()
+    p = reverse[0]
+    clipped[p] = clipped[p].replace(f" {17 + row['block']} ", " some ")
+    variants = {
+        "omit_bound": [
+            line
+            for line in rows
+            if not (line.startswith("Fewer") and " occurred " in line)
+        ],
+        "omit_one_reverse": [line for i, line in enumerate(rows) if i != p],
+        "redact_count": clipped,
+        "omit_both_reverse": [line for i, line in enumerate(rows) if i not in reverse],
+    }
+    for label, lines in variants.items():
+        partial = SourceIndex(lines)
+        for q in queries:
+            out[label][partial.answer(q)["prediction"]] += 1
+    for q in queries:
+        out["missing_citation"][
+            index.answer(q, available=set(range(len(rows))) - {p})["prediction"]
+        ] += 1
+
+
+def score():
+    from q58_runtime import SourceIndex, relation
+
+    cases = list(panel())
+    gold = [expected(row) for row in cases]
+    hashes = {
+        "panel": digest(cases),
+        "reference": digest([[a, sorted(b.items()), c] for a, b, c in gold]),
+    }
+    if hashes != {
+        "panel": "ec555734bf76b1840ba9a764686f448ad55f9e0058caf52b3f945a0a54ce37e4",
+        "reference": "25ea119cc60802a67e87f7ab15df750d3c7a894bb900f590a500b6685836a5e3",
+    }:
+        raise ValueError("Input or reference drifted")
+    policies = {
+        "default": {},
+        "free": {"policy": "free"},
+        "global": {"policy": "global"},
+        "force_north": {"policy": "force_north"},
+        "budget_1": {"budget": 1},
+    }
+    calls, pairs, by_mask, incomplete = [defaultdict(Counter) for _ in range(4)]
+    confusion, pair_confusion, shifts, transitions = [Counter() for _ in range(4)]
+    for (before, baseline, _), (after, alternate, _) in zip(
+        gold[::2], gold[1::2], strict=True
+    ):
+        for a, b in zip(before, after, strict=True):
+            shifts[f"{a} to {b}"] += 1
+        for pair, b in alternate.items():
+            transitions[f"{baseline[pair]} to {b}"] += 1
+    details = []
+    replayed = 0
+    for row, (labels, truth, unit) in zip(cases, gold, strict=True):
+        idx = SourceIndex(row["lines"])
+        facts = row["facts"]
+        mask = "masked" if row["mask"] else "intact"
+        if not row["mask"] and row["scenario"] == "collision":
+            completeness(row, row["queries"], incomplete)
+        options = dict(policies)
+        if math.prod(len(f.slots()) for f in facts) > 256:
+            options["budget_1024"] = {"budget": 1024}
+        trace = {}
+        for key, kwargs in options.items():
+            answers = [idx.answer(q, **kwargs) for q in row["queries"]]
+            predictions = [answer["prediction"] for answer in answers]
+            trace[key] = predictions
+            for label, call in zip(labels, predictions, strict=True):
+                query_score(calls[key], label, call)
+                if key == "default":
+                    query_score(by_mask[mask + "_queries"], label, call)
+                    confusion[f"{label} to {call}"] += 1
+            if key not in ("default", "budget_1024"):
+                continue
+            if key == "default":
+                for q, answer in zip(row["queries"], answers, strict=True):
+                    if answer["prediction"] == "defer":
+                        continue
+                    if answer["records"] != row["positions"] or not idx.replay(
+                        q, answer
+                    ):
+                        raise AssertionError(
+                            ("retrieval or replay", row["block"], row["scenario"])
+                        )
+                    replayed += 1
+            result = answers[0]
+            trace[key + "_pairs"] = []
+            for (i, j), label in truth.items():
+                call = relation(result, i, j)
+                trace[key + "_pairs"].append(call)
+                record(pairs[key], label, call)
+                if key == "default":
+                    record(by_mask[mask + "_pairs"], label, call)
+                    pair_confusion[f"{label} to {call}"] += 1
+                    if row["mask"] and call != "defer" and label != "inconsistent":
+                        # Exploratory control. Leave the bound in place but show
+                        # only the two mentions to isolate contextual evidence.
+                        restricted = reference([facts[i], facts[j]], row["limits"], [])[
+                            1
+                        ][0, 1]
+                        record(pairs["masked_pair_in_isolation"], label, restricted)
+                        pairs["isolation_changes"][f"{restricted} to {label}"] += 1
+            if key == "default" and row["scenario"] == "bridge" and row["mask"]:
+                # Examine *all* feasible bindings in the measured certificate.
+                k = next(i for i, f in enumerate(facts) if f.hide)
+                spans = [s for s in result["spans"] if s["kind"] == "fact"]
+                alternatives = set()
+                for trial in result["certificate"]["trials"]:
+                    if trial["result"] == "inconsistent":
+                        continue
+                    keys = [
+                        s["keys"][j]
+                        for s, j in zip(spans, trial["key_indices"], strict=True)
+                    ]
+                    matches = tuple(
+                        i for i, v in enumerate(keys) if i != k and v == keys[k]
+                    )
+                    alternatives.add(matches)
+                record(
+                    pairs["bridge_exactly_one_of_two"],
+                    {(i,) for i in range(3) if i != k},
+                    alternatives,
+                )
+        details.append(trace)
+    return {
+        "hashes": dict(hashes, predictions=digest(details)),
+        "bundles": len(cases),
+        "families": len(list(scenarios())),
+        "blocks": 24,
+        "query_scores": calls,
+        "pair_scores": pairs,
+        "mask_scores": by_mask,
+        "query_matrix": confusion,
+        "pair_matrix": pair_confusion,
+        "query_changes_after_mask": shifts,
+        "pair_changes_after_mask": transitions,
+        "unit_pairs_resolved_under_integer_assumption": sum(row[2] for row in gold),
+        "complete_conflict_interventions": incomplete,
+        "replayed_default_queries": replayed,
+    }
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    results = score()
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(results, indent=2, sort_keys=True) + "\n")
+    print(results["query_scores"]["default"], results["pair_scores"]["default"])
