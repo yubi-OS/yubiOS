@@ -1,5 +1,7 @@
-# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q62
+# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q63
 If GitHub fails to render the math, **[open the full equation PDF](SSM-Tectonic-recheck.pdf)**.\
+[Q63 · Predicate coverage and grammatical order](#q63) · [Dataflow](DATAFLOW.md#q63) · [Replay](q63/README.md)
+
 [Q62 · Competing predicates and event identity](#q62) · [Dataflow](DATAFLOW.md#q62) · [Replay](q62/README.md)
 
 [Q61 · Event boundaries and assertion scope](#q61) · [Dataflow](DATAFLOW.md#q61) · [Replay](q61/README.md)
@@ -4920,3 +4922,84 @@ Across both positions the 269 errors split into 185 unavailable answers and 84 s
 The joint model learned the scope of 1,168 of 1,184 mentions but identified only 128 of 512 relations. The [local alternative](../../../tools/rbf-field/q62_identity.py) masks both mentions and retains cues modifying event nouns. It fits three one-hot relation targets with ridge 0.25. Absent cues, explicit uncertainty or recognized negations of identity force deferral. The cue vocabulary and examples were extended after the primary results.
 
 On the [fresh link test](q62/identity.json) the local model correctly resolved 14 of 32 determinate relations and deferred on the rest. It also deferred on all 16 unresolved cases. Thus 30/48 correct includes 16 appropriate deferrals. The joint reader got 27/48 correct. Only five of 16 local triplets and three joint triplets were entirely correct. This evidence supports carrying alternatives forward and retaining source provenance.
+
+<a id="q63"></a>
+
+## Q63 · Predicate coverage, order and the evidence for a link
+
+[Dataflow](DATAFLOW.md#q63) · [Protocol](q63/PLAN.md) · [Readouts](../../../tools/rbf-field/q63_predicate.py) · [Numerical replay](q63/README.md)
+
+### How much can expanding a list recover?
+
+The original list $`K_{13}`$ covers two verbs, both orders and both signs, with five redundant surface forms. The [expanded list](q63/lists.json) keeps that prefix and adds sixteen candidates. With six verbs it covers $`6\cdot2\cdot2=24`$ distinct frames and 29 strings. Both lists condition on the same unordered participants, object and count. Complete coverage is possible here because these fields were correct on all test inputs. An error in any of them still places the answer outside both lists.
+
+Let $`C_w`$ be availability and $`H_w`$ a complete hit at width $`w`$. Each indicator refers to one observation. Since $`H_{13}\le C_{13}\le C_{29}`$, the change in hits has three disjoint contributions.
+
+```math
+H_{29}-H_{13}
+=(1-C_{13})H_{29}
++C_{13}(1-H_{13})H_{29}
+-H_{13}(1-H_{29}).
+```
+
+For the widened Q62b control, the focus sums were $`121+0-43=78`$ and the interruption sums were $`199+0-49=150`$. Every repair came from a previously absent target. The fraction of newly available answers recovered was $`320/482`$, about 66.4%. Those repairs do not establish improved ranking on the common candidates.
+
+### Estimating and penalizing a proposed verb
+
+Reuse the Q62 reference matrix $`Z`$ of centered unit embeddings and its six assertion scores $`y_b`$. In a second target matrix $`P`$, use the proposal's one-hot verb or a zero row for a clean reference. The 5,376 training rows contain 3,584 proposals. With the row mean $`\bar p`$ expressed as a column and test row $`z^\top`$, the [proposal readout](q63/fit.json) is
+
+```math
+W_P=(Z^\top Z+0.05I)^{-1}Z^\top(P-\mathbf{1}\bar p^\top),
+\qquad
+h=W_P^\top z+\bar p.
+```
+
+A single embedding supplies both readouts. They can share errors. Neither is a calibrated probability. For each verb $`b`$, let $`M_b`$ be the maximum cosine across all available captions for that verb. Let $`D_b`$ be the corresponding maximum across the four canonical renderings in the original voice, one per combination of participant order and polarity. For a detected proposal compare
+
+```math
+S_b^{62\mathrm{b}}=M_b+0.045y_b,\qquad
+S_b^{63}=D_b+0.060y_b-0.030h_b.
+```
+
+The wide Q62b control estimates its role and polarity anchor over all 29 candidates. Q63 anchors on the first thirteen and preserves the anchor if the Q62b gate is closed. The near-match rule takes precedence over both gates at cosine 0.9995 or above anywhere in the supplied list. Restrict the final choices to the anchor order and polarity, breaking verb-score ties by individual cosine then earlier caption. The wide implementation reproduced the frozen Q62b choice at width thirteen for every test observation.
+
+The proposal verb differs from the asserted verb by design. Thus the verb error probability splits into the probability of selecting the proposal and the probability of selecting any third verb. Removing only the subtraction term gives an equal-width control. Restoring it produced these [counts](q63/diagnostics.json) on 2,048 competing observations.
+
+| Q63 at width 29 | Correct verb | Proposed verb | Third verb | Complete fact |
+|---|---:|---:|---:|---:|
+| Without subtraction | 1,700 | 169 | 179 | 1,615 |
+| With subtraction | 1,545 | 93 | 410 | 1,472 |
+
+Avoiding 76 proposal selections coincided with 231 additional third-verb choices. A lower proposal error rate alone is an inadequate objective.
+
+### Paired inference and grammatical sensitivity
+
+Use Q62's block procedure on 16 participant pairs, each contributing 64 competitive views per panel. The [independent recount](q63/recount.json) uses integer counts of signed block sums. The [primary analysis](q63/results.json) additionally draws 20,000 block bootstrap samples. The rows below give paired differences in complete facts, in percentage points. The width contrast is diagnostic.
+
+| Comparison | Panel | Difference | 95% block interval | Two-sided tail |
+|---|---|---:|---:|---:|
+| Q62b minus Q56, 13 | Focus | +11.33 | [2.44, 20.61] | 0.03534 |
+| Q62b minus refit, 13 | Focus | +11.23 | [2.93, 20.12] | 0.02710 |
+| Q62b minus Q56, 13 | Interruption | +15.33 | [8.59, 22.46] | 0.00037 |
+| Q62b minus refit, 13 | Interruption | +13.57 | [7.03, 20.61] | 0.00073 |
+| Q62b, 29 minus 13 | Focus | +7.62 | [−1.86, 18.46] | 0.18628 |
+| Q62b, 29 minus 13 | Interruption | +14.65 | [1.66, 27.73] | 0.05566 |
+| Q63 minus Q62b, 29 | Focus | −7.71 | [−14.26, −1.95] | 0.02734 |
+| Q63 minus Q62b, 29 | Interruption | −8.01 | [−14.75, −2.25] | 0.01953 |
+
+The bootstrap and sign-flip procedures are different. A positive bootstrap lower limit can occur alongside a tail above 0.05. Both were required for gains. The initial replication also required no clean losses and a direction lower limit above −2 points against each baseline. It failed on focus. Q63 failed its own comparisons on both panels. The largest observed count does not authorize promotion.
+
+In the [passive diagnostic](q63/order-results.json), write a selected frame as $`(d,v,s,u)`$ for ordered participants, verb, polarity and payload. Subscripts 0 and 1 denote the original and reordered source. The retrospective cross $`(d_1,v_0,s_0,u_0)`$ always existed in the fixed wide list. Wide Q62b gained 35 correct directions but lost 12 correct verbs on the 256 competitive edits. The cross changed 105 full hits to 126, compared with 120 for the reordered reading alone. The test used both source views and selected a known problem construction after scoring. A single-vector reader would have to estimate this change from reference evidence.
+
+### Link evidence and abstention
+
+For each recognized relation cue form a binary row containing an intercept, the cue, the type of noun it modifies and their interaction. The [source model](../../../tools/rbf-field/q63_identity.py) adds an unresolved example for each event cue when it modifies a record. Let $`F`$ have 161 rows and 111 columns, and let $`Y`$ encode same, distinct or unknown.
+
+```math
+W=(F^\top F+0.25I)^{-1}F^\top Y,\qquad
+s=W^\top f.
+```
+
+Mask the two transfer mentions. Explicit uncertainty in the remaining text blocks a decision. Accept a known cue only if its best class is definite and its lead over the runner-up is at least 0.25. Require a nonempty unanimous set of such votes. Otherwise keep both partitions possible. This margin measures a score difference and does not give a probability of correctness.
+
+The [fresh challenge](q63/identity.json) yielded 18 correct definite calls in 48 determinate cases, 30 missed links and 24 correct deferrals on ambiguous evidence. Overall accuracy was $`(18+24)/72`$, resolution of determinate links was $`18/48`$, and accuracy conditional on making a definite call was $`18/18`$. Only seven of 24 triplets were entirely correct. Zero observed false calls in this small, grouped sample cannot justify automatic verification.

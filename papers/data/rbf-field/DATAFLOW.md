@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[Q63 · Predicate coverage and grammatical order](#q63) · [Math](MATH.md#q63) · [Replay](q63/README.md)
+
 [Q62 · Competing predicates and event identity](#q62) · [Math](MATH.md#q62) · [Replay](q62/README.md)
 
 [Q61 · Event boundaries and assertion scope](#q61) · [Math](MATH.md#q61) · [Replay](q61/README.md)
@@ -3340,3 +3342,64 @@ The [relation-only comparison](q62/identity.json) raised accuracy from 22/36 to 
 **Return path.** On the [1,347 distinct primary selections](q62/transport.json), both receivers retained 1,301 exact wordings. Q56 retained 1,344 frames and Q62 retained 1,343. Q62 preserved 738 of its 741 incorrect whole-report answers. Source-preserving packets remain necessary when exact wording matters.
 
 **Next test.** Hold the event and source wording fixed, vary only the evidence linking mentions, and estimate when explicit evidence justifies resolving identity. Pair direct denials with negated confirmation and qualified actions. Measure missed true assertions alongside false links. Replicate the selector comparison on independently phrased transfers and unfamiliar predicates before changing the default.
+
+<a id="q63"></a>
+
+## Q63 · Does wider verb coverage preserve the intended event?
+
+[Mathematics](MATH.md#q63) · [Frozen tests](q63/PLAN.md) · [Replay](q63/README.md)
+
+**The best observed selector was Q62b with all six verbs available.** It recovered 1,633 of 2,048 complete facts under competition. The original thirteen-caption Q62b recovered 1,405. Q63's explicit penalty for the proposed verb recovered 1,472. The Q62b replication passed only one panel, and the Q63 selector failed both. Retain Q56 as the default. The [SSM interface](../../../tools/rbf-field/ssm.py) exposes `q62b-wide` and `q63` for controlled comparisons.
+
+### S0–S4 · Hold the meaning fixed
+
+The [2,560 new reports](q63/panel.json) cover the 16 cross-half name pairs withheld from all Q62 vector training and tests. The [audit](q63/audit.json) found no exact source overlap in the checked earlier panels. Names, counts, objects and verbs were familiar. This tests unfamiliar English constructions inside an existing vocabulary.
+
+The focus panel uses an actor cleft, a fronted recipient, a passive with the agent before the recipient and an embedded dative. The interruption panel inserts attribution at four positions. Each of the same 16 pairs supplies four forms, both transfer signs and both directions per panel. Each transfer occurs alone and with both signs of a proposal before or after it. The two panels reuse people and situations. Treat the counts as descriptive across panels and keep all repeated views in their participant block for inference. The four forms within a block share two payloads. Comparisons between forms can reflect the payload too.
+
+Use full 1,024-coordinate Cloudflare BGE-M3 CLS observations. All 2,560 source and vector packets round-tripped byte for byte, all reached the event route and the SSM interface reproduced all 2,560 experimental Q63 choices. The vector reader sees one observation and the candidate vectors. It never receives the wording of the report, a reversed partner, the background label or the correct transfer.
+
+### S5–S11 · Separate availability from selection
+
+Keep all thirteen captions in order. Append the four remaining verbs in each direction and polarity. This gives 24 distinct six-field frames in 29 captions. The original voice supplies the canonical wording for each frame. All selectors at a given width see identical menus. Deduplication raised the number of distinct feedback embeddings from 2,157 to 2,655. The [lists](q63/lists.json) were locked before feedback, and the [decisions](q63/choices.json) before scoring.
+
+| Complete facts | Focus with proposal /1,024 | Interruption with proposal /1,024 | Focus alone /256 | Interruption alone /256 |
+|---|---:|---:|---:|---:|
+| Offered at 13 | 791 | 775 | 245 | 219 |
+| Q56 at 13 | 563 | 569 | 222 | 206 |
+| Matched Q56 at 13 | 564 | 587 | 219 | 212 |
+| Frozen Q62b at 13 | 679 | 726 | 218 | 216 |
+| Offered at 29 | 1,024 | 1,024 | 256 | 256 |
+| Q56 at 29 | 599 | 602 | 222 | 221 |
+| Matched Q56 at 29 | 601 | 614 | 219 | 227 |
+| Q62b at 29 | **757** | **876** | 218 | **231** |
+| Q63 without proposal penalty | 748 | 867 | 218 | 216 |
+| Full Q63 at 29 | 678 | 794 | 218 | 216 |
+
+**Replication.** Frozen Q62b beat both Q56 controls on competing facts at width thirteen in both panels. On focus it lost four clean hits versus Q56 and one versus its refit. The lower bound on direction relative to Q56 was −3.61 points, below the −2 margin. Interruption cleared the full comparison. An [independent implementation](../../../tools/rbf-field/q63_recount.py) reproduced the [integer counts and paired tails](q63/recount.json).
+
+**Availability.** All 482 missing competitive targets entered the larger lists. Q62b recovered 320 of them but displaced 92 previously correct answers. It recovered both members of a reversal pair in 341 and 413 of 512 pairs, up from 308 and 341. Changing only the proposal sign changed 36 and 38 wide Q62b frames. Moving the proposal changed 65 and 54. The [results](q63/results.json) include each form, position and selector.
+
+**Why the penalty failed.** With all other Q63 settings fixed, subtracting the proposed verb score reduced choices of that verb from 169 to 93. Choices of a third verb rose from 179 to 410. The penalty cost 143 complete facts. Widening the anchor alone restored 15 clean hits on interruption and changed no competing hit counts. On wide Q62b, 282 of the 415 competing errors were wrong only in the verb. The [error breakdown](q63/diagnostics.json) keeps overlapping direction, predicate and polarity mistakes separate.
+
+### Passive phrase order after the primary result
+
+On the focus passive, wide Q62b recovered direction on only 166 of 256 competing transfers. The [targeted edit](q63/ORDER.md) moved “to B” ahead of “by A” in 320 reports. It preserved the original menus, caption vectors, transfer facts and competing proposals. All edited packets round-tripped. Across the 256 competing cases direction rose to 201, with 37 repairs and two losses. Correct verbs fell from 157 to 145. Complete facts rose from 105 to 120. On the 64 clean controls complete facts rose from 33 to 42.
+
+In an exploratory combination, keeping the original verb and sign and taking just the reordered roles recovered 126 competitive facts with 23 repairs and two losses. This uses two readings and source access. It suggests a test of separate grammatical transformations for roles and predicates. It cannot serve as a single-vector accuracy estimate. See the [paired edit results](q63/order-results.json).
+
+### S12–S15 · Event identity, evidence and return
+
+An independent author held the two descriptions fixed in [24 triplets](../../../tools/rbf-field/q63_links.json). Each triplet included evidence of one event, evidence of two events and insufficient evidence. The [new reader](../../../tools/rbf-field/q63_identity.py) masks both descriptions and distinguishes cues about events from cues about records. It defers on explicit uncertainty, conflicting cues and inadequate support. Its grammar was developed on the earlier [16 triplets](q63/development.json). Those yielded 48/48 and cannot measure generalization.
+
+| Fresh source decisions | Correct definite /48 | Wrong definite on determinate cases | False resolutions /24 ambiguous | Correct including deferrals /72 | Whole triplets /24 |
+|---|---:|---:|---:|---:|---:|
+| Q62 joint | 7 | 5 | 6 | 25 | 0 |
+| Q62 local | 14 | 5 | 2 | 36 | 4 |
+| Q63 | 18 | 0 | 0 | 42 | 7 |
+
+Q63 passed the [source criterion](q63/identity.json) for further validation but deferred on 30 determinate links. Its broad uncertainty rule can block useful evidence even when only an incidental attribute is uncertain. No prediction authorizes merging or exclusion. In `events --scoped-q63`, ambiguous cases keep both partitions.
+
+The [integrated replay](q63/delivery.json) used 48 distinct mention inputs across 144 occurrences. It recovered 138 six-field frames and both frames in 66/72 reports. Requiring the correct identity as well left 37/72. The scope predictions varied within two triplets. These reports label identity, so the joint score cannot certify the writer's stance or truth. The return test decoded each of 521 distinct selected captions from its feedback embedding. It retained 515 exact wordings and 520 frames, including stable frames for all 654 incorrect Q63 decisions across clean and competing views.
+
+**Next test.** Freeze wide Q62b. Cross the same verbs and payloads with agent-first and recipient-first passives on new pairs. Compare separate role and predicate readings against a single reading, charge the second observation explicitly and require the gain to survive clean controls. For identity, vary uncertainty about the event independently of uncertainty about dates, records and witnesses.
