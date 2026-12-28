@@ -1,0 +1,1 @@
+{"journals":653,"mentions":3260,"unique":4840,"keys":"7906b89f425dde21f7a2fd5816682390d14a43274f6388b59387c3c71fb9dbab","split_sizes":{"train":1086,"primary":1686,"replica":1684,"prose":384},"seed":64031,"model":"@cf/baai/bge-m3","pooling":"cls","width":1024}
