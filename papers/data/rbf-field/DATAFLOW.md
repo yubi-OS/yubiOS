@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
+[Seven transfer tests · Direction and event identity](#transfer) · [Math](MATH.md#transfer) · [Replay](constants/transfer/README.md)
+
 [G1–G4 · Exclusion, phase and constrained growth](#constants) · [Math](MATH.md#constants) · [Replay](constants/README.md)
 
 [Q63 · Predicate coverage and grammatical order](#q63) · [Math](MATH.md#q63) · [Replay](q63/README.md)
@@ -3542,3 +3544,133 @@ The rank shift fit chose zero throughout. The source vocabulary saturated at 81 
 ### What to preserve in the workflow
 
 Keep each labeled set of allowed truth values with its grouping through readback. Use the exact path recurrence only when adjacent joins exhaust the permitted links. For directional selection, require the output to track the actor both when the roster changes and when it stays fixed. The next useful comparison would cross the same content with unseen grammar while independently balancing role, roster order, voice and alternative order. Score both reversal definitions and the exact missing edge before considering a default change.
+
+<a id="transfer"></a>
+
+## G1–G4 · Seven transfer tests of direction and event identity
+
+[Mathematics](MATH.md#transfer) · [Plan](constants/transfer/PLAN.md) · [Scoring rules](constants/transfer/SCORING.md) · [Replay](constants/transfer/README.md) · [Results](constants/transfer/results.json)
+
+**Keep the source record and its labeled alternatives.** In the controlled test the source reader recovered all 512 journals. With the same quantities and locations, substituting senders recovered from re-embedded receipts gave only 140 exact tables. Another 132 had the right singular values but the wrong labeled answers. The separately authored challenge exposed a second failure, where the source reader itself reversed recipients and senders. The learned phase reader missed the comparative screen. Q56 and the existing evidence requirements stay in force.
+
+These seven follow-ups close the specified measurements under the frozen design. They run alongside Q63 through `ssm.py transfer`. They do not introduce a new numbered question or change the operational reader.
+
+### G1.5 · Which reports can describe the same shipment?
+
+A shipment has one sender, one exact number of crates and one station. Each report can mention several possible stations. Different occurrences can share all their attributes. The goal is to recover **every allowed grouping**, with the sender and possible stations of the first shipment conditional on that grouping. No unique underlying history is assumed.
+
+The test uses two registered people, four registered stations and a known verb per journal. The 128 training journals contain 640 reports. Each of two disjoint held-out panels crosses eight new verbs with eight structures, two styles and a reversal of both participants. Five lines per journal give 1,280 mentions or 640 matched pairs per panel. Twelve grammatical frames include reduced passives, relatives and recipient-first wordings. The separate challenge supplies 60 reports in 13 individually written journals. All 29 evaluation verbs are outside this fit, with reference keys supplied. A journal repeats reports by design. Treating mentions as independent would overstate precision.
+
+| Held-out set | Correct senders | All senders right | Exact groupings from pairs | Exact groupings from whole groups | Exact labeled tables | Lost / extra labeled cells |
+|---|---:|---:|---:|---:|---:|---:|
+| Primary | 1,280/1,280 | 256/256 | 224/256 | 256/256 | 256/256 | 0 / 0 |
+| Replica | 1,280/1,280 | 256/256 | 224/256 | 256/256 | 256/256 | 0 / 0 |
+| Authored | 53/60 | 6/13 | 5/13 | 7/13 | 7/13 | 39 / 13 |
+
+In the [example](constants/transfer/example.json) three reports allow Fenwick or Colby, Colby or Aldermoor, and Fenwick or Aldermoor. Every pair can share a site. No station satisfies all three. Even supplying **correct** pair compatibility admitted one extra partition in 32 journals per controlled panel and three authored journals. The whole-group model made 0/13,312 subset errors on controlled reports and 21/263 on authored reports. Its features explicitly include the empty common intersection.
+
+An independent implementation assigned sites first and enumerated ways to merge records second. It reproduced the source counts above. All seven authored sender errors involved a recipient preceding a passive predicate with a later by-agent. For example, the model reversed the statement “At Winslow, Lark took delivery of two crates delivered by Xander.” The isolated non-focal shipment left the focal table intact. That explains how seven journals could have exact tables while only six got all senders right. Re-reading standardized text kept every source decision, including the seven mistakes. Correct sender inputs to the same renderer recovered all 60 in the diagnostic control.
+
+### G2.5 · Does a preserved spectrum mean a preserved answer?
+
+All eight controlled structures had exact source tables under both wordings. These include chains, cycles, hubs, triangles, complete, mixed, sparse and bridged configurations. The reference matrices have 15 or 52 possible partition rows and eight sender-site columns. None of the 525 held-out matrices had a singular value within 1e-9 of the golden ratio. Direction and grouping can be evaluated independently of a golden mode.
+
+The next comparison fixes the locations and quantities extracted from each line and changes only the sender to the vector receiver's answer after emitting the learned hard decision. It measures sender damage with the other fields supplied. It cannot measure blind recovery of those fields.
+
+| Set | Same grouping set | Same singular values | Same labeled table | Same spectrum, wrong table | Lost / extra cells |
+|---|---:|---:|---:|---:|---:|
+| Primary, 256 | 122 | 128 | 76 | 52 | 1,590 / 2,022 |
+| Replica, 256 | 144 | 144 | 64 | 80 | 2,118 / 2,646 |
+| Authored, 13 | 5 | 5 | 4 | 1 | 62 / 56 |
+
+The catalogued result below answers a different question. Exact reconstruction from signed modes with their bases retained is possible even when the unordered spectrum alone cannot identify a sender.
+
+### G3.2 · Signed modes across all historical streams
+
+`ssm_catalogue.run()` replays verified sources before decomposing their incidence tables. Q58 rows retain each proposed binding, including trials that admitted neither truth value. Q59 rows retain feasible event partitions, so inconsistent inputs produce empty tables. Columns stay ordered false, true. The replay records a digest over each stream of identifiers, row labels and truth masks. Equal numeric tables can share a factorization while every query still counts. Use `inspect_matrix(m)` for other small binary rectangles, including repeated rows and empty tables.
+
+| Source | Tables | Labelled rows | Edges | No edges | Full radius φ | Extra edges at finite penalty |
+|---|---:|---:|---:|---:|---:|---:|
+| Q58 challenge, two waves | 4,696 | 7,562 | 8,318 | 512 | 434 | 6,806 |
+| Q58 and Q58v pools | 1,856 | 3,248 | 3,364 | 232 | 0 | 3,132 |
+| Q58v worlds and partitions | 1,920 | 65,648 | 69,944 | 192 | 0 | 61,352 |
+| Q59 pilot | 11,664 | 22,956 | 34,740 | 1,152 | 288 | 11,172 |
+| Q59 journal | 6,192 | 16,376 | 23,004 | 1,444 | 72 | 9,748 |
+| Q59 extended | 10,000 | 13,100 | 18,260 | 3,268 | 388 | 7,940 |
+| Total | 36,328 | 128,890 | 157,630 | 6,800 | 1,182 | 100,150 |
+
+The 36,328 source cases had **331 distinct ordered numeric supports** before adding the separate rule and small-mask controls. All 36,328 tables round-tripped with signed modes, retained labels and multiplicities. Replacing eigenvalues by absolute values erased all 157,630 cross-links. Giving excluded pairs weight exp(−2) instead of zero admitted 100,150 extra links under positive support. A known midpoint still separated the two weights perfectly. Uniform weights matched just 15,692 tables, counting 5,864 empty tables. Preserve hard support for feasibility. These are structural replays, including repeated queries and decks, without any claim of improved semantic inference.
+
+### G3.3 · What downstream decisions change when a rule weakens?
+
+All penalties see the same field logits, candidate states and possible emitted receipts. Each state chooses a partition, one sender per event and a site for the first event. The learned penalty counts rejected groups, incompatible first-event sites and disagreement with predicted senders. Zero applies only the joint prior and vector likelihood. The group-only control leaves individual sender decisions free. The reference control uses correct constraints only for evaluation.
+
+| Learned penalty | Correct senders, primary / replica / authored | Mean impossible mass, % in the same order | Correct after vector return | Exact tables after reading the emitted text |
+|---|---:|---:|---:|---:|
+| 0 | 641 / 620 / 35 | 98.57 / 98.41 / 97.43 | 647 / 660 / 30 | 56 / 54 / 5 |
+| 1 | 982 / 903 / 37 | 92.34 / 92.52 / 92.57 | 697 / 623 / 33 | 134 / 118 / 6 |
+| 2 | 1,217 / 1,115 / 46 | 71.98 / 73.88 / 82.98 | 723 / 582 / 32 | 211 / 197 / 6 |
+| 4 | 1,269 / 1,196 / 51 | 22.12 / 28.15 / 64.33 | 732 / 578 / 33 | 250 / 228 / 6 |
+| 8 | 1,280 / 1,276 / 53 | 0.66 / 6.18 / 54.13 | 732 / 578 / 34 | 256 / 253 / 7 |
+| Hard | 1,280 / 1,280 / 53 | 0 / 0 / 53.85 | 732 / 578 / 34 | 256 / 256 / 7 |
+
+At any finite penalty every candidate remains logically possible. This admits 102,960, 102,628 and 3,828 additional labeled cells, respectively. The readback table measures the **new interpretation of selected wording**. That is why a finite penalty can give exact readback without proving the original alternatives impossible. The hard group-only control achieved just 655, 647 and 34 correct senders. The hard learned arm fixes every sender by construction. On seven authored journals this removed **all** assignments with the full correct sender vector. The verified-reference diagnostic sets the senders correctly by definition, yet the vector receiver recovered only 732, 578 and 35. A learned exclusion has no authority to close a ledger.
+
+### G3.5 · Where does direction change?
+
+The same frozen field head observes the signed contrasts at each stage. Each column counts sender decisions on the same reports. S0 and S14 measure trigrams. A spelling score never enters the vector model. S1–S12 use one vector and its reference bank. S13 introduces the separate source reader. S14 renders the chosen passive text. S15 uses that wording's own Cloudflare BGE-M3 CLS embedding and reruns the vector path with no source annotations.
+
+| Stage | Measurement | Primary / 1,280 | Replica / 1,280 | Authored / 60 |
+|---|---|---:|---:|---:|
+| S0 | Original text overlap | 1,069 | 1,002 | 45 |
+| S1 | Native cosine with fixed field observer | 725 | 875 | 41 |
+| S2 | Centered reference frame | 749 | 875 | 39 |
+| S3 | Continuous coordinates plus prefix | 766 | 843 | 31 |
+| S4 | Möbius dilation | 763 | 850 | 31 |
+| S5 | Two-component chart and sphere | 721 | 763 | 23 |
+| S6 | Gated curve | 744 | 756 | 25 |
+| S7 | Bit edit with residual | 719 | 760 | 26 |
+| S8 | Remove permutation mean | 719 | 760 | 26 |
+| S9 | Signed Walsh reconstruction | 719 | 760 | 26 |
+| S10 | Soft occupancy | 698 | 771 | 35 |
+| S11 | Updated field | 653 | 666 | 34 |
+| S12 | Same field readout used for the decision | 653 | 666 | 34 |
+| S13 | Hard source evidence | 1,280 | 1,280 | 53 |
+| S14 | Receipt text overlap | 1,246 | 1,280 | 53 |
+| S15 | Re-embedded receipt, field reader | 732 | 578 | 34 |
+
+The largest controlled decline after source selection came at the receiver. On the replica the field update alone lost 214 correct readings and repaired 109, while mean response magnitude rose from 1.59 to 2.46. In 278 of the 323 switches the magnitude held or increased. Removing nonconstant Walsh signs before the field reduced complete reversal pairs to 2 and 1. Keeping those signs avoided that collapse but still left a strong tendency to choose one participant.
+
+**Additional receiver diagnostic.** Feed both possible passive receipts through the same receiver for every mention. It chose the same sender twice on 1,088/1,280 primary, 1,100/1,280 replica and 41/60 authored inputs. It got both directions right on 188, 28 and 11, and both wrong on 4, 152 and 8. Repeated inputs count with their report multiplicity. On selected authored receipts the vector receiver corrected two errors and introduced 21. A stable copy of a decision and correct role recovery remain separate outcomes.
+
+### G3.6 · Does the learned phase reader generalize?
+
+| Reader | Primary hits / complete pairs | Replica hits / complete pairs | Authored hits |
+|---|---:|---:|---:|
+| Native Gibbs | 657 / 22 | 726 / 96 | 37 |
+| Native linear | 667 / 27 | 840 / 204 | 34 |
+| Native learned rotation | 707 / 67 | 816 / 197 | 37 |
+| Field magnitude | 639 / 31 | 650 / 51 | 37 |
+| Field signed linear | 695 / 81 | 719 / 95 | 41 |
+| Field real gate | 733 / 123 | 694 / 78 | 33 |
+| Field learned rotation | 653 / 45 | 666 / 56 | 34 |
+| Same rotation expanded in real coordinates | 653 / 45 | 666 / 56 | 34 |
+
+The comparison was locked before scoring. Each panel has 640 reversal pairs. Against the field linear control, learned rotation lost 36 and 39 pairs. The 95% paired intervals in counts were [−83, −2] and [−108, 23]. Against Gibbs it gained 23 and lost 40, with intervals [−13, 65] and [−142, 64]. It lost individual hits against the linear control in both grammar sets on each panel and all eight graph categories on each panel. The two native fits and the common intermediate observer at S1 use different weights. None of the comparisons establishes a new default.
+
+### G4.7 · What changed on archived sources?
+
+Every labeled graph on five vertices was checked against independent enumeration at inverse temperatures 0, 1 and 4. Across 3,072 graph checks and ten path comparisons, the maximum absolute discrepancy in log partition functions or marginal probabilities was below 7.2 × 10⁻¹⁵. The optimum agreed with exact Q57 on all five-vertex checks. Closing the weighted nine-vertex demonstration into a cycle yielded 76 groupings, optimum 8 versus Q57 fallback 7. A complete ten-node graph yielded 115,975 groupings.
+
+**Archived Q57 text.** Regenerate both controlled waves under their original corpus digest. In each shuffled pool group reports by the two visible names, retaining hidden cases and disputes in inference. Fit pairwise logistic rewards on reference pools only from token-set Jaccard similarity and exact text equality. A second fit adds one feature for equal nonempty shift and office strings. The stress intervention forces all available clocks equal without refitting. All within-dyad pairs are observed. The existing Q57 scoring exclusions leave 480 scorable reports per wave. Each wave has 200 true links. Negative pairs across different dyads contribute nothing to the following within-dyad denominators.
+
+| Controlled wave | Reports per dyad | Scored pairs | Words Brier, local → joint | With clock | Common clock |
+|---|---:|---:|---:|---:|---:|
+| Test | 3–5 | 633 | .16958 → .17972 | .00813 → .00821 | .54661 → .67503 |
+| Replica | 7–9 | 1,269 | .10264 → .10109 | .01435 → .01681 | .61059 → .84195 |
+
+The most likely words-only grouping recovered 86 and 76 links with 31 and 29 false joins. Adding the true archive clocks recovered every link with 5 and 24 false joins. Giving every available report the same stamp induced 433 and 1,069 false joins. Exact optimization and Q57 agreed on all these archived groupings. Marginalizing over partitions helped words-only probability error on the replica alone. Shared misleading evidence can dominate a coherent grouping. This retrospective source diagnostic uses controlled report text and optional timestamps, separate from the archived vector reader.
+
+### Workflow decision
+
+Use whole-group checks when reports have alternative locations. Preserve the source and labels when transferring a judgment. Neither a stronger field response nor a matching spectrum can validate the sender. Keep the seven results as a research comparison. The approval criterion for a reader change failed, and the prose challenge remains small and restricted to registered affirmative shipments.

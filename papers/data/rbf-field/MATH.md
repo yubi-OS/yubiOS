@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q63
 If GitHub fails to render the math, **[open the full equation PDF](SSM-Tectonic-recheck.pdf)**.\
+[Seven transfer tests · Direction and event identity](#transfer) · [Dataflow](DATAFLOW.md#transfer) · [Replay](constants/transfer/README.md)
+
 [G1–G4 · Exclusion, phase and constrained growth](#constants) · [Dataflow](DATAFLOW.md#constants) · [Replay](constants/README.md)
 
 [Q63 · Predicate coverage and grammatical order](#q63) · [Dataflow](DATAFLOW.md#q63) · [Replay](q63/README.md)
@@ -5341,3 +5343,197 @@ With $`k=5`$ and the context marginal as noise, the shift alone matches the targ
 The [graph spectrum reference](https://aeb.win.tue.nl/2WF02/spectra.pdf#page=19), [Fibonacci matrix](https://mathworld.wolfram.com/FibonacciQ-Matrix.html) and [Binet formula](https://mathworld.wolfram.com/BinetsFormula.html) give the background identities. The source enumeration, margin symmetry tests and measurements above concern the specified SSM experiments.
 
 The finite intervention uses concepts from [Balduzzi and Tononi](https://doi.org/10.1371/journal.pcbi.1000091) and [Albantakis and colleagues](https://doi.org/10.1371/journal.pcbi.1011465). The lexical controls use [Levy and Goldberg](https://papers.nips.cc/paper_files/paper/2014/file/b78666971ceae55a8e87efb7cbfd9ad4-Paper.pdf) and the [GELU definition](https://arxiv.org/abs/1606.08415). Exponents fitted on templates describe the observed inventory. They do not establish a universal language law, an internal mechanism of the encoder or a semantic decision threshold.
+
+<a id="transfer"></a>
+
+## G1–G4 · Seven transfer tests of direction and event identity
+
+[Stage counts](DATAFLOW.md#transfer) · [Design](constants/transfer/PLAN.md) · [Numerical replay](constants/transfer/README.md)
+
+### G1.5 and G2.5 · Which identities and answers survive?
+
+For report $`i`$ let $`a_i`$ be the sender slot, $`q_i`$ the quantity and $`L_i`$ its nonempty set of possible stations. Number the blocks of a partition $`\pi`$ in order of first appearance. Under the single-station shipment assumption, one occurrence can explain block $`G`$ exactly when
+
+```math
+h(G)=\mathbf{1}_{|\{a_i:i\in G\}|=1}
+\,\mathbf{1}_{|\{q_i:i\in G\}|=1}
+\,\mathbf{1}_{\bigcap_{i\in G}L_i\ne\varnothing}.
+```
+
+Let $`G_0(\pi)`$ contain report zero. Use the same row order for every partition of the reports and the same column order for the two people crossed with four stations. An impossible grouping retains a zero row. The reference incidence and a conditional query are
+
+```math
+\begin{gathered}
+M_{\pi,(a,s)}=\left(\prod_{G\in\pi}h(G)\right)
+\mathbf{1}_{a=a_0}\,\mathbf{1}_{s\in\bigcap_{i\in G_0(\pi)} L_i},\\
+J(\pi)=\{(a,s):M_{\pi,(a,s)}=1\}.
+\end{gathered}
+```
+
+For four or five reports this gives 15 or 52 rows. Distinct blocks need not have distinct descriptions. Taking unions over columns or rows can retain the marginal possibilities while changing a conditional answer. A row or column permutation preserves all singular values because the permutation matrices are orthogonal. The equality of two singular spectra therefore cannot certify $`J(\pi)`$ in fixed labels. We test maximum absolute singular-value difference below $`10^{-9}`$ and exact binary equality separately.
+
+In the held-out data, no reference table contained $`\varphi`$ as a singular value within that tolerance. Replacing sender labels with vector readback produced 52, 80 and 1 equal-spectrum mismatches on the primary, replica and authored sets. This experimentally separates label loss from the special three-cell example. A repeated singular value or a zero mode introduces further non-uniqueness of bases, even when labeled reconstruction is exact.
+
+#### Source language and group permissions
+
+The source reader receives only two names, a station registry, a predicate and report lines. It masks names, quantities, stations and the predicate in lexical context. A logistic model learns a sender margin from the difference in the participants' adjacent one- and two-word contexts, mention order and position relative to the predicate. Swapping registry slots negates the margin. An exact tie selects slot zero. The registry reader supplies the reported quantity and possible sites.
+
+In 128 training journals, 640 reports yield 3,328 overlapping subsets of at least two reports. For each subset the supervised target is whether the reference reports share a possible sender, quantity and site tuple. There are 768 positives. The group model uses reference senders during training and predicted senders at inference. Both logistic fits minimize summed binary log loss plus $`0.25`$ times the squared coefficient norm. Only the group fit has an intercept, which is unpenalized.
+
+For a group $`G`$, let $`A_G`$ and $`Q_G`$ denote the distinct predicted senders and parsed quantities. Each report admits the sites $`L_i`$. The fitted logit to three decimals is
+
+```math
+g(G)=4.143-7.629\,\mathbf{1}_{|A_G|>1}
+-6.732\,\mathbf{1}_{|Q_G|>1}
+-9.667\,\mathbf{1}_{\bigcap_{i\in G} L_i=\varnothing}.
+```
+
+The common-site feature lets a whole group fail even if every pair passes. These features explicitly encode the relevant types of disagreement. Supervision learns their weights and the sender cues. A positive score permits one shared event under this model. It cannot certify identity, and a mistaken sender may change several group scores together. Subsets from a journal share inputs and must be evaluated together.
+
+### G3.2 · Signed modes on rectangular incidence
+
+For a rectangular incidence table $`M`$ of rank $`r`$ and size $`n`$ by $`k`$, the symmetric bipartite lift has one positive and one negative mode for each nonzero singular value and $`n+k-2r`$ zero modes.
+
+```math
+A=\begin{pmatrix}0&M\\ M^\top&0\end{pmatrix},
+\qquad A^2=\begin{pmatrix}MM^\top&0\\0&M^\top M\end{pmatrix}.
+```
+
+For $`B`$ equal to the lift or either Gram matrix, use orthonormal eigenvectors $`q_j`$. For integer $`p>0`$ the expansion is
+
+```math
+B^p=\sum_{\lambda_j\ne 0}
+q_jq_j^\top\exp\!\left(p\left[\log|\lambda_j|+i\pi\,\mathbf{1}_{\lambda_j<0}\right]\right),
+\qquad B^0=I.
+```
+
+Repeated rows can be collapsed by multiplying each unique row by the square root of its multiplicity. Expand by copying and dividing by the same factor. The orthogonal complement contributes one zero per removed row to the lift and left Gram. It still contributes its identity projector at power zero. The replay counted 136,902 hard adjacency zero modes. At powers 0, 1, 2, 3, 6 and 10, the worst scaled residual was below $`6.3\times10^{-15}`$ across hard, finite and uniform tables. Compare direct powers in the compressed basis, full singular spectra with multiplicities, and expanded entries at power one. Divide maximum absolute error by the larger of one and maximum absolute reference entry.
+
+The magnitude-only lift $`|A|=\sqrt{A^2}`$ is block diagonal. Its missing incidence is a consequence of losing the odd phase. A full SVD with both vector bases retains incidence. Only 1,182 of 36,328 full lifts had radius $`\varphi`$ within $`10^{-9}`$. A golden minor need not set the full radius. Separately, masks 6 and 9 have singular values $`(1,1)`$, masks 7, 11, 13 and 14 have $`(\varphi,1/\varphi)`$, and mask 15 has $`(2,0)`$. Replaying all four directional assignments with 0, 1, 2 and 6 Q58 rule copies changed the direct compatibility spectrum from $`(2,0)`$ to $`(\varphi,-1/\varphi)`$ upon the first rule. Extra copies left it unchanged.
+
+### G3.3 · Finite evidence and exact feasibility
+
+Let a modeled state $`w=(\pi,b,s)`$ choose a binary sender $`b_G`$ per block and one site $`s`$ for the focal event. Non-focal sites are existentially quantified. Let $`B_n`$ be the Bell number, $`m_i`$ the field logit favoring sender zero and $`\hat a_i`$ the source prediction. Use equal probability per partition and distribute that mass over assignments inside the partition.
+
+```math
+\begin{gathered}
+p_0(w)=\frac{1}{4 B_n 2^{|\pi|}},\qquad
+z_i(w)=1-2b_{G_i(\pi)},\\
+\ell(w)=\log p_0(w)+\frac12\sum_i z_i(w)m_i.
+\end{gathered}
+```
+
+Here $`G_i(\pi)`$ is the block containing $`i`$. Five reports yield 1,816 states. The logit term assumes additive evidence conditional on these sender assignments. Repeated wording could violate independence, so use the resulting masses as model weights. Singletons are always permitted. With $`g`$ the learned group logit, define
+
+```math
+\begin{aligned}
+D_g(w)&=\sum_{G\in\pi,\,|G|>1}\mathbf{1}_{g(G)<0}
++\mathbf{1}_{s\notin\bigcap_{i\in G_0(\pi)} L_i},\\
+D(w)&=D_g(w)+\sum_i\mathbf{1}_{b_{G_i(\pi)}\ne\hat a_i}.
+\end{aligned}
+```
+
+The group-only control uses $`D_g`$. The diagnostic reference penalty uses $`1-h(G)`$ for rejected groups and replaces the sender predictions by the correct senders. The finite and hard weights are normalized over the same grid.
+
+```math
+\begin{gathered}
+p_\lambda(w)\propto \exp(\ell(w)-\lambda D(w)),\qquad
+p_{\infty}(w)\propto \exp(\ell(w))\mathbf{1}_{D(w)=0},\\
+d_i=\sum_w p(w)z_i(w),\qquad
+W_{\pi,(a,s)}=\sum_{w:\,\pi(w)=\pi,\,b_{G_0}=a,\,s(w)=s}p(w).
+\end{gathered}
+```
+
+The hard formula requires a nonempty zero-penalty set. The implementation rejects empty support. The decision selects slot one for $`d_i<0`$, otherwise slot zero. With the full learned mask, every admissible assignment agrees with every sender prediction. Consequently $`d_i=1-2\hat a_i`$ even when that sender is wrong. In the authored challenge the hard learned mask put all its weight on reference-impossible states in seven of thirteen journals. One of those errors left the focal incidence unchanged. A state test is stricter than checking only the focal relationship.
+
+**Rank and support measure different things.** Every finite weight is positive in exact arithmetic. We compute logical support independently of numeric underflow. The rank of the finite binary support is one. The numerical rank of $`W`$ counts singular values above $`10^{-10}`$. These distributions count journals per rank, starting at one.
+
+| Learned penalty | Primary ranks 1–6 | Replica ranks 1–6 | Authored ranks 1–6 |
+|---|---|---|---|
+| 0 | 0, 256, 0, 0, 0, 0 | 0, 256, 0, 0, 0, 0 | 0, 13, 0, 0, 0, 0 |
+| 1 | 0, 40, 8, 124, 60, 24 | 0, 16, 32, 114, 66, 28 | 0, 1, 0, 5, 3, 4 |
+| 2 | 0, 40, 8, 124, 60, 24 | 0, 16, 33, 113, 66, 28 | 0, 1, 0, 5, 3, 4 |
+| 4 | 0, 40, 8, 124, 60, 24 | 0, 16, 35, 114, 64, 27 | 0, 1, 0, 5, 3, 4 |
+| 8 | 0, 45, 94, 89, 28, 0 | 0, 29, 102, 77, 48, 0 | 0, 1, 4, 4, 4, 0 |
+| Hard | 148, 108, 0, 0, 0, 0 | 120, 124, 12, 0, 0, 0 | 7, 5, 1, 0, 0, 0 |
+
+At zero penalty the four site columns per sender are identical. Intermediate penalties can distinguish more columns. The hard mask can then suppress entire columns. The derivative of the expected modeled penalty is minus its variance, whereas the derivative of reference-impossible mass depends on agreement with the reference.
+
+```math
+\frac{d}{d\lambda}\mathbb E_\lambda[D]=-\mathrm{Var}_\lambda(D),
+\qquad
+\frac{d}{d\lambda}P_\lambda(F)=-\mathrm{Cov}_\lambda(\mathbf{1}_F,D).
+```
+
+Here $`F`$ denotes the reference-impossible states. The second expression has no universal sign for a learned rule. Neither rank nor decreasing model penalty guarantees accurate decisions.
+
+### G3.5 and G3.6 · Phase through a single route
+
+The 16 keys cross two openings, two senders, two voices and two roster positions. For a given voice and position $`j`$, take the role contrast within each opening as one real coordinate. Let $`c`$ denote the stage score and $`\rho`$ the training root mean squared complex amplitude of the corresponding head.
+
+```math
+z_j=\frac{(c_{0,0,j}-c_{0,1,j})+i(c_{1,0,j}-c_{1,1,j})}{\rho},
+\quad u_j=\frac{z_j}{\max(|z_j|,10^{-12})}.
+```
+
+Concatenate the real and imaginary parts of $`u_j\overline{u_k}`$ for $`j < k`$ into the 12 coordinates of $`f`$. The adaptive margin is the real part of a learned response. No opposite report is needed.
+
+```math
+\theta=fT,\qquad
+Z=\sum_{j=1}^4 (a_j+i b_j)z_j e^{i\theta_j},
+\qquad m=\Re Z.
+```
+
+Exchanging the two reference slots negates all four components, leaves $`f`$ fixed and therefore negates $`Z`$. This identity held at machine precision. Changing the sender in a sentence need not negate any of these coordinates. With $`x_j=\Re z_j`$ and $`y_j=\Im z_j`$, the explicit real computation uses
+
+```math
+m=\sum_j\left[
+a_j(x_j\cos\theta_j-y_j\sin\theta_j)
+-b_j(x_j\sin\theta_j+y_j\cos\theta_j)\right].
+```
+
+The two implementations agreed within $`3.7\times10^{-15}`$ in complex response. The signed linear control sets $`T=0`$. The real gate has the same 56 free coefficients as the rotation and uses a different nonlinear interaction.
+
+```math
+m_{\mathrm{gate}}=\sum_j(a_j x_j+b_j y_j)(1+\tanh((fT)_j)).
+```
+
+Separate native and field fits minimize mean logistic loss on 640 reports plus $`0.002`$ times the squared norm of the learned coefficients, using 160 Adam steps of size 0.03 from zero. The magnitude control uses the amplitudes alone. The Gibbs control takes the signed contrast of native softmax masses at precision 64. The held-out pair criterion requires correct sender decisions on both members. Compute differences within predicate, then sum eight resampled blocks with replacement in each of 20,000 draws per panel, seed 64031. Use the 2.5th and 97.5th percentiles. Eight predicates per panel limit inference. The primary test and native safeguard both failed.
+
+**Observable at each stage.** S0 uses normalized character trigram counts. S1 starts afresh from normalized CLS vectors. S2 subtracts the reference mean and renormalizes. S3 keeps a median-split prefix while each increase in occupied address count is at least a factor of $`\sqrt 2`$. Assign three quarters of squared norm to continuous coordinates. S4 dilates by $`\sqrt 2`$ at the sign-fixed first principal pole. S5 sends the standardized prefix through its first two components to the sphere and retains the post-lens radius. S6 applies the Fourier curve when the two components explain at least 40% of prefix variance. S7 carries the fitted residual through a one-bit edit. S8 removes the exact mean over permutations of key slots. S9 inverts each signed Walsh transform. A separate arm replaces nonconstant coefficients by their absolute values. The signed round trip erred by at most $`2.8\times10^{-16}`$.
+
+For the reconstructed row $`k`$ and edited reference Gram matrix $`K`$, S10 and S11 use
+
+```math
+w=\mathrm{softmax}(4k),\qquad
+c_{\mathrm{field}}=\mathrm{softmax}\!\left(8\,\frac{k+wK}{2}\right).
+```
+
+The same frozen field observer is applied throughout the path. S12 selects from the S11 output, so their equality is intentional. S13 introduces source evidence and uses the signed real posterior mean. S14 measures the chosen passive receipt by trigram overlap. S15 reads that receipt's own vector through the complete fitted field. For any two consecutive nonzero responses, track
+
+```math
+r_t=|Z_t|,\qquad \Delta_t=\arg(Z_t\overline{Z_{t-1}}),\qquad
+b_t=\mathbf{1}_{\Re Z_t<0}.
+```
+
+Phase is undefined for zero magnitude. A zero real part selects the first slot. The trace compares readouts across representation changes. Its angles describe this choice of two opening coordinates and its norms measure response size in stage-dependent units. At S13 the hard mask forces a real value of unit magnitude, so a small turn there cannot establish conservation of the original complex signal. On the replica, 278 changes of the S10 decision at S11 occurred with nondecreasing magnitude. The two-wording receiver probe gave a common sender on 2,188 of 2,560 controlled mentions. A large magnitude and an algebraic slot-exchange symmetry can coexist with poor semantic reversal.
+
+### G4.7 · From ordered paths to weighted event graphs
+
+Each vertex denotes one observed report, including repeated wordings. For a set S choose its first vertex i. Let $`\mathcal K_i(S)`$ be every observed clique in S containing i, including its singleton. A missing pair forbids a join. An observed zero score still permits it. For $`W(K)=\sum_{u < v\in K} w_{uv}`$ and $`\beta\ge0`$,
+
+```math
+\begin{gathered}
+N(S)=\sum_{K\in\mathcal K_i(S)}N(S\setminus K),\\
+B(S)=\max_{K\in\mathcal K_i(S)}[W(K)+B(S\setminus K)],\\
+Z(S)=\sum_{K\in\mathcal K_i(S)} e^{\beta W(K)} Z(S\setminus K).
+\end{gathered}
+```
+
+Use $`N(\varnothing)=Z(\varnothing)=1`$ and $`B(\varnothing)=0`$. Each partition has exactly one block containing i. This also gives a marginal for any observed pair by summing over its possible blocks in the full graph V.
+
+```math
+P(u\sim v)=\frac{\sum_{K\in\mathcal K_u(V),\ v\in K}e^{\beta W(K)} Z(V\setminus K)}{Z(V)}.
+```
+
+The solver compares binary floating-point rewards as exact integer multiples of a shared unit. It stores log mass relative to the maximum, keeping ties visible even when absolute log mass is large. Tiny probabilities may underflow while the combinatorial count remains exact. Enumerating all subsets and anchored subgroups takes up to $`O(3^n+n^2 2^n)`$ operations. The implementation limits inference to ten vertices and explicit support enumeration to seven. A path permits only singleton or neighboring blocks and recovers the earlier Fibonacci recurrence. Dense or branching observations require the more general sum. A weighted pair score is a model assumption. Marginalizing the model produces no additional observations.
