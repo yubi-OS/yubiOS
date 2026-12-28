@@ -1,0 +1,3 @@
+# Q63 · Passive phrase order after the primary result
+
+The focus panel exposed weak direction on the passive form ending in “by A to B”. For each of those 320 reports move just those two phrases to “to B by A” without changing the transfer, proposal, sign or the rest of the report. Re-embed all observations. Keep every original candidate and its vector in the same slot. Compare direction and full recovery with the old choices for 256 competing and 64 clean cases. Count repairs and losses. This isolates the effect of the source edit given fixed caption evidence. It is a targeted diagnostic chosen on observed failures. It neither tests a deployed rewriting policy nor changes the original decisions.
