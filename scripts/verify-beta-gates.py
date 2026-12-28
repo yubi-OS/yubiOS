@@ -30,10 +30,14 @@ Offline gates (always run; `--offline` names this set explicitly):
 Release gates (`--release-tag TAG`; online unless `--no-network`):
   R1  release-docs          TECHNICAL_PREVIEW.md mentions TAG
   R2  release-gate-status   no P0/P1 Gate Status row is anything but Closed
+  R3  release-registers     no active Beta P0/P1 tasks or blockers
   O1  base-digest-alive     PINNED fedora-bootc digest resolves on quay.io or the mirror
   O2  syft-digest-alive     PINNED buildkit-syft-scanner digest resolves on Docker Hub
   O3  antimony-assets       chromium-provenance release asset digests == PINNED.md
   O4  ci-evidence           Cut Rule workflows green at --sha; Closed evidence runs green, PRs merged
+
+Only the independent --finalize-run + --installer-run invocation adds O5 and
+can produce release_verified=true. A passing preflight cannot authorize a cut.
 
 Exit: 0 every selected gate passes, 1 any gate fails, 2 usage error.
 """
@@ -48,8 +52,10 @@ import re
 import stat
 import subprocess
 import sys
+import tempfile
 import urllib.error
 import urllib.request
+from datetime import datetime
 from pathlib import Path
 
 try:
@@ -74,10 +80,14 @@ OWNER_SCRIPTS = (
 MIRRORED_CONSUMERS = ("ci_mkosi-installer.yml", "ci_fork_gnome-control-center.yml", "ci_test_uki-composefs-matrix.yml")
 KARGS_FILES = ("usr/lib/bootc/kargs.d/50-yubiOS.toml", "usr/lib/bootc/install/50-yubiOS.toml", "mkosi.conf")
 REQUIRED_ADRS = (35, 36, 37)
+REPOSITORY = "yubi-OS/yubiOS"
+API = f"https://api.github.com/repos/{REPOSITORY}"
+CUT_WORKFLOWS = {"yubiOS-ci.yml", "ci_dev_image.yml", "ci_firmware-rk.yml",
+                 "ci_mkosi-installer.yml", "ci_test_bootc-filesystem.yml"}
 INPUT_GLOBS = (
     "PINNED.md", "README.md", "TECHNICAL_PREVIEW.md", "Containerfile*", "yubiOS.rego", "yubiOS-bake.hcl",
     "mkosi.conf", "usr/lib/bootc/kargs.d/*.toml", "usr/lib/bootc/install/*.toml",
-    "docs/ADR.md", "docs/BETA.md", "docs/INSTALL.md", "docs/THREAT_MODEL.md", "docs/TECHNICAL_PREVIEW.md",
+    "docs/TODO.md", "docs/BLOCKERS.md", "docs/ADR.md", "docs/BETA.md", "docs/INSTALL.md", "docs/THREAT_MODEL.md", "docs/TECHNICAL_PREVIEW.md",
     ".github/workflows/*.yml", "firmware/u-boot/*.patch", "scripts/build-board-sd-image.sh",
     "scripts/flash-device-e2e.sh", "scripts/verify-beta-gates.py",
 ) + OWNER_SCRIPTS
@@ -406,6 +416,10 @@ def g8_gate_status(root: Path) -> Gate:
             if issue in seen:
                 g.fail(f"{issue}: duplicate Gate Status row")
             seen[issue] = (tier, status)
+            if issue == "OMN-215" and status == "Closed":
+                if not runs:
+                    g.fail("OMN-215: Closed needs a prior main rehearsal run")
+                g.facts["rehearsal_runs"] = runs
             if issue in tiers and tiers[issue] != tier:
                 g.fail(f"{issue}: Gate Status tier {tier} != Ranked Roadmap tier {tiers[issue]}")
             if status in by_status:
@@ -699,11 +713,29 @@ def r2_gate_status(g8: Gate) -> Gate:
     status = g8.facts.get("status", {})
     if not tiers:
         g.fail("Gate Status could not be parsed (see G8)")
-    not_closed = sorted(set(status.get("Open", []) + status.get(STATUSES[1], [])), key=lambda s: int(s.split("-")[1]))
+    if tiers.get("OMN-215") != "P1":
+        g.fail("OMN-215 must remain a P1 readiness gate")
+    # Require positive closure. Missing rows must fail even when only R2 is inspected.
+    not_closed = sorted(set(tiers) - set(status.get("Closed", [])), key=lambda s: int(s.split("-")[1]))
     for issue in not_closed:
         if tiers.get(issue) in ("P0", "P1"):
             g.fail(f"{issue} ({tiers[issue]}) is not Closed at release")
     g.facts["open_p0_p1"] = [i for i in not_closed if tiers.get(i) in ("P0", "P1")]
+    return g
+
+
+def r3_registers(root: Path) -> Gate:
+    g = Gate("R3", "release-registers")
+    todo = md_section(read(root, "docs/TODO.md"), "Beta (v0.9.0-beta.1) Gate Tracking")
+    blockers = md_section(read(root, "docs/BLOCKERS.md"), "Active Blockers")
+    if not re.search(r"^[-*] \[[ xX]\] P[01]\b", todo, re.M) or not md_table_rows(blockers):
+        g.fail("missing Beta task list or Active Blockers table")
+    for line in todo.splitlines():
+        if re.search(r"^\s*[-*]\s+\[ \]\s+P[01]\b", line):
+            g.fail(f"open TODO: {line[:70]}")
+    for row in md_table_rows(blockers)[1:]:
+        if re.search(r"\bP[01]\b", " ".join(row)):
+            g.fail(f"active blocker: {row[0]}")
     return g
 
 
@@ -718,8 +750,9 @@ def http(url: str, headers: dict, method: str = "GET"):
 
 def gh_headers() -> dict:
     h = {"Accept": "application/vnd.github+json"}
-    if os.environ.get("GITHUB_TOKEN"):
-        h["Authorization"] = f"Bearer {os.environ['GITHUB_TOKEN']}"
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if token:
+        h["Authorization"] = f"Bearer {token}"
     return h
 
 
@@ -792,31 +825,153 @@ def cut_rule_workflows(root: Path) -> list[str]:
     return []
 
 
-def o4_ci(root: Path, g8: Gate, sha: str) -> Gate:
+def check_rehearsal(root: Path, run: dict, g: Gate) -> None:
+    # The closing docs commit necessarily has a different SHA. Bind the prior
+    # run to the implementation and tests instead of accepting an older green.
+    for path in ("scripts/verify-beta-gates.py", "tests/unit/test-verify-beta-gates.bats",
+                 "tests/unit/test_beta_release.py", ".github/workflows/yubiOS-ci.yml"):
+        if not (root / path).is_file():
+            g.fail(f"OMN-215: missing rehearsal input {path}")
+            continue
+        blob = subprocess.check_output(["git", "hash-object", "--no-filters", path], cwd=root, text=True).strip()
+        status, body = http(f"{API}/contents/{path}?ref={run['head_sha']}", gh_headers())
+        if status != 200 or json.loads(body).get("sha") != blob:
+            g.fail(f"OMN-215: rehearsal did not cover current {path}")
+
+
+def o4_ci(root: Path, g8: Gate, sha: str, *, final: bool = False) -> Gate:
     g = Gate("O4", "ci-evidence")
-    api = "https://api.github.com/repos/yubi-OS/yubiOS"
-    for kind, ident in g8.facts.get("evidence_refs", []):
+    api = API
+    for kind, ident in dict.fromkeys(g8.facts.get("evidence_refs", [])):
         url = f"{api}/actions/runs/{ident}" if kind == "run" else f"{api}/pulls/{ident}"
         st, body = http(url, gh_headers())
         data = json.loads(body) if st == 200 else {}
         if kind == "run" and data.get("conclusion") != "success":
             g.fail(f"evidence run {ident}: HTTP {st}, conclusion={data.get('conclusion')}")
+        if kind == "run" and ident in g8.facts.get("rehearsal_runs", []):
+            if (data.get("path") != ".github/workflows/yubiOS-ci.yml" or data.get("head_branch") != "main"
+                    or data.get("event") != "workflow_dispatch" or data.get("status") != "completed"
+                    or ident == os.environ.get("GITHUB_RUN_ID")):
+                g.fail(f"OMN-215: {ident} is not a completed prior yubiOS-ci.yml dispatch on main")
+            elif data.get("conclusion") == "success":
+                check_rehearsal(root, data, g)
         if kind == "pr" and not data.get("merged_at"):
             g.fail(f"evidence PR #{ident} is not merged (HTTP {st})")
     wfs = cut_rule_workflows(root)
-    if not wfs:
-        g.fail("docs/BETA.md Cut Rule names no workflows to be green on the tagged commit")
+    missing = CUT_WORKFLOWS - set(wfs)
+    if missing:
+        g.fail(f"Cut Rule omits required workflows: {sorted(missing)}")
     running = os.environ.get("GITHUB_WORKFLOW_REF", "")
-    if not sha:
-        g.fail("release mode needs --sha (the tagged commit)")
-    for wf in wfs if sha else []:
-        if f"/{wf}@" in running:
+    if not re.fullmatch(r"[0-9a-f]{40}", sha):
+        g.fail("release mode needs --sha (full commit SHA)")
+        return g
+    for wf in wfs:
+        # Only the currently executing release preflight can defer itself.
+        if (not final and wf == "yubiOS-ci.yml" and os.environ.get("GITHUB_SHA") == sha
+                and running.startswith(f"{REPOSITORY}/.github/workflows/{wf}@")):
             g.facts.setdefault("deferred_self", []).append(wf)
             continue
         st, body = http(f"{api}/actions/workflows/{wf}/runs?head_sha={sha}&status=success&per_page=1", gh_headers())
-        if st != 200 or not json.loads(body).get("total_count"):
+        runs = json.loads(body).get("workflow_runs", []) if st == 200 else []
+        if not runs or runs[0].get("head_sha") != sha or runs[0].get("conclusion") != "success":
             g.fail(f"{wf}: no successful run at {sha[:12]} (HTTP {st})")
+        else:
+            g.facts.setdefault("workflow_runs", {})[wf] = runs[0]["id"]
     g.facts["cut_rule_workflows"] = wfs
+    return g
+
+
+def github_json(path: str) -> dict:
+    status, body = http(f"{API}/{path}", gh_headers())
+    if status != 200:
+        raise ValueError(f"{path}: HTTP {status}")
+    return json.loads(body)
+
+
+def completed_dispatch(run_id: int, workflow: str, sha: str) -> dict:
+    run = github_json(f"actions/runs/{run_id}")
+    if (run["id"] != run_id or run["path"] != f".github/workflows/{workflow}"
+            or run["event"] != "workflow_dispatch" or run["head_sha"] != sha
+            or run["status"] != "completed" or run["conclusion"] != "success"):
+        raise ValueError(f"{run_id}: need a successful {workflow} dispatch at {sha}")
+    return run
+
+
+def check_reports(run: dict, tag: str) -> None:
+    # A green ordinary build uploads artifacts too. Check both reports from this
+    # specific attempt, including the full set of online and offline verdicts.
+    expected = {f"G{i}" for i in range(1, 14)} | {"R1", "R2", "R3", "O1", "O2", "O3", "O4"}
+    for arch in ("amd64", "arm64"):
+        name = f"beta-gates-{arch}"
+        with tempfile.TemporaryDirectory() as d:
+            subprocess.run(["gh", "run", "download", str(run["id"]), "--repo", REPOSITORY,
+                            "--name", name, "--dir", d], check=True, timeout=120)
+            report = json.loads((Path(d) / f"{name}.json").read_text(encoding="utf-8"))
+        gates = report["gates"]
+        if (report["phase"] != "preflight" or report["release_tag"] != tag
+                or report["sha"] != run["head_sha"] or report["run_id"] != str(run["id"])
+                or report["run_attempt"] != str(run["run_attempt"])
+                or report["ok"] is not True or report["network"] is not True or report["skipped"] != []
+                or len(gates) != len(expected) or {gate["id"] for gate in gates} != expected
+                or any(gate["ok"] is not True for gate in gates)):
+            raise ValueError(f"{name}: incomplete or mismatched release preflight")
+
+
+def check_media(run: dict, tag: str) -> list[str]:
+    # The installer job verifies the keyless signatures before it splits and
+    # uploads media. A successful matrix with release-assets skipped is insufficient.
+    jobs = github_json(f"actions/runs/{run['id']}/attempts/{run['run_attempt']}/jobs?per_page=100")["jobs"]
+    boards = ("rock5b-rk3588", "rockpro64-rk3399", "x86_64-uefi")
+    successful = {j["name"]: j for j in jobs if j["conclusion"] == "success"}
+    signing = successful.get(f"Keyless-sign and attach media to {tag}")
+    if not signing or not all(f"Self-service media ({b}, owner-setup-mode)" in successful for b in boards):
+        raise ValueError(f"missing successful board build or installer signing job for {tag}")
+    data = json.loads(subprocess.check_output(
+        ["gh", "release", "view", tag, "--repo", REPOSITORY, "--json", "tagName,assets"], timeout=60))
+    if data["tagName"] != tag:
+        raise ValueError("wrong release tag")
+    # --clobber can leave unrelated or stale assets on a draft. Only count
+    # uploads made during this attempt's successful signing job.
+    start, end = (datetime.fromisoformat(signing[k].replace("Z", "+00:00"))
+                  for k in ("started_at", "completed_at"))
+    names = {a["name"] for a in data["assets"] if a["size"] > 0 and a["state"] == "uploaded"
+             and start <= datetime.fromisoformat(a["createdAt"].replace("Z", "+00:00")) <= end}
+    required = {"SHA256SUMS", "SHA256SUMS.sigstore.json"}
+    for board in boards:
+        stem = f"yubios-{board}"
+        image = stem + ".img.zst"
+        required.update((stem + ".MANIFEST.txt", image + ".sigstore.json"))
+        parts = sorted(n for n in names if n.startswith(image + ".part") and n != image + ".parts.sha256")
+        if parts:
+            if image in names or len(parts) < 2 or parts != [f"{image}.part{i:02d}" for i in range(len(parts))]:
+                raise ValueError(f"ambiguous or incomplete split image: {image}")
+            required.add(image + ".parts.sha256")
+        else:
+            required.add(image)
+    if required - names:
+        raise ValueError(f"missing media assets: {sorted(required - names)}")
+    return sorted(names)
+
+
+def o5_release(root: Path, tag: str, sha: str, release_id: int, installer_id: int) -> Gate:
+    """Read-only final check from the frozen checkout, after the preflight exits."""
+    g = Gate("O5", "completed-release")
+    g.facts.update(release_run=release_id, installer_run=installer_id, sha=sha, tag=tag)
+    try:
+        head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+        if head != sha or subprocess.check_output(["git", "status", "--porcelain"], cwd=root):
+            raise ValueError("final verification requires a clean checkout of --sha")
+        ref = github_json(f"git/ref/tags/{tag}")["object"]
+        if ref["type"] == "tag":
+            ref = github_json(f"git/tags/{ref['sha']}")["object"]
+        if ref["type"] != "commit" or ref["sha"] != sha:
+            raise ValueError(f"{tag} does not resolve to {sha}")
+        release = completed_dispatch(release_id, "yubiOS-ci.yml", sha)
+        installer = completed_dispatch(installer_id, "ci_mkosi-installer.yml", sha)
+        check_reports(release, tag)
+        g.facts["assets"] = check_media(installer, tag)
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        g.fail(f"cannot verify release receipts: {exc}")
     return g
 
 
@@ -847,6 +1002,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--release-tag", default="", help="tag being cut (e.g. v0.9.0-beta.1): adds release and online gates")
     ap.add_argument("--no-network", action="store_true", help="with --release-tag, skip the online O-gates")
     ap.add_argument("--sha", default="", help="commit the release tag points at (O4)")
+    ap.add_argument("--finalize-run", type=int, help="completed release-mode yubiOS-ci.yml run ID")
+    ap.add_argument("--installer-run", type=int, help="completed signed-media ci_mkosi-installer.yml run ID")
     ap.add_argument("--skip", default="", help="comma-separated gate ids to skip (recorded in the report)")
     ap.add_argument("--json", default="", help="write the machine report to this path")
     ap.add_argument("--list-inputs", action="store_true", help="print the repo files the gates read, then exit")
@@ -858,6 +1015,12 @@ def main(argv: list[str] | None = None) -> int:
     if a.release_tag and not re.fullmatch(r"v\d+\.\d+\.\d+(?:-[\w.]+)?", a.release_tag):
         print(f"usage error: --release-tag {a.release_tag!r} is not a vX.Y.Z[-suffix] tag", file=sys.stderr)
         return 2
+    final = a.finalize_run is not None or a.installer_run is not None
+    if final and (not a.release_tag or not re.fullmatch(r"[0-9a-f]{40}", a.sha)
+                  or min(a.finalize_run or 0, a.installer_run or 0) < 1 or a.no_network or a.list_inputs):
+        ap.error("final verification needs both run IDs, --release-tag, full --sha and network access")
+    if a.release_tag and a.skip:
+        ap.error("--skip is unavailable in release mode")
     if a.list_inputs:
         print("\n".join(list_inputs(root)))
         return 0
@@ -869,14 +1032,22 @@ def main(argv: list[str] | None = None) -> int:
         gates.append(fn(root))
     g8 = next(g for g in gates if g.gid == "G8")
     if a.release_tag:
-        gates += [r1_docs(root, a.release_tag), r2_gate_status(g8)]
+        gates += [r1_docs(root, a.release_tag), r2_gate_status(g8), r3_registers(root)]
         if not a.no_network:
-            gates += [o1_base(root), o2_syft(root), o3_antimony(root), o4_ci(root, g8, a.sha)]
+            gates += [o1_base(root), o2_syft(root), o3_antimony(root), o4_ci(root, g8, a.sha, final=final)]
+            if final:
+                gates.append(o5_release(root, a.release_tag, a.sha, a.finalize_run, a.installer_run))
     gates = [g for g in gates if g.gid not in skip]
     for g in gates:
         print(f"{'PASS' if g.ok else 'FAIL'} {g.gid} {g.name}" + ("" if g.ok else ": " + "; ".join(g.errors)))
     report = {"repo": str(root), "release_tag": a.release_tag, "network": bool(a.release_tag) and not a.no_network,
               "skipped": sorted(skip), "gates": [g.as_dict() for g in gates], "ok": all(g.ok for g in gates)}
+    report.update(sha=a.sha, run_id=os.environ.get("GITHUB_RUN_ID"),
+                  run_attempt=os.environ.get("GITHUB_RUN_ATTEMPT"),
+                  phase="final" if final else "preflight" if a.release_tag else "offline",
+                  release_verified=final and report["ok"])
+    if a.release_tag:
+        print(f"RELEASE phase={report['phase']} release_verified={report['release_verified']}")
     if a.json:
         Path(a.json).write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(f"SUMMARY {sum(g.ok for g in gates)}/{len(gates)} gates pass" + (f" (skipped {sorted(skip)})" if skip else ""))

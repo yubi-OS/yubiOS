@@ -663,7 +663,7 @@ See [refs/technical-preview-entry-criteria-2026-11-12.md](../refs/technical-prev
   prohibited on `rk3399`, and `CFG_TEE_ENDORSEMENT_SEED` stays off there because every board
   would share one endorsement seed. RK3399 secure storage gives no confidentiality and no
   rollback protection in Beta.
-- **RK3588 and RK3566 auto-provision an OTP HUK.** `platform_rk3588.c` (OTP words
+- **Historical HUK behavior (RK3588 superseded by ADR-038).** `platform_rk3588.c` (OTP words
   `0x104..0x107`) and `platform_rk3568.c` read the HUK from OTP and, when it is all zero,
   generate one from the TRNG and burn it with `rockchip_otp_write_secure` the first time
   secure storage initializes (`tee_fs_init_key_manager`, every boot while `CFG_REE_FS` or
@@ -1268,7 +1268,7 @@ PINNED.md), whose redistribution PINNED.md ties to a licence decision.
 ## ADR-037: Digest-Preserved Base-Image Mirror (docker.io/0mniteck/build-cache) and Race-Free Scheduled Pin Refresh
 
 **Date:** 2026-12-14
-**Status:** Proposed (lands with the Beta PR; Accepted once the first scheduled run mirrors and pins a digest, OMN-214)
+**Status:** Accepted under the scheduled refresh condition (OMN-214). [Fedora mirror verification and push](https://github.com/yubi-OS/yubiOS/actions/runs/50091268913/job/154437792216) landed [c501729a](https://github.com/yubi-OS/yubiOS/commit/c501729a8d69b2868053f50ee47db5c4d0862528) on 2026-12-17. [DHI refresh](https://github.com/yubi-OS/yubiOS/actions/runs/50093151395/job/154444490215) followed. [Image](https://github.com/yubi-OS/yubiOS/actions/runs/50155961394) and [installer](https://github.com/yubi-OS/yubiOS/actions/runs/50183463508) builds passed.
 **Related:** ADR-015, ADR-030, OMN-170, OMN-214, PINNED.md, `playbooks/digest-bump-recovery.md`
 
 **Context.** quay.io garbage-collects `quay.io/fedora/fedora-bootc` indexes soon after they
@@ -1325,7 +1325,7 @@ in a commit that says why. `yubiOS-upgrade` reads the label before staging and
 ## ADR-038: Dual-SoC Anti-Rollback Counter: RK3588 OTP Unary Counter on ROCK 5B, Gated RK3399 RPMB on RockPro64
 
 **Date:** 2026-12-17
-**Status:** Proposed (OS tooling ready; firmware series drafted, compile and hardware proof pending; `OMN-46` open)
+**Status:** Proposed. [Firmware built](https://github.com/yubi-OS/yubiOS/actions/runs/51677452713) with the Wave 3 pin. Hardware counter, simulation and OTP-HUK storage evidence remain pending (OMN-46).
 **Spec:** [refs/omn46-rk3399-rpmb-rk3588-otp-counter-2026-12-16.md](../refs/omn46-rk3399-rpmb-rk3588-otp-counter-2026-12-16.md)
 
 **Context.**
