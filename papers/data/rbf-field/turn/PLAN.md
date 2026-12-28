@@ -1,0 +1,16 @@
+# Projected reader · validation plan
+
+Q59 remains paused. PR 342 baseline 08e137a7. This is an unnumbered research arm. Keep the default reader, the Q56 checkpoint, Q55b generator, source codec and Q58 proof policy frozen.
+
+## Development and lock
+
+Use the archived 512 Powers and 352 Nexus reports for development only. We inspected local centering, projection, voice gain, matched and original score gaps, auxiliary axes and alternate reference fits. Select a rank-one projection with the unchanged Q56 voice estimator and coefficient. All confirmatory rows are new event combinations. Existing vocabulary and name pairs recur.
+
+For a single unit observation x, form the mean M of the twelve unit keys for the six first-frame wordings and their literal role swaps. Compute x minus its orthogonal projection onto M. Read this residual with the existing actor-minus-recipient axes including the original query voice interaction. Use the original candidate cosines and add the signed residual score with Q56’s unchanged coefficient. Keep the highest ranked original entry. Extra mirrors measure a local center and never enter the delivery list. Keep Q56 on a near-exact match, a degenerate center, a tied directional margin or a non-event. Never use another report, truth, order labels, a feedback outcome or the text of the original observation to choose.
+
+## Test and decision rule
+
+1. Freeze 64 blocks of eight reports, seed 271229. Each crosses role, voice and actor position. First 32 blocks use the prior syntax, second 32 vary the wording. The partitions match predicate, item and quantity marginals, with different pairs. Freeze the nine original entries before obtaining feedback. Seal all choices before joining labels.
+2. Compare the proposed reader against frozen Q56 and the previous six-mean-log-ratio reader plus Q56 correction, on the same reports and candidates. Score ordered participants and exact full frames, counting unrepresented targets as misses. Count repairs and harms, complete swaps and complete cubes. Resample whole blocks within syntax partition 20,000 times with seed 271230. Require all four pooled paired percentile 95% lower bounds above zero and no point loss in either partition on either endpoint against either baseline for a promotion recommendation. Report every contrast, including failures. Do not replace defaults in this study.
+3. Controls include the literal-pair center, subtraction versus projection, the matched gap, residual removal or reversal, voice and gain, angular rotation, and static versus moving class evidence. Study the distribution of transition ratios and dependence on duplication, precision and feedback using the older development panels. Keep follow-ups exploratory. Retrospective role cubes, conditional bias and phase diagnostics may see siblings only after scoring.
+4. Re-embed all selected captions and rerun the same frozen Q56 receiver on the union. Count exact strings, frame retention, retained errors, source-codec equality and unsupported routes separately. Test the projected reader through the SSM interface and keep every generated claim unverified. Confirm results with an independent arithmetic implementation and a cache-only replay.
