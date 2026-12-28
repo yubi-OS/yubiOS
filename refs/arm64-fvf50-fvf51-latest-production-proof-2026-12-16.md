@@ -138,9 +138,9 @@ quay.io has already garbage-collected the pinned `fedora-bootc` index, so every 
 
 | Check (2026-12-16 22:02 UTC, anonymous) | Result |
 |---|---|
-| `HEAD quay.io/v2/fedora/fedora-bootc/manifests/sha256:7e2f11b6594020e7af7f4f3dd81009bb150704183aacd8fb37eba15a1f847c16` | HTTP 404 |
+| `HEAD quay.io/v2/fedora/fedora-bootc/manifests/sha256:84d3b4c6a7420f123f4c233fd468dc66fc9a9f0def243b7ea37c711b8e48dc82` | HTTP 404 |
 | `HEAD registry-1.docker.io/v2/0mniteck/build-cache/manifests/sha256:ef0ad199...46b2` | HTTP 200 |
-| sha256 of the raw index served by the mirror | `7e2f11b6594020e7af7f4f3dd81009bb150704183aacd8fb37eba15a1f847c16` (byte-identical) |
+| sha256 of the raw index served by the mirror | `84d3b4c6a7420f123f4c233fd468dc66fc9a9f0def243b7ea37c711b8e48dc82` (byte-identical) |
 | Mirror tag | `fedora-bootc-45-ef0ad1997328` |
 
 Builds that pulled the base from the mirror (job logs fetched 2026-12-16; every reference to the digest names `docker.io/0mniteck/build-cache`, none names quay.io):
