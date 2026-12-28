@@ -4,6 +4,8 @@ Examples (use --help after a command for its arguments)
   python ssm.py constants
   python ssm.py transfer
   python ssm.py pi-phi
+  python ssm.py archimedes
+  python ssm.py archimedes --read query.f32 sender0.f32 sender1.f32
   python ssm.py pack source.txt out.ssm --embedding source.f32
   python ssm.py unpack out.ssm recovered.txt recovered.f32
   python ssm.py decode source.f32 --weights .
@@ -296,6 +298,10 @@ CODEC = {
 
 def main(argv=None):
     args = sys.argv[1:] if argv is None else argv
+    if args and args[0] == "archimedes":
+        import ssm_archimedes
+
+        return ssm_archimedes.main(args[1:])
     if args and args[0] == "pi-phi":
         import ssm_pi_phi
 
@@ -347,6 +353,7 @@ def main(argv=None):
     modes = parser.add_subparsers(dest="mode", required=True)
     for name, help_text in {
         **CODEC,
+        "archimedes": "Replay G5 or compare one query with two ordered references",
         "pi-phi": "Check the pi_phi information, geometry and signed transfer results",
         "transfer": "Replay the seven cross-grammar tests or read a registered journal",
         "constants": "Replay G1–G4 constraints, phase and information diagnostics",

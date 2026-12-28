@@ -228,7 +228,7 @@ def run(raw):
         "splits": splits,
         "totals": dict(total),
         "global_threshold_oracle": ceiling(np.vstack(pooled)),
-        "heat_times": times,
+        "heat_times": list(times),
         "max_heat_error": heat_err,
         "changed_decisions": 0,
         "raw_norm_range": [norms.min(), norms.max()],
