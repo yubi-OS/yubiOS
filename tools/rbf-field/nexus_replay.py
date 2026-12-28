@@ -33,7 +33,7 @@ def compare(a, b, label):
         require(a.keys() == b.keys(), label + " keys")
         for k in a:
             compare(a[k], b[k], label + "/" + k)
-    elif isinstance(a, list):
+    elif isinstance(a, (list, tuple)):
         require(len(a) == len(b), label + " length")
         for i, pair in enumerate(zip(a, b, strict=True)):
             compare(*pair, f"{label}[{i}]")
