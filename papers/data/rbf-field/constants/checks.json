@@ -1,0 +1,93 @@
+{
+  "revision": "79a4502c607ff0423cf60d8ed5a3ae80e15dfd71",
+  "scope": "Targeted SSM and Q58–Q63 regression tests, controlled G1–G4 studies, local GFM, MathJax and Tectonic. Excludes repository-wide CI and live browser preview.",
+  "environment": {
+    "python": "3.12.16",
+    "torch": "2.10.0+cpu",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "blas_threads": 1
+  },
+  "tests": {
+    "files": [
+      "tools/rbf-field/test_q58_ledger.py",
+      "tools/rbf-field/test_q59_fusion.py",
+      "tools/rbf-field/test_q59_joint.py",
+      "tools/rbf-field/test_q59d_reader.py",
+      "tools/rbf-field/test_q59m_geometry.py",
+      "tools/rbf-field/test_q59m_verify.py",
+      "tools/rbf-field/test_q60_ablate.py",
+      "tools/rbf-field/test_q60_context.py",
+      "tools/rbf-field/test_q60_crop.py",
+      "tools/rbf-field/test_q60_dual.py",
+      "tools/rbf-field/test_q60_geometry.py",
+      "tools/rbf-field/test_q60_head.py",
+      "tools/rbf-field/test_q60_matched.py",
+      "tools/rbf-field/test_q60_mix.py",
+      "tools/rbf-field/test_q60_panel.py",
+      "tools/rbf-field/test_q60_replica.py",
+      "tools/rbf-field/test_q60_verify.py",
+      "tools/rbf-field/test_q60d_reader.py",
+      "tools/rbf-field/test_q60v_audit.py",
+      "tools/rbf-field/test_q60v_fit.py",
+      "tools/rbf-field/test_q60v_score.py",
+      "tools/rbf-field/test_q60v_source.py",
+      "tools/rbf-field/test_q60v_split.py",
+      "tools/rbf-field/test_q61_boundary.py",
+      "tools/rbf-field/test_q61_challenge.py",
+      "tools/rbf-field/test_q61_diagnostics.py",
+      "tools/rbf-field/test_q61_events.py",
+      "tools/rbf-field/test_q61_score.py",
+      "tools/rbf-field/test_q61_slots.py",
+      "tools/rbf-field/test_q62_context.py",
+      "tools/rbf-field/test_q62_recount.py",
+      "tools/rbf-field/test_q62_workflow.py",
+      "tools/rbf-field/test_q62b_recount.py",
+      "tools/rbf-field/test_q62b_workflow.py",
+      "tools/rbf-field/test_q63_identity.py",
+      "tools/rbf-field/test_q63_predicate.py",
+      "tools/rbf-field/test_q63_recount.py",
+      "tools/rbf-field/test_q63_workflow.py",
+      "tools/rbf-field/test_ssm.py",
+      "tools/rbf-field/test_ssm_cli.py",
+      "tools/rbf-field/test_ssm_codec.py",
+      "tools/rbf-field/test_ssm_constants.py",
+      "tools/rbf-field/test_ssm_incidence.py",
+      "tools/rbf-field/test_ssm_information.py",
+      "tools/rbf-field/test_ssm_phase_geometry.py",
+      "tools/rbf-field/test_ssm_phase_identities.py",
+      "tools/rbf-field/test_ssm_phase_q50.py",
+      "tools/rbf-field/test_ssm_phase_reader.py",
+      "tools/rbf-field/test_ssm_recurrence.py"
+    ],
+    "passed": 334,
+    "subtests_passed": 60,
+    "failed": 0
+  },
+  "ruff": {
+    "check": true,
+    "format": true,
+    "python_files": 20
+  },
+  "public_replay": true,
+  "numerical_replay": true,
+  "command_examples": [
+    "closed bank",
+    "path",
+    "Q59 pilot"
+  ],
+  "inputs": {
+    "ssm-q50-replay.zip": "72b1365296b164224bfaf5f54e51dfc0128c7ed7ae6cda8363515e75098f2448",
+    "ssm-q63-inputs.zip": "fe11b6c1675a2d8f717b89b602d21a8f541d416e3c0a140076c684a2926d66aa",
+    "ssm-constants-inputs.zip": "525d6896eb3642420ed43ecf79b504e8a00b0261efe7ed80a3cb635527d6320c"
+  },
+  "new_inputs": {
+    "primary": 2736,
+    "joint": 672,
+    "model": "@cf/baai/bge-m3",
+    "pooling": "cls",
+    "width": 1024,
+    "checksummed_files": 44
+  },
+  "catalogue": "equations.json"
+}
