@@ -49,10 +49,24 @@ def summarize(events, relation):
     }
 
 
-def decode_scoped(text, model, generator, embeddings, selector, *, identity_model=None):
+def decode_scoped(
+    text,
+    model,
+    generator,
+    embeddings,
+    selector,
+    *,
+    identity_model=None,
+    relation_reader=None,
+    candidates=Expanded,
+):
     if embeddings is None or selector is None:
         raise ValueError("scoped events require candidate feedback")
     status = infer(model, text)
+    if relation_reader is not None:
+        if identity_model is not None:
+            raise ValueError("use one relation reader")
+        status["identity"] = relation_reader(text, status["mentions"])
     if identity_model is not None:
         from q62_identity import relation
 
@@ -67,7 +81,7 @@ def decode_scoped(text, model, generator, embeddings, selector, *, identity_mode
         )
         try:
             answer = ssm.decode(
-                x, Expanded(_EventOnly(generator)), embeddings, selector=selector
+                x, candidates(_EventOnly(generator)), embeddings, selector=selector
             )
         except _NonEvent:
             pass

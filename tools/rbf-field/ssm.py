@@ -29,6 +29,8 @@ Use --selector joint60 for the Q60 model trained on 1,536 reference reports.
 It requires q60.npz and the original Q56 feedback keys.
 Use --selector q62 with q62.npz to expand event menus to thirteen captions.
 Use --selector q62b with q62.npz and q62-presence.npy for guarded verb fusion.
+Use --selector q63 with Q62b weights plus q63-background.npy for all six
+verbs. Events --scoped-q63 uses the same selector with source link cues.
 Use events to propose up to two transfers from source text. Each predicted
 span needs its carrier and feedback keys. The default uses Q56.
 Pass events --modifiers to try the separate adverb-augmented boundary fit.
@@ -124,6 +126,7 @@ def _selector(mode, weights):
         "joint60",
         "q62",
         "q62b",
+        "q63",
     ):
         raise ValueError("unknown selector")
     if mode == "cosine":
@@ -133,6 +136,10 @@ def _selector(mode, weights):
         return None
     if not file.is_file():
         raise ValueError(f"Q56 requires {file}")
+    if mode == "q63":
+        from q63_predicate import Predicate
+
+        return Predicate(weights)
     if mode == "q62b":
         from q62_fusion import Fusion
 
@@ -350,6 +357,11 @@ def main(argv=None):
     )
     variants = extract.add_mutually_exclusive_group()
     variants.add_argument(
+        "--scoped-q63",
+        action="store_true",
+        help="Q63 event identity and six verbs per span. Requires Q62b weights and q63-background.npy.",
+    )
+    variants.add_argument(
         "--scoped-local",
         action="store_true",
         help="Q62b with local identity cues and guarded verb fusion. Also requires q62-presence.npy.",
@@ -415,9 +427,10 @@ def main(argv=None):
                 "joint60",
                 "q62",
                 "q62b",
+                "q63",
             ),
             default="auto",
-            help="Auto uses Q56 when installed. Joint60 uses q60.npz with the original keys. Projected adds five swap keys per unanchored event. Relative adds two more probes. Q62 and Q62b expand to thirteen event candidates. Explicit selection requires --cache or --cloudflare.",
+            help="Auto uses Q56 when installed. Joint60 uses q60.npz with the original keys. Projected adds five swap keys per unanchored event. Relative adds two more probes. Q62 and Q62b use thirteen event candidates. Q63 uses 29. Explicit selection requires --cache or --cloudflare.",
         )
         _source(
             sub,
@@ -479,18 +492,27 @@ def main(argv=None):
 
             with a.report.open("r", encoding="utf-8", newline="") as report:
                 text = report.read(4097)
-            if a.scoped or a.scoped_local:
+            if a.scoped or a.scoped_local or a.scoped_q63:
                 from q62_context import fit
                 from q62_events import decode_scoped
                 from q62_identity import relation_model
 
+                options = {}
+                mode = "q62b" if a.scoped_local else "q62"
+                if a.scoped_q63:
+                    from q63_identity import predict
+                    from q63_predicate import AllVerbs
+
+                    mode = "q63"
+                    options = {"relation_reader": predict, "candidates": AllVerbs}
                 result = decode_scoped(
                     text,
                     fit(),
                     Generator(a.weights),
                     embeddings,
-                    _selector("q62b" if a.scoped_local else "q62", a.weights),
+                    _selector(mode, a.weights),
                     identity_model=relation_model() if a.scoped_local else None,
+                    **options,
                 )
                 print(json.dumps(result, ensure_ascii=False, allow_nan=False))
                 return 0
@@ -521,6 +543,10 @@ def main(argv=None):
             from q62_events import Expanded
 
             generator = Expanded(generator)
+        if a.selector == "q63":
+            from q63_predicate import AllVerbs
+
+            generator = AllVerbs(generator)
         if a.mode == "decode":
             result = decode(x, generator, embeddings, selector=selector)
         else:
