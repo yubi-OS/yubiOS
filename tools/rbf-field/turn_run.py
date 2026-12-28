@@ -17,7 +17,9 @@ from q55_freeze import digest
 from q55b_generate import Generator
 from q56_select import WEIGHT
 from q56v_acquire import verify
+from q57_cache import stream
 from turn_read import ARMS, readout
+from turn_relative import keys
 from turn_select import mirrors
 
 
@@ -28,7 +30,19 @@ def source(root):
     batches(root, "source", sorted({r["text"] for r in panel}, key=digest))
 
 
-def select(weights, root):
+def probes(root):
+    groups = load(root / "proposals.json")
+    terms = sorted(
+        {s for g in groups.values() for s in keys(g["options"][0]["frame"])}, key=digest
+    )
+    batches(root, "relative", terms)
+    save(
+        root / "probe-lock.json",
+        {"count": len(terms), "sha256": digest("\n".join(terms))},
+    )
+
+
+def select(weights, root, *, relative=False):
     """Freeze before joining labels. Model sees only one CLS row and a generated cache."""
     verify(weights)
     check_lock(root)
@@ -73,6 +87,23 @@ def select(weights, root):
         },
     )
     _, picks, gaps = readout(root)
+    extra_receipts = {}
+    if relative:
+        aux, meta = stream(root, "relative")
+        order = sorted(
+            {s for g in groups.values() for s in keys(g["options"][0]["frame"])},
+            key=digest,
+        )
+        if list(aux) != order or load(root / "probe-lock.json") != {
+            "count": len(order),
+            "sha256": digest("\n".join(order)),
+        }:
+            raise ValueError("relative key drift")
+        if set(aux).intersection(src):
+            raise ValueError("probe identical to source")
+        conditional = ssm._selector("relative", weights)
+        augmented = Offline({**bank, **aux})
+        routed = {}
     selected = {}
     for i, (o, item) in enumerate(zip(obs, delivered, strict=True)):
         k = o["key"]
@@ -83,6 +114,19 @@ def select(weights, root):
             raise ValueError("runtime projection mismatch")
         selected[k] = {
             tag: groups[k]["options"][int(picks[tag][i])]["text"] for tag in ARMS
+        }
+        if relative:
+            result = ssm.decode(by_key[k], gen, augmented, selector=conditional)
+            if result["verified"] or result["options"] != groups[k]["options"]:
+                raise ValueError("relative decision drift")
+            selected[k]["relative"] = result["selected"]["caption"]
+            routed[k] = result["selected"]["relative_used"]
+    if relative:
+        save(root / "routes.json", routed)
+        extra_receipts = {
+            "probes": meta,
+            "routes": sha(root / "routes.json"),
+            "probe-lock": sha(root / "probe-lock.json"),
         }
     inputs = sorted(
         {s for triple in selected.values() for s in triple.values()}, key=digest
@@ -105,14 +149,15 @@ def select(weights, root):
             "unique": len(inputs),
             "missing": len(missing),
             "keys": digest("\n".join(missing)),
+            **extra_receipts,
         },
     )
 
 
-def choose(weights, root):
+def choose(weights, root, *, relative=False):
     rank(weights, root)
     capture(root, weights)
-    select(weights, root)
+    select(weights, root, relative=relative)
 
 
 if __name__ == "__main__":
@@ -121,6 +166,10 @@ if __name__ == "__main__":
     root = Path(directory)
     if action == "source":
         source(root)
+    elif action == "probes":
+        probes(root)
+    elif action == "relative":
+        choose(Path(folder), root, relative=True)
     else:
         {"propose": propose, "choose": choose, "finish": finish}[action](
             Path(folder), root
