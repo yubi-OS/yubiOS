@@ -1,0 +1,103 @@
+{
+  "budget": 122,
+  "charges": {
+    "archive_lookup": 0,
+    "attempt": 35,
+    "directory": 2,
+    "titles": 8,
+    "verification": 15
+  },
+  "cost": 60,
+  "joint": [
+    [
+      "012",
+      true
+    ]
+  ],
+  "policy": "rescue",
+  "prediction": "supported",
+  "proof": [
+    {
+      "address": "43894fcaf0975a28",
+      "kind": "report",
+      "range": [
+        0,
+        69
+      ],
+      "slot": 0,
+      "source": "search",
+      "text": "On Wednesday morning at North, Deva mailed exactly 3 ribbons to Caro.",
+      "value": 1
+    },
+    {
+      "address": "352888aa3a389df5",
+      "kind": "report",
+      "range": [
+        0,
+        76
+      ],
+      "slot": 1,
+      "source": "search",
+      "text": "Exactly 3 ribbons were mailed to Caro by Deva on Wednesday morning at South.",
+      "value": 3
+    },
+    {
+      "address": "a7a44f3d207af2fc",
+      "kind": "report",
+      "range": [
+        0,
+        60
+      ],
+      "slot": 2,
+      "source": "search",
+      "text": "On Wednesday morning, Caro mailed exactly 3 ribbons to Deva.",
+      "value": 4
+    },
+    {
+      "address": "e942788f2e90bc58",
+      "kind": "no license",
+      "range": [
+        0,
+        100
+      ],
+      "slot": 4,
+      "source": "search",
+      "text": "No more than one mailing of ribbons between Caro and Deva was planned on Wednesday morning at South.",
+      "value": 0
+    }
+  ],
+  "query": "On Wednesday morning at North, Deva mailed exactly 3 ribbons to Caro.",
+  "reason": "certificate",
+  "trace": [
+    {
+      "address": "352888aa3a389df5",
+      "kind": "report",
+      "source": "search",
+      "title": "Dispatch journal"
+    },
+    {
+      "address": "e942788f2e90bc58",
+      "kind": "no license",
+      "source": "search",
+      "title": "South desk circular"
+    },
+    {
+      "address": "a7a44f3d207af2fc",
+      "kind": "report",
+      "source": "search",
+      "title": "Shift report"
+    },
+    {
+      "address": "f88a1fb3dde0b1f3",
+      "kind": "distractor",
+      "source": "search",
+      "title": "Shift report"
+    },
+    {
+      "address": "43894fcaf0975a28",
+      "kind": "report",
+      "source": "search",
+      "title": "North desk circular"
+    }
+  ]
+}

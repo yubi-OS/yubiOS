@@ -148,6 +148,12 @@ def build(folder, cache):
             old.add(r["text"], r["gold"])
             if name.startswith(("q59", "q60")):
                 previous.add(r["group"])
+        # Freeze the primary menu only. No primary choices have been scored.
+        if name == "q60run":
+            for texts in json.loads((base / "menu.json").read_text()).values():
+                for text in texts:
+                    old.add(text, parse(text))
+            continue
         for rec in json.loads((base / "selected.json").read_text()).values():
             for text in rec.values():
                 old.add(text, parse(text))
