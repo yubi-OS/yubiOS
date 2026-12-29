@@ -27,8 +27,8 @@ def classify(r, bank, arm):
     return "mixed"
 
 
-def diagnostics(folder):
-    rows, bank = record(folder)
+def diagnostics(folder, *, guarded=False):
+    rows, bank = record(folder, guarded=guarded)
     errors = defaultdict(lambda: defaultdict(Counter))
     contrast = defaultdict(lambda: defaultdict(Counter))
     cells = defaultdict(lambda: defaultdict(Counter))

@@ -11,12 +11,17 @@ from q64b_panel import accepted
 from q65_source import infer
 
 
-def decode(text, model, generator, cache):
+def decode(text, model, generator, cache, *, guarded=False):
     if not isinstance(text, str) or not text.strip() or len(text) > 4096:
         raise ValueError("expected report of up to 4096 characters")
     if cache is None:
         raise ValueError("Q65 events requires span feedback")
-    trace = infer(model, text)
+    if guarded:
+        from q65_caution import infer as cautious_infer
+
+        trace = cautious_infer(model, text)
+    else:
+        trace = infer(model, text)
     events = []
     for m in accepted(trace):
         start, end = m["span"]
@@ -38,7 +43,9 @@ def decode(text, model, generator, cache):
             pass
         else:
             event.update(
-                selection=dict(pick, selector="bound-q65"),
+                selection=dict(
+                    pick, selector="bound-q65-guarded" if guarded else "bound-q65"
+                ),
                 readback=readback(pick["frame"], cache),
                 status="proposed",
             )

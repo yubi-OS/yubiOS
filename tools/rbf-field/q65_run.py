@@ -24,20 +24,24 @@ NARROW = ("stock", "nine")
 RETURN = ("stock", "q56", "q64b", "nine", "q65")
 
 
-def frozen(folder, name):
+def archive(name, guarded=False):
+    return ROOT / (("guarded-" if guarded else "") + name)
+
+
+def frozen(folder, name, guarded=False):
     file = folder / (name + ".json")
-    if sha(file) != sha(ROOT / file.name):
+    if sha(file) != sha(archive(file.name, guarded)):
         raise ValueError("changed Q65 " + name)
     return load(file)
 
 
-def inputs(folder, weights):
+def inputs(folder, weights, *, guarded=False):
     if lock(weights) != load(HISTORY / "fit.json"):
         raise ValueError("Q63 controls changed")
     data, src = stream(folder, "source")
     spans, sub = stream(folder, "span")
-    audit = frozen(folder, "inventory")
-    design = frozen(folder, "design")
+    audit = frozen(folder, "inventory", guarded)
+    design = frozen(folder, "design", guarded)
     if (
         digest("\n".join(data)) != audit["inputs"]
         or digest("\n".join(spans)) != design["span_inputs"]
@@ -49,8 +53,8 @@ def inputs(folder, weights):
     return data | spans, src | sub
 
 
-def propose(folder, weights):
-    data, receipts = inputs(folder, weights)
+def propose(folder, weights, *, guarded=False):
+    data, receipts = inputs(folder, weights, guarded=guarded)
     g = Generator(weights)
     gen = AllVerbs(g)
     options = {}
@@ -89,8 +93,11 @@ def propose(folder, weights):
     )
 
 
-def readers(weights, file):
-    from q65_reader import Reader
+def readers(weights, file, *, guarded=False):
+    if guarded:
+        from q65_guarded import Guarded as Reader
+    else:
+        from q65_reader import Reader
 
     old = Router(weights)
     current = Reader(weights, file)
@@ -112,12 +119,12 @@ def readers(weights, file):
     )
 
 
-def choose(folder, weights):
-    source, receipts = inputs(folder, weights)
-    meta = frozen(folder, "lists")
+def choose(folder, weights, *, guarded=False):
+    source, receipts = inputs(folder, weights, guarded=guarded)
+    meta = frozen(folder, "lists", guarded)
     keys, hashes = stream(folder, "keys")
-    menus = frozen(folder, "menu")
-    captions = frozen(folder, "captions")
+    menus = frozen(folder, "menu", guarded)
+    captions = frozen(folder, "captions", guarded)
     model = folder / "q65.npz"
     if (
         list(keys) != captions
@@ -127,7 +134,7 @@ def choose(folder, weights):
         or meta["q64"] != sha(ROOT.parent / "q64/router.json")
     ):
         raise ValueError("model, order or inputs drift")
-    controls = readers(weights, model)
+    controls = readers(weights, model, guarded=guarded)
     picks = {}
     selected = set()
     extra = set()
@@ -166,6 +173,7 @@ def choose(folder, weights):
         folder / "choices.json",
         {
             "arms": list(ARMS),
+            **({"variant": "guarded"} if guarded else {}),
             "picks": sha(folder / "picks.json"),
             "model": sha(model),
             "keys": hashes,

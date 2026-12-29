@@ -224,11 +224,17 @@ def inventory(folder):
     return report
 
 
-def prepare(folder):
-    import q65_source as reader
+def prepare(folder, *, guarded=False):
+    if guarded:
+        import q65_caution as reader
+        from q65_replica import generate as reports
+    else:
+        import q65_source as reader
+
+        reports = rows
 
     base, prior, model = q64_panel.models(), q64b_bind.fit(), reader.fit()
-    texts = {r["text"] for r in rows()}
+    texts = {r["text"] for r in reports()}
     if texts.intersection(reader.train_texts()):
         raise ValueError("source training overlap")
     spans = set()

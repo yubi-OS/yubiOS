@@ -28,11 +28,11 @@ def orient(f, actor):
     return f if actor == f["actor"] else dict(f, actor=f["recipient"], recipient=actor)
 
 
-def deliver(folder, weights):
-    source, _ = inputs(folder, weights)
+def deliver(folder, weights, *, guarded=False):
+    source, _ = inputs(folder, weights, guarded=guarded)
     keys, meta = stream(folder, "keys")
     extra, hashes = stream(folder, "extra")
-    choices = frozen(folder, "choices")
+    choices = frozen(folder, "choices", guarded)
     if (
         meta != choices["keys"]
         or digest("\n".join(extra)) != choices["extra_digest"]
@@ -40,13 +40,13 @@ def deliver(folder, weights):
         or len(extra) != choices["extra"]
     ):
         raise ValueError("return inputs changed")
-    rows, bank = record(folder)
-    menus, picks = [frozen(folder, n) for n in ("menu", "picks")]
+    rows, bank = record(folder, guarded=guarded)
+    menus, picks = [frozen(folder, n, guarded) for n in ("menu", "picks")]
     feedback = Frozen(source | keys | extra)
     captions = list(keys)
     generator = Generator(weights)
     gen = AllVerbs(generator)
-    models = readers(weights, folder / "q65.npz")
+    models = readers(weights, folder / "q65.npz", guarded=guarded)
     fitted = q65_source.fit()
 
     @cache
@@ -68,7 +68,7 @@ def deliver(folder, weights):
     for r in rows:
         t = r["text"]
         k = digest(t)
-        result = decode(t, fitted, generator, feedback)
+        result = decode(t, fitted, generator, feedback, guarded=guarded)
         if (
             result["scope"] != trace[k]["trace"]
             or result["verified"]
@@ -109,7 +109,7 @@ def deliver(folder, weights):
             parity[arm] += 1
     delivery = {}
     returns = {}
-    for name, rs in groups(rows):
+    for name, rs in groups(rows, guarded=guarded):
         agg = Counter()
         for r in rs:
             before, after = outcome[digest(r["text"])]
@@ -164,7 +164,13 @@ def deliver(folder, weights):
         "runtime": parity,
         "source": delivery,
         "vector": returns,
-        "stages": stages(rows, source, keys, bank, group_fn=groups),
+        "stages": stages(
+            rows,
+            source,
+            keys,
+            bank,
+            group_fn=lambda data: groups(data, guarded=guarded),
+        ),
         "extra": hashes,
         "journal_regression": ledger,
         "passive": gates,

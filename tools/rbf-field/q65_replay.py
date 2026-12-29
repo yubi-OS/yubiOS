@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 
 import q65_panel
 import q65_reader
+import q65_replica
 import q65_run
 import ssm_weights
 import torch
@@ -20,9 +21,9 @@ from q65_panel import ROOT
 from q65_score import score
 
 
-def gates(results, delivery):
+def gates(results, delivery, *, guarded=False):
     decisions = {
-        name: all(results[name].values())
+        name: bool(results[name]) and all(results[name].values())
         for name in ("vector", "preservation", "source")
     }
     expected = {}
@@ -45,7 +46,8 @@ def gates(results, delivery):
     )
     if (
         delivery["passive"] != expected
-        or runtime["reports"] != sum(load(ROOT / "inventory.json")["counts"].values())
+        or runtime["reports"]
+        != sum(load(q65_run.archive("inventory.json", guarded))["counts"].values())
         or any(runtime[a] != singles for a in ("stock", "nine", "q65"))
         or delivery["journal_regression"] != load(ROOT.parent / "q64/ledger.json")
     ):
@@ -55,16 +57,17 @@ def gates(results, delivery):
     return decisions
 
 
-def check(folder, *names):
+def check(folder, *names, guarded=False):
     for name in names:
-        if sha(folder / name) != sha(ROOT / name):
+        if sha(folder / name) != sha(q65_run.archive(name, guarded)):
             raise ValueError("Q65 replay drift in " + name)
 
 
-def run(folder, kit=None, history=None):
-    q65_panel.inventory(folder)
-    q65_panel.prepare(folder)
-    check(folder, "inventory.json", "panel.json", "design.json")
+def run(folder, kit=None, history=None, *, guarded=False):
+    panel = q65_replica if guarded else q65_panel
+    panel.inventory(folder)
+    q65_panel.prepare(folder, guarded=guarded)
+    check(folder, "inventory.json", "panel.json", "design.json", guarded=guarded)
     if (
         sha(ROOT / "q65.npz") != load(ROOT / "fit.json")["model"]
         or sha(Path(q65_reader.__file__)) != load(ROOT / "fit.json")["reader"]
@@ -80,29 +83,43 @@ def run(folder, kit=None, history=None):
         ssm_weights.install(weights, replay=True)
         for tag in ("source", "span"):
             restore(folder, kit, tag)
-        q65_run.propose(folder, weights)
-        check(folder, "menu.json", "captions.json", "lists.json")
+        q65_run.propose(folder, weights, guarded=guarded)
+        check(folder, "menu.json", "captions.json", "lists.json", guarded=guarded)
         restore(folder, kit, "keys")
-        q65_run.choose(folder, weights)
-        check(folder, "choices.json", "picks.json")
+        q65_run.choose(folder, weights, guarded=guarded)
+        check(folder, "choices.json", "picks.json", guarded=guarded)
         restore(folder, kit, "extra")
-        delivery = deliver(folder, weights)
-        controls(folder, weights)
-        check(folder, "controls.json")
-        check(folder, "delivery.json")
+        delivery = deliver(folder, weights, guarded=guarded)
+        if guarded:
+            from q65_comparison import compare
+
+            compare(folder, weights)
+        else:
+            controls(folder, weights)
+        check(folder, "controls.json", guarded=guarded)
+        check(folder, "delivery.json", guarded=guarded)
     else:
         for name in ("menu", "captions", "lists", "choices", "picks"):
-            shutil.copyfile(ROOT / (name + ".json"), folder / (name + ".json"))
-        delivery = load(ROOT / "delivery.json")
-    result = score(folder)
-    diagnostics(folder)
-    save(folder / "gates.json", gates(result, delivery))
-    check(folder, "results.json", "recount.json", "diagnostics.json", "gates.json")
+            shutil.copyfile(
+                q65_run.archive(name + ".json", guarded), folder / (name + ".json")
+            )
+        delivery = load(q65_run.archive("delivery.json", guarded))
+    result = score(folder, guarded=guarded)
+    diagnostics(folder, guarded=guarded)
+    save(folder / "gates.json", gates(result, delivery, guarded=guarded))
+    check(
+        folder,
+        "results.json",
+        "recount.json",
+        "diagnostics.json",
+        "gates.json",
+        guarded=guarded,
+    )
     return {
         "reproduced": True,
         "numerical": bool(kit),
         "refit": bool(history),
-        "gates": gates(result, delivery),
+        "gates": gates(result, delivery, guarded=guarded),
     }
 
 
@@ -114,7 +131,12 @@ if __name__ == "__main__":
         type=Path,
         help="Directory with package62, package63, package64 and package64b",
     )
+    parser.add_argument(
+        "--guarded", action="store_true", help="Replay the separate follow-up panel"
+    )
     args = parser.parse_args()
     torch.set_num_threads(1)
     with TemporaryDirectory() as tmp:
-        print(json.dumps(run(Path(tmp), args.private, args.history)))
+        print(
+            json.dumps(run(Path(tmp), args.private, args.history, guarded=args.guarded))
+        )

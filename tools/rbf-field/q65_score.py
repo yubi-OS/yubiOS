@@ -17,11 +17,11 @@ from q65_recount import recount
 from q65_run import ARMS, NARROW, frozen
 
 
-def record(folder):
-    rows = frozen(folder, "panel")
-    meta = frozen(folder, "lists")
-    choices = frozen(folder, "choices")
-    design = frozen(folder, "design")
+def record(folder, *, guarded=False):
+    rows = frozen(folder, "panel", guarded)
+    meta = frozen(folder, "lists", guarded)
+    choices = frozen(folder, "choices", guarded)
+    design = frozen(folder, "design", guarded)
     for name, h in (
         ("menu", meta["menu"]),
         ("captions", meta["captions"]),
@@ -31,7 +31,9 @@ def record(folder):
     ):
         if sha(folder / (name + ".json")) != h:
             raise ValueError("changed " + name)
-    if choices["arms"] != list(ARMS):
+    if choices["arms"] != list(ARMS) or choices.get("variant") != (
+        "guarded" if guarded else None
+    ):
         raise ValueError("unregistered reader order")
     cuts, captions, menus, picks = [
         load(folder / (k + ".json")) for k in ("cuts", "captions", "menu", "picks")
@@ -82,7 +84,7 @@ def record(folder):
     return rows, bank
 
 
-def groups(rows):
+def groups(rows, *, guarded=False):
     for family in FAMILIES:
         rs = [r for r in rows if r["type"] == family]
         yield family, [r for r in rs if r["view"] != "clean"]
@@ -93,6 +95,10 @@ def groups(rows):
     authored = [r for r in rows if r["type"] in ("single", "dual", "empty")]
     yield "authored", authored
     seen = history()[1]
+    if guarded:
+        import q65_panel
+
+        seen = seen | {signature(f) for r in q65_panel.rows() for f in r["facts"]}
     yield (
         "unseen_facts",
         [
@@ -168,25 +174,37 @@ def agree(test, independent):
             raise ValueError("independent comparison failed " + key)
 
 
-def guard_regression():
+def guard_regression(*, guarded=False):
     from q64b_panel import rows
 
-    model = q65_source.fit()
+    if guarded:
+        import q65_caution as reader
+    else:
+        reader = q65_source
+    model = reader.fit()
     texts = [r["text"] for r in rows() if r["type"] in ("guard", "empty")]
+    if guarded:
+        import q65_panel
+
+        texts.extend(
+            r["text"] for r in q65_panel.rows() if r["type"] in ("guard", "empty")
+        )
     return {
         "n": len(texts),
-        "proposals": sum(bool(accepted(q65_source.infer(model, t))) for t in texts),
+        "proposals": sum(bool(accepted(reader.infer(model, t))) for t in texts),
     }
 
 
-def score(folder):
-    data, bank = record(folder)
-    audit = recount(folder)
+def score(folder, *, guarded=False):
+    from q65_replica import SIZES
+
+    data, bank = record(folder, guarded=guarded)
+    audit = recount(folder, sizes=SIZES if guarded else None)
     save(folder / "recount.json", audit)
     summary = {}
     tests = {}
     pairs = {}
-    for name, rs in groups(data):
+    for name, rs in groups(data, guarded=guarded):
         result = {"whole": {}, "source": {}}
         for branch, fn, arms in (
             ("whole", whole, ARMS),
@@ -228,7 +246,7 @@ def score(folder):
             z = compare(rs, bank, method, "bound", path=source)
             agree(z, audit["paired"][name]["source"][method])
             tests[name]["source"][method] = z
-    prior_guards = guard_regression()
+    prior_guards = guard_regression(guarded=guarded)
     vector, keep, scope = {}, {}, {}
     for name in FAMILIES:
         z = tests[name]

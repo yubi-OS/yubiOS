@@ -42,6 +42,8 @@ class Guarded(Reader):
             [frames[i] for i in ids],
             cos[ids],
         )
+        # Expose the original routing signal even when its score was masked.
+        details["proposal_score"] = result["proposal_score"]
         i = ids[k]
         return dict(
             selector="q65-guarded",

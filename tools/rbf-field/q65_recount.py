@@ -151,7 +151,7 @@ def _empty():
     }
 
 
-def recount(folder):
+def recount(folder, *, sizes=None):
     """Read exactly the locked panel, cuts, captions, menus, choices and picks."""
 
     def read(name):
@@ -166,7 +166,7 @@ def recount(folder):
         raise ValueError("reader order or picks changed")
     picks = json.loads(raw)
     if (
-        Counter(r["type"] for r in rows) != SIZES
+        Counter(r["type"] for r in rows) != (sizes if sizes is not None else SIZES)
         or len({r["id"] for r in rows}) != len(rows)
         or len(rows) != len(cuts)
         or set(cuts) != {digest(r["text"]) for r in rows}
