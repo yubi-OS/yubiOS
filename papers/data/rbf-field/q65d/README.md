@@ -4,7 +4,7 @@
 
 ## What to verify
 
-The primary study and confirmation are separate. Each contains 1,960 main reports and 48 additional triplets. Evaluate a single method against every required condition on its own reports. The descriptive Q65c comparator uses its original field selector. The matched Q56 control uses the original parameters at 29, the refit uses Q62’s historical direction fit and stock uses the original nine offers. The diagnostic chart keys never appear on a candidate menu.
+The primary study, confirmation and recovery trial are separate. Each contains 1,960 main reports and 48 additional triplets. Evaluate a single method against every required condition on its own reports. The descriptive Q65c comparator uses its original field selector. The matched Q56 control uses the original parameters at 29, the refit uses Q62’s historical direction fit and stock uses the original nine offers. The diagnostic chart keys never appear on a candidate menu.
 
 | Item | Primary | Confirmation |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ The primary study and confirmation are separate. Each contains 1,960 main report
 | Return and journal checks | [Delivery](delivery.json) | [Delivery](confirmation/delivery.json) |
 | Joint verdict | [Gates](gates.json) | [Gates](confirmation/gates.json) |
 
-The two experiments share the [pair model](pair.npz), [training receipt](training.json), earlier verb specialist and frozen Q56, Q62, Q64b and Q65 parameters. In the confirmation evidence table, `original` is the primary Q65d reader and `q65d` is the complement reader. The original Q65d was evaluated at revision `0a73fee435274209bece3f543f24ca77c5a15f02`. A manifest's `prior_dispatch` stores earlier hashes of shared code that acquired additional trial dispatch. Model bytes and original trial decisions are unchanged. The historical reader hashes in the previous runs remain available at the identified revisions.
+The experiments share the [pair model](pair.npz), [training receipt](training.json), earlier verb specialist and frozen Q56, Q62, Q64b and Q65 parameters. In the confirmation evidence table, `original` is the primary Q65d reader and `q65d` is the complement reader. The original Q65d was evaluated at revision `0a73fee435274209bece3f543f24ca77c5a15f02`. A manifest's `prior_dispatch` stores earlier hashes of shared code that acquired additional trial dispatch. Model bytes and original trial decisions are unchanged. The historical reader hashes in the previous runs remain available at the identified revisions.
 
 ## Public replay
 
@@ -37,7 +37,7 @@ PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -B -m pytest -q "$t"
 
 ## Numerical replay
 
-The [archive receipts](archives.json) identify two private ZIP files. Set `primary` and `confirmation` to the extracted directories for `ssm-q65d-inputs.zip` and `ssm-q65d-confirmation-inputs.zip`. Verify the outer and inner archive hashes before replay. Do not post the text, vectors, caches or row decisions. The six vector streams include reports, spans, candidate and diagnostic keys, return keys, and separate span and passive streams for the triplets. New texts use Cloudflare BGE-M3 CLS. Previously collected candidate or return vectors can be reused only for identical input text.
+The [archive receipts](archives.json) identify the private ZIP files. Set `primary` and `confirmation` to the extracted directories for `ssm-q65d-inputs.zip` and `ssm-q65d-confirmation-inputs.zip`. Verify the outer and inner archive hashes before replay. Do not post the text, vectors, caches or row decisions. The six vector streams include reports, spans, candidate and diagnostic keys, return keys, and separate span and passive streams for the triplets. New texts use Cloudflare BGE-M3 CLS. Previously collected candidate or return vectors can be reused only for identical input text.
 
 ```bash
 (cd "$primary" && sha256sum -c SHA256SUMS)
@@ -75,3 +75,23 @@ for sel in q65d-confirm-nine q65d-confirm; do
 done
 python -B "$t/ssm.py" events "$confirmation/example.txt" --q65d-complement --weights "$kit" --cache "$confirmation/cache.json"
 ```
+
+## Source recovery evaluation
+
+The revised source reader runs with the confirmation vector parameters and the original candidate budget. [Recovery protocol](recovery/PLAN.md) · [Hashes](recovery/fingerprints.json) · [Seal](recovery/seal.json) · [Counts](recovery/results.json) · [Recount](recovery/recount.json) · [Triplets](recovery/warrants-results.json) · [Readback](recovery/delivery.json) · [Gate decision](recovery/gates.json).
+
+The additional evidence table uses `q65d` for recovery, `complement` for the preceding source reader and `original` for the first Q65d reader. The first two trial results retain their own labels and verdicts. All three numerical replays require only the relevant private kit and the checkout. The direct [development audit](recovery-audit.json) separately requires the two earlier kits and evaluates neither binding nor delivery.
+
+Set `recovery` to the extracted `ssm-q65d-recovery-inputs.zip`. Use the same environment, tool location and installed weights as above.
+
+```bash
+python -B "$t/q65d_replay.py" --recovery --fingerprints
+python -B "$t/q65d_replay.py" --recovery
+(cd "$recovery" && sha256sum -c SHA256SUMS)
+python -B "$t/q65d_replay.py" --recovery --private "$recovery"
+python -B "$t/q65d_recovery_audit.py" "$primary" "$confirmation"
+python -B "$t/ssm.py" decode "$recovery/query.f32" --weights "$kit" --cache "$recovery/cache.json" --selector q65d-confirm
+python -B "$t/ssm.py" events "$recovery/example.txt" --weights "$kit" --cache "$recovery/cache.json" --q65d-recovery
+```
+
+The source output carries clause bounds and, where applicable, a `context` or `warrant` entry inside `scope`. Keep those with the event. An unqualified passive caption is insufficient to reconstruct temporal restrictions or who corroborated the claim.

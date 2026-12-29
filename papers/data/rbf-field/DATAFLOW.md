@@ -4486,3 +4486,22 @@ The new 29-option reader lets the score choose freely when the two Q56 reference
 The revised source rule completed 9/48 triplets (five positive, four negative) versus 1/48 for original Q65d and 0/48 for Q65c. It emitted nothing on all 96 uncertain and unrelated cases but missed 39 of 48 corroborations. The triplet ranking held at direct reading, menu binding and passive return. A strict gain with zero false alarms can coexist with low recall.
 
 **One source requirement failed.** The confirmation delivered 143/160 authored reports against 148 for Q64b binding, 141 for matched stock and 120 for Q64. It got 84/96 singles, 11/16 doubles and all 48 nonassertions. The passive path retained 142 authored lists. The 128 generated nonassertions and 1,480 historical controls had no false emissions. Both competitive families reached 448/512 before passive return. The reader completed none of the 128 generated doubles against Q64b’s 128. The phrase “the closing register also shows that” was enough to lose the second event. The reader also confused temporal “that” with an embedded claim. These failures motivated the [source recovery protocol](q65d/recovery/PLAN.md).
+
+### Recovery with the confirmation selector held fixed
+
+[Protocol](q65d/recovery/PLAN.md) · [Results](q65d/recovery/results.json) · [Recount](q65d/recovery/recount.json) · [Delivery](q65d/recovery/delivery.json) · [Triplets](q65d/recovery/warrants-results.json) · [Decision](q65d/recovery/gates.json)
+
+The [development audit](q65d/recovery-audit.json) recovered both earlier sets of 48 triplets directly and restored the missed confirmation doubles. The independent test shows how much those familiar templates overstate performance. All 2,835 observations, including 875 spans, survived lossless transport. Every menu was nonempty. There were 16,785 distinct captions and 1,616 chart keys.
+
+| Complete facts | Request /512 | Agenda /512 | Clean /512 | Authored singles /96 | Competitive passive /1,024 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Q56 at 9 | 148 | 194 | 468 | 61 | 340 |
+| Q65d at 9 | 260 | 322 | 476 | 69 | 579 |
+| Q56 at 29 | 137 | 183 | 466 | 64 | 318 |
+| Refitted Q56 at 29 | 125 | 176 | 451 | 65 | — |
+| Q65c at 29 | 314 | 240 | 481 | 70 | 552 |
+| Q65d at 29 | 342 | 377 | 486 | 74 | 715 |
+
+**Source recovery passed.** The reader retained 150/160 authored reports against 66 for Q64, 149 for matched stock and 139 for Q64b binding. It got 86/96 singles, 16/16 doubles, all 48 authored nonassertions and 128/128 generated doubles. It made zero false assertions on the 176 fresh and 1,656 earlier controls, and recovered none of eight unsupported predicates. Ordered request and agenda lists went from 512 and 448 to 512 and 444 after passive readback. It completed 12/48 fresh triplets at each stage against 0 for Q65c, 10 for original Q65d and 6 for confirmation. It withheld on all 96 uncertain and unrelated cases but missed 36 valid confirmations.
+
+**Two direction bounds failed.** On requests the wide reader got 426 directions right against 414 at nine and 415 at 29. The 33 repairs and 21 regressions against stock gave a paired interval of [−2.93, +8.79] percentage points. Against width-matched Q56, 29 repairs and 18 regressions gave [−3.125, +8.40]. The worst block lost six directions out of 32 against the matched reference. Both lower bounds crossed the −2 point limit. This motivated a [final prospective test](q65d/validation/PLAN.md) of the evidence required to release the sender constraint.

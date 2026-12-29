@@ -6492,3 +6492,21 @@ J_3=\frac1n\sum_i U_i A_i B_i,\qquad
 The primary reader obtained 48, 22 and 46 marginal successes on 48 triplets, with 20 complete. Its two false assertions on unrelated support failed the zero-error requirement. Always withholding would give zero complete triplets. A missing menu option is an unsupported slot and cannot count as successful withholding. The follow-up is evaluated on its own denominator.
 
 In the confirmation the smallest directional lower bound was −9/512, or −1.76 points. Every preservation check passed. The revised evidence reader got 48, 9 and 48 marginal successes, hence exactly 9 complete triplets. The only failed condition was the authored source floor. Relative to Q64b it gained ten correct nonassertions, lost ten singles and lost five doubles, giving a deficit of five complete reports. Success on one branch cannot compensate for a failed condition on another.
+
+### Retaining the scope of a recovered event
+
+When a candidate was deferred by the strict reader, let $`A`$ require an exact match of character interval and six event fields to Q64b. Let $`C`$ identify a supported context, such as a documentary statement or a temporal modifier, and $`U`$ mark a disqualifying cue such as uncertainty, a quotation or an unresolved restriction. For the direct recovery branch use
+
+```math
+R_{\mathrm{direct}}=A\land C\land\neg U.
+```
+
+This is a conjunction of dependent checks. It is not a product of independent likelihoods. The separate corroboration path still needs a compatible evidence phrase and unique antecedent. A time-qualified negative must retain its original scope. For a report interval $`I`$ inside a larger interval $`T`$,
+
+```math
+\neg\exists t\in I:\ E(t)
+\quad\not\Rightarrow\quad
+\neg\exists t\in T:\ E(t).
+```
+
+For example, denying a Monday transfer leaves Tuesday open. The source trace preserves context. The six-field menu and passive score measure only the transfer projection. A correct projection cannot certify that a bare caption preserved the time interval. A caller must keep the original scope with the proposal.
