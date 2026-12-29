@@ -14,7 +14,20 @@ from q64b_panel import accepted
 from q64b_score import paired
 from q65_panel import FAMILIES, TYPES, history, signature
 from q65_recount import recount
-from q65_run import CONFIRM, D_CONFIRM, DEFAULT, FINAL, Q65B, Q65C, Q65D, frozen
+from q65_run import (
+    B_TRIALS,
+    C_TRIALS,
+    CONFIRM,
+    D_CONFIRM,
+    D_RECOVERY,
+    D_TRIALS,
+    DEFAULT,
+    FINAL,
+    Q65B,
+    Q65C,
+    Q65D,
+    frozen,
+)
 
 
 def record(folder, *, guarded=False, trial=DEFAULT):
@@ -32,15 +45,11 @@ def record(folder, *, guarded=False, trial=DEFAULT):
         if sha(folder / (name + ".json")) != h:
             raise ValueError("changed " + name)
     if choices["arms"] != list(trial.arms) or choices.get("variant") != (
-        trial.target
-        if trial in (Q65B, Q65C, CONFIRM, FINAL, Q65D, D_CONFIRM)
-        else "guarded"
-        if guarded
-        else None
+        trial.target if trial in B_TRIALS else "guarded" if guarded else None
     ):
         raise ValueError("unregistered reader order")
-    if trial in (Q65B, Q65C, CONFIRM, FINAL, Q65D, D_CONFIRM):
-        if trial == D_CONFIRM:
+    if trial in B_TRIALS:
+        if trial in (D_CONFIRM, D_RECOVERY):
             import q65d_confirm_reader as reader
         elif trial == Q65D:
             import q65d_reader as reader
@@ -120,8 +129,8 @@ def groups(rows, *, guarded=False, trial=DEFAULT, folder=None):
         yield name, [r for r in rows if r["type"] == name]
     authored = [r for r in rows if r["type"] in ("single", "dual", "empty")]
     yield "authored", authored
-    if trial in (Q65B, Q65C, CONFIRM, FINAL, Q65D, D_CONFIRM):
-        if trial in (Q65C, CONFIRM, FINAL, Q65D, D_CONFIRM):
+    if trial in B_TRIALS:
+        if trial in C_TRIALS:
             import q65c_panel as panel
         else:
             import q65b_panel as panel
@@ -146,8 +155,10 @@ def groups(rows, *, guarded=False, trial=DEFAULT, folder=None):
                     and r["new_dyad"] == flag
                 ],
             )
-        if trial in (CONFIRM, FINAL, Q65D, D_CONFIRM):
-            if trial == D_CONFIRM:
+        if trial in (CONFIRM, FINAL, *D_TRIALS):
+            if trial == D_RECOVERY:
+                import q65d_recovery_panel as extended
+            elif trial == D_CONFIRM:
                 import q65d_confirm_panel as extended
             elif trial == Q65D:
                 import q65d_panel as extended
@@ -242,8 +253,10 @@ def agree(test, independent):
 def guard_regression(folder=None, *, guarded=False, trial=DEFAULT):
     from q64b_panel import rows
 
-    if trial in (Q65B, Q65C, CONFIRM, FINAL, Q65D, D_CONFIRM):
-        if trial == D_CONFIRM:
+    if trial in B_TRIALS:
+        if trial == D_RECOVERY:
+            import q65d_recovery as reader
+        elif trial == D_CONFIRM:
             import q65d_complement as reader
         elif trial == Q65D:
             import q65d_source as reader
@@ -265,14 +278,14 @@ def guard_regression(folder=None, *, guarded=False, trial=DEFAULT):
         texts.extend(
             r["text"] for r in q65_panel.rows() if r["type"] in ("guard", "empty")
         )
-    if trial in (Q65B, Q65C, CONFIRM, FINAL, Q65D, D_CONFIRM):
+    if trial in B_TRIALS:
         for name in ("panel", "guarded-panel"):
             texts.extend(
                 r["text"]
                 for r in load(DEFAULT.root / (name + ".json"))
                 if r["type"] in ("guard", "empty")
             )
-    if trial in (Q65C, CONFIRM, FINAL, Q65D, D_CONFIRM):
+    if trial in C_TRIALS:
         previous = load(folder / "old-evidence.json")
         if (
             sha(folder / "old-evidence.json")
@@ -284,19 +297,19 @@ def guard_regression(folder=None, *, guarded=False, trial=DEFAULT):
             for r in load(Q65B.root / "panel.json") + previous
             if r["type"] in ("guard", "empty")
         )
-    if trial in (CONFIRM, FINAL, Q65D, D_CONFIRM):
+    if trial in (CONFIRM, FINAL, *D_TRIALS):
         for file, manifest, key in (
             ("previous.json", "inventory.json", "panel"),
             ("second.json", "scope-lock.json", "challenge"),
             ("third.json", "evidence-lock.json", "challenge"),
             *(
                 [("joint.json", "confirmation/inventory.json", "panel")]
-                if trial in (FINAL, Q65D, D_CONFIRM)
+                if trial in (FINAL, *D_TRIALS)
                 else []
             ),
             *(
                 [("final.json", "final/inventory.json", "panel")]
-                if trial in (Q65D, D_CONFIRM)
+                if trial in D_TRIALS
                 else []
             ),
         ):
@@ -307,7 +320,12 @@ def guard_regression(folder=None, *, guarded=False, trial=DEFAULT):
                 for r in load(folder / file)
                 if r["type"] in ("guard", "empty")
             )
-    if trial == D_CONFIRM:
+    if trial == D_RECOVERY:
+        file = folder / "confirmation.json"
+        if sha(file) != load(D_CONFIRM.root / "inventory.json")["panel"]:
+            raise ValueError("changed confirmation panel")
+        texts.extend(r["text"] for r in load(file) if r["type"] in ("guard", "empty"))
+    if trial in (D_CONFIRM, D_RECOVERY):
         file = folder / "primary.json"
         if sha(file) != load(Q65D.root / "inventory.json")["panel"]:
             raise ValueError("changed primary panel")
@@ -327,14 +345,10 @@ def score(folder, *, guarded=False, trial=DEFAULT):
     data, bank = record(folder, guarded=guarded, trial=trial)
     audit = recount(
         folder,
-        sizes=B_SIZES
-        if trial in (Q65B, Q65C, CONFIRM, FINAL, Q65D, D_CONFIRM)
-        else SIZES
-        if guarded
-        else None,
+        sizes=B_SIZES if trial in B_TRIALS else SIZES if guarded else None,
         q65b=trial == Q65B,
         q65c=trial in (Q65C, CONFIRM, FINAL),
-        q65d=trial in (Q65D, D_CONFIRM),
+        q65d=trial in D_TRIALS,
     )
     save(folder / "recount.json", audit)
     summary = {}
@@ -379,7 +393,7 @@ def score(folder, *, guarded=False, trial=DEFAULT):
             a: compare(clean, bank, a, target) for a in trial.arms[:-1]
         }
         tests[name]["clean_nine"] = compare(clean, bank, "stock", "nine")
-        if trial in (Q65B, Q65C, CONFIRM, FINAL, Q65D, D_CONFIRM):
+        if trial in B_TRIALS:
             tests[name]["nine_prior"] = {
                 m: compare(rs, bank, "q65_nine", "nine", m)
                 for m in ("exact", "direction", "negative", "verb")
@@ -396,7 +410,7 @@ def score(folder, *, guarded=False, trial=DEFAULT):
                     else tests[name]["clean"][a]
                 )
                 agree(z, audit["paired"][name]["clean"][a])
-        if trial in (Q65D, D_CONFIRM):
+        if trial in D_TRIALS:
             tests[name]["nine_q65c"] = {
                 m: compare(rs, bank, "q65c_nine", "nine", m)
                 for m in ("exact", "direction", "negative", "verb")
@@ -436,7 +450,7 @@ def score(folder, *, guarded=False, trial=DEFAULT):
         single[target]["exact"] > single[k]["exact"] for k in ("stock", "q56", "refit")
     )
     keep["single"] = single[target]["exact"] >= single["q64b"]["exact"]
-    if trial in (Q65B, Q65C, CONFIRM, FINAL, Q65D, D_CONFIRM):
+    if trial in B_TRIALS:
         for arm, prior in (("nine", "q65_nine"), (target, "q65")):
             keep[arm + "_single_vs_q65"] = (
                 single[arm]["exact"] >= single[prior]["exact"]
@@ -457,7 +471,7 @@ def score(folder, *, guarded=False, trial=DEFAULT):
     scope["prior"] = s["bound"]["exact"] >= s["prior"]["exact"]
     for name in ("guard", "empty"):
         scope[name] = not summary[name]["source"]["bound"]["false_alarm"]
-    if trial in (Q65C, CONFIRM, FINAL, Q65D, D_CONFIRM):
+    if trial in C_TRIALS:
         scope["pre_menu"] = all(
             not summary[key]["source"]["direct"]["false_alarm"]
             for key in ("guard", "empty")

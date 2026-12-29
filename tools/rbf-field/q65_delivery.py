@@ -19,8 +19,11 @@ from q64_panel import ROOT as PRIOR
 from q65_events import decode
 from q65_panel import FAMILIES
 from q65_run import (
+    B_TRIALS,
+    C_TRIALS,
     CONFIRM,
     D_CONFIRM,
+    D_RECOVERY,
     DEFAULT,
     FINAL,
     Q65B,
@@ -40,7 +43,7 @@ def orient(f, actor):
 
 
 def journal_result(ledger, trial):
-    if trial in (Q65C, CONFIRM, FINAL, Q65D, D_CONFIRM):
+    if trial in C_TRIALS:
         # The numerical run checks the exact historical ledger before publication.
         return {key: value for key, value in ledger.items() if key != "row_sha256"}
     return ledger
@@ -65,7 +68,11 @@ def deliver(folder, weights, *, guarded=False, trial=DEFAULT):
     generator = Generator(weights)
     gen = AllVerbs(generator)
     models = readers(weights, folder / "q65.npz", guarded=guarded, trial=trial)
-    if trial == D_CONFIRM:
+    if trial == D_RECOVERY:
+        import q65d_recovery
+
+        fitted = q65d_recovery.fit()
+    elif trial == D_CONFIRM:
         import q65d_complement
 
         fitted = q65d_complement.fit()
@@ -114,6 +121,7 @@ def deliver(folder, weights, *, guarded=False, trial=DEFAULT):
             evidence_scope=trial in (CONFIRM, FINAL),
             q65d=trial == Q65D,
             complement=trial == D_CONFIRM,
+            recovery=trial == D_RECOVERY,
         )
         if (
             result["scope"] != trace[k]["trace"]
@@ -220,7 +228,7 @@ def deliver(folder, weights, *, guarded=False, trial=DEFAULT):
             ),
         ),
         "extra": {"batches": len(hashes), "rows": len(extra)}
-        if trial in (Q65B, Q65C, CONFIRM, FINAL, Q65D, D_CONFIRM)
+        if trial in B_TRIALS
         else hashes,
         "journal_regression": journal_result(ledger, trial),
         "passive": gates,

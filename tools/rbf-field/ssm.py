@@ -48,6 +48,7 @@ Use events --q64 for assertion spans, separate roles and passive readback.
 Use --selector q64b for single-vector polarity or events --q64b for source binding.
 Use --selector q65 for 29 options or q65-nine for the original nine.
 Use --selector q65d-confirm or q65d-confirm-nine for the confirmation trial.
+Use events --q65d-recovery for the source recovery trial.
 Use events --q65d-complement for explicit complement matching.
 Use --selector q65d or q65d-nine for constrained participant scoring.
 Use events --q65d for proposition-specific corroboration.
@@ -460,6 +461,11 @@ def main(argv=None):
     )
     variants = extract.add_mutually_exclusive_group()
     variants.add_argument(
+        "--q65d-recovery",
+        action="store_true",
+        help="Keep direct and time-scoped claims separate from reported evidence.",
+    )
+    variants.add_argument(
         "--q65d-complement",
         action="store_true",
         help="Require the evidence complement to support the selected proposition.",
@@ -683,7 +689,8 @@ def main(argv=None):
             with a.report.open("r", encoding="utf-8", newline="") as report:
                 text = report.read(4097)
             if (
-                a.q65d_complement
+                a.q65d_recovery
+                or a.q65d_complement
                 or a.q65d
                 or a.q65c_evidence
                 or a.q65c_commitment
@@ -696,7 +703,9 @@ def main(argv=None):
             ):
                 from q65_events import decode as read_q65
 
-                if a.q65d_complement:
+                if a.q65d_recovery:
+                    from q65d_recovery import fit
+                elif a.q65d_complement:
                     from q65d_complement import fit
                 elif a.q65d:
                     from q65d_source import fit
@@ -718,6 +727,7 @@ def main(argv=None):
                     q65c=a.q65c,
                     q65d=a.q65d,
                     complement=a.q65d_complement,
+                    recovery=a.q65d_recovery,
                     commitment=a.q65c_commitment,
                     evidence_scope=a.q65c_evidence,
                     evidence=a.q65b_evidence,

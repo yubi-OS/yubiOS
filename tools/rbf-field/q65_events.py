@@ -23,6 +23,7 @@ def decode(
     q65c=False,
     q65d=False,
     complement=False,
+    recovery=False,
     commitment=False,
     evidence_scope=False,
     evidence=False,
@@ -31,9 +32,9 @@ def decode(
         raise ValueError("expected report of up to 4096 characters")
     if cache is None:
         raise ValueError("Q65 events requires span feedback")
-    if q65d or complement:
+    if q65d or complement or recovery:
         if (
-            (q65d and complement)
+            (sum((q65d, complement, recovery)) > 1)
             or evidence_scope
             or commitment
             or q65c
@@ -43,13 +44,21 @@ def decode(
             or q65b
         ):
             raise ValueError("choose one Q65 source variant")
-        if complement:
+        if recovery:
+            from q65d_recovery import infer as warranted
+        elif complement:
             from q65d_complement import infer as warranted
         else:
             from q65d_source import infer as warranted
 
         trace = warranted(model, text)
-        selector = "bound-q65d-complement" if complement else "bound-q65d"
+        selector = (
+            "bound-q65d-recovery"
+            if recovery
+            else "bound-q65d-complement"
+            if complement
+            else "bound-q65d"
+        )
     elif evidence_scope:
         if commitment or q65c or evidence or qualified or guarded or q65b:
             raise ValueError("choose one Q65 source variant")

@@ -36,6 +36,15 @@ def readers(confirmation=False):
         return READERS
     import q65d_complement
 
+    if confirmation == "recovery":
+        import q65d_recovery
+
+        return {
+            "q65c": q65c_evidence,
+            "original": q65d_source,
+            "complement": q65d_complement,
+            "q65d": q65d_recovery,
+        }
     return {"q65c": q65c_evidence, "original": q65d_source, "q65d": q65d_complement}
 
 
@@ -155,7 +164,7 @@ def _split(rows, predictions, conditions):
 def gates(tables, *, confirmation=False):
     checks = {}
     baselines = ("q65c", "original") if confirmation else ("q65c",)
-    if set(tables) != {"q65d", *baselines}:
+    if set(tables) != set(readers(confirmation)):
         raise ValueError("wrong evidence comparison readers")
     for stage in ("direct", "bound"):
         proposed = tables["q65d"][stage]["all"]

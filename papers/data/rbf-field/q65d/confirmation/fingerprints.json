@@ -38,15 +38,15 @@
     "tools/rbf-field/q62_selector.py": "2ce5f3aa8eded341d67ec664530bb52957d6a7cead9b872ac60c3c0992e7abed",
     "tools/rbf-field/q63_predicate.py": "4effe205ff54a2822955f0e31865b4be408d176ca0bc7fe0a808bb1957064b96",
     "tools/rbf-field/q64b_score.py": "a3e185cd2cc69a78fd8915a1e6dbe37c2ec53eecd92ef5069484af128079c663",
-    "tools/rbf-field/q65_delivery.py": "41bd913e8dd77ced1274813a0aa195d787cdbe55222e1e380c17442c6da1bb86",
-    "tools/rbf-field/q65_diagnostics.py": "2b4ff5c94e2aa4ce88e01cf993ea847263ca795a052120b33779c712a5410616",
-    "tools/rbf-field/q65_events.py": "da2d139c346bfdcb7b624d0be0f4d79fefdd6c19b6ff3102c87cb9abdb502ccd",
+    "tools/rbf-field/q65_delivery.py": "8849ac186470b5bdbd9c721eeaa7c48ee15c173953e7abd028c49d3a900db42e",
+    "tools/rbf-field/q65_diagnostics.py": "e5005bac35be26ade9244ebc7dce544e6bda8fb679db565e57f0e5835eb71a4f",
+    "tools/rbf-field/q65_events.py": "f7ca26db8f02ebba12c6dedc225a44d8b5e919e18c30a1a11630729cb9eea70a",
     "tools/rbf-field/q65_panel.py": "60014e5fe0443c4b320788ebba5483969613a1c68b6e2c562cea466e61003916",
     "tools/rbf-field/q65_reader.py": "d62eadfdba8934912dca4cef7836f2f8233b7305c20ab22ad0843b9a95db975c",
     "tools/rbf-field/q65_recount.py": "b8184694ed0d41613ab817752e8cb9479492bf117f143d564f32237389cdc2e3",
     "tools/rbf-field/q65_replay.py": "e5e3e12b066e5e2b36effc3feb6356f8a015277a31d2896d078c0e379ec22562",
-    "tools/rbf-field/q65_run.py": "d4a455ae62a5f5852354965b32ccbf273d7842f6b871c1137a5db62d111ae20b",
-    "tools/rbf-field/q65_score.py": "33f115aa4cf815783331bd96b4af58dfc88982650200890f3550f2b8c40fb1ed",
+    "tools/rbf-field/q65_run.py": "7b6de5c72135a3f81a473e5ad7f616c0bd612ae0e4947df11856b6e725beb3d0",
+    "tools/rbf-field/q65_score.py": "6838501e51bf4d862df7b583f4e83d3da574340dec26ec3085f2c3e85925e443",
     "tools/rbf-field/q65b_panel.py": "49760f233e05f4c7c91aa431f9ade15a4c3e9d0f1dcbe2e5e66308324ca43fe2",
     "tools/rbf-field/q65b_reader.py": "703ad4d60a6e8dde39354f538b1ecfd54a4304809b6e54f5e2efb413bac7972e",
     "tools/rbf-field/q65b_replay.py": "a2a011176c77c9c0828f824fc6cfb1ba132836b5d7e2963aa0362c764bda48d7",
@@ -57,7 +57,7 @@
     "tools/rbf-field/q65c_evidence.py": "69aa4b6e1e20688fc10e17c92bb414cd8bf97cbf6020cd94982a26c0c8fabe7c",
     "tools/rbf-field/q65c_final_panel.py": "efd3a75eed61ed5661205e516764d515006e225283b558eed6394e58ad4ff0f7",
     "tools/rbf-field/q65c_final_reader.py": "01088cc75b3cb29fcbef0f11c1002e6a700d75b281a6ec66289780835456ebe9",
-    "tools/rbf-field/q65c_mechanism.py": "20cc8e09ffaccfd9ba9599173efb96acee6ad97634036d9db52b9e3a4460385c",
+    "tools/rbf-field/q65c_mechanism.py": "e55154607d2f8659ea3792c451ef6acab224c64ebfbc76a6e139829aa68dbb4f",
     "tools/rbf-field/q65c_panel.py": "d62633fff2ba6af2c57ec904041c9bf246fc1fa1fca6f5f93b2586ba886ff52c",
     "tools/rbf-field/q65c_reader.py": "71559e6d99aab58a0eee3cae53c71a1f7c66b2ed415786427fcee7f30135cde3",
     "tools/rbf-field/q65c_regression.py": "55942a0421c3cf7b9c016dda75aca85ede370d01542af88cba12e9e863937512",
@@ -66,15 +66,15 @@
     "tools/rbf-field/q65c_scope_score.py": "ad7d8dc665030d17d1f3cddd0e2789ab36e8763b044523caec5699d9f7fafca2",
     "tools/rbf-field/q65c_source.py": "b5b4ca330cd9e42283345a0adea5e33f586f5525f724be867637aaed3041ae90",
     "tools/rbf-field/q65d_complement.py": "93c959189de68f342b5eec8d479abfb42ab8cb24d91f7c86485c7b7b02040bb5",
-    "tools/rbf-field/q65d_confirm_panel.py": "7854588706ad4f472075839330b1216daa760563ef0c4ed4f7b99624441340d1",
+    "tools/rbf-field/q65d_confirm_panel.py": "240e4c4c098669b3d6358b910de2650b599d96132f4e66a8127f69eed5612196",
     "tools/rbf-field/q65d_confirm_reader.py": "8179134e094a047f3dcff227b57b80544211ed474a59ebcfaeb4326972a8e3d3",
-    "tools/rbf-field/q65d_evidence_test.py": "29885d1c86c98193e917432ce053c33d7adbcdd1cd4823210c26bb3dee6d0852",
+    "tools/rbf-field/q65d_evidence_test.py": "6c28b75a347c6e2d39c5de074fbbec6cfb049edf08c29010fd601ffe339d384c",
     "tools/rbf-field/q65d_fit.py": "a68abbb60bb1893afa4e600f45d4b9f64964822a97750182f40983a3e3b451bb",
     "tools/rbf-field/q65d_panel.py": "6ef60c9017b6a83d42f7437ffa020356ac94a9e6025fa04b0f8773053662b40e",
     "tools/rbf-field/q65d_reader.py": "684f6c97eb5e017232a7d5b49c92e6101f60d13fe8b2d19c7aa0baf0fbd82c17",
-    "tools/rbf-field/q65d_replay.py": "a2c624ec6fa96782f334a2941f1cc43f28a9c2e6ef9da9ee04ad00c154de1c56",
+    "tools/rbf-field/q65d_replay.py": "85ebcb661afbad1692af7de88535886cdee5d05835f256f1b7f38392ceb29c0d",
     "tools/rbf-field/q65d_source.py": "7edfae58eca5684d4f0b6d4f7d27c170a531c2f49de04b5486335e082f664732",
-    "tools/rbf-field/ssm.py": "ba3508fb3860f380b2e9f9708a544c53e73897c713e3ee5c1286a93220b2c2ab"
+    "tools/rbf-field/ssm.py": "133056d96197d4c881845926563466291aa79bff3abb3157fbf8eca5d56b5a86"
   },
   "inputs": {
     "blind.json": "9503bf8fed23b9ba4b5969c7589c861738d9d32fbdec3e604f65965b332281be",
@@ -95,5 +95,20 @@
     "primary.json": "340cb2abc68f64e40318aaefc0527432e53259a5e074a6284f31d9a08da146fc",
     "first-warrants.json": "19daf48ed9980e33b20085f671f8dfcafde26e8c0d7f2fbc7d2b65570d58f01e"
   },
-  "source_batches": "f328d3ee649185685712a87e892685d5daa8f45cfe3483da68e67d221f5ba47b"
+  "source_batches": "f328d3ee649185685712a87e892685d5daa8f45cfe3483da68e67d221f5ba47b",
+  "prior_dispatch": {
+    "revision": "12f7c31fbdb0f4a72e2a41189a7ab33b25e079f4",
+    "hashes": {
+      "tools/rbf-field/q65_delivery.py": "41bd913e8dd77ced1274813a0aa195d787cdbe55222e1e380c17442c6da1bb86",
+      "tools/rbf-field/q65_diagnostics.py": "2b4ff5c94e2aa4ce88e01cf993ea847263ca795a052120b33779c712a5410616",
+      "tools/rbf-field/q65_events.py": "da2d139c346bfdcb7b624d0be0f4d79fefdd6c19b6ff3102c87cb9abdb502ccd",
+      "tools/rbf-field/q65_run.py": "d4a455ae62a5f5852354965b32ccbf273d7842f6b871c1137a5db62d111ae20b",
+      "tools/rbf-field/q65_score.py": "33f115aa4cf815783331bd96b4af58dfc88982650200890f3550f2b8c40fb1ed",
+      "tools/rbf-field/q65c_mechanism.py": "20cc8e09ffaccfd9ba9599173efb96acee6ad97634036d9db52b9e3a4460385c",
+      "tools/rbf-field/q65d_confirm_panel.py": "7854588706ad4f472075839330b1216daa760563ef0c4ed4f7b99624441340d1",
+      "tools/rbf-field/q65d_evidence_test.py": "29885d1c86c98193e917432ce053c33d7adbcdd1cd4823210c26bb3dee6d0852",
+      "tools/rbf-field/q65d_replay.py": "a2c624ec6fa96782f334a2941f1cc43f28a9c2e6ef9da9ee04ad00c154de1c56",
+      "tools/rbf-field/ssm.py": "ba3508fb3860f380b2e9f9708a544c53e73897c713e3ee5c1286a93220b2c2ab"
+    }
+  }
 }

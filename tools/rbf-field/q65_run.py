@@ -66,6 +66,12 @@ Q65D = Trial(
 D_CONFIRM = replace(Q65D, root=Q65D.root / "confirmation")
 
 
+D_RECOVERY = replace(Q65D, root=Q65D.root / "recovery")
+D_TRIALS = (Q65D, D_CONFIRM, D_RECOVERY)
+C_TRIALS = (Q65C, CONFIRM, FINAL, *D_TRIALS)
+B_TRIALS = (Q65B, *C_TRIALS)
+
+
 def archive(name, guarded=False, *, trial=DEFAULT):
     if guarded and trial != DEFAULT:
         raise ValueError("guarded is a Q65-only trial")
@@ -74,7 +80,7 @@ def archive(name, guarded=False, *, trial=DEFAULT):
 
 def frozen(folder, name, guarded=False, *, trial=DEFAULT):
     file = folder / (name + ".json")
-    if trial in (Q65C, CONFIRM, FINAL, Q65D, D_CONFIRM) and name == "lists":
+    if trial in C_TRIALS and name == "lists":
         if sha(file) != sha(folder / "frozen" / file.name):
             raise ValueError("changed private Q65c lists")
         meta = load(file)
@@ -82,15 +88,15 @@ def frozen(folder, name, guarded=False, *, trial=DEFAULT):
         if any(meta[k] != v for k, v in counts.items()):
             raise ValueError("changed Q65c menu totals")
         return meta
-    if trial in (Q65C, CONFIRM, FINAL, Q65D, D_CONFIRM) and name == "panel":
+    if trial in C_TRIALS and name == "panel":
         if sha(file) != frozen(folder, "inventory", trial=trial)["panel"]:
             raise ValueError("changed Q65c panel")
         return load(file)
-    if trial in (Q65B, Q65C, CONFIRM, FINAL, Q65D, D_CONFIRM) and name == "choices":
+    if trial in B_TRIALS and name == "choices":
         if sha(file) != load(trial.root / "seal.json")["receipt"]:
             raise ValueError("changed private Q65 choices")
         return load(file)
-    if trial in (Q65B, Q65C, CONFIRM, FINAL, Q65D, D_CONFIRM) and name in (
+    if trial in B_TRIALS and name in (
         "captions",
         "menu",
         "picks",
@@ -159,7 +165,7 @@ def propose(folder, weights, *, guarded=False, trial=DEFAULT):
         folder / "lists.json",
         {
             "source": digest(json.dumps(receipts, sort_keys=True))
-            if trial in (Q65C, CONFIRM, FINAL, Q65D, D_CONFIRM)
+            if trial in C_TRIALS
             else receipts,
             "observations": len(options),
             "codec": len(data),
@@ -183,19 +189,19 @@ def readers(weights, file, *, guarded=False, trial=DEFAULT):
     old = Router(weights)
     current = Reader(weights, file)
     additional = []
-    if trial in (Q65B, Q65C, CONFIRM, FINAL, Q65D, D_CONFIRM):
+    if trial in B_TRIALS:
         from q65b_reader import Reader as NewReader
 
         additional.extend([NewReader(weights, file)] * 2)
-    if trial in (Q65C, CONFIRM, FINAL, Q65D, D_CONFIRM):
+    if trial in C_TRIALS:
         if trial == FINAL:
             from q65c_final_reader import Reader as Selective
         else:
             from q65c_reader import Reader as Selective
 
         additional.extend([Selective(weights, file)] * 2)
-    if trial in (Q65D, D_CONFIRM):
-        if trial == D_CONFIRM:
+    if trial in D_TRIALS:
+        if trial in (D_CONFIRM, D_RECOVERY):
             from q65d_confirm_reader import Reader as Joint
         else:
             from q65d_reader import Reader as Joint
@@ -231,7 +237,7 @@ def choose(folder, weights, *, guarded=False, trial=DEFAULT):
         list(keys) != captions
         or (
             digest(json.dumps(receipts, sort_keys=True))
-            if trial in (Q65C, CONFIRM, FINAL, Q65D, D_CONFIRM)
+            if trial in C_TRIALS
             else receipts
         )
         != meta["source"]
@@ -288,12 +294,12 @@ def choose(folder, weights, *, guarded=False, trial=DEFAULT):
                             "q65c_final_reader.py"
                             if trial == FINAL
                             else "q65d_confirm_reader.py"
-                            if trial == D_CONFIRM
+                            if trial in (D_CONFIRM, D_RECOVERY)
                             else trial.target + "_reader.py"
                         )
                     ),
                 }
-                if trial in (Q65B, Q65C, CONFIRM, FINAL, Q65D, D_CONFIRM)
+                if trial in B_TRIALS
                 else {}
             ),
             **({"variant": "guarded"} if guarded else {}),

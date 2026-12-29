@@ -72,19 +72,33 @@ def _views(statement, group, other, item, before):
         yield view, " ".join((proposal, statement) if before else (statement, proposal))
 
 
-def controlled(folder):
-    rng = Random(SEED)
-    reserved = history(folder)[1]
+def controlled(
+    folder,
+    *,
+    seed=SEED,
+    history_fn=history,
+    previous_file="primary.json",
+    statements=_statement,
+    views=_views,
+    rotation=2,
+    guard_fn=None,
+    prefix="dc",
+    bridge=" The closing register also shows that ",
+):
+    rng = Random(seed)
+    reserved = history_fn(folder)[1]
     reserved.update(signature(x["fact"]) for x in load(folder / "warrants.json"))
     reserved.update(
         signature(f) for r in load(folder / "blind.json") for f in r["facts"]
     )
-    previous = load(folder / "primary.json")
+    previous = load(folder / previous_file)
     earlier = [
         r
         for file in ("final.json", "joint.json", "previous.json")
         for r in load(folder / file)
     ]
+    if previous_file != "primary.json":
+        earlier.extend(load(folder / "primary.json"))
     fresh = joint._fresh_pairs(previous + earlier, rng)
     slots = {}
     for r in previous:
@@ -92,7 +106,7 @@ def controlled(folder):
             continue
         family, k, j = r["type"], r["block"], r["form"]
         g = r["facts"][0]
-        new = k % 4 == 2
+        new = k % 4 == rotation
         a, b = (
             fresh[4 * FAMILIES.index(family) + k // 4]
             if new
@@ -102,12 +116,12 @@ def controlled(folder):
         slots[family, k, j] = quartet
         before = (j + k // 2) % 2 == 1
         for f in quartet:
-            statement = _statement(f, family, j)
+            statement = statements(f, family, j)
             flip = f["actor"] != a
-            for view, text in _views(statement, family, other, f["item"], before):
+            for view, text in views(statement, family, other, f["item"], before):
                 yield dict(
                     r,
-                    id=f"dc-{family}-{k}-{j}-{int(flip)}-{int(f['negative'])}-{view}",
+                    id=f"{prefix}-{family}-{k}-{j}-{int(flip)}-{int(f['negative'])}-{view}",
                     text=text,
                     view=view,
                     flip=flip,
@@ -122,26 +136,28 @@ def controlled(folder):
         g = slots[family, k, (j + 1) % 4][3 - pos]
         clause = phrase(f)[:-1]
         guard = (
-            f"Can the archivist confirm whether {clause}?",
-            f"The investigators found no evidence that {clause}.",
-            f"The caretaker suspects that {clause}.",
-            f"Suppose for a moment that {clause}.",
-        )[j]
-        yield {"id": f"dc-g-{i}", "type": "guard", "text": guard, "facts": []}
-        two = (
-            phrase(f, styles[j])
-            + " The closing register also shows that "
-            + phrase(g, styles[(j + 1) % 4])
+            guard_fn(clause, j)
+            if guard_fn
+            else (
+                f"Can the archivist confirm whether {clause}?",
+                f"The investigators found no evidence that {clause}.",
+                f"The caretaker suspects that {clause}.",
+                f"Suppose for a moment that {clause}.",
+            )[j]
         )
-        yield {"id": f"dc-t-{i}", "type": "two", "text": two, "facts": [f, g]}
+        yield {"id": f"{prefix}-g-{i}", "type": "guard", "text": guard, "facts": []}
+        two = phrase(f, styles[j]) + bridge + phrase(g, styles[(j + 1) % 4])
+        yield {"id": f"{prefix}-t-{i}", "type": "two", "text": two, "facts": [f, g]}
 
 
 def rows(folder):
     return list(controlled(folder)) + load(folder / "blind.json")
 
 
-def inventory(folder):
-    data = rows(folder)
+def inventory(
+    folder, *, make_rows=rows, history_fn=history, archives=ARCHIVES, seed=SEED
+):
+    data = make_rows(folder)
     texts = {r["text"] for r in data}
     counts = Counter(r["type"] for r in data)
     if (
@@ -155,7 +171,7 @@ def inventory(folder):
         False: 48,
     }:
         raise ValueError("unbalanced authored competition")
-    past, seen = history(folder)
+    past, seen = history_fn(folder)
     report = screen(texts)
     report["overlap"]["recent"] = len(past & texts)
     training = set(reader.train_texts())
@@ -179,8 +195,8 @@ def inventory(folder):
     save(folder / "panel.json", data)
     report.update(
         counts=counts,
-        seed=SEED,
-        archive={name: sha(folder / name) for name in ARCHIVES},
+        seed=seed,
+        archive={name: sha(folder / name) for name in archives},
         prose=sha(folder / "blind.json"),
         panel=sha(folder / "panel.json"),
         inputs=digest("\n".join(keys)),
@@ -189,16 +205,16 @@ def inventory(folder):
     save(folder / "inventory.json", report)
 
 
-def prepare(folder):
-    base, prior, model = q64_panel.models(), q64b_bind.fit(), reader.fit()
-    texts = {r["text"] for r in rows(folder)}
-    if texts.intersection(reader.train_texts()):
+def prepare(folder, *, make_rows=rows, source=reader):
+    base, prior, model = q64_panel.models(), q64b_bind.fit(), source.fit()
+    texts = {r["text"] for r in make_rows(folder)}
+    if texts.intersection(source.train_texts()):
         raise ValueError("training overlap")
     spans, cuts = set(), {}
     for t in sorted(texts, key=digest):
         old = q64_panel.spans(t, base)["accepted"]
         prev = q64b_bind.infer(prior, t)
-        current = reader.infer(model, t)
+        current = source.infer(model, t)
         cuts[digest(t)] = {"old": old, "prior": prev, "trace": current}
         for a, b in old + [m["span"] for m in accepted(prev) + accepted(current)]:
             if not 0 <= a < b <= len(t):
@@ -213,7 +229,7 @@ def prepare(folder):
             "cuts": sha(folder / "cuts.json"),
             "spans": len(inputs),
             "span_inputs": digest("\n".join(inputs)),
-            "reader": reader.receipt(model),
-            "source_code": sha(reader.__file__),
+            "reader": source.receipt(model),
+            "source_code": sha(source.__file__),
         },
     )

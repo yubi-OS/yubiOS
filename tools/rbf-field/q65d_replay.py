@@ -34,7 +34,15 @@ def _panel(trial):
         import q65d_confirm_panel
 
         return q65d_confirm_panel
+    if trial == q65_run.D_RECOVERY:
+        import q65d_recovery_panel
+
+        return q65d_recovery_panel
     raise ValueError("unknown Q65d trial")
+
+
+def evidence_mode(trial):
+    return "recovery" if trial == q65_run.D_RECOVERY else trial != TRIAL
 
 
 def fingerprints(kit=None, trial=TRIAL):
@@ -45,6 +53,8 @@ def checkpoints(kit=None, trial=TRIAL):
     """Link the trained correction to the three earlier panels, never this one."""
     fingerprints(kit, trial)
     source = "q65d_source.py" if trial == TRIAL else "q65d_complement.py"
+    if trial == q65_run.D_RECOVERY:
+        source = "q65d_recovery.py"
     training = load(ROOT / "training.json")
     base = load(q65_run.DEFAULT.root / "fit.json")
     prior = load(q65_run.Q65B.root / "fit.json")
@@ -221,7 +231,7 @@ def check_recount(result, audit):
 
 def check_decisions(result, trial=TRIAL):
     """Apply the unchanged Q65c rules with Q65d in the challenger slot."""
-    expected = 1304 if trial == TRIAL else 1480
+    expected = {TRIAL: 1304, q65_run.D_CONFIRM: 1480, q65_run.D_RECOVERY: 1656}[trial]
     if result["guard_regression"]["n"] != expected:
         raise ValueError("incomplete historical controls")
     # Only the wide challenger changes name. Keep all baselines, including
@@ -263,7 +273,7 @@ def aggregate(trial=TRIAL):
     transitions(load(trial.root / "mechanism.json"), result)
     check_decisions(result, trial)
     report = load(trial.root / "warrants-results.json")
-    check_warrants(report, inventory["archive"], confirmation=trial != TRIAL)
+    check_warrants(report, inventory["archive"], confirmation=evidence_mode(trial))
     decisions = gates(result, delivery, report, trial)
     if not comparisons or decisions != load(trial.root / "gates.json"):
         raise ValueError("joint decision drift")
@@ -279,7 +289,7 @@ def check(folder, *names, trial=TRIAL):
 def run(folder, kit, trial=TRIAL):
     """Regenerate menus and choices. Never read archived decisions as inputs."""
     panel = _panel(trial)
-    confirmation = trial != TRIAL
+    confirmation = evidence_mode(trial)
     checkpoints(kit, trial)
     for name in ("blind.json", *panel.ARCHIVES):
         shutil.copyfile(kit / name, folder / name)
@@ -341,8 +351,19 @@ if __name__ == "__main__":
         action="store_true",
         help="Check the fresh three-reader qualification trial",
     )
+    parser.add_argument(
+        "--recovery", action="store_true", help="Check the fresh source recovery trial"
+    )
     args = parser.parse_args()
-    selected = q65_run.D_CONFIRM if args.confirmation else TRIAL
+    if args.recovery and args.confirmation:
+        parser.error("choose one Q65d panel")
+    selected = (
+        q65_run.D_RECOVERY
+        if args.recovery
+        else q65_run.D_CONFIRM
+        if args.confirmation
+        else TRIAL
+    )
     torch.set_num_threads(1)
     if args.fingerprints:
         print(json.dumps(fingerprints(args.private, selected)))
