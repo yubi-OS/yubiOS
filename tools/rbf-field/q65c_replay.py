@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 
 import q65_run
 import q65c_ablation
+import q65c_confirm_panel
 import q65c_mechanism
 import q65c_panel
 import ssm_weights
@@ -25,15 +26,15 @@ TRIAL = q65_run.Q65C
 ROOT = TRIAL.root
 
 
-def check(folder, *names):
+def check(folder, *names, root=ROOT):
     for name in names:
-        if sha(folder / name) != sha(ROOT / name):
+        if sha(folder / name) != sha(root / name):
             raise ValueError("Q65c replay drift in " + name)
 
 
-def fingerprints(kit=None):
+def fingerprints(kit=None, root=ROOT):
     """Corroborate local code and weights, then private inputs if supplied."""
-    manifest = load(ROOT / "fingerprints.json")
+    manifest = load(root / "fingerprints.json")
     if manifest["algorithm"] != "SHA-256":
         raise ValueError("unknown fingerprint format")
     here = Path(__file__).resolve().parents[2]
@@ -160,17 +161,20 @@ def check_decisions(result):
             raise ValueError("inconsistent gate " + key)
 
 
-def aggregate():
+def aggregate(trial=TRIAL):
     """Public checks cannot recreate the withheld vector or text observations."""
     checkpoints()
-    result = load(ROOT / "results.json")
-    delivery = load(ROOT / "delivery.json")
-    inventory = load(ROOT / "inventory.json")
-    size = sum(inventory["counts"].values()) + load(ROOT / "design.json")["spans"]
-    menus = load(ROOT / "lists.json")
-    seal = load(ROOT / "seal.json")
+    root = trial.root
+    if trial == q65_run.CONFIRM:
+        fingerprints(root=root)
+    result = load(root / "results.json")
+    delivery = load(root / "delivery.json")
+    inventory = load(root / "inventory.json")
+    size = sum(inventory["counts"].values()) + load(root / "design.json")["spans"]
+    menus = load(root / "lists.json")
+    seal = load(root / "seal.json")
     if (
-        list(TRIAL.arms) != seal["arms"]
+        list(trial.arms) != seal["arms"]
         or inventory["counts"] != q65c_panel.SIZES
         or size != menus["observations"]
         or size != menus["codec"]
@@ -178,7 +182,7 @@ def aggregate():
     ):
         raise ValueError("inventory or seal drift")
     comparisons = verify_paired(result["paired"])
-    audit = load(ROOT / "recount.json")
+    audit = load(root / "recount.json")
     for name, branches in audit["counts"].items():
         for branch, arms in branches.items():
             for arm, counts in arms.items():
@@ -188,32 +192,36 @@ def aggregate():
     for name in FAMILIES:
         tests = result["paired"][name]
         counts = result["counts"][name]["whole"]
-        for arm in TRIAL.arms[:-1]:
+        for arm in trial.arms[:-1]:
             if (
                 tests[arm]["exact"]["gain"]
                 != counts["q65c"]["exact"] - counts[arm]["exact"]
             ):
                 raise ValueError("paired total drift")
-    transitions(load(ROOT / "mechanism.json"), result)
+    transitions(load(root / "mechanism.json"), result)
     check_decisions(result)
-    decisions = gates(result, delivery, trial=TRIAL)
-    if not comparisons or decisions != load(ROOT / "gates.json"):
+    decisions = gates(result, delivery, trial=trial)
+    if not comparisons or decisions != load(root / "gates.json"):
         raise ValueError("joint decision drift")
     return {"paired": comparisons, "numerical": False, "gates": decisions}
 
 
-def run(folder, kit):
+def run(folder, kit, trial=TRIAL):
     """Regenerate the menu and all selections without using stored choices."""
     checkpoints()
-    fingerprints(kit)
+    root = trial.root
+    confirmation = trial == q65_run.CONFIRM
+    panel = q65c_confirm_panel if confirmation else q65c_panel
+    fingerprints(kit, root)
     fit = load(kit / "fit.json")
     if sha(Path(__file__).with_name("q65c_reader.py")) != fit["reader"]:
         raise ValueError("reader drift")
-    for file in ("blind.json", "old-evidence.json"):
+    history = panel.ARCHIVES if confirmation else ("old-evidence.json",)
+    for file in ("blind.json", *history):
         shutil.copyfile(kit / file, folder / file)
-    q65c_panel.inventory(folder)
-    q65c_panel.prepare(folder)
-    check(folder, "inventory.json", "design.json")
+    panel.inventory(folder)
+    panel.prepare(folder)
+    check(folder, "inventory.json", "design.json", root=root)
     weights = folder / "weights"
     ssm_weights.install(weights, replay=True)
     if (
@@ -224,31 +232,33 @@ def run(folder, kit):
     shutil.copyfile(q65_run.DEFAULT.root / "q65.npz", folder / "q65.npz")
     for tag in ("source", "span"):
         restore(folder, kit, tag)
-    q65_run.propose(folder, weights, trial=TRIAL)
+    q65_run.propose(folder, weights, trial=trial)
     (folder / "frozen").mkdir()
     shutil.copyfile(kit / "lists.json", folder / "frozen/lists.json")
-    q65_run.frozen(folder, "lists", trial=TRIAL)
+    q65_run.frozen(folder, "lists", trial=trial)
     restore(folder, kit, "keys")
-    q65_run.choose(folder, weights, trial=TRIAL)
-    q65_run.frozen(folder, "choices", trial=TRIAL)
+    q65_run.choose(folder, weights, trial=trial)
+    q65_run.frozen(folder, "choices", trial=trial)
     restore(folder, kit, "extra")
-    delivery = deliver(folder, weights, trial=TRIAL)
-    check(folder, "delivery.json")
-    result = score(folder, trial=TRIAL)
-    diagnostics(folder, trial=TRIAL)
-    q65c_mechanism.run(folder)
-    q65c_ablation.run(folder, weights)
-    save(folder / "gates.json", gates(result, delivery, trial=TRIAL))
+    delivery = deliver(folder, weights, trial=trial)
+    check(folder, "delivery.json", root=root)
+    result = score(folder, trial=trial)
+    diagnostics(folder, trial=trial)
+    q65c_mechanism.run(folder, trial=trial)
+    check(folder, "mechanism.json", root=root)
+    if not confirmation:
+        q65c_ablation.run(folder, weights)
+        check(folder, "ablation.json", root=root)
+    save(folder / "gates.json", gates(result, delivery, trial=trial))
     check(
         folder,
         "results.json",
         "recount.json",
         "diagnostics.json",
-        "mechanism.json",
-        "ablation.json",
         "gates.json",
+        root=root,
     )
-    return {**aggregate(), "numerical": True}
+    return {**aggregate(trial), "numerical": True}
 
 
 if __name__ == "__main__":
@@ -259,10 +269,22 @@ if __name__ == "__main__":
     parser.add_argument(
         "--fingerprints", action="store_true", help="Verify only the SHA-256 manifest"
     )
+    parser.add_argument(
+        "--confirmation",
+        action="store_true",
+        help="Run the fresh joint confirmation with the evidence amendment",
+    )
     args = parser.parse_args()
+    selected = q65_run.CONFIRM if args.confirmation else TRIAL
     if args.fingerprints:
-        print(json.dumps(fingerprints(args.private)))
+        print(json.dumps(fingerprints(args.private, selected.root)))
         raise SystemExit(0)
     torch.set_num_threads(1)
     with TemporaryDirectory() as tmp:
-        print(json.dumps(run(Path(tmp), args.private) if args.private else aggregate()))
+        print(
+            json.dumps(
+                run(Path(tmp), args.private, selected)
+                if args.private
+                else aggregate(selected)
+            )
+        )

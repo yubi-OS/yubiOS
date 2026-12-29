@@ -66,7 +66,8 @@ def test_report_uses_matched_widths_and_keeps_only_counts(monkeypatch, tmp_path)
         assert folder == tmp_path and trial == Q65C
         return rows, bank
 
-    def groups(data, *, trial):
+    def groups(data, *, trial, folder):
+        assert folder == tmp_path
         assert data is rows and trial == Q65C
         for name in (*diag.GROUPS, "request_clean", "agenda_clean"):
             if name != "clean":

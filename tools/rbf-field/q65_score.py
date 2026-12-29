@@ -104,7 +104,7 @@ def record(folder, *, guarded=False, trial=DEFAULT):
     return rows, bank
 
 
-def groups(rows, *, guarded=False, trial=DEFAULT):
+def groups(rows, *, guarded=False, trial=DEFAULT, folder=None):
     for family in FAMILIES:
         rs = [r for r in rows if r["type"] == family]
         yield family, [r for r in rs if r["view"] != "clean"]
@@ -140,7 +140,12 @@ def groups(rows, *, guarded=False, trial=DEFAULT):
                     and r["new_dyad"] == flag
                 ],
             )
-        seen = panel.history()[1]
+        if trial == CONFIRM:
+            import q65c_confirm_panel
+
+            seen = q65c_confirm_panel.history(folder)[1]
+        else:
+            seen = panel.history()[1]
     else:
         seen = history()[1]
     if guarded:
@@ -299,7 +304,7 @@ def score(folder, *, guarded=False, trial=DEFAULT):
     summary = {}
     tests = {}
     pairs = {}
-    for name, rs in groups(data, guarded=guarded, trial=trial):
+    for name, rs in groups(data, guarded=guarded, trial=trial, folder=folder):
         result = {"whole": {}, "source": {}}
         for branch, fn, arms in (
             ("whole", whole, trial.arms),

@@ -85,11 +85,11 @@ def _source(rows, bank):
     return result
 
 
-def run(folder):
+def run(folder, *, trial=Q65C):
     """Write matched transitions and source false alarms from frozen decisions."""
     folder = Path(folder)
-    rows, bank = q65_score.record(folder, trial=Q65C)
-    groups = dict(q65_score.groups(rows, trial=Q65C))
+    rows, bank = q65_score.record(folder, trial=trial)
+    groups = dict(q65_score.groups(rows, trial=trial, folder=folder))
     groups["clean"] = groups["request_clean"] + groups["agenda_clean"]
     report = {
         "whole": {g: _whole(groups[g], bank) for g in GROUPS},
