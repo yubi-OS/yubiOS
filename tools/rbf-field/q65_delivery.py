@@ -24,6 +24,7 @@ from q65_run import (
     CONFIRM,
     D_CONFIRM,
     D_RECOVERY,
+    D_VALIDATE,
     DEFAULT,
     FINAL,
     Q65B,
@@ -68,7 +69,7 @@ def deliver(folder, weights, *, guarded=False, trial=DEFAULT):
     generator = Generator(weights)
     gen = AllVerbs(generator)
     models = readers(weights, folder / "q65.npz", guarded=guarded, trial=trial)
-    if trial == D_RECOVERY:
+    if trial in (D_RECOVERY, D_VALIDATE):
         import q65d_recovery
 
         fitted = q65d_recovery.fit()
@@ -121,7 +122,7 @@ def deliver(folder, weights, *, guarded=False, trial=DEFAULT):
             evidence_scope=trial in (CONFIRM, FINAL),
             q65d=trial == Q65D,
             complement=trial == D_CONFIRM,
-            recovery=trial == D_RECOVERY,
+            recovery=trial in (D_RECOVERY, D_VALIDATE),
         )
         if (
             result["scope"] != trace[k]["trace"]

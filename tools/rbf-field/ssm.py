@@ -48,6 +48,7 @@ Use events --q64 for assertion spans, separate roles and passive readback.
 Use --selector q64b for single-vector polarity or events --q64b for source binding.
 Use --selector q65 for 29 options or q65-nine for the original nine.
 Use --selector q65d-confirm or q65d-confirm-nine for the confirmation trial.
+Use --selector q65d-dual or q65d-dual-nine for the validation trial.
 Use events --q65d-recovery for the source recovery trial.
 Use events --q65d-complement for explicit complement matching.
 Use --selector q65d or q65d-nine for constrained participant scoring.
@@ -168,9 +169,11 @@ def _selector(mode, weights):
         "q65c",
         "q65d",
         "q65d-confirm",
+        "q65d-dual",
         "q65c-nine",
         "q65d-nine",
         "q65d-confirm-nine",
+        "q65d-dual-nine",
         "q65c-calibrated",
         "q65c-calibrated-nine",
         "q65-guarded",
@@ -184,6 +187,10 @@ def _selector(mode, weights):
         return None
     if not file.is_file():
         raise ValueError(f"Q56 requires {file}")
+    if mode in ("q65d-dual", "q65d-dual-nine"):
+        from q65d_dual_reader import Reader
+
+        return Reader(weights)
     if mode in ("q65d-confirm", "q65d-confirm-nine"):
         from q65d_confirm_reader import Reader
 
@@ -607,16 +614,18 @@ def main(argv=None):
                 "q65c",
                 "q65d",
                 "q65d-confirm",
+                "q65d-dual",
                 "q65c-nine",
                 "q65d-nine",
                 "q65d-confirm-nine",
+                "q65d-dual-nine",
                 "q65c-calibrated",
                 "q65c-calibrated-nine",
                 "q65-guarded",
                 "q65-guarded-nine",
             ),
             default="auto",
-            help="Auto uses Q56 when installed. Joint60 uses q60.npz with the original keys. Projected adds five swap keys per unanchored event. Relative adds two more probes. Q62 and Q62b use thirteen event candidates. Q63, q62b-wide, q64, q64b, q65, q65b, q65c, q65d, q65d-confirm, q65c-calibrated and q65-guarded use 29. Q65-nine, q65b-nine, q65c-nine, q65d-nine, q65d-confirm-nine, q65c-calibrated-nine and q65-guarded-nine use nine. Install Q65b through Q65d with ssm_weights.py --install DIR --q65b. Explicit selection requires --cache or --cloudflare.",
+            help="Auto uses Q56 when installed. Joint60 uses q60.npz with the original keys. Projected adds five swap keys per unanchored event. Relative adds two more probes. Q62 and Q62b use thirteen event candidates. Q63, q62b-wide, q64, q64b, q65, q65b, q65c, q65d, q65d-confirm, q65d-dual, q65c-calibrated and q65-guarded use 29. Q65-nine, q65b-nine, q65c-nine, q65d-nine, q65d-confirm-nine, q65d-dual-nine, q65c-calibrated-nine and q65-guarded-nine use nine. Install Q65b through Q65d with ssm_weights.py --install DIR --q65b. Explicit selection requires --cache or --cloudflare.",
         )
         _source(
             sub,
@@ -815,6 +824,7 @@ def main(argv=None):
             "q65c",
             "q65d",
             "q65d-confirm",
+            "q65d-dual",
             "q65c-calibrated",
             "q65-guarded",
         ):

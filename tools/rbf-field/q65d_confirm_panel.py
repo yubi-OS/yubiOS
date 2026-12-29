@@ -99,6 +99,8 @@ def controlled(
     ]
     if previous_file != "primary.json":
         earlier.extend(load(folder / "primary.json"))
+    if previous_file == "recovery.json":
+        earlier.extend(load(folder / "confirmation.json"))
     fresh = joint._fresh_pairs(previous + earlier, rng)
     slots = {}
     for r in previous:

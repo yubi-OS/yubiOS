@@ -34,6 +34,10 @@ def _panel(trial):
         import q65d_confirm_panel
 
         return q65d_confirm_panel
+    if trial == q65_run.D_VALIDATE:
+        import q65d_validation_panel
+
+        return q65d_validation_panel
     if trial == q65_run.D_RECOVERY:
         import q65d_recovery_panel
 
@@ -42,7 +46,11 @@ def _panel(trial):
 
 
 def evidence_mode(trial):
-    return "recovery" if trial == q65_run.D_RECOVERY else trial != TRIAL
+    return (
+        "recovery"
+        if trial in (q65_run.D_RECOVERY, q65_run.D_VALIDATE)
+        else trial != TRIAL
+    )
 
 
 def fingerprints(kit=None, trial=TRIAL):
@@ -53,7 +61,7 @@ def checkpoints(kit=None, trial=TRIAL):
     """Link the trained correction to the three earlier panels, never this one."""
     fingerprints(kit, trial)
     source = "q65d_source.py" if trial == TRIAL else "q65d_complement.py"
-    if trial == q65_run.D_RECOVERY:
+    if trial in (q65_run.D_RECOVERY, q65_run.D_VALIDATE):
         source = "q65d_recovery.py"
     training = load(ROOT / "training.json")
     base = load(q65_run.DEFAULT.root / "fit.json")
@@ -231,7 +239,12 @@ def check_recount(result, audit):
 
 def check_decisions(result, trial=TRIAL):
     """Apply the unchanged Q65c rules with Q65d in the challenger slot."""
-    expected = {TRIAL: 1304, q65_run.D_CONFIRM: 1480, q65_run.D_RECOVERY: 1656}[trial]
+    expected = {
+        TRIAL: 1304,
+        q65_run.D_CONFIRM: 1480,
+        q65_run.D_RECOVERY: 1656,
+        q65_run.D_VALIDATE: 1832,
+    }[trial]
     if result["guard_regression"]["n"] != expected:
         raise ValueError("incomplete historical controls")
     # Only the wide challenger changes name. Keep all baselines, including
@@ -299,7 +312,13 @@ def run(folder, kit, trial=TRIAL):
     weights = folder / "weights"
     ssm_weights.install(weights, replay=True)
     fit = load(kit / "fit.json")
-    selector = "q65d_confirm_reader.py" if confirmation else "q65d_reader.py"
+    selector = (
+        "q65d_dual_reader.py"
+        if trial == q65_run.D_VALIDATE
+        else "q65d_confirm_reader.py"
+        if confirmation
+        else "q65d_reader.py"
+    )
     if (
         sha(Path(__file__).with_name(selector)) != fit["reader"]
         or sha(weights / "direction.npz") != fit["q56"]
@@ -354,11 +373,18 @@ if __name__ == "__main__":
     parser.add_argument(
         "--recovery", action="store_true", help="Check the fresh source recovery trial"
     )
+    parser.add_argument(
+        "--validation",
+        action="store_true",
+        help="Check the prospective dual-margin test",
+    )
     args = parser.parse_args()
-    if args.recovery and args.confirmation:
+    if sum((args.recovery, args.confirmation, args.validation)) > 1:
         parser.error("choose one Q65d panel")
     selected = (
-        q65_run.D_RECOVERY
+        q65_run.D_VALIDATE
+        if args.validation
+        else q65_run.D_RECOVERY
         if args.recovery
         else q65_run.D_CONFIRM
         if args.confirmation

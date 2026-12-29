@@ -21,6 +21,7 @@ from q65_run import (
     D_CONFIRM,
     D_RECOVERY,
     D_TRIALS,
+    D_VALIDATE,
     DEFAULT,
     FINAL,
     Q65B,
@@ -49,7 +50,9 @@ def record(folder, *, guarded=False, trial=DEFAULT):
     ):
         raise ValueError("unregistered reader order")
     if trial in B_TRIALS:
-        if trial in (D_CONFIRM, D_RECOVERY):
+        if trial == D_VALIDATE:
+            import q65d_dual_reader as reader
+        elif trial in (D_CONFIRM, D_RECOVERY):
             import q65d_confirm_reader as reader
         elif trial == Q65D:
             import q65d_reader as reader
@@ -156,7 +159,9 @@ def groups(rows, *, guarded=False, trial=DEFAULT, folder=None):
                 ],
             )
         if trial in (CONFIRM, FINAL, *D_TRIALS):
-            if trial == D_RECOVERY:
+            if trial == D_VALIDATE:
+                import q65d_validation_panel as extended
+            elif trial == D_RECOVERY:
                 import q65d_recovery_panel as extended
             elif trial == D_CONFIRM:
                 import q65d_confirm_panel as extended
@@ -254,7 +259,7 @@ def guard_regression(folder=None, *, guarded=False, trial=DEFAULT):
     from q64b_panel import rows
 
     if trial in B_TRIALS:
-        if trial == D_RECOVERY:
+        if trial in (D_RECOVERY, D_VALIDATE):
             import q65d_recovery as reader
         elif trial == D_CONFIRM:
             import q65d_complement as reader
@@ -320,12 +325,17 @@ def guard_regression(folder=None, *, guarded=False, trial=DEFAULT):
                 for r in load(folder / file)
                 if r["type"] in ("guard", "empty")
             )
-    if trial == D_RECOVERY:
+    if trial in (D_RECOVERY, D_VALIDATE):
         file = folder / "confirmation.json"
         if sha(file) != load(D_CONFIRM.root / "inventory.json")["panel"]:
             raise ValueError("changed confirmation panel")
         texts.extend(r["text"] for r in load(file) if r["type"] in ("guard", "empty"))
-    if trial in (D_CONFIRM, D_RECOVERY):
+    if trial == D_VALIDATE:
+        file = folder / "recovery.json"
+        if sha(file) != load(D_RECOVERY.root / "inventory.json")["panel"]:
+            raise ValueError("changed recovery panel")
+        texts.extend(r["text"] for r in load(file) if r["type"] in ("guard", "empty"))
+    if trial in (D_CONFIRM, D_RECOVERY, D_VALIDATE):
         file = folder / "primary.json"
         if sha(file) != load(Q65D.root / "inventory.json")["panel"]:
             raise ValueError("changed primary panel")

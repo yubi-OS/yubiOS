@@ -67,7 +67,8 @@ D_CONFIRM = replace(Q65D, root=Q65D.root / "confirmation")
 
 
 D_RECOVERY = replace(Q65D, root=Q65D.root / "recovery")
-D_TRIALS = (Q65D, D_CONFIRM, D_RECOVERY)
+D_VALIDATE = replace(Q65D, root=Q65D.root / "validation")
+D_TRIALS = (Q65D, D_CONFIRM, D_RECOVERY, D_VALIDATE)
 C_TRIALS = (Q65C, CONFIRM, FINAL, *D_TRIALS)
 B_TRIALS = (Q65B, *C_TRIALS)
 
@@ -201,7 +202,9 @@ def readers(weights, file, *, guarded=False, trial=DEFAULT):
 
         additional.extend([Selective(weights, file)] * 2)
     if trial in D_TRIALS:
-        if trial in (D_CONFIRM, D_RECOVERY):
+        if trial == D_VALIDATE:
+            from q65d_dual_reader import Reader as Joint
+        elif trial in (D_CONFIRM, D_RECOVERY):
             from q65d_confirm_reader import Reader as Joint
         else:
             from q65d_reader import Reader as Joint
@@ -293,6 +296,8 @@ def choose(folder, weights, *, guarded=False, trial=DEFAULT):
                         Path(__file__).with_name(
                             "q65c_final_reader.py"
                             if trial == FINAL
+                            else "q65d_dual_reader.py"
+                            if trial == D_VALIDATE
                             else "q65d_confirm_reader.py"
                             if trial in (D_CONFIRM, D_RECOVERY)
                             else trial.target + "_reader.py"
