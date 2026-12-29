@@ -15,7 +15,7 @@ import torch
 from q53_data import load, save, sha
 from q64_replay import restore
 from q65_controls import run as controls
-from q65_delivery import deliver
+from q65_delivery import deliver, journal_result
 from q65_diagnostics import diagnostics
 from q65_panel import ROOT
 from q65_score import score
@@ -53,7 +53,8 @@ def gates(results, delivery, *, guarded=False, trial=q65_run.DEFAULT):
             ].values()
         )
         or any(runtime[a] != singles for a in ("stock", "nine", trial.target))
-        or delivery["journal_regression"] != load(ROOT.parent / "q64/ledger.json")
+        or delivery["journal_regression"]
+        != journal_result(load(ROOT.parent / "q64/ledger.json"), trial)
     ):
         raise ValueError("incomplete or inconsistent Q65 delivery")
     decisions["delivery"] = all(expected.values())

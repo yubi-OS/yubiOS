@@ -18,7 +18,7 @@ from q64_ledger import benchmark
 from q64_panel import ROOT as PRIOR
 from q65_events import decode
 from q65_panel import FAMILIES
-from q65_run import DEFAULT, Q65B, frozen, inputs, readers
+from q65_run import DEFAULT, Q65B, Q65C, frozen, inputs, readers
 from q65_score import groups, prediction, record
 
 
@@ -26,6 +26,13 @@ def orient(f, actor):
     if actor not in (f["actor"], f["recipient"]):
         raise ValueError("unknown participant in passive readback")
     return f if actor == f["actor"] else dict(f, actor=f["recipient"], recipient=actor)
+
+
+def journal_result(ledger, trial):
+    if trial == Q65C:
+        # The numerical run checks the exact historical ledger before publication.
+        return {key: value for key, value in ledger.items() if key != "row_sha256"}
+    return ledger
 
 
 def deliver(folder, weights, *, guarded=False, trial=DEFAULT):
@@ -47,7 +54,11 @@ def deliver(folder, weights, *, guarded=False, trial=DEFAULT):
     generator = Generator(weights)
     gen = AllVerbs(generator)
     models = readers(weights, folder / "q65.npz", guarded=guarded, trial=trial)
-    if trial == Q65B:
+    if trial == Q65C:
+        import q65c_source
+
+        fitted = q65c_source.fit()
+    elif trial == Q65B:
         import q65b_source
 
         fitted = q65b_source.fit()
@@ -74,7 +85,13 @@ def deliver(folder, weights, *, guarded=False, trial=DEFAULT):
         t = r["text"]
         k = digest(t)
         result = decode(
-            t, fitted, generator, feedback, guarded=guarded, q65b=trial == Q65B
+            t,
+            fitted,
+            generator,
+            feedback,
+            guarded=guarded,
+            q65b=trial == Q65B,
+            q65c=trial == Q65C,
         )
         if (
             result["scope"] != trace[k]["trace"]
@@ -179,9 +196,9 @@ def deliver(folder, weights, *, guarded=False, trial=DEFAULT):
             group_fn=lambda data: groups(data, guarded=guarded, trial=trial),
         ),
         "extra": {"batches": len(hashes), "rows": len(extra)}
-        if trial == Q65B
+        if trial in (Q65B, Q65C)
         else hashes,
-        "journal_regression": ledger,
+        "journal_regression": journal_result(ledger, trial),
         "passive": gates,
     }
     save(folder / "delivery.json", result)

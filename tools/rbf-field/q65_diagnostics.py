@@ -5,7 +5,7 @@ from collections import Counter, defaultdict
 from q53_data import save
 from q55_freeze import digest
 from q65_panel import FAMILIES
-from q65_run import DEFAULT, Q65B
+from q65_run import DEFAULT, Q65B, Q65C
 from q65_score import prediction, record, whole
 
 
@@ -17,7 +17,7 @@ def classify(r, bank, arm):
         return "route"
     if pred == target:
         return "correct"
-    if target not in entry["offered"][: 9 if arm in Q65B.narrow else 29]:
+    if target not in entry["offered"][: 9 if arm in Q65C.narrow else 29]:
         return "unavailable"
     fields = {k for k in target if pred[k] != target[k]}
     if fields == {"actor", "recipient"}:
@@ -92,7 +92,7 @@ def diagnostics(folder, *, guarded=False, trial=DEFAULT):
             continue
         bound = prediction(r, bank, "bound")
         direct = prediction(r, bank, "direct")
-        if trial == Q65B:
+        if trial in (Q65B, Q65C):
             by_type[r["type"]].update(
                 n=1,
                 direct_error=int(direct != r["facts"]),
@@ -106,7 +106,7 @@ def diagnostics(folder, *, guarded=False, trial=DEFAULT):
         "edits": contrast,
         "cells": cells,
         "expansion": joint,
-        "source_failures": by_type if trial == Q65B else failed,
+        "source_failures": by_type if trial in (Q65B, Q65C) else failed,
     }
     save(folder / "diagnostics.json", result)
     return result

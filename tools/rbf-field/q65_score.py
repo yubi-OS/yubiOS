@@ -14,7 +14,7 @@ from q64b_panel import accepted
 from q64b_score import paired
 from q65_panel import FAMILIES, TYPES, history, signature
 from q65_recount import recount
-from q65_run import DEFAULT, Q65B, frozen
+from q65_run import DEFAULT, Q65B, Q65C, frozen
 
 
 def record(folder, *, guarded=False, trial=DEFAULT):
@@ -32,21 +32,25 @@ def record(folder, *, guarded=False, trial=DEFAULT):
         if sha(folder / (name + ".json")) != h:
             raise ValueError("changed " + name)
     if choices["arms"] != list(trial.arms) or choices.get("variant") != (
-        "q65b" if trial == Q65B else "guarded" if guarded else None
+        trial.target if trial in (Q65B, Q65C) else "guarded" if guarded else None
     ):
         raise ValueError("unregistered reader order")
-    if trial == Q65B:
-        import q65b_reader as reader
+    if trial in (Q65B, Q65C):
+        if trial == Q65C:
+            import q65c_reader as reader
+        else:
+            import q65b_reader as reader
 
         fit = trial.root / "fit.json"
+        weights = load(Q65B.root / "fit.json")
         if (
             choices["fit"] != sha(fit)
             or choices["code"] != sha(reader.__file__)
-            or choices["code"] != load(fit)["reader"]
-            or choices["model"] != load(fit)["base"]
-            or sha(trial.root / "q65b.npz") != load(fit)["model"]
+            or (trial == Q65B and choices["code"] != weights["reader"])
+            or choices["model"] != weights["base"]
+            or sha(Q65B.root / "q65b.npz") != weights["model"]
         ):
-            raise ValueError("changed Q65b reader or fit")
+            raise ValueError("changed Q65-family reader or fit")
     cuts, captions, menus, picks = [
         load(folder / (k + ".json")) for k in ("cuts", "captions", "menu", "picks")
     ]
@@ -106,8 +110,11 @@ def groups(rows, *, guarded=False, trial=DEFAULT):
         yield name, [r for r in rows if r["type"] == name]
     authored = [r for r in rows if r["type"] in ("single", "dual", "empty")]
     yield "authored", authored
-    if trial == Q65B:
-        import q65b_panel
+    if trial in (Q65B, Q65C):
+        if trial == Q65C:
+            import q65c_panel as panel
+        else:
+            import q65b_panel as panel
 
         for name, flag in (("single_competition", True), ("single_clean", False)):
             yield (
@@ -129,7 +136,7 @@ def groups(rows, *, guarded=False, trial=DEFAULT):
                     and r["new_dyad"] == flag
                 ],
             )
-        seen = q65b_panel.history()[1]
+        seen = panel.history()[1]
     else:
         seen = history()[1]
     if guarded:
@@ -148,7 +155,7 @@ def groups(rows, *, guarded=False, trial=DEFAULT):
 
 def whole(r, bank, arm):
     score = evaluate(r, bank, "whole", arm)
-    if arm in ("nine", "q65_nine"):
+    if arm in ("nine", "q65_nine", "q65b_nine"):
         score["feedback"] = 9 * score["returned"]
         score["offered"] = int(
             len(r["facts"]) == 1
@@ -211,11 +218,14 @@ def agree(test, independent):
             raise ValueError("independent comparison failed " + key)
 
 
-def guard_regression(*, guarded=False, trial=DEFAULT):
+def guard_regression(folder=None, *, guarded=False, trial=DEFAULT):
     from q64b_panel import rows
 
-    if trial == Q65B:
-        import q65b_source as reader
+    if trial in (Q65B, Q65C):
+        if trial == Q65C:
+            import q65c_source as reader
+        else:
+            import q65b_source as reader
     elif guarded:
         import q65_caution as reader
     else:
@@ -228,13 +238,25 @@ def guard_regression(*, guarded=False, trial=DEFAULT):
         texts.extend(
             r["text"] for r in q65_panel.rows() if r["type"] in ("guard", "empty")
         )
-    if trial == Q65B:
+    if trial in (Q65B, Q65C):
         for name in ("panel", "guarded-panel"):
             texts.extend(
                 r["text"]
                 for r in load(DEFAULT.root / (name + ".json"))
                 if r["type"] in ("guard", "empty")
             )
+    if trial == Q65C:
+        previous = load(folder / "old-evidence.json")
+        if (
+            sha(folder / "old-evidence.json")
+            != load(Q65B.root / "scope-check.json")["challenge"]
+        ):
+            raise ValueError("changed Q65b evidence controls")
+        texts.extend(
+            r["text"]
+            for r in load(Q65B.root / "panel.json") + previous
+            if r["type"] in ("guard", "empty")
+        )
     return {
         "n": len(texts),
         "proposals": sum(bool(accepted(reader.infer(model, t))) for t in texts),
@@ -250,8 +272,9 @@ def score(folder, *, guarded=False, trial=DEFAULT):
     data, bank = record(folder, guarded=guarded, trial=trial)
     audit = recount(
         folder,
-        sizes=B_SIZES if trial == Q65B else SIZES if guarded else None,
+        sizes=B_SIZES if trial in (Q65B, Q65C) else SIZES if guarded else None,
         q65b=trial == Q65B,
+        q65c=trial == Q65C,
     )
     save(folder / "recount.json", audit)
     summary = {}
@@ -296,7 +319,7 @@ def score(folder, *, guarded=False, trial=DEFAULT):
             a: compare(clean, bank, a, target) for a in trial.arms[:-1]
         }
         tests[name]["clean_nine"] = compare(clean, bank, "stock", "nine")
-        if trial == Q65B:
+        if trial in (Q65B, Q65C):
             tests[name]["nine_prior"] = {
                 m: compare(rs, bank, "q65_nine", "nine", m)
                 for m in ("exact", "direction", "negative", "verb")
@@ -318,7 +341,7 @@ def score(folder, *, guarded=False, trial=DEFAULT):
             z = compare(rs, bank, method, "bound", path=source)
             agree(z, audit["paired"][name]["source"][method])
             tests[name]["source"][method] = z
-    prior_guards = guard_regression(guarded=guarded, trial=trial)
+    prior_guards = guard_regression(folder, guarded=guarded, trial=trial)
     vector, keep, scope = {}, {}, {}
     for name in FAMILIES:
         z = tests[name]
@@ -343,7 +366,7 @@ def score(folder, *, guarded=False, trial=DEFAULT):
         single[target]["exact"] > single[k]["exact"] for k in ("stock", "q56", "refit")
     )
     keep["single"] = single[target]["exact"] >= single["q64b"]["exact"]
-    if trial == Q65B:
+    if trial in (Q65B, Q65C):
         for arm, prior in (("nine", "q65_nine"), (target, "q65")):
             keep[arm + "_single_vs_q65"] = (
                 single[arm]["exact"] >= single[prior]["exact"]
@@ -364,6 +387,11 @@ def score(folder, *, guarded=False, trial=DEFAULT):
     scope["prior"] = s["bound"]["exact"] >= s["prior"]["exact"]
     for name in ("guard", "empty"):
         scope[name] = not summary[name]["source"]["bound"]["false_alarm"]
+    if trial == Q65C:
+        scope["pre_menu"] = all(
+            not summary[key]["source"]["direct"]["false_alarm"]
+            for key in ("guard", "empty")
+        )
     scope["historical"] = prior_guards["proposals"] == 0
     report = {
         "counts": summary,

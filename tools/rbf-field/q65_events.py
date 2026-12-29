@@ -20,13 +20,21 @@ def decode(
     guarded=False,
     qualified=False,
     q65b=False,
+    q65c=False,
     evidence=False,
 ):
     if not isinstance(text, str) or not text.strip() or len(text) > 4096:
         raise ValueError("expected report of up to 4096 characters")
     if cache is None:
         raise ValueError("Q65 events requires span feedback")
-    if evidence:
+    if q65c:
+        if evidence or qualified or guarded or q65b:
+            raise ValueError("choose one Q65 source variant")
+        from q65c_source import infer as selective_infer
+
+        trace = selective_infer(model, text)
+        selector = "bound-q65c"
+    elif evidence:
         if guarded or qualified or q65b:
             raise ValueError("choose one Q65 source variant")
         from q65b_evidence import infer as evidence_infer

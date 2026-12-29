@@ -23,6 +23,8 @@ B_ARMS = (
     "nine",
     "q65b",
 )
+C_ARMS = (*B_ARMS[:-2], "q65b_nine", "q65b", "nine", "q65c")
+NARROW = ("stock", "nine", "q65_nine", "q65b_nine")
 FAMILIES = ("request", "agenda")
 SOURCE = ("old", "stock", "prior", "bound", "direct")
 SIZES = {
@@ -35,6 +37,7 @@ SIZES = {
     "empty": 32,
     "open": 8,
 }
+C_SIZES = {**SIZES, "single": 96, "dual": 16, "empty": 48}
 
 
 def _paired(changes, size=32):
@@ -94,7 +97,7 @@ def _selected(menu, picks, bank, arms=ARMS):
         raise ValueError("incomplete frame menu")
     selections = {}
     for arm, index in zip(arms, picks, strict=True):
-        width = 9 if arm in ("stock", "nine", "q65_nine") else 29
+        width = 9 if arm in NARROW else 29
         if type(index) is not int or not 0 <= index < width:
             raise ValueError("invalid pick for " + arm)
         selections[arm] = frames[index]
@@ -163,10 +166,14 @@ def _empty(arms=ARMS):
     }
 
 
-def recount(folder, *, sizes=None, q65b=False):
+def recount(folder, *, sizes=None, q65b=False, q65c=False):
     """Read exactly the locked panel, cuts, captions, menus, choices and picks."""
 
-    arms = B_ARMS if q65b else ARMS
+    if q65b and q65c:
+        raise ValueError("choose one recount version")
+    arms = C_ARMS if q65c else B_ARMS if q65b else ARMS
+    if sizes is None:
+        sizes = C_SIZES if q65c else SIZES
 
     def read(name):
         return (Path(folder) / (name + ".json")).read_bytes()
@@ -180,7 +187,7 @@ def recount(folder, *, sizes=None, q65b=False):
         raise ValueError("reader order or picks changed")
     picks = json.loads(raw)
     if (
-        Counter(r["type"] for r in rows) != (sizes if sizes is not None else SIZES)
+        Counter(r["type"] for r in rows) != sizes
         or len({r["id"] for r in rows}) != len(rows)
         or len(rows) != len(cuts)
         or set(cuts) != {digest(r["text"]) for r in rows}
@@ -229,11 +236,11 @@ def recount(folder, *, sizes=None, q65b=False):
         if cell in cells:
             raise ValueError("duplicate or invalid comparison cell")
         cells.add(cell)
-        if q65b:
+        if q65b or q65c:
             if view == "clean":
                 for arm in ("stock", "q56", "refit"):
                     differences[family, "clean", arm].append(
-                        (block, whole[arm]["exact"], whole["q65b"]["exact"])
+                        (block, whole[arm]["exact"], whole[arms[-1]]["exact"])
                     )
                 differences[family, "clean", "nine"].append(
                     (block, whole["stock"]["exact"], whole["nine"]["exact"])
