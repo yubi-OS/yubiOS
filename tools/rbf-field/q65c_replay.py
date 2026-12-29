@@ -104,6 +104,62 @@ def transitions(report, result):
                 raise ValueError("scope transition drift")
 
 
+def check_decisions(result):
+    """Reconstruct the three recognition gates directly from public tables."""
+    counts = result["counts"]
+    vector, preservation, source = {}, {}, {}
+    for family in FAMILIES:
+        tests = result["paired"][family]
+        vector[family + "_nine"] = tests["nine_stock"]["exact"]["pass_gain"]
+        for before in ("stock", "q56", "refit", "nine"):
+            if before == "nine":
+                clean, direction = tests["clean_nine"], tests["nine_stock"]["direction"]
+            else:
+                vector[family + "_" + before] = tests[before]["exact"]["pass_gain"]
+                clean, direction = tests["clean"][before], tests[before]["direction"]
+            preservation[family + "_" + before] = all(
+                metric["interval"][0] >= -0.02 for metric in (clean, direction)
+            )
+        preservation[family + "_q64b"] = tests["q64b"]["exact"]["gain"] >= 0
+        source[family] = tests["source"]["old"]["pass_gain"]
+    singles = counts["single"]["whole"]
+    vector["single"] = singles["nine"]["exact"] > singles["stock"]["exact"] and singles[
+        "q65c"
+    ]["exact"] > max(singles[k]["exact"] for k in ("refit", "q56", "stock"))
+    preservation["single"] = singles["q65c"]["exact"] >= singles["q64b"]["exact"]
+    for arm, baseline in (("nine", "q65_nine"), ("q65c", "q65")):
+        preservation[arm + "_single_vs_q65"] = (
+            singles[arm]["exact"] >= singles[baseline]["exact"]
+        )
+        preservation[arm + "_clean_vs_q65"] = (
+            sum(
+                counts[f + "_clean"]["whole"][arm]["exact"]
+                - counts[f + "_clean"]["whole"][baseline]["exact"]
+                for f in FAMILIES
+            )
+            >= 0
+        )
+    for name in ("single", "dual", "authored"):
+        tables = counts[name]["source"]
+        source[name] = tables["bound"]["exact"] > tables["old"]["exact"]
+    tables = counts["authored"]["source"]
+    source["matched_stock"] = tables["bound"]["exact"] > tables["stock"]["exact"]
+    source["prior"] = tables["bound"]["exact"] >= tables["prior"]["exact"]
+    for name in ("guard", "empty"):
+        source[name] = counts[name]["source"]["bound"]["false_alarm"] == 0
+    source["pre_menu"] = not any(
+        counts[k]["source"]["direct"]["false_alarm"] for k in ("guard", "empty")
+    )
+    source["historical"] = result["guard_regression"]["proposals"] == 0
+    for key, expected in (
+        ("vector", vector),
+        ("preservation", preservation),
+        ("source", source),
+    ):
+        if expected != result[key]:
+            raise ValueError("inconsistent gate " + key)
+
+
 def aggregate():
     """Public checks cannot recreate the withheld vector or text observations."""
     checkpoints()
@@ -127,7 +183,7 @@ def aggregate():
         for branch, arms in branches.items():
             for arm, counts in arms.items():
                 c = result["counts"][name][branch][arm]
-                if any(c[k] != v for k, v in counts.items()):
+                if any(c.get(k, 0) != v for k, v in counts.items()):
                     raise ValueError("aggregate recount drift")
     for name in FAMILIES:
         tests = result["paired"][name]
@@ -139,6 +195,7 @@ def aggregate():
             ):
                 raise ValueError("paired total drift")
     transitions(load(ROOT / "mechanism.json"), result)
+    check_decisions(result)
     decisions = gates(result, delivery, trial=TRIAL)
     if not comparisons or decisions != load(ROOT / "gates.json"):
         raise ValueError("joint decision drift")
