@@ -1,4 +1,4 @@
-"""SSM Q64b. Preserve source bytes or propose unverified events and captions.
+"""SSM Q65. Preserve source bytes or propose unverified events and captions.
 
 Examples (use --help after a command for its arguments)
   python ssm.py constants
@@ -46,6 +46,8 @@ identity cues. None of these modes verifies an event.
 Use --selector q64 to combine Q56 and wide Q62b with frozen field gates.
 Use events --q64 for assertion spans, separate roles and passive readback.
 Use --selector q64b for single-vector polarity or events --q64b for source binding.
+Use --selector q65 for 29 options or q65-nine for the original nine.
+Use events --q65 for conservative source binding and separate passive readback.
 Use discover --q64 to retain the labeled feasible support in transit.
 Use discover for a closed Q59 inventory. The caller must authenticate the manifest.
 For check-transfer provide premise and claim strings, optionally two captions,
@@ -140,6 +142,8 @@ def _selector(mode, weights):
         "q62b-wide",
         "q64",
         "q64b",
+        "q65",
+        "q65-nine",
     ):
         raise ValueError("unknown selector")
     if mode == "cosine":
@@ -149,6 +153,10 @@ def _selector(mode, weights):
         return None
     if not file.is_file():
         raise ValueError(f"Q56 requires {file}")
+    if mode in ("q65", "q65-nine"):
+        from q65_reader import Reader
+
+        return Reader(weights)
     if mode == "q64b":
         from q64b_sign import SignRouter
 
@@ -398,6 +406,11 @@ def main(argv=None):
     )
     variants = extract.add_mutually_exclusive_group()
     variants.add_argument(
+        "--q65",
+        action="store_true",
+        help="Conservative source binding with an independent 29-option span check.",
+    )
+    variants.add_argument(
         "--q64b",
         action="store_true",
         help="Bind each asserted predicate to its arguments and polarity, checking the 29 captions and passive references.",
@@ -482,9 +495,11 @@ def main(argv=None):
                 "q62b-wide",
                 "q64",
                 "q64b",
+                "q65",
+                "q65-nine",
             ),
             default="auto",
-            help="Auto uses Q56 when installed. Joint60 uses q60.npz with the original keys. Projected adds five swap keys per unanchored event. Relative adds two more probes. Q62 and Q62b use thirteen event candidates. Q63, q62b-wide, q64 and q64b use 29 with the Q63 kit. Explicit selection requires --cache or --cloudflare.",
+            help="Auto uses Q56 when installed. Joint60 uses q60.npz with the original keys. Projected adds five swap keys per unanchored event. Relative adds two more probes. Q62 and Q62b use thirteen event candidates. Q63, q62b-wide, q64, q64b and q65 use 29. Q65 and q65-nine require the additional Q65 fit. Explicit selection requires --cache or --cloudflare.",
         )
         _source(
             sub,
@@ -556,6 +571,13 @@ def main(argv=None):
 
             with a.report.open("r", encoding="utf-8", newline="") as report:
                 text = report.read(4097)
+            if a.q65:
+                from q65_events import decode as read_q65
+                from q65_source import fit
+
+                result = read_q65(text, fit(), Generator(a.weights), embeddings)
+                print(json.dumps(result, ensure_ascii=False, allow_nan=False))
+                return 0
             if a.q64b:
                 from q64b_bind import fit
                 from q64b_events import decode as read_bound
@@ -627,7 +649,7 @@ def main(argv=None):
             from q62_events import Expanded
 
             generator = Expanded(generator)
-        if a.selector in ("q63", "q62b-wide", "q64", "q64b"):
+        if a.selector in ("q63", "q62b-wide", "q64", "q64b", "q65"):
             from q63_predicate import AllVerbs
 
             generator = AllVerbs(generator)

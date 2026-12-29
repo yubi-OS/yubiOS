@@ -1,0 +1,271 @@
+"""Score only a complete locked run. Preserve every known failure and abstention."""
+
+from collections import Counter, defaultdict
+from functools import lru_cache
+
+import q65_source
+from q53_data import load, save, sha
+from q55_freeze import digest
+from q55b_generate import parse
+from q61_sources import carrier
+from q63_predicate import checked
+from q64_score import evaluate
+from q64b_panel import accepted
+from q64b_score import paired
+from q65_panel import FAMILIES, TYPES, history, signature
+from q65_recount import recount
+from q65_run import ARMS, NARROW, frozen
+
+
+def record(folder):
+    rows = frozen(folder, "panel")
+    meta = frozen(folder, "lists")
+    choices = frozen(folder, "choices")
+    design = frozen(folder, "design")
+    for name, h in (
+        ("menu", meta["menu"]),
+        ("captions", meta["captions"]),
+        ("picks", choices["picks"]),
+        ("cuts", design["cuts"]),
+        ("lists", choices["lists"]),
+    ):
+        if sha(folder / (name + ".json")) != h:
+            raise ValueError("changed " + name)
+    if choices["arms"] != list(ARMS):
+        raise ValueError("unregistered reader order")
+    cuts, captions, menus, picks = [
+        load(folder / (k + ".json")) for k in ("cuts", "captions", "menu", "picks")
+    ]
+    if (
+        set(menus) != set(picks)
+        or len(menus) != meta["observations"]
+        or sorted(set(captions), key=digest) != captions
+    ):
+        raise ValueError("invalid menu or picks")
+    bank = {}
+    read = lru_cache(maxsize=None)(parse)
+    for k, indices in menus.items():
+        if any(type(j) is not int or not 0 <= j < len(captions) for j in indices):
+            raise ValueError("out of range caption")
+        offered = [read(captions[j]) for j in indices]
+        if offered:
+            checked(
+                [{"text": captions[j], "frame": read(captions[j])} for j in indices]
+            )
+        if (len(offered), len(picks[k])) not in ((0, 0), (29, len(ARMS))):
+            raise ValueError("wrong selection count")
+        win = {}
+        for arm, j in zip(ARMS, picks[k]):
+            if type(j) is not int or not 0 <= j < (9 if arm in NARROW else 29):
+                raise ValueError("wrong menu width")
+            win[arm] = offered[j]
+        bank[k] = {"offered": offered, "frames": win}
+    required = set()
+    for r in rows:
+        text = r["text"]
+        k = digest(text)
+        trace = cuts[k]
+        spans = {"old": trace["old"]}
+        for name, field in (("new", "trace"), ("prior", "prior")):
+            events = accepted(trace[field])
+            spans[name] = [m["span"] for m in events]
+            r[name + "_facts"] = [m["frame"] for m in events]
+        r["branches"] = {
+            name: [digest(carrier(text, *b)) for b in bounds]
+            for name, bounds in spans.items()
+        }
+        r["branches"]["whole"] = [k]
+        for ids in r["branches"].values():
+            required.update(ids)
+    if required != bank.keys() or len(cuts) != len(rows):
+        raise ValueError("missing branches")
+    return rows, bank
+
+
+def groups(rows):
+    for family in FAMILIES:
+        rs = [r for r in rows if r["type"] == family]
+        yield family, [r for r in rs if r["view"] != "clean"]
+        for view in ("clean", "cue", "neutral"):
+            yield family + "_" + view, [r for r in rs if r["view"] == view]
+    for name in (*TYPES, "two", "guard"):
+        yield name, [r for r in rows if r["type"] == name]
+    authored = [r for r in rows if r["type"] in ("single", "dual", "empty")]
+    yield "authored", authored
+    seen = history()[1]
+    yield (
+        "unseen_facts",
+        [r for r in authored if all(signature(f) not in seen for f in r["facts"])],
+    )
+
+
+def whole(r, bank, arm):
+    score = evaluate(r, bank, "whole", arm)
+    if arm == "nine":
+        score["feedback"] = 9 * score["returned"]
+        score["offered"] = int(
+            len(r["facts"]) == 1
+            and r["facts"][0] in bank[digest(r["text"])]["offered"][:9]
+        )
+    return score
+
+
+def prediction(r, bank, method):
+    if method == "direct":
+        return r["new_facts"]
+    key = method if method in ("old", "prior") else "new"
+    spans = r["branches"][key]
+    if method in ("bound", "prior"):
+        return [
+            f if f in bank[s]["offered"] else None
+            for s, f in zip(spans, r[key + "_facts"], strict=True)
+        ]
+    return [bank[s]["frames"].get("q64" if method == "old" else method) for s in spans]
+
+
+def source(r, bank, method):
+    fs = prediction(r, bank, method)
+    n = sum(bool(f) for f in fs)
+    return {
+        "n": 1,
+        "exact": int(fs == r["facts"]),
+        "false_alarm": int(not r["facts"] and bool(n)),
+        "emitted": n,
+        "unsupported": len(fs) - n,
+        "absent": max(0, len(r["facts"]) - n),
+    }
+
+
+def compare(rs, bank, before, after, metric="exact", path=whole):
+    return paired(
+        rs,
+        lambda r: path(r, bank, before)[metric],
+        lambda r: path(r, bank, after)[metric],
+    )
+
+
+def reversals(rs, bank, arm):
+    pairs = defaultdict(list)
+    for r in rs:
+        pairs[r["block"], r["form"], r["facts"][0]["negative"], r["view"]].append(
+            whole(r, bank, arm)
+        )
+    if not all(len(p) == 2 for p in pairs.values()):
+        raise ValueError("unpaired observations")
+    return {
+        m: sum(all(o[m] for o in p) for p in pairs.values())
+        for m in ("direction", "negative", "verb", "exact", "offered")
+    }
+
+
+def agree(test, independent):
+    for key in ("gain", "repairs", "losses", "two_sided", "interval"):
+        if test[key] != independent[key]:
+            raise ValueError("independent comparison failed " + key)
+
+
+def guard_regression():
+    from q64b_panel import rows
+
+    model = q65_source.fit()
+    texts = [r["text"] for r in rows() if r["type"] in ("guard", "empty")]
+    return {
+        "n": len(texts),
+        "proposals": sum(bool(accepted(q65_source.infer(model, t))) for t in texts),
+    }
+
+
+def score(folder):
+    data, bank = record(folder)
+    audit = recount(folder)
+    save(folder / "recount.json", audit)
+    summary = {}
+    tests = {}
+    pairs = {}
+    for name, rs in groups(data):
+        result = {"whole": {}, "source": {}}
+        for branch, fn, arms in (
+            ("whole", whole, ARMS),
+            (
+                "source",
+                source,
+                ("old", "stock", "q56", "nine", "q65", "prior", "bound", "direct"),
+            ),
+        ):
+            for arm in arms:
+                counts = Counter()
+                for r in rs:
+                    counts.update(fn(r, bank, arm))
+                result[branch][arm] = counts
+                ref = audit["counts"].get(name, {}).get(branch, {}).get(arm, {})
+                if any(counts[k] != v for k, v in ref.items()):
+                    raise ValueError(f"independent recount mismatch {name} {arm}")
+        summary[name] = result
+        if name not in FAMILIES:
+            continue
+        pairs[name] = {a: reversals(rs, bank, a) for a in ARMS}
+        tests[name] = {}
+        for a in ARMS[:-1]:
+            tests[name][a] = {}
+            for metric in ("exact", "direction", "negative", "verb", "offered"):
+                z = compare(rs, bank, a, "q65", metric)
+                if metric in ("exact", "direction"):
+                    agree(z, audit["paired"][name][a][metric])
+                tests[name][a][metric] = z
+        tests[name]["nine_stock"] = {
+            m: compare(rs, bank, "stock", "nine", m)
+            for m in ("exact", "direction", "negative", "verb")
+        }
+        clean = [r for r in data if r["type"] == name and r["view"] == "clean"]
+        tests[name]["clean"] = {a: compare(clean, bank, a, "q65") for a in ARMS[:-1]}
+        tests[name]["clean_nine"] = compare(clean, bank, "stock", "nine")
+        tests[name]["source"] = {}
+        for method in ("old", "stock", "prior", "direct"):
+            z = compare(rs, bank, method, "bound", path=source)
+            agree(z, audit["paired"][name]["source"][method])
+            tests[name]["source"][method] = z
+    prior_guards = guard_regression()
+    vector, keep, scope = {}, {}, {}
+    for name in FAMILIES:
+        z = tests[name]
+        vector[name + "_nine"] = z["nine_stock"]["exact"]["pass_gain"]
+        for a in ("stock", "q56", "refit"):
+            vector[name + "_" + a] = z[a]["exact"]["pass_gain"]
+            keep[name + "_" + a] = (
+                min(z[a]["direction"]["interval"][0], z["clean"][a]["interval"][0])
+                >= -0.02
+            )
+        keep[name + "_q64b"] = z["q64b"]["exact"]["gain"] >= 0
+        keep[name + "_nine"] = (
+            min(
+                z["nine_stock"]["direction"]["interval"][0],
+                z["clean_nine"]["interval"][0],
+            )
+            >= -0.02
+        )
+        scope[name] = z["source"]["old"]["pass_gain"]
+    single = summary["single"]["whole"]
+    vector["single"] = single["nine"]["exact"] > single["stock"]["exact"] and all(
+        single["q65"]["exact"] > single[k]["exact"] for k in ("stock", "q56", "refit")
+    )
+    keep["single"] = single["q65"]["exact"] >= single["q64b"]["exact"]
+    for name in ("single", "dual", "authored"):
+        s = summary[name]["source"]
+        scope[name] = s["bound"]["exact"] > s["old"]["exact"]
+    s = summary["authored"]["source"]
+    scope["matched_stock"] = s["bound"]["exact"] > s["stock"]["exact"]
+    scope["prior"] = s["bound"]["exact"] >= s["prior"]["exact"]
+    for name in ("guard", "empty"):
+        scope[name] = not summary[name]["source"]["bound"]["false_alarm"]
+    scope["historical"] = prior_guards["proposals"] == 0
+    report = {
+        "counts": summary,
+        "paired": tests,
+        "reversals": pairs,
+        "guard_regression": prior_guards,
+        "vector": vector,
+        "preservation": keep,
+        "source": scope,
+    }
+    save(folder / "results.json", report)
+    return report
