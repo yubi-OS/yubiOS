@@ -1,0 +1,7 @@
+# Q65d source recovery · final joint test for this round
+
+The [confirmation](../confirmation/PLAN.md) passed the vector and matched evidence tests but lost 143 to 148 on authored ordered reports against Q64b. Zero of its 128 generated doubles were complete. An intervening adverb in a documentary report, temporal uses of “that” and explicit time restrictions need separate treatment. A denial scoped to a time interval cannot justify an unrestricted denial.
+
+Freeze the confirmation vector reader unchanged at both widths. Repair the source reader while keeping its signed propositions, compatible corroboration and assertion controls. Preserve source scope in the trace. Use a new full panel with the same size, new labels and prose, eight rotated dyads, fresh proposal wording, marked constructions, documentary doubles and the same independent triplet design. Apply all [primary](../PLAN.md) and [confirmation](../confirmation/PLAN.md) checks to this one evaluation. Historical nonassertions now total 1,656. Compare the new evidence reader with both Q65c and original Q65d on fresh triplets and include the preceding complement reader as a descriptive control. Require strict gains over both registered baselines and no emissions on either control before and after binding. Do not collapse the three experiments into one verdict.
+
+Record every family, including the generated doubles and unsupported predicates. Report any source improvements on previously scored cases as development diagnostics. Keep the vectors and thresholds frozen throughout.

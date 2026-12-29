@@ -1,5 +1,7 @@
-# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q65c
+# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q65d
 If GitHub fails to render the math, **[open the equation PDF through Q64b](SSM-Tectonic-recheck.pdf)**.\
+[Q65d · Changing senders and corroborating claims](#q65d) · [Dataflow](DATAFLOW.md#q65d) · [Replay](q65d/README.md)
+
 [Q65c · Selective correction and commitment](#q65c) · [Dataflow](DATAFLOW.md#q65c) · [Replay](q65c/README.md)
 
 [Q65b · Sender preservation and conditional verb selection](#q65b) · [Dataflow](DATAFLOW.md#q65b) · [Replay](q65b/README.md)
@@ -6407,3 +6409,86 @@ J=\frac{1}{n}\sum_i U_i A_i,\qquad
 ```
 
 For the 24 additional pairs, the original marginal counts were 14 and 10 and the veto counts were 20 and four. Both approaches got 24/48 individual decisions and $`J=0`$. A reader returning the same list in both contexts can never satisfy both targets. The model must represent which later evidence bears on which earlier event. These source-only controls do not test re-embedding. All reported uncertainty intervals are within-trial summaries. Adaptive changes between trials and reuse of grammatical templates preclude treating them as a single independent population test.
+
+<a id="q65d"></a>
+
+## Q65d · When can we safely change the sender or assert a reported claim?
+
+See the [dataflow](DATAFLOW.md#q65d), [research notes](q65d/RESEARCH.md), [protocol](q65d/PLAN.md) and [replay](q65d/README.md). Three mathematical distinctions matter here. A relative score can change without a change in sender. A small mean loss can conceal concentrated regressions. A true statement about a report need not imply that the reported event occurred.
+
+### Learning the sender as a contrast
+
+Let $`z_i=x_i-\mu`$ use the normalized embedding and the historical Q65 center. During training $`d_i=e_{a_i}-e_{b_i}`$ has +1 at the sender and −1 at the recipient. Let $`o_i`$ be +1 when the sender occurs first and −1 otherwise. Fit two targets, $`y_i=1`$ and $`y_i=o_i`$, on the same 4,608 earlier observations. The first learns the signed role contrast. The second learns who appeared first. No unlabeled participant is treated as a negative recipient.
+
+```math
+\begin{aligned}
+L_y(W)&=\sum_i (z_i^\top Wd_i-y_i)^2+0.05\lVert W\rVert_F^2,\\
+K_{ij}&=(z_i^\top z_j)(d_i^\top d_j),\\
+(K+0.05I)\alpha_y&=y,\qquad
+W_y=\sum_i (\alpha_y)_i z_i d_i^\top .
+\end{aligned}
+```
+
+The kernel is the inner product of the two outer products. The apparent constant target still learns direction because the input includes the **signed** participant difference. At test time the participant difference comes from the candidate. Swapping the participants negates the two raw contrasts. A separate order prediction converts the first-mention contrast back to the semantic direction.
+
+### Stabilizing the target verb and order
+
+Group the clean, neutral and cue views of each training fact. Let $`Z`$ contain the centered rows, $`H`$ subtract the global row mean, and $`C`$ subtract each triple's row mean. Let $`Y`$ contain the six one-hot target verb columns and the order sign. With historical slopes $`W_0`$ and intercept $`b_0`$, fit $`W=W_0+\Delta`$ and a free intercept.
+
+```math
+\begin{aligned}
+L(W,b)&=\lVert ZW+\mathbf{1}b^\top-Y\rVert_F^2
++\lVert CZW\rVert_F^2+0.08\lVert W-W_0\rVert_F^2,\\
+G&=Z^\top(H+C)Z,\\
+(G+0.08I)\Delta&=Z^\top HY-GW_0,\\
+b^\top&=\bar Y-\bar Z W .
+\end{aligned}
+```
+
+The stored intercept correction is $`b-b_0`$. The view penalty uses paired training reports only. A live decision sees one report vector. Tests compare the dual solution with a direct ridge solve and check the normal equations including the intercept.
+
+### A veto on sender changes
+
+Let $`a_0`$ denote the sender chosen by Q56 on the same menu. Evaluate three signed margins in favor of that sender. The first is Q65c's midpoint-corrected role margin. The learned margins are
+
+```math
+m_1=z^\top W_1d_0,\qquad
+m_2=\max(-1,\min(1,\hat o))\,z^\top W_o d_0 .
+```
+
+With predicted background mass $`p`$, the primary rule locks when $`p\ge 0.5`$ and at least one of $`m_0,m_1,m_2`$ is nonnegative. A tie keeps the reference sender. In the confirmation a 29-option lock also requires agreement between the matched and refitted Q56 senders. The nine-option rule stays fixed. For low and high competition respectively mix the corrected target verb estimate into the Q65c predicate score with weights 0.25 and 0.5. For an offered frame $`f`$ with role contrast $`r_f`$, blended verb score $`v_f`$, polarity sign $`s_f`$ (+1 for negative) and inherited sign score $`u`$, rank
+
+```math
+\begin{aligned}
+\mathcal A&=\{f\in\mathcal M:\neg\mathrm{lock}\ \lor\ a_f=a_0\},\\
+\hat f&=\arg\max_{f\in\mathcal A}
+\left[x^\top k_f+0.0125r_f+0.1v_f+0.2s_fu\right].
+\end{aligned}
+```
+
+Near matches retain the original bypass. On a two-person menu, locking fixes the direction. It does not guarantee a correct sender or even leave the desired verb and polarity available. In the primary test the lock cost 15 exact facts at nine and 24 at 29 relative to the unlocked score. Replacing only the old verb scores while keeping the lock gained 64 and 98. These are separate ablations of the same decisions.
+
+### What the lower bound protects
+
+Let $`R_b`$ and $`L_b`$ count repairs and losses on dyad $`b`$ for one metric. A paired change is
+
+```math
+\widehat\Delta=\frac{\sum_b (R_b-L_b)}{\sum_b n_b}.
+```
+
+The 16 dyads, each containing 32 competitive or 16 clean reports, are resampled intact. Retain the 2.5th and 97.5th percentiles of 20,000 paired draws with seed 50159. Enumerate all 65,536 whole-dyad sign patterns for the two-sided gain test. An accuracy win requires a positive lower bound and a tail probability at most 0.05. Preservation requires a lower bound of at least −0.02. These test different claims. On the primary agenda comparison with refit Q56, 35 direction repairs and 36 losses gave −1/512 with interval [−5.66, +4.88] percentage points. The point estimate was within the tolerance. The lower bound was outside it. Repeated views, reused vocabulary and repeated research rounds limit extrapolation.
+
+### Which proposition is corroborated?
+
+For an attributed signed proposition let $`s`$ denote its polarity and $`w`$ be +1 for a warrant, −1 for explicit refutation and 0 for inadequate evidence. A nonzero update requires unique reference to a compatible proposition. The confirmation also checks what the evidence verb takes as its object. Only then use $`s'=ws`$. Zero support means defer. This operation assumes a refutation of the exact binary proposition. A dispute about the date, quantity, attribution or existence of a document cannot by itself license a polarity flip.
+
+Let $`U_i,A_i,B_i`$ indicate appropriate withholding without support, exact recovery with corroboration and withholding with unrelated evidence. Each input is read separately. The conjunction is formed only in the evaluator.
+
+```math
+J_3=\frac1n\sum_i U_i A_i B_i,\qquad
+\max(0,\bar U+\bar A+\bar B-2)\le J_3\le\min(\bar U,\bar A,\bar B).
+```
+
+The primary reader obtained 48, 22 and 46 marginal successes on 48 triplets, with 20 complete. Its two false assertions on unrelated support failed the zero-error requirement. Always withholding would give zero complete triplets. A missing menu option is an unsupported slot and cannot count as successful withholding. The follow-up is evaluated on its own denominator.
+
+In the confirmation the smallest directional lower bound was −9/512, or −1.76 points. Every preservation check passed. The revised evidence reader got 48, 9 and 48 marginal successes, hence exactly 9 complete triplets. The only failed condition was the authored source floor. Relative to Q64b it gained ten correct nonassertions, lost ten singles and lost five doubles, giving a deficit of five complete reports. Success on one branch cannot compensate for a failed condition on another.

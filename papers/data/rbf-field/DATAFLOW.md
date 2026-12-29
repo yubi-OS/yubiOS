@@ -2,6 +2,8 @@
 
 [Install and verify the SSM model weights](weights/README.md)
 
+[Q65d · Preserving direction and checking support](#q65d) · [Math](MATH.md#q65d) · [Replay](q65d/README.md)
+
 [Q65c · Preservation and assertion scope](#q65c) · [Math](MATH.md#q65c) · [Replay](q65c/README.md)
 
 [Q65b · Preserving Q56’s sender](#q65b) · [Math](MATH.md#q65b) · [Replay](q65b/README.md)
@@ -4421,3 +4423,66 @@ The [post-trial controls](q65c/final/constraints.json) use the same final menus.
 A same-sentence attribution veto removed all three observed false assertions and preserved the 98 correct authored positive lists, for 146/160 retrospectively. A separate source-only challenge held each attributed transfer fixed and varied the narrator's later evidence. The veto improved correct withholding from 14 to 20 of 24, while correct recovery with confirmation fell from 10 to four. Neither reader got both sides of **any** of the 24 pairs right. This challenge tests the source proposals before membership. Blocking more attribution words cannot recover the missing link between the proposition, speaker and subsequent evidence.
 
 **Decision.** Keep Q56 as the default. The [calibrated run](q65c/final/gates.json) passed accuracy and delivery but failed preservation and source scope. Retain the explicit experimental modes and hold Q66. The next Q65 test should bind a warrant to the particular proposition it confirms or disputes and require both members of matched attribution pairs. Preserve the selected verb when correcting a sender and test the full return path under the same registered bounds. No result here licenses promoting an unverified vector output to a premise.
+
+<a id="q65d"></a>
+
+## Q65d · Which sender changes are safe, and what did the evidence confirm?
+
+[Protocol](q65d/PLAN.md) · [Confirmation](q65d/confirmation/PLAN.md) · [Research notes](q65d/RESEARCH.md) · [Equations](MATH.md#q65d) · [Reproduction guide](q65d/README.md)
+
+The last Q65c panel improved overall recognition. Its agenda direction lower bounds missed the −2 percentage point floor, and three attributed reports became unsupported assertions. Q65d keeps every earlier gate, measures repairs and regressions by field and adds a matched test of what the next sentence actually confirms.
+
+### S0–S15
+
+| Stages | What the trial measures |
+| --- | --- |
+| S0–S3 | Freeze the input inventory, Cloudflare BGE-M3 CLS vectors, source offsets and lossless text/vector round trip. The development fit uses 4,608 earlier reports in 1,536 matched triples. Each test report is read alone. |
+| S4–S7 | Preserve the existing chart and signed orientation diagnostics. Learn sender and first-mention contrasts on participant pairs, plus a residual for order and the six target verbs. Geometric concentration and unsigned alignment do not certify the sender. |
+| S8–S11 | Retain Q56’s nine offers as the prefix of the 29-offer menu. Restrict the sender under competition and rank whole frames. Independently check which reported claims the narrator or a record supports. Span binding requires the exact offered frame. Missing routes and unavailable facts count against recovery. |
+| S12–S15 | Compare live inference with sealed choices, verify source offsets, render selected captions, re-embed and decode again. Count passive sender readback separately. Replay the 192 earlier journals as regression checks. Neither a repeated prediction nor a matching caption proves a new event. |
+
+Each trial uses 1,960 reports. Each family has 16 participant blocks, four forms, two directions, two polarities and three views. There are also 128 generated doubles, 128 negative controls and 168 independently authored reports. The latter comprise 96 singles, 16 doubles, 48 nonassertions and eight out-of-vocabulary predicates. The signed transfer vocabulary remains bounded. The 48 additional matched triplets per trial have their own denominator. These trials test controlled generalization, with new texts and targets on familiar vocabulary.
+
+### Primary comparison
+
+[Results](q65d/results.json) · [Independent recount](q65d/recount.json) · [Delivery](q65d/delivery.json) · [Field transitions](q65d/mechanism.json) · [Ablations](q65d/guard-audit.json) · [Decision](q65d/gates.json)
+
+| Complete facts | Request /512 | Agenda /512 | Clean /512 | Authored singles /96 | Competitive passive /1,024 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Q56 at 9 | 156 | 212 | 460 | 63 | 364 |
+| Q65d at 9 | 282 | 268 | 484 | 76 | 546 |
+| Q56 at 29 | 135 | 202 | 439 | 61 | 333 |
+| Refitted Q56 at 29 | 126 | 209 | 431 | 62 | — |
+| Q65c at 29 | 313 | 222 | 478 | 75 | 533 |
+| Q65d at 29 | 338 | 271 | 483 | 76 | 605 |
+
+All eight controlled complete-fact comparisons, the authored comparisons and the passive gain checks passed. **One preservation comparison failed.** On agenda reports Q65d recovered 409 directions against refit Q56’s 410. The paired interval was [−5.66, +4.88] points. Losses clustered by dyad. Two blocks each lost seven more directions than they repaired. Every clean lower bound passed. The primary menus covered all 2,782 reports and spans, with 16,725 distinct options plus 1,568 diagnostic keys.
+
+The [sender audit](q65d/guard-audit.json) reconstructed 3,264 width-specific decisions. At nine the constraint changed 116 competitive choices. It repaired 66 directions and broke 50 while losing 43 net polarity decisions and 15 complete facts. The reversed sender has only one narrow offer. At 29, 85 changes repaired 25 directions and broke 60, costing 24 complete facts. The predicate correction added 64 and 98 correct facts at the two widths with the lock fixed. These effects overlap. The lock never engaged on the 512 clean reports.
+
+**Source interpretation passed the inherited tests.** Q65d recovered 448/512 ordered reports in each competitive family against Q64’s 256 and 222. Q64b binding recovered all 512 in both, so the source improvement is specific to the comparator. On 160 authored reports Q65d recovered 148 versus 79 with Q64, 143 with Q56 on the same spans and 134 with Q64b binding. It recovered 87/96 singles and 13/16 doubles, withheld on all 176 fresh and 1,304 historical controls, and missed all eight unsupported predicates. Passive readback retained 446 and 442 competitive lists and 148 authored lists.
+
+**The extra [evidence test](q65d/warrants-results.json) failed.** Q65c got no complete triplets. Q65d got 20/48 directly, on the span menu and after passive readback. It correctly withheld on 48 uncertain reports and recovered 22 corroborated transfers. It also promoted two reports when the next sentence confirmed something else. Without the unrelated condition those mistakes would have gone undetected.
+
+### Joint confirmation
+
+A separate reviewer constructed 24 pairs after reading the code. The primary rule handled 11 pairs completely. For example, a ledger confirming a florist’s opening time could license a previously reported loan. The [supplement](q65d/SAFETY.md) requires the evidence phrase to refer to the unique signed proposition. The revised reader handled all 24 development pairs. The [retrospective audit](q65d/scope-audit.json) found unchanged direct correctness on the 1,960 original reports. On the original triplets it fixed both false assertions but lost 12 correct confirmations, leaving 10 complete triplets. Withholding too often remains a real cost.
+
+The new 29-option reader lets the score choose freely when the two Q56 references disagree. It uses the same vectors and weights. The nine-option route is unchanged. The confirmation uses a new panel and 48 fresh triplets, with 1,480 historical controls. The primary trial retains its own verdict.
+
+[Confirmation results](q65d/confirmation/results.json) · [Recount](q65d/confirmation/recount.json) · [Delivery](q65d/confirmation/delivery.json) · [Triplets](q65d/confirmation/warrants-results.json) · [Decision](q65d/confirmation/gates.json)
+
+| Complete facts | Request /512 | Agenda /512 | Clean /512 | Authored singles /96 | Competitive passive /1,024 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Q56 at 9 | 202 | 259 | 469 | 66 | 455 |
+| Q65d at 9 | 284 | 365 | 480 | 79 | 639 |
+| Q56 at 29 | 183 | 250 | 470 | 65 | 427 |
+| Refitted Q56 at 29 | 201 | 241 | 461 | 66 | — |
+| Q65c at 29 | 383 | 330 | 500 | 75 | 705 |
+| Q65d at 29 | 386 | 414 | 500 | 84 | 792 |
+
+**All vector and preservation conditions passed.** The lowest direction bound was −1.76 points against refitted Q56 on agenda reports. The lowest clean bound was zero. The eight paired accuracy tests each had a two-sided tail of 2/65,536. The 2,812 observations passed the lossless round trip. Five had empty menus. Live parity covered the 1,636 routed one-fact reports, and the score kept unrouted reports in the denominator. There were 16,184 distinct options and 1,600 chart keys.
+
+The revised source rule completed 9/48 triplets (five positive, four negative) versus 1/48 for original Q65d and 0/48 for Q65c. It emitted nothing on all 96 uncertain and unrelated cases but missed 39 of 48 corroborations. The triplet ranking held at direct reading, menu binding and passive return. A strict gain with zero false alarms can coexist with low recall.
+
+**One source requirement failed.** The confirmation delivered 143/160 authored reports against 148 for Q64b binding, 141 for matched stock and 120 for Q64. It got 84/96 singles, 11/16 doubles and all 48 nonassertions. The passive path retained 142 authored lists. The 128 generated nonassertions and 1,480 historical controls had no false emissions. Both competitive families reached 448/512 before passive return. The reader completed none of the 128 generated doubles against Q64b’s 128. The phrase “the closing register also shows that” was enough to lose the second event. The reader also confused temporal “that” with an embedded claim. These failures motivated the [source recovery protocol](q65d/recovery/PLAN.md).
