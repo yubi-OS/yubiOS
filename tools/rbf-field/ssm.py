@@ -51,6 +51,8 @@ Use events --q65 for conservative source binding and separate passive readback.
 Use --selector q65-guarded for 29 options with a clean verb safeguard, or
 q65-guarded-nine to preserve Q56's sender on the original nine options.
 Use events --q65-guarded to defer additional uncertain transfer statements.
+Use events --q65-qualified to retain evidence windows for qualified denials
+and estimates of probability without emitting unrestricted claims.
 Use discover --q64 to retain the labeled feasible support in transit.
 Use discover for a closed Q59 inventory. The caller must authenticate the manifest.
 For check-transfer provide premise and claim strings, optionally two captions,
@@ -415,6 +417,11 @@ def main(argv=None):
     )
     variants = extract.add_mutually_exclusive_group()
     variants.add_argument(
+        "--q65-qualified",
+        action="store_true",
+        help="Also retain limiting source words and defer probability estimates or restricted denials.",
+    )
+    variants.add_argument(
         "--q65-guarded",
         action="store_true",
         help="Apply the Q65 uncertainty check before requesting span feedback.",
@@ -587,12 +594,17 @@ def main(argv=None):
 
             with a.report.open("r", encoding="utf-8", newline="") as report:
                 text = report.read(4097)
-            if a.q65 or a.q65_guarded:
+            if a.q65 or a.q65_guarded or a.q65_qualified:
                 from q65_events import decode as read_q65
                 from q65_source import fit
 
                 result = read_q65(
-                    text, fit(), Generator(a.weights), embeddings, guarded=a.q65_guarded
+                    text,
+                    fit(),
+                    Generator(a.weights),
+                    embeddings,
+                    guarded=a.q65_guarded,
+                    qualified=a.q65_qualified,
                 )
                 print(json.dumps(result, ensure_ascii=False, allow_nan=False))
                 return 0
