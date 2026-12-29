@@ -1,5 +1,6 @@
 """Q65 offline freeze. No target, partner, context key or label reaches a selector."""
 
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -24,24 +25,45 @@ NARROW = ("stock", "nine")
 RETURN = ("stock", "q56", "q64b", "nine", "q65")
 
 
-def archive(name, guarded=False):
-    return ROOT / (("guarded-" if guarded else "") + name)
+@dataclass(frozen=True)
+class Trial:
+    root: Path
+    target: str
+    arms: tuple
+    narrow: tuple
+    returns: tuple
 
 
-def frozen(folder, name, guarded=False):
+DEFAULT = Trial(ROOT, "q65", ARMS, NARROW, RETURN)
+Q65B = Trial(
+    ROOT.parent / "q65b",
+    "q65b",
+    ARMS[:-2] + ("q65_nine", "q65", "nine", "q65b"),
+    (*NARROW, "q65_nine"),
+    (*RETURN, "q65_nine", "q65b"),
+)
+
+
+def archive(name, guarded=False, *, trial=DEFAULT):
+    if guarded and trial != DEFAULT:
+        raise ValueError("guarded is a Q65-only trial")
+    return trial.root / (("guarded-" if guarded else "") + name)
+
+
+def frozen(folder, name, guarded=False, *, trial=DEFAULT):
     file = folder / (name + ".json")
-    if sha(file) != sha(archive(file.name, guarded)):
+    if sha(file) != sha(archive(file.name, guarded, trial=trial)):
         raise ValueError("changed Q65 " + name)
     return load(file)
 
 
-def inputs(folder, weights, *, guarded=False):
+def inputs(folder, weights, *, guarded=False, trial=DEFAULT):
     if lock(weights) != load(HISTORY / "fit.json"):
         raise ValueError("Q63 controls changed")
     data, src = stream(folder, "source")
     spans, sub = stream(folder, "span")
-    audit = frozen(folder, "inventory", guarded)
-    design = frozen(folder, "design", guarded)
+    audit = frozen(folder, "inventory", guarded, trial=trial)
+    design = frozen(folder, "design", guarded, trial=trial)
     if (
         digest("\n".join(data)) != audit["inputs"]
         or digest("\n".join(spans)) != design["span_inputs"]
@@ -53,8 +75,8 @@ def inputs(folder, weights, *, guarded=False):
     return data | spans, src | sub
 
 
-def propose(folder, weights, *, guarded=False):
-    data, receipts = inputs(folder, weights, guarded=guarded)
+def propose(folder, weights, *, guarded=False, trial=DEFAULT):
+    data, receipts = inputs(folder, weights, guarded=guarded, trial=trial)
     g = Generator(weights)
     gen = AllVerbs(g)
     options = {}
@@ -93,7 +115,7 @@ def propose(folder, weights, *, guarded=False):
     )
 
 
-def readers(weights, file, *, guarded=False):
+def readers(weights, file, *, guarded=False, trial=DEFAULT):
     if guarded:
         from q65_guarded import Guarded as Reader
     else:
@@ -101,9 +123,13 @@ def readers(weights, file, *, guarded=False):
 
     old = Router(weights)
     current = Reader(weights, file)
+    if trial == Q65B:
+        from q65b_reader import Reader as NewReader
+
+        challenger = NewReader(weights, file)
     return dict(
         zip(
-            ARMS,
+            trial.arms,
             (
                 old.original,
                 old.original,
@@ -113,18 +139,19 @@ def readers(weights, file, *, guarded=False):
                 SignRouter(weights),
                 current,
                 current,
+                *((challenger, challenger) if trial == Q65B else ()),
             ),
             strict=True,
         )
     )
 
 
-def choose(folder, weights, *, guarded=False):
-    source, receipts = inputs(folder, weights, guarded=guarded)
-    meta = frozen(folder, "lists", guarded)
+def choose(folder, weights, *, guarded=False, trial=DEFAULT):
+    source, receipts = inputs(folder, weights, guarded=guarded, trial=trial)
+    meta = frozen(folder, "lists", guarded, trial=trial)
     keys, hashes = stream(folder, "keys")
-    menus = frozen(folder, "menu", guarded)
-    captions = frozen(folder, "captions", guarded)
+    menus = frozen(folder, "menu", guarded, trial=trial)
+    captions = frozen(folder, "captions", guarded, trial=trial)
     model = folder / "q65.npz"
     if (
         list(keys) != captions
@@ -134,7 +161,7 @@ def choose(folder, weights, *, guarded=False):
         or meta["q64"] != sha(ROOT.parent / "q64/router.json")
     ):
         raise ValueError("model, order or inputs drift")
-    controls = readers(weights, model, guarded=guarded)
+    controls = readers(weights, model, guarded=guarded, trial=trial)
     picks = {}
     selected = set()
     extra = set()
@@ -147,11 +174,11 @@ def choose(folder, weights, *, guarded=False):
         opts = [{"text": captions[j], "frame": parse(captions[j])} for j in m]
         v = np.stack([keys[o["text"]] for o in opts])
         for arm, reader in controls.items():
-            n = 9 if arm in NARROW else 29
+            n = 9 if arm in trial.narrow else 29
             proposal = {"route": "event", "options": opts[:n]}
             pick = ssm._pick(x, proposal, v[:n], reader)
             picks[k].append(pick["index"])
-            if arm in RETURN:
+            if arm in trial.returns:
                 selected.add(pick["caption"])
                 extra.update(passive(pick["frame"]))
     save(folder / "picks.json", picks)
@@ -172,7 +199,16 @@ def choose(folder, weights, *, guarded=False):
     save(
         folder / "choices.json",
         {
-            "arms": list(ARMS),
+            "arms": list(trial.arms),
+            **(
+                {
+                    "variant": trial.target,
+                    "fit": sha(trial.root / "fit.json"),
+                    "code": sha(Path(__file__).with_name("q65b_reader.py")),
+                }
+                if trial == Q65B
+                else {}
+            ),
             **({"variant": "guarded"} if guarded else {}),
             "picks": sha(folder / "picks.json"),
             "model": sha(model),
