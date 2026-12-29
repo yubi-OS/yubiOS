@@ -30,3 +30,13 @@ def test_public_recount_and_delivery_coverage(tmp_path):
     assert (
         load(ROOT / "scope-check.json")["panels"]["q65b"]["empty"]["false_before"] > 0
     )
+
+
+def test_every_paired_comparison_can_be_rebuilt_from_dyad_totals():
+    import pytest
+
+    tree = load(ROOT / "results.json")["paired"]
+    assert q65b_replay.verify_paired(tree) > 100
+    tree["request"]["nine_stock"]["exact"]["two_sided"] = 0
+    with pytest.raises(ValueError, match="paired"):
+        q65b_replay.verify_paired(tree)

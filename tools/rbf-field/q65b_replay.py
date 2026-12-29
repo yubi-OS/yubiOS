@@ -130,6 +130,23 @@ def supplemental(folder, kit):
     }
 
 
+def verify_paired(tree):
+    """Recreate every interval and sign-flip tail from 16 dyad totals."""
+    from ssm_arch_reader import paired_test
+
+    if "registry_counts" in tree:
+        if len(tree["registry_counts"]) != 16:
+            raise ValueError("missing dyad")
+        recomputed = paired_test(tree["registry_counts"])
+        if (
+            any(tree[k] != v for k, v in recomputed.items())
+            or tree["gain"] != tree["repairs"] - tree["losses"]
+        ):
+            raise ValueError("paired inference drift")
+        return 1
+    return sum(verify_paired(v) for v in tree.values())
+
+
 def run(folder, kit=None, history=None):
     prepare(folder, history)
     if not (ROOT / "seal.json").exists():
@@ -138,7 +155,8 @@ def run(folder, kit=None, history=None):
     weights = folder / "weights"
     if kit is not None:
         ssm_weights.install(weights, replay=True)
-        shutil.copyfile(folder / "q65b.npz", weights / "q65b.npz")
+        # Keep the historical comparison kit byte-identical. Q65b loads the
+        # separately verified specialist from the repository.
         for tag in ("source", "span"):
             restore(folder, kit, tag)
         q65_run.propose(folder, weights, trial=TRIAL)
@@ -169,6 +187,9 @@ def run(folder, kit=None, history=None):
                 ]
             ):
                 raise ValueError("direct scope changed")
+        comparisons = verify_paired(result["paired"])
+        if not comparisons:
+            raise ValueError("no paired comparisons")
         for family, tests in result["paired"].items():
             for a in ("stock", "refit", "q56"):
                 z = tests[a]["exact"]
@@ -184,6 +205,7 @@ def run(folder, kit=None, history=None):
             raise ValueError("gate drift")
         return {
             "aggregate_checks": True,
+            "paired_comparisons": comparisons,
             "numerical": False,
             "refit": history is not None,
             "gates": decisions,
