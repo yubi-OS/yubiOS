@@ -33,7 +33,7 @@ def _bank():
 
 def test_recount_uses_independent_order_and_validates_both_widths(tmp_path):
     assert Q65D.arms == audit.D_ARMS
-    assert set(Q65D.narrow) == set(audit.NARROW)
+    assert set(Q65D.narrow) == set(audit.D_NARROW)
     with pytest.raises(ValueError, match="one recount"):
         audit.recount(tmp_path, q65c=True, q65d=True)
     for arm in audit.D_ARMS:

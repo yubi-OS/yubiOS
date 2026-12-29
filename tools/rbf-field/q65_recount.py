@@ -25,7 +25,8 @@ B_ARMS = (
 )
 C_ARMS = (*B_ARMS[:-2], "q65b_nine", "q65b", "nine", "q65c")
 D_ARMS = (*C_ARMS[:-2], "q65c_nine", "q65c", "nine", "q65d")
-NARROW = ("stock", "nine", "q65_nine", "q65b_nine", "q65c_nine")
+NARROW = ("stock", "nine", "q65_nine", "q65b_nine")
+D_NARROW = (*NARROW, "q65c_nine")
 FAMILIES = ("request", "agenda")
 SOURCE = ("old", "stock", "prior", "bound", "direct")
 SIZES = {
@@ -98,7 +99,7 @@ def _selected(menu, picks, bank, arms=ARMS):
         raise ValueError("incomplete frame menu")
     selections = {}
     for arm, index in zip(arms, picks, strict=True):
-        width = 9 if arm in NARROW else 29
+        width = 9 if arm in (D_NARROW if arms == D_ARMS else NARROW) else 29
         if type(index) is not int or not 0 <= index < width:
             raise ValueError("invalid pick for " + arm)
         selections[arm] = frames[index]
