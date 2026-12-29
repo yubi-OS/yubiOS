@@ -1,7 +1,6 @@
 """Independent scope controls using only the frozen vocabulary."""
 
 import pytest
-
 import q64b_panel
 import q65b_source as reader
 

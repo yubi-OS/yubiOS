@@ -52,6 +52,11 @@ def archive(name, guarded=False, *, trial=DEFAULT):
 
 def frozen(folder, name, guarded=False, *, trial=DEFAULT):
     file = folder / (name + ".json")
+    if trial == Q65B and name in ("captions", "menu", "picks"):
+        receipt = "choices" if name == "picks" else "lists"
+        if sha(file) != frozen(folder, receipt, guarded, trial=trial)[name]:
+            raise ValueError("changed private Q65b " + name)
+        return load(file)
     if sha(file) != sha(archive(file.name, guarded, trial=trial)):
         raise ValueError("changed Q65 " + name)
     return load(file)
