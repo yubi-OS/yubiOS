@@ -1,0 +1,9 @@
+# Q65 follow-up · Protect clean readings, direction and uncertainty
+
+This test follows the failed joint gate at [bbddf6d](https://github.com/yubi-OS/yubiOS/commit/bbddf6d32eebdca1a27fc927bf4d5cc73a428a7f). The primary scores stand. Treat that panel as development for these changes. Freeze the same weights, generator, near-match anchor and comparison rules in [the Q65 plan](PLAN.md).
+
+1. On the nine-option menu, keep the stock Q56 sender. If the background head sums to less than 0.5, retain the entire stock choice. Otherwise restrict field fusion to this sender. Directional parity at nine is by construction.
+2. On 29 options keep Q65 for competitive input. Below the same threshold omit the explicit verb score. The assumption is that surface similarity suffices for single predicates. The test does not supply a clean/competitive label.
+3. On source text allow an additional uncertainty check only to defer. Preserve the frame, span, ordering and independent menu check. Recheck all primary and Q64b nonassertions.
+4. Change the target verbs to previously unseen complete facts within the same 32 dyads and payloads. Change the context, wording and ordering. Test both polarities and directions with paired distractor edits, 128 new guards, 128 ordered doubles and eight unsupported transfers. An independent author supplied 32 singles, eight doubles and 40 nonassertions without seeing the amendment or its results. These are new reports, with related designs and vocabulary. Do not pool panels for significance.
+5. Use the same paired comparisons, lower bounds, error limits and passive checks. Score the guarded versions in the nine and q65 positions of the eight-arm order. Preserve the primary run separately. Freeze picks before scoring. Report failed conditions even if the complete-fact comparisons pass. This is a follow-up within Q65. It cannot retroactively qualify the primary reader or justify opening Q66 on a partial result.

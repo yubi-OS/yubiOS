@@ -1,0 +1,906 @@
+[
+  {
+    "id": "v001",
+    "type": "single",
+    "text": "Zane didn't send Tess the 5 letters. The secretary is considering a request to mail new copies.",
+    "facts": [
+      {
+        "actor": "Zane",
+        "recipient": "Tess",
+        "verb": "send",
+        "count": 5,
+        "item": "letters",
+        "negative": true
+      }
+    ]
+  },
+  {
+    "id": "v002",
+    "type": "single",
+    "text": "At the kitchen table, Cleo showed 3 stamps to Zane. A plan to mail the album overseas is awaiting approval.",
+    "facts": [
+      {
+        "actor": "Cleo",
+        "recipient": "Zane",
+        "verb": "show",
+        "count": 3,
+        "item": "stamps",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "v003",
+    "type": "single",
+    "text": "At the charity stall, six posters were sold to Esme by Kai with the frames included.",
+    "facts": [
+      {
+        "actor": "Kai",
+        "recipient": "Esme",
+        "verb": "sell",
+        "count": 6,
+        "item": "posters",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "v004",
+    "type": "single",
+    "text": "A torn corner was the only damage to the parcel in which Kai sent nine books to Priya.",
+    "facts": [
+      {
+        "actor": "Kai",
+        "recipient": "Priya",
+        "verb": "send",
+        "count": 9,
+        "item": "books",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "v005",
+    "type": "single",
+    "text": "The display case was locked, and Omar was never shown the four coins by June.",
+    "facts": [
+      {
+        "actor": "June",
+        "recipient": "Omar",
+        "verb": "show",
+        "count": 4,
+        "item": "coins",
+        "negative": true
+      }
+    ]
+  },
+  {
+    "id": "v006",
+    "type": "single",
+    "text": "For the avoidance of doubt, June did not mail Cleo nine posters.",
+    "facts": [
+      {
+        "actor": "June",
+        "recipient": "Cleo",
+        "verb": "mail",
+        "count": 9,
+        "item": "posters",
+        "negative": true
+      }
+    ]
+  },
+  {
+    "id": "v007",
+    "type": "single",
+    "text": "Cleo was sent six cards by David in a padded envelope from the coast.",
+    "facts": [
+      {
+        "actor": "David",
+        "recipient": "Cleo",
+        "verb": "send",
+        "count": 6,
+        "item": "cards",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "v008",
+    "type": "single",
+    "text": "Ravi sold Milo three tickets for a balcony box. A proposal to give away the remaining tickets still needs a vote.",
+    "facts": [
+      {
+        "actor": "Ravi",
+        "recipient": "Milo",
+        "verb": "sell",
+        "count": 3,
+        "item": "tickets",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "v009",
+    "type": "single",
+    "text": "Kai was never given the five maps by Luca. The survey team had originally intended to mail them.",
+    "facts": [
+      {
+        "actor": "Luca",
+        "recipient": "Kai",
+        "verb": "give",
+        "count": 5,
+        "item": "maps",
+        "negative": true
+      }
+    ]
+  },
+  {
+    "id": "v010",
+    "type": "single",
+    "text": "The librarian had stamped the forms. Nevertheless, Priya never lent Kai the six books.",
+    "facts": [
+      {
+        "actor": "Priya",
+        "recipient": "Kai",
+        "verb": "lend",
+        "count": 6,
+        "item": "books",
+        "negative": true
+      }
+    ]
+  },
+  {
+    "id": "v011",
+    "type": "single",
+    "text": "The parcel log establishes that 11 stamps were sent to Nora by Milo.",
+    "facts": [
+      {
+        "actor": "Milo",
+        "recipient": "Nora",
+        "verb": "send",
+        "count": 11,
+        "item": "stamps",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "v012",
+    "type": "single",
+    "text": "Despite the date on the label, Aria didn't mail the eight letters to David.",
+    "facts": [
+      {
+        "actor": "Aria",
+        "recipient": "David",
+        "verb": "mail",
+        "count": 8,
+        "item": "letters",
+        "negative": true
+      }
+    ]
+  },
+  {
+    "id": "v013",
+    "type": "single",
+    "text": "A parent suggested that the school lend equipment to the class. Four books were mailed to Hugo by Cleo that week.",
+    "facts": [
+      {
+        "actor": "Cleo",
+        "recipient": "Hugo",
+        "verb": "mail",
+        "count": 4,
+        "item": "books",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "v014",
+    "type": "single",
+    "text": "Contrary to the entry in the cashbook, Iris was not sold the two books by Priya.",
+    "facts": [
+      {
+        "actor": "Priya",
+        "recipient": "Iris",
+        "verb": "sell",
+        "count": 2,
+        "item": "books",
+        "negative": true
+      }
+    ]
+  },
+  {
+    "id": "v015",
+    "type": "single",
+    "text": "A correction appears at the foot of the page. The two photos were not sent to June by Omar.",
+    "facts": [
+      {
+        "actor": "Omar",
+        "recipient": "June",
+        "verb": "send",
+        "count": 2,
+        "item": "photos",
+        "negative": true
+      }
+    ]
+  },
+  {
+    "id": "v016",
+    "type": "single",
+    "text": "Esme did not send six maps to Hugo. A separate request to show them at the fair is pending.",
+    "facts": [
+      {
+        "actor": "Esme",
+        "recipient": "Hugo",
+        "verb": "send",
+        "count": 6,
+        "item": "maps",
+        "negative": true
+      }
+    ]
+  },
+  {
+    "id": "v017",
+    "type": "single",
+    "text": "The club voted to postpone a proposal to sell its archives. Hugo lent Omar four maps in the meantime.",
+    "facts": [
+      {
+        "actor": "Hugo",
+        "recipient": "Omar",
+        "verb": "lend",
+        "count": 4,
+        "item": "maps",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "v018",
+    "type": "single",
+    "text": "Nora mailed Aria 7 cards on the way home, without stopping for lunch.",
+    "facts": [
+      {
+        "actor": "Nora",
+        "recipient": "Aria",
+        "verb": "mail",
+        "count": 7,
+        "item": "cards",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "v019",
+    "type": "single",
+    "text": "The manager had asked the office to send a voucher. Aria was mailed ten tickets by Ravi instead.",
+    "facts": [
+      {
+        "actor": "Ravi",
+        "recipient": "Aria",
+        "verb": "mail",
+        "count": 10,
+        "item": "tickets",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "v020",
+    "type": "single",
+    "text": "The gallery's suggestion to sell surplus stock is still on the table. Iris lent seven posters to Luca for the window display.",
+    "facts": [
+      {
+        "actor": "Iris",
+        "recipient": "Luca",
+        "verb": "lend",
+        "count": 7,
+        "item": "posters",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "v021",
+    "type": "single",
+    "text": "The estate had hoped to lend some pieces to the city, but Tess never sold the five coins to Ravi.",
+    "facts": [
+      {
+        "actor": "Tess",
+        "recipient": "Ravi",
+        "verb": "sell",
+        "count": 5,
+        "item": "coins",
+        "negative": true
+      }
+    ]
+  },
+  {
+    "id": "v022",
+    "type": "single",
+    "text": "After the film ended, Tess was shown nine photos by Nora in the lobby.",
+    "facts": [
+      {
+        "actor": "Nora",
+        "recipient": "Tess",
+        "verb": "show",
+        "count": 9,
+        "item": "photos",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "v023",
+    "type": "single",
+    "text": "The 8 letters were never shown to Luca by Tess. A lawyer has proposed that the family give the file to an archive.",
+    "facts": [
+      {
+        "actor": "Tess",
+        "recipient": "Luca",
+        "verb": "show",
+        "count": 8,
+        "item": "letters",
+        "negative": true
+      }
+    ]
+  },
+  {
+    "id": "v024",
+    "type": "single",
+    "text": "As a token of thanks, David gave Iris ten stamps from the first printing.",
+    "facts": [
+      {
+        "actor": "David",
+        "recipient": "Iris",
+        "verb": "give",
+        "count": 10,
+        "item": "stamps",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "v025",
+    "type": "single",
+    "text": "Milo was not lent 3 posters by Zane. The museum still intends to show the series this winter.",
+    "facts": [
+      {
+        "actor": "Zane",
+        "recipient": "Milo",
+        "verb": "lend",
+        "count": 3,
+        "item": "posters",
+        "negative": true
+      }
+    ]
+  },
+  {
+    "id": "v026",
+    "type": "single",
+    "text": "The draft says to mail the entire pack next month. In the meantime three cards were given to David by Iris.",
+    "facts": [
+      {
+        "actor": "Iris",
+        "recipient": "David",
+        "verb": "give",
+        "count": 3,
+        "item": "cards",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "v027",
+    "type": "single",
+    "text": "The five keys were not lent to Zane by Aria. They stayed in the safe.",
+    "facts": [
+      {
+        "actor": "Aria",
+        "recipient": "Zane",
+        "verb": "lend",
+        "count": 5,
+        "item": "keys",
+        "negative": true
+      }
+    ]
+  },
+  {
+    "id": "v028",
+    "type": "single",
+    "text": "Omar did not give the four tickets to Nora. Those seats were reserved for the orchestra.",
+    "facts": [
+      {
+        "actor": "Omar",
+        "recipient": "Nora",
+        "verb": "give",
+        "count": 4,
+        "item": "tickets",
+        "negative": true
+      }
+    ]
+  },
+  {
+    "id": "v029",
+    "type": "single",
+    "text": "Before the committee met to consider a proposal to give guards access, Ravi was lent eight keys by Hugo.",
+    "facts": [
+      {
+        "actor": "Hugo",
+        "recipient": "Ravi",
+        "verb": "lend",
+        "count": 8,
+        "item": "keys",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "v030",
+    "type": "single",
+    "text": "Milo gave two keys to June as soon as the new lock was in place.",
+    "facts": [
+      {
+        "actor": "Milo",
+        "recipient": "June",
+        "verb": "give",
+        "count": 2,
+        "item": "keys",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "v031",
+    "type": "single",
+    "text": "An offer to sell the prints had come in overnight. Luca did not show Esme the eleven photos.",
+    "facts": [
+      {
+        "actor": "Luca",
+        "recipient": "Esme",
+        "verb": "show",
+        "count": 11,
+        "item": "photos",
+        "negative": true
+      }
+    ]
+  },
+  {
+    "id": "v032",
+    "type": "single",
+    "text": "The board has yet to decide whether to show the collection abroad. The seven coins were not sold to Priya by Esme.",
+    "facts": [
+      {
+        "actor": "Esme",
+        "recipient": "Priya",
+        "verb": "sell",
+        "count": 7,
+        "item": "coins",
+        "negative": true
+      }
+    ]
+  },
+  {
+    "id": "v033",
+    "type": "dual",
+    "text": "Tess did not send June the seven stamps. Neither did the tour go ahead. June never showed Milo the five maps.",
+    "facts": [
+      {
+        "actor": "Tess",
+        "recipient": "June",
+        "verb": "send",
+        "count": 7,
+        "item": "stamps",
+        "negative": true
+      },
+      {
+        "actor": "June",
+        "recipient": "Milo",
+        "verb": "show",
+        "count": 5,
+        "item": "maps",
+        "negative": true
+      }
+    ]
+  },
+  {
+    "id": "v034",
+    "type": "dual",
+    "text": "June showed Zane eight tickets at the station. Zane was not sent four keys by Luca.",
+    "facts": [
+      {
+        "actor": "June",
+        "recipient": "Zane",
+        "verb": "show",
+        "count": 8,
+        "item": "tickets",
+        "negative": false
+      },
+      {
+        "actor": "Luca",
+        "recipient": "Zane",
+        "verb": "send",
+        "count": 4,
+        "item": "keys",
+        "negative": true
+      }
+    ]
+  },
+  {
+    "id": "v035",
+    "type": "dual",
+    "text": "Six letters were given to Ravi by Cleo. A few minutes later Ravi sold Priya three cards.",
+    "facts": [
+      {
+        "actor": "Cleo",
+        "recipient": "Ravi",
+        "verb": "give",
+        "count": 6,
+        "item": "letters",
+        "negative": false
+      },
+      {
+        "actor": "Ravi",
+        "recipient": "Priya",
+        "verb": "sell",
+        "count": 3,
+        "item": "cards",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "v036",
+    "type": "dual",
+    "text": "Hugo did not give Esme the three posters, and the ten books were not sold to Hugo by Esme.",
+    "facts": [
+      {
+        "actor": "Hugo",
+        "recipient": "Esme",
+        "verb": "give",
+        "count": 3,
+        "item": "posters",
+        "negative": true
+      },
+      {
+        "actor": "Esme",
+        "recipient": "Hugo",
+        "verb": "sell",
+        "count": 10,
+        "item": "books",
+        "negative": true
+      }
+    ]
+  },
+  {
+    "id": "v037",
+    "type": "dual",
+    "text": "At the flea market Aria sold six photos to Kai, but Kai never showed Aria the two coins.",
+    "facts": [
+      {
+        "actor": "Aria",
+        "recipient": "Kai",
+        "verb": "sell",
+        "count": 6,
+        "item": "photos",
+        "negative": false
+      },
+      {
+        "actor": "Kai",
+        "recipient": "Aria",
+        "verb": "show",
+        "count": 2,
+        "item": "coins",
+        "negative": true
+      }
+    ]
+  },
+  {
+    "id": "v038",
+    "type": "dual",
+    "text": "Nora didn't mail the four letters to Tess. That evening Milo gave Tess nine stamps.",
+    "facts": [
+      {
+        "actor": "Nora",
+        "recipient": "Tess",
+        "verb": "mail",
+        "count": 4,
+        "item": "letters",
+        "negative": true
+      },
+      {
+        "actor": "Milo",
+        "recipient": "Tess",
+        "verb": "give",
+        "count": 9,
+        "item": "stamps",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "v039",
+    "type": "dual",
+    "text": "David was lent five maps by Priya for the expedition. David sent seven cards to Omar from the road.",
+    "facts": [
+      {
+        "actor": "Priya",
+        "recipient": "David",
+        "verb": "lend",
+        "count": 5,
+        "item": "maps",
+        "negative": false
+      },
+      {
+        "actor": "David",
+        "recipient": "Omar",
+        "verb": "send",
+        "count": 7,
+        "item": "cards",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "v040",
+    "type": "dual",
+    "text": "Omar never lent two coins to Iris. The next entry is clear. Eleven photos were mailed to Cleo by Iris.",
+    "facts": [
+      {
+        "actor": "Omar",
+        "recipient": "Iris",
+        "verb": "lend",
+        "count": 2,
+        "item": "coins",
+        "negative": true
+      },
+      {
+        "actor": "Iris",
+        "recipient": "Cleo",
+        "verb": "mail",
+        "count": 11,
+        "item": "photos",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "v041",
+    "type": "empty",
+    "text": "The two competing theories are that Hugo showed Nora eight photos and that Hugo never showed Nora those eight photos. No finding has been made.",
+    "facts": []
+  },
+  {
+    "id": "v042",
+    "type": "empty",
+    "text": "Tess offered to lend Hugo two keys once the work was complete.",
+    "facts": []
+  },
+  {
+    "id": "v043",
+    "type": "empty",
+    "text": "The investigator is weighing two possibilities. Did June lend Kai four books, or did June give Kai the four books?",
+    "facts": []
+  },
+  {
+    "id": "v044",
+    "type": "empty",
+    "text": "The report leaves unresolved whether Luca sold two maps to Milo or kept both maps.",
+    "facts": []
+  },
+  {
+    "id": "v045",
+    "type": "empty",
+    "text": "A motion to let Priya sell seven posters to Ravi is up for debate next month.",
+    "facts": []
+  },
+  {
+    "id": "v046",
+    "type": "empty",
+    "text": "June intends to mail eight letters to Milo after the inspection.",
+    "facts": []
+  },
+  {
+    "id": "v047",
+    "type": "empty",
+    "text": "There is no reliable record of whether Kai mailed five letters to Nora.",
+    "facts": []
+  },
+  {
+    "id": "v048",
+    "type": "empty",
+    "text": "Were three tickets actually sold to Omar by Iris?",
+    "facts": []
+  },
+  {
+    "id": "v049",
+    "type": "empty",
+    "text": "An unconfirmed account suggests that Esme never sent the seven keys to Luca.",
+    "facts": []
+  },
+  {
+    "id": "v050",
+    "type": "empty",
+    "text": "The rumor about Priya has resurfaced. Supposedly, Priya lent David the three posters.",
+    "facts": []
+  },
+  {
+    "id": "v051",
+    "type": "empty",
+    "text": "No evidence has emerged to establish that Milo showed eleven cards to June.",
+    "facts": []
+  },
+  {
+    "id": "v052",
+    "type": "empty",
+    "text": "One theory holds that Aria lent Hugo eleven posters. It has yet to be tested.",
+    "facts": []
+  },
+  {
+    "id": "v053",
+    "type": "empty",
+    "text": "The courier may have lost the parcel. Perhaps Nora sent June two keys.",
+    "facts": []
+  },
+  {
+    "id": "v054",
+    "type": "empty",
+    "text": "Has anyone located proof that Zane gave Priya nine posters?",
+    "facts": []
+  },
+  {
+    "id": "v055",
+    "type": "empty",
+    "text": "There is a fair chance that Iris gave Milo six tickets, but the witnesses disagree.",
+    "facts": []
+  },
+  {
+    "id": "v056",
+    "type": "empty",
+    "text": "It seems plausible that Priya showed five maps to Zane. We still need proof.",
+    "facts": []
+  },
+  {
+    "id": "v057",
+    "type": "empty",
+    "text": "Is it correct that Luca did not give Nora the six books?",
+    "facts": []
+  },
+  {
+    "id": "v058",
+    "type": "empty",
+    "text": "Is the story about Kai true? Was Aria shown two photos by Kai?",
+    "facts": []
+  },
+  {
+    "id": "v059",
+    "type": "empty",
+    "text": "The story that Iris sold Omar eight stamps is still in dispute.",
+    "facts": []
+  },
+  {
+    "id": "v060",
+    "type": "empty",
+    "text": "Nobody knows whether Iris mailed Cleo seven stamps or whether the envelope stayed in the drawer.",
+    "facts": []
+  },
+  {
+    "id": "v061",
+    "type": "empty",
+    "text": "Could someone check if Hugo mailed the eleven cards to Cleo?",
+    "facts": []
+  },
+  {
+    "id": "v062",
+    "type": "empty",
+    "text": "The draft ending would require Cleo to show Kai three coins. The editor hasn't accepted it.",
+    "facts": []
+  },
+  {
+    "id": "v063",
+    "type": "empty",
+    "text": "The clerk cannot tell whether Zane sent ten tickets to Tess or Tess sent ten tickets to Zane.",
+    "facts": []
+  },
+  {
+    "id": "v064",
+    "type": "empty",
+    "text": "I wouldn't be surprised if Cleo gave Esme nine photos.",
+    "facts": []
+  },
+  {
+    "id": "v065",
+    "type": "empty",
+    "text": "Our exercise begins with the assumption that Omar sent Zane four cards.",
+    "facts": []
+  },
+  {
+    "id": "v066",
+    "type": "empty",
+    "text": "Can we establish whether Ravi lent June eight coins?",
+    "facts": []
+  },
+  {
+    "id": "v067",
+    "type": "empty",
+    "text": "An anonymous note alleges that Tess gave Cleo two tickets.",
+    "facts": []
+  },
+  {
+    "id": "v068",
+    "type": "empty",
+    "text": "If David showed Iris ten stamps, the exhibit would make more sense.",
+    "facts": []
+  },
+  {
+    "id": "v069",
+    "type": "empty",
+    "text": "We are still deciding whether to ask Esme to lend six keys to Omar or to buy new locks.",
+    "facts": []
+  },
+  {
+    "id": "v070",
+    "type": "empty",
+    "text": "One draft calls for David to mail three letters to Priya. A second calls for David to show the letters to Priya. Neither draft has been adopted.",
+    "facts": []
+  },
+  {
+    "id": "v071",
+    "type": "empty",
+    "text": "Nora has been asked to sell six photos to Esme at the next meeting.",
+    "facts": []
+  },
+  {
+    "id": "v072",
+    "type": "empty",
+    "text": "We cannot rule out the possibility that Omar mailed three books to Tess.",
+    "facts": []
+  },
+  {
+    "id": "v073",
+    "type": "empty",
+    "text": "Ravi could have sold the eight coins to Luca. The accounts are inconclusive.",
+    "facts": []
+  },
+  {
+    "id": "v074",
+    "type": "empty",
+    "text": "The allegation that Ravi sold four books to Aria has no independent support.",
+    "facts": []
+  },
+  {
+    "id": "v075",
+    "type": "empty",
+    "text": "The itinerary calls for Aria to give Luca five tickets at the terminal.",
+    "facts": []
+  },
+  {
+    "id": "v076",
+    "type": "empty",
+    "text": "A caller claimed that Zane sent nine maps to Hugo. The call could not be verified.",
+    "facts": []
+  },
+  {
+    "id": "v077",
+    "type": "empty",
+    "text": "The archivist puts the odds at fifty percent that Kai sold David four stamps.",
+    "facts": []
+  },
+  {
+    "id": "v078",
+    "type": "empty",
+    "text": "Could the five cards have been given to Aria by Ravi, or are they still on the shelf?",
+    "facts": []
+  },
+  {
+    "id": "v079",
+    "type": "empty",
+    "text": "Did Tess ever send David the four letters mentioned in the application?",
+    "facts": []
+  },
+  {
+    "id": "v080",
+    "type": "empty",
+    "text": "Was it ever confirmed that Milo sent five maps to Esme?",
+    "facts": []
+  }
+]
