@@ -178,7 +178,9 @@ def deliver(folder, weights, *, guarded=False, trial=DEFAULT):
             bank,
             group_fn=lambda data: groups(data, guarded=guarded, trial=trial),
         ),
-        "extra": hashes,
+        "extra": {"batches": len(hashes), "rows": len(extra)}
+        if trial == Q65B
+        else hashes,
         "journal_regression": ledger,
         "passive": gates,
     }

@@ -1,5 +1,7 @@
-# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q65
+# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q65b
 If GitHub fails to render the math, **[open the equation PDF through Q64b](SSM-Tectonic-recheck.pdf)**.\
+[Q65b · Sender preservation and conditional verb selection](#q65b) · [Dataflow](DATAFLOW.md#q65b) · [Replay](q65b/README.md)
+
 [Q65 · Signed fields and evidence requirements](#q65) · [Dataflow](DATAFLOW.md#q65) · [Replay](q65/README.md)
 
 [Q64b · Predicate-local binding](#q64b) · [Dataflow](DATAFLOW.md#q64b) · [Replay](q64b/README.md)
@@ -6112,3 +6114,114 @@ R_j=(f_j,W_j,\text{reason}_j)\quad\text{when }L_j=1.
 ```
 
 Since $`E_j^{\prime}\le E_j`$, this operation cannot increase the number of emitted positive claims. It can reduce exact six-field recall. Across both archived panels the new mode kept 385 qualified negative frames with matching fields, of which 193 had previously been emitted by the guarded source reader. These records are excluded from the premise set. No new recognition score is inferred from the number of tagged records.
+
+<a id="q65b"></a>
+
+## Q65b · When should a reader preserve a sender or change a verb?
+
+[Dataflow](DATAFLOW.md#q65b) · [Prospective requirements](q65b/PLAN.md) · [Weights](q65b/fit.json) · [Replay](q65b/README.md)
+
+Q65 exposed two different errors. A speaker may mention a second action that was only proposed. Even a clean statement may lose its verb when a background estimate is mixed into the target score. Q65b makes the choice of verb evidence conditional on the estimated competition and tests a separate restriction on sender changes. It uses the Q65 notation above.
+
+### A conditional six-verb readout
+
+Let $`I_0=\{i:\sum_j c_{ij}=0\}`$ index historical sentences with no other detected base-form verb. This lexical proxy leaves 5,376 of the 19,200 training examples. It can miss another action phrased with a repeated or inflected verb. Center the unit 1,024-dimensional inputs at the full training mean. Center the six verb targets at their mean over $`I_0`$. With observations as rows, solve
+
+```math
+Z_i=(x_i-\bar x)^\top,\qquad
+T_i=(e_{v_i}-\bar e_0)^\top,\qquad i\in I_0,
+```
+
+```math
+(Z^\top Z+0.1I)W_0=Z^\top T,\qquad
+g(x)=W_0^\top(x-\bar x).
+```
+
+The specialist has no added intercept. For $`B=\sum_j\widehat c_j`$, choose the low-competition path if $`B<0.4`$. The threshold was selected in development. The score need not lie in the unit interval. Write $`w\in\{9,29\}`$ for the number of offers, $`D=\widehat d+\widehat m\widehat h`$ for Q65’s learned role term, and $`u_{56}`$ for its Q56 prior. The new role and target-verb scores are
+
+```math
+(u',V')=
+\begin{cases}
+(1.5u_{56}+0.5D,\ \alpha_w g(x)), & B<0.4,\\
+(u_{56}+D,\ \widehat e_v), & B\ge 0.4,
+\end{cases}
+\qquad \alpha_9=1,\quad\alpha_{29}=2.
+```
+
+In the units of the Q65 ranker, Q56 alone has role contribution $`2u_{56}`$. This explains the coefficients in the low-competition average. Keep the original denial margin $`z`$, with $`s=+1`$ for a denied event and $`-1`$ otherwise. For caption vector $`k_f`$,
+
+```math
+R_b(f)=\cos(x,k_f)+0.0125(u'_a-u'_b)+0.1 V'_v+0.2sz.
+```
+
+The usual near-copy override at cosine 0.9995 precedes field scoring. At width nine, restrict the maximum to the Q56 sender on that same menu. At width 29, maximize over all offered captions. The candidate generator and route stay fixed. Each event menu has one unordered participant pair. Once the sender is fixed, the recipient and role margin are constant across the remaining choices. A better role score alone therefore cannot repair the narrow sender restriction.
+
+### The cost of preserving a decision
+
+Let $`A_9`$ denote availability of the correct complete frame, $`D_{56}`$ correct Q56 direction and $`C_b`$ correct Q65b selection at nine. Charge a route failure as zero. The admissible-set ceiling and its decomposition are exact on these menus.
+
+```math
+C_b\le A_9D_{56},\qquad
+1-C_b=(1-A_9)+A_9(1-D_{56})+(A_9D_{56}-C_b).
+```
+
+The three terms count a missing target, an available target excluded by the sender decision, and a remaining selection error. A change from Q65 to Q65b can also change verb scores. Net differences between readers alone cannot isolate the causal effect of the sender constraint.
+
+On 1,024 competitive reports, 259 lacked the target at nine, 137 offered it with the wrong fixed sender, and 71 had a remaining selection error. Thus 557 were exact. Q65 had 625 exact. Every one of the 75 Q65 hits lost by the narrow Q65b reader was excluded by the sender constraint. The seven compensating repairs left a net loss of 68. For the width change the [Q65 availability identity](#q65) yields
+
+```math
+714-557=167+55-65=157.
+```
+
+The wider menu and permission to change sender move together. All 55 repairs of already available targets lie in the sender-excluded set. Each required releasing that restriction, though release alone need not have been sufficient.
+
+### Why cache coverage changes the comparison
+
+Let $`I`$ indicate a report for which every offered key is already available, including an empty menu. For two selectors on the same reports define $`\Delta=C_b-C_{56}`$. The exact empirical identity is
+
+```math
+\bar\Delta=p\bar\Delta_{I=1}+(1-p)\bar\Delta_{I=0},
+\qquad p=\frac{1}{N}\sum_i I_i.
+```
+
+The first [cache control](q65b/feedback-results.json) covered 384/768 competitive reports on reused participant pairs, 4/256 on changed pairs and 0/96 authored singles. The 388 eligible competitive reports include four route failures for every arm. Q65b gained 58 complete facts over Q56 at nine and 146 at 29 on this subset. Because each unobserved difference can range from −1 to +1, the narrow gain on all 1,024 could range from −578 to +694 using only those counts. The subset cannot establish the full-panel result.
+
+The [no-feedback check](q65b/feedback-audit.json) removes both cosine and the near-copy override for every reader while retaining the actual input vectors and candidate order. Ties go to the earliest candidate. In this experiment Q56 can rank senders but has no within-sender preference beyond the generator order. Its 29-option expansion duplicates the winning role margin and retains the earliest maximizer. Under this intervention the Q65b gains over the corresponding role-only control were 122/512 and 59/512 at nine, and 184/512 and 138/512 at 29. Q65b lost 76 competitive facts to Q65 at nine and tied it at 29. These estimates answer a different question from performance under ordinary feedback.
+
+With all feedback present the narrow gain was 166, of which 58 came from the cached subset and 108 from the other 636 reports. The corresponding wide contributions were 146 and 192 for a total gain of 338. Compared with ordinary Q65 the new reader still lost 68 at nine and tied at 29. This is a difference between selectors with fixed offers. The feedback intervention itself also changes the anchor rule.
+
+### Paired comparisons on the complete panel
+
+| Family and comparison | Repairs | Losses | Gain, points | 95% interval, points | Two-sided P | Direction lower, points | Clean lower, points |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Request nine vs stock | 131 | 23 | 21.09 | 15.04 to 27.34 | 0.000061 | 0.00 | 0.78 |
+| Request 29 vs stock | 247 | 49 | 38.67 | 29.10 to 47.85 | 0.000031 | 9.18 | 5.08 |
+| Request 29 vs matched | 247 | 45 | 39.45 | 30.27 to 48.63 | 0.000031 | 9.38 | 4.69 |
+| Request 29 vs refit | 262 | 45 | 42.38 | 32.62 to 52.15 | 0.000031 | 14.84 | 8.59 |
+| Agenda nine vs stock | 81 | 23 | 11.33 | 7.81 to 15.04 | 0.000031 | 0.00 | 0.39 |
+| Agenda 29 vs stock | 167 | 42 | 24.41 | 18.55 to 30.27 | 0.000061 | -0.39 | -0.39 |
+| Agenda 29 vs matched | 172 | 36 | 26.56 | 19.92 to 33.20 | 0.000061 | -0.78 | -3.12 |
+| Agenda 29 vs refit | 174 | 35 | 27.15 | 20.12 to 33.79 | 0.000031 | 0.20 | -3.52 |
+
+Each family has 16 participant pairs. Resample the entire pair, including all forms, both directions, both polarities and both background variants. Use 20,000 bootstrap draws with seed 50159. Let $`d_j`$ be the change in complete-fact count for pair $`j`$. Enumerate all sign patterns, keeping zero changes and ties.
+
+```math
+p=2^{-16}\sum_{\epsilon\in\{-1,1\}^{16}}
+\mathbf{1}\left\{\left|\sum_j\epsilon_j d_j\right|\ge
+\left|\sum_j d_j\right|\right\}.
+```
+
+A superiority result requires a positive lower bound and $`p\le0.05`$. The separate preservation requirement uses a lower bound of −2 percentage points. All eight competitive superiority tests passed. Two clean agenda bounds missed preservation. Narrow Q65b also missed the separate no-loss checks against Q65 on clean and authored singles. These are joint requirements. The intervals are per comparison, with no simultaneous coverage claim. The independently written reports are descriptive.
+
+The source reader improved over Q64 on 20 request reports with no losses. Only five pair totals were nonzero. Only all-positive and all-negative signs on those five are as extreme, giving $`2/2^5=0.0625`$ despite the positive bootstrap interval of 1.17 to 7.03 points. That misses the paired requirement. [Detailed comparisons](q65b/results.json) · [Independent count](q65b/recount.json)
+
+### Evidence about an event
+
+An evidence statement can withhold support for either polarity. For a transfer $`P`$ and a warrant predicate $`W`$, the [supplemental scope rule](q65b/scope-check.json) uses the open-world distinction
+
+```math
+\neg W(P)\ \not\Rightarrow\ \neg P,\qquad
+\neg W(\neg P)\ \not\Rightarrow\ P.
+```
+
+The veto can only remove a proposal from the asserted list. It keeps the literal span, frame and polarity for review. On the independent 56 reports, correct assertions were unchanged at 21/24, while false emissions fell from 3/32 to 2/32. A monotone reduction in emissions does not guarantee a higher true-positive rate. A qualification can also follow the embedded proposition. This scope check supplies no verification of event identity.

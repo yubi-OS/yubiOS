@@ -2,6 +2,8 @@
 
 [Install and verify the SSM model weights](weights/README.md)
 
+[Q65b · Preserving Q56’s sender](#q65b) · [Math](MATH.md#q65b) · [Replay](q65b/README.md)
+
 [Q65 · Beating Q56 on matched candidates](#q65) · [Math](MATH.md#q65) · [Replay](q65/README.md)
 
 [Q64b · Which action was negated?](#q64b) · [Math](MATH.md#q64b) · [Replay](q64b/README.md)
@@ -4184,3 +4186,127 @@ An additional opt-in source mode, `events --q65-qualified`, retains the exact li
 The [first check](q65/scope-first.json) classified 22/24 separately authored source scopes. One probability was deferred without a specific reason, and one phone-qualified denial was emitted as unrestricted. The fixture author had already flagged a weekday example while the rules were being written. This is a development check. After extending the probability and communication terms, the [regression check](q65/scope-check.json) classified all 24 correctly. It tests scope only. It supplies no new held-out vector evidence.
 
 On the archived follow-up, this mode kept all 192 previously deferred time-limited targets with their qualifiers and withheld another 192 that had been emitted without their time restrictions. That reduced exact unrestricted answers by 192 in the agenda family and by one double in the primary authored set. All 385 retained negative frames matched the corresponding six fields. The fifty-percent case was withheld. Across both archived panels, no source transfer was emitted on the 328 nonassertions. These retrospective findings do not change the registered gates. A further test must distinguish “did not occur before noon” from “never occurred” in the reference itself.
+
+<a id="q65b"></a>
+
+## Q65b · Does preserving Q56’s sender improve whole facts?
+
+[Mathematics](MATH.md#q65b) · [Trial plan](q65b/PLAN.md) · [Full results](q65b/results.json) · [Decision](q65b/gates.json) · [Evidence and replay](q65b/README.md)
+
+**Q65b beat Q56 on both competitive families and the independent singles. Q65 remained stronger at nine options.** With the identical nine offers Q65b recovered 557/1,024 competitive facts, Q56 recovered 391 and Q65 recovered 625. At 29 Q65b tied Q65 at 714, ahead of matched Q56 at 376. The vector and delivery requirements passed. Preservation and source requirements failed. Q56 remains automatic and Q66 stays on hold.
+
+### What changed
+
+At nine options, Q65b fixes the sender chosen by Q56 and lets polarity and verb scores choose among the remaining candidates for that sender. At 29 it can revise direction. On both paths a learned score for a competing action selects either a verb model trained on 5,376 historical reports with no other detected base-form verb or the target-verb estimate from Q65. The [six extra columns](q65b/fit.json) use the same 1,024 coordinates and 19,200 historical reports. The threshold and gains were chosen using earlier work through Q65. Source mode separately handles relative clauses, inverted negations, uncertainty and scoped denials. All proposals remain unverified.
+
+The [panel](q65b/inventory.json) has 1,960 reports. Request and agenda each cross 16 participant pairs with four forms, two directions and two polarities. Each fact has one clean and two competing views differing by a background word. Twenty-four pairs reuse earlier payloads with different target verbs. Eight change the pair. The generated set also includes 128 nonassertions and 128 ordered doubles. A separate author supplied 96 singles, 16 doubles, 48 nonassertions and eight unsupported cases. Screening found no exact text matches or repeated complete target facts in the checked inventories. The vocabulary and some participant pairs are familiar.
+
+### Full comparison with all candidate feedback
+
+All 18,275 unique candidate and diagnostic keys were available before ranking. Exact text matches reused 8,235 existing keys. The remaining 10,040 were newly embedded. The 4,967 additional return keys included 3,067 new embeddings. A [single aggregate receipt](q65b/seal.json) locked all ten readers before scoring the full selection. The separate cache diagnostic below had already exposed some outcomes. The model, generator, criteria and reports stayed frozen. These two analyses share reports.
+
+| Complete facts | Request /512 | Agenda /512 | Clean /512 | Authored plain /48 | Authored competing /48 | Authored total /96 | Changed pairs¹ /256 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Available at nine | 377 | 388 | 498 | 43 | 39 | 82 | 190 |
+| Q56 nine | 185 | 206 | 455 | 40 | 23 | 63 | 87 |
+| Q65 nine | 336 | 289 | 474 | 41 | 27 | 68 | 159 |
+| **Q65b nine** | 293 | 264 | 471 | 39 | 27 | 66 | 133 |
+| Available at 29 | 512 | 508 | 512 | 48 | 48 | 96 | 256 |
+| Q56 29 | 181 | 195 | 456 | 40 | 20 | 60 | 85 |
+| Refit Q56 29 | 166 | 192 | 444 | 41 | 20 | 61 | 78 |
+| Q62b 29 | 198 | 129 | 454 | 41 | 20 | 61 | 71 |
+| Q64 29 | 204 | 125 | 449 | 40 | 19 | 59 | 69 |
+| Q64b 29 | 275 | 158 | 449 | 40 | 22 | 62 | 94 |
+| Q65 29 | 383 | 331 | 487 | 42 | 27 | 69 | 180 |
+| **Q65b 29** | 383 | 331 | 487 | 42 | 27 | 69 | 180 |
+
+¹ The changed-pair subset is part of the competitive total. Each of 512 distinct competitive targets occurs twice. The two authored columns partition the same 96 singles.
+
+The [paired tests](MATH.md#q65b) passed in each competitive family for both budgets. At nine, the Q65b gain over Q56 was 166 facts. At 29 it was 338 against matched Q56 and 356 against its paired refit. On the changed-pair subset Q65b retained both gains. On separately written ordinary singles the narrow reader gave up one fact to Q56. All nine required vector comparisons passed, including the combined authored comparison. The authored panel is descriptive.
+
+### Where the improvement came from
+
+* **Direction.** At nine Q65b matched Q56’s directional decisions on every returned report, including their errors. Across 1,024 competitive reports both recovered 806 correct directions, compared with 868 for Q65. Of 765 available complete targets, fixing the sender left 628 attainable. This excluded 137, including **all 75 facts lost relative to Q65**. Seven repairs offset some of those losses. At 29 Q65b and Q65 recovered 898 directions and made identical competitive frame choices.
+* **Verb and polarity.** Relative to stock Q56, the narrow reader repaired 212 competitive errors and lost 46 correct facts. All 46 regressions involved only a verb change. All 190 changed polarity decisions repaired the polarity field. A field repair can coexist with another wrong field. In the 512 matched background edits at 29, Q65b changed the selected frame 145 times. Among pairs with two emissions, predicate identity changed 111 times and polarity changed four times. Categories overlap.
+* **Candidate coverage.** Expanding Q65b from nine to 29 recovered 167 targets absent from the prefix and 55 already present, while losing 65 correct narrow readings. All 55 already-present targets had been excluded by the fixed sender. The net gain was 157. Both the admissible candidates and scoring rule change with width.
+* **Clean inputs.** The specialist activated on all 512 clean controls, none of the 1,020 returned competitive reports and 44/96 authored singles. At 29 the clean gain over Q65 was zero, with nine repairs and nine losses. The authored tie concealed two repairs and two losses. The score separated the generated contexts perfectly without improving the wide totals over Q65.
+
+[Sender exclusions and field switches](q65b/mechanism.json) · [Error decomposition](q65b/diagnostics.json) · [Independent count](q65b/recount.json)
+
+### Source and assertion scope
+
+| Exact ordered lists | Request /512 | Agenda /512 | Generated doubles /128 | Authored singles /96 | Doubles /16 | Empty /48 | Authored /160 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Q64 | 492 | 248 | 0 | 42 | 4 | 39 | 85 |
+| Q56 on Q65b spans | 500 | 370 | 124 | 88 | 15 | 47 | 150 |
+| Q64b binding | 512 | 512 | 128 | 93 | 16 | 38 | 147 |
+| Q65b binding | 512 | 512 | 128 | 93 | 16 | 47 | 156 |
+| Q65b before menu check | 512 | 512 | 128 | 93 | 16 | 47 | 156 |
+
+The bound reader preserves a source frame only if the span’s generated menu contains all six fields. Q56 on Q65b spans sees the same segmentation but chooses from the original nine. No Q65b target was lost at the membership check. The original reader correctly withheld all 128 generated and 472 archived nonassertions. It deferred three asserted singles even though their fields were available and treated one insufficient-evidence report as a fact. None of the eight unsupported reports was recovered. These are outside the 160 in-vocabulary reports.
+
+The separate `events --q65b-evidence` option can defer a mention while retaining the original window, frame and polarity. It fixed the original false assertion with no other change to direct correctness on the first panel. On a [fresh, independently written source check](q65b/scope-check.json), correct empty lists rose from 29 to 30 of 32, and both variants recovered 21/24 asserted reports. Overall correctness rose from 50 to 51 of 56. One residual error put the missing evidence after the transfer. Another described a review stopping short of a conclusion. Three expressions of certainty caused false deferrals. The second check used source text only and does not change the frozen comparison.
+
+### End-to-end checks
+
+| Stages | Operation and observed result |
+|---|---|
+| S0–S2 | All 1,960 reports and 820 distinct additional span inputs survived the lossless codec byte for byte. Every widened event menu reproduced the original nine-option prefix. Four competitive reports failed event routing and remain in the denominator. |
+| S3–S6 | All 98 participant charts ran through the curve. Of the 18,275 unique keys, 16,643 were candidate captions. The 1,632 diagnostic references never entered ranking. |
+| S7–S11 | On the competitive reports the native CLS direction probe got 593/1,024, the lens 580, the signed field 526 and its unsigned control 522. The maximum absolute Walsh reconstruction error was 3.33 × 10⁻¹⁶. Exact coordinate reconstruction can retain the wrong sender. |
+| S12–S13 | Live Q56 nine and Q65b at both widths reproduced their sealed choices on all 1,636 routed single-report inputs. Live source inference checked all 1,960 reports. All 144 two-slot reports retained both event partitions. The Q64 journal regression stayed identical. |
+| S14–S15 | Passive readback estimates only the sender and carries all other fields. The separate full return re-embeds the selected caption and runs the generator and selector again. All proposals remain unverified. |
+
+### Return paths on the 1,024 competitive reports
+
+| Selector | First pass | Passive sender | Full second decode | Same frame | Same wrong frame |
+|---|---:|---:|---:|---:|---:|
+| Q56 nine | 391 | 389 | 391 | 1020 | 629 |
+| Q65 nine | 625 | 623 | 625 | 1020 | 395 |
+| Q65b nine | 557 | 555 | 557 | 1020 | 463 |
+| Q56 29 | 376 | 374 | 376 | 1020 | 644 |
+| Q65 29 | 714 | 712 | 714 | 1020 | 306 |
+| Q65b 29 | 714 | 712 | 714 | 1020 | 306 |
+
+
+Passive advantages survived in both families at both widths. On the bound source path, passive readback lost four correct request reports and retained all 156 correct authored lists. Full re-decoding kept every emitted competitive frame, including **306 wrong frames** for wide Q65b. [Replay instructions](q65b/README.md)
+
+### Why the default stays unchanged
+
+* Wide Q65b improved clean agenda counts, but the lower confidence limits against wide and refit Q56 were −3.125 and −3.516 points, below the −2 point requirement.
+* Narrow Q65b lost three clean facts and two authored singles against ordinary Q65. The prespecified rule required no net loss on each.
+* Source binding gained 20 request reports over Q64 with zero losses. Those gains came from only five participant pairs, giving a two-sided probability of 0.0625. One false assertion on an authored nonassertion also failed the zero-emission requirement.
+
+### Earlier controls and cache selection
+
+The [separate protocol](q65b/FEEDBACK.md) uses 1,960 whole reports and the first 768 available span inputs. This earlier diagnostic is retained to show the selection effect. The full comparison above includes all 820 spans and newly collected feedback. Neither a missing vector nor an estimated one was substituted for an actual observation.
+
+| Earlier cache-only comparison | Eligible / total | Q56 nine | Q65 nine | Q65b nine | Q56 29 | Q65 29 | Q65b 29 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Request | 205 / 512 | 68 | 119 | 110 | 67 | 156 | 156 |
+| Agenda | 183 / 512 | 63 | 85 | 79 | 61 | 118 | 118 |
+| Both competitive families | 388 / 1,024 | 131 | 204 | 189 | 128 | 274 | 274 |
+| Both clean families | 119 / 512 | 104 | 111 | 114 | 102 | 113 | 116 |
+| Independently written singles | 0 / 96 | — | — | — | — | — | — |
+
+Eligibility includes four agenda route failures charged to every selector. The other 384 competitive reports had complete historical feedback. Of 768 competitive reports on reused pairs, 384 were eligible. Only four of 256 on changed pairs were eligible. No ordinary-feedback estimate is available for the authored singles. [Aggregate paired audit](q65b/feedback-audit.json) · [Counts and denominators](q65b/feedback-results.json)
+
+On this subset at nine, Q65b repaired 77 Q56 errors and introduced 19. The sender constraint held direction at 317/388, down from Q65’s 334. At 29, Q65b repaired 178 errors and introduced 32 relative to wide Q56. Q65b and Q65 tied on competitive facts. The low-competition specialist activated on all 512 clean reports and none of the 1,020 competing reports that returned a menu. Its gains appeared on the clean reports. The large competitive gain over Q56 was already present in Q65.
+
+### What survives without candidate similarities?
+
+This [separate experiment](q65b/feedback-audit.json) removes cosine feedback and the near-copy shortcut from **all** selectors. The generator still sees a real report embedding. Q56’s role-only decision breaks ties by generator order. These columns measure the contribution of the field scores. The ordinary Q56 baseline includes candidate feedback.
+
+| Complete facts without feedback | Reports | Q56 nine | Q65 nine | Q65b nine | Q56 29 | Q65 29 | Q65b 29 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Request | 512 | 160 | 328 | 282 | 160 | 344 | 344 |
+| Agenda | 512 | 196 | 285 | 255 | 196 | 334 | 334 |
+| Both clean families | 512 | 447 | 463 | 467 | 447 | 473 | 484 |
+| Authored, ordinary | 48 | 39 | 40 | 38 | 39 | 41 | 42 |
+| Authored, competing | 48 | 19 | 28 | 27 | 19 | 26 | 26 |
+| Authored singles | 96 | 58 | 68 | 65 | 58 | 67 | 68 |
+| Changed-pair competitive subset | 256 | 76 | 158 | 129 | 76 | 173 | 173 |
+
+The exact fact was offered on 765/1,024 competitive reports at nine and 1,020 at 29. Four failed routing. The corresponding authored ceilings were 82/96 and 96/96. On the same 388 eligible competitive reports, adding feedback moved Q65b from 188 to 189 at nine and from 265 to 274 at 29. The aggregate hides opposite effects across families. Wide Q65b rose from 143 to 156 on request and fell from 122 to 118 on agenda.
+
+**Next decision.** Keep Q65 as the stronger research comparison at nine. Test a selective sender change against both unrestricted Q65 and the fixed-sender control. Measure the risk of changing a credible verb separately. Require evidence scope to account for qualifications following a proposition. Validate on new wording and participant pairs before changing the default.

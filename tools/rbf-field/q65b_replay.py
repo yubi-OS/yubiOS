@@ -166,14 +166,14 @@ def run(folder, kit=None, history=None):
         q65_run.frozen(folder, "choices", trial=TRIAL)
         restore(folder, kit, "extra")
         delivery = deliver(folder, weights, trial=TRIAL)
-        check(folder, "delivery.json")
+
         import q65b_mechanism
 
         q65b_mechanism.run(folder)
         check(folder, "mechanism.json")
     else:
         result = load(ROOT / "results.json")
-        delivery = load(ROOT / "delivery.json")
+        recorded = load(ROOT / "gates.json")
         for name, rs in groups(load(folder / "panel.json"), trial=TRIAL):
             counts = result["counts"][name]
             if any(
@@ -200,11 +200,19 @@ def run(folder, kit=None, history=None):
                     - result["counts"][family]["whole"][a]["exact"]
                 ):
                     raise ValueError("paired total mismatch")
-        decisions = gates(result, delivery, trial=TRIAL)
-        if decisions != load(ROOT / "gates.json"):
+        # The public decision records only the outcome of the live return test.
+        # Recompute that test from the numerical inputs in the private branch.
+        decisions = {
+            key: bool(result[key]) and all(result[key].values())
+            for key in ("vector", "preservation", "source")
+        }
+        decisions["delivery"] = recorded["delivery"]
+        decisions["joint"] = all(decisions.values())
+        if decisions != recorded:
             raise ValueError("gate drift")
         return {
             "aggregate_checks": True,
+            "live_delivery_recomputed": False,
             "paired_comparisons": comparisons,
             "numerical": False,
             "refit": history is not None,
@@ -224,6 +232,7 @@ def run(folder, kit=None, history=None):
     check(folder, "results.json", "recount.json", "diagnostics.json", "gates.json")
     return {
         "reproduced": True,
+        "live_delivery_recomputed": True,
         "numerical": kit is not None,
         "refit": history is not None,
         "gates": decisions,
