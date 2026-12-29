@@ -66,15 +66,15 @@ def fixture():
         for j in range(4):
             v = verbs[j]
 
-            def frame(n, t, flip, neg):
-                return dict(
-                    actor=b if flip else a,
-                    recipient=a if flip else b,
-                    verb=v,
-                    count=n,
-                    item=t,
-                    negative=neg,
-                )
+            def frame(n, t, flip, neg, a=a, b=b, v=v):
+                return {
+                    "actor": b if flip else a,
+                    "recipient": a if flip else b,
+                    "verb": v,
+                    "count": n,
+                    "item": t,
+                    "negative": neg,
+                }
 
             pool = list(product(NUMBERS, ITEMS))
             rng.shuffle(pool)
@@ -128,17 +128,17 @@ def fixture():
                         )
                     )
                     flip = actor != a
-                    yield dict(
-                        id=f"{kind}-{block}-{j}-{int(neg)}-{int(flip)}-{view}",
-                        type=kind,
-                        block=block,
-                        form=j,
-                        flip=flip,
-                        before=before,
-                        view=view,
-                        text=text,
-                        facts=[f],
-                    )
+                    yield {
+                        "id": f"{kind}-{block}-{j}-{int(neg)}-{int(flip)}-{view}",
+                        "type": kind,
+                        "block": block,
+                        "form": j,
+                        "flip": flip,
+                        "before": before,
+                        "view": view,
+                        "text": text,
+                        "facts": [f],
+                    }
         for j, slot in enumerate(slots):
             f = dict(slot, negative=bool((j + i) % 2))
             if j % 2:
@@ -156,14 +156,26 @@ def fixture():
                 f"Suppose {clause}.",
                 f"The allegation that {clause} remains unverified.",
             )[j]
-            yield dict(id=f"guard-{i}-{j}", type="guard", form=j, text=guard, facts=[])
+            yield {
+                "id": f"guard-{i}-{j}",
+                "type": "guard",
+                "form": j,
+                "text": guard,
+                "facts": [],
+            }
             style = ("active", "recipient", "dative", "passive")
             text = (
                 phrase(f, style[j])[:-1]
                 + ("; then ", ". Separately, ", " but ", ". ")[j]
                 + phrase(g, style[(j + 1) % 4])
             )
-            yield dict(id=f"two-{i}-{j}", type="two", form=j, text=text, facts=[f, g])
+            yield {
+                "id": f"two-{i}-{j}",
+                "type": "two",
+                "form": j,
+                "text": text,
+                "facts": [f, g],
+            }
 
 
 def rows():
@@ -178,16 +190,16 @@ def inventory(folder):
         len(texts) != len(data)
         or len({r["id"] for r in data}) != len(data)
         or counts
-        != dict(
-            request=768,
-            agenda=768,
-            guard=128,
-            two=128,
-            single=64,
-            dual=24,
-            empty=32,
-            open=8,
-        )
+        != {
+            "request": 768,
+            "agenda": 768,
+            "guard": 128,
+            "two": 128,
+            "single": 64,
+            "dual": 24,
+            "empty": 32,
+            "open": 8,
+        }
     ):
         raise ValueError((counts, len(texts)))
     old, seen = history()
@@ -225,7 +237,7 @@ def prepare(folder):
         old = q64_panel.spans(t, base)["accepted"]
         prev = q64b_bind.infer(prior, t)
         current = reader.infer(model, t)
-        cuts[digest(t)] = dict(old=old, prior=prev, trace=current)
+        cuts[digest(t)] = {"old": old, "prior": prev, "trace": current}
         for a, b in old + [m["span"] for m in accepted(prev) + accepted(current)]:
             if not 0 <= a < b <= len(t):
                 raise ValueError("offset out of bounds")
@@ -235,10 +247,10 @@ def prepare(folder):
     save(folder / "cuts.json", cuts)
     save(
         folder / "design.json",
-        dict(
-            cuts=sha(folder / "cuts.json"),
-            spans=len(span_inputs),
-            span_inputs=digest("\n".join(span_inputs)),
-            reader=reader.receipt(model),
-        ),
+        {
+            "cuts": sha(folder / "cuts.json"),
+            "spans": len(span_inputs),
+            "span_inputs": digest("\n".join(span_inputs)),
+            "reader": reader.receipt(model),
+        },
     )

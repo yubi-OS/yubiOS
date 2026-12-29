@@ -1,0 +1,52 @@
+"""Q65 source-assisted transfer proposals. Require the same frame on the span menu."""
+
+import ssm
+from q61_events import _EventOnly, _NonEvent
+from q61_sources import carrier
+from q63_predicate import AllVerbs
+from q64_events import readback
+from q64_ledger import review
+from q64b_events import Bound
+from q64b_panel import accepted
+from q65_source import infer
+
+
+def decode(text, model, generator, cache):
+    if not isinstance(text, str) or not text.strip() or len(text) > 4096:
+        raise ValueError("expected report of up to 4096 characters")
+    if cache is None:
+        raise ValueError("Q65 events requires span feedback")
+    trace = infer(model, text)
+    events = []
+    for m in accepted(trace):
+        start, end = m["span"]
+        key = carrier(text, start, end)
+        row = cache.get([key])[key]
+        event = {
+            "span": [start, end],
+            "text": text[start:end],
+            "status": "unsupported",
+            "selection": None,
+            "readback": None,
+            "verified": False,
+        }
+        try:
+            pick = ssm.decode(
+                row, AllVerbs(_EventOnly(generator)), cache, selector=Bound(m["frame"])
+            )["selected"]
+        except _NonEvent:
+            pass
+        else:
+            event.update(
+                selection=dict(pick, selector="bound-q65"),
+                readback=readback(pick["frame"], cache),
+                status="proposed",
+            )
+        events.append(event)
+    frames = [e["selection"]["frame"] if e["selection"] else None for e in events]
+    return {
+        "scope": trace,
+        "events": events,
+        "evidence": review(text, frames),
+        "verified": False,
+    }
