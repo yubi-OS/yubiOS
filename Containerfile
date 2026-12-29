@@ -142,7 +142,7 @@ RUN echo 'chipsec==1.13.16 --hash=sha256:63bed5ad4224402397817ea82b94c3a21736386
       "${chipsec_site}/chipsec" && \
     rm -rf /root/.cache /tmp/pip-* /tmp/chipsec-requirements.txt
 
-# ── Antimony Browser (yubi-OS/chromium-provenance antimony-v156.0.8078.47-r1) ──
+# ── Antimony Browser (yubi-OS/chromium-provenance antimony-v159.0.8154.112-r1) ──
 # Pinned in PINNED.md under "yubi-OS Release Binaries". Verify both SHA-256 and
 # SHA-512 before installing, then relocate /opt/antimony (/var/opt/antimony) to
 # /usr/lib/opt/antimony so the browser payload resides inside the immutable
@@ -150,15 +150,15 @@ RUN echo 'chipsec==1.13.16 --hash=sha256:63bed5ad4224402397817ea82b94c3a21736386
 RUN case "$(uname -m)" in \
       aarch64) \
         ant_arch="aarch64"; \
-        ant_sha256="7921e25c1cf2a379f7be3ff96b10813704153128426b34e38696900b4a48ecef"; \
-        ant_sha512="68eb5dfb99a7fbabb1fc88b2d44d7fd48cdded36d2b04391d53e7dd0eccff8800ab0a563959237328bd0a417e642b67f90a02e8bef786f1ca6c72dff4d4855cb" ;; \
+        ant_sha256="d75676d0d96139ef1eecf606cf5f02daff30eb758f6158a58ca6816331426400"; \
+        ant_sha512="2c7b48f44988f701f959ca4d642a884a9341696137288d555c3493e82ade2f7e3e93dff41381bacafcb0e858d12e870bf24dc55512e21a99691d496fdf456df1" ;; \
       x86_64) \
         ant_arch="x86_64"; \
-        ant_sha256="1e7260b6e01bfbfa77599e4a69a3a3118f826146b1e373e92adce4e756384168"; \
-        ant_sha512="0537e7279176afafd043d18123be4a15c2d18c6f9cc06296bdc42629bbe9b371247fa348d47322384731ea5a9a16e68e6e6ffec8c866d22cf2dc5fa03cca62d3" ;; \
+        ant_sha256="b3c693babd5ea33299e2545b43b8122553d68528348da090dae8379820a4c79c"; \
+        ant_sha512="8091930da628bca7a9812f618f0392e78b4a498c2724a935206d15ae3038af5cee6a8c9dae3a4918c18e733350ba22eb46354fcc9dcefe4ceef1d722d847a1ca" ;; \
       *) echo "unsupported arch: $(uname -m)" >&2; exit 1 ;; \
     esac && \
-    ant_url="https://github.com/yubi-OS/chromium-provenance/releases/download/antimony-v156.0.8078.47-r1/antimony-stable-156.0.8078.47-1.${ant_arch}.rpm" && \
+    ant_url="https://github.com/yubi-OS/chromium-provenance/releases/download/antimony-v159.0.8154.112-r1/antimony-stable-159.0.8154.112-1.${ant_arch}.rpm" && \
     curl -fsSL --retry 3 --retry-delay 2 -o /tmp/antimony.rpm "${ant_url}" && \
     printf '%s  /tmp/antimony.rpm\n' "${ant_sha256}" > /tmp/antimony.sha256 && \
     printf '%s  /tmp/antimony.rpm\n' "${ant_sha512}" > /tmp/antimony.sha512 && \
