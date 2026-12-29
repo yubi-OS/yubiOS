@@ -24,7 +24,8 @@ B_ARMS = (
     "q65b",
 )
 C_ARMS = (*B_ARMS[:-2], "q65b_nine", "q65b", "nine", "q65c")
-NARROW = ("stock", "nine", "q65_nine", "q65b_nine")
+D_ARMS = (*C_ARMS[:-2], "q65c_nine", "q65c", "nine", "q65d")
+NARROW = ("stock", "nine", "q65_nine", "q65b_nine", "q65c_nine")
 FAMILIES = ("request", "agenda")
 SOURCE = ("old", "stock", "prior", "bound", "direct")
 SIZES = {
@@ -166,14 +167,14 @@ def _empty(arms=ARMS):
     }
 
 
-def recount(folder, *, sizes=None, q65b=False, q65c=False):
+def recount(folder, *, sizes=None, q65b=False, q65c=False, q65d=False):
     """Read exactly the locked panel, cuts, captions, menus, choices and picks."""
 
-    if q65b and q65c:
+    if sum((q65b, q65c, q65d)) > 1:
         raise ValueError("choose one recount version")
-    arms = C_ARMS if q65c else B_ARMS if q65b else ARMS
+    arms = D_ARMS if q65d else C_ARMS if q65c else B_ARMS if q65b else ARMS
     if sizes is None:
-        sizes = C_SIZES if q65c else SIZES
+        sizes = C_SIZES if q65c or q65d else SIZES
 
     def read(name):
         return (Path(folder) / (name + ".json")).read_bytes()
@@ -236,7 +237,7 @@ def recount(folder, *, sizes=None, q65b=False, q65c=False):
         if cell in cells:
             raise ValueError("duplicate or invalid comparison cell")
         cells.add(cell)
-        if q65b or q65c:
+        if q65b or q65c or q65d:
             if view == "clean":
                 for arm in ("stock", "q56", "refit"):
                     differences[family, "clean", arm].append(
@@ -250,6 +251,10 @@ def recount(folder, *, sizes=None, q65b=False, q65c=False):
                     differences[family, "nine_stock", field].append(
                         (block, whole["stock"][field], whole["nine"][field])
                     )
+                    if q65d:
+                        differences[family, "nine_q65c", field].append(
+                            (block, whole["q65c_nine"][field], whole["nine"][field])
+                        )
         if view == "clean":
             continue
         for arm in arms[:-1]:

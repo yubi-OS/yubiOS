@@ -47,6 +47,8 @@ Use --selector q64 to combine Q56 and wide Q62b with frozen field gates.
 Use events --q64 for assertion spans, separate roles and passive readback.
 Use --selector q64b for single-vector polarity or events --q64b for source binding.
 Use --selector q65 for 29 options or q65-nine for the original nine.
+Use --selector q65d or q65d-nine for constrained participant scoring.
+Use events --q65d for proposition-specific corroboration.
 Use --selector q65c-calibrated or q65c-calibrated-nine for corrected low-competition verbs.
 Use --selector q65c or q65c-nine for selective field updates.
 Use events --q65c-evidence for the subsequent evidential scope check.
@@ -161,7 +163,9 @@ def _selector(mode, weights):
         "q65b",
         "q65b-nine",
         "q65c",
+        "q65d",
         "q65c-nine",
+        "q65d-nine",
         "q65c-calibrated",
         "q65c-calibrated-nine",
         "q65-guarded",
@@ -175,6 +179,10 @@ def _selector(mode, weights):
         return None
     if not file.is_file():
         raise ValueError(f"Q56 requires {file}")
+    if mode in ("q65d", "q65d-nine"):
+        from q65d_reader import Reader
+
+        return Reader(weights)
     if mode in ("q65c-calibrated", "q65c-calibrated-nine"):
         from q65c_final_reader import Reader
 
@@ -444,6 +452,11 @@ def main(argv=None):
     )
     variants = extract.add_mutually_exclusive_group()
     variants.add_argument(
+        "--q65d",
+        action="store_true",
+        help="Bind only supported propositions to span candidates.",
+    )
+    variants.add_argument(
         "--q65c-evidence",
         action="store_true",
         help="Check whether the evidence predicate itself is asserted before binding.",
@@ -573,14 +586,16 @@ def main(argv=None):
                 "q65b",
                 "q65b-nine",
                 "q65c",
+                "q65d",
                 "q65c-nine",
+                "q65d-nine",
                 "q65c-calibrated",
                 "q65c-calibrated-nine",
                 "q65-guarded",
                 "q65-guarded-nine",
             ),
             default="auto",
-            help="Auto uses Q56 when installed. Joint60 uses q60.npz with the original keys. Projected adds five swap keys per unanchored event. Relative adds two more probes. Q62 and Q62b use thirteen event candidates. Q63, q62b-wide, q64, q64b, q65, q65b, q65c, q65c-calibrated and q65-guarded use 29. Q65-nine, q65b-nine, q65c-nine, q65c-calibrated-nine and q65-guarded-nine use nine. Install Q65b and Q65c with ssm_weights.py --install DIR --q65b. Explicit selection requires --cache or --cloudflare.",
+            help="Auto uses Q56 when installed. Joint60 uses q60.npz with the original keys. Projected adds five swap keys per unanchored event. Relative adds two more probes. Q62 and Q62b use thirteen event candidates. Q63, q62b-wide, q64, q64b, q65, q65b, q65c, q65d, q65c-calibrated and q65-guarded use 29. Q65-nine, q65b-nine, q65c-nine, q65d-nine, q65c-calibrated-nine and q65-guarded-nine use nine. Install Q65b through Q65d with ssm_weights.py --install DIR --q65b. Explicit selection requires --cache or --cloudflare.",
         )
         _source(
             sub,
@@ -653,7 +668,8 @@ def main(argv=None):
             with a.report.open("r", encoding="utf-8", newline="") as report:
                 text = report.read(4097)
             if (
-                a.q65c_evidence
+                a.q65d
+                or a.q65c_evidence
                 or a.q65c_commitment
                 or a.q65c
                 or a.q65
@@ -664,7 +680,9 @@ def main(argv=None):
             ):
                 from q65_events import decode as read_q65
 
-                if a.q65c or a.q65c_commitment or a.q65c_evidence:
+                if a.q65d:
+                    from q65d_source import fit
+                elif a.q65c or a.q65c_commitment or a.q65c_evidence:
                     from q65c_source import fit
                 elif a.q65b or a.q65b_evidence:
                     from q65b_source import fit
@@ -680,6 +698,7 @@ def main(argv=None):
                     qualified=a.q65_qualified,
                     q65b=a.q65b,
                     q65c=a.q65c,
+                    q65d=a.q65d,
                     commitment=a.q65c_commitment,
                     evidence_scope=a.q65c_evidence,
                     evidence=a.q65b_evidence,
@@ -765,6 +784,7 @@ def main(argv=None):
             "q65",
             "q65b",
             "q65c",
+            "q65d",
             "q65c-calibrated",
             "q65-guarded",
         ):

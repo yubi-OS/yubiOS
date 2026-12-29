@@ -1,14 +1,18 @@
-"""Aggregate matched Q65c transitions without exporting observations or choices."""
+"""Aggregate matched Q65c and Q65d transitions without exporting observations or choices."""
 
 from pathlib import Path
 
 import q65_score
 from q53_data import save
-from q65_run import Q65C
+from q65_run import Q65C, Q65D
 
 READERS = {
     "nine": ("q65b_nine", "q65_nine", "stock"),
     "q65c": ("q65b", "q65", "q56"),
+}
+D_READERS = {
+    "nine": ("q65c_nine", "q65_nine", "stock"),
+    "q65d": ("q65c", "q65", "q56"),
 }
 GROUPS = (
     "request",
@@ -59,14 +63,15 @@ def _compare(pairs, before, after):
     return counts
 
 
-def _whole(rows, bank):
+def _whole(rows, bank, *, trial=Q65C):
     pairs = []
     for row in rows:
         (fact,) = row["facts"]
         (key,) = row["branches"]["whole"]
         pairs.append((_values(fact), bank[key]["frames"]))
     result = {"n": len(pairs), "missing": sum(not frames for _, frames in pairs)}
-    for after, readers in READERS.items():
+    comparisons = D_READERS if trial == Q65D else READERS
+    for after, readers in comparisons.items():
         result[after] = {before: _compare(pairs, before, after) for before in readers}
     return result
 
@@ -92,7 +97,7 @@ def run(folder, *, trial=Q65C):
     groups = dict(q65_score.groups(rows, trial=trial, folder=folder))
     groups["clean"] = groups["request_clean"] + groups["agenda_clean"]
     report = {
-        "whole": {g: _whole(groups[g], bank) for g in GROUPS},
+        "whole": {g: _whole(groups[g], bank, trial=trial) for g in GROUPS},
         "source": {g: _source(groups[g], bank) for g in ("guard", "empty")},
     }
     save(folder / "mechanism.json", report)

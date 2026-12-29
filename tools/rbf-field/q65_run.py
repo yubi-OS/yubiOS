@@ -54,6 +54,13 @@ Q65C = Trial(
 
 CONFIRM = replace(Q65C, root=Q65C.root / "confirmation")
 FINAL = replace(Q65C, root=Q65C.root / "final")
+Q65D = Trial(
+    ROOT.parent / "q65d",
+    "q65d",
+    Q65C.arms[:-2] + ("q65c_nine", "q65c", "nine", "q65d"),
+    (*Q65C.narrow, "q65c_nine"),
+    (*Q65C.returns, "q65c_nine", "q65d"),
+)
 
 
 def archive(name, guarded=False, *, trial=DEFAULT):
@@ -64,7 +71,7 @@ def archive(name, guarded=False, *, trial=DEFAULT):
 
 def frozen(folder, name, guarded=False, *, trial=DEFAULT):
     file = folder / (name + ".json")
-    if trial in (Q65C, CONFIRM, FINAL) and name == "lists":
+    if trial in (Q65C, CONFIRM, FINAL, Q65D) and name == "lists":
         if sha(file) != sha(folder / "frozen" / file.name):
             raise ValueError("changed private Q65c lists")
         meta = load(file)
@@ -72,15 +79,19 @@ def frozen(folder, name, guarded=False, *, trial=DEFAULT):
         if any(meta[k] != v for k, v in counts.items()):
             raise ValueError("changed Q65c menu totals")
         return meta
-    if trial in (Q65C, CONFIRM, FINAL) and name == "panel":
+    if trial in (Q65C, CONFIRM, FINAL, Q65D) and name == "panel":
         if sha(file) != frozen(folder, "inventory", trial=trial)["panel"]:
             raise ValueError("changed Q65c panel")
         return load(file)
-    if trial in (Q65B, Q65C, CONFIRM, FINAL) and name == "choices":
+    if trial in (Q65B, Q65C, CONFIRM, FINAL, Q65D) and name == "choices":
         if sha(file) != load(trial.root / "seal.json")["receipt"]:
             raise ValueError("changed private Q65 choices")
         return load(file)
-    if trial in (Q65B, Q65C, CONFIRM, FINAL) and name in ("captions", "menu", "picks"):
+    if trial in (Q65B, Q65C, CONFIRM, FINAL, Q65D) and name in (
+        "captions",
+        "menu",
+        "picks",
+    ):
         receipt = "choices" if name == "picks" else "lists"
         if sha(file) != frozen(folder, receipt, guarded, trial=trial)[name]:
             raise ValueError("changed private Q65 " + name)
@@ -145,7 +156,7 @@ def propose(folder, weights, *, guarded=False, trial=DEFAULT):
         folder / "lists.json",
         {
             "source": digest(json.dumps(receipts, sort_keys=True))
-            if trial in (Q65C, CONFIRM, FINAL)
+            if trial in (Q65C, CONFIRM, FINAL, Q65D)
             else receipts,
             "observations": len(options),
             "codec": len(data),
@@ -169,17 +180,21 @@ def readers(weights, file, *, guarded=False, trial=DEFAULT):
     old = Router(weights)
     current = Reader(weights, file)
     additional = []
-    if trial in (Q65B, Q65C, CONFIRM, FINAL):
+    if trial in (Q65B, Q65C, CONFIRM, FINAL, Q65D):
         from q65b_reader import Reader as NewReader
 
         additional.extend([NewReader(weights, file)] * 2)
-    if trial in (Q65C, CONFIRM, FINAL):
+    if trial in (Q65C, CONFIRM, FINAL, Q65D):
         if trial == FINAL:
             from q65c_final_reader import Reader as Selective
         else:
             from q65c_reader import Reader as Selective
 
         additional.extend([Selective(weights, file)] * 2)
+    if trial == Q65D:
+        from q65d_reader import Reader as Joint
+
+        additional.extend([Joint(weights, file)] * 2)
     return dict(
         zip(
             trial.arms,
@@ -210,7 +225,7 @@ def choose(folder, weights, *, guarded=False, trial=DEFAULT):
         list(keys) != captions
         or (
             digest(json.dumps(receipts, sort_keys=True))
-            if trial in (Q65C, CONFIRM, FINAL)
+            if trial in (Q65C, CONFIRM, FINAL, Q65D)
             else receipts
         )
         != meta["source"]
@@ -270,7 +285,7 @@ def choose(folder, weights, *, guarded=False, trial=DEFAULT):
                         )
                     ),
                 }
-                if trial in (Q65B, Q65C, CONFIRM, FINAL)
+                if trial in (Q65B, Q65C, CONFIRM, FINAL, Q65D)
                 else {}
             ),
             **({"variant": "guarded"} if guarded else {}),
