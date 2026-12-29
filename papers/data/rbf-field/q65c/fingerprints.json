@@ -1,0 +1,38 @@
+{
+  "algorithm": "SHA-256",
+  "repository": {
+    "papers/data/rbf-field/weights/direction.npz": "ad408165aacc84c9c9230e3ed0e41105e91b577fd5436e6bec9a7002927049a0",
+    "papers/data/rbf-field/q64b/q64b-sign.json": "d4493f38e78e21a8c725f82a11b24ba0d595b6776ab3ce62e1d35fe6828cca90",
+    "papers/data/rbf-field/q65/q65.npz": "b5e1995d654f9864b0e97b30751b8a75b0f39b28a75ec25fcb75006d245a45f5",
+    "papers/data/rbf-field/q65b/q65b.npz": "ff9e00c15c6afba682b9de2784c98312f5738224eb38bff70f57afcde41e135d",
+    "papers/data/rbf-field/q64/router.json": "ca87b01ae2869c16dcb9ab89802383273ff9d760b5549fa6f1d80425337d685d",
+    "tools/rbf-field/q65c_reader.py": "71559e6d99aab58a0eee3cae53c71a1f7c66b2ed415786427fcee7f30135cde3",
+    "tools/rbf-field/q65_reader.py": "d62eadfdba8934912dca4cef7836f2f8233b7305c20ab22ad0843b9a95db975c",
+    "tools/rbf-field/q65b_reader.py": "703ad4d60a6e8dde39354f538b1ecfd54a4304809b6e54f5e2efb413bac7972e",
+    "tools/rbf-field/q65c_panel.py": "d62633fff2ba6af2c57ec904041c9bf246fc1fa1fca6f5f93b2586ba886ff52c",
+    "tools/rbf-field/q65c_source.py": "b5b4ca330cd9e42283345a0adea5e33f586f5525f724be867637aaed3041ae90",
+    "tools/rbf-field/q65c_ablation.py": "d0687495877ccb437f1aeb1a0144e8b722422120e4a8217691e229afd299b8ec",
+    "tools/rbf-field/q65c_mechanism.py": "08c2a53d9d1133d297efd6adfb3f631253be165d615f16329dad73acc6da8784",
+    "tools/rbf-field/q65_run.py": "d69650584a7c76858135539f5c566bc8463af5ad6ca6263e5c3da478bea65dae",
+    "tools/rbf-field/q65_score.py": "c9ae98d50b7040f1dd49a45767d37bb86a39dfba290859a7a65a0e48f9e3ae58",
+    "tools/rbf-field/q65_recount.py": "166f6abd504c1d03ece5c5a30082d8c07f9438383bb55edea49c5a686cd57def",
+    "tools/rbf-field/q65_delivery.py": "16cdb2f3c6d14b5a11d359349ff9f1f1b067360c7d60249985211dab52c6463b",
+    "tools/rbf-field/q65_events.py": "e408265f00a29b81add19b01ec56bc532aa92d5db1f2bcd2a0fbe2e06915ef86",
+    "tools/rbf-field/ssm.py": "442d89f919b6dbc285b5735a773843160bcde14ac6f5712a87c01102accbcdc4",
+    "papers/data/rbf-field/q65c/inventory.json": "48d65f5f7fff5c933abdc156ba54cdd28fc977264b6643c4b685a4e20478c89f",
+    "papers/data/rbf-field/q65c/design.json": "bf7ce20eb3c3664b959ee90697b968bc4f01a8bb23c57a8d6f325af5a8a17aae",
+    "papers/data/rbf-field/q65c/fit.json": "8311aad228ca8ca662f04bf5a9b726a392857098fb6a1dce5259c4fedbaec39f",
+    "papers/data/rbf-field/q65c/lists.json": "8e5272e92ca8f09e96e170df94e0156de908b662d5212dd70b12473f3e24c8df"
+  },
+  "inputs": {
+    "blind.json": "6e8c18cb2d468e31ee715d6511d101f661601b71a56f35ddf5e593e8c40662e4",
+    "old-evidence.json": "e203b5980f1c361cd2d84d0aaaf26d0efa6006842cfb34c45284da99eb49f6ee",
+    "panel.json": "6a7749ae820405d209391f88b9b8b3071616f3d7a74b4749a70913aaf2ec9ff6",
+    "cuts.json": "6a4ab679db6e2b807a5f44fcc05420443a83790bdfeb635db62d3e68bab781a1",
+    "captions.json": "8685942675c10c81b0f23466ccb6d0a863bcb94617c19f92ed7ac0bbd1131f0b",
+    "menu.json": "7a4eb32364874d1fa59c87766ab2f7440980471341cd162a27022c9419b024ca",
+    "lists.json": "eecc32ab10b946320577d85e13a310c366330cae818abd7f9ca9171203ef5067",
+    "fit.json": "19f9308eeb86ef6cd37ea6f348e7860063b9ccd8dcaab8d886dbe6820f6d8083"
+  },
+  "source_batches": "63994f8c275e94bd47dba26b8571145cffc909ee894449d56c2ae2a4fc5648cd"
+}
