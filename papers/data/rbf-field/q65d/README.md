@@ -4,7 +4,7 @@
 
 ## What to verify
 
-The primary study, confirmation and recovery trial are separate. Each contains 1,960 main reports and 48 additional triplets. Evaluate a single method against every required condition on its own reports. The descriptive Q65c comparator uses its original field selector. The matched Q56 control uses the original parameters at 29, the refit uses Q62’s historical direction fit and stock uses the original nine offers. The diagnostic chart keys never appear on a candidate menu.
+The primary study, confirmation, recovery trial and additional validation are separate. Each contains 1,960 main reports and 48 additional triplets. Evaluate a single method against every required condition on its own reports. The descriptive Q65c comparator uses its original field selector. The matched Q56 control uses the original parameters at 29, the refit uses Q62’s historical direction fit and stock uses the original nine offers. The diagnostic chart keys never appear on a candidate menu.
 
 | Item | Primary | Confirmation |
 | --- | --- | --- |
@@ -80,7 +80,7 @@ python -B "$t/ssm.py" events "$confirmation/example.txt" --q65d-complement --wei
 
 The revised source reader runs with the confirmation vector parameters and the original candidate budget. [Recovery protocol](recovery/PLAN.md) · [Hashes](recovery/fingerprints.json) · [Seal](recovery/seal.json) · [Counts](recovery/results.json) · [Recount](recovery/recount.json) · [Triplets](recovery/warrants-results.json) · [Readback](recovery/delivery.json) · [Gate decision](recovery/gates.json).
 
-The additional evidence table uses `q65d` for recovery, `complement` for the preceding source reader and `original` for the first Q65d reader. The first two trial results retain their own labels and verdicts. All three numerical replays require only the relevant private kit and the checkout. The direct [development audit](recovery-audit.json) separately requires the two earlier kits and evaluates neither binding nor delivery.
+The additional evidence table uses `q65d` for recovery, `complement` for the preceding source reader and `original` for the first Q65d reader. The first two trial results retain their own labels and verdicts. All four numerical replays require only the relevant private kit and the checkout. The direct [development audit](recovery-audit.json) separately requires the two earlier kits and evaluates neither binding nor delivery.
 
 Set `recovery` to the extracted `ssm-q65d-recovery-inputs.zip`. Use the same environment, tool location and installed weights as above.
 
@@ -113,4 +113,13 @@ for sel in q65d-dual-nine q65d-dual; do
   python -B "$t/ssm.py" decode "$validation/query.f32" --weights "$kit" --cache "$validation/cache.json" --selector "$sel"
 done
 python -B "$t/ssm.py" events "$validation/example.txt" --weights "$kit" --cache "$validation/cache.json" --q65d-recovery
+```
+
+## Retrospective checks after validation
+
+These two probes use the four study kits in chronological order. They inspect sender changes and testimony ownership. They are excluded from the inference defaults and gate decisions. The [sender results](role-probe.json) include empty menus as misses. The [testimony results](warrant-probe.json) cover direct source reading only.
+
+```bash
+python -B "$t/q65d_role_probe.py" --private "$primary" "$confirmation" "$recovery" "$validation"
+python -B "$t/q65d_warrant_probe.py" --private "$primary" "$confirmation" "$recovery" "$validation"
 ```

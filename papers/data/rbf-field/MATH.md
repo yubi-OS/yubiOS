@@ -6510,3 +6510,55 @@ This is a conjunction of dependent checks. It is not a product of independent li
 ```
 
 For example, denying a Monday transfer leaves Tuesday open. The source trace preserves context. The six-field menu and passive score measure only the transfer projection. A correct projection cannot certify that a bare caption preserved the time interval. A caller must keep the original scope with the proposal.
+
+### A second condition for releasing a contested lock
+
+On the recovery panel, all 128 generated doubles were recovered and the authored source floor passed. Yet the request direction gain of $`11/512`$ against matched Q56 had a lower limit of $`-16/512`$. An improving average can coexist with a material risk of losing directions on specific participant pairs.
+
+Let $`L_0`$ be the primary lock above, $`w`$ the menu width, and $`a_r`$ the refitted Q56 sender. The additional validation keeps the same pre-lock scores and uses
+
+```math
+\begin{aligned}
+E &= (w=29)\land(a_r\ne a_0)\land(m_0+m_1<0),\\
+L_{\mathrm{dual}} &= L_0\land\neg E.
+\end{aligned}
+```
+
+Only a disputed sender with adverse combined evidence can release an existing wide lock. The order product still participates in the primary lock. It does not cast a second vote in the exception. Equality keeps the lock. The sum is a heuristic on the existing scale. The two terms depend on the same embedding. They cannot be treated as independent log odds. On the three development panels the [retrospective comparison](q65d/dual-audit.json) found a weakest directional lower bound of $`-10/512=-1.953125\%`$, only 0.046875 percentage points inside the limit. These comparisons helped choose the rule.
+
+### Exact sensitivity of the preservation interval
+
+Let $`d_b=R_b-L_b`$ be an integer change in the number correct on dyad $`b`$. A draw resamples 16 whole dyads with replacement from the 16 observed. For their total change $`T^*`$ the generating function gives
+
+```math
+\Pr(T^*=k)=\frac{[z^k]\left(\sum_{b=1}^{16}z^{d_b}\right)^{16}}{16^{16}}.
+```
+
+Here the coefficient can have a negative exponent. Equal block effects retain their multiplicities. Summing integer masses up to the first value reaching 1/40 and 39/40 gives the two empirical quantiles. Divide by 512 for direction and 256 for clean exact recovery in each family. Thus a lower count of −10 passes the direction floor and −11 fails. For clean facts the corresponding counts are −5 and −6. The [check](q65d/precision.json) uses arbitrary-precision counts for all $`2^{64}`$ ordered resamples. It removes simulation error for this empirical law only. The registered seeded percentile procedure and whole-block sign-flip tests still decide the experiment.
+
+All 64 individual preservation decisions agreed between the finite simulation and [exact empirical intervals](q65d/precision.json). In validation the failed lower endpoints were −8/256 for wide clean requests, −13/512 for narrow agenda direction and −22/512 for wide agenda direction against refit. The required improvements to those quantiles are three, three and twelve units respectively. These are changes in resampled totals. There is no fixed conversion to a number of individual answers that must be repaired because the distribution of repairs across dyads matters.
+
+### Why better average recognition can still fail
+
+For each of the four studies in turn, the [diagnostic sender fit](q65d/role-probe.json) omits that study and every training observation of the proposed unordered pair. Fit at each width on routed controlled reports with the correct pair. Let $`\phi_i`$ contain role and order contrasts, the cosine and fused score gaps between the best candidates for each sender, and the two Q56 readers' main effects, voice interactions and gaps. Include a copy multiplied by the low-competition indicator. Orient the contrasts toward the first candidate's sender. Label that choice $`y_i=+1`$ if correct and $`-1`$ otherwise. Let $`D`$ be the diagonal training root mean squares floored at $`10^{-8}`$ and $`F`$ the matrix of feature rows.
+
+```math
+\begin{aligned}
+X &= F D^{-1},\\
+\beta &= D^{-1}(X^\top X+I)^{-1}X^\top y,\\
+\widehat y &= \begin{cases}
++1 & \phi^\top\beta\ge 0,\\
+-1 & \phi^\top\beta<0.
+\end{cases}
+\end{aligned}
+```
+
+Rank within the predicted sender and preserve the near-match bypass. This fits squared sender error, while the preservation floor depends on the lower tail of the **change** relative to several references. On the last panel this learner gained 25 competitive complete facts at nine but failed two narrow direction checks. Training loss and acceptance measure different quantities.
+
+For the additional evidence test, let $`U_i,A_i,O_i`$ denote correct behavior with inadequate evidence, a supported signed assertion and unrelated evidence. Complete triplets require all three.
+
+```math
+C=\sum_{i=1}^{48} U_i A_i O_i .
+```
+
+On the validation panel the original source reader obtained 18 valid confirmations. Eight came with a false emission on the unrelated version, leaving 10 complete. The recovery reader had 10 confirmations, all complete. Eliminating eight false emissions preserved the intersection size. An increase in the intersection was required. Every complete triplet here concerns a supplied statement about one known predicate. It cannot establish the truth of the event outside the supplied report.

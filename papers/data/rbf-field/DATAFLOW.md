@@ -4437,9 +4437,9 @@ The last Q65c panel improved overall recognition. Its agenda direction lower bou
 | Stages | What the trial measures |
 | --- | --- |
 | S0–S3 | Freeze the input inventory, Cloudflare BGE-M3 CLS vectors, source offsets and lossless text/vector round trip. The development fit uses 4,608 earlier reports in 1,536 matched triples. Each test report is read alone. |
-| S4–S7 | Preserve the existing chart and signed orientation diagnostics. Learn sender and first-mention contrasts on participant pairs, plus a residual for order and the six target verbs. Geometric concentration and unsigned alignment do not certify the sender. |
-| S8–S11 | Retain Q56’s nine offers as the prefix of the 29-offer menu. Restrict the sender under competition and rank whole frames. Independently check which reported claims the narrator or a record supports. Span binding requires the exact offered frame. Missing routes and unavailable facts count against recovery. |
-| S12–S15 | Compare live inference with sealed choices, verify source offsets, render selected captions, re-embed and decode again. Count passive sender readback separately. Replay the 192 earlier journals as regression checks. Neither a repeated prediction nor a matching caption proves a new event. |
+| S4–S8 | Preserve the existing chart and signed orientation diagnostics. Learn sender and first-mention contrasts on participant pairs, plus a residual for order and the six target verbs. Geometric concentration and unsigned alignment do not certify the sender. |
+| S9–S12 | Retain Q56’s nine offers as the prefix of the 29-offer menu. Restrict the sender under competition and rank whole frames. Independently check which reported claims the narrator or a record supports. Span binding requires the exact offered frame. Missing routes and unavailable facts count against recovery. |
+| S13–S15 | Compare live inference with sealed choices, verify source offsets, render selected captions, re-embed and decode again. Count passive sender readback separately. Replay the 192 earlier journals as regression checks. Neither a repeated prediction nor a matching caption proves a new event. |
 
 Each trial uses 1,960 reports. Each family has 16 participant blocks, four forms, two directions, two polarities and three views. There are also 128 generated doubles, 128 negative controls and 168 independently authored reports. The latter comprise 96 singles, 16 doubles, 48 nonassertions and eight out-of-vocabulary predicates. The signed transfer vocabulary remains bounded. The 48 additional matched triplets per trial have their own denominator. These trials test controlled generalization, with new texts and targets on familiar vocabulary.
 
@@ -4505,3 +4505,64 @@ The [development audit](q65d/recovery-audit.json) recovered both earlier sets of
 **Source recovery passed.** The reader retained 150/160 authored reports against 66 for Q64, 149 for matched stock and 139 for Q64b binding. It got 86/96 singles, 16/16 doubles, all 48 authored nonassertions and 128/128 generated doubles. It made zero false assertions on the 176 fresh and 1,656 earlier controls, and recovered none of eight unsupported predicates. Ordered request and agenda lists went from 512 and 448 to 512 and 444 after passive readback. It completed 12/48 fresh triplets at each stage against 0 for Q65c, 10 for original Q65d and 6 for confirmation. It withheld on all 96 uncertain and unrelated cases but missed 36 valid confirmations.
 
 **Two direction bounds failed.** On requests the wide reader got 426 directions right against 414 at nine and 415 at 29. The 33 repairs and 21 regressions against stock gave a paired interval of [−2.93, +8.79] percentage points. Against width-matched Q56, 29 repairs and 18 regressions gave [−3.125, +8.40]. The worst block lost six directions out of 32 against the matched reference. Both lower bounds crossed the −2 point limit. This motivated a [final prospective test](q65d/validation/PLAN.md) of the evidence required to release the sender constraint.
+
+### Final Q65d validation
+
+[Plan](q65d/validation/PLAN.md) · [Registered choices](q65d/validation/seal.json) · [Results](q65d/validation/results.json) · [Recount](q65d/validation/recount.json) · [Transitions](q65d/validation/mechanism.json) · [Delivery](q65d/validation/delivery.json) · [Evidence](q65d/validation/warrants-results.json) · [Decision](q65d/validation/gates.json)
+
+**The Q65d readers beat Q56 on complete facts. No single trial qualified.** The last trial retained the recovery source reader and the nine-option route. The 29-option rule releases a contested sender lock only when the two direct role scores together oppose the matched sender. We tested the additional rule after the recovery failure. Its earlier scores were used for development. Keep Q56 as the default and Q66 on hold.
+
+| Complete facts | Request /512 | Agenda /512 | Clean /512 | Authored singles /96 | Competitive passive /1,024 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Q56 at 9 | 199 | 223 | 455 | 66 | 419 |
+| Q65d at 9 | 326 | 328 | 477 | 73 | 651 |
+| Q56 at 29 | 181 | 206 | 440 | 64 | 384 |
+| Refitted Q56 at 29 | 174 | 207 | 428 | 64 | — |
+| Q65 at 29 | 370 | 306 | 453 | 70 | 675 |
+| Q65c at 29 | 393 | 320 | 469 | 70 | 710 |
+| Q65d at 29 | 393 | 378 | 478 | 71 | 767 |
+
+All eight competitive accuracy contrasts passed. Across 1,024 competitive reports, the wide reader repaired 421 complete facts and broke 37 relative to matched Q56. Against Q65c the gain was entirely on agenda reports. The two widths share the first nine offers. Using the wider menu costs more and recovered two fewer authored singles than Q65d at nine.
+
+**Three preservation checks failed despite positive average differences.** Each lower limit had to reach −2 percentage points independently.
+
+| Comparison | Baseline → Q65d | Repairs | Losses | Paired 95% interval in points |
+| --- | ---: | ---: | ---: | ---: |
+| Clean request, exact, wide vs stock | 238 → 240 /256 | 10 | 8 | [−3.125, +4.688] |
+| Agenda direction, nine vs stock | 409 → 412 /512 | 12 | 9 | [−2.539, +3.516] |
+| Agenda direction, wide vs refit | 418 → 422 /512 | 32 | 28 | [−4.297, +6.250] |
+
+The [error inventory](q65d/validation/diagnostics.json) splits the 253 wide competitive misses into 127 participant reversals, 88 isolated verb errors, 11 isolated polarity errors, 13 mixed errors and 14 missing routes. Every routed wide report in those two families offered its target. All 14 missing routes were on agenda reports. The 20 empty menus out of 2,831 total observations include other inputs as well.
+
+**Source acceptance and evidence sufficiency differed.** Binding retained 508/512 request and 448/512 agenda reports. It recovered 150/160 authored reports (88 singles, 14 doubles and all 48 correct deferrals), against 77 for Q64, 148 for matched stock and 143 for Q64b. All 128 generated doubles were complete. The reader emitted nothing on 176 fresh and 1,832 historical nonassertions. It recovered zero of eight unsupported predicates. Passive readback retained 149 authored reports and 127 generated doubles.
+
+On 48 new claim triplets the original Q65d reader accepted 18 valid confirmations but also made eight false assertions about unrelated evidence. The recovery reader accepted 10 valid confirmations and made zero false assertions on the 96 controls. Both completed 10 triplets. Q65c got zero and the complement reader got four. The equality held at direct reading, menu binding and passive return. Tying the original fails the required strict gain both before and after binding. The recovery reader missed 38 confirmations while withholding correctly on both negative conditions.
+
+**Transport checks.** The 1,960 fresh reports and 871 extracted spans all survived lossless transport. The run used 16,140 unique offers, 1,744 diagnostic keys and 5,543 return keys. The live selectors matched all 1,625 routed one-fact decisions per arm. The second decode retained all 1,010 routed wide competitive selections, including 239 errors. Passive sender readback retained 767 correct facts. The separate 192-journal regression uses archived inputs. These tests cannot establish open-corpus evidence discovery.
+
+| Directional chart observer /1,024 | CLS | Prefix | Lens | Curve | Signed field | Unsigned field | Chart banks |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Primary | 581 | 518 | 516 | 529 | 527 | 504 | 96 |
+| Confirmation | 568 | 546 | 541 | 553 | 542 | 508 | 95 |
+| Recovery | 576 | 543 | 550 | 541 | 542 | 510 | 101 |
+| Validation | 565 | 565 | 560 | 565 | 526 | 507 | 108 |
+
+These observer counts require the correct pair and actor. The lens gained seven relative to the prefix on recovery and lost two, five and five on the other panels. The signed field exceeded its unsigned control each time. Every chart passed the curve gate and the largest absolute Walsh error was below 2.8e−16. The observer supplies no extra candidates or verified evidence.
+
+### What still prevents replacement
+
+| Trial | Vector gains | Preservation | Source | Triplets | Delivery |
+| --- | --- | --- | --- | --- | --- |
+| Primary | Pass | Missed agenda direction | Pass | Two unrelated assertions | Pass |
+| Confirmation | Pass | Pass | Missed authored floor | Pass | Pass |
+| Recovery | Pass | Two request direction misses | Pass | Pass | Pass |
+| Validation | Pass | Three misses | Pass | Tied original | Pass |
+
+The [exact empirical check](q65d/precision.json) agreed with all 64 registered preservation interval decisions. More resampling cannot address the observed spread across participant pairs. Passing results from different rows cannot be combined into a replacement decision.
+
+Two **post-study diagnostics** used only archived data. Neither changed the sealed results or runtime.
+
+* The [sender comparison](q65d/role-probe.json) applied the final rule across all four studies. It missed three of 64 interval checks. Forcing Q56's narrow sender and ranking within that direction missed ten. A ridge reader trained on the other three studies with the query pair withheld missed 21. On the last panel that reader raised narrow complete facts from 654 to 679, yet missed both narrow direction floors. The 64 checks here are a subset of the requirements and share reports. Three panels helped design the final rule.
+* The [source comparison](q65d/warrant-probe.json) required explicit speaker and claim ownership for selected testimony patterns. It repaired seven triplets but lost 28 relative to recovery, giving 97 versus 118 complete out of 192 across the four archived sets. It made no false assertions on 704 archived main controls or 384 matched controls. It is a direct source diagnostic only. A speaker match alone cannot resolve the content of a corroboration.
+
+A future test should train on the cost of breaking a previously correct answer within each grammatical construction. For evidence, label which proposition and speaker the supporting clause targets, including valid confirmations without an explicit possessive. Reserve independent constructions and participant pairs before fitting. Keep the strict gains, paired floors, source controls and delivery checks together.
