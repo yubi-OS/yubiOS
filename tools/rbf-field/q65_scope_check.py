@@ -78,5 +78,52 @@ def audit():
     }
 
 
+def live(folder, weights):
+    """Check the additional, post-trial CLI path on the same frozen private data."""
+    from q55b_generate import Generator
+    from q57_cache import stream
+    from q61_run import Frozen
+    from q65_events import decode
+    from q65_qualify import infer
+
+    g = Generator(weights)
+    model = q65_caution.fit()
+    data = {}
+    for tag in ["source", "span", "keys", "extra"]:
+        data.update(stream(folder, tag)[0])
+    cache = Frozen(data)
+    counts = Counter()
+    for r in load(folder / "panel.json"):
+        t = r["text"]
+        result = decode(t, model, g, cache, qualified=True)
+        fs = [
+            e["selection"]["frame"] if e["selection"] else None
+            for e in result["events"]
+        ]
+        a = [m["frame"] for m in accepted(infer(model, t))]
+        if result["verified"] or result["evidence"]["verified"] or fs != a:
+            raise ValueError("qualified reader drift")
+        if [m["span"] for m in accepted(result["scope"])] != [
+            e["span"] for e in result["events"]
+        ]:
+            raise ValueError("qualified source offsets changed")
+        for m in result["scope"]:
+            if "limitation" in m:
+                i, j = m["limitation"]["span"]
+                if m["scope"] != "defer" or m["limitation"]["text"] != t[i:j]:
+                    raise ValueError("limitation lost")
+                counts[m["limitation"]["kind"]] += 1
+        if len(fs) == 2 and result["evidence"]["partitions"] != ["00", "01"]:
+            raise ValueError("premature identity resolution")
+        counts.update(
+            reports=1,
+            proposals=len(fs),
+            false_alarms=int(not r["facts"] and any(fs)),
+            exact=int(r["facts"] == fs),
+            unverified=1,
+        )
+    return dict(counts)
+
+
 if __name__ == "__main__":
     print(json.dumps(audit(), ensure_ascii=False, separators=(",", ":")))

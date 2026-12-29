@@ -1,0 +1,95 @@
+{
+  "baseline": "42177d74685eba89ca19dc72f9ccdc5c5bdfdf08",
+  "suite": "698 passed, 60 subtests passed in 93.38s (0:01:33)",
+  "q65_only": "133 passed in 8.53s",
+  "ruff_files": 26,
+  "mathjax_and_gfm": [
+    "MATH.md passed GFM and MathJax for 1913 inline and 439 display expressions (2352 total)",
+    "DATAFLOW.md passed GFM and MathJax for 222 inline and 1 display expressions (223 total)"
+  ],
+  "model": "b5e1995d654f9864b0e97b30751b8a75b0f39b28a75ec25fcb75006d245a45f5",
+  "cli_examples": [
+    "q65 field-fusion 7",
+    "q65-nine field-fusion 7",
+    "q65-guarded field-fusion 7",
+    "q65-guarded-nine fixed-sender 7",
+    "e-q65 proposed",
+    "e-q65-guarded proposed",
+    "e-q65-qualified proposed"
+  ],
+  "git_raw_inputs": false,
+  "primary": {
+    "checksums_verified": 131,
+    "private_archive_sha256": "4e6d63bbe0140637a75ee2600cdb8367b14ce9cc248c295d15438d1d4ceace0e",
+    "public": {
+      "reproduced": true,
+      "numerical": false,
+      "refit": false,
+      "gates": {
+        "vector": true,
+        "preservation": false,
+        "source": false,
+        "delivery": true,
+        "joint": false
+      }
+    },
+    "numerical": {
+      "reproduced": true,
+      "numerical": true,
+      "refit": true,
+      "gates": {
+        "vector": true,
+        "preservation": false,
+        "source": false,
+        "delivery": true,
+        "joint": false
+      }
+    },
+    "supplemental_live": {
+      "reports": 1920,
+      "proposals": 1900,
+      "false_alarms": 0,
+      "exact": 1908,
+      "unverified": 1920,
+      "qualified": 1,
+      "probability": 2
+    }
+  },
+  "followup": {
+    "checksums_verified": 116,
+    "private_archive_sha256": "14e482f1e739ca5d72b5c8fc0f44ed3e67e35be7cd1bbddab989c9626d9ff080",
+    "public": {
+      "reproduced": true,
+      "numerical": false,
+      "refit": false,
+      "gates": {
+        "vector": false,
+        "preservation": false,
+        "source": false,
+        "delivery": true,
+        "joint": false
+      }
+    },
+    "numerical": {
+      "reproduced": true,
+      "numerical": true,
+      "refit": true,
+      "gates": {
+        "vector": false,
+        "preservation": false,
+        "source": false,
+        "delivery": true,
+        "joint": false
+      }
+    },
+    "supplemental_live": {
+      "reports": 1880,
+      "proposals": 1455,
+      "false_alarms": 0,
+      "exact": 1487,
+      "unverified": 1880,
+      "qualified": 384,
+      "probability": 35
+    }
+  }
+}

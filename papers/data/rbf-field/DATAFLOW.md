@@ -4145,3 +4145,42 @@ Live calls matched archived decisions on all 1,920 source reports and 1,608 posi
 | Bound source | 1,024 | 1,020 | Separate span path |
 
 Every wide Q65 mistake also survived the second decode. Feedback stability alone supplies no evidence of correctness. The [cost record](q65/lists.json) contains 14,908 distinct option texts and 1,552 separate chart references. The [return](q65/choices.json) used 4,877 additional keys. Nine versus 29 is the per-event ranking budget. Caching, source carriers, diagnostics and return work have their own costs.
+
+### Guarded replication on 1,880 new reports
+
+The [amendment](q65/GUARDED.md) kept the weights fixed, restricted the narrow sender to Q56, removed the explicit wide verb score on predicted clean reports and added a source uncertainty check. The [second inventory](q65/guarded-inventory.json) reused 32 dyads and their payloads with new target verbs, complete facts, wording and reversed placement of the distractor. No screened text repeated. Two of the 32 separately authored singles reused historical facts. Preserve this as a related replication. Its results cannot repair a failed primary gate.
+
+| Complete facts | Request /512 | Agenda /512 | Clean request /256 | Clean agenda /256 | Authored singles /32 |
+|---|---:|---:|---:|---:|---:|
+| Q56 nine | 159 | 250 | 243 | 239 | 15 |
+| Guarded nine | 256 | 352 | 243 | 239 | 16 |
+| Q56 wide | 151 | 233 | 238 | 231 | 16 |
+| Refit Q56 wide | 146 | 241 | 232 | 232 | 19 |
+| Q64b wide | 249 | 262 | 232 | 233 | 12 |
+| Guarded wide | 345 | 384 | 241 | 230 | 16 |
+| Unmodified Q65 nine | 271 | 368 | 250 | 238 | 18 |
+| Unmodified Q65 wide | 345 | 384 | 250 | 234 | 18 |
+
+The [matched comparisons](q65/guarded-results.json) again favor Q65 on both controlled panels. Nine vs nine gained 97 and 102, with 95% intervals of +12.70 to +26.17 and +17.58 to +22.66 points. Wide vs matched wide gained 194 and 151, with intervals of +29.30 to +47.27 and +23.63 to +36.52. Each of the eight required competitive tails was below 0.000031. At nine the sender was identical by design. At 29, 894 of 1,024 directions, 823 verbs, 1,023 polarities and every count and object were correct. Both directions were completely right in 310/512 pairs against 145 for stock Q56. The one-word background edit changed target polarity in one pair against 255 for stock Q56.
+
+**The follow-up failed its joint test.** Guarded wide tied matched Q56 on authored singles and trailed refit Q56 by three. Excluding repeated facts gave 16/30 versus 15/30 matched and 18/30 refit. The clean wide lower bounds versus stock were −3.91 and −6.25 points. The agenda direction and clean bounds versus refit were −2.54 and −2.73 points. The [comparison without the safeguards](q65/guarded-controls.json) explains the tradeoff. The narrow sender lock cost 31 competitive facts. Removing the wide verb term cost 13 clean facts. The full wide reader already produced the same 729 competitive successes. Neither amendment merits promotion.
+
+The source reader recovered 448/512 in each competing family versus 360 and 252 on the old Q64 route. Q64b binding recovered all 512 in both families. The 128 competitive deferrals and 64 corresponding clean deferrals had correct six-field candidates but qualified denials involving “by noon” or “on Monday”. Dropping those words would change the scope of the claim. The full denominator retains the misses. The guarded reader recovered all 128 generated doubles and withheld all 128 generated nonassertions. On the 80 authored reports it recovered 31/32 singles, 8/8 doubles and 39/40 nonassertions. The 78/80 total tied Q56 on the same spans, against 75 for Q64b binding and 50 for the old path. The held-out positive subset was 37/38. All eight unsupported transfers remained unresolved or wrong.
+
+The source uncertainty check eliminated two of three false alarms on the 40 authored nonassertions, with no new emission on 304 archived guards. It mistook a fifty-percent estimate for an assertion and deferred on “for the avoidance of doubt”. The only empty vector menu was on nonassertion v053. Bare vectors still proposed transfers on the other 167 of 168 nonassertions.
+
+[Delivery and geometry](q65/guarded-delivery.json) covered all 1,880 reports and 738 distinct carriers. The codec reproduced all 2,618 observations. The 13,286 distinct captions, 1,184 chart references and 4,007 return keys are separate budgets. All 74 participant charts passed the numerical test with maximum Walsh residual 2.22 × 10⁻¹⁶. Signed field sender recovery was 542/1,024 against 506 after sign removal. Live parity covered 1,576 positive singles per checked vector reader, and both event partitions remained feasible on 136 two-slot outputs. After passive sender readback the controlled totals were 605 versus 407 at nine and 726 versus 381 at 29. Bound source retained 892/896 correct competitive readings. Full caption re-decoding again preserved every wide decision, including 295 errors. The journal result was unchanged.
+
+### Operational decision
+
+[Primary gates](q65/gates.json) · [Guarded gates](q65/guarded-gates.json) · [Independent follow-up recount](q65/guarded-recount.json)
+
+Q65 beats Q56 for complete facts under competing actions in both controlled trials. Keep Q56 as the default and Q66 on hold. For experiments on that specific task, prefer unmodified Q65 at the available width. Use source evidence for assertion scope and event count. The most useful next comparison within Q65 is a selector that preserves strong clean readings without fixing the sender on every report. Evaluate it against unmodified Q65 as well as Q56. Count qualified claims separately from denials of an unrestricted event.
+
+### Post-trial scope repair
+
+An additional opt-in source mode, `events --q65-qualified`, retains the exact limiting words and half-open character offsets alongside the proposed frame. It starts from guarded Q65 and can only defer more statements. A mention tagged `probability` or `qualified` stays out of the event list and ledger. This is a finite set of language rules. It does not infer that a transfer later occurred or verify a speaker's estimate.
+
+The [first check](q65/scope-first.json) classified 22/24 separately authored source scopes. One probability was deferred without a specific reason, and one phone-qualified denial was emitted as unrestricted. The fixture author had already flagged a weekday example while the rules were being written. This is a development check. After extending the probability and communication terms, the [regression check](q65/scope-check.json) classified all 24 correctly. It tests scope only. It supplies no new held-out vector evidence.
+
+On the archived follow-up, this mode kept all 192 previously deferred time-limited targets with their qualifiers and withheld another 192 that had been emitted without their time restrictions. That reduced exact unrestricted answers by 192 in the agenda family and by one double in the primary authored set. All 385 retained negative frames matched the corresponding six fields. The fifty-percent case was withheld. Across both archived panels, no source transfer was emitted on the 328 nonassertions. These retrospective findings do not change the registered gates. A further test must distinguish “did not occur before noon” from “never occurred” in the reference itself.

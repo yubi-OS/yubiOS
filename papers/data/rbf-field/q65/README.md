@@ -62,3 +62,27 @@ Each trial uses the same artifact names. The follow-up uses the prefix `guarded-
 | Primary ablations or follow-up comparison with unmodified Q65 | controls.json |
 | Source and vector parity, signed chart probes, journal checks and two return experiments | delivery.json |
 | Joint release decision | gates.json |
+
+## Numerical inputs and checks
+
+| Private archive | SHA-256 |
+|---|---|
+| ssm-q65-inputs.zip | `4e6d63bbe0140637a75ee2600cdb8367b14ce9cc248c295d15438d1d4ceace0e` |
+| ssm-q65-guarded-inputs.zip | `14e482f1e739ca5d72b5c8fc0f44ed3e67e35be7cd1bbddab989c9626d9ff080` |
+
+The [guarded gate record](guarded-gates.json) also withholds promotion. All eight controlled competitive comparisons passed, but the authored wide-reader comparison did not. See [the guarded control](guarded-controls.json) for the paired comparison with unmodified Q65. The guarded nine-option sender lock is a deliberate identity with Q56 on this field. A correct target outside its menu remains unreachable.
+
+## Examine qualified statements
+
+The extra mode below was added **after** both comparisons. It can only defer additional proposals. Each affected entry in `scope` has a `limitation` with a reason, half-open character span, exact substring and `verified: false`. Keep this record for review. Neither the frame nor the source qualification can enter the ledger as an unrestricted claim.
+
+```bash
+python -B "$t/ssm.py" events "$raw/example.txt" --q65-qualified --weights "$kit" --cache "$raw/cache.json"
+python -B "$t/q65_scope_check.py"
+```
+
+The second command reproduces [the scope regression](scope-check.json) from the public reports and [24 source examples](../../../../tools/rbf-field/q65_scope_cases.json). [The initial check](scope-first.json) used [the first version of the rules](https://github.com/yubi-OS/yubiOS/commit/db3c5c376456b138c064ac0336b2b1218b34295c). Both are development diagnostics. In this check, “original” is the guarded text reader, applied to both panels. Accuracy on the text-only examples assesses the scope category, without scoring the six fields.
+
+The private replay also runs the qualified source path on [the primary inputs](scope-live.json) and [the follow-up inputs](guarded-scope-live.json). It checks that each emitted frame exists on its original menu, recorded windows match the input substring and no extra condition turns a proposal into a verified premise. These are retrospective checks. The loss of unrestricted answers is visible in the totals and is excluded from the earlier gate computation.
+
+[Local verification record](checks.json) covers the full suite, focused tests, model digest, private file checksums, public and numerical replays and local equation rendering. The post-trial qualified runtime checks were run separately on the same batches, with the same digest comparison now included in numerical replay. These checks do not imply a passing scientific gate or a successful GitHub browser render.

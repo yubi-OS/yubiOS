@@ -98,6 +98,11 @@ def run(folder, kit=None, history=None, *, guarded=False):
             controls(folder, weights)
         check(folder, "controls.json", guarded=guarded)
         check(folder, "delivery.json", guarded=guarded)
+        # The additional source safeguard is outside the registered decisions.
+        from q65_scope_check import live
+
+        save(folder / "scope-live.json", live(folder, weights))
+        check(folder, "scope-live.json", guarded=guarded)
     else:
         for name in ("menu", "captions", "lists", "choices", "picks"):
             shutil.copyfile(

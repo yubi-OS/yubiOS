@@ -13,6 +13,7 @@ import q65_source
 # Match estimates governing a proposition. A bare percent elsewhere in the
 # report (for instance, a discount) gives no evidence about assertion scope.
 ESTIMATE = re.compile(
+    r"\b(?:probable|improbable|possible|conceivable|likely|unlikely|plausible) (?:that|whether)\b|"
     r"\b(?:odds|chances?|probability|likelihood|confidence|risk|prospect)"
     r"(?: [\w%:/-]+){0,10} (?:that|whether)\b|"
     r"(?:\bper cent\b|\bpercent\b|%)(?: (?:sure|certain|confident|likely|probable|possible|chance|probability|likelihood))? (?:that|whether)\b|"
@@ -20,6 +21,8 @@ ESTIMATE = re.compile(
     r"\b(?:odds|chances?) (?:in favour of|in favor of|against)\b"
 )
 LIMIT = re.compile(
+    r"\b(?:over (?:the )?(?:phone|telephone|internet|radio)|by (?:telephone|video|text)|"
+    r"via (?:the )?(?:telephone|radio|internet)|on (?:the )?(?:phone|telephone|radio))\b|"
     r"\b(?:by|before|after|until|since|during|on|at) (?:the |last |next )?"
     r"(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day|breakfast|lunch|dinner|opening|closing|dawn|dusk|morning|afternoon|"
     r"evening|night|weekend|week|month|year|deadline|meeting|session|\d+ (?:a ?m|p ?m))\b|"

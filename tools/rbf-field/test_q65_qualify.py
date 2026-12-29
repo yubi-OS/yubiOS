@@ -79,4 +79,8 @@ def test_qualified_cli_skips_feedback(monkeypatch, tmp_path, capsys):
 
 
 def test_scope_audit():
-    assert audit() == load(ROOT / "scope-check.json")
+    result = audit()
+    assert result == load(ROOT / "scope-check.json")
+    for kind in ("asserted", "probability", "qualified"):
+        assert result["scope_only"][kind] == {kind: 8}
+    assert result["retrospective"]["followup"]["empty"]["alarms"] == 0

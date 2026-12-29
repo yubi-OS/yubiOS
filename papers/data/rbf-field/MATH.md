@@ -6085,3 +6085,30 @@ p=2^{-16}\sum_{\epsilon\in\{-1,1\}^{16}}
 ```
 
 This is an exact enumeration under blockwise sign exchangeability. A second implementation convolves the two-point masses. Percentile bounds resample the 16 blocks 20,000 times with seed 50159. Shared names and templates limit generalization. Intervals are pointwise. The joint decision requires all prespecified comparisons, with positive lower bounds and two-sided tails at most 0.05 for superiority, and lower bounds of at least −0.02 for preservation. A positive change in total correct can fail preservation. Authored examples are descriptive. The primary and follow-up panels share dyads and payloads and are evaluated separately.
+
+### Did the restrictions help on the second panel?
+
+The [guarded replication](q65/guarded-results.json) illustrates two different sources of loss. On competitive inputs at nine, fixing the sender kept exactly the same direction score as Q56, 838/1,024. It cost 31 complete facts relative to unmodified Q65 on those inputs. At 29, the background threshold selected the full score on all 1,024 controlled competitive inputs and the reduced score on all 512 clean inputs. Even this separation failed to protect clean readings. Removing the explicit verb score reduced correct clean readings from 484 to 471. A successful context classification does not establish that switching the decision rule is beneficial.
+
+On this second trial, the [expansion accounting](q65/guarded-diagnostics.json) gives $`729-608=135+31-45`$. Now widening also releases the sender constraint. The 31 recoveries on targets already present cannot be attributed to coverage alone. The 295 wide errors comprise 164 verb-only errors, 93 reversals, one sign-only error and 37 mixed errors. A one-word edit changed target sign only once in 512 pairs while leaving substantial predicate and role uncertainty.
+
+### Why a deferred denial can have the correct fields
+
+Let $`T(f,t)`$ mean that transfer $`f`$ occurred at time $`t`$. If $`I`$ is a restricted interval, the two denials have different domains.
+
+```math
+\neg\exists t\in I\;T(f,t)
+\quad\not\Rightarrow\quad
+\neg\exists t\;T(f,t).
+```
+
+A transfer outside the interval is a counterexample. Likewise, a report estimating a probability of one half permits both occurrence and nonoccurrence. Neither statement licenses adding an unrestricted negative or positive premise to the ledger. Store the qualifying words and offsets with the proposed frame. Track recovery of that frame, correct scope and admissibility as separate outcomes. A correct frame in a deferred slot earns no credit under the registered exact-report rule.
+
+For the [post-trial source check](q65/scope-check.json), let $`L_j`$ mark a limiting expression and $`W_j`$ be its source window. The output has a separate record for review.
+
+```math
+E_j^{\prime}=E_j(1-L_j),\qquad
+R_j=(f_j,W_j,\text{reason}_j)\quad\text{when }L_j=1.
+```
+
+Since $`E_j^{\prime}\le E_j`$, this operation cannot increase the number of emitted positive claims. It can reduce exact six-field recall. Across both archived panels the new mode kept 385 qualified negative frames with matching fields, of which 193 had previously been emitted by the guarded source reader. These records are excluded from the premise set. No new recognition score is inferred from the number of tagged records.
