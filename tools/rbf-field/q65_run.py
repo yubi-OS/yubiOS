@@ -1,7 +1,7 @@
 """Q65 offline freeze. No target, partner, context key or label reaches a selector."""
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import numpy as np
@@ -52,6 +52,8 @@ Q65C = Trial(
     (*Q65B.returns, "q65b_nine", "q65c"),
 )
 
+CONFIRM = replace(Q65C, root=Q65C.root / "confirmation")
+
 
 def archive(name, guarded=False, *, trial=DEFAULT):
     if guarded and trial != DEFAULT:
@@ -61,7 +63,7 @@ def archive(name, guarded=False, *, trial=DEFAULT):
 
 def frozen(folder, name, guarded=False, *, trial=DEFAULT):
     file = folder / (name + ".json")
-    if trial == Q65C and name == "lists":
+    if trial in (Q65C, CONFIRM) and name == "lists":
         if sha(file) != sha(folder / "frozen" / file.name):
             raise ValueError("changed private Q65c lists")
         meta = load(file)
@@ -69,15 +71,15 @@ def frozen(folder, name, guarded=False, *, trial=DEFAULT):
         if any(meta[k] != v for k, v in counts.items()):
             raise ValueError("changed Q65c menu totals")
         return meta
-    if trial == Q65C and name == "panel":
+    if trial in (Q65C, CONFIRM) and name == "panel":
         if sha(file) != frozen(folder, "inventory", trial=trial)["panel"]:
             raise ValueError("changed Q65c panel")
         return load(file)
-    if trial in (Q65B, Q65C) and name == "choices":
+    if trial in (Q65B, Q65C, CONFIRM) and name == "choices":
         if sha(file) != load(trial.root / "seal.json")["receipt"]:
             raise ValueError("changed private Q65 choices")
         return load(file)
-    if trial in (Q65B, Q65C) and name in ("captions", "menu", "picks"):
+    if trial in (Q65B, Q65C, CONFIRM) and name in ("captions", "menu", "picks"):
         receipt = "choices" if name == "picks" else "lists"
         if sha(file) != frozen(folder, receipt, guarded, trial=trial)[name]:
             raise ValueError("changed private Q65 " + name)
@@ -142,7 +144,7 @@ def propose(folder, weights, *, guarded=False, trial=DEFAULT):
         folder / "lists.json",
         {
             "source": digest(json.dumps(receipts, sort_keys=True))
-            if trial == Q65C
+            if trial in (Q65C, CONFIRM)
             else receipts,
             "observations": len(options),
             "codec": len(data),
@@ -166,11 +168,11 @@ def readers(weights, file, *, guarded=False, trial=DEFAULT):
     old = Router(weights)
     current = Reader(weights, file)
     additional = []
-    if trial in (Q65B, Q65C):
+    if trial in (Q65B, Q65C, CONFIRM):
         from q65b_reader import Reader as NewReader
 
         additional.extend([NewReader(weights, file)] * 2)
-    if trial == Q65C:
+    if trial in (Q65C, CONFIRM):
         from q65c_reader import Reader as Selective
 
         additional.extend([Selective(weights, file)] * 2)
@@ -202,7 +204,11 @@ def choose(folder, weights, *, guarded=False, trial=DEFAULT):
     model = folder / "q65.npz"
     if (
         list(keys) != captions
-        or (digest(json.dumps(receipts, sort_keys=True)) if trial == Q65C else receipts)
+        or (
+            digest(json.dumps(receipts, sort_keys=True))
+            if trial in (Q65C, CONFIRM)
+            else receipts
+        )
         != meta["source"]
         or sha(model) != sha(ROOT / "q65.npz")
         or meta["q64b"] != sha(weights / "q64b-sign.json")
@@ -254,7 +260,7 @@ def choose(folder, weights, *, guarded=False, trial=DEFAULT):
                     "fit": sha(trial.root / "fit.json"),
                     "code": sha(Path(__file__).with_name(trial.target + "_reader.py")),
                 }
-                if trial in (Q65B, Q65C)
+                if trial in (Q65B, Q65C, CONFIRM)
                 else {}
             ),
             **({"variant": "guarded"} if guarded else {}),
