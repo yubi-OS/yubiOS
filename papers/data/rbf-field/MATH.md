@@ -1,5 +1,7 @@
-# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q65b
+# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q65c
 If GitHub fails to render the math, **[open the equation PDF through Q64b](SSM-Tectonic-recheck.pdf)**.\
+[Q65c · Selective correction and commitment](#q65c) · [Dataflow](DATAFLOW.md#q65c) · [Replay](q65c/README.md)
+
 [Q65b · Sender preservation and conditional verb selection](#q65b) · [Dataflow](DATAFLOW.md#q65b) · [Replay](q65b/README.md)
 
 [Q65 · Signed fields and evidence requirements](#q65) · [Dataflow](DATAFLOW.md#q65) · [Replay](q65/README.md)
@@ -6225,3 +6227,183 @@ An evidence statement can withhold support for either polarity. For a transfer $
 ```
 
 The veto can only remove a proposal from the asserted list. It keeps the literal span, frame and polarity for review. On the independent 56 reports, correct assertions were unchanged at 21/24, while false emissions fell from 3/32 to 2/32. A monotone reduction in emissions does not guarantee a higher true-positive rate. A qualification can also follow the embedded proposition. This scope check supplies no verification of event identity.
+
+<a id="q65c"></a>
+
+## Q65c · Selective direction, verb preservation and commitment
+
+[Protocol](q65c/PLAN.md) · [Dataflow](DATAFLOW.md#q65c) · [Reproduction](q65c/README.md)
+
+### Estimate a role offset with two supplied captions
+
+Use the [frozen Q65 and Q65b fields](#q65b) on a unit observation and each of the two same-voice, opposite-sender captions at zero-based positions 0 and 5. The latter are generated keys. Neither is an observation of the reverse event. Select a regime once from the observation's six background scores. Their sum is a ridge output and need not be a probability. Write $`L`$ for a sum below 0.5, $`H`$ otherwise. For any of these three inputs let $`h`$ be Q56's voice-conditioned role vector, $`a`$ the direct Q65 role field, $`m`$ the mention field and $`o`$ the predicted order clipped to $`[-1,1]`$.
+
+```math
+\begin{aligned}
+d(z)&=a(z)+\tfrac12 o(z)m(z),\\
+R_L(z)&=\tfrac23(2h(z)+d(z)),\qquad R_H(z)=\tfrac12 h(z)+d(z),\\
+b_g&=\tfrac12\big(R_g(k_0)+R_g(k_5)\big),\\
+r_g(x)&=R_g(x)-\lambda_g b_g,\qquad
+(\lambda_L,\lambda_H)=(0.5,0.25).
+\end{aligned}
+```
+
+This is a limited implementation of Q51's common-offset idea. Swapping the two keys leaves their mean unchanged. For a fixed regime, participant coordinate system and identical key pair, the subtraction cancels in a difference of two observations. Across different menus or regimes, write the projected corrections as $`c_+,c_-`$. Then
+
+```math
+B'=B-\tfrac12(c_+ + c_-),\qquad
+S'=S-\tfrac12(c_+ - c_-).
+```
+
+Equal corrections preserve signed separation. Different corrections can reduce it or reverse it. The midpoint is a proxy for bias. No unbiasedness or general invariance follows from the symmetry.
+
+### Keep predicate, sign and role contributions separate
+
+Let $`t,u,v`$ denote target, background and Q65b specialist scores in verb coordinates. The four combinations were fixed on development data. They use the existing weights.
+
+```math
+\begin{aligned}
+V_{L,9}&=\tfrac12v+\tfrac14(t+u), & V_{L,29}&=v,\\
+V_{H,9}&=t, & V_{H,29}&=t+\tfrac12v,\\
+s&=(2s_{64b}+s_{65})/3,\\
+A_j&=x^\top k_j+0.1V_{\mathrm{verb}(j)}+0.2(2n_j-1)s,\\
+F_j&=A_j+0.0125\big(r_{\mathrm{actor}(j)}-r_{\mathrm{recipient}(j)}\big)+\delta_j .
+\end{aligned}
+```
+
+Here $`n_j=1`$ denotes a negated transfer. Keep the existing near-copy rule. Otherwise select the largest score, breaking ties by the earliest index. Only at nine, in regime $`H`$ and when Q56 selects option 5, add
+
+```math
+\delta_5=\max\{0,\max_j A_j-A_5-0.0125\}.
+```
+
+All other bonuses vanish. The adjusted non-role disadvantage of the sole reverse option is then at most one role gain. The direction field can still overturn that option. The narrow menu cannot generally fix the sender and polarity simultaneously.
+
+### Count harmful changes as well as net gain
+
+[Yan et al.](https://openaccess.thecvf.com/content/CVPR2021/html/Yan_Positive-Congruent_Training_Towards_Regression-Free_Model_Updates_CVPR_2021_paper.html) motivate counting regressions among previously correct cases. [Mozannar and Sontag](https://proceedings.mlr.press/v119/mozannar20b.html) motivate asking which decision maker has the smaller conditional error. For a matched field let $`R`$ count repairs, $`D`$ count losses, $`W`$ count changed field values and $`N`$ include every report.
+
+```math
+\Delta=\frac{R-D}{N}
+=\frac{W}{N}\frac{R-D}{W}\quad(W>0),\qquad
+G_\rho(z)=\Pr(R_i=1\mid z)-\rho\Pr(D_i=1\mid z).
+```
+
+The empirical change is zero if no values change. A wrong-to-wrong edit contributes to coverage but neither to repairs nor losses. For a given cost ratio and calibrated conditional probabilities one should switch where $`G_\rho>0`$. Q65c uses a deterministic score and evaluates this tradeoff retrospectively. It does not fit those probabilities or claim optimal deferral.
+
+### Separate polarity from scope
+
+[Saurí and Pustejovsky](https://aclanthology.org/J12-2002/) separate polarity from modality. [CommitmentBank](https://aclanthology.org/P19-1412/) tests commitment to embedded propositions. For a candidate event, distinguish support for its positive and negative forms. The logical target is
+
+```math
+(e^+,e^-)=(1,0)\mapsto +,\quad
+(0,1)\mapsto -,\quad
+(0,0)\mapsto \mathrm{unknown},\quad
+(1,1)\mapsto \mathrm{conflict}.
+```
+
+Failure to confirm a transfer does not establish its denial. The implemented reader approximates commitment with predicate windows, coordination, qualification and span checks. It keeps uncertainty and restricted denials out of the proposal set. It does not implement a general conflict solver. A committed candidate must also occur in its own menu. Empty-output safety is measured on both sides of that check, so a missing candidate cannot hide an assertion error.
+
+The paired unit is the dyad, including both polarities, directions, wordings and constructions. The [sign-flip test](https://doi.org/10.1016/j.neuroimage.2014.01.060) enumerates all sign patterns under a symmetric independent block null. With $`m>0`$ nonzero dyad differences even perfect alignment cannot give a two-sided tail below $`2^{1-m}`$. Five informative dyads therefore cannot pass 0.05. Bootstrap intervals reflect the sampled dyads. Shared templates and participants limit population inference. For zero errors over $`n`$ independent equal-risk cases the one-sided 95% upper bound would be $`1-0.05^{1/n}`$, obtained by solving $`(1-p)^n=0.05`$. The structured panels lack that independence, so a zero observed count is a regression check.
+
+### Registered measurements and costs
+
+[Recomputed paired tables](q65c/results.json) use exact complete frames. Each row compares 512 reports in one family. Entries for the last two columns are the lower endpoints in percentage points. The clean endpoint uses the 256 clean counterparts in that family.
+
+| Family | New width | Q56 control | Repairs | Losses | Gain, 95% interval in points | Direction lower | Clean lower |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| Request | 9 | Stock | 165 | 24 | 27.54 [20.70, 33.98] | 5.86 | −1.56 |
+| Agenda | 9 | Stock | 125 | 19 | 20.70 [16.60, 25.20] | 0.20 | 1.17 |
+| Request | 29 | Stock | 209 | 23 | 36.33 [28.52, 43.75] | 8.98 | −1.56 |
+| Agenda | 29 | Stock | 165 | 30 | 26.37 [21.48, 31.25] | 1.37 | 1.95 |
+| Request | 29 | Matched | 211 | 20 | 37.30 [29.49, 44.92] | 9.18 | −0.39 |
+| Agenda | 29 | Matched | 181 | 29 | 29.69 [24.22, 35.35] | 2.73 | 2.73 |
+| Request | 29 | Refit | 212 | 19 | 37.70 [30.86, 44.73] | 7.23 | 2.73 |
+| Agenda | 29 | Refit | 189 | 28 | 31.45 [25.78, 37.50] | 4.69 | 1.95 |
+
+Each two-sided tail was $`2/65{,}536`$. All eight comparisons met the superiority rule. The smallest clean lower endpoint, $`-1.5625`$ points, clears the $`-2`$ threshold. Pooling the two families for descriptive counts, the narrow reader repaired 290 Q56 errors and introduced 43. Clean corrections at that width repaired 18 and lost four. Preservation allows individual losses.
+
+| Change from frozen Q65c | Competitive exact /1,024 | Clean exact /512 | Competitive direction /1,024 | Competitive polarity /1,024 |
+| --- | ---: | ---: | ---: | ---: |
+| Full 9 | 626 | 498 | 870 | 947 |
+| Remove midpoint, 9 | 623 | 492 | 865 | 947 |
+| Remove reverse cap, 9 | 629 | 498 | 853 | 969 |
+| Restore Q65 verbs, 9 | 626 | 498 | 870 | 947 |
+| Full 29 | 700 | 501 | 903 | 977 |
+| Remove midpoint, 29 | 694 | 495 | 893 | 977 |
+| Restore Q65 verbs, 29 | 724 | 500 | 902 | 977 |
+
+The midpoint preserved six additional clean facts at each width. The cap exchanged 22 correct polarity readings for 17 additional correct directions in aggregate and cost three complete facts. The wide predicate mixture cost 24 competitive facts for one additional clean fact. The nine-option predicate change had no effect on these totals. The [removal tests](q65c/ablation.json) rerank identical menus after the choices are sealed. They do not change the trial winner.
+
+### Scope amendments and the joint decision
+
+For an original list of proposed mentions $`A`$, let $`V_i`$ be the new veto and $`M_i`$ indicate membership of the unchanged frame on its own span menu. Preserve order and unsupported slots when evaluating exact lists. The emitted count is
+
+```math
+N_{\mathrm{emit}}=\sum_{i\in A}(1-V_i)M_i
+\leq \sum_{i\in A}(1-V_i)\leq |A|.
+```
+
+An additional veto can remove a false assertion, but it can also discard a correct assertion. This inequality does not imply improvement in exact ordered reports. In the [first source amendment](q65c/scope-results.json), three repairs and two losses increased exact reports from 143 to 144 of 160. Two nonassertions still triggered emissions. The registered vector, preservation and delivery gates passed, but the source term was zero. Their conjunction therefore failed. A new validation of a source-only amendment has a different denominator and cannot change that decision.
+
+The second amendment checks the evidential predicate before its embedded transfer. “Have yet to prove” suspends commitment to the proof. The contrastive use of “yet” can start a new clause. A positive finding can introduce a negative event. The veto is monotone relative to the registered reader, with no monotonicity claim between amendments.
+
+On the [third panel](q65c/evidence-results.json) the second amendment had three repairs and five losses. Its change from the registered source reader was $`(3-5)/160=-0.0125`$. For a loss assigning cost $`c`$ to a false assertion and unit cost to missing a positive report, the change in loss is
+```math
+\Delta L_c=\frac{5-3c}{160}.
+```
+The amendment is preferable under that two-cost model exactly when $`c>5/3`$. The registered zero-false-assertion rule is a separate hard constraint. No cost ratio was selected to change a pass or failure.
+
+### Why more correct reports can still fail preservation
+
+Let $`d_i`$ count the additional complete facts for dyad $`i`$, with 16 clean observations per dyad. Write $`I_b`$ for one 16-dyad resample with replacement. The registered comparison uses
+
+```math
+\widehat\Delta=\frac{1}{256}\sum_{i=1}^{16}d_i,
+\qquad
+L=Q_{0.025}\left(\left\{\frac{1}{256}\sum_{i\in I_b}d_i\right\}_{b=1}^{20000}\right),
+\qquad L\ge -0.02.
+```
+
+The [joint trial](q65c/confirmation/results.json) had gains of 5/256 and 10/256 on clean agenda reports at 29 options relative to stock and matched Q56. Their lower bounds were −13/256 and −7/256, respectively. At nine options, the lower bound against stock was −5/256, narrowly meeting the condition. A positive total alone cannot bound the paired lower tail. These three comparisons share observations. The 12 readers supply correlated decisions.
+
+### A residual correction for the clean predicate field
+
+The [final protocol](q65c/final/PLAN.md) uses the 512 clean controlled examples from each of the two completed Q65c trials. They become training data for this step. For rows $`z=x-\mu_{65}`$ of $`Z`$, let $`Y`$ contain the six one-hot verbs and $`W_b`$ be the Q65b specialist. Fit an intercept without penalizing it. A subscript $`c`$ indicates column centering.
+
+```math
+\begin{aligned}
+E &= Y-Z W_b,\\
+A &= (Z_c^\top Z_c+0.1 I)^{-1}Z_c^\top E_c,\\
+a &= \bar E-\bar Z A,\\
+v'(z) &= zW_b+zA+a.
+\end{aligned}
+```
+
+The implementation solves the linear system. The penalty shrinks the new slope toward the previous specialist. For background mass below 0.5, replace $`v`$ by $`v'`$ in the two earlier formulas. This adds half the correction at nine and the full correction at 29 before applying the 0.1 predicate gain. Above or at the threshold, the selector returns the prior Q65c decision. The role and sign fields remain fixed. A changed winning candidate can still change either field in the delivered fact. [Weights](q65c/final/verbs.npz) · [Training receipts](q65c/final/calibration.json)
+
+### Three distinct preservation tests
+
+On the [calibrated trial](q65c/final/results.json), all clean lower bounds met the criterion. The competitive agenda direction comparison had 408/512 correct at nine versus stock's 404. It had 410/512 at 29 versus 404 at stock width and 402 at matched width. The respective lower bounds were $`-16/512,-21/512,-18/512`$. All were below $`-0.02`$. The refit comparison passed. No improvement in total exact count can cancel a failed directional comparison or a false assertion.
+
+For width $`w`$, let $`f`$ be the proposed frame, $`b_w`$ matched Q56, $`m`$ predicted competing mass, and $`C_w`$ the supplied menu. Let $`p`$ replace only the ordered participants in $`f`$ with those in $`b_w`$. The [post-trial diagnostic](q65c/final/constraints.json) is
+
+```math
+h_w=
+\begin{cases}
+f & m<1/2\ \text{or the senders agree},\\
+p & m\ge 1/2\ \text{and the senders differ and }p\in C_w,\\
+b_w & \text{otherwise}.
+\end{cases}
+```
+
+For these two-participant menus the sender fixes the direction. On high-competition routed observations this rule enforces equality with matched Q56 in direction. It gives no such guarantee against a different menu width or on the remaining observations. On the agenda data the matched differences became zero and the wide lower bound against stock became $`-5/512`$. At 29 options, reusing compatible fields recovered 14 more complete competitive facts than whole-frame fallback, while still losing 24 relative to the unguarded selector.
+
+Let $`U_i`$ denote correct withholding on an uncorroborated attribution and $`A_i`$ an exact ordered report on the matched confirmed case. Measure the pair directly.
+
+```math
+J=\frac{1}{n}\sum_i U_i A_i,\qquad
+\max(0,\bar U+\bar A-1)\le J\le\min(\bar U,\bar A).
+```
+
+For the 24 additional pairs, the original marginal counts were 14 and 10 and the veto counts were 20 and four. Both approaches got 24/48 individual decisions and $`J=0`$. A reader returning the same list in both contexts can never satisfy both targets. The model must represent which later evidence bears on which earlier event. These source-only controls do not test re-embedding. All reported uncertainty intervals are within-trial summaries. Adaptive changes between trials and reuse of grammatical templates preclude treating them as a single independent population test.

@@ -95,3 +95,11 @@ The controlled triplets share participants and targets within each block. Score 
 ## Private input integrity
 
 [Archive checksums](archives.json) cover each complete ZIP and its inner `SHA256SUMS` file. Compare `sha256sum` of the original ZIP or the extracted manifest against the corresponding public digest, then verify every entry from the extraction directory. Repacking a ZIP can change its outer digest. Neither archive hashes nor file equality establish that a sampled population represents unrestricted language.
+
+## Retrospective constraints
+
+The [diagnostic](final/constraints.json) tests a sender fallback, a menu-constrained replacement of just the two roles and a sentence-level veto on attributed reports. It is separate from the registered reader and has no deployment effect. Use the same final archive and the private `ssm-q65c-attribution.json` challenge. The challenge digest appears alongside the paired counts. The check verifies the original bound-source count before scoring the veto. Neither the reranking nor this challenge reruns passive delivery.
+
+```bash
+python -B "$t/q65c_constraints.py" "$last" "$challenge"
+```

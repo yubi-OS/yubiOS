@@ -2,6 +2,8 @@
 
 [Install and verify the SSM model weights](weights/README.md)
 
+[Q65c · Preservation and assertion scope](#q65c) · [Math](MATH.md#q65c) · [Replay](q65c/README.md)
+
 [Q65b · Preserving Q56’s sender](#q65b) · [Math](MATH.md#q65b) · [Replay](q65b/README.md)
 
 [Q65 · Beating Q56 on matched candidates](#q65) · [Math](MATH.md#q65) · [Replay](q65/README.md)
@@ -4310,3 +4312,112 @@ This [separate experiment](q65b/feedback-audit.json) removes cosine feedback and
 The exact fact was offered on 765/1,024 competitive reports at nine and 1,020 at 29. Four failed routing. The corresponding authored ceilings were 82/96 and 96/96. On the same 388 eligible competitive reports, adding feedback moved Q65b from 188 to 189 at nine and from 265 to 274 at 29. The aggregate hides opposite effects across families. Wide Q65b rose from 143 to 156 on request and fell from 122 to 118 on agenda.
 
 **Next decision.** Keep Q65 as the stronger research comparison at nine. Test a selective sender change against both unrestricted Q65 and the fixed-sender control. Measure the risk of changing a credible verb separately. Require evidence scope to account for qualifications following a proposition. Validate on new wording and participant pairs before changing the default.
+
+<a id="q65c"></a>
+
+## Q65c · Can selective correction beat Q56 while preserving clean facts and assertion scope?
+
+[Registered plan](q65c/PLAN.md) · [Selection rule](q65c/METHOD.md) · [Math](MATH.md#q65c) · [Fingerprints](q65c/fingerprints.json) · [Replay](q65c/README.md)
+
+**The registered reader passed accuracy, preservation and delivery. It failed assertion scope.** Three separately written nonassertions became facts in the proposal list. The [original decision](q65c/gates.json) stays fixed. The amendments below are separate tests. The last prospective trial beat Q56 on complete facts but missed direction and assertion requirements.
+
+### Inputs, recognition and delivery
+
+* **S0–S3.** Screen 1,960 reports against the available historical inventories. No exact report or target fact repeated. Twenty-four participant pairs reuse earlier payloads with a new target, eight use different pairs. Familiar names and six verbs limit the generalization claim. Cloudflare BGE-M3 CLS supplied the inputs. Lossless packing restored every text and float32 vector across 1,960 reports and 826 additional spans.
+* **S4–S8.** Keep lens and chart observations separate from selection. All 112 dyad banks passed the curve check. The maximum Walsh reconstruction error was $`3.33\times10^{-16}`$. The reader uses the original menu. It estimates a role offset from the two opposite-sender keys already present and varies the verb mixture with predicted competition. This requires no new weights or extra feedback calls.
+* **S9–S12.** Freeze 16,387 distinct candidate captions and 1,920 diagnostic keys. Nine candidates are the prefix of 29. The vector selector gets one observation and its keys. It has no access to the source text or opposite report. The source path applies scope rules first and requires membership in a separate menu per span. The [receipt](q65c/seal.json) covers all twelve choices per routed observation before the outcome join.
+* **S13–S15.** Compare live inference with the sealed choices on 1,640 single-event inputs including eight unsupported cases. Check source runtime on all 1,960 reports. Retain both event partitions in all 144 two-slot reports. Recheck the original 192 journals. Every output remains unverified. Passive sender readback and a second full decode of selected captions are distinct tests.
+
+### Complete facts on identical observations
+
+| Reader | Request /512 | Agenda /512 | Clean /512 | Authored singles /96 | Competitive after passive /1,024 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Q56 at 9 | 162 | 217 | 484 | 64 | 375 |
+| Q65 at 9 | 300 | 323 | 495 | 74 | 618 |
+| Q65b at 9 | 257 | 298 | 487 | 74 | 551 |
+| **Q65c at 9** | **303** | **323** | **498** | **75** | **621** |
+| Q56 at 29 | 157 | 200 | 474 | 62 | 354 |
+| Q56 refit at 29 | 155 | 191 | 467 | 59 | — |
+| Q64b at 29 | 232 | 141 | 469 | 67 | 372 |
+| Q65 at 29 | 346 | 365 | 497 | 75 | 706 |
+| Q65b at 29 | 346 | 365 | 491 | 75 | 706 |
+| **Q65c at 29** | **348** | **352** | **501** | **76** | **695** |
+
+All eight controlled comparisons against the registered Q56 controls passed separately. At nine the gains were 141 and 106. At 29 against matched Q56 they were 191 and 152. Every paired lower bound was positive. All clean and direction lower bounds cleared −2 percentage points. Authored counts are descriptive. On the eight changed pairs Q65c recovered 153/256 at nine and 173/256 at 29. The earlier Q65 reader recovered 156 and 166 respectively.
+
+**What helped.** At nine, Q65c repaired 85 competitive errors and broke 14 correct facts compared with Q65b. Against stock Q56 it repaired 18 clean errors and lost four. At 29 the new reader lost 11 competitive facts relative to Q65b. Restoring just Q65's verb formula after selection raised wide competitive recovery from 700 to 724 and reduced clean recovery from 501 to 500. This diagnostic did not enter the registered result. [Ablations](q65c/ablation.json) · [Transitions](q65c/mechanism.json)
+
+**What remains lossy.** The correct frame appeared on 796/1,024 nine-option menus and every wide menu. With 29 options, 162 errors involved only the verb and 96 only a sender reversal. A one-word edit outside the transfer changed 211/512 narrow selections and 150/512 wide selections at the frame level. A full second decode retained all 1,024 selected frames at each width, including 398 and 324 wrong ones. Passive readback lost five correct facts at each width. [Diagnostics](q65c/diagnostics.json) · [Delivery](q65c/delivery.json)
+
+### Source commitment
+
+| Exact ordered reports | Q64 | Q56 on Q65c spans | Q64b binding | Q65c binding | Q65c after passive |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Request /512 | 230 | 394 | 512 | 512 | 510 |
+| Agenda /512 | 250 | 350 | 512 | 384 | 378 |
+| Authored singles /96 | 34 | 85 | 93 | 89 | 89 |
+| Authored doubles /16 | 6 | 16 | 16 | 16 | 15 |
+| Authored nonassertions /48 | 39 | 45 | 33 | 45 | 45 |
+| Authored total /160 | 79 | 146 | 142 | 150 | 149 |
+
+The source branch rejected all 128 generated and 680 archived nonassertions. Three of 48 fresh authored cases survived both the direct and membership checks. They described hearsay, a remote contingency and proof that had yet to surface. Agreement with the candidate menu could not supply the missing commitment. The bare-vector path always supplied a frame on the 176 fresh nonassertions. Its accuracy gains do not license source-free assertion.
+
+All 128 competitive agenda misses share a recipient-first construction ending in an attribution to a clerk. The registered labels treat the transfer as settled. The reader treats the attribution as unverified. That convention costs 64 additional clean reports and confounds syntax with attribution in this comparison. Keep the original denominator and the safety behavior. The eight unsupported predicates yielded zero complete reconstructions and remain outside the authored 160. [Counts](q65c/results.json) · [Independent recount](q65c/recount.json)
+
+### Testing the source changes separately
+
+The [first amendment](q65c/COMMITMENT.md) rejects unsupported embedded clauses while preserving the source window. On the original examples it removed the three false assertions and raised the authored total to 153/160 without losing a correct positive. On the new 160 it recovered 144 versus 143 before the amendment, 142 for stock on identical surviving spans and 145 for Q64b. Three false assertions were repaired at the cost of two correct singles. Two false assertions remained. The 128 matched pairs were all correct at direct reading and binding. This discrepancy is why the paired controls alone cannot qualify a source reader. [Regression](q65c/scope-regression.json) · [Independent panel](q65c/scope-results.json)
+
+The [second amendment](q65c/EVIDENCE.md) checks the evidence predicate itself. A pending proof supplies no warrant for a transfer. “Yet” in “have yet to prove” stays inside that operator. An appearance with an explicit caveat does not supply a warrant either. Positive findings can introduce a transfer with either polarity. The original proposal and the unmodified frame on its own menu remain necessary. No new source fact can be proposed by this check alone. On replay of the second set it recovered all five unsupported assertions by withholding them, retained the original correct positive reports and scored 148/160. These are development results. [First panel recheck](q65c/evidence-regression.json) · [Second panel recheck](q65c/evidence-recheck.json)
+
+On the [third panel](q65c/evidence-results.json), the rule frozen before testing met **every source-only requirement**. It returned 89/96 correct singles, 15/16 exact doubles and zero false assertions on 48 nonassertions. The total was 152/160 versus 72 for Q64 and 150 each for Q64b and Q56 on the same surviving spans. All 152 held through passive readback. It rejected all 128 matched nonassertions while preserving 128/128 matched definite readings before and after binding. Passive readback preserved 125 of those 128.
+
+There is a cost. The original reader got 154/160 on this panel and wrongly asserted three nonassertions. The revised rule removed those three and lost five positive reports, including temporal and cleft uses of “that”. Thus success on assertion safety coexists with lower total accuracy against the original version. The vector and source tests address different questions. The following joint comparison tests both on one fresh panel.
+
+### Joint confirmation on 1,960 further reports
+
+The [joint trial](q65c/confirmation/PLAN.md) paired the unchanged vector selector with the second source amendment. Every screened text and target fact was new. Eight dyads were absent from the previous controlled panels. The other 24 reused participants. One of the 128 base targets required a count change to avoid repeating a fact. All objects were retained. The controlled clauses removed the clerk attribution. These are new combinations within the finite transfer vocabulary.
+
+SSM restored all 2,751 records, including 791 additional spans. It offered 16,007 distinct captions and kept 1,920 diagnostic keys separate. Three inputs had no route. [Fingerprints](q65c/confirmation/fingerprints.json) and the [choice receipt](q65c/confirmation/seal.json) precede the outcome comparisons.
+
+| Complete facts | Request /512 | Agenda /512 | Clean /512 | Singles /96 | Competitive after passive /1,024 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Q56 at 9 | 192 | 185 | 429 | 63 | 377 |
+| Q65 at 9 | 290 | 296 | 447 | 66 | 586 |
+| Q65c at 9 | 286 | 303 | 453 | 68 | 589 |
+| Q56 at 29 | 173 | 171 | 415 | 62 | 344 |
+| Q65 at 29 | 340 | 302 | 451 | 72 | 642 |
+| Q65c at 29 | 369 | 311 | 464 | 72 | 680 |
+
+The amended source path got all 1,024 controlled competitive reports right. It recovered 88/96 authored singles, 15/16 doubles and 48/48 nonassertions. All 151 exact authored reports survived passive readback, versus 145 before passive for Q56 on those spans, 150 for Q64b and 73 for Q64. No false proposal appeared on the 128 generated or 48 authored nonassertions, and none appeared on 952 historical controls. The eight unsupported singles yielded zero exact readings. Live source inference checked 1,960 reports and retained both identity possibilities on 143 two-slot outputs. Vector runtime covered all 1,637 routed single-event inputs.
+
+**All nine-option and source requirements passed. Two wide preservation bounds failed.** The wide scores on clean agenda reports rose to 210/256 from 205 at stock width and 200 at matched width. However, the differences clustered by dyad. Of 46 remaining misses, 26 had the wrong verb, all in the same dative construction with an intervening job title. An expanded menu can offer the correct fact while still favoring the wrong predicate. The [joint decision](q65c/confirmation/gates.json) remains negative. [Paired comparisons](q65c/confirmation/results.json) · [Recount](q65c/confirmation/recount.json) · [Changes](q65c/confirmation/mechanism.json) · [Delivery](q65c/confirmation/delivery.json)
+
+### Final trial with clean predicate calibration
+
+The [last test](q65c/final/PLAN.md) added a correction to the six existing predicate scores. The [training receipt](q65c/final/calibration.json) lists 1,024 clean controlled reports from the two previous Q65c runs. Neither authored text nor any of the final reports entered the fit. In this panel 24 dyads were retained and eight replaced. All 128 base targets changed verbs and kept their quantities and objects. The new inventory had no exact report or fact overlap in the archives screened. It tests familiar vocabulary, with different constructions and combinations.
+
+SSM carried 1,960 reports and 845 additional spans losslessly. There were 16,201 distinct candidate captions, 1,920 separate chart keys and three empty menus. All 115 curve checks completed, with maximum absolute Walsh error $`2.22\times10^{-16}`$. The [sealed choices](q65c/final/seal.json) cover 12 readers. The live inference interface reproduced the choices on 1,637 routed single-event inputs and the source workflow on 1,960 reports. All 142 two-slot outputs kept both identity partitions. The historical 192-journal comparison reproduced the reference ledger. [Input fingerprints](q65c/final/fingerprints.json) · [Recount](q65c/final/recount.json) · [Delivery](q65c/final/delivery.json)
+
+| Complete facts | Request /512 | Agenda /512 | Clean /512 | Singles /96 | Competitive after passive /1,024 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Q56 at 9 | 171 | 195 | 447 | 63 | 364 |
+| Q65 at 9 | 269 | 304 | 456 | 68 | 570 |
+| Calibrated at 9 | 271 | 304 | 469 | 69 | 572 |
+| Q56 at 29 | 174 | 169 | 445 | 62 | 341 |
+| Q65 at 29 | 276 | 294 | 468 | 67 | 565 |
+| Calibrated at 29 | 335 | 332 | 489 | 67 | 662 |
+
+**The selector beat Q56. The extra calibration had zero net effect on complete facts.** In a [matched replay without calibration](q65c/final/changes.json) no competitive fact changed. Across clean cases, one repair and one loss cancelled at 29. Each width repaired one authored single and lost another. At nine there was one additional polarity loss. The two competitive routes that failed to open remained in every denominator. A second full decode kept all 1,022 emitted competitive frames at each width, including 447 wrong frames at nine and 355 at 29. The separate passive check lost three and five complete facts respectively.
+
+The [registered tests](q65c/final/results.json) passed clean-report preservation at both widths. Three lower bounds for **direction under agenda competition** fell below the allowed −2 percentage points. This is a different failure from the previous joint trial. Both facts can be true because correcting a verb can improve exact accuracy without reliably preserving who did what.
+
+The source reader recovered all 1,024 controlled competitive lists and rejected all 128 generated and 1,128 historical nonassertions. On the independently written reports it recovered 84/96 singles, 14/16 doubles and 45/48 nonassertions. Its 143/160 exact reports survived passive readback. Q64 got 65, Q64b got 138 and Q56 on the same spans got 140. The three false assertions occurred before and after menu membership. They came from an unreliable speaker, a traveller's account and an informant's belief. The eight unsupported predicates gave zero exact results. Both bare-vector selectors proposed frames on all 176 fresh nonassertions. Their outputs are unverified.
+
+### Sender and attribution controls
+
+The [post-trial controls](q65c/final/constraints.json) use the same final menus. Locking the sender to matched Q56 when estimated competition is high resolved the three directional interval misses. Falling back to the entire Q56 choice on disagreement reduced competitive complete facts to 560 at nine and 629 at 29. Projecting the selected verb and polarity onto the protected sender **only when that candidate exists** retained 560 and 643. It still left 66/96 authored singles at 29 against the required 67 for Q65. This is a diagnostic rerank. It does not replace the sealed delivery experiment.
+
+A same-sentence attribution veto removed all three observed false assertions and preserved the 98 correct authored positive lists, for 146/160 retrospectively. A separate source-only challenge held each attributed transfer fixed and varied the narrator's later evidence. The veto improved correct withholding from 14 to 20 of 24, while correct recovery with confirmation fell from 10 to four. Neither reader got both sides of **any** of the 24 pairs right. This challenge tests the source proposals before membership. Blocking more attribution words cannot recover the missing link between the proposition, speaker and subsequent evidence.
+
+**Decision.** Keep Q56 as the default. The [calibrated run](q65c/final/gates.json) passed accuracy and delivery but failed preservation and source scope. Retain the explicit experimental modes and hold Q66. The next Q65 test should bind a warrant to the particular proposition it confirms or disputes and require both members of matched attribution pairs. Preserve the selected verb when correcting a sender and test the full return path under the same registered bounds. No result here licenses promoting an unverified vector output to a premise.
