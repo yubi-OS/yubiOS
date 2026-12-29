@@ -73,3 +73,50 @@ def test_extra_coverage_accounting():
         assert n["recovered_missing"] <= s["q65"]["offered"] - s["nine"]["offered"]
         assert s["q65"]["offered"] == s["q56"]["offered"]
         assert s["stock"]["offered"] == s["nine"]["offered"]
+
+
+def test_replica_material_is_distinct_and_sender_is_fixed():
+    from q55_freeze import digest
+    from q55b_generate import parse
+    from q65_panel import FAMILIES, signature
+    from q65_replica import SIZES
+    from q65_run import archive
+
+    def read(name):
+        return load(archive(name + ".json", guarded=True))
+
+    data = read("panel")
+    primary = load(ROOT / "panel.json")
+    assert len(data) == sum(SIZES.values()) == 1880
+    assert not {r["text"] for r in data}.intersection(r["text"] for r in primary)
+    old = {signature(f) for r in primary for f in r["facts"]}
+    assert not old.intersection(
+        signature(r["facts"][0]) for r in data if r["type"] in FAMILIES
+    )
+    assert read("choices")["variant"] == "guarded"
+    menus, picks, captions = (read(n) for n in ("menu", "picks", "captions"))
+    assert menus.keys() == picks.keys()
+    assert {digest(r["text"]) for r in data} <= menus.keys()
+    for k, m in menus.items():
+        if not m:
+            assert not picks[k]
+            continue
+        x, y = (parse(captions[m[picks[k][ARMS.index(a)]]]) for a in ("stock", "nine"))
+        assert x["actor"] == y["actor"] and x["recipient"] == y["recipient"]
+
+
+def test_replica_coverage_and_delivery():
+    from q65_run import archive
+
+    def read(name):
+        return load(archive(name + ".json", guarded=True))
+
+    r = read("results")
+    d = read("delivery")
+    assert gates(r, d, guarded=True) == read("gates")
+    assert r["guard_regression"]["n"] == 304
+    assert r["counts"]["authored"]["source"]["bound"]["n"] == 80
+    assert r["counts"]["unseen_facts"]["source"]["bound"]["n"] == 38
+    assert read("lists")["codec"] == 1880 + read("design")["spans"]
+    with pytest.raises(ValueError, match="delivery"):
+        gates(r, d)
