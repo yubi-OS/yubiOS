@@ -30,12 +30,21 @@ PAIR = ("uncertain", "asserted")
 TRIPLE = (*PAIR, "unrelated")
 
 
-def _read(rows, conditions):
+def readers(confirmation=False):
+    """Freeze the original Q65d reader as an extra control on confirmation."""
+    if not confirmation:
+        return READERS
+    import q65d_complement
+
+    return {"q65c": q65c_evidence, "original": q65d_source, "q65d": q65d_complement}
+
+
+def _read(rows, conditions, *, confirmation=False):
     reports = [r[key] for r in rows for key in conditions]
     if len(reports) != len(set(reports)):
         raise ValueError("duplicate attribution report")
     bank = {}
-    for name, reader in READERS.items():
+    for name, reader in readers(confirmation).items():
         model = reader.fit()
         out = bank[name] = {}
         for text in sorted(reports, key=digest):
@@ -55,9 +64,11 @@ def _sources(bank):
     )
 
 
-def prepare(folder):
+def prepare(folder, *, confirmation=False):
     folder = Path(folder)
-    texts = _sources(_read(load(folder / "warrants.json"), TRIPLE))
+    texts = _sources(
+        _read(load(folder / "warrants.json"), TRIPLE, confirmation=confirmation)
+    )
     batches(folder, "wspan", texts)
     return len(texts)
 
@@ -87,9 +98,9 @@ def _bind(folder, weights, bank):
     return bound, sorted(needed, key=digest), manifest
 
 
-def feedback(folder, weights):
+def feedback(folder, weights, *, confirmation=False):
     folder = Path(folder)
-    bank = _read(load(folder / "warrants.json"), TRIPLE)
+    bank = _read(load(folder / "warrants.json"), TRIPLE, confirmation=confirmation)
     _, texts, _ = _bind(folder, weights, bank)
     batches(folder, "wreturn", texts)
     return len(texts)
@@ -141,14 +152,19 @@ def _split(rows, predictions, conditions):
     }
 
 
-def gates(tables):
+def gates(tables, *, confirmation=False):
     checks = {}
+    baselines = ("q65c", "original") if confirmation else ("q65c",)
+    if set(tables) != {"q65d", *baselines}:
+        raise ValueError("wrong evidence comparison readers")
     for stage in ("direct", "bound"):
         proposed = tables["q65d"][stage]["all"]
-        prior = tables["q65c"][stage]["all"]
-        if proposed["n"] != 48 or prior["n"] != 48:
+        prior = [tables[key][stage]["all"] for key in baselines]
+        if any(t["n"] != 48 for t in [proposed, *prior]):
             raise ValueError("wrong number of matched triplets")
-        checks[stage + "_gain"] = proposed["complete"] > prior["complete"]
+        checks[stage + "_gain"] = proposed["complete"] > max(
+            t["complete"] for t in prior
+        )
         for key in ("uncertain", "unrelated"):
             checks[stage + "_" + key] = proposed[key]["false_alarm"] == 0
     return checks
@@ -158,7 +174,7 @@ def _fingerprint(manifest):
     return digest(json.dumps(manifest, sort_keys=True))
 
 
-def run(folder, weights):
+def run(folder, weights, *, confirmation=False):
     folder = Path(folder)
     rows = load(folder / "warrants.json")
     development = load(folder / "attribution.json")
@@ -166,7 +182,7 @@ def run(folder, weights):
         (r["fact"]["verb"], r["fact"]["negative"]) for r in rows
     ) != Counter({(v, s): 4 for v in PAST for s in (False, True)}):
         raise ValueError("wrong evidence inventory")
-    bank = _read(rows, TRIPLE)
+    bank = _read(rows, TRIPLE, confirmation=confirmation)
     bound, texts, span_log = _bind(folder, weights, bank)
     vectors, return_log = _checked(folder, "wreturn", texts)
     cache = Frozen(vectors)
@@ -177,10 +193,10 @@ def run(folder, weights):
             "bound": _split(rows, bound[name], TRIPLE),
             "passive": _split(rows, _receive(bound[name], cache), TRIPLE),
         }
-    checks = gates(fresh)
+    checks = gates(fresh, confirmation=confirmation)
     historical = {
         name: _split(development, _direct(records), PAIR)
-        for name, records in _read(development, PAIR).items()
+        for name, records in _read(development, PAIR, confirmation=confirmation).items()
     }
     report = {
         "fresh": fresh,

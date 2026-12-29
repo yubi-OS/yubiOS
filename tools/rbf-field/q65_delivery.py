@@ -18,7 +18,18 @@ from q64_ledger import benchmark
 from q64_panel import ROOT as PRIOR
 from q65_events import decode
 from q65_panel import FAMILIES
-from q65_run import CONFIRM, DEFAULT, FINAL, Q65B, Q65C, Q65D, frozen, inputs, readers
+from q65_run import (
+    CONFIRM,
+    D_CONFIRM,
+    DEFAULT,
+    FINAL,
+    Q65B,
+    Q65C,
+    Q65D,
+    frozen,
+    inputs,
+    readers,
+)
 from q65_score import groups, prediction, record
 
 
@@ -29,7 +40,7 @@ def orient(f, actor):
 
 
 def journal_result(ledger, trial):
-    if trial in (Q65C, CONFIRM, FINAL, Q65D):
+    if trial in (Q65C, CONFIRM, FINAL, Q65D, D_CONFIRM):
         # The numerical run checks the exact historical ledger before publication.
         return {key: value for key, value in ledger.items() if key != "row_sha256"}
     return ledger
@@ -54,7 +65,11 @@ def deliver(folder, weights, *, guarded=False, trial=DEFAULT):
     generator = Generator(weights)
     gen = AllVerbs(generator)
     models = readers(weights, folder / "q65.npz", guarded=guarded, trial=trial)
-    if trial == Q65D:
+    if trial == D_CONFIRM:
+        import q65d_complement
+
+        fitted = q65d_complement.fit()
+    elif trial == Q65D:
         import q65d_source
 
         fitted = q65d_source.fit()
@@ -98,6 +113,7 @@ def deliver(folder, weights, *, guarded=False, trial=DEFAULT):
             q65c=trial == Q65C,
             evidence_scope=trial in (CONFIRM, FINAL),
             q65d=trial == Q65D,
+            complement=trial == D_CONFIRM,
         )
         if (
             result["scope"] != trace[k]["trace"]
@@ -204,7 +220,7 @@ def deliver(folder, weights, *, guarded=False, trial=DEFAULT):
             ),
         ),
         "extra": {"batches": len(hashes), "rows": len(extra)}
-        if trial in (Q65B, Q65C, CONFIRM, FINAL, Q65D)
+        if trial in (Q65B, Q65C, CONFIRM, FINAL, Q65D, D_CONFIRM)
         else hashes,
         "journal_regression": journal_result(ledger, trial),
         "passive": gates,

@@ -93,7 +93,10 @@ def test_each_gate_is_necessary():
         ev.gates(results)
 
 
-def test_binding_only_uses_own_span_and_reader_has_no_partners(tmp_path, monkeypatch):
+@pytest.mark.parametrize("confirmation", [False, True])
+def test_binding_only_uses_own_span_and_reader_has_no_partners(
+    tmp_path, monkeypatch, confirmation
+):
     rows = [
         _row(i, verb, neg)
         for i, (verb, neg) in enumerate(
@@ -111,7 +114,14 @@ def test_binding_only_uses_own_span_and_reader_has_no_partners(tmp_path, monkeyp
         "q65c": SimpleNamespace(fit=object, infer=lambda model, text: []),
         "q65d": SimpleNamespace(fit=object, infer=infer),
     }
-    monkeypatch.setattr(ev, "READERS", readers)
+    if confirmation:
+        readers["original"] = readers["q65c"]
+
+    def fake_readers(selected):
+        assert selected is confirmation
+        return readers
+
+    monkeypatch.setattr(ev, "readers", fake_readers)
     monkeypatch.setattr(ev, "Generator", lambda weights: None)
     monkeypatch.setattr(ev, "AllVerbs", lambda gen: None)
     calls = []
@@ -125,17 +135,20 @@ def test_binding_only_uses_own_span_and_reader_has_no_partners(tmp_path, monkeyp
     monkeypatch.setattr(ev, "readback", lambda f, cache: {"actor": f["recipient"]})
     ev.save(tmp_path / "attribution.json", rows[:24])
     ev.save(tmp_path / "warrants.json", [{k: r[k] for k in ev.TRIPLE} for r in rows])
-    assert ev.prepare(tmp_path) == 48
+    assert ev.prepare(tmp_path, confirmation=confirmation) == 48
     texts = ev.load(tmp_path / "wspan0.json")
     position = {ev.carrier(t, 0, len(t)): i + 1 for i, t in enumerate(by_text)}
     x = np.zeros((48, 1024), dtype="<f4")
     x[:, 0] = [position[t] for t in texts]
     x.tofile(tmp_path / "wspan0.f32")
-    count = ev.feedback(tmp_path, None)
+    count = ev.feedback(tmp_path, None, confirmation=confirmation)
     assert count == len(ev.load(tmp_path / "wreturn0.json")) > 0
     np.ones((count, 1024), dtype="<f4").tofile(tmp_path / "wreturn0.f32")
     ev.save(tmp_path / "warrants.json", rows)
-    report = ev.run(tmp_path, None)
+    report = ev.run(tmp_path, None, confirmation=confirmation)
+    assert (
+        report["fresh"].keys() == report["development_direct"].keys() == readers.keys()
+    )
     assert report["passed"]
     assert report["fresh"]["q65d"]["direct"]["all"]["complete"] == 48
     assert report["fresh"]["q65d"]["bound"]["all"]["complete"] == 47
@@ -160,3 +173,28 @@ def test_invalid_span_and_duplicate_reports(monkeypatch):
         ev._read([row], ev.TRIPLE)
     with pytest.raises(ValueError, match="duplicate"):
         ev._read([row, row], ev.TRIPLE)
+
+
+def test_confirmation_preserves_original_source_as_a_separate_control():
+    selected = ev.readers(True)
+    assert selected["q65c"] is ev.READERS["q65c"]
+    assert selected["original"] is ev.READERS["q65d"]
+    assert selected["q65d"].__name__ == "q65d_complement"
+    assert set(ev.readers()) == {"q65c", "q65d"}
+
+
+@pytest.mark.parametrize("baseline", ["q65c", "original"])
+@pytest.mark.parametrize("stage", ["direct", "bound"])
+def test_confirmation_requires_strict_gains_over_each_reader(baseline, stage):
+    results = {
+        s: {step: {"all": _table()} for step in ("direct", "bound")}
+        for s in ("q65c", "original", "q65d")
+    }
+    for step in ("direct", "bound"):
+        results["q65d"][step]["all"]["complete"] = 1
+    assert all(ev.gates(results, confirmation=True).values())
+    results[baseline][stage]["all"]["complete"] = 1
+    assert not ev.gates(results, confirmation=True)[stage + "_gain"]
+    del results[baseline]
+    with pytest.raises(ValueError, match="comparison readers"):
+        ev.gates(results, confirmation=True)

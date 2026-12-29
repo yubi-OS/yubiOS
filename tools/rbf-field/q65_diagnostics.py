@@ -5,7 +5,7 @@ from collections import Counter, defaultdict
 from q53_data import save
 from q55_freeze import digest
 from q65_panel import FAMILIES
-from q65_run import CONFIRM, DEFAULT, FINAL, Q65B, Q65C, Q65D
+from q65_run import CONFIRM, D_CONFIRM, DEFAULT, FINAL, Q65B, Q65C, Q65D
 from q65_score import prediction, record, whole
 
 
@@ -92,7 +92,7 @@ def diagnostics(folder, *, guarded=False, trial=DEFAULT):
             continue
         bound = prediction(r, bank, "bound")
         direct = prediction(r, bank, "direct")
-        if trial in (Q65B, Q65C, CONFIRM, FINAL, Q65D):
+        if trial in (Q65B, Q65C, CONFIRM, FINAL, Q65D, D_CONFIRM):
             by_type[r["type"]].update(
                 n=1,
                 direct_error=int(direct != r["facts"]),
@@ -107,7 +107,7 @@ def diagnostics(folder, *, guarded=False, trial=DEFAULT):
         "cells": cells,
         "expansion": joint,
         "source_failures": by_type
-        if trial in (Q65B, Q65C, CONFIRM, FINAL, Q65D)
+        if trial in (Q65B, Q65C, CONFIRM, FINAL, Q65D, D_CONFIRM)
         else failed,
     }
     save(folder / "diagnostics.json", result)

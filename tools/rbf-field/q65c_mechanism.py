@@ -4,7 +4,7 @@ from pathlib import Path
 
 import q65_score
 from q53_data import save
-from q65_run import Q65C, Q65D
+from q65_run import D_CONFIRM, Q65C, Q65D
 
 READERS = {
     "nine": ("q65b_nine", "q65_nine", "stock"),
@@ -70,7 +70,7 @@ def _whole(rows, bank, *, trial=Q65C):
         (key,) = row["branches"]["whole"]
         pairs.append((_values(fact), bank[key]["frames"]))
     result = {"n": len(pairs), "missing": sum(not frames for _, frames in pairs)}
-    comparisons = D_READERS if trial == Q65D else READERS
+    comparisons = D_READERS if trial in (Q65D, D_CONFIRM) else READERS
     for after, readers in comparisons.items():
         result[after] = {before: _compare(pairs, before, after) for before in readers}
     return result

@@ -11,7 +11,7 @@ import q65c_mechanism as mechanism
 import q65c_replay
 import q65d_evidence_test as evidence
 import q65d_fit
-import q65d_panel as panel
+import q65d_panel
 import ssm_weights
 import torch
 from q53_data import load, save, sha
@@ -27,13 +27,24 @@ TRIAL = q65_run.Q65D
 ROOT = TRIAL.root
 
 
-def fingerprints(kit=None):
-    return q65c_replay.fingerprints(kit, root=ROOT)
+def _panel(trial):
+    if trial == TRIAL:
+        return q65d_panel
+    if trial == q65_run.D_CONFIRM:
+        import q65d_confirm_panel
+
+        return q65d_confirm_panel
+    raise ValueError("unknown Q65d trial")
 
 
-def checkpoints(kit=None):
+def fingerprints(kit=None, trial=TRIAL):
+    return q65c_replay.fingerprints(kit, root=trial.root)
+
+
+def checkpoints(kit=None, trial=TRIAL):
     """Link the trained correction to the three earlier panels, never this one."""
-    fingerprints(kit)
+    fingerprints(kit, trial)
+    source = "q65d_source.py" if trial == TRIAL else "q65d_complement.py"
     training = load(ROOT / "training.json")
     base = load(q65_run.DEFAULT.root / "fit.json")
     prior = load(q65_run.Q65B.root / "fit.json")
@@ -60,7 +71,7 @@ def checkpoints(kit=None):
         or training["rows"] != 4608
         or training["trainer"] != sha(q65d_fit.__file__)
         or training["model"] != sha(ROOT / "pair.npz")
-        or sha(here / "q65d_source.py") != load(ROOT / "design.json")["source_code"]
+        or sha(here / source) != load(trial.root / "design.json")["source_code"]
     ):
         raise ValueError("Q65d checkpoint drift")
 
@@ -93,13 +104,13 @@ def _check_split(split, conditions, size):
             raise ValueError("evidence polarity totals disagree")
 
 
-def check_warrants(report, archive):
+def check_warrants(report, archive, *, confirmation=False):
     """Audit the separate evidence gate. Passive readback remains diagnostic."""
     for k in ("warrants", "attribution"):
         if archive[k + ".json"] != report["inputs"][k]:
             raise ValueError("evidence input mismatch")
     fresh = report["fresh"]
-    for reader in evidence.READERS:
+    for reader in evidence.readers(confirmation):
         _check_split(report["development_direct"][reader], evidence.PAIR, 24)
         stages = fresh[reader]
         for stage in ("direct", "bound", "passive"):
@@ -122,13 +133,13 @@ def check_warrants(report, archive):
                     )
                 ):
                     raise ValueError("inconsistent evidence transport")
-    checks = evidence.gates(fresh)
+    checks = evidence.gates(fresh, confirmation=confirmation)
     if checks != report["checks"] or report["passed"] is not all(checks.values()):
         raise ValueError("warrants decision drift")
 
 
-def gates(result, delivery, report):
-    decisions = main_gates(result, delivery, trial=TRIAL)
+def gates(result, delivery, report, trial=TRIAL):
+    decisions = main_gates(result, delivery, trial=trial)
     decisions["warrants"] = report["passed"]
     decisions["joint"] = decisions["joint"] and decisions["warrants"]
     return decisions
@@ -208,9 +219,10 @@ def check_recount(result, audit):
                     raise ValueError("paired total drift")
 
 
-def check_decisions(result):
+def check_decisions(result, trial=TRIAL):
     """Apply the unchanged Q65c rules with Q65d in the challenger slot."""
-    if result["guard_regression"]["n"] != 1128 + 128 + 48:
+    expected = 1304 if trial == TRIAL else 1480
+    if result["guard_regression"]["n"] != expected:
         raise ValueError("incomplete historical controls")
     # Only the wide challenger changes name. Keep all baselines, including
     # stock, matched Q56, refit Q56, Q64b and Q65, in their original slots.
@@ -227,16 +239,17 @@ def check_decisions(result):
     q65c_replay.check_decisions(dict(result, counts=counts, preservation=floors))
 
 
-def aggregate():
+def aggregate(trial=TRIAL):
     """Verify the public arithmetic without implying access to the observations."""
-    checkpoints()
-    inventory = load(ROOT / "inventory.json")
-    menus = load(ROOT / "lists.json")
-    seal = load(ROOT / "seal.json")
-    delivery = load(ROOT / "delivery.json")
-    size = sum(panel.SIZES.values()) + load(ROOT / "design.json")["spans"]
+    panel = _panel(trial)
+    checkpoints(trial=trial)
+    inventory = load(trial.root / "inventory.json")
+    menus = load(trial.root / "lists.json")
+    seal = load(trial.root / "seal.json")
+    delivery = load(trial.root / "delivery.json")
+    size = sum(panel.SIZES.values()) + load(trial.root / "design.json")["spans"]
     if (
-        list(TRIAL.arms) != seal["arms"]
+        list(trial.arms) != seal["arms"]
         or inventory["counts"] != panel.SIZES
         or any(inventory["overlap"].values())
         or size != menus["observations"]
@@ -244,38 +257,41 @@ def aggregate():
         or seal["extra"] != delivery["extra"]["rows"]
     ):
         raise ValueError("inventory or seal drift")
-    result = load(ROOT / "results.json")
+    result = load(trial.root / "results.json")
     comparisons = verify_paired(result["paired"])
-    check_recount(result, load(ROOT / "recount.json"))
-    transitions(load(ROOT / "mechanism.json"), result)
-    check_decisions(result)
-    report = load(ROOT / "warrants-results.json")
-    check_warrants(report, inventory["archive"])
-    decisions = gates(result, delivery, report)
-    if not comparisons or decisions != load(ROOT / "gates.json"):
+    check_recount(result, load(trial.root / "recount.json"))
+    transitions(load(trial.root / "mechanism.json"), result)
+    check_decisions(result, trial)
+    report = load(trial.root / "warrants-results.json")
+    check_warrants(report, inventory["archive"], confirmation=trial != TRIAL)
+    decisions = gates(result, delivery, report, trial)
+    if not comparisons or decisions != load(trial.root / "gates.json"):
         raise ValueError("joint decision drift")
     return {"paired": comparisons, "numerical": False, "gates": decisions}
 
 
-def check(folder, *names):
+def check(folder, *names, trial=TRIAL):
     for name in names:
-        if sha(folder / name) != sha(ROOT / name):
+        if sha(folder / name) != sha(trial.root / name):
             raise ValueError("Q65d replay drift in " + name)
 
 
-def run(folder, kit):
+def run(folder, kit, trial=TRIAL):
     """Regenerate menus and choices. Never read archived decisions as inputs."""
-    checkpoints(kit)
+    panel = _panel(trial)
+    confirmation = trial != TRIAL
+    checkpoints(kit, trial)
     for name in ("blind.json", *panel.ARCHIVES):
         shutil.copyfile(kit / name, folder / name)
     panel.inventory(folder)
     panel.prepare(folder)
-    check(folder, "inventory.json", "design.json")
+    check(folder, "inventory.json", "design.json", trial=trial)
     weights = folder / "weights"
     ssm_weights.install(weights, replay=True)
     fit = load(kit / "fit.json")
+    selector = "q65d_confirm_reader.py" if confirmation else "q65d_reader.py"
     if (
-        sha(Path(__file__).with_name("q65d_reader.py")) != fit["reader"]
+        sha(Path(__file__).with_name(selector)) != fit["reader"]
         or sha(weights / "direction.npz") != fit["q56"]
         or sha(weights / "q64b-sign.json") != fit["polarity"]
     ):
@@ -283,18 +299,18 @@ def run(folder, kit):
     shutil.copyfile(q65_run.DEFAULT.root / "q65.npz", folder / "q65.npz")
     for tag in ("source", "span"):
         restore(folder, kit, tag)
-    q65_run.propose(folder, weights, trial=TRIAL)
+    q65_run.propose(folder, weights, trial=trial)
     (folder / "frozen").mkdir()
     shutil.copyfile(kit / "lists.json", folder / "frozen/lists.json")
-    q65_run.frozen(folder, "lists", trial=TRIAL)
+    q65_run.frozen(folder, "lists", trial=trial)
     restore(folder, kit, "keys")
-    q65_run.choose(folder, weights, trial=TRIAL)
-    q65_run.frozen(folder, "choices", trial=TRIAL)
+    q65_run.choose(folder, weights, trial=trial)
+    q65_run.frozen(folder, "choices", trial=trial)
     restore(folder, kit, "extra")
-    delivery = deliver(folder, weights, trial=TRIAL)
-    result = score(folder, trial=TRIAL)
-    diagnostics(folder, trial=TRIAL)
-    mechanism.run(folder, trial=TRIAL)
+    delivery = deliver(folder, weights, trial=trial)
+    result = score(folder, trial=trial)
+    diagnostics(folder, trial=trial)
+    mechanism.run(folder, trial=trial)
     check(
         folder,
         "delivery.json",
@@ -302,15 +318,16 @@ def run(folder, kit):
         "recount.json",
         "diagnostics.json",
         "mechanism.json",
+        trial=trial,
     )
-    evidence.prepare(folder)
+    evidence.prepare(folder, confirmation=confirmation)
     restore(folder, kit, "wspan")
-    evidence.feedback(folder, weights)
+    evidence.feedback(folder, weights, confirmation=confirmation)
     restore(folder, kit, "wreturn")
-    report = evidence.run(folder, weights)
-    save(folder / "gates.json", gates(result, delivery, report))
-    check(folder, "warrants-results.json", "gates.json")
-    return {**aggregate(), "numerical": True}
+    report = evidence.run(folder, weights, confirmation=confirmation)
+    save(folder / "gates.json", gates(result, delivery, report, trial))
+    check(folder, "warrants-results.json", "gates.json", trial=trial)
+    return {**aggregate(trial), "numerical": True}
 
 
 if __name__ == "__main__":
@@ -319,12 +336,18 @@ if __name__ == "__main__":
     parser.add_argument(
         "--fingerprints", action="store_true", help="Verify hashes only"
     )
+    parser.add_argument(
+        "--confirmation",
+        action="store_true",
+        help="Check the fresh three-reader qualification trial",
+    )
     args = parser.parse_args()
+    selected = q65_run.D_CONFIRM if args.confirmation else TRIAL
     torch.set_num_threads(1)
     if args.fingerprints:
-        print(json.dumps(fingerprints(args.private)))
+        print(json.dumps(fingerprints(args.private, selected)))
     elif args.private:
         with TemporaryDirectory() as tmp:
-            print(json.dumps(run(Path(tmp), args.private)))
+            print(json.dumps(run(Path(tmp), args.private, selected)))
     else:
-        print(json.dumps(aggregate()))
+        print(json.dumps(aggregate(selected)))

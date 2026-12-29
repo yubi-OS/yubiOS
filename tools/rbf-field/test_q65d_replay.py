@@ -80,22 +80,24 @@ def test_joint_requires_both(main, warrants, monkeypatch):
     assert result == {"warrants": warrants, "joint": main and warrants}
 
 
-def test_unchanged_floors():
+@pytest.mark.parametrize("confirmation", [False, True])
+def test_unchanged_floors(confirmation):
     # Apply the identical rule to a copy of the historical Q65c public tables.
     result = load(replay.q65_run.FINAL.root / "results.json")
-    result["guard_regression"]["n"] += 176
+    trial = replay.q65_run.D_CONFIRM if confirmation else replay.TRIAL
+    result["guard_regression"]["n"] += 352 if confirmation else 176
     for row in result["counts"].values():
         row["whole"]["q65d"] = row["whole"].pop("q65c")
     result["preservation"] = {
         k.replace("q65c_", "q65d_"): v for k, v in result["preservation"].items()
     }
     before = deepcopy(result)
-    replay.check_decisions(result)
+    replay.check_decisions(result, trial)
     assert result == before
     key = "q65d_clean_vs_q65"
     result["preservation"][key] = not result["preservation"][key]
     with pytest.raises(ValueError, match="preservation"):
-        replay.check_decisions(result)
+        replay.check_decisions(result, trial)
 
 
 def test_paired_recount():
@@ -116,3 +118,24 @@ def test_paired_recount():
     recounted["after"] += 1
     with pytest.raises(ValueError, match="paired recount"):
         replay.check_recount(result, audit)
+
+
+def test_confirmation_warrant_recount(report):
+    for key in ("fresh", "development_direct"):
+        report[key]["original"] = deepcopy(report[key]["q65c"])
+    replay.check_warrants(report, ARCHIVE, confirmation=True)
+    report["fresh"]["original"] = deepcopy(report["fresh"]["q65d"])
+    with pytest.raises(ValueError, match="decision drift"):
+        replay.check_warrants(report, ARCHIVE, confirmation=True)
+
+
+def test_confirmation_uses_fresh_root_and_larger_archive():
+    trial = replay.q65_run.D_CONFIRM
+    primary = replay._panel(replay.TRIAL)
+    confirmation = replay._panel(trial)
+    assert confirmation.ROOT == trial.root == primary.ROOT / "confirmation"
+    assert set(primary.ARCHIVES) < set(confirmation.ARCHIVES)
+    assert trial.target == replay.TRIAL.target
+    assert trial.arms == replay.TRIAL.arms
+    with pytest.raises(ValueError, match="historical controls"):
+        replay.check_decisions({"guard_regression": {"n": 1304}}, trial)
