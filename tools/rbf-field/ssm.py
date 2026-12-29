@@ -48,6 +48,7 @@ Use events --q64 for assertion spans, separate roles and passive readback.
 Use --selector q64b for single-vector polarity or events --q64b for source binding.
 Use --selector q65 for 29 options or q65-nine for the original nine.
 Use --selector q65c or q65c-nine for selective field updates.
+Use events --q65c-evidence for the subsequent evidential scope check.
 Use events --q65c-commitment for the additional source veto.
 Use events --q65c to check commitment in the source before span binding.
 Use --selector q65b for the low-competition verb specialist on 29 options
@@ -436,6 +437,11 @@ def main(argv=None):
     )
     variants = extract.add_mutually_exclusive_group()
     variants.add_argument(
+        "--q65c-evidence",
+        action="store_true",
+        help="Check whether the evidence predicate itself is asserted before binding.",
+    )
+    variants.add_argument(
         "--q65c-commitment",
         action="store_true",
         help="Require evidence of commitment before asking for a Q65c span.",
@@ -638,7 +644,8 @@ def main(argv=None):
             with a.report.open("r", encoding="utf-8", newline="") as report:
                 text = report.read(4097)
             if (
-                a.q65c_commitment
+                a.q65c_evidence
+                or a.q65c_commitment
                 or a.q65c
                 or a.q65
                 or a.q65_guarded
@@ -648,7 +655,7 @@ def main(argv=None):
             ):
                 from q65_events import decode as read_q65
 
-                if a.q65c or a.q65c_commitment:
+                if a.q65c or a.q65c_commitment or a.q65c_evidence:
                     from q65c_source import fit
                 elif a.q65b or a.q65b_evidence:
                     from q65b_source import fit
@@ -665,6 +672,7 @@ def main(argv=None):
                     q65b=a.q65b,
                     q65c=a.q65c,
                     commitment=a.q65c_commitment,
+                    evidence_scope=a.q65c_evidence,
                     evidence=a.q65b_evidence,
                 )
                 print(json.dumps(result, ensure_ascii=False, allow_nan=False))

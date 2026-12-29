@@ -39,9 +39,9 @@ def _sealed(prior):
         return rows, bank, load(folder / "cuts.json")
 
 
-def _amend(row, cuts, model):
+def _amend(row, cuts, model, revised):
     key = digest(row["text"])
-    before, after = trace(model, row["text"])
+    before, after = trace(model, row["text"], revised=revised)
     if before != cuts[key]["trace"]:
         raise ValueError("Q65c original trace drift")
     surviving = []
@@ -61,7 +61,7 @@ def _amend(row, cuts, model):
     }
 
 
-def _archive(prior, model, registered):
+def _archive(prior, model, registered, revised):
     path = prior / "old-evidence.json"
     if sha(path) != load(Q65B.root / "scope-check.json")["challenge"]:
         raise ValueError("changed historical evidence")
@@ -79,7 +79,7 @@ def _archive(prior, model, registered):
             if r["type"] not in ("guard", "empty"):
                 continue
             n += 1
-            before, after = trace(model, r["text"])
+            before, after = trace(model, r["text"], revised=revised)
             # The historic readers had zero proposals. Without proposals
             # there is no span to bind. Do not impute a menu result otherwise.
             if r["facts"] or accepted(before) or accepted(after):
@@ -122,14 +122,14 @@ def _summary(group, bank, amended, baseline):
     return {"counts": after, "positive": positives}
 
 
-def regression(prior):
+def regression(prior, *, revised=False):
     """Check the original Q65c source criteria again, without replacing them."""
     prior = Path(prior)
     rows, bank, cuts = _sealed(prior)
     original = load(Q65C.root / "results.json")
     model = q65c_commitment.fit()
-    historical = _archive(prior, model, original["guard_regression"])
-    amended = {r["id"]: _amend(r, cuts, model) for r in rows}
+    historical = _archive(prior, model, original["guard_regression"], revised)
+    amended = {r["id"]: _amend(r, cuts, model, revised) for r in rows}
     counts, positives, paired, gates = {}, {}, {}, {}
     for name, group in q65_score.groups(rows, trial=Q65C):
         summary = _summary(group, bank, amended, original["counts"][name]["source"])

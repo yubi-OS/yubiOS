@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 import q65c_commitment
+import q65c_evidence
 import q65c_scope_run as trial
 import ssm
 import ssm_codec
@@ -37,12 +38,18 @@ def metrics(pairs):
     }
 
 
-def evaluate(folder, weights):
-    lock = load(ROOT / "scope-lock.json")
+def evaluate(folder, weights, *, revised=False, recheck=False):
+    if recheck and not revised:
+        raise ValueError("only the revised reader can be rechecked")
+    lock = load(ROOT / ("evidence-lock.json" if revised else "scope-lock.json"))
+    reader = q65c_evidence if revised else q65c_commitment
+    fresh = revised and not recheck
+    expected = lock if fresh else load(ROOT / "scope-lock.json")
     if (
-        sha(folder / "second.json") != lock["challenge"]
-        or sha(Path(q65c_commitment.__file__)) != lock["reader"]
-        or sha(ROOT / "COMMITMENT.md") != lock["trial"]
+        sha(folder / ("third.json" if fresh else "second.json"))
+        != expected["challenge"]
+        or sha(Path(reader.__file__)) != lock["reader"]
+        or sha(ROOT / ("EVIDENCE.md" if revised else "COMMITMENT.md")) != lock["trial"]
     ):
         raise ValueError("commitment protocol changed")
     vectors, receipts = stream(folder, "span")
@@ -52,7 +59,7 @@ def evaluate(folder, weights):
     cache = Frozen(vectors | keys)
     generator = Generator(weights)
     router = Router(weights)
-    model = q65c_commitment.fit()
+    model = reader.fit()
     menus = load(folder / "menu.json")
     tables = {}
     for t, x in vectors.items():
@@ -80,7 +87,14 @@ def evaluate(folder, weights):
     for r in rows:
         t = r["text"]
         c = cuts[digest(t)]
-        result = decode(t, model, generator, cache, commitment=True)
+        if recheck:
+            first, amended = trial.trace(model, t, revised=True)
+            if first != c["before"]:
+                raise ValueError("original traces changed")
+            c["after"] = amended
+        result = decode(
+            t, model, generator, cache, commitment=not revised, evidence_scope=revised
+        )
         if (
             result["scope"] != c["after"]
             or result["verified"]
@@ -161,7 +175,7 @@ def evaluate(folder, weights):
     return report
 
 
-def replay(folder, kit, prior):
+def replay(folder, kit, prior, *, revised=False, recheck=False):
     import q65c_regression
     from q65c_replay import fingerprints
 
@@ -169,14 +183,21 @@ def replay(folder, kit, prior):
     weights = folder / "weights"
     ssm_weights.install(weights, replay=True)
     shutil.copyfile(kit / "second.json", folder / "second.json")
-    trial.prepare(folder, prior)
+    fresh = revised and not recheck
+    if fresh:
+        shutil.copyfile(kit / "third.json", folder / "third.json")
+        if sha(folder / "second.json") != load(ROOT / "scope-lock.json")["challenge"]:
+            raise ValueError("previous inventory changed")
+    trial.prepare(folder, prior, revised=fresh)
     restore(folder, kit, "span")
     trial.propose(folder, weights)
     restore(folder, kit, "keys")
-    report = evaluate(folder, weights)
-    if report != load(ROOT / "scope-results.json") or q65c_regression.regression(
-        prior
-    ) != load(ROOT / "scope-regression.json"):
+    report = evaluate(folder, weights, revised=revised, recheck=recheck)
+    name = "evidence" if revised else "scope"
+    out = name + ("-recheck" if recheck else "-results")
+    if report != load(ROOT / (out + ".json")) or q65c_regression.regression(
+        prior, revised=revised
+    ) != load(ROOT / (name + "-regression.json")):
         raise ValueError("scope replay drift")
     return {"reproduced": True, "new_source": report["gates"]}
 
@@ -185,7 +206,28 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--private", required=True, type=Path)
     parser.add_argument("--followup", required=True, type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--evidence",
+        action="store_true",
+        help="Evaluate revised evidence scope on the third panel",
+    )
+    mode.add_argument(
+        "--recheck",
+        action="store_true",
+        help="Recheck revised evidence scope on the second panel",
+    )
     args = parser.parse_args()
     torch.set_num_threads(1)
     with TemporaryDirectory() as tmp:
-        print(json.dumps(replay(Path(tmp), args.followup, args.private)))
+        print(
+            json.dumps(
+                replay(
+                    Path(tmp),
+                    args.followup,
+                    args.private,
+                    revised=args.evidence or args.recheck,
+                    recheck=args.recheck,
+                )
+            )
+        )
