@@ -14,7 +14,7 @@ from q64b_panel import accepted
 from q64b_score import paired
 from q65_panel import FAMILIES, TYPES, history, signature
 from q65_recount import recount
-from q65_run import CONFIRM, DEFAULT, Q65B, Q65C, frozen
+from q65_run import CONFIRM, DEFAULT, FINAL, Q65B, Q65C, frozen
 
 
 def record(folder, *, guarded=False, trial=DEFAULT):
@@ -33,14 +33,16 @@ def record(folder, *, guarded=False, trial=DEFAULT):
             raise ValueError("changed " + name)
     if choices["arms"] != list(trial.arms) or choices.get("variant") != (
         trial.target
-        if trial in (Q65B, Q65C, CONFIRM)
+        if trial in (Q65B, Q65C, CONFIRM, FINAL)
         else "guarded"
         if guarded
         else None
     ):
         raise ValueError("unregistered reader order")
-    if trial in (Q65B, Q65C, CONFIRM):
-        if trial in (Q65C, CONFIRM):
+    if trial in (Q65B, Q65C, CONFIRM, FINAL):
+        if trial == FINAL:
+            import q65c_final_reader as reader
+        elif trial in (Q65C, CONFIRM):
             import q65c_reader as reader
         else:
             import q65b_reader as reader
@@ -114,8 +116,8 @@ def groups(rows, *, guarded=False, trial=DEFAULT, folder=None):
         yield name, [r for r in rows if r["type"] == name]
     authored = [r for r in rows if r["type"] in ("single", "dual", "empty")]
     yield "authored", authored
-    if trial in (Q65B, Q65C, CONFIRM):
-        if trial in (Q65C, CONFIRM):
+    if trial in (Q65B, Q65C, CONFIRM, FINAL):
+        if trial in (Q65C, CONFIRM, FINAL):
             import q65c_panel as panel
         else:
             import q65b_panel as panel
@@ -140,10 +142,12 @@ def groups(rows, *, guarded=False, trial=DEFAULT, folder=None):
                     and r["new_dyad"] == flag
                 ],
             )
-        if trial == CONFIRM:
-            import q65c_confirm_panel
-
-            seen = q65c_confirm_panel.history(folder)[1]
+        if trial in (CONFIRM, FINAL):
+            if trial == FINAL:
+                import q65c_final_panel as extended
+            else:
+                import q65c_confirm_panel as extended
+            seen = extended.history(folder)[1]
         else:
             seen = panel.history()[1]
     else:
@@ -230,8 +234,8 @@ def agree(test, independent):
 def guard_regression(folder=None, *, guarded=False, trial=DEFAULT):
     from q64b_panel import rows
 
-    if trial in (Q65B, Q65C, CONFIRM):
-        if trial == CONFIRM:
+    if trial in (Q65B, Q65C, CONFIRM, FINAL):
+        if trial in (CONFIRM, FINAL):
             import q65c_evidence as reader
         elif trial == Q65C:
             import q65c_source as reader
@@ -249,14 +253,14 @@ def guard_regression(folder=None, *, guarded=False, trial=DEFAULT):
         texts.extend(
             r["text"] for r in q65_panel.rows() if r["type"] in ("guard", "empty")
         )
-    if trial in (Q65B, Q65C, CONFIRM):
+    if trial in (Q65B, Q65C, CONFIRM, FINAL):
         for name in ("panel", "guarded-panel"):
             texts.extend(
                 r["text"]
                 for r in load(DEFAULT.root / (name + ".json"))
                 if r["type"] in ("guard", "empty")
             )
-    if trial in (Q65C, CONFIRM):
+    if trial in (Q65C, CONFIRM, FINAL):
         previous = load(folder / "old-evidence.json")
         if (
             sha(folder / "old-evidence.json")
@@ -268,11 +272,16 @@ def guard_regression(folder=None, *, guarded=False, trial=DEFAULT):
             for r in load(Q65B.root / "panel.json") + previous
             if r["type"] in ("guard", "empty")
         )
-    if trial == CONFIRM:
+    if trial in (CONFIRM, FINAL):
         for file, manifest, key in (
             ("previous.json", "inventory.json", "panel"),
             ("second.json", "scope-lock.json", "challenge"),
             ("third.json", "evidence-lock.json", "challenge"),
+            *(
+                [("joint.json", "confirmation/inventory.json", "panel")]
+                if trial == FINAL
+                else []
+            ),
         ):
             if sha(folder / file) != load(Q65C.root / manifest)[key]:
                 raise ValueError("changed archived challenge")
@@ -296,9 +305,13 @@ def score(folder, *, guarded=False, trial=DEFAULT):
     data, bank = record(folder, guarded=guarded, trial=trial)
     audit = recount(
         folder,
-        sizes=B_SIZES if trial in (Q65B, Q65C, CONFIRM) else SIZES if guarded else None,
+        sizes=B_SIZES
+        if trial in (Q65B, Q65C, CONFIRM, FINAL)
+        else SIZES
+        if guarded
+        else None,
         q65b=trial == Q65B,
-        q65c=trial in (Q65C, CONFIRM),
+        q65c=trial in (Q65C, CONFIRM, FINAL),
     )
     save(folder / "recount.json", audit)
     summary = {}
@@ -343,7 +356,7 @@ def score(folder, *, guarded=False, trial=DEFAULT):
             a: compare(clean, bank, a, target) for a in trial.arms[:-1]
         }
         tests[name]["clean_nine"] = compare(clean, bank, "stock", "nine")
-        if trial in (Q65B, Q65C, CONFIRM):
+        if trial in (Q65B, Q65C, CONFIRM, FINAL):
             tests[name]["nine_prior"] = {
                 m: compare(rs, bank, "q65_nine", "nine", m)
                 for m in ("exact", "direction", "negative", "verb")
@@ -390,7 +403,7 @@ def score(folder, *, guarded=False, trial=DEFAULT):
         single[target]["exact"] > single[k]["exact"] for k in ("stock", "q56", "refit")
     )
     keep["single"] = single[target]["exact"] >= single["q64b"]["exact"]
-    if trial in (Q65B, Q65C, CONFIRM):
+    if trial in (Q65B, Q65C, CONFIRM, FINAL):
         for arm, prior in (("nine", "q65_nine"), (target, "q65")):
             keep[arm + "_single_vs_q65"] = (
                 single[arm]["exact"] >= single[prior]["exact"]
@@ -411,7 +424,7 @@ def score(folder, *, guarded=False, trial=DEFAULT):
     scope["prior"] = s["bound"]["exact"] >= s["prior"]["exact"]
     for name in ("guard", "empty"):
         scope[name] = not summary[name]["source"]["bound"]["false_alarm"]
-    if trial in (Q65C, CONFIRM):
+    if trial in (Q65C, CONFIRM, FINAL):
         scope["pre_menu"] = all(
             not summary[key]["source"]["direct"]["false_alarm"]
             for key in ("guard", "empty")

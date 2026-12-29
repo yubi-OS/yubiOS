@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 import q65_run
 import q65c_ablation
 import q65c_confirm_panel
+import q65c_final_panel
 import q65c_mechanism
 import q65c_panel
 import ssm_weights
@@ -165,7 +166,7 @@ def aggregate(trial=TRIAL):
     """Public checks cannot recreate the withheld vector or text observations."""
     checkpoints()
     root = trial.root
-    if trial == q65_run.CONFIRM:
+    if trial in (q65_run.CONFIRM, q65_run.FINAL):
         fingerprints(root=root)
     result = load(root / "results.json")
     delivery = load(root / "delivery.json")
@@ -210,8 +211,12 @@ def run(folder, kit, trial=TRIAL):
     """Regenerate the menu and all selections without using stored choices."""
     checkpoints()
     root = trial.root
-    confirmation = trial == q65_run.CONFIRM
-    panel = q65c_confirm_panel if confirmation else q65c_panel
+    confirmation = trial in (q65_run.CONFIRM, q65_run.FINAL)
+    panel = {
+        q65_run.CONFIRM: q65c_confirm_panel,
+        q65_run.FINAL: q65c_final_panel,
+        TRIAL: q65c_panel,
+    }[trial]
     fingerprints(kit, root)
     fit = load(kit / "fit.json")
     if sha(Path(__file__).with_name("q65c_reader.py")) != fit["reader"]:
@@ -274,8 +279,15 @@ if __name__ == "__main__":
         action="store_true",
         help="Run the fresh joint confirmation with the evidence amendment",
     )
+    parser.add_argument(
+        "--final", action="store_true", help="Check the fresh calibrated-verb trial"
+    )
     args = parser.parse_args()
+    if args.confirmation and args.final:
+        parser.error("choose one trial")
     selected = q65_run.CONFIRM if args.confirmation else TRIAL
+    if args.final:
+        selected = q65_run.FINAL
     if args.fingerprints:
         print(json.dumps(fingerprints(args.private, selected.root)))
         raise SystemExit(0)
