@@ -2,6 +2,8 @@
 
 [Install and verify the SSM model weights](weights/README.md)
 
+[Q65 · Beating Q56 on matched candidates](#q65) · [Math](MATH.md#q65) · [Replay](q65/README.md)
+
 [Q64b · Which action was negated?](#q64b) · [Math](MATH.md#q64b) · [Replay](q64b/README.md)
 
 [Q64 · Integrated reader on fresh prose](#q64) · [Math](MATH.md#q64) · [Replay](q64/README.md)
@@ -4065,3 +4067,81 @@ The live [source path and return checks](q64b/delivery.json) agreed with the off
 The return path used another 3,343 distinct embeddings. Re-decoding the selected captions preserved 1,024/1,024 competing Q64b frames, including 509 errors. The separate G5 passive sender reader changed nine roles, lost three complete facts and repaired none. On the bound source path it reduced complete competing reports from 1,024 to 1,020 and the controlled doublets from 128 to 127. The authored set stayed at 56/80. A stable reading supplies no new proof.
 
 **Decision.** Use Q64b as an experimental vector option when a single transfer competes with background material. For the source option, retain original language and flag qualifications, attribution and unresolved references for review. The next useful test is predicate selection with sign frozen. Cross competing verbs with the same four target/background sign combinations. Test meaning-preserving paraphrases, shared arguments and embedded speech on an independently authored set. Include a text-only comparator and a prospective repeat before reconsidering defaults.
+
+<a id="q65"></a>
+
+## Q65 · Can we beat Q56 on the same evidence?
+
+[Mathematics](MATH.md#q65) · [Precommitted comparisons](q65/PLAN.md) · [Guarded follow-up](q65/GUARDED.md) · [Installation, evidence and replay](q65/README.md)
+
+**Q65 won the primary complete-fact comparison.** At Q56's nine-option budget it recovered 632 of 1,024 competitive reports against 386 for Q56. At 29 options it recovered 762 against 353 for Q56 on the same wider lists. The primary reader failed the separate preservation and source requirements. Q64b had already cleared a competitive vector test. The outstanding question was whether the improvement also survived ordinary statements, source uncertainty and delivery.
+
+### Where the evidence enters and leaves
+
+| Stages | Operation and observable check |
+|---|---|
+| S0–S2 | Preserve report text and BGE-M3 CLS separately. The lossless codec returned all 1,920 reports and 706 distinct span inputs byte for byte. Check model, input order and text digests before generating options. |
+| S3–S6 | On the proposed participant pair only, build 16 reference sentences varying context, order, voice and role. Compare native representation, frame, prefix, Möbius lens, plane and curve as diagnostics. Keep these references out of ranking. |
+| S7–S11 | Measure signed recovery, edit, null, Walsh, class and field views. Compare with removing sign. The vector reader sees one unchanged vector and its offered captions and keys. It receives no opposite observation, source words, target, edit partner or journal outcome. |
+| S12–S13 | Freeze the generator. Every 29-option menu starts with the original nine. Measure route failure, availability of the complete six-field target and selection separately. On the source path, identify assertions in order, construct one carrier per span and require an exact frame on that span's menu. Keep unsupported slots unresolved. |
+| S14–S15 | Render a short passive and read the sender against two opposite references using a different count. Carry other fields through this check. In a separate experiment, re-embed and fully decode the selected caption. Keep both results unverified. Preserve the Q59 joint identity states and independently rerun the Q64 journal benchmark. |
+
+The [primary diagnostic](q65/delivery.json) applied the curve on 94 of 94 participant charts. The maximum Walsh reconstruction residual was 2.22 × 10⁻¹⁶. Out of 1,024 competitive reports, the text probe put the sender correctly in 907. CLS, frame, prefix, lens, plane and curve gave 598, 617, 592, 586, 570 and 561. Edit, null and Walsh each gave 558, class 534, signed field 535 and unsigned field 514. Good numerical reconstruction did not yield good sender recognition. These probes use a different reference task from the selector. The new reader uses signed evidence from the original vector and Q56.
+
+### Primary panel and controls
+
+The [inventory](q65/inventory.json) contains two controlled families of 16 dyads each. Each dyad has four constructions, both polarities and both directions. Each of the 512 distinct transfers appears clean and twice with a competing verb. The two competing versions change one background word. The 1,024 competitive rows therefore form 512 matched pairs. We also tested 128 nonassertions, 128 ordered doubles and 128 independently authored reports. The exact-text screen found no overlap in the checked archives. Names, objects and verbs are familiar. Three authored doubles reuse an earlier fact.
+
+| Complete six-field facts | Request /512 | Agenda /512 | Clean request /256 | Clean agenda /256 | Authored singles /64 |
+|---|---:|---:|---:|---:|---:|
+| Q56, original nine | 204 | 182 | 239 | 238 | 40 |
+| Q65, same nine | 312 | 320 | 240 | 244 | 49 |
+| Available at nine | 392 | 347 | 248 | 249 | 54 |
+| Q56, 29 | 182 | 171 | 238 | 242 | 35 |
+| Refit Q56, 29 | 167 | 178 | 233 | 250 | 36 |
+| Q62b wide | 240 | 198 | 234 | 250 | 38 |
+| Q64 | 241 | 200 | 235 | 249 | 37 |
+| Q64b | 314 | 281 | 235 | 249 | 43 |
+| Q65, 29 | **337** | **425** | **244** | **243** | **53** |
+| Available at 29 | 512 | 512 | 256 | 256 | 64 |
+
+The archived refit controls for an earlier Q56 training variant. It does not use the full 19,200-report Q65 training set. Holding the menus fixed isolates a reader change, including the extra training. The [paired comparisons](q65/results.json) and [independent recount](q65/recount.json) agree.
+
+| Change versus Q56 | Repairs / losses, request | 95% gain, points | Repairs / losses, agenda | 95% gain, points |
+|---|---:|---:|---:|---:|
+| Nine vs nine | 127 / 19 | +15.23 to +27.54 | 148 / 10 | +21.29 to +32.42 |
+| 29 vs original nine | 170 / 37 | +18.95 to +32.81 | 262 / 19 | +41.99 to +53.13 |
+| 29 vs matched 29 | 192 / 37 | +22.46 to +37.89 | 273 / 19 | +43.36 to +55.86 |
+| 29 vs refit 29 | 200 / 30 | +25.78 to +40.43 | 275 / 28 | +41.99 to +54.49 |
+
+Every two-sided block sign-flip tail in the table is at most 0.000062. Against Q64b, the wide gain of 23 on requests had a tail of 0.172. The gain of 144 on agendas had a tail of 0.000305. Q65 beat the required Q56 controls. Evidence for superiority to Q64b varies by construction.
+
+The [error review](q65/diagnostics.json) found 171 verb-only errors, 62 pure reversals, ten polarity-only errors and 19 mixed errors among 262 wide mistakes. A one-word edit to background context changed the predicted transfer polarity on 255 of 512 pairs for original Q56, 36 for narrow Q65, 24 for wide Q65 and 16 for Q64b. Both opposite transfers were completely right on 139, 261 and 341 of 512 reversal pairs for Q56 nine, Q65 nine and Q65 wide respectively.
+
+**Why preservation failed.** The lower bound had to be at least −2 percentage points. At nine the clean request bound was −2.73 and the competitive agenda direction bound was −3.52. At 29 the clean agenda bounds against matched and refit Q56 were −4.69 and −7.03. Point gains over shipped Q56 do not establish the required lower bounds against all controls.
+
+### Source reading, evidence and return
+
+| Ordered reports | Old Q64 path | Q56 on new spans | Q64b binding | Q65 binding | Direct Q65 text |
+|---|---:|---:|---:|---:|---:|
+| Competitive requests /512 | 476 | 494 | 512 | 512 | 512 |
+| Competitive agendas /512 | 122 | 382 | 512 | 512 | 512 |
+| Generated doubles /128 | 58 | 124 | 128 | 128 | 128 |
+| Authored singles /64 | 23 | 58 | 61 | 61 | 61 |
+| Authored doubles /24 | 2 | 23 | 24 | 24 | 24 |
+| Authored nonassertions /32 | 30 | 30 | 30 | 30 | 30 |
+| Authored in vocabulary /120 | 55 | 111 | 115 | 115 | 115 |
+
+Removing the three repeated doubles gives 112/117, including 82/85 positive reports. The menu check matched direct text here. Its role is to prevent unsupported emission. The source reader deferred on all 128 generated guards and 144 archived guards but asserted two authored possibilities introduced by “For all we know” and “There is a chance”. Three single statements were missed. No method recovered the eight outside-vocabulary transfers. All eight bare-vector selectors emitted a transfer on every primary nonassertion. A single selected caption cannot represent an ordered double or establish that an event happened.
+
+Live calls matched archived decisions on all 1,920 source reports and 1,608 positive single reports for each of the three checked vector readers. Both partitions remained possible on all 152 two-slot outputs. The closed-journal regression matched the prior archive, including its limitations on incidental uncertainty. A report, proposal, re-embedding and readback derived from the same input are dependent evidence.
+
+| Primary competitive path | Exact before return | After passive sender check | After fresh caption decode |
+|---|---:|---:|---:|
+| Q56 nine | 386 | 383 | 386 |
+| Q65 nine | 632 | 629 | 632 |
+| Q56 wide | 353 | 350 | 353 |
+| Q65 wide | 762 | 760 | 762 |
+| Bound source | 1,024 | 1,020 | Separate span path |
+
+Every wide Q65 mistake also survived the second decode. Feedback stability alone supplies no evidence of correctness. The [cost record](q65/lists.json) contains 14,908 distinct option texts and 1,552 separate chart references. The [return](q65/choices.json) used 4,877 additional keys. Nine versus 29 is the per-event ranking budget. Caching, source carriers, diagnostics and return work have their own costs.

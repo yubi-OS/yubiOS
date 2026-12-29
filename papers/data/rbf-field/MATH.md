@@ -1,5 +1,7 @@
-# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q64b
-If GitHub fails to render the math, **[open the full equation PDF](SSM-Tectonic-recheck.pdf)**.\
+# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q65
+If GitHub fails to render the math, **[open the equation PDF through Q64b](SSM-Tectonic-recheck.pdf)**.\
+[Q65 · Signed fields and evidence requirements](#q65) · [Dataflow](DATAFLOW.md#q65) · [Replay](q65/README.md)
+
 [Q64b · Predicate-local binding](#q64b) · [Dataflow](DATAFLOW.md#q64b) · [Replay](q64b/README.md)
 
 [Q64 · Field switching and assertion scope](#q64) · [Dataflow](DATAFLOW.md#q64) · [Replay](q64/README.md)
@@ -5986,3 +5988,100 @@ Most of the improvement already appeared with the original training reports. At 
 The [paired audit](q64b/recount.json) checked the sign-flip sums independently by discrete convolution. Relative to Q64 the new sign repaired 69 complete requests with zero losses, and 64 proposals with one loss. The corresponding 95% intervals for the net change were 10.55 to 16.21 and 9.38 to 15.23 percentage points. Preserving direction in the code explains the zero direction change against Q64. It says nothing about which participant is the actor when the original choice is wrong.
 
 Only four of sixteen pair blocks improved in the source comparison on requests. With four nonzero blocks and every nonzero difference positive, the smallest possible two-sided tail here is 2/16 = 0.125. A perfect final score of 512/512 therefore did not satisfy the predeclared paired condition. The second source failure was one false assertion on the authored guards. [See both evaluations and readback](DATAFLOW.md#q64b).
+
+<a id="q65"></a>
+
+## Q65 · Which part of a transfer should the selector change?
+
+[Dataflow](DATAFLOW.md#q65) · [Primary plan](q65/PLAN.md) · [Guarded follow-up](q65/GUARDED.md) · [Weights and replay](q65/README.md)
+
+A complete fact requires the sender, recipient, verb, polarity, number and object to agree simultaneously. Q65 asks whether a single vector can identify those fields when an unrelated request mentions another action. A separate reader has access to source words. Selection, assertion and verification have different evidence requirements.
+
+### Recovering the sign of an ordered pair
+
+Let $`a,b`$ be sender and recipient, with one-hot vectors over 16 names. Set $`m=+1`$ when the sender occurs first and $`m=-1`$ otherwise. Define the semantic contrast and surface contrast by
+
+```math
+d=e_a-e_b,\qquad h=md,\qquad mh=m^2d=d.
+```
+
+The identity holds on the training labels. Multiplying the two predicted quantities is subject to correlated errors. With $`\widehat m=m+\epsilon`$ and $`\widehat h=h+\eta`$, the exact error is
+
+```math
+\widehat m\widehat h-d=m\eta+\epsilon h+\epsilon\eta.
+```
+
+Q65 keeps a direct role estimate and the Q56 signed role score as well. An independent estimate of the order sign is unnecessary when the direct estimate is already exact. Removing the order term cost 18 complete competitive facts in the primary wide test. On clean requests it improved the score by five. This dependence on context motivated testing conditional use of the evidence.
+
+### Fit and restricted inference
+
+The [fit](q65/fit.json) uses 19,200 distinct historical reports from seven Q62–Q64b batches. Let $`x`$ denote the unit CLS vector in 1,024 coordinates. The 46 response coordinates are
+
+```math
+y=(d,h,e_v,s,m,c),\qquad
+s=2\mathbf{1}\{\text{target denied}\}-1.
+```
+
+Here $`e_v`$ is the target verb among six. The auxiliary label $`c`$ marks a different base-form verb token in the historical wording and is zero if none is found. This proxy can miss inflected and repeated verbs. It does not identify an arbitrary second event. The training reports have unique participant mentions. At inference only one vector and the offered captions with their vectors are available.
+
+Let $`X,Y`$ be column-centered training matrices. Fit response groups $`J`$ by ridge regression, using summed squared errors. Use $`\lambda_J=0.25`$ for the two verb blocks and $`0.02`$ elsewhere.
+
+```math
+W_J=(X^\top X+\lambda_J I)^{-1}X^\top Y_J,\qquad
+\widehat y=\bar y+W^\top(x-\bar x).
+```
+
+The implementation solves the linear systems. Let $`u_{56}`$ be Q56's main plus voice-interaction scores, and $`z_{64b}`$ its successor's target denial margin. The order prediction is clipped to the interval from −1 to 1 before multiplication.
+
+```math
+u=u_{56}+\widehat d+\widehat m\widehat h,\qquad
+z=\frac{2z_{64b}+\widehat s}{3},\qquad
+B=\sum_{j=1}^6\widehat c_j.
+```
+
+The background estimate $`B`$ is a regression score. Its threshold is a design choice. The nominal verb score $`V`$ and the score of an offered frame $`f=(a,b,v,s,n,o)`$ with caption vector $`k_f`$ are
+
+```math
+V=\begin{cases}
+(\widehat e_v+\widehat c)/2,&B < 0.5,\\
+\widehat e_v,&B\ge 0.5,
+\end{cases}
+\qquad
+R(f)=\cos(x,k_f)+0.0125(u_a-u_b)+0.1V_v+0.2sz.
+```
+
+Here $`\widehat e_v`$ denotes the full predicted target-verb vector. The maximum is over the actual captions in the selected menu. At a maximum cosine of at least 0.9995 the original near-match choice takes precedence. Neither the number nor object has an independent correction term. A menu with the wrong payload cannot recover the complete fact.
+
+### How much came from extra options?
+
+Let $`A_w`$ indicate availability of the exact target on width $`w`$ and $`C_w`$ a correct selection. The first nine options are identical at both widths. Since $`C_w\le A_w`$, the paired difference decomposes exactly.
+
+```math
+C_{29}-C_9=C_{29}(1-A_9)+C_{29}A_9(1-C_9)-C_9(1-C_{29}).
+```
+
+The [primary counts](q65/diagnostics.json) give $`762-632=175+0-45`$. Every additional recovery came from a fact unavailable at nine. Widening also displaced 45 correct choices. At fixed nine, changing the ranking alone recovered a net 246 facts over Q56. For the [wide ablations](q65/controls.json), omitting explicit verb, sign, role or order terms separately gave 519, 584, 591 and 744 correct out of 1,024 versus 762 with all terms. Cosine alone got 307. These differences overlap and cannot be added.
+
+### Preserving direction and limiting scope
+
+The [guarded rule](../../../tools/rbf-field/q65_guarded.py) uses the same weights. Below the background threshold it uses Q56 unchanged at nine and sets the explicit verb term to zero at 29. Above or at threshold it uses all terms, restricting the nine-option search to the stock sender. The stock choice witnesses nonempty support for that sender. Since each event menu has exactly one participant pair, the nine-option direction is identical to Q56 by construction, including its mistakes. At 29 the sender remains free. This separates a guarantee on the narrow search from evidence for better direction on the wide search.
+
+On source text, let $`A_j`$ denote an asserted complete reading, $`H_j`$ a local uncertainty cue, and $`M_j`$ the frame menu for that span. The guarded emission condition is
+
+```math
+E_j=A_j(1-H_j)\mathbf 1\{f_j\in M_j\}.
+```
+
+The extra check can only remove an assertion. A removal can prevent a false alarm or discard a real event. Accuracy must therefore include positive and empty reports. An asserted but unavailable frame leaves an unresolved slot. The Q59 joint identity relation still allows both groupings of two unverified slots. No selector score or repeated decoding supplies a missing premise.
+
+### What counts as a win?
+
+For each paired comparison, $`D_i`$ is the signed difference in correct counts for participant pair $`i`$. The 16 blocks have equal size within a comparison. The sign-flip test uses all sign patterns, including ties and zero blocks.
+
+```math
+\widehat\Delta=\frac{\sum_iD_i}{N},\qquad
+p=2^{-16}\sum_{\epsilon\in\{-1,1\}^{16}}
+\mathbf 1\left\{\left|\sum_i\epsilon_iD_i\right|\ge\left|\sum_iD_i\right|\right\}.
+```
+
+This is an exact enumeration under blockwise sign exchangeability. A second implementation convolves the two-point masses. Percentile bounds resample the 16 blocks 20,000 times with seed 50159. Shared names and templates limit generalization. Intervals are pointwise. The joint decision requires all prespecified comparisons, with positive lower bounds and two-sided tails at most 0.05 for superiority, and lower bounds of at least −0.02 for preservation. A positive change in total correct can fail preservation. Authored examples are descriptive. The primary and follow-up panels share dyads and payloads and are evaluated separately.
