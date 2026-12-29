@@ -49,6 +49,7 @@ Use --selector q64b for single-vector polarity or events --q64b for source bindi
 Use --selector q65 for 29 options or q65-nine for the original nine.
 Use --selector q65b for the low-competition verb specialist on 29 options
 or q65b-nine to retain Q56's sender on the original nine options.
+Use events --q65b-evidence for the supplemental evidence veto.
 Use events --q65b for source scope checks before span and passive readback.
 Use events --q65 for conservative source binding and separate passive readback.
 Use --selector q65-guarded for 29 options with a clean verb safeguard, or
@@ -426,6 +427,11 @@ def main(argv=None):
     )
     variants = extract.add_mutually_exclusive_group()
     variants.add_argument(
+        "--q65b-evidence",
+        action="store_true",
+        help="Defer weak evidence about a transfer before requesting a Q65b span.",
+    )
+    variants.add_argument(
         "--q65b",
         action="store_true",
         help="Apply Q65b scope and qualification checks before 29-option span binding and passive readback.",
@@ -610,10 +616,10 @@ def main(argv=None):
 
             with a.report.open("r", encoding="utf-8", newline="") as report:
                 text = report.read(4097)
-            if a.q65 or a.q65_guarded or a.q65_qualified or a.q65b:
+            if a.q65 or a.q65_guarded or a.q65_qualified or a.q65b or a.q65b_evidence:
                 from q65_events import decode as read_q65
 
-                if a.q65b:
+                if a.q65b or a.q65b_evidence:
                     from q65b_source import fit
                 else:
                     from q65_source import fit
@@ -626,6 +632,7 @@ def main(argv=None):
                     guarded=a.q65_guarded,
                     qualified=a.q65_qualified,
                     q65b=a.q65b,
+                    evidence=a.q65b_evidence,
                 )
                 print(json.dumps(result, ensure_ascii=False, allow_nan=False))
                 return 0

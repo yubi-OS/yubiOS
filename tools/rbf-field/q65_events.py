@@ -12,13 +12,28 @@ from q65_source import infer
 
 
 def decode(
-    text, model, generator, cache, *, guarded=False, qualified=False, q65b=False
+    text,
+    model,
+    generator,
+    cache,
+    *,
+    guarded=False,
+    qualified=False,
+    q65b=False,
+    evidence=False,
 ):
     if not isinstance(text, str) or not text.strip() or len(text) > 4096:
         raise ValueError("expected report of up to 4096 characters")
     if cache is None:
         raise ValueError("Q65 events requires span feedback")
-    if q65b:
+    if evidence:
+        if guarded or qualified or q65b:
+            raise ValueError("choose one Q65 source variant")
+        from q65b_evidence import infer as evidence_infer
+
+        trace = evidence_infer(model, text)
+        selector = "bound-q65b-evidence"
+    elif q65b:
         if guarded or qualified:
             raise ValueError("Q65b cannot be combined with another source variant")
         from q65b_source import infer as specialist_infer
