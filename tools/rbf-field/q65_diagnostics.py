@@ -5,7 +5,7 @@ from collections import Counter, defaultdict
 from q53_data import save
 from q55_freeze import digest
 from q65_panel import FAMILIES
-from q65_run import ARMS, NARROW
+from q65_run import DEFAULT, Q65B
 from q65_score import prediction, record, whole
 
 
@@ -17,7 +17,7 @@ def classify(r, bank, arm):
         return "route"
     if pred == target:
         return "correct"
-    if target not in entry["offered"][: 9 if arm in NARROW else 29]:
+    if target not in entry["offered"][: 9 if arm in Q65B.narrow else 29]:
         return "unavailable"
     fields = {k for k in target if pred[k] != target[k]}
     if fields == {"actor", "recipient"}:
@@ -27,8 +27,8 @@ def classify(r, bank, arm):
     return "mixed"
 
 
-def diagnostics(folder, *, guarded=False):
-    rows, bank = record(folder, guarded=guarded)
+def diagnostics(folder, *, guarded=False, trial=DEFAULT):
+    rows, bank = record(folder, guarded=guarded, trial=trial)
     errors = defaultdict(lambda: defaultdict(Counter))
     contrast = defaultdict(lambda: defaultdict(Counter))
     cells = defaultdict(lambda: defaultdict(Counter))
@@ -43,7 +43,7 @@ def diagnostics(folder, *, guarded=False):
         if kind not in FAMILIES and kind != "single":
             continue
         label = kind if r.get("view") != "clean" else kind + "_clean"
-        for arm in ARMS:
+        for arm in trial.arms:
             errors[label][arm][classify(r, bank, arm)] += 1
             if kind in FAMILIES and r["view"] != "clean":
                 decision = whole(r, bank, arm)
@@ -56,7 +56,7 @@ def diagnostics(folder, *, guarded=False):
                         }
                     )
         a = whole(r, bank, "nine")["exact"]
-        b = whole(r, bank, "q65")["exact"]
+        b = whole(r, bank, trial.target)["exact"]
         offered = whole(r, bank, "nine")["offered"]
         joint[label].update(
             recovered_missing=int(b and not offered),
@@ -67,7 +67,7 @@ def diagnostics(folder, *, guarded=False):
     for key, d in paired.items():
         if set(d) != {"clean", "cue", "neutral"}:
             raise ValueError("missing contrast")
-        for arm in ARMS:
+        for arm in trial.arms:
             cue, neutral, clean = [
                 bank[digest(d[x]["text"])]["frames"].get(arm)
                 for x in ("cue", "neutral", "clean")

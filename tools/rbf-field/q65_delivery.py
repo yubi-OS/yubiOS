@@ -18,7 +18,7 @@ from q64_ledger import benchmark
 from q64_panel import ROOT as PRIOR
 from q65_events import decode
 from q65_panel import FAMILIES
-from q65_run import ARMS, NARROW, RETURN, frozen, inputs, readers
+from q65_run import DEFAULT, Q65B, frozen, inputs, readers
 from q65_score import groups, prediction, record
 
 
@@ -28,11 +28,11 @@ def orient(f, actor):
     return f if actor == f["actor"] else dict(f, actor=f["recipient"], recipient=actor)
 
 
-def deliver(folder, weights, *, guarded=False):
-    source, _ = inputs(folder, weights, guarded=guarded)
+def deliver(folder, weights, *, guarded=False, trial=DEFAULT):
+    source, _ = inputs(folder, weights, guarded=guarded, trial=trial)
     keys, meta = stream(folder, "keys")
     extra, hashes = stream(folder, "extra")
-    choices = frozen(folder, "choices", guarded)
+    choices = frozen(folder, "choices", guarded, trial=trial)
     if (
         meta != choices["keys"]
         or digest("\n".join(extra)) != choices["extra_digest"]
@@ -40,19 +40,24 @@ def deliver(folder, weights, *, guarded=False):
         or len(extra) != choices["extra"]
     ):
         raise ValueError("return inputs changed")
-    rows, bank = record(folder, guarded=guarded)
-    menus, picks = [frozen(folder, n, guarded) for n in ("menu", "picks")]
+    rows, bank = record(folder, guarded=guarded, trial=trial)
+    menus, picks = [frozen(folder, n, guarded, trial=trial) for n in ("menu", "picks")]
     feedback = Frozen(source | keys | extra)
     captions = list(keys)
     generator = Generator(weights)
     gen = AllVerbs(generator)
-    models = readers(weights, folder / "q65.npz", guarded=guarded)
-    fitted = q65_source.fit()
+    models = readers(weights, folder / "q65.npz", guarded=guarded, trial=trial)
+    if trial == Q65B:
+        import q65b_source
+
+        fitted = q65b_source.fit()
+    else:
+        fitted = q65_source.fit()
 
     @cache
     def again(text, arm):
         x = keys[text]
-        p = (generator if arm in NARROW else gen).propose(x)
+        p = (generator if arm in trial.narrow else gen).propose(x)
         if p["route"] != "event":
             return None
         vec = np.stack([feedback.bank[o["text"]] for o in p["options"]])
@@ -68,7 +73,9 @@ def deliver(folder, weights, *, guarded=False):
     for r in rows:
         t = r["text"]
         k = digest(t)
-        result = decode(t, fitted, generator, feedback, guarded=guarded)
+        result = decode(
+            t, fitted, generator, feedback, guarded=guarded, q65b=trial == Q65B
+        )
         if (
             result["scope"] != trace[k]["trace"]
             or result["verified"]
@@ -95,10 +102,10 @@ def deliver(folder, weights, *, guarded=False):
         outcome[k] = (before, after)
         if len(r["facts"]) != 1 or not menus[k]:
             continue
-        for arm in ("stock", "nine", "q65"):
-            g = generator if arm in NARROW else gen
+        for arm in ("stock", "nine", trial.target):
+            g = generator if arm in trial.narrow else gen
             live = ssm.decode(source[t], g, feedback, selector=models[arm])
-            expected = picks[k][ARMS.index(arm)]
+            expected = picks[k][trial.arms.index(arm)]
             if (
                 live["verified"]
                 or live["selected"]["verified"]
@@ -109,7 +116,7 @@ def deliver(folder, weights, *, guarded=False):
             parity[arm] += 1
     delivery = {}
     returns = {}
-    for name, rs in groups(rows, guarded=guarded):
+    for name, rs in groups(rows, guarded=guarded, trial=trial):
         agg = Counter()
         for r in rs:
             before, after = outcome[digest(r["text"])]
@@ -125,14 +132,14 @@ def deliver(folder, weights, *, guarded=False):
         if any(len(r["facts"]) != 1 for r in rs):
             continue
         returns[name] = {}
-        for arm in RETURN:
+        for arm in trial.returns:
             c = Counter()
             for r in rs:
                 k = digest(r["text"])
                 c["n"] += 1
                 if not picks[k]:
                     continue
-                text = captions[menus[k][picks[k][ARMS.index(arm)]]]
+                text = captions[menus[k][picks[k][trial.arms.index(arm)]]]
                 f = bank[k]["frames"][arm]
                 if parse(text) != f:
                     raise ValueError("caption drift")
@@ -157,7 +164,7 @@ def deliver(folder, weights, *, guarded=False):
     for name in FAMILIES:
         v = returns[name]
         gates[name + "_nine"] = v["nine"]["g5_exact"] > v["stock"]["g5_exact"]
-        gates[name + "_wide"] = v["q65"]["g5_exact"] > max(
+        gates[name + "_wide"] = v[trial.target]["g5_exact"] > max(
             v[a]["g5_exact"] for a in ("stock", "q56")
         )
     result = {
@@ -169,7 +176,7 @@ def deliver(folder, weights, *, guarded=False):
             source,
             keys,
             bank,
-            group_fn=lambda data: groups(data, guarded=guarded),
+            group_fn=lambda data: groups(data, guarded=guarded, trial=trial),
         ),
         "extra": hashes,
         "journal_regression": ledger,

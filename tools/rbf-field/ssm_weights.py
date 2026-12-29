@@ -165,8 +165,9 @@ def verify(output=None, data=DATA, *, replay=False):
     return len(manifest)
 
 
-def install(dest, data=DATA, *, replay=False, q65=False):
+def install(dest, data=DATA, *, replay=False, q65=False, q65b=False):
     """Reject existing kits and keep partial writes outside the destination."""
+    q65 = q65 or q65b
     if q65 and replay:
         raise ValueError("Q65 is outside the historical replay inventory")
     if os.path.lexists(dest):
@@ -187,6 +188,18 @@ def install(dest, data=DATA, *, replay=False, q65=False):
             }:
                 raise ValueError("Unexpected Q65 readout")
             (kit / "q65.npz").write_bytes(raw)
+            count += 1
+        if q65b:
+            fit = receipt("q65b/fit.json", data)
+            if sha((kit / "q65.npz").read_bytes()) != fit["base"]:
+                raise ValueError("Q65b base mismatch")
+            raw = (data / "q65b/q65b.npz").read_bytes()
+            if sha(raw) != fit["model"]:
+                raise ValueError("Q65b fit mismatch")
+            arrays = read_arrays("q65b.npz", raw)
+            if set(arrays) != {"axes"} or arrays["axes"].shape != (1024, 6):
+                raise ValueError("Unexpected Q65b readout")
+            (kit / "q65b.npz").write_bytes(raw)
             count += 1
         kit.rename(dest)
     return count
@@ -210,13 +223,20 @@ if __name__ == "__main__":
     parser.add_argument(
         "--q65", action="store_true", help="Include the Q65 reader in a new full kit"
     )
+    parser.add_argument(
+        "--q65b",
+        action="store_true",
+        help="Include the Q65 reader and Q65b verb specialist in a new full kit",
+    )
     args = parser.parse_args()
+    if args.q65b and (not args.install or args.replay_layout):
+        parser.error("--q65b needs --install without --replay-layout")
     if args.q65 and (not args.install or args.replay_layout):
         parser.error("--q65 needs --install without --replay-layout")
     if args.replay_layout and not args.install:
         parser.error("--replay-layout requires --install")
     count = (
-        install(args.install, replay=args.replay_layout, q65=args.q65)
+        install(args.install, replay=args.replay_layout, q65=args.q65, q65b=args.q65b)
         if args.install
         else verify()
     )

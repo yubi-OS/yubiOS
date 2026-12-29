@@ -21,7 +21,7 @@ from q65_panel import ROOT
 from q65_score import score
 
 
-def gates(results, delivery, *, guarded=False):
+def gates(results, delivery, *, guarded=False, trial=q65_run.DEFAULT):
     decisions = {
         name: bool(results[name]) and all(results[name].values())
         for name in ("vector", "preservation", "source")
@@ -30,7 +30,7 @@ def gates(results, delivery, *, guarded=False):
     for family in q65_panel.FAMILIES:
         v = delivery["vector"][family]
         expected[family + "_nine"] = v["nine"]["g5_exact"] > v["stock"]["g5_exact"]
-        expected[family + "_wide"] = v["q65"]["g5_exact"] > max(
+        expected[family + "_wide"] = v[trial.target]["g5_exact"] > max(
             v[a]["g5_exact"] for a in ("stock", "q56")
         )
     runtime = delivery["runtime"]
@@ -47,8 +47,12 @@ def gates(results, delivery, *, guarded=False):
     if (
         delivery["passive"] != expected
         or runtime["reports"]
-        != sum(load(q65_run.archive("inventory.json", guarded))["counts"].values())
-        or any(runtime[a] != singles for a in ("stock", "nine", "q65"))
+        != sum(
+            load(q65_run.archive("inventory.json", guarded, trial=trial))[
+                "counts"
+            ].values()
+        )
+        or any(runtime[a] != singles for a in ("stock", "nine", trial.target))
         or delivery["journal_regression"] != load(ROOT.parent / "q64/ledger.json")
     ):
         raise ValueError("incomplete or inconsistent Q65 delivery")

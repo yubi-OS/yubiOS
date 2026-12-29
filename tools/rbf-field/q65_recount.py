@@ -11,6 +11,18 @@ from q55b_generate import parse
 from q61_sources import carrier
 
 ARMS = ("stock", "q56", "refit", "wide", "q64", "q64b", "nine", "q65")
+B_ARMS = (
+    "stock",
+    "q56",
+    "refit",
+    "wide",
+    "q64",
+    "q64b",
+    "q65_nine",
+    "q65",
+    "nine",
+    "q65b",
+)
 FAMILIES = ("request", "agenda")
 SOURCE = ("old", "stock", "prior", "bound", "direct")
 SIZES = {
@@ -61,12 +73,12 @@ def _paired(changes, size=32):
     }
 
 
-def _selected(menu, picks, bank):
+def _selected(menu, picks, bank, arms=ARMS):
     if not isinstance(menu, list) or not isinstance(picks, list):
         raise TypeError("invalid route")
     if not menu and not picks:
-        return [], dict.fromkeys(ARMS)
-    if len(menu) != 29 or len(set(menu)) != 29 or len(picks) != len(ARMS):
+        return [], dict.fromkeys(arms)
+    if len(menu) != 29 or len(set(menu)) != 29 or len(picks) != len(arms):
         raise ValueError("invalid menu or reader count")
     if any(type(j) is not int or not 0 <= j < len(bank) for j in menu):
         raise ValueError("invalid caption index")
@@ -81,8 +93,8 @@ def _selected(menu, picks, bank):
     if len(identities) != 1 or len(variants) != 24:
         raise ValueError("incomplete frame menu")
     selections = {}
-    for arm, index in zip(ARMS, picks, strict=True):
-        width = 9 if arm in ("stock", "nine") else 29
+    for arm, index in zip(arms, picks, strict=True):
+        width = 9 if arm in ("stock", "nine", "q65_nine") else 29
         if type(index) is not int or not 0 <= index < width:
             raise ValueError("invalid pick for " + arm)
         selections[arm] = frames[index]
@@ -144,15 +156,17 @@ def _report(facts, frames):
     }
 
 
-def _empty():
+def _empty(arms=ARMS):
     return {
-        "whole": {a: Counter() for a in ARMS},
+        "whole": {a: Counter() for a in arms},
         "source": {m: Counter() for m in SOURCE},
     }
 
 
-def recount(folder, *, sizes=None):
+def recount(folder, *, sizes=None, q65b=False):
     """Read exactly the locked panel, cuts, captions, menus, choices and picks."""
+
+    arms = B_ARMS if q65b else ARMS
 
     def read(name):
         return (Path(folder) / (name + ".json")).read_bytes()
@@ -162,7 +176,7 @@ def recount(folder, *, sizes=None):
         for name in ("panel", "cuts", "captions", "menu", "choices")
     )
     raw = read("picks")
-    if choices["arms"] != list(ARMS) or choices["picks"] != sha256(raw).hexdigest():
+    if choices["arms"] != list(arms) or choices["picks"] != sha256(raw).hexdigest():
         raise ValueError("reader order or picks changed")
     picks = json.loads(raw)
     if (
@@ -181,10 +195,10 @@ def recount(folder, *, sizes=None):
         if k not in menus:
             raise ValueError("missing observation")
         if k not in used:
-            used[k] = _selected(menus[k], picks[k], bank)
+            used[k] = _selected(menus[k], picks[k], bank, arms)
         return used[k]
 
-    counts = defaultdict(_empty)
+    counts = defaultdict(lambda: _empty(arms))
     differences = defaultdict(list)
     cells = set()
     for row in rows:
@@ -215,12 +229,26 @@ def recount(folder, *, sizes=None):
         if cell in cells:
             raise ValueError("duplicate or invalid comparison cell")
         cells.add(cell)
+        if q65b:
+            if view == "clean":
+                for arm in ("stock", "q56", "refit"):
+                    differences[family, "clean", arm].append(
+                        (block, whole[arm]["exact"], whole["q65b"]["exact"])
+                    )
+                differences[family, "clean", "nine"].append(
+                    (block, whole["stock"]["exact"], whole["nine"]["exact"])
+                )
+            else:
+                for field in ("exact", "direction"):
+                    differences[family, "nine_stock", field].append(
+                        (block, whole["stock"][field], whole["nine"][field])
+                    )
         if view == "clean":
             continue
-        for arm in ARMS[:-1]:
+        for arm in arms[:-1]:
             for field in ("exact", "direction"):
                 differences[family, arm, field].append(
-                    (block, whole[arm][field], whole["q65"][field])
+                    (block, whole[arm][field], whole[arms[-1]][field])
                 )
         for method in SOURCE:
             if method != "bound":
@@ -231,7 +259,7 @@ def recount(folder, *, sizes=None):
         raise ValueError("unused observation")
     paired = {f: defaultdict(dict) for f in FAMILIES}
     for (family, arm, field), values in differences.items():
-        paired[family][arm][field] = _paired(values)
+        paired[family][arm][field] = _paired(values, 16 if arm == "clean" else 32)
     return {
         "counts": dict(counts),
         "paired": {f: dict(items) for f, items in paired.items()},

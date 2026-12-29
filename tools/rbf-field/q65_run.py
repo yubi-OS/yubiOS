@@ -7,7 +7,7 @@ import numpy as np
 import ssm
 import ssm_codec
 from q53_data import load, save, sha
-from q55_data import batches
+from q55_data import batches, embeddings
 from q55_freeze import digest
 from q55b_generate import Generator, parse
 from q57_cache import stream
@@ -57,10 +57,20 @@ def frozen(folder, name, guarded=False, *, trial=DEFAULT):
     return load(file)
 
 
+def panel_stream(folder):
+    """Q65b freezes generated reports first and authored reports second."""
+    files = sorted(folder.glob("source[0-9]*.json"), key=lambda p: int(p.stem[6:]))
+    texts = [text for f in files for text in load(f)]
+    manifest = frozen(folder, "inventory", trial=Q65B)
+    if len(set(texts)) != len(texts) or digest("\n".join(texts)) != manifest["inputs"]:
+        raise ValueError("Q65b source order")
+    return embeddings(folder, "source", texts)
+
+
 def inputs(folder, weights, *, guarded=False, trial=DEFAULT):
     if lock(weights) != load(HISTORY / "fit.json"):
         raise ValueError("Q63 controls changed")
-    data, src = stream(folder, "source")
+    data, src = panel_stream(folder) if trial == Q65B else stream(folder, "source")
     spans, sub = stream(folder, "span")
     audit = frozen(folder, "inventory", guarded, trial=trial)
     design = frozen(folder, "design", guarded, trial=trial)

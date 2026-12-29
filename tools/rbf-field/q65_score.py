@@ -14,14 +14,14 @@ from q64b_panel import accepted
 from q64b_score import paired
 from q65_panel import FAMILIES, TYPES, history, signature
 from q65_recount import recount
-from q65_run import ARMS, NARROW, frozen
+from q65_run import DEFAULT, Q65B, frozen
 
 
-def record(folder, *, guarded=False):
-    rows = frozen(folder, "panel", guarded)
-    meta = frozen(folder, "lists", guarded)
-    choices = frozen(folder, "choices", guarded)
-    design = frozen(folder, "design", guarded)
+def record(folder, *, guarded=False, trial=DEFAULT):
+    rows = frozen(folder, "panel", guarded, trial=trial)
+    meta = frozen(folder, "lists", guarded, trial=trial)
+    choices = frozen(folder, "choices", guarded, trial=trial)
+    design = frozen(folder, "design", guarded, trial=trial)
     for name, h in (
         ("menu", meta["menu"]),
         ("captions", meta["captions"]),
@@ -31,10 +31,22 @@ def record(folder, *, guarded=False):
     ):
         if sha(folder / (name + ".json")) != h:
             raise ValueError("changed " + name)
-    if choices["arms"] != list(ARMS) or choices.get("variant") != (
-        "guarded" if guarded else None
+    if choices["arms"] != list(trial.arms) or choices.get("variant") != (
+        "q65b" if trial == Q65B else "guarded" if guarded else None
     ):
         raise ValueError("unregistered reader order")
+    if trial == Q65B:
+        import q65b_reader as reader
+
+        fit = trial.root / "fit.json"
+        if (
+            choices["fit"] != sha(fit)
+            or choices["code"] != sha(reader.__file__)
+            or choices["code"] != load(fit)["reader"]
+            or choices["model"] != load(fit)["base"]
+            or sha(trial.root / "q65b.npz") != load(fit)["model"]
+        ):
+            raise ValueError("changed Q65b reader or fit")
     cuts, captions, menus, picks = [
         load(folder / (k + ".json")) for k in ("cuts", "captions", "menu", "picks")
     ]
@@ -54,11 +66,11 @@ def record(folder, *, guarded=False):
             checked(
                 [{"text": captions[j], "frame": read(captions[j])} for j in indices]
             )
-        if (len(offered), len(picks[k])) not in ((0, 0), (29, len(ARMS))):
+        if (len(offered), len(picks[k])) not in ((0, 0), (29, len(trial.arms))):
             raise ValueError("wrong selection count")
         win = {}
-        for arm, j in zip(ARMS, picks[k]):
-            if type(j) is not int or not 0 <= j < (9 if arm in NARROW else 29):
+        for arm, j in zip(trial.arms, picks[k]):
+            if type(j) is not int or not 0 <= j < (9 if arm in trial.narrow else 29):
                 raise ValueError("wrong menu width")
             win[arm] = offered[j]
         bank[k] = {"offered": offered, "frames": win}
@@ -84,7 +96,7 @@ def record(folder, *, guarded=False):
     return rows, bank
 
 
-def groups(rows, *, guarded=False):
+def groups(rows, *, guarded=False, trial=DEFAULT):
     for family in FAMILIES:
         rs = [r for r in rows if r["type"] == family]
         yield family, [r for r in rs if r["view"] != "clean"]
@@ -94,7 +106,32 @@ def groups(rows, *, guarded=False):
         yield name, [r for r in rows if r["type"] == name]
     authored = [r for r in rows if r["type"] in ("single", "dual", "empty")]
     yield "authored", authored
-    seen = history()[1]
+    if trial == Q65B:
+        import q65b_panel
+
+        for name, flag in (("single_competition", True), ("single_clean", False)):
+            yield (
+                name,
+                [
+                    r
+                    for r in authored
+                    if r["type"] == "single" and r["competition"] == flag
+                ],
+            )
+        for name, flag in (("new_dyads", True), ("reused_dyads", False)):
+            yield (
+                name,
+                [
+                    r
+                    for r in rows
+                    if r["type"] in FAMILIES
+                    and r["view"] != "clean"
+                    and r["new_dyad"] == flag
+                ],
+            )
+        seen = q65b_panel.history()[1]
+    else:
+        seen = history()[1]
     if guarded:
         import q65_panel
 
@@ -111,7 +148,7 @@ def groups(rows, *, guarded=False):
 
 def whole(r, bank, arm):
     score = evaluate(r, bank, "whole", arm)
-    if arm == "nine":
+    if arm in ("nine", "q65_nine"):
         score["feedback"] = 9 * score["returned"]
         score["offered"] = int(
             len(r["facts"]) == 1
@@ -174,10 +211,12 @@ def agree(test, independent):
             raise ValueError("independent comparison failed " + key)
 
 
-def guard_regression(*, guarded=False):
+def guard_regression(*, guarded=False, trial=DEFAULT):
     from q64b_panel import rows
 
-    if guarded:
+    if trial == Q65B:
+        import q65b_source as reader
+    elif guarded:
         import q65_caution as reader
     else:
         reader = q65_source
@@ -189,29 +228,43 @@ def guard_regression(*, guarded=False):
         texts.extend(
             r["text"] for r in q65_panel.rows() if r["type"] in ("guard", "empty")
         )
+    if trial == Q65B:
+        for name in ("panel", "guarded-panel"):
+            texts.extend(
+                r["text"]
+                for r in load(DEFAULT.root / (name + ".json"))
+                if r["type"] in ("guard", "empty")
+            )
     return {
         "n": len(texts),
         "proposals": sum(bool(accepted(reader.infer(model, t))) for t in texts),
     }
 
 
-def score(folder, *, guarded=False):
+def score(folder, *, guarded=False, trial=DEFAULT):
     from q65_replica import SIZES
+    from q65b_panel import SIZES as B_SIZES
 
-    data, bank = record(folder, guarded=guarded)
-    audit = recount(folder, sizes=SIZES if guarded else None)
+    target = trial.target
+
+    data, bank = record(folder, guarded=guarded, trial=trial)
+    audit = recount(
+        folder,
+        sizes=B_SIZES if trial == Q65B else SIZES if guarded else None,
+        q65b=trial == Q65B,
+    )
     save(folder / "recount.json", audit)
     summary = {}
     tests = {}
     pairs = {}
-    for name, rs in groups(data, guarded=guarded):
+    for name, rs in groups(data, guarded=guarded, trial=trial):
         result = {"whole": {}, "source": {}}
         for branch, fn, arms in (
-            ("whole", whole, ARMS),
+            ("whole", whole, trial.arms),
             (
                 "source",
                 source,
-                ("old", "stock", "q56", "nine", "q65", "prior", "bound", "direct"),
+                ("old", "stock", "q56", "nine", target, "prior", "bound", "direct"),
             ),
         ):
             for arm in arms:
@@ -225,12 +278,12 @@ def score(folder, *, guarded=False):
         summary[name] = result
         if name not in FAMILIES:
             continue
-        pairs[name] = {a: reversals(rs, bank, a) for a in ARMS}
+        pairs[name] = {a: reversals(rs, bank, a) for a in trial.arms}
         tests[name] = {}
-        for a in ARMS[:-1]:
+        for a in trial.arms[:-1]:
             tests[name][a] = {}
             for metric in ("exact", "direction", "negative", "verb", "offered"):
-                z = compare(rs, bank, a, "q65", metric)
+                z = compare(rs, bank, a, target, metric)
                 if metric in ("exact", "direction"):
                     agree(z, audit["paired"][name][a][metric])
                 tests[name][a][metric] = z
@@ -239,14 +292,33 @@ def score(folder, *, guarded=False):
             for m in ("exact", "direction", "negative", "verb")
         }
         clean = [r for r in data if r["type"] == name and r["view"] == "clean"]
-        tests[name]["clean"] = {a: compare(clean, bank, a, "q65") for a in ARMS[:-1]}
+        tests[name]["clean"] = {
+            a: compare(clean, bank, a, target) for a in trial.arms[:-1]
+        }
         tests[name]["clean_nine"] = compare(clean, bank, "stock", "nine")
+        if trial == Q65B:
+            tests[name]["nine_prior"] = {
+                m: compare(rs, bank, "q65_nine", "nine", m)
+                for m in ("exact", "direction", "negative", "verb")
+            }
+            for metric in ("exact", "direction"):
+                agree(
+                    tests[name]["nine_stock"][metric],
+                    audit["paired"][name]["nine_stock"][metric],
+                )
+            for a in ("stock", "q56", "refit", "nine"):
+                z = (
+                    tests[name]["clean_nine"]
+                    if a == "nine"
+                    else tests[name]["clean"][a]
+                )
+                agree(z, audit["paired"][name]["clean"][a])
         tests[name]["source"] = {}
         for method in ("old", "stock", "prior", "direct"):
             z = compare(rs, bank, method, "bound", path=source)
             agree(z, audit["paired"][name]["source"][method])
             tests[name]["source"][method] = z
-    prior_guards = guard_regression(guarded=guarded)
+    prior_guards = guard_regression(guarded=guarded, trial=trial)
     vector, keep, scope = {}, {}, {}
     for name in FAMILIES:
         z = tests[name]
@@ -268,9 +340,22 @@ def score(folder, *, guarded=False):
         scope[name] = z["source"]["old"]["pass_gain"]
     single = summary["single"]["whole"]
     vector["single"] = single["nine"]["exact"] > single["stock"]["exact"] and all(
-        single["q65"]["exact"] > single[k]["exact"] for k in ("stock", "q56", "refit")
+        single[target]["exact"] > single[k]["exact"] for k in ("stock", "q56", "refit")
     )
-    keep["single"] = single["q65"]["exact"] >= single["q64b"]["exact"]
+    keep["single"] = single[target]["exact"] >= single["q64b"]["exact"]
+    if trial == Q65B:
+        for arm, prior in (("nine", "q65_nine"), (target, "q65")):
+            keep[arm + "_single_vs_q65"] = (
+                single[arm]["exact"] >= single[prior]["exact"]
+            )
+            keep[arm + "_clean_vs_q65"] = (
+                sum(
+                    summary[f + "_clean"]["whole"][arm]["exact"]
+                    - summary[f + "_clean"]["whole"][prior]["exact"]
+                    for f in FAMILIES
+                )
+                >= 0
+            )
     for name in ("single", "dual", "authored"):
         s = summary[name]["source"]
         scope[name] = s["bound"]["exact"] > s["old"]["exact"]
