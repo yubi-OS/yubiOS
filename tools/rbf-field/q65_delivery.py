@@ -134,7 +134,7 @@ def deliver(folder, weights, *, guarded=False, trial=DEFAULT):
             parity[arm] += 1
     delivery = {}
     returns = {}
-    for name, rs in groups(rows, guarded=guarded, trial=trial):
+    for name, rs in groups(rows, guarded=guarded, trial=trial, folder=folder):
         agg = Counter()
         for r in rs:
             before, after = outcome[digest(r["text"])]
@@ -194,7 +194,9 @@ def deliver(folder, weights, *, guarded=False, trial=DEFAULT):
             source,
             keys,
             bank,
-            group_fn=lambda data: groups(data, guarded=guarded, trial=trial),
+            group_fn=lambda data: groups(
+                data, guarded=guarded, trial=trial, folder=folder
+            ),
         ),
         "extra": {"batches": len(hashes), "rows": len(extra)}
         if trial in (Q65B, Q65C, CONFIRM)

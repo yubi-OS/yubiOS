@@ -50,3 +50,20 @@ python -B "$t/q65c_scope_score.py" --private "$inputs" --followup "$third" --evi
 ```
 
 The numerical environment was Python 3.12, NumPy 2.3.5, SciPy 1.17.0 and PyTorch 2.10.0 CPU. The manifest records the current dispatch code and retains the original dispatcher fingerprints and revision. The source readers and original outcomes remain distinct. [First amendment](COMMITMENT.md) · [Second amendment](EVIDENCE.md)
+
+## Joint confirmation
+
+The [fresh trial](confirmation/PLAN.md) combines the unchanged Q65c vector selector and the second source amendment. It has its own [inventory](confirmation/inventory.json), [model and source fingerprints](confirmation/fingerprints.json), [choice receipt](confirmation/seal.json), [paired scores](confirmation/results.json), [independent recount](confirmation/recount.json), [repairs and losses](confirmation/mechanism.json), [delivery](confirmation/delivery.json) and [joint decision](confirmation/gates.json). Do not pool it with the registered run. Each has 158 paired checks. Only the original has the diagnostic score removals.
+
+The first two commands below use public files only. For the remaining commands set `joint` to the extracted `ssm-q65c-confirmation-inputs.zip`. The older archives are not needed for this run. The input archive contains the historical text needed to check disjointness and the archived nonassertions.
+
+```bash
+python -B "$t/q65c_replay.py" --confirmation --fingerprints
+python -B "$t/q65c_replay.py" --confirmation
+(cd "$joint" && sha256sum -c SHA256SUMS)
+python -B "$t/q65c_replay.py" --confirmation --private "$joint"
+python -B "$t/ssm.py" decode "$joint/query.f32" --weights "$kit" --cache "$joint/cache.json" --selector q65c-nine
+python -B "$t/ssm.py" events "$joint/example.txt" --q65c-evidence --weights "$kit" --cache "$joint/cache.json"
+```
+
+In both manifests the `repository` map covers the actual files used for replay. The private fit receipt identifies the parameter files by content and the public fit summary names their roles. `inputs` covers the private text, indices and menu receipts. The source batch digest covers ordered report and span inputs. The selection receipt commits to keys, choices and the exact passive captions requested for delivery. The numerical replay rebuilds these from the supplied bytes and compares the final output files. None of these checks treats the same embeddings as an independent statistical replication.
