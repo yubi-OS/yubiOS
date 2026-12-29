@@ -55,6 +55,9 @@ def test_reader_indices_are_local_to_their_width():
     menu = list(reversed(range(29)))
     picks = [0, 28, 0, 0, 0, 0, 8, 27]
     _, selected = audit._selected(menu, picks, bank)
+    assert audit._selected(menu, picks, bank + [None])[1] == selected
+    with pytest.raises(ValueError, match="unrecognized caption"):
+        audit._selected([29] + menu[1:], picks, bank + [None])
     assert selected["q65"] == bank[1]
     assert selected["stock"] == bank[28]
     for arm, bad in (

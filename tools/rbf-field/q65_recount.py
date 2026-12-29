@@ -71,6 +71,9 @@ def _selected(menu, picks, bank):
     if any(type(j) is not int or not 0 <= j < len(bank) for j in menu):
         raise ValueError("invalid caption index")
     frames = [bank[j] for j in menu]
+    # Chart references share the key bank but must never appear as offers.
+    if None in frames:
+        raise ValueError("unrecognized caption")
     identities = {
         (frozenset((f["actor"], f["recipient"])), f["count"], f["item"]) for f in frames
     }
@@ -172,8 +175,6 @@ def recount(folder):
     ):
         raise ValueError("invalid observation inventory")
     bank = [parse(t) for t in captions]
-    if None in bank:
-        raise ValueError("unrecognized caption")
     used = {}
 
     def lookup(k):

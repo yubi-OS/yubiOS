@@ -95,7 +95,11 @@ def groups(rows):
     seen = history()[1]
     yield (
         "unseen_facts",
-        [r for r in authored if all(signature(f) not in seen for f in r["facts"])],
+        [
+            r
+            for r in authored
+            if r["facts"] and all(signature(f) not in seen for f in r["facts"])
+        ],
     )
 
 

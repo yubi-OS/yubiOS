@@ -165,14 +165,29 @@ def verify(output=None, data=DATA, *, replay=False):
     return len(manifest)
 
 
-def install(dest, data=DATA, *, replay=False):
+def install(dest, data=DATA, *, replay=False, q65=False):
     """Reject existing kits and keep partial writes outside the destination."""
+    if q65 and replay:
+        raise ValueError("Q65 is outside the historical replay inventory")
     if os.path.lexists(dest):
         raise FileExistsError(dest)
     dest.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=dest.parent) as scratch:
         kit = Path(scratch) / "kit"
         count = verify(kit, data, replay=replay)
+        if q65:
+            raw = (data / "q65/q65.npz").read_bytes()
+            if sha(raw) != receipt("q65/fit.json#model", data):
+                raise ValueError("Q65 fit mismatch")
+            arrays = read_arrays("q65.npz", raw)
+            if {k: v.shape for k, v in arrays.items()} != {
+                "center": (1024,),
+                "offset": (46,),
+                "axes": (1024, 46),
+            }:
+                raise ValueError("Unexpected Q65 readout")
+            (kit / "q65.npz").write_bytes(raw)
+            count += 1
         kit.rename(dest)
     return count
 
@@ -192,11 +207,18 @@ if __name__ == "__main__":
         action="store_true",
         help="Install only the files accepted by the frozen Q63 through Q64b numerical replays",
     )
+    parser.add_argument(
+        "--q65", action="store_true", help="Include the Q65 reader in a new full kit"
+    )
     args = parser.parse_args()
+    if args.q65 and (not args.install or args.replay_layout):
+        parser.error("--q65 needs --install without --replay-layout")
     if args.replay_layout and not args.install:
         parser.error("--replay-layout requires --install")
     count = (
-        install(args.install, replay=args.replay_layout) if args.install else verify()
+        install(args.install, replay=args.replay_layout, q65=args.q65)
+        if args.install
+        else verify()
     )
     print(f"Verified {count} release checksums. See manifest.json for evidence types.")
     if args.q53_inputs:
