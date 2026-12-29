@@ -17,12 +17,14 @@
     "tools/rbf-field/q65_score.py": "c9ae98d50b7040f1dd49a45767d37bb86a39dfba290859a7a65a0e48f9e3ae58",
     "tools/rbf-field/q65_recount.py": "166f6abd504c1d03ece5c5a30082d8c07f9438383bb55edea49c5a686cd57def",
     "tools/rbf-field/q65_delivery.py": "16cdb2f3c6d14b5a11d359349ff9f1f1b067360c7d60249985211dab52c6463b",
-    "tools/rbf-field/q65_events.py": "e408265f00a29b81add19b01ec56bc532aa92d5db1f2bcd2a0fbe2e06915ef86",
-    "tools/rbf-field/ssm.py": "442d89f919b6dbc285b5735a773843160bcde14ac6f5712a87c01102accbcdc4",
+    "tools/rbf-field/q65_events.py": "aa783b4d8a5f1f4738005d6f59d2e32e37f3ccaee949380c3b5fc8e50b6b4d0d",
+    "tools/rbf-field/ssm.py": "34bfe44680097a559388147baffc61b5396e191f50117b9e1aa35bdc10f782c1",
     "papers/data/rbf-field/q65c/inventory.json": "48d65f5f7fff5c933abdc156ba54cdd28fc977264b6643c4b685a4e20478c89f",
     "papers/data/rbf-field/q65c/design.json": "bf7ce20eb3c3664b959ee90697b968bc4f01a8bb23c57a8d6f325af5a8a17aae",
     "papers/data/rbf-field/q65c/fit.json": "8311aad228ca8ca662f04bf5a9b726a392857098fb6a1dce5259c4fedbaec39f",
-    "papers/data/rbf-field/q65c/lists.json": "8e5272e92ca8f09e96e170df94e0156de908b662d5212dd70b12473f3e24c8df"
+    "papers/data/rbf-field/q65c/lists.json": "8e5272e92ca8f09e96e170df94e0156de908b662d5212dd70b12473f3e24c8df",
+    "tools/rbf-field/q65c_commitment.py": "2363d7c2862964dd6702538e44a3f9102a02624e9fd93eba24df949dab478e5b",
+    "tools/rbf-field/q65c_scope_run.py": "5ba4d57c9026bec272d53f6d8b20c456c9b719cf45b8cd41f37f890c55600455"
   },
   "inputs": {
     "blind.json": "6e8c18cb2d468e31ee715d6511d101f661601b71a56f35ddf5e593e8c40662e4",
@@ -34,5 +36,12 @@
     "lists.json": "eecc32ab10b946320577d85e13a310c366330cae818abd7f9ca9171203ef5067",
     "fit.json": "19f9308eeb86ef6cd37ea6f348e7860063b9ccd8dcaab8d886dbe6820f6d8083"
   },
-  "source_batches": "63994f8c275e94bd47dba26b8571145cffc909ee894449d56c2ae2a4fc5648cd"
+  "source_batches": "63994f8c275e94bd47dba26b8571145cffc909ee894449d56c2ae2a4fc5648cd",
+  "registered": {
+    "revision": "e69f87c4091e77e294183400ea15e95de68aa00a",
+    "dispatch": {
+      "tools/rbf-field/q65_events.py": "e408265f00a29b81add19b01ec56bc532aa92d5db1f2bcd2a0fbe2e06915ef86",
+      "tools/rbf-field/ssm.py": "442d89f919b6dbc285b5735a773843160bcde14ac6f5712a87c01102accbcdc4"
+    }
+  }
 }
