@@ -31,16 +31,16 @@ WIDTHS = {9: ("stock", "nine"), 29: ("q56", "q65d")}
 CONTROLS = ("q56", "unlocked", "old_verbs")
 
 
-def inputs(kit):
+def inputs(kit, trial=Q65D):
     """Recreate the batch receipts in memory, including spans solely for hashing."""
-    checkpoints()
-    lock = load(ROOT / "fingerprints.json")
+    checkpoints(trial=trial)
+    lock = load(trial.root / "fingerprints.json")
     for name in ("panel", "cuts", "captions", "menu", "lists"):
         file = kit / (name + ".json")
         if sha(file) != lock["inputs"][file.name]:
             raise ValueError("Q65d input drift " + name)
-    choices = frozen(kit, "choices", trial=Q65D)
-    picks = frozen(kit, "picks", trial=Q65D)
+    choices = frozen(kit, "choices", trial=trial)
+    picks = frozen(kit, "picks", trial=trial)
     rows, cuts = load(kit / "panel.json"), load(kit / "cuts.json")
     texts = sorted((r["text"] for r in rows), key=digest)
     captions = load(kit / "captions.json")
@@ -59,7 +59,7 @@ def inputs(kit):
     if (
         digest(json.dumps(src, sort_keys=True)) != lock["source_batches"]
         or keys != choices["keys"]
-        or choices["arms"] != list(Q65D.arms)
+        or choices["arms"] != list(trial.arms)
         or choices["lists"] != sha(kit / "lists.json")
     ):
         raise ValueError("Q65d batches or menu drift")

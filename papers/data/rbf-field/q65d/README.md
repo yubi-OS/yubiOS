@@ -95,3 +95,22 @@ python -B "$t/ssm.py" events "$recovery/example.txt" --weights "$kit" --cache "$
 ```
 
 The source output carries clause bounds and, where applicable, a `context` or `warrant` entry inside `scope`. Keep those with the event. An unqualified passive caption is insufficient to reconstruct temporal restrictions or who corroborated the claim.
+
+## Additional prospective validation
+
+[Decision rule](validation/PLAN.md) · [Hashes](validation/fingerprints.json) · [Seal](validation/seal.json) · [Counts](validation/results.json) · [Recount](validation/recount.json) · [Fields](validation/diagnostics.json) · [Transitions](validation/mechanism.json) · [Evidence](validation/warrants-results.json) · [Delivery](validation/delivery.json) · [Joint verdict](validation/gates.json)
+
+The fourth trial uses the two-margin sender exception at 29 and the identical nine-option and source routes from recovery. The private kit is `ssm-q65d-validation-inputs.zip`. Set `validation` to the extracted directory. The empirical percentile check runs on all four public tables. The [retrospective rule audit](dual-audit.json) uses only the three earlier kits.
+
+```bash
+python -B "$t/q65d_replay.py" --validation --fingerprints
+python -B "$t/q65d_replay.py" --validation
+python -B "$t/q65d_precision.py"
+(cd "$validation" && sha256sum -c SHA256SUMS)
+python -B "$t/q65d_replay.py" --validation --private "$validation"
+python -B "$t/q65d_dual_audit.py" --private "$primary" "$confirmation" "$recovery"
+for sel in q65d-dual-nine q65d-dual; do
+  python -B "$t/ssm.py" decode "$validation/query.f32" --weights "$kit" --cache "$validation/cache.json" --selector "$sel"
+done
+python -B "$t/ssm.py" events "$validation/example.txt" --weights "$kit" --cache "$validation/cache.json" --q65d-recovery
+```
