@@ -86,19 +86,27 @@ def diagnostics(folder, *, guarded=False, trial=DEFAULT):
                 clean_repaired=int(clean != gold and cue == gold),
             )
     failed = []
+    by_type = defaultdict(Counter)
     for r in rows:
         if r["type"] not in ("single", "dual", "empty", "open", "guard", "two"):
             continue
         bound = prediction(r, bank, "bound")
         direct = prediction(r, bank, "direct")
-        if bound != r["facts"]:
+        if trial == Q65B:
+            by_type[r["type"]].update(
+                n=1,
+                direct_error=int(direct != r["facts"]),
+                bound_error=int(bound != r["facts"]),
+                lost_at_binding=int(direct == r["facts"] and bound != direct),
+            )
+        elif bound != r["facts"]:
             failed.append({"id": r["id"], "direct": direct, "bound": bound})
     result = {
         "errors": errors,
         "edits": contrast,
         "cells": cells,
         "expansion": joint,
-        "source_failures": failed,
+        "source_failures": by_type if trial == Q65B else failed,
     }
     save(folder / "diagnostics.json", result)
     return result

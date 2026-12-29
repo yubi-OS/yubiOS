@@ -132,7 +132,7 @@ def supplemental(folder, kit):
 
 def run(folder, kit=None, history=None):
     prepare(folder, history)
-    if not (ROOT / "choices.json").exists():
+    if not (ROOT / "seal.json").exists():
         return dict(supplemental(folder, kit), refit=history is not None)
     public_feedback(folder)
     weights = folder / "weights"
@@ -145,7 +145,7 @@ def run(folder, kit=None, history=None):
         check(folder, "lists.json")
         restore(folder, kit, "keys")
         q65_run.choose(folder, weights, trial=TRIAL)
-        check(folder, "choices.json")
+        q65_run.frozen(folder, "choices", trial=TRIAL)
         restore(folder, kit, "extra")
         delivery = deliver(folder, weights, trial=TRIAL)
         check(folder, "delivery.json")
