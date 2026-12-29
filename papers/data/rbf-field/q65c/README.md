@@ -67,3 +67,31 @@ python -B "$t/ssm.py" events "$joint/example.txt" --q65c-evidence --weights "$ki
 ```
 
 In both manifests the `repository` map covers the actual files used for replay. The private fit receipt identifies the parameter files by content and the public fit summary names their roles. `inputs` covers the private text, indices and menu receipts. The source batch digest covers ordered report and span inputs. The selection receipt commits to keys, choices and the exact passive captions requested for delivery. The numerical replay rebuilds these from the supplied bytes and compares the final output files. None of these checks treats the same embeddings as an independent statistical replication.
+
+## Final calibrated selector
+
+The [last comparison](final/PLAN.md) uses the frozen [residual parameters](final/verbs.npz) and [training manifest](final/calibration.json) on top of the Q65b installation. The specialist changes only on estimated low-competition reports. No prior results are overwritten. In the final directory `nine` and `q65c` mean the calibrated selectors. `changes.json` uses the original Q65c on the exact same menus as the before condition.
+
+Set `last` to the extracted `ssm-q65c-final-inputs.zip`. The public replay needs only the checkout. Regenerating the additional weights uses the primary and joint archives from above. Use the same environment and run from the repository root.
+
+```bash
+base=papers/data/rbf-field/q65c/final
+python -B "$t/q65c_replay.py" --final --fingerprints
+python -B "$t/q65c_replay.py" --final
+rebuild=$(mktemp -d)
+python -B "$t/q65c_calibrate.py" "$inputs" "$joint" "$rebuild"
+cmp "$base/verbs.npz" "$rebuild/verbs.npz"
+cmp "$base/calibration.json" "$rebuild/calibration.json"
+(cd "$last" && sha256sum -c SHA256SUMS)
+python -B "$t/q65c_replay.py" --final --private "$last"
+python -B "$t/q65c_calibration_check.py" "$last"
+python -B "$t/ssm.py" decode "$last/query.f32" --weights "$kit" --cache "$last/cache.json" --selector q65c-calibrated
+python -B "$t/ssm.py" decode "$last/query.f32" --weights "$kit" --cache "$last/cache.json" --selector q65c-calibrated-nine
+python -B "$t/ssm.py" events "$last/example.txt" --q65c-evidence --weights "$kit" --cache "$last/cache.json"
+```
+
+The controlled triplets share participants and targets within each block. Score changes within a triplet or across readers are dependent. Inspect [the exact paired results](final/results.json), [the independent count reconstruction](final/recount.json), [field changes](final/changes.json), [the downstream checks](final/delivery.json) and [the joint decision](final/gates.json) separately. [Source and model hashes](final/fingerprints.json) identify the replay files. The Git history preserves each earlier dispatch version.
+
+## Private input integrity
+
+[Archive checksums](archives.json) cover each complete ZIP and its inner `SHA256SUMS` file. Compare `sha256sum` of the original ZIP or the extracted manifest against the corresponding public digest, then verify every entry from the extraction directory. Repacking a ZIP can change its outer digest. Neither archive hashes nor file equality establish that a sampled population represents unrestricted language.

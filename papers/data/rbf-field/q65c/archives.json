@@ -1,0 +1,32 @@
+{
+  "ssm-q65c-commitment-inputs.zip": {
+    "bytes": 21802396,
+    "sha256": "f2eca0ea7401b76cfe46d9c0561b0384fca0d42de767894e4bc39b0d49c07981",
+    "manifest_sha256": "f110685517dfb8018de7a1202fb966147fc9e01f9397ab505a8be14a924b02d5",
+    "verified_entries": 51
+  },
+  "ssm-q65c-confirmation-inputs.zip": {
+    "bytes": 67638144,
+    "sha256": "71fbc5154e456e919550e8f0b2a5add40ec85dbf83924a70d0ee2a712fd41c9c",
+    "manifest_sha256": "2527da0b3156d63c7ee83cc56907cba07850f2f337fd11748d499b038c6ba9ec",
+    "verified_entries": 156
+  },
+  "ssm-q65c-evidence-inputs.zip": {
+    "bytes": 22015621,
+    "sha256": "88399bb3339210e48b3d9123a5b25889acc3b545a71506a88f0f5b45e3ad4d06",
+    "manifest_sha256": "fca962683e9cddb0127564833f7fe26f28defbfa65d80d96469520ec6439d3a5",
+    "verified_entries": 52
+  },
+  "ssm-q65c-final-inputs.zip": {
+    "bytes": 69523611,
+    "sha256": "f7371574f31c4769c6248ed6e98ded1d30b3df2784740b7577d9e6d4faf3e506",
+    "manifest_sha256": "c58e98d6e090a84478a5408292d734ea66a4f71f98c533e071305b3d309cd156",
+    "verified_entries": 160
+  },
+  "ssm-q65c-inputs.zip": {
+    "bytes": 67287909,
+    "sha256": "138684209bd32c742291dab2b1f60c50c842ae9aa02e301bd4fb4b243e81c9e9",
+    "manifest_sha256": "93a4f9ed830fb61f1d7408b059d34e5803e4b185f3183941704bffe7d85ed672",
+    "verified_entries": 152
+  }
+}

@@ -16,7 +16,7 @@ from q65c_reader import Reader
 from q65c_replay import fingerprints
 
 
-def check(archive):
+def verified_inputs(archive):
     import shutil
     from tempfile import TemporaryDirectory
 
@@ -42,7 +42,6 @@ def check(archive):
     kit = archive
     captions = load(kit / "captions.json")
     menus = load(kit / "menu.json")
-    grouped = defaultdict(list)
     if (kit / "vectors").exists():
         # Restore only the ordered sources and keys. Never regenerate feedback.
         from q55_data import batches
@@ -66,6 +65,12 @@ def check(archive):
 
     if sha(trainer) != load(FINAL.root / "calibration.json")["trainer"]:
         raise ValueError("changed fitting code")
+    return rows, bank, menus, captions, source, keys, reader
+
+
+def check(archive):
+    rows, bank, menus, captions, source, keys, reader = verified_inputs(archive)
+    grouped = defaultdict(list)
     for r in rows:
         group = r["type"]
         if group not in ("request", "agenda", "single"):
