@@ -43,6 +43,7 @@ def test_locked_trials_keep_independent_arm_orders_and_widths():
 
 
 def test_panel_stream_refuses_permuted_inputs_before_opening_vectors(tmp_path):
+    (tmp_path / "inventory.json").write_bytes((ROOT / "inventory.json").read_bytes())
     save(tmp_path / "source0.json", ["arbitrary"])
     with pytest.raises(ValueError, match="source order"):
         q65_run.panel_stream(tmp_path)
