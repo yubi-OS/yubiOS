@@ -5,6 +5,7 @@ from collections import Counter
 import q64_panel
 import q64b_bind
 import q65c_commitment as amended
+import q65c_evidence
 import q65c_panel
 import q65c_source as original
 from q53_data import load, save
@@ -21,9 +22,11 @@ from q65_panel import signature
 ROOT = q65c_panel.ROOT
 
 
-def challenge(folder, prior):
-    reports = load(folder / "second.json")
+def challenge(folder, prior, *, revised=False):
+    reports = load(folder / ("third.json" if revised else "second.json"))
     earlier = load(prior / "panel.json") + load(prior / "old-evidence.json")
+    if revised:
+        earlier += load(folder / "second.json")
     old, seen = q65c_panel.history()
     old = old | {r["text"] for r in earlier}
     seen = seen | {signature(f) for r in earlier for f in r["facts"]}
@@ -44,7 +47,9 @@ def challenge(folder, prior):
             continue
         f = r["facts"][0]
         b, j = r["block"], r["form"]
-        if r["flip"] != bool(b % 2) or f["negative"] != bool((j + b // 2) % 2):
+        if r["flip"] != (bool(b % 2) != revised) or f["negative"] != bool(
+            (j + b // 2) % 2
+        ):
             continue
         clause = phrase(f, "active", True)[:-1]
         suspended = (
@@ -53,12 +58,21 @@ def challenge(folder, prior):
             f"Evidence that {clause} has yet to emerge.",
             f"The conjecture that {clause} is being debated.",
         )[j]
+        positive = f"The audit conclusively established that {clause}."
+        if revised:
+            suspended = (
+                f"Investigators have yet to establish that {clause}.",
+                f"It sounds as if {clause}, but we cannot be sure.",
+                f"The panel has still to verify that {clause}.",
+                f"The minutes suggest that {clause}, without confirmation.",
+            )[j]
+            positive = f"The inspectors found that {clause}."
         reports.extend(
             [
                 {"type": "withheld", "text": suspended, "facts": []},
                 {
                     "type": "confirmed",
-                    "text": f"The audit conclusively established that {clause}.",
+                    "text": positive,
                     "facts": [f],
                 },
             ]
@@ -68,9 +82,9 @@ def challenge(folder, prior):
     return reports
 
 
-def trace(model, text):
+def trace(model, text, *, revised=False):
     first = original.infer(model, text)
-    second = amended.infer(model, text)
+    second = (q65c_evidence if revised else amended).infer(model, text)
     for a, b in zip(first, second, strict=True):
         if a != b and not (
             a["scope"] == "asserted"
@@ -83,14 +97,14 @@ def trace(model, text):
     return first, second
 
 
-def prepare(folder, prior):
-    reports = challenge(folder, prior)
+def prepare(folder, prior, *, revised=False):
+    reports = challenge(folder, prior, revised=revised)
     base, binding, model = q64_panel.models(), q64b_bind.fit(), amended.fit()
     inputs = set()
     cuts = {}
     for r in reports:
         text = r["text"]
-        before, after = trace(model, text)
+        before, after = trace(model, text, revised=revised)
         old = q64_panel.spans(text, base)["accepted"]
         prior_trace = q64b_bind.infer(binding, text)
         cuts[digest(text)] = {
