@@ -47,6 +47,7 @@ Use --selector q64 to combine Q56 and wide Q62b with frozen field gates.
 Use events --q64 for assertion spans, separate roles and passive readback.
 Use --selector q64b for single-vector polarity or events --q64b for source binding.
 Use --selector q65 for 29 options or q65-nine for the original nine.
+Use --selector q65e or q65e-nine for Q65e and events --q65e for its source reader.
 Use --selector q65d-confirm or q65d-confirm-nine for the confirmation trial.
 Use --selector q65d-dual or q65d-dual-nine for the validation trial.
 Use events --q65d-recovery for the source recovery trial.
@@ -170,10 +171,12 @@ def _selector(mode, weights):
         "q65d",
         "q65d-confirm",
         "q65d-dual",
+        "q65e",
         "q65c-nine",
         "q65d-nine",
         "q65d-confirm-nine",
         "q65d-dual-nine",
+        "q65e-nine",
         "q65c-calibrated",
         "q65c-calibrated-nine",
         "q65-guarded",
@@ -187,6 +190,10 @@ def _selector(mode, weights):
         return None
     if not file.is_file():
         raise ValueError(f"Q56 requires {file}")
+    if mode in ("q65e", "q65e-nine"):
+        from q65e_reader import Reader
+
+        return Reader(weights)
     if mode in ("q65d-dual", "q65d-dual-nine"):
         from q65d_dual_reader import Reader
 
@@ -468,6 +475,11 @@ def main(argv=None):
     )
     variants = extract.add_mutually_exclusive_group()
     variants.add_argument(
+        "--q65e",
+        action="store_true",
+        help="Check corroboration and assertion scope with the Q65e source reader.",
+    )
+    variants.add_argument(
         "--q65d-recovery",
         action="store_true",
         help="Keep direct and time-scoped claims separate from reported evidence.",
@@ -615,17 +627,19 @@ def main(argv=None):
                 "q65d",
                 "q65d-confirm",
                 "q65d-dual",
+                "q65e",
                 "q65c-nine",
                 "q65d-nine",
                 "q65d-confirm-nine",
                 "q65d-dual-nine",
+                "q65e-nine",
                 "q65c-calibrated",
                 "q65c-calibrated-nine",
                 "q65-guarded",
                 "q65-guarded-nine",
             ),
             default="auto",
-            help="Auto uses Q56 when installed. Joint60 uses q60.npz with the original keys. Projected adds five swap keys per unanchored event. Relative adds two more probes. Q62 and Q62b use thirteen event candidates. Q63, q62b-wide, q64, q64b, q65, q65b, q65c, q65d, q65d-confirm, q65d-dual, q65c-calibrated and q65-guarded use 29. Q65-nine, q65b-nine, q65c-nine, q65d-nine, q65d-confirm-nine, q65d-dual-nine, q65c-calibrated-nine and q65-guarded-nine use nine. Install Q65b through Q65d with ssm_weights.py --install DIR --q65b. Explicit selection requires --cache or --cloudflare.",
+            help="Auto uses Q56 when installed. Joint60 uses q60.npz with the original keys. Projected adds five swap keys per unanchored event. Relative adds two more probes. Q62 and Q62b use thirteen event candidates. Q63, q62b-wide, q64, q64b, q65, q65b, q65c, q65d, q65d-confirm, q65d-dual, q65e, q65c-calibrated and q65-guarded use 29. Q65-nine, q65b-nine, q65c-nine, q65d-nine, q65d-confirm-nine, q65d-dual-nine, q65e-nine, q65c-calibrated-nine and q65-guarded-nine use nine. Install Q65b through Q65e with ssm_weights.py --install DIR --q65b. Explicit selection requires --cache or --cloudflare.",
         )
         _source(
             sub,
@@ -698,7 +712,8 @@ def main(argv=None):
             with a.report.open("r", encoding="utf-8", newline="") as report:
                 text = report.read(4097)
             if (
-                a.q65d_recovery
+                a.q65e
+                or a.q65d_recovery
                 or a.q65d_complement
                 or a.q65d
                 or a.q65c_evidence
@@ -712,7 +727,9 @@ def main(argv=None):
             ):
                 from q65_events import decode as read_q65
 
-                if a.q65d_recovery:
+                if a.q65e:
+                    from q65e_source import fit
+                elif a.q65d_recovery:
                     from q65d_recovery import fit
                 elif a.q65d_complement:
                     from q65d_complement import fit
@@ -735,6 +752,7 @@ def main(argv=None):
                     q65b=a.q65b,
                     q65c=a.q65c,
                     q65d=a.q65d,
+                    q65e=a.q65e,
                     complement=a.q65d_complement,
                     recovery=a.q65d_recovery,
                     commitment=a.q65c_commitment,
@@ -825,6 +843,7 @@ def main(argv=None):
             "q65d",
             "q65d-confirm",
             "q65d-dual",
+            "q65e",
             "q65c-calibrated",
             "q65-guarded",
         ):

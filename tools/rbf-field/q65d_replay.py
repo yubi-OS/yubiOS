@@ -28,6 +28,10 @@ ROOT = TRIAL.root
 
 
 def _panel(trial):
+    if trial == q65_run.Q65E:
+        import q65e_panel
+
+        return q65e_panel
     if trial == TRIAL:
         return q65d_panel
     if trial == q65_run.D_CONFIRM:
@@ -46,6 +50,8 @@ def _panel(trial):
 
 
 def evidence_mode(trial):
+    if trial == q65_run.Q65E:
+        return "q65e"
     return (
         "recovery"
         if trial in (q65_run.D_RECOVERY, q65_run.D_VALIDATE)
@@ -63,6 +69,24 @@ def checkpoints(kit=None, trial=TRIAL):
     source = "q65d_source.py" if trial == TRIAL else "q65d_complement.py"
     if trial in (q65_run.D_RECOVERY, q65_run.D_VALIDATE):
         source = "q65d_recovery.py"
+    if trial == q65_run.Q65E:
+        import q65e_fit
+
+        source = "q65e_source.py"
+        trained = load(trial.root / "training.json")
+        if (
+            trained["model"] != sha(trial.root / "construction.npz")
+            or trained["trainer"] != sha(q65e_fit.__file__)
+            or trained["controlled"] != 10752
+            or trained["rows"] != 11136
+            or len(trained["training"]) != 7
+        ):
+            raise ValueError("construction checkpoint drift")
+        for path, entry in zip(q65e_fit.PANELS, trained["training"], strict=True):
+            if entry["study"] != str(path.relative_to(ROOT.parent)) or entry[
+                "rows"
+            ] != (1536 if path in q65e_fit.C_PANELS else 1632):
+                raise ValueError("construction training history drift")
     training = load(ROOT / "training.json")
     base = load(q65_run.DEFAULT.root / "fit.json")
     prior = load(q65_run.Q65B.root / "fit.json")
@@ -124,7 +148,7 @@ def _check_split(split, conditions, size):
 
 def check_warrants(report, archive, *, confirmation=False):
     """Audit the separate evidence gate. Passive readback remains diagnostic."""
-    for k in ("warrants", "attribution"):
+    for k in () if confirmation == "q65e" else ("warrants", "attribution"):
         if archive[k + ".json"] != report["inputs"][k]:
             raise ValueError("evidence input mismatch")
     fresh = report["fresh"]
@@ -266,6 +290,10 @@ def aggregate(trial=TRIAL):
     """Verify the public arithmetic without implying access to the observations."""
     panel = _panel(trial)
     checkpoints(trial=trial)
+    if trial == q65_run.Q65E:
+        from q65e_check import check as check_e
+
+        return check_e(trial.root)
     inventory = load(trial.root / "inventory.json")
     menus = load(trial.root / "lists.json")
     seal = load(trial.root / "seal.json")
@@ -308,12 +336,19 @@ def run(folder, kit, trial=TRIAL):
         shutil.copyfile(kit / name, folder / name)
     panel.inventory(folder)
     panel.prepare(folder)
-    check(folder, "inventory.json", "design.json", trial=trial)
+    if trial == q65_run.Q65E:
+        check(folder, "inventory.json", trial=trial)
+        shutil.copyfile(kit / "private-receipts.json", folder / "private-receipts.json")
+        q65_run.frozen(folder, "design", trial=trial)
+    else:
+        check(folder, "inventory.json", "design.json", trial=trial)
     weights = folder / "weights"
     ssm_weights.install(weights, replay=True)
     fit = load(kit / "fit.json")
     selector = (
-        "q65d_dual_reader.py"
+        "q65e_reader.py"
+        if trial == q65_run.Q65E
+        else "q65d_dual_reader.py"
         if trial == q65_run.D_VALIDATE
         else "q65d_confirm_reader.py"
         if confirmation
@@ -378,11 +413,18 @@ if __name__ == "__main__":
         action="store_true",
         help="Check the prospective dual-margin test",
     )
+    parser.add_argument(
+        "--q65e",
+        action="store_true",
+        help="Replay the Q65e construction and testimony trial",
+    )
     args = parser.parse_args()
-    if sum((args.recovery, args.confirmation, args.validation)) > 1:
+    if sum((args.recovery, args.confirmation, args.validation, args.q65e)) > 1:
         parser.error("choose one Q65d panel")
     selected = (
-        q65_run.D_VALIDATE
+        q65_run.Q65E
+        if args.q65e
+        else q65_run.D_VALIDATE
         if args.validation
         else q65_run.D_RECOVERY
         if args.recovery

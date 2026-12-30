@@ -36,6 +36,10 @@ def readers(confirmation=False):
         return READERS
     import q65d_complement
 
+    if confirmation == "q65e":
+        import q65e_source
+
+        return {**readers("recovery"), "q65e": q65e_source}
     if confirmation == "recovery":
         import q65d_recovery
 
@@ -167,7 +171,7 @@ def gates(tables, *, confirmation=False):
     if set(tables) != set(readers(confirmation)):
         raise ValueError("wrong evidence comparison readers")
     for stage in ("direct", "bound"):
-        proposed = tables["q65d"][stage]["all"]
+        proposed = tables["q65e" if confirmation == "q65e" else "q65d"][stage]["all"]
         prior = [tables[key][stage]["all"] for key in baselines]
         if any(t["n"] != 48 for t in [proposed, *prior]):
             raise ValueError("wrong number of matched triplets")
@@ -221,5 +225,14 @@ def run(folder, weights, *, confirmation=False):
             "wreturn_sha256": _fingerprint(return_log),
         },
     }
+    if confirmation == "q65e":
+        # Check source attribution locally, keeping batch identities private.
+        from q65e_panel import ROOT
+
+        archive = load(ROOT / "inventory.json")["archive"]
+        for key in ("warrants", "attribution"):
+            if report["inputs"][key] != archive[key + ".json"]:
+                raise ValueError("evidence input mismatch")
+        report["inputs"] = {k: report["inputs"][k] for k in ("wspan", "wreturn")}
     save(folder / "warrants-results.json", report)
     return report

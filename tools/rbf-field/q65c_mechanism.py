@@ -1,10 +1,10 @@
-"""Aggregate matched Q65c and Q65d transitions without exporting observations or choices."""
+"""Aggregate matched Q65c through Q65e transitions without exporting observations or choices."""
 
 from pathlib import Path
 
 import q65_score
 from q53_data import save
-from q65_run import D_TRIALS, Q65C
+from q65_run import D_TRIALS, Q65C, Q65E
 
 READERS = {
     "nine": ("q65b_nine", "q65_nine", "stock"),
@@ -13,6 +13,10 @@ READERS = {
 D_READERS = {
     "nine": ("q65c_nine", "q65_nine", "stock"),
     "q65d": ("q65c", "q65", "q56"),
+}
+E_READERS = {
+    "nine": ("q65d_nine", "q65c_nine", "q65_nine", "stock"),
+    "q65e": ("q65d", "q65c", "q65", "q56"),
 }
 GROUPS = (
     "request",
@@ -70,7 +74,9 @@ def _whole(rows, bank, *, trial=Q65C):
         (key,) = row["branches"]["whole"]
         pairs.append((_values(fact), bank[key]["frames"]))
     result = {"n": len(pairs), "missing": sum(not frames for _, frames in pairs)}
-    comparisons = D_READERS if trial in D_TRIALS else READERS
+    comparisons = (
+        E_READERS if trial == Q65E else D_READERS if trial in D_TRIALS else READERS
+    )
     for after, readers in comparisons.items():
         result[after] = {before: _compare(pairs, before, after) for before in readers}
     return result

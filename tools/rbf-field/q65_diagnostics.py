@@ -8,7 +8,7 @@ from q65_panel import FAMILIES
 from q65_run import (
     B_TRIALS,
     DEFAULT,
-    Q65D,
+    Q65E,
 )
 from q65_score import prediction, record, whole
 
@@ -21,7 +21,7 @@ def classify(r, bank, arm):
         return "route"
     if pred == target:
         return "correct"
-    if target not in entry["offered"][: 9 if arm in Q65D.narrow else 29]:
+    if target not in entry["offered"][: 9 if arm in Q65E.narrow else 29]:
         return "unavailable"
     fields = {k for k in target if pred[k] != target[k]}
     if fields == {"actor", "recipient"}:

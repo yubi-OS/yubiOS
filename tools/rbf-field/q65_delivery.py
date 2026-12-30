@@ -30,6 +30,7 @@ from q65_run import (
     Q65B,
     Q65C,
     Q65D,
+    Q65E,
     frozen,
     inputs,
     readers,
@@ -69,7 +70,11 @@ def deliver(folder, weights, *, guarded=False, trial=DEFAULT):
     generator = Generator(weights)
     gen = AllVerbs(generator)
     models = readers(weights, folder / "q65.npz", guarded=guarded, trial=trial)
-    if trial in (D_RECOVERY, D_VALIDATE):
+    if trial == Q65E:
+        import q65e_source
+
+        fitted = q65e_source.fit()
+    elif trial in (D_RECOVERY, D_VALIDATE):
         import q65d_recovery
 
         fitted = q65d_recovery.fit()
@@ -121,6 +126,7 @@ def deliver(folder, weights, *, guarded=False, trial=DEFAULT):
             q65c=trial == Q65C,
             evidence_scope=trial in (CONFIRM, FINAL),
             q65d=trial == Q65D,
+            q65e=trial == Q65E,
             complement=trial == D_CONFIRM,
             recovery=trial in (D_RECOVERY, D_VALIDATE),
         )

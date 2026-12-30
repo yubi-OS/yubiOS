@@ -25,8 +25,10 @@ B_ARMS = (
 )
 C_ARMS = (*B_ARMS[:-2], "q65b_nine", "q65b", "nine", "q65c")
 D_ARMS = (*C_ARMS[:-2], "q65c_nine", "q65c", "nine", "q65d")
+E_ARMS = (*D_ARMS[:-2], "q65d_nine", "q65d", "nine", "q65e")
 NARROW = ("stock", "nine", "q65_nine", "q65b_nine")
 D_NARROW = (*NARROW, "q65c_nine")
+E_NARROW = (*D_NARROW, "q65d_nine")
 FAMILIES = ("request", "agenda")
 SOURCE = ("old", "stock", "prior", "bound", "direct")
 SIZES = {
@@ -98,8 +100,9 @@ def _selected(menu, picks, bank, arms=ARMS):
     if len(identities) != 1 or len(variants) != 24:
         raise ValueError("incomplete frame menu")
     selections = {}
+    narrow = E_NARROW if arms == E_ARMS else D_NARROW if arms == D_ARMS else NARROW
     for arm, index in zip(arms, picks, strict=True):
-        width = 9 if arm in (D_NARROW if arms == D_ARMS else NARROW) else 29
+        width = 9 if arm in narrow else 29
         if type(index) is not int or not 0 <= index < width:
             raise ValueError("invalid pick for " + arm)
         selections[arm] = frames[index]
@@ -168,14 +171,24 @@ def _empty(arms=ARMS):
     }
 
 
-def recount(folder, *, sizes=None, q65b=False, q65c=False, q65d=False):
+def recount(folder, *, sizes=None, q65b=False, q65c=False, q65d=False, q65e=False):
     """Read exactly the locked panel, cuts, captions, menus, choices and picks."""
 
-    if sum((q65b, q65c, q65d)) > 1:
+    if sum((q65b, q65c, q65d, q65e)) > 1:
         raise ValueError("choose one recount version")
-    arms = D_ARMS if q65d else C_ARMS if q65c else B_ARMS if q65b else ARMS
+    arms = (
+        E_ARMS
+        if q65e
+        else D_ARMS
+        if q65d
+        else C_ARMS
+        if q65c
+        else B_ARMS
+        if q65b
+        else ARMS
+    )
     if sizes is None:
-        sizes = C_SIZES if q65c or q65d else SIZES
+        sizes = C_SIZES if q65c or q65d or q65e else SIZES
 
     def read(name):
         return (Path(folder) / (name + ".json")).read_bytes()
@@ -238,7 +251,7 @@ def recount(folder, *, sizes=None, q65b=False, q65c=False, q65d=False):
         if cell in cells:
             raise ValueError("duplicate or invalid comparison cell")
         cells.add(cell)
-        if q65b or q65c or q65d:
+        if q65b or q65c or q65d or q65e:
             if view == "clean":
                 for arm in ("stock", "q56", "refit"):
                     differences[family, "clean", arm].append(
@@ -252,7 +265,11 @@ def recount(folder, *, sizes=None, q65b=False, q65c=False, q65d=False):
                     differences[family, "nine_stock", field].append(
                         (block, whole["stock"][field], whole["nine"][field])
                     )
-                    if q65d:
+                    if q65e:
+                        differences[family, "nine_q65d", field].append(
+                            (block, whole["q65d_nine"][field], whole["nine"][field])
+                        )
+                    if q65d or q65e:
                         differences[family, "nine_q65c", field].append(
                             (block, whole["q65c_nine"][field], whole["nine"][field])
                         )

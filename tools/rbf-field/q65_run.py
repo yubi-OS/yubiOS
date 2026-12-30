@@ -69,7 +69,14 @@ D_CONFIRM = replace(Q65D, root=Q65D.root / "confirmation")
 D_RECOVERY = replace(Q65D, root=Q65D.root / "recovery")
 D_VALIDATE = replace(Q65D, root=Q65D.root / "validation")
 D_TRIALS = (Q65D, D_CONFIRM, D_RECOVERY, D_VALIDATE)
-C_TRIALS = (Q65C, CONFIRM, FINAL, *D_TRIALS)
+Q65E = Trial(
+    ROOT.parent / "q65e",
+    "q65e",
+    Q65D.arms[:-2] + ("q65d_nine", "q65d", "nine", "q65e"),
+    (*Q65D.narrow, "q65d_nine"),
+    (*Q65D.returns, "q65d_nine", "q65e"),
+)
+C_TRIALS = (Q65C, CONFIRM, FINAL, *D_TRIALS, Q65E)
 B_TRIALS = (Q65B, *C_TRIALS)
 
 
@@ -81,6 +88,15 @@ def archive(name, guarded=False, *, trial=DEFAULT):
 
 def frozen(folder, name, guarded=False, *, trial=DEFAULT):
     file = folder / (name + ".json")
+    if trial == Q65E and name == "design":
+        receipt = load(folder / "private-receipts.json")
+        data = load(file)
+        public = load(trial.root / file.name)
+        if sha(file) != receipt["inputs"][file.name] or any(
+            data[k] != public[k] for k in ("source_code", "spans", "reader")
+        ):
+            raise ValueError("changed Q65e source design")
+        return data
     if trial in C_TRIALS and name == "lists":
         if sha(file) != sha(folder / "frozen" / file.name):
             raise ValueError("changed private Q65c lists")
@@ -201,8 +217,8 @@ def readers(weights, file, *, guarded=False, trial=DEFAULT):
             from q65c_reader import Reader as Selective
 
         additional.extend([Selective(weights, file)] * 2)
-    if trial in D_TRIALS:
-        if trial == D_VALIDATE:
+    if trial in (*D_TRIALS, Q65E):
+        if trial in (D_VALIDATE, Q65E):
             from q65d_dual_reader import Reader as Joint
         elif trial in (D_CONFIRM, D_RECOVERY):
             from q65d_confirm_reader import Reader as Joint
@@ -210,6 +226,10 @@ def readers(weights, file, *, guarded=False, trial=DEFAULT):
             from q65d_reader import Reader as Joint
 
         additional.extend([Joint(weights, file)] * 2)
+    if trial == Q65E:
+        from q65e_reader import Reader as Candidate
+
+        additional.extend([Candidate(weights, file)] * 2)
     return dict(
         zip(
             trial.arms,

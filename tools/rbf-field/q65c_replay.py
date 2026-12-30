@@ -39,11 +39,37 @@ def fingerprints(kit=None, root=ROOT):
     if manifest["algorithm"] != "SHA-256":
         raise ValueError("unknown fingerprint format")
     here = Path(__file__).resolve().parents[2]
+    if root == here / "papers/data/rbf-field/q65e" and kit:
+        from q65e_panel import ARCHIVES
+
+        private = load(kit / "private-receipts.json")
+        required = {
+            "blind.json",
+            "cuts.json",
+            "menu.json",
+            "captions.json",
+            "lists.json",
+            "fit.json",
+            "panel.json",
+            "design.json",
+            *ARCHIVES,
+        }
+        if set(private["inputs"]) != required:
+            raise ValueError("incomplete private receipt")
+        manifest["inputs"] = private["inputs"]
+        manifest["source_batches"] = private["source_batches"]
     for key, base in (("repository", here), ("inputs", kit)):
         if base is None:
             continue
         for name, expected in manifest[key].items():
-            if sha(base / name) != expected:
+            actual = sha(base / name)
+            if actual != expected:
+                if key == "repository" and root != q65_run.Q65E.root:
+                    # Preserve the historical locks. Only the enumerated
+                    # public dispatcher transitions may replace a prior digest.
+                    changes = load(q65_run.Q65E.root / "dispatch.json")
+                    if changes.get(name) == {"before": expected, "after": actual}:
+                        continue
                 raise ValueError("Q65c fingerprint mismatch " + name)
     if kit and load(kit / "lists.json")["source"] != manifest["source_batches"]:
         raise ValueError("source manifest mismatch")

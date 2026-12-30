@@ -78,6 +78,7 @@ def controlled(
     seed=SEED,
     history_fn=history,
     previous_file="primary.json",
+    extra_history=(),
     statements=_statement,
     views=_views,
     rotation=2,
@@ -101,6 +102,8 @@ def controlled(
         earlier.extend(load(folder / "primary.json"))
     if previous_file == "recovery.json":
         earlier.extend(load(folder / "confirmation.json"))
+    for filename in extra_history:
+        earlier.extend(load(folder / filename))
     fresh = joint._fresh_pairs(previous + earlier, rng)
     slots = {}
     for r in previous:
