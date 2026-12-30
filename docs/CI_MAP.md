@@ -197,16 +197,19 @@ Bake-driven from `yubiOS-bake.hcl`:
   `<sha>`/`latest` multi-arch index.
 - `ci_dev_image.yml` — TEST-only image with software FIDO2 (swu2f, ADR-026).
   Bake `yubios-dev-ci` then `yubios-dev`. Publishes `dev-<sha>`/`dev`.
-- `ci_assured_image.yml` — **new**: assured cloud node image (vTPM + StrongBox
-  Pair Quorum) from `Containerfile.assured`. 4 jobs (`build` amd64 + arm64
-  matrix, `merge-manifest`, `verify-attest`, legacy `ci-callback`). Bake
+- `ci_assured_image.yml` builds the assured cloud node image (vTPM + StrongBox
+  Pair Quorum) from `Containerfile.assured`. On pull requests a separate
+  read-only `attestation-tests` job runs `tests/unit/test_yubios_attest.py`
+  on the PR commit with simulated devices and real Unix sockets. The four
+  image jobs are `build` (amd64 + arm64 matrix), `merge-manifest`,
+  `verify-attest` and the legacy `ci-callback`. Bake
   `yubios-assured-ci` (build + two-clean-build arm64 equality proof) then
   `yubios-assured`; publishes `0mniteck/yubios:assured-<sha>` and the floating
   `assured` tag, with a manifest-tag guard that refuses any non-`assured` tag.
-  The only builder that also triggers on `pull_request` (main, paths
-  `Containerfile.assured`, `yubiOS-bake.hcl`, its own workflow file,
-  `usr/lib/yubiOS/attest/**`); publication jobs gate on
-  `workflow_dispatch && Docker_push == true`, so PR runs are build/proof only.
+  Pull requests to main trigger this workflow for changes to `Containerfile`,
+  `Containerfile.assured`, `yubiOS-bake.hcl`, `yubiOS.rego`, the workflow file
+  or `usr/lib/yubiOS/attest/**`. Publication jobs require
+  `workflow_dispatch && Docker_push == true`.
   Its `Docker_push` input is `required: true` (same as `ci_dev_image.yml`).
 - `ci_mkosi-installer.yml` — mkosi disk image + signed-UKI verification +
   ARM64 reproducibility proof (amd64 + arm64 primary + arm64-repro rebuild) +
