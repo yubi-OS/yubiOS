@@ -1,0 +1,16 @@
+# Q65e research and design choices
+
+The [last Q65d panel](../q65d/validation/gates.json) improved average recovery while missing three preservation bounds and tying the first evidence reader. The problem is where and what to protect. The previous sender fit learned one mixed mapping across constructions. The stricter speaker probe threw away legitimate confirmations. Both require separate controls.
+
+| Evidence from the literature | Testable consequence here |
+| --- | --- |
+| [Regression bugs in NLP updates](https://aclanthology.org/2021.acl-long.515/) and [positive-congruent training](https://arxiv.org/abs/2011.09161) study damage to previously correct predictions. | Keep the matched Q56 margin inside the decision, count repairs and losses separately and test against multiple references. This is an inference rule with no guarantee of zero regressions. |
+| [Grammatical role probes and word order](https://aclanthology.org/2022.acl-short.71/) motivate separating order from plausible lexical assignments. | Use the same participants in both directions. Learn separate active, dative, fronted and passive mappings, and compare with a single shared mapping. True construction labels are training-only. |
+| [Last-layer retraining](https://arxiv.org/abs/2204.02937) and [regularization for group shifts](https://arxiv.org/abs/1911.08731) examine features already present in a representation and the gap between average and group performance. | Keep BGE-M3 frozen. Compare regularized readouts and a higher contribution from historically rare authored examples. This does not implement group DRO or confer a worst-case guarantee. |
+| [Source-relative factuality](https://aclanthology.org/J12-2002/), [GRaSP](https://aclanthology.org/L16-1187/) and [modal dependency parsing](https://aclanthology.org/2021.acl-long.122/) distinguish an event from a source's commitment to it. | Require an identifiable attributed claim, evidence about its content and a compatible speaker. Preserve signed evidence and original offsets. Report unrelated evidence, uncertainty and actual corroboration both separately and jointly. |
+
+## Development limits
+
+We used the three Q65c and four Q65d studies for development. Exploratory fits omitted each Q65d study in turn, with reused dyads allowed. Checks included global ridge, construction-specific ridge, participant-specific fits, pair kernels, hard versus continuous routing, score versus role-only reference gaps, different reference weights and target blends, and weights of 1, 4 and 8 on earlier authored singles. A construction oracle was diagnostic only. Parameter selection used these development reports. These checks have no confirmatory status. Stability on separately authored reports and clean lower bounds mattered alongside raw counts. The [source audit](source-audit.json) is likewise retrospective. It measures direct proposal scope only.
+
+The new group labels refer to six transfer constructions and a fixed vocabulary. They do not imply universal grammatical categories. Neither raw embeddings nor per-report choices are published. There is no independent sample of arbitrary real-world reports. A pass on this panel would still need separate coverage and deployment review.
