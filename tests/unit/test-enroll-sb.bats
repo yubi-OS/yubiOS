@@ -235,7 +235,122 @@ make_db_crt() {
   run ! grep -q '^efi-updatevar' "$STUB_LOG"
 }
 
-@test "enroll fails when SetupMode stays 1 after the PK write" {
+deferred_firmware() {
+  stub uname 'echo x86_64'
+  export STUB_PK_NO_FLIP=1
+  SECUREBOOT_FILE="${SETUPMODE_FILE/SetupMode-/SecureBoot-}"
+  printf '\006\000\000\000\000' > "$SECUREBOOT_FILE"
+  export YUBIOS_SB_REPLAY_TEST=1
+  export YUBIOS_UKI_SYNC_SH="$W/no-uki-sync"
+}
+
+@test "ARM enrollment still fails when SetupMode stays 1 after the PK write" {
+  deferred_firmware
+  stub uname 'echo aarch64'
+  run "$SB_SH" enroll
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"SetupMode still 1 after PK write"* ]]
+  [ ! -e "$YUBIOS_SB_ENROLLED_MARK" ]
+}
+
+@test "x86 vendor setup: verify owner variables, sign and verify the ESP, prove lockdown only after reboot" {
+  deferred_firmware
+  local f
+  local -a images=(systemd/systemd-bootx64.efi BOOT/BOOTX64.EFI Linux/bootc/os.efi systemd/drivers/yubios-ima-mokvar-x64.efi)
+  for f in "${images[@]}"; do
+    mkdir -p "$YUBIOS_ESP/EFI/${f%/*}"
+    echo original > "$YUBIOS_ESP/EFI/$f"
+  done
+  # Same no-argument invocation as step 1 of the wizard.
+  run "$SB_SH"
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"SB_LOCKDOWN_PENDING "*"setupmode=1 secureboot=0 pk=owner kek=owner db=owner"*"replay=deferred"* ]]
+  [[ "$output" != *"SB_LOCKDOWN_OK"* ]]
+  [[ "$output" == *"SB_RESIGN_OK images=4"* ]]
+  [ "$(grep -c '^efi-updatevar ' "$STUB_LOG")" = 3 ]
+  [ "$(grep -c '^sbverify ' "$STUB_LOG")" = 4 ]
+  for f in "${images[@]}"; do grep -qx SIGNED "$YUBIOS_ESP/EFI/$f"; done
+  [ -f "$YUBIOS_SB_ENROLLED_MARK" ]
+  [ -f "$YUBIOS_SB_KEYDIR/.enrolled" ]
+  [ -f "$YUBIOS_RUN_DIR/sb-enrolled-this-boot" ]
+  run "$SB_SH" enroll
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"Already enrolled"* ]]
+  rm "$YUBIOS_RUN_DIR/sb-enrolled-this-boot"
+  run "$YUBIOS_VERIFY_SB_SH" --context boot
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"SB_LOCKDOWN_FAIL"*"setupmode=1"* ]]
+  set_setup_mode 0
+  run "$YUBIOS_VERIFY_SB_SH" --context boot
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"reasons=secureboot=0"* ]]
+  printf '\006\000\000\000\001' > "$SECUREBOOT_FILE"
+  run "$YUBIOS_VERIFY_SB_SH" --context boot
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"SB_LOCKDOWN_OK context=boot setupmode=0 secureboot=1"*"replay=rejected:owner_pk_stale"* ]]
+}
+
+@test "x86 pending refuses a missing or wrong PK, KEK or db before marking or signing" {
+  deferred_firmware
+  make_esp_images
+  stub efi-readvar 'if [ "$2" = "$STUB_CORRUPT" ]; then
+    if [ "$STUB_CORRUPTION" = missing ]; then rm -f "$YUBIOS_EFIVARS/$2-"*
+    else echo wrong >> "$YUBIOS_EFIVARS/$2-"*; fi
+  fi
+  exit 0'
+  export STUB_CORRUPT STUB_CORRUPTION
+  for STUB_CORRUPT in PK KEK db; do
+    for STUB_CORRUPTION in missing wrong; do
+      run "$SB_SH" all
+      [ "$status" -ne 0 ]
+      [[ "$output" != *"SB_LOCKDOWN_PENDING"* ]]
+      [ ! -e "$YUBIOS_SB_ENROLLED_MARK" ]
+      [ ! -e "$YUBIOS_SB_KEYDIR/.enrolled" ]
+      [ ! -e "$YUBIOS_RUN_DIR/sb-enrolled-this-boot" ]
+      run ! grep -q '^systemd-sbsign' "$STUB_LOG"
+    done
+  done
+}
+
+@test "x86 deferral is restricted to an initially unsecured vendor Setup Mode boot" {
+  deferred_firmware
+  printf '\006\000\000\000\001' > "$SECUREBOOT_FILE"
+  run "$SB_SH" enroll
+  [ "$status" -ne 0 ]
+  rm "$SECUREBOOT_FILE"
+  run "$SB_SH" enroll
+  [ "$status" -ne 0 ]
+  printf '\006\000\000\000\000' > "$SECUREBOOT_FILE"
+  set_setup_mode 0
+  stage_pk_null_everywhere
+  run "$SB_SH" enroll
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"applying initial"* ]]
+  [ ! -e "$YUBIOS_SB_ENROLLED_MARK" ]
+}
+
+@test "x86 pending signing retry checks ownership again without rewriting keys" {
+  deferred_firmware
+  make_esp_images
+  run env STUB_SBVERIFY_FAIL=1 "$SB_SH" all
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"Signature did not verify"* ]]
+  [[ "$output" != *"SB_RESIGN_OK"* ]]
+  grep -qx enroll-pending "$YUBIOS_RUN_DIR/sb-enrolled-this-boot"
+  local pk="${SETUPMODE_FILE/SetupMode-/PK-}"
+  mv "$pk" "$W/saved-pk"
+  run "$SB_SH" all
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"PK=not-owner"* ]]
+  mv "$W/saved-pk" "$pk"
+  run "$SB_SH" all
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"SB_RESIGN_OK"* ]]
+  [ "$(grep -c '^efi-updatevar ' "$STUB_LOG")" = 3 ]
+  grep -qx enroll-pending-signed "$YUBIOS_RUN_DIR/sb-enrolled-this-boot"
+}
+
+@test "enroll fails when SetupMode stays 1 without a readable SecureBoot variable" {
   export STUB_PK_NO_FLIP=1
   run "$SB_SH" enroll
   [ "$status" -eq 1 ]
@@ -448,7 +563,7 @@ stage_pk_null_everywhere() {
   grep -q '^record_auth_time()' "$SB_SH"
   grep -qF 'cmp -s PK.auth "$ESP/EFI/yubiOS/secureboot/PK.auth"' "$SB_SH"
   grep -qF 'sync -f "$d"' "$SB_SH"
-  grep -qF -- '--context enroll' "$SB_SH"
+  grep -qF -- '--context "$ctx"' "$SB_SH"
   grep -qF 'for c in "$ESP" /efi /boot /boot/efi' "$SB_SH"
 }
 
@@ -514,6 +629,7 @@ stage_pk_null_everywhere() {
   [ "$status" -eq 1 ]
   [[ "$output" == *"SB_LOCKDOWN_FAIL context=enroll"* ]]
   [[ "$output" == *"replay_ci_pk_null_accepted"* ]]
+  [ -f "$YUBIOS_SB_ENROLLED_MARK" ]
   [[ "$output" == *"healed"* ]]
   [[ "$output" == *"Do not reboot."* ]]
   run grep '^efi-updatevar' "$STUB_LOG"
