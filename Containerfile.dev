@@ -224,6 +224,13 @@ RUN for d in /usr/lib/systemd /usr/lib/yubiOS /usr/lib/pam.d /usr/lib/dracut /us
     done && \
     test -z "$(find /usr/lib/systemd /usr/lib/yubiOS /etc/systemd -xdev ! -type l -perm /022 -print -quit)"
 
+# Opt-in x86 diagnostic only. This must precede rootfs sealing and UKI generation.
+ARG DEV_X86_RD_BREAK=0
+RUN if [ "$DEV_X86_RD_BREAK" = "1" ]; then \
+      test "$(uname -m)" = x86_64 && \
+      printf '%s\n' 'kargs = ["rd.break=pre-mount"]' > /usr/lib/bootc/kargs.d/60-yubiOS-x86-diagnostic.toml; \
+    fi
+
 # ── Composefs digest pinning & 2-layer UKI parity (Path V8) ──
 # Clean build leftovers, remove the base image's pre-built UKI so ukify hashes this
 # dev rootfs, normalize mtimes to SOURCE_DATE_EPOCH, flatten rootfs_prep into the

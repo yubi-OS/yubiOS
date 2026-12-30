@@ -44,6 +44,12 @@ variable "PUSH" {
   description = "Use registry output and immutable publish tags when true."
 }
 
+variable "DEV_TAG_PREFIX" {
+  type        = string
+  default     = "dev"
+  description = "Dev tag namespace; dev-diagnostic adds the x86-only pre-mount break."
+}
+
 variable "LOCAL_TAG" {
   type        = string
   default     = ""
@@ -349,11 +355,14 @@ target "yubios-dev" {
   }
   dockerfile = "Containerfile.dev"
   platforms  = [PLATFORM]
+  args = {
+    DEV_X86_RD_BREAK = DEV_TAG_PREFIX == "dev-diagnostic" && ARCH == "amd64" ? "1" : "0"
+  }
   tags = PUSH ? [
-    ref("dev-${GIT_SHA}-${ARCH}"),
+    ref("${DEV_TAG_PREFIX}-${GIT_SHA}-${ARCH}"),
   ] : concat(
-    ["yubios:dev-${ARCH}"],
-    LOCAL_TAG != "" ? ["yubios:${LOCAL_TAG}-dev"] : [],
+    ["yubios:${DEV_TAG_PREFIX}-${ARCH}"],
+    LOCAL_TAG != "" ? ["yubios:${LOCAL_TAG}-${DEV_TAG_PREFIX}"] : [],
   )
 }
 
