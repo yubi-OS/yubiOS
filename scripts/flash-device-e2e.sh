@@ -328,7 +328,7 @@ validate_flash_config
 # mounting removable media, or invoking the installer. This runs before host
 # cleanup, signing, or guard_block_device (which may unmount target partitions).
 probe_amd64_on_rock1() {
-  local repo="docker.io/0mniteck/yubios" digest manifest arch
+  local repo="docker.io/0mniteck/yubios" digest manifest="" arch native_digest native_tag
   [ "$CROSS_AMD64_ACTIVE" = 1 ] || die "AMD64 rock1 mode is not enabled"
   [[ "$OS_IMAGE" =~ ^docker\.io/0mniteck/yubios(:[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}|@sha256:[0-9a-f]{64})$ ]] ||
     die "REFUSING: cross-architecture preflight requires an explicit yubiOS image reference"
@@ -370,7 +370,25 @@ probe_amd64_on_rock1() {
   [ "$arch" = amd64 ] || die "REFUSING: preflight image is not AMD64"
   sudo timeout --kill-after=10s 120s podman run --rm --pull=never --arch amd64 --network=none --read-only --cap-drop=all \
     --entrypoint /bin/sh "$CROSS_AMD64_REF" -ec 'test "$(uname -m)" = x86_64; bootc --version; bootc install to-filesystem --help >/dev/null'
-  log "stage=amd64-bootc-no-media-preflight-pass image=$CROSS_AMD64_REF"
+  # The privileged installer must be native, but its source remains the AMD64 image.
+  # For a pinned child, resolve its channel index and require the AMD64 digest to match.
+  if [ -z "$manifest" ]; then
+    if [ "$(sudo podman image inspect "$CROSS_AMD64_REF" --format '{{ index .Labels "yubiOS.image.kind" }}')" = dev-test ]; then
+      native_tag="$repo:dev"
+    else
+      native_tag="$repo:latest"
+    fi
+    manifest="$(sudo timeout --kill-after=5s 60s podman manifest inspect "$native_tag")"
+    [ "$(jq -er '[.manifests[] | select(.platform.os=="linux" and .platform.architecture=="amd64") | .digest] | if length==1 then .[0] else error("expected exactly one AMD64 image") end' <<< "$manifest")" = "$digest" ] ||
+      die "Pinned AMD64 image has no matching native installer in $native_tag"
+  fi
+  native_digest="$(jq -er '[.manifests[] | select(.platform.os=="linux" and .platform.architecture=="arm64") | .digest] | if length==1 then .[0] else error("expected exactly one ARM64 image") end' <<< "$manifest")"
+  [[ "$native_digest" =~ ^sha256:[0-9a-f]{64}$ ]] || die "Invalid ARM64 installer image digest"
+  NATIVE_ARM_REF="$repo@$native_digest"
+  sudo timeout --kill-after=30s 90m nice -n 10 ionice -c2 -n5 podman pull --retry=0 --policy missing --arch arm64 "$NATIVE_ARM_REF"
+  sudo timeout --kill-after=10s 120s podman run --rm --pull=never --arch arm64 --network=none --read-only --cap-drop=all \
+    --entrypoint /bin/sh "$NATIVE_ARM_REF" -ec 'test "$(uname -m)" = aarch64; bootc --version; bootc install to-filesystem --help >/dev/null; bootctl --help | grep -F -- "--all-architectures"; bootctl --help | grep -F -- "--install-source"; bootctl --help | grep -F -- "--variables="'
+  log "stage=amd64-bootc-no-media-preflight-pass image=$CROSS_AMD64_REF installer=$NATIVE_ARM_REF"
 }
 
 if [ "${1:-}" = "--probe-amd64-on-rock1" ]; then
@@ -909,26 +927,51 @@ EOF
       PRELOAD_ENV=(-e LD_PRELOAD=/var/tmp/libnofsync.so)
     fi
   fi
-  sudo env TMPDIR="$TMPDIR" "${THROTTLE[@]}" podman run --rm "${TARGET_RUN_PLATFORM[@]}" --privileged --pid=host --ipc=host \
-    --security-opt label=type:unconfined_t \
-    -v /var/lib/containers:/var/lib/containers \
-    -v "$TMPDIR:/var/tmp" \
-    -e TMPDIR=/var/tmp \
-    -e TOKIO_WORKER_THREADS=1 \
-    -e RAYON_NUM_THREADS=1 \
-    "${PRELOAD_ENV[@]}" \
-    -v /dev:/dev \
-    -v "$MNT_DIR:/target" \
-    "$RESOLVED_OS" \
-    taskset -c 0 bootc install to-filesystem \
-      --source-imgref="containers-storage:${RESOLVED_OS}" \
-      --target-imgref="${TARGET_IMGREF}" \
-      --composefs-backend \
-      --disable-selinux \
-      --bootloader=systemd \
-      --root-mount-spec="" \
-      --skip-finalize \
-      /target
+  if [ "$CROSS_AMD64_ACTIVE" = 1 ]; then
+    # Execute bootc natively; let bootctl use the signed x86 EFI files from the image.
+    mkdir "$WORK_DIR/native-bin"
+    cat > "$WORK_DIR/native-bin/bootctl" <<'EOF_BOOTCTL'
+#!/bin/sh
+set -eu
+case "${1:-}" in
+  install) exec /usr/bin/bootctl "$@" --all-architectures --install-source=image --variables=no ;;
+  --help|--version) exec /usr/bin/bootctl "$@" ;;
+  *) echo "Unexpected bootctl invocation; refusing" >&2; exit 64 ;;
+esac
+EOF_BOOTCTL
+    chmod 0755 "$WORK_DIR/native-bin/bootctl"
+    sudo env TMPDIR="$TMPDIR" "${THROTTLE[@]}" podman run --rm --pull=never --arch arm64 --privileged --pid=host --ipc=host \
+      --security-opt label=type:unconfined_t \
+      -v /var/lib/containers:/var/lib/containers -v "$TMPDIR:/var/tmp" \
+      -v "$WORK_DIR/native-bin:/native-bin:ro" -v "$MNT_DIR:/target" \
+      -e PATH=/native-bin:/usr/sbin:/usr/bin:/sbin:/bin -e TMPDIR=/var/tmp -e TOKIO_WORKER_THREADS=1 -e RAYON_NUM_THREADS=1 \
+      --entrypoint /bin/sh "$NATIVE_ARM_REF" -ec '
+        test "$(uname -m)" = aarch64
+        test "$(command -v bootctl)" = /native-bin/bootctl
+        exec taskset -c 0 bootc install to-filesystem --source-imgref="$1" --target-imgref="$2" --composefs-backend --disable-selinux --bootloader=systemd --generic-image --root-mount-spec="" --skip-finalize /target
+      ' native-flash "containers-storage:$RESOLVED_OS" "$TARGET_IMGREF"
+  else
+    sudo env TMPDIR="$TMPDIR" "${THROTTLE[@]}" podman run --rm "${TARGET_RUN_PLATFORM[@]}" --privileged --pid=host --ipc=host \
+      --security-opt label=type:unconfined_t \
+      -v /var/lib/containers:/var/lib/containers \
+      -v "$TMPDIR:/var/tmp" \
+      -e TMPDIR=/var/tmp \
+      -e TOKIO_WORKER_THREADS=1 \
+      -e RAYON_NUM_THREADS=1 \
+      "${PRELOAD_ENV[@]}" \
+      -v /dev:/dev \
+      -v "$MNT_DIR:/target" \
+      "$RESOLVED_OS" \
+      taskset -c 0 bootc install to-filesystem \
+        --source-imgref="containers-storage:${RESOLVED_OS}" \
+        --target-imgref="${TARGET_IMGREF}" \
+        --composefs-backend \
+        --disable-selinux \
+        --bootloader=systemd \
+        --root-mount-spec="" \
+        --skip-finalize \
+        /target
+  fi
 
   entry="$(sudo find "$MNT_DIR/boot" -type f -path '*/loader/entries/*.conf' | head -n1 || true)"
   [ -n "$entry" ] || die "No BLS entry created under $MNT_DIR/boot/loader/entries"
