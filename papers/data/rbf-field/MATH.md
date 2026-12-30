@@ -1,5 +1,7 @@
-# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q65d
+# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q65e
 If GitHub fails to render the math, **[open the equation PDF through Q64b](SSM-Tectonic-recheck.pdf)**.\
+[Q65e · Grammatical roles and signed corroboration](#q65e) · [Dataflow](DATAFLOW.md#q65e) · [Replay](q65e/README.md)
+
 [Q65d · Changing senders and corroborating claims](#q65d) · [Dataflow](DATAFLOW.md#q65d) · [Replay](q65d/README.md)
 
 [Q65c · Selective correction and commitment](#q65c) · [Dataflow](DATAFLOW.md#q65c) · [Replay](q65c/README.md)
@@ -6562,3 +6564,113 @@ C=\sum_{i=1}^{48} U_i A_i O_i .
 ```
 
 On the validation panel the original source reader obtained 18 valid confirmations. Eight came with a false emission on the unrelated version, leaving 10 complete. The recovery reader had 10 confirmations, all complete. Eliminating eight false emissions preserved the intersection size. An increase in the intersection was required. Every complete triplet here concerns a supplied statement about one known predicate. It cannot establish the truth of the event outside the supplied report.
+
+<a id="q65e"></a>
+
+## Q65e · Grammatical roles and signed corroboration
+
+[Dataflow](DATAFLOW.md#q65e) · [Registered comparison](q65e/PLAN.md) · [Research and limits](q65e/RESEARCH.md) · [Reproduction](q65e/README.md)
+
+### A conditional sender contrast
+
+Q65d's last trial missed three preservation bounds despite improving average accuracy. A change of construction can reverse mention order without changing the event. Q65e estimates the construction from the same observation used for direction. The [fit](../../../tools/rbf-field/q65e_fit.py) uses 10,752 controlled rows from seven completed studies, with 16 names, six verbs and six construction classes. A separate target fit also uses 384 earlier authored singles. Labels, opposite sentences and other views are unavailable at inference.
+
+Let $`x`$ be a unit BGE-M3 vector, and let $`Z`$ collect rows centered at the controlled mean. Write $`D`$ for sender minus recipient one-hot rows, $`G`$ for construction indicators, and $`Z_g,D_g`$ for rows of group $`g`$ using the same center. The six groups are active with “to”, double object, fronted recipient, recipient passive and the two orders of “by” and “to” in object passives.
+
+```math
+R_\lambda(X,Y)=(X^\top X+\lambda I)^{-1}X^\top Y,
+\qquad W=R_{0.15}(Z,D),
+\qquad W_g=R_{0.05}(Z_g,D_g).
+```
+
+At inference $`z=x-\bar x`$. Let $`d=e_a-e_b`$ point toward the sender in the first offered frame. The construction coefficients are signed linear scores. They may be negative. We do not clip or exponentiate them.
+
+```math
+\pi=\bar G+zR_{0.05}(Z,G),\qquad
+m=(zW)d,\qquad
+\ell=\sum_{g=1}^6\pi_g(zW_g)d.
+```
+
+The products in $`\ell`$ add a quadratic interaction between grammar and role using a single observation. Write $`r_i`$ for Q56's cosine plus 0.025 times its role contrast, evaluated at the **same menu width**. With $`A,B`$ the indices for senders $`a,b`$, the [reader](../../../tools/rbf-field/q65e_reader.py) uses
+
+```math
+g=\frac{\max_{i\in A}r_i-\max_{i\in B}r_i}{0.025},
+\qquad
+h=m+1.5\ell+\rho g,
+\qquad
+\rho=\begin{cases}
+4 & \text{competition score below }0.5,\\
+0.5 & \text{otherwise}.
+\end{cases}
+```
+
+Positive $`h`$ chooses $`a`$, negative chooses $`b`$, and zero retains the Q56 sender. Swapping the reference labels flips every contrast and leaves the physical choice unchanged away from tie-breaking. Unequal offer counts can still change the two maxima. The inherited near-match bypass precedes this rule.
+
+### Select an intact fact
+
+For a six-component verb indicator concatenated with a polarity target (+1 for a denial, −1 otherwise), use all 11,136 rows with diagonal weights $`H`$ of four for authored singles and one otherwise. Center both inputs and outputs at the corresponding weighted means. With centered matrices $`X_c,Y_c`$, the unpenalized intercept and the target head give
+
+```math
+(\tilde v,\tilde s)=\bar y_H+(x-\bar x_H)
+R_{0.1}(H^{1/2}X_c,H^{1/2}Y_c).
+```
+
+Blend the previous Q65d verb and sign scores as $`v=(v_d+\tilde v)/2`$ and $`s=(3s_d+\tilde s)/4`$. Among the chosen sender's offers only, maximize
+
+```math
+L_i=\langle x,k_i\rangle+0.1v_{\mathrm{verb}(i)}+0.2s\,p_i,
+\qquad p_i\in\{-1,+1\}.
+```
+
+Here $`k_i`$ is the normalized caption vector and $`p_i=+1`$ means negative. The winning offer supplies all six fields. A missing frame cannot be synthesized by mixing fields from different candidates.
+
+### Evidence about a proposition
+
+The [source reader](../../../tools/rbf-field/q65e_source.py) is a bounded extension of Q65d recovery. For a single attributed proposition it checks the reporting clause, owner, optional listener and the full complement of the evidence clause. Explicit owner conflicts can veto an inherited link. An unambiguous supported reference can omit a possessive. Evidence that someone made a statement does not by itself establish that statement. A recognized refutation changes polarity only within this supported grammar.
+
+```math
+c\in\{-1,0,+1\},\qquad
+p_{\mathrm{out}}=c\,p_{\mathrm{claim}}\quad(c\ne 0).
+```
+
+For the added rule, $`c=0`$ supplies no new assertion. Preserve original offsets and the sign of the warrant. Binding separately requires the resulting frame to occur on its span menu. Let $`U_j,C_j,R_j`$ be correctness on the uncertain, corroborated and unrelated versions of proposition $`j`$. At each stage the count is
+
+```math
+T=\sum_{j=1}^{48} U_j C_j R_j.
+```
+
+Silence can satisfy both negative controls but earns no complete triplet by itself. Direct and bound counts must each exceed both reference counts, with zero false assertions. Passive return is diagnostic.
+
+### Joint decision
+
+For each controlled contrast, $`\Delta=(N_{\mathrm{repaired}}-N_{\mathrm{lost}})/n`$. Preserve participant pairs as blocks, including matched cue edits. The registered 20,000 paired draws use seed 50159. All 65,536 sign assignments give the two-sided competitive tail, including ties. The exact empirical check independently sums the counts of 16 draws with replacement. For block count differences $`d_j`$ and a fixed denominator $`n`$ per comparison,
+
+```math
+\Pr(n\Delta^*=k)=[u^k]\left(\frac{1}{16}\sum_{j=1}^{16}u^{d_j}\right)^{16}.
+```
+
+Negative powers are allowed. Each of the 16 clean and direction lower bounds must reach −0.02. On the exact count scale this permits at most five net losses at the lower quantile for 256 clean cases and ten for 512 direction cases. This is a conjunction of individual checks on correlated observations. It supplies no simultaneous confidence guarantee or protection against repeated development on related panels.
+
+### Observed limits
+
+All eight competitive exact-gain tests passed. The smallest 95% lower bound was +24.61 percentage points. The smallest preservation lower bounds were +1.95 for clean exact and +7.03 for competitive direction. The [exact count calculation](q65e/precision.json) agreed with the seeded decision in 16/16 cases. These are comparisons to the specified Q56 references. Against the later Q65d dual rule the wide reader trailed by two clean agenda facts (247 versus 249, lower bound −3.52 points). That descriptive comparison was outside the 16 registered bounds.
+
+In the [wide selector ablation](q65e/ablation.json), removing the local term reduced correct directions from 951 to 902 of 1,024 and complete facts from 878 to 835. Retaining the new sender but reverting the target head kept 951 directions while reducing complete facts to 778. Removing the Q56 gap left 878 competitive facts and dropped authored singles from 76 to 67. The reference helps on a different distribution from the one that shows the largest aggregate gains. These are overlapping interventions, so their differences cannot be added.
+
+Of 1,024 competitive rows, the wide menu offered the correct frame 1,019 times. Five lacked a route. On routed rows the wide reader missed 68 directions and 81 verbs, with eight joint errors. All 1,019 signs, quantities and items matched. Inclusion and exclusion gives
+
+```math
+1024-5-(68+81-8)=878.
+```
+
+The missing intersection matters when assigning blame. Fixing only the verb could repair at most 73 of the 141 incorrect emissions without changing their other fields. A second full decode reproduced all 141. The decision to accept this controlled result is separate from any claim of error correction by feedback.
+
+All 31 successful evidence triplets survived binding and passive readback. Seventeen valid confirmations remained unresolved. The [date intervention](q65e/UNDATED.md) also passed all gates but changed the source agenda total from 448 to 512. A six-field projection cannot in general distinguish a denial on a specific date from denial over an entire period. Preserve the source qualification when interpreting a returned frame.
+
+For a transfer predicate $`E(t)`$ over a reference period and a named subinterval $`I`$, the relevant distinction is
+
+```math
+\neg\exists t\in I\;E(t)\quad\not\Rightarrow\quad\neg\exists t\;E(t).
+```
+
+A transfer outside the named interval is a counterexample. The day-removal check changes the proposition as well as the surface wording. Its value is to test whether the comparative result depends on those qualifiers. The current decoder does not recover a time interval.

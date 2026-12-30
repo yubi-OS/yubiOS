@@ -2,6 +2,8 @@
 
 [Install and verify the SSM model weights](weights/README.md)
 
+[Q65e · Grammatical roles and signed corroboration](#q65e) · [Math](MATH.md#q65e) · [Replay](q65e/README.md)
+
 [Q65d · Preserving direction and checking support](#q65d) · [Math](MATH.md#q65d) · [Replay](q65d/README.md)
 
 [Q65c · Preservation and assertion scope](#q65c) · [Math](MATH.md#q65c) · [Replay](q65c/README.md)
@@ -4566,3 +4568,60 @@ Two **post-study diagnostics** used only archived data. Neither changed the seal
 * The [source comparison](q65d/warrant-probe.json) required explicit speaker and claim ownership for selected testimony patterns. It repaired seven triplets but lost 28 relative to recovery, giving 97 versus 118 complete out of 192 across the four archived sets. It made no false assertions on 704 archived main controls or 384 matched controls. It is a direct source diagnostic only. A speaker match alone cannot resolve the content of a corroboration.
 
 A future test should train on the cost of breaking a previously correct answer within each grammatical construction. For evidence, label which proposition and speaker the supporting clause targets, including valid confirmations without an explicit possessive. Reserve independent constructions and participant pairs before fitting. Keep the strict gains, paired floors, source controls and delivery checks together.
+
+<a id="q65e"></a>
+
+## Q65e · Grammatical roles and signed corroboration
+
+[Plan](q65e/PLAN.md) · [Research](q65e/RESEARCH.md) · [Equations](MATH.md#q65e) · [Model and replay](q65e/README.md) · [Selections](q65e/seal.json) · [Decision](q65e/gates.json)
+
+**Q65e passed the full registered comparison in one trial.** Both widths beat Q56 on the same offers. All 16 clean and directional bounds passed. Source scope, corroboration and passive delivery passed together. No earlier passing subtest was substituted. Q65d’s four outcomes stand. The Q65 acceptance condition for moving on is met on this protocol. As registered, automatic selection still uses Q56. Use `--selector q65e-nine`, `--selector q65e` or `events --q65e` for the new paths.
+
+### What changed through the dataflow
+
+| Stages | Intervention and check |
+| --- | --- |
+| S0–S3 | Screen 1,960 reports, including 168 independently authored items. The [screen](q65e/inventory.json) found no exact report or target-fact collisions in the checked history. Eight of 32 controlled pairs were rotated. The names and verbs are familiar. All 2,783 Cloudflare BGE-M3 CLS inputs, including 823 additional spans, passed lossless packing. |
+| S4–S8 | Retain the lens, chart, curve and Walsh diagnostics. All 108 banks exercised the curve. Maximum absolute Walsh error was 2.22 × 10⁻¹⁶. Learn global and construction-specific role contrasts from historical reports. Test-time inference gets one observation and its applicable candidate embeddings. The 1,728 chart keys are diagnostic only. |
+| S9–S12 | Freeze 16,071 distinct offered captions. Each nonempty nine-offer menu is the prefix of its 29-offer menu. Estimate sender first, then score complete offers using the verb and polarity heads. Separately test the ownership and sign of corroborating evidence before attempting exact span binding. No source or construction label is available to the vector selector. |
+| S13–S15 | Check live source inference on all 1,960 reports and match all 1,635 routed single-fact calls for each of stock, narrow and wide. Preserve both event partitions on the 141 two-slot outputs. Re-embed and decode selected captions. Separately read the sender from passive renderings. The 192-journal regression matched the earlier ledger, including its limitations. |
+
+### Complete vector facts
+
+[Counts and paired intervals](q65e/results.json) · [Recount](q65e/recount.json) · [Repairs and losses](q65e/mechanism.json) · [Readback](q65e/delivery.json)
+
+| Reader | Request /512 | Agenda /512 | Clean /512 | Authored single /96 | Competitive passive /1,024 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Q56 at 9 | 164 | 231 | 462 | 69 | 392 |
+| Q65e at 9 | **328** | **394** | **490** | **74** | **718** |
+| Q56 at 29 | 135 | 208 | 446 | 69 | 340 |
+| Refitted Q56 at 29 | 128 | 204 | 439 | 66 | — |
+| Q64b at 29 | 237 | 295 | 445 | 63 | 528 |
+| Q65 at 29 | 272 | 385 | 493 | 72 | 653 |
+| Q65d dual at 29 | 305 | 387 | 495 | 71 | 688 |
+| Q65e at 29 | **416** | **462** | **497** | **76** | **874** |
+
+The two competitive families each have 16 paired blocks. Every controlled complete-fact gain had a positive lower bound and a two-sided sign-flip probability of 2/65,536. The [exact empirical check](q65e/precision.json) agreed with all 16 preservation decisions. The minimum clean lower bound was +1.95 points and the minimum direction lower bound was +7.03, both above −2. At nine the combined clean and authored margins over the Q65 floors were just two and three reports respectively. The authored criterion uses counts. No population significance is claimed for that panel.
+
+| Comparison with the same-width Q56 | Exact repairs | Exact losses | Net | Correct direction /1,024 | Gold offered /1,024 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Nine offers | 339 | 12 | +327 | 824 → 951 | 781 |
+| 29 offers | 549 | 14 | +535 | 828 → 951 | 1,019 |
+
+Neither width broke any clean fact that its matched Q56 got right. Each broke two authored singles. The wider menu adds 238 correct offers and recovers 156 additional facts over Q65e at nine. The two direction totals are equal, though the readers can disagree on individual rows. The 29-offer reader's competitive failures consist of five missing routes, 73 verb-only misses, 60 direction-only misses and eight with both fields wrong. It retained the correct sign on every routed competitive row.
+
+### What helped and what still fails
+
+* **Construction.** In the [ablation](q65e/ablation.json), removing construction-specific scores cost 49 directions at 29 offers. Fronted recipients improved from 180/256 directions with matched Q56 to 242/256. For the passive order with “by” before “to”, Q65e tied Q56 at 104/128 and trailed Q65d’s 113. The improvement is uneven.
+* **Verb and negation.** Restoring the old target head cost 100 wide complete facts. With a one-word background edit Q65e at 29 kept both facts correct on 412/512 pairs against matched Q56’s 80. It changed polarity on zero pairs versus 252 for Q56. Its frame still changed 58 times. The [diagnostics](q65e/diagnostics.json) count missing routes as failures.
+* **Feedback.** The second full decode retained every routed competitive frame, including 297 errors at nine and 141 at 29. The separate passive readback carries all fields except the sender. It dropped four correct facts at each width. Agreement with a reconstruction is insufficient evidence for promoting a claim.
+* **Source.** Q65e bound 512/512 request and 448/512 agenda reports versus Q64’s 250 and 248. It got 92/96 authored singles, 13/16 authored doubles and 48/48 nonassertions. The 153/160 total beat Q64’s 68, stock on those spans at 149 and Q64b binding at 151. Passive readback retained 152. All 128 generated doubles were correct. No false assertion occurred before or after binding on 176 fresh main controls or on the 2,008 historical controls. All eight out-of-vocabulary events were missed and remain outside the authored floor.
+* **Evidence.** In a [separate test](q65e/warrants-results.json), each of 48 propositions had an uncertain, corroborated and unrelated version. Q65e completed 31 triplets (16 positive and 15 negative) at each of direct, bound and passive stages. Q65c completed zero, original Q65d eight and the recovery variant 11. Q65e made zero false assertions on the 96 matched negative controls. Original Q65d made six. The 17 missed confirmations constrain coverage. All emitted candidates remain unverified.
+
+### Time scope and reproducibility
+
+The primary panel includes 192 day-qualified denials, contrary to the earlier Q65b advice. The primary statistic scores the projected six fields and retains all rows. It cannot license a timeless denial. Excluding those negatives in a [diagnostic split](q65e/dated.json) still gives 637 versus 339 at nine and 785 versus 293 at 29 on 896 competitive rows.
+
+For a [matched sensitivity run](q65e/UNDATED.md), we removed the day from all 384 affected reports, both signs, re-embedded the edited texts, rebuilt the menus, [sealed the decisions](q65e/undated-seal.json) and reran the same comparisons. All [checks passed again](q65e/undated.json). Narrow recovery was 726 versus 403 and wide recovery 881 versus 358. All 64 previously missed agenda source reports involved fronted negative transfers on Monday afternoon, split evenly between the two background views. With the day removed the reader got all 512. This is a paired sensitivity study using the same facts. Independent validation on unfamiliar participants, dates, predicates and open prose remains outstanding.
+
+The public checker recomputes 222 paired comparisons from the reported blocks. The private numerical run rebuilds menus, choices, evidence and return paths. [Model and code fingerprints](q65e/fingerprints.json) are public. Detailed input receipts, raw embeddings, source texts and per-report choices remain in private replay kits. The experiment qualifies the tested candidate on this task. A runtime rollout requires a separate decision about cost, vocabulary and handling of temporal scope.
