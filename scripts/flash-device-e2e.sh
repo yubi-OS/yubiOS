@@ -26,8 +26,7 @@
 #       (hosted runners and laptops without /mnt/extended; avoids the 12 GiB /dev/shm image).
 #   FLASH_WORK_BASE=<dir>        work/tmp directory base used with FLASH_CONTAINERS_DIR.
 #   FLASH_HOST_UNAME_OVERRIDE=<uname -m>  declare the host arch (qemu-user binfmt builds).
-#   FLASH_AMD64_ON_ROCK1=1  native ARM64 bootc installs the AMD64 image on rock1;
-#       both child digests must come from the same verified multi-arch index.
+#   FLASH_AMD64_ON_ROCK1=1  explicit ARM64 rock1 -> AMD64 UEFI mode, verified before media access.
 #   FLASH_EXPECT_CHANNEL=any|production|dev  refuse an image from the other channel.
 #   FLASH_TARGET_IMGREF=<ref>    image reference the installed system tracks (bootc
 #       spec.image). Default: the floating channel tag (<repo>:latest for production,
@@ -278,10 +277,6 @@ resolve_board_target_spec "$BOARD"
 HOST_UNAME_M="${FLASH_HOST_UNAME_OVERRIDE:-$(uname -m)}"
 CROSS_AMD64_ACTIVE=0
 TARGET_RUN_PLATFORM=()
-NATIVE_ARM_REF=""
-NATIVE_AMD_REF=""
-NATIVE_CARD_ID=""
-NATIVE_MONITOR_PID=""
 
 validate_flash_config() {
   case "$SB_KEY_STAGING" in
@@ -308,14 +303,14 @@ validate_flash_config() {
     0) ;;
     1)
       if [ "$TARGET_OCI_ARCH" != amd64 ] || [ "$HOST_UNAME_M" != aarch64 ] ||
-         [ "$(uname -m)" != aarch64 ] || [ "$(hostname -s)" != rock1 ] || [ "${RUNNER_NAME:-}" != rock1 ] ||
+         [ "$(uname -m)" != aarch64 ] || [ "${RUNNER_NAME:-}" != rock1 ] ||
          [ -n "${FLASH_HOST_UNAME_OVERRIDE:-}" ]; then
-        die "REFUSING: AMD64 installation is explicitly scoped to the real ARM64 rock1 runner"
+        die "REFUSING: AMD64 emulation is explicitly scoped to the real ARM64 rock1 runner"
       fi
       if ! grep -qx enabled /proc/sys/fs/binfmt_misc/status ||
          ! grep -qx enabled /proc/sys/fs/binfmt_misc/qemu-x86_64 ||
          ! grep -Eq '^flags:.*F' /proc/sys/fs/binfmt_misc/qemu-x86_64; then
-        die "REFUSING: fixed-interpreter AMD64 binfmt registration is required for target image reads"
+        die "REFUSING: fixed-interpreter AMD64 binfmt registration is not enabled"
       fi
       CROSS_AMD64_ACTIVE=1
       TARGET_RUN_PLATFORM=(--arch amd64 --pull=never)
@@ -327,124 +322,55 @@ validate_flash_config() {
   fi
 }
 
-# Parse one OCI index; no platform fallback or attestation descriptor.
-resolve_native_image_pair() {
-  jq -er '
-    def child($arch):
-      [.manifests[] | select(.platform.os=="linux" and .platform.architecture==$arch) | .digest]
-      | if length==1 and (.[0]|test("^sha256:[0-9a-f]{64}$")) then .[0]
-        else error("expected exactly one valid " + $arch + " image") end;
-    [child("amd64"),child("arm64")] | if .[0] != .[1] then @tsv else error("same child digest") end'
-}
-
-# Test hook: pure index parsing, no runner or device access.
-if [ "${1:-}" = "--resolve-native-image-pair" ]; then
-  resolve_native_image_pair
-  exit 0
-fi
-
 validate_flash_config
 
-# Resolve a tag or index digest once. A pinned AMD64 child must match a
-# current selected release index; never mix unrelated ARM64/AMD64 versions.
-native_pair_for_image() {
-  local raw pair candidate selected="" image_ref="$1"
-  raw="$(sudo timeout --kill-after=5s 60s skopeo inspect --raw "docker://$image_ref")" ||
-    die "REFUSING: unable to read selected OCI manifest"
-  if jq -e '.manifests | type == "array"' <<<"$raw" >/dev/null; then
-    resolve_native_image_pair <<<"$raw"
-    return
-  fi
-  [[ "$image_ref" =~ @sha256:[0-9a-f]{64}$ ]] ||
-    die "REFUSING: selected image is not a multi-arch index"
-  # Podman manifest inspect expects an index; an exact child digest is not an index.
-  local -a candidates=(docker.io/0mniteck/yubios:dev docker.io/0mniteck/yubios:latest)
-  if [[ "$TARGET_IMGREF_OVERRIDE" =~ ^docker\.io/0mniteck/yubios:[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$ ]]; then
-    candidates=("$TARGET_IMGREF_OVERRIDE")
-  fi
-  for candidate in "${candidates[@]}"; do
-    raw="$(sudo timeout --kill-after=5s 60s skopeo inspect --raw "docker://$candidate")" || continue
-    pair="$(resolve_native_image_pair <<<"$raw")" || continue
-    [ "${pair%%$'\t'*}" = "${image_ref##*@}" ] || continue
-    [ -z "$selected" ] || [ "$selected" = "$pair" ] ||
-      die "REFUSING: ambiguous ARM64 sibling for pinned AMD64 child"
-    selected="$pair"
-  done
-  [ -n "$selected" ] || die "REFUSING: pinned AMD64 child has no matching selected multi-arch index"
-  printf '%s\n' "$selected"
-}
-
-# Do not alter host storage layout or use the small root filesystem.
-verify_native_external_store() {
-  local containers_mount containers_dev extended_dev root_dev block
+# Resolve and execute only the exact target userspace, without attaching a disk,
+# mounting removable media, or invoking the installer. This runs before host
+# cleanup, signing, or guard_block_device (which may unmount target partitions).
+probe_amd64_on_rock1() {
+  local repo="docker.io/0mniteck/yubios" digest manifest arch
+  [ "$CROSS_AMD64_ACTIVE" = 1 ] || die "AMD64 rock1 mode is not enabled"
+  [[ "$OS_IMAGE" =~ ^docker\.io/0mniteck/yubios(:[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}|@sha256:[0-9a-f]{64})$ ]] ||
+    die "REFUSING: cross-architecture preflight requires an explicit yubiOS image reference"
+  # Never fall back to the small root filesystem or mount a new storage device.
+  local containers_mount containers_dev extended_dev root_dev
   if ! containers_mount="$(findmnt -no TARGET -T /var/lib/containers)" ||
      [ "$containers_mount" != /var/lib/containers ] ||
      ! containers_dev="$(findmnt -no MAJ:MIN -T /var/lib/containers)" ||
      ! extended_dev="$(findmnt -no MAJ:MIN -T /mnt/extended)" ||
      ! root_dev="$(findmnt -no MAJ:MIN -T /)" ||
      [ -z "$extended_dev" ] || [ -z "$root_dev" ] ||
-     [ "$containers_dev" != "$extended_dev" ] || [ "$extended_dev" = "$root_dev" ] ||
-     ! mountpoint -q /mnt/extended; then
+     [ "$containers_dev" != "$extended_dev" ] || [ "$extended_dev" = "$root_dev" ]; then
     die "REFUSING: rock1 needs its existing external Podman storage mounted"
   fi
-  block="$(findmnt -no SOURCE -M /mnt/extended)"
-  [[ "$block" =~ ^/dev/[A-Za-z0-9]+$ ]] &&
-    [ "$(findmnt -no FSTYPE -M /mnt/extended)" = ext4 ] &&
-    [ -r "/sys/fs/ext4/${block##*/}/errors_count" ] &&
-    [ "$(cat "/sys/fs/ext4/${block##*/}/errors_count")" = 0 ] ||
-    die "REFUSING: external ext4 identity or health check failed"
-}
-
-# Pull and probe the exact target and native installer without media access.
-probe_amd64_on_rock1() {
-  local repo="docker.io/0mniteck/yubios" pair amd_digest arm_digest arch ref exists_rc
-  [ "$CROSS_AMD64_ACTIVE" = 1 ] || die "AMD64 rock1 mode is not enabled"
-  [[ "$OS_IMAGE" =~ ^docker\.io/0mniteck/yubios(:[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}|@sha256:[0-9a-f]{64})$ ]] ||
-    die "REFUSING: cross-architecture preflight requires an explicit yubiOS image reference"
-  [ -z "$CONTAINERS_DIR" ] || die "REFUSING: native rock1 uses the existing external store only"
-  verify_native_external_store
-  if pgrep -x 'bootc|podman|conmon|skopeo' >/dev/null; then
-    die "REFUSING: concurrent Podman process or installer during cross-architecture preflight"
+  if pgrep -x podman >/dev/null; then
+    die "REFUSING: concurrent Podman process during cross-architecture preflight"
   fi
-  pair="$(native_pair_for_image "$OS_IMAGE")"
-  IFS=$'\t' read -r amd_digest arm_digest <<<"$pair"
-  [[ "$amd_digest" =~ ^sha256:[0-9a-f]{64}$ && "$arm_digest" =~ ^sha256:[0-9a-f]{64}$ ]] ||
-    die "Invalid native image pair"
-  NATIVE_AMD_REF="$repo@$amd_digest"
-  NATIVE_ARM_REF="$repo@$arm_digest"
-  CROSS_AMD64_REF="$NATIVE_AMD_REF"
-  for arch in amd64 arm64; do
-    if [ "$arch" = amd64 ]; then ref="$NATIVE_AMD_REF"; else ref="$NATIVE_ARM_REF"; fi
-    exists_rc=0
-    sudo timeout --kill-after=5s 30s podman image exists "$ref" || exists_rc=$?
-    case "$exists_rc" in
-      0) ;;
-      1)
-        [ "$(df -PB1 /var/lib/containers | awk 'NR==2 {print $4}')" -ge $((20 * 1024 * 1024 * 1024)) ] ||
-          die "REFUSING: external image store has less than 20 GiB available"
-        ;;
-      *) die "REFUSING: unable to validate existing image store (exit $exists_rc)" ;;
-    esac
-    sudo timeout --kill-after=30s 90m nice -n 10 ionice -c2 -n5 podman pull --retry=0 --policy missing --arch "$arch" "$ref"
-    [ "$(sudo timeout --kill-after=5s 30s podman image inspect "$ref" --format '{{.Architecture}}')" = "$arch" ] ||
-      die "REFUSING: preflight image architecture differs from index"
-  done
-  sudo timeout 120s sync -f /var/lib/containers
-  verify_native_external_store
-  # Emulation is used only for target userspace reads, not the privileged installer.
+  # Podman manifest inspect expects an index; an exact child digest is not an index.
+  if [[ "$OS_IMAGE" =~ @sha256:([0-9a-f]{64})$ ]]; then
+    digest="sha256:${BASH_REMATCH[1]}"
+  else
+    manifest="$(sudo timeout --kill-after=5s 60s podman manifest inspect "$OS_IMAGE")"
+    digest="$(jq -er '[.manifests[] | select(.platform.os=="linux" and .platform.architecture=="amd64") | .digest] | if length==1 then .[0] else error("expected exactly one AMD64 image") end' <<< "$manifest")"
+  fi
+  [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]] || die "Invalid AMD64 image digest"
+  CROSS_AMD64_REF="$repo@$digest"
+  local exists_rc=0
+  sudo timeout --kill-after=5s 30s podman image exists "$CROSS_AMD64_REF" || exists_rc=$?
+  case "$exists_rc" in
+    0) ;;
+    1)
+      [ "$(df -PB1 /var/lib/containers | awk 'NR==2 {print $4}')" -ge $((20 * 1024 * 1024 * 1024)) ] ||
+        die "REFUSING: external image store has less than 20 GiB available"
+      ;;
+    *) die "REFUSING: unable to validate existing image store (exit $exists_rc)" ;;
+  esac
+  sudo timeout --kill-after=30s 90m nice -n 10 ionice -c2 -n5 podman pull --retry=0 --policy missing --arch amd64 "$CROSS_AMD64_REF"
+  arch="$(sudo timeout --kill-after=5s 30s podman image inspect "$CROSS_AMD64_REF" --format '{{.Architecture}}')"
+  [ "$arch" = amd64 ] || die "REFUSING: preflight image is not AMD64"
   sudo timeout --kill-after=10s 120s podman run --rm --pull=never --arch amd64 --network=none --read-only --cap-drop=all \
-    --entrypoint /bin/sh "$NATIVE_AMD_REF" -ec 'test "$(uname -m)" = x86_64; command -v bootc >/dev/null; test -s /usr/lib/yubiOS/secureboot/db.crt'
-  sudo timeout --kill-after=10s 120s podman run --rm --pull=never --arch arm64 --network=none --read-only --cap-drop=all \
-    --entrypoint /bin/sh "$NATIVE_ARM_REF" -ec '
-      test "$(uname -m)" = aarch64
-      bootc --version
-      bootctl --version
-      bootctl --help | grep -F -- "--all-architectures"
-      bootctl --help | grep -F -- "--install-source"
-      bootctl --help | grep -F -- "--variables="
-      bootc install to-filesystem --help | grep -F -- "--source-imgref"
-    '
-  log "stage=native-arm64-flash-preflight-pass installer=$NATIVE_ARM_REF target=$NATIVE_AMD_REF"
+    --entrypoint /bin/sh "$CROSS_AMD64_REF" -ec 'test "$(uname -m)" = x86_64; bootc --version; bootc install to-filesystem --help >/dev/null'
+  log "stage=amd64-bootc-no-media-preflight-pass image=$CROSS_AMD64_REF"
 }
 
 if [ "${1:-}" = "--probe-amd64-on-rock1" ]; then
@@ -461,33 +387,6 @@ fi
 if [ "$CROSS_AMD64_ACTIVE" = 1 ]; then
   probe_amd64_on_rock1
 fi
-
-# For native cross-architecture flash, restrict to the actual removable SD card
-# on rock1; capture its physical identity before any write and check it again.
-guard_native_card() {
-  [ "$CROSS_AMD64_ACTIVE" = 1 ] || return 0
-  local dev="$1" identity part parts
-  [ "$dev" = /dev/mmcblk1 ] && [ -b "$dev" ] &&
-    [ "$(cat /sys/class/block/mmcblk1/device/type)" = SD ] &&
-    [ "$(lsblk -dn -o TYPE "$dev")" = disk ] &&
-    [ "$(lsblk -dn -o RO "$dev")" = 0 ] ||
-    die "REFUSING: native rock1 requires the explicitly selected removable SD /dev/mmcblk1"
-  guard_not_emmc "$dev"
-  identity="$(cat /sys/class/block/mmcblk1/device/cid):$(sudo blockdev --getsize64 "$dev"):$(stat -Lc '%t:%T' "$dev")"
-  [[ "$identity" =~ ^[0-9a-fA-F]{32}:[0-9]+:[0-9a-fA-F]+:[0-9a-fA-F]+$ ]] ||
-    die "REFUSING: cannot establish physical SD identity"
-  if [ -n "$NATIVE_CARD_ID" ]; then
-    [ "$identity" = "$NATIVE_CARD_ID" ] || die "REFUSING: SD identity changed"
-  else
-    NATIVE_CARD_ID="$identity"
-  fi
-  parts="$(lsblk -nrpo NAME "$dev")" || die "REFUSING: cannot list target partitions"
-  [ -n "$parts" ] || die "REFUSING: no target block entries"
-  for part in $parts; do
-    ! findmnt -rn -S "$part" >/dev/null || die "REFUSING: native SD target is mounted"
-    [ -z "$(ls -A "/sys/class/block/${part##*/}/holders")" ] || die "REFUSING: native SD target has holders"
-  done
-}
 
 if [ "$PIV_TOUCH_OVERRIDE" = "auto" ] || [ -z "$PIV_TOUCH_OVERRIDE" ]; then
   if [ "$SIGNKEY" = "test" ]; then
@@ -512,20 +411,12 @@ else
   USE_RAM_CONTAINERS=1
 fi
 
-if [ "$CROSS_AMD64_ACTIVE" = 1 ]; then
-  WORK_BASE=/mnt/extended
-  WORK_DIR="$(sudo mktemp -d "$WORK_BASE"/yubios-native-flash.XXXXXXXX)"
-  [[ "$WORK_DIR" == "$WORK_BASE"/yubios-native-flash.* ]] && [ "$(realpath "$WORK_DIR")" = "$WORK_DIR" ] || die "Unexpected native work directory"
-  sudo chown "$(id -u):$(id -g)" "$WORK_DIR"
-else
-  WORK_DIR="${WORK_BASE}/yubios-flash-e2e"
-fi
+WORK_DIR="${WORK_BASE}/yubios-flash-e2e"
 export TMPDIR="${WORK_DIR}/tmp"
 KEY_DIR="${WORK_DIR}/keys"
 FW_DIR="${WORK_DIR}/firmware"
 PODMAN_RAM_IMG="/dev/shm/yubios-podman-ext4.img"
 MNT_DIR="/mnt/yubios-sd-target"
-if [ "$CROSS_AMD64_ACTIVE" = 1 ]; then MNT_DIR="$WORK_DIR/target"; fi
 PODMAN_LOOP=""
 SIGN_MODE="none"
 
@@ -533,32 +424,18 @@ THROTTLE=(nice -n 19 ionice -c2 -n7)
 
 cleanup() {
   set +e
-  if [ -n "$NATIVE_MONITOR_PID" ]; then kill "$NATIVE_MONITOR_PID" 2>/dev/null || true; wait "$NATIVE_MONITOR_PID" 2>/dev/null || true; fi
-  if [ "$CROSS_AMD64_ACTIVE" = 1 ]; then
-    if mountpoint -q "$MNT_DIR/boot"; then sudo umount "$MNT_DIR/boot" || true; fi
-    if mountpoint -q "$MNT_DIR"; then sudo umount "$MNT_DIR" || true; fi
-  else
-    sudo umount -R "$MNT_DIR" 2>/dev/null || true
-  fi
+  sudo umount -R "$MNT_DIR" 2>/dev/null || true
   if { [ "$USE_RAM_CONTAINERS" = "1" ] || [ "$USE_BIND_CONTAINERS" = "1" ]; } && mountpoint -q /var/lib/containers; then
     sudo umount -l /var/lib/containers 2>/dev/null || true
   fi
   if [ -n "${PODMAN_LOOP:-}" ]; then
     sudo losetup --detach "$PODMAN_LOOP" 2>/dev/null || true
   fi
-  if [ "$CROSS_AMD64_ACTIVE" = 1 ]; then
-    if findmnt -rn -o TARGET | grep -Fq "$WORK_DIR"; then
-      warn "Target still mounted; preserving scoped work directory"
-    elif [[ "$WORK_DIR" == /mnt/extended/yubios-native-flash.* ]] && [ "$(realpath "$WORK_DIR")" = "$WORK_DIR" ]; then
-      sudo rm -rf -- "$WORK_DIR"
-    fi
-  else
-    sudo rm -rf "$WORK_DIR" "$PODMAN_RAM_IMG" 2>/dev/null || true
-  fi
+  sudo rm -rf "$WORK_DIR" "$PODMAN_RAM_IMG" 2>/dev/null || true
 }
 trap cleanup EXIT
 
-if [ "$CROSS_AMD64_ACTIVE" = 0 ]; then sudo rm -rf "$WORK_DIR"; fi
+sudo rm -rf "$WORK_DIR"
 mkdir -p "$WORK_DIR" "$TMPDIR" "$KEY_DIR" "$FW_DIR"
 
 log "Configuration: BOARD=$BOARD TARGET_OCI_ARCH=$TARGET_OCI_ARCH DPS_ROOT_PART_UUID=$DPS_ROOT_PART_UUID SD_DEVICE=$SD_DEVICE SIGNKEY=$SIGNKEY PIV_TOUCH_POLICY=$PIV_TOUCH_POLICY OS_IMAGE=$OS_IMAGE WORK_DIR=$WORK_DIR SB_KEY_STAGING=$SB_KEY_STAGING EXPECT_CHANNEL=$EXPECT_CHANNEL"
@@ -612,7 +489,6 @@ guard_block_device() {
   echo "Verified safe removable target: $dev (TRAN=${tran:-?}, RM=${rm_flag:-?}, SIZE=$(lsblk -dn -o SIZE "$dev" | tr -d ' '))"
 }
 
-guard_native_card "$SD_DEVICE"
 guard_block_device "$SD_DEVICE"
 
 part_dev() {
@@ -837,11 +713,7 @@ sign_efi_binary() {
 # ---------------------------------------------------------------------------
 # Stage 3: Prepare Container Storage & Pull Target-Architecture Images
 # ---------------------------------------------------------------------------
-if [ "$CROSS_AMD64_ACTIVE" = 1 ]; then
-  log "Stage 3: existing external store only; no binding or global cleanup"
-  sudo timeout 120s sync -f /var/lib/containers
-  verify_native_external_store
-elif [ "$USE_BIND_CONTAINERS" = "1" ]; then
+if [ "$USE_BIND_CONTAINERS" = "1" ]; then
   log "Stage 3: Binding $CONTAINERS_DIR onto /var/lib/containers (disk-backed podman storage, no RAM image)"
   sudo mkdir -p "$CONTAINERS_DIR" /var/lib/containers
   sudo mount --bind "$CONTAINERS_DIR" /var/lib/containers
@@ -897,11 +769,6 @@ echo "Resolved OS image: $RESOLVED_OS (Architecture=$PULLED_OCI_ARCH, expected=$
 # Image channel (OMN-209): :dev carries the yubiOS.image.kind=dev-test label (root autologin,
 # swu2f); :latest is the production channel. The label decides; the tag is reported alongside.
 IMAGE_KIND="$(sudo podman image inspect "$PULLED_OS_REF" --format '{{ index .Labels "yubiOS.image.kind" }}' 2>/dev/null || true)"
-if [ "$CROSS_AMD64_ACTIVE" = 1 ]; then
-  NATIVE_IMAGE_KIND="$(sudo podman image inspect "$NATIVE_ARM_REF" --format '{{ index .Labels "yubiOS.image.kind" }}')" ||
-    die "REFUSING: cannot inspect native installer image channel"
-  [ "$NATIVE_IMAGE_KIND" = "$IMAGE_KIND" ] || die "REFUSING: source and native installer image channels differ"
-fi
 case "$IMAGE_KIND" in
   dev-test) IMAGE_CHANNEL="dev" ;;
   *) IMAGE_CHANNEL="production" ;;
@@ -980,7 +847,7 @@ provision_sd_directly() {
   local dev="$1"
   local board_name="$2"
   local fw_bin="$FW_DIR/$board_name/u-boot-rockchip.bin"
-  local p1 p2 p
+  local p1 p2
   p1="$(part_dev "$dev" 1)"
   p2="$(part_dev "$dev" 2)"
 
@@ -990,11 +857,7 @@ provision_sd_directly() {
     local active_containers
     active_containers="$(sudo podman ps -q)" || die "REFUSING: unable to verify Podman is idle"
     [ -z "$active_containers" ] || die "REFUSING: other rootful containers are running on rock1"
-    verify_native_external_store
-    sudo podman image exists "$NATIVE_ARM_REF" || die "REFUSING: native installer no longer cached"
-    sudo podman image exists "$NATIVE_AMD_REF" || die "REFUSING: target image no longer cached"
   fi
-  guard_native_card "$dev"
   guard_block_device "$dev"
 
   if [ "$CROSS_AMD64_ACTIVE" = 0 ]; then
@@ -1003,10 +866,8 @@ provision_sd_directly() {
       sudo podman rm -f "$cid" 2>/dev/null || true
     done
   fi
-  if [ "$CROSS_AMD64_ACTIVE" = 0 ]; then
-    sudo umount -R "$MNT_DIR" 2>/dev/null || true
-    sudo umount "$p1" "$p2" 2>/dev/null || true
-  fi
+  sudo umount -R "$MNT_DIR" 2>/dev/null || true
+  sudo umount "$p1" "$p2" 2>/dev/null || true
   # Wipe every existing partition's signatures (incl. a stale p3 LUKS2 header), then the disk.
   for part in $(lsblk -lnpo NAME,TYPE "$dev" 2>/dev/null | awk '$2 == "part" { print $1 }'); do
     sudo wipefs -a "$part" 2>/dev/null || true
@@ -1021,11 +882,6 @@ provision_sd_directly() {
   sleep 2
   [ -b "$p1" ] || die "ESP partition $p1 did not appear on $dev"
   [ -b "$p2" ] || die "Root partition $p2 did not appear on $dev"
-  if [ "$CROSS_AMD64_ACTIVE" = 1 ]; then
-    for p in "$p1" "$p2"; do [ "$(lsblk -ndo PKNAME "$p")" = "${dev##*/}" ] || die "Partition parent mismatch"; done
-    [ "$(lsblk -ndo PARTTYPE "$p1")" = c12a7328-f81f-11d2-ba4b-00a0c93ec93b ] &&
-      [ "$(lsblk -ndo PARTTYPE "$p2")" = "$DPS_ROOT_PART_UUID" ] || die "Wrong new GPT layout"
-  fi
   wipe_stale_tail "$dev" "$p2"
 
   sudo "${THROTTLE[@]}" mkfs.vfat -F 32 -n EFI "$p1"
@@ -1033,23 +889,14 @@ provision_sd_directly() {
   # needing a full fsck) and a 1% root reserve instead of the 5% default.
   sudo "${THROTTLE[@]}" mkfs.ext4 -F -q -O verity -J size=64 -m 1 -E lazy_itable_init=1,nodiscard -L yubiOS-root "$p2"
   sudo mkdir -p "$MNT_DIR"
-  if [ "$CROSS_AMD64_ACTIVE" = 1 ]; then
-    sudo mount -o noatime "$p2" "$MNT_DIR"
-  else
-    sudo mount -o noatime,nobarrier "$p2" "$MNT_DIR"
-  fi
+  sudo mount -o noatime,nobarrier "$p2" "$MNT_DIR"
   sudo install -d -m 0755 "$MNT_DIR/boot"
   sudo mount "$p1" "$MNT_DIR/boot"
 
   log "Running bootc install to-filesystem directly onto $dev ($board_name)"
-  if [ "$CROSS_AMD64_ACTIVE" = 1 ]; then
-    sudo timeout 120s sync -f /var/lib/containers
-    verify_native_external_store
-  else
-    sudo sync -f /var/lib/containers/storage/overlay /var/lib/containers /mnt/extended 2>/dev/null || true
-    sudo sync -f /var/lib/containers/storage/overlay /var/lib/containers /mnt/extended 2>/dev/null || true
-    sudo sysctl -w vm.dirty_background_bytes=16777216 vm.dirty_bytes=67108864 >/dev/null 2>&1 || true
-  fi
+  sudo sync -f /var/lib/containers/storage/overlay /var/lib/containers /mnt/extended 2>/dev/null || true
+  sudo sync -f /var/lib/containers/storage/overlay /var/lib/containers /mnt/extended 2>/dev/null || true
+  sudo sysctl -w vm.dirty_background_bytes=16777216 vm.dirty_bytes=67108864 >/dev/null 2>&1 || true
   PRELOAD_ENV=()
   if [ "$CROSS_AMD64_ACTIVE" = 0 ] && command -v gcc >/dev/null 2>&1; then
     cat > "$TMPDIR/nofsync.c" <<'EOF'
@@ -1062,73 +909,32 @@ EOF
       PRELOAD_ENV=(-e LD_PRELOAD=/var/tmp/libnofsync.so)
     fi
   fi
-  if [ "$CROSS_AMD64_ACTIVE" = 1 ]; then
-    [ "$(findmnt -n -o SOURCE -T "$MNT_DIR")" = "$p2" ] &&
-      [ "$(findmnt -n -o SOURCE -T "$MNT_DIR/boot")" = "$p1" ] || die "Target mount identity mismatch"
-    mkdir -m 0700 "$WORK_DIR/native-bin"
-    cat > "$WORK_DIR/native-bin/bootctl" <<'EOF_BOOTCTL'
-#!/bin/sh
-set -eu
-case "${1:-}" in
-  install) exec /usr/bin/bootctl "$@" --all-architectures --install-source=image --variables=no ;;
-  --help|--version) exec /usr/bin/bootctl "$@" ;;
-  *) echo "Unexpected bootctl invocation; refusing" >&2; exit 64 ;;
-esac
-EOF_BOOTCTL
-    chmod 0755 "$WORK_DIR/native-bin/bootctl"
-    (
-      while sleep 60; do
-        [ -r "/sys/class/block/${dev##*/}/stat" ] || exit 0
-        awk '{printf "stage=native-card-progress read_sectors=%s written_sectors=%s in_flight=%s io_ms=%s\n",$3,$7,$9,$10}' "/sys/class/block/${dev##*/}/stat"
-      done
-    ) &
-    NATIVE_MONITOR_PID=$!
-    sudo timeout --kill-after=30s 120m nice -n 10 ionice -c2 -n5 podman run --rm --pull=never --arch arm64 --privileged --pid=host --ipc=host \
-      --security-opt label=type:unconfined_t \
-      -v /var/lib/containers:/var/lib/containers -v "$TMPDIR:/var/tmp" \
-      -v "$WORK_DIR/native-bin:/native-probe-bin:ro" -v "$MNT_DIR:/target" \
-      -e PATH=/native-probe-bin:/usr/sbin:/usr/bin:/sbin:/bin -e TMPDIR=/var/tmp -e TOKIO_WORKER_THREADS=1 -e RAYON_NUM_THREADS=1 \
-      --entrypoint /bin/sh "$NATIVE_ARM_REF" -ec '
-        test "$(uname -m)" = aarch64
-        test "$(command -v bootctl)" = /native-probe-bin/bootctl
-        exec taskset -c 0 bootc install to-filesystem --source-imgref="$1" --target-imgref="$2" --composefs-backend --disable-selinux --bootloader=systemd --generic-image --root-mount-spec="" --skip-finalize /target
-      ' native-flash "containers-storage:$RESOLVED_OS" "$TARGET_IMGREF"
-    kill "$NATIVE_MONITOR_PID" 2>/dev/null || true
-    wait "$NATIVE_MONITOR_PID" 2>/dev/null || true
-    NATIVE_MONITOR_PID=""
-    log "stage=native-arm64-bootc-amd64-install-pass"
-  else
-    sudo env TMPDIR="$TMPDIR" "${THROTTLE[@]}" podman run --rm "${TARGET_RUN_PLATFORM[@]}" --privileged --pid=host --ipc=host \
-      --security-opt label=type:unconfined_t \
-      -v /var/lib/containers:/var/lib/containers \
-      -v "$TMPDIR:/var/tmp" \
-      -e TMPDIR=/var/tmp \
-      -e TOKIO_WORKER_THREADS=1 \
-      -e RAYON_NUM_THREADS=1 \
-      "${PRELOAD_ENV[@]}" \
-      -v /dev:/dev \
-      -v "$MNT_DIR:/target" \
-      "$RESOLVED_OS" \
-      taskset -c 0 bootc install to-filesystem \
-        --source-imgref="containers-storage:${RESOLVED_OS}" \
-        --target-imgref="${TARGET_IMGREF}" \
-        --composefs-backend \
-        --disable-selinux \
-        --bootloader=systemd \
-        --root-mount-spec="" \
-        --skip-finalize \
-        /target
-  fi
+  sudo env TMPDIR="$TMPDIR" "${THROTTLE[@]}" podman run --rm "${TARGET_RUN_PLATFORM[@]}" --privileged --pid=host --ipc=host \
+    --security-opt label=type:unconfined_t \
+    -v /var/lib/containers:/var/lib/containers \
+    -v "$TMPDIR:/var/tmp" \
+    -e TMPDIR=/var/tmp \
+    -e TOKIO_WORKER_THREADS=1 \
+    -e RAYON_NUM_THREADS=1 \
+    "${PRELOAD_ENV[@]}" \
+    -v /dev:/dev \
+    -v "$MNT_DIR:/target" \
+    "$RESOLVED_OS" \
+    taskset -c 0 bootc install to-filesystem \
+      --source-imgref="containers-storage:${RESOLVED_OS}" \
+      --target-imgref="${TARGET_IMGREF}" \
+      --composefs-backend \
+      --disable-selinux \
+      --bootloader=systemd \
+      --root-mount-spec="" \
+      --skip-finalize \
+      /target
 
   entry="$(sudo find "$MNT_DIR/boot" -type f -path '*/loader/entries/*.conf' | head -n1 || true)"
   [ -n "$entry" ] || die "No BLS entry created under $MNT_DIR/boot/loader/entries"
   sudo cat "$entry"
   uki_rel="$(sudo awk '$1 == "uki" || $1 == "efi" {sub(/^(uki|efi)[[:space:]]+/, ""); print}' "$entry" | head -n1 || true)"
   [ -n "$uki_rel" ] || die "No uki/efi path found in $entry"
-  if [ "$CROSS_AMD64_ACTIVE" = 1 ]; then
-    [[ "$uki_rel" == /EFI/* && "$uki_rel" != *..* ]] || die "Unexpected signed UKI path"
-    sudo test ! -e "$MNT_DIR/boot/EFI/BOOT/BOOTAA64.EFI" || die "Unexpected ARM64 EFI fallback"
-  fi
 
   log "Verifying installed ESP loaders & UKI match target architecture ($TARGET_UNAME_M / PE Machine $EXPECTED_PE_MACHINE_HEX)"
   verify_esp_loader_arch "$MNT_DIR/boot" "$board_name" "$MNT_DIR/boot${uki_rel}"
@@ -1138,10 +944,6 @@ EOF_BOOTCTL
   cd_digest="$(printf '%s' "$installed_cmdline" | grep -oE 'composefs(\.digest=v[12]-sha(256|512)-[0-9]+:|=)\??[0-9a-f]{64,128}' | head -1 | sed -E 's/^.*[:=]\??//' || true)"
   [ -n "$cd_digest" ] || die "Could not extract composefs digest from installed UKI/BLS entry"
   echo "Verified installed composefs digest: $cd_digest"
-
-  if [ "$CROSS_AMD64_ACTIVE" = 1 ]; then
-    sudo python3 -c 'import configparser,pathlib,sys; root=pathlib.Path(sys.argv[1]); a=list((root/"state/deploy").glob("*/*.origin")); assert len(a)==1,a; assert a[0].parent.name==sys.argv[4]; c=configparser.ConfigParser(); c.read(a[0]); assert c["image"]["manifest_digest"]==sys.argv[2]; assert any(v.endswith("docker://"+sys.argv[3]) or v.endswith("registry:"+sys.argv[3]) or v.endswith(":"+sys.argv[3]) for v in c["origin"].values()); print("stage=native-cross-origin-verified",c["image"]["manifest_digest"],sys.argv[3])' "$MNT_DIR" "${NATIVE_AMD_REF##*@}" "$TARGET_IMGREF" "$cd_digest"
-  fi
 
   sudo mkdir -p "$MNT_DIR/boot/EFI/yubiOS/secureboot" "$MNT_DIR/boot/EFI/yubiOS/keys" "$MNT_DIR/boot/EFI/yubiOS/firmware"
   # CI db certificate (public) for sbverify of the CI-signed loaders, read straight from the
@@ -1237,26 +1039,8 @@ EOF_BOOTCTL
 
   bls_name="$(basename "$entry")"
   bls_content="$(sudo cat "$entry")"
-  if [ "$CROSS_AMD64_ACTIVE" = 1 ]; then
-    sudo timeout 120s sync -f "$MNT_DIR/boot"
-    sudo timeout 120s sync -f "$MNT_DIR"
-    sudo sha256sum "$MNT_DIR/boot/$EXPECTED_EFI_BOOT_LOADER" "$MNT_DIR/boot/$EXPECTED_SDBOOT_LOADER" "$MNT_DIR/boot$uki_rel" | tee "$WORK_DIR/efi.sha256" >/dev/null
-  else
-    sudo sync
-  fi
+  sudo sync
   sudo umount "$MNT_DIR/boot"
-  if [ "$CROSS_AMD64_ACTIVE" = 1 ]; then
-    sudo mount -o ro "$p1" "$MNT_DIR/boot"
-    sudo sha256sum -c "$WORK_DIR/efi.sha256"
-    verify_esp_loader_arch "$MNT_DIR/boot" "$board_name" "$MNT_DIR/boot$uki_rel"
-    local readback_cert="$CI_DB_CRT"
-    if [ "$SIGN_WITH_U2F_HSM" = "true" ]; then readback_cert="$KEY_DIR/db.crt"; fi
-    sudo sbverify --cert "$readback_cert" "$MNT_DIR/boot/$EXPECTED_EFI_BOOT_LOADER"
-    sudo sbverify --cert "$readback_cert" "$MNT_DIR/boot/$EXPECTED_SDBOOT_LOADER"
-    sudo sbverify --cert "$CI_DB_CRT" "$MNT_DIR/boot$uki_rel"
-    sudo umount "$MNT_DIR/boot"
-    log "stage=native-cross-signed-x64-esp-readback-verified"
-  fi
   sudo mkdir -p "$MNT_DIR/boot/loader.1/entries" "$MNT_DIR/boot/EFI" "$MNT_DIR/efi"
   if [ -f "$fw_bin" ]; then
     sudo cp -f "$fw_bin" "$MNT_DIR/boot/u-boot-rockchip.bin"
@@ -1296,12 +1080,7 @@ EOF_ORIG
     printf 'options ostree=/ostree/boot.1/default/%s/0\n' "$bootcsum"
   } | sudo tee "$MNT_DIR/boot/loader.1/entries/$bls_name" >/dev/null
   sudo cp -f "$MNT_DIR/boot/loader.1/entries/$bls_name" "$MNT_DIR/boot/loader.1/entries/ostree-1.conf"
-  if [ "$CROSS_AMD64_ACTIVE" = 1 ]; then
-    sudo timeout 120s sync -f "$MNT_DIR"
-    verify_native_external_store
-  else
-    sudo sync
-  fi
+  sudo sync
   sudo umount "$MNT_DIR"
 
   if [ "$NEEDS_ROCKCHIP_SPL" = "0" ]; then
@@ -1331,6 +1110,6 @@ if [ -n "${PODMAN_LOOP:-}" ]; then
   sudo losetup --detach "$PODMAN_LOOP" 2>/dev/null || true
   PODMAN_LOOP=""
 fi
-if [ "$CROSS_AMD64_ACTIVE" = 0 ]; then sudo rm -f "$PODMAN_RAM_IMG"; fi
+sudo rm -f "$PODMAN_RAM_IMG"
 
 log "COMPLETE: flash-device-e2e ($BOARD -> $SD_DEVICE, key staging $SB_KEY_STAGING, channel $IMAGE_CHANNEL) finished successfully."
