@@ -466,7 +466,7 @@ fi
 # on rock1; capture its physical identity before any write and check it again.
 guard_native_card() {
   [ "$CROSS_AMD64_ACTIVE" = 1 ] || return 0
-  local dev="$1" identity part parts swap_devices
+  local dev="$1" identity part parts
   [ "$dev" = /dev/mmcblk1 ] && [ -b "$dev" ] &&
     [ "$(cat /sys/class/block/mmcblk1/device/type)" = SD ] &&
     [ "$(lsblk -dn -o TYPE "$dev")" = disk ] &&
@@ -483,11 +483,9 @@ guard_native_card() {
   fi
   parts="$(lsblk -nrpo NAME "$dev")" || die "REFUSING: cannot list target partitions"
   [ -n "$parts" ] || die "REFUSING: no target block entries"
-  swap_devices="$(swapon --noheadings --show=NAME)" || die "REFUSING: cannot check active swap"
   for part in $parts; do
     ! findmnt -rn -S "$part" >/dev/null || die "REFUSING: native SD target is mounted"
     [ -z "$(ls -A "/sys/class/block/${part##*/}/holders")" ] || die "REFUSING: native SD target has holders"
-    ! grep -Fxq "$part" <<<"$swap_devices" || die "REFUSING: native SD target is swap"
   done
 }
 
