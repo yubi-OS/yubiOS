@@ -22,12 +22,12 @@ on:
           - rockpro64-rk3399
           - x86_64-uefi
       amd64_on_rock1:
-        description: 'For x86_64-uefi, use ARM64 rock1 with verified AMD64 emulation instead of native X64/KVM'
+        description: 'For x86_64-uefi, use native ARM64 bootc on rock1 with the same-index AMD64 image instead of native X64/KVM'
         required: true
         default: true
         type: boolean
       preflight_only:
-        description: 'AMD64-on-rock1 only: verify target image and bootc without any removable-media writes'
+        description: 'AMD64-on-rock1 only: verify both image digests and native bootc without removable-media writes'
         required: true
         default: false
         type: boolean
@@ -79,7 +79,7 @@ jobs:
       - name: Checkout yubiOS
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 — see PINNED.md
 
-      - name: Verify AMD64 target userspace on rock1 without media access
+      - name: Verify native ARM64 bootc and AMD64 target on rock1 without media access
         if: ${{ inputs.preflight_only }}
         env:
           FLASH_BOARD: ${{ inputs.board }}

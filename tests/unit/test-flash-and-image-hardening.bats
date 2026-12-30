@@ -680,7 +680,7 @@ STUB
   [[ "$output" == *"AMD64 rock1 mode is not enabled"* ]]
 }
 
-@test "actual AMD64 image execution preflight precedes media operations" {
+@test "native installer and AMD64 image preflight precedes media operations" {
   [ -f "$FLASH_SH" ] || skip "repo checkout not available"
   probe="$(grep -n '^  probe_amd64_on_rock1$' "$FLASH_SH" | tail -n1 | cut -d: -f1)"
   guard="$(grep -n '^guard_block_device "\$SD_DEVICE"$' "$FLASH_SH" | cut -d: -f1)"
@@ -690,7 +690,7 @@ STUB
   grep -qF -- 'bootc install to-filesystem --help' "$FLASH_SH"
 }
 
-@test "flash AMD64 preflight accepts a pinned child without treating it as a manifest index" {
+@test "flash AMD64 preflight requires a sibling for a pinned child without treating it as an index" {
   [ -f "$FLASH_SH" ] || skip "repo checkout not available"
   grep -qF 'Podman manifest inspect expects an index' "$FLASH_SH"
   grep -qF 'sudo timeout --kill-after=30s 90m' "$FLASH_SH"
@@ -698,4 +698,37 @@ STUB
   grep -qF 'REFUSING: concurrent Podman process' "$FLASH_SH"
   grep -qF 'REFUSING: other rootful containers are running on rock1' "$FLASH_SH"
   grep -qF 'REFUSING: preflight image no longer cached' "$FLASH_SH"
+}
+
+@test "flash native pair resolution requires one linux child for each architecture" {
+  [ -f "$FLASH_SH" ] || skip "repo checkout not available"
+  command -v jq >/dev/null || skip "jq not installed"
+  local amd arm raw
+  amd="sha256:$(printf '%064d' 1)"
+  arm="sha256:$(printf '%064d' 2)"
+  raw="$(jq -nc --arg a "$amd" --arg b "$arm" '{manifests:[{digest:$a,platform:{os:"linux",architecture:"amd64"}},{digest:$b,platform:{os:"linux",architecture:"arm64"}},{digest:"sha256:ignored",platform:{os:"unknown",architecture:"unknown"}}]}')"
+  run bash "$FLASH_SH" --resolve-native-image-pair <<<"$raw"
+  [ "$status" -eq 0 ]
+  [ "$output" = "$amd"$'\t'"$arm" ]
+  run bash "$FLASH_SH" --resolve-native-image-pair <<<"$(jq -c '.manifests |= .[0:1]' <<<"$raw")"
+  [ "$status" -ne 0 ]
+  run bash "$FLASH_SH" --resolve-native-image-pair <<<"$(jq -c '.manifests += [.manifests[0]]' <<<"$raw")"
+  [ "$status" -ne 0 ]
+  run bash "$FLASH_SH" --resolve-native-image-pair <<<"$(jq -c '.manifests[1].digest = "bad"' <<<"$raw")"
+  [ "$status" -ne 0 ]
+  run bash "$FLASH_SH" --resolve-native-image-pair <<<"$(jq -c '.manifests[1].digest = .manifests[0].digest' <<<"$raw")"
+  [ "$status" -ne 0 ]
+}
+
+@test "flash AMD64 rock1 uses privileged native ARM64 installer and retains card and ESP checks" {
+  [ -f "$FLASH_SH" ] || skip "repo checkout not available"
+  grep -Fq 'podman run --rm --pull=never --arch arm64 --privileged --pid=host --ipc=host' "$FLASH_SH"
+  grep -Fq 'native-flash "containers-storage:$RESOLVED_OS" "$TARGET_IMGREF"' "$FLASH_SH"
+  grep -Fq -- '--all-architectures --install-source=image --variables=no' "$FLASH_SH"
+  grep -Fq -- '--generic-image --root-mount-spec="" --skip-finalize /target' "$FLASH_SH"
+  grep -Fq 'stage=native-cross-origin-verified' "$FLASH_SH"
+  grep -Fq 'stage=native-cross-signed-x64-esp-readback-verified' "$FLASH_SH"
+  grep -Fq 'guard_native_card "$dev"' "$FLASH_SH"
+  grep -Fq 'REFUSING: SD identity changed' "$FLASH_SH"
+  grep -Fq 'Unexpected ARM64 EFI fallback' "$FLASH_SH"
 }
