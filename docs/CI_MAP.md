@@ -493,33 +493,65 @@ stage.
 
 ### Hardware flash lane (`flash` group)
 
-`ci_flash-device-e2e.yml` — "yubiOS Direct-to-SD Flash & Boot Verification
-(rock1 / x86_64-uefi)" — is the seventh and final canonical stage: it provisions
-real removable media from the published bootc image and verifies the signed
-boot chain. 1 job (`flash-device-e2e`, 4 steps: workspace reclaim, checkout,
-`scripts/flash-device-e2e.sh`, upload `flash-device-e2e-logs` artifact from
-`/tmp/yubios-flash-e2e-logs/*.log` with 14-day retention), 180-min timeout,
-`permissions: contents: read, actions: read`, Docker Hub credential from
-`secrets.DOCKER`.
+`ci_flash-device-e2e.yml` runs the seventh and final stage. Its single job
+has a 180-minute timeout and read-only access to contents and actions.
+A flash reclaims the workspace, checks out the repo, runs
+`scripts/flash-device-e2e.sh` and uploads any
+`/tmp/yubios-flash-e2e-logs/*.log` files for 14 days. Only the flash step
+receives `secrets.DOCKER`. A preflight-only dispatch runs checkout and the
+no-media probe.
 
-`workflow_dispatch` inputs (7, none internal):
+`workflow_dispatch` inputs (9, none internal)
 
 | Input | Type | Required | Default | Options / notes |
 |---|---|---|---|---|
 | `SIGNKEY` | choice | yes | `test` | `test` \| `production` — test = touch `never`, unattended CI; production = touch `cached`, owner key |
 | `board` | choice | yes | `rock5b-rk3588` | `rock5b-rk3588` \| `pinetab2-rk3566` \| `rockpro64-rk3399` \| `x86_64-uefi` — Rockchip boards get U-Boot written at sector 64; `x86_64-uefi` gets a standard UEFI GPT + `BOOTX64.EFI` |
+| `amd64_on_rock1` | boolean | yes | `true` | Use rock1 for x86_64 media. Set to `false` for a native X64 runner. |
+| `preflight_only` | boolean | yes | `false` | Verify the AMD64 target and cached installer on rock1 without touching removable media. |
 | `sd_device` | string | yes | `/dev/mmcblk1` | removable target on the runner host; guarded against `/`, `/boot`, `/mnt/extended`, `mmcblk0`, `nvme0n1` |
 | `image` | string | no | `docker.io/0mniteck/yubios:dev` | yubiOS bootc OCI image ref to install |
 | `sign_with_u2f_hsm` | boolean | no | `false` | optional flash-time re-signing with the attached U2F/HSM (default uses the CI-signed PK/PK_null/KEK/db.auth, systemd-boot and UKI from the image) |
 | `piv_touch_policy` | choice | no | `auto` | `auto` \| `cached` \| `never` \| `always` — U2F/HSM PIV slot 9a touch override; `auto` follows `SIGNKEY` |
 | `run_post_install_vm_boot` | boolean | no | `false` | optional post-install VM boot check (first-boot Secure Boot enrollment needs board StMM/OP-TEE or UEFI SetupMode=1) |
 
-Runner routing (`runs-on` expression):
+| Board | Self-hosted Linux KVM runner | Downloads |
+|---|---|---|
+| `x86_64-uefi` (alias `amd64-uefi`), default | ARM64 rock1 | Only the selected AMD64 OS |
+| `x86_64-uefi`, `amd64_on_rock1=false` | X64 | Only the selected AMD64 OS |
+| `rock5b-rk3588`, `pinetab2-rk3566`, `rockpro64-rk3399` | ARM64 | ARM64 OS and firmware for the selected board |
 
-| `board` | Runner labels |
-|---|---|
-| `x86_64-uefi` (or legacy alias `amd64-uefi`) | `["self-hosted", "Linux", "X64", "KVM"]`: a self-hosted x86_64 KVM host, never GitHub-hosted. No runner with these labels is registered in the org (checked 2026-12-16), so this leg queues until one is attached. Hosted x86_64 Secure Boot coverage comes from `ci_test_sealed-uki-vm.yml` instead: its `amd64` leg boots the signed UKI in QEMU `q35` with OVMF `OVMF_CODE_4M.secboot.fd` on GitHub-hosted `ubuntu-26.04`. |
-| `rock5b-rk3588`, `pinetab2-rk3566`, `rockpro64-rk3399` | `["self-hosted", "Linux", "ARM64", "KVM"]` (rock1) |
+**Provisioning rock1 for x86_64 flashes.** The privileged installer runs
+natively from the cached ARM64 digest in [PINNED.md](../PINNED.md).
+The probe checks both image identities, runs the target through binfmt
+and requires matching `bootc --version` output. Only the AMD64 digest
+provides the OS, signed boot files and certificates. An absent or incompatible
+helper stops the job before media access.
+
+[Run 109](https://github.com/yubi-OS/yubiOS/actions/runs/52800022498)
+already used the pinned installer. On a fresh runner or after cache eviction,
+provision that digest once outside flash CI. Confirm the rootful Podman
+store at `/var/lib/containers` is on `/mnt/extended`, with sufficient free
+space and no active jobs. From the repository root on rock1 run the following
+in Bash. The local tag protects the cache from dangling-image cleanup.
+An all-images prune, such as the VM jobs' `podman image prune -af` on a
+cache miss, can still remove it. Repeat provisioning if the preflight
+reports a missing installer. The workflow always uses the digest.
+
+```bash
+(
+  set -eu
+  digest="$(awk -F '`' '/\(rock1 local ARM64 installer\)/ {print $4}' PINNED.md)"
+  [[ $digest =~ ^sha256:[0-9a-f]{64}$ ]]
+  ref="docker.io/0mniteck/yubios@$digest"
+  sudo podman pull --arch arm64 --policy missing "$ref"
+  sudo podman tag "$ref" localhost/yubios-rock1-installer:cached
+)
+```
+
+Run `preflight_only=true` with `board=x86_64-uefi` before a new installation.
+When updating bootc, verify a compatible native image, update the pin and
+refresh the runner cache separately.
 
 Key invariants:
 - Destructive by design (it writes the target block device); dispatch-only, never
@@ -618,7 +650,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    disp["ci_flash-device-e2e.yml\nworkflow_dispatch (7 inputs)"]
+    disp["ci_flash-device-e2e.yml\nworkflow_dispatch (9 inputs)"]
     board{"board"}
     x64["runs-on: self-hosted Linux X64 KVM\nx86_64-uefi / amd64-uefi\n(no runner registered 2026-12-16)"]
     sealed["hosted x86_64 alternative:\nci_test_sealed-uki-vm.yml amd64 leg\nubuntu-26.04 QEMU q35 + OVMF secboot"]
@@ -630,10 +662,13 @@ flowchart TD
     vmboot["optional post-install VM boot"]
     logs["artifact flash-device-e2e-logs\n(14 days)"]
     disp --> board
-    board -- "x86_64-uefi" --> x64 --> script
+    board -- "x86_64-uefi, native" --> x64 --> script
+    board -- "x86_64-uefi, default" --> arm
     board -- "Rockchip ARM64" --> arm --> script
-    script --> uefi
-    script --> rk
+    script --> mode{"preflight_only"}
+    mode -- "yes" --> probe["AMD64 probe, no media access"]
+    mode -- "no, x86_64" --> uefi
+    mode -- "no, ARM64" --> rk
     script --> vmboot
     script --> logs
 ```
@@ -940,7 +975,7 @@ inputs; "jobs" counts declared jobs; "blob" is the short git blob SHA at
 | `.github/workflows/ci_docker-purge.yml` | docker-purge | workflow | workflow_dispatch | 3 | 1 | `c90e6b00` |
 | `.github/workflows/ci_docker-repos-ensure.yml` | docker-repos-ensure | workflow | workflow_dispatch | 1 | 1 | `74b522a0` |
 | `.github/workflows/ci_firmware-rk.yml` | yubiOS RK firmware | workflow | workflow_dispatch | 3 | 6 | `97c2f04a` |
-| `.github/workflows/ci_flash-device-e2e.yml` | yubiOS Direct-to-SD Flash & Boot Verification (rock1 / x86_64-uefi) | workflow | workflow_dispatch | 7 | 1 | `cb78059a` |
+| `.github/workflows/ci_flash-device-e2e.yml` | yubiOS Direct-to-SD Flash & Boot Verification | workflow | workflow_dispatch | 9 | 1 | `e202d673` |
 | `.github/workflows/ci_fork-drift-detect.yml` | ci_fork-drift-detect | workflow | workflow_dispatch + schedule | 2 | 1 | `e038668e` |
 | `.github/workflows/ci_fork_arm-trusted-firmware.yml` | ci_fork_arm-trusted-firmware | workflow | workflow_dispatch | 1 | 2 | `8ee9fb81` |
 | `.github/workflows/ci_fork_bcvk.yml` | ci_fork_bcvk | workflow | workflow_dispatch | 1 | 3 | `1fe68a34` |
@@ -1015,9 +1050,9 @@ Triggers: workflow_dispatch. Jobs (1): `ensure` (2 steps). Runner(s): ubuntu-26.
 
 Triggers: workflow_dispatch. Jobs (6): `stmm` (11 steps), `optee_fip` (25 steps), `firmware-reproducibility` (10 steps), `qemu` (10 steps), `firmware-publish` (11 steps), `ci-callback` (1 steps). Runner(s): ${{ matrix.runner }}; ubuntu-26.04. Blob `b4b4f8c5`, 105,208 B (2026-12-20; was `97c2f04a`, 81,659 B at the census).
 
-#### `.github/workflows/ci_flash-device-e2e.yml` — yubiOS Direct-to-SD Flash & Boot Verification (rock1 / x86_64-uefi)
+#### `.github/workflows/ci_flash-device-e2e.yml` — yubiOS Direct-to-SD Flash & Boot Verification
 
-Triggers: workflow_dispatch. Jobs (1): `flash-device-e2e` (4 steps, 180 min). Runner(s): ${{ (inputs.board == 'x86_64-uefi' || inputs.board == 'amd64-uefi') && fromJSON('["self-hosted", "Linux", "X64", "KVM"]') || fromJSON('["self-hosted", "Linux", "ARM64", "KVM"]') }}. Blob `cb78059a`, 3,640 B.
+Triggers: workflow_dispatch. Jobs (1): `flash-device-e2e` (5 defined steps, 180 min). See [hardware flash](#hardware-flash-lane-flash-group) for runner routing and the no-media probe. Blob `e202d673`, 4,732 B.
 
 #### `.github/workflows/ci_fork-drift-detect.yml` — ci_fork-drift-detect
 

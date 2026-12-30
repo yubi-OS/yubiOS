@@ -699,3 +699,110 @@ STUB
   grep -qF 'REFUSING: other rootful containers are running on rock1' "$FLASH_SH"
   grep -qF 'REFUSING: preflight image no longer cached' "$FLASH_SH"
 }
+
+# Simulate only the no-media preflight. Every privileged call is intercepted.
+mock_rock1_probe() {
+  [ -f "$FLASH_SH" ] || skip "repo checkout not available"
+  export FLASH_BOARD=x86_64-uefi FLASH_AMD64_ON_ROCK1=1 RUNNER_NAME=rock1
+  export TRACE="$S/pulls" REPO=docker.io/0mniteck/yubios
+  export AMD ARM
+  AMD="sha256:$(printf 'a%.0s' {1..64})"
+  ARM="sha256:$(printf 'b%.0s' {1..64})"
+  export INDEX="{\"manifests\":[{\"platform\":{\"os\":\"linux\",\"architecture\":\"amd64\"},\"digest\":\"$AMD\"},{\"platform\":{\"os\":\"linux\",\"architecture\":\"arm64\"},\"digest\":\"$ARM\"}]}"
+  : > "$TRACE"
+  cat > "$S/probe.env" <<'EOF'
+uname() { echo aarch64; }
+pgrep() { return 1; }
+grep() { case "$*" in */proc/sys/fs/binfmt_misc/*) return 0 ;; *) command grep "$@" ;; esac; }
+findmnt() { case "$*" in *TARGET*) echo /var/lib/containers ;; *' -T /') echo 8:1 ;; *) echo 8:2 ;; esac; }
+df() { printf 'header\nvol 1 0 30000000000\n'; }
+skopeo() { [ "$1" = manifest-digest ] && echo "$AMD"; }
+sudo() {
+  local invocation="$*"
+  case "$invocation" in
+    *'podman image inspect '*)
+      if [[ "$invocation" == *"inspect $NATIVE_ARM_REF "* ]]; then
+        [ "${NO_NATIVE:-0}" = 0 ] || return 1
+        echo "linux/arm64 ${NATIVE_DIGEST:-${NATIVE_ARM_REF##*@}}"
+      elif [[ -n "${CACHED_INDEX:-}" && "$invocation" == *"inspect $OS_IMAGE "* ]]; then
+        echo "$CACHED_INDEX"
+      else
+        echo "linux/amd64 $AMD"
+      fi ;;
+    *'podman image exists '*)
+      if [[ -n "${CACHED_INDEX:-}" && "$invocation" == *"exists $OS_IMAGE" ]]; then return 0; fi
+      return "${MISSING:-1}" ;;
+    *'skopeo inspect --raw --config '*) printf '{"os":"linux","architecture":"%s"}' "${ARCH:-amd64}" ;;
+    *'skopeo inspect --raw containers-storage:'*)
+      if [ -n "${CACHED_INDEX:-}" ]; then echo "$INDEX"; else echo '{"config":{},"layers":[]}'; fi ;;
+    *'skopeo inspect --raw '*) echo "$INDEX" ;;
+    *'podman pull '*) printf '%s\n' "${invocation#*podman pull }" >> "$TRACE" ;;
+    *'podman run '*)
+      [[ "$*" = *--pull=never* && "$*" != *--privileged* ]] || return 1
+      case "$*" in
+        *'--arch arm64 '*"$NATIVE_ARM_REF"*) echo "bootc 1.17.1" ;;
+        *'--arch amd64 '*"$REPO@$AMD"*) echo "bootc ${VERSION:-1.17.1}" ;;
+        *) return 1 ;;
+      esac ;;
+    *) echo "unexpected sudo $*" >&2; return 1 ;;
+  esac
+}
+EOF
+}
+
+@test "rock1 preflight downloads only the AMD64 child and runs the pinned native installer locally" {
+  mock_rock1_probe
+  BASH_ENV="$S/probe.env" run bash "$FLASH_SH" --probe-amd64-on-rock1
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"image=$REPO@$AMD local_installer=$REPO@sha256:"* ]]
+  [ "$(cat "$TRACE")" = "--retry=0 --policy missing --arch amd64 $REPO@$AMD" ]
+}
+
+@test "rock1 accepts an AMD64-only tag and a cached digest without requiring an ARM64 sibling" {
+  mock_rock1_probe
+  INDEX='{"config":{},"layers":[]}' FLASH_OS_IMAGE="$REPO:diagnostic" BASH_ENV="$S/probe.env" run bash "$FLASH_SH" --probe-amd64-on-rock1
+  [ "$status" -eq 0 ]
+  [ "$(cat "$TRACE")" = "--retry=0 --policy missing --arch amd64 $REPO@$AMD" ]
+  : > "$TRACE"
+  INDEX=offline MISSING=0 FLASH_OS_IMAGE="$REPO@$AMD" BASH_ENV="$S/probe.env" run bash "$FLASH_SH" --probe-amd64-on-rock1
+  [ "$status" -eq 0 ]
+  [ ! -s "$TRACE" ]
+}
+
+@test "rock1 resolves a warm index to AMD64 even if an earlier ARM pull cached the index reference" {
+  mock_rock1_probe
+  local index_ref="$REPO@sha256:$(printf 'c%.0s' {1..64})"
+  CACHED_INDEX="linux/arm64 $ARM" FLASH_OS_IMAGE="$index_ref" BASH_ENV="$S/probe.env" run bash "$FLASH_SH" --probe-amd64-on-rock1
+  [ "$status" -eq 0 ]
+  [ "$(cat "$TRACE")" = "--retry=0 --policy missing --arch amd64 $REPO@$AMD" ]
+  : > "$TRACE"
+  # An AMD64 cache hit can even echo the index digest. Check the raw manifest.
+  CACHED_INDEX="linux/amd64 ${index_ref##*@}" MISSING=0 FLASH_OS_IMAGE="$index_ref" BASH_ENV="$S/probe.env" run bash "$FLASH_SH" --probe-amd64-on-rock1
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"image=$REPO@$AMD "* ]]
+  [ ! -s "$TRACE" ]
+}
+
+@test "rock1 rejects an absent or wrong native installer and a wrong-arch or ambiguous target before pulling" {
+  mock_rock1_probe
+  NO_NATIVE=1 BASH_ENV="$S/probe.env" run bash "$FLASH_SH" --probe-amd64-on-rock1
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"missing local arm64 image"* ]]
+  NATIVE_DIGEST="$AMD" BASH_ENV="$S/probe.env" run bash "$FLASH_SH" --probe-amd64-on-rock1
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"unexpected cached identity"* ]]
+  ARCH=arm64 BASH_ENV="$S/probe.env" run bash "$FLASH_SH" --probe-amd64-on-rock1
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"target image is not linux/amd64"* ]]
+  INDEX="${INDEX/arm64/amd64}" BASH_ENV="$S/probe.env" run bash "$FLASH_SH" --probe-amd64-on-rock1
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"expected exactly one AMD64 image"* ]]
+  [ ! -s "$TRACE" ]
+}
+
+@test "rock1 refuses incompatible native and target bootc versions" {
+  mock_rock1_probe
+  VERSION=1.16.0 BASH_ENV="$S/probe.env" run bash "$FLASH_SH" --probe-amd64-on-rock1
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"need matching bootc versions"* ]]
+}

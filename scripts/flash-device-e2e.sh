@@ -26,7 +26,8 @@
 #       (hosted runners and laptops without /mnt/extended; avoids the 12 GiB /dev/shm image).
 #   FLASH_WORK_BASE=<dir>        work/tmp directory base used with FLASH_CONTAINERS_DIR.
 #   FLASH_HOST_UNAME_OVERRIDE=<uname -m>  declare the host arch (qemu-user binfmt builds).
-#   FLASH_AMD64_ON_ROCK1=1  explicit ARM64 rock1 -> AMD64 UEFI mode, verified before media access.
+#   FLASH_AMD64_ON_ROCK1=1  AMD64 UEFI target, cached native bootc on rock1.
+#       Provision the pinned installer separately (docs/CI_MAP.md, hardware flash lane).
 #   FLASH_EXPECT_CHANNEL=any|production|dev  refuse an image from the other channel.
 #   FLASH_TARGET_IMGREF=<ref>    image reference the installed system tracks (bootc
 #       spec.image). Default: the floating channel tag (<repo>:latest for production,
@@ -276,7 +277,7 @@ resolve_board_target_spec "$BOARD"
 
 HOST_UNAME_M="${FLASH_HOST_UNAME_OVERRIDE:-$(uname -m)}"
 CROSS_AMD64_ACTIVE=0
-TARGET_RUN_PLATFORM=()
+TARGET_RUN_PLATFORM=(--arch "$TARGET_OCI_ARCH" --pull=never)
 
 validate_flash_config() {
   case "$SB_KEY_STAGING" in
@@ -313,7 +314,6 @@ validate_flash_config() {
         die "REFUSING: fixed-interpreter AMD64 binfmt registration is not enabled"
       fi
       CROSS_AMD64_ACTIVE=1
-      TARGET_RUN_PLATFORM=(--arch amd64 --pull=never)
       ;;
     *) die "FLASH_AMD64_ON_ROCK1 must be 0 or 1" ;;
   esac
@@ -324,11 +324,52 @@ validate_flash_config() {
 
 validate_flash_config
 
-# Resolve and execute only the exact target userspace, without attaching a disk,
-# mounting removable media, or invoking the installer. This runs before host
-# cleanup, signing, or guard_block_device (which may unmount target partitions).
+# Podman manifest inspect expects an index. Read the raw descriptor once to
+# support both an index and a standalone diagnostic image, by tag or digest.
+# Hash the original bytes for a standalone image so a retag cannot change it.
+resolve_amd64_digest() (
+  local raw identity
+  raw="$(mktemp)" || exit 1
+  trap 'rm -f "$raw"' EXIT
+  # An index can be cached by an ARM pull. Inspect the local manifest too,
+  # since some Podman versions report the requested index as .Digest.
+  # shellcheck disable=SC2024  # The runner owns the temporary file.
+  if [[ "$OS_IMAGE" == *@sha256:* ]] && identity="$(cached_image_identity "$OS_IMAGE" 2>/dev/null)" &&
+     [ "$identity" = "linux/amd64 ${OS_IMAGE##*@}" ] &&
+     sudo timeout --kill-after=5s 30s skopeo inspect --raw "containers-storage:$OS_IMAGE" > "$raw" &&
+     jq -e 'has("config") and has("layers") and (has("manifests") | not)' "$raw" >/dev/null &&
+     [ "$(skopeo manifest-digest "$raw")" = "${OS_IMAGE##*@}" ]; then
+    printf '%s\n' "${OS_IMAGE##*@}"
+    exit 0
+  fi
+  # shellcheck disable=SC2024  # The runner owns the temporary file.
+  sudo timeout --kill-after=5s 60s skopeo inspect --raw "docker://$OS_IMAGE" > "$raw" || exit 1
+  if jq -e 'has("manifests")' "$raw" >/dev/null; then
+    jq -er '[.manifests[] | select(.platform.os=="linux" and .platform.architecture=="amd64") | .digest]
+            | if length==1 then .[0] else error("expected exactly one AMD64 image") end' "$raw"
+  elif jq -e 'has("config") and has("layers")' "$raw" >/dev/null; then
+    skopeo manifest-digest "$raw"
+  else
+    die "REFUSING: expected an OCI image or index"
+  fi
+)
+
+cached_image_identity() {
+  sudo timeout --kill-after=5s 30s podman image inspect "$1" --format '{{.Os}}/{{.Architecture}} {{.Digest}}'
+}
+
+# Run the privileged install natively. Only the local installer is eligible,
+# independent of the target tag. Never fetch a second OS image on a cache miss.
+check_cached_image() {
+  local ref="$1" arch="$2" identity
+  identity="$(cached_image_identity "$ref")" ||
+    die "REFUSING: missing local $arch image $ref (see docs/CI_MAP.md, hardware flash lane)"
+  [ "$identity" = "linux/$arch ${ref##*@}" ] || die "REFUSING: unexpected cached identity for $ref ($identity)"
+}
+
+# No disk or removable media access. Run before cleanup, signing and guard_block_device.
 probe_amd64_on_rock1() {
-  local repo="docker.io/0mniteck/yubios" digest manifest="" arch native_digest native_tag
+  local repo="docker.io/0mniteck/yubios" digest native_digest native_bootc target_bootc
   [ "$CROSS_AMD64_ACTIVE" = 1 ] || die "AMD64 rock1 mode is not enabled"
   [[ "$OS_IMAGE" =~ ^docker\.io/0mniteck/yubios(:[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}|@sha256:[0-9a-f]{64})$ ]] ||
     die "REFUSING: cross-architecture preflight requires an explicit yubiOS image reference"
@@ -346,13 +387,20 @@ probe_amd64_on_rock1() {
   if pgrep -x podman >/dev/null; then
     die "REFUSING: concurrent Podman process during cross-architecture preflight"
   fi
-  # Podman manifest inspect expects an index; an exact child digest is not an index.
-  if [[ "$OS_IMAGE" =~ @sha256:([0-9a-f]{64})$ ]]; then
-    digest="sha256:${BASH_REMATCH[1]}"
-  else
-    manifest="$(sudo timeout --kill-after=5s 60s podman manifest inspect "$OS_IMAGE")"
-    digest="$(jq -er '[.manifests[] | select(.platform.os=="linux" and .platform.architecture=="amd64") | .digest] | if length==1 then .[0] else error("expected exactly one AMD64 image") end' <<< "$manifest")"
-  fi
+  native_digest="$(awk -F '`' '/\(rock1 local ARM64 installer\)/ {print $4}' "$(dirname "$0")/../PINNED.md")"
+  [[ "$native_digest" =~ ^sha256:[0-9a-f]{64}$ ]] || die "Invalid rock1 installer pin in PINNED.md"
+  NATIVE_ARM_REF="$repo@$native_digest"
+  check_cached_image "$NATIVE_ARM_REF" arm64
+  native_bootc="$(sudo timeout --kill-after=10s 120s podman run --rm --pull=never --arch arm64 --network=none --read-only --cap-drop=all \
+    --entrypoint /bin/sh "$NATIVE_ARM_REF" -ec '
+      test "$(uname -m)" = aarch64
+      bootc install to-filesystem --help >/dev/null
+      for option in --all-architectures --install-source --variables=; do
+        bootctl --help | grep -F -- "$option" >/dev/null
+      done
+      bootc --version')"
+
+  digest="$(resolve_amd64_digest)"
   [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]] || die "Invalid AMD64 image digest"
   CROSS_AMD64_REF="$repo@$digest"
   local exists_rc=0
@@ -362,33 +410,24 @@ probe_amd64_on_rock1() {
     1)
       [ "$(df -PB1 /var/lib/containers | awk 'NR==2 {print $4}')" -ge $((20 * 1024 * 1024 * 1024)) ] ||
         die "REFUSING: external image store has less than 20 GiB available"
+      # Reject a wrong-platform standalone tag before transferring any layers.
+      sudo timeout --kill-after=5s 60s skopeo inspect --raw --config "docker://$CROSS_AMD64_REF" |
+        jq -e '.os=="linux" and .architecture=="amd64"' >/dev/null ||
+        die "REFUSING: target image is not linux/amd64"
+      sudo timeout --kill-after=30s 90m nice -n 10 ionice -c2 -n5 podman pull --retry=0 --policy missing --arch amd64 "$CROSS_AMD64_REF"
       ;;
     *) die "REFUSING: unable to validate existing image store (exit $exists_rc)" ;;
   esac
-  sudo timeout --kill-after=30s 90m nice -n 10 ionice -c2 -n5 podman pull --retry=0 --policy missing --arch amd64 "$CROSS_AMD64_REF"
-  arch="$(sudo timeout --kill-after=5s 30s podman image inspect "$CROSS_AMD64_REF" --format '{{.Architecture}}')"
-  [ "$arch" = amd64 ] || die "REFUSING: preflight image is not AMD64"
-  sudo timeout --kill-after=10s 120s podman run --rm --pull=never --arch amd64 --network=none --read-only --cap-drop=all \
-    --entrypoint /bin/sh "$CROSS_AMD64_REF" -ec 'test "$(uname -m)" = x86_64; bootc --version; bootc install to-filesystem --help >/dev/null'
-  # The privileged installer must be native, but its source remains the AMD64 image.
-  # For a pinned child, resolve its channel index and require the AMD64 digest to match.
-  if [ -z "$manifest" ]; then
-    if [ "$(sudo podman image inspect "$CROSS_AMD64_REF" --format '{{ index .Labels "yubiOS.image.kind" }}')" = dev-test ]; then
-      native_tag="$repo:dev"
-    else
-      native_tag="$repo:latest"
-    fi
-    manifest="$(sudo timeout --kill-after=5s 60s podman manifest inspect "$native_tag")"
-    [ "$(jq -er '[.manifests[] | select(.platform.os=="linux" and .platform.architecture=="amd64") | .digest] | if length==1 then .[0] else error("expected exactly one AMD64 image") end' <<< "$manifest")" = "$digest" ] ||
-      die "Pinned AMD64 image has no matching native installer in $native_tag"
+  check_cached_image "$CROSS_AMD64_REF" amd64
+  target_bootc="$(sudo timeout --kill-after=10s 120s podman run --rm "${TARGET_RUN_PLATFORM[@]}" --network=none --read-only --cap-drop=all \
+    --entrypoint /bin/sh "$CROSS_AMD64_REF" -ec '
+      test "$(uname -m)" = x86_64
+      bootc install to-filesystem --help >/dev/null
+      bootc --version')"
+  if [ -z "$native_bootc" ] || [ "$native_bootc" != "$target_bootc" ]; then
+    die "REFUSING: cached installer ($native_bootc) and AMD64 image ($target_bootc) need matching bootc versions"
   fi
-  native_digest="$(jq -er '[.manifests[] | select(.platform.os=="linux" and .platform.architecture=="arm64") | .digest] | if length==1 then .[0] else error("expected exactly one ARM64 image") end' <<< "$manifest")"
-  [[ "$native_digest" =~ ^sha256:[0-9a-f]{64}$ ]] || die "Invalid ARM64 installer image digest"
-  NATIVE_ARM_REF="$repo@$native_digest"
-  sudo timeout --kill-after=30s 90m nice -n 10 ionice -c2 -n5 podman pull --retry=0 --policy missing --arch arm64 "$NATIVE_ARM_REF"
-  sudo timeout --kill-after=10s 120s podman run --rm --pull=never --arch arm64 --network=none --read-only --cap-drop=all \
-    --entrypoint /bin/sh "$NATIVE_ARM_REF" -ec 'test "$(uname -m)" = aarch64; bootc --version; bootc install to-filesystem --help >/dev/null; bootctl --help | grep -F -- "--all-architectures"; bootctl --help | grep -F -- "--install-source"; bootctl --help | grep -F -- "--variables="'
-  log "stage=amd64-bootc-no-media-preflight-pass image=$CROSS_AMD64_REF installer=$NATIVE_ARM_REF"
+  log "stage=amd64-bootc-no-media-preflight-pass image=$CROSS_AMD64_REF local_installer=$NATIVE_ARM_REF version=$native_bootc"
 }
 
 if [ "${1:-}" = "--probe-amd64-on-rock1" ]; then
@@ -772,6 +811,7 @@ if [ "$CROSS_AMD64_ACTIVE" = 1 ]; then
   PULLED_OS_REF="$CROSS_AMD64_REF"
   # Use the exact already-executed image; do not prune the preflight image.
   sudo podman image exists "$PULLED_OS_REF" || die "REFUSING: preflight image no longer cached"
+  check_cached_image "$NATIVE_ARM_REF" arm64
   RESOLVED_OS="$PULLED_OS_REF"
 else
   sudo "${THROTTLE[@]}" podman image prune -f >/dev/null 2>&1 || true
@@ -813,13 +853,13 @@ fi
 pull_board_firmware() {
   local b="$1"
   local fw_ref="docker.io/0mniteck/yubios:firmware-${b}"
-  sudo env TMPDIR="$TMPDIR" "${THROTTLE[@]}" podman pull "$fw_ref"
+  sudo env TMPDIR="$TMPDIR" "${THROTTLE[@]}" podman pull --arch "$TARGET_OCI_ARCH" "$fw_ref"
   local fw_resolved
   fw_resolved="$(sudo podman image inspect "$fw_ref" --format '{{ index .RepoDigests 0 }}')"
   echo "Resolved firmware for $b: $fw_resolved"
   mkdir -p "$FW_DIR/$b"
   sudo podman rm -f "fw-$b" >/dev/null 2>&1 || true
-  sudo "${THROTTLE[@]}" podman create --name "fw-$b" "$fw_resolved" >/dev/null
+  sudo "${THROTTLE[@]}" podman create "${TARGET_RUN_PLATFORM[@]}" --name "fw-$b" "$fw_resolved" >/dev/null
   sudo "${THROTTLE[@]}" podman export "fw-$b" | "${THROTTLE[@]}" tar -xf - -C "$FW_DIR/$b"
   sudo podman rm -f "fw-$b" >/dev/null
   local bin="$FW_DIR/$b/firmware/u-boot-rockchip.bin"
