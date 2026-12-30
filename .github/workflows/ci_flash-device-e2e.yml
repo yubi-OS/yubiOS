@@ -1,4 +1,4 @@
-name: yubiOS Direct-to-SD Flash & Boot Verification (rock1 / x86_64-uefi)
+name: yubiOS Direct-to-SD Flash & Boot Verification
 
 on:
   workflow_dispatch:
