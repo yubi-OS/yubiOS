@@ -41,7 +41,7 @@ Pick the path that matches what you have:
 
 | You have | Path | Guide |
 |---|---|---|
-| An x86_64 UEFI PC, an owner key and the ARM64 rock1 runner | Flash the AMD64 development image and verify Secure Boot on the PC | [x86_64 from rock1](#x86_64-uefi-from-rock1) |
+| An x86_64 UEFI PC, an owner key and the ARM64 rock1 runner | Flash production `:latest` and verify owner Secure Boot on the PC | [x86_64 from rock1](#x86_64-uefi-from-rock1) |
 | A supported board or PC and a U2F/HSM | Once signed release media are available, download, verify, write and enroll | [`docs/INSTALL.md`](INSTALL.md) sections 1 to 7 |
 | A Linux host and no wish to trust release media | Build the same media from the digest-pinned `:latest` image with `scripts/build-board-sd-image.sh` | [`docs/INSTALL.md`](INSTALL.md) section 8 |
 | A fork and a self-hosted flashing runner | Fork, build or pull, flash with `ci_flash-device-e2e.yml` | Steps 1 to 5 below |
@@ -58,13 +58,13 @@ Operator checklist for the self-service path:
 
 ## Supported Hardware Tiers (Beta.1)
 
-[`docs/BETA.md`](BETA.md) holds the authoritative tiers. Hardware results through December 30, 2026 (PT)
+[`docs/BETA.md`](BETA.md) holds the authoritative tiers. Hardware results through December 31, 2026.
 
 | Tier | Target | Beta.1 status |
 |---|---|---|
 | Primary | Radxa ROCK 5B (`rk3588`) | `:latest` 5/5 enrollment, owner Secure Boot, FIDO2 LUKS2 and homed login proven (`fvf50`, flash run `49525329171`). An eMMC module is fitted but fails voltage select on `fe2e0000` (`-110`, likely an unseated connection), so RPMB reported `no-emmc`; anti-rollback moves to RK3588 OTP (ADR-038). Release media need `publish_rk3588_tpl=true`. |
 | Primary | Pine64 RockPro64 v2.1 (`rk3399`) | Same flow proven on `:latest` (`fvf51`, flash run `49491990588`). Zero HUK in OP-TEE, so RPMB key programming is refused and Secure Boot variables come from the ESP. |
-| Primary | x86_64 UEFI in Setup Mode | Operator confirmed first boot and a reboot with owner-held Secure Boot keys on [`:dev`](#x86_64-uefi-from-rock1). The production log remains open (OMN-209, OMN-216). |
+| Primary | x86_64 UEFI in Setup Mode | [FVF59](../refs/logs/fvf59-fe3a528f.new) shows a Microsoft Surface Pro 3 completing all five production enrollment steps and rebooting with owner Secure Boot enabled. [OMN-209](https://linear.app/omni-agent/issue/OMN-209) is closed. |
 | Experimental | Pine64 PineTab2 (`rk3566`) | Build the media yourself; blob-free TPL bring-up continues (OMN-167). |
 
 ---
@@ -189,20 +189,20 @@ On an Ubuntu 26.04 host with `docker` installed:
 
 ### x86_64 UEFI from rock1
 
-[Flash #110](https://github.com/yubi-OS/yubiOS/actions/runs/52879138959/job/163703288968) used ARM64 rock1 to write an AMD64 image to removable media for a PC. The [README](../README.md#x86_64-uefi-from-rock1) records the resolved digest and exact `bootc` arguments.
+[Flash #113](https://github.com/yubi-OS/yubiOS/actions/runs/52936738834/job/163892673454) used ARM64 rock1 to write the production AMD64 image from [build #428](https://github.com/yubi-OS/yubiOS/actions/runs/52929843413/job/163870107833) to removable media. The [README](../README.md#x86_64-uefi-from-rock1) explains the native ARM64 installer and the equivalent Docker step on x86_64.
 
 1. Check [rock1 provisioning](CI_MAP.md#hardware-flash-lane-flash-group). The runner needs its external Podman store, the cached ARM64 installer and x86_64 binfmt support. The probe checks that both images report the same `bootc` version.
-2. In [Direct-to-SD Flash & Boot Verification](../.github/workflows/ci_flash-device-e2e.yml), use the settings below. For a check without writing media, set `preflight_only=true`. A full flash repeats the checks before writing. The `:dev` tag moves. To pin the recorded AMD64 image, use the full reference shown below in both runs.
-3. Confirm `channel dev`, `key staging ci` and the x86_64 Setup Mode provisioning pass. The flasher verifies the x64 EFI binaries and UKI against the image certificate. It does not install a Rockchip loader at sector 64.
+2. In [Direct-to-SD Flash & Boot Verification](../.github/workflows/ci_flash-device-e2e.yml), use the settings below. For a check without writing media, set `preflight_only=true`. A full flash repeats the checks before writing. The `:latest` tag moves. To pin the recorded AMD64 image, use the full reference shown below in both runs.
+3. Confirm `channel production`, `key staging ci` and the x86_64 Setup Mode provisioning pass. The flasher verifies the x64 EFI binaries and UKI against the image certificate. It does not install a Rockchip loader at sector 64.
 4. Move the media to the PC, insert the owner's U2F/HSM and select `EFI/BOOT/BOOTX64.EFI` in UEFI Setup Mode. Continue at [Step 4](#step-4-first-boot--5-step-u2fhsm-enrollment). The Rockchip commands below are for other targets.
 
-| Workflow input | Flash #110 |
+| Workflow input | Flash #113 |
 |---|---|
 | `board` | `x86_64-uefi` |
 | `amd64_on_rock1` | `true` |
 | `preflight_only` | `false` |
 | `sd_device` | `/dev/mmcblk1` on that runner only. Verify your removable target. |
-| `image` | `docker.io/0mniteck/yubios:dev` |
+| `image` | `docker.io/0mniteck/yubios:latest` |
 | `SIGNKEY` | `production` |
 | `sign_with_u2f_hsm` | `false` |
 | `piv_touch_policy` | `auto` (resolved to `cached`) |
@@ -212,13 +212,17 @@ For a pinned replay, set the workflow's `image` field to the following value.
 The `containers-storage:` prefix belongs only to the inner `bootc` command.
 
 ```text
-docker.io/0mniteck/yubios@sha256:be305ef318314a5589c9a0009a7c1b0d160c4e6d008287cc9779874733038ae8
+docker.io/0mniteck/yubios@sha256:a81bf33279bc7f2346c356bb53458a84e523f95312a60902d25bf1b0cf5195ed
 ```
 
 `SIGNKEY` controls signing policy. The image determines the OS channel.
-This development image includes test tooling and root autologin. The flash
-used CI-signed files with flash-time HSM signing disabled. The
-[self-service release media](INSTALL.md) use `owner-setup-mode` staging instead.
+Flash #113 staged CI-signed files with flash-time HSM signing disabled.
+The owner re-signed the EFI images on the PC. The installed system tracks
+`:latest` for upgrades. [Self-service release media](INSTALL.md)
+use `owner-setup-mode` staging.
+
+The Rockchip examples below use `:dev`, which enables root autologin
+and includes test tooling. Use them only on isolated test hardware.
 
 ### Option 3A: One-Click Flash via GitHub Actions (`ci_flash-device-e2e.yml`)
 
@@ -307,7 +311,7 @@ firmware and owner keys](INSTALL.md#5-first-boot-and-enrollment).
 **On Rockchip**, the firmware loads the owner variables from the ESP. On both platforms, continue with disk unlock and login as applicable.
 
 1. **Enforcing UEFI Secure Boot & Boot Splash:**
-   - On Rockchip, U-Boot UEFI checks `systemd-boot` and the Type2 UKI against the enrolled `db`. Check the Plymouth splash separately on production images. The development image used in flash #110 disables Plymouth.
+   - On Rockchip, U-Boot UEFI checks `systemd-boot` and the Type2 UKI against the enrolled `db`. Check the Plymouth splash separately on production images. The `:dev` image disables Plymouth.
 2. **FIDO2 LUKS2 Unlock:**
    - Enter your FIDO2 PIN and touch your U2F/HSM at the boot prompt to unlock `/dev/mapper/crypt`, activate `lvm-{usr_a,usr_b,yubios--root}`, and mount the 3-way `/usr` OverlayFS.
 3. **GNOME Wayland Desktop & Antimony Browser:**
@@ -342,9 +346,12 @@ For [app installation](USAGE.md#install-apps), prefer user packages when possibl
 
 ---
 
-## Hardware Verification Status (2026-12-30)
+## Hardware Verification Status (2026-12-31)
 
-- **x86_64 UEFI, development image (December 30 PT).** The operator confirmed that first boot passed and the PC rebooted with Secure Boot enforcing owner-held keys. [Flash #110](https://github.com/yubi-OS/yubiOS/actions/runs/52879138959/job/163703288968) verifies media preparation. The bare-metal journal and the production `:latest` checks remain open in [OMN-209 and OMN-216](BETA.md#gate-status).
+**[OMN-209](https://linear.app/omni-agent/issue/OMN-209) is closed for all three primary targets.** The [ARM64 records](../refs/fvf52b-fvf53-slot9a-otp-rpmb-2026-12-20.md) and [FVF59](../refs/logs/fvf59-fe3a528f.new) cover two production builds. The operator confirmed that each target refused console login without the token, lacked `swu2f` and showed a green System Trust panel. The operator also saw the Plymouth splash on ROCK 5B.
+
+- **x86_64 UEFI on production `:latest`.** [FVF59](../refs/logs/fvf59-fe3a528f.new) records a Surface Pro 3 running BIOS 3.11.2350. First boot completed all five steps and re-signed four EFI images. [The next boot](../refs/logs/fvf59-fe3a528f.new#L5477-L5478) verified owner PK, KEK and db, rejected all three replay attempts and reached GNOME after FIDO2 authentication. Both boots matched the composefs digest from [flash #113](https://github.com/yubi-OS/yubiOS/actions/runs/52936738834/job/163892673454). A conclusive CHIPSEC report and an attended x86_64 upgrade remain [P2 work under OMN-216](BETA.md#gate-status).
+- **Earlier x86_64 development run.** [FVF58](../refs/logs/fvf58-04195c08.new) records the `:dev` enrollment and owner-key reboot after [flash #110](https://github.com/yubi-OS/yubiOS/actions/runs/52879138959/job/163703288968).
 
 - **Production `:latest` on both ARM64 boards (2026-12-16).** Radxa ROCK 5B (`rk3588`, `fvf50`, flash run `49525329171`) and Pine64 RockPro64 v2.1 (`rk3399`, `fvf51`, flash run `49491990588`) flashed `docker.io/0mniteck/yubios:latest` (`sha256:11815701f7fa...`, `FLASH_IMAGE_CHANNEL=production`) at `c3bb081e6fb5` and completed the 5/5 `channel=production` enrollment with `PK_NULL_PURGED`, `SB_LOCKDOWN_OK` and `SB_RESIGN_OK`. The second boot logged `SB_LOCKDOWN_OK context=boot`, unlocked LUKS2 with FIDO2, mounted `/usr` read-only with an empty upper layer and `audit=1`, and logged in the homed user (UID `60345`) to GNOME Wayland.
 - Logs: [`refs/logs/fvf50-rk3588-latest-production-2026-12-16.log`](../refs/logs/fvf50-rk3588-latest-production-2026-12-16.log) and [`refs/logs/fvf51-rk3399-latest-production-2026-12-16.log`](../refs/logs/fvf51-rk3399-latest-production-2026-12-16.log). Evidence record and RPMB forensics: [`refs/arm64-fvf50-fvf51-latest-production-proof-2026-12-16.md`](../refs/arm64-fvf50-fvf51-latest-production-proof-2026-12-16.md).

@@ -71,9 +71,9 @@ Secure Boot signing uses PIV/CCID, not hidraw. Full rationale: [ADR-002](docs/AD
 
 **[Beta Operator Quick Start (`v0.9.0-beta.1`)](TECHNICAL_PREVIEW.md)** · **[Install Guide (`docs/INSTALL.md`)](docs/INSTALL.md)** · **[Apps, `/usr` and upgrades](docs/USAGE.md)** · **[Beta Promotion Contract (`docs/BETA.md`)](docs/BETA.md)** · **[Operational Playbook](PLAYBOOK.md)** · **[Live Hardware Asciicast Demo](https://asciinema.org/a/Dkrz2ygBlVlRFF8W)**
 
-**x86_64 hardware update · December 30, 2026 (PT)**
+**Production enrollment verified on all three primary targets · December 31, 2026**
 
-The operator confirmed that the x86_64 image passed first boot and rebooted with Secure Boot enforcing owner-held keys. The [rock1 flash](#x86_64-uefi-from-rock1) used the development image. [Beta](docs/BETA.md#gate-status) still requires a recorded production run.
+ROCK 5B, RockPro64 and a Microsoft Surface Pro 3 completed all five enrollment steps on `:latest` and rebooted with owner-held Secure Boot keys. [FVF59](refs/logs/fvf59-fe3a528f.new) records the x86_64 run, including FIDO2 disk unlock and GNOME login. This closes [OMN-209](https://linear.app/omni-agent/issue/OMN-209). The [remaining Beta gates](docs/BETA.md#gate-status) still apply.
 
 For signed self-service media, follow [the install guide](docs/INSTALL.md) when the release assets are available.
 
@@ -110,24 +110,27 @@ these partitions to be mounted already.
 | p1, 512 MiB EFI System Partition | FAT32 | `/mnt/yubios-sd-target/boot` | `/target/boot` |
 
 Docker runs the pinned image and `bootc` fetches the same digest over the
-network with `registry:`. The December 30 CI runs used rootful Podman with
-`--source-imgref="containers-storage:${IMAGE}"` for the locally stored image.
-Both examples keep the recorded `:dev` upgrade target.
+network with `registry:`. The rock1 jobs used rootful Podman with
+`--source-imgref="containers-storage:${IMAGE}"` for the local image.
+The x86_64 example tracks production `:latest`. The separate ROCK 5B
+example reproduces a `:dev` flash with root autologin and test tooling.
+Use that development image only on isolated test hardware.
 
 ### x86_64 UEFI from rock1
 
 Follow the [x86_64 flash and first-boot steps](TECHNICAL_PREVIEW.md#x86_64-uefi-from-rock1).
-[Dev build #272](https://github.com/yubi-OS/yubiOS/actions/runs/52871707503/job/163678521833) at `04195c08acb8` produced the AMD64 image
-used by [flash #110](https://github.com/yubi-OS/yubiOS/actions/runs/52879138959/job/163703288968) at `1b1be364cb19`. The runner selected
-`docker.io/0mniteck/yubios:dev`. With `sign_with_u2f_hsm=false`, it staged
-CI-signed files for first boot. `SIGNKEY=production` selected the cached
-touch policy. Owner enrollment happens on the PC. The `:dev` image enables root
-autologin and includes test tooling. Use it only on isolated test hardware.
+[Production build #428](https://github.com/yubi-OS/yubiOS/actions/runs/52929843413/job/163870107833) and [flash #113](https://github.com/yubi-OS/yubiOS/actions/runs/52936738834/job/163892673454)
+both ran at `fe3a528f`. The runner resolved `docker.io/0mniteck/yubios:latest`
+to the AMD64 manifest below and kept `:latest` as the upgrade target.
+With `sign_with_u2f_hsm=false`, rock1 staged CI-signed EFI files. The PC
+owner enrolled the keys and re-signed four images during first boot.
+[The next boot](refs/logs/fvf59-fe3a528f.new#L5477-L5478) verified the owner PK, KEK and db
+with Secure Boot enabled and Setup Mode off.
 
-The [x86_64 installer](https://github.com/yubi-OS/yubiOS/blob/1b1be364cb193708ff699e499d18ba3e0098f944/scripts/flash-device-e2e.sh#L970-L992) runs native `bootc` 1.17.1
+The [x86_64 installer](https://github.com/yubi-OS/yubiOS/blob/fe3a528f8a286aa8ec582d46ecdf4cdb82f0ac84/scripts/flash-device-e2e.sh#L970-L992) runs native `bootc` 1.17.1
 on ARM64 with `podman run --rm --pull=never --arch arm64` and the
 [cached installer](docs/CI_MAP.md#hardware-flash-lane-flash-group) from
-[PINNED.md](https://github.com/yubi-OS/yubiOS/blob/1b1be364cb193708ff699e499d18ba3e0098f944/PINNED.md#container-images). Its
+[PINNED.md](https://github.com/yubi-OS/yubiOS/blob/fe3a528f8a286aa8ec582d46ecdf4cdb82f0ac84/PINNED.md#container-images). Its
 `bootctl install` wrapper adds `--all-architectures --install-source=image --variables=no`.
 The AMD64 image supplies the OS, `EFI/BOOT/BOOTX64.EFI`, UKI and certificates.
 The script skips Rockchip firmware.
@@ -139,7 +142,7 @@ workflow above. It supplies the cross-architecture `bootctl` wrapper.
 (
   set -eu
   ROOT=/mnt/yubios-sd-target
-  IMAGE=docker.io/0mniteck/yubios@sha256:be305ef318314a5589c9a0009a7c1b0d160c4e6d008287cc9779874733038ae8
+  IMAGE=docker.io/0mniteck/yubios@sha256:a81bf33279bc7f2346c356bb53458a84e523f95312a60902d25bf1b0cf5195ed
   test "$(uname -m)" = x86_64 || { echo "Requires an x86_64 host" >&2; exit 1; }
   mountpoint "$ROOT" && mountpoint "$ROOT/boot" || exit 1
 
@@ -149,7 +152,7 @@ workflow above. It supplies the cross-architecture `bootctl` wrapper.
     --mount "type=bind,src=$ROOT,dst=/target" \
     "$IMAGE" bootc install to-filesystem \
       --source-imgref="registry:${IMAGE}" \
-      --target-imgref="docker.io/0mniteck/yubios:dev" \
+      --target-imgref="docker.io/0mniteck/yubios:latest" \
       --composefs-backend --disable-selinux --bootloader=systemd \
       --generic-image --root-mount-spec="" --skip-finalize /target
 )
