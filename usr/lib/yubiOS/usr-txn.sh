@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-only
 # yubiOS-usr-txn: run one owner-authorized /usr transaction (ADR-035, OMN-211).
 #
-#   yubiOS-usr-txn <command> [args...]   e.g. yubiOS-usr-txn dnf -y upgrade
+#   yubiOS-usr-txn <command> [args...]   e.g. yubiOS-usr-txn dnf install tree
 #   yubiOS-usr-txn --refresh-manifest    re-inventory the /usr upper only
 #
 # ab-etc-merge.sh flags the /usr A/B overlay read-only per mount at boot. This helper
@@ -28,6 +28,9 @@ Usage: yubiOS-usr-txn <command> [args...]
 
 Runs <command> with /usr writable in a private mount namespace (ADR-035) and then
 refreshes the attested /usr upper manifest. Must run as root.
+Use dnf install PACKAGE for a local addition. The upper survives OS rollback.
+The transaction itself neither reseals the OS image nor signs a new UKI.
+Use yubiOS-upgrade for an image built with the package before sealing.
 EOF
 }
 
@@ -72,6 +75,14 @@ case "${1:-}" in
   "") usage >&2; exit 64 ;;
 esac
 
+# rpm-ostreed runs outside the caller's private mount namespace. This is a
+# usage diagnostic for direct invocations, not a restriction on a root shell.
+if [ "${1##*/}" = rpm-ostree ]; then
+  echo "yubiOS-usr-txn: rpm-ostree uses the system daemon. Run rpm-ostree status directly." >&2
+  echo "Use yubiOS-usr-txn dnf install PACKAGE for the local /usr overlay or yubiOS-upgrade for a sealed image." >&2
+  exit 64
+fi
+
 if [ "$(id -u)" -ne 0 ]; then
   echo "yubiOS-usr-txn: must run as root" >&2
   exit 77
@@ -84,7 +95,7 @@ if [ "$1" = "--refresh-manifest" ]; then
 fi
 
 if [ "$(findmnt -n -o FSTYPE "$USR_DIR" 2>/dev/null || true)" != "overlay" ]; then
-  echo "yubiOS-usr-txn: $USR_DIR is the read-only composefs image (no A/B overlay); use bootc upgrade" >&2
+  echo "yubiOS-usr-txn: $USR_DIR has no A/B overlay. Use yubiOS-upgrade for image changes." >&2
   exit 1
 fi
 

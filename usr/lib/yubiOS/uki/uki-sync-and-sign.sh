@@ -2,12 +2,12 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
 # /usr/lib/yubiOS/uki/uki-sync-and-sign.sh (ADR-034, OMN-191)
 #
-# Unified on-device UKI assembly, U2F/HSM PIV slot 9a re-signing, local composefs
-# OCI image repository commit (/var/lib/yubiOS/oci), and ESP + Type2 BLSConfig
+# Unified on-device UKI assembly, U2F/HSM PIV slot 9a re-signing, local UKI
+# OCI repository commit (/var/lib/yubiOS/oci), and ESP + Type2 BLSConfig
 # deployment for:
 #   1. dnf / rpm kernel & initramfs updates (via 05-rpmostree.install,
 #      95-yubios-uki-resign.install, and %transfiletriggerin),
-#   2. rpm-ostree / bootc deployments (via yubiOS-uki-resign.path/.service), and
+#   2. detection of pending signatures (yubiOS-uki-resign.path/.service), and
 #   3. Initial yubiOS-enroll (enroll-sb.sh resign / all -> --from-signed-esp).
 #   4. yubiOS-upgrade (attended): --resign-entries re-signs every UKI a BLS entry
 #      references that is not owner-signed yet (staged + rollback deployments).
@@ -51,6 +51,8 @@ ESP="${YUBIOS_ESP_DIR:-${ESP_DIR:-${YUBIOS_ESP:-}}}"
 ESP_EXPLICIT=0
 [ -n "$ESP" ] && ESP_EXPLICIT=1
 BOOT_ENTRIES_DIR="${YUBIOS_BOOT_ENTRIES_DIR:-/boot/loader/entries}"
+BINDING="${YUBIOS_UKI_BINDING_HELPER:-$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/composefs-binding.py}"
+COMPOSEFS_REPO="${YUBIOS_COMPOSEFS_REPO:-/sysroot/composefs}"
 CHECK_ONLY=0
 RESIGN_ENTRIES_ONLY=0
 ARCH="${YUBIOS_ARCH:-$(uname -m)}"
@@ -313,15 +315,8 @@ build_uki_for_kver() {
     return 0
   fi
 
-  # Fallback: copy existing ESP UKI so resign + local OCI commit can still proceed
-  local cand
-  for cand in "$ESP"/EFI/Linux/bootc/*.efi "$ESP"/EFI/Linux/*.efi; do
-    if [ -f "$cand" ]; then
-      cp -f "$cand" "$out_uki"
-      return 0
-    fi
-  done
-  yubiOS_log "Cannot build UKI for $kver: neither ukify+vmlinuz/initrd nor an existing ESP UKI was found"
+  # Copying an arbitrary ESP binary would retain its old kernel and root.
+  yubiOS_log "Cannot build UKI for $kver: need ukify, vmlinuz and initrd"
   return 1
 }
 
@@ -336,7 +331,7 @@ owner_verifies() {
 }
 
 sign_and_verify_pe() {
-  local pe_path="$1"
+  local pe_path="$1" expected="${2:-}"
   local signer_tag="unsigned"
   if [ -f "$KEYDIR/db.crt" ]; then
     for tool in ykman systemd-sbsign sbverify; do
@@ -383,6 +378,10 @@ sign_and_verify_pe() {
     if ! sbverify --cert "$sign_cert" "$tmp_signed" >/dev/null; then
       rm -f "$tmp_signed"
       yubiOS_log "Signature verification against $sign_cert failed for $pe_path" >&2
+      return 1
+    fi
+    if [[ -n "$expected" ]] && ! "$BINDING" "$expected" "$tmp_signed" "$COMPOSEFS_REPO"; then
+      rm -f "$tmp_signed"
       return 1
     fi
     mv -f "$tmp_signed" "$pe_path" || { rm -f "$tmp_signed"; return 1; }
@@ -727,19 +726,30 @@ check_or_resign_entry_ukis() {
   while IFS=$'\t' read -r conf path; do
     [ -n "$conf" ] || continue
     f="$ESP$path"
+    digest="$(basename "$f" .efi)"
+    digest="${digest#bootc_composefs-}"
+    # During attended upgrades validate the payload even when it already
+    # carries an owner signature. A PE signature cannot change its cmdline.
+    if [[ "$RESIGN_ENTRIES_ONLY" == 1 ]]; then
+      if [[ "$path" != "/EFI/Linux/bootc/bootc_composefs-$digest.efi" || ! -f "$f" ]] ||
+         ! "$BINDING" "$digest" "$f" "$COMPOSEFS_REPO"; then
+        yubiOS_log "UKI_BINDING_FAIL entry=$(basename "$conf") path=$path" >&2
+        return 1
+      fi
+    fi
     [ -f "$f" ] || continue
     # A staged entry and a live entry can name the same UKI: handle it once.
     [ -n "${seen[$f]:-}" ] && continue
     seen["$f"]=1
     owner_verifies "$f" && continue
     pending=$((pending + 1))
-    digest="$(basename "$f" .efi)"
-    digest="${digest#bootc_composefs-}"
     if [ "$mode" = check ]; then
       yubiOS_milestone "UKI_RESIGN_PENDING entry=$(basename "$conf") digest=$digest run: sudo yubiOS-upgrade resign"
       continue
     fi
-    if sign_and_verify_pe "$f" >/dev/null; then
+    local expected=""
+    [[ "$RESIGN_ENTRIES_ONLY" == 1 ]] && expected="$digest"
+    if sign_and_verify_pe "$f" "$expected" >/dev/null; then
       yubiOS_milestone "UKI_RESIGNED entry=$(basename "$conf") digest=$digest"
     else
       yubiOS_log "Could not re-sign $f (entry $(basename "$conf"))" >&2

@@ -341,6 +341,14 @@ txn_env() {
   [ ! -e "$W/should-not-exist" ]
 }
 
+@test "usr-txn.sh: rpm-ostree cannot run a private overlay transaction" {
+  txn_env
+  run bash "$TXN_SH" /usr/bin/rpm-ostree install tree
+  [ "$status" -eq 64 ]
+  [[ "$output" == *"yubiOS-usr-txn dnf install PACKAGE"* ]]
+  refute grep -q '^unshare' "$LOG"
+}
+
 @test "usr-txn.sh: non-root 77, no command 64, non-overlay /usr 1" {
   [ -f "$TXN_SH" ] || skip "repo checkout not available"
   txn_env

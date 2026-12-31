@@ -660,6 +660,10 @@ if [ -e "$W/primary_unplugged" ]; then echo "/dev/hidraw2: Yubico"; else printf 
 # ══ uki-sync-and-sign.sh ═════════════════════════════════════════════════════
 
 uki_env() {
+  # The shell fixtures use short ids and text files in place of PE binaries.
+  stub binding 'if [[ "$1" == cmdline ]]; then sed -n "s/^composefs=//p" "$2"
+    else [[ -s "$2" ]] && ! grep -q WRONG-ROOT "$2"; fi'
+  export YUBIOS_UKI_BINDING_HELPER="$W/bin/binding"
   export YUBIOS_OCI_DIR="$W/oci" YUBIOS_MODULES_DIR="$W/modules" YUBIOS_OS_RELEASE="$W/os-release"
   export YUBIOS_SDBOOT_DRIVERS_DIR="$W/sdboot" YUBIOS_IMA_DIR="$W/ima" YUBIOS_KARGS_DIR="$W/kargs.d"
   export YUBIOS_ARCH=aarch64
@@ -800,6 +804,11 @@ EOF
 
 # ══ yubios-upgrade.sh ════════════════════════════════════════════════════════
 
+rollback_entry() {
+  echo "rollback-uki SIG:db.crt" > "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-cccc3333.efi"
+  printf 'title c\nuki /EFI/Linux/bootc/bootc_composefs-cccc3333.efi\n' > "$YUBIOS_ESP/loader/entries/bootc-c.conf"
+}
+
 upgrade_env() {
   uki_env; mkkey primary
   cp "$W/k/primary.crt" "$W/keys/db.crt"; touch "$YUBIOS_SB_ENROLLED_MARK"
@@ -819,6 +828,135 @@ upgrade_env() {
     echo "{\"status\":{\"booted\":{\"composefs\":{\"verity\":\"aaaa1111\"}},\"staged\":{\"composefs\":{\"verity\":\"bbbb2222\"}},\"rollback\":null}}" > "$W/bootc.json" ;;
   rollback) exit 0 ;;
 esac'
+}
+
+@test "composefs-binding: reads the PE command line and rejects fallback-only matches and unmeasured files" {
+  local helper primary other
+  helper="$(resolve usr/lib/yubiOS/uki/composefs-binding.py)"
+  primary="$(printf 'a%.0s' {1..128})"
+  other="$(printf 'b%.0s' {1..128})"
+  python3 - "$W/kernel.efi" "$primary" "$other" <<'PY'
+import pathlib, struct, sys
+path, primary, other = sys.argv[1:]
+cmd = f"composefs.digest=v1-sha512-12:{primary} composefs={other}\0".encode()
+pe = bytearray(2048)
+pe[:2] = b"MZ"
+struct.pack_into("<I", pe, 60, 128)
+struct.pack_into("<4sHH12xH", pe, 128, b"PE\0\0", 0x8664, 3, 224)
+struct.pack_into("<H", pe, 152, 0x20b)
+for i, (name, payload) in enumerate([(b".linux", b"K"), (b".initrd", b"I"), (b".cmdline", cmd)]):
+    offset = 512 * (i + 1)
+    struct.pack_into("<8sI4xII", pe, 376 + 40*i, name, len(payload), 512, offset)
+    pe[offset:offset + len(payload)] = payload
+pathlib.Path(path).write_bytes(pe)
+PY
+  "$helper" "$primary" "$W/kernel.efi"
+  run "$helper" "$other" "$W/kernel.efi"
+  [ "$status" -ne 0 ]
+  [[ "$output" == *".cmdline does not bind"* ]]
+  mkdir "$W/images"
+  echo plain > "$W/images/$primary"
+  run "$helper" "$primary" "$W/kernel.efi" "$W"
+  [ "$status" -ne 0 ]
+  truncate -s 1024 "$W/kernel.efi"
+  run "$helper" "$primary" "$W/kernel.efi"
+  [ "$status" -ne 0 ]
+}
+
+@test "composefs-binding: requires strict unambiguous full digests" {
+  local helper d line
+  helper="$(resolve usr/lib/yubiOS/uki/composefs-binding.py)"
+  d="$(printf 'a%.0s' {1..128})"
+  echo "root=LABEL=yubiOS-root composefs=$d" > "$W/cmdline"
+  [ "$("$helper" cmdline "$W/cmdline")" = "$d" ]
+  for line in "composefs=?$d" "composefs.digest=v1-sha512-12:?$d" "composefs=aaaa" \
+      "composefs=$d composefs=$d" "composefs=$d composefs.digest=v1-sha512-12:$d" \
+      "quiet -- composefs=$d" "ostree=/ostree/boot.1/default/$d"; do
+    echo "$line" > "$W/cmdline"
+    run "$helper" cmdline "$W/cmdline"
+    [ "$status" -ne 0 ]
+  done
+}
+
+@test "yubios-upgrade verify-binding: read-only, requires owner certificate and exact current command line" {
+  upgrade_env
+  run "$UPG" verify-binding booted
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"UKI_BINDING_OK deployment=booted digest=aaaa1111 signer=db"* ]]
+  echo composefs=aaaa > "$W/cmdline"
+  run "$UPG" verify-binding booted
+  [ "$status" -ne 0 ]
+  echo composefs=aaaa1111 > "$W/cmdline"
+  echo "SIG:ci" > "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-aaaa1111.efi"
+  run "$UPG" verify-binding booted
+  [ "$status" -ne 0 ]
+  refute grep -qE '^(systemd-sbsign|ykman|bootc (upgrade|switch|rollback))' "$STUB_LOG"
+  [ ! -e "$YUBIOS_STATE_DIR/upgrade.state" ]
+}
+
+@test "yubios-upgrade: OSTree, OCI and optional verity identities cannot authorize an upgrade" {
+  upgrade_env
+  local fields
+  for fields in '"ostree":{"checksum":"aaaa1111"}' '"image":{"imageDigest":"sha256:aaaa1111"}' \
+    '"composefs":{"verity":"aaaa1111","missingVerityAllowed":true}' \
+    '"composefs":{"verity":"aaaa1111","bootType":"Bls"}'; do
+    printf '{"status":{"booted":{%s}}}\n' "$fields" > "$W/bootc.json"
+    run "$UPG" --apply
+    [ "$status" -ne 0 ]
+    [[ "$output" == *"UKI_BINDING_FAIL"* ]]
+  done
+  refute grep -qE '^(bootc (upgrade|switch)|systemd-sbsign)' "$STUB_LOG"
+}
+
+@test "yubios-upgrade: missing staged UKI, orphan or stale owner-signed UKI cannot be signed or armed" {
+  staged_dir_env; bootc upgrade
+  stub bootc 'if [[ "$1" == status ]]; then cat "$W/bootc.json"; fi'
+  local uki="$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-bbbb2222.efi"
+  rm "$uki"
+  run "$UPG" --apply
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"UKI_BINDING_FAIL deployment=staged"* ]]
+  echo "SIG:db.crt WRONG-ROOT" > "$uki"
+  run "$UPG" resign
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"UKI_BINDING_FAIL deployment=staged"* ]]
+  echo "SIG:db.crt" > "$uki"
+  mv "$YUBIOS_ESP/loader/entries.staged/bootc_fedora-45-1.conf" "$YUBIOS_ESP/loader/entries/old.conf"
+  run "$UPG" --apply
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"UKI_BINDING_FAIL deployment=staged"* ]]
+  refute grep -qE '^(ukify build|systemd-sbsign|ykman)' "$STUB_LOG"
+  [ ! -e "$YUBIOS_STATE_DIR/upgrade.state" ]
+}
+
+@test "yubios-upgrade: the next boot menu must retain a fallback for the current root" {
+  staged_dir_env; bootc upgrade
+  rm "$YUBIOS_ESP/loader/entries.staged/bootc_fedora-45-0.conf"
+  run "$UPG" resign
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"UKI_BINDING_FAIL no fallback entry for aaaa1111"* ]]
+  refute grep -q '^systemd-sbsign' "$STUB_LOG"
+  [ ! -e "$YUBIOS_STATE_DIR/upgrade.state" ]
+}
+
+@test "yubios-upgrade: a changed command line after signing cannot replace the staged UKI" {
+  upgrade_env
+  stub binding 'if [[ "$1" == cmdline ]]; then echo aaaa1111
+    elif [[ "$2" == */signed-uki-* ]]; then exit 1; fi'
+  run "$UPG" --apply
+  [ "$status" -ne 0 ]
+  grep -q '^systemd-sbsign' "$STUB_LOG"
+  grep -qx 'staged-uki SIG:ci' "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-bbbb2222.efi"
+  refute compgen -G "$YUBIOS_ESP/loader/entries/*+*.conf"
+  [ ! -e "$YUBIOS_STATE_DIR/upgrade.state" ]
+}
+
+@test "yubios-upgrade: verify never accepts a prefix of the saved digest" {
+  upgrade_env
+  echo staged_digest=aaaa > "$YUBIOS_STATE_DIR/upgrade.state"
+  run "$UPG" --verify
+  [ "$status" -ne 0 ]
+  [[ "$output" != *"UPGRADE_BOOT_OK"* ]]
 }
 
 @test "yubios-upgrade status: booted/staged/rollback digests and per-entry signers" {
@@ -844,6 +982,7 @@ esac'
   grep -qx 'rollback_digest=aaaa1111' "$YUBIOS_STATE_DIR/upgrade.state"
   grep -qx 'tries=3' "$YUBIOS_STATE_DIR/upgrade.state"
   echo "composefs=bbbb2222" > "$W/cmdline"
+  echo '{"status":{"booted":{"composefs":{"verity":"bbbb2222"}}}}' > "$W/bootc.json"
   run "$UPG" verify
   [ "$status" -eq 0 ]
   [[ "$output" == *"UPGRADE_BOOT_OK booted=bbbb2222"* ]]
@@ -1301,9 +1440,7 @@ esac'
 
 @test "yubios-upgrade resign: a driver error propagates after the UKI checks" {
   staged_dir_env; bootc upgrade
-  mkdir -p "$YUBIOS_SDBOOT_DRIVERS_DIR" "$YUBIOS_IMA_DIR"
-  echo ci > "$YUBIOS_SDBOOT_DRIVERS_DIR/yubios-ima-mokvar-aa64.efi"
-  echo ca > "$YUBIOS_IMA_DIR/yubios-ima-mokvar-aa64.efi.patched"
+  stub_composefs_mount; composefs_deployment bbbb2222
   sed -i '2i case "${!#}" in */signed-drv-*) exit 1 ;; esac' "$W/bin/systemd-sbsign"
   run "$UPG" resign
   [ "$status" -ne 0 ]
@@ -1414,6 +1551,7 @@ svn_pta() { # hw_index [flags]
   upgrade_env
   echo '{"status":{"booted":{"composefs":{"verity":"aaaa1111"}},"staged":null,"rollback":{"composefs":{"verity":"cccc3333"}}}}' > "$W/bootc.json"
   export YUBIOS_DEPLOY_ROOTS="$W/deploy"
+  rollback_entry
   mkdir -p "$W/deploy/cccc3333.0/usr/lib"
   printf 'ID=fedora\nYUBIOS_SVN=1\n' > "$W/deploy/cccc3333.0/usr/lib/os-release"
   svn_pta 2
@@ -1545,8 +1683,7 @@ esac'
   upgrade_env; stub_composefs_mount
   composefs_deployment cccc3333 1 rollback
   echo '{"status":{"booted":{"composefs":{"verity":"aaaa1111"}},"staged":null,"rollback":{"composefs":{"verity":"cccc3333"}}}}' > "$W/bootc.json"
-  echo "rollback-uki SIG:db.crt" > "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-cccc3333.efi"
-  printf 'title c\nuki /EFI/Linux/bootc/bootc_composefs-cccc3333.efi\n' > "$YUBIOS_ESP/loader/entries/bootc-c.conf"
+  rollback_entry
   mkdir -p "$YUBIOS_ESP/EFI/systemd/drivers"
   echo "patched-driver-ca-booted SIG:db.crt" > "$YUBIOS_ESP/EFI/systemd/drivers/yubios-ima-mokvar-aa64.efi"
   svn_pta 2
@@ -1590,7 +1727,7 @@ fail_driver_signing() {
 @test "yubios-upgrade rollback: driver failure is reported separately from a valid rollback UKI" {
   upgrade_env; stub_composefs_mount; composefs_deployment cccc3333
   echo '{"status":{"booted":{"composefs":{"verity":"aaaa1111"}},"rollback":{"composefs":{"verity":"cccc3333"}}}}' > "$W/bootc.json"
-  echo "rollback SIG:db.crt" > "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-cccc3333.efi"
+  rollback_entry
   fail_driver_signing
   run "$UPG" rollback
   [ "$status" -ne 0 ]
@@ -1648,7 +1785,7 @@ grep -q "SIG:$(basename "$2")" "${!#}"'
   upgrade_env; stub_composefs_mount; composefs_deployment cccc3333
   rm "$W/tree-cccc3333/usr/lib/systemd/boot/efi/drivers/yubios-ima-mokvar-aa64.efi"
   echo '{"status":{"booted":{"composefs":{"verity":"aaaa1111"}},"rollback":{"composefs":{"verity":"cccc3333"}}}}' > "$W/bootc.json"
-  echo 'rollback SIG:db.crt' > "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-cccc3333.efi"
+  rollback_entry
   echo 'other SIG:ci' > "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-aaaa1111.efi"
   run "$UPG" rollback
   [ "$status" -eq 0 ]
@@ -1657,7 +1794,7 @@ grep -q "SIG:$(basename "$2")" "${!#}"'
   [[ "$output" != *"IMA_DRIVER_SYNC target="* ]]
 }
 
-@test "yubios-upgrade upgrade: rebuilt UKI and x64 driver verify with the backup key" {
+@test "yubios-upgrade upgrade: supplied UKI and x64 driver verify with the backup key" {
   upgrade_env; stub_composefs_mount; composefs_deployment bbbb2222
   export YUBIOS_ARCH=x86_64
   mkkey backup; cp "$W/k/backup.crt" "$W/keys/db-backup.crt"; yk 0 backup current
@@ -1666,9 +1803,11 @@ grep -q "SIG:$(basename "$2")" "${!#}"'
   echo ca-x64 > "$lib/yubiOS/ima/yubios-ima-mokvar-x64.efi.patched"
   echo '{"status":{"booted":{"composefs":{"verity":"aaaa1111"}},"staged":{"composefs":{"verity":"bbbb2222"}}}}' > "$W/bootc.json"
   stub bootc 'if [ "$1" = status ]; then cat "$W/bootc.json"; fi'
+  echo "staged SIG:ci" > "$YUBIOS_ESP/EFI/Linux/bootc/bootc_composefs-bbbb2222.efi"
+  printf 'title b\nuki /EFI/Linux/bootc/bootc_composefs-bbbb2222.efi\n' > "$YUBIOS_ESP/loader/entries/bootc-b.conf"
   run "$UPG" upgrade
   [ "$status" -eq 0 ]
-  grep -q '^ukify build ' "$STUB_LOG"
+  refute grep -q '^ukify build ' "$STUB_LOG"
   drv="$YUBIOS_ESP/EFI/systemd/drivers/yubios-ima-mokvar-x64.efi"
   grep -qx ca-x64 "$drv"
   grep -Fxq "sbverify --cert $W/keys/db-backup.crt $drv" "$STUB_LOG"

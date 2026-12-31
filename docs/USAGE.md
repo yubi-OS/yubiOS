@@ -125,8 +125,6 @@ The [Containerfile](../Containerfile) installs the base packages and bundles
 Antimony Browser. For a maintained system dependency, add it to your image
 build, [build and test the image](../README.md#build-from-source-with-bake),
 then deploy the trusted image through the [owner upgrade process](#day-2-bootc-upgrades).
-Use the owner transaction below for local RPMs. The composefs workflow here
-does not use `rpm-ostree install` for package layering.
 
 For service authors, [system extensions](../tests/vm/test-sysext-overlay.sh)
 can add a version-matched layer over `/usr`, and [portable services](../tests/vm/test-portable-service.sh)
@@ -134,6 +132,55 @@ can package a daemon with its own filesystem. Inspect available integrations
 with `systemd-sysext status` or `portablectl list` if installed. Test new images
 in a disposable VM first, especially before stacking another mount over `/usr`.
 These are experimental integration options.
+
+### RPMs on a sealed system
+
+**You can add RPMs above the immutable root.** Choose whether the package
+should stay on this machine or ship as part of a new verified OS.
+
+| Goal | Use | What changes |
+| --- | --- | --- |
+| Inspect the RPM and OSTree state | `rpm -q tree`, `rpm-ostree status` | No package or boot changes |
+| Add a local tool | [`sudo yubiOS-usr-txn dnf install tree`](#install-a-host-package) | The writable upper layer and its inventory change. The sealed root digest stays the same. OS rollback leaves the addition in place. |
+| Include a package in the verified root | [Build a new image](#software-for-every-installation), then [deploy it with the owner key](#day-2-bootc-upgrades) | The new UKI carries the new composefs digest. Booting the previous image restores its base packages. |
+
+#### Where rpm-ostree fits
+
+The main images ship both `rpm-ostree` and `bootc`. On a conventional
+[rpm-ostree deployment](https://coreos.github.io/rpm-ostree/architecture-core/),
+`rpm-ostree install` composes a new deployment from the base commit and
+requested packages. **On the sealed yubiOS images this command has no
+supported path to a new owner-signed boot.** Do not use it for host installs
+or wrap it in `yubiOS-usr-txn`. Its system daemon runs outside the helper's
+private mount namespace.
+
+You can inspect what the two tools see without changing packages.
+
+```sh
+rpm-ostree status
+sudo ostree --repo=/sysroot/ostree/repo ls -R yubios/latest /usr
+sudo bootc status --json
+```
+
+The [boot sync script](../usr/lib/yubiOS/ostree-composefs-sync.sh) registers
+the sealed system with libostree. On a fresh installation it creates
+`yubios/latest` with two copies of `os-release` and copies the RPM database
+separately into the deployment directory. That commit lacks the full OS
+tree needed for layering. The service also sets `sysroot.bootloader=none`.
+Seeing a deployment in `rpm-ostree status` tells you the registration worked.
+
+[OSTree supports signed composefs deployments](https://ostreedev.github.io/ostree/composefs/).
+It can record the digest in `ostree.composefs.v0`, sign the commit and
+verify it in the initramfs with `enabled=signed`. The main images use
+`enabled=yes` for OSTree. Their [sealed bootc path](https://bootc.dev/bootc/bootc-composefs.7.html)
+authenticates the root through the signed UKI. These are separate checks.
+
+A local package transaction does not reseal the root or sign an OCI image.
+Kernel installation hooks can sign a UKI for an existing root. The
+[background service](../usr/lib/systemd/system/yubiOS-uki-resign.service)
+only reports pending signatures. Neither creates a new sealed OS from a
+package transaction. The local UKI copies in `/var/lib/yubiOS/oci` do not
+contain a rebuilt OS.
 
 ## Customize /usr
 
@@ -261,6 +308,25 @@ machine. It calls `bootc` and handles owner signing of Unified Kernel Images
 (UKIs) and the target's Integrity Measurement Architecture (IMA) EFI driver.
 A plain `bootc upgrade` can leave a CI-signed UKI that your firmware will reject.
 
+These steps require an installed `yubiOS-upgrade` that lists `verify-binding`
+in `yubiOS-upgrade --help`. Earlier images lack this check. Use a trusted
+build containing the updated tools for this procedure.
+
+For a package that must be covered by Secure Boot, the build and the device
+each have a job.
+
+1. Add the RPM in `rootfs_prep` in the [production](../Containerfile) or
+   [development](../Containerfile.dev) build. Rebuild the target architecture
+   through the full [image build](../README.md#build-from-source-with-bake).
+   The build runs [`bootc container ukify`](https://bootc.dev/bootc/building/bootc-sealed-images.7.html)
+   against the finished tree and embeds its composefs digest in the UKI's
+   `.cmdline` section. Finish signing and publishing the image through your
+   trusted build process. Adding an RPM after this step invalidates the pairing.
+2. On the machine, verify the source and select the trusted OCI image.
+   The owner key signs the supplied UKI, including its embedded digest.
+   It does not sign the registry manifest or rewrite the digest. Re-signing
+   an old UKI cannot bind it to a new root.
+
 ### 1. Check the current boot and target
 
 Back up important data, have the recovery key available offline and connect
@@ -271,6 +337,7 @@ Secure Boot `db`. Be ready for a PIV slot `9a` PIN prompt and touch.
 sudo journalctl -b -u yubiOS-verify-sb-lockdown.service --no-pager
 sudo bootc status --json
 sudo yubiOS-upgrade status
+sudo yubiOS-upgrade verify-binding booted
 sudo df -h /sysroot /run/yubiOS/efi
 sudo yubiOS-upgrade check
 ```
@@ -303,9 +370,32 @@ sudo yubiOS-upgrade --apply
 ```
 
 If you see `UPGRADE_NONE`, there is no staged update to boot. Otherwise save
-the `UPGRADE_STAGED` line, then run `sudo yubiOS-upgrade status` again.
+the `UPGRADE_STAGED` line and check the actual EFI files before rebooting.
 
-**Reboot only after `--apply` succeeds and all four checks pass.**
+```sh
+sudo yubiOS-upgrade verify-binding staged
+sudo yubiOS-upgrade verify-binding booted
+sudo yubiOS-upgrade status
+```
+
+Expect `UKI_BINDING_OK` for both deployments. The [binding check](../usr/lib/yubiOS/uki/composefs-binding.py)
+compares `status.<deployment>.composefs.verity` from bootc with the EFI
+entry's UKI command line and the kernel's fs-verity measurement of
+`/sysroot/composefs/images/<digest>`. The wrapper checks the owner signature
+and, for the running system, `/proc/cmdline`. The next boot menu must also
+retain an entry for the running root as a fallback.
+
+Main UKIs carry a primary
+`composefs.digest=v1-sha512-12:…` and a different `composefs=…` for older
+clients. A match only on that second value fails this check.
+
+If you see `UKI_BINDING_FAIL`, **stay on the current boot**. A deployment
+may already be staged. Inspect `sudo bootc status --json` and the EFI entries.
+Restore the matching image and UKI from a trusted build before retrying.
+Do not copy the running UKI to the new filename or use `resign` to fix
+a digest mismatch.
+
+**Reboot only after `--apply` succeeds, both bindings verify and all four checks pass.**
 
 | Check | Expected result |
 | --- | --- |
@@ -316,8 +406,8 @@ the `UPGRADE_STAGED` line, then run `sudo yubiOS-upgrade status` again.
 
 Stay on the current boot if anything is missing, failed or unknown. For
 `UPGRADE_NOT_SAFE` or `UKI_RESIGN_PENDING`, use `sudo yubiOS-upgrade resign`
-with the enrolled key and recheck status. `UPGRADE_RESIGN_OK` alone does
-not verify the target driver. For missing driver evidence, inspect the
+with the enrolled key and repeat the checks above. Require
+`ima_driver_sync=verified` on the new receipt. For missing driver evidence, inspect the
 `IMA_DRIVER_SYNC` messages and resolve the cause before rebooting.
 `UPGRADE_REFUSED_SVN` or `ROLLBACK_REFUSED_SVN` means a hardware security
 version floor rejected the target. Choose a permitted deployment.
@@ -334,6 +424,7 @@ After signing back in, check the deployment, boot health and current policy.
 
 ```sh
 sudo yubiOS-upgrade --verify
+sudo yubiOS-upgrade verify-binding booted
 sudo yubiOS-upgrade status
 sudo journalctl -b -u yubiOS-boot-health.service -u yubiOS-verify-sb-lockdown.service --no-pager
 sudo journalctl -b -u yubiOS-ima-etc-clean.service --no-pager
@@ -363,7 +454,8 @@ files still override newer versions from the image.
 
 Use this only when you deliberately want to revert the OS. Confirm that
 `sudo yubiOS-upgrade status` lists a known, bootable `rollback=` deployment.
-Record its digest and have the owner key ready.
+Run `sudo yubiOS-upgrade verify-binding rollback` and require
+`UKI_BINDING_OK` for the expected digest. Have the owner key ready.
 
 ```sh
 sudo yubiOS-upgrade --rollback

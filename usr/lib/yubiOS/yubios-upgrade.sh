@@ -5,6 +5,8 @@
 #
 #   status        booted / staged / rollback digests, who signed each BLS UKI
 #                 (live and loader/entries.staged/), boot-counter state
+#   verify-binding [booted|staged|rollback]   read-only: verify owner db,
+#                 UKI .cmdline, exact bootc entry and measured composefs image
 #   check         bootc upgrade --check (or, when spec.image is pinned to a digest,
 #                 compare the booted digest with the channel tag), then status
 #   upgrade       bootc upgrade, re-sign the staged UKI with the inserted owner key
@@ -79,11 +81,12 @@ COMPOSEFS_REPO="${YUBIOS_COMPOSEFS_REPO:-/sysroot/composefs}"
 DEPLOY_MNT_BASE="${YUBIOS_RUN_DIR:-/run/yubiOS}"
 IMA_ETC_CLEAN="${YUBIOS_IMA_ETC_CLEAN_SH:-/usr/lib/yubiOS/ima/clear-live-ima-xattr.sh}"
 [[ -x "$IMA_ETC_CLEAN" ]] || IMA_ETC_CLEAN="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/ima/clear-live-ima-xattr.sh"
+BINDING="${YUBIOS_UKI_BINDING_HELPER:-$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/uki/composefs-binding.py}"
 OPT_IMAGE=""
 OPT_CHANNEL=""
 
 usage() {
-  echo "usage: yubiOS-upgrade {status|check|upgrade|resign|rollback|verify|tamper-check [--stage-test|--cleanup]} [--channel latest|dev] [--image REF]" >&2
+  echo "usage: yubiOS-upgrade {status|check|upgrade|resign|rollback|verify|verify-binding [booted|staged|rollback]|tamper-check [--stage-test|--cleanup]} [--channel latest|dev] [--image REF]" >&2
   exit 2
 }
 
@@ -96,29 +99,23 @@ need_root() {
 # bootc status --json -> "booted staged rollback" composefs digests ("none" when absent).
 bootc_digests() {
   local json
-  json="$(bootc status --json 2>/dev/null || true)"
+  json="$(bootc status --json 2>/dev/null)" || { echo "unknown unknown unknown"; return 0; }
   printf '%s' "$json" | PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 python3 -c '
-import json, sys
-try:
-    st = (json.load(sys.stdin) or {}).get("status", {}) or {}
-except Exception:
-    st = {}
+import json, re, sys
+st = json.load(sys.stdin)["status"]
 def dig(e):
-    if not isinstance(e, dict):
+    if e is None:
         return "none"
+    # The integrated OSTree deployment, OCI manifest and bootc composefs
+    # image have different identities. Only the last one names a sealed UKI.
     cfs = e.get("composefs") or {}
-    for k in ("verity", "digest"):
-        if isinstance(cfs, dict) and cfs.get(k):
-            return str(cfs[k])
-    img = e.get("image") or {}
-    if isinstance(img, dict) and img.get("imageDigest"):
-        return str(img["imageDigest"]).replace("sha256:", "")
-    o = e.get("ostree") or {}
-    if isinstance(o, dict) and o.get("checksum"):
-        return str(o["checksum"])
-    return "unknown"
+    if (e.get("downloadOnly") or cfs.get("missingVerityAllowed") or
+            str(cfs.get("bootType", "Uki")).lower() != "uki"):
+        return "unknown"
+    d = cfs.get("verity")
+    return d if isinstance(d, str) and re.fullmatch("[0-9a-f]+", d) else "unknown"
 print(" ".join(dig(st.get(k)) for k in ("booted", "staged", "rollback")))
-' 2>/dev/null || echo "unknown none none"
+' 2>/dev/null || echo "unknown unknown unknown"
 }
 
 # bootc status --json -> "<spec.image.image> <booted imageDigest>" ("none" when absent).
@@ -177,8 +174,7 @@ remote_digest() {
 }
 
 booted_cmdline_digest() {
-  [[ -r "$PROC_CMDLINE" ]] || return 0
-  tr ' ' '\n' < "$PROC_CMDLINE" | sed -nE 's/^composefs=\??([0-9a-fA-F]+)$/\1/p; s/^composefs\.digest=v[12]-sha(256|512)-[0-9]+:\??([0-9a-fA-F]+)$/\2/p' | head -n1
+  "$BINDING" cmdline "$PROC_CMDLINE"
 }
 
 # Who signed PE $1: db | db-backup | ci | unsigned.
@@ -205,15 +201,64 @@ entries() {
   return 0
 }
 
-# UKI on the ESP for composefs digest $1 (empty when none).
+# Resolve through the BLS entry. A correctly named orphan on the ESP proves nothing.
 uki_for_digest() {
   local d="$1" conf f
-  [[ -n "$d" && "$d" != none && "$d" != unknown ]] || return 0
+  [[ "$d" =~ ^[0-9a-f]+$ ]] || return 0
   while IFS=$'\t' read -r conf f; do
-    case "$f" in *"$d"*) printf '%s\n' "$f"; return 0 ;; esac
+    if [[ "$f" == "$ESP/EFI/Linux/bootc/bootc_composefs-$d.efi" && -f "$f" ]]; then
+      printf '%s\n' "$f"
+      return 0
+    fi
   done < <(entries)
-  [[ -f "$ESP/EFI/Linux/bootc/bootc_composefs-$d.efi" ]] && printf '%s\n' "$ESP/EFI/Linux/bootc/bootc_composefs-$d.efi"
   return 0
+}
+
+# A staging preflight checks the binding before asking for a PIN. A final
+# check must also read back the owner signature from the actual ESP copy.
+require_binding() {
+  local role="$1" d="$2" mode="$3" uki signer entry
+  if [[ "$role" == staged ]]; then
+    entry="$(staged_entry_for_digest "$d")"
+  else
+    entry="$(entry_for_digest "$d")"
+  fi
+  uki="$ESP/EFI/Linux/bootc/bootc_composefs-$d.efi"
+  if [[ -z "$entry" || ! -f "$uki" ]] || ! "$BINDING" "$d" "$uki" "$COMPOSEFS_REPO"; then
+    yubiOS_die "UKI_BINDING_FAIL deployment=$role digest=$d (entry, embedded digest or measured image)"
+  fi
+  if [[ "$role" == booted && "$(booted_cmdline_digest)" != "$d" ]]; then
+    yubiOS_die "UKI_BINDING_FAIL deployment=booted digest=$d (running command line differs)"
+  fi
+  if [[ "$mode" == owner ]]; then
+    signer="$(pe_signer "$uki")"
+    case "$signer" in
+      db|db-backup) yubiOS_milestone "UKI_BINDING_OK deployment=$role digest=$d signer=$signer" ;;
+      *) yubiOS_die "UKI_BINDING_FAIL deployment=$role digest=$d signer=$signer" ;;
+    esac
+  fi
+}
+
+# At shutdown the staged directory replaces the live one. A fallback
+# present only in the live directory would disappear during that swap.
+require_staged_binding() {
+  local staged="$1" current="$2" mode="$3"
+  [[ "$staged" != "$current" ]] || yubiOS_die "UKI_BINDING_FAIL staged and running composefs identities are identical"
+  [[ -n "$(staged_entry_for_digest "$current")" ]] ||
+    yubiOS_die "UKI_BINDING_FAIL no fallback entry for $current in the next boot menu"
+  require_binding staged "$staged" "$mode"
+}
+
+cmd_binding() {
+  local b s r role="${1:-booted}"
+  [[ $# -le 1 ]] || usage
+  read -r b s r < <(bootc_digests)
+  case "$role" in
+    booted) require_binding booted "$b" owner ;;
+    staged) require_staged_binding "$s" "$b" owner ;;
+    rollback) require_binding rollback "$r" owner ;;
+    *) usage ;;
+  esac
 }
 
 # Boot-counter state of a BLS file name: blessed | +N | +L-D | exhausted.
@@ -228,13 +273,14 @@ bootcount_of() {
   esac
 }
 
-# BLS file (live dir first, then staged) whose UKI names composefs digest $1.
+# Live BLS file whose UKI names composefs digest $1.
 entry_for_digest() {
   local d="$1" conf f
   [[ -n "$d" && "$d" != none && "$d" != unknown ]] || return 0
   while IFS=$'\t' read -r conf f; do
+    [[ "$conf" == "$ESP/loader/entries/"* ]] || continue
     [[ "$(basename "$conf")" == "$TAMPER_NAME".conf ]] && continue
-    case "$f" in *"$d"*) printf '%s\n' "$conf"; return 0 ;; esac
+    case "$f" in "$ESP/EFI/Linux/bootc/bootc_composefs-$d.efi") printf '%s\n' "$conf"; return 0 ;; esac
   done < <(entries)
   return 0
 }
@@ -244,13 +290,13 @@ entry_for_digest() {
 staged_entry_for_digest() {
   local d="$1" dir conf p
   [[ -n "$d" && "$d" != none && "$d" != unknown ]] || return 0
-  for dir in "$ESP/loader/entries.staged" "$ESP/loader/entries"; do
-    for conf in "$dir"/*.conf; do
-      [[ -f "$conf" ]] || continue
-      [[ "$(basename "$conf")" == "$TAMPER_NAME".conf ]] && continue
-      p="$(awk '$1 == "uki" || $1 == "efi" {print $2; exit}' "$conf")"
-      case "$p" in *"$d"*) printf '%s\n' "$conf"; return 0 ;; esac
-    done
+  dir="$ESP/loader/entries.staged"
+  if ! compgen -G "$dir/*.conf" >/dev/null; then dir="$ESP/loader/entries"; fi
+  for conf in "$dir"/*.conf; do
+    [[ -f "$conf" ]] || continue
+    [[ "$(basename "$conf")" == "$TAMPER_NAME".conf ]] && continue
+    p="$(awk '$1 == "uki" || $1 == "efi" {print $2; exit}' "$conf")"
+    case "$p" in "/EFI/Linux/bootc/bootc_composefs-$d.efi") printf '%s\n' "$conf"; return 0 ;; esac
   done
   return 0
 }
@@ -465,7 +511,7 @@ svn_gate() {
 cmd_status() {
   local b s r signers="" conf f tag bc sbc="" se svn
   read -r b s r < <(bootc_digests)
-  [[ "$b" == unknown || "$b" == none ]] && b="$(booted_cmdline_digest)"
+  [[ "$b" == unknown || "$b" == none ]] && b="$(booted_cmdline_digest || true)"
   while IFS=$'\t' read -r conf f; do
     tag="$(basename "$conf" .conf)"
     [[ "$(basename "$(dirname "$conf")")" == entries.staged ]] && tag="staged/$tag"
@@ -509,16 +555,22 @@ verify_pair() {
   rs="none"
   [[ -n "$rollback_uki" ]] && rs="$(pe_signer "$rollback_uki")"
   case "$ss" in db|db-backup) ;; *) ok=0 ;; esac
-  case "$rs" in db|db-backup|none) ;; *) ok=0 ;; esac
+  case "$rs" in db|db-backup) ;; *) ok=0 ;; esac
   printf '%s %s %s\n' "$ok" "$ss" "$rs"
 }
 
 cmd_resign() {
   need_root resign
   [[ -f "$KEYDIR/db.crt" ]] || yubiOS_die "Owner Secure Boot keys are not enrolled ($KEYDIR/db.crt missing)."
-  local rc=0
-  YUBIOS_ESP="$ESP" YUBIOS_SB_KEYDIR="$KEYDIR" "$UKI_SYNC" --resign-entries --esp "$ESP" --keydir "$KEYDIR" --reason yubios-upgrade-resign || rc=$?
-  [[ "$rc" == 0 || "$rc" == 11 ]] || return "$rc"
+  local b0 s target
+  read -r b0 s _ < <(bootc_digests)
+  require_binding booted "$b0" preflight
+  if [[ "$s" != none ]]; then
+    require_staged_binding "$s" "$b0" preflight
+  fi
+  target="$b0"
+  [[ "$s" == none ]] || target="$s"
+  sync_deployment_ukis "$target" yubios-upgrade-resign --resign-entries
   local conf f bad=0
   while IFS=$'\t' read -r conf f; do
     owner_signed "$f" || { bad=$((bad + 1)); yubiOS_warn "Still not owner-signed: $f ($(basename "$conf"))"; }
@@ -526,23 +578,20 @@ cmd_resign() {
   [[ "$bad" -eq 0 ]] || { yubiOS_milestone "UPGRADE_RESIGN_FAIL unsigned=$bad"; exit 1; }
   # A staged deployment whose staged + rollback UKIs are now owner-signed gets its
   # boot counter armed, the same as after `yubiOS-upgrade upgrade`.
-  local b0 s armed="" ok ss rs
-  if command -v bootc >/dev/null 2>&1; then
-    read -r b0 s _ < <(bootc_digests)
-    if [[ -n "$s" && "$s" != none && "$s" != unknown ]]; then
-      read -r ok ss rs < <(verify_pair "$(uki_for_digest "$s")" "$(uki_for_digest "$b0")")
-      if [[ "$ok" == 1 ]]; then
-        armed="$(arm_staged_boot_counter "$s")"
-        write_state "$s" "$b0"
-      fi
-    fi
+  local armed=""
+  require_binding booted "$b0" owner
+  if [[ "$s" != none ]]; then
+    require_staged_binding "$s" "$b0" owner
+    armed="$(arm_staged_boot_counter "$s")"
+    [[ -n "$armed" ]] || yubiOS_die "No counted entry for staged image $s"
+    write_state "$s" "$b0"
   fi
   sync -f "$ESP" 2>/dev/null || sync
-  if [[ "$rc" == 11 ]]; then
+  if [[ "$ima_driver_sync" == failed ]]; then
     yubiOS_milestone "UPGRADE_RESIGN_FAIL reason=driver-sync"
     return 1
   fi
-  yubiOS_milestone "UPGRADE_RESIGN_OK esp=$ESP${armed:+ bootcount_entry=$armed tries=$BOOT_TRIES}"
+  yubiOS_milestone "UPGRADE_RESIGN_OK esp=$ESP${armed:+ bootcount_entry=$armed tries=$BOOT_TRIES} ima_driver_sync=$ima_driver_sync"
 }
 
 # /var/lib/yubiOS/upgrade.state: STAGED/PREVIOUS (read by verify) plus the ADR-039
@@ -557,8 +606,9 @@ cmd_upgrade() {
   need_root upgrade
   [[ -e "$SB_MARK" ]] || yubiOS_die "Owner Secure Boot is not enrolled ($SB_MARK missing). Run yubiOS-enroll first."
   command -v bootc >/dev/null 2>&1 || yubiOS_die "bootc not found"
-  local b0 s r staged_uki rollback_uki ok ss rs spec bdig target why spec2
+  local b0 s current staged_uki rollback_uki ok ss rs spec bdig target why spec2
   read -r b0 _ _ < <(bootc_digests)
+  require_binding booted "$b0" preflight
   read -r spec bdig < <(bootc_spec_image)
   read -r target why < <(upgrade_target "$spec")
   # ADR-038: refuse a candidate whose org.yubios.svn is below the hardware floor
@@ -576,23 +626,19 @@ cmd_upgrade() {
     yubiOS_milestone "UPGRADE_SWITCH from=$spec to=$target reason=$why"
     bootc switch "$target"
   fi
-  read -r _ s r < <(bootc_digests)
-  if [[ -z "$s" || "$s" == none ]]; then
+  read -r current s _ < <(bootc_digests)
+  [[ "$current" == "$b0" ]] || yubiOS_die "Booted deployment changed or bootc status unavailable"
+  if [[ "$s" == none ]]; then
     read -r spec2 _ < <(bootc_spec_image)
     yubiOS_milestone "UPGRADE_NONE booted=$b0 spec=$spec2 (no staged deployment; already up to date?)"
     return 0
   fi
+  # Sealed upgrades supply their own kernel, initramfs and command line.
+  # Never substitute the running kernel or a different UKI from the ESP.
+  require_staged_binding "$s" "$b0" preflight
+  require_binding booted "$b0" preflight
+  sync_deployment_ukis "$s" yubios-upgrade --resign-entries
   staged_uki="$(uki_for_digest "$s")"
-  if [[ -n "$staged_uki" ]]; then
-    # bootc wrote the staged UKI (CI-signed): re-sign it in place, keep bootc's entry.
-    sync_deployment_ukis "$s" yubios-upgrade --resign-entries
-  else
-    # No UKI on the ESP for the staged digest: build one (kargs.d cmdline,
-    # --devicetree-auto) for that digest and sign it.
-    YUBIOS_COMPOSEFS_DIGEST="$s" sync_deployment_ukis "$s" yubios-upgrade
-    staged_uki="$(uki_for_digest "$s")"
-  fi
-  [[ -n "$staged_uki" ]] || yubiOS_die "No UKI for staged digest $s on $ESP after re-sign."
   rollback_uki="$(uki_for_digest "$b0")"
   read -r ok ss rs < <(verify_pair "$staged_uki" "$rollback_uki")
   if [[ "$ok" != 1 ]]; then
@@ -602,10 +648,13 @@ cmd_upgrade() {
     echo "Do NOT reboot: the staged or the rollback UKI is not owner-signed. Run: sudo yubiOS-upgrade resign" >&2
     exit 1
   fi
+  require_staged_binding "$s" "$b0" owner
+  require_binding booted "$b0" owner
   # ADR-039: both UKIs are owner-signed, so the staged entry gets +N boot tries. A
   # trial boot that never reaches yubiOS-boot-health.service falls back on its own.
   local armed
   armed="$(arm_staged_boot_counter "$s")"
+  [[ -n "$armed" ]] || yubiOS_die "No counted entry for staged image $s"
   sync -f "$ESP" 2>/dev/null || sync
   write_state "$s" "$b0"
   yubiOS_milestone "UPGRADE_STAGED digest=$s signer=piv-slot-9a:$ss rollback=$b0 rollback_signer=$rs tries=$BOOT_TRIES${armed:+ entry=$armed} ima_driver_sync=$ima_driver_sync"
@@ -625,6 +674,8 @@ cmd_rollback() {
   if [[ -n "$(rollback_floor)" ]]; then
     svn_gate "rollback:${r:-unknown}" "$(deployment_svn "$r")" ROLLBACK
   fi
+  require_binding rollback "$r" preflight
+  require_binding booted "$b0" preflight
   clear_etc_ima_xattr_for_merge warn
   bootc rollback
   sync_deployment_ukis "$r" yubios-rollback --resign-entries
@@ -639,6 +690,8 @@ cmd_rollback() {
     exit 1
   fi
   sync -f "$ESP" 2>/dev/null || sync
+  require_binding rollback "$r" owner
+  require_binding booted "$b0" owner
   write_state "$r" "$b0"
   yubiOS_milestone "ROLLBACK_STAGED target=${r:-unknown} signer=$([[ -n "$uki" ]] && pe_signer "$uki" || echo unknown) from=$b0 ima_driver_sync=$ima_driver_sync"
   [[ "$ima_driver_sync" != failed ]]
@@ -647,7 +700,6 @@ cmd_rollback() {
 cmd_verify() {
   local booted staged prev
   booted="$(booted_cmdline_digest)"
-  [[ -n "$booted" ]] || read -r booted _ _ < <(bootc_digests)
   if [[ -f "$ESP/loader/entries/$TAMPER_NAME.conf" ]]; then
     yubiOS_milestone "TAMPER_REJECTED booted=$booted (firmware refused the byte-flipped UKI and fell back)"
     rm -f "$ESP/loader/entries/$TAMPER_NAME.conf" "$ESP/EFI/Linux/bootc/$TAMPER_NAME.efi"
@@ -665,12 +717,13 @@ cmd_verify() {
     for conf in "$ESP"/loader/entries/*+0.conf "$ESP"/loader/entries/*+0-*.conf; do
       [[ -f "$conf" ]] || continue
       p="$(awk '$1 == "uki" || $1 == "efi" {print $2; exit}' "$conf")"
-      case "$p" in *"$staged"*) fallback=yes; break ;; esac
+      case "$p" in "/EFI/Linux/bootc/bootc_composefs-$staged.efi") fallback=yes; break ;; esac
     done
   fi
-  if [[ -n "$staged" && "$booted" == *"$staged"* || ( -n "$booted" && "$staged" == *"$booted"* ) ]]; then
+  if [[ -n "$booted" && "$booted" == "$staged" ]]; then
+    cmd_binding booted
     yubiOS_milestone "UPGRADE_BOOT_OK booted=$booted"
-  elif [[ "$fallback" == yes || ( -n "$prev" && ( "$booted" == *"$prev"* || "$prev" == *"$booted"* ) ) ]]; then
+  elif [[ "$fallback" == yes || ( -n "$prev" && "$booted" == "$prev" ) ]]; then
     yubiOS_milestone "UPGRADE_BOOT_ROLLED_BACK booted=$booted expected=$staged auto_fallback=$fallback"
     return 1
   else
@@ -762,6 +815,7 @@ case "$cmd" in
   resign|--resign) cmd_resign ;;
   rollback|--rollback) cmd_rollback ;;
   verify|--verify) cmd_verify ;;
+  verify-binding) cmd_binding "$@" ;;
   tamper-check|--tamper-test) cmd_tamper_check "$@" ;;
   -h|--help|help) sed -n '3,/^set -euo pipefail$/p' "$0" | sed '$d' | sed 's/^# \{0,1\}//' ;;
   *) usage ;;
