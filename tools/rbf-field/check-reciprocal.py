@@ -32,7 +32,7 @@ def compare(a,b,location):
 # middle dot, and a Q prefix. MATH's bare numbers are entropy subsections.
 QUESTION = r"[1-9][0-9]*[a-z]?"
 LINK = re.compile(r"\]\(([^)\n]+)\)")
-REQUIRED = {str(i) for i in range(1, 66)} | {
+REQUIRED = {str(i) for i in range(1, 67)} | {
     "36b", "51b", "62b", "64b", "65b", "65c", "65d", "65e"
 }
 

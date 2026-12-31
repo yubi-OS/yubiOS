@@ -1,6 +1,6 @@
 # RBF field study: the five-paper data flow on live embeddings
 
-The Small Semantic Model (SSM) studies now run through **Q65e**. Follow the [data flow](DATAFLOW.md), [mathematics](MATH.md) and [question index](QUESTION-AUDIT.md). The [Q65e replay](q65e/README.md) includes the inputs for regenerating individual predictions and repeating the day-removal study.
+The Small Semantic Model (SSM) studies now run through **Q66**. [Q66](q66/README.md) tests dates, unfamiliar predicates and correspondence. Q65e remains the default. Follow the [data flow](DATAFLOW.md), [mathematics](MATH.md) and [question index](QUESTION-AUDIT.md). The [Q65e replay](q65e/README.md) includes the inputs for regenerating individual predictions and repeating the day-removal study.
 
 [Semantic reconstruction revision](reconstruction/REPORT.md) covers the corrected graders, ordered training, Q39E comparison and evidence-only reader.
 
@@ -47,7 +47,7 @@ At 705 checks per panel, [Q33](allocation/REPORT.md) scored 323/430 and 282/442.
 
 [Q21](pole/REPORT.md) distinguishes coverage, lens direction and decision bounds. The signed completion rule saved 36.6% of directional checks at identical predictions. [Run the audit](../../../tools/rbf-field/POLE.md).
 
-30 November 2026. [Plan](PLAN.md) · [Data flow through Q65e](DATAFLOW.md) · [RBF mathematics](RBF.md) · [Sources](SOURCES.md) · [Instrument](../../../tools/rbf-field/README.md)
+30 November 2026. [Plan](PLAN.md) · [Data flow through Q66](DATAFLOW.md) · [RBF mathematics](RBF.md) · [Sources](SOURCES.md) · [Instrument](../../../tools/rbf-field/README.md)
 
 [Q20](direction/REPORT.md) combines a signed Gibbs tangent with spectral contrasts to select four hidden-field checks. [Run the directional audit](../../../tools/rbf-field/DIRECTION.md).
 

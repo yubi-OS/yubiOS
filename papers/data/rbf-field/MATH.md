@@ -1,5 +1,7 @@
-# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q65e
+# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q66
 If GitHub fails to render the math, **[open the equation PDF through Q65e](SSM-Tectonic-recheck.pdf)**.\
+[Q66 · Time, predicates and independent correspondence](#q66) · [Data flow](DATAFLOW.md#q66) · [Replay](q66/README.md)
+
 [Q66 plan · Time, unfamiliar predicates and independent prose](#q66-plan) · [Data flow](DATAFLOW.md#q66-plan)
 
 [Q65e · Grammatical roles and signed corroboration](#q65e) · [Dataflow](DATAFLOW.md#q65e) · [Replay](q65e/README.md)
@@ -6768,3 +6770,82 @@ F_1=\frac{2\sum_d m_d}{\sum_d(p_d+g_d)}.
 ```
 
 Duplicates consume precision. Abstention consumes recall on an asserted fact. Report empty denominators as undefined and report false assertions on negative documents separately. For unresolved gold cases score the admissible set or deferral separately from unique recovery. Keep all contrasts from a document or event family in the same resampling unit. Recompute the difference in corpus scores on shared cluster draws. Predeclare the family of primary contrasts and use simultaneous lower bounds for promotion. The Q66 equations specify planned tests and supply no new accuracy estimate.
+
+<a id="q66"></a>
+
+## Q66 · Coverage, predicate binding and time-qualified claims
+
+[Measured data flow](DATAFLOW.md#q66) · [Original design](#q66-plan) · [Replay and limitations](q66/README.md)
+
+**Decision.** Two controlled contrasts passed. The paired lower bound for fact F1 was zero in each correspondence collection. The joint rule failed. Q65e remains the standard reader.
+
+### Which disagreements can a selector resolve?
+
+Let $`w`$ be the wide Q65e frame. Let $`a`$ be either the narrow frame or an offered frame that differs from $`w`$ only by substituting the narrow verb. Define three outcomes on eligible disagreements, alternative alone correct, wide alone correct, and neither correct. For each policy fit multinomial probabilities using [the development observations](q66/switch-model.json). With $`z`$ the standardized contrasts clipped to $`[-5,5]`$, the fit and action are
+
+```math
+\begin{aligned}
+p(z)&=\mathrm{softmax}(Wz+b),\\
+L&=-\frac{1}{n}\sum_i\log p_{y_i}(z_i)+\frac{0.025}{2}\lVert W\rVert_F^2,\\
+\widehat{\Delta}(z)&=p_{a}(z)-p_{w}(z),\\
+\widehat f&=\begin{cases}
+a & \text{if eligible and }\widehat{\Delta}(z)>\theta,\\
+w & \text{otherwise}.
+\end{cases}
+\end{aligned}
+```
+
+The full switch uses $`\theta=0`$ and the predicate change uses $`0.10`$. Each development fold excludes every example containing either held-out participant. Final coefficients use all eligible development disagreements. Test-time decisions receive a single vector and its offers. Both alternatives already paid for the 29-offer menu. The signed difference estimates conditional benefit under equal error costs. It has no guarantee of calibration on new prose.
+
+On 384 fresh dated observations, $`|H_9|=250`$, $`|H_{29}|=258`$ and $`|H_9\cup H_{29}|=268`$ for projected facts. Each learned policy recovered 259. The [independent recount](q66/switch-audit.json) partitions the 116 common misses.
+
+```math
+384-268=116=49+67.
+```
+
+For 49 reports no acceptable frame was available even at 29. For 67 a correct frame was present but neither width selected it. In a separate classification of the same 116 misses, both readers chose the same wrong frame 105 times. Shared error and lack of coverage can overlap. A wider caption set can help the first failure mode while worsening the second.
+
+### Signed transport and the lens
+
+For a fixed stage, let the scalar chart response $`s_{uv}`$ use sender orientation $`u\in\{-1,1\}`$ and polarity $`v\in\{-1,1\}`$. Compute the four coefficients by averaging the response against the respective characters $`1,u,v,uv`$ over all four inputs. Then
+
+```math
+\begin{aligned}
+s_{uv}&=B+uD+vP+uvI,\\
+\frac14\sum_{u,v}s_{uv}^2&=B^2+D^2+P^2+I^2,\\
+\min_{u}u s_{uv}&=D+vI-|B+vP|.
+\end{aligned}
+```
+
+Both directions are strict successes at fixed polarity exactly when the last expression is positive. Neither norm nor squared direction energy certifies that sign. At the same inverse temperature, let $`p=\mathrm{softmax}(4s)`$ over chart keys and $`K_{\mathrm{eff}}=(\sum_j p_j^2)^{-1}`$. The [measured lens](q66/transport.json) reduced mean effective key count from 11.124 to 9.159, increasing concentration. The number of strictly solved direction pairs stayed at 13, 8 and 8 out of 64 for the three views. Equality of totals alone does not imply equality of the successful rows. These are chart diagnostics on complete quartets, separate from the learned selector.
+
+### Denial, receipt and occurrence
+
+Suppose a report at time $`t_r`$ concerns the transfer of an item dated $`t_o`$. Neither timestamp fixes the transfer time $`t_e`$. A qualified denial contributes $`N_F(I)`$ only for its own interval. An unanchored relative expression carries an unresolved flag. It cannot settle a calendar-specific query. The source grammar also distinguishes a nominal mention from the clause that commits to its occurrence. For example, a negated occurrence predicate on a shipment negates its occurrence, even when the shipment noun itself carries no negative token.
+
+The [first source test](q66/source-results.json) registered two safety diagnostics, emissions on empty records and incorrect time on otherwise matching emitted facts. Both were zero on the controlled records. Neither detects polarity reversal on an existing fact. Count those failures separately, matching on every field except polarity. The original rule reversed 11 on the primary panel and 14 on the fresh 96-case follow-up. The [revision](q66/followup.json) reversed zero on each. This is why both signs must be exercised even when empty-record behavior is perfect.
+
+### Paired inference and limits
+
+For each contrast, cluster on the report family or the natural document. Use the same sampled multiplicities for both readers. Recompute whole-report accuracy or the micro-averaged one-to-one fact F1 on every draw. With four directional tests the registered lower endpoint is
+
+```math
+L_j=Q_{0.05/4}\!\left(\widehat T_{j,66}^{*}-\widehat T_{j,65e}^{*}\right),
+\qquad \min_{1\le j\le4} L_j>0.
+```
+
+For 20,000 paired draws all denominators were defined. The lower differences were +71.64 and +73.61 percentage points on the qualified and external-predicate subsets, then zero and zero on the two natural collections. The first two comparisons include a representational advantage. A six-field result cannot provide a required day, and a closed lexicon cannot name an absent verb. They do not establish better selection on matched offers. The bootstrap uses a Bonferroni allocation with approximate percentile intervals. Two authors and purposive sampling limit the inference. The separate follow-up cannot replace a failed primary contrast.
+
+### Readback invariant
+
+For distinct participants $`a,b`$ and recovered sender $`r`$, preserve the unordered pair.
+
+```math
+R((a,b),r)=
+\begin{cases}
+(a,b) & r=a,\\
+(b,a) & r=b.
+\end{cases}
+```
+
+Reject any other sender. The historical helper could emit $`(b,b)`$ in the second case. The [Q65e sensitivity check](q66/passive-retrospective.json) repaired 12 such competitive wide outputs without changing their correctness. This is a structural correction, even with zero net score change.

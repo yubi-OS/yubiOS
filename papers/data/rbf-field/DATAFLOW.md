@@ -2,6 +2,8 @@
 
 **Current SSM default** · [Q65e inference and compatibility](#q65e-default) · [Install and verify the SSM model weights](weights/README.md) · [Equation PDF through Q65e](SSM-Tectonic-recheck.pdf)
 
+[Q66 · Time, predicates and independent correspondence](#q66) · [Math](MATH.md#q66) · [Replay](q66/README.md)
+
 [Q66 plan · Time, unfamiliar predicates and independent prose](#q66-plan) · [Math](MATH.md#q66-plan)
 
 [Q65e · Grammatical roles and signed corroboration](#q65e) · [Math](MATH.md#q65e) · [Replay](q65e/README.md)
@@ -4663,7 +4665,7 @@ All these outputs remain unverified. A six-field claim lacks a time interval. Fo
 
 ## Q66 · Can SSM keep the right time, participants and predicate on independently written prose?
 
-**Plan only.** [Mathematical tests](MATH.md#q66-plan) · [Q65e baseline](#q65e) · [Matched date edit](q65e/UNDATED.md)
+**Original plan.** [Measured results](#q66) · [Mathematical tests](MATH.md#q66-plan) · [Q65e baseline](#q65e) · [Matched date edit](q65e/UNDATED.md)
 
 The 64 agenda misses disappeared when dates were removed, but deletion changes what the sentence says. The reader also missed all eight unfamiliar predicates and resolved only 31/48 corroboration triplets. Q66 will test where information is lost and whether a correction survives the return path.
 
@@ -4685,4 +4687,85 @@ The 64 agenda misses disappeared when dates were removed, but deletion changes w
 
 **Proposed acceptance rule.** Require the full Q65e regression suite, including all 16 preservation bounds and the existing safety checks. Require zero false temporal generalizations or false assertions on the controlled negatives, plus a positive paired lower 95% bound over frozen Q65e for correct qualified facts, held-out predicate recovery and independently annotated fact F1 on each collection after readback. Report matched cost and expanded cost separately. Freeze the joint testing procedure in advance. A pass on the controlled panel alone cannot qualify the open-prose reader.
 
-The design adapts [CheckList’s controlled edits](https://aclanthology.org/2020.acl-main.442/), [QA-SRL annotation and consolidation](https://aclanthology.org/2020.acl-main.626/), [non-verbal role labeling](https://aclanthology.org/2023.findings-acl.783/) and [entity-name variation tests](https://aclanthology.org/2024.findings-acl.969/). These are design precedents. The SSM comparisons remain to be run.
+The design adapts [CheckList’s controlled edits](https://aclanthology.org/2020.acl-main.442/), [QA-SRL annotation and consolidation](https://aclanthology.org/2020.acl-main.626/), [non-verbal role labeling](https://aclanthology.org/2023.findings-acl.783/) and [entity-name variation tests](https://aclanthology.org/2024.findings-acl.969/). These are design precedents. The [trial protocol](q66/PLAN.md) records the implemented comparisons and decision rules.
+
+<a id="q66"></a>
+
+## Q66 · Can SSM attach the right verb, sign and date in unfamiliar prose?
+
+[Equations](MATH.md#q66) · [Design](#q66-plan) · [Frozen rules](q66/PLAN.md) · [Reproduction](q66/README.md)
+
+**Keep Q65e as the default.** Q66 recovered 333 of 384 controlled records from source text, up from 81. In 36 letters it recovered just one of 36 annotated transfers. Both correspondence comparisons missed the required positive lower bound. A separate correction passed a fresh controlled safety test and still made timing errors in letters. The experimental commands preserve the original Q65e workflow.
+
+### S0–S3 · Inputs, clocks and encoding
+
+The [vector panel](q66/sources.json) has 32 participant pairs, both directions, both signs and three dated contexts. It adds 32 new-name and 32 new-verb probes for 448 reports. The separate [source panel](q66/panel.json) has 24 families of 16 controlled records, plus [20 Lincoln and 16 Austen documents](q66/natural.md). Each reader sees one report. An anchor can differ between identical strings. The source path preserves metadata, character offsets and unresolved dates. The vector path receives the Cloudflare BGE-M3 CLS vector and generated candidates, without access to that metadata.
+
+The [overlap screen](q66/overlap.json) found zero exact report matches in 46,685 historical texts. No vector target matched the 13,102 historical projected facts. One of 120 distinct controlled targets occurred previously. Omitting its nine reports leaves 332/375 exact. Of 80 participant names outside the standard vocabulary, 76 were absent from the earlier labels. Six of the eight external verbs had already appeared as stress labels. The two remaining verbs, “hand over” and “pass on”, scored 14/18. These checks cannot rule out pretraining exposure.
+
+The [codec test](q66/transport.json) restored text and float32 values exactly on 448 inputs, 420 source records and 420 return slots, including empty-output markers. Compact mode exceeded its packet limit on two source documents. The lossless result concerns storage. Semantic credit still requires matching facts.
+
+### S4–S8 · Geometry and signed direction
+
+We kept the existing geometry. Across 42 local charts the curve ran 42 times, using 672 keys including 144 new embeddings. Maximum chart Walsh error was 2.22 × 10⁻¹⁶. The Möbius lens concentrated the scores, reducing the mean effective key count from 11.124 to 9.159. Prefix and lens solved the same number of direction pairs in each view, respectively 13, 8 and 8 of 64. The signed field solved 14, 5 and 10 versus 2, 0 and 2 after removing the sign. These measurements use complete quartets for diagnosis. No quartet enters a single-query selection. The new-name panel had no matching participant chart.
+
+### S9–S12 · Candidate coverage and selection
+
+Each cell counts the correct sender, recipient, verb, quantity, item and sign together. “Also” and “not” alter the competing clause. These six fields omit time. None of the vector readers recovered a complete dated proposition.
+
+| Frozen reader | Dated /128 | Also /128 | Not /128 | Total /384 |
+| --- | ---: | ---: | ---: | ---: |
+| Q56, nine offers | 101 | 61 | 27 | 189 |
+| Q56, 29 offers | 101 | 59 | 26 | 186 |
+| Q65e, nine offers | 96 | 83 | 71 | 250 |
+| Q65e, 29 offers | 96 | 84 | 78 | 258 |
+| Q66, whole-answer switch | 96 | 84 | 79 | 259 |
+| Q66, compatible verb only | 96 | 84 | 79 | 259 |
+
+The [two gain models](q66/vector.md) used disagreements among 1,531 routed Q65e development records, with participant exclusions during cross-fitting. On the new data each policy changed two wide decisions, fixing one verb and replacing one wrong answer with another. The only gain came on the “not” view. Its descriptive paired 95% interval ran from 0 to +2.34 percentage points. Both policies scored 0/32 on each vocabulary stress panel. Across all 448 reports, nine and 29 offers cost 4,032 and 12,992 candidate scores, with 1,640 and 3,218 distinct strings. The wide comparison required 3,193 new candidate embeddings plus 937 for the return path. Switching pays for both scorers at the wide budget.
+
+[Recounting the choices](q66/switch-audit.json) shows that even an oracle choosing between the two Q65e answers would reach only 268/384. Of 116 joint misses, 49 lacked a valid wide offer and 67 had one that neither reader selected. They chose **the same wrong frame 105 times**. Improving selection on shared errors and admitting absent frames are separate tasks.
+
+### Source evidence and independent correspondence
+
+The [source reader](../../../tools/rbf-field/q66_source.py) uses a declared lexicon, resolves clock expressions when evidence permits, and distinguishes a denial confined to one day from an unrestricted claim. It keeps unresolved and conflicting evidence separate. Exact records require all asserted facts with multiplicity and required dates. Each emitted fact can match at most one gold item. We scored the text after canonical rendering and reparsing. The four [registered comparisons](q66/source-results.json) use 20,000 paired draws of whole families or documents.
+
+| Outcome after readback | Q65e source | Q66 source | Simultaneous lower difference |
+| --- | ---: | ---: | ---: |
+| Required or unresolved date | 0/268 | 225/268 | +71.64 percentage points |
+| Predicate outside the six-verb inventory | 0/72 | 58/72 | +73.61 percentage points |
+| Lincoln fact F1 | 0% | 0% | 0 |
+| Austen fact F1 | 0% | 9.52% | 0 |
+
+The rows overlap. Q66 matched 301 of 356 controlled facts from 312 emissions, including 32/40 exact multi-event records and 20/24 unresolved-day records. It withheld assertions on all 68 empty targets, including eight conflicts. Q65e made three false emissions there. No otherwise correct controlled emission lost a required date. Those two safety checks missed **11 polarity reversals**. Negated nominal events could become positive claims. The reader also confused a transfer described by “showed” with a reporting cue.
+
+Two model readers labeled complete documents independently and settled disagreements before system scoring. [Agreement](q66/natural-audit.json) was 84.62% F1 on span and full fields. The pilot contains 14 empty records and no annotated transfer denials. Q66 matched 0/16 Lincoln facts and 1/20 Austen facts from two total predictions, one with the wrong time. A single long letter contributed 11 Austen facts. Removing it raises Austen F1 to 20%. The selection favored transfer vocabulary and covers only two authors. The labels have no independent human check.
+
+### S13–S15 · What survived the return path?
+
+Canonical text parsing changed zero source decisions. Re-embedding the 280 nonempty controlled renderings yielded mean cosine 0.9128 with the original reports. That similarity does not identify which dates or signs are correct. In the separate [vector return experiment](q66/results.json), both Q66 policies retained 259 correct and 125 incorrect projected answers through second decoding and passive sender readback. Passive readback carries the other fields forward.
+
+We corrected the participant swap in the Q66 passive check. The historical helper could turn a sender reversal into a self-transfer. The [Q65e sensitivity replay](q66/passive-retrospective.json) corrected 12 wide competitive frames, eight request and four agenda, without changing 874/1,024 correct. The original records remain available. No Q66 sender flipped on passive readback.
+
+### Follow-up after the registered failure
+
+We [froze a separate revision](q66/FOLLOWUP.md) that takes polarity from the occurrence predicate for nominal transfers, distinguishes evidential and transfer uses of “show”, and recognizes selected receipt, enclosure and arrival constructions. On the exposed data it reached 384/384 controlled records and 9/36 letter facts. Those are development results.
+
+On the [new 16-family challenge](q66/followup.json), exact reports rose from 78 to 96 of 96, covering 32 affirmations, 32 denials and 32 nonassertions. Opposite signs fell from 14 to zero. On [16 further letters](q66/letters-extra.md) from the same authors, matches rose from two of six predictions to four of eight. That represents 3/12 Lincoln and 1/16 Austen facts. Three timing errors remain. The follow-up tests textual readback only. They leave the primary decision unchanged.
+
+We also [expanded the candidate verbs](q66/expanded.json) after seeing the vocabulary failures. Holding the other Q65e fields fixed, ranking six active captions by cosine recovered 237/384 familiar facts. Ranking 14 recovered 206, below the frozen wide score of 258. The 14-way arm charged 6,272 extra caption scores across 448 reports and needed 1,295 new embeddings. Only four added verbs had positive test coverage. The apparent 32/32 new-verb success used literal copies of the input as candidate captions.
+
+[Changing the wording](q66/paraphrase-results.json) preserved 32/32 when the recipient moved first and 28/32 under passive voice. Prepending a shelved proposal to mail items left the target sentence intact, yet only 23/32 survived. Seven of nine errors selected “mail”. Only 21/32 facts survived all three views. These are repeated observations of the same facts.
+
+In a [matched one-word control](q66/interference.json) we changed only the shelved proposal. “Sort” is outside the 14 options. Each row reuses the same 32 targets and the same chooser.
+
+| Verb in shelved proposal | Complete fact /32 | Chose the proposal verb | Lost / regained vs “sort” |
+| --- | ---: | ---: | ---: |
+| sort | 25 | unavailable | — |
+| mail | 23 | 7 | 5 / 3 |
+| send | 27 | 1 | 3 / 5 |
+| lend | 25 | 2 | 2 / 2 |
+
+Only 19 facts survived all four proposals. Only one followed all three available distractors. The “mail” condition shows why a net loss of two can hide five regressions. The effect varies with the verb. The two diagnostics added 192 queries and 305 fresh menu keys. Both reused all active verb keys. They test sensitivity to this wording on four target verbs, without providing independent new events.
+
+**Next test.** Require the source reader to bind the predicate, event time, author and transfer participants to the same occurrence. Separate the date of a letter or receipt from the time of the transfer. Keep the candidate’s supporting span and defer ambiguous references. Test under new authors with independently adjudicated labels and include true denials. For vectors, learn to propose missing participants and verbs before selecting among them. Repeat matched distractor edits in held-out predicate families and count polarity reversals explicitly. Full temporal inference over alternative event groupings and broad prose validation remain open.

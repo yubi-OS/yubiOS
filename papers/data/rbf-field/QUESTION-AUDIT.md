@@ -2,7 +2,7 @@
 
 This index covers S0 through S15 and each numbered question on PR #342. A measured failure answers a scientific question. The research conclusions use the recorded corpora, model, split and null specified in each source.
 
-The [Q66 design](DATAFLOW.md#q66-plan) is prospective. The table lists measured studies only.
+The [Q66 results](DATAFLOW.md#q66) separate the registered trial from the subsequent correction.
 
 | Question | Stages | Answer and boundary | Evidence |
 |---|---|---|---|
@@ -79,5 +79,6 @@ The [Q66 design](DATAFLOW.md#q66-plan) is prospective. The table lists measured 
 | 65c. Selective correction | S0–S15 | The registered trial passed accuracy, preservation and delivery but made three unsupported assertions. The final trial missed direction and attribution criteria. | [Primary](q65c/gates.json) · [Confirmation](q65c/confirmation/gates.json) · [Final](q65c/final/gates.json) |
 | 65d. Sender changes and testimony | S0–S15 | All four trials gained on complete facts. None passed every requirement in a single trial. | [Primary](q65d/gates.json) · [Confirmation](q65d/confirmation/gates.json) · [Recovery](q65d/recovery/gates.json) · [Validation](q65d/validation/gates.json) |
 | 65e. Roles and corroboration | S0–S15 | Both menu widths beat matched Q56. All 16 preservation bounds, source, corroboration and delivery passed together in one trial. Q65e now runs by default with the standard kit. Q56 remains an explicit control. | [Gates](q65e/gates.json) · [Recount](q65e/recount.json) · [Date sensitivity](q65e/UNDATED.md) · [Replay scope](q65e/README.md) |
+| 66. Time, scope and unfamiliar predicates | S0–S15 | Switching gained one projected fact. Source recovery rose from 81 to 333/384 controlled records but missed both correspondence criteria. The separate revision passed 96/96 fresh controls and matched 4/28 facts in additional letters. | [Trial](q66/source-results.json) · [Revision](q66/followup.json) · [Vector recount](q66/switch-audit.json) · [Math](MATH.md#q66) |
 
 S7's atomic ledger and S11's conserved occupancy are established upstream components. The reciprocal experiment uses the checkpoint lens and readout; its two-coordinate numeric control does not measure class amounts. The Q7 image oracle runs on local class rasters from the same archived reference bank. The depth-4 sample limit, the failed graph and joint-recovery gates and the inconclusive lens effect remain scientific boundaries of the completed experiments.
