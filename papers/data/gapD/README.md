@@ -1,5 +1,53 @@
 # Gap D: Power the Lens
 
+## Real-corpus acceptance in CI
+
+Run the same check as either Lean workflow from the repository root.
+
+```sh
+OPENBLAS_NUM_THREADS=1 bash .github/lean/measurements.sh real-corpus
+```
+
+The [August follow-up](followups-2026-08-22.json) found a gain of +126.102
+on the real corpus. Nine of its ten optimized controls also cleared the
+original +2 threshold. The strongest control reached +25.522. A single
+optimized gain above +2 therefore cannot establish a corpus-specific effect.
+The [single-target script](../../scripts/gapD_real_corpus_lens.py) retains
+the historical calculation as a diagnostic. Only the full panel issues a
+real-corpus acceptance decision.
+
+The [regression check](../../scripts/gapD_selection_gate.py) keeps the seed
+20260822 and runs the following selection-adjusted comparison.
+
+1. Starting at the observed binary matrix, run 20 Curveball trades per row
+   to obtain one common center. From this center generate 20 controls with
+   the same number of trades each. Check the row and column margins.
+   A trade and its reverse select the same two rows and choose subsets of
+   equal size from the same pool. Their probabilities agree. Under the
+   uniform fixed-margin null, the reverse path from the center to the
+   observation therefore has the same law as each new path. Conditional on
+   the center, the 21 endpoints are exchangeable.
+2. In turn, optimize each endpoint against the other 20, including the
+   observed matrix when a control is the target. Every fit starts from
+   the same random proposals and runs 150 random draws, an identity fit
+   and 20 rounds of 16 coordinate moves. Record the gain
+   `ΔJ = best_J − identity_J` for each endpoint.
+3. Count controls whose gain equals or exceeds the observed gain. Compute
+   the one-sided rank probability `p = (1 + count) / 21`. Require
+   `ΔJ > 2`, a strictly larger gain than every control and `p ≤ 0.05`.
+   With 20 controls the only passing rank is 1 (1/21). A tie, an incomplete
+   panel, invalid fit or failed comparison stops the job.
+
+In the local run on 2026-12-30 the observed gain was +15.005809.
+The strongest control reached +10.033339 and 16 of 20 controls cleared
++2. Only the observed target passed the full rule (rank 1/21, p ≈ 0.04762).
+
+This retrospective check uses a new control panel and optimizer stream.
+Its scores are specific to this design. Repeated CI runs on the same seed
+provide a reproducibility check. Independent confirmation would require
+a fresh, prespecified experiment. The historical planted-field sweeps
+below retain their original threshold for comparison.
+
 ## What this is
 
 Gap D is the papers' flagship open experiment on the Mobius chart

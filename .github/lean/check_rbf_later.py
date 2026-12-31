@@ -1,0 +1,202 @@
+"""Check public RBF decisions, including panels where the hypothesis failed."""
+
+import json
+import re
+import sys
+import tempfile
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+TOOLS = Path("tools/rbf-field")
+DATA = Path("papers/data/rbf-field")
+
+
+def read(name):
+    return json.loads((DATA / f"q{name}.json").read_text())
+
+
+def check_tests(xml):
+    cases = ET.parse(xml).findall(".//testcase")
+    for case in cases:
+        if any(case.find(tag) is not None for tag in ("skipped", "error", "failure")):
+            raise ValueError(f"Public check did not pass: {case.attrib}")
+    modules = {part for c in cases for part in c.get("classname", "").split(".")}
+    studies = """
+        47 48 49 50 51 51b 52 53 54 55 55b 56 56v 57 58 58v 59 59d 59m 59p
+        60 60d 60v 61 62 62b 63 64 64b 65 65b 65c 65d 65e
+    """.split()
+    for q in studies:
+        files = {
+            p.stem for p in TOOLS.glob(f"test_q{q}*.py")
+            if re.match(rf"test_q{q}(_|$)", p.stem)
+        }
+        if not files or files - modules:
+            raise ValueError(f"Missing public tests for Q{q}: {files - modules}")
+
+
+def check_readers():
+    import numpy as np
+    from q50_audit import decision
+
+    q49, q50 = read("49/results"), read("50/results")
+    assert q49["gates"] == dict(receiver=False, transfer=False, delivery=False, safety=True)
+    # Restore the array comparison used by the pre-serialization decision.
+    for row in q50["former"].values():
+        row["cells"] = np.array(row["cells"])
+    gates = decision(q50, read("50/delivery"))
+    assert gates == read("50/diagnostics")["gates"]
+    assert not gates["allRecognition"] and not gates["transfer"] and gates["safety"]
+    for panels, counts in (
+        (q49["readers"], dict(main=25, transfer=25, returns=23)),
+        (q50, dict(former=33, names=33, arrival=31, passive=31)),
+    ):
+        for name, count in counts.items():
+            assert len(panels[name]) == count, name
+            for arm, row in panels[name].items():
+                assert row["pairs"] == sum(row["outcomes"].values()), (name, arm)
+                assert row["trials"] == 2 * row["pairs"], (name, arm)
+
+    # Both follow-ups cleared the primary panel and failed replication.
+    for name in ("51/results", "51b/primary", "51b/replication", "52/primary", "52/replication"):
+        report = read(name)
+        assert report["passed"] is all(report["gates"].values()), name
+        assert report["passed"] is name.endswith("/primary"), name
+        recount = read("51/recount") if name == "51/results" else report["recount"]
+        assert recount["eligible"] == report["n"] * 6, name
+        if name.startswith("51"):
+            totals = report["totals"]["primary"]
+            assert recount["orientationBaseNewMatched"][:2] == [
+                totals[arm]["oriented"] for arm in ("base", "new")
+            ], name
+        else:
+            receipt = read("52/acceptance")[name.split("/")[1]]
+            for key in ("oriented", "checks", "verified"):
+                counts = [receipt[arm][key] for arm in ("default", "experimental")]
+                assert recount[key] == counts, key
+
+    q53 = read("53/results")
+    for panel in ("sick", "disjoint", "conj", "cb", "field", "transfer"):
+        row = q53["recount"][panel]
+        assert np.sum(row["confusion"]) == row["eligible"], panel
+        assert np.trace(row["confusion"]) == row["hits"], panel
+    assert q53["passed"] is False and q53["gates"]["transfer"]["joint"] is False
+    assert read("53/followup-results")["passed"] is False
+
+
+def check_followups():
+    import numpy as np
+    from q55b_generate import parse
+
+    rows = read("54/rows")
+    scores = read("54/results")["pooled"]["scores"]
+    for column, arm in (("base", "adapter"), ("model", "contrast")):
+        confusion = np.zeros((3, 3), dtype=int)
+        for row in rows:
+            confusion[row["y"], row[column]] += 1
+        assert confusion.tolist() == scores[arm]["confusion"], arm
+
+    feedback = read("54/feedback")
+    audit = read("54/feedback-check")
+    assert audit["verified_choices"] == 192 and read("54/ledger")["overlap"] == 0
+    for key in ("proposal_sha", "chosen_sha", "hypotheses", "unique", "batches"):
+        assert feedback[key] == audit[key], key
+    for panel, exact in (("captions", 52), ("authored", 0)):
+        assert feedback[panel]["feedback"] == audit[panel]["feedback"], panel
+        assert audit[panel]["feedback"]["exact"] == exact, panel
+
+    replica = read("55/replication-results")
+    assert read("55/checks")["independent_choices"] == 1152
+    rows = read("55/replication-rows")
+    assert replica["independent_choices"] == 2 * len(rows) == 672
+    for name, group in (("controlled", rows[:256]), ("blind", rows[256:])):
+        for arm in ("initial", "revision"):
+            exact = sum(parse(r[arm]) == r["gold"] for r in group)
+            assert exact == replica[name][arm]["frame"], (name, arm)
+    blind = replica["blind"]["revision"]
+    assert (blind["frame"], blind["available"], blind["swapped"]) == (59, 75, 14)
+
+    original, validation = read("56/results"), read("56v/results")
+    rows = read("56/rows")
+    for panel in ("controlled", "development", "fresh"):
+        group = [r for r in rows if r["panel"] == panel]
+        assert len(group) == original[panel]["n"], panel
+        exact = sum(parse(r["q56"]) == r["gold"] for r in group)
+        assert exact == original[panel]["q56"]["frame"], panel
+    assert all(original["criteria"].values())
+    assert {k for k, v in validation["checks"].items() if not v} == {"stable_fields"}
+    for row, roles, frames in ((original["fresh"], 89, 85), (validation["primary"], 88, 80)):
+        assert row["n"] == 96 and (row["q56"]["roles"], row["q56"]["frame"]) == (roles, frames)
+
+    for wave, delta in (("test", 7), ("replica", 1)):
+        result = read(f"57/{wave}-results")
+        assert result["n"] == 640 and result["audit"]["permutation_changes"] == 0, wave
+        gain = result["arms"]["gain"]
+        pair = gain["vs_q56"]
+        assert gain["facts"] - result["arms"]["q56"]["facts"] == delta, wave
+        assert pair["repairs"] - pair["harms"] == delta, wave
+
+    for name, waves in (("58", ("test", "replica")), ("58v", ("crossed", "matched"))):
+        result = read(f"{name}/results")
+        assert result["regenerated"]["missing_keys"] == 0, name
+        for wave in waves:
+            source = result[wave]["identity"]["source"]
+            assert result[wave]["facts"]["n"] == 384, wave
+            assert source["correct"] == source["n"] == 192, wave
+            assert source["false_exclusions"] == 0, wave
+
+
+def replay_public_panels():
+    """Recompute these reports from the released rows and control generators."""
+    import q56v_ledger
+    import q56v_stats
+    import q57_ledger_bench
+    import q58_challenge
+    import q58v_data
+    import q58v_partitions
+    import q58v_worlds
+
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        (root / "rows.json").write_bytes((DATA / "q56v/rows.json").read_bytes())
+        q56v_stats.report(root)
+        assert json.loads((root / "results.json").read_text()) == read("56v/results")
+        q58v_data.stage(root)
+        assert json.loads((root / "design.json").read_text()) == read("58v/design")
+
+    for name, generate in (
+        ("56v/ledger", q56v_ledger.report),
+        ("57/ledger", q57_ledger_bench.report),
+        ("58/challenge", q58_challenge.report),
+        ("58v/worlds", q58v_worlds.score),
+        ("58v/partitions", q58v_partitions.report),
+    ):
+        print(f"Rebuilding Q{name}", flush=True)
+        assert json.loads(json.dumps(generate())) == read(name), name
+
+
+def check_decisions():
+    # Replay success does not imply a successful primary or joint result.
+    assert read("64/results")["primary_pass"] is False
+    q64b = read("64b/results")
+    assert q64b["vector_pass"] is True and q64b["source_pass"] is False
+    for panel in (
+        "65/gates", "65/guarded-gates", "65b/gates", "65c/gates",
+        "65c/confirmation/gates", "65c/final/gates", "65d/gates",
+        "65d/confirmation/gates", "65d/recovery/gates", "65d/validation/gates",
+    ):
+        assert read(panel)["joint"] is False, panel
+    gates = read("65e/gates")
+    assert set(gates) == {"vector", "preservation", "source", "delivery", "warrants", "joint"}
+    assert all(v is True for v in gates.values()), gates
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Assertions must be enabled for the public audits")
+    sys.path.insert(0, str(TOOLS.resolve()))
+    check_tests(sys.argv[1])
+    check_readers()
+    check_followups()
+    check_decisions()
+    replay_public_panels()
+    print("Verified public decisions, including failed replications and Q65e joint success")

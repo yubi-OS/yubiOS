@@ -374,8 +374,14 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
-      - name: Install numpy
-        run: python3 -m pip install --quiet numpy
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install one compatible numerical stack
+        run: |
+          python3 -m pip install --quiet --only-binary=:all: -r .github/lean/requirements-measurements.txt
+          python3 -m pip check
+          python3 -W error -c 'import numpy, scipy.spatial, matplotlib'
 
       - name: Resolve measurement-side claims
         run: python3 papers/data/lean/verify_claims.py
@@ -389,29 +395,26 @@ jobs:
       - name: Zernike lens — Slot 1 aberrated Gap D lens (disassembled from zernike-lens.yml)
         run: python3 papers/scripts/gapD_zernike_lens.py --seed 20260824
 
-      - name: Phonon follow-ups — five phonon-bridge follow-ups (disassembled from phonon-followups.yml)
-        run: python3 papers/scripts/phonon_followups.py --only-5b
+      - name: Run phonon follow-ups 1–5 and the margin-clean control 5b
+        run: python3 papers/scripts/phonon_followups.py
 
       - name: Fractalrabbit falsification harness — synthetic curve-rsi + atom Delta >= 0 falsifier
         run: python3 papers/data/fractalrabbit/falsification_harness.py
 
-      - name: Install numerical and plotting packages for the archived studies
-        run: sudo apt-get update -qq && sudo apt-get install -y python3-numpy python3-scipy python3-matplotlib
-
       - name: Replay both observed Cloudflare occupancy passes
         timeout-minutes: 15
         run: |
-          /usr/bin/python3 tools/occupancy/replay.py --output "$RUNNER_TEMP/occupancy" \
+          python3 tools/occupancy/replay.py --output "$RUNNER_TEMP/occupancy" \
             --check-report papers/data/occupancy/results.json
 
       - name: Verify public multimodal measurements
         timeout-minutes: 15
-        run: /usr/bin/python3 tools/multimodal-occupancy/check_study.py papers/data/multimodal-digits
+        run: python3 tools/multimodal-occupancy/check_study.py papers/data/multimodal-digits
 
       - name: Replay the four observed modality directions
         timeout-minutes: 15
         run: |
-          /usr/bin/python3 tools/multimodal-occupancy/run.py --output "$RUNNER_TEMP/field" \
+          python3 tools/multimodal-occupancy/run.py --output "$RUNNER_TEMP/field" \
             --check-report papers/data/multimodal-digits/results.json
 
       - name: Replay eight ontology views and both nulls, then verify the atlas
@@ -421,7 +424,7 @@ jobs:
           OMP_NUM_THREADS: '1'
           MPLBACKEND: Agg
         run: |
-          /usr/bin/python3 tools/ontology-field/run.py \
+          python3 tools/ontology-field/run.py \
             --check papers/data/ontology-field/results.json --atlas "$RUNNER_TEMP/atlas.png"
           test -s "$RUNNER_TEMP/atlas.png"
           test -s "$RUNNER_TEMP/spheres.png"
@@ -432,8 +435,11 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
-      - name: Install numpy
-        run: python3 -m pip install --quiet numpy
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install NumPy
+        run: 'python3 -m pip install --quiet --only-binary=:all: numpy==2.3.5'
 
       - name: point-map numerical, API and archive regressions
         run: |
@@ -579,8 +585,11 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Install numpy
-        run: python3 -m pip install --quiet numpy
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install NumPy
+        run: 'python3 -m pip install --quiet --only-binary=:all: numpy==2.3.5'
 
       - name: Extract real corpus from evidence bundle
         run: |
@@ -786,7 +795,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: tautology-discerner over the real docs and Lean theorem corpus
+      - name: Classify documentation sentences and check structural controls
         run: |
           python3 - <<'PY'
           import sys, re, glob, random
@@ -845,6 +854,9 @@ jobs:
           print(f'DOCS_CORPUS_OK {len(files)} files, {n} sentences: {summary}')
           print('STRUCTURAL_NULL_OK alpha-renaming invariance and operator-mutation sensitivity held on 5 sampled real sentences')
           PY
+
+      - name: Classify the pinned statements from every Lean module
+        run: python3 tools/tautology-discerner/check_lean_corpus.py
 
   research-measurements:
     name: Research measurements (${{ matrix.study }})
@@ -965,19 +977,57 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 20
     env:
+      PYTHON: python3
+      HF_HUB_OFFLINE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
       OPENBLAS_NUM_THREADS: '1'
       OMP_NUM_THREADS: '1'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install the CPU replay and test dependencies
+        run: |
+          python3 -m pip install --quiet --only-binary=:all: -r .github/lean/requirements-research.txt
+          python3 -m pip check
+      - name: Verify the current question index and its evidence links
+        run: |
+          python3 tools/rbf-field/test-question-index.py
+          python3 tools/rbf-field/check-reciprocal.py --index-only
       - name: Restore and verify the pinned research inputs
         run: |
           python3 tools/rbf-field/replay_assets.py
           python3 tools/rbf-field/replay_assets.py --check
-      - name: Install offline research dependencies
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y python3-numpy python3-scipy python3-openpyxl python3-torch
       - name: Verify the readers, study checksums, decisions and penalty comparison
         run: bash .github/lean/rbf-research.sh
+
+  ssm-replay:
+    name: SSM Q47–Q65e public replays at the dispatched revision
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    env:
+      PYTHON: python3
+      HF_HUB_OFFLINE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install the CPU replay and test dependencies
+        run: |
+          python3 -m pip install --quiet --only-binary=:all: -r .github/lean/requirements-research.txt
+          python3 -m pip check
+      - name: Restore and verify the pinned research inputs
+        run: |
+          python3 tools/rbf-field/replay_assets.py
+          python3 tools/rbf-field/replay_assets.py --check
+      - name: Check the public evidence, validation panels and recorded decisions
+        run: bash .github/lean/rbf-later.sh

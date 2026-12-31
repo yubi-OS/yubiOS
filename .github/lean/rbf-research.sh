@@ -15,7 +15,9 @@ node --test tools/rbf-field/review.test.mjs
 "$python" tools/rbf-field/test-formation.py
 "$python" tools/rbf-field/test-transport.py
 "$python" tools/rbf-field/test-integration.py
-"$python" tools/rbf-field/test-reconstruction.py
+# The standalone suite treats T5 as optional. CI requires its loss and gradient test.
+"$python" -c 'from transformers import T5Config, T5ForConditionalGeneration'
+"$python" tools/rbf-field/test-reconstruction.py -v
 "$python" tools/rbf-field/reconstruction_audit.py
 "$python" tools/rbf-field/test-group.py
 "$python" tools/rbf-field/group_audit.py

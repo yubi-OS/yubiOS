@@ -51,6 +51,83 @@ commands = [line.strip() for s in steps for line in s.get("run", "").splitlines(
 restore = "python3 tools/rbf-field/replay_assets.py"
 assert commands.index(restore) < commands.index(restore + " --check") < commands.index(
     "bash .github/lean/rbf-research.sh")
+
+def runs(job):
+    return [line.strip() for step in lean[job]["steps"] for line in step.get("run", "").splitlines()]
+
+assert "python3 tools/rbf-field/check-reciprocal.py --index-only" in commands
+later = lean["ssm-replay"]["steps"]
+checkout, = [s for s in later if s.get("uses", "").startswith("actions/checkout@")]
+assert "ref" not in checkout["with"] and checkout["with"]["persist-credentials"] is False
+assert runs("ssm-replay").index(restore + " --check") < runs("ssm-replay").index(
+    "bash .github/lean/rbf-later.sh")
+measurements = runs("verify-measurements")
+assert "python3 papers/scripts/phonon_followups.py" in measurements
+assert not any("--only-5b" in line or "/usr/bin/python3" in line for line in measurements)
+assert any("requirements-measurements.txt" in line for line in measurements)
+assert "python3 tools/tautology-discerner/check_lean_corpus.py" in runs("run-real-statements")
+PY
+}
+
+@test "Lean classifier rejects missing theorem coverage and changed statement text" {
+  python3 - "$ROOT" "$BATS_TEST_TMPDIR" <<'PY'
+from pathlib import Path
+import json
+import sys
+
+root, tmp = map(Path, sys.argv[1:])
+sys.path.insert(0, str(root / "tools/tautology-discerner"))
+from check_lean_corpus import pins, read_corpus
+
+folder = tmp / "papers/data/lean"
+folder.mkdir(parents=True)
+source = folder / "Fixture.lean"
+source.write_text("theorem example_one : 1 = 1 := by rfl\n")
+entry = pins.extract_theorems(source.read_text())["example_one"]
+manifest = {"lean_file": str(source.relative_to(tmp)), "theorems": [
+    {"name": "example_one", "statement_sha256": entry["sha256"]}]}
+(folder / "fixture-scope.json").write_text(json.dumps(manifest))
+assert read_corpus(tmp) == ([("example_one", entry["statement"])], 1)
+for change in ("theorem example_one : 2 = 2 := by rfl\n", "", source.read_text() +
+               "theorem unindexed : True := by trivial\n"):
+    source.write_text(change)
+    try:
+        read_corpus(tmp)
+    except ValueError:
+        continue
+    raise AssertionError("Changed or unindexed Lean statements were accepted")
+PY
+}
+
+@test "SSM coverage rejects skips and missing public test modules" {
+  cd "$ROOT"
+  python3 - "$BATS_TEST_TMPDIR/report.xml" <<'PY'
+from pathlib import Path
+import sys
+import xml.etree.ElementTree as ET
+
+sys.path.insert(0, ".github/lean")
+from check_rbf_later import check_tests
+
+report = Path(sys.argv[1])
+suite = ET.Element("testsuite")
+for path in Path("tools/rbf-field").glob("test_q*.py"):
+    ET.SubElement(suite, "testcase", classname=path.stem + ".Example")
+tree = ET.ElementTree(suite)
+tree.write(report)
+check_tests(report)
+case = next(c for c in suite if c.get("classname").startswith("test_q65e_"))
+ET.SubElement(case, "skipped")
+for cause in ("skip", "missing module"):
+    tree.write(report)
+    try:
+        check_tests(report)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError(f"SSM coverage accepted a {cause}")
+    if cause == "skip":
+        suite.remove(case)
 PY
 }
 
@@ -96,6 +173,9 @@ for key, script, studies in (
     assert sum(script in s.get("run", "") for s in job["steps"]) == 1
     if key == "research-measurements":
         assert source.count("--admit-null --n-null 50") == 1
+        real = source.split("  real-corpus)", 1)[1].split(";;", 1)[0]
+        assert "python3 papers/scripts/gapD_selection_gate.py" in real
+        assert "gapD_real_corpus_lens.py" not in real
         assert not any("--admit-null --n-null 50" in step.get("run", "")
                        for job in jobs.values() for step in job["steps"])
 
