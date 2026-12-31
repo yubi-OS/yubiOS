@@ -1,6 +1,8 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
-[Install and verify the SSM model weights](weights/README.md) · [Equation PDF through Q65e](SSM-Tectonic-recheck.pdf)
+**Current SSM default** · [Q65e inference and compatibility](#q65e-default) · [Install and verify the SSM model weights](weights/README.md) · [Equation PDF through Q65e](SSM-Tectonic-recheck.pdf)
+
+[Q66 plan · Time, unfamiliar predicates and independent prose](#q66-plan) · [Math](MATH.md#q66-plan)
 
 [Q65e · Grammatical roles and signed corroboration](#q65e) · [Math](MATH.md#q65e) · [Replay](q65e/README.md)
 
@@ -4578,7 +4580,7 @@ A future test should train on the cost of breaking a previously correct answer w
 
 [Plan](q65e/PLAN.md) · [Research](q65e/RESEARCH.md) · [Equations](MATH.md#q65e) · [Model and replay](q65e/README.md) · [Selections](q65e/seal.json) · [Decision](q65e/gates.json)
 
-**Q65e passed the full registered comparison in one trial.** Both widths beat Q56 on the same offers. All 16 clean and directional bounds passed. Source scope, corroboration and passive delivery passed together. No earlier passing subtest was substituted. Q65d’s four outcomes stand. The Q65 acceptance condition for moving on is met on this protocol. As registered, automatic selection still uses Q56. Use `--selector q65e-nine`, `--selector q65e` or `events --q65e` for the new paths.
+**Q65e passed the full registered comparison in one trial.** Both widths beat Q56 on the same offers. All 16 clean and directional bounds passed. Source scope, corroboration and passive delivery passed together. No earlier passing subtest was substituted. Q65d’s four outcomes stand. The Q65 acceptance condition for moving on is met on this protocol. The trial kept Q56 as the automatic control. The subsequent [promotion](#q65e-default) changes the command line while preserving the original comparisons.
 
 ### What changed through the dataflow
 
@@ -4627,4 +4629,60 @@ The primary panel includes 192 day-qualified denials, contrary to the earlier Q6
 
 For a [matched sensitivity run](q65e/UNDATED.md), we removed the day from all 384 affected reports, both signs, re-embedded the edited texts, rebuilt the menus, [sealed the decisions](q65e/undated-seal.json) and reran the same comparisons. All [checks passed again](q65e/undated.json). Narrow recovery was 726 versus 403 and wide recovery 881 versus 358. All 64 previously missed agenda source reports involved fronted negative transfers on Monday afternoon, split evenly between the two background views. With the day removed the reader got all 512. This is a paired sensitivity study using the same facts. Independent validation on unfamiliar participants, dates, predicates and open prose remains outstanding.
 
-The aggregate checker recomputes 222 paired comparisons from the reported blocks. The [Q65e replay guide](q65e/README.md) explains how to verify the [two published input archives](q65e/inputs/) and the [model and code fingerprints](q65e/fingerprints.json). The numerical replay uses the recorded source texts, embeddings, choices and receipts to rebuild menus, verify individual predictions and check the return paths. The supplement repeats the experiment without day qualifiers. The experiment qualifies the tested candidate on this task. A runtime rollout requires a separate decision about cost, vocabulary and handling of temporal scope.
+The aggregate checker recomputes 222 paired comparisons from the reported blocks. The [Q65e replay guide](q65e/README.md) explains how to verify the [two published input archives](q65e/inputs/) and the [model and code fingerprints](q65e/fingerprints.json). The numerical replay uses the recorded source texts, embeddings, choices and receipts to rebuild menus, verify individual predictions and check the return paths. The supplement repeats the experiment without day qualifiers. The experiment qualifies the tested candidate on this task. The rollout below retains those vocabulary and time limits.
+
+<a id="q65e-default"></a>
+
+### Q65e is the standard SSM reader
+
+With the [standard installation](weights/README.md) the [CLI](../../../tools/rbf-field/ssm.py) now resolves the reader **before** it builds the menu. Earlier sections describe the defaults at the time of each experiment. The learned parameters, historical arms, scoring rules and stored outcomes are unchanged.
+
+| Call | Default behavior | Explicit comparison |
+| --- | --- | --- |
+| `decode` | Generate up to 29 event offers. With feedback, choose using Q65e. Without it, return proposals only. | `--selector q65e-nine` uses the original prefix. `--selector q56` uses the original Q56 reader on nine offers. |
+| `judge` | Decode premise and claim separately with the same policy. The verdict is conditional on those readings. | Pin either selector for both endpoints. `--conservative` can defer on a poor reconstruction. |
+| `events` | Use the Q65e source reader for assertion scope and corroboration. Require an exact offered frame for each accepted span and retain its evidence and offsets. | `--q65e` pins this route. `--q61` restores the former Q61 boundary and Q56 selection path. |
+
+The wide reader recovered **878/1,024** competitive facts versus **722** at nine. It costs up to 20 extra candidate embeddings per routed vector before cache reuse. Of the 1,024 targets, 1,019 were offered at 29 versus 781 at nine. This comparison includes generation. The matched-width Q56 controls isolate selection. The 29-offer reader still missed 146 facts, including 141 errors that survived re-embedding.
+
+**Where did the 156 additional correct facts come from?** A [post-trial recount](q65e/promotion.json) on the original reports separates the additional offers from changed choices. The [automatic selector check](../../../tools/rbf-field/q65e_default_check.py) reproduced all 1,635 routed single-fact menus and choices with the standard installation. The table covers the competitive subset.
+
+| Correct fact available | Reports | Correct at nine | Correct at 29 | Change |
+| --- | ---: | ---: | ---: | ---: |
+| Both menus | 781 | 722 | 707 | −15 |
+| Only the wider menu | 238 | 0 | 171 | +171 |
+| Neither, including missing routes | 5 | 0 | 0 | 0 |
+
+Among the 781 shared cases, 705 were correct at both widths and 57 were wrong at both. Widening repaired two choices and broke 17. Fifteen of the losses changed the verb alone. Thirteen selected a caption outside the first nine. These two counts overlap. This explains why a higher total can coexist with worse selection on shared cases. Availability of the correct answer is visible to the scorer only. Even perfect switching between the two complete answers would reach 895/1,024. For the other 129 reports, Q66 needs a better reading or a new candidate.
+
+The [offline example](q65e/README.md#inference) exercises the standard kit. On legacy vector installations, `auto` uses Q56 when only the direction head is present and cosine when neither direction nor polarity is installed. Presence of the polarity checkpoint selects Q65e and requires the matching direction model. Incomplete feedback caches raise an error. A request to Cloudflare requires `--cloudflare`. The [routing tests](../../../tools/rbf-field/test_q65e_default.py) compare automatic and explicit selection, both judgment endpoints, missing inputs and the source path. A fresh Cloudflare embedding of the published example and its 38 cache strings gave the same frame, self-comparison verdict and source proposal as the archived vectors. This checks integration on one example.
+
+All these outputs remain unverified. A six-field claim lacks a time interval. For a date-sensitive question, consult the original report and retain the qualification. The lossless codec, evidence ledger and reviewer decision keep their existing roles.
+
+<a id="q66-plan"></a>
+
+## Q66 · Can SSM keep the right time, participants and predicate on independently written prose?
+
+**Plan only.** [Mathematical tests](MATH.md#q66-plan) · [Q65e baseline](#q65e) · [Matched date edit](q65e/UNDATED.md)
+
+The 64 agenda misses disappeared when dates were removed, but deletion changes what the sentence says. The reader also missed all eight unfamiliar predicates and resolved only 31/48 corroboration triplets. Q66 will test where information is lost and whether a correction survives the return path.
+
+### Order of work
+
+1. **Freeze the independent evaluation first.** Sample complete, licensed natural documents from at least two independently sourced collections before looking at system output. Include reports without transfers, uncertain claims, repeated events and long documents. Keep all revisions, names and aliases, related events and paraphrases together. Reserve entire sources and predicate families for evaluation. Check overlap against prior SSM data, document known overlap and keep the final labels sealed. Two readers independently mark event spans, roles, evidence owner, sign, time and acceptable readings. Resolve disagreements blind to predictions and retain unresolved alternatives. Report agreement and exclusions.
+2. **Separate event time from report time.** Move the same date between a transfer, a report about it and an unrelated clause. Cross fronted and ordinary order, positive and negative, direct and reported, same and different days. Test repeated transfers, unknown anchors for “yesterday”, boundary times, contradictory records and a matched copy that adds no independent evidence. Compare keeping the date in context, detaching it with recorded offsets and reattaching it to the event, and dropping it as a diagnostic. Score both the projected six fields and the time-qualified proposition.
+3. **Separate vocabulary from binding.** Hold out derivational families and senses, with seen lemmas in new inflections as a separate control. Test nominal and multiword predicates, unseen names and consistent alias substitutions. Resolve one event in isolation, then add a competing event with different participants or a different sign. On the common covered subset, record changes in verb choice when plausible alternatives are added. First test the [predicted benefit of switching](MATH.md#q66-plan) between complete answers. Then test changing only the verb when a compatible full frame is available. Count any newly synthesized combination as generation. Charge both tests for all offers scored. Compare frozen Q65e, a source reader that copies a predicate span and an expanded vector generator. Charge the latter for every extra probe. Count missing routes and absent candidates as misses. Keep source access out of vector-only comparisons.
+4. **Validate once on the sealed documents.** Before opening them, publish the split hashes, development-only power calculation, sample sizes, annotation guide, thresholds, comparison arms, model hashes and decision rules. Freeze preprocessing, including chunking and deduplication for reports over 4,096 characters. Score the entire document even if the reader skips a chunk. Report results for each source, including zero-event documents and all abstentions. A revision after seeing outcomes needs a new independent test.
+
+### Where to measure the loss
+
+| Stages | Q66 intervention and required observation |
+| --- | --- |
+| S0–S3 | Store the original text, offsets, reference clock and its provenance separately from event time. Check exact codec recovery and pin the embedding settings. Missing anchors remain unknown. |
+| S4–S8 | Keep the Q65e geometry fixed. Measure signed role and polarity changes under date movement and renaming. Track concentration and shared errors separately. No date follows from a similarity score alone. |
+| S9–S12 | Compare Q56 and Q65e on identical nine and 29 offers, then vary generation alone. Record admission, selection, temporal attachment and evidence binding separately. Link an independent confirmation to the same event, sign and time. Preserve plausible alternative event groupings. |
+| S13–S15 | Score the claim before rendering, after passive rendering and after full re-embedding. Count dropped qualifiers, reversed roles, false confirmations, duplicates and stable mistakes. A missing time or unresolved identity may require deferral. Keep the evidence trace for the reviewer. |
+
+**Proposed acceptance rule.** Require the full Q65e regression suite, including all 16 preservation bounds and the existing safety checks. Require zero false temporal generalizations or false assertions on the controlled negatives, plus a positive paired lower 95% bound over frozen Q65e for correct qualified facts, held-out predicate recovery and independently annotated fact F1 on each collection after readback. Report matched cost and expanded cost separately. Freeze the joint testing procedure in advance. A pass on the controlled panel alone cannot qualify the open-prose reader.
+
+The design adapts [CheckList’s controlled edits](https://aclanthology.org/2020.acl-main.442/), [QA-SRL annotation and consolidation](https://aclanthology.org/2020.acl-main.626/), [non-verbal role labeling](https://aclanthology.org/2023.findings-acl.783/) and [entity-name variation tests](https://aclanthology.org/2024.findings-acl.969/). These are design precedents. The SSM comparisons remain to be run.

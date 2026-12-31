@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q65e
 If GitHub fails to render the math, **[open the equation PDF through Q65e](SSM-Tectonic-recheck.pdf)**.\
+[Q66 plan · Time, unfamiliar predicates and independent prose](#q66-plan) · [Data flow](DATAFLOW.md#q66-plan)
+
 [Q65e · Grammatical roles and signed corroboration](#q65e) · [Dataflow](DATAFLOW.md#q65e) · [Replay](q65e/README.md)
 
 [Q65d · Changing senders and corroborating claims](#q65d) · [Dataflow](DATAFLOW.md#q65d) · [Replay](q65d/README.md)
@@ -6684,3 +6686,85 @@ For a transfer predicate $`E(t)`$ over a reference period and a named subinterva
 ```
 
 A transfer outside the named interval is a counterexample. The day-removal check changes the proposition as well as the surface wording. Its value is to test whether the comparative result depends on those qualifiers. The current decoder does not recover a time interval.
+
+<a id="q66-plan"></a>
+
+## Q66 · Time-qualified facts and unseen predicates
+
+[Proposed experiment and stop rules](DATAFLOW.md#q66-plan) · [Promoted Q65e reader](DATAFLOW.md#q65e-default)
+
+**Baseline.** Q65e uses the same learned scores as in the trial. The command line now chooses the wide menu with the standard kit. For the 1,024 competitive single-fact reports let $`R_K`$ be the fraction containing an acceptable target in their first $`K`$ offers, $`S_K`$ the fraction selected correctly among those, and $`A_K`$ unconditional exact recovery. Missing routes count as failures. A selector must choose from the menu, so
+
+```math
+A_K=R_K S_K,\qquad
+A_9=\frac{781}{1024}\frac{722}{781},\qquad
+A_{29}=\frac{1019}{1024}\frac{878}{1019}.
+```
+
+When no target is offered, recovery is zero and conditional accuracy is undefined. The larger menu raises unconditional recovery by 156 facts while conditional accuracy falls from 92.4% to 86.2%. Those conditional populations differ. On these nested menus, write $`C_K`$ for the set of reports with a correct offer, and $`H_K`$ for the set of exact hits. Since $`C_9\subseteq C_{29}`$ and $`H_K\subseteq C_K`$, the [observed difference](q65e/promotion.json) splits exactly.
+
+```math
+\begin{aligned}
+|H_{29}|-|H_9|
+&=|H_{29}\setminus C_9|
+  +|H_{29}\cap C_9|-|H_9|\\
+&=171+(707-722)=156.
+\end{aligned}
+```
+
+The first term measures successes made possible by the added offers. The second measures net changes where both menus could succeed. There were two repairs and 17 losses on that subset. Membership in $`C_9`$ requires the gold fact. Its use is limited to evaluation. To isolate selector differences, compare Q56 and Q65e on identical offers. For Q66 compute these quantities twice, once for projected fields and once for the qualified fact. A missing qualifier cannot count as exact qualified recovery.
+
+### What can switching readers fix?
+
+On the competitive panel there were 173 wide-only successes and 17 narrow-only successes. Even an oracle choosing **one complete output** per report could reach only $`878+17=895`$ correct. Neither width solved the remaining 129 reports. A system that composes fields, changes candidates or reads a source is a different comparison.
+
+For a prospective choice between the two existing outputs, let $`Y_K`$ denote exact success and $`x`$ the information actually available at decision time. Under equal mistake costs and after both menus have been scored, the conditional benefit of switching from wide to narrow is
+
+```math
+\begin{aligned}
+\Delta(x)
+&=\mathbb{E}[Y_9-Y_{29}\mid x]\\
+&=\Pr(Y_9=1,Y_{29}=0\mid x)\\
+&\quad-\Pr(Y_9=0,Y_{29}=1\mid x).
+\end{aligned}
+```
+
+Adapt [cost-sensitive deferral](https://proceedings.mlr.press/v119/mozannar20b.html) to the two readers. Estimate the two disagreement probabilities from out-of-fold development predictions, hold by default at zero and compare a frozen positive-gain rule against always using the wide output. Charge both scoring passes and all 29 candidate embeddings. An early stop at nine is a separate test with access only to the prefix. Report repairs and new errors for each predicate family and sign before pooling.
+
+### Proposed temporal test
+
+Take a transfer description $`F`$ with a fixed predicate sense, ordered participants, object and quantity. Keep speaker, assertion status, evidence source and time anchor attached to the mention. Compare asserted propositions in a common context. For a completed transfer use its completion time $`\tau(e)`$ and a nonempty interval $`I=[a,b)`$ on a shared clock. Keep the time of reporting separate. Define
+
+```math
+A_F(I)=\exists e\,\bigl(F(e)\land \tau(e)\in I\bigr),
+\qquad N_F(I)=\neg A_F(I).
+```
+
+This denial applies when negation scopes over occurrence in the interval. A denial of a report, a proposal or a particular manner of transfer requires its own scope. Leave an unresolved attachment open. [TimeBank anchoring](https://aclanthology.org/P16-1207/) motivates recording event-specific bounds. [Negation focus](https://aclanthology.org/2020.acl-main.743/) motivates the contrast between denying an event and denying a modifier.
+
+```math
+I\subseteq J\quad\Longrightarrow\quad
+\bigl(A_F(I)\Rightarrow A_F(J)\bigr)
+\land\bigl(N_F(J)\Rightarrow N_F(I)\bigr).
+```
+
+With no further constraints on occurrence times, $`A_F(I)`$ and $`N_F(J)`$ are jointly possible exactly when $`I\setminus J\ne\varnothing`$. A single occurrence in that difference witnesses compatibility. A denial for Monday contradicts a confirmed Monday transfer, permits a Tuesday transfer and leaves a claim about the entire week undecided in isolation. Two positive reports on different days can describe different events. Add a uniqueness constraint only if the evidence warrants it, as motivated by the [temporal FraCaS analysis](https://aclanthology.org/2021.iwcs-1.2/). Duration, habitual readings and unresolved relative dates fall outside this point-completion test.
+
+Retain Q59’s joint event grouping and claim truth. Extend each feasible world $`z`$ with permissible temporal attachments and anchors. For an asserted query $`q`$ use
+
+```math
+J_q(w)=\{(\pi(z),t_q(z)):z\in\Omega(w)\},
+\qquad T_q(w)=\{t:(p,t)\in J_q(w)\}.
+```
+
+Only $`\{1\}`$ supports and only $`\{0\}`$ contradicts. Both values mean unresolved. An empty set signals incompatible constraints and requires review. Distinguish missing evidence from ambiguous attachment in the trace. A common event partition need not fix a date, and a fixed truth value need not resolve the partition. An unanchored “yesterday” cannot acquire a date from the machine clock.
+
+### Independent scoring
+
+Use one gold item per fact, with adjudicated equivalent surface forms following the [fact-based BenchIE design](https://aclanthology.org/2022.acl-long.307/). For each document form a bipartite graph between proposed and gold occurrences. Admit an edge only for compatible roles, predicate sense, polarity, asserted status, event identity and required time scope. A broader interval may be entailed but still lose information, so score entailment separately from exact equivalence. Let $`m_d`$ be maximum one-to-one matching size, $`p_d`$ proposals and $`g_d`$ gold facts.
+
+```math
+F_1=\frac{2\sum_d m_d}{\sum_d(p_d+g_d)}.
+```
+
+Duplicates consume precision. Abstention consumes recall on an asserted fact. Report empty denominators as undefined and report false assertions on negative documents separately. For unresolved gold cases score the admissible set or deferral separately from unique recovery. Keep all contrasts from a document or event family in the same resampling unit. Recompute the difference in corpus scores on shared cluster draws. Predeclare the family of primary contrasts and use simultaneous lower bounds for promotion. The Q66 equations specify planned tests and supply no new accuracy estimate.

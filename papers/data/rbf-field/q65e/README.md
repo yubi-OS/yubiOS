@@ -10,7 +10,7 @@ Both Q65e replay kits are [available in this checkout](inputs/). They contain th
 
 The original archives are byte-for-byte intact. Publication of these two kits supersedes the privacy notices in their embedded READMEs. The existing `--private` option takes an extracted input directory. The name `private-receipts.json` is part of the original format.
 
-The Q65c and Q65d manifests remain unchanged. Replay accepts the exact earlier and current digests recorded for the shared Python modules. Their original results and models are unchanged. The preceding Q65d checkout was `61f74428638c5925dc8f189dd986174ad94e83cc`.
+The [CLI change](dispatch.json) and [code fingerprints](fingerprints.json) cover the promoted dispatcher. The original pre-promotion Q65e dispatcher and receipts remain available at [9d3e353](https://github.com/yubi-OS/yubiOS/tree/9d3e3533ee4fdf4f08296d698a7ba4ea5c9a6451/papers/data/rbf-field/q65e). The Q65c and Q65d manifests remain unchanged. Replay accepts the exact earlier and current digests recorded for the shared Python modules. Their original results and models are unchanged. The preceding Q65d checkout was `61f74428638c5925dc8f189dd986174ad94e83cc`.
 
 ## Verification
 
@@ -71,16 +71,23 @@ Both numerical runs should report `"numerical": true`, 222 paired comparisons an
 
 ## Inference
 
-Install the shared base models. The reader also loads the checked-in Q65d and Q65e weights relative to the checkout. The kit's small local cache covers both routes in this example. The vector reader receives a single observation and its offered candidates. The source route requires the actual report. Retain the signed evidence trace, offsets and scope when using the source projection.
+Install the standard models and keep the checkout available for the remaining fitted heads. With this kit, `decode` and both endpoints of `judge` use Q65e at 29 offers by default. The source reader in `events` defaults to Q65e with exact span binding. See [compatibility and cost](../DATAFLOW.md#q65e-default). The kit's small local cache covers both routes in this example. The vector reader receives a single observation and its offered candidates. The source route requires the actual report. Retain the signed evidence trace, offsets and scope when using the source projection.
 
 ```bash
 weights=$(mktemp -d)/weights
-python -B "$t/ssm_weights.py" --install "$weights" --q65b
-for selector in q65e-nine q65e; do
+python -B "$t/ssm_weights.py" --install "$weights"
+python -B "$t/q65e_default_check.py" "$e" "$weights"
+python -B "$t/ssm.py" decode "$e/query.f32" --weights "$weights" --cache "$e/cache.json"
+python -B "$t/ssm.py" events "$e/example.txt" --weights "$weights" --cache "$e/cache.json"
+
+# Explicit controls on the same input and cache
+for selector in q65e q65e-nine q56; do
   python -B "$t/ssm.py" decode "$e/query.f32" --weights "$weights" --cache "$e/cache.json" --selector "$selector"
 done
 python -B "$t/ssm.py" events "$e/example.txt" --q65e --weights "$weights" --cache "$e/cache.json"
 ```
+
+The [default check](../../../../tools/rbf-field/q65e_default_check.py) verifies the automatic reader on every routed single-fact input and compares its menu and selected index with the sealed trial. It also checks the [recount](promotion.json) of shared and newly covered reports. The loss categories can overlap. This post-trial diagnostic leaves all six gates unchanged.
 
 ## Optional retraining and historical source audit
 

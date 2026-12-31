@@ -2,7 +2,7 @@
 
 [Data flow](../DATAFLOW.md) · [Checkpoint manifest](manifest.json) · [Q64b results](../q64b/README.md) · [Installer](../../../../tools/rbf-field/ssm_weights.py)
 
-This release adds 48 checkpoints to the existing Q64 router and Q64b polarity model on [PR 342](https://github.com/yubi-OS/yubiOS/pull/342). The 50 distinct entries include operational readers, historical controls and text-only fits. Q56 remains the default feedback selector. No benchmark thresholds or answers changed.
+This release adds 48 checkpoints to the existing Q64 router and Q64b polarity model on [PR 342](https://github.com/yubi-OS/yubiOS/pull/342). The 50 distinct entries include operational readers, historical controls and text-only fits. With this kit and the checked-out models, [Q65e](../DATAFLOW.md#q65e-default) is the default for feedback and source events. Pin `--selector q56` for the old nine-offer vector reader or `events --q61` for its source path. No benchmark thresholds or answers changed.
 
 ## Install offline
 
@@ -18,8 +18,10 @@ For an existing 1,024-coordinate float32 BGE-M3 CLS input and matching private f
 
 ```bash
 python -B tools/rbf-field/ssm.py decode query.f32 \
-  --weights "$HOME/ssm-weights" --selector q64b --cache cache.json
+  --weights "$HOME/ssm-weights" --cache cache.json
 ```
+
+For an offline example with a complete cache, see [Q65e inference](../q65e/README.md#inference). A nine-offer cache needs `--selector q65e-nine` or `--selector q56`. Use `--selector q64b` to reproduce the earlier Q64b example.
 
 The Q63 through Q64b numerical replays check the exact inventory of NumPy files. For those tests, use `--install /path/to/new/weights --replay-layout` to create the narrow directory. It contains the eight Q63 NumPy checkpoints and Q64b sign JSON. Supply the separately held inputs following the [replay guide](../q64b/README.md#reproduce). The full installer and the narrow installer both verify the same release.
 

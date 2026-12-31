@@ -2,6 +2,8 @@
 
 This index covers S0 through S15 and each numbered question on PR #342. A measured failure answers a scientific question. The research conclusions use the recorded corpora, model, split and null specified in each source.
 
+The [Q66 design](DATAFLOW.md#q66-plan) is prospective. The table lists measured studies only.
+
 | Question | Stages | Answer and boundary | Evidence |
 |---|---|---|---|
 | 1. Ambient curve | S2, S4, S6 | A reference-fitted RBF curve predicts unit vectors on the embedding sphere. The correctly assigned PC1 address beats shuffled addresses in both charts. Its improvement over the rank-one curve is small, and the PC1+PC2 admission gate fails here. | [Curve results](reciprocal/geometry.json), [equations](RBF.md) |
@@ -76,6 +78,6 @@ This index covers S0 through S15 and each numbered question on PR #342. A measur
 | 65b. Sender preservation | S0–S15 | The vector and delivery gates passed. Preservation and source requirements failed. | [Gates](q65b/gates.json) · [Results](q65b/results.json) · [Feedback](q65b/feedback-results.json) |
 | 65c. Selective correction | S0–S15 | The registered trial passed accuracy, preservation and delivery but made three unsupported assertions. The final trial missed direction and attribution criteria. | [Primary](q65c/gates.json) · [Confirmation](q65c/confirmation/gates.json) · [Final](q65c/final/gates.json) |
 | 65d. Sender changes and testimony | S0–S15 | All four trials gained on complete facts. None passed every requirement in a single trial. | [Primary](q65d/gates.json) · [Confirmation](q65d/confirmation/gates.json) · [Recovery](q65d/recovery/gates.json) · [Validation](q65d/validation/gates.json) |
-| 65e. Roles and corroboration | S0–S15 | Both menu widths beat matched Q56. All 16 preservation bounds, source, corroboration and delivery passed together in one trial. Q56 remains the automatic selector. | [Gates](q65e/gates.json) · [Recount](q65e/recount.json) · [Date sensitivity](q65e/UNDATED.md) · [Replay scope](q65e/README.md) |
+| 65e. Roles and corroboration | S0–S15 | Both menu widths beat matched Q56. All 16 preservation bounds, source, corroboration and delivery passed together in one trial. Q65e now runs by default with the standard kit. Q56 remains an explicit control. | [Gates](q65e/gates.json) · [Recount](q65e/recount.json) · [Date sensitivity](q65e/UNDATED.md) · [Replay scope](q65e/README.md) |
 
 S7's atomic ledger and S11's conserved occupancy are established upstream components. The reciprocal experiment uses the checkpoint lens and readout; its two-coordinate numeric control does not measure class amounts. The Q7 image oracle runs on local class rasters from the same archived reference bank. The depth-4 sample limit, the failed graph and joint-recovery gates and the inconclusive lens effect remain scientific boundaries of the completed experiments.
