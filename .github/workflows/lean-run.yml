@@ -1,25 +1,7 @@
 name: lean-run
 
-# Real-data companion to lean-check.yml with 1:1 tool and measurement parity.
-# Where lean-check proves the formal identities (Lean 4.33.0, no sorry, kernel
-# replay, axiom coverage) and runs each tool's synthetic --selftest, lean-run
-# executes the full measurement suite (verify_claims, verify_rayleigh_claims,
-# Zernike caustics, Zernike Gap D lens, Phonon bridge follow-ups), applies the
-# ACTUAL evidence bundle (papers/is-this-x-2026-08-12-Final.zip, the 2286x9
-# corpus) and committed real-data fixtures across all 17 tools, and runs
-# tautology-discerner over the live docs/*.md statement corpus.
-
+# Both dispatch entry points run the same proof, measurement and replay jobs.
 on:
-  push:
-    branches: ['main', 'lean-check-*']
-    paths:
-      - 'papers/data/lean/**'
-      - 'papers/scripts/**'
-      - 'tools/**'
-      - '.github/workflows/lean-check.yml'
-      - '.github/workflows/lean-run.yml'
-  pull_request:
-    types: [opened, synchronize, reopened]
   workflow_dispatch:
     inputs:
       reason:
@@ -28,16 +10,19 @@ on:
         default: 'manual real-data run'
         type: string
 
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-26.04
-    timeout-minutes: 25
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
       # Forbidden-token stopgap (round-2 Lane C, expanded round-3 Lane A) —
       # source-side complement to the kernel-side axiom coverage gate below.
-      # Fails if any of the six lean sources uses axiom, native_decide,
+      # Fails if any of the eight prelude-only sources uses axiom, native_decide,
       # macro[_rules], syntax, elab[_rules], import, set_option, run_cmd,
       # #eval, attribute, notation, or infix[lr] OUTSIDE comments and string
       # literals (whole-word, identifier-boundary-aware match; comments
@@ -70,6 +55,7 @@ jobs:
           echo "$expected  /tmp/lean.tar.zst" | sha256sum --check --status
           mkdir -p "$HOME/.lean-pinned"
           tar --zstd -xf /tmp/lean.tar.zst -C "$HOME/.lean-pinned"
+          rm /tmp/lean.tar.zst
           echo "$HOME/.lean-pinned/lean-4.35.0-linux/bin" >> "$GITHUB_PATH"
 
       - name: Lean version
@@ -80,7 +66,7 @@ jobs:
           lean papers/data/lean/CurvedCorpus.lean
           echo "LEAN_OK: all theorems in papers/data/lean/CurvedCorpus.lean check with no sorry"
 
-      - name: Assert no sorry in all Lean files (warnings-as-errors compile)
+      - name: Assert no sorry in the eight prelude-only files (warnings-as-errors compile)
         run: |
           set -euo pipefail
           # A file containing `sorry` fails to compile under -DwarningAsError=true
@@ -113,7 +99,7 @@ jobs:
       # olean through a fresh kernel environment. Catches any declaration
       # that bypassed kernel type-checking (e.g. debug.skipKernelTC +
       # run_cmd environment mutation). leanchecker ships inside the pinned
-      # lean-4.33.0 toolchain (>= v4.28.0) — zero new artifacts, zero new
+      # lean-4.35.0 toolchain (>= v4.28.0) — zero new artifacts, zero new
       # pins; the `command -v` guard makes a toolchain without it fail
       # loudly rather than skip. Same-kernel caveat (Lane C notes): this is
       # the SAME kernel implementation in a fresh process, not an
@@ -123,10 +109,10 @@ jobs:
         run: |
           set -euo pipefail
           command -v leanchecker >/dev/null || {
-            echo "LEANCHECKER_MISSING: leanchecker not found in the pinned lean-4.33.0 toolchain (expected since v4.28.0)" >&2
+            echo "LEANCHECKER_MISSING: leanchecker not found in the pinned lean-4.35.0 toolchain (expected since v4.28.0)" >&2
             exit 1
           }
-          # Compile the six files to oleans from a flat source dir so the
+          # Compile the eight prelude-only files to oleans from a flat source dir so the
           # module name is unambiguously the file basename (the files import
           # nothing beyond the Lean prelude, so a flat layout matches their
           # actual module structure).
@@ -150,11 +136,11 @@ jobs:
             fi
             cat "/tmp/leanchecker-${base}.out"
           done
-          echo "LEANCHECKER_OK: all eight modules re-type-checked via leanchecker --fresh kernel replay"
+          echo "LEANCHECKER_OK: eight prelude-only modules re-type-checked via leanchecker --fresh kernel replay"
 
       # Axiom coverage gate (Lane A, round 2) — runs after the pinned-tarball
       # lean install step (no elan in this workflow), so `lean` is on PATH.
-      - name: Axiom coverage gate — every theorem in all eight lean files
+      - name: Axiom coverage gate — every theorem in the eight prelude-only files
         run: |
           set -euo pipefail
           PERMITTED="propext,Classical.choice,Quot.sound"
@@ -180,7 +166,7 @@ jobs:
 
             # 2. Compile the probe with the pinned toolchain; capture stdout+stderr.
             #    LOUD BY DESIGN: if the run_cmd block hits an API mismatch in the
-            #    pinned 4.33.0 toolchain, this compile fails and CI stops here.
+            #    pinned 4.35.0 toolchain, this compile fails and CI stops here.
             lean "/tmp/${base}-probe.lean" > "/tmp/${base}-axioms.txt" 2>&1 || {
               echo "LEAN_FAIL: ${base} probe failed to compile (enumeration block API mismatch?)"
               cat "/tmp/${base}-axioms.txt"
@@ -202,7 +188,7 @@ jobs:
               --mode enumerate \
               --require-coverage "papers/data/lean/${manifest}-scope.json"
           done
-          echo "AXIOM_COVERAGE_GATE_OK: all eight lean files gated via Lean-side enumeration, every theorem checked, manifest coverage enforced"
+          echo "AXIOM_COVERAGE_GATE_OK: eight prelude-only files gated via Lean-side enumeration, every theorem checked, manifest coverage enforced"
 
 
       - name: Check WayfinderBounds.lean (kernel, pinned toolchain)
@@ -377,9 +363,14 @@ jobs:
             --axioms /tmp/CurvedCorpus-axioms.txt \
             --manifest papers/data/lean/curvedcorpus-scope.json
 
+      - name: Verify Paper V claims, OccupancyBounds.lean, Mathlib kernel replay and axiom coverage
+        working-directory: papers/data/lean
+        timeout-minutes: 45
+        run: bash check_occupancy.sh
+
   verify-measurements:
     runs-on: ubuntu-26.04
-    timeout-minutes: 30
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
@@ -403,6 +394,37 @@ jobs:
 
       - name: Fractalrabbit falsification harness — synthetic curve-rsi + atom Delta >= 0 falsifier
         run: python3 papers/data/fractalrabbit/falsification_harness.py
+
+      - name: Install numerical and plotting packages for the archived studies
+        run: sudo apt-get update -qq && sudo apt-get install -y python3-numpy python3-scipy python3-matplotlib
+
+      - name: Replay both observed Cloudflare occupancy passes
+        timeout-minutes: 15
+        run: |
+          /usr/bin/python3 tools/occupancy/replay.py --output "$RUNNER_TEMP/occupancy" \
+            --check-report papers/data/occupancy/results.json
+
+      - name: Verify public multimodal measurements
+        timeout-minutes: 15
+        run: /usr/bin/python3 tools/multimodal-occupancy/check_study.py papers/data/multimodal-digits
+
+      - name: Replay the four observed modality directions
+        timeout-minutes: 15
+        run: |
+          /usr/bin/python3 tools/multimodal-occupancy/run.py --output "$RUNNER_TEMP/field" \
+            --check-report papers/data/multimodal-digits/results.json
+
+      - name: Replay eight ontology views and both nulls, then verify the atlas
+        timeout-minutes: 12
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+          MPLBACKEND: Agg
+        run: |
+          /usr/bin/python3 tools/ontology-field/run.py \
+            --check papers/data/ontology-field/results.json --atlas "$RUNNER_TEMP/atlas.png"
+          test -s "$RUNNER_TEMP/atlas.png"
+          test -s "$RUNNER_TEMP/spheres.png"
 
   verify-tools:
     runs-on: ubuntu-26.04

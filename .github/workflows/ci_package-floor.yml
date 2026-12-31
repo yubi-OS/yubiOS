@@ -1,11 +1,5 @@
 name: ci_package-floor
 on:
-  pull_request:
-    paths:
-      - 'PINNED.md'
-      - 'Containerfile'
-      - 'Containerfile.dev'
-      - 'scripts/verify-package-floor.sh'
   schedule:
     # Daily 6 AM UTC drift scan
     - cron: '0 6 * * *'

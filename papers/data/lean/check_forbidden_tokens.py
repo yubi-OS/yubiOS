@@ -35,7 +35,7 @@ elab, elab_rules, import, set_option, run_cmd, #eval, attribute, notation,
 infix, infixl, infixr.
 
 Scan hand-written sources only. The core Lean workflows forbid every import.
-For OccupancyBounds.lean, lean-occupancy.yml explicitly permits standalone
+For OccupancyBounds.lean, check_occupancy.sh explicitly permits standalone
 Mathlib imports. Generated axiom probes have their own legitimate imports and
 environment-enumeration commands and are checked separately.
 

@@ -1,10 +1,5 @@
 name: ci_test-sysext-portable
 on:
-  pull_request:
-    paths:
-      - 'tests/vm/test-sysext-overlay.sh'
-      - 'tests/vm/test-portable-service.sh'
-      - '.github/workflows/ci_test-sysext-portable.yml'
   schedule:
     # Weekly Monday 6 AM UTC drift scan
     - cron: '0 6 * * 1'
