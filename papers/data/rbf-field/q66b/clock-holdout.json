@@ -1,0 +1,930 @@
+[
+  {
+    "id": "c01a",
+    "cluster": 1,
+    "family": "deictic",
+    "text": "Ines just sent a letter to Loren.",
+    "author": null,
+    "recipient": null,
+    "anchor": "2024-03-01",
+    "expected": [
+      {
+        "actor": "Ines",
+        "recipient": "Loren",
+        "verb": "send",
+        "count": null,
+        "item": "letter",
+        "negative": false,
+        "day": "2024-03-01"
+      }
+    ],
+    "rationale": "Just takes the reference date."
+  },
+  {
+    "id": "c01b",
+    "cluster": 1,
+    "family": "deictic",
+    "text": "Ines just sent a letter to Loren yesterday.",
+    "author": null,
+    "recipient": null,
+    "anchor": "2024-03-01",
+    "expected": [
+      {
+        "actor": "Ines",
+        "recipient": "Loren",
+        "verb": "send",
+        "count": null,
+        "item": "letter",
+        "negative": false,
+        "day": "2024-02-29"
+      }
+    ],
+    "rationale": "Explicit yesterday overrides just."
+  },
+  {
+    "id": "c02a",
+    "cluster": 2,
+    "family": "deictic",
+    "text": "Just yesterday, Rowan sent two parcels to Greta.",
+    "author": null,
+    "recipient": null,
+    "anchor": "2025-01-01",
+    "expected": [
+      {
+        "actor": "Rowan",
+        "recipient": "Greta",
+        "verb": "send",
+        "count": 2,
+        "item": "parcel",
+        "negative": false,
+        "day": "2024-12-31"
+      }
+    ],
+    "rationale": "Just emphasizes yesterday."
+  },
+  {
+    "id": "c02b",
+    "cluster": 2,
+    "family": "deictic",
+    "text": "Just today, Rowan sent two parcels to Greta.",
+    "author": null,
+    "recipient": null,
+    "anchor": "2025-01-01",
+    "expected": [
+      {
+        "actor": "Rowan",
+        "recipient": "Greta",
+        "verb": "send",
+        "count": 2,
+        "item": "parcel",
+        "negative": false,
+        "day": "2025-01-01"
+      }
+    ],
+    "rationale": "Both cues select today."
+  },
+  {
+    "id": "c03a",
+    "cluster": 3,
+    "family": "deictic",
+    "text": "Today Luz sent 3 boxes to Hugo.",
+    "author": null,
+    "recipient": null,
+    "anchor": "2024-03-01",
+    "expected": [
+      {
+        "actor": "Luz",
+        "recipient": "Hugo",
+        "verb": "send",
+        "count": 3,
+        "item": "box",
+        "negative": false,
+        "day": "2024-03-01"
+      }
+    ],
+    "rationale": "Reference day."
+  },
+  {
+    "id": "c03b",
+    "cluster": 3,
+    "family": "deictic",
+    "text": "Yesterday Luz sent 3 boxes to Hugo.",
+    "author": null,
+    "recipient": null,
+    "anchor": "2024-03-01",
+    "expected": [
+      {
+        "actor": "Luz",
+        "recipient": "Hugo",
+        "verb": "send",
+        "count": 3,
+        "item": "box",
+        "negative": false,
+        "day": "2024-02-29"
+      }
+    ],
+    "rationale": "Cross leap day."
+  },
+  {
+    "id": "c04a",
+    "cluster": 4,
+    "family": "deictic",
+    "text": "Felix did not send 4 maps to Irma today.",
+    "author": null,
+    "recipient": null,
+    "anchor": "2025-01-01",
+    "expected": [
+      {
+        "actor": "Felix",
+        "recipient": "Irma",
+        "verb": "send",
+        "count": 4,
+        "item": "map",
+        "negative": true,
+        "day": "2025-01-01"
+      }
+    ],
+    "rationale": "Whole-day denial."
+  },
+  {
+    "id": "c04b",
+    "cluster": 4,
+    "family": "deictic",
+    "text": "Felix did not send 4 maps to Irma yesterday.",
+    "author": null,
+    "recipient": null,
+    "anchor": "2025-01-01",
+    "expected": [
+      {
+        "actor": "Felix",
+        "recipient": "Irma",
+        "verb": "send",
+        "count": 4,
+        "item": "map",
+        "negative": true,
+        "day": "2024-12-31"
+      }
+    ],
+    "rationale": "Previous-day denial."
+  },
+  {
+    "id": "c05a",
+    "cluster": 5,
+    "family": "missing",
+    "text": "Mara sent Owen a report this morning.",
+    "author": null,
+    "recipient": null,
+    "anchor": null,
+    "expected": [
+      {
+        "actor": "Mara",
+        "recipient": "Owen",
+        "verb": "send",
+        "count": null,
+        "item": "report",
+        "negative": false,
+        "day": "unknown"
+      }
+    ],
+    "rationale": "Deictic cue with no clock."
+  },
+  {
+    "id": "c05b",
+    "cluster": 5,
+    "family": "missing",
+    "text": "Mara sent Owen a report.",
+    "author": null,
+    "recipient": null,
+    "anchor": null,
+    "expected": [
+      {
+        "actor": "Mara",
+        "recipient": "Owen",
+        "verb": "send",
+        "count": null,
+        "item": "report",
+        "negative": false,
+        "day": null
+      }
+    ],
+    "rationale": "Unqualified event."
+  },
+  {
+    "id": "c06a",
+    "cluster": 6,
+    "family": "missing",
+    "text": "Leif sent 2 cards to Noor yesterday.",
+    "author": null,
+    "recipient": null,
+    "anchor": null,
+    "expected": [
+      {
+        "actor": "Leif",
+        "recipient": "Noor",
+        "verb": "send",
+        "count": 2,
+        "item": "card",
+        "negative": false,
+        "day": "unknown"
+      }
+    ],
+    "rationale": "Missing date."
+  },
+  {
+    "id": "c06b",
+    "cluster": 6,
+    "family": "missing",
+    "text": "Leif sent 2 cards to Noor on 2024-02-29.",
+    "author": null,
+    "recipient": null,
+    "anchor": null,
+    "expected": [
+      {
+        "actor": "Leif",
+        "recipient": "Noor",
+        "verb": "send",
+        "count": 2,
+        "item": "card",
+        "negative": false,
+        "day": "2024-02-29"
+      }
+    ],
+    "rationale": "Absolute day needs no clock."
+  },
+  {
+    "id": "c07a",
+    "cluster": 7,
+    "family": "missing",
+    "text": "I transmit the notice herewith.",
+    "author": "Tova",
+    "recipient": "Milan",
+    "anchor": null,
+    "expected": [
+      {
+        "actor": "Tova",
+        "recipient": "Milan",
+        "verb": "transmit",
+        "count": null,
+        "item": "notice",
+        "negative": false,
+        "day": "unknown"
+      }
+    ],
+    "rationale": "Herewith without a date."
+  },
+  {
+    "id": "c07b",
+    "cluster": 7,
+    "family": "missing",
+    "text": "I transmit the notice herewith.",
+    "author": "Tova",
+    "recipient": "Milan",
+    "anchor": "2025-01-01",
+    "expected": [
+      {
+        "actor": "Tova",
+        "recipient": "Milan",
+        "verb": "transmit",
+        "count": null,
+        "item": "notice",
+        "negative": false,
+        "day": "2025-01-01"
+      }
+    ],
+    "rationale": "Herewith with a date."
+  },
+  {
+    "id": "c08a",
+    "cluster": 8,
+    "family": "missing",
+    "text": "I just received your photograph.",
+    "author": "Amos",
+    "recipient": "Kit",
+    "anchor": null,
+    "expected": [
+      {
+        "actor": "Kit",
+        "recipient": "Amos",
+        "verb": "receive",
+        "count": null,
+        "item": "photograph",
+        "negative": false,
+        "day": "unknown"
+      }
+    ],
+    "rationale": "Receipt has a cue but no clock."
+  },
+  {
+    "id": "c08b",
+    "cluster": 8,
+    "family": "missing",
+    "text": "I received your photograph.",
+    "author": "Amos",
+    "recipient": "Kit",
+    "anchor": "2025-01-01",
+    "expected": [
+      {
+        "actor": "Kit",
+        "recipient": "Amos",
+        "verb": "receive",
+        "count": null,
+        "item": "photograph",
+        "negative": false,
+        "day": null
+      }
+    ],
+    "rationale": "Heading alone cannot date a receipt."
+  },
+  {
+    "id": "c09a",
+    "cluster": 9,
+    "family": "item",
+    "text": "Cora sent a letter dated 2024-02-29 to Silas.",
+    "author": null,
+    "recipient": null,
+    "anchor": "2024-03-01",
+    "expected": [
+      {
+        "actor": "Cora",
+        "recipient": "Silas",
+        "verb": "send",
+        "count": null,
+        "item": "letter",
+        "negative": false,
+        "day": null
+      }
+    ],
+    "rationale": "Date of letter."
+  },
+  {
+    "id": "c09b",
+    "cluster": 9,
+    "family": "item",
+    "text": "Cora sent a letter to Silas on 2024-02-29.",
+    "author": null,
+    "recipient": null,
+    "anchor": "2024-03-01",
+    "expected": [
+      {
+        "actor": "Cora",
+        "recipient": "Silas",
+        "verb": "send",
+        "count": null,
+        "item": "letter",
+        "negative": false,
+        "day": "2024-02-29"
+      }
+    ],
+    "rationale": "Date of transfer."
+  },
+  {
+    "id": "c10a",
+    "cluster": 10,
+    "family": "item",
+    "text": "I send you the report of December 31, 2024.",
+    "author": "Asha",
+    "recipient": "Hector",
+    "anchor": "2025-01-01",
+    "expected": [
+      {
+        "actor": "Asha",
+        "recipient": "Hector",
+        "verb": "send",
+        "count": null,
+        "item": "report",
+        "negative": false,
+        "day": null
+      }
+    ],
+    "rationale": "Report date."
+  },
+  {
+    "id": "c10b",
+    "cluster": 10,
+    "family": "item",
+    "text": "I send you the report of December 31, 2024 today.",
+    "author": "Asha",
+    "recipient": "Hector",
+    "anchor": "2025-01-01",
+    "expected": [
+      {
+        "actor": "Asha",
+        "recipient": "Hector",
+        "verb": "send",
+        "count": null,
+        "item": "report",
+        "negative": false,
+        "day": "2025-01-01"
+      }
+    ],
+    "rationale": "Today modifies send."
+  },
+  {
+    "id": "c11a",
+    "cluster": 11,
+    "family": "item",
+    "text": "Anya sent Omar the invoice dated 2024-03-01 yesterday.",
+    "author": null,
+    "recipient": null,
+    "anchor": "2024-03-01",
+    "expected": [
+      {
+        "actor": "Anya",
+        "recipient": "Omar",
+        "verb": "send",
+        "count": null,
+        "item": "invoice",
+        "negative": false,
+        "day": "2024-02-29"
+      }
+    ],
+    "rationale": "Yesterday modifies sent."
+  },
+  {
+    "id": "c11b",
+    "cluster": 11,
+    "family": "item",
+    "text": "Anya sent Omar the invoice dated 2024-03-01.",
+    "author": null,
+    "recipient": null,
+    "anchor": "2024-03-01",
+    "expected": [
+      {
+        "actor": "Anya",
+        "recipient": "Omar",
+        "verb": "send",
+        "count": null,
+        "item": "invoice",
+        "negative": false,
+        "day": null
+      }
+    ],
+    "rationale": "Date of invoice."
+  },
+  {
+    "id": "c12a",
+    "cluster": 12,
+    "family": "item",
+    "text": "Herewith I transmit a copy of the letter of 2024-12-31.",
+    "author": "Salim",
+    "recipient": "Mona",
+    "anchor": "2025-01-01",
+    "expected": [
+      {
+        "actor": "Salim",
+        "recipient": "Mona",
+        "verb": "transmit",
+        "count": null,
+        "item": "copy",
+        "negative": false,
+        "day": "2025-01-01"
+      }
+    ],
+    "rationale": "Herewith modifies transmit."
+  },
+  {
+    "id": "c12b",
+    "cluster": 12,
+    "family": "item",
+    "text": "I transmit a copy of the letter of 2024-12-31.",
+    "author": "Salim",
+    "recipient": "Mona",
+    "anchor": "2025-01-01",
+    "expected": [
+      {
+        "actor": "Salim",
+        "recipient": "Mona",
+        "verb": "transmit",
+        "count": null,
+        "item": "copy",
+        "negative": false,
+        "day": null
+      }
+    ],
+    "rationale": "Date of letter."
+  },
+  {
+    "id": "c13a",
+    "cluster": 13,
+    "family": "competing",
+    "text": "Arun sent 5 boxes to Elsa. Today the dock closed.",
+    "author": null,
+    "recipient": null,
+    "anchor": "2024-03-01",
+    "expected": [
+      {
+        "actor": "Arun",
+        "recipient": "Elsa",
+        "verb": "send",
+        "count": 5,
+        "item": "box",
+        "negative": false,
+        "day": null
+      }
+    ],
+    "rationale": "Following sentence has its own time."
+  },
+  {
+    "id": "c13b",
+    "cluster": 13,
+    "family": "competing",
+    "text": "Arun sent 5 boxes to Elsa today. Yesterday the dock closed.",
+    "author": null,
+    "recipient": null,
+    "anchor": "2024-03-01",
+    "expected": [
+      {
+        "actor": "Arun",
+        "recipient": "Elsa",
+        "verb": "send",
+        "count": 5,
+        "item": "box",
+        "negative": false,
+        "day": "2024-03-01"
+      }
+    ],
+    "rationale": "Do not import yesterday."
+  },
+  {
+    "id": "c14a",
+    "cluster": 14,
+    "family": "competing",
+    "text": "Yesterday the ferry docked. Jane sent 3 maps to Ivo.",
+    "author": null,
+    "recipient": null,
+    "anchor": "2025-01-01",
+    "expected": [
+      {
+        "actor": "Jane",
+        "recipient": "Ivo",
+        "verb": "send",
+        "count": 3,
+        "item": "map",
+        "negative": false,
+        "day": null
+      }
+    ],
+    "rationale": "Preceding sentence has its own time."
+  },
+  {
+    "id": "c14b",
+    "cluster": 14,
+    "family": "competing",
+    "text": "Yesterday the ferry docked. Today Jane sent 3 maps to Ivo.",
+    "author": null,
+    "recipient": null,
+    "anchor": "2025-01-01",
+    "expected": [
+      {
+        "actor": "Jane",
+        "recipient": "Ivo",
+        "verb": "send",
+        "count": 3,
+        "item": "map",
+        "negative": false,
+        "day": "2025-01-01"
+      }
+    ],
+    "rationale": "Use the transfer clock."
+  },
+  {
+    "id": "c15a",
+    "cluster": 15,
+    "family": "competing",
+    "text": "The record was updated today, but Dara sent 2 files to Pavel yesterday.",
+    "author": null,
+    "recipient": null,
+    "anchor": "2024-03-01",
+    "expected": [
+      {
+        "actor": "Dara",
+        "recipient": "Pavel",
+        "verb": "send",
+        "count": 2,
+        "item": "file",
+        "negative": false,
+        "day": "2024-02-29"
+      }
+    ],
+    "rationale": "Ignore the logging time."
+  },
+  {
+    "id": "c15b",
+    "cluster": 15,
+    "family": "competing",
+    "text": "The record was updated yesterday, but Dara sent 2 files to Pavel today.",
+    "author": null,
+    "recipient": null,
+    "anchor": "2024-03-01",
+    "expected": [
+      {
+        "actor": "Dara",
+        "recipient": "Pavel",
+        "verb": "send",
+        "count": 2,
+        "item": "file",
+        "negative": false,
+        "day": "2024-03-01"
+      }
+    ],
+    "rationale": "Ignore the logging time."
+  },
+  {
+    "id": "c16a",
+    "cluster": 16,
+    "family": "competing",
+    "text": "Nina sent 4 tickets to Basil yesterday, and the concert opened today.",
+    "author": null,
+    "recipient": null,
+    "anchor": "2025-01-01",
+    "expected": [
+      {
+        "actor": "Nina",
+        "recipient": "Basil",
+        "verb": "send",
+        "count": 4,
+        "item": "ticket",
+        "negative": false,
+        "day": "2024-12-31"
+      }
+    ],
+    "rationale": "Ignore concert time."
+  },
+  {
+    "id": "c16b",
+    "cluster": 16,
+    "family": "competing",
+    "text": "Nina sent 4 tickets to Basil today, and the concert opened yesterday.",
+    "author": null,
+    "recipient": null,
+    "anchor": "2025-01-01",
+    "expected": [
+      {
+        "actor": "Nina",
+        "recipient": "Basil",
+        "verb": "send",
+        "count": 4,
+        "item": "ticket",
+        "negative": false,
+        "day": "2025-01-01"
+      }
+    ],
+    "rationale": "Ignore concert time."
+  },
+  {
+    "id": "c17a",
+    "cluster": 17,
+    "family": "absolute",
+    "text": "On 2024-02-29, Lena sent 2 books to Ned.",
+    "author": null,
+    "recipient": null,
+    "anchor": "2024-03-01",
+    "expected": [
+      {
+        "actor": "Lena",
+        "recipient": "Ned",
+        "verb": "send",
+        "count": 2,
+        "item": "book",
+        "negative": false,
+        "day": "2024-02-29"
+      }
+    ],
+    "rationale": "Explicit leap day."
+  },
+  {
+    "id": "c17b",
+    "cluster": 17,
+    "family": "absolute",
+    "text": "On 2024-02-29, Lena sent 2 books to Ned.",
+    "author": null,
+    "recipient": null,
+    "anchor": "2025-01-01",
+    "expected": [
+      {
+        "actor": "Lena",
+        "recipient": "Ned",
+        "verb": "send",
+        "count": 2,
+        "item": "book",
+        "negative": false,
+        "day": "2024-02-29"
+      }
+    ],
+    "rationale": "A different clock cannot change an absolute day."
+  },
+  {
+    "id": "c18a",
+    "cluster": 18,
+    "family": "absolute",
+    "text": "Ewan sent 6 crates to Pia on 2024-12-31.",
+    "author": null,
+    "recipient": null,
+    "anchor": "2024-03-01",
+    "expected": [
+      {
+        "actor": "Ewan",
+        "recipient": "Pia",
+        "verb": "send",
+        "count": 6,
+        "item": "crate",
+        "negative": false,
+        "day": "2024-12-31"
+      }
+    ],
+    "rationale": "Explicit event date independent of supplied clock."
+  },
+  {
+    "id": "c18b",
+    "cluster": 18,
+    "family": "absolute",
+    "text": "Ewan sent 6 crates to Pia yesterday.",
+    "author": null,
+    "recipient": null,
+    "anchor": "2024-03-01",
+    "expected": [
+      {
+        "actor": "Ewan",
+        "recipient": "Pia",
+        "verb": "send",
+        "count": 6,
+        "item": "crate",
+        "negative": false,
+        "day": "2024-02-29"
+      }
+    ],
+    "rationale": "Relative date must use the supplied clock."
+  },
+  {
+    "id": "c19a",
+    "cluster": 19,
+    "family": "absolute",
+    "text": "On February 29, 2024, Bryn sent 3 packages to Mira.",
+    "author": null,
+    "recipient": null,
+    "anchor": "2025-01-01",
+    "expected": [
+      {
+        "actor": "Bryn",
+        "recipient": "Mira",
+        "verb": "send",
+        "count": 3,
+        "item": "package",
+        "negative": false,
+        "day": "2024-02-29"
+      }
+    ],
+    "rationale": "Printed date."
+  },
+  {
+    "id": "c19b",
+    "cluster": 19,
+    "family": "absolute",
+    "text": "Bryn sent 3 packages to Mira on December 31, 2024.",
+    "author": null,
+    "recipient": null,
+    "anchor": "2025-01-01",
+    "expected": [
+      {
+        "actor": "Bryn",
+        "recipient": "Mira",
+        "verb": "send",
+        "count": 3,
+        "item": "package",
+        "negative": false,
+        "day": "2024-12-31"
+      }
+    ],
+    "rationale": "Printed date at end."
+  },
+  {
+    "id": "c20a",
+    "cluster": 20,
+    "family": "absolute",
+    "text": "Yesterday, 2024-02-29, Tess sent 7 parcels to Jules.",
+    "author": null,
+    "recipient": null,
+    "anchor": "2024-03-01",
+    "expected": [
+      {
+        "actor": "Tess",
+        "recipient": "Jules",
+        "verb": "send",
+        "count": 7,
+        "item": "parcel",
+        "negative": false,
+        "day": "2024-02-29"
+      }
+    ],
+    "rationale": "Two compatible clocks."
+  },
+  {
+    "id": "c20b",
+    "cluster": 20,
+    "family": "absolute",
+    "text": "Today, 2024-03-01, Tess sent 7 parcels to Jules.",
+    "author": null,
+    "recipient": null,
+    "anchor": "2024-03-01",
+    "expected": [
+      {
+        "actor": "Tess",
+        "recipient": "Jules",
+        "verb": "send",
+        "count": 7,
+        "item": "parcel",
+        "negative": false,
+        "day": "2024-03-01"
+      }
+    ],
+    "rationale": "Two compatible clocks."
+  },
+  {
+    "id": "c21a",
+    "cluster": 21,
+    "family": "ambiguous",
+    "text": "Today, 2024-02-29, Maya sent 3 maps to Elio.",
+    "author": null,
+    "recipient": null,
+    "anchor": "2024-03-01",
+    "expected": [],
+    "rationale": "Today contradicts the explicit date."
+  },
+  {
+    "id": "c21b",
+    "cluster": 21,
+    "family": "ambiguous",
+    "text": "Yesterday, 2024-03-01, Maya sent 3 maps to Elio.",
+    "author": null,
+    "recipient": null,
+    "anchor": "2024-03-01",
+    "expected": [],
+    "rationale": "Yesterday contradicts the explicit date."
+  },
+  {
+    "id": "c22a",
+    "cluster": 22,
+    "family": "ambiguous",
+    "text": "Vera sent 4 boxes to Luis either yesterday or today.",
+    "author": null,
+    "recipient": null,
+    "anchor": "2025-01-01",
+    "expected": [],
+    "rationale": "Unresolved choice of event day."
+  },
+  {
+    "id": "c22b",
+    "cluster": 22,
+    "family": "ambiguous",
+    "text": "Vera sent 4 boxes to Luis on either 2024-12-31 or 2025-01-01.",
+    "author": null,
+    "recipient": null,
+    "anchor": "2025-01-01",
+    "expected": [],
+    "rationale": "Unresolved calendar choice."
+  },
+  {
+    "id": "c23a",
+    "cluster": 23,
+    "family": "ambiguous",
+    "text": "Did Rosa send the note to Neil yesterday?",
+    "author": null,
+    "recipient": null,
+    "anchor": "2024-03-01",
+    "expected": [],
+    "rationale": "Question."
+  },
+  {
+    "id": "c23b",
+    "cluster": 23,
+    "family": "ambiguous",
+    "text": "Rosa may have sent the note to Neil today.",
+    "author": null,
+    "recipient": null,
+    "anchor": "2024-03-01",
+    "expected": [],
+    "rationale": "Possibility."
+  },
+  {
+    "id": "c24a",
+    "cluster": 24,
+    "family": "ambiguous",
+    "text": "If Ravi sent 2 cards to Willa yesterday, the list is wrong.",
+    "author": null,
+    "recipient": null,
+    "anchor": "2024-03-01",
+    "expected": [],
+    "rationale": "Conditional premise."
+  },
+  {
+    "id": "c24b",
+    "cluster": 24,
+    "family": "ambiguous",
+    "text": "It is unclear whether Ravi sent 2 cards to Willa today.",
+    "author": null,
+    "recipient": null,
+    "anchor": "2024-03-01",
+    "expected": [],
+    "rationale": "Unconfirmed occurrence."
+  }
+]
