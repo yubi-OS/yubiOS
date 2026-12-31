@@ -89,7 +89,7 @@ class EventCommand(unittest.TestCase):
 
     def test_two_menus_literal_offsets_and_independent_choices(self):
         with patch("ssm_text.cloudflare") as live:
-            result = self.command("--cache", str(self.cache))
+            result = self.command("--q61", "--cache", str(self.cache))
             live.assert_not_called()
         self.assertIs(result["verified"], False)
         self.assertEqual([e["options"] for e in result["events"]], self.options)
@@ -106,7 +106,7 @@ class EventCommand(unittest.TestCase):
             "ssm_text.cloudflare",
             side_effect=lambda strings: [self.bank[s] for s in strings],
         ) as live:
-            self.assertEqual(len(self.command("--cloudflare")["events"]), 2)
+            self.assertEqual(len(self.command("--q61", "--cloudflare")["events"]), 2)
             self.assertEqual(
                 set(self.bank), {s for c in live.call_args_list for s in c.args[0]}
             )
@@ -115,7 +115,9 @@ class EventCommand(unittest.TestCase):
     def test_alternate_boundary_fit_is_opt_in(self):
         modified = "Aria recently sent 2 maps to Hugo"
         self.report.write_text(modified + ".")
-        self.assertEqual(self.command("--cache", str(self.cache))["events"], [])
+        self.assertEqual(
+            self.command("--q61", "--cache", str(self.cache))["events"], []
+        )
         self.bank[carrier(modified, 0, len(modified))] = self.bank[FIRST + "."]
         self.cache.write_text(json.dumps(list(self.bank)))
         np.stack(list(self.bank.values())).tofile(self.cache.with_suffix(".f32"))
@@ -158,8 +160,8 @@ class EventCommand(unittest.TestCase):
     def test_no_silent_fallback(self):
         for flags in ([], ["--cloudflare", "--cache", str(self.cache)]):
             with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
-                ssm.main([*self.args, *flags])
+                ssm.main([*self.args, "--q61", *flags])
         with patch("ssm_text.cloudflare") as live:
             (self.root / "direction.npz").unlink()
-            self.command("--cache", str(self.cache), expected=2)
+            self.command("--q61", "--cache", str(self.cache), expected=2)
             live.assert_not_called()
