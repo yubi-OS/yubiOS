@@ -1,0 +1,687 @@
+{
+  "pg11314-243": [
+    {
+      "span": [
+        99,
+        103
+      ],
+      "actor": "Washington",
+      "recipient": "Congress",
+      "verb": "send",
+      "count": null,
+      "item": "treaty",
+      "negative": false,
+      "day": "1796-03-08",
+      "owner": "Washington",
+      "status": "asserted"
+    }
+  ],
+  "pg11314-189": [
+    {
+      "span": [
+        190,
+        198
+      ],
+      "actor": "Washington",
+      "recipient": "Congress",
+      "verb": "transmit",
+      "count": null,
+      "item": "document",
+      "negative": false,
+      "day": null,
+      "owner": "Washington",
+      "status": "asserted"
+    }
+  ],
+  "pg11314-216": [
+    {
+      "span": [
+        102,
+        105
+      ],
+      "actor": "Washington",
+      "recipient": "Congress",
+      "verb": "lay",
+      "count": null,
+      "item": "letter",
+      "negative": false,
+      "day": null,
+      "owner": "Washington",
+      "status": "asserted"
+    }
+  ],
+  "pg11314-42": [],
+  "pg11314-126": [
+    {
+      "span": [
+        103,
+        108
+      ],
+      "actor": "Washington",
+      "recipient": "Congress",
+      "verb": "place",
+      "count": null,
+      "item": "plan",
+      "negative": false,
+      "day": null,
+      "owner": "Washington",
+      "status": "asserted"
+    }
+  ],
+  "pg10893-39": [
+    {
+      "span": [
+        147,
+        155
+      ],
+      "actor": "Jefferson",
+      "recipient": "House",
+      "verb": "transmit",
+      "count": null,
+      "item": "copy",
+      "negative": false,
+      "day": "1802-12-30",
+      "owner": "Jefferson",
+      "status": "asserted"
+    }
+  ],
+  "pg10893-193": [
+    {
+      "span": [
+        94,
+        97
+      ],
+      "actor": "Jefferson",
+      "recipient": "Congress",
+      "verb": "lay",
+      "count": null,
+      "item": "statement",
+      "negative": false,
+      "day": "1809-02-25",
+      "owner": "Jefferson",
+      "status": "asserted"
+    }
+  ],
+  "pg10893-125": [
+    {
+      "span": [
+        88,
+        96
+      ],
+      "actor": "Jefferson",
+      "recipient": "Congress",
+      "verb": "transmit",
+      "count": null,
+      "item": "copy",
+      "negative": false,
+      "day": null,
+      "owner": "Jefferson",
+      "status": "asserted"
+    }
+  ],
+  "pg10893-74": [
+    {
+      "span": [
+        90,
+        101
+      ],
+      "actor": "Jefferson",
+      "recipient": "Congress",
+      "verb": "communicate",
+      "count": null,
+      "item": "letter",
+      "negative": false,
+      "day": null,
+      "owner": "Jefferson",
+      "status": "asserted"
+    }
+  ],
+  "pg10893-131": [
+    {
+      "span": [
+        89,
+        92
+      ],
+      "actor": "Jefferson",
+      "recipient": "Congress",
+      "verb": "lay",
+      "count": null,
+      "item": "law",
+      "negative": false,
+      "day": null,
+      "owner": "Jefferson",
+      "status": "asserted"
+    }
+  ],
+  "pg10919-163": [
+    {
+      "span": [
+        66,
+        74
+      ],
+      "actor": "Monroe",
+      "recipient": "House",
+      "verb": "transmit",
+      "count": null,
+      "item": "paper",
+      "negative": false,
+      "day": null,
+      "owner": "Monroe",
+      "status": "asserted"
+    }
+  ],
+  "pg10919-119": [
+    {
+      "span": [
+        74,
+        82
+      ],
+      "actor": "Monroe",
+      "recipient": "Congress",
+      "verb": "transmit",
+      "count": null,
+      "item": "report",
+      "negative": false,
+      "day": null,
+      "owner": "Monroe",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        74,
+        82
+      ],
+      "actor": "Monroe",
+      "recipient": "Congress",
+      "verb": "transmit",
+      "count": null,
+      "item": "survey",
+      "negative": false,
+      "day": null,
+      "owner": "Monroe",
+      "status": "asserted"
+    }
+  ],
+  "pg10919-207": [
+    {
+      "span": [
+        41,
+        49
+      ],
+      "actor": "Monroe",
+      "recipient": "Senate",
+      "verb": "transmit",
+      "count": null,
+      "item": "treaty",
+      "negative": false,
+      "day": null,
+      "owner": "Monroe",
+      "status": "asserted"
+    }
+  ],
+  "pg10919-208": [
+    {
+      "span": [
+        113,
+        121
+      ],
+      "actor": "Monroe",
+      "recipient": "Congress",
+      "verb": "transmit",
+      "count": null,
+      "item": "statement",
+      "negative": false,
+      "day": "1823-12-23",
+      "owner": "Monroe",
+      "status": "asserted"
+    }
+  ],
+  "pg10919-221": [
+    {
+      "span": [
+        57,
+        65
+      ],
+      "actor": "Monroe",
+      "recipient": "Senate",
+      "verb": "transmit",
+      "count": null,
+      "item": "report",
+      "negative": false,
+      "day": null,
+      "owner": "Monroe",
+      "status": "asserted"
+    }
+  ],
+  "pg13617-51": [
+    {
+      "span": [
+        99,
+        107
+      ],
+      "actor": "Harrison",
+      "recipient": "Congress",
+      "verb": "transmit",
+      "count": null,
+      "item": "report",
+      "negative": false,
+      "day": "1890-04-18",
+      "owner": "Harrison",
+      "status": "asserted"
+    }
+  ],
+  "pg13617-139": [
+    {
+      "span": [
+        89,
+        97
+      ],
+      "actor": "Harrison",
+      "recipient": "Congress",
+      "verb": "transmit",
+      "count": null,
+      "item": "report",
+      "negative": false,
+      "day": "1891-01-16",
+      "owner": "Harrison",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        89,
+        97
+      ],
+      "actor": "Harrison",
+      "recipient": "Congress",
+      "verb": "transmit",
+      "count": null,
+      "item": "paper",
+      "negative": false,
+      "day": "1891-01-16",
+      "owner": "Harrison",
+      "status": "asserted"
+    }
+  ],
+  "pg13617-234": [
+    {
+      "span": [
+        95,
+        103
+      ],
+      "actor": "Harrison",
+      "recipient": "Congress",
+      "verb": "transmit",
+      "count": null,
+      "item": "communication",
+      "negative": false,
+      "day": "1892-07-21",
+      "owner": "Harrison",
+      "status": "asserted"
+    }
+  ],
+  "pg13617-148": [
+    {
+      "span": [
+        90,
+        98
+      ],
+      "actor": "Harrison",
+      "recipient": "Congress",
+      "verb": "transmit",
+      "count": null,
+      "item": "report",
+      "negative": false,
+      "day": "1891-02-26",
+      "owner": "Harrison",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        90,
+        98
+      ],
+      "actor": "Harrison",
+      "recipient": "Congress",
+      "verb": "transmit",
+      "count": null,
+      "item": "document",
+      "negative": false,
+      "day": "1891-02-26",
+      "owner": "Harrison",
+      "status": "asserted"
+    }
+  ],
+  "pg13617-58": [
+    {
+      "span": [
+        137,
+        143
+      ],
+      "actor": "Harrison",
+      "recipient": "Senate",
+      "verb": "return",
+      "count": null,
+      "item": "bill",
+      "negative": false,
+      "day": "1890-05-17",
+      "owner": "Harrison",
+      "status": "asserted"
+    }
+  ],
+  "pg3199-334": [],
+  "pg3199-297": [],
+  "pg3199-254": [],
+  "pg3199-1102": [],
+  "pg3199-202": [],
+  "pg3199-1304": [],
+  "pg3199-696": [],
+  "pg3199-1200": [
+    {
+      "span": [
+        169,
+        177
+      ],
+      "actor": "Clemens",
+      "recipient": "Clarke",
+      "verb": "transmit",
+      "count": null,
+      "item": "manuscript",
+      "negative": false,
+      "day": "unknown",
+      "owner": "Clemens",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        169,
+        177
+      ],
+      "actor": "Clemens",
+      "recipient": "Clarke",
+      "verb": "transmit",
+      "count": null,
+      "item": "copy",
+      "negative": false,
+      "day": "unknown",
+      "owner": "Clemens",
+      "status": "asserted"
+    }
+  ],
+  "pg3199-690": [],
+  "pg3199-251": [],
+  "pg3199-421": [
+    {
+      "span": [
+        124,
+        132
+      ],
+      "actor": "Clemens",
+      "recipient": "Howells",
+      "verb": "enclose",
+      "count": null,
+      "item": "slip",
+      "negative": false,
+      "day": null,
+      "owner": "Clemens",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        438,
+        442
+      ],
+      "actor": "Howells",
+      "recipient": "Aldrich",
+      "verb": "show",
+      "count": null,
+      "item": "specimen",
+      "negative": false,
+      "day": null,
+      "owner": "Clemens",
+      "status": "request"
+    }
+  ],
+  "pg3199-270": [
+    {
+      "span": [
+        644,
+        648
+      ],
+      "actor": "Bliss",
+      "recipient": "Bennett",
+      "verb": "send",
+      "count": null,
+      "item": "copy",
+      "negative": false,
+      "day": null,
+      "owner": "Clemens",
+      "status": "request"
+    }
+  ],
+  "pg3199-119": [
+    {
+      "span": [
+        746,
+        750
+      ],
+      "actor": "Clemens",
+      "recipient": "Jane Clemens and family",
+      "verb": "send",
+      "count": null,
+      "item": "book",
+      "negative": false,
+      "day": "unknown",
+      "owner": "Clemens",
+      "status": "planned"
+    }
+  ],
+  "pg3199-117": [
+    {
+      "span": [
+        502,
+        506
+      ],
+      "actor": "Clemens",
+      "recipient": "Harte",
+      "verb": "send",
+      "count": null,
+      "item": "copy",
+      "negative": false,
+      "day": "unknown",
+      "owner": "Clemens",
+      "status": "planned"
+    }
+  ],
+  "pg3199-229": [
+    {
+      "span": [
+        187,
+        191
+      ],
+      "actor": "Clemens",
+      "recipient": "Aldrich",
+      "verb": "send",
+      "count": null,
+      "item": "note",
+      "negative": false,
+      "day": "unknown",
+      "owner": "Clemens",
+      "status": "asserted"
+    }
+  ],
+  "pg3199-39": [
+    {
+      "span": [
+        128,
+        136
+      ],
+      "actor": "Orion Clemens",
+      "recipient": "Clemens",
+      "verb": "receive",
+      "count": null,
+      "item": "letter",
+      "negative": false,
+      "day": "1860-09-27",
+      "owner": "Clemens",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        128,
+        136
+      ],
+      "actor": "Mollie",
+      "recipient": "Clemens",
+      "verb": "receive",
+      "count": null,
+      "item": "letter",
+      "negative": false,
+      "day": "1860-09-27",
+      "owner": "Clemens",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        813,
+        821
+      ],
+      "actor": "Clemens",
+      "recipient": "Orion Clemens",
+      "verb": "enclose",
+      "count": 20,
+      "item": "dollars",
+      "negative": false,
+      "day": null,
+      "owner": "Clemens",
+      "status": "asserted"
+    }
+  ],
+  "pg3199-364": [
+    {
+      "span": [
+        141,
+        145
+      ],
+      "actor": "Stoddard",
+      "recipient": "Clemens",
+      "verb": "send",
+      "count": null,
+      "item": "scrapbook",
+      "negative": false,
+      "day": null,
+      "owner": "Clemens",
+      "status": "request"
+    },
+    {
+      "span": [
+        600,
+        607
+      ],
+      "actor": "Twichell",
+      "recipient": "Clemens",
+      "verb": "bring",
+      "count": null,
+      "item": "paper",
+      "negative": false,
+      "day": null,
+      "owner": "Clemens",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        649,
+        653
+      ],
+      "actor": "Clemens",
+      "recipient": "Howells",
+      "verb": "send",
+      "count": null,
+      "item": "article",
+      "negative": false,
+      "day": null,
+      "owner": "Clemens",
+      "status": "asserted"
+    }
+  ],
+  "pg3199-460": [
+    {
+      "span": [
+        162,
+        166
+      ],
+      "actor": "Howells",
+      "recipient": "Clemens",
+      "verb": "send",
+      "count": 2,
+      "item": "chapter",
+      "negative": false,
+      "day": null,
+      "owner": "Clemens",
+      "status": "request"
+    },
+    {
+      "span": [
+        322,
+        326
+      ],
+      "actor": "Clemens",
+      "recipient": "Howells",
+      "verb": "mail",
+      "count": null,
+      "item": "chapter",
+      "negative": false,
+      "day": "1877-06-28",
+      "owner": "Clemens",
+      "status": "planned"
+    },
+    {
+      "span": [
+        409,
+        415
+      ],
+      "actor": "Clemens",
+      "recipient": "Howells",
+      "verb": "mail",
+      "count": null,
+      "item": "chapter",
+      "negative": false,
+      "day": "unknown",
+      "owner": "Clemens",
+      "status": "asserted"
+    }
+  ],
+  "pg3199-1282": [
+    {
+      "span": [
+        371,
+        378
+      ],
+      "actor": "Clemens",
+      "recipient": "Patterson",
+      "verb": "enclose",
+      "count": null,
+      "item": "photograph",
+      "negative": false,
+      "day": null,
+      "owner": "Clemens",
+      "status": "uncertain"
+    }
+  ],
+  "pg3199-367": [
+    {
+      "span": [
+        751,
+        755
+      ],
+      "actor": "Clemens",
+      "recipient": "Howells",
+      "verb": "send",
+      "count": null,
+      "item": "number",
+      "negative": false,
+      "day": "1875-02-10",
+      "owner": "Clemens",
+      "status": "asserted"
+    }
+  ]
+}
