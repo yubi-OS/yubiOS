@@ -65,6 +65,17 @@ fail() { REASONS+=("$1"); }
 
 check_health() {
   local fstype waited=0
+  # A trial must authenticate the booted layer before either blessing path.
+  # The previous deployment has neither this marker nor a receipt for its digest.
+  if [[ -e "${YUBIOS_LAYER_MARKER:-/usr/lib/yubiOS/layered-rpms}" ||
+        ( "$1" =~ ^[a-f0-9]{128}$ && -d "$YUBIOS_STATE_DIR/layers/$1" ) ]]; then
+    "${YUBIOS_UPGRADE_SH:-/usr/bin/yubiOS-upgrade}" verify-layer || fail "rpm-layer-verification"
+  elif [[ -r "$YUBIOS_STATE_DIR/upgrade.state" ]] &&
+       grep -q '^layer_boot_id=' "$YUBIOS_STATE_DIR/upgrade.state" &&
+       grep -Fxq "staged_digest=$1" "$YUBIOS_STATE_DIR/upgrade.state"; then
+    # A deliberate rollback to the unlayered base also has a driver receipt.
+    "${YUBIOS_UPGRADE_SH:-/usr/bin/yubiOS-upgrade}" --verify || fail "rpm-layer-verification"
+  fi
   fstype="$(findmnt -n -o FSTYPE / 2>/dev/null || true)"
   case "$fstype" in
     composefs|overlay|erofs) ;;
@@ -150,13 +161,15 @@ on_unhealthy() {
     exit 1
   fi
   yubiOS_milestone "BOOT_HEALTH_WARN composefs=${booted:-unknown} reason=$reason (steady-state or no rollback entry; skipping reboot)"
+  # Keep systemd-bless-boot blocked even if we have no safe reboot target.
+  [[ "$reason" != *rpm-layer-verification* ]] || exit 1
   exit 0
 }
 
 main() {
   local booted reason
   booted="$(booted_digest)"
-  if check_health; then
+  if check_health "$booted"; then
     on_healthy "$booted"
   fi
   reason="$(IFS=,; printf '%s' "${REASONS[*]}")"

@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       rpm_reseal:
-        description: 'Run only the offline RPM reseal experiment on hosted amd64 and arm64 runners.'
+        description: 'Run only the RPM layer builder and deployment tests on hosted amd64 and arm64 runners.'
         type: boolean
         default: false
       from_image:
@@ -52,12 +52,16 @@ jobs:
       - name: Install local image and RPM tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y podman skopeo rpm gnupg shellcheck
+          sudo apt-get install -y podman skopeo rpm gnupg shellcheck sbsigntool openssl bats jq
+      - name: Exercise the CLI with simulated PIV, ESP and bootc deployments
+        run: |
+          shellcheck tests/ci/rpm-reseal/*.sh usr/lib/yubiOS/uki/rpm-*.sh
+          bats tests/unit/test-rpm-layer.bats
+          bats --filter 'composefs-binding:' tests/unit/test-enroll-backup-and-upgrade.bats
       - name: Layer a signed RPM and verify a newly sealed image
         shell: bash
         run: |
           set -euo pipefail
-          shellcheck tests/ci/rpm-reseal/*.sh
           tests/ci/rpm-reseal/run.sh 2>&1 | tee "$RUNNER_TEMP/reseal.log"
       - name: Record measurements
         if: always()

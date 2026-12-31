@@ -55,6 +55,7 @@ BINDING="${YUBIOS_UKI_BINDING_HELPER:-$(dirname "$(readlink -f "${BASH_SOURCE[0]
 COMPOSEFS_REPO="${YUBIOS_COMPOSEFS_REPO:-/sysroot/composefs}"
 CHECK_ONLY=0
 RESIGN_ENTRIES_ONLY=0
+DRIVERS_ONLY=0
 ARCH="${YUBIOS_ARCH:-$(uname -m)}"
 PROC_CMDLINE="${YUBIOS_PROC_CMDLINE:-/proc/cmdline}"
 KEYDIR="${YUBIOS_SB_KEYDIR:-/var/lib/yubiOS/secureboot}"
@@ -75,8 +76,9 @@ while [ "$#" -gt 0 ]; do
     --oci-dir) OCI_DIR="${2:-/var/lib/yubiOS/oci}"; shift 2 ;;
     --check) CHECK_ONLY=1; shift ;;
     --resign-entries) RESIGN_ENTRIES_ONLY=1; shift ;;
+    --drivers-only) DRIVERS_ONLY=1; shift ;;
     -h|--help)
-      echo "usage: uki-sync-and-sign.sh [--reason R] [--kver KVER] [--kernel-image PATH] [--from-signed-esp] [--esp DIR] [--keydir DIR] [--oci-dir DIR] [--check] [--resign-entries]"
+      echo "usage: uki-sync-and-sign.sh [--reason R] [--kver KVER] [--kernel-image PATH] [--from-signed-esp] [--esp DIR] [--keydir DIR] [--oci-dir DIR] [--check] [--resign-entries|--drivers-only]"
       exit 0
       ;;
     *)
@@ -771,8 +773,10 @@ main() {
     check_or_resign_entry_ukis check || rc=$?
     exit "$rc"
   fi
-  if [ "$RESIGN_ENTRIES_ONLY" = 1 ]; then
-    check_or_resign_entry_ukis resign || exit 1
+  if [[ "$RESIGN_ENTRIES_ONLY" = 1 || "$DRIVERS_ONLY" = 1 ]]; then
+    # The RPM path has already verified the exact signed UKI from the OCI.
+    # Do not re-sign a different live or staged entry during its driver sync.
+    if [[ "$DRIVERS_ONLY" != 1 ]]; then check_or_resign_entry_ukis resign || exit 1; fi
     sync_sdboot_drivers_to_esp || driver_rc=11
     sync -f "$ESP" 2>/dev/null || sync
     exit "$driver_rc"

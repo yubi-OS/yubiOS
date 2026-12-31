@@ -10,7 +10,7 @@ import struct
 import sys
 
 
-def cmdline_digest(line):
+def cmdline_digests(line):
     # Main UKIs put V1 first, followed by a distinct bare compatibility
     # digest. bootc tries them in order. Reject a reversed or ambiguous pair.
     values = {}
@@ -36,10 +36,10 @@ def cmdline_digest(line):
         raise ValueError("missing composefs digest")
     if "v1" in values and next(iter(values)) != "v1":
         raise ValueError("unexpected composefs digest order")
-    return next(iter(values.values()))
+    return values
 
 
-def uki_digest(path):
+def uki_digests(path):
     # Read VirtualSize bytes, never the raw alignment padding or strings in
     # another section. The main images use a single profile on x64 and AA64.
     with open(path, "rb") as stream:
@@ -79,7 +79,7 @@ def uki_digest(path):
         data = read(offset, length).rstrip(b"\0")
         if b"\0" in data:
             raise ValueError("ambiguous .cmdline")
-        return cmdline_digest(data.decode())
+        return cmdline_digests(data.decode())
 
 
 def measured_digest(image):
@@ -95,12 +95,17 @@ def measured_digest(image):
 
 def main(args):
     if len(args) == 2 and args[0] == "cmdline":
-        print(cmdline_digest(Path(args[1]).read_text()))
+        print(next(iter(cmdline_digests(Path(args[1]).read_text()).values())))
+        return
+    if len(args) == 4 and args[0] == "pair":
+        _, v1, v2, uki = args
+        if v1 == v2 or uki_digests(uki) != {"v1": v1, "v2": v2}:
+            raise ValueError(f"{uki} .cmdline does not bind the expected V1/V2 pair")
         return
     expected, uki, *repo = args
     if not re.fullmatch(r"[0-9a-f]{128}", expected) or len(repo) > 1:
         raise ValueError("expected one full composefs SHA-512 digest")
-    if uki_digest(uki) != expected:
+    if next(iter(uki_digests(uki).values())) != expected:
         raise ValueError(f"{uki} .cmdline does not bind {expected}")
     if repo and measured_digest(Path(repo[0]) / "images" / expected) != expected:
         raise ValueError(f"fs-verity measurement differs from {expected}")
