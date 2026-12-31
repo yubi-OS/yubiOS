@@ -1,6 +1,6 @@
 # RBF field study: the five-paper data flow on live embeddings
 
-The Small Semantic Model (SSM) studies now run through **Q65e**. Follow the [data flow](DATAFLOW.md), [mathematics](MATH.md) and [question index](QUESTION-AUDIT.md). The [Q65e replay](q65e/README.md) checks the published arithmetic and fingerprints. Regenerating individual predictions requires the private inputs.
+The Small Semantic Model (SSM) studies now run through **Q65e**. Follow the [data flow](DATAFLOW.md), [mathematics](MATH.md) and [question index](QUESTION-AUDIT.md). The [Q65e replay](q65e/README.md) includes the inputs for regenerating individual predictions and repeating the day-removal study.
 
 [Semantic reconstruction revision](reconstruction/REPORT.md) covers the corrected graders, ordered training, Q39E comparison and evidence-only reader.
 

@@ -1,6 +1,6 @@
 # rbf-field
 
-The Small Semantic Model (SSM) studies now run through **Q65e**. Follow the [data flow](../../papers/data/rbf-field/DATAFLOW.md), [mathematics](../../papers/data/rbf-field/MATH.md) and [question index](../../papers/data/rbf-field/QUESTION-AUDIT.md). The [Q65e replay](../../papers/data/rbf-field/q65e/README.md) checks the published arithmetic and fingerprints. Regenerating individual predictions requires the private inputs.
+The Small Semantic Model (SSM) studies now run through **Q65e**. Follow the [data flow](../../papers/data/rbf-field/DATAFLOW.md), [mathematics](../../papers/data/rbf-field/MATH.md) and [question index](../../papers/data/rbf-field/QUESTION-AUDIT.md). The [Q65e replay](../../papers/data/rbf-field/q65e/README.md) includes the inputs for regenerating individual predictions and repeating the day-removal study.
 
 [Semantic reconstruction revision](RECONSTRUCTION.md) covers the corrected graders, ordered training, Q39E comparison and evidence-only reader.
 
