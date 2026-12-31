@@ -5,6 +5,8 @@ Covers: OMN-213 (self-service media), OMN-221 (Beta quick start), OMN-210 (backu
 
 This guide takes an operator from a downloaded release to an owner-enrolled yubiOS device. It needs no self-hosted runner, no repository secret and no CI key. The media carry no Secure Boot keys, so the first boot enrolls your own U2F/HSM as the platform owner (`owner-setup-mode`, [ADR-036](ADR.md)).
 
+**Flashing an x86_64 image on ARM64 rock1?** Follow the [Technical Preview procedure](TECHNICAL_PREVIEW.md#x86_64-uefi-from-rock1) instead of sections 2 and 3, then return to [first boot](#5-first-boot-and-enrollment). The operator confirmed first boot and a Secure Boot reboot with owner-held keys after [flash #110](https://github.com/yubi-OS/yubiOS/actions/runs/52879138959/job/163703288968). That development flash used CI staging. The signed USB release path below still needs [independent installation evidence](BETA.md#gate-status).
+
 ## 1. What you need
 
 - A supported board or PC from the hardware matrix in section 9.
@@ -15,22 +17,29 @@ This guide takes an operator from a downloaded release to an owner-enrolled yubi
 
 ## 2. Download and verify
 
-Each release carries, per board, `yubios-<board>.img.zst`, `yubios-<board>.MANIFEST.txt`, a Sigstore bundle `yubios-<board>.img.zst.sigstore.json`, plus `SHA256SUMS` and `SHA256SUMS.sigstore.json`. Files above 2 GiB arrive as `yubios-<board>.img.zst.part00`, `.part01` and so on; join them first:
+For signed release media, download the files for your target. The release layout uses `yubios-<board>.img.zst`, `yubios-<board>.MANIFEST.txt`, a Sigstore bundle `yubios-<board>.img.zst.sigstore.json`, plus `SHA256SUMS` and `SHA256SUMS.sigstore.json`. The commands below use the x86_64 USB image. For ARM64, substitute the board name from [the hardware table](#9-supported-hardware-for-beta1). Run the commands in one shell. Join split files only when the download includes parts.
 
 ```sh
-cat yubios-<board>.img.zst.part* > yubios-<board>.img.zst
+board=x86_64-uefi
+image="yubios-${board}.img.zst"
+if [ -f "$image.part00" ]; then
+  cat "$image".part[0-9][0-9] > "$image"
+fi
 ```
 
 Check the checksums, then check that GitHub Actions in `yubi-OS/yubiOS` signed both the checksum file and the image. The signatures are keyless (GitHub OIDC and Fulcio), so you pin the workflow identity instead of a key file:
 
 ```sh
-sha256sum --check --ignore-missing SHA256SUMS
-for f in SHA256SUMS yubios-<board>.img.zst; do
-  cosign verify-blob --bundle "$f.sigstore.json" \
-    --certificate-identity-regexp '^https://github\.com/yubi-OS/yubiOS/\.github/workflows/ci_mkosi-installer\.yml@refs/(heads|tags)/.+$' \
-    --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-    "$f"
-done
+(
+  set -eu
+  sha256sum --check --ignore-missing SHA256SUMS
+  for f in SHA256SUMS "${image:?Select the image first}"; do
+    cosign verify-blob --bundle "$f.sigstore.json" \
+      --certificate-identity-regexp '^https://github\.com/yubi-OS/yubiOS/\.github/workflows/ci_mkosi-installer\.yml@refs/(heads|tags)/.+$' \
+      --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+      "$f"
+  done
+)
 ```
 
 Stop if either command fails. `cosign/yubios-omni157.key` sits in the repository with an empty password, so a signature made with that key proves nothing about who made it ([THREAT_MODEL.md](THREAT_MODEL.md)). Only the keyless identity check above counts.
@@ -39,11 +48,14 @@ Stop if either command fails. `cosign/yubios-omni157.key` sits in the repository
 
 ## 3. Write the media
 
-Find the target device with `lsblk` and double-check it: the next command overwrites the whole device.
+On Linux, run `lsblk -o NAME,SIZE,TRAN,RM,MODEL,MOUNTPOINTS`. Set `device` to the verified whole-disk path for the unmounted removable media. The write erases that disk.
 
-```sh
-lsblk -o NAME,SIZE,TRAN,RM,MODEL
-zstd -dc yubios-<board>.img.zst | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
+```bash
+(
+  set -euo pipefail
+  : "${image:?Select and verify the image first}" "${device:?Set device to the verified removable disk}"
+  zstd -dc "$image" | sudo dd of="$device" bs=4M conv=fsync status=progress
+)
 ```
 
 On macOS use `/dev/rdiskN` after `diskutil unmountDisk`. On Windows, a raw writer that accepts `.zst` input works; otherwise decompress with `zstd -d` first.
@@ -52,7 +64,7 @@ On macOS use `/dev/rdiskN` after `diskutil unmountDisk`. On Windows, a raw write
 
 - **Radxa ROCK 5B (`rk3588`):** clear or disable the SPI flash boot entry so the SD card's sector-64 U-Boot runs. Release media exist only when a release was built with `publish_rk3588_tpl=true`, because the loader embeds the Rockchip DDR/TPL blob ([ADR-036](ADR.md)).
 - **Pine64 RockPro64 v2.1 (`rk3399`):** the SD card boots ahead of the eMMC only when the eMMC is empty or its boot switch is off.
-- **x86_64 UEFI PC:** enter firmware setup, delete the Secure Boot keys so the firmware is in Setup Mode, enable USB boot and boot the stick. The stick boots `EFI/BOOT/BOOTX64.EFI`.
+- **x86_64 UEFI PC:** back up existing firmware keys and recovery material first. Follow the vendor instructions to enter UEFI Setup Mode (`SetupMode=1`) and select the USB stick’s `EFI/BOOT/BOOTX64.EFI`. Changing Secure Boot keys can affect other installed systems.
 
 ## 5. First boot and enrollment
 

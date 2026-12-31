@@ -52,7 +52,7 @@ A/B sysupdate, systemd-homed per-user encryption, and UKI + dm-verity trust chai
 
 ```text
 U2F/HSM 5
-- PIV slot 9c via CCID: Secure Boot / UKI signing with systemd-sbsign + PKCS#11
+- PIV slot 9a via CCID: Secure Boot / UKI signing with systemd-sbsign + PKCS#11
 - FIDO2 hmac-secret via hidraw: LUKS2 root and systemd-homed unlock
 - FIDO2 ed25519-sk via hidraw: SSH resident keys
 - FIDO2 U2F via hidraw: sudo/login with pam-u2f
@@ -71,7 +71,11 @@ Secure Boot signing uses PIV/CCID, not hidraw. Full rationale: [ADR-002](docs/AD
 
 **[Beta Operator Quick Start (`v0.9.0-beta.1`)](TECHNICAL_PREVIEW.md)** · **[Install Guide (`docs/INSTALL.md`)](docs/INSTALL.md)** · **[Beta Promotion Contract (`docs/BETA.md`)](docs/BETA.md)** · **[Operational Playbook](PLAYBOOK.md)** · **[Live Hardware Asciicast Demo](https://asciinema.org/a/Dkrz2ygBlVlRFF8W)**
 
-Self-service install: download the signed per-board media and follow [`docs/INSTALL.md`](docs/INSTALL.md). The Beta gates, hardware tiers and current proof status live in [`docs/BETA.md`](docs/BETA.md).
+**x86_64 hardware update · December 30, 2026 (PT)**
+
+The operator confirmed that the x86_64 image passed first boot and rebooted with Secure Boot enforcing owner-held keys. The [rock1 flash](#x86_64-uefi-from-rock1) used the development image. [Beta](docs/BETA.md#gate-status) still requires a recorded production run.
+
+For signed self-service media, follow [the install guide](docs/INSTALL.md) when the release assets are available.
 
 </div>
 
@@ -89,9 +93,64 @@ or research note as evergreen.
 
 > **Warning:** yubiOS is groundwork / work in progress. The install flows below can destroy data on the target disk. Test on disposable hardware or a VM, back up recovery material first, and use the current [TODO.md](docs/TODO.md), [BLOCKERS.md](docs/BLOCKERS.md), and [PR.md](docs/PR.md) before treating any image as safe for broader use.
 
-Prepare and mount the target filesystems first, for example with `systemd-repart` or another installer that creates the yubiOS DPS layout. Mount the target root at `/mnt` and its boot filesystem at `/mnt/boot`, then install the image with `bootc install to-filesystem`:
+## Flash from the OCI image
 
-## Build from source with Bake, then install to-filesystem
+Use the [flash workflow](.github/workflows/ci_flash-device-e2e.yml) and its
+[guarded installer](scripts/flash-device-e2e.sh). It prepares a 512 MiB FAT32
+EFI System Partition (p1) and a 16 GiB ext4 root with fs-verity enabled (p2).
+It mounts p2 at `/mnt/yubios-sd-target` and p1 at `/mnt/yubios-sd-target/boot`.
+Rootful Podman binds that tree at `/target` and shares `/var/lib/containers`.
+
+The commands below show the **arguments inside the installer containers**,
+with values from the December 30 flashes. They depend on the flasher's
+mounts, image store and safety checks. The digests identify those runs only.
+
+### x86_64 UEFI from rock1
+
+Follow the [x86_64 flash and first-boot steps](TECHNICAL_PREVIEW.md#x86_64-uefi-from-rock1).
+[Dev build #272](https://github.com/yubi-OS/yubiOS/actions/runs/52871707503/job/163678521833) at `04195c08acb8` produced the AMD64 image
+used by [flash #110](https://github.com/yubi-OS/yubiOS/actions/runs/52879138959/job/163703288968) at `1b1be364cb19`. The runner selected
+`docker.io/0mniteck/yubios:dev`. With `sign_with_u2f_hsm=false`, it staged
+CI-signed files for first boot. `SIGNKEY=production` selected the cached
+touch policy. Owner enrollment happens on the PC. The `:dev` image enables root
+autologin and includes test tooling. Use it only on isolated test hardware.
+
+The [x86_64 installer](https://github.com/yubi-OS/yubiOS/blob/1b1be364cb193708ff699e499d18ba3e0098f944/scripts/flash-device-e2e.sh#L970-L992) runs native `bootc` 1.17.1
+on ARM64 with `podman run --rm --pull=never --arch arm64` and the
+[cached installer](docs/CI_MAP.md#hardware-flash-lane-flash-group) from
+[PINNED.md](https://github.com/yubi-OS/yubiOS/blob/1b1be364cb193708ff699e499d18ba3e0098f944/PINNED.md#container-images). Its
+`bootctl install` wrapper adds `--all-architectures --install-source=image --variables=no`.
+The AMD64 image supplies the OS, `EFI/BOOT/BOOTX64.EFI`, UKI and certificates.
+The script skips Rockchip firmware.
+
+```sh
+exec taskset -c 0 bootc install to-filesystem \
+  --source-imgref="containers-storage:docker.io/0mniteck/yubios@sha256:be305ef318314a5589c9a0009a7c1b0d160c4e6d008287cc9779874733038ae8" \
+  --target-imgref="docker.io/0mniteck/yubios:dev" \
+  --composefs-backend --disable-selinux --bootloader=systemd \
+  --generic-image --root-mount-spec="" --skip-finalize /target
+```
+
+### ROCK 5B from rock1
+
+[Flash #111](https://github.com/yubi-OS/yubiOS/actions/runs/52890091959/job/163739749695) used the [native ARM64 path](https://github.com/yubi-OS/yubiOS/blob/1b1be364cb193708ff699e499d18ba3e0098f944/scripts/flash-device-e2e.sh#L993-L1013).
+Podman ran the installer in the resolved ARM64 image itself. This path
+installs `BOOTAA64.EFI` and writes the board's Rockchip loader.
+
+```sh
+taskset -c 0 bootc install to-filesystem \
+  --source-imgref="containers-storage:docker.io/0mniteck/yubios@sha256:6570ef248581ae3056ecad9db2603b3723eefaeb79a8af4d0e389cfae3708d34" \
+  --target-imgref="docker.io/0mniteck/yubios:dev" \
+  --composefs-backend --disable-selinux --bootloader=systemd \
+  --root-mount-spec="" --skip-finalize /target
+```
+
+In both runs `--source-imgref` selected the exact platform image in local
+storage. `--target-imgref` set the channel for future upgrades. Use the
+[attended upgrade procedure](docs/INSTALL.md#7-day-2-upgrades-and-usr-changes)
+on the enrolled machine.
+
+## Build from source with Bake
 
 The supported local build host is Ubuntu 26.04. Install the distro Docker
 engine, enable it, and grant your user access to its socket:
@@ -173,45 +232,9 @@ packaging the built source-derived pieces and `RK-TPL-REQUIRED.txt`; do not
 flash that incomplete ROCK 5B tag. The TPL is copied into the disposable build
 container and removed with its temporary output directory.
 
-With the target filesystems already mounted at `/mnt` and `/mnt/boot`, install
-the locally built production image:
-
-```sh
-docker run --rm --privileged --pid=host --ipc=host \
-  --security-opt label=type:unconfined_t \
-  -v /dev:/dev \
-  -v /var/lib/containers:/var/lib/containers \
-  -v /:/run/host \
-  yubios:local bootc install to-filesystem \
-    --bootloader=systemd \
-    --root-mount-spec="" \
-    --composefs-backend \
-    --skip-finalize \
-    /run/host/mnt/
-```
-
-## Fetch/install from the OCI image, 1 step
-
-```sh
-IMAGE=docker.io/0mniteck/yubios:latest
-docker pull "$IMAGE" && \
-docker run --rm --privileged --pid=host --ipc=host \
-  --security-opt label=type:unconfined_t \
-  -v /var/lib/containers:/var/lib/containers \
-  -v /dev:/dev \
-  -v /:/run/host \
-  "$IMAGE" \
-  bootc install to-filesystem \
-    --source-imgref="registry:${IMAGE}" \
-    --bootloader=systemd \
-    --root-mount-spec="" \
-    --composefs-backend \
-    --skip-finalize \
-    /run/host/mnt/
-
-bootc switch 0mniteck/yubios:latest
-bootc upgrade
-```
+Local Bake tags live in the host Docker daemon. The [flash workflow](.github/workflows/ci_flash-device-e2e.yml)
+resolves a published OCI image into the runner's Podman store. A local build
+alone does not populate that store.
 
 Every approved base image and GitHub Action SHA lives in [PINNED.md](PINNED.md). That file is the single source of truth for pins.
 
@@ -228,12 +251,17 @@ Every approved base image and GitHub Action SHA lives in [PINNED.md](PINNED.md).
 
 On first boot `yubiOS-enroll.service` runs on tty1 and walks through:
 
-1. Secure Boot signing through PIV slot 9c.
-2. Disk encryption through FIDO2 hmac-secret.
-3. SSH resident key generation through `ed25519-sk`.
-4. sudo/login registration through pam-u2f.
+1. Secure Boot enrollment and EFI signing through PIV slot `9a`.
+2. LUKS2 disk encryption through FIDO2 hmac-secret.
+3. A FIDO2-bound encrypted home with `systemd-homed`.
+4. SSH resident key generation through `ed25519-sk`.
+5. Login and sudo registration through `pam_u2f`.
 
-Each step is skippable and independently re-runnable. See [ONBOARDING.md](docs/ONBOARDING.md) and the full operational lifecycle guide in **[PLAYBOOK.md](docs/PLAYBOOK.md)** (final RK3588 Technical Preview asciicast — Radxa ROCK 5B, `fvf37`, 256 GB SD full attended 5-step enrollment + enforcing UEFI Secure Boot + signed `/etc/ima/ima-policy` via `yubios-ima-mokvar-aa64.efi` + instant FIDO2 `systemd-homed` / GDM login: **[https://asciinema.org/a/Dkrz2ygBlVlRFF8W](https://asciinema.org/a/Dkrz2ygBlVlRFF8W)**; Path 1 `PK_null.auth` enrollment & Secure Boot reboot asciicast: [https://asciinema.org/a/aOcdiuog37NJ9vyv](https://asciinema.org/a/aOcdiuog37NJ9vyv), raw log: [`refs/logs/fvf23_yubiOS_enroll_rk3588.new`](refs/logs/fvf23_yubiOS_enroll_rk3588.new); prior captures: [https://asciinema.org/a/y9sHQPQTIbTWNIyr](https://asciinema.org/a/y9sHQPQTIbTWNIyr), [`refs/logs/fvf13-224bf224.new`](refs/logs/fvf13-224bf224.new)).
+For the owner-key path, finish all five steps and wait for `SB_RESIGN_OK` and
+`ENROLL_COMPLETE` before rebooting. On x86_64, [verify the new boot](docs/INSTALL.md#5-first-boot-and-enrollment)
+before enrolling a backup key.
+
+See [ONBOARDING.md](docs/ONBOARDING.md) and the full operational lifecycle guide in **[PLAYBOOK.md](docs/PLAYBOOK.md)** (final RK3588 Technical Preview asciicast — Radxa ROCK 5B, `fvf37`, 256 GB SD full attended 5-step enrollment + enforcing UEFI Secure Boot + signed `/etc/ima/ima-policy` via `yubios-ima-mokvar-aa64.efi` + instant FIDO2 `systemd-homed` / GDM login: **[https://asciinema.org/a/Dkrz2ygBlVlRFF8W](https://asciinema.org/a/Dkrz2ygBlVlRFF8W)**; Path 1 `PK_null.auth` enrollment & Secure Boot reboot asciicast: [https://asciinema.org/a/aOcdiuog37NJ9vyv](https://asciinema.org/a/aOcdiuog37NJ9vyv), raw log: [`refs/logs/fvf23_yubiOS_enroll_rk3588.new`](refs/logs/fvf23_yubiOS_enroll_rk3588.new); prior captures: [https://asciinema.org/a/y9sHQPQTIbTWNIyr](https://asciinema.org/a/y9sHQPQTIbTWNIyr), [`refs/logs/fvf13-224bf224.new`](refs/logs/fvf13-224bf224.new)).
 
 ## Repo layout
 
@@ -277,21 +305,21 @@ yubiOS/
 | systemd | 261 for current measured-boot gates and v261 research targets |
 | OpenSSH | 8.2 for FIDO2 key types |
 | pam-u2f | 1.3.1 for CVE-2025-23013 fix |
-| Platform | arm64/aarch64 primary; x86-64 secondary but fully supported |
+| Platform | [Primary Beta targets](docs/BETA.md#supported-hardware-tiers-for-beta1) include ROCK 5B, RockPro64 and x86_64 UEFI in Setup Mode |
 
 ```mermaid
 graph TD
     BASE["quay.io/fedora/fedora-bootc:45\n@sha256 (pinned base — ADR-015)\ndigest in PINNED.md"]
     CF["Containerfile + yubiOS-bake.hcl\nrootless docker buildx bake\nyubiOS.rego strict policy"]
-    MKOSI["mkosi --profile yubios\nUKI + dm-verity, signed via\nU2F/HSM PIV slot 9c (PKCS#11)"]
+    MKOSI["mkosi --profile yubios\nUKI + dm-verity, signed via\nU2F/HSM PIV slot 9a (PKCS#11)"]
     OCI["multi-arch OCI image\nlinux/amd64 + linux/arm64"]
-    CI["yubiOS-ci.yml . merge-manifest\nSLSA provenance + SBOM attested"]
-    REG["docker.io/0mniteck/yubios:latest\n+ immutable :&lt;commit-sha&gt; per build"]
-    INSTALL["bootc install to-filesystem\n(externally prepared /mnt)"]
-    UPGRADE["bootc switch + upgrade\nday-2 atomic update"]
+    CI["yubiOS-ci.yml or ci_dev_image.yml\nmerge manifest and verify attestations"]
+    REG["docker.io/0mniteck/yubios\n:latest or :dev + commit tags"]
+    INSTALL["bootc install to-filesystem\nPodman storage → /target"]
+    UPGRADE["yubiOS-upgrade\nattended re-sign and reboot"]
     BCVK["bcvk\nephemeral VM / native-to-disk\n(test loop, USB U2F/HSM passthrough)"]
     ENROLL["first boot\nyubiOS-enroll.service\nU2F/HSM tap"]
-    PIV["PIV slot 9c (CCID)\nSecure Boot signing\n(systemd-sbsign / PKCS#11)"]
+    PIV["PIV slot 9a (CCID)\nSecure Boot signing\n(systemd-sbsign / PKCS#11)"]
     FIDO["FIDO2 (hidraw)\nLUKS2 disk unlock\nSSH ed25519-sk, pam-u2f"]
     HOMED["systemd-homed\nLUKS2 /home\nSLOT 0 FIDO2 unlock\nSLOT 1 recovery key"]
 

@@ -22,16 +22,16 @@ This guide replaces the Technical Preview (`v0.8.96`) quick start. It targets th
 
 ## Overview
 
-**yubiOS** is an immutable, [bootc](https://github.com/bootc-dev/bootc)-delivered Linux operating system where a physical **U2F/HSM 5** replaces OEM and vendor trust anchors at every boundary:
+**yubiOS** is an immutable, [bootc](https://github.com/bootc-dev/bootc)-delivered Linux operating system that uses the owner's **U2F/HSM 5** for signing, unlock and login. On x86_64 the PC's UEFI firmware still controls Secure Boot enforcement. The TF-A, OP-TEE and U-Boot details below apply to Rockchip boards.
 
 | Trust Boundary | Mechanism | Hardware Anchor |
 |---|---|---|
-| **1. UEFI Secure Boot & Type2 UKI** | `systemd-boot` + Type2 UKI (`.linux` + `.initrd` + `.cmdline` + `.splash`) verified by OP-TEE `StandaloneMM` | **U2F/HSM PIV Slot `9a`** (`RSA-2048`, `systemd-sbsign` + `PKCS#11`) |
+| **1. UEFI Secure Boot & Type2 UKI** | `systemd-boot` + Type2 UKI (`.linux` + `.initrd` + `.cmdline` + `.splash`) verified against the owner’s `db` | **U2F/HSM PIV Slot `9a`** (`RSA-2048`, `systemd-sbsign` + `PKCS#11`) |
 | **2. Root Integrity (`/` & `/usr`)** | Read-only `composefs` (`verity=require`) + 3-way A/B `/usr` OverlayFS on LVM (`usr_a`, `usr_b`) | **Composefs SHA-512 Digest** embedded in signed UKI `.cmdline` |
 | **3. Disk Encryption (`crypt`)** | LUKS2 partition (`p3`) + LVM VG `lvm` (`usr_a`, `usr_b`, `yubios-root`) | **U2F/HSM FIDO2 `hmac-secret`** (`systemd-cryptenroll`, PIN + touch) |
 | **4. User Home Directory** | Per-user LUKS2 + BTRFS volume (`/var/home/<user>.home`) | **U2F/HSM FIDO2** (`systemd-homed` + `pam_systemd_home.so`) |
 | **5. SSH & Local Privilege (`sudo`)** | Discoverable `ed25519-sk` resident SSH key + `pam_u2f.so` | **U2F/HSM FIDO2 / U2F** (`verify-required`, physical touch per action) |
-| **6. Measured Boot & Runtime Integrity** | TF-A `BL31` + OP-TEE `4.11` `fTPM` (PCRs `0..7`, `11`) + Linux IMA SHA-256 (`ima_policy=tcb`) | **OP-TEE `fTPM` (`/dev/tpmrm0`)** + **U2F/HSM Attestation** |
+| **6. Measured Boot & Runtime Integrity** | Rockchip TF-A `BL31` + OP-TEE `4.11` `fTPM` (PCRs `0..7`, `11`) + Linux IMA SHA-256 (`ima_policy=tcb`) | **OP-TEE `fTPM` (`/dev/tpmrm0`)** + **U2F/HSM Attestation** |
 
 ---
 
@@ -41,7 +41,8 @@ Pick the path that matches what you have:
 
 | You have | Path | Guide |
 |---|---|---|
-| A supported board or PC and a U2F/HSM | Download the keyless-signed per-board media, verify, write, enroll | [`docs/INSTALL.md`](INSTALL.md) sections 1 to 7 |
+| An x86_64 UEFI PC, an owner key and the ARM64 rock1 runner | Flash the AMD64 development image and verify Secure Boot on the PC | [x86_64 from rock1](#x86_64-uefi-from-rock1) |
+| A supported board or PC and a U2F/HSM | Once signed release media are available, download, verify, write and enroll | [`docs/INSTALL.md`](INSTALL.md) sections 1 to 7 |
 | A Linux host and no wish to trust release media | Build the same media from the digest-pinned `:latest` image with `scripts/build-board-sd-image.sh` | [`docs/INSTALL.md`](INSTALL.md) section 8 |
 | A fork and a self-hosted flashing runner | Fork, build or pull, flash with `ci_flash-device-e2e.yml` | Steps 1 to 5 below |
 
@@ -57,13 +58,13 @@ Operator checklist for the self-service path:
 
 ## Supported Hardware Tiers (Beta.1)
 
-[`docs/BETA.md`](BETA.md) holds the authoritative tiers. Production `:latest` proof as of 2026-12-16:
+[`docs/BETA.md`](BETA.md) holds the authoritative tiers. Hardware results through December 30, 2026 (PT)
 
 | Tier | Target | Beta.1 status |
 |---|---|---|
 | Primary | Radxa ROCK 5B (`rk3588`) | `:latest` 5/5 enrollment, owner Secure Boot, FIDO2 LUKS2 and homed login proven (`fvf50`, flash run `49525329171`). An eMMC module is fitted but fails voltage select on `fe2e0000` (`-110`, likely an unseated connection), so RPMB reported `no-emmc`; anti-rollback moves to RK3588 OTP (ADR-038). Release media need `publish_rk3588_tpl=true`. |
 | Primary | Pine64 RockPro64 v2.1 (`rk3399`) | Same flow proven on `:latest` (`fvf51`, flash run `49491990588`). Zero HUK in OP-TEE, so RPMB key programming is refused and Secure Boot variables come from the ESP. |
-| Primary | x86_64 UEFI in Setup Mode | Setup Mode flash and enroll path shipped; the `:latest` hardware log is still pending (OMN-209, OMN-216). |
+| Primary | x86_64 UEFI in Setup Mode | Operator confirmed first boot and a reboot with owner-held Secure Boot keys on [`:dev`](#x86_64-uefi-from-rock1). The production log remains open (OMN-209, OMN-216). |
 | Experimental | Pine64 PineTab2 (`rk3566`) | Build the media yourself; blob-free TPL bring-up continues (OMN-167). |
 
 ---
@@ -75,16 +76,13 @@ Operator checklist for the self-service path:
      ```bash
      ykman fido access change-pin
      ```
-   - Ensure PIV slot `9a` holds an `RSA-2048` key (the automated flasher can also mint one on the attached U2F/HSM when `SIGNKEY=production` or `SIGNKEY=test` is used):
-     ```bash
-     ykman piv keys generate --algorithm RSA2048 --pin-policy ONCE --touch-policy CACHED 9a pubkey.pem
-     ykman piv certificates generate --subject "CN=yubiOS Slot 9a" 9a pubkey.pem
-     ```
+   - Use a dedicated owner token. The wizard checks for an RSA-2048 key in PIV slot `9a` and can provision it during enrollment. If prompted to replace a key you still need, decline and stop. For the x86_64 procedure below, connect the owner token to the PC during first boot.
 2. **Target Hardware or VM:**
    - **Primary ARM64 SBC:** Radxa ROCK 5B (`rk3588`, 16 GB RAM recommended), Pine64 RockPro64 (`rk3399`, hardware boot + 5/5 enrollment verified 2026-12-13), or Pine64 PineTab2 (`rk3566`) with a microSD card (`>= 32 GB`, `64 GB+` recommended).
+   - **x86_64 UEFI PC:** use a test machine with a firmware recovery path and support for owner key enrollment in Setup Mode. Back up the existing keys and recovery material before changing firmware settings.
    - **x86_64 / ARM64 UEFI VM:** QEMU/KVM with `bcvk` (`v0.22.0-yubios.1`), `swtpm`, and either physical U2F/HSM USB passthrough (`--u2f-hsm`) or software FIDO2 (`--swu2f`).
 3. **Flashing / Build Host:**
-   - Any Linux host (`x86_64` or `aarch64`, Ubuntu 24.04 / 26.04 or Fedora 43+) with `podman` or `docker`, `parted`, `e2fsprogs`, `dosfstools`, `sbsigntools`, `efitools`, and `yubikey-manager`.
+   - Local Bake builds use Docker. The direct flasher uses rootful Podman on Linux. Use a host matching the target architecture or the [rock1 cross-architecture path](#x86_64-uefi-from-rock1).
 
 ---
 
@@ -131,7 +129,7 @@ IMAGE_REF=docker.io/0mniteck/yubios:latest bash tests/verify-oci-attestations.sh
 
 ### Option 2B: Build & Publish Firmware + OS Images via GitHub Actions on Your Fork
 
-Trigger the rootless BuildKit CI pipelines for both the **ARM64 board firmware** (`ci_firmware-rk.yml`) and the **OS images** (`yubiOS-ci.yml` and `ci_dev_image.yml`) directly from the **Actions** tab or via `gh`:
+For x86_64, select the OS workflow for your channel. Skip the Rockchip firmware build. The ARM64 machine used to flash x86_64 media is separate from the image build runners.
 
 ```bash
 # 1. Refresh upstream Fedora bootc & DHI base digests (if needed)
@@ -148,31 +146,26 @@ gh workflow run ci_firmware-rk.yml -f Docker_push=true
 #    gh workflow run ci_firmware-rk.yml -f Docker_push=true -f early_debug_console=true
 
 # 3. Build & push the production OS image (:latest and :<sha>)
-#    The arm64 leg runs on rock1 using the attached physical U2F/HSM (or opts for the
-#    swu2f path if no U2F/HSM is attached) to stage the initial Secure Boot keys into
-#     the image and export them in reproducibility-production-arm64-<sha>
 gh workflow run yubiOS-ci.yml -f Docker_push=true
 
 # 4. Build & push the dev/test OS image (:dev and :dev-<sha>)
-#    Also stages initial Secure Boot keys via rock1's U2F/HSM (or swu2f fallback)
-#    and exports them in reproducibility-dev-arm64-<sha>
 gh workflow run ci_dev_image.yml -f Docker_push=true
 ```
 
 #### Initial Secure Boot Keys & Firmware Binaries on `/boot`
 
-- **Hardware U2F/HSM on `rock1` (with `swu2f` Fallback):** During `yubiOS-ci.yml` and `ci_dev_image.yml`, `usr/lib/yubiOS/uki/stage-ci-sb-keys.sh` runs on `rock1` and uses the attached physical U2F/HSM PIV slot `9a` (or opts for the `swu2f` path when no physical U2F/HSM is present) to stage `PK.{crt,esl,auth}`, `KEK.{crt,esl,auth}`, `db.{crt,esl,auth}`, and `yubiOS-db.cer`.
+- **Build signing.** Both OS workflows run `usr/lib/yubiOS/uki/stage-ci-sb-keys.sh`. The [AMD64 development build](https://github.com/yubi-OS/yubiOS/actions/runs/52871707503/job/163678521833) used the swu2f and SoftHSM fallback. The PC owner supplies the physical key at enrollment.
 - **Included in the Image & Workflow Artifact Export:**
   - Baked into the OCI image at `/usr/lib/yubiOS/secureboot/`, `/boot/EFI/yubiOS/secureboot/`, and `/boot/EFI/yubiOS/keys/`.
   - Saved in the workflow artifact (`reproducibility-production-arm64-<sha>` and `reproducibility-dev-arm64-<sha>`) under `secureboot/` and `EFI/yubiOS/{secureboot,keys}/`.
 - **Deployed to `/boot` After `bootc install`:**
   - `scripts/flash-device-e2e.sh` and `yubiOS-ostree-composefs-sync.service` deploy the Secure Boot keys to both `/boot/EFI/yubiOS/secureboot/` and `/boot/EFI/yubiOS/keys/` (matching `enroll-sb.sh`, so Secure Boot can be enrolled before first boot or via `yubiOS-enroll-sb prebuilt`).
-  - `scripts/flash-device-e2e.sh` also saves `/boot/u-boot-rockchip.bin` and `/boot/u-boot-rockchip-spi.bin` (plus `/boot/EFI/yubiOS/firmware/`) directly onto `/boot`.
+  - On Rockchip boards only, `scripts/flash-device-e2e.sh` also saves `/boot/u-boot-rockchip.bin` and `/boot/u-boot-rockchip-spi.bin` (plus `/boot/EFI/yubiOS/firmware/`) directly onto `/boot`.
 
 Every CI build enforces:
 - **OPA/Rego Build Policy (`yubiOS.rego`):** Rejects any unpinned or floating base image before a single layer executes.
 - **ADR-014 Rootless Docker-in-Docker:** Runs BuildKit inside a rootless daemon on the digest-pinned `dhi.io/debian-base` container.
-- **Two-Build Bit-for-Bit Reproducibility Gate:** Builds the image twice in isolated containers at `SOURCE_DATE_EPOCH` and asserts identical OCI digests and embedded composefs UKI digests.
+- **ARM64 reproducibility check.** The ARM64 jobs build the image twice in isolated containers and compare the OCI outputs. This check covers ARM64 only.
 
 ### Option 2C: Build Locally from Source with Docker Bake
 
@@ -192,11 +185,44 @@ On an Ubuntu 26.04 host with `docker` installed:
 
 ## Step 3: Flash to SD Card or Disk
 
-You can provision a bootable microSD card either through the **GitHub Actions Flash Workflow** (on your self-hosted flashing runner) or **directly from a Linux terminal**.
+**The flash erases the selected device on the runner.** Check its identity, capacity and mount points before starting. Keep recovery material off the target.
+
+### x86_64 UEFI from rock1
+
+[Flash #110](https://github.com/yubi-OS/yubiOS/actions/runs/52879138959/job/163703288968) used ARM64 rock1 to write an AMD64 image to removable media for a PC. The [README](../README.md#x86_64-uefi-from-rock1) records the resolved digest and exact `bootc` arguments.
+
+1. Check [rock1 provisioning](CI_MAP.md#hardware-flash-lane-flash-group). The runner needs its external Podman store, the cached ARM64 installer and x86_64 binfmt support. The probe checks that both images report the same `bootc` version.
+2. In [Direct-to-SD Flash & Boot Verification](../.github/workflows/ci_flash-device-e2e.yml), use the settings below. For a check without writing media, set `preflight_only=true`. A full flash repeats the checks before writing. The `:dev` tag moves. To pin the recorded AMD64 image, use the full reference shown below in both runs.
+3. Confirm `channel dev`, `key staging ci` and the x86_64 Setup Mode provisioning pass. The flasher verifies the x64 EFI binaries and UKI against the image certificate. It does not install a Rockchip loader at sector 64.
+4. Move the media to the PC, insert the owner's U2F/HSM and select `EFI/BOOT/BOOTX64.EFI` in UEFI Setup Mode. Continue at [Step 4](#step-4-first-boot--5-step-u2fhsm-enrollment). The Rockchip commands below are for other targets.
+
+| Workflow input | Flash #110 |
+|---|---|
+| `board` | `x86_64-uefi` |
+| `amd64_on_rock1` | `true` |
+| `preflight_only` | `false` |
+| `sd_device` | `/dev/mmcblk1` on that runner only. Verify your removable target. |
+| `image` | `docker.io/0mniteck/yubios:dev` |
+| `SIGNKEY` | `production` |
+| `sign_with_u2f_hsm` | `false` |
+| `piv_touch_policy` | `auto` (resolved to `cached`) |
+| `run_post_install_vm_boot` | `false` |
+
+For a pinned replay, set the workflow's `image` field to the following value.
+The `containers-storage:` prefix belongs only to the inner `bootc` command.
+
+```text
+docker.io/0mniteck/yubios@sha256:be305ef318314a5589c9a0009a7c1b0d160c4e6d008287cc9779874733038ae8
+```
+
+`SIGNKEY` controls signing policy. The image determines the OS channel.
+This development image includes test tooling and root autologin. The flash
+used CI-signed files with flash-time HSM signing disabled. The
+[self-service release media](INSTALL.md) use `owner-setup-mode` staging instead.
 
 ### Option 3A: One-Click Flash via GitHub Actions (`ci_flash-device-e2e.yml`)
 
-Insert your microSD card (e.g. `/dev/mmcblk1`) and U2F/HSM into your flashing host, then dispatch `ci_flash-device-e2e.yml`:
+For this ROCK 5B example, attach the card and signing token to the runner and check the device path before dispatch.
 
 ```bash
 gh workflow run ci_flash-device-e2e.yml \
@@ -207,9 +233,9 @@ gh workflow run ci_flash-device-e2e.yml \
   -f sign_with_u2f_hsm=true
 ```
 
-> **Touch Prompt:** When `SIGNKEY=production` is selected, touch your U2F/HSM when the LED flashes during Stage 2 (`PK.auth` / `KEK.auth` / `db.auth` signing) and Stage 4 (`systemd-boot` and Type2 UKI signing).
+> **Touch Prompt:** With `sign_with_u2f_hsm=true` and `SIGNKEY=production`, touch your U2F/HSM when the LED flashes during Stage 2 (`PK.auth` / `KEK.auth` / `db.auth` signing) and Stage 4 (`systemd-boot` and Type2 UKI signing).
 
-### Option 3B: Direct CLI Flash on Any Linux Host (`scripts/flash-device-e2e.sh`)
+### Option 3B: Direct CLI flash on an ARM64 host (`scripts/flash-device-e2e.sh`)
 
 Run `scripts/flash-device-e2e.sh` directly against your removable SD card block device (replace `/dev/mmcblk1` with your SD card device and `rock5b-rk3588` with `rock5b-rk3588`, `rockpro64-rk3399`, or `pinetab2-rk3566`):
 
@@ -223,11 +249,11 @@ sudo env \
   bash scripts/flash-device-e2e.sh
 ```
 
-#### What the Flasher Writes to the SD Card
+#### Rockchip SD card layout
 
 ```text
 Sector 64      : u-boot-rockchip.bin (TPL/SPL + TF-A BL31 v2.15.0 + OP-TEE 4.11 fTPM/StMM + U-Boot UEFI BL33)
-Sector 32768+  : GPT Partition Table
+Sector 32768   : Start of the ESP on the GPT disk
   ├─ p1 (512M) : EFI System Partition (vfat, label EFI)
   │              ├─ /EFI/BOOT/BOOTAA64.EFI & /EFI/systemd/systemd-bootaa64.efi (signed by U2F/HSM 9a)
   │              ├─ /EFI/Linux/bootc/bootc_composefs-<digest>.efi (Type2 UKI with .splash + .cmdline, signed)
@@ -244,12 +270,11 @@ Sector 32768+  : GPT Partition Table
 
 ## Step 4: First Boot & 5-Step U2F/HSM Enrollment
 
-1. Move the flashed microSD card and your **U2F/HSM 5** to the target board (e.g. Radxa ROCK 5B), connect **HDMI** (and/or UART serial at `115200 8N1`), and power on.
-2. **Dual-Console Enrollment Wizard (`yubiOS-enroll.service`):**
-   - On first boot, `yubiOS-enroll` automatically launches **before** `gdm.service` and mirrors all output and PIN prompts across **both the HDMI monitor (`/dev/tty1`) and the serial console (`/dev/ttyS2`)** via its built-in PTY multiplexer (`YUBIOS_DUAL_CONSOLE_MUX`). You can type on either a USB keyboard or serial UART.
+1. Boot with the owner's U2F/HSM inserted. On x86_64 use the PC console. The initramfs sets the root disk's read-ahead to zero before mounting `yubiOS-root`. This addresses the earlier fs-verity read failure without the diagnostic shell.
+2. On Rockchip, connect HDMI or the serial console at `115200 8N1`. The enrollment wizard runs before GDM and supports both consoles.
 3. **Complete the 5 Hardware Ceremonies:**
    - **Step 1/5 — Secure Boot Signing (`yubiOS-enroll-sb`):**
-     Enrolls `PK`, `KEK`, and `db` into OP-TEE StandaloneMM (`SetupMode: 1 -> 0`), re-signs `systemd-boot` and the Type2 UKI with your U2F/HSM PIV slot `9a` key (enter PIV PIN + touch U2F/HSM), and commits the signed UKI to the on-device local OCI store (`oci:/var/lib/yubiOS/oci:yubios-local:latest`).
+     The wizard writes `db`, `KEK` and finally `PK` to firmware, then re-signs the EFI loaders and UKIs with PIV slot `9a`. On a PC that still reads `SetupMode=1`, `SB_LOCKDOWN_PENDING` allows signing to continue only after owner key readback succeeds. If signing fails, retry on the same boot. Do not reboot with incomplete signing.
    - **Step 2/5 — Disk Encryption & 3-Way `/usr` OverlayFS (`yubiOS-enroll-luks`):**
      Creates partition `p3` across all remaining disk space, formats it as LUKS2 (`crypt`), initializes LVM VG `lvm` (`usr_a` `1%`, `usr_b` `1%`, `yubios-var` `12%` for the local OCI store and containers, `yubios-root` on the rest, `2%` free), prints your offline recovery key, enrolls your U2F/HSM FIDO2 `hmac-secret` token (enter FIDO2 PIN + touch U2F/HSM), and mounts the writable 3-way `/usr` OverlayFS and `/var/home`.
    - **Step 3/5 — Encrypted User Home (`yubiOS-enroll-homed`):**
@@ -259,7 +284,7 @@ Sector 32768+  : GPT Partition Table
    - **Step 5/5 — PAM U2F (`yubiOS-enroll-pam`):**
      Enrolls your U2F/HSM for `sudo` and local login authentication (`/etc/yubico/u2f_keys`).
 4. **Reboot:**
-   Once all 5 steps complete, reboot the board:
+   Finish all five steps and wait for both `SB_RESIGN_OK` and `ENROLL_COMPLETE` before rebooting.
    ```bash
    systemctl reboot
    ```
@@ -268,28 +293,26 @@ Sector 32768+  : GPT Partition Table
 
 ## Step 5: Boot Desktop & Day-2 Upgrades
 
-On the second (and every subsequent) boot:
+**On the PC**, unlock the disk and check the current boot before enrolling a backup key.
+
+```sh
+journalctl -b -u yubiOS-verify-sb-lockdown.service
+```
+
+Look for `SB_LOCKDOWN_OK context=boot setupmode=0 secureboot=1 pk=owner kek=owner db=owner`.
+A pending result on the enrollment boot cannot establish enforcement. If the
+current check fails or is missing, keep the PC out of service and [check the
+firmware and owner keys](INSTALL.md#5-first-boot-and-enrollment).
+
+**On Rockchip**, the firmware loads the owner variables from the ESP. On both platforms, continue with disk unlock and login as applicable.
 
 1. **Enforcing UEFI Secure Boot & Boot Splash:**
-   - U-Boot UEFI verifies `systemd-boot` and the Type2 UKI against StandaloneMM `db`, displays the **yubiOS Owner Orbit** boot splash (`.splash` + Plymouth), and boots Linux in enforcing Secure Boot lockdown (`secureboot: Secure boot enabled`).
+   - On Rockchip, U-Boot UEFI checks `systemd-boot` and the Type2 UKI against the enrolled `db`. Check the Plymouth splash separately on production images. The development image used in flash #110 disables Plymouth.
 2. **FIDO2 LUKS2 Unlock:**
    - Enter your FIDO2 PIN and touch your U2F/HSM at the boot prompt to unlock `/dev/mapper/crypt`, activate `lvm-{usr_a,usr_b,yubios--root}`, and mount the 3-way `/usr` OverlayFS.
 3. **GNOME Wayland Desktop & Antimony Browser:**
    - Log in as `yubios` at the GDM screen (unlocked via `pam_systemd_home.so` + U2F/HSM FIDO2) into the **GNOME Wayland desktop** featuring the **Aurora Ridge 4K** default wallpaper and the provenance-gated **Antimony Browser** (`/usr/bin/antimony`). On the Radxa ROCK 5B (`rk3588`) the `systemd-homed` / GDM login is instant after the FIDO2 touch (former login timeout `OMN-207` resolved; `fvf37` L1349–L1363 and L2017–L2032, asciicast: [https://asciinema.org/a/Dkrz2ygBlVlRFF8W](https://asciinema.org/a/Dkrz2ygBlVlRFF8W)).
-4. **Day-2 Upgrades & Automatic U2F/HSM UKI Re-Signing ([ADR-034](ADR.md#adr-034-local-composefs-oci-image-repository-and-automatic-u2fhsm-uki-re-signing-on-kernel-and-os-updates)):**
-   ```bash
-   # Check libostree / rpm-ostree & bootc deployment status
-   ostree admin status
-   rpm-ostree status
-   bootc status
-
-   # Search or layer packages, or upgrade the bootc/ostree image
-   rpm-ostree search gnome
-   bootc upgrade
-
-   # Inspect the on-device local composefs OCI repository (/var/lib/yubiOS/oci)
-   cat /var/lib/yubiOS/oci/last-deployed.json
-   ```
+4. **Check the deployment.** Run `bootc status` to inspect the booted image and update channel. Use the attended upgrade procedure in Step 6 to re-sign the staged UKI with the owner's key.
 
 ---
 
@@ -327,7 +350,9 @@ A plain `dnf` call fails with `EROFS` on `/usr`, which is the intended result. E
 
 ---
 
-## Hardware Verification Status (2026-12-16)
+## Hardware Verification Status (2026-12-30)
+
+- **x86_64 UEFI, development image (December 30 PT).** The operator confirmed that first boot passed and the PC rebooted with Secure Boot enforcing owner-held keys. [Flash #110](https://github.com/yubi-OS/yubiOS/actions/runs/52879138959/job/163703288968) verifies media preparation. The bare-metal journal and the production `:latest` checks remain open in [OMN-209 and OMN-216](BETA.md#gate-status).
 
 - **Production `:latest` on both ARM64 boards (2026-12-16).** Radxa ROCK 5B (`rk3588`, `fvf50`, flash run `49525329171`) and Pine64 RockPro64 v2.1 (`rk3399`, `fvf51`, flash run `49491990588`) flashed `docker.io/0mniteck/yubios:latest` (`sha256:11815701f7fa...`, `FLASH_IMAGE_CHANNEL=production`) at `c3bb081e6fb5` and completed the 5/5 `channel=production` enrollment with `PK_NULL_PURGED`, `SB_LOCKDOWN_OK` and `SB_RESIGN_OK`. The second boot logged `SB_LOCKDOWN_OK context=boot`, unlocked LUKS2 with FIDO2, mounted `/usr` read-only with an empty upper layer and `audit=1`, and logged in the homed user (UID `60345`) to GNOME Wayland.
 - Logs: [`refs/logs/fvf50-rk3588-latest-production-2026-12-16.log`](../refs/logs/fvf50-rk3588-latest-production-2026-12-16.log) and [`refs/logs/fvf51-rk3399-latest-production-2026-12-16.log`](../refs/logs/fvf51-rk3399-latest-production-2026-12-16.log). Evidence record and RPMB forensics: [`refs/arm64-fvf50-fvf51-latest-production-proof-2026-12-16.md`](../refs/arm64-fvf50-fvf51-latest-production-proof-2026-12-16.md).
