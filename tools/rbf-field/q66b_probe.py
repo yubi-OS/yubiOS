@@ -2,10 +2,9 @@
 
 import argparse
 import re
-
 from pathlib import Path
 
-from q53_data import load, save, sha
+from q53_data import load, save
 
 DATA = Path(__file__).resolve().parents[2] / "papers/data/rbf-field"
 OLD = DATA / "q66"

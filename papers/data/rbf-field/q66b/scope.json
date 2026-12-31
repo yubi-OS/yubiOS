@@ -1,0 +1,41 @@
+{
+  "challenge": {
+    "answered": 64,
+    "answered_exact": 64,
+    "deferrals": {
+      "attachment": 8,
+      "outside_grammar": 16,
+      "reporting": 8
+    },
+    "deferred": 32,
+    "deferred_empty": 32,
+    "documents": 96,
+    "extra": 0,
+    "gold": 64,
+    "lost_correct_nonempty": 0,
+    "retained_matches": 64,
+    "revision_exact": 96,
+    "revision_matched": 64
+  },
+  "panel": {
+    "answered": 192,
+    "answered_exact": 192,
+    "deferrals": {
+      "attachment": 6,
+      "outside_grammar": 12,
+      "reporting": 102,
+      "subday": 24,
+      "unbounded_denial": 24,
+      "unresolved_day": 24
+    },
+    "deferred": 192,
+    "deferred_empty": 60,
+    "documents": 384,
+    "extra": 0,
+    "gold": 356,
+    "lost_correct_nonempty": 132,
+    "retained_matches": 200,
+    "revision_exact": 384,
+    "revision_matched": 356
+  }
+}
