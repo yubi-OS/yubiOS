@@ -1,0 +1,28 @@
+name: lox-nav
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: "1"
+
+jobs:
+  loxnav:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install NumPy
+        run: 'python3 -m pip install --quiet --only-binary=:all: numpy==2.3.5'
+      - name: loxodromic navigation
+        run: |
+          python3 papers/scripts/gapD_loxodromic_navigation.py --out "$RUNNER_TEMP/lox.json"
+          echo '=== LOX JSON ==='
+          cat "$RUNNER_TEMP/lox.json"

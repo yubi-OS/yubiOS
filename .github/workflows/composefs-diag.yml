@@ -1,0 +1,68 @@
+name: composefs-diag
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diag:
+    name: Compare rootfs, shipped UKI tree and normalized timestamps
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Resolve the source epoch and pinned builder
+        run: |
+          source scripts/lib/reproducible-build.sh
+          configure_reproducible_build . "$GITHUB_SHA" arm64
+          write_reproducible_github_env
+          echo "BUILDKIT_IMAGE=$YUBIOS_BUILDKIT_IMAGE" >> "$GITHUB_ENV"
+      - name: Stage disposable CI signing material for both build contexts
+        env:
+          DOCKER_PASSWORD: ${{ secrets.DOCKER }}
+          DHI_IMAGE: dhi.io/debian-base@sha256:610d4b9ddec0dc7078e2dbcc43ab96945aefcf80f5ca315afeeb195a0e7f3b40
+        run: |
+          set -euo pipefail
+          export DOCKER_CONFIG="$RUNNER_TEMP/diag-pull"
+          mkdir -m 700 "$DOCKER_CONFIG"
+          trap 'rm -rf "$DOCKER_CONFIG"' EXIT
+          printf '%s' "$DOCKER_PASSWORD" | docker login dhi.io -u 0mniteck42 --password-stdin
+          docker run --rm -v "$PWD:/work" -w /work -e SOURCE_DATE_EPOCH \
+            -e "OWNER=$(id -u):$(id -g)" "$DHI_IMAGE" bash -euc '
+              apt-get update -qq
+              apt-get install -y -qq --no-install-recommends efitools openssl softhsm2 pkcs11-provider
+              bash usr/lib/yubiOS/uki/stage-ci-sb-keys.sh /work
+              chown -R "$OWNER" usr/lib/yubiOS/secureboot usr/lib/yubiOS/ima repro-evidence
+              find usr/lib/yubiOS/secureboot usr/lib/yubiOS/ima repro-evidence -exec touch -h -d "@$SOURCE_DATE_EPOCH" {} +
+            '
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+        with:
+          version: v0.39.0
+          driver-opts: image=${{ env.BUILDKIT_IMAGE }}
+      - name: Build diagnostic export
+        env:
+          ARCH: arm64
+          PLATFORM: linux/arm64
+        run: |
+          set -euo pipefail
+          docker buildx bake --file yubiOS-bake.hcl composefs-diag
+          {
+            echo '### Composefs diagnostics'
+            echo '```'
+            cat out/digests.txt
+            echo '```'
+            for tree in fixed final; do
+              diff out/stage.manifest "out/$tree.manifest" > "out/stage-vs-$tree.diff" || test "$?" -eq 1
+              echo "Stage vs $tree manifest diff lines: $(wc -l < "out/stage-vs-$tree.diff")"
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload diagnostic export
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: composefs-diag-current-fix
+          path: out/
+          if-no-files-found: error

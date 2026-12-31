@@ -272,6 +272,25 @@ target "yubios" {
   )
 }
 
+# Diagnostic views of the same production build, before and after UKI insertion.
+# No image exporter or signing-key context is attached to the diagnostic target.
+target "_composefs-rootfs" {
+  inherits = ["_yubios-base"]
+  target   = "rootfs"
+}
+
+target "composefs-diag" {
+  inherits   = ["_policy", "_reproducible"]
+  context    = "."
+  dockerfile = "tools/composefs-matrix/Containerfile.diag"
+  contexts = {
+    stage-tree = "target:_composefs-rootfs"
+    final-tree = "target:_yubios-base"
+  }
+  platforms = [PLATFORM]
+  output    = [{ type = "local", dest = "out" }]
+}
+
 target "yubios-smoke" {
   inherits    = ["_policy", "_reproducible"]
   description = "Verify production bootc, dracut, scripts, symlinks, and PAM wiring in-build."
