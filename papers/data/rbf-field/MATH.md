@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q66
 If GitHub fails to render the math, **[open the equation PDF through Q65e](SSM-Tectonic-recheck.pdf)**.\
+[Q66b plan · Quantity, time and event binding](#q66b-plan) · [Data flow](DATAFLOW.md#q66b-plan) · [Development probes](q66b/PLAN.md)
+
 [Q66 · Time, predicates and independent correspondence](#q66) · [Data flow](DATAFLOW.md#q66) · [Replay](q66/README.md)
 
 [Q66 plan · Time, unfamiliar predicates and independent prose](#q66-plan) · [Data flow](DATAFLOW.md#q66-plan)
@@ -6849,3 +6851,91 @@ R((a,b),r)=
 ```
 
 Reject any other sender. The historical helper could emit $`(b,b)`$ in the second case. The [Q65e sensitivity check](q66/passive-retrospective.json) repaired 12 such competitive wide outputs without changing their correctness. This is a structural correction, even with zero net score change.
+
+<a id="q66b-plan"></a>
+
+## Q66b · Separating a numerical value from its semantic role
+
+[Plan and replay](q66b/PLAN.md) · [Data flow](DATAFLOW.md#q66b-plan) · [Q66 decision](#q66)
+
+**Development evidence.** These calculations use Q66 examples and controlled edits. The proposed learned binding model has no confirmation result.
+
+### What can one more offer buy?
+
+For a gold six-field frame $`f_i`$, let $`M_i`$ be the original wide menu and $`w_i`$ the Q65e choice. Let $`a_i`$ be that same choice with only the quantity changed to the second-ranked count. The entire wide menu uses one count, one item and one unordered participant pair. Its 29 surfaces cover 24 distinct frames from six verbs, two directions and two signs.
+
+```math
+\begin{aligned}
+A &= \sum_i \mathbf{1}\{w_i=f_i\}=258,\\
+U &= \sum_i \mathbf{1}\{f_i\in\{w_i,a_i\}\}=293,\\
+C &= \sum_i \mathbf{1}\{f_i\in M_i\}=335,\\
+C_2 &= \sum_i \mathbf{1}\{f_i\in M_i\cup M_i^{(2)}\}=376.
+\end{aligned}
+```
+
+Here $`M_i^{(2)}`$ replaces the count in **every** frame. The last line is an oracle over a larger hypothetical menu. A single paid alternative can repair at most 35 selections. A perfect quantity edit unconstrained by rank could repair 43, because six of the 49 affected selections also missed another field. Among the 132 records with a different in-range day, the true count followed by the calendar day occurred 80 times, the reverse order 41 times. Automatically swapping those two ranks would also lose correct counts.
+
+The [paid diagnostic](q66b/alternative.json) uses $`g_i=\cos(x_i,E(a_i))-\cos(x_i,E(w_i))`$. Ties keep the original. With unit weight per correct complete fact, its measured change is
+
+```math
+\Delta A=\sum_{i:g_i>0}
+\bigl(\mathbf{1}\{a_i=f_i\}-\mathbf{1}\{w_i=f_i\}\bigr)
+=6-5=1.
+```
+
+Quantity accuracy alone increased by five. The two totals differ whenever another field prevents full recovery. The gain threshold for a learned decision must use the conditional difference in complete success probabilities, including the cost of losing a previously correct choice. A rule that purchases an extra key must estimate its value **before** observing that key.
+
+### Matched day and count interventions
+
+Let $`h_i(c,d)`$ be the proposed count under item quantity $`c`$ and calendar day $`d`$. Define $`A(c,d)`$ as the fraction of 128 base sentences with $`h_i(c,d)=c`$. For the two in-range days the [descriptive interaction](q66b/counts.json) is
+
+```math
+\begin{aligned}
+I &= [A(3,4)-A(3,9)]-[A(7,4)-A(7,9)]\\
+  &= \frac{(49-62)-(115-72)}{128}=-0.4375.
+\end{aligned}
+```
+
+Changing the day favored different quantities. The absolute response can be hidden by net accuracy. Of 256 day edits, 54 broke a correct count, 24 repaired one and 68 followed the day twice. All 146 changed predictions. These are repeated views of 32 pairs. The experiment identifies sensitivity to those strings, without locating its cause inside the encoder or learned head.
+
+### Proposed binding and temporal constraints
+
+For a candidate occurrence $`e`$ and a numerical mention $`j`$, attach a role $`r`$ drawn from quantity, event time, report time, item date, identifier and unresolved. Let $`z_{ejr}`$ indicate an attachment. For an atomic mention allow at most one role per occurrence. Different mentions may have the same value. A shared time expression can attach to several events when licensed. A source model can use observed spans. A vector-only model must infer its own latent alternatives.
+
+```math
+\begin{aligned}
+&\sum_r z_{ejr}\le 1,\qquad z_{ejr}\in\{0,1\},\\
+\widehat z&=\arg\max_{z\in\Omega(x)}
+\left[\sum_{e,j,r} z_{ejr}s_{ejr}(x)
++\sum_{e}\sum_{j < k}\sum_{r,t} z_{ejr}z_{ekt}B_{ejkrt}(x)\right].
+\end{aligned}
+```
+
+The local score measures evidence for one link. The pair term measures compatibility within the event, such as a number modifying the selected item. Include an explicit unresolved option and preserve ties that change claim truth. Restrict feasible assignments using verified identity, scope and chronology. Shared vocabulary alone never licenses a mutex constraint.
+
+For training pairs let $`x^d`$ change only the day and $`x^c`$ only the count. With predicted quantity and day distributions $`p_C,p_D`$ and Jensen–Shannon divergence $`J`$, test
+
+```math
+L=L_{\mathrm{event}}
++\lambda_C J(p_C(x),p_C(x^d))
++\lambda_D J(p_D(x),p_D(x^c)).
+```
+
+The event loss supervises the changed **and** unchanged fields on all views. Invariance by itself permits a constant prediction. Mask inapplicable terms, train only on licensed pairs and check both sensitivity and stability on held-out families.
+
+Use [Q66’s interval semantics](#q66-plan). A denial before a date concerns an open upper endpoint. A denial during an hour cannot be widened to the entire day. A missing clock, an unsupported modifier, and an explicitly unrestricted interval require separate states. With $`W_s`$ denoting a source’s confirmation, $`\neg W_s(A_F(I))`$ does not entail $`\neg A_F(I)`$. If several anchors remain possible, evaluate the claim across feasible worlds and defer if the answer varies.
+
+### Make safety errors visible
+
+For document $`d`$ let $`G_d,P_d`$ be multisets of truth and predicted occurrences. Let $`m_d(S)`$ count one-to-one matches after projecting onto fields $`S`$. Use full fields $`F`$ including occurrence and owner where annotated. For a field group $`K`$ the [diagnostic](../../../tools/rbf-field/q66b_metrics.py) computes
+
+```math
+\begin{aligned}
+m_d(S)&=\sum_u\min\{G_{d,S}(u),P_{d,S}(u)\},\\
+L_K&=\sum_d [m_d(F\setminus K)-m_d(F)]\ge 0.
+\end{aligned}
+```
+
+An exact matching is still available after projection. Individual differences can overlap and can miss multi-field failures. With gold days A and B, predicting A twice gives one exact match, two after dropping time, one omission and one extra. Checking whether each prediction exists somewhere in the gold set would miss this duplicate. Report extras in nonempty documents and measure coverage explicitly. A deferred empty document earns no exact credit.
+
+For the proposed six endpoints and two frozen comparators, test every paired lower percentile at $`0.05/12`$ using whole clusters. This is an approximate simultaneous bootstrap rule. Separately, zero observed failures over $`n`$ independent, identically distributed clusters give a one-sided 95% binomial upper bound $`1-0.05^{1/n}`$ on the probability of at least one failure in a cluster. Do not substitute the number of transformed sentences for $`n`$.

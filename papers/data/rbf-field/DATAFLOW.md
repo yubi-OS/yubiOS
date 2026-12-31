@@ -2,6 +2,8 @@
 
 **Current SSM default** · [Q65e inference and compatibility](#q65e-default) · [Install and verify the SSM model weights](weights/README.md) · [Equation PDF through Q65e](SSM-Tectonic-recheck.pdf)
 
+[Q66b plan · Quantity, time and event binding](#q66b-plan) · [Math](MATH.md#q66b-plan) · [Development probes](q66b/PLAN.md)
+
 [Q66 · Time, predicates and independent correspondence](#q66) · [Math](MATH.md#q66) · [Replay](q66/README.md)
 
 [Q66 plan · Time, unfamiliar predicates and independent prose](#q66-plan) · [Math](MATH.md#q66-plan)
@@ -4769,3 +4771,56 @@ In a [matched one-word control](q66/interference.json) we changed only the shelv
 Only 19 facts survived all four proposals. Only one followed all three available distractors. The “mail” condition shows why a net loss of two can hide five regressions. The effect varies with the verb. The two diagnostics added 192 queries and 305 fresh menu keys. Both reused all active verb keys. They test sensitivity to this wording on four target verbs, without providing independent new events.
 
 **Next test.** Require the source reader to bind the predicate, event time, author and transfer participants to the same occurrence. Separate the date of a letter or receipt from the time of the transfer. Keep the candidate’s supporting span and defer ambiguous references. Test under new authors with independently adjudicated labels and include true denials. For vectors, learn to propose missing participants and verbs before selecting among them. Repeat matched distractor edits in held-out predicate families and count polarity reversals explicitly. Full temporal inference over alternative event groupings and broad prose validation remain open.
+
+<a id="q66b-plan"></a>
+
+## Q66b · Which event owns the number, the verb and the people?
+
+[Proposed trial and research](q66b/PLAN.md) · [Math](MATH.md#q66b-plan) · [Development probe](q66b/PROBE.md) · [Frozen Q66 results](#q66)
+
+**Planning decision.** Start with quantity and date assignment before widening the verb inventory. Keep Q65e as the default. The measurements below reuse Q66 cases and their edits. The independent Q66b trial is still pending.
+
+### Why the right answer disappeared
+
+For all 49 familiar reports where the 29-offer menu omitted the correct fact, **every candidate used the calendar day as the quantity**. For example, a transfer of five photos on November 8 became a transfer of eight photos. Reversing the participants or changing the verb could never rescue that menu. All 49 misses came from six participant pairs. In the [archived menus](q66b/counts.json) they occurred in 49/132 cases where the day was a different number in the supported range 2–11. The 24 equal-number cases cannot distinguish the roles. All 228 cases with the day outside the range retained an acceptable offer.
+
+We re-embedded 1,620 distinct texts with Cloudflare BGE-M3 CLS for 1,664 views. All 384 original inputs reproduced the same count, item and participant set. Only 78 vectors were byte-identical. One ordered caption list and nine full count rankings changed. The largest absolute coordinate change was 0.00061035. The analysis keeps archived decisions and new interventions separate.
+
+| Count proposed correctly on the same 128 plain reports | November 4 | November 9 | November 24 |
+| --- | ---: | ---: | ---: |
+| Three items | 49 | 62 | 128 |
+| Seven items | 115 | 72 | 128 |
+
+Changing only 04 to 09 changed 146/256 proposed quantities across 30/32 participant pairs. In 68 cases the answer followed the calendar day on both versions. Changing the original day to 24 repaired 49 counts and broke zero across 372 changed strings. Removing the date recovered 128/128 plain counts but erased the qualifier. Neither edit is a production correction. These tests vary a few November dates with a fixed year. They establish an input sensitivity, without attributing it to a specific internal layer.
+
+### Does the second quantity help?
+
+The [count head](../../../tools/rbf-field/q66b_count.py) ranked the target first on 335/384 and in its top two on 376/384. The [one-offer diagnostic](../../../tools/rbf-field/q66b_alternative.py) took the archived Q65e choice, preserved wording and all other fields, and replaced only the quantity with its runner-up. It accepted the extra caption only for strictly higher cosine. It charged one more offer on each report, using 223 fresh caption embeddings after cache reuse.
+
+| Six-field facts | Q65e at 29 | Cosine at 30 | Repairs | Losses | Best of these two options |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Plain dated /128 | 96 | 101 | 5 | 0 | 109 |
+| Background “also” /128 | 84 | 80 | 1 | 5 | 96 |
+| Background “not” /128 | 78 | 78 | 0 | 0 | 88 |
+| **Total /384** | **258** | **259** | **6** | **5** | **293** |
+
+The [extra candidate](q66b/alternative.json) changed 17 answers. Correct quantities rose from 335 to 340. Complete facts improved by one, with all five losses on “also”. The ceiling of 293 assumes perfect selection between two specific answers. It gives no credit for the date. This experiment differs from Q66’s width switch, which also scored 259.
+
+### Where source safety broke down
+
+[Occurrence-aware scoring](q66b/q66b-source.json) counts extra assertions even when another fact in the same document is correct. On the original controlled panel 55 facts were missing and 11 extra emissions differed from the target only in polarity. Of 44 “show” facts, the primary reader missed 41. The 96-case follow-up exercised eight external predicates and never tested that correction. In the supplemental letters the revision produced four correct and four extra facts, one extra in a partly correct document. Relaxing time alone added three matches. Relaxing both participant roles alone added one.
+
+The [opt-in grammar check](../../../tools/rbf-field/q66b_scope.py) withholds whole reports with unsupported clauses. It addresses cases such as a missing record of a shipment being read as a denial that it occurred, or a denial before a date being attached to that date. [Coverage](q66b/scope.json) shows the price. It answered 192/384 exposed controlled reports exactly, retaining 200/356 facts and withholding 132 previously correct nonempty reports. On the follow-up it answered 64/96, withholding every empty case. The standard reader does not use this rule. A clause-level replacement must keep unrelated valid assertions without discarding a conflicting witness.
+
+### Proposed changes across the data flow
+
+| Stage | Next intervention | Required control |
+| --- | --- | --- |
+| S0–S3 | Retain document offsets, clock provenance, speaker and number spans. Label quantity, calendar and unrelated identifier separately. | Repeat identical text under different clocks. Test byte recovery and report inference drift separately. |
+| S4–S8 | Measure signed within-event responses under date-only, quantity-only, alias and voice edits. Fit count and clock roles jointly. | Keep the base geometry fixed first. Compare lens on and off at equal cost. Changing date must move time while preserving count. |
+| S9–S10 | Generate separate candidate sets for each hypothesized occurrence. Keep alternative counts and extend predicates, names and aliases. | Distinguish identical-menu selection, equal-cost replacement, extra offers and reference-assisted retrieval. Preserve the six-field baseline. |
+| S11–S12 | Link each participant, predicate, sign, speaker and date to an occurrence. Distinguish a transfer from a proposal, report or receipt. | Swap fields between sibling events. Reject copied corroboration. Test shared triggers, repeated transfers, disjoint times and conditional exclusivity. |
+| S13–S15 | Render and reparse, then re-embed and decode. Check qualified facts, evidence pointers, duplication, signs and passive endpoint orientation. | Identify carried fields. Score absent dates, unresolved scopes and stable wrong outputs separately. |
+| Reviewer decision | Expose source evidence, alternative groupings, confidence and reason for deferral. | Keep missing evidence, denial, conflict and deliberate abstention distinct. |
+
+**Next independent test.** Use new predicate families, participants and authors. Include receipt dates that differ from item dates, reported speech, genuine denials and mixed records. Two model annotation passes on the old correspondence cannot establish generalization. The [proposed criteria](q66b/PLAN.md#proposed-confirmation-protocol) require separate source and vector comparisons, cost controls, preserved Q65e checks and independent confirmation before a default change.
