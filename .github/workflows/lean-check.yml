@@ -1005,7 +1005,7 @@ jobs:
         run: bash .github/lean/rbf-research.sh
 
   ssm-replay:
-    name: SSM Q47–Q65e public replays at the dispatched revision
+    name: SSM Q47–Q66 public replays at the dispatched revision
     runs-on: ubuntu-26.04
     timeout-minutes: 60
     env:
