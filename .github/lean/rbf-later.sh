@@ -14,9 +14,9 @@ unset PYTHONOPTIMIZE PYTEST_ADDOPTS
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-echo 'Q47–Q65e public tests and published decisions'
+echo 'Q47–Q66 public tests and published decisions'
 "$python" -B -m pytest -q -p no:cacheprovider --junitxml="$tmp/tests.xml" \
-  "$tools"/test_q{4[7-9],5[0-9],6[0-5]}*.py
+  "$tools"/test_q{4[7-9],5[0-9],6[0-6]}*.py
 "$python" -B .github/lean/check_rbf_later.py "$tmp/tests.xml"
 
 # Q47–Q58v numerical replay needs private inputs. Q47/48 also publish
@@ -77,3 +77,9 @@ replay 65d --recovery
 replay 65d --validation
 replay 65d --q65e
 "$python" -B "$tools/q65e_analysis.py"
+
+
+echo "Public replay Q66"
+"$python" -B "$tools/q66_panel.py"
+"$python" -B "$tools/q66_challenge.py"
+"$python" -B "$tools/q66_replay.py"

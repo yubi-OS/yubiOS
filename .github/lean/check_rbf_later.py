@@ -23,7 +23,7 @@ def check_tests(xml):
     modules = {part for c in cases for part in c.get("classname", "").split(".")}
     studies = """
         47 48 49 50 51 51b 52 53 54 55 55b 56 56v 57 58 58v 59 59d 59m 59p
-        60 60d 60v 61 62 62b 63 64 64b 65 65b 65c 65d 65e
+        60 60d 60v 61 62 62b 63 64 64b 65 65b 65c 65d 65e 66
     """.split()
     for q in studies:
         files = {
@@ -188,6 +188,16 @@ def check_decisions():
     gates = read("65e/gates")
     assert set(gates) == {"vector", "preservation", "source", "delivery", "warrants", "joint"}
     assert all(v is True for v in gates.values()), gates
+    source = read("66/source-results")
+    assert source["joint"] is False
+    assert source["gates"] == {
+        "safety": True, "qualified": True, "external": True,
+        "lincoln": False, "austen": False, "q65e_regression_record": True,
+    }
+    check = read("66/followup")
+    assert check["controlled_dev"]["original"]["opposite_sign"] == 11
+    assert check["challenge"]["revision"]["exact"] == 96
+    assert check["extra"]["revision"]["matched"] == 4
 
 
 if __name__ == "__main__":
