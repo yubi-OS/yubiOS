@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
+# OMN-212: once PID 1 ima_setup() has loaded the signed /etc/ima/ima-policy, swap the
+# file for a fresh inode with no security.ima. The 265-byte signature xattr breaks the
+# bootc /etc merge (128-byte lgetxattr buffer, ERANGE). The next boot's initramfs
+# (99yubios-ima) re-applies the signature before switch-root, so POLICY_CHECK
+# appraisal is unchanged. Ordered after the A/B /etc housekeeping, before sysinit.
+[Unit]
+Description=yubiOS: clear the boot-time security.ima from the live /etc/ima/ima-policy
+Documentation=https://github.com/yubi-OS/yubiOS/blob/main/docs/ADR.md
+DefaultDependencies=no
+After=local-fs.target yubiOS-lvm-usr-overlay.service
+Before=sysinit.target yubiOS-boot-health.service shutdown.target
+Conflicts=shutdown.target
+ConditionPathExists=/etc/ima/ima-policy
+ConditionPathExists=!/etc/initrd-release
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/yubiOS/ima/clear-live-ima-xattr.sh
+StandardOutput=journal+console
+
+[Install]
+WantedBy=sysinit.target

@@ -1,15 +1,26 @@
 [Unit]
-Description=yubiOS UKI Re-Sign, Local Composefs OCI Store Commit, and ESP Sync (ADR-034)
+Description=yubiOS UKI signature check after kernel/bootc updates (ADR-034, OMN-212)
 Documentation=https://github.com/yubi-OS/yubiOS/blob/main/docs/ADR.md#adr-034
-After=local-fs.target yubiOS-lvm-usr-overlay.service pcscd.service
+After=local-fs.target yubiOS-lvm-usr-overlay.service
 ConditionSecurity=measured-os
 ConditionPathExists=/var/lib/yubiOS/.sb-enrolled
 
+# Detect-only. Re-signing needs the PIV PIN and a touch, which a background unit
+# cannot ask for; instead every BLS entry's UKI is checked against the owner db
+# certificates (db.crt / db-backup.crt) and each unsigned one is reported as
+#   [yubiOS] UKI_RESIGN_PENDING entry=<conf> digest=<d> run: sudo yubiOS-upgrade resign
+# on the journal, the console and /dev/kmsg. Exit 10 (pending) is not a failure.
 [Service]
 Type=oneshot
-ExecStart=/usr/lib/yubiOS/uki/uki-sync-and-sign.sh --reason systemd-unit
+ExecStart=/usr/lib/yubiOS/uki/uki-sync-and-sign.sh --check --reason systemd-unit
+SuccessExitStatus=10
+StandardInput=null
+StandardOutput=journal+console
+StandardError=journal+console
+TimeoutStartSec=120
 PrivateNetwork=yes
-ProtectHome=no
+ProtectHome=yes
 ProtectSystem=strict
-ReadWritePaths=/boot /efi /loader /run /var/lib/yubiOS /var/home /usr/lib/modules /tmp
+ReadWritePaths=-/run/yubiOS
+NoNewPrivileges=yes
 RestrictFileSystems=~@network

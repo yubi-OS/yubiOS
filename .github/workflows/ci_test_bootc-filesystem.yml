@@ -316,15 +316,31 @@ jobs:
               sudo test -f "$uki_file" || { echo "::error::UKI file missing at $uki_file"; exit 1; }
               uki_cmdline="$(sudo python3 scripts/extract_uki_cmdline.py "$uki_file")"
               echo "UKI .cmdline: $uki_cmdline"
-              if grep -Eq '(^|[[:space:]])root=' <<<"$uki_cmdline"; then
-                echo "::error::root= unexpectedly present in UKI .cmdline"
-                exit 1
-              fi
+              # usr/lib/bootc/kargs.d/50-yubiOS.toml pins root=LABEL=yubiOS-root
+              # (6e4b0950, explicit sysroot mount) and `bootc container ukify`
+              # seals it into the image UKI. Accept exactly that root= (and require
+              # the target root partition to carry the label); reject any other
+              # root=, e.g. a host-specific root=UUID= leaking into the seal.
+              root_args="$(grep -oE '(^|[[:space:]])root=[^[:space:]]*' <<<"$uki_cmdline" | sed -E 's/^[[:space:]]+//' || true)"
+              case "$root_args" in
+                '') ;;
+                'root=LABEL=yubiOS-root')
+                  root_label="$(sudo blkid -s LABEL -o value "$ROOT_PART" || true)"
+                  if [ "$root_label" != "yubiOS-root" ]; then
+                    echo "::error::UKI .cmdline pins root=LABEL=yubiOS-root but $ROOT_PART is labelled '${root_label}'"
+                    exit 1
+                  fi
+                  ;;
+                *)
+                  echo "::error::unexpected root= in UKI .cmdline (only kargs.d root=LABEL=yubiOS-root is allowed): ${root_args//$'\n'/ }"
+                  exit 1
+                  ;;
+              esac
               if grep -Eq '(^|[[:space:]])composefs(\.digest)?=([^[:space:]]*\?)' <<<"$uki_cmdline"; then
                 echo "::error::optional fs-verity marker (?) present in UKI .cmdline"
                 exit 1
               fi
-              entry_digest="$(grep -oE 'composefs(\.digest=v[12]-sha(256|512)-[0-9]+:|=)[0-9a-f]{128}' <<<"$uki_cmdline" | head -1 | sed -E 's/^.*[:=]//')"
+              entry_digest="$(grep -oE 'composefs(\.digest=v[12]-sha(256|512)-[0-9]+:|=)[0-9a-f]{128}' <<<"$uki_cmdline" | head -1 | sed -E 's/^.*[:=]//' || true)"
               if [ -z "$entry_digest" ]; then
                 echo "::error::strict 128-hex composefs digest absent in UKI .cmdline: $uki_cmdline"
                 exit 1
@@ -356,7 +372,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
           echo "bootc to-filesystem installed $RESOLVED_IMAGE onto externally prepared mounts"
-          echo "Verified: strict composefs repository, EROFS metadata, fs-verity, Type2 UKI BLSConfig, and no root= argument"
+          echo "Verified: strict composefs repository, EROFS metadata, fs-verity, Type2 UKI BLSConfig, and no root= beyond kargs.d root=LABEL=yubiOS-root"
 
       - name: Detach disposable target
         if: always()

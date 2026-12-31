@@ -1,0 +1,56 @@
+
+U-Boot TPL 2027.01-rc2-g8e7b49c78689 (Nov 22 2026 - 14:24:27)
+lpddr4_set_rate: change freq to 400MHz 0, 1
+Channel 0: LPDDR4, 400MHz
+BW=32 Col=10 Bk=8 CS0 Row=16 CS=1 Die BW=16 Size=2048MB
+Channel 1: LPDDR4, 400MHz
+BW=32 Col=10 Bk=8 CS0 Row=16 CS=1 Die BW=16 Size=2048MB
+256B stride
+lpddr4_set_rate: change freq to 800MHz 1, 0
+Trying to boot from BOOTROM
+Returning to boot ROM...
+
+U-Boot SPL 2027.01-rc2-g8e7b49c78689 (Nov 22 2026 - 14:24:27 +0000)
+Trying to boot from MMC2
+## Checking hash(es) for config config-1 ... OK
+## Checking hash(es) for Image atf-1 ... sha256+ OK
+## Checking hash(es) for Image u-boot ... sha256+ OK
+## Checking hash(es) for Image fdt-1 ... sha256+ OK
+## Checking hash(es) for Image atf-2 ... sha256+ OK
+## Checking hash(es) for Image atf-3 ... sha256+ OK
+## Checking hash(es) for Image atf-4 ... sha256+ OK
+load_simple_fit: Skip load 'atf-5': image size is 0!
+## Checking hash(es) for Image tee-1 ... sha256+ OK
+## Checking hash(es) for Image tee-2 ... sha256+ OK
+NOTICE:  BL31: v2.15.0(release):yubiOS-c0c139ae24e9d75c7b0bdb170aba2b1aa50e8e71
+NOTICE:  BL31: Built : 2026-11-22 14:24:27 UTC
+
+
+U-Boot 2027.01-rc2-g8e7b49c78689 (Nov 22 2026 - 14:24:27 +0000)
+
+SoC: Rockchip rk3399
+Reset cause: POR
+Model: Pine64 RockPro64 v2.1
+DRAM:  4 GiB (total 3.9 GiB)
+PMIC:  RK808 
+Core:  323 devices, 35 uclasses, devicetree: separate
+MMC:   mmc@fe310000: 3, mmc@fe320000: 1, mmc@fe330000: 0
+Loading Environment from SPIFlash...SF:    Detected gd25q128 with page size 256 Bytes, erase size 4 KiB, total 16 MiB
+*** Warning - bad CRC, using default environment
+
+In:    serial,usbkbd
+Out:   serial,vidconsole
+Err:   serial,vidconsole
+Model: Pine64 RockPro64 v2.1
+Net:   eth0: ethernet@fe300000
+[?25h
+[2KHit any key to stop autoboot: 1[2KHit any key to stop autoboot: 0
+Couldn't set TPM 0 (rc = 1)
+7[r[999;999H[6n8Card did not respond to voltage select! : -110
+Card did not respond to voltage select! : -70
+Unable to open OP-TEE session (err=-19)
+mm_communicate failed!
+Cannot initialize UEFI sub-system
+=> 
+=> 
+=> 

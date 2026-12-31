@@ -5,8 +5,10 @@
 # rejection tests (OMN-162):
 #   Part A: yubiOS.rego rejects unpinned mutable tags, unapproved registries, and
 #           blanket docker.io/docker/* images, while allowing digest-pinned approved
-#           images and the narrow buildkit-syft-scanner:stable-1 carve-out without
-#           eval_conflict_error (OMN-157 Rego mutex rule).
+#           images, the digest-pinned buildkit-syft-scanner carve-out (OMN-157, pinned by
+#           OMN-219: the mutable :stable-1 tag is now denied) and the digest-only
+#           docker.io/0mniteck/build-cache mirror, without eval_conflict_error (OMN-157
+#           Rego mutex rule).
 #   Part B: tests/validate-pkcs11-uri.sh fails closed on a missing PKCS#11 module,
 #           missing Yubico slot, missing slot 9c key, or missing certificate.
 
@@ -62,6 +64,12 @@ assert len(deny_blocks) >= 2, "expected at least 2 deny reason blocks"
 for blk in deny_blocks:
     assert "not allow" in blk, f"OMN-157 violation: deny reason block missing `not allow` guard:\n{blk}"
 
+m = re.search(r'syft_scanner_digest\s*:=\s*"(sha256:[0-9a-f]{64})"', rego_src)
+assert m, "yubiOS.rego has no syft_scanner_digest constant (OMN-219)"
+SYFT_DIGEST = m.group(1)
+assert SYFT_DIGEST == "sha256:a190379321cf51fba8c284a1834555b55e7bf58d577d574db23370461defc430", SYFT_DIGEST
+assert not re.search(r'allow\s+if\s+input\.image\.ref\s*==\s*"docker\.io/docker/buildkit-syft-scanner:', rego_src), "mutable syft-scanner tag allow rule is back"
+
 def eval_rego(inp):
     if shutil.which("opa"):
         p = subprocess.run(
@@ -75,12 +83,20 @@ def eval_rego(inp):
     ref = img.get("ref", "")
     is_canon = bool(img.get("isCanonical", False))
     approved = any(ref.startswith(p) for p in prefixes)
-    allow = local or (approved and is_canon) or (ref == "docker.io/docker/buildkit-syft-scanner:stable-1")
+    mirror = ref.startswith(("docker.io/0mniteck/build-cache@", "docker.io/0mniteck/build-cache:"))
+    syft = ref.startswith(("docker.io/docker/buildkit-syft-scanner@", "docker.io/docker/buildkit-syft-scanner:"))
+    syft_pinned = syft and ref.endswith("@" + SYFT_DIGEST)
+    digest_only = mirror or syft
+    allow = local or (approved and is_canon) or (mirror and is_canon) or (syft_pinned and is_canon)
     reasons = []
-    if (not allow) and (not local) and (not approved):
+    if (not allow) and (not local) and (not approved) and (not digest_only):
         reasons.append(f"Image '{ref}' is not from an approved registry. Allowed: quay.io/fedora/, dhi.io/, ghcr.io/actions/, ghcr.io/hadolint/")
     if (not allow) and (not local) and approved and (not is_canon):
         reasons.append(f"Image '{ref}' uses a mutable tag. Pin to a digest: FROM {ref}@sha256:<hash>")
+    if (not allow) and (not local) and digest_only and (not is_canon):
+        reasons.append(f"Image '{ref}' must be digest-pinned (mutable tags are refused for this repository)")
+    if (not allow) and (not local) and syft and is_canon and (not syft_pinned):
+        reasons.append(f"SBOM generator '{ref}' is not the pinned digest {SYFT_DIGEST}")
     if allow:
         reasons.append("Build allowed.")
     if len(reasons) > 1:
@@ -94,7 +110,13 @@ cases = [
     ("unpinned :latest tag on approved registry", {"local": False, "image": {"ref": "quay.io/fedora/fedora-bootc:latest", "isCanonical": False}}, False, "uses a mutable tag"),
     ("digest-only quay.io/fedora base image (OMN-170 canonical form)", {"local": False, "image": {"ref": "quay.io/fedora/fedora-bootc@sha256:" + "b"*64, "isCanonical": True}}, True, "Build allowed."),
     ("legacy tag+digest quay.io/fedora base image", {"local": False, "image": {"ref": "quay.io/fedora/fedora-bootc:45@sha256:" + "b"*64, "isCanonical": True}}, True, "Build allowed."),
-    ("buildkit-syft-scanner carve-out (OMN-157)", {"local": False, "image": {"ref": "docker.io/docker/buildkit-syft-scanner:stable-1", "isCanonical": False}}, True, "Build allowed."),
+    ("buildkit-syft-scanner pinned digest (OMN-157, OMN-219)", {"local": False, "image": {"ref": "docker.io/docker/buildkit-syft-scanner@" + SYFT_DIGEST, "isCanonical": True}}, True, "Build allowed."),
+    ("buildkit-syft-scanner mutable :stable-1 tag denied (OMN-219)", {"local": False, "image": {"ref": "docker.io/docker/buildkit-syft-scanner:stable-1", "isCanonical": False}}, False, "must be digest-pinned"),
+    ("buildkit-syft-scanner wrong digest denied (OMN-219)", {"local": False, "image": {"ref": "docker.io/docker/buildkit-syft-scanner@sha256:" + "c"*64, "isCanonical": True}}, False, "is not the pinned digest"),
+    ("digest-pinned build-cache mirror (B-REPRO-MIRROR)", {"local": False, "image": {"ref": "docker.io/0mniteck/build-cache@sha256:" + "d"*64, "isCanonical": True}}, True, "Build allowed."),
+    ("mutable build-cache mirror tag denied", {"local": False, "image": {"ref": "docker.io/0mniteck/build-cache:fedora-bootc-45", "isCanonical": False}}, False, "must be digest-pinned"),
+    ("build-cache look-alike repository denied", {"local": False, "image": {"ref": "docker.io/0mniteck/build-cache-evil@sha256:" + "d"*64, "isCanonical": True}}, False, "is not from an approved registry"),
+    ("local context always allowed", {"local": True}, True, "Build allowed."),
 ]
 
 for label, inp, exp_allow, exp_substr in cases:

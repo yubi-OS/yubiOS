@@ -3,6 +3,8 @@ Description=yubiOS first-boot firmware validation (CHIPSEC)
 Documentation=https://github.com/yubi-OS/yubiOS/blob/main/docs/ADR.md#adr-024-chipsec-first-boot-firmware-validation-as-a-portable-service
 ConditionSecurity=measured-os
 ConditionFirstBoot=yes
+# CHIPSEC is an x86 platform-firmware suite: on ARM64 (RK3588/RK3399) it only reports WARN.
+ConditionArchitecture=x86-64
 Before=yubiOS-enroll.service
 
 [Service]

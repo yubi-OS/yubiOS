@@ -6,8 +6,12 @@ kargs = [
   # so bootc-root-setup's bind-mounts of state/deploy/<digest>/etc -> /etc and
   # state/deploy/<digest>/var -> /var are writable (while composefs EROFS / and
   # /sysroot remain read-only).
+  "root=LABEL=yubiOS-root",
   "rw",
   "fsck.repair=yes",
+  # ADR-039: a kernel or initramfs panic reboots after 10 s (the kernel default
+  # CONFIG_PANIC_TIMEOUT=0 hangs forever), so the BLS boot counter can fall back.
+  "panic=10",
   # Disable SELinux enforcing on the composefs rootfs (yubiOS enforces BPF-LSM
   # RestrictFileSystems= and systemd service sandboxing; container builds on
   # Ubuntu runners and `bootc install --disable-selinux` do not write SELinux
@@ -15,13 +19,16 @@ kargs = [
   # and systemd-homed at boot).
   "selinux=0",
   # Preload OP-TEE and fTPM drivers as early as possible in initramfs.
-  "rd.driver.pre=tee,optee,tpm_ftpm_tee,rockchipdrm,dw_hdmi_qp,phy_rockchip_samsung_hdptx,analogix_dp",
+  "rd.driver.pre=tee,optee,tpm_ftpm_tee",
   # Force kernel IMA TCB measurement policy on with SHA-256 digests from early
   # boot (even when kernel init_ima runs before modular optee/tpm_ftpm_tee load
   # and enters TPM-bypass mode, IMA still hashes and records all executed
   # binaries, mmap'd libraries, kernel modules, firmware, and root-read files
-  # in /sys/kernel/security/ima/ascii_runtime_measurements; /usr execution
-  # appraisal is enforced by composefs + fs-verity).
+  # in /sys/kernel/security/ima/ascii_runtime_measurements). Enforcement is
+  # scoped per ADR-035: composefs verity=require protects the image (lower)
+  # layer; the /usr A/B overlay upper is read-only by default (yubiOS-usr-txn)
+  # and its manifest digest is attested; IMA appraises only the signed custom
+  # policy (POLICY_CHECK).
   "ima_policy=tcb",
   "ima_hash=sha256",
   "rd.luks=1",
@@ -30,9 +37,15 @@ kargs = [
   # hidraw is built-in or auto-loaded by udev.
   # fido2-device=auto is set in /etc/crypttab by yubiOS-enroll-luks,
   # not as a global karg, to avoid affecting non-encrypted partitions.
-  "audit=0",
+  # ADR-035: kernel audit on. auditd (audit package, enabled in Containerfile)
+  # is the unicast netlink consumer, so records stay off printk and the serial
+  # console; the backlog absorbs the burst before auditd starts. Keep the audit
+  # entry below on its own line: Containerfile.dev anchors its dev-karg sed on it.
+  "audit=1",
+  "audit_backlog_limit=8192",
   "splash",
   "quiet",
+  "systemd.show_status=1",
   # To enable boot logo add plymouth.ignore-serial-consoles
   "no_console_suspend",
 ]

@@ -1,0 +1,266 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: yubiOS CI <ci@yubi-os.invalid>
+Date: Sun, 20 Dec 2026 00:00:00 +0000
+Subject: [PATCH] cmd: yubios_rollback: read-only OP-TEE anti-rollback check
+
+Add "yubios_rollback check [image_svn]" (CONFIG_CMD_YUBIOS_ROLLBACK). It
+opens the yubios.rollback.pta pseudo TA (8f3c1e2a-4b6d-4c1e-9a51-
+0e7b2d46c388) with TEE_LOGIN_PUBLIC, reads GET_STATE (command 1) and falls
+back to GET (command 0) on firmware that answers NOT_IMPLEMENTED.
+
+  no TEE or no PTA            YUBIOS_ROLLBACK_SKIP backend=none reason=no-pta
+  RK3399 HUK unprovisioned    YUBIOS_ROLLBACK_SKIP reason=huk-unprovisioned
+  RK3399 RPMB key absent      YUBIOS_ROLLBACK_SKIP reason=rpmb-key-unprogrammed
+  image_svn < hw counter      YUBIOS_ROLLBACK_REFUSED, hang()
+  otherwise                   YUBIOS_ROLLBACK_OK, yubios_rollback_svn env
+
+image_svn defaults to CONFIG_YUBIOS_FW_SVN. The command never asks OP-TEE
+to program OTP or write RPMB. yubiOS ADR-038, OMN-46.
+
+Signed-off-by: yubiOS CI <ci@yubi-os.invalid>
+---
+ cmd/Kconfig           |  20 +++++
+ cmd/Makefile          |   1 +
+ cmd/yubios_rollback.c | 190 ++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 211 insertions(+)
+ create mode 100644 cmd/yubios_rollback.c
+
+diff --git a/cmd/Kconfig b/cmd/Kconfig
+index c64ca18..6473233 100644
+--- a/cmd/Kconfig
++++ b/cmd/Kconfig
+@@ -1562,6 +1562,26 @@ config CMD_OPTEE_RPMB
+ 	  in the Replay Protection Memory Block partition in eMMC by
+ 	  using Persistent Objects in OPTEE
+ 
++config CMD_YUBIOS_ROLLBACK
++	bool "yubiOS OP-TEE anti-rollback check"
++	depends on OPTEE
++	help
++	  Add the yubios_rollback command. "yubios_rollback check" reads the
++	  yubios.rollback.pta OP-TEE pseudo TA and hangs when the firmware
++	  security version (YUBIOS_FW_SVN) is below the hardware counter.
++	  It prints YUBIOS_ROLLBACK_SKIP and continues when the TEE or the
++	  PTA is absent, or when the RK3399 HUK or RPMB key is unprovisioned.
++	  The command is read-only and never programs OTP or RPMB.
++
++config YUBIOS_FW_SVN
++	int "yubiOS firmware security version"
++	depends on CMD_YUBIOS_ROLLBACK
++	default 0
++	help
++	  Security version of this firmware build. "yubios_rollback check"
++	  refuses to continue the boot when it is below the counter that
++	  OP-TEE reports.
++
+ config CMD_OPTEE
+ 	bool "Enable OP-TEE commands"
+ 	depends on OPTEE
+diff --git a/cmd/Makefile b/cmd/Makefile
+index 7c3db81..473ad87 100644
+--- a/cmd/Makefile
++++ b/cmd/Makefile
+@@ -123,6 +123,7 @@ obj-$(CONFIG_CMD_SLEEP) += sleep.o
+ obj-$(CONFIG_CMD_MMC) += mmc.o
+ obj-$(CONFIG_CMD_OPTEE_RPMB) += optee_rpmb.o
+ obj-$(CONFIG_CMD_OPTEE) += optee.o
++obj-$(CONFIG_CMD_YUBIOS_ROLLBACK) += yubios_rollback.o
+ obj-$(CONFIG_CMD_MP) += mp.o
+ obj-$(CONFIG_CMD_MTD) += mtd.o
+ obj-$(CONFIG_CMD_MTDPARTS) += mtdparts.o
+diff --git a/cmd/yubios_rollback.c b/cmd/yubios_rollback.c
+new file mode 100644
+index 0000000..2d0ce0e
+--- /dev/null
++++ b/cmd/yubios_rollback.c
+@@ -0,0 +1,190 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * yubiOS anti-rollback check (ADR-038, OMN-46).
++ *
++ * Reads the yubios.rollback.pta OP-TEE pseudo TA and refuses to boot a
++ * firmware image whose CONFIG_YUBIOS_FW_SVN is below the hardware counter.
++ * Read-only: it never asks OP-TEE to program OTP or write RPMB.
++ *
++ * PTA ABI (locked with optee_os, Wave 3):
++ *   CMD 0 GET       OUT,OUT      p0=(hw_index, capacity) p1=(raw_w0, raw_w1)
++ *   CMD 1 GET_STATE OUT,OUT,OUT  p0=(hw_index, capacity)
++ *                                p1=(sim_index, mode_flags | backend_id << 8)
++ *                                p2=(raw_w0, raw_w1)
++ * Firmware that predates CMD 1 answers NOT_IMPLEMENTED; the command then
++ * falls back to CMD 0 and reports backend rk3588-otp.
++ */
++
++#include <command.h>
++#include <env.h>
++#include <errno.h>
++#include <hang.h>
++#include <stdio.h>
++#include <tee.h>
++#include <vsprintf.h>
++#include <linux/string.h>
++
++#define PTA_YUBIOS_ROLLBACK_UUID { 0x8f3c1e2a, 0x4b6d, 0x4c1e, \
++	{ 0x9a, 0x51, 0x0e, 0x7b, 0x2d, 0x46, 0xc3, 0x88 } }
++
++#define PTA_YUBIOS_ROLLBACK_CMD_GET		0
++#define PTA_YUBIOS_ROLLBACK_CMD_GET_STATE	1
++
++#define YUBIOS_ROLLBACK_FLAG_BLOCKED_HUK	0x10
++#define YUBIOS_ROLLBACK_FLAG_RPMB_NO_KEY	0x20
++
++#define YUBIOS_ROLLBACK_BACKEND_RK3588_OTP	1
++#define YUBIOS_ROLLBACK_BACKEND_RK3399_RPMB	2
++#define YUBIOS_ROLLBACK_BACKEND_QEMU_RAM	3
++
++struct yubios_rollback_state {
++	u32 hw_index;
++	u32 capacity;
++	u32 flags;
++	u32 backend;
++};
++
++static const char *yubios_rollback_backend_name(u32 backend)
++{
++	switch (backend) {
++	case YUBIOS_ROLLBACK_BACKEND_RK3588_OTP:
++		return "rk3588-otp";
++	case YUBIOS_ROLLBACK_BACKEND_RK3399_RPMB:
++		return "rk3399-rpmb";
++	case YUBIOS_ROLLBACK_BACKEND_QEMU_RAM:
++		return "qemu-ram";
++	default:
++		return "unknown";
++	}
++}
++
++static bool yubios_rollback_not_implemented(u32 ret)
++{
++	return ret == TEE_ERROR_NOT_IMPLEMENTED ||
++	       ret == TEE_ERROR_NOT_SUPPORTED;
++}
++
++/*
++ * Returns 0 and fills @st, -ENOENT when there is no TEE or no rollback PTA in
++ * this firmware, or -EIO with *@tee_ret set when the PTA answered an error.
++ */
++static int yubios_rollback_read(struct yubios_rollback_state *st,
++				u32 *tee_ret)
++{
++	const struct tee_optee_ta_uuid uuid = PTA_YUBIOS_ROLLBACK_UUID;
++	struct tee_open_session_arg sarg;
++	struct tee_invoke_arg iarg;
++	struct tee_param p[3];
++	struct udevice *tee;
++	int rc;
++
++	*tee_ret = TEE_SUCCESS;
++	tee = tee_find_device(NULL, NULL, NULL, NULL);
++	if (!tee)
++		return -ENOENT;
++
++	memset(&sarg, 0, sizeof(sarg));
++	tee_optee_ta_uuid_to_octets(sarg.uuid, &uuid);
++	sarg.clnt_login = TEE_LOGIN_PUBLIC;
++	rc = tee_open_session(tee, &sarg, 0, NULL);
++	if (rc)
++		return -ENOENT;
++	if (sarg.ret) {
++		*tee_ret = sarg.ret;
++		return sarg.ret == TEE_ERROR_ITEM_NOT_FOUND ? -ENOENT : -EIO;
++	}
++
++	memset(&iarg, 0, sizeof(iarg));
++	memset(p, 0, sizeof(p));
++	iarg.func = PTA_YUBIOS_ROLLBACK_CMD_GET_STATE;
++	iarg.session = sarg.session;
++	p[0].attr = TEE_PARAM_ATTR_TYPE_VALUE_OUTPUT;
++	p[1].attr = TEE_PARAM_ATTR_TYPE_VALUE_OUTPUT;
++	p[2].attr = TEE_PARAM_ATTR_TYPE_VALUE_OUTPUT;
++	rc = tee_invoke_func(tee, &iarg, 3, p);
++	if (!rc && !iarg.ret) {
++		st->hw_index = p[0].u.value.a;
++		st->capacity = p[0].u.value.b;
++		st->flags = p[1].u.value.b & 0xff;
++		st->backend = (p[1].u.value.b >> 8) & 0xff;
++	} else if (!rc && yubios_rollback_not_implemented(iarg.ret)) {
++		/* Firmware before GET_STATE: CMD 0 only, rk3588 OTP backend. */
++		memset(&iarg, 0, sizeof(iarg));
++		memset(p, 0, sizeof(p));
++		iarg.func = PTA_YUBIOS_ROLLBACK_CMD_GET;
++		iarg.session = sarg.session;
++		p[0].attr = TEE_PARAM_ATTR_TYPE_VALUE_OUTPUT;
++		p[1].attr = TEE_PARAM_ATTR_TYPE_VALUE_OUTPUT;
++		rc = tee_invoke_func(tee, &iarg, 2, p);
++		if (!rc && !iarg.ret) {
++			st->hw_index = p[0].u.value.a;
++			st->capacity = p[0].u.value.b;
++			st->flags = 0;
++			st->backend = YUBIOS_ROLLBACK_BACKEND_RK3588_OTP;
++		}
++	}
++	tee_close_session(tee, sarg.session);
++	if (rc)
++		return -EIO;
++	if (iarg.ret) {
++		*tee_ret = iarg.ret;
++		return -EIO;
++	}
++	return 0;
++}
++
++/* yubios_rollback check [image_svn]   (default CONFIG_YUBIOS_FW_SVN) */
++static int do_yubios_rollback(struct cmd_tbl *cmdtp, int flag, int argc,
++			      char *const argv[])
++{
++	struct yubios_rollback_state st = { 0 };
++	const char *name;
++	u32 svn = CONFIG_YUBIOS_FW_SVN;
++	u32 tee_ret;
++	int rc;
++
++	if (argc < 2 || strcmp(argv[1], "check"))
++		return CMD_RET_USAGE;
++	if (argc > 2)
++		svn = dectoul(argv[2], NULL);
++
++	rc = yubios_rollback_read(&st, &tee_ret);
++	if (rc == -ENOENT) {
++		printf("[yubiOS] YUBIOS_ROLLBACK_SKIP backend=none reason=no-pta\n");
++		return CMD_RET_SUCCESS;
++	}
++	if (rc) {
++		/* PTA present but unreadable or corrupt: fail closed. */
++		printf("[yubiOS] YUBIOS_ROLLBACK_ERR rc=%d tee_ret=0x%08x\n",
++		       rc, tee_ret);
++		hang();
++	}
++
++	name = yubios_rollback_backend_name(st.backend);
++	if (st.flags & YUBIOS_ROLLBACK_FLAG_BLOCKED_HUK) {
++		printf("[yubiOS] YUBIOS_ROLLBACK_SKIP backend=%s reason=huk-unprovisioned\n",
++		       name);
++		return CMD_RET_SUCCESS;
++	}
++	if (st.flags & YUBIOS_ROLLBACK_FLAG_RPMB_NO_KEY) {
++		printf("[yubiOS] YUBIOS_ROLLBACK_SKIP backend=%s reason=rpmb-key-unprogrammed\n",
++		       name);
++		return CMD_RET_SUCCESS;
++	}
++	if (svn < st.hw_index) {
++		printf("[yubiOS] YUBIOS_ROLLBACK_REFUSED backend=%s svn=%u image_svn=%u\n",
++		       name, st.hw_index, svn);
++		hang();
++	}
++
++	env_set_ulong("yubios_rollback_svn", st.hw_index);
++	printf("[yubiOS] YUBIOS_ROLLBACK_OK backend=%s svn=%u image_svn=%u capacity=%u\n",
++	       name, st.hw_index, svn, st.capacity);
++	return CMD_RET_SUCCESS;
++}
++
++U_BOOT_CMD(yubios_rollback, 3, 0, do_yubios_rollback,
++	   "yubiOS OP-TEE anti-rollback check (read-only)",
++	   "check [image_svn]\n"
++	   "    - compare image_svn (default CONFIG_YUBIOS_FW_SVN) with the\n"
++	   "      yubios.rollback.pta hardware counter; hang on a downgrade");

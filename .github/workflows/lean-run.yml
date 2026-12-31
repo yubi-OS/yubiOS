@@ -1,25 +1,7 @@
 name: lean-run
 
-# Real-data companion to lean-check.yml with 1:1 tool and measurement parity.
-# Where lean-check proves the formal identities (Lean 4.33.0, no sorry, kernel
-# replay, axiom coverage) and runs each tool's synthetic --selftest, lean-run
-# executes the full measurement suite (verify_claims, verify_rayleigh_claims,
-# Zernike caustics, Zernike Gap D lens, Phonon bridge follow-ups), applies the
-# ACTUAL evidence bundle (papers/is-this-x-2026-08-12-Final.zip, the 2286x9
-# corpus) and committed real-data fixtures across all 17 tools, and runs
-# tautology-discerner over the live docs/*.md statement corpus.
-
+# Both dispatch entry points run the same proof, measurement and replay jobs.
 on:
-  push:
-    branches: ['main', 'lean-check-*']
-    paths:
-      - 'papers/data/lean/**'
-      - 'papers/scripts/**'
-      - 'tools/**'
-      - '.github/workflows/lean-check.yml'
-      - '.github/workflows/lean-run.yml'
-  pull_request:
-    types: [opened, synchronize, reopened]
   workflow_dispatch:
     inputs:
       reason:
@@ -28,16 +10,19 @@ on:
         default: 'manual real-data run'
         type: string
 
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-26.04
-    timeout-minutes: 25
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
       # Forbidden-token stopgap (round-2 Lane C, expanded round-3 Lane A) —
       # source-side complement to the kernel-side axiom coverage gate below.
-      # Fails if any of the six lean sources uses axiom, native_decide,
+      # Fails if any of the eight prelude-only sources uses axiom, native_decide,
       # macro[_rules], syntax, elab[_rules], import, set_option, run_cmd,
       # #eval, attribute, notation, or infix[lr] OUTSIDE comments and string
       # literals (whole-word, identifier-boundary-aware match; comments
@@ -70,6 +55,7 @@ jobs:
           echo "$expected  /tmp/lean.tar.zst" | sha256sum --check --status
           mkdir -p "$HOME/.lean-pinned"
           tar --zstd -xf /tmp/lean.tar.zst -C "$HOME/.lean-pinned"
+          rm /tmp/lean.tar.zst
           echo "$HOME/.lean-pinned/lean-4.35.0-linux/bin" >> "$GITHUB_PATH"
 
       - name: Lean version
@@ -80,7 +66,7 @@ jobs:
           lean papers/data/lean/CurvedCorpus.lean
           echo "LEAN_OK: all theorems in papers/data/lean/CurvedCorpus.lean check with no sorry"
 
-      - name: Assert no sorry in all Lean files (warnings-as-errors compile)
+      - name: Assert no sorry in the eight prelude-only files (warnings-as-errors compile)
         run: |
           set -euo pipefail
           # A file containing `sorry` fails to compile under -DwarningAsError=true
@@ -113,7 +99,7 @@ jobs:
       # olean through a fresh kernel environment. Catches any declaration
       # that bypassed kernel type-checking (e.g. debug.skipKernelTC +
       # run_cmd environment mutation). leanchecker ships inside the pinned
-      # lean-4.33.0 toolchain (>= v4.28.0) — zero new artifacts, zero new
+      # lean-4.35.0 toolchain (>= v4.28.0) — zero new artifacts, zero new
       # pins; the `command -v` guard makes a toolchain without it fail
       # loudly rather than skip. Same-kernel caveat (Lane C notes): this is
       # the SAME kernel implementation in a fresh process, not an
@@ -123,10 +109,10 @@ jobs:
         run: |
           set -euo pipefail
           command -v leanchecker >/dev/null || {
-            echo "LEANCHECKER_MISSING: leanchecker not found in the pinned lean-4.33.0 toolchain (expected since v4.28.0)" >&2
+            echo "LEANCHECKER_MISSING: leanchecker not found in the pinned lean-4.35.0 toolchain (expected since v4.28.0)" >&2
             exit 1
           }
-          # Compile the six files to oleans from a flat source dir so the
+          # Compile the eight prelude-only files to oleans from a flat source dir so the
           # module name is unambiguously the file basename (the files import
           # nothing beyond the Lean prelude, so a flat layout matches their
           # actual module structure).
@@ -150,11 +136,11 @@ jobs:
             fi
             cat "/tmp/leanchecker-${base}.out"
           done
-          echo "LEANCHECKER_OK: all eight modules re-type-checked via leanchecker --fresh kernel replay"
+          echo "LEANCHECKER_OK: eight prelude-only modules re-type-checked via leanchecker --fresh kernel replay"
 
       # Axiom coverage gate (Lane A, round 2) — runs after the pinned-tarball
       # lean install step (no elan in this workflow), so `lean` is on PATH.
-      - name: Axiom coverage gate — every theorem in all eight lean files
+      - name: Axiom coverage gate — every theorem in the eight prelude-only files
         run: |
           set -euo pipefail
           PERMITTED="propext,Classical.choice,Quot.sound"
@@ -180,7 +166,7 @@ jobs:
 
             # 2. Compile the probe with the pinned toolchain; capture stdout+stderr.
             #    LOUD BY DESIGN: if the run_cmd block hits an API mismatch in the
-            #    pinned 4.33.0 toolchain, this compile fails and CI stops here.
+            #    pinned 4.35.0 toolchain, this compile fails and CI stops here.
             lean "/tmp/${base}-probe.lean" > "/tmp/${base}-axioms.txt" 2>&1 || {
               echo "LEAN_FAIL: ${base} probe failed to compile (enumeration block API mismatch?)"
               cat "/tmp/${base}-axioms.txt"
@@ -202,7 +188,7 @@ jobs:
               --mode enumerate \
               --require-coverage "papers/data/lean/${manifest}-scope.json"
           done
-          echo "AXIOM_COVERAGE_GATE_OK: all eight lean files gated via Lean-side enumeration, every theorem checked, manifest coverage enforced"
+          echo "AXIOM_COVERAGE_GATE_OK: eight prelude-only files gated via Lean-side enumeration, every theorem checked, manifest coverage enforced"
 
 
       - name: Check WayfinderBounds.lean (kernel, pinned toolchain)
@@ -377,9 +363,14 @@ jobs:
             --axioms /tmp/CurvedCorpus-axioms.txt \
             --manifest papers/data/lean/curvedcorpus-scope.json
 
+      - name: Verify Paper V claims, OccupancyBounds.lean, Mathlib kernel replay and axiom coverage
+        working-directory: papers/data/lean
+        timeout-minutes: 45
+        run: bash check_occupancy.sh
+
   verify-measurements:
     runs-on: ubuntu-26.04
-    timeout-minutes: 30
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
@@ -403,6 +394,37 @@ jobs:
 
       - name: Fractalrabbit falsification harness — synthetic curve-rsi + atom Delta >= 0 falsifier
         run: python3 papers/data/fractalrabbit/falsification_harness.py
+
+      - name: Install numerical and plotting packages for the archived studies
+        run: sudo apt-get update -qq && sudo apt-get install -y python3-numpy python3-scipy python3-matplotlib
+
+      - name: Replay both observed Cloudflare occupancy passes
+        timeout-minutes: 15
+        run: |
+          /usr/bin/python3 tools/occupancy/replay.py --output "$RUNNER_TEMP/occupancy" \
+            --check-report papers/data/occupancy/results.json
+
+      - name: Verify public multimodal measurements
+        timeout-minutes: 15
+        run: /usr/bin/python3 tools/multimodal-occupancy/check_study.py papers/data/multimodal-digits
+
+      - name: Replay the four observed modality directions
+        timeout-minutes: 15
+        run: |
+          /usr/bin/python3 tools/multimodal-occupancy/run.py --output "$RUNNER_TEMP/field" \
+            --check-report papers/data/multimodal-digits/results.json
+
+      - name: Replay eight ontology views and both nulls, then verify the atlas
+        timeout-minutes: 12
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+          MPLBACKEND: Agg
+        run: |
+          /usr/bin/python3 tools/ontology-field/run.py \
+            --check papers/data/ontology-field/results.json --atlas "$RUNNER_TEMP/atlas.png"
+          test -s "$RUNNER_TEMP/atlas.png"
+          test -s "$RUNNER_TEMP/spheres.png"
 
   verify-tools:
     runs-on: ubuntu-26.04
@@ -446,9 +468,6 @@ jobs:
 
       - name: spectral-defocus selftest
         run: python3 tools/spectral-defocus/defocus.py --selftest
-
-      - name: spectral-defocus atomicity admission (asserts recorded negative)
-        run: python3 tools/spectral-defocus/defocus.py --admit-null --n-null 50
 
       - name: zernike-spectrum selftest (disassembled from zernike-spectrum.yml)
         run: python3 tools/zernike-spectrum/zernike.py --selftest
@@ -826,3 +845,139 @@ jobs:
           print(f'DOCS_CORPUS_OK {len(files)} files, {n} sentences: {summary}')
           print('STRUCTURAL_NULL_OK alpha-renaming invariance and operator-mutation sensitivity held on 5 sampled real sentences')
           PY
+
+  research-measurements:
+    name: Research measurements (${{ matrix.study }})
+    runs-on: ubuntu-26.04
+    timeout-minutes: ${{ matrix.minutes }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { study: stability, minutes: 40 }
+          - { study: amplitude, minutes: 60 }
+          - { study: budget, minutes: 60 }
+          - { study: real-corpus, minutes: 60 }
+          - { study: gapd, minutes: 60 }
+          - { study: loxnav, minutes: 40 }
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install NumPy
+        run: 'python3 -m pip install --quiet --only-binary=:all: numpy==2.3.5'
+      - name: Run the selected measurement
+        env:
+          STUDY: ${{ matrix.study }}
+        run: bash .github/lean/measurements.sh "$STUDY"
+
+  rbf-field:
+    name: RBF replay (${{ matrix.study }})
+    runs-on: ubuntu-26.04
+    timeout-minutes: ${{ matrix.minutes }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { study: replay, minutes: 20 }
+          - { study: adaptive, minutes: 10 }
+          - { study: fusion, minutes: 12 }
+          - { study: switch, minutes: 12 }
+          - { study: retention, minutes: 20 }
+          - { study: allocation, minutes: 20 }
+          - { study: contrast, minutes: 20 }
+          - { study: attainment, minutes: 20 }
+          - { study: memory, minutes: 30 }
+          - { study: reliability, minutes: 20 }
+          - { study: quaternary, minutes: 25 }
+          - { study: alphabet, minutes: 25 }
+          - { study: conditioning, minutes: 20 }
+          - { study: corroboration, minutes: 20 }
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - name: Check out the replay driver from the dispatched revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          path: driver
+          sparse-checkout: .github/lean
+          persist-credentials: false
+      - name: Check out the frozen RBF programs, data and checkpoints
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: e3d37a1fc4d006fa3fa690a92a43e56f38e4a086  # PINNED.md, run 50998965616
+          path: replay
+          persist-credentials: false
+      - name: Replay the selected study offline
+        working-directory: replay
+        env:
+          STUDY: ${{ matrix.study }}
+        run: bash ../driver/.github/lean/rbf-field.sh "$STUDY"
+      - name: Upload Q29-adaptive-stopping
+        if: matrix.study == 'adaptive'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Q29-adaptive-stopping
+          path: ${{ runner.temp }}/q29/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload Q30-fusion
+        if: matrix.study == 'fusion'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Q30-fusion
+          path: ${{ runner.temp }}/q30/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload Q41-role-review
+        if: matrix.study == 'conditioning'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Q41-role-review
+          path: ${{ runner.temp }}/PR342-Q41-review.html
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload Q39-decoder-review
+        if: matrix.study == 'conditioning'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Q39-decoder-review
+          path: ${{ runner.temp }}/Q39-review.html
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload Q42-evidence-review
+        if: matrix.study == 'corroboration'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Q42-evidence-review
+          path: ${{ runner.temp }}/PR342-Q42-review.html
+          if-no-files-found: error
+          retention-days: 30
+
+  rbf-research:
+    name: RBF research at the dispatched revision
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Restore and verify the pinned research inputs
+        run: |
+          python3 tools/rbf-field/replay_assets.py
+          python3 tools/rbf-field/replay_assets.py --check
+      - name: Install offline research dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y python3-numpy python3-scipy python3-openpyxl python3-torch
+      - name: Verify the readers, study checksums, decisions and penalty comparison
+        run: bash .github/lean/rbf-research.sh

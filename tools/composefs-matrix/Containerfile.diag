@@ -1,0 +1,30 @@
+# Both named contexts come from the current production Bake graph. Normalize
+# a separate copy for comparison without changing the shipped image.
+# hadolint ignore=DL3006
+FROM final-tree AS fixed-tree
+ARG SOURCE_DATE_EPOCH
+RUN touch -h -d "@${SOURCE_DATE_EPOCH}" / /run /boot /boot/EFI /boot/EFI/Linux /boot/EFI/systemd /boot/EFI/BOOT
+
+# hadolint ignore=DL3006
+FROM final-tree AS diag
+SHELL ["/bin/bash", "-eo", "pipefail", "-c"]
+RUN mkdir /diag && command -v objcopy
+# All three manifests must use the same relative paths.
+# hadolint ignore=DL3003
+RUN --mount=type=bind,from=stage-tree,target=/stage \
+    --mount=type=bind,from=final-tree,target=/final \
+    --mount=type=bind,from=fixed-tree,target=/fixed \
+    for tree in stage final fixed; do \
+      digest="$(bootc container compute-composefs-digest "/$tree")"; \
+      test -n "$digest"; \
+      echo "DIAG ${tree}_composefs=$digest" >> /diag/digests.txt; \
+      (cd "/$tree" && find . -xdev -printf '%y %m %U %G %T@ %s %p %l\n' | LC_ALL=C sort > "/diag/$tree.manifest"); \
+      (cd "/$tree" && getfattr -R -d -m - . > "/diag/$tree.xattr"); \
+    done
+RUN objcopy -O binary --only-section=.cmdline /boot/EFI/Linux/*.efi /diag/cmdline.bin && \
+    test -s /diag/cmdline.bin && \
+    printf 'DIAG uki_cmdline=' >> /diag/digests.txt && \
+    tr '\0' ' ' < /diag/cmdline.bin >> /diag/digests.txt && printf '\n' >> /diag/digests.txt
+
+FROM scratch AS export
+COPY --from=diag /diag/ /

@@ -150,6 +150,7 @@ stage_local_uboot_source() {
     cat > "$FW_BUILD_ROOT/u-boot/yubios_ftpm.config" <<'EOF'
 CONFIG_TEE=y
 CONFIG_OPTEE=y
+CONFIG_OPTEE_LIB=y
 CONFIG_TPM=y
 CONFIG_TPM_V2=y
 CONFIG_TPM2_FTPM_TEE=y
@@ -181,14 +182,28 @@ build_local_qemu_uboot() {
 }
 
 build_local_optee_stack() {
-    local devkit stripped tee_bin
+    local devkit early_console stripped tee_bin
     local -a optee_args
+
+    early_console="${YUBIOS_OPTEE_EARLY_CONSOLE:-n}"
+    [[ "$early_console" == y || "$early_console" == n ]] || \
+        die "YUBIOS_OPTEE_EARLY_CONSOLE must be 'y' or 'n' (got: $early_console)"
 
     clone_local_pinned_source https://github.com/yubi-OS/optee_os \
         "$LOCAL_OPTEE_OS_REF" "$FW_BUILD_ROOT/optee_os"
     optee_args=(PLATFORM="$FW_OPTEE_PLATFORM")
     if [[ -n "$FW_OPTEE_FLAVOR" ]]; then
         optee_args+=(PLATFORM_FLAVOR="$FW_OPTEE_FLAVOR")
+    fi
+    if [[ "$FW_OPTEE_PLATFORM" == rockchip ]]; then
+        optee_args+=(CFG_EARLY_CONSOLE="$early_console")
+    fi
+    if [[ "$FW_OPTEE_FLAVOR" == rk3399 ]]; then
+        optee_args+=(
+            CFG_DRAM_BASE=0x00200000
+            CFG_DRAM_SIZE=0xf7e00000
+            CFG_8250_UART_FLUSH_TIMEOUT=y
+        )
     fi
     make -C "$FW_BUILD_ROOT/optee_os" -j"$(nproc)" \
         "${optee_args[@]}" \
@@ -317,6 +332,7 @@ build_local_rockchip_uboot() {
         "$FW_BUILD_ROOT/u-boot/yubios_ftpm.config"
     make -C "$FW_BUILD_ROOT/u-boot" \
         CROSS_COMPILE="$FW_AARCH64_PREFIX" ARCH=arm olddefconfig
+    grep -qx 'CONFIG_OPTEE_LIB=y' "$FW_BUILD_ROOT/u-boot/.config"
     grep -E 'CONFIG_ROCKCHIP_RK(3399|3588)=y|CONFIG_ROCKCHIP_EXTERNAL_TPL=y|CONFIG_SPL_ATF=y|CONFIG_TPM2_FTPM_TEE=y' \
         "$FW_BUILD_ROOT/u-boot/.config" | tee "$FW_BUILD_ROOT/u-boot-config-summary.txt"
     make -C "$FW_BUILD_ROOT/u-boot" -j"$(nproc)" \
@@ -376,6 +392,7 @@ write_local_firmware_build_manifest() {
         printf 'edk2_platforms_ref=%s\n' "$LOCAL_EDK2_PLATFORMS_REF"
         printf 'ms_tpm_ref=%s\n' "$LOCAL_MS_TPM_REF"
         printf 'ftpm_uuid=%s\n' "$LOCAL_FTPM_UUID"
+        printf 'optee_early_console=%s\n' "${YUBIOS_OPTEE_EARLY_CONSOLE:-n}"
         if [[ "$FW_BUILD_KIND" == qemu ]]; then
             printf '%s\n' 'signature_envelope=TF-A CREATE_KEYS=1; excluded from byte-for-byte proof'
         fi

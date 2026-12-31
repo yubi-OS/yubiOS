@@ -29,6 +29,11 @@ on:
         type: boolean
         required: true
         description: Push dev/test image to Docker Hub (multi-arch manifest)?
+      x86_diagnostic:
+        description: 'TEST ONLY: embed rd.break=pre-mount in the x86 UKI; publish under dev-diagnostic tags.'
+        required: false
+        default: false
+        type: boolean
       ci_callback:
         description: 'Internal: call back to ci.yml when this workflow finishes.'
         required: false
@@ -85,6 +90,7 @@ permissions:
   actions: write
 
 env:
+  DEV_TAG_PREFIX: ${{ inputs.x86_diagnostic && 'dev-diagnostic' || 'dev' }}
   BUILDKIT_IMAGE: docker.io/moby/buildkit:v0.35.0@sha256:aa632b921ef07411d2cb77292cd34213d4f7b384001d6fceef1e1f25bf9752bb # v0.35.0
 
 jobs:
@@ -109,7 +115,7 @@ jobs:
       credentials:
         username: 0mniteck42
         password: ${{ secrets.DOCKER }}
-      image: docker://dhi.io/debian-base@sha256:120051dda16c2611454d2c54a0959f23f80c32493d0e528a5d1348bca82dfbc8 # trixie-debian13-dev — auto-resolves to ${{ matrix.arch }}
+      image: docker://dhi.io/debian-base@sha256:610d4b9ddec0dc7078e2dbcc43ab96945aefcf80f5ca315afeeb195a0e7f3b40 # trixie-debian13-dev — auto-resolves to ${{ matrix.arch }}
     steps:
       - name: Install git for checkout and reproducibility
         run: |
@@ -277,7 +283,7 @@ jobs:
             -v /run/yubios-hsm:/run/yubios-hsm \
             -v "$PWD:/work" \
             -w /work \
-            "dhi.io/debian-base@sha256:120051dda16c2611454d2c54a0959f23f80c32493d0e528a5d1348bca82dfbc8" \
+            "dhi.io/debian-base@sha256:610d4b9ddec0dc7078e2dbcc43ab96945aefcf80f5ca315afeeb195a0e7f3b40" \
             bash -c '
               set -euo pipefail
               apt-get update -qq
@@ -300,6 +306,23 @@ jobs:
             --builder hardened \
             --file yubiOS-bake.hcl \
             yubios-dev-ci
+          if [ "$DEV_TAG_PREFIX" = dev-diagnostic ]; then
+            UKI="${RUNNER_TEMP}/diagnostic.efi"
+            docker -H unix:///run/docker-rootless/docker.sock run --rm --entrypoint /bin/sh \
+              "yubios:${DEV_TAG_PREFIX}-${ARCH}" -ec 'set -- /boot/EFI/Linux/*.efi; test "$#" -eq 1; cat "$1"' > "$UKI"
+            CMDLINE="$(python3 scripts/extract_uki_cmdline.py "$UKI" | tr -d '\000\r\n')"
+            printf '%s\n' "$CMDLINE"
+            printf '%s\n' "$CMDLINE" | grep -Fq 'root=LABEL=yubiOS-root'
+            printf '%s\n' "$CMDLINE" | grep -Fq 'composefs.digest='
+            printf '%s\n' "$CMDLINE" | grep -Fq 'composefs='
+            if [ "$ARCH" = amd64 ]; then
+              printf '%s\n' "$CMDLINE" | tr ' ' '\n' | grep -Fxq 'rd.break=pre-mount'
+            elif printf '%s\n' "$CMDLINE" | tr ' ' '\n' | grep -Fxq 'rd.break=pre-mount'; then
+              echo "::error::ARM64 UKI unexpectedly contains the x86 diagnostic break"
+              exit 1
+            fi
+            rm -f "$UKI"
+          fi
 
       - name: Prove two clean dev OCI builds match
         if: matrix.arch == 'arm64'
@@ -346,8 +369,8 @@ jobs:
       actions: write
       id-token: write
     env:
-      DEV_SHA_TAG: 0mniteck/yubios:dev-${{ github.sha }}
-      DEV_FLOATING_TAG: 0mniteck/yubios:dev
+      DEV_SHA_TAG: 0mniteck/yubios:${{ inputs.x86_diagnostic && 'dev-diagnostic' || 'dev' }}-${{ github.sha }}
+      DEV_FLOATING_TAG: 0mniteck/yubios:${{ inputs.x86_diagnostic && 'dev-diagnostic' || 'dev' }}
     container:
       options: --privileged
       volumes:
@@ -355,7 +378,7 @@ jobs:
       credentials:
         username: 0mniteck42
         password: ${{ secrets.DOCKER }}
-      image: docker://dhi.io/debian-base@sha256:120051dda16c2611454d2c54a0959f23f80c32493d0e528a5d1348bca82dfbc8 # trixie-debian13-dev
+      image: docker://dhi.io/debian-base@sha256:610d4b9ddec0dc7078e2dbcc43ab96945aefcf80f5ca315afeeb195a0e7f3b40 # trixie-debian13-dev
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 — see PINNED.md
@@ -455,13 +478,13 @@ jobs:
         # d2646452 dispatched `dev-d2646452` (short) but the workflow only
         # pushed `dev-d264645271cdc...` (full) -- "manifest unknown".
         run: |
-          DEV_SHORT_SHA_TAG="0mniteck/yubios:dev-${GITHUB_SHA:0:8}"
+          DEV_SHORT_SHA_TAG="0mniteck/yubios:${DEV_TAG_PREFIX}-${GITHUB_SHA:0:8}"
           docker -H unix:///run/docker-rootless/docker.sock buildx imagetools create \
             -t "$DEV_SHA_TAG" \
             -t "$DEV_FLOATING_TAG" \
             -t "$DEV_SHORT_SHA_TAG" \
-            "0mniteck/yubios:dev-${{ github.sha }}-amd64" \
-            "0mniteck/yubios:dev-${{ github.sha }}-arm64"
+            "${DEV_SHA_TAG}-amd64" \
+            "${DEV_SHA_TAG}-arm64"
 
       - name: Verify manifest list
         run: docker -H unix:///run/docker-rootless/docker.sock buildx imagetools inspect "$DEV_SHA_TAG"
@@ -476,7 +499,7 @@ jobs:
       - name: Resolve image digest + extract BuildKit attestations
         id: resolve
         env:
-          IMAGE_TAG: 0mniteck/yubios:dev-${{ github.sha }}
+          IMAGE_TAG: 0mniteck/yubios:${{ inputs.x86_diagnostic && 'dev-diagnostic' || 'dev' }}-${{ github.sha }}
         run: |
           set -euo pipefail
           DIGEST=$(docker -H unix:///run/docker-rootless/docker.sock buildx imagetools inspect "$IMAGE_TAG" --format '{{.Manifest.Digest}}')
@@ -490,7 +513,7 @@ jobs:
 
       - name: cosign sign (keyless OIDC, GitHub Actions)
         env:
-          IMAGE_REF: 0mniteck/yubios:dev-${{ github.sha }}@${{ steps.resolve.outputs.DIGEST }}
+          IMAGE_REF: ${{ env.DEV_SHA_TAG }}@${{ steps.resolve.outputs.DIGEST }}
           COSIGN_PASSWORD: ''
         run: |
           for attempt in 1 2 3 4 5; do
@@ -525,7 +548,7 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq jq
       - name: Verify published image attestations + cosign signature
         env:
-          IMAGE_TAG: 0mniteck/yubios:dev-${{ github.sha }}
+          IMAGE_TAG: 0mniteck/yubios:${{ inputs.x86_diagnostic && 'dev-diagnostic' || 'dev' }}-${{ github.sha }}
           WORKFLOW_FILE: ci_dev_image.yml
         run: |
           WORKFLOW_FILES="${WORKFLOW_FILE%.yml}" \
@@ -534,7 +557,7 @@ jobs:
 
   ci-callback:
     name: Callback to ci.yml orchestrator
-    if: ${{ always() && github.event_name == 'workflow_dispatch' && inputs.ci_callback == true }}
+    if: ${{ always() && github.event_name == 'workflow_dispatch' && inputs.ci_callback == true && !inputs.x86_diagnostic }}
     needs: [build, merge-manifest]
     runs-on: ubuntu-26.04
     permissions:

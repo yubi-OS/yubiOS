@@ -4,11 +4,13 @@
 
 # yubiOS Operational Playbook: Fork, Flash, Enroll, Desktop & Upgrade Lifecycle
 
-**Last updated:** 2026-11-22 · [**Technical Preview Quick Start (`TECHNICAL_PREVIEW.md`)**](TECHNICAL_PREVIEW.md) · [**Live Hardware Asciicast Demo**](https://asciinema.org/a/aOcdiuog37NJ9vyv)
+**Last updated:** 2026-12-16 · [**Beta Operator Quick Start (`TECHNICAL_PREVIEW.md`)**](TECHNICAL_PREVIEW.md) · [**Live Hardware Asciicast Demo**](https://asciinema.org/a/aOcdiuog37NJ9vyv)
 
 </div>
 
 **Retained hardware logs:**
+- [`refs/logs/fvf50-rk3588-latest-production-2026-12-16.log`](refs/logs/fvf50-rk3588-latest-production-2026-12-16.log): production `:latest` (`c3bb081e`, flash run `49525329171`) on Radxa ROCK 5B (`rk3588`): 5/5 `channel=production` enrollment with `PK_NULL_PURGED`, `SB_LOCKDOWN_OK` and `SB_RESIGN_OK`, then a second boot with `SB_LOCKDOWN_OK context=boot`, FIDO2 LUKS2 unlock, read-only `/usr` (empty upper), `audit=1` and a GNOME Wayland homed session (UID `60345`)
+- [`refs/logs/fvf51-rk3399-latest-production-2026-12-16.log`](refs/logs/fvf51-rk3399-latest-production-2026-12-16.log): the same production flow on Pine64 RockPro64 v2.1 (`rk3399`, flash run `49491990588`), with boot-disk-scoped LUKS2 ignoring the foreign `mmcblk2p3` and RPMB reported as `key-not-programmed` by design (zero HUK); analysis in [`refs/arm64-fvf50-fvf51-latest-production-proof-2026-12-16.md`](refs/arm64-fvf50-fvf51-latest-production-proof-2026-12-16.md)
 - [`refs/logs/fvf23_yubiOS_enroll_rk3588.new`](refs/logs/fvf23_yubiOS_enroll_rk3588.new) — Enforced first-boot (`SetupMode=0`), `PK_null.auth` blank ESL auto-unlock (`SetupMode=0 -> 1`), owner PIV slot `9a` `db -> KEK -> PK` re-enrollment (`SetupMode=1 -> 0`), local composefs OCI commit, LUKS2 + LVM + 3-way `/usr` OverlayFS, `systemd-homed` ext4 activation, and two enforcing UEFI Secure Boot reboots on Radxa ROCK 5B (`rk3588`, 16 GB RAM, asciicast: [https://asciinema.org/a/aOcdiuog37NJ9vyv](https://asciinema.org/a/aOcdiuog37NJ9vyv))
 - [`refs/logs/fvf13-224bf224.new`](refs/logs/fvf13-224bf224.new) — 5-step U2F/HSM enrollment, local composefs OCI commit, and enforcing UEFI Secure Boot on Radxa ROCK 5B (`rk3588`, 16 GB RAM, 119.1 GB microSD, asciicast: [https://asciinema.org/a/y9sHQPQTIbTWNIyr](https://asciinema.org/a/y9sHQPQTIbTWNIyr))
 - [`refs/logs/fvf14-a76322cd.new`](refs/logs/fvf14-a76322cd.new) — Full 3-boot ROCK 5B capture including GNOME Wayland desktop session (`gdm-wayland-session`, `gnome-shell`), Antimony Browser `v156.0.8078.47-1`, and `systemd-homed` login
@@ -93,8 +95,9 @@ Sector 32768+  : GPT Partition Table
   ├─ p1 (512M) : EFI System Partition (vfat, label EFI, mounted at /run/yubiOS/efi with /EFI bind-mounted at /boot/EFI)
   │              ├─ /EFI/BOOT/BOOTAA64.EFI & /EFI/systemd/systemd-bootaa64.efi
   │              ├─ /EFI/Linux/bootc/bootc_composefs-<digest>.efi (Type2 UKI with .splash BMP)
-  │              └─ /loader/entries/bootc_yubios-45-1.conf
-  ├─ p2 (8G)   : yubiOS-root (ext4 -O verity,^has_journal, mounted at /sysroot)
+  │              ├─ /loader/entries/bootc_fedora-45-1.conf (+N boot counter while on trial)
+  │              └─ /loader/entries.staged/ (bootc staged pair until shutdown finalize)
+  ├─ p2 (16G)  : yubiOS-root (ext4 -O verity -J size=64 -m 1, mounted at /sysroot)
   │              ├─ /sysroot/composefs/images/<digest> (composefs EROFS + fs-verity objects)
   │              ├─ /sysroot/boot/loader -> loader.1 (ext4 symlink for libostree + ostree-1.conf)
   │              └─ /sysroot/ostree/repo & /sysroot/ostree/deploy/default/deploy/<csum>.0
@@ -122,12 +125,13 @@ On first boot (when `/var/lib/yubiOS/.enrolled` is absent and `yubiOS-chipsec-fi
    - Allocates partition `p3` (`100%` of remaining disk space), formats it as LUKS2 (`crypt`), and creates LVM VG `lvm` with logical volumes:
      - `usr_a` (`1%VG`, `ext4 -O verity`)
      - `usr_b` (`1%VG`, `ext4 -O verity`)
-     - `yubios-root` (`96%VG`, `btrfs`)
+     - `yubios-var` (`12%VG`, `ext4`): `/var/lib/yubiOS/oci` and `/var/lib/containers`
+     - `yubios-root` (`84%VG`, `ext4`): `/var/home` for `systemd-homed`
      - `2%VG` unallocated reserve
    - Enrolls an offline recovery key and the physical U2F/HSM FIDO2 `hmac-secret` token (`systemd-cryptenroll --fido2-device=auto --fido2-with-client-pin=yes --fido2-with-user-presence=yes`).
    - Starts `yubiOS-lvm-usr-overlay.service`, mounting the 3-way OverlayFS (`lowerdir=/run/yubiOS/ab/usr-b/lower:/run/yubiOS/ab/usr-base,upperdir=/run/yubiOS/ab/usr-a/upper,workdir=/run/yubiOS/ab/usr-a/work`) directly onto `/usr` and `/dev/lvm/yubios-root` onto `/var/home`.
 3. **Step 3/5 — Per-User Encrypted Home (`usr/lib/yubiOS/enroll-homed.sh`):**
-   - Creates `/var/home/<user>.home` (`btrfs` inside LUKS2) unlocked by the user's U2F/HSM FIDO2 credential via `homectl create`.
+   - Creates `/var/home/<user>.home` (`ext4` inside LUKS2), opened with the user's U2F/HSM FIDO2 credential, via `homectl create`.
 4. **Step 4/5 — OpenSSH Resident Key (`usr/lib/yubiOS/enroll-ssh.sh`):**
    - Mints a discoverable `ed25519-sk` resident key (`-O resident -O verify-required -O application=ssh:yubiOS`) on the U2F/HSM.
 5. **Step 5/5 — PAM U2F (`usr/lib/yubiOS/enroll-pam.sh`):**
@@ -163,7 +167,8 @@ yubiOS-enroll (enroll-sb.sh) ─┘   yubiOS-uki-resign.path / .service
                           1. Build Type2 UKI with .splash BMP (ukify / bootc container ukify)
                           2. Sign with U2F/HSM PIV slot 9a db key (systemd-sbsign + sbverify)
                           3. Commit to local OCI layout (/var/lib/yubiOS/oci:yubios-local:latest)
-                          4. Deploy signed UKI + Type2 BLSConfig to ESP (/boot/EFI/Linux/bootc/)
+                          4. Deploy signed UKI + Type2 BLSConfig to ESP (/run/yubiOS/efi, also seen at /boot/EFI)
+                          5. --check / --resign-entries cover loader/entries/ and loader/entries.staged/
 ```
 
 ### Day-2 Commands
@@ -181,7 +186,65 @@ bootc upgrade
 # Manually trigger UKI re-build, U2F/HSM slot 9a signing, and local OCI commit
 yubiOS-uki-sync --reason manual-upgrade
 
-# Inspect the local composefs OCI repository (/var/lib/yubiOS/oci)
+# Inspect the local composefs OCI repository (/var/lib/yubiOS/oci; unreferenced blobs and UKI copies are pruned after each commit)
 cat /var/lib/yubiOS/oci/last-deployed.json
 cat /var/lib/yubiOS/oci/index.json
 ```
+
+### Automatic A/B Fallback ([ADR-039](docs/ADR.md))
+
+`yubiOS-upgrade upgrade` stages the new deployment, re-signs its UKI with slot `9a`, and arms the staged BLS entry with three boot tries once the staged and rollback UKIs both verify:
+
+```text
+bootc upgrade -> ESP/loader/entries.staged/bootc_fedora-45-1.conf (new) + -0.conf (current)
+yubiOS-upgrade re-sign + verify_pair -> bootc_fedora-45-1+3.conf
+shutdown: bootc-finalize-staged swaps entries.staged -> entries, then
+          yubiOS-bootcount-finalize (arms +3, or demotes an un-resigned staged UKI)
+boot 1..3: U-Boot renames +3 -> +2-1 -> +1-2 -> +0-3 on the FAT ESP
+healthy:   yubiOS-boot-health blesses the entry (+N suffix removed)
+unhealthy: reboot; an exhausted +0-3 entry falls back to the owner-signed rollback
+```
+
+```bash
+sudo yubiOS-upgrade status    # signers (staged entries as staged/<name>) and bootcount=blessed|+N|+L-D|exhausted
+sudo yubiOS-upgrade verify    # UPGRADE_BOOT_OK, or UPGRADE_BOOT_ROLLED_BACK ... auto_fallback=yes
+journalctl -b -u yubiOS-boot-health.service    # BOOT_HEALTH_OK / BOOT_HEALTH_WARN / BOOT_HEALTH_FAIL_REBOOT
+```
+
+A kernel or initramfs panic reboots after 10 s (`panic=10`), and after switch-root PID 1 pets the `dw_wdt` hardware watchdog (`RuntimeWatchdogSec=30s`), so a hung trial boot also returns to the boot counter.
+
+---
+
+## 6. Base-Image Digest Resilience: `build-cache` Mirror First ([ADR-037](docs/ADR.md), OMN-214)
+
+quay.io garbage-collects `fedora-bootc` indexes soon after they leave the `:45` tag. Builds therefore pull the base from a digest-identical copy:
+
+```text
+quay.io/fedora/fedora-bootc:45  --(Mon + Thu 09:00 UTC, fetch-fedora-bootc-manifest.yml)-->
+  skopeo copy --all --preserve-digests
+  docker.io/0mniteck/build-cache:fedora-bootc-45-<sha12>   (anonymous read-back, raw index sha256 == quay digest)
+        |
+        v
+Containerfile FROM / FEDORA_BOOTC_IMAGE / PINNED.md = docker.io/0mniteck/build-cache@sha256:<digest>
+```
+
+- `fetch-fedora-bootc-manifest.yml` runs on `cron: '0 9 * * 1,4'`; `fetch-dhi-manifest.yml` follows at 09:15 and `fetch-released-tag-ref.yml` at 09:30, all in the `pin-refresh` concurrency group, each pushing through a 5-attempt fetch, rebase and push loop.
+- `ci_docker-purge.yml` never deletes `fedora-bootc-*` tags in `build-cache`.
+- `scripts/verify-beta-gates.py` gate G1 accepts either registry form of the pinned digest; release gate O1 requires the digest to resolve on quay.io or the mirror.
+- Live proof (2026-12-16 22:02 UTC): the pinned `sha256:ef0ad199...46b2` returns HTTP 404 on quay.io and HTTP 200 on the mirror, with a byte-identical index. `yubiOS-ci.yml` run `49484795056`, `ci_dev_image.yml` run `49479476330` and `ci_assured_image.yml` run `49479482110` all built from the mirror. The fallback carries every build today.
+- Recovery steps: [`playbooks/digest-bump-recovery.md`](playbooks/digest-bump-recovery.md).
+
+---
+
+## 7. Production `:latest` Hardware Proof (2026-12-16)
+
+| Check | ROCK 5B (`fvf50`) | RockPro64 v2.1 (`fvf51`) |
+|---|---|---|
+| Flash run at `c3bb081e` | `49525329171` | `49491990588` |
+| Image | `:latest` `sha256:11815701f7fa...`, `FLASH_IMAGE_CHANNEL=production` | same |
+| Enrollment | 5/5, `ENROLL_COMPLETE` L2163 | 5/5, `ENROLL_COMPLETE` L2641 |
+| `PK_null` and lockdown | `PK_NULL_PURGED` L1534, `SB_LOCKDOWN_OK context=enroll` L1538, `context=boot` L4014 | L1983, L1987, L4846 |
+| Boot-2 preflight | `usr_mount=ro usr_upper=sha256:e3b0c44298fc1c14 audit=1` L4015 | same, L4847 |
+| RPMB | `rpmb_devs=none rpmb_counter=no-emmc` (eMMC module fitted but `fe2e0000` fails voltage select `-110`, likely unseated; now `emmc_status=unreachable-or-unseated`) | `rpmb_devs=mmcblk2rpmb rpmb_counter=key-not-programmed` (zero HUK, key programming refused) |
+
+Known shutdown and first-boot blemishes from these runs (F1 `ldconfig` on boot 2, F2 `run-yubiOS-ab-usr\x2dbase.mount` unmount failure, F4 `bootloader-update.service` preset warning, F5 CHIPSEC WARN on ARM64) and their Wave 1 fixes are in [`refs/arm64-fvf50-fvf51-latest-production-proof-2026-12-16.md`](refs/arm64-fvf50-fvf51-latest-production-proof-2026-12-16.md). For the self-service install path see [`docs/INSTALL.md`](docs/INSTALL.md).

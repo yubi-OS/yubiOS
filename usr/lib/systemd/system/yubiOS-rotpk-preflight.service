@@ -1,0 +1,38 @@
+[Unit]
+Description=yubiOS read-only hardware trust and RPMB preflight (OMN-45, OMN-46)
+Documentation=https://github.com/yubi-OS/yubiOS/blob/main/docs/ADR.md
+# Runs late and never gates the desktop: no ordering against gdm.service or
+# display-manager.service. The one-line BETA_HW_PREFLIGHT summary goes to the
+# journal and the console (UART ttyS2 on Rockchip boards).
+After=multi-user.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=no
+ExecStart=/usr/lib/yubiOS/rotpk-preflight.sh --boot-summary
+StandardOutput=journal+console
+StandardError=journal
+# Read-only probe: efivars, /proc, /sys, /dev/tpm*, and `mmc rpmb
+# read-counter` on /dev/mmcblk*rpmb (needs CAP_SYS_RAWIO). PrivateDevices and
+# ProtectKernelLogs stay off so the RPMB char device and /dev/kmsg remain
+# reachable.
+CapabilityBoundingSet=CAP_SYS_RAWIO
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+TimeoutStartSec=60
+
+[Install]
+WantedBy=multi-user.target

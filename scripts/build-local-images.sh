@@ -4,7 +4,7 @@ set -euo pipefail
 
 # Keep these immutable inputs synchronized with PINNED.md and the image
 # workflows dispatched by .github/workflows/ci.yml.
-readonly DHI_IMAGE='dhi.io/debian-base@sha256:120051dda16c2611454d2c54a0959f23f80c32493d0e528a5d1348bca82dfbc8' # trixie-debian13-dev
+readonly DHI_IMAGE='dhi.io/debian-base@sha256:610d4b9ddec0dc7078e2dbcc43ab96945aefcf80f5ca315afeeb195a0e7f3b40' # trixie-debian13-dev
 readonly DOCKER_VERSION='29.9.3'
 readonly BUILDX_VERSION='0.39.0'
 SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
@@ -42,7 +42,8 @@ Set LOCAL_TAG to change the local tag prefix (default: local). For example,
 LOCAL_TAG=review scripts/build-local-images.sh production creates
 yubios:review. Installer and firmware tags use review-installer and
 review-firmware-<board>. Set ROCKCHIP_TPL to a real RK3588 DDR/TPL blob when a
-bootable ROCK 5B image is required.
+bootable ROCK 5B image is required. Set YUBIOS_OPTEE_EARLY_CONSOLE=y to enable
+OP-TEE early UART debug console during local firmware bring-up (default: n).
 EOF
 }
 

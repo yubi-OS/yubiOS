@@ -5,6 +5,7 @@ import pathlib
 import subprocess
 import tempfile
 import unittest
+from typing import Optional
 
 SCRIPT = pathlib.Path(__file__).resolve().parent / "system-trust-status.sh"
 if not SCRIPT.exists():
@@ -43,9 +44,10 @@ class SystemTrustStatusTests(unittest.TestCase):
             (root / "proc/mounts").write_text("composefs / composefs ro,relatime,verity 0 0\n")
             (root / "run").mkdir(parents=True, exist_ok=True)
             (root / "run/ostree-booted").write_text("")
-            (root / "var/lib/yubiOS/sb").mkdir(parents=True, exist_ok=True)
+            (root / "var/lib/yubiOS/secureboot").mkdir(parents=True, exist_ok=True)
             (root / "var/lib/yubiOS/.enrolled").write_text("")
-            (root / "var/lib/yubiOS/sb/db.crt").write_text("CERT")
+            # enroll-sb.sh KEYDIR (fvf46/fvf47): /var/lib/yubiOS/secureboot, not the legacy sb/
+            (root / "var/lib/yubiOS/secureboot/db.crt").write_text("CERT")
             (root / "etc/yubico").mkdir(parents=True, exist_ok=True)
             (root / "etc/yubico/u2f_keys").write_text("yubios:KH1,PK1,es256,+presence\n")
 
@@ -97,20 +99,147 @@ class SystemTrustStatusTests(unittest.TestCase):
             self.assertIn("OWNER_KEY_STATUS=Not Enrolled", out)
 
 
+def owner_fixture(root: pathlib.Path, *, enrolled: bool = True, cert: str = "",
+                  u2f_keys: "Optional[str]" = None, u2f_mode: int = 0o600,
+                  marker: "Optional[str]" = None, luks: bool = False, homed: bool = False) -> None:
+    state = root / "var/lib/yubiOS"
+    state.mkdir(parents=True, exist_ok=True)
+    if enrolled:
+        (state / ".enrolled").write_text("")
+    if cert:
+        p = state / cert
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text("CERT")
+    if u2f_keys is not None:
+        (root / "etc/yubico").mkdir(parents=True, exist_ok=True)
+        f = root / "etc/yubico/u2f_keys"
+        f.write_text(u2f_keys)
+        f.chmod(u2f_mode)
+    if marker is not None:
+        m = state / ".pam-u2f-enrolled"
+        m.write_text(marker)
+        m.chmod(0o644)
+    if luks:
+        (state / ".luks-enrolled").write_text("")
+    if homed:
+        (state / ".homed-enrolled").write_text("")
+
+
+def owner_lines(out: str) -> dict:
+    return dict(l.split("=", 1) for l in out.splitlines() if l.startswith("OWNER_KEY_"))
+
+
+class OwnerKeyPartialRegressionTests(unittest.TestCase):
+    """fvf46/fvf47: GNOME System Trust showed a yellow "Partial" owner key on fully
+    enrolled boards (helper probed sb/db.crt, and u2f_keys is 0600 root)."""
+
+    def probe(self, root: pathlib.Path) -> dict:
+        env = os.environ.copy()
+        env["YUBIOS_TRUST_SYSROOT"] = str(root)
+        res = subprocess.run(["bash", str(SCRIPT)], env=env, capture_output=True, text=True, check=True)
+        return owner_lines(res.stdout)
+
+    def _restore(self, root: pathlib.Path) -> None:
+        f = root / "etc/yubico/u2f_keys"
+        if f.exists():
+            f.chmod(0o600)
+
+    def test_fvf46_state_secureboot_cert_and_unreadable_authfile_is_verified(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            owner_fixture(root, cert="secureboot/db.crt", u2f_keys="yubios:KH,PK,es256,+presence+pin\n",
+                          u2f_mode=0o000, marker="yubios\n", luks=True, homed=True)
+            try:
+                o = self.probe(root)
+            finally:
+                self._restore(root)
+            self.assertEqual(o["OWNER_KEY_STATUS"], "Verified")
+            self.assertEqual(o["OWNER_KEY_CLASS"], "verified")
+            for tok in ("enrolled=yes", "PIV-9a=enrolled", "PAM-U2F=enrolled", "LUKS-FIDO2=enrolled", "homed-FIDO2=enrolled"):
+                self.assertIn(tok, o["OWNER_KEY_DETAIL"].split())
+
+    def test_der_cert_alone_counts_as_piv_evidence(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            owner_fixture(root, cert="secureboot/yubiOS-db.cer")
+            o = self.probe(root)
+            self.assertEqual(o["OWNER_KEY_STATUS"], "Verified")
+            self.assertIn("PIV-9a=enrolled", o["OWNER_KEY_DETAIL"])
+
+    def test_legacy_sb_path_is_not_required(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            owner_fixture(root, cert="secureboot/db.crt")
+            self.assertFalse((root / "var/lib/yubiOS/sb").exists())
+            o = self.probe(root)
+            self.assertEqual(o["OWNER_KEY_STATUS"], "Verified")
+
+    def test_legacy_sb_path_still_accepted(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            owner_fixture(root, cert="sb/db.crt")
+            self.assertEqual(self.probe(root)["OWNER_KEY_STATUS"], "Verified")
+
+    def test_world_readable_marker_alone_is_pam_u2f_evidence(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            owner_fixture(root, u2f_keys="yubios:KH,PK\n", u2f_mode=0o600, marker="yubios\n")
+            o = self.probe(root)
+            self.assertEqual(o["OWNER_KEY_STATUS"], "Verified")
+            self.assertIn("PAM-U2F=enrolled", o["OWNER_KEY_DETAIL"])
+            self.assertNotIn("PIV-9a", o["OWNER_KEY_DETAIL"])
+
+    @unittest.skipIf(os.geteuid() == 0, "root can read a 0000 file; needs an unprivileged runner")
+    def test_unreadable_authfile_without_marker_or_cert_is_partial(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            owner_fixture(root, u2f_keys="yubios:KH,PK\n", u2f_mode=0o000)
+            try:
+                o = self.probe(root)
+            finally:
+                self._restore(root)
+            self.assertEqual(o["OWNER_KEY_STATUS"], "Partial")
+            self.assertEqual(o["OWNER_KEY_CLASS"], "warning")
+            self.assertEqual(o["OWNER_KEY_DETAIL"], "enrolled=yes")
+
+    def test_enrolled_only_is_partial(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            owner_fixture(root, u2f_keys="# no users yet\n", marker="# none\n")
+            o = self.probe(root)
+            self.assertEqual(o["OWNER_KEY_STATUS"], "Partial")
+            self.assertEqual(o["OWNER_KEY_DETAIL"], "enrolled=yes")
+
+    def test_evidence_without_enrolled_marker_is_partial(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            owner_fixture(root, enrolled=False, cert="secureboot/db.crt", marker="yubios\n")
+            o = self.probe(root)
+            self.assertEqual(o["OWNER_KEY_STATUS"], "Partial")
+            self.assertTrue(o["OWNER_KEY_DETAIL"].startswith("enrolled=no"))
+
+    def test_nothing_is_not_enrolled(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            o = self.probe(root)
+            self.assertEqual(o["OWNER_KEY_STATUS"], "Not Enrolled")
+            self.assertEqual(o["OWNER_KEY_DETAIL"], "enrolled=no")
+
+
 REPO = pathlib.Path(__file__).resolve().parents[2]
-GCC_RELEASE = "https://github.com/yubi-OS/gnome-control-center/releases/download/v51.2.1-yubios.1"
+GCC_RELEASE = "https://github.com/yubi-OS/gnome-control-center/releases/download/v51.2.1-yubios.2"
 GCC_PINS = {
-    "gnome-control-center-51.2.1-2.yubios.fc45.x86_64.rpm": (
-        "5924324dbf2544940470dc6b7656405bcf3592f8133e8a9df1cbb5bd042d44b2",
-        "504231f92b7ebb1bf84777c2dc3863b2cc7c90a785a9313c4169cf0866196d55003b9253bd8af6204462fbc9bb9874b28b693a014003ae0cf2e55419a3762457",
+    "gnome-control-center-51.2.1-3.yubios.fc45.x86_64.rpm": (
+        "e4c8a61586155cc106c1643e94e32b2bc0a26885f3d4f1be3bb856f6bd0b77d5",
+        "d0a3ca87c93b8dd862e7e73bf36c10172f160ccc382bed2d178078c9becd5fb97b36085164a779f14313a1efe41caf6ee838bee8c4b879c143c952730f45140f",
     ),
-    "gnome-control-center-51.2.1-2.yubios.fc45.aarch64.rpm": (
-        "565452664f0aae15f778610fa75456d389ea62e74e5acc9f573f5032dfd84d21",
-        "fc34ab6bcfd4f1f9f556bece765214f99ae1f91594593e943d7ab700312badd3ecff97e3740e50bef5e7518bfb5f69ee7142d49a83b0e084d5f829fcca34b0aa",
+    "gnome-control-center-51.2.1-3.yubios.fc45.aarch64.rpm": (
+        "73fb91b5e3b06069a465a5b53e9d1d7dcb8f3b61e56e8269ac452dde3ca47125",
+        "9ee85d083b0b2f9edf3a0ce59af1acb7e1eb377a68940137efd0c9de7a2891785c0b1231d6a048278f82d712faf1b55c84111c93d8cbbb219419ba09ebfed449",
     ),
-    "gnome-control-center-filesystem-51.2.1-2.yubios.fc45.noarch.rpm": (
-        "0ff4b91ecab71e20d965cf1386c8426e089b4ee6458d785ffe9d977433d61e6e",
-        "00eaa112cef405b590722e2266d0ad1f9a0124137a423cfb3035e6fc9254306cb66c042199c1ad4a3b4c4b81bf0bb2ec519f0f4462b84ea498e539df29d74fc8",
+    "gnome-control-center-filesystem-51.2.1-3.yubios.fc45.noarch.rpm": (
+        "acc53a61a67ceafd7ff1103ae785700e33aa62c040723f83ac4715f0c05b484e",
+        "efa578a30e1c5bf940163ec12349d9bfacec8ecadcee053cafb641e1cf0174b2a46979af4c73101ce19ffc4bfefe9219b828362de5bb4a4b7d44f50e76b9c7d7",
     ),
 }
 UCM_HIFI = "usr/share/alsa/ucm2/Rockchip/rk3588-es8316/HiFi.conf"
@@ -135,8 +264,8 @@ class ImageWiringTests(unittest.TestCase):
     def test_gnome_control_center_release_rpms_pinned(self) -> None:
         cf = self.containerfile
         self.assertIn(f'gcc_base="{GCC_RELEASE}"', cf)
-        self.assertIn('"${gcc_base}/gnome-control-center-51.2.1-2.yubios.fc45.${gcc_arch}.rpm"', cf)
-        self.assertIn('"${gcc_base}/gnome-control-center-filesystem-51.2.1-2.yubios.fc45.noarch.rpm"', cf)
+        self.assertIn('"${gcc_base}/gnome-control-center-51.2.1-3.yubios.fc45.${gcc_arch}.rpm"', cf)
+        self.assertIn('"${gcc_base}/gnome-control-center-filesystem-51.2.1-3.yubios.fc45.noarch.rpm"', cf)
         for sha256, sha512 in GCC_PINS.values():
             self.assertIn(sha256, cf)
             self.assertIn(sha512, cf)
@@ -151,7 +280,7 @@ class ImageWiringTests(unittest.TestCase):
                       f"    sed -i 's/X-GNOME-SystemSettings;/HardwareSettings;X-GNOME-DevicesSettings;/g' {desktop} && \\\n"
                       f"    grep -q 'X-GNOME-DevicesSettings;' {desktop} && \\\n"
                       f"    ! grep -q 'X-GNOME-SystemSettings' {desktop} && \\\n", cf)
-        self.assertIn("[ \"$(rpm -q --qf '%{VERSION}-%{RELEASE} ' gnome-control-center gnome-control-center-filesystem)\" = '51.2.1-2.yubios.fc45 51.2.1-2.yubios.fc45 ' ]", cf)
+        self.assertIn("[ \"$(rpm -q --qf '%{VERSION}-%{RELEASE} ' gnome-control-center gnome-control-center-filesystem)\" = '51.2.1-3.yubios.fc45 51.2.1-3.yubios.fc45 ' ]", cf)
         self.assertIn("test -f /usr/share/applications/gnome-system-trust-panel.desktop", cf)
         self.assertIn("test -f /usr/share/icons/hicolor/scalable/apps/org.gnome.Settings-system-trust-symbolic.svg", cf)
         # installed after the dnf block and after Antimony, before the config overlay
@@ -163,7 +292,7 @@ class ImageWiringTests(unittest.TestCase):
         for name, (sha256, sha512) in GCC_PINS.items():
             row = next((l for l in section.splitlines() if f"{GCC_RELEASE}/{name}" in l), None)
             self.assertIsNotNone(row, name)
-            self.assertIn("f127a35fa7a313bf5a4ab7334925adb351e6f83c", row)
+            self.assertIn("28f9899455cc3ee9ea736c0dead6abb2843475fe", row)
             self.assertIn(sha256, row)
             self.assertIn(sha512, row)
 

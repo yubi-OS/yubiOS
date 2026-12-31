@@ -122,18 +122,22 @@ BAKE_FILE="$REPO_ROOT/yubiOS-bake.hcl"
 [ -f "$PINNED_FILE" ] || die "PINNED.md missing at $PINNED_FILE"
 [ -f "$CONTAINERFILE" ] || die "Containerfile missing at $CONTAINERFILE"
 
-pinned_bootc="$(grep -oE 'quay\.io/fedora/fedora-bootc@sha256:[0-9a-f]{64}' "$PINNED_FILE" | head -n1 || true)"
-[ -n "$pinned_bootc" ] || die "No digest-only quay.io/fedora/fedora-bootc@sha256:<digest> entry found in PINNED.md"
+# The base may be pinned on quay.io or on the digest-preserving yubi-OS mirror
+# docker.io/0mniteck/build-cache (fetch-fedora-bootc-manifest.yml switches to it once the
+# copy verifies). Both carry the identical index digest, so the digest is what must match.
+BOOTC_REPO_RE='(quay\.io/fedora/fedora-bootc|docker\.io/0mniteck/build-cache)'
+pinned_bootc="$(grep -oE "${BOOTC_REPO_RE}@sha256:[0-9a-f]{64}" "$PINNED_FILE" | head -n1 || true)"
+[ -n "$pinned_bootc" ] || die "No digest-only quay.io/fedora/fedora-bootc@sha256:<digest> (or docker.io/0mniteck/build-cache@sha256:<digest>) entry found in PINNED.md"
 
-cf_bootc="$(awk '/^[[:space:]]*FROM[[:space:]]+quay\.io\/fedora\/fedora-bootc/ {print $2; exit}' "$CONTAINERFILE")"
-[ -n "$cf_bootc" ] || die "No FROM quay.io/fedora/fedora-bootc line found in Containerfile"
+cf_bootc="$(awk '/^[[:space:]]*FROM[[:space:]]+(quay\.io\/fedora\/fedora-bootc|docker\.io\/0mniteck\/build-cache)/ {print $2; exit}' "$CONTAINERFILE")"
+[ -n "$cf_bootc" ] || die "No FROM quay.io/fedora/fedora-bootc (or docker.io/0mniteck/build-cache) line found in Containerfile"
 
-if [ "$cf_bootc" != "$pinned_bootc" ]; then
+if [ "${cf_bootc##*@}" != "${pinned_bootc##*@}" ]; then
   die "Containerfile FROM ($cf_bootc) does not match PINNED.md ($pinned_bootc)"
 fi
 log "PASS: Containerfile matches PINNED.md ($pinned_bootc)"
 
-if grep -Eq '^[[:space:]]*FROM[[:space:]]+quay\.io/fedora/fedora-bootc:[^@[:space:]]+@sha256:' "$CONTAINERFILE"; then
+if grep -Eq "^[[:space:]]*FROM[[:space:]]+${BOOTC_REPO_RE}:[^@[:space:]]+@sha256:" "$CONTAINERFILE"; then
   die "Containerfile still uses tag+digest form (:45@sha256:...) instead of digest-only quay.io/fedora/fedora-bootc@sha256:..."
 fi
 

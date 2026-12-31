@@ -92,6 +92,19 @@ chain and UKI signing, matching the 2026-10-11 owner decision and PR #318
 (2026-10-17, `usr/lib/yubiOS/enroll-sb.sh`). The early-draft slot `9c` wording is
 kept above as a historical note.
 
+**Amendment (2026-12-14, OMN-210): dual-certificate `db` for the backup U2F/HSM.**
+The owner `db` and `KEK` become two-entry EFI signature lists under `OWNER_GUID`: the
+primary PIV slot `9a` certificate plus the backup key's slot `9a` certificate. Each is
+written as a full replace, signed by the primary `KEK` (for `db`) or `PK` (for `KEK`),
+with an authenticated-variable timestamp strictly newer than `.sb-auth-time`. `PK` stays
+primary-only. With the primary key lost, the backup key can sign UKIs and authorize `db`
+changes, and rotating `PK` takes a Setup Mode re-enrollment. On boards with volatile
+StandaloneMM, the ESP copies of `db.auth` and `KEK.auth` in `EFI/yubiOS/secureboot/` are
+the persistence anchor until OMN-46 lands (see the ADR-020 amendment). `yubiOS-enroll-backup`
+drives this enrollment; `yubiOS-verify-backup` checks it without writing.
+Replay rejection is proven within one power cycle (`SB_LOCKDOWN_OK`); rejection across
+power loss is bounded by ESP integrity until StandaloneMM runs on RPMB.
+
 <last-reviewed-against-blockers>2026-11-12</last-reviewed-against-blockers>
 ---
 
@@ -632,6 +645,40 @@ ConditionSecurity=measured-os
 
 See [refs/technical-preview-entry-criteria-2026-11-12.md](../refs/technical-preview-entry-criteria-2026-11-12.md) for the gate tiers.
 
+**Amendment (2026-12-14, OMN-45 / OMN-46): Beta Path B contract and GA fuse gate.**
+
+- **`v0.9.0-beta.1` is Path B on every board** (measured and attested; ROTPK unburned).
+  Beta material keeps the "measured and attested" wording from the 2026-11-12 amendment.
+- **GA fuse gate, per board, before any "fuse-enforced" claim:** (a) a sacrificial-board
+  rehearsal of the RK3588 ROTPK burn through `rk_secure_boot.pta` `BURN_HASH` and then
+  `LOCKDOWN_DEVICE`, built with `CFG_RK_SECURE_BOOT_SIMULATION=n`; (b) the boot ROM
+  rejecting an unsigned loader; (c) `rotpk-preflight.sh` evidence captured before and after.
+  The `burn_otp_fuses` CI input stays `false`; a `true` build is never pushed and never
+  flashed by automation.
+- **RK3399 has a zero hardware unique key (HUK).** `platform_rk3399.c` does not override
+  `tee_otp_get_hw_unique_key`, so the weak stub in `core/kernel/otp_stubs.c` returns 16 zero
+  bytes. The RPMB key is `HMAC(HUK_SUBKEY_RPMB, CID)` and the eMMC CID is readable from
+  sysfs, so an RPMB key programmed by this firmware on a RockPro64 would be computable by
+  anyone, forever. RPMB key programming (`CFG_RPMB_WRITE_KEY=y` or `CFG_RPMB_TESTKEY=y`) is
+  prohibited on `rk3399`, and `CFG_TEE_ENDORSEMENT_SEED` stays off there because every board
+  would share one endorsement seed. RK3399 secure storage gives no confidentiality and no
+  rollback protection in Beta.
+- **Historical HUK behavior (RK3588 superseded by ADR-038).** `platform_rk3588.c` (OTP words
+  `0x104..0x107`) and `platform_rk3568.c` read the HUK from OTP and, when it is all zero,
+  generate one from the TRNG and burn it with `rockchip_otp_write_secure` the first time
+  secure storage initializes (`tee_fs_init_key_manager`, every boot while `CFG_REE_FS` or
+  `CFG_RPMB_FS` is built in). This irreversible OTP write happens independently of
+  `burn_otp_fuses` and `CFG_RK_SECURE_BOOT_SIMULATION`. Any ROCK 5B or PineTab2 that has
+  booted this OP-TEE has a fused per-device HUK, which is the property the RPMB ceremony needs.
+- **ESP reload trust boundary.** While StandaloneMM storage is volatile, U-Boot reseeds
+  `PK`, `KEK` and `db` from `EFI/yubiOS/secureboot/*.auth` on `mmc 1:1` at every cold boot,
+  in Setup Mode. An attacker who can write the ESP before a boot can install their own `PK`
+  at that boot. Beta accepts this boundary in writing; PCR 7 is the only in-band signal, and
+  closing it is OMN-46 (StandaloneMM on RPMB) on an OTP-HUK board.
+- **Sign-off (2026-12-16, OMN-45).** The maintainer accepted the Path B scope above for
+  `v0.9.0-beta.1`. The sacrificial-board ROTPK rehearsal and any fuse burn stay GA gates under
+  OMN-36. Evidence: `refs/arm64-fvf50-fvf51-latest-production-proof-2026-12-16.md`.
+
 ---
 
 ## ADR-020: U-Boot as the ARM64 UEFI Firmware + Authenticated Variable Store (OP-TEE StandaloneMM)
@@ -642,6 +689,49 @@ See [refs/technical-preview-entry-criteria-2026-11-12.md](../refs/technical-prev
 **Decision:** On ARM64, U-Boot provides the UEFI environment and chainloads the same systemd-boot + UKI artifacts that x86-64 uses. Secure Boot variables are stored through EDK2 StandaloneMM running as an OP-TEE module and backed by RPMB on production boards.
 
 **Consequences:** ARM64 avoids a bespoke boot path while preserving owner-controlled Secure Boot and fTPM measurement.
+
+**Amendment (2026-12-14, OMN-46): storage order, the ESP-file model, and the RPMB ceremony.**
+
+- **Backend order.** StandaloneMM storage requests go to RPMB first, then the REE FS, then
+  the RAM mirror (`CFG_STMM_VOLATILE_STORAGE`). Every successful read is mirrored to RAM. In
+  U-Boot there is no REE FS service, so with RPMB unusable the U-Boot phase is RAM-only, and
+  in Linux the REE FS integrity anchor is RPMB too. All Beta boards run volatile StandaloneMM.
+- **ESP-file model for Beta.** In volatile mode U-Boot reseeds `PK`/`KEK`/`db` from the ESP
+  `*.auth` files at every cold boot. Any writer of the ESP (physical access, or root on the
+  running system) can take Setup Mode ownership at the next boot. The ADR-019 amendment
+  records this boundary; BETA.md lists it as a Beta limitation.
+- **RPMB key programming only through a CID-pinned ceremony.** The OP-TEE build programs an
+  RPMB key only with `CFG_RPMB_WRITE_KEY=y` plus `CFG_RPMB_WRITE_KEY_CID=<CID>` for one chip,
+  on an OTP-HUK SoC (`rk3588`, `rk3566`/`rk3568`), from an attended ceremony build that is
+  never pushed as a normal firmware tag. The normal firmware keeps `CFG_RPMB_WRITE_KEY=n`
+  and verifies an already-programmed key. `rk3399` is excluded (zero HUK, ADR-019 amendment).
+- **First RPMB proof board.** The Beta RPMB proof moves off the RockPro64 to a PineTab2
+  (onboard eMMC, OTP HUK) or the ROCK 5B's fitted eMMC module on `fe2e0000.mmc` once it
+  enumerates (correction 2026-12-17: the module was fitted the whole time; see ADR-038). The RockPro64
+  keeps the U-Boot `mmc 0` divider fix (`firmware/u-boot/0003-*.patch`) for boot evidence.
+
+**Amendment (2026-12-16, OMN-46): hardware RPMB state and the `rpmb_policy=` field.**
+
+- **Observed on production `:latest` (`c3bb081e`).** RockPro64 (`rk3399`) enumerates the
+  `DA4032` eMMC in U-Boot (`mmc 0`, with the `0003` patch) and in Linux (`mmcblk2rpmb`, in-kernel
+  RPMB through `rpmb-core` and `optee`, no `tee-supplicant`). A read-only
+  `mmc rpmb read-counter` returns JEDEC result `0x0007`, reported as
+  `rpmb_counter=key-not-programmed`. ROCK 5B (`rk3588`) enumerates no card on `fe2e0000` in
+  any of 18 captures (U-Boot `Card did not respond to voltage select! : -110`) and reported
+  `rpmb_counter=no-emmc`. Correction 2026-12-17: an eMMC module has been fitted on that board the
+  whole time; the `-110` points to a bad or unseated board-to-board connection, and the preflight
+  now reports `emmc_status=unreachable-or-unseated` (ADR-038). Logs:
+  `refs/logs/fvf51-rk3399-latest-production-2026-12-16.log` and
+  `refs/logs/fvf50-rk3588-latest-production-2026-12-16.log`.
+- **`rpmb_policy=` names the decision, read-only.** `rotpk-preflight.sh` adds `rpmb_policy=`
+  to the `BETA_HW_PREFLIGHT` summary and its JSON: `refused-zero-huk` (`rk3399`: the key would
+  be derived from a zero HUK and the public CID, so programming stays refused at the CI policy
+  step, the build-step SoC check, the OP-TEE `conf.h` assertion and `enroll-rpmb.sh` exit 3),
+  `no-emmc` (renamed by ADR-038 to `emmc-unreachable` when the eMMC host is enabled but no card
+  answers, and `no-rpmb-device` otherwise), `ceremony-pending` (OTP-HUK SoC with an unprogrammed eMMC; normal
+  firmware keeps `CFG_RPMB_WRITE_KEY=n` until a CID-pinned `enroll-rpmb.sh` ceremony build),
+  `provisioned`, or `unknown`. The field never writes to the device.
+- Forensic detail: `refs/arm64-fvf50-fvf51-latest-production-proof-2026-12-16.md`.
 
 ---
 
@@ -699,6 +789,14 @@ See [refs/technical-preview-entry-criteria-2026-11-12.md](../refs/technical-prev
 **Security exception:** CHIPSEC needs raw hardware access. This exception is scoped to the one-shot service and must not become a persistent base-system privilege.
 
 **Amendment (2026-11-12, OMN-18):** Completed the portable-service packaging and enrollment-result gating: `mkosi.conf.d/chipsec-portable/mkosi.conf` + `usr/lib/yubiOS/chipsec/build-portable-image.sh` build the `Format=portable` `Verity=signed` GPT `.raw` image (`yubios-chipsec-portable`), `usr/lib/yubiOS/chipsec/yubiOS-chipsec-portable.conf` provides the opt-in `RootImage=/var/lib/portables/yubios-chipsec.raw` (`RootImagePolicy=root=signed:usr=signed+absent:=absent`) drop-in, `usr/lib/yubiOS/chipsec/run-firstboot-check.sh` writes `/run/yubiOS/chipsec-firstboot.status` and `/var/lib/yubiOS/chipsec-firstboot.status` (`RESULT=PASS|WARN|FAILED`) and exits `1` on `FAILED`, and `yubiOS-enroll.service` (`After=yubiOS-chipsec-firstboot.service`, `ExecCondition=/usr/lib/yubiOS/chipsec/check-enrollment-gate.sh`) plus `usr/lib/yubiOS/enroll.sh` refuse U2F/HSM provisioning when `RESULT=FAILED` while logging a warning and continuing on `RESULT=WARN`. See [refs/chipsec-portable-and-enrollment-gating-2026-11-12.md](../refs/chipsec-portable-and-enrollment-gating-2026-11-12.md).
+
+**Amendment (2026-12-16): x86-64 only.** CHIPSEC platform modules are x86-only, so on ARM64
+`run-firstboot-check.sh` could only return `WARN` (`fvf50` L1362, `fvf51` L1811), a structural
+result with no firmware meaning. `yubiOS-chipsec-firstboot.service` gains
+`ConditionArchitecture=x86-64`. On ARM64 the unit is skipped, no status file is written, and
+`check-enrollment-gate.sh` treats the absent file as a skip (exit 0), so enrollment proceeds
+without the WARN banner. ARM64 firmware evidence comes from the fTPM measurements and
+`rotpk-preflight.sh` instead.
 
 ---
 
@@ -765,7 +863,7 @@ See [refs/technical-preview-entry-criteria-2026-11-12.md](../refs/technical-prev
 
 ## ADR-029: Pairwise Rockchip Board Paths -- ROCK 5B (RK3588), RockPro64 (RK3399), PineTab2 (RK3566); First to a Full Open-Source Stack Becomes the Reference Flagship
 
-**Date:** 2026-07-16 (amended 2026-11-12)
+**Date:** 2026-07-16 (amended 2026-11-12; RockPro64 hardware evidence added 2026-12-09)
 **Status:** Accepted (amended 2026-11-12, OMN-83: pairwise framing replaces primary/secondary; PineTab2 added)
 
 **Context:** ADR-023 established ARM64 as the primary yubiOS platform direction but left the first concrete production-root board open. The original 2026-07-16 decision named Radxa ROCK 5B (RK3588) as the primary Path A board and ROCKPro64 (RK3399) as a supported secondary. Since then the evidence has shifted: ROCK 5B boots CI-built firmware to OP-TEE and fTPM but still depends on a proprietary Rockchip DDR blob, RockPro64 builds blob-free from source, and on 2026-11-05 PineTab2 (RK3566) gained a blob-free open-source DRAM init path verified in CI. A fixed primary/secondary hierarchy no longer describes which board is closest to the yubiOS goal of owner-owned trust below the UKI on a fully open-source stack.
@@ -775,7 +873,7 @@ See [refs/technical-preview-entry-criteria-2026-11-12.md](../refs/technical-prev
 | Variant | Board | SoC | DRAM init | Firmware tag family |
 |---|---|---|---|---|
 | `rock5b-rk3588` | Radxa ROCK 5B | RK3588 (4x A76 + 4x A55) | Proprietary `rkbin` DDR/TPL blob, checksum-pinned at `3e288fe8` (PR #310) | `firmware-rock5b-rk3588[-<sha>]` |
-| `rockpro64-rk3399` | Pine64 RockPro64 | RK3399 (2x A72 + 4x A53) | Open-source U-Boot TPL (`sdram_rk3399.c`, `requires_rockchip_tpl: false`) | `firmware-rockpro64-rk3399[-<sha>]` |
+| `rockpro64-rk3399` | Pine64 RockPro64 | RK3399 (2x A72 + 4x A53) | Open-source U-Boot TPL (`sdram_rk3399.c`, `requires_rockchip_tpl: false`); hardware boot, enrollment Steps 1-4, and owner-Secure-Boot second boot verified 2026-12-09 (`fvf45`) | `firmware-rockpro64-rk3399[-<sha>]` |
 | `pinetab2-rk3566` | Pine64 PineTab2 | RK3566 (4x A55) | Open-source U-Boot TPL LPDDR4 driver, `1056 MHz` cap (`requires_rockchip_tpl: false`) | `firmware-pinetab2-rk3566[-<sha>]` |
 
 **Governing rule:** The three boards compete and complement each other pairwise. No board is permanently primary. Whichever path is first to achieve a full open-source stack supporting the complete yubiOS architecture becomes the reference flagship. "Full open-source stack" means: source-built DRAM init (no `rkbin` TPL), mainline TF-A BL31 with TBB flags, OP-TEE BL32 with the fTPM TA and StandaloneMM, U-Boot UEFI BL33, a signed UKI enrolled under the owner PIV slot `9a` chain (ADR-002), the sealed composefs digest, and an attended boot to userspace captured on UART. Path B (ADR-019) is enough to claim flagship status for Technical Preview; Path A evidence is needed before the flagship carries a production hardware-root claim.
@@ -786,13 +884,19 @@ See [refs/technical-preview-entry-criteria-2026-11-12.md](../refs/technical-prev
 - Paired with OP-TEE `rk3568`/`rk3566` platform support in `yubi-OS/optee_os` (`b619831e8a`).
 - Verified in `ci_firmware-rk.yml` (`3d46182203`), run `42124835234`: two-build reproducible, `requires_rockchip_tpl: false`.
 
+**RockPro64 (`rockpro64-rk3399`) hardware evidence (2026-12-09, `fvf45-479505b5.new` at `c96a669e537c`):**
+- `fvf44` (`8455f1e3d4e5`) hung in `dracut-initqueue` waiting on `LABEL=yubiOS-root`; `c96a669e537c` dropped the Rockchip DRM preloads from `rd.driver.pre` (now `tee,optee,tpm_ftpm_tee`), shipped Secure-Boot-signed `.dtbauto` UKI sections with `/reserved-memory/optee@30000000` and `/firmware/optee`, and set `CONFIG_OPTEE_LIB=y`.
+- RockPro64 v2.1 booted TF-A `v2.15.0` -> OP-TEE 4.11 (`462e8e6793b988c5`, fTPM `/dev/tpm0` + `/dev/tpmrm0`, StMM EFI variables) -> U-Boot UEFI -> signed UKI -> Fedora 45 `7.3.8-300.fc45.aarch64` -> composefs -> GDM (L1940-L5039).
+- `yubiOS-enroll` Steps 1-4 passed on hardware (owner `PK`/`KEK`/`db` from PIV slot `9a` via StandaloneMM, LUKS2 FIDO2, `systemd-homed`, `ed25519-sk`); the second boot enforced owner UEFI Secure Boot (L7378), unlocked LUKS2 with the FIDO2 PIN (L8701-L8754), and logged `yubios` in through FIDO2 `systemd-homed` at GDM (L9109).
+- Step 5/5 PAM U2F failed on a WAL-mode `rpmdb.sqlite` under read-only composefs `/usr`; the rollback-mode rpmdb conversion and the `check_pam_u2f_version()` fix are pending a hardware re-verify. Sacrificial OTP fuse and eMMC RPMB write-lock proofs remain open. See [refs/rockpro64-rk3399-bringup-and-rpmdb-wal-2026-12-09.md](../refs/rockpro64-rk3399-bringup-and-rpmdb-wal-2026-12-09.md).
+
 **Pairwise Comparison Matrix:**
 
 1. **`RK3566` (PineTab2) vs `RK3588` (ROCK 5B).** `RK3566` has a 100% open-source boot chain from the reset vector (`requires_rockchip_tpl: false`, open-source U-Boot TPL DRAM init merged and CI-verified), whereas `RK3588` currently requires the checksum-pinned proprietary `rkbin` DDR blob (`3e288fe8`, PR #310) until mainline RK3588 DRAM init matures. Conversely, `RK3588` has the higher compute ceiling (8-core A76/A55, up to 16 GB RAM) and the deeper hardware evidence: OP-TEE + fTPM on the board (`YUBIOS_TPM_OK`, 2026-10-11) and a 59.5 GB SD `bootc install` (`INSTALL_RC=0`, 2026-10-21). PineTab2 leads on openness; ROCK 5B leads on hardware bring-up depth.
 2. **`RK3566` (PineTab2) vs `RK3399` (RockPro64).** Both run 100% open-source DRAM init in U-Boot TPL (`requires_rockchip_tpl: false`). `RK3566` brings the newer Cortex-A55 SoC generation, an integrated form factor (tablet with keyboard and display), and freshly verified open-source LPDDR4 TPL (`1056 MHz`) plus the `optee_os` `rk3568`/`rk3566` flavor. `RK3399` has the longest-standing mainline TF-A/OP-TEE history (including `CFG_SECURE_TIME_SOURCE_CNTPCT` for SecTime) and currently serves as the live `rock1` self-hosted ARM64 KVM/flashing runner, which limits how much destructive boot testing it can take.
 3. **`RK3588` (ROCK 5B) vs `RK3399` (RockPro64).** `RK3588` leads on active target-board OS/fTPM bring-up and compute headroom; `rock1` stays dedicated to CI and flashing duties while ROCK 5B takes destructive and boot tests. `RK3399` already has mainline open-source TPL DRAM init without `rkbin`, which ROCK 5B lacks.
 
-**Reading the matrix:** ROCK 5B is furthest along on hardware bring-up but is the only path with a closed DRAM blob. PineTab2 is the only path that is both blob-free and a dedicated target board (not tied up as the CI runner), so it is the current front-runner for "first to a full open-source stack" once its UART boot capture and fTPM bring-up land. RockPro64 stays the open-source regression baseline.
+**Reading the matrix:** ROCK 5B is furthest along on hardware bring-up but is the only path with a closed DRAM blob. PineTab2 is the only path that is both blob-free and a dedicated target board (not tied up as the CI runner), so it is the current front-runner for "first to a full open-source stack" once its UART boot capture and fTPM bring-up land. RockPro64 stays the open-source regression baseline, and as of 2026-12-09 it is the second board with a hardware boot-to-GDM, owner-Secure-Boot, and FIDO2 enrollment capture (`fvf45`), alongside ROCK 5B.
 
 **Workflow and artifact consequences:**
 - Real-hardware firmware workflows use explicit variant names: `rock5b-rk3588`, `rockpro64-rk3399`, and `pinetab2-rk3566`. No variant is the implicit default; `ci_firmware-rk.yml` builds all three.
@@ -914,7 +1018,7 @@ The split matters because:
 
 1. **The kernel (UKI) is a separately-published OCI artifact** at `docker.io/0mniteck/yubios:uki-<sha>-<arch>`, alongside the bootc OS image (`latest`, `<sha>`). The UKI is built once, signed once via `systemd-sbsign` + PKCS#11 against U2F/HSM PIV slot 9c (ADR-008), and published per ADR-022's per-artifact tag scheme.
 2. **The bootc OCI image is the rootfs.** Its `/usr/` is composed of composefs EROFS + fsverity (ADR-007). The image's `containers.bootc` label is unchanged; the image is installed via `bootc install to-filesystem` with the standard yubiOS install config (`usr/lib/bootc/install/50-yubiOS.toml`).
-3. **Both paths (mkosi, bootc) agree on the cmdline.** The bootc install config sets `[install] kargs = ["root=dissect", "mount.usr=dissect", "rw", "audit=0"]` (added by this ADR), matching `mkosi.conf`'s `[Content] KernelCommandLine`. bootc embeds these in the `.cmdline` PE section of its auto-generated UKI at install time, so the two paths produce byte-identical kernel cmdlines at runtime (per ADR-006's "both paths behave identically at runtime" principle).
+3. **Both paths (mkosi, bootc) agree on the cmdline.** The bootc install config sets `[install] kargs = ["root=dissect", "mount.usr=dissect", "rw", "audit=1", "audit_backlog_limit=8192"]` (added by this ADR; `audit=1` since ADR-035), matching `mkosi.conf`'s `[Content] KernelCommandLine`. bootc embeds these in the `.cmdline` PE section of its auto-generated UKI at install time, so the two paths produce byte-identical kernel cmdlines at runtime (per ADR-006's "both paths behave identically at runtime" principle).
 4. **A BLSConfig drop-in for the pre-built UKI is staged as Phase 2.** The signed `yubios.efi` lands inside the `0mniteck/yubios:uki-<sha>` artifact; `usr/lib/yubiOS/uki/install-uki.sh` (shipped now, not yet wired) documents the install-time copy path: write the UKI to the ESP at `/EFI/Linux/bootc/bootc_composefs-<digest>.efi` (bootc 1.16.3 hard-coded path per `crates/lib/src/bootc_composefs/boot.rs`), write a BLS `.conf` containing `uki /EFI/Linux/bootc/bootc_composefs-<digest>.efi` (v1.16.3 BLSConfig key per PR #2269). The wiring is Phase 2 because bootc 1.16.3 has no project-authored BLSConfig drop-in intake; the intake mechanism is one of the follow-ups listed below.
 
 **Follow-ups (deferred, not part of this ADR).**
@@ -1034,3 +1138,445 @@ Subsequent testing of a package/kernel update (`kernel-7.3.3-300.fc45.aarch64` -
 **Consequences:**
 - Both `dnf`/`rpm` kernel updates (on the 3-way `/usr` OverlayFS) and `rpm-ostree`/`bootc` image updates share a single fail-closed UKI re-sign and local OCI store path.
 - If a kernel update runs while no U2F/HSM or `db.crt` is enrolled yet (pre-enrollment setup mode), `uki-sync-and-sign.sh` still builds the UKI, commits the unsigned staging artifact into `/var/lib/yubiOS/oci`, and stages it on the ESP so `yubiOS-enroll` can sign and seal it later; once `db.crt` is enrolled (`SetupMode=0` / `.sb-enrolled` present), `uki-sync-and-sign.sh` requires the U2F/HSM PIV slot `9a` signature and `sbverify` check to pass before replacing any signed UKI on the ESP.
+
+**Amendment (2026-12-14, OMN-210 / OMN-212): backup signer selection and A/B rollback preservation.**
+
+- `uki-sync-and-sign.sh` picks the signing certificate by matching a freshly exported slot
+  `9a` public key against `db.crt` or `db-backup.crt`; it never trusts a cached
+  `slot9a-pub.pem`. With several keys inserted it addresses the key by its per-serial
+  PKCS#11 token URI, so a backup U2F/HSM can re-sign UKIs after the primary is lost.
+- A rebuilt UKI command line is `kargs.d` plus `composefs.digest=`/`composefs=`, taken from
+  the booted command line or the staged deployment.
+- BLS entries written by `bootc` are re-signed in place and are never rewritten to point at
+  the newest UKI, so the previous deployment stays bootable as the A/B fallback and
+  `bootc rollback` keeps a signed target. `yubiOS-upgrade` runs `bootc upgrade`, the
+  attended slot `9a` re-sign and the post-boot verification as one owner action.
+
+---
+
+## ADR-035: Runtime Integrity: composefs verity=require (image), Read-Only-by-Default /usr Upper with Attested Drift, IMA Measurement + Signed Policy, audit=1, SELinux Off for Beta
+
+**Date:** 2026-12-14
+**Status:** Proposed (lands with the Beta PR; Accepted once the OMN-211 VM and one-board tamper legs are green)
+**Related:** ADR-003, ADR-007, ADR-013, ADR-016, ADR-032, ADR-034, OMN-207, OMN-211, OMN-218, OMN-205
+**Background:** `fvf48-ca97be01.new` (ROCK 5B) and `fvf49-d451e0d5.new` (RockPro64) at `e4579e9f`; the BETA.md runtime-integrity gate.
+
+**Context.** Production kargs shipped `selinux=0 audit=0 ima_policy=tcb rw`. The signed IMA
+custom policy (`stage-ima-policy.sh`, the `yubios-ima-mokvar` driver, dracut `99yubios-ima`)
+loads on every boot of both boards, including Boot 2 after owner enrollment. `/usr` is a
+3-way OverlayFS whose lower layer is the composefs image (`verity=require`, digest bound
+into the Secure-Boot-signed UKI command line) and whose upper layer is `lvm/usr_a` (ext4,
+LUKS2 with FIDO2 at rest), kept so `dnf` and `kernel-install` day-2 updates persist
+(ADR-034). The old kargs comment "/usr execution appraisal is enforced by composefs +
+fs-verity" holds for the lower layer only.
+
+**Decision.**
+
+1. **Image layer: composefs is the enforcement mechanism.** fs-verity checks every byte
+   reachable through the lower layer against the composefs EROFS metadata whose digest sits
+   in the signed UKI. A tampered object fails closed with `EIO`. Beta adds no IMA appraisal
+   for `BPRM_CHECK`, `MMAP_CHECK` or `FILE_CHECK`.
+2. **Upper layer: read-only by default.** `ab-etc-merge.sh` remounts the `/usr` overlay
+   mount read-only (per-mount flag) right after mounting it. Writes happen only inside
+   `yubiOS-usr-txn <cmd>`, which runs `<cmd>` in a private mount namespace where the `/usr`
+   mount is flagged read-write again. `/etc/yubiOS/usr-upper-writable` opts a machine out for
+   development, and attestation reports that flag.
+3. **Upper drift is measured and attested.** Every boot, `ab-etc-merge.sh` writes
+   `/run/yubiOS/usr-upper.manifest` (sha256, mode, owner per regular file, sorted) and
+   `/run/yubiOS/usr-upper.sha256`. `yubios-attestd` adds the digest, file count and opt-out
+   flag to protocol v2 bundles, so a verifier can require an empty upper or an allow-listed
+   manifest.
+4. **IMA: measurement plus signed policy appraisal.** `ima_policy=tcb ima_hash=sha256` stays,
+   with the signed `/etc/ima/ima-policy` (`POLICY_CHECK` appraised under Secure Boot). On the
+   ARM64 boards the fTPM is a module, so IMA runs in TPM-bypass and PCR 10 is never extended;
+   the IMA log is evidence without a TPM binding until the fTPM is available before `init_ima`.
+5. **`audit=1`** in all three command-line sources (`usr/lib/bootc/kargs.d/50-yubiOS.toml`,
+   `usr/lib/bootc/install/50-yubiOS.toml`, `mkosi.conf`) with `audit_backlog_limit=8192`, and
+   `auditd.service` enabled. auditd consumes records over unicast netlink, so the kernel keeps
+   audit records off printk and the serial console. No syscall audit rules ship by default.
+6. **SELinux stays off for Beta** (`selinux=0`). The composefs image is built unlabeled
+   (rootless BuildKit on Ubuntu runners), and enforcing or permissive mode with an unlabeled
+   root breaks `systemd-journald`, `dbus-broker`, `polkit` and `systemd-homed`. Substitute
+   controls: Secure Boot with lockdown, composefs `verity=require`, BPF-LSM
+   `RestrictFileSystems=` with systemd sandboxing, and the read-only `/usr` upper. Revisit
+   when (a) build-time `setfiles -r` labels survive the two-build reproducibility proof,
+   (b) a VM lane boots `enforcing=0` with zero AVCs on the enrollment, GDM and homed path, and
+   (c) one board then runs permissive for one release.
+
+**Consequences.**
+
+- Tamper tests (CI VM plus one board): `touch /usr/bin/yubios-tamper` returns `EROFS`; a
+  modified composefs object behind `/usr/bin/true` makes its execution fail with `EIO`;
+  `yubiOS-usr-txn dnf -y reinstall <pkg>` succeeds and the next boot reports a changed upper
+  manifest digest.
+- On a device, `dnf` runs as `yubiOS-usr-txn dnf ...`; plain `dnf` gets `EROFS` on `/usr`,
+  which is the intended failure.
+- Root can still remount. Prevention against an attacker who already holds root is out of
+  Beta scope; detection comes from the attested upper manifest and the IMA log.
+
+---
+
+## ADR-036: Self-Service owner-setup-mode Media and the RK3588 TPL Redistribution Gate
+
+**Date:** 2026-12-14
+**Status:** Proposed (lands with the Beta PR; Accepted once a non-author installs from `docs/INSTALL.md` alone, OMN-213)
+**Related:** ADR-002, ADR-019, ADR-020, ADR-022, ADR-029, OMN-209, OMN-213, OMN-221
+
+**Context.** Until this change, every yubiOS medium came from `scripts/flash-device-e2e.sh`
+on the `rock1` runner or a root shell, and it copied the image's CI-staged `PK`/`KEK`/`db`
+and `PK_null.auth` onto the ESP. That contradicts the Beta self-service bar ("first-boot
+owner enrollment works with no runner-staged CI keys"). `enroll-sb.sh all` already enrolls
+an owner from PIV slot `9a` when `SetupMode=1`, and a fresh ARM64 card boots with an empty
+volatile store, so a medium without ESP keys is the correct artifact. The ROCK 5B loader
+embeds the proprietary Rockchip DDR/TPL blob (`rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.24.bin`,
+PINNED.md), whose redistribution PINNED.md ties to a licence decision.
+
+**Decision.**
+
+1. `FLASH_SB_KEY_STAGING=owner-setup-mode` in `flash-device-e2e.sh` stages no Secure Boot
+   variables, removes any `*.auth`, `*.esl`, `*.key`, `*.crt` or `*.cer` that `bootc install`
+   placed under `EFI/yubiOS/`, refuses to run with a flash-time U2F/HSM, and writes the
+   marker `EFI/yubiOS/KEY_STAGING`. The default stays `ci`, so `rock1` runs are unchanged.
+   CI-signed loaders are checked against the image's public `db.crt` (`CI_DB_CRT`) in both
+   modes, and no `*.key` file from the image is ever copied.
+2. `scripts/build-board-sd-image.sh` assembles that medium on a loop device and emits
+   `yubios-<board>.img.zst`, `yubios-<board>.MANIFEST.txt` and `SHA256SUMS`. It accepts only
+   a digest-pinned `--image`, needs a host of the target architecture (or
+   `FLASH_HOST_UNAME_OVERRIDE` with qemu-user binfmt), and checks the finished ESP itself.
+3. `ci_mkosi-installer.yml` builds `rockpro64-rk3399` and `x86_64-uefi` media from
+   `docker.io/0mniteck/yubios:latest` (resolved to its digest) on GitHub-hosted runners. With
+   `release_tag` set, `release-assets` signs every `.img.zst` and `SHA256SUMS` keyless
+   (GitHub OIDC, Fulcio, `cosign sign-blob --bundle`), verifies each bundle against the
+   `ci_mkosi-installer.yml` workflow identity, splits files above 2 GiB, and uploads them.
+4. **RK3588 TPL gate.** `rock5b-rk3588` media join the matrix only when the
+   `publish_rk3588_tpl` input is `true`; it defaults to `false`. Flipping it is the recorded
+   licence decision for that release. RockPro64 (open TPL) and x86_64 media carry no
+   Rockchip blob.
+5. The x86_64 artifact is a raw GPT USB image with the UEFI fallback loader
+   (`EFI/BOOT/BOOTX64.EFI`). A hybrid ISO is out of Beta scope.
+
+**Consequences.**
+
+- The first boot's Setup Mode window becomes the enrollment trust point: whoever holds the
+  device before first boot can enroll their own PIV key. THREAT_MODEL.md records this.
+- ESP loaders stay CI-signed until `enroll-sb.sh` re-signs them with the owner key.
+- Release verification needs no repository key:
+  `cosign verify-blob --bundle <f>.sigstore.json --certificate-identity-regexp '^https://github\.com/yubi-OS/yubiOS/\.github/workflows/ci_mkosi-installer\.yml@refs/(heads|tags)/.+$' --certificate-oidc-issuer https://token.actions.githubusercontent.com <f>`.
+
+---
+
+## ADR-037: Digest-Preserved Base-Image Mirror (docker.io/0mniteck/build-cache) and Race-Free Scheduled Pin Refresh
+
+**Date:** 2026-12-14
+**Status:** Accepted under the scheduled refresh condition (OMN-214). [Fedora mirror verification and push](https://github.com/yubi-OS/yubiOS/actions/runs/50091268913/job/154437792216) landed [c501729a](https://github.com/yubi-OS/yubiOS/commit/c501729a8d69b2868053f50ee47db5c4d0862528) on 2026-12-17. [DHI refresh](https://github.com/yubi-OS/yubiOS/actions/runs/50093151395/job/154444490215) followed. [Image](https://github.com/yubi-OS/yubiOS/actions/runs/50155961394) and [installer](https://github.com/yubi-OS/yubiOS/actions/runs/50183463508) builds passed.
+**Related:** ADR-015, ADR-030, OMN-170, OMN-214, PINNED.md, `playbooks/digest-bump-recovery.md`
+
+**Context.** quay.io garbage-collects `quay.io/fedora/fedora-bootc` indexes soon after they
+rotate off `:45`. The pin `sha256:9d63be4f...` (45.20261212.0) returned HTTP 404 within four
+days of being pinned on 2026-12-10, after the same failure with `sha256:f3afa8b1...`. Every
+commit pinning a collected digest stops building, and an unmirrored digest is unrecoverable.
+The three fetch workflows ran only by hand and pushed with a bare `git push`, so the
+`ci.yml` `fetches` group raced: the second and third pushes were rejected as
+non-fast-forward.
+
+**Decision.**
+
+1. `fetch-fedora-bootc-manifest.yml` copies every resolved `:45` index, changed or not,
+   with `skopeo copy --all --preserve-digests` to
+   `docker.io/0mniteck/build-cache:fedora-bootc-45-<sha12>`. It also rescues the previous pin
+   while quay.io still serves it. It first ensures the repository exists and is public
+   through the Docker Hub API (non-fatal), then reads the copy back anonymously by digest and
+   requires the raw index sha256 to equal the quay.io digest.
+2. When the copy verifies and both `yubiOS.rego` and `tests/verify-package-floors.sh` accept
+   `docker.io/0mniteck/build-cache@sha256:`, the workflow pins `Containerfile`,
+   `ci_mkosi-installer.yml`, `ci_fork_gnome-control-center.yml` and the PINNED.md canonical
+   `FROM` to the mirror ref. Until then pins stay on quay.io and the mirror is a retention
+   copy. `--preserve-digests` keeps the index digest byte-identical, so reproducibility
+   evidence and `FROM` digests do not change between the two registries.
+3. The three fetch workflows run on a schedule: `fetch-fedora-bootc-manifest` Monday and
+   Thursday 09:00 UTC, `fetch-dhi-manifest` 09:15, `fetch-released-tag-ref` 09:30. Scheduled
+   runs share the `pin-refresh` concurrency group with `cancel-in-progress: false`. Each push
+   is a 5-attempt `git fetch origin <branch> && git rebase origin/<branch> && git push origin
+   HEAD:<branch>` loop. A manual dispatch from `main` still lands on `main` at once, which
+   keeps the "run fetch CI, then build CI" flow intact.
+4. `ci_docker-purge.yml` never deletes `fedora-bootc-*` tags in `build-cache`, in any mode
+   and for any `repos` input.
+
+**Consequences.**
+
+- Rebuilding a released tag depends on the integrity of `docker.io/0mniteck/build-cache`.
+  Digest identity is preserved, and policy admits the mirror only by digest.
+- A failed copy or read-back fails the workflow after the quay.io pin is pushed, so the gap
+  is visible on the run.
+- `scripts/verify-beta-gates.py` (G1) accepts either registry form for the pinned digest,
+  and in release mode (O1) it requires the digest to resolve on quay.io or the mirror.
+
+**Amendment (2026-12-20, OMN-46 / ADR-038 Wave 3).** The mirror pins the Fedora base
+only. The yubiOS image adds its own security version on top: `YUBIOS_SVN=1` in
+`/usr/lib/os-release` (inside the composefs-verified `/usr` and the UKI `.osrel`
+section) and the matching OCI label `org.yubios.svn="1"` on the `rootfs` stage of
+`Containerfile`, `Containerfile.dev` and `Containerfile.assured`. A rebuild of a released
+tag from the mirror keeps the SVN it shipped with; the SVN moves only forward and only
+in a commit that says why. `yubiOS-upgrade` reads the label before staging and
+`yubiOS-rollback-check.service` reads `os-release` on every boot (ADR-038 amendment).
+
+---
+
+## ADR-038: Dual-SoC Anti-Rollback Counter: RK3588 OTP Unary Counter on ROCK 5B, Gated RK3399 RPMB on RockPro64
+
+**Date:** 2026-12-17
+**Status:** Proposed. [Firmware built](https://github.com/yubi-OS/yubiOS/actions/runs/51677452713) with the Wave 3 pin. Hardware counter, simulation and OTP-HUK storage evidence remain pending (OMN-46).
+**Spec:** [refs/omn46-rk3399-rpmb-rk3588-otp-counter-2026-12-16.md](../refs/omn46-rk3399-rpmb-rk3588-otp-counter-2026-12-16.md)
+
+**Context.**
+
+- The ROCK 5B (`fvf50`) has had an eMMC module fitted the whole time. U-Boot lists
+  `mmc@fe2e0000: 0` and then prints `Card did not respond to voltage select! : -110` three
+  times and `rpmb_get_dev_info: MMC device 0 init failed`; Linux probes the `sdhci-dwcmshc`
+  host and enumerates no card. That is the signature of a bad or unseated board-to-board
+  connection. Earlier records that said "no eMMC fitted" were wrong.
+- The RockPro64 (`rk3399`) eMMC (`DA4032`, `mmcblk2rpmb`) enumerates, but OP-TEE at the
+  pinned `optee_os` ref has no `rk3399` HUK: `platform_rk3399.c` defines no
+  `tee_otp_get_hw_unique_key()`, so the weak `core/kernel/otp_stubs.c` stub (compiled because
+  `rk3399` builds with `CFG_INSECURE=y`) returns 16 zero bytes. The RPMB key
+  `huk_subkey_derive(HUK_SUBKEY_RPMB, CID)` would be a public function of the CID.
+- `rk3588` OP-TEE reads its HUK from secure OTP words `0x104..0x107` (`OTP_S` at
+  `0xfe3a0000`) and, at the pinned ref, generates and fuses one on the first HUK request
+  when they are blank (`platform_rk3588.c` `generate_huk()` plus `persist_huk()`, reached from
+  `tee_fs_init_key_manager()` at boot). That is an automatic physical OTP write, which the
+  yubiOS hardware safety rule forbids.
+
+**Decision.**
+
+1. **ROCK 5B counter backend is RK3588 secure OTP.** Words `0x54..0x55` (Rockchip vendor
+   U-Boot `OTP_UBOOT_ROLLBACK_OFFSET 0x150` bytes, `OTP_UBOOT_ROLLBACK_WORDS 2`), unary from bit
+   0 of word `0x54`, 64 steps. OTP bits only go 0->1, so the index cannot decrease. Linux
+   `rockchip-otp` maps only words `0x300..0x3ff` (`read_offset 0xc00`), so OP-TEE reads the
+   counter, logs `YUBIOS_ROLLBACK otp_index=N/64` and serves it through a read-only PTA.
+2. **No automatic OTP programming.** `CFG_YUBIOS_RK_HUK_AUTOFUSE ?= n`: a blank `rk3588` HUK
+   stays blank and secure storage reports itself unavailable. HUK fusing and counter
+   increments exist only in attended, per-chip ceremony builds (`huk_otp_ceremony`,
+   `rollback_otp_target` plus `rollback_otp_commit`), which disable publish and Docker push.
+   `rollback_otp_target` without `rollback_otp_commit` builds the same ceremony in simulation.
+3. **RockPro64 RPMB stays refused** until OP-TEE reports a secret HUK
+   (`huk_status=provisioned-secure`) from a ROM-verified chain. The opt-in
+   `CFG_YUBIOS_RK3399_SEFUSE_HUK` plumbing reads EFUSE1 (`0xfffa0000`, secure-only in hardware)
+   and fails with `TEE_ERROR_NO_DATA` on blank words, never falling back to zeros or to the
+   public EFUSE0 CPU ID. It is off by default.
+4. **OS side is read-only.** `rotpk-preflight.sh` adds `emmc_status=`, `counter_backend=` and
+   `counter_state=` and a `--counter-dry-run` planner; `yubiOS-rollback-counter` adds
+   `status`, `plan` and `ceremony` and refuses every write verb.
+
+**Consequences.**
+
+- An anti-rollback counter only protects a chain whose verifier is ROM-verified. On `rk3588`
+  that is `OMN-45` (OTP RSA hash at words `0x270..0x277`, enable flag at word `0x8`); until it
+  lands, the counter is a monotonic record that old firmware can ignore.
+- A secret `rk3399` HUK needs, together: RK3399 ROM secure boot (SeFuse word 0 flags and
+  words 16..23 RSA hash, a Rockchip-format signed loader that mainline U-Boot does not
+  produce for `rk3399`), Rockchip confirmation that the chosen SeFuse reserved words (1..15 or
+  24..30) are unused by the boot ROM, and an attended per-chip burn. None is in place, so
+  RockPro64 RPMB key programming stays refused and the board stays on Path B.
+- New `rk3588` boards flashed after the `OPTEE_OS_REF` bump keep a blank HUK until the owner
+  runs the HUK ceremony build. Boards whose HUK was fused by earlier firmware are unaffected.
+- `OMN-46` stays open: the ROCK 5B module needs reseating before its RPMB proof, and the
+  OTP counter needs a compiled firmware build, a read-only boot log, and a rehearsal in
+  simulation before any committed ceremony.
+
+**Amendment (2026-12-20, Wave 3: OTP and SeFuse/RPMB userspace, OMN-46 / OMN-212).**
+Spec: [refs/fvf52b-fvf53-slot9a-otp-rpmb-2026-12-20.md](../refs/fvf52b-fvf53-slot9a-otp-rpmb-2026-12-20.md).
+Hardware context: `fvf52b` (RK3588) printed `counter_state=needs-secure-reader` and
+`fvf53` (RK3399) printed `huk=zero-stub-no-rpmb-write counter_state=blocked-zero-stub-huk`.
+Neither board had a userspace reader for the PTA that `optee_os@632e997f` already serves.
+
+5. **Locked PTA ABI.** `yubios.rollback.pta` (`8f3c1e2a-4b6d-4c1e-9a51-0e7b2d46c388`)
+   keeps `CMD 0 GET` unchanged and adds `GET_STATE` (1), `CHECK_SVN` (2), `SIM_ADVANCE`
+   (3), `SIM_RESET` (4), `FUSE_ARM` (5), `FUSE_COMMIT` (6, magic `0x46555345`) and
+   `RPMB_ADVANCE` (7). `mode_flags` bits: `0x01` simulation supported, `0x02` fuse-arm
+   build, `0x04` armed, `0x08` simulation active, `0x10` HUK blocked, `0x20` RPMB key
+   absent; `backend_id` 1 `rk3588-otp`, 2 `rk3399-rpmb`, 3 `qemu-ram`. A new read-only
+   `yubios.rk3399.sefuse.pta` (`7a4e2b91-5c38-4d0f-8e62-1b9c3d57e399`) answers `STATUS`
+   and `PROBE_PUBLIC` and never returns HUK words.
+6. **One TEE client.** `usr/lib/yubiOS/tee-rollback-pta.py` (stdlib Python, `/dev/tee0`
+   through the `<linux/tee.h>` ioctls) is the only file that talks to the TEE. Firmware that
+   answers `NOT_IMPLEMENTED` to `GET_STATE` falls back to `GET` and reports
+   `mode=legacy-readonly`. `YUBIOS_TEE_MOCK_STATE` runs the same state machine against a
+   JSON file for the bats suite.
+7. **Early boot check, A/B fallback.** `yubiOS-rollback-check.service` runs
+   `rollback-counter.sh check` after `systemd-modules-load.service`, before
+   `yubiOS-rotpk-preflight.service` and `yubiOS-boot-health.service`, and never against the
+   display manager. It compares `YUBIOS_SVN` with the hardware floor and publishes
+   `/run/yubiOS/rollback-counter` (`index= capacity= sim= mode= backend=`) and, on rk3399,
+   `/run/yubiOS/huk-status` plus `sefuse-probe.json`, so `BETA_HW_PREFLIGHT` prints
+   `counter_state=otp-index=N/64` on ROCK 5B and the live `blocked-<huk>-huk` reason on
+   RockPro64. A downgrade exits 3 and fails the unit. The unit is `RequiredBy=` both
+   `yubiOS-boot-health.service` and `boot-complete.target`, so the trial entry is never
+   blessed and the ADR-039 boot counter falls back to the previous slot. No PTA, a blocked
+   HUK or an unprogrammed RPMB key is a logged skip, and a reader fault exits 1, which the
+   unit accepts (`SuccessExitStatus=1`).
+8. **Upgrade gate.** `yubiOS-upgrade upgrade` reads the candidate's `org.yubios.svn` label
+   with `skopeo inspect` and refuses to stage it (`UPGRADE_REFUSED_SVN`, exit 3) when
+   `yubiOS-rollback-counter check --image-svn` refuses. `yubiOS-upgrade rollback` checks
+   the rollback deployment's `YUBIOS_SVN` the same way when its `os-release` is reachable.
+   `UPGRADE_STATUS` appends `rollback_svn=<floor>` only when the PTA answers, so the line
+   is byte-identical on boards without one.
+9. **Attended ceremonies only.** `rollback-counter.sh test-sim` exercises
+   `SIM_ADVANCE`, compare-and-swap replay, a decrease, capacity, `CHECK_SVN` and
+   `SIM_RESET` with zero burn and confirms the hardware index did not move.
+   `advance --confirm-otp-fuse --to N` needs rk3588, `mode=hardware-armed` (a
+   `rollback_otp_fuse_unlock` build), a terminal on stdin and stdout, no `CI`,
+   `GITHUB_ACTIONS` or `INVOCATION_ID`, `N = hw+1` unless `--allow-jump`, and the operator
+   typing `<challenge> BURN OTP STEP <N>` back before `FUSE_COMMIT`.
+   `advance --confirm-rpmb-counter` refuses on rk3399 with the live SeFuse reason while the
+   HUK or the RPMB key is unprovisioned. Bare write verbs stay refused.
+10. **U-Boot check.** `firmware/u-boot/0004-cmd-yubios-rollback-pta-check.patch` adds
+    `yubios_rollback check`, inserted right after the `YUBIOS_TPM_OK` marker in the Rockchip
+    `CONFIG_BOOTCOMMAND`. It prints `YUBIOS_ROLLBACK_SKIP` and continues without a PTA, with
+    a blocked HUK or with an unprogrammed RPMB key (a RockPro64 never hangs on it), and
+    hangs only when `CONFIG_YUBIOS_FW_SVN` (0 today) is below the hardware counter.
+11. **CI defaults stay safe.** `ci_firmware-rk.yml` gains `rollback_otp_fuse_unlock`
+    (default `false`, rk3588 only, ceremony-only, publish and push off) and passes
+    `CFG_YUBIOS_RK3399_SEFUSE_PTA=y` and `CFG_YUBIOS_RK3399_ROLLBACK_RPMB=y` to rk3399.
+    The conf.h guard requires `CFG_YUBIOS_RK_ROLLBACK 1` plus a linked `yubios_rollback`
+    symbol (`nm`) on rk3588, and refuses `CFG_YUBIOS_RK_ROLLBACK_FUSE_UNLOCK 1` outside
+    its build. `CFG_RPMB_WRITE_KEY`, `CFG_RPMB_TESTKEY`, `burn_otp_fuses` and the fuse-arm
+    input all default off.
+
+Consequences of the amendment: `OPTEE_OS_REF` is pinned to `yubi-OS/optee_os@54fbb77d60b8048609003d3cb23ca2c6ab7dcf7a`
+(squash of `yubi-OS/optee_os#3`), which moves the rollback PTA to `core/pta/yubios_rollback.c`
+behind `CFG_YUBIOS_ROLLBACK_PTA` and adds the rk3399 SeFuse PTA and RPMB backend. The rk3399
+SeFuse/RPMB assertions now run on every rk3399 build and fail closed when the ABI header
+or a config is missing.
+The OS SVN gate only protects a chain whose firmware is ROM-verified (`OMN-45`); until then
+it is a monotonic record plus an upgrade-time refusal. The PIV slot `9a` root cause found
+on `fvf52b` (fw 5.2.6 backup key) is fixed in its own lane under `OMN-210`.
+
+## ADR-039: Native bootc Composefs A/B with BLS Boot Counting, Health-Gated Blessing and a Post-Switch-Root Watchdog
+
+**Date:** 2026-12-17
+**Status:** Accepted (code shipped; hardware proof pending under `OMN-212`)
+**Builds on:** ADR-034 (owner re-sign of every BLS UKI), ADR-035 (`audit=1` kargs line)
+
+**Context.**
+
+- The real ESP is the vfat `p1` mounted at `/run/yubiOS/efi`. `/boot` is the ext4
+  `/sysroot/boot` on `p2`, and only `/boot/EFI` is a bind of `/run/yubiOS/efi/EFI`, so
+  `/boot/loader/entries` never sees the `loader/entries.staged/` directory that `bootc upgrade`
+  and `bootc switch` write. `uki-sync-and-sign.sh` and `yubiOS-upgrade` searched `/efi`,
+  `/boot/efi` and `/boot` and read only `loader/entries/`, so `yubiOS-upgrade upgrade`,
+  `resign` and `--check` missed the staged UKI and left it CI-signed.
+- `bootc` writes the new UKI straight to `ESP/EFI/Linux/bootc/bootc_composefs-<digest>.efi` and
+  the staged BLS pair (`bootc_fedora-<ver>-1.conf` primary, `bootc_fedora-<ver>-0.conf`
+  rollback) to `ESP/loader/entries.staged/`. `bootc-finalize-staged.service` swaps that
+  directory into `loader/entries/` at shutdown with `renameat2(RENAME_EXCHANGE)`.
+- A staged deployment that panics, hangs in userspace or never brings up its desktop had no
+  automatic way back: the owner had to pick the rollback entry by hand on the serial console.
+  The kernel default `CONFIG_PANIC_TIMEOUT=0` hangs forever after a panic, and `dw_wdt` was
+  blacklisted, so no hardware watchdog ever fired.
+- `p2` at `8G` held one composefs image with little room for a staged one, and the local OCI
+  repository (`/var/lib/yubiOS/oci`) kept every blob and every `bootc_composefs-*.efi` copy it
+  ever committed.
+
+**Decision.**
+
+1. **Storage.** `p2` (`yubiOS-root`) grows from `8G` to `16G`, formatted `ext4 -O verity`
+   with `-J size=64 -m 1`, and stays the single `/sysroot` that holds the `bootc` composefs
+   store (`/sysroot/composefs/images/<digest>` plus the shared fs-verity object store). A
+   `12%VG` `yubios-var` logical volume on the LUKS2 `lvm` VG takes `/var/lib/yubiOS/oci` and
+   `/var/lib/containers` off `/sysroot`. After every local OCI commit,
+   `prune_local_oci_repo` deletes blobs that no manifest in `index.json` references (manifest,
+   `config.digest` and `layers[].digest` form the keep-set) and every
+   `bootc_composefs-<d>.efi` copy whose `<d>` is neither the current digest nor named by a
+   `.conf` in `loader/entries/`, `loader/entries.staged/` or `/boot/loader/entries/`.
+2. **One enlarged `/sysroot` with native `bootc` composefs A/B, in place of
+   `sysroot-a`/`sysroot-b` partitions.** `bootc` hardcodes `/sysroot` as its physical root. The
+   signed UKI `.cmdline` embeds `root=LABEL=yubiOS-root` from `kargs.d`, so a second root
+   partition would need a second label and a second signed UKI for every deployment. `bootc`
+   garbage-collects ESP UKIs that no deployment references, so UKIs for a partition slot it does
+   not track would be deleted. Composefs shares content-addressed objects between deployments
+   in one store, so two deployments fit in `16G` where two partition slots would each carry a
+   full copy.
+3. **Automatic fallback.**
+   - `yubiOS-upgrade upgrade` (and `resign` when a staged deployment exists) re-signs the staged
+     UKI with PIV slot `9a`, checks staged and rollback UKIs with `verify_pair`, and only then
+     renames the staged entry `<stem>.conf` to `<stem>+3.conf` (`YUBIOS_BOOT_TRIES`). `bootc`
+     parses every `*.conf` by content (`yubi-OS/bootc@0c5dd064`, `status.rs:309`,
+     `rollback.rs:63`), so `bootc status` and the finalize swap keep working with counted names.
+     `/var/lib/yubiOS/upgrade.state` records `staged_digest`, `rollback_digest` and `tries`.
+   - Each boot of a counted entry moves the counter `+3` -> `+2-1` -> `+1-2` -> `+0-3`. U-Boot
+     renames the file on the FAT ESP with `FAT_WRITE` and `FAT_RENAME`; an exhausted `+0-3`
+     entry sorts after the rollback entry, so the next boot selects the rollback deployment.
+   - `yubiOS-bootcount-finalize.service` (`Before=bootc-finalize-staged.service`, `ExecStop=`)
+     runs after the shutdown swap. On an owner-enrolled system it demotes a new primary entry
+     whose UKI verifies against neither `db.crt` nor `db-backup.crt` (`sort-key
+     zzz-unsigned-staged`, the owner-signed rollback gets `sort-key bootc-fedora-0`) and logs
+     `BOOTCOUNT_GUARD_UNSIGNED_STAGED`, so a bare `bootc upgrade` cannot make the next boot fail
+     at UEFI Secure Boot. Otherwise it arms an uncounted primary entry with `+3`
+     (`BOOTCOUNT_ARMED`).
+   - `yubiOS-boot-health.service` (`Before=boot-complete.target`, no display-manager ordering)
+     checks the composefs/overlay/erofs root, `systemd-homed`, the LUKS2 `/usr` overlay plus
+     `/var/home` mount, and GDM on a graphical target. Healthy: `systemd-bless-boot good` with
+     `SYSTEMD_ESP_PATH=/run/yubiOS/efi`, then a direct rename of the booted `<stem>+N.conf` to
+     `<stem>.conf` on the ESP, because U-Boot sets no `LoaderBootCountPath`. Unhealthy trial
+     boot with a rollback entry next to it: `BOOT_HEALTH_FAIL_REBOOT` and a reboot into the
+     counter. A blessed or single-entry system only logs `BOOT_HEALTH_WARN`, so it never
+     boot-loops.
+   - `panic=10` in `kargs.d/50-yubiOS.toml` reboots 10 s after a kernel or initramfs panic.
+   - `dw_wdt` leaves the modprobe blacklist. `53-yubiOS-optee-ftpm.conf` still omits it from the
+     initramfs, so it loads only after switch-root, where PID 1 pets it
+     (`system.conf.d/yubiOS-watchdog.conf`: `RuntimeWatchdogSec=30s`, `RebootWatchdogSec=10min`)
+     and the initramfs FIDO2 PIN wait never races it.
+
+**Consequences.**
+
+- A staged deployment that panics, hangs or fails its health gate returns to the previous
+  owner-signed deployment within three boots with no owner action; `yubiOS-upgrade verify`
+  then reports `UPGRADE_BOOT_ROLLED_BACK ... auto_fallback=yes`.
+- Health checks are availability controls. A malicious but owner-signed userspace can still
+  bless itself; authenticity stays with the owner signature on every UKI (ADR-034).
+- Cards flashed before the `16G` layout keep their `8G` `p2`; boot counting and the guard work
+  on them, and the OCI GC keeps their store from growing without bound.
+- Hardware proof (counted boot, forced health failure, exhausted fallback, watchdog reset) on
+  ROCK 5B and RockPro64 stays open under `OMN-212`.
+
+**Amendment 2026-12-20 (`OMN-212`, fvf52): bootc `/etc` merge vs the boot-time `security.ima`.**
+
+- Symptom on ROCK 5B: `sudo yubiOS-upgrade upgrade` stopped inside `bootc upgrade` with
+  `Collecting xattrs: lgetxattr: Numerical result out of range (os error 34)`.
+- Cause: bootc `crates/etc-merge/src/lib.rs` `collect_xattrs()` (same code at tag `v1.17.6`)
+  reads every `/etc` xattr into a 128-byte buffer and returns `ERANGE` as an error before its
+  resize branch. `99yubios-ima/load-ima-key.sh` writes the 265-byte RSA-2048 `security.ima` onto
+  `$NEWROOT/etc/ima/ima-policy` at `dracut-pre-pivot` on every boot, and `ab-etc-merge.sh` set it
+  again after boot. The published image layers carry no xattr on that file.
+- Kernel facts (upstream `security/integrity/ima/ima_appraise.c`, `ima_policy.c`, `ima_efi.c`):
+  `ima_inode_removexattr()` returns `-EPERM` only without `CAP_SYS_ADMIN`; with it the removal
+  is allowed. The Secure Boot arch rules appraise only `MODULE_CHECK`, `KEXEC_KERNEL_CHECK` and
+  `POLICY_CHECK`, and `POLICY_CHECK` fires only when a policy file is written to
+  `/sys/kernel/security/ima/policy`. Our custom policy has `measure`/`dont_measure` rules only,
+  so `unlink`, `rename` and `open(O_RDONLY)` of `/etc/ima/ima-policy` are never appraised.
+- Decision:
+  - `yubiOS-ima-etc-clean.service` (`DefaultDependencies=no`, after `local-fs.target` and
+    `yubiOS-lvm-usr-overlay.service`, before `sysinit.target`) runs
+    `ima/clear-live-ima-xattr.sh` once PID 1 `ima_setup()` has loaded the policy. The helper
+    writes the same bytes to a fresh `0644` `0:0` inode and renames it over the path, so it
+    never depends on `removexattr`; `setfattr -x` is only a fallback. It logs
+    `IMA_ETC_CLEAN ... policy_loaded=<yes|tcb|unknown>`.
+  - `ab-etc-merge.sh` still syncs the policy bytes but no longer sets `security.ima`.
+  - `yubiOS-upgrade` runs the helper right before `bootc upgrade` and `bootc switch` (fail
+    closed) and before `bootc rollback` (warn only).
+  - With 0 xattrs and image-identical bytes, mode and owner, etc-merge sees the file as
+    unmodified and takes the new image's copy. The initramfs of whichever deployment boots
+    next re-applies its own signature, so `POLICY_CHECK` appraisal at switch-root is unchanged.
+- Staged IMA CA: `uki-sync-and-sign.sh` skipped the `yubios-ima-mokvar` driver whenever the ESP
+  copy already verified against `db.crt`, so an upgrade kept the booted build's IMA CA.
+  `yubiOS-upgrade upgrade` now opens the staged deployment read-only from
+  `/sysroot/composefs/images/<digest>` (EROFS plus overlayfs with
+  `lowerdir=<erofs>::/sysroot/composefs/objects`, `metacopy=on`, `redirect_dir=on`,
+  `verity=require`, the way composefs-rs mounts it, after an `fsverity measure` digest match)
+  and passes `YUBIOS_FORCE_DRIVER_SYNC=1` plus that root's `YUBIOS_IMA_DIR` to the same attended
+  re-sign step. `rollback` does the same for the rollback deployment, and `deployment_svn` now
+  reads `YUBIOS_SVN` from composefs deployments too.
+- Trade-off: the ESP holds one IMA CA. If the staged build fails and the boot counter falls back,
+  the older build's `load-ima-key.sh` freeze guard drops the signed policy and that boot stays on
+  `ima_policy=tcb` until `yubiOS-upgrade rollback` re-signs its driver. A durable fix in bootc
+  (grow the buffer on `ERANGE` like cap-std-ext) should still go upstream.

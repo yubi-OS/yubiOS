@@ -402,16 +402,22 @@ ab_ima_block() {
   stub setfattr 'echo "$4" > "$XATTR"'
 }
 
-@test "ab-etc-merge.sh: syncs /etc/ima/ima-policy + security.ima only when %:.ima holds yubios-ima" {
+@test "ab-etc-merge.sh: syncs /etc/ima/ima-policy only when %:.ima holds yubios-ima, never sets security.ima (OMN-212)" {
   ab_ima_block
   run bash "$W/ab-ima.sh"
   [ "$status" -eq 0 ]
   [ ! -e "$W/etc/ima/ima-policy" ]
   echo '1: --als--v 0 0 asymmetric: yubios-ima' > "$KEYRING"
+  mkdir -p "$W/etc/ima"; echo "stale policy" > "$W/etc/ima/ima-policy"
+  ino_before="$(stat -c %i "$W/etc/ima/ima-policy")"
   run bash "$W/ab-ima.sh"
   [ "$status" -eq 0 ]
   cmp "$POLICY" "$W/etc/ima/ima-policy"
-  [ "$(cat "$XATTR")" = 0x0302041122 ]
+  [ "$(stat -c %a "$W/etc/ima/ima-policy")" = 644 ]
+  [ "$(stat -c %i "$W/etc/ima/ima-policy")" != "$ino_before" ]
+  [ ! -e "$XATTR" ]
+  run ! grep -qs '^setfattr' "$STUB_LOG"
+  run ! grep -q 'setfattr' "$AB_SH"
 }
 
 # ── 6. build / flash wiring ──────────────────────────────────────────────────
@@ -670,14 +676,14 @@ EOS
 
 fedora_bootc_pins() {
   top="$(cd "$(dirname "$STAGE_SH")/../../../.." && pwd -P)"
-  grep -rhoE 'quay\.io/fedora/fedora-bootc@sha256:[0-9a-f]{64}' "$top/Containerfile" "$top/.github/workflows" \
+  grep -rhoE '(quay\.io/fedora/fedora-bootc|docker\.io/0mniteck/build-cache)@sha256:[0-9a-f]{64}' "$top/Containerfile" "$top/.github/workflows" \
     | sed 's/.*@//' | sort -u
 }
 
 @test "fedora-bootc base: Containerfile, workflows and PINNED.md pin one identical digest + version" {
   top="$(cd "$(dirname "$STAGE_SH")/../../../.." && pwd -P)"
   [ -f "$top/PINNED.md" ] || skip "PINNED.md not shipped in the image"
-  from="$(sed -nE 's|^FROM quay\.io/fedora/fedora-bootc@(sha256:[0-9a-f]{64}) AS rootfs_prep$|\1|p' "$top/Containerfile")"
+  from="$(sed -nE 's#^FROM (quay\.io/fedora/fedora-bootc|docker\.io/0mniteck/build-cache)@(sha256:[0-9a-f]{64}) AS rootfs_prep$#\2#p' "$top/Containerfile")"
   [ -n "$from" ]
   [ "$(fedora_bootc_pins)" = "$from" ]
   grep -qF "\`$from\`" "$top/PINNED.md"

@@ -157,32 +157,57 @@ owner_class="warning"
 owner_details=()
 
 enrolled_marker="$(sys_path /var/lib/yubiOS/.enrolled)"
+# /etc/yubico/u2f_keys is 0600 root:root, so an unprivileged GNOME session can never
+# read it; enroll-pam.sh / ab-etc-merge.sh publish the non-secret enrolled-user list in
+# /var/lib/yubiOS/.pam-u2f-enrolled (0644) for exactly this probe.
 u2f_file="$(sys_path /etc/yubico/u2f_keys)"
-piv_cert="$(sys_path /var/lib/yubiOS/sb/db.crt)"
+u2f_marker="$(sys_path /var/lib/yubiOS/.pam-u2f-enrolled)"
+# enroll-sb.sh writes the owner db cert to KEYDIR=/var/lib/yubiOS/secureboot
+# (db.crt + DER yubiOS-db.cer); /var/lib/yubiOS/sb/db.crt is the legacy path.
+piv_cert=""
+for c in /var/lib/yubiOS/secureboot/db.crt /var/lib/yubiOS/secureboot/yubiOS-db.cer /var/lib/yubiOS/sb/db.crt; do
+  if [[ -s "$(sys_path "$c")" ]]; then
+    piv_cert="$(sys_path "$c")"
+    break
+  fi
+done
+luks_marker="$(sys_path /var/lib/yubiOS/.luks-enrolled)"
+homed_marker="$(sys_path /var/lib/yubiOS/.homed-enrolled)"
 
 has_enrolled=0
 [[ -e "$enrolled_marker" ]] && has_enrolled=1
 
 has_u2f=0
-if [[ -s "$u2f_file" ]] && grep -q ':' "$u2f_file" 2>/dev/null; then
+if [[ -r "$u2f_file" ]] && grep -Eq '^[^#[:space:]][^:]*:[^[:space:]]+' "$u2f_file" 2>/dev/null; then
+  has_u2f=1
+elif [[ -r "$u2f_marker" ]] && grep -Eq '^[^#[:space:]]+' "$u2f_marker" 2>/dev/null; then
   has_u2f=1
 fi
 
 has_piv=0
-[[ -s "$piv_cert" ]] && has_piv=1
+[[ -n "$piv_cert" ]] && has_piv=1
+
+has_luks=0
+[[ -e "$luks_marker" ]] && has_luks=1
+has_homed=0
+[[ -e "$homed_marker" ]] && has_homed=1
 
 if [[ "$has_enrolled" -eq 1 && ( "$has_u2f" -eq 1 || "$has_piv" -eq 1 ) ]]; then
   owner_status="Verified"
   owner_class="verified"
   owner_details+=("enrolled=yes")
   [[ "$has_piv" -eq 1 ]] && owner_details+=("PIV-9a=enrolled")
-  [[ "$has_u2f" -eq 1 ]] && owner_details+=("PAM-U2F=active")
+  [[ "$has_u2f" -eq 1 ]] && owner_details+=("PAM-U2F=enrolled")
+  [[ "$has_luks" -eq 1 ]] && owner_details+=("LUKS-FIDO2=enrolled")
+  [[ "$has_homed" -eq 1 ]] && owner_details+=("homed-FIDO2=enrolled")
 elif [[ "$has_enrolled" -eq 1 || "$has_u2f" -eq 1 || "$has_piv" -eq 1 ]]; then
   owner_status="Partial"
   owner_class="warning"
   [[ "$has_enrolled" -eq 1 ]] && owner_details+=("enrolled=yes") || owner_details+=("enrolled=no")
   [[ "$has_piv" -eq 1 ]] && owner_details+=("PIV-9a=enrolled")
-  [[ "$has_u2f" -eq 1 ]] && owner_details+=("PAM-U2F=active")
+  [[ "$has_u2f" -eq 1 ]] && owner_details+=("PAM-U2F=enrolled")
+  [[ "$has_luks" -eq 1 ]] && owner_details+=("LUKS-FIDO2=enrolled")
+  [[ "$has_homed" -eq 1 ]] && owner_details+=("homed-FIDO2=enrolled")
 else
   owner_status="Not Enrolled"
   owner_class="warning"

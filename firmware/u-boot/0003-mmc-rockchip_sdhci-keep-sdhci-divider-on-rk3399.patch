@@ -1,0 +1,76 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: yubiOS CI <ci@yubi-os.invalid>
+Date: Sat, 10 Oct 2026 00:00:00 +0000
+Subject: [PATCH] mmc: rockchip_sdhci: keep the SDHCI divider on rk3399
+
+Commit 97b38f9b8fd7 ("fix rock-5b eMMC/RPMB init") made
+sdhci_set_clock() force div = 0 for every host that has ops->set_clock.
+rockchip_sdhci_ops always sets .set_clock, also for the RK3399 Arasan
+controller, whose rk3399_data has no clock hook. On mmc@fe330000 the
+card clock therefore ran at the full 200 MHz clk_xin during card
+identification, and CMD1 failed with "Card did not respond to voltage
+select! : -110" then "-70", so U-Boot never saw the eMMC or its RPMB
+partition while Linux ran the same part at HS200.
+
+Give the Arasan (arasan,sdhci-5.1) host its own sdhci_ops without
+.set_clock and .config_dll, so the generic divider produces 400 kHz for
+identification again, and gate the DWCMSHC-only vendor register writes
+(HOST_CTRL3, EMMC_MISC_CON, EMMC_CTRL) after sdhci_probe() to DWCMSHC
+hosts. RK35xx DWCMSHC behaviour is unchanged.
+---
+ drivers/mmc/rockchip_sdhci.c | 26 ++++++++++++++++++++++++--
+ 1 file changed, 24 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/mmc/rockchip_sdhci.c b/drivers/mmc/rockchip_sdhci.c
+index 290c3d4..38093ca 100644
+--- a/drivers/mmc/rockchip_sdhci.c
++++ b/drivers/mmc/rockchip_sdhci.c
+@@ -607,8 +607,25 @@ static struct sdhci_ops rockchip_sdhci_ops = {
+ 	.set_enhanced_strobe = rockchip_sdhci_set_enhanced_strobe,
+ };
+ 
++/*
++ * RK3399 (Arasan SDHCI 5.1 with the GRF eMMC PHY) takes its card clock from
++ * the standard SDHCI divider off clk_xin. It must not expose .set_clock:
++ * sdhci_set_clock() zeroes the divider for any host with an external clock
++ * hook (the DWCMSHC case), which ran CMD0/CMD1 at 200 MHz and broke card
++ * identification ("Card did not respond to voltage select! : -110/-70").
++ * .config_dll is a DWCMSHC-only hook and is left out as well.
++ */
++static struct sdhci_ops rk3399_sdhci_ops = {
++	.set_control_reg = rockchip_sdhci_set_control_reg,
++	.set_ios_post = rockchip_sdhci_set_ios_post,
++	.platform_execute_tuning = rockchip_sdhci_execute_tuning,
++	.set_enhanced_strobe = rockchip_sdhci_set_enhanced_strobe,
++};
++
+ static int rockchip_sdhci_probe(struct udevice *dev)
+ {
++	/* Arasan SDHCI 5.1 (RK3399) has none of the DWCMSHC vendor registers. */
++	bool is_dwcmshc = !device_is_compatible(dev, "arasan,sdhci-5.1");
+ 	struct sdhci_data *data = (struct sdhci_data *)dev_get_driver_data(dev);
+ 	struct mmc_uclass_priv *upriv = dev_get_uclass_priv(dev);
+ 	struct rockchip_sdhc_plat *plat = dev_get_plat(dev);
+@@ -636,7 +653,7 @@ static int rockchip_sdhci_probe(struct udevice *dev)
+ 			return ret;
+ 	}
+ 
+-	host->ops = &rockchip_sdhci_ops;
++	host->ops = is_dwcmshc ? &rockchip_sdhci_ops : &rk3399_sdhci_ops;
+ 	host->quirks = SDHCI_QUIRK_WAIT_SEND_CMD;
+ 
+ 	host->mmc = &plat->mmc;
+@@ -667,7 +684,12 @@ static int rockchip_sdhci_probe(struct udevice *dev)
+ 	}
+ 
+ 	ret = sdhci_probe(dev);
+-	if (!ret) {
++	/*
++	 * DWCMSHC_HOST_CTRL3, DECMSHC_EMMC_MISC_CON and DWCMSHC_EMMC_EMMC_CTRL
++	 * are Synopsys DWCMSHC vendor registers (RK35xx). The offsets are
++	 * undefined on the RK3399 Arasan block, so only poke them on DWCMSHC.
++	 */
++	if (!ret && is_dwcmshc) {
+ 		u32 ctrl3 = sdhci_readl(host, DWCMSHC_HOST_CTRL3);
+ 		ctrl3 &= ~BIT(0);
+ 		ctrl3 |= BIT(4);

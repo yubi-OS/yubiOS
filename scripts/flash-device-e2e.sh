@@ -15,6 +15,27 @@
 #   5. Verifies the installed ESP contains the target-architecture EFI loader & UKI (PE Machine 0x8664 vs 0xaa64)
 #   6. Signs the installed EFI loaders & UKI on the ESP with U2F/HSM PIV slot 9a
 #   7. Writes board `u-boot-rockchip.bin` at sector 64 of $SD_DEVICE (Rockchip ARM64 boards only)
+#
+# Environment knobs added for self-service media (OMN-213, ADR-036):
+#   FLASH_SB_KEY_STAGING=ci|owner-setup-mode
+#       ci (default): copy the image's CI-staged PK/KEK/db/PK_null .auth files to the ESP
+#       (current rock1 behaviour). owner-setup-mode: stage no Secure Boot variables at all,
+#       so first boot stays in SetupMode=1 and enroll-sb.sh mints PK/KEK/db from the
+#       owner's PIV slot 9a. scripts/build-board-sd-image.sh always uses owner-setup-mode.
+#   FLASH_CONTAINERS_DIR=<dir>   disk-backed podman storage bound onto /var/lib/containers
+#       (hosted runners and laptops without /mnt/extended; avoids the 12 GiB /dev/shm image).
+#   FLASH_WORK_BASE=<dir>        work/tmp directory base used with FLASH_CONTAINERS_DIR.
+#   FLASH_HOST_UNAME_OVERRIDE=<uname -m>  declare the host arch (qemu-user binfmt builds).
+#   FLASH_AMD64_ON_ROCK1=1  AMD64 UEFI target, cached native bootc on rock1.
+#       Provision the pinned installer separately (docs/CI_MAP.md, hardware flash lane).
+#   FLASH_EXPECT_CHANNEL=any|production|dev  refuse an image from the other channel.
+#   FLASH_TARGET_IMGREF=<ref>    image reference the installed system tracks (bootc
+#       spec.image). Default: the floating channel tag (<repo>:latest for production,
+#       <repo>:dev for dev), even when FLASH_OS_IMAGE is a digest: the pull and the
+#       install use the verified digest, the board then follows the tag with
+#       `bootc upgrade`. FLASH_DIGEST_LOCK=1 keeps the digest as spec.image instead.
+# CI-signed loaders are verified with db.crt read from the image (CI_DB_CRT), never with
+# the CI private key; any *.key file found in the image's secureboot directory is skipped.
 
 set -euo pipefail
 
@@ -56,14 +77,21 @@ resolve_board_target_spec() {
   esac
 }
 
+# p2 (yubiOS-root, /sysroot) size. 16 GiB leaves room for two composefs deployments
+# plus the persistent journal; enroll-luks.sh appends p3 (yubiOS-luks) after it.
+FLASH_ROOT_SIZE="${FLASH_ROOT_SIZE:-16G}"
+
 render_sfdisk_layout() {
   local board_name="$1"
   resolve_board_target_spec "$board_name"
+  case "$FLASH_ROOT_SIZE" in
+    ''|*[!0-9KMGT]*|[KMGT]*|*[KMGT]?*) die "FLASH_ROOT_SIZE must be an sfdisk size such as 16G or 16384M (got '$FLASH_ROOT_SIZE')" ;;
+  esac
   cat <<EOF
 label: gpt
 first-lba: 32768
 start=32768, size=512M, type=c12a7328-f81f-11d2-ba4b-00a0c93ec93b, name="ESP"
-size=8G, type=${DPS_ROOT_PART_UUID}, name="yubiOS-root"
+size=${FLASH_ROOT_SIZE}, type=${DPS_ROOT_PART_UUID}, name="yubiOS-root"
 EOF
 }
 
@@ -108,12 +136,87 @@ for p_str in sys.argv[2:]:
 PY
 }
 
+# ---------------------------------------------------------------------------
+# eMMC guard + stale-tail wipe helpers (fvf47: the RockPro64 eMMC is mmcblk2,
+# so a name-only mmcblk0 guard is not enough). FLASH_SYSFS_ROOT / FLASH_DEV_ROOT
+# only exist for the hermetic unit tests (tests/unit/test-flash-device-guard.bats).
+# ---------------------------------------------------------------------------
+# Parent disk name of a /dev/<name> (mmcblk2p1 -> mmcblk2, sdb1 -> sdb, nvme0n1p2 -> nvme0n1).
+flash_parent_disk_name() {
+  local base
+  base="$(basename "$1")"
+  case "$base" in
+    mmcblk*p[0-9]*|nvme*n*p[0-9]*) printf '%s\n' "${base%p*}" ;;
+    sd*[0-9]|vd*[0-9]) printf '%s\n' "${base%%[0-9]*}" ;;
+    *) printf '%s\n' "$base" ;;
+  esac
+}
+
+# Returns 0 when $1 is (or is a partition of) a non-removable eMMC: the MMC core
+# reports device/type MMC for eMMC (SD for cards) and only eMMC exposes boot0/boot1.
+flash_is_emmc() {
+  local disk sysfs="${FLASH_SYSFS_ROOT:-}" devroot="${FLASH_DEV_ROOT:-}" type
+  disk="$(flash_parent_disk_name "$1")"
+  type="$(cat "${sysfs}/sys/block/${disk}/device/type" 2>/dev/null || true)"
+  [ "$type" = "MMC" ] && return 0
+  [ -e "${devroot}/dev/${disk}boot0" ] && return 0
+  [ -e "${sysfs}/sys/block/${disk}boot0" ] && return 0
+  return 1
+}
+
+guard_not_emmc() {
+  if flash_is_emmc "$1"; then
+    die "REFUSING: $1 is an onboard eMMC ($(flash_parent_disk_name "$1")), not a removable SD/USB target"
+  fi
+}
+
+# MiB offset (bs=1M seek) of the first MiB boundary after p2, printed only when
+# the card is large enough to hold a stale p3 there (p2_end + 32768 sectors).
+tail_wipe_seek_mib() {
+  local p2_start="$1" p2_size="$2" disk_sectors="$3" p2_end
+  p2_end=$((p2_start + p2_size))
+  if [ "$disk_sectors" -gt $((p2_end + 32768)) ]; then
+    printf '%s\n' $(( (p2_end + 2047) / 2048 ))
+  fi
+}
+
+# Zero 16 MiB right after p2 so a LUKS2 header left by an earlier enrollment's p3
+# (enroll-luks.sh appends p3 at the same offset every time) never survives a reflash.
+wipe_stale_tail() {
+  local dev="$1" p2="$2" sys_p2 start size disk_sectors seek
+  sys_p2="/sys/class/block/$(basename "$p2")"
+  start="$(cat "$sys_p2/start" 2>/dev/null || true)"
+  size="$(cat "$sys_p2/size" 2>/dev/null || true)"
+  disk_sectors="$(cat "/sys/class/block/$(basename "$dev")/size" 2>/dev/null || true)"
+  if [ -z "$start" ] || [ -z "$size" ] || [ -z "$disk_sectors" ]; then
+    warn "cannot read p2 geometry for $p2; stale p3 header wipe skipped"
+    return 0
+  fi
+  seek="$(tail_wipe_seek_mib "$start" "$size" "$disk_sectors")"
+  [ -n "$seek" ] || return 0
+  sudo dd if=/dev/zero of="$dev" bs=1M count=16 seek="$seek" conv=fsync status=none
+  echo "Zeroed 16 MiB at ${seek} MiB on $dev (stale p3/LUKS2 header region after p2)"
+}
+
 # Handle non-destructive inspection / self-test modes before touching host state
 if [ "${1:-}" = "--print-board-config" ]; then
   [ -n "${2:-}" ] || die "--print-board-config requires a board name"
   resolve_board_target_spec "$2"
   printf 'BOARD=%s\nTARGET_OCI_ARCH=%s\nTARGET_UNAME_M=%s\nDPS_ROOT_PART_UUID=%s\nEXPECTED_EFI_BOOT_LOADER=%s\nEXPECTED_SDBOOT_LOADER=%s\nEXPECTED_PE_MACHINE_HEX=%s\nNEEDS_ROCKCHIP_SPL=%s\n' \
     "$2" "$TARGET_OCI_ARCH" "$TARGET_UNAME_M" "$DPS_ROOT_PART_UUID" "$EXPECTED_EFI_BOOT_LOADER" "$EXPECTED_SDBOOT_LOADER" "$EXPECTED_PE_MACHINE_HEX" "$NEEDS_ROCKCHIP_SPL"
+  exit 0
+fi
+
+if [ "${1:-}" = "--guard-emmc" ]; then
+  [ -n "${2:-}" ] || die "--guard-emmc requires a device path"
+  guard_not_emmc "$2"
+  echo "OK: $2 is not an eMMC"
+  exit 0
+fi
+
+if [ "${1:-}" = "--print-tail-wipe-seek" ]; then
+  [ -n "${4:-}" ] || die "--print-tail-wipe-seek requires <p2_start> <p2_size> <disk_sectors> (512-byte sectors)"
+  tail_wipe_seek_mib "$2" "$3" "$4"
   exit 0
 fi
 
@@ -137,12 +240,209 @@ OS_IMAGE="${FLASH_OS_IMAGE:-docker.io/0mniteck/yubios:dev}"
 SIGNKEY="${FLASH_SIGNKEY:-test}"
 SIGN_WITH_U2F_HSM="${FLASH_SIGN_WITH_U2F_HSM:-false}"
 PIV_TOUCH_OVERRIDE="${FLASH_PIV_TOUCH_POLICY:-auto}"
+SB_KEY_STAGING="${FLASH_SB_KEY_STAGING:-ci}"
+EXPECT_CHANNEL="${FLASH_EXPECT_CHANNEL:-any}"
+CONTAINERS_DIR="${FLASH_CONTAINERS_DIR:-}"
+TARGET_IMGREF_OVERRIDE="${FLASH_TARGET_IMGREF:-}"
+DIGEST_LOCK="${FLASH_DIGEST_LOCK:-0}"
+
+# Image reference the installed system tracks (bootc spec.image). Without it bootc
+# install records the --source-imgref digest and `bootc upgrade` never moves (fvf52:
+# "No changes in: docker.io/0mniteck/yubios@sha256:...").
+#   $1 = FLASH_OS_IMAGE as given, $2 = image channel (production|dev)
+resolve_target_imgref() {
+  local img="$1" channel="$2" repo tag
+  if [ -n "$TARGET_IMGREF_OVERRIDE" ]; then printf '%s\n' "$TARGET_IMGREF_OVERRIDE"; return 0; fi
+  repo="${img%%@*}"
+  case "${repo##*/}" in *:*) tag="${repo##*:}"; repo="${repo%:*}" ;; *) tag="" ;; esac
+  case "$img" in
+    *@sha256:*)
+      if [ "$DIGEST_LOCK" = "1" ]; then printf '%s\n' "$img"; return 0; fi
+      tag="" ;;
+  esac
+  if [ -z "$tag" ]; then
+    if [ "$channel" = "dev" ]; then tag="dev"; else tag="latest"; fi
+  fi
+  case "$repo" in */*) ;; *) repo="docker.io/library/$repo" ;; esac
+  case "${repo%%/*}" in *.*|*:*|localhost) ;; *) repo="docker.io/$repo" ;; esac
+  printf '%s:%s\n' "$repo" "$tag"
+}
+if [ "${1:-}" = "--resolve-target-imgref" ]; then
+  # Test hook: --resolve-target-imgref <image> <production|dev>
+  resolve_target_imgref "${2:?image}" "${3:?channel}"
+  exit 0
+fi
 
 resolve_board_target_spec "$BOARD"
 
 HOST_UNAME_M="${FLASH_HOST_UNAME_OVERRIDE:-$(uname -m)}"
-if [ "$HOST_UNAME_M" != "$TARGET_UNAME_M" ]; then
-  die "REFUSING: BOARD=$BOARD targets $TARGET_UNAME_M ($TARGET_OCI_ARCH), but runner host architecture is $HOST_UNAME_M"
+CROSS_AMD64_ACTIVE=0
+TARGET_RUN_PLATFORM=(--arch "$TARGET_OCI_ARCH" --pull=never)
+
+validate_flash_config() {
+  case "$SB_KEY_STAGING" in
+    ci|owner-setup-mode) ;;
+    *) die "FLASH_SB_KEY_STAGING must be ci or owner-setup-mode (got '$SB_KEY_STAGING')" ;;
+  esac
+  if [ "$SB_KEY_STAGING" = "owner-setup-mode" ] && [ "$SIGN_WITH_U2F_HSM" = "true" ]; then
+    die "REFUSING: owner-setup-mode media must not be pre-signed or key-staged with a flash-time U2F/HSM (the owner enrolls at first boot)"
+  fi
+  case "$EXPECT_CHANNEL" in
+    any|production|dev) ;;
+    *) die "FLASH_EXPECT_CHANNEL must be any, production or dev (got '$EXPECT_CHANNEL')" ;;
+  esac
+  if [ -n "$CONTAINERS_DIR" ]; then
+    case "$CONTAINERS_DIR" in
+      /*) ;;
+      *) die "FLASH_CONTAINERS_DIR must be an absolute path (got '$CONTAINERS_DIR')" ;;
+    esac
+    case "$CONTAINERS_DIR" in
+      /|/var/lib/containers|/var/lib/containers/*) die "FLASH_CONTAINERS_DIR must not be / or /var/lib/containers itself" ;;
+    esac
+  fi
+  case "${FLASH_AMD64_ON_ROCK1:-0}" in
+    0) ;;
+    1)
+      if [ "$TARGET_OCI_ARCH" != amd64 ] || [ "$HOST_UNAME_M" != aarch64 ] ||
+         [ "$(uname -m)" != aarch64 ] || [ "${RUNNER_NAME:-}" != rock1 ] ||
+         [ -n "${FLASH_HOST_UNAME_OVERRIDE:-}" ]; then
+        die "REFUSING: AMD64 emulation is explicitly scoped to the real ARM64 rock1 runner"
+      fi
+      if ! grep -qx enabled /proc/sys/fs/binfmt_misc/status ||
+         ! grep -qx enabled /proc/sys/fs/binfmt_misc/qemu-x86_64 ||
+         ! grep -Eq '^flags:.*F' /proc/sys/fs/binfmt_misc/qemu-x86_64; then
+        die "REFUSING: fixed-interpreter AMD64 binfmt registration is not enabled"
+      fi
+      CROSS_AMD64_ACTIVE=1
+      ;;
+    *) die "FLASH_AMD64_ON_ROCK1 must be 0 or 1" ;;
+  esac
+  if [ "$HOST_UNAME_M" != "$TARGET_UNAME_M" ] && [ "$CROSS_AMD64_ACTIVE" != 1 ]; then
+    die "REFUSING: BOARD=$BOARD targets $TARGET_UNAME_M ($TARGET_OCI_ARCH), but runner host architecture is $HOST_UNAME_M"
+  fi
+}
+
+validate_flash_config
+
+# Podman manifest inspect expects an index. Read the raw descriptor once to
+# support both an index and a standalone diagnostic image, by tag or digest.
+# Hash the original bytes for a standalone image so a retag cannot change it.
+resolve_amd64_digest() (
+  local raw identity
+  raw="$(mktemp)" || exit 1
+  trap 'rm -f "$raw"' EXIT
+  # An index can be cached by an ARM pull. Inspect the local manifest too,
+  # since some Podman versions report the requested index as .Digest.
+  # shellcheck disable=SC2024  # The runner owns the temporary file.
+  if [[ "$OS_IMAGE" == *@sha256:* ]] && identity="$(cached_image_identity "$OS_IMAGE" 2>/dev/null)" &&
+     [ "$identity" = "linux/amd64 ${OS_IMAGE##*@}" ] &&
+     sudo timeout --kill-after=5s 30s skopeo inspect --raw "containers-storage:$OS_IMAGE" > "$raw" &&
+     jq -e 'has("config") and has("layers") and (has("manifests") | not)' "$raw" >/dev/null &&
+     [ "$(skopeo manifest-digest "$raw")" = "${OS_IMAGE##*@}" ]; then
+    printf '%s\n' "${OS_IMAGE##*@}"
+    exit 0
+  fi
+  # shellcheck disable=SC2024  # The runner owns the temporary file.
+  sudo timeout --kill-after=5s 60s skopeo inspect --raw "docker://$OS_IMAGE" > "$raw" || exit 1
+  if jq -e 'has("manifests")' "$raw" >/dev/null; then
+    jq -er '[.manifests[] | select(.platform.os=="linux" and .platform.architecture=="amd64") | .digest]
+            | if length==1 then .[0] else error("expected exactly one AMD64 image") end' "$raw"
+  elif jq -e 'has("config") and has("layers")' "$raw" >/dev/null; then
+    skopeo manifest-digest "$raw"
+  else
+    die "REFUSING: expected an OCI image or index"
+  fi
+)
+
+cached_image_identity() {
+  sudo timeout --kill-after=5s 30s podman image inspect "$1" --format '{{.Os}}/{{.Architecture}} {{.Digest}}'
+}
+
+# Run the privileged install natively. Only the local installer is eligible,
+# independent of the target tag. Never fetch a second OS image on a cache miss.
+check_cached_image() {
+  local ref="$1" arch="$2" identity
+  identity="$(cached_image_identity "$ref")" ||
+    die "REFUSING: missing local $arch image $ref (see docs/CI_MAP.md, hardware flash lane)"
+  [ "$identity" = "linux/$arch ${ref##*@}" ] || die "REFUSING: unexpected cached identity for $ref ($identity)"
+}
+
+# No disk or removable media access. Run before cleanup, signing and guard_block_device.
+probe_amd64_on_rock1() {
+  local repo="docker.io/0mniteck/yubios" digest native_digest native_bootc target_bootc
+  [ "$CROSS_AMD64_ACTIVE" = 1 ] || die "AMD64 rock1 mode is not enabled"
+  [[ "$OS_IMAGE" =~ ^docker\.io/0mniteck/yubios(:[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}|@sha256:[0-9a-f]{64})$ ]] ||
+    die "REFUSING: cross-architecture preflight requires an explicit yubiOS image reference"
+  # Never fall back to the small root filesystem or mount a new storage device.
+  local containers_mount containers_dev extended_dev root_dev
+  if ! containers_mount="$(findmnt -no TARGET -T /var/lib/containers)" ||
+     [ "$containers_mount" != /var/lib/containers ] ||
+     ! containers_dev="$(findmnt -no MAJ:MIN -T /var/lib/containers)" ||
+     ! extended_dev="$(findmnt -no MAJ:MIN -T /mnt/extended)" ||
+     ! root_dev="$(findmnt -no MAJ:MIN -T /)" ||
+     [ -z "$extended_dev" ] || [ -z "$root_dev" ] ||
+     [ "$containers_dev" != "$extended_dev" ] || [ "$extended_dev" = "$root_dev" ]; then
+    die "REFUSING: rock1 needs its existing external Podman storage mounted"
+  fi
+  if pgrep -x podman >/dev/null; then
+    die "REFUSING: concurrent Podman process during cross-architecture preflight"
+  fi
+  native_digest="$(awk -F '`' '/\(rock1 local ARM64 installer\)/ {print $4}' "$(dirname "$0")/../PINNED.md")"
+  [[ "$native_digest" =~ ^sha256:[0-9a-f]{64}$ ]] || die "Invalid rock1 installer pin in PINNED.md"
+  NATIVE_ARM_REF="$repo@$native_digest"
+  check_cached_image "$NATIVE_ARM_REF" arm64
+  native_bootc="$(sudo timeout --kill-after=10s 120s podman run --rm --pull=never --arch arm64 --network=none --read-only --cap-drop=all \
+    --entrypoint /bin/sh "$NATIVE_ARM_REF" -ec '
+      test "$(uname -m)" = aarch64
+      bootc install to-filesystem --help >/dev/null
+      for option in --all-architectures --install-source --variables=; do
+        bootctl --help | grep -F -- "$option" >/dev/null
+      done
+      bootc --version')"
+
+  digest="$(resolve_amd64_digest)"
+  [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]] || die "Invalid AMD64 image digest"
+  CROSS_AMD64_REF="$repo@$digest"
+  local exists_rc=0
+  sudo timeout --kill-after=5s 30s podman image exists "$CROSS_AMD64_REF" || exists_rc=$?
+  case "$exists_rc" in
+    0) ;;
+    1)
+      [ "$(df -PB1 /var/lib/containers | awk 'NR==2 {print $4}')" -ge $((20 * 1024 * 1024 * 1024)) ] ||
+        die "REFUSING: external image store has less than 20 GiB available"
+      # Reject a wrong-platform standalone tag before transferring any layers.
+      sudo timeout --kill-after=5s 60s skopeo inspect --raw --config "docker://$CROSS_AMD64_REF" |
+        jq -e '.os=="linux" and .architecture=="amd64"' >/dev/null ||
+        die "REFUSING: target image is not linux/amd64"
+      sudo timeout --kill-after=30s 90m nice -n 10 ionice -c2 -n5 podman pull --retry=0 --policy missing --arch amd64 "$CROSS_AMD64_REF"
+      ;;
+    *) die "REFUSING: unable to validate existing image store (exit $exists_rc)" ;;
+  esac
+  check_cached_image "$CROSS_AMD64_REF" amd64
+  target_bootc="$(sudo timeout --kill-after=10s 120s podman run --rm "${TARGET_RUN_PLATFORM[@]}" --network=none --read-only --cap-drop=all \
+    --entrypoint /bin/sh "$CROSS_AMD64_REF" -ec '
+      test "$(uname -m)" = x86_64
+      bootc install to-filesystem --help >/dev/null
+      bootc --version')"
+  if [ -z "$native_bootc" ] || [ "$native_bootc" != "$target_bootc" ]; then
+    die "REFUSING: cached installer ($native_bootc) and AMD64 image ($target_bootc) need matching bootc versions"
+  fi
+  log "stage=amd64-bootc-no-media-preflight-pass image=$CROSS_AMD64_REF local_installer=$NATIVE_ARM_REF version=$native_bootc"
+}
+
+if [ "${1:-}" = "--probe-amd64-on-rock1" ]; then
+  probe_amd64_on_rock1
+  exit 0
+fi
+
+if [ "${1:-}" = "--check-config" ]; then
+  printf 'BOARD=%s\nTARGET_UNAME_M=%s\nHOST_UNAME_M=%s\nSB_KEY_STAGING=%s\nEXPECT_CHANNEL=%s\nCONTAINERS_DIR=%s\nSIGN_WITH_U2F_HSM=%s\n' \
+    "$BOARD" "$TARGET_UNAME_M" "$HOST_UNAME_M" "$SB_KEY_STAGING" "$EXPECT_CHANNEL" "${CONTAINERS_DIR:-<none>}" "$SIGN_WITH_U2F_HSM"
+  exit 0
+fi
+
+if [ "$CROSS_AMD64_ACTIVE" = 1 ]; then
+  probe_amd64_on_rock1
 fi
 
 if [ "$PIV_TOUCH_OVERRIDE" = "auto" ] || [ -z "$PIV_TOUCH_OVERRIDE" ]; then
@@ -155,7 +455,12 @@ else
   PIV_TOUCH_POLICY="$PIV_TOUCH_OVERRIDE"
 fi
 
-if mountpoint -q /mnt/extended 2>/dev/null; then
+USE_BIND_CONTAINERS=0
+if [ -n "$CONTAINERS_DIR" ]; then
+  WORK_BASE="${FLASH_WORK_BASE:-/var/tmp}"
+  USE_RAM_CONTAINERS=0
+  USE_BIND_CONTAINERS=1
+elif mountpoint -q /mnt/extended 2>/dev/null; then
   WORK_BASE="/var/tmp"
   USE_RAM_CONTAINERS=0
 else
@@ -177,7 +482,7 @@ THROTTLE=(nice -n 19 ionice -c2 -n7)
 cleanup() {
   set +e
   sudo umount -R "$MNT_DIR" 2>/dev/null || true
-  if [ "$USE_RAM_CONTAINERS" = "1" ] && mountpoint -q /var/lib/containers; then
+  if { [ "$USE_RAM_CONTAINERS" = "1" ] || [ "$USE_BIND_CONTAINERS" = "1" ]; } && mountpoint -q /var/lib/containers; then
     sudo umount -l /var/lib/containers 2>/dev/null || true
   fi
   if [ -n "${PODMAN_LOOP:-}" ]; then
@@ -190,7 +495,7 @@ trap cleanup EXIT
 sudo rm -rf "$WORK_DIR"
 mkdir -p "$WORK_DIR" "$TMPDIR" "$KEY_DIR" "$FW_DIR"
 
-log "Configuration: BOARD=$BOARD TARGET_OCI_ARCH=$TARGET_OCI_ARCH DPS_ROOT_PART_UUID=$DPS_ROOT_PART_UUID SD_DEVICE=$SD_DEVICE SIGNKEY=$SIGNKEY PIV_TOUCH_POLICY=$PIV_TOUCH_POLICY OS_IMAGE=$OS_IMAGE WORK_DIR=$WORK_DIR"
+log "Configuration: BOARD=$BOARD TARGET_OCI_ARCH=$TARGET_OCI_ARCH DPS_ROOT_PART_UUID=$DPS_ROOT_PART_UUID SD_DEVICE=$SD_DEVICE SIGNKEY=$SIGNKEY PIV_TOUCH_POLICY=$PIV_TOUCH_POLICY OS_IMAGE=$OS_IMAGE WORK_DIR=$WORK_DIR SB_KEY_STAGING=$SB_KEY_STAGING EXPECT_CHANNEL=$EXPECT_CHANNEL"
 
 # ---------------------------------------------------------------------------
 # Stage 1: Preflight & host safety guards
@@ -205,6 +510,7 @@ lsusb || true
 guard_block_device() {
   local dev="$1"
   [ -b "$dev" ] || die "Target $dev is not a block device"
+  guard_not_emmc "$dev"
   local base
   base="$(basename "$dev")"
   case "$base" in
@@ -221,7 +527,9 @@ guard_block_device() {
       die "REFUSING: $dev backs a mounted host filesystem ($mnt on $src)"
     fi
   done
-  for part in "${dev}"* ; do
+  # Only this disk and its own partitions: a "${dev}"* glob on /dev/loop1 would also match
+  # /dev/loop10..19 (snap mounts on a laptop) and unmount them.
+  for part in $(lsblk -lnpo NAME "$dev" 2>/dev/null); do
     [ -b "$part" ] || continue
     if findmnt -rn -S "$part" >/dev/null 2>&1; then
       sudo umount "$part" || true
@@ -462,7 +770,11 @@ sign_efi_binary() {
 # ---------------------------------------------------------------------------
 # Stage 3: Prepare Container Storage & Pull Target-Architecture Images
 # ---------------------------------------------------------------------------
-if [ "$USE_RAM_CONTAINERS" = "1" ]; then
+if [ "$USE_BIND_CONTAINERS" = "1" ]; then
+  log "Stage 3: Binding $CONTAINERS_DIR onto /var/lib/containers (disk-backed podman storage, no RAM image)"
+  sudo mkdir -p "$CONTAINERS_DIR" /var/lib/containers
+  sudo mount --bind "$CONTAINERS_DIR" /var/lib/containers
+elif [ "$USE_RAM_CONTAINERS" = "1" ]; then
   log "Stage 3: Mounting 12 GiB ext4-in-RAM (/dev/shm) onto /var/lib/containers"
   sudo rm -f "$PODMAN_RAM_IMG"
   truncate -s 12G "$PODMAN_RAM_IMG"
@@ -494,25 +806,60 @@ if [ -n "${DOCKER_PASSWORD:-}" ]; then
   printf '%s' "$DOCKER_PASSWORD" | sudo podman login --username 0mniteck42 --password-stdin docker.io
 fi
 
-sudo "${THROTTLE[@]}" podman image prune -f >/dev/null 2>&1 || true
-log "Stage 3b: Pulling $OS_IMAGE for target architecture --arch $TARGET_OCI_ARCH (BEFORE wiping $SD_DEVICE)"
-sudo env TMPDIR="$TMPDIR" "${THROTTLE[@]}" podman pull --arch "$TARGET_OCI_ARCH" "$OS_IMAGE"
-RESOLVED_OS="$(sudo podman image inspect "$OS_IMAGE" --format '{{ index .RepoDigests 0 }}')"
-PULLED_OCI_ARCH="$(sudo podman image inspect "$OS_IMAGE" --format '{{.Architecture}}')"
+PULLED_OS_REF="$OS_IMAGE"
+if [ "$CROSS_AMD64_ACTIVE" = 1 ]; then
+  PULLED_OS_REF="$CROSS_AMD64_REF"
+  # Use the exact already-executed image; do not prune the preflight image.
+  sudo podman image exists "$PULLED_OS_REF" || die "REFUSING: preflight image no longer cached"
+  check_cached_image "$NATIVE_ARM_REF" arm64
+  RESOLVED_OS="$PULLED_OS_REF"
+else
+  sudo "${THROTTLE[@]}" podman image prune -f >/dev/null 2>&1 || true
+  log "Stage 3b: Pulling $OS_IMAGE for target architecture --arch $TARGET_OCI_ARCH (BEFORE wiping $SD_DEVICE)"
+  sudo env TMPDIR="$TMPDIR" "${THROTTLE[@]}" podman pull --arch "$TARGET_OCI_ARCH" "$OS_IMAGE"
+  RESOLVED_OS="$(sudo podman image inspect "$OS_IMAGE" --format '{{ index .RepoDigests 0 }}')"
+fi
+PULLED_OCI_ARCH="$(sudo podman image inspect "$PULLED_OS_REF" --format '{{.Architecture}}')"
 echo "Resolved OS image: $RESOLVED_OS (Architecture=$PULLED_OCI_ARCH, expected=$TARGET_OCI_ARCH)"
 [ "$PULLED_OCI_ARCH" = "$TARGET_OCI_ARCH" ] \
   || die "REFUSING to wipe $SD_DEVICE: pulled $OS_IMAGE has Architecture=$PULLED_OCI_ARCH, expected $TARGET_OCI_ARCH for BOARD=$BOARD"
 
+# Image channel (OMN-209): :dev carries the yubiOS.image.kind=dev-test label (root autologin,
+# swu2f); :latest is the production channel. The label decides; the tag is reported alongside.
+IMAGE_KIND="$(sudo podman image inspect "$PULLED_OS_REF" --format '{{ index .Labels "yubiOS.image.kind" }}' 2>/dev/null || true)"
+case "$IMAGE_KIND" in
+  dev-test) IMAGE_CHANNEL="dev" ;;
+  *) IMAGE_CHANNEL="production" ;;
+esac
+case "$OS_IMAGE" in
+  *:latest) IMAGE_TAG_LABEL=":latest" ;;
+  *:dev) IMAGE_TAG_LABEL=":dev" ;;
+  *@sha256:*) IMAGE_TAG_LABEL="digest" ;;
+  *) IMAGE_TAG_LABEL=":${OS_IMAGE##*:}" ;;
+esac
+log "[yubiOS] FLASH_IMAGE_CHANNEL=${IMAGE_CHANNEL} tag=${IMAGE_TAG_LABEL} kind=${IMAGE_KIND:-none} image=${RESOLVED_OS}"
+echo "[yubiOS] FLASH_IMAGE_CHANNEL=${IMAGE_CHANNEL} (production means :latest, dev means :dev)"
+if [ "$EXPECT_CHANNEL" != "any" ] && [ "$EXPECT_CHANNEL" != "$IMAGE_CHANNEL" ]; then
+  die "REFUSING to wipe $SD_DEVICE: FLASH_EXPECT_CHANNEL=$EXPECT_CHANNEL but $OS_IMAGE is the $IMAGE_CHANNEL channel"
+fi
+TARGET_IMGREF="$(resolve_target_imgref "$OS_IMAGE" "$IMAGE_CHANNEL")"
+echo "[yubiOS] FLASH_TARGET_IMGREF=${TARGET_IMGREF} (installed from ${RESOLVED_OS}; bootc upgrade follows the target)"
+if [ "$IMAGE_CHANNEL" = "production" ]; then
+  sudo podman run --rm "${TARGET_RUN_PLATFORM[@]}" --entrypoint /bin/sh "$RESOLVED_OS" -c \
+    '! grep -rqs -- --autologin /usr/lib/systemd/system/serial-getty@.service.d /usr/lib/systemd/system/getty@.service.d && ! command -v passless >/dev/null 2>&1' \
+    || die "REFUSING to wipe $SD_DEVICE: production-channel image carries a root autologin drop-in or the swu2f authenticator"
+fi
+
 pull_board_firmware() {
   local b="$1"
   local fw_ref="docker.io/0mniteck/yubios:firmware-${b}"
-  sudo env TMPDIR="$TMPDIR" "${THROTTLE[@]}" podman pull "$fw_ref"
+  sudo env TMPDIR="$TMPDIR" "${THROTTLE[@]}" podman pull --arch "$TARGET_OCI_ARCH" "$fw_ref"
   local fw_resolved
   fw_resolved="$(sudo podman image inspect "$fw_ref" --format '{{ index .RepoDigests 0 }}')"
   echo "Resolved firmware for $b: $fw_resolved"
   mkdir -p "$FW_DIR/$b"
   sudo podman rm -f "fw-$b" >/dev/null 2>&1 || true
-  sudo "${THROTTLE[@]}" podman create --name "fw-$b" "$fw_resolved" >/dev/null
+  sudo "${THROTTLE[@]}" podman create "${TARGET_RUN_PLATFORM[@]}" --name "fw-$b" "$fw_resolved" >/dev/null
   sudo "${THROTTLE[@]}" podman export "fw-$b" | "${THROTTLE[@]}" tar -xf - -C "$FW_DIR/$b"
   sudo podman rm -f "fw-$b" >/dev/null
   local bin="$FW_DIR/$b/firmware/u-boot-rockchip.bin"
@@ -564,14 +911,25 @@ provision_sd_directly() {
 
   resolve_board_target_spec "$board_name"
   log "Stage 4: Partitioning & provisioning $dev ($board_name, arch=$TARGET_OCI_ARCH, DPS root GUID=$DPS_ROOT_PART_UUID) directly from $RESOLVED_OS"
+  if [ "$CROSS_AMD64_ACTIVE" = 1 ]; then
+    local active_containers
+    active_containers="$(sudo podman ps -q)" || die "REFUSING: unable to verify Podman is idle"
+    [ -z "$active_containers" ] || die "REFUSING: other rootful containers are running on rock1"
+  fi
   guard_block_device "$dev"
 
-  sudo podman rm -f yubios-bootc-install 2>/dev/null || true
-  for cid in $(sudo podman ps -aq 2>/dev/null || true); do
-    sudo podman rm -f "$cid" 2>/dev/null || true
-  done
+  if [ "$CROSS_AMD64_ACTIVE" = 0 ]; then
+    sudo podman rm -f yubios-bootc-install 2>/dev/null || true
+    for cid in $(sudo podman ps -aq 2>/dev/null || true); do
+      sudo podman rm -f "$cid" 2>/dev/null || true
+    done
+  fi
   sudo umount -R "$MNT_DIR" 2>/dev/null || true
   sudo umount "$p1" "$p2" 2>/dev/null || true
+  # Wipe every existing partition's signatures (incl. a stale p3 LUKS2 header), then the disk.
+  for part in $(lsblk -lnpo NAME,TYPE "$dev" 2>/dev/null | awk '$2 == "part" { print $1 }'); do
+    sudo wipefs -a "$part" 2>/dev/null || true
+  done
   sudo wipefs -a "$p1" "$p2" "$dev" 2>/dev/null || sudo wipefs -a "$dev" 2>/dev/null || true
   sudo dd if=/dev/zero of="$dev" bs=1M count=16 conv=fsync status=none 2>/dev/null || true
   sudo partprobe "$dev" 2>/dev/null || true
@@ -582,9 +940,12 @@ provision_sd_directly() {
   sleep 2
   [ -b "$p1" ] || die "ESP partition $p1 did not appear on $dev"
   [ -b "$p2" ] || die "Root partition $p2 did not appear on $dev"
+  wipe_stale_tail "$dev" "$p2"
 
   sudo "${THROTTLE[@]}" mkfs.vfat -F 32 -n EFI "$p1"
-  sudo "${THROTTLE[@]}" mkfs.ext4 -F -q -O verity,^has_journal -E lazy_itable_init=1 -L yubiOS-root "$p2"
+  # p2 keeps a 64 MiB ext4 journal (an unclean power cut no longer leaves /sysroot
+  # needing a full fsck) and a 1% root reserve instead of the 5% default.
+  sudo "${THROTTLE[@]}" mkfs.ext4 -F -q -O verity -J size=64 -m 1 -E lazy_itable_init=1,nodiscard -L yubiOS-root "$p2"
   sudo mkdir -p "$MNT_DIR"
   sudo mount -o noatime,nobarrier "$p2" "$MNT_DIR"
   sudo install -d -m 0755 "$MNT_DIR/boot"
@@ -595,7 +956,7 @@ provision_sd_directly() {
   sudo sync -f /var/lib/containers/storage/overlay /var/lib/containers /mnt/extended 2>/dev/null || true
   sudo sysctl -w vm.dirty_background_bytes=16777216 vm.dirty_bytes=67108864 >/dev/null 2>&1 || true
   PRELOAD_ENV=()
-  if command -v gcc >/dev/null 2>&1; then
+  if [ "$CROSS_AMD64_ACTIVE" = 0 ] && command -v gcc >/dev/null 2>&1; then
     cat > "$TMPDIR/nofsync.c" <<'EOF'
 int fsync(int fd) { (void)fd; return 0; }
 int fdatasync(int fd) { (void)fd; return 0; }
@@ -606,25 +967,51 @@ EOF
       PRELOAD_ENV=(-e LD_PRELOAD=/var/tmp/libnofsync.so)
     fi
   fi
-  sudo env TMPDIR="$TMPDIR" "${THROTTLE[@]}" podman run --rm --privileged --pid=host --ipc=host \
-    --security-opt label=type:unconfined_t \
-    -v /var/lib/containers:/var/lib/containers \
-    -v "$TMPDIR:/var/tmp" \
-    -e TMPDIR=/var/tmp \
-    -e TOKIO_WORKER_THREADS=1 \
-    -e RAYON_NUM_THREADS=1 \
-    "${PRELOAD_ENV[@]}" \
-    -v /dev:/dev \
-    -v "$MNT_DIR:/target" \
-    "$RESOLVED_OS" \
-    taskset -c 0 bootc install to-filesystem \
-      --source-imgref="containers-storage:${RESOLVED_OS}" \
-      --composefs-backend \
-      --disable-selinux \
-      --bootloader=systemd \
-      --root-mount-spec="" \
-      --skip-finalize \
-      /target
+  if [ "$CROSS_AMD64_ACTIVE" = 1 ]; then
+    # Execute bootc natively; let bootctl use the signed x86 EFI files from the image.
+    mkdir "$WORK_DIR/native-bin"
+    cat > "$WORK_DIR/native-bin/bootctl" <<'EOF_BOOTCTL'
+#!/bin/sh
+set -eu
+case "${1:-}" in
+  install) exec /usr/bin/bootctl "$@" --all-architectures --install-source=image --variables=no ;;
+  --help|--version) exec /usr/bin/bootctl "$@" ;;
+  *) echo "Unexpected bootctl invocation; refusing" >&2; exit 64 ;;
+esac
+EOF_BOOTCTL
+    chmod 0755 "$WORK_DIR/native-bin/bootctl"
+    sudo env TMPDIR="$TMPDIR" "${THROTTLE[@]}" podman run --rm --pull=never --arch arm64 --privileged --pid=host --ipc=host \
+      --security-opt label=type:unconfined_t \
+      -v /var/lib/containers:/var/lib/containers -v "$TMPDIR:/var/tmp" \
+      -v "$WORK_DIR/native-bin:/native-bin:ro" -v "$MNT_DIR:/target" \
+      -e PATH=/native-bin:/usr/sbin:/usr/bin:/sbin:/bin -e TMPDIR=/var/tmp -e TOKIO_WORKER_THREADS=1 -e RAYON_NUM_THREADS=1 \
+      --entrypoint /bin/sh "$NATIVE_ARM_REF" -ec '
+        test "$(uname -m)" = aarch64
+        test "$(command -v bootctl)" = /native-bin/bootctl
+        exec taskset -c 0 bootc install to-filesystem --source-imgref="$1" --target-imgref="$2" --composefs-backend --disable-selinux --bootloader=systemd --generic-image --root-mount-spec="" --skip-finalize /target
+      ' native-flash "containers-storage:$RESOLVED_OS" "$TARGET_IMGREF"
+  else
+    sudo env TMPDIR="$TMPDIR" "${THROTTLE[@]}" podman run --rm "${TARGET_RUN_PLATFORM[@]}" --privileged --pid=host --ipc=host \
+      --security-opt label=type:unconfined_t \
+      -v /var/lib/containers:/var/lib/containers \
+      -v "$TMPDIR:/var/tmp" \
+      -e TMPDIR=/var/tmp \
+      -e TOKIO_WORKER_THREADS=1 \
+      -e RAYON_NUM_THREADS=1 \
+      "${PRELOAD_ENV[@]}" \
+      -v /dev:/dev \
+      -v "$MNT_DIR:/target" \
+      "$RESOLVED_OS" \
+      taskset -c 0 bootc install to-filesystem \
+        --source-imgref="containers-storage:${RESOLVED_OS}" \
+        --target-imgref="${TARGET_IMGREF}" \
+        --composefs-backend \
+        --disable-selinux \
+        --bootloader=systemd \
+        --root-mount-spec="" \
+        --skip-finalize \
+        /target
+  fi
 
   entry="$(sudo find "$MNT_DIR/boot" -type f -path '*/loader/entries/*.conf' | head -n1 || true)"
   [ -n "$entry" ] || die "No BLS entry created under $MNT_DIR/boot/loader/entries"
@@ -642,13 +1029,44 @@ EOF
   echo "Verified installed composefs digest: $cd_digest"
 
   sudo mkdir -p "$MNT_DIR/boot/EFI/yubiOS/secureboot" "$MNT_DIR/boot/EFI/yubiOS/keys" "$MNT_DIR/boot/EFI/yubiOS/firmware"
-  sudo podman run --rm --entrypoint /bin/sh "$RESOLVED_OS" -c 'if [ -d /usr/lib/yubiOS/secureboot ]; then tar -C /usr/lib/yubiOS/secureboot -cf - .; fi' \
-    | sudo tar -C "$MNT_DIR/boot/EFI/yubiOS/secureboot" --no-same-owner --no-same-permissions -xf -
-  sudo rm -f "$MNT_DIR/boot/EFI/yubiOS/secureboot/ci-sb-db.key" 2>/dev/null || true
-  sudo cp -f "$MNT_DIR/boot/EFI/yubiOS/secureboot/"* "$MNT_DIR/boot/EFI/yubiOS/keys/"
-  sudo test -s "$MNT_DIR/boot/EFI/yubiOS/secureboot/PK.auth" || die "PK.auth missing on ESP"
-  sudo test -s "$MNT_DIR/boot/EFI/yubiOS/secureboot/PK_null.auth" || die "PK_null.auth missing on ESP"
-  sudo test -s "$MNT_DIR/boot/EFI/yubiOS/keys/PK_null.auth" || die "keys/PK_null.auth missing on ESP"
+  # CI db certificate (public) for sbverify of the CI-signed loaders, read straight from the
+  # image. The CI private key is never read, copied or needed here.
+  CI_DB_CRT="$WORK_DIR/ci-db.crt"
+  # shellcheck disable=SC2024  # $WORK_DIR is owned by the invoking user; only podman needs root
+  sudo podman run --rm "${TARGET_RUN_PLATFORM[@]}" --entrypoint /bin/cat "$RESOLVED_OS" /usr/lib/yubiOS/secureboot/db.crt > "$CI_DB_CRT" \
+    || die "image has no /usr/lib/yubiOS/secureboot/db.crt to verify the CI-signed loaders"
+  openssl x509 -in "$CI_DB_CRT" -noout -subject -fingerprint -sha256 \
+    || die "image /usr/lib/yubiOS/secureboot/db.crt is not a PEM X.509 certificate"
+  if [ "$SB_KEY_STAGING" = "ci" ]; then
+    sudo podman run --rm "${TARGET_RUN_PLATFORM[@]}" --entrypoint /bin/sh "$RESOLVED_OS" -c 'if [ -d /usr/lib/yubiOS/secureboot ]; then tar -C /usr/lib/yubiOS/secureboot --exclude="*.key" -cf - .; fi' \
+      | sudo tar -C "$MNT_DIR/boot/EFI/yubiOS/secureboot" --no-same-owner --no-same-permissions -xf -
+    sudo rm -f "$MNT_DIR/boot/EFI/yubiOS/secureboot/"*.key 2>/dev/null || true
+    sudo cp -f "$MNT_DIR/boot/EFI/yubiOS/secureboot/"* "$MNT_DIR/boot/EFI/yubiOS/keys/"
+    sudo test -s "$MNT_DIR/boot/EFI/yubiOS/secureboot/PK.auth" || die "PK.auth missing on ESP"
+    sudo test -s "$MNT_DIR/boot/EFI/yubiOS/secureboot/PK_null.auth" || die "PK_null.auth missing on ESP"
+    sudo test -s "$MNT_DIR/boot/EFI/yubiOS/keys/PK_null.auth" || die "keys/PK_null.auth missing on ESP"
+  else
+    log "owner-setup-mode: staging no Secure Boot variables; first boot stays in SetupMode=1 and enrolls from the owner's PIV slot 9a"
+    # bootc may carry the image's /boot/EFI/yubiOS copies onto the ESP: remove every variable payload.
+    while IFS= read -r -d '' stale; do
+      echo "owner-setup-mode: removing $stale"
+      sudo rm -f "$stale"
+    done < <(sudo find "$MNT_DIR/boot/EFI/yubiOS" -type f \( -name '*.auth' -o -name '*.esl' -o -name '*.key' -o -name '*.crt' -o -name '*.cer' \) -print0)
+    if sudo find "$MNT_DIR/boot/EFI/yubiOS" -type f \( -name '*.auth' -o -name '*.esl' -o -name '*.key' \) | grep -q .; then
+      die "owner-setup-mode: Secure Boot key material is still present on the ESP"
+    fi
+    # bootctl install (run by bootc install) always creates an empty loader/keys/ (systemd
+    # bootctl-install.c esp_subdirs). systemd-boot only auto-enrolls from loader/keys/<name>/,
+    # so an empty directory is inert, but owner-setup-mode media ships without it.
+    if sudo test -d "$MNT_DIR/boot/loader/keys"; then
+      if sudo find "$MNT_DIR/boot/loader/keys" -mindepth 1 | grep -q .; then
+        die "owner-setup-mode: ESP loader/keys/ carries systemd-boot auto-enroll content"
+      fi
+      echo "owner-setup-mode: removing empty $MNT_DIR/boot/loader/keys (created by bootctl install)"
+      sudo rmdir "$MNT_DIR/boot/loader/keys"
+    fi
+    printf 'owner-setup-mode\n' | sudo tee "$MNT_DIR/boot/EFI/yubiOS/KEY_STAGING" >/dev/null
+  fi
 
   # systemd-boot drivers (EFI/systemd/drivers/*<arch>.efi): yubios-ima-mokvar installs the
   # LINUX_EFI_MOK_VARIABLE_TABLE that puts the IMA CA into .machine. bootc install does not copy
@@ -663,7 +1081,7 @@ EOF
     drv_src_dir=/usr/lib/systemd/boot/efi/drivers
   fi
   # shellcheck disable=SC2016  # expanded inside the container shell
-  sudo podman run --rm --entrypoint /bin/sh -e DRV_DIR="$drv_src_dir" "$RESOLVED_OS" \
+  sudo podman run --rm "${TARGET_RUN_PLATFORM[@]}" --entrypoint /bin/sh -e DRV_DIR="$drv_src_dir" "$RESOLVED_OS" \
     -c 'cd "$DRV_DIR" 2>/dev/null && set -- yubios-ima-mokvar-*.efi* && [ -f "$1" ] && tar -cf - "$@" || true' \
     | sudo tar -C "$MNT_DIR/boot/EFI/systemd/drivers" --no-same-owner --no-same-permissions -xf - || true
   for drv_patched in "$MNT_DIR"/boot/EFI/systemd/drivers/*.efi.patched; do
@@ -695,10 +1113,10 @@ EOF
       sign_efi_binary "$efi_file"
     done < <(sudo find "$MNT_DIR/boot/EFI" -type f \( -iname '*.efi' \) -print0)
   else
-    log "Verifying CI-signed EFI loaders & UKIs on $p1 against image db.crt"
+    log "Verifying CI-signed EFI loaders & UKIs on $p1 against the image db.crt ($CI_DB_CRT)"
     while IFS= read -r -d '' efi_file; do
       echo "Verifying CI signature on $efi_file..."
-      sudo sbverify --cert "$MNT_DIR/boot/EFI/yubiOS/secureboot/db.crt" "$efi_file"
+      sudo sbverify --cert "$CI_DB_CRT" "$efi_file"
     done < <(sudo find "$MNT_DIR/boot/EFI" -type f \( -iname '*.efi' \) -print0)
   fi
 
@@ -721,7 +1139,7 @@ EOF
     "$MNT_DIR/ostree/repo/extensions" "$MNT_DIR/ostree/deploy/default/var" \
     "$MNT_DIR/ostree/deploy/default/deploy/${csum_short}.0/etc" \
     "$MNT_DIR/ostree/deploy/default/deploy/${csum_short}.0/usr/lib" "$MNT_DIR/ostree/boot.1.1/default/${bootcsum}"
-  sudo podman run --rm --entrypoint /bin/cat "$RESOLVED_OS" /usr/lib/os-release | sudo tee "$MNT_DIR/ostree/deploy/default/deploy/${csum_short}.0/usr/lib/os-release" "$MNT_DIR/ostree/deploy/default/deploy/${csum_short}.0/etc/os-release" >/dev/null || true
+  sudo podman run --rm "${TARGET_RUN_PLATFORM[@]}" --entrypoint /bin/cat "$RESOLVED_OS" /usr/lib/os-release | sudo tee "$MNT_DIR/ostree/deploy/default/deploy/${csum_short}.0/usr/lib/os-release" "$MNT_DIR/ostree/deploy/default/deploy/${csum_short}.0/etc/os-release" >/dev/null || true
   sudo tee "$MNT_DIR/ostree/repo/config" >/dev/null <<'EOF_REPO'
 [core]
 repo_version=1
@@ -768,7 +1186,7 @@ EOF_ORIG
 
 provision_sd_directly "$SD_DEVICE" "$BOARD"
 
-if [ "$USE_RAM_CONTAINERS" = "1" ] && mountpoint -q /var/lib/containers; then
+if { [ "$USE_RAM_CONTAINERS" = "1" ] || [ "$USE_BIND_CONTAINERS" = "1" ]; } && mountpoint -q /var/lib/containers; then
   sudo umount -l /var/lib/containers 2>/dev/null || true
 fi
 if [ -n "${PODMAN_LOOP:-}" ]; then
@@ -777,4 +1195,4 @@ if [ -n "${PODMAN_LOOP:-}" ]; then
 fi
 sudo rm -f "$PODMAN_RAM_IMG"
 
-log "COMPLETE: flash-device-e2e ($BOARD -> $SD_DEVICE) finished successfully."
+log "COMPLETE: flash-device-e2e ($BOARD -> $SD_DEVICE, key staging $SB_KEY_STAGING, channel $IMAGE_CHANNEL) finished successfully."

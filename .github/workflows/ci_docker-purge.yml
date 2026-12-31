@@ -11,6 +11,10 @@ name: docker-purge
 # intentionally NOT in the `all` group.
 # Endpoint: DELETE /v2/repositories/{namespace}/{repository}/tags/{tag}
 # (per-tag; on Docker Hub deleting a tag removes its manifest).
+# PRESERVED (OMN-214, ADR-037): fedora-bootc-* tags in build-cache are the
+# digest-preserving mirror of quay.io/fedora/fedora-bootc that pinned builds
+# fall back to after quay.io garbage-collects an index. This workflow never
+# deletes them, in any mode and for any repos input.
 
 on:
   workflow_dispatch:
@@ -48,6 +52,8 @@ jobs:
           MODE: ${{ github.event.inputs.mode }}
           NAMESPACE: ${{ github.event.inputs.namespace }}
           REPOS_INPUT: ${{ github.event.inputs.repos }}
+          PRESERVE_REPO: build-cache
+          PRESERVE_TAG_GLOB: 'fedora-bootc-*'
         run: |
           set -euo pipefail
           JWT="$(curl -sf -H 'Content-Type: application/json' \
@@ -81,10 +87,11 @@ jobs:
           {
             echo "## Docker Hub ${MODE} — namespace \`${NAMESPACE}\`"
             echo
-            echo "| repo | tags found | deleted |"
-            echo "|---|---|---|"
+            echo "| repo | tags found | deleted | preserved |"
+            echo "|---|---|---|---|"
           } | tee -a "$SUMMARY"
           TOTAL_DELETED=0
+          TOTAL_PRESERVED=0
           for REPO in $REPOS; do
             TAGS=""
             URL="https://hub.docker.com/v2/repositories/${NAMESPACE}/${REPO}/tags?page_size=100"
@@ -99,8 +106,22 @@ jobs:
             TAGS="$(echo "$TAGS" | xargs)"
             COUNT=0; [ -n "$TAGS" ] && COUNT=$(echo "$TAGS" | wc -w)
             DELETED=0
+            PRESERVED=0
+            if [ "$REPO" = "$PRESERVE_REPO" ]; then
+              for TAG in $TAGS; do
+                # shellcheck disable=SC2254  # PRESERVE_TAG_GLOB is an intentional glob
+                case "$TAG" in $PRESERVE_TAG_GLOB) PRESERVED=$((PRESERVED + 1)) ;; esac
+              done
+            fi
             if [ "$MODE" = "purge" ]; then
               for TAG in $TAGS; do
+                if [ "$REPO" = "$PRESERVE_REPO" ]; then
+                  # shellcheck disable=SC2254
+                  case "$TAG" in $PRESERVE_TAG_GLOB)
+                    echo "preserved ${NAMESPACE}/${REPO}:${TAG} (fedora-bootc mirror, ADR-037)"
+                    continue ;;
+                  esac
+                fi
                 CODE="$(curl -s -o /tmp/del-body -w '%{http_code}' -X DELETE -H "$AUTH" \
                   "https://hub.docker.com/v2/repositories/${NAMESPACE}/${REPO}/tags/${TAG}")"
                 if [ "$CODE" = "204" ]; then
@@ -111,10 +132,12 @@ jobs:
               done
             fi
             TOTAL_DELETED=$((TOTAL_DELETED + DELETED))
-            echo "| ${REPO} | ${COUNT} | ${DELETED} |" | tee -a "$SUMMARY"
+            TOTAL_PRESERVED=$((TOTAL_PRESERVED + PRESERVED))
+            echo "| ${REPO} | ${COUNT} | ${DELETED} | ${PRESERVED} |" | tee -a "$SUMMARY"
           done
           {
             echo
             echo "Tags deleted: **${TOTAL_DELETED}** (repositories untouched)"
+            echo "Tags preserved: **${TOTAL_PRESERVED}** (${PRESERVE_REPO} ${PRESERVE_TAG_GLOB}, ADR-037)"
           } | tee -a "$SUMMARY"
           echo "done mode=${MODE} repos=$(echo $REPOS | wc -w) tags_deleted=${TOTAL_DELETED}"

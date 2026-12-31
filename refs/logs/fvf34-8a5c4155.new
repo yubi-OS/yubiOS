@@ -1,0 +1,156 @@
+
+U-Boot TPL 2027.01-rc2-g54e43ba9845e (Nov 23 2026 - 18:40:37)
+lpddr4_set_rate: change freq to 400MHz 0, 1
+Channel 0: LPDDR4, 400MHz
+BW=32 Col=10 Bk=8 CS0 Row=16 CS=1 Die BW=16 Size=2048MB
+Channel 1: LPDDR4, 400MHz
+BW=32 Col=10 Bk=8 CS0 Row=16 CS=1 Die BW=16 Size=2048MB
+256B stride
+lpddr4_set_rate: change freq to 800MHz 1, 0
+Trying to boot from BOOTROM
+Returning to boot ROM...
+
+U-Boot SPL 2027.01-rc2-g54e43ba9845e (Nov 23 2026 - 18:40:37 +0000)
+Trying to boot from MMC2
+## Checking hash(es) for config config-1 ... OK
+## Checking hash(es) for Image atf-1 ... sha256+ OK
+## Checking hash(es) for Image u-boot ... sha256+ OK
+## Checking hash(es) for Image fdt-1 ... sha256+ OK
+## Checking hash(es) for Image atf-2 ... sha256+ OK
+## Checking hash(es) for Image atf-3 ... sha256+ OK
+## Checking hash(es) for Image atf-4 ... sha256+ OK
+load_simple_fit: Skip load 'atf-5': image size is 0!
+## Checking hash(es) for Image tee-1 ... sha256+ OK
+## Checking hash(es) for Image tee-2 ... sha256+ OK
+NOTICE:  BL31: v2.15.0(release):yubiOS-55c884f76d2ff1dff25097ed6fc52b6171a4df03
+NOTICE:  BL31: Built : 2026-11-23 18:40:37 UTC
+
+
+U-Boot 2027.01-rc2-g54e43ba9845e (Nov 23 2026 - 18:40:37 +0000)
+
+SoC: Rockchip rk3399
+Reset cause: POR
+Model: Pine64 RockPro64 v2.1
+DRAM:  4 GiB (total 3.9 GiB)
+PMIC:  RK808 
+Core:  322 devices, 35 uclasses, devicetree: separate
+MMC:   mmc@fe310000: 3, mmc@fe320000: 1, mmc@fe330000: 0
+Loading Environment from SPIFlash...SF:    Detected gd25q128 with page size 256 Bytes, erase size 4 KiB, total 16 MiB
+*** Warning - bad CRC, using default environment
+
+In:    serial
+Out:   serial
+Err:   serial
+Model: Pine64 RockPro64 v2.1
+Net:   eth0: ethernet@fe300000
+[2KHit any key to stop autoboot: 1[2KHit any key to stop autoboot: 0
+YUBIOS_TPM_OK
+7[r[999;999H[6n8Card did not respond to voltage select! : -110
+Card did not respond to voltage select! : -70
+Card did not respond to voltage select! : -70
+rpmb_get_dev_info:MMC device 0 init failed
+Booting: Label: mmc 1 Device path: /VenHw(e61d73b9-a384-4acc-aeab-82e828f3628b,0000000000000000)/SD(1)/SD(1)
+
+U-Boot TPL 2027.01-rc2-g54e43ba9845e (Nov 23 2026 - 18:40:37)
+lpddr4_set_rate: change freq to 400MHz 0, 1
+Channel 0: LPDDR4, 400MHz
+BW=32 Col=10 Bk=8 CS0 Row=16 CS=1 Die BW=16 Size=2048MB
+Channel 1: LPDDR4, 400MHz
+BW=32 Col=10 Bk=8 CS0 Row=16 CS=1 Die BW=16 Size=2048MB
+256B stride
+lpddr4_set_rate: change freq to 800MHz 1, 0
+Trying to boot from BOOTROM
+Returning to boot ROM...
+
+U-Boot SPL 2027.01-rc2-g54e43ba9845e (Nov 23 2026 - 18:40:37 +0000)
+Trying to boot from MMC2
+## Checking hash(es) for config config-1 ... OK
+## Checking hash(es) for Image atf-1 ... sha256+ OK
+## Checking hash(es) for Image u-boot ... sha256+ OK
+## Checking hash(es) for Image fdt-1 ... sha256+ OK
+## Checking hash(es) for Image atf-2 ... sha256+ OK
+## Checking hash(es) for Image atf-3 ... sha256+ OK
+## Checking hash(es) for Image atf-4 ... sha256+ OK
+load_simple_fit: Skip load 'atf-5': image size is 0!
+## Checking hash(es) for Image tee-1 ... sha256+ OK
+## Checking hash(es) for Image tee-2 ... sha256+ OK
+NOTICE:  BL31: v2.15.0(release):yubiOS-55c884f76d2ff1dff25097ed6fc52b6171a4df03
+NOTICE:  BL31: Built : 2026-11-23 18:40:37 UTC
+
+
+U-Boot 2027.01-rc2-g54e43ba9845e (Nov 23 2026 - 18:40:37 +0000)
+
+SoC: Rockchip rk3399
+Reset cause: POR
+Model: Pine64 RockPro64 v2.1
+DRAM:  4 GiB (total 3.9 GiB)
+PMIC:  RK808 
+Core:  322 devices, 35 uclasses, devicetree: separate
+MMC:   mmc@fe310000: 3, mmc@fe320000: 1, mmc@fe330000: 0
+Loading Environment from SPIFlash...SF:    Detected gd25q128 with page size 256 Bytes, erase size 4 KiB, total 16 MiB
+*** Warning - bad CRC, using default environment
+
+In:    serial
+Out:   serial
+Err:   serial
+Model: Pine64 RockPro64 v2.1
+Net:   eth0: ethernet@fe300000
+[2KHit any key to stop autoboot: 1[2KHit any key to stop autoboot: 0
+YUBIOS_TPM_OK
+7[r[999;999H[6n8Card did not respond to voltage select! : -110
+Card did not respond to voltage select! : -70
+Card did not respond to voltage select! : -70
+rpmb_get_dev_info:MMC device 0 init failed
+Booting: Label: mmc 1 Device path: /VenHw(e61d73b9-a384-4acc-aeab-82e828f3628b,0000000000000000)/SD(1)/SD(1)
+P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J]3008;start=fca325b71220459680296be60b4f16e1;user=root;hostname=fedora;machineid=4243cdbc5db04b228a35fb681e4234e8;bootid=04bca43c6d3345b4ae5ec2238c3c4843;pid=1;pidfdid=1;comm=systemd;type=boot\
+U-Boot TPL 2027.01-rc2-g54e43ba9845e (Nov 23 2026 - 18:40:37)
+lpddr4_set_rate: change freq to 400MHz 0, 1
+Channel 0: LPDDR4, 400MHz
+BW=32 Col=10 Bk=8 CS0 Row=16 CS=1 Die BW=16 Size=2048MB
+Channel 1: LPDDR4, 400MHz
+BW=32 Col=10 Bk=8 CS0 Row=16 CS=1 Die BW=16 Size=2048MB
+256B stride
+lpddr4_set_rate: change freq to 800MHz 1, 0
+Trying to boot from BOOTROM
+Returning to boot ROM...
+
+U-Boot SPL 2027.01-rc2-g54e43ba9845e (Nov 23 2026 - 18:40:37 +0000)
+Trying to boot from MMC2
+## Checking hash(es) for config config-1 ... OK
+## Checking hash(es) for Image atf-1 ... sha256+ OK
+## Checking hash(es) for Image u-boot ... sha256+ OK
+## Checking hash(es) for Image fdt-1 ... sha256+ OK
+## Checking hash(es) for Image atf-2 ... sha256+ OK
+## Checking hash(es) for Image atf-3 ... sha256+ OK
+## Checking hash(es) for Image atf-4 ... sha256+ OK
+load_simple_fit: Skip load 'atf-5': image size is 0!
+## Checking hash(es) for Image tee-1 ... sha256+ OK
+## Checking hash(es) for Image tee-2 ... sha256+ OK
+NOTICE:  BL31: v2.15.0(release):yubiOS-55c884f76d2ff1dff25097ed6fc52b6171a4df03
+NOTICE:  BL31: Built : 2026-11-23 18:40:37 UTC
+
+
+U-Boot 2027.01-rc2-g54e43ba9845e (Nov 23 2026 - 18:40:37 +0000)
+
+SoC: Rockchip rk3399
+Reset cause: POR
+Model: Pine64 RockPro64 v2.1
+DRAM:  4 GiB (total 3.9 GiB)
+PMIC:  RK808 
+Core:  322 devices, 35 uclasses, devicetree: separate
+MMC:   mmc@fe310000: 3, mmc@fe320000: 1, mmc@fe330000: 0
+Loading Environment from SPIFlash...SF:    Detected gd25q128 with page size 256 Bytes, erase size 4 KiB, total 16 MiB
+*** Warning - bad CRC, using default environment
+
+In:    serial
+Out:   serial
+Err:   serial
+Model: Pine64 RockPro64 v2.1
+Net:   eth0: ethernet@fe300000
+[2KHit any key to stop autoboot: 1[2KHit any key to stop autoboot: 0
+YUBIOS_TPM_OK
+7[r[999;999H[6n8Card did not respond to voltage select! : -110
+Card did not respond to voltage select! : -70
+Card did not respond to voltage select! : -70
+rpmb_get_dev_info:MMC device 0 init failed
+Booting: Label: mmc 1 Device path: /VenHw(e61d73b9-a384-4acc-aeab-82e828f3628b,0000000000000000)/SD(1)/SD(1)

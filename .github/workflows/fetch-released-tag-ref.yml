@@ -8,6 +8,9 @@ name: fetch-released-tag-ref
 # release, so an automated refresh cannot silently remove required features.
 
 on:
+  schedule:
+    # OMN-214: staggered after fetch-fedora-bootc-manifest (09:00 UTC) so scheduled runs never overlap.
+    - cron: '30 9 * * 1,4'
   workflow_dispatch:
     inputs:
       reason:
@@ -69,6 +72,13 @@ permissions:
   contents: write
   actions: write
 
+# Scheduled runs of all three fetch workflows share the pin-refresh group. ci.yml
+# group=fetches dispatches the three at once; one shared group would cancel the middle
+# pending run, so each dispatch serializes per workflow and relies on the rebase loop.
+concurrency:
+  group: ${{ github.event_name == 'schedule' && 'pin-refresh' || format('pin-refresh-{0}', github.workflow) }}
+  cancel-in-progress: false
+
 jobs:
   fetch-release-refs:
     name: Resolve upstream releases and verify fork refs
@@ -78,6 +88,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 — see PINNED.md
         with:
           token: ${{ secrets.WORKFLOW || github.token }}
+          fetch-depth: 0
 
       - name: Fetch release tags, verify fork objects, and update pins
         env:
@@ -266,11 +277,29 @@ jobs:
           if git diff --quiet; then
             echo 'PINNED.md and all yubi-OS fork refs are already current.'
           else
+            # Scheduled runs always start from the default branch; a dispatch lands on the
+            # branch it was dispatched from (main for the "fetch CI, then build CI" flow).
+            target_branch="${GITHUB_REF_NAME}"
+            [ "${{ github.event_name }}" = "schedule" ] && target_branch="${{ github.event.repository.default_branch }}"
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
             git add -A
             git commit -m 'Refresh pinned yubi-OS release refs'
-            git push
+            pushed=0
+            for attempt in 1 2 3 4 5; do
+              if git fetch origin "$target_branch" && git rebase "origin/${target_branch}" && git push origin "HEAD:${target_branch}"; then
+                echo "pushed to ${target_branch} on attempt ${attempt}"
+                pushed=1
+                break
+              fi
+              git rebase --abort 2>/dev/null || true
+              echo "::warning::push attempt ${attempt}/5 to ${target_branch} failed; retrying in $((attempt * 15))s"
+              sleep $((attempt * 15))
+            done
+            if [ "$pushed" != 1 ]; then
+              echo "::error::push to ${target_branch} failed after 5 fetch, rebase and push attempts"
+              exit 1
+            fi
           fi
 
   ci-callback:

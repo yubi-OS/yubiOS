@@ -20,6 +20,19 @@
 
 set -euo pipefail
 
+# 0 when directory $1 can hold a symlink (ext4, xfs, tmpfs, ...), 1 for vfat or
+# read-only mounts. Leaves nothing behind.
+boot_symlink_capable() {
+  local probe="$1/.yubios-symlink-probe"
+  rm -f "$probe" 2>/dev/null || true
+  if ln -s loader.1 "$probe" 2>/dev/null && [ -L "$probe" ]; then
+    rm -f "$probe" 2>/dev/null || true
+    return 0
+  fi
+  rm -f "$probe" 2>/dev/null || true
+  return 1
+}
+
 boot_sync() {
   local sysroot="/sysroot"
   [ -d "$sysroot" ] || exit 0
@@ -151,6 +164,24 @@ EOF_ORIG
     if [ -n "$esp_src" ] && [ -e "$esp_src" ]; then
       mount -t vfat "$esp_src" /run/yubiOS/efi 2>/dev/null || mount "$esp_src" /run/yubiOS/efi 2>/dev/null || true
     fi
+  fi
+
+  # libostree needs $sysroot/boot/loader to be a symlink, which vfat (EPERM) and a
+  # read-only /boot (EROFS) cannot hold. When $sysroot/boot is not symlink-capable
+  # (ci_test-uki-local-oci-vm 2026-11-19: the vfat ESP showed up at /sysroot/boot),
+  # keep the ESP reachable at /run/yubiOS/efi and give libostree a private tmpfs-backed
+  # $sysroot/boot. This also keeps the rm -rf below off the ESP's real loader/ dir.
+  # The BLS entries are regenerated from the ESP on every boot, so nothing is lost.
+  mkdir -p "$sysroot/boot" 2>/dev/null || true
+  if ! boot_symlink_capable "$sysroot/boot"; then
+    if findmnt -rn -t vfat "$sysroot/boot" >/dev/null 2>&1 && ! mountpoint -q /run/yubiOS/efi; then
+      mount --bind "$sysroot/boot" /run/yubiOS/efi 2>/dev/null || true
+      mount --make-private /run/yubiOS/efi 2>/dev/null || true
+    fi
+    mkdir -p /run/yubiOS/ostree-boot
+    mount --bind /run/yubiOS/ostree-boot "$sysroot/boot"
+    mount --make-private "$sysroot/boot" 2>/dev/null || true
+    echo "yubiOS: $sysroot/boot cannot hold symlinks; using /run/yubiOS/ostree-boot for libostree's loader" >&2
   fi
 
   mkdir -p "$sysroot/boot/loader.1/entries" "$sysroot/boot/EFI"

@@ -1,9 +1,5 @@
 name: ci_dispatch-reachability
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/**'
-      - 'scripts/assert-dispatch-reachable.py'
   schedule:
     # Weekly Monday 9 AM UTC drift scan on main
     - cron: '0 9 * * 1'

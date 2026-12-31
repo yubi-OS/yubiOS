@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
+# ADR-039: health gate for boot counting. Healthy -> bless the booted BLS entry
+# (systemd-bless-boot good + direct rename of <stem>+N.conf on the ESP).
+# Unhealthy trial boot with a rollback entry -> reboot into the boot-counter
+# fallback. Ordered only against boot-complete.target and multi-user.target.
+[Unit]
+Description=yubiOS boot health gate (blesses the boot-counted BLS entry)
+Documentation=https://github.com/yubi-OS/yubiOS/blob/main/docs/ADR.md
+After=multi-user.target systemd-homed.service
+Before=boot-complete.target
+Wants=boot-complete.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/yubiOS/boot-health.sh
+TimeoutStartSec=5min
+StandardOutput=journal+console
+
+[Install]
+WantedBy=multi-user.target

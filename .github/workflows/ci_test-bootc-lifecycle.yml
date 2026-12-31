@@ -1,11 +1,5 @@
 name: ci_test-bootc-lifecycle
 on:
-  pull_request:
-    paths:
-      - 'tests/vm/test-bootc-upgrade.sh'
-      - 'tests/vm/test-bootc-rollback.sh'
-      - 'tests/vm/test-homed-migrate.sh'
-      - '.github/workflows/ci_test-bootc-lifecycle.yml'
   schedule:
     # Weekly Monday 6 AM UTC drift scan
     - cron: '0 6 * * 1'

@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
+# ADR-038 / OMN-46: early OS anti-rollback check. Compares YUBIOS_SVN from
+# /usr/lib/os-release with the OP-TEE rollback PTA floor and publishes
+# /run/yubiOS/rollback-counter (and, on rk3399, /run/yubiOS/huk-status plus
+# sefuse-probe.json) before yubiOS-rotpk-preflight.service prints
+# BETA_HW_PREFLIGHT.
+#
+#   no TEE or no PTA  YUBIOS_ROLLBACK_CHECK_SKIP, exit 0
+#   PTA error         YUBIOS_ROLLBACK_CHECK_ERR, exit 1 (SuccessExitStatus=1:
+#                     a reader fault never blocks the boot)
+#   downgrade         YUBIOS_ROLLBACK_REFUSED, exit 3: the unit fails, so
+#                     yubiOS-boot-health.service (Requires= via the
+#                     .requires link) never runs and boot-complete.target is
+#                     never reached. The trial BLS entry stays unblessed and
+#                     the boot counter falls back to the previous slot (ADR-039).
+#
+# Never ordered against the display manager: the desktop starts either way.
+[Unit]
+Description=yubiOS anti-rollback check (YUBIOS_SVN against the OP-TEE rollback counter)
+Documentation=https://github.com/yubi-OS/yubiOS/blob/main/docs/ADR.md
+After=systemd-modules-load.service local-fs.target systemd-udevd.service
+Before=yubiOS-rotpk-preflight.service yubiOS-boot-health.service boot-complete.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# optee and tee load in systemd-modules-load; let udev create /dev/tee0 first.
+ExecStartPre=-/usr/bin/udevadm settle --timeout=10
+ExecStart=/usr/lib/yubiOS/rollback-counter.sh check
+SuccessExitStatus=1
+FailureAction=none
+StandardOutput=journal+console
+StandardError=journal
+TimeoutStartSec=60
+# Reads /dev/tee0 (no PrivateDevices) and writes /run/yubiOS only.
+NoNewPrivileges=yes
+ProtectSystem=full
+ProtectHome=yes
+PrivateTmp=yes
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target
+RequiredBy=yubiOS-boot-health.service boot-complete.target

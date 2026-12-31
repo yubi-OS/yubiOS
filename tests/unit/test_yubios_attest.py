@@ -533,5 +533,172 @@ exec "{sys.executable}" "{CLI_BIN}" --socket "{cls.beta_sock}" stdio-peer
             cloud_pcr_file.write_text(json.dumps(cloud_pcrs, indent=2))
 
 
+
+class TestRuntimeIntegrityEvidence(unittest.TestCase):
+    """ADR-035 / OMN-205: evidence_version 2 runtime-integrity fields (IMA log digest +
+    TPM-bypass, /usr upper manifest digest + count, /usr read-only) are signed into the
+    bundle, verified fail-closed, and stay backward compatible with v1 bundles."""
+
+    ZERO_AGG = "10 " + "a1" * 20 + " ima-ng sha256:" + "0" * 64 + " boot_aggregate\n"
+    REAL_AGG = "10 " + "b2" * 20 + " ima-ng sha256:" + "3f" * 32 + " boot_aggregate\n"
+    EXEC_LINE = "10 " + "c3" * 20 + " ima-ng sha256:" + "4e" * 32 + " /usr/bin/true\n"
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="yubios-attest-ri-"))
+        self.sysroot = self.tmp / "sysroot"
+        (self.sysroot / "sys/kernel/security/ima").mkdir(parents=True)
+        (self.sysroot / "run/yubiOS").mkdir(parents=True)
+        (self.sysroot / "proc").mkdir(parents=True)
+        self.ima_log = self.sysroot / "sys/kernel/security/ima/ascii_runtime_measurements"
+        self.ima_log.write_text(self.ZERO_AGG + self.EXEC_LINE)
+        self.manifest = "bin/yubios-day2\tf\t" + "5a" * 32 + "\t755\t0\t0\n" + "lib/old.so\tc\twhiteout\t0\t0\t0\n"
+        (self.sysroot / "run/yubiOS/usr-upper.manifest").write_text(self.manifest)
+        self.upper_sha = ya.hashlib.sha256(self.manifest.encode()).hexdigest()
+        (self.sysroot / "run/yubiOS/usr-upper.sha256").write_text(self.upper_sha + "\n")
+        (self.sysroot / "proc/mounts").write_text(
+            "composefs / composefs ro,relatime,verity 0 0\n"
+            "overlay /usr overlay ro,relatime,lowerdir=/run/yubiOS/ab/usr-b/lower:/run/yubiOS/ab/usr-base 0 0\n"
+        )
+        self.core = self._core("ri-node", "ri_state", "ri_run")
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def _core(self, host, state, run):
+        return ya.AttestDaemonCore(
+            state_dir=self.tmp / state,
+            run_dir=self.tmp / run,
+            host_id=host,
+            tpm_mode="sim",
+            piv_mode="sim",
+            sysroot=self.sysroot,
+        )
+
+    def _bundle(self, core=None):
+        core = core or self.core
+        return core.create_attestation_bundle(
+            challenge_hex="11" * 32, challenge_index_hex="22" * 32, include_piv=True
+        )
+
+    def _verify(self, bundle, verifier=None, **kw):
+        verifier = verifier or self._core("ri-verifier", "v_state", "v_run")
+        return verifier.verify_and_pin_bundle(
+            bundle,
+            expected_challenge_hex="11" * 32,
+            expected_challenge_index_hex="22" * 32,
+            peer_id="ri-node",
+            allow_tofu=True,
+            require_piv=True,
+            **kw,
+        )
+
+    def test_evidence_fields_tpm_bypass_and_ro_usr(self):
+        ev = self.core.get_runtime_integrity_evidence()
+        self.assertEqual(tuple(ev), ya.RUNTIME_INTEGRITY_KEYS)
+        self.assertEqual(ev["ima_ascii_sha256"], ya.hashlib.sha256(self.ima_log.read_bytes()).hexdigest())
+        self.assertIs(ev["ima_tpm_bypass"], True)
+        self.assertEqual(ev["usr_upper_sha256"], self.upper_sha)
+        self.assertEqual(ev["usr_upper_count"], 2)
+        self.assertIs(ev["usr_ro_enforced"], True)
+        st = self.core.get_status(auth_sock="")
+        self.assertEqual(st["evidence_version"], 2)
+        self.assertEqual(st["runtime_integrity"], ev)
+        self.assertEqual(st["protocol_version"], ya.PROTOCOL_VERSION)
+
+    def test_evidence_tpm_bound_rw_usr_and_missing_files(self):
+        self.ima_log.write_text(self.REAL_AGG + self.EXEC_LINE)
+        (self.sysroot / "proc/mounts").write_text(
+            "composefs / composefs ro,relatime,verity 0 0\noverlay /usr overlay rw,relatime 0 0\n"
+        )
+        ev = self.core.get_runtime_integrity_evidence()
+        self.assertIs(ev["ima_tpm_bypass"], False)
+        self.assertIs(ev["usr_ro_enforced"], False)
+        self.ima_log.unlink()
+        (self.sysroot / "run/yubiOS/usr-upper.manifest").unlink()
+        (self.sysroot / "run/yubiOS/usr-upper.sha256").unlink()
+        (self.sysroot / "proc/mounts").write_text("composefs / composefs ro,relatime,verity 0 0\n")
+        ev = self.core.get_runtime_integrity_evidence()
+        self.assertEqual(ev["ima_ascii_sha256"], "")
+        self.assertIsNone(ev["ima_tpm_bypass"])
+        self.assertEqual(ev["usr_upper_sha256"], "")
+        self.assertEqual(ev["usr_upper_count"], 0)
+        self.assertIs(ev["usr_ro_enforced"], True)  # no /usr mount: composefs / is ro
+
+    def test_v2_bundle_signs_and_verifies_runtime_integrity(self):
+        b = self._bundle()
+        self.assertEqual(b["evidence_version"], 2)
+        for key in ya.RUNTIME_INTEGRITY_KEYS:
+            self.assertIn(key, b)
+        core_json = json.loads(ya.AttestDaemonCore._bundle_signing_bytes(b))
+        self.assertEqual(core_json["usr_upper_sha256"], self.upper_sha)
+        res = self._verify(b)
+        self.assertEqual(res["status"], "PAIRED_AND_PINNED")
+        self.assertEqual(res["runtime_integrity"]["usr_upper_count"], 2)
+
+    def test_tampered_runtime_integrity_breaks_piv_signature(self):
+        for key, val in (("usr_upper_sha256", "00" * 32), ("usr_ro_enforced", False),
+                         ("ima_tpm_bypass", False), ("usr_upper_count", 0)):
+            b = self._bundle()
+            b[key] = val
+            with self.assertRaises(Exception, msg=key):
+                self._verify(b)
+
+    def test_stripped_runtime_integrity_fails_closed(self):
+        b = self._bundle()
+        del b["usr_upper_sha256"]
+        with self.assertRaises(ValueError) as ctx:
+            self._verify(b)
+        self.assertIn("missing 'usr_upper_sha256'", str(ctx.exception))
+        b = self._bundle()
+        for key in ("evidence_version",) + ya.RUNTIME_INTEGRITY_KEYS:
+            del b[key]
+        with self.assertRaises(Exception):
+            self._verify(b)  # downgrade to v1 changes the signed bytes
+
+    def test_v1_bundle_still_verifies(self):
+        b = self._bundle()
+        for key in ("evidence_version",) + ya.RUNTIME_INTEGRITY_KEYS:
+            del b[key]
+        b["piv_attestation"] = self.core.yk.sign_piv(ya.AttestDaemonCore._bundle_signing_bytes(b))
+        core_json = json.loads(ya.AttestDaemonCore._bundle_signing_bytes(b))
+        self.assertNotIn("evidence_version", core_json)
+        self.assertNotIn("usr_upper_sha256", core_json)
+        res = self._verify(b)
+        self.assertEqual(res["status"], "PAIRED_AND_PINNED")
+        self.assertIsNone(res["runtime_integrity"])
+        with self.assertRaises(ValueError):
+            self._verify(self._bundle_v1_copy(b), require_usr_ro=True)
+
+    def _bundle_v1_copy(self, b):
+        return json.loads(json.dumps(b))
+
+    def test_optional_policy_flags(self):
+        verifier = self._core("ri-verifier", "p_state", "p_run")
+        res = self._verify(self._bundle(), verifier=verifier, require_usr_ro=True,
+                           allowed_usr_upper_sha256=[self.upper_sha])
+        self.assertTrue(res["ok"])
+        with self.assertRaises(ValueError) as ctx:
+            self._verify(self._bundle(), verifier=verifier, allowed_usr_upper_sha256=["ab" * 32])
+        self.assertIn("not in the allowed set", str(ctx.exception))
+        (self.sysroot / "proc/mounts").write_text("overlay /usr overlay rw,relatime 0 0\n")
+        with self.assertRaises(ValueError) as ctx:
+            self._verify(self._bundle(), verifier=verifier, require_usr_ro=True)
+        self.assertIn("not mounted read-only", str(ctx.exception))
+
+    def test_malformed_runtime_integrity_types_rejected(self):
+        b = self._bundle()
+        b["usr_upper_count"] = -1
+        with self.assertRaises(ValueError):
+            ya.AttestDaemonCore.validate_runtime_integrity(b)
+        b = self._bundle()
+        b["usr_upper_sha256"] = "not-hex"
+        with self.assertRaises(ValueError):
+            ya.AttestDaemonCore.validate_runtime_integrity(b)
+        b = self._bundle()
+        b["evidence_version"] = "2"
+        with self.assertRaises(ValueError):
+            ya.AttestDaemonCore._bundle_signing_bytes(b)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

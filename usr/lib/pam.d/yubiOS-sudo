@@ -11,11 +11,23 @@
 #   defaults to pam://<hostname> and never matches those credentials.
 # No nouserok here: a user without a key in u2f_keys cannot sudo.
 #
+# systemd-homed users (UID 60001-60513, homed's fixed range): pam_u2f above IS the
+# sudo factor. Their home is already open from the login that started this shell,
+# so the system-auth include would only run pam_systemd_home AcquireHome a second
+# time ("confirm presence" + "Security token PIN") and, when that does not end the
+# stack, fall through to pam_unix's "Password:" (shown by sudo as "[sudo] password
+# for <user>:"), which a homed user cannot answer. One sudo used to cost two PIN +
+# touch rounds and a "Sorry, try again" (fvf52). `done` keeps an earlier pam_u2f
+# failure: the stack still fails when the key is missing or the PIN is wrong.
+# Classic users (root, any non-homed UID) keep the full system-auth path.
+#
 # Source: https://github.com/Yubico/pam-u2f
 # Source: https://www.yubico.com/support/security-advisories/ysa-2025-01/
+# Source: https://systemd.io/UIDS-GIDS/ (homed UID range 60001...60513)
 
 #%PAM-1.0
 auth       required   pam_u2f.so authfile=/etc/yubico/u2f_keys cue origin=pam://yubiOS
+auth       [success=done default=ignore] pam_succeed_if.so quiet uid >= 60001 uid <= 60513
 auth       include    system-auth
 account    include    system-auth
 session    include    system-auth

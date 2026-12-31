@@ -1,0 +1,52 @@
+
+U-Boot TPL 2024.10 0MNITECK (Oct 10 2024 - 00:00:00)
+lpddr4_set_rate: change freq to 400MHz 0, 1
+Channel 0: LPDDR4, 400MHz
+BW=32 Col=10 Bk=8 CS0 Row=16 CS=1 Die BW=16 Size=2048MB
+Channel 1: LPDDR4, 400MHz
+BW=32 Col=10 Bk=8 CS0 Row=16 CS=1 Die BW=16 Size=2048MB
+256B stride
+lpddr4_set_rate: change freq to 800MHz 1, 0
+Trying to boot from BOOTROM
+Returning to boot ROM...
+
+U-Boot SPL 2024.10 0MNITECK (Oct 10 2024 - 00:00:00 +0000)
+Trying to boot from SPI
+## Checking hash(es) for config config-1 ... OK
+## Checking hash(es) for Image atf-1 ... sha256+ OK
+## Checking hash(es) for Image u-boot ... sha256+ OK
+## Checking hash(es) for Image fdt-1 ... sha256+ OK
+## Checking hash(es) for Image atf-2 ... sha256+ OK
+## Checking hash(es) for Image atf-3 ... sha256+ OK
+## Checking hash(es) for Image atf-4 ... sha256+ OK
+load_simple_fit: Skip load 'atf-5': image size is 0!
+## Checking hash(es) for Image tee-1 ... sha256+ OK
+NOTICE:  BL31: v2.10.7(release):
+NOTICE:  BL31: Built : Oct 10 2024 - 00:00:00 +0000
+
+
+U-Boot 2024.10 0MNITECK (Oct 10 2024 - 00:00:00 +0000)
+
+SoC: Rockchip rk3399
+Reset cause: POR
+Model: Pine64 RockPro64 v2.1
+DRAM:  4 GiB (effective 3.9 GiB)
+PMIC:  RK808 
+Core:  324 devices, 35 uclasses, devicetree: separate
+MMC:   mmc@fe310000: 3, mmc@fe320000: 1, mmc@fe330000: 0
+Loading Environment from SPIFlash... SF: Detected gd25q128 with page size 256 Bytes, erase size 4 KiB, total 16 MiB
+OK
+In:    serial,usbkbd
+Out:   serial,vidconsole
+Err:   serial,vidconsole
+Model: Pine64 RockPro64 v2.1
+Net:   eth0: ethernet@fe300000
+[?25h
+Hit any key to stop autoboot:  2  1  0 
+0MNITECK:~$ jj  sf probe
+SF: Detected gd25q128 with page size 256 Bytes, erase size 4 KiB, total 16 MiB
+0MNITECK:~$ 
+SF: Detected gd25q128 with page size 256 Bytes, erase size 4 KiB, total 16 MiB
+0MNITECK:~$ sf erase 0x0 0x1000000
+SF: 16777216 bytes @ 0x0 Erased: OK
+0MNITECK:~$ 

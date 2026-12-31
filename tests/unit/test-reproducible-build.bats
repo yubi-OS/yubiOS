@@ -518,6 +518,14 @@ for board in ("qemu-arm64", "rockpro64-rk3399", "pinetab2-rk3566", "rock5b-rk358
         failures.append(f"firmware proof matrix omits {board}")
 if "CREATE_KEYS=1" not in firmware_proof or "SIGNED_QEMU_REASON" not in firmware_proof:
     failures.append("firmware proof does not preserve the QEMU signing boundary")
+if "early_debug_console:" not in firmware_workflow:
+    failures.append("firmware workflow omits early_debug_console dispatch input")
+if "CFG_EARLY_CONSOLE=y" in firmware_workflow.split("jobs:\n", 1)[1]:
+    failures.append("firmware workflow hardcodes CFG_EARLY_CONSOLE=y instead of honoring early_debug_console")
+if firmware_workflow.count('CFG_EARLY_CONSOLE="${OPTEE_EARLY_CONSOLE:-n}"') != 2:
+    failures.append("firmware workflow does not wire OPTEE_EARLY_CONSOLE into both OP-TEE make steps")
+if "YUBIOS_OPTEE_EARLY_CONSOLE:-n" not in (root / "scripts/lib/local-build-firmware.sh").read_text():
+    failures.append("local firmware build script does not default YUBIOS_OPTEE_EARLY_CONSOLE to n")
 
 installer_workflow = (root / ".github/workflows/ci_mkosi-installer.yml").read_text()
 if installer_workflow.count("proof_variant: rebuild") != 1:

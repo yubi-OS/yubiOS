@@ -1,6 +1,10 @@
 # yubiOS first-boot enrollment wizard
 # Waits for a U2F/HSM to be detected, then prompts the user to enroll.
-# Runs once (ConditionFirstBoot=yes) and marks itself complete.
+# Runs on first boot (ConditionFirstBoot=yes) until enroll.sh marks the device
+# enrolled: /var/lib/yubiOS/.enrolled is written by enroll.sh itself, and only when
+# the required steps (LUKS, homed, PAM U2F) succeeded (per-step results in
+# /var/lib/yubiOS/enroll.state). Until then bootc-root-setup keeps machine-id
+# "uninitialized" and the wizard runs again on the next boot.
 
 [Unit]
 Description=yubiOS U2F/HSM Enrollment Wizard (First Boot)
@@ -33,16 +37,14 @@ StandardOutput=tty
 StandardError=tty
 # ADR-024 / OMN-18: skip (block) enrollment when the first-boot CHIPSEC
 # status file says RESULT=FAILED; WARN/PASS/absent proceed. ExecCondition=
-# exit 1 skips the unit, so the ExecStartPost= .enrolled marker is not written
-# and enrollment stays pending until the firmware finding is resolved.
+# exit 1 skips the unit, so enroll.sh never writes the .enrolled marker and
+# enrollment stays pending until the firmware finding is resolved.
 ExecCondition=/usr/lib/yubiOS/chipsec/check-enrollment-gate.sh
 # Settle delay so late kernel/NIC link messages finish printing before the
 # wizard clears the console and reads stdin.
 ExecStartPre=-/usr/bin/plymouth quit
 ExecStartPre=/bin/sleep 5
 ExecStart=/usr/lib/yubiOS/enroll.sh
-ExecStartPost=/bin/mkdir -p /var/lib/yubiOS
-ExecStartPost=/bin/touch /var/lib/yubiOS/.enrolled
 # ADR-016 / systemd.exec(5): deny network filesystems for the enrollment service.
 # RestrictFileSystems= (added systemd v250) is enforced via the LSM eBPF hook.
 # Deny-list form: local block/API filesystems (btrfs, ext4, tmpfs, proc, sysfs)
