@@ -60,6 +60,7 @@ def test_charged_intervention(tmp_path):
     save(tmp_path / "gaps.json", {"gaps": [0.0] * 384, "files": {"rankings.json": h}})
     tied = recount(tmp_path)
     data = load(ROOT / "alternative.json")
+    assert recount(ROOT) == data
     for name, c in tied.items():
         assert c["switched"] == 0 and c["selected"] == data[name]["baseline"]
         assert c["oracle"] == data[name]["oracle"]

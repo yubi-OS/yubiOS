@@ -9,3 +9,13 @@ Re-embed the six-field Q66 reports using the same Cloudflare BGE-M3 CLS endpoint
 3. Measure top-one and top-two count coverage, direct six-field offer coverage and remaining selection errors. A correct runner-up sets an upper bound. No selector receives the target, and synthesizing a new candidate requires a separate budget. Report both corrections and regressions.
 
 The 1,664 row views collapse to 1,620 distinct inputs. All are derived from 32 Q66 participant pairs. The deadline for freezing new rules, independent labels and promotion criteria comes before collecting any Q66b confirmation data.
+
+## Public cosine recount
+
+[Cosine differences](gaps.json) follow the 384 original dated rows in [archived order](rankings.json). Each value is the alternative cosine minus the chosen caption cosine. Only the count is changed. A strictly positive value switches the answer. Ties keep the original. The [replay fingerprints](replay.sha256) include this file. From the repository root run
+
+```bash
+python -B tools/rbf-field/q66b_alternative.py check papers/data/rbf-field/q66b
+```
+
+Retain the ordered differences, row mapping, score direction, treatment of ties and model and source fingerprints with future SSM comparisons. Raw embedding matrices remain in the private numerical kits.
