@@ -1,6 +1,6 @@
 # yubiOS Onboarding
 
-Last reviewed: 2026-07-11
+Last reviewed: 2026-12-30 (flash and enrollment instructions)
 
 This guide gets a contributor or early tester oriented without requiring them to read every ADR first.
 
@@ -16,27 +16,7 @@ This guide gets a contributor or early tester oriented without requiring them to
 
 For repository work, expect Docker Buildx, a recent systemd toolchain where relevant, and a U2F/HSM 5 series device for real enrollment paths. CI may use SoftHSM or swu2f only where the workflow explicitly marks the artifact as TEST-only.
 
-For installation experiments, the current documentation tracks the bootc `to-filesystem` model. Prepare and mount the target filesystems first, with the target root at `/mnt` and boot filesystem at `/mnt/boot`, then run bootc against that mounted tree:
-
-```bash
-IMAGE=docker.io/0mniteck/yubios:latest
-sudo podman pull "$IMAGE"
-sudo podman run --rm --privileged --pid=host --ipc=host \
-  --security-opt label=type:unconfined_t \
-  -v /var/lib/containers:/var/lib/containers \
-  -v /dev:/dev \
-  -v /:/run/host \
-  "$IMAGE" \
-  bootc install to-filesystem \
-    --source-imgref="registry:${IMAGE}" \
-    --bootloader=systemd \
-    --root-mount-spec="" \
-    --composefs-backend \
-    --skip-finalize \
-    /run/host/mnt/
-```
-
-Use the exact command shape documented by the current bootc release and yubiOS workflow before writing a real disk. Never test destructive install commands against a disk with data you need.
+Use the [flash procedure](TECHNICAL_PREVIEW.md#x86_64-uefi-from-rock1) for x86_64 UEFI media from rock1. The [README](../README.md#flash-from-the-oci-image) records the exact `bootc install to-filesystem` arguments for the AMD64 and ARM64 flashes. The installer uses Podman storage and a prepared mount at `/target`. Verify the removable device before flashing. A full flash erases the device.
 
 ## U2F/HSM Setup Checklist
 
@@ -45,7 +25,7 @@ Use the exact command shape documented by the current bootc release and yubiOS w
 - Enroll a primary U2F/HSM for LUKS2 and homed.
 - Enroll a backup U2F/HSM where supported.
 - Generate and print the recovery key offline.
-- Keep PIV slot 9c material for Secure Boot signing separate from everyday SSH operations.
+- Use PIV slot `9a` for Secure Boot signing and FIDO2 for SSH. [Check the owner keys after reboot](INSTALL.md#5-first-boot-and-enrollment).
 
 ## Development Rules
 
