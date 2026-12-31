@@ -1,0 +1,269 @@
+{
+  "sha256": {
+    "natural.json": "8481fb477e59bf232130ae4ce3d626813eb47b0608dad52e1be98e6267b1b9fc",
+    "natural-a.json": "249dcb659b948e62a9fbf170e1a1b6ffb446da5e4a0aff11de1ecf3f99c8b7c2",
+    "natural-b.json": "a0b015dc34732969222919ec0c01dfe33cff18c2850ae5d1809dfeaa7097850f",
+    "natural-gold.json": "77af157adfeb8894f9525d821a1430688cd0c39590c20741650af63a82f33e0a",
+    "natural.md": "efdba61545703c9a2c7509473b51c60fabdd932456e6b96668942f78de2f317c"
+  },
+  "agreement": {
+    "lincoln": {
+      "mentions": {
+        "reader_a": 20,
+        "reader_b": 20,
+        "adjudicated": 18,
+        "predicate_span": {
+          "shared": 17,
+          "f1": 0.85
+        },
+        "all_fields": {
+          "shared": 16,
+          "f1": 0.8
+        },
+        "same_documents": 15,
+        "documents": 20,
+        "zero_documents_after": 8
+      },
+      "assertions": {
+        "reader_a": 17,
+        "reader_b": 18,
+        "adjudicated": 16,
+        "predicate_span": {
+          "shared": 15,
+          "f1": 0.8571428571428571
+        },
+        "all_fields": {
+          "shared": 14,
+          "f1": 0.8
+        },
+        "same_documents": 15,
+        "documents": 20,
+        "zero_documents_after": 8
+      }
+    },
+    "austen": {
+      "mentions": {
+        "reader_a": 30,
+        "reader_b": 30,
+        "adjudicated": 30,
+        "predicate_span": {
+          "shared": 27,
+          "f1": 0.9
+        },
+        "all_fields": {
+          "shared": 23,
+          "f1": 0.7666666666666667
+        },
+        "same_documents": 8,
+        "documents": 16,
+        "zero_documents_after": 4
+      },
+      "assertions": {
+        "reader_a": 21,
+        "reader_b": 22,
+        "adjudicated": 20,
+        "predicate_span": {
+          "shared": 19,
+          "f1": 0.8837209302325582
+        },
+        "all_fields": {
+          "shared": 19,
+          "f1": 0.8837209302325582
+        },
+        "same_documents": 11,
+        "documents": 16,
+        "zero_documents_after": 6
+      }
+    },
+    "all": {
+      "mentions": {
+        "reader_a": 50,
+        "reader_b": 50,
+        "adjudicated": 48,
+        "predicate_span": {
+          "shared": 44,
+          "f1": 0.88
+        },
+        "all_fields": {
+          "shared": 39,
+          "f1": 0.78
+        },
+        "same_documents": 23,
+        "documents": 36,
+        "zero_documents_after": 12
+      },
+      "assertions": {
+        "reader_a": 38,
+        "reader_b": 40,
+        "adjudicated": 36,
+        "predicate_span": {
+          "shared": 34,
+          "f1": 0.8717948717948718
+        },
+        "all_fields": {
+          "shared": 33,
+          "f1": 0.8461538461538461
+        },
+        "same_documents": 26,
+        "documents": 36,
+        "zero_documents_after": 14
+      }
+    }
+  },
+  "adjudication": [
+    {
+      "id": "lincoln-35",
+      "differing": [
+        "B1"
+      ],
+      "keep": [],
+      "unresolved": [
+        "B1"
+      ],
+      "reason": "The first receipt has an identified origin. The subsequent forwarding is passive. Lincoln or his office could have sent the despatches. The text specifies only the addressee of that forwarding."
+    },
+    {
+      "id": "lincoln-106",
+      "differing": [
+        "B0"
+      ],
+      "keep": [],
+      "unresolved": [
+        "B0"
+      ],
+      "reason": "McClellan sent the papers but Lincoln does not identify the destination. Knowing what was in the papers does not establish direct receipt."
+    },
+    {
+      "id": "lincoln-216",
+      "differing": [
+        "A0",
+        "B0"
+      ],
+      "keep": [
+        "B0"
+      ],
+      "unresolved": [],
+      "reason": "The enclosed copy passes to the addressee. The record does not state when the enclosure was made. Do not transfer the date of the document to the event."
+    },
+    {
+      "id": "lincoln-311",
+      "differing": [
+        "A0",
+        "A1",
+        "A2"
+      ],
+      "keep": [],
+      "unresolved": [
+        "A0",
+        "A1",
+        "A2"
+      ],
+      "reason": "Perry and the Navy Department are named but the sending party of the oaths is implicit. Recognition could refer to a reply or an abstract acknowledgment. Perry’s reported denial retains that same sender ambiguity."
+    },
+    {
+      "id": "lincoln-383",
+      "differing": [
+        "B0"
+      ],
+      "keep": [
+        "B0"
+      ],
+      "unresolved": [],
+      "reason": "The resolutions were enclosed in a letter that was received. They are identifiable transferred contents distinct from the letter itself. Its written date does not date transmission."
+    },
+    {
+      "id": "austen-47",
+      "differing": [
+        "A0"
+      ],
+      "keep": [
+        "A0"
+      ],
+      "unresolved": [],
+      "reason": "The possessive letter is available as an antecedent to the arrival predicate. No calendar day is specified."
+    },
+    {
+      "id": "austen-17",
+      "differing": [
+        "A0",
+        "B0"
+      ],
+      "keep": [
+        "A0"
+      ],
+      "unresolved": [],
+      "reason": "The account and the promised draft are in the same conditional exchange. The writer relays a possible arrangement rather than asking directly. Both readings leave the exchange unasserted."
+    },
+    {
+      "id": "austen-73",
+      "differing": [
+        "A0"
+      ],
+      "keep": [
+        "A0"
+      ],
+      "unresolved": [],
+      "reason": "The proposed meal is a material provision in the conditional visit plan. Postponing the visit gives no support for a completed provision."
+    },
+    {
+      "id": "austen-61",
+      "differing": [
+        "A0",
+        "B0",
+        "B1"
+      ],
+      "keep": [
+        "A0",
+        "B1"
+      ],
+      "unresolved": [],
+      "reason": "An opportunity to send a few lines is prospective. The reference to someone available for memorandums is also prospective. The act of writing this letter alone cannot establish its delivery."
+    },
+    {
+      "id": "austen-31",
+      "differing": [
+        "A1"
+      ],
+      "keep": [],
+      "unresolved": [
+        "A1"
+      ],
+      "reason": "The arrival predicate describes news communicated through a letter. A distinct delivery to Martha is plausible but the arrival to the writer and the physical exchange have different recipients."
+    },
+    {
+      "id": "austen-15",
+      "differing": [
+        "B1"
+      ],
+      "keep": [],
+      "unresolved": [
+        "B1"
+      ],
+      "reason": "The loan by a personified bonnet may indicate a real borrowed garment part, but identifying a literal transfer party requires interpretation beyond the text."
+    },
+    {
+      "id": "austen-9",
+      "differing": [
+        "A2",
+        "A3",
+        "B2",
+        "B3"
+      ],
+      "keep": [
+        "A2",
+        "A3"
+      ],
+      "unresolved": [],
+      "reason": "Both currency alternatives were considered for the occasion of departure. The occasion is explicitly referenced, its calendar day unresolved."
+    },
+    {
+      "id": "austen-75",
+      "differing": [
+        "B11"
+      ],
+      "keep": [],
+      "unresolved": [],
+      "reason": "The printer’s boys bring and carry as a general practice. The letter does not report a particular such completion."
+    }
+  ]
+}
