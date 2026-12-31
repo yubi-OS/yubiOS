@@ -1,6 +1,6 @@
 # Q29 · When should we stop asking?
 
-**One-step stopping gave the best cost-adjusted result among the three prespecified search depths on both splits.** On 430 evaluation titles, planning a second answer produced one extra correct final prediction for 841 extra answers. Looking further lost seven correct predictions relative to one step while buying 1,626 more answers.
+**One-step stopping gave the best cost-adjusted result among the three prespecified search depths on both splits.** On 430 evaluation titles, planning a second answer produced one extra correct final prediction for 841 extra answers. Looking further lost seven correct predictions relative to one step while buying 1,626 more answers. Q29 compares utility at the chosen price. It gives no guarantee that a stopped vote is correct or that more answers would leave it unchanged.
 
 [Plan](PLAN.md) · [Mathematics](../MATH.md#adaptive-stopping) · [Results](results.json) · [Reader](../../../../tools/rbf-field/ADAPTIVE.md) · [Interactive paths](review.html) · [Source](../reachability/LICENSE.md)
 
@@ -17,9 +17,11 @@ We retained the Q28 prior, 35 skills, 41 work activities and a 22-question cap. 
 | Two steps | 308 | 1,444 | 134 | 48 | 19 | 40 | 300.780 |
 | Long search | 300 | 2,229 | 118 | 46 | 25 | 53 | 288.855 |
 
-The primary long-minus-one contrast was **−15.130** correct-equivalent units, paired 95% interval **[−27.553, −2.972]**. Across the 212 titles where the one-step rule asked nothing, long search intervened on 94, spent 373 answers, repaired three errors and caused six. Of the 312 titles where long search began, 56 used one answer, 125 used at least seven, 228 used both panels and 15 reached the cap. It selected a longer candidate chain on 937 of its 2,229 purchases. It replans after every rating.
+The primary long-minus-one contrast was **−15.130** correct-equivalent units, paired 95% interval **[−27.553, −2.972]**. Of the 312 titles where long search began, 56 used one answer, 125 used at least seven, 228 used both panels and 15 reached the cap. It selected a longer candidate chain on 937 of its 2,229 purchases. It replans after every rating.
 
 Reversing train and test and refitting on 430 references gave 247/442 initially, 265 with 660 answers for one step, 266 with 1,628 for two steps and 265 with 2,684 for long search. The same primary contrast was **−10.120 [−24.512, +3.859]**. The reversal does not establish a difference on its own. These are familiar titles from the same O*NET 27.0 corpus. The 9,999 paired percentile bootstrap draws resample whole five-digit groups (211 original, 220 reverse), scaling to the evaluation size. Intervals condition on the fitted reference model.
+
+Where one step asked nothing, the [original votes](original-primary.json) were wrong on 30 of 212 titles. Long search spent 373 answers on 94 of those 212, repairing three errors and causing six. In [reverse](reverse-primary.json), 53 of 195 untouched votes were wrong. Long search intervened on 88 of the 195, repairing seven and causing five errors.
 
 ## Zero immediate value
 

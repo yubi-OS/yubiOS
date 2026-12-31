@@ -1,6 +1,6 @@
 # Q24 · How many correct decisions does one more answer buy?
 
-**The expected gain is computable before disclosure. Its magnitude was optimistic, and ranking by it did not beat Q23 on fresh data.** With 252 reserve checks on 350 new presets, changing only the queue gave 179 correct under either rule. Buying one answer at a time reached 186. A randomized scheduler choosing among records with a positive estimated gain averaged 185.94. The answers were useful, but we have no evidence that their exact priority order was better.
+**The expected gain is computable before disclosure. Its magnitude was optimistic, and ranking by it did not beat Q23 on fresh data.** With 252 reserve checks on 350 new presets, both two-question queues scored 179 when unreviewed records kept the original decision. Giving every record free reconsideration put the Q24 tree at 183 and one-answer scheduling at 186. A randomized scheduler choosing among records with a positive estimated gain averaged 185.94. The answers were useful, but we have no evidence that their exact priority order was better.
 
 [Protocol](PLAN.md) · [Frozen queues](queues.json) · [Measurements](results.json) · [Secondary controls](controls.json) · [Run locally](../../../../tools/rbf-field/RECOVERY.md)
 
@@ -47,7 +47,17 @@ The directional primary panel used 535 checks. Q23 and Q24 assigned two further 
 
 The predeclared joint criterion failed. Paired parent-level sign randomization gave p = 0.5914. Picking 126 records uniformly gave mean net +5.37 versus observed +4 (p = 0.6885). Permuting whole reserve rows while reevaluating both question branches gave mean 167.98 correct versus 179 observed (p = 0.0041). All simulated controls used 9,999 seeded draws with one-sided plus-one correction. The shuffles assume exchangeability and do not remove all within-template dependence.
 
-Using free reconsideration as the common baseline gives a different question. For Q24's selected cases, the extra answers added 11 correct to 172, or **4.37 per 100 checks**, against 26.03 expected (10.33 per 100). Q23's chosen cases added seven on that same baseline. Q24's highest-ranked fifth achieved 7.86 per 100 against 12.29 estimated. The next two fifths achieved 0.71 and 2.86. Estimated value was not well calibrated or strictly ordered.
+## Common baseline · free reconsideration for all
+
+Giving every unqueried record the same free reconsideration as the single-answer rule changes the comparison. Starting from 172/350, each queue spent 252 reserve checks.
+
+| Schedule | Repairs | Harms | Correct / 350 |
+|---|---:|---:|---:|
+| Q23 risk queue | 18 | 11 | 179 |
+| Q24 marginal gain queue | 21 | 10 | 183 |
+| One answer at a time | 28 | 14 | 186 |
+
+Q24’s two-question queue gained 11 correct decisions, or **4.37 per 100 checks**, against 26.03 expected (10.33 per 100). Q24's highest-ranked fifth achieved 7.86 per 100 against 12.29 estimated. The next two fifths achieved 0.71 and 2.86. Estimated value was not well calibrated or strictly ordered.
 
 ## One answer at a time · secondary analysis
 
@@ -68,7 +78,7 @@ Q23 had skipped 17 original cases that its two answers could have repaired. Rera
 | Fresh directional, 350 | 252 | 179 | 179 | 186 | 8 / 15 |
 | Fresh fixed, 350 | 254 | 183 | 187 | 187 | 11 / 19 |
 
-The fresh fixed panel used 402 primary checks. Fixed plus single reached 187 with 656 total checks. Directional plus single reached 186 with 787. These descriptive results make a fixed primary questionnaire an important benchmark. The fixed and directional arms have different budgets because each reproduced its own Q23 screen.
+The fresh fixed panel used 402 primary checks. Fixed plus single reached 187 with 656 total checks. Directional plus single reached 186 with 787. These descriptive results make a fixed primary questionnaire an important benchmark. The fixed and directional arms have different budgets because each reproduced its own Q23 screen. In the table, the Q23 and Q24 tree columns retain the original default on unreviewed rows. The single-answer column uses free reconsideration throughout.
 
 **Fortified Tower** illustrates recovery. Both two-question queues passed over the initial barrier decision. The single allocator first asked whether point geometry was supported. A yes raised the estimated value of an area check. The second yes led to man_made, the correct family. **Four Square Court** illustrates a loss. The two-question procedure recovered leisure, but the single allocator stopped after one field and retained natural.
 

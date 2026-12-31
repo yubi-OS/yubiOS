@@ -1,10 +1,12 @@
 # RBF field study: the five-paper data flow on live embeddings
 
-[Semantic reconstruction revision](reconstruction/REPORT.md) covers the corrected graders, ordered training, Q39E comparison and evidence-only reader. The numbered series remains paused.
+The Small Semantic Model (SSM) studies now run through **Q65e**. Follow the [data flow](DATAFLOW.md), [mathematics](MATH.md) and [question index](QUESTION-AUDIT.md). The [Q65e replay](q65e/README.md) checks the published arithmetic and fingerprints. Regenerating individual predictions requires the private inputs.
+
+[Semantic reconstruction revision](reconstruction/REPORT.md) covers the corrected graders, ordered training, Q39E comparison and evidence-only reader.
 
 > **Restore replay assets first.** Run `python tools/rbf-field/replay_assets.py` from the repository root. The [pinned source archive](https://github.com/yubi-OS/yubiOS/archive/98f89db24033bd080a71f2363d91fb7e80ced871.tar.gz) holds the historical weights, vectors and compressed banks. Each restored file must match ASSETS.sha256. Historical file links and offline commands assume a hydrated checkout. Use `--only repair/vectors.f32` for the title bank, or `--pack /tmp/rbf-assets.tar.gz` then `--archive /tmp/rbf-assets.tar.gz` to transfer a verified copy. This migration reduces the current tree. Earlier commits remain intact.
 
-## Through Q44
+## Earlier studies through Q44
 
 [Integrated revision](integration/REPORT.md) · [Reproduction guide](../../../tools/rbf-field/INTEGRATION.md) · [Question audit](QUESTION-AUDIT.md)
 
@@ -17,7 +19,9 @@
 | Q40 | [Render verified clauses](grounded/REPORT.md) | [GROUNDED.md](../../../tools/rbf-field/GROUNDED.md) |
 | Q39 | [Compare persistent and block decoders](conditioning/REPORT.md) | [CONDITION.md](../../../tools/rbf-field/CONDITION.md) |
 
-Q33 remains the last two-direction gate winner (323/430 and 282/442). Q35 scored 325/430 and 287/442 at 705 checks, clearing only the reverse bound. Its 348 attainable original cases are a hindsight count. Q36, Q36b and Q42 reused its purchase schedule.
+At 705 checks per panel, [Q33](allocation/REPORT.md) scored 323/430 and 282/442. Its reverse 95% interval against Q29 greedy started at zero, missing the [requirement for a positive lower bound in both directions](allocation/PLAN.md).
+
+[Q35](attainment/REPORT.md) compared its purchases with Q33’s. It scored 325/430 and 287/442. Its two comparisons, attainability and recognition, cleared their lower bounds only in reverse. The 348 attainable original cases count what a scorer could recover in hindsight. Q36 and Q36b held Q35’s purchases fixed. Q42 compared its own purchases with Q35’s.
 
 [Q38](alphabet/REPORT.md) compares learned partitions and continuous ratings on Q37 purchases. [Replay](../../../tools/rbf-field/ALPHABET.md)
 
@@ -43,7 +47,7 @@ Q33 remains the last two-direction gate winner (323/430 and 282/442). Q35 scored
 
 [Q21](pole/REPORT.md) distinguishes coverage, lens direction and decision bounds. The signed completion rule saved 36.6% of directional checks at identical predictions. [Run the audit](../../../tools/rbf-field/POLE.md).
 
-30 November 2026. [Plan](PLAN.md) · [Data flow through Q44](DATAFLOW.md) · [RBF mathematics](RBF.md) · [Sources](SOURCES.md) · [Instrument](../../../tools/rbf-field/README.md)
+30 November 2026. [Plan](PLAN.md) · [Data flow through Q65e](DATAFLOW.md) · [RBF mathematics](RBF.md) · [Sources](SOURCES.md) · [Instrument](../../../tools/rbf-field/README.md)
 
 [Q20](direction/REPORT.md) combines a signed Gibbs tangent with spectral contrasts to select four hidden-field checks. [Run the directional audit](../../../tools/rbf-field/DIRECTION.md).
 
@@ -51,7 +55,7 @@ Q33 remains the last two-direction gate winner (323/430 and 282/442). Q35 scored
 
 [Q18](selection/REPORT.md) tests when switching helps and when to ask for evidence. [Inspect individual decisions](../../../tools/rbf-field/SELECTION.md).
 
-**Start here for new data.** [Review a batch of descriptions or BGE-M3 vectors](../../../tools/rbf-field/ROUTING.md). [Q17](applied/REPORT.md) compares 254 field terms with a fresh 15-input test through both decoders.
+**Start here for new data.** [Review a batch of descriptions or BGE-M3 vectors](../../../tools/rbf-field/ROUTING.md). [Q17](applied/REPORT.md) compares 254 field terms with a fresh 15-input test through both decoders. On the field terms, agreement retained 196 correct suggestions out of 238 (82.4%), compared with 210/254 (82.7%) for accepting every native answer.
 
 The [final visual report (PDF)](final-report.pdf) and its [standalone HTML source](final-report.html) follow the five-paper experiment from the source embeddings through text generation and back to the sphere. The [signed reciprocal follow-up](reciprocal/signed/REPORT.md) extends the visual report with Q16. The [question audit](QUESTION-AUDIT.md) links the evidence for each answer. To rebuild the PDF with WeasyPrint 70, run `weasyprint --pdf-tags final-report.html final-report.pdf` in this directory.
 
@@ -67,16 +71,16 @@ Three banks were fetched and embedded live (the third twice: once for the hierar
 ## Findings
 
 1. **The program already uses an RBF kernel.** Paper V's Gibbs weight $e^{-(1-q^\top r)/\tau}$ is the chordal Gaussian RBF at $\gamma=1/(2\tau)$ ($\gamma=10$ at $\tau=0.05$), and its class score is a kernel mean embedding. The cube's Hamming kernel is the same RBF on $\{0,1\}^d$, and its Walsh spectrum is that RBF's exact spectrum.
-2. **RBF bandwidth and the README's heat time are one knob.** On $S^2$ the vMF eigenvalue ratios match $e^{-\ell(\ell+1)t}$ at $t=1/(2\kappa)$ to under 4% for $\kappa\ge8$ through degree 3.
+2. **The [heat comparison](RBF.md) is approximate.** The working $\kappa\approx0.47$ is outside the large-concentration regime. On $S^2$ the vMF eigenvalue ratios match $e^{-\ell(\ell+1)t}$ at $t=1/(2\kappa)$ to under 4% for $\kappa\ge8$ through degree 3.
 3. **PR #340's gap is a first-moment test.** It equals twice the cosine statistic and splits exactly into a centroid term and a dispersion term (0.11729 = 0.22259 − 0.10530). The RBF readout tests excess within-family kernel similarity under label shuffling; it is not an omnibus distribution test. For root families the two agree ($z=12.1$ against $12.7$), because families differ in their means.
 4. **The atomic delta transfers to an RBF without changing a single decision.** The kernel argmax equals the chordal argmin on 48/48 and 80/80 items, and the delta stays non-negative and additive. The distributional (MMD) delta does not compose: single-item sums overstate joint moves by 48–51%.
 5. **The data recognize the ontology's hierarchy to depth 3.** On all 658 eligible Schema.org 30.1 types, every level resolves within its parent through depth 3 (depth 3 within depth 2: $z=15.1$–$16.6$, 507 pairs). Depth 4 does not (20 pairs). The data's own trees correlate with the ontology tree inside root families. The lensed RBF average-linkage tree does best ($r=0.248$), against $0.099$ for the deployed focal prefix tree, whose bit order follows variance rather than taxonomic depth. The lexical-control rerun evaluates the lensed, native, and prefix trees on the same filtered pair set; see the review validation report below.
-6. **Held-out items can be placed under their true ancestors.** Under a protocol frozen before any computation, the native centroid places 81%, 73% and 88% of field items under the right child at levels 1–3, given the true parent (chance 17%, 4% and 16%). With true depth supplied but no parent oracle, it gets 150 of 254 full ancestor paths right against 6.3 expected by chance under that same depth condition. Normalizing the cosine mean raises level 2 from 82 to 163 correct; the Paper V RBF scorer is a separate comparison. The rates hold on definitions that name no ancestor.
+6. **Held-out items can be placed under their true ancestors.** Under a protocol frozen before any computation, the native centroid places 81%, 73% and 88% of field items under the right child at levels 1–3, given the true parent (chance 17%, 4% and 16%). For the root family, nearest reference scored 216/254 native and 221/254 lensed, ahead of the native centroid at 205/254. With true depth supplied but no parent oracle, it gets 150 of 254 full ancestor paths right against 6.3 expected by chance under that same depth condition. Normalizing the cosine mean raises level 2 from 82 to 163 correct; the Paper V RBF scorer is a separate comparison. The rates hold on definitions that name no ancestor.
 7. **The lens amplifies vocabulary register.** On Onto-Explorer, separation by vocabulary among concept members rose from $z=1.47$ to $3.89$ under the lens, while separation by concept group moved from $10.2$ to $11.5$.
 8. **Projections lose fine scales first.** The PC1–2 plane keeps an alignment of 0.63 (Schema.org) and 0.53 (Onto-Explorer) with the ambient kernel at the median bandwidth, and 0.41 and 0.34 at ×16.
 9. **No curve on the embedding hypersphere carries structure beyond PC1 here.** A kernel curve on $S^{1023}$ beats the PCA geodesic by at most 0.008 chord.
 10. **Today's re-embedding matches PR #340's bank** to $1.8\times10^{-4}$ per coordinate probe and $3.9\times10^{-4}$ in adjacent-pair cosine.
-11. **Packing cells carry the hierarchy; the gasket endpoint did not pass its scaling gate.** A greedy packing ladder on the 658-type bank separates levels 1–3 (lensed z = 24.7, 22.4 and 16.8), and lensed packings nest almost as a tree (0.76, then ≥ 0.96) ([`live-schema-packing-2026-11-30.json`](live-schema-packing-2026-11-30.json)). The spectral-standard exponents on the lensed $k$-NN graph cannot pass the Einstein gate. The graph is compact (sampled diameter 5 for 404 references), $d_s\approx4.7$ is descriptive; no spectral family null was run, and the mass dimension has no scaling window ([`live-schema-graphdim-2026-11-30.json`](live-schema-graphdim-2026-11-30.json)). See DATAFLOW.md, questions 7 and 8.
+11. **Packing cells separate hierarchy levels. The scaling test remains open.** A greedy packing ladder on the 658-type bank separates levels 1–3 (lensed z = 24.7, 22.4 and 16.8) ([`live-schema-packing-2026-11-30.json`](live-schema-packing-2026-11-30.json)). [Matching the centre counts](packing/RECHECK.md) shows no consistent nesting advantage for the lens. The fitted slopes include nearly saturated rungs and do not establish dimensions. The spectral-standard exponents on the lensed $k$-NN graph cannot pass the Einstein gate. The graph is compact (sampled diameter 5 for 404 references), $d_s\approx4.7$ is descriptive; no spectral family null was run, and the mass dimension has no scaling window ([`live-schema-graphdim-2026-11-30.json`](live-schema-graphdim-2026-11-30.json)). See DATAFLOW.md, questions 7 and 8.
 
 These are measurements on two published vocabularies. Held-out placement shows recognition of unseen types within Schema.org; it does not establish transfer to another vocabulary or corpus. Every secondary readout without its own admission null is descriptive.
 

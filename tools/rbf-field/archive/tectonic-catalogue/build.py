@@ -11,6 +11,7 @@ import os
 import re
 import subprocess
 import sys
+import textwrap
 from collections import Counter
 from pathlib import Path
 
@@ -98,6 +99,12 @@ def extract():
                     current == "Rating geometry" and sub.startswith("Q")
                 ):
                     section = sub
+                elif path.name == "DATAFLOW.md":
+                    # Q9–Q45 follow the Q7/Q8 protocol without a new H2.
+                    if re.match(r"^\d+[a-z]?\. ", sub):
+                        section = "Q" + sub
+                    elif sub.startswith("Results for question "):
+                        section = sub
             if (
                 re.match(r"^#{2,3} ", s)
                 and "nexus" in s.lower()
@@ -137,6 +144,18 @@ has_q59 = any(r["title"].startswith("Q59 ") for r in rows)
 has_q60 = any(r["title"].startswith("Q60 ") for r in rows)
 has_q64 = any(r["title"].startswith("Q64 ") for r in rows)
 has_q64b = any(r["title"].startswith("Q64b ") for r in rows)
+q65_sections = [
+    ("Q65", "Signed fields and evidence requirements"),
+    ("Q65b", "Sender preservation and conditional verb selection"),
+    ("Q65c", "Selective correction and commitment"),
+    ("Q65d", "Sender changes and corroborated claims"),
+    ("Q65e", "Grammatical roles and signed corroboration"),
+]
+q65_sections = [
+    (tag, label)
+    for tag, label in q65_sections
+    if any(r["file"] == "MATH.md" and r["title"].startswith(tag + " ") for r in rows)
+]
 has_g5 = any(r["title"].startswith("G5 ") for r in rows)
 has_companions = any(r["title"].startswith("G1–G4 ") for r in rows)
 has_q63 = any(r["title"].startswith("Q63 ") for r in rows)
@@ -153,6 +172,8 @@ if has_q64:
     coverage = "Q1–Q64"
 if has_q64b:
     coverage = "Q1–Q64b"
+if q65_sections:
+    coverage = "Q1–" + q65_sections[-1][0]
 if has_companions:
     coverage += " + G1–G5" if has_g5 else " + G1–G4"
 if has_nexus:
@@ -369,8 +390,9 @@ if has_q64:
     jump.append(("Q64", "Integrated inference on unfamiliar prose"))
 if has_q64b:
     jump.append(("Q64b", "Predicate-local binding"))
+jump.extend(q65_sections)
 y = 290
-stride = min(24, 228 // len(jump))
+stride = min(24, 336 // len(jump))
 for tag, label in jump:
     i = next(
         (
@@ -395,19 +417,14 @@ for tag, label in jump:
     line(y + 3)
     links.append((1, (36, y + 3 - stride, 576, y + 3), positions[i]))
     y += stride
-text(36, 527, "How to use this copy", 15, "bold", NAVY)
 for i, s in enumerate(
     [
-        "Select a document or section above to jump to its equations. Each source has its own sequence",
-        "of identifiers. Select a teal line number to open the original text at this revision on GitHub.",
-        "The PDF bookmarks follow the source headings. Display references point to the opening fence.",
-        "",
-        "The catalogue includes inline and display math, with the original TeX typeset using amsmath",
-        "and amssymb. These checks verify extraction and visible output. Mathematical correctness and",
-        "the behavior of GitHub’s browser preview require separate assessment.",
+        "Select a section or bookmark to jump to its equations. Teal line numbers open the source on",
+        "GitHub at the revision below. Display links point to the opening mathematics fence.",
+        "These checks verify extraction and typesetting. They do not assess the mathematical claims.",
     ]
 ):
-    text(36, 551 + 16 * i, s, 10.6)
+    text(36, 636 + 15 * i, s, 10.6)
 text(36, 689, "Source documents", 10, "bold", NAVY)
 for j, name in enumerate(FILES):
     x = 36 + j * 176
@@ -442,6 +459,9 @@ for page_nr, entries in enumerate(pages, 2):
                 toc.append([2, heading, page_nr])
                 last = heading
             rect(36, y, 540, header, PALE)
+            # Preserve the full bookmark even for long questions such as Q4.
+            if pm.stringWidth(heading, "bold", 7) > 527:
+                heading = textwrap.shorten(heading, width=110, placeholder="…")
             text(41, y + 15, heading, 9.6, "bold", TEAL, width=527)
             y += header
         cy = y + h / 2
@@ -517,6 +537,7 @@ preview.update(
             "G5 ",
             "Q64 ",
             "Q64b ",
+            "Q65",
         )
     )
 )

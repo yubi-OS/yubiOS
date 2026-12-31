@@ -1,6 +1,8 @@
 # Q35 · Can the next answer make the correct competing group attainable?
 
-**The forecasts helped rank purchases. At the same 705 checks, the new schedules made six more correct groups attainable on the original panel and five more in reverse. Final recognition rose by two and five.** Only the reverse comparison cleared the planned positive lower bounds. Keep Q33 as the benchmark and Q35 as a candidate for an independent test.
+**The forecasts helped rank purchases. At the same 705 checks, the new schedules made six more correct groups attainable on the original panel and five more in reverse. Final recognition rose by two and five.** Only the reverse comparison cleared the planned positive lower bounds.
+
+The [plan](PLAN.md) compared Q35 with Q33. Neither attainability nor recognition improved with a strictly positive lower bound on both panels. Q33 remains the comparator for this purchase test. [Q33’s own test](../allocation/REPORT.md) used Q29 greedy and missed its reverse bound. Later, [Q36](../memory/REPORT.md) and [Q36b](../reliability/REPORT.md) held Q35’s purchases fixed to isolate the effect of changing the final vote. [Q42](../corroboration/REPORT.md) compared a new schedule with Q35’s. Q35 remains a candidate for independent testing.
 
 [Study plan](PLAN.md) · [Frozen decisions](https://github.com/yubi-OS/yubiOS/commit/a1fefb50f837fe006b9a5499cc8a4f404cef26f1) · [Scores](results.json) · [Equations](../MATH.md#forecasting-attainment) · [Offline replay](../../../../tools/rbf-field/ATTAIN.md)
 

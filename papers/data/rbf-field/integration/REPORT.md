@@ -2,7 +2,9 @@
 
 [Plan](PLAN.md) · [Data flow](../DATAFLOW.md#integrated-revision-across-s0s15) · [Derivations](../MATH.md#integrated-revision--geometry-to-readback) · [Reproduction](../../../../tools/rbf-field/INTEGRATION.md) · [Sources](../SOURCES.md#integrated-revision-reading-guide)
 
-**The exact vector codec works. Treat generated prose as unverified.** With exact input bytes preserved, a text decoder can still lose the relationship that matters. The evidence channel can transport that relationship if it was independently verified upstream. Retain Q33 as the last policy to meet the historical two-direction rule. Keep Q35 available as the frozen comparison for retention and corroboration.
+**The exact vector codec works. Treat generated prose as unverified.** With exact input bytes preserved, a text decoder can still lose the relationship that matters. The evidence channel can transport that relationship if it was independently verified upstream.
+
+[Q33’s registered comparison](../allocation/PLAN.md) required a strictly positive lower 95% bound against Q29 greedy in both directions. The [reverse interval](../allocation/REPORT.md) was [0, +7.81] percentage points. Q33 missed that criterion. [Q35](../attainment/PLAN.md) tested a change in purchases against Q33. Its [attainability and recognition gains](../attainment/REPORT.md) cleared the bound only in reverse. Q35 provided the frozen purchases for retention and a comparison policy for corroboration.
 
 This revision closes the loop on the two technical reviews and the two codec and instability discussions. Numbering stays at Q1–Q44, including Q36b. The starting point was [98f89db](https://github.com/yubi-OS/yubiOS/commit/98f89db24033bd080a71f2363d91fb7e80ced871). The evaluation reuses research panels and is exploratory. Each table has its own denominator and information budget.
 

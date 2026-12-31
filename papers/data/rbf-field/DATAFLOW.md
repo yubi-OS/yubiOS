@@ -1,6 +1,6 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
-[Install and verify the SSM model weights](weights/README.md)
+[Install and verify the SSM model weights](weights/README.md) · [Equation PDF through Q65e](SSM-Tectonic-recheck.pdf)
 
 [Q65e · Grammatical roles and signed corroboration](#q65e) · [Math](MATH.md#q65e) · [Replay](q65e/README.md)
 
@@ -292,7 +292,7 @@ The route column identifies deployment counterparts. Research replay uses the lo
 | **S6 Curve** | $`z(t)=C\phi(t)`$ with $`t`$ from PC1, ridge $`C^\star`$; $`\gamma(x)=b+\sum a_{\ell m}Y_{\ell m}(\varphi_\theta(x))`$; gate PC1+PC2 ≥ 0.40 | I §2–3, II §2 | `ontology-field/measure.py` `curve`, `spectral-decomposer` | — |
 | **S7 Atom** | Minimize over identity and eligible edits in a frozen frame. Sum gains only for fixed additive objectives. See [Q48](MATH.md#q48) for the two different targets. | I §4; `CurvedCorpus.lean` §1 | `rsi-descent`, `point-map` atoms | `POST /api/jev/corpus/atom` |
 | **S8 Nulls** | curveball (margins fixed on the sampled matrix), label shuffle; $`z`$, $`L=20\log_{10}\lvert z\rvert`$ dBc, $`(1+b)/(B+1)`$ tails | II §3, III; `CurvedCorpus.lean` §8–12 | `corpus-auditor`, `corpus-sonometer`, `point-map/lib/admission.mjs` | `POST /api/jev/corpus/audit`, `POST /api/jev/map/admission` |
-| **S9 Spectra** | angular power $`P_\ell`$, heat factor $`e^{-\ell(\ell+1)t}`$, Walsh degrees on the cube | III §5, README F9, V §4 | `spectral-defocus`, `spectral-decomposer`, `phonon-dispersion`, `occupancy/spectral.py` | `POST /api/jev/corpus/spherical/swsft` |
+| **S9 Spectra** | angular power $`P_\ell`$, heat factor $`e^{-\ell(\ell+1)t}`$ ([large-concentration approximation for vMF](RBF.md#3-pca-planes-and-pca-spheres-stage-s5)), Walsh degrees on the cube | III §5, README F9, V §4 | `spectral-defocus`, `spectral-decomposer`, `phonon-dispersion`, `occupancy/spectral.py` | `POST /api/jev/corpus/spherical/swsft` |
 | **S10 Classes** | `focal_prefix_class`, `bit_class`, `lensed_sphere_class` → D1 `map_classes` → 4-layer ontology and 3-level hierarchy | IV, ENDPOINTS (Layered Ontology Engine) | `jev-ontology.js` (SOS mirror) | `GET /api/jev/map/classes`, `POST /api/jev/map/classes/sync`, `GET /api/jev/ontology/mapped-classes`, `POST /api/jev/corpus/oracle` |
 | **S11 Occupancy** | $`p_c(q)\propto(\pi_c/n_c)\sum_{r\in R_c}e^{-E(q,r)/\tau}`$; $`\sum_cA_c=\sum_qa_q`$; held-out recognition | V §2–5; `OccupancyBounds.lean` | `occupancy`, `multimodal-occupancy` | — |
 | **S12 Verdict** | exclusion-only $`\mathcal V`$; admission requires a non-degenerate null | II §6, IV §7 | `point-map/lib/admission.mjs` | `POST /api/jev/map/admission` |
@@ -404,7 +404,7 @@ All twelve correlations reach the permutation floor ($`p=0.005`$, 199 draws). Th
 
 | Level | Scored | Chance | Centroid cosine | RBF τ = 0.05 | Lensed RBF ×4 | RBF ×4 | Cosine mean |
 |---|---|---|---|---|---|---|---|
-| 1 (root family) | 254 | 16.7% | **80.7%** | 77.6% | 67.3% | 64.6% | 62.2% |
+| 1 (root family) | 254 | 16.7% | 80.7% | 77.6% | 67.3% | 64.6% | 62.2% |
 | 2 within 1 | 222 | 3.7% | **73.4%** | 50.5% | 39.2% | 37.4% | 36.9% |
 | 3 within 2 | 67 | 16.0% | **88.1%** | 77.6% | 70.1% | 71.6% | 68.7% |
 | 4 within 3 | 3 | 27.8% | 2 of 3 | 2 of 3 | 2 of 3 | 2 of 3 | 2 of 3 |
@@ -413,7 +413,9 @@ Every scorer at levels 1–3 sits at the permutation floor ($`p=0.005`$ after ma
 
 *Known-depth descent, with no oracle parent:* the centroid scorer places 150 of 254 items under their full true ancestor path, against 6.3 expected by chance under the same known-depth protocol. It does not test inference of where to stop. The RBF at Paper V's τ places 117, the lensed RBF ×4 80, and the cosine mean 72.
 
-*Label-free reference trees:* descending the average-linkage tree built on references alone puts 128 of 254 items under their true parent with the lensed RBF ×4 tree. The native RBF ×4 tree places 96 and the cosine tree 84 (null about 15). The flat nearest reference does better than any tree descent: 156 with the lensed RBF and 155 with the native kernels.
+**Root family versus immediate parent.** The [flat nearest reference](live-schema-placement-2026-11-30.json) placed **216/254** items in the correct root family on the native chart and **221/254** on the lensed chart, ahead of the centroid’s **205/254** in the table above. The table compares six class scorers. Nearest reference is a separate placement rule.
+
+For the more specific task of reaching the true immediate parent, flat nearest reference placed 155/254 native and 156/254 lensed. Descending an average-linkage tree built only from references placed 128 with lensed RBF ×4, 96 with native RBF ×4 and 84 with cosine (null about 15).
 
 *Lexical control:* on the 154 field items whose definitions name no ancestor, the rates hold. Centroid accuracy is 81.8%, 67.9% and 87.2% at levels 1–3, 87 of 154 full paths are correct, and the lensed tree puts 84 under their true parent.
 
@@ -471,7 +473,7 @@ All of these use a single $`\varepsilon`$ or compare two. None reads a hierarchy
 
 - **The ladder.** Greedy packings at a geometric ladder of chords $`\varepsilon_1>\dots>\varepsilon_m`$, centres fitted on references in a fixed order, give a coarse-to-fine sequence of partitions: each item goes to its nearest centre.
 - **Level matching.** For each ontology level $`L`$, choose $`\varepsilon_L`$ on references alone as the chord whose packing count is closest to the number of level-$`L`$ nodes. Score field items by the NMI between their packing cell and their level-$`L`$ ancestor, against a label-permutation null. Also score them by placement, using the majority reference label of the cell.
-- **Two readouts.** The slope of $`\log N(\varepsilon)`$ against $`\log(1/\varepsilon)`$ over the ladder gives the box-counting (packing) dimension for (7a). Whether the packing cells nest across the ladder measures how hierarchical the packing itself is: the fraction of cells at $`\varepsilon_{j+1}`$ whose members fall in a single cell at $`\varepsilon_j`$.
+- **Two readouts.** The plan used the slope of $`\log N(\varepsilon)`$ against $`\log(1/\varepsilon)`$ as a candidate dimension for (7a). Its interpretation depends on finding a scaling window. Nesting measures the fraction of finer cells whose references all fall in a single coarser cell.
 - **Comparison and controls.** Run it on the native and lensed charts, compare with the centroid scorer of question 6, and repeat the lexical-leak control.
 
 Order: (8) first, because it reuses the core functions and supplies $`D`$; then (7a); then (7b).
@@ -485,14 +487,11 @@ The run embedded the 658-type Schema.org bank live; the sandbox hash matches com
   - lensed $`z=24.7`$, $`22.4`$ and $`16.8`$;
   - all at the floor $`p=0.005`$; level 4 has 5 items and is untestable.
   - It holds without the definitions that name an ancestor: lensed $`z=15.1`$, $`12.7`$ and $`7.9`$.
-- **The lens makes the packing hierarchical.** Nesting is the share of finer cells whose references sit in a single coarser cell.
-  - Lensed chart: 0.76, then 0.96 and above, below chord 1.26.
-  - Native chart: 0.27, 0.32 and 0.66 through the coarse chords 1.13 to 0.83.
-  - Under the lens, coarse-to-fine packings form a near-tree.
+- **Matching the chord confounds nesting with resolution.** At chord 1.134 there are 2 native centres and 191 lensed centres. Singleton fine cells always nest. A [retrospective comparison](packing/RECHECK.md) matched both coarse and fine centre counts on the frozen vector bank. For 32 → 64 centres the native chart nested 34/64 cells and the lensed chart 19/64. For 128 → 256 the counts were 230/256 and 238/256. The lensed chart won 50 of 185 matched doublings, tied 39 and lost 96. The bank reproduces 14 of the 16 historical lensed counts exactly. There is no consistent nesting advantage.
 - **Majority-vote placement from packing cells trails the centroid scorer.** Lensed packing cells give 148/254 correct at level 1 and 131/222 at level 2, with no oracle parent. The centroid scorer reaches 205 and 163 given the true parent (question 6).
   - The coarse end of the ladder is too sparse to match 6 root families: native jumps from 2 to 11 centres.
   - Many depth-2 "nodes" are leaf types that count as their own node, which inflates the level-2 target (192).
-- **The packing dimension is chart-dependent.** The slope of $`\log N`$ against $`\log(1/\varepsilon)`$ is 2.84 native and 1.32 lensed. Any Einstein test in question 7 must therefore measure $`D`$, $`d_w`$ and $`d_s`$ on one frozen chart.
+- **The ladder does not establish a packing dimension.** The [historical fit](../../../tools/rbf-field/packing.mjs) retained near-saturated counts. Of the fitted rungs, 7/14 native and 10/16 lensed already used at least 90% of the 404 references as centres. Slopes of 2.84 native and 1.32 lensed ($`R^2=0.595`$ and $`0.433`$) changed to 7.98 and 6.39 when those rungs were excluded. The [sensitivity check](packing/RECHECK.md) shows how strongly the chosen window affects the slopes.
 
 Question 7 used this packing ladder and the graph measurements below. The [follow-up](reciprocal/geometry.json) supplies the family spectral-exponent null.
 
@@ -507,7 +506,7 @@ Run: `tools/rbf-field/graphdim.mjs`, parameters frozen in commits `5e3864f` and 
 | Gasket gold (spectral-standard) | — | — | 1.585 | 2.322 | 1.365 | consistent |
 
 - **The sampled start distances show no usable scaling window.** Ball growth averages over 64 sampled starts, not every vertex. Ball growth gives two radii before saturation, too few for a slope. The walks saturate by about step 9, so the fitted $`d_w`$ of 1.51 describes the approach to saturation, not diffusion. Only eigenvalue counting yields a clean line, and its $`d_s\approx4.7`$ is far from the gasket's 1.37. Its reported range across families is 4.38–4.95; no inference about family separation follows from that range alone.
-- **Packing $`D`$ in the gate, as the plan said.** Using the lensed packing dimension from question 8 ($`D=1.32`$) gives $`2D/d_w=1.74`$, against $`d_s=4.72`$. That misses the tolerance of 0.10 by about 3. The comparison also mixes a chordal dimension with hop exponents, so it is reported but not leaned on.
+- **Historical Einstein comparison.** Substituting the lensed ladder slope $`D=1.32`$ into the planned comparison gives $`2D/d_w=1.74`$ against $`d_s=4.72`$, outside the 0.10 tolerance. The slope lacks a stable scaling window, and the comparison mixes chordal distances with graph hops. This calculation cannot establish an Einstein relation.
 - **Recognition (b).** The per-family spread tests for $`d_l`$ and $`d_w`$ are unscorable; invalid draws are not counted as non-exceedances. The original report’s observed $`d_s`$ range of 4.38–4.95 is descriptive; no family null was run for $`d_s`$.
 - **Exploratory follow-up.** The [graph scaling study](GRAPH-SCALING.md) compares a fixed grid of neighbor graphs, computes exact diameter, and matches the spectral diffusion generator to the walk. Its screening result does not change admission to the hierarchy endpoint.
 
@@ -575,9 +574,11 @@ On fresh Cloudflare vectors both original readouts predicted B for every unequal
 
 ### 17. Can a reviewer use the original and returned fields to classify a new description?
 
-**Yes for assisted family review.** Start from the S0 ID and S1 vector. Fit the S2 frame and S4 lens on 404 references. Score the original by centroid and normalized RBF in the native chart and by normalized RBF in the lensed chart. Display S11 family amounts and S13 reference neighbors and landmark identities. Use agreement and native reference support to distinguish suggested labels from cases requiring investigation. S14–15 form an optional parallel audit. Feed neither generated text nor an evaluation label back into the source decision. Export the review separately from both.
+**Agreement can flag cases for review. It did not improve accuracy here.** Start from the S0 ID and S1 vector. Fit the S2 frame and S4 lens on 404 references. Score the original by centroid and normalized RBF in the native chart and by normalized RBF in the lensed chart. Display S11 family amounts and S13 reference neighbors and landmark identities. Use agreement and native reference support to distinguish suggested labels from cases requiring investigation. S14–15 form an optional parallel audit. Feed neither generated text nor an evaluation label back into the source decision. Export the review separately from both.
 
-On 254 held-out terms native RBF got 210 correct and lensed RBF 207. The agreement rule suggested 238, of which 196 were correct. It let 42 of 44 native errors through. In a new Cloudflare run with 12 labeled descriptions and three unscored stress inputs, the original RBFs got 9 and 10 of 12 correct. After each chart’s own decoder and independent re-embedding, the corresponding results were 6 and 4. Exact landmark pairs survived on only 1 and 2 of 12. The geometry, class evidence and reconstruction can now be compared per item. The source remains authoritative.
+Accepting every native RBF label gave 210/254 correct (82.68%). The lensed RBF got 207/254. The agreement rule covered 238/254 terms (93.7%) with 196/238 correct (82.35%). It withheld 14 correct labels along with two errors and let 42 of the 44 native errors through. The [benchmark](applied/results.json) shows no observed gain in selective accuracy.
+
+In a new Cloudflare run with 12 labeled descriptions and three unscored stress inputs, the original RBFs got 9 and 10 of 12 correct. After each chart’s own decoder and independent re-embedding, the corresponding results were 6 and 4. Exact landmark pairs survived on only 1 and 2 of 12. The geometry, class evidence and reconstruction can now be compared per item. The source remains authoritative.
 
 [Decision fixed before testing](applied/PLAN.md) · [Crossed results and limitations](applied/REPORT.md) · [Run or replay](../../../tools/rbf-field/ROUTING.md) · [Offline checks](../../../tools/rbf-field/check-route.py)
 
@@ -631,7 +632,9 @@ Of 88 directional decisions flagged, 62 were wrong, compared with 91 of 218 unfl
 
 Q24 values a check by its predicted gain in top-one accuracy after subtracting what the seven-family model could already achieve by reconsidering the existing answers. It charges one unit per new editor field group. The primary test keeps Q23's two-step questions and budget while changing which records receive them. A secondary policy buys one answer at a time and recomputes that record's next best question.
 
-On 350 previously unseen nested presets and 252 reserve checks, both two-question queues reached 179 correct. The parent-group comparison did not support a ranking advantage (p = 0.5914). The single-answer scheduler reached 186. It predicted 32.09 net gains against free reconsideration and realized 14. Random order among eligible records averaged 185.94. Shuffling the answers reduced that average to 169.92 under the greedy schedule. On the original 306 records the two modes recovered four and nine of the 17 previously missed cases, respectively. Keep the estimates advisory.
+**Match the starting decision before comparing schedules.** On 350 previously unseen nested presets, the original panel got 175 right. Keeping its decision for unreviewed cases, Q23 and Q24 each reached 179 with 252 reserve checks. The parent-group comparison did not support a ranking advantage (p = 0.5914).
+
+Free reconsideration for everyone started at 172. Against that common baseline, Q24’s two-question tree reached 183 (21 repairs, 10 harms) and the single-answer scheduler reached 186 (28 repairs, 14 harms). That is a three-case difference. The single-answer scheduler predicted 32.09 net gains against free reconsideration and realized 14. Random order among eligible records averaged 185.94. Shuffling the answers reduced that average to 169.92 under the greedy schedule. On the original 306 records the two modes recovered four and nine of the 17 previously missed cases, respectively. Keep the estimates advisory.
 
 [Protocol](recovery/PLAN.md) · [Results and derivation](recovery/REPORT.md) · [Budgeted batch reviewer](../../../tools/rbf-field/RECOVERY.md)
 
@@ -675,9 +678,9 @@ In hindsight, combining the two menus raises the Q28 ceiling from 405 titles rea
 
 ### 29. Can the instrument stop safely or buy a combination with zero immediate gain?
 
-**Sometimes.** Start from the title alone. Estimate the value of stopping, asking one question, choosing a second question after seeing the first answer, or following a longer candidate sequence. Update the class distribution and any paired field after each verified rating. Replan until no plan beats stopping or 22 fields have been used. No label or hindsight path enters selection.
+**The reader bought combinations with zero immediate gain. Safe stopping remains unproven.** The [plan](adaptive/PLAN.md) compared aggregate utility at a cost of 0.005 per answer. It specified no acceptable error rate for stopping. Start from the title alone. Estimate the value of stopping, asking one question, choosing a second question after seeing the first answer, or following a longer candidate sequence. Update the class distribution and any paired field after each verified rating. Replan until no plan beats stopping or 22 fields have been used. No label or hindsight path enters selection.
 
-On 430 original titles the one-step rule reached 307 correct with 603 answers, two-step replanning reached 308 with 1,444 and longer search reached 300 with 2,229. At the planned price the one-step rule retained the most utility of these three. Among 200 titles with zero immediate gain for every single field, long search asked on 82 and made two repairs and four harms. Across the whole split it first recovered 63 errors and subsequently lost 17. None of its prefixes reached the correct class on the 14 Q28 mixed-only opportunities. These are known titles and a fitted rating model. The reader remains advisory.
+On 430 original titles the one-step rule reached 307 correct with 603 answers, two-step replanning reached 308 with 1,444 and longer search reached 300 with 2,229. At the planned price the one-step rule retained the most utility of these three. A [recount of the saved votes](adaptive/REPORT.md) found 30 wrong answers among 212 immediate stops on the original split and 53 among 195 in reverse. Among 200 titles with zero immediate gain for every single field, long search asked on 82 and made two repairs and four harms. Across the whole split it first recovered 63 errors and subsequently lost 17. None of its prefixes reached the correct class on the 14 Q28 mixed-only opportunities. These are known titles and a fitted rating model. The reader remains advisory.
 
 [Math](MATH.md#adaptive-stopping) · [Study](adaptive/REPORT.md) · [Offline reader](../../../tools/rbf-field/ADAPTIVE.md) · [Paths](adaptive/review.html)
 
@@ -743,7 +746,7 @@ The [interventions](retention/REPORT.md#what-the-interventions-identify) disting
 
 At S1 add [three frozen descriptions per major group](allocation/anchors.json) as an optional reference bank. At S2 fit on reference families, accounting for related ratings. At S11 keep the paired vote and paid ledger from Q32. At S12 compare reachable classes with challengers that could move closer to a win. A check can earn priority when it closes part of a challenger's log margin. At S13 retain the purchased subset that reproduces the selected group. The class description alone cannot authorize a switch.
 
-**At 705 checks**, the augmented reader reached **323/430** and **282/442**, up from Q32's 306 and 261. The same-input version reached 303 and 272. Against Q29 greedy, the reverse paired interval touched zero, missing the predeclared two-direction criterion. Without partial progress, the augmented reader reached 315 and 265.
+**At 705 checks**, the augmented reader reached **323/430** and **282/442**, up from Q32's 306 and 261. The same-input version reached 303 and 272. The [plan](allocation/PLAN.md) required a strictly positive paired 95% lower bound on both panels. Against Q29 greedy (309 and 265), Q33 gained 3.26 percentage points [0.47, 6.11] and 3.85 [0.00, 7.81]. The reverse bound was zero. The gains over Q32 therefore do not establish promotion over greedy. Without partial progress, the augmented reader reached 315 and 265.
 
 **Hindsight and measured recognition.** On the original split, 342 correct votes were possible with the purchased fields. With all 76 ratings per title, the earlier retrospective result was 421. The reader achieved 323 with all ratings. Its top-ranked group was attainable for every title in the full-information experiment. That leaves the choice of group as a measurable limitation even when no answers are missing.
 
@@ -763,7 +766,7 @@ Keep Q33’s purchases and title vectors fixed. At S2 build profiles from refere
 
 At S2 fit next-answer probabilities on reference families. At S11 use Q34 to redistribute Q33's top-three mass. At S12 ask which currently blocked competitors could win under each possible answer to each unpurchased field. Add expected new attainment and discounted progress to Q33's priority. Buy one rating from the highest priority title, update and repeat. At S13 keep the Q33 vote and selected subset. The target-dependent audit runs after purchases and votes are locked.
 
-**At exactly 705 checks**, the original paid ceiling rose from 342 to 348 and the final vote from 323 to 325. In reverse the ceiling rose from 305 to 310 and the vote from 282 to 287. Both reverse intervals exclude zero. The original attainment interval touches zero and recognition includes zero. Neither two-direction criterion passed.
+**Against Q33 at 705 checks**, the original paid ceiling rose from 342 to 348 and the final vote from 323 to 325. In reverse the ceiling rose from 305 to 310 and the vote from 282 to 287. Both reverse intervals exclude zero. The original attainment interval touches zero and recognition includes zero. Neither two-direction criterion passed. The [Q35 plan](attainment/PLAN.md) tested a different comparator from Q33’s test against Q29 greedy. These results do not rank the two policies against a shared control.
 
 **Where the original 96 cases remain.** Of the gap to 421 uncapped hindsight, 73 are unavailable with these purchases. Fifteen initial votes were harmed and eight attainable repairs were missed. Three of those eight had been selected correctly earlier. On these histories both which evidence to acquire and which previous decision to keep matter.
 
@@ -775,7 +778,7 @@ At S2 simulate reference histories with Q33 refitted outside each query family. 
 
 **Outcome.** Q36 reached 322/430 and 287/442 versus Q35's 325 and 287. It blocked three genuine terminal repairs and rescued none of the nine known lost recoveries. During the sequence it was correct at 9 of 65 harmful Q35 switches and missed 16 of 151 genuine repairs at those steps. These event counts can include repeated changes on one title.
 
-**Boundary.** Choosing perfectly among the groups Q35 ever selected could reach 343 and 308. Searching all paid subsets in hindsight gives 348 and 310. Keep Q35 as the baseline.
+**Boundary.** Choosing perfectly among the groups Q35 ever selected could reach 343 and 308. Searching all paid subsets in hindsight gives 348 and 310. Q35 supplies the fixed purchases for this retention test and Q36b. Q33 remains the comparator for Q35’s purchase test. Neither policy met its own two-direction promotion rule.
 
 [Plan](memory/PLAN.md) · [All nine trajectories](memory/REPORT.md) · [Math](MATH.md#preserving-earlier-votes) · [Scores](memory/results.json) · [Replay](../../../tools/rbf-field/MEMORY.md)
 
@@ -973,7 +976,7 @@ The [paid ledger](survival/paid.json) and [forecasts](survival/predictions.json)
 
 ## Independent validation of Q46 passive wording
 
-**The passive advantage repeated on new vocabulary. The 401/402 rate did not.** With the original “Report —” wording both signed readers recovered **805/816 (98.65%)** verified messages and reversed the same 11. Native active recovered 757 and two-frame active recovered 773. The prespecified one-point uncertainty check was inconclusive.
+**The passive advantage repeated on new vocabulary. The 401/402 rate did not.** With the original “Report —” wording both signed readers recovered **805/816 (98.65%)** verified messages and reversed the same 11. Native active recovered 757 and two-frame active recovered 773. The point estimate was 0.10 percentage points below the 98.75% floor (401/402 minus one percentage point). The lower bound was 97.20%. The interval spanned the floor, so the study could not establish accuracy within tolerance.
 
 [Protocol](passive/PLAN.md) · [Results and errors](passive/REPORT.md) · [Statistics](MATH.md#passive) · [Replay](../../../tools/rbf-field/PASSIVE.md)
 
@@ -1024,7 +1027,7 @@ The original Q46 result remains a post-join observation. The fresh data support 
 
 ## Independent validation of Q47 nearest-key passive readback
 
-**Most shared errors were recoverable on fresh vectors. The original accuracy did not clear the one-point replication criterion.** Nearest recovered 1,124/1,152 eligible passive directions (97.57%, 95% block interval 96.44–98.52%). It repaired 46 of 62 identical mistakes by the native and two-frame readers (74.19%, 60.32–86.57%). It also broke 11 of 1,079 answers both heads got right. The original [Q47](#q47) counts of 569/576 and 13/16 reproduced exactly from the old matrices.
+**Most shared errors were recoverable on fresh vectors. The new accuracy estimate missed the one-point tolerance.** Nearest recovered 1,124/1,152 eligible passive directions (97.57%, 95% block interval 96.44–98.52%). Both the point estimate and its lower bound fell below the 97.78% floor (569/576 minus one percentage point). The point estimate missed by 0.22 percentage points. Nearest repaired 46 of 62 identical mistakes by the native and two-frame readers (74.19%, 60.32–86.57%). It also broke 11 of 1,079 answers both heads got right. The original [Q47](#q47) counts of 569/576 and 13/16 reproduced exactly from the old matrices.
 
 [Protocol](nearest/PROTOCOL.md) · [Report and examples](nearest/REPORT.md) · [Math](MATH.md#nearest) · [Replay](../../../tools/rbf-field/NEAREST.md)
 
@@ -1299,7 +1302,7 @@ Against nearest, Q49 repaired 114 pairs and broke 151. It lost on actor-last act
 
 **Independent prose check.** On 29 annotated cases from 18 [UD English EWT r2.16](https://github.com/UniversalDependencies/UD_English-EWT/tree/r2.16) test documents, nearest got 24, scalar 23 and Q49 10. Their patient-first counts were 5, 3 and 2 out of five. The Q49 document-resampled interval was 12.0%–56.7%. We supplied nominal argument heads and a two-direction bank for regular past forms. This small probe tests orientation given the participants. It cannot validate open extraction or source truth.
 
-**Admission.** The Q48 gate admitted all 3,200 visible calls, but also 82/640 missing-event queries, 104/160 nonassertions and 2,018/3,200 same-name predicate replacements. Only bound positive evidence authorized emission.
+**Admission depends on the panel.** On the relative-clause panel the Q48 gate admitted all 3,200 visible calls, plus 82/640 missing-event queries, 104/160 nonassertions and 2,018/3,200 same-name predicate replacements. On the former/latter transfer panel it rejected at least one call in **580/1,600 pairs** (36.25%). The full model recovered both directions on 243 transfer pairs before gating and 160 after gating. [The pair counts](q49/results.json) do not tell us how many individual calls were rejected. Only bound positive evidence authorized emission.
 
 ### S14–S15 · Verified delivery and readback
 

@@ -24,20 +24,23 @@ $$e^{\kappa x^\top y}=\sum_{\ell\ge0}\frac{\kappa^\ell}{\ell!}(x^\top y)^\ell ,$
 
 so the RBF is a positive mixture of polynomial kernels in the cosine. The median heuristic on references gave $\gamma=0.506$ (S) and $0.576$ (O), so $\kappa\approx1.0$–$1.2$. At that $\kappa$ the series is nearly affine in the cosine over the cosine range the data occupy. Rank statistics are identical for every $\gamma$, because $k_\gamma$ is a monotone function of distance. Measured: the PR #340 family endpoint has $z=12.09$ (cosine) against $12.17$–$12.72$ (RBF at ×¼, ×1 and ×4 of the median $\gamma$) (S). The RBF departs from the cosine only when $\kappa$ is large: ×16 and Paper V's $\kappa=20$ score lower ($z=7.16$ and $5.71$).
 
-**Spectrum (Funk–Hecke).** For the uniform measure on $S^{d-1}$ a zonal kernel acts on degree-$\ell$ harmonics by a scalar $\lambda_\ell$. For the vMF kernel $\lambda_\ell\propto I_{\ell+\nu}(\kappa)$ with $\nu=(d-2)/2$. On $S^2$ this gives $\lambda_\ell/\lambda_0=i_\ell(\kappa)/i_0(\kappa)$ (modified spherical Bessel functions). For large $\kappa$,
+**Spectrum (Funk–Hecke).** For the uniform measure on $S^{d-1}$ a zonal kernel acts on degree-$\ell$ harmonics by a scalar $\lambda_\ell$. For the vMF kernel $\lambda_\ell\propto I_{\ell+\nu}(\kappa)$ with $\nu=(d-2)/2$. On $S^2$ this gives $\lambda_\ell/\lambda_0=i_\ell(\kappa)/i_0(\kappa)$ (modified spherical Bessel functions). For fixed degree $\ell$ and large $\kappa$,
 
 $$\frac{i_\ell(\kappa)}{i_0(\kappa)}\approx e^{-\ell(\ell+1)/(2\kappa)} ,$$
 
-which is the heat-kernel factor $e^{-\ell(\ell+1)t}$ of the papers README (F9) at **$t=1/(2\kappa)=1/(4\gamma)$**. The RBF bandwidth and the README's diffusion time are the same knob. Computed with `scipy.special` (degree $\ell=1,2,3$):
+where the right-hand side is the heat-kernel factor $e^{-\ell(\ell+1)t}$ of the papers README (F9) at $t=1/(2\kappa)=1/(4\gamma)$. This matches the first-order term in $1/\kappa$. The table compares the exact vMF ratios from `scipy.special.spherical_in` with this approximation in order of degree $\ell=1,2,3$.
 
 | $\kappa$ on $S^2$ | $i_\ell/i_0$ | $e^{-\ell(\ell+1)/(2\kappa)}$ |
 |---|---|---|
-| 1 | 0.313, 0.0609, 0.00857 | 0.368, 0.0498, 0.00248 |
+| 0.46722 | 0.15352, 0.014257, 0.00094831 | 0.11762, 0.0016271, 0.0000026474 |
+| 1 | 0.313, 0.0609, 0.00856 | 0.368, 0.0498, 0.00248 |
 | 8 | 0.875, 0.672, 0.455 | 0.883, 0.687, 0.472 |
 | 20 | 0.950, 0.858, 0.736 | 0.951, 0.861, 0.741 |
 | 200 | 0.995, 0.985, 0.970 | 0.995, 0.985, 0.970 |
 
-The identification is good to under 4% for $\kappa\ge8$ through degree 3 and fails at $\kappa\approx1$. It is exact in the sense that matters on the PCA sphere (§3). The vMF de-atomization of `tools/spectral-defocus` ($\kappa\in[2,1000]$) and the heat-time sweep of gap G3 therefore move the same dial. On $S^{1023}$ under the uniform measure the per-harmonic ratio is $\approx(\kappa/2(\nu+1))^\ell$, for example $9.8\times10^{-4}$ at $\kappa=1$ (computed with `mpmath`). The data occupy a small cap, not the whole sphere, so that number describes the kernel, not the corpus.
+At the tabulated concentrations 8, 20 and 200, the heat approximation has less than 4% relative error through degree 3. At the native Schema.org PCA-sphere bandwidth in §3, even the degree-one ratio $i_1/i_0=\coth\kappa-1/\kappa$ differs from $e^{-1/\kappa}$ by about 23% of its exact value. The vMF de-atomization sweep in `tools/spectral-defocus` and the heat-time sweep of gap G3 are comparable only in the large-$\kappa$, low-degree regime.
+
+For small $\kappa$ at fixed degree, the leading term of the vMF ratio is $(\kappa/2)^\ell\Gamma(\nu+1)/\Gamma(\nu+\ell+1)$. On $S^{1023}$ under the uniform measure, the degree-one ratio is $I_{512}(\kappa)/I_{511}(\kappa)\approx\kappa/1024$. At $\kappa=1$ it is $9.8\times10^{-4}$ (computed with `mpmath`). This describes the kernel under uniform sampling. The corpus occupies a small cap.
 
 **Bandwidth policy.** Freeze $\gamma$ on reference pairs with the median heuristic, $\gamma_{\rm med}=1/(2\,\mathrm{median}\lVert x-y\rVert^2)$. Test a fixed grid ×{¼, 1, 4, 16}. Adjust for multiplicity with the maximum standardized statistic over the grid, in the spirit of aggregated MMD tests (Schrab et al., "MMD Aggregated Two-Sample Test", JMLR 2023). Paper V's τ adjustment (multiply τ by the ratio of median reference energies) is the median heuristic applied to a fixed initial τ.
 
@@ -63,7 +66,7 @@ $$k_\gamma(Px,Py)=k_\gamma(x,y)\,\exp\!\big(\gamma\lVert(I-P)(x-y)\rVert^2\big)\
 
 Projection inflates every similarity by exactly the discarded residual. Chart fidelity is measured as the centered alignment between each chart's RBF Gram matrix and the ambient one, at matched multiplier. On PC1–2 it was 0.64, 0.63, 0.51 and 0.41 for ×¼ to ×16 (S), and 0.55, 0.53, 0.41 and 0.34 (O). Projection loses fine-scale structure first. Each chart needs its own frozen $\gamma$: the median $\gamma$ on PC1–2 is 3.95 (S) against 0.51 ambient.
 
-**Sphere.** Normalizing the PC1–3 triple discards the radius, and the RBF on the result is the vMF kernel on $S^2$. This is where the spherical-harmonic and heat-kernel machinery of Papers III and V applies exactly, and the table in §1 is its spectrum. The stereographic placement of the point map (PCA-2, then lift at power $s$) obeys the chord formula of §2 with $w$ replaced by the plane coordinates.
+**Sphere.** Normalizing the PC1–3 triple discards the radius, and the RBF on the result is the vMF kernel on $S^2$. The spherical harmonics diagonalize both the vMF and heat operators under uniform measure, but the two spectra differ. On the [native Schema.org PC1–3 sphere](live-schema-2026-11-30.json), `median_heuristic_gamma` gives $\gamma=0.23361$ at the ×1 setting, hence $\kappa=0.46722$. Use the vMF ratios in §1 here. The heat approximation understates the degree-two ratio by nearly a factor of nine. The stereographic placement of the point map (PCA-2, then lift at power $s$) obeys the chord formula of §2 with $w$ replaced by the plane coordinates.
 
 **Recommendation.** Compute kernels in the ambient space, and use planes and spheres as displays whose fidelity is reported at the working bandwidth. Kernel PCA is the natural RBF replacement for the linear frame. At the median bandwidth on these banks it would nearly reproduce linear PCA (§1), so it is not recommended until it passes its own admission test.
 
@@ -120,7 +123,7 @@ Held-out mean chord residuals: mean direction 0.741, rank-1 PCA geodesic 0.712, 
 | S6 curve | Extrinsic kernel curve on $S^{D-1}$ | Measured live, descriptive |
 | S7 atom | $\Delta_k$ for the additive ledger; MMD for joint corpus moves | Equivalence and non-composition measured live |
 | S8–S10 classes and hierarchy | Characteristic-kernel group test, conditional depth-by-depth resolution, LCA alignment, RBF average-linkage tree as the self-ordered hierarchy | Measured live; resolved depth 3 of 5 |
-| S9 spectra | vMF ↔ heat kernel, $t=1/(2\kappa)$; Hamming kernel = RBF on the cube | Identity and table |
+| S9 spectra | vMF approaches the heat spectrum at $t=1/(2\kappa)$ for fixed degree and large $\kappa$. The Hamming kernel equals the RBF on the cube. | Spherical approximation and exact cube identity |
 
 ## Lens limits and reference-only controls
 

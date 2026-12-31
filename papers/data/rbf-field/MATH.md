@@ -1,5 +1,5 @@
 # SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q65e
-If GitHub fails to render the math, **[open the equation PDF through Q64b](SSM-Tectonic-recheck.pdf)**.\
+If GitHub fails to render the math, **[open the equation PDF through Q65e](SSM-Tectonic-recheck.pdf)**.\
 [Q65e · Grammatical roles and signed corroboration](#q65e) · [Dataflow](DATAFLOW.md#q65e) · [Replay](q65e/README.md)
 
 [Q65d · Changing senders and corroborating claims](#q65d) · [Dataflow](DATAFLOW.md#q65d) · [Replay](q65d/README.md)
@@ -163,6 +163,8 @@ k_\gamma=e^{-\gamma\lVert x-y\rVert^2}
 
 This is a chordal Gaussian, proportional to a von Mises–Fisher density at fixed concentration, and a Gibbs weight. Squared geodesic angle would define a different kernel. Chart-specific bandwidth changes must be identified separately from the change of geometry.
 
+On the unit two-sphere, the chordal kernel has concentration $`\kappa=2\gamma`$. Its normalized degree-one eigenvalue is $`\coth\kappa-1/\kappa`$. The heat factor $`e^{-\ell(\ell+1)/(2\kappa)}`$ approximates the normalized spectrum at fixed degree for large concentration. At the [Schema.org PCA-sphere bandwidth](RBF.md#3-pca-planes-and-pca-spheres-stage-s5), $`\kappa\approx0.46722`$ gives 0.15352 at degree one versus 0.11762 for heat.
+
 **Amounts and multiplicity.** With class prior $`\pi_c`$, query amount <i>a</i><sub><i>q</i></sub> and nonempty classes,
 
 ```math
@@ -220,7 +222,7 @@ Strict monotonicity gives the same optimizing action. The per-item ledger sums. 
 =\frac{1}{n^2}\sum_{ij}k(x_i,x_j)-\frac2n\sum_i k(x_i,p^\star)+1 .
 ```
 
-Changing two items introduces a mixed difference $`k(x_i',x_j')-k(x_i',x_j)-k(x_i,x_j')+k(x_i,x_j)`$. At quarter bandwidth multiplier, adding individual reductions overstated the joint reduction by 51% and 48% on the two banks. [Kernel delta](RBF.md#4-the-atomic-delta-as-an-rbf-measure) · [Lean atom ledger](../lean/CurvedCorpus.lean)
+Changing two items introduces a mixed difference $`k(x_i',x_j')-k(x_i',x_j)-k(x_i,x_j')+k(x_i,x_j)`$. At quarter bandwidth multiplier, adding individual reductions overstated the joint reduction by 51% and 48% on the two banks. [Kernel delta](RBF.md#4-the-atomic-delta-as-an-rbf-measure-stage-s7) · [Lean atom ledger](../lean/CurvedCorpus.lean)
 
 ### Q4. Test the map and fitted curve against labels
 
@@ -248,6 +250,8 @@ S_c(q)=\frac{n_c^{-1}\sum_{r\in R_c}k(q,r)}
 {\sqrt{n_c^{-2}\sum_{r,t\in R_c}k(r,t)}} .
 ```
 
+
+**Root-family placement.** The [flat nearest-reference rule](live-schema-placement-2026-11-30.json) assigns the root label of the closest reference. It recovered 216/254 native and 221/254 lensed, above the centroid’s 205/254. Scoring the whole ancestor path requires more than a correct root.
 This is cosine to a kernel mean for $`k(q,q)=1`$. Normalization corrects for class mean length and can change the winner. With stopping depth supplied, the normalized powered rule recovered 159/254 full paths versus 150 for the native centroid and 80 for raw powered means. Independent depth prediction remains open. [Placement](reciprocal/placement.json) · [Protocol](PLACEMENT-PROTOCOL.md)
 
 ### Q7. Scale and the Einstein gate
@@ -256,7 +260,11 @@ Estimate dimension from $`N(\epsilon)\propto\epsilon^{-D}`$, walk dimension from
 
 ### Q8. Packing and nesting
 
-At $`\epsilon_j=1.4(0.9)^j`$, $`0\le j<16`$, retain the next reference in fixed order when its distance from every center is at least $`\epsilon_j`$. This gives a maximal packing in that order. Fit the slope of $`\log N`$ versus $`\log(1/\epsilon)`$ where $`1<N<|R|`$. Assign each item to its closest center. Nesting is the fraction of occupied finer reference cells whose members all share one coarse cell. Slopes were 2.84 native and 1.32 powered. Better nesting coexisted with this decrease. [Packing ladder](../../../tools/rbf-field/packing.mjs) · [Measurements](live-schema-packing-2026-11-30.json)
+At $`\epsilon_j=1.4(0.9)^j`$, $`0\le j<16`$, keep a reference in fixed order if its distance from every existing center is at least $`\epsilon_j`$. Assign each reference to its closest center. For coarse and fine partitions $`C,F`$, nesting is the fraction of occupied fine cells contained in one coarse cell.
+
+**Compare equal resolutions.** At the same chord $`\epsilon=1.134`$, the two charts have 2 native and 191 lensed centers. Matching chord alone changes the number of opportunities for a cell to split. In a [matched-count diagnostic](packing/RECHECK.md) the lensed chart nested more often in 50 of 185 comparisons, tied in 39 and nested less often in 96. The result depends on resolution.
+
+**The slopes do not establish dimensions.** The [historical fit](../../../tools/rbf-field/packing.mjs) regresses $`\log N`$ on $`\log(1/\epsilon)`$ where $`1<N<404`$. It excludes exact saturation but retains rungs near the ceiling. Seven of 14 native rungs and ten of 16 lensed rungs already have at least 90% of the possible centers. The [recorded ladders](live-schema-packing-2026-11-30.json) give slopes 2.84 and 1.32, with $`R^2`$ of 0.595 and 0.433. Dropping those near-saturated rungs changes the slopes to 7.98 and 6.39. This sensitivity check supplies no stable scaling window.
 
 ### Q9. Keep the pattern, label and source distinct
 
@@ -344,7 +352,7 @@ Exchanging the reference sets negates <i>S</i>. Independently expressing the swa
 
 ### Q17. Turn a score into a review decision
 
-Compute Q6's normalized class score in each chart with $`\gamma=2/\mathrm{median}_{r<t}\lVert r-t\rVert^2`$. The native centroid uses cosine to the normalized class mean. Suggest a family only if both kernel winners and the centroid agree and the nearest native similarity reaches the frozen cutoff. Report coverage $`|\mathcal A|/|F|`$ and selective accuracy $`\sum_{i\in\mathcal A}1[\hat y_i=y_i]/|\mathcal A|`$ separately. Native and powered kernels reached 210 and 207 of 254. The rule suggested 238, including 196 correct and 42 wrong. [Applied review](applied/REPORT.md) · [Route](../../../tools/rbf-field/route.py)
+Compute Q6's normalized class score in each chart with $`\gamma=2/\mathrm{median}_{r<t}\lVert r-t\rVert^2`$. The native centroid uses cosine to the normalized class mean. Suggest a family only if both kernel winners and the centroid agree and the nearest native similarity reaches the frozen cutoff. Report coverage $`|\mathcal A|/|F|`$ and selective accuracy $`\sum_{i\in\mathcal A}1[\hat y_i=y_i]/|\mathcal A|`$ separately. Native and powered kernels reached 210 and 207 of 254. The rule covered 238/254 (93.7%). Its selective accuracy was 196/238 (82.35%), slightly below 210/254 (82.68%) for accepting every native RBF prediction. It withheld 14 correct and two incorrect native predictions. The rule reduced coverage without improving the observed accuracy of suggestions. [Applied review](applied/REPORT.md) · [Route](../../../tools/rbf-field/route.py)
 
 <a id="acquisition"></a>
 ## Acquisition
@@ -452,7 +460,7 @@ Each maximum is a joint probability. Dividing by the answer probability to form 
 
 For a two-check tree <i>T</i> with paths $`\ell`$, $`V(T)=\sum_\ell\max_c p_c\prod_{(j,b)\in\ell}r_{cj}^{b}(1-r_{cj})^{1-b}`$. The per-check value is $`(V(T)-B)/2`$. In the sequential version, buy the largest eligible one-step gain and update only the affected row. This need not maximize the total gain of a multistep policy.
 
-On 350 nested presets and 252 reserve checks, both two-check queues reached 179. Sequential allocation reached 186 and recovered nine of the earlier 17 misses on the separate original replay. Random order among eligible records averaged 185.94 on nested presets. Relative to free reconsideration the sequential rule expected 32.09 net gains but realized 14. This motivates [Q25 calibration](calibration/PLAN.md). [Recovery](recovery/REPORT.md) · [Randomized scheduling](recovery/controls.json)
+On 350 nested presets with 252 reserve checks, both two-check queues scored 179 when unreviewed records kept their original labels. Free reconsideration for everyone changes the starting count from 175 to 172. With that common baseline, the Q24 tree scored $`172+21-10=183`$ and sequential allocation scored $`172+28-14=186`$. The observed difference is three cases. Random order among eligible records averaged 185.94. The sequential rule expected 32.09 net gains and realized 14. The nine recoveries among 17 earlier misses belong to a separate replay. [Recovery](recovery/REPORT.md) · [Randomized scheduling](recovery/controls.json) · [Q25 calibration](calibration/PLAN.md)
 
 ## Calibration
 
@@ -687,7 +695,7 @@ Sum branch maxima, subtract the first price once and compare with stopping. The 
 
 Each candidate gives a feasible model value. The long search compares these with the exact one- and two-step choices, buys one answer and replans. The hard limit of 22 does not imply an exhaustive depth-22 solution. Even an exact solver optimizes a fitted law that can misprice the real answers.
 
-**Measurement.** At $`\lambda=.005`$ the original split gives $`300-.005(2229)=288.855`$ for long search and $`307-.005(603)=303.985`$ for one step. The paired difference is −15.130 correct-equivalent units (95% group bootstrap −27.553 to −2.972). A correct prefix followed by a wrong terminal label is a lost repair only if the original prediction was wrong. Long search lost 17 of 63 such opportunities. Selecting a historical prefix by its true label would leak the answer.
+**Measurement.** At $`\lambda=.005`$ the original split gives $`300-.005(2229)=288.855`$ for long search and $`307-.005(603)=303.985`$ for one step. The paired difference is −15.130 correct-equivalent units (95% group bootstrap −27.553 to −2.972). A correct prefix followed by a wrong terminal label is a lost repair only if the original prediction was wrong. Long search lost 17 of 63 such opportunities. Selecting a historical prefix by its true label would leak the answer. The [planned endpoint](adaptive/PLAN.md) ranks policies by aggregate utility. It gives no bound on the risk of an incorrect stop. Among 200 titles with zero immediate gain, long search queried 82, repaired two and harmed four.
 
 [Plan](adaptive/PLAN.md) · [Findings](adaptive/REPORT.md) · [Scores](adaptive/results.json) · [Policy](../../../tools/rbf-field/adaptive.mjs)
 
@@ -854,7 +862,7 @@ G_j+\frac12\sum_z\max_{t\text{ still short at its update}}
 
 An empty maximum contributes zero. This heuristic can value a question with zero immediate gain. It is not an exact continuation value. Disable the second term for the immediate-only comparison. Break ties by mutual information, ask for one verified rating and replan. Every check counts, including answers subsequently omitted. The same queue gives the 705 and 3,000 checkpoints. The all-fields condition instead charges 76 per title and removes the cap.
 
-**Evidence boundary.** At 705 the original result decomposes as $`421-323=2+77+19`$. The cap excludes two, the purchases leave 77 capped repairs unreachable and the reader misses five available repairs and harms 14 initially correct titles. The 323 is 17 above Q32, or $`17/115=14.78\%`$ of its deficit. [Paired intervals and controls](allocation/REPORT.md) · [Policy](../../../tools/rbf-field/allocate-policy.mjs) · [Offline replay](../../../tools/rbf-field/ALLOCATE.md)
+**Evidence boundary.** At 705 the original result decomposes as $`421-323=2+77+19`$. The cap excludes two, the purchases leave 77 capped repairs unreachable and the reader misses five available repairs and harms 14 initially correct titles. The 323 is 17 above Q32, or $`17/115=14.78\%`$ of its deficit. The [promotion rule](allocation/PLAN.md) required strictly positive paired 95% lower bounds on both panels. Against Q29 greedy, Q33 gained 3.26 percentage points [0.47, 6.11] on the original panel and 3.85 [0.00, 7.81] in reverse. The reverse lower bound was zero, so Q33 missed that rule despite its gains over Q32. [Paired intervals and controls](allocation/REPORT.md) · [Policy](../../../tools/rbf-field/allocate-policy.mjs) · [Offline replay](../../../tools/rbf-field/ALLOCATE.md)
 
 ## Pairwise discrimination
 
@@ -930,7 +938,7 @@ S_j=S_j^{33}+\tfrac14\left(F_j+\tfrac14\sum_c\pi_c\sum_z R_{cjz}P_{cjz}\right).
 
 Only <i>F</i><sub><i>j</i></sub> is evaluated as an event probability. The queue uses <i>S</i><sub><i>j</i></sub> with Q33's mutual-information tie break. An identical cost for every check and a fixed 705-step horizon make a common per-step price irrelevant to the ordering. The final subset still comes from Q33.
 
-**Evidence boundary.** Original paid attainability was $`279+69=348`$ and recognition was $`279+61-15=325`$. In reverse these were $`247+63=310`$ and $`247+55-15=287`$. The original deficit is $`421-325=73+8+15`$. Neither two-direction criterion passed. [Study and controls](attainment/REPORT.md) · [Reader](../../../tools/rbf-field/attain-policy.mjs) · [Replay](../../../tools/rbf-field/ATTAIN.md)
+**Evidence boundary.** Original paid attainability was $`279+69=348`$ and recognition was $`279+61-15=325`$. In reverse these were $`247+63=310`$ and $`247+55-15=287`$. The original deficit is $`421-325=73+8+15`$. [Q35’s plan](attainment/PLAN.md) used Q33 as its comparator. At 705 checks the paired 95% intervals in percentage points for attainable counts were [0.00, 2.88] and [0.23, 2.20] in original and reverse order. For recognition they were [−0.44, 1.44] and [0.23, 2.24]. Only the reverse lower bounds were positive. Neither endpoint met the two-direction rule. Q33’s test against Q29 greedy answers a different question. [Study and controls](attainment/REPORT.md) · [Reader](../../../tools/rbf-field/attain-policy.mjs) · [Replay](../../../tools/rbf-field/ATTAIN.md)
 
 ## Preserving earlier votes
 
@@ -1910,7 +1918,7 @@ Among 60 eligible directions never purchased, passive native recovered 42 and tw
 
 For each reader, resample 24 whole vocabulary blocks with replacement 50,000 times using the same draws for both voices. Recompute each ratio of totals within each draw. The paired gain equals repairs minus harms divided by paid positives. It was $`(56-8)/816`$ for native and $`(41-9)/816`$ for two-frame, with central 95% intervals of $`[3.09,8.98]`$ and $`[0.72,7.41]`$ percentage points.
 
-The validation specified a separate practical criterion. For each reader require a one-sided 97.5% lower bootstrap endpoint at least $`401/402-0.01=0.987512\ldots`$ and at least three blocks with an error. The two lower-tail allocations sum to 5%. Both readers had errors in five blocks and a lower endpoint of 0.971985. **The evidence was insufficient to establish the one-point tolerance.** The upper endpoint was 0.997494, extremely close to the earlier point estimate. Shared templates, rare errors, designed vocabularies and uncertainty in the old estimate limit the comparison.
+The validation specified a separate practical criterion. For each reader require a one-sided 97.5% lower bootstrap endpoint at least $`401/402-0.01=0.987512\ldots`$ and at least three blocks with an error. The two lower-tail allocations sum to 5%. Both readers had errors in five blocks. **The point estimate itself missed the floor.** Each scored 805/816 (98.652%), 0.099 percentage points below the required 98.751%. The lower endpoint was also below it at 97.199%. The upper endpoint was 0.997494, extremely close to the earlier point estimate. Shared templates, rare errors, designed vocabularies and uncertainty in the old estimate limit the comparison.
 
 Changing just the surrounding sentence lowered passive results to 772/816 and 769/816. These [sensitivity results](passive/results.json) were predeclared separately. Report the specific sentence form, purchase rule and denominator with any accuracy claim.
 
@@ -2012,7 +2020,7 @@ Both heads were wrong together 62 times and agreed on the same wrong answer in a
 
 Draw 72 vocabulary blocks with replacement 50,000 times. Recompute ratios of sums for each draw, keeping paired readers, directions and paid repetitions together. The two practical checks use lower 2.5th percentiles. These criteria were chosen before fresh acquisition. They place one point of tolerance on accuracy and test majority recovery separately.
 
-- **Accuracy.** The estimate was 97.57% [96.44%, 98.52%]. Its lower endpoint fell short of $`569/576-0.01=97.7847\%`$. The study did not establish accuracy within that tolerance.
+- **Accuracy.** Nearest recovered 1,124/1,152 (97.569%, 95% block interval 96.44–98.52%). The point estimate was 0.215 percentage points below the floor of $`569/576-0.01=97.7847\%`$. The lower endpoint also missed the floor.
 - **Shared recovery.** The estimate was 74.19% [60.32%, 86.57%]. The lower endpoint exceeded 50%, with shared errors in 38 blocks against a minimum of ten. All draws had a defined denominator. Leaving out one block at a time gave 72.41–77.97%. The original 13/16 lies inside the fresh interval. The evidence supports recovery of a majority without establishing the exact historical fraction.
 
 The original point estimate also has sampling error. A separate exploratory resampling of the 36 historical and 72 fresh blocks independently gave fresh-minus-original changes of −1.22 points [−2.69, +0.35] for accuracy and −7.06 [−29.06, +16.67] for recovery. The frequency of shared errors rose by 2.60 points [+0.52, +4.69]. The fixed-target accuracy check failed, while the two-panel contrast remained inconclusive.
@@ -2200,6 +2208,8 @@ The separate Q49 reader holds the nearest unordered event fixed. It uses a four-
 | Omit log-size loss | 486 | 172 |
 | Omit bias correction | 426 | 122 |
 | Full model | 462 | 243 |
+
+The full-model row counts pairs before applying the Q48 admission rule. The [gated results](q49/results.json) count a rejection when **either** of the two calls is refused. On the relative panel there were no rejected pairs. On former/latter transfer 580/1,600 pairs had at least one rejection and 160/1,600 were complete and correct after gating. The rejected-pair count does not identify the number of rejected calls.
 
 The axis-only score tied on all 1,600 primary pairs. Unit cosine and unnormalized projection gave the same uncorrected decisions because the scale factor was positive. Removing size loss improved the primary count but hurt transfer. There is no consistent gain attributable to any of the three losses over the simpler readers. The locked single role and grammar shuffles yielded 474 and 450 primary pairs. The latter shuffled fit-row probabilities globally. The [supplemental nulls](q49/null.json) instead permuted grammar labels within historical blocks or exchanged roles for whole events and repeated the two-rank selection on development only. Across 12 seeds per control, complete calibration pairs ranged from 0–74 for role shuffling and 52–73 for grammar shuffling out of 360. Rank eight won 4 and 6 times respectively. Zero scores include degenerate fits with no positive margin. These small descriptive checks supply no significance claim.
 

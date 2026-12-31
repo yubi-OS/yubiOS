@@ -1,10 +1,12 @@
 # rbf-field
 
-[Semantic reconstruction revision](RECONSTRUCTION.md) covers the corrected graders, ordered training, Q39E comparison and evidence-only reader. The numbered series remains paused.
+The Small Semantic Model (SSM) studies now run through **Q65e**. Follow the [data flow](../../papers/data/rbf-field/DATAFLOW.md), [mathematics](../../papers/data/rbf-field/MATH.md) and [question index](../../papers/data/rbf-field/QUESTION-AUDIT.md). The [Q65e replay](../../papers/data/rbf-field/q65e/README.md) checks the published arithmetic and fingerprints. Regenerating individual predictions requires the private inputs.
+
+[Semantic reconstruction revision](RECONSTRUCTION.md) covers the corrected graders, ordered training, Q39E comparison and evidence-only reader.
 
 > **Restore replay assets first.** Run `python tools/rbf-field/replay_assets.py` from the repository root. The [pinned source archive](https://github.com/yubi-OS/yubiOS/archive/98f89db24033bd080a71f2363d91fb7e80ced871.tar.gz) holds the historical weights, vectors and compressed banks. Each restored file must match ASSETS.sha256. Historical file links and offline commands assume a hydrated checkout. Use `--only repair/vectors.f32` for the title bank, or `--pack /tmp/rbf-assets.tar.gz` then `--archive /tmp/rbf-assets.tar.gz` to transfer a verified copy. This migration reduces the current tree. Earlier commits remain intact.
 
-## Through Q44
+## Earlier studies through Q44
 
 [Integrated revision](../../papers/data/rbf-field/integration/REPORT.md) · [Reproduction guide](INTEGRATION.md) · [Question audit](../../papers/data/rbf-field/QUESTION-AUDIT.md)
 
@@ -17,7 +19,9 @@
 | Q40 | [Render verified clauses](../../papers/data/rbf-field/grounded/REPORT.md) | [GROUNDED.md](GROUNDED.md) |
 | Q39 | [Compare persistent and block decoders](../../papers/data/rbf-field/conditioning/REPORT.md) | [CONDITION.md](CONDITION.md) |
 
-Q33 remains the last two-direction gate winner (323/430 and 282/442). Q35 scored 325/430 and 287/442 at 705 checks, clearing only the reverse bound. Its 348 attainable original cases are a hindsight count. Q36, Q36b and Q42 reused its purchase schedule.
+At 705 checks per panel, [Q33](../../papers/data/rbf-field/allocation/REPORT.md) scored 323/430 and 282/442. Its reverse 95% interval against Q29 greedy started at zero, missing the [requirement for a positive lower bound in both directions](../../papers/data/rbf-field/allocation/PLAN.md).
+
+[Q35](../../papers/data/rbf-field/attainment/REPORT.md) compared its purchases with Q33’s. It scored 325/430 and 287/442. Its two comparisons, attainability and recognition, cleared their lower bounds only in reverse. The 348 attainable original cases count what a scorer could recover in hindsight. Q36 and Q36b held Q35’s purchases fixed. Q42 compared its own purchases with Q35’s.
 
 **Q38** · [Replay rating geometry](ALPHABET.md) · [Study](../../papers/data/rbf-field/alphabet/REPORT.md)
 
@@ -63,7 +67,7 @@ The original live runs acquire embeddings from Cloudflare Workers AI. Q13 also s
 
 ## Current research replay
 
-Run the [offline Q7 oracle](../../papers/data/rbf-field/reciprocal/LOCAL-ORACLE.md) and [full PR replay](../../papers/data/rbf-field/reciprocal/REPORT.md) from the archived bank. Live inference is limited to Cloudflare embeddings and Clef/Clairic. Earlier acquisition and hosted-writer drivers document the historical experiments.
+Run the [offline Q7 oracle](../../papers/data/rbf-field/reciprocal/LOCAL-ORACLE.md) and [Q15 reciprocal replay](../../papers/data/rbf-field/reciprocal/REPORT.md) from the archived bank. Live inference is limited to Cloudflare embeddings and Clef/Clairic. Earlier acquisition and hosted-writer drivers document the historical experiments.
 
 ## Historical acquisition commands
 
@@ -101,4 +105,4 @@ Question 9 adds the `readout` mode to both runners. It emits the native and powe
 
 Question 10 adds a trained [prefix decoder and outline generator](../../papers/data/rbf-field/DECODER.md). Single-input inference accepts a JSON array of 1,024 embedding coordinates or 64 calibrated kernel readings. Evaluation re-embeds generated strings and compares them with the matching and cyclically reassigned sources.
 
-[Q15 reciprocal live acquisition, offline decoder replay and curve checks](../../papers/data/rbf-field/reciprocal/REPORT.md) · [Answers and evidence for all 45 units through Q44, including Q36b](../../papers/data/rbf-field/QUESTION-AUDIT.md)
+[Q15 reciprocal live acquisition, offline decoder replay and curve checks](../../papers/data/rbf-field/reciprocal/REPORT.md) · [Answers and evidence through Q65e](../../papers/data/rbf-field/QUESTION-AUDIT.md)
