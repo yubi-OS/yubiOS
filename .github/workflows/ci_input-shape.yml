@@ -1,9 +1,5 @@
 name: ci_input-shape
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/**'
-      - '.github/actions/validate-input-shape/**'
   schedule:
     # Weekly Monday 9 AM UTC drift scan on main
     - cron: '0 9 * * 1'

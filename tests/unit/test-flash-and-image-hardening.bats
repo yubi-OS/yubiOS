@@ -522,6 +522,56 @@ print("OK", crons)
   [[ "$output" == OK* ]]
 }
 
+@test "fetch-dhi refresh stages live image pins and preserves captured workflow text" {
+  script="$(resolve scripts/refresh-dhi-pins.py)"
+  W="$(resolve .github/workflows/fetch-dhi-manifest.yml)"
+  [ -f "$W" ] || skip "repo checkout not available"
+  command -v git >/dev/null || skip "git not installed"
+  grep -qF 'python3 scripts/refresh-dhi-pins.py "$index_digest" "$amd64_digest" "$arm64_digest"' "$W"
+  run ! grep -qF 'git add -A' "$W"
+
+  cd "$BATS_TEST_TMPDIR"
+  git init -q
+  mkdir -p .github/workflows tools/point-map/data refs scripts
+  old="sha256:$(printf '%064d' 1)"
+  amd="sha256:$(printf '%064d' 2)"
+  arm="sha256:$(printf '%064d' 3)"
+  new="sha256:$(printf '%064d' 4)"
+  printf '| `dhi.io/debian-base` (INDEX) | `%s` |\n| child `linux/amd64` | `%s` |\n| child `linux/arm64` | `%s` |\n' \
+    "$old" "$amd" "$arm" > PINNED.md
+  echo "historical $old" >> PINNED.md
+  echo "image: docker://dhi.io/debian-base@$old" > .github/workflows/test.yml
+  echo "# other.io/debian-base@$old and ${old#sha256:}" >> .github/workflows/test.yml
+  echo "FROM dhi.io/debian-base@$old" > yubiOS-bake.hcl
+  echo "DHI_IMAGE=dhi.io/debian-base@$old" > scripts/build-local-images.sh
+  cp .github/workflows/test.yml refs/record.md
+  printf '{"texts":["image: docker://dhi.io/debian-base@%s"]}' "$old" > tools/point-map/data/labels.json
+  ln -s refs/record.md Containerfile.link
+  git add .
+  baseline="$(git write-tree)"
+  cp .github/workflows/test.yml .github/workflows/untracked.yml
+
+  run python3 "$script" "$new" "$amd" invalid
+  [ "$status" -ne 0 ]
+  git diff --quiet "$baseline"
+  python3 "$script" "$new" "$arm" "$amd"
+  git diff --quiet "$baseline" -- tools refs
+  cmp refs/record.md .github/workflows/untracked.yml
+  git diff --quiet
+  [ "$(git diff --cached --name-only "$baseline" | wc -l)" -eq 4 ]
+  grep -qF "historical $old" PINNED.md
+  grep -F "dhi.io/debian-base" PINNED.md | grep -qF "$new"
+  grep -F 'child `linux/amd64`' PINNED.md | grep -qF "$arm"
+  grep -F 'child `linux/arm64`' PINNED.md | grep -qF "$amd"
+  grep -qF "# other.io/debian-base@$old and ${old#sha256:}" .github/workflows/test.yml
+  for path in .github/workflows/test.yml yubiOS-bake.hcl scripts/build-local-images.sh; do
+    grep -qF "dhi.io/debian-base@$new" "$path"
+  done
+  run python3 "$script" "$new" "$arm" "$amd"
+  [ "$status" -eq 0 ]
+  [ -z "$output" ]
+}
+
 @test "fetch-fedora-bootc mirrors with skopeo --all --preserve-digests and verifies anonymously" {
   need_yaml
   W="$(resolve .github/workflows/fetch-fedora-bootc-manifest.yml)"

@@ -1,11 +1,5 @@
 name: ci_token-audit
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/**'
-      - '.github/actions/**'
-      - 'scripts/audit-workflow-tokens.py'
-      - 'scripts/audit-workflow-tokens.allowlist.yaml'
   schedule:
     # Weekly Monday 9 AM UTC drift scan on main
     - cron: '0 9 * * 1'

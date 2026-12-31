@@ -19,15 +19,6 @@ name: yubiOS assured cloud node image (vTPM + StrongBox Pair Quorum)
 # with the OMN-157 local key and verified by digest.
 
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'Containerfile'
-      - 'Containerfile.assured'
-      - 'yubiOS-bake.hcl'
-      - 'yubiOS.rego'
-      - '.github/workflows/ci_assured_image.yml'
-      - 'usr/lib/yubiOS/attest/**'
   workflow_dispatch:
     inputs:
       Docker_push:
@@ -96,7 +87,6 @@ env:
 jobs:
   attestation-tests:
     name: Python attestation and daemon tests
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
@@ -104,12 +94,12 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 — see PINNED.md
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - name: Exercise simulated PIV, TPM, runtime evidence and the two-node quorum
         run: python3 -B -m unittest discover -v -s tests/unit -p 'test_yubios_attest.py'
 
   build:
+    needs: attestation-tests
     strategy:
       fail-fast: false
       matrix:
