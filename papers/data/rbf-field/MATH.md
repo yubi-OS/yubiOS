@@ -1,5 +1,7 @@
-# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q66
+# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q66b
 If GitHub fails to render the math, **[open the equation PDF through Q65e](SSM-Tectonic-recheck.pdf)**.\
+[Q66b results · Quantity and event binding](#q66b) · [Data flow](DATAFLOW.md#q66b) · [Replay](q66b/README.md) · [Cosine differences](q66b/README.md#score-differences)
+
 [Q66b plan · Quantity, time and event binding](#q66b-plan) · [Data flow](DATAFLOW.md#q66b-plan) · [Development probes](q66b/PLAN.md)
 
 [Q66 · Time, predicates and independent correspondence](#q66) · [Data flow](DATAFLOW.md#q66) · [Replay](q66/README.md)
@@ -6939,3 +6941,87 @@ L_K&=\sum_d [m_d(F\setminus K)-m_d(F)]\ge 0.
 An exact matching is still available after projection. Individual differences can overlap and can miss multi-field failures. With gold days A and B, predicting A twice gives one exact match, two after dropping time, one omission and one extra. Checking whether each prediction exists somewhere in the gold set would miss this duplicate. Report extras in nonempty documents and measure coverage explicitly. A deferred empty document earns no exact credit.
 
 For the proposed six endpoints and two frozen comparators, test every paired lower percentile at $`0.05/12`$ using whole clusters. This is an approximate simultaneous bootstrap rule. Separately, zero observed failures over $`n`$ independent, identically distributed clusters give a one-sided 95% binomial upper bound $`1-0.05^{1/n}`$ on the probability of at least one failure in a cluster. Do not substitute the number of transformed sentences for $`n`$.
+
+<a id="q66b"></a>
+
+## Q66b · Learning which number belongs to the transfer
+
+[Data flow](DATAFLOW.md#q66b) · [Design](q66b/TRIAL.md) · [Weights](q66b/quantity.npz) · [Score differences](q66b/README.md#score-differences) · [Proposal](#q66b-plan)
+
+### Quantity and calendar day
+
+Let $`x_i`$ be a unit CLS observation. Center the rows of $`X`$ and the one-hot responses $`Y_r`$ on their respective training means. Use ten columns for quantity and 28 for day of month. Two counts cross two days and two voices per training block. For quantity, $`D_r`$ contains 768 differences between day edits at fixed count and voice. For day, swap the roles of count and day. Fit each head separately on all 1,536 observations.
+
+```math
+L_r(W)=\lVert XW-Y_r\rVert_F^2
++ \lambda\lVert W\rVert_F^2
++ \gamma\lVert D_r W\rVert_F^2 .
+```
+
+```math
+\widehat W_r=(X^\top X+\lambda I+\gamma D_r^\top D_r)^{-1}X^\top Y_r,
+\qquad
+\widehat y_r(x)=\bar y_r+(x-\bar x)^\top \widehat W_r .
+```
+
+The [implementation](../../../tools/rbf-field/q66b_quantity.py) solves the normal equations with $`\lambda=0.02`$. Use $`\gamma=1`$ for the frozen reader and zero for ordinary ridge. Paired changes enter only the training penalty. At inference, choose the highest score from one observation, resolving ties toward the smaller number. The scores are uncalibrated. Neither head infers a year, month, event identity or the presence of a date.
+
+| Correct field | Original | Ordinary ridge | Paired penalty |
+| --- | ---: | ---: | ---: |
+| Count, same day number | 1,023 | 1,023 | 1,011 |
+| Count, different legal number | 816 | 1,005 | 1,004 |
+| Count, outside range | 987 | 1,000 | 992 |
+| All counts | 2,826 | 3,028 | 3,007 |
+| Day of month | unavailable | 532 | 506 |
+
+Each regime contains 1,024 reports. The extra invariance term lost 21 quantities and 26 days against ordinary ridge. The original and new heads have different training sets and objectives. Only the comparison with ordinary ridge isolates the penalty. Only 490 observations had both a correct penalized quantity and a correct day number. Ordinary ridge was scored at the field level only. The full comparison uses the frozen penalized head.
+
+### Generation versus selection
+
+Let $`w_i`$ be the original Q65e winner. The equal-budget experiment regenerates all 29 surfaces with the predicted count while preserving the other fields, order and styles. Q65e scores the new menu. The set of proposed quantities is still a singleton. Replacing it can introduce a new miss. This differs from adding a second quantity to a pruned menu.
+
+For the separate paid comparison, $`a_i`$ repeats the winner's wording with the old head's runner-up $`c_2`$ in place of $`c_1`$. With $`e(t)`$ the unit feedback embedding, the two differences are
+
+```math
+g_i=x_i^\top(e(a_i)-e(w_i)),
+\qquad
+h_i=\widehat y_{c_2}(x_i)-\widehat y_{c_1}(x_i).
+```
+
+A positive cosine difference selects the alternative. The learned arm compares its ranks, with the smaller quantity winning an exact learned tie. The [ordered differences](q66b/cosine.json) use the original winner as the common origin. The [passive receiver](q66b/returned.json) subtracts the second sender reference similarity from the first in sorted name order. Carrying fields alongside a decoded sender cannot establish recovery of those fields.
+
+With 64 paired dyads, Q66b's second-decode difference from Q65e was +3.61 percentage points with lower bound +1.30. Against Q66 switch the difference was +3.58 with lower bound +1.27. Against Q65e, 124 repairs and 13 losses were distributed over 19 improving and 3 declining dyads by net effect. These are six-field comparisons on familiar templates. [Results](q66b/vector-results.json) include all arms and failures.
+
+The [preservation audit](q66b/preservation.json) bounds count replacement on old menus without buying new keys. Let $`S`$ be the number with a reachable target, $`D`$ the number losing that target, $`A`$ the number gaining it and $`y`$ the old exact total. With the same choices on unchanged menus and $`L`$ exact losses,
+
+```math
+\max(0,y-S+D)\le L\le\min(y,D),
+\qquad
+y-L\le y'\le y-L+A .
+```
+
+Here $`A=0`$. Stored primary choices identify $`L`$ directly. The undated comparison uses the interval where individual outcomes are unavailable.
+
+### Temporal attachment and source evidence
+
+The [source reader](../../../tools/rbf-field/q66b_reader.py) fits 14 marked contrasts. Each row of $`Z`$ contains an intercept, a left-hand item or warrant cue, a following warrant complement, initial position and the preposition “on”. Use $`t_i\in\{-1,1\}`$ for non-event and event clocks respectively.
+
+```math
+\widehat\beta=(Z^\top Z+0.1I)^{-1}Z^\top t,
+\qquad
+s(z)=z^\top\widehat\beta .
+```
+
+Retain a positive score as an event clock candidate and check for an interval before assigning a day. Keep a missing cue distinct from a cue with an unresolved anchor. Explicit grammar binds predicate, roles and polarity. A full learned joint assignment remains open.
+
+On resolved records the joint endpoint compares multisets of (quantity, day) pairs. A correct pair can still attach to the wrong verb. Whole-report exactness compares the entire multiset including sender, recipient, verb, polarity and item. Deferrals and conflicts earn no empty credit. Within a group, resample whole dyads together, recompute the paired difference on pooled counts, and take the lower percentile at $`0.05/12`$ over 20,000 draws. The [controlled results](q66b/panel-results.json) give these lower bounds in percentage points.
+
+| Endpoint | Against Q65e | Against Q66 revision |
+| --- | ---: | ---: |
+| Count and day together | +85.03 | +24.36 |
+| Expanded verbs, complete reports | +83.04 | +42.14 |
+| New names, complete reports | +86.01 | +20.93 |
+
+These intervals condition on the measured template families. All 128 dyads had zero extra controlled assertions. If the dyads were independent Bernoulli trials with common risk, a one-sided 95% upper limit for at least one such error in a dyad would be $`1-0.05^{1/128}\approx 2.31\%`$. Reused names and patterns limit that interpretation.
+
+For correspondence, pool the matched counts within each collection as $`F_1=2M/(|G|+|P|)`$, matching each occurrence at most once. Both denominators are positive and both strict scores are zero for all readers. Four presidents and one letter writer cannot support the proposed author-level confirmation. [Blind passes and adjudication](q66b/adjudication.md) document the model labels. The [clock follow-up](q66b/clock-holdout-results.json) stays separate from these scores.

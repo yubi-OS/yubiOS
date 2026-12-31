@@ -2,7 +2,7 @@
 
 [Data flow](../DATAFLOW.md#q66b-plan) · [Equations](../MATH.md#q66b-plan) · [Prior trial](../DATAFLOW.md#q66) · [Development probe](PROBE.md)
 
-**Status.** Research plan with working diagnostics on exposed Q66 material. No Q66b reader has been trained or independently evaluated. [Q65e](../DATAFLOW.md#q65e-default) remains the operational baseline. The [Q66 revision](../../../../tools/rbf-field/q66_revision.py) is a separate source comparator. Keep all earlier decisions and fingerprints frozen.
+**Archived proposal.** See the [engineering trial](TRIAL.md) and [measured results](README.md) for what ran and what remains untested. [Q65e](../DATAFLOW.md#q65e-default) remains the operational baseline. The [Q66 revision](../../../../tools/rbf-field/q66_revision.py) is a separate source comparator. Keep all earlier decisions and fingerprints frozen.
 
 **Question.** Can SSM recover a previously unreachable fact by linking each number, participant, predicate and assertion to the right occurrence, then preserve those links through delivery at a declared cost?
 
@@ -74,7 +74,7 @@ python -B -m pytest -q "$t"/test_q66b*.py
 python -B "$t/q66b_count.py" "$b" --check
 ```
 
-For numerical replay, set `e` to the [Q65e primary kit](../q65e/README.md#reassemble-and-verify-the-inputs), `weights` to the [standard kit](../weights/README.md), `original` to the unpacked [Q66 inputs](../q66/README.md#numerical-replay), and `archive` to the private `ssm-q66b-probe-inputs.zip`. Keep vectors and per-observation cosine differences in private scratch space. Each matrix follows its JSON array in little-endian float32 order.
+For numerical replay, set `e` to the [Q65e primary kit](../q65e/README.md#reassemble-and-verify-the-inputs), `weights` to the [standard kit](../weights/README.md), `original` to the unpacked [Q66 inputs](../q66/README.md#numerical-replay), and `archive` to the private `ssm-q66b-probe-inputs.zip`. Keep vectors in private scratch space. Save ordered cosine differences to the PR along with their row mapping and sign convention. Each matrix follows its JSON array in little-endian float32 order.
 
 ```bash
 work=$(mktemp -d)

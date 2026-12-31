@@ -2,6 +2,8 @@
 
 **Current SSM default** · [Q65e inference and compatibility](#q65e-default) · [Install and verify the SSM model weights](weights/README.md) · [Equation PDF through Q65e](SSM-Tectonic-recheck.pdf)
 
+[Q66b results · Quantity and event binding](#q66b) · [Math](MATH.md#q66b) · [Replay](q66b/README.md) · [Cosine differences](q66b/README.md#score-differences)
+
 [Q66b plan · Quantity, time and event binding](#q66b-plan) · [Math](MATH.md#q66b-plan) · [Development probes](q66b/PLAN.md)
 
 [Q66 · Time, predicates and independent correspondence](#q66) · [Math](MATH.md#q66) · [Replay](q66/README.md)
@@ -4824,3 +4826,73 @@ The [opt-in grammar check](../../../tools/rbf-field/q66b_scope.py) withholds who
 | Reviewer decision | Expose source evidence, alternative groupings, confidence and reason for deferral. | Keep missing evidence, denial, conflict and deliberate abstention distinct. |
 
 **Next independent test.** Use new predicate families, participants and authors. Include receipt dates that differ from item dates, reported speech, genuine denials and mixed records. Two model annotation passes on the old correspondence cannot establish generalization. The [proposed criteria](q66b/PLAN.md#proposed-confirmation-protocol) require separate source and vector comparisons, cost controls, preserved Q65e checks and independent confirmation before a default change.
+
+<a id="q66b"></a>
+
+## Q66b · Which quantity and date belong to this event?
+
+[Mathematics](MATH.md#q66b) · [Trial and replay](q66b/README.md) · [Ordered cosine differences](q66b/README.md#score-differences) · [Original plan](#q66b-plan)
+
+**Decision.** Keep Q65e as the default. Q66b improves quantity recovery in a dated transfer and attaches more complete facts to controlled source reports. Applying the same quantity rule indiscriminately damages earlier reports. All three source readers failed the correspondence pilot.
+
+### S0–S11 · Inputs, geometry and representations
+
+The [vector generator](../../../tools/rbf-field/q66b_vectors.py) keeps 192 training scenarios separate from 64 test dyads. Each test dyad contributes 48 reports crossing direction, polarity, quantity, voice and three calendar regimes. They share templates. The vector comparison tests familiar names and verbs. A separate challenge changes the vocabulary. Each inference sees one Cloudflare BGE-M3 CLS vector, with no report text, reverse observation, reference date or evaluation label.
+
+[Transport measurements](q66b/stages.json) cover all 3,072 reports. Every lossless packet returned the original text and 1,024 float32 values exactly. The compact path restored every text with maximum coordinate error below 0.000004. The side experiment builds a 16-reference chart from the proposed participant pair and measures lexical overlap, CLS, frame, prefix, lens, plane, curve, edits, null, Walsh, class, signed field and sign removal. These [stage margins](q66b/margins.json) do not select an answer.
+
+All 64 proposed dyads were present throughout. The prefix gave the correct sender sign on 1,728 reports, the Möbius lens on 1,715, the signed field on 1,687 and the unsigned field on 1,533. The lens reduced mean effective key count at matched precision from 10.74 to 8.15. Greater concentration did not improve this directional test.
+
+### S12–S15 · Recognition and delivery from a bare vector
+
+The original generator puts one quantity on every offer. On 1,024 reports with a different plausible day number, that quantity was correct **816** times. The [dated reader](../../../tools/rbf-field/q66b_quantity.py) raised this to **1,004** before selection. Where day and quantity agreed, it fell from 1,023 to 1,011. Ordinary ridge beat the paired penalty overall by 21 counts. We retained the frozen penalized reader for delivery.
+
+[Results on 3,072 reports](q66b/vector-results.json). Offered means that at least one available candidate expresses all six correct fields. The two paid tests can add one alternative to the chosen fact.
+
+| Reader and offer budget | Offered | Direct | Passive readback | Second decode |
+| --- | ---: | ---: | ---: | ---: |
+| Q56, 9 | 2,401 | 1,704 | 1,698 | 1,704 |
+| Q65e, 9 | 2,401 | 2,044 | 2,038 | 2,044 |
+| Q56, 29 | 2,826 | 1,677 | 1,671 | 1,677 |
+| Q65e, 29 | 2,826 | 2,173 | 2,163 | 2,173 |
+| Q66 switch, 29 | 2,826 | 2,174 | 2,164 | 2,174 |
+| Q66 predicate, 29 | 2,826 | 2,174 | 2,164 | 2,174 |
+| Q66b dated, 29 | 3,007 | 2,284 | 2,274 | 2,284 |
+| Paid cosine, 30 | 2,926 | 2,173 | 2,165 | 2,173 |
+| Paid learned, 30 | 2,926 | 2,267 | 2,257 | 2,267 |
+
+Q66b repaired 124 direct Q65e errors and introduced 13. Mistaking the different day for the quantity fell from 178 cases to one. In this regime complete six-field facts rose from 648 to 760 of 1,024. Across all reports the two readers made 250 different count choices, two different sender choices and two different verb choices. Both recovered the sender in 2,667 reports and verb in 2,671. The gain is specific to quantity binding. The paid cosine comparison repaired and broke 48 each. All 3,072 selected Q66b frames survived full re-embedding unchanged, including 788 mistakes. The two wide generators each scored 29 candidates per report, but required 8,870 distinct old versus 7,883 distinct dated captions. The [cost record](q66b/cost.json) counts 1,537 selected captions across all arms and 12,596 distinct passive and second-decode strings before cache reuse.
+
+The direct endpoint requires both participants, verb, polarity, quantity and item. Passive readback decodes only the sender and carries the remaining fields. The second decode receives the selected caption's embedding, generates another menu and selects again. The dated arm uses Q65e for this undated return. All 3,072 calendar-qualified vector claims fail because no generated caption carries the date. A high score on six fields cannot certify a claim about a particular day.
+
+[Preservation check](q66b/preservation.json). On 1,632 earlier reports, replacing every count reduced correct quantities from 1,627 to 1,241. Applying it after removing dates yielded 1,211. On the original 512 clean reports the nine-offer score fell from 490 to 461 and the 29-offer score from 497 to 467. These losses follow from the saved choices and candidate support. Unchanged counts keep identical menus, and no new complete target became eligible. This diagnostic did not rerun all 16 preservation bounds.
+
+### Source route · Evidence, review and literal delivery
+
+The [source reader](../../../tools/rbf-field/q66b_reader.py) links timestamp cues to the event, document or warrant. Explicit grammatical constraints bind names, verb, polarity, speaker and objects. Source offsets and clock decisions remain available for review. Conflict and deferral stay distinct from an empty report. No model output verifies itself.
+
+The [controlled panel](q66b/panel.json) contains 3,584 reports in 128 dyads, with 3,328 distinct strings. The [paired recount](q66b/panel-results.json) checks whole reports after literal reparse. Subgroups overlap.
+
+| Endpoint | Denominator | Q65e | Q66 revision | Q66b |
+| --- | ---: | ---: | ---: | ---: |
+| Complete nonempty reports | 2,688 | 32 | 1,515 | 2,352 |
+| Joint counts and days | 2,432 | 0 | 1,335 | 2,096 |
+| Expanded verb group | 1,344 | 0 | 424 | 1,136 |
+| New name group | 1,344 | 0 | 763 | 1,176 |
+| Unsupported assertions on empty reports | 896 | 32 | 104 | 0 |
+
+Q65e has no day field. Ignoring time brings its nonempty score to 544. Q66b matched 2,736 of 3,200 events with no extra assertions, time overextensions or polarity reversals observed. The 464 misses comprise 256 events sharing a trigger across two objects, 128 alias cases and 80 nominal events. Of the 896 empty targets, 736 were deferred, 128 held as conflicts and 32 explicitly returned empty. Counting all abstentions as correct would conceal that distinction.
+
+On all 3,584 documents, strict exactness rose from 2,219 to 2,384 against the revision. Within the 1,792 safety documents it **fell from 1,188 to 760**. The revision scored 704 explicit empty answers against Q66b’s 32. Withholding an unsupported claim is safer than asserting it, but the reader still needs to distinguish positive evidence of absence from unresolved evidence. On literal uses of “show”, exact reports rose from 371 to 456 of 504.
+
+All eight verbs in the expanded group already occurred in the new lexicon. In a separate [open vocabulary check](q66b/panel-open.json), Q66b returned 32/32 familiar and 32/32 renamed reports but deferred on all 64 reports containing one of eight genuinely unsupported verbs.
+
+On the [same 128 inputs from bare vectors](q66b/open-bare.json), Q66b recovered 30 of 32 familiar facts versus 19 for Q65e. Neither offered the correct answer on any of the 96 unfamiliar inputs. Both produced a wrong choice on 81 and no event on 15. The vector path needs an explicit unknown option and a way to propose names and predicates beyond its inventory.
+
+### Correspondence and the reviewer decision
+
+[Two blind model annotations](q66b/adjudication.md) agreed on asserted events in 39/40 documents before adjudication. This purposive sample contains four presidential authors and one personal letter writer. It has neither the author diversity nor the independent human annotations required for confirmation. [All readers](q66b/prose-results.json) missed all 22 presidential and 11 Clemens facts on strict matching. Q66b emitted one event. It assigned the writing date to a receipt described as happening yesterday.
+
+A [separate diagnostic](q66b/clock-fix.json) lets an explicit trailing day qualify a coordinated receipt. It repaired the exposed example and left other assertions unchanged across 4,156 records. On [48 new blind reports](q66b/clock-holdout-results.json) it changed no decisions. Strict matching gave zero of 40 facts because the 24 emitted items retained plural forms while the labels used singular heads. Normalizing number after scoring gives 24 matched facts and leaves 16 misses. On 24 additional targeted reports, exact facts rose from 7 to 18 of 33, and assertions on ambiguous rows fell from four to zero. Fifteen second objects were still missing. Keep this correction separate from the frozen result.
+
+[Packet replay](q66b/source-transport.json) recovered all 152 sampled reports with their metadata and decision traces. All 86 captions survived literal reparse. Only one caption came from correspondence, and its date error survived too. The strongest remaining test is to carry multiple objects and their own clocks across a shared predicate, preserve the original text alongside normalized object labels, and learn when to retain the old quantity on a single observation. A new author-disjoint, human-adjudicated replication and the full preservation checks are still required.
