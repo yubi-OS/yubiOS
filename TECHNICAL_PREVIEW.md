@@ -324,26 +324,18 @@ sudo yubiOS-verify-backup     # inspect each field, including skipped or unavail
 
 Check backup-only login and UKI signing separately. `BACKUP_READY` reports recorded state.
 
-Upgrade the image and keep the previous deployment bootable ([ADR-034](docs/ADR.md)):
+Follow the [day-2 bootc upgrade procedure](docs/USAGE.md#day-2-bootc-upgrades) for target selection, signing and verification. Start by checking the current deployment and update channel.
 
-```bash
-sudo yubiOS-upgrade check        # look for a newer image and report deployment status
-sudo yubiOS-upgrade --apply      # bootc upgrade, then an attended slot 9a re-sign of the staged UKI
-# Continue only after successful staging and verification of both signed UKIs.
-sudo systemctl reboot
-sudo yubiOS-upgrade --verify     # UPGRADE_BOOT_OK, or UPGRADE_BOOT_ROLLED_BACK
-sudo yubiOS-upgrade --rollback   # bootc rollback, re-signing the rollback UKI if needed
+```sh
+sudo yubiOS-upgrade status
+sudo yubiOS-upgrade check
 ```
+
+Use `sudo yubiOS-upgrade --apply` with the enrolled key ready for a slot `9a` PIN and touch ([ADR-034](docs/ADR.md)). Before rebooting, confirm both UKIs are owner-signed, the staged entry has a boot counter and `ima_driver_sync=verified`. After reboot, run `sudo yubiOS-upgrade --verify` and check for `UPGRADE_BOOT_OK` with the expected digest. Use `sudo yubiOS-upgrade --rollback` only to [return to the previous image](docs/USAGE.md#return-to-the-previous-image-if-needed).
 
 `--apply` arms the staged boot entry with three tries ([ADR-039](docs/ADR.md)). After failed trials the expected result is a return to the previous owner-signed deployment with `auto_fallback=yes`. Hardware proof on both boards is pending (OMN-212).
 
-The `/usr` overlay is read-only by default ([ADR-035](docs/ADR.md)). Package changes run inside one owner transaction:
-
-```bash
-sudo yubiOS-usr-txn dnf -y upgrade
-```
-
-A plain `dnf` call fails with `EROFS` on `/usr`, which is the intended result. Each boot records a manifest of the `/usr` upper layer; an untouched system reports `usr_upper=sha256:e3b0c44298fc1c14` (the hash of an empty manifest) in its `BETA_HW_PREFLIGHT` line.
+For [app installation](docs/USAGE.md#install-apps), prefer user packages when possible. The [`/usr` overlay](docs/USAGE.md#customize-usr) is read-only by default ([ADR-035](docs/ADR.md)). A direct write to `/usr` normally fails with `EROFS`. To add a small package such as `tree`, check space first, then run `sudo yubiOS-usr-txn dnf install tree`. Local changes persist across image upgrades and rollbacks. Each boot records a manifest of the `/usr` upper layer. An untouched system reports `usr_upper=sha256:e3b0c44298fc1c14` (the hash of an empty manifest) in its `BETA_HW_PREFLIGHT` line.
 
 ---
 

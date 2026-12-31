@@ -103,31 +103,23 @@ Use a backup key compatible with homed (firmware 5.4.3 or newer for the standard
 
 ## 7. Day-2 upgrades and /usr changes
 
-Image upgrades go through `yubiOS-upgrade`, which keeps the previous deployment bootable:
+Follow the [day-2 bootc upgrade procedure](USAGE.md#day-2-bootc-upgrades) for target selection, signing and verification. Start by checking the current deployment and update channel.
 
 ```sh
-sudo yubiOS-upgrade check        # look for a newer image and report deployment status
-sudo yubiOS-upgrade --apply      # bootc upgrade, then an attended slot 9a re-sign of the staged UKI
-# Continue only after successful staging and verification of both signed UKIs.
-sudo systemctl reboot
-sudo yubiOS-upgrade --verify     # UPGRADE_BOOT_OK, or UPGRADE_BOOT_ROLLED_BACK
-sudo yubiOS-upgrade --rollback   # bootc rollback, re-signing the rollback UKI if needed
+sudo yubiOS-upgrade status
+sudo yubiOS-upgrade check
 ```
 
-`--apply` reports a safe reboot only when the staged UKI and the rollback UKI both verify against your certificates. It then arms the staged boot entry with three tries ([ADR-039](ADR.md)):
+Use `sudo yubiOS-upgrade --apply` with the enrolled key ready for a slot `9a` PIN and touch ([ADR-034](ADR.md)). Before rebooting, confirm both UKIs are owner-signed, the staged entry has a boot counter and `ima_driver_sync=verified`. After reboot, run `sudo yubiOS-upgrade --verify` and check for `UPGRADE_BOOT_OK` with the expected digest. Use `sudo yubiOS-upgrade --rollback` only to [return to the previous image](USAGE.md#return-to-the-previous-image-if-needed).
+
+The staged entry has three boot attempts by default ([ADR-039](ADR.md)).
 
 - `yubiOS-boot-health.service` marks the new deployment good once the root filesystem, `systemd-homed`, the encrypted `/usr` overlay and GDM are up.
 - If a deployment panics (`panic=10`), hangs (hardware watchdog, `RuntimeWatchdogSec=30s`) or fails that check, the design calls for a reboot and fallback to the previous deployment after three tries. Physical verification is pending on both ARM64 boards (OMN-212).
 - `sudo yubiOS-upgrade status` shows `bootcount=` for the booted entry; `--verify` reports `UPGRADE_BOOT_ROLLED_BACK ... auto_fallback=yes` after an automatic fallback.
 - A plain `sudo bootc upgrade` leaves the staged UKI CI-signed. At shutdown `yubiOS-bootcount-finalize.service` keeps the owner-signed deployment as the default until you run `sudo yubiOS-upgrade resign`.
 
-The `/usr` overlay is read-only by default ([ADR-035](ADR.md)). Package changes run inside one owner transaction:
-
-```sh
-sudo yubiOS-usr-txn dnf -y upgrade
-```
-
-A plain `dnf` call fails with `EROFS` on `/usr`, which is the intended result. Every boot records a manifest of the `/usr` upper layer, and attestation reports its digest.
+For [app installation](USAGE.md#install-apps), prefer user packages when possible. The [`/usr` overlay](USAGE.md#customize-usr) is read-only by default ([ADR-035](ADR.md)). A direct write to `/usr` normally fails with `EROFS`. To add a small package such as `tree`, check space first, then run `sudo yubiOS-usr-txn dnf install tree`. Local changes persist across image upgrades and rollbacks. Every boot records a manifest of the `/usr` upper layer, and attestation reports its digest.
 
 ## 8. Build the media yourself
 

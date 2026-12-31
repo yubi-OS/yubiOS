@@ -69,7 +69,7 @@ Secure Boot signing uses PIV/CCID, not hidraw. Full rationale: [ADR-002](docs/AD
   <img src="https://raw.githubusercontent.com/yubi-OS/assets/main/ads/yubiOS_Technical_Preview.jpg" alt="yubiOS Technical Preview — Assume Nothing. Prove Everything." width="92%" style="border-radius:12px;"/>
 </a>
 
-**[Beta Operator Quick Start (`v0.9.0-beta.1`)](TECHNICAL_PREVIEW.md)** · **[Install Guide (`docs/INSTALL.md`)](docs/INSTALL.md)** · **[Beta Promotion Contract (`docs/BETA.md`)](docs/BETA.md)** · **[Operational Playbook](PLAYBOOK.md)** · **[Live Hardware Asciicast Demo](https://asciinema.org/a/Dkrz2ygBlVlRFF8W)**
+**[Beta Operator Quick Start (`v0.9.0-beta.1`)](TECHNICAL_PREVIEW.md)** · **[Install Guide (`docs/INSTALL.md`)](docs/INSTALL.md)** · **[Apps, `/usr` and upgrades](docs/USAGE.md)** · **[Beta Promotion Contract (`docs/BETA.md`)](docs/BETA.md)** · **[Operational Playbook](PLAYBOOK.md)** · **[Live Hardware Asciicast Demo](https://asciinema.org/a/Dkrz2ygBlVlRFF8W)**
 
 **x86_64 hardware update · December 30, 2026 (PT)**
 
@@ -187,7 +187,7 @@ U-Boot installation and readback at sector 64.
 The Docker commands leave the target mounted. The full flash workflow handles
 [post-install setup and verification](https://github.com/yubi-OS/yubiOS/blob/1b1be364cb193708ff699e499d18ba3e0098f944/scripts/flash-device-e2e.sh#L1015-L1184)
 before the media is ready to boot. For later updates, use the
-[attended upgrade procedure](docs/INSTALL.md#7-day-2-upgrades-and-usr-changes)
+[attended upgrade procedure](docs/USAGE.md#day-2-bootc-upgrades)
 on the enrolled machine.
 
 ## Build from source with Bake
