@@ -199,6 +199,18 @@ def check_decisions():
     assert check["challenge"]["revision"]["exact"] == 96
     assert check["extra"]["revision"]["matched"] == 4
 
+    # Reconstruct Q66c from public decisions, including the unsuccessful controls.
+    from q66c_ablate import compare
+    from q66c_budget import analyze
+    from q66c_measure import score
+    from q66c_scenarios import TRIAL
+
+    assert score(TRIAL) == read("66c/trial/scores")
+    assert compare(TRIAL) == read("66c/trial/ablation-results")
+    assert analyze(TRIAL) == read("66c/trial/budget")
+    original = read("66c/trial/preservation")["results"]["primary"]
+    assert original["inventory_and_count"]["decisions"]["failed"] == 12
+
 
 if __name__ == "__main__":
     if not __debug__:
