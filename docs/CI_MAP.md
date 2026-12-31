@@ -40,31 +40,31 @@
 
 | Measure | Count |
 |---|---|
-| `.yml` files in the repo | 51 |
-| GitHub Actions workflows (`.github/workflows/*.yml`) | 50 |
+| `.yml` files in the repo | 46 |
+| GitHub Actions workflows (`.github/workflows/*.yml`) | 45 |
 | Non-workflow YAML (`.github/FUNDING.yml`) | 1 |
-| Workflows with `workflow_dispatch` | 50 |
-| Dispatch only | 39 |
+| Workflows with `workflow_dispatch` | 45 |
+| Dispatch only | 34 |
 | Also scheduled (`schedule`) | 10 |
 | Push-triggered workflows | 0 |
 | Pull-request-triggered workflows | 0 |
 | Workflows without a trigger | 0 |
 | `workflow_call`-callable workflows | 1 (`ci_test_sealed-uki-vm.yml`) |
-| Total declared jobs across all workflows | 129 |
+| Total declared jobs across all workflows | 113 |
 | ci.yml `group` choice options | 15 (`none` + 8 canonical stage groups + 5 subset/alias groups + `all`) |
 | Canonical execution stages | 7 (`docker` → `fetches` → `tests` + `forks` → `builds` → `vms` → `misc` → `flash`) |
-| Workflows in the ci.yml group taxonomy | 49 |
+| Workflows in the ci.yml group taxonomy | 44 |
 | Workflows outside ci.yml's own group lists | 1 (`ci.yml` itself) |
-| ci.yml `all` group size (independent dispatches) | 49 |
+| ci.yml `all` group size (independent dispatches) | 44 |
 | ci.yml `PUSH_WORKFLOWS` (honor `Docker_push`) | 5 (`ci_firmware-rk.yml`, `yubiOS-ci.yml`, `ci_dev_image.yml`, `ci_assured_image.yml`, `ci_mkosi-installer.yml`) |
 | Workflows declaring the legacy `ci_callback` input | 23 (all have a `ci-callback` job) |
 | Largest workflow file | `ci_firmware-rk.yml` (106,733 B) |
 | Second-largest workflow file | `ci_test-vgpu-vm.yml` (77,650 B) |
 
-The previous tree had 45 workflows. This revision restores seven dispatch-only
-workflows and folds the two standalone occupancy and ontology workflows into
-both Lean entry points. The ten scheduled workflows and one reusable workflow
-also support dispatch. The 39 remaining workflows support dispatch only.
+This revision restores two standalone composefs checks and consolidates
+the five recovered numerical studies, occupancy and ontology into the two
+Lean workflows. The ten scheduled workflows and one reusable workflow
+also accept dispatch. The remaining 34 workflows accept dispatch only.
 
 **Historical delta from 2026-10-06 to 2026-11-24 (40 → 44 `.yml`, 39 → 43 workflows, 87 → 101 jobs)**
 
@@ -91,11 +91,11 @@ condensed form.
 ## Capability Map
 
 `ci.yml`'s `group` choice now carries 15 values: `none`, the eight **canonical
-stage groups** that partition the 49 dispatchable workflows in execution order
+stage groups** that partition the 44 dispatchable workflows in execution order
 (`docker`, `fetches`, `tests`, `forks`, `builds`, `vms`, `misc`, `flash`), five
 **subset/alias groups** kept for targeted re-runs and back-compat (`firmware`,
-`ci-builders`, `vm-tests`, `audits`, `research`), and `all` (the union, 49
-dispatches). Every one of the 49 non-orchestrator workflows is in exactly one
+`ci-builders`, `vm-tests`, `audits`, `research`), and `all` (the union, 44
+dispatches). Every one of the 44 non-orchestrator workflows is in exactly one
 canonical stage group, so every workflow in this tree is orchestrator-reachable.
 Domain membership below is by dispatch contract and blast radius, not filename
 convention alone.
@@ -112,11 +112,11 @@ convention alone.
 | VM e2e + image-level verification | `vms` | `vm-tests` (alias) | `ci_test-vm.yml`, `ci_test-vgpu-vm.yml`, `ci_test_sealed-uki-vm.yml`, `ci_test-ftpm-tpm0.yml`, `ci_test-bootc-lifecycle.yml`, `ci_test-sysext-portable.yml`, `ci_test_bootc-filesystem.yml`, `ci_test-uki-local-oci-vm.yml`, `ci_test_uki-composefs-matrix.yml` | nothing (evidence only) |
 | Governance + drift guards | `misc` | `audits` | `ci_token-audit.yml`, `ci_input-shape.yml`, `ci_dispatch-reachability.yml`, `ci_fork-drift-detect.yml`, `ci_package-floor.yml`, `autoinstall-verify.yml` | issues/exit codes on drift |
 | Diagnostics | `misc` | — | `diag_sign-matrix.yml` | nothing (evidence only) |
-| Research CI | `misc` | `research` | `lean-check.yml`, `lean-run.yml`, `atomicity-stability.yml`, `gapd-followups.yml`, `gapd-rerun.yml`, `lox-nav.yml`, `rbf-field-replay.yml` | papers and tools evidence |
+| Research CI | `misc` | `research` | `lean-check.yml`, `lean-run.yml` | papers and tools evidence |
 | Hardware flash lane | `flash` | — | `ci_flash-device-e2e.yml` | physical SD/USB media + boot logs artifact |
 | Non-workflow | — | — | `.github/FUNDING.yml` | GitHub Sponsors config |
 
-The 49 child workflows and `ci.yml` account for all 50 workflows. The repository also contains `.github/FUNDING.yml`.
+The 44 child workflows and `ci.yml` account for all 45 workflows. The repository also contains `.github/FUNDING.yml`.
 
 ### Orchestrator (`ci.yml`)
 
@@ -139,9 +139,9 @@ The `all` array dispatches the following groups in order. **This includes physic
 | 3b | `forks` | 9 | `ci_fork_mkosi.yml`, `ci_fork_bcvk.yml`, `ci_fork_arm-trusted-firmware.yml`, `ci_fork_optee-os.yml`, `ci_fork_ms-tpm-20-ref.yml`, `ci_fork_optee-ftpm.yml`, `ci_fork_u-boot.yml`, `ci_fork_edk2.yml`, `ci_fork_gnome-control-center.yml` |
 | 4 | `builds` | 6 | `yubiOS-ci.yml`, `ci_dev_image.yml`, `ci_assured_image.yml`, `ci_mkosi-installer.yml`, `ci_firmware-rk.yml`, `ci_build-test-fixtures.yml` |
 | 5 | `vms` | 9 | `ci_test-vm.yml`, `ci_test-vgpu-vm.yml`, `ci_test_sealed-uki-vm.yml`, `ci_test-ftpm-tpm0.yml`, `ci_test-bootc-lifecycle.yml`, `ci_test-sysext-portable.yml`, `ci_test_bootc-filesystem.yml`, `ci_test-uki-local-oci-vm.yml`, `ci_test_uki-composefs-matrix.yml` |
-| 6 | `misc` | 14 | `ci_token-audit.yml`, `ci_input-shape.yml`, `ci_dispatch-reachability.yml`, `ci_fork-drift-detect.yml`, `ci_package-floor.yml`, `autoinstall-verify.yml`, `diag_sign-matrix.yml`, `lean-check.yml`, `lean-run.yml`, `atomicity-stability.yml`, `gapd-followups.yml`, `gapd-rerun.yml`, `lox-nav.yml`, `rbf-field-replay.yml` |
+| 6 | `misc` | 9 | `ci_token-audit.yml`, `ci_input-shape.yml`, `ci_dispatch-reachability.yml`, `ci_fork-drift-detect.yml`, `ci_package-floor.yml`, `autoinstall-verify.yml`, `diag_sign-matrix.yml`, `lean-check.yml`, `lean-run.yml` |
 | 7 | `flash` | 1 | `ci_flash-device-e2e.yml` |
-| — | `all` | 49 | stages 1–7 in order (2 + 3 + 5 + 9 + 6 + 9 + 14 + 1) |
+| — | `all` | 44 | stages 1–7 in order (2 + 3 + 5 + 9 + 6 + 9 + 9 + 1) |
 
 Subset/alias groups (dispatch-only shortcuts; no member is unique to them):
 
@@ -151,7 +151,7 @@ Subset/alias groups (dispatch-only shortcuts; no member is unique to them):
 | `ci-builders` | 5 | `yubiOS-ci.yml`, `ci_dev_image.yml`, `ci_assured_image.yml`, `ci_mkosi-installer.yml`, `ci_build-test-fixtures.yml` | the first four |
 | `vm-tests` | 9 | identical to `vms` (shared `vms\|vm-tests)` case arm) | — |
 | `audits` | 8 | `ci_token-audit.yml`, `ci_input-shape.yml`, `ci_dispatch-reachability.yml`, `ci_fork-drift-detect.yml`, `ci_package-floor.yml`, `ci_docker-purge.yml`, `ci_docker-repos-ensure.yml`, `autoinstall-verify.yml` | — |
-| `research` | 7 | `lean-check.yml`, `lean-run.yml`, `atomicity-stability.yml`, `gapd-followups.yml`, `gapd-rerun.yml`, `lox-nav.yml`, `rbf-field-replay.yml` | — |
+| `research` | 2 | `lean-check.yml`, `lean-run.yml` | — |
 
 `Docker_push` handling: the dispatch loop sends `{Docker_push: <bool>}` only to
 workflows in the active branch's `PUSH_WORKFLOWS` array and `{}` to everything
@@ -185,7 +185,7 @@ Key invariants:
   `Docker_push`).
 - Re-running means re-dispatching (same group, or the workflow directly).
 - The `all` group's `WORKFLOWS` array equals the concatenation of the eight
-  stage arrays (49 unique entries). `ci_dispatch-reachability.yml` checks
+  stage arrays (44 unique entries). `ci_dispatch-reachability.yml` checks
   coverage on Mondays and on demand.
 
 Composes with:
@@ -476,24 +476,30 @@ before the next scheduled run.
 
 ### Research CI (`research` group)
 
-The `research` group dispatches seven workflows. All seven also belong to
-`misc`. To run one suite, dispatch its workflow directly.
+**For one complete pass, dispatch either `lean-check.yml` or `lean-run.yml`
+directly.** Each entry point declares the same seven jobs. Selecting `research`,
+`misc` or `all` in `ci.yml` dispatches both entry points and runs the suite
+twice.
 
-- `lean-check.yml` and `lean-run.yml` each run the same five jobs. The
-  `check` job uses Lean 4.35.0 and runs `check_occupancy.sh` alongside
-  the other proofs, including kernel replay and axiom checks. The
-  `verify-measurements` job replays both occupancy passes, checks the
-  multimodal study and verifies the ontology views, nulls and atlas.
-  The other three jobs cover tool self-tests, real corpus data and statements.
-  The former `lean-occupancy.yml` and `ontology-field.yml` have no separate
-  dispatches. Selecting `research` runs **both** Lean entry points.
-- `atomicity-stability.yml` checks the recorded negative result for spectral defocus.
-- `gapd-followups.yml` runs amplitude, budget and real-corpus controls.
-  `gapd-rerun.yml` runs the 15-seed sweep.
-- `lox-nav.yml` exercises loxodromic navigation.
-- `rbf-field-replay.yml` replays the code, models and data from the
-  [passing research snapshot](https://github.com/yubi-OS/yubiOS/actions/runs/50998965616).
-  All 14 jobs check out the revision recorded in `PINNED.md`.
+| Job | Coverage | Jobs after matrix expansion |
+|---|---|---:|
+| `check` | Lean 4.35.0 proofs, including `check_occupancy.sh`, kernel replay and axiom checks | 1 |
+| `verify-measurements` | Measurement checks, occupancy replays, multimodal study, ontology views, nulls and atlas | 1 |
+| `verify-tools` | Tool self-tests | 1 |
+| `run-real-corpus` | Real corpus and committed fixtures | 1 |
+| `run-real-statements` | Statements from the documentation | 1 |
+| `research-measurements` | Spectral defocus, Gap D amplitude, budget, real-corpus and 15-seed runs, and loxodromic navigation | 6 |
+| `rbf-field` | Reciprocal and curve replay on the [passing research snapshot](https://github.com/yubi-OS/yubiOS/actions/runs/50998965616) recorded in `PINNED.md` | 14 |
+| **One Lean dispatch** | **7 declared jobs** | **25** |
+
+The measurement matrix runs [measurements.sh](../.github/lean/measurements.sh)
+on the dispatched revision. The RBF matrix runs
+[rbf-field.sh](../.github/lean/rbf-field.sh) against the frozen checkout.
+Each variant has its own time limit. A failure in one variant leaves the other
+variants running. The matrices preserve the work of `atomicity-stability.yml`,
+`gapd-followups.yml`, `gapd-rerun.yml`, `lox-nav.yml` and
+`rbf-field-replay.yml`. These five workflows, `lean-occupancy.yml` and
+`ontology-field.yml` no longer have separate dispatches.
 
 ### Hardware flash lane (`flash` group)
 
@@ -582,13 +588,13 @@ flowchart TD
     ci --> s3b["forks → 9 ci_fork_*\n(+ gnome-control-center)"]
     ci --> s4["builds → 6\n(yubiOS-ci, dev, assured, mkosi-installer,\nfirmware-rk, build-test-fixtures)"]
     ci --> s5["vms / vm-tests → 9\n(test-vm, vgpu-vm, sealed-uki-vm, ftpm-tpm0,\nbootc-lifecycle, sysext, bootc-fs,\nuki-local-oci-vm, uki-composefs-matrix)"]
-    ci --> s6["misc → 14\n(5 guards, autoinstall-verify, diag_sign-matrix, 7 research)"]
+    ci --> s6["misc → 9\n(5 guards, autoinstall-verify, diag_sign-matrix, both Lean workflows)"]
     ci --> s7["flash → ci_flash-device-e2e"]
     ci --> a1["firmware → ci_firmware-rk"]
     ci --> a2["ci-builders → 5 image builders"]
     ci --> a3["audits → 8 guards\n(5 governance + 2 docker + autoinstall)"]
-    ci --> a4["research → 7\n(both Lean workflows and five replays)"]
-    ci --> gall["all → 49 independent dispatches"]
+    ci --> a4["research → 2\n(lean-check and lean-run, one full pass each)"]
+    ci --> gall["all → 44 independent dispatches"]
 ```
 
 ```mermaid
@@ -599,9 +605,9 @@ flowchart LR
     st3a --> st4["4 builds (6)"]
     st3b --> st4
     st4 --> st5["5 vms (9)"]
-    st5 --> st6["6 misc (14)"]
+    st5 --> st6["6 misc (9)"]
     st6 --> st7["7 flash (1)"]
-    st7 --> sum["all = 49\n(dispatch order, not enforced dependencies)"]
+    st7 --> sum["all = 44\n(dispatch order, not enforced dependencies)"]
 ```
 
 ```mermaid
@@ -699,13 +705,13 @@ flowchart TD
     forks_path["forks\n[9 ci_fork_*]\n(9 independent dispatches)"]
     builds_path["builds\n[yubiOS-ci, ci_dev_image, ci_assured_image,\nci_mkosi-installer, ci_firmware-rk,\nci_build-test-fixtures]\n(6 independent dispatches; 5 get Docker_push)"]
     vms_path["vms | vm-tests\n[test-vm, vgpu-vm, sealed-uki-vm, ftpm-tpm0,\nbootc-lifecycle, sysext-portable, bootc-filesystem,\nuki-local-oci-vm, uki-composefs-matrix]\n(9 independent dispatches)"]
-    misc_path["misc\n[5 governance checks, autoinstall-verify,\ndiag_sign-matrix and all 7 research workflows]\n(14 independent dispatches)"]
+    misc_path["misc\n[5 governance checks, autoinstall-verify,\ndiag_sign-matrix, lean-check, lean-run]\n(9 independent dispatches)"]
     flash_path["flash\n[ci_flash-device-e2e]\n(1 independent dispatch)"]
     firmware_path["firmware\n[ci_firmware-rk]\n(1 independent dispatch)"]
     ci_builders_path["ci-builders\n[yubiOS-ci, ci_dev_image, ci_assured_image,\nci_mkosi-installer, ci_build-test-fixtures]\n(5 independent dispatches)"]
     audits_path["audits\n[token-audit, input-shape, dispatch-reachability,\nfork-drift-detect, package-floor, docker-purge,\ndocker-repos-ensure, autoinstall-verify]\n(8 independent dispatches)"]
-    research_path["research\n[lean-check, lean-run, atomicity-stability,\ngapd-followups, gapd-rerun, lox-nav, rbf-field-replay]\n(7 independent dispatches)"]
-    all_path["all\nstages 1-7 concatenated\n(49 independent dispatches)"]
+    research_path["research\n[lean-check, lean-run]\n(2 independent dispatches)"]
+    all_path["all\nstages 1-7 concatenated\n(44 independent dispatches)"]
     done["exit"]
 
     start --> pick
@@ -858,7 +864,7 @@ flowchart TD
     manual["operator dispatches ci.yml"]
     pick{"group: choice\nnone / docker / fetches / tests / forks / builds\nvms / misc / flash / firmware / ci-builders\nvm-tests / audits / research / all"}
     dispatch["ci.yml fires one workflow_dispatch per workflow\nin the chosen group, then exits\n(no chain, no callback)"]
-    sibling["49 sibling workflows\nworkflow_dispatch target\n(no callback to ci.yml)"]
+    sibling["44 sibling workflows\nworkflow_dispatch target\n(no callback to ci.yml)"]
     none_path["none: no-op, dispatch acknowledged"]
 
     manual --> pick
@@ -959,16 +965,15 @@ user-scoped `hardened` builders.
 
 ## Full .yml Inventory
 
-The 2026-12-30 inventory covers 51 `.yml` files, including 50 workflows and
+The 2026-12-30 inventory covers 46 `.yml` files, including 45 workflows and
 one funding configuration. External inputs exclude `ci_*` inputs. The
-129 declared jobs are counted before matrix expansion. Blob IDs and file
+113 declared jobs are counted before matrix expansion. Blob IDs and file
 sizes describe this snapshot and can change during a pin refresh.
 
 | File | Workflow name | Kind | Triggers | ext inputs | jobs | blob |
 |---|---|---|---|---|---|---|
-| `.github/workflows/atomicity-stability.yml` | atomicity-stability | workflow | workflow_dispatch | 0 | 1 | `d19e9480` |
 | `.github/workflows/autoinstall-verify.yml` | autoinstall-verify | workflow | workflow_dispatch | 4 | 1 | `436aa6cb` |
-| `.github/workflows/ci.yml` | CI | workflow | workflow_dispatch | 4 | 1 | `83e25035` |
+| `.github/workflows/ci.yml` | CI | workflow | workflow_dispatch | 4 | 1 | `3bdcb169` |
 | `.github/workflows/ci_assured_image.yml` | yubiOS assured cloud node image (vTPM + StrongBox Pair Quorum) | workflow | workflow_dispatch | 1 | 5 | `d5c8fe6f` |
 | `.github/workflows/ci_build-test-fixtures.yml` | ci_build-test-fixtures | workflow | workflow_dispatch | 2 | 1 | `c1276866` |
 | `.github/workflows/ci_dev_image.yml` | yubiOS dev/test image (swu2f, ADR-026) | workflow | workflow_dispatch | 2 | 4 | `4e64c06f` |
@@ -1009,20 +1014,12 @@ sizes describe this snapshot and can change during a pin refresh.
 | `.github/workflows/fetch-dhi-manifest.yml` | fetch-dhi-manifest | workflow | workflow_dispatch + schedule | 1 | 2 | `f049c7bf` |
 | `.github/workflows/fetch-fedora-bootc-manifest.yml` | fetch-fedora-bootc-manifest | workflow | workflow_dispatch + schedule | 1 | 2 | `7f5a90f3` |
 | `.github/workflows/fetch-released-tag-ref.yml` | fetch-released-tag-ref | workflow | workflow_dispatch + schedule | 1 | 2 | `d40690f5` |
-| `.github/workflows/gapd-followups.yml` | gapd-followups | workflow | workflow_dispatch | 0 | 3 | `6a38a139` |
-| `.github/workflows/gapd-rerun.yml` | gapd-python-rerun | workflow | workflow_dispatch | 0 | 1 | `97a84919` |
-| `.github/workflows/lean-check.yml` | lean-check | workflow | workflow_dispatch | 1 | 5 | `0f2fbbcc` |
-| `.github/workflows/lean-run.yml` | lean-run | workflow | workflow_dispatch | 1 | 5 | `a8586348` |
-| `.github/workflows/lox-nav.yml` | lox-nav | workflow | workflow_dispatch | 0 | 1 | `873a7e2f` |
-| `.github/workflows/rbf-field-replay.yml` | RBF reciprocal and curve replay | workflow | workflow_dispatch | 0 | 14 | `99441f4a` |
+| `.github/workflows/lean-check.yml` | lean-check | workflow | workflow_dispatch | 1 | 7 | `1849fe66` |
+| `.github/workflows/lean-run.yml` | lean-run | workflow | workflow_dispatch | 1 | 7 | `654bed31` |
 | `.github/workflows/yubiOS-ci.yml` | yubiOS CI | workflow | workflow_dispatch | 2 | 8 | `9ad97411` |
 | `.github/FUNDING.yml` | (n/a) | non-workflow | non-workflow YAML | 0 | 0 | `89b039d5` |
 
 Per-file job trees include step counts and declared timeouts.
-
-#### `.github/workflows/atomicity-stability.yml` — atomicity-stability
-
-Triggers: workflow_dispatch. Jobs (1): `stability` (4 steps, 40 min). Runner(s): ubuntu-26.04. Blob `d19e9480`, 713 B.
 
 #### `.github/workflows/autoinstall-verify.yml` — autoinstall-verify
 
@@ -1030,7 +1027,7 @@ Triggers: workflow_dispatch. Jobs (1): `validate` (1 step). Runner(s): ubuntu-26
 
 #### `.github/workflows/ci.yml` — CI
 
-Triggers: workflow_dispatch. Jobs (1): `dispatch` (1 step). Runner(s): ubuntu-26.04. Blob `83e25035`, 7,301 B.
+Triggers: workflow_dispatch. Jobs (1): `dispatch` (1 step). Runner(s): ubuntu-26.04. Blob `3bdcb169`, 7,094 B.
 
 #### `.github/workflows/ci_assured_image.yml` — yubiOS assured cloud node image (vTPM + StrongBox Pair Quorum)
 
@@ -1192,29 +1189,13 @@ Triggers: workflow_dispatch · schedule. Jobs (2): `fetch` (6 steps), `ci-callba
 
 Triggers: workflow_dispatch · schedule. Jobs (2): `fetch-release-refs` (2 steps), `ci-callback` (1 step). Runner(s): ubuntu-26.04. Blob `d40690f5`, 15,762 B.
 
-#### `.github/workflows/gapd-followups.yml` — gapd-followups
-
-Triggers: workflow_dispatch. Jobs (3): `amplitude` (5 steps, 60 min), `budget` (5 steps, 60 min), `real-corpus` (5 steps, 60 min). Runner(s): ubuntu-26.04. Blob `6a38a139`, 3,167 B.
-
-#### `.github/workflows/gapd-rerun.yml` — gapd-python-rerun
-
-Triggers: workflow_dispatch. Jobs (1): `gapd` (5 steps, 60 min). Runner(s): ubuntu-26.04. Blob `97a84919`, 925 B.
-
 #### `.github/workflows/lean-check.yml` — lean-check
 
-Triggers: workflow_dispatch. Jobs (5): `check` (31 steps, 70 min), `verify-measurements` (13 steps, 90 min), `verify-tools` (29 steps, 45 min), `run-real-corpus` (20 steps, 60 min), `run-real-statements` (2 steps, 10 min). Runner(s): ubuntu-26.04. Blob `0f2fbbcc`, 42,474 B.
+Triggers: workflow_dispatch. Jobs (7): `check` (31 steps, 70 min), `verify-measurements` (13 steps, 90 min), `verify-tools` (28 steps, 45 min), `run-real-corpus` (20 steps, 60 min), `run-real-statements` (2 steps, 10 min), `research-measurements` (4 steps, 6 variants, 40–60 min), `rbf-field` (8 steps, 14 variants, 10–30 min). Runner(s): ubuntu-26.04. Blob `1849fe66`, 46,657 B.
 
 #### `.github/workflows/lean-run.yml` — lean-run
 
-Triggers: workflow_dispatch. Jobs (5): `check` (31 steps, 70 min), `verify-measurements` (13 steps, 90 min), `verify-tools` (29 steps, 45 min), `run-real-corpus` (20 steps, 60 min), `run-real-statements` (2 steps, 10 min). Runner(s): ubuntu-26.04. Blob `a8586348`, 42,475 B.
-
-#### `.github/workflows/lox-nav.yml` — lox-nav
-
-Triggers: workflow_dispatch. Jobs (1): `loxnav` (4 steps, 40 min). Runner(s): ubuntu-26.04. Blob `873a7e2f`, 769 B.
-
-#### `.github/workflows/rbf-field-replay.yml` — RBF reciprocal and curve replay
-
-Triggers: workflow_dispatch. Jobs (14): `replay` (14 steps, 20 min), `adaptive` (4 steps, 10 min), `fusion` (4 steps, 12 min), `switch` (2 steps, 12 min), `retention` (2 steps, 20 min), `allocation` (2 steps, 20 min), `contrast` (2 steps, 20 min), `attainment` (2 steps, 20 min), `memory` (2 steps, 30 min), `reliability` (2 steps, 20 min), `quaternary` (2 steps, 25 min), `alphabet` (2 steps, 25 min), `conditioning` (6 steps, 20 min), `corroboration` (4 steps, 20 min). Runner(s): ubuntu-26.04. Blob `99441f4a`, 19,742 B.
+Triggers: workflow_dispatch. Jobs (7): `check` (31 steps, 70 min), `verify-measurements` (13 steps, 90 min), `verify-tools` (28 steps, 45 min), `run-real-corpus` (20 steps, 60 min), `run-real-statements` (2 steps, 10 min), `research-measurements` (4 steps, 6 variants, 40–60 min), `rbf-field` (8 steps, 14 variants, 10–30 min). Runner(s): ubuntu-26.04. Blob `654bed31`, 46,658 B.
 
 #### `.github/workflows/yubiOS-ci.yml` — yubiOS CI
 
@@ -1373,17 +1354,17 @@ Known issues and drift findings (documented, not fixed in this pass):
 
 ## Trigger policy
 
-All 50 workflows accept `workflow_dispatch`. The router `ci.yml` dispatches
-up to 49 children. No workflow runs on a push, pull request or merge.
+All 45 workflows accept `workflow_dispatch`. The router `ci.yml` dispatches
+up to 44 children. No workflow runs on a push, pull request or merge.
 For a proposed change, dispatch the relevant checks against its branch.
 The `Docker_push` input controls publication only.
 
 | Trigger combination | Workflows |
 |---|---:|
-| Dispatch only | 39 |
+| Dispatch only | 34 |
 | Dispatch and schedule | 10 |
 | Dispatch and `workflow_call` (`ci_test_sealed-uki-vm.yml`) | 1 |
-| **Total** | **50** |
+| **Total** | **45** |
 
 | Time (UTC) | Scheduled workflows |
 |---|---|
@@ -1406,10 +1387,12 @@ changes. Check the dispatch lists in `ci.yml` and run
 `python3 scripts/assert-dispatch-reachable.py --repo-root .` to verify coverage.
 Record count changes below.
 
-- 2026-12-30. Restored two composefs checks and five research workflows.
-  Folded occupancy and ontology into both Lean entry points. Workflow count
-  rose from 45 to 50. Push and PR triggers fell from 4 and 12 to zero.
-  The three scheduled pin refreshes bring the scheduled total to ten.
+- 2026-12-30. Two restored composefs checks replace two standalone
+  occupancy and ontology workflows in the count. Both Lean entry points
+  now cover those studies and the five recovered numerical workflows.
+  The repository has 45 workflows, including 34 that run only on dispatch.
+  Push and PR triggers fell from 4 and 12 to zero. The ten scheduled workflows
+  and one reusable workflow remain in place.
 
 - 2026-12-17: `ci_mkosi-installer.yml` `board-images` 5 -> 8 steps (x86_64-uefi
   SetupMode=1 boot check: install QEMU/OVMF/swtpm, boot, upload evidence); job

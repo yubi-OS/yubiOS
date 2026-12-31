@@ -469,9 +469,6 @@ jobs:
       - name: spectral-defocus selftest
         run: python3 tools/spectral-defocus/defocus.py --selftest
 
-      - name: spectral-defocus atomicity admission (asserts recorded negative)
-        run: python3 tools/spectral-defocus/defocus.py --admit-null --n-null 50
-
       - name: zernike-spectrum selftest (disassembled from zernike-spectrum.yml)
         run: python3 tools/zernike-spectrum/zernike.py --selftest
 
@@ -848,3 +845,117 @@ jobs:
           print(f'DOCS_CORPUS_OK {len(files)} files, {n} sentences: {summary}')
           print('STRUCTURAL_NULL_OK alpha-renaming invariance and operator-mutation sensitivity held on 5 sampled real sentences')
           PY
+
+  research-measurements:
+    name: Research measurements (${{ matrix.study }})
+    runs-on: ubuntu-26.04
+    timeout-minutes: ${{ matrix.minutes }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { study: stability, minutes: 40 }
+          - { study: amplitude, minutes: 60 }
+          - { study: budget, minutes: 60 }
+          - { study: real-corpus, minutes: 60 }
+          - { study: gapd, minutes: 60 }
+          - { study: loxnav, minutes: 40 }
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install NumPy
+        run: 'python3 -m pip install --quiet --only-binary=:all: numpy==2.3.5'
+      - name: Run the selected measurement
+        env:
+          STUDY: ${{ matrix.study }}
+        run: bash .github/lean/measurements.sh "$STUDY"
+
+  rbf-field:
+    name: RBF replay (${{ matrix.study }})
+    runs-on: ubuntu-26.04
+    timeout-minutes: ${{ matrix.minutes }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { study: replay, minutes: 20 }
+          - { study: adaptive, minutes: 10 }
+          - { study: fusion, minutes: 12 }
+          - { study: switch, minutes: 12 }
+          - { study: retention, minutes: 20 }
+          - { study: allocation, minutes: 20 }
+          - { study: contrast, minutes: 20 }
+          - { study: attainment, minutes: 20 }
+          - { study: memory, minutes: 30 }
+          - { study: reliability, minutes: 20 }
+          - { study: quaternary, minutes: 25 }
+          - { study: alphabet, minutes: 25 }
+          - { study: conditioning, minutes: 20 }
+          - { study: corroboration, minutes: 20 }
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - name: Check out the replay driver from the dispatched revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          path: driver
+          sparse-checkout: .github/lean
+          persist-credentials: false
+      - name: Check out the frozen RBF programs, data and checkpoints
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: e3d37a1fc4d006fa3fa690a92a43e56f38e4a086  # PINNED.md, run 50998965616
+          path: replay
+          persist-credentials: false
+      - name: Replay the selected study offline
+        working-directory: replay
+        env:
+          STUDY: ${{ matrix.study }}
+        run: bash ../driver/.github/lean/rbf-field.sh "$STUDY"
+      - name: Upload Q29-adaptive-stopping
+        if: matrix.study == 'adaptive'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Q29-adaptive-stopping
+          path: ${{ runner.temp }}/q29/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload Q30-fusion
+        if: matrix.study == 'fusion'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Q30-fusion
+          path: ${{ runner.temp }}/q30/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload Q41-role-review
+        if: matrix.study == 'conditioning'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Q41-role-review
+          path: ${{ runner.temp }}/PR342-Q41-review.html
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload Q39-decoder-review
+        if: matrix.study == 'conditioning'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Q39-decoder-review
+          path: ${{ runner.temp }}/Q39-review.html
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload Q42-evidence-review
+        if: matrix.study == 'corroboration'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Q42-evidence-review
+          path: ${{ runner.temp }}/PR342-Q42-review.html
+          if-no-files-found: error
+          retention-days: 30

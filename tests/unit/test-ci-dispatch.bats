@@ -31,9 +31,10 @@ stages = ("docker", "fetches", "tests", "forks", "builds", "vms", "misc", "flash
 assert sorted(groups["all"]) == sorted(set(workflows) - {"ci.yml"})
 assert groups["all"] == [name for stage in stages for name in groups[stage]]
 assert {"composefs-diag.yml", "composefs-matrix.yml"} <= set(groups["tests"])
-assert {"atomicity-stability.yml", "gapd-followups.yml", "gapd-rerun.yml", "lox-nav.yml",
-        "rbf-field-replay.yml", "lean-check.yml", "lean-run.yml"} <= set(groups["research"])
-assert not {"lean-occupancy.yml", "ontology-field.yml"} & set(workflows)
+assert groups["research"] == ["lean-check.yml", "lean-run.yml"]
+assert not {"lean-occupancy.yml", "ontology-field.yml", "atomicity-stability.yml",
+            "gapd-followups.yml", "gapd-rerun.yml", "lox-nav.yml",
+            "rbf-field-replay.yml"} & set(workflows)
 lean = workflows["lean-check.yml"]["jobs"]
 assert lean == workflows["lean-run.yml"]["jobs"]
 for job, command in (("check", "check_occupancy.sh"),
@@ -42,6 +43,80 @@ for job, command in (("check", "check_occupancy.sh"),
                      ("verify-measurements", "tools/ontology-field/run.py")):
     assert sum(command in step.get("run", "") for step in lean[job]["steps"]) == 1, command
 PY
+}
+
+@test "Lean matrices cover each study once and upload reports from the pinned RBF checkout" {
+  python3 -c 'import yaml' || skip "requires PyYAML"
+  python3 - "$ROOT" <<'PY'
+import re
+import sys
+from pathlib import Path
+
+import yaml
+
+root = Path(sys.argv[1])
+jobs = yaml.safe_load((root / ".github/workflows/lean-check.yml").read_text())["jobs"]
+for key, script, studies in (
+    ("research-measurements", "measurements.sh",
+     "stability amplitude budget real-corpus gapd loxnav"),
+    ("rbf-field", "rbf-field.sh",
+     "replay adaptive fusion switch retention allocation contrast attainment "
+     "memory reliability quaternary alphabet conditioning corroboration"),
+):
+    job = jobs[key]
+    assert job["strategy"]["fail-fast"] is False
+    entries = job["strategy"]["matrix"]["include"]
+    expected = sorted(studies.split())
+    assert sorted(entry["study"] for entry in entries) == expected
+    source = (root / ".github/lean" / script).read_text()
+    assert sorted(re.findall(r"^  ([\w-]+)\)", source, re.M)) == expected
+    assert sum(script in s.get("run", "") for s in job["steps"]) == 1
+    if key == "research-measurements":
+        assert source.count("--admit-null --n-null 50") == 1
+        assert not any("--admit-null --n-null 50" in step.get("run", "")
+                       for job in jobs.values() for step in job["steps"])
+
+steps = jobs["rbf-field"]["steps"]
+checkout, snapshot, run = steps[:3]
+assert "ref" not in checkout["with"]
+assert snapshot["with"]["path"] == run["working-directory"] == "replay"
+pin = next(line for line in (root / "PINNED.md").read_text().splitlines()
+           if "RBF replay snapshot" in line)
+assert f'`{snapshot["with"]["ref"]}`' in pin
+uploads = [s for s in steps if "actions/upload-artifact@" in s.get("uses", "")]
+assert len(uploads) == 5
+assert {s["with"]["name"]: s["if"] for s in uploads} == {
+    "Q29-adaptive-stopping": "matrix.study == 'adaptive'",
+    "Q30-fusion": "matrix.study == 'fusion'",
+    "Q39-decoder-review": "matrix.study == 'conditioning'",
+    "Q41-role-review": "matrix.study == 'conditioning'",
+    "Q42-evidence-review": "matrix.study == 'corroboration'",
+}
+assert all(s["with"]["if-no-files-found"] == "error" for s in uploads)
+PY
+}
+
+@test "Lean studies reject unknown names and propagate failed commands" {
+  cd "$BATS_TEST_TMPDIR"
+  export RUNNER_TEMP="$PWD"
+  local study_path="$PWD:$PATH"
+  cat > python3 <<'STUB'
+#!/usr/bin/env bash
+echo "$1" >> calls
+exit 37
+STUB
+  chmod +x python3
+  ln -s python3 node
+  for driver in measurements rbf-field; do
+    run env PATH="$study_path" bash "$ROOT/.github/lean/$driver.sh" unknown
+    [ "$status" -eq 2 ]
+  done
+  [ ! -e calls ]
+  run env PATH="$study_path" bash "$ROOT/.github/lean/measurements.sh" amplitude
+  [ "$status" -eq 37 ]
+  run env PATH="$study_path" bash "$ROOT/.github/lean/rbf-field.sh" switch
+  [ "$status" -eq 37 ]
+  [ "$(cat calls)" = $'papers/scripts/gapD_lens_power.py\ntools/rbf-field/switch-tests.mjs' ]
 }
 
 @test "composefs matrix isolates variants and stops on a failed known-answer control" {
