@@ -5,6 +5,9 @@
 #
 #   status        booted / staged / rollback digests, who signed each BLS UKI
 #                 (live and loader/entries.staged/), boot-counter state
+#   layer FILE.rpm [FILE.rpm ...]   add signed local RPMs to a copy of the
+#                 booted registry image, owner-sign and stage a sealed trial
+#   verify-layer  verify the booted layer, signed OCI manifest and RPM inventory
 #   verify-binding [booted|staged|rollback]   read-only: verify owner db,
 #                 UKI .cmdline, exact bootc entry and measured composefs image
 #   check         bootc upgrade --check (or, when spec.image is pinned to a digest,
@@ -81,12 +84,15 @@ COMPOSEFS_REPO="${YUBIOS_COMPOSEFS_REPO:-/sysroot/composefs}"
 DEPLOY_MNT_BASE="${YUBIOS_RUN_DIR:-/run/yubiOS}"
 IMA_ETC_CLEAN="${YUBIOS_IMA_ETC_CLEAN_SH:-/usr/lib/yubiOS/ima/clear-live-ima-xattr.sh}"
 [[ -x "$IMA_ETC_CLEAN" ]] || IMA_ETC_CLEAN="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/ima/clear-live-ima-xattr.sh"
-BINDING="${YUBIOS_UKI_BINDING_HELPER:-$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/uki/composefs-binding.py}"
+UPGRADE_DIR=$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")
+BINDING="${YUBIOS_UKI_BINDING_HELPER:-$UPGRADE_DIR/uki/composefs-binding.py}"
+# shellcheck source=usr/lib/yubiOS/uki/rpm-deploy.sh
+source "$UPGRADE_DIR/uki/rpm-deploy.sh"
 OPT_IMAGE=""
 OPT_CHANNEL=""
 
 usage() {
-  echo "usage: yubiOS-upgrade {status|check|upgrade|resign|rollback|verify|verify-binding [booted|staged|rollback]|tamper-check [--stage-test|--cleanup]} [--channel latest|dev] [--image REF]" >&2
+  echo "usage: yubiOS-upgrade {status|check|upgrade|layer FILE.rpm...|resign|rollback|verify|verify-layer|verify-binding [booted|staged|rollback]|tamper-check [--stage-test|--cleanup]} [--channel latest|dev] [--image REF]" >&2
   exit 2
 }
 
@@ -152,6 +158,9 @@ default_channel() {
 #   tracking  spec.image already is a tag; nothing to switch
 upgrade_target() {
   local spec="$1" ch t
+  if [[ "$spec" == localhost/yubios-reseal:* && ( -z "$OPT_IMAGE" || "$OPT_IMAGE" == localhost/yubios-reseal:* ) ]]; then
+    yubiOS_die "Local RPM deployment. Roll back or specify --image with a trusted registry image to replace the layer."
+  fi
   if [[ -n "$OPT_IMAGE" ]]; then
     [[ "$OPT_IMAGE" == "$spec" ]] && { echo "$spec tracking"; return 0; }
     echo "$OPT_IMAGE override"; return 0
@@ -472,6 +481,7 @@ sync_deployment_ukis() {
   elif [[ "$expected" =~ ^[0-9a-f]{64}$ && -f "$dst" ]] &&
        actual="$(sha256sum < "$dst")" && [[ "${actual%% *}" == "$expected" ]] && owner_signed "$dst"; then
     ima_driver_sync=verified
+    ima_driver_digest=$expected
     yubiOS_milestone "IMA_DRIVER_SYNCED name=$name src=$root/usr/lib/yubiOS/ima/$name.patched"
     yubiOS_milestone "IMA_DRIVER_SYNC target=$d reason=$why root=$root name=$name sha256=$expected"
   else
@@ -597,9 +607,17 @@ cmd_resign() {
 # /var/lib/yubiOS/upgrade.state: STAGED/PREVIOUS (read by verify) plus the ADR-039
 # staged_digest / rollback_digest / tries keys.
 write_state() {
+  local tmp
   mkdir -p "$(dirname "$STATE")"
-  printf 'STAGED=%s\nPREVIOUS=%s\nTIME=%s\nstaged_digest=%s\nrollback_digest=%s\ntries=%s\n' \
-    "$1" "$2" "$(date -u +%s)" "$1" "$2" "$BOOT_TRIES" > "$STATE"
+  tmp=$(mktemp "$STATE.XXXXXXXX")
+  {
+    printf 'STAGED=%s\nPREVIOUS=%s\nTIME=%s\nstaged_digest=%s\nrollback_digest=%s\ntries=%s\n' \
+      "$1" "$2" "$(date -u +%s)" "$1" "$2" "$BOOT_TRIES"
+    if [[ -n ${3:-} ]]; then
+      printf 'layer_boot_id=%s\nlayer_driver_sha256=%s\n' "$3" "${ima_driver_digest:?}"
+    fi
+  } > "$tmp"
+  mv -fT "$tmp" "$STATE"
 }
 
 cmd_upgrade() {
@@ -671,6 +689,10 @@ cmd_rollback() {
   command -v bootc >/dev/null 2>&1 || yubiOS_die "bootc not found"
   local b0 r uki
   read -r b0 _ r < <(bootc_digests)
+  if is_layer "$b0" || [[ -d "$LAYER_DIR/$r" ]]; then
+    layer_rollback "$b0" "$r"
+    return
+  fi
   if [[ -n "$(rollback_floor)" ]]; then
     svn_gate "rollback:${r:-unknown}" "$(deployment_svn "$r")" ROLLBACK
   fi
@@ -698,14 +720,23 @@ cmd_rollback() {
 }
 
 cmd_verify() {
-  local booted staged prev
+  local booted staged prev prior_id
   booted="$(booted_cmdline_digest)"
   if [[ -f "$ESP/loader/entries/$TAMPER_NAME.conf" ]]; then
     yubiOS_milestone "TAMPER_REJECTED booted=$booted (firmware refused the byte-flipped UKI and fell back)"
     rm -f "$ESP/loader/entries/$TAMPER_NAME.conf" "$ESP/EFI/Linux/bootc/$TAMPER_NAME.efi"
     sync -f "$ESP" 2>/dev/null || sync
   fi
-  [[ -r "$STATE" ]] || { yubiOS_milestone "UPGRADE_VERIFY booted=$booted state=none"; return 0; }
+  if [[ ! -r "$STATE" ]]; then
+    yubiOS_milestone "UPGRADE_VERIFY booted=$booted state=none"
+    if is_layer "$booted"; then return 1; fi
+    return 0
+  fi
+  prior_id=$(sed -n 's/^layer_boot_id=//p' "$STATE")
+  if [[ -n $prior_id && ( ! -r "$BOOT_ID_FILE" || "$prior_id" == "$(<"$BOOT_ID_FILE")" ) ]]; then
+    yubiOS_milestone "RPM_LAYER_PENDING booted=$booted"
+    return 1
+  fi
   staged="$(sed -n 's/^staged_digest=//p' "$STATE" | head -n1)"
   [[ -n "$staged" ]] || staged="$(sed -n 's/^STAGED=//p' "$STATE" | head -n1)"
   prev="$(sed -n 's/^rollback_digest=//p' "$STATE" | head -n1)"
@@ -721,9 +752,19 @@ cmd_verify() {
     done
   fi
   if [[ -n "$booted" && "$booted" == "$staged" ]]; then
-    cmd_binding booted
+    if is_layer "$booted"; then
+      cmd_verify_layer
+    else
+      cmd_binding booted
+      if [[ -n $prior_id ]]; then
+        layer_lockdown
+        layer_check_order "$booted" "$prev"
+        layer_driver_readback
+      fi
+    fi
     yubiOS_milestone "UPGRADE_BOOT_OK booted=$booted"
-  elif [[ "$fallback" == yes || ( -n "$prev" && "$booted" == "$prev" ) ]]; then
+  elif [[ ( "$fallback" == yes && -z "$prior_id" ) || ( -n "$prev" && "$booted" == "$prev" ) ]]; then
+    if [[ -n "$prior_id" ]]; then cmd_binding booted; fi
     yubiOS_milestone "UPGRADE_BOOT_ROLLED_BACK booted=$booted expected=$staged auto_fallback=$fallback"
     return 1
   else
@@ -805,12 +846,27 @@ set -- ${args[@]+"${args[@]}"}
 cmd="${1:-status}"
 [[ $# -gt 0 ]] && shift
 case "$cmd" in
+  layer|upgrade|--apply|resign|--resign|rollback|--rollback)
+    need_root "$cmd"
+    mkdir -p "$YUBIOS_STATE_DIR"
+    exec 9>"$YUBIOS_STATE_DIR/upgrade.lock"
+    flock -n 9 || yubiOS_die "Another yubiOS upgrade is in progress"
+    # Never replace or implicitly unlock an in-flight layer. In particular,
+    # bootc rollback would discard that download and toggle the old pair.
+    if [[ -d "$LAYER_DIR" && "$cmd" != layer ]] &&
+       bootc status --json | jq -e '(.status.staged.image.image.image // "") | startswith("localhost/yubios-reseal:")' >/dev/null; then
+      yubiOS_die "Pending RPM trial. Inspect bootc status --json before any further change."
+    fi ;;
+esac
+case "$cmd" in
   status)
     cmd_status
     if [[ "$NARGS" -eq 0 ]]; then
       echo "Hint: 'sudo yubiOS-upgrade check' looks for a newer image; 'sudo yubiOS-upgrade upgrade' pulls, signs (slot 9a) and stages it." >&2
     fi ;;
   check) cmd_check ;;
+  layer) cmd_layer "$@" ;;
+  verify-layer) cmd_verify_layer ;;
   upgrade|--apply) cmd_upgrade ;;
   resign|--resign) cmd_resign ;;
   rollback|--rollback) cmd_rollback ;;

@@ -851,6 +851,11 @@ for i, (name, payload) in enumerate([(b".linux", b"K"), (b".initrd", b"I"), (b".
 pathlib.Path(path).write_bytes(pe)
 PY
   "$helper" "$primary" "$W/kernel.efi"
+  "$helper" pair "$primary" "$other" "$W/kernel.efi"
+  run "$helper" pair "$primary" "$(printf 'c%.0s' {1..128})" "$W/kernel.efi"
+  [ "$status" -ne 0 ]
+  run "$helper" pair "$other" "$primary" "$W/kernel.efi"
+  [ "$status" -ne 0 ]
   run "$helper" "$other" "$W/kernel.efi"
   [ "$status" -ne 0 ]
   [[ "$output" == *".cmdline does not bind"* ]]

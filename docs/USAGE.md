@@ -18,6 +18,7 @@ and leaves your home directory, application data and local `/usr` changes in pla
 | Run a downloaded program | [Standalone executable or AppImage](#standalone-programs-and-appimages) | Replace the file after verifying the new download |
 | Use a Python tool or a separate Linux environment | [Virtual environment or rootless container](#developer-tools) | Rebuild the environment or pull a new container image |
 | Add a command or library for everyone on one machine | [RPM through the owner transaction](#install-a-host-package) | Update that package through the same helper |
+| Add signed RPMs to a new sealed deployment on this machine | [Owner-signed RPM layer](#stage-an-owner-signed-rpm-layer) | Roll back or switch to a newer base and build a fresh layer |
 | Ship software with every installation | [Build it into the image](#software-for-every-installation) | Deploy a new OS image |
 
 Check the CPU architecture, home directory space and available tools first.
@@ -142,6 +143,7 @@ should stay on this machine or ship as part of a new verified OS.
 | --- | --- | --- |
 | Inspect the RPM and OSTree state | `rpm -q tree`, `rpm-ostree status` | No package or boot changes |
 | Add a local tool | [`sudo yubiOS-usr-txn dnf install tree`](#install-a-host-package) | The writable upper layer and its inventory change. The sealed root digest stays the same. OS rollback leaves the addition in place. |
+| Seal local RPMs into a trial deployment | [`sudo yubiOS-upgrade layer ./package.rpm`](#stage-an-owner-signed-rpm-layer) | The owner signs the new UKI and local OCI manifest. OS rollback removes the layer from the booted system. |
 | Include a package in the verified root | [Build a new image](#software-for-every-installation), then [deploy it with the owner key](#day-2-bootc-upgrades) | The new UKI carries the new composefs digest. Booting the previous image restores its base packages. |
 
 #### Where rpm-ostree fits
@@ -149,10 +151,11 @@ should stay on this machine or ship as part of a new verified OS.
 The main images ship both `rpm-ostree` and `bootc`. On a conventional
 [rpm-ostree deployment](https://coreos.github.io/rpm-ostree/architecture-core/),
 `rpm-ostree install` composes a new deployment from the base commit and
-requested packages. **On the sealed yubiOS images this command has no
-supported path to a new owner-signed boot.** Do not use it for host installs
-or wrap it in `yubiOS-usr-txn`. Its system daemon runs outside the helper's
-private mount namespace.
+requested packages. **Running it directly on a sealed yubiOS host does
+not rebuild the UKI or obtain the owner's signatures.** Do not wrap it in
+`yubiOS-usr-txn`. Its system daemon runs outside the helper's private mount
+namespace. The `layer` command below runs `rpm-ostree install` in container
+mode on a copy of the system image with a temporary OSTree repository.
 
 You can inspect what the two tools see without changing packages.
 
@@ -181,6 +184,88 @@ Kernel installation hooks can sign a UKI for an existing root. The
 only reports pending signatures. Neither creates a new sealed OS from a
 package transaction. The local UKI copies in `/var/lib/yubiOS/oci` do not
 contain a rebuilt OS.
+
+#### Stage an owner-signed RPM layer
+
+**Experimental on x86_64 and aarch64.** Use a recoverable test machine
+running a registry image whose `yubiOS-upgrade --help` lists `layer` and
+`verify-layer`. Start with a healthy, blessed owner boot. Follow the
+[preflight checks](#1-check-the-current-boot-and-target), record the upstream
+reference and current root digest, and resolve any pending upgrade or
+rollback first. Check free space for the rootful Podman store, build files,
+another deployment and the new UKI.
+
+```sh
+sudo df -h /var/tmp /var/lib/containers /sysroot /run/yubiOS/efi
+sudo bootc status --json
+sudo yubiOS-upgrade verify-binding booted
+```
+
+Supply all additions, including any missing dependencies, as regular local
+RPM files for this architecture or `noarch`. Use packages from trusted
+sources. Their scriptlets run as root inside the build container. Each file
+must verify against keys already trusted by the base image. The builder
+disables remote RPM repositories and rejects package replacements and
+changes to protected boot files. Fetching the exact booted OCI manifest
+may still need registry access.
+
+Insert the primary or enrolled backup key. Replace the example filenames
+with your files. Review the package list before authorizing PIV slot
+`9a` PIN and touch requests.
+
+```sh
+sudo yubiOS-upgrade layer ./tool.rpm ./dependency.rpm
+sudo yubiOS-upgrade verify-binding staged
+sudo yubiOS-upgrade verify-binding booted
+sudo yubiOS-upgrade status
+```
+
+The [builder](../usr/lib/yubiOS/uki/rpm-layer.sh) checks the base against
+the running composefs digest, freezes the layer, rebuilds the UKI and
+rechecks both embedded digests after packaging. The [deployment helper](../usr/lib/yubiOS/uki/rpm-deploy.sh)
+uses the owner key on the host for Secure Boot signing and a separate
+detached signature over the local OCI manifest. It never publishes the image.
+It imports the candidate with `bootc switch --download-only`, checks the
+manifest, measured root, package inventory, signed UKI and fallback,
+syncs the owner-signed IMA driver, and arms a counted trial before calling
+`bootc switch --from-downloaded`.
+
+**Stay on the current boot unless the command succeeds and prints
+`RPM_LAYER_STAGED`.** Match its digest, rollback root and boot counter with
+the checks above. Require `ima_driver_sync=verified`. A failed attempt can
+leave a locked download. Inspect `sudo bootc status --json`. Never unlock
+it manually or use `resign` to bypass a failed check.
+
+When all checks pass, run `sudo systemctl reboot`. After login run the
+following checks and review the [boot health and IMA logs](#3-reboot-and-verify).
+
+```sh
+sudo yubiOS-upgrade --verify
+sudo yubiOS-upgrade verify-layer
+sudo yubiOS-upgrade status
+cat /usr/lib/yubiOS/layered-rpms
+```
+
+Expect `RPM_LAYER_BOOT_OK`, `UPGRADE_BOOT_OK` for the staged root and
+`bootcount=blessed`. Verification reads the package database from the
+measured deployment. Local mounts can still shadow files at runtime.
+`RPM_LAYER_PENDING` means the staging boot is still running. A failed
+trial stays unblessed. With a fallback available, repeated failed trials
+can return to the previous deployment and report `UPGRADE_BOOT_ROLLED_BACK`.
+
+To undo a booted layer, [check the rollback entry](#return-to-the-previous-image-if-needed),
+run `sudo yubiOS-upgrade --rollback` once, then reboot after
+`ROLLBACK_STAGED` and run `sudo yubiOS-upgrade --verify`. Require
+`UPGRADE_BOOT_OK` for the previous root.
+
+**Plan the next update.** This operation switches tracking to a local
+`containers-storage` image. Keep its Podman tag and the signed evidence in
+`/var/lib/yubiOS/layers/<composefs-digest>/`. The `upstream` file records
+the original reference. This version accepts one set of additions per
+registry base. To change the set, roll back first. To move to a newer
+registry image, use the same explicit `--image` with `check` and
+`--apply` as described below. That replaces the layer. After verifying
+the new base, submit the desired RPMs again.
 
 ## Customize /usr
 
@@ -312,8 +397,9 @@ These steps require an installed `yubiOS-upgrade` that lists `verify-binding`
 in `yubiOS-upgrade --help`. Earlier images lack this check. Use a trusted
 build containing the updated tools for this procedure.
 
-For a package that must be covered by Secure Boot, the build and the device
-each have a job.
+For a [local sealed layer](#stage-an-owner-signed-rpm-layer), the device
+builds and signs the candidate. For a published image, the build and the
+device each have a job.
 
 1. Add the RPM in `rootfs_prep` in the [production](../Containerfile) or
    [development](../Containerfile.dev) build. Rebuild the target architecture
@@ -349,7 +435,9 @@ digest. Resolve any existing staged deployment first. Check the registry
 output for errors even if the command exits successfully. `update=unknown`
 means the comparison was inconclusive.
 
-- **Tagged image.** The wrapper keeps the configured tag, including `:dev` on the
+- **Local RPM layer.** Choose a trusted new registry image explicitly with
+  `--image` or roll back to the previous base. The RPMs are not replayed.
+- **Tagged registry image.** The wrapper keeps the configured tag, including `:dev` on the
   [development flash](../README.md#flash-from-the-oci-image).
 - **Digest-pinned image.** By default, applying the update switches
   the same repository to `:dev` on a dev image or when
@@ -465,8 +553,8 @@ Require a successful `ROLLBACK_STAGED` with the expected `target=`,
 `signer=db` or `signer=db-backup`, and `ima_driver_sync=verified`. Check
 the entry signers with `sudo yubiOS-upgrade status` before you
 [reboot and verify](#3-reboot-and-verify). A deliberate rollback should
-report `UPGRADE_BOOT_OK` for the chosen older digest. Undo local RPM and
-`/usr` changes separately.
+report `UPGRADE_BOOT_OK` for the chosen older digest. A sealed RPM layer
+follows the deployment. Undo writable `yubiOS-usr-txn` changes separately.
 
 The [Beta gate status](BETA.md#gate-status) tracks hardware validation of
 runtime integrity (OMN-211) and the upgrade, rollback and automatic fallback

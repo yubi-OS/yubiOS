@@ -5,11 +5,17 @@ on:
     - cron: '0 6 * * 1'
   workflow_dispatch:
     inputs:
+      rpm_reseal:
+        description: 'Run only the RPM layer builder and deployment tests on hosted amd64 and arm64 runners.'
+        type: boolean
+        default: false
       from_image:
+        type: string
         description: 'FROM image (current)'
         required: false
         default: 'docker.io/0mniteck/yubios:dev'
       to_image:
+        type: string
         description: 'TO image (target upgrade)'
         required: false
         default: 'docker.io/0mniteck/yubios:dev'
@@ -26,7 +32,53 @@ permissions:
   contents: read
 
 jobs:
+  rpm-reseal:
+    name: Offline RPM and signed UKI (${{ matrix.arch }})
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.rpm_reseal == true }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-26.04
+          - arch: arm64
+            runner: ubuntu-26.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install local image and RPM tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y podman skopeo rpm gnupg shellcheck sbsigntool openssl bats jq
+      - name: Exercise the CLI with simulated PIV, ESP and bootc deployments
+        run: |
+          shellcheck tests/ci/rpm-reseal/*.sh usr/lib/yubiOS/uki/rpm-*.sh
+          bats tests/unit/test-rpm-layer.bats
+          bats --filter 'composefs-binding:' tests/unit/test-enroll-backup-and-upgrade.bats
+      - name: Layer a signed RPM and verify a newly sealed image
+        shell: bash
+        run: |
+          set -euo pipefail
+          tests/ci/rpm-reseal/run.sh 2>&1 | tee "$RUNNER_TEMP/reseal.log"
+      - name: Record measurements
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo '### RPM reseal ${{ matrix.arch }}'
+            echo 'This checks a disposable OCI image and test signatures only. No firmware boot, PIV signing or device upgrade.'
+            echo '```'
+            if [[ -f "$RUNNER_TEMP/reseal.log" ]]; then
+              grep -E '^(INPUT=|CONTROL_ROOT=|LAYERED_ROOT_V[12]=|PASS: |reseal: )' "$RUNNER_TEMP/reseal.log" || true
+            fi
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
   test-upgrade:
+    if: ${{ inputs.rpm_reseal != true }}
     name: bootc upgrade + rollback test
     runs-on: ${{ inputs.run_vm_legs == true && fromJSON('["self-hosted","Linux","ARM64","KVM"]') || 'ubuntu-26.04' }}
     timeout-minutes: 45
@@ -88,6 +140,7 @@ jobs:
           echo "### bootc-upgrade -- SKIP: VM boot legs (amd64 hosted; dispatch run_vm_legs=true for rock1)" >> "$GITHUB_STEP_SUMMARY"
 
   test-homed-migrate:
+    if: ${{ inputs.rpm_reseal != true }}
     name: systemd-homed migration test
     runs-on: ${{ inputs.run_vm_legs == true && fromJSON('["self-hosted","Linux","ARM64","KVM"]') || 'ubuntu-26.04' }}
     timeout-minutes: 30
