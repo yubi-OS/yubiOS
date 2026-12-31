@@ -1,5 +1,7 @@
-# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q66b
+# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q66c
 If GitHub fails to render the math, **[open the equation PDF through Q65e](SSM-Tectonic-recheck.pdf)**.\
+[Q66c results · Event-specific generation](#q66c) · [Data flow](DATAFLOW.md#q66c) · [Replay](q66c/trial/README.md) · [Cosine differences](q66c/trial/README.md#cosine-differences)
+
 [Q66c plan · Quantity, shared objects and vocabulary](#q66c-plan) · [Data flow](DATAFLOW.md#q66c-plan) · [Pilot and cosine differences](q66c/README.md) · [Confirmation](q66c/PLAN.md)
 
 [Q66b results · Quantity and event binding](#q66b) · [Data flow](DATAFLOW.md#q66b) · [Replay](q66b/README.md) · [Cosine differences](q66b/README.md#score-differences)
@@ -7126,3 +7128,84 @@ R_F=\frac{\sum_{i\in F}K_i(1-D_i)}{\sum_{i\in F}K_i}.
 ```
 
 Here $`D_i`$ is complete delivery success. With zero accepted rows, conditional risk is undefined. The [matched substitutions](q66c/unknown-transfer.json) test passage through the filter only. Reused terms and edits limit independence. On 32 independent trials with common error probability and zero observed errors the one-sided 95% upper limit would still be $`1-0.05^{1/32}\approx8.94\%`$. Independent human-adjudicated testing remains open.
+
+<a id="q66c"></a>
+
+## Q66c · Separating the event count from a competing number
+
+[Results](DATAFLOW.md#q66c) · [Protocol](q66c/trial/LOCK.md) · [Evidence and replay](q66c/trial/README.md) · [Pilot](#q66c-plan)
+
+### Generation before selection
+
+Let $`x`$ be one unit-normalized observation, $`y`$ its event count and $`u`$ a different numerical field. In the new training stream each block crosses two values of $`y`$ with two values of $`u`$. The chronological and historical reference rows augment these blocks. Use a ten-dimensional indicator $`e(v)`$ for integers 2 through 11 and the zero vector for an absent or out-of-range nuisance. The 20 output columns target $`Y_i=[e(y_i),e(u_i)]`$.
+
+```math
+X_c=X-\mathbf{1}\bar x^\top,\qquad
+Y_c=Y-\mathbf{1}\bar y^\top,\qquad
+W=(X_c^\top X_c+0.03 I)^{-1}X_c^\top Y_c .
+```
+
+```math
+[s(x),h(x)]=(x-\bar x)^\top W+\bar y^\top .
+```
+
+The [fit](q66c/trial/event-fit.json) uses 3,584 new reports, 1,536 dated references and 1,632 earlier Q65e observations. The first ten scores predict the event count. The last ten measure support for a distractor. The squared loss separates by output column. Removing the nuisance targets changes the fitted event coefficients by at most $`2.78\times10^{-16}`$ in the [diagnostic refit](q66c/trial/ablation.json). Any contribution specific to nuisance supervision must enter through the switch.
+
+Let $`a`$ and $`b`$ be the maximizing original and new event counts. For each of the original, event and nuisance score vectors, compute five features using the top two ordered values and the two proposed counts.
+
+```math
+\phi(v;a,b)=(v_{(1)},v_{(1)}-v_{(2)},v_a,v_b,v_b-v_a).
+```
+
+Use five folds grouped by unordered participant pair to generate out-of-fold ridge scores. The original reader stays frozen. Of 6,752 rows, five fail the route and 2,304 are routed disagreements. These contain 2,178 repairs, 125 harmful substitutions and one double miss. The multinomial switch uses the [pilot loss and decision rule](#q66c-plan) on the 15 features. A tie retains the original. The single double miss makes estimation of the neutral probability particularly fragile. The diagnostic drops the last five features and refits the switch on the same disagreements.
+
+### Paired interventions and delivery
+
+Let $`g(y,u)`$ be the proposed count under controlled edits. A correct response to a quantity edit must distinguish the two totals. Invariance to the other field alone can be achieved by a constant predictor. A stronger block criterion is
+
+```math
+J=\prod_{i=1}^{2}\prod_{j=1}^{2}
+\mathbf{1}\{g(y_i,u_j)=y_i\}.
+```
+
+A missing route fails the block. There are 512 complete quartets, eight per participant pair. The additional three-context panel contains 3,072 reports. Use a single 80-row block per dyad in the paired comparisons.
+
+For a menu $`M_i`$, let $`A_i`$ indicate whether the gold fact occurs anywhere, $`S_i`$ whether the selector picks it and $`D_i`$ whether decoding the re-embedded caption returns it. This gives an exact accounting of final misses.
+
+```math
+\sum_i(1-D_i)=
+\sum_i(1-A_i)+\sum_i(A_i-S_i)+\sum_i(S_i-D_i).
+```
+
+The first term is a generation loss. The second is a selection loss conditional on availability. The last is a signed net change. Retain the individual transitions because equal totals can hide changes in opposite directions. Time is excluded from this vector endpoint.
+
+Each menu retains all 29 differences from the original wide winner, as in the pilot. For budget $`k\in\{9,29\}`$ let $`j_m(k)`$ denote its own field winner on the first $`k`$ options. The extra-cost cosine control chooses the switched winner over the original when
+
+```math
+\Delta_{i,m,j_m(k)}-\Delta_{i,0,j_0(k)}>0 .
+```
+
+This comparison cancels the common origin, including for nine-option menus. The union of the two menus costs up to $`2k`$ positions. If $`\delta_i`$ is the difference of delivered successes, resample 64 whole dyads with replacement for 20,000 draws. Use the lower empirical quantile at $`0.05/12`$ on the mean difference. The [engineering trial](q66c/trial/scores.json) reuses vocabulary and templates. These conditional comparisons cannot complete the missing human confirmation.
+
+### Scope, distribution and unknown predicates
+
+For ordered object occurrences $`O=(o_1,\ldots,o_m)`$ and recipients $`R=(r_1,\ldots,r_n)`$, the [reader](../../../tools/rbf-field/q66c_scope.py) constructs a set of licensed links before interpreting individual transfers.
+
+```math
+L=
+\begin{cases}
+\{(o_i,r_1):1\le i\le m\} & \text{shared recipient},\\
+\{(o_i,r_i):1\le i\le m\} & \text{respectively},\ m=n,\\
+O\times R & \text{explicit distribution to each}.
+\end{cases}
+```
+
+These are guarded grammar rules. Unresolved alternatives do not license a Cartesian product. Under a common, explicit wide-scope denial, $`\neg(P\lor Q)`$ implies both denials. The analogous step for a negated conjunction is invalid. Each projected edge must preserve the original trigger, role and object offsets. A date that modifies the noun remains item evidence. Only a licensed event clock changes the day of the fact. Report scoring retains the difference between an explicit empty answer and deferral.
+
+The [inventory model](q66c/trial/inventory-model.json) uses a separate binary ridge target for verbs unavailable in the six-verb inventory. Its 5,376 earlier observations contain 128 positive targets. The penalty is 0.1. With $`h_v`$ the real-valued score, the primary screening rule is
+
+```math
+K(x)=K_{\rm pair,99}(x)\,\mathbf{1}\{h_v(x)<0.25\}.
+```
+
+The threshold is a development choice. The score is not a probability. A rejected vector counts as a miss for unconditional recall. The [archived checks](q66c/trial/preservation.json) use the original paired draws on primary records. For the date-stripped view, when affected row outcomes are unavailable, bound each possible change in a block rate by its worst and best allowed values. Adding those extrema to the archived lower quantile bounds the new quantile by monotonicity. A bound straddling the preservation floor of $`-0.02`$ is unresolved. All 16 checks remain unchanged for count correction alone on these exposed records.

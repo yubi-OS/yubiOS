@@ -2,6 +2,8 @@
 
 **Current SSM default** · [Q65e inference and compatibility](#q65e-default) · [Install and verify the SSM model weights](weights/README.md) · [Equation PDF through Q65e](SSM-Tectonic-recheck.pdf)
 
+[Q66c results · Event-specific generation](#q66c) · [Math](MATH.md#q66c) · [Replay](q66c/trial/README.md) · [Cosine differences](q66c/trial/README.md#cosine-differences)
+
 [Q66c plan · Quantity, shared objects and vocabulary](#q66c-plan) · [Math](MATH.md#q66c-plan) · [Pilot and cosine differences](q66c/README.md) · [Confirmation](q66c/PLAN.md)
 
 [Q66b results · Quantity and event binding](#q66b) · [Math](MATH.md#q66b) · [Replay](q66b/README.md) · [Cosine differences](q66b/README.md#score-differences)
@@ -4958,3 +4960,80 @@ The [separately authored challenge](q66c/challenge-results.json) used model-writ
 The [preselection test](q66c/unknown-transfer.json) asks whether an unavailable name or verb gets through to the generator. Passing is a potential error, not a measured assertion. The native route passed 93 of 96 unsupported observations. A threshold on the second strongest name retained all 512 familiar reports and 32 familiar controls. It rejected all 61 routed substitutions containing unfamiliar names and let through **all 32 unfamiliar-verb-only cases**. On the earlier dated panel the same rule retained 3,006 of 3,072. Adding a verb peak check retained 503 of 512 and 31 of 32 controls while still passing 30 unsupported verbs. The stricter gap rule retained 479 of 512 and passed 25. These cutoffs are exploratory.
 
 The next comparison needs a generator that distinguishes identifiers from counts, an event-specific decision about background quantities, explicit scope for distributive language and a predicate-specific way to defer. The [plan](q66c/PLAN.md) retains the six delivered endpoints against two comparators, all 16 preservation checks, source safety and independent human review. The pilot does not qualify any reader for promotion.
+
+<a id="q66c"></a>
+
+## Q66c · Does generating the event count first improve delivery?
+
+[Equations](MATH.md#q66c) · [Trial and controls](q66c/trial/LOCK.md) · [Reproduce](q66c/trial/README.md) · [Ordered cosine differences](q66c/trial/README.md#cosine-differences) · [Original plan](#q66c-plan)
+
+**Yes on the controlled vector trial.** With the same 29 positions and the same Q65e field reader, the new generator delivered 3,947 complete facts against 3,030 for Q65e and 3,401 for ordinary ridge. It improved the number offered to the selector. Predicate choice, explicit absence and unfamiliar vocabulary still block a default change.
+
+### S0–S3 · Separate an event count from other numbers
+
+[Training](q66c/trial/learn.json) crosses two event counts with two other numbers in 896 scenarios. A file identifier, a day or a quantity in a draft can change while the transfer itself stays fixed. The [event reader](../../../tools/rbf-field/q66c_event.py) fits these 3,584 observations together with 1,536 earlier Q66b date references and 1,632 Q65e reports. Fit the switch on out-of-fold disagreements. At inference it sees one vector. The original and new count readers disagreed on 1,375 of 5,120 reports. The switch changed 1,268 counts before retrieving any candidate keys.
+
+The [fresh panel](q66c/trial/reports-gold.json) has 64 participant pairs, 512 distinct six-field facts and 5,120 controlled reports. The new training quartets use different pairs. The two older training streams include 60 of the test pairs. No test fact occurs in the combined fit. This checks new combinations of familiar people, verbs and items. Repeated views remain in their parent block.
+
+The 160 additional [vocabulary probes](q66c/trial/open-gold.json) test the limits of that inventory. [Lossless packets](q66c/trial/codec.json) restored all 5,280 texts and vectors exactly. Compact mode retained all texts and changed coordinates by at most 0.00000383. The trial used lossless values.
+
+### S4–S11 · Chart transport
+
+[Signed margins](q66c/trial/transport.json) are separate diagnostics. On the 5,120 controlled reports, sender signs were correct in 3,237 at CLS, 3,244 at the frame, 3,037 at the prefix and 3,038 at the lens. The plane yielded 2,974 and the curve 2,952. Edit, null and Walsh each yielded 2,860. Class, field and unsigned-field scores yielded 2,754, 2,820 and 2,574. The source-text control scored 5,108. Across 5,272 routed queries including vocabulary probes, the lens reduced the mean effective key count from 10.74 to 8.31. Maximum chart reconstruction error was 3.34 × 10⁻¹⁶ or less. These margins did not choose the count or the winning caption.
+
+### S12–S15 · Fixed selector, different candidates
+
+All rows below use the same 5,120 targets. Offered requires the entire signed fact anywhere in the menu. Passive checks only the sender, carrying other fields. Full return starts again from the selected caption's embedding with the undated Q65e wide reader. It runs independently of the passive check. No vector score includes a calendar day.
+
+| Policy | First-pass positions | Offered | Selected | Passive | Full return |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Q65e | 29 | 3,674 | 3,030 | 3,024 | 3,030 |
+| Ordinary Q66b ridge | 29 | 4,157 | 3,401 | 3,393 | 3,401 |
+| Paired Q66b ridge | 29 | 4,076 | 3,326 | 3,318 | 3,326 |
+| Pilot switch | 29 | 4,157 | 3,396 | 3,389 | 3,396 |
+| New count unconditionally | 29 | 4,745 | 3,917 | 3,909 | 3,917 |
+| **Q66c primary** | **29** | **4,777** | **3,947** | **3,939** | **3,947** |
+| Q65e | 9 | 3,591 | 3,085 | 3,079 | 3,085 |
+| Q66c | 9 | 4,677 | 4,027 | 4,019 | 4,027 |
+| Cosine between two nine-option winners | Up to 18 | 4,737 | 3,310 | 3,304 | 3,310 |
+| Cosine between two wide winners | Up to 58 | 4,850 | 3,234 | 3,228 | 3,234 |
+
+[Paired results](q66c/trial/scores.json). The primary reader repaired 971 Q65e misses and broke 54 correct facts. It gained in every dyad. The delivered increase was 17.91 percentage points with a one-sided lower bound of +15.48 points. Against ordinary ridge it gained 10.66 points, lower bound +8.44. Switching instead of always replacing the number contributed 38 repairs and eight losses. In the [diagnostic refit](q66c/trial/ablation-results.json), removing just the five nuisance scores raised delivery from 3,947 to 3,949. The trial supports better count generation. It provides no evidence that explicit distractor scores improved the switch.
+
+The largest gains occurred on record identifiers, from 3 to 245 complete facts out of 256, and on new docket wording, from 2 to 196. Other draft quantities improved from 168 to 187. Prices fell from 149 to 141. When the day equaled the quantity, the new reader fell from 739 to 728 of 1,024. Both readers recovered all 1,024 plain reports. Across the 512 number-edit quartets the correct count survived every edit in 353 groups against 154 previously. The unguarded event head ranked the true count in its top two on 5,017 reports, a diagnostic ceiling before selection.
+
+Of the 1,173 primary failures, 343 lacked the complete fact in the menu and 830 lost it during selection. All 1,173 wrong choices survived the full return. The returned participant direction was right in 4,634 cases, predicate in 4,704, count in 4,777, polarity in 5,115 and item in all 5,120. These errors overlap.
+
+[Budget diagnosis](q66c/trial/budget.json). The extra 20 positions made 100 additional targets available and recovered 46 of them. Restricting to nine options repaired 131 decisions and broke 51. In 126 of the repairs only the verb was wrong. Nine won in 16 blocks and lost in 17, with a lower bound of −0.09 percentage points against 29. The observed 80-fact lead does not establish superiority. Against Q65e at nine options the gain was 942 facts with a positive lower bound of +15.92 points.
+
+The 29-position original and new policies used 16,868 and 14,008 distinct direct keys on the controlled reports. Their nine-position versions used 9,618 and 7,985. Across all arms and vocabulary controls the run needed 23,266 new direct keys and 3,240 new feedback strings after cache reuse. The [score receipts](q66c/trial/README.md#cosine-differences) include all 209,235 first-pass cosine offsets across the 7,215 distinct within-query menus, with the passive and full return differences for every selected caption.
+
+### Source route · Bind objects, recipients and dates together
+
+The [reader](../../../tools/rbf-field/q66c_scope.py) checks a shared predicate before emitting each occurrence. “Respectively” aligns two ordered lists of equal length. Explicit “each” can distribute a list to multiple recipients. An unresolved group does not license an individual allocation. The projection keeps the original noun and count offsets and checks the verb and participants after masking siblings. A date printed on an item remains attached to the item. A separate event date survives literal delivery.
+
+The [fresh challenge](q66c/trial/source.json) has 24 separately authored contrast triplets. Strict correctness requires the right outcome state and the entire multiset of delivered facts. These reports and labels were model-authored without human adjudication.
+
+| Strict outcome | Q65e | Q66b | Pilot | Q66c |
+| --- | ---: | ---: | ---: | ---: |
+| All 72 reports | 23 | 38 | 46 | 63 |
+| 55 nonempty reports | 9 | 21 | 33 | 49 |
+| 13 required deferrals | 10 | 13 | 13 | 13 |
+| 4 explicit empties | 4 | 4 | 0 | 1 |
+| Matched occurrences of 101 | 9 | 37 | 59 | 93 |
+
+The [recount](q66c/trial/source-results.json) found 17 repairs and no losses versus the pilot, with a lower bound of +9.72 percentage points under the specified triplet resampling. Against Q66b the new reader repaired 28 and lost three. It introduced no extra assertion or literal return drift on this challenge. It stayed silent on all 17 reports without facts, but failed to identify three explicit empties. Among nonempty reports it deferred on two and returned four partial answers.
+
+On overlapping subgroups Q66c recovered 8/9 time-qualified reports, 40/46 with participants outside the vector vocabulary and 7/8 with verbs outside the six original predicates. The extended source grammar already knew most of those verbs. It missed the one genuinely unlisted predicate. Remaining errors include omitted repeated words, distribution expressed after the noun, separate event dates and contrastive clauses.
+
+On the exposed Q66b controls the new reader tied the pilot at 2,480/2,688 exact nonempty reports, 2,224 of 2,432 joint count-and-day records, 1,200/1,344 expanded-verb reports and 1,240/1,344 new-name reports. Neither reader matched any of the 33 strict facts from 40 historical letters. Each added one unsupported fact. No inference about general-purpose prose follows from the controlled gain.
+
+### Vocabulary support and preservation
+
+The [preselection test](q66c/trial/support.json) uses 32 sets of five matched reports. Each set has one familiar control, substitutions of one name, two names, a verb, and both names plus the verb. A familiar control reuses a positive fact from its block under different wording. The native route passed 120/128 unavailable cases. The pilot name threshold and the new combined rule each kept 5,099/5,120 familiar reports, all 32 matched controls and no unavailable name. With the same familiar coverage, the new predicate score reduced verb-only passes from 32 to 20. All 20 surviving unsupported cases returned an incorrect familiar caption. Filtering also removed 15 correct deliveries from the 5,120 familiar cases, leaving 3,932 correct. On the separate 32 familiar controls, 31 returned the correct fact.
+
+The [preservation screen](q66c/trial/preservation.json) found identical counts and menus on the 1,627 routed records out of 1,632 earlier Q65e reports, both with and without weekday text. All 16 archived lower bounds were unchanged for count correction alone. The optional inventory filter rejected an additional 374 primary and 333 date-stripped records. It failed 12/16 primary checks and left all 16 date-stripped bounds unresolved. The primary inputs entered the fit. This is an in-sample regression check and its paired date edit.
+
+### Reviewer decision
+
+Keep Q65e as the default. The controlled comparisons do not clear the [confirmation requirements](q66c/PLAN.md). Explicit empty recognition regressed against Q66b, inventory screening lost supported events, several source controls tied the pilot and both correspondence collections remain unresolved. The study still lacks two new, independently human-adjudicated collections, a joint power calculation and author-disjoint replication. Next, separate evidence for an unavailable predicate from evidence for a competing proposal, and distinguish explicit absence from deferral before expanding the source grammar again.

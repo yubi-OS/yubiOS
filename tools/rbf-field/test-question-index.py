@@ -20,7 +20,7 @@ class QuestionIndex(unittest.TestCase):
         keys = [str(i) for i in range(1, 66)]
         for base in ("36", "51", "62", "64", "65"):
             keys.insert(keys.index(base) + 1, base + "b")
-        keys.extend(["65c", "65d", "65e"])
+        keys.extend(["65c", "65d", "65e", "66", "66b", "66c"])
         self.audit.write_text("".join(
             f"| {k}. Study | S0 | Outcome | [Evidence](MATH.md#transport) |\n"
             for k in keys
@@ -45,7 +45,7 @@ class QuestionIndex(unittest.TestCase):
             self.check()
 
     def test_unindexed_question(self):
-        self.flow.write_text(self.flow.read_text() + "## Q66 · Another question\n")
+        self.flow.write_text(self.flow.read_text() + "## Q67 · Another question\n")
         with self.assertRaisesRegex(ValueError, "DATAFLOW.md"):
             self.check()
 
