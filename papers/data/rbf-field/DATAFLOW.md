@@ -2,6 +2,8 @@
 
 **Current SSM default** · [Q65e inference and compatibility](#q65e-default) · [Install and verify the SSM model weights](weights/README.md) · [Equation PDF through Q65e](SSM-Tectonic-recheck.pdf)
 
+[Q66c plan · Quantity, shared objects and vocabulary](#q66c-plan) · [Math](MATH.md#q66c-plan) · [Pilot and cosine differences](q66c/README.md) · [Confirmation](q66c/PLAN.md)
+
 [Q66b results · Quantity and event binding](#q66b) · [Math](MATH.md#q66b) · [Replay](q66b/README.md) · [Cosine differences](q66b/README.md#score-differences)
 
 [Q66b plan · Quantity, time and event binding](#q66b-plan) · [Math](MATH.md#q66b-plan) · [Development probes](q66b/PLAN.md)
@@ -4896,3 +4898,63 @@ On the [same 128 inputs from bare vectors](q66b/open-bare.json), Q66b recovered 
 A [separate diagnostic](q66b/clock-fix.json) lets an explicit trailing day qualify a coordinated receipt. It repaired the exposed example and left other assertions unchanged across 4,156 records. On [48 new blind reports](q66b/clock-holdout-results.json) it changed no decisions. Strict matching gave zero of 40 facts because the 24 emitted items retained plural forms while the labels used singular heads. Normalizing number after scoring gives 24 matched facts and leaves 16 misses. On 24 additional targeted reports, exact facts rose from 7 to 18 of 33, and assertions on ambiguous rows fell from four to zero. Fifteen second objects were still missing. Keep this correction separate from the frozen result.
 
 [Packet replay](q66b/source-transport.json) recovered all 152 sampled reports with their metadata and decision traces. All 86 captions survived literal reparse. Only one caption came from correspondence, and its date error survived too. The strongest remaining test is to carry multiple objects and their own clocks across a shared predicate, preserve the original text alongside normalized object labels, and learn when to retain the old quantity on a single observation. A new author-disjoint, human-adjudicated replication and the full preservation checks are still required.
+
+<a id="q66c-plan"></a>
+
+## Q66c · Can SSM tell which number belongs to which object?
+
+[Research and confirmation plan](q66c/PLAN.md) · [Math](MATH.md#q66c-plan) · [Reproduce the pilot](q66c/README.md) · [Cosine differences](q66c/README.md#score-differences)
+
+**Development decision.** Keep Q65e as the default. Q66b improved dated counts at a cost to earlier reports. A learned switch recovered most of the earlier performance and helped when the date competed with the count. It still made damaging substitutions in sentences about other quantities. The [new readers](../../../tools/rbf-field/q66c_cli.py) are opt-in experiments. No confirmation set has been opened.
+
+### S0–S3 · Keep source evidence and vector evidence separate
+
+The [pilot](q66c/PILOT.md) uses 640 new Cloudflare BGE-M3 CLS queries. Among them, 32 participant pairs outside the Q66b vector trial each supply two facts in eight contexts. The remaining 128 inputs change names, verbs or both around a matched control. The [generator](../../../tools/rbf-field/q66c_panel.py) screens the specified earlier records for repeated text and familiar-panel facts. Names and wording patterns can recur. These are controlled contrasts, with voice and sign fixed within each pair.
+
+The [lossless codec](q66c/codec.json) restored all 640 texts and float32 vectors exactly. Compact mode restored all 640 texts with a maximum absolute coordinate error of 0.00000361. Inference used lossless values. No input text, opposing observation or evaluation day reaches the vector switch.
+
+### S4–S11 · Measure the direction carried by the chart
+
+Each proposed pair supported a 16-key [diagnostic chart](q66c/transport.json). Across the 512 familiar reports the correct sign appeared 289 times at CLS, 322 at the frame, 359 at both prefix and lens, 341 on the plane and 349 on the curve. Edit, null and Walsh gave 280 each, class 244, field 223 and the unsigned-field control 251. Mean effective key count fell from 10.68 to 8.46 at the lens with no net directional gain. The largest Walsh reconstruction error was 2.78 × 10⁻¹⁶. The text-overlap control scored 512 using the source. These measurements do not supply the recognition decision.
+
+### S12–S15 · Select a count before buying one menu
+
+The [switch](q66c/gate.json) compares the original and ordinary ridge counts. It estimates whether changing the count repairs or damages the result. On disagreements, the pilot requires more than twice as much estimated probability of repair as of damage. The selected count fills all 29 positions before the frozen Q65e field scorer runs. All four arms use the same positions and wording styles. Candidate strings change with the quantity. The switch changed 66 of 89 disagreements.
+
+| Reader on 512 reports | Correct count | Full fact offered | Selected | Passive sender readback | Full second decode |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Q65e wide | 393 | 393 | 374 | 374 | 374 |
+| Q66b paired penalty | 418 | 418 | 399 | 399 | 399 |
+| Ordinary ridge | 435 | 435 | 416 | 416 | 416 |
+| Selective correction | 431 | 431 | 412 | 412 | 412 |
+
+The [paired recount](q66c/vector.json) gives 50 repairs and 12 losses versus Q65e. The gain was 7.42 percentage points with a descriptive 95% interval of 3.71 to 11.33 points across 32 resampled pairs. Against ordinary ridge the switch repaired seven and broke eleven, a difference of −0.78 points with interval −2.73 to 1.17. The pilot cannot establish superiority over ordinary ridge. In earlier five-fold development checks the switch retained 1,626 of 1,632 counts against the original 1,627. Ordinary ridge retained 1,342. The full preservation bounds remain untested.
+
+| Context, 64 reports each | Q65e | Ordinary | Selective | Either winner correct |
+| --- | ---: | ---: | ---: | ---: |
+| Plain | 64 | 64 | 64 | 64 |
+| Weekday | 64 | 64 | 64 | 64 |
+| Day equals count | 59 | 59 | 59 | 59 |
+| Competing day | 39 | 61 | 60 | 61 |
+| Date first | 59 | 60 | 60 | 60 |
+| Written quantity and competing day | 41 | 60 | 58 | 60 |
+| Record identifier | 2 | 17 | 9 | 17 |
+| Other quantity in a draft | 46 | 31 | 38 | 50 |
+
+[Post-pilot diagnosis](q66c/regret.json). The last column uses hindsight. Eight of eleven missed repairs involved record identifiers. All twelve damaged facts involved an unrelated quantity in the draft. Choosing by cosine between both winners reached 400 with 28 repairs and two losses. This requires both menus on disagreements. The original, paired, ordinary and selective policies used 2,920, 3,012, 2,944 and 2,925 distinct direct keys respectively. Across arms, 187 selected captions led to 205 distinct passive strings and 3,274 second-menu strings before reuse.
+
+Passive readback recovers only the sender and carries the other fields. The second decode re-embeds the selected undated caption and runs Q65e again. All 100 incorrect selective facts survived unchanged. Participants were correct in 494 reports, verb in 501, count in 431, polarity and item in all 512. Errors overlap. None of these six-field scores establish the event day.
+
+### Source route · Separate objects sharing a predicate
+
+The [source reader](../../../tools/rbf-field/q66c_bind.py) hides sibling objects with spaces to keep source offsets stable. For two to four distinct, positively coordinated quantified objects it requires independent agreement on the predicate, participants and event clock. Every count and item must map to its own occurrence and survive literal reparse. Ambiguous coordination is withheld. The reader keeps separate evidence for review.
+
+On the [exposed Q66b panel](q66c/binding.json), complete nonempty reports rose from 2,352 to 2,480 of 2,688. All 128 repairs involved shared objects. Matched facts rose from 2,736 to 2,992 of 3,200 with no controlled extras. On the 40 historical letters both readers still matched **zero of 33** facts and emitted one extra.
+
+The [separately authored challenge](q66c/challenge-results.json) used model-written triplets with frozen labels. Strict outcomes rose from 26 to 42 of 60, with 17 repairs and one loss. Complete nonempty reports rose from 11 to 28 of 43. Matched events rose from 25 to 59 of 88 with no extras or literal drift. The revised reader deferred on twelve nonempty reports and returned three partial answers. It correctly deferred on all 14 unresolved cases but recognized none of three explicit empties, down from one. It missed all target events involving “each”, “respectively” or item-specific dates. No human adjudication is implied.
+
+### Vocabulary support and the reviewer decision
+
+The [preselection test](q66c/unknown-transfer.json) asks whether an unavailable name or verb gets through to the generator. Passing is a potential error, not a measured assertion. The native route passed 93 of 96 unsupported observations. A threshold on the second strongest name retained all 512 familiar reports and 32 familiar controls. It rejected all 61 routed substitutions containing unfamiliar names and let through **all 32 unfamiliar-verb-only cases**. On the earlier dated panel the same rule retained 3,006 of 3,072. Adding a verb peak check retained 503 of 512 and 31 of 32 controls while still passing 30 unsupported verbs. The stricter gap rule retained 479 of 512 and passed 25. These cutoffs are exploratory.
+
+The next comparison needs a generator that distinguishes identifiers from counts, an event-specific decision about background quantities, explicit scope for distributive language and a predicate-specific way to defer. The [plan](q66c/PLAN.md) retains the six delivered endpoints against two comparators, all 16 preservation checks, source safety and independent human review. The pilot does not qualify any reader for promotion.

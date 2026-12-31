@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q66b
 If GitHub fails to render the math, **[open the equation PDF through Q65e](SSM-Tectonic-recheck.pdf)**.\
+[Q66c plan · Quantity, shared objects and vocabulary](#q66c-plan) · [Data flow](DATAFLOW.md#q66c-plan) · [Pilot and cosine differences](q66c/README.md) · [Confirmation](q66c/PLAN.md)
+
 [Q66b results · Quantity and event binding](#q66b) · [Data flow](DATAFLOW.md#q66b) · [Replay](q66b/README.md) · [Cosine differences](q66b/README.md#score-differences)
 
 [Q66b plan · Quantity, time and event binding](#q66b-plan) · [Data flow](DATAFLOW.md#q66b-plan) · [Development probes](q66b/PLAN.md)
@@ -7025,3 +7027,102 @@ On resolved records the joint endpoint compares multisets of (quantity, day) pai
 These intervals condition on the measured template families. All 128 dyads had zero extra controlled assertions. If the dyads were independent Bernoulli trials with common risk, a one-sided 95% upper limit for at least one such error in a dyad would be $`1-0.05^{1/128}\approx 2.31\%`$. Reused names and patterns limit that interpretation.
 
 For correspondence, pool the matched counts within each collection as $`F_1=2M/(|G|+|P|)`$, matching each occurrence at most once. Both denominators are positive and both strict scores are zero for all readers. Four presidents and one letter writer cannot support the proposed author-level confirmation. [Blind passes and adjudication](q66b/adjudication.md) document the model labels. The [clock follow-up](q66b/clock-holdout-results.json) stays separate from these scores.
+
+<a id="q66c-plan"></a>
+
+## Q66c · When should a quantity change, and what does it modify?
+
+[Confirmation plan](q66c/PLAN.md) · [Data flow](DATAFLOW.md#q66c-plan) · [Public replay](q66c/README.md)
+
+### The cost of replacing one field
+
+Let $`a`$ denote the original Q65e quantity and $`b`$ the ordinary ridge estimate from Q66b. When the event route fires and they disagree, the true count $`y`$ yields three disjoint outcomes. Index zero means both miss, index one repairs a miss and index two damages a correct count.
+
+```math
+T = \mathbf{1}\{y=b\}+2\mathbf{1}\{y=a\},
+\qquad a\ne b .
+```
+
+The [switch](../../../tools/rbf-field/q66c_switch.py) uses twelve scores from one vector. For each of the two heads use its peak, top-two gap and advantage at its own choice over the other. Add the paired head's advantage for $`b`$ and its agreement with $`b`$, then the ordinary day peak, both day scores at $`a,b`$ and their difference. No opposite report, source clock or evaluation label enters prediction. Standardize on training disagreements, floor the scale at $`10^{-6}`$, clip to $`[-5,5]`$ and prepend an intercept to obtain $`z`$. The [fit](q66c/gate.json) uses 240 gradient steps on 518 disagreements, with 11, 212 and 295 examples in classes zero, one and two.
+
+```math
+p_j(z)=\frac{\exp(w_j^\top z)}{\sum_{k=0}^2\exp(w_k^\top z)},
+\qquad
+L(W)=-\frac{1}{n}\sum_i \log p_{T_i}(z_i)
++\frac{0.025}{2}\sum_{j=0}^2\sum_{k=1}^{12}w_{jk}^2 .
+```
+
+For unit repair benefit and damage cost $`\lambda`$, the estimated incremental utility of replacement is
+
+```math
+\widehat U(z)=p_1(z)-\lambda p_2(z),
+\qquad
+\widehat y =
+\begin{cases}
+b & a\ne b\ \text{and}\ \widehat U(z)>0,\\
+a & \text{otherwise}.
+\end{cases}
+```
+
+The pilot chose $`\lambda=2`$ before scoring. This is a research cost assumption. The decision is optimal for this two-action utility if the probabilities are correct. A count improvement may leave the wrong sender or verb in place. Missing routes receive no credit. [Historical cross-fitting](q66c/gate.json) splits the switch by unordered participant pair into five folds and keeps the underlying generators fixed. The two historical views with and without weekday text share examples.
+
+### What better selection could recover
+
+Let $`A_i,B_i`$ be exact six-field success after the full return path for the original and ordinary winners. Let $`g_i`$ be one on a switch. Conditional on these two already scored winners, the best attainable hindsight total and the lost opportunities are
+
+```math
+H=\sum_i\max(A_i,B_i),
+\qquad
+D=\sum_i\big[(1-g_i)A_i+g_iB_i\big].
+```
+
+```math
+H-D=\sum_i(1-g_i)(1-A_i)B_i+\sum_i g_i A_i(1-B_i).
+```
+
+[Observed](q66c/regret.json) $`435-412=11+12`$. A perfect choice between these two winners still misses 77 of 512 reports. Adding the paired winner lifts the ceiling to 437. This bound concerns delivered winners only. Candidate generation or reranking can change it. For record identifiers the ceiling is 17/64 and eight recoverable repairs were missed. For background quantities it is 50/64 and all twelve harmful switches occurred there.
+
+The [post-pilot control](../../../tools/rbf-field/q66c_regret.py) buys both winners and switches only on positive cosine difference. With observation $`x_i`$, candidate key $`k_{imj}`$ at menu $`m`$ and position $`j`$, and field scorer winner $`j_{im}`$, all first-pass differences share one origin.
+
+```math
+\Delta_{imj}=\cos(x_i,k_{imj})-\cos(x_i,k_{i0j_{i0}}),
+\qquad
+g_i^{\rm cos}=\mathbf{1}\{\Delta_{i2j_{i2}}>0\}.
+```
+
+Cosine recovered 400 reports with 28 repairs and two losses. The learned switch recovered 412 with 50 repairs and twelve losses. Their realized two-to-one utilities against the original on **complete facts** were 24 and 26 respectively, before charging for the extra menu. The gate trained on counts. Keep both outcomes and costs visible.
+
+### Binding a shared predicate
+
+For each quantified object occurrence $`j`$, retain its source offsets $`I_j`$. Mask the sibling spans with spaces, leaving all original coordinates intact. Let $`s_j`$ hold the actor, recipient and verb links, clock evidence and resolved day of the resulting single assertion. For a licensed affirmative list with a common signature the reader returns an occurrence multiset
+
+```math
+s_1=\cdots=s_m,\qquad
+E=\{\!\{(s_j,n_j,o_j,I_j)\}_{j=1}^m\!\},
+\qquad 2\le m\le4 .
+```
+
+Each count $`n_j`$ and item $`o_j`$ must link back to its own span. The common signature alone cannot license distribution. In particular $`\neg(P\land Q)`$ does not imply $`\neg P\land\neg Q`$. The [projection rule](../../../tools/rbf-field/q66c_bind.py) withholds unresolved coordination. Report exactness requires both the correct outcome state and equality of the decoded fact multisets. Offsets remain provenance. An empty prediction and a deferral therefore receive different scores.
+
+### Vocabulary support and risk
+
+For each candidate name, sum its actor and recipient scores. Take the second largest such sum to measure support for two participants. A separate statistic takes the largest verb score. The [probe](q66c/unknown.json) also tests gaps to the next competitor. For $`d`$ chosen statistics and $`n=1536`$ familiar calibration rows, retain an event route when every empirical lower rank clears its cutoff.
+
+```math
+r_j(x)=\frac{1+\sum_{i=1}^n\mathbf{1}\{s_j(x_i)\le s_j(x)\}}{n+1},
+\qquad
+K(x)=\mathbf{1}\{\text{event route}\}
+\prod_{j=1}^d\mathbf{1}\{r_j(x)>\alpha/d\}.
+```
+
+Tied scores at the empirical threshold pass. The nominal level describes the familiar calibration tail. It supplies no bound on unknown inputs. For familiar cases $`F`$ and unavailable vocabulary $`U`$, report known coverage and unknown pass rate separately. Once delivery has been measured, also report conditional error for accepted familiar rows.
+
+```math
+C_F=\frac{\sum_{i\in F}K_i}{|F|},
+\quad
+P_U=\frac{\sum_{i\in U}K_i}{|U|},
+\quad
+R_F=\frac{\sum_{i\in F}K_i(1-D_i)}{\sum_{i\in F}K_i}.
+```
+
+Here $`D_i`$ is complete delivery success. With zero accepted rows, conditional risk is undefined. The [matched substitutions](q66c/unknown-transfer.json) test passage through the filter only. Reused terms and edits limit independence. On 32 independent trials with common error probability and zero observed errors the one-sided 95% upper limit would still be $`1-0.05^{1/32}\approx8.94\%`$. Independent human-adjudicated testing remains open.
