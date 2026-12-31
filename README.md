@@ -95,15 +95,24 @@ or research note as evergreen.
 
 ## Flash from the OCI image
 
-Use the [flash workflow](.github/workflows/ci_flash-device-e2e.yml) and its
-[guarded installer](scripts/flash-device-e2e.sh). It prepares a 512 MiB FAT32
-EFI System Partition (p1) and a 16 GiB ext4 root with fs-verity enabled (p2).
-It mounts p2 at `/mnt/yubios-sd-target` and p1 at `/mnt/yubios-sd-target/boot`.
-Rootful Podman binds that tree at `/target` and shares `/var/lib/containers`.
+For a complete flash, use the [workflow](.github/workflows/ci_flash-device-e2e.yml)
+and [installer](scripts/flash-device-e2e.sh). They prepare the disk, install
+the OS, stage and verify the EFI files, and write board firmware where needed.
 
-The commands below show the **arguments inside the installer containers**,
-with values from the December 30 flashes. They depend on the flasher's
-mounts, image store and safety checks. The digests identify those runs only.
+The Docker commands below run **only the filesystem installation step** on a
+Linux host matching the target architecture. Use a local, rootful Docker
+daemon. Verify the target device before running either command. Both expect
+these partitions to be mounted already.
+
+| Partition | Filesystem | Host mount | Container mount |
+|---|---|---|---|
+| p2, 16 GiB root | ext4 with fs-verity enabled | `/mnt/yubios-sd-target` | `/target` |
+| p1, 512 MiB EFI System Partition | FAT32 | `/mnt/yubios-sd-target/boot` | `/target/boot` |
+
+Docker runs the pinned image and `bootc` fetches the same digest over the
+network with `registry:`. The December 30 CI runs used rootful Podman with
+`--source-imgref="containers-storage:${IMAGE}"` for the locally stored image.
+Both examples keep the recorded `:dev` upgrade target.
 
 ### x86_64 UEFI from rock1
 
@@ -123,12 +132,27 @@ on ARM64 with `podman run --rm --pull=never --arch arm64` and the
 The AMD64 image supplies the OS, `EFI/BOOT/BOOTX64.EFI`, UKI and certificates.
 The script skips Rockchip firmware.
 
+**Docker on an x86_64 Linux host.** To flash from ARM64 rock1, use the
+workflow above. It supplies the cross-architecture `bootctl` wrapper.
+
 ```sh
-exec taskset -c 0 bootc install to-filesystem \
-  --source-imgref="containers-storage:docker.io/0mniteck/yubios@sha256:be305ef318314a5589c9a0009a7c1b0d160c4e6d008287cc9779874733038ae8" \
-  --target-imgref="docker.io/0mniteck/yubios:dev" \
-  --composefs-backend --disable-selinux --bootloader=systemd \
-  --generic-image --root-mount-spec="" --skip-finalize /target
+(
+  set -eu
+  ROOT=/mnt/yubios-sd-target
+  IMAGE=docker.io/0mniteck/yubios@sha256:be305ef318314a5589c9a0009a7c1b0d160c4e6d008287cc9779874733038ae8
+  test "$(uname -m)" = x86_64 || { echo "Requires an x86_64 host" >&2; exit 1; }
+  mountpoint "$ROOT" && mountpoint "$ROOT/boot" || exit 1
+
+  docker run --rm --privileged --pid=host --ipc=host \
+    --platform linux/amd64 --security-opt label=type:unconfined_t \
+    -v /dev:/dev -v /var/lib/containers:/var/lib/containers \
+    --mount "type=bind,src=$ROOT,dst=/target" \
+    "$IMAGE" bootc install to-filesystem \
+      --source-imgref="registry:${IMAGE}" \
+      --target-imgref="docker.io/0mniteck/yubios:dev" \
+      --composefs-backend --disable-selinux --bootloader=systemd \
+      --generic-image --root-mount-spec="" --skip-finalize /target
+)
 ```
 
 ### ROCK 5B from rock1
@@ -137,16 +161,32 @@ exec taskset -c 0 bootc install to-filesystem \
 Podman ran the installer in the resolved ARM64 image itself. This path
 installs `BOOTAA64.EFI` and writes the board's Rockchip loader.
 
+**Docker on an ARM64 Linux host.** The ROCK 5B still needs the flasher's
+U-Boot installation and readback at sector 64.
+
 ```sh
-taskset -c 0 bootc install to-filesystem \
-  --source-imgref="containers-storage:docker.io/0mniteck/yubios@sha256:6570ef248581ae3056ecad9db2603b3723eefaeb79a8af4d0e389cfae3708d34" \
-  --target-imgref="docker.io/0mniteck/yubios:dev" \
-  --composefs-backend --disable-selinux --bootloader=systemd \
-  --root-mount-spec="" --skip-finalize /target
+(
+  set -eu
+  ROOT=/mnt/yubios-sd-target
+  IMAGE=docker.io/0mniteck/yubios@sha256:6570ef248581ae3056ecad9db2603b3723eefaeb79a8af4d0e389cfae3708d34
+  test "$(uname -m)" = aarch64 || { echo "Requires an aarch64 host" >&2; exit 1; }
+  mountpoint "$ROOT" && mountpoint "$ROOT/boot" || exit 1
+
+  docker run --rm --privileged --pid=host --ipc=host \
+    --platform linux/arm64 --security-opt label=type:unconfined_t \
+    -v /dev:/dev -v /var/lib/containers:/var/lib/containers \
+    --mount "type=bind,src=$ROOT,dst=/target" \
+    "$IMAGE" bootc install to-filesystem \
+      --source-imgref="registry:${IMAGE}" \
+      --target-imgref="docker.io/0mniteck/yubios:dev" \
+      --composefs-backend --disable-selinux --bootloader=systemd \
+      --root-mount-spec="" --skip-finalize /target
+)
 ```
 
-In both runs `--source-imgref` selected the exact platform image in local
-storage. `--target-imgref` set the channel for future upgrades. Use the
+The Docker commands leave the target mounted. The full flash workflow handles
+[post-install setup and verification](https://github.com/yubi-OS/yubiOS/blob/1b1be364cb193708ff699e499d18ba3e0098f944/scripts/flash-device-e2e.sh#L1015-L1184)
+before the media is ready to boot. For later updates, use the
 [attended upgrade procedure](docs/INSTALL.md#7-day-2-upgrades-and-usr-changes)
 on the enrolled machine.
 
