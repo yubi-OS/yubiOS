@@ -1,0 +1,11 @@
+# Q66 diagnostic follow-up
+
+Keep [the primary trial](PLAN.md) and its promotion decision fixed. The number of correct complete facts moved by one on familiar vector inputs. Both switching policies failed on names or verbs absent from the menu. In the source trial a nominal transfer followed by a negated completion could become an affirmative claim. A finite transfer with “showed” could instead look like a reporting clause. Coverage of whole letters was low.
+
+Freeze a separate revision before reading the challenge labels or inspecting its outputs. The revision requires an occurrence predicate to license a nominal, takes polarity from that predicate and distinguishes quantitative “show” from evidential “show that”. For letters, try first- and second-person reference, receipt and enclosure syntax, actual arrival cues, and document-relative expressions. Preserve speaker context and the source trace. Only compare to the original on identical documents. Score the original 420 as development diagnostics from now on.
+
+* New safety test of 96 cases across 16 groups, fresh participants, equal numbers of finite transfers, nominal transfers and nonassertions. Report whole-record exact counts, sign reversals, missed facts and false emissions separately. A clean result requires zero safety errors and correct coverage of both signs.
+* New correspondence test of 16 additional documents, eight per edition. Preserve [the sampling deviations](letters-extra.md), independent annotation passes, adjudication and individual counts. These texts have the same authors. Show per-collection fact F1, matched totals and omissions. Render in a bounded passive or arrival grammar and reparse each result. Do not attach the primary full-vector return check to this textual diagnostic.
+* On the original 448 vector observations compare cosine ranking of six versus 14 canonical active captions. Freeze all fields except the verb at the Q65e wide choice. Add courier, dispatch, donate, forward, deliver, transfer, ship and pass on. Charge all offers. This expansion follows inspection of the first result and includes the tested verb identities. It measures a supplied lexicon. It cannot demonstrate learning an unseen word.
+
+These diagnostics cannot change the registered outcome or the runtime default.

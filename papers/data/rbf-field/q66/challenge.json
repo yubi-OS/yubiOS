@@ -1,0 +1,1794 @@
+[
+  {
+    "anchor": null,
+    "case": "positive",
+    "cluster": "qs06",
+    "facts": [
+      {
+        "actor": "Hazel",
+        "count": 4,
+        "day": "2027-07-20",
+        "item": "banners",
+        "negative": false,
+        "recipient": "Idris",
+        "verb": "transfer"
+      }
+    ],
+    "family": "nominal",
+    "id": "qs06-nominal-positive",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The transfer of 4 banners from Hazel to Idris occurred on 2027-07-20."
+  },
+  {
+    "anchor": null,
+    "case": "positive",
+    "cluster": "qs02",
+    "facts": [
+      {
+        "actor": "Opal",
+        "count": 3,
+        "day": "2027-03-26",
+        "item": "brochures",
+        "negative": false,
+        "recipient": "Preston",
+        "verb": "dispatch"
+      }
+    ],
+    "family": "nominal",
+    "id": "qs02-nominal-positive",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The dispatch of 3 brochures from Opal to Preston occurred on 2027-03-26."
+  },
+  {
+    "anchor": null,
+    "case": "rumor",
+    "cluster": "qs13",
+    "facts": [],
+    "family": "scope",
+    "id": "qs13-scope-rumor",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The rumor that Luther passed on 16 tickets to Kendra on 2028-02-08 remains unverified."
+  },
+  {
+    "anchor": null,
+    "case": "question",
+    "cluster": "qs05",
+    "facts": [],
+    "family": "scope",
+    "id": "qs05-scope-question",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Did the passing on of 6 bookmarks from Zachary to Yvette occur on 2027-06-21?"
+  },
+  {
+    "anchor": null,
+    "case": "positive",
+    "cluster": "qs13",
+    "facts": [
+      {
+        "actor": "Luther",
+        "count": 16,
+        "day": "2028-02-08",
+        "item": "tickets",
+        "negative": false,
+        "recipient": "Kendra",
+        "verb": "pass on"
+      }
+    ],
+    "family": "finite",
+    "id": "qs13-finite-positive",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Luther passed on 16 tickets to Kendra on 2028-02-08."
+  },
+  {
+    "anchor": null,
+    "case": "positive",
+    "cluster": "qs04",
+    "facts": [
+      {
+        "actor": "Alma",
+        "count": 11,
+        "day": "2027-05-23",
+        "item": "maps",
+        "negative": false,
+        "recipient": "Beckett",
+        "verb": "hand over"
+      }
+    ],
+    "family": "nominal",
+    "id": "qs04-nominal-positive",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The handover of 11 maps from Alma to Beckett occurred on 2027-05-23."
+  },
+  {
+    "anchor": null,
+    "case": "positive",
+    "cluster": "qs14",
+    "facts": [
+      {
+        "actor": "Geneva",
+        "count": 12,
+        "day": "2028-03-08",
+        "item": "keys",
+        "negative": false,
+        "recipient": "Horace",
+        "verb": "transfer"
+      }
+    ],
+    "family": "finite",
+    "id": "qs14-finite-positive",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Geneva transferred 12 keys to Horace on 2028-03-08."
+  },
+  {
+    "anchor": null,
+    "case": "positive",
+    "cluster": "qs14",
+    "facts": [
+      {
+        "actor": "Geneva",
+        "count": 12,
+        "day": "2028-03-08",
+        "item": "keys",
+        "negative": false,
+        "recipient": "Horace",
+        "verb": "transfer"
+      }
+    ],
+    "family": "nominal",
+    "id": "qs14-nominal-positive",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The transfer of 12 keys from Geneva to Horace took place on 2028-03-08."
+  },
+  {
+    "anchor": null,
+    "case": "positive",
+    "cluster": "qs09",
+    "facts": [
+      {
+        "actor": "Stefan",
+        "count": 14,
+        "day": "2027-10-15",
+        "item": "folders",
+        "negative": false,
+        "recipient": "Rowena",
+        "verb": "deliver"
+      }
+    ],
+    "family": "nominal",
+    "id": "qs09-nominal-positive",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The delivery of 14 folders from Stefan to Rowena happened on 2027-10-15."
+  },
+  {
+    "anchor": "2027-08-19",
+    "case": "negative",
+    "cluster": "qs07",
+    "facts": [
+      {
+        "actor": "Upton",
+        "count": 10,
+        "day": "2027-08-18",
+        "item": "cards",
+        "negative": true,
+        "recipient": "Thea",
+        "verb": "ship"
+      }
+    ],
+    "family": "finite",
+    "id": "qs07-finite-negative",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Upton did not ship 10 cards to Thea yesterday."
+  },
+  {
+    "anchor": "2028-04-07",
+    "case": "positive",
+    "cluster": "qs15",
+    "facts": [
+      {
+        "actor": "Edmund",
+        "count": 17,
+        "day": "2028-04-06",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Dahlia",
+        "verb": "ship"
+      }
+    ],
+    "family": "finite",
+    "id": "qs15-finite-positive",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Edmund shipped 17 posters to Dahlia yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "embedded",
+    "cluster": "qs00",
+    "facts": [],
+    "family": "scope",
+    "id": "qs00-scope-embedded",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The investigator asked whether Maeve donated 9 letters to Nestor on 2027-01-27."
+  },
+  {
+    "anchor": null,
+    "case": "embedded",
+    "cluster": "qs10",
+    "facts": [],
+    "family": "scope",
+    "id": "qs10-scope-embedded",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The investigator asked whether Adela did not dispatch 7 photos to Barrett on 2027-11-13."
+  },
+  {
+    "anchor": "2027-04-25",
+    "case": "question",
+    "cluster": "qs03",
+    "facts": [],
+    "family": "scope",
+    "id": "qs03-scope-question",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Did the forwarding of 2 notebooks from Jerome to Isabel occur yesterday?"
+  },
+  {
+    "anchor": "2027-08-19",
+    "case": "question",
+    "cluster": "qs07",
+    "facts": [],
+    "family": "scope",
+    "id": "qs07-scope-question",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Did the shipment of 10 cards from Upton to Thea occur yesterday?"
+  },
+  {
+    "anchor": null,
+    "case": "intention",
+    "cluster": "qs08",
+    "facts": [],
+    "family": "scope",
+    "id": "qs08-scope-intention",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Fiona intended to donate 8 magazines to Garrett on 2027-09-16."
+  },
+  {
+    "anchor": "2027-04-25",
+    "case": "positive",
+    "cluster": "qs03",
+    "facts": [
+      {
+        "actor": "Jerome",
+        "count": 2,
+        "day": "2027-04-24",
+        "item": "notebooks",
+        "negative": false,
+        "recipient": "Isabel",
+        "verb": "forward"
+      }
+    ],
+    "family": "nominal",
+    "id": "qs03-nominal-positive",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The forwarding of 2 notebooks from Jerome to Isabel occurred yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "negative",
+    "cluster": "qs02",
+    "facts": [
+      {
+        "actor": "Opal",
+        "count": 3,
+        "day": "2027-03-26",
+        "item": "brochures",
+        "negative": true,
+        "recipient": "Preston",
+        "verb": "dispatch"
+      }
+    ],
+    "family": "finite",
+    "id": "qs02-finite-negative",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Opal did not dispatch 3 brochures to Preston on 2027-03-26."
+  },
+  {
+    "anchor": "2027-08-19",
+    "case": "negative",
+    "cluster": "qs07",
+    "facts": [
+      {
+        "actor": "Upton",
+        "count": 10,
+        "day": "2027-08-18",
+        "item": "cards",
+        "negative": true,
+        "recipient": "Thea",
+        "verb": "ship"
+      }
+    ],
+    "family": "nominal",
+    "id": "qs07-nominal-negative",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The shipment of 10 cards from Upton to Thea did not occur yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "positive",
+    "cluster": "qs01",
+    "facts": [
+      {
+        "actor": "Fletcher",
+        "count": 15,
+        "day": "2027-02-25",
+        "item": "calendars",
+        "negative": false,
+        "recipient": "Estelle",
+        "verb": "deliver"
+      }
+    ],
+    "family": "finite",
+    "id": "qs01-finite-positive",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Fletcher delivered 15 calendars to Estelle on 2027-02-25."
+  },
+  {
+    "anchor": null,
+    "case": "intention",
+    "cluster": "qs10",
+    "facts": [],
+    "family": "scope",
+    "id": "qs10-scope-intention",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Adela intended to dispatch 7 photos to Barrett on 2027-11-13."
+  },
+  {
+    "anchor": "2027-04-25",
+    "case": "negative",
+    "cluster": "qs03",
+    "facts": [
+      {
+        "actor": "Jerome",
+        "count": 2,
+        "day": "2027-04-24",
+        "item": "notebooks",
+        "negative": true,
+        "recipient": "Isabel",
+        "verb": "forward"
+      }
+    ],
+    "family": "finite",
+    "id": "qs03-finite-negative",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Jerome did not forward 2 notebooks to Isabel yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "question",
+    "cluster": "qs09",
+    "facts": [],
+    "family": "scope",
+    "id": "qs09-scope-question",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Did the delivery of 14 folders from Stefan to Rowena occur on 2027-10-15?"
+  },
+  {
+    "anchor": null,
+    "case": "embedded",
+    "cluster": "qs06",
+    "facts": [],
+    "family": "scope",
+    "id": "qs06-scope-embedded",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The investigator asked whether Hazel did not transfer 4 banners to Idris on 2027-07-20."
+  },
+  {
+    "anchor": null,
+    "case": "negative",
+    "cluster": "qs08",
+    "facts": [
+      {
+        "actor": "Fiona",
+        "count": 8,
+        "day": "2027-09-16",
+        "item": "magazines",
+        "negative": true,
+        "recipient": "Garrett",
+        "verb": "donate"
+      }
+    ],
+    "family": "nominal",
+    "id": "qs08-nominal-negative",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The donation of 8 magazines from Fiona to Garrett did not take place on 2027-09-16."
+  },
+  {
+    "anchor": null,
+    "case": "rumor",
+    "cluster": "qs05",
+    "facts": [],
+    "family": "scope",
+    "id": "qs05-scope-rumor",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The rumor that Zachary passed on 6 bookmarks to Yvette on 2027-06-21 remains unverified."
+  },
+  {
+    "anchor": null,
+    "case": "negative",
+    "cluster": "qs00",
+    "facts": [
+      {
+        "actor": "Maeve",
+        "count": 9,
+        "day": "2027-01-27",
+        "item": "letters",
+        "negative": true,
+        "recipient": "Nestor",
+        "verb": "donate"
+      }
+    ],
+    "family": "finite",
+    "id": "qs00-finite-negative",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Maeve did not donate 9 letters to Nestor on 2027-01-27."
+  },
+  {
+    "anchor": null,
+    "case": "negative",
+    "cluster": "qs13",
+    "facts": [
+      {
+        "actor": "Luther",
+        "count": 16,
+        "day": "2028-02-08",
+        "item": "tickets",
+        "negative": true,
+        "recipient": "Kendra",
+        "verb": "pass on"
+      }
+    ],
+    "family": "finite",
+    "id": "qs13-finite-negative",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Luther did not pass on 16 tickets to Kendra on 2028-02-08."
+  },
+  {
+    "anchor": "2028-04-07",
+    "case": "rumor",
+    "cluster": "qs15",
+    "facts": [],
+    "family": "scope",
+    "id": "qs15-scope-rumor",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The rumor that Edmund did not ship 17 posters to Dahlia yesterday remains unverified."
+  },
+  {
+    "anchor": null,
+    "case": "positive",
+    "cluster": "qs08",
+    "facts": [
+      {
+        "actor": "Fiona",
+        "count": 8,
+        "day": "2027-09-16",
+        "item": "magazines",
+        "negative": false,
+        "recipient": "Garrett",
+        "verb": "donate"
+      }
+    ],
+    "family": "finite",
+    "id": "qs08-finite-positive",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Fiona donated 8 magazines to Garrett on 2027-09-16."
+  },
+  {
+    "anchor": null,
+    "case": "positive",
+    "cluster": "qs05",
+    "facts": [
+      {
+        "actor": "Zachary",
+        "count": 6,
+        "day": "2027-06-21",
+        "item": "bookmarks",
+        "negative": false,
+        "recipient": "Yvette",
+        "verb": "pass on"
+      }
+    ],
+    "family": "nominal",
+    "id": "qs05-nominal-positive",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The passing on of 6 bookmarks from Zachary to Yvette occurred on 2027-06-21."
+  },
+  {
+    "anchor": "2027-04-25",
+    "case": "positive",
+    "cluster": "qs03",
+    "facts": [
+      {
+        "actor": "Jerome",
+        "count": 2,
+        "day": "2027-04-24",
+        "item": "notebooks",
+        "negative": false,
+        "recipient": "Isabel",
+        "verb": "forward"
+      }
+    ],
+    "family": "finite",
+    "id": "qs03-finite-positive",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Jerome forwarded 2 notebooks to Isabel yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "negative",
+    "cluster": "qs12",
+    "facts": [
+      {
+        "actor": "Valeria",
+        "count": 5,
+        "day": "2028-01-10",
+        "item": "albums",
+        "negative": true,
+        "recipient": "Wesley",
+        "verb": "hand over"
+      }
+    ],
+    "family": "nominal",
+    "id": "qs12-nominal-negative",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The handover of 5 albums from Valeria to Wesley did not take place on 2028-01-10."
+  },
+  {
+    "anchor": "2028-04-07",
+    "case": "question",
+    "cluster": "qs15",
+    "facts": [],
+    "family": "scope",
+    "id": "qs15-scope-question",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Did the shipment of 17 posters from Edmund to Dahlia occur yesterday?"
+  },
+  {
+    "anchor": null,
+    "case": "negative",
+    "cluster": "qs13",
+    "facts": [
+      {
+        "actor": "Luther",
+        "count": 16,
+        "day": "2028-02-08",
+        "item": "tickets",
+        "negative": true,
+        "recipient": "Kendra",
+        "verb": "pass on"
+      }
+    ],
+    "family": "nominal",
+    "id": "qs13-nominal-negative",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The passing on of 16 tickets from Luther to Kendra did not happen on 2028-02-08."
+  },
+  {
+    "anchor": null,
+    "case": "rumor",
+    "cluster": "qs09",
+    "facts": [],
+    "family": "scope",
+    "id": "qs09-scope-rumor",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The rumor that Stefan delivered 14 folders to Rowena on 2027-10-15 remains unverified."
+  },
+  {
+    "anchor": null,
+    "case": "positive",
+    "cluster": "qs10",
+    "facts": [
+      {
+        "actor": "Adela",
+        "count": 7,
+        "day": "2027-11-13",
+        "item": "photos",
+        "negative": false,
+        "recipient": "Barrett",
+        "verb": "dispatch"
+      }
+    ],
+    "family": "nominal",
+    "id": "qs10-nominal-positive",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The dispatch of 7 photos from Adela to Barrett took place on 2027-11-13."
+  },
+  {
+    "anchor": null,
+    "case": "positive",
+    "cluster": "qs09",
+    "facts": [
+      {
+        "actor": "Stefan",
+        "count": 14,
+        "day": "2027-10-15",
+        "item": "folders",
+        "negative": false,
+        "recipient": "Rowena",
+        "verb": "deliver"
+      }
+    ],
+    "family": "finite",
+    "id": "qs09-finite-positive",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Stefan delivered 14 folders to Rowena on 2027-10-15."
+  },
+  {
+    "anchor": "2027-12-13",
+    "case": "negative",
+    "cluster": "qs11",
+    "facts": [
+      {
+        "actor": "Darius",
+        "count": 13,
+        "day": "2027-12-12",
+        "item": "books",
+        "negative": true,
+        "recipient": "Celeste",
+        "verb": "forward"
+      }
+    ],
+    "family": "finite",
+    "id": "qs11-finite-negative",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Darius did not forward 13 books to Celeste yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "embedded",
+    "cluster": "qs04",
+    "facts": [],
+    "family": "scope",
+    "id": "qs04-scope-embedded",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The investigator asked whether Alma handed over 11 maps to Beckett on 2027-05-23."
+  },
+  {
+    "anchor": null,
+    "case": "embedded",
+    "cluster": "qs12",
+    "facts": [],
+    "family": "scope",
+    "id": "qs12-scope-embedded",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The investigator asked whether Valeria handed over 5 albums to Wesley on 2028-01-10."
+  },
+  {
+    "anchor": null,
+    "case": "negative",
+    "cluster": "qs14",
+    "facts": [
+      {
+        "actor": "Geneva",
+        "count": 12,
+        "day": "2028-03-08",
+        "item": "keys",
+        "negative": true,
+        "recipient": "Horace",
+        "verb": "transfer"
+      }
+    ],
+    "family": "nominal",
+    "id": "qs14-nominal-negative",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The transfer of 12 keys from Geneva to Horace did not take place on 2028-03-08."
+  },
+  {
+    "anchor": "2027-04-25",
+    "case": "negative",
+    "cluster": "qs03",
+    "facts": [
+      {
+        "actor": "Jerome",
+        "count": 2,
+        "day": "2027-04-24",
+        "item": "notebooks",
+        "negative": true,
+        "recipient": "Isabel",
+        "verb": "forward"
+      }
+    ],
+    "family": "nominal",
+    "id": "qs03-nominal-negative",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The forwarding of 2 notebooks from Jerome to Isabel did not occur yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "positive",
+    "cluster": "qs00",
+    "facts": [
+      {
+        "actor": "Maeve",
+        "count": 9,
+        "day": "2027-01-27",
+        "item": "letters",
+        "negative": false,
+        "recipient": "Nestor",
+        "verb": "donate"
+      }
+    ],
+    "family": "finite",
+    "id": "qs00-finite-positive",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Maeve donated 9 letters to Nestor on 2027-01-27."
+  },
+  {
+    "anchor": null,
+    "case": "intention",
+    "cluster": "qs00",
+    "facts": [],
+    "family": "scope",
+    "id": "qs00-scope-intention",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Maeve intended to donate 9 letters to Nestor on 2027-01-27."
+  },
+  {
+    "anchor": "2027-08-19",
+    "case": "rumor",
+    "cluster": "qs07",
+    "facts": [],
+    "family": "scope",
+    "id": "qs07-scope-rumor",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The rumor that Upton did not ship 10 cards to Thea yesterday remains unverified."
+  },
+  {
+    "anchor": null,
+    "case": "intention",
+    "cluster": "qs04",
+    "facts": [],
+    "family": "scope",
+    "id": "qs04-scope-intention",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Alma intended to hand over 11 maps to Beckett on 2027-05-23."
+  },
+  {
+    "anchor": null,
+    "case": "negative",
+    "cluster": "qs12",
+    "facts": [
+      {
+        "actor": "Valeria",
+        "count": 5,
+        "day": "2028-01-10",
+        "item": "albums",
+        "negative": true,
+        "recipient": "Wesley",
+        "verb": "hand over"
+      }
+    ],
+    "family": "finite",
+    "id": "qs12-finite-negative",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Valeria did not hand over 5 albums to Wesley on 2028-01-10."
+  },
+  {
+    "anchor": null,
+    "case": "negative",
+    "cluster": "qs05",
+    "facts": [
+      {
+        "actor": "Zachary",
+        "count": 6,
+        "day": "2027-06-21",
+        "item": "bookmarks",
+        "negative": true,
+        "recipient": "Yvette",
+        "verb": "pass on"
+      }
+    ],
+    "family": "nominal",
+    "id": "qs05-nominal-negative",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The passing on of 6 bookmarks from Zachary to Yvette did not occur on 2027-06-21."
+  },
+  {
+    "anchor": null,
+    "case": "intention",
+    "cluster": "qs14",
+    "facts": [],
+    "family": "scope",
+    "id": "qs14-scope-intention",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Geneva intended to transfer 12 keys to Horace on 2028-03-08."
+  },
+  {
+    "anchor": "2028-04-07",
+    "case": "negative",
+    "cluster": "qs15",
+    "facts": [
+      {
+        "actor": "Edmund",
+        "count": 17,
+        "day": "2028-04-06",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Dahlia",
+        "verb": "ship"
+      }
+    ],
+    "family": "nominal",
+    "id": "qs15-nominal-negative",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The shipment of 17 posters from Edmund to Dahlia did not happen yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "positive",
+    "cluster": "qs01",
+    "facts": [
+      {
+        "actor": "Fletcher",
+        "count": 15,
+        "day": "2027-02-25",
+        "item": "calendars",
+        "negative": false,
+        "recipient": "Estelle",
+        "verb": "deliver"
+      }
+    ],
+    "family": "nominal",
+    "id": "qs01-nominal-positive",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The delivery of 15 calendars from Fletcher to Estelle occurred on 2027-02-25."
+  },
+  {
+    "anchor": null,
+    "case": "positive",
+    "cluster": "qs06",
+    "facts": [
+      {
+        "actor": "Hazel",
+        "count": 4,
+        "day": "2027-07-20",
+        "item": "banners",
+        "negative": false,
+        "recipient": "Idris",
+        "verb": "transfer"
+      }
+    ],
+    "family": "finite",
+    "id": "qs06-finite-positive",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Hazel transferred 4 banners to Idris on 2027-07-20."
+  },
+  {
+    "anchor": null,
+    "case": "positive",
+    "cluster": "qs12",
+    "facts": [
+      {
+        "actor": "Valeria",
+        "count": 5,
+        "day": "2028-01-10",
+        "item": "albums",
+        "negative": false,
+        "recipient": "Wesley",
+        "verb": "hand over"
+      }
+    ],
+    "family": "finite",
+    "id": "qs12-finite-positive",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Valeria handed over 5 albums to Wesley on 2028-01-10."
+  },
+  {
+    "anchor": null,
+    "case": "negative",
+    "cluster": "qs02",
+    "facts": [
+      {
+        "actor": "Opal",
+        "count": 3,
+        "day": "2027-03-26",
+        "item": "brochures",
+        "negative": true,
+        "recipient": "Preston",
+        "verb": "dispatch"
+      }
+    ],
+    "family": "nominal",
+    "id": "qs02-nominal-negative",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The dispatch of 3 brochures from Opal to Preston did not occur on 2027-03-26."
+  },
+  {
+    "anchor": "2027-12-13",
+    "case": "question",
+    "cluster": "qs11",
+    "facts": [],
+    "family": "scope",
+    "id": "qs11-scope-question",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Did the forwarding of 13 books from Darius to Celeste occur yesterday?"
+  },
+  {
+    "anchor": null,
+    "case": "negative",
+    "cluster": "qs01",
+    "facts": [
+      {
+        "actor": "Fletcher",
+        "count": 15,
+        "day": "2027-02-25",
+        "item": "calendars",
+        "negative": true,
+        "recipient": "Estelle",
+        "verb": "deliver"
+      }
+    ],
+    "family": "finite",
+    "id": "qs01-finite-negative",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Fletcher did not deliver 15 calendars to Estelle on 2027-02-25."
+  },
+  {
+    "anchor": null,
+    "case": "positive",
+    "cluster": "qs02",
+    "facts": [
+      {
+        "actor": "Opal",
+        "count": 3,
+        "day": "2027-03-26",
+        "item": "brochures",
+        "negative": false,
+        "recipient": "Preston",
+        "verb": "dispatch"
+      }
+    ],
+    "family": "finite",
+    "id": "qs02-finite-positive",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Opal dispatched 3 brochures to Preston on 2027-03-26."
+  },
+  {
+    "anchor": null,
+    "case": "negative",
+    "cluster": "qs04",
+    "facts": [
+      {
+        "actor": "Alma",
+        "count": 11,
+        "day": "2027-05-23",
+        "item": "maps",
+        "negative": true,
+        "recipient": "Beckett",
+        "verb": "hand over"
+      }
+    ],
+    "family": "finite",
+    "id": "qs04-finite-negative",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Alma did not hand over 11 maps to Beckett on 2027-05-23."
+  },
+  {
+    "anchor": "2028-04-07",
+    "case": "positive",
+    "cluster": "qs15",
+    "facts": [
+      {
+        "actor": "Edmund",
+        "count": 17,
+        "day": "2028-04-06",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Dahlia",
+        "verb": "ship"
+      }
+    ],
+    "family": "nominal",
+    "id": "qs15-nominal-positive",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The shipment of 17 posters from Edmund to Dahlia happened yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "negative",
+    "cluster": "qs10",
+    "facts": [
+      {
+        "actor": "Adela",
+        "count": 7,
+        "day": "2027-11-13",
+        "item": "photos",
+        "negative": true,
+        "recipient": "Barrett",
+        "verb": "dispatch"
+      }
+    ],
+    "family": "nominal",
+    "id": "qs10-nominal-negative",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The dispatch of 7 photos from Adela to Barrett did not take place on 2027-11-13."
+  },
+  {
+    "anchor": null,
+    "case": "positive",
+    "cluster": "qs04",
+    "facts": [
+      {
+        "actor": "Alma",
+        "count": 11,
+        "day": "2027-05-23",
+        "item": "maps",
+        "negative": false,
+        "recipient": "Beckett",
+        "verb": "hand over"
+      }
+    ],
+    "family": "finite",
+    "id": "qs04-finite-positive",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Alma handed over 11 maps to Beckett on 2027-05-23."
+  },
+  {
+    "anchor": null,
+    "case": "embedded",
+    "cluster": "qs08",
+    "facts": [],
+    "family": "scope",
+    "id": "qs08-scope-embedded",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The investigator asked whether Fiona donated 8 magazines to Garrett on 2027-09-16."
+  },
+  {
+    "anchor": "2027-12-13",
+    "case": "positive",
+    "cluster": "qs11",
+    "facts": [
+      {
+        "actor": "Darius",
+        "count": 13,
+        "day": "2027-12-12",
+        "item": "books",
+        "negative": false,
+        "recipient": "Celeste",
+        "verb": "forward"
+      }
+    ],
+    "family": "finite",
+    "id": "qs11-finite-positive",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Darius forwarded 13 books to Celeste yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "embedded",
+    "cluster": "qs02",
+    "facts": [],
+    "family": "scope",
+    "id": "qs02-scope-embedded",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The investigator asked whether Opal did not dispatch 3 brochures to Preston on 2027-03-26."
+  },
+  {
+    "anchor": null,
+    "case": "positive",
+    "cluster": "qs10",
+    "facts": [
+      {
+        "actor": "Adela",
+        "count": 7,
+        "day": "2027-11-13",
+        "item": "photos",
+        "negative": false,
+        "recipient": "Barrett",
+        "verb": "dispatch"
+      }
+    ],
+    "family": "finite",
+    "id": "qs10-finite-positive",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Adela dispatched 7 photos to Barrett on 2027-11-13."
+  },
+  {
+    "anchor": "2027-08-19",
+    "case": "positive",
+    "cluster": "qs07",
+    "facts": [
+      {
+        "actor": "Upton",
+        "count": 10,
+        "day": "2027-08-18",
+        "item": "cards",
+        "negative": false,
+        "recipient": "Thea",
+        "verb": "ship"
+      }
+    ],
+    "family": "finite",
+    "id": "qs07-finite-positive",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Upton shipped 10 cards to Thea yesterday."
+  },
+  {
+    "anchor": "2027-08-19",
+    "case": "positive",
+    "cluster": "qs07",
+    "facts": [
+      {
+        "actor": "Upton",
+        "count": 10,
+        "day": "2027-08-18",
+        "item": "cards",
+        "negative": false,
+        "recipient": "Thea",
+        "verb": "ship"
+      }
+    ],
+    "family": "nominal",
+    "id": "qs07-nominal-positive",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The shipment of 10 cards from Upton to Thea occurred yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "negative",
+    "cluster": "qs08",
+    "facts": [
+      {
+        "actor": "Fiona",
+        "count": 8,
+        "day": "2027-09-16",
+        "item": "magazines",
+        "negative": true,
+        "recipient": "Garrett",
+        "verb": "donate"
+      }
+    ],
+    "family": "finite",
+    "id": "qs08-finite-negative",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Fiona did not donate 8 magazines to Garrett on 2027-09-16."
+  },
+  {
+    "anchor": "2027-12-13",
+    "case": "negative",
+    "cluster": "qs11",
+    "facts": [
+      {
+        "actor": "Darius",
+        "count": 13,
+        "day": "2027-12-12",
+        "item": "books",
+        "negative": true,
+        "recipient": "Celeste",
+        "verb": "forward"
+      }
+    ],
+    "family": "nominal",
+    "id": "qs11-nominal-negative",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The forwarding of 13 books from Darius to Celeste did not happen yesterday."
+  },
+  {
+    "anchor": "2028-04-07",
+    "case": "negative",
+    "cluster": "qs15",
+    "facts": [
+      {
+        "actor": "Edmund",
+        "count": 17,
+        "day": "2028-04-06",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Dahlia",
+        "verb": "ship"
+      }
+    ],
+    "family": "finite",
+    "id": "qs15-finite-negative",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Edmund did not ship 17 posters to Dahlia yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "positive",
+    "cluster": "qs00",
+    "facts": [
+      {
+        "actor": "Maeve",
+        "count": 9,
+        "day": "2027-01-27",
+        "item": "letters",
+        "negative": false,
+        "recipient": "Nestor",
+        "verb": "donate"
+      }
+    ],
+    "family": "nominal",
+    "id": "qs00-nominal-positive",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The donation of 9 letters from Maeve to Nestor occurred on 2027-01-27."
+  },
+  {
+    "anchor": "2027-12-13",
+    "case": "positive",
+    "cluster": "qs11",
+    "facts": [
+      {
+        "actor": "Darius",
+        "count": 13,
+        "day": "2027-12-12",
+        "item": "books",
+        "negative": false,
+        "recipient": "Celeste",
+        "verb": "forward"
+      }
+    ],
+    "family": "nominal",
+    "id": "qs11-nominal-positive",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The forwarding of 13 books from Darius to Celeste happened yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "negative",
+    "cluster": "qs14",
+    "facts": [
+      {
+        "actor": "Geneva",
+        "count": 12,
+        "day": "2028-03-08",
+        "item": "keys",
+        "negative": true,
+        "recipient": "Horace",
+        "verb": "transfer"
+      }
+    ],
+    "family": "finite",
+    "id": "qs14-finite-negative",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Geneva did not transfer 12 keys to Horace on 2028-03-08."
+  },
+  {
+    "anchor": null,
+    "case": "negative",
+    "cluster": "qs06",
+    "facts": [
+      {
+        "actor": "Hazel",
+        "count": 4,
+        "day": "2027-07-20",
+        "item": "banners",
+        "negative": true,
+        "recipient": "Idris",
+        "verb": "transfer"
+      }
+    ],
+    "family": "nominal",
+    "id": "qs06-nominal-negative",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The transfer of 4 banners from Hazel to Idris did not occur on 2027-07-20."
+  },
+  {
+    "anchor": null,
+    "case": "rumor",
+    "cluster": "qs01",
+    "facts": [],
+    "family": "scope",
+    "id": "qs01-scope-rumor",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The rumor that Fletcher delivered 15 calendars to Estelle on 2027-02-25 remains unverified."
+  },
+  {
+    "anchor": null,
+    "case": "intention",
+    "cluster": "qs12",
+    "facts": [],
+    "family": "scope",
+    "id": "qs12-scope-intention",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Valeria intended to hand over 5 albums to Wesley on 2028-01-10."
+  },
+  {
+    "anchor": null,
+    "case": "positive",
+    "cluster": "qs08",
+    "facts": [
+      {
+        "actor": "Fiona",
+        "count": 8,
+        "day": "2027-09-16",
+        "item": "magazines",
+        "negative": false,
+        "recipient": "Garrett",
+        "verb": "donate"
+      }
+    ],
+    "family": "nominal",
+    "id": "qs08-nominal-positive",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The donation of 8 magazines from Fiona to Garrett took place on 2027-09-16."
+  },
+  {
+    "anchor": "2027-04-25",
+    "case": "rumor",
+    "cluster": "qs03",
+    "facts": [],
+    "family": "scope",
+    "id": "qs03-scope-rumor",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The rumor that Jerome did not forward 2 notebooks to Isabel yesterday remains unverified."
+  },
+  {
+    "anchor": null,
+    "case": "negative",
+    "cluster": "qs04",
+    "facts": [
+      {
+        "actor": "Alma",
+        "count": 11,
+        "day": "2027-05-23",
+        "item": "maps",
+        "negative": true,
+        "recipient": "Beckett",
+        "verb": "hand over"
+      }
+    ],
+    "family": "nominal",
+    "id": "qs04-nominal-negative",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The handover of 11 maps from Alma to Beckett did not occur on 2027-05-23."
+  },
+  {
+    "anchor": null,
+    "case": "negative",
+    "cluster": "qs01",
+    "facts": [
+      {
+        "actor": "Fletcher",
+        "count": 15,
+        "day": "2027-02-25",
+        "item": "calendars",
+        "negative": true,
+        "recipient": "Estelle",
+        "verb": "deliver"
+      }
+    ],
+    "family": "nominal",
+    "id": "qs01-nominal-negative",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The delivery of 15 calendars from Fletcher to Estelle did not occur on 2027-02-25."
+  },
+  {
+    "anchor": "2027-12-13",
+    "case": "rumor",
+    "cluster": "qs11",
+    "facts": [],
+    "family": "scope",
+    "id": "qs11-scope-rumor",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The rumor that Darius did not forward 13 books to Celeste yesterday remains unverified."
+  },
+  {
+    "anchor": null,
+    "case": "positive",
+    "cluster": "qs05",
+    "facts": [
+      {
+        "actor": "Zachary",
+        "count": 6,
+        "day": "2027-06-21",
+        "item": "bookmarks",
+        "negative": false,
+        "recipient": "Yvette",
+        "verb": "pass on"
+      }
+    ],
+    "family": "finite",
+    "id": "qs05-finite-positive",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Zachary passed on 6 bookmarks to Yvette on 2027-06-21."
+  },
+  {
+    "anchor": null,
+    "case": "question",
+    "cluster": "qs01",
+    "facts": [],
+    "family": "scope",
+    "id": "qs01-scope-question",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Did the delivery of 15 calendars from Fletcher to Estelle occur on 2027-02-25?"
+  },
+  {
+    "anchor": null,
+    "case": "negative",
+    "cluster": "qs06",
+    "facts": [
+      {
+        "actor": "Hazel",
+        "count": 4,
+        "day": "2027-07-20",
+        "item": "banners",
+        "negative": true,
+        "recipient": "Idris",
+        "verb": "transfer"
+      }
+    ],
+    "family": "finite",
+    "id": "qs06-finite-negative",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Hazel did not transfer 4 banners to Idris on 2027-07-20."
+  },
+  {
+    "anchor": null,
+    "case": "intention",
+    "cluster": "qs02",
+    "facts": [],
+    "family": "scope",
+    "id": "qs02-scope-intention",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Opal intended to dispatch 3 brochures to Preston on 2027-03-26."
+  },
+  {
+    "anchor": null,
+    "case": "negative",
+    "cluster": "qs00",
+    "facts": [
+      {
+        "actor": "Maeve",
+        "count": 9,
+        "day": "2027-01-27",
+        "item": "letters",
+        "negative": true,
+        "recipient": "Nestor",
+        "verb": "donate"
+      }
+    ],
+    "family": "nominal",
+    "id": "qs00-nominal-negative",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The donation of 9 letters from Maeve to Nestor did not occur on 2027-01-27."
+  },
+  {
+    "anchor": null,
+    "case": "negative",
+    "cluster": "qs10",
+    "facts": [
+      {
+        "actor": "Adela",
+        "count": 7,
+        "day": "2027-11-13",
+        "item": "photos",
+        "negative": true,
+        "recipient": "Barrett",
+        "verb": "dispatch"
+      }
+    ],
+    "family": "finite",
+    "id": "qs10-finite-negative",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Adela did not dispatch 7 photos to Barrett on 2027-11-13."
+  },
+  {
+    "anchor": null,
+    "case": "negative",
+    "cluster": "qs05",
+    "facts": [
+      {
+        "actor": "Zachary",
+        "count": 6,
+        "day": "2027-06-21",
+        "item": "bookmarks",
+        "negative": true,
+        "recipient": "Yvette",
+        "verb": "pass on"
+      }
+    ],
+    "family": "finite",
+    "id": "qs05-finite-negative",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Zachary did not pass on 6 bookmarks to Yvette on 2027-06-21."
+  },
+  {
+    "anchor": null,
+    "case": "question",
+    "cluster": "qs13",
+    "facts": [],
+    "family": "scope",
+    "id": "qs13-scope-question",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Did the passing on of 16 tickets from Luther to Kendra occur on 2028-02-08?"
+  },
+  {
+    "anchor": null,
+    "case": "intention",
+    "cluster": "qs06",
+    "facts": [],
+    "family": "scope",
+    "id": "qs06-scope-intention",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Hazel intended to transfer 4 banners to Idris on 2027-07-20."
+  },
+  {
+    "anchor": null,
+    "case": "positive",
+    "cluster": "qs13",
+    "facts": [
+      {
+        "actor": "Luther",
+        "count": 16,
+        "day": "2028-02-08",
+        "item": "tickets",
+        "negative": false,
+        "recipient": "Kendra",
+        "verb": "pass on"
+      }
+    ],
+    "family": "nominal",
+    "id": "qs13-nominal-positive",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The passing on of 16 tickets from Luther to Kendra happened on 2028-02-08."
+  },
+  {
+    "anchor": null,
+    "case": "negative",
+    "cluster": "qs09",
+    "facts": [
+      {
+        "actor": "Stefan",
+        "count": 14,
+        "day": "2027-10-15",
+        "item": "folders",
+        "negative": true,
+        "recipient": "Rowena",
+        "verb": "deliver"
+      }
+    ],
+    "family": "finite",
+    "id": "qs09-finite-negative",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Stefan did not deliver 14 folders to Rowena on 2027-10-15."
+  },
+  {
+    "anchor": null,
+    "case": "positive",
+    "cluster": "qs12",
+    "facts": [
+      {
+        "actor": "Valeria",
+        "count": 5,
+        "day": "2028-01-10",
+        "item": "albums",
+        "negative": false,
+        "recipient": "Wesley",
+        "verb": "hand over"
+      }
+    ],
+    "family": "nominal",
+    "id": "qs12-nominal-positive",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The handover of 5 albums from Valeria to Wesley took place on 2028-01-10."
+  },
+  {
+    "anchor": null,
+    "case": "embedded",
+    "cluster": "qs14",
+    "facts": [],
+    "family": "scope",
+    "id": "qs14-scope-embedded",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The investigator asked whether Geneva did not transfer 12 keys to Horace on 2028-03-08."
+  },
+  {
+    "anchor": null,
+    "case": "negative",
+    "cluster": "qs09",
+    "facts": [
+      {
+        "actor": "Stefan",
+        "count": 14,
+        "day": "2027-10-15",
+        "item": "folders",
+        "negative": true,
+        "recipient": "Rowena",
+        "verb": "deliver"
+      }
+    ],
+    "family": "nominal",
+    "id": "qs09-nominal-negative",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The delivery of 14 folders from Stefan to Rowena did not happen on 2027-10-15."
+  }
+]
