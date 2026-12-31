@@ -5,6 +5,7 @@ set -euo pipefail
 
 python=${PYTHON:-python3}
 tools=tools/rbf-field
+unset replay_tools
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1
 export PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
@@ -32,15 +33,41 @@ replay() {
   local q=$1
   shift
   echo "Public replay Q$q $*"
-  "$python" -B "$tools/q${q}_replay.py" "$@"
+  "$python" -B "${replay_tools:-$tools}/q${q}_replay.py" "$@"
 }
-for q in 59 59m 60 60v 61 62 63 64 64b 65; do
+for q in 59 59m 60 60v; do
   replay "$q"
 done
-replay 65 --guarded
-"$python" -B "$tools/q65_scope_check.py"
-replay 65b
-replay 65b --supplemental
+
+# Resolve the numerical backend before any fit, never on a failed comparison.
+# Only the seven refitted model hashes differ between the two profiles.
+(
+  profile=$("$python" -B "$tools/refit_profiles.py" "$tmp/avx2")
+  flags=()
+  case "$profile" in
+    avx512) export OPENBLAS_CORETYPE=SkylakeX ;;
+    avx2)
+      export OPENBLAS_CORETYPE=Haswell
+      flags=(--avx2)
+      ;;
+    *) echo "Unknown refit profile: $profile" >&2; exit 1 ;;
+  esac
+  echo "Public source refits: $profile, OpenBLAS $OPENBLAS_CORETYPE"
+  replay 61 "${flags[@]}"
+  replay 62 "${flags[@]}"
+  replay 63
+  if [[ "$profile" == avx2 ]]; then
+    replay_tools="$tmp/avx2/$tools"
+  fi
+  replay 64
+  replay 64b
+  replay 65
+  replay 65 --guarded
+  "$python" -B "$tools/q65_scope_check.py"
+  replay 65b
+  replay 65b --supplemental
+)
+
 replay 65c
 replay 65c --confirmation
 replay 65c --final

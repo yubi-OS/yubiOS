@@ -1,6 +1,7 @@
 """Reproduce public decisions or rebuild the Q62 experiment with private batches."""
 
 import argparse
+import json
 from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -25,6 +26,7 @@ from q62_panel import design
 from q62_reference import ROOT, prepare
 from q62_score import asserted, evaluate, read
 from q62_selector import train
+from refit_profiles import reference
 
 
 def historical():
@@ -147,12 +149,12 @@ def runtime(weights, folder):
     return {"whole": whole, "reports": reports, "mentions": attempted, "verified": 0}
 
 
-def public():
+def public(*, avx2=False):
     with TemporaryDirectory() as tmp:
         folder = Path(tmp)
-        if prepare(folder) != load(ROOT / "fit.json")["keys"] or design(folder) != load(
-            ROOT / "audit.json"
-        ):
+        if prepare(folder) != load(ROOT / "fit.json")["keys"]:
+            raise ValueError("reference key drift")
+        if design(folder) != json.loads(reference(ROOT / "audit.json", avx2=avx2)):
             raise ValueError("design drift")
     for k, value in (
         ("results", evaluate()),
@@ -225,8 +227,10 @@ def private(raw):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--private", type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--avx2", action="store_true", help="Use public Haswell receipts")
+    mode.add_argument("--private", type=Path)
     args = parser.parse_args()
-    public()
+    public(avx2=args.avx2)
     if args.private:
         private(args.private)

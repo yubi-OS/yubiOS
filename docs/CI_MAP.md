@@ -516,6 +516,25 @@ A green job means the public evidence reproduced the recorded outcomes,
 including negative results. Some checks can verify only aggregates and
 fingerprints because the underlying observations are private.
 
+Q61, Q62, Q64, Q65 and Q65b fit source models during public replay.
+The [profile selector](../tools/rbf-field/refit_profiles.py) reads NumPy's
+active float64 exponential kernel before fitting. AVX-512 uses OpenBLAS
+SkylakeX and the original weight hashes. AVX2 uses OpenBLAS Haswell and
+[seven separately pinned weight hashes](../tools/rbf-field/refit_profiles.json).
+An unsupported kernel, a changed archived record or any unexpected weight
+digest fails the job. The job never retries a mismatch under another profile.
+
+On the same machine with NumPy 2.3.5 and one BLAS thread, the largest absolute
+coefficient difference between these paths was 7.55 × 10⁻¹⁵ for the original
+Q61 detector and 1.46 × 10⁻¹² across all seven fits. CI requires exact hashes
+and identical cuts, predictions, scores and gate decisions. Q61 and Q62
+compare refits separately from their archived audit chains. For readers
+with fixed paths in Q64–Q65b, AVX2 stages four design references in a
+temporary copy. The original checkout and fingerprinted readers stay
+unchanged. To exercise the AVX2 path on an
+AVX-512 runner with the research dependencies installed, run
+`NPY_DISABLE_CPU_FEATURES=AVX512F bash .github/lean/rbf-later.sh`.
+
 The [Gap D decision](../papers/data/gapD/README.md#real-corpus-acceptance-in-ci)
 requires a real gain above +2 and above every one of 20 equally optimized
 controls, with one-sided rank probability at most 0.05. A tie fails.

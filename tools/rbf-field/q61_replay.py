@@ -1,6 +1,7 @@
 """Offline Q61 verification from public choices and, optionally, numerical inputs."""
 
 import argparse
+import json
 import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -25,15 +26,21 @@ from q55b_generate import Generator, parse
 from q56v_acquire import verify
 from q57_cache import stream
 from q61_panel import ROOT
+from refit_profiles import reference
 
 
-def public():
+def public(*, avx2=False):
     def check(name, value):
-        compare(value, load(ROOT / (name + ".json")), name)
+        path = ROOT / (name + ".json")
+        if name in ("challenge-results", "scope-fit", "scope"):
+            expected = json.loads(reference(path, avx2=avx2))
+        else:
+            expected = load(path)
+        compare(value, expected, name)
 
     with TemporaryDirectory() as scratch:
         audit = sources.design(Path(scratch))
-        frozen = load(ROOT / "audit.json")
+        frozen = json.loads(reference(ROOT / "audit.json", avx2=avx2))
         for k, v in audit.items():
             compare(v, frozen[k], k)
         for k, h in frozen["code"].items():
@@ -51,7 +58,8 @@ def public():
     with TemporaryDirectory() as scratch:
         folder = Path(scratch)
         modifier.prepare(folder)
-        if sha(folder / "audit.json") != sha(modifier.ROOT / "audit.json"):
+        expected = reference(modifier.ROOT / "audit.json", avx2=avx2)
+        if (folder / "audit.json").read_bytes() != expected:
             raise ValueError("different modifier fixture or fit")
     check("modifier/diagnostic", modifier.diagnostics())
     check("modifier/results", followup.evaluate())
@@ -166,10 +174,12 @@ def private(raw, folder):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--private", type=Path, help="extracted Q61 numerical archive")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--avx2", action="store_true", help="Use public Haswell receipts")
+    mode.add_argument("--private", type=Path, help="extracted Q61 numerical archive")
     args = parser.parse_args()
     torch.set_num_threads(1)
-    public()
+    public(avx2=args.avx2)
     if args.private:
         with TemporaryDirectory() as directory:
             private(args.private.resolve(), Path(directory))
