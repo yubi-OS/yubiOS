@@ -108,7 +108,7 @@ permissions:
 
 env:
   BUILDKIT_IMAGE: docker.io/moby/buildkit:v0.35.0@sha256:aa632b921ef07411d2cb77292cd34213d4f7b384001d6fceef1e1f25bf9752bb # v0.35.0
-  FEDORA_BOOTC_IMAGE: docker.io/0mniteck/build-cache@sha256:27b2e2f993f4cdcdac84e5818d47c25a7d4cd025c967f49186d7b6f4c64d350d # 45 (45.20261229.0): see PINNED.md
+  FEDORA_BOOTC_IMAGE: docker.io/0mniteck/build-cache@sha256:a606338c2a6ce73e86bfca84aea68ca8068baae2662b5f38120b0c7aa78c0e6b # 45 (45.20261230.0): see PINNED.md
 
 jobs:
   build:
