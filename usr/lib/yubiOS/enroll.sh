@@ -354,6 +354,7 @@ fi
 source "${YUBIOS_LIB_SH:-/usr/lib/yubiOS/lib.sh}"
 LIBEXEC="${YUBIOS_LIBEXEC_DIR:-/usr/lib/yubiOS}"
 ENROLL_STATE="${YUBIOS_STATE_DIR}/enroll.state"
+SB_BOOT_MARK="${YUBIOS_RUN_DIR:-/run/yubiOS}/sb-enrolled-this-boot"
 # OMN-209: wizard step numbers for the UART milestones.
 step_number() {
   case "$1" in sb) echo 1 ;; luks) echo 2 ;; homed) echo 3 ;; ssh) echo 4 ;; pam) echo 5 ;; *) echo 0 ;; esac
@@ -406,7 +407,7 @@ run_step() {
 skip_step() {
   local key="$1" done=0
   case "$key" in
-    sb)    [[ -e "${YUBIOS_STATE_DIR}/.sb-enrolled" ]] && done=1 ;;
+    sb)    [[ -e "${YUBIOS_STATE_DIR}/.sb-enrolled" ]] && ! grep -qx enroll-pending "$SB_BOOT_MARK" 2>/dev/null && done=1 ;;
     luks)  [[ -e "${YUBIOS_STATE_DIR}/.luks-enrolled" ]] && done=1 ;;
     homed) [[ -e "${YUBIOS_STATE_DIR}/.homed-enrolled" ]] && done=1 ;;
     ssh)   [[ -e "${YUBIOS_STATE_DIR}/ssh/${ENROLL_USER}/id_ed25519_sk" ]] && done=1 ;;
@@ -518,6 +519,11 @@ if [[ "${do_sb:-Y}" =~ ^[Yy] ]]; then
 else
   skip_step sb
 fi
+if grep -qx enroll-pending "$SB_BOOT_MARK" 2>/dev/null; then
+  yubiOS_milestone "ENROLL_INCOMPLETE missing=sb-signature"
+  echo "Owner keys were written but signing did not finish. Retry yubiOS-enroll before rebooting."
+  exit 1
+fi
 
 echo ""
 echo "─── Step 2/5: Disk Encryption (FIDO2 hidraw) ───"
@@ -582,7 +588,13 @@ echo "────────────────────────�
 echo "Enrollment complete. Your U2F/HSM is now the root of trust for this system."
 echo "Enrolled user: ${ENROLL_USER}"
 echo ""
-echo "IMPORTANT: Enroll a BACKUP U2F/HSM now while you still have access."
+if grep -qx enroll-pending-signed "$SB_BOOT_MARK" 2>/dev/null; then
+  echo "Secure Boot verification is pending. After SB_RESIGN_OK, reboot and check"
+  echo "  journalctl -b -u yubiOS-verify-sb-lockdown.service"
+  echo "Require SB_LOCKDOWN_OK with setupmode=0 secureboot=1 before enrolling a backup."
+else
+  echo "IMPORTANT: Enroll a BACKUP U2F/HSM now while you still have access."
+fi
 echo "  Run: sudo yubiOS-enroll-backup   (adds the backup key to disk unlock, home,"
 echo "                                    SSH, sudo/login and the Secure Boot db)"
 echo "  Then: sudo yubiOS-verify-backup  (read-only check of all five boundaries)"

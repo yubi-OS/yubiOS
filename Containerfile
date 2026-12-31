@@ -280,6 +280,7 @@ RUN mkdir -p /etc/ssh/sshd_config.d && \
 
 # ── Permissions for enrollment and first-boot scripts + staged Secure Boot keys ──
 RUN chmod +x /usr/lib/yubiOS/*.sh /usr/lib/yubiOS/chipsec/*.sh /usr/lib/yubiOS/uki/*.sh /usr/lib/yubiOS/uki/*.py /usr/lib/kernel/install.d/*.install \
+      /usr/lib/dracut/modules.d/99yubios-readahead/*.sh \
       /usr/lib/yubiOS/ima/stage-ima-policy.sh /usr/lib/yubiOS/ima/clear-live-ima-xattr.sh /usr/lib/dracut/modules.d/99yubios-ima/*.sh && \
     mkdir -p /etc/kernel/install.d /etc/ostree /usr/lib/yubiOS/secureboot /boot/EFI/yubiOS/secureboot /boot/EFI/yubiOS/keys && \
     printf '#include <time.h>\ntime_t time(time_t *t){time_t v=1767225600;if(t)*t=v;return v;}\n' > /tmp/faketime_sb.c && \
@@ -529,6 +530,11 @@ RUN set -- /usr/lib/modules/*/ && \
     grep -q "usr/lib/yubiOS/ima/yubios-ima\.der" /tmp/yubiOS-initramfs-listing.txt && \
     grep -q "usr/lib/yubiOS/ima/ima-policy\.sig\.hex" /tmp/yubiOS-initramfs-listing.txt && \
     grep -q "bin/keyctl" /tmp/yubiOS-initramfs-listing.txt && \
+    if [ "$(uname -m)" = "x86_64" ]; then \
+      grep -q "pre-mount/10-yubios-readahead\.sh" /tmp/yubiOS-initramfs-listing.txt; \
+    else \
+      ! grep -q "pre-mount/10-yubios-readahead\.sh" /tmp/yubiOS-initramfs-listing.txt; \
+    fi && \
     if [ "$(uname -m)" = "aarch64" ]; then \
       grep -q "optee\.ko" /tmp/yubiOS-initramfs-listing.txt && \
       grep -q "tpm_ftpm_tee\.ko" /tmp/yubiOS-initramfs-listing.txt; \

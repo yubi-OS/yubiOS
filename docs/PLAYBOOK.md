@@ -9,6 +9,7 @@
 </div>
 
 **Retained hardware logs:**
+- [FVF54–57 and flash provenance](../refs/arm64-fvf54-fvf57-2026-12-30.md) cover two development flashes per board. Both latest runs completed 5/5 and verified owner lockdown after power-off. Both also reported a second-boot fs-verity error.
 - [`refs/logs/fvf50-rk3588-latest-production-2026-12-16.log`](../refs/logs/fvf50-rk3588-latest-production-2026-12-16.log): production `:latest` (`c3bb081e`, flash run `49525329171`) on Radxa ROCK 5B (`rk3588`): 5/5 `channel=production` enrollment with `PK_NULL_PURGED`, `SB_LOCKDOWN_OK` and `SB_RESIGN_OK`, then a second boot with `SB_LOCKDOWN_OK context=boot`, FIDO2 LUKS2 unlock, read-only `/usr` (empty upper), `audit=1` and a GNOME Wayland homed session (UID `60345`)
 - [`refs/logs/fvf51-rk3399-latest-production-2026-12-16.log`](../refs/logs/fvf51-rk3399-latest-production-2026-12-16.log): the same production flow on Pine64 RockPro64 v2.1 (`rk3399`, flash run `49491990588`), with boot-disk-scoped LUKS2 ignoring the foreign `mmcblk2p3` and RPMB reported as `key-not-programmed` by design (zero HUK); analysis in [`refs/arm64-fvf50-fvf51-latest-production-proof-2026-12-16.md`](../refs/arm64-fvf50-fvf51-latest-production-proof-2026-12-16.md)
 - `fvf37-73a65b45.new` (attended UART capture, `2,077` lines) — Final RK3588 Technical Preview run on Radxa ROCK 5B (`rk3588`, 16 GB RAM, 256 GB microSD `238.3 GiB` / `255,869,321,216` bytes, L543): U-Boot SPL `2027.01-rc2-gf7f5109cd84f` + TF-A `BL31: v2.15.0(release):yubiOS-551ce1571113` (L3–L13) -> `YUBIOS_TPM_OK` (L33), full attended 5-step `yubiOS-enroll` (Path 1 `PK_null.auth` at `SetupMode=0`, L465; 4 images re-signed with the U2F/HSM `db` key including `/boot/EFI/systemd/drivers/yubios-ima-mokvar-aa64.efi`, L514–L528; local composefs OCI commit, L526; homed enrollment complete, L743; `Enrollment complete`, L812), enforcing UEFI Secure Boot reboots (L973, L1633), FIDO2 LUKS2 unlock of `crypt` (L1214–L1227), signed `/etc/ima/ima-policy` (L1368–L1391), and instant FIDO2 `systemd-homed` / GDM login (`gdm.service` L1349 -> `yubios` `inactive -> active` L1358–L1363; boot 3 L2017 -> L2027–L2032), resolving `OMN-207` (asciicast: [https://asciinema.org/a/Dkrz2ygBlVlRFF8W](https://asciinema.org/a/Dkrz2ygBlVlRFF8W))
@@ -110,9 +111,9 @@ Sector 32768+  : GPT Partition Table
 
 What `scripts/flash-device-e2e.sh` executes:
 1. **Safety guards:** Verifies `$FLASH_SD_DEVICE` is a removable disk and does not back `/`, `/boot`, `/mnt/extended`, `/var/lib/containers`, or `/var/tmp`.
-2. **Pulls digest-pinned artifacts:** Pulls `$FLASH_OS_IMAGE` and `docker.io/0mniteck/yubios:firmware-${FLASH_BOARD}` and verifies the `RKNS` magic (`524b4e53`) and SHA-256 of `u-boot-rockchip.bin`.
+2. **Image selection.** Pull only the target OS architecture. The [x86_64 flash on rock1](CI_MAP.md#hardware-flash-lane-flash-group) needs a pinned, cached ARM64 installer. Rockchip targets also pull `docker.io/0mniteck/yubios:firmware-${FLASH_BOARD}` and verify the `RKNS` magic (`524b4e53`) and SHA-256 of `u-boot-rockchip.bin`.
 3. **Installs composefs + libostree sysroot:** Formats `p1` (`vfat`) and `p2` (`ext4 -O verity,^has_journal`), runs `bootc install to-filesystem --composefs-backend`, signs all EFI binaries on `p1` with the U2F/HSM PIV slot `9a` key, and initializes `/sysroot/boot/loader -> loader.1` and `/sysroot/ostree/repo` (`ex-integrity.composefs=true` per [ostreedev.github.io/ostree/composefs](https://ostreedev.github.io/ostree/composefs/)).
-4. **Writes board firmware:** Writes `u-boot-rockchip.bin` at sector `64` (`seek=64`) and verifies readback SHA-256.
+4. **Rockchip firmware.** Rockchip targets write `u-boot-rockchip.bin` at sector `64` (`seek=64`) and verify the readback SHA-256. PCs use their own UEFI firmware.
 
 ---
 
@@ -123,7 +124,7 @@ On first boot (when `/var/lib/yubiOS/.enrolled` is absent and `yubiOS-chipsec-fi
 1. **Step 1/5 — Secure Boot Signing (`usr/lib/yubiOS/enroll-sb.sh`):**
    - Verifies `SetupMode=1` and an RSA-2048 key in U2F/HSM PIV slot `9a`.
    - Generates self-signed `PK.crt`, `KEK.crt`, and `db.crt` + signed `.auth` bundles via PKCS#11 (`pkcs11:id=%01;type=private`).
-   - Enrolls `PK`, `KEK`, and `db` into OP-TEE StandaloneMM via `efi-updatevar` and asserts `SetupMode=0`.
+   - Writes `db`, `KEK`, then `PK` via `efi-updatevar`. Rockchip StandaloneMM must report `SetupMode=0` immediately. On an [x86_64 vendor Setup Mode boot](INSTALL.md#5-first-boot-and-enrollment), matching owner keys can yield `SB_LOCKDOWN_PENDING`. Leave replay tests to the first enforcing boot.
    - Re-signs `systemd-boot`, fallback `BOOT*.EFI`, and the composefs UKI on `/boot/EFI` using `systemd-sbsign`, verifies each with `sbverify --cert db.crt`, and invokes `/usr/lib/yubiOS/uki/uki-sync-and-sign.sh --from-signed-esp` to commit the signed UKI into the local composefs OCI repository (`/var/lib/yubiOS/oci`).
 2. **Step 2/5 — Disk Encryption & 3-Way `/usr` OverlayFS (`usr/lib/yubiOS/enroll-luks.sh`):**
    - Allocates partition `p3` (`100%` of remaining disk space), formats it as LUKS2 (`crypt`), and creates LVM VG `lvm` with logical volumes:
@@ -147,7 +148,7 @@ On first boot (when `/var/lib/yubiOS/.enrolled` is absent and `yubiOS-chipsec-fi
 
 On every subsequent boot:
 1. **Firmware, UEFI Secure Boot, & Boot Splash:**
-   - TF-A BL31 + OP-TEE (`fTPM` + `StandaloneMM`) + U-Boot UEFI verify `systemd-boot` and the Type2 UKI against StandaloneMM `db`.
+   - Rockchip U-Boot UEFI checks `systemd-boot` and the Type2 UKI against the StandaloneMM `db`. PCs use the vendor UEFI. Require `SB_LOCKDOWN_OK context=boot setupmode=0 secureboot=1` and owner PK, KEK and db on either platform.
    - `systemd-stub` displays the embedded `.splash` BMP (`/usr/share/yubiOS/splash/yubios-owner-orbit.bmp`) and hands off to Plymouth (`spinner` theme with `yubios-owner-orbit` `header-image.png` and `watermark.png`) for the graphical FIDO2 LUKS2 PIN + U2F/HSM touch prompt.
 2. **Composefs & libostree Registration (`yubiOS-ostree-composefs-sync.service`):**
    - Mounts the `vfat` ESP at `/run/yubiOS/efi`, bind-mounts `/sysroot/boot` (`ext4`, holding the `loader -> loader.1` symlink and `ostree-1.conf`) at `/boot`, bind-mounts `/run/yubiOS/efi/EFI` at `/boot/EFI`, populates `/sysroot/ostree/repo` and `/sysroot/ostree/deploy/default/deploy/<csum>.0` (including `usr/lib/os-release`, `etc/yum.repos.d`, and `usr/share/rpm/rpmdb.sqlite`), and writes the `a{sv}` GVariant (`backing-root-device-inode`) to `/run/ostree-booted` so `ostree admin status`, `rpm-ostree status`, `rpm-ostree search`, and `bootc status` work seamlessly.

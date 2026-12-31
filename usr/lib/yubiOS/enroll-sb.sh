@@ -8,7 +8,8 @@
 #            StMM variable store with efi-updatevar, then verifies them.
 #            Afterwards PK_null.auth / null.esl are purged from KEYDIR and every ESP
 #            candidate (OMN-208), the owner .auth timestamp is recorded, and
-#            verify-sb-lockdown.sh --context enroll proves the lockdown (replays rejected).
+#            verify-sb-lockdown.sh checks ownership. On a vendor x86_64 Setup Mode
+#            boot, enforcement and replay checks may have to wait for the next boot.
 #            Works from the CI-staged card (SetupMode=0 -> PK_null.auth -> 1 -> owner -> 0)
 #            and from owner-setup-mode media (SetupMode=1 already, no PK_null.auth; OMN-213).
 #   resign : signs the systemd-boot loader and every UKI on the ESP with the db
@@ -66,6 +67,7 @@ else
   SYSTEM_KEYDIR="/usr/lib/yubiOS/secureboot"
 fi
 ENROLLED_MARK="${YUBIOS_SB_ENROLLED_MARK:-/var/lib/yubiOS/.sb-enrolled}"
+BOOT_MARK="${YUBIOS_RUN_DIR:-/run/yubiOS}/sb-enrolled-this-boot"
 SB_KEY_URI="pkcs11:id=%01;type=private"
 OWNER_GUID="${YUBIOS_OWNER_GUID:-1404b45e-798b-4249-b5cd-b7f961b44894}"
 CN_PREFIX="${YUBIOS_CN_PREFIX:-YUBIOS}"
@@ -341,6 +343,17 @@ verify_sb_sh() {
   printf '%s\n' "$c"
 }
 
+verify_owner_keys() {
+  local ctx="$1" vsb vflags=()
+  vsb="$(verify_sb_sh)"
+  [ "${YUBIOS_SB_REPLAY_TEST:-1}" = 1 ] || vflags+=(--no-replay)
+  if ! YUBIOS_EFIVARS="$EFIVARS" YUBIOS_SB_KEYDIR="$KEYDIR" YUBIOS_SYSTEM_SB_KEYDIR="$SYSTEM_KEYDIR" \
+      "$vsb" --context "$ctx" "${vflags[@]}"; then
+    yubiOS_log "Secure Boot lockdown self-test FAILED (see SB_LOCKDOWN_FAIL above). Do not reboot."
+    exit 1
+  fi
+}
+
 # OMN-210: pick the db cert/URI that matches the inserted YubiKey (primary db.crt or
 # backup db-backup.crt). Fresh slot 9a export every run; sets SIGN_CERT, SIGN_URI.
 select_resign_signer() {
@@ -372,8 +385,15 @@ verify_signed() {
 }
 
 phase_enroll() {
-  local sm
+  local sm vendor_setup=0 ctx=enroll
+  [ -x "$(verify_sb_sh)" ] || { yubiOS_log "Missing owner key verifier. Refusing to write keys."; exit 1; }
   sm="$(setup_mode)" || exit 1
+  # Capture the entry state before any PK clear. The CI key-swap path still
+  # requires an immediate transition back to User Mode, including on x86.
+  if [ "$sm" = 1 ] && [ "$(uname -m)" = x86_64 ] &&
+     [ "$(yubiOS_efivar_u8 "$EFIVARS/SecureBoot-$GUID_GLOBAL")" = 0 ]; then
+    vendor_setup=1
+  fi
   if [ "$sm" != "1" ] && [ ! -f "$ENROLLED_MARK" ]; then
     local pk_null=""
     local cand
@@ -442,7 +462,7 @@ phase_enroll() {
   fi
   [ -z "$SLOT9A_EVIDENCE" ] || rm -rf "$SLOT9A_EVIDENCE"
 
-  yubiOS_log "Writing db, KEK, PK through the StMM store (PK last to lock User Mode)"
+  yubiOS_log "Writing db, KEK, PK to firmware (PK last to lock User Mode)"
   ensure_efivars_rw
   efi-updatevar -f db.auth db
   ensure_efivars_rw
@@ -452,7 +472,22 @@ phase_enroll() {
 
   yubiOS_log "Verifying enrolled variables"
   for v in PK KEK db; do efi-readvar -v "$v"; done
-  [ "$(setup_mode)" = "0" ] || { yubiOS_log "SetupMode still 1 after PK write"; exit 1; }
+  sm="$(setup_mode)" || exit 1
+  case "$sm:$vendor_setup" in
+    0:*) ;;
+    1:1)
+      # Some PCs still report Setup Mode after accepting the owner PK. Check
+      # its payload (skip the efivarfs attributes) before syncing the ESP.
+      if [ ! -s PK.esl ] || ! cmp -s "$EFIVARS/PK-$GUID_GLOBAL" PK.esl 4 0; then
+        yubiOS_log "SetupMode=1 and firmware PK missing or different from the owner PK. Do not reboot."
+        exit 1
+      fi
+      ctx=enroll-pending
+      yubiOS_log "SetupMode=1 after owner PK write on x86_64. Secure Boot must be verified after reboot."
+      ;;
+    1:*) yubiOS_log "SetupMode still 1 after PK write"; exit 1 ;;
+    *) yubiOS_log "Invalid SetupMode after PK write"; exit 1 ;;
+  esac
   openssl x509 -in db.crt -outform DER -out "$KEYDIR/yubiOS-db.cer"
   import_db_crt_into_9a
   if [ -d "$ESP/EFI" ]; then
@@ -469,21 +504,14 @@ phase_enroll() {
   purge_pk_null || exit 1
   fix_keydir_perms
   record_auth_time
+  # In Setup Mode require full owner readback before recording enrollment.
+  # In User Mode keep the write-once guard even if a replay test later fails.
+  if [ "$ctx" = enroll-pending ]; then verify_owner_keys "$ctx"; fi
   mark_enrolled
-  if mkdir -p "${YUBIOS_RUN_DIR:-/run/yubiOS}" 2>/dev/null; then : > "${YUBIOS_RUN_DIR:-/run/yubiOS}/sb-enrolled-this-boot" 2>/dev/null || true; fi
-  yubiOS_milestone "SB_OWNER_ENROLLED setupmode=$(setup_mode 2>/dev/null || echo '?') T=$(printf '%s' "$T" | tr ' ' 'T')"
-  local vsb vflags=()
-  vsb="$(verify_sb_sh)"
-  [ "${YUBIOS_SB_REPLAY_TEST:-1}" = 1 ] || vflags+=(--no-replay)
-  if [ -x "$vsb" ]; then
-    if ! YUBIOS_EFIVARS="$EFIVARS" YUBIOS_SB_KEYDIR="$KEYDIR" YUBIOS_SYSTEM_SB_KEYDIR="$SYSTEM_KEYDIR" \
-        "$vsb" --context enroll ${vflags[@]+"${vflags[@]}"}; then
-      yubiOS_log "Secure Boot lockdown self-test FAILED (see SB_LOCKDOWN_FAIL above). Do not reboot."
-      exit 1
-    fi
-  else
-    yubiOS_log "verify-sb-lockdown.sh not found; lockdown not proven on this boot."
-  fi
+  mkdir -p "$(dirname "$BOOT_MARK")"
+  printf '%s\n' "$ctx" > "$BOOT_MARK"
+  yubiOS_milestone "SB_OWNER_ENROLLED setupmode=$sm T=$(printf '%s' "$T" | tr ' ' 'T')"
+  if [ "$ctx" = enroll ]; then verify_owner_keys "$ctx"; fi
   yubiOS_log "Keys enrolled. Next: resign the loader and UKIs before any reboot."
 }
 
@@ -546,6 +574,9 @@ phase_resign() {
   if [ -x "$uki_sync" ]; then
     YUBIOS_ESP="$ESP" YUBIOS_SB_KEYDIR="$KEYDIR" YUBIOS_SB_ENROLLED_MARK="$ENROLLED_MARK"       "$uki_sync" --reason "enroll-sb-resign" --from-signed-esp --esp "$ESP" --keydir "$KEYDIR" || true
   fi
+  if grep -qx enroll-pending "$BOOT_MARK" 2>/dev/null; then
+    printf '%s\n' enroll-pending-signed > "$BOOT_MARK"
+  fi
   yubiOS_milestone "SB_RESIGN_OK images=${#images[@]} signer=$(basename "$SIGN_CERT" .crt)"
   yubiOS_log "Resigned ${#images[@]} image(s) with the db key. Reboot is now safe."
 }
@@ -588,8 +619,16 @@ case "$PHASE" in
   enroll)   phase_enroll ;;
   resign)   phase_resign ;;
   prebuilt) phase_prebuilt ;;
-  all)      phase_enroll; phase_resign ;;
+  all)
+    if [ -f "$ENROLLED_MARK" ] && grep -qx enroll-pending "$BOOT_MARK" 2>/dev/null; then
+      # A failed touch or signature verification can be retried in the wizard.
+      # Recheck ownership without regenerating slot 9a or rewriting firmware.
+      verify_owner_keys enroll-pending
+    else
+      phase_enroll
+    fi
+    phase_resign ;;
   *)        echo "usage: enroll-sb.sh [enroll|resign|all] (or prebuilt) [--overwrite-9a|--no-overwrite-9a] [--yes]"; exit 2 ;;
 esac
 
-echo "Done. Do not reboot until resign reports success. The next boot enforces Secure Boot."
+echo "Done. Do not reboot until resign reports success. Verify Secure Boot on the next boot."

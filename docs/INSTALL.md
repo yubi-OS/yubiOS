@@ -1,6 +1,6 @@
 # Installing yubiOS v0.9.0-beta.1
 
-Last reviewed: 2026-12-27 (media, recovery and upgrade checks)
+Last reviewed: 2026-12-30 (x86_64 first boot and owner verification)
 Covers: OMN-213 (self-service media), OMN-221 (Beta quick start), OMN-210 (backup key), OMN-212 (day-2 upgrades)
 
 This guide takes an operator from a downloaded release to an owner-enrolled yubiOS device. It needs no self-hosted runner, no repository secret and no CI key. The media carry no Secure Boot keys, so the first boot enrolls your own U2F/HSM as the platform owner (`owner-setup-mode`, [ADR-036](ADR.md)).
@@ -64,7 +64,17 @@ The first boot runs the 5-step `yubiOS-enroll` wizard on the HDMI console and on
 4. **SSH.** A resident `ed25519-sk` key is created on the U2F/HSM.
 5. **PAM.** `pam_u2f` is enrolled for login, `sudo` and GDM.
 
-Leave the device powered until the wizard reports that the re-sign finished and prints `[yubiOS] ENROLL_COMPLETE user=<name>`. A reboot before that point reruns the wizard. The second boot enforces Secure Boot with your keys, decrypts the disk with FIDO2, and shows your homed user in GDM.
+**On x86_64**, the initramfs sets the backing disk's read-ahead to zero before mounting `yubiOS-root`. This works around the reported first-boot fs-verity read failure. No diagnostic shell or fixed device name is needed. To confirm the setting on that boot, check `journalctl -b -g 'read_ahead_kb=0 before /sysroot'`.
+
+Some PCs still report `SetupMode=1` after accepting the owner Platform Key. If the PC started in Setup Mode with Secure Boot off and all three firmware variables match the new owner keys, the wizard can report `SB_LOCKDOWN_PENDING`. Continue signing and finish steps 2–5. If signing fails, retry during the same boot. The wizard will recheck the keys and resume signing without writing them again. Wait for both `SB_RESIGN_OK` and `ENROLL_COMPLETE` before rebooting.
+
+**After reboot**, unlock the disk with FIDO2 and check the current boot before enrolling a backup key.
+
+```sh
+journalctl -b -u yubiOS-verify-sb-lockdown.service
+```
+
+Require `SB_LOCKDOWN_OK context=boot setupmode=0 secureboot=1 pk=owner kek=owner db=owner`. If the result is absent or reports a failure, keep the device out of service and check the firmware's Secure Boot setting and enrolled keys. A stored Platform Key alone does not establish that the firmware enforced Secure Boot.
 
 On ARM64 boards, U-Boot reloads the Secure Boot variables from the ESP at every cold boot, because the variable store is volatile in Beta. Keep the SD card physically secure ([BETA.md](BETA.md), Known Limitations).
 

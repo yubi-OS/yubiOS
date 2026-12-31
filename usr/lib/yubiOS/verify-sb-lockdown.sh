@@ -3,8 +3,9 @@
 # /usr/lib/yubiOS/verify-sb-lockdown.sh (OMN-208)
 #
 # Proves the owner Secure Boot lockdown after enroll-sb.sh wrote PK, KEK, db:
-#   1. SetupMode=0 (User Mode). SecureBoot=1 is required in the boot context only
-#      (Boot 1 on x86 vendor Setup Mode legitimately reports 0).
+#   1. SetupMode=0 (User Mode). SecureBoot=1 is required in the boot context.
+#      Only enroll-pending accepts x86_64 SetupMode=1/SecureBoot=0 after a
+#      vendor Setup Mode enrollment. It proves key readback, never lockdown.
 #   2. Firmware PK, KEK, db data (efivar minus the 4-byte header) are byte-identical
 #      to the owner ESLs in KEYDIR. When db-backup.crt exists (OMN-210), its DER
 #      must also be inside the db efivar.
@@ -23,8 +24,8 @@
 # proves rejection within one power cycle; across power loss the anchor is ESP
 # integrity until StMM moves to RPMB (OMN-46).
 #
-# Usage: verify-sb-lockdown.sh [--context boot|enroll|manual] [--no-replay] [--no-heal]
-# Exit: 0 SB_LOCKDOWN_OK, 1 SB_LOCKDOWN_FAIL, 2 usage.
+# Usage: verify-sb-lockdown.sh [--context boot|enroll|enroll-pending|manual] [--no-replay] [--no-heal]
+# Exit: 0 SB_LOCKDOWN_OK or SB_LOCKDOWN_PENDING, 1 SB_LOCKDOWN_FAIL, 2 usage.
 # Needs no PIN and no touch. Prints exactly one milestone line.
 
 set -uo pipefail
@@ -34,12 +35,12 @@ source "${YUBIOS_LIB_SH:-/usr/lib/yubiOS/lib.sh}"
 CTX=manual
 REPLAY=1
 HEAL=1
-usage() { echo "usage: verify-sb-lockdown.sh [--context boot|enroll|manual] [--no-replay] [--no-heal]" >&2; exit 2; }
+usage() { echo "usage: verify-sb-lockdown.sh [--context boot|enroll|enroll-pending|manual] [--no-replay] [--no-heal]" >&2; exit 2; }
 while [ $# -gt 0 ]; do
   case "$1" in
     --context)
       [ $# -ge 2 ] || usage
-      case "$2" in boot|enroll|manual) CTX="$2" ;; *) usage ;; esac
+      case "$2" in boot|enroll|enroll-pending|manual) CTX="$2" ;; *) usage ;; esac
       shift 2 ;;
     --no-replay) REPLAY=0; shift ;;
     --no-heal) HEAL=0; shift ;;
@@ -80,9 +81,15 @@ esp_dirs() {
 
 sm="$(yubiOS_efivar_u8 "$E/SetupMode-$G" || true)"
 sb="$(yubiOS_efivar_u8 "$E/SecureBoot-$G" || true)"
-[ "$sm" = 0 ] || fail+=("setupmode=${sm:-unreadable}")
-if [ "$CTX" = boot ] && [ "$sb" != 1 ]; then
-  fail+=("secureboot=${sb:-unreadable}")
+if [ "$CTX" = enroll-pending ]; then
+  [ "$(uname -m)" = x86_64 ] || fail+=("unsupported-architecture")
+  [ "$sm" = 1 ] || fail+=("setupmode=${sm:-unreadable}")
+  [ "$sb" = 0 ] || fail+=("secureboot=${sb:-unreadable}")
+else
+  [ "$sm" = 0 ] || fail+=("setupmode=${sm:-unreadable}")
+  if [ "$CTX" = boot ] && [ "$sb" != 1 ]; then
+    fail+=("secureboot=${sb:-unreadable}")
+  fi
 fi
 
 match_esl() {
@@ -200,7 +207,10 @@ raw_delete() {
 }
 is_efivarfs() { [ "$(stat -f -c %T "$E" 2>/dev/null || true)" = efivarfs ]; }
 
-if [ "$REPLAY" = 1 ] && [ "$sm" = 0 ]; then
+if [ "$CTX" = enroll-pending ]; then
+  # In Setup Mode a negative replay can actually replace or delete the PK.
+  rej_s=deferred
+elif [ "$REPLAY" = 1 ] && [ "$sm" = 0 ]; then
   if command -v efi-updatevar >/dev/null 2>&1; then
     [ -s "$SK/PK_null.auth" ] && try_replay ci_pk_null efi-updatevar -f "$SK/PK_null.auth" PK
     [ -s "$K/PK.auth" ] && try_replay owner_pk_stale efi-updatevar -f "$K/PK.auth" PK
@@ -220,14 +230,21 @@ pk_state=owner kek_state=owner
 for r in "${fail[@]+"${fail[@]}"}"; do
   case "$r" in PK=not-owner) pk_state=not-owner ;; KEK=not-owner) kek_state=not-owner ;; db=not-owner) dbt=not-owner ;; esac
 done
-rej_s="$(IFS=,; echo "${rej[*]+"${rej[*]}"}")"
+if [ "$CTX" != enroll-pending ]; then
+  rej_s="$(IFS=,; echo "${rej[*]+"${rej[*]}"}")"
+  rej_s="rejected:${rej_s:-none}"
+fi
 [ "$kek_state" = owner ] && kek_state="$kekt"
 S="context=$CTX setupmode=${sm:-?} secureboot=${sb:-?} pk=$pk_state kek=$kek_state db=$dbt"
-S="$S pk_null_leftovers=$lo private_keys=$keys replay=rejected:${rej_s:-none}"
+S="$S pk_null_leftovers=$lo private_keys=$keys replay=$rej_s"
 if [ "${#notes[@]}" -gt 0 ]; then S="$S notes=$(IFS=,; echo "${notes[*]}")"; fi
 
 if [ "${#fail[@]}" -eq 0 ]; then
-  yubiOS_milestone "SB_LOCKDOWN_OK $S"
+  if [ "$CTX" = enroll-pending ]; then
+    yubiOS_milestone "SB_LOCKDOWN_PENDING $S"
+  else
+    yubiOS_milestone "SB_LOCKDOWN_OK $S"
+  fi
   exit 0
 fi
 yubiOS_milestone "SB_LOCKDOWN_FAIL $S reasons=$(IFS=,; echo "${fail[*]}")"

@@ -259,6 +259,7 @@ wizard_env() {
   export YUBIOS_LIB_SH="$PWD/usr/lib/yubiOS/lib.sh"
   export YUBIOS_LIBEXEC_DIR="$W/libexec"
   export YUBIOS_STATE_DIR="$W/state"
+  export YUBIOS_RUN_DIR="$W/run"
   export YUBIOS_ENROLL_USER=yubios
   export YUBIOS_HOSTNAME_FILE="$W/hostname"
   export YUBIOS_MACHINE_ID_FILE="$W/machine-id"
@@ -291,6 +292,30 @@ wizard_env() {
   grep -qx 'enroll-pam yubios' "$WLOG"
   grep -qx 'enroll-homed yubios' "$WLOG"
   grep -qx 'hostnamectl set-hostname yubios-abcdef01' "$WLOG"
+}
+
+@test "enroll.sh: pending x86 lockdown continues to disk enrollment and requests a boot check before backup" {
+  wizard_env
+  mkdir -p "$YUBIOS_RUN_DIR"
+  printf '%s\n' enroll-pending-signed > "$YUBIOS_RUN_DIR/sb-enrolled-this-boot"
+  run bash "$ENROLL" <<< $'\n\ny\ny\ny\ny\ny\n'
+  [ "$status" -eq 0 ]
+  grep -qx 'sb=ok' "$W/state/enroll.state"
+  grep -qx 'luks=ok' "$W/state/enroll.state"
+  [[ "$output" == *"ENROLL_COMPLETE"*"Require SB_LOCKDOWN_OK with setupmode=0 secureboot=1"* ]]
+  [[ "$output" != *"Enroll a BACKUP U2F/HSM now"* ]]
+}
+
+@test "enroll.sh: declining an interrupted x86 signing retry cannot report completion" {
+  wizard_env
+  mkdir -p "$YUBIOS_RUN_DIR"
+  touch "$W/state/.sb-enrolled"
+  printf '%s\n' enroll-pending > "$YUBIOS_RUN_DIR/sb-enrolled-this-boot"
+  STEP_RC_SB=1 run bash "$ENROLL" <<< $'\n\ny\nn\ny\ny\ny\ny\n'
+  [ "$status" -ne 0 ]
+  [ ! -e "$W/state/.enrolled" ]
+  [[ "$output" == *"ENROLL_INCOMPLETE missing=sb-signature"* ]]
+  [[ "$output" != *"ENROLL_COMPLETE"* ]]
 }
 
 @test "enroll.sh: a failed required step (LUKS) leaves no .enrolled and exits non-zero" {
