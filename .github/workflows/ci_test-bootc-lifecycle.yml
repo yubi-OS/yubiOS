@@ -9,6 +9,10 @@ on:
         description: 'Run only the RPM layer builder and deployment tests on hosted amd64 and arm64 runners.'
         type: boolean
         default: false
+      runtime_integrity:
+        description: 'Run the OMN-211 integrity tests on hosted amd64 and arm64 VMs. Skip the upgrade and homed jobs.'
+        type: boolean
+        default: false
       from_image:
         type: string
         description: 'FROM image (current)'
@@ -77,8 +81,55 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
+  runtime-integrity:
+    name: Composefs rejection and managed /usr (${{ matrix.arch }})
+    if: ${{ github.event_name == 'schedule' || inputs.runtime_integrity == true }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-26.04
+            qemu: qemu-system-x86
+          - arch: arm64
+            runner: ubuntu-26.04-arm
+            qemu: qemu-system-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install VM and RPM tools
+        run: |
+          test "$(dpkg --print-architecture)" = "${{ matrix.arch }}"
+          sudo apt-get update
+          sudo apt-get install -y podman rpm gnupg e2fsprogs zstd ${{ matrix.qemu }} shellcheck bats
+      - name: Check the ADR-035 policy and transaction wrapper
+        run: |
+          shellcheck tests/ci/runtime-integrity/*.sh
+          bats --filter '^(ab-etc-merge|usr-txn)\.sh' tests/unit/test-runtime-integrity-and-polish.bats
+      - name: Check EROFS, managed reinstall, reboot persistence and EIO
+        shell: bash
+        run: |
+          set -euo pipefail
+          tests/ci/runtime-integrity/run.sh 2>&1 | tee "$RUNNER_TEMP/runtime-integrity.log"
+      - name: Record VM measurements
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo '### OMN-211 · ${{ matrix.arch }}'
+            echo 'Two direct kernel boots of a disposable VM. Physical board verification remains separate.'
+            echo '```'
+            if [[ -f "$RUNNER_TEMP/runtime-integrity.log" ]]; then
+              grep '^OMN211 ' "$RUNNER_TEMP/runtime-integrity.log" || true
+            fi
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
   test-upgrade:
-    if: ${{ inputs.rpm_reseal != true }}
+    if: ${{ inputs.rpm_reseal != true && inputs.runtime_integrity != true }}
     name: bootc upgrade + rollback test
     runs-on: ${{ inputs.run_vm_legs == true && fromJSON('["self-hosted","Linux","ARM64","KVM"]') || 'ubuntu-26.04' }}
     timeout-minutes: 45
@@ -140,7 +191,7 @@ jobs:
           echo "### bootc-upgrade -- SKIP: VM boot legs (amd64 hosted; dispatch run_vm_legs=true for rock1)" >> "$GITHUB_STEP_SUMMARY"
 
   test-homed-migrate:
-    if: ${{ inputs.rpm_reseal != true }}
+    if: ${{ inputs.rpm_reseal != true && inputs.runtime_integrity != true }}
     name: systemd-homed migration test
     runs-on: ${{ inputs.run_vm_legs == true && fromJSON('["self-hosted","Linux","ARM64","KVM"]') || 'ubuntu-26.04' }}
     timeout-minutes: 30
