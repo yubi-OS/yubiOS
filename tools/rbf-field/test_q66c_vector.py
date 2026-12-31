@@ -92,3 +92,15 @@ def test_changed_origin(tmp_path):
     save(tmp_path / "orders.json", orders)
     with pytest.raises(ValueError, match="cosine origin"):
         score(tmp_path)
+
+
+def test_two_winner_ceiling():
+    from q66c_regret import diagnose
+
+    evidence = diagnose()
+    assert evidence == load(ROOT / "regret.json")
+    assert evidence["totals"]["all"]["reachable"] == 435
+    assert evidence["totals"]["all"]["cosine"] == 400
+    assert evidence["totals"]["background"]["damage"] == 12
+    for delta, action, _ in evidence["rows"]:
+        assert action == (2 if delta > 0 else 0)
