@@ -34,14 +34,14 @@ def build(primary):
         if text in old:
             raise ValueError("reused text")
         old.add(text)
-        rows.append(dict(text=text, fact=frame, group=group, block=str(i), day=day))
+        rows.append({"text": text, "fact": frame, "group": group, "block": str(i), "day": day})
 
     for i, (a, b) in enumerate(pairs[:32]):
         for _ in range(500):
             v = rng.choice(list(PAST))
             n, obj = rng.choice(NUMBERS), rng.choice(ITEMS)
             quartet = [
-                dict(actor=x, recipient=y, verb=v, count=n, item=obj, negative=sign)
+                {"actor": x, "recipient": y, "verb": v, "count": n, "item": obj, "negative": sign}
                 for (x, y), sign in itertools.product(((a, b), (b, a)), (False, True))
             ]
             if not any(signature(f) in facts for f in quartet):

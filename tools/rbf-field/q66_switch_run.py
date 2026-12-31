@@ -307,10 +307,18 @@ def predict(work, weights, primary, model):
     }
 
 
+def orient(frame, actor):
+    """A sender flip must swap both original participants, even on a miss."""
+    if actor == frame["actor"]:
+        return frame
+    if actor != frame["recipient"]:
+        raise ValueError("passive sender outside the candidate pair")
+    return {**frame, "actor": actor, "recipient": frame["actor"]}
+
+
 def deliver(work, weights, primary, model):
     from q61_run import Frozen
     from q64_events import readback
-    from q65_delivery import orient
 
     rows, menus, returns, needed, models, bank, heads = infer(
         work, weights, primary, model
