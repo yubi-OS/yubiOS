@@ -27,7 +27,7 @@ def test_complete_install_and_readers(tmp_path):
     for alias, name in weights.ALIASES.items():
         assert (kit / alias).read_bytes() == (kit / name).read_bytes()
     Generator(kit)
-    assert type(ssm._selector("auto", kit)) is type(ssm._selector("q56", kit))
+    assert type(ssm._selector("auto", kit)) is type(ssm._selector("q65e", kit))
     for mode in (
         "q56",
         "projected",

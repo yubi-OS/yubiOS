@@ -9,10 +9,10 @@ import q55b_generate
 import q65_events
 import q65_source
 import ssm
-from q56_select import Selector
 from q65_guarded import Guarded
 from q65_panel import ROOT
 from q65_reader import Reader
+from q65e_reader import Reader as DefaultReader
 from test_q65_reader import menu
 
 
@@ -30,7 +30,7 @@ def weights(tmp_path):
 def test_narrow_retains_sender_even_with_conflicting_roles(weights):
     q = ssm._selector("q65-guarded-nine", weights)
     assert isinstance(q, Guarded)
-    assert type(ssm._selector("auto", weights)) is Selector
+    assert type(ssm._selector("auto", weights)) is DefaultReader
     assert type(ssm._selector("q65-nine", weights)) is Reader
     row, keys, opts = np.ones(1024), np.eye(9, 1024), menu(9)
     base = ssm._selector("q56", weights).select(row, opts, keys)

@@ -1,4 +1,4 @@
-"""SSM Q65c. Preserve source bytes or propose unverified events and captions.
+"""SSM Q65e. Preserve source bytes or propose unverified events and captions.
 
 Examples (use --help after a command for its arguments)
   python ssm.py constants
@@ -9,7 +9,7 @@ Examples (use --help after a command for its arguments)
   python ssm.py pack source.txt out.ssm --embedding source.f32
   python ssm.py unpack out.ssm recovered.txt recovered.f32
   python ssm.py decode source.f32 --weights .
-  python ssm.py decode source.f32 --weights . --cache cache.json --selector q56
+  python ssm.py decode source.f32 --weights . --cache cache.json
   python ssm.py decode source.f32 --weights . --cache cache.json --selector cosine
   python ssm.py events report.txt --weights . --cache cache.json
   python ssm.py judge passage.f32 claim.f32 --weights . --cache cache.json
@@ -24,10 +24,12 @@ contains a JSON array of unique strings and a same-stem .f32 matrix in that
 order. Use generated options for decode and judge. Include selected passage
 windows for the learned judge. Use the supplied pair and passage windows for
 write. A cache lookup never adds candidates. Network access requires an
-explicit --cloudflare option. Feedback uses Q56 if direction.npz is installed.
+explicit --cloudflare option. The standard kit uses Q65e on 29 event offers.
+Use --selector q65e-nine for a smaller cache. Direction-only kits use Q56.
+Without feedback decode returns proposals only. A missing key is an error.
 Pass --selector cosine to replay Q55b or --selector q56 to require Q56.
 Use --selector projected for the optional signed reader. It needs the Q56
-weights and five extra swap keys for a non-anchored event. Auto stays unchanged.
+weights and five extra swap keys for a non-anchored event.
 Use --selector relative to add two relative-clause probes after projection.
 Use --selector linear59 or focus with q59-focus.npz and the same extra probes.
 Use --selector joint60 for the Q60 model trained on 1,536 reference reports.
@@ -38,7 +40,8 @@ Use --selector q63 with Q62b weights plus q63-background.npy for all six
 verbs. Use --selector q62b-wide for the wider Q62b control with that kit.
 Events --scoped-q63 uses the Q63 selector with source link cues.
 Use events to propose up to two transfers from source text. Each predicted
-span needs its carrier and feedback keys. The default uses Q56.
+span needs its carrier and feedback keys. Q65e is the default source reader.
+Pass events --q61 to reproduce the earlier Q61 boundaries and Q56 selection.
 Pass events --modifiers to try the separate adverb-augmented boundary fit.
 Use events --scoped with q62.npz to retain separate mentions, assertion
 scope and possible groupings. Use --scoped-local for Q62b with local
@@ -147,9 +150,20 @@ class Embeddings:
         return {s: self.bank[s] for s in needed}
 
 
+def _selector_mode(mode, weights):
+    """Resolve before choosing a menu. Never adapt to cache contents or scores."""
+    if mode != "auto":
+        return mode
+    # The ordinary 50-file kit supplies polarity. Q65e loads its remaining
+    # fitted heads from the checkout. Damaged models must fail in the reader.
+    if (weights / "q64b-sign.json").exists():
+        return "q65e"
+    return "q56" if (weights / "direction.npz").exists() else "cosine"
+
+
 def _selector(mode, weights):
+    mode = _selector_mode(mode, weights)
     if mode not in (
-        "auto",
         "cosine",
         "q56",
         "projected",
@@ -186,13 +200,14 @@ def _selector(mode, weights):
     if mode == "cosine":
         return None
     file = weights / "direction.npz"
-    if not file.exists() and mode == "auto":
-        return None
     if not file.is_file():
         raise ValueError(f"Q56 requires {file}")
     if mode in ("q65e", "q65e-nine"):
-        from q65e_reader import Reader
+        from q53_data import load, sha
+        from q65e_reader import ROOT, Reader
 
+        if sha(file) != load(ROOT / "fit.json")["q56"]:
+            raise ValueError("Q65e direction checkpoint mismatch")
         return Reader(weights)
     if mode in ("q65d-dual", "q65d-dual-nine"):
         from q65d_dual_reader import Reader
@@ -468,107 +483,95 @@ def main(argv=None):
         "events",
         allow_abbrev=False,
         help="Propose unverified transfers from source text",
-        description="Q61 with per-span Q56 selection or experimental Q62 with --scoped. Offsets are half-open character intervals in the original UTF-8 report.",
+        description="Q65e checks assertion scope and requires exact span binding. Use --q61 for per-span Q56 selection. Offsets are half-open character intervals in the original UTF-8 report.",
     )
     extract.add_argument(
         "report", type=Path, help="UTF-8 report, up to 4096 characters"
     )
     variants = extract.add_mutually_exclusive_group()
-    variants.add_argument(
-        "--q65e",
-        action="store_true",
-        help="Check corroboration and assertion scope with the Q65e source reader.",
+    extract.set_defaults(event_reader="q65e")
+
+    def variant(name, help_text):
+        variants.add_argument(
+            "--" + name,
+            dest="event_reader",
+            action="store_const",
+            const=name,
+            help=help_text,
+        )
+
+    variant("q61", "Use Q61 event boundaries and Q56 on the original nine offers.")
+    variant(
+        "q65e", "Check corroboration and assertion scope with the Q65e source reader."
     )
-    variants.add_argument(
-        "--q65d-recovery",
-        action="store_true",
-        help="Keep direct and time-scoped claims separate from reported evidence.",
+    variant(
+        "q65d-recovery",
+        "Keep direct and time-scoped claims separate from reported evidence.",
     )
-    variants.add_argument(
-        "--q65d-complement",
-        action="store_true",
-        help="Require the evidence complement to support the selected proposition.",
+    variant(
+        "q65d-complement",
+        "Require the evidence complement to support the selected proposition.",
     )
-    variants.add_argument(
-        "--q65d",
-        action="store_true",
-        help="Bind only supported propositions to span candidates.",
+    variant("q65d", "Bind only supported propositions to span candidates.")
+    variant(
+        "q65c-evidence",
+        "Check whether the evidence predicate itself is asserted before binding.",
     )
-    variants.add_argument(
-        "--q65c-evidence",
-        action="store_true",
-        help="Check whether the evidence predicate itself is asserted before binding.",
+    variant(
+        "q65c-commitment",
+        "Require evidence of commitment before asking for a Q65c span.",
     )
-    variants.add_argument(
-        "--q65c-commitment",
-        action="store_true",
-        help="Require evidence of commitment before asking for a Q65c span.",
+    variant(
+        "q65c", "Apply Q65c commitment checks before span binding and passive readback."
     )
-    variants.add_argument(
-        "--q65c",
-        action="store_true",
-        help="Apply Q65c commitment checks before span binding and passive readback.",
+    variant(
+        "q65b-evidence",
+        "Defer weak evidence about a transfer before requesting a Q65b span.",
     )
-    variants.add_argument(
-        "--q65b-evidence",
-        action="store_true",
-        help="Defer weak evidence about a transfer before requesting a Q65b span.",
+    variant(
+        "q65b",
+        "Apply Q65b scope and qualification checks before 29-option span binding and passive readback.",
     )
-    variants.add_argument(
-        "--q65b",
-        action="store_true",
-        help="Apply Q65b scope and qualification checks before 29-option span binding and passive readback.",
+    variant(
+        "q65-qualified",
+        "Also retain limiting source words and defer probability estimates or restricted denials.",
     )
-    variants.add_argument(
-        "--q65-qualified",
-        action="store_true",
-        help="Also retain limiting source words and defer probability estimates or restricted denials.",
+    variant(
+        "q65-guarded",
+        "Apply the Q65 uncertainty check before requesting span feedback.",
     )
-    variants.add_argument(
-        "--q65-guarded",
-        action="store_true",
-        help="Apply the Q65 uncertainty check before requesting span feedback.",
+    variant(
+        "q65", "Conservative source binding with an independent 29-option span check."
     )
-    variants.add_argument(
-        "--q65",
-        action="store_true",
-        help="Conservative source binding with an independent 29-option span check.",
+    variant(
+        "q64b",
+        "Bind each asserted predicate to its arguments and polarity, checking the 29 captions and passive references.",
     )
-    variants.add_argument(
-        "--q64b",
-        action="store_true",
-        help="Bind each asserted predicate to its arguments and polarity, checking the 29 captions and passive references.",
+    variant(
+        "q64",
+        "Combine assertion scope, field selection and G5 sender readback. Requires Q63 kit and passive references.",
     )
-    variants.add_argument(
-        "--q64",
-        action="store_true",
-        help="Combine assertion scope, field selection and G5 sender readback. Requires Q63 kit and passive references.",
+    variant(
+        "scoped-q63",
+        "Q63 event identity and six verbs per span. Requires Q62b weights and q63-background.npy.",
     )
-    variants.add_argument(
-        "--scoped-q63",
-        action="store_true",
-        help="Q63 event identity and six verbs per span. Requires Q62b weights and q63-background.npy.",
+    variant(
+        "scoped-local",
+        "Q62b with local identity cues and guarded verb fusion. Also requires q62-presence.npy.",
     )
-    variants.add_argument(
-        "--scoped-local",
-        action="store_true",
-        help="Q62b with local identity cues and guarded verb fusion. Also requires q62-presence.npy.",
+    variant(
+        "scoped",
+        "Q62 scope, identity and thirteen candidates per mention. Requires q62.npz.",
     )
-    variants.add_argument(
-        "--scoped",
-        action="store_true",
-        help="Q62 scope, identity and thirteen candidates per mention. Requires q62.npz.",
-    )
-    variants.add_argument(
-        "--modifiers",
-        action="store_true",
-        help="Experimental boundary fit with adverbs. Assertion scope remains limited.",
+    variant(
+        "modifiers",
+        "Experimental boundary fit with adverbs. Assertion scope remains limited.",
     )
     extract.add_argument(
         "--weights",
         type=Path,
         required=True,
-        help="Q55b model directory with Q56 direction.npz",
+        help="SSM generator weights. The legacy --q61 route also needs direction.npz.",
     )
     _source(
         extract,
@@ -600,7 +603,7 @@ def main(argv=None):
             "--weights",
             type=Path,
             required=True,
-            help="Model directory with Q55b weights and optional Q56 direction.npz",
+            help="Standard SSM weights for Q65e, or a legacy generator kit.",
         )
         sub.add_argument(
             "--selector",
@@ -639,7 +642,7 @@ def main(argv=None):
                 "q65-guarded-nine",
             ),
             default="auto",
-            help="Auto uses Q56 when installed. Joint60 uses q60.npz with the original keys. Projected adds five swap keys per unanchored event. Relative adds two more probes. Q62 and Q62b use thirteen event candidates. Q63, q62b-wide, q64, q64b, q65, q65b, q65c, q65d, q65d-confirm, q65d-dual, q65e, q65c-calibrated and q65-guarded use 29. Q65-nine, q65b-nine, q65c-nine, q65d-nine, q65d-confirm-nine, q65d-dual-nine, q65e-nine, q65c-calibrated-nine and q65-guarded-nine use nine. Install Q65b through Q65e with ssm_weights.py --install DIR --q65b. Explicit selection requires --cache or --cloudflare.",
+            help="Auto uses Q65e with the standard kit, Q56 with only direction and cosine with neither head. Joint60 uses q60.npz with the original keys. Projected adds five swap keys per unanchored event. Relative adds two more probes. Q62 and Q62b use thirteen event candidates. Q63, q62b-wide, q64, q64b, q65, q65b, q65c, q65d, q65d-confirm, q65d-dual, q65e, q65c-calibrated and q65-guarded use 29. Q65-nine, q65b-nine, q65c-nine, q65d-nine, q65d-confirm-nine, q65d-dual-nine, q65e-nine, q65c-calibrated-nine and q65-guarded-nine use nine. Install the standard kit with ssm_weights.py --install DIR. Explicit selection requires --cache or --cloudflare.",
         )
         _source(
             sub,
@@ -711,33 +714,21 @@ def main(argv=None):
 
             with a.report.open("r", encoding="utf-8", newline="") as report:
                 text = report.read(4097)
-            if (
-                a.q65e
-                or a.q65d_recovery
-                or a.q65d_complement
-                or a.q65d
-                or a.q65c_evidence
-                or a.q65c_commitment
-                or a.q65c
-                or a.q65
-                or a.q65_guarded
-                or a.q65_qualified
-                or a.q65b
-                or a.q65b_evidence
-            ):
+            reader = a.event_reader
+            if reader.startswith("q65"):
                 from q65_events import decode as read_q65
 
-                if a.q65e:
+                if reader == "q65e":
                     from q65e_source import fit
-                elif a.q65d_recovery:
+                elif reader == "q65d-recovery":
                     from q65d_recovery import fit
-                elif a.q65d_complement:
+                elif reader == "q65d-complement":
                     from q65d_complement import fit
-                elif a.q65d:
+                elif reader == "q65d":
                     from q65d_source import fit
-                elif a.q65c or a.q65c_commitment or a.q65c_evidence:
+                elif reader.startswith("q65c"):
                     from q65c_source import fit
-                elif a.q65b or a.q65b_evidence:
+                elif reader.startswith("q65b"):
                     from q65b_source import fit
                 else:
                     from q65_source import fit
@@ -747,28 +738,28 @@ def main(argv=None):
                     fit(),
                     Generator(a.weights),
                     embeddings,
-                    guarded=a.q65_guarded,
-                    qualified=a.q65_qualified,
-                    q65b=a.q65b,
-                    q65c=a.q65c,
-                    q65d=a.q65d,
-                    q65e=a.q65e,
-                    complement=a.q65d_complement,
-                    recovery=a.q65d_recovery,
-                    commitment=a.q65c_commitment,
-                    evidence_scope=a.q65c_evidence,
-                    evidence=a.q65b_evidence,
+                    guarded=reader == "q65-guarded",
+                    qualified=reader == "q65-qualified",
+                    q65b=reader == "q65b",
+                    q65c=reader == "q65c",
+                    q65d=reader == "q65d",
+                    q65e=reader == "q65e",
+                    complement=reader == "q65d-complement",
+                    recovery=reader == "q65d-recovery",
+                    commitment=reader == "q65c-commitment",
+                    evidence_scope=reader == "q65c-evidence",
+                    evidence=reader == "q65b-evidence",
                 )
                 print(json.dumps(result, ensure_ascii=False, allow_nan=False))
                 return 0
-            if a.q64b:
+            if reader == "q64b":
                 from q64b_bind import fit
                 from q64b_events import decode as read_bound
 
                 result = read_bound(text, fit(), Generator(a.weights), embeddings)
                 print(json.dumps(result, ensure_ascii=False, allow_nan=False))
                 return 0
-            if a.q64:
+            if reader == "q64":
                 from q64_events import decode as read_source
                 from q64_panel import models
 
@@ -781,14 +772,14 @@ def main(argv=None):
                 )
                 print(json.dumps(result, ensure_ascii=False, allow_nan=False))
                 return 0
-            if a.scoped or a.scoped_local or a.scoped_q63:
+            if reader.startswith("scoped"):
                 from q62_context import fit
                 from q62_events import decode_scoped
                 from q62_identity import relation_model
 
                 options = {}
-                mode = "q62b" if a.scoped_local else "q62"
-                if a.scoped_q63:
+                mode = "q62b" if reader == "scoped-local" else "q62"
+                if reader == "scoped-q63":
                     from q63_identity import predict
                     from q63_predicate import AllVerbs
 
@@ -800,12 +791,14 @@ def main(argv=None):
                     Generator(a.weights),
                     embeddings,
                     _selector(mode, a.weights),
-                    identity_model=relation_model() if a.scoped_local else None,
+                    identity_model=relation_model()
+                    if reader == "scoped-local"
+                    else None,
                     **options,
                 )
                 print(json.dumps(result, ensure_ascii=False, allow_nan=False))
                 return 0
-            if a.modifiers:
+            if reader == "modifiers":
                 from q61_modifier import fit
             else:
                 from q61_boundary import fit
@@ -821,18 +814,19 @@ def main(argv=None):
             return 0
         if embeddings is None and a.selector != "auto":
             raise ValueError("--selector needs --cache or --cloudflare")
-        selector = _selector(a.selector, a.weights) if embeddings is not None else None
+        mode = _selector_mode(a.selector, a.weights)
+        selector = _selector(mode, a.weights) if embeddings is not None else None
         import torch
         from q55b_generate import Generator
 
         torch.set_num_threads(1)
         x = ssm_codec._raw(a.vector)
         generator = Generator(a.weights)
-        if a.selector in ("q62", "q62b"):
+        if mode in ("q62", "q62b"):
             from q62_events import Expanded
 
             generator = Expanded(generator)
-        if a.selector in (
+        if mode in (
             "q63",
             "q62b-wide",
             "q64",

@@ -74,7 +74,8 @@ def test_live_switches(tmp_path):
         shutil.copyfile(data / file, tmp_path / Path(file).name)
     for mode in ("q65c", "q65c-nine"):
         assert isinstance(ssm._selector(mode, tmp_path), Reader)
-    assert type(ssm._selector("auto", tmp_path)).__module__ == "q56_select"
+    assert type(ssm._selector("auto", tmp_path)).__module__ == "q65e_reader"
+    assert type(ssm._selector("q56", tmp_path)).__module__ == "q56_select"
     for other in ("q65b", "evidence", "qualified", "guarded"):
         with pytest.raises(ValueError, match="one Q65"):
             q65_events.decode("Example.", None, None, {}, q65c=True, **{other: True})

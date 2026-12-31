@@ -9,10 +9,10 @@ import q65b_reader
 import ssm
 import ssm_weights
 from q55b_generate import ROUTES, Generator
-from q56_select import Selector
 from q61_sources import carrier
 from q63_predicate import AllVerbs
 from q64_run import passive
+from q65e_reader import Reader as DefaultReader
 
 
 @pytest.fixture(scope="module")
@@ -22,8 +22,8 @@ def kit(tmp_path_factory):
     return dest
 
 
-def test_q65b_install_preserves_default(kit):
-    assert type(ssm._selector("auto", kit)) is Selector
+def test_q65b_install_uses_q65e_by_default(kit):
+    assert type(ssm._selector("auto", kit)) is DefaultReader
     for stem in ("q65", "q65b"):
         file = kit / (stem + ".npz")
         assert ssm_weights.sha(file.read_bytes()) == ssm_weights.receipt(
