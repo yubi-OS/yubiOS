@@ -19,3 +19,20 @@ All labels agreed exactly in 19 of 20 presidential documents and 17 of 20 Clemen
 | pg3199-421 | Both passes omitted the request to tell Aldrich the news. Apply the same message rule as for 254 and add it alongside the separate request to show specimens. This consistency correction adds no asserted target. |
 
 There are 22 committed transfers across 19 presidential documents and 11 across seven Clemens documents. Eleven and three respectively have resolved calendar days. The remaining Clemens mentions are six requests, three plans and one uncertain event. Every committed transfer is affirmative and writer-owned. The unresolved referent in 364 and the numbered installment in 367 are further sources of lexical uncertainty. The two collections have only four and one author clusters respectively. Scores describe this pilot alone and cannot establish denial safety, independent confirmation or a population-level gain.
+
+## Public replay
+
+Run `python tools/rbf-field/q66b_prose.py` from the repository root to refit the public Q65e source model, repeat all three readings and literal deliveries, and check [every saved decision and score](prose-results.json). Q65e reads the original body with its headers and has no day slot, so every frame starts with a null day. The revision and Q66b also receive the transcribed author, recipient and heading date through their correspondence interfaces. Q65e uses the revision's text channel. There are no paired reports, evaluation labels or source frames supplied to a decoder.
+
+Match only asserted frames within a document, once each, on actor, recipient, verb, count, item, polarity and day after case and whitespace normalization. Owner and trigger spans support annotation review and are outside the seven-field delivery score. Positive coverage counts documents with any emission among documents containing an asserted target. Dated coverage requires an emitted calendar date on a document containing a resolved target date. Neither ensures correctness. A deferred, conflicted or failed return cannot earn exact empty-document credit.
+
+| Collection | Reader | Positive coverage | Dated coverage | Deferred documents | Matched facts at source and after delivery |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Presidents | Q65e | 0/19 | 0/9 | 1/20 | 0/22 |
+| Presidents | Revision | 0/19 | 0/9 | 0/20 | 0/22 |
+| Presidents | Q66b | 0/19 | 0/9 | 17/20 | 0/22 |
+| Clemens | Q65e | 0/7 | 0/2 | 10/20 | 0/11 |
+| Clemens | Revision | 1/7 | 1/2 | 0/20 | 0/11 |
+| Clemens | Q66b | 1/7 | 1/2 | 16/20 | 0/11 |
+
+The only emitted event for either newer reader was the receipt in pg3199-39. Both chose September 28, 1860, the header day. The explicit “yesterday” places receipt on September 27 despite “just.” Reparse preserved the wrong date. Dropping day admits one match for each newer reader. The other 32 targets still lack a matching proposal. The trial primarily tests missing extraction and deferral, with little opportunity to measure delivery and no direct evidence about embedded-vector return.
