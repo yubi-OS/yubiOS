@@ -320,22 +320,32 @@ out "[yubiOS] SELF_SERVICE_X86_PROBE_START uptime=$(cut -d' ' -f1 /proc/uptime)"
 # is settled. Poll every second: with no key attached, wait_for_u2f_hsm gives
 # up after about 30 s and the unit turns failed.
 waited=0
+enroll=not-ready
 while :; do
-  est="$(unit_prop yubiOS-enroll.service ActiveState)"
-  esub="$(unit_prop yubiOS-enroll.service SubState)"
+  # Separate reads can mix inactive with a new activation's condition timestamp.
+  snapshot="$(systemctl show -p ActiveState -p SubState -p ConditionTimestampMonotonic \
+    -p ConditionResult -p Result yubiOS-enroll.service 2>/dev/null)" || snapshot=
+  est='' esub='' stamp=0 econd='' eres=''
+  while IFS='=' read -r key value; do
+    case "$key" in
+      ActiveState) est="$value" ;;
+      SubState) esub="$value" ;;
+      ConditionTimestampMonotonic) stamp="$value" ;;
+      ConditionResult) econd="$value" ;;
+      Result) eres="$value" ;;
+    esac
+  done <<STATE
+$snapshot
+STATE
   case "$est/$esub" in
-    activating/start-pre|activating/start|active/*|failed/*) break ;;
+    activating/start-pre|activating/start|active/?*) enroll=ready; break ;;
+    failed/*) break ;;
+    inactive/dead) [ "${stamp:-0}" -gt 0 ] && break ;;
   esac
-  if [ "$est" = inactive ] && [ "$(unit_prop yubiOS-enroll.service ConditionTimestampMonotonic)" != 0 ]; then
-    break
-  fi
   [ "$waited" -ge 600 ] && break
   sleep 1
   waited=$((waited + 1))
 done
-econd="$(unit_prop yubiOS-enroll.service ConditionResult)"
-eres="$(unit_prop yubiOS-enroll.service Result)"
-case "$est/$esub" in activating/start-pre|activating/start|active/*) enroll=ready ;; *) enroll=not-ready ;; esac
 chipsec="$(sed -n 's/^RESULT=//p' /run/yubiOS/chipsec-firstboot.status 2>/dev/null | tail -n1)"
 chipsec_unit="$(unit_prop yubiOS-chipsec-firstboot.service ActiveState)/$(unit_prop yubiOS-chipsec-firstboot.service Result)"
 
