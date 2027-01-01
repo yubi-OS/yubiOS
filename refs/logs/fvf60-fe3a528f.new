@@ -1511,7 +1511,7 @@ Bluetooth: hci0: BCM: failed to write update baudrate (-110)
 Bluetooth: hci0: Failed to set baudrate
 Bluetooth: hci0: command 0xfc18 tx timeout
 Bluetooth: hci0: BCM: Reset failed (-110)
-Please enter LUKS2 token PIN::*Please enter LUKS2 token PIN::**Please enter LUKS2 token PIN::***Please enter LUKS2 token PIN::****Please enter LUKS2 token PIN::*****Please enter LUKS2 token PIN::******Please enter LUKS2 token PIN::*******Please enter LUKS2 token PIN::********Please enter LUKS2 token PIN::*********Please enter LUKS2 token PIN::**********
+Please enter LUKS2 token PIN: [interactive field removed]
 [*     ] Job systemd-cryptsetup@crypt.service/start running (9s / no limit)
 Please confirm presence on security token to unlock.
 [**    ] Job systemd-cryptsetup@crypt.service/start running (9s / no limit)

@@ -1384,7 +1384,7 @@ Welcome to Fedora Linux 45 (Forty Five)!
 [  OK  ] Found device dev-tpm0.device - /dev/tpm0.
 [  OK  ] Reached target tpm2.target - Trusted Platform Module.
 
-Please enter LUKS2 token PIN::Please enter LUKS2 token PIN::*Please enter LUKS2 token PIN::**Please enter LUKS2 token PIN::***Please enter LUKS2 token PIN::****Please enter LUKS2 token PIN::*****Please enter LUKS2 token PIN::******Please enter LUKS2 token PIN::*******Please enter LUKS2 token PIN::********Please enter LUKS2 token PIN::*********Please enter LUKS2 token PIN::**********
+Please enter LUKS2 token PIN: [interactive field removed]
 [   ***] Job systemd-cryptsetup@crypt.service/start running (5s / no limit)
 Please confirm presence on security token to unlock.
 [    **] Job systemd-cryptsetup@crypt.service/start running (5s / no limit)
