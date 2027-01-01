@@ -459,6 +459,37 @@ PY
   [[ "$output" != *STAGED* ]]
 }
 
+@test "self-service boot waits through enrollment startup and rejects skipped or failed enrollment" {
+  v="$(resolve tests/vm/test-x86_64-selfservice-boot-ci.sh)"
+  probe="$BATS_TEST_TMPDIR/enroll.sh"
+  # Advance one snapshot per systemctl call, even within the same poll.
+  cat > "$probe" <<'SH'
+sleep() { :; }
+systemctl() {
+  read -r state sub stamp || return 1
+  case "$2 $3" in
+    '-P ActiveState') echo "$state" ;;
+    '-P SubState') echo "$sub" ;;
+    '-P ConditionTimestampMonotonic') echo "$stamp" ;;
+    *) printf 'SubState=%s\nConditionTimestampMonotonic=%s\nActiveState=%s\n' "$sub" "$stamp" "$state" ;;
+  esac
+}
+SH
+  sed -n '/^unit_prop()/p; /^# First-boot readiness:/,/^chipsec=/{ /^chipsec=/!p; }' "$v" >> "$probe"
+  echo 'echo "$enroll $est/$esub $waited"' >> "$probe"
+
+  run sh "$probe" <<'STATES'
+inactive dead 0
+activating condition 123
+activating start-pre 123
+STATES
+  [ "$output" = "ready activating/start-pre 2" ]
+  run sh "$probe" <<< "inactive dead 123"
+  [ "$output" = "not-ready inactive/dead 0" ]
+  run sh "$probe" <<< "failed failed 123"
+  [ "$output" = "not-ready failed/failed 0" ]
+}
+
 @test "build-board-sd-image.sh forces owner-setup-mode and refuses tag-only images" {
   b="$(resolve scripts/build-board-sd-image.sh)"
   [ -f "$b" ] || skip "repo checkout not available"
