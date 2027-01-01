@@ -4,7 +4,7 @@ set -euo pipefail
 
 # Keep these immutable inputs synchronized with PINNED.md and the image
 # workflows dispatched by .github/workflows/ci.yml.
-readonly DHI_IMAGE='dhi.io/debian-base@sha256:610d4b9ddec0dc7078e2dbcc43ab96945aefcf80f5ca315afeeb195a0e7f3b40' # trixie-debian13-dev
+readonly DHI_IMAGE='dhi.io/debian-base@sha256:b93ce81f8faf27f636b83d1e5885072b8c97860d1fd3d3afcb7a900c50e9c840' # trixie-debian13-dev
 readonly DOCKER_VERSION='29.9.3'
 readonly BUILDX_VERSION='0.39.0'
 SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)

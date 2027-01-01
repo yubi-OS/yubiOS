@@ -81,7 +81,7 @@ jobs:
       credentials:
         username: 0mniteck42
         password: ${{ secrets.DOCKER }}
-      image: docker://dhi.io/debian-base@sha256:610d4b9ddec0dc7078e2dbcc43ab96945aefcf80f5ca315afeeb195a0e7f3b40 # trixie-debian13-dev INDEX (manifest list)
+      image: docker://dhi.io/debian-base@sha256:b93ce81f8faf27f636b83d1e5885072b8c97860d1fd3d3afcb7a900c50e9c840 # trixie-debian13-dev INDEX (manifest list)
     continue-on-error: true # non-blocking until this job has a stable track record (ADR-025)
     steps:
       - name: Install git for checkout and reproducibility

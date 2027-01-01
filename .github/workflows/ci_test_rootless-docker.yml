@@ -83,7 +83,7 @@ jobs:
       credentials:
         username: 0mniteck42
         password: ${{ secrets.DOCKER }}
-      image: docker://dhi.io/debian-base@sha256:610d4b9ddec0dc7078e2dbcc43ab96945aefcf80f5ca315afeeb195a0e7f3b40 # trixie-debian13-dev
+      image: docker://dhi.io/debian-base@sha256:b93ce81f8faf27f636b83d1e5885072b8c97860d1fd3d3afcb7a900c50e9c840 # trixie-debian13-dev
     steps:
       - name: Bridge outer container network via slirp4netns on self-hosted rock1 and install git
         run: |
@@ -286,7 +286,7 @@ jobs:
             -v /run/yubios-hsm:/run/yubios-hsm \
             -v "$PWD:/work" \
             -w /work \
-            "dhi.io/debian-base@sha256:610d4b9ddec0dc7078e2dbcc43ab96945aefcf80f5ca315afeeb195a0e7f3b40" \
+            "dhi.io/debian-base@sha256:b93ce81f8faf27f636b83d1e5885072b8c97860d1fd3d3afcb7a900c50e9c840" \
             bash -c '
               set -euo pipefail
               apt-get update -qq
