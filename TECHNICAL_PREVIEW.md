@@ -58,12 +58,12 @@ Operator checklist for the self-service path:
 
 ## Supported Hardware Tiers (Beta.1)
 
-[`docs/BETA.md`](docs/BETA.md) holds the authoritative tiers. Hardware results through December 31, 2026.
+[`docs/BETA.md`](docs/BETA.md) holds the authoritative tiers. Hardware results through January 1, 2027.
 
 | Tier | Target | Beta.1 status |
 |---|---|---|
-| Primary | Radxa ROCK 5B (`rk3588`) | `:latest` 5/5 enrollment, owner Secure Boot, FIDO2 LUKS2 and homed login proven (`fvf50`, flash run `49525329171`). An eMMC module is fitted but fails voltage select on `fe2e0000` (`-110`, likely an unseated connection), so RPMB reported `no-emmc`; anti-rollback moves to RK3588 OTP (ADR-038). Release media need `publish_rk3588_tpl=true`. |
-| Primary | Pine64 RockPro64 v2.1 (`rk3399`) | Same flow proven on `:latest` (`fvf51`, flash run `49491990588`). Zero HUK in OP-TEE, so RPMB key programming is refused and Secure Boot variables come from the ESP. |
+| Primary | Radxa ROCK 5B (`rk3588`) | [FVF61](refs/logs/fvf61-fe3a528f.new#L1523-L1526) confirms owner Secure Boot after power-off. U-Boot reads the OTP floor, but Linux reports `state-unreadable` and cannot reach eMMC. Release media require `publish_rk3588_tpl=true` and TPL distribution approval. |
+| Primary | Pine64 RockPro64 v2.1 (`rk3399`) | [FVF60](refs/logs/fvf60-fe3a528f.new#L1653-L1656) confirms owner Secure Boot after power-off. The board reloads variables from the ESP. Its zero hardware unique key (HUK) prevents safe RPMB provisioning. Leave the RPMB key unprogrammed. |
 | Primary | x86_64 UEFI in Setup Mode | [FVF59](refs/logs/fvf59-fe3a528f.new) shows a Microsoft Surface Pro 3 completing all five production enrollment steps and rebooting with owner Secure Boot enabled. [OMN-209](https://linear.app/omni-agent/issue/OMN-209) is closed. |
 | Experimental | Pine64 PineTab2 (`rk3566`) | Build the media yourself; blob-free TPL bring-up continues (OMN-167). |
 
@@ -78,7 +78,7 @@ Operator checklist for the self-service path:
      ```
    - Use a dedicated owner token. The wizard checks for an RSA-2048 key in PIV slot `9a` and can provision it during enrollment. If prompted to replace a key you still need, decline and stop. For the x86_64 procedure below, connect the owner token to the PC during first boot.
 2. **Target Hardware or VM:**
-   - **Primary ARM64 SBC:** Radxa ROCK 5B (`rk3588`, 16 GB RAM recommended), Pine64 RockPro64 (`rk3399`, hardware 5/5 enrollment verified 2026-12-13), or Pine64 PineTab2 (`rk3566`) with a microSD card (`>= 32 GB`, `64 GB+` recommended).
+   - **Primary ARM64 boards** include the Radxa ROCK 5B (`rk3588`, 16 GB RAM recommended) and Pine64 RockPro64 (`rk3399`). Use a microSD card of at least 32 GB, preferably 64 GB or larger. The Pine64 PineTab2 (`rk3566`) remains experimental.
    - **x86_64 UEFI PC:** use a test machine with a firmware recovery path and support for owner key enrollment in Setup Mode. Back up the existing keys and recovery material before changing firmware settings.
    - **x86_64 / ARM64 UEFI VM:** QEMU/KVM with `bcvk` (`v0.22.0-yubios.1`), `swtpm`, and either physical U2F/HSM USB passthrough (`--u2f-hsm`) or software FIDO2 (`--swu2f`).
 3. **Flashing / Build Host:**
@@ -109,7 +109,7 @@ Operator checklist for the self-service path:
 2. **Configure GitHub Actions (Optional, for CI Image Publishing & Automated SD Flashing):**
    - In your fork on GitHub, open **Settings -> Secrets and variables -> Actions** and add:
      - `DOCKER`: Your Docker Hub Personal Access Token (used by `yubiOS-ci.yml` and `ci_dev_image.yml` when `Docker_push=true`).
-   - If you attach a self-hosted ARM64 flashing runner (such as a RockPro64 or workstation with an SD card reader and U2F/HSM attached), register it under **Settings -> Actions -> Runners** with labels `[self-hosted, Linux, ARM64, KVM]`.
+   - Register an ARM64 runner with a card reader under **Settings → Actions → Runners** with labels `[self-hosted, Linux, ARM64, KVM]`. Only optional flash-time signing needs a token on the runner. FVF60 and FVF61 used the owner token on the board.
 
 ---
 
@@ -218,23 +218,26 @@ The owner re-signed the EFI images on the PC. The installed system tracks
 `:latest` for upgrades. [Self-service release media](docs/INSTALL.md)
 use `owner-setup-mode` staging.
 
-The Rockchip examples below use `:dev`, which enables root autologin
-and includes test tooling. Use them only on isolated test hardware.
+### ARM64 production from rock1
+
+Use `board=rockpro64-rk3399` for [flash #114](https://github.com/yubi-OS/yubiOS/actions/runs/52949331503/job/163934752388) or `board=rock5b-rk3588` for [flash #115](https://github.com/yubi-OS/yubiOS/actions/runs/52964731119/job/164264109972). Both used `SIGNKEY=production`, `image=docker.io/0mniteck/yubios:latest` and `sign_with_u2f_hsm=false`. The runner staged CI-signed files. Have the owner token ready **on the board** for first boot. Self-service media use a different staging mode (`owner-setup-mode`).
+
+The tag moves. To select the recorded OS build, use the [pinned production index](docs/BETA.md#arm64-production-from-rock1) with the corresponding board firmware. Verify the removable device before writing. The examples below use the ROCK 5B and the device path on the test runner.
 
 ### Option 3A: One-Click Flash via GitHub Actions (`ci_flash-device-e2e.yml`)
 
-For this ROCK 5B example, attach the card and signing token to the runner and check the device path before dispatch.
+The workflow defaults to `:dev`. Set `image` explicitly for production. This dispatch overwrites the selected card.
 
 ```bash
 gh workflow run ci_flash-device-e2e.yml \
   -f SIGNKEY=production \
   -f board=rock5b-rk3588 \
   -f sd_device=/dev/mmcblk1 \
-  -f image=docker.io/0mniteck/yubios:dev \
-  -f sign_with_u2f_hsm=true
+  -f image=docker.io/0mniteck/yubios:latest \
+  -f sign_with_u2f_hsm=false
 ```
 
-> **Touch Prompt:** With `sign_with_u2f_hsm=true` and `SIGNKEY=production`, touch your U2F/HSM when the LED flashes during Stage 2 (`PK.auth` / `KEK.auth` / `db.auth` signing) and Stage 4 (`systemd-boot` and Type2 UKI signing).
+For optional flash-time signing, attach the token to the runner and set `sign_with_u2f_hsm=true`. With `SIGNKEY=production`, the runner requests touches during stages 2 and 4. Use `:dev` only on isolated test hardware because it enables automatic root login.
 
 ### Option 3B: Direct CLI flash on an ARM64 host (`scripts/flash-device-e2e.sh`)
 
@@ -245,8 +248,8 @@ sudo env \
   FLASH_SIGNKEY=production \
   FLASH_BOARD=rock5b-rk3588 \
   FLASH_SD_DEVICE=/dev/mmcblk1 \
-  FLASH_OS_IMAGE=docker.io/0mniteck/yubios:dev \
-  FLASH_SIGN_WITH_U2F_HSM=true \
+  FLASH_OS_IMAGE=docker.io/0mniteck/yubios:latest \
+  FLASH_SIGN_WITH_U2F_HSM=false \
   bash scripts/flash-device-e2e.sh
 ```
 
@@ -277,7 +280,7 @@ Sector 32768   : Start of the ESP on the GPT disk
    - **Step 1/5 — Secure Boot Signing (`yubiOS-enroll-sb`):**
      The wizard writes `db`, `KEK` and finally `PK` to firmware, then re-signs the EFI loaders and UKIs with PIV slot `9a`. On a PC that still reads `SetupMode=1`, `SB_LOCKDOWN_PENDING` allows signing to continue only after owner key readback succeeds. If signing fails, retry on the same boot. Do not reboot with incomplete signing.
    - **Step 2/5 — Disk Encryption & 3-Way `/usr` OverlayFS (`yubiOS-enroll-luks`):**
-     Creates partition `p3` across all remaining disk space, formats it as LUKS2 (`crypt`), initializes LVM VG `lvm` (`usr_a` `1%`, `usr_b` `1%`, `yubios-var` `12%` for the local OCI store and containers, `yubios-root` on the rest, `2%` free), prints your offline recovery key, enrolls your U2F/HSM FIDO2 `hmac-secret` token (enter FIDO2 PIN + touch U2F/HSM), and mounts the writable 3-way `/usr` OverlayFS and `/var/home`.
+     Creates partition `p3` across all remaining disk space, formats it as LUKS2 (`crypt`), initializes LVM VG `lvm` (`usr_a` `1%`, `usr_b` `1%`, `yubios-var` `12%` for the local OCI store and containers, `yubios-root` on the rest, `2%` free), prints your offline recovery key, enrolls your U2F/HSM FIDO2 `hmac-secret` token (enter FIDO2 PIN + touch U2F/HSM), and mounts `/var/home` and the three-layer `/usr` overlay. After enrollment, `/usr` defaults to read-only. Use `yubiOS-usr-txn` for managed changes.
    - **Step 3/5 — Encrypted User Home (`yubiOS-enroll-homed`):**
      Creates your LUKS2 + ext4 home directory (`/var/home/yubios.home`), opened with your U2F/HSM FIDO2 credential.
    - **Step 4/5 — OpenSSH Resident Key (`yubiOS-enroll-ssh`):**
@@ -341,16 +344,25 @@ Use `sudo yubiOS-upgrade --apply` with the enrolled key ready for a slot `9a` PI
 
 For [app installation](docs/USAGE.md#install-apps), prefer user packages when possible. The [`/usr` overlay](docs/USAGE.md#customize-usr) is read-only by default ([ADR-035](docs/ADR.md)). A direct write to `/usr` normally fails with `EROFS`. To add a small package such as `tree`, check space first, then run `sudo yubiOS-usr-txn dnf install tree`. Local changes persist across image upgrades and rollbacks. Each boot records a manifest of the `/usr` upper layer. An untouched system reports `usr_upper=sha256:e3b0c44298fc1c14` (the hash of an empty manifest) in its `BETA_HW_PREFLIGHT` line.
 
+**What CI verified.** In [lifecycle run #60](https://github.com/yubi-OS/yubiOS/actions/runs/52966294170), the [amd64](https://github.com/yubi-OS/yubiOS/actions/runs/52966294170/job/163991105304) and [arm64](https://github.com/yubi-OS/yubiOS/actions/runs/52966294170/job/163991104888) guests returned `EROFS` on direct writes, reinstalled a signed test RPM through `yubiOS-usr-txn dnf` and recovered the same changed manifest digest on a second boot. Executing `/usr/bin/true` after its composefs backing object was replaced returned `EIO`. [OMN-211](docs/BETA.md#runtime-integrity-verification) still requires these checks on one physical board. FVF60 and FVF61 show the initial empty upper on both boots.
+
 ---
 
-## Hardware Verification Status (2026-12-31)
+## Hardware Verification Status (2027-01-01)
 
-**[OMN-209](https://linear.app/omni-agent/issue/OMN-209) is closed for all three primary targets.** The [ARM64 records](refs/fvf52b-fvf53-slot9a-otp-rpmb-2026-12-20.md) and [FVF59](refs/logs/fvf59-fe3a528f.new) cover two production builds. The operator confirmed that each target refused console login without the token, lacked `swu2f` and showed a green System Trust panel. The operator also saw the Plymouth splash on ROCK 5B.
+**[OMN-209](https://linear.app/omni-agent/issue/OMN-209) is closed.** FVF59–61 cover all three primary targets on production [build #428](https://github.com/yubi-OS/yubiOS/actions/runs/52929843413) (`fe3a528f`). The operator confirmed tokenless console refusal, absence of `swu2f` and a green System Trust panel on all three, plus the visible Plymouth splash on ROCK 5B.
+
+Both ARM64 boards completed all five steps and signed four EFI images. After power-off, each verified the owner PK, KEK and db with Secure Boot enabled and Setup Mode off, rejected all three replay attempts and passed boot health with its installed composefs digest.
+
+| Board | Enrollment | Owner verification and health | Shutdown |
+|---|---|---|---|
+| RockPro64 | [FVF60](refs/logs/fvf60-fe3a528f.new#L1019-L1021) | [Second boot](refs/logs/fvf60-fe3a528f.new#L1653-L1656) | `/var` failed to unmount on [boot 1](refs/logs/fvf60-fe3a528f.new#L1172) and [boot 2](refs/logs/fvf60-fe3a528f.new#L1777). |
+| ROCK 5B | [FVF61](refs/logs/fvf61-fe3a528f.new#L910-L912) | [Second boot](refs/logs/fvf61-fe3a528f.new#L1523-L1526) | `/var` failed to unmount on [boot 1](refs/logs/fvf61-fe3a528f.new#L1045) and [boot 2](refs/logs/fvf61-fe3a528f.new#L1647). |
 
 - **x86_64 UEFI on production `:latest`.** [FVF59](refs/logs/fvf59-fe3a528f.new) records a Surface Pro 3 running BIOS 3.11.2350. First boot completed all five steps and re-signed four EFI images. [The next boot](refs/logs/fvf59-fe3a528f.new#L5477-L5478) verified owner PK, KEK and db, rejected all three replay attempts and reached GNOME after FIDO2 authentication. Both boots matched the composefs digest from [flash #113](https://github.com/yubi-OS/yubiOS/actions/runs/52936738834/job/163892673454). A conclusive CHIPSEC report and an attended x86_64 upgrade remain [P2 work under OMN-216](docs/BETA.md#gate-status).
 - **Earlier x86_64 development run.** [FVF58](refs/logs/fvf58-04195c08.new) records the `:dev` enrollment and owner-key reboot after [flash #110](https://github.com/yubi-OS/yubiOS/actions/runs/52879138959/job/163703288968).
 
-- **Production `:latest` on both ARM64 boards (2026-12-16).** Radxa ROCK 5B (`rk3588`, `fvf50`, flash run `49525329171`) and Pine64 RockPro64 v2.1 (`rk3399`, `fvf51`, flash run `49491990588`) flashed `docker.io/0mniteck/yubios:latest` (`sha256:11815701f7fa...`, `FLASH_IMAGE_CHANNEL=production`) at `c3bb081e6fb5` and completed the 5/5 `channel=production` enrollment with `PK_NULL_PURGED`, `SB_LOCKDOWN_OK` and `SB_RESIGN_OK`. The second boot logged `SB_LOCKDOWN_OK context=boot`, unlocked LUKS2 with FIDO2, mounted `/usr` read-only with an empty upper layer and `audit=1`, and logged in the homed user (UID `60345`) to GNOME Wayland.
+- **Earlier production `:latest` on both ARM64 boards (2026-12-16).** Radxa ROCK 5B (`rk3588`, `fvf50`, flash run `49525329171`) and Pine64 RockPro64 v2.1 (`rk3399`, `fvf51`, flash run `49491990588`) flashed `docker.io/0mniteck/yubios:latest` (`sha256:11815701f7fa...`, `FLASH_IMAGE_CHANNEL=production`) at `c3bb081e6fb5` and completed the 5/5 `channel=production` enrollment with `PK_NULL_PURGED`, `SB_LOCKDOWN_OK` and `SB_RESIGN_OK`. The second boot logged `SB_LOCKDOWN_OK context=boot`, unlocked LUKS2 with FIDO2, mounted `/usr` read-only with an empty upper layer and `audit=1`, and logged in the homed user (UID `60345`) to GNOME Wayland.
 - Logs: [`refs/logs/fvf50-rk3588-latest-production-2026-12-16.log`](refs/logs/fvf50-rk3588-latest-production-2026-12-16.log) and [`refs/logs/fvf51-rk3399-latest-production-2026-12-16.log`](refs/logs/fvf51-rk3399-latest-production-2026-12-16.log). Evidence record and RPMB forensics: [`refs/arm64-fvf50-fvf51-latest-production-proof-2026-12-16.md`](refs/arm64-fvf50-fvf51-latest-production-proof-2026-12-16.md).
 
 ### Earlier `:dev` proof (2026-12-13)

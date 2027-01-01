@@ -71,9 +71,11 @@ Secure Boot signing uses PIV/CCID, not hidraw. Full rationale: [ADR-002](docs/AD
 
 **[Beta Operator Quick Start (`v0.9.0-beta.1`)](TECHNICAL_PREVIEW.md)** · **[Install Guide (`docs/INSTALL.md`)](docs/INSTALL.md)** · **[Apps, `/usr` and upgrades](docs/USAGE.md)** · **[Beta Promotion Contract (`docs/BETA.md`)](docs/BETA.md)** · **[Operational Playbook](PLAYBOOK.md)** · **[Live Hardware Asciicast Demo](https://asciinema.org/a/Dkrz2ygBlVlRFF8W)**
 
-**Production enrollment verified on all three primary targets · December 31, 2026**
+**Production enrollment on all three primary targets · January 1, 2027**
 
-ROCK 5B, RockPro64 and a Microsoft Surface Pro 3 completed all five enrollment steps on `:latest` and rebooted with owner-held Secure Boot keys. [FVF59](refs/logs/fvf59-fe3a528f.new) records the x86_64 run, including FIDO2 disk unlock and GNOME login. This closes [OMN-209](https://linear.app/omni-agent/issue/OMN-209). The [remaining Beta gates](docs/BETA.md#gate-status) still apply.
+The same `:latest` release from [build #428](https://github.com/yubi-OS/yubiOS/actions/runs/52929843413) (`fe3a528f`) completed all five enrollment steps on the [Surface Pro 3 (FVF59)](refs/logs/fvf59-fe3a528f.new), [RockPro64 (FVF60)](refs/logs/fvf60-fe3a528f.new) and [ROCK 5B (FVF61)](refs/logs/fvf61-fe3a528f.new). Each reboot verified the owner's Secure Boot keys. [OMN-209](https://linear.app/omni-agent/issue/OMN-209) is closed.
+
+**Runtime integrity.** In [lifecycle run #60](https://github.com/yubi-OS/yubiOS/actions/runs/52966294170), amd64 and arm64 VMs rejected direct `/usr` writes and execution of a tampered composefs binary. A managed RPM reinstall changed the upper-layer digest, which persisted across reboot. [OMN-211 still requires one physical board](docs/BETA.md#runtime-integrity-verification). [Five Beta gates remain](docs/BETA.md#gate-status).
 
 For signed self-service media, follow [the install guide](docs/INSTALL.md) when the release assets are available.
 
@@ -112,9 +114,7 @@ these partitions to be mounted already.
 Docker runs the pinned image and `bootc` fetches the same digest over the
 network with `registry:`. The rock1 jobs used rootful Podman with
 `--source-imgref="containers-storage:${IMAGE}"` for the local image.
-The x86_64 example tracks production `:latest`. The separate ROCK 5B
-example reproduces a `:dev` flash with root autologin and test tooling.
-Use that development image only on isolated test hardware.
+Both examples use production build #428 and track `:latest` for future upgrades.
 
 ### x86_64 UEFI from rock1
 
@@ -158,20 +158,22 @@ workflow above. It supplies the cross-architecture `bootctl` wrapper.
 )
 ```
 
-### ROCK 5B from rock1
+### RockPro64 and ROCK 5B from rock1
 
-[Flash #111](https://github.com/yubi-OS/yubiOS/actions/runs/52890091959/job/163739749695) used the [native ARM64 path](https://github.com/yubi-OS/yubiOS/blob/1b1be364cb193708ff699e499d18ba3e0098f944/scripts/flash-device-e2e.sh#L993-L1013).
-Podman ran the installer in the resolved ARM64 image itself. This path
-installs `BOOTAA64.EFI` and writes the board's Rockchip loader.
+The [RockPro64](refs/logs/fvf60-fe3a528f.new#L1653) ([flash #114](https://github.com/yubi-OS/yubiOS/actions/runs/52949331503/job/163934752388)) and [ROCK 5B](refs/logs/fvf61-fe3a528f.new#L1524) ([flash #115](https://github.com/yubi-OS/yubiOS/actions/runs/52964731119/job/164264109972)) used the same [native ARM64 installer](https://github.com/yubi-OS/yubiOS/blob/fe3a528f8a286aa8ec582d46ecdf4cdb82f0ac84/scripts/flash-device-e2e.sh#L993-L1013).
+Both jobs selected `linux/arm64` from the production index below, installed
+`BOOTAA64.EFI` and wrote the board-specific Rockchip loader. The runner
+staged CI-signed EFI files. The owner signed them on the board at first boot.
+See [the production flash settings](TECHNICAL_PREVIEW.md#arm64-production-from-rock1).
 
-**Docker on an ARM64 Linux host.** The ROCK 5B still needs the flasher's
+**Docker on an ARM64 Linux host.** Both boards still need the flasher's
 U-Boot installation and readback at sector 64.
 
 ```sh
 (
   set -eu
   ROOT=/mnt/yubios-sd-target
-  IMAGE=docker.io/0mniteck/yubios@sha256:6570ef248581ae3056ecad9db2603b3723eefaeb79a8af4d0e389cfae3708d34
+  IMAGE=docker.io/0mniteck/yubios@sha256:359d3cccc997e798ae06956d633d37cc1206168db6864e6ef81820fd47cd7d32
   test "$(uname -m)" = aarch64 || { echo "Requires an aarch64 host" >&2; exit 1; }
   mountpoint "$ROOT" && mountpoint "$ROOT/boot" || exit 1
 
@@ -181,14 +183,14 @@ U-Boot installation and readback at sector 64.
     --mount "type=bind,src=$ROOT,dst=/target" \
     "$IMAGE" bootc install to-filesystem \
       --source-imgref="registry:${IMAGE}" \
-      --target-imgref="docker.io/0mniteck/yubios:dev" \
+      --target-imgref="docker.io/0mniteck/yubios:latest" \
       --composefs-backend --disable-selinux --bootloader=systemd \
       --root-mount-spec="" --skip-finalize /target
 )
 ```
 
 The Docker commands leave the target mounted. The full flash workflow handles
-[post-install setup and verification](https://github.com/yubi-OS/yubiOS/blob/1b1be364cb193708ff699e499d18ba3e0098f944/scripts/flash-device-e2e.sh#L1015-L1184)
+[post-install setup and verification](https://github.com/yubi-OS/yubiOS/blob/fe3a528f8a286aa8ec582d46ecdf4cdb82f0ac84/scripts/flash-device-e2e.sh#L1015-L1184)
 before the media is ready to boot. For later updates, use the
 [attended upgrade procedure](docs/USAGE.md#day-2-bootc-upgrades)
 on the enrolled machine.
