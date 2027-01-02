@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q66d
 If GitHub fails to render the math, **[open the equation PDF through Q66d](SSM-Tectonic-recheck.pdf)**.\
+[OMN-269–275 · Replay, direction and vocabulary](#omn-269-275) · [Calibration](followup/calibration/README.md) · [Vector fit](followup/vector/README.md) · [Lexical evidence](followup/lexical/README.md) · [Expansion](followup/expansion/README.md)
+
 [OMN-268 · Reachability, selection and delivery](#omn-268) · [Replay and decisions](revisit/README.md)
 
 [OMN-250 · Isolated fit](#omn-250-fit) · [Reproduce the fit](q66d/isolation/README.md) · [OMN-259 · Human intake](q66d/intake/README.md)
@@ -7634,3 +7636,97 @@ For a new message vector $`u`$ and frozen embedding $`a_{vc}`$ of view $`v`$ of 
 ```
 
 [Three-view averaging](revisit/messages/README.md) restored five of six occupation paraphrase errors without changing a correct choice. Explicit labels tied at 22/22, so the criterion of a positive gain in both styles failed. The occupation maps each use 22 messages per style. Replaying one map on many titles increases the number of affected decisions without increasing the number of independent messages.
+
+<a id="omn-269-275"></a>
+
+## OMN-269–275 · What changes when an answer becomes available?
+
+[Data flow](DATAFLOW.md#omn-269-275) · [Verification](REVIEW-CHECKS.md) · [Input custody](SPLIT-ASSETS.md)
+
+Use the OMN-268 accounting on **all** reports, including abstentions. Let $`A`$ denote that the effective menu offers the correct frame, $`S`$ that the chosen frame is correct and $`F`$ that the return preserves the chosen frame. Then $`K=SF`$ is a faithful correct answer. Missing choices have $`S=F=0`$. Let $`D`$ indicate a correct receiver output.
+
+```math
+1=(1-A)+(A-S)+S(1-F)+K,\qquad D=K+(1-S)D.
+```
+
+A score that counts receiver hits alone can reward a corrected wrong choice. A score that counts unchanged outputs alone can reward a repeated error. On the second expansion panel the four counts were 15, 116, 0 and 253. On the lexical challenge an expanded receiver preserved 153 choices, including 72 errors.
+
+### OMN-272 · Calibration depends on construction frequency
+
+[Calibration and controls](followup/calibration/README.md) · [Loss terms and intersections](followup/calibration/sensitivity.json)
+
+For ridge fraction $`b\in\{0,1/2,1\}`$ mix the original occupancy and ridge margins before comparing with the three signed targets for direction, polarity and quantity. Write $`y_i`$ for these targets and $`G`$ for the number of source works. A missing proposal is charged loss three.
+
+```math
+m_i(b)=(1-b)o_i+b r_i,\qquad
+L_b=\frac1G\sum_{g=1}^{G}\frac1{n_g}\sum_{i\in g}
+\left\|m_i(b)-y_i\right\|^2.
+```
+
+The 30 groups supply 360 variants and just 12 distinct encodings. The equal-mix losses in grid order were 0.413478, 0.137898 and 0.112891. All leave-one-work-out choices kept pure ridge. Dropping receipt constructions instead chose pure occupancy.
+
+For a post-score sensitivity check hold active and item-passive equally frequent among the remaining cases. Let $`A_b`$ denote their mean loss and $`R_b`$ the receipt loss. At receipt share $`t`$, two grid choices tie at the following intersection when the denominator is nonzero.
+
+```math
+L_b(t)=A_b+t(R_b-A_b),\qquad
+t_{bc}=\frac{A_c-A_b}{(R_b-A_b)-(R_c-A_c)}.
+```
+
+The lower envelope switches at 0.017695 and 0.174006, favoring the larger ridge fraction on ties. This describes the observed loss grid only. The nine held-out repairs shared one receipt vector. Replicating its grammar across names does not supply nine independent tests of a new structure.
+
+### OMN-273 · The price of confusing mention position with semantic role
+
+[Vector-only worker and replay](followup/vector/README.md)
+
+Fit on 320 training vectors. Center rows and targets by training means only. With $`X`$ the centered design and $`Y`$ the three centered signs (sender first, affirmative, singular), compare unit vectors by
+
+```math
+W=X^\top(XX^\top+0.1I)^{-1}Y,\qquad
+s(x,k)=x^\top k-0.1\left\|W^\top(x-k)\right\|^2.
+```
+
+The intercept cancels in the difference. For a correct key $`k_+`$ and its reversal $`k_-`$, the penalty reverses a strict cosine preference exactly when
+
+```math
+0 < x^\top(k_+-k_-) <
+0.1\left(\|W^\top(x-k_+)\|^2-\|W^\top(x-k_-)\|^2\right).
+```
+
+In the supplied bank the position component alone crossed the relevant boundary three times. Two happened during selection and one during readback. Cosine delivered 17/18 and the penalized score 14/18. This comparison conditions on 36 source-derived alternatives. None of the 18 target frames belongs to the strict 320-key training bank. Its training-only threshold, the minimum over training keys of the maximum cosine to a different dyad, was 0.711079. All 18 queries fell below it. This is a coverage diagnostic, with no guarantee about other inputs.
+
+### OMN-274 · Separate lexical support, weight and direction
+
+[Model identity, cached features and challenge](followup/lexical/README.md)
+
+For token ID $`j`$ take the maximum of the rectified sparse projection over its non-special occurrences with hidden state $`h_i`$. For a dictionary surface $`v`$ with nonempty set of distinct isolated token IDs $`T(v)`$, the field score is
+
+```math
+w_j=\max\left(\{0\}\cup\{a^\top h_i+c:j_i=j\}\right),
+\qquad
+s(v)=\frac{\sum_{j\in T(v)}w_j}{\sqrt{|T(v)|}}.
+```
+
+The activation is contextual. Pooling removes explicit order but weights may still depend on order. The two unit controls retain positive support or all observed IDs. None improved the pooled complete-fact total. The two proposed orders are ranked by the difference of their active-caption cosines. Each trace stores each cosine minus the maximum, so subtracting entries recovers the signed gap.
+
+When the emitted caption is again offered to its own normalized embedding, its self-score is one. The return is then stable up to ties even when the roles were reversed. With the same semantic pair rendered in three constructions, both directions survived in 16/16 active, 7/16 passive and 15/16 recipient-first pairs.
+
+A retrospective guard requires $`T(v)\subseteq U`$ for every required field, where $`U`$ is the observed token support. Checking names and predicate using positive activations withheld 57 wrong substitutions and three correct original answers. Checking every lexical field using all IDs withheld the 57 substitutions with no losses on these panels. The second guard consumes zero-weight IDs too. Presence does not prove composition or role binding. Both retained 15 role reversals on the 96 in-dictionary challenges.
+
+### OMN-275 · Price the availability of both orientations
+
+[Locked panels and costs](followup/expansion/README.md)
+
+Let $`C_9`$ be the prefix, $`u`$ its selected frame, $`v`$ the forecast verb and polarity on that payload, and $`R`$ swap only sender and recipient. Preserve the existing near-match bypass. On the field-fusion path retain nine only when the proposal score is below 0.5 and
+
+```math
+\{u,Ru,v,Rv\}\subseteq C_9.
+```
+
+Otherwise buy the remaining 20 keys. On $`N`$ routed reports with $`m`$ expansions, first-pass slots cost $`9N+20m`$ and a full second decode adds $`29N`$. For any additive total $`T`$ under fixed choices, selecting exactly $`m`$ reports uniformly without replacement gives
+
+```math
+\mathrm{E}[T_{\mathrm{random}}]
+=T_9+\frac mN(T_{29}-T_9),\qquad N>0.
+```
+
+This follows from each routed report's inclusion probability. It assumes no change to other rows when keys are withheld. In the second experiment $`N=369`$ and $`m=292`$, so the matched expectation was 242.775 faithful correct deliveries. Selective and full acquisition each delivered 253. All 241 routed competitors expanded. The pooled advantage over random allocation does not demonstrate better prioritization within that group. The 14.39% first-pass saving falls to 7.20% including the second decode. These are logical slots, without a wall-time or billing claim.

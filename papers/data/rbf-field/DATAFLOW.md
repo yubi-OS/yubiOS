@@ -2,6 +2,8 @@
 
 **Current SSM default** · [Q65e inference and compatibility](#q65e-default) · [Install and verify the SSM model weights](weights/README.md) · [Equation PDF through Q66d](SSM-Tectonic-recheck.pdf)
 
+[OMN-269–275 · Replay, direction and vocabulary](#omn-269-275) · [Calibration](followup/calibration/README.md) · [Vector fit](followup/vector/README.md) · [Lexical evidence](followup/lexical/README.md) · [Expansion](followup/expansion/README.md)
+
 [OMN-268 · Reachability, selection and delivery](#omn-268) · [Replay and decisions](revisit/README.md)
 
 [OMN-250 · Isolated fit](#omn-250-fit) · [Reproduce the fit](q66d/isolation/README.md) · [OMN-259 · Human intake](q66d/intake/README.md)
@@ -129,6 +131,10 @@ flowchart TD
   C --> D["S7–S11 · Edits, nulls, spectra, classes and occupancy"]
   D -.->|Q48–Q51 diagnostics| E["S12 · Admission and candidate coverage"]
   B -->|single observation| E
+  A -.->|OMN-274 experimental| M["S1 · Local sparse token evidence"]
+  M -.->|lexical candidates| E
+  E -.->|OMN-275 prefix check| N["Buy 20 extra offers if required"]
+  N -.-> F
   E --> F["S13 · Rank signed facts · Q65e default"]
   E -.->|Q66–Q66d trials| G["Bind event count before generating the menu"]
   G --> F
@@ -5117,7 +5123,7 @@ The [proposal replay](q66c/PROPOSALS.md) reverses the predicate result. The wide
 
 ### Reproduce and decide
 
-Run `python tools/rbf-field/replay_assets.py` and `python tools/rbf-field/replay_split.py` from the repository root before following the earlier setup guides. The [inventory](REVIEW-PAYLOAD.md) distinguishes 160,408,421 bytes removed from the current tree from the retained history. The [test inventory](REVIEW-CHECKS.md) accounts for all 242 current Python test files. Both manual Lean workflows use the [same SSM checks](../../../.github/lean/rbf-later.sh). The [public replay](q66c/trial/README.md#public-replay) covers saved decisions and ordered cosine differences. Fitting the later numerical readers again requires the authorized local inputs.
+The [payload audit](REVIEW-PAYLOAD.md) records the earlier removal of 160,408,421 bytes. OMN-269 restored these parts and the earlier banks. Follow the [offline setup](SPLIT-ASSETS.md) and [current test inventory](REVIEW-CHECKS.md). Both manual Lean workflows use the [same SSM checks](../../../.github/lean/rbf-later.sh). The [public replay](q66c/trial/README.md#public-replay) covers saved decisions and ordered cosine differences. Fitting the later numerical readers again requires the authorized local inputs.
 
 Apply the [holdout guard](q66c/HOLDOUT.md) before learning any component of the next study. It rejects the current trial as fully disjoint. The remaining requirements include untouched preservation, independently annotated human prose, sufficient joint power and replication with different authors. A positive diagnostic result does not clear those requirements.
 
@@ -5298,3 +5304,53 @@ Averaging all subset posteriors on the same immediate-gain purchases added zero 
 Both learned family receivers preserved the original six captions in a diagnostic. We then [locked 56 separately written messages](revisit/messages/PLAN.md) before embedding. A preserved five of six explicit labels and five of six descriptions. B preserved six and four. The six-caption result did not generalize.
 
 For occupations, averaging the three frozen reference views raised descriptive fidelity from 16/22 to 21/22. It tied headings alone on explicit wording at 22/22. The planned positive gain in each style failed. Correctly transmitting the group does not establish that the original occupation decision was right. There is no human prose result here. OMN-259 remains separate and Q65e remains the default.
+
+<a id="omn-269-275"></a>
+
+## OMN-269–275 · Where information was lost
+
+[Equations](MATH.md#omn-269-275) · [Verification and test inventory](REVIEW-CHECKS.md) · [Independent human intake](q66d/intake/README.md)
+
+**Keep Q65e as the default.** The strongest practical result is that a nine-candidate reader can sometimes stop early if it checks both possible sender directions before committing. That saves work on the tested reports. The experiments below have different inputs and denominators. No pooled score or new numbered question follows.
+
+### S0–S1 · Which inputs can a reader see?
+
+A complete checkout includes the [124 historical files and 21 split parts](SPLIT-ASSETS.md). Their combined 260,266,845 bytes no longer depend on either historical branch commit. Both Lean workflows verify the checkout. The SSM job also checks four assembled hashes and requires the main, legacy and nested test reports. A fresh export with sockets disabled reproduced every byte. Removing or damaging an input failed the check. All 12 affected relative links now have tracked targets. New prose can use the [optional pinned parser](q66d/SPAN.md). Cached arcs need no parser.
+
+| Study | Evidence at inference | What is outside the claim |
+|---|---|---|
+| [OMN-272](followup/calibration/README.md) | One source clause and structural features | Bare-vector and independent human validation |
+| [OMN-273](followup/vector/README.md) | One Cloudflare CLS vector and a frozen numeric bank | External encoder pretraining and open-ended generation |
+| [OMN-274](followup/lexical/README.md) | Local BGE-M3 CLS and token evidence, with a separate typed source control | Reconstruction from CLS alone |
+| [OMN-275](followup/expansion/README.md) | Cloudflare CLS and nine candidate keys before purchase | Unrestricted prose, provider prices and human adjudication |
+
+### S2–S11 · Which representation generalizes?
+
+The source comparison kept the original structural encoding and two heads. The disjoint vector experiment refit a centered linear map on 320 controlled training texts. The lexical and acquisition experiments left the lens, chart, spectral and occupancy defaults intact. None of these comparisons attributes an improvement to a new lens or a change in concentration.
+
+The [construction test](followup/calibration/sensitivity.json) distinguishes additional works from new grammatical information. Thirty works generated 360 variants but only 12 encoded structures. The balanced calibration chose ridge. Removing receipt clauses chose occupancy. On 12 other source excerpts the locked ridge choice faithfully delivered 11 versus occupancy's two. The half blend also delivered 11. Nine repairs shared one receipt pattern. Both readers missed a three-object passive before selection. On a separate controlled parser test a bounded adapter delivered 59/60 versus 12/60, with one hyphenated name still missed. These changes are limited to the study grammar.
+
+The [vector experiment](followup/vector/README.md) retained all 18 historical held-out excerpts. None of the training bank's keys named the correct participants. Forced retrieval returned 18 wrong choices unchanged. A training-derived screen withheld all 18. Once given all 36 source-derived candidate vectors, cosine delivered 17 correct facts. Penalizing differences in predicted fields reduced that to 14. The sender-position component alone overrode the correct cosine lead twice on the first pass and once on return. Grammatical position can change when semantic roles stay fixed.
+
+### S12–S13 · When should the menu expand?
+
+On the first 384 newly embedded reports, the one-direction check delivered 356 versus 357 with 29 offers. It missed a denial. The narrow choice had already selected the only sender available for that verb and sign. The [second protocol](followup/expansion/paired/PLAN.md) checks the reverse sender for both the narrow winner and the forecast verb and sign before stopping. The near-match bypass remains. The two studies used different dyads, forms and payloads within a familiar vocabulary.
+
+| Separately locked second panel | Offered | Selected | Faithful | First-pass slots |
+|---|---:|---:|---:|---:|
+| Nine | 254 | 204 | 204 | 3,321 |
+| Full 29 | 369 | 253 | 253 | 10,701 |
+| Initial rule | 366 | 252 | 252 | 8,881 |
+| Check both directions | 369 | 253 | 253 | 9,161 |
+
+Fifteen reports had no event route. On 116 more the target was offered and lost at selection. All 253 correct selections survived. Fourteen extra purchases over the first rule fixed one reversal and introduced no new error. Compared with nine, the revised rule repaired 55 decisions and broke six. All 241 routed competitors required expansion. A background edit changed 43 of 128 paired outputs. Matching the full reader includes matching its errors.
+
+The revised rule saved 14.39% of first-pass slots and 7.20% including return. It retained 497/512 clean and 878/1,024 competing successes on the archived Q65e controls. The eight fresh and historical family checks passed. The original [77 gains and 34 losses](q66c/PROPOSALS.md) concern a different scoring intervention. The complete [promotion protocol](q65e/PLAN.md) remains separate.
+
+### S14–S15 · Does a correct choice survive?
+
+The [lexical comparison](followup/lexical/README.md) expands the inventory on both sides. On the familiar 224-report panel the pooled reader generated both directions and selected the correct frame in every case. The original closed first-option reader delivered 84 of those frames. The matched receiver delivered all 224. Unit token weights tied learned weights. The first 64 queries were exact captions and the remaining 160 added register wording. The expanded receiver can regenerate its own caption as a key. That is a stability check, with separate source and lexical costs.
+
+The [160-case challenge](followup/lexical/stress-scores.json) shows the limit. Active wording delivered 32/32, passive 18/32 and recipient-first 31/32, with both directions available. The other 64 targets contained a name or predicate absent from the expanded dictionary. The pooled reader substituted 57 answers and omitted seven. Its second pass preserved **all 72 wrong selections**, including the 15 reversals. The narrow typed source grammar preserved the literal forms on the 64 simple absence cases and deferred on the 96 other constructions.
+
+A [retrospective coverage check](followup/lexical/support.json) withheld the 57 substitutions without losing an original success when supplied every token ID, including zero-weight positions. Using only positive pieces also dropped three correct original reports. Neither test resolves the 15 direction errors. Validate the coverage rule on fresh data before considering it for inference. OMN-259 remains unopened.
