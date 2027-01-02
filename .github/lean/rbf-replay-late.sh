@@ -59,3 +59,14 @@ echo 'OMN-250 registered sources and complete held-out recount'
 
 echo "SSM recovery archive and historical follow-ups"
 bash .github/lean/rbf-recovery.sh
+
+echo 'OMN-250 fit, isolated inference, control and return replay'
+isolated="$data/q66d/isolation"
+(cd "$isolated" && verify SHA256SUMS 20)
+"$python" -B "$tools/isolation_run.py" verify
+"$python" -B "$tools/isolation_audit.py" check
+"$python" -B "$tools/ssm_weights.py" --install "$tmp/isolation-weights"
+"$python" -B "$tools/isolation_control.py" "$tmp/isolation-weights" "$isolated/cloud" --verify
+
+echo 'OMN-259 intake readiness only'
+"$python" -B "$tools/prose_intake.py"
