@@ -46,8 +46,9 @@ Together" essay at [0pointer.net](https://0pointer.net/blog/fitting-everything-t
 primary design reference for yubiOS — hermetic /usr, DPS partitions, systemd-repart first-boot,
 A/B sysupdate, systemd-homed per-user encryption, and UKI + dm-verity trust chain.
 
-The [Steady Control Plane proposal](docs/STEADY_CONTROL_PLANE.md) maps fleet management,
-owner-held signing keys and a local rollout preview using Amutable Quarry.
+[Steady Control Plane](docs/STEADY_CONTROL_PLANE.md) provides opt-in, read-only
+[fleet inventory on staging](tools/steady-control-plane/README.md). Signing keys stay with
+the owner. The separate Quarry rollout preview runs locally.
 
 <img src="https://raw.githubusercontent.com/yubi-OS/assets/main/yubiOS_slide_2.png" width="80%" >
 

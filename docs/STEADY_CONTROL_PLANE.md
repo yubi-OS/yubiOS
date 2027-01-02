@@ -1,17 +1,20 @@
 # Steady Control Plane (SCP) for yubiOS
 
-**Proposal and local preview · 1 January 2027** · [Reviewed main](https://github.com/yubi-OS/yubiOS/tree/3344918bb168054cdff4a9544c31146ab31771b9) · [Run the preview](#run-the-preview)
+**Phase 1 staging · 1 January 2027** · [Reviewed main](https://github.com/yubi-OS/yubiOS/tree/3344918bb168054cdff4a9544c31146ab31771b9) · [Run the preview](#run-the-preview)
 
 The proposed Cloudflare Worker `steady-control-plane` helps an operator answer three questions.
 Which machines need a change? Which owners have approved it? Which machines actually booted it?
 An owner can keep using yubiOS without enrolling in SCP. Losing the service must leave local boot,
 unlock, recovery and attended maintenance available.
 
-This PR implements **only a stateless rollout preview** and a workstation adapter for Amutable
-Quarry. It creates no account resources, deploys no service and changes no OS image, unit, key,
-workflow or release gate. Everything below the preview boundary is proposed.
+**Phase 1 is deployed to staging.** [Fleet inventory](https://scp-staging.yubi-os.com/)
+supports certificate-based pairing, fingerprint approval, signed inventory and revocation.
+[Setup, operating limits and recovery](../tools/steady-control-plane/README.md) cover the
+Worker, D1, Cloudflare Access and optional unprivileged user timer. The image and owner
+signing path remain unchanged. The Quarry preview is local only. Release approvals, plans,
+attestation verdicts and managed rollout remain proposed.
 
-## Architecture
+## Target architecture
 
 ```mermaid
 flowchart TD
@@ -36,9 +39,9 @@ build evidence at their existing sources. The first phase needs no R2. Introduce
 storage only if retention of large, encrypted evidence becomes a requirement. No public bucket,
 registry write credentials or private signing keys belong in the Worker.
 
-### What main provides and what is missing
+### What main provided before Phase 1
 
-| Area | Available on main | Work for SCP |
+| Area | Available on reviewed main | Integration work identified |
 | --- | --- | --- |
 | Build and release | [Bake](../yubiOS-bake.hcl), [build policy](../yubiOS.rego), [pins](../PINNED.md) and [OCI checks](../tests/verify-oci-attestations.sh). The active checker verifies the cosign signature and presence of BuildKit SBOM and provenance. | A trusted importer enforces `COSIGN_REQUIRE_DIGEST=1`, resolves index to platform manifest and records source, architecture, SBOM and provenance subjects. Verify signed predicates and transparency policy independently. The defined `check_attestation` helper is not called by the current entry point. |
 | Owner enrollment | [Primary](../usr/lib/yubiOS/enroll-sb.sh) and [backup](../usr/lib/yubiOS/enroll-backup.sh) enrollment, [ADR-002](ADR.md#adr-002-secure-boot-signing-via-piv-ccid-not-fido2-hidraw), [System Trust](../usr/lib/yubiOS/system-trust-status.sh) JSON. | Pair separately with a fleet. Record opaque device identity, owner-approved public pins and capabilities. The panel’s summary and certificate presence are inventory hints. |
@@ -144,7 +147,9 @@ stateDiagram-v2
 
 ## Proposed Cloudflare interfaces
 
-Only `POST /v1/preview` exists in this PR. The interfaces below describe a future deployment.
+The [staging API](../tools/steady-control-plane/README.md#deployed-boundary) implements the
+inventory subset below for a single tenant and operator. The remaining interfaces describe
+future phases. The separate local preview has no route on either staging host.
 
 Use separate operator and device hostnames with explicit route allowlists. Keep `workers.dev` and
 preview URLs off. Reject unknown hosts. For administrators, require Cloudflare Access and
@@ -245,7 +250,7 @@ cd tools/steady-control-plane
 node --test worker.test.mjs
 npm ci --ignore-scripts
 ./node_modules/.bin/cf build
-./node_modules/.bin/cf dev
+SCP_LOCAL_PREVIEW=1 ./node_modules/.bin/cf dev
 ```
 
 From the same directory in another terminal, use the loopback port printed by `cf dev`.
@@ -288,8 +293,8 @@ only on loopback. Require HTTPS and a reviewed production build for any real dep
 
 | Phase | Gate before advancing |
 | --- | --- |
-| 0 · This PR | Run [unit tests](../tools/steady-control-plane/worker.test.mjs), build locally, check HTTP error paths and exercise the trusted and modified targets. No deployment. |
-| 1 · Inventory | Provision isolated staging, Access, D1 and device credentials. Test tenant isolation, wrong audience, replay, expiry, pairing races, revocation, quotas and offline retries. Verify TLS negotiation. Keep real machines read-only. |
+| 0 · Local preview | Run [unit tests](../tools/steady-control-plane/worker.test.mjs), build locally, check HTTP error paths and exercise the trusted and modified targets. No deployment. |
+| 1 · Inventory in staging | Validate Access, D1 and per-device credentials. Test tenant isolation, wrong audience, replay, expiry, pairing races, revocation, quotas and offline retries. Verify TLS negotiation. Keep real machines read-only. |
 | 2 · Evidence | Reconcile independently verified build subjects and signed device challenges on ARM64 and x86-64. Reject simulated quotes, forged runtime fields, old boot IDs, missing log evidence, wrong architectures and conflicting aliases. Verify export and retention. |
 | 3 · Owner-reviewed pilot | Test wrong owner, expired or replayed generation, changed membership, compromised service, primary and backup tokens, interrupted staging, fallback, rollback and a persistent upper change. Require fresh evidence for every pilot device before promotion. |
 | 4 · Wider use | Exercise restore from owner checkpoints, key rotation, network partition and incident pause. Disable new offers and local polling in an emergency. Verify local boot, unlock and recovery without Cloudflare. |
