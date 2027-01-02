@@ -4,13 +4,19 @@
 
 The [reviewed tree](https://github.com/yubi-OS/yubiOS/tree/df915135d879c30be1b2181e983e87941dd39edf/tools/rbf-field) had 232 top-level Python test files. The later runner selected 161. Seven scripts ran in the sibling research job, and the workflow called the index check directly. Another four ran at the [pinned historical revision](../../../.github/lean/rbf-field.sh), including the loop over `test-corroborate`. That leaves **59 absent** at any revision and **63 without a current-revision check**. The review's estimate of 57 missed files understates both gaps.
 
+## Local verification of the isolated fit and human review intake
+
+The [isolated fit](q66d/isolation/README.md) and [human review intake](q66d/intake/README.md) bring the local total to **2,214 passed, zero skipped**. This counts 2,094 main tests, 67 legacy tests and [53 additional tests](../../../tools/rbf-field/tests/) once each. The shared late runner reproduced the isolated fit, the Q65e comparison and the published choices. The decision guard preserved the earlier results. The intake checks exercise the protocol only. No human validation results are available.
+
+The [151-page equation catalogue](SSM-Tectonic-recheck.pdf) and [receipt](q66d/equations.json) cover [the source revision](https://github.com/yubi-OS/yubiOS/commit/d135672aed54147b604752a58eac51e143df9a05). MathJax and Tectonic checked all 3,116 expressions, including 2,897 in MATH.md and 219 in DATAFLOW.md. All 3,116 source links were verified. Tectonic reported zero warnings. All five diagrams rendered locally. Hosted checks below apply only to their listed revisions.
+
 ## Local recovery audit
 
 [Study and replay guide](recovery-audit/README.md) · [Inventory](recovery-audit/SHA256SUMS) · [Recovery runner](../../../.github/lean/rbf-recovery.sh)
 
-The existing suites passed 2,094 main and 67 legacy tests. The [27 new tests](../../../tools/rbf-field/tests/) are a separate suite. The combined local count is **2,188 passed, zero skipped**. The decision guard preserved the original outcomes. The late replay now calls the recovery runner, which verifies 139 files, checks the recovered coefficients and score arrays, refits the Q18 comparison and recounts the expanded receiver. It passed with the default numerical configuration and with the Haswell OpenBLAS setting. The separate early restoration matched 103 original exports. These are local results. Hosted runs below remain tied to their own revisions.
+The existing suites passed 2,094 main and 67 legacy tests. The [27 new tests](https://github.com/yubi-OS/yubiOS/tree/ef9288edef64385fa1d05dfe2287e2f249cbbf71/tools/rbf-field/tests/) are a separate suite. The combined local count is **2,188 passed, zero skipped**. The decision guard preserved the original outcomes. The late replay now calls the recovery runner, which verifies 139 files, checks the recovered coefficients and score arrays, refits the Q18 comparison and recounts the expanded receiver. It passed with the default numerical configuration and with the Haswell OpenBLAS setting. The separate early restoration matched 103 original exports. These are local results. Hosted runs below remain tied to their own revisions.
 
-The [150-page equation PDF](SSM-Tectonic-recheck.pdf) and [receipt](q66d/equations.json) cover [the recovery revision](https://github.com/yubi-OS/yubiOS/commit/227a95e042630b77103b67fd8a9943767f140657). MathJax and Tectonic checked all 3,087 expressions, including 2,868 in MATH.md and 219 in DATAFLOW.md. Tectonic reported zero warnings. All expression links were verified. All five data flow diagrams rendered locally.
+The [150-page equation PDF](https://github.com/yubi-OS/yubiOS/blob/ef9288edef64385fa1d05dfe2287e2f249cbbf71/papers/data/rbf-field/SSM-Tectonic-recheck.pdf) and [receipt](https://github.com/yubi-OS/yubiOS/blob/ef9288edef64385fa1d05dfe2287e2f249cbbf71/papers/data/rbf-field/q66d/equations.json) cover [the recovery revision](https://github.com/yubi-OS/yubiOS/commit/227a95e042630b77103b67fd8a9943767f140657). MathJax and Tectonic checked all 3,087 expressions, including 2,868 in MATH.md and 219 in DATAFLOW.md. Tectonic reported zero warnings. All expression links were verified. All five data flow diagrams rendered locally.
 
 ## Hosted verification at 2d7e3ce8
 
