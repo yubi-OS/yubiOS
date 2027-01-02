@@ -1,8 +1,8 @@
 # Rebuild the SSM equation fallback
 
-The [equation catalogue through Q66c](../../../../papers/data/rbf-field/SSM-Tectonic-recheck.pdf) covers both MATH.md and DATAFLOW.md. Its [build receipt](../../../../papers/data/rbf-field/q66c/equations.json) records the exact source revision, source hashes, expression counts, engine versions, link checks and PDF hash. The builder leaves both Markdown documents intact.
+The [equation catalogue through Q66d](../../../../papers/data/rbf-field/SSM-Tectonic-recheck.pdf) covers both MATH.md and DATAFLOW.md. Its [build receipt](../../../../papers/data/rbf-field/q66d/equations.json) records the exact source revision, source hashes, expression counts, engine versions, link checks and PDF hash. The builder leaves both Markdown documents intact.
 
-See also the [Q65e receipt](../../../../papers/data/rbf-field/q65e/equations.json). For the earlier [Nexus validation](../../../../papers/data/rbf-field/nexus/README.md), use the [historical receipt](../../../../papers/data/rbf-field/nexus/equations.json).
+See also the [Q66c receipt](../../../../papers/data/rbf-field/q66c/equations.json) and the [Q65e receipt](../../../../papers/data/rbf-field/q65e/equations.json). For the earlier [Nexus validation](../../../../papers/data/rbf-field/nexus/README.md), use the [historical receipt](../../../../papers/data/rbf-field/nexus/equations.json).
 
 Use the exact two source documents at the revision you pass. The revision identifies the targets of all source links. Check the working tree first. Run from the repository root, using a new output directory on each build.
 

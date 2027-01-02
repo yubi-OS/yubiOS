@@ -13,7 +13,13 @@ The [lean-check run](https://github.com/yubi-OS/yubiOS/actions/runs/53240195232)
 | lean-check | 1,912 + 63 passed | [SSM and replay](https://github.com/yubi-OS/yubiOS/actions/runs/53240195232/job/164873436577) | [Research](https://github.com/yubi-OS/yubiOS/actions/runs/53240195232/job/164873436587) |
 | lean-run | 1,912 + 63 passed | [SSM and replay](https://github.com/yubi-OS/yubiOS/actions/runs/53240147326/job/164873289049) | [Research](https://github.com/yubi-OS/yubiOS/actions/runs/53240147326/job/164873289157) |
 
-## Local verification
+## Q66d local replay at 62a2d24c
+
+The [Q66d tree](https://github.com/yubi-OS/yubiOS/commit/62a2d24ccd49ae5d5d9ef9e11c426cc3b9d9b43a) added eight files with 132 passing tests. The local replay covered **250 files**. Across 231 main and nine legacy pytest files, 2,044 main and 63 legacy tests passed. The same four optional Q46 tests skipped. Two standalone scripts, seven sibling scripts and the direct question index check passed. The inventory and decision guards passed, including checks for failed replications. The full index resolved 77 entries and 241 evidence links.
+
+The hosted results above apply to the earlier revision. The [Q66d equation receipt](q66d/equations.json) pins both Markdown documents and the 148-page fallback PDF. All 3,050 expressions have source links.
+
+## Local verification through Q66c
 
 A clean export of the [first CI repair](https://github.com/yubi-OS/yubiOS/commit/62caece2c83a01e0c8250557c6c39dab3cdeb71f) completed the shared later runner through the Q66c source trial with restored public assets. It passed 1,850 main and 63 legacy pytest cases, the standalone profile and the browser review at 375 and 1,250 pixels. The sibling scripts and seven index assertions also passed locally. The full paths below reflect the [expanded suite](https://github.com/yubi-OS/yubiOS/commit/222699bda8f50884b33202d7ab758b2527bab419) with nine additional review test files plus additions to G4.
 
@@ -251,6 +257,14 @@ Each file has one current owner. “Frozen only” refers to the original Q39–
 | `test_q66c_switch_audit.py` | new | main | 4 | 0 |
 | `test_q66c_unknown.py` | main | main | 8 | 0 |
 | `test_q66c_vector.py` | main | main | 7 | 0 |
+| `test_q66d_annotations.py` | new | main | 3 | 0 |
+| `test_q66d_evidence.py` | new | main | 13 | 0 |
+| `test_q66d_inventory.py` | new | main | 13 | 0 |
+| `test_q66d_lexical.py` | new | main | 26 | 0 |
+| `test_q66d_power.py` | new | main | 5 | 0 |
+| `test_q66d_residual.py` | new | main | 10 | 0 |
+| `test_q66d_routing.py` | new | main | 5 | 0 |
+| `test_q66d_span.py` | new | main | 57 | 0 |
 | `test_readback.py` | missing | main | 7 | 0 |
 | `test_ssm.py` | missing | main | 9 | 0 |
 | `test_ssm_arch_crossed.py` | missing | main | 3 | 0 |
