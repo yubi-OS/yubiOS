@@ -2,6 +2,8 @@
 
 **Current SSM default** · [Q65e inference and compatibility](#q65e-default) · [Install and verify the SSM model weights](weights/README.md) · [Equation PDF through Q66d](SSM-Tectonic-recheck.pdf)
 
+[Q67e · External validation](#q67e) · [Evidence and replay](q67e/README.md)
+
 [Q67a–Q67d · Event choices and certified stopping](#q67) · [Results and replay](q67/README.md) · [OMN-259 prose](q67/prose/README.md)
 
 [OMN-269–275 · Replay, direction and vocabulary](#omn-269-275) · [Calibration](followup/calibration/README.md) · [Vector fit](followup/vector/README.md) · [Lexical evidence](followup/lexical/README.md) · [Expansion](followup/expansion/README.md)
@@ -5415,3 +5417,42 @@ Both Cloudflare BGE-M3 CLS passes used the same 96 reports. Query vectors were i
 The [human annotation audit](q67/prose/README.md) covers 787 ConanDoyle-neg development sentences and 253 FAMuS development pairs. With human scope, a cue-based verb diagnostic reduced unmarked tokens flagged from 435 to 224 while retaining 57 marked verbs. In FAMuS, 109 sources supplied a role absent from the report, and 40 reports supplied a role absent from the source. These are scope and availability controls. Neither collection labels every required SSM field.
 
 The [400 generated reports](q67/prose/SOURCE.md) fill the remaining development cases. Q65e matched 200 of 300 asserted events and 178 of 260 complete asserted reports. A source-only receipt rule kept the verb “receive” and recovered 20 more events and reports. Both returned zero unsupported assertions on the 140 other reports. Both missed every event day on the 40 time-qualified cases. Both stayed silent on explicit absence and missing evidence alike. Keep these cases out of independent agreement and power estimates. The [confirmation and replication criteria](q66c/PLAN.md) remain in force.
+
+<a id="q67e"></a>
+
+## Q67e · Independent prose validation
+
+[Protocol](q67e/PLAN.md) · [Results and replay](q67e/README.md) · [Equations](MATH.md#q67e) · [Corpus counts](q67e/human.json) · [Controlled comparison](q67e/results.json)
+
+**Keep Q65e as the default.** The integrated reader did not establish useful coverage on unfamiliar prose. It reached no complete proposal on any of 1,690 eligible external text units. Another 132 exceeded the input limit. Processing them as 355 additional windows produced no event either. No external observation needed a pending vector lookup. These are coverage counts. The human annotations cannot establish an all-fields accuracy rate or a successful safety test.
+
+| Stage | Evidence and outcome |
+|---|---|
+| S0–S1 | Freeze the reader and input hashes before scoring. Evaluate one original external text at a time, locally. Keep the 384 separately authored synthetic reports and their labels in a distinct experiment. |
+| S2–S12 | Reuse the existing fit and representation. Source scope can stop the query before any embedding. Check this exit directly. On the synthetic path, embed the accepted spans and an independent sample of 64 whole reports. |
+| S13 | Log event routing, ordered offers and actual prefix purchases. The fixed name inventory rules out every one of the 68 PropBank participant pairs under literal matching. A different ranker alone cannot restore them. |
+| S14 | Require an exact source frame in the purchased menu. The guard must select that frame as well. Store choices and signed cosine differences. A bare vector supplies a proposal only. |
+| S15 and return | Re-embed via the selected caption's measured vector, regenerate candidates and run the Q65e receiver. Check the passive sender separately. A correct return receives faithful credit only when it retains the original selection. |
+| Local audit | Score complete report multisets after locking outputs. Keep nonassertable cases, duplicate proposals, losses on return and missing dates. The literal evidence check does not establish truth in the world. |
+
+### External evidence ends at distinct boundaries
+
+* **[PropBank](q67e/PROPBANK.md)** supplies adjudicated senses and roles. In 227 sentences the reader's trace covered 151 of 238 predicate records. A trace means the token was inside a span. No complete frame followed. Only one of 505 visible roles fit its corresponding inventory.
+* **[FAMuS](q67e/ROLES.md)** provides paired argument annotations. The reader traced 13 of 253 report triggers. Seven report/source pairs fall within the preselected transfer frames. Neither side admits a literal participant pair under the frozen vocabulary. The paired document never enters inference.
+* **[\*SEM 2012](q67e/README.md)** tests negation. Across 1,089 sentences, traces covered 44 of 49 in-vocabulary verb tokens and recovered neither marked denial. With human scope supplied, the all-verb control retained all 91 marked tokens and cut false flags from 687 to 283 relative to a sentence cue. That control measures the potential value of scope information.
+
+A separate [span-only experiment](q67e/partial.json) got both participants right on 9 of 68 annotated pairs, got 12 wrong and left 47 incomplete. Three carried the right item too. These exploratory guesses confer no right to assert a transfer.
+
+### Controlled fallback through readback
+
+| Source path | Source or delivered events / 348 | Exact positive reports / 288 | Matches including dates | First-pass slots |
+|---|---:|---:|---:|---:|
+| Source extraction alone | 252 | 204 | 198 | – |
+| Q65e after full return | 248 | 200 | 194 | 7,308 |
+| Guarded after full return | 238 | 190 | 185 | 2,568 |
+
+Of 100 missed Q65e events, 96 were missing from source proposals, including all 24 shared-predicate events and all 36 unfamiliar-vocabulary cases. Four more failed menu support. The guard saved 4,740 first-pass slots and lost ten correct deliveries. Neither source-assisted reader emitted an extra fact on these 384 reports, and neither preserved any of the 60 required days. No claim passed the unique literal evidence check. Passive readback recovered 246/248 and 236/238 selected senders respectively.
+
+The 64 bare reports contained 58 target events. The guard at selective cost recovered 23, matching Q65e at the same cost. Full-width Q65e recovered 24. The receiver repeated all 60 guarded choices, including 37 wrong ones. Thirteen of 16 reports warranting no event still produced a bare proposal. The lossless codec restored all 315 distinct query records exactly. Transport success alone cannot authorize an event.
+
+The next test should copy candidate participant and item spans from the current mention, retain absent fields as unknown and judge assertion scope separately. Freeze the rules on development data, then use fresh human labels for joint role binding, dates and warranted claims. OMN-259 and OMN-229 still require complete blind annotations, agreement, adequate joint power and independent replication.

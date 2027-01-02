@@ -1,5 +1,7 @@
-# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q67d
+# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q67e
 If GitHub fails to render the math, **[open the equation PDF through Q66d](SSM-Tectonic-recheck.pdf)**.\
+[Q67e · External validation](#q67e) · [Evidence and replay](q67e/README.md)
+
 [Q67a–Q67d · Event choices and certified stopping](#q67) · [Results and replay](q67/README.md) · [OMN-259 prose](q67/prose/README.md)
 
 [OMN-269–275 · Replay, direction and vocabulary](#omn-269-275) · [Calibration](followup/calibration/README.md) · [Vector fit](followup/vector/README.md) · [Lexical evidence](followup/lexical/README.md) · [Expansion](followup/expansion/README.md)
@@ -7852,3 +7854,56 @@ s_i-s_j>\epsilon_i+\epsilon_j\ (j\ne i),\qquad
 ```
 
 These inequalities require the same offers and upstream branches. The formal stability lemmas use signed integers. The [two floating-point passes](q67/drift.json) use observed changes, with scores centered on the same candidate. All 188 Q65e report-width comparisons cleared the observed within-sender margin and the measured sign, competition, anchor and sender thresholds. Ties or larger future changes have no certificate from this experiment. Agreement here does not establish future equality or semantic correctness.
+
+<a id="q67e"></a>
+
+## Q67e · What can an external label actually test?
+
+[Evidence and replay](q67e/README.md) · [Protocol](q67e/PLAN.md) · [Data flow](DATAFLOW.md#q67e)
+
+### Check the output vocabulary before judging a selector
+
+For a human-marked predicate $`i`$, let $`A_i`$ and $`R_i`$ be the sets of allowed visible sender and recipient realizations under the [literal matching rule](q67e/PROPBANK.md). Restrict the denominator $`I`$ to records with both labeled roles. Let $`V`$ be the normalized Q55 name inventory. For a joint hit $`h_i`$ on a single emitted frame, literal matching implies
+
+```math
+h_i \leq
+\mathbf{1}\{A_i\cap V\ne\varnothing\}
+\mathbf{1}\{R_i\cap V\ne\varnothing\}.
+```
+
+This bound needs neither independence nor an estimate of feature quality. Both directions of a transfer use the same inventory. On the PropBank intersection the sum of these upper bounds is zero over 68 labeled pairs. The corresponding FAMuS counts are zero over three report pairs and five source pairs. No ordering of existing offers can recover those literal pairs. This says nothing about a reader that can copy spans or match aliases.
+
+The integrated reader returned no event on the 1,690 eligible external inputs. The conditional precision of emitted events has zero denominator. Human roles do not specify which full six-field assertions the input warrants. Treating every silence as an error or as a correct deferral would manufacture labels.
+
+### Separate abstention from wrong binding
+
+For each annotated role or group let $`M,W,U`$ count matches, wrong proposals and abstentions. Proposals on missing labels have their own count. Then
+
+```math
+\frac{M}{M+W+U}
+=
+\frac{M+W}{M+W+U}
+\frac{M}{M+W}
+```
+
+when both denominators are positive. The [exploratory span reader](q67e/PARTIAL.md) gave 161 matches, 145 mismatches and 199 abstentions across 505 visible fields. For both participants together the decomposition is $`9/68=(21/68)(9/21)`$. Requiring the item as well gives $`3/68`$. Participant and item hits on different mentions cannot be combined. Eight proposed individual roles lacked a visible reference. The probe had already seen the aggregate failure on this sample and cannot confirm its own generalization.
+
+### Require faithful return on the same occurrence
+
+For each controlled report $`d`$ take the multiset $`G_d`$ of warranted six-field events and the ordered list of proposals $`p_{dj}`$. Use an empty target for a report with no assertable fact. Keep one return $`r_{dj}`$ or an explicit missing value per proposal. Denote multiset intersection size by $`m`$.
+
+```math
+\begin{aligned}
+P_d &= [p_{dj}]_j, &
+L_d &= [p_{dj}:r_{dj}=p_{dj}],\\
+m(G,P)&=\sum_f \min\{G(f),P(f)\},\\
+H&=\sum_d m(G_d,P_d), &
+F&=\sum_d m(G_d,L_d),\\
+F_{1,\mathrm{faithful}}&=
+\frac{2F}{\sum_d (|G_d|+|P_d|)}.
+\end{aligned}
+```
+
+The brackets retain multiplicity. A missing response removes its chance at credit while leaving the proposal in the denominator. An empty pooled denominator gives an undefined rate. Dropped correct selections contribute $`H-F`$. Subtracting $`F`$ from all receiver hits counts excess matches obtained without faithful delivery. When checking dates, append the day or a missing symbol to the key. Never restore it from the target. The passive actor check tests one field only.
+
+On source reports the selective guard buys a prefix and also requires equality to the proposed source frame. Every guard hit is therefore reachable by the full source binder. It can suppress errors and lose correct events. It cannot supply a missing source event. The controlled results were 248 faithful matches from 248 Q65e proposals and 238 from 238 guarded proposals against 348 warranted events. Faithful F1 fell from 83.22% to 81.23%. Requiring the day reduced the match counts to 194 and 185. Both readers missed all 60 dates. The [paired differences](q67e/results.json) use the same resampled template groups on each side, with 20,000 draws per collection and a descriptive lower quantile of $`0.05/12`$. The groups are synthetic templates. They supply no human agreement estimate or author-level confidence guarantee.

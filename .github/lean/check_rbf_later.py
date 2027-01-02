@@ -23,7 +23,7 @@ def check_tests(xml):
     modules = {part for c in cases for part in c.get("classname", "").split(".")}
     studies = """
         47 48 49 50 51 51b 52 53 54 55 55b 56 56v 57 58 58v 59 59d 59m 59p
-        60 60d 60v 61 62 62b 63 64 64b 65 65b 65c 65d 65e 66 66b 66c 66d 67
+        60 60d 60v 61 62 62b 63 64 64b 65 65b 65c 65d 65e 66 66b 66c 66d 67 67e
     """.split()
     for q in studies:
         files = {
