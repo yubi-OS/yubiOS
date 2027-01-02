@@ -188,6 +188,22 @@ def stage_rows(manifest, receipt, stage):
     return [_blind(index[i]) for i in manifest["stages"][stage]]
 
 
+def check_fit_inputs(manifest, receipt, packets):
+    """Verify all ordered input packets before dispatch. Never infer a missing lineage."""
+    verify(manifest, receipt)
+    require(
+        isinstance(packets, dict) and packets.keys() == manifest["stages"].keys(),
+        "unregistered or missing stage packet",
+    )
+    dev = {r["id"]: _blind(r) for s in DEVELOPMENT for r in manifest[s]}
+    fingerprints = {}
+    for stage, registered in manifest["stages"].items():
+        expected = [dev[i] for i in registered]
+        require(packets[stage] == expected, f"unregistered input to {stage}")
+        fingerprints[stage] = digest(expected)
+    return {"lock_sha256": digest(receipt), "inputs_sha256": fingerprints}
+
+
 def blind_rows(manifest, receipt, split):
     verify(manifest, receipt)
     require(split in HELD_OUT, "expected held-out split")
@@ -258,13 +274,21 @@ def read(path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("audit", "freeze", "verify"))
+    parser.add_argument("command", choices=("audit", "freeze", "verify", "fit-inputs"))
     parser.add_argument("manifest", type=Path)
     parser.add_argument("lock", type=Path, nargs="?")
+    parser.add_argument("--packets", type=Path)
     args = parser.parse_args()
     try:
         manifest = read(args.manifest)
-        if args.command == "verify":
+        require(
+            bool(args.packets) == (args.command == "fit-inputs"),
+            "supply --packets only for fit-inputs",
+        )
+        if args.command == "fit-inputs":
+            require(args.lock, "missing pre-fit lock")
+            result = check_fit_inputs(manifest, read(args.lock), read(args.packets))
+        elif args.command == "verify":
             require(args.lock, "missing pre-fit lock")
             result = verify(manifest, read(args.lock))
         else:
@@ -273,7 +297,7 @@ def main():
     except (ValueError, OSError) as error:
         parser.error(str(error))
     print(json.dumps(result, indent=2, sort_keys=True))
-    if result["overlap"]:
+    if result.get("overlap"):
         raise SystemExit(2)
 
 

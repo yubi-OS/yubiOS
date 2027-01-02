@@ -1,5 +1,6 @@
 """OMN-250. Freeze sampling and exposure without loading scores or fitted readers."""
 
+from copy import deepcopy
 from itertools import product
 from pathlib import Path
 
@@ -7,7 +8,7 @@ import q66c_overlap as history
 from q53_data import load, save
 from q55_frames import FIELDS, ITEMS, PAST, PEOPLE
 from q66_holdout import STAGES
-from ssm_partitions import SPLITS, digest, freeze
+from ssm_partitions import HELD_OUT, SPLITS, digest, freeze, read, require, verify
 
 ROOT = Path(__file__).resolve().parents[2] / "papers/data/rbf-field/q66d/partition"
 
@@ -199,18 +200,81 @@ def build():
     }
 
 
+# Post-registration contributor audit. Do not change the original byline lock.
+BYLINE_LOCK = "9b8d70791115ddaed870e337e1a42a286af834e8604027c7a5764defb991dc1f"
+CONTRIBUTORS = {
+    "55123": ["Edward Sims Van Zile"],
+    "57287": ["Gaston Riou", "Cedar Paul", "Eden Paul"],
+    "43242": ["Silas Weir Mitchell"],
+    "49090": ["Christine Jope-Slade"],
+    "39161": ["George Herbert Ely", "Charles James L'Estrange"],
+}
+
+
+def contributors():
+    """Recheck translated works and shared bylines, without touching labels or decisions."""
+    lock = read(ROOT / "lock.json")
+    require(digest(lock) == BYLINE_LOCK, "registration changed")
+    original = read(ROOT / "manifest.json")
+    verify(original, lock)
+    expanded = deepcopy(original)
+    credits = {}
+    for split in SPLITS:
+        for row in expanded[split]:
+            if row["origin"] != "human":
+                continue
+            book = row["variant"]
+            require(book in CONTRIBUTORS and book not in credits, "unexpected source")
+            credits[book] = {
+                "split": split,
+                "byline": row["authors"][0],
+                "contributors": CONTRIBUTORS[book],
+            }
+            row["authors"] = CONTRIBUTORS[book]
+    require(credits.keys() == CONTRIBUTORS.keys(), "incomplete attribution")
+    checked = freeze(expanded)
+    require(checked["stages"] == lock["stages"], "assignment drift")
+    assignments = {k: [r["id"] for r in expanded[k]] for k in SPLITS}
+    require(
+        assignments == {k: [r["id"] for r in original[k]] for k in SPLITS},
+        "split drift",
+    )
+    queries = [r["text"] for k in HELD_OUT for r in expanded[k]]
+    require(queries == read(ROOT / "queries.json"), "query drift")
+    return {
+        "lock_sha256": BYLINE_LOCK,
+        "manifest_sha256": lock["manifest_sha256"],
+        "supplemented_manifest_sha256": checked["manifest_sha256"],
+        "assignments_sha256": digest(assignments),
+        "query_order_sha256": digest(queries),
+        "credits": credits,
+        "distinct_authors": {
+            k: checked["splits"][k]["distinct"]["authors"] for k in SPLITS
+        },
+        "overlap": checked["overlap"],
+        "rows": sum(map(len, assignments.values())),
+        "queries": len(queries),
+    }
+
+
 if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--create", action="store_true")
+    parser.add_argument(
+        "--contributors",
+        action="store_true",
+        help="recheck contributors against the registered bylines",
+    )
     args = parser.parse_args()
-    for name, record in build().items():
+    records = {"contributors": contributors()} if args.contributors else build()
+    for name, record in records.items():
         dest = ROOT / (name + ".json")
         if args.create:
             if dest.exists():
                 raise ValueError("refuse overwrite")
             save(dest, record)
-        elif load(dest) != record:
+        elif digest(read(dest)) != digest(record):
             raise ValueError("drift in " + name)
         print(name, digest(record))

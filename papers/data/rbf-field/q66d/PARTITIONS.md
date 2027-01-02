@@ -38,6 +38,10 @@ The audit reports distinct shared keys per partition pair and per upstream stage
 
 The custodian uses `stage_rows(manifest, lock, stage)` to release only registered development records. After all choices are fixed, `blind_rows(manifest, lock, split)` releases the selected test, preservation or replication records. Both return ID and text alone after verification. Reconcile actual fitting logs with the registered ordered IDs. Do not expose the manifest or review labels to the fitting process. The Python functions check the files supplied to them. They do not isolate processes, prove authorship, infer undeclared aliases or detect hidden pretraining rows.
 
+Before dispatch, call `check_fit_inputs(manifest, lock, packets)` or run `python tools/rbf-field/ssm_partitions.py fit-inputs manifest.json assignments.lock --packets packets.json`. Supply the actual per-stage arrays of ID and text objects in order, keyed by stage name. A missing or additional stage, a substituted text, a reordered list or a preservation row in the input stops the check. Save the returned packet hashes with each fitted checkpoint. These checks cover the submitted packets only. Compare them with the read logs before accepting the run.
+
+[See the locked five-part exercise, preservation and failure counts](partition/README.md).
+
 ## Account for every prediction
 
 Use `score(manifest, lock, split, gold, predictions)` separately for each held-out partition after freezing the decisions. Each mapping must contain the complete set of IDs for that split. Gold and issued frames use `actor`, `recipient`, `verb`, `count`, `item` and `negative`. Supply JSON `null` for an explicit abstention. A missing row, a foreign ID or a target participant or predicate missing from provenance fails the recount.

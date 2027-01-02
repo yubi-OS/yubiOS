@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Recount public evidence only. The Q66b/c observation matrices stay private.
+# Recount public decisions from the recorded inputs and frozen model choices.
 set -euo pipefail
 python=${PYTHON:-python3}
 tools=tools/rbf-field
@@ -49,3 +49,9 @@ echo 'Public replay Q66c pilot'
 
 echo 'Public replay Q66c source trial'
 "$python" -B "$tools/q66c_source_trial.py"
+
+echo 'OMN-250 registered sources and complete held-out recount'
+(cd "$data/q66d/partition" && sha256sum --strict -c SHA256SUMS)
+"$python" -B "$tools/partition_panel.py"
+"$python" -B "$tools/partition_panel.py" --contributors
+"$python" -B "$tools/partition_replay.py" recount

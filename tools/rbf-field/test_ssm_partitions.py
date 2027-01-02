@@ -40,6 +40,20 @@ def test_lock_and_stage_streams(manifest):
     for stage, registered in manifest["stages"].items():
         packet = p.stage_rows(manifest, receipt, stage)
         assert packet == [{"id": k, "text": k + " example text."} for k in registered]
+    packets = {k: p.stage_rows(manifest, receipt, k) for k in manifest["stages"]}
+    assert p.check_fit_inputs(manifest, receipt, packets)["lock_sha256"] == p.digest(
+        receipt
+    )
+    for override in (
+        [],
+        list(reversed(packets["inventory"])),
+        p.blind_rows(manifest, receipt, "preservation"),
+        [dict(packets["inventory"][0], text="wrong"), packets["inventory"][1]],
+    ):
+        with pytest.raises(ValueError, match="unregistered input"):
+            p.check_fit_inputs(manifest, receipt, dict(packets, inventory=override))
+    with pytest.raises(ValueError, match="missing stage"):
+        p.check_fit_inputs(manifest, receipt, {})
     for split in p.HELD_OUT:
         assert p.blind_rows(manifest, receipt, split) == [
             {"id": split, "text": split + " example text."}
