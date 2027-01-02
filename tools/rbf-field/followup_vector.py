@@ -24,6 +24,11 @@ STREAMS = ("train", "train-return", "supplied-return")
 LOCK = "c3d7ed32f9bca74f7946299e61c05e74f28aa14261deb694eb49ebed465e7a4e"
 
 
+# Only two output dicts changed to literals for lint after the predictions were sealed.
+# Keep the original commitment and pin the replay implementation separately.
+REPLAY_WORKER = "ebe917527a8c1ee4b8142c46fea9a1f518651cbcb648433eb3c7d38af30c9e27"
+
+
 def sha(data):
     return hashlib.sha256(data).hexdigest()
 
@@ -133,9 +138,9 @@ def packets():
 
 def checked():
     lock, packet, queries, banks = packets()
-    require(
-        lock == read(OUT / "lock.json") and digest(lock) == LOCK, "OMN-273 lock drift"
-    )
+    original = read(OUT / "lock.json")
+    require(digest(original) == LOCK, "original OMN-273 registration drift")
+    require(lock == {**original, "worker": REPLAY_WORKER}, "OMN-273 replay drift")
     return packet, queries, banks
 
 

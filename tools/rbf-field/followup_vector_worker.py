@@ -31,14 +31,14 @@ def fit(train, signs, groups):
     y = np.column_stack((signs, signs[perm]))
     xc, yc = x - x.mean(0), y - y.mean(0)
     w = xc.T @ np.linalg.solve(xc @ xc.T + 0.1 * np.eye(len(x)), yc)
-    return dict(
-        weights=w,
-        bias=y.mean(0) - x.mean(0) @ w,
-        majority=np.where(signs.sum(0) >= 0, 1, -1),
-        threshold=np.asarray(neighbor.min()),
-        neighbor=neighbor,
-        permutation=perm,
-    )
+    return {
+        "weights": w,
+        "bias": y.mean(0) - x.mean(0) @ w,
+        "majority": np.where(signs.sum(0) >= 0, 1, -1),
+        "threshold": np.asarray(neighbor.min()),
+        "neighbor": neighbor,
+        "permutation": perm,
+    }
 
 
 def read_one(vector, bank, weights, bias, majority, threshold):
@@ -50,14 +50,14 @@ def read_one(vector, bank, weights, bias, majority, threshold):
     cosine = k @ x
     scores = np.vstack((cosine, cosine - 0.1 * (difference**2).sum(axis=2).T))
     chosen = scores.argmax(axis=1)
-    return dict(
-        probes=np.vstack((majority, fields.reshape(2, 3))),
-        choice=chosen,
-        eligible=np.asarray(cosine.max() >= threshold),
-        peak=np.asarray(cosine.max()),
-        score_delta=scores - scores[np.arange(3), chosen, None],
-        cosine_delta=cosine - cosine[chosen, None],
-    )
+    return {
+        "probes": np.vstack((majority, fields.reshape(2, 3))),
+        "choice": chosen,
+        "eligible": np.asarray(cosine.max() >= threshold),
+        "peak": np.asarray(cosine.max()),
+        "score_delta": scores - scores[np.arange(3), chosen, None],
+        "cosine_delta": cosine - cosine[chosen, None],
+    }
 
 
 def predict(queries, **model):
