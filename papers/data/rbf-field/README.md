@@ -1,8 +1,10 @@
 # RBF field study: the five-paper data flow on live embeddings
 
-**Q65e remains the default Small Semantic Model (SSM) reader.** Research now covers [Q66c](q66c/trial/README.md). [Q66](q66/README.md) tests time, unfamiliar predicates and correspondence. [Q66b](q66b/README.md) binds quantities to events. Q66c improves controlled delivery by choosing the event count before generating candidates. Its natural-prose and preservation requirements remain open.
+**Q65e remains the default Small Semantic Model (SSM) reader.** [Q66d](q66d/README.md) compared two quantity corrections. Both returned 84 of 128 complete facts, up from 60. The stricter rule preserved all 60 previous successes. A separate [verb experiment](q66d/RESIDUAL.md) improved direct recovery from 95 to 112 of 224, but the receiver still returned 84. These development panels reuse familiar facts.
 
-[Data flow](DATAFLOW.md) · [Mathematics](MATH.md) · [Study index](QUESTION-AUDIT.md) · [Q65e reproduction](q65e/README.md) · [Q66c source checks](q66c/trial/README.md#public-replay) · [Ordered cosine differences](q66c/trial/README.md#cosine-differences)
+[Data flow](DATAFLOW.md) · [Mathematics](MATH.md) · [Equation PDF](SSM-Tectonic-recheck.pdf) · [77 studies](QUESTION-AUDIT.md) · [Test inventory](REVIEW-CHECKS.md) · [Q65e reproduction](q65e/README.md) · [Q66c source checks](q66c/trial/README.md#public-replay) · [Ordered cosine differences](q66c/trial/README.md#cosine-differences)
+
+Replay uses the local SSM code and saved inputs. No step calls an SOS API or requires an MCP connection. Fresh Cloudflare acquisition is separate. [Q66](q66/README.md) tests time and unfamiliar words. [Q66b](q66b/README.md) tests quantity binding. [Q66c](q66c/trial/README.md) changes candidates before selection. See [exposure checks](q66c/OVERLAP.md) before interpreting the results.
 
 From the repository root run `python tools/rbf-field/replay_split.py` before following earlier installation or replay instructions. This restores [21 published archive parts](SPLIT-ASSETS.md) for Q65e and the [weight installer](weights/README.md). Use `--weights-only` if you need only the models. Run `python tools/rbf-field/replay_split.py --check` for a full offline integrity check.
 
@@ -51,7 +53,7 @@ At 705 checks per panel, [Q33](allocation/REPORT.md) scored 323/430 and 282/442.
 
 [Q21](pole/REPORT.md) distinguishes coverage, lens direction and decision bounds. The signed completion rule saved 36.6% of directional checks at identical predictions. [Run the audit](../../../tools/rbf-field/POLE.md).
 
-30 November 2026. [Plan](PLAN.md) · [Data flow through Q66c](DATAFLOW.md) · [RBF mathematics](RBF.md) · [Sources](SOURCES.md) · [Instrument](../../../tools/rbf-field/README.md)
+30 November 2026. [Plan](PLAN.md) · [Data flow through Q66d](DATAFLOW.md) · [RBF mathematics](RBF.md) · [Sources](SOURCES.md) · [Instrument](../../../tools/rbf-field/README.md)
 
 [Q20](direction/REPORT.md) combines a signed Gibbs tangent with spectral contrasts to select four hidden-field checks. [Run the directional audit](../../../tools/rbf-field/DIRECTION.md).
 

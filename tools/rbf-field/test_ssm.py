@@ -17,6 +17,15 @@ from ssm_pair import read_pair
 
 class TestRuntime(unittest.TestCase):
     def setUp(self):
+        # Cached inference and transport must work without a service, even
+        # if a new reader tries to bypass the optional embedding adapter.
+        for lookup in (
+            "socket.getaddrinfo",
+            "socket.socket.connect",
+            "socket.socket.connect_ex",
+        ):
+            guard = self.enterContext(patch(lookup, side_effect=AssertionError(lookup)))
+            self.addCleanup(guard.assert_not_called)
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name)
@@ -114,14 +123,27 @@ class TestRuntime(unittest.TestCase):
 
     def test_vector_feedback_explicit(self):
         opts = [o["text"] for o in self.model.propose(self.a)["options"]]
-        with patch(
-            "ssm_text.cloudflare",
-            return_value=[self.c, self.a, *([self.c] * (len(opts) - 2))],
-        ) as live:
+        rows = [self.c.tolist()] * len(opts)
+        rows[1] = self.a.tolist()
+        reply = json.dumps({"success": True, "result": {"data": rows}}).encode()
+        with (
+            patch.dict(
+                "os.environ",
+                CLOUDFLARE_ACCOUNT_ID="example",
+                CLOUDFLARE_API_TOKEN="dummy",
+            ),
+            patch("ssm_text.urlopen", return_value=io.BytesIO(reply)) as live,
+        ):
             result = self.command(
                 "decode", self.root / "a.f32", "--weights", self.root, "--cloudflare"
             )
-            live.assert_called_once_with(opts)
+        live.assert_called_once()
+        request = live.call_args.args[0]
+        self.assertEqual(
+            request.full_url,
+            "https://api.cloudflare.com/client/v4/accounts/example/ai/run/@cf/baai/bge-m3",
+        )
+        self.assertEqual(json.loads(request.data), {"text": opts, "pooling": "cls"})
         self.assertEqual(result["selected"]["caption"], opts[1])
 
     def test_learned_path_requests_only_selected_windows(self):

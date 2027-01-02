@@ -10,6 +10,16 @@ import ssm
 import ssm_weights
 
 
+@pytest.fixture(autouse=True)
+def offline(monkeypatch):
+    def reject(*args, **kwargs):
+        pytest.fail("Cached Q65e attempted a network connection")
+
+    monkeypatch.setattr("socket.getaddrinfo", reject)
+    monkeypatch.setattr("socket.socket.connect", reject)
+    monkeypatch.setattr("socket.socket.connect_ex", reject)
+
+
 @pytest.fixture(scope="module")
 def example(tmp_path_factory):
     root = tmp_path_factory.mktemp("standard")

@@ -1,8 +1,10 @@
 # rbf-field
 
-**Q65e remains the default Small Semantic Model (SSM) reader.** Research now covers [Q66c](../../papers/data/rbf-field/q66c/trial/README.md). [Q66](../../papers/data/rbf-field/q66/README.md) tests time, unfamiliar predicates and correspondence. [Q66b](../../papers/data/rbf-field/q66b/README.md) binds quantities to events. Q66c improves controlled delivery by choosing the event count before generating candidates. Its natural-prose and preservation requirements remain open.
+**Q65e remains the default Small Semantic Model (SSM) reader.** [Q66d](../../papers/data/rbf-field/q66d/README.md) compared two quantity corrections. Both returned 84 of 128 complete facts, up from 60. The stricter rule preserved all 60 previous successes. A separate [verb experiment](../../papers/data/rbf-field/q66d/RESIDUAL.md) improved direct recovery from 95 to 112 of 224, but the receiver still returned 84. These development panels reuse familiar facts.
 
-[Data flow](../../papers/data/rbf-field/DATAFLOW.md) · [Mathematics](../../papers/data/rbf-field/MATH.md) · [Study index](../../papers/data/rbf-field/QUESTION-AUDIT.md) · [Q65e reproduction](../../papers/data/rbf-field/q65e/README.md) · [Q66c source checks](../../papers/data/rbf-field/q66c/trial/README.md#public-replay) · [Ordered cosine differences](../../papers/data/rbf-field/q66c/trial/README.md#cosine-differences)
+[Data flow](../../papers/data/rbf-field/DATAFLOW.md) · [Mathematics](../../papers/data/rbf-field/MATH.md) · [Equation PDF](../../papers/data/rbf-field/SSM-Tectonic-recheck.pdf) · [77 studies](../../papers/data/rbf-field/QUESTION-AUDIT.md) · [Test inventory](../../papers/data/rbf-field/REVIEW-CHECKS.md) · [Q65e reproduction](../../papers/data/rbf-field/q65e/README.md) · [Q66c source checks](../../papers/data/rbf-field/q66c/trial/README.md#public-replay) · [Ordered cosine differences](../../papers/data/rbf-field/q66c/trial/README.md#cosine-differences)
+
+Replay uses the local SSM code and saved inputs. No step calls an SOS API or requires an MCP connection. Fresh Cloudflare acquisition is separate. [Q66](../../papers/data/rbf-field/q66/README.md) tests time and unfamiliar words. [Q66b](../../papers/data/rbf-field/q66b/README.md) tests quantity binding. [Q66c](../../papers/data/rbf-field/q66c/trial/README.md) changes candidates before selection. See [exposure checks](../../papers/data/rbf-field/q66c/OVERLAP.md) before interpreting the results.
 
 From the repository root run `python tools/rbf-field/replay_split.py` before following earlier installation or replay instructions. This restores [21 published archive parts](../../papers/data/rbf-field/SPLIT-ASSETS.md) for Q65e and the [weight installer](../../papers/data/rbf-field/weights/README.md). Use `--weights-only` if you need only the models. Run `python tools/rbf-field/replay_split.py --check` for a full offline integrity check.
 
@@ -109,4 +111,4 @@ Question 9 adds the `readout` mode to both runners. It emits the native and powe
 
 Question 10 adds a trained [prefix decoder and outline generator](../../papers/data/rbf-field/DECODER.md). Single-input inference accepts a JSON array of 1,024 embedding coordinates or 64 calibrated kernel readings. Evaluation re-embeds generated strings and compares them with the matching and cyclically reassigned sources.
 
-[Q15 reciprocal live acquisition, offline decoder replay and curve checks](../../papers/data/rbf-field/reciprocal/REPORT.md) · [Answers and evidence through Q66c](../../papers/data/rbf-field/QUESTION-AUDIT.md)
+[Q15 reciprocal live acquisition, offline decoder replay and curve checks](../../papers/data/rbf-field/reciprocal/REPORT.md) · [Answers and evidence through Q66d](../../papers/data/rbf-field/QUESTION-AUDIT.md)

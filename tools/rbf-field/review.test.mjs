@@ -1,12 +1,58 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { groupTest, rbf, sqdist, summarize } from "./core.mjs";
 import { einstein } from "./graphdim.mjs";
 import { scalingWindows, spectralFollowup, graphFromRanks } from "./scaling.mjs";
 import { embedAll, readLiteral } from "./sources.mjs";
 import { greedyPaths } from "./placement.mjs";
+
+// The SSM stage map and runner must stand alone. Local numerical modules
+// can have legacy filenames. Cloudflare's optional embedder is independent.
+const tools = fileURLToPath(new URL("./", import.meta.url));
+const data = fileURLToPath(new URL("../../papers/data/rbf-field/", import.meta.url));
+const external = /\/jev\/|steady[._-]?orbit|\bsos[_-](?:api|mcp|url|client)|\b(?:mcp|sos)\.(?:call_?tool|execute|request)|\/mcp\b/i;
+function checkIsolation(path) {
+  const hit = external.exec(readFileSync(path, "utf8"));
+  if (hit) assert.fail(`${path} contains an external service dependency: ${hit[0]}`);
+}
+for (const example of [
+  ["", "api", "jev", "map", "embed"].join("/"),
+  ["", "jev", "maps"].join("/"),
+  ["", "jev", "corpus", "oracle"].join("/"),
+  "https://steady-orbit.example",
+  "mcp__steady_orbit_systems__invoke",
+  "SOS_API_URL",
+  "mcp.call_tool('map')",
+]) assert.match(example, external);
+for (const file of ["DATAFLOW.md", "MATH.md", "README.md"]) checkIsolation(join(data, file));
+for (const file of readdirSync(tools)) {
+  if (file === "review.test.mjs") continue;
+  if (/\.(?:py|[cm]?js|ts|sh|md)$/.test(file)) checkIsolation(join(tools, file));
+}
+
+// Run the Q7 image measurement with both fetch and socket connections
+// disabled, including during dynamic import. Compare all eight full records.
+const rasters = join(data, "reciprocal", "oracle");
+const scratch = mkdtempSync(join(tmpdir(), "ssm-oracle-"));
+try {
+  const output = join(scratch, "verdicts.json");
+  execFileSync(process.execPath, [
+    "--input-type=module", "--eval", `
+      import { Socket } from "node:net";
+      import { pathToFileURL } from "node:url";
+      globalThis.fetch = Socket.prototype.connect = () => { throw Error("Network disabled"); };
+      await import(pathToFileURL(process.argv[1]));
+    `, join(tools, "local-oracle.mjs"), rasters, output,
+  ]);
+  assert.deepEqual(readFileSync(output), readFileSync(join(rasters, "verdicts.json")));
+} finally {
+  rmSync(scratch, { recursive: true, force: true });
+}
 
 const emitter = fileURLToPath(new URL("./sandbox.mjs", import.meta.url));
 const emit = (B) => execFileSync(process.execPath, [emitter, "graph", String(B)], { encoding: "utf8" });

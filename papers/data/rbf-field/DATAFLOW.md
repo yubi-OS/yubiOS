@@ -108,9 +108,11 @@
 
 The unnumbered [group action study](#group-actions-across-the-dataflow) follows actor identity and voice from S0 through S15. See its [results](symmetry/REPORT.md) and [offline reader](../../../tools/rbf-field/GROUPS.md).
 
-## SSM architecture from Q48 through Q66c
+<a id="ssm-architecture-from-q48-through-q66c"></a>
 
-The offline SSM experiments use two kinds of evidence. A vector can propose a caption, while the source route can check the actual words. The two routes stay separate when scoring a bare vector. The original service routes and the earlier Q1–Q47 study map follow below.
+## SSM architecture from Q48 through Q66d
+
+The offline SSM experiments use two kinds of evidence. A vector can propose a caption, while the source route can check the actual words. The two routes stay separate when scoring a bare vector. SSM uses local functions and archived inputs throughout S0–S15. The final reviewer decision follows S15. No step requires an SOS account, API, MCP server or database. A fresh embedding run can use Cloudflare Workers AI directly. Replaying stored embeddings needs no inference service.
 
 ```mermaid
 flowchart TD
@@ -120,13 +122,13 @@ flowchart TD
   D -.->|Q48–Q51 diagnostics| E["S12 · Admission and candidate coverage"]
   B -->|single observation| E
   E --> F["S13 · Rank signed facts · Q65e default"]
-  E -.->|Q66–Q66c trials| G["Bind event count before generating the menu"]
+  E -.->|Q66–Q66d trials| G["Bind event count before generating the menu"]
   G --> F
   A -->|source available| H["S13 · Check assertion, roles and event identity"]
   H --> I["Q57–Q59 · Joint feasibility and conditional exclusion"]
   F --> J["S14 · Decode a candidate"]
   J --> K["S15 · Re-embed and decode again"]
-  K --> L["Reviewer decision"]
+  K --> L["Reviewer decision on the local evidence"]
   I --> L
 ```
 
@@ -134,7 +136,7 @@ flowchart TD
 
 ### Original field and study map
 
-Each stage below is a typed map with the paper that defines it, the repository code that implements it, and the production route that serves it (routes from [the point-map endpoint reference](../../../tools/point-map/ENDPOINTS.md) and `AGENT.md`). Live results are from [live-schema-2026-11-30.json](live-schema-2026-11-30.json) (S), [live-onto-explorer-2026-11-30.json](live-onto-explorer-2026-11-30.json) (O) and [live-schema-hierarchy-2026-11-30.json](live-schema-hierarchy-2026-11-30.json) (H). The RBF mathematics is in [RBF.md](RBF.md).
+The table identifies the local implementation and the evidence each stage produces. The recorded inputs and results come from [live-schema-2026-11-30.json](live-schema-2026-11-30.json) (S), [live-onto-explorer-2026-11-30.json](live-onto-explorer-2026-11-30.json) (O) and [live-schema-hierarchy-2026-11-30.json](live-schema-hierarchy-2026-11-30.json) (H). The RBF mathematics is in [RBF.md](RBF.md).
 
 ```mermaid
 flowchart TD
@@ -148,7 +150,7 @@ flowchart TD
   S5 --> S7[S7 Atom: identity or one eligible edit in a frozen chart]
   S3 --> S8[S8 Nulls: curveball fixed margins, label shuffle, dBc level]
   S5 --> S9[S9 Spectra: angular power, heat factor, Walsh degrees]
-  S5 --> S10[S10 Classes: focal_prefix, bit, lensed_sphere, then ontology compile]
+  S5 --> S10[S10 Classes: focal_prefix, bit, lensed_sphere, then local class membership]
   S10 --> S11[S11 Occupancy: Gibbs allocation, conserved amounts, held-out recognition]
   S8 --> S12[S12 Verdict: exclusion-only, admission]
   S9 --> S12
@@ -319,28 +321,28 @@ flowchart TD
 
 [Mathematics of recognition](MATH.md) · [Question-by-question evidence](QUESTION-AUDIT.md) · [Run the Q17 review tool](../../../tools/rbf-field/ROUTING.md)
 
-The route column identifies deployment counterparts. Research replay uses the local tools. External inference on this PR is limited to Cloudflare embeddings and Clef/Clairic itself. The Q10 hosted writer results below are historical.
+The [offline regression](../../../tools/rbf-field/review.test.mjs) disables network access during the Q7 replay and compares all eight outputs byte for byte. The [Q65e tests](../../../tools/rbf-field/test_q65e_default.py) also exercise the cached reader with network calls blocked. Q10 hosted writing results below are historical.
 
 ## The stages
 
-| Stage | Map | Defined in | Code | Route |
+| Stage | Map | Defined in | Local code under `tools/` unless shown | Result |
 |---|---|---|---|---|
-| **S0 Acquire** | source → $`(\mathrm{id}_i,\ \mathrm{text}_i)`$ plus labels $`y_i`$ kept outside the payload, with SHA-256 provenance | II (membership condition), V, PR #340 protocol | `ontology-field/prepare.py`, `multimodal-occupancy/prepare.py`, `rbf-field/sources.mjs` | — |
-| **S1 Embed** | $`\mathrm{text}\mapsto x=e/\lVert e\rVert\in S^{1023}`$, $`e`$ = BGE-M3 CLS. Legacy path: section scoring → $`c\in\{0,1\}^9`$ | I §4 (coverage), IV (map #598), V | `ontology-field/acquire.py`, `occupancy/reembed.py`, `rbf-field/run.mjs` | Direct Workers AI for Q28. [`POST /api/jev/map/embed`](../../../tools/point-map/ENDPOINTS.md#q28-and-q29-research-inputs) uses a different preprocessing contract. |
-| **S2 Frame** | references $`R`$ → $`(\mu, A_d, \theta, \texttt{frame\_id})`$; rule R0: frozen top-$`d`$ PCA, $`b_{ij}=[s_{ij}>\theta_j]`$ | IV §3 | `point-map/pointmap.js` `buildFrame` | `POST /api/jev/map` |
-| **S3 Focus** | prefix ladder $`N_d`$, gains $`\Delta D_0(d)`$, $`n^\star=\max\{n:\Delta D_0(n')\ge\tfrac12\ \forall n'\le n\}`$; refreeze at $`d=n^\star`$; $`d_{\rm focus}`$ from $`\hat r=2/V_2\le5`$; structure $`z`$ vs curveball at the same prefix | IV §4, §7; `FocalBounds.lean` | `point-map/lib/focal-point.mjs` | `POST /api/jev/map/focal` |
-| **S4 Lens** | ambient $`L_s=\sigma_p^{-1}\circ(s\,\cdot)\circ\sigma_p`$ about the reference pole, with $`s`$ the inverse RMS reference chart radius ([worked flow](#from-the-chart-to-a-class-weight)); Möbius $`\varphi_\theta\in\mathrm{PSL}(2,\mathbb C)`$ on $`S^2`$ (I §3, III Addendum) | I, III, IV §6, V §3 | `occupancy/ambient.py`, `ontology-field/measure.py` `project`, `papers/scripts/gapD_lens_power.py` | `POST /api/jev/corpus/lens` |
-| **S5 Charts** | bits → z-score → PCA-2 → stereographic lift to $`S^2`$ at power $`0.9/\max r`$ (deployed) or RMS (recommended); PCA planes and normalized PCA spheres | I §4, IV §6, PR #340 | `point-map/pointmap.js` `frameOps`, `ontology-field/measure.py` | `POST /api/jev/map` |
-| **S6 Curve** | $`z(t)=C\phi(t)`$ with $`t`$ from PC1, ridge $`C^\star`$; $`\gamma(x)=b+\sum a_{\ell m}Y_{\ell m}(\varphi_\theta(x))`$; gate PC1+PC2 ≥ 0.40 | I §2–3, II §2 | `ontology-field/measure.py` `curve`, `spectral-decomposer` | — |
-| **S7 Atom** | Minimize over identity and eligible edits in a frozen frame. Sum gains only for fixed additive objectives. See [Q48](MATH.md#q48) for the two different targets. | I §4; `CurvedCorpus.lean` §1 | `rsi-descent`, `point-map` atoms | `POST /api/jev/corpus/atom` |
-| **S8 Nulls** | curveball (margins fixed on the sampled matrix), label shuffle; $`z`$, $`L=20\log_{10}\lvert z\rvert`$ dBc, $`(1+b)/(B+1)`$ tails | II §3, III; `CurvedCorpus.lean` §8–12 | `corpus-auditor`, `corpus-sonometer`, `point-map/lib/admission.mjs` | `POST /api/jev/corpus/audit`, `POST /api/jev/map/admission` |
-| **S9 Spectra** | angular power $`P_\ell`$, heat factor $`e^{-\ell(\ell+1)t}`$ ([large-concentration approximation for vMF](RBF.md#3-pca-planes-and-pca-spheres-stage-s5)), Walsh degrees on the cube | III §5, README F9, V §4 | `spectral-defocus`, `spectral-decomposer`, `phonon-dispersion`, `occupancy/spectral.py` | `POST /api/jev/corpus/spherical/swsft` |
-| **S10 Classes** | `focal_prefix_class`, `bit_class`, `lensed_sphere_class` → D1 `map_classes` → 4-layer ontology and 3-level hierarchy | IV, ENDPOINTS (Layered Ontology Engine) | `jev-ontology.js` (SOS mirror) | `GET /api/jev/map/classes`, `POST /api/jev/map/classes/sync`, `GET /api/jev/ontology/mapped-classes`, `POST /api/jev/corpus/oracle` |
-| **S11 Occupancy** | $`p_c(q)\propto(\pi_c/n_c)\sum_{r\in R_c}e^{-E(q,r)/\tau}`$; $`\sum_cA_c=\sum_qa_q`$; held-out recognition | V §2–5; `OccupancyBounds.lean` | `occupancy`, `multimodal-occupancy` | — |
-| **S12 Verdict** | exclusion-only $`\mathcal V`$; admission requires a non-degenerate null | II §6, IV §7 | `point-map/lib/admission.mjs` | `POST /api/jev/map/admission` |
-| **S13 Readout** | Frozen reference landmarks → native/lensed pattern membership, reference-voted label, exact and profile nearest reference, source ID and digest | Question 9 | `rbf-field/readout.mjs`, `resolve.mjs` | research runner |
-| **S14 Decode** | Native or lensed embedding or ordered RBF readings → prefix or persistent memory → generated tokens | Questions 10–15 and 39 | `rbf-field/decoder.py`, `rbf-field/condition.py` | research runner |
-| **S15 Return** | Generated text → BGE-M3 → original frame and reference landmarks → pattern ID, family vote and nearest reference | Questions 12, 13, 15, 16 and 39 | `rbf-field/returned-sphere.py`, `rbf-field/reciprocal.py`, `rbf-field/condition-score.py` | Workers AI for embedding, research runner for scoring |
+| **S0 Acquire** | source → $`(\mathrm{id}_i,\ \mathrm{text}_i)`$ plus labels $`y_i`$ kept outside the payload, with SHA-256 provenance | II (membership condition), V, PR #340 protocol | `ontology-field/prepare.py`, `multimodal-occupancy/prepare.py`, `rbf-field/sources.mjs` | Text IDs and separate labels |
+| **S1 Embed** | $`\mathrm{text}\mapsto x=e/\lVert e\rVert\in S^{1023}`$, $`e`$ = BGE-M3 CLS. Legacy path: section scoring → $`c\in\{0,1\}^9`$ | I §4 (coverage), IV (map #598), V | `ontology-field/acquire.py`, `occupancy/reembed.py`, `rbf-field/run.mjs` | Normalized BGE-M3 vectors. Q28 used direct Workers AI preprocessing. |
+| **S2 Frame** | references $`R`$ → $`(\mu, A_d, \theta, \texttt{frame\_id})`$; rule R0: frozen top-$`d`$ PCA, $`b_{ij}=[s_{ij}>\theta_j]`$ | IV §3 | `rbf-field/core.mjs` referenceFrame, scores | Frozen axes and thresholds |
+| **S3 Focus** | prefix ladder $`N_d`$, gains $`\Delta D_0(d)`$, $`n^\star=\max\{n:\Delta D_0(n')\ge\tfrac12\ \forall n'\le n\}`$; refreeze at $`d=n^\star`$; $`d_{\rm focus}`$ from $`\hat r=2/V_2\le5`$; structure $`z`$ vs curveball at the same prefix | IV §4, §7; `FocalBounds.lean` | `point-map/lib/focal-point.mjs` | Prefix and focus dimension |
+| **S4 Lens** | ambient $`L_s=\sigma_p^{-1}\circ(s\,\cdot)\circ\sigma_p`$ about the reference pole, with $`s`$ the inverse RMS reference chart radius ([worked flow](#from-the-chart-to-a-class-weight)); Möbius $`\varphi_\theta\in\mathrm{PSL}(2,\mathbb C)`$ on $`S^2`$ (I §3, III Addendum) | I, III, IV §6, V §3 | `occupancy/ambient.py`, `ontology-field/measure.py` `project`, `papers/scripts/gapD_lens_power.py` | Lensed vectors |
+| **S5 Charts** | bits → z-score → PCA-2 → stereographic lift to $`S^2`$ at power $`0.9/\max r`$ (historical) or RMS (recommended); PCA planes and normalized PCA spheres | I §4, IV §6, PR #340 | `point-map/pointmap.js` `frameOps`, `ontology-field/measure.py` | Chart coordinates |
+| **S6 Curve** | $`z(t)=C\phi(t)`$ with $`t`$ from PC1, ridge $`C^\star`$; $`\gamma(x)=b+\sum a_{\ell m}Y_{\ell m}(\varphi_\theta(x))`$; gate PC1+PC2 ≥ 0.40 | I §2–3, II §2 | `ontology-field/measure.py` `curve`, `spectral-decomposer` | Fitted curve and residual |
+| **S7 Atom** | Minimize over identity and eligible edits in a frozen frame. Sum gains only for fixed additive objectives. See [Q48](MATH.md#q48) for the two different targets. | I §4; `CurvedCorpus.lean` §1 | `rbf-field/core.mjs` atoms | Best eligible edit or identity |
+| **S8 Nulls** | curveball (margins fixed on the sampled matrix), label shuffle; $`z`$, $`L=20\log_{10}\lvert z\rvert`$ dBc, $`(1+b)/(B+1)`$ tails | II §3, III; `CurvedCorpus.lean` §8–12 | `rbf-field/core.mjs` groupTest, alignmentTest and `point-map/lib/focal-point.mjs` curveball | Matched null statistics |
+| **S9 Spectra** | angular power $`P_\ell`$, heat factor $`e^{-\ell(\ell+1)t}`$ ([large-concentration approximation for vMF](RBF.md#3-pca-planes-and-pca-spheres-stage-s5)), Walsh degrees on the cube | III §5, README F9, V §4 | `spectral-defocus`, `spectral-decomposer`, `phonon-dispersion`, `occupancy/spectral.py` | Spectral diagnostics |
+| **S10 Classes** | Group references by focal prefix, bit code or lensed sphere. Keep the three memberships separate from external labels. | IV, Q7, Q9 | `rbf-field/oracle-input.py`, `rbf-field/readout.mjs` | Reference memberships and centroids |
+| **S11 Occupancy** | $`p_c(q)\propto(\pi_c/n_c)\sum_{r\in R_c}e^{-E(q,r)/\tau}`$; $`\sum_cA_c=\sum_qa_q`$; held-out recognition | V §2–5; `OccupancyBounds.lean` | `occupancy`, `multimodal-occupancy` | Class weights and conserved mass |
+| **S12 Verdict** | exclusion-only $`\mathcal V`$; admission requires a non-degenerate null | II §6, IV §7 | `point-map/lib/admission.mjs` | Admission decision on supplied data |
+| **S13 Readout** | Frozen reference landmarks → native/lensed pattern membership, reference-voted label, exact and profile nearest reference, source ID and digest | Question 9 | `rbf-field/readout.mjs`, `resolve.mjs` | Provenance and voted family |
+| **S14 Decode** | Native or lensed embedding or ordered RBF readings → prefix or persistent memory → generated tokens | Questions 10–15 and 39 | `rbf-field/decoder.py`, `rbf-field/condition.py` | Selected caption |
+| **S15 Return** | Generated text → BGE-M3 → original frame and reference landmarks → pattern ID, family vote and nearest reference | Questions 12, 13, 15, 16 and 39 | `rbf-field/returned-sphere.py`, `rbf-field/reciprocal.py`, `rbf-field/condition-score.py` | Second decision and signed differences |
 
 Geometry, thresholds, bandwidths and landmark selection use references. Reference family labels enter the pattern vote and the decoder's auxiliary topic loss. Held-out labels stay out of fitting and generation and enter scoring afterward. The inherited source label and the family predicted from regenerated text have separate fields. The Monte Carlo label nulls report their draw counts.
 
@@ -368,7 +370,7 @@ At fixed $`\gamma>0`$, the pair’s weight becomes $`k_s(x,y)=\exp(-\gamma d_s^2
 
 ### 2. Are we determining the most useful, focused dimension?
 
-**The rule selects a prefix. Its predictive usefulness requires a held-out comparison.** Paper IV's focal point $`n^\star`$ (half-bit rule) and focus dimension $`d_{\rm focus}`$ ($`V_2`$ gate) are implemented and deployed (`/api/jev/map/focal`). Paper IV records two caveats. On 1024-D maps the selected $`n^\star`$ is not separable from the curveball null. For continuous embeddings the lattice scale must be replaced by an estimated one. Live reference ladders: S 1, 2, 4, 8, 16, 27, 39 and O 1, 2, 4, 8, 16, 30, 48, both giving $`n^\star=6`$ under the point-map median convention. (PR #340 used `np.median` and reported 38 and $`n^\star=5`$ on the same bank; its own report notes the point map gives 39.)
+**The rule selects a prefix. Its predictive usefulness requires a held-out comparison.** Paper IV's focal point $`n^\star`$ (half-bit rule) and focus dimension $`d_{\rm focus}`$ ($`V_2`$ gate) are computed locally in `point-map/lib/focal-point.mjs`. Paper IV records two caveats. On 1024-D maps the selected $`n^\star`$ is not separable from the curveball null. For continuous embeddings the lattice scale must be replaced by an estimated one. Live reference ladders: S 1, 2, 4, 8, 16, 27, 39 and O 1, 2, 4, 8, 16, 30, 48, both giving $`n^\star=6`$ under the point-map median convention. (PR #340 used `np.median` and reported 38 and $`n^\star=5`$ on the same bank; its own report notes the point map gives 39.)
 
 **Added:** the RBF effective dimension $`D_\gamma(\lambda)`$ as a continuous dial beside $`n^\star`$. It runs about 2 (S) and 3 (O) dimensions below a column-shuffle null at the median bandwidth.
 
@@ -385,7 +387,7 @@ Use $`\Delta_k`$ for the additive ledger, and MMD only as a jointly recomputed c
 
 ### 4. Are we resolving the classes and patterns of the ontology of the knowledge space, pre and post lensing, at the focused dimension, through the mapping and the curve fit?
 
-**In the original mapping flow**, classes are extracted at three levels (`focal_prefix_class`, `bit_class`, `lensed_sphere_class`) and compiled into the layered ontology (`/api/jev/ontology/mapped-classes`). That compiled hierarchy is built from the map itself; the subsequent tests below compare the maps to external labels. PR #340 measured pre and post lensing at the root-family level on four charts. The original run reported the curve residual. The follow-up now routes fitted vectors through unchanged reference landmarks and focal-prefix cells. Powered family votes fell from 151/254 to 88/254 at the landmarks and from 137/254 to 51/254 at the eight-bit prefix. [Fitted-point readout](reciprocal/geometry.json)
+**In SSM**, [local class construction](../../../tools/rbf-field/oracle-input.py) groups reference vectors by focal prefix, bit code and lensed sphere. External labels are used separately for evaluation. PR #340 measured pre and post lensing at the root-family level on four charts. The original run reported the curve residual. The follow-up now routes fitted vectors through unchanged reference landmarks and focal-prefix cells. Powered family votes fell from 151/254 to 88/254 at the landmarks and from 137/254 to 51/254 at the eight-bit prefix. [Fitted-point readout](reciprocal/geometry.json)
 
 **Added:** pre and post lens × ambient, plane and sphere × five bandwidths, with the cosine and squared-distance kernels as references, tested at the root level and conditionally at each depth of the Schema.org primary-parent tree, and on Onto-Explorer's vocabulary, class/property and concept partitions. Selected results:
 
@@ -403,7 +405,7 @@ Every $`z`$ uses 999 label shuffles; adjusted $`p`$ values (max-$`z`$ over 28 ke
 
 ### 5. Are the fitted or mapped embeddings projected down to the 3-D sphere and the 2-D PCA plane?
 
-**Yes for both.** The follow-up projects each fitted extrinsic RBF value on both planes and both spheres in the same native-reference frame. [254 fitted field rows](reciprocal/curve-terms.jsonl) The deployed placement lifts bit codes through PCA-2 to $`S^2`$. PR #340 and this PR project raw and lensed embeddings to PC1–2 and PC3–4 planes and to normalized PC1–3 and PC4–6 spheres. The following historical alignment measurements describe the embedding projections. The projections keep part of the ambient kernel structure: centered alignment with the ambient RBF at the median bandwidth was 0.63 (S) and 0.53 (O) on PC1–2, and 0.64 and 0.59 on the PC1–3 sphere, falling to 0.34–0.48 at ×16.
+**Yes for both.** The follow-up projects each fitted extrinsic RBF value on both planes and both spheres in the same native-reference frame. [254 fitted field rows](reciprocal/curve-terms.jsonl) The original placement lifts bit codes through PCA-2 to $`S^2`$. PR #340 and this PR project raw and lensed embeddings to PC1–2 and PC3–4 planes and to normalized PC1–3 and PC4–6 spheres. The following historical alignment measurements describe the embedding projections. The projections keep part of the ambient kernel structure: centered alignment with the ambient RBF at the median bandwidth was 0.63 (S) and 0.53 (O) on PC1–2, and 0.64 and 0.59 on the PC1–3 sphere, falling to 0.34–0.48 at ×16.
 
 ### 6. Are we determining the resolution, and the recognition of the hierarchy of the self-ordered data, using the ontology?
 
@@ -434,7 +436,7 @@ Every $`z`$ uses 999 label shuffles; adjusted $`p`$ values (max-$`z`$ over 28 ke
 | Average-linkage tree, RBF ×4 | 0.173 | 0.164 (−0.014) | 25.5 |
 | Average-linkage tree, lensed RBF ×4 | **0.286** | **0.248** (−0.008) | 42.5 |
 
-All twelve correlations reach the permutation floor ($`p=0.005`$, 199 draws). The deployed prefix tree recognizes the hierarchy below the root as well as across roots. A kernel tree recognizes more of it, and the lensed RBF tree recognizes the most: within root families its correlation is 2.5 times the prefix tree's.
+All twelve correlations reach the permutation floor ($`p=0.005`$, 199 draws). The reference prefix tree recognizes the hierarchy below the root as well as across roots. A kernel tree recognizes more of it, and the lensed RBF tree recognizes the most: within root families its correlation is 2.5 times the prefix tree's.
 
 **Which data depth carries which ontology level.** The excess NMI of each focal prefix depth $`d`$ over a label-permutation null peaks at $`d=5`$ for depth 1 (0.215), at $`d=3`$ for depth 2 (0.134), at $`d=3`$ for depth 3 (0.052), and at $`d=3`$ for depth 4 (0.013). The leading bits carry the hierarchy, and later bits do not specialise in deeper levels. **The prefix order is not depth-aligned**: the frame's axes sort by variance, not by taxonomic depth. This is consistent with the kernel tree having higher observed correlation; it does not isolate the cause.
 
@@ -491,7 +493,7 @@ Its pipeline contains no kernel mathematics, null model or hierarchy test. Its c
   - `tools/edge-standard`: the box-counting dimension $`D`$ of traced contours, the source of the taste `fractal_band` axis.
   - `tools/spectral-standard`: the walk dimension $`d_w`$ from random walks, the spectral dimension $`d_s`$ from Laplacian eigenvalue counting, the Einstein gate $`d_s=2D/d_w`$, and a log-periodic staircase check. Its gold is the merged gasket graph, $`V=(3^{n+1}+3)/2`$.
   - `tools/lens-standard`: aberration estimation and correction on gasket and triangle renders.
-- **How they reach a map.** The production hierarchy oracle (`POST /api/jev/corpus/oracle`) composes $`D`$, $`d_w`$ and the Einstein gate. Its mapped-corpus form rasterizes the $`S^2`$ centroids of D1 `map_classes` onto a 64 × 64 stereographic grid.
+- **How they reach a map.** The [local image measurement](reciprocal/LOCAL-ORACLE.md) combines $`D`$, $`d_w`$ and the Einstein gate. The local runner rasterizes the $`S^2`$ centroids of the reference classes onto a 64 × 64 stereographic grid.
 - **What is missing.** Its own documentation calls these "hierarchy/fill detectors, not order detectors (order-blind at matched extent)". The local replay now supplies research class-centroid rasters to that measurement. Family-label evidence comes from the separate graph and placement tests.
 
 **Plan.**
@@ -505,7 +507,7 @@ Its pipeline contains no kernel mathematics, null model or hierarchy test. Its c
 **Yes.** The original tools supplied resolution counts. The packing-ladder experiment below subsequently tested their hierarchy signal. Greedy maximal packing at a chord $`\varepsilon`$ is used in four places:
 
 - **Paper IV:** $`N(\varepsilon,n)`$ and the four sizes, and the lens scan that chooses $`s^\star`$ by maximizing $`N(0.095)`$ (`point-map/lib/focal-point.mjs`).
-- **The deployed map:** `lensed_sphere_class`, from centres at chord 0.095.
+- **Reference grouping.** `lensed_sphere_class`, from centres at chord 0.095.
 - **Paper V and PR #340:** fixed-chord against chart-relative packing (`occupancy`, `ontology-field/measure.py` `centers`).
 - **The radius diagnostics.**
 
@@ -1095,7 +1097,7 @@ The original Q46 result remains a post-join observation. The fresh data support 
 4. Record local covariance growth, observed layer response, position mixing and intervened token changes separately. Compare controls on identical inputs.
 5. Pass semantic measurements to a frozen subword model, copy verified spans and return candidates to the encoder. Each correction records a retained text and score. Recheck role order with an independent receiver. Empty proposals, missing evidence and root fallback remain observable outcomes.
 
-The new programs operate offline except explicit bank generation. Existing production routes and historical benchmark definitions stay fixed.
+The new programs operate offline except explicit bank generation. Historical benchmark definitions stay fixed.
 
 ## Semantic reconstruction revision
 
