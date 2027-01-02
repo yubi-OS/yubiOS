@@ -1,0 +1,3032 @@
+{
+  "archive_sha256": "d16a2bc7b794953142b56fcd9aaaf44325f11f50b0be6919f374b8dc35239042",
+  "changed_indices": [
+    {
+      "after": 1,
+      "before": 5,
+      "id": "qe-agenda-14-2-0-0-neutral",
+      "mode": "wide"
+    },
+    {
+      "after": 1,
+      "before": 5,
+      "id": "qe-agenda-14-2-0-0-neutral",
+      "mode": "policy"
+    }
+  ],
+  "delivery": {
+    "agenda": {
+      "guard_nine": {
+        "absent": 84,
+        "accidental": 0,
+        "corrupted": 0,
+        "faithful": 394,
+        "first_slots": 4608,
+        "loyal": 512,
+        "missed": 34,
+        "missing_return": 0,
+        "offered": 428,
+        "outside": 0,
+        "passive": 390,
+        "passive_slots": 1536,
+        "receiver": 394,
+        "return_slots": 14848,
+        "rows": 512,
+        "selected": 394,
+        "unrouted": 0
+      },
+      "guard_policy": {
+        "absent": 0,
+        "accidental": 0,
+        "corrupted": 0,
+        "faithful": 461,
+        "first_slots": 14848,
+        "loyal": 512,
+        "missed": 51,
+        "missing_return": 0,
+        "offered": 512,
+        "outside": 0,
+        "passive": 457,
+        "passive_slots": 1536,
+        "receiver": 461,
+        "return_slots": 14848,
+        "rows": 512,
+        "selected": 461,
+        "unrouted": 0
+      },
+      "guard_wide": {
+        "absent": 0,
+        "accidental": 0,
+        "corrupted": 0,
+        "faithful": 461,
+        "first_slots": 14848,
+        "loyal": 512,
+        "missed": 51,
+        "missing_return": 0,
+        "offered": 512,
+        "outside": 0,
+        "passive": 457,
+        "passive_slots": 1536,
+        "receiver": 461,
+        "return_slots": 14848,
+        "rows": 512,
+        "selected": 461,
+        "unrouted": 0
+      },
+      "nine": {
+        "absent": 84,
+        "accidental": 0,
+        "corrupted": 0,
+        "faithful": 394,
+        "first_slots": 4608,
+        "loyal": 512,
+        "missed": 34,
+        "missing_return": 0,
+        "offered": 428,
+        "outside": 0,
+        "passive": 390,
+        "passive_slots": 1536,
+        "receiver": 394,
+        "return_slots": 14848,
+        "rows": 512,
+        "selected": 394,
+        "unrouted": 0
+      },
+      "q56": {
+        "absent": 0,
+        "accidental": 0,
+        "corrupted": 0,
+        "faithful": 208,
+        "first_slots": 14848,
+        "loyal": 512,
+        "missed": 304,
+        "missing_return": 0,
+        "offered": 512,
+        "outside": 0,
+        "passive": 205,
+        "passive_slots": 1536,
+        "receiver": 208,
+        "return_slots": 14848,
+        "rows": 512,
+        "selected": 208,
+        "unrouted": 0
+      },
+      "q65e": {
+        "absent": 0,
+        "accidental": 0,
+        "corrupted": 0,
+        "faithful": 462,
+        "first_slots": 14848,
+        "loyal": 512,
+        "missed": 50,
+        "missing_return": 0,
+        "offered": 512,
+        "outside": 0,
+        "passive": 458,
+        "passive_slots": 1536,
+        "receiver": 462,
+        "return_slots": 14848,
+        "rows": 512,
+        "selected": 462,
+        "unrouted": 0
+      },
+      "stock": {
+        "absent": 84,
+        "accidental": 0,
+        "corrupted": 0,
+        "faithful": 231,
+        "first_slots": 4608,
+        "loyal": 512,
+        "missed": 197,
+        "missing_return": 0,
+        "offered": 428,
+        "outside": 0,
+        "passive": 228,
+        "passive_slots": 1536,
+        "receiver": 231,
+        "return_slots": 14848,
+        "rows": 512,
+        "selected": 231,
+        "unrouted": 0
+      }
+    },
+    "clean": {
+      "guard_nine": {
+        "absent": 8,
+        "accidental": 0,
+        "corrupted": 0,
+        "faithful": 490,
+        "first_slots": 4608,
+        "loyal": 512,
+        "missed": 14,
+        "missing_return": 0,
+        "offered": 504,
+        "outside": 0,
+        "passive": 488,
+        "passive_slots": 1536,
+        "receiver": 490,
+        "return_slots": 14848,
+        "rows": 512,
+        "selected": 490,
+        "unrouted": 0
+      },
+      "guard_policy": {
+        "absent": 0,
+        "accidental": 0,
+        "corrupted": 0,
+        "faithful": 497,
+        "first_slots": 5348,
+        "loyal": 512,
+        "missed": 15,
+        "missing_return": 0,
+        "offered": 512,
+        "outside": 0,
+        "passive": 495,
+        "passive_slots": 1536,
+        "receiver": 497,
+        "return_slots": 14848,
+        "rows": 512,
+        "selected": 497,
+        "unrouted": 0
+      },
+      "guard_wide": {
+        "absent": 0,
+        "accidental": 0,
+        "corrupted": 0,
+        "faithful": 497,
+        "first_slots": 14848,
+        "loyal": 512,
+        "missed": 15,
+        "missing_return": 0,
+        "offered": 512,
+        "outside": 0,
+        "passive": 495,
+        "passive_slots": 1536,
+        "receiver": 497,
+        "return_slots": 14848,
+        "rows": 512,
+        "selected": 497,
+        "unrouted": 0
+      },
+      "nine": {
+        "absent": 8,
+        "accidental": 0,
+        "corrupted": 0,
+        "faithful": 490,
+        "first_slots": 4608,
+        "loyal": 512,
+        "missed": 14,
+        "missing_return": 0,
+        "offered": 504,
+        "outside": 0,
+        "passive": 488,
+        "passive_slots": 1536,
+        "receiver": 490,
+        "return_slots": 14848,
+        "rows": 512,
+        "selected": 490,
+        "unrouted": 0
+      },
+      "q56": {
+        "absent": 0,
+        "accidental": 0,
+        "corrupted": 0,
+        "faithful": 446,
+        "first_slots": 14848,
+        "loyal": 512,
+        "missed": 66,
+        "missing_return": 0,
+        "offered": 512,
+        "outside": 0,
+        "passive": 444,
+        "passive_slots": 1536,
+        "receiver": 446,
+        "return_slots": 14848,
+        "rows": 512,
+        "selected": 446,
+        "unrouted": 0
+      },
+      "q65e": {
+        "absent": 0,
+        "accidental": 0,
+        "corrupted": 0,
+        "faithful": 497,
+        "first_slots": 14848,
+        "loyal": 512,
+        "missed": 15,
+        "missing_return": 0,
+        "offered": 512,
+        "outside": 0,
+        "passive": 495,
+        "passive_slots": 1536,
+        "receiver": 497,
+        "return_slots": 14848,
+        "rows": 512,
+        "selected": 497,
+        "unrouted": 0
+      },
+      "stock": {
+        "absent": 8,
+        "accidental": 0,
+        "corrupted": 0,
+        "faithful": 462,
+        "first_slots": 4608,
+        "loyal": 512,
+        "missed": 42,
+        "missing_return": 0,
+        "offered": 504,
+        "outside": 0,
+        "passive": 460,
+        "passive_slots": 1536,
+        "receiver": 462,
+        "return_slots": 14848,
+        "rows": 512,
+        "selected": 462,
+        "unrouted": 0
+      }
+    },
+    "request": {
+      "guard_nine": {
+        "absent": 154,
+        "accidental": 0,
+        "corrupted": 0,
+        "faithful": 328,
+        "first_slots": 4563,
+        "loyal": 507,
+        "missed": 25,
+        "missing_return": 0,
+        "offered": 353,
+        "outside": 0,
+        "passive": 328,
+        "passive_slots": 1521,
+        "receiver": 328,
+        "return_slots": 14703,
+        "rows": 512,
+        "selected": 328,
+        "unrouted": 5
+      },
+      "guard_policy": {
+        "absent": 0,
+        "accidental": 0,
+        "corrupted": 0,
+        "faithful": 416,
+        "first_slots": 14703,
+        "loyal": 507,
+        "missed": 91,
+        "missing_return": 0,
+        "offered": 507,
+        "outside": 0,
+        "passive": 416,
+        "passive_slots": 1521,
+        "receiver": 416,
+        "return_slots": 14703,
+        "rows": 512,
+        "selected": 416,
+        "unrouted": 5
+      },
+      "guard_wide": {
+        "absent": 0,
+        "accidental": 0,
+        "corrupted": 0,
+        "faithful": 416,
+        "first_slots": 14703,
+        "loyal": 507,
+        "missed": 91,
+        "missing_return": 0,
+        "offered": 507,
+        "outside": 0,
+        "passive": 416,
+        "passive_slots": 1521,
+        "receiver": 416,
+        "return_slots": 14703,
+        "rows": 512,
+        "selected": 416,
+        "unrouted": 5
+      },
+      "nine": {
+        "absent": 154,
+        "accidental": 0,
+        "corrupted": 0,
+        "faithful": 328,
+        "first_slots": 4563,
+        "loyal": 507,
+        "missed": 25,
+        "missing_return": 0,
+        "offered": 353,
+        "outside": 0,
+        "passive": 328,
+        "passive_slots": 1521,
+        "receiver": 328,
+        "return_slots": 14703,
+        "rows": 512,
+        "selected": 328,
+        "unrouted": 5
+      },
+      "q56": {
+        "absent": 0,
+        "accidental": 0,
+        "corrupted": 0,
+        "faithful": 135,
+        "first_slots": 14703,
+        "loyal": 507,
+        "missed": 372,
+        "missing_return": 0,
+        "offered": 507,
+        "outside": 0,
+        "passive": 135,
+        "passive_slots": 1521,
+        "receiver": 135,
+        "return_slots": 14703,
+        "rows": 512,
+        "selected": 135,
+        "unrouted": 5
+      },
+      "q65e": {
+        "absent": 0,
+        "accidental": 0,
+        "corrupted": 0,
+        "faithful": 416,
+        "first_slots": 14703,
+        "loyal": 507,
+        "missed": 91,
+        "missing_return": 0,
+        "offered": 507,
+        "outside": 0,
+        "passive": 416,
+        "passive_slots": 1521,
+        "receiver": 416,
+        "return_slots": 14703,
+        "rows": 512,
+        "selected": 416,
+        "unrouted": 5
+      },
+      "stock": {
+        "absent": 154,
+        "accidental": 0,
+        "corrupted": 0,
+        "faithful": 164,
+        "first_slots": 4563,
+        "loyal": 507,
+        "missed": 189,
+        "missing_return": 0,
+        "offered": 353,
+        "outside": 0,
+        "passive": 164,
+        "passive_slots": 1521,
+        "receiver": 164,
+        "return_slots": 14703,
+        "rows": 512,
+        "selected": 164,
+        "unrouted": 5
+      }
+    },
+    "single": {
+      "guard_nine": {
+        "absent": 12,
+        "accidental": 0,
+        "corrupted": 0,
+        "faithful": 74,
+        "first_slots": 864,
+        "loyal": 96,
+        "missed": 10,
+        "missing_return": 0,
+        "offered": 84,
+        "outside": 0,
+        "passive": 73,
+        "passive_slots": 288,
+        "receiver": 74,
+        "return_slots": 2784,
+        "rows": 96,
+        "selected": 74,
+        "unrouted": 0
+      },
+      "guard_policy": {
+        "absent": 3,
+        "accidental": 0,
+        "corrupted": 0,
+        "faithful": 76,
+        "first_slots": 1804,
+        "loyal": 96,
+        "missed": 17,
+        "missing_return": 0,
+        "offered": 93,
+        "outside": 0,
+        "passive": 75,
+        "passive_slots": 288,
+        "receiver": 76,
+        "return_slots": 2784,
+        "rows": 96,
+        "selected": 76,
+        "unrouted": 0
+      },
+      "guard_wide": {
+        "absent": 0,
+        "accidental": 0,
+        "corrupted": 0,
+        "faithful": 76,
+        "first_slots": 2784,
+        "loyal": 96,
+        "missed": 20,
+        "missing_return": 0,
+        "offered": 96,
+        "outside": 0,
+        "passive": 75,
+        "passive_slots": 288,
+        "receiver": 76,
+        "return_slots": 2784,
+        "rows": 96,
+        "selected": 76,
+        "unrouted": 0
+      },
+      "nine": {
+        "absent": 12,
+        "accidental": 0,
+        "corrupted": 0,
+        "faithful": 74,
+        "first_slots": 864,
+        "loyal": 96,
+        "missed": 10,
+        "missing_return": 0,
+        "offered": 84,
+        "outside": 0,
+        "passive": 73,
+        "passive_slots": 288,
+        "receiver": 74,
+        "return_slots": 2784,
+        "rows": 96,
+        "selected": 74,
+        "unrouted": 0
+      },
+      "q56": {
+        "absent": 0,
+        "accidental": 0,
+        "corrupted": 0,
+        "faithful": 69,
+        "first_slots": 2784,
+        "loyal": 96,
+        "missed": 27,
+        "missing_return": 0,
+        "offered": 96,
+        "outside": 0,
+        "passive": 68,
+        "passive_slots": 288,
+        "receiver": 69,
+        "return_slots": 2784,
+        "rows": 96,
+        "selected": 69,
+        "unrouted": 0
+      },
+      "q65e": {
+        "absent": 0,
+        "accidental": 0,
+        "corrupted": 0,
+        "faithful": 76,
+        "first_slots": 2784,
+        "loyal": 96,
+        "missed": 20,
+        "missing_return": 0,
+        "offered": 96,
+        "outside": 0,
+        "passive": 75,
+        "passive_slots": 288,
+        "receiver": 76,
+        "return_slots": 2784,
+        "rows": 96,
+        "selected": 76,
+        "unrouted": 0
+      },
+      "stock": {
+        "absent": 12,
+        "accidental": 0,
+        "corrupted": 0,
+        "faithful": 69,
+        "first_slots": 864,
+        "loyal": 96,
+        "missed": 15,
+        "missing_return": 0,
+        "offered": 84,
+        "outside": 0,
+        "passive": 68,
+        "passive_slots": 288,
+        "receiver": 69,
+        "return_slots": 2784,
+        "rows": 96,
+        "selected": 69,
+        "unrouted": 0
+      }
+    }
+  },
+  "passes": 16,
+  "picks_sha256": "b41dc2472df1f9854691ade561351790a5d7ad6bf098dc6287ea1301536be951",
+  "returns_sha256": "750368b131bc705e86a9c51e070b69473e1c6e1e50477c3cf2934659e9ce0978",
+  "tables": {
+    "agenda": {
+      "direction": {
+        "preservation": {
+          "nine_stock": {
+            "after": 481,
+            "before": 419,
+            "exact_counts": [
+              36,
+              89
+            ],
+            "exact_passes": true,
+            "gain": 62,
+            "interval": [
+              0.0703125,
+              0.171875
+            ],
+            "losses": 4,
+            "n": 512,
+            "pass_gain": true,
+            "passes": true,
+            "registry_counts": [
+              [
+                21,
+                28,
+                32
+              ],
+              [
+                31,
+                30,
+                32
+              ],
+              [
+                28,
+                32,
+                32
+              ],
+              [
+                28,
+                32,
+                32
+              ],
+              [
+                26,
+                32,
+                32
+              ],
+              [
+                24,
+                32,
+                32
+              ],
+              [
+                28,
+                32,
+                32
+              ],
+              [
+                32,
+                32,
+                32
+              ],
+              [
+                22,
+                24,
+                32
+              ],
+              [
+                28,
+                32,
+                32
+              ],
+              [
+                27,
+                28,
+                32
+              ],
+              [
+                26,
+                28,
+                32
+              ],
+              [
+                20,
+                29,
+                32
+              ],
+              [
+                32,
+                30,
+                32
+              ],
+              [
+                20,
+                30,
+                32
+              ],
+              [
+                26,
+                30,
+                32
+              ]
+            ],
+            "repairs": 66,
+            "two_sided": 0.00079345703125
+          },
+          "q56": {
+            "after": 482,
+            "before": 422,
+            "exact_counts": [
+              37,
+              84
+            ],
+            "exact_passes": true,
+            "gain": 60,
+            "interval": [
+              0.072265625,
+              0.1640625
+            ],
+            "losses": 3,
+            "n": 512,
+            "pass_gain": true,
+            "passes": true,
+            "registry_counts": [
+              [
+                22,
+                28,
+                32
+              ],
+              [
+                30,
+                31,
+                32
+              ],
+              [
+                28,
+                32,
+                32
+              ],
+              [
+                29,
+                32,
+                32
+              ],
+              [
+                26,
+                32,
+                32
+              ],
+              [
+                26,
+                32,
+                32
+              ],
+              [
+                28,
+                32,
+                32
+              ],
+              [
+                32,
+                32,
+                32
+              ],
+              [
+                22,
+                24,
+                32
+              ],
+              [
+                28,
+                32,
+                32
+              ],
+              [
+                28,
+                28,
+                32
+              ],
+              [
+                26,
+                28,
+                32
+              ],
+              [
+                20,
+                29,
+                32
+              ],
+              [
+                31,
+                30,
+                32
+              ],
+              [
+                20,
+                30,
+                32
+              ],
+              [
+                26,
+                30,
+                32
+              ]
+            ],
+            "repairs": 63,
+            "two_sided": 0.0003662109375
+          },
+          "refit": {
+            "after": 482,
+            "before": 405,
+            "exact_counts": [
+              49,
+              106
+            ],
+            "exact_passes": true,
+            "gain": 77,
+            "interval": [
+              0.095703125,
+              0.20703125
+            ],
+            "losses": 6,
+            "n": 512,
+            "pass_gain": true,
+            "passes": true,
+            "registry_counts": [
+              [
+                22,
+                28,
+                32
+              ],
+              [
+                28,
+                31,
+                32
+              ],
+              [
+                19,
+                32,
+                32
+              ],
+              [
+                32,
+                32,
+                32
+              ],
+              [
+                23,
+                32,
+                32
+              ],
+              [
+                25,
+                32,
+                32
+              ],
+              [
+                24,
+                32,
+                32
+              ],
+              [
+                32,
+                32,
+                32
+              ],
+              [
+                24,
+                24,
+                32
+              ],
+              [
+                25,
+                32,
+                32
+              ],
+              [
+                28,
+                28,
+                32
+              ],
+              [
+                21,
+                28,
+                32
+              ],
+              [
+                24,
+                29,
+                32
+              ],
+              [
+                27,
+                30,
+                32
+              ],
+              [
+                24,
+                30,
+                32
+              ],
+              [
+                27,
+                30,
+                32
+              ]
+            ],
+            "repairs": 83,
+            "two_sided": 0.00048828125
+          },
+          "stock": {
+            "after": 482,
+            "before": 419,
+            "exact_counts": [
+              37,
+              89
+            ],
+            "exact_passes": true,
+            "gain": 63,
+            "interval": [
+              0.07421875,
+              0.173828125
+            ],
+            "losses": 3,
+            "n": 512,
+            "pass_gain": true,
+            "passes": true,
+            "registry_counts": [
+              [
+                21,
+                28,
+                32
+              ],
+              [
+                31,
+                31,
+                32
+              ],
+              [
+                28,
+                32,
+                32
+              ],
+              [
+                28,
+                32,
+                32
+              ],
+              [
+                26,
+                32,
+                32
+              ],
+              [
+                24,
+                32,
+                32
+              ],
+              [
+                28,
+                32,
+                32
+              ],
+              [
+                32,
+                32,
+                32
+              ],
+              [
+                22,
+                24,
+                32
+              ],
+              [
+                28,
+                32,
+                32
+              ],
+              [
+                27,
+                28,
+                32
+              ],
+              [
+                26,
+                28,
+                32
+              ],
+              [
+                20,
+                29,
+                32
+              ],
+              [
+                32,
+                30,
+                32
+              ],
+              [
+                20,
+                30,
+                32
+              ],
+              [
+                26,
+                30,
+                32
+              ]
+            ],
+            "repairs": 66,
+            "two_sided": 0.0006103515625
+          }
+        },
+        "selective_vs_default": {
+          "after": 482,
+          "before": 483,
+          "exact_counts": [
+            -3,
+            0
+          ],
+          "exact_passes": true,
+          "gain": -1,
+          "interval": [
+            -0.005859375,
+            0.0
+          ],
+          "losses": 1,
+          "n": 512,
+          "pass_gain": false,
+          "passes": true,
+          "registry_counts": [
+            [
+              28,
+              28,
+              32
+            ],
+            [
+              31,
+              31,
+              32
+            ],
+            [
+              32,
+              32,
+              32
+            ],
+            [
+              32,
+              32,
+              32
+            ],
+            [
+              32,
+              32,
+              32
+            ],
+            [
+              32,
+              32,
+              32
+            ],
+            [
+              32,
+              32,
+              32
+            ],
+            [
+              32,
+              32,
+              32
+            ],
+            [
+              24,
+              24,
+              32
+            ],
+            [
+              32,
+              32,
+              32
+            ],
+            [
+              28,
+              28,
+              32
+            ],
+            [
+              28,
+              28,
+              32
+            ],
+            [
+              29,
+              29,
+              32
+            ],
+            [
+              30,
+              30,
+              32
+            ],
+            [
+              31,
+              30,
+              32
+            ],
+            [
+              30,
+              30,
+              32
+            ]
+          ],
+          "repairs": 0,
+          "two_sided": 1.0
+        },
+        "wide_vs_default": {
+          "after": 482,
+          "before": 483,
+          "exact_counts": [
+            -3,
+            0
+          ],
+          "exact_passes": true,
+          "gain": -1,
+          "interval": [
+            -0.005859375,
+            0.0
+          ],
+          "losses": 1,
+          "n": 512,
+          "pass_gain": false,
+          "passes": true,
+          "registry_counts": [
+            [
+              28,
+              28,
+              32
+            ],
+            [
+              31,
+              31,
+              32
+            ],
+            [
+              32,
+              32,
+              32
+            ],
+            [
+              32,
+              32,
+              32
+            ],
+            [
+              32,
+              32,
+              32
+            ],
+            [
+              32,
+              32,
+              32
+            ],
+            [
+              32,
+              32,
+              32
+            ],
+            [
+              32,
+              32,
+              32
+            ],
+            [
+              24,
+              24,
+              32
+            ],
+            [
+              32,
+              32,
+              32
+            ],
+            [
+              28,
+              28,
+              32
+            ],
+            [
+              28,
+              28,
+              32
+            ],
+            [
+              29,
+              29,
+              32
+            ],
+            [
+              30,
+              30,
+              32
+            ],
+            [
+              31,
+              30,
+              32
+            ],
+            [
+              30,
+              30,
+              32
+            ]
+          ],
+          "repairs": 0,
+          "two_sided": 1.0
+        }
+      },
+      "exact": {
+        "preservation": {
+          "nine_stock": {
+            "after": 242,
+            "before": 230,
+            "exact_counts": [
+              6,
+              19
+            ],
+            "exact_passes": true,
+            "gain": 12,
+            "interval": [
+              0.0234375,
+              0.07421875
+            ],
+            "losses": 0,
+            "n": 256,
+            "pass_gain": true,
+            "passes": true,
+            "registry_counts": [
+              [
+                16,
+                16,
+                16
+              ],
+              [
+                14,
+                16,
+                16
+              ],
+              [
+                16,
+                16,
+                16
+              ],
+              [
+                14,
+                16,
+                16
+              ],
+              [
+                16,
+                16,
+                16
+              ],
+              [
+                14,
+                16,
+                16
+              ],
+              [
+                12,
+                14,
+                16
+              ],
+              [
+                15,
+                16,
+                16
+              ],
+              [
+                13,
+                14,
+                16
+              ],
+              [
+                14,
+                15,
+                16
+              ],
+              [
+                13,
+                14,
+                16
+              ],
+              [
+                14,
+                14,
+                16
+              ],
+              [
+                15,
+                15,
+                16
+              ],
+              [
+                16,
+                16,
+                16
+              ],
+              [
+                14,
+                14,
+                16
+              ],
+              [
+                14,
+                14,
+                16
+              ]
+            ],
+            "repairs": 12,
+            "two_sided": 0.0078125
+          },
+          "q56": {
+            "after": 247,
+            "before": 228,
+            "exact_counts": [
+              9,
+              31
+            ],
+            "exact_passes": true,
+            "gain": 19,
+            "interval": [
+              0.03515625,
+              0.12109375
+            ],
+            "losses": 0,
+            "n": 256,
+            "pass_gain": true,
+            "passes": true,
+            "registry_counts": [
+              [
+                16,
+                16,
+                16
+              ],
+              [
+                13,
+                16,
+                16
+              ],
+              [
+                16,
+                16,
+                16
+              ],
+              [
+                13,
+                16,
+                16
+              ],
+              [
+                16,
+                16,
+                16
+              ],
+              [
+                14,
+                16,
+                16
+              ],
+              [
+                11,
+                16,
+                16
+              ],
+              [
+                15,
+                16,
+                16
+              ],
+              [
+                14,
+                16,
+                16
+              ],
+              [
+                14,
+                15,
+                16
+              ],
+              [
+                13,
+                14,
+                16
+              ],
+              [
+                14,
+                14,
+                16
+              ],
+              [
+                15,
+                16,
+                16
+              ],
+              [
+                16,
+                16,
+                16
+              ],
+              [
+                14,
+                14,
+                16
+              ],
+              [
+                14,
+                14,
+                16
+              ]
+            ],
+            "repairs": 19,
+            "two_sided": 0.00390625
+          },
+          "refit": {
+            "after": 247,
+            "before": 231,
+            "exact_counts": [
+              5,
+              29
+            ],
+            "exact_passes": true,
+            "gain": 16,
+            "interval": [
+              0.01953125,
+              0.11328125
+            ],
+            "losses": 2,
+            "n": 256,
+            "pass_gain": true,
+            "passes": true,
+            "registry_counts": [
+              [
+                16,
+                16,
+                16
+              ],
+              [
+                13,
+                16,
+                16
+              ],
+              [
+                16,
+                16,
+                16
+              ],
+              [
+                13,
+                16,
+                16
+              ],
+              [
+                16,
+                16,
+                16
+              ],
+              [
+                14,
+                16,
+                16
+              ],
+              [
+                11,
+                16,
+                16
+              ],
+              [
+                16,
+                16,
+                16
+              ],
+              [
+                15,
+                16,
+                16
+              ],
+              [
+                15,
+                15,
+                16
+              ],
+              [
+                13,
+                14,
+                16
+              ],
+              [
+                14,
+                14,
+                16
+              ],
+              [
+                15,
+                16,
+                16
+              ],
+              [
+                15,
+                16,
+                16
+              ],
+              [
+                15,
+                14,
+                16
+              ],
+              [
+                14,
+                14,
+                16
+              ]
+            ],
+            "repairs": 18,
+            "two_sided": 0.0234375
+          },
+          "stock": {
+            "after": 247,
+            "before": 230,
+            "exact_counts": [
+              8,
+              27
+            ],
+            "exact_passes": true,
+            "gain": 17,
+            "interval": [
+              0.03125,
+              0.10546875
+            ],
+            "losses": 0,
+            "n": 256,
+            "pass_gain": true,
+            "passes": true,
+            "registry_counts": [
+              [
+                16,
+                16,
+                16
+              ],
+              [
+                14,
+                16,
+                16
+              ],
+              [
+                16,
+                16,
+                16
+              ],
+              [
+                14,
+                16,
+                16
+              ],
+              [
+                16,
+                16,
+                16
+              ],
+              [
+                14,
+                16,
+                16
+              ],
+              [
+                12,
+                16,
+                16
+              ],
+              [
+                15,
+                16,
+                16
+              ],
+              [
+                13,
+                16,
+                16
+              ],
+              [
+                14,
+                15,
+                16
+              ],
+              [
+                13,
+                14,
+                16
+              ],
+              [
+                14,
+                14,
+                16
+              ],
+              [
+                15,
+                16,
+                16
+              ],
+              [
+                16,
+                16,
+                16
+              ],
+              [
+                14,
+                14,
+                16
+              ],
+              [
+                14,
+                14,
+                16
+              ]
+            ],
+            "repairs": 17,
+            "two_sided": 0.00390625
+          }
+        },
+        "selective_vs_default": {
+          "after": 247,
+          "before": 247,
+          "exact_counts": [
+            0,
+            0
+          ],
+          "exact_passes": true,
+          "gain": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "n": 256,
+          "pass_gain": false,
+          "passes": true,
+          "registry_counts": [
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              15,
+              15,
+              16
+            ],
+            [
+              14,
+              14,
+              16
+            ],
+            [
+              14,
+              14,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              14,
+              14,
+              16
+            ],
+            [
+              14,
+              14,
+              16
+            ]
+          ],
+          "repairs": 0,
+          "two_sided": 1.0
+        },
+        "wide_vs_default": {
+          "after": 247,
+          "before": 247,
+          "exact_counts": [
+            0,
+            0
+          ],
+          "exact_passes": true,
+          "gain": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "n": 256,
+          "pass_gain": false,
+          "passes": true,
+          "registry_counts": [
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              15,
+              15,
+              16
+            ],
+            [
+              14,
+              14,
+              16
+            ],
+            [
+              14,
+              14,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              14,
+              14,
+              16
+            ],
+            [
+              14,
+              14,
+              16
+            ]
+          ],
+          "repairs": 0,
+          "two_sided": 1.0
+        }
+      }
+    },
+    "request": {
+      "direction": {
+        "preservation": {
+          "nine_stock": {
+            "after": 470,
+            "before": 405,
+            "exact_counts": [
+              40,
+              88
+            ],
+            "exact_passes": true,
+            "gain": 65,
+            "interval": [
+              0.078125,
+              0.173828125
+            ],
+            "losses": 8,
+            "n": 512,
+            "pass_gain": true,
+            "passes": true,
+            "registry_counts": [
+              [
+                28,
+                31,
+                32
+              ],
+              [
+                24,
+                32,
+                32
+              ],
+              [
+                30,
+                32,
+                32
+              ],
+              [
+                20,
+                27,
+                32
+              ],
+              [
+                29,
+                32,
+                32
+              ],
+              [
+                27,
+                29,
+                32
+              ],
+              [
+                27,
+                29,
+                32
+              ],
+              [
+                26,
+                32,
+                32
+              ],
+              [
+                20,
+                28,
+                32
+              ],
+              [
+                24,
+                32,
+                32
+              ],
+              [
+                27,
+                29,
+                32
+              ],
+              [
+                25,
+                32,
+                32
+              ],
+              [
+                23,
+                26,
+                32
+              ],
+              [
+                21,
+                22,
+                32
+              ],
+              [
+                24,
+                30,
+                32
+              ],
+              [
+                30,
+                27,
+                32
+              ]
+            ],
+            "repairs": 73,
+            "two_sided": 0.00042724609375
+          },
+          "q56": {
+            "after": 468,
+            "before": 406,
+            "exact_counts": [
+              37,
+              86
+            ],
+            "exact_passes": true,
+            "gain": 62,
+            "interval": [
+              0.072265625,
+              0.16796875
+            ],
+            "losses": 8,
+            "n": 512,
+            "pass_gain": true,
+            "passes": true,
+            "registry_counts": [
+              [
+                29,
+                31,
+                32
+              ],
+              [
+                24,
+                32,
+                32
+              ],
+              [
+                30,
+                32,
+                32
+              ],
+              [
+                20,
+                27,
+                32
+              ],
+              [
+                29,
+                32,
+                32
+              ],
+              [
+                27,
+                28,
+                32
+              ],
+              [
+                27,
+                29,
+                32
+              ],
+              [
+                27,
+                32,
+                32
+              ],
+              [
+                20,
+                28,
+                32
+              ],
+              [
+                24,
+                32,
+                32
+              ],
+              [
+                25,
+                28,
+                32
+              ],
+              [
+                25,
+                32,
+                32
+              ],
+              [
+                23,
+                26,
+                32
+              ],
+              [
+                22,
+                22,
+                32
+              ],
+              [
+                24,
+                30,
+                32
+              ],
+              [
+                30,
+                27,
+                32
+              ]
+            ],
+            "repairs": 70,
+            "two_sided": 0.000732421875
+          },
+          "refit": {
+            "after": 468,
+            "before": 398,
+            "exact_counts": [
+              40,
+              100
+            ],
+            "exact_passes": true,
+            "gain": 70,
+            "interval": [
+              0.078125,
+              0.1953125
+            ],
+            "losses": 11,
+            "n": 512,
+            "pass_gain": true,
+            "passes": true,
+            "registry_counts": [
+              [
+                25,
+                31,
+                32
+              ],
+              [
+                22,
+                32,
+                32
+              ],
+              [
+                30,
+                32,
+                32
+              ],
+              [
+                16,
+                27,
+                32
+              ],
+              [
+                28,
+                32,
+                32
+              ],
+              [
+                25,
+                28,
+                32
+              ],
+              [
+                28,
+                29,
+                32
+              ],
+              [
+                25,
+                32,
+                32
+              ],
+              [
+                26,
+                28,
+                32
+              ],
+              [
+                24,
+                32,
+                32
+              ],
+              [
+                25,
+                28,
+                32
+              ],
+              [
+                23,
+                32,
+                32
+              ],
+              [
+                21,
+                26,
+                32
+              ],
+              [
+                26,
+                22,
+                32
+              ],
+              [
+                27,
+                30,
+                32
+              ],
+              [
+                27,
+                27,
+                32
+              ]
+            ],
+            "repairs": 81,
+            "two_sided": 0.00091552734375
+          },
+          "stock": {
+            "after": 468,
+            "before": 405,
+            "exact_counts": [
+              38,
+              87
+            ],
+            "exact_passes": true,
+            "gain": 63,
+            "interval": [
+              0.07421875,
+              0.169921875
+            ],
+            "losses": 9,
+            "n": 512,
+            "pass_gain": true,
+            "passes": true,
+            "registry_counts": [
+              [
+                28,
+                31,
+                32
+              ],
+              [
+                24,
+                32,
+                32
+              ],
+              [
+                30,
+                32,
+                32
+              ],
+              [
+                20,
+                27,
+                32
+              ],
+              [
+                29,
+                32,
+                32
+              ],
+              [
+                27,
+                28,
+                32
+              ],
+              [
+                27,
+                29,
+                32
+              ],
+              [
+                26,
+                32,
+                32
+              ],
+              [
+                20,
+                28,
+                32
+              ],
+              [
+                24,
+                32,
+                32
+              ],
+              [
+                27,
+                28,
+                32
+              ],
+              [
+                25,
+                32,
+                32
+              ],
+              [
+                23,
+                26,
+                32
+              ],
+              [
+                21,
+                22,
+                32
+              ],
+              [
+                24,
+                30,
+                32
+              ],
+              [
+                30,
+                27,
+                32
+              ]
+            ],
+            "repairs": 72,
+            "two_sided": 0.0006103515625
+          }
+        },
+        "selective_vs_default": {
+          "after": 468,
+          "before": 468,
+          "exact_counts": [
+            0,
+            0
+          ],
+          "exact_passes": true,
+          "gain": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "n": 512,
+          "pass_gain": false,
+          "passes": true,
+          "registry_counts": [
+            [
+              31,
+              31,
+              32
+            ],
+            [
+              32,
+              32,
+              32
+            ],
+            [
+              32,
+              32,
+              32
+            ],
+            [
+              27,
+              27,
+              32
+            ],
+            [
+              32,
+              32,
+              32
+            ],
+            [
+              28,
+              28,
+              32
+            ],
+            [
+              29,
+              29,
+              32
+            ],
+            [
+              32,
+              32,
+              32
+            ],
+            [
+              28,
+              28,
+              32
+            ],
+            [
+              32,
+              32,
+              32
+            ],
+            [
+              28,
+              28,
+              32
+            ],
+            [
+              32,
+              32,
+              32
+            ],
+            [
+              26,
+              26,
+              32
+            ],
+            [
+              22,
+              22,
+              32
+            ],
+            [
+              30,
+              30,
+              32
+            ],
+            [
+              27,
+              27,
+              32
+            ]
+          ],
+          "repairs": 0,
+          "two_sided": 1.0
+        },
+        "wide_vs_default": {
+          "after": 468,
+          "before": 468,
+          "exact_counts": [
+            0,
+            0
+          ],
+          "exact_passes": true,
+          "gain": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "n": 512,
+          "pass_gain": false,
+          "passes": true,
+          "registry_counts": [
+            [
+              31,
+              31,
+              32
+            ],
+            [
+              32,
+              32,
+              32
+            ],
+            [
+              32,
+              32,
+              32
+            ],
+            [
+              27,
+              27,
+              32
+            ],
+            [
+              32,
+              32,
+              32
+            ],
+            [
+              28,
+              28,
+              32
+            ],
+            [
+              29,
+              29,
+              32
+            ],
+            [
+              32,
+              32,
+              32
+            ],
+            [
+              28,
+              28,
+              32
+            ],
+            [
+              32,
+              32,
+              32
+            ],
+            [
+              28,
+              28,
+              32
+            ],
+            [
+              32,
+              32,
+              32
+            ],
+            [
+              26,
+              26,
+              32
+            ],
+            [
+              22,
+              22,
+              32
+            ],
+            [
+              30,
+              30,
+              32
+            ],
+            [
+              27,
+              27,
+              32
+            ]
+          ],
+          "repairs": 0,
+          "two_sided": 1.0
+        }
+      },
+      "exact": {
+        "preservation": {
+          "nine_stock": {
+            "after": 248,
+            "before": 232,
+            "exact_counts": [
+              8,
+              25
+            ],
+            "exact_passes": true,
+            "gain": 16,
+            "interval": [
+              0.03125,
+              0.09765625
+            ],
+            "losses": 0,
+            "n": 256,
+            "pass_gain": true,
+            "passes": true,
+            "registry_counts": [
+              [
+                14,
+                16,
+                16
+              ],
+              [
+                16,
+                16,
+                16
+              ],
+              [
+                15,
+                16,
+                16
+              ],
+              [
+                16,
+                16,
+                16
+              ],
+              [
+                16,
+                16,
+                16
+              ],
+              [
+                9,
+                13,
+                16
+              ],
+              [
+                15,
+                16,
+                16
+              ],
+              [
+                16,
+                16,
+                16
+              ],
+              [
+                16,
+                16,
+                16
+              ],
+              [
+                13,
+                15,
+                16
+              ],
+              [
+                14,
+                16,
+                16
+              ],
+              [
+                14,
+                15,
+                16
+              ],
+              [
+                14,
+                16,
+                16
+              ],
+              [
+                16,
+                16,
+                16
+              ],
+              [
+                14,
+                15,
+                16
+              ],
+              [
+                14,
+                14,
+                16
+              ]
+            ],
+            "repairs": 16,
+            "two_sided": 0.00390625
+          },
+          "q56": {
+            "after": 250,
+            "before": 218,
+            "exact_counts": [
+              19,
+              48
+            ],
+            "exact_passes": true,
+            "gain": 32,
+            "interval": [
+              0.07421875,
+              0.1875
+            ],
+            "losses": 0,
+            "n": 256,
+            "pass_gain": true,
+            "passes": true,
+            "registry_counts": [
+              [
+                14,
+                16,
+                16
+              ],
+              [
+                16,
+                16,
+                16
+              ],
+              [
+                14,
+                16,
+                16
+              ],
+              [
+                16,
+                16,
+                16
+              ],
+              [
+                16,
+                16,
+                16
+              ],
+              [
+                6,
+                14,
+                16
+              ],
+              [
+                15,
+                16,
+                16
+              ],
+              [
+                14,
+                16,
+                16
+              ],
+              [
+                14,
+                16,
+                16
+              ],
+              [
+                13,
+                15,
+                16
+              ],
+              [
+                13,
+                16,
+                16
+              ],
+              [
+                13,
+                15,
+                16
+              ],
+              [
+                12,
+                16,
+                16
+              ],
+              [
+                14,
+                16,
+                16
+              ],
+              [
+                14,
+                16,
+                16
+              ],
+              [
+                14,
+                14,
+                16
+              ]
+            ],
+            "repairs": 32,
+            "two_sided": 0.00048828125
+          },
+          "refit": {
+            "after": 250,
+            "before": 208,
+            "exact_counts": [
+              28,
+              57
+            ],
+            "exact_passes": true,
+            "gain": 42,
+            "interval": [
+              0.10546875,
+              0.22265625
+            ],
+            "losses": 1,
+            "n": 256,
+            "pass_gain": true,
+            "passes": true,
+            "registry_counts": [
+              [
+                14,
+                16,
+                16
+              ],
+              [
+                16,
+                16,
+                16
+              ],
+              [
+                13,
+                16,
+                16
+              ],
+              [
+                14,
+                16,
+                16
+              ],
+              [
+                16,
+                16,
+                16
+              ],
+              [
+                7,
+                14,
+                16
+              ],
+              [
+                15,
+                16,
+                16
+              ],
+              [
+                11,
+                16,
+                16
+              ],
+              [
+                12,
+                16,
+                16
+              ],
+              [
+                13,
+                15,
+                16
+              ],
+              [
+                11,
+                16,
+                16
+              ],
+              [
+                12,
+                15,
+                16
+              ],
+              [
+                13,
+                16,
+                16
+              ],
+              [
+                13,
+                16,
+                16
+              ],
+              [
+                14,
+                16,
+                16
+              ],
+              [
+                14,
+                14,
+                16
+              ]
+            ],
+            "repairs": 43,
+            "two_sided": 0.000244140625
+          },
+          "stock": {
+            "after": 250,
+            "before": 232,
+            "exact_counts": [
+              9,
+              29
+            ],
+            "exact_passes": true,
+            "gain": 18,
+            "interval": [
+              0.03515625,
+              0.11328125
+            ],
+            "losses": 0,
+            "n": 256,
+            "pass_gain": true,
+            "passes": true,
+            "registry_counts": [
+              [
+                14,
+                16,
+                16
+              ],
+              [
+                16,
+                16,
+                16
+              ],
+              [
+                15,
+                16,
+                16
+              ],
+              [
+                16,
+                16,
+                16
+              ],
+              [
+                16,
+                16,
+                16
+              ],
+              [
+                9,
+                14,
+                16
+              ],
+              [
+                15,
+                16,
+                16
+              ],
+              [
+                16,
+                16,
+                16
+              ],
+              [
+                16,
+                16,
+                16
+              ],
+              [
+                13,
+                15,
+                16
+              ],
+              [
+                14,
+                16,
+                16
+              ],
+              [
+                14,
+                15,
+                16
+              ],
+              [
+                14,
+                16,
+                16
+              ],
+              [
+                16,
+                16,
+                16
+              ],
+              [
+                14,
+                16,
+                16
+              ],
+              [
+                14,
+                14,
+                16
+              ]
+            ],
+            "repairs": 18,
+            "two_sided": 0.00390625
+          }
+        },
+        "selective_vs_default": {
+          "after": 250,
+          "before": 250,
+          "exact_counts": [
+            0,
+            0
+          ],
+          "exact_passes": true,
+          "gain": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "n": 256,
+          "pass_gain": false,
+          "passes": true,
+          "registry_counts": [
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              14,
+              14,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              15,
+              15,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              15,
+              15,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              14,
+              14,
+              16
+            ]
+          ],
+          "repairs": 0,
+          "two_sided": 1.0
+        },
+        "wide_vs_default": {
+          "after": 250,
+          "before": 250,
+          "exact_counts": [
+            0,
+            0
+          ],
+          "exact_passes": true,
+          "gain": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "n": 256,
+          "pass_gain": false,
+          "passes": true,
+          "registry_counts": [
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              14,
+              14,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              15,
+              15,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              15,
+              15,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              16,
+              16,
+              16
+            ],
+            [
+              14,
+              14,
+              16
+            ]
+          ],
+          "repairs": 0,
+          "two_sided": 1.0
+        }
+      }
+    }
+  }
+}
