@@ -4,6 +4,15 @@
 
 The [reviewed tree](https://github.com/yubi-OS/yubiOS/tree/df915135d879c30be1b2181e983e87941dd39edf/tools/rbf-field) had 232 top-level Python test files. The later runner selected 161. Seven scripts ran in the sibling research job, and the workflow called the index check directly. Another four ran at the [pinned historical revision](../../../.github/lean/rbf-field.sh), including the loop over `test-corroborate`. That leaves **59 absent** at any revision and **63 without a current-revision check**. The review's estimate of 57 missed files understates both gaps.
 
+## Hosted verification at 2d7e3ce8
+
+The [lean-check run](https://github.com/yubi-OS/yubiOS/actions/runs/53240195232) and [lean-run workflow](https://github.com/yubi-OS/yubiOS/actions/runs/53240147326) each passed 27 of 27 jobs on [the reviewed checkpoint](https://github.com/yubi-OS/yubiOS/commit/2d7e3ce8a7133bb0027195eaa4ae7296c3bdf499). The 232 per-file pytest pass counts matched the local inventory below in both SSM jobs. Each reported the same four optional skips. Each completed the two script checks, reproduced the published decisions including failed replications and ran through the Q66c source trial. Both sibling jobs checked 76 indexed studies and 237 evidence links. Each row represents the same suite on a different runner. These results cover the pinned revision only.
+
+| Workflow | Main + legacy pytest | SSM job | Sibling job |
+| --- | --- | --- | --- |
+| lean-check | 1,912 + 63 passed | [SSM and replay](https://github.com/yubi-OS/yubiOS/actions/runs/53240195232/job/164873436577) | [Research](https://github.com/yubi-OS/yubiOS/actions/runs/53240195232/job/164873436587) |
+| lean-run | 1,912 + 63 passed | [SSM and replay](https://github.com/yubi-OS/yubiOS/actions/runs/53240147326/job/164873289049) | [Research](https://github.com/yubi-OS/yubiOS/actions/runs/53240147326/job/164873289157) |
+
 ## Local verification
 
 A clean export of the [first CI repair](https://github.com/yubi-OS/yubiOS/commit/62caece2c83a01e0c8250557c6c39dab3cdeb71f) completed the shared later runner through the Q66c source trial with restored public assets. It passed 1,850 main and 63 legacy pytest cases, the standalone profile and the browser review at 375 and 1,250 pixels. The sibling scripts and seven index assertions also passed locally. The full paths below reflect the [expanded suite](https://github.com/yubi-OS/yubiOS/commit/222699bda8f50884b33202d7ab758b2527bab419) with nine additional review test files plus additions to G4.
@@ -16,7 +25,7 @@ A clean export of the [first CI repair](https://github.com/yubi-OS/yubiOS/commit
 | Sibling including direct index call | 8 | All eight passed |
 | Total | 242 | 1,975 pytest passes, four optional skips and ten script runs |
 
-These are local runs of the workflows' SSM components. The inventory guard checks both manual job definitions. Hosted results must be collected from each workflow on the new revision before treating the hosted comparison as verified. The original historical matrix still uses its own pinned tree.
+These are local runs of the workflows' SSM components. The inventory guard checks both manual job definitions. The original historical matrix still uses its own pinned tree.
 
 Only `test-q46.Vector` methods `test_boundary`, `test_permutation`, `test_single_message` and `test-passive.TestOldInputs.test_frozen_reader` may skip without `Q46_INPUTS`. No other skip is allowed. Local negative controls rejected a missing file, duplicate test, failed test and unrecognized skip. The [late replay](../../../.github/lean/rbf-replay-late.sh) checked 2 + 82 + 39 + 61 manifest entries for Q65e, Q66b, Q66c pilot and trial. Missing or altered fixtures and deliberately flipped decisions failed checks. Public checks reproduce recorded outcomes, including failed research gates. They cannot reconstruct withheld observations. The index also resolved all 76 study entries and 237 evidence links.
 

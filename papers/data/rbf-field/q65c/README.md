@@ -2,6 +2,8 @@
 
 [Registered comparison](PLAN.md) · [Frozen method](METHOD.md) · [Fingerprints](fingerprints.json) · [Dataflow](../DATAFLOW.md#q65c) · [Equations](../MATH.md#q65c)
 
+**Fresh checkout setup.** From the repository root, restore the [pinned public parts](../SPLIT-ASSETS.md) before running the commands below. Run `python -B tools/rbf-field/replay_split.py` and then `python -B tools/rbf-field/replay_split.py --check`. Use `--weights-only` on both commands for just the split model files. The public download excludes earlier private training kits.
+
 ## Reproduce
 
 Run from the repository root. The numerical run uses CPU PyTorch and one BLAS thread. The first command after setup checks the four deployed model files, router, reader and experiment code, and test manifests against their published SHA-256 fingerprints. The second checks the aggregate counts, paired intervals, exact tails, transition tables and decision. Both are offline.

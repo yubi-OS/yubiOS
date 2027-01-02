@@ -2,11 +2,13 @@
 
 [Acceptance plan](PLAN.md) · [Research](RESEARCH.md) · [Equations](../MATH.md#q65e) · [Results](../DATAFLOW.md#q65e)
 
+**Fresh checkout setup.** From the repository root, restore the [pinned public parts](../SPLIT-ASSETS.md) before running the commands below. Run `python -B tools/rbf-field/replay_split.py` and then `python -B tools/rbf-field/replay_split.py --check`. Use `--weights-only` on both commands for just the split model files. The public download excludes earlier private training kits.
+
 ## Audit trail
 
 [Training counts and model digest](training.json) · [Weights](construction.npz) · [Inference settings](fit.json) · [Public code and model fingerprints](fingerprints.json) · [Inventory](inventory.json) · [Offsets and source reader](design.json) · [Menu counts](lists.json) · [Decision seal](seal.json) · [Shared code changes](dispatch.json)
 
-Both Q65e replay kits are [available in this checkout](inputs/). They contain the synthetic reports, recorded choices, input receipts and Cloudflare BGE-M3 CLS vectors needed to verify the primary trial and day-removal study offline. The numerical replay uses the published model weights. Retraining uses separate earlier studies.
+Both Q65e replay kits are available on demand. The setup step restores all 17 numbered parts under [inputs](inputs/). They contain the synthetic reports, recorded choices, input receipts and Cloudflare BGE-M3 CLS vectors needed to verify the primary trial and day-removal study offline. The numerical replay uses the published model weights. Retraining uses separate earlier studies.
 
 The original archives are byte-for-byte intact. Publication of these two kits supersedes the privacy notices in their embedded READMEs. The existing `--private` option takes an extracted input directory. The name `private-receipts.json` is part of the original format.
 
@@ -21,6 +23,8 @@ set -euo pipefail
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 t=tools/rbf-field
 q=papers/data/rbf-field/q65e
+python -B "$t/replay_split.py"
+python -B "$t/replay_split.py" --check
 python -B "$t/q65d_replay.py" --q65e --fingerprints
 python -B "$t/q65d_replay.py" --q65e
 python -B "$t/q65e_analysis.py"

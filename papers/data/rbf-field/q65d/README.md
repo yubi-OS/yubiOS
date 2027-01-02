@@ -2,6 +2,8 @@
 
 [Results in the dataflow](../DATAFLOW.md#q65d) · [Equations](../MATH.md#q65d) · [Evidence and related work](RESEARCH.md) · [Primary plan](PLAN.md) · [Confirmation plan](confirmation/PLAN.md)
 
+**Fresh checkout setup.** From the repository root, restore the [pinned public parts](../SPLIT-ASSETS.md) before running the commands below. Run `python -B tools/rbf-field/replay_split.py` and then `python -B tools/rbf-field/replay_split.py --check`. Use `--weights-only` on both commands for just the split model files. The public download excludes earlier private training kits.
+
 ## What to verify
 
 The primary study, confirmation, recovery trial and additional validation are separate. Each contains 1,960 main reports and 48 additional triplets. Evaluate a single method against every required condition on its own reports. The descriptive Q65c comparator uses its original field selector. The matched Q56 control uses the original parameters at 29, the refit uses Q62’s historical direction fit and stock uses the original nine offers. The diagnostic chart keys never appear on a candidate menu.

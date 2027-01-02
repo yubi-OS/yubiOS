@@ -4,6 +4,8 @@
 
 The primary trial won all registered vector superiority comparisons and failed preservation and source safety. Keep the [primary gate record](gates.json) separate from the subsequent guarded trial. Passing a replay means the recorded results were reproduced, including any failed comparisons. Q56 remains available as the shipped control.
 
+**Fresh checkout setup.** From the repository root, restore the [pinned public parts](../SPLIT-ASSETS.md) before running the commands below. Run `python -B tools/rbf-field/replay_split.py` and then `python -B tools/rbf-field/replay_split.py --check`. Use `--weights-only` on both commands for just the split model files. The public download excludes earlier private training kits.
+
 ## Reproduce offline
 
 Run from the repository root. The recorded environment used Python 3.12, NumPy 2.3.5, SciPy 1.17.0 and PyTorch 2.10.0 CPU. Exact floating-point hashes depend on this environment. The test suite uses pytest.

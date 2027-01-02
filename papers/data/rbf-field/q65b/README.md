@@ -4,6 +4,8 @@
 
 The question is whether the same set of candidates can support more complete transfers without sacrificing clean reports, direction or caution under uncertainty. Q56 remains the automatic selector. Every new option is experimental and all emitted proposals remain unverified. The original Q65 trials are reproducible [separately](../q65/README.md).
 
+**Fresh checkout setup.** From the repository root, restore the [pinned public parts](../SPLIT-ASSETS.md) before running the commands below. Run `python -B tools/rbf-field/replay_split.py` and then `python -B tools/rbf-field/replay_split.py --check`. Use `--weights-only` on both commands for just the split model files. The public download excludes earlier private training kits.
+
 ## Evidence
 
 | Record | What it checks |
