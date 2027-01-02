@@ -1,0 +1,3455 @@
+{
+ "3DModel": [
+  "MediaObject"
+ ],
+ "AMRadioChannel": [
+  "RadioChannel"
+ ],
+ "APIReference": [
+  "TechArticle"
+ ],
+ "Abdomen": [],
+ "AboutPage": [
+  "WebPage"
+ ],
+ "AcceptAction": [
+  "AllocateAction"
+ ],
+ "Accommodation": [
+  "Place"
+ ],
+ "AccountingService": [
+  "FinancialService"
+ ],
+ "AchieveAction": [
+  "Action"
+ ],
+ "Action": [
+  "Thing"
+ ],
+ "ActionAccessSpecification": [
+  "Intangible"
+ ],
+ "ActionStatusType": [
+  "StatusEnumeration"
+ ],
+ "ActivateAction": [
+  "ControlAction"
+ ],
+ "ActivationFee": [],
+ "ActiveActionStatus": [],
+ "ActiveNotRecruiting": [],
+ "AddAction": [
+  "UpdateAction"
+ ],
+ "AdministrativeArea": [
+  "Place"
+ ],
+ "AdultEntertainment": [
+  "EntertainmentBusiness"
+ ],
+ "AdultOrientedEnumeration": [
+  "Enumeration"
+ ],
+ "AdvertiserContentArticle": [
+  "Article"
+ ],
+ "AerobicActivity": [],
+ "AggregateOffer": [
+  "Offer"
+ ],
+ "AggregateRating": [
+  "Rating"
+ ],
+ "AgreeAction": [
+  "ReactAction"
+ ],
+ "Airline": [
+  "Organization"
+ ],
+ "Airport": [
+  "CivicStructure"
+ ],
+ "AlbumRelease": [],
+ "AlcoholConsideration": [],
+ "AlgorithmicMediaDigitalSource": [],
+ "AlgorithmicallyEnhancedDigitalSource": [],
+ "AlignmentObject": [
+  "Intangible"
+ ],
+ "AllWheelDriveConfiguration": [],
+ "AllergiesHealthAspect": [],
+ "AllocateAction": [
+  "OrganizeAction"
+ ],
+ "AmpStory": [
+  "CreativeWork",
+  "MediaObject"
+ ],
+ "AmusementPark": [
+  "EntertainmentBusiness"
+ ],
+ "AnaerobicActivity": [],
+ "AnalysisNewsArticle": [
+  "NewsArticle"
+ ],
+ "AnatomicalStructure": [
+  "MedicalEntity"
+ ],
+ "AnatomicalSystem": [
+  "MedicalEntity"
+ ],
+ "AndroidPlatform": [],
+ "Anesthesia": [],
+ "AnimalShelter": [
+  "LocalBusiness"
+ ],
+ "Answer": [
+  "Comment"
+ ],
+ "Apartment": [
+  "Accommodation"
+ ],
+ "ApartmentComplex": [
+  "Residence"
+ ],
+ "Appearance": [],
+ "AppendAction": [
+  "InsertAction"
+ ],
+ "ApplyAction": [
+  "OrganizeAction"
+ ],
+ "ApprovedIndication": [
+  "MedicalIndication"
+ ],
+ "Aquarium": [
+  "CivicStructure"
+ ],
+ "ArchiveComponent": [
+  "CreativeWork"
+ ],
+ "ArchiveOrganization": [
+  "LocalBusiness"
+ ],
+ "ArriveAction": [
+  "MoveAction"
+ ],
+ "ArtGallery": [
+  "EntertainmentBusiness"
+ ],
+ "Artery": [
+  "Vessel"
+ ],
+ "Article": [
+  "CreativeWork"
+ ],
+ "AskAction": [
+  "CommunicateAction"
+ ],
+ "AskPublicNewsArticle": [
+  "NewsArticle"
+ ],
+ "AssessAction": [
+  "Action"
+ ],
+ "AssignAction": [
+  "AllocateAction"
+ ],
+ "Atlas": [
+  "CreativeWork"
+ ],
+ "Attorney": [
+  "LegalService"
+ ],
+ "Audience": [
+  "Intangible"
+ ],
+ "AudioObject": [
+  "MediaObject"
+ ],
+ "AudioObjectSnapshot": [
+  "AudioObject"
+ ],
+ "Audiobook": [
+  "AudioObject",
+  "Book"
+ ],
+ "AudiobookFormat": [],
+ "Audiology": [
+  "MedicalBusiness"
+ ],
+ "AuthenticateAction": [
+  "ControlAction"
+ ],
+ "AuthoritativeLegalValue": [],
+ "AuthorizeAction": [
+  "AllocateAction"
+ ],
+ "AutoBodyShop": [
+  "AutomotiveBusiness"
+ ],
+ "AutoDealer": [
+  "AutomotiveBusiness"
+ ],
+ "AutoPartsStore": [
+  "AutomotiveBusiness",
+  "Store"
+ ],
+ "AutoRental": [
+  "AutomotiveBusiness"
+ ],
+ "AutoRepair": [
+  "AutomotiveBusiness"
+ ],
+ "AutoWash": [
+  "AutomotiveBusiness"
+ ],
+ "AutomatedTeller": [
+  "FinancialService"
+ ],
+ "AutomotiveBusiness": [
+  "LocalBusiness"
+ ],
+ "Ayurvedic": [],
+ "BackOrder": [],
+ "BackgroundNewsArticle": [
+  "NewsArticle"
+ ],
+ "Bacteria": [],
+ "Bakery": [
+  "FoodEstablishment"
+ ],
+ "Balance": [],
+ "BankAccount": [
+  "FinancialProduct"
+ ],
+ "BankOrCreditUnion": [
+  "FinancialService"
+ ],
+ "BarOrPub": [
+  "FoodEstablishment"
+ ],
+ "Barcode": [
+  "ImageObject"
+ ],
+ "BasicIncome": [],
+ "Beach": [
+  "CivicStructure"
+ ],
+ "BeautySalon": [
+  "HealthAndBeautyBusiness"
+ ],
+ "BedAndBreakfast": [
+  "LodgingBusiness"
+ ],
+ "BedDetails": [
+  "Intangible"
+ ],
+ "BedType": [
+  "QualitativeValue"
+ ],
+ "BefriendAction": [
+  "InteractAction"
+ ],
+ "BenefitsHealthAspect": [],
+ "BikeStore": [
+  "Store"
+ ],
+ "BioChemEntity": [
+  "Thing"
+ ],
+ "Blog": [
+  "CreativeWork"
+ ],
+ "BlogPosting": [
+  "SocialMediaPosting"
+ ],
+ "BloodTest": [
+  "MedicalTest"
+ ],
+ "BoardingPolicyType": [
+  "Enumeration"
+ ],
+ "BoatReservation": [
+  "Reservation"
+ ],
+ "BoatTerminal": [
+  "CivicStructure"
+ ],
+ "BoatTrip": [
+  "Trip"
+ ],
+ "BodyMeasurementArm": [],
+ "BodyMeasurementBust": [],
+ "BodyMeasurementChest": [],
+ "BodyMeasurementFoot": [],
+ "BodyMeasurementHand": [],
+ "BodyMeasurementHead": [],
+ "BodyMeasurementHeight": [],
+ "BodyMeasurementHips": [],
+ "BodyMeasurementInsideLeg": [],
+ "BodyMeasurementNeck": [],
+ "BodyMeasurementTypeEnumeration": [
+  "MeasurementTypeEnumeration"
+ ],
+ "BodyMeasurementUnderbust": [],
+ "BodyMeasurementWaist": [],
+ "BodyMeasurementWeight": [],
+ "BodyOfWater": [
+  "Landform"
+ ],
+ "Bone": [
+  "AnatomicalStructure"
+ ],
+ "Book": [
+  "CreativeWork"
+ ],
+ "BookFormatType": [
+  "Enumeration"
+ ],
+ "BookSeries": [
+  "CreativeWorkSeries"
+ ],
+ "BookStore": [
+  "Store"
+ ],
+ "BookmarkAction": [
+  "OrganizeAction"
+ ],
+ "Boolean": [],
+ "BorrowAction": [
+  "TransferAction"
+ ],
+ "BowlingAlley": [
+  "SportsActivityLocation"
+ ],
+ "BrainStructure": [
+  "AnatomicalStructure"
+ ],
+ "Brand": [
+  "Intangible",
+  "Classifier"
+ ],
+ "BreadcrumbList": [
+  "ItemList"
+ ],
+ "Brewery": [
+  "FoodEstablishment"
+ ],
+ "Bridge": [
+  "CivicStructure"
+ ],
+ "BroadcastChannel": [
+  "Intangible"
+ ],
+ "BroadcastEvent": [
+  "PublicationEvent"
+ ],
+ "BroadcastFrequencySpecification": [
+  "Intangible"
+ ],
+ "BroadcastRelease": [],
+ "BroadcastService": [
+  "Service"
+ ],
+ "BrokerageAccount": [
+  "InvestmentOrDeposit"
+ ],
+ "BuddhistTemple": [
+  "PlaceOfWorship"
+ ],
+ "BusOrCoach": [
+  "Vehicle"
+ ],
+ "BusReservation": [
+  "Reservation"
+ ],
+ "BusStation": [
+  "CivicStructure"
+ ],
+ "BusStop": [
+  "CivicStructure"
+ ],
+ "BusTrip": [
+  "Trip"
+ ],
+ "BusinessAudience": [
+  "Audience"
+ ],
+ "BusinessEntityType": [
+  "Enumeration"
+ ],
+ "BusinessEvent": [
+  "Event"
+ ],
+ "BusinessFunction": [
+  "Enumeration"
+ ],
+ "BusinessSupport": [],
+ "BuyAction": [
+  "TradeAction"
+ ],
+ "ByBankTransferInAdvance": [],
+ "ByInvoice": [],
+ "CDCPMDRecord": [
+  "StructuredValue"
+ ],
+ "CDFormat": [],
+ "COD": [],
+ "CT": [],
+ "CableOrSatelliteService": [
+  "Service"
+ ],
+ "CafeOrCoffeeShop": [
+  "FoodEstablishment"
+ ],
+ "Campground": [
+  "CivicStructure",
+  "LodgingBusiness"
+ ],
+ "CampingPitch": [
+  "Accommodation"
+ ],
+ "Canal": [
+  "BodyOfWater"
+ ],
+ "CancelAction": [
+  "PlanAction"
+ ],
+ "Car": [
+  "Vehicle"
+ ],
+ "CarUsageType": [
+  "Enumeration"
+ ],
+ "Cardiovascular": [],
+ "CardiovascularExam": [],
+ "CaseSeries": [],
+ "Cash": [],
+ "Casino": [
+  "EntertainmentBusiness"
+ ],
+ "CassetteFormat": [],
+ "CategoryCode": [
+  "DefinedTerm"
+ ],
+ "CategoryCodeSet": [
+  "DefinedTermSet"
+ ],
+ "CatholicChurch": [
+  "Church"
+ ],
+ "CausesHealthAspect": [],
+ "Cemetery": [
+  "CivicStructure"
+ ],
+ "Certification": [
+  "CreativeWork",
+  "Certificate"
+ ],
+ "CertificationActive": [],
+ "CertificationInactive": [],
+ "CertificationStatusEnumeration": [
+  "Enumeration"
+ ],
+ "Chapter": [
+  "CreativeWork"
+ ],
+ "CharitableIncorporatedOrganization": [],
+ "CheckAction": [
+  "FindAction"
+ ],
+ "CheckInAction": [
+  "CommunicateAction"
+ ],
+ "CheckInAdvance": [],
+ "CheckOutAction": [
+  "CommunicateAction"
+ ],
+ "CheckoutPage": [
+  "WebPage"
+ ],
+ "ChemicalSubstance": [
+  "BioChemEntity"
+ ],
+ "ChildCare": [
+  "LocalBusiness"
+ ],
+ "ChildrensEvent": [
+  "Event"
+ ],
+ "Chiropractic": [],
+ "ChooseAction": [
+  "AssessAction"
+ ],
+ "Church": [
+  "PlaceOfWorship"
+ ],
+ "City": [
+  "AdministrativeArea"
+ ],
+ "CityHall": [
+  "GovernmentBuilding"
+ ],
+ "CivicStructure": [
+  "Place"
+ ],
+ "Claim": [
+  "CreativeWork"
+ ],
+ "ClaimReview": [
+  "Review"
+ ],
+ "Class": [
+  "Intangible"
+ ],
+ "CleaningFee": [],
+ "Clinician": [],
+ "Clip": [
+  "CreativeWork"
+ ],
+ "ClothingStore": [
+  "Store"
+ ],
+ "CoOp": [],
+ "Code": [
+  "CreativeWork"
+ ],
+ "CohortStudy": [],
+ "Collection": [
+  "CreativeWork"
+ ],
+ "CollectionPage": [
+  "WebPage"
+ ],
+ "CollegeOrUniversity": [
+  "EducationalOrganization"
+ ],
+ "ComedyClub": [
+  "EntertainmentBusiness"
+ ],
+ "ComedyEvent": [
+  "Event"
+ ],
+ "ComicCoverArt": [
+  "ComicStory",
+  "CoverArt"
+ ],
+ "ComicIssue": [
+  "PublicationIssue"
+ ],
+ "ComicSeries": [
+  "Periodical"
+ ],
+ "ComicStory": [
+  "CreativeWork"
+ ],
+ "Comment": [
+  "CreativeWork"
+ ],
+ "CommentAction": [
+  "CommunicateAction"
+ ],
+ "CommentPermission": [],
+ "CommunicateAction": [
+  "InteractAction"
+ ],
+ "CommunityHealth": [
+  "MedicalBusiness"
+ ],
+ "CompilationAlbum": [],
+ "CompleteDataFeed": [
+  "DataFeed"
+ ],
+ "Completed": [],
+ "CompletedActionStatus": [],
+ "CompositeCaptureDigitalSource": [],
+ "CompositeDigitalSource": [],
+ "CompositeSyntheticDigitalSource": [],
+ "CompositeWithTrainedAlgorithmicMediaDigitalSource": [],
+ "CompoundPriceSpecification": [
+  "PriceSpecification"
+ ],
+ "ComputerLanguage": [
+  "Intangible"
+ ],
+ "ComputerStore": [
+  "Store"
+ ],
+ "ConferenceEvent": [
+  "Event"
+ ],
+ "ConfirmAction": [
+  "InformAction"
+ ],
+ "Consortium": [
+  "Organization"
+ ],
+ "ConstraintNode": [
+  "Intangible"
+ ],
+ "ConsumeAction": [
+  "Action"
+ ],
+ "ContactPage": [
+  "WebPage"
+ ],
+ "ContactPoint": [
+  "StructuredValue"
+ ],
+ "ContactPointOption": [
+  "Enumeration"
+ ],
+ "ContagiousnessHealthAspect": [],
+ "Continent": [
+  "Landform"
+ ],
+ "ControlAction": [
+  "Action"
+ ],
+ "ConvenienceStore": [
+  "Store"
+ ],
+ "Conversation": [
+  "CreativeWork"
+ ],
+ "CookAction": [
+  "CreateAction"
+ ],
+ "Cooperative": [
+  "Organization"
+ ],
+ "Corporation": [
+  "Organization"
+ ],
+ "CorrectionComment": [
+  "Comment"
+ ],
+ "Country": [
+  "AdministrativeArea",
+  "GeopoliticalEntity"
+ ],
+ "Course": [
+  "CreativeWork",
+  "LearningResource"
+ ],
+ "CourseInstance": [
+  "Event"
+ ],
+ "Courthouse": [
+  "GovernmentBuilding"
+ ],
+ "CoverArt": [
+  "VisualArtwork"
+ ],
+ "CovidTestingFacility": [
+  "MedicalClinic"
+ ],
+ "CreateAction": [
+  "Action"
+ ],
+ "CreativeWork": [
+  "Thing"
+ ],
+ "CreativeWorkSeason": [
+  "CreativeWork"
+ ],
+ "CreativeWorkSeries": [
+  "CreativeWork",
+  "Series"
+ ],
+ "Credential": [
+  "CreativeWork"
+ ],
+ "CreditCard": [
+  "LoanOrCredit",
+  "PaymentCard"
+ ],
+ "Crematorium": [
+  "CivicStructure"
+ ],
+ "CriticReview": [
+  "Review"
+ ],
+ "CrossSectional": [],
+ "CssSelectorType": [
+  "Text"
+ ],
+ "CurrencyConversionService": [
+  "FinancialProduct"
+ ],
+ "DDxElement": [
+  "MedicalIntangible"
+ ],
+ "DECooperativeCharity": [],
+ "DEFoundationCharity": [],
+ "DEJointStockCompanyCharity": [],
+ "DELimitedLiabilityCharity": [],
+ "DENonprofitType": [
+  "NonprofitType"
+ ],
+ "DENotRegisteredAssociationCharity": [],
+ "DEPublicCharity": [],
+ "DERegisteredAssociationCharity": [],
+ "DJMixAlbum": [],
+ "DVDFormat": [],
+ "DamagedCondition": [],
+ "DanceEvent": [
+  "Event"
+ ],
+ "DanceGroup": [
+  "PerformingGroup"
+ ],
+ "DangerousGoodConsideration": [],
+ "DataCatalog": [
+  "CreativeWork"
+ ],
+ "DataDownload": [
+  "MediaObject"
+ ],
+ "DataDrivenMediaDigitalSource": [],
+ "DataFeed": [
+  "Dataset"
+ ],
+ "DataFeedItem": [
+  "Intangible"
+ ],
+ "DataType": [
+  "rdf-schema#Class"
+ ],
+ "Dataset": [
+  "CreativeWork"
+ ],
+ "Date": [],
+ "DateTime": [],
+ "DatedMoneySpecification": [
+  "StructuredValue"
+ ],
+ "DayOfWeek": [
+  "Enumeration"
+ ],
+ "DaySpa": [
+  "HealthAndBeautyBusiness"
+ ],
+ "DeactivateAction": [
+  "ControlAction"
+ ],
+ "DeclarationOfConformity": [
+  "Certification"
+ ],
+ "DecontextualizedContent": [],
+ "DefenceEstablishment": [
+  "GovernmentBuilding"
+ ],
+ "DefinedRegion": [
+  "Place",
+  "StructuredValue"
+ ],
+ "DefinedTerm": [
+  "Intangible"
+ ],
+ "DefinedTermSet": [
+  "CreativeWork"
+ ],
+ "DefinitiveLegalValue": [],
+ "DeleteAction": [
+  "UpdateAction"
+ ],
+ "DeliveryChargeSpecification": [
+  "PriceSpecification"
+ ],
+ "DeliveryEvent": [
+  "Event"
+ ],
+ "DeliveryMethod": [
+  "Enumeration"
+ ],
+ "DeliveryTimeSettings": [
+  "StructuredValue"
+ ],
+ "Demand": [
+  "Intangible"
+ ],
+ "DemoAlbum": [],
+ "DemoGameAvailability": [],
+ "Dentist": [
+  "LocalBusiness",
+  "MedicalBusiness",
+  "MedicalOrganization"
+ ],
+ "Dentistry": [],
+ "DepartAction": [
+  "MoveAction"
+ ],
+ "DepartmentStore": [
+  "Store"
+ ],
+ "DepositAccount": [
+  "BankAccount",
+  "InvestmentOrDeposit"
+ ],
+ "Dermatologic": [],
+ "Dermatology": [
+  "MedicalBusiness"
+ ],
+ "DesktopWebPlatform": [],
+ "DiabeticDiet": [],
+ "Diagnostic": [],
+ "DiagnosticLab": [
+  "MedicalOrganization"
+ ],
+ "DiagnosticProcedure": [
+  "MedicalProcedure"
+ ],
+ "Diet": [
+  "CreativeWork",
+  "LifestyleModification"
+ ],
+ "DietNutrition": [
+  "MedicalBusiness"
+ ],
+ "DietarySupplement": [
+  "Product",
+  "Substance"
+ ],
+ "DigitalArtDigitalSource": [],
+ "DigitalAudioTapeFormat": [],
+ "DigitalCaptureDigitalSource": [],
+ "DigitalDocument": [
+  "CreativeWork",
+  "Document"
+ ],
+ "DigitalDocumentPermission": [
+  "Intangible"
+ ],
+ "DigitalDocumentPermissionType": [
+  "Enumeration"
+ ],
+ "DigitalFormat": [],
+ "DigitalPlatformEnumeration": [
+  "Enumeration"
+ ],
+ "DigitalProductPassport": [
+  "Certification"
+ ],
+ "DirectDebit": [],
+ "DisabilitySupport": [],
+ "DisagreeAction": [
+  "ReactAction"
+ ],
+ "Discontinued": [],
+ "DiscoverAction": [
+  "FindAction"
+ ],
+ "DiscussionForumPosting": [
+  "SocialMediaPosting"
+ ],
+ "DislikeAction": [
+  "ReactAction"
+ ],
+ "Distance": [
+  "Quantity"
+ ],
+ "DistanceFee": [],
+ "Distillery": [
+  "FoodEstablishment"
+ ],
+ "DonateAction": [
+  "TransferAction"
+ ],
+ "DoseSchedule": [
+  "MedicalIntangible"
+ ],
+ "DoubleBlindedTrial": [],
+ "DownloadAction": [
+  "TransferAction"
+ ],
+ "Downpayment": [],
+ "DrawAction": [
+  "CreateAction"
+ ],
+ "Drawing": [
+  "CreativeWork"
+ ],
+ "DrinkAction": [
+  "ConsumeAction"
+ ],
+ "DriveWheelConfigurationValue": [
+  "QualitativeValue"
+ ],
+ "DrivingSchoolVehicleUsage": [],
+ "Drug": [
+  "Product",
+  "Substance"
+ ],
+ "DrugClass": [
+  "MedicalEntity"
+ ],
+ "DrugCost": [
+  "MedicalEntity"
+ ],
+ "DrugCostCategory": [
+  "MedicalEnumeration"
+ ],
+ "DrugLegalStatus": [
+  "MedicalIntangible"
+ ],
+ "DrugPregnancyCategory": [
+  "MedicalEnumeration"
+ ],
+ "DrugPrescriptionStatus": [
+  "MedicalEnumeration"
+ ],
+ "DrugStrength": [
+  "MedicalIntangible"
+ ],
+ "DryCleaningOrLaundry": [
+  "LocalBusiness"
+ ],
+ "Duration": [
+  "Quantity"
+ ],
+ "EBook": [],
+ "EPRelease": [],
+ "EUEnergyEfficiencyCategoryA": [],
+ "EUEnergyEfficiencyCategoryA1Plus": [],
+ "EUEnergyEfficiencyCategoryA2Plus": [],
+ "EUEnergyEfficiencyCategoryA3Plus": [],
+ "EUEnergyEfficiencyCategoryB": [],
+ "EUEnergyEfficiencyCategoryC": [],
+ "EUEnergyEfficiencyCategoryD": [],
+ "EUEnergyEfficiencyCategoryE": [],
+ "EUEnergyEfficiencyCategoryF": [],
+ "EUEnergyEfficiencyCategoryG": [],
+ "EUEnergyEfficiencyEnumeration": [
+  "EnergyEfficiencyEnumeration"
+ ],
+ "Ear": [],
+ "EatAction": [
+  "ConsumeAction"
+ ],
+ "EditedOrCroppedContent": [],
+ "EducationEvent": [
+  "Event"
+ ],
+ "EducationalAudience": [
+  "Audience"
+ ],
+ "EducationalOccupationalCredential": [
+  "Credential"
+ ],
+ "EducationalOccupationalProgram": [
+  "Intangible"
+ ],
+ "EducationalOrganization": [
+  "CivicStructure",
+  "Organization"
+ ],
+ "EffectivenessHealthAspect": [],
+ "Electrician": [
+  "HomeAndConstructionBusiness"
+ ],
+ "ElectronicsStore": [
+  "Store"
+ ],
+ "ElementarySchool": [
+  "EducationalOrganization"
+ ],
+ "EmailMessage": [
+  "Message"
+ ],
+ "Embassy": [
+  "GovernmentBuilding"
+ ],
+ "Emergency": [
+  "MedicalBusiness"
+ ],
+ "EmergencyService": [
+  "LocalBusiness"
+ ],
+ "EmployeeRole": [
+  "OrganizationRole"
+ ],
+ "EmployerAggregateRating": [
+  "AggregateRating"
+ ],
+ "EmployerReview": [
+  "Review"
+ ],
+ "EmploymentAgency": [
+  "LocalBusiness"
+ ],
+ "Endocrine": [],
+ "EndorseAction": [
+  "ReactAction"
+ ],
+ "EndorsementRating": [
+  "Rating"
+ ],
+ "Energy": [
+  "Quantity"
+ ],
+ "EnergyConsumptionDetails": [
+  "Intangible"
+ ],
+ "EnergyEfficiencyEnumeration": [
+  "Enumeration"
+ ],
+ "EnergyStarCertified": [],
+ "EnergyStarEnergyEfficiencyEnumeration": [
+  "EnergyEfficiencyEnumeration"
+ ],
+ "EngineSpecification": [
+  "StructuredValue"
+ ],
+ "EnrollingByInvitation": [],
+ "EntertainmentBusiness": [
+  "LocalBusiness"
+ ],
+ "EntryPoint": [
+  "Intangible"
+ ],
+ "Enumeration": [
+  "Intangible"
+ ],
+ "EnvironmentalProductDeclaration": [
+  "Certification"
+ ],
+ "Episode": [
+  "CreativeWork"
+ ],
+ "Error": [
+  "Result",
+  "InstantaneousEvent"
+ ],
+ "Event": [
+  "Thing"
+ ],
+ "EventAttendanceModeEnumeration": [
+  "Enumeration"
+ ],
+ "EventCancelled": [],
+ "EventMovedOnline": [],
+ "EventPostponed": [],
+ "EventRescheduled": [],
+ "EventReservation": [
+  "Reservation"
+ ],
+ "EventScheduled": [],
+ "EventSeries": [
+  "Event",
+  "Series"
+ ],
+ "EventStatusType": [
+  "StatusEnumeration"
+ ],
+ "EventVenue": [
+  "CivicStructure"
+ ],
+ "EvidenceLevelA": [],
+ "EvidenceLevelB": [],
+ "EvidenceLevelC": [],
+ "ExampleMeasurementMethodEnum": [],
+ "ExchangeRateSpecification": [
+  "StructuredValue"
+ ],
+ "ExchangeRefund": [],
+ "ExerciseAction": [
+  "PlayAction"
+ ],
+ "ExerciseGym": [
+  "SportsActivityLocation"
+ ],
+ "ExercisePlan": [
+  "CreativeWork",
+  "PhysicalActivity"
+ ],
+ "ExhibitionEvent": [
+  "Event"
+ ],
+ "Eye": [],
+ "FAQPage": [
+  "WebPage"
+ ],
+ "FDAcategoryA": [],
+ "FDAcategoryB": [],
+ "FDAcategoryC": [],
+ "FDAcategoryD": [],
+ "FDAcategoryX": [],
+ "FDAnotEvaluated": [],
+ "FMRadioChannel": [
+  "RadioChannel"
+ ],
+ "FailedActionStatus": [],
+ "False": [],
+ "FastFoodRestaurant": [
+  "FoodEstablishment"
+ ],
+ "Female": [],
+ "Festival": [
+  "Event"
+ ],
+ "FilmAction": [
+  "CreateAction"
+ ],
+ "FinancialIncentive": [
+  "Intangible"
+ ],
+ "FinancialProduct": [
+  "Service"
+ ],
+ "FinancialService": [
+  "LocalBusiness"
+ ],
+ "FindAction": [
+  "Action"
+ ],
+ "FireStation": [
+  "CivicStructure",
+  "EmergencyService"
+ ],
+ "Flexibility": [],
+ "Flight": [
+  "Trip"
+ ],
+ "FlightReservation": [
+  "Reservation"
+ ],
+ "Float": [
+  "Number"
+ ],
+ "FloorPlan": [
+  "Intangible"
+ ],
+ "Florist": [
+  "Store"
+ ],
+ "FollowAction": [
+  "InteractAction"
+ ],
+ "FoodEstablishment": [
+  "LocalBusiness"
+ ],
+ "FoodEstablishmentReservation": [
+  "Reservation"
+ ],
+ "FoodEvent": [
+  "Event"
+ ],
+ "FoodService": [
+  "Service"
+ ],
+ "FourWheelDriveConfiguration": [],
+ "FreeReturn": [],
+ "Friday": [],
+ "FrontWheelDriveConfiguration": [],
+ "FulfillmentTypeCollectionPoint": [],
+ "FulfillmentTypeDelivery": [],
+ "FulfillmentTypeEnumeration": [
+  "Enumeration"
+ ],
+ "FulfillmentTypePickupDropoff": [],
+ "FulfillmentTypePickupInStore": [],
+ "FulfillmentTypeScheduledDelivery": [],
+ "FullGameAvailability": [],
+ "FullRefund": [],
+ "FundingAgency": [
+  "Project"
+ ],
+ "FundingScheme": [
+  "Organization"
+ ],
+ "Fungus": [],
+ "FurnitureStore": [
+  "Store"
+ ],
+ "Game": [
+  "CreativeWork"
+ ],
+ "GameAvailabilityEnumeration": [
+  "Enumeration"
+ ],
+ "GamePlayMode": [
+  "Enumeration"
+ ],
+ "GameServer": [
+  "Intangible"
+ ],
+ "GameServerStatus": [
+  "StatusEnumeration"
+ ],
+ "GardenStore": [
+  "Store"
+ ],
+ "GasStation": [
+  "AutomotiveBusiness"
+ ],
+ "Gastroenterologic": [],
+ "GatedResidenceCommunity": [
+  "Residence"
+ ],
+ "GenderType": [
+  "Enumeration"
+ ],
+ "Gene": [
+  "BioChemEntity"
+ ],
+ "GeneralContractor": [
+  "HomeAndConstructionBusiness"
+ ],
+ "GenericWebPlatform": [],
+ "Genetic": [],
+ "Genitourinary": [],
+ "GeoCircle": [
+  "GeoShape"
+ ],
+ "GeoCoordinates": [
+  "StructuredValue"
+ ],
+ "GeoShape": [
+  "StructuredValue"
+ ],
+ "GeospatialGeometry": [
+  "Intangible"
+ ],
+ "Geriatric": [
+  "MedicalBusiness"
+ ],
+ "GettingAccessHealthAspect": [],
+ "GiveAction": [
+  "TransferAction"
+ ],
+ "GlutenFreeDiet": [],
+ "GolfCourse": [
+  "SportsActivityLocation"
+ ],
+ "GovernmentBenefitsType": [
+  "Enumeration"
+ ],
+ "GovernmentBuilding": [
+  "CivicStructure"
+ ],
+ "GovernmentOffice": [
+  "LocalBusiness"
+ ],
+ "GovernmentOrganization": [
+  "Organization"
+ ],
+ "GovernmentPermit": [
+  "Permit"
+ ],
+ "GovernmentService": [
+  "Service"
+ ],
+ "Grant": [
+  "Intangible"
+ ],
+ "GraphicNovel": [],
+ "GroceryStore": [
+  "Store"
+ ],
+ "GroupBoardingPolicy": [],
+ "Guide": [
+  "CreativeWork"
+ ],
+ "Gynecologic": [
+  "MedicalBusiness"
+ ],
+ "HVACBusiness": [
+  "HomeAndConstructionBusiness"
+ ],
+ "Hackathon": [
+  "Event"
+ ],
+ "HairSalon": [
+  "HealthAndBeautyBusiness"
+ ],
+ "HalalDiet": [],
+ "Hardcover": [],
+ "HardwareStore": [
+  "Store"
+ ],
+ "Head": [],
+ "HealthAndBeautyBusiness": [
+  "LocalBusiness"
+ ],
+ "HealthAspectEnumeration": [
+  "Enumeration"
+ ],
+ "HealthCare": [],
+ "HealthClub": [
+  "HealthAndBeautyBusiness",
+  "SportsActivityLocation"
+ ],
+ "HealthInsurancePlan": [
+  "Intangible"
+ ],
+ "HealthPlanCostSharingSpecification": [
+  "Intangible"
+ ],
+ "HealthPlanFormulary": [
+  "Intangible"
+ ],
+ "HealthPlanNetwork": [
+  "Intangible"
+ ],
+ "HealthTopicContent": [
+  "WebContent"
+ ],
+ "HealthcareConsideration": [],
+ "HearingImpairedSupported": [],
+ "Hematologic": [],
+ "HighSchool": [
+  "EducationalOrganization"
+ ],
+ "HinduDiet": [],
+ "HinduTemple": [
+  "PlaceOfWorship"
+ ],
+ "HobbyShop": [
+  "Store"
+ ],
+ "HomeAndConstructionBusiness": [
+  "LocalBusiness"
+ ],
+ "HomeGoodsStore": [
+  "Store"
+ ],
+ "Homeopathic": [],
+ "Hospital": [
+  "CivicStructure",
+  "EmergencyService",
+  "MedicalOrganization"
+ ],
+ "Hostel": [
+  "LodgingBusiness"
+ ],
+ "Hotel": [
+  "LodgingBusiness"
+ ],
+ "HotelRoom": [
+  "Room"
+ ],
+ "House": [
+  "Accommodation"
+ ],
+ "HousePainter": [
+  "HomeAndConstructionBusiness"
+ ],
+ "HowItWorksHealthAspect": [],
+ "HowOrWhereHealthAspect": [],
+ "HowTo": [
+  "CreativeWork"
+ ],
+ "HowToDirection": [
+  "CreativeWork",
+  "ListItem"
+ ],
+ "HowToItem": [
+  "ListItem"
+ ],
+ "HowToSection": [
+  "CreativeWork",
+  "ItemList",
+  "ListItem"
+ ],
+ "HowToStep": [
+  "CreativeWork",
+  "ItemList",
+  "ListItem"
+ ],
+ "HowToSupply": [
+  "HowToItem"
+ ],
+ "HowToTip": [
+  "CreativeWork",
+  "ListItem"
+ ],
+ "HowToTool": [
+  "HowToItem"
+ ],
+ "HyperToc": [
+  "CreativeWork"
+ ],
+ "HyperTocEntry": [
+  "CreativeWork"
+ ],
+ "IOSPlatform": [],
+ "IPTCDigitalSourceEnumeration": [
+  "MediaEnumeration"
+ ],
+ "ITAmateurSportsClubCharity": [],
+ "ITAssociativeNetworkCharity": [],
+ "ITCooperativeCharity": [],
+ "ITMutualAidCharity": [],
+ "ITNonprofitType": [
+  "NonprofitType"
+ ],
+ "ITOtherThirdSectorEntityCharity": [],
+ "ITPhilanthropicEntityCharity": [],
+ "ITSocialCompanyCharity": [],
+ "ITSocialCooperativeCharity": [],
+ "ITSocialEnterpriseCharity": [],
+ "ITSocialPromotionCharity": [],
+ "ITSportCompanyCharity": [],
+ "ITVolunteerAssociationCharity": [],
+ "IceCreamShop": [
+  "FoodEstablishment"
+ ],
+ "IgnoreAction": [
+  "AssessAction"
+ ],
+ "ImageGallery": [
+  "MediaGallery"
+ ],
+ "ImageObject": [
+  "MediaObject"
+ ],
+ "ImageObjectSnapshot": [
+  "ImageObject"
+ ],
+ "ImagingTest": [
+  "MedicalTest"
+ ],
+ "InForce": [],
+ "InStock": [],
+ "InStoreOnly": [],
+ "InStorePrepay": [],
+ "IncentiveQualifiedExpenseType": [
+  "Enumeration"
+ ],
+ "IncentiveQualifiedExpenseTypeGoodsOnly": [],
+ "IncentiveQualifiedExpenseTypeGoodsOrServices": [],
+ "IncentiveQualifiedExpenseTypeServicesOnly": [],
+ "IncentiveQualifiedExpenseTypeUtilityBill": [],
+ "IncentiveStatus": [
+  "Enumeration"
+ ],
+ "IncentiveStatusActive": [],
+ "IncentiveStatusInDevelopment": [],
+ "IncentiveStatusOnHold": [],
+ "IncentiveStatusRetired": [],
+ "IncentiveType": [
+  "Enumeration"
+ ],
+ "IncentiveTypeLoan": [],
+ "IncentiveTypeRebateOrSubsidy": [],
+ "IncentiveTypeTaxCredit": [],
+ "IncentiveTypeTaxDeduction": [],
+ "IncentiveTypeTaxWaiver": [],
+ "IndividualPhysician": [
+  "Physician"
+ ],
+ "IndividualProduct": [
+  "Product"
+ ],
+ "Infectious": [],
+ "InfectiousAgentClass": [
+  "MedicalEnumeration"
+ ],
+ "InfectiousDisease": [
+  "MedicalCondition"
+ ],
+ "InformAction": [
+  "CommunicateAction"
+ ],
+ "IngredientsHealthAspect": [],
+ "InsertAction": [
+  "AddAction"
+ ],
+ "InstallAction": [
+  "ConsumeAction"
+ ],
+ "Installment": [],
+ "InstantaneousEvent": [
+  "StructuredValue"
+ ],
+ "InsuranceAgency": [
+  "FinancialService"
+ ],
+ "Intangible": [
+  "Thing"
+ ],
+ "Integer": [
+  "Number"
+ ],
+ "InteractAction": [
+  "Action"
+ ],
+ "InteractionCounter": [
+  "StructuredValue"
+ ],
+ "InternationalTrial": [],
+ "InternetCafe": [
+  "LocalBusiness"
+ ],
+ "InvestmentFund": [
+  "InvestmentOrDeposit"
+ ],
+ "InvestmentOrDeposit": [
+  "FinancialProduct"
+ ],
+ "InviteAction": [
+  "CommunicateAction"
+ ],
+ "Invoice": [
+  "Intangible",
+  "LegalDocument"
+ ],
+ "InvoicePrice": [],
+ "ItemAvailability": [
+  "Enumeration"
+ ],
+ "ItemList": [
+  "Intangible"
+ ],
+ "ItemListOrderAscending": [],
+ "ItemListOrderDescending": [],
+ "ItemListOrderType": [
+  "Enumeration"
+ ],
+ "ItemListUnordered": [],
+ "ItemPage": [
+  "WebPage"
+ ],
+ "JewelryStore": [
+  "Store"
+ ],
+ "JobPosting": [
+  "Intangible"
+ ],
+ "JoinAction": [
+  "InteractAction"
+ ],
+ "Joint": [
+  "AnatomicalStructure"
+ ],
+ "KeepProduct": [],
+ "KosherDiet": [],
+ "LaboratoryScience": [],
+ "LakeBodyOfWater": [
+  "BodyOfWater"
+ ],
+ "Landform": [
+  "Place"
+ ],
+ "LandmarksOrHistoricalBuildings": [
+  "Place"
+ ],
+ "Language": [
+  "Intangible"
+ ],
+ "LaserDiscFormat": [],
+ "LearningResource": [
+  "CreativeWork"
+ ],
+ "LeaveAction": [
+  "InteractAction"
+ ],
+ "LeftHandDriving": [],
+ "LegalForceStatus": [
+  "StatusEnumeration"
+ ],
+ "LegalService": [
+  "LocalBusiness"
+ ],
+ "LegalValueLevel": [
+  "Enumeration"
+ ],
+ "Legislation": [
+  "CreativeWork"
+ ],
+ "LegislationObject": [
+  "Legislation",
+  "MediaObject"
+ ],
+ "LegislativeBuilding": [
+  "GovernmentBuilding"
+ ],
+ "LeisureTimeActivity": [],
+ "LendAction": [
+  "TransferAction"
+ ],
+ "Library": [
+  "LocalBusiness"
+ ],
+ "LibrarySystem": [
+  "Organization"
+ ],
+ "LifestyleModification": [
+  "MedicalEntity"
+ ],
+ "Ligament": [
+  "AnatomicalStructure"
+ ],
+ "LikeAction": [
+  "ReactAction"
+ ],
+ "LimitedAvailability": [],
+ "LimitedByGuaranteeCharity": [],
+ "LinkRole": [
+  "Role"
+ ],
+ "LiquorStore": [
+  "Store"
+ ],
+ "ListItem": [
+  "Intangible"
+ ],
+ "ListPrice": [],
+ "ListenAction": [
+  "ConsumeAction"
+ ],
+ "LiteraryEvent": [
+  "Event"
+ ],
+ "LiveAlbum": [],
+ "LiveBlogPosting": [
+  "BlogPosting"
+ ],
+ "LivingWithHealthAspect": [],
+ "LoanOrCredit": [
+  "FinancialProduct"
+ ],
+ "LocalBusiness": [
+  "Organization",
+  "Place"
+ ],
+ "LocationFeatureSpecification": [
+  "PropertyValue"
+ ],
+ "LockerDelivery": [],
+ "Locksmith": [
+  "HomeAndConstructionBusiness"
+ ],
+ "LodgingBusiness": [
+  "LocalBusiness"
+ ],
+ "LodgingReservation": [
+  "Reservation"
+ ],
+ "LoginAction": [
+  "ControlAction"
+ ],
+ "Longitudinal": [],
+ "LoseAction": [
+  "AchieveAction"
+ ],
+ "LowCalorieDiet": [],
+ "LowFatDiet": [],
+ "LowLactoseDiet": [],
+ "LowSaltDiet": [],
+ "Lung": [],
+ "LymphaticVessel": [
+  "Vessel"
+ ],
+ "MRI": [],
+ "MSRP": [],
+ "MadeToOrder": [],
+ "Male": [],
+ "Manuscript": [
+  "CreativeWork"
+ ],
+ "Map": [
+  "CreativeWork"
+ ],
+ "MapCategoryType": [
+  "Enumeration"
+ ],
+ "MarryAction": [
+  "InteractAction"
+ ],
+ "Mass": [
+  "Quantity"
+ ],
+ "MathSolver": [
+  "CreativeWork"
+ ],
+ "MaximumDoseSchedule": [
+  "DoseSchedule"
+ ],
+ "MaximumRetailPrice": [],
+ "MayTreatHealthAspect": [],
+ "MeasurementMethodEnum": [
+  "Enumeration"
+ ],
+ "MeasurementTypeEnumeration": [
+  "Enumeration"
+ ],
+ "MediaEnumeration": [
+  "Enumeration"
+ ],
+ "MediaGallery": [
+  "CollectionPage"
+ ],
+ "MediaManipulationRatingEnumeration": [
+  "Enumeration"
+ ],
+ "MediaObject": [
+  "CreativeWork"
+ ],
+ "MediaReview": [
+  "Review"
+ ],
+ "MediaReviewItem": [
+  "CreativeWork"
+ ],
+ "MediaSubscription": [
+  "Intangible"
+ ],
+ "MedicalAudience": [
+  "Audience",
+  "PeopleAudience"
+ ],
+ "MedicalAudienceType": [
+  "MedicalEnumeration"
+ ],
+ "MedicalBusiness": [
+  "LocalBusiness"
+ ],
+ "MedicalCause": [
+  "MedicalEntity"
+ ],
+ "MedicalClinic": [
+  "MedicalBusiness",
+  "MedicalOrganization"
+ ],
+ "MedicalCode": [
+  "CategoryCode",
+  "MedicalIntangible"
+ ],
+ "MedicalCondition": [
+  "MedicalEntity"
+ ],
+ "MedicalConditionStage": [
+  "MedicalIntangible"
+ ],
+ "MedicalContraindication": [
+  "MedicalEntity"
+ ],
+ "MedicalDevice": [
+  "MedicalEntity"
+ ],
+ "MedicalDevicePurpose": [
+  "MedicalEnumeration"
+ ],
+ "MedicalEntity": [
+  "Thing"
+ ],
+ "MedicalEnumeration": [
+  "Enumeration"
+ ],
+ "MedicalEvidenceLevel": [
+  "MedicalEnumeration"
+ ],
+ "MedicalGuideline": [
+  "MedicalEntity"
+ ],
+ "MedicalGuidelineContraindication": [
+  "MedicalGuideline"
+ ],
+ "MedicalGuidelineRecommendation": [
+  "MedicalGuideline"
+ ],
+ "MedicalImagingTechnique": [
+  "MedicalEnumeration"
+ ],
+ "MedicalIndication": [
+  "MedicalEntity"
+ ],
+ "MedicalIntangible": [
+  "MedicalEntity"
+ ],
+ "MedicalObservationalStudy": [
+  "MedicalStudy"
+ ],
+ "MedicalObservationalStudyDesign": [
+  "MedicalEnumeration"
+ ],
+ "MedicalOrganization": [
+  "Organization"
+ ],
+ "MedicalProcedure": [
+  "MedicalEntity"
+ ],
+ "MedicalProcedureType": [
+  "MedicalEnumeration"
+ ],
+ "MedicalResearcher": [],
+ "MedicalRiskCalculator": [
+  "MedicalRiskEstimator"
+ ],
+ "MedicalRiskEstimator": [
+  "MedicalEntity"
+ ],
+ "MedicalRiskFactor": [
+  "MedicalEntity"
+ ],
+ "MedicalRiskScore": [
+  "MedicalRiskEstimator"
+ ],
+ "MedicalScholarlyArticle": [
+  "ScholarlyArticle"
+ ],
+ "MedicalSign": [
+  "MedicalSignOrSymptom"
+ ],
+ "MedicalSignOrSymptom": [
+  "MedicalCondition"
+ ],
+ "MedicalSpecialty": [
+  "MedicalEnumeration",
+  "Specialty"
+ ],
+ "MedicalStudy": [
+  "MedicalEntity"
+ ],
+ "MedicalStudyStatus": [
+  "MedicalEnumeration"
+ ],
+ "MedicalSymptom": [
+  "MedicalSignOrSymptom"
+ ],
+ "MedicalTest": [
+  "MedicalEntity"
+ ],
+ "MedicalTestPanel": [
+  "MedicalTest"
+ ],
+ "MedicalTherapy": [
+  "TherapeuticProcedure"
+ ],
+ "MedicalTrial": [
+  "MedicalStudy"
+ ],
+ "MedicalTrialDesign": [
+  "MedicalEnumeration"
+ ],
+ "MedicalWebPage": [
+  "WebPage"
+ ],
+ "MedicineSystem": [
+  "MedicalEnumeration"
+ ],
+ "MeetingRoom": [
+  "Room"
+ ],
+ "MemberProgram": [
+  "Intangible"
+ ],
+ "MemberProgramTier": [
+  "Intangible"
+ ],
+ "MensClothingStore": [
+  "Store"
+ ],
+ "Menu": [
+  "CreativeWork"
+ ],
+ "MenuItem": [
+  "Intangible"
+ ],
+ "MenuSection": [
+  "CreativeWork"
+ ],
+ "MerchantReturnEnumeration": [
+  "Enumeration"
+ ],
+ "MerchantReturnFiniteReturnWindow": [],
+ "MerchantReturnNotPermitted": [],
+ "MerchantReturnPolicy": [
+  "Intangible"
+ ],
+ "MerchantReturnPolicySeasonalOverride": [
+  "Intangible"
+ ],
+ "MerchantReturnUnlimitedWindow": [],
+ "MerchantReturnUnspecified": [],
+ "Message": [
+  "CreativeWork"
+ ],
+ "MiddleSchool": [
+  "EducationalOrganization"
+ ],
+ "Midwifery": [
+  "MedicalBusiness"
+ ],
+ "MinimumAdvertisedPrice": [],
+ "MinorHumanEditsDigitalSource": [],
+ "MisconceptionsHealthAspect": [],
+ "MixedEventAttendanceMode": [],
+ "MixtapeAlbum": [],
+ "MobileApplication": [
+  "SoftwareApplication"
+ ],
+ "MobilePhoneStore": [
+  "Store"
+ ],
+ "MobileWebPlatform": [],
+ "MolecularEntity": [
+  "BioChemEntity"
+ ],
+ "Monday": [],
+ "MonetaryAmount": [
+  "StructuredValue"
+ ],
+ "MonetaryAmountDistribution": [
+  "QuantitativeValueDistribution"
+ ],
+ "MonetaryGrant": [
+  "Grant"
+ ],
+ "MoneyTransfer": [
+  "TransferAction"
+ ],
+ "MortgageLoan": [
+  "LoanOrCredit"
+ ],
+ "Mosque": [
+  "PlaceOfWorship"
+ ],
+ "Motel": [
+  "LodgingBusiness"
+ ],
+ "Motorcycle": [
+  "Vehicle"
+ ],
+ "MotorcycleDealer": [
+  "AutomotiveBusiness"
+ ],
+ "MotorcycleRepair": [
+  "AutomotiveBusiness"
+ ],
+ "MotorizedBicycle": [
+  "Vehicle"
+ ],
+ "Mountain": [
+  "Landform"
+ ],
+ "MoveAction": [
+  "Action"
+ ],
+ "Movie": [
+  "CreativeWork"
+ ],
+ "MovieClip": [
+  "Clip"
+ ],
+ "MovieRentalStore": [
+  "Store"
+ ],
+ "MovieSeries": [
+  "CreativeWorkSeries"
+ ],
+ "MovieTheater": [
+  "CivicStructure",
+  "EntertainmentBusiness"
+ ],
+ "MovingCompany": [
+  "HomeAndConstructionBusiness"
+ ],
+ "MultiCenterTrial": [],
+ "MultiFrameComputationalCaptureDigitalSource": [],
+ "MultiPlayer": [],
+ "MulticellularParasite": [],
+ "Muscle": [
+  "AnatomicalStructure"
+ ],
+ "Musculoskeletal": [],
+ "MusculoskeletalExam": [],
+ "Museum": [
+  "CivicStructure"
+ ],
+ "MusicAlbum": [
+  "MusicPlaylist"
+ ],
+ "MusicAlbumProductionType": [
+  "Enumeration"
+ ],
+ "MusicAlbumReleaseType": [
+  "Enumeration"
+ ],
+ "MusicComposition": [
+  "CreativeWork"
+ ],
+ "MusicEvent": [
+  "Event"
+ ],
+ "MusicGroup": [
+  "PerformingGroup"
+ ],
+ "MusicPlaylist": [
+  "CreativeWork"
+ ],
+ "MusicRecording": [
+  "CreativeWork"
+ ],
+ "MusicRelease": [
+  "MusicPlaylist"
+ ],
+ "MusicReleaseFormatType": [
+  "Enumeration"
+ ],
+ "MusicStore": [
+  "Store"
+ ],
+ "MusicVenue": [
+  "CivicStructure"
+ ],
+ "MusicVideoObject": [
+  "MediaObject"
+ ],
+ "NGO": [
+  "Organization"
+ ],
+ "NLNonprofitType": [
+  "NonprofitType"
+ ],
+ "NailSalon": [
+  "HealthAndBeautyBusiness"
+ ],
+ "NarcoticConsideration": [],
+ "Neck": [],
+ "NegativeFilmDigitalSource": [],
+ "Nerve": [
+  "AnatomicalStructure"
+ ],
+ "Neuro": [],
+ "Neurologic": [],
+ "NewCondition": [],
+ "NewsArticle": [
+  "Article"
+ ],
+ "NewsMediaOrganization": [
+  "Organization"
+ ],
+ "Newspaper": [
+  "Periodical"
+ ],
+ "NightClub": [
+  "EntertainmentBusiness"
+ ],
+ "NoninvasiveProcedure": [],
+ "Nonprofit501a": [],
+ "Nonprofit501c1": [],
+ "Nonprofit501c10": [],
+ "Nonprofit501c11": [],
+ "Nonprofit501c12": [],
+ "Nonprofit501c13": [],
+ "Nonprofit501c14": [],
+ "Nonprofit501c15": [],
+ "Nonprofit501c16": [],
+ "Nonprofit501c17": [],
+ "Nonprofit501c18": [],
+ "Nonprofit501c19": [],
+ "Nonprofit501c2": [],
+ "Nonprofit501c20": [],
+ "Nonprofit501c21": [],
+ "Nonprofit501c22": [],
+ "Nonprofit501c23": [],
+ "Nonprofit501c24": [],
+ "Nonprofit501c25": [],
+ "Nonprofit501c26": [],
+ "Nonprofit501c27": [],
+ "Nonprofit501c28": [],
+ "Nonprofit501c3": [],
+ "Nonprofit501c4": [],
+ "Nonprofit501c5": [],
+ "Nonprofit501c6": [],
+ "Nonprofit501c7": [],
+ "Nonprofit501c8": [],
+ "Nonprofit501c9": [],
+ "Nonprofit501d": [],
+ "Nonprofit501e": [],
+ "Nonprofit501f": [],
+ "Nonprofit501k": [],
+ "Nonprofit501n": [],
+ "Nonprofit501q": [],
+ "Nonprofit527": [],
+ "NonprofitANBI": [],
+ "NonprofitSBBI": [],
+ "NonprofitType": [
+  "Enumeration"
+ ],
+ "Nose": [],
+ "NotInForce": [],
+ "NotYetRecruiting": [],
+ "Notary": [
+  "LegalService"
+ ],
+ "NoteDigitalDocument": [
+  "DigitalDocument"
+ ],
+ "Number": [],
+ "Nursing": [
+  "MedicalBusiness"
+ ],
+ "NutritionInformation": [
+  "StructuredValue"
+ ],
+ "OTC": [],
+ "Observation": [
+  "Intangible",
+  "QuantitativeValue"
+ ],
+ "Observational": [],
+ "Obstetric": [
+  "MedicalBusiness"
+ ],
+ "Occupation": [
+  "Intangible"
+ ],
+ "OccupationalActivity": [],
+ "OccupationalExperienceRequirements": [
+  "Intangible"
+ ],
+ "OccupationalTherapy": [
+  "MedicalTherapy"
+ ],
+ "OceanBodyOfWater": [
+  "BodyOfWater"
+ ],
+ "Offer": [
+  "Intangible"
+ ],
+ "OfferCatalog": [
+  "ItemList"
+ ],
+ "OfferForLease": [
+  "Offer"
+ ],
+ "OfferForPurchase": [
+  "Offer"
+ ],
+ "OfferItemCondition": [
+  "Enumeration"
+ ],
+ "OfferShippingDetails": [
+  "StructuredValue"
+ ],
+ "OfficeEquipmentStore": [
+  "Store"
+ ],
+ "OfficialLegalValue": [],
+ "OfflineEventAttendanceMode": [],
+ "OfflinePermanently": [],
+ "OfflineTemporarily": [],
+ "OnDemandEvent": [
+  "PublicationEvent"
+ ],
+ "OnSitePickup": [],
+ "Oncologic": [
+  "MedicalBusiness"
+ ],
+ "OneTimePayments": [],
+ "Online": [],
+ "OnlineBusiness": [
+  "Organization"
+ ],
+ "OnlineEventAttendanceMode": [],
+ "OnlineFull": [],
+ "OnlineMarketplace": [
+  "OnlineStore"
+ ],
+ "OnlineOnly": [],
+ "OnlineStore": [
+  "OnlineBusiness"
+ ],
+ "OpenTrial": [],
+ "OpeningHoursSpecification": [
+  "StructuredValue"
+ ],
+ "OperatingSystem": [
+  "SoftwareApplication"
+ ],
+ "Ophthalmology": [
+  "MedicalBusiness"
+ ],
+ "OpinionNewsArticle": [
+  "NewsArticle"
+ ],
+ "Optician": [
+  "MedicalBusiness"
+ ],
+ "Optometric": [
+  "MedicalBusiness"
+ ],
+ "Order": [
+  "Intangible",
+  "LegalDocument"
+ ],
+ "OrderAction": [
+  "TradeAction"
+ ],
+ "OrderCancelled": [],
+ "OrderDelivered": [],
+ "OrderInTransit": [],
+ "OrderItem": [
+  "StructuredValue"
+ ],
+ "OrderPaymentDue": [],
+ "OrderPickupAvailable": [],
+ "OrderProblem": [],
+ "OrderProcessing": [],
+ "OrderReturned": [],
+ "OrderStatus": [
+  "StatusEnumeration"
+ ],
+ "Organization": [
+  "Thing"
+ ],
+ "OrganizationRole": [
+  "Role"
+ ],
+ "OrganizeAction": [
+  "Action"
+ ],
+ "OriginalMediaContent": [],
+ "OriginalShippingFees": [],
+ "Osteopathic": [],
+ "Otolaryngologic": [
+  "MedicalBusiness"
+ ],
+ "OutOfStock": [],
+ "OutletStore": [
+  "Store"
+ ],
+ "OverviewHealthAspect": [],
+ "OwnershipInfo": [
+  "StructuredValue"
+ ],
+ "PET": [],
+ "PaidLeave": [],
+ "PaintAction": [
+  "CreateAction"
+ ],
+ "Painting": [
+  "CreativeWork"
+ ],
+ "PalliativeProcedure": [
+  "MedicalProcedure",
+  "MedicalTherapy"
+ ],
+ "Pamphlet": [],
+ "Paperback": [],
+ "ParcelDelivery": [
+  "Intangible"
+ ],
+ "ParcelService": [],
+ "ParentAudience": [
+  "PeopleAudience"
+ ],
+ "ParentalSupport": [],
+ "Park": [
+  "CivicStructure"
+ ],
+ "ParkingFacility": [
+  "CivicStructure"
+ ],
+ "ParkingMap": [],
+ "PartiallyInForce": [],
+ "Pathology": [],
+ "PathologyTest": [
+  "MedicalTest"
+ ],
+ "Patient": [
+  "MedicalAudience",
+  "Person"
+ ],
+ "PatientExperienceHealthAspect": [],
+ "PawnShop": [
+  "Store"
+ ],
+ "PayAction": [
+  "TradeAction"
+ ],
+ "PaymentAutomaticallyApplied": [],
+ "PaymentCard": [
+  "FinancialProduct",
+  "PaymentMethod"
+ ],
+ "PaymentChargeSpecification": [
+  "PriceSpecification"
+ ],
+ "PaymentComplete": [],
+ "PaymentDeclined": [],
+ "PaymentDue": [],
+ "PaymentMethod": [
+  "Intangible"
+ ],
+ "PaymentMethodType": [
+  "Enumeration"
+ ],
+ "PaymentPastDue": [],
+ "PaymentService": [
+  "FinancialProduct",
+  "PaymentMethod"
+ ],
+ "PaymentStatusType": [
+  "StatusEnumeration"
+ ],
+ "Pediatric": [
+  "MedicalBusiness"
+ ],
+ "PeopleAudience": [
+  "Audience"
+ ],
+ "PercutaneousProcedure": [],
+ "PerformAction": [
+  "PlayAction"
+ ],
+ "PerformanceRole": [
+  "Role"
+ ],
+ "PerformingArtsEvent": [
+  "Event"
+ ],
+ "PerformingArtsTheater": [
+  "CivicStructure"
+ ],
+ "PerformingGroup": [
+  "Organization"
+ ],
+ "Periodical": [
+  "CreativeWorkSeries"
+ ],
+ "Permit": [
+  "Intangible"
+ ],
+ "Person": [
+  "Thing"
+ ],
+ "PetStore": [
+  "Store"
+ ],
+ "Pharmacy": [
+  "MedicalBusiness",
+  "MedicalOrganization"
+ ],
+ "PharmacySpecialty": [],
+ "PhoneCarrierPayment": [],
+ "Photograph": [
+  "CreativeWork"
+ ],
+ "PhotographAction": [
+  "CreateAction"
+ ],
+ "PhysicalActivity": [
+  "LifestyleModification"
+ ],
+ "PhysicalActivityCategory": [
+  "Enumeration"
+ ],
+ "PhysicalExam": [
+  "MedicalEnumeration",
+  "MedicalProcedure"
+ ],
+ "PhysicalTherapy": [
+  "MedicalTherapy"
+ ],
+ "Physician": [
+  "MedicalBusiness",
+  "MedicalOrganization"
+ ],
+ "PhysiciansOffice": [
+  "Physician"
+ ],
+ "Physiotherapy": [
+  "MedicalBusiness"
+ ],
+ "Place": [
+  "Thing"
+ ],
+ "PlaceOfWorship": [
+  "CivicStructure"
+ ],
+ "PlaceboControlledTrial": [],
+ "PlanAction": [
+  "OrganizeAction"
+ ],
+ "PlasticSurgery": [
+  "MedicalBusiness"
+ ],
+ "Play": [
+  "CreativeWork"
+ ],
+ "PlayAction": [
+  "Action"
+ ],
+ "PlayGameAction": [
+  "ConsumeAction"
+ ],
+ "Playground": [
+  "CivicStructure"
+ ],
+ "Plumber": [
+  "HomeAndConstructionBusiness"
+ ],
+ "PodcastEpisode": [
+  "Episode"
+ ],
+ "PodcastSeason": [
+  "CreativeWorkSeason"
+ ],
+ "PodcastSeries": [
+  "CreativeWorkSeries"
+ ],
+ "Podiatric": [
+  "MedicalBusiness"
+ ],
+ "PoliceStation": [
+  "CivicStructure",
+  "EmergencyService"
+ ],
+ "PoliticalParty": [
+  "Organization"
+ ],
+ "Pond": [
+  "BodyOfWater"
+ ],
+ "PositiveFilmDigitalSource": [],
+ "PostOffice": [
+  "GovernmentOffice"
+ ],
+ "PostalAddress": [
+  "ContactPoint"
+ ],
+ "PostalCodeRangeSpecification": [
+  "StructuredValue"
+ ],
+ "Poster": [
+  "CreativeWork"
+ ],
+ "PotentialActionStatus": [],
+ "PreOrder": [],
+ "PreOrderAction": [
+  "TradeAction"
+ ],
+ "PreSale": [],
+ "PregnancyHealthAspect": [],
+ "PrependAction": [
+  "InsertAction"
+ ],
+ "Preschool": [
+  "EducationalOrganization"
+ ],
+ "PrescriptionOnly": [],
+ "PresentationDigitalDocument": [
+  "DigitalDocument"
+ ],
+ "PreventionHealthAspect": [],
+ "PreventionIndication": [
+  "MedicalIndication"
+ ],
+ "PriceComponentTypeEnumeration": [
+  "Enumeration"
+ ],
+ "PriceSpecification": [
+  "StructuredValue"
+ ],
+ "PriceTypeEnumeration": [
+  "Enumeration"
+ ],
+ "PrimaryCare": [
+  "MedicalBusiness"
+ ],
+ "PrintDigitalSource": [],
+ "Prion": [],
+ "Product": [
+  "Thing"
+ ],
+ "ProductCollection": [
+  "Collection",
+  "Product"
+ ],
+ "ProductGroup": [
+  "Product",
+  "Classifier",
+  "Collection"
+ ],
+ "ProductModel": [
+  "Product"
+ ],
+ "ProductReturnEnumeration": [
+  "Enumeration"
+ ],
+ "ProductReturnFiniteReturnWindow": [],
+ "ProductReturnNotPermitted": [],
+ "ProductReturnPolicy": [
+  "Intangible"
+ ],
+ "ProductReturnUnlimitedWindow": [],
+ "ProductReturnUnspecified": [],
+ "ProfessionalService": [
+  "LocalBusiness"
+ ],
+ "ProfilePage": [
+  "WebPage"
+ ],
+ "PrognosisHealthAspect": [],
+ "ProgramMembership": [
+  "Intangible"
+ ],
+ "Project": [
+  "Organization"
+ ],
+ "PronounceableText": [
+  "Text"
+ ],
+ "Property": [
+  "Intangible"
+ ],
+ "PropertyValue": [
+  "StructuredValue"
+ ],
+ "PropertyValueSpecification": [
+  "Intangible"
+ ],
+ "Protein": [
+  "BioChemEntity"
+ ],
+ "Protozoa": [],
+ "Psychiatric": [
+  "MedicalBusiness"
+ ],
+ "PsychologicalTreatment": [
+  "TherapeuticProcedure"
+ ],
+ "PublicHealth": [
+  "MedicalBusiness"
+ ],
+ "PublicHolidays": [],
+ "PublicSwimmingPool": [
+  "SportsActivityLocation"
+ ],
+ "PublicToilet": [
+  "CivicStructure"
+ ],
+ "PublicationEvent": [
+  "Event"
+ ],
+ "PublicationIssue": [
+  "CreativeWork"
+ ],
+ "PublicationVolume": [
+  "CreativeWork"
+ ],
+ "Pulmonary": [],
+ "PurchaseType": [
+  "Enumeration"
+ ],
+ "PurchaseTypeLease": [],
+ "PurchaseTypeNewPurchase": [],
+ "PurchaseTypeTradeIn": [],
+ "PurchaseTypeUsedPurchase": [],
+ "QAPage": [
+  "WebPage"
+ ],
+ "QualitativeValue": [
+  "Enumeration"
+ ],
+ "QuantitativeValue": [
+  "StructuredValue"
+ ],
+ "QuantitativeValueDistribution": [
+  "StructuredValue"
+ ],
+ "Quantity": [],
+ "Question": [
+  "Comment"
+ ],
+ "Quiz": [
+  "LearningResource"
+ ],
+ "Quotation": [
+  "CreativeWork"
+ ],
+ "QuoteAction": [
+  "TradeAction"
+ ],
+ "RVPark": [
+  "CivicStructure"
+ ],
+ "RadiationTherapy": [
+  "MedicalTherapy"
+ ],
+ "RadioBroadcastService": [
+  "BroadcastService"
+ ],
+ "RadioChannel": [
+  "BroadcastChannel"
+ ],
+ "RadioClip": [
+  "Clip"
+ ],
+ "RadioEpisode": [
+  "Episode"
+ ],
+ "RadioSeason": [
+  "CreativeWorkSeason"
+ ],
+ "RadioSeries": [
+  "CreativeWorkSeries"
+ ],
+ "RadioStation": [
+  "LocalBusiness"
+ ],
+ "Radiography": [],
+ "RandomizedTrial": [],
+ "Rating": [
+  "Intangible"
+ ],
+ "ReactAction": [
+  "AssessAction"
+ ],
+ "ReadAction": [
+  "ConsumeAction"
+ ],
+ "ReadPermission": [],
+ "RealEstateAgent": [
+  "LocalBusiness"
+ ],
+ "RealEstateListing": [
+  "WebPage"
+ ],
+ "RearWheelDriveConfiguration": [],
+ "ReceiveAction": [
+  "TransferAction"
+ ],
+ "Recipe": [
+  "HowTo"
+ ],
+ "Recommendation": [
+  "Review"
+ ],
+ "RecommendedDoseSchedule": [
+  "DoseSchedule"
+ ],
+ "Recruiting": [],
+ "RecyclingCenter": [
+  "LocalBusiness"
+ ],
+ "ReducedRelevanceForChildrenConsideration": [],
+ "RefundTypeEnumeration": [
+  "Enumeration"
+ ],
+ "RefurbishedCondition": [],
+ "RegisterAction": [
+  "InteractAction"
+ ],
+ "Registry": [],
+ "RegularPrice": [],
+ "ReimbursementCap": [],
+ "RejectAction": [
+  "AllocateAction"
+ ],
+ "RelatedTopicsHealthAspect": [],
+ "RemixAlbum": [],
+ "Renal": [],
+ "RentAction": [
+  "TradeAction"
+ ],
+ "RentalCarReservation": [
+  "Reservation"
+ ],
+ "RentalVehicleUsage": [],
+ "RepaymentSpecification": [
+  "StructuredValue"
+ ],
+ "ReplaceAction": [
+  "UpdateAction"
+ ],
+ "ReplyAction": [
+  "CommunicateAction"
+ ],
+ "Report": [
+  "Article"
+ ],
+ "ReportageNewsArticle": [
+  "NewsArticle"
+ ],
+ "ReportedDoseSchedule": [
+  "DoseSchedule"
+ ],
+ "ResearchOrganization": [
+  "Organization"
+ ],
+ "ResearchProject": [
+  "Project"
+ ],
+ "Researcher": [
+  "Audience"
+ ],
+ "Reservation": [
+  "Intangible"
+ ],
+ "ReservationCancelled": [],
+ "ReservationConfirmed": [],
+ "ReservationHold": [],
+ "ReservationPackage": [
+  "Reservation"
+ ],
+ "ReservationPending": [],
+ "ReservationStatusType": [
+  "StatusEnumeration"
+ ],
+ "ReserveAction": [
+  "PlanAction"
+ ],
+ "Reserved": [],
+ "Reservoir": [
+  "BodyOfWater"
+ ],
+ "ResetPasswordAction": [
+  "ControlAction"
+ ],
+ "Residence": [
+  "Place"
+ ],
+ "Resort": [
+  "LodgingBusiness"
+ ],
+ "RespiratoryTherapy": [
+  "MedicalTherapy"
+ ],
+ "Restaurant": [
+  "FoodEstablishment"
+ ],
+ "RestockingFees": [],
+ "RestrictedDiet": [
+  "Enumeration"
+ ],
+ "ResultsAvailable": [],
+ "ResultsNotAvailable": [],
+ "ResumeAction": [
+  "ControlAction"
+ ],
+ "Retail": [],
+ "ReturnAction": [
+  "TransferAction"
+ ],
+ "ReturnAtKiosk": [],
+ "ReturnByMail": [],
+ "ReturnFeesCustomerResponsibility": [],
+ "ReturnFeesEnumeration": [
+  "Enumeration"
+ ],
+ "ReturnInStore": [],
+ "ReturnLabelCustomerResponsibility": [],
+ "ReturnLabelDownloadAndPrint": [],
+ "ReturnLabelInBox": [],
+ "ReturnLabelSourceEnumeration": [
+  "Enumeration"
+ ],
+ "ReturnMethodEnumeration": [
+  "Enumeration"
+ ],
+ "ReturnShippingFees": [],
+ "Review": [
+  "CreativeWork"
+ ],
+ "ReviewAction": [
+  "AssessAction"
+ ],
+ "ReviewNewsArticle": [
+  "CriticReview",
+  "NewsArticle"
+ ],
+ "Rheumatologic": [],
+ "RightHandDriving": [],
+ "RisksOrComplicationsHealthAspect": [],
+ "RiverBodyOfWater": [
+  "BodyOfWater"
+ ],
+ "Role": [
+  "Intangible"
+ ],
+ "RoofingContractor": [
+  "HomeAndConstructionBusiness"
+ ],
+ "Room": [
+  "Accommodation"
+ ],
+ "RsvpAction": [
+  "InformAction"
+ ],
+ "RsvpResponseMaybe": [],
+ "RsvpResponseNo": [],
+ "RsvpResponseType": [
+  "Enumeration"
+ ],
+ "RsvpResponseYes": [],
+ "RuntimePlatform": [
+  "SoftwareApplication"
+ ],
+ "SRP": [],
+ "SafetyHealthAspect": [],
+ "SaleEvent": [
+  "Event"
+ ],
+ "SalePrice": [],
+ "SatireOrParodyContent": [],
+ "SatiricalArticle": [
+  "Article"
+ ],
+ "Saturday": [],
+ "Schedule": [
+  "Intangible"
+ ],
+ "ScheduleAction": [
+  "PlanAction"
+ ],
+ "ScholarlyArticle": [
+  "Article"
+ ],
+ "School": [
+  "EducationalOrganization"
+ ],
+ "SchoolDistrict": [
+  "AdministrativeArea"
+ ],
+ "ScreenCaptureDigitalSource": [],
+ "ScreeningEvent": [
+  "Event"
+ ],
+ "ScreeningHealthAspect": [],
+ "Sculpture": [
+  "CreativeWork"
+ ],
+ "SeaBodyOfWater": [
+  "BodyOfWater"
+ ],
+ "SearchAction": [
+  "Action"
+ ],
+ "SearchRescueOrganization": [
+  "Organization"
+ ],
+ "SearchResultsPage": [
+  "WebPage"
+ ],
+ "Season": [
+  "CreativeWork"
+ ],
+ "Seat": [
+  "Intangible"
+ ],
+ "SeatingMap": [],
+ "SeeDoctorHealthAspect": [],
+ "SeekToAction": [
+  "Action"
+ ],
+ "SelfCareHealthAspect": [],
+ "SelfStorage": [
+  "LocalBusiness"
+ ],
+ "SellAction": [
+  "TradeAction"
+ ],
+ "SendAction": [
+  "TransferAction"
+ ],
+ "SequentialArt": [
+  "Book",
+  "VisualArtwork"
+ ],
+ "Series": [
+  "Intangible"
+ ],
+ "Service": [
+  "Intangible"
+ ],
+ "ServiceChannel": [
+  "Intangible"
+ ],
+ "ServicePeriod": [
+  "StructuredValue"
+ ],
+ "SexualContentConsideration": [],
+ "ShareAction": [
+  "CommunicateAction"
+ ],
+ "SheetMusic": [
+  "CreativeWork"
+ ],
+ "ShippingConditions": [
+  "StructuredValue"
+ ],
+ "ShippingDeliveryTime": [
+  "StructuredValue"
+ ],
+ "ShippingRateSettings": [
+  "StructuredValue"
+ ],
+ "ShippingService": [
+  "StructuredValue"
+ ],
+ "ShoeStore": [
+  "Store"
+ ],
+ "ShoppingCenter": [
+  "LocalBusiness"
+ ],
+ "ShortStory": [
+  "CreativeWork"
+ ],
+ "SideEffectsHealthAspect": [],
+ "SingleBlindedTrial": [],
+ "SingleCenterTrial": [],
+ "SingleFamilyResidence": [
+  "House"
+ ],
+ "SinglePlayer": [],
+ "SingleRelease": [],
+ "SiteNavigationElement": [
+  "WebPageElement"
+ ],
+ "SizeGroupEnumeration": [
+  "Enumeration"
+ ],
+ "SizeSpecification": [
+  "QualitativeValue"
+ ],
+ "SizeSystemEnumeration": [
+  "Enumeration"
+ ],
+ "SizeSystemImperial": [],
+ "SizeSystemMetric": [],
+ "SkiResort": [
+  "Resort",
+  "SportsActivityLocation"
+ ],
+ "Skin": [],
+ "SocialEvent": [
+  "Event"
+ ],
+ "SocialMediaPosting": [
+  "Article"
+ ],
+ "SoftwareApplication": [
+  "CreativeWork"
+ ],
+ "SoftwareSourceCode": [
+  "CreativeWork"
+ ],
+ "SoldOut": [],
+ "SolveMathAction": [
+  "Action"
+ ],
+ "SomeProducts": [
+  "Product"
+ ],
+ "SoundtrackAlbum": [],
+ "SpeakableSpecification": [
+  "Intangible"
+ ],
+ "SpecialAnnouncement": [
+  "CreativeWork"
+ ],
+ "Specialty": [
+  "Enumeration"
+ ],
+ "SpeechPathology": [],
+ "SpokenWordAlbum": [],
+ "SportingGoodsStore": [
+  "Store"
+ ],
+ "SportsActivityLocation": [
+  "LocalBusiness"
+ ],
+ "SportsClub": [
+  "SportsActivityLocation"
+ ],
+ "SportsEvent": [
+  "Event"
+ ],
+ "SportsOrganization": [
+  "Organization"
+ ],
+ "SportsTeam": [
+  "SportsOrganization"
+ ],
+ "SpreadsheetDigitalDocument": [
+  "DigitalDocument"
+ ],
+ "StadiumOrArena": [
+  "CivicStructure",
+  "SportsActivityLocation"
+ ],
+ "StagedContent": [],
+ "StagesHealthAspect": [],
+ "State": [
+  "AdministrativeArea"
+ ],
+ "Statement": [
+  "CreativeWork"
+ ],
+ "StatisticalPopulation": [
+  "Intangible"
+ ],
+ "StatisticalVariable": [
+  "ConstraintNode"
+ ],
+ "StatusEnumeration": [
+  "Enumeration"
+ ],
+ "SteeringPositionValue": [
+  "QualitativeValue"
+ ],
+ "Store": [
+  "LocalBusiness"
+ ],
+ "StoreCreditRefund": [],
+ "StrengthTraining": [],
+ "StrikethroughPrice": [],
+ "StructuredValue": [
+  "Intangible"
+ ],
+ "StudioAlbum": [],
+ "SubscribeAction": [
+  "InteractAction"
+ ],
+ "Subscription": [],
+ "Substance": [
+  "MedicalEntity"
+ ],
+ "SubwayStation": [
+  "CivicStructure"
+ ],
+ "Suite": [
+  "Accommodation"
+ ],
+ "Sunday": [],
+ "SuperficialAnatomy": [
+  "MedicalEntity"
+ ],
+ "Surgical": [],
+ "SurgicalProcedure": [
+  "MedicalProcedure"
+ ],
+ "SuspendAction": [
+  "ControlAction"
+ ],
+ "Suspended": [],
+ "Syllabus": [
+  "LearningResource"
+ ],
+ "SymptomsHealthAspect": [],
+ "Synagogue": [
+  "PlaceOfWorship"
+ ],
+ "TVClip": [
+  "Clip"
+ ],
+ "TVEpisode": [
+  "Episode"
+ ],
+ "TVSeason": [
+  "CreativeWork",
+  "CreativeWorkSeason"
+ ],
+ "TVSeries": [
+  "CreativeWork",
+  "CreativeWorkSeries"
+ ],
+ "Table": [
+  "WebPageElement"
+ ],
+ "TakeAction": [
+  "TransferAction"
+ ],
+ "TattooParlor": [
+  "HealthAndBeautyBusiness"
+ ],
+ "Taxi": [
+  "Service"
+ ],
+ "TaxiReservation": [
+  "Reservation"
+ ],
+ "TaxiService": [
+  "Service"
+ ],
+ "TaxiStand": [
+  "CivicStructure"
+ ],
+ "TaxiVehicleUsage": [],
+ "Taxon": [
+  "Thing"
+ ],
+ "TechArticle": [
+  "Article"
+ ],
+ "TelevisionChannel": [
+  "BroadcastChannel"
+ ],
+ "TelevisionStation": [
+  "LocalBusiness"
+ ],
+ "TennisComplex": [
+  "SportsActivityLocation"
+ ],
+ "Terminated": [],
+ "Text": [],
+ "TextDigitalDocument": [
+  "DigitalDocument"
+ ],
+ "TextObject": [
+  "MediaObject"
+ ],
+ "TheaterEvent": [
+  "Event"
+ ],
+ "TheaterGroup": [
+  "PerformingGroup"
+ ],
+ "Therapeutic": [],
+ "TherapeuticProcedure": [
+  "MedicalProcedure"
+ ],
+ "Thesis": [
+  "CreativeWork"
+ ],
+ "Thing": [],
+ "Throat": [],
+ "Thursday": [],
+ "Ticket": [
+  "Intangible"
+ ],
+ "TieAction": [
+  "AchieveAction"
+ ],
+ "TierBenefitEnumeration": [
+  "Enumeration"
+ ],
+ "TierBenefitLoyaltyPoints": [],
+ "TierBenefitLoyaltyPrice": [],
+ "TierBenefitLoyaltyReturns": [],
+ "TierBenefitLoyaltyShipping": [],
+ "Time": [],
+ "TipAction": [
+  "TradeAction"
+ ],
+ "TireShop": [
+  "Store"
+ ],
+ "TobaccoNicotineConsideration": [],
+ "TollFree": [],
+ "TouristAttraction": [
+  "Place"
+ ],
+ "TouristDestination": [
+  "Place"
+ ],
+ "TouristInformationCenter": [
+  "LocalBusiness"
+ ],
+ "TouristTrip": [
+  "Trip"
+ ],
+ "Toxicologic": [],
+ "ToyStore": [
+  "Store"
+ ],
+ "TrackAction": [
+  "FindAction"
+ ],
+ "TradeAction": [
+  "Action"
+ ],
+ "TraditionalChinese": [],
+ "TrainReservation": [
+  "Reservation"
+ ],
+ "TrainStation": [
+  "CivicStructure"
+ ],
+ "TrainTrip": [
+  "Trip"
+ ],
+ "TrainedAlgorithmicMediaDigitalSource": [],
+ "TransferAction": [
+  "Action"
+ ],
+ "TransformedContent": [],
+ "TransitMap": [],
+ "TravelAction": [
+  "MoveAction"
+ ],
+ "TravelAgency": [
+  "LocalBusiness"
+ ],
+ "TreatmentIndication": [
+  "MedicalIndication"
+ ],
+ "TreatmentsHealthAspect": [],
+ "Trip": [
+  "Intangible"
+ ],
+ "TripleBlindedTrial": [],
+ "True": [],
+ "Tuesday": [],
+ "TypeAndQuantityNode": [
+  "StructuredValue"
+ ],
+ "TypesHealthAspect": [],
+ "UKNonprofitType": [
+  "NonprofitType"
+ ],
+ "UKTrust": [],
+ "URL": [
+  "Text"
+ ],
+ "USNonprofitType": [
+  "NonprofitType"
+ ],
+ "Ultrasound": [],
+ "UnRegisterAction": [
+  "InteractAction"
+ ],
+ "UnclassifiedAdultConsideration": [],
+ "UnemploymentSupport": [],
+ "UnincorporatedAssociationCharity": [],
+ "UnitPriceSpecification": [
+  "PriceSpecification"
+ ],
+ "UnofficialLegalValue": [],
+ "UpdateAction": [
+  "Action"
+ ],
+ "Urologic": [],
+ "UsageOrScheduleHealthAspect": [],
+ "UseAction": [
+  "ConsumeAction"
+ ],
+ "UsedCondition": [],
+ "UserBlocks": [
+  "UserInteraction"
+ ],
+ "UserCheckins": [
+  "UserInteraction"
+ ],
+ "UserComments": [
+  "UserInteraction"
+ ],
+ "UserDownloads": [
+  "UserInteraction"
+ ],
+ "UserInteraction": [
+  "Event"
+ ],
+ "UserLikes": [
+  "UserInteraction"
+ ],
+ "UserPageVisits": [
+  "UserInteraction"
+ ],
+ "UserPlays": [
+  "UserInteraction"
+ ],
+ "UserPlusOnes": [
+  "UserInteraction"
+ ],
+ "UserReview": [
+  "Review"
+ ],
+ "UserTweets": [
+  "UserInteraction"
+ ],
+ "VacationRental": [
+  "LodgingBusiness"
+ ],
+ "VeganDiet": [],
+ "VegetarianDiet": [],
+ "Vehicle": [
+  "Product"
+ ],
+ "Vein": [
+  "Vessel"
+ ],
+ "VenueMap": [],
+ "Vessel": [
+  "AnatomicalStructure"
+ ],
+ "VeterinaryCare": [
+  "MedicalOrganization"
+ ],
+ "VideoGallery": [
+  "MediaGallery"
+ ],
+ "VideoGame": [
+  "Game",
+  "SoftwareApplication"
+ ],
+ "VideoGameClip": [
+  "Clip"
+ ],
+ "VideoGameSeries": [
+  "CreativeWorkSeries"
+ ],
+ "VideoObject": [
+  "MediaObject"
+ ],
+ "VideoObjectSnapshot": [
+  "VideoObject"
+ ],
+ "ViewAction": [
+  "ConsumeAction"
+ ],
+ "VinylFormat": [],
+ "ViolenceConsideration": [],
+ "VirtualLocation": [
+  "Intangible"
+ ],
+ "VirtualRecordingDigitalSource": [],
+ "Virus": [],
+ "VisualArtsEvent": [
+  "Event"
+ ],
+ "VisualArtwork": [
+  "CreativeWork"
+ ],
+ "VitalSign": [
+  "MedicalSign"
+ ],
+ "Volcano": [
+  "Landform"
+ ],
+ "VoteAction": [
+  "ChooseAction"
+ ],
+ "WPAdBlock": [
+  "WebPageElement"
+ ],
+ "WPFooter": [
+  "WebPageElement"
+ ],
+ "WPHeader": [
+  "WebPageElement"
+ ],
+ "WPSideBar": [
+  "WebPageElement"
+ ],
+ "WantAction": [
+  "ReactAction"
+ ],
+ "WarrantyPromise": [
+  "StructuredValue",
+  "MutualContractualAgreement"
+ ],
+ "WarrantyScope": [
+  "Enumeration"
+ ],
+ "WatchAction": [
+  "ConsumeAction"
+ ],
+ "Waterfall": [
+  "BodyOfWater"
+ ],
+ "WeaponConsideration": [],
+ "WearAction": [
+  "UseAction"
+ ],
+ "WearableMeasurementBack": [],
+ "WearableMeasurementChestOrBust": [],
+ "WearableMeasurementCollar": [],
+ "WearableMeasurementCup": [],
+ "WearableMeasurementHeight": [],
+ "WearableMeasurementHips": [],
+ "WearableMeasurementInseam": [],
+ "WearableMeasurementLength": [],
+ "WearableMeasurementOutsideLeg": [],
+ "WearableMeasurementSleeve": [],
+ "WearableMeasurementTypeEnumeration": [
+  "MeasurementTypeEnumeration"
+ ],
+ "WearableMeasurementWaist": [],
+ "WearableMeasurementWidth": [],
+ "WearableSizeGroupBig": [],
+ "WearableSizeGroupBoys": [],
+ "WearableSizeGroupEnumeration": [
+  "SizeGroupEnumeration"
+ ],
+ "WearableSizeGroupExtraShort": [],
+ "WearableSizeGroupExtraTall": [],
+ "WearableSizeGroupGirls": [],
+ "WearableSizeGroupHusky": [],
+ "WearableSizeGroupInfants": [],
+ "WearableSizeGroupJuniors": [],
+ "WearableSizeGroupMaternity": [],
+ "WearableSizeGroupMens": [],
+ "WearableSizeGroupMisses": [],
+ "WearableSizeGroupPetite": [],
+ "WearableSizeGroupPlus": [],
+ "WearableSizeGroupRegular": [],
+ "WearableSizeGroupShort": [],
+ "WearableSizeGroupTall": [],
+ "WearableSizeGroupWomens": [],
+ "WearableSizeSystemAU": [],
+ "WearableSizeSystemBR": [],
+ "WearableSizeSystemCN": [],
+ "WearableSizeSystemContinental": [],
+ "WearableSizeSystemDE": [],
+ "WearableSizeSystemEN13402": [],
+ "WearableSizeSystemEnumeration": [
+  "SizeSystemEnumeration"
+ ],
+ "WearableSizeSystemEurope": [],
+ "WearableSizeSystemFR": [],
+ "WearableSizeSystemGS1": [],
+ "WearableSizeSystemIT": [],
+ "WearableSizeSystemJP": [],
+ "WearableSizeSystemMX": [],
+ "WearableSizeSystemUK": [],
+ "WearableSizeSystemUS": [],
+ "WebAPI": [
+  "Service"
+ ],
+ "WebApplication": [
+  "SoftwareApplication"
+ ],
+ "WebContent": [
+  "CreativeWork"
+ ],
+ "WebPage": [
+  "CreativeWork"
+ ],
+ "WebPageElement": [
+  "CreativeWork"
+ ],
+ "WebSite": [
+  "CreativeWork"
+ ],
+ "Wednesday": [],
+ "WesternConventional": [],
+ "Wholesale": [],
+ "WholesaleStore": [
+  "Store"
+ ],
+ "WinAction": [
+  "AchieveAction"
+ ],
+ "Winery": [
+  "FoodEstablishment"
+ ],
+ "Withdrawn": [],
+ "WorkBasedProgram": [
+  "EducationalOccupationalProgram"
+ ],
+ "WorkersUnion": [
+  "Organization"
+ ],
+ "WriteAction": [
+  "CreateAction"
+ ],
+ "WritePermission": [],
+ "XPathType": [
+  "Text"
+ ],
+ "XRay": [],
+ "ZoneBoardingPolicy": [],
+ "Zoo": [
+  "CivicStructure"
+ ]
+}

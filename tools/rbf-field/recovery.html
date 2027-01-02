@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q24 · Recovery per additional check</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b28;color:#eff5fa;font:16px/1.5 system-ui}main{max-width:1000px;margin:auto;padding:32px 22px}h1,h2{line-height:1.15;letter-spacing:-.03em;margin:.4em 0}h1{font-size:clamp(30px,5vw,52px)}small,b{color:#7dedcf}small{letter-spacing:.13em}p{color:#bfd0e0}section{border-top:1px solid #425566;padding:20px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}article{background:#192b3b;border-radius:12px;padding:18px}article p{margin:.4em 0}button,select{font:inherit;max-width:100%;padding:7px 10px;background:#142438;color:white;border:1px solid #688097;border-radius:6px;margin:4px}button{cursor:pointer}button:hover{background:#295075}table{font-variant-numeric:tabular-nums;width:100%;border-collapse:collapse}td,th{padding:8px 3px;border-bottom:1px solid #33495a;text-align:right}td:first-child,th:first-child{text-align:left}.lead{font-size:27px;font-weight:650}.amber{color:#ffc578}.pair{display:grid;grid-template-columns:32px auto 50px;gap:8px;align-items:center;font-size:14px;margin:7px 0}.track{background:#132233;border-radius:2px;padding:3px 0;position:relative}.track:after{content:"";position:absolute;top:0;bottom:0;left:25%;border-left:1px solid #b7c9d8}.track i{display:block;height:8px;margin:3px 0;background:#79ecd2}.track i+i{background:#ffc578}.keys{font-size:14px}.sample{display:flex;flex-wrap:wrap;margin:6px 0}.sample button{font-size:14px}.hit{border-color:#7dedcf}.miss{border-color:#ffc578}#detail{overflow-wrap:anywhere}#example{margin:8px 0}.note{font-size:14px} @media(max-width:670px){.grid{grid-template-columns:1fr}main{padding:15px}td,th{font-size:13px;overflow-wrap:anywhere}table{table-layout:fixed}th:first-child{width:30%}select{max-width:calc(100% - 10px)}article{padding:14px}}
+</style>
+<main>
+<small>YUBIOS &nbsp; / &nbsp; PR 342 &nbsp; / &nbsp; Q24</small>
+<h1>What is another answer worth?</h1>
+<p>On 350 fresh presets, both two-question queues reached 179 correct. Buying one answer at a time reached 186. Randomizing the order among eligible records averaged 185.94. The evidence helped, but the ranking did not establish an advantage.</p>
+<label>Audit <select id="cohort"><option value="nested_directional">Fresh · directional</option><option value="nested_fixed">Fresh · fixed</option><option value="original_directional">Original · directional</option><option value="original_fixed">Original · fixed</option></select></label>
+<section>
+<div class="grid"><article><small>PRIMARY · TWO CHECKS AT A TIME</small><p class="lead" id="comp"></p><p id="c1"></p></article>
+<article><small>SECONDARY · ONE AT A TIME</small><p class="lead" id="single"></p><p id="c2"></p></article></div>
+<h2>Same reserve budget</h2><p id="budget"></p>
+<table><thead><tr><th>Policy</th><th>Correct</th><th>Repairs</th><th>Harms</th><th>Extra checks</th></tr></thead><tbody id="table"></tbody></table>
+<p class="note">The first three comparisons start from the panel. One-at-a-time starts from the free seven-family decision. “Free” means no additional field lookups.</p>
+</section>
+<section class="grid"><article><small>GAIN PER 100 EXTRA CHECKS</small>
+<h2>Estimates versus outcomes</h2><p class="keys"><b>Model estimate</b> &nbsp; <span class="amber">Observed net</span></p>
+<div id="chart"></div><p class="note">Five nearly equal groups, highest estimated gain first. Numbers at right show observed net correct per 100 checks relative to free reconsideration. The vertical line marks zero.</p></article>
+<div><h2>Did the queue find the misses?</h2><p id="found"></p><div class="sample" id="sample"></div><p class="keys">Select a preset. <b>Teal</b> means recovered by one-at-a-time. <span class="amber">Amber</span> means still wrong.</p></div>
+</section>
+<section><h2>Inspect a decision</h2>
+<select id="example" aria-label="Preset"></select>
+<article id="detail" aria-live="polite"></article>
+<p class="note">Every tree can be replayed retrospectively. Unselected rows used no tree answers in that strategy. A yes refers to the preset’s editor options. Ground truth comes from the preset family. Source · OpenStreetMap iD tagging schema, ISC. The original cohort was already analyzed in Q23.</p></section>
+</main>
+<script>
+const {results,records}=__DATA__, $=id=>document.getElementById(id);
+const rows=()=>records[$('cohort').value];
+function show(i){
+ $('example').value=i;const r=rows()[i],box=$('detail');box.replaceChildren();
+ function line(s,cls){let a=document.createElement('p');a.textContent=s;if(cls)a.className=cls;box.append(a)}
+ const checks=v=>Object.entries(v).map(([k,b])=>k+' '+(b?'yes':'no')).join(', ')||'none';
+ line(r.name+' · '+r.gold,'lead');
+ line('Primary checks · '+checks(r.primary));
+ line('Panel → '+r.first+'   /   Free reconsideration → '+r.free);
+ line('Two-answer rank '+r.rank+' · predicted '+(100*r.estimate).toFixed(2)+' net per 100 checks');
+ line('Q23 '+(r.q23?'reviewed':'skipped')+' · Q24 '+(r.q24?'reviewed':'skipped'));
+ line('If reviewed · '+checks(r.reserve)+' → '+r.if_reviewed);
+ line('One-at-a-time · '+(r.single_checks.map(([at,j,b])=>'#'+at+' '+j+' '+(b?'yes':'no')).join(', ')||'no checks')+' → '+r.single,r.single===r.gold?'':'amber')
+}
+function draw(){
+ const s=results[$('cohort').value],rs=rows(),miss=rs.filter(r=>!r.q23&&r.realized_panel===1);
+ $('comp').textContent=s.q23.correct+' → '+s.q24.correct+' correct';
+ $('c1').textContent=s.vs_q23.repairs+' repairs and '+s.vs_q23.harms+' harms versus the risk queue. '+(s.parent_test?'Parent-group p = '+s.parent_test.upper_p+'.':'Retrospective cohort.');
+ $('single').textContent=s.single.correct+' correct on '+s.n;
+ $('c2').textContent=s.single.cases+' cases received checks. '+s.single.net+' net over free reconsideration, versus '+s.single.expected_net.toFixed(1)+' expected.';
+ $('budget').textContent=s.primary_checks+' primary checks across '+s.n+' cases. Reserve budget · '+s.q24.checks+' additional checks.';
+ $('table').replaceChildren();
+ for(const [name,r] of [['Initial panel',{correct:s.panel,repairs:'–',harms:'–',checks:0}],['Free reconsideration',s.free],['Q23 risk',s.q23],['Q24 two at a time',s.q24],['Q24 one at a time',s.single]]){
+ let tr=$('table').insertRow();for(let x of [name,r.correct,r.repairs,r.harms,r.checks])tr.insertCell().textContent=x}
+ const max=Math.max(...s.quintiles.flatMap(v=>[v.estimated,v.realized,-3*v.realized]));
+ $('chart').replaceChildren();
+ s.quintiles.forEach((v,i)=>{let pair=document.createElement('div');pair.className='pair';let label=document.createElement('span');label.textContent='Q'+(i+1);let track=document.createElement('div');track.className='track';
+ for(let x of [v.estimated,v.realized]){let bar=document.createElement('i');bar.style.width=74*Math.abs(x)/max+'%';bar.style.marginLeft=(25+Math.min(0,74*x/max))+'%';bar.title=(100*x).toFixed(2);track.append(bar)}
+ let amount=document.createElement('span');amount.textContent=(100*v.realized).toFixed(1);pair.append(label,track,amount);$('chart').append(pair)});
+ $('found').textContent='Q23 skipped '+miss.length+' cases that its two questions could repair. The new tree queue reached '+s.reached+'. One-at-a-time recovered '+miss.filter(r=>r.single===r.gold).length+'.';
+ $('sample').replaceChildren();$('example').replaceChildren();
+ rs.forEach((r,i)=>{$('example').add(new Option(r.rank+' · '+r.name,i));if(miss.includes(r)){let b=document.createElement('button');b.textContent=r.name;b.className=r.single===r.gold?'hit':'miss';b.onclick=()=>show(i);$('sample').append(b)}});
+ show(rs.indexOf(miss[0])<0?0:rs.indexOf(miss[0]))
+}
+$('cohort').onchange=draw;$('example').onchange=()=>show(+$('example').value);draw()
+</script></html>

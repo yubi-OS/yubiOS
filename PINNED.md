@@ -40,6 +40,15 @@ Every `wcurl` payload is verified with GNU `sha512sum --check --strict` before i
 
 > cosign v3.1.4 SHA-512 self-computed from the downloaded upstream binaries on 2026-11-15 and cross-validated against the SHA-256 in the v3.1.4 `cosign_checksums.txt` (amd64 `424e2c97d0b45fd7a6b608a87f090f35633f4c23ece5f092d48bba11aaf4bbfa`, arm64 `ade83b7aac62e131cacfe96d958948b2150cc9efec46a570a2649b8e27dedad2`) and the GitHub release asset digests; repeat this cross-check when bumping versions.
 
+### SSM public replay inputs
+
+Both Lean entry points verify 145 files directly in the dispatched checkout. The revisions below record provenance only. Neither snapshot needs to be reachable for a fresh replay. See the [offline check and copy procedure](papers/data/rbf-field/SPLIT-ASSETS.md).
+
+| Snapshot | Revision | Checksums |
+|---|---|---|
+| Historical banks and decoder inputs | `98f89db24033bd080a71f2363d91fb7e80ced871` | [ASSETS.sha256](papers/data/rbf-field/ASSETS.sha256) |
+| Q65e public inputs and split model files | `df915135d879c30be1b2181e983e87941dd39edf` | [SPLIT-ASSETS.sha256](papers/data/rbf-field/SPLIT-ASSETS.sha256) |
+
 ## Internal yubi-OS Fork Refs
 
 Every fork's default branch (`main` or `master`) is synced 1:1 with upstream (`0 ahead, 0 behind`), all unowned upstream branches are removed, upstream tags are mirrored (`optee_os` release tags match `optee_ftpm` at `4.11.0`), and all yubiOS commits ahead of upstream live on the `yubios` branch (plus any rebased topic branches; see [`docs/FORKS.md`](docs/FORKS.md)). CI consumes the immutable source commit in the fifth column from the yubi-OS fork, never the mutable tag or branch name. `fetch-released-tag-ref.yml` resolves the newest stable upstream tag in each configured release family, peels annotated tags, and proves that both the release commit and approved source commit can be fetched from the fork with complete trees. EDK2 is bounded to `edk2-stable202602` in `ci_firmware-rk.yml` because `PlatformStandaloneMmRpmb.dsc` in `edk2-platforms` requires `ArmPkg/Library/ArmLib/ArmBaseLib.inf`.

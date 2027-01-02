@@ -1,0 +1,341 @@
+{
+  "arms": {
+    "adapted": {
+      "by_stratum": [
+        [
+          88,
+          82,
+          115,
+          128
+        ],
+        [
+          83,
+          76,
+          118,
+          128
+        ]
+      ],
+      "hits": [
+        171,
+        158,
+        233,
+        256
+      ]
+    },
+    "joint_1024": {
+      "by_stratum": [
+        [
+          78,
+          72,
+          115,
+          128
+        ],
+        [
+          78,
+          70,
+          113,
+          128
+        ]
+      ],
+      "hits": [
+        156,
+        142,
+        228,
+        256
+      ]
+    },
+    "joint_1536": {
+      "by_stratum": [
+        [
+          85,
+          79,
+          115,
+          128
+        ],
+        [
+          83,
+          73,
+          115,
+          128
+        ]
+      ],
+      "hits": [
+        168,
+        152,
+        230,
+        256
+      ]
+    },
+    "joint_512": {
+      "by_stratum": [
+        [
+          75,
+          60,
+          104,
+          128
+        ],
+        [
+          80,
+          68,
+          105,
+          128
+        ]
+      ],
+      "hits": [
+        155,
+        128,
+        209,
+        256
+      ]
+    },
+    "joint_768": {
+      "by_stratum": [
+        [
+          76,
+          67,
+          110,
+          128
+        ],
+        [
+          76,
+          61,
+          99,
+          128
+        ]
+      ],
+      "hits": [
+        152,
+        128,
+        209,
+        256
+      ]
+    },
+    "q56": {
+      "by_stratum": [
+        [
+          88,
+          79,
+          114,
+          128
+        ],
+        [
+          85,
+          81,
+          120,
+          128
+        ]
+      ],
+      "hits": [
+        173,
+        160,
+        234,
+        256
+      ]
+    },
+    "refit": {
+      "by_stratum": [
+        [
+          95,
+          87,
+          113,
+          128
+        ],
+        [
+          81,
+          75,
+          120,
+          128
+        ]
+      ],
+      "hits": [
+        176,
+        162,
+        233,
+        256
+      ]
+    },
+    "role_only": {
+      "by_stratum": [
+        [
+          85,
+          77,
+          113,
+          128
+        ],
+        [
+          83,
+          76,
+          119,
+          128
+        ]
+      ],
+      "hits": [
+        168,
+        153,
+        232,
+        256
+      ]
+    }
+  },
+  "choice_sha256": {
+    "adapted": "3cc84de97e6e4c5867640ef8f4838e5f237cc9eb06aaae40cc531dd834b30342",
+    "joint_1024": "2f4ff8bed7d326588ec4e11adc752ca163264c1c25758533891b69d01ef5779e",
+    "joint_1536": "da5057fd7dfcff5b5c8161ad8ae32783a046acc6f207a8c284fe5cfa10db1f48",
+    "joint_512": "7b9e81220962bc28ea1ace7051b03b63def08b06fdb6717417ce79993b3e8092",
+    "joint_768": "ccef64d26f7406fd2d29fe8ced88713ebbfc66f46e63196fa60d2e6c99eb4bd0",
+    "q56": "d54c17c256e957ed4f428b2c588afdf3789350ebb7c0fedb6521b7dedb9e7ae9",
+    "refit": "8b0e32ce39f9317fc239bbe2a6d48c399b0f97896f18efb8e2c7079423bb2ed5",
+    "role_only": "bfc245f91dc41e6ffa49af060961c3632ac265c32b9db4808838eb3988c3cc24"
+  },
+  "columns": [
+    "direction",
+    "fact",
+    "verb",
+    "polarity"
+  ],
+  "draws": 20000,
+  "paired": {
+    "adapted__q56": {
+      "direction": {
+        "change_pp": -0.78125,
+        "harms": 30,
+        "interval_pp": [
+          -9.375,
+          7.8125
+        ],
+        "repairs": 28
+      },
+      "fact": {
+        "change_pp": -0.78125,
+        "harms": 26,
+        "interval_pp": [
+          -8.203125,
+          6.25
+        ],
+        "repairs": 24
+      }
+    },
+    "joint_1536__adapted": {
+      "direction": {
+        "change_pp": -1.171875,
+        "harms": 15,
+        "interval_pp": [
+          -8.984375,
+          6.640625
+        ],
+        "repairs": 12
+      },
+      "fact": {
+        "change_pp": -2.34375,
+        "harms": 18,
+        "interval_pp": [
+          -10.15625,
+          5.859375
+        ],
+        "repairs": 12
+      }
+    },
+    "joint_1536__joint_1024": {
+      "direction": {
+        "change_pp": 4.6875,
+        "harms": 5,
+        "interval_pp": [
+          -3.125,
+          12.890625
+        ],
+        "repairs": 17
+      },
+      "fact": {
+        "change_pp": 3.90625,
+        "harms": 5,
+        "interval_pp": [
+          -2.734375,
+          10.9375
+        ],
+        "repairs": 15
+      }
+    },
+    "joint_1536__refit": {
+      "direction": {
+        "change_pp": -3.125,
+        "harms": 13,
+        "interval_pp": [
+          -8.59375,
+          1.953125
+        ],
+        "repairs": 5
+      },
+      "fact": {
+        "change_pp": -3.90625,
+        "harms": 17,
+        "interval_pp": [
+          -10.15625,
+          1.953125
+        ],
+        "repairs": 7
+      }
+    },
+    "refit__q56": {
+      "direction": {
+        "change_pp": 1.171875,
+        "harms": 27,
+        "interval_pp": [
+          -9.375,
+          11.71875
+        ],
+        "repairs": 30
+      },
+      "fact": {
+        "change_pp": 0.78125,
+        "harms": 25,
+        "interval_pp": [
+          -8.984375,
+          10.546875
+        ],
+        "repairs": 27
+      }
+    },
+    "role_only__adapted": {
+      "direction": {
+        "change_pp": -1.171875,
+        "harms": 15,
+        "interval_pp": [
+          -8.984375,
+          6.640625
+        ],
+        "repairs": 12
+      },
+      "fact": {
+        "change_pp": -1.953125,
+        "harms": 15,
+        "interval_pp": [
+          -8.984375,
+          5.078125
+        ],
+        "repairs": 10
+      }
+    },
+    "role_only__refit": {
+      "direction": {
+        "change_pp": -3.125,
+        "harms": 13,
+        "interval_pp": [
+          -8.59375,
+          1.953125
+        ],
+        "repairs": 5
+      },
+      "fact": {
+        "change_pp": -3.515625,
+        "harms": 13,
+        "interval_pp": [
+          -8.984375,
+          1.171875
+        ],
+        "repairs": 4
+      }
+    }
+  },
+  "rows": 256,
+  "seed": 606031
+}

@@ -1,0 +1,59 @@
+{
+  "blocks": 64,
+  "groups_per_split": 32,
+  "keys": 15524,
+  "marginals_per_split": {
+    "count": {
+      "2": 3,
+      "3": 3,
+      "4": 4,
+      "5": 3,
+      "6": 3,
+      "7": 3,
+      "8": 4,
+      "9": 3,
+      "10": 3,
+      "11": 3
+    },
+    "item": {
+      "books": 3,
+      "cards": 3,
+      "coins": 3,
+      "keys": 3,
+      "letters": 3,
+      "maps": 3,
+      "photos": 4,
+      "posters": 4,
+      "stamps": 3,
+      "tickets": 3
+    },
+    "verb": {
+      "give": 6,
+      "lend": 5,
+      "mail": 5,
+      "sell": 5,
+      "send": 5,
+      "show": 6
+    }
+  },
+  "negative_groups_per_split": 16,
+  "overlap": {
+    "exact_fact": 0,
+    "exact_text": 0,
+    "signature": 0
+  },
+  "rows": 512,
+  "seed": 271229,
+  "sha256": "ed5ddf70b40fb945eafd71a03d43f94cd3ef638a9df8951b19d9b1c77f16e270",
+  "split_rows": {
+    "held_wording": [
+      256,
+      511
+    ],
+    "original": [
+      0,
+      255
+    ]
+  },
+  "texts": 75422
+}

@@ -1,0 +1,177 @@
+{
+  "blocks": 24,
+  "bundles": 816,
+  "complete_conflict_interventions": {
+    "missing_citation": {
+      "defer": 48
+    },
+    "omit_both_reverse": {
+      "contradicted": 24,
+      "supported": 24
+    },
+    "omit_bound": {
+      "supported": 48
+    },
+    "omit_one_reverse": {
+      "inconsistent": 48
+    },
+    "redact_count": {
+      "defer": 48
+    }
+  },
+  "families": 17,
+  "hashes": {
+    "panel": "ec555734bf76b1840ba9a764686f448ad55f9e0058caf52b3f945a0a54ce37e4",
+    "predictions": "d71a2e0f001f9614dbfbeeef4a63aa81a3169e15299b2e481e4010ac7da725f3",
+    "reference": "25ea119cc60802a67e87f7ab15df750d3c7a894bb900f590a500b6685836a5e3"
+  },
+  "mask_scores": {
+    "intact_pairs": {
+      "defer": 0,
+      "n": 1608,
+      "right": 1608,
+      "wrong": 0
+    },
+    "intact_queries": {
+      "defer": 0,
+      "false_exclusion": 0,
+      "n": 816,
+      "possible": 384,
+      "right": 816,
+      "wrong": 0
+    },
+    "masked_pairs": {
+      "defer": 240,
+      "n": 1608,
+      "right": 1368,
+      "wrong": 0
+    },
+    "masked_queries": {
+      "defer": 48,
+      "false_exclusion": 0,
+      "n": 816,
+      "possible": 528,
+      "right": 768,
+      "wrong": 0
+    }
+  },
+  "pair_changes_after_mask": {
+    "ambiguous to ambiguous": 144,
+    "distinct to ambiguous": 168,
+    "distinct to distinct": 456,
+    "inconsistent to ambiguous": 72,
+    "inconsistent to distinct": 96,
+    "inconsistent to inconsistent": 72,
+    "same to ambiguous": 456,
+    "same to same": 144
+  },
+  "pair_matrix": {
+    "ambiguous to ambiguous": 744,
+    "ambiguous to defer": 240,
+    "distinct to distinct": 1176,
+    "inconsistent to inconsistent": 312,
+    "same to same": 744
+  },
+  "pair_scores": {
+    "bridge_exactly_one_of_two": {
+      "defer": 0,
+      "n": 24,
+      "right": 24,
+      "wrong": 0
+    },
+    "budget_1024": {
+      "defer": 0,
+      "n": 240,
+      "right": 240,
+      "wrong": 0
+    },
+    "default": {
+      "defer": 240,
+      "n": 3216,
+      "right": 2976,
+      "wrong": 0
+    },
+    "isolation_changes": {
+      "ambiguous to ambiguous": 600,
+      "ambiguous to same": 120,
+      "distinct to distinct": 552,
+      "same to same": 24
+    },
+    "masked_pair_in_isolation": {
+      "defer": 0,
+      "n": 1296,
+      "right": 1176,
+      "wrong": 120
+    }
+  },
+  "query_changes_after_mask": {
+    "contradicted to contradicted": 192,
+    "contradicted to unknown": 96,
+    "inconsistent to contradicted": 48,
+    "inconsistent to inconsistent": 48,
+    "inconsistent to supported": 24,
+    "inconsistent to unknown": 24,
+    "supported to supported": 144,
+    "supported to unknown": 168,
+    "unknown to unknown": 72
+  },
+  "query_matrix": {
+    "contradicted to contradicted": 528,
+    "inconsistent to inconsistent": 192,
+    "supported to supported": 480,
+    "unknown to defer": 48,
+    "unknown to unknown": 384
+  },
+  "query_scores": {
+    "budget_1": {
+      "defer": 816,
+      "false_exclusion": 0,
+      "n": 1632,
+      "possible": 912,
+      "right": 816,
+      "wrong": 0
+    },
+    "budget_1024": {
+      "defer": 0,
+      "false_exclusion": 0,
+      "n": 48,
+      "possible": 48,
+      "right": 48,
+      "wrong": 0
+    },
+    "default": {
+      "defer": 48,
+      "false_exclusion": 0,
+      "n": 1632,
+      "possible": 912,
+      "right": 1584,
+      "wrong": 0
+    },
+    "force_north": {
+      "defer": 0,
+      "false_exclusion": 156,
+      "n": 1632,
+      "possible": 912,
+      "right": 1368,
+      "wrong": 264
+    },
+    "free": {
+      "defer": 48,
+      "false_exclusion": 0,
+      "n": 1632,
+      "possible": 912,
+      "right": 1032,
+      "wrong": 552
+    },
+    "global": {
+      "defer": 48,
+      "false_exclusion": 456,
+      "n": 1632,
+      "possible": 912,
+      "right": 912,
+      "wrong": 672
+    }
+  },
+  "replayed_default_queries": 1584,
+  "unit_pairs_resolved_under_integer_assumption": 48
+}

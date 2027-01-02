@@ -1,0 +1,593 @@
+{
+  "arms": {
+    "matched": {
+      "delivery": {
+        "harms": 0,
+        "persisted_wrong": 133,
+        "repairs": 0,
+        "returned_correct": 379,
+        "same_frame": 512,
+        "same_string": 498
+      },
+      "fact": {
+        "blocks": 15,
+        "both": 151,
+        "cells": [
+          [
+            55,
+            48,
+            48,
+            51
+          ],
+          [
+            54,
+            24,
+            49,
+            50
+          ]
+        ],
+        "correct": 379,
+        "partitions": [
+          202,
+          177
+        ]
+      },
+      "role": {
+        "blocks": 20,
+        "both": 182,
+        "cells": [
+          [
+            62,
+            56,
+            59,
+            60
+          ],
+          [
+            62,
+            28,
+            54,
+            52
+          ]
+        ],
+        "correct": 433,
+        "partitions": [
+          237,
+          196
+        ]
+      },
+      "signal": {
+        "both": 182,
+        "cosine": 0.712117355718781,
+        "flipped_hits": 265,
+        "mean_abs_bias": 0.026459452845940666,
+        "mean_separation": 0.04222750543470445,
+        "nonpositive": 17,
+        "odd_share": 0.6649203295762287,
+        "positive_overwhelmed": 57,
+        "pure_share": 0.5379407137864791
+      }
+    },
+    "projected": {
+      "delivery": {
+        "harms": 0,
+        "persisted_wrong": 124,
+        "repairs": 0,
+        "returned_correct": 388,
+        "same_frame": 512,
+        "same_string": 498
+      },
+      "fact": {
+        "blocks": 19,
+        "both": 159,
+        "cells": [
+          [
+            56,
+            51,
+            47,
+            51
+          ],
+          [
+            55,
+            25,
+            52,
+            51
+          ]
+        ],
+        "correct": 388,
+        "partitions": [
+          205,
+          183
+        ]
+      },
+      "role": {
+        "blocks": 24,
+        "both": 189,
+        "cells": [
+          [
+            63,
+            59,
+            58,
+            60
+          ],
+          [
+            63,
+            29,
+            56,
+            53
+          ]
+        ],
+        "correct": 441,
+        "partitions": [
+          240,
+          201
+        ]
+      },
+      "signal": {
+        "both": 189,
+        "cosine": 0.7348676491139445,
+        "flipped_hits": 263,
+        "mean_abs_bias": 0.0261311062449529,
+        "mean_separation": 0.046058719128946664,
+        "nonpositive": 17,
+        "odd_share": 0.7255759986949362,
+        "positive_overwhelmed": 50,
+        "pure_share": 0.5811705354234927
+      }
+    },
+    "q56": {
+      "delivery": {
+        "harms": 0,
+        "persisted_wrong": 128,
+        "repairs": 0,
+        "returned_correct": 384,
+        "same_frame": 512,
+        "same_string": 498
+      },
+      "fact": {
+        "blocks": 18,
+        "both": 153,
+        "cells": [
+          [
+            55,
+            50,
+            49,
+            51
+          ],
+          [
+            54,
+            27,
+            47,
+            51
+          ]
+        ],
+        "correct": 384,
+        "partitions": [
+          205,
+          179
+        ]
+      },
+      "role": {
+        "blocks": 22,
+        "both": 183,
+        "cells": [
+          [
+            62,
+            58,
+            60,
+            60
+          ],
+          [
+            62,
+            30,
+            52,
+            53
+          ]
+        ],
+        "correct": 437,
+        "partitions": [
+          240,
+          197
+        ]
+      },
+      "signal": {
+        "both": 183,
+        "cosine": 0.7134371709332303,
+        "flipped_hits": 261,
+        "mean_abs_bias": 0.028206355311141754,
+        "mean_separation": 0.04600796621301463,
+        "nonpositive": 18,
+        "odd_share": 0.6849610506517695,
+        "positive_overwhelmed": 55,
+        "pure_share": 0.5484657772165378
+      }
+    }
+  },
+  "available": 474,
+  "available_by_partition": [
+    237,
+    237
+  ],
+  "comparisons": {
+    "matched": {
+      "fact": {
+        "delta": 0.017578125,
+        "gained_blocks": 12,
+        "harms": 8,
+        "interval": [
+          0.0,
+          0.03515625
+        ],
+        "lost_blocks": 3,
+        "partition_delta": [
+          0.01171875,
+          0.0234375
+        ],
+        "repairs": 17
+      },
+      "role": {
+        "delta": 0.015625,
+        "gained_blocks": 13,
+        "harms": 11,
+        "interval": [
+          -0.001953125,
+          0.033203125
+        ],
+        "lost_blocks": 5,
+        "partition_delta": [
+          0.01171875,
+          0.01953125
+        ],
+        "repairs": 19
+      }
+    },
+    "q56": {
+      "fact": {
+        "delta": 0.0078125,
+        "gained_blocks": 8,
+        "harms": 8,
+        "interval": [
+          -0.0078125,
+          0.0234375
+        ],
+        "lost_blocks": 4,
+        "partition_delta": [
+          0.0,
+          0.015625
+        ],
+        "repairs": 12
+      },
+      "role": {
+        "delta": 0.0078125,
+        "gained_blocks": 10,
+        "harms": 11,
+        "interval": [
+          -0.009765625,
+          0.025390625
+        ],
+        "lost_blocks": 6,
+        "partition_delta": [
+          0.0,
+          0.015625
+        ],
+        "repairs": 15
+      }
+    }
+  },
+  "controls": {
+    "corrected_balanced_0.5_1": {
+      "different_from_projected": 9,
+      "fact": 390,
+      "role": 444,
+      "ties": 0
+    },
+    "corrected_balanced_0_1": {
+      "different_from_projected": 7,
+      "fact": 390,
+      "role": 444,
+      "ties": 0
+    },
+    "corrected_balanced_1_1": {
+      "different_from_projected": 10,
+      "fact": 389,
+      "role": 443,
+      "ties": 0
+    },
+    "corrected_original_0.5_1": {
+      "different_from_projected": 19,
+      "fact": 388,
+      "role": 442,
+      "ties": 0
+    },
+    "corrected_original_0.5_2.828": {
+      "different_from_projected": 6,
+      "fact": 387,
+      "role": 441,
+      "ties": 0
+    },
+    "corrected_original_0.5_8": {
+      "different_from_projected": 33,
+      "fact": 373,
+      "role": 426,
+      "ties": 0
+    },
+    "corrected_original_0_1": {
+      "different_from_projected": 17,
+      "fact": 385,
+      "role": 438,
+      "ties": 0
+    },
+    "corrected_original_0_2.828": {
+      "different_from_projected": 5,
+      "fact": 389,
+      "role": 444,
+      "ties": 0
+    },
+    "corrected_original_0_8": {
+      "different_from_projected": 24,
+      "fact": 377,
+      "role": 431,
+      "ties": 0
+    },
+    "corrected_original_1_1": {
+      "different_from_projected": 20,
+      "fact": 384,
+      "role": 437,
+      "ties": 0
+    },
+    "corrected_original_1_2.828": {
+      "different_from_projected": 11,
+      "fact": 388,
+      "role": 442,
+      "ties": 0
+    },
+    "corrected_original_1_8": {
+      "different_from_projected": 57,
+      "fact": 372,
+      "role": 422,
+      "ties": 0
+    },
+    "cosine": {
+      "different_from_projected": 99,
+      "fact": 347,
+      "role": 396,
+      "ties": 0
+    },
+    "field_balanced_0.5_1": {
+      "different_from_projected": 96,
+      "fact": 355,
+      "role": 403,
+      "ties": 0
+    },
+    "field_balanced_0_1": {
+      "different_from_projected": 94,
+      "fact": 355,
+      "role": 403,
+      "ties": 0
+    },
+    "field_balanced_1_1": {
+      "different_from_projected": 268,
+      "fact": 231,
+      "role": 265,
+      "ties": 0
+    },
+    "field_original_0.5_1": {
+      "different_from_projected": 105,
+      "fact": 334,
+      "role": 382,
+      "ties": 0
+    },
+    "field_original_0.5_2.828": {
+      "different_from_projected": 149,
+      "fact": 312,
+      "role": 354,
+      "ties": 0
+    },
+    "field_original_0.5_8": {
+      "different_from_projected": 403,
+      "fact": 120,
+      "role": 136,
+      "ties": 0
+    },
+    "field_original_0_1": {
+      "different_from_projected": 98,
+      "fact": 337,
+      "role": 385,
+      "ties": 0
+    },
+    "field_original_0_2.828": {
+      "different_from_projected": 114,
+      "fact": 329,
+      "role": 377,
+      "ties": 0
+    },
+    "field_original_0_8": {
+      "different_from_projected": 259,
+      "fact": 239,
+      "role": 272,
+      "ties": 0
+    },
+    "field_original_1_1": {
+      "different_from_projected": 104,
+      "fact": 333,
+      "role": 381,
+      "ties": 0
+    },
+    "field_original_1_2.828": {
+      "different_from_projected": 257,
+      "fact": 233,
+      "role": 264,
+      "ties": 0
+    },
+    "field_original_1_8": {
+      "different_from_projected": 408,
+      "fact": 116,
+      "role": 131,
+      "ties": 0
+    },
+    "forward_only": {
+      "different_from_projected": 145,
+      "fact": 325,
+      "role": 368,
+      "ties": 0
+    },
+    "gain_-1": {
+      "different_from_projected": 6,
+      "fact": 386,
+      "role": 439,
+      "ties": 0
+    },
+    "gain_-2": {
+      "different_from_projected": 12,
+      "fact": 385,
+      "role": 437,
+      "ties": 0
+    },
+    "gain_0": {
+      "different_from_projected": 0,
+      "fact": 388,
+      "role": 441,
+      "ties": 0
+    },
+    "gain_1": {
+      "different_from_projected": 1,
+      "fact": 388,
+      "role": 442,
+      "ties": 0
+    },
+    "gain_2": {
+      "different_from_projected": 1,
+      "fact": 388,
+      "role": 442,
+      "ties": 0
+    },
+    "global_only": {
+      "different_from_projected": 30,
+      "fact": 380,
+      "role": 433,
+      "ties": 0
+    },
+    "matched": {
+      "different_from_projected": 30,
+      "fact": 379,
+      "role": 433,
+      "ties": 0
+    },
+    "matched_projected": {
+      "different_from_projected": 15,
+      "fact": 388,
+      "role": 442,
+      "ties": 0
+    },
+    "no_voice": {
+      "different_from_projected": 29,
+      "fact": 386,
+      "role": 444,
+      "ties": 0
+    },
+    "pairs_1": {
+      "different_from_projected": 16,
+      "fact": 384,
+      "role": 439,
+      "ties": 0
+    },
+    "pairs_2": {
+      "different_from_projected": 10,
+      "fact": 391,
+      "role": 443,
+      "ties": 0
+    },
+    "pairs_4": {
+      "different_from_projected": 5,
+      "fact": 389,
+      "role": 442,
+      "ties": 0
+    },
+    "phase_0": {
+      "different_from_projected": 0,
+      "fact": 388,
+      "role": 441,
+      "ties": 0
+    },
+    "phase_1": {
+      "different_from_projected": 30,
+      "fact": 385,
+      "role": 443,
+      "ties": 0
+    },
+    "phase_2": {
+      "different_from_projected": 85,
+      "fact": 350,
+      "role": 404,
+      "ties": 0
+    },
+    "phase_3": {
+      "different_from_projected": 294,
+      "fact": 194,
+      "role": 229,
+      "ties": 0
+    },
+    "phase_4": {
+      "different_from_projected": 483,
+      "fact": 74,
+      "role": 84,
+      "ties": 0
+    },
+    "phase_5": {
+      "different_from_projected": 467,
+      "fact": 71,
+      "role": 78,
+      "ties": 0
+    },
+    "phase_6": {
+      "different_from_projected": 380,
+      "fact": 123,
+      "role": 139,
+      "ties": 0
+    },
+    "phase_7": {
+      "different_from_projected": 124,
+      "fact": 308,
+      "role": 349,
+      "ties": 0
+    },
+    "projected": {
+      "different_from_projected": 0,
+      "fact": 388,
+      "role": 441,
+      "ties": 0
+    },
+    "q56": {
+      "different_from_projected": 26,
+      "fact": 384,
+      "role": 437,
+      "ties": 0
+    },
+    "residual_only": {
+      "different_from_projected": 9,
+      "fact": 386,
+      "role": 440,
+      "ties": 0
+    },
+    "subtract": {
+      "different_from_projected": 9,
+      "fact": 388,
+      "role": 442,
+      "ties": 0
+    }
+  },
+  "participants": 512,
+  "passed": false,
+  "prior_switches": {
+    "corrected_original_0": 41,
+    "corrected_original_0.5": 48,
+    "corrected_original_1": 75,
+    "field_original_0": 333,
+    "field_original_0.5": 504,
+    "field_original_1": 512
+  },
+  "threshold_p05_p50_p95": [
+    1.8811885822390004,
+    2.840686800752167,
+    3.5513311581324123
+  ]
+}

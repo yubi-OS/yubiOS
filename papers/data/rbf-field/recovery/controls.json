@@ -1,0 +1,160 @@
+{
+  "nested_directional": {
+    "vs_q23": {
+      "repairs": 14,
+      "harms": 7,
+      "net": 7,
+      "p": 0.09462356567382812
+    },
+    "vs_panel": {
+      "repairs": 33,
+      "harms": 22,
+      "net": 11,
+      "p": 0.08850068238517905
+    },
+    "missed": 15,
+    "recovered": 8,
+    "names": [
+      "Pickleball Court",
+      "Fortified Tower",
+      "Reservoir",
+      "Auto Rickshaw Stand",
+      "Basin",
+      "Transit Shelter",
+      "Triple Jump Pit",
+      "Javelin Runway"
+    ],
+    "recovered_beyond_free": 8,
+    "parent_vs_q23": {
+      "groups": 65,
+      "positive": 9,
+      "negative": 4,
+      "mean": 0.043104310431043104,
+      "interval95": [
+        -9.0,
+        11.0
+      ],
+      "upper_p": 0.1372
+    },
+    "random_positive_queue": {
+      "mean": 185.94039403940394,
+      "interval95": [
+        180.0,
+        192.0
+      ],
+      "upper_p": 0.5529,
+      "min_cost": 252,
+      "max_cost": 252
+    },
+    "shuffled_answers": {
+      "mean": 169.9218921892189,
+      "interval95": [
+        161.0,
+        179.0
+      ],
+      "upper_p": 0.0007,
+      "min_cost": 252,
+      "max_cost": 252
+    }
+  },
+  "nested_fixed": {
+    "vs_q23": {
+      "repairs": 19,
+      "harms": 15,
+      "net": 4,
+      "p": 0.30379568063654006
+    },
+    "vs_panel": {
+      "repairs": 38,
+      "harms": 21,
+      "net": 17,
+      "p": 0.018171589978526942
+    },
+    "missed": 19,
+    "recovered": 11,
+    "names": [
+      "Pickleball Court",
+      "Gaga Pit",
+      "Auto Rickshaw Stand",
+      "Basin",
+      "Cycle Rickshaw Stand",
+      "Horse Racetrack",
+      "Transit Shelter",
+      "Exercise Box",
+      "Motorcycle Taxi Stand",
+      "Paintball Field",
+      "Triple Jump Pit"
+    ],
+    "recovered_beyond_free": 11,
+    "parent_vs_q23": {
+      "groups": 65,
+      "positive": 7,
+      "negative": 9,
+      "mean": 0.0442044204420442,
+      "interval95": [
+        -16.0,
+        16.0
+      ],
+      "upper_p": 0.3743
+    }
+  },
+  "original_directional": {
+    "vs_q23": {
+      "repairs": 16,
+      "harms": 7,
+      "net": 9,
+      "p": 0.04656982421875
+    },
+    "vs_panel": {
+      "repairs": 32,
+      "harms": 14,
+      "net": 18,
+      "p": 0.005675795718389054
+    },
+    "missed": 17,
+    "recovered": 9,
+    "names": [
+      "Hunting Stand",
+      "Vehicle Inspection",
+      "Plant Nursery",
+      "Hot Tub",
+      "Manhole",
+      "Monitoring Station",
+      "Scree",
+      "Wetland",
+      "Spring"
+    ],
+    "recovered_beyond_free": 9
+  },
+  "original_fixed": {
+    "vs_q23": {
+      "repairs": 19,
+      "harms": 8,
+      "net": 11,
+      "p": 0.026119492948055267
+    },
+    "vs_panel": {
+      "repairs": 31,
+      "harms": 11,
+      "net": 20,
+      "p": 0.001443623987142928
+    },
+    "missed": 22,
+    "recovered": 12,
+    "names": [
+      "Shower",
+      "Hunting Stand",
+      "Taxi Stand",
+      "Vehicle Inspection",
+      "Restroom",
+      "Passing Place",
+      "Monitoring Station",
+      "Mast",
+      "Scree",
+      "Wetland",
+      "Spring",
+      "Valley"
+    ],
+    "recovered_beyond_free": 12
+  }
+}

@@ -1,0 +1,40 @@
+SSM Q57 | Offline verification, 2026-12-26
+Python 3.12.16 / PyTorch 2.9.1+cpu / NumPy 2.3.5 / SciPy 1.17.0
+
+python -m unittest discover -s tools/rbf-field -p 'test_*.py'
+Ran 254 tests in 4.302s
+OK
+python -m unittest discover -s tools/rbf-field -p 'test_q57*.py'
+Ran 52 tests in 2.316s
+OK
+Ruff check + format --check: 30 Q57 Python files passed.
+Local GFM and MathJax check Q50 through Q57: 315 inline and 80 display expressions passed.
+
+Clean offline replay from a new extraction
+285 SHA256SUMS entries verified. All nine saved output snapshots matched the regenerated files.
+python tools/rbf-field/q57_replay.py work56/ssm-q56 work57
+Matched design.json
+Matched lists.json
+Matched rank.json
+Matched seal.json
+Matched audit.json
+Matched bridge.json
+Matched calibration.json
+Matched clock.json
+Matched compare.json
+Matched ledger.json
+Matched more.json
+Matched regenerated.json
+Matched replica-links.json
+Matched replica-probes.json
+Matched replica-results.json
+Matched reread-plan.json
+Matched runtime.json
+Matched switches.json
+Matched test-links.json
+Matched test-probes.json
+Matched test-results.json
+Matched trace-hashes.json
+All 22 archived checks matched.
+
+4515635fc89951f6c343537587c9239d8d28895ee1aa42338acab874ed1052ef  ssm-q57-replay.zip

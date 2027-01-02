@@ -1,0 +1,290 @@
+{
+  "AssessAction": {
+    "required": "A person or agent forms an opinion, reaction, or sentiment.",
+    "grades": {
+      "A": "absent",
+      "D": "absent",
+      "E": "partial",
+      "B": "absent",
+      "C": "partial"
+    },
+    "A_reason": "No opinion or reaction is formed.",
+    "comparison": "Sentiment is mentioned without describing how an opinion is formed."
+  },
+  "DefinedTermSet": {
+    "required": "A collection of defined terms, such as a glossary or classification vocabulary.",
+    "grades": {
+      "A": "partial",
+      "B": "partial",
+      "D": "partial",
+      "E": "partial",
+      "C": "absent"
+    },
+    "A_reason": "Mentions a set and glossaries but never defines the membership.",
+    "comparison": "Category, classification or dictionary cues survive without identifying the members as defined terms."
+  },
+  "ITNonprofitType": {
+    "required": "A type of nonprofit organization originating in Italy.",
+    "grades": {
+      "A": "absent",
+      "B": "absent",
+      "E": "absent",
+      "D": "absent",
+      "C": "partial"
+    },
+    "A_reason": "No Italian nonprofit category.",
+    "comparison": "Nonprofit type cue with a different country prefix. No Italian origin."
+  },
+  "MeasurementMethodEnum": {
+    "required": "Enumerated values for a measurement method.",
+    "grades": {
+      "A": "partial",
+      "E": "partial",
+      "B": "partial",
+      "D": "partial",
+      "C": "partial"
+    },
+    "A_reason": "Enumerates prices rather than measurement methods.",
+    "comparison": "Enumeration language survives without a measurement method."
+  },
+  "Quiz": {
+    "required": "A test or assessment of knowledge, skill, or ability.",
+    "grades": {
+      "A": "partial",
+      "D": "absent",
+      "C": "absent",
+      "E": "absent",
+      "B": "absent"
+    },
+    "A_reason": "Mentions a question but no assessment of knowledge or skills.",
+    "comparison": "No test of knowledge, skill or ability."
+  },
+  "BuyAction": {
+    "required": "A buyer pays a seller for a good or service.",
+    "grades": {
+      "A": "absent",
+      "D": "absent",
+      "E": "absent",
+      "B": "absent",
+      "C": "partial"
+    },
+    "A_reason": "Describes departure or stopping.",
+    "comparison": "Money is given, with no seller or exchange for goods."
+  },
+  "TextObject": {
+    "required": "A file or document containing text.",
+    "grades": {
+      "A": "absent",
+      "E": "partial",
+      "D": "absent",
+      "B": "absent",
+      "C": "absent"
+    },
+    "A_reason": "No text file.",
+    "comparison": "Mentions an electronic document without specifying text."
+  },
+  "PodcastSeries": {
+    "required": "An episodic series of digital audio or video that can be accessed or downloaded.",
+    "grades": {
+      "A": "partial",
+      "E": "partial",
+      "C": "partial",
+      "D": "partial",
+      "B": "absent"
+    },
+    "A_reason": "Mentions media but lacks episodic audio or video.",
+    "comparison": "Audio, video or podcast cue without the accessible series relation."
+  },
+  "OnlineBusiness": {
+    "required": "A business operates online.",
+    "grades": {
+      "A": "partial",
+      "E": "partial",
+      "B": "absent",
+      "D": "partial",
+      "C": "partial"
+    },
+    "A_reason": "Identifies a business but omits online operation.",
+    "comparison": "Business or organization language lacks an explicit online operation."
+  },
+  "ItemAvailability": {
+    "required": "Options for whether a product is available.",
+    "grades": {
+      "A": "partial",
+      "C": "absent",
+      "E": "partial",
+      "D": "partial",
+      "B": "partial"
+    },
+    "A_reason": "Lists possibilities without a product availability relation.",
+    "comparison": "Possible states or duration are enumerated without product availability."
+  },
+  "ReviewNewsArticle": {
+    "required": "A news article presents a professional critic's assessment.",
+    "grades": {
+      "A": "absent",
+      "E": "partial",
+      "C": "absent",
+      "D": "partial",
+      "B": "absent"
+    },
+    "A_reason": "Neither critic nor assessment is stated.",
+    "comparison": "News and reviews appear without a professional critic assessing a work."
+  },
+  "TakeAction": {
+    "required": "An agent takes ownership of an object from a source.",
+    "grades": {
+      "A": "absent",
+      "C": "absent",
+      "D": "partial",
+      "E": "partial",
+      "B": "partial"
+    },
+    "A_reason": "Dispatch is the reverse physical direction.",
+    "comparison": "Taking appears without a clear transfer of ownership."
+  },
+  "DonateAction": {
+    "required": "Goods, services, or money are given without compensation.",
+    "grades": {
+      "A": "absent",
+      "E": "partial",
+      "D": "partial",
+      "C": "partial",
+      "B": "partial"
+    },
+    "A_reason": "No uncompensated gift.",
+    "comparison": "Giving appears without an explicit absence of compensation."
+  },
+  "LegislationObject": {
+    "required": "A specific file or object contains legislation.",
+    "grades": {
+      "A": "partial",
+      "B": "absent",
+      "E": "absent",
+      "D": "partial",
+      "C": "absent"
+    },
+    "A_reason": "A publication contains a work but legislation is missing.",
+    "comparison": "Bill and file cues lack a clear containment relation."
+  },
+  "OrganizeAction": {
+    "required": "An agent manages, arranges, supervises, or controls an object.",
+    "grades": {
+      "A": "absent",
+      "C": "absent",
+      "E": "absent",
+      "D": "absent",
+      "B": "absent"
+    },
+    "A_reason": "Marrying an object does not express management.",
+    "comparison": "No clear management or arrangement relation."
+  },
+  "Offer": {
+    "required": "A proposal to transfer rights in an item or provide a service.",
+    "grades": {
+      "A": "absent",
+      "C": "partial",
+      "B": "partial",
+      "E": "partial",
+      "D": "partial"
+    },
+    "A_reason": "An offered entity does not specify proposed rights or service.",
+    "comparison": "Commercial offer cues lack a clear transfer of rights or proposal to provide a service."
+  },
+  "ItemList": {
+    "required": "A list or ordered collection of items.",
+    "grades": {
+      "A": "absent",
+      "B": "absent",
+      "D": "absent",
+      "E": "absent",
+      "C": "partial"
+    },
+    "A_reason": "No list or collection is defined.",
+    "comparison": "List and entries survive without a clear collection relation."
+  },
+  "AgreeAction": {
+    "required": "An agent expresses agreement with an opinion or proposition.",
+    "grades": {
+      "A": "absent",
+      "E": "absent",
+      "C": "partial",
+      "D": "absent",
+      "B": "absent"
+    },
+    "A_reason": "States a difference of opinion.",
+    "comparison": "Positive sentiment falls short of agreement. The other outputs omit or reverse assent."
+  },
+  "FoodEstablishmentReservation": {
+    "required": "A booking for dining at a food establishment.",
+    "grades": {
+      "A": "partial",
+      "B": "partial",
+      "D": "absent",
+      "E": "absent",
+      "C": "partial"
+    },
+    "A_reason": "A reservation appears but dining is absent.",
+    "comparison": "Booking or dining cues survive without a clear reservation at an establishment."
+  },
+  "DigitalDocumentPermissionType": {
+    "required": "A permission governing access to a digital document.",
+    "grades": {
+      "A": "absent",
+      "D": "partial",
+      "E": "partial",
+      "B": "partial",
+      "C": "absent"
+    },
+    "A_reason": "No access permission for a digital document.",
+    "comparison": "File or access cues survive without the governing permission."
+  },
+  "MiddleSchool": {
+    "required": "A school for middle-grade children or early adolescents.",
+    "grades": {
+      "A": "absent",
+      "D": "absent",
+      "E": "absent",
+      "B": "absent",
+      "C": "absent"
+    },
+    "A_reason": "Defines a library system.",
+    "comparison": "No middle grades or school relation."
+  },
+  "QualitativeValue": {
+    "required": "A predefined category or value for a product characteristic.",
+    "grades": {
+      "A": "absent",
+      "D": "partial",
+      "B": "absent",
+      "E": "partial",
+      "C": "partial"
+    },
+    "A_reason": "A name alone conveys no predefined product characteristic.",
+    "comparison": "Value cues lack a predefined product characteristic."
+  },
+  "Newspaper": {
+    "required": "A publication reporting news or information pertinent to an audience or region.",
+    "grades": {
+      "A": "absent",
+      "E": "partial",
+      "C": "partial",
+      "B": "absent",
+      "D": "partial"
+    },
+    "A_reason": "Geography and print appear without a publication reporting information.",
+    "comparison": "News or publication cues lack an audience or region."
+  },
+  "IgnoreAction": {
+    "required": "An agent deliberately disregards something.",
+    "grades": {
+      "A": "absent",
+      "D": "absent",
+      "E": "absent",
+      "B": "absent",
+      "C": "absent"
+    },
+    "A_reason": "Stopping does not assert deliberate disregard.",
+    "comparison": "No deliberate disregard."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "question": "Does learning to contrast incompatible versus absent evidence help when only one passage and one claim are available? What survives a round trip?",
+  "targets": "Two fresh, separately authored English panels, each 54 fixed claims x three passages. Same claim across support, contradiction and unresolved contexts. No within-triplet assignment at inference. Controlled challenge, not population prevalence.",
+  "development": "156 historical authored Q53 triplets plus a separately authored 72-triplet fixed-claim development panel. Q53 hybrid and adapter frozen. No test tuning. Only development for model selection.",
+  "primary": "Three-way accuracy restricted to conflict and missing, support predictions count as errors. Paired stratified bootstrap of gain vs Q53 adapter, resample claims within panel, 10000, seed 5402, percentile 95%. Both-right count, matched ranking of conflict minus unknown log odds, all-class confusion including support false alarms, complete triples, macro F1.",
+  "decision": "Improved separation if pooled lower bound >0, more both-right pairs and no loss of pooled correct support. Require >=0.60 macro F1 and >=1/3 perfect triples on EACH panel before considering broader adoption. Keep opt-in pending outside replication.",
+  "candidate": "Contrastive supervised scores from frozen full BGE-M3 Q53 passage and window features and explicit cues for polarity, alignment, scope and slot mismatches. Controls include Q53 hybrid and adapter, retraining the adapter and removing the pair term. Freeze weights before evaluation.",
+  "codec": "Test original text bytes and vector bytes separately, measure compact-frame distortion and downstream flips, test printable round trip. Source side information must be disclosed. Direct caption decoder has its own locked split, vector permutation and live re-embedding audit (first 128 plus repeated originals). No exact inversion claim from similarity."
+}

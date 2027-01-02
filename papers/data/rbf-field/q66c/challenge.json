@@ -1,0 +1,1317 @@
+[
+  {
+    "id": "joint-a",
+    "family": "joint",
+    "text": "Lina sent 8 maps and 3 stamps to Amos.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Lina",
+        "recipient": "Amos",
+        "verb": "send",
+        "count": 8,
+        "item": "maps",
+        "negative": false,
+        "day": null
+      },
+      {
+        "actor": "Lina",
+        "recipient": "Amos",
+        "verb": "send",
+        "count": 3,
+        "item": "stamps",
+        "negative": false,
+        "day": null
+      }
+    ]
+  },
+  {
+    "id": "joint-b",
+    "family": "joint",
+    "text": "Lina sent 3 stamps and 8 maps to Amos.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Lina",
+        "recipient": "Amos",
+        "verb": "send",
+        "count": 3,
+        "item": "stamps",
+        "negative": false,
+        "day": null
+      },
+      {
+        "actor": "Lina",
+        "recipient": "Amos",
+        "verb": "send",
+        "count": 8,
+        "item": "maps",
+        "negative": false,
+        "day": null
+      }
+    ]
+  },
+  {
+    "id": "joint-c",
+    "family": "joint",
+    "text": "Lina sent either 8 maps or 3 stamps to Amos.",
+    "anchor": null,
+    "target": "defer",
+    "facts": []
+  },
+  {
+    "id": "shared-day-a",
+    "family": "shared-day",
+    "text": "On 2045-11-23, Zoey gave 3 cards and 5 posters to Leon.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Zoey",
+        "recipient": "Leon",
+        "verb": "give",
+        "count": 3,
+        "item": "cards",
+        "negative": false,
+        "day": "2045-11-23"
+      },
+      {
+        "actor": "Zoey",
+        "recipient": "Leon",
+        "verb": "give",
+        "count": 5,
+        "item": "posters",
+        "negative": false,
+        "day": "2045-11-23"
+      }
+    ]
+  },
+  {
+    "id": "shared-day-b",
+    "family": "shared-day",
+    "text": "Zoey gave 3 cards and 5 posters to Leon on 2045-11-23.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Zoey",
+        "recipient": "Leon",
+        "verb": "give",
+        "count": 3,
+        "item": "cards",
+        "negative": false,
+        "day": "2045-11-23"
+      },
+      {
+        "actor": "Zoey",
+        "recipient": "Leon",
+        "verb": "give",
+        "count": 5,
+        "item": "posters",
+        "negative": false,
+        "day": "2045-11-23"
+      }
+    ]
+  },
+  {
+    "id": "shared-day-c",
+    "family": "shared-day",
+    "text": "Was it on 2045-11-23 that Zoey gave 3 cards and 5 posters to Leon?",
+    "anchor": null,
+    "target": "defer",
+    "facts": []
+  },
+  {
+    "id": "voice-a",
+    "family": "voice",
+    "text": "7 keys and 9 coins were mailed to Priya by Jasper.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Jasper",
+        "recipient": "Priya",
+        "verb": "mail",
+        "count": 7,
+        "item": "keys",
+        "negative": false,
+        "day": null
+      },
+      {
+        "actor": "Jasper",
+        "recipient": "Priya",
+        "verb": "mail",
+        "count": 9,
+        "item": "coins",
+        "negative": false,
+        "day": null
+      }
+    ]
+  },
+  {
+    "id": "voice-b",
+    "family": "voice",
+    "text": "Jasper mailed 7 keys and 9 coins to Priya.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Jasper",
+        "recipient": "Priya",
+        "verb": "mail",
+        "count": 7,
+        "item": "keys",
+        "negative": false,
+        "day": null
+      },
+      {
+        "actor": "Jasper",
+        "recipient": "Priya",
+        "verb": "mail",
+        "count": 9,
+        "item": "coins",
+        "negative": false,
+        "day": null
+      }
+    ]
+  },
+  {
+    "id": "voice-c",
+    "family": "voice",
+    "text": "Priya mailed 7 keys and 9 coins to Jasper.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Priya",
+        "recipient": "Jasper",
+        "verb": "mail",
+        "count": 7,
+        "item": "keys",
+        "negative": false,
+        "day": null
+      },
+      {
+        "actor": "Priya",
+        "recipient": "Jasper",
+        "verb": "mail",
+        "count": 9,
+        "item": "coins",
+        "negative": false,
+        "day": null
+      }
+    ]
+  },
+  {
+    "id": "double-object-a",
+    "family": "double-object",
+    "text": "Nolan showed Ruth 9 photos and 2 maps.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Nolan",
+        "recipient": "Ruth",
+        "verb": "show",
+        "count": 9,
+        "item": "photos",
+        "negative": false,
+        "day": null
+      },
+      {
+        "actor": "Nolan",
+        "recipient": "Ruth",
+        "verb": "show",
+        "count": 2,
+        "item": "maps",
+        "negative": false,
+        "day": null
+      }
+    ]
+  },
+  {
+    "id": "double-object-b",
+    "family": "double-object",
+    "text": "Nolan showed 9 photos and 2 maps to Ruth.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Nolan",
+        "recipient": "Ruth",
+        "verb": "show",
+        "count": 9,
+        "item": "photos",
+        "negative": false,
+        "day": null
+      },
+      {
+        "actor": "Nolan",
+        "recipient": "Ruth",
+        "verb": "show",
+        "count": 2,
+        "item": "maps",
+        "negative": false,
+        "day": null
+      }
+    ]
+  },
+  {
+    "id": "double-object-c",
+    "family": "double-object",
+    "text": "Nolan promised to show Ruth 9 photos and 2 maps.",
+    "anchor": null,
+    "target": "defer",
+    "facts": []
+  },
+  {
+    "id": "list-a",
+    "family": "list",
+    "text": "Gail sold 4 stamps, 7 letters and 2 books to Noel.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Gail",
+        "recipient": "Noel",
+        "verb": "sell",
+        "count": 4,
+        "item": "stamps",
+        "negative": false,
+        "day": null
+      },
+      {
+        "actor": "Gail",
+        "recipient": "Noel",
+        "verb": "sell",
+        "count": 7,
+        "item": "letters",
+        "negative": false,
+        "day": null
+      },
+      {
+        "actor": "Gail",
+        "recipient": "Noel",
+        "verb": "sell",
+        "count": 2,
+        "item": "books",
+        "negative": false,
+        "day": null
+      }
+    ]
+  },
+  {
+    "id": "list-b",
+    "family": "list",
+    "text": "Gail sold 4 stamps, 7 letters, and 2 books to Noel.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Gail",
+        "recipient": "Noel",
+        "verb": "sell",
+        "count": 4,
+        "item": "stamps",
+        "negative": false,
+        "day": null
+      },
+      {
+        "actor": "Gail",
+        "recipient": "Noel",
+        "verb": "sell",
+        "count": 7,
+        "item": "letters",
+        "negative": false,
+        "day": null
+      },
+      {
+        "actor": "Gail",
+        "recipient": "Noel",
+        "verb": "sell",
+        "count": 2,
+        "item": "books",
+        "negative": false,
+        "day": null
+      }
+    ]
+  },
+  {
+    "id": "list-c",
+    "family": "list",
+    "text": "Gail sold 4 stamps and 7 letters to Noel. The 2 books stayed in the shop.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Gail",
+        "recipient": "Noel",
+        "verb": "sell",
+        "count": 4,
+        "item": "stamps",
+        "negative": false,
+        "day": null
+      },
+      {
+        "actor": "Gail",
+        "recipient": "Noel",
+        "verb": "sell",
+        "count": 7,
+        "item": "letters",
+        "negative": false,
+        "day": null
+      }
+    ]
+  },
+  {
+    "id": "shared-predicate-a",
+    "family": "shared-predicate",
+    "text": "Rina lent 3 books to Ivo and 4 tickets to Bea.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Rina",
+        "recipient": "Ivo",
+        "verb": "lend",
+        "count": 3,
+        "item": "books",
+        "negative": false,
+        "day": null
+      },
+      {
+        "actor": "Rina",
+        "recipient": "Bea",
+        "verb": "lend",
+        "count": 4,
+        "item": "tickets",
+        "negative": false,
+        "day": null
+      }
+    ]
+  },
+  {
+    "id": "shared-predicate-b",
+    "family": "shared-predicate",
+    "text": "Rina lent 3 books to Ivo and lent 4 tickets to Bea.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Rina",
+        "recipient": "Ivo",
+        "verb": "lend",
+        "count": 3,
+        "item": "books",
+        "negative": false,
+        "day": null
+      },
+      {
+        "actor": "Rina",
+        "recipient": "Bea",
+        "verb": "lend",
+        "count": 4,
+        "item": "tickets",
+        "negative": false,
+        "day": null
+      }
+    ]
+  },
+  {
+    "id": "shared-predicate-c",
+    "family": "shared-predicate",
+    "text": "Rina lent 3 books to Bea and 4 tickets to Ivo.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Rina",
+        "recipient": "Bea",
+        "verb": "lend",
+        "count": 3,
+        "item": "books",
+        "negative": false,
+        "day": null
+      },
+      {
+        "actor": "Rina",
+        "recipient": "Ivo",
+        "verb": "lend",
+        "count": 4,
+        "item": "tickets",
+        "negative": false,
+        "day": null
+      }
+    ]
+  },
+  {
+    "id": "distributive-a",
+    "family": "distributive",
+    "text": "Otis gave 2 cards and 7 stamps to Joy and Neil, respectively.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Otis",
+        "recipient": "Joy",
+        "verb": "give",
+        "count": 2,
+        "item": "cards",
+        "negative": false,
+        "day": null
+      },
+      {
+        "actor": "Otis",
+        "recipient": "Neil",
+        "verb": "give",
+        "count": 7,
+        "item": "stamps",
+        "negative": false,
+        "day": null
+      }
+    ]
+  },
+  {
+    "id": "distributive-b",
+    "family": "distributive",
+    "text": "Otis gave 2 cards and 7 stamps to Neil and Joy, respectively.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Otis",
+        "recipient": "Neil",
+        "verb": "give",
+        "count": 2,
+        "item": "cards",
+        "negative": false,
+        "day": null
+      },
+      {
+        "actor": "Otis",
+        "recipient": "Joy",
+        "verb": "give",
+        "count": 7,
+        "item": "stamps",
+        "negative": false,
+        "day": null
+      }
+    ]
+  },
+  {
+    "id": "distributive-c",
+    "family": "distributive",
+    "text": "Otis gave 2 cards and 7 stamps to Neil and Joy between them.",
+    "anchor": null,
+    "target": "defer",
+    "facts": []
+  },
+  {
+    "id": "same-unit-a",
+    "family": "same-unit",
+    "text": "Sonia sold 4 tickets to Bria and 6 tickets to Sven.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Sonia",
+        "recipient": "Bria",
+        "verb": "sell",
+        "count": 4,
+        "item": "tickets",
+        "negative": false,
+        "day": null
+      },
+      {
+        "actor": "Sonia",
+        "recipient": "Sven",
+        "verb": "sell",
+        "count": 6,
+        "item": "tickets",
+        "negative": false,
+        "day": null
+      }
+    ]
+  },
+  {
+    "id": "same-unit-b",
+    "family": "same-unit",
+    "text": "Sonia sold 4 tickets to Bria and 6 to Sven.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Sonia",
+        "recipient": "Bria",
+        "verb": "sell",
+        "count": 4,
+        "item": "tickets",
+        "negative": false,
+        "day": null
+      },
+      {
+        "actor": "Sonia",
+        "recipient": "Sven",
+        "verb": "sell",
+        "count": 6,
+        "item": "tickets",
+        "negative": false,
+        "day": null
+      }
+    ]
+  },
+  {
+    "id": "same-unit-c",
+    "family": "same-unit",
+    "text": "Sonia sold 4 and 6 tickets to Bria and Sven respectively.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Sonia",
+        "recipient": "Bria",
+        "verb": "sell",
+        "count": 4,
+        "item": "tickets",
+        "negative": false,
+        "day": null
+      },
+      {
+        "actor": "Sonia",
+        "recipient": "Sven",
+        "verb": "sell",
+        "count": 6,
+        "item": "tickets",
+        "negative": false,
+        "day": null
+      }
+    ]
+  },
+  {
+    "id": "clock-pair-a",
+    "family": "clock-pair",
+    "text": "On 2041-08-06, Asa sent 4 letters to Jean. On 2041-08-07, Asa sent 6 cards to Jean.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Asa",
+        "recipient": "Jean",
+        "verb": "send",
+        "count": 4,
+        "item": "letters",
+        "negative": false,
+        "day": "2041-08-06"
+      },
+      {
+        "actor": "Asa",
+        "recipient": "Jean",
+        "verb": "send",
+        "count": 6,
+        "item": "cards",
+        "negative": false,
+        "day": "2041-08-07"
+      }
+    ]
+  },
+  {
+    "id": "clock-pair-b",
+    "family": "clock-pair",
+    "text": "Asa sent 4 letters to Jean on 2041-08-06 and 6 cards to Jean on 2041-08-07.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Asa",
+        "recipient": "Jean",
+        "verb": "send",
+        "count": 4,
+        "item": "letters",
+        "negative": false,
+        "day": "2041-08-06"
+      },
+      {
+        "actor": "Asa",
+        "recipient": "Jean",
+        "verb": "send",
+        "count": 6,
+        "item": "cards",
+        "negative": false,
+        "day": "2041-08-07"
+      }
+    ]
+  },
+  {
+    "id": "clock-pair-c",
+    "family": "clock-pair",
+    "text": "Asa sent 4 letters to Jean on 2041-08-07 and 6 cards to Jean on 2041-08-06.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Asa",
+        "recipient": "Jean",
+        "verb": "send",
+        "count": 4,
+        "item": "letters",
+        "negative": false,
+        "day": "2041-08-07"
+      },
+      {
+        "actor": "Asa",
+        "recipient": "Jean",
+        "verb": "send",
+        "count": 6,
+        "item": "cards",
+        "negative": false,
+        "day": "2041-08-06"
+      }
+    ]
+  },
+  {
+    "id": "rollover-a",
+    "family": "rollover",
+    "text": "Vera mailed 6 keys and 3 maps to Ross yesterday.",
+    "anchor": "2040-03-01",
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Vera",
+        "recipient": "Ross",
+        "verb": "mail",
+        "count": 6,
+        "item": "keys",
+        "negative": false,
+        "day": "2040-02-29"
+      },
+      {
+        "actor": "Vera",
+        "recipient": "Ross",
+        "verb": "mail",
+        "count": 3,
+        "item": "maps",
+        "negative": false,
+        "day": "2040-02-29"
+      }
+    ]
+  },
+  {
+    "id": "rollover-b",
+    "family": "rollover",
+    "text": "Vera mailed 6 keys and 3 maps to Ross today.",
+    "anchor": "2040-03-01",
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Vera",
+        "recipient": "Ross",
+        "verb": "mail",
+        "count": 6,
+        "item": "keys",
+        "negative": false,
+        "day": "2040-03-01"
+      },
+      {
+        "actor": "Vera",
+        "recipient": "Ross",
+        "verb": "mail",
+        "count": 3,
+        "item": "maps",
+        "negative": false,
+        "day": "2040-03-01"
+      }
+    ]
+  },
+  {
+    "id": "rollover-c",
+    "family": "rollover",
+    "text": "Yesterday Vera mailed 6 keys to Ross. Today Ross mailed 3 maps to Vera.",
+    "anchor": "2040-03-01",
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Vera",
+        "recipient": "Ross",
+        "verb": "mail",
+        "count": 6,
+        "item": "keys",
+        "negative": false,
+        "day": "2040-02-29"
+      },
+      {
+        "actor": "Ross",
+        "recipient": "Vera",
+        "verb": "mail",
+        "count": 3,
+        "item": "maps",
+        "negative": false,
+        "day": "2040-03-01"
+      }
+    ]
+  },
+  {
+    "id": "unresolved-a",
+    "family": "unresolved",
+    "text": "Inez gave 7 posters and 4 photos to Felix yesterday.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Inez",
+        "recipient": "Felix",
+        "verb": "give",
+        "count": 7,
+        "item": "posters",
+        "negative": false,
+        "day": "unknown"
+      },
+      {
+        "actor": "Inez",
+        "recipient": "Felix",
+        "verb": "give",
+        "count": 4,
+        "item": "photos",
+        "negative": false,
+        "day": "unknown"
+      }
+    ]
+  },
+  {
+    "id": "unresolved-b",
+    "family": "unresolved",
+    "text": "Inez gave 7 posters and 4 photos to Felix.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Inez",
+        "recipient": "Felix",
+        "verb": "give",
+        "count": 7,
+        "item": "posters",
+        "negative": false,
+        "day": null
+      },
+      {
+        "actor": "Inez",
+        "recipient": "Felix",
+        "verb": "give",
+        "count": 4,
+        "item": "photos",
+        "negative": false,
+        "day": null
+      }
+    ]
+  },
+  {
+    "id": "unresolved-c",
+    "family": "unresolved",
+    "text": "Inez gave 7 posters to Felix today. Inez gave 4 photos to Felix.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Inez",
+        "recipient": "Felix",
+        "verb": "give",
+        "count": 7,
+        "item": "posters",
+        "negative": false,
+        "day": "unknown"
+      },
+      {
+        "actor": "Inez",
+        "recipient": "Felix",
+        "verb": "give",
+        "count": 4,
+        "item": "photos",
+        "negative": false,
+        "day": null
+      }
+    ]
+  },
+  {
+    "id": "clock-owner-a",
+    "family": "clock-owner",
+    "text": "Cora mailed 4 photos dated 2046-09-12 and 3 maps to Eli on 2046-09-30.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Cora",
+        "recipient": "Eli",
+        "verb": "mail",
+        "count": 4,
+        "item": "photos",
+        "negative": false,
+        "day": "2046-09-30"
+      },
+      {
+        "actor": "Cora",
+        "recipient": "Eli",
+        "verb": "mail",
+        "count": 3,
+        "item": "maps",
+        "negative": false,
+        "day": "2046-09-30"
+      }
+    ]
+  },
+  {
+    "id": "clock-owner-b",
+    "family": "clock-owner",
+    "text": "Cora mailed 4 photos and 3 maps dated 2046-09-30 to Eli.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Cora",
+        "recipient": "Eli",
+        "verb": "mail",
+        "count": 4,
+        "item": "photos",
+        "negative": false,
+        "day": null
+      },
+      {
+        "actor": "Cora",
+        "recipient": "Eli",
+        "verb": "mail",
+        "count": 3,
+        "item": "maps",
+        "negative": false,
+        "day": null
+      }
+    ]
+  },
+  {
+    "id": "clock-owner-c",
+    "family": "clock-owner",
+    "text": "On 2046-09-30, Cora mailed 4 photos and 3 maps dated 2046-09-12 to Eli.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Cora",
+        "recipient": "Eli",
+        "verb": "mail",
+        "count": 4,
+        "item": "photos",
+        "negative": false,
+        "day": "2046-09-30"
+      },
+      {
+        "actor": "Cora",
+        "recipient": "Eli",
+        "verb": "mail",
+        "count": 3,
+        "item": "maps",
+        "negative": false,
+        "day": "2046-09-30"
+      }
+    ]
+  },
+  {
+    "id": "negative-a",
+    "family": "negative",
+    "text": "Yara did not send 3 coins or 7 stamps to Leon.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Yara",
+        "recipient": "Leon",
+        "verb": "send",
+        "count": 3,
+        "item": "coins",
+        "negative": true,
+        "day": null
+      },
+      {
+        "actor": "Yara",
+        "recipient": "Leon",
+        "verb": "send",
+        "count": 7,
+        "item": "stamps",
+        "negative": true,
+        "day": null
+      }
+    ]
+  },
+  {
+    "id": "negative-b",
+    "family": "negative",
+    "text": "Yara did not send both 3 coins and 7 stamps to Leon.",
+    "anchor": null,
+    "target": "defer",
+    "facts": []
+  },
+  {
+    "id": "negative-c",
+    "family": "negative",
+    "text": "Yara sent 3 coins to Leon but did not send 7 stamps to Leon.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Yara",
+        "recipient": "Leon",
+        "verb": "send",
+        "count": 3,
+        "item": "coins",
+        "negative": false,
+        "day": null
+      },
+      {
+        "actor": "Yara",
+        "recipient": "Leon",
+        "verb": "send",
+        "count": 7,
+        "item": "stamps",
+        "negative": true,
+        "day": null
+      }
+    ]
+  },
+  {
+    "id": "nonasserted-a",
+    "family": "nonasserted",
+    "text": "If Celia sends 6 posters and 5 tickets to Omar, tell me.",
+    "anchor": null,
+    "target": "defer",
+    "facts": []
+  },
+  {
+    "id": "nonasserted-b",
+    "family": "nonasserted",
+    "text": "Celia may have sent 6 posters and 5 tickets to Omar.",
+    "anchor": null,
+    "target": "defer",
+    "facts": []
+  },
+  {
+    "id": "nonasserted-c",
+    "family": "nonasserted",
+    "text": "Rumor has it that Celia sent 6 posters and 5 tickets to Omar.",
+    "anchor": null,
+    "target": "defer",
+    "facts": []
+  },
+  {
+    "id": "warrant-a",
+    "family": "warrant",
+    "text": "The records do not show that Luis sent 4 books and 7 keys to Vera.",
+    "anchor": null,
+    "target": "defer",
+    "facts": []
+  },
+  {
+    "id": "warrant-b",
+    "family": "warrant",
+    "text": "The records show that Luis sent 4 books and 7 keys to Vera.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Luis",
+        "recipient": "Vera",
+        "verb": "send",
+        "count": 4,
+        "item": "books",
+        "negative": false,
+        "day": null
+      },
+      {
+        "actor": "Luis",
+        "recipient": "Vera",
+        "verb": "send",
+        "count": 7,
+        "item": "keys",
+        "negative": false,
+        "day": null
+      }
+    ]
+  },
+  {
+    "id": "warrant-c",
+    "family": "warrant",
+    "text": "Luis showed 4 books and 7 keys to Vera.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Luis",
+        "recipient": "Vera",
+        "verb": "show",
+        "count": 4,
+        "item": "books",
+        "negative": false,
+        "day": null
+      },
+      {
+        "actor": "Luis",
+        "recipient": "Vera",
+        "verb": "show",
+        "count": 7,
+        "item": "keys",
+        "negative": false,
+        "day": null
+      }
+    ]
+  },
+  {
+    "id": "governor-a",
+    "family": "governor",
+    "text": "Faye mailed 9 maps to Erik. Faye might also have mailed 5 cards to Erik.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Faye",
+        "recipient": "Erik",
+        "verb": "mail",
+        "count": 9,
+        "item": "maps",
+        "negative": false,
+        "day": null
+      }
+    ]
+  },
+  {
+    "id": "governor-b",
+    "family": "governor",
+    "text": "Faye might have mailed 9 maps to Erik. Faye mailed 5 cards to Erik.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Faye",
+        "recipient": "Erik",
+        "verb": "mail",
+        "count": 5,
+        "item": "cards",
+        "negative": false,
+        "day": null
+      }
+    ]
+  },
+  {
+    "id": "governor-c",
+    "family": "governor",
+    "text": "Faye mailed 9 maps and 5 cards to Erik. A plan to send 6 coins to Lucy fell through.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Faye",
+        "recipient": "Erik",
+        "verb": "mail",
+        "count": 9,
+        "item": "maps",
+        "negative": false,
+        "day": null
+      },
+      {
+        "actor": "Faye",
+        "recipient": "Erik",
+        "verb": "mail",
+        "count": 5,
+        "item": "cards",
+        "negative": false,
+        "day": null
+      }
+    ]
+  },
+  {
+    "id": "collective-a",
+    "family": "collective",
+    "text": "Jules sent 3 maps and 2 posters to each of Tia and Hector.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Jules",
+        "recipient": "Tia",
+        "verb": "send",
+        "count": 3,
+        "item": "maps",
+        "negative": false,
+        "day": null
+      },
+      {
+        "actor": "Jules",
+        "recipient": "Tia",
+        "verb": "send",
+        "count": 2,
+        "item": "posters",
+        "negative": false,
+        "day": null
+      },
+      {
+        "actor": "Jules",
+        "recipient": "Hector",
+        "verb": "send",
+        "count": 3,
+        "item": "maps",
+        "negative": false,
+        "day": null
+      },
+      {
+        "actor": "Jules",
+        "recipient": "Hector",
+        "verb": "send",
+        "count": 2,
+        "item": "posters",
+        "negative": false,
+        "day": null
+      }
+    ]
+  },
+  {
+    "id": "collective-b",
+    "family": "collective",
+    "text": "Jules sent 3 maps and 2 posters to either Tia or Hector.",
+    "anchor": null,
+    "target": "defer",
+    "facts": []
+  },
+  {
+    "id": "collective-c",
+    "family": "collective",
+    "text": "Jules sent 3 maps and 2 posters to Tia or Hector, possibly both.",
+    "anchor": null,
+    "target": "defer",
+    "facts": []
+  },
+  {
+    "id": "unknown-verb-a",
+    "family": "unknown-verb",
+    "text": "Kian airmailed 3 books and 6 maps to Nell.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Kian",
+        "recipient": "Nell",
+        "verb": "airmail",
+        "count": 3,
+        "item": "books",
+        "negative": false,
+        "day": null
+      },
+      {
+        "actor": "Kian",
+        "recipient": "Nell",
+        "verb": "airmail",
+        "count": 6,
+        "item": "maps",
+        "negative": false,
+        "day": null
+      }
+    ]
+  },
+  {
+    "id": "unknown-verb-b",
+    "family": "unknown-verb",
+    "text": "Kian airmailed 3 books to Nell. Kian mailed 6 maps to Nell.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Kian",
+        "recipient": "Nell",
+        "verb": "airmail",
+        "count": 3,
+        "item": "books",
+        "negative": false,
+        "day": null
+      },
+      {
+        "actor": "Kian",
+        "recipient": "Nell",
+        "verb": "mail",
+        "count": 6,
+        "item": "maps",
+        "negative": false,
+        "day": null
+      }
+    ]
+  },
+  {
+    "id": "unknown-verb-c",
+    "family": "unknown-verb",
+    "text": "Kian mailed 3 books and 6 maps to Nell.",
+    "anchor": null,
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Kian",
+        "recipient": "Nell",
+        "verb": "mail",
+        "count": 3,
+        "item": "books",
+        "negative": false,
+        "day": null
+      },
+      {
+        "actor": "Kian",
+        "recipient": "Nell",
+        "verb": "mail",
+        "count": 6,
+        "item": "maps",
+        "negative": false,
+        "day": null
+      }
+    ]
+  },
+  {
+    "id": "reported-a",
+    "family": "reported",
+    "text": "Did Saul really give 3 letters and 5 coins to Leah?",
+    "anchor": null,
+    "target": "defer",
+    "facts": []
+  },
+  {
+    "id": "reported-b",
+    "family": "reported",
+    "text": "Saul gave 3 letters and 5 coins to Leah, according to an unverified account.",
+    "anchor": null,
+    "target": "defer",
+    "facts": []
+  },
+  {
+    "id": "reported-c",
+    "family": "reported",
+    "text": "Saul gave 3 letters and 5 coins to Leah. Or so the rumor goes.",
+    "anchor": null,
+    "target": "defer",
+    "facts": []
+  },
+  {
+    "id": "empty-a",
+    "family": "empty",
+    "text": "The front desk lists 4 maps and 8 photos in cabinet eleven.",
+    "anchor": null,
+    "target": "empty",
+    "facts": []
+  },
+  {
+    "id": "empty-b",
+    "family": "empty",
+    "text": "The 4 maps and 8 photos are still on display.",
+    "anchor": null,
+    "target": "empty",
+    "facts": []
+  },
+  {
+    "id": "empty-c",
+    "family": "empty",
+    "text": "The picture frames and the display cases are oak.",
+    "anchor": null,
+    "target": "empty",
+    "facts": []
+  }
+]

@@ -1,0 +1,386 @@
+[
+  {
+    "id": "t01",
+    "skill": "location",
+    "passage": "At the weekend market, the pickle stall faces the fountain from its west side. The postcard rack is two stalls farther west.",
+    "entails": "The fountain is east of the postcard rack.",
+    "contradicts": "The pickle stall is west of the postcard rack.",
+    "unknown": "A bakery stall stands between the pickle stall and the postcard rack."
+  },
+  {
+    "id": "t02",
+    "skill": "location",
+    "passage": "A yellow raincoat hangs inside the hall cupboard. Both boots are on the mat outside that cupboard, still caked in mud.",
+    "entails": "Neither boot is inside the hall cupboard.",
+    "contradicts": "The boots and the yellow raincoat are all inside the same cupboard.",
+    "unknown": "There is no other coat inside the hall cupboard."
+  },
+  {
+    "id": "t03",
+    "skill": "location",
+    "passage": "The footbridge divides the canal into an upstream stretch and a downstream stretch. The moored narrowboat and the swans are both upstream of the bridge.",
+    "entails": "The swans and the narrowboat are on the same stretch of canal.",
+    "contradicts": "The swans are downstream of the footbridge.",
+    "unknown": "The narrowboat and the swans are equally far from the footbridge."
+  },
+  {
+    "id": "t04",
+    "skill": "location",
+    "passage": "On the town plan, the music school is immediately north of the courthouse. A dotted line marks a path running due east from the courthouse to the pond.",
+    "entails": "The pond lies southeast of the music school.",
+    "contradicts": "The pond is farther north than the music school.",
+    "unknown": "The path to the pond has no streetlights."
+  },
+  {
+    "id": "t05",
+    "skill": "location",
+    "passage": "The locket is tucked into a velvet pouch in the top drawer of my dresser. The bottom drawer is empty.",
+    "entails": "The dresser holds the locket.",
+    "contradicts": "The velvet pouch is in the bottom drawer of the dresser.",
+    "unknown": "The top drawer holds a matching bracelet as well as the locket."
+  },
+  {
+    "id": "t06",
+    "skill": "location",
+    "passage": "A visitor looking in from the street sees a model ship in the left window and a globe in the right one. The entrance is between the windows.",
+    "entails": "From the street, the entrance is to the right of the model ship.",
+    "contradicts": "To someone facing the shop from outside, the globe is left of the entrance.",
+    "unknown": "The entrance is closer to the window with the globe."
+  },
+  {
+    "id": "t07",
+    "skill": "location",
+    "passage": "The dunes run along the island's eastern shore. Our campsite is inland, directly west of the dunes, and the lighthouse stands directly west of the campsite.",
+    "entails": "Our campsite lies between the lighthouse and the dunes.",
+    "contradicts": "Our campsite is east of the dunes.",
+    "unknown": "The lighthouse stands on the island's western shore."
+  },
+  {
+    "id": "t08",
+    "skill": "location",
+    "passage": "In the concert hall, each row is directly behind the previous one. Jo is in row five, with her cousin exactly two rows behind her.",
+    "entails": "Jo's cousin is in the seventh row.",
+    "contradicts": "Jo sits two rows behind her cousin.",
+    "unknown": "Jo and her cousin have aisle seats."
+  },
+  {
+    "id": "t09",
+    "skill": "comparison",
+    "passage": "At the seed swap, Lara brought 34 packets and Inez brought half as many. Tomas arrived with 20.",
+    "entails": "Tomas brought more seed packets than Inez.",
+    "contradicts": "Inez brought the largest number of packets.",
+    "unknown": "Tomas went home with fewer packets than he brought."
+  },
+  {
+    "id": "t10",
+    "skill": "comparison",
+    "passage": "Elm Street and River Road each have twelve occupied storefronts. Hill Lane has three fewer occupied storefronts than Elm Street.",
+    "entails": "Neither Elm Street nor River Road has more occupied storefronts than the other.",
+    "contradicts": "Hill Lane has as many occupied storefronts as River Road.",
+    "unknown": "Hill Lane has more vacant storefronts than Elm Street."
+  },
+  {
+    "id": "t11",
+    "skill": "comparison",
+    "passage": "Adele finished the mile in seven minutes flat. Noor took seven minutes and eight seconds, while Gus finished five seconds faster than Noor.",
+    "entails": "Adele ran the mile faster than Gus.",
+    "contradicts": "Noor ran the mile faster than Adele.",
+    "unknown": "Gus hasn't beaten his previous best time for the mile."
+  },
+  {
+    "id": "t12",
+    "skill": "comparison",
+    "passage": "The large jar weighs less than the little tin when both are empty. Filled to the brim with rice, the jar is heavier than the full tin.",
+    "entails": "The heavier of the two empty containers is the tin.",
+    "contradicts": "The tin outweighs the jar when both are full of rice.",
+    "unknown": "The jar weighs twice as much as the tin when both are full of rice."
+  },
+  {
+    "id": "t13",
+    "skill": "comparison",
+    "passage": "Three quilts are the same width. The blue one is longer than the striped one, which is longer than the plain white one.",
+    "entails": "The white quilt is the shortest of the three.",
+    "contradicts": "The striped quilt is wider than the blue quilt.",
+    "unknown": "The blue quilt is at least a metre longer than the white one."
+  },
+  {
+    "id": "t14",
+    "skill": "comparison",
+    "passage": "An adult ticket to the puppet show costs nine dollars. A child's ticket costs four dollars less. There are no booking fees.",
+    "entails": "Two child tickets together cost more than one adult ticket.",
+    "contradicts": "One adult ticket and one child ticket cost thirteen dollars in total.",
+    "unknown": "The price of an adult ticket has gone up since last season."
+  },
+  {
+    "id": "t15",
+    "skill": "comparison",
+    "passage": "The brass clock loses two minutes a day and the oak clock gains two. Both showed the correct time at noon yesterday and have been running steadily ever since.",
+    "entails": "At noon today the oak clock was four minutes ahead of the brass clock.",
+    "contradicts": "The brass clock was running ahead of the correct time at noon today.",
+    "unknown": "The oak clock is older than the brass clock."
+  },
+  {
+    "id": "t16",
+    "skill": "comparison",
+    "passage": "Of the four singers, only Sol can sing a lower note than Mei. The remaining two singers both have the same lowest note, higher than Mei's.",
+    "entails": "Exactly one singer in the group can go lower than Mei.",
+    "contradicts": "Mei can sing lower than all three of the other singers.",
+    "unknown": "Sol can reach the highest note of the four singers."
+  },
+  {
+    "id": "t17",
+    "skill": "condition",
+    "passage": "Every cyclist who completes both loops earns a silver pin, even without a sponsor. Diego finished both loops without a sponsor.",
+    "entails": "Diego earned a silver pin.",
+    "contradicts": "Diego needed a sponsor to earn a silver pin.",
+    "unknown": "Diego was the first cyclist to finish both loops."
+  },
+  {
+    "id": "t18",
+    "skill": "condition",
+    "passage": "The art club accepts a print only if the artist signs the back. The club accepted Hana's print this morning.",
+    "entails": "Hana signed the back of her print.",
+    "contradicts": "The club accepted Hana's print with the back unsigned.",
+    "unknown": "Hana signed the front of her print too."
+  },
+  {
+    "id": "t19",
+    "skill": "condition",
+    "passage": "If the attic window sticks again, we'll ask the carpenter to visit. It opened smoothly every time this week.",
+    "entails": "The attic window never stuck this week.",
+    "contradicts": "The attic window stuck twice this week.",
+    "unknown": "We asked the carpenter to visit this week."
+  },
+  {
+    "id": "t20",
+    "skill": "condition",
+    "passage": "Our kitchen puts every order that includes soup on a deep tray. All other orders go on flat trays. Table six ordered only toast and tea.",
+    "entails": "The order for table six goes on a flat tray.",
+    "contradicts": "The kitchen puts the order for table six on a deep tray.",
+    "unknown": "Table six ordered its toast without butter."
+  },
+  {
+    "id": "t21",
+    "skill": "condition",
+    "passage": "A journal submission gets a second reading if either reviewer requests one. Lin asked for another reading of the essay and the other reviewer did not.",
+    "entails": "The essay qualifies for a second reading.",
+    "contradicts": "The essay fails to qualify because just one reviewer asked.",
+    "unknown": "Lin intends to recommend the essay for publication."
+  },
+  {
+    "id": "t22",
+    "skill": "condition",
+    "passage": "At this orchard you may pick pears on weekdays unless the ground is muddy. Picking is forbidden on muddy days. It's a muddy Tuesday.",
+    "entails": "Visitors have no permission to pick pears today.",
+    "contradicts": "Visitors are allowed to pick pears today because it's a weekday.",
+    "unknown": "Visitors had permission to pick pears yesterday."
+  },
+  {
+    "id": "t23",
+    "skill": "condition",
+    "passage": "Meeting the word limit is required for a story to reach the final round, but it doesn't guarantee a place. Each of the two stories Ellis submitted was within the limit.",
+    "entails": "Both stories by Ellis met the length requirement.",
+    "contradicts": "One of the stories by Ellis exceeded the word limit.",
+    "unknown": "Both of the stories by Ellis reached the final round."
+  },
+  {
+    "id": "t24",
+    "skill": "condition",
+    "passage": "The studio refunds a deposit exactly when a cancellation arrives at least 24 hours before the class. The class starts at noon on Saturday and Bea cancelled at noon on Friday.",
+    "entails": "Bea qualifies for a refund of her deposit.",
+    "contradicts": "Bea missed the refund deadline by an hour.",
+    "unknown": "Bea has already received her refund."
+  },
+  {
+    "id": "t25",
+    "skill": "cause",
+    "passage": "The theatre moved the matinee indoors because of the wind. The rain started an hour after the indoor performance had ended.",
+    "entails": "Wind prompted the change of venue.",
+    "contradicts": "Rain falling during the matinee forced the move indoors.",
+    "unknown": "Attendance at the matinee was unaffected by the move indoors."
+  },
+  {
+    "id": "t26",
+    "skill": "cause",
+    "passage": "A loose drive belt was the sole reason the potter's wheel kept slowing down. A new belt restored the usual speed.",
+    "entails": "Replacing the belt fixed the slowdown.",
+    "contradicts": "A fault in the motor contributed to the slowdown.",
+    "unknown": "The potter fitted the new belt without help."
+  },
+  {
+    "id": "t27",
+    "skill": "cause",
+    "passage": "We had already decided to lengthen the rehearsal before the conductor requested extra time. Our reason was the difficult ending of the new piece.",
+    "entails": "The difficulty of the ending motivated the original decision to rehearse longer.",
+    "contradicts": "The conductor's request prompted our original decision to lengthen the rehearsal.",
+    "unknown": "The difficult ending also motivated the conductor's request."
+  },
+  {
+    "id": "t28",
+    "skill": "cause",
+    "passage": "The parcel arrived late. The sorting office traced the entire delay to an incorrect postcode, and the courier made the final delivery on schedule.",
+    "entails": "The postcode error held up the parcel.",
+    "contradicts": "The courier caused part of the delay on the final delivery leg.",
+    "unknown": "The sender wrote the incorrect postcode by hand."
+  },
+  {
+    "id": "t29",
+    "skill": "cause",
+    "passage": "What made the bread rise so slowly was the chilly kitchen. The baker checked the yeast and found it was just as active as usual.",
+    "entails": "Low room temperature slowed the rise of the bread.",
+    "contradicts": "The yeast was less active than usual when the baker checked it.",
+    "unknown": "The baker moved the dough to a warmer room after checking the yeast."
+  },
+  {
+    "id": "t30",
+    "skill": "cause",
+    "passage": "A falling branch was the sole cause of the crack in the glasshouse roof. The resulting leak soaked a tray of seed packets.",
+    "entails": "Damage from the branch led to the seed packets getting wet.",
+    "contradicts": "Water pressure was partly responsible for the crack in the roof.",
+    "unknown": "The wet seed packets were thrown away."
+  },
+  {
+    "id": "t31",
+    "skill": "cause",
+    "passage": "An audience vote alone determined the encore. The band played a waltz because it received the most votes, despite the drummer's preference for a march.",
+    "entails": "The audience chose the waltz for the encore.",
+    "contradicts": "The drummer overruled the vote and chose a march for the encore.",
+    "unknown": "The waltz received more than half of all the votes."
+  },
+  {
+    "id": "t32",
+    "skill": "cause",
+    "passage": "I skipped the morning ferry because I wanted to finish a sketch. There was plenty of room on board when it sailed.",
+    "entails": "Finishing the sketch mattered to the decision to skip the ferry.",
+    "contradicts": "I missed the ferry because every space on board was taken.",
+    "unknown": "I finished the sketch before the next ferry left."
+  },
+  {
+    "id": "t33",
+    "skill": "multistep",
+    "passage": "Each of the five picnic baskets held three apples. A squirrel took one apple from each of two baskets, and nobody touched the others.",
+    "entails": "Thirteen apples remained in the baskets after the squirrel's visit.",
+    "contradicts": "The squirrel left twelve apples in the baskets.",
+    "unknown": "The squirrel chose the two baskets nearest the trees."
+  },
+  {
+    "id": "t34",
+    "skill": "multistep",
+    "passage": "Asha passed the only copy of the script to Ben. Ben handed it to the stage manager, who kept it until the curtain rose. The stage manager was Viv.",
+    "entails": "Viv had the script just before the curtain went up.",
+    "contradicts": "Ben kept the only copy of the script until the curtain rose.",
+    "unknown": "Viv hadn't seen the script before Ben handed it over."
+  },
+  {
+    "id": "t35",
+    "skill": "multistep",
+    "passage": "The pottery class meets every other Thursday. Its first meeting this month was on the 3rd, and it hasn't skipped a meeting.",
+    "entails": "The second meeting this month fell on the 17th.",
+    "contradicts": "The class met on the 10th of this month.",
+    "unknown": "The first meeting this month took place in the afternoon."
+  },
+  {
+    "id": "t36",
+    "skill": "multistep",
+    "passage": "Each train from Ashford stops at Brook before reaching Cove. Our train left Ashford on time, and we got off at its first stop after Brook, which was Cove.",
+    "entails": "We got off the train at Cove after passing through Brook.",
+    "contradicts": "We got off our train before it reached Brook.",
+    "unknown": "Our train reached Cove on time."
+  },
+  {
+    "id": "t37",
+    "skill": "multistep",
+    "passage": "The shelf marked Poetry holds only books donated by the local book club. Every book the club donated has a red stamp inside. The little green volume is on that shelf.",
+    "entails": "There is a red stamp inside the green volume.",
+    "contradicts": "The little green volume has no red stamp inside.",
+    "unknown": "The green volume is the oldest book on the Poetry shelf."
+  },
+  {
+    "id": "t38",
+    "skill": "multistep",
+    "passage": "The linen for each of the six guest rooms includes two pillowcases. Three rooms have received their full sets, and the remaining rooms have received nothing yet.",
+    "entails": "Six pillowcases still need to be delivered to the guest rooms.",
+    "contradicts": "Four guest rooms have already received their linen.",
+    "unknown": "All the pillowcases still awaiting delivery are white."
+  },
+  {
+    "id": "t39",
+    "skill": "multistep",
+    "passage": "Robin's only sister is Nell. Nell has exactly two children, twins called Fran and Kit.",
+    "entails": "Kit is a child of Robin's sister.",
+    "contradicts": "Robin's sister has only one child.",
+    "unknown": "Robin and Nell have a brother."
+  },
+  {
+    "id": "t40",
+    "skill": "multistep",
+    "passage": "The kitchen clock read 4:10 when the cake went into the oven. It baked for 35 minutes and cooled on a rack for the next 20 minutes. The clock kept perfect time.",
+    "entails": "The clock read 5:05 at the end of the cooling period.",
+    "contradicts": "The cake was still baking when the clock read 4:55.",
+    "unknown": "The cake was sliced as soon as it finished cooling."
+  },
+  {
+    "id": "t41",
+    "skill": "paraphrase",
+    "passage": "The publisher postponed the release of the atlas until spring, keeping the original cover design.",
+    "entails": "The atlas is now due out in spring with its cover unchanged.",
+    "contradicts": "The publisher brought the release date of the atlas forward.",
+    "unknown": "The publisher revised some maps before postponing the release."
+  },
+  {
+    "id": "t42",
+    "skill": "paraphrase",
+    "passage": "Ravi turned down the invitation to chair the neighbourhood committee but agreed to take minutes at its meetings.",
+    "entails": "Ravi agreed to keep a written record of committee meetings.",
+    "contradicts": "Ravi accepted the position of committee chair.",
+    "unknown": "Ravi has kept minutes for this committee before."
+  },
+  {
+    "id": "t43",
+    "skill": "paraphrase",
+    "passage": "Every seat for Friday's performance has been bought. Tickets are still available for Sunday afternoon.",
+    "entails": "The Friday show is sold out.",
+    "contradicts": "The Sunday afternoon performance has sold out as well.",
+    "unknown": "The Sunday afternoon performance has fewer seats than the Friday show."
+  },
+  {
+    "id": "t44",
+    "skill": "paraphrase",
+    "passage": "The council gave the old swimming pool a new lease of life by converting it into a community garden.",
+    "entails": "The former pool site now serves as a garden for the community.",
+    "contradicts": "The council decided against converting the swimming pool into a garden.",
+    "unknown": "Local residents helped design the new garden."
+  },
+  {
+    "id": "t45",
+    "skill": "paraphrase",
+    "passage": "When the ferry service resumed, the number of crossings per day was half what it had been before the interruption.",
+    "entails": "The ferry made fewer trips per day when service restarted than it had before the break.",
+    "contradicts": "The ferry returned to its former frequency immediately after the interruption.",
+    "unknown": "The ferry used a smaller boat after service resumed."
+  },
+  {
+    "id": "t46",
+    "skill": "paraphrase",
+    "passage": "The editor cut the final paragraph from the column and left the rest of the text intact.",
+    "entails": "Everything before the last paragraph survived the edit unchanged.",
+    "contradicts": "The editor rewrote the opening paragraph of the column.",
+    "unknown": "The columnist approved the removal of the final paragraph."
+  },
+  {
+    "id": "t47",
+    "skill": "paraphrase",
+    "passage": "The cafe will waive the usual delivery charge for orders placed this weekend, whatever the size of the order.",
+    "entails": "Even a small order placed this weekend qualifies for free delivery.",
+    "contradicts": "Only large orders placed this weekend qualify for free delivery.",
+    "unknown": "The cafe will also offer free delivery the following weekend."
+  },
+  {
+    "id": "t48",
+    "skill": "paraphrase",
+    "passage": "Despite several tempting offers, the owner decided to keep the violin in the family and declined every bid.",
+    "entails": "The owner rejected all offers to buy the violin.",
+    "contradicts": "The owner agreed to sell the violin to the highest bidder.",
+    "unknown": "The owner has never played the violin."
+  }
+]

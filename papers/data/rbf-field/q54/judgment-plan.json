@@ -1,0 +1,8 @@
+{
+  "scope": "Q54 decoder feedback. Preserve the frozen return-plan.json 128 + 64 text audit. Add a separate paired-judgment test with fixed readers. No model or threshold selection.",
+  "beam_sha256": "7fb9a5ce08cb555fe1d75239cb3f8bdf52ed5919c927457844146da565f683c7",
+  "data": "All 324 authored Q54 passage/claim pairs, 432 distinct input texts. All 74 SICK test pairs with BOTH sentences among the 1,032 decoder-held-out texts (108 distinct sentences). Overlapping original panels, not independent validation.",
+  "scoring": "Decode each endpoint independently using only its vector. Compare source, greedy, beam top-1 and winner by candidate-to-source-vector CLS cosine. Re-embed hypotheses, including separate required sentence windows. Freeze chosen text before computing pair outcomes. Reader = frozen Q54 contrast on the authored panels and frozen Q53 hybrid on SICK. Same reader on all variants within panel. No symbolic overrides.",
+  "primary": "Per panel report agreement with original forced decision, changes from greedy to feedback, correctness vs gold, original correct retained / broken, original errors preserved / repaired, class confusion, both-endpoint exact match. Score all eligible pairs. Use paired bootstrap (10000 resamples, seed 5403) of original decision retention and gold accuracy differences vs greedy, grouping shared endpoints in connected components.",
+  "controls": "Full source retained for evaluation only. Measure greedy and beam control, exact candidate ceiling, selection regret, token F1, cue changes, repeated sentences. Same cached re-embedding for a given generated string across arms. Do not use cosine itself as the primary outcome. Report decoder domain dependence."
+}

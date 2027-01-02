@@ -1,0 +1,21 @@
+{
+  "offset_length": 1.4672677558576106e-16,
+  "original": {
+    "both": 62,
+    "mean_abs_bias": 0.2041431361714647,
+    "mean_separation": 0.09023654397305109,
+    "neither": 0,
+    "pairs": 256,
+    "positive": 318,
+    "separation_positive": 254
+  },
+  "reference_offset_removed": {
+    "both": 62,
+    "mean_abs_bias": 0.2041431361714647,
+    "mean_separation": 0.09023654397305109,
+    "neither": 0,
+    "pairs": 256,
+    "positive": 318,
+    "separation_positive": 254
+  }
+}

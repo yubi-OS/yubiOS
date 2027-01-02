@@ -1,0 +1,3 @@
+# Native attribution after the primary read
+
+Exploratory, after observing the [primary scores](results.json). The native-only control did better on the larger bank. Cross cumulative depths 0, 1 and 2 with direct role alone, the local product and an independently estimated voice sign times interaction. Keep shared content throughout. Retain the original regularization, fit and tests. The last product uses a single voice axis from the neutral training rows to reduce dependence on the grammatical contrast with an individual candidate. It has no voice labels at inference. Check the inferred signs separately from ordered event accuracy. Also negate the anchored product after fitting. Do not select a default on these panels.

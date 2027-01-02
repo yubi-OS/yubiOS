@@ -1,0 +1,494 @@
+{
+  "test": {
+    "names": 16,
+    "verbs": 6,
+    "ordered": 128,
+    "dyads": 64,
+    "facts": 512,
+    "texts": 5120,
+    "templates": 36
+  },
+  "stages": {
+    "q55_router_events": {
+      "rows": 3131,
+      "without_fact": 0,
+      "distinct": {
+        "names": 16,
+        "verbs": 6,
+        "ordered": 112,
+        "dyads": 56,
+        "facts": 3109,
+        "texts": 3131,
+        "templates": 14
+      },
+      "shared": {
+        "names": 16,
+        "verbs": 6,
+        "ordered": 68,
+        "dyads": 34,
+        "facts": 4,
+        "texts": 0,
+        "templates": 4
+      }
+    },
+    "q55b_roles_generator": {
+      "rows": 4923,
+      "without_fact": 0,
+      "distinct": {
+        "names": 16,
+        "verbs": 6,
+        "ordered": 112,
+        "dyads": 56,
+        "facts": 4851,
+        "texts": 4923,
+        "templates": 28
+      },
+      "shared": {
+        "names": 16,
+        "verbs": 6,
+        "ordered": 68,
+        "dyads": 34,
+        "facts": 10,
+        "texts": 1,
+        "templates": 4
+      }
+    },
+    "q56_direction": {
+      "rows": 8507,
+      "without_fact": 0,
+      "distinct": {
+        "names": 16,
+        "verbs": 6,
+        "ordered": 112,
+        "dyads": 56,
+        "facts": 8251,
+        "texts": 8507,
+        "templates": 92
+      },
+      "shared": {
+        "names": 16,
+        "verbs": 6,
+        "ordered": 68,
+        "dyads": 34,
+        "facts": 11,
+        "texts": 1,
+        "templates": 4
+      }
+    },
+    "q64b_sign": {
+      "rows": 2048,
+      "without_fact": 0,
+      "distinct": {
+        "names": 16,
+        "verbs": 6,
+        "ordered": 64,
+        "dyads": 32,
+        "facts": 512,
+        "texts": 2048,
+        "templates": 112
+      },
+      "shared": {
+        "names": 16,
+        "verbs": 6,
+        "ordered": 32,
+        "dyads": 16,
+        "facts": 0,
+        "texts": 0,
+        "templates": 0
+      }
+    },
+    "q65_fields": {
+      "rows": 19200,
+      "without_fact": 0,
+      "distinct": {
+        "names": 16,
+        "verbs": 6,
+        "ordered": 240,
+        "dyads": 120,
+        "facts": 3312,
+        "texts": 19200,
+        "templates": 832
+      },
+      "shared": {
+        "names": 16,
+        "verbs": 6,
+        "ordered": 128,
+        "dyads": 64,
+        "facts": 0,
+        "texts": 0,
+        "templates": 0
+      }
+    },
+    "q65b_specialist": {
+      "rows": 5376,
+      "without_fact": 0,
+      "distinct": {
+        "names": 16,
+        "verbs": 6,
+        "ordered": 240,
+        "dyads": 120,
+        "facts": 3312,
+        "texts": 5376,
+        "templates": 192
+      },
+      "shared": {
+        "names": 16,
+        "verbs": 6,
+        "ordered": 128,
+        "dyads": 64,
+        "facts": 0,
+        "texts": 0,
+        "templates": 0
+      }
+    },
+    "q65d_paired": {
+      "rows": 4608,
+      "without_fact": 0,
+      "distinct": {
+        "names": 16,
+        "verbs": 6,
+        "ordered": 96,
+        "dyads": 48,
+        "facts": 1536,
+        "texts": 4608,
+        "templates": 240
+      },
+      "shared": {
+        "names": 16,
+        "verbs": 6,
+        "ordered": 48,
+        "dyads": 24,
+        "facts": 0,
+        "texts": 0,
+        "templates": 0
+      }
+    },
+    "q65e_construction_and_target": {
+      "rows": 11136,
+      "without_fact": 0,
+      "distinct": {
+        "names": 16,
+        "verbs": 6,
+        "ordered": 225,
+        "dyads": 116,
+        "facts": 3968,
+        "texts": 11136,
+        "templates": 942
+      },
+      "shared": {
+        "names": 16,
+        "verbs": 6,
+        "ordered": 121,
+        "dyads": 62,
+        "facts": 0,
+        "texts": 0,
+        "templates": 0
+      }
+    },
+    "q66b_dates_and_name_calibration": {
+      "rows": 1536,
+      "without_fact": 0,
+      "distinct": {
+        "names": 16,
+        "verbs": 6,
+        "ordered": 134,
+        "dyads": 94,
+        "facts": 384,
+        "texts": 1536,
+        "templates": 16
+      },
+      "shared": {
+        "names": 16,
+        "verbs": 6,
+        "ordered": 78,
+        "dyads": 52,
+        "facts": 0,
+        "texts": 0,
+        "templates": 8
+      }
+    },
+    "q65e_primary": {
+      "rows": 1632,
+      "without_fact": 0,
+      "distinct": {
+        "names": 16,
+        "verbs": 6,
+        "ordered": 135,
+        "dyads": 80,
+        "facts": 608,
+        "texts": 1632,
+        "templates": 176
+      },
+      "shared": {
+        "names": 16,
+        "verbs": 6,
+        "ordered": 73,
+        "dyads": 45,
+        "facts": 0,
+        "texts": 0,
+        "templates": 0
+      }
+    },
+    "q66c_new_quartets": {
+      "rows": 3584,
+      "without_fact": 0,
+      "distinct": {
+        "names": 16,
+        "verbs": 6,
+        "ordered": 112,
+        "dyads": 56,
+        "facts": 1779,
+        "texts": 3584,
+        "templates": 32
+      },
+      "shared": {
+        "names": 16,
+        "verbs": 6,
+        "ordered": 0,
+        "dyads": 0,
+        "facts": 0,
+        "texts": 0,
+        "templates": 12
+      }
+    },
+    "q66c_count": {
+      "rows": 6752,
+      "without_fact": 0,
+      "distinct": {
+        "names": 16,
+        "verbs": 6,
+        "ordered": 220,
+        "dyads": 116,
+        "facts": 2764,
+        "texts": 6752,
+        "templates": 220
+      },
+      "shared": {
+        "names": 16,
+        "verbs": 6,
+        "ordered": 108,
+        "dyads": 60,
+        "facts": 0,
+        "texts": 0,
+        "templates": 16
+      }
+    },
+    "q66c_optional_inventory": {
+      "rows": 5376,
+      "without_fact": 128,
+      "distinct": {
+        "names": 80,
+        "verbs": 14,
+        "ordered": 247,
+        "dyads": 150,
+        "facts": 1088,
+        "texts": 5376,
+        "templates": 177
+      },
+      "shared": {
+        "names": 16,
+        "verbs": 6,
+        "ordered": 117,
+        "dyads": 62,
+        "facts": 0,
+        "texts": 0,
+        "templates": 20
+      }
+    },
+    "known_primary_union": {
+      "rows": 50774,
+      "without_fact": 0,
+      "distinct": {
+        "names": 16,
+        "verbs": 6,
+        "ordered": 240,
+        "dyads": 120,
+        "facts": 17928,
+        "texts": 46460,
+        "templates": 2117
+      },
+      "shared": {
+        "names": 16,
+        "verbs": 6,
+        "ordered": 128,
+        "dyads": 64,
+        "facts": 11,
+        "texts": 1,
+        "templates": 20
+      }
+    }
+  },
+  "sensitivity": {
+    "exact_text_indices": [
+      3153
+    ],
+    "same_fact_indices": [
+      664,
+      665,
+      666,
+      667,
+      668,
+      669,
+      692,
+      693,
+      700,
+      701,
+      1402,
+      1403,
+      1404,
+      1405,
+      1406,
+      1407,
+      1428,
+      1429,
+      1436,
+      1437,
+      1612,
+      1613,
+      1614,
+      1615,
+      1616,
+      1617,
+      1636,
+      1637,
+      1638,
+      1639,
+      1640,
+      1641,
+      1650,
+      1651,
+      1654,
+      1655,
+      1658,
+      1659,
+      1662,
+      1663,
+      1932,
+      1933,
+      1934,
+      1935,
+      1936,
+      1937,
+      1970,
+      1971,
+      1978,
+      1979,
+      2560,
+      2561,
+      2562,
+      2563,
+      2564,
+      2565,
+      2608,
+      2609,
+      2616,
+      2617,
+      3150,
+      3151,
+      3152,
+      3153,
+      3154,
+      3155,
+      3190,
+      3191,
+      3198,
+      3199,
+      3802,
+      3803,
+      3804,
+      3805,
+      3806,
+      3807,
+      3824,
+      3825,
+      3832,
+      3833,
+      4406,
+      4407,
+      4408,
+      4409,
+      4410,
+      4411,
+      4430,
+      4431,
+      4432,
+      4433,
+      4434,
+      4435,
+      4466,
+      4467,
+      4470,
+      4471,
+      4474,
+      4475,
+      4478,
+      4479,
+      5052,
+      5053,
+      5054,
+      5055,
+      5056,
+      5057,
+      5092,
+      5093,
+      5100,
+      5101
+    ],
+    "affected_blocks": [
+      8,
+      17,
+      20,
+      24,
+      32,
+      39,
+      47,
+      55,
+      63
+    ],
+    "original": {
+      "without_repeated_facts": 2970,
+      "without_affected_blocks": 2585
+    },
+    "event": {
+      "without_repeated_facts": 3863,
+      "without_affected_blocks": 3364
+    },
+    "nine": {
+      "without_repeated_facts": 3021,
+      "without_affected_blocks": 2627
+    },
+    "event_nine": {
+      "without_repeated_facts": 3938,
+      "without_affected_blocks": 3428
+    },
+    "denominators": {
+      "without_repeated_facts": 5010,
+      "without_affected_blocks": 4400
+    }
+  },
+  "switch": {
+    "routed": 6747,
+    "class_counts": [
+      1,
+      2178,
+      125
+    ],
+    "row_membership": null
+  },
+  "router_unmeasured_prose_and_caption_rows": [
+    2699,
+    4802
+  ],
+  "preservation_vs_count_fit": {
+    "primary": {
+      "rows": 1632,
+      "text_hits": 1632,
+      "fact_hits": 1632
+    },
+    "undated": {
+      "rows": 1632,
+      "text_hits": 1248,
+      "fact_hits": 1632
+    }
+  }
+}

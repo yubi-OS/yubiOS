@@ -1,0 +1,9 @@
+# Q61 modifier follow-up
+
+This exploratory extension follows the frozen comparison in [Q61](../PLAN.md). The primary detector missed both clauses on all 128 reports with “actually” before the transfer verbs. Preserve all earlier choices and gate outcomes.
+
+Refit **only** the completeness head. Keep its features, Newton steps, regularization and threshold. Duplicate the 1,024 source training examples with a single adverb before the transfer verb of each labeled complete clause. The four alternates are “quietly”, “personally”, “promptly” and “finally”. Even examples without a complete clause are repeated. Keep the primary assertion head and Q56 fixed. Check the effect on original span recall, including any additional unsupported reports.
+
+Test 128 new two-event reports in sixteen paired blocks. The terms “recently”, “eventually”, “previously” and “subsequently” are absent from training. Match both orders and all four polarity settings with one or two attribution phrases. All assertions in this test are explicit. The evaluation schema represents the polarity of the qualified action and omits timing. It cannot license an unrestricted denial. Use the same neutral carrier, up to two logical reads and nine choices per detected span. Keep separate controls for the original detector, simple separators and annotated cuts. Lock the new input keys before embedding, then menus before candidate feedback. Compare complete ordered recovery using the original block calculation. This panel was chosen to isolate a known failure. It cannot change the primary decision or establish broad generalization, and it cannot test exclusion of speculative claims.
+
+All four training words and all four test words share the same “other” category. A gain would show tolerance of that category at this position. It would not establish comprehension of adverb meaning.

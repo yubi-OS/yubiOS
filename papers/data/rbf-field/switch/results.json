@@ -1,0 +1,990 @@
+{
+  "original": {
+    "priced": {
+      "n": 430,
+      "families": 211,
+      "base": 279,
+      "checks": 2155,
+      "rawChanges": {
+        "repair": 110,
+        "harm": 82,
+        "other": 158
+      },
+      "diagnostic": {
+        "margin": {
+          "auc": 0.596452,
+          "brier": 0.238603,
+          "aboveHalf": 180,
+          "aboveHalfRepair": 104,
+          "ci": [
+            0.505475,
+            0.690814
+          ],
+          "vsFull": [
+            -0.146233,
+            -0.002096
+          ]
+        },
+        "full": {
+          "auc": 0.67184,
+          "brier": 0.226853,
+          "aboveHalf": 167,
+          "aboveHalfRepair": 103,
+          "ci": [
+            0.58327,
+            0.75871
+          ],
+          "vsFull": [
+            0,
+            0
+          ]
+        },
+        "noD": {
+          "auc": 0.656319,
+          "brier": 0.230887,
+          "aboveHalf": 170,
+          "aboveHalfRepair": 102,
+          "ci": [
+            0.559626,
+            0.750549
+          ],
+          "vsFull": [
+            -0.052535,
+            0.020699
+          ]
+        },
+        "noA": {
+          "auc": 0.664745,
+          "brier": 0.22844,
+          "aboveHalf": 169,
+          "aboveHalfRepair": 102,
+          "ci": [
+            0.574087,
+            0.754161
+          ],
+          "vsFull": [
+            -0.021118,
+            0.005197
+          ]
+        },
+        "noS": {
+          "auc": 0.627605,
+          "brier": 0.23335,
+          "aboveHalf": 172,
+          "aboveHalfRepair": 103,
+          "ci": [
+            0.547619,
+            0.70748
+          ],
+          "vsFull": [
+            -0.100684,
+            0.012069
+          ]
+        },
+        "lens": {
+          "auc": 0.656541,
+          "brier": 0.228906,
+          "aboveHalf": 166,
+          "aboveHalfRepair": 101,
+          "ci": [
+            0.564706,
+            0.749126
+          ],
+          "vsFull": [
+            -0.046047,
+            0.018623
+          ]
+        }
+      },
+      "votes": {
+        "raw": {
+          "correct": 307,
+          "repairs": 49,
+          "harms": 21,
+          "otherChanges": 42,
+          "lost": 13,
+          "switches": 350,
+          "wins": 0,
+          "losses": 0,
+          "vsRaw": [
+            0,
+            0
+          ]
+        },
+        "half": {
+          "correct": 308,
+          "repairs": 49,
+          "harms": 20,
+          "otherChanges": 41,
+          "lost": 11,
+          "switches": 214,
+          "wins": 1,
+          "losses": 0,
+          "vsRaw": [
+            0,
+            0.007335
+          ]
+        },
+        "margin": {
+          "correct": 308,
+          "repairs": 49,
+          "harms": 20,
+          "otherChanges": 42,
+          "lost": 13,
+          "switches": 250,
+          "wins": 1,
+          "losses": 0,
+          "vsRaw": [
+            0,
+            0.007335
+          ]
+        },
+        "full": {
+          "correct": 308,
+          "repairs": 49,
+          "harms": 20,
+          "otherChanges": 42,
+          "lost": 13,
+          "switches": 262,
+          "wins": 1,
+          "losses": 0,
+          "vsRaw": [
+            0,
+            0.007335
+          ]
+        },
+        "noD": {
+          "correct": 308,
+          "repairs": 49,
+          "harms": 20,
+          "otherChanges": 42,
+          "lost": 13,
+          "switches": 242,
+          "wins": 1,
+          "losses": 0,
+          "vsRaw": [
+            0,
+            0.007335
+          ]
+        },
+        "noA": {
+          "correct": 308,
+          "repairs": 49,
+          "harms": 20,
+          "otherChanges": 42,
+          "lost": 13,
+          "switches": 262,
+          "wins": 1,
+          "losses": 0,
+          "vsRaw": [
+            0,
+            0.007335
+          ]
+        },
+        "noS": {
+          "correct": 308,
+          "repairs": 49,
+          "harms": 20,
+          "otherChanges": 42,
+          "lost": 13,
+          "switches": 261,
+          "wins": 1,
+          "losses": 0,
+          "vsRaw": [
+            0,
+            0.007335
+          ]
+        },
+        "lens": {
+          "correct": 308,
+          "repairs": 49,
+          "harms": 20,
+          "otherChanges": 42,
+          "lost": 13,
+          "switches": 264,
+          "wins": 1,
+          "losses": 0,
+          "vsRaw": [
+            0,
+            0.007335
+          ]
+        },
+        "direct": {
+          "correct": 308,
+          "repairs": 49,
+          "harms": 20,
+          "otherChanges": 42,
+          "lost": 13,
+          "switches": 310,
+          "wins": 1,
+          "losses": 0,
+          "vsRaw": [
+            0,
+            0.007335
+          ]
+        }
+      },
+      "fullConflicts": {
+        "repair": 115,
+        "harm": 99,
+        "other": 179
+      },
+      "fullHeld": {
+        "repair": 29,
+        "harm": 42,
+        "other": 60
+      },
+      "stale": {
+        "repair": 25,
+        "harm": 23,
+        "other": 43
+      },
+      "staleHeld": {
+        "repair": 2,
+        "harm": 4,
+        "other": 5
+      },
+      "staleTitles": 55
+    },
+    "pool": {
+      "n": 430,
+      "families": 211,
+      "base": 279,
+      "checks": 705,
+      "rawChanges": {
+        "repair": 60,
+        "harm": 31,
+        "other": 71
+      },
+      "diagnostic": {
+        "margin": {
+          "auc": 0.558602,
+          "brier": 0.227028,
+          "aboveHalf": 89,
+          "aboveHalfRepair": 59,
+          "ci": [
+            0.419872,
+            0.70597
+          ],
+          "vsFull": [
+            -0.102003,
+            0.043182
+          ]
+        },
+        "full": {
+          "auc": 0.583871,
+          "brier": 0.222762,
+          "aboveHalf": 88,
+          "aboveHalfRepair": 58,
+          "ci": [
+            0.447094,
+            0.725067
+          ],
+          "vsFull": [
+            0,
+            0
+          ]
+        },
+        "noD": {
+          "auc": 0.614516,
+          "brier": 0.222082,
+          "aboveHalf": 87,
+          "aboveHalfRepair": 57,
+          "ci": [
+            0.478147,
+            0.753548
+          ],
+          "vsFull": [
+            -0.028302,
+            0.084178
+          ]
+        },
+        "noA": {
+          "auc": 0.572581,
+          "brier": 0.224006,
+          "aboveHalf": 88,
+          "aboveHalfRepair": 58,
+          "ci": [
+            0.447917,
+            0.705625
+          ],
+          "vsFull": [
+            -0.045536,
+            0.01709
+          ]
+        },
+        "noS": {
+          "auc": 0.553763,
+          "brier": 0.225344,
+          "aboveHalf": 89,
+          "aboveHalfRepair": 59,
+          "ci": [
+            0.404018,
+            0.708772
+          ],
+          "vsFull": [
+            -0.088163,
+            0.020525
+          ]
+        },
+        "lens": {
+          "auc": 0.583871,
+          "brier": 0.222393,
+          "aboveHalf": 88,
+          "aboveHalfRepair": 59,
+          "ci": [
+            0.441692,
+            0.727047
+          ],
+          "vsFull": [
+            -0.050754,
+            0.056144
+          ]
+        }
+      },
+      "votes": {
+        "raw": {
+          "correct": 308,
+          "repairs": 43,
+          "harms": 14,
+          "otherChanges": 34,
+          "lost": 5,
+          "switches": 162,
+          "wins": 0,
+          "losses": 0,
+          "vsRaw": [
+            0,
+            0
+          ]
+        },
+        "half": {
+          "correct": 308,
+          "repairs": 42,
+          "harms": 13,
+          "otherChanges": 31,
+          "lost": 4,
+          "switches": 123,
+          "wins": 2,
+          "losses": 2,
+          "vsRaw": [
+            -0.009412,
+            0.009412
+          ]
+        },
+        "margin": {
+          "correct": 307,
+          "repairs": 42,
+          "harms": 14,
+          "otherChanges": 34,
+          "lost": 5,
+          "switches": 137,
+          "wins": 0,
+          "losses": 1,
+          "vsRaw": [
+            -0.007463,
+            0
+          ]
+        },
+        "full": {
+          "correct": 308,
+          "repairs": 43,
+          "harms": 14,
+          "otherChanges": 34,
+          "lost": 5,
+          "switches": 140,
+          "wins": 0,
+          "losses": 0,
+          "vsRaw": [
+            0,
+            0
+          ]
+        },
+        "noD": {
+          "correct": 307,
+          "repairs": 42,
+          "harms": 14,
+          "otherChanges": 34,
+          "lost": 5,
+          "switches": 138,
+          "wins": 0,
+          "losses": 1,
+          "vsRaw": [
+            -0.007463,
+            0
+          ]
+        },
+        "noA": {
+          "correct": 308,
+          "repairs": 43,
+          "harms": 14,
+          "otherChanges": 34,
+          "lost": 5,
+          "switches": 140,
+          "wins": 0,
+          "losses": 0,
+          "vsRaw": [
+            0,
+            0
+          ]
+        },
+        "noS": {
+          "correct": 308,
+          "repairs": 43,
+          "harms": 14,
+          "otherChanges": 34,
+          "lost": 5,
+          "switches": 139,
+          "wins": 0,
+          "losses": 0,
+          "vsRaw": [
+            0,
+            0
+          ]
+        },
+        "lens": {
+          "correct": 308,
+          "repairs": 43,
+          "harms": 14,
+          "otherChanges": 34,
+          "lost": 5,
+          "switches": 140,
+          "wins": 0,
+          "losses": 0,
+          "vsRaw": [
+            0,
+            0
+          ]
+        },
+        "direct": {
+          "correct": 308,
+          "repairs": 43,
+          "harms": 14,
+          "otherChanges": 34,
+          "lost": 5,
+          "switches": 154,
+          "wins": 0,
+          "losses": 0,
+          "vsRaw": [
+            0,
+            0
+          ]
+        }
+      },
+      "fullConflicts": {
+        "repair": 70,
+        "harm": 37,
+        "other": 79
+      },
+      "fullHeld": {
+        "repair": 14,
+        "harm": 10,
+        "other": 22
+      },
+      "stale": {
+        "repair": 15,
+        "harm": 7,
+        "other": 16
+      },
+      "staleHeld": {
+        "repair": 2,
+        "harm": 2,
+        "other": 4
+      },
+      "staleTitles": 31
+    }
+  },
+  "reverse": {
+    "priced": {
+      "n": 442,
+      "families": 220,
+      "base": 247,
+      "checks": 2419,
+      "rawChanges": {
+        "repair": 111,
+        "harm": 87,
+        "other": 156
+      },
+      "diagnostic": {
+        "margin": {
+          "auc": 0.48193,
+          "brier": 0.249433,
+          "aboveHalf": 185,
+          "aboveHalfRepair": 100,
+          "ci": [
+            0.393612,
+            0.561159
+          ],
+          "vsFull": [
+            -0.138538,
+            0.002174
+          ]
+        },
+        "full": {
+          "auc": 0.546547,
+          "brier": 0.246748,
+          "aboveHalf": 151,
+          "aboveHalfRepair": 87,
+          "ci": [
+            0.467661,
+            0.625182
+          ],
+          "vsFull": [
+            0,
+            0
+          ]
+        },
+        "noD": {
+          "auc": 0.572124,
+          "brier": 0.243368,
+          "aboveHalf": 173,
+          "aboveHalfRepair": 99,
+          "ci": [
+            0.474387,
+            0.660165
+          ],
+          "vsFull": [
+            -0.04152,
+            0.089099
+          ]
+        },
+        "noA": {
+          "auc": 0.54955,
+          "brier": 0.245574,
+          "aboveHalf": 156,
+          "aboveHalfRepair": 89,
+          "ci": [
+            0.469017,
+            0.630781
+          ],
+          "vsFull": [
+            -0.008527,
+            0.016275
+          ]
+        },
+        "noS": {
+          "auc": 0.496117,
+          "brier": 0.252832,
+          "aboveHalf": 149,
+          "aboveHalfRepair": 85,
+          "ci": [
+            0.417917,
+            0.568421
+          ],
+          "vsFull": [
+            -0.099254,
+            -0.0079
+          ]
+        },
+        "lens": {
+          "auc": 0.5452,
+          "brier": 0.247073,
+          "aboveHalf": 149,
+          "aboveHalfRepair": 85,
+          "ci": [
+            0.466011,
+            0.623023
+          ],
+          "vsFull": [
+            -0.022162,
+            0.0186
+          ]
+        }
+      },
+      "votes": {
+        "raw": {
+          "correct": 271,
+          "repairs": 44,
+          "harms": 20,
+          "otherChanges": 50,
+          "lost": 18,
+          "switches": 354,
+          "wins": 0,
+          "losses": 0,
+          "vsRaw": [
+            0,
+            0
+          ]
+        },
+        "half": {
+          "correct": 271,
+          "repairs": 44,
+          "harms": 20,
+          "otherChanges": 49,
+          "lost": 14,
+          "switches": 240,
+          "wins": 1,
+          "losses": 1,
+          "vsRaw": [
+            -0.006818,
+            0.006696
+          ]
+        },
+        "margin": {
+          "correct": 266,
+          "repairs": 37,
+          "harms": 18,
+          "otherChanges": 46,
+          "lost": 13,
+          "switches": 216,
+          "wins": 3,
+          "losses": 8,
+          "vsRaw": [
+            -0.029478,
+            0.004651
+          ]
+        },
+        "full": {
+          "correct": 267,
+          "repairs": 38,
+          "harms": 18,
+          "otherChanges": 43,
+          "lost": 13,
+          "switches": 209,
+          "wins": 3,
+          "losses": 7,
+          "vsRaw": [
+            -0.023364,
+            0.004598
+          ]
+        },
+        "noD": {
+          "correct": 262,
+          "repairs": 32,
+          "harms": 17,
+          "otherChanges": 42,
+          "lost": 13,
+          "switches": 207,
+          "wins": 4,
+          "losses": 13,
+          "vsRaw": [
+            -0.042654,
+            0
+          ]
+        },
+        "noA": {
+          "correct": 265,
+          "repairs": 36,
+          "harms": 18,
+          "otherChanges": 44,
+          "lost": 13,
+          "switches": 206,
+          "wins": 3,
+          "losses": 9,
+          "vsRaw": [
+            -0.032189,
+            0.002387
+          ]
+        },
+        "noS": {
+          "correct": 268,
+          "repairs": 41,
+          "harms": 20,
+          "otherChanges": 49,
+          "lost": 16,
+          "switches": 233,
+          "wins": 2,
+          "losses": 5,
+          "vsRaw": [
+            -0.019277,
+            0.004545
+          ]
+        },
+        "lens": {
+          "correct": 267,
+          "repairs": 38,
+          "harms": 18,
+          "otherChanges": 44,
+          "lost": 13,
+          "switches": 212,
+          "wins": 3,
+          "losses": 7,
+          "vsRaw": [
+            -0.023364,
+            0.004598
+          ]
+        },
+        "direct": {
+          "correct": 267,
+          "repairs": 38,
+          "harms": 18,
+          "otherChanges": 50,
+          "lost": 15,
+          "switches": 257,
+          "wins": 4,
+          "losses": 8,
+          "vsRaw": [
+            -0.026432,
+            0.006961
+          ]
+        }
+      },
+      "fullConflicts": {
+        "repair": 187,
+        "harm": 147,
+        "other": 255
+      },
+      "fullHeld": {
+        "repair": 118,
+        "harm": 98,
+        "other": 164
+      },
+      "stale": {
+        "repair": 100,
+        "harm": 78,
+        "other": 137
+      },
+      "staleHeld": {
+        "repair": 85,
+        "harm": 62,
+        "other": 110
+      },
+      "staleTitles": 72
+    },
+    "pool": {
+      "n": 442,
+      "families": 220,
+      "base": 247,
+      "checks": 705,
+      "rawChanges": {
+        "repair": 46,
+        "harm": 30,
+        "other": 77
+      },
+      "diagnostic": {
+        "margin": {
+          "auc": 0.473188,
+          "brier": 0.246612,
+          "aboveHalf": 70,
+          "aboveHalfRepair": 40,
+          "ci": [
+            0.329101,
+            0.597811
+          ],
+          "vsFull": [
+            -0.183732,
+            0.021591
+          ]
+        },
+        "full": {
+          "auc": 0.550725,
+          "brier": 0.23769,
+          "aboveHalf": 61,
+          "aboveHalfRepair": 39,
+          "ci": [
+            0.381727,
+            0.688889
+          ],
+          "vsFull": [
+            0,
+            0
+          ]
+        },
+        "noD": {
+          "auc": 0.538406,
+          "brier": 0.239801,
+          "aboveHalf": 69,
+          "aboveHalfRepair": 43,
+          "ci": [
+            0.376364,
+            0.664828
+          ],
+          "vsFull": [
+            -0.14026,
+            0.09809
+          ]
+        },
+        "noA": {
+          "auc": 0.542029,
+          "brier": 0.238239,
+          "aboveHalf": 64,
+          "aboveHalfRepair": 39,
+          "ci": [
+            0.372222,
+            0.679211
+          ],
+          "vsFull": [
+            -0.030411,
+            0.012903
+          ]
+        },
+        "noS": {
+          "auc": 0.492754,
+          "brier": 0.244696,
+          "aboveHalf": 61,
+          "aboveHalfRepair": 38,
+          "ci": [
+            0.336895,
+            0.625125
+          ],
+          "vsFull": [
+            -0.113798,
+            0
+          ]
+        },
+        "lens": {
+          "auc": 0.564493,
+          "brier": 0.235386,
+          "aboveHalf": 61,
+          "aboveHalfRepair": 40,
+          "ci": [
+            0.39234,
+            0.698889
+          ],
+          "vsFull": [
+            -0.02381,
+            0.045763
+          ]
+        }
+      },
+      "votes": {
+        "raw": {
+          "correct": 263,
+          "repairs": 30,
+          "harms": 14,
+          "otherChanges": 38,
+          "lost": 4,
+          "switches": 153,
+          "wins": 0,
+          "losses": 0,
+          "vsRaw": [
+            0,
+            0
+          ]
+        },
+        "half": {
+          "correct": 263,
+          "repairs": 30,
+          "harms": 14,
+          "otherChanges": 37,
+          "lost": 2,
+          "switches": 115,
+          "wins": 0,
+          "losses": 0,
+          "vsRaw": [
+            0,
+            0
+          ]
+        },
+        "margin": {
+          "correct": 260,
+          "repairs": 26,
+          "harms": 13,
+          "otherChanges": 38,
+          "lost": 3,
+          "switches": 108,
+          "wins": 1,
+          "losses": 4,
+          "vsRaw": [
+            -0.017429,
+            0.00237
+          ]
+        },
+        "full": {
+          "correct": 263,
+          "repairs": 28,
+          "harms": 12,
+          "otherChanges": 35,
+          "lost": 3,
+          "switches": 110,
+          "wins": 2,
+          "losses": 2,
+          "vsRaw": [
+            -0.008909,
+            0.009346
+          ]
+        },
+        "noD": {
+          "correct": 260,
+          "repairs": 25,
+          "harms": 12,
+          "otherChanges": 34,
+          "lost": 3,
+          "switches": 105,
+          "wins": 2,
+          "losses": 5,
+          "vsRaw": [
+            -0.020833,
+            0.004926
+          ]
+        },
+        "noA": {
+          "correct": 263,
+          "repairs": 28,
+          "harms": 12,
+          "otherChanges": 35,
+          "lost": 3,
+          "switches": 112,
+          "wins": 2,
+          "losses": 2,
+          "vsRaw": [
+            -0.008909,
+            0.009346
+          ]
+        },
+        "noS": {
+          "correct": 264,
+          "repairs": 30,
+          "harms": 13,
+          "otherChanges": 37,
+          "lost": 3,
+          "switches": 117,
+          "wins": 1,
+          "losses": 0,
+          "vsRaw": [
+            0,
+            0.007299
+          ]
+        },
+        "lens": {
+          "correct": 263,
+          "repairs": 28,
+          "harms": 12,
+          "otherChanges": 36,
+          "lost": 3,
+          "switches": 111,
+          "wins": 2,
+          "losses": 2,
+          "vsRaw": [
+            -0.008909,
+            0.009346
+          ]
+        },
+        "direct": {
+          "correct": 263,
+          "repairs": 27,
+          "harms": 11,
+          "otherChanges": 37,
+          "lost": 3,
+          "switches": 122,
+          "wins": 3,
+          "losses": 3,
+          "vsRaw": [
+            -0.011062,
+            0.011312
+          ]
+        }
+      },
+      "fullConflicts": {
+        "repair": 58,
+        "harm": 42,
+        "other": 106
+      },
+      "fullHeld": {
+        "repair": 22,
+        "harm": 22,
+        "other": 52
+      },
+      "stale": {
+        "repair": 20,
+        "harm": 14,
+        "other": 41
+      },
+      "staleHeld": {
+        "repair": 15,
+        "harm": 10,
+        "other": 27
+      },
+      "staleTitles": 31
+    }
+  }
+}

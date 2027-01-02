@@ -1,0 +1,9 @@
+# Signed products and semantic direction
+
+An unnumbered follow-up to [symmetry](../symmetry/REPORT.md). Both panels and their baseline outcomes are already public. This is exploratory reuse of a challenge, with no new held-out population. Keep Q1–Q44, source binding and production defaults fixed. No tuning on either panel. Freeze code and predictions before joining targets.
+
+Start with a four-key audit of power against signed coefficients. A query is one 1,024-dimensional CLS row. Only the candidate dictionary supplies both directions and voices. Project cosine scores onto constant, role, voice and interaction characters. Compare the exact power tie with signed voice pooling. The Boolean-lattice mixed difference isolates interaction. Multiply it by the voice coefficient to extract a second role signal. Include a product alone, reversed phase and a fit without products. Separate coordinate symmetry from actual agreement on different utterances.
+
+Fit on the previous 192 contextual rows against 96 neutral training keys. Primary reader uses the native and reciprocal radial frames and two successive tensor squares in each. Keep the three depths, native-only, reciprocal-only and no-product fits. Match features and regularization within each ablation. Compare to nearest, voice pooling and the previous group-relative reader. Inspect mass, local growth, chart, slots and return separately. No change to free generation. Reread the four archived decoder outputs as a separate retrieval task.
+
+Freeze both panels, return by emitted string, then join answers. Score ordered events, reversed choices, both orders, agreement across voices, both contexts, missing targets and reread changes. Use the existing 12-event paired bootstrap. Test full packet and unverified output boundaries. Report all controls even on failure. No score promotes an offer to evidence.

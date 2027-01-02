@@ -1,0 +1,191 @@
+{
+  "conan": {
+    "counts": {
+      "cue_sentences": 144,
+      "negations": 173,
+      "sentences": 787,
+      "tokens": 13567
+    },
+    "upstream": {
+      "blob": "33374a35c4709df9bb79f18c8dcb458602c84a87",
+      "commit": "7d6c5592d6e7c568cabd76d2fde4a72ece97b969",
+      "path": "data/raw_data/SEM-2012-SharedTask-CD-SCO-dev-09032012.txt",
+      "repo": "csenge-szabo/Negation_Scope_Detection"
+    },
+    "verb_token_controls": {
+      "q55_verb_lemmas_scope": {
+        "fn": 0,
+        "fp": 3,
+        "tn": 27,
+        "tp": 1
+      },
+      "q55_verb_lemmas_sentence": {
+        "fn": 0,
+        "fp": 7,
+        "tn": 23,
+        "tp": 1
+      },
+      "verbs_scope": {
+        "fn": 0,
+        "fp": 224,
+        "tn": 1837,
+        "tp": 57
+      },
+      "verbs_sentence": {
+        "fn": 0,
+        "fp": 435,
+        "tn": 1626,
+        "tp": 57
+      }
+    }
+  },
+  "famus": {
+    "all_three_roles": {
+      "report": 4,
+      "source": 4
+    },
+    "counts": {
+      "both_add_roles": 12,
+      "expert_reannotations": 177,
+      "pairs": 253,
+      "report_adds_role": 40,
+      "source_adds_role": 109
+    },
+    "frames": 253,
+    "projection_sha256": "26a8aa22201336efa825b9bd3838802b7f2b8016c0bbf6cc7820129f557a31ed",
+    "role_presence": {
+      "Borrowing": {
+        "expert": true,
+        "report": [
+          true,
+          true,
+          true
+        ],
+        "roles": [
+          "Lender",
+          "Borrower",
+          "Theme"
+        ],
+        "source": [
+          true,
+          true,
+          true
+        ]
+      },
+      "Commerce_buy": {
+        "expert": true,
+        "report": [
+          false,
+          true,
+          true
+        ],
+        "roles": [
+          "Seller",
+          "Buyer",
+          "Goods"
+        ],
+        "source": [
+          false,
+          true,
+          true
+        ]
+      },
+      "Commerce_sell": {
+        "expert": true,
+        "report": [
+          true,
+          false,
+          true
+        ],
+        "roles": [
+          "Seller",
+          "Buyer",
+          "Goods"
+        ],
+        "source": [
+          true,
+          false,
+          true
+        ]
+      },
+      "Lending": {
+        "expert": false,
+        "report": [
+          true,
+          true,
+          true
+        ],
+        "roles": [
+          "Lender",
+          "Borrower",
+          "Theme"
+        ],
+        "source": [
+          true,
+          true,
+          true
+        ]
+      },
+      "Receiving": {
+        "expert": true,
+        "report": [
+          false,
+          true,
+          true
+        ],
+        "roles": [
+          "Donor",
+          "Recipient",
+          "Theme"
+        ],
+        "source": [
+          true,
+          true,
+          true
+        ]
+      },
+      "Supply": {
+        "expert": false,
+        "report": [
+          true,
+          true,
+          true
+        ],
+        "roles": [
+          "Supplier",
+          "Recipient",
+          "Theme"
+        ],
+        "source": [
+          true,
+          true,
+          true
+        ]
+      },
+      "Transfer": {
+        "expert": true,
+        "report": [
+          true,
+          true,
+          true
+        ],
+        "roles": [
+          "Donor",
+          "Recipient",
+          "Theme"
+        ],
+        "source": [
+          false,
+          true,
+          true
+        ]
+      }
+    },
+    "upstream": {
+      "blob": "9edae9e2062b7bfe13e258e6c5f1e97a09ddccc4",
+      "commit": "9a9c891269238fb7dd8e7b3a5ea31df3ed69465e",
+      "path": "data/cross_doc_role_extraction/dev.jsonl",
+      "repo": "FACTSlab/FAMuS"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+# Q33 · Where would another check make a difference?
+
+Freeze before fitting or scoring at PR #342 head 2b5b9d4. The goal is to reduce Q32's 115-title deficit to the 421 hindsight result, while beating Q29's 309 at the same budget. Retain both directions of the familiar five-digit family split. Neither is a new domain.
+
+**Decision rule.** Every final group must win the unchanged Q29 vote on a subset of actually purchased fields. Include the empty vote. The recorded class, code, family, hindsight routes and unpaid ratings are unavailable to the planner. Learn a ranking from the reference families alone. Split the work between immediate decision gain and progress toward plausible challengers, including barriers that no one bit can clear. Recompute after each answer. Do not infer an answer from a missing rating.
+
+**Inputs.** Test the archived title vectors and ratings alone, then add three fixed, authored descriptions per major group using Cloudflare BGE-M3 CLS. The group text is additional task knowledge. Freeze it in this commit. No lookup of an evaluation title, codes for individual occupations or future outcomes. Use the same anchor bank for both directions. The augmented arm is the proposed reader. Separate its gain from same-input scheduling. Keep Q32's acquisitions and apply the new ranking as a control.
+
+**Comparisons.** Primary budget 705 checks across the panel, cap 22 per title. Compare against 306 and 309 on 430, 261 and 265 on 442. Report paired wins and losses and 9,999 family resamples conditional on the realized schedules. Require positive lower 95% bounds vs greedy in both directions to claim consistent superiority. Compare directed planning to immediate-only search. Test a rotation of group descriptions. Assess restricted hindsight on purchased sets. Separate sensitivity to extra spend at 3,000 checks and all 76 answers per title with the cap lifted. Never choose a model or stopping point by the outer outcomes.
+
+**Process.** Lock paths, fitted weights and subset witnesses before scoring. Record repairs and harms and remaining gap to 421. Use prior optimization only in the audit. A change to the allocation or prior used to rank attainable votes cannot lift the paired-law ceiling. A free classifier bypassing that rule would be a different experiment.

@@ -1,0 +1,1162 @@
+{
+  "blocks": 12,
+  "referenceScale": 2.673624395,
+  "geometry": {
+    "chart": {
+      "prefix": [
+        1,
+        2,
+        4,
+        8,
+        14,
+        21,
+        28,
+        30,
+        31
+      ],
+      "held": [
+        1,
+        2,
+        2,
+        4,
+        8,
+        15,
+        27,
+        47,
+        73
+      ],
+      "focus": 5,
+      "nullMean": 31.015625,
+      "nullSD": 0.960016072,
+      "nativePC2": 0.263612358,
+      "bitPC2": 0.407944095,
+      "curve": true,
+      "improved": 1054,
+      "meanGain": 0.461990223
+    },
+    "partitions": {
+      "prefix1": {
+        "cells": 2,
+        "rate": 0.555626114,
+        "semantic": 0.50164481,
+        "voiceLeak": 0.024467415,
+        "event": 6.679366951,
+        "direction": 0.988913241,
+        "voice": 0.975532585,
+        "joint": 8.643812776,
+        "objective": -0.447663506
+      },
+      "prefix2": {
+        "cells": 2,
+        "rate": 0.555626114,
+        "semantic": 0.50164481,
+        "voiceLeak": 0.024467415,
+        "event": 6.679366951,
+        "direction": 0.988913241,
+        "voice": 0.975532585,
+        "joint": 8.643812776,
+        "objective": -0.447663506
+      },
+      "prefix3": {
+        "cells": 4,
+        "rate": 1.55227018,
+        "semantic": 1.376207637,
+        "voiceLeak": 0.070159766,
+        "event": 5.823362081,
+        "direction": 0.970355284,
+        "voice": 0.929840234,
+        "joint": 7.723557599,
+        "objective": -1.200145093
+      },
+      "prefix4": {
+        "cells": 8,
+        "rate": 2.084335888,
+        "semantic": 1.836701188,
+        "voiceLeak": 0.096593034,
+        "event": 5.378342719,
+        "direction": 0.954881095,
+        "voice": 0.903406966,
+        "joint": 7.23663078,
+        "objective": -1.589066488
+      },
+      "prefix5": {
+        "cells": 15,
+        "rate": 2.814701116,
+        "semantic": 2.363583755,
+        "voiceLeak": 0.142089583,
+        "event": 4.87562342,
+        "direction": 0.930717827,
+        "voice": 0.857910417,
+        "joint": 6.664251663,
+        "objective": -1.912466394
+      },
+      "prefix6": {
+        "cells": 27,
+        "rate": 3.335148311,
+        "semantic": 2.716019773,
+        "voiceLeak": 0.174684093,
+        "event": 4.554064607,
+        "direction": 0.899840621,
+        "voice": 0.825315907,
+        "joint": 6.279221135,
+        "objective": -2.096891236
+      },
+      "prefix7": {
+        "cells": 47,
+        "rate": 4.126033615,
+        "semantic": 3.431435156,
+        "voiceLeak": 0.218904015,
+        "event": 3.864439492,
+        "direction": 0.874050354,
+        "voice": 0.781095985,
+        "joint": 5.519585831,
+        "objective": -2.736836696
+      },
+      "prefix8": {
+        "cells": 73,
+        "rate": 4.921608505,
+        "semantic": 4.16038254,
+        "voiceLeak": 0.261225966,
+        "event": 3.165125248,
+        "direction": 0.844417213,
+        "voice": 0.738774034,
+        "joint": 4.748316496,
+        "objective": -3.399156574
+      },
+      "chart": {
+        "cells": 73,
+        "rate": 4.921608505,
+        "semantic": 4.16038254,
+        "voiceLeak": 0.261225966,
+        "event": 3.165125248,
+        "direction": 0.844417213,
+        "voice": 0.738774034,
+        "joint": 4.748316496,
+        "objective": -3.399156574
+      },
+      "atom": {
+        "cells": 48,
+        "rate": 4.175562254,
+        "semantic": 3.43952687,
+        "voiceLeak": 0.248188162,
+        "event": 3.876715485,
+        "direction": 0.853682646,
+        "voice": 0.751811838,
+        "joint": 5.48220997,
+        "objective": -2.703491486
+      },
+      "curve": {
+        "cells": 73,
+        "rate": 4.921608505,
+        "semantic": 4.16038254,
+        "voiceLeak": 0.261225966,
+        "event": 3.165125248,
+        "direction": 0.844417213,
+        "voice": 0.738774034,
+        "joint": 4.748316496,
+        "objective": -3.399156574
+      }
+    },
+    "referenceBits": 4.210362445,
+    "nullMeanBits": 4.790639046,
+    "nullSDBits": 0.057130061,
+    "spectrum": {
+      "native": {
+        "total": {
+          "shannon": 0.100663282,
+          "collision": 0.03058395,
+          "minimum": 0.01532159,
+          "effective": 1.021425478
+        },
+        "nonconstant": {
+          "shannon": 1.529209661,
+          "collision": 1.473255549,
+          "minimum": 1.10480747,
+          "effective": 2.776477199
+        }
+      },
+      "lens": {
+        "total": {
+          "shannon": 0.129933323,
+          "collision": 0.041429245,
+          "minimum": 0.020769194,
+          "effective": 1.02913286
+        },
+        "nonconstant": {
+          "shannon": 1.529824455,
+          "collision": 1.474648566,
+          "minimum": 1.10863759,
+          "effective": 2.779159367
+        }
+      },
+      "occupancy": {
+        "total": {
+          "shannon": 0.177270882,
+          "collision": 0.060228286,
+          "minimum": 0.030230027,
+          "effective": 1.042630729
+        },
+        "nonconstant": {
+          "shannon": 1.529642519,
+          "collision": 1.480679433,
+          "minimum": 1.171332994,
+          "effective": 2.790801343
+        }
+      },
+      "signed": {
+        "total": {
+          "shannon": 0.242686735,
+          "collision": 0.088201975,
+          "minimum": 0.044346143,
+          "effective": 1.063044489
+        },
+        "nonconstant": {
+          "shannon": 1.550628098,
+          "collision": 1.519368643,
+          "minimum": 1.260157175,
+          "effective": 2.866655706
+        }
+      },
+      "separated": {
+        "total": {
+          "shannon": 0.269166381,
+          "collision": 0.103292014,
+          "minimum": 0.052081096,
+          "effective": 1.074221882
+        },
+        "nonconstant": {
+          "shannon": 1.356917157,
+          "collision": 1.163246803,
+          "minimum": 0.719766045,
+          "effective": 2.239608877
+        }
+      }
+    },
+    "growth": {
+      "32": {
+        "positive": 1122,
+        "heat": 1.445937739,
+        "heatPositive": 1.462502326,
+        "heatOther": 0.826422175,
+        "landmark": {
+          "shannon": 3.888234623,
+          "collision": 3.296169437,
+          "minimum": 2.407366548,
+          "effective": 11.032800772
+        },
+        "classes": {
+          "shannon": 1.991367749,
+          "collision": 1.477941189,
+          "minimum": 0.954017151,
+          "effective": 3.139078481
+        }
+      },
+      "64": {
+        "positive": 1006,
+        "heat": 1.100491121,
+        "heatPositive": 1.1898085,
+        "heatOther": 0.485057669,
+        "landmark": {
+          "shannon": 2.618025155,
+          "collision": 2.16519761,
+          "minimum": 1.518563659,
+          "effective": 4.924616775
+        },
+        "classes": {
+          "shannon": 0.948215485,
+          "collision": 0.675431825,
+          "minimum": 0.431837865,
+          "effective": 1.738715285
+        }
+      }
+    }
+  },
+  "frameMeans": {
+    "native": {
+      "grid": {
+        "8": {
+          "heat": 0.878209577,
+          "heatHarmed": null,
+          "heatRepaired": null,
+          "terms": [
+            2.619904389,
+            0.998499453,
+            0.99071466,
+            4.609118502
+          ],
+          "logLoss": [
+            1.2736241,
+            0.970939833,
+            0.929829609
+          ],
+          "events": {
+            "shannon": 2.619904389,
+            "collision": 2.117433716,
+            "minimum": 1.2736241,
+            "effective": 4.374309789
+          },
+          "correct": 66.25,
+          "eventCorrect": 80.0,
+          "repaired": 0.0,
+          "harmed": 0.0
+        },
+        "16": {
+          "heat": 1.500222991,
+          "heatHarmed": 1.406811538,
+          "heatRepaired": 1.512860622,
+          "terms": [
+            1.365743592,
+            0.99555812,
+            0.9715736,
+            3.332875312
+          ],
+          "logLoss": [
+            0.432167116,
+            0.940557344,
+            0.875168388
+          ],
+          "events": {
+            "shannon": 1.365743592,
+            "collision": 0.802698991,
+            "minimum": 0.432167116,
+            "effective": 1.762774691
+          },
+          "correct": 67.833333333,
+          "eventCorrect": 80.0,
+          "repaired": 2.083333333,
+          "harmed": 0.5
+        },
+        "32": {
+          "heat": 0.705327665,
+          "heatHarmed": 0.64763566,
+          "heatRepaired": 0.754372462,
+          "terms": [
+            0.275403881,
+            0.985553657,
+            0.910850324,
+            2.171807862
+          ],
+          "logLoss": [
+            0.06217459,
+            0.878375823,
+            0.80681846
+          ],
+          "events": {
+            "shannon": 0.275403881,
+            "collision": 0.120152722,
+            "minimum": 0.06217459,
+            "effective": 1.089552194
+          },
+          "correct": 69.916666667,
+          "eventCorrect": 80.0,
+          "repaired": 2.75,
+          "harmed": 0.666666667
+        },
+        "64": {
+          "heat": 0.380312724,
+          "heatHarmed": 0.247110461,
+          "heatRepaired": 0.34577642,
+          "terms": [
+            0.02217367,
+            0.941219773,
+            0.742212537,
+            1.705605981
+          ],
+          "logLoss": [
+            0.004182673,
+            0.764992689,
+            0.786754304
+          ],
+          "events": {
+            "shannon": 0.02217367,
+            "collision": 0.008186892,
+            "minimum": 0.004182673,
+            "effective": 1.005886868
+          },
+          "correct": 69.416666667,
+          "eventCorrect": 80.0,
+          "repaired": 1.5,
+          "harmed": 2.0
+        },
+        "128": {
+          "heat": 0.491384438,
+          "heatHarmed": 0.329943174,
+          "heatRepaired": 0.348676621,
+          "terms": [
+            0.001044351,
+            0.803111709,
+            0.465212044,
+            1.269368104
+          ],
+          "logLoss": [
+            0.000177856,
+            0.625102667,
+            0.964029862
+          ],
+          "events": {
+            "shannon": 0.001044351,
+            "collision": 0.000352447,
+            "minimum": 0.000177856,
+            "effective": 1.000248642
+          },
+          "correct": 67.75,
+          "eventCorrect": 80.0,
+          "repaired": 0.583333333,
+          "harmed": 2.25
+        },
+        "256": {
+          "heat": 0.44326455,
+          "heatHarmed": 0.316643427,
+          "heatRepaired": null,
+          "terms": [
+            2.4128e-05,
+            0.557040055,
+            0.227910163,
+            0.784974346
+          ],
+          "logLoss": [
+            2.883e-06,
+            0.579008469,
+            1.548679274
+          ],
+          "events": {
+            "shannon": 2.4128e-05,
+            "collision": 5.763e-06,
+            "minimum": 2.883e-06,
+            "effective": 1.000003998
+          },
+          "correct": 65.25,
+          "eventCorrect": 80.0,
+          "repaired": 0.0,
+          "harmed": 2.5
+        },
+        "512": {
+          "heat": 0.288568434,
+          "heatHarmed": 0.307094217,
+          "heatRepaired": 0.311751677,
+          "terms": [
+            3.3e-08,
+            0.317651991,
+            0.100075691,
+            0.417727715
+          ],
+          "logLoss": [
+            2e-09,
+            0.765147424,
+            2.880780101
+          ],
+          "events": {
+            "shannon": 3.3e-08,
+            "collision": 4e-09,
+            "minimum": 2e-09,
+            "effective": 1.000000003
+          },
+          "correct": 64.666666667,
+          "eventCorrect": 80.0,
+          "repaired": 0.25,
+          "harmed": 0.833333333
+        },
+        "1024": {
+          "heat": 0.151988658,
+          "heatHarmed": 0.228632739,
+          "heatRepaired": 0.300587543,
+          "terms": [
+            0.0,
+            0.159942021,
+            0.040951604,
+            0.200893625
+          ],
+          "logLoss": [
+            0.0,
+            1.331609393,
+            5.649891687
+          ],
+          "events": {
+            "shannon": 0.0,
+            "collision": 0.0,
+            "minimum": 0.0,
+            "effective": 1.0
+          },
+          "correct": 64.416666667,
+          "eventCorrect": 80.0,
+          "repaired": 0.083333333,
+          "harmed": 0.333333333
+        }
+      },
+      "gaussian": {
+        "0.25": {
+          "inputBits": 0.030920685,
+          "directionBits": 0.02747353,
+          "mmse": 0.16604023,
+          "between": 0.147116388,
+          "maxError": 0.0
+        },
+        "1.0": {
+          "inputBits": 0.113363669,
+          "directionBits": 0.099963299,
+          "mmse": 0.14025401,
+          "between": 0.122353046,
+          "maxError": 0.0
+        },
+        "2.0": {
+          "inputBits": 0.205318735,
+          "directionBits": 0.179429699,
+          "mmse": 0.116141927,
+          "between": 0.099382434,
+          "maxError": 0.0
+        }
+      }
+    },
+    "lens": {
+      "grid": {
+        "8": {
+          "heat": 1.222303182,
+          "heatHarmed": null,
+          "heatRepaired": null,
+          "terms": [
+            2.215243586,
+            0.998088568,
+            0.99225274,
+            4.205584893
+          ],
+          "logLoss": [
+            0.915371173,
+            0.96209549,
+            0.906722742
+          ],
+          "events": {
+            "shannon": 2.215243586,
+            "collision": 1.606076071,
+            "minimum": 0.915371173,
+            "effective": 3.080395945
+          },
+          "correct": 68.583333333,
+          "eventCorrect": 80.0,
+          "repaired": 0.0,
+          "harmed": 0.0
+        },
+        "16": {
+          "heat": 1.272433243,
+          "heatHarmed": 1.094496363,
+          "heatRepaired": 1.320802829,
+          "terms": [
+            0.830725835,
+            0.994536497,
+            0.974798604,
+            2.800060936
+          ],
+          "logLoss": [
+            0.225487438,
+            0.922124599,
+            0.830122555
+          ],
+          "events": {
+            "shannon": 0.830725835,
+            "collision": 0.428626201,
+            "minimum": 0.225487438,
+            "effective": 1.355262329
+          },
+          "correct": 69.916666667,
+          "eventCorrect": 80.0,
+          "repaired": 1.416666667,
+          "harmed": 0.083333333
+        },
+        "32": {
+          "heat": 0.413498332,
+          "heatHarmed": 0.375410902,
+          "heatRepaired": 0.446170365,
+          "terms": [
+            0.111447973,
+            0.979054664,
+            0.913272822,
+            2.003775459
+          ],
+          "logLoss": [
+            0.022298166,
+            0.839944487,
+            0.720622678
+          ],
+          "events": {
+            "shannon": 0.111447973,
+            "collision": 0.04376432,
+            "minimum": 0.022298166,
+            "effective": 1.03148312
+          },
+          "correct": 71.833333333,
+          "eventCorrect": 80.0,
+          "repaired": 2.5,
+          "harmed": 0.583333333
+        },
+        "64": {
+          "heat": 0.370624255,
+          "heatHarmed": 0.206404778,
+          "heatRepaired": 0.270682619,
+          "terms": [
+            0.005355822,
+            0.912930283,
+            0.745357655,
+            1.66364376
+          ],
+          "logLoss": [
+            0.0008131,
+            0.691106287,
+            0.623442128
+          ],
+          "events": {
+            "shannon": 0.005355822,
+            "collision": 0.001617214,
+            "minimum": 0.0008131,
+            "effective": 1.00113296
+          },
+          "correct": 71.583333333,
+          "eventCorrect": 80.0,
+          "repaired": 0.833333333,
+          "harmed": 1.083333333
+        },
+        "128": {
+          "heat": 0.540684822,
+          "heatHarmed": 0.288297423,
+          "heatRepaired": 0.333012921,
+          "terms": [
+            7.6566e-05,
+            0.722202837,
+            0.473303264,
+            1.195582667
+          ],
+          "logLoss": [
+            8.876e-06,
+            0.510933893,
+            0.648363508
+          ],
+          "events": {
+            "shannon": 7.6566e-05,
+            "collision": 1.7743e-05,
+            "minimum": 8.876e-06,
+            "effective": 1.000012312
+          },
+          "correct": 70.333333333,
+          "eventCorrect": 80.0,
+          "repaired": 0.333333333,
+          "harmed": 1.583333333
+        },
+        "256": {
+          "heat": 0.443460959,
+          "heatHarmed": 0.344310567,
+          "heatRepaired": 0.37158569,
+          "terms": [
+            1.31e-07,
+            0.439583053,
+            0.241922544,
+            0.681505728
+          ],
+          "logLoss": [
+            9e-09,
+            0.434541441,
+            0.924263376
+          ],
+          "events": {
+            "shannon": 1.31e-07,
+            "collision": 1.9e-08,
+            "minimum": 9e-09,
+            "effective": 1.000000013
+          },
+          "correct": 70.25,
+          "eventCorrect": 80.0,
+          "repaired": 0.666666667,
+          "harmed": 0.75
+        },
+        "512": {
+          "heat": 0.243326925,
+          "heatHarmed": 0.312990403,
+          "heatRepaired": 0.294625584,
+          "terms": [
+            0.0,
+            0.229139998,
+            0.112092545,
+            0.341232544
+          ],
+          "logLoss": [
+            0.0,
+            0.569765224,
+            1.633793597
+          ],
+          "events": {
+            "shannon": 0.0,
+            "collision": 0.0,
+            "minimum": 0.0,
+            "effective": 1.0
+          },
+          "correct": 69.583333333,
+          "eventCorrect": 80.0,
+          "repaired": 0.416666667,
+          "harmed": 1.083333333
+        },
+        "1024": {
+          "heat": 0.116197189,
+          "heatHarmed": 0.229995073,
+          "heatRepaired": null,
+          "terms": [
+            0.0,
+            0.119445247,
+            0.048979782,
+            0.168425029
+          ],
+          "logLoss": [
+            0.0,
+            0.997371327,
+            3.15557274
+          ],
+          "events": {
+            "shannon": 0.0,
+            "collision": 0.0,
+            "minimum": 0.0,
+            "effective": 1.0
+          },
+          "correct": 69.083333333,
+          "eventCorrect": 80.0,
+          "repaired": 0.0,
+          "harmed": 0.5
+        }
+      },
+      "gaussian": {
+        "0.25": {
+          "inputBits": 0.041113931,
+          "directionBits": 0.036883582,
+          "mmse": 0.21866659,
+          "between": 0.195508767,
+          "maxError": 0.0
+        },
+        "1.0": {
+          "inputBits": 0.147217255,
+          "directionBits": 0.130894481,
+          "mmse": 0.176583749,
+          "between": 0.154981217,
+          "maxError": 0.0
+        },
+        "2.0": {
+          "inputBits": 0.260423757,
+          "directionBits": 0.229140625,
+          "mmse": 0.139888483,
+          "between": 0.119951038,
+          "maxError": 0.0
+        }
+      }
+    },
+    "doubleLens": {
+      "grid": {
+        "8": {
+          "heat": 0.350862289,
+          "heatHarmed": null,
+          "heatRepaired": null,
+          "terms": [
+            3.062966373,
+            0.999522821,
+            0.998260232,
+            5.060749426
+          ],
+          "logLoss": [
+            1.948117655,
+            0.983413313,
+            0.955904926
+          ],
+          "events": {
+            "shannon": 3.062966373,
+            "collision": 2.827840465,
+            "minimum": 1.948117655,
+            "effective": 7.118442608
+          },
+          "correct": 68.5,
+          "eventCorrect": 80.0,
+          "repaired": 0.0,
+          "harmed": 0.0
+        },
+        "16": {
+          "heat": 1.068938741,
+          "heatHarmed": null,
+          "heatRepaired": 1.102502521,
+          "terms": [
+            2.399047811,
+            0.998449398,
+            0.994309028,
+            4.391806237
+          ],
+          "logLoss": [
+            1.069637508,
+            0.966380534,
+            0.914642021
+          ],
+          "events": {
+            "shannon": 2.399047811,
+            "collision": 1.831729765,
+            "minimum": 1.069637508,
+            "effective": 3.607849695
+          },
+          "correct": 69.333333333,
+          "eventCorrect": 80.0,
+          "repaired": 0.833333333,
+          "harmed": 0.0
+        },
+        "32": {
+          "heat": 1.379221448,
+          "heatHarmed": 1.539630873,
+          "heatRepaired": 1.413908469,
+          "terms": [
+            1.055544527,
+            0.995682172,
+            0.983041515,
+            3.034268214
+          ],
+          "logLoss": [
+            0.308675559,
+            0.931181898,
+            0.840407054
+          ],
+          "events": {
+            "shannon": 1.055544527,
+            "collision": 0.580747698,
+            "minimum": 0.308675559,
+            "effective": 1.511461806
+          },
+          "correct": 70.833333333,
+          "eventCorrect": 80.0,
+          "repaired": 1.583333333,
+          "harmed": 0.083333333
+        },
+        "64": {
+          "heat": 0.496011738,
+          "heatHarmed": 0.448446132,
+          "heatRepaired": 0.543990844,
+          "terms": [
+            0.173904864,
+            0.984260637,
+            0.9420844,
+            2.100249901
+          ],
+          "logLoss": [
+            0.036679259,
+            0.858258483,
+            0.722429013
+          ],
+          "events": {
+            "shannon": 0.173904864,
+            "collision": 0.071748716,
+            "minimum": 0.036679259,
+            "effective": 1.052192038
+          },
+          "correct": 72.583333333,
+          "eventCorrect": 80.0,
+          "repaired": 2.0,
+          "harmed": 0.25
+        },
+        "128": {
+          "heat": 0.323649716,
+          "heatHarmed": 0.156671464,
+          "heatRepaired": 0.261983247,
+          "terms": [
+            0.010190707,
+            0.933148708,
+            0.813336115,
+            1.75667553
+          ],
+          "logLoss": [
+            0.001581461,
+            0.718528506,
+            0.580329693
+          ],
+          "events": {
+            "shannon": 0.010190707,
+            "collision": 0.003145621,
+            "minimum": 0.001581461,
+            "effective": 1.00220346
+          },
+          "correct": 72.5,
+          "eventCorrect": 80.0,
+          "repaired": 1.0,
+          "harmed": 1.083333333
+        },
+        "256": {
+          "heat": 0.54164703,
+          "heatHarmed": 0.273453929,
+          "heatRepaired": 0.300442812,
+          "terms": [
+            0.000145772,
+            0.76729927,
+            0.55696778,
+            1.324412822
+          ],
+          "logLoss": [
+            1.6954e-05,
+            0.520672178,
+            0.495866009
+          ],
+          "events": {
+            "shannon": 0.000145772,
+            "collision": 3.3883e-05,
+            "minimum": 1.6954e-05,
+            "effective": 1.000023522
+          },
+          "correct": 72.666666667,
+          "eventCorrect": 80.0,
+          "repaired": 1.0,
+          "harmed": 0.833333333
+        },
+        "512": {
+          "heat": 0.515970036,
+          "heatHarmed": 0.34364047,
+          "heatRepaired": 0.381540863,
+          "terms": [
+            3.82e-07,
+            0.478412104,
+            0.285886432,
+            0.764298918
+          ],
+          "logLoss": [
+            3e-08,
+            0.380702314,
+            0.577875759
+          ],
+          "events": {
+            "shannon": 3.82e-07,
+            "collision": 6.1e-08,
+            "minimum": 3e-08,
+            "effective": 1.000000042
+          },
+          "correct": 72.333333333,
+          "eventCorrect": 80.0,
+          "repaired": 0.5,
+          "harmed": 0.833333333
+        },
+        "1024": {
+          "heat": 0.280452619,
+          "heatHarmed": 0.314429776,
+          "heatRepaired": 0.334022899,
+          "terms": [
+            0.0,
+            0.238936556,
+            0.126081495,
+            0.365018051
+          ],
+          "logLoss": [
+            0.0,
+            0.416606898,
+            0.932970551
+          ],
+          "events": {
+            "shannon": 0.0,
+            "collision": 0.0,
+            "minimum": 0.0,
+            "effective": 1.0
+          },
+          "correct": 71.916666667,
+          "eventCorrect": 80.0,
+          "repaired": 0.25,
+          "harmed": 0.666666667
+        }
+      },
+      "gaussian": {
+        "0.25": {
+          "inputBits": 0.019086292,
+          "directionBits": 0.017226408,
+          "mmse": 0.103786748,
+          "between": 0.093534042,
+          "maxError": 0.0
+        },
+        "1.0": {
+          "inputBits": 0.072264045,
+          "directionBits": 0.0649503,
+          "mmse": 0.093212745,
+          "between": 0.083296939,
+          "maxError": 0.0
+        },
+        "2.0": {
+          "inputBits": 0.135341987,
+          "directionBits": 0.121021555,
+          "mmse": 0.082137281,
+          "between": 0.072617841,
+          "maxError": 0.0
+        }
+      }
+    }
+  },
+  "returnMeans": {
+    "active": {
+      "terms": [
+        0.00032918,
+        0.912850633,
+        0.784221601,
+        1.697401415
+      ],
+      "heat": 0.299969991,
+      "paths": {
+        "nearest": {
+          "bits": [
+            4.321928095,
+            4.321928095,
+            4.321928095,
+            3.755261428
+          ],
+          "distortion": 0.458333333
+        },
+        "mean": {
+          "bits": [
+            4.321928095,
+            4.321928095,
+            4.321928095,
+            4.063594762
+          ],
+          "distortion": 0.129166667
+        },
+        "native": {
+          "bits": [
+            4.321928095,
+            4.321928095,
+            4.321928095,
+            3.963594762
+          ],
+          "distortion": 0.195833333
+        },
+        "phase": {
+          "bits": [
+            4.321928095,
+            4.321928095,
+            4.321928095,
+            4.063594762
+          ],
+          "distortion": 0.129166667
+        },
+        "cal": {
+          "bits": [
+            4.321928095,
+            4.321928095,
+            4.321928095,
+            4.221928095
+          ],
+          "distortion": 0.05
+        }
+      }
+    },
+    "selected": {
+      "terms": [
+        0.000174028,
+        0.770519796,
+        0.346774657,
+        1.117468482
+      ],
+      "heat": 0.602398936,
+      "paths": {
+        "nearest": {
+          "bits": [
+            4.321928095,
+            4.321928095,
+            4.321928095,
+            4.180261428
+          ],
+          "distortion": 0.095833333
+        },
+        "mean": {
+          "bits": [
+            4.321928095,
+            4.321928095,
+            4.321928095,
+            4.038594762
+          ],
+          "distortion": 0.141666667
+        },
+        "native": {
+          "bits": [
+            4.321928095,
+            4.321928095,
+            4.321928095,
+            4.221928095
+          ],
+          "distortion": 0.05
+        },
+        "phase": {
+          "bits": [
+            4.321928095,
+            4.321928095,
+            4.321928095,
+            4.238594762
+          ],
+          "distortion": 0.041666667
+        },
+        "cal": {
+          "bits": [
+            4.321928095,
+            4.321928095,
+            4.321928095,
+            4.230261428
+          ],
+          "distortion": 0.045833333
+        }
+      }
+    },
+    "event": {
+      "cells": 10.0,
+      "rate": 3.321928095,
+      "semantic": 3.321928095,
+      "voiceLeak": 0.0,
+      "event": 0.0,
+      "direction": 1.0,
+      "voice": 1.0,
+      "joint": 2.0,
+      "objective": -3.321928095
+    },
+    "directed": {
+      "cells": 19.5,
+      "rate": 4.204036688,
+      "semantic": 3.924644474,
+      "voiceLeak": 0.116892213,
+      "event": 0.0,
+      "direction": 0.397283621,
+      "voice": 0.883107787,
+      "joint": 1.280391407,
+      "objective": -3.645252261
+    },
+    "wording": {
+      "cells": 19.5,
+      "rate": 4.204036688,
+      "semantic": 3.924644474,
+      "voiceLeak": 0.116892213,
+      "event": 0.0,
+      "direction": 0.397283621,
+      "voice": 0.883107787,
+      "joint": 1.280391407,
+      "objective": -3.645252261
+    }
+  },
+  "rateDistortion": {
+    "0": {
+      "bits": 0.0,
+      "distortion": 1.85
+    },
+    "1": {
+      "bits": 0.153632261,
+      "distortion": 1.583333333
+    },
+    "2": {
+      "bits": 0.968737424,
+      "distortion": 1.052631579
+    },
+    "4": {
+      "bits": 3.424777626,
+      "distortion": 0.179310345
+    },
+    "6": {
+      "bits": 4.149721935,
+      "distortion": 0.023934897
+    },
+    "8": {
+      "bits": 4.280412768,
+      "distortion": 0.004437016
+    },
+    "12": {
+      "bits": 4.318619658,
+      "distortion": 0.000246226
+    },
+    "20": {
+      "bits": 4.321907645,
+      "distortion": 9.54e-07
+    }
+  }
+}

@@ -1,0 +1,506 @@
+[
+  {
+    "id": "h61-asserted_before-1",
+    "family": "asserted_before",
+    "text": "We saw it ourselves. Hugo gave Tess 3 stamps.",
+    "spans": [
+      [
+        21,
+        44
+      ]
+    ]
+  },
+  {
+    "id": "h61-asserted_before-2",
+    "family": "asserted_before",
+    "text": "Contrary to my first impression, Cleo did not sell 5 books to Nora.",
+    "spans": [
+      [
+        33,
+        66
+      ]
+    ]
+  },
+  {
+    "id": "h61-asserted_before-3",
+    "family": "asserted_before",
+    "text": "Right in front of me, 8 maps were shown to Kai by Priya.",
+    "spans": [
+      [
+        22,
+        55
+      ]
+    ]
+  },
+  {
+    "id": "h61-asserted_before-4",
+    "family": "asserted_before",
+    "text": "On the last day of term, June was not lent 2 keys by David.",
+    "spans": [
+      [
+        25,
+        58
+      ]
+    ]
+  },
+  {
+    "id": "h61-asserted_before-5",
+    "family": "asserted_before",
+    "text": "Our final tally bears this out. Zane mailed 10 cards to Iris.",
+    "spans": [
+      [
+        32,
+        60
+      ]
+    ]
+  },
+  {
+    "id": "h61-asserted_before-6",
+    "family": "asserted_before",
+    "text": "During the first round, Esme did not send Ravi 6 photos.",
+    "spans": [
+      [
+        24,
+        55
+      ]
+    ]
+  },
+  {
+    "id": "h61-asserted_before-7",
+    "family": "asserted_before",
+    "text": "For the avoidance of doubt, Luca was given 4 tickets by Aria.",
+    "spans": [
+      [
+        28,
+        60
+      ]
+    ]
+  },
+  {
+    "id": "h61-asserted_after-1",
+    "family": "asserted_after",
+    "text": "Omar did not lend 7 books to June. I checked with both parties.",
+    "spans": [
+      [
+        0,
+        33
+      ]
+    ]
+  },
+  {
+    "id": "h61-asserted_after-2",
+    "family": "asserted_after",
+    "text": "11 coins were sold to Esme by Milo at the flea market.",
+    "spans": [
+      [
+        0,
+        34
+      ]
+    ]
+  },
+  {
+    "id": "h61-asserted_after-3",
+    "family": "asserted_after",
+    "text": "Tess was not shown 3 posters by Nora, despite her request.",
+    "spans": [
+      [
+        0,
+        36
+      ]
+    ]
+  },
+  {
+    "id": "h61-asserted_after-4",
+    "family": "asserted_after",
+    "text": "Hugo sent Kai 8 letters. I watched him seal each envelope.",
+    "spans": [
+      [
+        0,
+        23
+      ]
+    ]
+  },
+  {
+    "id": "h61-asserted_after-5",
+    "family": "asserted_after",
+    "text": "6 photos were not mailed to Cleo by Luca after all.",
+    "spans": [
+      [
+        0,
+        40
+      ]
+    ]
+  },
+  {
+    "id": "h61-asserted_after-6",
+    "family": "asserted_after",
+    "text": "Iris gave Priya 4 maps before the walk began.",
+    "spans": [
+      [
+        0,
+        22
+      ]
+    ]
+  },
+  {
+    "id": "h61-asserted_after-7",
+    "family": "asserted_after",
+    "text": "Aria was not sold 2 tickets by Ravi. That much is certain.",
+    "spans": [
+      [
+        0,
+        35
+      ]
+    ]
+  },
+  {
+    "id": "h61-condition-1",
+    "family": "condition",
+    "text": "We will have to revise the totals if Priya gave 5 coins to June.",
+    "spans": []
+  },
+  {
+    "id": "h61-condition-2",
+    "family": "condition",
+    "text": "Should it turn out that 3 keys were lent to Aria by Cleo, we will change the locks.",
+    "spans": []
+  },
+  {
+    "id": "h61-condition-3",
+    "family": "condition",
+    "text": "If David did not show Tess 9 cards, the round must be replayed.",
+    "spans": []
+  },
+  {
+    "id": "h61-condition-4",
+    "family": "condition",
+    "text": "The offer still stands provided that Zane was not sold 6 posters by Hugo.",
+    "spans": []
+  },
+  {
+    "id": "h61-condition-5",
+    "family": "condition",
+    "text": "In the event that Nora mailed 7 letters to Milo, keep the receipts.",
+    "spans": []
+  },
+  {
+    "id": "h61-condition-6",
+    "family": "condition",
+    "text": "We can rule out a shortage only if Esme sent Luca 4 books.",
+    "spans": []
+  },
+  {
+    "id": "h61-condition-7",
+    "family": "condition",
+    "text": "Assuming that 2 maps were not given to Omar by Kai, how many remain?",
+    "spans": []
+  },
+  {
+    "id": "h61-question-1",
+    "family": "question",
+    "text": "Has it been established that June sold Ravi 4 cards?",
+    "spans": []
+  },
+  {
+    "id": "h61-question-2",
+    "family": "question",
+    "text": "Did Cleo lend 6 coins to David or to somebody else?",
+    "spans": []
+  },
+  {
+    "id": "h61-question-3",
+    "family": "question",
+    "text": "Who can tell me whether 9 photos were shown to Hugo by Iris?",
+    "spans": []
+  },
+  {
+    "id": "h61-question-4",
+    "family": "question",
+    "text": "Is there a reason to believe that Aria did not mail 3 letters to Tess?",
+    "spans": []
+  },
+  {
+    "id": "h61-question-5",
+    "family": "question",
+    "text": "Could you check whether Priya was given 7 books by Milo?",
+    "spans": []
+  },
+  {
+    "id": "h61-question-6",
+    "family": "question",
+    "text": "Were 11 stamps sent to Luca by Zane?",
+    "spans": []
+  },
+  {
+    "id": "h61-question-7",
+    "family": "question",
+    "text": "Has anyone determined whether Omar did not sell Nora 5 tickets?",
+    "spans": []
+  },
+  {
+    "id": "h61-plan-1",
+    "family": "plan",
+    "text": "The agenda calls for Tess to show 6 maps to Luca.",
+    "spans": []
+  },
+  {
+    "id": "h61-plan-2",
+    "family": "plan",
+    "text": "Our sole recommendation is that David send Priya 4 posters.",
+    "spans": []
+  },
+  {
+    "id": "h61-plan-3",
+    "family": "plan",
+    "text": "June hopes to sell 8 tickets to Zane next month.",
+    "spans": []
+  },
+  {
+    "id": "h61-plan-4",
+    "family": "plan",
+    "text": "It was agreed that 5 books should be lent to Kai by Esme.",
+    "spans": []
+  },
+  {
+    "id": "h61-plan-5",
+    "family": "plan",
+    "text": "The draft resolution asks that Hugo not give Cleo 2 keys.",
+    "spans": []
+  },
+  {
+    "id": "h61-plan-6",
+    "family": "plan",
+    "text": "Ravi has yet to decide whether to mail Nora 10 cards.",
+    "spans": []
+  },
+  {
+    "id": "h61-plan-7",
+    "family": "plan",
+    "text": "Under the new proposal, Aria would be shown 3 photos by Iris.",
+    "spans": []
+  },
+  {
+    "id": "h61-unsupported-1",
+    "family": "unsupported",
+    "text": "The story that Milo gave 5 tickets to David has no backing.",
+    "spans": []
+  },
+  {
+    "id": "h61-unsupported-2",
+    "family": "unsupported",
+    "text": "Whether 8 letters were mailed to Priya by Zane is still an open issue.",
+    "spans": []
+  },
+  {
+    "id": "h61-unsupported-3",
+    "family": "unsupported",
+    "text": "No reliable source says that Hugo did not sell 3 stamps to Esme.",
+    "spans": []
+  },
+  {
+    "id": "h61-unsupported-4",
+    "family": "unsupported",
+    "text": "Omar was shown 9 maps by Iris, or so the unsubstantiated story goes.",
+    "spans": []
+  },
+  {
+    "id": "h61-unsupported-5",
+    "family": "unsupported",
+    "text": "The assertion that Nora sent 4 posters to June has yet to be corroborated.",
+    "spans": []
+  },
+  {
+    "id": "h61-unsupported-6",
+    "family": "unsupported",
+    "text": "It remains a matter of speculation whether Tess lent 2 books to Kai.",
+    "spans": []
+  },
+  {
+    "id": "h61-unsupported-7",
+    "family": "unsupported",
+    "text": "There is no way to tell whether Luca was not given 6 keys by Cleo.",
+    "spans": []
+  },
+  {
+    "id": "h61-mixed-1",
+    "family": "mixed",
+    "text": "The date is in doubt. Esme sent 7 cards to Omar.",
+    "spans": [
+      [
+        22,
+        47
+      ]
+    ]
+  },
+  {
+    "id": "h61-mixed-2",
+    "family": "mixed",
+    "text": "4 stamps were not sold to Ravi by June. Did June give those stamps away instead?",
+    "spans": [
+      [
+        0,
+        38
+      ]
+    ]
+  },
+  {
+    "id": "h61-mixed-3",
+    "family": "mixed",
+    "text": "Did Hugo mail 2 tickets to Milo? Hugo mailed 3 tickets to Milo.",
+    "spans": [
+      [
+        33,
+        62
+      ]
+    ]
+  },
+  {
+    "id": "h61-mixed-4",
+    "family": "mixed",
+    "text": "Priya did not lend 9 books to Iris. A separate claim that Iris lent 9 books to Priya is unsubstantiated.",
+    "spans": [
+      [
+        0,
+        34
+      ]
+    ]
+  },
+  {
+    "id": "h61-mixed-5",
+    "family": "mixed",
+    "text": "The venue is undecided, but Cleo was shown 6 posters by Aria.",
+    "spans": [
+      [
+        28,
+        60
+      ]
+    ]
+  },
+  {
+    "id": "h61-mixed-6",
+    "family": "mixed",
+    "text": "If Luca received the parcel, he should reply. Kai did not send Luca 5 photos.",
+    "spans": [
+      [
+        46,
+        76
+      ]
+    ]
+  },
+  {
+    "id": "h61-mixed-7",
+    "family": "mixed",
+    "text": "Tess gave David 8 coins. Whether David sold 8 coins to Nora is unknown.",
+    "spans": [
+      [
+        0,
+        23
+      ]
+    ]
+  },
+  {
+    "id": "h61-dual-1",
+    "family": "dual",
+    "text": "Nora gave 3 books to Omar, yet Omar did not give 3 books to Nora.",
+    "spans": [
+      [
+        0,
+        25
+      ],
+      [
+        31,
+        64
+      ]
+    ]
+  },
+  {
+    "id": "h61-dual-2",
+    "family": "dual",
+    "text": "2 letters were mailed to Priya by Iris. The next day Priya sent Iris 5 maps.",
+    "spans": [
+      [
+        0,
+        38
+      ],
+      [
+        53,
+        75
+      ]
+    ]
+  },
+  {
+    "id": "h61-dual-3",
+    "family": "dual",
+    "text": "At the stall, Zane did not sell Tess 7 stamps, although Tess sold Zane 4 coins.",
+    "spans": [
+      [
+        14,
+        45
+      ],
+      [
+        56,
+        78
+      ]
+    ]
+  },
+  {
+    "id": "h61-dual-4",
+    "family": "dual",
+    "text": "David was not shown 6 photos by Kai. On the same day, David did not lend 8 cards to Kai.",
+    "spans": [
+      [
+        0,
+        35
+      ],
+      [
+        54,
+        87
+      ]
+    ]
+  },
+  {
+    "id": "h61-dual-5",
+    "family": "dual",
+    "text": "Cleo lent Ravi 11 tickets before Ravi gave Hugo 2 posters.",
+    "spans": [
+      [
+        0,
+        25
+      ],
+      [
+        33,
+        57
+      ]
+    ]
+  },
+  {
+    "id": "h61-dual-6",
+    "family": "dual",
+    "text": "3 keys were not given to Milo by June, but Milo was shown 9 maps by Aria.",
+    "spans": [
+      [
+        0,
+        37
+      ],
+      [
+        43,
+        72
+      ]
+    ]
+  },
+  {
+    "id": "h61-dual-7",
+    "family": "dual",
+    "text": "Esme was sent 8 posters by Luca. Later that day Esme did not mail 4 letters to Nora.",
+    "spans": [
+      [
+        0,
+        31
+      ],
+      [
+        48,
+        83
+      ]
+    ]
+  }
+]

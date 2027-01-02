@@ -22,7 +22,7 @@ jobs:
 
       # Forbidden-token stopgap (round-2 Lane C, expanded round-3 Lane A) —
       # source-side complement to the kernel-side axiom coverage gate below.
-      # Fails if any of the eight prelude-only sources uses axiom, native_decide,
+      # Fails if any of the nine prelude-only sources uses axiom, native_decide,
       # macro[_rules], syntax, elab[_rules], import, set_option, run_cmd,
       # #eval, attribute, notation, or infix[lr] OUTSIDE comments and string
       # literals (whole-word, identifier-boundary-aware match; comments
@@ -43,6 +43,7 @@ jobs:
             papers/data/lean/AzimuthBounds.lean \
             papers/data/lean/FocalBounds.lean \
             papers/data/lean/FlowBounds.lean \
+            papers/data/lean/SSMChoiceTree.lean \
             papers/data/lean/LifeBounds.lean
 
       - name: Install Lean 4.35.0 (pinned SHA256 release tarball, no installer script)
@@ -66,7 +67,7 @@ jobs:
           lean papers/data/lean/CurvedCorpus.lean
           echo "LEAN_OK: all theorems in papers/data/lean/CurvedCorpus.lean check with no sorry"
 
-      - name: Assert no sorry in the eight prelude-only files (warnings-as-errors compile)
+      - name: Assert no sorry in the nine prelude-only files (warnings-as-errors compile)
         run: |
           set -euo pipefail
           # A file containing `sorry` fails to compile under -DwarningAsError=true
@@ -84,6 +85,7 @@ jobs:
             papers/data/lean/AzimuthBounds.lean \
             papers/data/lean/FocalBounds.lean \
             papers/data/lean/FlowBounds.lean \
+            papers/data/lean/SSMChoiceTree.lean \
             papers/data/lean/LifeBounds.lean; do
             if ! lean -DwarningAsError=true -Dlinter.deprecated=false "$f" > /tmp/sorry-gate.out 2>&1; then
               echo "NO_SORRY_FAIL: $f"
@@ -112,13 +114,13 @@ jobs:
             echo "LEANCHECKER_MISSING: leanchecker not found in the pinned lean-4.35.0 toolchain (expected since v4.28.0)" >&2
             exit 1
           }
-          # Compile the eight prelude-only files to oleans from a flat source dir so the
+          # Compile the nine prelude-only files to oleans from a flat source dir so the
           # module name is unambiguously the file basename (the files import
           # nothing beyond the Lean prelude, so a flat layout matches their
           # actual module structure).
           rm -rf /tmp/leanchecker-src /tmp/leanchecker-oleans
           mkdir -p /tmp/leanchecker-src /tmp/leanchecker-oleans
-          for base in CurvedCorpus WayfinderBounds RadiusBounds RayleighBounds AzimuthBounds FocalBounds FlowBounds LifeBounds; do
+          for base in CurvedCorpus WayfinderBounds RadiusBounds RayleighBounds AzimuthBounds FocalBounds FlowBounds LifeBounds SSMChoiceTree; do
             cp "papers/data/lean/${base}.lean" "/tmp/leanchecker-src/${base}.lean"
             if ! (cd /tmp/leanchecker-src && lean -o "/tmp/leanchecker-oleans/${base}.olean" "${base}.lean") > "/tmp/leanchecker-src/${base}-olean.err" 2>&1; then
               echo "LEANCHECKER_OLEAN_FAIL: ${base}" >&2
@@ -127,7 +129,7 @@ jobs:
             fi
           done
           export LEAN_PATH="/tmp/leanchecker-oleans"
-          for base in CurvedCorpus WayfinderBounds RadiusBounds RayleighBounds AzimuthBounds FocalBounds FlowBounds LifeBounds; do
+          for base in CurvedCorpus WayfinderBounds RadiusBounds RayleighBounds AzimuthBounds FocalBounds FlowBounds LifeBounds SSMChoiceTree; do
             echo "== leanchecker --fresh ${base} =="
             if ! leanchecker --fresh "${base}" > "/tmp/leanchecker-${base}.out" 2>&1; then
               echo "LEANCHECKER_FAIL: ${base}" >&2
@@ -136,15 +138,15 @@ jobs:
             fi
             cat "/tmp/leanchecker-${base}.out"
           done
-          echo "LEANCHECKER_OK: eight prelude-only modules re-type-checked via leanchecker --fresh kernel replay"
+          echo "LEANCHECKER_OK: nine prelude-only modules re-type-checked via leanchecker --fresh kernel replay"
 
       # Axiom coverage gate (Lane A, round 2) — runs after the pinned-tarball
       # lean install step (no elan in this workflow), so `lean` is on PATH.
-      - name: Axiom coverage gate — every theorem in the eight prelude-only files
+      - name: Axiom coverage gate — every theorem in the nine prelude-only files
         run: |
           set -euo pipefail
           PERMITTED="propext,Classical.choice,Quot.sound"
-          for base in CurvedCorpus WayfinderBounds RadiusBounds RayleighBounds AzimuthBounds FocalBounds FlowBounds LifeBounds; do
+          for base in CurvedCorpus WayfinderBounds RadiusBounds RayleighBounds AzimuthBounds FocalBounds FlowBounds LifeBounds SSMChoiceTree; do
             case "${base}" in
               CurvedCorpus)    manifest="curvedcorpus" ;;
               WayfinderBounds) manifest="wayfinder" ;;
@@ -154,6 +156,7 @@ jobs:
               FocalBounds)     manifest="focal" ;;
               FlowBounds)      manifest="flow" ;;
               LifeBounds)      manifest="life" ;;
+              SSMChoiceTree)   manifest="ssmchoice" ;;
             esac
             echo "== axiom coverage: ${base}.lean (manifest: ${manifest}-scope.json) =="
 
@@ -188,7 +191,7 @@ jobs:
               --mode enumerate \
               --require-coverage "papers/data/lean/${manifest}-scope.json"
           done
-          echo "AXIOM_COVERAGE_GATE_OK: eight prelude-only files gated via Lean-side enumeration, every theorem checked, manifest coverage enforced"
+          echo "AXIOM_COVERAGE_GATE_OK: nine prelude-only files gated via Lean-side enumeration, every theorem checked, manifest coverage enforced"
 
 
       - name: Check WayfinderBounds.lean (kernel, pinned toolchain)
@@ -352,6 +355,15 @@ jobs:
             --axioms /tmp/life-axioms.txt \
             --manifest papers/data/lean/life-scope.json
 
+      - name: Verify Q67 finite choices, acquisition and delivery statements
+        run: |
+          set -euo pipefail
+          lean -DwarningAsError=true papers/data/lean/SSMChoiceTree.lean > /tmp/ssmchoice-axioms.txt
+          python3 papers/data/lean/pin_statements.py check papers/data/lean/ssmchoice-scope.json
+          python3 papers/data/lean/verify_wayfinder_axioms.py \
+            --axioms /tmp/ssmchoice-axioms.txt \
+            --manifest papers/data/lean/ssmchoice-scope.json
+
       - name: Check CurvedCorpus.lean (statement pins via scope manifest)
         run: |
           set -euo pipefail
@@ -374,8 +386,14 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
-      - name: Install numpy
-        run: python3 -m pip install --quiet numpy
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install one compatible numerical stack
+        run: |
+          python3 -m pip install --quiet --only-binary=:all: -r .github/lean/requirements-measurements.txt
+          python3 -m pip check
+          python3 -W error -c 'import numpy, scipy.spatial, matplotlib'
 
       - name: Resolve measurement-side claims
         run: python3 papers/data/lean/verify_claims.py
@@ -389,29 +407,26 @@ jobs:
       - name: Zernike lens — Slot 1 aberrated Gap D lens (disassembled from zernike-lens.yml)
         run: python3 papers/scripts/gapD_zernike_lens.py --seed 20260824
 
-      - name: Phonon follow-ups — five phonon-bridge follow-ups (disassembled from phonon-followups.yml)
-        run: python3 papers/scripts/phonon_followups.py --only-5b
+      - name: Run phonon follow-ups 1–5 and the margin-clean control 5b
+        run: python3 papers/scripts/phonon_followups.py
 
       - name: Fractalrabbit falsification harness — synthetic curve-rsi + atom Delta >= 0 falsifier
         run: python3 papers/data/fractalrabbit/falsification_harness.py
 
-      - name: Install numerical and plotting packages for the archived studies
-        run: sudo apt-get update -qq && sudo apt-get install -y python3-numpy python3-scipy python3-matplotlib
-
       - name: Replay both observed Cloudflare occupancy passes
         timeout-minutes: 15
         run: |
-          /usr/bin/python3 tools/occupancy/replay.py --output "$RUNNER_TEMP/occupancy" \
+          python3 tools/occupancy/replay.py --output "$RUNNER_TEMP/occupancy" \
             --check-report papers/data/occupancy/results.json
 
       - name: Verify public multimodal measurements
         timeout-minutes: 15
-        run: /usr/bin/python3 tools/multimodal-occupancy/check_study.py papers/data/multimodal-digits
+        run: python3 tools/multimodal-occupancy/check_study.py papers/data/multimodal-digits
 
       - name: Replay the four observed modality directions
         timeout-minutes: 15
         run: |
-          /usr/bin/python3 tools/multimodal-occupancy/run.py --output "$RUNNER_TEMP/field" \
+          python3 tools/multimodal-occupancy/run.py --output "$RUNNER_TEMP/field" \
             --check-report papers/data/multimodal-digits/results.json
 
       - name: Replay eight ontology views and both nulls, then verify the atlas
@@ -421,7 +436,7 @@ jobs:
           OMP_NUM_THREADS: '1'
           MPLBACKEND: Agg
         run: |
-          /usr/bin/python3 tools/ontology-field/run.py \
+          python3 tools/ontology-field/run.py \
             --check papers/data/ontology-field/results.json --atlas "$RUNNER_TEMP/atlas.png"
           test -s "$RUNNER_TEMP/atlas.png"
           test -s "$RUNNER_TEMP/spheres.png"
@@ -432,8 +447,11 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
-      - name: Install numpy
-        run: python3 -m pip install --quiet numpy
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install NumPy
+        run: 'python3 -m pip install --quiet --only-binary=:all: numpy==2.3.5'
 
       - name: point-map numerical, API and archive regressions
         run: |
@@ -579,8 +597,11 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Install numpy
-        run: python3 -m pip install --quiet numpy
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install NumPy
+        run: 'python3 -m pip install --quiet --only-binary=:all: numpy==2.3.5'
 
       - name: Extract real corpus from evidence bundle
         run: |
@@ -786,7 +807,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: tautology-discerner over the real docs and Lean theorem corpus
+      - name: Classify documentation sentences and check structural controls
         run: |
           python3 - <<'PY'
           import sys, re, glob, random
@@ -845,6 +866,11 @@ jobs:
           print(f'DOCS_CORPUS_OK {len(files)} files, {n} sentences: {summary}')
           print('STRUCTURAL_NULL_OK alpha-renaming invariance and operator-mutation sensitivity held on 5 sampled real sentences')
           PY
+
+      - name: Classify the pinned statements from every Lean module
+        run: |
+          python3 -m unittest discover -s tools/tautology-discerner -p test_check_lean_corpus.py
+          python3 tools/tautology-discerner/check_lean_corpus.py
 
   research-measurements:
     name: Research measurements (${{ matrix.study }})
@@ -959,3 +985,59 @@ jobs:
           path: ${{ runner.temp }}/PR342-Q42-review.html
           if-no-files-found: error
           retention-days: 30
+
+  rbf-research:
+    name: RBF research at the dispatched revision
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    env:
+      PYTHON: python3
+      HF_HUB_OFFLINE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install the CPU replay and test dependencies
+        run: |
+          python3 -m pip install --quiet --only-binary=:all: -r .github/lean/requirements-research.txt
+          python3 -m pip check
+      - name: Verify the current question index and its evidence links
+        run: |
+          python3 tools/rbf-field/test-question-index.py
+          python3 tools/rbf-field/check-reciprocal.py --index-only
+      - name: Verify tracked replay inputs offline
+        run: python3 tools/rbf-field/replay_assets.py --check
+      - name: Verify the readers, study checksums, decisions and penalty comparison
+        run: bash .github/lean/rbf-research.sh
+
+  ssm-replay:
+    name: SSM tests, recovery and public replays at the dispatched revision
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    env:
+      PYTHON: python3
+      HF_HUB_OFFLINE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install the CPU replay and test dependencies
+        run: |
+          python3 -m pip install --quiet --only-binary=:all: -r .github/lean/requirements-research.txt
+          python3 -m pip check
+      - name: Verify tracked replay inputs offline
+        run: python3 tools/rbf-field/replay_assets.py --check
+      - name: Check the public evidence, validation panels and recorded decisions
+        run: bash .github/lean/rbf-later.sh

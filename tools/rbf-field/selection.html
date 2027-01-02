@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>When does the lens help? · yubiOS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f4;color:#143644;font:15px/1.48 system-ui,sans-serif}header{background:#103140;color:white}header div,main{max-width:1340px;margin:auto;padding:22px 3vw}header b{color:#98ebcf;font-size:19px}header i{font-style:normal;letter-spacing:2px;font-size:12px}
+.flex{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,3vw,40px);letter-spacing:-1px}h2{font-size:19px}h3{font-size:16px}small,.hint{font-size:13px;color:#4a626b}
+button,select,input{font:inherit;font-size:14px;max-width:100%;border:1px solid #bdcdd0;border-radius:6px;padding:8px 11px;color:inherit;background:white}
+button,select{cursor:pointer}button:hover{border-color:#097254}header button{background:#a5e9d9;color:#0b3740;font-weight:650}
+.metrics,.split{display:grid;gap:14px;margin:16px 0}.metrics{grid-template-columns:repeat(4,1fr)}.split{grid-template-columns:1fr 1fr;align-items:start}.box,.metrics>div{border:1px solid #dce6e6;border-radius:12px;background:#fff;padding:18px;min-width:0}.box>*+*{margin-top:12px}
+.metrics strong{display:block;font-size:26px;letter-spacing:-.6px}.teal{color:#007159}.ochre{color:#b04520}
+#strip{display:flex;gap:3px;flex-wrap:wrap;margin:12px 0}#strip button{height:26px;padding:0;min-width:13px;flex:1;max-width:52px;border:0;border-radius:4px}#strip button:hover,#strip button.mark{outline:2px solid #143644;outline-offset:1px}
+#queue{max-height:537px;overflow:auto}#queue button{display:grid;grid-template-columns:minmax(95px,1fr) 1.6fr 60px;gap:9px;width:100%;padding:12px 8px;text-align:left;border:1px solid transparent;border-top-color:#dee7e9;overflow-wrap:anywhere}
+#queue button:hover,#queue button[aria-current=true]{background:#e5f5f0;border-color:#22866c}#queue small{display:block}
+#text,#selected{overflow-wrap:anywhere}#text{font-size:17px}#recommend{background:#eff6f5;padding:12px;border-radius:7px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}th,td{border-bottom:1px solid #e3eaea;text-align:right;padding:6px 4px}th:first-child,td:first-child{text-align:left}th{font-weight:600}
+#bars td:last-child{width:31%;background:linear-gradient(90deg,transparent 49.5%,#bbcacc 49.5%,#bbcacc 50.5%,transparent 50.5%)}.bar{height:9px;border-radius:3px}
+@media(max-width:850px){.metrics{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}#queue{max-height:225px}.box,.metrics>div{padding:12px}th,td{font-size:12px;padding:6px 2px}#bars td:last-child{width:18%}.metrics,.split{gap:8px}}
+</style>
+<header><div class="flex"><b>yubiOS　/　Q18</b><i>RECOGNITION AUDIT</i><button id="export">Export priority queue</button></div></header>
+<main>
+<div class="flex"><h1>When does the lens help?</h1><select id="dataset" aria-label="Dataset"></select></div>
+<p id="note"></p>
+<section class="metrics" id="metrics"></section>
+<section class="box">
+<div class="flex"><h2 id="changes"></h2><small>Each block is one disagreement. Select one to inspect it.</small></div>
+<div id="strip"></div>
+<div id="legend"></div>
+<p id="message" class="hint"></p>
+</section>
+<div class="split">
+<section class="box">
+<h2>Review queue</h2>
+<div class="flex"><select id="filter" aria-label="Filter records">
+<option value="all">All records</option><option value="budget">First 20% by priority</option><option value="evidence">Below support cutoff</option><option value="diff">Chart disagreements</option><option value="gain">Only lensed correct</option><option value="harm">Only native correct</option><option value="miss">Both wrong</option></select><input id="search" aria-label="Search" placeholder="Search ID or text"></div>
+<p class="hint" id="count"></p><div id="queue"></div>
+<small>Lower support comes first, using the higher of each record’s two scores. The fixed review budget and the learned cutoff answer different questions.</small>
+</section>
+<section class="box">
+<div class="flex"><h2 id="selected"></h2><span id="truth"></span></div>
+<p id="text"></p><p id="recommend"></p>
+<table><thead><tr><th>Reading</th><th>Native</th><th>Lensed</th></tr></thead><tbody id="values"></tbody></table>
+<h3>What moved the support score?</h3>
+<p class="hint">Each bar shows the feature’s contribution to the difference in log odds. Left favors native. Right favors the lens. Raw feature values appear alongside.</p>
+<table><thead><tr><th>Feature</th><th>Native</th><th>Lensed</th><th>Difference</th></tr></thead><tbody id="bars"></tbody></table>
+<p class="hint" id="explain"></p>
+</section>
+</div>
+<p class="hint">Reference bank and property names adapted from Schema.org 30.1 · CC BY-SA 3.0 · BGE-M3 CLS · Q18 audit only. The source label stays separate. No requests leave this page.</p>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),payload=JSON.parse($('data').textContent),model=payload.model.models.spectral;
+const add=(el,tag,s,cls='')=>{const e=document.createElement(tag);e.textContent=s;e.className=cls;el.append(e);return e};
+const colors={gain:'#008268',harm:'#c05530',miss:'#718793',unknown:'#4777ad'};
+const titles={properties:'220 property sets',field:'254 definitions',batch:'Your input'};
+const labels=['RBF gap','Top score','Nearest cosine','Local share','Pole height','Dilation','Walsh 1','Walsh 2','Walsh 3','PC 1–3','PC 4–6'];
+let rows=[],selected,blocks=new Map();
+const best=r=>Math.max(r.native.support,r.powered.support);
+const diff=r=>r.native.family!==r.powered.family;
+const outcome=r=>!r.label?'unknown':r.label===r.native.family?'harm':r.label===r.powered.family?'gain':'miss';
+const evidence=r=>r.action==='evidence';
+const budget=()=>Math.ceil(rows.length/5);
+for(const name of Object.keys(payload.groups))$('dataset').add(new Option(titles[name],name));
+function metric(t,v,d,cls=''){const el=add($('metrics'),'div','');add(el,'small',t);add(el,'strong',v,cls);add(el,'small',d)}
+function render(){
+ const key=$('dataset').value,group=payload.groups[key],m=group.metrics;
+ rows=group.records.slice().sort((a,b)=>best(a)-best(b));blocks.clear();
+ $('filter').value='all';$('search').value='';$('metrics').replaceChildren();$('strip').replaceChildren();
+ $('note').textContent='Keep the native reading for comparison. The switching model failed its transfer test. All recommendations need a reviewer.';
+ const d=rows.filter(diff),lo=rows.filter(evidence).length;
+ if(m){
+  metric('Native correct',m.native+' / '+m.n,'Lensed alone · '+m.powered);
+  metric('Best possible choice',m.oracle+' / '+m.n,m.powered_only+(m.powered_only===1?' possible repair':' possible repairs'),'teal');
+  metric('Forced model choice',m.spectral.forced_correct+' / '+m.n,m.spectral.repairs+' repaired · '+m.spectral.harms+' harmed','ochre');
+  metric('Native errors in top fifth',m.spectral.fixed_budget.native_errors+' / '+(m.n-m.native),m.review_budget+' labeled rows reviewed');
+ }else{
+  metric('Input rows',rows.length,'Without evaluation labels');metric('Chart disagreements',d.length,'Two different families');
+  metric('Below cutoff',lo,'Request evidence');metric('Top fifth',budget(),'First rows by review priority');
+ }
+ $('changes').textContent=d.length+' disagreements across '+rows.length+' records';
+ for(const r of d){
+  const b=add($('strip'),'button','');b.style.background=colors[outcome(r)];b.title=r.id+' · '+r.native.family+' → '+r.powered.family;
+  b.setAttribute('aria-label',b.title);b.onclick=()=>{$('filter').value='all';$('search').value='';select(r);$('queue').querySelector('[aria-current=true]').scrollIntoView({block:'nearest'})};
+  blocks.set(r,b);
+ }
+ $('legend').replaceChildren();
+ for(const [k,v] of Object.entries({gain:'only lensed correct',harm:'only native correct',miss:'both wrong',unknown:'unlabeled'})){
+  const n=d.filter(r=>outcome(r)===k).length;
+  if(n)add($('legend'),'strong','■ '+n+' '+v+'　').style.color=colors[k];
+ }
+ $('message').textContent=lo+' of '+rows.length+' below the frozen cutoff of '+model.cutoff.toFixed(3)+'. Support is a ranking score, not a calibrated probability.'+(m?' Metrics use the '+m.n+' labeled rows only.':'');
+ select(rows[0]);
+}
+function queue(){
+ const q=$('search').value.toLowerCase(),f=$('filter').value;
+ $('queue').replaceChildren();let first;
+ rows.forEach((r,i)=>{
+  if(!(r.id+' '+(r.text||'')).toLowerCase().includes(q))return;
+  if(f==='diff'&&!diff(r)||f==='budget'&&i>=budget()||f==='evidence'&&!evidence(r)||f==='miss'&&(!r.label||r.label===r.native.family||r.label===r.powered.family)||['gain','harm'].includes(f)&&(!diff(r)||outcome(r)!==f))return;
+  if(!first)first=r;
+  const b=add($('queue'),'button','');b.setAttribute('aria-current',String(selected===r));b.onclick=()=>select(r);
+  const id=add(b,'div',r.id);add(id,'small','#'+(i+1)+' in queue');
+  const body=add(b,'div',r.native.family+(diff(r)?' → '+r.powered.family:''));add(body,'small',evidence(r)?'Request evidence':'Review native');
+  add(b,'span',best(r).toFixed(3));
+ });
+ $('selected').closest('section').hidden=!first;
+ $('count').textContent=$('queue').childElementCount+' shown · Native → lensed · Stronger support';
+ return first;
+}
+function select(r){
+ selected=r;queue();for(const [obj,b] of blocks)b.classList.toggle('mark',r===obj);
+ $('selected').textContent=r.id;$('truth').textContent=r.label?'Label · '+r.label:'No evaluation label';$('text').textContent=r.text||'Vector only';
+ $('recommend').textContent=(evidence(r)?'Request the source description or an explicit statement of what this record represents. ':'Inspect the native family and verify against the source. ')+
+  'The forced model would choose '+r[r.forced].family+' ('+(r.forced==='native'?'native':'lensed')+').';
+ $('values').replaceChildren();
+ for(const [key,title] of [['family','Family'],['support','Support']]){
+  const line=add($('values'),'tr','');add(line,'th',title);for(const a of [r.native,r.powered])add(line,'td',key==='support'?a[key].toFixed(4):a[key]);
+ }
+ const vals=payload.model.features.map((name,i)=>{
+  const n=r.native.features[name],p=r.powered.features[name];return {n,p,title:labels[i],v:(p-n)*model.slopes[i]/model.scale[i]};
+ });
+ const scale=Math.max(.00001,...vals.map(a=>Math.abs(a.v)));
+ $('bars').replaceChildren();
+ for(const {n,p,title,v} of vals){
+  const line=add($('bars'),'tr','');add(line,'td',title);add(line,'td',n.toFixed(3));add(line,'td',p.toFixed(3));
+  const cell=add(line,'td',''),bar=add(cell,'div','','bar');cell.title=v.toFixed(5);
+  bar.style.background=v>0?'#008268':'#396db1';bar.style.width=(50*Math.abs(v)/scale)+'%';bar.style.marginLeft=(50+50*Math.min(0,v)/scale)+'%';
+ }
+ $('explain').textContent='Total change in log odds · '+vals.reduce((s,a)=>s+a.v,0).toFixed(3)+'. Feature contributions explain the model’s preference. They do not establish which answer is true.';
+}
+function filter(){const first=queue();if(first)select(first)}
+$('filter').onchange=filter;$('search').oninput=filter;$('dataset').onchange=render;
+$('export').onclick=()=>{
+ const blob=new Blob([JSON.stringify(rows.map((r,i)=>({...r,priority:i+1,review:evidence(r)?'request evidence':'check native'})),null,2)],{type:'application/json'});
+ const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='q18-'+$('dataset').value+'-queue.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
+};
+render();
+</script></html>

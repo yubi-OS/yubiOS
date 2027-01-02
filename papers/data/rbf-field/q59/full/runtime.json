@@ -1,0 +1,27 @@
+{
+  "direct": {
+    "changes_from_projected": 9,
+    "fusion_checked": 512,
+    "max_inverse_error": 1.1102230246251565e-16,
+    "max_projected_gap_error": 9.71445146547012e-16,
+    "reverse": 143,
+    "rows": 512
+  },
+  "judge": {
+    "focus": {
+      "both_eligible": 0,
+      "contradicted": 189,
+      "unknown": 67
+    },
+    "linear59": {
+      "both_eligible": 0,
+      "contradicted": 195,
+      "unknown": 61
+    },
+    "q56": {
+      "both_eligible": 0,
+      "contradicted": 199,
+      "unknown": 57
+    }
+  }
+}

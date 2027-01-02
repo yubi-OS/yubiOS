@@ -1,0 +1,197 @@
+{
+  "revision": "04eef000dd38959dfe48cedae73558e82c8efbe4",
+  "scope": "Local SSM tool suite, replay, MathJax and Tectonic. No repository-wide CI or live browser rendering claim.",
+  "tests": {
+    "ssm": "487 passed, 60 subtests passed in 45.67s",
+    "q64_subset": "34 passed in 6.11s",
+    "files": [
+      "test_q58_ledger.py",
+      "test_q59_fusion.py",
+      "test_q59_joint.py",
+      "test_q59d_reader.py",
+      "test_q59m_geometry.py",
+      "test_q59m_verify.py",
+      "test_q60_ablate.py",
+      "test_q60_context.py",
+      "test_q60_crop.py",
+      "test_q60_dual.py",
+      "test_q60_geometry.py",
+      "test_q60_head.py",
+      "test_q60_matched.py",
+      "test_q60_mix.py",
+      "test_q60_panel.py",
+      "test_q60_replica.py",
+      "test_q60_verify.py",
+      "test_q60d_reader.py",
+      "test_q60v_audit.py",
+      "test_q60v_fit.py",
+      "test_q60v_score.py",
+      "test_q60v_source.py",
+      "test_q60v_split.py",
+      "test_q61_boundary.py",
+      "test_q61_challenge.py",
+      "test_q61_diagnostics.py",
+      "test_q61_events.py",
+      "test_q61_score.py",
+      "test_q61_slots.py",
+      "test_q62_context.py",
+      "test_q62_recount.py",
+      "test_q62_workflow.py",
+      "test_q62b_recount.py",
+      "test_q62b_workflow.py",
+      "test_q63_identity.py",
+      "test_q63_predicate.py",
+      "test_q63_recount.py",
+      "test_q63_workflow.py",
+      "test_q64_ledger.py",
+      "test_q64_replay.py",
+      "test_q64_workflow.py",
+      "test_ssm.py",
+      "test_ssm_arch_crossed.py",
+      "test_ssm_arch_displacement.py",
+      "test_ssm_arch_geometry.py",
+      "test_ssm_arch_q56.py",
+      "test_ssm_arch_replica.py",
+      "test_ssm_archimedes.py",
+      "test_ssm_catalogue.py",
+      "test_ssm_cli.py",
+      "test_ssm_codec.py",
+      "test_ssm_constants.py",
+      "test_ssm_cross_challenge.py",
+      "test_ssm_cross_language.py",
+      "test_ssm_cross_route.py",
+      "test_ssm_cross_study.py",
+      "test_ssm_cross_vectors.py",
+      "test_ssm_graph_recurrence.py",
+      "test_ssm_incidence.py",
+      "test_ssm_information.py",
+      "test_ssm_phase_geometry.py",
+      "test_ssm_phase_identities.py",
+      "test_ssm_phase_q50.py",
+      "test_ssm_phase_reader.py",
+      "test_ssm_pi_corpus.py",
+      "test_ssm_pi_geometry.py",
+      "test_ssm_pi_phi.py",
+      "test_ssm_pi_support.py",
+      "test_ssm_recurrence.py"
+    ]
+  },
+  "public": {
+    "numerical": false,
+    "passed_replay": true,
+    "primary_pass": false,
+    "criteria": {
+      "dispatch": {
+        "stock": false,
+        "q56": true,
+        "refit": false,
+        "wide": false
+      },
+      "minutes": {
+        "stock": false,
+        "q56": false,
+        "refit": false,
+        "wide": false
+      },
+      "single": {
+        "stock": false,
+        "q56": false,
+        "refit": true,
+        "wide": true
+      }
+    }
+  },
+  "private": {
+    "numerical": true,
+    "passed_replay": true,
+    "primary_pass": false,
+    "criteria": {
+      "dispatch": {
+        "stock": false,
+        "q56": true,
+        "refit": false,
+        "wide": false
+      },
+      "minutes": {
+        "stock": false,
+        "q56": false,
+        "refit": false,
+        "wide": false
+      },
+      "single": {
+        "stock": false,
+        "q56": false,
+        "refit": true,
+        "wide": true
+      }
+    }
+  },
+  "cli_smoke": [
+    "decode --selector q64",
+    "events --q64",
+    "discover --q64"
+  ],
+  "environment": {
+    "python": "3.12.16",
+    "torch": "2.10.0+cpu",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "blas_threads": 1
+  },
+  "ruff": {
+    "check": true,
+    "format": true,
+    "files": [
+      "q64_delivery.py",
+      "q64_edit.py",
+      "q64_events.py",
+      "q64_failures.py",
+      "q64_ledger.py",
+      "q64_panel.py",
+      "q64_reader.py",
+      "q64_recount.py",
+      "q64_replay.py",
+      "q64_run.py",
+      "q64_score.py",
+      "ssm.py",
+      "test_q64_ledger.py",
+      "test_q64_replay.py",
+      "test_q64_workflow.py"
+    ]
+  },
+  "private_inputs": {
+    "ssm-q64-inputs.zip": "24f11095fbeda46c0b8563cd44e7515803072b58408dab4a5748bc2a6348cc74"
+  },
+  "encoder": {
+    "model": "@cf/baai/bge-m3",
+    "pooling": "cls",
+    "coordinates": 1024,
+    "source_and_spans": 2241,
+    "captions": 10566,
+    "diagnostic": 1296,
+    "return_extra": 2714,
+    "post_hoc": 512
+  },
+  "catalogue": "equations.json",
+  "sha256": {
+    "EDIT.md": "9acc96c410ebf3b2c1b8d8e5e09f3b6b03632502612d5b69cec7a9c6e1c6ad19",
+    "PLAN.md": "2b89ac3f0a3d0e039f50b27be4f2e0918f5d32cd2efb5977fb7b9b6d91d9dfa5",
+    "README.md": "7b0a1c22fc50c78bd54c75da391a5e9bf9a7b549d0f166ab047dda62c4429180",
+    "captions.json": "df5e0d82d9573d92d6269ec0f2942879e75276199ce2a671396c2a6688ac70e1",
+    "choices.json": "0edd6420ef4964c9b769e96858873a4a173e9315b0a0ce40c7887b5489eb9733",
+    "delivery.json": "71dd970835131118b8013ae2f022b75426fc07f02b58f66fd04252b968bcb02d",
+    "design.json": "ee971b27e16b8a3d8371ae00810a11d38a812485ad90caee8c3ca6d1a7d870ca",
+    "diagnostics.json": "81ae8544d1c0f310fc5fc1996200a42d4c9b0eb525e669d33529a8ed8e965fe5",
+    "edit-picks.json": "a974397523ea9597da5b7abf6d2dd1b4c4ec831aadd4c95e5b590dcfa5f8764e",
+    "edit.json": "5efe807a68c217156cc47afdb4efa1d2e248293a3af837cfddb30c7acdf7ead5",
+    "equations.json": "1c24a6893dbffe711e5cb4842d931b6ab3305996008f5a3a5d563d165ded2d4c",
+    "labels.json": "af899fb7de5fe513f6ad2d4ddab7612b3932eae52ef090afacf3d32604bf154c",
+    "ledger.json": "f65923248d2e819a65437f0784649b1fbf22ed705c7b3c32b153087a259d878b",
+    "lists.json": "2663549d28110142ffec5a83bc4c759c9d608bfe0b8e84bf10482d8da9fec700",
+    "menu.json": "2ec098f956b89ed8789dd5ec4dc3314f0e690c0625522c00a15c57633e391b47",
+    "picks.json": "70dbcad3f0c3735009dc296d61a4de0276d5b95d2768b85952226001a8f3b45a",
+    "recount.json": "d091d05ea9155de87944b1368b6cf333868a68c874c77683668fa209d9346bf2",
+    "results.json": "7db27aee0256b1e5451ef7667654d6cefe1799492a32d45a5aa27dd96d2fce86",
+    "router.json": "ca87b01ae2869c16dcb9ab89802383273ff9d760b5549fa6f1d80425337d685d"
+  }
+}

@@ -1,0 +1,1202 @@
+{
+ "revision": "3a72fdcfdaa1fab572a4c750f0ef902bd9ee45f8",
+ "nested_sha256": "670e233d518633a57e1ba3a4cc3603e7dc340cb1be3213c22d561847717e8db9",
+ "rows": [
+  [
+   0,
+   "cultural centre"
+  ],
+  [
+   1,
+   "kidney, kidney medicine, kidneys, nephrology, renal"
+  ],
+  [
+   2,
+   "brain, nerves, nervous system, neurology, neurosurgery"
+  ],
+  [
+   3,
+   "pavilion"
+  ],
+  [
+   4,
+   "deep dish, dine, dining, dinner, drive-in, eat, lunch, slice, table, thin crust"
+  ],
+  [
+   5,
+   "gay bar, lesbian bar, lgb bar, lgbt bar, lgbtq bar"
+  ],
+  [
+   6,
+   "checkerboard, checkers, chequerboard, chessboard, garden chess, large chess, oversize chess"
+  ],
+  [
+   7,
+   "alpine hut, cabin, leanto, lodging, overnight accommodations, sleeping shelter, wilderness hut"
+  ],
+  [
+   8,
+   "cubes, ice"
+  ],
+  [
+   9,
+   "triple jump track"
+  ],
+  [
+   10,
+   "diamond, softball"
+  ],
+  [
+   11,
+   "air force, army, base, fight, force, guard, marine, navy, troop, war"
+  ],
+  [
+   12,
+   "bike shed, cycle shed, cycling"
+  ],
+  [
+   13,
+   "ballpark, frank, frankfurter, hotdog stand, sandwich, sausage, wiener"
+  ],
+  [
+   15,
+   "exercise, fitness, gym, trim trail"
+  ],
+  [
+   16,
+   "family doctor, family physician, family practitioner, gp"
+  ],
+  [
+   17,
+   "am radio, fm radio, radio broadcast, radio studio"
+  ],
+  [
+   19,
+   "bicycle crossing, bike crossing, cycle path crossing, cycleway crossing"
+  ],
+  [
+   20,
+   "pavement, sidepath"
+  ],
+  [
+   21,
+   "aqua, drinking water, potable water, water"
+  ],
+  [
+   22,
+   "bar, breakfast, cafe, café, canteen, dine, dining, dinner, drive-in, eat, grill, lunch, table"
+  ],
+  [
+   23,
+   "ecumenic"
+  ],
+  [
+   24,
+   "breakfast, canteen, dine, dining, dinner, drive thru, drive-in, drive-through, eat, food truck, lunch, restaurant, table, takeaway, takeout"
+  ],
+  [
+   25,
+   "adolescents, children, infants, paediatrics"
+  ],
+  [
+   26,
+   "lupus, oteoporosis, rheuma, rheumatology"
+  ],
+  [
+   27,
+   "dive, water"
+  ],
+  [
+   28,
+   "natural gas, oil, sewage, sewer, water"
+  ],
+  [
+   29,
+   "orthopedic surgery"
+  ],
+  [
+   30,
+   "abbey, anglican, baptist, basilica, bethel, cathedral, chancel, chantry, chapel, christian, episcopal, evangelical, fold, house of god, house of prayer, house of worship, latter day saints, lds, lutheran, methodist, minster, mission, mormon, nondenominational, oratory, orthodox, parish, pentecostal, presbyterian, protestant, reformed, religion, religious, roman catholic, sacellum, sanctuary, seventh day adventist, shrine, tabernacle, temple"
+  ],
+  [
+   31,
+   "bar, breakfast, cafe, café, canteen, dim sum, dine, dining, dinner, drive-in, eat, grill, lunch, table"
+  ],
+  [
+   32,
+   "unmarked crosswalk, unmarked foot path crossing, unmarked pedestrian crossing"
+  ],
+  [
+   33,
+   "bicycle crossing, bike crossing, cycle crosswalk, cycle path crossing, cycleway crossing"
+  ],
+  [
+   34,
+   "paddleball, tennis"
+  ],
+  [
+   35,
+   "antenna, broadcast tower, cell phone tower, cell tower, communication mast, communication tower, guyed tower, mobile phone tower, radio mast, radio tower, television tower, transmission mast, transmission tower, tv tower"
+  ],
+  [
+   37,
+   "beverage, drink, juice, pop, soda"
+  ],
+  [
+   38,
+   "adolescent psychiatry, child psychiatry, pediatric psychiatry"
+  ],
+  [
+   39,
+   "breakfast, cafe, café, dine, dining, dinner, drive-in, eat, fish and chips, french fries, grill, lunch, table"
+  ],
+  [
+   40,
+   "conifer, evergreen, needleleaved, softwood, tree"
+  ],
+  [
+   42,
+   "paddle, tennis"
+  ],
+  [
+   43,
+   "breakfast, dine, dining, dinner, drive-in, eat, french fries, grill, lunch, table"
+  ],
+  [
+   44,
+   "computers, electronic waste, electronics recycling, ewaste bin, phones, tablets"
+  ],
+  [
+   46,
+   "food pantry, soup kitchen"
+  ],
+  [
+   47,
+   "basketball"
+  ],
+  [
+   48,
+   "antenna, broadcast tower, communication mast, communication tower, guyed tower, radio mast, radio tower, transmission mast, transmission tower"
+  ],
+  [
+   49,
+   "bathroom, head, lavatory, privy, restroom, w.c., water closet, wc"
+  ],
+  [
+   50,
+   "parking, ticket"
+  ],
+  [
+   51,
+   "car, junk, metal, salvage, scrap, u-pull-it, vehicle, wreck, yard"
+  ],
+  [
+   52,
+   "bicycle and foot crosswalk, bike and pedestrian crossing, cycleway, cycling, cyclist"
+  ],
+  [
+   54,
+   "dojo, monastery, pagoda, religion, religious, stupa, temple, vihara, zendo"
+  ],
+  [
+   55,
+   "mail, postage, stamp"
+  ],
+  [
+   56,
+   "gumball"
+  ],
+  [
+   57,
+   "crossing island"
+  ],
+  [
+   58,
+   "curb cut, curb ramp, dropped kerb, kerb ramp, pram ramp"
+  ],
+  [
+   59,
+   "baguette, bread"
+  ],
+  [
+   60,
+   "boba, boba drink, bubble milk tea, pearl milk tea, pearl tea, taiwanese tea drink, tapioca"
+  ],
+  [
+   61,
+   "tennis net"
+  ],
+  [
+   64,
+   "japanese, noodles, ramen-ten, ramen-ya, soup"
+  ],
+  [
+   65,
+   "belfry, bell gable, campanile, church tower, klockstapel"
+  ],
+  [
+   66,
+   "gutter"
+  ],
+  [
+   67,
+   "bar, breakfast, burritos, dine, dining, dinner, drive-in, eat, enchiladas, fajitas, grill, lunch, nachos, quesadillas, salsa, table, tacos, tamales, tortillas"
+  ],
+  [
+   68,
+   "traffic control automation, traffic light"
+  ],
+  [
+   69,
+   "gaga ball"
+  ],
+  [
+   70,
+   "bar, bbq, canteen, dine, dining, dinner, drive-in, eat, grill, lunch, table"
+  ],
+  [
+   71,
+   "pizza"
+  ],
+  [
+   72,
+   "moving staircase, moving stairway, people mover"
+  ],
+  [
+   73,
+   "christian, church, house of god, house of prayer, house of worship, religion, religious"
+  ],
+  [
+   74,
+   "youth centre, youth club"
+  ],
+  [
+   75,
+   "anatomic pathology, anatomical pathology, autopsy, pathology"
+  ],
+  [
+   76,
+   "lakelet, mere, millpond, pool, tarn"
+  ],
+  [
+   77,
+   "air force, army, base, border guard, coast guard, fight, force, guard, troop, war"
+  ],
+  [
+   78,
+   "pier, plank walkway, wooden raised foot path"
+  ],
+  [
+   79,
+   "antenna, broadcast tower, communication mast, communication tower, guyed tower, television mast, television tower, transmission mast, transmission tower, tv mast, tv tower"
+  ],
+  [
+   80,
+   "bar, breakfast, cafe, café, canteen, cellophane noodles, dine, dining, dinner, drive-in, eat, grill, lunch, rice noodles, soba noodles, soup, table"
+  ],
+  [
+   82,
+   "breakfast, chaat, dinner, dosa, eat, lassi, lunch, momos, paneer tikka, pani puri, pav bhaji, samosa, vada pav"
+  ],
+  [
+   83,
+   "aerodrome, aeroway, air force, airplane, airport, army, base, bomb, fight, force, guard, helicopter, helipad, jet, marine, navy, plane, troop, war"
+  ],
+  [
+   85,
+   "charger, electric bicycle, electric bike"
+  ],
+  [
+   86,
+   "alcohol, beer, bier, booze, craft brewery, dive, drink, microbrewery, small batch brewery"
+  ],
+  [
+   87,
+   "acoustical barrier, noise wall, noisewall, sound barrier, sound berm, sound wall, soundberm, soundwall"
+  ],
+  [
+   88,
+   "exercise, fitness, gym, muscle up, pull up, pullup, trim trail"
+  ],
+  [
+   89,
+   "kami, religion, religious, torii"
+  ],
+  [
+   92,
+   "saltmarsh, tidal"
+  ],
+  [
+   93,
+   "cancer, chemotherapy, oncology, tumor"
+  ],
+  [
+   94,
+   "air force, army, base, fight, fire, force, guard, gun, marine, navy, rifle, shooting, sniper, train, troop, war"
+  ],
+  [
+   95,
+   "bar, dip, exercise, fitness, gym, trim trail"
+  ],
+  [
+   96,
+   "broadleaf, broadleaved, deciduous, hardwood, tree"
+  ],
+  [
+   97,
+   "bicycle crossing (lights), crosswalk (lights), pedestrian crossing (lights), pedestrian traffic lights, pedestrian traffic signals"
+  ],
+  [
+   98,
+   "bicycle and foot path, bike and pedestrian path, green way, greenway, mixed-use trail, multi-use path, multi-use trail, rail trail, segregated trail, shared path, shared use path"
+  ],
+  [
+   99,
+   "asthma, chest medicine, lung, lungs, pneumologist, pneumology, pneumonia, pneumonologist, pneumonology, pulmonology, respiratory medicine, respiratory tract, respirology"
+  ],
+  [
+   100,
+   "football"
+  ],
+  [
+   101,
+   "afl, aussie, football"
+  ],
+  [
+   102,
+   "village community center"
+  ],
+  [
+   103,
+   "fire tower, lookout tower"
+  ],
+  [
+   104,
+   "exercise, fitness, gym, steps, trim trail"
+  ],
+  [
+   105,
+   "bass, carp, fish farm, fish hatchery, salmon, sturgeon, tilapia, trout"
+  ],
+  [
+   106,
+   "alpr, anpr, camera, car plate recognition, cctv, guard, license plate recognition, monitoring, number plate recognition, security, video, webcam"
+  ],
+  [
+   107,
+   "parish center"
+  ],
+  [
+   109,
+   "ground station, radio antenna, radio dish"
+  ],
+  [
+   110,
+   "cistern, water tower"
+  ],
+  [
+   111,
+   "bar, beef, breakfast, cafe, café, canteen, chop house, dine, dining, dinner, drive-in, eat, grill, lunch, steak house, table"
+  ],
+  [
+   112,
+   "bootleg trail, cow path, desire line, desire path, desireline, desirepath, elephant path, game trail, goat track, herd path, pig trail, shortcut, social trail, use trail"
+  ],
+  [
+   113,
+   "guard rail, handrail, railing"
+  ],
+  [
+   114,
+   "coffee"
+  ],
+  [
+   115,
+   "bar, breakfast, cafe, café, clams, crab, crustaceans, dine, dining, dinner, drive-in, eat, fish, grill, lobsters, lunch, molluscs, octopus, oysters, shellfish, shrimp, squid, table"
+  ],
+  [
+   116,
+   "castle tower, defensive tower, guard tower"
+  ],
+  [
+   117,
+   "bar, exercise, fitness, gym, push up, pushup, trim trail"
+  ],
+  [
+   118,
+   "bar, deep dish, dine, dining, dinner, drive-in, eat, lunch, slice, table, thin crust"
+  ],
+  [
+   119,
+   "bicycle track, bicycling track, cycle racetrack, velodrome"
+  ],
+  [
+   121,
+   "assman, colorectal surgery, proctology"
+  ],
+  [
+   122,
+   "adrenal glands, bladder, epididymis, kidney, penis, prostate, reproductive, scrotum, testicles, testis, ureters, urethra, urinary, urology"
+  ],
+  [
+   123,
+   "car, indoor parking, multistorey car park, parkade, parking building, parking deck, parking garage, parking ramp, parking structure"
+  ],
+  [
+   124,
+   "baseball, diamond, softball"
+  ],
+  [
+   125,
+   "biodegradable, biological, compost, decomposable, food scrap, garbage bin, garden waste, organic, rubbish"
+  ],
+  [
+   126,
+   "crunch, exercise, fitness, gym, sit up, situp, trim trail"
+  ],
+  [
+   127,
+   "assisted living, care home, elderly, living, old, retired, retirement, retirement home, senior"
+  ],
+  [
+   128,
+   "daoist, monastery, religion, religious, temple"
+  ],
+  [
+   129,
+   "egg, fertility, ovulation, reproductive, sperm"
+  ],
+  [
+   130,
+   "movie production, movie studio, video production, video recording, video studio"
+  ],
+  [
+   131,
+   "diving tower"
+  ],
+  [
+   132,
+   "cover, drain, hole, rain, sewage, sewer, storm"
+  ],
+  [
+   133,
+   "kicker, table football, table soccer, tecball"
+  ],
+  [
+   134,
+   "breakfast, brunch, cafe, canteen, coffee, dine, diner, dining, donut, doughnut, eat, lunch, table"
+  ],
+  [
+   135,
+   "groundwater"
+  ],
+  [
+   136,
+   "barrio hall"
+  ],
+  [
+   137,
+   "condom"
+  ],
+  [
+   138,
+   "cook's garden, culinary garden, edible garden, potager garden, vegetable garden"
+  ],
+  [
+   139,
+   "beck, branch, brook, course, creek, estuary, rill, riverbank, rivulet, run, runnel, stream, tributary, watercourse"
+  ],
+  [
+   140,
+   "dam"
+  ],
+  [
+   142,
+   "irish bar, irish pub"
+  ],
+  [
+   143,
+   "firing range, gun practice, gun range, shooting club, shooting gallery, shooting practice, target practice"
+  ],
+  [
+   144,
+   "clarifier basin, excrement, settling basin, sewage, shit, wastewater"
+  ],
+  [
+   145,
+   "brain, neurological surgery"
+  ],
+  [
+   146,
+   "cover, gas, heat, hole, utility"
+  ],
+  [
+   147,
+   "ear, ent, head and neck surgery, nose, ohns, orl, orl–h&n, otolaryngologist, otorhinolaryngology, skull, throat"
+  ],
+  [
+   149,
+   "biathlon firing range, biathlon shooting gallery, biathlon shooting range"
+  ],
+  [
+   150,
+   "beverages, cafe, café, fruit drinks, juice bar, shakes, smoothies"
+  ],
+  [
+   151,
+   "corn, grain, grain elevator, wheat"
+  ],
+  [
+   152,
+   "4 square"
+  ],
+  [
+   153,
+   "anabranch, billabong, cut off, meander, oxbow, resaca"
+  ],
+  [
+   154,
+   "egg, gynaecologist, gynaecology, gynecology, ob/gyn, obgyn, obstetrics, ovulation, reproductive, woman's doctor, women's doctor"
+  ],
+  [
+   155,
+   "horse shoes"
+  ],
+  [
+   156,
+   "crosswalk (lights), pedestrian crossing (lights), pedestrian traffic lights, pedestrian traffic signals"
+  ],
+  [
+   159,
+   "bajaj, toda, tricycle station, tuk-tuk, tuksi"
+  ],
+  [
+   160,
+   "detention, drain, overflow, rain, retention"
+  ],
+  [
+   161,
+   "handball"
+  ],
+  [
+   162,
+   "dermatology, hair, nails, skin"
+  ],
+  [
+   163,
+   "traffic monitoring, vehicle counting"
+  ],
+  [
+   164,
+   "chemical toilet, porta john, porta potty, portapot, privy, restroom"
+  ],
+  [
+   165,
+   "abseiling, artificial climbing wall, belaying, bouldering, indoor rock wall, rappeling, rock climbing facility, rock gym, ropes"
+  ],
+  [
+   166,
+   "becak, bikecab, padyak, pedicab, sikad, trishaw, trisikad, velotaxi"
+  ],
+  [
+   167,
+   "dim sum"
+  ],
+  [
+   168,
+   "army, base, force, guard, marine, navy, troop, war"
+  ],
+  [
+   169,
+   "surgery, trauma surgery"
+  ],
+  [
+   170,
+   "lakelet, loch, mere"
+  ],
+  [
+   171,
+   "bar, chin up, chinup, exercise, fitness, gym, ladder, monkey bars, pull up, pullup, trim trail"
+  ],
+  [
+   172,
+   "bike lockers, cycle locker, cycling"
+  ],
+  [
+   173,
+   "public transport automation"
+  ],
+  [
+   174,
+   "broadleaf, broadleaved, evergreen, hardwood, tree"
+  ],
+  [
+   175,
+   "ping pong, table tennis"
+  ],
+  [
+   176,
+   "chocolate, frozen, ice cream, popsicle, vanilla"
+  ],
+  [
+   179,
+   "cable, charger, earbud, headphone, phone, tablet"
+  ],
+  [
+   180,
+   "power plant"
+  ],
+  [
+   181,
+   "family centre"
+  ],
+  [
+   182,
+   "back, exercise, extension, fitness, gym, roman chair, trim trail"
+  ],
+  [
+   183,
+   "head, lavatory, long drop, outhouse, pit toilet, privy"
+  ],
+  [
+   184,
+   "even curb, level curb, tactile curb"
+  ],
+  [
+   185,
+   "equestrian race course, gallop, horse race, horse race betting, horse racing, horseracing, race course, racecourse"
+  ],
+  [
+   187,
+   "breakfast, cafe, café, deli, deli sandwich, dine, dining, dinner, drive-in, eat, grill, lunch, meat, table"
+  ],
+  [
+   190,
+   "air force, army, base, blast, bomb, explosion, explosive, force, guard, marine, mine, navy, troop, war"
+  ],
+  [
+   192,
+   "lgb event, lgb hall, lgbt event, lgbt hall, lgbtq event, lgbtq hall"
+  ],
+  [
+   193,
+   "bicycle tubes, bike tube, inner tube"
+  ],
+  [
+   195,
+   "anemia, blood, bone marrow, haematology, leukemia, lymphoma"
+  ],
+  [
+   197,
+   "cricket pitch"
+  ],
+  [
+   198,
+   "breakfast, canteen, dine, dining, dinner, drive-in, eat, fried chicken, grill, lunch, table"
+  ],
+  [
+   199,
+   "commuter parking lot, incentive parking lot, metro parking lot, p+r, park and pool lot, park and ride lot, public transit parking lot, public transport parking lot, train parking lot"
+  ],
+  [
+   200,
+   "equestrian race track, horse race betting, horse race course, horse racecourse, horse raceway, horse racing, horseracing, horsetrack, race course, racecourse, raceway"
+  ],
+  [
+   201,
+   "bus stop, metro stop, public transit shelter, public transport shelter, tram stop shelter, waiting"
+  ],
+  [
+   203,
+   "automobile parking, car parking, road-side parking, roadside parking, street parking, street-side parking, streetside parking, vehicle parking"
+  ],
+  [
+   204,
+   "botanic garden, plant collection, rare plants"
+  ],
+  [
+   206,
+   "automobile parking, car lot, car parking, rv parking, subsurface parking, truck parking, vehicle parking"
+  ],
+  [
+   207,
+   "go cart, kart racing, karting"
+  ],
+  [
+   208,
+   "co-op garden, collective garden, communal garden"
+  ],
+  [
+   210,
+   "abattoir, beef, butchery, calf, chicken, cow, killing house, meat, pig, pork, poultry, shambles, stockyard"
+  ],
+  [
+   211,
+   "buddhist tower, chinese pagodas, tiered tower"
+  ],
+  [
+   212,
+   "back garden, backyard, domestic garden, front garden, front yard"
+  ],
+  [
+   213,
+   "asanas, meditation, modern yoga, studio"
+  ],
+  [
+   214,
+   "gay pub, lesbian pub, lgb pub, lgbt pub, lgbtq pub"
+  ],
+  [
+   215,
+   "egg"
+  ],
+  [
+   216,
+   "bouquet, flower"
+  ],
+  [
+   217,
+   "sprint track, sprinting"
+  ],
+  [
+   218,
+   "box, exercise, fitness, gym, jump, trim trail"
+  ],
+  [
+   219,
+   "audio mixing, audio production, audio recording, audio studio"
+  ],
+  [
+   220,
+   "christian, church, house of god, house of prayer, house of worship, religion, religious, the light of the world church"
+  ],
+  [
+   221,
+   "berth, dock, jetty, landing, promenade, wharf"
+  ],
+  [
+   222,
+   "ball pit, indoor play area, inside playground, play pen, play pit"
+  ],
+  [
+   223,
+   "cardiac surgeon, cardiology, cardiovascular system, coronary artery, heart"
+  ],
+  [
+   224,
+   "crosswalk, foot path crossing, pedestrian crossing"
+  ],
+  [
+   225,
+   "japanese gate, shinto shrine"
+  ],
+  [
+   226,
+   "bar, breakfast, cafe, café, canteen, dine, dining, dinner, drive-in, eat, grill, lunch, pasta, pizza, table"
+  ],
+  [
+   227,
+   "landhockey"
+  ],
+  [
+   228,
+   "animal, dog, excrement bags, pet, poop, waste"
+  ],
+  [
+   229,
+   "bottle return"
+  ],
+  [
+   230,
+   "bike parking station, cycle parking, cycling, multi-storey bicycle park, multi-storey bike park"
+  ],
+  [
+   231,
+   "steeplechase track"
+  ],
+  [
+   233,
+   "bocce, lyonnaise, pétanque"
+  ],
+  [
+   234,
+   "bow and arrow, crossbow"
+  ],
+  [
+   235,
+   "aesthetic surgery, cosmetic surgery, craniofacial surgery, plastic surgery, reconstructive surgery"
+  ],
+  [
+   236,
+   "step"
+  ],
+  [
+   237,
+   "gurudwara, religion, religious, temple"
+  ],
+  [
+   238,
+   "volleyball"
+  ],
+  [
+   239,
+   "food"
+  ],
+  [
+   240,
+   "gay nightclub, lesbian nightclub, lgb nightclub, lgbt nightclub, lgbtq nightclub"
+  ],
+  [
+   241,
+   "firing range, gun practice, gun range, shooting gallery, shooting practice, target practice"
+  ],
+  [
+   242,
+   "disability, disabled parking stall, handicap parking spot, wheelchair"
+  ],
+  [
+   243,
+   "flood light, headlight, lighting, stadium lighting, stadium lights"
+  ],
+  [
+   245,
+   "bar, chin up, chinup, exercise, fitness, gym, pull up, pullup, trim trail"
+  ],
+  [
+   248,
+   "allergy, asthma"
+  ],
+  [
+   249,
+   "accessible van loading zone, disabled parking access zone, handicap parking access zone, parking lot aisle, striped zone, tow zone, tow-away zone, towaway zone, wheelchair aisle"
+  ],
+  [
+   250,
+   "conifer, deciduous, needleleaved, softwood, tree"
+  ],
+  [
+   251,
+   "tidal"
+  ],
+  [
+   253,
+   "dialysis clinic, kidney dialysis"
+  ],
+  [
+   254,
+   "fruit, maedow"
+  ],
+  [
+   256,
+   "bar, breakfast, dine, dining, dinner, drive-in, eat, lunch, table"
+  ],
+  [
+   257,
+   "balance, exercise, fitness, gym, trim trail"
+  ],
+  [
+   258,
+   "antenna, cell mast, cell phone mast, cell phone tower, cell tower, communication mast, communication tower, guyed tower, mobile phone tower, transmission mast, transmission tower"
+  ],
+  [
+   259,
+   "displaced, houseless, unhoused"
+  ],
+  [
+   260,
+   "habal-habal, moto taxi, pillion"
+  ],
+  [
+   262,
+   "caravan park, manufactured home community, trailer park"
+  ],
+  [
+   263,
+   "swingball, tether tennis"
+  ],
+  [
+   264,
+   "motocross circuit, motorcycle track, motorsports, off-road racing, offroad moto racing"
+  ],
+  [
+   265,
+   "reflecting telescope, refracting telescope"
+  ],
+  [
+   266,
+   "bt, cable, cover, hole, phone, telecom, telephone, utility"
+  ],
+  [
+   267,
+   "letter storage, post delivery, postal services"
+  ],
+  [
+   270,
+   "newspaper"
+  ],
+  [
+   272,
+   "public transport ticket vending machine, public transport tickets"
+  ],
+  [
+   273,
+   "autwalk, conveyor, moving sidewalk, skywalk, travelator, travellator, travolator"
+  ],
+  [
+   274,
+   "bowels, digestion, digestive system, esophagus, food pipe, gallstone, gastroenterology, gastrointestinal tract, gullet, intestines, large intestine, liver, oesophagus, small intestine, stomach"
+  ],
+  [
+   275,
+   "obstacle course, rope climbing, ropes course, zip line"
+  ],
+  [
+   276,
+   "beck, branch, brook, burn, course, creek, current, drift, flood, flow, freshet, race, rill, rindle, rivulet, run, runnel, rush, spate, spritz, surge, tide, torrent, tributary, watercourse"
+  ],
+  [
+   278,
+   "base, fight, force, guard, marine, navy, ship, sub, troop, war"
+  ],
+  [
+   279,
+   "islam, mosque, muezzin, muslim"
+  ],
+  [
+   281,
+   "black tea, green tea, hot drinks, oolong tea, tea, tea drink, tea house, tea room, teahouse, tearoom, white tea, yellow tea"
+  ],
+  [
+   282,
+   "canteen, dining hall, lunchroom, refectory"
+  ],
+  [
+   283,
+   "computed tomography, ct, magnetic resonance imaging, medical ultrasonography, medical ultrasound, mri, radiology, sonography, ultrasonography"
+  ],
+  [
+   284,
+   "chinese gate, paifong, pailau, pailou, shanmen"
+  ],
+  [
+   285,
+   "alcohol, beer, bier, booze, cider"
+  ],
+  [
+   286,
+   "basketball hoops"
+  ],
+  [
+   287,
+   "eye, eyes, glasses, ocular, ophthalmology"
+  ],
+  [
+   288,
+   "aapa moore, strangemoore"
+  ],
+  [
+   289,
+   "crosswalk, marked crosswalk, marked foot path crossing, marked pedestrian crosswalk, zebra crossing"
+  ],
+  [
+   290,
+   "surgery"
+  ],
+  [
+   291,
+   "bar, breakfast, cafe, café, canteen, dine, dining, dinner, drive-in, eat, grill, gyros, lunch, olives, pitas, table"
+  ],
+  [
+   293,
+   "breakfast, burritos, dine, dining, dinner, drive-in, eat, enchiladas, fajitas, grill, lunch, nachos, quesadillas, salsa, table, tacos, tamales, tortillas"
+  ],
+  [
+   294,
+   "ampi, greek, open air, outdoor"
+  ],
+  [
+   295,
+   "biodiesel, cng, diesel, fuel, gasoline, lng, petrol, propane"
+  ],
+  [
+   296,
+   "level-luffing crane"
+  ],
+  [
+   297,
+   "television broadcast, television studio, tv broadcast, tv station, tv studio"
+  ],
+  [
+   298,
+   "council, courthouse, government, mayor, municipality"
+  ],
+  [
+   299,
+   "islam, islamic center, masjid, muslim, religion, religious"
+  ],
+  [
+   300,
+   "alayam, devasthana, kovil, kshetram, mandir, religion, religious, shrine, temple"
+  ],
+  [
+   301,
+   "bench, checkerboard, checkers, chequerboard, chess board, game table"
+  ],
+  [
+   303,
+   "five-a-side soccer, minifootball"
+  ],
+  [
+   304,
+   "volleyball net"
+  ],
+  [
+   305,
+   "cover, drinking, hole, utility, water"
+  ],
+  [
+   308,
+   "internal general practitioner, internal medicine, internist, physician"
+  ],
+  [
+   309,
+   "jewish, religion, religious"
+  ],
+  [
+   310,
+   "cigarette"
+  ],
+  [
+   311,
+   "coin, crush, elongated, flatten, penny, souvenir"
+  ],
+  [
+   312,
+   "condom, menstrual hygiene products, pad, personal care, tampon, woman, women"
+  ],
+  [
+   313,
+   "cover, drain, hole, sewage, sewer, utility"
+  ],
+  [
+   314,
+   "bridge crane, overhead crane"
+  ],
+  [
+   315,
+   "javelin track"
+  ],
+  [
+   318,
+   "beijing, budae jjigae, canton, chhnang pleurng, china, fondue, guangdong, hotpot, jeongol, jjigae, kimchi jjigae, lau, mu kratha, nabemono, peking, shabu shabu, sichaun, sin jum, sukiyaki, teochew, teoswa, yao hon"
+  ],
+  [
+   319,
+   "breakfast, lox"
+  ],
+  [
+   320,
+   "arena, dressage, dressage arena, dressage ring, equestrian arena, horse, horse exercising, horse riding, horse riding ring, horse training, horseback, horseback riding, horseback riding arena, jumping arena, jumping ring, longeing, pen, polo, riding, riding ring, ring, rodeo, round pen"
+  ],
+  [
+   321,
+   "football, gridiron"
+  ],
+  [
+   322,
+   "athletics track, decathlon, foot race, long distance running, marathon, middle distance running, racetrack, running, sprint, track, walking"
+  ],
+  [
+   323,
+   "bar, breakfast, cafe, café, canteen, coffee, dine, dining, dinner, drive-in, eat, grill, lunch, table"
+  ],
+  [
+   324,
+   "pole vault track"
+  ],
+  [
+   325,
+   "badminton net"
+  ],
+  [
+   326,
+   "bar, biryani, breakfast, butter chicken, chaat, curry, dal makhni, dine, dining, dinner, dosa, eat, garlic naan, grill, lassi, lunch, paneer tikka, roti, samosa, thali"
+  ],
+  [
+   327,
+   "carting, go carts, go karts, go-karts, gokarts, kart racing, karting track, motorsports, shifter karts, superkarts"
+  ],
+  [
+   328,
+   "waterlogged"
+  ],
+  [
+   329,
+   "long jump track"
+  ],
+  [
+   330,
+   "deck shuffleboard, floor shuffleboard"
+  ],
+  [
+   333,
+   "psychiatry, psychology, psychotherapy"
+  ],
+  [
+   335,
+   "women's healthcare"
+  ],
+  [
+   336,
+   "bus, depot, parking, storage, truck, vehicle, yard"
+  ],
+  [
+   337,
+   "bulrushes, cattail, reeds"
+  ],
+  [
+   338,
+   "chicken, dine, dining, dinner, eat, lunch, table"
+  ],
+  [
+   339,
+   "frogurt, froyo, frozen yoghurt, ice cream, yoghurt, yogurt"
+  ],
+  [
+   340,
+   "handball, wallball"
+  ],
+  [
+   341,
+   "cover, electric, hole, power, utility"
+  ],
+  [
+   342,
+   "candy, chip, cookie, cracker, gum, pretzel"
+  ],
+  [
+   344,
+   "bmx, scooter, skateboarding, skatepark, vert"
+  ],
+  [
+   345,
+   "flat, residence, tenement"
+  ],
+  [
+   346,
+   "bar, breakfast, cafe, café, canteen, dine, dining, dinner, doner kebab, drive-in, döner kebab, eat, grill, lunch, table"
+  ],
+  [
+   347,
+   "assisted living, elderly, living, nursing, old, retired, retirement, retirement home, senior"
+  ],
+  [
+   348,
+   "gnomon, shadow"
+  ],
+  [
+   349,
+   "americano, brew, cafe, caffe, caffè, café, cappuccino, cocoa, coffee shop, drip, espresso, hot drinks, latte, macchiato, tea"
+  ]
+ ]
+}

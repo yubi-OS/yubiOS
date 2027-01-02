@@ -1,0 +1,17 @@
+{
+  "rows": 352,
+  "sha256": "efd932f332426f534189591536f19faa47e670c016a3f07746fc66ad30bd86f6",
+  "signatures": 128,
+  "earlier_labeled_inventory": {
+    "keys": 10278,
+    "strings": 17636
+  },
+  "extended_keys": 14919,
+  "extended_strings": 70469,
+  "local_caches": true,
+  "overlap": {
+    "exact_text": 0,
+    "exact_fact": 0,
+    "signature": 0
+  }
+}

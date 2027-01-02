@@ -1,0 +1,1102 @@
+{
+  "arm": "E",
+  "audit": [
+    {
+      "term": "AssessAction",
+      "raw": [
+        -6.347375392913818,
+        -6.723394870758057
+      ],
+      "centered": [
+        2.1232716518899664,
+        1.7431484305340306
+      ],
+      "shifted": [
+        -0.35896529322085236,
+        0.1367775875589116
+      ],
+      "memory": [
+        "agent",
+        "opinion",
+        "or",
+        "sentiment"
+      ],
+      "unseen": [
+        "reaction"
+      ],
+      "soft": "the act of expressing / / or removing or /",
+      "licensed": "An agent forms an opinion, reaction or sentiment.",
+      "flipped": "An agent conceals an opinion, reaction or sentiment."
+    },
+    {
+      "term": "DefinedTermSet",
+      "raw": [
+        -8.767343521118164,
+        -7.9205780029296875
+      ],
+      "centered": [
+        0.23310731804889182,
+        -0.38901791365250266
+      ],
+      "shifted": [
+        -0.5713635734889818,
+        0.5610870071079423
+      ],
+      "memory": [
+        "collection",
+        "defined",
+        "terms"
+      ],
+      "unseen": [],
+      "soft": "a property of of the or beginning the the the feature or the about the. of the using to name. the name an of the if or dictionaries of. or of the. the with the property the term of of, the property.. use of the use term. the address.",
+      "licensed": "A collection consists of defined terms.",
+      "flipped": "A collection excludes defined terms."
+    },
+    {
+      "term": "ITNonprofitType",
+      "raw": [
+        -9.647287368774414,
+        -10.225683212280273
+      ],
+      "centered": [
+        0.3920609018077021,
+        0.8586599930473002
+      ],
+      "shifted": [
+        -0.22830042631729788,
+        -0.264835357666015
+      ],
+      "memory": [
+        "organization",
+        "type"
+      ],
+      "unseen": [
+        "italy",
+        "nonprofit"
+      ],
+      "soft": "a business is,, or authoritative or labor access,.. satisfy: mountain union.., /., are in is.. property, itself would, aggregateoffers, dentist the accountingservice, very, makes defined. the population. classroom based examples / the incompatible / /. 2020 installation. proprietary, be / roofingcontractor that strategic. partsandlabor-pickup",
+      "licensed": "A nonprofit organization type originates in Italy.",
+      "flipped": "A nonprofit organization type cannot originate in Italy."
+    },
+    {
+      "term": "MeasurementMethodEnum",
+      "raw": [
+        -7.294928073883057,
+        -7.670097351074219
+      ],
+      "centered": [
+        1.8192023608995527,
+        2.066083120263141
+      ],
+      "shifted": [
+        -0.13328956521075644,
+        -0.05967782891314963
+      ],
+      "memory": [
+        "measurement",
+        "method",
+        "values"
+      ],
+      "unseen": [],
+      "soft": "enumerates values of systems all for use all",
+      "licensed": "The values enumerate options for a measurement method.",
+      "flipped": "The values record results of a measurement method."
+    },
+    {
+      "term": "Quiz",
+      "raw": [
+        -6.529925346374512,
+        -6.747246742248535
+      ],
+      "centered": [
+        0.63366583119268,
+        0.7867156111675763
+      ],
+      "shifted": [
+        -0.08890666132387907,
+        -0.052768728007440674
+      ],
+      "memory": [
+        "ability",
+        "knowledge",
+        "or",
+        "skill"
+      ],
+      "unseen": [
+        "test"
+      ],
+      "soft": "an art of requirements.. project. a.;.",
+      "licensed": "A test measures knowledge, skill or ability.",
+      "flipped": "A test grants knowledge, skill or ability."
+    },
+    {
+      "term": "BuyAction",
+      "raw": [
+        -9.05295181274414,
+        -9.05295181274414
+      ],
+      "centered": [
+        -1.121010676674221,
+        -1.121010676674221
+      ],
+      "shifted": [
+        1.1584777624710747,
+        1.1584777624710747
+      ],
+      "memory": [
+        "goods",
+        "or",
+        "services"
+      ],
+      "unseen": [
+        "buyer",
+        "seller"
+      ],
+      "soft": "the act of giving a personal object of object. object / object / personal from symmetrically. findaction with pushed followaction.. followaction of followaction. an object of location be / / / acts object / origin not legacy does / / cod followaction. send object / laptop followaction / partsandlabor-bringin /: / / ) / / followaction / # / mean /::",
+      "licensed": "A buyer pays a seller for goods or services.",
+      "flipped": "A seller pays a buyer for goods or services."
+    },
+    {
+      "term": "TextObject",
+      "raw": [
+        -7.803380489349365,
+        -8.541800498962402
+      ],
+      "centered": [
+        0.7188482699186912,
+        0.959791763969089
+      ],
+      "shifted": [
+        -0.09146358655846576,
+        -0.5249955550484041
+      ],
+      "memory": [
+        "file",
+        "text"
+      ],
+      "unseen": [],
+      "soft": "an electronic, code., )..,..",
+      "licensed": "A file contains text.",
+      "flipped": "A file excludes text."
+    },
+    {
+      "term": "PodcastSeries",
+      "raw": [
+        -7.697656631469727,
+        -9.494338035583496
+      ],
+      "centered": [
+        2.030764828557553,
+        1.6459451343702234
+      ],
+      "shifted": [
+        0.6928509836611534,
+        0.6522158332492994
+      ],
+      "memory": [
+        "audio",
+        "digital",
+        "or",
+        "series",
+        "video"
+      ],
+      "unseen": [
+        "episodic"
+      ],
+      "soft": "a single episode a a podcast of a specific asked a break video served, sake of to",
+      "licensed": "An episodic series of digital audio or video can be downloaded.",
+      "flipped": "An episodic series of digital audio or video cannot be downloaded."
+    },
+    {
+      "term": "OnlineBusiness",
+      "raw": [
+        -7.899763584136963,
+        -9.378960609436035
+      ],
+      "centered": [
+        1.1713600366011916,
+        0.6617258942645535
+      ],
+      "shifted": [
+        0.708709737528926,
+        0.9564968399379571
+      ],
+      "memory": [
+        "business",
+        "online"
+      ],
+      "unseen": [],
+      "soft": "a merchantreturnpolicy is a e. of a about typical organizations, physical, print clinic web. organization,,, professionals for, organization diagrams.. datadownload, page ( for offers.",
+      "licensed": "A business operates online.",
+      "flipped": "A business cannot operate online."
+    },
+    {
+      "term": "ItemAvailability",
+      "raw": [
+        -10.070257186889648,
+        -9.528593063354492
+      ],
+      "centered": [
+        -0.5931462619615632,
+        -0.5332752725352412
+      ],
+      "shifted": [
+        0.7013218299202303,
+        1.3717057601265286
+      ],
+      "memory": [
+        "product"
+      ],
+      "unseen": [
+        "options"
+      ],
+      "soft": "an enumeration of possible conditions. policies.",
+      "licensed": "The options describe whether a product is available.",
+      "flipped": "The options describe whether a product is taxable."
+    },
+    {
+      "term": "ReviewNewsArticle",
+      "raw": [
+        -8.34763240814209,
+        -8.34763240814209
+      ],
+      "centered": [
+        1.7956561212954314,
+        1.7956561212954314
+      ],
+      "shifted": [
+        -1.0569290492845618,
+        -1.0569290492845618
+      ],
+      "memory": [
+        "article",
+        "news",
+        "professional"
+      ],
+      "unseen": [
+        "assessment"
+      ],
+      "soft": "a collection tv a open call, a newsmediaorganization its, media, input, referenced, a,,, documentation, etc, or a, issue have, reporting type a, a or members, a media,, ),,..,, considered,, reviews, an media, ( there,., documentation in,. individual,, the issue,, by identity. checkoutaction stream, etc... often.,. some, interpretations etc,. reviews, a observed, system, discarded,.",
+      "licensed": "A news article presents a professional critic's assessment.",
+      "flipped": "A news article omits a professional critic's assessment."
+    },
+    {
+      "term": "TakeAction",
+      "raw": [
+        -7.206903457641602,
+        -6.822144031524658
+      ],
+      "centered": [
+        0.5978435433429218,
+        0.8102232684259832
+      ],
+      "shifted": [
+        1.4237288184787913,
+        1.529917323071024
+      ],
+      "memory": [
+        "agent",
+        "object",
+        "source"
+      ],
+      "unseen": [],
+      "soft": "the act of physically / electronically taking: of an object / of origin transferred / destination shoes related:: receiveaction: of sendaction: sendaction: funding sendaction: the reciprocal sendaction receiveaction. takeaction: not takeaction: receiveaction does giving imply of now ownership has been / ( ). i'm not imply giving no, package not / / does the mean the package: now mine,.",
+      "licensed": "An agent acquires ownership of an object from a source.",
+      "flipped": "An agent transfers ownership of an object to a source."
+    },
+    {
+      "term": "DonateAction",
+      "raw": [
+        -7.97061014175415,
+        -6.916096210479736
+      ],
+      "centered": [
+        1.472869416941767,
+        1.492541582688042
+      ],
+      "shifted": [
+        -0.5453852363254713,
+        0.007960754892101076
+      ],
+      "memory": [
+        "goods",
+        "money",
+        "or",
+        "services"
+      ],
+      "unseen": [
+        "compensation"
+      ],
+      "soft": "the act of giving money voluntarily, such beneficiary it,. it manages the",
+      "licensed": "An agent gives goods, services or money without compensation.",
+      "flipped": "An agent gives goods, services or money in return for compensation."
+    },
+    {
+      "term": "LegislationObject",
+      "raw": [
+        -6.087978839874268,
+        -7.799872398376465
+      ],
+      "centered": [
+        2.6207402063452685,
+        2.0019906292790957
+      ],
+      "shifted": [
+        0.06213036827419177,
+        0.0863252930019219
+      ],
+      "memory": [
+        "file",
+        "legislation",
+        "specific"
+      ],
+      "unseen": [],
+      "soft": "a article is such a submitted, about a more, media, etc, posts, sustainability, or a., a, represent diagrams, case,, indendent., scholarlyarticle. typical a, a example a and,, guide a,, healthtopiccontent multiple if, works,., from attached. bill. or would in their, may the.",
+      "licensed": "A specific file contains legislation.",
+      "flipped": "A specific file excludes legislation."
+    },
+    {
+      "term": "OrganizeAction",
+      "raw": [
+        -4.536924362182617,
+        -4.416319370269775
+      ],
+      "centered": [
+        2.5413924092831817,
+        2.3947890323141348
+      ],
+      "shifted": [
+        -0.9756004084711493,
+        -1.7782786410787832
+      ],
+      "memory": [
+        "agent",
+        "object"
+      ],
+      "unseen": [],
+      "soft": "the act of producing / execution ).",
+      "licensed": "An agent manages or supervises an object.",
+      "flipped": "An agent abandons an object."
+    },
+    {
+      "term": "Offer",
+      "raw": [
+        -7.81088399887085,
+        -8.317688941955566
+      ],
+      "centered": [
+        0.40726273992787176,
+        0.325317942577859
+      ],
+      "shifted": [
+        -0.22653743495111942,
+        -0.4861258838487714
+      ],
+      "memory": [
+        "an",
+        "in",
+        "item",
+        "rights",
+        "service"
+      ],
+      "unseen": [
+        "proposal"
+      ],
+      "soft": "a agent is an organization issued has an, an flight, an offer offer",
+      "licensed": "A proposal is made to transfer rights in an item or provide a service.",
+      "flipped": "A proposal is made to withhold rights in an item or deny a service."
+    },
+    {
+      "term": "ItemList",
+      "raw": [
+        -9.469338417053223,
+        -6.5097150802612305
+      ],
+      "centered": [
+        -0.8952987297721531,
+        0.8673668736996858
+      ],
+      "shifted": [
+        -2.163220509238865,
+        -1.5108407891314963
+      ],
+      "memory": [
+        "items",
+        "list"
+      ],
+      "unseen": [],
+      "soft": "a series in a known, of a specific, is, or,, or., or be.. or..",
+      "licensed": "A list consists of items.",
+      "flipped": "A list excludes items."
+    },
+    {
+      "term": "AgreeAction",
+      "raw": [
+        -5.982012748718262,
+        -5.697862148284912
+      ],
+      "centered": [
+        1.6536899649578596,
+        2.180433086726977
+      ],
+      "shifted": [
+        -0.9223551957503606,
+        -0.591627970985744
+      ],
+      "memory": [
+        "agent",
+        "opinion",
+        "or",
+        "proposition"
+      ],
+      "unseen": [],
+      "soft": "the act of expressing a difference by an inquires object. an an an disagrees object. a proposition.",
+      "licensed": "An agent expresses agreement with an opinion or proposition.",
+      "flipped": "An agent expresses disagreement with an opinion or proposition."
+    },
+    {
+      "term": "FoodEstablishmentReservation",
+      "raw": [
+        -7.863797664642334,
+        -8.608160972595215
+      ],
+      "centered": [
+        1.0048089027404778,
+        1.0616272221440854
+      ],
+      "shifted": [
+        1.1103761714437728,
+        1.6640760587609333
+      ],
+      "memory": [
+        "establishment",
+        "food"
+      ],
+      "unseen": [
+        "booking"
+      ],
+      "soft": "a sub-grouping is a travel. note or about or or for a about or. or e.,, with,.. html, hotel. by... a of menu or. such as.",
+      "licensed": "A booking is made to dine at a food establishment.",
+      "flipped": "A booking is made to work at a food establishment."
+    },
+    {
+      "term": "DigitalDocumentPermissionType",
+      "raw": [
+        -5.911614418029785,
+        -6.418260097503662
+      ],
+      "centered": [
+        2.988277476766836,
+        1.4510783319887905
+      ],
+      "shifted": [
+        -0.19958972930908142,
+        0.12316314033839983
+      ],
+      "memory": [
+        "digital",
+        "document",
+        "permission"
+      ],
+      "unseen": [],
+      "soft": "a software file provides or a for a a or. audio file.. part...",
+      "licensed": "A permission governs access to a digital document.",
+      "flipped": "A permission governs pricing of a digital document."
+    },
+    {
+      "term": "MiddleSchool",
+      "raw": [
+        -8.280746459960938,
+        -8.280746459960938
+      ],
+      "centered": [
+        1.8757346194723383,
+        1.8757346194723383
+      ],
+      "shifted": [
+        0.007089573404063967,
+        0.007089573404063967
+      ],
+      "memory": [
+        "school"
+      ],
+      "unseen": [
+        "children"
+      ],
+      "soft": "a tourist attraction boats mount as, a a water. office.",
+      "licensed": "A school serves children in the middle grades.",
+      "flipped": "A school serves children in the preschool grades."
+    },
+    {
+      "term": "QualitativeValue",
+      "raw": [
+        -6.704736709594727,
+        -8.308273315429688
+      ],
+      "centered": [
+        0.8414369458737577,
+        0.5795421807662301
+      ],
+      "shifted": [
+        -0.7438225331513781,
+        -1.2456093456434167
+      ],
+      "memory": [
+        "characteristic",
+        "product",
+        "value"
+      ],
+      "unseen": [
+        "predefined"
+      ],
+      "soft": "a set value characteristics things to ), and. and., a and \", different to and..",
+      "licensed": "A predefined value represents a product characteristic.",
+      "flipped": "A predefined value conceals a product characteristic."
+    },
+    {
+      "term": "Newspaper",
+      "raw": [
+        -7.730977535247803,
+        -6.223443031311035
+      ],
+      "centered": [
+        1.6714478161024018,
+        2.5074373742808462
+      ],
+      "shifted": [
+        -0.7439486669457471,
+        -0.7813935901807708
+      ],
+      "memory": [
+        "information",
+        "publication",
+        "region"
+      ],
+      "unseen": [],
+      "soft": "a article is any or news or a, a subject or chronological compose, intended through joint reporting joint any potentially through magazine. scholarly journal, or newspaper or,.,,.",
+      "licensed": "A publication reports information relevant to a region.",
+      "flipped": "A publication suppresses information relevant to a region."
+    },
+    {
+      "term": "IgnoreAction",
+      "raw": [
+        -3.870772361755371,
+        -4.5617804527282715
+      ],
+      "centered": [
+        3.773608497951342,
+        3.6064362525939946
+      ],
+      "shifted": [
+        2.4762127088463823,
+        1.898258768993876
+      ],
+      "memory": [
+        "agent",
+        "object"
+      ],
+      "unseen": [],
+      "soft": "the act of agent flags recipient like. object / marks /. with",
+      "licensed": "An agent deliberately disregards an object.",
+      "flipped": "An agent deliberately examines an object."
+    }
+  ],
+  "probes": {
+    "q15": [
+      {
+        "soft": "enumerates type values: roadwheels. g.",
+        "unordered": "A equals 8. B equals 1. A is larger than B.",
+        "scores": [
+          -11.850371360778809,
+          -11.835346221923828
+        ],
+        "ordered": "A equals 1. B equals 8. A is less than B.",
+        "reversed": "A equals 8. B equals 1. A is larger than B."
+      },
+      {
+        "soft": "a set of of steering of instances of specific and the.",
+        "unordered": "A equals 1. B equals 12. B is larger than A.",
+        "scores": [
+          -12.076130867004395,
+          -12.212725639343262
+        ],
+        "ordered": "A equals 1. B equals 12. A is less than B.",
+        "reversed": "A equals 12. B equals 1. A is larger than B."
+      },
+      {
+        "soft": "a type value: the. g. this the particular.",
+        "unordered": "A equals 24. B equals 1. A is larger than B.",
+        "scores": [
+          -12.570807456970215,
+          -11.637558937072754
+        ],
+        "ordered": "A equals 1. B equals 24. A is less than B.",
+        "reversed": "A equals 24. B equals 1. A is larger than B."
+      },
+      {
+        "soft": "a type value: roadwheels. g. this the enumerated.",
+        "unordered": "A equals 8. B equals 1. A is larger than B.",
+        "scores": [
+          -11.973772048950195,
+          -11.947946548461914
+        ],
+        "ordered": "A equals 8. B equals 1. A is larger than B.",
+        "reversed": "A equals 1. B equals 8. A is less than B."
+      },
+      {
+        "soft": "a set of of steering in instances. specific the for.",
+        "unordered": "A equals 1. B equals 12. B is larger than A.",
+        "scores": [
+          -12.336575508117676,
+          -12.513324737548828
+        ],
+        "ordered": "A equals 12. B equals 1. A is larger than B.",
+        "reversed": "A equals 1. B equals 12. A is less than B."
+      },
+      {
+        "soft": "a type value of the. g. this. costs.",
+        "unordered": "A equals 24. B equals 1. A is larger than B.",
+        "scores": [
+          -12.65886116027832,
+          -11.80971908569336
+        ],
+        "ordered": "A equals 24. B equals 1. A is larger than B.",
+        "reversed": "A equals 1. B equals 24. A is less than B."
+      },
+      {
+        "soft": "a set value of steering for instances. specific the the.",
+        "unordered": "A equals 1. B equals 1. A is the same as B.",
+        "scores": [
+          -10.8784761428833,
+          -10.8784761428833
+        ],
+        "ordered": "A equals 1. B equals 1. A is the same as B.",
+        "reversed": "A equals 1. B equals 1. A is the same as B."
+      }
+    ],
+    "q16": [
+      {
+        "soft": "enumerates type values: roadwheels. g.",
+        "unordered": "A equals 8. B equals 1. A is larger than B.",
+        "scores": [
+          -11.850957870483398,
+          -11.835588455200195
+        ],
+        "ordered": "A equals 1. B equals 8. A is less than B.",
+        "reversed": "A equals 8. B equals 1. A is larger than B."
+      },
+      {
+        "soft": "a set of of steering of instances of specific and the.",
+        "unordered": "A equals 1. B equals 12. B is larger than A.",
+        "scores": [
+          -12.075577735900879,
+          -12.21206283569336
+        ],
+        "ordered": "A equals 1. B equals 12. A is less than B.",
+        "reversed": "A equals 12. B equals 1. A is larger than B."
+      },
+      {
+        "soft": "a type value: the. g. this the particular.",
+        "unordered": "A equals 24. B equals 1. A is larger than B.",
+        "scores": [
+          -12.571578979492188,
+          -11.63662052154541
+        ],
+        "ordered": "A equals 1. B equals 24. A is less than B.",
+        "reversed": "A equals 24. B equals 1. A is larger than B."
+      },
+      {
+        "soft": "a type value: roadwheels. g. this the enumerated.",
+        "unordered": "A equals 8. B equals 1. A is larger than B.",
+        "scores": [
+          -11.973620414733887,
+          -11.948689460754395
+        ],
+        "ordered": "A equals 8. B equals 1. A is larger than B.",
+        "reversed": "A equals 1. B equals 8. A is less than B."
+      },
+      {
+        "soft": "a set of of steering in instances. specific the for.",
+        "unordered": "A equals 1. B equals 12. B is larger than A.",
+        "scores": [
+          -12.33492660522461,
+          -12.511841773986816
+        ],
+        "ordered": "A equals 12. B equals 1. A is larger than B.",
+        "reversed": "A equals 1. B equals 12. A is less than B."
+      },
+      {
+        "soft": "a type value of the. g. this. costs.",
+        "unordered": "A equals 24. B equals 1. A is larger than B.",
+        "scores": [
+          -12.65886116027832,
+          -11.80971908569336
+        ],
+        "ordered": "A equals 24. B equals 1. A is larger than B.",
+        "reversed": "A equals 1. B equals 24. A is less than B."
+      },
+      {
+        "soft": "a set value of steering for instances. specific the the.",
+        "unordered": "A equals 1. B equals 1. A is the same as B.",
+        "scores": [
+          -10.8784761428833,
+          -10.8784761428833
+        ],
+        "ordered": "A equals 1. B equals 1. A is the same as B.",
+        "reversed": "A equals 1. B equals 1. A is the same as B."
+      }
+    ]
+  },
+  "workbook": [
+    {
+      "sheet": "Set 1",
+      "row": 2,
+      "text": "A equals 1/32. B equals 1/4. A is less than B."
+    },
+    {
+      "sheet": "Set 1",
+      "row": 3,
+      "text": "A equals 1/16. B equals 1/2. A is less than B."
+    },
+    {
+      "sheet": "Set 1",
+      "row": 4,
+      "text": "A equals 1/8. B equals 1. A is less than B."
+    },
+    {
+      "sheet": "Set 1",
+      "row": 5,
+      "text": "A equals 1/4. B equals 2. A is less than B."
+    },
+    {
+      "sheet": "Set 1",
+      "row": 6,
+      "text": "A equals 1/2. B equals 4. A is less than B."
+    },
+    {
+      "sheet": "Set 1",
+      "row": 7,
+      "text": "A equals 1. B equals 8. A is less than B."
+    },
+    {
+      "sheet": "Set 1",
+      "row": 8,
+      "text": "A equals 3. B equals 24. A is less than B."
+    },
+    {
+      "sheet": "Set 1",
+      "row": 9,
+      "text": "A equals 6. B equals 48. A is less than B."
+    },
+    {
+      "sheet": "Set 1",
+      "row": 10,
+      "text": "A equals 13. B equals 104. A is less than B."
+    },
+    {
+      "sheet": "Set 1",
+      "row": 11,
+      "text": "A equals 48. B equals 384. A is less than B."
+    },
+    {
+      "sheet": "Set 2",
+      "row": 2,
+      "text": "A equals 1/96. B equals 1/4. A is less than B."
+    },
+    {
+      "sheet": "Set 2",
+      "row": 3,
+      "text": "A equals 1/48. B equals 1/2. A is less than B."
+    },
+    {
+      "sheet": "Set 2",
+      "row": 4,
+      "text": "A equals 1/24. B equals 1. A is less than B."
+    },
+    {
+      "sheet": "Set 2",
+      "row": 5,
+      "text": "A equals 1/12. B equals 2. A is less than B."
+    },
+    {
+      "sheet": "Set 2",
+      "row": 6,
+      "text": "A equals 1/6. B equals 4. A is less than B."
+    },
+    {
+      "sheet": "Set 2",
+      "row": 7,
+      "text": "A equals 1/3. B equals 8. A is less than B."
+    },
+    {
+      "sheet": "Set 2",
+      "row": 8,
+      "text": "A equals 2/3. B equals 16. A is less than B."
+    },
+    {
+      "sheet": "Set 2",
+      "row": 9,
+      "text": "A equals 1. B equals 24. A is less than B."
+    },
+    {
+      "sheet": "Set 2",
+      "row": 10,
+      "text": "A equals 2. B equals 48. A is less than B."
+    },
+    {
+      "sheet": "Set 2",
+      "row": 11,
+      "text": "A equals 4. B equals 96. A is less than B."
+    },
+    {
+      "sheet": "Set 2",
+      "row": 12,
+      "text": "A equals 8. B equals 192. A is less than B."
+    },
+    {
+      "sheet": "Set 2",
+      "row": 13,
+      "text": "A equals 16. B equals 384. A is less than B."
+    },
+    {
+      "sheet": "Set 3",
+      "row": 2,
+      "text": "A equals 1/48. B equals 1/4. A is less than B."
+    },
+    {
+      "sheet": "Set 3",
+      "row": 3,
+      "text": "A equals 1/24. B equals 1/2. A is less than B."
+    },
+    {
+      "sheet": "Set 3",
+      "row": 4,
+      "text": "A equals 1/12. B equals 1. A is less than B."
+    },
+    {
+      "sheet": "Set 3",
+      "row": 5,
+      "text": "A equals 1/6. B equals 2. A is less than B."
+    },
+    {
+      "sheet": "Set 3",
+      "row": 6,
+      "text": "A equals 1/2. B equals 6. A is less than B."
+    },
+    {
+      "sheet": "Set 3",
+      "row": 7,
+      "text": "A equals 1. B equals 12. A is less than B."
+    },
+    {
+      "sheet": "Set 3",
+      "row": 8,
+      "text": "A equals 2. B equals 24. A is less than B."
+    },
+    {
+      "sheet": "Set 3",
+      "row": 9,
+      "text": "A equals 16/3. B equals 64. A is less than B."
+    },
+    {
+      "sheet": "Set 3",
+      "row": 10,
+      "text": "A equals 16. B equals 192. A is less than B."
+    },
+    {
+      "sheet": "Set 3",
+      "row": 11,
+      "text": "A equals 32. B equals 384. A is less than B."
+    },
+    {
+      "sheet": "Set 4",
+      "row": 2,
+      "text": "A equals 8. B equals 1/4. A is larger than B."
+    },
+    {
+      "sheet": "Set 4",
+      "row": 3,
+      "text": "A equals 8. B equals 1/2. A is larger than B."
+    },
+    {
+      "sheet": "Set 4",
+      "row": 4,
+      "text": "A equals 8. B equals 1. A is larger than B."
+    },
+    {
+      "sheet": "Set 4",
+      "row": 5,
+      "text": "A equals 8. B equals 2. A is larger than B."
+    },
+    {
+      "sheet": "Set 4",
+      "row": 6,
+      "text": "A equals 8. B equals 4. A is larger than B."
+    },
+    {
+      "sheet": "Set 4",
+      "row": 7,
+      "text": "A equals 8. B equals 8. A is the same as B."
+    },
+    {
+      "sheet": "Set 4",
+      "row": 8,
+      "text": "A equals 8. B equals 24. A is less than B."
+    },
+    {
+      "sheet": "Set 4",
+      "row": 9,
+      "text": "A equals 8. B equals 48. A is less than B."
+    },
+    {
+      "sheet": "Set 4",
+      "row": 10,
+      "text": "A equals 8. B equals 104. A is less than B."
+    },
+    {
+      "sheet": "Set 4",
+      "row": 11,
+      "text": "A equals 8. B equals 384. A is less than B."
+    },
+    {
+      "sheet": "Set 5",
+      "row": 2,
+      "text": "A equals 24. B equals 1/4. A is larger than B."
+    },
+    {
+      "sheet": "Set 5",
+      "row": 3,
+      "text": "A equals 24. B equals 1/2. A is larger than B."
+    },
+    {
+      "sheet": "Set 5",
+      "row": 4,
+      "text": "A equals 24. B equals 1. A is larger than B."
+    },
+    {
+      "sheet": "Set 5",
+      "row": 5,
+      "text": "A equals 24. B equals 2. A is larger than B."
+    },
+    {
+      "sheet": "Set 5",
+      "row": 6,
+      "text": "A equals 24. B equals 4. A is larger than B."
+    },
+    {
+      "sheet": "Set 5",
+      "row": 7,
+      "text": "A equals 24. B equals 8. A is larger than B."
+    },
+    {
+      "sheet": "Set 5",
+      "row": 8,
+      "text": "A equals 24. B equals 16. A is larger than B."
+    },
+    {
+      "sheet": "Set 5",
+      "row": 9,
+      "text": "A equals 24. B equals 24. A is the same as B."
+    },
+    {
+      "sheet": "Set 5",
+      "row": 10,
+      "text": "A equals 24. B equals 48. A is less than B."
+    },
+    {
+      "sheet": "Set 5",
+      "row": 11,
+      "text": "A equals 24. B equals 96. A is less than B."
+    },
+    {
+      "sheet": "Set 5",
+      "row": 12,
+      "text": "A equals 24. B equals 192. A is less than B."
+    },
+    {
+      "sheet": "Set 5",
+      "row": 13,
+      "text": "A equals 24. B equals 384. A is less than B."
+    },
+    {
+      "sheet": "Set 6",
+      "row": 2,
+      "text": "A equals 12. B equals 1/4. A is larger than B."
+    },
+    {
+      "sheet": "Set 6",
+      "row": 3,
+      "text": "A equals 12. B equals 1/2. A is larger than B."
+    },
+    {
+      "sheet": "Set 6",
+      "row": 4,
+      "text": "A equals 12. B equals 1. A is larger than B."
+    },
+    {
+      "sheet": "Set 6",
+      "row": 5,
+      "text": "A equals 12. B equals 2. A is larger than B."
+    },
+    {
+      "sheet": "Set 6",
+      "row": 6,
+      "text": "A equals 12. B equals 6. A is larger than B."
+    },
+    {
+      "sheet": "Set 6",
+      "row": 7,
+      "text": "A equals 12. B equals 12. A is the same as B."
+    },
+    {
+      "sheet": "Set 6",
+      "row": 8,
+      "text": "A equals 12. B equals 24. A is less than B."
+    },
+    {
+      "sheet": "Set 6",
+      "row": 9,
+      "text": "A equals 12. B equals 64. A is less than B."
+    },
+    {
+      "sheet": "Set 6",
+      "row": 10,
+      "text": "A equals 12. B equals 192. A is less than B."
+    },
+    {
+      "sheet": "Set 6",
+      "row": 11,
+      "text": "A equals 12. B equals 384. A is less than B."
+    },
+    {
+      "sheet": "Set 7",
+      "row": 2,
+      "text": "A equals 1/32. B equals 1/8. A is less than B."
+    },
+    {
+      "sheet": "Set 7",
+      "row": 3,
+      "text": "A equals 1/16. B equals 1/4. A is less than B."
+    },
+    {
+      "sheet": "Set 7",
+      "row": 4,
+      "text": "A equals 1/8. B equals 1/2. A is less than B."
+    },
+    {
+      "sheet": "Set 7",
+      "row": 5,
+      "text": "A equals 1/4. B equals 1. A is less than B."
+    },
+    {
+      "sheet": "Set 7",
+      "row": 6,
+      "text": "A equals 1/2. B equals 2. A is less than B."
+    },
+    {
+      "sheet": "Set 7",
+      "row": 7,
+      "text": "A equals 1. B equals 4. A is less than B."
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "count": [
+    9,
+    7
+  ],
+  "stable": [],
+  "all": [
+    {
+      "2": [
+        "VacationRental",
+        "Organization",
+        "Organization",
+        "Intangible"
+      ],
+      "6": [
+        "Volcano",
+        "Place",
+        "Place",
+        "Intangible"
+      ],
+      "10": [
+        "CommunicateAction",
+        "Action",
+        "CreativeWork",
+        "Action"
+      ],
+      "26": [
+        "MonetaryAmountDistribution",
+        "Intangible",
+        "CreativeWork",
+        "Intangible"
+      ],
+      "47": [
+        "State",
+        "Place",
+        "Intangible",
+        "Place"
+      ],
+      "89": [
+        "WriteAction",
+        "Action",
+        "Action",
+        "CreativeWork"
+      ],
+      "125": [
+        "FireStation",
+        "Place",
+        "Organization",
+        "Intangible"
+      ],
+      "166": [
+        "Optician",
+        "Organization",
+        "Organization",
+        "Intangible"
+      ],
+      "200": [
+        "EducationalOccupationalCredential",
+        "CreativeWork",
+        "Intangible",
+        "CreativeWork"
+      ]
+    },
+    {
+      "18": [
+        "EmergencyService",
+        "Organization",
+        "Intangible",
+        "Organization"
+      ],
+      "24": [
+        "3DModel",
+        "CreativeWork",
+        "CreativeWork",
+        "Intangible"
+      ],
+      "33": [
+        "House",
+        "Place",
+        "Intangible",
+        "Place"
+      ],
+      "58": [
+        "CorrectionComment",
+        "CreativeWork",
+        "CreativeWork",
+        "Intangible"
+      ],
+      "63": [
+        "FAQPage",
+        "CreativeWork",
+        "CreativeWork",
+        "Intangible"
+      ],
+      "181": [
+        "CreativeWorkSeries",
+        "CreativeWork",
+        "Intangible",
+        "CreativeWork"
+      ],
+      "250": [
+        "Collection",
+        "CreativeWork",
+        "Intangible",
+        "CreativeWork"
+      ]
+    }
+  ],
+  "noiseless": {
+    "26": [
+      "MonetaryAmountDistribution",
+      "Intangible",
+      "CreativeWork",
+      "Intangible"
+    ],
+    "47": [
+      "State",
+      "Place",
+      "Organization",
+      "Place"
+    ],
+    "72": [
+      "GenderType",
+      "Intangible",
+      "CreativeWork",
+      "Intangible"
+    ],
+    "120": [
+      "AccountingService",
+      "Organization",
+      "Intangible",
+      "Organization"
+    ],
+    "146": [
+      "MiddleSchool",
+      "Place",
+      "Event",
+      "Intangible"
+    ],
+    "174": [
+      "MusicReleaseFormatType",
+      "Intangible",
+      "CreativeWork",
+      "Intangible"
+    ],
+    "178": [
+      "BroadcastService",
+      "Intangible",
+      "Intangible",
+      "Event"
+    ]
+  },
+  "large": [
+    {
+      "18": [
+        "EmergencyService",
+        "Organization",
+        "Intangible",
+        "Organization"
+      ],
+      "24": [
+        "3DModel",
+        "CreativeWork",
+        "CreativeWork",
+        "Intangible"
+      ],
+      "35": [
+        "ReserveAction",
+        "Action",
+        "Action",
+        "Intangible"
+      ],
+      "47": [
+        "State",
+        "Place",
+        "Intangible",
+        "Place"
+      ],
+      "127": [
+        "DanceGroup",
+        "Organization",
+        "Place",
+        "Intangible"
+      ],
+      "143": [
+        "ListItem",
+        "Intangible",
+        "Intangible",
+        "CreativeWork"
+      ],
+      "163": [
+        "MedicalScholarlyArticle",
+        "CreativeWork",
+        "CreativeWork",
+        "Intangible"
+      ],
+      "204": [
+        "MediaManipulationRatingEnumeration",
+        "Intangible",
+        "CreativeWork",
+        "Intangible"
+      ],
+      "214": [
+        "Comment",
+        "CreativeWork",
+        "CreativeWork",
+        "Intangible"
+      ]
+    },
+    {
+      "99": [
+        "EnvironmentalProductDeclaration",
+        "CreativeWork",
+        "CreativeWork",
+        "Intangible"
+      ],
+      "127": [
+        "DanceGroup",
+        "Organization",
+        "Place",
+        "Intangible"
+      ],
+      "135": [
+        "MusicRelease",
+        "CreativeWork",
+        "CreativeWork",
+        "Intangible"
+      ],
+      "153": [
+        "Report",
+        "CreativeWork",
+        "Organization",
+        "CreativeWork"
+      ],
+      "185": [
+        "BookFormatType",
+        "Intangible",
+        "CreativeWork",
+        "Intangible"
+      ]
+    }
+  ],
+  "repeat": [
+    [
+      "DanceGroup",
+      "Organization",
+      "Place",
+      "Intangible"
+    ]
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "manifest": {
+    "query": "0cb86d8e03da8833045f8ab1aa51e62b4c535020fb81dd106fb95bf7a544ca21",
+    "receipts": {
+      "38768110f3c54d5b": "40fda8aa1a622327c3cb69d9b4b42bb7e1f474ef23ae5515b08b50f5dc2b1bcb",
+      "80e70626d4eb296b": "27e78db4aa8c3f46113dea5abc20943d2f0fe94e90d699be603aecfa6f22c0fe",
+      "992b011ec41e4d07": "9ca2010584e03c8d8ff749e4cb29475f59ed87e7419cfd90c6681c947e485e57",
+      "9d78b5e1b5f4090a": "ba547749cfb85a12c5e19bdf5dcd90af218f7c5e4084421bb52f48bda9080eb8",
+      "b037946d37afb981": "99431885349799cb9f8954891cccec6b248c478ba6c5db7a2cd052d9ccc9fcd5",
+      "c61d55a3d45e4077": "234cf242884f197360325bd50ec00e700cafea17c7f1682e97e891067b86fa30",
+      "cd60c620d5b0d768": "21eda4643bb7575db4f42b67c6499eb59d824597d6ec8920a292edcc47a3b987",
+      "e4e88604b2a715b6": "b290eb72df1b4badb4d745815cc383ef890cabb8a9ded60efa0326632c74fe78"
+    },
+    "reports": 3
+  },
+  "query": "On Wednesday morning at North, Gemma showed exactly 3 badges to Uma.",
+  "records": {
+    "38768110f3c54d5b": {
+      "body": {
+        "serial": 1,
+        "text": "On Wednesday morning, Uma showed exactly 3 badges to Gemma."
+      },
+      "title": "Dispatch journal"
+    },
+    "80e70626d4eb296b": {
+      "body": {
+        "serial": 2,
+        "text": "Exactly 3 badges were shown to Gemma by Uma on Wednesday morning at North."
+      },
+      "title": "Dispatch journal"
+    },
+    "992b011ec41e4d07": {
+      "body": {
+        "serial": null,
+        "text": "Fewer than two displays of badges between Uma and Gemma were planned on Wednesday morning at North."
+      },
+      "title": "North desk circular"
+    },
+    "9d78b5e1b5f4090a": {
+      "body": {
+        "serial": 3,
+        "text": "On Wednesday morning at South, Gemma showed exactly 3 badges to Uma."
+      },
+      "title": "Shift report"
+    },
+    "b037946d37afb981": {
+      "body": {
+        "serial": null,
+        "text": "Exactly 3 wheels were shown to Uma by Gemma on Wednesday morning at South."
+      },
+      "title": "Shift report"
+    },
+    "c61d55a3d45e4077": {
+      "body": {
+        "serial": null,
+        "text": "Fewer than two displays of lamps between Uma and Gemma occurred on Wednesday morning at South."
+      },
+      "title": "Dispatch journal"
+    },
+    "cd60c620d5b0d768": {
+      "body": {
+        "serial": null,
+        "text": "On Wednesday morning at North, Gemma showed exactly 3 lamps to Uma."
+      },
+      "title": "Inventory memo"
+    },
+    "e4e88604b2a715b6": {
+      "body": {
+        "serial": null,
+        "text": "Fewer than two displays of badges between Uma and Gemma were planned on Wednesday morning at South."
+      },
+      "title": "Shift report"
+    }
+  }
+}

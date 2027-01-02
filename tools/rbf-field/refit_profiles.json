@@ -1,0 +1,101 @@
+{
+  "weights": {
+    "boundary": {
+      "avx512": "2a7e5fab45dd38d26c54b57f8483d1b37616732fa00cdabdf50f569cd30b77f1",
+      "avx2": "9a88d3e8d3269ee2e211532d78a4156b2369c15f229ab56155cf673bf9ed9ec0"
+    },
+    "modifier": {
+      "avx512": "7ff32363da79d4840221484f63b12e72f2dee351e320b8570f81564263100d93",
+      "avx2": "8afc5fd9c48b6ef8389ad9bd6e01bf4813cfcb05573c4a4c06331243c55a2ed5"
+    },
+    "left": {
+      "avx512": "575952a2cd95ed087e7775ae815a00b2c27af9376e71e119e16a41a0571bb1b8",
+      "avx2": "09e3c3d54709d2155e81d8e7b563110dd590fcd3da97126652e91f8d2f0292d3"
+    },
+    "both": {
+      "avx512": "6310a4525dcb26f3a5dedfd9d1627f27ac93f7ed061e7715e570bec99ab6ecd7",
+      "avx2": "9afb2f09c77590f1eb637af022faa8c94741e234cb29a96450697be3dce1c745"
+    },
+    "context1": {
+      "avx512": "4e7e90bcc594b3bf46f3d15f549d8743387f019c17ef9c3d9d2e66c7cf68ecbf",
+      "avx2": "7939fb544050415092c95cf72507bb6e53c75c81aa5283f3178261be61d0b0fb"
+    },
+    "context2": {
+      "avx512": "fa4d9d7b3b7b98c452c962e961af2eac5dfcf1bc12ded602e6346b4945beb42e",
+      "avx2": "443923c755d62c64eb436975ee384eb4624b5ba0c9ac3adf0c96e8a398683b84"
+    },
+    "reader": {
+      "avx512": "3bc9775f1c2deea64578fba005d955471bcb43b3093504db42e53283d7595006",
+      "avx2": "b84e5fb1f9c77ac5007c0e208b3690b20434275367622bbcde3321be3ce0f28f"
+    }
+  },
+  "records": {
+    "q61/audit.json": {
+      "archive": "db1e9622006f343a6a6eec0f610ed76d811e0ea3844f368d58b9fe30835dc64b",
+      "weights": [
+        "boundary"
+      ]
+    },
+    "q61/challenge-results.json": {
+      "archive": "d86fde70277d86b7ba648fce10c0e7f751d2fded532d9b09c786f457f0930370",
+      "weights": [
+        "boundary"
+      ]
+    },
+    "q61/scope-fit.json": {
+      "archive": "24428a6954a84f7b1fcecd6f6514f2fb57997d50772201357a10bb23cd37fd55",
+      "weights": [
+        "boundary",
+        "left",
+        "both"
+      ]
+    },
+    "q61/scope.json": {
+      "archive": "b52496cccd58351c30607f77155c8270436775adf98ae0ce9912918fcb417a74",
+      "weights": [
+        "boundary",
+        "left",
+        "both"
+      ]
+    },
+    "q61/modifier/audit.json": {
+      "archive": "1d05590f2a37a94d6c74a9fcfabb80ffea824039df3a4ffb46489a459d904968",
+      "weights": [
+        "modifier"
+      ]
+    },
+    "q62/audit.json": {
+      "archive": "b4b404c3dad5622fdd160760b8a0e642440fb55d945cee0ec89782bfb2e2c2a7",
+      "weights": [
+        "context1",
+        "context2"
+      ]
+    },
+    "q64/design.json": {
+      "archive": "ee971b27e16b8a3d8371ae00810a11d38a812485ad90caee8c3ca6d1a7d870ca",
+      "weights": [
+        "modifier",
+        "context1",
+        "context2"
+      ]
+    },
+    "q65/design.json": {
+      "archive": "64329b1f2fb2e90acb36cbd60f120257e8ddbd5b1d3697b0715e24345efb2f54",
+      "weights": [
+        "reader"
+      ]
+    },
+    "q65/guarded-design.json": {
+      "archive": "01997a145f505e9449e239c19c4aa0ef40b34d55b7d2000ff280ebf16695239c",
+      "weights": [
+        "reader"
+      ]
+    },
+    "q65b/design.json": {
+      "archive": "946772c70d7f6aee526f3cfb20cb41ecb5127c923fe91c6bcfdbf47a3861d366",
+      "weights": [
+        "reader"
+      ]
+    }
+  }
+}

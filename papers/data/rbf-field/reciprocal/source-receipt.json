@@ -1,0 +1,27 @@
+{
+  "model": "@cf/baai/bge-m3",
+  "texts": [
+    "A equals 1. B equals 8.",
+    "A equals 1. B equals 12.",
+    "A equals 1. B equals 24.",
+    "A equals 8. B equals 1.",
+    "A equals 12. B equals 1.",
+    "A equals 24. B equals 1.",
+    "A equals 1. B equals 1.",
+    "The measured amounts for A and B are 1 and 8, respectively.",
+    "The measured amounts for A and B are 1 and 12, respectively.",
+    "The measured amounts for A and B are 1 and 24, respectively.",
+    "The measured amounts for A and B are 8 and 1, respectively.",
+    "The measured amounts for A and B are 12 and 1, respectively.",
+    "The measured amounts for A and B are 24 and 1, respectively.",
+    "The measured amounts for A and B are 1 and 1, respectively."
+  ],
+  "shape": [
+    14,
+    1024
+  ],
+  "pooling": "cls",
+  "sha256": "2888a56e831183a0657295bd0a844aab93df58620faf88c01c527f1f47f882c2",
+  "encoding": "row-major little-endian float32",
+  "service": "Cloudflare Workers AI"
+}

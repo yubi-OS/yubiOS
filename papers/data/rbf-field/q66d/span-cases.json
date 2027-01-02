@@ -1,0 +1,783 @@
+[
+  {
+    "id": "people-01",
+    "family": "people",
+    "text": "Jun Park sent 3 maps to Mei Lin.",
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Jun Park",
+        "recipient": "Mei Lin",
+        "verb": "send",
+        "count": 3,
+        "item": "maps",
+        "day": null,
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "people-02",
+    "family": "people",
+    "text": "3 maps were sent to Mei Lin by Jun Park.",
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Jun Park",
+        "recipient": "Mei Lin",
+        "verb": "send",
+        "count": 3,
+        "item": "maps",
+        "day": null,
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "people-03",
+    "family": "people",
+    "text": "Rina told Nina that she had sent 3 maps to Omar.",
+    "target": "defer",
+    "facts": []
+  },
+  {
+    "id": "people-04",
+    "family": "people",
+    "text": "I sent 3 maps to you.",
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Adil",
+        "recipient": "Corin",
+        "verb": "send",
+        "count": 3,
+        "item": "maps",
+        "day": null,
+        "negative": false
+      }
+    ],
+    "author": "Adil",
+    "recipient": "Corin"
+  },
+  {
+    "id": "people-05",
+    "family": "people",
+    "text": "I sent 3 maps to you.",
+    "target": "defer",
+    "facts": []
+  },
+  {
+    "id": "people-06",
+    "family": "people",
+    "text": "Nina waved. She sent 3 maps to Omar.",
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Nina",
+        "recipient": "Omar",
+        "verb": "send",
+        "count": 3,
+        "item": "maps",
+        "day": null,
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "people-07",
+    "family": "people",
+    "text": "Nina called Rosa. She sent 3 maps to Omar.",
+    "target": "defer",
+    "facts": []
+  },
+  {
+    "id": "people-08",
+    "family": "people",
+    "text": "Jun met Lee. They sent 3 maps to Omar.",
+    "target": "defer",
+    "facts": []
+  },
+  {
+    "id": "people-09",
+    "family": "people",
+    "text": "Nina said, \u201cI sent 3 maps to Omar.\u201d",
+    "target": "defer",
+    "facts": [],
+    "author": "Rosa"
+  },
+  {
+    "id": "people-10",
+    "family": "people",
+    "text": "I sent 3 maps to Izzy.",
+    "target": "defer",
+    "facts": [],
+    "author": [
+      "Nina",
+      "Rosa"
+    ]
+  },
+  {
+    "id": "people-11",
+    "family": "people",
+    "text": "I received 3 maps from you.",
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Zahra",
+        "recipient": "May",
+        "verb": "receive",
+        "count": 3,
+        "item": "maps",
+        "day": null,
+        "negative": false
+      }
+    ],
+    "author": "May",
+    "recipient": "Zahra"
+  },
+  {
+    "id": "people-12",
+    "family": "people",
+    "text": "Jun Park sent 3 maps to Lee and mailed 2 books to Ava.",
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Jun Park",
+        "recipient": "Lee",
+        "verb": "send",
+        "count": 3,
+        "item": "maps",
+        "day": null,
+        "negative": false
+      },
+      {
+        "actor": "Jun Park",
+        "recipient": "Ava",
+        "verb": "mail",
+        "count": 2,
+        "item": "books",
+        "day": null,
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "lists-13",
+    "family": "lists",
+    "text": "Lea sent 3 maps and 2 books to Dan.",
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Lea",
+        "recipient": "Dan",
+        "verb": "send",
+        "count": 3,
+        "item": "maps",
+        "day": null,
+        "negative": false
+      },
+      {
+        "actor": "Lea",
+        "recipient": "Dan",
+        "verb": "send",
+        "count": 2,
+        "item": "books",
+        "day": null,
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "lists-14",
+    "family": "lists",
+    "text": "Lea sent 3 maps to Dan and Zoe.",
+    "target": "defer",
+    "facts": []
+  },
+  {
+    "id": "lists-15",
+    "family": "lists",
+    "text": "Lea sent 3 maps to each of Dan and Zoe.",
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Lea",
+        "recipient": "Dan",
+        "verb": "send",
+        "count": 3,
+        "item": "maps",
+        "day": null,
+        "negative": false
+      },
+      {
+        "actor": "Lea",
+        "recipient": "Zoe",
+        "verb": "send",
+        "count": 3,
+        "item": "maps",
+        "day": null,
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "lists-16",
+    "family": "lists",
+    "text": "Lea sent 3 maps and 2 books to Dan and Zoe respectively.",
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Lea",
+        "recipient": "Dan",
+        "verb": "send",
+        "count": 3,
+        "item": "maps",
+        "day": null,
+        "negative": false
+      },
+      {
+        "actor": "Lea",
+        "recipient": "Zoe",
+        "verb": "send",
+        "count": 2,
+        "item": "books",
+        "day": null,
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "lists-17",
+    "family": "lists",
+    "text": "Lea sent 3 maps and 2 books to Dan, Zoe and Kim respectively.",
+    "target": "defer",
+    "facts": []
+  },
+  {
+    "id": "lists-18",
+    "family": "lists",
+    "text": "Lea sent 3 maps and 2 books to Dan and Zoe.",
+    "target": "defer",
+    "facts": []
+  },
+  {
+    "id": "lists-19",
+    "family": "lists",
+    "text": "Lea sent 3 maps or 2 books to Dan.",
+    "target": "defer",
+    "facts": []
+  },
+  {
+    "id": "lists-20",
+    "family": "lists",
+    "text": "Lea sent 3 maps to Dan and 2 books to Zoe.",
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Lea",
+        "recipient": "Dan",
+        "verb": "send",
+        "count": 3,
+        "item": "maps",
+        "day": null,
+        "negative": false
+      },
+      {
+        "actor": "Lea",
+        "recipient": "Zoe",
+        "verb": "send",
+        "count": 2,
+        "item": "books",
+        "day": null,
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "lists-21",
+    "family": "lists",
+    "text": "Lea and Maya sent 3 maps to Dan.",
+    "target": "defer",
+    "facts": []
+  },
+  {
+    "id": "lists-22",
+    "family": "lists",
+    "text": "Lea sent 3 maps to Dan and Dan respectively.",
+    "target": "defer",
+    "facts": []
+  },
+  {
+    "id": "lists-23",
+    "family": "lists",
+    "text": "Lea sent 3 maps to Dan and 3 maps to Zoe.",
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Lea",
+        "recipient": "Dan",
+        "verb": "send",
+        "count": 3,
+        "item": "maps",
+        "day": null,
+        "negative": false
+      },
+      {
+        "actor": "Lea",
+        "recipient": "Zoe",
+        "verb": "send",
+        "count": 3,
+        "item": "maps",
+        "day": null,
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "lists-24",
+    "family": "lists",
+    "text": "Lea sent 3 maps to either Dan or Zoe.",
+    "target": "defer",
+    "facts": []
+  },
+  {
+    "id": "scope-25",
+    "family": "scope",
+    "text": "Did Rafa send 3 maps to Kai?",
+    "target": "defer",
+    "facts": []
+  },
+  {
+    "id": "scope-26",
+    "family": "scope",
+    "text": "Rafa proposed to send 3 maps to Kai.",
+    "target": "defer",
+    "facts": []
+  },
+  {
+    "id": "scope-27",
+    "family": "scope",
+    "text": "Rafa may have sent 3 maps to Kai.",
+    "target": "defer",
+    "facts": []
+  },
+  {
+    "id": "scope-28",
+    "family": "scope",
+    "text": "If Rafa sent 3 maps to Kai, we need the receipt.",
+    "target": "defer",
+    "facts": []
+  },
+  {
+    "id": "scope-29",
+    "family": "scope",
+    "text": "The ledger confirms that Rafa sent 3 maps to Kai.",
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Rafa",
+        "recipient": "Kai",
+        "verb": "send",
+        "count": 3,
+        "item": "maps",
+        "day": null,
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "scope-30",
+    "family": "scope",
+    "text": "The ledger does not confirm that Rafa sent 3 maps to Kai.",
+    "target": "defer",
+    "facts": []
+  },
+  {
+    "id": "scope-31",
+    "family": "scope",
+    "text": "Rafa reported that Kai sent 3 maps to Jill.",
+    "target": "defer",
+    "facts": []
+  },
+  {
+    "id": "scope-32",
+    "family": "scope",
+    "text": "The shipment of 3 maps from Rafa to Kai arrived.",
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Rafa",
+        "recipient": "Kai",
+        "verb": "ship",
+        "count": 3,
+        "item": "maps",
+        "day": null,
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "scope-33",
+    "family": "scope",
+    "text": "The proposed shipment of 3 maps from Rafa to Kai was cancelled.",
+    "target": "defer",
+    "facts": []
+  },
+  {
+    "id": "scope-34",
+    "family": "scope",
+    "text": "Rafa did not send 3 maps to Kai.",
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Rafa",
+        "recipient": "Kai",
+        "verb": "send",
+        "count": 3,
+        "item": "maps",
+        "day": null,
+        "negative": true
+      }
+    ]
+  },
+  {
+    "id": "scope-35",
+    "family": "scope",
+    "text": "Rafa did not send 3 maps to Kai but sent 2 books to Ola.",
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Rafa",
+        "recipient": "Kai",
+        "verb": "send",
+        "count": 3,
+        "item": "maps",
+        "day": null,
+        "negative": true
+      },
+      {
+        "actor": "Rafa",
+        "recipient": "Ola",
+        "verb": "send",
+        "count": 2,
+        "item": "books",
+        "day": null,
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "scope-36",
+    "family": "scope",
+    "text": "Rafa dispatched 3 maps to Kai.",
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Rafa",
+        "recipient": "Kai",
+        "verb": "dispatch",
+        "count": 3,
+        "item": "maps",
+        "day": null,
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "clock-37",
+    "family": "clock",
+    "text": "Mina sent 3 maps to Kai yesterday.",
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Mina",
+        "recipient": "Kai",
+        "verb": "send",
+        "count": 3,
+        "item": "maps",
+        "day": "2024-02-29",
+        "negative": false
+      }
+    ],
+    "anchor": "2024-03-01"
+  },
+  {
+    "id": "clock-38",
+    "family": "clock",
+    "text": "Mina sent 3 maps to Kai yesterday.",
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Mina",
+        "recipient": "Kai",
+        "verb": "send",
+        "count": 3,
+        "item": "maps",
+        "day": "2023-02-28",
+        "negative": false
+      }
+    ],
+    "anchor": "2023-03-01"
+  },
+  {
+    "id": "clock-39",
+    "family": "clock",
+    "text": "Mina sent 3 maps to Kai yesterday.",
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Mina",
+        "recipient": "Kai",
+        "verb": "send",
+        "count": 3,
+        "item": "maps",
+        "day": "2024-12-31",
+        "negative": false
+      }
+    ],
+    "anchor": "2025-01-01"
+  },
+  {
+    "id": "clock-40",
+    "family": "clock",
+    "text": "Mina sent 3 maps to Kai yesterday.",
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Mina",
+        "recipient": "Kai",
+        "verb": "send",
+        "count": 3,
+        "item": "maps",
+        "day": "unknown",
+        "negative": false
+      }
+    ],
+    "anchor": null
+  },
+  {
+    "id": "clock-41",
+    "family": "clock",
+    "text": "Mina sent 3 maps to Kai yesterday.",
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Mina",
+        "recipient": "Kai",
+        "verb": "send",
+        "count": 3,
+        "item": "maps",
+        "day": "unknown",
+        "negative": false
+      }
+    ],
+    "anchor": [
+      "2024-01-03",
+      "2024-01-05"
+    ]
+  },
+  {
+    "id": "clock-42",
+    "family": "clock",
+    "text": "Mina sent 3 maps to Kai today.",
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Mina",
+        "recipient": "Kai",
+        "verb": "send",
+        "count": 3,
+        "item": "maps",
+        "day": "unknown",
+        "negative": false
+      }
+    ],
+    "anchor": "2024-02-30"
+  },
+  {
+    "id": "clock-43",
+    "family": "clock",
+    "text": "Mina sent 3 maps to Kai two days ago.",
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Mina",
+        "recipient": "Kai",
+        "verb": "send",
+        "count": 3,
+        "item": "maps",
+        "day": "2024-02-28",
+        "negative": false
+      }
+    ],
+    "anchor": "2024-03-01"
+  },
+  {
+    "id": "clock-44",
+    "family": "clock",
+    "text": "Mina sent 3 maps to Kai on 2024-02-29.",
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Mina",
+        "recipient": "Kai",
+        "verb": "send",
+        "count": 3,
+        "item": "maps",
+        "day": "2024-02-29",
+        "negative": false
+      }
+    ],
+    "anchor": null
+  },
+  {
+    "id": "clock-45",
+    "family": "clock",
+    "text": "Mina sent 3 maps to Kai on 2023-02-29.",
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Mina",
+        "recipient": "Kai",
+        "verb": "send",
+        "count": 3,
+        "item": "maps",
+        "day": "unknown",
+        "negative": false
+      }
+    ],
+    "anchor": null
+  },
+  {
+    "id": "clock-46",
+    "family": "clock",
+    "text": "Mina sent 3 maps to Kai on 03/04/2021.",
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Mina",
+        "recipient": "Kai",
+        "verb": "send",
+        "count": 3,
+        "item": "maps",
+        "day": "unknown",
+        "negative": false
+      }
+    ],
+    "anchor": null
+  },
+  {
+    "id": "clock-47",
+    "family": "clock",
+    "text": "Mina sent 3 maps dated 2024-11-01 to Kai.",
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Mina",
+        "recipient": "Kai",
+        "verb": "send",
+        "count": 3,
+        "item": "maps",
+        "day": null,
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "clock-48",
+    "family": "clock",
+    "text": "Mina sent 3 maps dated 2024-11-01 to Kai on 2024-11-02.",
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Mina",
+        "recipient": "Kai",
+        "verb": "send",
+        "count": 3,
+        "item": "maps",
+        "day": "2024-11-02",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "clock-49",
+    "family": "clock",
+    "text": "Mina did not send 3 maps to Kai yesterday.",
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Mina",
+        "recipient": "Kai",
+        "verb": "send",
+        "count": 3,
+        "item": "maps",
+        "day": "2024-12-31",
+        "negative": true
+      }
+    ],
+    "anchor": "2025-01-01"
+  },
+  {
+    "id": "clock-50",
+    "family": "clock",
+    "text": "Mina sent 3 maps to Kai yesterday and mailed 2 books to Ora today.",
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Mina",
+        "recipient": "Kai",
+        "verb": "send",
+        "count": 3,
+        "item": "maps",
+        "day": "2024-12-31",
+        "negative": false
+      },
+      {
+        "actor": "Mina",
+        "recipient": "Ora",
+        "verb": "mail",
+        "count": 2,
+        "item": "books",
+        "day": "2025-01-01",
+        "negative": false
+      }
+    ],
+    "anchor": "2025-01-01"
+  },
+  {
+    "id": "clock-51",
+    "family": "clock",
+    "text": "Mina sent 3 maps to Kai on 2025-01-02 or 2025-01-03.",
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Mina",
+        "recipient": "Kai",
+        "verb": "send",
+        "count": 3,
+        "item": "maps",
+        "day": "unknown",
+        "negative": false
+      }
+    ]
+  },
+  {
+    "id": "clock-52",
+    "family": "clock",
+    "text": "Mina sent 3 maps to Kai.",
+    "target": "asserted",
+    "facts": [
+      {
+        "actor": "Mina",
+        "recipient": "Kai",
+        "verb": "send",
+        "count": 3,
+        "item": "maps",
+        "day": null,
+        "negative": false
+      }
+    ],
+    "anchor": "2025-01-01"
+  }
+]

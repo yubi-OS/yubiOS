@@ -26,16 +26,9 @@ case "${1:?missing study name}" in
     python3 .github/gapd_tab2.py "$RUNNER_TEMP/bud_*.json"
     ;;
   real-corpus)
-    # selection-null control (10 draws as target)
-    for i in 0 1 2 3 4 5 6 7 8 9; do
-      echo "--- control draw $i ---"
-      python3 papers/scripts/gapD_real_corpus_lens.py --seed 20260822 --control-index "$i" --out "$RUNNER_TEMP/ctrl_$i.json"
-      python3 -c "import json, sys; d=json.load(open(sys.argv[1])); r=d['results']; print('CTRL %d identity_J=%.3f best_J=%.3f delta=%.3f share=%.4f rej=%d' % ($i, r['identity_J'], r['best_J'], r['delta_J_sd'], r['best_info'].get('real_share', -1), r['guard_rejections']))" "$RUNNER_TEMP/ctrl_$i.json"
-    done
-    # real-corpus lens run
-    python3 papers/scripts/gapD_real_corpus_lens.py --seed 20260822 --out "$RUNNER_TEMP/real_lens.json"
-    echo '=== REAL CORPUS LENS JSON ==='
-    cat "$RUNNER_TEMP/real_lens.json"
+    # Require the real gain to clear the full matched selection-null panel.
+    python3 tests/unit/test_gapd_selection.py
+    python3 papers/scripts/gapD_selection_gate.py
     ;;
   gapd)
     # 15-seed sweep

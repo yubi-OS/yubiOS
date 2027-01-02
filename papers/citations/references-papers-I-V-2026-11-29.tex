@@ -1,0 +1,179 @@
+% Combined, verified references for yubiOS Papers I--V, with plain-language synopses.
+% Build (natbib + plainnat, one bibliography per paper via bibunits):
+%   pdflatex references-papers-I-V-2026-11-29
+%   for f in bu*.aux; do bibtex "${f%.aux}"; done
+%   pdflatex references-papers-I-V-2026-11-29; pdflatex references-papers-I-V-2026-11-29
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype,amsmath,amssymb,mathtools,booktabs,array,longtable}
+\usepackage{xcolor,hyperref}
+\usepackage[round,authoryear]{natbib}
+\usepackage{bibunits}
+\hypersetup{pdftitle={yubiOS Papers I--V: Combined, Verified References},colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black,citecolor=blue!60!black}
+\defaultbibliographystyle{plainnat}
+\renewcommand{\bibsection}{\subsection*{\refname}}
+\emergencystretch=2em
+\title{The yubiOS Papers I--V: Combined, Verified References\\
+{\large Plain-Language Synopses, Relevance to the Platform, and One Bibliography per Paper}}
+\author{Compiled for the yubiOS research program}
+\date{November 29, 2026 \qquad Companion to Papers I--V}
+\begin{document}
+\maketitle
+\begin{abstract}
+This document gathers every reference cited by the five yubiOS research papers into a single bibliography file, \texttt{references-papers-I-V-2026-11-29.bib}. The five reference lists contain 88 citations of 73 distinct works: 66 external publications and 7 internal yubiOS documents. Every external entry was checked against an authoritative record. DOIs were checked against Crossref, arXiv identifiers against the arXiv API, and conference papers against OpenAlex; books, web pages and the OpenReview submission were checked against publisher, library, MathSciNet or site records. Five entries needed substantive correction: three author attributions in Paper~III and two titles in Paper~I. Two more carry minor title differences. For each paper we give a short plain-language synopsis, a note on why it matters for the platform, notes on its references, and that paper's own bibliography.
+\end{abstract}
+
+\section{How to read this document}
+The yubiOS program builds a model-harness platform (the steady-orbit service, running on Cloudflare Workers) and uses formal Lean proofs, checked on every pull request, as its backbone. The five papers below are the program's research record, in order. Paper~I designs the skill-improvement loop, Paper~II learns to compare every measurement against a fair random baseline, Paper~III unifies the two and starts the machine-checked proofs, Paper~IV measures how much detail the deployed map can honestly resolve, and Paper~V tests whether that resolution actually helps recognition.
+
+Each paper section has four parts: \emph{In plain words}, \emph{Why it matters for our work}, \emph{Notes on its references}, and its bibliography (sorted alphabetically). A work cited by several papers appears in each of their lists but only once in the \texttt{.bib} file; its \texttt{keywords} field names the citing papers. Section~\ref{sec:shared} lists the shared works, and Appendix~\ref{app:verify} describes the checks and every correction. The papers themselves, pinned to repository snapshot \texttt{d77cc6b8}, are listed next.
+\begin{bibunit}[plainnat]
+\nocite{tchatalbachian2026learned,tchatalbachian2026isthisx,tchatalbachian2026curved,tchatalbachian2026focal,tchatalbachian2026conserved,yubios2026readme,tchatalbachian2026cgl}
+\renewcommand{\refname}{The yubiOS documents (pinned to main d77cc6b8)}
+\putbib[references-papers-I-V-2026-11-29]
+\end{bibunit}
+\begin{center}\small
+\begin{tabular}{@{}lllr@{}}\toprule
+Paper & Short title & Date & References\\\midrule
+I & Learned Latent Curves & 6 Aug 2026 & 11\\
+II & Is This $X$? & 12 Aug 2026 & 10\\
+III & The Curved-Corpus Program, Unified & 13/22 Aug 2026 & 22\\
+IV & The Dimensional Focal Point & 10 Nov 2026 & 24\\
+V & Conserved Occupancy & 25 Nov 2026 & 21\\\midrule
+ & Total citations / distinct works & & 88 / 73\\\bottomrule
+\end{tabular}\end{center}
+\section{Paper I: Learned Latent Curves}
+\noindent\textit{6 August 2026.\\ Source: \texttt{papers/learned-latent-curves-2026-08-06.tex}.}
+
+\subsection*{In plain words}
+Picture the platform's library of \emph{skills}: small, reusable recipes that the harness agent can call. Paper~I lines the skills up along a single ordering and then lets that line bend into a smooth, wiggly curve in many dimensions, built from waves whose frequencies are learned from the data (much like the sliders on a music equaliser). Wherever the curve passes through only a few skills, the library has a gap. That turns the curve into a to-do list: it tells you where improvement work is most needed.
+
+The paper then wraps the curve onto a globe and adds an adjustable lens (a M\"obius map) that can stretch or squeeze regions of the globe. Finally it identifies the smallest unit of work, the \emph{single-action atom}. One skill is one point on the globe, and fixing one missing ingredient is one step. If each step only moves straight toward ``complete'', no step can ever make a skill worse, and the gains of many steps simply add up. The paper checks this on skill libraries of 49, 70 and 79 items and in 474 dispatched atom steps, none of which went backwards.
+
+\subsection*{Why it matters for our work}
+This is the design of the self-improvement loop that audits and prioritises the harness's skill library. The ``a step never makes things worse, and steps add up'' rule is the first of the program's guarantees that later became machine-checked Lean theorems (Paper~III). The globe-plus-lens coordinate system it introduces is the one the point map and Papers III--V keep using.
+
+\subsection*{Notes on its references}
+Paper~I lists 11 references but never cites them in its text, so the reader cannot tell which claim each one supports. Two entries needed correction. The NeRF paper is titled ``\ldots{} as Neural \emph{Radiance} Fields \ldots'' (Paper~I says ``Neural Fields''). The ``Anonymous (ICLR 2022 under review)'' submission has since been de-anonymised as Esteves, Lu, Suhail, Chen and Makadia, and its full title ends ``\ldots{} Learning \emph{of Functions} on Manifolds''.
+
+\begin{bibunit}[plainnat]
+\nocite{durastanti2026spectral,esteves2022generalized,rahimi2007random,tancik2020fourier,sitzmann2020implicit,mildenhall2020nerf,cohen2018spherical,nickel2017poincare,ahlfors1979complex,docarmo1976differential,smith2026learning}
+\renewcommand{\refname}{References cited by Paper I (11)}
+\putbib[references-papers-I-V-2026-11-29]
+\end{bibunit}
+\section{Paper II: Is This X?}
+\noindent\textit{12 August 2026.\\ Source: \texttt{papers/is-this-x-2026-08-12-Final.tex}.}
+
+\subsection*{In plain words}
+Earlier measurement cycles kept asking ``is our data like $X$?'', for $X$ a phase transition, a gravitational-wave signal and so on, and the answer kept coming back as ``partly''. Paper~II says: before getting excited, compare against a \emph{fair fake}. That means a shuffled copy of the same table that keeps every row total and every column total (the ``curveball'' null). Many striking numbers turn out to come from the totals and not from any real structure.
+
+Doing this changed the story. A celebrated ``phase transition'' was really an artefact of how many columns were used. One pass/fail gate turned out to be true by definition. About 98\% of the headline statistic is fixed by the totals alone, and the part that survives is small but real ($z=+12.3$). A second view of the data as a network (a Hodge decomposition) shows the corpus avoids cycles, so the ``vortex'' interpretation is ruled out. The positive product is a calibrated test bench: a generator that plants signals of known strength, so you know how strong a signal must be before the method can see it. The same map, run on a real catalogue of 269 gravitational-wave events, gives an honest null result for one of the shapes it looks for.
+
+\subsection*{Why it matters for our work}
+The ``always compare with a matched null'' rule is how the numbers on the platform's point map, and in Papers~IV and~V, are judged. The fixed-margin samplers come from here. So does the habit of only ever \emph{excluding} explanations rather than claiming one, which keeps the harness from over-claiming what its measurements show.
+
+\subsection*{Notes on its references}
+All ten references check out. The only issue is cosmetic: the curveball paper by Strona et al.\ is cited with ``(the curveball algorithm)'' appended to its title, and that phrase is not part of the published title. The internal reference \texttt{complex-ginzburg-landau-skill-emergence} exists in the repository as \texttt{refs/complex-ginzburg-landau-skill-emergence.md}.
+
+\begin{bibunit}[plainnat]
+\nocite{tchatalbachian2026learned,tchatalbachian2026cgl,carstens2015proof,dlmf14_30,hohenberg2015introduction,jiang2011statistical,marchenko1967distribution,saff1997distributing,strona2014fast,vogel1979better}
+\renewcommand{\refname}{References cited by Paper II (10)}
+\putbib[references-papers-I-V-2026-11-29]
+\end{bibunit}
+\section{Paper III: The Curved-Corpus Program, Unified}
+\noindent\textit{13 August 2026 (v1); revised 22 August 2026 (v2).\\ Source: \texttt{papers/curved-corpus-unified-2026-08-13.tex and -2026-08-22-v2.tex}.}
+
+\subsection*{In plain words}
+Paper~III merges Papers I and II into one account and adds a way of thinking borrowed from optics. The adjustable globe map from Paper~I behaves exactly like a lens. The matched null from Paper~II plays the role of empty space, against which you measure how much the data ``bends'' things. The suspicious perfect scores that Paper~II exposed are like caustics, the over-bright spots where a lens focuses too hard and information is lost.
+
+It also adds heat: let points diffuse on the globe and the smooth patterns fade at predictable rates. Simulation confirmed this, but the real data did not follow it. The corpus has only 176 distinct rows out of 512, so it behaves like a handful of heavy atoms, and the paper turns that mismatch into an ``atomicity'' diagnostic. Most importantly for engineering, the statements that are true by definition (such as ``steps never go backwards'' and ``the gate is equivalent to a rank bound'') were written as theorems in the Lean~4 proof assistant and checked by machine. The line between what is proved and what is measured is therefore enforced by software. The v2 addenda power the lens, express effects in decibels relative to the null, and give a ``phonon'' reading of the statistics.
+
+\subsection*{Why it matters for our work}
+This is where the Lean CI gates that now guard every pull request began. Its lens, null and diffusion vocabulary is the language Papers~IV and~V build on, and the heat picture underlies the temperatures used by the compass and Gibbs instruments.
+
+\subsection*{Notes on its references}
+Three attributions are wrong in both v1 and v2. (1) ``Kalaba \& Ueno 1974, JOSA 64(3):317'': the paper at that location is by J.~J.~Brandstatter (\ldots{} \emph{for anisotropic media}). The same title without that phrase is R.~Kalaba alone, JOSA 51(10):1150 (1961). No Kalaba \& Ueno paper exists, so the author should decide which of the two was intended. (2) ``Tyc 1997, JOSA A 14(10):2850'' is by W.~Shen, J.~Zhang, S.~Wang and S.~Zhu, and its title includes ``\ldots{} and space geometry \ldots''. (3) ``A user's guide to optimal transport'' is by Ambrosio and Gigli (without Savar\'e), Lecture Notes in Mathematics 2062 (2013). Efron (1975) is cited without its subtitle. The remaining 17 references check out.
+
+\begin{bibunit}[plainnat]
+\nocite{tchatalbachian2026learned,tchatalbachian2026isthisx,jiang2011statistical,marchenko1967distribution,strona2014fast,vogel1979better,leonhardt2006optical,schmiele2010designing,brandstatter1974dynamic,shen1997fermat,rao1945information,cencov1982statistical,efron1975defining,lyu2024large,dasgupta2003elementary,zhang2005learning,shoemake1985animating,white2016sampling,debortoli2022riemannian,huang2022riemannian,lou2023scaling,ambrosio2013user}
+\renewcommand{\refname}{References cited by Paper III (22)}
+\putbib[references-papers-I-V-2026-11-29]
+\end{bibunit}
+\section{Paper IV: The Dimensional Focal Point}
+\noindent\textit{10 November 2026 (v1 and v2).\\ Source: \texttt{papers/dimensional-focal-point-2026-11-10.tex}.}
+
+\subsection*{In plain words}
+Paper~IV asks a simple question: at a given level of detail, how many genuinely different things does a dataset contain? It answers for a real, deployed object, point map \#598 of the steady-orbit console (3{,}232 items describing the harness's experience library). First it reconstructs the map's inputs exactly and reproduces its stored fingerprints, which proves the analysis is looking at the real thing. The same data then has four different ``sizes'': 3{,}232 items, 135 distinct patterns, 116 classes that the deployed rule can tell apart, and about 7 bits of effective dimension.
+
+The paper then offers a rule of thumb. Keep adding measurement axes only while each new axis adds at least half a bit of ability to tell items apart. That stops at 7 axes, the ``focal point''. Certificates checked by machine show that most of the distinctions contributed by the discarded axes vanish under a nudge of about 1.4\%. The paper also projects the data onto a globe, finds that the deployed scaling rule under-powers that globe by a factor of 2.4, and runs the console's six live diagnostics. Live answers matched the repository code to within $4\times10^{-13}$. Twenty-seven exact identities behind the rule are proved in Lean.
+
+\subsection*{Why it matters for our work}
+This paper is about the running platform itself. Its focal-dimension rule, its separation of ``dimension'' from ``structure'' readouts, and its live-versus-source parity checks are operational tests for the steady-orbit worker. They tell the harness how many dimensions a map can honestly use before it starts inventing distinctions.
+
+\subsection*{Notes on its references}
+All 24 references check out (two of its DOIs are given in the paper and resolve). The Falconer--Fraser--Kempton (2020) and Falconer--Fraser--K\"aenm\"aki (2023) papers appeared online a year before their print issues, and the years cited are the issue years.
+
+\begin{bibunit}[plainnat]
+\nocite{tchatalbachian2026learned,tchatalbachian2026isthisx,tchatalbachian2026curved,carstens2015proof,dasgupta2003elementary,zhang2005learning,camastra2016intrinsic,facco2017estimating,falconer1996projection,falconer1997packing,falconer2020intermediate,falconer2023minkowski,falconer2014fractal,federer1969geometric,fraser2018new,fraser2026invitation,grassberger1983characterization,hentschel1983infinite,kolmogorov1959entropy,kegl2002intrinsic,levina2004maximum,mattila1995geometry,robinson1966nonstandard,tricot1982two}
+\renewcommand{\refname}{References cited by Paper IV (24)}
+\putbib[references-papers-I-V-2026-11-29]
+\end{bibunit}
+\section{Paper V: Conserved Occupancy}
+\noindent\textit{25 November 2026; scale-matched correction merged 30 November 2026.\\ Source: \texttt{papers/conserved-occupancy-2026-11-25.tex}.}
+
+\subsection*{In plain words}
+Once a map can tell points apart, does that help it recognise what they \emph{are}? To find out, Paper~V wrote 108 short notes describing faults in 18 sensor instruments, each with one of six fault types (clipping, drift, gain, lag, offset, quantisation). It embedded the notes with the BGE-M3 model on Cloudflare Workers AI and then shared out each note's ``amount'' among the six fault types using Boltzmann weights, the same bookkeeping physicists use to share energy among states, so that the shares always add back up to the whole.
+
+The answer is a careful ``not by itself''. Stretching the globe made points look more separated only when measured with a fixed ruler; measured at each chart's own scale, the gain disappeared. That correction was merged with \#339. Recognition rose slightly (21$\to$22 and 23$\to$26 of 36) but not significantly ($p=1.00$ and $0.50$). Plain class averages did at least as well (24 and 25). Squeezed into four-bit codes, many notes collided (181 of 630 pairs). The lesson is that being separated, resembling something, and being recognised are three different properties, and the paper measures all three in one reproducible run, backed by 41 Lean theorems.
+
+\subsection*{Why it matters for our work}
+Paper~V is the first end-to-end test of the platform's own embedding path (Workers AI) on held-out data. The two merged field studies, multimodal digits (\#339) and the ontology field (\#340), extend it. Its practical message for the harness is that a map that looks sharper should not drive decisions unless it also recognises better on data it has not seen.
+
+\subsection*{Notes on its references}
+All 21 references were verified on 26 November 2026 when the paper's own \texttt{.bib} was built, and their DOIs were re-resolved for this compilation. Paper~V's short keys (\texttt{p1}, \texttt{zhang}, \ldots) are renamed here. Its \texttt{zhang} is Zhang and Chen (2021) on directional data, a different work from the Zhang (2005) cited by Papers III and IV.
+
+\begin{bibunit}[plainnat]
+\nocite{tchatalbachian2026learned,tchatalbachian2026isthisx,tchatalbachian2026curved,tchatalbachian2026focal,yubios2026readme,carstens2015proof,strona2014fast,shoemake1985animating,nist2019si,tong2012statistical,greenwald_string,su_spherical,zhang2021kernel,odonnell2014analysis,chen2024m3,cloudflare2026bgem3,atas2013distribution,montgomery1973pair,phipson2010permutation,lean2026v4350,mathlib2026v4350}
+\renewcommand{\refname}{References cited by Paper V (21)}
+\putbib[references-papers-I-V-2026-11-29]
+\end{bibunit}
+\section{Works cited by more than one paper}\label{sec:shared}
+\begin{center}\small
+\begin{tabular}{@{}p{0.38\linewidth}p{0.20\linewidth}p{0.36\linewidth}@{}}\toprule
+Work & Cited by & Key\\\midrule
+Carstens (2015) & II, IV, V & \texttt{carstens2015proof}\\
+Jiang et al. (2011) & II, III & \texttt{jiang2011statistical}\\
+Mar{\v{c}}enko and Pastur (1967) & II, III & \texttt{marchenko1967distribution}\\
+Strona et al. (2014) & II, III, V & \texttt{strona2014fast}\\
+Vogel (1979) & II, III & \texttt{vogel1979better}\\
+Dasgupta and Gupta (2003) & III, IV & \texttt{dasgupta2003elementary}\\
+Zhang (2005) & III, IV & \texttt{zhang2005learning}\\
+Shoemake (1985) & III, V & \texttt{shoemake1985animating}\\
+\bottomrule\end{tabular}\end{center}
+Paper~I is cited by Papers II--V, Paper~II by III--V and Paper~III by IV--V (see the yubiOS documents list above).
+
+\appendix
+\section{How the references were checked}\label{app:verify}
+\begin{itemize}
+\item \textbf{DOIs} (38 entries) were resolved against Crossref. Title, every author, journal, volume, issue, pages and year were compared field by field. Where a paper gave no DOI, we searched Crossref bibliographically and accepted only a match on title and first author.
+\item \textbf{arXiv preprints} (9 identifiers) were resolved against the arXiv API for title, authors, primary category and submission date.
+\item \textbf{NeurIPS, NIPS and ICLR papers} without DOIs were matched in OpenAlex; volume and page numbers were taken from that record.
+\item \textbf{Books and web sources} were checked against the publisher, MathSciNet, library catalogue or the site's own record (DLMF, OpenReview).
+\item \textbf{Internal documents} were checked against the git tree at main \texttt{d77cc6b8}.
+\end{itemize}
+The file \texttt{references-papers-I-V\_verification.csv} records, for each entry, its original key in each paper, the method, the evidence (DOI, arXiv ID or URL) and any discrepancy.
+
+\subsection*{Corrections relative to the papers}
+Papers I--V themselves were not edited; these corrections live only in the combined \texttt{.bib} and in this document.
+\begin{center}\small
+\begin{longtable}{@{}p{0.1\linewidth}p{0.36\linewidth}p{0.46\linewidth}@{}}\toprule
+Paper & As cited & Verified record\\\midrule\endhead
+I & Mildenhall et al.\ (2020), ``NeRF: Representing Scenes as Neural Fields for View Synthesis'' & Title is ``\ldots{} as Neural Radiance Fields \ldots''; ECCV 2020, LNCS 12346, pp.~405--421, doi:10.1007/978-3-030-58452-8\_24.\\
+I & Anonymous (2022), ``Generalized Fourier Features for Coordinate-Based Learning on Manifolds'', under review & Esteves, Lu, Suhail, Chen and Makadia, ``\ldots{} Learning of Functions on Manifolds'', OpenReview \texttt{g6UqpVislvH} (ICLR 2022 submission).\\
+II & Strona et al.\ (2014), title with ``(the curveball algorithm)'' appended & The parenthetical is not part of the published title (minor).\\
+III & Kalaba and Ueno (1974), JOSA 64(3):317 & JOSA 64(3):317 is J.~J.~Brandstatter, ``\ldots{} for anisotropic media'' (doi:10.1364/JOSA.64.000317). R.~Kalaba alone published the shorter title in JOSA 51(10):1150, 1961 (doi:10.1364/JOSA.51.001150). The bib records Brandstatter; the author should confirm which was intended.\\
+III & Tyc (1997), JOSA A 14(10):2850 & Shen, Zhang, Wang and Zhu, ``Fermat's principle, the general eikonal equation, and space geometry in a static anisotropic medium'' (doi:10.1364/JOSAA.14.002850).\\
+III & Ambrosio, Gigli and Savar\'e (2011), lecture notes & Ambrosio and Gigli, in \emph{Modelling and Optimisation of Flows on Networks}, LNM 2062, pp.~1--155, Springer 2013 (doi:10.1007/978-3-642-32160-3\_1).\\
+III & Efron (1975), title without subtitle & Full title adds ``(with Applications to Second Order Efficiency)'' (minor).\\\bottomrule
+\end{longtable}\end{center}
+\end{document}

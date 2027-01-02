@@ -1,0 +1,72 @@
+{
+  "dual": {
+    "axis": 0.04647809842810529,
+    "both_orders": 62,
+    "closer_in_order": 318,
+    "collapsed": 0,
+    "distance": 1.5753235491817337,
+    "margin": 0.09023654397305109,
+    "pairs": 256,
+    "reference_distance": 0.7866966997351954,
+    "report_swap_distance": 0.1324375337906329,
+    "rows": 512,
+    "signed_cosine": 0.07098051732259447,
+    "ties": 0
+  },
+  "dual_attribution": {
+    "axis": 0.035155452957802154,
+    "both_orders": 20,
+    "closer_in_order": 84,
+    "collapsed": 0,
+    "distance": 1.6194297253649284,
+    "margin": 0.1029272297437033,
+    "pairs": 64,
+    "reference_distance": 0.7929175046413378,
+    "report_swap_distance": 0.13683361324553167,
+    "rows": 128,
+    "signed_cosine": 0.08066767961962415,
+    "ties": 0
+  },
+  "dual_inset": {
+    "axis": 0.052982526497041826,
+    "both_orders": 15,
+    "closer_in_order": 79,
+    "collapsed": 0,
+    "distance": 1.561755518546186,
+    "margin": 0.07547141422116684,
+    "pairs": 64,
+    "reference_distance": 0.7680342850167686,
+    "report_swap_distance": 0.10407398403323281,
+    "rows": 128,
+    "signed_cosine": 0.06185854116442556,
+    "ties": 0
+  },
+  "dual_link": {
+    "axis": 0.04741903655244036,
+    "both_orders": 16,
+    "closer_in_order": 80,
+    "collapsed": 0,
+    "distance": 1.541340325612739,
+    "margin": 0.09773371841529471,
+    "pairs": 64,
+    "reference_distance": 0.7929175046413378,
+    "report_swap_distance": 0.1296317051696321,
+    "rows": 128,
+    "signed_cosine": 0.07725728587627465,
+    "ties": 0
+  },
+  "dual_plain": {
+    "axis": 0.050355377705136824,
+    "both_orders": 11,
+    "closer_in_order": 75,
+    "collapsed": 0,
+    "distance": 1.5787686272030819,
+    "margin": 0.08481381351203945,
+    "pairs": 64,
+    "reference_distance": 0.7929175046413378,
+    "report_swap_distance": 0.15921083271413494,
+    "rows": 128,
+    "signed_cosine": 0.06413856263005352,
+    "ties": 0
+  }
+}

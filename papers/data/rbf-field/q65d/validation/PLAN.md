@@ -1,0 +1,9 @@
+# Q65d validation · What evidence should release the sender constraint?
+
+The recovery trial passed every source, triplet, accuracy and delivery check. Only the wide direction floor against stock and same-width Q56 on the request family failed. Releasing the constraint on every reference disagreement invites changes even when the measured role contrasts favor staying put. Test one additional rule prospectively. Keep the confirmation nine-option route and the recovery source reader unchanged.
+
+At 29, where the primary selector would retain the Q56 sender, release the constraint only if the refitted sender differs AND the sum of the centered role margin and direct pair margin in the matched sender's orientation is strictly negative. The two signs enter in their existing units. An inferred mention-order product is not used twice to justify an exception. Releasing the constraint allows the existing rank to decide and never forces the refitted answer. Keep all thresholds, parameters, and costs.
+
+This candidate is exploratory on the first three panels. Several margin combinations, signs, confidence differences, offsets and weightings were inspected. The unweighted sum of two direct role signals cleared all 18 retrospective wide direction floors by a minimum of only 0.046875 percentage points. No result on those development panels qualifies the change. Do not attach a prospective confidence claim to that choice.
+
+For the new data use the full [recovery protocol](../recovery/PLAN.md). Add the recovery panel's 176 controls to the archive (1,832 controls). Keep both fresh competitive families, clean views, 168 independent reports and 48 external triplets. Require all previous conditions together at the unchanged thresholds. The fixed test is the last prospective comparison in Q65d. Report it regardless of its outcome. Comparisons across repeated studies remain exploratory. No pooling, post-selection redefinition of a win or automatic promotion.

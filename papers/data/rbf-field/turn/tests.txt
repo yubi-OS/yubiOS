@@ -1,0 +1,25 @@
+SSM projected and relative readers | Verification
+Source revision 469fe124f93756b6758369101e5bce78118b2420
+
+Follow README.md for the Python environment, the offline example and the private replay.
+From the checkout root
+
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+t=tools/rbf-field
+export PYTHONPATH="$t"
+files=$(find "$t" -maxdepth 1 -type f \( -name 'test_turn*.py' -o -name 'test_powers*.py' -o -name 'test_nexus*.py' -o -name 'test_ssm*.py' -o -name 'test_q5[0-8]*.py' \) -printf '%f\n' | sort | sed 's/\.py$//'); python -B -m unittest $files
+
+Ran 324 tests
+OK
+
+Public replay and private replay passed.
+Rebuilt first panel from archived float32 arrays and frozen weights.
+Rebuilt second panel from archived float32 arrays and frozen weights.
+Verified prior controls, caption decisions, conditional judgments, intervals and both sets of returns.
+Offline CLI relative-033 passed with auto, q56, projected and relative.
+Each preserved the same nine options and returned verified=false.
+
+MATH.md passed GFM and MathJax for 1250 inline and 286 display expressions (1536 total)
+DATAFLOW.md passed GFM and MathJax for 222 inline and 1 display expression (223 total)
+Tectonic compiled 1759 expressions on 87 pages with 0 TeX warnings.
+See equations.json for source, PDF and link checks. These are local render checks.

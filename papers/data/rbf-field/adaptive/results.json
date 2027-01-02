@@ -1,0 +1,2398 @@
+{
+  "original": {
+    "n": 430,
+    "comparison": {
+      "groups": 211,
+      "delta": -15.13,
+      "interval": [
+        -27.5526,
+        -2.9716
+      ]
+    },
+    "metrics": {
+      "stop": {
+        "correct": 279,
+        "repairs": 0,
+        "harms": 0,
+        "wrongSwitches": 0,
+        "untouched": 430,
+        "one": 0,
+        "spend": 0,
+        "max": 0,
+        "atCap": 0,
+        "both": 0,
+        "zeroStarts": 0,
+        "zeroRepairs": 0,
+        "zeroHarms": 0,
+        "zeroSteps": 0,
+        "chainSteps": 0,
+        "chainMax": 0,
+        "sevenPlus": 0,
+        "mixedCorrect": [],
+        "mixedSpend": 0,
+        "mixedEnough": 0,
+        "utility": 279
+      },
+      "greedy": {
+        "correct": 307,
+        "repairs": 42,
+        "harms": 14,
+        "wrongSwitches": 30,
+        "untouched": 212,
+        "one": 66,
+        "spend": 603,
+        "max": 22,
+        "atCap": 1,
+        "both": 108,
+        "zeroStarts": 0,
+        "zeroRepairs": 0,
+        "zeroHarms": 0,
+        "zeroSteps": 0,
+        "chainSteps": 0,
+        "chainMax": 0,
+        "sevenPlus": 10,
+        "mixedCorrect": [],
+        "mixedSpend": 28,
+        "mixedEnough": 0,
+        "utility": 303.985
+      },
+      "two": {
+        "correct": 308,
+        "repairs": 48,
+        "harms": 19,
+        "wrongSwitches": 40,
+        "untouched": 134,
+        "one": 70,
+        "spend": 1444,
+        "max": 22,
+        "atCap": 1,
+        "both": 188,
+        "zeroStarts": 103,
+        "zeroRepairs": 5,
+        "zeroHarms": 2,
+        "zeroSteps": 569,
+        "chainSteps": 0,
+        "chainMax": 0,
+        "sevenPlus": 74,
+        "mixedCorrect": [],
+        "mixedSpend": 61,
+        "mixedEnough": 1,
+        "utility": 300.78
+      },
+      "long": {
+        "correct": 300,
+        "repairs": 46,
+        "harms": 25,
+        "wrongSwitches": 53,
+        "untouched": 118,
+        "one": 56,
+        "spend": 2229,
+        "max": 22,
+        "atCap": 15,
+        "both": 228,
+        "zeroStarts": 123,
+        "zeroRepairs": 6,
+        "zeroHarms": 7,
+        "zeroSteps": 1020,
+        "chainSteps": 937,
+        "chainMax": 14,
+        "sevenPlus": 125,
+        "mixedCorrect": [],
+        "mixedSpend": 102,
+        "mixedEnough": 4,
+        "utility": 288.855
+      },
+      "iidGreedy": {
+        "correct": 307,
+        "repairs": 42,
+        "harms": 14,
+        "wrongSwitches": 30,
+        "untouched": 212,
+        "one": 66,
+        "spend": 607,
+        "max": 21,
+        "atCap": 0,
+        "both": 107,
+        "zeroStarts": 0,
+        "zeroRepairs": 0,
+        "zeroHarms": 0,
+        "zeroSteps": 0,
+        "chainSteps": 0,
+        "chainMax": 0,
+        "sevenPlus": 10,
+        "mixedCorrect": [],
+        "mixedSpend": 28,
+        "mixedEnough": 0,
+        "utility": 303.965
+      },
+      "iidTwo": {
+        "correct": 307,
+        "repairs": 48,
+        "harms": 20,
+        "wrongSwitches": 37,
+        "untouched": 133,
+        "one": 70,
+        "spend": 1417,
+        "max": 22,
+        "atCap": 1,
+        "both": 192,
+        "zeroStarts": 104,
+        "zeroRepairs": 5,
+        "zeroHarms": 2,
+        "zeroSteps": 568,
+        "chainSteps": 0,
+        "chainMax": 0,
+        "sevenPlus": 74,
+        "mixedCorrect": [],
+        "mixedSpend": 69,
+        "mixedEnough": 1,
+        "utility": 299.915
+      },
+      "iidLong": {
+        "correct": 300,
+        "repairs": 47,
+        "harms": 26,
+        "wrongSwitches": 49,
+        "untouched": 118,
+        "one": 51,
+        "spend": 2212,
+        "max": 22,
+        "atCap": 13,
+        "both": 222,
+        "zeroStarts": 127,
+        "zeroRepairs": 7,
+        "zeroHarms": 7,
+        "zeroSteps": 1006,
+        "chainSteps": 929,
+        "chainMax": 13,
+        "sevenPlus": 119,
+        "mixedCorrect": [],
+        "mixedSpend": 96,
+        "mixedEnough": 3,
+        "utility": 288.94
+      },
+      "low": {
+        "correct": 294,
+        "repairs": 48,
+        "harms": 33,
+        "wrongSwitches": 57,
+        "untouched": 81,
+        "one": 43,
+        "spend": 3433,
+        "max": 22,
+        "atCap": 37,
+        "both": 288,
+        "zeroStarts": 162,
+        "zeroRepairs": 6,
+        "zeroHarms": 14,
+        "zeroSteps": 1990,
+        "chainSteps": 1807,
+        "chainMax": 17,
+        "sevenPlus": 194,
+        "mixedCorrect": [],
+        "mixedSpend": 155,
+        "mixedEnough": 8,
+        "utility": 290.567
+      },
+      "high": {
+        "correct": 308,
+        "repairs": 46,
+        "harms": 17,
+        "wrongSwitches": 36,
+        "untouched": 185,
+        "one": 65,
+        "spend": 985,
+        "max": 20,
+        "atCap": 0,
+        "both": 147,
+        "zeroStarts": 45,
+        "zeroRepairs": 5,
+        "zeroHarms": 2,
+        "zeroSteps": 229,
+        "chainSteps": 217,
+        "chainMax": 6,
+        "sevenPlus": 43,
+        "mixedCorrect": [],
+        "mixedSpend": 53,
+        "mixedEnough": 1,
+        "utility": 288.3
+      },
+      "poolGreedy": {
+        "correct": 309,
+        "repairs": 44,
+        "harms": 14,
+        "wrongSwitches": 31,
+        "untouched": 200,
+        "one": 65,
+        "spend": 705,
+        "max": 22,
+        "atCap": 1,
+        "both": 123,
+        "zeroStarts": 0,
+        "zeroRepairs": 0,
+        "zeroHarms": 0,
+        "zeroSteps": 0,
+        "chainSteps": 0,
+        "chainMax": 0,
+        "sevenPlus": 14,
+        "mixedCorrect": [],
+        "mixedSpend": 30,
+        "mixedEnough": 0,
+        "utility": 309
+      },
+      "poolTwo": {
+        "correct": 303,
+        "repairs": 43,
+        "harms": 19,
+        "wrongSwitches": 35,
+        "untouched": 216,
+        "one": 48,
+        "spend": 860,
+        "max": 17,
+        "atCap": 0,
+        "both": 139,
+        "zeroStarts": 45,
+        "zeroRepairs": 6,
+        "zeroHarms": 5,
+        "zeroSteps": 247,
+        "chainSteps": 0,
+        "chainMax": 0,
+        "sevenPlus": 32,
+        "mixedCorrect": [],
+        "mixedSpend": 20,
+        "mixedEnough": 0,
+        "utility": 303
+      },
+      "poolLong": {
+        "correct": 308,
+        "repairs": 46,
+        "harms": 17,
+        "wrongSwitches": 32,
+        "untouched": 211,
+        "one": 56,
+        "spend": 860,
+        "max": 22,
+        "atCap": 1,
+        "both": 137,
+        "zeroStarts": 45,
+        "zeroRepairs": 5,
+        "zeroHarms": 4,
+        "zeroSteps": 229,
+        "chainSteps": 205,
+        "chainMax": 9,
+        "sevenPlus": 35,
+        "mixedCorrect": [],
+        "mixedSpend": 31,
+        "mixedEnough": 1,
+        "utility": 308
+      },
+      "fixed": {
+        "correct": 301,
+        "repairs": 40,
+        "harms": 18,
+        "wrongSwitches": 33,
+        "untouched": 0,
+        "one": 0,
+        "spend": 860,
+        "max": 2,
+        "atCap": 0,
+        "both": 162,
+        "zeroStarts": 253,
+        "zeroRepairs": 8,
+        "zeroHarms": 3,
+        "zeroSteps": 253,
+        "chainSteps": 0,
+        "chainMax": 0,
+        "sevenPlus": 0,
+        "mixedCorrect": [],
+        "mixedSpend": 28,
+        "mixedEnough": 0,
+        "utility": 301
+      },
+      "poolGreedyMatched": {
+        "correct": 309,
+        "repairs": 44,
+        "harms": 14,
+        "wrongSwitches": 31,
+        "untouched": 200,
+        "one": 65,
+        "spend": 705,
+        "max": 22,
+        "atCap": 1,
+        "both": 123,
+        "zeroStarts": 0,
+        "zeroRepairs": 0,
+        "zeroHarms": 0,
+        "zeroSteps": 0,
+        "chainSteps": 0,
+        "chainMax": 0,
+        "sevenPlus": 14,
+        "mixedCorrect": [],
+        "mixedSpend": 30,
+        "mixedEnough": 0,
+        "utility": 309
+      },
+      "poolTwoMatched": {
+        "correct": 306,
+        "repairs": 44,
+        "harms": 17,
+        "wrongSwitches": 31,
+        "untouched": 227,
+        "one": 54,
+        "spend": 705,
+        "max": 12,
+        "atCap": 0,
+        "both": 123,
+        "zeroStarts": 37,
+        "zeroRepairs": 5,
+        "zeroHarms": 4,
+        "zeroSteps": 173,
+        "chainSteps": 0,
+        "chainMax": 0,
+        "sevenPlus": 22,
+        "mixedCorrect": [],
+        "mixedSpend": 19,
+        "mixedEnough": 0,
+        "utility": 306
+      },
+      "poolLongMatched": {
+        "correct": 309,
+        "repairs": 45,
+        "harms": 15,
+        "wrongSwitches": 32,
+        "untouched": 222,
+        "one": 60,
+        "spend": 705,
+        "max": 17,
+        "atCap": 0,
+        "both": 119,
+        "zeroStarts": 36,
+        "zeroRepairs": 3,
+        "zeroHarms": 3,
+        "zeroSteps": 162,
+        "chainSteps": 139,
+        "chainMax": 6,
+        "sevenPlus": 23,
+        "mixedCorrect": [],
+        "mixedSpend": 24,
+        "mixedEnough": 0,
+        "utility": 309
+      }
+    },
+    "mixedDetail": [
+      {
+        "id": 33,
+        "title": "Wellhead Pumpers",
+        "min": 9,
+        "initial": "47",
+        "gold": "53",
+        "long": "47",
+        "length": 22,
+        "iidLong": "49",
+        "iidLength": 5
+      },
+      {
+        "id": 39,
+        "title": "First-Line Supervisors of Food Preparation and Serving Workers",
+        "min": 22,
+        "initial": "37",
+        "gold": "35",
+        "long": "37",
+        "length": 0,
+        "iidLong": "37",
+        "iidLength": 0
+      },
+      {
+        "id": 48,
+        "title": "Residential Advisors",
+        "min": 7,
+        "initial": "13",
+        "gold": "39",
+        "long": "21",
+        "length": 4,
+        "iidLong": "21",
+        "iidLength": 5
+      },
+      {
+        "id": 84,
+        "title": "Real Estate Brokers",
+        "min": 8,
+        "initial": "13",
+        "gold": "41",
+        "long": "13",
+        "length": 0,
+        "iidLong": "13",
+        "iidLength": 0
+      },
+      {
+        "id": 85,
+        "title": "Radio Frequency Identification Device Specialists",
+        "min": 12,
+        "initial": "15",
+        "gold": "17",
+        "long": "15",
+        "length": 1,
+        "iidLong": "15",
+        "iidLength": 1
+      },
+      {
+        "id": 143,
+        "title": "Actuaries",
+        "min": 11,
+        "initial": "13",
+        "gold": "15",
+        "long": "13",
+        "length": 5,
+        "iidLong": "13",
+        "iidLength": 6
+      },
+      {
+        "id": 195,
+        "title": "Education Administrators, Postsecondary",
+        "min": 7,
+        "initial": "25",
+        "gold": "11",
+        "long": "25",
+        "length": 0,
+        "iidLong": "25",
+        "iidLength": 0
+      },
+      {
+        "id": 235,
+        "title": "Sound Engineering Technicians",
+        "min": 17,
+        "initial": "17",
+        "gold": "27",
+        "long": "15",
+        "length": 12,
+        "iidLong": "17",
+        "iidLength": 21
+      },
+      {
+        "id": 239,
+        "title": "Retail Loss Prevention Specialists",
+        "min": 21,
+        "initial": "13",
+        "gold": "33",
+        "long": "13",
+        "length": 1,
+        "iidLong": "13",
+        "iidLength": 1
+      },
+      {
+        "id": 343,
+        "title": "Pump Operators, Except Wellhead Pumpers",
+        "min": 7,
+        "initial": "51",
+        "gold": "53",
+        "long": "47",
+        "length": 17,
+        "iidLong": "47",
+        "iidLength": 15
+      },
+      {
+        "id": 364,
+        "title": "Non-Destructive Testing Specialists",
+        "min": 9,
+        "initial": "19",
+        "gold": "17",
+        "long": "19",
+        "length": 7,
+        "iidLong": "19",
+        "iidLength": 8
+      },
+      {
+        "id": 385,
+        "title": "First-Line Supervisors of Helpers, Laborers, and Material Movers, Hand",
+        "min": 11,
+        "initial": "37",
+        "gold": "53",
+        "long": "47",
+        "length": 11,
+        "iidLong": "47",
+        "iidLength": 10
+      },
+      {
+        "id": 391,
+        "title": "Statisticians",
+        "min": 15,
+        "initial": "19",
+        "gold": "15",
+        "long": "19",
+        "length": 2,
+        "iidLong": "19",
+        "iidLength": 2
+      },
+      {
+        "id": 395,
+        "title": "Pest Control Workers",
+        "min": 18,
+        "initial": "47",
+        "gold": "37",
+        "long": "53",
+        "length": 20,
+        "iidLong": "53",
+        "iidLength": 22
+      }
+    ],
+    "starts": {
+      "two": {
+        "allZero": {
+          "eligible": 200,
+          "bought": 66,
+          "spend": 116,
+          "repairs": [
+            236
+          ],
+          "harms": [
+            86
+          ],
+          "wrongSwitches": 3
+        },
+        "chosenZero": {
+          "eligible": 103,
+          "bought": 103,
+          "spend": 313,
+          "repairs": [
+            134,
+            187,
+            236,
+            269,
+            413
+          ],
+          "harms": [
+            86,
+            129
+          ],
+          "wrongSwitches": 7
+        },
+        "belowPrice": {
+          "eligible": 6,
+          "bought": 6,
+          "spend": 23,
+          "repairs": [],
+          "harms": [
+            347
+          ],
+          "wrongSwitches": 0
+        },
+        "greedyStopped": {
+          "eligible": 212,
+          "bought": 78,
+          "spend": 153,
+          "repairs": [
+            236
+          ],
+          "harms": [
+            86,
+            129
+          ],
+          "wrongSwitches": 3
+        },
+        "stopped": {
+          "eligible": 134,
+          "bought": 0,
+          "spend": 0,
+          "repairs": [],
+          "harms": [],
+          "wrongSwitches": 0
+        }
+      },
+      "long": {
+        "allZero": {
+          "eligible": 200,
+          "bought": 82,
+          "spend": 298,
+          "repairs": [
+            177,
+            236
+          ],
+          "harms": [
+            16,
+            46,
+            82,
+            86
+          ],
+          "wrongSwitches": 6
+        },
+        "chosenZero": {
+          "eligible": 123,
+          "bought": 123,
+          "spend": 593,
+          "repairs": [
+            177,
+            187,
+            236,
+            269,
+            412,
+            413
+          ],
+          "harms": [
+            16,
+            46,
+            82,
+            86,
+            129,
+            197,
+            414
+          ],
+          "wrongSwitches": 11
+        },
+        "belowPrice": {
+          "eligible": 4,
+          "bought": 4,
+          "spend": 15,
+          "repairs": [],
+          "harms": [
+            347
+          ],
+          "wrongSwitches": 0
+        },
+        "greedyStopped": {
+          "eligible": 212,
+          "bought": 94,
+          "spend": 373,
+          "repairs": [
+            177,
+            236,
+            412
+          ],
+          "harms": [
+            16,
+            46,
+            82,
+            86,
+            129,
+            197
+          ],
+          "wrongSwitches": 7
+        },
+        "stopped": {
+          "eligible": 118,
+          "bought": 0,
+          "spend": 0,
+          "repairs": [],
+          "harms": [],
+          "wrongSwitches": 0
+        }
+      }
+    },
+    "prefix": {
+      "greedy": {
+        "first": [
+          1,
+          2,
+          5,
+          21,
+          30,
+          37,
+          60,
+          65,
+          68,
+          70,
+          77,
+          97,
+          98,
+          102,
+          104,
+          126,
+          133,
+          134,
+          148,
+          149,
+          152,
+          170,
+          190,
+          207,
+          211,
+          217,
+          232,
+          233,
+          241,
+          244,
+          248,
+          272,
+          277,
+          313,
+          319,
+          327,
+          358,
+          367,
+          371,
+          398,
+          400,
+          401,
+          406,
+          408,
+          425,
+          427,
+          428
+        ],
+        "lost": [
+          77,
+          241,
+          244,
+          313,
+          398
+        ],
+        "mixedVisited": [],
+        "histories": [
+          {
+            "i": 33,
+            "labels": [
+              "47",
+              "47",
+              "51",
+              "49",
+              "49"
+            ],
+            "gold": "53"
+          },
+          {
+            "i": 39,
+            "labels": [
+              "37"
+            ],
+            "gold": "35"
+          },
+          {
+            "i": 48,
+            "labels": [
+              "13",
+              "21",
+              "21",
+              "21"
+            ],
+            "gold": "39"
+          },
+          {
+            "i": 84,
+            "labels": [
+              "13"
+            ],
+            "gold": "41"
+          },
+          {
+            "i": 85,
+            "labels": [
+              "15"
+            ],
+            "gold": "17"
+          },
+          {
+            "i": 143,
+            "labels": [
+              "13",
+              "13",
+              "13",
+              "13",
+              "13"
+            ],
+            "gold": "15"
+          },
+          {
+            "i": 195,
+            "labels": [
+              "25"
+            ],
+            "gold": "11"
+          },
+          {
+            "i": 235,
+            "labels": [
+              "17",
+              "19",
+              "19",
+              "19",
+              "19"
+            ],
+            "gold": "27"
+          },
+          {
+            "i": 239,
+            "labels": [
+              "13"
+            ],
+            "gold": "33"
+          },
+          {
+            "i": 343,
+            "labels": [
+              "51",
+              "47",
+              "47",
+              "47"
+            ],
+            "gold": "53"
+          },
+          {
+            "i": 364,
+            "labels": [
+              "19",
+              "19",
+              "19"
+            ],
+            "gold": "17"
+          },
+          {
+            "i": 385,
+            "labels": [
+              "37",
+              "47",
+              "47",
+              "47",
+              "47"
+            ],
+            "gold": "53"
+          },
+          {
+            "i": 391,
+            "labels": [
+              "19",
+              "19"
+            ],
+            "gold": "15"
+          },
+          {
+            "i": 395,
+            "labels": [
+              "47",
+              "47",
+              "47",
+              "47"
+            ],
+            "gold": "37"
+          }
+        ]
+      },
+      "two": {
+        "first": [
+          1,
+          2,
+          5,
+          18,
+          21,
+          30,
+          37,
+          60,
+          65,
+          68,
+          70,
+          77,
+          97,
+          98,
+          102,
+          104,
+          126,
+          133,
+          134,
+          148,
+          149,
+          152,
+          159,
+          162,
+          170,
+          187,
+          190,
+          193,
+          207,
+          211,
+          217,
+          228,
+          231,
+          232,
+          233,
+          236,
+          241,
+          244,
+          248,
+          268,
+          269,
+          272,
+          277,
+          310,
+          313,
+          319,
+          327,
+          351,
+          358,
+          367,
+          371,
+          398,
+          400,
+          401,
+          406,
+          408,
+          413,
+          425,
+          427,
+          428
+        ],
+        "lost": [
+          5,
+          21,
+          77,
+          152,
+          162,
+          228,
+          231,
+          244,
+          310,
+          313,
+          398,
+          408
+        ],
+        "mixedVisited": [],
+        "histories": [
+          {
+            "i": 33,
+            "labels": [
+              "47",
+              "51",
+              "51",
+              "51",
+              "51",
+              "51",
+              "51"
+            ],
+            "gold": "53"
+          },
+          {
+            "i": 39,
+            "labels": [
+              "37"
+            ],
+            "gold": "35"
+          },
+          {
+            "i": 48,
+            "labels": [
+              "13",
+              "21",
+              "21",
+              "21",
+              "21"
+            ],
+            "gold": "39"
+          },
+          {
+            "i": 84,
+            "labels": [
+              "13"
+            ],
+            "gold": "41"
+          },
+          {
+            "i": 85,
+            "labels": [
+              "15",
+              "15"
+            ],
+            "gold": "17"
+          },
+          {
+            "i": 143,
+            "labels": [
+              "13",
+              "13",
+              "13",
+              "13",
+              "13",
+              "13"
+            ],
+            "gold": "15"
+          },
+          {
+            "i": 195,
+            "labels": [
+              "25"
+            ],
+            "gold": "11"
+          },
+          {
+            "i": 235,
+            "labels": [
+              "17",
+              "17",
+              "17",
+              "17",
+              "19",
+              "19",
+              "19",
+              "19",
+              "19",
+              "19",
+              "19",
+              "19",
+              "15",
+              "15",
+              "15",
+              "15",
+              "15",
+              "15",
+              "15"
+            ],
+            "gold": "27"
+          },
+          {
+            "i": 239,
+            "labels": [
+              "13",
+              "13"
+            ],
+            "gold": "33"
+          },
+          {
+            "i": 343,
+            "labels": [
+              "51",
+              "47",
+              "47",
+              "47"
+            ],
+            "gold": "53"
+          },
+          {
+            "i": 364,
+            "labels": [
+              "19",
+              "19",
+              "19",
+              "19",
+              "19",
+              "19"
+            ],
+            "gold": "17"
+          },
+          {
+            "i": 385,
+            "labels": [
+              "37",
+              "47",
+              "47",
+              "47",
+              "51",
+              "47",
+              "47",
+              "47",
+              "47",
+              "47",
+              "47"
+            ],
+            "gold": "53"
+          },
+          {
+            "i": 391,
+            "labels": [
+              "19",
+              "19",
+              "19"
+            ],
+            "gold": "15"
+          },
+          {
+            "i": 395,
+            "labels": [
+              "47",
+              "47",
+              "47",
+              "47",
+              "47",
+              "47",
+              "47"
+            ],
+            "gold": "37"
+          }
+        ]
+      },
+      "long": {
+        "first": [
+          1,
+          2,
+          5,
+          14,
+          21,
+          24,
+          30,
+          37,
+          60,
+          65,
+          68,
+          70,
+          77,
+          97,
+          98,
+          102,
+          104,
+          126,
+          133,
+          134,
+          145,
+          148,
+          149,
+          152,
+          153,
+          159,
+          170,
+          177,
+          187,
+          190,
+          193,
+          207,
+          211,
+          217,
+          228,
+          232,
+          233,
+          236,
+          241,
+          244,
+          248,
+          263,
+          268,
+          269,
+          272,
+          277,
+          310,
+          313,
+          319,
+          327,
+          328,
+          358,
+          367,
+          371,
+          398,
+          400,
+          401,
+          406,
+          412,
+          413,
+          425,
+          427,
+          428
+        ],
+        "lost": [
+          5,
+          21,
+          30,
+          98,
+          145,
+          152,
+          153,
+          193,
+          211,
+          228,
+          241,
+          244,
+          263,
+          310,
+          313,
+          327,
+          398
+        ],
+        "mixedVisited": [],
+        "histories": [
+          {
+            "i": 33,
+            "labels": [
+              "47",
+              "51",
+              "49",
+              "49",
+              "49",
+              "49",
+              "47",
+              "47",
+              "47",
+              "47",
+              "51",
+              "51",
+              "51",
+              "51",
+              "51",
+              "51",
+              "51",
+              "51",
+              "51",
+              "47",
+              "47",
+              "47",
+              "47"
+            ],
+            "gold": "53"
+          },
+          {
+            "i": 39,
+            "labels": [
+              "37"
+            ],
+            "gold": "35"
+          },
+          {
+            "i": 48,
+            "labels": [
+              "13",
+              "21",
+              "21",
+              "21",
+              "21"
+            ],
+            "gold": "39"
+          },
+          {
+            "i": 84,
+            "labels": [
+              "13"
+            ],
+            "gold": "41"
+          },
+          {
+            "i": 85,
+            "labels": [
+              "15",
+              "15"
+            ],
+            "gold": "17"
+          },
+          {
+            "i": 86,
+            "labels": [
+              "19",
+              "19",
+              "29",
+              "29",
+              "29",
+              "29",
+              "29",
+              "29",
+              "29",
+              "29",
+              "29",
+              "29",
+              "29",
+              "39",
+              "39",
+              "39",
+              "39"
+            ],
+            "gold": "19"
+          },
+          {
+            "i": 143,
+            "labels": [
+              "13",
+              "13",
+              "13",
+              "13",
+              "13",
+              "13"
+            ],
+            "gold": "15"
+          },
+          {
+            "i": 177,
+            "labels": [
+              "15",
+              "15",
+              "15",
+              "19",
+              "19",
+              "19",
+              "19",
+              "19",
+              "19",
+              "19",
+              "19",
+              "19"
+            ],
+            "gold": "19"
+          },
+          {
+            "i": 193,
+            "labels": [
+              "29",
+              "35",
+              "39",
+              "39",
+              "35",
+              "27",
+              "27",
+              "27",
+              "39",
+              "39",
+              "39",
+              "39",
+              "39",
+              "39",
+              "39",
+              "39",
+              "39",
+              "27",
+              "27",
+              "27",
+              "27",
+              "27"
+            ],
+            "gold": "39"
+          },
+          {
+            "i": 195,
+            "labels": [
+              "25"
+            ],
+            "gold": "11"
+          },
+          {
+            "i": 235,
+            "labels": [
+              "17",
+              "19",
+              "19",
+              "19",
+              "15",
+              "15",
+              "15",
+              "15",
+              "15",
+              "15",
+              "15",
+              "15",
+              "15"
+            ],
+            "gold": "27"
+          },
+          {
+            "i": 236,
+            "labels": [
+              "49",
+              "49",
+              "51",
+              "51",
+              "51",
+              "51",
+              "51",
+              "51",
+              "51",
+              "51",
+              "51",
+              "51",
+              "51"
+            ],
+            "gold": "51"
+          },
+          {
+            "i": 239,
+            "labels": [
+              "13",
+              "13"
+            ],
+            "gold": "33"
+          },
+          {
+            "i": 343,
+            "labels": [
+              "51",
+              "47",
+              "47",
+              "47",
+              "47",
+              "51",
+              "51",
+              "51",
+              "51",
+              "51",
+              "47",
+              "47",
+              "47",
+              "47",
+              "47",
+              "47",
+              "47",
+              "47"
+            ],
+            "gold": "53"
+          },
+          {
+            "i": 364,
+            "labels": [
+              "19",
+              "19",
+              "19",
+              "19",
+              "19",
+              "19",
+              "19",
+              "19"
+            ],
+            "gold": "17"
+          },
+          {
+            "i": 385,
+            "labels": [
+              "37",
+              "47",
+              "47",
+              "47",
+              "51",
+              "47",
+              "47",
+              "47",
+              "47",
+              "47",
+              "47",
+              "47"
+            ],
+            "gold": "53"
+          },
+          {
+            "i": 391,
+            "labels": [
+              "19",
+              "19",
+              "19"
+            ],
+            "gold": "15"
+          },
+          {
+            "i": 395,
+            "labels": [
+              "47",
+              "47",
+              "47",
+              "47",
+              "47",
+              "47",
+              "47",
+              "47",
+              "47",
+              "47",
+              "47",
+              "33",
+              "47",
+              "53",
+              "53",
+              "53",
+              "53",
+              "53",
+              "53",
+              "53",
+              "53"
+            ],
+            "gold": "37"
+          }
+        ]
+      }
+    },
+    "refresh": [
+      {
+        "id": 193,
+        "title": "Nannies",
+        "cosine": 0.99999893,
+        "initial": "29",
+        "sameInitial": true,
+        "samePath": true,
+        "final": "27",
+        "sameFinal": true,
+        "answers": 21
+      },
+      {
+        "id": 33,
+        "title": "Wellhead Pumpers",
+        "cosine": 1,
+        "initial": "47",
+        "sameInitial": true,
+        "samePath": true,
+        "final": "47",
+        "sameFinal": true,
+        "answers": 22
+      },
+      {
+        "id": 39,
+        "title": "First-Line Supervisors of Food Preparation and Serving Workers",
+        "cosine": 0.99999873,
+        "initial": "37",
+        "sameInitial": true,
+        "samePath": true,
+        "final": "37",
+        "sameFinal": true,
+        "answers": 0
+      },
+      {
+        "id": 48,
+        "title": "Residential Advisors",
+        "cosine": 1,
+        "initial": "13",
+        "sameInitial": true,
+        "samePath": true,
+        "final": "21",
+        "sameFinal": true,
+        "answers": 4
+      },
+      {
+        "id": 84,
+        "title": "Real Estate Brokers",
+        "cosine": 0.99999899,
+        "initial": "13",
+        "sameInitial": true,
+        "samePath": true,
+        "final": "13",
+        "sameFinal": true,
+        "answers": 0
+      },
+      {
+        "id": 85,
+        "title": "Radio Frequency Identification Device Specialists",
+        "cosine": 0.99999819,
+        "initial": "15",
+        "sameInitial": true,
+        "samePath": true,
+        "final": "15",
+        "sameFinal": true,
+        "answers": 1
+      },
+      {
+        "id": 143,
+        "title": "Actuaries",
+        "cosine": 0.99999856,
+        "initial": "13",
+        "sameInitial": true,
+        "samePath": true,
+        "final": "13",
+        "sameFinal": true,
+        "answers": 5
+      },
+      {
+        "id": 195,
+        "title": "Education Administrators, Postsecondary",
+        "cosine": 0.99999868,
+        "initial": "25",
+        "sameInitial": true,
+        "samePath": true,
+        "final": "25",
+        "sameFinal": true,
+        "answers": 0
+      },
+      {
+        "id": 235,
+        "title": "Sound Engineering Technicians",
+        "cosine": 0.99999881,
+        "initial": "17",
+        "sameInitial": true,
+        "samePath": true,
+        "final": "15",
+        "sameFinal": true,
+        "answers": 12
+      },
+      {
+        "id": 239,
+        "title": "Retail Loss Prevention Specialists",
+        "cosine": 0.99999873,
+        "initial": "13",
+        "sameInitial": true,
+        "samePath": true,
+        "final": "13",
+        "sameFinal": true,
+        "answers": 1
+      },
+      {
+        "id": 343,
+        "title": "Pump Operators, Except Wellhead Pumpers",
+        "cosine": 0.99999878,
+        "initial": "51",
+        "sameInitial": true,
+        "samePath": true,
+        "final": "47",
+        "sameFinal": true,
+        "answers": 17
+      },
+      {
+        "id": 364,
+        "title": "Non-Destructive Testing Specialists",
+        "cosine": 0.99999869,
+        "initial": "19",
+        "sameInitial": true,
+        "samePath": true,
+        "final": "19",
+        "sameFinal": true,
+        "answers": 7
+      },
+      {
+        "id": 385,
+        "title": "First-Line Supervisors of Helpers, Laborers, and Material Movers, Hand",
+        "cosine": 0.99999869,
+        "initial": "37",
+        "sameInitial": true,
+        "samePath": true,
+        "final": "47",
+        "sameFinal": true,
+        "answers": 11
+      },
+      {
+        "id": 391,
+        "title": "Statisticians",
+        "cosine": 0.99999828,
+        "initial": "19",
+        "sameInitial": true,
+        "samePath": true,
+        "final": "19",
+        "sameFinal": true,
+        "answers": 2
+      },
+      {
+        "id": 395,
+        "title": "Pest Control Workers",
+        "cosine": 0.99999847,
+        "initial": "47",
+        "sameInitial": true,
+        "samePath": true,
+        "final": "53",
+        "sameFinal": true,
+        "answers": 20
+      }
+    ]
+  },
+  "reverse": {
+    "n": 442,
+    "comparison": {
+      "groups": 220,
+      "delta": -10.12,
+      "interval": [
+        -24.5118,
+        3.8588
+      ]
+    },
+    "metrics": {
+      "stop": {
+        "correct": 247,
+        "repairs": 0,
+        "harms": 0,
+        "wrongSwitches": 0,
+        "untouched": 442,
+        "one": 0,
+        "spend": 0,
+        "max": 0,
+        "atCap": 0,
+        "both": 0,
+        "zeroStarts": 0,
+        "zeroRepairs": 0,
+        "zeroHarms": 0,
+        "zeroSteps": 0,
+        "chainSteps": 0,
+        "chainMax": 0,
+        "sevenPlus": 0,
+        "utility": 247
+      },
+      "greedy": {
+        "correct": 265,
+        "repairs": 31,
+        "harms": 13,
+        "wrongSwitches": 34,
+        "untouched": 195,
+        "one": 99,
+        "spend": 660,
+        "max": 15,
+        "atCap": 0,
+        "both": 109,
+        "zeroStarts": 0,
+        "zeroRepairs": 0,
+        "zeroHarms": 0,
+        "zeroSteps": 0,
+        "chainSteps": 0,
+        "chainMax": 0,
+        "sevenPlus": 18,
+        "utility": 261.7
+      },
+      "two": {
+        "correct": 266,
+        "repairs": 36,
+        "harms": 17,
+        "wrongSwitches": 47,
+        "untouched": 120,
+        "one": 64,
+        "spend": 1628,
+        "max": 22,
+        "atCap": 6,
+        "both": 212,
+        "zeroStarts": 95,
+        "zeroRepairs": 1,
+        "zeroHarms": 5,
+        "zeroSteps": 603,
+        "chainSteps": 0,
+        "chainMax": 0,
+        "sevenPlus": 85,
+        "utility": 257.86
+      },
+      "long": {
+        "correct": 265,
+        "repairs": 44,
+        "harms": 26,
+        "wrongSwitches": 53,
+        "untouched": 107,
+        "one": 43,
+        "spend": 2684,
+        "max": 22,
+        "atCap": 20,
+        "both": 235,
+        "zeroStarts": 116,
+        "zeroRepairs": 10,
+        "zeroHarms": 10,
+        "zeroSteps": 1186,
+        "chainSteps": 1046,
+        "chainMax": 15,
+        "sevenPlus": 152,
+        "utility": 251.58
+      },
+      "iidGreedy": {
+        "correct": 268,
+        "repairs": 33,
+        "harms": 12,
+        "wrongSwitches": 31,
+        "untouched": 195,
+        "one": 99,
+        "spend": 659,
+        "max": 11,
+        "atCap": 0,
+        "both": 109,
+        "zeroStarts": 0,
+        "zeroRepairs": 0,
+        "zeroHarms": 0,
+        "zeroSteps": 0,
+        "chainSteps": 0,
+        "chainMax": 0,
+        "sevenPlus": 17,
+        "utility": 264.705
+      },
+      "iidTwo": {
+        "correct": 267,
+        "repairs": 36,
+        "harms": 16,
+        "wrongSwitches": 49,
+        "untouched": 119,
+        "one": 64,
+        "spend": 1589,
+        "max": 22,
+        "atCap": 2,
+        "both": 206,
+        "zeroStarts": 95,
+        "zeroRepairs": 1,
+        "zeroHarms": 4,
+        "zeroSteps": 646,
+        "chainSteps": 0,
+        "chainMax": 0,
+        "sevenPlus": 87,
+        "utility": 259.055
+      },
+      "iidLong": {
+        "correct": 271,
+        "repairs": 50,
+        "harms": 26,
+        "wrongSwitches": 54,
+        "untouched": 106,
+        "one": 40,
+        "spend": 2677,
+        "max": 22,
+        "atCap": 25,
+        "both": 239,
+        "zeroStarts": 117,
+        "zeroRepairs": 10,
+        "zeroHarms": 12,
+        "zeroSteps": 1208,
+        "chainSteps": 1100,
+        "chainMax": 13,
+        "sevenPlus": 153,
+        "utility": 257.615
+      },
+      "low": {
+        "correct": 263,
+        "repairs": 44,
+        "harms": 28,
+        "wrongSwitches": 61,
+        "untouched": 57,
+        "one": 43,
+        "spend": 4032,
+        "max": 22,
+        "atCap": 46,
+        "both": 311,
+        "zeroStarts": 173,
+        "zeroRepairs": 14,
+        "zeroHarms": 11,
+        "zeroSteps": 2190,
+        "chainSteps": 1944,
+        "chainMax": 17,
+        "sevenPlus": 212,
+        "utility": 258.968
+      },
+      "high": {
+        "correct": 266,
+        "repairs": 34,
+        "harms": 15,
+        "wrongSwitches": 44,
+        "untouched": 166,
+        "one": 88,
+        "spend": 1067,
+        "max": 19,
+        "atCap": 0,
+        "both": 136,
+        "zeroStarts": 46,
+        "zeroRepairs": 1,
+        "zeroHarms": 3,
+        "zeroSteps": 236,
+        "chainSteps": 198,
+        "chainMax": 7,
+        "sevenPlus": 48,
+        "utility": 244.66
+      },
+      "poolGreedy": {
+        "correct": 264,
+        "repairs": 32,
+        "harms": 15,
+        "wrongSwitches": 35,
+        "untouched": 185,
+        "one": 87,
+        "spend": 773,
+        "max": 15,
+        "atCap": 0,
+        "both": 124,
+        "zeroStarts": 0,
+        "zeroRepairs": 0,
+        "zeroHarms": 0,
+        "zeroSteps": 0,
+        "chainSteps": 0,
+        "chainMax": 0,
+        "sevenPlus": 27,
+        "utility": 264
+      },
+      "poolTwo": {
+        "correct": 267,
+        "repairs": 29,
+        "harms": 9,
+        "wrongSwitches": 40,
+        "untouched": 207,
+        "one": 67,
+        "spend": 860,
+        "max": 19,
+        "atCap": 0,
+        "both": 128,
+        "zeroStarts": 51,
+        "zeroRepairs": 2,
+        "zeroHarms": 1,
+        "zeroSteps": 232,
+        "chainSteps": 0,
+        "chainMax": 0,
+        "sevenPlus": 39,
+        "utility": 267
+      },
+      "poolLong": {
+        "correct": 262,
+        "repairs": 30,
+        "harms": 15,
+        "wrongSwitches": 39,
+        "untouched": 213,
+        "one": 64,
+        "spend": 860,
+        "max": 18,
+        "atCap": 0,
+        "both": 124,
+        "zeroStarts": 48,
+        "zeroRepairs": 2,
+        "zeroHarms": 4,
+        "zeroSteps": 198,
+        "chainSteps": 145,
+        "chainMax": 3,
+        "sevenPlus": 42,
+        "utility": 262
+      },
+      "fixed": {
+        "correct": 254,
+        "repairs": 27,
+        "harms": 20,
+        "wrongSwitches": 38,
+        "untouched": 0,
+        "one": 0,
+        "spend": 884,
+        "max": 2,
+        "atCap": 0,
+        "both": 174,
+        "zeroStarts": 249,
+        "zeroRepairs": 2,
+        "zeroHarms": 5,
+        "zeroSteps": 249,
+        "chainSteps": 0,
+        "chainMax": 0,
+        "sevenPlus": 0,
+        "utility": 254
+      },
+      "poolGreedyMatched": {
+        "correct": 264,
+        "repairs": 32,
+        "harms": 15,
+        "wrongSwitches": 35,
+        "untouched": 185,
+        "one": 87,
+        "spend": 773,
+        "max": 15,
+        "atCap": 0,
+        "both": 124,
+        "zeroStarts": 0,
+        "zeroRepairs": 0,
+        "zeroHarms": 0,
+        "zeroSteps": 0,
+        "chainSteps": 0,
+        "chainMax": 0,
+        "sevenPlus": 27,
+        "utility": 264
+      },
+      "poolTwoMatched": {
+        "correct": 264,
+        "repairs": 27,
+        "harms": 10,
+        "wrongSwitches": 39,
+        "untouched": 222,
+        "one": 61,
+        "spend": 773,
+        "max": 17,
+        "atCap": 0,
+        "both": 118,
+        "zeroStarts": 42,
+        "zeroRepairs": 2,
+        "zeroHarms": 1,
+        "zeroSteps": 196,
+        "chainSteps": 0,
+        "chainMax": 0,
+        "sevenPlus": 34,
+        "utility": 264
+      },
+      "poolLongMatched": {
+        "correct": 262,
+        "repairs": 29,
+        "harms": 14,
+        "wrongSwitches": 39,
+        "untouched": 224,
+        "one": 64,
+        "spend": 773,
+        "max": 17,
+        "atCap": 0,
+        "both": 114,
+        "zeroStarts": 41,
+        "zeroRepairs": 2,
+        "zeroHarms": 3,
+        "zeroSteps": 166,
+        "chainSteps": 125,
+        "chainMax": 3,
+        "sevenPlus": 35,
+        "utility": 262
+      }
+    },
+    "starts": {
+      "two": {
+        "allZero": {
+          "eligible": 185,
+          "bought": 65,
+          "spend": 130,
+          "repairs": [],
+          "harms": [
+            423
+          ],
+          "wrongSwitches": 1
+        },
+        "chosenZero": {
+          "eligible": 95,
+          "bought": 95,
+          "spend": 289,
+          "repairs": [
+            81
+          ],
+          "harms": [
+            72,
+            189,
+            270,
+            385,
+            423
+          ],
+          "wrongSwitches": 3
+        },
+        "belowPrice": {
+          "eligible": 7,
+          "bought": 7,
+          "spend": 50,
+          "repairs": [],
+          "harms": [],
+          "wrongSwitches": 2
+        },
+        "greedyStopped": {
+          "eligible": 195,
+          "bought": 75,
+          "spend": 190,
+          "repairs": [],
+          "harms": [
+            189,
+            423
+          ],
+          "wrongSwitches": 3
+        },
+        "stopped": {
+          "eligible": 120,
+          "bought": 0,
+          "spend": 0,
+          "repairs": [],
+          "harms": [],
+          "wrongSwitches": 0
+        }
+      },
+      "long": {
+        "allZero": {
+          "eligible": 185,
+          "bought": 78,
+          "spend": 383,
+          "repairs": [
+            4,
+            20,
+            65,
+            195,
+            214,
+            336
+          ],
+          "harms": [
+            248,
+            253,
+            354,
+            423
+          ],
+          "wrongSwitches": 2
+        },
+        "chosenZero": {
+          "eligible": 116,
+          "bought": 116,
+          "spend": 714,
+          "repairs": [
+            4,
+            20,
+            65,
+            81,
+            139,
+            181,
+            195,
+            214,
+            285,
+            336
+          ],
+          "harms": [
+            72,
+            92,
+            117,
+            189,
+            248,
+            253,
+            296,
+            354,
+            385,
+            423
+          ],
+          "wrongSwitches": 7
+        },
+        "belowPrice": {
+          "eligible": 7,
+          "bought": 7,
+          "spend": 58,
+          "repairs": [],
+          "harms": [],
+          "wrongSwitches": 2
+        },
+        "greedyStopped": {
+          "eligible": 195,
+          "bought": 88,
+          "spend": 481,
+          "repairs": [
+            4,
+            20,
+            65,
+            195,
+            214,
+            285,
+            336
+          ],
+          "harms": [
+            189,
+            248,
+            253,
+            354,
+            423
+          ],
+          "wrongSwitches": 4
+        },
+        "stopped": {
+          "eligible": 107,
+          "bought": 0,
+          "spend": 0,
+          "repairs": [],
+          "harms": [],
+          "wrongSwitches": 0
+        }
+      }
+    },
+    "prefix": {
+      "greedy": {
+        "first": [
+          7,
+          19,
+          30,
+          38,
+          45,
+          47,
+          48,
+          60,
+          63,
+          66,
+          81,
+          89,
+          91,
+          106,
+          113,
+          114,
+          129,
+          135,
+          155,
+          159,
+          163,
+          166,
+          183,
+          185,
+          190,
+          221,
+          233,
+          234,
+          249,
+          317,
+          360,
+          386,
+          391,
+          406,
+          413
+        ],
+        "lost": [
+          19,
+          63,
+          185,
+          386
+        ],
+        "mixedVisited": [],
+        "histories": []
+      },
+      "two": {
+        "first": [
+          7,
+          30,
+          33,
+          38,
+          43,
+          45,
+          47,
+          48,
+          63,
+          66,
+          81,
+          89,
+          91,
+          98,
+          106,
+          113,
+          114,
+          115,
+          128,
+          129,
+          135,
+          139,
+          159,
+          163,
+          166,
+          178,
+          183,
+          190,
+          220,
+          221,
+          223,
+          233,
+          234,
+          249,
+          257,
+          317,
+          338,
+          360,
+          372,
+          388,
+          391,
+          396,
+          407,
+          408,
+          413,
+          419,
+          420,
+          439
+        ],
+        "lost": [
+          38,
+          63,
+          98,
+          115,
+          166,
+          220,
+          257,
+          338,
+          388,
+          407,
+          408,
+          419
+        ],
+        "mixedVisited": [],
+        "histories": []
+      },
+      "long": {
+        "first": [
+          4,
+          7,
+          11,
+          20,
+          30,
+          33,
+          38,
+          43,
+          45,
+          47,
+          48,
+          60,
+          62,
+          63,
+          65,
+          66,
+          70,
+          78,
+          81,
+          89,
+          91,
+          98,
+          106,
+          113,
+          114,
+          115,
+          128,
+          129,
+          130,
+          133,
+          135,
+          139,
+          155,
+          159,
+          163,
+          166,
+          178,
+          181,
+          183,
+          190,
+          195,
+          213,
+          214,
+          215,
+          220,
+          221,
+          223,
+          228,
+          233,
+          234,
+          249,
+          257,
+          261,
+          285,
+          317,
+          319,
+          336,
+          338,
+          360,
+          372,
+          386,
+          391,
+          396,
+          397,
+          408,
+          413,
+          439
+        ],
+        "lost": [
+          38,
+          45,
+          62,
+          63,
+          70,
+          98,
+          114,
+          115,
+          130,
+          155,
+          166,
+          183,
+          213,
+          215,
+          228,
+          257,
+          319,
+          338,
+          372,
+          386,
+          396,
+          397,
+          408
+        ],
+        "mixedVisited": [],
+        "histories": [
+          {
+            "i": 86,
+            "labels": [
+              "43",
+              "43",
+              "43",
+              "41",
+              "41",
+              "41",
+              "43",
+              "43",
+              "43",
+              "43",
+              "43",
+              "43",
+              "43",
+              "43",
+              "43",
+              "43",
+              "43"
+            ],
+            "gold": "43"
+          },
+          {
+            "i": 177,
+            "labels": [
+              "29",
+              "29",
+              "29"
+            ],
+            "gold": "29"
+          },
+          {
+            "i": 193,
+            "labels": [
+              "11"
+            ],
+            "gold": "11"
+          },
+          {
+            "i": 236,
+            "labels": [
+              "29",
+              "29",
+              "29"
+            ],
+            "gold": "29"
+          }
+        ]
+      }
+    }
+  }
+}

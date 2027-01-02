@@ -1,0 +1,813 @@
+{
+  "lincoln-7": [
+    {
+      "span": [
+        158,
+        166
+      ],
+      "actor": "McClellan",
+      "recipient": "Lincoln",
+      "verb": "receive",
+      "count": null,
+      "item": "despatch",
+      "negative": false,
+      "day": "1862-05-15",
+      "owner": "Lincoln",
+      "status": "asserted"
+    }
+  ],
+  "lincoln-9": [],
+  "lincoln-14": [
+    {
+      "span": [
+        143,
+        150
+      ],
+      "actor": "committee",
+      "recipient": "Lincoln",
+      "verb": "present",
+      "count": null,
+      "item": "petition",
+      "negative": false,
+      "day": "1862-05-21",
+      "owner": "Lincoln",
+      "status": "asserted"
+    }
+  ],
+  "lincoln-17": [],
+  "lincoln-35": [
+    {
+      "span": [
+        144,
+        152
+      ],
+      "actor": "Geary",
+      "recipient": "Lincoln",
+      "verb": "receive",
+      "count": null,
+      "item": "despatch",
+      "negative": false,
+      "day": "1862-05-26",
+      "owner": "Lincoln",
+      "status": "asserted"
+    }
+  ],
+  "lincoln-67": [],
+  "lincoln-70": [
+    {
+      "span": [
+        141,
+        149
+      ],
+      "actor": "Lincoln",
+      "recipient": "Congress",
+      "verb": "transmit",
+      "count": null,
+      "item": "memorial",
+      "negative": false,
+      "day": "1862-06-13",
+      "owner": "Lincoln",
+      "status": "asserted"
+    }
+  ],
+  "lincoln-71": [],
+  "lincoln-79": [
+    {
+      "span": [
+        118,
+        122
+      ],
+      "actor": "we",
+      "recipient": "McClellan",
+      "verb": "send",
+      "count": null,
+      "item": "despatch",
+      "negative": false,
+      "day": "1862-06-20",
+      "owner": "Lincoln",
+      "status": "asserted"
+    }
+  ],
+  "lincoln-106": [],
+  "lincoln-114": [],
+  "lincoln-132": [
+    {
+      "span": [
+        548,
+        559
+      ],
+      "actor": "Lincoln",
+      "recipient": "Congress",
+      "verb": "transmit",
+      "count": null,
+      "item": "copy",
+      "negative": false,
+      "day": "1862-07-17",
+      "owner": "Lincoln",
+      "status": "asserted"
+    }
+  ],
+  "lincoln-180": [],
+  "lincoln-216": [
+    {
+      "span": [
+        181,
+        189
+      ],
+      "actor": "Lincoln",
+      "recipient": "Dix",
+      "verb": "enclose",
+      "count": null,
+      "item": "copy",
+      "negative": false,
+      "day": "1862-10-26",
+      "owner": "Lincoln",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        210,
+        216
+      ],
+      "actor": "Stanton",
+      "recipient": "Lincoln",
+      "verb": "hand",
+      "count": null,
+      "item": "despatch",
+      "negative": false,
+      "day": null,
+      "owner": "Lincoln",
+      "status": "asserted"
+    }
+  ],
+  "lincoln-226": [
+    {
+      "span": [
+        191,
+        199
+      ],
+      "actor": "Pope",
+      "recipient": "Lincoln",
+      "verb": "receive",
+      "count": null,
+      "item": "despatch",
+      "negative": false,
+      "day": null,
+      "owner": "Lincoln",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        208,
+        215
+      ],
+      "actor": "Pope",
+      "recipient": "Lincoln",
+      "verb": "forward",
+      "count": null,
+      "item": "record",
+      "negative": false,
+      "day": null,
+      "owner": "Lincoln",
+      "status": "request"
+    },
+    {
+      "span": [
+        435,
+        444
+      ],
+      "actor": "Pope",
+      "recipient": "Lincoln",
+      "verb": "forward",
+      "count": null,
+      "item": "statement",
+      "negative": false,
+      "day": null,
+      "owner": "Lincoln",
+      "status": "request"
+    }
+  ],
+  "lincoln-243": [
+    {
+      "span": [
+        1315,
+        1326
+      ],
+      "actor": "Lincoln",
+      "recipient": "Congress",
+      "verb": "transmit",
+      "count": null,
+      "item": "copy",
+      "negative": false,
+      "day": "1862-12-03",
+      "owner": "Lincoln",
+      "status": "asserted"
+    }
+  ],
+  "lincoln-251": [
+    {
+      "span": [
+        212,
+        217
+      ],
+      "actor": "Lincoln",
+      "recipient": "Congress",
+      "verb": "place",
+      "count": 3,
+      "item": "sword",
+      "negative": false,
+      "day": "1862-12-12",
+      "owner": "Lincoln",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        256,
+        265
+      ],
+      "actor": "Butler",
+      "recipient": "Lincoln",
+      "verb": "forward",
+      "count": 3,
+      "item": "sword",
+      "negative": false,
+      "day": null,
+      "owner": "Lincoln",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        563,
+        574
+      ],
+      "actor": "Lincoln",
+      "recipient": "Congress",
+      "verb": "transmit",
+      "count": null,
+      "item": "copy",
+      "negative": false,
+      "day": "1862-12-12",
+      "owner": "Lincoln",
+      "status": "asserted"
+    }
+  ],
+  "lincoln-308": [
+    {
+      "span": [
+        116,
+        124
+      ],
+      "actor": "Working-men of London",
+      "recipient": "Lincoln",
+      "verb": "receive",
+      "count": null,
+      "item": "address",
+      "negative": false,
+      "day": null,
+      "owner": "Lincoln",
+      "status": "asserted"
+    }
+  ],
+  "lincoln-311": [
+    {
+      "span": [
+        315,
+        326
+      ],
+      "actor": "Navy Department",
+      "recipient": "Perry",
+      "verb": "transmit",
+      "count": null,
+      "item": "oath",
+      "negative": false,
+      "day": null,
+      "owner": "Lincoln",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        368,
+        375
+      ],
+      "actor": "Perry",
+      "recipient": "Navy Department",
+      "verb": "receive",
+      "count": null,
+      "item": "recognition",
+      "negative": true,
+      "day": null,
+      "owner": "Lincoln",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        469,
+        474
+      ],
+      "actor": "Navy Department",
+      "recipient": "Perry",
+      "verb": "reach",
+      "count": null,
+      "item": "oath",
+      "negative": true,
+      "day": null,
+      "owner": "Perry",
+      "status": "reported"
+    }
+  ],
+  "lincoln-383": [
+    {
+      "span": [
+        235,
+        243
+      ],
+      "actor": "Corning and others",
+      "recipient": "Lincoln",
+      "verb": "receive",
+      "count": null,
+      "item": "letter",
+      "negative": false,
+      "day": "1863-05-26",
+      "owner": "Lincoln",
+      "status": "asserted"
+    }
+  ],
+  "austen-69": [],
+  "austen-74": [],
+  "austen-70": [
+    {
+      "span": [
+        250,
+        257
+      ],
+      "actor": "Austen",
+      "recipient": "Benn",
+      "verb": "send",
+      "count": null,
+      "item": "report",
+      "negative": false,
+      "day": "1814-11-28",
+      "owner": "Austen",
+      "status": "asserted"
+    }
+  ],
+  "austen-47": [
+    {
+      "span": [
+        182,
+        186
+      ],
+      "actor": "Cassandra",
+      "recipient": "Austen",
+      "verb": "come",
+      "count": null,
+      "item": "letter",
+      "negative": false,
+      "day": null,
+      "owner": "Austen",
+      "status": "asserted"
+    }
+  ],
+  "austen-8": [],
+  "austen-64": [
+    {
+      "span": [
+        62,
+        69
+      ],
+      "actor": "Anna",
+      "recipient": "Austen",
+      "verb": "send",
+      "count": null,
+      "item": "manuscript",
+      "negative": false,
+      "day": null,
+      "owner": "Austen",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        1085,
+        1091
+      ],
+      "actor": "Austen",
+      "recipient": "Anna",
+      "verb": "return",
+      "count": null,
+      "item": "manuscript",
+      "negative": false,
+      "day": null,
+      "owner": "Austen",
+      "status": "planned"
+    }
+  ],
+  "austen-17": [
+    {
+      "span": [
+        908,
+        912
+      ],
+      "actor": "Cassandra",
+      "recipient": "father",
+      "verb": "send",
+      "count": null,
+      "item": "account",
+      "negative": false,
+      "day": null,
+      "owner": "Austen",
+      "status": "planned"
+    },
+    {
+      "span": [
+        985,
+        989
+      ],
+      "actor": "father",
+      "recipient": "Cassandra",
+      "verb": "send",
+      "count": null,
+      "item": "draft",
+      "negative": false,
+      "day": null,
+      "owner": "Austen",
+      "status": "planned"
+    },
+    {
+      "span": [
+        1218,
+        1222
+      ],
+      "actor": "Lefroy",
+      "recipient": "Austen",
+      "verb": "send",
+      "count": null,
+      "item": "word",
+      "negative": false,
+      "day": "unknown",
+      "owner": "Austen",
+      "status": "asserted"
+    }
+  ],
+  "austen-71": [],
+  "austen-73": [
+    {
+      "span": [
+        259,
+        263
+      ],
+      "actor": "Anna",
+      "recipient": "Cassy",
+      "verb": "give",
+      "count": null,
+      "item": "dinner",
+      "negative": false,
+      "day": "unknown",
+      "owner": "Austen",
+      "status": "planned"
+    }
+  ],
+  "austen-61": [
+    {
+      "span": [
+        177,
+        184
+      ],
+      "actor": "Austen",
+      "recipient": "Cassandra",
+      "verb": "send",
+      "count": null,
+      "item": "line",
+      "negative": false,
+      "day": "unknown",
+      "owner": "Austen",
+      "status": "planned"
+    }
+  ],
+  "austen-31": [
+    {
+      "span": [
+        101,
+        109
+      ],
+      "actor": "Cassandra",
+      "recipient": "Austen",
+      "verb": "receive",
+      "count": null,
+      "item": "letter",
+      "negative": false,
+      "day": null,
+      "owner": "Austen",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        248,
+        252
+      ],
+      "actor": "sister",
+      "recipient": "Martha",
+      "verb": "come",
+      "count": null,
+      "item": "letter",
+      "negative": false,
+      "day": "unknown",
+      "owner": "Austen",
+      "status": "asserted"
+    }
+  ],
+  "austen-15": [
+    {
+      "span": [
+        109,
+        113
+      ],
+      "actor": "Cassandra",
+      "recipient": "Austen",
+      "verb": "come",
+      "count": null,
+      "item": "letter",
+      "negative": false,
+      "day": null,
+      "owner": "Austen",
+      "status": "asserted"
+    }
+  ],
+  "austen-53": [
+    {
+      "span": [
+        1824,
+        1827
+      ],
+      "actor": "Charles",
+      "recipient": "Fanny",
+      "verb": "have",
+      "count": null,
+      "item": "letter",
+      "negative": false,
+      "day": "unknown",
+      "owner": "Austen",
+      "status": "asserted"
+    }
+  ],
+  "austen-9": [
+    {
+      "span": [
+        176,
+        183
+      ],
+      "actor": "Cassandra",
+      "recipient": "Austen",
+      "verb": "receive",
+      "count": null,
+      "item": "account",
+      "negative": false,
+      "day": null,
+      "owner": "Austen",
+      "status": "uncertain"
+    },
+    {
+      "span": [
+        2160,
+        2163
+      ],
+      "actor": "Godmersham",
+      "recipient": "we",
+      "verb": "get",
+      "count": null,
+      "item": "venison",
+      "negative": false,
+      "day": "unknown",
+      "owner": "Austen",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        2695,
+        2699
+      ],
+      "actor": "Austen",
+      "recipient": "Richis",
+      "verb": "give",
+      "count": 0.5,
+      "item": "guinea",
+      "negative": false,
+      "day": "unknown",
+      "owner": "Austen",
+      "status": "uncertain"
+    },
+    {
+      "span": [
+        2695,
+        2699
+      ],
+      "actor": "Austen",
+      "recipient": "Richis",
+      "verb": "give",
+      "count": 5,
+      "item": "shilling",
+      "negative": false,
+      "day": "unknown",
+      "owner": "Austen",
+      "status": "uncertain"
+    }
+  ],
+  "austen-75": [
+    {
+      "span": [
+        125,
+        132
+      ],
+      "actor": "Austen",
+      "recipient": "Cassandra",
+      "verb": "send",
+      "count": null,
+      "item": "account",
+      "negative": false,
+      "day": null,
+      "owner": "Austen",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        347,
+        355
+      ],
+      "actor": "Roworth",
+      "recipient": "Austen",
+      "verb": "receive",
+      "count": 3,
+      "item": "sheet",
+      "negative": false,
+      "day": "1815-11-23",
+      "owner": "Austen",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        395,
+        399
+      ],
+      "actor": "we",
+      "recipient": "Murray and Roworth",
+      "verb": "send",
+      "count": null,
+      "item": "note",
+      "negative": false,
+      "day": "1815-11-23",
+      "owner": "Austen",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        426,
+        429
+      ],
+      "actor": "Murray",
+      "recipient": "Austen",
+      "verb": "have",
+      "count": null,
+      "item": "note",
+      "negative": false,
+      "day": null,
+      "owner": "Austen",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        695,
+        699
+      ],
+      "actor": "Murray",
+      "recipient": "we",
+      "verb": "lend",
+      "count": null,
+      "item": "book",
+      "negative": false,
+      "day": null,
+      "owner": "Austen",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        951,
+        958
+      ],
+      "actor": "Mascall",
+      "recipient": "we",
+      "verb": "bring",
+      "count": 2,
+      "item": "pheasant",
+      "negative": false,
+      "day": "1815-11-24",
+      "owner": "Austen",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        2836,
+        2840
+      ],
+      "actor": "Latouche and East",
+      "recipient": "we",
+      "verb": "come",
+      "count": null,
+      "item": "message",
+      "negative": false,
+      "day": "1815-11-24",
+      "owner": "Austen",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        3461,
+        3464
+      ],
+      "actor": "Goodnestone",
+      "recipient": "Fanny",
+      "verb": "have",
+      "count": null,
+      "item": "letter",
+      "negative": false,
+      "day": null,
+      "owner": "Austen",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        3659,
+        3666
+      ],
+      "actor": "Fowle",
+      "recipient": "we",
+      "verb": "bring",
+      "count": null,
+      "item": "letter",
+      "negative": false,
+      "day": "1815-11-24",
+      "owner": "Austen",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        3659,
+        3666
+      ],
+      "actor": "Fowle",
+      "recipient": "we",
+      "verb": "bring",
+      "count": 2,
+      "item": "pheasant",
+      "negative": false,
+      "day": "1815-11-24",
+      "owner": "Austen",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        3864,
+        3868
+      ],
+      "actor": "Austen",
+      "recipient": "Cassandra",
+      "verb": "send",
+      "count": 5,
+      "item": "note",
+      "negative": false,
+      "day": null,
+      "owner": "Austen",
+      "status": "asserted"
+    }
+  ],
+  "austen-23": [
+    {
+      "span": [
+        3905,
+        3908
+      ],
+      "actor": "Frank",
+      "recipient": "we",
+      "verb": "have",
+      "count": null,
+      "item": "letter",
+      "negative": false,
+      "day": "1800-11-21",
+      "owner": "Austen",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        4207,
+        4215
+      ],
+      "actor": "Frank",
+      "recipient": "Cassandra",
+      "verb": "reach",
+      "count": null,
+      "item": "letter",
+      "negative": false,
+      "day": null,
+      "owner": "Austen",
+      "status": "uncertain"
+    }
+  ]
+}

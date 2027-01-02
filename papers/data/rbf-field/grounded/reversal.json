@@ -1,0 +1,754 @@
+{
+  "D": {
+    "fresh": [
+      [
+        "A equals 2. B equals 7. B is larger than A.",
+        "A equals 7. B equals 2. A is larger than B."
+      ],
+      [
+        "A equals 3. B equals 11. B is larger than A.",
+        "A equals 11. B equals 3. A is larger than B."
+      ],
+      [
+        "A equals 5. B equals 16. B is larger than A.",
+        "A equals 16. B equals 5. A is larger than B."
+      ],
+      [
+        "A equals 7. B equals 19. B is larger than A.",
+        "A equals 19. B equals 7. A is larger than B."
+      ],
+      [
+        "A equals 9. B equals 20. A is less than B.",
+        "A equals 20. B equals 9. A is larger than B."
+      ],
+      [
+        "A equals 11. B equals 25. B is larger than A.",
+        "A equals 25. B equals 11. A is larger than B."
+      ],
+      [
+        "A equals 15. B equals 16. B is larger than A.",
+        "A equals 16. B equals 15. A is larger than B."
+      ],
+      [
+        "A equals 31. B equals 32. A is less than B.",
+        "A equals 32. B equals 31. B is less than A."
+      ],
+      [
+        "A equals 2. B equals 3. B is larger than A.",
+        "A equals 3. B equals 2. A is larger than B."
+      ],
+      [
+        "A equals 4. B equals 5. B is larger than A.",
+        "A equals 5. B equals 4. B is less than A."
+      ],
+      [
+        "A equals 13. B equals 17. B is larger than A.",
+        "A equals 17. B equals 13. A is larger than B."
+      ],
+      [
+        "A equals 97. B equals 101. A is less than B.",
+        "A equals 101. B equals 97. A is larger than B."
+      ],
+      [
+        "A equals 7. B equals 2. A is larger than B.",
+        "A equals 2. B equals 7. B is larger than A."
+      ],
+      [
+        "A equals 11. B equals 3. A is larger than B.",
+        "A equals 3. B equals 11. B is larger than A."
+      ],
+      [
+        "A equals 16. B equals 5. A is larger than B.",
+        "A equals 5. B equals 16. B is larger than A."
+      ],
+      [
+        "A equals 19. B equals 7. A is larger than B.",
+        "A equals 7. B equals 19. B is larger than A."
+      ],
+      [
+        "A equals 20. B equals 9. A is larger than B.",
+        "A equals 9. B equals 20. A is less than B."
+      ],
+      [
+        "A equals 25. B equals 11. A is larger than B.",
+        "A equals 11. B equals 25. B is larger than A."
+      ],
+      [
+        "A equals 16. B equals 15. A is larger than B.",
+        "A equals 15. B equals 16. B is larger than A."
+      ],
+      [
+        "A equals 32. B equals 31. B is less than A.",
+        "A equals 31. B equals 32. A is less than B."
+      ],
+      [
+        "A equals 3. B equals 2. A is larger than B.",
+        "A equals 2. B equals 3. B is larger than A."
+      ],
+      [
+        "A equals 5. B equals 4. B is less than A.",
+        "A equals 4. B equals 5. B is larger than A."
+      ],
+      [
+        "A equals 17. B equals 13. A is larger than B.",
+        "A equals 13. B equals 17. B is larger than A."
+      ],
+      [
+        "A equals 101. B equals 97. A is larger than B.",
+        "A equals 97. B equals 101. A is less than B."
+      ],
+      [
+        "A equals 5. B equals 5. B is the same as A.",
+        "A equals 5. B equals 5. B is the same as A."
+      ]
+    ],
+    "original": [
+      [
+        "A equals 1. B equals 8. B is larger than A.",
+        "A equals 8. B equals 1. A is larger than B."
+      ],
+      [
+        "A equals 1. B equals 12. B is larger than A.",
+        "A equals 12. B equals 1. A is larger than B."
+      ],
+      [
+        "A equals 1. B equals 24. B is larger than A.",
+        "A equals 24. B equals 1. A is larger than B."
+      ],
+      [
+        "A equals 8. B equals 1. A is larger than B.",
+        "A equals 1. B equals 8. B is larger than A."
+      ],
+      [
+        "A equals 12. B equals 1. A is larger than B.",
+        "A equals 1. B equals 12. B is larger than A."
+      ],
+      [
+        "A equals 24. B equals 1. A is larger than B.",
+        "A equals 1. B equals 24. B is larger than A."
+      ],
+      [
+        "A equals 1. B equals 1. A is the same as B.",
+        "A equals 1. B equals 1. A is the same as B."
+      ]
+    ],
+    "roles": [
+      {
+        "raw": [
+          -11.40199089050293,
+          -11.40199089050293
+        ],
+        "centered": [
+          -0.20936513983685098,
+          -0.20936513983685098
+        ]
+      },
+      {
+        "raw": [
+          -10.824342727661133,
+          -10.824342727661133
+        ],
+        "centered": [
+          0.39339816051980664,
+          0.39339816051980664
+        ]
+      },
+      {
+        "raw": [
+          -12.70802116394043,
+          -12.70802116394043
+        ],
+        "centered": [
+          -0.8300060189288595,
+          -0.8300060189288595
+        ]
+      },
+      {
+        "raw": [
+          -12.579938888549805,
+          -12.579938888549805
+        ],
+        "centered": [
+          -0.6963549489560334,
+          -0.6963549489560334
+        ]
+      },
+      {
+        "raw": [
+          -12.40287971496582,
+          -12.40287971496582
+        ],
+        "centered": [
+          -0.46073967477549616,
+          -0.46073967477549616
+        ]
+      },
+      {
+        "raw": [
+          -12.227241516113281,
+          -12.227241516113281
+        ],
+        "centered": [
+          -0.2774650324945858,
+          -0.2774650324945858
+        ]
+      },
+      {
+        "raw": [
+          -10.073678970336914,
+          -10.073678970336914
+        ],
+        "centered": [
+          1.9697306674459711,
+          1.9697306674459711
+        ]
+      },
+      {
+        "raw": [
+          -9.916250228881836,
+          -9.916250228881836
+        ],
+        "centered": [
+          2.134004136790401,
+          2.134004136790401
+        ]
+      },
+      {
+        "raw": [
+          -10.968832969665527,
+          -10.968832969665527
+        ],
+        "centered": [
+          0.6194792208464256,
+          0.6194792208464256
+        ]
+      },
+      {
+        "raw": [
+          -11.076700210571289,
+          -11.076700210571289
+        ],
+        "centered": [
+          0.5069220999012829,
+          0.5069220999012829
+        ]
+      },
+      {
+        "raw": [
+          -13.823596000671387,
+          -13.823596000671387
+        ],
+        "centered": [
+          -1.943226233772609,
+          -1.943226233772609
+        ]
+      },
+      {
+        "raw": [
+          -13.943389892578125,
+          -13.943389892578125
+        ],
+        "centered": [
+          -2.068228555762249,
+          -2.068228555762249
+        ]
+      },
+      {
+        "raw": [
+          -12.512067794799805,
+          -12.512067794799805
+        ],
+        "centered": [
+          -0.3308338911637016,
+          -0.3308338911637016
+        ]
+      },
+      {
+        "raw": [
+          -12.10204792022705,
+          -12.10204792022705
+        ],
+        "centered": [
+          0.09701293447743291,
+          0.09701293447743291
+        ]
+      },
+      {
+        "raw": [
+          -11.945822715759277,
+          -11.945822715759277
+        ],
+        "centered": [
+          0.01618936787480955,
+          0.01618936787480955
+        ]
+      },
+      {
+        "raw": [
+          -12.03398323059082,
+          -12.03398323059082
+        ],
+        "centered": [
+          -0.07580421281897441,
+          -0.07580421281897441
+        ]
+      },
+      {
+        "raw": [
+          -11.841485023498535,
+          -11.841485023498535
+        ],
+        "centered": [
+          0.12506348153819272,
+          0.12506348153819272
+        ]
+      },
+      {
+        "raw": [
+          -11.814305305480957,
+          -11.814305305480957
+        ],
+        "centered": [
+          0.1534249264261003,
+          0.1534249264261003
+        ]
+      },
+      {
+        "raw": [
+          -11.458295822143555,
+          -11.458295822143555
+        ],
+        "centered": [
+          0.5249130829520854,
+          0.5249130829520854
+        ]
+      },
+      {
+        "raw": [
+          -11.481578826904297,
+          -11.481578826904297
+        ],
+        "centered": [
+          0.5006177736365283,
+          0.5006177736365283
+        ]
+      },
+      {
+        "raw": [
+          -13.234082221984863,
+          -13.234082221984863
+        ],
+        "centered": [
+          -1.3280814212301497,
+          -1.3280814212301497
+        ]
+      },
+      {
+        "raw": [
+          -12.904658317565918,
+          -12.904658317565918
+        ],
+        "centered": [
+          -0.9843347383582067,
+          -0.9843347383582067
+        ]
+      },
+      {
+        "raw": [
+          -10.806437492370605,
+          -10.806437492370605
+        ],
+        "centered": [
+          1.205113079236902,
+          1.205113079236902
+        ]
+      },
+      {
+        "raw": [
+          -10.86060905456543,
+          -10.86060905456543
+        ],
+        "centered": [
+          1.1485862317292592,
+          1.1485862317292592
+        ]
+      }
+    ]
+  },
+  "E": {
+    "fresh": [
+      [
+        "A equals 2. B equals 7. A is less than B.",
+        "A equals 7. B equals 2. B is less than A."
+      ],
+      [
+        "A equals 3. B equals 11. A is less than B.",
+        "A equals 11. B equals 3. B is less than A."
+      ],
+      [
+        "A equals 5. B equals 16. A is less than B.",
+        "A equals 16. B equals 5. A is larger than B."
+      ],
+      [
+        "A equals 7. B equals 19. A is less than B.",
+        "A equals 19. B equals 7. B is less than A."
+      ],
+      [
+        "A equals 9. B equals 20. A is less than B.",
+        "A equals 20. B equals 9. B is less than A."
+      ],
+      [
+        "A equals 11. B equals 25. A is less than B.",
+        "A equals 25. B equals 11. A is larger than B."
+      ],
+      [
+        "A equals 15. B equals 16. A is less than B.",
+        "A equals 16. B equals 15. A is larger than B."
+      ],
+      [
+        "A equals 31. B equals 32. A is less than B.",
+        "A equals 32. B equals 31. A is larger than B."
+      ],
+      [
+        "A equals 2. B equals 3. A is less than B.",
+        "A equals 3. B equals 2. A is larger than B."
+      ],
+      [
+        "A equals 4. B equals 5. A is less than B.",
+        "A equals 5. B equals 4. A is larger than B."
+      ],
+      [
+        "A equals 13. B equals 17. A is less than B.",
+        "A equals 17. B equals 13. A is larger than B."
+      ],
+      [
+        "A equals 97. B equals 101. A is less than B.",
+        "A equals 101. B equals 97. A is larger than B."
+      ],
+      [
+        "A equals 7. B equals 2. B is less than A.",
+        "A equals 2. B equals 7. A is less than B."
+      ],
+      [
+        "A equals 11. B equals 3. B is less than A.",
+        "A equals 3. B equals 11. A is less than B."
+      ],
+      [
+        "A equals 16. B equals 5. A is larger than B.",
+        "A equals 5. B equals 16. A is less than B."
+      ],
+      [
+        "A equals 19. B equals 7. B is less than A.",
+        "A equals 7. B equals 19. A is less than B."
+      ],
+      [
+        "A equals 20. B equals 9. A is larger than B.",
+        "A equals 9. B equals 20. A is less than B."
+      ],
+      [
+        "A equals 25. B equals 11. A is larger than B.",
+        "A equals 11. B equals 25. A is less than B."
+      ],
+      [
+        "A equals 16. B equals 15. A is larger than B.",
+        "A equals 15. B equals 16. A is less than B."
+      ],
+      [
+        "A equals 32. B equals 31. A is larger than B.",
+        "A equals 31. B equals 32. A is less than B."
+      ],
+      [
+        "A equals 3. B equals 2. A is larger than B.",
+        "A equals 2. B equals 3. A is less than B."
+      ],
+      [
+        "A equals 5. B equals 4. A is larger than B.",
+        "A equals 4. B equals 5. A is less than B."
+      ],
+      [
+        "A equals 17. B equals 13. A is larger than B.",
+        "A equals 13. B equals 17. A is less than B."
+      ],
+      [
+        "A equals 101. B equals 97. A is larger than B.",
+        "A equals 97. B equals 101. A is less than B."
+      ],
+      [
+        "A equals 5. B equals 5. B is the same as A.",
+        "A equals 5. B equals 5. B is the same as A."
+      ]
+    ],
+    "original": [
+      [
+        "A equals 1. B equals 8. A is less than B.",
+        "A equals 8. B equals 1. A is larger than B."
+      ],
+      [
+        "A equals 1. B equals 12. A is less than B.",
+        "A equals 12. B equals 1. A is larger than B."
+      ],
+      [
+        "A equals 1. B equals 24. A is less than B.",
+        "A equals 24. B equals 1. A is larger than B."
+      ],
+      [
+        "A equals 8. B equals 1. A is larger than B.",
+        "A equals 1. B equals 8. A is less than B."
+      ],
+      [
+        "A equals 12. B equals 1. A is larger than B.",
+        "A equals 1. B equals 12. A is less than B."
+      ],
+      [
+        "A equals 24. B equals 1. A is larger than B.",
+        "A equals 1. B equals 24. A is less than B."
+      ],
+      [
+        "A equals 1. B equals 1. A is the same as B.",
+        "A equals 1. B equals 1. A is the same as B."
+      ]
+    ],
+    "roles": [
+      {
+        "raw": [
+          -13.364405632019043,
+          -13.364405632019043
+        ],
+        "centered": [
+          -1.0071428962375806,
+          -1.0071428962375806
+        ]
+      },
+      {
+        "raw": [
+          -13.421496391296387,
+          -13.421496391296387
+        ],
+        "centered": [
+          -1.0667158624400264,
+          -1.0667158624400264
+        ]
+      },
+      {
+        "raw": [
+          -12.120576858520508,
+          -12.120576858520508
+        ],
+        "centered": [
+          -0.6910120507945186,
+          -0.6910120507945186
+        ]
+      },
+      {
+        "raw": [
+          -12.39976692199707,
+          -12.39976692199707
+        ],
+        "centered": [
+          -0.9823408126831055,
+          -0.9823408126831055
+        ]
+      },
+      {
+        "raw": [
+          -11.728239059448242,
+          -11.728239059448242
+        ],
+        "centered": [
+          1.6715855391129197,
+          1.6715855391129197
+        ]
+      },
+      {
+        "raw": [
+          -11.372350692749023,
+          -11.372350692749023
+        ],
+        "centered": [
+          2.0429473130599307,
+          2.0429473130599307
+        ]
+      },
+      {
+        "raw": [
+          -13.8121337890625,
+          -13.8121337890625
+        ],
+        "centered": [
+          -0.5029133091802188,
+          -0.5029133091802188
+        ]
+      },
+      {
+        "raw": [
+          -13.190391540527344,
+          -13.190391540527344
+        ],
+        "centered": [
+          0.14586121103037897,
+          0.14586121103037897
+        ]
+      },
+      {
+        "raw": [
+          -10.911357879638672,
+          -10.911357879638672
+        ],
+        "centered": [
+          -0.04540928550388502,
+          -0.04540928550388502
+        ]
+      },
+      {
+        "raw": [
+          -11.40476131439209,
+          -11.40476131439209
+        ],
+        "centered": [
+          -0.5602650435074515,
+          -0.5602650435074515
+        ]
+      },
+      {
+        "raw": [
+          -13.119671821594238,
+          -13.119671821594238
+        ],
+        "centered": [
+          0.21965570035188034,
+          0.21965570035188034
+        ]
+      },
+      {
+        "raw": [
+          -12.84283447265625,
+          -12.84283447265625
+        ],
+        "centered": [
+          0.5085294557654333,
+          0.5085294557654333
+        ]
+      },
+      {
+        "raw": [
+          -12.868268966674805,
+          -12.868268966674805
+        ],
+        "centered": [
+          -0.8050690111906625,
+          -0.8050690111906625
+        ]
+      },
+      {
+        "raw": [
+          -12.220698356628418,
+          -12.220698356628418
+        ],
+        "centered": [
+          -0.12934315722921558,
+          -0.12934315722921558
+        ]
+      },
+      {
+        "raw": [
+          -13.485748291015625,
+          -13.485748291015625
+        ],
+        "centered": [
+          -0.16233713730521887,
+          -0.16233713730521887
+        ]
+      },
+      {
+        "raw": [
+          -13.425997734069824,
+          -13.425997734069824
+        ],
+        "centered": [
+          -0.09998873005742674,
+          -0.09998873005742674
+        ]
+      },
+      {
+        "raw": [
+          -12.03381061553955,
+          -12.03381061553955
+        ],
+        "centered": [
+          1.3527282631915543,
+          1.3527282631915543
+        ]
+      },
+      {
+        "raw": [
+          -11.507990837097168,
+          -11.507990837097168
+        ],
+        "centered": [
+          1.901409771131432,
+          1.901409771131432
+        ]
+      },
+      {
+        "raw": [
+          -12.987876892089844,
+          -12.987876892089844
+        ],
+        "centered": [
+          0.35718084418255286,
+          0.35718084418255286
+        ]
+      },
+      {
+        "raw": [
+          -13.013081550598145,
+          -13.013081550598145
+        ],
+        "centered": [
+          0.3308803309564999,
+          0.3308803309564999
+        ]
+      },
+      {
+        "raw": [
+          -14.05064582824707,
+          -14.05064582824707
+        ],
+        "centered": [
+          -0.7517954370249879,
+          -0.7517954370249879
+        ]
+      },
+      {
+        "raw": [
+          -13.516550064086914,
+          -13.516550064086914
+        ],
+        "centered": [
+          -0.1944781179013466,
+          -0.1944781179013466
+        ]
+      },
+      {
+        "raw": [
+          -13.378578186035156,
+          -13.378578186035156
+        ],
+        "centered": [
+          -0.0505074625429906,
+          -0.0505074625429906
+        ]
+      },
+      {
+        "raw": [
+          -13.677942276000977,
+          -13.677942276000977
+        ],
+        "centered": [
+          -0.36288738250732483,
+          -0.36288738250732483
+        ]
+      }
+    ]
+  }
+}

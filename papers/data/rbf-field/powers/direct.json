@@ -1,0 +1,27 @@
+{
+  "fact": {
+    "baseline": 441,
+    "correct": 434,
+    "harms": 12,
+    "interval": [
+      -0.037109375,
+      0.005859375
+    ],
+    "repairs": 5
+  },
+  "literal_swaps": 3072,
+  "matched_vs_pair_head_changes": 8,
+  "max_signed_error": 1.4849232954361469e-15,
+  "role": {
+    "baseline": 478,
+    "correct": 471,
+    "harms": 12,
+    "interval": [
+      -0.037109375,
+      0.005859375
+    ],
+    "repairs": 5
+  },
+  "sources": 512,
+  "unique_returns": 285
+}

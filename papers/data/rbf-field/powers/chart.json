@@ -1,0 +1,113 @@
+{
+  "curve_gate": false,
+  "focused": {
+    "0": {
+      "native_retained": 21,
+      "nonempty": 189,
+      "permuted_expected": 0.30078125,
+      "reference_visits": 777
+    },
+    "1": {
+      "native_retained": 74,
+      "nonempty": 502,
+      "permuted_expected": 1.98828125,
+      "reference_visits": 10109
+    },
+    "depth": 13,
+    "minimum_hamming_histogram": [
+      189,
+      313,
+      10
+    ],
+    "one_bit_squared_chord_gain": 0.3076923076923077
+  },
+  "full": {
+    "0": {
+      "native_retained": 9,
+      "nonempty": 54,
+      "permuted_expected": 0.1328125,
+      "reference_visits": 103
+    },
+    "1": {
+      "native_retained": 55,
+      "nonempty": 342,
+      "permuted_expected": 1.005859375,
+      "reference_visits": 2111
+    },
+    "depth": 16,
+    "minimum_hamming_histogram": [
+      54,
+      288,
+      170
+    ],
+    "one_bit_squared_chord_gain": 0.25
+  },
+  "metadata": {
+    "fit_sha256": "1405491b2ea20323ed0b741a5ad26a77a350a3912d210ee4fb2772e77bf52da0",
+    "source": {
+      "source0": [
+        "e145208348796a606ca5d35ea7abe948449f5e1414b90f764dcaf533419cf7ef",
+        "a14318a800d586deff884422e6457cbedcb211825e83a9b6118bd95b21a47b25"
+      ],
+      "source192": [
+        "db3bf6a2da3733bbb7d1ac03ed964f14587cb2bb317a1827d16da83942495d20",
+        "a9b39e06c170935ecd98af9d303687560c45f81c6df107c1400285155ea8d1bc"
+      ],
+      "source384": [
+        "32e0df06b7501e42d2949b5d9239050e1becba641697791df5470f4af223dc06",
+        "bd1f6cb1ea8ec2737e2041614b8f80f467769387f09434ff70c6aa00900d1156"
+      ]
+    },
+    "texts_sha256": "31f83aa740ddaca90f5fb3d1a14f53d1ef36424a944db6eecce54f0ff1f5bebf"
+  },
+  "query_focus_diagnostic": 6,
+  "query_prefixes": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    30,
+    49,
+    62,
+    76,
+    91,
+    100,
+    110,
+    116,
+    123,
+    130,
+    139,
+    145
+  ],
+  "query_rows": 512,
+  "reference_focus": 13,
+  "reference_prefixes": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    227,
+    423,
+    705,
+    1115,
+    1599,
+    2355,
+    2939,
+    3252,
+    3800
+  ],
+  "reference_rows": 8507,
+  "rotation": {
+    "common_changes": 0,
+    "key_only_changes": 512,
+    "key_only_same_as_native": 0,
+    "max_squared_distance_error": 2.220446049250313e-16,
+    "same_as_native": 0
+  },
+  "two_pc_share": 0.16600843402409668
+}

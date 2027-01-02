@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q26 · Repair and harm</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c141a;color:#e7f0f4;font:16px/1.55 system-ui,sans-serif;--g:#7de3bd;--a:#ffac84;--b:#99bbff;--mute:#b1c2cc;--s:#30444f}
+main{width:min(1080px,93%);margin:30px auto 60px}.line,.opts{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.line{justify-content:space-between}
+header{border-bottom:1px solid var(--s);padding:0 0 18px}small,header{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--g)}
+h1{font-size:clamp(34px,5.2vw,60px);letter-spacing:-.045em;line-height:1.06;margin:32px 0 15px}
+h2{font-size:21px;line-height:1.2;letter-spacing:-.018em;margin:10px 0 14px}
+p{color:var(--mute);max-width:84ch;margin:10px 0}strong{color:#fff}.lead{font-size:19px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}section{background:#12212b;border:1px solid var(--s);border-radius:10px;margin-top:18px;padding:22px;min-width:0}
+select,input{font:inherit;max-width:100%;padding:8px 10px;border:1px solid #466170;border-radius:6px;background:#0c1820;color:#fff}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}th,td{border-bottom:1px solid var(--s);text-align:right;padding:9px}
+td:first-child,th:first-child{text-align:left;padding-left:0}th{color:var(--mute);font-size:12px}tr:hover{background:#1d303c}
+.scroll{overflow:auto}.g{color:var(--g)}.a{color:var(--a)}.b{color:var(--b)}.note{border-top:1px solid var(--s);padding-top:13px;font-size:14px}.opts,footer,.dim{color:var(--mute);font-size:14px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.trio div{border:1px solid var(--s);background:#0c1820;padding:13px;border-radius:6px}
+.trio b{display:block;font-size:28px}.trio span{font-size:13px}.bar{display:grid;grid-template-columns:75px 1fr 48px;gap:12px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums;margin:6px 0}
+.bar i{display:block;height:12px;border-radius:2px;background:currentColor}.bar b{text-align:right}
+#rows{max-height:420px}#rows th{position:sticky;top:0;background:#192e3d}#rows td:first-child{max-width:280px;white-space:normal;min-width:180px}
+#rows td:nth-child(2){white-space:normal;min-width:180px;text-align:left}#rows th:nth-child(2){text-align:left}footer{margin-top:22px}footer a{color:var(--b)}
+@media(max-width:800px){.grid{grid-template-columns:1fr;gap:0}section{padding:15px}.trio div{padding:9px}.trio b{font-size:22px}.trio span{font-size:12px}main{margin-top:18px}}
+</style>
+<main>
+<header class="line"><span>yubiOS &nbsp; / &nbsp; Q26</span><span>O*NET 27.0 &nbsp; / &nbsp; 22 groups</span></header>
+<h1>One extra repair.<br>One extra error.</h1>
+<p class="lead">At 109 checks, the full model and mutual information both earned <strong>10 net correct decisions</strong>. What changed was which titles they helped or hurt.</p>
+<p>872 titles embedded by Cloudflare BGE-M3 · 442 reference titles · 430 held out · 218 eligible first checks</p>
+<section><div class="line"><small>01 &nbsp; / &nbsp; Equal budgets</small>
+<select aria-label="Experiment" id="arm"><option value="primary">First check · primary</option><option value="sequential">Two steps · secondary</option><option value="joint">Choose a field · secondary</option></select></div>
+<h2 id="subtitle"></h2><div class="scroll" id="comparison"></div>
+<p id="test" aria-live="polite"></p></section>
+<div class="grid">
+<section><small>02 &nbsp; / &nbsp; All 218 first offers</small><h2>Two errors partly canceled</h2>
+<label class="dim">Forecast &nbsp;<select id="estimate"><option value="full">Full model</option><option value="direct">Q24 decomposition</option><option value="base">Base model</option></select></label>
+<div id="bars"></div><p id="rates" class="note"></p></section>
+<section><small>03 &nbsp; / &nbsp; Choices that differed</small><h2>Most gains came from shared checks</h2>
+<p>Compare the full model with</p>
+<select id="other" aria-label="Alternative ordering"><option value="information">Mutual information</option><option value="raw">Raw Q24</option><option value="repair">Repair only</option><option value="base">Base model</option></select>
+<div class="scroll" id="diff"></div><p class="note">The full ranking failed the paired test and the random-order test. Shuffling the answers sharply reduced accuracy. Evidence alignment mattered.</p></section></div>
+<section><small>04 &nbsp; / &nbsp; Audit first offers</small><h2>How did the winner change?</h2>
+<p>If every eligible first check were purchased, 79 winners would change.</p>
+<div class="trio"><div><b class="g">33</b><span>Wrong to right</span></div><div><b class="a">19</b><span>Right to wrong</span></div><div><b class="b">27</b><span>Wrong to wrong</span></div></div>
+<div class="opts"><input id="q" aria-label="Filter title, code or activity" placeholder="Title, code or activity">
+<select id="pick" aria-label="Queue"><option value="all">All eligible</option><option value="full">Full model</option><option value="information">Information</option><option value="raw">Raw Q24</option><option value="diff">Full vs information only</option></select>
+<select id="outcome" aria-label="Outcome"><option value="all">All outcomes</option><option>Repair</option><option>Harm</option><option>Wrong to wrong</option><option>Same winner</option></select></div>
+<p id="count" aria-live="polite"></p><div class="scroll" id="rows"></div>
+<p class="dim">The first two digits of the occupation code are the gold group. An answer is yes if the recorded activity importance is at least 3. Probability columns show the full model before disclosure. Unpurchased questions can be audited here because the archive contains their answers.</p></section>
+<footer>Title classification research only. No person is scored. Adapted from the <a href="https://www.onetcenter.org/db_releases.html">O*NET® 27.0 Database</a> by USDOL/ETA under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Ratings were thresholded and groups split for evaluation. USDOL/ETA has not endorsed these changes.</footer>
+</main>
+<script>
+const {summary,rows,diag}=__DATA__;
+const $=s=>document.getElementById(s),put=(id,t)=>$(id).textContent=t;
+const esc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+const sign=x=>(x>0?"+":"")+x;
+function table(id,h,v){$(id).innerHTML="<table><thead><tr>"+h.map(k=>"<th>"+k+"</th>").join("")+"</tr></thead><tbody>"+v.map(r=>"<tr>"+r.map(j=>"<td>"+j+"</td>").join("")+"</tr>").join("")+"</tbody></table>"}
+const names={full:"Full model",information:"Mutual information",base:"Base model",raw:"Raw Q24",repair:"Repair only",no_geometry:"Without geometry block",no_spectral:"Without spectral block",native:"Native predictors",avoid_harm:"Lowest harm first"};
+function compare(){
+ const k=$("arm").value,t=summary[k],n=t.eligible||t.n;
+ put("subtitle",t.budget+" checks · "+n+" records · "+t.free+" correct before any checks");
+ table("comparison",["Priority","Repairs","Harms","Net","Correct","Accuracy"],Object.keys(names).filter(a=>t.policies[a]).map(a=>{const p=t.policies[a];return [names[a],'<span class="g">'+p.repairs+'</span>','<span class="a">'+p.harms+'</span>',sign(p.net),p.correct,(100*p.correct/n).toFixed(1)+"%"]}));
+ put("test","Full minus information, "+sign(t.full_vs.information.net)+" correct. One-sided paired group p = "+t.full_vs.information.sign.upper_p.toFixed(4)+". "+(k==="primary"?"The primary advantage test failed.":"Secondary comparison with all 430 titles in the denominator."));
+}
+function bars(){
+ const v=diag.models[$("estimate").value];
+ $("bars").innerHTML=[["Repairs",v.expected_repairs,33],["Harms",v.expected_harms,19],["Net",v.expected_net,14]].map(([k,a,b])=>"<h2>"+k+"</h2>"+[["Forecast",a,"b"],["Actual",b,k==="Harms"?"a":"g"]].map(([key,x,c])=>'<div class="bar '+c+'"><span>'+key+'</span><i style="width:'+2.5*x+'%"></i><b>'+x.toFixed(1)+'</b></div>').join("")).join("");
+ put("rates","Exploratory ranking AUC was "+v.repair_auc.toFixed(3)+" for repairs and "+v.harm_auc.toFixed(3)+" for harms. A random ordering averages 0.500.");
+}
+function diff(){const d=diag.queue_differences[$("other").value];table("diff",["Purchases","Count","Repairs","Harms","Net"],[["Both",d.common],["Full only",d.full_only],["Other only",d.alternative_only]].map(([l,v])=>[l,v.n,v.repairs,v.harms,sign(v.net)]))}
+const statusOf=x=>x.observed===1?"Repair":x.observed===-1?"Harm":x.free===x.after?"Same winner":"Wrong to wrong";
+function list(){const s=$("q").value.toLowerCase(),o=$("outcome").value,p=$("pick").value;
+ const items=rows.filter(x=>(o==="all"||statusOf(x)===o)&&(p==="all"||x.selected.includes(p)||(p==="diff"&&x.selected.includes("full")!==x.selected.includes("information")))&&[x.title,x.activity,x.code].join(" ").toLowerCase().includes(s));
+ put("count",items.length+" records · "+sign(items.reduce((sum,x)=>sum+x.observed,0))+" net for those checks");
+ table("rows",["Occupation","Activity","Reply","P(repair)","P(harm)","Winner","Outcome"],items.map(x=>[esc(x.title)+"<br><small>"+esc(x.code)+"</small>",esc(x.activity),x.answer?"Yes":"No",x.repair.toFixed(3),x.harm.toFixed(3),esc(x.free)+" → "+esc(x.after),'<span class="'+(x.observed===1?"g":x.observed===-1?"a":"b")+'">'+statusOf(x)+"</span>"]));
+}
+$("arm").onchange=compare;$("estimate").onchange=bars;$("other").onchange=diff;for(const k of ["q","pick","outcome"])$(k).oninput=list;
+compare();bars();diff();list();
+</script></html>

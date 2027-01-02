@@ -1,0 +1,5495 @@
+{
+ "n": 658,
+ "references": 404,
+ "max_depth": 5,
+ "items_by_depth": {
+  "2": 190,
+  "3": 314,
+  "4": 139,
+  "5": 15
+ },
+ "lexical_leak": {
+  "items_naming_an_ancestor": 242,
+  "control_items": 416
+ },
+ "identities": {
+  "lens_unit_norm_max_error": 2.2204e-15,
+  "frame_eigen_residual": 8.517e-10
+ },
+ "reference_pc_share": [
+  0.069817,
+  0.050042,
+  0.032877,
+  0.032554,
+  0.027709,
+  0.02267,
+  0.021445,
+  0.018809,
+  0.01759,
+  0.017184,
+  0.015921,
+  0.014842
+ ],
+ "lens_power": 2.4242,
+ "median_gamma": {
+  "native": 0.50023,
+  "powered": 0.2465
+ },
+ "focal": {
+  "prefix_counts": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32,
+   63,
+   116,
+   181,
+   253,
+   303,
+   340,
+   358
+  ],
+  "gains": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   0.97728,
+   0.8807,
+   0.64186,
+   0.48315,
+   0.26018,
+   0.16622,
+   0.074425
+  ],
+  "n_star": 8
+ },
+ "resolution": {
+  "depth 1": {
+   "items": 658,
+   "pairs": 216150,
+   "within_pairs": 53770,
+   "kernels": [
+    {
+     "kernel": "linear (cosine)",
+     "T": 0.031284,
+     "z": 18.654,
+     "p_max_adjusted": 0.002
+    },
+    {
+     "kernel": "native rbf x1",
+     "T": 0.020066,
+     "z": 19.545,
+     "p_max_adjusted": 0.002
+    },
+    {
+     "kernel": "native rbf x4",
+     "T": 0.022358,
+     "z": 22.734,
+     "p_max_adjusted": 0.002
+    },
+    {
+     "kernel": "powered rbf x4",
+     "T": 0.025396,
+     "z": 106.54,
+     "p_max_adjusted": 0.002
+    }
+   ]
+  },
+  "depth 2 within depth 1": {
+   "items": 658,
+   "pairs": 53770,
+   "within_pairs": 7432,
+   "kernels": [
+    {
+     "kernel": "linear (cosine)",
+     "T": 0.023018,
+     "z": 7.6701,
+     "p_max_adjusted": 0.002
+    },
+    {
+     "kernel": "native rbf x1",
+     "T": 0.01658,
+     "z": 8.818,
+     "p_max_adjusted": 0.002
+    },
+    {
+     "kernel": "native rbf x4",
+     "T": 0.025929,
+     "z": 13.525,
+     "p_max_adjusted": 0.002
+    },
+    {
+     "kernel": "powered rbf x4",
+     "T": 0.04262,
+     "z": 40.573,
+     "p_max_adjusted": 0.002
+    }
+   ]
+  },
+  "depth 3 within depth 2": {
+   "items": 468,
+   "pairs": 6968,
+   "within_pairs": 507,
+   "kernels": [
+    {
+     "kernel": "linear (cosine)",
+     "T": 0.14591,
+     "z": 15.131,
+     "p_max_adjusted": 0.002
+    },
+    {
+     "kernel": "native rbf x1",
+     "T": 0.098196,
+     "z": 15.549,
+     "p_max_adjusted": 0.002
+    },
+    {
+     "kernel": "native rbf x4",
+     "T": 0.12739,
+     "z": 15.781,
+     "p_max_adjusted": 0.002
+    },
+    {
+     "kernel": "powered rbf x4",
+     "T": 0.11902,
+     "z": 16.59,
+     "p_max_adjusted": 0.002
+    }
+   ]
+  },
+  "depth 4 within depth 3": {
+   "items": 154,
+   "pairs": 367,
+   "within_pairs": 20,
+   "kernels": [
+    {
+     "kernel": "linear (cosine)",
+     "T": 0.08736,
+     "z": 1.8131,
+     "p_max_adjusted": 0.074
+    },
+    {
+     "kernel": "native rbf x1",
+     "T": 0.065593,
+     "z": 1.7052,
+     "p_max_adjusted": 0.088
+    },
+    {
+     "kernel": "native rbf x4",
+     "T": 0.11838,
+     "z": 1.3142,
+     "p_max_adjusted": 0.132
+    },
+    {
+     "kernel": "powered rbf x4",
+     "T": 0.10234,
+     "z": 1.589,
+     "p_max_adjusted": 0.1
+    }
+   ]
+  },
+  "depth 5 within depth 4": {
+   "items": 15,
+   "status": "no within or no between pairs"
+  }
+ },
+ "recognition": {
+  "prefix code, d = n* = 8": {
+   "all_pairs": {
+    "pairs": 216150,
+    "r": 0.1277,
+    "null_mean": 7.5514e-05,
+    "z": 63.443,
+    "p": 0.005
+   },
+   "within_root_family": {
+    "pairs": 53770,
+    "r": 0.099357,
+    "null_mean": -0.0044749,
+    "z": 12.687,
+    "p": 0.005
+   }
+  },
+  "prefix code, d = 12": {
+   "all_pairs": {
+    "pairs": 216150,
+    "r": 0.13156,
+    "null_mean": 6.062e-05,
+    "z": 64.059,
+    "p": 0.005
+   },
+   "within_root_family": {
+    "pairs": 53770,
+    "r": 0.1069,
+    "null_mean": -0.0046827,
+    "z": 14.11,
+    "p": 0.005
+   }
+  },
+  "UPGMA on linear (cosine)": {
+   "all_pairs": {
+    "pairs": 216150,
+    "r": 0.14091,
+    "null_mean": -0.00023916,
+    "z": 14.267,
+    "p": 0.005
+   },
+   "within_root_family": {
+    "pairs": 53770,
+    "r": 0.12612,
+    "null_mean": -0.0133,
+    "z": 15.067,
+    "p": 0.005
+   }
+  },
+  "UPGMA on native rbf x1": {
+   "all_pairs": {
+    "pairs": 216150,
+    "r": 0.15096,
+    "null_mean": -0.00029723,
+    "z": 15.756,
+    "p": 0.005
+   },
+   "within_root_family": {
+    "pairs": 53770,
+    "r": 0.13864,
+    "null_mean": -0.012757,
+    "z": 17.402,
+    "p": 0.005
+   }
+  },
+  "UPGMA on native rbf x4": {
+   "all_pairs": {
+    "pairs": 216150,
+    "r": 0.17347,
+    "null_mean": -0.00028483,
+    "z": 22.424,
+    "p": 0.005
+   },
+   "within_root_family": {
+    "pairs": 53770,
+    "r": 0.16449,
+    "null_mean": -0.014268,
+    "z": 25.456,
+    "p": 0.005
+   }
+  },
+  "UPGMA on powered rbf x4": {
+   "all_pairs": {
+    "pairs": 216150,
+    "r": 0.28585,
+    "null_mean": 0.00026382,
+    "z": 98.61,
+    "p": 0.005
+   },
+   "within_root_family": {
+    "pairs": 53770,
+    "r": 0.24836,
+    "null_mean": -0.0077919,
+    "z": 42.513,
+    "p": 0.005
+   }
+  }
+ },
+ "depth_map": [
+  {
+   "level": 1,
+   "items": 658,
+   "by_prefix": [
+    {
+     "d": 1,
+     "nmi": 0.038407,
+     "excess": 0.034973,
+     "z": 15.452
+    },
+    {
+     "d": 2,
+     "nmi": 0.14205,
+     "excess": 0.13407,
+     "z": 48.886
+    },
+    {
+     "d": 3,
+     "nmi": 0.19399,
+     "excess": 0.17848,
+     "z": 50.387
+    },
+    {
+     "d": 4,
+     "nmi": 0.2201,
+     "excess": 0.19131,
+     "z": 42.343
+    },
+    {
+     "d": 5,
+     "nmi": 0.26655,
+     "excess": 0.21477,
+     "z": 42.03
+    },
+    {
+     "d": 6,
+     "nmi": 0.27444,
+     "excess": 0.1838,
+     "z": 30.904
+    },
+    {
+     "d": 7,
+     "nmi": 0.30271,
+     "excess": 0.15916,
+     "z": 26.501
+    },
+    {
+     "d": 8,
+     "nmi": 0.33025,
+     "excess": 0.12649,
+     "z": 23.562
+    },
+    {
+     "d": 9,
+     "nmi": 0.35053,
+     "excess": 0.091737,
+     "z": 20.051
+    },
+    {
+     "d": 10,
+     "nmi": 0.3731,
+     "excess": 0.073149,
+     "z": 18.723
+    },
+    {
+     "d": 11,
+     "nmi": 0.38302,
+     "excess": 0.056386,
+     "z": 17.39
+    },
+    {
+     "d": 12,
+     "nmi": 0.3875,
+     "excess": 0.043077,
+     "z": 16.556
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "items": 658,
+   "by_prefix": [
+    {
+     "d": 1,
+     "nmi": 0.12821,
+     "excess": 0.050986,
+     "z": 13.889
+    },
+    {
+     "d": 2,
+     "nmi": 0.27005,
+     "excess": 0.11523,
+     "z": 25.111
+    },
+    {
+     "d": 3,
+     "nmi": 0.37206,
+     "excess": 0.13372,
+     "z": 27.333
+    },
+    {
+     "d": 4,
+     "nmi": 0.44386,
+     "excess": 0.12028,
+     "z": 26.577
+    },
+    {
+     "d": 5,
+     "nmi": 0.52901,
+     "excess": 0.11875,
+     "z": 27.684
+    },
+    {
+     "d": 6,
+     "nmi": 0.59155,
+     "excess": 0.096111,
+     "z": 26.817
+    },
+    {
+     "d": 7,
+     "nmi": 0.65246,
+     "excess": 0.07775,
+     "z": 24.976
+    },
+    {
+     "d": 8,
+     "nmi": 0.69925,
+     "excess": 0.057179,
+     "z": 26.28
+    },
+    {
+     "d": 9,
+     "nmi": 0.74042,
+     "excess": 0.045543,
+     "z": 24.504
+    },
+    {
+     "d": 10,
+     "nmi": 0.76999,
+     "excess": 0.039895,
+     "z": 31.002
+    },
+    {
+     "d": 11,
+     "nmi": 0.78707,
+     "excess": 0.034963,
+     "z": 31.36
+    },
+    {
+     "d": 12,
+     "nmi": 0.7942,
+     "excess": 0.028017,
+     "z": 28.784
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "items": 468,
+   "by_prefix": [
+    {
+     "d": 1,
+     "nmi": 0.17668,
+     "excess": 0.024507,
+     "z": 6.5384
+    },
+    {
+     "d": 2,
+     "nmi": 0.33611,
+     "excess": 0.047014,
+     "z": 11.745
+    },
+    {
+     "d": 3,
+     "nmi": 0.46595,
+     "excess": 0.052104,
+     "z": 14.206
+    },
+    {
+     "d": 4,
+     "nmi": 0.57298,
+     "excess": 0.047842,
+     "z": 14.289
+    },
+    {
+     "d": 5,
+     "nmi": 0.66144,
+     "excess": 0.039564,
+     "z": 16.647
+    },
+    {
+     "d": 6,
+     "nmi": 0.73621,
+     "excess": 0.0296,
+     "z": 15.817
+    },
+    {
+     "d": 7,
+     "nmi": 0.7991,
+     "excess": 0.022592,
+     "z": 17.93
+    },
+    {
+     "d": 8,
+     "nmi": 0.84532,
+     "excess": 0.018963,
+     "z": 20.156
+    },
+    {
+     "d": 9,
+     "nmi": 0.88007,
+     "excess": 0.01521,
+     "z": 19.696
+    },
+    {
+     "d": 10,
+     "nmi": 0.90145,
+     "excess": 0.01163,
+     "z": 19.456
+    },
+    {
+     "d": 11,
+     "nmi": 0.91681,
+     "excess": 0.011148,
+     "z": 25.09
+    },
+    {
+     "d": 12,
+     "nmi": 0.9241,
+     "excess": 0.0075864,
+     "z": 19.891
+    }
+   ]
+  },
+  {
+   "level": 4,
+   "items": 154,
+   "by_prefix": [
+    {
+     "d": 1,
+     "nmi": 0.22435,
+     "excess": 0.0012267,
+     "z": 0.23028
+    },
+    {
+     "d": 2,
+     "nmi": 0.41735,
+     "excess": 0.01026,
+     "z": 2.2187
+    },
+    {
+     "d": 3,
+     "nmi": 0.56236,
+     "excess": 0.012563,
+     "z": 3.3894
+    },
+    {
+     "d": 4,
+     "nmi": 0.68351,
+     "excess": 0.012089,
+     "z": 4.7864
+    },
+    {
+     "d": 5,
+     "nmi": 0.77078,
+     "excess": 0.0080901,
+     "z": 4.5128
+    },
+    {
+     "d": 6,
+     "nmi": 0.85057,
+     "excess": 0.0082101,
+     "z": 6.3093
+    },
+    {
+     "d": 7,
+     "nmi": 0.89413,
+     "excess": 0.0061561,
+     "z": 5.613
+    },
+    {
+     "d": 8,
+     "nmi": 0.92277,
+     "excess": 0.0042663,
+     "z": 5.4725
+    },
+    {
+     "d": 9,
+     "nmi": 0.94669,
+     "excess": 0.0043805,
+     "z": 9.7096
+    },
+    {
+     "d": 10,
+     "nmi": 0.95753,
+     "excess": 0.004326,
+     "z": 9.3334
+    },
+    {
+     "d": 11,
+     "nmi": 0.96887,
+     "excess": 0.0043348,
+     "z": 12.682
+    },
+    {
+     "d": 12,
+     "nmi": 0.97108,
+     "excess": 0.0017866,
+     "z": 5.6573
+    }
+   ]
+  },
+  {
+   "level": 5,
+   "items": 15,
+   "by_prefix": [
+    {
+     "d": 1,
+     "nmi": 0.39811,
+     "excess": -6.1062e-16,
+     "z": -0.99748
+    },
+    {
+     "d": 2,
+     "nmi": 0.62647,
+     "excess": -1.6653e-15,
+     "z": -0.99748
+    },
+    {
+     "d": 3,
+     "nmi": 0.7218,
+     "excess": -1.1102e-15,
+     "z": -0.99748
+    },
+    {
+     "d": 4,
+     "nmi": 0.8142,
+     "excess": -6.6613e-16,
+     "z": -0.99748
+    },
+    {
+     "d": 5,
+     "nmi": 0.91927,
+     "excess": -1.3323e-15,
+     "z": -0.99748
+    },
+    {
+     "d": 6,
+     "nmi": 0.93884,
+     "excess": -3.4417e-15,
+     "z": -0.99748
+    },
+    {
+     "d": 7,
+     "nmi": 0.93884,
+     "excess": -3.4417e-15,
+     "z": -0.99748
+    },
+    {
+     "d": 8,
+     "nmi": 0.96467,
+     "excess": -1.1102e-15,
+     "z": -0.99748
+    },
+    {
+     "d": 9,
+     "nmi": 0.96467,
+     "excess": -1.1102e-15,
+     "z": -0.99748
+    },
+    {
+     "d": 10,
+     "nmi": 0.98264,
+     "excess": -2.4425e-15,
+     "z": -0.99748
+    },
+    {
+     "d": 11,
+     "nmi": 0.98264,
+     "excess": -2.4425e-15,
+     "z": -0.99748
+    },
+    {
+     "d": 12,
+     "nmi": 0.98264,
+     "excess": -2.4425e-15,
+     "z": -0.99748
+    }
+   ]
+  }
+ ],
+ "control_without_lexical_leak": {
+  "resolution": {
+   "depth 1": {
+    "items": 416,
+    "pairs": 86320,
+    "within_pairs": 23763,
+    "kernels": [
+     {
+      "kernel": "linear (cosine)",
+      "T": 0.028258,
+      "z": 11.93,
+      "p_max_adjusted": 0.002
+     },
+     {
+      "kernel": "native rbf x1",
+      "T": 0.01829,
+      "z": 12.537,
+      "p_max_adjusted": 0.002
+     },
+     {
+      "kernel": "native rbf x4",
+      "T": 0.020938,
+      "z": 14.747,
+      "p_max_adjusted": 0.002
+     },
+     {
+      "kernel": "powered rbf x4",
+      "T": 0.025881,
+      "z": 59.558,
+      "p_max_adjusted": 0.002
+     }
+    ]
+   },
+   "depth 2 within depth 1": {
+    "items": 416,
+    "pairs": 23763,
+    "within_pairs": 3921,
+    "kernels": [
+     {
+      "kernel": "linear (cosine)",
+      "T": 0.011172,
+      "z": 4.8349,
+      "p_max_adjusted": 0.002
+     },
+     {
+      "kernel": "native rbf x1",
+      "T": 0.0086168,
+      "z": 5.5709,
+      "p_max_adjusted": 0.002
+     },
+     {
+      "kernel": "native rbf x4",
+      "T": 0.015673,
+      "z": 8.6762,
+      "p_max_adjusted": 0.002
+     },
+     {
+      "kernel": "powered rbf x4",
+      "T": 0.036031,
+      "z": 23.68,
+      "p_max_adjusted": 0.002
+     }
+    ]
+   },
+   "depth 3 within depth 2": {
+    "items": 282,
+    "pairs": 3710,
+    "within_pairs": 239,
+    "kernels": [
+     {
+      "kernel": "linear (cosine)",
+      "T": 0.15189,
+      "z": 12.16,
+      "p_max_adjusted": 0.002
+     },
+     {
+      "kernel": "native rbf x1",
+      "T": 0.10259,
+      "z": 12.761,
+      "p_max_adjusted": 0.002
+     },
+     {
+      "kernel": "native rbf x4",
+      "T": 0.13485,
+      "z": 13.73,
+      "p_max_adjusted": 0.002
+     },
+     {
+      "kernel": "powered rbf x4",
+      "T": 0.12882,
+      "z": 14.283,
+      "p_max_adjusted": 0.002
+     }
+    ]
+   },
+   "depth 4 within depth 3": {
+    "items": 94,
+    "pairs": 191,
+    "within_pairs": 5,
+    "kernels": [
+     {
+      "kernel": "linear (cosine)",
+      "T": 0.16388,
+      "z": 1.7321,
+      "p_max_adjusted": 0.096
+     },
+     {
+      "kernel": "native rbf x1",
+      "T": 0.12729,
+      "z": 1.7064,
+      "p_max_adjusted": 0.096
+     },
+     {
+      "kernel": "native rbf x4",
+      "T": 0.25218,
+      "z": 1.614,
+      "p_max_adjusted": 0.096
+     },
+     {
+      "kernel": "powered rbf x4",
+      "T": 0.23257,
+      "z": 2.2111,
+      "p_max_adjusted": 0.072
+     }
+    ]
+   },
+   "depth 5 within depth 4": {
+    "items": 7,
+    "status": "no within or no between pairs"
+   }
+  },
+  "recognition": {
+   "prefix code, d = n* = 8": {
+    "all_pairs": {
+     "pairs": 86320,
+     "r": 0.16376,
+     "null_mean": 0.00033517,
+     "z": 34.343,
+     "p": 0.005
+    },
+    "within_root_family": {
+     "pairs": 23763,
+     "r": 0.09131,
+     "null_mean": -0.0098627,
+     "z": 8.7513,
+     "p": 0.005
+    }
+   },
+   "UPGMA on native rbf x4": {
+    "all_pairs": {
+     "pairs": 86320,
+     "r": 0.17993,
+     "null_mean": 0.00046161,
+     "z": 16.464,
+     "p": 0.005
+    },
+    "within_root_family": {
+     "pairs": 23763,
+     "r": 0.14364,
+     "null_mean": -0.011449,
+     "z": 19.832,
+     "p": 0.005
+    }
+   }
+  }
+ },
+ "items": [
+  [
+   "WearableSizeGroupEnumeration",
+   "Thing>Intangible>Enumeration>SizeGroupEnumeration>WearableSizeGroupEnumeration",
+   "R",
+   0,
+   "001100100010"
+  ],
+  [
+   "TVSeason",
+   "Thing>CreativeWork>TVSeason",
+   "R",
+   0,
+   "100000010011"
+  ],
+  [
+   "PerformingGroup",
+   "Thing>Organization>PerformingGroup",
+   "R",
+   0,
+   "110110100010"
+  ],
+  [
+   "Patient",
+   "Thing>Intangible>Audience>MedicalAudience>Patient",
+   "R",
+   0,
+   "111110010000"
+  ],
+  [
+   "CovidTestingFacility",
+   "Thing>Organization>LocalBusiness>MedicalBusiness>MedicalClinic>CovidTestingFacility",
+   "R",
+   1,
+   "000010010111"
+  ],
+  [
+   "MedicalEvidenceLevel",
+   "Thing>Intangible>Enumeration>MedicalEnumeration>MedicalEvidenceLevel",
+   "F",
+   0,
+   "001100111011"
+  ],
+  [
+   "DigitalProductPassport",
+   "Thing>CreativeWork>Certification>DigitalProductPassport",
+   "R",
+   0,
+   "001100011100"
+  ],
+  [
+   "RegisterAction",
+   "Thing>Action>InteractAction>RegisterAction",
+   "R",
+   1,
+   "011001011010"
+  ],
+  [
+   "Recommendation",
+   "Thing>CreativeWork>Review>Recommendation",
+   "R",
+   1,
+   "011000001000"
+  ],
+  [
+   "Game",
+   "Thing>CreativeWork>Game",
+   "R",
+   0,
+   "010010100111"
+  ],
+  [
+   "MediaReview",
+   "Thing>CreativeWork>Review>MediaReview",
+   "F",
+   1,
+   "010000011000"
+  ],
+  [
+   "MediaSubscription",
+   "Thing>Intangible>MediaSubscription",
+   "R",
+   0,
+   "110110000001"
+  ],
+  [
+   "Consortium",
+   "Thing>Organization>Consortium",
+   "R",
+   1,
+   "011110011110"
+  ],
+  [
+   "ServicePeriod",
+   "Thing>Intangible>StructuredValue>ServicePeriod",
+   "R",
+   0,
+   "011011000011"
+  ],
+  [
+   "PaintAction",
+   "Thing>Action>CreateAction>PaintAction",
+   "R",
+   0,
+   "110100100100"
+  ],
+  [
+   "Credential",
+   "Thing>CreativeWork>Credential",
+   "R",
+   0,
+   "011110001101"
+  ],
+  [
+   "CoverArt",
+   "Thing>CreativeWork>VisualArtwork>CoverArt",
+   "R",
+   1,
+   "100001110100"
+  ],
+  [
+   "EventSeries",
+   "Thing>Event>EventSeries",
+   "R",
+   1,
+   "010010000110"
+  ],
+  [
+   "LearningResource",
+   "Thing>CreativeWork>LearningResource",
+   "R",
+   1,
+   "000000100101"
+  ],
+  [
+   "ParkingFacility",
+   "Thing>Place>CivicStructure>ParkingFacility",
+   "R",
+   0,
+   "101111100100"
+  ],
+  [
+   "VacationRental",
+   "Thing>Organization>LocalBusiness>LodgingBusiness>VacationRental",
+   "F",
+   1,
+   "111011000111"
+  ],
+  [
+   "SportsOrganization",
+   "Thing>Organization>SportsOrganization",
+   "R",
+   1,
+   "000110111010"
+  ],
+  [
+   "ActivateAction",
+   "Thing>Action>ControlAction>ActivateAction",
+   "R",
+   0,
+   "110100110011"
+  ],
+  [
+   "Periodical",
+   "Thing>CreativeWork>CreativeWorkSeries>Periodical",
+   "R",
+   0,
+   "010110001001"
+  ],
+  [
+   "Brand",
+   "Thing>Intangible>Brand",
+   "R",
+   0,
+   "011110001100"
+  ],
+  [
+   "AppendAction",
+   "Thing>Action>UpdateAction>AddAction>InsertAction>AppendAction",
+   "R",
+   0,
+   "111101101010"
+  ],
+  [
+   "ShippingConditions",
+   "Thing>Intangible>StructuredValue>ShippingConditions",
+   "F",
+   0,
+   "001001000001"
+  ],
+  [
+   "CancelAction",
+   "Thing>Action>OrganizeAction>PlanAction>CancelAction",
+   "R",
+   1,
+   "011000111010"
+  ],
+  [
+   "Mountain",
+   "Thing>Place>Landform>Mountain",
+   "R",
+   0,
+   "110111101000"
+  ],
+  [
+   "AudioObjectSnapshot",
+   "Thing>CreativeWork>MediaObject>AudioObject>AudioObjectSnapshot",
+   "R",
+   1,
+   "010101110100"
+  ],
+  [
+   "SiteNavigationElement",
+   "Thing>CreativeWork>WebPageElement>SiteNavigationElement",
+   "R",
+   0,
+   "100001011001"
+  ],
+  [
+   "ShippingDeliveryTime",
+   "Thing>Intangible>StructuredValue>ShippingDeliveryTime",
+   "R",
+   0,
+   "001001010001"
+  ],
+  [
+   "ReturnLabelSourceEnumeration",
+   "Thing>Intangible>Enumeration>ReturnLabelSourceEnumeration",
+   "R",
+   0,
+   "001100100000"
+  ],
+  [
+   "LinkRole",
+   "Thing>Intangible>Role>LinkRole",
+   "R",
+   1,
+   "000011011101"
+  ],
+  [
+   "DislikeAction",
+   "Thing>Action>AssessAction>ReactAction>DislikeAction",
+   "R",
+   0,
+   "111000101110"
+  ],
+  [
+   "DrawAction",
+   "Thing>Action>CreateAction>DrawAction",
+   "F",
+   0,
+   "110100100100"
+  ],
+  [
+   "ReservationPackage",
+   "Thing>Intangible>Reservation>ReservationPackage",
+   "R",
+   1,
+   "101111100010"
+  ],
+  [
+   "BoatTrip",
+   "Thing>Intangible>Trip>BoatTrip",
+   "R",
+   1,
+   "101011000000"
+  ],
+  [
+   "CourseInstance",
+   "Thing>Event>CourseInstance",
+   "R",
+   0,
+   "010110000011"
+  ],
+  [
+   "ITNonprofitType",
+   "Thing>Intangible>Enumeration>NonprofitType>ITNonprofitType",
+   "F",
+   1,
+   "001010110100"
+  ],
+  [
+   "CheckAction",
+   "Thing>Action>FindAction>CheckAction",
+   "R",
+   0,
+   "111100111110"
+  ],
+  [
+   "MovieClip",
+   "Thing>CreativeWork>Clip>MovieClip",
+   "R",
+   0,
+   "100101001010"
+  ],
+  [
+   "Volcano",
+   "Thing>Place>Landform>Volcano",
+   "F",
+   0,
+   "100011110110"
+  ],
+  [
+   "MusicPlaylist",
+   "Thing>CreativeWork>MusicPlaylist",
+   "R",
+   0,
+   "100101000010"
+  ],
+  [
+   "MeasurementTypeEnumeration",
+   "Thing>Intangible>Enumeration>MeasurementTypeEnumeration",
+   "R",
+   1,
+   "000100100000"
+  ],
+  [
+   "FundingScheme",
+   "Thing>Organization>FundingScheme",
+   "R",
+   1,
+   "001010010111"
+  ],
+  [
+   "RadioSeries",
+   "Thing>CreativeWork>CreativeWorkSeries>RadioSeries",
+   "F",
+   1,
+   "000000010111"
+  ],
+  [
+   "SizeGroupEnumeration",
+   "Thing>Intangible>Enumeration>SizeGroupEnumeration",
+   "F",
+   0,
+   "001100100010"
+  ],
+  [
+   "CreativeWorkSeason",
+   "Thing>CreativeWork>CreativeWorkSeason",
+   "R",
+   0,
+   "100110000010"
+  ],
+  [
+   "LodgingReservation",
+   "Thing>Intangible>Reservation>LodgingReservation",
+   "F",
+   1,
+   "000011001001"
+  ],
+  [
+   "Question",
+   "Thing>CreativeWork>Comment>Question",
+   "R",
+   0,
+   "010111001001"
+  ],
+  [
+   "Grant",
+   "Thing>Intangible>Grant",
+   "R",
+   0,
+   "011010100100"
+  ],
+  [
+   "TheaterEvent",
+   "Thing>Event>TheaterEvent",
+   "R",
+   1,
+   "100010101111"
+  ],
+  [
+   "CommunicateAction",
+   "Thing>Action>InteractAction>CommunicateAction",
+   "F",
+   0,
+   "110000000101"
+  ],
+  [
+   "OrderAction",
+   "Thing>Action>TradeAction>OrderAction",
+   "R",
+   0,
+   "111001001100"
+  ],
+  [
+   "PublicationEvent",
+   "Thing>Event>PublicationEvent",
+   "R",
+   1,
+   "010000000101"
+  ],
+  [
+   "Airline",
+   "Thing>Organization>Airline",
+   "R",
+   1,
+   "111011010011"
+  ],
+  [
+   "MedicalWebPage",
+   "Thing>CreativeWork>WebPage>MedicalWebPage",
+   "R",
+   1,
+   "100111011001"
+  ],
+  [
+   "VideoObjectSnapshot",
+   "Thing>CreativeWork>MediaObject>VideoObject>VideoObjectSnapshot",
+   "F",
+   1,
+   "010101110100"
+  ],
+  [
+   "CampingPitch",
+   "Thing>Place>Accommodation>CampingPitch",
+   "R",
+   1,
+   "010011100010"
+  ],
+  [
+   "MusicRecording",
+   "Thing>CreativeWork>MusicRecording",
+   "R",
+   0,
+   "100111000000"
+  ],
+  [
+   "ShippingService",
+   "Thing>Intangible>StructuredValue>ShippingService",
+   "F",
+   0,
+   "011000010101"
+  ],
+  [
+   "PlayGameAction",
+   "Thing>Action>ConsumeAction>PlayGameAction",
+   "R",
+   0,
+   "110001010011"
+  ],
+  [
+   "EUEnergyEfficiencyEnumeration",
+   "Thing>Intangible>Enumeration>EnergyEfficiencyEnumeration>EUEnergyEfficiencyEnumeration",
+   "R",
+   0,
+   "001000110011"
+  ],
+  [
+   "EventAttendanceModeEnumeration",
+   "Thing>Intangible>Enumeration>EventAttendanceModeEnumeration",
+   "F",
+   1,
+   "000000001111"
+  ],
+  [
+   "OfferForLease",
+   "Thing>Intangible>Offer>OfferForLease",
+   "R",
+   1,
+   "011011001111"
+  ],
+  [
+   "Physician",
+   "Thing>Organization>LocalBusiness>MedicalBusiness>Physician",
+   "R",
+   1,
+   "101110011010"
+  ],
+  [
+   "MerchantReturnPolicySeasonalOverride",
+   "Thing>Intangible>MerchantReturnPolicySeasonalOverride",
+   "R",
+   0,
+   "101001001010"
+  ],
+  [
+   "IncentiveType",
+   "Thing>Intangible>Enumeration>IncentiveType",
+   "R",
+   0,
+   "001100000000"
+  ],
+  [
+   "ReplyAction",
+   "Thing>Action>InteractAction>CommunicateAction>ReplyAction",
+   "R",
+   1,
+   "010001111000"
+  ],
+  [
+   "FoodEstablishment",
+   "Thing>Organization>LocalBusiness>FoodEstablishment",
+   "F",
+   0,
+   "101000011100"
+  ],
+  [
+   "Campground",
+   "Thing>Place>CivicStructure>Campground",
+   "F",
+   1,
+   "010011100010"
+  ],
+  [
+   "HobbyShop",
+   "Thing>Organization>LocalBusiness>Store>HobbyShop",
+   "R",
+   1,
+   "111110000100"
+  ],
+  [
+   "SaleEvent",
+   "Thing>Event>SaleEvent",
+   "R",
+   1,
+   "101000001101"
+  ],
+  [
+   "PerformingArtsTheater",
+   "Thing>Place>CivicStructure>PerformingArtsTheater",
+   "R",
+   0,
+   "100010100110"
+  ],
+  [
+   "AddAction",
+   "Thing>Action>UpdateAction>AddAction",
+   "F",
+   0,
+   "110101101110"
+  ],
+  [
+   "MedicalProcedureType",
+   "Thing>Intangible>Enumeration>MedicalEnumeration>MedicalProcedureType",
+   "F",
+   1,
+   "101100110011"
+  ],
+  [
+   "Continent",
+   "Thing>Place>Landform>Continent",
+   "R",
+   0,
+   "100111100000"
+  ],
+  [
+   "EmergencyService",
+   "Thing>Organization>LocalBusiness>EmergencyService",
+   "F",
+   0,
+   "111110010001"
+  ],
+  [
+   "AuthorizeAction",
+   "Thing>Action>OrganizeAction>AllocateAction>AuthorizeAction",
+   "F",
+   0,
+   "111101100101"
+  ],
+  [
+   "MusicEvent",
+   "Thing>Event>MusicEvent",
+   "R",
+   1,
+   "100010100011"
+  ],
+  [
+   "StatusEnumeration",
+   "Thing>Intangible>Enumeration>StatusEnumeration",
+   "R",
+   1,
+   "001100101011"
+  ],
+  [
+   "Seat",
+   "Thing>Intangible>Seat",
+   "R",
+   0,
+   "111011101011"
+  ],
+  [
+   "OnDemandEvent",
+   "Thing>Event>PublicationEvent>OnDemandEvent",
+   "F",
+   1,
+   "110100001011"
+  ],
+  [
+   "AssignAction",
+   "Thing>Action>OrganizeAction>AllocateAction>AssignAction",
+   "R",
+   1,
+   "111101101011"
+  ],
+  [
+   "FundingAgency",
+   "Thing>Organization>Project>FundingAgency",
+   "R",
+   1,
+   "011010010110"
+  ],
+  [
+   "CookAction",
+   "Thing>Action>CreateAction>CookAction",
+   "R",
+   0,
+   "111100100001"
+  ],
+  [
+   "ContactPoint",
+   "Thing>Intangible>StructuredValue>ContactPoint",
+   "R",
+   0,
+   "101011111100"
+  ],
+  [
+   "MediaObject",
+   "Thing>CreativeWork>MediaObject",
+   "R",
+   1,
+   "010101010100"
+  ],
+  [
+   "BodyOfWater",
+   "Thing>Place>Landform>BodyOfWater",
+   "F",
+   0,
+   "110111100100"
+  ],
+  [
+   "RadioEpisode",
+   "Thing>CreativeWork>Episode>RadioEpisode",
+   "R",
+   1,
+   "110110000010"
+  ],
+  [
+   "UKNonprofitType",
+   "Thing>Intangible>Enumeration>NonprofitType>UKNonprofitType",
+   "F",
+   1,
+   "001010111100"
+  ],
+  [
+   "UserReview",
+   "Thing>CreativeWork>Review>UserReview",
+   "R",
+   1,
+   "000000011000"
+  ],
+  [
+   "RsvpResponseType",
+   "Thing>Intangible>Enumeration>RsvpResponseType",
+   "R",
+   1,
+   "000000010011"
+  ],
+  [
+   "FinancialIncentive",
+   "Thing>Intangible>FinancialIncentive",
+   "R",
+   0,
+   "001000001111"
+  ],
+  [
+   "DENonprofitType",
+   "Thing>Intangible>Enumeration>NonprofitType>DENonprofitType",
+   "F",
+   1,
+   "001010111100"
+  ],
+  [
+   "Thesis",
+   "Thing>CreativeWork>Thesis",
+   "R",
+   0,
+   "010100001001"
+  ],
+  [
+   "ComicCoverArt",
+   "Thing>CreativeWork>ComicStory>ComicCoverArt",
+   "R",
+   0,
+   "100101111100"
+  ],
+  [
+   "3DModel",
+   "Thing>CreativeWork>MediaObject>3DModel",
+   "F",
+   1,
+   "000101010100"
+  ],
+  [
+   "SendAction",
+   "Thing>Action>TransferAction>SendAction",
+   "R",
+   1,
+   "011001110000"
+  ],
+  [
+   "ScreeningEvent",
+   "Thing>Event>ScreeningEvent",
+   "R",
+   0,
+   "100001000110"
+  ],
+  [
+   "AgreeAction",
+   "Thing>Action>AssessAction>ReactAction>AgreeAction",
+   "F",
+   0,
+   "111000101110"
+  ],
+  [
+   "LegalForceStatus",
+   "Thing>Intangible>Enumeration>StatusEnumeration>LegalForceStatus",
+   "R",
+   0,
+   "101100111010"
+  ],
+  [
+   "MonetaryAmountDistribution",
+   "Thing>Intangible>StructuredValue>QuantitativeValueDistribution>MonetaryAmountDistribution",
+   "F",
+   0,
+   "101100100111"
+  ],
+  [
+   "MeasurementMethodEnum",
+   "Thing>Intangible>Enumeration>MeasurementMethodEnum",
+   "F",
+   1,
+   "101101110011"
+  ],
+  [
+   "DonateAction",
+   "Thing>Action>TransferAction>DonateAction",
+   "F",
+   0,
+   "111010000100"
+  ],
+  [
+   "DeclarationOfConformity",
+   "Thing>CreativeWork>Certification>DeclarationOfConformity",
+   "F",
+   0,
+   "011100011000"
+  ],
+  [
+   "MerchantReturnEnumeration",
+   "Thing>Intangible>Enumeration>MerchantReturnEnumeration",
+   "R",
+   0,
+   "001000010000"
+  ],
+  [
+   "ActionStatusType",
+   "Thing>Intangible>Enumeration>StatusEnumeration>ActionStatusType",
+   "F",
+   0,
+   "110001111011"
+  ],
+  [
+   "Landform",
+   "Thing>Place>Landform",
+   "R",
+   0,
+   "000111100100"
+  ],
+  [
+   "MobileApplication",
+   "Thing>CreativeWork>SoftwareApplication>MobileApplication",
+   "R",
+   1,
+   "111101010101"
+  ],
+  [
+   "ComicSeries",
+   "Thing>CreativeWork>CreativeWorkSeries>Periodical>ComicSeries",
+   "R",
+   0,
+   "110100001010"
+  ],
+  [
+   "ParcelDelivery",
+   "Thing>Intangible>ParcelDelivery",
+   "R",
+   0,
+   "111010000100"
+  ],
+  [
+   "RsvpAction",
+   "Thing>Action>InteractAction>CommunicateAction>InformAction>RsvpAction",
+   "F",
+   0,
+   "111010001011"
+  ],
+  [
+   "PerformanceRole",
+   "Thing>Intangible>Role>PerformanceRole",
+   "F",
+   1,
+   "010010010111"
+  ],
+  [
+   "House",
+   "Thing>Place>Accommodation>House",
+   "F",
+   0,
+   "010111111100"
+  ],
+  [
+   "ConsumeAction",
+   "Thing>Action>ConsumeAction",
+   "F",
+   0,
+   "110100111001"
+  ],
+  [
+   "SatiricalArticle",
+   "Thing>CreativeWork>Article>SatiricalArticle",
+   "R",
+   1,
+   "010010011000"
+  ],
+  [
+   "BoardingPolicyType",
+   "Thing>Intangible>Enumeration>BoardingPolicyType",
+   "R",
+   0,
+   "101011000011"
+  ],
+  [
+   "ReserveAction",
+   "Thing>Action>OrganizeAction>PlanAction>ReserveAction",
+   "F",
+   1,
+   "010011110011"
+  ],
+  [
+   "BefriendAction",
+   "Thing>Action>InteractAction>BefriendAction",
+   "R",
+   1,
+   "010000110110"
+  ],
+  [
+   "SchoolDistrict",
+   "Thing>Place>AdministrativeArea>SchoolDistrict",
+   "R",
+   1,
+   "110110110111"
+  ],
+  [
+   "IncentiveQualifiedExpenseType",
+   "Thing>Intangible>Enumeration>IncentiveQualifiedExpenseType",
+   "F",
+   0,
+   "001000100001"
+  ],
+  [
+   "Atlas",
+   "Thing>CreativeWork>Atlas",
+   "R",
+   0,
+   "110100100100"
+  ],
+  [
+   "ReplaceAction",
+   "Thing>Action>UpdateAction>ReplaceAction",
+   "R",
+   0,
+   "111001111100"
+  ],
+  [
+   "TVSeries",
+   "Thing>CreativeWork>TVSeries",
+   "R",
+   1,
+   "000000010101"
+  ],
+  [
+   "DisagreeAction",
+   "Thing>Action>AssessAction>ReactAction>DisagreeAction",
+   "R",
+   0,
+   "011000101110"
+  ],
+  [
+   "Certification",
+   "Thing>CreativeWork>Certification",
+   "R",
+   0,
+   "011110011100"
+  ],
+  [
+   "CableOrSatelliteService",
+   "Thing>Intangible>Service>CableOrSatelliteService",
+   "R",
+   1,
+   "110110000101"
+  ],
+  [
+   "ChooseAction",
+   "Thing>Action>AssessAction>ChooseAction",
+   "F",
+   0,
+   "111100101010"
+  ],
+  [
+   "PlanAction",
+   "Thing>Action>OrganizeAction>PlanAction",
+   "R",
+   1,
+   "111000100011"
+  ],
+  [
+   "SuspendAction",
+   "Thing>Action>ControlAction>SuspendAction",
+   "F",
+   0,
+   "110100100011"
+  ],
+  [
+   "GovernmentOrganization",
+   "Thing>Organization>GovernmentOrganization",
+   "R",
+   1,
+   "111110011110"
+  ],
+  [
+   "PodcastEpisode",
+   "Thing>CreativeWork>Episode>PodcastEpisode",
+   "F",
+   1,
+   "100101001010"
+  ],
+  [
+   "LocationFeatureSpecification",
+   "Thing>Intangible>StructuredValue>PropertyValue>LocationFeatureSpecification",
+   "R",
+   1,
+   "011011100111"
+  ],
+  [
+   "OpinionNewsArticle",
+   "Thing>CreativeWork>Article>NewsArticle>OpinionNewsArticle",
+   "F",
+   1,
+   "010010011000"
+  ],
+  [
+   "ProgramMembership",
+   "Thing>Intangible>ProgramMembership",
+   "R",
+   0,
+   "011011010010"
+  ],
+  [
+   "NLNonprofitType",
+   "Thing>Intangible>Enumeration>NonprofitType>NLNonprofitType",
+   "R",
+   1,
+   "001010011100"
+  ],
+  [
+   "ParentAudience",
+   "Thing>Intangible>Audience>PeopleAudience>ParentAudience",
+   "F",
+   0,
+   "100101011111"
+  ],
+  [
+   "ControlAction",
+   "Thing>Action>ControlAction",
+   "R",
+   0,
+   "111001110111"
+  ],
+  [
+   "PodcastSeries",
+   "Thing>CreativeWork>CreativeWorkSeries>PodcastSeries",
+   "F",
+   0,
+   "010100000010"
+  ],
+  [
+   "WantAction",
+   "Thing>Action>AssessAction>ReactAction>WantAction",
+   "R",
+   0,
+   "111001101100"
+  ],
+  [
+   "ScheduleAction",
+   "Thing>Action>OrganizeAction>PlanAction>ScheduleAction",
+   "F",
+   1,
+   "010001110011"
+  ],
+  [
+   "AdultEntertainment",
+   "Thing>Organization>LocalBusiness>EntertainmentBusiness>AdultEntertainment",
+   "R",
+   0,
+   "101011010110"
+  ],
+  [
+   "FindAction",
+   "Thing>Action>FindAction",
+   "F",
+   1,
+   "010001111000"
+  ],
+  [
+   "FollowAction",
+   "Thing>Action>InteractAction>FollowAction",
+   "F",
+   1,
+   "010001010010"
+  ],
+  [
+   "DigitalDocumentPermissionType",
+   "Thing>Intangible>Enumeration>DigitalDocumentPermissionType",
+   "F",
+   0,
+   "110101011101"
+  ],
+  [
+   "ConferenceEvent",
+   "Thing>Event>ConferenceEvent",
+   "R",
+   1,
+   "100010101111"
+  ],
+  [
+   "State",
+   "Thing>Place>AdministrativeArea>State",
+   "F",
+   0,
+   "110110101000"
+  ],
+  [
+   "DataFeed",
+   "Thing>CreativeWork>Dataset>DataFeed",
+   "R",
+   0,
+   "000100011111"
+  ],
+  [
+   "SolveMathAction",
+   "Thing>Action>SolveMathAction",
+   "R",
+   1,
+   "110101011001"
+  ],
+  [
+   "CivicStructure",
+   "Thing>Place>CivicStructure",
+   "F",
+   0,
+   "100110101110"
+  ],
+  [
+   "IndividualPhysician",
+   "Thing>Organization>LocalBusiness>MedicalBusiness>Physician>IndividualPhysician",
+   "F",
+   1,
+   "011110110111"
+  ],
+  [
+   "ApplyAction",
+   "Thing>Action>OrganizeAction>ApplyAction",
+   "R",
+   1,
+   "011000011010"
+  ],
+  [
+   "UpdateAction",
+   "Thing>Action>UpdateAction",
+   "F",
+   0,
+   "111101111101"
+  ],
+  [
+   "MemberProgram",
+   "Thing>Intangible>MemberProgram",
+   "R",
+   0,
+   "011010010011"
+  ],
+  [
+   "LegislativeBuilding",
+   "Thing>Place>CivicStructure>GovernmentBuilding>LegislativeBuilding",
+   "R",
+   0,
+   "100110101100"
+  ],
+  [
+   "DeleteAction",
+   "Thing>Action>UpdateAction>DeleteAction",
+   "R",
+   0,
+   "110001111100"
+  ],
+  [
+   "Class",
+   "Thing>Intangible>Class",
+   "R",
+   0,
+   "000011100001"
+  ],
+  [
+   "Statement",
+   "Thing>CreativeWork>Statement",
+   "R",
+   0,
+   "010011101101"
+  ],
+  [
+   "ProfessionalService",
+   "Thing>Organization>LocalBusiness>ProfessionalService",
+   "R",
+   1,
+   "001010110100"
+  ],
+  [
+   "Episode",
+   "Thing>CreativeWork>Episode",
+   "R",
+   0,
+   "110110000010"
+  ],
+  [
+   "ViewAction",
+   "Thing>Action>ConsumeAction>ViewAction",
+   "R",
+   0,
+   "110101010101"
+  ],
+  [
+   "ExerciseAction",
+   "Thing>Action>PlayAction>ExerciseAction",
+   "R",
+   0,
+   "111110110011"
+  ],
+  [
+   "RiverBodyOfWater",
+   "Thing>Place>Landform>BodyOfWater>RiverBodyOfWater",
+   "F",
+   0,
+   "100111100100"
+  ],
+  [
+   "ComedyEvent",
+   "Thing>Event>ComedyEvent",
+   "R",
+   1,
+   "100010001111"
+  ],
+  [
+   "Menu",
+   "Thing>CreativeWork>Menu",
+   "R",
+   0,
+   "101111001110"
+  ],
+  [
+   "CreateAction",
+   "Thing>Action>CreateAction",
+   "F",
+   0,
+   "111000111111"
+  ],
+  [
+   "HyperTocEntry",
+   "Thing>CreativeWork>HyperTocEntry",
+   "R",
+   0,
+   "000101010110"
+  ],
+  [
+   "Waterfall",
+   "Thing>Place>Landform>BodyOfWater>Waterfall",
+   "R",
+   0,
+   "100011100100"
+  ],
+  [
+   "CheckOutAction",
+   "Thing>Action>InteractAction>CommunicateAction>CheckOutAction",
+   "R",
+   1,
+   "011001011010"
+  ],
+  [
+   "Resort",
+   "Thing>Organization>LocalBusiness>LodgingBusiness>Resort",
+   "F",
+   0,
+   "011011000010"
+  ],
+  [
+   "MediaEnumeration",
+   "Thing>Intangible>Enumeration>MediaEnumeration",
+   "R",
+   1,
+   "000101110010"
+  ],
+  [
+   "Poster",
+   "Thing>CreativeWork>Poster",
+   "R",
+   0,
+   "110110001001"
+  ],
+  [
+   "PlaceOfWorship",
+   "Thing>Place>CivicStructure>PlaceOfWorship",
+   "F",
+   1,
+   "110110100000"
+  ],
+  [
+   "VisualArtsEvent",
+   "Thing>Event>VisualArtsEvent",
+   "R",
+   1,
+   "100000100111"
+  ],
+  [
+   "DefinedTerm",
+   "Thing>Intangible>DefinedTerm",
+   "R",
+   0,
+   "010111101101"
+  ],
+  [
+   "WearableMeasurementTypeEnumeration",
+   "Thing>Intangible>Enumeration>MeasurementTypeEnumeration>WearableMeasurementTypeEnumeration",
+   "F",
+   0,
+   "001100110000"
+  ],
+  [
+   "GeoShape",
+   "Thing>Intangible>StructuredValue>GeoShape",
+   "F",
+   0,
+   "000111100101"
+  ],
+  [
+   "FlightReservation",
+   "Thing>Intangible>Reservation>FlightReservation",
+   "R",
+   1,
+   "000011001001"
+  ],
+  [
+   "StructuredValue",
+   "Thing>Intangible>StructuredValue",
+   "R",
+   0,
+   "000111100111"
+  ],
+  [
+   "ResumeAction",
+   "Thing>Action>ControlAction>ResumeAction",
+   "F",
+   0,
+   "110000110011"
+  ],
+  [
+   "CorrectionComment",
+   "Thing>CreativeWork>Comment>CorrectionComment",
+   "F",
+   1,
+   "100001111100"
+  ],
+  [
+   "Suite",
+   "Thing>Place>Accommodation>Suite",
+   "R",
+   1,
+   "000011100011"
+  ],
+  [
+   "BookSeries",
+   "Thing>CreativeWork>CreativeWorkSeries>BookSeries",
+   "R",
+   0,
+   "000101100110"
+  ],
+  [
+   "PeopleAudience",
+   "Thing>Intangible>Audience>PeopleAudience",
+   "R",
+   1,
+   "110100101111"
+  ],
+  [
+   "MedicalBusiness",
+   "Thing>Organization>LocalBusiness>MedicalBusiness",
+   "R",
+   1,
+   "011110010001"
+  ],
+  [
+   "DataCatalog",
+   "Thing>CreativeWork>DataCatalog",
+   "R",
+   0,
+   "100101111110"
+  ],
+  [
+   "OceanBodyOfWater",
+   "Thing>Place>Landform>BodyOfWater>OceanBodyOfWater",
+   "F",
+   0,
+   "100111100000"
+  ],
+  [
+   "AchieveAction",
+   "Thing>Action>AchieveAction",
+   "R",
+   1,
+   "110000111001"
+  ],
+  [
+   "Recipe",
+   "Thing>CreativeWork>HowTo>Recipe",
+   "R",
+   0,
+   "000101111011"
+  ],
+  [
+   "InsertAction",
+   "Thing>Action>UpdateAction>AddAction>InsertAction",
+   "F",
+   0,
+   "111101101011"
+  ],
+  [
+   "OccupationalExperienceRequirements",
+   "Thing>Intangible>OccupationalExperienceRequirements",
+   "R",
+   0,
+   "001000111111"
+  ],
+  [
+   "PublicationIssue",
+   "Thing>CreativeWork>PublicationIssue",
+   "R",
+   0,
+   "010110001000"
+  ],
+  [
+   "HealthPlanFormulary",
+   "Thing>Intangible>HealthPlanFormulary",
+   "R",
+   0,
+   "001100010001"
+  ],
+  [
+   "JoinAction",
+   "Thing>Action>InteractAction>JoinAction",
+   "F",
+   1,
+   "011011011010"
+  ],
+  [
+   "PaymentService",
+   "Thing>Intangible>Service>FinancialProduct>PaymentService",
+   "F",
+   1,
+   "111010010101"
+  ],
+  [
+   "SeaBodyOfWater",
+   "Thing>Place>Landform>BodyOfWater>SeaBodyOfWater",
+   "R",
+   0,
+   "100111100000"
+  ],
+  [
+   "FAQPage",
+   "Thing>CreativeWork>WebPage>FAQPage",
+   "F",
+   1,
+   "000111011000"
+  ],
+  [
+   "ShareAction",
+   "Thing>Action>InteractAction>CommunicateAction>ShareAction",
+   "R",
+   0,
+   "110100001001"
+  ],
+  [
+   "PaymentCard",
+   "Thing>Intangible>Service>FinancialProduct>PaymentCard",
+   "R",
+   0,
+   "111001000000"
+  ],
+  [
+   "Corporation",
+   "Thing>Organization>Corporation",
+   "R",
+   1,
+   "101010011110"
+  ],
+  [
+   "MedicalTrialDesign",
+   "Thing>Intangible>Enumeration>MedicalEnumeration>MedicalTrialDesign",
+   "R",
+   0,
+   "101100110011"
+  ],
+  [
+   "CurrencyConversionService",
+   "Thing>Intangible>Service>FinancialProduct>CurrencyConversionService",
+   "F",
+   1,
+   "111011010100"
+  ],
+  [
+   "PerformingArtsEvent",
+   "Thing>Event>PerformingArtsEvent",
+   "R",
+   1,
+   "010010000111"
+  ],
+  [
+   "EmployerAggregateRating",
+   "Thing>Intangible>Rating>AggregateRating>EmployerAggregateRating",
+   "R",
+   1,
+   "111100011110"
+  ],
+  [
+   "AuthenticateAction",
+   "Thing>Action>ControlAction>AuthenticateAction",
+   "R",
+   1,
+   "111001010001"
+  ],
+  [
+   "ItemPage",
+   "Thing>CreativeWork>WebPage>ItemPage",
+   "R",
+   0,
+   "100111001001"
+  ],
+  [
+   "GovernmentBenefitsType",
+   "Thing>Intangible>Enumeration>GovernmentBenefitsType",
+   "F",
+   0,
+   "001010010011"
+  ],
+  [
+   "DepartAction",
+   "Thing>Action>MoveAction>DepartAction",
+   "R",
+   0,
+   "111011111010"
+  ],
+  [
+   "Service",
+   "Thing>Intangible>Service",
+   "R",
+   0,
+   "111110011101"
+  ],
+  [
+   "UnitPriceSpecification",
+   "Thing>Intangible>StructuredValue>PriceSpecification>UnitPriceSpecification",
+   "F",
+   0,
+   "111110001101"
+  ],
+  [
+   "Manuscript",
+   "Thing>CreativeWork>Manuscript",
+   "R",
+   0,
+   "110100100000"
+  ],
+  [
+   "MonetaryAmount",
+   "Thing>Intangible>StructuredValue>MonetaryAmount",
+   "R",
+   0,
+   "001010100101"
+  ],
+  [
+   "Answer",
+   "Thing>CreativeWork>Comment>Answer",
+   "R",
+   0,
+   "111100101100"
+  ],
+  [
+   "DownloadAction",
+   "Thing>Action>TransferAction>DownloadAction",
+   "R",
+   0,
+   "110001010101"
+  ],
+  [
+   "InvestmentFund",
+   "Thing>Intangible>Service>FinancialProduct>InvestmentOrDeposit>InvestmentFund",
+   "F",
+   0,
+   "111110000100"
+  ],
+  [
+   "PriceTypeEnumeration",
+   "Thing>Intangible>Enumeration>PriceTypeEnumeration",
+   "R",
+   0,
+   "001000100000"
+  ],
+  [
+   "Dataset",
+   "Thing>CreativeWork>Dataset",
+   "F",
+   0,
+   "100110001101"
+  ],
+  [
+   "AcceptAction",
+   "Thing>Action>OrganizeAction>AllocateAction>AcceptAction",
+   "F",
+   1,
+   "011000110000"
+  ],
+  [
+   "VideoGame",
+   "Thing>CreativeWork>Game>VideoGame",
+   "F",
+   1,
+   "110000010111"
+  ],
+  [
+   "BroadcastEvent",
+   "Thing>Event>PublicationEvent>BroadcastEvent",
+   "R",
+   1,
+   "110000000011"
+  ],
+  [
+   "PresentationDigitalDocument",
+   "Thing>CreativeWork>DigitalDocument>PresentationDigitalDocument",
+   "R",
+   0,
+   "100111001001"
+  ],
+  [
+   "MediaGallery",
+   "Thing>CreativeWork>WebPage>CollectionPage>MediaGallery",
+   "F",
+   1,
+   "000010010000"
+  ],
+  [
+   "Course",
+   "Thing>CreativeWork>Course",
+   "R",
+   1,
+   "010010000011"
+  ],
+  [
+   "APIReference",
+   "Thing>CreativeWork>Article>TechArticle>APIReference",
+   "R",
+   0,
+   "000101111001"
+  ],
+  [
+   "GenderType",
+   "Thing>Intangible>Enumeration>GenderType",
+   "F",
+   1,
+   "101101111010"
+  ],
+  [
+   "Occupation",
+   "Thing>Intangible>Occupation",
+   "R",
+   0,
+   "111110111101"
+  ],
+  [
+   "CollectionPage",
+   "Thing>CreativeWork>WebPage>CollectionPage",
+   "R",
+   1,
+   "100001011000"
+  ],
+  [
+   "CheckInAction",
+   "Thing>Action>InteractAction>CommunicateAction>CheckInAction",
+   "F",
+   1,
+   "011001011010"
+  ],
+  [
+   "BuyAction",
+   "Thing>Action>TradeAction>BuyAction",
+   "F",
+   1,
+   "011000000100"
+  ],
+  [
+   "EnergyEfficiencyEnumeration",
+   "Thing>Intangible>Enumeration>EnergyEfficiencyEnumeration",
+   "R",
+   0,
+   "001110110011"
+  ],
+  [
+   "OfferForPurchase",
+   "Thing>Intangible>Offer>OfferForPurchase",
+   "F",
+   1,
+   "011001001111"
+  ],
+  [
+   "EntryPoint",
+   "Thing>Intangible>EntryPoint",
+   "R",
+   0,
+   "100111011111"
+  ],
+  [
+   "PostalCodeRangeSpecification",
+   "Thing>Intangible>StructuredValue>PostalCodeRangeSpecification",
+   "F",
+   0,
+   "001111100000"
+  ],
+  [
+   "EntertainmentBusiness",
+   "Thing>Organization>LocalBusiness>EntertainmentBusiness",
+   "F",
+   0,
+   "101010000110"
+  ],
+  [
+   "Claim",
+   "Thing>CreativeWork>Claim",
+   "R",
+   1,
+   "000001011100"
+  ],
+  [
+   "LoginAction",
+   "Thing>Action>ControlAction>LoginAction",
+   "F",
+   1,
+   "110101011001"
+  ],
+  [
+   "Conversation",
+   "Thing>CreativeWork>Conversation",
+   "R",
+   0,
+   "010001001110"
+  ],
+  [
+   "HowToItem",
+   "Thing>Intangible>ListItem>HowToItem",
+   "R",
+   0,
+   "111100101001"
+  ],
+  [
+   "ItemAvailability",
+   "Thing>Intangible>Enumeration>ItemAvailability",
+   "F",
+   0,
+   "101101001000"
+  ],
+  [
+   "AdministrativeArea",
+   "Thing>Place>AdministrativeArea",
+   "R",
+   0,
+   "111110100111"
+  ],
+  [
+   "Reservoir",
+   "Thing>Place>Landform>BodyOfWater>Reservoir",
+   "F",
+   0,
+   "110111100000"
+  ],
+  [
+   "MedicalCode",
+   "Thing>Intangible>DefinedTerm>CategoryCode>MedicalCode",
+   "F",
+   0,
+   "101110111011"
+  ],
+  [
+   "RVPark",
+   "Thing>Place>CivicStructure>RVPark",
+   "R",
+   1,
+   "101011000110"
+  ],
+  [
+   "ReturnAction",
+   "Thing>Action>TransferAction>ReturnAction",
+   "F",
+   0,
+   "111001101000"
+  ],
+  [
+   "SizeSystemEnumeration",
+   "Thing>Intangible>Enumeration>SizeSystemEnumeration",
+   "R",
+   0,
+   "001100110010"
+  ],
+  [
+   "LodgingBusiness",
+   "Thing>Organization>LocalBusiness>LodgingBusiness",
+   "R",
+   0,
+   "111011000010"
+  ],
+  [
+   "ChildrensEvent",
+   "Thing>Event>ChildrensEvent",
+   "R",
+   1,
+   "100000101111"
+  ],
+  [
+   "JobPosting",
+   "Thing>Intangible>JobPosting",
+   "R",
+   0,
+   "101111001011"
+  ],
+  [
+   "BroadcastChannel",
+   "Thing>Intangible>BroadcastChannel",
+   "R",
+   0,
+   "100101000111"
+  ],
+  [
+   "DrugPrescriptionStatus",
+   "Thing>Intangible>Enumeration>MedicalEnumeration>DrugPrescriptionStatus",
+   "F",
+   0,
+   "101100011001"
+  ],
+  [
+   "DepositAccount",
+   "Thing>Intangible>Service>FinancialProduct>BankAccount>DepositAccount",
+   "R",
+   1,
+   "111110000001"
+  ],
+  [
+   "AMRadioChannel",
+   "Thing>Intangible>BroadcastChannel>RadioChannel>AMRadioChannel",
+   "F",
+   1,
+   "100011010110"
+  ],
+  [
+   "WebPage",
+   "Thing>CreativeWork>WebPage",
+   "F",
+   0,
+   "000001011101"
+  ],
+  [
+   "RejectAction",
+   "Thing>Action>OrganizeAction>AllocateAction>RejectAction",
+   "R",
+   1,
+   "011000111000"
+  ],
+  [
+   "Canal",
+   "Thing>Place>Landform>BodyOfWater>Canal",
+   "R",
+   0,
+   "100011110100"
+  ],
+  [
+   "DrugCostCategory",
+   "Thing>Intangible>Enumeration>MedicalEnumeration>DrugCostCategory",
+   "R",
+   0,
+   "001100110000"
+  ],
+  [
+   "BusinessEvent",
+   "Thing>Event>BusinessEvent",
+   "R",
+   1,
+   "101010001101"
+  ],
+  [
+   "CategoryCodeSet",
+   "Thing>CreativeWork>DefinedTermSet>CategoryCodeSet",
+   "R",
+   0,
+   "101101101110"
+  ],
+  [
+   "InviteAction",
+   "Thing>Action>InteractAction>CommunicateAction>InviteAction",
+   "R",
+   1,
+   "111001001011"
+  ],
+  [
+   "Newspaper",
+   "Thing>CreativeWork>CreativeWorkSeries>Periodical>Newspaper",
+   "F",
+   0,
+   "010110001000"
+  ],
+  [
+   "Series",
+   "Thing>Intangible>Series",
+   "R",
+   0,
+   "000100011110"
+  ],
+  [
+   "ReturnMethodEnumeration",
+   "Thing>Intangible>Enumeration>ReturnMethodEnumeration",
+   "F",
+   0,
+   "001000000000"
+  ],
+  [
+   "WorkersUnion",
+   "Thing>Organization>WorkersUnion",
+   "R",
+   1,
+   "011010011110"
+  ],
+  [
+   "FilmAction",
+   "Thing>Action>CreateAction>FilmAction",
+   "R",
+   0,
+   "110101100101"
+  ],
+  [
+   "CompoundPriceSpecification",
+   "Thing>Intangible>StructuredValue>PriceSpecification>CompoundPriceSpecification",
+   "R",
+   1,
+   "001101100010"
+  ],
+  [
+   "Audience",
+   "Thing>Intangible>Audience",
+   "F",
+   0,
+   "111100101111"
+  ],
+  [
+   "WriteAction",
+   "Thing>Action>CreateAction>WriteAction",
+   "F",
+   0,
+   "110100011101"
+  ],
+  [
+   "ReservationStatusType",
+   "Thing>Intangible>Enumeration>StatusEnumeration>ReservationStatusType",
+   "R",
+   0,
+   "101001111011"
+  ],
+  [
+   "AmpStory",
+   "Thing>CreativeWork>AmpStory",
+   "R",
+   1,
+   "100101010101"
+  ],
+  [
+   "EmployeeRole",
+   "Thing>Intangible>Role>OrganizationRole>EmployeeRole",
+   "R",
+   1,
+   "001000111111"
+  ],
+  [
+   "CheckoutPage",
+   "Thing>CreativeWork>WebPage>CheckoutPage",
+   "R",
+   1,
+   "100001011001"
+  ],
+  [
+   "ComicIssue",
+   "Thing>CreativeWork>PublicationIssue>ComicIssue",
+   "F",
+   0,
+   "000100011010"
+  ],
+  [
+   "OfficeEquipmentStore",
+   "Thing>Organization>LocalBusiness>Store>OfficeEquipmentStore",
+   "F",
+   1,
+   "101011011100"
+  ],
+  [
+   "BoatReservation",
+   "Thing>Intangible>Reservation>BoatReservation",
+   "F",
+   1,
+   "000011001001"
+  ],
+  [
+   "CommentAction",
+   "Thing>Action>InteractAction>CommunicateAction>CommentAction",
+   "F",
+   0,
+   "110001111001"
+  ],
+  [
+   "OrganizeAction",
+   "Thing>Action>OrganizeAction",
+   "F",
+   0,
+   "111100110111"
+  ],
+  [
+   "EventStatusType",
+   "Thing>Intangible>Enumeration>StatusEnumeration>EventStatusType",
+   "F",
+   1,
+   "000010100111"
+  ],
+  [
+   "GatedResidenceCommunity",
+   "Thing>Place>Residence>GatedResidenceCommunity",
+   "R",
+   1,
+   "100010110110"
+  ],
+  [
+   "PriceComponentTypeEnumeration",
+   "Thing>Intangible>Enumeration>PriceComponentTypeEnumeration",
+   "R",
+   0,
+   "001100001010"
+  ],
+  [
+   "VoteAction",
+   "Thing>Action>AssessAction>ChooseAction>VoteAction",
+   "F",
+   0,
+   "111100101011"
+  ],
+  [
+   "BusinessAudience",
+   "Thing>Intangible>Audience>BusinessAudience",
+   "R",
+   1,
+   "011100001111"
+  ],
+  [
+   "SelfStorage",
+   "Thing>Organization>LocalBusiness>SelfStorage",
+   "R",
+   0,
+   "101011110100"
+  ],
+  [
+   "TypeAndQuantityNode",
+   "Thing>Intangible>StructuredValue>TypeAndQuantityNode",
+   "F",
+   1,
+   "001100001111"
+  ],
+  [
+   "Observation",
+   "Thing>Intangible>Observation",
+   "R",
+   0,
+   "000001101111"
+  ],
+  [
+   "Chapter",
+   "Thing>CreativeWork>Chapter",
+   "R",
+   0,
+   "010110101000"
+  ],
+  [
+   "SearchRescueOrganization",
+   "Thing>Organization>SearchRescueOrganization",
+   "R",
+   1,
+   "101011011110"
+  ],
+  [
+   "InteractionCounter",
+   "Thing>Intangible>StructuredValue>InteractionCounter",
+   "R",
+   0,
+   "000001111101"
+  ],
+  [
+   "TravelAction",
+   "Thing>Action>MoveAction>TravelAction",
+   "F",
+   0,
+   "111011000011"
+  ],
+  [
+   "LikeAction",
+   "Thing>Action>AssessAction>ReactAction>LikeAction",
+   "R",
+   0,
+   "111000101110"
+  ],
+  [
+   "EnvironmentalProductDeclaration",
+   "Thing>CreativeWork>Certification>EnvironmentalProductDeclaration",
+   "F",
+   0,
+   "001100101101"
+  ],
+  [
+   "AutomotiveBusiness",
+   "Thing>Organization>LocalBusiness>AutomotiveBusiness",
+   "F",
+   0,
+   "101001000100"
+  ],
+  [
+   "TouristAttraction",
+   "Thing>Place>TouristAttraction",
+   "R",
+   0,
+   "000011100100"
+  ],
+  [
+   "OpeningHoursSpecification",
+   "Thing>Intangible>StructuredValue>OpeningHoursSpecification",
+   "F",
+   1,
+   "001011101111"
+  ],
+  [
+   "TelevisionChannel",
+   "Thing>Intangible>BroadcastChannel>TelevisionChannel",
+   "R",
+   0,
+   "100101000111"
+  ],
+  [
+   "EducationalOrganization",
+   "Thing>Place>CivicStructure>EducationalOrganization",
+   "F",
+   0,
+   "101010011111"
+  ],
+  [
+   "QAPage",
+   "Thing>CreativeWork>WebPage>QAPage",
+   "F",
+   1,
+   "000111011001"
+  ],
+  [
+   "HowToStep",
+   "Thing>CreativeWork>HowToStep",
+   "R",
+   0,
+   "010101101001"
+  ],
+  [
+   "DeliveryMethod",
+   "Thing>Intangible>Enumeration>DeliveryMethod",
+   "F",
+   0,
+   "011000010101"
+  ],
+  [
+   "NewsMediaOrganization",
+   "Thing>Organization>NewsMediaOrganization",
+   "R",
+   1,
+   "110110011100"
+  ],
+  [
+   "AnalysisNewsArticle",
+   "Thing>CreativeWork>Article>NewsArticle>AnalysisNewsArticle",
+   "F",
+   1,
+   "010100011000"
+  ],
+  [
+   "DefenceEstablishment",
+   "Thing>Place>CivicStructure>GovernmentBuilding>DefenceEstablishment",
+   "R",
+   0,
+   "111111111000"
+  ],
+  [
+   "WarrantyScope",
+   "Thing>Intangible>Enumeration>WarrantyScope",
+   "R",
+   0,
+   "011000011100"
+  ],
+  [
+   "WorkBasedProgram",
+   "Thing>Intangible>EducationalOccupationalProgram>WorkBasedProgram",
+   "R",
+   0,
+   "011010010111"
+  ],
+  [
+   "Message",
+   "Thing>CreativeWork>Message",
+   "R",
+   0,
+   "110111001010"
+  ],
+  [
+   "QuantitativeValue",
+   "Thing>Intangible>StructuredValue>QuantitativeValue",
+   "R",
+   0,
+   "001101101111"
+  ],
+  [
+   "HyperToc",
+   "Thing>CreativeWork>HyperToc",
+   "R",
+   0,
+   "000101010110"
+  ],
+  [
+   "Specialty",
+   "Thing>Intangible>Enumeration>Specialty",
+   "F",
+   0,
+   "110110100001"
+  ],
+  [
+   "TouristInformationCenter",
+   "Thing>Organization>LocalBusiness>TouristInformationCenter",
+   "R",
+   0,
+   "101011011101"
+  ],
+  [
+   "SportsActivityLocation",
+   "Thing>Organization>LocalBusiness>SportsActivityLocation",
+   "F",
+   0,
+   "100011100111"
+  ],
+  [
+   "RadioClip",
+   "Thing>CreativeWork>Clip>RadioClip",
+   "F",
+   0,
+   "110110001010"
+  ],
+  [
+   "LandmarksOrHistoricalBuildings",
+   "Thing>Place>LandmarksOrHistoricalBuildings",
+   "R",
+   0,
+   "100111101100"
+  ],
+  [
+   "Order",
+   "Thing>Intangible>Order",
+   "R",
+   0,
+   "011001001000"
+  ],
+  [
+   "VideoGameClip",
+   "Thing>CreativeWork>Clip>VideoGameClip",
+   "R",
+   0,
+   "100101010010"
+  ],
+  [
+   "ImageGallery",
+   "Thing>CreativeWork>WebPage>CollectionPage>MediaGallery>ImageGallery",
+   "R",
+   1,
+   "100011011001"
+  ],
+  [
+   "OperatingSystem",
+   "Thing>CreativeWork>SoftwareApplication>OperatingSystem",
+   "F",
+   0,
+   "011110010111"
+  ],
+  [
+   "SearchResultsPage",
+   "Thing>CreativeWork>WebPage>SearchResultsPage",
+   "F",
+   1,
+   "100000011001"
+  ],
+  [
+   "DeactivateAction",
+   "Thing>Action>ControlAction>DeactivateAction",
+   "R",
+   0,
+   "110000110011"
+  ],
+  [
+   "TaxiReservation",
+   "Thing>Intangible>Reservation>TaxiReservation",
+   "R",
+   1,
+   "001011000001"
+  ],
+  [
+   "PaymentMethodType",
+   "Thing>Intangible>Enumeration>PaymentMethodType",
+   "R",
+   0,
+   "001000110001"
+  ],
+  [
+   "PawnShop",
+   "Thing>Organization>LocalBusiness>Store>PawnShop",
+   "R",
+   0,
+   "111010000100"
+  ],
+  [
+   "HowToSection",
+   "Thing>CreativeWork>HowToSection",
+   "R",
+   0,
+   "010100111011"
+  ],
+  [
+   "MedicalAudienceType",
+   "Thing>Intangible>Enumeration>MedicalEnumeration>MedicalAudienceType",
+   "F",
+   0,
+   "000100011001"
+  ],
+  [
+   "CriticReview",
+   "Thing>CreativeWork>Review>CriticReview",
+   "F",
+   1,
+   "010010011000"
+  ],
+  [
+   "Blog",
+   "Thing>CreativeWork>Blog",
+   "R",
+   0,
+   "010011011000"
+  ],
+  [
+   "OrderItem",
+   "Thing>Intangible>StructuredValue>OrderItem",
+   "F",
+   0,
+   "011101001000"
+  ],
+  [
+   "GovernmentService",
+   "Thing>Intangible>Service>GovernmentService",
+   "F",
+   1,
+   "111110011101"
+  ],
+  [
+   "RadioChannel",
+   "Thing>Intangible>BroadcastChannel>RadioChannel",
+   "F",
+   0,
+   "100101000110"
+  ],
+  [
+   "MusicAlbumProductionType",
+   "Thing>Intangible>Enumeration>MusicAlbumProductionType",
+   "R",
+   0,
+   "000000100010"
+  ],
+  [
+   "DigitalPlatformEnumeration",
+   "Thing>Intangible>Enumeration>DigitalPlatformEnumeration",
+   "F",
+   0,
+   "000101010111"
+  ],
+  [
+   "TipAction",
+   "Thing>Action>TradeAction>TipAction",
+   "R",
+   0,
+   "111000000101"
+  ],
+  [
+   "UnRegisterAction",
+   "Thing>Action>InteractAction>UnRegisterAction",
+   "R",
+   1,
+   "011011011010"
+  ],
+  [
+   "DriveWheelConfigurationValue",
+   "Thing>Intangible>Enumeration>QualitativeValue>DriveWheelConfigurationValue",
+   "R",
+   0,
+   "101101100111"
+  ],
+  [
+   "Rating",
+   "Thing>Intangible>Rating",
+   "F",
+   0,
+   "011111101010"
+  ],
+  [
+   "Play",
+   "Thing>CreativeWork>Play",
+   "R",
+   0,
+   "010010000110"
+  ],
+  [
+   "ItemListOrderType",
+   "Thing>Intangible>Enumeration>ItemListOrderType",
+   "F",
+   0,
+   "001101101011"
+  ],
+  [
+   "ApartmentComplex",
+   "Thing>Place>Residence>ApartmentComplex",
+   "F",
+   1,
+   "100010110111"
+  ],
+  [
+   "AccountingService",
+   "Thing>Organization>LocalBusiness>FinancialService>AccountingService",
+   "F",
+   1,
+   "011010010100"
+  ],
+  [
+   "SportsTeam",
+   "Thing>Organization>SportsOrganization>SportsTeam",
+   "F",
+   1,
+   "101010111111"
+  ],
+  [
+   "SocialEvent",
+   "Thing>Event>SocialEvent",
+   "R",
+   1,
+   "100010101111"
+  ],
+  [
+   "Legislation",
+   "Thing>CreativeWork>Legislation",
+   "R",
+   0,
+   "010110101000"
+  ],
+  [
+   "ArchiveComponent",
+   "Thing>CreativeWork>ArchiveComponent",
+   "R",
+   0,
+   "010101100101"
+  ],
+  [
+   "PriceSpecification",
+   "Thing>Intangible>StructuredValue>PriceSpecification",
+   "R",
+   1,
+   "001110100100"
+  ],
+  [
+   "MotorcycleRepair",
+   "Thing>Organization>LocalBusiness>AutomotiveBusiness>MotorcycleRepair",
+   "R",
+   0,
+   "101011110100"
+  ],
+  [
+   "ArchiveOrganization",
+   "Thing>Organization>LocalBusiness>ArchiveOrganization",
+   "F",
+   1,
+   "010110011100"
+  ],
+  [
+   "ActionAccessSpecification",
+   "Thing>Intangible>ActionAccessSpecification",
+   "R",
+   0,
+   "111100111011"
+  ],
+  [
+   "BreadcrumbList",
+   "Thing>Intangible>ItemList>BreadcrumbList",
+   "R",
+   1,
+   "000101001010"
+  ],
+  [
+   "Guide",
+   "Thing>CreativeWork>Guide",
+   "R",
+   0,
+   "010111001000"
+  ],
+  [
+   "ReturnFeesEnumeration",
+   "Thing>Intangible>Enumeration>ReturnFeesEnumeration",
+   "R",
+   0,
+   "001000000000"
+  ],
+  [
+   "PaymentMethod",
+   "Thing>Intangible>PaymentMethod",
+   "R",
+   0,
+   "001000000101"
+  ],
+  [
+   "PaymentChargeSpecification",
+   "Thing>Intangible>StructuredValue>PriceSpecification>PaymentChargeSpecification",
+   "F",
+   0,
+   "101000000001"
+  ],
+  [
+   "ClaimReview",
+   "Thing>CreativeWork>Review>ClaimReview",
+   "R",
+   1,
+   "010100011100"
+  ],
+  [
+   "LegalValueLevel",
+   "Thing>Intangible>Enumeration>LegalValueLevel",
+   "F",
+   0,
+   "101100111010"
+  ],
+  [
+   "FireStation",
+   "Thing>Place>CivicStructure>FireStation",
+   "F",
+   0,
+   "101011011010"
+  ],
+  [
+   "Invoice",
+   "Thing>Intangible>Invoice",
+   "R",
+   0,
+   "111100001000"
+  ],
+  [
+   "PhotographAction",
+   "Thing>Action>CreateAction>PhotographAction",
+   "R",
+   0,
+   "110101110101"
+  ],
+  [
+   "WebPageElement",
+   "Thing>CreativeWork>WebPageElement",
+   "F",
+   0,
+   "100101011101"
+  ],
+  [
+   "PublicationVolume",
+   "Thing>CreativeWork>PublicationVolume",
+   "R",
+   0,
+   "010110001000"
+  ],
+  [
+   "FinancialService",
+   "Thing>Organization>LocalBusiness>FinancialService",
+   "R",
+   0,
+   "101010010100"
+  ],
+  [
+   "SequentialArt",
+   "Thing>CreativeWork>Book>SequentialArt",
+   "R",
+   0,
+   "010100110101"
+  ],
+  [
+   "FMRadioChannel",
+   "Thing>Intangible>BroadcastChannel>RadioChannel>FMRadioChannel",
+   "R",
+   1,
+   "100111010110"
+  ],
+  [
+   "DanceGroup",
+   "Thing>Organization>PerformingGroup>DanceGroup",
+   "F",
+   0,
+   "100010100110"
+  ],
+  [
+   "SportsEvent",
+   "Thing>Event>SportsEvent",
+   "R",
+   1,
+   "100010101011"
+  ],
+  [
+   "EngineSpecification",
+   "Thing>Intangible>StructuredValue>EngineSpecification",
+   "R",
+   0,
+   "001011111110"
+  ],
+  [
+   "SocialMediaPosting",
+   "Thing>CreativeWork>Article>SocialMediaPosting",
+   "R",
+   0,
+   "010011011001"
+  ],
+  [
+   "HowToDirection",
+   "Thing>CreativeWork>HowToDirection",
+   "R",
+   0,
+   "111101111011"
+  ],
+  [
+   "MusicGroup",
+   "Thing>Organization>PerformingGroup>MusicGroup",
+   "R",
+   0,
+   "110110100010"
+  ],
+  [
+   "WPFooter",
+   "Thing>CreativeWork>WebPageElement>WPFooter",
+   "R",
+   0,
+   "100001111001"
+  ],
+  [
+   "RuntimePlatform",
+   "Thing>CreativeWork>SoftwareApplication>RuntimePlatform",
+   "R",
+   0,
+   "011110010111"
+  ],
+  [
+   "VisualArtwork",
+   "Thing>CreativeWork>VisualArtwork",
+   "F",
+   0,
+   "100101100100"
+  ],
+  [
+   "WebAPI",
+   "Thing>Intangible>Service>WebAPI",
+   "R",
+   0,
+   "100111010101"
+  ],
+  [
+   "RealEstateListing",
+   "Thing>CreativeWork>WebPage>RealEstateListing",
+   "R",
+   1,
+   "011011001110"
+  ],
+  [
+   "ResetPasswordAction",
+   "Thing>Action>ControlAction>ResetPasswordAction",
+   "F",
+   1,
+   "111001010001"
+  ],
+  [
+   "BusTrip",
+   "Thing>Intangible>Trip>BusTrip",
+   "F",
+   1,
+   "101011000000"
+  ],
+  [
+   "FoodEstablishmentReservation",
+   "Thing>Intangible>Reservation>FoodEstablishmentReservation",
+   "F",
+   1,
+   "001011001001"
+  ],
+  [
+   "TrainTrip",
+   "Thing>Intangible>Trip>TrainTrip",
+   "R",
+   1,
+   "101011000000"
+  ],
+  [
+   "Apartment",
+   "Thing>Place>Accommodation>Apartment",
+   "F",
+   0,
+   "010011100000"
+  ],
+  [
+   "ReviewNewsArticle",
+   "Thing>CreativeWork>Review>CriticReview>ReviewNewsArticle",
+   "F",
+   1,
+   "010000011100"
+  ],
+  [
+   "LiquorStore",
+   "Thing>Organization>LocalBusiness>Store>LiquorStore",
+   "F",
+   0,
+   "101110000100"
+  ],
+  [
+   "SoftwareSourceCode",
+   "Thing>CreativeWork>SoftwareSourceCode",
+   "R",
+   0,
+   "000100110101"
+  ],
+  [
+   "IPTCDigitalSourceEnumeration",
+   "Thing>Intangible>Enumeration>MediaEnumeration>IPTCDigitalSourceEnumeration",
+   "R",
+   0,
+   "000101010100"
+  ],
+  [
+   "MusicRelease",
+   "Thing>CreativeWork>MusicPlaylist>MusicRelease",
+   "F",
+   0,
+   "110100000010"
+  ],
+  [
+   "RadioBroadcastService",
+   "Thing>Intangible>Service>BroadcastService>RadioBroadcastService",
+   "F",
+   1,
+   "110100000101"
+  ],
+  [
+   "ImageObjectSnapshot",
+   "Thing>CreativeWork>MediaObject>ImageObject>ImageObjectSnapshot",
+   "R",
+   1,
+   "010101110100"
+  ],
+  [
+   "TVEpisode",
+   "Thing>CreativeWork>Episode>TVEpisode",
+   "F",
+   1,
+   "110110000010"
+  ],
+  [
+   "IgnoreAction",
+   "Thing>Action>AssessAction>IgnoreAction",
+   "F",
+   0,
+   "111001111110"
+  ],
+  [
+   "EndorsementRating",
+   "Thing>Intangible>Rating>EndorsementRating",
+   "R",
+   1,
+   "010001011111"
+  ],
+  [
+   "ConfirmAction",
+   "Thing>Action>InteractAction>CommunicateAction>InformAction>ConfirmAction",
+   "F",
+   1,
+   "011000111011"
+  ],
+  [
+   "MedicalSpecialty",
+   "Thing>Intangible>Enumeration>MedicalEnumeration>MedicalSpecialty",
+   "F",
+   0,
+   "010110110001"
+  ],
+  [
+   "Quiz",
+   "Thing>CreativeWork>LearningResource>Quiz",
+   "F",
+   0,
+   "101010101101"
+  ],
+  [
+   "ListenAction",
+   "Thing>Action>ConsumeAction>ListenAction",
+   "F",
+   0,
+   "110101010010"
+  ],
+  [
+   "BoatTerminal",
+   "Thing>Place>CivicStructure>BoatTerminal",
+   "R",
+   0,
+   "101011010100"
+  ],
+  [
+   "EmployerReview",
+   "Thing>CreativeWork>Review>EmployerReview",
+   "R",
+   1,
+   "011010011110"
+  ],
+  [
+   "BodyMeasurementTypeEnumeration",
+   "Thing>Intangible>Enumeration>MeasurementTypeEnumeration>BodyMeasurementTypeEnumeration",
+   "R",
+   0,
+   "000100100001"
+  ],
+  [
+   "Attorney",
+   "Thing>Organization>LocalBusiness>LegalService>Attorney",
+   "R",
+   1,
+   "001010010100"
+  ],
+  [
+   "BusReservation",
+   "Thing>Intangible>Reservation>BusReservation",
+   "R",
+   1,
+   "001011001001"
+  ],
+  [
+   "ListItem",
+   "Thing>Intangible>ListItem",
+   "F",
+   0,
+   "000101101011"
+  ],
+  [
+   "ProductCollection",
+   "Thing>CreativeWork>Collection>ProductCollection",
+   "R",
+   0,
+   "001100001010"
+  ],
+  [
+   "MedicalOrganization",
+   "Thing>Organization>MedicalOrganization",
+   "R",
+   1,
+   "111110111010"
+  ],
+  [
+   "DiagnosticLab",
+   "Thing>Organization>MedicalOrganization>DiagnosticLab",
+   "F",
+   0,
+   "111110010101"
+  ],
+  [
+   "ExchangeRateSpecification",
+   "Thing>Intangible>StructuredValue>ExchangeRateSpecification",
+   "F",
+   1,
+   "101101100101"
+  ],
+  [
+   "VirtualLocation",
+   "Thing>Intangible>VirtualLocation",
+   "R",
+   0,
+   "010011000101"
+  ],
+  [
+   "MiddleSchool",
+   "Thing>Place>CivicStructure>EducationalOrganization>MiddleSchool",
+   "F",
+   0,
+   "100010110001"
+  ],
+  [
+   "ReactAction",
+   "Thing>Action>AssessAction>ReactAction",
+   "R",
+   0,
+   "110000101101"
+  ],
+  [
+   "WebSite",
+   "Thing>CreativeWork>WebSite",
+   "R",
+   0,
+   "000111011100"
+  ],
+  [
+   "HealthInsurancePlan",
+   "Thing>Intangible>HealthInsurancePlan",
+   "R",
+   0,
+   "101110010010"
+  ],
+  [
+   "WPAdBlock",
+   "Thing>CreativeWork>WebPageElement>WPAdBlock",
+   "F",
+   0,
+   "101001011001"
+  ],
+  [
+   "LegalService",
+   "Thing>Organization>LocalBusiness>LegalService",
+   "F",
+   1,
+   "011010010100"
+  ],
+  [
+   "GeoCircle",
+   "Thing>Intangible>StructuredValue>GeoShape>GeoCircle",
+   "R",
+   1,
+   "000111110100"
+  ],
+  [
+   "EnergyStarEnergyEfficiencyEnumeration",
+   "Thing>Intangible>Enumeration>EnergyEfficiencyEnumeration>EnergyStarEnergyEfficiencyEnumeration",
+   "F",
+   0,
+   "001101111001"
+  ],
+  [
+   "Drawing",
+   "Thing>CreativeWork>Drawing",
+   "R",
+   0,
+   "110111100100"
+  ],
+  [
+   "MedicalAudience",
+   "Thing>Intangible>Audience>MedicalAudience",
+   "F",
+   1,
+   "100101011001"
+  ],
+  [
+   "DayOfWeek",
+   "Thing>Intangible>Enumeration>DayOfWeek",
+   "R",
+   0,
+   "000011011111"
+  ],
+  [
+   "PhysicalActivityCategory",
+   "Thing>Intangible>Enumeration>PhysicalActivityCategory",
+   "F",
+   0,
+   "101000110011"
+  ],
+  [
+   "GameServer",
+   "Thing>Intangible>GameServer",
+   "R",
+   0,
+   "100011010111"
+  ],
+  [
+   "MenuItem",
+   "Thing>Intangible>MenuItem",
+   "R",
+   0,
+   "101101001010"
+  ],
+  [
+   "TrackAction",
+   "Thing>Action>FindAction>TrackAction",
+   "R",
+   1,
+   "010001010010"
+  ],
+  [
+   "RepaymentSpecification",
+   "Thing>Intangible>StructuredValue>RepaymentSpecification",
+   "F",
+   1,
+   "101101100100"
+  ],
+  [
+   "Report",
+   "Thing>CreativeWork>Article>Report",
+   "F",
+   0,
+   "100110011100"
+  ],
+  [
+   "InvestmentOrDeposit",
+   "Thing>Intangible>Service>FinancialProduct>InvestmentOrDeposit",
+   "R",
+   1,
+   "011000000101"
+  ],
+  [
+   "GovernmentOffice",
+   "Thing>Organization>LocalBusiness>GovernmentOffice",
+   "R",
+   0,
+   "101111111100"
+  ],
+  [
+   "NGO",
+   "Thing>Organization>NGO",
+   "R",
+   1,
+   "101010111100"
+  ],
+  [
+   "DefinedTermSet",
+   "Thing>CreativeWork>DefinedTermSet",
+   "F",
+   0,
+   "010110101110"
+  ],
+  [
+   "BankAccount",
+   "Thing>Intangible>Service>FinancialProduct>BankAccount",
+   "F",
+   1,
+   "111010000001"
+  ],
+  [
+   "LoanOrCredit",
+   "Thing>Intangible>Service>FinancialProduct>LoanOrCredit",
+   "R",
+   1,
+   "111100000101"
+  ],
+  [
+   "OfferItemCondition",
+   "Thing>Intangible>Enumeration>OfferItemCondition",
+   "R",
+   0,
+   "101101101110"
+  ],
+  [
+   "FloorPlan",
+   "Thing>Intangible>FloorPlan",
+   "R",
+   0,
+   "000111100110"
+  ],
+  [
+   "AskPublicNewsArticle",
+   "Thing>CreativeWork>Article>NewsArticle>AskPublicNewsArticle",
+   "R",
+   1,
+   "010110011001"
+  ],
+  [
+   "WarrantyPromise",
+   "Thing>Intangible>StructuredValue>WarrantyPromise",
+   "R",
+   1,
+   "011100000101"
+  ],
+  [
+   "Syllabus",
+   "Thing>CreativeWork>LearningResource>Syllabus",
+   "R",
+   0,
+   "010100101011"
+  ],
+  [
+   "ComicStory",
+   "Thing>CreativeWork>ComicStory",
+   "F",
+   0,
+   "010101001000"
+  ],
+  [
+   "BedType",
+   "Thing>Intangible>Enumeration>QualitativeValue>BedType",
+   "F",
+   0,
+   "001011100001"
+  ],
+  [
+   "HealthPlanNetwork",
+   "Thing>Intangible>HealthPlanNetwork",
+   "R",
+   0,
+   "101110010011"
+  ],
+  [
+   "RentalCarReservation",
+   "Thing>Intangible>Reservation>RentalCarReservation",
+   "F",
+   1,
+   "001011001001"
+  ],
+  [
+   "AggregateRating",
+   "Thing>Intangible>Rating>AggregateRating",
+   "F",
+   1,
+   "101100101010"
+  ],
+  [
+   "MedicalDevicePurpose",
+   "Thing>Intangible>Enumeration>MedicalEnumeration>MedicalDevicePurpose",
+   "R",
+   0,
+   "001110110011"
+  ],
+  [
+   "BookmarkAction",
+   "Thing>Action>OrganizeAction>BookmarkAction",
+   "R",
+   0,
+   "101001111110"
+  ],
+  [
+   "TaxiService",
+   "Thing>Intangible>Service>TaxiService",
+   "F",
+   1,
+   "011011000001"
+  ],
+  [
+   "WinAction",
+   "Thing>Action>AchieveAction>WinAction",
+   "F",
+   0,
+   "111100101011"
+  ],
+  [
+   "NightClub",
+   "Thing>Organization>LocalBusiness>EntertainmentBusiness>NightClub",
+   "F",
+   0,
+   "100011100110"
+  ],
+  [
+   "MedicalScholarlyArticle",
+   "Thing>CreativeWork>Article>ScholarlyArticle>MedicalScholarlyArticle",
+   "F",
+   1,
+   "100110111001"
+  ],
+  [
+   "Hostel",
+   "Thing>Organization>LocalBusiness>LodgingBusiness>Hostel",
+   "R",
+   0,
+   "001011100011"
+  ],
+  [
+   "CollegeOrUniversity",
+   "Thing>Place>CivicStructure>EducationalOrganization>CollegeOrUniversity",
+   "R",
+   0,
+   "110110101001"
+  ],
+  [
+   "Reservation",
+   "Thing>Intangible>Reservation",
+   "R",
+   0,
+   "001011000001"
+  ],
+  [
+   "MemberProgramTier",
+   "Thing>Intangible>MemberProgramTier",
+   "R",
+   0,
+   "001000010011"
+  ],
+  [
+   "OnlineMarketplace",
+   "Thing>Organization>OnlineBusiness>OnlineStore>OnlineMarketplace",
+   "R",
+   0,
+   "101001011100"
+  ],
+  [
+   "SubscribeAction",
+   "Thing>Action>InteractAction>SubscribeAction",
+   "R",
+   1,
+   "010001010010"
+  ],
+  [
+   "ItemList",
+   "Thing>Intangible>ItemList",
+   "F",
+   0,
+   "000111001000"
+  ],
+  [
+   "Permit",
+   "Thing>Intangible>Permit",
+   "R",
+   0,
+   "111110001011"
+  ],
+  [
+   "QualitativeValue",
+   "Thing>Intangible>Enumeration>QualitativeValue",
+   "F",
+   0,
+   "001101100111"
+  ],
+  [
+   "Optician",
+   "Thing>Organization>LocalBusiness>MedicalBusiness>Optician",
+   "F",
+   0,
+   "101111011100"
+  ],
+  [
+   "MusicAlbum",
+   "Thing>CreativeWork>MusicPlaylist>MusicAlbum",
+   "R",
+   0,
+   "100101000010"
+  ],
+  [
+   "EndorseAction",
+   "Thing>Action>AssessAction>ReactAction>EndorseAction",
+   "F",
+   0,
+   "111001111110"
+  ],
+  [
+   "AdultOrientedEnumeration",
+   "Thing>Intangible>Enumeration>AdultOrientedEnumeration",
+   "R",
+   1,
+   "001100101010"
+  ],
+  [
+   "BedDetails",
+   "Thing>Intangible>BedDetails",
+   "R",
+   0,
+   "000111111001"
+  ],
+  [
+   "WPHeader",
+   "Thing>CreativeWork>WebPageElement>WPHeader",
+   "R",
+   0,
+   "100001011001"
+  ],
+  [
+   "Pharmacy",
+   "Thing>Organization>LocalBusiness>MedicalBusiness>Pharmacy",
+   "R",
+   0,
+   "101111111000"
+  ],
+  [
+   "AllocateAction",
+   "Thing>Action>OrganizeAction>AllocateAction",
+   "F",
+   0,
+   "111100111111"
+  ],
+  [
+   "PaymentStatusType",
+   "Thing>Intangible>Enumeration>StatusEnumeration>PaymentStatusType",
+   "F",
+   0,
+   "001001000001"
+  ],
+  [
+   "HousePainter",
+   "Thing>Organization>LocalBusiness>HomeAndConstructionBusiness>HousePainter",
+   "F",
+   0,
+   "101011110100"
+  ],
+  [
+   "EventReservation",
+   "Thing>Intangible>Reservation>EventReservation",
+   "F",
+   1,
+   "010011000001"
+  ],
+  [
+   "ContactPage",
+   "Thing>CreativeWork>WebPage>ContactPage",
+   "F",
+   1,
+   "100010011001"
+  ],
+  [
+   "InstallAction",
+   "Thing>Action>ConsumeAction>InstallAction",
+   "R",
+   0,
+   "111101010001"
+  ],
+  [
+   "MortgageLoan",
+   "Thing>Intangible>Service>FinancialProduct>LoanOrCredit>MortgageLoan",
+   "R",
+   0,
+   "011011100100"
+  ],
+  [
+   "CarUsageType",
+   "Thing>Intangible>Enumeration>CarUsageType",
+   "R",
+   0,
+   "011111100101"
+  ],
+  [
+   "TradeAction",
+   "Thing>Action>TradeAction",
+   "F",
+   0,
+   "111000000100"
+  ],
+  [
+   "MusicReleaseFormatType",
+   "Thing>Intangible>Enumeration>MusicReleaseFormatType",
+   "F",
+   0,
+   "100000000000"
+  ],
+  [
+   "LibrarySystem",
+   "Thing>Organization>LibrarySystem",
+   "R",
+   0,
+   "110110010110"
+  ],
+  [
+   "ReceiveAction",
+   "Thing>Action>TransferAction>ReceiveAction",
+   "R",
+   1,
+   "011001110000"
+  ],
+  [
+   "Hotel",
+   "Thing>Organization>LocalBusiness>LodgingBusiness>Hotel",
+   "R",
+   0,
+   "011011001001"
+  ],
+  [
+   "ExhibitionEvent",
+   "Thing>Event>ExhibitionEvent",
+   "R",
+   1,
+   "000010100101"
+  ],
+  [
+   "MovieSeries",
+   "Thing>CreativeWork>CreativeWorkSeries>MovieSeries",
+   "R",
+   0,
+   "100101100110"
+  ],
+  [
+   "SheetMusic",
+   "Thing>CreativeWork>SheetMusic",
+   "R",
+   0,
+   "100100010000"
+  ],
+  [
+   "DefinedRegion",
+   "Thing>Place>DefinedRegion",
+   "R",
+   0,
+   "001111110110"
+  ],
+  [
+   "WearAction",
+   "Thing>Action>ConsumeAction>UseAction>WearAction",
+   "F",
+   0,
+   "110000100001"
+  ],
+  [
+   "ShoppingCenter",
+   "Thing>Organization>LocalBusiness>ShoppingCenter",
+   "F",
+   0,
+   "101011100100"
+  ],
+  [
+   "SingleFamilyResidence",
+   "Thing>Place>Accommodation>House>SingleFamilyResidence",
+   "R",
+   0,
+   "100010110100"
+  ],
+  [
+   "BroadcastFrequencySpecification",
+   "Thing>Intangible>BroadcastFrequencySpecification",
+   "R",
+   0,
+   "101101010111"
+  ],
+  [
+   "TouristTrip",
+   "Thing>Intangible>Trip>TouristTrip",
+   "F",
+   1,
+   "010011100001"
+  ],
+  [
+   "Motel",
+   "Thing>Organization>LocalBusiness>LodgingBusiness>Motel",
+   "R",
+   0,
+   "001011111011"
+  ],
+  [
+   "Enumeration",
+   "Thing>Intangible>Enumeration",
+   "R",
+   0,
+   "000110101010"
+  ],
+  [
+   "LiteraryEvent",
+   "Thing>Event>LiteraryEvent",
+   "R",
+   1,
+   "100010101101"
+  ],
+  [
+   "BroadcastService",
+   "Thing>Intangible>Service>BroadcastService",
+   "F",
+   1,
+   "110100000101"
+  ],
+  [
+   "HotelRoom",
+   "Thing>Place>Accommodation>Room>HotelRoom",
+   "F",
+   1,
+   "000011110010"
+  ],
+  [
+   "LoseAction",
+   "Thing>Action>AchieveAction>LoseAction",
+   "R",
+   0,
+   "111000111010"
+  ],
+  [
+   "DigitalDocumentPermission",
+   "Thing>Intangible>DigitalDocumentPermission",
+   "R",
+   0,
+   "110101011101"
+  ],
+  [
+   "PhysicalExam",
+   "Thing>Intangible>Enumeration>MedicalEnumeration>PhysicalExam",
+   "F",
+   0,
+   "111110111001"
+  ],
+  [
+   "CreativeWorkSeries",
+   "Thing>CreativeWork>CreativeWorkSeries",
+   "F",
+   1,
+   "000100010110"
+  ],
+  [
+   "GiveAction",
+   "Thing>Action>TransferAction>GiveAction",
+   "F",
+   1,
+   "011001110000"
+  ],
+  [
+   "MusicAlbumReleaseType",
+   "Thing>Intangible>Enumeration>MusicAlbumReleaseType",
+   "R",
+   0,
+   "100000000010"
+  ],
+  [
+   "WPSideBar",
+   "Thing>CreativeWork>WebPageElement>WPSideBar",
+   "F",
+   0,
+   "100001011000"
+  ],
+  [
+   "HowToTool",
+   "Thing>Intangible>ListItem>HowToItem>HowToTool",
+   "R",
+   0,
+   "111100111001"
+  ],
+  [
+   "QuoteAction",
+   "Thing>Action>TradeAction>QuoteAction",
+   "R",
+   0,
+   "111001101110"
+  ],
+  [
+   "ResearchOrganization",
+   "Thing>Organization>ResearchOrganization",
+   "R",
+   1,
+   "101110111110"
+  ],
+  [
+   "ReportageNewsArticle",
+   "Thing>CreativeWork>Article>NewsArticle>ReportageNewsArticle",
+   "R",
+   1,
+   "010010011100"
+  ],
+  [
+   "MobilePhoneStore",
+   "Thing>Organization>LocalBusiness>Store>MobilePhoneStore",
+   "F",
+   1,
+   "101011010100"
+  ],
+  [
+   "BookFormatType",
+   "Thing>Intangible>Enumeration>BookFormatType",
+   "F",
+   0,
+   "100000111001"
+  ],
+  [
+   "DrinkAction",
+   "Thing>Action>ConsumeAction>DrinkAction",
+   "R",
+   0,
+   "110000110000"
+  ],
+  [
+   "Project",
+   "Thing>Organization>Project",
+   "F",
+   1,
+   "011110111111"
+  ],
+  [
+   "TVClip",
+   "Thing>CreativeWork>Clip>TVClip",
+   "F",
+   0,
+   "110110001010"
+  ],
+  [
+   "TheaterGroup",
+   "Thing>Organization>PerformingGroup>TheaterGroup",
+   "F",
+   0,
+   "110110001110"
+  ],
+  [
+   "OfferShippingDetails",
+   "Thing>Intangible>StructuredValue>OfferShippingDetails",
+   "F",
+   0,
+   "001001000100"
+  ],
+  [
+   "DeliveryChargeSpecification",
+   "Thing>Intangible>StructuredValue>PriceSpecification>DeliveryChargeSpecification",
+   "R",
+   0,
+   "111000000001"
+  ],
+  [
+   "ReviewAction",
+   "Thing>Action>AssessAction>ReviewAction",
+   "R",
+   0,
+   "111000101110"
+  ],
+  [
+   "AskAction",
+   "Thing>Action>InteractAction>CommunicateAction>AskAction",
+   "F",
+   1,
+   "011001111000"
+  ],
+  [
+   "MedicalImagingTechnique",
+   "Thing>Intangible>Enumeration>MedicalEnumeration>MedicalImagingTechnique",
+   "R",
+   0,
+   "000110110001"
+  ],
+  [
+   "GeoCoordinates",
+   "Thing>Intangible>StructuredValue>GeoCoordinates",
+   "F",
+   0,
+   "110111101111"
+  ],
+  [
+   "MathSolver",
+   "Thing>CreativeWork>MathSolver",
+   "R",
+   0,
+   "111100110111"
+  ],
+  [
+   "LendAction",
+   "Thing>Action>TransferAction>LendAction",
+   "R",
+   1,
+   "011001110000"
+  ],
+  [
+   "TouristDestination",
+   "Thing>Place>TouristDestination",
+   "R",
+   1,
+   "010011100001"
+  ],
+  [
+   "HowToSupply",
+   "Thing>Intangible>ListItem>HowToItem>HowToSupply",
+   "F",
+   0,
+   "111101110001"
+  ],
+  [
+   "NutritionInformation",
+   "Thing>Intangible>StructuredValue>NutritionInformation",
+   "R",
+   0,
+   "101001111001"
+  ],
+  [
+   "FulfillmentTypeEnumeration",
+   "Thing>Intangible>Enumeration>FulfillmentTypeEnumeration",
+   "F",
+   0,
+   "101000000101"
+  ],
+  [
+   "SeekToAction",
+   "Thing>Action>SeekToAction",
+   "R",
+   1,
+   "110001010011"
+  ],
+  [
+   "OrganizationRole",
+   "Thing>Intangible>Role>OrganizationRole",
+   "F",
+   1,
+   "011110111111"
+  ],
+  [
+   "GeospatialGeometry",
+   "Thing>Intangible>GeospatialGeometry",
+   "R",
+   0,
+   "010111110101"
+  ],
+  [
+   "VideoGallery",
+   "Thing>CreativeWork>WebPage>CollectionPage>MediaGallery>VideoGallery",
+   "R",
+   1,
+   "100000011001"
+  ],
+  [
+   "MarryAction",
+   "Thing>Action>InteractAction>MarryAction",
+   "R",
+   0,
+   "111010101001"
+  ],
+  [
+   "RefundTypeEnumeration",
+   "Thing>Intangible>Enumeration>RefundTypeEnumeration",
+   "R",
+   0,
+   "001000000000"
+  ],
+  [
+   "BackgroundNewsArticle",
+   "Thing>CreativeWork>Article>NewsArticle>BackgroundNewsArticle",
+   "F",
+   1,
+   "010110011000"
+  ],
+  [
+   "Clip",
+   "Thing>CreativeWork>Clip",
+   "R",
+   0,
+   "110110001010"
+  ],
+  [
+   "AlignmentObject",
+   "Thing>Intangible>AlignmentObject",
+   "R",
+   1,
+   "010101101111"
+  ],
+  [
+   "Room",
+   "Thing>Place>Accommodation>Room",
+   "R",
+   1,
+   "010111110010"
+  ],
+  [
+   "AggregateOffer",
+   "Thing>Intangible>Offer>AggregateOffer",
+   "R",
+   1,
+   "001001000110"
+  ],
+  [
+   "ReadAction",
+   "Thing>Action>ConsumeAction>ReadAction",
+   "F",
+   0,
+   "110101011001"
+  ],
+  [
+   "Review",
+   "Thing>CreativeWork>Review",
+   "F",
+   0,
+   "101101101000"
+  ],
+  [
+   "DrugPregnancyCategory",
+   "Thing>Intangible>Enumeration>MedicalEnumeration>DrugPregnancyCategory",
+   "F",
+   0,
+   "001100111001"
+  ],
+  [
+   "MenuSection",
+   "Thing>CreativeWork>MenuSection",
+   "R",
+   0,
+   "011110100010"
+  ],
+  [
+   "EatAction",
+   "Thing>Action>ConsumeAction>EatAction",
+   "R",
+   0,
+   "110101110000"
+  ],
+  [
+   "LiveBlogPosting",
+   "Thing>CreativeWork>Article>SocialMediaPosting>BlogPosting>LiveBlogPosting",
+   "R",
+   1,
+   "010000011001"
+  ],
+  [
+   "HealthTopicContent",
+   "Thing>CreativeWork>WebContent>HealthTopicContent",
+   "R",
+   1,
+   "000100011001"
+  ],
+  [
+   "ShortStory",
+   "Thing>CreativeWork>ShortStory",
+   "R",
+   0,
+   "010110101001"
+  ],
+  [
+   "BrokerageAccount",
+   "Thing>Intangible>Service>FinancialProduct>InvestmentOrDeposit>BrokerageAccount",
+   "R",
+   0,
+   "111110010101"
+  ],
+  [
+   "TextDigitalDocument",
+   "Thing>CreativeWork>DigitalDocument>TextDigitalDocument",
+   "F",
+   0,
+   "100101011100"
+  ],
+  [
+   "EducationalOccupationalCredential",
+   "Thing>CreativeWork>Credential>EducationalOccupationalCredential",
+   "F",
+   1,
+   "011110101001"
+  ],
+  [
+   "Offer",
+   "Thing>Intangible>Offer",
+   "F",
+   0,
+   "011001000101"
+  ],
+  [
+   "SellAction",
+   "Thing>Action>TradeAction>SellAction",
+   "F",
+   1,
+   "011000000100"
+  ],
+  [
+   "PhysiciansOffice",
+   "Thing>Organization>LocalBusiness>MedicalBusiness>Physician>PhysiciansOffice",
+   "R",
+   0,
+   "101110111000"
+  ],
+  [
+   "BusinessFunction",
+   "Thing>Intangible>Enumeration>BusinessFunction",
+   "R",
+   0,
+   "011000000111"
+  ],
+  [
+   "DataDownload",
+   "Thing>CreativeWork>MediaObject>DataDownload",
+   "F",
+   0,
+   "100101010110"
+  ],
+  [
+   "MediaManipulationRatingEnumeration",
+   "Thing>Intangible>Enumeration>MediaManipulationRatingEnumeration",
+   "F",
+   0,
+   "000001110101"
+  ],
+  [
+   "StatisticalPopulation",
+   "Thing>Intangible>StatisticalPopulation",
+   "R",
+   0,
+   "000111100111"
+  ],
+  [
+   "IncentiveStatus",
+   "Thing>Intangible>Enumeration>IncentiveStatus",
+   "R",
+   0,
+   "001001111011"
+  ],
+  [
+   "CertificationStatusEnumeration",
+   "Thing>Intangible>Enumeration>CertificationStatusEnumeration",
+   "F",
+   0,
+   "001000111010"
+  ],
+  [
+   "Cooperative",
+   "Thing>Organization>Cooperative",
+   "R",
+   1,
+   "111110011110"
+  ],
+  [
+   "HealthPlanCostSharingSpecification",
+   "Thing>Intangible>HealthPlanCostSharingSpecification",
+   "R",
+   0,
+   "001100011001"
+  ],
+  [
+   "RadioSeason",
+   "Thing>CreativeWork>CreativeWorkSeason>RadioSeason",
+   "F",
+   0,
+   "100000010011"
+  ],
+  [
+   "QuantitativeValueDistribution",
+   "Thing>Intangible>StructuredValue>QuantitativeValueDistribution",
+   "F",
+   0,
+   "101101101111"
+  ],
+  [
+   "LocalBusiness",
+   "Thing>Organization>LocalBusiness",
+   "F",
+   1,
+   "011010000100"
+  ],
+  [
+   "Property",
+   "Thing>Intangible>Property",
+   "R",
+   0,
+   "011101101111"
+  ],
+  [
+   "ServiceChannel",
+   "Thing>Intangible>ServiceChannel",
+   "R",
+   0,
+   "111111011101"
+  ],
+  [
+   "DigitalDocument",
+   "Thing>CreativeWork>DigitalDocument",
+   "R",
+   0,
+   "100101001101"
+  ],
+  [
+   "FoodService",
+   "Thing>Intangible>Service>FoodService",
+   "F",
+   1,
+   "111110000001"
+  ],
+  [
+   "PlayAction",
+   "Thing>Action>PlayAction",
+   "F",
+   1,
+   "010000110010"
+  ],
+  [
+   "ExercisePlan",
+   "Thing>CreativeWork>ExercisePlan",
+   "R",
+   0,
+   "011110110011"
+  ],
+  [
+   "SteeringPositionValue",
+   "Thing>Intangible>Enumeration>QualitativeValue>SteeringPositionValue",
+   "R",
+   0,
+   "101111101011"
+  ],
+  [
+   "DiscoverAction",
+   "Thing>Action>FindAction>DiscoverAction",
+   "F",
+   0,
+   "110101101101"
+  ],
+  [
+   "PayAction",
+   "Thing>Action>TradeAction>PayAction",
+   "R",
+   0,
+   "101001000110"
+  ],
+  [
+   "InformAction",
+   "Thing>Action>InteractAction>CommunicateAction>InformAction",
+   "F",
+   0,
+   "110001011001"
+  ],
+  [
+   "ComputerLanguage",
+   "Thing>Intangible>ComputerLanguage",
+   "R",
+   0,
+   "000010110101"
+  ],
+  [
+   "GameServerStatus",
+   "Thing>Intangible>Enumeration>StatusEnumeration>GameServerStatus",
+   "F",
+   0,
+   "100011010111"
+  ],
+  [
+   "Comment",
+   "Thing>CreativeWork>Comment",
+   "F",
+   1,
+   "010001111100"
+  ],
+  [
+   "BedAndBreakfast",
+   "Thing>Organization>LocalBusiness>LodgingBusiness>BedAndBreakfast",
+   "R",
+   0,
+   "000011110001"
+  ],
+  [
+   "EducationEvent",
+   "Thing>Event>EducationEvent",
+   "R",
+   1,
+   "100010101111"
+  ],
+  [
+   "AboutPage",
+   "Thing>CreativeWork>WebPage>AboutPage",
+   "F",
+   1,
+   "100010011001"
+  ],
+  [
+   "HVACBusiness",
+   "Thing>Organization>LocalBusiness>HomeAndConstructionBusiness>HVACBusiness",
+   "F",
+   0,
+   "101010010100"
+  ],
+  [
+   "MedicalObservationalStudyDesign",
+   "Thing>Intangible>Enumeration>MedicalEnumeration>MedicalObservationalStudyDesign",
+   "R",
+   0,
+   "000100110011"
+  ],
+  [
+   "InstantaneousEvent",
+   "Thing>Intangible>StructuredValue>InstantaneousEvent",
+   "R",
+   0,
+   "110011001010"
+  ],
+  [
+   "SizeSpecification",
+   "Thing>Intangible>Enumeration>QualitativeValue>SizeSpecification",
+   "F",
+   0,
+   "000100100111"
+  ],
+  [
+   "SpeakableSpecification",
+   "Thing>Intangible>SpeakableSpecification",
+   "R",
+   0,
+   "000101101101"
+  ],
+  [
+   "InfectiousAgentClass",
+   "Thing>Intangible>Enumeration>MedicalEnumeration>InfectiousAgentClass",
+   "R",
+   0,
+   "000010110011"
+  ],
+  [
+   "OwnershipInfo",
+   "Thing>Intangible>StructuredValue>OwnershipInfo",
+   "F",
+   1,
+   "001101001111"
+  ],
+  [
+   "Residence",
+   "Thing>Place>Residence",
+   "R",
+   1,
+   "110111110110"
+  ],
+  [
+   "TechArticle",
+   "Thing>CreativeWork>Article>TechArticle",
+   "F",
+   1,
+   "000100111001"
+  ],
+  [
+   "DanceEvent",
+   "Thing>Event>DanceEvent",
+   "R",
+   1,
+   "100010101111"
+  ],
+  [
+   "MoveAction",
+   "Thing>Action>MoveAction",
+   "R",
+   1,
+   "011011110010"
+  ],
+  [
+   "CompleteDataFeed",
+   "Thing>CreativeWork>Dataset>DataFeed>CompleteDataFeed",
+   "R",
+   1,
+   "000101011110"
+  ],
+  [
+   "Barcode",
+   "Thing>CreativeWork>MediaObject>ImageObject>Barcode",
+   "R",
+   0,
+   "100101000100"
+  ],
+  [
+   "Schedule",
+   "Thing>Intangible>Schedule",
+   "R",
+   0,
+   "010010000011"
+  ],
+  [
+   "ConstraintNode",
+   "Thing>Intangible>ConstraintNode",
+   "R",
+   0,
+   "000101110111"
+  ],
+  [
+   "Language",
+   "Thing>Intangible>Language",
+   "R",
+   0,
+   "000011110100"
+  ],
+  [
+   "OfferCatalog",
+   "Thing>Intangible>ItemList>OfferCatalog",
+   "R",
+   1,
+   "001100001110"
+  ],
+  [
+   "StatisticalVariable",
+   "Thing>Intangible>ConstraintNode>StatisticalVariable",
+   "F",
+   1,
+   "000111110111"
+  ],
+  [
+   "MedicalClinic",
+   "Thing>Organization>LocalBusiness>MedicalBusiness>MedicalClinic",
+   "R",
+   0,
+   "011110110001"
+  ],
+  [
+   "MoneyTransfer",
+   "Thing>Action>TransferAction>MoneyTransfer",
+   "F",
+   0,
+   "111011000000"
+  ],
+  [
+   "EducationalOccupationalProgram",
+   "Thing>Intangible>EducationalOccupationalProgram",
+   "F",
+   0,
+   "011110000111"
+  ],
+  [
+   "MedicalStudyStatus",
+   "Thing>Intangible>Enumeration>MedicalEnumeration>MedicalStudyStatus",
+   "F",
+   0,
+   "100100111011"
+  ],
+  [
+   "LeaveAction",
+   "Thing>Action>InteractAction>LeaveAction",
+   "R",
+   1,
+   "011011111010"
+  ],
+  [
+   "PropertyValue",
+   "Thing>Intangible>StructuredValue>PropertyValue",
+   "R",
+   0,
+   "000011101111"
+  ],
+  [
+   "ProfilePage",
+   "Thing>CreativeWork>WebPage>ProfilePage",
+   "R",
+   1,
+   "100011011001"
+  ],
+  [
+   "OnlineBusiness",
+   "Thing>Organization>OnlineBusiness",
+   "F",
+   1,
+   "011010011000"
+  ],
+  [
+   "MapCategoryType",
+   "Thing>Intangible>Enumeration>MapCategoryType",
+   "R",
+   1,
+   "100101100010"
+  ],
+  [
+   "Trip",
+   "Thing>Intangible>Trip",
+   "R",
+   0,
+   "110111101010"
+  ],
+  [
+   "DataFeedItem",
+   "Thing>Intangible>DataFeedItem",
+   "R",
+   0,
+   "100101011110"
+  ],
+  [
+   "PreOrderAction",
+   "Thing>Action>TradeAction>PreOrderAction",
+   "F",
+   0,
+   "111001011100"
+  ],
+  [
+   "TransferAction",
+   "Thing>Action>TransferAction",
+   "R",
+   0,
+   "110001100101"
+  ],
+  [
+   "RentAction",
+   "Thing>Action>TradeAction>RentAction",
+   "R",
+   0,
+   "011011000100"
+  ],
+  [
+   "PoliticalParty",
+   "Thing>Organization>PoliticalParty",
+   "R",
+   1,
+   "101010111111"
+  ],
+  [
+   "LakeBodyOfWater",
+   "Thing>Place>Landform>BodyOfWater>LakeBodyOfWater",
+   "F",
+   0,
+   "100111100000"
+  ],
+  [
+   "AssessAction",
+   "Thing>Action>AssessAction",
+   "F",
+   1,
+   "110000101000"
+  ],
+  [
+   "FinancialProduct",
+   "Thing>Intangible>Service>FinancialProduct",
+   "R",
+   1,
+   "011110000100"
+  ],
+  [
+   "OrderStatus",
+   "Thing>Intangible>Enumeration>StatusEnumeration>OrderStatus",
+   "F",
+   0,
+   "101001111011"
+  ],
+  [
+   "TakeAction",
+   "Thing>Action>TransferAction>TakeAction",
+   "F",
+   1,
+   "011001110000"
+  ],
+  [
+   "TieAction",
+   "Thing>Action>AchieveAction>TieAction",
+   "F",
+   0,
+   "111000101011"
+  ],
+  [
+   "WatchAction",
+   "Thing>Action>ConsumeAction>WatchAction",
+   "F",
+   0,
+   "110001010101"
+  ],
+  [
+   "CDCPMDRecord",
+   "Thing>Intangible>StructuredValue>CDCPMDRecord",
+   "F",
+   0,
+   "000111010011"
+  ],
+  [
+   "AdvertiserContentArticle",
+   "Thing>CreativeWork>Article>AdvertiserContentArticle",
+   "R",
+   1,
+   "011100001101"
+  ],
+  [
+   "Diet",
+   "Thing>CreativeWork>Diet",
+   "R",
+   0,
+   "111100110011"
+  ],
+  [
+   "BusinessEntityType",
+   "Thing>Intangible>Enumeration>BusinessEntityType",
+   "R",
+   0,
+   "001010101100"
+  ],
+  [
+   "PublicToilet",
+   "Thing>Place>CivicStructure>PublicToilet",
+   "F",
+   0,
+   "011111100000"
+  ],
+  [
+   "ContactPointOption",
+   "Thing>Intangible>Enumeration>ContactPointOption",
+   "F",
+   0,
+   "001001011110"
+  ],
+  [
+   "ShippingRateSettings",
+   "Thing>Intangible>StructuredValue>ShippingRateSettings",
+   "R",
+   0,
+   "001001001101"
+  ],
+  [
+   "MerchantReturnPolicy",
+   "Thing>Intangible>MerchantReturnPolicy",
+   "R",
+   0,
+   "001000011100"
+  ],
+  [
+   "MedicalEnumeration",
+   "Thing>Intangible>Enumeration>MedicalEnumeration",
+   "R",
+   1,
+   "011110111011"
+  ],
+  [
+   "PurchaseType",
+   "Thing>Intangible>Enumeration>PurchaseType",
+   "F",
+   0,
+   "001001101000"
+  ],
+  [
+   "GameAvailabilityEnumeration",
+   "Thing>Intangible>Enumeration>GameAvailabilityEnumeration",
+   "R",
+   1,
+   "010001010011"
+  ],
+  [
+   "PerformAction",
+   "Thing>Action>PlayAction>PerformAction",
+   "R",
+   0,
+   "110000110011"
+  ],
+  [
+   "DeliveryEvent",
+   "Thing>Event>DeliveryEvent",
+   "R",
+   1,
+   "111000001101"
+  ],
+  [
+   "DiscussionForumPosting",
+   "Thing>CreativeWork>Article>SocialMediaPosting>DiscussionForumPosting",
+   "F",
+   0,
+   "100001011001"
+  ],
+  [
+   "NoteDigitalDocument",
+   "Thing>CreativeWork>DigitalDocument>NoteDigitalDocument",
+   "F",
+   0,
+   "100101001001"
+  ],
+  [
+   "MeetingRoom",
+   "Thing>Place>Accommodation>Room>MeetingRoom",
+   "F",
+   1,
+   "000011000111"
+  ],
+  [
+   "USNonprofitType",
+   "Thing>Intangible>Enumeration>NonprofitType>USNonprofitType",
+   "F",
+   1,
+   "001010011100"
+  ],
+  [
+   "TrainReservation",
+   "Thing>Intangible>Reservation>TrainReservation",
+   "R",
+   1,
+   "001011001001"
+  ],
+  [
+   "PrependAction",
+   "Thing>Action>UpdateAction>AddAction>InsertAction>PrependAction",
+   "R",
+   0,
+   "111101101010"
+  ],
+  [
+   "Role",
+   "Thing>Intangible>Role",
+   "R",
+   0,
+   "010011101111"
+  ],
+  [
+   "BorrowAction",
+   "Thing>Action>TransferAction>BorrowAction",
+   "R",
+   1,
+   "011001110000"
+  ],
+  [
+   "NewsArticle",
+   "Thing>CreativeWork>Article>NewsArticle",
+   "R",
+   1,
+   "010110011000"
+  ],
+  [
+   "GovernmentPermit",
+   "Thing>Intangible>Permit>GovernmentPermit",
+   "F",
+   1,
+   "111110011101"
+  ],
+  [
+   "Article",
+   "Thing>CreativeWork>Article",
+   "F",
+   0,
+   "010110011000"
+  ],
+  [
+   "MedicineSystem",
+   "Thing>Intangible>Enumeration>MedicalEnumeration>MedicineSystem",
+   "R",
+   0,
+   "101110110011"
+  ],
+  [
+   "Quotation",
+   "Thing>CreativeWork>Quotation",
+   "R",
+   0,
+   "010001101110"
+  ],
+  [
+   "CreditCard",
+   "Thing>Intangible>Service>FinancialProduct>LoanOrCredit>CreditCard",
+   "F",
+   1,
+   "011001000100"
+  ],
+  [
+   "Accommodation",
+   "Thing>Place>Accommodation",
+   "R",
+   1,
+   "010011110011"
+  ],
+  [
+   "HowToTip",
+   "Thing>CreativeWork>HowToTip",
+   "R",
+   0,
+   "010101111001"
+  ],
+  [
+   "HealthAspectEnumeration",
+   "Thing>Intangible>Enumeration>HealthAspectEnumeration",
+   "F",
+   1,
+   "000100011011"
+  ],
+  [
+   "HomeAndConstructionBusiness",
+   "Thing>Organization>LocalBusiness>HomeAndConstructionBusiness",
+   "F",
+   1,
+   "011010010100"
+  ],
+  [
+   "UseAction",
+   "Thing>Action>ConsumeAction>UseAction",
+   "R",
+   0,
+   "111101110101"
+  ],
+  [
+   "Ticket",
+   "Thing>Intangible>Ticket",
+   "R",
+   0,
+   "111011000001"
+  ],
+  [
+   "TextObject",
+   "Thing>CreativeWork>MediaObject>TextObject",
+   "F",
+   0,
+   "000111011100"
+  ],
+  [
+   "InteractAction",
+   "Thing>Action>InteractAction",
+   "F",
+   0,
+   "111010111111"
+  ],
+  [
+   "NonprofitType",
+   "Thing>Intangible>Enumeration>NonprofitType",
+   "R",
+   0,
+   "001010011100"
+  ],
+  [
+   "PropertyValueSpecification",
+   "Thing>Intangible>PropertyValueSpecification",
+   "R",
+   0,
+   "101101101111"
+  ],
+  [
+   "WearableSizeSystemEnumeration",
+   "Thing>Intangible>Enumeration>SizeSystemEnumeration>WearableSizeSystemEnumeration",
+   "F",
+   0,
+   "001100110011"
+  ],
+  [
+   "LegislationObject",
+   "Thing>CreativeWork>Legislation>LegislationObject",
+   "F",
+   1,
+   "010110001000"
+  ],
+  [
+   "DryCleaningOrLaundry",
+   "Thing>Organization>LocalBusiness>DryCleaningOrLaundry",
+   "R",
+   0,
+   "101011010100"
+  ],
+  [
+   "Demand",
+   "Thing>Intangible>Demand",
+   "R",
+   0,
+   "011010001101"
+  ],
+  [
+   "TierBenefitEnumeration",
+   "Thing>Intangible>Enumeration>TierBenefitEnumeration",
+   "R",
+   1,
+   "101100001011"
+  ],
+  [
+   "WebContent",
+   "Thing>CreativeWork>WebContent",
+   "F",
+   0,
+   "000011011100"
+  ],
+  [
+   "Collection",
+   "Thing>CreativeWork>Collection",
+   "F",
+   1,
+   "110100101100"
+  ],
+  [
+   "SearchAction",
+   "Thing>Action>SearchAction",
+   "R",
+   1,
+   "010001111000"
+  ],
+  [
+   "RestrictedDiet",
+   "Thing>Intangible>Enumeration>RestrictedDiet",
+   "F",
+   0,
+   "111110100011"
+  ],
+  [
+   "PodcastSeason",
+   "Thing>CreativeWork>CreativeWorkSeason>PodcastSeason",
+   "R",
+   0,
+   "000011000010"
+  ],
+  [
+   "ArriveAction",
+   "Thing>Action>MoveAction>ArriveAction",
+   "F",
+   0,
+   "111011111110"
+  ],
+  [
+   "HowTo",
+   "Thing>CreativeWork>HowTo",
+   "F",
+   0,
+   "111100111011"
+  ],
+  [
+   "GamePlayMode",
+   "Thing>Intangible>Enumeration>GamePlayMode",
+   "R",
+   0,
+   "100001010010"
+  ],
+  [
+   "EnergyConsumptionDetails",
+   "Thing>Intangible>EnergyConsumptionDetails",
+   "R",
+   0,
+   "001001111111"
+  ],
+  [
+   "MediaReviewItem",
+   "Thing>CreativeWork>MediaReviewItem",
+   "R",
+   0,
+   "010100101110"
+  ]
+ ],
+ "bank": "schema.org 30.1 type hierarchy (all eligible types below the six roots)",
+ "provenance": {
+  "csv_sha256": "27c98363f5a79c269f936f15d2d02eaaf1808750d96e9ed2f3e583f6845760d0",
+  "url": "https://raw.githubusercontent.com/schemaorg/schemaorg/b997b3eafe57ecf1ffafee06ab64287732668dcf/data/releases/30.1/schemaorg-current-https-types.csv",
+  "items": 658,
+  "input_sha256": "1fc728832ad0884b69d7f0a2e16dd9f6661a51f5288f3eba682a7e033de63749",
+  "model": "@cf/baai/bge-m3",
+  "embedded_utc": "2026-11-30T17:21:51.955Z",
+  "batches": 28,
+  "pooling": [
+   "cls"
+  ],
+  "texts_sha256": "6d0aeecb410da7716ea98e0f5d7cfb63f16234d1e4a45402a91f82f80f7c7518",
+  "code": {
+   "commit": "31a3913",
+   "function_sha256_all": "ab4eb99a48f26ad856f5044b95f7c280705dae3fed88fa6f7c8d9eb709f10ec0",
+   "runner": "Cloudflare API sandbox (tools/rbf-field/sandbox.mjs tree 499)"
+  },
+  "nulls": {
+   "resolution": "499 label shuffles within parent, max-z over 4 kernels (floor 0.002)",
+   "recognition": "199 item permutations, within root family for the within-root test (floor 0.005)",
+   "depth_map": "199 label permutations per cell"
+  }
+ },
+ "items_columns": [
+  "term",
+  "primary path",
+  "R = reference / F = field",
+  "definition names an ancestor",
+  "12-bit reference-frame code"
+ ]
+}

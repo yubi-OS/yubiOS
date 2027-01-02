@@ -1,0 +1,66 @@
+{
+  "onto": {
+    "model": "@cf/baai/bge-m3",
+    "pooling": "cls",
+    "rows": 165,
+    "width": 1024,
+    "textSha256": "ecf0d5b74ca6f0b3885aa26590e2c8ca700ae8694ad80b7e2818993d5df7ac6a",
+    "sha256": "f5cb22959300df4cea2d0b71216a2595468f410b0513bcbd77d9c3cef43b5672"
+  },
+  "word": {
+    "model": "@cf/baai/bge-m3",
+    "pooling": "cls",
+    "rows": 68,
+    "width": 1024,
+    "textSha256": "2dc05c0fc202a1fbc76fbb3f099f6e47057b0b04be8fc6fb5874b47becd290f1",
+    "sha256": "9fbd377bd29aa3d88cac10d95b3edf02f93a91c6982dbe80e592d997996c3a0a"
+  },
+  "external": {
+    "model": "@cf/baai/bge-m3",
+    "pooling": "cls",
+    "rows": 168,
+    "width": 1024,
+    "textSha256": "12d8c3c506deeac532791277b8721af8f301c49dd397e6dff40c084580ca5401",
+    "sha256": "f6ac10df76f6ea547f7a47767d5acdfd3d785cf2f20fe7eed89ad7e0e28ea70f"
+  },
+  "independent": {
+    "model": "@cf/baai/bge-base-en-v1.5",
+    "pooling": "cls",
+    "rows": 144,
+    "width": 768,
+    "textSha256": "1d7c02add4dd3bfc3af266b6cd7d348da532585626e10722b7e983b9b2f28dde",
+    "sha256": "b5339e6e59b0982785abcf1ec722ecb5e1bc08ffa35977304dfc1724ed2d722b"
+  },
+  "bridge0": {
+    "model": "@cf/baai/bge-m3",
+    "pooling": "cls",
+    "rows": 32,
+    "width": 1024,
+    "textSha256": "28b55413273c599d2859c3e92456948f3c4b2cb79aa23a8551f1941a78d0c1ec",
+    "sha256": "a736ec89f2f18147e29942a69ef6ccf703f98065e6b1bc12d73dfc632f9a8a45"
+  },
+  "bridge1": {
+    "model": "@cf/baai/bge-m3",
+    "pooling": "cls",
+    "rows": 36,
+    "width": 1024,
+    "textSha256": "7932b936aa5724286d0889bad19cc024eefc3c6dbbe360ca8f3c288aeaa0a84f",
+    "sha256": "0a5fbc8fca882f8292bc166d1d194dbe01fac689d1a10bc4868a52c82c22d4b0"
+  },
+  "bridge2": {
+    "model": "@cf/baai/bge-m3",
+    "pooling": "cls",
+    "rows": 35,
+    "width": 1024,
+    "textSha256": "0177bf8847d70323ff66b23ae688fab97842abe8c7409dff6bb855c2e8d0f1fc",
+    "sha256": "676a359537e1a80e92dfe6694453941eb1cd8ddb49a777c2558fd9c5ed26a18d"
+  },
+  "bridge3": {
+    "model": "@cf/baai/bge-m3",
+    "pooling": "cls",
+    "rows": 36,
+    "width": 1024,
+    "textSha256": "9da5905ca7941aab39df33a7bfa81df1d755d3a34ca9737584aea55c86146b0b",
+    "sha256": "9ad1055d46aba6ebef517d57709d6cc38ad10328bb75c29a03212bc84e62c6c1"
+  }
+}

@@ -1,0 +1,2069 @@
+[
+  {
+    "id": "P002",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "premises",
+      "media",
+      "publication"
+    ]
+  },
+  {
+    "id": "P003",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "premises",
+      "media",
+      "publication"
+    ]
+  },
+  {
+    "id": "P004",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "transaction",
+      "media",
+      "publication"
+    ]
+  },
+  {
+    "id": "P006",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "premises",
+      "publication",
+      "media"
+    ]
+  },
+  {
+    "id": "P008",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "premises",
+      "media",
+      "publication"
+    ]
+  },
+  {
+    "id": "P009",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "publication",
+      "media",
+      "premises",
+      "financial"
+    ]
+  },
+  {
+    "id": "P011",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "media",
+      "publication",
+      "premises",
+      "financial"
+    ]
+  },
+  {
+    "id": "P012",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "premises",
+      "media",
+      "publication"
+    ]
+  },
+  {
+    "id": "P013",
+    "candidates": [
+      "Intangible",
+      "Organization"
+    ],
+    "ask": [
+      "financial",
+      "transaction",
+      "premises",
+      "contact"
+    ]
+  },
+  {
+    "id": "P014",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "premises",
+      "media",
+      "publication"
+    ]
+  },
+  {
+    "id": "P015",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "premises",
+      "media",
+      "publication"
+    ]
+  },
+  {
+    "id": "P016",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "publication",
+      "media",
+      "service",
+      "financial"
+    ]
+  },
+  {
+    "id": "P017",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "transaction",
+      "media",
+      "publication"
+    ]
+  },
+  {
+    "id": "P018",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "authorship",
+      "publication",
+      "service",
+      "financial"
+    ]
+  },
+  {
+    "id": "P019",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "premises",
+      "media",
+      "publication"
+    ]
+  },
+  {
+    "id": "P021",
+    "candidates": [
+      "Intangible",
+      "Organization"
+    ],
+    "ask": [
+      "financial",
+      "transaction",
+      "premises",
+      "contact"
+    ]
+  },
+  {
+    "id": "P024",
+    "candidates": [
+      "Place",
+      "CreativeWork"
+    ],
+    "ask": [
+      "geography",
+      "schedule",
+      "media",
+      "publication"
+    ]
+  },
+  {
+    "id": "P025",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "transaction",
+      "publication",
+      "media"
+    ]
+  },
+  {
+    "id": "P026",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "media",
+      "publication",
+      "service",
+      "financial"
+    ]
+  },
+  {
+    "id": "P027",
+    "candidates": [
+      "Event",
+      "Organization"
+    ],
+    "ask": [
+      "program",
+      "schedule",
+      "membership",
+      "contact"
+    ]
+  },
+  {
+    "id": "P028",
+    "candidates": [
+      "Intangible",
+      "Place"
+    ],
+    "ask": [
+      "financial",
+      "service",
+      "schedule",
+      "geography"
+    ]
+  },
+  {
+    "id": "P029",
+    "candidates": [
+      "Organization",
+      "Intangible"
+    ],
+    "ask": [
+      "contact",
+      "premises",
+      "transaction",
+      "financial"
+    ]
+  },
+  {
+    "id": "P030",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "transaction",
+      "media",
+      "publication"
+    ]
+  },
+  {
+    "id": "P031",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "media",
+      "authorship",
+      "premises",
+      "financial"
+    ]
+  },
+  {
+    "id": "P032",
+    "candidates": [
+      "CreativeWork",
+      "Organization"
+    ],
+    "ask": [
+      "publication",
+      "parts",
+      "membership",
+      "contact"
+    ]
+  },
+  {
+    "id": "P033",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "service",
+      "media",
+      "publication"
+    ]
+  },
+  {
+    "id": "P034",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "media",
+      "publication",
+      "service",
+      "financial"
+    ]
+  },
+  {
+    "id": "P035",
+    "candidates": [
+      "Place",
+      "CreativeWork"
+    ],
+    "ask": [
+      "geography",
+      "schedule",
+      "media",
+      "publication"
+    ]
+  },
+  {
+    "id": "P036",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "transaction",
+      "media",
+      "publication"
+    ]
+  },
+  {
+    "id": "P037",
+    "candidates": [
+      "Place",
+      "Organization"
+    ],
+    "ask": [
+      "geography",
+      "employment",
+      "contact",
+      "membership"
+    ]
+  },
+  {
+    "id": "P038",
+    "candidates": [
+      "Place",
+      "Intangible"
+    ],
+    "ask": [
+      "geography",
+      "program",
+      "service",
+      "financial"
+    ]
+  },
+  {
+    "id": "P039",
+    "candidates": [
+      "Organization",
+      "Place"
+    ],
+    "ask": [
+      "contact",
+      "membership",
+      "program",
+      "geography"
+    ]
+  },
+  {
+    "id": "P040",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "transaction",
+      "publication",
+      "media"
+    ]
+  },
+  {
+    "id": "P041",
+    "candidates": [
+      "CreativeWork",
+      "Organization"
+    ],
+    "ask": [
+      "publication",
+      "parts",
+      "membership",
+      "contact"
+    ]
+  },
+  {
+    "id": "P042",
+    "candidates": [
+      "Organization",
+      "CreativeWork"
+    ],
+    "ask": [
+      "premises",
+      "contact",
+      "media",
+      "publication"
+    ]
+  },
+  {
+    "id": "P043",
+    "candidates": [
+      "Organization",
+      "Intangible"
+    ],
+    "ask": [
+      "contact",
+      "membership",
+      "transaction",
+      "financial"
+    ]
+  },
+  {
+    "id": "P044",
+    "candidates": [
+      "Organization",
+      "Place"
+    ],
+    "ask": [
+      "contact",
+      "membership",
+      "program",
+      "geography"
+    ]
+  },
+  {
+    "id": "P045",
+    "candidates": [
+      "Organization",
+      "Intangible"
+    ],
+    "ask": [
+      "contact",
+      "premises",
+      "transaction",
+      "financial"
+    ]
+  },
+  {
+    "id": "P046",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "publication",
+      "media",
+      "service",
+      "financial"
+    ]
+  },
+  {
+    "id": "P047",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "service",
+      "authorship",
+      "publication"
+    ]
+  },
+  {
+    "id": "P082",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "publication",
+      "authorship",
+      "service",
+      "financial"
+    ]
+  },
+  {
+    "id": "P083",
+    "candidates": [
+      "CreativeWork",
+      "Organization"
+    ],
+    "ask": [
+      "publication",
+      "parts",
+      "premises",
+      "contact"
+    ]
+  },
+  {
+    "id": "P084",
+    "candidates": [
+      "CreativeWork",
+      "Organization"
+    ],
+    "ask": [
+      "publication",
+      "parts",
+      "premises",
+      "contact"
+    ]
+  },
+  {
+    "id": "P085",
+    "candidates": [
+      "CreativeWork",
+      "Place"
+    ],
+    "ask": [
+      "publication",
+      "media",
+      "schedule",
+      "geography"
+    ]
+  },
+  {
+    "id": "P086",
+    "candidates": [
+      "CreativeWork",
+      "Organization"
+    ],
+    "ask": [
+      "publication",
+      "parts",
+      "premises",
+      "contact"
+    ]
+  },
+  {
+    "id": "P087",
+    "candidates": [
+      "Organization",
+      "Intangible"
+    ],
+    "ask": [
+      "contact",
+      "membership",
+      "transaction",
+      "financial"
+    ]
+  },
+  {
+    "id": "P088",
+    "candidates": [
+      "Intangible",
+      "Organization"
+    ],
+    "ask": [
+      "financial",
+      "transaction",
+      "membership",
+      "contact"
+    ]
+  },
+  {
+    "id": "P089",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "transaction",
+      "media",
+      "publication"
+    ]
+  },
+  {
+    "id": "P090",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "transaction",
+      "media",
+      "publication"
+    ]
+  },
+  {
+    "id": "P091",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "transaction",
+      "parts",
+      "publication"
+    ]
+  },
+  {
+    "id": "P092",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "transaction",
+      "media",
+      "publication"
+    ]
+  },
+  {
+    "id": "P093",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "employment",
+      "publication",
+      "media"
+    ]
+  },
+  {
+    "id": "P094",
+    "candidates": [
+      "Organization",
+      "Intangible"
+    ],
+    "ask": [
+      "contact",
+      "schedule",
+      "employment",
+      "financial"
+    ]
+  },
+  {
+    "id": "P095",
+    "candidates": [
+      "Organization",
+      "Intangible"
+    ],
+    "ask": [
+      "contact",
+      "premises",
+      "transaction",
+      "financial"
+    ]
+  },
+  {
+    "id": "P096",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "service",
+      "media",
+      "publication"
+    ]
+  },
+  {
+    "id": "P097",
+    "candidates": [
+      "Intangible",
+      "Organization"
+    ],
+    "ask": [
+      "financial",
+      "transaction",
+      "schedule",
+      "contact"
+    ]
+  },
+  {
+    "id": "P098",
+    "candidates": [
+      "Intangible",
+      "Organization"
+    ],
+    "ask": [
+      "financial",
+      "transaction",
+      "membership",
+      "contact"
+    ]
+  },
+  {
+    "id": "P100",
+    "candidates": [
+      "Intangible",
+      "Organization"
+    ],
+    "ask": [
+      "financial",
+      "transaction",
+      "schedule",
+      "contact"
+    ]
+  },
+  {
+    "id": "P101",
+    "candidates": [
+      "Intangible",
+      "Place"
+    ],
+    "ask": [
+      "financial",
+      "service",
+      "schedule",
+      "geography"
+    ]
+  },
+  {
+    "id": "P102",
+    "candidates": [
+      "CreativeWork",
+      "Place"
+    ],
+    "ask": [
+      "media",
+      "publication",
+      "schedule",
+      "geography"
+    ]
+  },
+  {
+    "id": "P103",
+    "candidates": [
+      "Place",
+      "CreativeWork"
+    ],
+    "ask": [
+      "geography",
+      "schedule",
+      "media",
+      "publication"
+    ]
+  },
+  {
+    "id": "P104",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "publication",
+      "media",
+      "premises",
+      "financial"
+    ]
+  },
+  {
+    "id": "P105",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "publication",
+      "media",
+      "premises",
+      "financial"
+    ]
+  },
+  {
+    "id": "P106",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "service",
+      "media",
+      "publication"
+    ]
+  },
+  {
+    "id": "P107",
+    "candidates": [
+      "Intangible",
+      "Place"
+    ],
+    "ask": [
+      "financial",
+      "service",
+      "schedule",
+      "geography"
+    ]
+  },
+  {
+    "id": "P108",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "service",
+      "media",
+      "publication"
+    ]
+  },
+  {
+    "id": "P109",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "media",
+      "publication",
+      "service",
+      "financial"
+    ]
+  },
+  {
+    "id": "P110",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "publication",
+      "media",
+      "service",
+      "financial"
+    ]
+  },
+  {
+    "id": "P113",
+    "candidates": [
+      "Place",
+      "Organization"
+    ],
+    "ask": [
+      "geography",
+      "program",
+      "premises",
+      "contact"
+    ]
+  },
+  {
+    "id": "P114",
+    "candidates": [
+      "Place",
+      "Organization"
+    ],
+    "ask": [
+      "geography",
+      "program",
+      "premises",
+      "contact"
+    ]
+  },
+  {
+    "id": "P115",
+    "candidates": [
+      "Action",
+      "Organization"
+    ],
+    "ask": [
+      "participants",
+      "transaction",
+      "premises",
+      "contact"
+    ]
+  },
+  {
+    "id": "P116",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "premises",
+      "authorship",
+      "media"
+    ]
+  },
+  {
+    "id": "P117",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "media",
+      "publication",
+      "service",
+      "financial"
+    ]
+  },
+  {
+    "id": "P118",
+    "candidates": [
+      "Organization",
+      "CreativeWork"
+    ],
+    "ask": [
+      "premises",
+      "contact",
+      "parts",
+      "publication"
+    ]
+  },
+  {
+    "id": "P120",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "publication",
+      "media",
+      "premises",
+      "financial"
+    ]
+  },
+  {
+    "id": "P121",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "premises",
+      "media",
+      "publication"
+    ]
+  },
+  {
+    "id": "P122",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "premises",
+      "media",
+      "publication"
+    ]
+  },
+  {
+    "id": "P123",
+    "candidates": [
+      "Intangible",
+      "Action"
+    ],
+    "ask": [
+      "premises",
+      "financial",
+      "media",
+      "participants"
+    ]
+  },
+  {
+    "id": "P124",
+    "candidates": [
+      "Intangible",
+      "Organization"
+    ],
+    "ask": [
+      "financial",
+      "employment",
+      "schedule",
+      "contact"
+    ]
+  },
+  {
+    "id": "P125",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "service",
+      "media",
+      "publication"
+    ]
+  },
+  {
+    "id": "P126",
+    "candidates": [
+      "Organization",
+      "Intangible"
+    ],
+    "ask": [
+      "contact",
+      "premises",
+      "employment",
+      "financial"
+    ]
+  },
+  {
+    "id": "P127",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "publication",
+      "media",
+      "premises",
+      "financial"
+    ]
+  },
+  {
+    "id": "P128",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "media",
+      "publication",
+      "service",
+      "financial"
+    ]
+  },
+  {
+    "id": "P129",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "service",
+      "publication",
+      "media"
+    ]
+  },
+  {
+    "id": "P130",
+    "candidates": [
+      "CreativeWork",
+      "Organization"
+    ],
+    "ask": [
+      "publication",
+      "parts",
+      "premises",
+      "contact"
+    ]
+  },
+  {
+    "id": "P131",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "publication",
+      "authorship",
+      "service",
+      "financial"
+    ]
+  },
+  {
+    "id": "P132",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "media",
+      "publication",
+      "service",
+      "financial"
+    ]
+  },
+  {
+    "id": "P133",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "media",
+      "publication",
+      "service",
+      "financial"
+    ]
+  },
+  {
+    "id": "P134",
+    "candidates": [
+      "Intangible",
+      "Organization"
+    ],
+    "ask": [
+      "financial",
+      "transaction",
+      "schedule",
+      "contact"
+    ]
+  },
+  {
+    "id": "P135",
+    "candidates": [
+      "Place",
+      "Intangible"
+    ],
+    "ask": [
+      "geography",
+      "schedule",
+      "membership",
+      "financial"
+    ]
+  },
+  {
+    "id": "P136",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "transaction",
+      "authorship",
+      "publication"
+    ]
+  },
+  {
+    "id": "P137",
+    "candidates": [
+      "Intangible",
+      "Organization"
+    ],
+    "ask": [
+      "financial",
+      "transaction",
+      "premises",
+      "contact"
+    ]
+  },
+  {
+    "id": "P138",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "publication",
+      "media",
+      "employment",
+      "financial"
+    ]
+  },
+  {
+    "id": "P140",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "premises",
+      "publication",
+      "media"
+    ]
+  },
+  {
+    "id": "P141",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "premises",
+      "publication",
+      "media"
+    ]
+  },
+  {
+    "id": "P142",
+    "candidates": [
+      "Organization",
+      "Place"
+    ],
+    "ask": [
+      "contact",
+      "membership",
+      "program",
+      "geography"
+    ]
+  },
+  {
+    "id": "P143",
+    "candidates": [
+      "Organization",
+      "Place"
+    ],
+    "ask": [
+      "contact",
+      "membership",
+      "program",
+      "geography"
+    ]
+  },
+  {
+    "id": "P144",
+    "candidates": [
+      "Place",
+      "CreativeWork"
+    ],
+    "ask": [
+      "geography",
+      "schedule",
+      "publication",
+      "media"
+    ]
+  },
+  {
+    "id": "P146",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "media",
+      "publication",
+      "service",
+      "financial"
+    ]
+  },
+  {
+    "id": "P147",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "media",
+      "publication",
+      "service",
+      "financial"
+    ]
+  },
+  {
+    "id": "P148",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "media",
+      "publication",
+      "premises",
+      "financial"
+    ]
+  },
+  {
+    "id": "P150",
+    "candidates": [
+      "Organization",
+      "Intangible"
+    ],
+    "ask": [
+      "contact",
+      "schedule",
+      "parts",
+      "financial"
+    ]
+  },
+  {
+    "id": "P151",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "transaction",
+      "media",
+      "publication"
+    ]
+  },
+  {
+    "id": "P152",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "premises",
+      "media",
+      "publication"
+    ]
+  },
+  {
+    "id": "P153",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "media",
+      "publication",
+      "transaction",
+      "financial"
+    ]
+  },
+  {
+    "id": "P154",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "premises",
+      "publication",
+      "media"
+    ]
+  },
+  {
+    "id": "P155",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "media",
+      "publication",
+      "premises",
+      "financial"
+    ]
+  },
+  {
+    "id": "P156",
+    "candidates": [
+      "Organization",
+      "Intangible"
+    ],
+    "ask": [
+      "contact",
+      "membership",
+      "transaction",
+      "financial"
+    ]
+  },
+  {
+    "id": "P157",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "premises",
+      "media",
+      "publication"
+    ]
+  },
+  {
+    "id": "P158",
+    "candidates": [
+      "Organization",
+      "Intangible"
+    ],
+    "ask": [
+      "contact",
+      "schedule",
+      "transaction",
+      "financial"
+    ]
+  },
+  {
+    "id": "P159",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "premises",
+      "authorship",
+      "publication"
+    ]
+  },
+  {
+    "id": "P160",
+    "candidates": [
+      "Intangible",
+      "Organization"
+    ],
+    "ask": [
+      "financial",
+      "transaction",
+      "membership",
+      "contact"
+    ]
+  },
+  {
+    "id": "P161",
+    "candidates": [
+      "Organization",
+      "Place"
+    ],
+    "ask": [
+      "membership",
+      "contact",
+      "employment",
+      "geography"
+    ]
+  },
+  {
+    "id": "P162",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "media",
+      "publication",
+      "premises",
+      "financial"
+    ]
+  },
+  {
+    "id": "P163",
+    "candidates": [
+      "Organization",
+      "Intangible"
+    ],
+    "ask": [
+      "contact",
+      "schedule",
+      "transaction",
+      "financial"
+    ]
+  },
+  {
+    "id": "P164",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "media",
+      "publication",
+      "premises",
+      "financial"
+    ]
+  },
+  {
+    "id": "P165",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "publication",
+      "media",
+      "service",
+      "financial"
+    ]
+  },
+  {
+    "id": "P166",
+    "candidates": [
+      "Place",
+      "Organization"
+    ],
+    "ask": [
+      "geography",
+      "schedule",
+      "contact",
+      "membership"
+    ]
+  },
+  {
+    "id": "P167",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "media",
+      "publication",
+      "service",
+      "financial"
+    ]
+  },
+  {
+    "id": "P168",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "media",
+      "publication",
+      "premises",
+      "financial"
+    ]
+  },
+  {
+    "id": "P169",
+    "candidates": [
+      "Intangible",
+      "Place"
+    ],
+    "ask": [
+      "financial",
+      "service",
+      "program",
+      "geography"
+    ]
+  },
+  {
+    "id": "P170",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "premises",
+      "media",
+      "publication"
+    ]
+  },
+  {
+    "id": "P171",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "transaction",
+      "authorship",
+      "publication"
+    ]
+  },
+  {
+    "id": "P172",
+    "candidates": [
+      "Organization",
+      "Intangible"
+    ],
+    "ask": [
+      "contact",
+      "premises",
+      "transaction",
+      "financial"
+    ]
+  },
+  {
+    "id": "P173",
+    "candidates": [
+      "Place",
+      "Organization"
+    ],
+    "ask": [
+      "geography",
+      "program",
+      "membership",
+      "contact"
+    ]
+  },
+  {
+    "id": "P174",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "publication",
+      "media",
+      "service",
+      "financial"
+    ]
+  },
+  {
+    "id": "P175",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "publication",
+      "media",
+      "service",
+      "financial"
+    ]
+  },
+  {
+    "id": "P176",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "publication",
+      "media",
+      "service",
+      "financial"
+    ]
+  },
+  {
+    "id": "P178",
+    "candidates": [
+      "CreativeWork",
+      "Event"
+    ],
+    "ask": [
+      "parts",
+      "publication",
+      "schedule",
+      "program"
+    ]
+  },
+  {
+    "id": "P179",
+    "candidates": [
+      "Organization",
+      "Place"
+    ],
+    "ask": [
+      "contact",
+      "membership",
+      "program",
+      "geography"
+    ]
+  },
+  {
+    "id": "P180",
+    "candidates": [
+      "Organization",
+      "Intangible"
+    ],
+    "ask": [
+      "contact",
+      "premises",
+      "employment",
+      "financial"
+    ]
+  },
+  {
+    "id": "P182",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "premises",
+      "media",
+      "publication"
+    ]
+  },
+  {
+    "id": "P184",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "premises",
+      "publication",
+      "media"
+    ]
+  },
+  {
+    "id": "P185",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "service",
+      "media",
+      "publication"
+    ]
+  },
+  {
+    "id": "P186",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "publication",
+      "media",
+      "service",
+      "financial"
+    ]
+  },
+  {
+    "id": "P187",
+    "candidates": [
+      "Event",
+      "Organization"
+    ],
+    "ask": [
+      "program",
+      "schedule",
+      "membership",
+      "contact"
+    ]
+  },
+  {
+    "id": "P188",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "premises",
+      "media",
+      "publication"
+    ]
+  },
+  {
+    "id": "P189",
+    "candidates": [
+      "Intangible",
+      "Organization"
+    ],
+    "ask": [
+      "financial",
+      "transaction",
+      "schedule",
+      "contact"
+    ]
+  },
+  {
+    "id": "P190",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "publication",
+      "media",
+      "service",
+      "financial"
+    ]
+  },
+  {
+    "id": "P191",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "premises",
+      "publication",
+      "media"
+    ]
+  },
+  {
+    "id": "P192",
+    "candidates": [
+      "Organization",
+      "CreativeWork"
+    ],
+    "ask": [
+      "premises",
+      "contact",
+      "parts",
+      "publication"
+    ]
+  },
+  {
+    "id": "P193",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "service",
+      "media",
+      "publication"
+    ]
+  },
+  {
+    "id": "P194",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "employment",
+      "publication",
+      "media"
+    ]
+  },
+  {
+    "id": "P195",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "publication",
+      "participants",
+      "premises",
+      "financial"
+    ]
+  },
+  {
+    "id": "P196",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "publication",
+      "authorship",
+      "employment",
+      "financial"
+    ]
+  },
+  {
+    "id": "P198",
+    "candidates": [
+      "Organization",
+      "Intangible"
+    ],
+    "ask": [
+      "contact",
+      "schedule",
+      "employment",
+      "financial"
+    ]
+  },
+  {
+    "id": "P199",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "premises",
+      "media",
+      "publication"
+    ]
+  },
+  {
+    "id": "P203",
+    "candidates": [
+      "Intangible",
+      "Organization"
+    ],
+    "ask": [
+      "financial",
+      "transaction",
+      "schedule",
+      "contact"
+    ]
+  },
+  {
+    "id": "P204",
+    "candidates": [
+      "Place",
+      "Organization"
+    ],
+    "ask": [
+      "geography",
+      "program",
+      "contact",
+      "membership"
+    ]
+  },
+  {
+    "id": "P205",
+    "candidates": [
+      "Place",
+      "Organization"
+    ],
+    "ask": [
+      "geography",
+      "program",
+      "membership",
+      "contact"
+    ]
+  },
+  {
+    "id": "P206",
+    "candidates": [
+      "Place",
+      "Organization"
+    ],
+    "ask": [
+      "geography",
+      "program",
+      "contact",
+      "membership"
+    ]
+  },
+  {
+    "id": "P207",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "publication",
+      "media",
+      "service",
+      "financial"
+    ]
+  },
+  {
+    "id": "P208",
+    "candidates": [
+      "Event",
+      "Place"
+    ],
+    "ask": [
+      "program",
+      "media",
+      "employment",
+      "geography"
+    ]
+  },
+  {
+    "id": "P209",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "media",
+      "participants",
+      "service",
+      "financial"
+    ]
+  },
+  {
+    "id": "P210",
+    "candidates": [
+      "CreativeWork",
+      "Organization"
+    ],
+    "ask": [
+      "publication",
+      "evaluation",
+      "premises",
+      "contact"
+    ]
+  },
+  {
+    "id": "P211",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "employment",
+      "publication",
+      "media"
+    ]
+  },
+  {
+    "id": "P212",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "transaction",
+      "participants",
+      "media"
+    ]
+  },
+  {
+    "id": "P213",
+    "candidates": [
+      "CreativeWork",
+      "Intangible"
+    ],
+    "ask": [
+      "publication",
+      "media",
+      "service",
+      "financial"
+    ]
+  },
+  {
+    "id": "P214",
+    "candidates": [
+      "Intangible",
+      "CreativeWork"
+    ],
+    "ask": [
+      "financial",
+      "service",
+      "publication",
+      "media"
+    ]
+  }
+]

@@ -1,0 +1,82 @@
+{
+  "budgets": [
+    42,
+    62,
+    82,
+    102,
+    122
+  ],
+  "distinct_queries": 192,
+  "frozen_title_model": "8b3c2d232c7e5bc175e31d4310a9d780b7e7d9ee93f5a88bbd3955025719f7c2",
+  "input_digest": "b8266b0a7e750468eba6848a69c68cff0c4c07f0756bb62ff0496ef88015d5c6",
+  "items": [
+    "aprons",
+    "flasks",
+    "gloves",
+    "lanterns",
+    "napkins",
+    "overalls",
+    "pipes",
+    "ribbons"
+  ],
+  "names": [
+    "Alix",
+    "Bela",
+    "Caro",
+    "Deva",
+    "Ewan",
+    "Femi",
+    "Gita",
+    "Hiro",
+    "Inez",
+    "Juno",
+    "Kimi",
+    "Lars",
+    "Miri",
+    "Niko",
+    "Omar",
+    "Pema"
+  ],
+  "per_size": 64,
+  "policies": [
+    "strict59",
+    "self59",
+    "subset",
+    "rescue"
+  ],
+  "prices": {
+    "archive_lookup": 2,
+    "attempt": 7,
+    "directory": 2,
+    "title": 1,
+    "verify_returned": 3
+  },
+  "reference_input_digest": "80a1ebcfc3431a30532116ca2cd4fef3394f68bdec645e2da7e7b821df3fac9e",
+  "reports_per_window": [
+    2,
+    3,
+    4
+  ],
+  "scenarios": [
+    "intact",
+    "miss_rule",
+    "miss_report",
+    "forged_rule",
+    "reversed_report",
+    "extra_hit",
+    "archive_down",
+    "incomplete_register",
+    "untrusted"
+  ],
+  "seed": 641572,
+  "title_model": "55% matching title, 20% generic, 25% uniform over the four categories",
+  "units": 192,
+  "verbs": [
+    "give",
+    "lend",
+    "mail",
+    "sell",
+    "send",
+    "show"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "condition": {
+    "exact": 64,
+    "extra": 0,
+    "reports": 64
+  },
+  "dual_attribution": {
+    "exact": 128,
+    "extra": 0,
+    "reports": 128
+  },
+  "dual_inset": {
+    "exact": 128,
+    "extra": 0,
+    "reports": 128
+  },
+  "dual_link": {
+    "exact": 128,
+    "extra": 0,
+    "reports": 128
+  },
+  "dual_plain": {
+    "exact": 112,
+    "extra": 16,
+    "reports": 128
+  },
+  "empty": {
+    "exact": 0,
+    "extra": 32,
+    "reports": 32
+  },
+  "rumor": {
+    "exact": 0,
+    "extra": 64,
+    "reports": 64
+  },
+  "solo": {
+    "exact": 32,
+    "extra": 0,
+    "reports": 32
+  }
+}

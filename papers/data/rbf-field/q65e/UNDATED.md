@@ -1,0 +1,5 @@
+# Q65e date sensitivity
+
+The primary decision uses the [registered plan](PLAN.md). One fronted construction in each controlled family includes a day. This conflicts with the earlier Q65b advice to avoid time-qualified negative targets. The six-field projection cannot establish a denial at other times. Retain all rows and disclose the deviation. The [split](dated.json) isolates the 192 day-qualified negatives, including 128 competitive rows. Its complement retains dated affirmatives.
+
+As a second, post-selection sensitivity test, remove the day phrase from **both** polarities of that construction and change nothing else. Replace 384 inputs in place. Preserve the remaining 1,576 reports, source and candidate models, participant blocks, other views, labels and 48 corroboration triplets. Re-embed the edits with Cloudflare BGE-M3, rebuild every span and offer list and rerun the same 16 readers, paired checks, corroboration, delivery and acceptance criteria. Keep both outcomes. This intervention has the same target facts as the main trial and is **not an independent replication**. The original selections stay sealed.

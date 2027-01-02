@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q25 · What is one more answer worth?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c151d;color:#edf3f7;font:16px/1.5 system-ui,sans-serif;--t:#88e4cc;--b:#9abcff;--a:#ffb581;--m:#b0c1ce;--s:#30434f}
+main{width:min(1100px,94%);margin:auto;padding:34px 0 65px}header,.line,.opts,.block{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:18px;border-bottom:1px solid var(--s)}.tag,small{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--t)}
+h1{font-size:clamp(32px,5.3vw,61px);line-height:1.06;letter-spacing:-.05em;margin:36px 0 15px;max-width:840px}
+h2{font-size:22px;line-height:1.2;margin:7px 0 15px;letter-spacing:-.02em}p{color:var(--m);max-width:81ch;margin:10px 0}strong{color:#fff}#lede{font-size:19px}
+select,input{font:inherit;border:1px solid #506575;background:#11222f;color:#f5f8ff;border-radius:6px;padding:7px 10px;max-width:100%}
+section{margin-top:22px;padding:22px;border:1px solid var(--s);border-radius:10px;background:#121f2a;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.pill{border-radius:30px;color:var(--a);font-size:13px;border:1px solid #89624b;padding:4px 12px}
+table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+td,th{text-align:right;border-bottom:1px solid var(--s);padding:10px 7px}td:first-child,th:first-child{text-align:left;padding-left:0}thead th{color:var(--m);font-size:12px}
+tbody tr:hover{background:#243642}.scroll{overflow:auto}#items{max-height:450px}#items th{position:sticky;top:0;background:#152835}#items small{color:var(--m);display:block;font-size:10px}
+.full,.up{color:var(--t)}.down{color:var(--a)}.forecast{color:var(--b)}.caption,.note{font-size:14px;color:var(--m)}.note{border-top:1px solid var(--s);padding-top:16px}
+.bin{display:grid;grid-template-columns:80px 1fr 64px;align-items:center;gap:8px;padding:9px 0;color:var(--m);font-size:13px;font-variant-numeric:tabular-nums}
+.track{height:33px;position:relative;background:#0d1921;border-radius:3px}.track:before{position:absolute;content:"";left:20%;height:100%;border-left:1px solid #95a5ad}
+.track b{position:absolute;height:9px;top:5px;background:var(--b)}.track b+b{top:19px;background:var(--t)}.bin>div:last-child{text-align:right}
+.opts{justify-content:flex-start;font-size:14px}footer{padding:25px 0;color:var(--m);font-size:13px}label{max-width:100%}
+@media(max-width:900px){.grid{grid-template-columns:1fr;gap:0}section{padding:16px}main{padding:20px 0 35px}}
+</style>
+<main>
+<header><span class="tag">yubiOS &nbsp; / &nbsp; Q25 &nbsp; / &nbsp; Field study</span>
+<label>Input &nbsp;<select id="view"><option value="terms">Search terms · primary</option><option value="names">Display names · sensitivity</option></select></label></header>
+<h1>What is one more answer worth?</h1>
+<p id="lede" aria-live="polite"></p>
+<p id="context"></p>
+<div class="grid">
+<section><small>01 &nbsp; / &nbsp; Calibration</small><h2>Predicted and realized gain</h2>
+<div class="caption"><span class="forecast">■ Forecast</span> &nbsp; <span class="up">■ Realized</span> &nbsp; Net per check, ranked in fifths</div>
+<div id="bins"></div><div class="line caption" style="margin:0 71px 0 88px"><span>−0.10</span><span>+0.40</span></div><p class="note" id="loss"></p></section>
+<section><small>02 &nbsp; / &nbsp; First check only</small><h2 id="head1"></h2>
+<div id="one" class="scroll"></div><p class="caption" id="comparison"></p><span class="pill">Both primary criteria unmet</span>
+<p class="note" id="null"></p></section>
+</div>
+<section><small>03 &nbsp; / &nbsp; Secondary comparison</small><h2 id="head2"></h2>
+<div id="two" class="scroll"></div><p id="seq"></p>
+<p class="caption">* The information-only sequential comparison was added after scoring. It ranks the questions offered by Q24. The two views share labels and answers. All p values are one-sided.</p></section>
+<section><small>04 &nbsp; / &nbsp; Inspect first offers</small><h2>Which decisions changed?</h2>
+<div class="opts"><input id="query" aria-label="Find a preset or parent" placeholder="Preset, parent or field">
+<select id="filter" aria-label="Queue membership"><option value="any">All eligible</option><option value="full">Full queue</option><option value="raw">Raw queue</option><option value="only">Full only</option><option value="diff">Queues differ</option></select>
+<select id="change" aria-label="Realized outcome"><option value="all">Any outcome</option><option value="1">Repair</option><option value="-1">Harm</option><option value="0">No net change</option></select></div>
+<p id="count" aria-live="polite" class="caption"></p><div class="scroll" id="items"></div>
+<p class="caption">Rows are ordered by full forecast. The archive reveals the outcome of every eligible first check, including unpurchased checks. Zero means correctness did not change. Names identify records in both views. Information is measured in nats. The predicted correction is full minus raw.</p></section>
+<footer>OpenStreetMap iD tagging schema · Seven families · Cloudflare BGE-M3 CLS · 1,024 coordinates<br>Each check verifies an editor field group. Reported gains use the free seven-family decision as baseline. This replay does not authorize automatic changes.</footer>
+</main>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id), set=(id,s)=>{el(id).textContent=s};
+const fmt=(n,d=3)=>n.toFixed(d), signed=(n,d=0)=>(n>0?"+":"")+fmt(n,d);
+const esc=x=>String(x).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+function table(id,h,rows){
+  el(id).innerHTML="<table><thead><tr>"+h.map(x=>"<th>"+x+"</th>").join("")+"</tr></thead><tbody>"+
+  rows.map(r=>"<tr>"+r.map(x=>"<td>"+x+"</td>").join("")+"</tr>").join("")+"</tbody></table>";
+}
+function compare(id,d,base,extra=false){
+  let rows=[["Free",base,"—","—","0"]];
+  for(const [k,name] of [["raw","Q24"],["scalar","Gain + step"],["information",extra?"Information*":"Information"],["full","Full"]]){
+    const v=d[k];rows.push([k==="full"?'<b class="full">Full</b>':name,v.correct,v.repairs,v.harms,signed(v.net)]);
+  }
+  table(id,["Order","Correct","Repairs","Harms","Net"],rows);
+}
+function display(){
+  const k=el("view").value,t=data.results[k],s=t.sequential,z=data.controls[k],m=z.sequential_policies;
+  set("lede","With "+t.budget+" checks, the full model gained "+t.ranking.full.net+" correct decisions. Q24 gained "+t.ranking.raw.net+". The paired parent test left the ranking advantage uncertain.");
+  set("context",t.eligible+" eligible first checks across "+t.groups+" parent groups out of "+t.n+" presets. "+(k==="terms"?"Fresh term embeddings of previously studied presets.":"This sensitivity analysis reuses Q24 name embeddings."));
+  const bar=n=>'<b style="left:'+(20+200*Math.min(n,0))+'%;width:'+200*Math.abs(n)+'%"></b>';
+  el("bins").innerHTML=t.fits.full.bins.map(({n,expected:a,actual:b},i)=>'<div class="bin"><div>'+["Highest","Second","Middle","Fourth","Lowest"][i]+'<br>n = '+n+'</div><div class="track">'+bar(a)+bar(b)+'</div><div><span class="forecast">'+signed(a,3)+'</span><br><span class="up">'+signed(b,3)+'</span></div></div>').join("");
+  set("loss","Mean squared error fell from "+fmt(t.fits.raw.mse,5)+" to "+fmt(t.fits.full.mse,5)+". Parent p = "+fmt(t.loss_advantage.raw.p,4)+" against raw and "+fmt(t.loss_advantage.scalar.p,4)+" against gain and step. Both needed p < 0.05.");
+  set("head1",t.budget+" purchases across "+t.eligible+" offers");
+  compare("one",t.ranking,t.free_correct);
+  set("comparison",t.overlap+" purchases overlapped. "+t.parent.positive+" parents favored full and "+t.parent.negative+" favored Q24. Paired p = "+fmt(t.parent.upper_p,4)+".");
+  set("null","Random selection averaged "+signed(t.random.mean,2)+" net (p = "+fmt(t.random.upper_p,4)+"). Shuffled replies averaged "+fmt(t.shuffled.mean,2)+" correct (p = "+fmt(t.shuffled.upper_p,4)+").");
+  set("head2","Reprice after each answer · "+s.budget+" checks across "+s.n+" presets");
+  compare("two",m,s.free,true);
+  set("seq","Full and raw each repaired "+m.full.repairs+" cases. Full introduced "+m.full.harms+" errors versus "+m.raw.harms+" for raw (paired p = "+fmt(s.full_vs_raw.upper_p,4)+"). The exploratory lead of information over full had exact parent p = "+fmt(z.information_vs.full.upper_p,4)+".");
+  rows();
+}
+function rows(){
+  const term=el("query").value.toLowerCase(),out=el("change").value;
+  const list=data.records[el("view").value].filter(x=>{
+    const a=x.full_selected,b=x.raw_selected;
+    return {any:true,raw:b,full:a,diff:a!==b,only:a&&!b}[el("filter").value]&&(out==="all"||x.observed===+out)&&[x.name,x.parent,x.question].join(" ").toLowerCase().includes(term);
+  });
+  set("count",list.length+" checks · "+signed(list.reduce((n,x)=>n+x.observed,0))+" net if all shown are bought");
+  table("items",["Preset / parent","Field","Reply","Nats","Raw","Full","Correction","In queue","Result"],list.map(x=>[
+    esc(x.name)+"<small>"+esc(x.parent)+"</small>",esc(x.question),x.yes?"Yes":"No",fmt(x.information_nats),fmt(x.raw),fmt(x.full),signed(x.predicted_gap,3),
+    x.raw_selected?(x.full_selected?"Both":"Raw"):(x.full_selected?"Full":"Neither"),
+    x.observed===1?'<span class="up">Repair</span>':x.observed===-1?'<span class="down">Harm</span>':"0"]));
+}
+el("view").onchange=display;for(const id of ["query","filter","change"])el(id).oninput=rows;display();
+</script></html>

@@ -1,0 +1,974 @@
+{
+  "source": {
+    "peak": {
+      "familyBits": 13.454342644059434,
+      "itemBits": 9.513656920021768,
+      "withinBits": 6.727171322029717
+    },
+    "table": [
+      {
+        "s": 0.5,
+        "familyBits": 2.2217399,
+        "itemBits": 8.2998521,
+        "withinBits": 6.0781121,
+        "noiseless": {
+          "hits": 99,
+          "trueMass": 0.2569297,
+          "macro": 0.1666667
+        },
+        "fisherShare": 0.0958757,
+        "hits": 99,
+        "trueMass": 0.2569173,
+        "macro": 0.1666667
+      },
+      {
+        "s": 0.7071068,
+        "familyBits": 2.2065195,
+        "itemBits": 8.1528505,
+        "withinBits": 5.946331,
+        "noiseless": {
+          "hits": 99,
+          "trueMass": 0.2601765,
+          "macro": 0.1666667
+        },
+        "fisherShare": 0.095974,
+        "hits": 99,
+        "trueMass": 0.2600554,
+        "macro": 0.1666667
+      },
+      {
+        "s": 1.0,
+        "familyBits": 2.1843068,
+        "itemBits": 7.9467051,
+        "withinBits": 5.7623983,
+        "noiseless": {
+          "hits": 99,
+          "trueMass": 0.2649872,
+          "macro": 0.1666667
+        },
+        "fisherShare": 0.0961461,
+        "hits": 99,
+        "trueMass": 0.2645951,
+        "macro": 0.1666667
+      },
+      {
+        "s": 1.4142136,
+        "familyBits": 2.1514829,
+        "itemBits": 7.6593609,
+        "withinBits": 5.507878,
+        "noiseless": {
+          "hits": 99,
+          "trueMass": 0.2722711,
+          "macro": 0.1666667
+        },
+        "fisherShare": 0.0964636,
+        "hits": 99,
+        "trueMass": 0.2712088,
+        "macro": 0.1666667
+      },
+      {
+        "s": 2.0,
+        "familyBits": 2.1022855,
+        "itemBits": 7.2635477,
+        "withinBits": 5.1612622,
+        "noiseless": {
+          "hits": 99,
+          "trueMass": 0.2836692,
+          "macro": 0.1666667
+        },
+        "fisherShare": 0.0970908,
+        "hits": 99,
+        "trueMass": 0.2809086,
+        "macro": 0.1666667
+      },
+      {
+        "s": 2.8284271,
+        "familyBits": 2.0278514,
+        "itemBits": 6.7307766,
+        "withinBits": 4.7029252,
+        "noiseless": {
+          "hits": 101,
+          "trueMass": 0.3024364,
+          "macro": 0.172956
+        },
+        "fisherShare": 0.098468,
+        "hits": 112,
+        "trueMass": 0.2951747,
+        "macro": 0.2068611
+      },
+      {
+        "s": 4.0,
+        "familyBits": 1.9163795,
+        "itemBits": 6.0432238,
+        "withinBits": 4.1268444,
+        "noiseless": {
+          "hits": 161,
+          "trueMass": 0.3357534,
+          "macro": 0.3590051
+        },
+        "fisherShare": 0.101998,
+        "hits": 134,
+        "trueMass": 0.316012,
+        "macro": 0.2748999
+      },
+      {
+        "s": 5.6568542,
+        "familyBits": 1.7567988,
+        "itemBits": 5.2129475,
+        "withinBits": 3.4561487,
+        "noiseless": {
+          "hits": 191,
+          "trueMass": 0.3995035,
+          "macro": 0.4855708
+        },
+        "fisherShare": 0.1113818,
+        "hits": 158,
+        "trueMass": 0.3458902,
+        "macro": 0.3520276
+      },
+      {
+        "s": 8.0,
+        "familyBits": 1.544816,
+        "itemBits": 4.2926483,
+        "withinBits": 2.7478323,
+        "noiseless": {
+          "hits": 212,
+          "trueMass": 0.5113267,
+          "macro": 0.6297279
+        },
+        "fisherShare": 0.1262442,
+        "hits": 179,
+        "trueMass": 0.3874669,
+        "macro": 0.4346788
+      },
+      {
+        "s": 11.3137085,
+        "familyBits": 1.2872701,
+        "itemBits": 3.363535,
+        "withinBits": 2.0762649,
+        "noiseless": {
+          "hits": 222,
+          "trueMass": 0.646089,
+          "macro": 0.8639967
+        },
+        "fisherShare": 0.1449511,
+        "hits": 197,
+        "trueMass": 0.4421888,
+        "macro": 0.5393753
+      },
+      {
+        "s": 16.0,
+        "familyBits": 1.0041207,
+        "itemBits": 2.5069418,
+        "withinBits": 1.5028211,
+        "noiseless": {
+          "hits": 223,
+          "trueMass": 0.7560349,
+          "macro": 0.8978144
+        },
+        "fisherShare": 0.1800295,
+        "hits": 206,
+        "trueMass": 0.508446,
+        "macro": 0.6101398
+      },
+      {
+        "s": 22.627417,
+        "familyBits": 0.7286646,
+        "itemBits": 1.7834342,
+        "withinBits": 1.0547697,
+        "noiseless": {
+          "hits": 222,
+          "trueMass": 0.8176718,
+          "macro": 0.9017582
+        },
+        "fisherShare": 0.2200741,
+        "hits": 211,
+        "trueMass": 0.5807045,
+        "macro": 0.6504713
+      },
+      {
+        "s": 32.0,
+        "familyBits": 0.4920353,
+        "itemBits": 1.2127911,
+        "withinBits": 0.7207558,
+        "noiseless": {
+          "hits": 221,
+          "trueMass": 0.8426888,
+          "macro": 0.8986135
+        },
+        "fisherShare": 0.2471964,
+        "hits": 219,
+        "trueMass": 0.6505673,
+        "macro": 0.6975347
+      },
+      {
+        "s": 45.254834,
+        "familyBits": 0.315555,
+        "itemBits": 0.8067986,
+        "withinBits": 0.4912437,
+        "noiseless": {
+          "hits": 222,
+          "trueMass": 0.8529977,
+          "macro": 0.9016438
+        },
+        "fisherShare": 0.25783,
+        "hits": 224,
+        "trueMass": 0.7073664,
+        "macro": 0.7158485
+      },
+      {
+        "s": 64.0,
+        "familyBits": 0.2020322,
+        "itemBits": 0.5400427,
+        "withinBits": 0.3380104,
+        "noiseless": {
+          "hits": 222,
+          "trueMass": 0.8579771,
+          "macro": 0.9016438
+        },
+        "fisherShare": 0.2625677,
+        "hits": 220,
+        "trueMass": 0.7507966,
+        "macro": 0.8740977
+      },
+      {
+        "s": 90.509668,
+        "familyBits": 0.1232254,
+        "itemBits": 0.3566856,
+        "withinBits": 0.2334602,
+        "noiseless": {
+          "hits": 221,
+          "trueMass": 0.8607508,
+          "macro": 0.8986135
+        },
+        "fisherShare": 0.2715325,
+        "hits": 223,
+        "trueMass": 0.7849818,
+        "macro": 0.8919584
+      },
+      {
+        "s": 128.0,
+        "familyBits": 0.0758608,
+        "itemBits": 0.2359093,
+        "withinBits": 0.1600484,
+        "noiseless": {
+          "hits": 221,
+          "trueMass": 0.862531,
+          "macro": 0.8986135
+        },
+        "fisherShare": 0.2886787,
+        "hits": 223,
+        "trueMass": 0.8099201,
+        "macro": 0.8990469
+      },
+      {
+        "s": 181.019336,
+        "familyBits": 0.0459415,
+        "itemBits": 0.1584516,
+        "withinBits": 0.1125101,
+        "noiseless": {
+          "hits": 221,
+          "trueMass": 0.8636997,
+          "macro": 0.8986135
+        },
+        "fisherShare": 0.3155272,
+        "hits": 222,
+        "trueMass": 0.8252134,
+        "macro": 0.8946697
+      },
+      {
+        "s": 256.0,
+        "familyBits": 0.0323196,
+        "itemBits": 0.1133337,
+        "withinBits": 0.0810141,
+        "noiseless": {
+          "hits": 221,
+          "trueMass": 0.864455,
+          "macro": 0.8986135
+        },
+        "fisherShare": 0.3502763,
+        "hits": 220,
+        "trueMass": 0.8310014,
+        "macro": 0.8827532
+      },
+      {
+        "s": 362.038672,
+        "familyBits": 0.0218893,
+        "itemBits": 0.0754516,
+        "withinBits": 0.0535623,
+        "noiseless": {
+          "hits": 221,
+          "trueMass": 0.8650885,
+          "macro": 0.8986135
+        },
+        "fisherShare": 0.3838376,
+        "hits": 217,
+        "trueMass": 0.8361241,
+        "macro": 0.8706142
+      },
+      {
+        "s": 512.0,
+        "familyBits": 0.014605,
+        "itemBits": 0.0514579,
+        "withinBits": 0.0368529,
+        "noiseless": {
+          "hits": 221,
+          "trueMass": 0.8658445,
+          "macro": 0.8986135
+        },
+        "fisherShare": 0.4074099,
+        "hits": 217,
+        "trueMass": 0.8407584,
+        "macro": 0.8706142
+      }
+    ]
+  },
+  "D": {
+    "peak": {
+      "familyBits": 19.027313840043536,
+      "itemBits": 9.513656920021768,
+      "withinBits": 6.727171322029717
+    },
+    "table": [
+      {
+        "s": 0.5,
+        "familyBits": 2.2227916,
+        "itemBits": 8.3003605,
+        "withinBits": 6.0775689,
+        "noiseless": {
+          "hits": 99,
+          "trueMass": 0.2550758,
+          "macro": 0.1666667
+        },
+        "fisherShare": 0.0961085,
+        "hits": 99,
+        "trueMass": 0.255107,
+        "macro": 0.1666667
+      },
+      {
+        "s": 0.7071068,
+        "familyBits": 2.2080233,
+        "itemBits": 8.1538919,
+        "withinBits": 5.9458686,
+        "noiseless": {
+          "hits": 99,
+          "trueMass": 0.2574857,
+          "macro": 0.1666667
+        },
+        "fisherShare": 0.0962943,
+        "hits": 99,
+        "trueMass": 0.2574527,
+        "macro": 0.1666667
+      },
+      {
+        "s": 1.0,
+        "familyBits": 2.1864876,
+        "itemBits": 7.9488325,
+        "withinBits": 5.762345,
+        "noiseless": {
+          "hits": 99,
+          "trueMass": 0.2610362,
+          "macro": 0.1666667
+        },
+        "fisherShare": 0.0965803,
+        "hits": 99,
+        "trueMass": 0.2608276,
+        "macro": 0.1666667
+      },
+      {
+        "s": 1.4142136,
+        "familyBits": 2.1547298,
+        "itemBits": 7.6636752,
+        "withinBits": 5.5089454,
+        "noiseless": {
+          "hits": 99,
+          "trueMass": 0.2663688,
+          "macro": 0.1666667
+        },
+        "fisherShare": 0.0970359,
+        "hits": 99,
+        "trueMass": 0.265706,
+        "macro": 0.1666667
+      },
+      {
+        "s": 2.0,
+        "familyBits": 2.107332,
+        "itemBits": 7.2721542,
+        "withinBits": 5.1648221,
+        "noiseless": {
+          "hits": 99,
+          "trueMass": 0.2746209,
+          "macro": 0.1666667
+        },
+        "fisherShare": 0.0978033,
+        "hits": 99,
+        "trueMass": 0.2727846,
+        "macro": 0.1666667
+      },
+      {
+        "s": 2.8284271,
+        "familyBits": 2.0361603,
+        "itemBits": 6.7474608,
+        "withinBits": 4.7113005,
+        "noiseless": {
+          "hits": 98,
+          "trueMass": 0.2880151,
+          "macro": 0.1649832
+        },
+        "fisherShare": 0.0992328,
+        "hits": 103,
+        "trueMass": 0.2830584,
+        "macro": 0.180249
+      },
+      {
+        "s": 4.0,
+        "familyBits": 1.9307368,
+        "itemBits": 6.0739705,
+        "withinBits": 4.1432337,
+        "noiseless": {
+          "hits": 130,
+          "trueMass": 0.3114735,
+          "macro": 0.2654723
+        },
+        "fisherShare": 0.1024186,
+        "hits": 120,
+        "trueMass": 0.2978901,
+        "macro": 0.2327933
+      },
+      {
+        "s": 5.6568542,
+        "familyBits": 1.7813518,
+        "itemBits": 5.2646651,
+        "withinBits": 3.4833133,
+        "noiseless": {
+          "hits": 176,
+          "trueMass": 0.356653,
+          "macro": 0.4259508
+        },
+        "fisherShare": 0.1106208,
+        "hits": 140,
+        "trueMass": 0.3191864,
+        "macro": 0.2974652
+      },
+      {
+        "s": 8.0,
+        "familyBits": 1.5835241,
+        "itemBits": 4.3692706,
+        "withinBits": 2.7857465,
+        "noiseless": {
+          "hits": 191,
+          "trueMass": 0.44161,
+          "macro": 0.5375092
+        },
+        "fisherShare": 0.1257182,
+        "hits": 161,
+        "trueMass": 0.3495562,
+        "macro": 0.3934899
+      },
+      {
+        "s": 11.3137085,
+        "familyBits": 1.3424801,
+        "itemBits": 3.4637093,
+        "withinBits": 2.1212293,
+        "noiseless": {
+          "hits": 194,
+          "trueMass": 0.5531282,
+          "macro": 0.7477777
+        },
+        "fisherShare": 0.1409868,
+        "hits": 172,
+        "trueMass": 0.390805,
+        "macro": 0.4495468
+      },
+      {
+        "s": 16.0,
+        "familyBits": 1.0756974,
+        "itemBits": 2.6245063,
+        "withinBits": 1.548809,
+        "noiseless": {
+          "hits": 195,
+          "trueMass": 0.6421165,
+          "macro": 0.7782128
+        },
+        "fisherShare": 0.1642635,
+        "hits": 178,
+        "trueMass": 0.4426865,
+        "macro": 0.4943782
+      },
+      {
+        "s": 22.627417,
+        "familyBits": 0.8074491,
+        "itemBits": 1.9066526,
+        "withinBits": 1.0992035,
+        "noiseless": {
+          "hits": 196,
+          "trueMass": 0.6940831,
+          "macro": 0.7934786
+        },
+        "fisherShare": 0.2044222,
+        "hits": 184,
+        "trueMass": 0.5014974,
+        "macro": 0.5420006
+      },
+      {
+        "s": 32.0,
+        "familyBits": 0.5752342,
+        "itemBits": 1.3465013,
+        "withinBits": 0.7712671,
+        "noiseless": {
+          "hits": 195,
+          "trueMass": 0.7224635,
+          "macro": 0.7976313
+        },
+        "fisherShare": 0.2523138,
+        "hits": 192,
+        "trueMass": 0.5589385,
+        "macro": 0.7515936
+      },
+      {
+        "s": 45.254834,
+        "familyBits": 0.3932939,
+        "itemBits": 0.9317309,
+        "withinBits": 0.538437,
+        "noiseless": {
+          "hits": 192,
+          "trueMass": 0.7368234,
+          "macro": 0.7925808
+        },
+        "fisherShare": 0.2923485,
+        "hits": 194,
+        "trueMass": 0.6064094,
+        "macro": 0.769232
+      },
+      {
+        "s": 64.0,
+        "familyBits": 0.2666906,
+        "itemBits": 0.6421315,
+        "withinBits": 0.3754409,
+        "noiseless": {
+          "hits": 192,
+          "trueMass": 0.7444166,
+          "macro": 0.7925808
+        },
+        "fisherShare": 0.3190828,
+        "hits": 191,
+        "trueMass": 0.6412913,
+        "macro": 0.7726167
+      },
+      {
+        "s": 90.509668,
+        "familyBits": 0.1796351,
+        "itemBits": 0.4460878,
+        "withinBits": 0.2664527,
+        "noiseless": {
+          "hits": 193,
+          "trueMass": 0.7491316,
+          "macro": 0.7942643
+        },
+        "fisherShare": 0.331401,
+        "hits": 193,
+        "trueMass": 0.6681634,
+        "macro": 0.7890226
+      },
+      {
+        "s": 128.0,
+        "familyBits": 0.1217328,
+        "itemBits": 0.307246,
+        "withinBits": 0.1855131,
+        "noiseless": {
+          "hits": 193,
+          "trueMass": 0.7523984,
+          "macro": 0.7942643
+        },
+        "fisherShare": 0.3326731,
+        "hits": 194,
+        "trueMass": 0.686523,
+        "macro": 0.8068876
+      },
+      {
+        "s": 181.019336,
+        "familyBits": 0.0822848,
+        "itemBits": 0.2079419,
+        "withinBits": 0.125657,
+        "noiseless": {
+          "hits": 193,
+          "trueMass": 0.7548184,
+          "macro": 0.7942643
+        },
+        "fisherShare": 0.3302173,
+        "hits": 194,
+        "trueMass": 0.7032302,
+        "macro": 0.8042885
+      },
+      {
+        "s": 256.0,
+        "familyBits": 0.0571612,
+        "itemBits": 0.1414401,
+        "withinBits": 0.0842789,
+        "noiseless": {
+          "hits": 193,
+          "trueMass": 0.7566218,
+          "macro": 0.7942643
+        },
+        "fisherShare": 0.3255393,
+        "hits": 194,
+        "trueMass": 0.7149158,
+        "macro": 0.8087778
+      },
+      {
+        "s": 362.038672,
+        "familyBits": 0.0339396,
+        "itemBits": 0.0933394,
+        "withinBits": 0.0593998,
+        "noiseless": {
+          "hits": 193,
+          "trueMass": 0.7578079,
+          "macro": 0.7942643
+        },
+        "fisherShare": 0.3188881,
+        "hits": 194,
+        "trueMass": 0.7217574,
+        "macro": 0.8087778
+      },
+      {
+        "s": 512.0,
+        "familyBits": 0.0258716,
+        "itemBits": 0.0700146,
+        "withinBits": 0.044143,
+        "noiseless": {
+          "hits": 193,
+          "trueMass": 0.7584564,
+          "macro": 0.7942643
+        },
+        "fisherShare": 0.3145958,
+        "hits": 193,
+        "trueMass": 0.728177,
+        "macro": 0.8070943
+      }
+    ]
+  },
+  "E": {
+    "peak": {
+      "familyBits": 13.454342644059434,
+      "itemBits": 9.513656920021768,
+      "withinBits": 6.727171322029717
+    },
+    "table": [
+      {
+        "s": 0.5,
+        "familyBits": 2.223235,
+        "itemBits": 8.3002159,
+        "withinBits": 6.0769809,
+        "noiseless": {
+          "hits": 99,
+          "trueMass": 0.2554221,
+          "macro": 0.1666667
+        },
+        "fisherShare": 0.0961581,
+        "hits": 99,
+        "trueMass": 0.2554238,
+        "macro": 0.1666667
+      },
+      {
+        "s": 0.7071068,
+        "familyBits": 2.2086207,
+        "itemBits": 8.1535984,
+        "withinBits": 5.9449777,
+        "noiseless": {
+          "hits": 99,
+          "trueMass": 0.2579974,
+          "macro": 0.1666667
+        },
+        "fisherShare": 0.0963661,
+        "hits": 99,
+        "trueMass": 0.2579122,
+        "macro": 0.1666667
+      },
+      {
+        "s": 1.0,
+        "familyBits": 2.1872648,
+        "itemBits": 7.9482348,
+        "withinBits": 5.76097,
+        "noiseless": {
+          "hits": 99,
+          "trueMass": 0.2618072,
+          "macro": 0.1666667
+        },
+        "fisherShare": 0.0966855,
+        "hits": 99,
+        "trueMass": 0.2615042,
+        "macro": 0.1666667
+      },
+      {
+        "s": 1.4142136,
+        "familyBits": 2.1556738,
+        "itemBits": 7.6624527,
+        "withinBits": 5.5067789,
+        "noiseless": {
+          "hits": 99,
+          "trueMass": 0.2675651,
+          "macro": 0.1666667
+        },
+        "fisherShare": 0.0971928,
+        "hits": 99,
+        "trueMass": 0.2667242,
+        "macro": 0.1666667
+      },
+      {
+        "s": 2.0,
+        "familyBits": 2.1083078,
+        "itemBits": 7.2696508,
+        "withinBits": 5.161343,
+        "noiseless": {
+          "hits": 99,
+          "trueMass": 0.276562,
+          "macro": 0.1666667
+        },
+        "fisherShare": 0.0980472,
+        "hits": 99,
+        "trueMass": 0.2743624,
+        "macro": 0.1666667
+      },
+      {
+        "s": 2.8284271,
+        "familyBits": 2.0367287,
+        "itemBits": 6.7423925,
+        "withinBits": 4.7056637,
+        "noiseless": {
+          "hits": 99,
+          "trueMass": 0.2913953,
+          "macro": 0.1681278
+        },
+        "fisherShare": 0.0996539,
+        "hits": 106,
+        "trueMass": 0.2855861,
+        "macro": 0.1895686
+      },
+      {
+        "s": 4.0,
+        "familyBits": 1.9298183,
+        "itemBits": 6.0639607,
+        "withinBits": 4.1341424,
+        "noiseless": {
+          "hits": 143,
+          "trueMass": 0.3180206,
+          "macro": 0.3062385
+        },
+        "fisherShare": 0.1033346,
+        "hits": 119,
+        "trueMass": 0.3020488,
+        "macro": 0.2309955
+      },
+      {
+        "s": 5.6568542,
+        "familyBits": 1.776852,
+        "itemBits": 5.2459007,
+        "withinBits": 3.4690487,
+        "noiseless": {
+          "hits": 178,
+          "trueMass": 0.3705428,
+          "macro": 0.4395374
+        },
+        "fisherShare": 0.1126739,
+        "hits": 138,
+        "trueMass": 0.3260161,
+        "macro": 0.3019588
+      },
+      {
+        "s": 8.0,
+        "familyBits": 1.573066,
+        "itemBits": 4.337926,
+        "withinBits": 2.76486,
+        "noiseless": {
+          "hits": 198,
+          "trueMass": 0.4656897,
+          "macro": 0.5639828
+        },
+        "fisherShare": 0.1266014,
+        "hits": 160,
+        "trueMass": 0.3602493,
+        "macro": 0.3948431
+      },
+      {
+        "s": 11.3137085,
+        "familyBits": 1.3239068,
+        "itemBits": 3.4157231,
+        "withinBits": 2.0918164,
+        "noiseless": {
+          "hits": 204,
+          "trueMass": 0.5790345,
+          "macro": 0.7920175
+        },
+        "fisherShare": 0.1395044,
+        "hits": 174,
+        "trueMass": 0.4069578,
+        "macro": 0.4616722
+      },
+      {
+        "s": 16.0,
+        "familyBits": 1.0456924,
+        "itemBits": 2.5582959,
+        "withinBits": 1.5126035,
+        "noiseless": {
+          "hits": 198,
+          "trueMass": 0.6624288,
+          "macro": 0.7864058
+        },
+        "fisherShare": 0.1642685,
+        "hits": 189,
+        "trueMass": 0.464764,
+        "macro": 0.5471612
+      },
+      {
+        "s": 22.627417,
+        "familyBits": 0.7736913,
+        "itemBits": 1.8372044,
+        "withinBits": 1.0635131,
+        "noiseless": {
+          "hits": 191,
+          "trueMass": 0.7051122,
+          "macro": 0.7746213
+        },
+        "fisherShare": 0.2059948,
+        "hits": 195,
+        "trueMass": 0.5255527,
+        "macro": 0.5885184
+      },
+      {
+        "s": 32.0,
+        "familyBits": 0.5457904,
+        "itemBits": 1.2805286,
+        "withinBits": 0.7347382,
+        "noiseless": {
+          "hits": 190,
+          "trueMass": 0.7231158,
+          "macro": 0.7729378
+        },
+        "fisherShare": 0.2527755,
+        "hits": 200,
+        "trueMass": 0.5822079,
+        "macro": 0.7705632
+      },
+      {
+        "s": 45.254834,
+        "familyBits": 0.3673842,
+        "itemBits": 0.8683377,
+        "withinBits": 0.5009536,
+        "noiseless": {
+          "hits": 189,
+          "trueMass": 0.7300849,
+          "macro": 0.7712543
+        },
+        "fisherShare": 0.2925492,
+        "hits": 201,
+        "trueMass": 0.6312295,
+        "macro": 0.7806819
+      },
+      {
+        "s": 64.0,
+        "familyBits": 0.2435152,
+        "itemBits": 0.5794101,
+        "withinBits": 0.3358949,
+        "noiseless": {
+          "hits": 186,
+          "trueMass": 0.7323999,
+          "macro": 0.7662038
+        },
+        "fisherShare": 0.3217426,
+        "hits": 194,
+        "trueMass": 0.6671011,
+        "macro": 0.7604622
+      },
+      {
+        "s": 90.509668,
+        "familyBits": 0.1656254,
+        "itemBits": 0.3932165,
+        "withinBits": 0.227591,
+        "noiseless": {
+          "hits": 186,
+          "trueMass": 0.7327483,
+          "macro": 0.7662038
+        },
+        "fisherShare": 0.3417996,
+        "hits": 194,
+        "trueMass": 0.6885795,
+        "macro": 0.7720399
+      },
+      {
+        "s": 128.0,
+        "familyBits": 0.1098512,
+        "itemBits": 0.2656287,
+        "withinBits": 0.1557775,
+        "noiseless": {
+          "hits": 185,
+          "trueMass": 0.7321826,
+          "macro": 0.7645203
+        },
+        "fisherShare": 0.3551988,
+        "hits": 190,
+        "trueMass": 0.7014112,
+        "macro": 0.7684485
+      },
+      {
+        "s": 181.019336,
+        "familyBits": 0.0763644,
+        "itemBits": 0.1906796,
+        "withinBits": 0.1143153,
+        "noiseless": {
+          "hits": 186,
+          "trueMass": 0.731369,
+          "macro": 0.7662038
+        },
+        "fisherShare": 0.3669117,
+        "hits": 190,
+        "trueMass": 0.7117425,
+        "macro": 0.7684485
+      },
+      {
+        "s": 256.0,
+        "familyBits": 0.0530281,
+        "itemBits": 0.1318047,
+        "withinBits": 0.0787765,
+        "noiseless": {
+          "hits": 186,
+          "trueMass": 0.7307784,
+          "macro": 0.7662038
+        },
+        "fisherShare": 0.3826701,
+        "hits": 190,
+        "trueMass": 0.7191718,
+        "macro": 0.7742846
+      },
+      {
+        "s": 362.038672,
+        "familyBits": 0.0381662,
+        "itemBits": 0.0952781,
+        "withinBits": 0.057112,
+        "noiseless": {
+          "hits": 186,
+          "trueMass": 0.7306093,
+          "macro": 0.7662038
+        },
+        "fisherShare": 0.4082807,
+        "hits": 190,
+        "trueMass": 0.7232076,
+        "macro": 0.7742846
+      },
+      {
+        "s": 512.0,
+        "familyBits": 0.0240942,
+        "itemBits": 0.0647861,
+        "withinBits": 0.0406919,
+        "noiseless": {
+          "hits": 186,
+          "trueMass": 0.7307713,
+          "macro": 0.7662038
+        },
+        "fisherShare": 0.4481239,
+        "hits": 187,
+        "trueMass": 0.7268782,
+        "macro": 0.7678873
+      }
+    ]
+  }
+}

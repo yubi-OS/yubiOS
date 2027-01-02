@@ -1,0 +1,5 @@
+{
+  "method": "Use the frozen direct decoder. Regenerate the greedy output plus a width-eight beam of hypotheses for a single vector, keeping completed hypotheses and ranking by cumulative log probability with no length adjustment. Preserve greedy as a candidate. Pick the highest CLS cosine after embedding candidates again. No reference search, labels or original text in selection.",
+  "population": "Follow-up after observing aggregate greedy results. Next 128 SICK held-out sources (hash positions 129–256 inclusive), disjoint from the first 128 live readbacks, and first 64 by source SHA-256 in the 432 authored texts. Previously used as test examples for greedy. No tuning. No claim of new external validation.",
+  "metrics": "Exact, multiset token F1, negation cues, rescues and regressions, raw beam top-1, within-candidate exact ceiling. Count live candidates and keep any failures. No generation is verified."
+}

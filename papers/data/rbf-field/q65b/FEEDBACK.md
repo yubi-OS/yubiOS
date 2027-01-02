@@ -1,0 +1,7 @@
+# Q65b supplemental control · What requires candidate feedback?
+
+Freeze this diagnostic separately before joining any Q65b outcomes. It cannot satisfy or replace the [original promotion requirements](PLAN.md).
+
+* Keep the original 1,960 whole-report embeddings, generator, order, nine-option prefix and 29-option expansion. Drop the candidate cosine and the near-copy anchor for **every** selector. Q56 maximizes its signed role score, breaking ties in generator order. Q65 and Q65b use their frozen field scores. At nine Q65b keeps this ablated Q56 sender. Record the gate activations, complete matches, direction and coverage on every in-vocabulary single, including all route failures. Compare clean, competitive, separately written and new-participant-pair strata.
+* Independently check exact, ordinary Q56, Q65 and Q65b only where every candidate vector already exists in the historical feedback cache. Include route abstentions. Report coverage and performance on precisely these same rows with cosine switched off. This subset depends on previous vocabulary and payload exposure. It is a descriptive **selection check**. Do not extrapolate a paired win to the entire panel.
+* Audit literal source scope before menu binding on all 1,960 reports. Check candidate membership for the subset where all spans were embedded. Count unavailable reports separately. Never substitute text, estimated scores or zero vectors for missing measurements. Keep the source path separate from bare-vector accuracy.

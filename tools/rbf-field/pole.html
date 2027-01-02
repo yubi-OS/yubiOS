@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q21 · All-ones pole audit</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b26;color:#eef4f6;font:16px/1.5 system-ui}main{max-width:1060px;margin:auto;padding:28px 22px}h1,h2{line-height:1.12;letter-spacing:-.03em;margin:.4em 0}h1{font-size:clamp(30px,5vw,52px)}h2{font-size:24px}p{color:#bed1df;margin:.6em 0 1em}small,b,strong{color:#77ebd0}small{letter-spacing:.12em}section{border-top:1px solid #425566;padding:22px 0}article{background:#192a3a;padding:20px;border-radius:12px}button,select{font:inherit;border:1px solid #658393;background:#152737;color:white;padding:7px 12px;border-radius:6px;margin:3px 2px}button:not(:disabled){cursor:pointer}button:disabled{opacity:.42}#next{background:#77ebd0;color:#102029;font-weight:700}svg{width:100%;display:block}#plot{max-width:370px;margin:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;border-bottom:1px solid #334a5c;padding:8px 3px}td:first-child,th:first-child{text-align:left}#out{color:#ffcf82}.grid{display:grid;grid-template-columns:1fr 1.1fr;gap:22px;align-items:center}.accent{color:#ffcf82}label{display:inline-block}input{max-width:100%;vertical-align:middle}#trace{font-size:15px}#tap{min-height:2.5em}#meter{max-height:110px}#sphereinfo{font-size:15px}@media(max-width:730px){.grid{grid-template-columns:1fr}main{padding:16px}article{padding:13px}table{font-size:14px}}
+</style>
+<main>
+<small>YUBIOS &nbsp; / &nbsp; PR 342 &nbsp; / &nbsp; Q21</small>
+<h1>When can we stop asking?</h1>
+<p id="lede"></p>
+<section class="grid"><div><h2>Replay a decision</h2>
+<p>Start with the two leading families. Each answer narrows the range of possible scores. Positive scores choose B. Zero stays with A.</p>
+<label>Record <select id="pick"></select></label>
+<button id="repair">Repair</button><button id="wrong">Locked error</button>
+<p id="pair"></p><div id="trace"></div></div>
+<article><small id="stage"></small><svg id="meter" viewBox="0 0 400 86" role="img" aria-label="Remaining score interval relative to zero"></svg>
+<div id="tap" aria-live="polite"></div><button id="next"></button><button id="reset">Reset</button><p id="out"></p></article></section>
+<section><h2>Where the coverage pole points</h2>
+<p>This separate retrospective view uses all 16 answers. Rotate the frozen S7 projection. Circle area represents repeated answer profiles. Gold marks the hypothetical record with every property group present. Select a nested row to highlight it. Primary selections leave N008 as the sphere example.</p>
+<div class="grid"><div><svg id="plot" viewBox="0 0 340 320" role="img" aria-label="Orthographic projection of the nested property sphere"></svg>
+<label>Rotate <input id="angle" type="range" min="-180" max="180" value="-40"></label></div>
+<div><h2 id="gap"></h2><p id="sphereinfo"></p><p id="flips"></p>
+<p>Adding a positive bit can move the point farther from the ideal. These hypothetical edits never enter the decision.</p></div></div></section>
+<section><h2>Compare question costs</h2><label>Probe wording <select id="word"><option value="original">Original</option><option value="fresh">Cloudflare rephrasing</option></select></label>
+<p>The replay above always uses Q20’s original four and reference-mean lens. Both samples come from the same collection.</p>
+<div id="tables"></div></section>
+<small>SCHEMA.ORG 30.1 &nbsp; / &nbsp; BGE-M3 CLS &nbsp; / &nbsp; OFFLINE AUDIT</small>
+</main><script>
+const data=__DATA__, $=id=>document.getElementById(id),rows=[...data.rows.primary,...data.rows.nested], fmt=v=>v.toFixed(4);
+const reports=Object.values(data.summary.cohorts).map(c=>c.original.mean.panels.directional);
+const sum=k=>reports.reduce((s,r)=>s+r[k],0);
+$('lede').textContent='The signed all-ones bound skipped '+sum('saved')+' of '+sum('full')+' checks. All '+rows.length+' predictions matched the completed four-question rule. Agreement with that rule can still leave a classification wrong.';
+for(const r of rows)$('pick').add(new Option(r.id,r.id));
+let step=0;
+function render(){
+ const r=rows[$('pick').selectedIndex],[lo,hi,key]=r.path[step], extent=Math.max(...r.path[0].slice(0,2).map(Math.abs)), x=v=>200+180*v/extent;
+ $('pair').textContent='A · '+r.pair[0]+'   /   B · '+r.pair[1];
+ $('stage').textContent=step+' OF 4 CHECKS  ·  '+r.id;
+ $('trace').innerHTML=r.path.slice(0,step).map(([,,k])=>k+' · '+(r.yes.includes(k)?'present':'absent')).join('<br>');
+ $('meter').innerHTML='<path d="M18 42H382" stroke="#7894a8"/><path d="M200 19V63" stroke="#ffcf82" stroke-width="2"/><path d="M'+x(lo)+' 42H'+x(hi)+'" stroke="#77ebd0" stroke-width="10" stroke-linecap="round"/><g fill="white" font-size="14"><text x="14" y="79">A</text><text x="196" y="79">0</text><text x="375" y="79">B</text></g>';
+ $('tap').textContent='Possible score ['+fmt(lo)+', '+fmt(hi)+']';
+ $('next').disabled=!key;$('next').textContent=key?'Check '+key:'Decision fixed';
+ $('out').textContent=key?'Either candidate can still win.':'Selected '+r.prediction+' · label '+r.truth+' · '+(r.prediction===r.truth?'correct':'error');
+ sphere(r.s7?r:data.rows.nested[7]);
+}
+function sphere(r){
+ const a=+$('angle').value*Math.PI/180,project=([x,y,z])=>[168+136*(Math.cos(a)*x+Math.sin(a)*z),159-136*y,Math.cos(a)*z-Math.sin(a)*x];
+ const dot=(v,n,color)=>{let [x,y,z]=project(v);return '<circle cx="'+x+'" cy="'+y+'" r="'+n+'" fill="'+color+'" opacity="'+(z<0?.42:1)+'"/>'};
+ const groups=new Map();
+ for (let t of data.rows.nested){let k=t.yes.join(',');let g=groups.get(k)||{xyz:t.s7.xyz,n:0};g.n++;groups.set(k,g)}
+ const [x,y]=project(r.s7.xyz),p=data.summary.s7,[u,v]=project(p.pole);
+ $('plot').innerHTML='<circle cx="168" cy="159" r="136" fill="#172838" stroke="#567085"/><ellipse cx="168" cy="159" rx="136" ry="34" fill="none" stroke="#395164"/>'+[...groups.values()].map(g=>dot(g.xyz,3*Math.sqrt(g.n),'#89afcc')).join('')+'<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="#ffd181" stroke-dasharray="4 3"/>'+dot(r.s7.xyz,6,'#77ebd0')+dot(p.pole,7,'#ffcf82');
+ $('gap').textContent=r.id+' · chord '+fmt(r.s7.gap);
+ $('sphereinfo').textContent='Observed groups · '+(r.yes.join(', ')||'none')+'. The two PCs retain '+(100*p.variance2).toFixed(1)+'% of reference variance. Faded points are on the far half. The chord is measured in 3D.';
+ let d=r.s7.steps.filter(t=>t!==null);
+ $('flips').textContent='Simulated additions for '+r.id+' · '+d.filter(t=>t < -1e-10).length+' closer, '+d.filter(t=>t>1e-10).length+' farther, '+d.filter(t=>Math.abs(t)<=1e-10).length+' tied.';
+}
+function tables(){
+ $('tables').innerHTML=Object.entries(data.summary.cohorts).map(([name,c])=>{
+ let a=c[$('word').value],rows=Object.entries(a.mean.panels).map(([n,v])=>[n,v]);
+ rows.push(['ones RMS · four',a.ones_rms.panels.directional],['ones matched · four',a.ones_matched.panels.directional]);
+ return '<h3>'+name+' · '+c.n+' records</h3><table><tr><th>Panel</th><th>Correct</th><th>Checks</th><th>Per row</th></tr>'+rows.map(([n,v])=>'<tr><td>'+n+'</td><td>'+v.correct+'</td><td>'+v.used+' / '+v.full+'</td><td>'+(v.used/c.n).toFixed(2)+'</td></tr>').join('')+'</table>';
+ }).join('');
+}
+function go(id){$('pick').value=id;step=0;render()}
+$('next').onclick=()=>{step++;render()};$('reset').onclick=$('pick').onchange=()=>go($('pick').value);
+$('repair').onclick=()=>go('N008');$('wrong').onclick=()=>go('N002');$('angle').oninput=render;$('word').onchange=tables;
+go('N008');tables()
+</script></html>

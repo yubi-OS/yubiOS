@@ -1,0 +1,652 @@
+{
+  "tree": {
+    "payload_sha256": "a80464e5238a5b841123e47856273cf893432159717df1a3a2f41379b7bf61aa",
+    "function_sha256_all": "226bfd439c4679625a55d5e980a2d7349701ed2aeebe73ea832c00b94ee633e7",
+    "run_config": {
+      "mode": "tree",
+      "B": 499,
+      "default_seed": 20261130
+    },
+    "provenance": {
+      "csv_sha256": "27c98363f5a79c269f936f15d2d02eaaf1808750d96e9ed2f3e583f6845760d0",
+      "url": "https://raw.githubusercontent.com/schemaorg/schemaorg/b997b3eafe57ecf1ffafee06ab64287732668dcf/data/releases/30.1/schemaorg-current-https-types.csv",
+      "items": 658,
+      "input_sha256": "1fc728832ad0884b69d7f0a2e16dd9f6661a51f5288f3eba682a7e033de63749",
+      "model": "@cf/baai/bge-m3",
+      "embedded_utc": "2026-11-30T18:42:01.261Z",
+      "batches": 28,
+      "pooling": [
+        "cls"
+      ],
+      "texts_sha256": "6d0aeecb410da7716ea98e0f5d7cfb63f16234d1e4a45402a91f82f80f7c7518"
+    },
+    "result": {
+      "n": 658,
+      "lexical_leak": {
+        "items_naming_an_ancestor": 242,
+        "control_items": 416
+      },
+      "recognition": {
+        "prefix code, d = n* = 8": {
+          "all_pairs": {
+            "pairs": 216150,
+            "r": 0.1277,
+            "null_mean": 0.000075514,
+            "z": 63.443,
+            "p": 0.005
+          },
+          "within_root_family": {
+            "pairs": 53770,
+            "r": 0.099357,
+            "null_mean": -0.0044749,
+            "z": 12.687,
+            "p": 0.005
+          }
+        },
+        "prefix code, d = 12": {
+          "all_pairs": {
+            "pairs": 216150,
+            "r": 0.13157,
+            "null_mean": 0.000061002,
+            "z": 64.064,
+            "p": 0.005
+          },
+          "within_root_family": {
+            "pairs": 53770,
+            "r": 0.10698,
+            "null_mean": -0.0046764,
+            "z": 14.114,
+            "p": 0.005
+          }
+        },
+        "UPGMA on linear (cosine)": {
+          "all_pairs": {
+            "pairs": 216150,
+            "r": 0.12717,
+            "null_mean": 0.000036441,
+            "z": 12.754,
+            "p": 0.005
+          },
+          "within_root_family": {
+            "pairs": 53770,
+            "r": 0.10862,
+            "null_mean": -0.021175,
+            "z": 12.745,
+            "p": 0.005
+          }
+        },
+        "UPGMA on native rbf x1": {
+          "all_pairs": {
+            "pairs": 216150,
+            "r": 0.15095,
+            "null_mean": -0.00029704,
+            "z": 15.755,
+            "p": 0.005
+          },
+          "within_root_family": {
+            "pairs": 53770,
+            "r": 0.13864,
+            "null_mean": -0.01276,
+            "z": 17.402,
+            "p": 0.005
+          }
+        },
+        "UPGMA on native rbf x4": {
+          "all_pairs": {
+            "pairs": 216150,
+            "r": 0.17346,
+            "null_mean": -0.00028457,
+            "z": 22.422,
+            "p": 0.005
+          },
+          "within_root_family": {
+            "pairs": 53770,
+            "r": 0.16448,
+            "null_mean": -0.014272,
+            "z": 25.456,
+            "p": 0.005
+          }
+        },
+        "UPGMA on powered rbf x4": {
+          "all_pairs": {
+            "pairs": 216150,
+            "r": 0.28692,
+            "null_mean": 0.00025019,
+            "z": 99.481,
+            "p": 0.005
+          },
+          "within_root_family": {
+            "pairs": 53770,
+            "r": 0.24888,
+            "null_mean": -0.007679,
+            "z": 42.216,
+            "p": 0.005
+          }
+        }
+      },
+      "control": {
+        "resolution": {
+          "depth 1": {
+            "items": 416,
+            "pairs": 86320,
+            "within_pairs": 23763,
+            "kernels": [
+              {
+                "kernel": "linear (cosine)",
+                "T": 0.028256,
+                "z": 11.928,
+                "p_max_adjusted": 0.002
+              },
+              {
+                "kernel": "native rbf x1",
+                "T": 0.018288,
+                "z": 12.535,
+                "p_max_adjusted": 0.002
+              },
+              {
+                "kernel": "native rbf x4",
+                "T": 0.020937,
+                "z": 14.746,
+                "p_max_adjusted": 0.002
+              },
+              {
+                "kernel": "powered rbf x4",
+                "T": 0.02588,
+                "z": 59.557,
+                "p_max_adjusted": 0.002
+              }
+            ]
+          },
+          "depth 2 within depth 1": {
+            "items": 416,
+            "pairs": 23763,
+            "within_pairs": 3921,
+            "kernels": [
+              {
+                "kernel": "linear (cosine)",
+                "T": 0.011167,
+                "z": 4.8334,
+                "p_max_adjusted": 0.002
+              },
+              {
+                "kernel": "native rbf x1",
+                "T": 0.0086138,
+                "z": 5.5694,
+                "p_max_adjusted": 0.002
+              },
+              {
+                "kernel": "native rbf x4",
+                "T": 0.015671,
+                "z": 8.6746,
+                "p_max_adjusted": 0.002
+              },
+              {
+                "kernel": "powered rbf x4",
+                "T": 0.036031,
+                "z": 23.681,
+                "p_max_adjusted": 0.002
+              }
+            ]
+          },
+          "depth 3 within depth 2": {
+            "items": 282,
+            "pairs": 3710,
+            "within_pairs": 239,
+            "kernels": [
+              {
+                "kernel": "linear (cosine)",
+                "T": 0.1519,
+                "z": 12.16,
+                "p_max_adjusted": 0.002
+              },
+              {
+                "kernel": "native rbf x1",
+                "T": 0.1026,
+                "z": 12.762,
+                "p_max_adjusted": 0.002
+              },
+              {
+                "kernel": "native rbf x4",
+                "T": 0.13485,
+                "z": 13.73,
+                "p_max_adjusted": 0.002
+              },
+              {
+                "kernel": "powered rbf x4",
+                "T": 0.12882,
+                "z": 14.283,
+                "p_max_adjusted": 0.002
+              }
+            ]
+          },
+          "depth 4 within depth 3": {
+            "items": 94,
+            "pairs": 191,
+            "within_pairs": 5,
+            "kernels": [
+              {
+                "kernel": "linear (cosine)",
+                "T": 0.16389,
+                "z": 1.7326,
+                "p_max_adjusted": 0.096
+              },
+              {
+                "kernel": "native rbf x1",
+                "T": 0.12729,
+                "z": 1.7069,
+                "p_max_adjusted": 0.096
+              },
+              {
+                "kernel": "native rbf x4",
+                "T": 0.2522,
+                "z": 1.6146,
+                "p_max_adjusted": 0.096
+              },
+              {
+                "kernel": "powered rbf x4",
+                "T": 0.23259,
+                "z": 2.2113,
+                "p_max_adjusted": 0.072
+              }
+            ]
+          },
+          "depth 5 within depth 4": {
+            "items": 7,
+            "status": "no within or no between pairs"
+          }
+        },
+        "recognition": {
+          "prefix code, d = n* = 8": {
+            "all_pairs": {
+              "pairs": 86320,
+              "r": 0.16376,
+              "null_mean": 0.00033517,
+              "z": 34.343,
+              "p": 0.005
+            },
+            "within_root_family": {
+              "pairs": 23763,
+              "r": 0.09131,
+              "null_mean": -0.0098627,
+              "z": 8.7513,
+              "p": 0.005
+            }
+          },
+          "UPGMA on native rbf x4": {
+            "all_pairs": {
+              "pairs": 86320,
+              "r": 0.17991,
+              "null_mean": 0.00046148,
+              "z": 16.461,
+              "p": 0.005
+            },
+            "within_root_family": {
+              "pairs": 23763,
+              "r": 0.14363,
+              "null_mean": -0.011454,
+              "z": 19.831,
+              "p": 0.005
+            }
+          },
+          "UPGMA on powered rbf x4": {
+            "all_pairs": {
+              "pairs": 86320,
+              "r": 0.313,
+              "null_mean": 0.00019205,
+              "z": 60.443,
+              "p": 0.005
+            },
+            "within_root_family": {
+              "pairs": 23763,
+              "r": 0.24805,
+              "null_mean": 0.010618,
+              "z": 24.099,
+              "p": 0.005
+            }
+          }
+        }
+      }
+    }
+  },
+  "graph": {
+    "payload_sha256": "b693297b65fc02139dcb79b1ac3ee0881d6ef34bf941e2dc90fd42c20be8f48d",
+    "function_sha256_all": "497fb7e859c309abfef6ec28c5e129f472ca8c48d76b2c677f4283ad40dd03cc",
+    "run_config": {
+      "mode": "graph",
+      "B": 19,
+      "default_seed": 20261130
+    },
+    "provenance": {
+      "csv_sha256": "27c98363f5a79c269f936f15d2d02eaaf1808750d96e9ed2f3e583f6845760d0",
+      "url": "https://raw.githubusercontent.com/schemaorg/schemaorg/b997b3eafe57ecf1ffafee06ab64287732668dcf/data/releases/30.1/schemaorg-current-https-types.csv",
+      "items": 658,
+      "input_sha256": "1fc728832ad0884b69d7f0a2e16dd9f6661a51f5288f3eba682a7e033de63749",
+      "model": "@cf/baai/bge-m3",
+      "embedded_utc": "2026-11-30T18:41:18.745Z",
+      "batches": 28,
+      "pooling": [
+        "cls"
+      ],
+      "texts_sha256": "6d0aeecb410da7716ea98e0f5d7cfb63f16234d1e4a45402a91f82f80f7c7518"
+    },
+    "result": {
+      "chart": "lensed",
+      "k": 8,
+      "references": 404,
+      "all": {
+        "component": 404,
+        "nodes": 404,
+        "edges": 2136,
+        "diameter": 5,
+        "d_l": null,
+        "d_l_r2": null,
+        "d_l_points": 2,
+        "d_w": 1.5085,
+        "d_w_r2": 0.98562,
+        "d_w_points": 4,
+        "msd": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            3.0313
+          ],
+          [
+            3,
+            4.7344
+          ],
+          [
+            4,
+            6.1719
+          ],
+          [
+            6,
+            7.4844
+          ],
+          [
+            9,
+            8.6406
+          ],
+          [
+            13,
+            10.563
+          ],
+          [
+            20,
+            11.047
+          ]
+        ],
+        "d_s": 4.7095,
+        "d_s_r2": 0.99899,
+        "spectral_gap": 1.1043,
+        "einstein": {
+          "verdict": "insufficient",
+          "reason": "missing exponent"
+        }
+      },
+      "families": {
+        "Action": {
+          "references": 62,
+          "component": 62,
+          "nodes": 62,
+          "edges": 319,
+          "diameter": 4,
+          "d_l": null,
+          "d_l_r2": null,
+          "d_l_points": 1,
+          "d_w": 2.1129,
+          "d_w_r2": 0.94894,
+          "d_w_points": 4,
+          "d_s": 4.7143,
+          "d_s_r2": 0.99243,
+          "spectral_gap": 1.1072,
+          "einstein": {
+            "verdict": "insufficient",
+            "reason": "missing exponent"
+          }
+        },
+        "CreativeWork": {
+          "references": 101,
+          "component": 101,
+          "nodes": 101,
+          "edges": 510,
+          "diameter": 4,
+          "d_l": null,
+          "d_l_r2": null,
+          "d_l_points": 2,
+          "d_w": 1.5615,
+          "d_w_r2": 0.98663,
+          "d_w_points": 3,
+          "d_s": 4.4195,
+          "d_s_r2": 0.99195,
+          "spectral_gap": 1.6823,
+          "einstein": {
+            "verdict": "insufficient",
+            "reason": "missing exponent"
+          }
+        },
+        "Event": {
+          "references": 21,
+          "component": 21,
+          "nodes": 21,
+          "edges": 120,
+          "diameter": 2,
+          "d_l": null,
+          "d_l_r2": null,
+          "d_l_points": 0,
+          "d_w": null,
+          "d_w_r2": null,
+          "d_w_points": 0,
+          "d_s": 4.3782,
+          "d_s_r2": 0.94502,
+          "spectral_gap": 5.3505,
+          "einstein": {
+            "verdict": "insufficient",
+            "reason": "missing exponent"
+          }
+        },
+        "Intangible": {
+          "references": 153,
+          "component": 153,
+          "nodes": 153,
+          "edges": 810,
+          "diameter": 4,
+          "d_l": null,
+          "d_l_r2": null,
+          "d_l_points": 2,
+          "d_w": null,
+          "d_w_r2": null,
+          "d_w_points": 2,
+          "d_s": 4.7344,
+          "d_s_r2": 0.99521,
+          "spectral_gap": 1.8735,
+          "einstein": {
+            "verdict": "insufficient",
+            "reason": "missing exponent"
+          }
+        },
+        "Organization": {
+          "references": 41,
+          "component": 41,
+          "nodes": 41,
+          "edges": 217,
+          "diameter": 3,
+          "d_l": null,
+          "d_l_r2": null,
+          "d_l_points": 1,
+          "d_w": null,
+          "d_w_r2": null,
+          "d_w_points": 2,
+          "d_s": 4.4556,
+          "d_s_r2": 0.97129,
+          "spectral_gap": 2.4693,
+          "einstein": {
+            "verdict": "insufficient",
+            "reason": "missing exponent"
+          }
+        },
+        "Place": {
+          "references": 26,
+          "component": 26,
+          "nodes": 26,
+          "edges": 136,
+          "diameter": 3,
+          "d_l": null,
+          "d_l_r2": null,
+          "d_l_points": 1,
+          "d_w": 7.5798,
+          "d_w_r2": 0.82517,
+          "d_w_points": 3,
+          "d_s": 4.9492,
+          "d_s_r2": 0.96417,
+          "spectral_gap": 2.8569,
+          "einstein": {
+            "verdict": "insufficient",
+            "reason": "missing exponent"
+          }
+        }
+      },
+      "family_spread": {
+        "d_s": {
+          "status": "not_tested"
+        },
+        "d_l": {
+          "observed_sd": null,
+          "valid_draws": 0,
+          "requested_draws": 19,
+          "status": "unscorable",
+          "null_mean": null,
+          "z": null,
+          "p": null
+        },
+        "d_w": {
+          "observed_sd": null,
+          "valid_draws": 0,
+          "requested_draws": 19,
+          "status": "unscorable",
+          "null_mean": null,
+          "z": null,
+          "p": null
+        }
+      },
+      "bank": "schema.org 30.1 type hierarchy (all eligible types below the six roots)",
+      "provenance": {
+        "csv_sha256": "27c98363f5a79c269f936f15d2d02eaaf1808750d96e9ed2f3e583f6845760d0",
+        "url": "https://raw.githubusercontent.com/schemaorg/schemaorg/b997b3eafe57ecf1ffafee06ab64287732668dcf/data/releases/30.1/schemaorg-current-https-types.csv",
+        "items": 658,
+        "input_sha256": "1fc728832ad0884b69d7f0a2e16dd9f6661a51f5288f3eba682a7e033de63749",
+        "model": "@cf/baai/bge-m3",
+        "embedded_utc": "2026-11-30T18:41:18.745Z",
+        "batches": 28,
+        "pooling": [
+          "cls"
+        ],
+        "texts_sha256": "6d0aeecb410da7716ea98e0f5d7cfb63f16234d1e4a45402a91f82f80f7c7518"
+      }
+    }
+  },
+  "place": {
+    "payload_sha256": "828020d9a83cf968b81a1e820cbf40ea6bac387f90514215a0834580a5902171",
+    "function_sha256_all": "17edef7e9982dfe6e5019e65118d1e4ce78ffeee3d22caf84de051a35dac5297",
+    "run_config": {
+      "mode": "place",
+      "B": 199,
+      "default_seed": 20261130
+    },
+    "provenance": {
+      "csv_sha256": "27c98363f5a79c269f936f15d2d02eaaf1808750d96e9ed2f3e583f6845760d0",
+      "url": "https://raw.githubusercontent.com/schemaorg/schemaorg/b997b3eafe57ecf1ffafee06ab64287732668dcf/data/releases/30.1/schemaorg-current-https-types.csv",
+      "items": 658,
+      "input_sha256": "1fc728832ad0884b69d7f0a2e16dd9f6661a51f5288f3eba682a7e033de63749",
+      "model": "@cf/baai/bge-m3",
+      "embedded_utc": "2026-11-30T18:40:32.467Z",
+      "batches": 28,
+      "pooling": [
+        "cls"
+      ],
+      "texts_sha256": "6d0aeecb410da7716ea98e0f5d7cfb63f16234d1e4a45402a91f82f80f7c7518"
+    },
+    "result": {
+      "n": 658,
+      "field": 254,
+      "main": {
+        "depth_input": "true ancestor depth",
+        "items": 254,
+        "chance_full_path": 6.2881,
+        "chance_root": 42.333,
+        "scorers": {
+          "cosine": {
+            "fraction_of_ancestor_levels_correct": 0.39785,
+            "full_path_correct": 72,
+            "root_correct": 158
+          },
+          "rbf x1": {
+            "fraction_of_ancestor_levels_correct": 0.40143,
+            "full_path_correct": 73,
+            "root_correct": 159
+          },
+          "rbf x4": {
+            "fraction_of_ancestor_levels_correct": 0.41577,
+            "full_path_correct": 73,
+            "root_correct": 164
+          },
+          "rbf Paper V tau=0.05": {
+            "fraction_of_ancestor_levels_correct": 0.58065,
+            "full_path_correct": 117,
+            "root_correct": 197
+          },
+          "lensed rbf x4": {
+            "fraction_of_ancestor_levels_correct": 0.43728,
+            "full_path_correct": 80,
+            "root_correct": 171
+          },
+          "centroid cosine": {
+            "fraction_of_ancestor_levels_correct": 0.66846,
+            "full_path_correct": 150,
+            "root_correct": 205
+          }
+        }
+      },
+      "control": {
+        "depth_input": "true ancestor depth",
+        "items": 154,
+        "chance_full_path": 4.4635,
+        "chance_root": 25.667,
+        "scorers": {
+          "cosine": {
+            "fraction_of_ancestor_levels_correct": 0.41265,
+            "full_path_correct": 46,
+            "root_correct": 98
+          },
+          "rbf x1": {
+            "fraction_of_ancestor_levels_correct": 0.41265,
+            "full_path_correct": 46,
+            "root_correct": 98
+          },
+          "rbf x4": {
+            "fraction_of_ancestor_levels_correct": 0.42169,
+            "full_path_correct": 45,
+            "root_correct": 101
+          },
+          "rbf Paper V tau=0.05": {
+            "fraction_of_ancestor_levels_correct": 0.54217,
+            "full_path_correct": 66,
+            "root_correct": 115
+          },
+          "lensed rbf x4": {
+            "fraction_of_ancestor_levels_correct": 0.43976,
+            "full_path_correct": 48,
+            "root_correct": 106
+          },
+          "centroid cosine": {
+            "fraction_of_ancestor_levels_correct": 0.65361,
+            "full_path_correct": 87,
+            "root_correct": 126
+          }
+        }
+      }
+    }
+  }
+}

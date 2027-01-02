@@ -1,0 +1,1021 @@
+{
+  "primary": {
+    "P194": {
+      "alternatives": 43,
+      "correct": 22,
+      "same_prediction": 19
+    },
+    "P034": {
+      "alternatives": 43,
+      "correct": 0,
+      "same_prediction": 26
+    },
+    "P083": {
+      "alternatives": 43,
+      "correct": 16,
+      "same_prediction": 12
+    },
+    "P150": {
+      "alternatives": 43,
+      "correct": 20,
+      "same_prediction": 23
+    },
+    "P190": {
+      "alternatives": 43,
+      "correct": 22,
+      "same_prediction": 22
+    },
+    "P138": {
+      "alternatives": 43,
+      "correct": 9,
+      "same_prediction": 33
+    },
+    "P128": {
+      "alternatives": 43,
+      "correct": 15,
+      "same_prediction": 28
+    },
+    "P118": {
+      "alternatives": 43,
+      "correct": 13,
+      "same_prediction": 13
+    },
+    "P192": {
+      "alternatives": 43,
+      "correct": 11,
+      "same_prediction": 11
+    },
+    "P122": {
+      "alternatives": 43,
+      "correct": 26,
+      "same_prediction": 17
+    },
+    "P147": {
+      "alternatives": 42,
+      "correct": 0,
+      "same_prediction": 27
+    },
+    "P209": {
+      "alternatives": 43,
+      "correct": 22,
+      "same_prediction": 22
+    },
+    "P087": {
+      "alternatives": 43,
+      "correct": 12,
+      "same_prediction": 31
+    },
+    "P123": {
+      "alternatives": 43,
+      "correct": 12,
+      "same_prediction": 31
+    },
+    "P016": {
+      "alternatives": 42,
+      "correct": 41,
+      "same_prediction": 41
+    },
+    "P003": {
+      "alternatives": 43,
+      "correct": 36,
+      "same_prediction": 7
+    },
+    "P214": {
+      "alternatives": 43,
+      "correct": 15,
+      "same_prediction": 27
+    },
+    "P030": {
+      "alternatives": 43,
+      "correct": 4,
+      "same_prediction": 39
+    },
+    "P031": {
+      "alternatives": 43,
+      "correct": 13,
+      "same_prediction": 30
+    },
+    "P026": {
+      "alternatives": 42,
+      "correct": 4,
+      "same_prediction": 19
+    },
+    "P191": {
+      "alternatives": 43,
+      "correct": 0,
+      "same_prediction": 32
+    },
+    "P156": {
+      "alternatives": 43,
+      "correct": 0,
+      "same_prediction": 40
+    },
+    "P196": {
+      "alternatives": 43,
+      "correct": 23,
+      "same_prediction": 23
+    },
+    "P179": {
+      "alternatives": 43,
+      "correct": 23,
+      "same_prediction": 1
+    },
+    "P131": {
+      "alternatives": 43,
+      "correct": 12,
+      "same_prediction": 12
+    },
+    "P130": {
+      "alternatives": 43,
+      "correct": 41,
+      "same_prediction": 41
+    },
+    "P032": {
+      "alternatives": 42,
+      "correct": 9,
+      "same_prediction": 9
+    },
+    "P041": {
+      "alternatives": 42,
+      "correct": 11,
+      "same_prediction": 11
+    },
+    "P095": {
+      "alternatives": 43,
+      "correct": 25,
+      "same_prediction": 25
+    },
+    "P185": {
+      "alternatives": 43,
+      "correct": 0,
+      "same_prediction": 43
+    },
+    "P033": {
+      "alternatives": 43,
+      "correct": 1,
+      "same_prediction": 21
+    },
+    "P189": {
+      "alternatives": 43,
+      "correct": 13,
+      "same_prediction": 29
+    },
+    "P084": {
+      "alternatives": 43,
+      "correct": 40,
+      "same_prediction": 40
+    },
+    "P175": {
+      "alternatives": 42,
+      "correct": 2,
+      "same_prediction": 40
+    },
+    "P086": {
+      "alternatives": 43,
+      "correct": 10,
+      "same_prediction": 10
+    },
+    "P017": {
+      "alternatives": 43,
+      "correct": 23,
+      "same_prediction": 20
+    },
+    "P166": {
+      "alternatives": 43,
+      "correct": 0,
+      "same_prediction": 26
+    },
+    "P015": {
+      "alternatives": 43,
+      "correct": 23,
+      "same_prediction": 20
+    },
+    "P204": {
+      "alternatives": 43,
+      "correct": 0,
+      "same_prediction": 33
+    },
+    "P106": {
+      "alternatives": 43,
+      "correct": 22,
+      "same_prediction": 21
+    },
+    "P170": {
+      "alternatives": 43,
+      "correct": 11,
+      "same_prediction": 32
+    },
+    "P035": {
+      "alternatives": 43,
+      "correct": 1,
+      "same_prediction": 42
+    },
+    "P212": {
+      "alternatives": 43,
+      "correct": 13,
+      "same_prediction": 30
+    },
+    "P129": {
+      "alternatives": 43,
+      "correct": 42,
+      "same_prediction": 42
+    }
+  },
+  "all": {
+    "P002": {
+      "alternatives": 158,
+      "correct": 136,
+      "same_prediction": 136
+    },
+    "P003": {
+      "alternatives": 158,
+      "correct": 116,
+      "same_prediction": 42
+    },
+    "P004": {
+      "alternatives": 158,
+      "correct": 91,
+      "same_prediction": 67
+    },
+    "P006": {
+      "alternatives": 158,
+      "correct": 6,
+      "same_prediction": 152
+    },
+    "P008": {
+      "alternatives": 158,
+      "correct": 105,
+      "same_prediction": 105
+    },
+    "P009": {
+      "alternatives": 158,
+      "correct": 127,
+      "same_prediction": 127
+    },
+    "P011": {
+      "alternatives": 158,
+      "correct": 87,
+      "same_prediction": 87
+    },
+    "P012": {
+      "alternatives": 157,
+      "correct": 99,
+      "same_prediction": 58
+    },
+    "P013": {
+      "alternatives": 157,
+      "correct": 123,
+      "same_prediction": 34
+    },
+    "P014": {
+      "alternatives": 158,
+      "correct": 38,
+      "same_prediction": 120
+    },
+    "P015": {
+      "alternatives": 157,
+      "correct": 66,
+      "same_prediction": 91
+    },
+    "P016": {
+      "alternatives": 155,
+      "correct": 137,
+      "same_prediction": 137
+    },
+    "P017": {
+      "alternatives": 158,
+      "correct": 66,
+      "same_prediction": 92
+    },
+    "P018": {
+      "alternatives": 158,
+      "correct": 3,
+      "same_prediction": 3
+    },
+    "P019": {
+      "alternatives": 158,
+      "correct": 64,
+      "same_prediction": 94
+    },
+    "P021": {
+      "alternatives": 158,
+      "correct": 156,
+      "same_prediction": 156
+    },
+    "P024": {
+      "alternatives": 158,
+      "correct": 91,
+      "same_prediction": 91
+    },
+    "P025": {
+      "alternatives": 158,
+      "correct": 117,
+      "same_prediction": 117
+    },
+    "P026": {
+      "alternatives": 157,
+      "correct": 19,
+      "same_prediction": 52
+    },
+    "P027": {
+      "alternatives": 158,
+      "correct": 3,
+      "same_prediction": 0
+    },
+    "P028": {
+      "alternatives": 158,
+      "correct": 1,
+      "same_prediction": 148
+    },
+    "P029": {
+      "alternatives": 158,
+      "correct": 2,
+      "same_prediction": 155
+    },
+    "P030": {
+      "alternatives": 158,
+      "correct": 10,
+      "same_prediction": 145
+    },
+    "P031": {
+      "alternatives": 158,
+      "correct": 41,
+      "same_prediction": 116
+    },
+    "P032": {
+      "alternatives": 157,
+      "correct": 26,
+      "same_prediction": 26
+    },
+    "P033": {
+      "alternatives": 158,
+      "correct": 7,
+      "same_prediction": 84
+    },
+    "P034": {
+      "alternatives": 158,
+      "correct": 4,
+      "same_prediction": 79
+    },
+    "P035": {
+      "alternatives": 158,
+      "correct": 2,
+      "same_prediction": 151
+    },
+    "P036": {
+      "alternatives": 157,
+      "correct": 111,
+      "same_prediction": 46
+    },
+    "P037": {
+      "alternatives": 158,
+      "correct": 30,
+      "same_prediction": 30
+    },
+    "P038": {
+      "alternatives": 158,
+      "correct": 22,
+      "same_prediction": 22
+    },
+    "P039": {
+      "alternatives": 158,
+      "correct": 25,
+      "same_prediction": 25
+    },
+    "P040": {
+      "alternatives": 158,
+      "correct": 48,
+      "same_prediction": 95
+    },
+    "P041": {
+      "alternatives": 157,
+      "correct": 41,
+      "same_prediction": 41
+    },
+    "P042": {
+      "alternatives": 158,
+      "correct": 102,
+      "same_prediction": 102
+    },
+    "P043": {
+      "alternatives": 158,
+      "correct": 14,
+      "same_prediction": 80
+    },
+    "P044": {
+      "alternatives": 158,
+      "correct": 10,
+      "same_prediction": 104
+    },
+    "P045": {
+      "alternatives": 158,
+      "correct": 7,
+      "same_prediction": 108
+    },
+    "P046": {
+      "alternatives": 158,
+      "correct": 31,
+      "same_prediction": 113
+    },
+    "P047": {
+      "alternatives": 158,
+      "correct": 94,
+      "same_prediction": 94
+    },
+    "P082": {
+      "alternatives": 158,
+      "correct": 115,
+      "same_prediction": 115
+    },
+    "P083": {
+      "alternatives": 158,
+      "correct": 53,
+      "same_prediction": 46
+    },
+    "P084": {
+      "alternatives": 158,
+      "correct": 126,
+      "same_prediction": 126
+    },
+    "P085": {
+      "alternatives": 158,
+      "correct": 116,
+      "same_prediction": 116
+    },
+    "P086": {
+      "alternatives": 158,
+      "correct": 28,
+      "same_prediction": 28
+    },
+    "P087": {
+      "alternatives": 158,
+      "correct": 34,
+      "same_prediction": 120
+    },
+    "P088": {
+      "alternatives": 158,
+      "correct": 158,
+      "same_prediction": 158
+    },
+    "P089": {
+      "alternatives": 158,
+      "correct": 158,
+      "same_prediction": 158
+    },
+    "P090": {
+      "alternatives": 158,
+      "correct": 158,
+      "same_prediction": 158
+    },
+    "P091": {
+      "alternatives": 158,
+      "correct": 158,
+      "same_prediction": 158
+    },
+    "P092": {
+      "alternatives": 158,
+      "correct": 158,
+      "same_prediction": 158
+    },
+    "P093": {
+      "alternatives": 158,
+      "correct": 91,
+      "same_prediction": 66
+    },
+    "P094": {
+      "alternatives": 158,
+      "correct": 86,
+      "same_prediction": 72
+    },
+    "P095": {
+      "alternatives": 158,
+      "correct": 75,
+      "same_prediction": 75
+    },
+    "P096": {
+      "alternatives": 158,
+      "correct": 155,
+      "same_prediction": 155
+    },
+    "P097": {
+      "alternatives": 158,
+      "correct": 150,
+      "same_prediction": 150
+    },
+    "P098": {
+      "alternatives": 158,
+      "correct": 46,
+      "same_prediction": 109
+    },
+    "P100": {
+      "alternatives": 158,
+      "correct": 158,
+      "same_prediction": 158
+    },
+    "P101": {
+      "alternatives": 158,
+      "correct": 157,
+      "same_prediction": 157
+    },
+    "P102": {
+      "alternatives": 158,
+      "correct": 149,
+      "same_prediction": 149
+    },
+    "P103": {
+      "alternatives": 158,
+      "correct": 148,
+      "same_prediction": 148
+    },
+    "P104": {
+      "alternatives": 158,
+      "correct": 158,
+      "same_prediction": 158
+    },
+    "P105": {
+      "alternatives": 158,
+      "correct": 136,
+      "same_prediction": 136
+    },
+    "P106": {
+      "alternatives": 158,
+      "correct": 62,
+      "same_prediction": 92
+    },
+    "P107": {
+      "alternatives": 158,
+      "correct": 24,
+      "same_prediction": 133
+    },
+    "P108": {
+      "alternatives": 158,
+      "correct": 78,
+      "same_prediction": 77
+    },
+    "P109": {
+      "alternatives": 158,
+      "correct": 95,
+      "same_prediction": 95
+    },
+    "P110": {
+      "alternatives": 158,
+      "correct": 111,
+      "same_prediction": 111
+    },
+    "P113": {
+      "alternatives": 157,
+      "correct": 132,
+      "same_prediction": 132
+    },
+    "P114": {
+      "alternatives": 157,
+      "correct": 145,
+      "same_prediction": 145
+    },
+    "P115": {
+      "alternatives": 158,
+      "correct": 136,
+      "same_prediction": 136
+    },
+    "P116": {
+      "alternatives": 158,
+      "correct": 90,
+      "same_prediction": 90
+    },
+    "P117": {
+      "alternatives": 158,
+      "correct": 149,
+      "same_prediction": 149
+    },
+    "P118": {
+      "alternatives": 158,
+      "correct": 41,
+      "same_prediction": 41
+    },
+    "P120": {
+      "alternatives": 158,
+      "correct": 154,
+      "same_prediction": 154
+    },
+    "P121": {
+      "alternatives": 158,
+      "correct": 132,
+      "same_prediction": 132
+    },
+    "P122": {
+      "alternatives": 158,
+      "correct": 80,
+      "same_prediction": 77
+    },
+    "P123": {
+      "alternatives": 158,
+      "correct": 35,
+      "same_prediction": 122
+    },
+    "P124": {
+      "alternatives": 158,
+      "correct": 158,
+      "same_prediction": 158
+    },
+    "P125": {
+      "alternatives": 158,
+      "correct": 157,
+      "same_prediction": 157
+    },
+    "P126": {
+      "alternatives": 158,
+      "correct": 154,
+      "same_prediction": 154
+    },
+    "P127": {
+      "alternatives": 158,
+      "correct": 144,
+      "same_prediction": 144
+    },
+    "P128": {
+      "alternatives": 158,
+      "correct": 74,
+      "same_prediction": 81
+    },
+    "P129": {
+      "alternatives": 158,
+      "correct": 153,
+      "same_prediction": 153
+    },
+    "P130": {
+      "alternatives": 158,
+      "correct": 143,
+      "same_prediction": 143
+    },
+    "P131": {
+      "alternatives": 158,
+      "correct": 43,
+      "same_prediction": 43
+    },
+    "P132": {
+      "alternatives": 157,
+      "correct": 146,
+      "same_prediction": 146
+    },
+    "P133": {
+      "alternatives": 157,
+      "correct": 107,
+      "same_prediction": 107
+    },
+    "P134": {
+      "alternatives": 158,
+      "correct": 3,
+      "same_prediction": 155
+    },
+    "P135": {
+      "alternatives": 158,
+      "correct": 50,
+      "same_prediction": 108
+    },
+    "P136": {
+      "alternatives": 158,
+      "correct": 158,
+      "same_prediction": 158
+    },
+    "P137": {
+      "alternatives": 157,
+      "correct": 123,
+      "same_prediction": 34
+    },
+    "P138": {
+      "alternatives": 158,
+      "correct": 29,
+      "same_prediction": 127
+    },
+    "P140": {
+      "alternatives": 158,
+      "correct": 72,
+      "same_prediction": 86
+    },
+    "P141": {
+      "alternatives": 158,
+      "correct": 3,
+      "same_prediction": 155
+    },
+    "P142": {
+      "alternatives": 158,
+      "correct": 144,
+      "same_prediction": 144
+    },
+    "P143": {
+      "alternatives": 158,
+      "correct": 119,
+      "same_prediction": 19
+    },
+    "P144": {
+      "alternatives": 158,
+      "correct": 122,
+      "same_prediction": 122
+    },
+    "P146": {
+      "alternatives": 158,
+      "correct": 142,
+      "same_prediction": 142
+    },
+    "P147": {
+      "alternatives": 157,
+      "correct": 3,
+      "same_prediction": 84
+    },
+    "P148": {
+      "alternatives": 158,
+      "correct": 4,
+      "same_prediction": 151
+    },
+    "P150": {
+      "alternatives": 158,
+      "correct": 57,
+      "same_prediction": 99
+    },
+    "P151": {
+      "alternatives": 157,
+      "correct": 81,
+      "same_prediction": 76
+    },
+    "P152": {
+      "alternatives": 158,
+      "correct": 156,
+      "same_prediction": 156
+    },
+    "P153": {
+      "alternatives": 158,
+      "correct": 5,
+      "same_prediction": 54
+    },
+    "P154": {
+      "alternatives": 158,
+      "correct": 33,
+      "same_prediction": 33
+    },
+    "P155": {
+      "alternatives": 158,
+      "correct": 17,
+      "same_prediction": 17
+    },
+    "P156": {
+      "alternatives": 158,
+      "correct": 1,
+      "same_prediction": 130
+    },
+    "P157": {
+      "alternatives": 158,
+      "correct": 1,
+      "same_prediction": 154
+    },
+    "P158": {
+      "alternatives": 158,
+      "correct": 0,
+      "same_prediction": 96
+    },
+    "P159": {
+      "alternatives": 158,
+      "correct": 29,
+      "same_prediction": 120
+    },
+    "P160": {
+      "alternatives": 158,
+      "correct": 4,
+      "same_prediction": 153
+    },
+    "P161": {
+      "alternatives": 158,
+      "correct": 0,
+      "same_prediction": 79
+    },
+    "P162": {
+      "alternatives": 158,
+      "correct": 25,
+      "same_prediction": 132
+    },
+    "P163": {
+      "alternatives": 158,
+      "correct": 0,
+      "same_prediction": 120
+    },
+    "P164": {
+      "alternatives": 158,
+      "correct": 69,
+      "same_prediction": 69
+    },
+    "P165": {
+      "alternatives": 158,
+      "correct": 1,
+      "same_prediction": 103
+    },
+    "P166": {
+      "alternatives": 158,
+      "correct": 0,
+      "same_prediction": 108
+    },
+    "P167": {
+      "alternatives": 158,
+      "correct": 98,
+      "same_prediction": 60
+    },
+    "P168": {
+      "alternatives": 158,
+      "correct": 55,
+      "same_prediction": 55
+    },
+    "P169": {
+      "alternatives": 158,
+      "correct": 2,
+      "same_prediction": 103
+    },
+    "P170": {
+      "alternatives": 158,
+      "correct": 30,
+      "same_prediction": 128
+    },
+    "P171": {
+      "alternatives": 158,
+      "correct": 158,
+      "same_prediction": 158
+    },
+    "P172": {
+      "alternatives": 158,
+      "correct": 78,
+      "same_prediction": 78
+    },
+    "P173": {
+      "alternatives": 158,
+      "correct": 0,
+      "same_prediction": 153
+    },
+    "P174": {
+      "alternatives": 155,
+      "correct": 59,
+      "same_prediction": 59
+    },
+    "P175": {
+      "alternatives": 155,
+      "correct": 15,
+      "same_prediction": 140
+    },
+    "P176": {
+      "alternatives": 155,
+      "correct": 33,
+      "same_prediction": 33
+    },
+    "P178": {
+      "alternatives": 158,
+      "correct": 126,
+      "same_prediction": 126
+    },
+    "P179": {
+      "alternatives": 158,
+      "correct": 71,
+      "same_prediction": 6
+    },
+    "P180": {
+      "alternatives": 158,
+      "correct": 157,
+      "same_prediction": 157
+    },
+    "P182": {
+      "alternatives": 158,
+      "correct": 154,
+      "same_prediction": 154
+    },
+    "P184": {
+      "alternatives": 158,
+      "correct": 3,
+      "same_prediction": 119
+    },
+    "P185": {
+      "alternatives": 158,
+      "correct": 1,
+      "same_prediction": 156
+    },
+    "P186": {
+      "alternatives": 158,
+      "correct": 0,
+      "same_prediction": 93
+    },
+    "P187": {
+      "alternatives": 158,
+      "correct": 76,
+      "same_prediction": 76
+    },
+    "P188": {
+      "alternatives": 158,
+      "correct": 144,
+      "same_prediction": 144
+    },
+    "P189": {
+      "alternatives": 158,
+      "correct": 41,
+      "same_prediction": 106
+    },
+    "P190": {
+      "alternatives": 158,
+      "correct": 74,
+      "same_prediction": 74
+    },
+    "P191": {
+      "alternatives": 158,
+      "correct": 3,
+      "same_prediction": 129
+    },
+    "P192": {
+      "alternatives": 158,
+      "correct": 35,
+      "same_prediction": 35
+    },
+    "P193": {
+      "alternatives": 158,
+      "correct": 126,
+      "same_prediction": 126
+    },
+    "P194": {
+      "alternatives": 158,
+      "correct": 71,
+      "same_prediction": 80
+    },
+    "P195": {
+      "alternatives": 158,
+      "correct": 57,
+      "same_prediction": 57
+    },
+    "P196": {
+      "alternatives": 158,
+      "correct": 69,
+      "same_prediction": 69
+    },
+    "P198": {
+      "alternatives": 158,
+      "correct": 155,
+      "same_prediction": 155
+    },
+    "P199": {
+      "alternatives": 158,
+      "correct": 153,
+      "same_prediction": 153
+    },
+    "P203": {
+      "alternatives": 158,
+      "correct": 97,
+      "same_prediction": 97
+    },
+    "P204": {
+      "alternatives": 157,
+      "correct": 5,
+      "same_prediction": 100
+    },
+    "P205": {
+      "alternatives": 158,
+      "correct": 5,
+      "same_prediction": 95
+    },
+    "P206": {
+      "alternatives": 157,
+      "correct": 2,
+      "same_prediction": 74
+    },
+    "P207": {
+      "alternatives": 158,
+      "correct": 1,
+      "same_prediction": 113
+    },
+    "P208": {
+      "alternatives": 158,
+      "correct": 0,
+      "same_prediction": 83
+    },
+    "P209": {
+      "alternatives": 158,
+      "correct": 65,
+      "same_prediction": 65
+    },
+    "P210": {
+      "alternatives": 158,
+      "correct": 145,
+      "same_prediction": 145
+    },
+    "P211": {
+      "alternatives": 158,
+      "correct": 158,
+      "same_prediction": 158
+    },
+    "P212": {
+      "alternatives": 158,
+      "correct": 40,
+      "same_prediction": 118
+    },
+    "P213": {
+      "alternatives": 158,
+      "correct": 2,
+      "same_prediction": 154
+    },
+    "P214": {
+      "alternatives": 158,
+      "correct": 46,
+      "same_prediction": 102
+    }
+  }
+}

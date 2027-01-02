@@ -1,0 +1,15 @@
+{
+  "question": "Q53. Can a single reader infer support, contradiction or insufficient evidence from arbitrary passage/claim pairs, transfer to unseen discourse, and find the source without a supplied event bank?",
+  "base": "ad7c8bc78cbc7f1fa6b0e5aaaa2ce55b31237d25",
+  "inputs": "Cloudflare @cf/baai/bge-m3 CLS. One independent 1024-vector per unique sentence or passage, no candidate grammar keys. Hybrid explicitly also sees unlabelled premise and claim text. Training SICK train only. Trial for temperature, confidence and development. No fitted parameters or threshold choices from any other panel.",
+  "public": [
+    "brmson/dataset-sts data/sts/sick2014 SICK_train.txt, SICK_trial.txt, SICK_test_annotated.txt",
+    "swarnaHub/ConjNLI data/NLI/conj_dev.tsv, external transfer only",
+    "mcdm/CommitmentBank CommitmentBank-items.csv. Projection proxy on >=80% agreement bins [+2,+3],[-3,-2],[-1,1], not official SuperGLUE."
+  ],
+  "authored": "Two independently drafted synthetic panels, 48 passages each with one of each label. Treat each pair separately. No class quota decoding. Retrieval ranks all 96 by raw cosine, compares gold source to top-1 and top-3. Evaluate joint top-1 plus correct label. Shuffled source and claim-only controls.",
+  "leakage": "SICK standard test and exact unseen endpoint counts. In strict 5-way evaluation, form connected components of all SICK pairs using casefolded space-normalized sentence identity. Allocate components largest first to the currently smallest fold without reading labels. For each test fold refit on remaining SICK train components, calibrate on remaining trial components, and predict test rows in this fold only. Authored and public transfer use original SICK-only model. External encoders may have prior exposure.",
+  "models": "Three-way classifier plus graded similarity estimate. Compare learned cosine-only, hypothesis-only, both full vectors, text-only and explicit hybrid. Primary is hybrid. Single trial-set temperature by log loss. Select by maximum probability at the most inclusive prefix with >=90% trial accuracy, at least 30 rows, no split ties. Empty if infeasible. Abstention is separate from unknown.",
+  "metrics": "Accuracy, macro-F1, balanced recall, NLL, Brier, equal-width ECE, calibration transfer and coverage. SICK graded correlation and errors. Independent tallies. Paired 95% percentile intervals for differences using 10000 draws resampling components (SICK) or passages (others). Include leave-largest-component-out sensitivity.",
+  "gates": "Research milestone only. Disjoint SICK and each of ConjNLI, CB proxy, field and transfer separately require hybrid macro-F1 >=0.60, lower accuracy-difference bounds above zero against cosine and claim-only, selected accuracy >=0.85 at >=0.25 coverage. Each authored panel also requires joint top-1 retrieval + label >=0.60 and correct labels on >=1/3 of complete triplets. No pooling to pass. Require independent re-embedding readback >=0.95 for each label on selected authored messages with all labels present. Preserve Q52 default. No general intelligence, fact verification or deployment claim from these finite tests."
+}

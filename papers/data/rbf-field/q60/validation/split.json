@@ -1,0 +1,182 @@
+{
+  "arms": {
+    "base_13": {
+      "all_four": 173,
+      "both": 358,
+      "both_by_sign": {
+        "affirm/affirm": 91,
+        "affirm/deny": 89,
+        "deny/affirm": 89,
+        "deny/deny": 89
+      },
+      "both_polarities": {
+        "evening": 185,
+        "morning": 180
+      },
+      "evening": 375,
+      "morning": 367,
+      "neither": 0,
+      "one": 26,
+      "swapped": 0
+    },
+    "base_9": {
+      "all_four": 174,
+      "both": 359,
+      "both_by_sign": {
+        "affirm/affirm": 91,
+        "affirm/deny": 90,
+        "deny/affirm": 89,
+        "deny/deny": 89
+      },
+      "both_polarities": {
+        "evening": 185,
+        "morning": 181
+      },
+      "evening": 375,
+      "morning": 368,
+      "neither": 0,
+      "one": 25,
+      "swapped": 0
+    },
+    "mix_13": {
+      "all_four": 163,
+      "both": 343,
+      "both_by_sign": {
+        "affirm/affirm": 85,
+        "affirm/deny": 87,
+        "deny/affirm": 84,
+        "deny/deny": 87
+      },
+      "both_polarities": {
+        "evening": 172,
+        "morning": 182
+      },
+      "evening": 356,
+      "morning": 370,
+      "neither": 1,
+      "one": 40,
+      "swapped": 0
+    },
+    "mix_9": {
+      "all_four": 163,
+      "both": 343,
+      "both_by_sign": {
+        "affirm/affirm": 85,
+        "affirm/deny": 87,
+        "deny/affirm": 84,
+        "deny/deny": 87
+      },
+      "both_polarities": {
+        "evening": 172,
+        "morning": 183
+      },
+      "evening": 356,
+      "morning": 371,
+      "neither": 0,
+      "one": 41,
+      "swapped": 0
+    },
+    "q56_13": {
+      "all_four": 163,
+      "both": 344,
+      "both_by_sign": {
+        "affirm/affirm": 85,
+        "affirm/deny": 88,
+        "deny/affirm": 86,
+        "deny/deny": 85
+      },
+      "both_polarities": {
+        "evening": 174,
+        "morning": 180
+      },
+      "evening": 359,
+      "morning": 368,
+      "neither": 1,
+      "one": 39,
+      "swapped": 0
+    },
+    "q56_9": {
+      "all_four": 163,
+      "both": 344,
+      "both_by_sign": {
+        "affirm/affirm": 85,
+        "affirm/deny": 88,
+        "deny/affirm": 86,
+        "deny/deny": 85
+      },
+      "both_polarities": {
+        "evening": 174,
+        "morning": 181
+      },
+      "evening": 359,
+      "morning": 369,
+      "neither": 0,
+      "one": 40,
+      "swapped": 0
+    },
+    "q60_13": {
+      "all_four": 157,
+      "both": 335,
+      "both_by_sign": {
+        "affirm/affirm": 84,
+        "affirm/deny": 84,
+        "deny/affirm": 79,
+        "deny/deny": 88
+      },
+      "both_polarities": {
+        "evening": 169,
+        "morning": 180
+      },
+      "evening": 351,
+      "morning": 368,
+      "neither": 0,
+      "one": 49,
+      "swapped": 0
+    },
+    "q60_9": {
+      "all_four": 158,
+      "both": 336,
+      "both_by_sign": {
+        "affirm/affirm": 84,
+        "affirm/deny": 85,
+        "deny/affirm": 79,
+        "deny/deny": 88
+      },
+      "both_polarities": {
+        "evening": 169,
+        "morning": 181
+      },
+      "evening": 351,
+      "morning": 369,
+      "neither": 0,
+      "one": 48,
+      "swapped": 0
+    }
+  },
+  "both_offered": {
+    "13": 383,
+    "9": 382
+  },
+  "distinct_pairs": 384,
+  "distinct_standalone_reads": 768,
+  "dual_views": 768,
+  "logical_reads_per_view": 2,
+  "non_event_reads": 0,
+  "paired": {
+    "mix_13__q56_13": {
+      "harms": 3,
+      "repairs": 2
+    },
+    "mix_9__q56_9": {
+      "harms": 3,
+      "repairs": 2
+    }
+  },
+  "pairs_by_sign": {
+    "affirm/affirm": 96,
+    "affirm/deny": 96,
+    "deny/affirm": 96,
+    "deny/deny": 96
+  },
+  "sign_pairs": 192
+}

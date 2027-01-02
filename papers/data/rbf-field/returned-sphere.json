@@ -1,0 +1,40 @@
+{
+  "lens_power": 2.42419623880945,
+  "returned_f32_sha256": "a089c4db512b4b2f3f924a92efefd91b3b99e91adf84586012626ea8c2bb42ae",
+  "native": {
+    "source_pack": 13,
+    "returned_pack": 11,
+    "returned_own_chord_pack": 11,
+    "source_correct": 145,
+    "returned_correct": 129,
+    "abstained": 56,
+    "occupied_returned_patterns": 130,
+    "recovered_source_pattern": 60,
+    "recovered_nearest_reference": 60,
+    "retrieved_source_id": 60,
+    "mean_paired_cosine": 0.6646407762867423
+  },
+  "powered": {
+    "source_pack": 187,
+    "returned_pack": 188,
+    "returned_own_chord_pack": 4,
+    "source_correct": 151,
+    "returned_correct": 127,
+    "abstained": 69,
+    "occupied_returned_patterns": 127,
+    "recovered_source_pattern": 60,
+    "recovered_nearest_reference": 61,
+    "retrieved_source_id": 62,
+    "mean_paired_cosine": 0.3308900103289981
+  },
+  "original_lens_gains": 42,
+  "original_lens_gains_still_correct_after_return": 23,
+  "original_lens_gains_still_exclusive_after_return": 11,
+  "returned_accuracy_delta": -0.007874015748031496,
+  "paired_ci95": [
+    -0.07086614173228346,
+    0.05905511811023622
+  ],
+  "fixed_native_chord": 0.9997900192819154,
+  "joint_pass": false
+}

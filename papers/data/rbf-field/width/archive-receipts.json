@@ -1,0 +1,60 @@
+{
+  "provenance": "Retrospective binding of the files published at 6735903. These are archive consistency checks, not contemporaneous inference receipts.",
+  "arms": {
+    "48": {
+      "format": "q13-return-v1",
+      "model": "@cf/baai/bge-m3",
+      "arm": "48",
+      "count": 254,
+      "dimension": 1024,
+      "rows_sha256": "7b57cc079349fc1d3656b18e63dc2fa9752118b2329bd009f1a1c0c47b32adc2",
+      "bank_sha256": "5b7b4f109c2b0cdf7ca75e94f137b83e4b12853d0fd97405baae64ac4f87639d",
+      "ordered_term_text_sha256": "4a9bd235a332348a07719fcc6da7332b55eab349736838fcb7c1040d051eaf07",
+      "returned_sha256": "8763ef38b1e0afc256ef9207e6f4fe550c35fb76049759f3a22f1d49e2aecf91"
+    },
+    "96": {
+      "format": "q13-return-v1",
+      "model": "@cf/baai/bge-m3",
+      "arm": "96",
+      "count": 254,
+      "dimension": 1024,
+      "rows_sha256": "7b57cc079349fc1d3656b18e63dc2fa9752118b2329bd009f1a1c0c47b32adc2",
+      "bank_sha256": "5b7b4f109c2b0cdf7ca75e94f137b83e4b12853d0fd97405baae64ac4f87639d",
+      "ordered_term_text_sha256": "ff5cd2fae3ae16420500e835e8e2ecc0b96656e4c0ac3fe4b36130eaaa9fc86d",
+      "returned_sha256": "fed7f396555ce2ecf88116044bb69e0ef95308b01392be0d40ea39d3128fd780"
+    },
+    "192": {
+      "format": "q13-return-v1",
+      "model": "@cf/baai/bge-m3",
+      "arm": "192",
+      "count": 254,
+      "dimension": 1024,
+      "rows_sha256": "7b57cc079349fc1d3656b18e63dc2fa9752118b2329bd009f1a1c0c47b32adc2",
+      "bank_sha256": "5b7b4f109c2b0cdf7ca75e94f137b83e4b12853d0fd97405baae64ac4f87639d",
+      "ordered_term_text_sha256": "757b28e4f2d9c7ad87174c458ea41ffe1589db2075ea46f3de289719233a429d",
+      "returned_sha256": "d36be84c3748b1d26b981f6513dfbd2195d261591803c962aa364360c18e3fdd"
+    },
+    "rank": {
+      "format": "q13-return-v1",
+      "model": "@cf/baai/bge-m3",
+      "arm": "rank",
+      "count": 254,
+      "dimension": 1024,
+      "rows_sha256": "7b57cc079349fc1d3656b18e63dc2fa9752118b2329bd009f1a1c0c47b32adc2",
+      "bank_sha256": "5b7b4f109c2b0cdf7ca75e94f137b83e4b12853d0fd97405baae64ac4f87639d",
+      "ordered_term_text_sha256": "de0eddcab36fb6f3207ab03ccdd25d1df4fae2ee1c3fcba23434baf0724e881f",
+      "returned_sha256": "4cf8c2540fbe3d3d5c56feef474bb24334fe3ec43896739522e6454b3e772f47"
+    },
+    "ambient": {
+      "format": "q13-return-v1",
+      "model": "@cf/baai/bge-m3",
+      "arm": "ambient",
+      "count": 254,
+      "dimension": 1024,
+      "rows_sha256": "7b57cc079349fc1d3656b18e63dc2fa9752118b2329bd009f1a1c0c47b32adc2",
+      "bank_sha256": "5b7b4f109c2b0cdf7ca75e94f137b83e4b12853d0fd97405baae64ac4f87639d",
+      "ordered_term_text_sha256": "435a992c1e53227096393a4adbcaffdd3f77e22f7a24be1812cceeea3b386c83",
+      "returned_sha256": "4e997b12e75a0fcbeae2516fd85a256a76420a3607c888fb75e827ad79c6f518"
+    }
+  }
+}

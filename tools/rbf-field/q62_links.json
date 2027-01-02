@@ -1,0 +1,242 @@
+[
+  {
+    "text": "The receipts below document the same sale. Aria sold Milo 8 cards. Eight cards were sold to Milo by Aria.",
+    "identity": "same",
+    "block": 0
+  },
+  {
+    "text": "The receipts below document separate sales. Aria sold Milo 8 cards. Eight cards were sold to Milo by Aria.",
+    "identity": "distinct",
+    "block": 0
+  },
+  {
+    "text": "The receipts below lack transaction numbers. Aria sold Milo 8 cards. Eight cards were sold to Milo by Aria.",
+    "identity": "unknown",
+    "block": 0
+  },
+  {
+    "text": "The register reads, “Priya lent 4 books to Kai.” The receipt reads, “Kai was lent four books by Priya.” Both entries refer to one loan.",
+    "identity": "same",
+    "block": 1
+  },
+  {
+    "text": "The register reads, “Priya lent 4 books to Kai.” The receipt reads, “Kai was lent four books by Priya.” Each entry refers to a different loan.",
+    "identity": "distinct",
+    "block": 1
+  },
+  {
+    "text": "The register reads, “Priya lent 4 books to Kai.” The receipt reads, “Kai was lent four books by Priya.” The relationship between the entries is unknown.",
+    "identity": "unknown",
+    "block": 1
+  },
+  {
+    "text": "June gave eleven keys to Zane. Here is another description of that very handoff. June gave Zane 11 keys.",
+    "identity": "same",
+    "block": 2
+  },
+  {
+    "text": "June gave eleven keys to Zane. Here is a description of a second handoff. June gave Zane 11 keys.",
+    "identity": "distinct",
+    "block": 2
+  },
+  {
+    "text": "June gave eleven keys to Zane. Here is an entry from a loose sheet. June gave Zane 11 keys.",
+    "identity": "unknown",
+    "block": 2
+  },
+  {
+    "text": "A duplicate was found in the log. The two entries describe just one shipment. The first entry says, “Three posters were mailed to David by Nora.” The second says, “David was mailed 3 posters by Nora.”",
+    "identity": "same",
+    "block": 3
+  },
+  {
+    "text": "The log records two shipments. There is one entry per shipment. The first entry says, “Three posters were mailed to David by Nora.” The second says, “David was mailed 3 posters by Nora.”",
+    "identity": "distinct",
+    "block": 3
+  },
+  {
+    "text": "Two entries were found in the log. They may or may not be duplicates. The first entry says, “Three posters were mailed to David by Nora.” The second says, “David was mailed 3 posters by Nora.”",
+    "identity": "unknown",
+    "block": 3
+  },
+  {
+    "text": "Hugo did not give Tess 2 maps. Tess was not given two maps by Hugo. Both findings concern a single alleged exchange.",
+    "identity": "same",
+    "block": 4
+  },
+  {
+    "text": "Hugo did not give Tess 2 maps. Tess was not given two maps by Hugo. The findings concern two distinct alleged exchanges.",
+    "identity": "distinct",
+    "block": 4
+  },
+  {
+    "text": "Hugo did not give Tess 2 maps. Tess was not given two maps by Hugo. The findings came from unnumbered case files.",
+    "identity": "unknown",
+    "block": 4
+  },
+  {
+    "text": "One account reads, “Iris showed 7 photos to Omar.” The other account describes precisely the same occasion. It reads, “Omar was shown seven photos by Iris.”",
+    "identity": "same",
+    "block": 5
+  },
+  {
+    "text": "One account reads, “Iris showed 7 photos to Omar.” The other account describes an unrelated occasion. It reads, “Omar was shown seven photos by Iris.”",
+    "identity": "distinct",
+    "block": 5
+  },
+  {
+    "text": "One account reads, “Iris showed 7 photos to Omar.” The other account has no cross-reference. It reads, “Omar was shown seven photos by Iris.”",
+    "identity": "unknown",
+    "block": 5
+  },
+  {
+    "text": "These are two ways of describing a single delivery. Nine letters were sent to Ravi by Cleo. Cleo sent Ravi 9 letters.",
+    "identity": "same",
+    "block": 6
+  },
+  {
+    "text": "These are independent deliveries, one per statement. Nine letters were sent to Ravi by Cleo. Cleo sent Ravi 9 letters.",
+    "identity": "distinct",
+    "block": 6
+  },
+  {
+    "text": "These are statements from two volumes of the archive. Nine letters were sent to Ravi by Cleo. Cleo sent Ravi 9 letters.",
+    "identity": "unknown",
+    "block": 6
+  },
+  {
+    "text": "Finding A: Esme did not lend 5 coins to Luca. Finding B: Five coins were not lent to Luca by Esme. The review tied both findings to one and the same proposed loan.",
+    "identity": "same",
+    "block": 7
+  },
+  {
+    "text": "Finding A: Esme did not lend 5 coins to Luca. Finding B: Five coins were not lent to Luca by Esme. The review tied the findings to separate proposed loans.",
+    "identity": "distinct",
+    "block": 7
+  },
+  {
+    "text": "Finding A: Esme did not lend 5 coins to Luca. Finding B: Five coins were not lent to Luca by Esme. The review could not establish how many proposed loans were involved.",
+    "identity": "unknown",
+    "block": 7
+  },
+  {
+    "text": "Milo mailed ten stamps to Aria. A second receipt confirms that very shipment. Milo mailed Aria 10 stamps.",
+    "identity": "same",
+    "block": 8
+  },
+  {
+    "text": "Milo mailed ten stamps to Aria. A second receipt confirms an additional shipment. Milo mailed Aria 10 stamps.",
+    "identity": "distinct",
+    "block": 8
+  },
+  {
+    "text": "Milo mailed ten stamps to Aria. A second receipt is on file. Milo mailed Aria 10 stamps.",
+    "identity": "unknown",
+    "block": 8
+  },
+  {
+    "text": "“Kai gave 6 tickets to Priya.” “Six tickets were given to Priya by Kai.” The second line restates the first. There was only one transfer.",
+    "identity": "same",
+    "block": 9
+  },
+  {
+    "text": "“Kai gave 6 tickets to Priya.” “Six tickets were given to Priya by Kai.” The second line documents a repeat transfer. There were two in all.",
+    "identity": "distinct",
+    "block": 9
+  },
+  {
+    "text": "“Kai gave 6 tickets to Priya.” “Six tickets were given to Priya by Kai.” The records leave open whether the second line restates the first.",
+    "identity": "unknown",
+    "block": 9
+  },
+  {
+    "text": "The inquiry concerned a single alleged sale, described twice. The clerk established that the following statements are true. Zane did not sell June three posters. June was not sold 3 posters by Zane.",
+    "identity": "same",
+    "block": 10
+  },
+  {
+    "text": "The inquiry concerned two unrelated alleged sales, described once each. The clerk established that the following statements are true. Zane did not sell June three posters. June was not sold 3 posters by Zane.",
+    "identity": "distinct",
+    "block": 10
+  },
+  {
+    "text": "The inquiry did not establish whether the allegations concerned the same sale. The clerk established that the following statements are true. Zane did not sell June three posters. June was not sold 3 posters by Zane.",
+    "identity": "unknown",
+    "block": 10
+  },
+  {
+    "text": "Page one says, “David sent Nora 4 keys.” Page two says, “Four keys were sent to Nora by David.” The pages are duplicate records of one dispatch.",
+    "identity": "same",
+    "block": 11
+  },
+  {
+    "text": "Page one says, “David sent Nora 4 keys.” Page two says, “Four keys were sent to Nora by David.” The pages record different dispatches.",
+    "identity": "distinct",
+    "block": 11
+  },
+  {
+    "text": "Page one says, “David sent Nora 4 keys.” Page two says, “Four keys were sent to Nora by David.” The pages are missing their identifying headers.",
+    "identity": "unknown",
+    "block": 11
+  },
+  {
+    "text": "Tess was shown 8 maps by Hugo. The following sentence describes that identical demonstration. Hugo showed Tess eight maps.",
+    "identity": "same",
+    "block": 12
+  },
+  {
+    "text": "Tess was shown 8 maps by Hugo. The following sentence describes a separate demonstration. Hugo showed Tess eight maps.",
+    "identity": "distinct",
+    "block": 12
+  },
+  {
+    "text": "Tess was shown 8 maps by Hugo. The following sentence appears in the minutes. Hugo showed Tess eight maps.",
+    "identity": "unknown",
+    "block": 12
+  },
+  {
+    "text": "Both witnesses described a single shared incident. Statement A: Omar gave 7 coins to Iris. Statement B: Iris was given seven coins by Omar.",
+    "identity": "same",
+    "block": 13
+  },
+  {
+    "text": "Each witness described a different handoff. Statement A: Omar gave 7 coins to Iris. Statement B: Iris was given seven coins by Omar.",
+    "identity": "distinct",
+    "block": 13
+  },
+  {
+    "text": "Two witnesses gave evidence. Their accounts could describe one handoff or two. Statement A: Omar gave 7 coins to Iris. Statement B: Iris was given seven coins by Omar.",
+    "identity": "unknown",
+    "block": 13
+  },
+  {
+    "text": "The inspector concluded, “Cleo was not mailed 11 cards by Ravi.” The auditor concluded, “Ravi did not mail eleven cards to Cleo.” Their conclusions concern the same disputed mailing.",
+    "identity": "same",
+    "block": 14
+  },
+  {
+    "text": "The inspector concluded, “Cleo was not mailed 11 cards by Ravi.” The auditor concluded, “Ravi did not mail eleven cards to Cleo.” Their conclusions concern entirely separate disputed mailings.",
+    "identity": "distinct",
+    "block": 14
+  },
+  {
+    "text": "The inspector concluded, “Cleo was not mailed 11 cards by Ravi.” The auditor concluded, “Ravi did not mail eleven cards to Cleo.” The correspondence does not say whether their conclusions concern the same disputed mailing.",
+    "identity": "unknown",
+    "block": 14
+  },
+  {
+    "text": "“Luca lent Esme 2 books.” The next line is a paraphrase of that loan. “Luca lent two books to Esme.”",
+    "identity": "same",
+    "block": 15
+  },
+  {
+    "text": "“Luca lent Esme 2 books.” The next line describes another loan, in addition to the first. “Luca lent two books to Esme.”",
+    "identity": "distinct",
+    "block": 15
+  },
+  {
+    "text": "“Luca lent Esme 2 books.” The next line has no transaction number attached. “Luca lent two books to Esme.”",
+    "identity": "unknown",
+    "block": 15
+  }
+]

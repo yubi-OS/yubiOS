@@ -1,0 +1,25 @@
+term	required proposition
+AssessAction	A person or agent forms an opinion, reaction, or sentiment.
+DefinedTermSet	A collection of defined terms, such as a glossary or classification vocabulary.
+ITNonprofitType	A type of nonprofit organization originating in Italy.
+MeasurementMethodEnum	Enumerated values for a measurement method.
+Quiz	A test or assessment of knowledge, skill, or ability.
+BuyAction	A buyer pays a seller for a good or service.
+TextObject	A file or document containing text.
+PodcastSeries	An episodic series of digital audio or video that can be accessed or downloaded.
+OnlineBusiness	A business operates online.
+ItemAvailability	Options for whether a product is available.
+ReviewNewsArticle	A news article presents a professional critic's assessment.
+TakeAction	An agent takes ownership of an object from a source.
+DonateAction	Goods, services, or money are given without compensation.
+LegislationObject	A specific file or object contains legislation.
+OrganizeAction	An agent manages, arranges, supervises, or controls an object.
+Offer	A proposal to transfer rights in an item or provide a service.
+ItemList	A list or ordered collection of items.
+AgreeAction	An agent expresses agreement with an opinion or proposition.
+FoodEstablishmentReservation	A booking for dining at a food establishment.
+DigitalDocumentPermissionType	A permission governing access to a digital document.
+MiddleSchool	A school for middle-grade children or early adolescents.
+QualitativeValue	A predefined category or value for a product characteristic.
+Newspaper	A publication reporting news or information pertinent to an audience or region.
+IgnoreAction	An agent deliberately disregards something.

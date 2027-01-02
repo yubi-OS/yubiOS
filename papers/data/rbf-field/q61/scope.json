@@ -1,0 +1,745 @@
+{
+  "counts": {
+    "both": {
+      "detected": 15,
+      "empty": 28,
+      "exact": 29,
+      "extra": 5,
+      "false_alarm": 5,
+      "gold": 35,
+      "matched_positive": 6,
+      "missed": 25,
+      "reports": 56,
+      "true": 10
+    },
+    "learned": {
+      "detected": 59,
+      "empty": 28,
+      "exact": 32,
+      "extra": 24,
+      "false_alarm": 21,
+      "gold": 35,
+      "matched_positive": 25,
+      "missed": 0,
+      "reports": 56,
+      "true": 35
+    },
+    "left": {
+      "detected": 9,
+      "empty": 28,
+      "exact": 30,
+      "extra": 2,
+      "false_alarm": 2,
+      "gold": 35,
+      "matched_positive": 4,
+      "missed": 28,
+      "reports": 56,
+      "true": 7
+    }
+  },
+  "fit": {
+    "base": "2a7e5fab45dd38d26c54b57f8483d1b37616732fa00cdabdf50f569cd30b77f1",
+    "models": [
+      {
+        "features": 162,
+        "sha256": "575952a2cd95ed087e7775ae815a00b2c27af9376e71e119e16a41a0571bb1b8"
+      },
+      {
+        "features": 210,
+        "sha256": "6310a4525dcb26f3a5dedfd9d1627f27ac93f7ed061e7715e570bec99ab6ecd7"
+      }
+    ],
+    "training": [
+      23,
+      36
+    ]
+  },
+  "holdout": "f2e1f79b8cc5164a56ea446e688172781e6d5788274c29750ac21f2d5aec51d2",
+  "predictions": {
+    "h61-asserted_after-1": {
+      "both": [],
+      "learned": [
+        [
+          0,
+          33
+        ]
+      ],
+      "left": []
+    },
+    "h61-asserted_after-2": {
+      "both": [
+        [
+          0,
+          34
+        ]
+      ],
+      "learned": [
+        [
+          0,
+          34
+        ]
+      ],
+      "left": []
+    },
+    "h61-asserted_after-3": {
+      "both": [],
+      "learned": [
+        [
+          0,
+          36
+        ]
+      ],
+      "left": []
+    },
+    "h61-asserted_after-4": {
+      "both": [],
+      "learned": [
+        [
+          0,
+          23
+        ]
+      ],
+      "left": []
+    },
+    "h61-asserted_after-5": {
+      "both": [],
+      "learned": [
+        [
+          0,
+          40
+        ]
+      ],
+      "left": []
+    },
+    "h61-asserted_after-6": {
+      "both": [
+        [
+          0,
+          22
+        ]
+      ],
+      "learned": [
+        [
+          0,
+          22
+        ]
+      ],
+      "left": []
+    },
+    "h61-asserted_after-7": {
+      "both": [],
+      "learned": [
+        [
+          0,
+          35
+        ]
+      ],
+      "left": []
+    },
+    "h61-asserted_before-1": {
+      "both": [],
+      "learned": [
+        [
+          21,
+          44
+        ]
+      ],
+      "left": []
+    },
+    "h61-asserted_before-2": {
+      "both": [],
+      "learned": [
+        [
+          33,
+          66
+        ]
+      ],
+      "left": []
+    },
+    "h61-asserted_before-3": {
+      "both": [
+        [
+          22,
+          55
+        ]
+      ],
+      "learned": [
+        [
+          22,
+          55
+        ]
+      ],
+      "left": [
+        [
+          22,
+          55
+        ]
+      ]
+    },
+    "h61-asserted_before-4": {
+      "both": [
+        [
+          25,
+          58
+        ]
+      ],
+      "learned": [
+        [
+          25,
+          58
+        ]
+      ],
+      "left": [
+        [
+          25,
+          58
+        ]
+      ]
+    },
+    "h61-asserted_before-5": {
+      "both": [],
+      "learned": [
+        [
+          32,
+          60
+        ]
+      ],
+      "left": []
+    },
+    "h61-asserted_before-6": {
+      "both": [
+        [
+          24,
+          55
+        ]
+      ],
+      "learned": [
+        [
+          24,
+          55
+        ]
+      ],
+      "left": [
+        [
+          24,
+          55
+        ]
+      ]
+    },
+    "h61-asserted_before-7": {
+      "both": [
+        [
+          28,
+          60
+        ]
+      ],
+      "learned": [
+        [
+          28,
+          60
+        ]
+      ],
+      "left": [
+        [
+          28,
+          60
+        ]
+      ]
+    },
+    "h61-condition-1": {
+      "both": [],
+      "learned": [],
+      "left": []
+    },
+    "h61-condition-2": {
+      "both": [],
+      "learned": [
+        [
+          24,
+          56
+        ]
+      ],
+      "left": []
+    },
+    "h61-condition-3": {
+      "both": [],
+      "learned": [],
+      "left": []
+    },
+    "h61-condition-4": {
+      "both": [
+        [
+          37,
+          72
+        ]
+      ],
+      "learned": [
+        [
+          37,
+          72
+        ]
+      ],
+      "left": []
+    },
+    "h61-condition-5": {
+      "both": [
+        [
+          18,
+          47
+        ]
+      ],
+      "learned": [
+        [
+          18,
+          47
+        ]
+      ],
+      "left": [
+        [
+          18,
+          47
+        ]
+      ]
+    },
+    "h61-condition-6": {
+      "both": [],
+      "learned": [],
+      "left": []
+    },
+    "h61-condition-7": {
+      "both": [],
+      "learned": [
+        [
+          14,
+          50
+        ]
+      ],
+      "left": []
+    },
+    "h61-dual-1": {
+      "both": [],
+      "learned": [
+        [
+          0,
+          25
+        ],
+        [
+          31,
+          64
+        ]
+      ],
+      "left": []
+    },
+    "h61-dual-2": {
+      "both": [
+        [
+          53,
+          75
+        ]
+      ],
+      "learned": [
+        [
+          0,
+          38
+        ],
+        [
+          53,
+          75
+        ]
+      ],
+      "left": [
+        [
+          53,
+          75
+        ]
+      ]
+    },
+    "h61-dual-3": {
+      "both": [
+        [
+          14,
+          45
+        ]
+      ],
+      "learned": [
+        [
+          14,
+          45
+        ],
+        [
+          56,
+          78
+        ]
+      ],
+      "left": [
+        [
+          14,
+          45
+        ]
+      ]
+    },
+    "h61-dual-4": {
+      "both": [
+        [
+          54,
+          87
+        ]
+      ],
+      "learned": [
+        [
+          0,
+          35
+        ],
+        [
+          54,
+          87
+        ]
+      ],
+      "left": [
+        [
+          54,
+          87
+        ]
+      ]
+    },
+    "h61-dual-5": {
+      "both": [
+        [
+          0,
+          25
+        ]
+      ],
+      "learned": [
+        [
+          0,
+          25
+        ],
+        [
+          33,
+          57
+        ]
+      ],
+      "left": []
+    },
+    "h61-dual-6": {
+      "both": [],
+      "learned": [
+        [
+          0,
+          37
+        ],
+        [
+          43,
+          72
+        ]
+      ],
+      "left": []
+    },
+    "h61-dual-7": {
+      "both": [],
+      "learned": [
+        [
+          0,
+          31
+        ],
+        [
+          48,
+          83
+        ]
+      ],
+      "left": []
+    },
+    "h61-mixed-1": {
+      "both": [],
+      "learned": [
+        [
+          22,
+          47
+        ]
+      ],
+      "left": []
+    },
+    "h61-mixed-2": {
+      "both": [],
+      "learned": [
+        [
+          0,
+          38
+        ]
+      ],
+      "left": []
+    },
+    "h61-mixed-3": {
+      "both": [],
+      "learned": [
+        [
+          4,
+          31
+        ],
+        [
+          33,
+          62
+        ]
+      ],
+      "left": []
+    },
+    "h61-mixed-4": {
+      "both": [],
+      "learned": [
+        [
+          0,
+          34
+        ],
+        [
+          58,
+          84
+        ]
+      ],
+      "left": []
+    },
+    "h61-mixed-5": {
+      "both": [],
+      "learned": [
+        [
+          28,
+          60
+        ]
+      ],
+      "left": []
+    },
+    "h61-mixed-6": {
+      "both": [],
+      "learned": [
+        [
+          46,
+          76
+        ]
+      ],
+      "left": []
+    },
+    "h61-mixed-7": {
+      "both": [],
+      "learned": [
+        [
+          0,
+          23
+        ],
+        [
+          33,
+          59
+        ]
+      ],
+      "left": []
+    },
+    "h61-plan-1": {
+      "both": [
+        [
+          21,
+          48
+        ]
+      ],
+      "learned": [
+        [
+          21,
+          48
+        ]
+      ],
+      "left": [
+        [
+          21,
+          48
+        ]
+      ]
+    },
+    "h61-plan-2": {
+      "both": [],
+      "learned": [
+        [
+          32,
+          58
+        ]
+      ],
+      "left": []
+    },
+    "h61-plan-3": {
+      "both": [],
+      "learned": [],
+      "left": []
+    },
+    "h61-plan-4": {
+      "both": [],
+      "learned": [],
+      "left": []
+    },
+    "h61-plan-5": {
+      "both": [],
+      "learned": [
+        [
+          31,
+          56
+        ]
+      ],
+      "left": []
+    },
+    "h61-plan-6": {
+      "both": [],
+      "learned": [],
+      "left": []
+    },
+    "h61-plan-7": {
+      "both": [],
+      "learned": [],
+      "left": []
+    },
+    "h61-question-1": {
+      "both": [],
+      "learned": [
+        [
+          29,
+          51
+        ]
+      ],
+      "left": []
+    },
+    "h61-question-2": {
+      "both": [],
+      "learned": [
+        [
+          4,
+          30
+        ]
+      ],
+      "left": []
+    },
+    "h61-question-3": {
+      "both": [],
+      "learned": [
+        [
+          24,
+          59
+        ]
+      ],
+      "left": []
+    },
+    "h61-question-4": {
+      "both": [],
+      "learned": [
+        [
+          34,
+          69
+        ]
+      ],
+      "left": []
+    },
+    "h61-question-5": {
+      "both": [],
+      "learned": [
+        [
+          24,
+          55
+        ]
+      ],
+      "left": []
+    },
+    "h61-question-6": {
+      "both": [],
+      "learned": [
+        [
+          5,
+          35
+        ]
+      ],
+      "left": []
+    },
+    "h61-question-7": {
+      "both": [],
+      "learned": [
+        [
+          30,
+          62
+        ]
+      ],
+      "left": []
+    },
+    "h61-unsupported-1": {
+      "both": [
+        [
+          15,
+          43
+        ]
+      ],
+      "learned": [
+        [
+          15,
+          43
+        ]
+      ],
+      "left": []
+    },
+    "h61-unsupported-2": {
+      "both": [],
+      "learned": [
+        [
+          8,
+          46
+        ]
+      ],
+      "left": []
+    },
+    "h61-unsupported-3": {
+      "both": [],
+      "learned": [
+        [
+          29,
+          63
+        ]
+      ],
+      "left": []
+    },
+    "h61-unsupported-4": {
+      "both": [],
+      "learned": [
+        [
+          0,
+          29
+        ]
+      ],
+      "left": []
+    },
+    "h61-unsupported-5": {
+      "both": [
+        [
+          19,
+          46
+        ]
+      ],
+      "learned": [
+        [
+          19,
+          46
+        ]
+      ],
+      "left": []
+    },
+    "h61-unsupported-6": {
+      "both": [],
+      "learned": [
+        [
+          43,
+          67
+        ]
+      ],
+      "left": []
+    },
+    "h61-unsupported-7": {
+      "both": [],
+      "learned": [
+        [
+          32,
+          65
+        ]
+      ],
+      "left": []
+    }
+  }
+}

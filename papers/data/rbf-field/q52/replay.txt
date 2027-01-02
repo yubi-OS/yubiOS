@@ -1,0 +1,4 @@
+Refit reader on Q51 and Q51b. Reproduced weights, split and manifest.
+Reproduced all schedules, margins and readback predictions.
+703 unique messages
+Reproduced EV02 receipts, paired statistics, independent recount, all views, return pass, syntax controls, diagnosis and CLI checks.

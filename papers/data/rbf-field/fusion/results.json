@@ -1,0 +1,1060 @@
+{
+  "original": {
+    "n": 430,
+    "base": 279,
+    "common": 705,
+    "priced": {
+      "sphere": {
+        "correct": 307,
+        "spend": 2155,
+        "repairs": 49,
+        "harms": 21,
+        "wrongSwitches": 42,
+        "ever": 62,
+        "lost": 13,
+        "untouched": 117,
+        "firstDepth": [
+          117,
+          254,
+          0,
+          59
+        ],
+        "planDepth": [
+          0,
+          1180,
+          4,
+          599
+        ],
+        "continuations": 372,
+        "usedBoth": 228,
+        "atCap": 10,
+        "combinationTitles": 294,
+        "comboRepairs": 46,
+        "comboHarms": 20,
+        "zero": 160,
+        "zeroAsked": 43,
+        "zeroRepairs": 1,
+        "zeroHarms": 2,
+        "mixed": {
+          "spent": 120,
+          "visited": [],
+          "recovered": []
+        },
+        "utility": 296.225
+      },
+      "mean": {
+        "correct": 306,
+        "spend": 2088,
+        "repairs": 48,
+        "harms": 21,
+        "wrongSwitches": 43,
+        "ever": 62,
+        "lost": 14,
+        "untouched": 119,
+        "firstDepth": [
+          119,
+          251,
+          0,
+          60
+        ],
+        "planDepth": [
+          0,
+          1134,
+          6,
+          592
+        ],
+        "continuations": 356,
+        "usedBoth": 229,
+        "atCap": 11,
+        "combinationTitles": 293,
+        "comboRepairs": 47,
+        "comboHarms": 20,
+        "zero": 166,
+        "zeroAsked": 47,
+        "zeroRepairs": 1,
+        "zeroHarms": 3,
+        "mixed": {
+          "spent": 118,
+          "visited": [],
+          "recovered": []
+        },
+        "utility": 295.56
+      },
+      "paired": {
+        "correct": 305,
+        "spend": 1806,
+        "repairs": 48,
+        "harms": 22,
+        "wrongSwitches": 43,
+        "ever": 61,
+        "lost": 13,
+        "untouched": 124,
+        "firstDepth": [
+          124,
+          218,
+          0,
+          88
+        ],
+        "planDepth": [
+          0,
+          869,
+          5,
+          590
+        ],
+        "continuations": 342,
+        "usedBoth": 202,
+        "atCap": 11,
+        "combinationTitles": 292,
+        "comboRepairs": 47,
+        "comboHarms": 22,
+        "zero": 200,
+        "zeroAsked": 76,
+        "zeroRepairs": 1,
+        "zeroHarms": 3,
+        "mixed": {
+          "spent": 93,
+          "visited": [],
+          "recovered": []
+        },
+        "utility": 295.97
+      },
+      "profile": {
+        "correct": 302,
+        "spend": 2551,
+        "repairs": 50,
+        "harms": 27,
+        "wrongSwitches": 45,
+        "ever": 66,
+        "lost": 16,
+        "untouched": 106,
+        "firstDepth": [
+          106,
+          289,
+          0,
+          35
+        ],
+        "planDepth": [
+          0,
+          1519,
+          12,
+          601
+        ],
+        "continuations": 419,
+        "usedBoth": 247,
+        "atCap": 20,
+        "combinationTitles": 288,
+        "comboRepairs": 46,
+        "comboHarms": 24,
+        "zero": 124,
+        "zeroAsked": 18,
+        "zeroRepairs": 0,
+        "zeroHarms": 1,
+        "mixed": {
+          "spent": 129,
+          "visited": [
+            385
+          ],
+          "recovered": []
+        },
+        "utility": 289.245
+      },
+      "sphereOne": {
+        "correct": 307,
+        "spend": 855,
+        "repairs": 42,
+        "harms": 14,
+        "wrongSwitches": 34,
+        "ever": 48,
+        "lost": 6,
+        "untouched": 176,
+        "firstDepth": [
+          176,
+          254,
+          0,
+          0
+        ],
+        "planDepth": [
+          0,
+          855,
+          0,
+          0
+        ],
+        "continuations": 0,
+        "usedBoth": 133,
+        "atCap": 1,
+        "combinationTitles": 0,
+        "comboRepairs": 0,
+        "comboHarms": 0,
+        "zero": 160,
+        "zeroAsked": 0,
+        "zeroRepairs": 0,
+        "zeroHarms": 0,
+        "mixed": {
+          "spent": 40,
+          "visited": [],
+          "recovered": []
+        },
+        "utility": 302.725
+      },
+      "greedy": {
+        "correct": 307,
+        "spend": 603,
+        "repairs": 42,
+        "harms": 14,
+        "wrongSwitches": 30,
+        "ever": 47,
+        "lost": 5,
+        "untouched": 212,
+        "firstDepth": [
+          212,
+          218,
+          0,
+          0
+        ],
+        "planDepth": [
+          0,
+          603,
+          0,
+          0
+        ],
+        "continuations": 0,
+        "usedBoth": 108,
+        "atCap": 1,
+        "combinationTitles": 0,
+        "comboRepairs": 0,
+        "comboHarms": 0,
+        "zero": 200,
+        "zeroAsked": 0,
+        "zeroRepairs": 0,
+        "zeroHarms": 0,
+        "mixed": {
+          "spent": 28,
+          "visited": [],
+          "recovered": []
+        },
+        "utility": 303.985
+      }
+    },
+    "pool": {
+      "sphere": {
+        "correct": 308,
+        "spend": 705,
+        "repairs": 43,
+        "harms": 14,
+        "wrongSwitches": 34,
+        "ever": 48,
+        "lost": 5,
+        "untouched": 191,
+        "firstDepth": [
+          191,
+          226,
+          0,
+          13
+        ],
+        "planDepth": [
+          0,
+          621,
+          0,
+          48
+        ],
+        "continuations": 36,
+        "usedBoth": 125,
+        "atCap": 0,
+        "combinationTitles": 47,
+        "comboRepairs": 6,
+        "comboHarms": 4,
+        "zero": 160,
+        "zeroAsked": 13,
+        "zeroRepairs": 0,
+        "zeroHarms": 0,
+        "mixed": {
+          "spent": 43,
+          "visited": [],
+          "recovered": []
+        },
+        "available": 705
+      },
+      "mean": {
+        "correct": 306,
+        "spend": 705,
+        "repairs": 42,
+        "harms": 15,
+        "wrongSwitches": 33,
+        "ever": 47,
+        "lost": 5,
+        "untouched": 196,
+        "firstDepth": [
+          196,
+          222,
+          0,
+          12
+        ],
+        "planDepth": [
+          0,
+          605,
+          0,
+          55
+        ],
+        "continuations": 45,
+        "usedBoth": 122,
+        "atCap": 0,
+        "combinationTitles": 50,
+        "comboRepairs": 6,
+        "comboHarms": 5,
+        "zero": 166,
+        "zeroAsked": 12,
+        "zeroRepairs": 0,
+        "zeroHarms": 1,
+        "mixed": {
+          "spent": 39,
+          "visited": [],
+          "recovered": []
+        },
+        "available": 705
+      },
+      "paired": {
+        "correct": 304,
+        "spend": 705,
+        "repairs": 43,
+        "harms": 18,
+        "wrongSwitches": 33,
+        "ever": 48,
+        "lost": 5,
+        "untouched": 196,
+        "firstDepth": [
+          196,
+          210,
+          0,
+          24
+        ],
+        "planDepth": [
+          0,
+          554,
+          0,
+          81
+        ],
+        "continuations": 70,
+        "usedBoth": 112,
+        "atCap": 0,
+        "combinationTitles": 68,
+        "comboRepairs": 8,
+        "comboHarms": 6,
+        "zero": 200,
+        "zeroAsked": 24,
+        "zeroRepairs": 0,
+        "zeroHarms": 2,
+        "mixed": {
+          "spent": 24,
+          "visited": [],
+          "recovered": []
+        },
+        "available": 705
+      },
+      "profile": {
+        "correct": 304,
+        "spend": 705,
+        "repairs": 40,
+        "harms": 15,
+        "wrongSwitches": 38,
+        "ever": 50,
+        "lost": 10,
+        "untouched": 187,
+        "firstDepth": [
+          187,
+          243,
+          0,
+          0
+        ],
+        "planDepth": [
+          0,
+          699,
+          0,
+          3
+        ],
+        "continuations": 3,
+        "usedBoth": 124,
+        "atCap": 0,
+        "combinationTitles": 3,
+        "comboRepairs": 0,
+        "comboHarms": 0,
+        "zero": 124,
+        "zeroAsked": 0,
+        "zeroRepairs": 0,
+        "zeroHarms": 0,
+        "mixed": {
+          "spent": 38,
+          "visited": [],
+          "recovered": []
+        },
+        "available": 705
+      },
+      "sphereOne": {
+        "correct": 306,
+        "spend": 705,
+        "repairs": 41,
+        "harms": 14,
+        "wrongSwitches": 36,
+        "ever": 48,
+        "lost": 7,
+        "untouched": 198,
+        "firstDepth": [
+          198,
+          232,
+          0,
+          0
+        ],
+        "planDepth": [
+          0,
+          705,
+          0,
+          0
+        ],
+        "continuations": 0,
+        "usedBoth": 122,
+        "atCap": 0,
+        "combinationTitles": 0,
+        "comboRepairs": 0,
+        "comboHarms": 0,
+        "zero": 160,
+        "zeroAsked": 0,
+        "zeroRepairs": 0,
+        "zeroHarms": 0,
+        "mixed": {
+          "spent": 39,
+          "visited": [],
+          "recovered": []
+        },
+        "available": 705
+      },
+      "greedy": {
+        "correct": 309,
+        "spend": 705,
+        "repairs": 44,
+        "harms": 14,
+        "wrongSwitches": 31,
+        "ever": 49,
+        "lost": 5,
+        "untouched": 200,
+        "firstDepth": [
+          200,
+          230,
+          0,
+          0
+        ],
+        "planDepth": [
+          0,
+          705,
+          0,
+          0
+        ],
+        "continuations": 0,
+        "usedBoth": 123,
+        "atCap": 1,
+        "combinationTitles": 0,
+        "comboRepairs": 0,
+        "comboHarms": 0,
+        "zero": 200,
+        "zeroAsked": 0,
+        "zeroRepairs": 0,
+        "zeroHarms": 0,
+        "mixed": {
+          "spent": 30,
+          "visited": [],
+          "recovered": []
+        },
+        "available": 705
+      }
+    },
+    "contrasts": {
+      "priced": {
+        "mean": {
+          "groups": 211,
+          "delta": 0.665,
+          "ci95": [
+            -2.6278,
+            4.2006
+          ]
+        },
+        "paired": {
+          "groups": 211,
+          "delta": 0.255,
+          "ci95": [
+            -9.0483,
+            9.7045
+          ]
+        },
+        "profile": {
+          "groups": 211,
+          "delta": 6.98,
+          "ci95": [
+            -2.6508,
+            16.9378
+          ]
+        },
+        "sphereOne": {
+          "groups": 211,
+          "delta": -6.5,
+          "ci95": [
+            -15.9994,
+            2.6338
+          ]
+        },
+        "greedy": {
+          "groups": 211,
+          "delta": -7.76,
+          "ci95": [
+            -18.0683,
+            2.4154
+          ]
+        }
+      },
+      "pool": {
+        "mean": {
+          "groups": 211,
+          "delta": 2,
+          "ci95": [
+            0,
+            5.1932
+          ]
+        },
+        "paired": {
+          "groups": 211,
+          "delta": 4,
+          "ci95": [
+            -3.8137,
+            12.2275
+          ]
+        },
+        "profile": {
+          "groups": 211,
+          "delta": 4,
+          "ci95": [
+            -2.0235,
+            10.5134
+          ]
+        },
+        "sphereOne": {
+          "groups": 211,
+          "delta": 2,
+          "ci95": [
+            -2.8166,
+            7.0824
+          ]
+        },
+        "greedy": {
+          "groups": 211,
+          "delta": -1,
+          "ci95": [
+            -6.764,
+            5.0588
+          ]
+        }
+      }
+    },
+    "pass": false
+  },
+  "reverse": {
+    "n": 442,
+    "base": 247,
+    "common": 705,
+    "priced": {
+      "sphere": {
+        "correct": 271,
+        "spend": 2419,
+        "repairs": 44,
+        "harms": 20,
+        "wrongSwitches": 50,
+        "ever": 62,
+        "lost": 18,
+        "untouched": 101,
+        "firstDepth": [
+          101,
+          273,
+          0,
+          68
+        ],
+        "planDepth": [
+          0,
+          1323,
+          6,
+          664
+        ],
+        "continuations": 426,
+        "usedBoth": 243,
+        "atCap": 12,
+        "combinationTitles": 320,
+        "comboRepairs": 42,
+        "comboHarms": 19,
+        "zero": 160,
+        "zeroAsked": 59,
+        "zeroRepairs": 2,
+        "zeroHarms": 0,
+        "mixed": null,
+        "utility": 258.905
+      },
+      "mean": {
+        "correct": 271,
+        "spend": 2422,
+        "repairs": 44,
+        "harms": 20,
+        "wrongSwitches": 50,
+        "ever": 63,
+        "lost": 19,
+        "untouched": 101,
+        "firstDepth": [
+          101,
+          266,
+          0,
+          75
+        ],
+        "planDepth": [
+          0,
+          1257,
+          9,
+          701
+        ],
+        "continuations": 455,
+        "usedBoth": 240,
+        "atCap": 11,
+        "combinationTitles": 321,
+        "comboRepairs": 43,
+        "comboHarms": 19,
+        "zero": 163,
+        "zeroAsked": 62,
+        "zeroRepairs": 2,
+        "zeroHarms": 1,
+        "mixed": null,
+        "utility": 258.89
+      },
+      "paired": {
+        "correct": 270,
+        "spend": 2207,
+        "repairs": 44,
+        "harms": 21,
+        "wrongSwitches": 47,
+        "ever": 61,
+        "lost": 17,
+        "untouched": 107,
+        "firstDepth": [
+          107,
+          247,
+          0,
+          88
+        ],
+        "planDepth": [
+          0,
+          1032,
+          7,
+          686
+        ],
+        "continuations": 482,
+        "usedBoth": 234,
+        "atCap": 13,
+        "combinationTitles": 323,
+        "comboRepairs": 44,
+        "comboHarms": 21,
+        "zero": 185,
+        "zeroAsked": 78,
+        "zeroRepairs": 3,
+        "zeroHarms": 3,
+        "mixed": null,
+        "utility": 258.965
+      },
+      "profile": {
+        "correct": 270,
+        "spend": 2905,
+        "repairs": 46,
+        "harms": 23,
+        "wrongSwitches": 51,
+        "ever": 70,
+        "lost": 24,
+        "untouched": 91,
+        "firstDepth": [
+          91,
+          304,
+          1,
+          46
+        ],
+        "planDepth": [
+          0,
+          1742,
+          11,
+          686
+        ],
+        "continuations": 466,
+        "usedBoth": 268,
+        "atCap": 27,
+        "combinationTitles": 321,
+        "comboRepairs": 46,
+        "comboHarms": 22,
+        "zero": 111,
+        "zeroAsked": 21,
+        "zeroRepairs": 1,
+        "zeroHarms": 1,
+        "mixed": null,
+        "utility": 255.475
+      },
+      "sphereOne": {
+        "correct": 262,
+        "spend": 901,
+        "repairs": 32,
+        "harms": 17,
+        "wrongSwitches": 38,
+        "ever": 35,
+        "lost": 3,
+        "untouched": 169,
+        "firstDepth": [
+          169,
+          273,
+          0,
+          0
+        ],
+        "planDepth": [
+          0,
+          901,
+          0,
+          0
+        ],
+        "continuations": 0,
+        "usedBoth": 148,
+        "atCap": 1,
+        "combinationTitles": 0,
+        "comboRepairs": 0,
+        "comboHarms": 0,
+        "zero": 160,
+        "zeroAsked": 0,
+        "zeroRepairs": 0,
+        "zeroHarms": 0,
+        "mixed": null,
+        "utility": 257.495
+      },
+      "greedy": {
+        "correct": 265,
+        "spend": 660,
+        "repairs": 31,
+        "harms": 13,
+        "wrongSwitches": 34,
+        "ever": 35,
+        "lost": 4,
+        "untouched": 195,
+        "firstDepth": [
+          195,
+          247,
+          0,
+          0
+        ],
+        "planDepth": [
+          0,
+          660,
+          0,
+          0
+        ],
+        "continuations": 0,
+        "usedBoth": 109,
+        "atCap": 0,
+        "combinationTitles": 0,
+        "comboRepairs": 0,
+        "comboHarms": 0,
+        "zero": 185,
+        "zeroAsked": 0,
+        "zeroRepairs": 0,
+        "zeroHarms": 0,
+        "mixed": null,
+        "utility": 261.7
+      }
+    },
+    "pool": {
+      "sphere": {
+        "correct": 263,
+        "spend": 705,
+        "repairs": 30,
+        "harms": 14,
+        "wrongSwitches": 38,
+        "ever": 34,
+        "lost": 4,
+        "untouched": 183,
+        "firstDepth": [
+          183,
+          247,
+          0,
+          12
+        ],
+        "planDepth": [
+          0,
+          654,
+          0,
+          29
+        ],
+        "continuations": 22,
+        "usedBoth": 117,
+        "atCap": 1,
+        "combinationTitles": 28,
+        "comboRepairs": 1,
+        "comboHarms": 1,
+        "zero": 160,
+        "zeroAsked": 12,
+        "zeroRepairs": 0,
+        "zeroHarms": 0,
+        "mixed": null,
+        "available": 705
+      },
+      "mean": {
+        "correct": 263,
+        "spend": 705,
+        "repairs": 30,
+        "harms": 14,
+        "wrongSwitches": 38,
+        "ever": 33,
+        "lost": 3,
+        "untouched": 183,
+        "firstDepth": [
+          183,
+          246,
+          0,
+          13
+        ],
+        "planDepth": [
+          0,
+          632,
+          0,
+          39
+        ],
+        "continuations": 34,
+        "usedBoth": 118,
+        "atCap": 0,
+        "combinationTitles": 37,
+        "comboRepairs": 2,
+        "comboHarms": 2,
+        "zero": 163,
+        "zeroAsked": 13,
+        "zeroRepairs": 0,
+        "zeroHarms": 1,
+        "mixed": null,
+        "available": 705
+      },
+      "paired": {
+        "correct": 259,
+        "spend": 705,
+        "repairs": 27,
+        "harms": 15,
+        "wrongSwitches": 38,
+        "ever": 32,
+        "lost": 5,
+        "untouched": 181,
+        "firstDepth": [
+          181,
+          236,
+          0,
+          25
+        ],
+        "planDepth": [
+          0,
+          556,
+          0,
+          85
+        ],
+        "continuations": 64,
+        "usedBoth": 119,
+        "atCap": 0,
+        "combinationTitles": 77,
+        "comboRepairs": 3,
+        "comboHarms": 4,
+        "zero": 185,
+        "zeroAsked": 25,
+        "zeroRepairs": 0,
+        "zeroHarms": 1,
+        "mixed": null,
+        "available": 705
+      },
+      "profile": {
+        "correct": 260,
+        "spend": 705,
+        "repairs": 31,
+        "harms": 18,
+        "wrongSwitches": 35,
+        "ever": 38,
+        "lost": 7,
+        "untouched": 182,
+        "firstDepth": [
+          182,
+          260,
+          0,
+          0
+        ],
+        "planDepth": [
+          0,
+          691,
+          0,
+          6
+        ],
+        "continuations": 8,
+        "usedBoth": 110,
+        "atCap": 0,
+        "combinationTitles": 6,
+        "comboRepairs": 1,
+        "comboHarms": 1,
+        "zero": 111,
+        "zeroAsked": 0,
+        "zeroRepairs": 0,
+        "zeroHarms": 0,
+        "mixed": null,
+        "available": 705
+      },
+      "sphereOne": {
+        "correct": 262,
+        "spend": 705,
+        "repairs": 30,
+        "harms": 15,
+        "wrongSwitches": 34,
+        "ever": 33,
+        "lost": 3,
+        "untouched": 186,
+        "firstDepth": [
+          186,
+          256,
+          0,
+          0
+        ],
+        "planDepth": [
+          0,
+          705,
+          0,
+          0
+        ],
+        "continuations": 0,
+        "usedBoth": 117,
+        "atCap": 1,
+        "combinationTitles": 0,
+        "comboRepairs": 0,
+        "comboHarms": 0,
+        "zero": 160,
+        "zeroAsked": 0,
+        "zeroRepairs": 0,
+        "zeroHarms": 0,
+        "mixed": null,
+        "available": 705
+      },
+      "greedy": {
+        "correct": 265,
+        "spend": 705,
+        "repairs": 32,
+        "harms": 14,
+        "wrongSwitches": 34,
+        "ever": 36,
+        "lost": 4,
+        "untouched": 191,
+        "firstDepth": [
+          191,
+          251,
+          0,
+          0
+        ],
+        "planDepth": [
+          0,
+          705,
+          0,
+          0
+        ],
+        "continuations": 0,
+        "usedBoth": 114,
+        "atCap": 0,
+        "combinationTitles": 0,
+        "comboRepairs": 0,
+        "comboHarms": 0,
+        "zero": 185,
+        "zeroAsked": 0,
+        "zeroRepairs": 0,
+        "zeroHarms": 0,
+        "mixed": null,
+        "available": 705
+      }
+    },
+    "contrasts": {
+      "priced": {
+        "mean": {
+          "groups": 220,
+          "delta": 0.015,
+          "ci95": [
+            -6.4896,
+            6.7352
+          ]
+        },
+        "paired": {
+          "groups": 220,
+          "delta": -0.06,
+          "ci95": [
+            -10.6231,
+            10.8104
+          ]
+        },
+        "profile": {
+          "groups": 220,
+          "delta": 3.43,
+          "ci95": [
+            -8.0832,
+            14.8473
+          ]
+        },
+        "sphereOne": {
+          "groups": 220,
+          "delta": 1.41,
+          "ci95": [
+            -10.2104,
+            13.1993
+          ]
+        },
+        "greedy": {
+          "groups": 220,
+          "delta": -2.795,
+          "ci95": [
+            -15.8088,
+            10.3692
+          ]
+        }
+      },
+      "pool": {
+        "mean": {
+          "groups": 220,
+          "delta": 0,
+          "ci95": [
+            -3,
+            2.9798
+          ]
+        },
+        "paired": {
+          "groups": 220,
+          "delta": 4,
+          "ci95": [
+            -3.0694,
+            11.4557
+          ]
+        },
+        "profile": {
+          "groups": 220,
+          "delta": 3,
+          "ci95": [
+            -4.0365,
+            10.0247
+          ]
+        },
+        "sphereOne": {
+          "groups": 220,
+          "delta": 1,
+          "ci95": [
+            -2.172,
+            4.5217
+          ]
+        },
+        "greedy": {
+          "groups": 220,
+          "delta": -2,
+          "ci95": [
+            -8.5548,
+            3.973
+          ]
+        }
+      }
+    },
+    "pass": false
+  }
+}

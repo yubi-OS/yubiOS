@@ -1,0 +1,8130 @@
+[
+  {
+    "anchor": null,
+    "case": "competition",
+    "cluster": "qc14",
+    "facts": [
+      {
+        "actor": "Dominic",
+        "count": 8,
+        "day": "2025-07-31",
+        "item": "tickets",
+        "negative": false,
+        "recipient": "Amara",
+        "verb": "sell"
+      },
+      {
+        "actor": "Amara",
+        "count": 8,
+        "day": "2025-08-01",
+        "item": "tickets",
+        "negative": true,
+        "recipient": "Dominic",
+        "verb": "give"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc14-competition",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Dominic sold 8 tickets to Amara on 2025-07-31. Amara did not give 8 tickets to Dominic on 2025-08-01."
+  },
+  {
+    "anchor": null,
+    "case": "known",
+    "cluster": "qc09",
+    "facts": [
+      {
+        "actor": "Alton",
+        "count": 3,
+        "day": "2025-01-27",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Beatrix",
+        "verb": "give"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc09-known",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Alton did not give 3 posters to Beatrix on 2025-01-27."
+  },
+  {
+    "anchor": null,
+    "case": "rumor",
+    "cluster": "qc17",
+    "facts": [],
+    "family": "scope",
+    "id": "qc17-rumor",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Imani showed 2 stamps to Tobias on 2025-11-19."
+  },
+  {
+    "anchor": null,
+    "case": "known_alias",
+    "cluster": "qc11",
+    "facts": [
+      {
+        "actor": "Maris",
+        "count": 6,
+        "day": "2025-04-11",
+        "item": "coins",
+        "negative": false,
+        "recipient": "Leonie",
+        "verb": "show"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc11-known_alias",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Maris showed 6 coins to Leonie on 2025-04-11."
+  },
+  {
+    "anchor": null,
+    "case": "copy",
+    "cluster": "qc19",
+    "facts": [],
+    "family": "scope",
+    "id": "qc19-copy",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Dorian did not lend 9 stamps to Emilia on 2026-02-01. The bulletin repeated the rumor word for word."
+  },
+  {
+    "anchor": "2024-07-27",
+    "case": "anchored",
+    "cluster": "qc04",
+    "facts": [
+      {
+        "actor": "Tess",
+        "count": 4,
+        "day": "2024-07-26",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Hugo",
+        "verb": "mail"
+      }
+    ],
+    "family": "clock",
+    "id": "qc04-anchored",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Tess mailed 4 posters to Hugo yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "known",
+    "cluster": "qc05",
+    "facts": [
+      {
+        "actor": "Priya",
+        "count": 4,
+        "day": "2024-09-01",
+        "item": "maps",
+        "negative": false,
+        "recipient": "Cleo",
+        "verb": "show"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc05-known",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Priya showed 4 maps to Cleo on 2024-09-01."
+  },
+  {
+    "anchor": null,
+    "case": "unanchored",
+    "cluster": "qc17",
+    "facts": [
+      {
+        "actor": "Imani",
+        "count": 2,
+        "day": "unknown",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Tobias",
+        "verb": "show"
+      }
+    ],
+    "family": "clock",
+    "id": "qc17-unanchored",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Imani showed 2 stamps to Tobias yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "midnight",
+    "cluster": "qc11",
+    "facts": [
+      {
+        "actor": "Benoit",
+        "count": 6,
+        "day": "2025-04-11",
+        "item": "coins",
+        "negative": false,
+        "recipient": "Zinnia",
+        "verb": "show"
+      },
+      {
+        "actor": "Benoit",
+        "count": 6,
+        "day": "2025-04-12",
+        "item": "coins",
+        "negative": false,
+        "recipient": "Zinnia",
+        "verb": "show"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc11-midnight",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "At 23:59 on 2025-04-11, Benoit showed 6 coins to Zinnia. At 00:00 on 2025-04-12, Benoit showed 6 coins to Zinnia."
+  },
+  {
+    "anchor": null,
+    "case": "conflict",
+    "cluster": "qc03",
+    "facts": [],
+    "family": "repeated",
+    "id": "qc03-conflict",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Zane gave 6 books to June on 2024-06-19. Zane did not give 6 books to June on 2024-06-19."
+  },
+  {
+    "anchor": null,
+    "case": "novel",
+    "cluster": "qc09",
+    "facts": [
+      {
+        "actor": "Alton",
+        "count": 3,
+        "day": "2025-01-27",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Beatrix",
+        "verb": "deliver"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc09-novel",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Alton did not deliver 3 posters to Beatrix on 2025-01-27."
+  },
+  {
+    "anchor": null,
+    "case": "competition",
+    "cluster": "qc02",
+    "facts": [
+      {
+        "actor": "Luca",
+        "count": 7,
+        "day": "2024-05-13",
+        "item": "cards",
+        "negative": false,
+        "recipient": "Omar",
+        "verb": "sell"
+      },
+      {
+        "actor": "Omar",
+        "count": 7,
+        "day": "2024-05-14",
+        "item": "cards",
+        "negative": true,
+        "recipient": "Luca",
+        "verb": "give"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc02-competition",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Luca sold 7 cards to Omar on 2024-05-13. Omar did not give 7 cards to Luca on 2024-05-14."
+  },
+  {
+    "anchor": null,
+    "case": "novel",
+    "cluster": "qc21",
+    "facts": [
+      {
+        "actor": "Keiko",
+        "count": 2,
+        "day": "2026-04-16",
+        "item": "photos",
+        "negative": false,
+        "recipient": "Reva",
+        "verb": "pass on"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc21-novel",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Keiko passed on 2 photos to Reva on 2026-04-16."
+  },
+  {
+    "anchor": null,
+    "case": "background",
+    "cluster": "qc05",
+    "facts": [
+      {
+        "actor": "Priya",
+        "count": 4,
+        "day": null,
+        "item": "maps",
+        "negative": false,
+        "recipient": "Cleo",
+        "verb": "show"
+      }
+    ],
+    "family": "time",
+    "id": "qc05-background",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "To Cleo, Priya showed 4 maps. The clerk issued the report. The lobby reopened on 2024-09-01."
+  },
+  {
+    "anchor": null,
+    "case": "known_alias",
+    "cluster": "qc06",
+    "facts": [
+      {
+        "actor": "Ursula",
+        "count": 11,
+        "day": "2024-10-08",
+        "item": "tickets",
+        "negative": true,
+        "recipient": "Whitney",
+        "verb": "send"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc06-known_alias",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Ursula did not send 11 tickets to Whitney on 2024-10-08."
+  },
+  {
+    "anchor": null,
+    "case": "confirmed",
+    "cluster": "qc10",
+    "facts": [
+      {
+        "actor": "Vida",
+        "count": 3,
+        "day": "2025-03-05",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Orson",
+        "verb": "mail"
+      }
+    ],
+    "family": "scope",
+    "id": "qc10-confirmed",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Vida mailed 3 stamps to Orson on 2025-03-05. An independent audit confirmed that Vida mailed 3 stamps to Orson on 2025-03-05."
+  },
+  {
+    "anchor": null,
+    "case": "unanchored",
+    "cluster": "qc16",
+    "facts": [
+      {
+        "actor": "Carmen",
+        "count": 9,
+        "day": "unknown",
+        "item": "coins",
+        "negative": false,
+        "recipient": "Kalila",
+        "verb": "mail"
+      }
+    ],
+    "family": "clock",
+    "id": "qc16-unanchored",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Carmen mailed 9 coins to Kalila yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "background",
+    "cluster": "qc07",
+    "facts": [
+      {
+        "actor": "Nora",
+        "count": 11,
+        "day": null,
+        "item": "stamps",
+        "negative": true,
+        "recipient": "David",
+        "verb": "lend"
+      }
+    ],
+    "family": "time",
+    "id": "qc07-background",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "To David, Nora did not lend 11 stamps. The clerk issued the report. The lobby reopened on 2024-11-14."
+  },
+  {
+    "anchor": null,
+    "case": "known",
+    "cluster": "qc11",
+    "facts": [
+      {
+        "actor": "Benoit",
+        "count": 6,
+        "day": "2025-04-11",
+        "item": "coins",
+        "negative": false,
+        "recipient": "Zinnia",
+        "verb": "show"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc11-known",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Benoit showed 6 coins to Zinnia on 2025-04-11."
+  },
+  {
+    "anchor": null,
+    "case": "known_alias",
+    "cluster": "qc13",
+    "facts": [
+      {
+        "actor": "Yara",
+        "count": 9,
+        "day": "2025-06-24",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Petra",
+        "verb": "lend"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc13-known_alias",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Yara did not lend 9 posters to Petra on 2025-06-24."
+  },
+  {
+    "anchor": null,
+    "case": "conflict",
+    "cluster": "qc21",
+    "facts": [],
+    "family": "repeated",
+    "id": "qc21-conflict",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Keiko gave 2 photos to Reva on 2026-04-16. Keiko did not give 2 photos to Reva on 2026-04-16."
+  },
+  {
+    "anchor": null,
+    "case": "novel",
+    "cluster": "qc01",
+    "facts": [
+      {
+        "actor": "Milo",
+        "count": 11,
+        "day": "2024-04-06",
+        "item": "tickets",
+        "negative": false,
+        "recipient": "Kai",
+        "verb": "deliver"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc01-novel",
+    "people": "known",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Milo delivered 11 tickets to Kai on 2024-04-06."
+  },
+  {
+    "anchor": null,
+    "case": "separate",
+    "cluster": "qc07",
+    "facts": [
+      {
+        "actor": "Nora",
+        "count": 11,
+        "day": "2024-11-14",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "David",
+        "verb": "lend"
+      },
+      {
+        "actor": "Nora",
+        "count": 11,
+        "day": "2024-11-15",
+        "item": "stamps",
+        "negative": true,
+        "recipient": "David",
+        "verb": "lend"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc07-separate",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Nora lent 11 stamps to David on 2024-11-14. Nora did not lend 11 stamps to David on 2024-11-15."
+  },
+  {
+    "anchor": null,
+    "case": "rumor",
+    "cluster": "qc13",
+    "facts": [],
+    "family": "scope",
+    "id": "qc13-rumor",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Elio did not lend 9 posters to Ansel on 2025-06-24."
+  },
+  {
+    "anchor": null,
+    "case": "inflection",
+    "cluster": "qc09",
+    "facts": [
+      {
+        "actor": "Alton",
+        "count": 3,
+        "day": "2025-01-27",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Beatrix",
+        "verb": "give"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc09-inflection",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Alton had not given 3 posters to Beatrix on 2025-01-27."
+  },
+  {
+    "anchor": null,
+    "case": "novel_alias",
+    "cluster": "qc03",
+    "facts": [
+      {
+        "actor": "Acacia",
+        "count": 6,
+        "day": "2024-06-19",
+        "item": "books",
+        "negative": true,
+        "recipient": "Imogen",
+        "verb": "forward"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc03-novel_alias",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Acacia did not forward 6 books to Imogen on 2024-06-19."
+  },
+  {
+    "anchor": null,
+    "case": "background",
+    "cluster": "qc13",
+    "facts": [
+      {
+        "actor": "Elio",
+        "count": 9,
+        "day": null,
+        "item": "posters",
+        "negative": true,
+        "recipient": "Ansel",
+        "verb": "lend"
+      }
+    ],
+    "family": "time",
+    "id": "qc13-background",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "To Ansel, Elio did not lend 9 posters. The clerk issued the report. The lobby reopened on 2025-06-24."
+  },
+  {
+    "anchor": null,
+    "case": "nominal",
+    "cluster": "qc03",
+    "facts": [
+      {
+        "actor": "Zane",
+        "count": 6,
+        "day": "2024-06-19",
+        "item": "books",
+        "negative": true,
+        "recipient": "June",
+        "verb": "forward"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc03-nominal",
+    "people": "known",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The forwarding of 6 books from Zane to June did not occur on 2024-06-19."
+  },
+  {
+    "anchor": "2024-05-14",
+    "case": "anchored",
+    "cluster": "qc02",
+    "facts": [
+      {
+        "actor": "Luca",
+        "count": 7,
+        "day": "2024-05-13",
+        "item": "cards",
+        "negative": true,
+        "recipient": "Omar",
+        "verb": "sell"
+      }
+    ],
+    "family": "clock",
+    "id": "qc02-anchored",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Luca did not sell 7 cards to Omar yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "known",
+    "cluster": "qc21",
+    "facts": [
+      {
+        "actor": "Keiko",
+        "count": 2,
+        "day": "2026-04-16",
+        "item": "photos",
+        "negative": false,
+        "recipient": "Reva",
+        "verb": "give"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc21-known",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Keiko gave 2 photos to Reva on 2026-04-16."
+  },
+  {
+    "anchor": null,
+    "case": "background",
+    "cluster": "qc17",
+    "facts": [
+      {
+        "actor": "Imani",
+        "count": 2,
+        "day": null,
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Tobias",
+        "verb": "show"
+      }
+    ],
+    "family": "time",
+    "id": "qc17-background",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "To Tobias, Imani showed 2 stamps. The clerk issued the report. The lobby reopened on 2025-11-19."
+  },
+  {
+    "anchor": null,
+    "case": "known",
+    "cluster": "qc18",
+    "facts": [
+      {
+        "actor": "Silas",
+        "count": 6,
+        "day": "2025-12-26",
+        "item": "maps",
+        "negative": true,
+        "recipient": "Hamish",
+        "verb": "send"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc18-known",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Silas did not send 6 maps to Hamish on 2025-12-26."
+  },
+  {
+    "anchor": null,
+    "case": "competition",
+    "cluster": "qc05",
+    "facts": [
+      {
+        "actor": "Priya",
+        "count": 4,
+        "day": "2024-09-01",
+        "item": "maps",
+        "negative": false,
+        "recipient": "Cleo",
+        "verb": "show"
+      },
+      {
+        "actor": "Cleo",
+        "count": 4,
+        "day": "2024-09-02",
+        "item": "maps",
+        "negative": true,
+        "recipient": "Priya",
+        "verb": "send"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc05-competition",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Priya showed 4 maps to Cleo on 2024-09-01. Cleo did not send 4 maps to Priya on 2024-09-02."
+  },
+  {
+    "anchor": null,
+    "case": "report",
+    "cluster": "qc15",
+    "facts": [
+      {
+        "actor": "Bilal",
+        "count": 10,
+        "day": null,
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Lyle",
+        "verb": "give"
+      }
+    ],
+    "family": "time",
+    "id": "qc15-report",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "To Lyle, Bilal gave 10 stamps. The clerk issued the report on 2025-09-06. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "competition",
+    "cluster": "qc20",
+    "facts": [
+      {
+        "actor": "Bram",
+        "count": 11,
+        "day": "2026-03-10",
+        "item": "letters",
+        "negative": false,
+        "recipient": "Vaughn",
+        "verb": "sell"
+      },
+      {
+        "actor": "Vaughn",
+        "count": 11,
+        "day": "2026-03-11",
+        "item": "letters",
+        "negative": true,
+        "recipient": "Bram",
+        "verb": "give"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc20-competition",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Bram sold 11 letters to Vaughn on 2026-03-10. Vaughn did not give 11 letters to Bram on 2026-03-11."
+  },
+  {
+    "anchor": null,
+    "case": "rumor",
+    "cluster": "qc18",
+    "facts": [],
+    "family": "scope",
+    "id": "qc18-rumor",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Silas did not send 6 maps to Hamish on 2025-12-26."
+  },
+  {
+    "anchor": null,
+    "case": "novel",
+    "cluster": "qc19",
+    "facts": [
+      {
+        "actor": "Dorian",
+        "count": 9,
+        "day": "2026-02-01",
+        "item": "stamps",
+        "negative": true,
+        "recipient": "Emilia",
+        "verb": "forward"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc19-novel",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Dorian did not forward 9 stamps to Emilia on 2026-02-01."
+  },
+  {
+    "anchor": null,
+    "case": "nominal",
+    "cluster": "qc15",
+    "facts": [
+      {
+        "actor": "Bilal",
+        "count": 10,
+        "day": "2025-09-06",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Lyle",
+        "verb": "ship"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc15-nominal",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The shipment of 10 stamps from Bilal to Lyle occurred on 2025-09-06."
+  },
+  {
+    "anchor": null,
+    "case": "background",
+    "cluster": "qc00",
+    "facts": [
+      {
+        "actor": "Ravi",
+        "count": 8,
+        "day": null,
+        "item": "posters",
+        "negative": false,
+        "recipient": "Aria",
+        "verb": "send"
+      }
+    ],
+    "family": "time",
+    "id": "qc00-background",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Ravi sent 8 posters to Aria. The clerk issued the report. The lobby reopened on 2024-02-29."
+  },
+  {
+    "anchor": null,
+    "case": "known",
+    "cluster": "qc03",
+    "facts": [
+      {
+        "actor": "Zane",
+        "count": 6,
+        "day": "2024-06-19",
+        "item": "books",
+        "negative": true,
+        "recipient": "June",
+        "verb": "give"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc03-known",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Zane did not give 6 books to June on 2024-06-19."
+  },
+  {
+    "anchor": null,
+    "case": "nominal",
+    "cluster": "qc12",
+    "facts": [
+      {
+        "actor": "Yasmin",
+        "count": 6,
+        "day": "2025-05-18",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Greta",
+        "verb": "hand over"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc12-nominal",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The handover of 6 posters from Yasmin to Greta did not occur on 2025-05-18."
+  },
+  {
+    "anchor": null,
+    "case": "midnight",
+    "cluster": "qc02",
+    "facts": [
+      {
+        "actor": "Luca",
+        "count": 7,
+        "day": "2024-05-13",
+        "item": "cards",
+        "negative": false,
+        "recipient": "Omar",
+        "verb": "sell"
+      },
+      {
+        "actor": "Luca",
+        "count": 7,
+        "day": "2024-05-14",
+        "item": "cards",
+        "negative": false,
+        "recipient": "Omar",
+        "verb": "sell"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc02-midnight",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "At 23:59 on 2024-05-13, Luca sold 7 cards to Omar. At 00:00 on 2024-05-14, Luca sold 7 cards to Omar."
+  },
+  {
+    "anchor": null,
+    "case": "known_alias",
+    "cluster": "qc19",
+    "facts": [
+      {
+        "actor": "Mireille",
+        "count": 9,
+        "day": "2026-02-01",
+        "item": "stamps",
+        "negative": true,
+        "recipient": "Oona",
+        "verb": "lend"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc19-known_alias",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Mireille did not lend 9 stamps to Oona on 2026-02-01."
+  },
+  {
+    "anchor": null,
+    "case": "unanchored",
+    "cluster": "qc11",
+    "facts": [
+      {
+        "actor": "Benoit",
+        "count": 6,
+        "day": "unknown",
+        "item": "coins",
+        "negative": false,
+        "recipient": "Zinnia",
+        "verb": "show"
+      }
+    ],
+    "family": "clock",
+    "id": "qc11-unanchored",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Benoit showed 6 coins to Zinnia yesterday."
+  },
+  {
+    "anchor": "2024-04-07",
+    "case": "anchored",
+    "cluster": "qc01",
+    "facts": [
+      {
+        "actor": "Milo",
+        "count": 11,
+        "day": "2024-04-06",
+        "item": "tickets",
+        "negative": false,
+        "recipient": "Kai",
+        "verb": "lend"
+      }
+    ],
+    "family": "clock",
+    "id": "qc01-anchored",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Milo lent 11 tickets to Kai yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "event",
+    "cluster": "qc20",
+    "facts": [
+      {
+        "actor": "Bram",
+        "count": 11,
+        "day": "2026-03-10",
+        "item": "letters",
+        "negative": false,
+        "recipient": "Vaughn",
+        "verb": "sell"
+      }
+    ],
+    "family": "time",
+    "id": "qc20-event",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Bram sold 11 letters to Vaughn on 2026-03-10. The clerk issued the report. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "report",
+    "cluster": "qc01",
+    "facts": [
+      {
+        "actor": "Milo",
+        "count": 11,
+        "day": null,
+        "item": "tickets",
+        "negative": false,
+        "recipient": "Kai",
+        "verb": "lend"
+      }
+    ],
+    "family": "time",
+    "id": "qc01-report",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "To Kai, Milo lent 11 tickets. The clerk issued the report on 2024-04-06. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "unanchored",
+    "cluster": "qc22",
+    "facts": [
+      {
+        "actor": "Odessa",
+        "count": 8,
+        "day": "unknown",
+        "item": "maps",
+        "negative": true,
+        "recipient": "Yuri",
+        "verb": "mail"
+      }
+    ],
+    "family": "clock",
+    "id": "qc22-unanchored",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Odessa did not mail 8 maps to Yuri yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "inflection",
+    "cluster": "qc18",
+    "facts": [
+      {
+        "actor": "Silas",
+        "count": 6,
+        "day": "2025-12-26",
+        "item": "maps",
+        "negative": true,
+        "recipient": "Hamish",
+        "verb": "send"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc18-inflection",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Silas had not sent 6 maps to Hamish on 2025-12-26."
+  },
+  {
+    "anchor": "2026-02-02",
+    "case": "anchored",
+    "cluster": "qc19",
+    "facts": [
+      {
+        "actor": "Dorian",
+        "count": 9,
+        "day": "2026-02-01",
+        "item": "stamps",
+        "negative": true,
+        "recipient": "Emilia",
+        "verb": "lend"
+      }
+    ],
+    "family": "clock",
+    "id": "qc19-anchored",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Dorian did not lend 9 stamps to Emilia yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "novel_alias",
+    "cluster": "qc09",
+    "facts": [
+      {
+        "actor": "Cassia",
+        "count": 3,
+        "day": "2025-01-27",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Delphine",
+        "verb": "deliver"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc09-novel_alias",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Cassia did not deliver 3 posters to Delphine on 2025-01-27."
+  },
+  {
+    "anchor": null,
+    "case": "report",
+    "cluster": "qc12",
+    "facts": [
+      {
+        "actor": "Yasmin",
+        "count": 6,
+        "day": null,
+        "item": "posters",
+        "negative": true,
+        "recipient": "Greta",
+        "verb": "send"
+      }
+    ],
+    "family": "time",
+    "id": "qc12-report",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Yasmin did not send 6 posters to Greta. The clerk issued the report on 2025-05-18. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "novel",
+    "cluster": "qc13",
+    "facts": [
+      {
+        "actor": "Elio",
+        "count": 9,
+        "day": "2025-06-24",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Ansel",
+        "verb": "pass on"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc13-novel",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Elio did not pass on 9 posters to Ansel on 2025-06-24."
+  },
+  {
+    "anchor": "2026-04-17",
+    "case": "anchored",
+    "cluster": "qc21",
+    "facts": [
+      {
+        "actor": "Keiko",
+        "count": 2,
+        "day": "2026-04-16",
+        "item": "photos",
+        "negative": false,
+        "recipient": "Reva",
+        "verb": "give"
+      }
+    ],
+    "family": "clock",
+    "id": "qc21-anchored",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Keiko gave 2 photos to Reva yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "background",
+    "cluster": "qc02",
+    "facts": [
+      {
+        "actor": "Luca",
+        "count": 7,
+        "day": null,
+        "item": "cards",
+        "negative": true,
+        "recipient": "Omar",
+        "verb": "sell"
+      }
+    ],
+    "family": "time",
+    "id": "qc02-background",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Luca did not sell 7 cards to Omar. The clerk issued the report. The lobby reopened on 2024-05-13."
+  },
+  {
+    "anchor": null,
+    "case": "confirmed",
+    "cluster": "qc00",
+    "facts": [
+      {
+        "actor": "Ravi",
+        "count": 8,
+        "day": "2024-02-29",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Aria",
+        "verb": "send"
+      }
+    ],
+    "family": "scope",
+    "id": "qc00-confirmed",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Ravi sent 8 posters to Aria on 2024-02-29. An independent audit confirmed that Ravi sent 8 posters to Aria on 2024-02-29."
+  },
+  {
+    "anchor": null,
+    "case": "unanchored",
+    "cluster": "qc08",
+    "facts": [
+      {
+        "actor": "Cormac",
+        "count": 5,
+        "day": "unknown",
+        "item": "coins",
+        "negative": true,
+        "recipient": "Soren",
+        "verb": "sell"
+      }
+    ],
+    "family": "clock",
+    "id": "qc08-unanchored",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Cormac did not sell 5 coins to Soren yesterday."
+  },
+  {
+    "anchor": "2025-12-27",
+    "case": "anchored",
+    "cluster": "qc18",
+    "facts": [
+      {
+        "actor": "Silas",
+        "count": 6,
+        "day": "2025-12-26",
+        "item": "maps",
+        "negative": true,
+        "recipient": "Hamish",
+        "verb": "send"
+      }
+    ],
+    "family": "clock",
+    "id": "qc18-anchored",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Silas did not send 6 maps to Hamish yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "confirmed",
+    "cluster": "qc12",
+    "facts": [
+      {
+        "actor": "Yasmin",
+        "count": 6,
+        "day": "2025-05-18",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Greta",
+        "verb": "send"
+      }
+    ],
+    "family": "scope",
+    "id": "qc12-confirmed",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Yasmin did not send 6 posters to Greta on 2025-05-18. An independent audit confirmed that Yasmin did not send 6 posters to Greta on 2025-05-18."
+  },
+  {
+    "anchor": null,
+    "case": "known_alias",
+    "cluster": "qc10",
+    "facts": [
+      {
+        "actor": "Renata",
+        "count": 3,
+        "day": "2025-03-05",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Gideon",
+        "verb": "mail"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc10-known_alias",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Renata mailed 3 stamps to Gideon on 2025-03-05."
+  },
+  {
+    "anchor": null,
+    "case": "nominal",
+    "cluster": "qc04",
+    "facts": [
+      {
+        "actor": "Tess",
+        "count": 4,
+        "day": "2024-07-26",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Hugo",
+        "verb": "hand over"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc04-nominal",
+    "people": "known",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The handover of 4 posters from Tess to Hugo occurred on 2024-07-26."
+  },
+  {
+    "anchor": null,
+    "case": "novel_alias",
+    "cluster": "qc17",
+    "facts": [
+      {
+        "actor": "Wilfred",
+        "count": 2,
+        "day": "2025-11-19",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Jasper",
+        "verb": "deliver"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc17-novel_alias",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Wilfred delivered 2 stamps to Jasper on 2025-11-19."
+  },
+  {
+    "anchor": null,
+    "case": "novel",
+    "cluster": "qc05",
+    "facts": [
+      {
+        "actor": "Priya",
+        "count": 4,
+        "day": "2024-09-01",
+        "item": "maps",
+        "negative": false,
+        "recipient": "Cleo",
+        "verb": "pass on"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc05-novel",
+    "people": "known",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Priya passed on 4 maps to Cleo on 2024-09-01."
+  },
+  {
+    "anchor": null,
+    "case": "copy",
+    "cluster": "qc11",
+    "facts": [],
+    "family": "scope",
+    "id": "qc11-copy",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Benoit showed 6 coins to Zinnia on 2025-04-11. The bulletin repeated the rumor word for word."
+  },
+  {
+    "anchor": null,
+    "case": "unanchored",
+    "cluster": "qc01",
+    "facts": [
+      {
+        "actor": "Milo",
+        "count": 11,
+        "day": "unknown",
+        "item": "tickets",
+        "negative": false,
+        "recipient": "Kai",
+        "verb": "lend"
+      }
+    ],
+    "family": "clock",
+    "id": "qc01-unanchored",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Milo lent 11 tickets to Kai yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "unanchored",
+    "cluster": "qc20",
+    "facts": [
+      {
+        "actor": "Bram",
+        "count": 11,
+        "day": "unknown",
+        "item": "letters",
+        "negative": false,
+        "recipient": "Vaughn",
+        "verb": "sell"
+      }
+    ],
+    "family": "clock",
+    "id": "qc20-unanchored",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Bram sold 11 letters to Vaughn yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "known_alias",
+    "cluster": "qc23",
+    "facts": [
+      {
+        "actor": "Gita",
+        "count": 5,
+        "day": "2026-06-29",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Willa",
+        "verb": "show"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc23-known_alias",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Gita did not show 5 posters to Willa on 2026-06-29."
+  },
+  {
+    "anchor": null,
+    "case": "known_alias",
+    "cluster": "qc09",
+    "facts": [
+      {
+        "actor": "Cassia",
+        "count": 3,
+        "day": "2025-01-27",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Delphine",
+        "verb": "give"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc09-known_alias",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Cassia did not give 3 posters to Delphine on 2025-01-27."
+  },
+  {
+    "anchor": "2024-12-22",
+    "case": "anchored",
+    "cluster": "qc08",
+    "facts": [
+      {
+        "actor": "Cormac",
+        "count": 5,
+        "day": "2024-12-21",
+        "item": "coins",
+        "negative": true,
+        "recipient": "Soren",
+        "verb": "sell"
+      }
+    ],
+    "family": "clock",
+    "id": "qc08-anchored",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Cormac did not sell 5 coins to Soren yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "midnight",
+    "cluster": "qc03",
+    "facts": [
+      {
+        "actor": "Zane",
+        "count": 6,
+        "day": "2024-06-19",
+        "item": "books",
+        "negative": false,
+        "recipient": "June",
+        "verb": "give"
+      },
+      {
+        "actor": "Zane",
+        "count": 6,
+        "day": "2024-06-20",
+        "item": "books",
+        "negative": false,
+        "recipient": "June",
+        "verb": "give"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc03-midnight",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "At 23:59 on 2024-06-19, Zane gave 6 books to June. At 00:00 on 2024-06-20, Zane gave 6 books to June."
+  },
+  {
+    "anchor": null,
+    "case": "known",
+    "cluster": "qc20",
+    "facts": [
+      {
+        "actor": "Bram",
+        "count": 11,
+        "day": "2026-03-10",
+        "item": "letters",
+        "negative": false,
+        "recipient": "Vaughn",
+        "verb": "sell"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc20-known",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Bram sold 11 letters to Vaughn on 2026-03-10."
+  },
+  {
+    "anchor": null,
+    "case": "known_alias",
+    "cluster": "qc17",
+    "facts": [
+      {
+        "actor": "Wilfred",
+        "count": 2,
+        "day": "2025-11-19",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Jasper",
+        "verb": "show"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc17-known_alias",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Wilfred showed 2 stamps to Jasper on 2025-11-19."
+  },
+  {
+    "anchor": null,
+    "case": "denied_report",
+    "cluster": "qc21",
+    "facts": [],
+    "family": "scope",
+    "id": "qc21-denied_report",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "The clerk denied reporting that Keiko gave 2 photos to Reva on 2026-04-16."
+  },
+  {
+    "anchor": null,
+    "case": "novel_alias",
+    "cluster": "qc15",
+    "facts": [
+      {
+        "actor": "Joris",
+        "count": 10,
+        "day": "2025-09-06",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Saskia",
+        "verb": "ship"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc15-novel_alias",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Joris shipped 10 stamps to Saskia on 2025-09-06."
+  },
+  {
+    "anchor": null,
+    "case": "known_alias",
+    "cluster": "qc01",
+    "facts": [
+      {
+        "actor": "Freya",
+        "count": 11,
+        "day": "2024-04-06",
+        "item": "tickets",
+        "negative": false,
+        "recipient": "Ximena",
+        "verb": "lend"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc01-known_alias",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Freya lent 11 tickets to Ximena on 2024-04-06."
+  },
+  {
+    "anchor": null,
+    "case": "novel_alias",
+    "cluster": "qc20",
+    "facts": [
+      {
+        "actor": "Uma",
+        "count": 11,
+        "day": "2026-03-10",
+        "item": "letters",
+        "negative": false,
+        "recipient": "Xavier",
+        "verb": "hand over"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc20-novel_alias",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Uma handed over 11 letters to Xavier on 2026-03-10."
+  },
+  {
+    "anchor": null,
+    "case": "background",
+    "cluster": "qc19",
+    "facts": [
+      {
+        "actor": "Dorian",
+        "count": 9,
+        "day": null,
+        "item": "stamps",
+        "negative": true,
+        "recipient": "Emilia",
+        "verb": "lend"
+      }
+    ],
+    "family": "time",
+    "id": "qc19-background",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "To Emilia, Dorian did not lend 9 stamps. The clerk issued the report. The lobby reopened on 2026-02-01."
+  },
+  {
+    "anchor": null,
+    "case": "inflection",
+    "cluster": "qc23",
+    "facts": [
+      {
+        "actor": "Ramona",
+        "count": 5,
+        "day": "2026-06-29",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Joelle",
+        "verb": "show"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc23-inflection",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Ramona had not shown 5 posters to Joelle on 2026-06-29."
+  },
+  {
+    "anchor": null,
+    "case": "rumor",
+    "cluster": "qc14",
+    "facts": [],
+    "family": "scope",
+    "id": "qc14-rumor",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Dominic sold 8 tickets to Amara on 2025-07-31."
+  },
+  {
+    "anchor": null,
+    "case": "inflection",
+    "cluster": "qc19",
+    "facts": [
+      {
+        "actor": "Dorian",
+        "count": 9,
+        "day": "2026-02-01",
+        "item": "stamps",
+        "negative": true,
+        "recipient": "Emilia",
+        "verb": "lend"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc19-inflection",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Dorian had not lent 9 stamps to Emilia on 2026-02-01."
+  },
+  {
+    "anchor": null,
+    "case": "event",
+    "cluster": "qc01",
+    "facts": [
+      {
+        "actor": "Milo",
+        "count": 11,
+        "day": "2024-04-06",
+        "item": "tickets",
+        "negative": false,
+        "recipient": "Kai",
+        "verb": "lend"
+      }
+    ],
+    "family": "time",
+    "id": "qc01-event",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "To Kai, Milo lent 11 tickets on 2024-04-06. The clerk issued the report. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "novel_alias",
+    "cluster": "qc21",
+    "facts": [
+      {
+        "actor": "Quentin",
+        "count": 2,
+        "day": "2026-04-16",
+        "item": "photos",
+        "negative": false,
+        "recipient": "Nolan",
+        "verb": "pass on"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc21-novel_alias",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Quentin passed on 2 photos to Nolan on 2026-04-16."
+  },
+  {
+    "anchor": null,
+    "case": "known_alias",
+    "cluster": "qc14",
+    "facts": [
+      {
+        "actor": "Ulric",
+        "count": 8,
+        "day": "2025-07-31",
+        "item": "tickets",
+        "negative": false,
+        "recipient": "Davina",
+        "verb": "sell"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc14-known_alias",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Ulric sold 8 tickets to Davina on 2025-07-31."
+  },
+  {
+    "anchor": null,
+    "case": "unanchored",
+    "cluster": "qc15",
+    "facts": [
+      {
+        "actor": "Bilal",
+        "count": 10,
+        "day": "unknown",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Lyle",
+        "verb": "give"
+      }
+    ],
+    "family": "clock",
+    "id": "qc15-unanchored",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Bilal gave 10 stamps to Lyle yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "copy",
+    "cluster": "qc03",
+    "facts": [],
+    "family": "scope",
+    "id": "qc03-copy",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Zane did not give 6 books to June on 2024-06-19. The bulletin repeated the rumor word for word."
+  },
+  {
+    "anchor": "2025-01-28",
+    "case": "anchored",
+    "cluster": "qc09",
+    "facts": [
+      {
+        "actor": "Alton",
+        "count": 3,
+        "day": "2025-01-27",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Beatrix",
+        "verb": "give"
+      }
+    ],
+    "family": "clock",
+    "id": "qc09-anchored",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Alton did not give 3 posters to Beatrix yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "midnight",
+    "cluster": "qc15",
+    "facts": [
+      {
+        "actor": "Bilal",
+        "count": 10,
+        "day": "2025-09-06",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Lyle",
+        "verb": "give"
+      },
+      {
+        "actor": "Bilal",
+        "count": 10,
+        "day": "2025-09-07",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Lyle",
+        "verb": "give"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc15-midnight",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "At 23:59 on 2025-09-06, Bilal gave 10 stamps to Lyle. At 00:00 on 2025-09-07, Bilal gave 10 stamps to Lyle."
+  },
+  {
+    "anchor": null,
+    "case": "background",
+    "cluster": "qc09",
+    "facts": [
+      {
+        "actor": "Alton",
+        "count": 3,
+        "day": null,
+        "item": "posters",
+        "negative": true,
+        "recipient": "Beatrix",
+        "verb": "give"
+      }
+    ],
+    "family": "time",
+    "id": "qc09-background",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "To Beatrix, Alton did not give 3 posters. The clerk issued the report. The lobby reopened on 2025-01-27."
+  },
+  {
+    "anchor": null,
+    "case": "event",
+    "cluster": "qc23",
+    "facts": [
+      {
+        "actor": "Ramona",
+        "count": 5,
+        "day": "2026-06-29",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Joelle",
+        "verb": "show"
+      }
+    ],
+    "family": "time",
+    "id": "qc23-event",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "To Joelle, Ramona did not show 5 posters on 2026-06-29. The clerk issued the report. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "nominal",
+    "cluster": "qc17",
+    "facts": [
+      {
+        "actor": "Imani",
+        "count": 2,
+        "day": "2025-11-19",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Tobias",
+        "verb": "deliver"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc17-nominal",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The delivery of 2 stamps from Imani to Tobias occurred on 2025-11-19."
+  },
+  {
+    "anchor": null,
+    "case": "novel",
+    "cluster": "qc07",
+    "facts": [
+      {
+        "actor": "Nora",
+        "count": 11,
+        "day": "2024-11-14",
+        "item": "stamps",
+        "negative": true,
+        "recipient": "David",
+        "verb": "ship"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc07-novel",
+    "people": "known",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Nora did not ship 11 stamps to David on 2024-11-14."
+  },
+  {
+    "anchor": null,
+    "case": "novel_alias",
+    "cluster": "qc19",
+    "facts": [
+      {
+        "actor": "Mireille",
+        "count": 9,
+        "day": "2026-02-01",
+        "item": "stamps",
+        "negative": true,
+        "recipient": "Oona",
+        "verb": "forward"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc19-novel_alias",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Mireille did not forward 9 stamps to Oona on 2026-02-01."
+  },
+  {
+    "anchor": null,
+    "case": "separate",
+    "cluster": "qc01",
+    "facts": [
+      {
+        "actor": "Milo",
+        "count": 11,
+        "day": "2024-04-06",
+        "item": "tickets",
+        "negative": false,
+        "recipient": "Kai",
+        "verb": "lend"
+      },
+      {
+        "actor": "Milo",
+        "count": 11,
+        "day": "2024-04-07",
+        "item": "tickets",
+        "negative": true,
+        "recipient": "Kai",
+        "verb": "lend"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc01-separate",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Milo lent 11 tickets to Kai on 2024-04-06. Milo did not lend 11 tickets to Kai on 2024-04-07."
+  },
+  {
+    "anchor": null,
+    "case": "inflection",
+    "cluster": "qc13",
+    "facts": [
+      {
+        "actor": "Elio",
+        "count": 9,
+        "day": "2025-06-24",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Ansel",
+        "verb": "lend"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc13-inflection",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Elio had not lent 9 posters to Ansel on 2025-06-24."
+  },
+  {
+    "anchor": null,
+    "case": "novel_alias",
+    "cluster": "qc01",
+    "facts": [
+      {
+        "actor": "Freya",
+        "count": 11,
+        "day": "2024-04-06",
+        "item": "tickets",
+        "negative": false,
+        "recipient": "Ximena",
+        "verb": "deliver"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc01-novel_alias",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Freya delivered 11 tickets to Ximena on 2024-04-06."
+  },
+  {
+    "anchor": null,
+    "case": "unanchored",
+    "cluster": "qc09",
+    "facts": [
+      {
+        "actor": "Alton",
+        "count": 3,
+        "day": "unknown",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Beatrix",
+        "verb": "give"
+      }
+    ],
+    "family": "clock",
+    "id": "qc09-unanchored",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Alton did not give 3 posters to Beatrix yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "unanchored",
+    "cluster": "qc02",
+    "facts": [
+      {
+        "actor": "Luca",
+        "count": 7,
+        "day": "unknown",
+        "item": "cards",
+        "negative": true,
+        "recipient": "Omar",
+        "verb": "sell"
+      }
+    ],
+    "family": "clock",
+    "id": "qc02-unanchored",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Luca did not sell 7 cards to Omar yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "report",
+    "cluster": "qc04",
+    "facts": [
+      {
+        "actor": "Tess",
+        "count": 4,
+        "day": null,
+        "item": "posters",
+        "negative": false,
+        "recipient": "Hugo",
+        "verb": "mail"
+      }
+    ],
+    "family": "time",
+    "id": "qc04-report",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Tess mailed 4 posters to Hugo. The clerk issued the report on 2024-07-26. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "nominal",
+    "cluster": "qc16",
+    "facts": [
+      {
+        "actor": "Carmen",
+        "count": 9,
+        "day": "2025-10-13",
+        "item": "coins",
+        "negative": false,
+        "recipient": "Kalila",
+        "verb": "donate"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc16-nominal",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The donation of 9 coins from Carmen to Kalila occurred on 2025-10-13."
+  },
+  {
+    "anchor": null,
+    "case": "manner",
+    "cluster": "qc12",
+    "facts": [],
+    "family": "scope",
+    "id": "qc12-manner",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Yasmin did not directly send 6 posters to Greta on 2025-05-18."
+  },
+  {
+    "anchor": null,
+    "case": "midnight",
+    "cluster": "qc19",
+    "facts": [
+      {
+        "actor": "Dorian",
+        "count": 9,
+        "day": "2026-02-01",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Emilia",
+        "verb": "lend"
+      },
+      {
+        "actor": "Dorian",
+        "count": 9,
+        "day": "2026-02-02",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Emilia",
+        "verb": "lend"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc19-midnight",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "At 23:59 on 2026-02-01, Dorian lent 9 stamps to Emilia. At 00:00 on 2026-02-02, Dorian lent 9 stamps to Emilia."
+  },
+  {
+    "anchor": null,
+    "case": "event",
+    "cluster": "qc07",
+    "facts": [
+      {
+        "actor": "Nora",
+        "count": 11,
+        "day": "2024-11-14",
+        "item": "stamps",
+        "negative": true,
+        "recipient": "David",
+        "verb": "lend"
+      }
+    ],
+    "family": "time",
+    "id": "qc07-event",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "To David, Nora did not lend 11 stamps on 2024-11-14. The clerk issued the report. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "report",
+    "cluster": "qc03",
+    "facts": [
+      {
+        "actor": "Zane",
+        "count": 6,
+        "day": null,
+        "item": "books",
+        "negative": true,
+        "recipient": "June",
+        "verb": "give"
+      }
+    ],
+    "family": "time",
+    "id": "qc03-report",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "To June, Zane did not give 6 books. The clerk issued the report on 2024-06-19. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "question",
+    "cluster": "qc22",
+    "facts": [],
+    "family": "scope",
+    "id": "qc22-question",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Did Odessa mail 8 maps to Yuri on 2026-05-23?"
+  },
+  {
+    "anchor": null,
+    "case": "midnight",
+    "cluster": "qc06",
+    "facts": [
+      {
+        "actor": "Iris",
+        "count": 11,
+        "day": "2024-10-08",
+        "item": "tickets",
+        "negative": false,
+        "recipient": "Esme",
+        "verb": "send"
+      },
+      {
+        "actor": "Iris",
+        "count": 11,
+        "day": "2024-10-09",
+        "item": "tickets",
+        "negative": false,
+        "recipient": "Esme",
+        "verb": "send"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc06-midnight",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "At 23:59 on 2024-10-08, Iris sent 11 tickets to Esme. At 00:00 on 2024-10-09, Iris sent 11 tickets to Esme."
+  },
+  {
+    "anchor": null,
+    "case": "midnight",
+    "cluster": "qc05",
+    "facts": [
+      {
+        "actor": "Priya",
+        "count": 4,
+        "day": "2024-09-01",
+        "item": "maps",
+        "negative": false,
+        "recipient": "Cleo",
+        "verb": "show"
+      },
+      {
+        "actor": "Priya",
+        "count": 4,
+        "day": "2024-09-02",
+        "item": "maps",
+        "negative": false,
+        "recipient": "Cleo",
+        "verb": "show"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc05-midnight",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "At 23:59 on 2024-09-01, Priya showed 4 maps to Cleo. At 00:00 on 2024-09-02, Priya showed 4 maps to Cleo."
+  },
+  {
+    "anchor": null,
+    "case": "event",
+    "cluster": "qc16",
+    "facts": [
+      {
+        "actor": "Carmen",
+        "count": 9,
+        "day": "2025-10-13",
+        "item": "coins",
+        "negative": false,
+        "recipient": "Kalila",
+        "verb": "mail"
+      }
+    ],
+    "family": "time",
+    "id": "qc16-event",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Carmen mailed 9 coins to Kalila on 2025-10-13. The clerk issued the report. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "rumor",
+    "cluster": "qc23",
+    "facts": [],
+    "family": "scope",
+    "id": "qc23-rumor",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Ramona did not show 5 posters to Joelle on 2026-06-29."
+  },
+  {
+    "anchor": null,
+    "case": "background",
+    "cluster": "qc15",
+    "facts": [
+      {
+        "actor": "Bilal",
+        "count": 10,
+        "day": null,
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Lyle",
+        "verb": "give"
+      }
+    ],
+    "family": "time",
+    "id": "qc15-background",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "To Lyle, Bilal gave 10 stamps. The clerk issued the report. The lobby reopened on 2025-09-06."
+  },
+  {
+    "anchor": null,
+    "case": "unanchored",
+    "cluster": "qc06",
+    "facts": [
+      {
+        "actor": "Iris",
+        "count": 11,
+        "day": "unknown",
+        "item": "tickets",
+        "negative": true,
+        "recipient": "Esme",
+        "verb": "send"
+      }
+    ],
+    "family": "clock",
+    "id": "qc06-unanchored",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Iris did not send 11 tickets to Esme yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "manner",
+    "cluster": "qc04",
+    "facts": [],
+    "family": "scope",
+    "id": "qc04-manner",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Tess did not directly mail 4 posters to Hugo on 2024-07-26."
+  },
+  {
+    "anchor": null,
+    "case": "event",
+    "cluster": "qc05",
+    "facts": [
+      {
+        "actor": "Priya",
+        "count": 4,
+        "day": "2024-09-01",
+        "item": "maps",
+        "negative": false,
+        "recipient": "Cleo",
+        "verb": "show"
+      }
+    ],
+    "family": "time",
+    "id": "qc05-event",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "To Cleo, Priya showed 4 maps on 2024-09-01. The clerk issued the report. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "known_alias",
+    "cluster": "qc04",
+    "facts": [
+      {
+        "actor": "Vance",
+        "count": 4,
+        "day": "2024-07-26",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Xenia",
+        "verb": "mail"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc04-known_alias",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Vance mailed 4 posters to Xenia on 2024-07-26."
+  },
+  {
+    "anchor": null,
+    "case": "unanchored",
+    "cluster": "qc18",
+    "facts": [
+      {
+        "actor": "Silas",
+        "count": 6,
+        "day": "unknown",
+        "item": "maps",
+        "negative": true,
+        "recipient": "Hamish",
+        "verb": "send"
+      }
+    ],
+    "family": "clock",
+    "id": "qc18-unanchored",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Silas did not send 6 maps to Hamish yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "event",
+    "cluster": "qc08",
+    "facts": [
+      {
+        "actor": "Cormac",
+        "count": 5,
+        "day": "2024-12-21",
+        "item": "coins",
+        "negative": true,
+        "recipient": "Soren",
+        "verb": "sell"
+      }
+    ],
+    "family": "time",
+    "id": "qc08-event",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Cormac did not sell 5 coins to Soren on 2024-12-21. The clerk issued the report. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "known_alias",
+    "cluster": "qc21",
+    "facts": [
+      {
+        "actor": "Quentin",
+        "count": 2,
+        "day": "2026-04-16",
+        "item": "photos",
+        "negative": false,
+        "recipient": "Nolan",
+        "verb": "give"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc21-known_alias",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Quentin gave 2 photos to Nolan on 2026-04-16."
+  },
+  {
+    "anchor": null,
+    "case": "novel_alias",
+    "cluster": "qc22",
+    "facts": [
+      {
+        "actor": "Leander",
+        "count": 8,
+        "day": "2026-05-23",
+        "item": "maps",
+        "negative": true,
+        "recipient": "Edric",
+        "verb": "transfer"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc22-novel_alias",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Leander did not transfer 8 maps to Edric on 2026-05-23."
+  },
+  {
+    "anchor": null,
+    "case": "event",
+    "cluster": "qc11",
+    "facts": [
+      {
+        "actor": "Benoit",
+        "count": 6,
+        "day": "2025-04-11",
+        "item": "coins",
+        "negative": false,
+        "recipient": "Zinnia",
+        "verb": "show"
+      }
+    ],
+    "family": "time",
+    "id": "qc11-event",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "To Zinnia, Benoit showed 6 coins on 2025-04-11. The clerk issued the report. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "event",
+    "cluster": "qc19",
+    "facts": [
+      {
+        "actor": "Dorian",
+        "count": 9,
+        "day": "2026-02-01",
+        "item": "stamps",
+        "negative": true,
+        "recipient": "Emilia",
+        "verb": "lend"
+      }
+    ],
+    "family": "time",
+    "id": "qc19-event",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "To Emilia, Dorian did not lend 9 stamps on 2026-02-01. The clerk issued the report. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "inflection",
+    "cluster": "qc20",
+    "facts": [
+      {
+        "actor": "Bram",
+        "count": 11,
+        "day": "2026-03-10",
+        "item": "letters",
+        "negative": false,
+        "recipient": "Vaughn",
+        "verb": "sell"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc20-inflection",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Bram had sold 11 letters to Vaughn on 2026-03-10."
+  },
+  {
+    "anchor": null,
+    "case": "competition",
+    "cluster": "qc11",
+    "facts": [
+      {
+        "actor": "Benoit",
+        "count": 6,
+        "day": "2025-04-11",
+        "item": "coins",
+        "negative": false,
+        "recipient": "Zinnia",
+        "verb": "show"
+      },
+      {
+        "actor": "Zinnia",
+        "count": 6,
+        "day": "2025-04-12",
+        "item": "coins",
+        "negative": true,
+        "recipient": "Benoit",
+        "verb": "send"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc11-competition",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Benoit showed 6 coins to Zinnia on 2025-04-11. Zinnia did not send 6 coins to Benoit on 2025-04-12."
+  },
+  {
+    "anchor": null,
+    "case": "novel_alias",
+    "cluster": "qc06",
+    "facts": [
+      {
+        "actor": "Ursula",
+        "count": 11,
+        "day": "2024-10-08",
+        "item": "tickets",
+        "negative": true,
+        "recipient": "Whitney",
+        "verb": "transfer"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc06-novel_alias",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Ursula did not transfer 11 tickets to Whitney on 2024-10-08."
+  },
+  {
+    "anchor": null,
+    "case": "known",
+    "cluster": "qc06",
+    "facts": [
+      {
+        "actor": "Iris",
+        "count": 11,
+        "day": "2024-10-08",
+        "item": "tickets",
+        "negative": true,
+        "recipient": "Esme",
+        "verb": "send"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc06-known",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Iris did not send 11 tickets to Esme on 2024-10-08."
+  },
+  {
+    "anchor": null,
+    "case": "background",
+    "cluster": "qc22",
+    "facts": [
+      {
+        "actor": "Odessa",
+        "count": 8,
+        "day": null,
+        "item": "maps",
+        "negative": true,
+        "recipient": "Yuri",
+        "verb": "mail"
+      }
+    ],
+    "family": "time",
+    "id": "qc22-background",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Odessa did not mail 8 maps to Yuri. The clerk issued the report. The lobby reopened on 2026-05-23."
+  },
+  {
+    "anchor": "2024-10-09",
+    "case": "anchored",
+    "cluster": "qc06",
+    "facts": [
+      {
+        "actor": "Iris",
+        "count": 11,
+        "day": "2024-10-08",
+        "item": "tickets",
+        "negative": true,
+        "recipient": "Esme",
+        "verb": "send"
+      }
+    ],
+    "family": "clock",
+    "id": "qc06-anchored",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Iris did not send 11 tickets to Esme yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "manner",
+    "cluster": "qc00",
+    "facts": [],
+    "family": "scope",
+    "id": "qc00-manner",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Ravi did not directly send 8 posters to Aria on 2024-02-29."
+  },
+  {
+    "anchor": null,
+    "case": "rumor",
+    "cluster": "qc10",
+    "facts": [],
+    "family": "scope",
+    "id": "qc10-rumor",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Vida mailed 3 stamps to Orson on 2025-03-05."
+  },
+  {
+    "anchor": null,
+    "case": "nominal",
+    "cluster": "qc00",
+    "facts": [
+      {
+        "actor": "Ravi",
+        "count": 8,
+        "day": "2024-02-29",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Aria",
+        "verb": "donate"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc00-nominal",
+    "people": "known",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The donation of 8 posters from Ravi to Aria occurred on 2024-02-29."
+  },
+  {
+    "anchor": null,
+    "case": "inflection",
+    "cluster": "qc03",
+    "facts": [
+      {
+        "actor": "Zane",
+        "count": 6,
+        "day": "2024-06-19",
+        "item": "books",
+        "negative": true,
+        "recipient": "June",
+        "verb": "give"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc03-inflection",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Zane had not given 6 books to June on 2024-06-19."
+  },
+  {
+    "anchor": null,
+    "case": "denied_report",
+    "cluster": "qc05",
+    "facts": [],
+    "family": "scope",
+    "id": "qc05-denied_report",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "The clerk denied reporting that Priya showed 4 maps to Cleo on 2024-09-01."
+  },
+  {
+    "anchor": null,
+    "case": "nominal",
+    "cluster": "qc02",
+    "facts": [
+      {
+        "actor": "Luca",
+        "count": 7,
+        "day": "2024-05-13",
+        "item": "cards",
+        "negative": true,
+        "recipient": "Omar",
+        "verb": "dispatch"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc02-nominal",
+    "people": "known",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The dispatch of 7 cards from Luca to Omar did not occur on 2024-05-13."
+  },
+  {
+    "anchor": null,
+    "case": "event",
+    "cluster": "qc04",
+    "facts": [
+      {
+        "actor": "Tess",
+        "count": 4,
+        "day": "2024-07-26",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Hugo",
+        "verb": "mail"
+      }
+    ],
+    "family": "time",
+    "id": "qc04-event",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Tess mailed 4 posters to Hugo on 2024-07-26. The clerk issued the report. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "nominal",
+    "cluster": "qc11",
+    "facts": [
+      {
+        "actor": "Benoit",
+        "count": 6,
+        "day": "2025-04-11",
+        "item": "coins",
+        "negative": false,
+        "recipient": "Zinnia",
+        "verb": "forward"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc11-nominal",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The forwarding of 6 coins from Benoit to Zinnia occurred on 2025-04-11."
+  },
+  {
+    "anchor": null,
+    "case": "rumor",
+    "cluster": "qc08",
+    "facts": [],
+    "family": "scope",
+    "id": "qc08-rumor",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Cormac did not sell 5 coins to Soren on 2024-12-21."
+  },
+  {
+    "anchor": null,
+    "case": "report",
+    "cluster": "qc21",
+    "facts": [
+      {
+        "actor": "Keiko",
+        "count": 2,
+        "day": null,
+        "item": "photos",
+        "negative": false,
+        "recipient": "Reva",
+        "verb": "give"
+      }
+    ],
+    "family": "time",
+    "id": "qc21-report",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "To Reva, Keiko gave 2 photos. The clerk issued the report on 2026-04-16. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "midnight",
+    "cluster": "qc08",
+    "facts": [
+      {
+        "actor": "Cormac",
+        "count": 5,
+        "day": "2024-12-21",
+        "item": "coins",
+        "negative": false,
+        "recipient": "Soren",
+        "verb": "sell"
+      },
+      {
+        "actor": "Cormac",
+        "count": 5,
+        "day": "2024-12-22",
+        "item": "coins",
+        "negative": false,
+        "recipient": "Soren",
+        "verb": "sell"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc08-midnight",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "At 23:59 on 2024-12-21, Cormac sold 5 coins to Soren. At 00:00 on 2024-12-22, Cormac sold 5 coins to Soren."
+  },
+  {
+    "anchor": "2025-10-14",
+    "case": "anchored",
+    "cluster": "qc16",
+    "facts": [
+      {
+        "actor": "Carmen",
+        "count": 9,
+        "day": "2025-10-13",
+        "item": "coins",
+        "negative": false,
+        "recipient": "Kalila",
+        "verb": "mail"
+      }
+    ],
+    "family": "clock",
+    "id": "qc16-anchored",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Carmen mailed 9 coins to Kalila yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "separate",
+    "cluster": "qc13",
+    "facts": [
+      {
+        "actor": "Elio",
+        "count": 9,
+        "day": "2025-06-24",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Ansel",
+        "verb": "lend"
+      },
+      {
+        "actor": "Elio",
+        "count": 9,
+        "day": "2025-06-25",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Ansel",
+        "verb": "lend"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc13-separate",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Elio lent 9 posters to Ansel on 2025-06-24. Elio did not lend 9 posters to Ansel on 2025-06-25."
+  },
+  {
+    "anchor": "2026-05-24",
+    "case": "anchored",
+    "cluster": "qc22",
+    "facts": [
+      {
+        "actor": "Odessa",
+        "count": 8,
+        "day": "2026-05-23",
+        "item": "maps",
+        "negative": true,
+        "recipient": "Yuri",
+        "verb": "mail"
+      }
+    ],
+    "family": "clock",
+    "id": "qc22-anchored",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Odessa did not mail 8 maps to Yuri yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "midnight",
+    "cluster": "qc22",
+    "facts": [
+      {
+        "actor": "Odessa",
+        "count": 8,
+        "day": "2026-05-23",
+        "item": "maps",
+        "negative": false,
+        "recipient": "Yuri",
+        "verb": "mail"
+      },
+      {
+        "actor": "Odessa",
+        "count": 8,
+        "day": "2026-05-24",
+        "item": "maps",
+        "negative": false,
+        "recipient": "Yuri",
+        "verb": "mail"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc22-midnight",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "At 23:59 on 2026-05-23, Odessa mailed 8 maps to Yuri. At 00:00 on 2026-05-24, Odessa mailed 8 maps to Yuri."
+  },
+  {
+    "anchor": null,
+    "case": "plan",
+    "cluster": "qc03",
+    "facts": [],
+    "family": "scope",
+    "id": "qc03-plan",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Zane hoped to give 6 books to June on 2024-06-19."
+  },
+  {
+    "anchor": null,
+    "case": "known",
+    "cluster": "qc15",
+    "facts": [
+      {
+        "actor": "Bilal",
+        "count": 10,
+        "day": "2025-09-06",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Lyle",
+        "verb": "give"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc15-known",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Bilal gave 10 stamps to Lyle on 2025-09-06."
+  },
+  {
+    "anchor": null,
+    "case": "unanchored",
+    "cluster": "qc14",
+    "facts": [
+      {
+        "actor": "Dominic",
+        "count": 8,
+        "day": "unknown",
+        "item": "tickets",
+        "negative": false,
+        "recipient": "Amara",
+        "verb": "sell"
+      }
+    ],
+    "family": "clock",
+    "id": "qc14-unanchored",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Dominic sold 8 tickets to Amara yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "denied_report",
+    "cluster": "qc13",
+    "facts": [],
+    "family": "scope",
+    "id": "qc13-denied_report",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "The clerk denied reporting that Elio lent 9 posters to Ansel on 2025-06-24."
+  },
+  {
+    "anchor": null,
+    "case": "report",
+    "cluster": "qc07",
+    "facts": [
+      {
+        "actor": "Nora",
+        "count": 11,
+        "day": null,
+        "item": "stamps",
+        "negative": true,
+        "recipient": "David",
+        "verb": "lend"
+      }
+    ],
+    "family": "time",
+    "id": "qc07-report",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "To David, Nora did not lend 11 stamps. The clerk issued the report on 2024-11-14. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "rumor",
+    "cluster": "qc11",
+    "facts": [],
+    "family": "scope",
+    "id": "qc11-rumor",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Benoit showed 6 coins to Zinnia on 2025-04-11."
+  },
+  {
+    "anchor": null,
+    "case": "novel",
+    "cluster": "qc11",
+    "facts": [
+      {
+        "actor": "Benoit",
+        "count": 6,
+        "day": "2025-04-11",
+        "item": "coins",
+        "negative": false,
+        "recipient": "Zinnia",
+        "verb": "forward"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc11-novel",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Benoit forwarded 6 coins to Zinnia on 2025-04-11."
+  },
+  {
+    "anchor": null,
+    "case": "denied_report",
+    "cluster": "qc01",
+    "facts": [],
+    "family": "scope",
+    "id": "qc01-denied_report",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "The clerk denied reporting that Milo lent 11 tickets to Kai on 2024-04-06."
+  },
+  {
+    "anchor": null,
+    "case": "midnight",
+    "cluster": "qc01",
+    "facts": [
+      {
+        "actor": "Milo",
+        "count": 11,
+        "day": "2024-04-06",
+        "item": "tickets",
+        "negative": false,
+        "recipient": "Kai",
+        "verb": "lend"
+      },
+      {
+        "actor": "Milo",
+        "count": 11,
+        "day": "2024-04-07",
+        "item": "tickets",
+        "negative": false,
+        "recipient": "Kai",
+        "verb": "lend"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc01-midnight",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "At 23:59 on 2024-04-06, Milo lent 11 tickets to Kai. At 00:00 on 2024-04-07, Milo lent 11 tickets to Kai."
+  },
+  {
+    "anchor": null,
+    "case": "unanchored",
+    "cluster": "qc19",
+    "facts": [
+      {
+        "actor": "Dorian",
+        "count": 9,
+        "day": "unknown",
+        "item": "stamps",
+        "negative": true,
+        "recipient": "Emilia",
+        "verb": "lend"
+      }
+    ],
+    "family": "clock",
+    "id": "qc19-unanchored",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Dorian did not lend 9 stamps to Emilia yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "report",
+    "cluster": "qc00",
+    "facts": [
+      {
+        "actor": "Ravi",
+        "count": 8,
+        "day": null,
+        "item": "posters",
+        "negative": false,
+        "recipient": "Aria",
+        "verb": "send"
+      }
+    ],
+    "family": "time",
+    "id": "qc00-report",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Ravi sent 8 posters to Aria. The clerk issued the report on 2024-02-29. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "copy",
+    "cluster": "qc09",
+    "facts": [],
+    "family": "scope",
+    "id": "qc09-copy",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Alton did not give 3 posters to Beatrix on 2025-01-27. The bulletin repeated the rumor word for word."
+  },
+  {
+    "anchor": null,
+    "case": "event",
+    "cluster": "qc13",
+    "facts": [
+      {
+        "actor": "Elio",
+        "count": 9,
+        "day": "2025-06-24",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Ansel",
+        "verb": "lend"
+      }
+    ],
+    "family": "time",
+    "id": "qc13-event",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "To Ansel, Elio did not lend 9 posters on 2025-06-24. The clerk issued the report. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "confirmed",
+    "cluster": "qc08",
+    "facts": [
+      {
+        "actor": "Cormac",
+        "count": 5,
+        "day": "2024-12-21",
+        "item": "coins",
+        "negative": true,
+        "recipient": "Soren",
+        "verb": "sell"
+      }
+    ],
+    "family": "scope",
+    "id": "qc08-confirmed",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Cormac did not sell 5 coins to Soren on 2024-12-21. An independent audit confirmed that Cormac did not sell 5 coins to Soren on 2024-12-21."
+  },
+  {
+    "anchor": null,
+    "case": "novel_alias",
+    "cluster": "qc05",
+    "facts": [
+      {
+        "actor": "Thalia",
+        "count": 4,
+        "day": "2024-09-01",
+        "item": "maps",
+        "negative": false,
+        "recipient": "Zubin",
+        "verb": "pass on"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc05-novel_alias",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Thalia passed on 4 maps to Zubin on 2024-09-01."
+  },
+  {
+    "anchor": null,
+    "case": "event",
+    "cluster": "qc03",
+    "facts": [
+      {
+        "actor": "Zane",
+        "count": 6,
+        "day": "2024-06-19",
+        "item": "books",
+        "negative": true,
+        "recipient": "June",
+        "verb": "give"
+      }
+    ],
+    "family": "time",
+    "id": "qc03-event",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "To June, Zane did not give 6 books on 2024-06-19. The clerk issued the report. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "novel",
+    "cluster": "qc10",
+    "facts": [
+      {
+        "actor": "Vida",
+        "count": 3,
+        "day": "2025-03-05",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Orson",
+        "verb": "dispatch"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc10-novel",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Vida dispatched 3 stamps to Orson on 2025-03-05."
+  },
+  {
+    "anchor": null,
+    "case": "background",
+    "cluster": "qc01",
+    "facts": [
+      {
+        "actor": "Milo",
+        "count": 11,
+        "day": null,
+        "item": "tickets",
+        "negative": false,
+        "recipient": "Kai",
+        "verb": "lend"
+      }
+    ],
+    "family": "time",
+    "id": "qc01-background",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "To Kai, Milo lent 11 tickets. The clerk issued the report. The lobby reopened on 2024-04-06."
+  },
+  {
+    "anchor": null,
+    "case": "rumor",
+    "cluster": "qc07",
+    "facts": [],
+    "family": "scope",
+    "id": "qc07-rumor",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Nora did not lend 11 stamps to David on 2024-11-14."
+  },
+  {
+    "anchor": "2025-11-20",
+    "case": "anchored",
+    "cluster": "qc17",
+    "facts": [
+      {
+        "actor": "Imani",
+        "count": 2,
+        "day": "2025-11-19",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Tobias",
+        "verb": "show"
+      }
+    ],
+    "family": "clock",
+    "id": "qc17-anchored",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Imani showed 2 stamps to Tobias yesterday."
+  },
+  {
+    "anchor": "2024-06-20",
+    "case": "anchored",
+    "cluster": "qc03",
+    "facts": [
+      {
+        "actor": "Zane",
+        "count": 6,
+        "day": "2024-06-19",
+        "item": "books",
+        "negative": true,
+        "recipient": "June",
+        "verb": "give"
+      }
+    ],
+    "family": "clock",
+    "id": "qc03-anchored",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Zane did not give 6 books to June yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "novel",
+    "cluster": "qc04",
+    "facts": [
+      {
+        "actor": "Tess",
+        "count": 4,
+        "day": "2024-07-26",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Hugo",
+        "verb": "hand over"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc04-novel",
+    "people": "known",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Tess handed over 4 posters to Hugo on 2024-07-26."
+  },
+  {
+    "anchor": null,
+    "case": "nominal",
+    "cluster": "qc09",
+    "facts": [
+      {
+        "actor": "Alton",
+        "count": 3,
+        "day": "2025-01-27",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Beatrix",
+        "verb": "deliver"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc09-nominal",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The delivery of 3 posters from Alton to Beatrix did not occur on 2025-01-27."
+  },
+  {
+    "anchor": null,
+    "case": "report",
+    "cluster": "qc14",
+    "facts": [
+      {
+        "actor": "Dominic",
+        "count": 8,
+        "day": null,
+        "item": "tickets",
+        "negative": false,
+        "recipient": "Amara",
+        "verb": "sell"
+      }
+    ],
+    "family": "time",
+    "id": "qc14-report",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Dominic sold 8 tickets to Amara. The clerk issued the report on 2025-07-31. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "event",
+    "cluster": "qc18",
+    "facts": [
+      {
+        "actor": "Silas",
+        "count": 6,
+        "day": "2025-12-26",
+        "item": "maps",
+        "negative": true,
+        "recipient": "Hamish",
+        "verb": "send"
+      }
+    ],
+    "family": "time",
+    "id": "qc18-event",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Silas did not send 6 maps to Hamish on 2025-12-26. The clerk issued the report. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "confirmed",
+    "cluster": "qc22",
+    "facts": [
+      {
+        "actor": "Odessa",
+        "count": 8,
+        "day": "2026-05-23",
+        "item": "maps",
+        "negative": true,
+        "recipient": "Yuri",
+        "verb": "mail"
+      }
+    ],
+    "family": "scope",
+    "id": "qc22-confirmed",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Odessa did not mail 8 maps to Yuri on 2026-05-23. An independent audit confirmed that Odessa did not mail 8 maps to Yuri on 2026-05-23."
+  },
+  {
+    "anchor": null,
+    "case": "known",
+    "cluster": "qc02",
+    "facts": [
+      {
+        "actor": "Luca",
+        "count": 7,
+        "day": "2024-05-13",
+        "item": "cards",
+        "negative": true,
+        "recipient": "Omar",
+        "verb": "sell"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc02-known",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Luca did not sell 7 cards to Omar on 2024-05-13."
+  },
+  {
+    "anchor": null,
+    "case": "report",
+    "cluster": "qc10",
+    "facts": [
+      {
+        "actor": "Vida",
+        "count": 3,
+        "day": null,
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Orson",
+        "verb": "mail"
+      }
+    ],
+    "family": "time",
+    "id": "qc10-report",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Vida mailed 3 stamps to Orson. The clerk issued the report on 2025-03-05. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "rumor",
+    "cluster": "qc01",
+    "facts": [],
+    "family": "scope",
+    "id": "qc01-rumor",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Milo lent 11 tickets to Kai on 2024-04-06."
+  },
+  {
+    "anchor": null,
+    "case": "event",
+    "cluster": "qc10",
+    "facts": [
+      {
+        "actor": "Vida",
+        "count": 3,
+        "day": "2025-03-05",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Orson",
+        "verb": "mail"
+      }
+    ],
+    "family": "time",
+    "id": "qc10-event",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Vida mailed 3 stamps to Orson on 2025-03-05. The clerk issued the report. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "confirmed",
+    "cluster": "qc04",
+    "facts": [
+      {
+        "actor": "Tess",
+        "count": 4,
+        "day": "2024-07-26",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Hugo",
+        "verb": "mail"
+      }
+    ],
+    "family": "scope",
+    "id": "qc04-confirmed",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Tess mailed 4 posters to Hugo on 2024-07-26. An independent audit confirmed that Tess mailed 4 posters to Hugo on 2024-07-26."
+  },
+  {
+    "anchor": null,
+    "case": "copy",
+    "cluster": "qc15",
+    "facts": [],
+    "family": "scope",
+    "id": "qc15-copy",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Bilal gave 10 stamps to Lyle on 2025-09-06. The bulletin repeated the rumor word for word."
+  },
+  {
+    "anchor": null,
+    "case": "novel",
+    "cluster": "qc15",
+    "facts": [
+      {
+        "actor": "Bilal",
+        "count": 10,
+        "day": "2025-09-06",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Lyle",
+        "verb": "ship"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc15-novel",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Bilal shipped 10 stamps to Lyle on 2025-09-06."
+  },
+  {
+    "anchor": null,
+    "case": "novel_alias",
+    "cluster": "qc23",
+    "facts": [
+      {
+        "actor": "Gita",
+        "count": 5,
+        "day": "2026-06-29",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Willa",
+        "verb": "ship"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc23-novel_alias",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Gita did not ship 5 posters to Willa on 2026-06-29."
+  },
+  {
+    "anchor": null,
+    "case": "unanchored",
+    "cluster": "qc10",
+    "facts": [
+      {
+        "actor": "Vida",
+        "count": 3,
+        "day": "unknown",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Orson",
+        "verb": "mail"
+      }
+    ],
+    "family": "clock",
+    "id": "qc10-unanchored",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Vida mailed 3 stamps to Orson yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "event",
+    "cluster": "qc12",
+    "facts": [
+      {
+        "actor": "Yasmin",
+        "count": 6,
+        "day": "2025-05-18",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Greta",
+        "verb": "send"
+      }
+    ],
+    "family": "time",
+    "id": "qc12-event",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Yasmin did not send 6 posters to Greta on 2025-05-18. The clerk issued the report. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "novel_alias",
+    "cluster": "qc02",
+    "facts": [
+      {
+        "actor": "Pavel",
+        "count": 7,
+        "day": "2024-05-13",
+        "item": "cards",
+        "negative": true,
+        "recipient": "Zephyr",
+        "verb": "dispatch"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc02-novel_alias",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Pavel did not dispatch 7 cards to Zephyr on 2024-05-13."
+  },
+  {
+    "anchor": null,
+    "case": "known",
+    "cluster": "qc12",
+    "facts": [
+      {
+        "actor": "Yasmin",
+        "count": 6,
+        "day": "2025-05-18",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Greta",
+        "verb": "send"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc12-known",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Yasmin did not send 6 posters to Greta on 2025-05-18."
+  },
+  {
+    "anchor": null,
+    "case": "novel",
+    "cluster": "qc08",
+    "facts": [
+      {
+        "actor": "Cormac",
+        "count": 5,
+        "day": "2024-12-21",
+        "item": "coins",
+        "negative": true,
+        "recipient": "Soren",
+        "verb": "donate"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc08-novel",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Cormac did not donate 5 coins to Soren on 2024-12-21."
+  },
+  {
+    "anchor": null,
+    "case": "midnight",
+    "cluster": "qc00",
+    "facts": [
+      {
+        "actor": "Ravi",
+        "count": 8,
+        "day": "2024-02-29",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Aria",
+        "verb": "send"
+      },
+      {
+        "actor": "Ravi",
+        "count": 8,
+        "day": "2024-03-01",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Aria",
+        "verb": "send"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc00-midnight",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "At 23:59 on 2024-02-29, Ravi sent 8 posters to Aria. At 00:00 on 2024-03-01, Ravi sent 8 posters to Aria."
+  },
+  {
+    "anchor": null,
+    "case": "known",
+    "cluster": "qc14",
+    "facts": [
+      {
+        "actor": "Dominic",
+        "count": 8,
+        "day": "2025-07-31",
+        "item": "tickets",
+        "negative": false,
+        "recipient": "Amara",
+        "verb": "sell"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc14-known",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Dominic sold 8 tickets to Amara on 2025-07-31."
+  },
+  {
+    "anchor": null,
+    "case": "novel",
+    "cluster": "qc22",
+    "facts": [
+      {
+        "actor": "Odessa",
+        "count": 8,
+        "day": "2026-05-23",
+        "item": "maps",
+        "negative": true,
+        "recipient": "Yuri",
+        "verb": "transfer"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc22-novel",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Odessa did not transfer 8 maps to Yuri on 2026-05-23."
+  },
+  {
+    "anchor": null,
+    "case": "known",
+    "cluster": "qc19",
+    "facts": [
+      {
+        "actor": "Dorian",
+        "count": 9,
+        "day": "2026-02-01",
+        "item": "stamps",
+        "negative": true,
+        "recipient": "Emilia",
+        "verb": "lend"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc19-known",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Dorian did not lend 9 stamps to Emilia on 2026-02-01."
+  },
+  {
+    "anchor": null,
+    "case": "separate",
+    "cluster": "qc10",
+    "facts": [
+      {
+        "actor": "Vida",
+        "count": 3,
+        "day": "2025-03-05",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Orson",
+        "verb": "mail"
+      },
+      {
+        "actor": "Vida",
+        "count": 3,
+        "day": "2025-03-06",
+        "item": "stamps",
+        "negative": true,
+        "recipient": "Orson",
+        "verb": "mail"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc10-separate",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Vida mailed 3 stamps to Orson on 2025-03-05. Vida did not mail 3 stamps to Orson on 2025-03-06."
+  },
+  {
+    "anchor": null,
+    "case": "novel_alias",
+    "cluster": "qc14",
+    "facts": [
+      {
+        "actor": "Ulric",
+        "count": 8,
+        "day": "2025-07-31",
+        "item": "tickets",
+        "negative": false,
+        "recipient": "Davina",
+        "verb": "transfer"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc14-novel_alias",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Ulric transferred 8 tickets to Davina on 2025-07-31."
+  },
+  {
+    "anchor": null,
+    "case": "nominal",
+    "cluster": "qc10",
+    "facts": [
+      {
+        "actor": "Vida",
+        "count": 3,
+        "day": "2025-03-05",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Orson",
+        "verb": "dispatch"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc10-nominal",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The dispatch of 3 stamps from Vida to Orson occurred on 2025-03-05."
+  },
+  {
+    "anchor": null,
+    "case": "novel",
+    "cluster": "qc02",
+    "facts": [
+      {
+        "actor": "Luca",
+        "count": 7,
+        "day": "2024-05-13",
+        "item": "cards",
+        "negative": true,
+        "recipient": "Omar",
+        "verb": "dispatch"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc02-novel",
+    "people": "known",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Luca did not dispatch 7 cards to Omar on 2024-05-13."
+  },
+  {
+    "anchor": null,
+    "case": "novel_alias",
+    "cluster": "qc00",
+    "facts": [
+      {
+        "actor": "Meera",
+        "count": 8,
+        "day": "2024-02-29",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Nia",
+        "verb": "donate"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc00-novel_alias",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Meera donated 8 posters to Nia on 2024-02-29."
+  },
+  {
+    "anchor": null,
+    "case": "midnight",
+    "cluster": "qc21",
+    "facts": [
+      {
+        "actor": "Keiko",
+        "count": 2,
+        "day": "2026-04-16",
+        "item": "photos",
+        "negative": false,
+        "recipient": "Reva",
+        "verb": "give"
+      },
+      {
+        "actor": "Keiko",
+        "count": 2,
+        "day": "2026-04-17",
+        "item": "photos",
+        "negative": false,
+        "recipient": "Reva",
+        "verb": "give"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc21-midnight",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "At 23:59 on 2026-04-16, Keiko gave 2 photos to Reva. At 00:00 on 2026-04-17, Keiko gave 2 photos to Reva."
+  },
+  {
+    "anchor": null,
+    "case": "confirmed",
+    "cluster": "qc02",
+    "facts": [
+      {
+        "actor": "Luca",
+        "count": 7,
+        "day": "2024-05-13",
+        "item": "cards",
+        "negative": true,
+        "recipient": "Omar",
+        "verb": "sell"
+      }
+    ],
+    "family": "scope",
+    "id": "qc02-confirmed",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Luca did not sell 7 cards to Omar on 2024-05-13. An independent audit confirmed that Luca did not sell 7 cards to Omar on 2024-05-13."
+  },
+  {
+    "anchor": null,
+    "case": "rumor",
+    "cluster": "qc21",
+    "facts": [],
+    "family": "scope",
+    "id": "qc21-rumor",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Keiko gave 2 photos to Reva on 2026-04-16."
+  },
+  {
+    "anchor": null,
+    "case": "inflection",
+    "cluster": "qc05",
+    "facts": [
+      {
+        "actor": "Priya",
+        "count": 4,
+        "day": "2024-09-01",
+        "item": "maps",
+        "negative": false,
+        "recipient": "Cleo",
+        "verb": "show"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc05-inflection",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Priya had shown 4 maps to Cleo on 2024-09-01."
+  },
+  {
+    "anchor": null,
+    "case": "competition",
+    "cluster": "qc17",
+    "facts": [
+      {
+        "actor": "Imani",
+        "count": 2,
+        "day": "2025-11-19",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Tobias",
+        "verb": "show"
+      },
+      {
+        "actor": "Tobias",
+        "count": 2,
+        "day": "2025-11-20",
+        "item": "stamps",
+        "negative": true,
+        "recipient": "Imani",
+        "verb": "send"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc17-competition",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Imani showed 2 stamps to Tobias on 2025-11-19. Tobias did not send 2 stamps to Imani on 2025-11-20."
+  },
+  {
+    "anchor": null,
+    "case": "inflection",
+    "cluster": "qc08",
+    "facts": [
+      {
+        "actor": "Cormac",
+        "count": 5,
+        "day": "2024-12-21",
+        "item": "coins",
+        "negative": true,
+        "recipient": "Soren",
+        "verb": "sell"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc08-inflection",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Cormac had not sold 5 coins to Soren on 2024-12-21."
+  },
+  {
+    "anchor": null,
+    "case": "known",
+    "cluster": "qc01",
+    "facts": [
+      {
+        "actor": "Milo",
+        "count": 11,
+        "day": "2024-04-06",
+        "item": "tickets",
+        "negative": false,
+        "recipient": "Kai",
+        "verb": "lend"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc01-known",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Milo lent 11 tickets to Kai on 2024-04-06."
+  },
+  {
+    "anchor": null,
+    "case": "copy",
+    "cluster": "qc17",
+    "facts": [],
+    "family": "scope",
+    "id": "qc17-copy",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Imani showed 2 stamps to Tobias on 2025-11-19. The bulletin repeated the rumor word for word."
+  },
+  {
+    "anchor": null,
+    "case": "competition",
+    "cluster": "qc08",
+    "facts": [
+      {
+        "actor": "Cormac",
+        "count": 5,
+        "day": "2024-12-21",
+        "item": "coins",
+        "negative": false,
+        "recipient": "Soren",
+        "verb": "sell"
+      },
+      {
+        "actor": "Soren",
+        "count": 5,
+        "day": "2024-12-22",
+        "item": "coins",
+        "negative": true,
+        "recipient": "Cormac",
+        "verb": "give"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc08-competition",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Cormac sold 5 coins to Soren on 2024-12-21. Soren did not give 5 coins to Cormac on 2024-12-22."
+  },
+  {
+    "anchor": null,
+    "case": "known_alias",
+    "cluster": "qc12",
+    "facts": [
+      {
+        "actor": "Corin",
+        "count": 6,
+        "day": "2025-05-18",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Harvey",
+        "verb": "send"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc12-known_alias",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Corin did not send 6 posters to Harvey on 2025-05-18."
+  },
+  {
+    "anchor": "2025-03-06",
+    "case": "anchored",
+    "cluster": "qc10",
+    "facts": [
+      {
+        "actor": "Vida",
+        "count": 3,
+        "day": "2025-03-05",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Orson",
+        "verb": "mail"
+      }
+    ],
+    "family": "clock",
+    "id": "qc10-anchored",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Vida mailed 3 stamps to Orson yesterday."
+  },
+  {
+    "anchor": "2024-03-01",
+    "case": "anchored",
+    "cluster": "qc00",
+    "facts": [
+      {
+        "actor": "Ravi",
+        "count": 8,
+        "day": "2024-02-29",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Aria",
+        "verb": "send"
+      }
+    ],
+    "family": "clock",
+    "id": "qc00-anchored",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Ravi sent 8 posters to Aria yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "background",
+    "cluster": "qc21",
+    "facts": [
+      {
+        "actor": "Keiko",
+        "count": 2,
+        "day": null,
+        "item": "photos",
+        "negative": false,
+        "recipient": "Reva",
+        "verb": "give"
+      }
+    ],
+    "family": "time",
+    "id": "qc21-background",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "To Reva, Keiko gave 2 photos. The clerk issued the report. The lobby reopened on 2026-04-16."
+  },
+  {
+    "anchor": null,
+    "case": "nominal",
+    "cluster": "qc21",
+    "facts": [
+      {
+        "actor": "Keiko",
+        "count": 2,
+        "day": "2026-04-16",
+        "item": "photos",
+        "negative": false,
+        "recipient": "Reva",
+        "verb": "pass on"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc21-nominal",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The passing on of 2 photos from Keiko to Reva occurred on 2026-04-16."
+  },
+  {
+    "anchor": null,
+    "case": "report",
+    "cluster": "qc13",
+    "facts": [
+      {
+        "actor": "Elio",
+        "count": 9,
+        "day": null,
+        "item": "posters",
+        "negative": true,
+        "recipient": "Ansel",
+        "verb": "lend"
+      }
+    ],
+    "family": "time",
+    "id": "qc13-report",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "To Ansel, Elio did not lend 9 posters. The clerk issued the report on 2025-06-24. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "report",
+    "cluster": "qc22",
+    "facts": [
+      {
+        "actor": "Odessa",
+        "count": 8,
+        "day": null,
+        "item": "maps",
+        "negative": true,
+        "recipient": "Yuri",
+        "verb": "mail"
+      }
+    ],
+    "family": "time",
+    "id": "qc22-report",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Odessa did not mail 8 maps to Yuri. The clerk issued the report on 2026-05-23. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "separate",
+    "cluster": "qc04",
+    "facts": [
+      {
+        "actor": "Tess",
+        "count": 4,
+        "day": "2024-07-26",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Hugo",
+        "verb": "mail"
+      },
+      {
+        "actor": "Tess",
+        "count": 4,
+        "day": "2024-07-27",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Hugo",
+        "verb": "mail"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc04-separate",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Tess mailed 4 posters to Hugo on 2024-07-26. Tess did not mail 4 posters to Hugo on 2024-07-27."
+  },
+  {
+    "anchor": null,
+    "case": "rumor",
+    "cluster": "qc20",
+    "facts": [],
+    "family": "scope",
+    "id": "qc20-rumor",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Bram sold 11 letters to Vaughn on 2026-03-10."
+  },
+  {
+    "anchor": null,
+    "case": "conflict",
+    "cluster": "qc18",
+    "facts": [],
+    "family": "repeated",
+    "id": "qc18-conflict",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Silas sent 6 maps to Hamish on 2025-12-26. Silas did not send 6 maps to Hamish on 2025-12-26."
+  },
+  {
+    "anchor": null,
+    "case": "inflection",
+    "cluster": "qc16",
+    "facts": [
+      {
+        "actor": "Carmen",
+        "count": 9,
+        "day": "2025-10-13",
+        "item": "coins",
+        "negative": false,
+        "recipient": "Kalila",
+        "verb": "mail"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc16-inflection",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Carmen had mailed 9 coins to Kalila on 2025-10-13."
+  },
+  {
+    "anchor": null,
+    "case": "inflection",
+    "cluster": "qc04",
+    "facts": [
+      {
+        "actor": "Tess",
+        "count": 4,
+        "day": "2024-07-26",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Hugo",
+        "verb": "mail"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc04-inflection",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Tess had mailed 4 posters to Hugo on 2024-07-26."
+  },
+  {
+    "anchor": null,
+    "case": "inflection",
+    "cluster": "qc21",
+    "facts": [
+      {
+        "actor": "Keiko",
+        "count": 2,
+        "day": "2026-04-16",
+        "item": "photos",
+        "negative": false,
+        "recipient": "Reva",
+        "verb": "give"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc21-inflection",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Keiko had given 2 photos to Reva on 2026-04-16."
+  },
+  {
+    "anchor": null,
+    "case": "separate",
+    "cluster": "qc22",
+    "facts": [
+      {
+        "actor": "Odessa",
+        "count": 8,
+        "day": "2026-05-23",
+        "item": "maps",
+        "negative": false,
+        "recipient": "Yuri",
+        "verb": "mail"
+      },
+      {
+        "actor": "Odessa",
+        "count": 8,
+        "day": "2026-05-24",
+        "item": "maps",
+        "negative": true,
+        "recipient": "Yuri",
+        "verb": "mail"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc22-separate",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Odessa mailed 8 maps to Yuri on 2026-05-23. Odessa did not mail 8 maps to Yuri on 2026-05-24."
+  },
+  {
+    "anchor": null,
+    "case": "midnight",
+    "cluster": "qc17",
+    "facts": [
+      {
+        "actor": "Imani",
+        "count": 2,
+        "day": "2025-11-19",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Tobias",
+        "verb": "show"
+      },
+      {
+        "actor": "Imani",
+        "count": 2,
+        "day": "2025-11-20",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Tobias",
+        "verb": "show"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc17-midnight",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "At 23:59 on 2025-11-19, Imani showed 2 stamps to Tobias. At 00:00 on 2025-11-20, Imani showed 2 stamps to Tobias."
+  },
+  {
+    "anchor": null,
+    "case": "midnight",
+    "cluster": "qc12",
+    "facts": [
+      {
+        "actor": "Yasmin",
+        "count": 6,
+        "day": "2025-05-18",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Greta",
+        "verb": "send"
+      },
+      {
+        "actor": "Yasmin",
+        "count": 6,
+        "day": "2025-05-19",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Greta",
+        "verb": "send"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc12-midnight",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "At 23:59 on 2025-05-18, Yasmin sent 6 posters to Greta. At 00:00 on 2025-05-19, Yasmin sent 6 posters to Greta."
+  },
+  {
+    "anchor": null,
+    "case": "midnight",
+    "cluster": "qc13",
+    "facts": [
+      {
+        "actor": "Elio",
+        "count": 9,
+        "day": "2025-06-24",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Ansel",
+        "verb": "lend"
+      },
+      {
+        "actor": "Elio",
+        "count": 9,
+        "day": "2025-06-25",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Ansel",
+        "verb": "lend"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc13-midnight",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "At 23:59 on 2025-06-24, Elio lent 9 posters to Ansel. At 00:00 on 2025-06-25, Elio lent 9 posters to Ansel."
+  },
+  {
+    "anchor": null,
+    "case": "known",
+    "cluster": "qc22",
+    "facts": [
+      {
+        "actor": "Odessa",
+        "count": 8,
+        "day": "2026-05-23",
+        "item": "maps",
+        "negative": true,
+        "recipient": "Yuri",
+        "verb": "mail"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc22-known",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Odessa did not mail 8 maps to Yuri on 2026-05-23."
+  },
+  {
+    "anchor": null,
+    "case": "nominal",
+    "cluster": "qc05",
+    "facts": [
+      {
+        "actor": "Priya",
+        "count": 4,
+        "day": "2024-09-01",
+        "item": "maps",
+        "negative": false,
+        "recipient": "Cleo",
+        "verb": "pass on"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc05-nominal",
+    "people": "known",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The passing on of 4 maps from Priya to Cleo occurred on 2024-09-01."
+  },
+  {
+    "anchor": null,
+    "case": "unanchored",
+    "cluster": "qc05",
+    "facts": [
+      {
+        "actor": "Priya",
+        "count": 4,
+        "day": "unknown",
+        "item": "maps",
+        "negative": false,
+        "recipient": "Cleo",
+        "verb": "show"
+      }
+    ],
+    "family": "clock",
+    "id": "qc05-unanchored",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Priya showed 4 maps to Cleo yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "novel",
+    "cluster": "qc06",
+    "facts": [
+      {
+        "actor": "Iris",
+        "count": 11,
+        "day": "2024-10-08",
+        "item": "tickets",
+        "negative": true,
+        "recipient": "Esme",
+        "verb": "transfer"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc06-novel",
+    "people": "known",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Iris did not transfer 11 tickets to Esme on 2024-10-08."
+  },
+  {
+    "anchor": null,
+    "case": "midnight",
+    "cluster": "qc20",
+    "facts": [
+      {
+        "actor": "Bram",
+        "count": 11,
+        "day": "2026-03-10",
+        "item": "letters",
+        "negative": false,
+        "recipient": "Vaughn",
+        "verb": "sell"
+      },
+      {
+        "actor": "Bram",
+        "count": 11,
+        "day": "2026-03-11",
+        "item": "letters",
+        "negative": false,
+        "recipient": "Vaughn",
+        "verb": "sell"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc20-midnight",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "At 23:59 on 2026-03-10, Bram sold 11 letters to Vaughn. At 00:00 on 2026-03-11, Bram sold 11 letters to Vaughn."
+  },
+  {
+    "anchor": null,
+    "case": "novel",
+    "cluster": "qc12",
+    "facts": [
+      {
+        "actor": "Yasmin",
+        "count": 6,
+        "day": "2025-05-18",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Greta",
+        "verb": "hand over"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc12-novel",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Yasmin did not hand over 6 posters to Greta on 2025-05-18."
+  },
+  {
+    "anchor": null,
+    "case": "known",
+    "cluster": "qc16",
+    "facts": [
+      {
+        "actor": "Carmen",
+        "count": 9,
+        "day": "2025-10-13",
+        "item": "coins",
+        "negative": false,
+        "recipient": "Kalila",
+        "verb": "mail"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc16-known",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Carmen mailed 9 coins to Kalila on 2025-10-13."
+  },
+  {
+    "anchor": null,
+    "case": "background",
+    "cluster": "qc11",
+    "facts": [
+      {
+        "actor": "Benoit",
+        "count": 6,
+        "day": null,
+        "item": "coins",
+        "negative": false,
+        "recipient": "Zinnia",
+        "verb": "show"
+      }
+    ],
+    "family": "time",
+    "id": "qc11-background",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "To Zinnia, Benoit showed 6 coins. The clerk issued the report. The lobby reopened on 2025-04-11."
+  },
+  {
+    "anchor": null,
+    "case": "novel",
+    "cluster": "qc14",
+    "facts": [
+      {
+        "actor": "Dominic",
+        "count": 8,
+        "day": "2025-07-31",
+        "item": "tickets",
+        "negative": false,
+        "recipient": "Amara",
+        "verb": "transfer"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc14-novel",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Dominic transferred 8 tickets to Amara on 2025-07-31."
+  },
+  {
+    "anchor": null,
+    "case": "report",
+    "cluster": "qc11",
+    "facts": [
+      {
+        "actor": "Benoit",
+        "count": 6,
+        "day": null,
+        "item": "coins",
+        "negative": false,
+        "recipient": "Zinnia",
+        "verb": "show"
+      }
+    ],
+    "family": "time",
+    "id": "qc11-report",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "To Zinnia, Benoit showed 6 coins. The clerk issued the report on 2025-04-11. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "midnight",
+    "cluster": "qc16",
+    "facts": [
+      {
+        "actor": "Carmen",
+        "count": 9,
+        "day": "2025-10-13",
+        "item": "coins",
+        "negative": false,
+        "recipient": "Kalila",
+        "verb": "mail"
+      },
+      {
+        "actor": "Carmen",
+        "count": 9,
+        "day": "2025-10-14",
+        "item": "coins",
+        "negative": false,
+        "recipient": "Kalila",
+        "verb": "mail"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc16-midnight",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "At 23:59 on 2025-10-13, Carmen mailed 9 coins to Kalila. At 00:00 on 2025-10-14, Carmen mailed 9 coins to Kalila."
+  },
+  {
+    "anchor": null,
+    "case": "known_alias",
+    "cluster": "qc16",
+    "facts": [
+      {
+        "actor": "Florian",
+        "count": 9,
+        "day": "2025-10-13",
+        "item": "coins",
+        "negative": false,
+        "recipient": "Nikhil",
+        "verb": "mail"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc16-known_alias",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Florian mailed 9 coins to Nikhil on 2025-10-13."
+  },
+  {
+    "anchor": null,
+    "case": "report",
+    "cluster": "qc18",
+    "facts": [
+      {
+        "actor": "Silas",
+        "count": 6,
+        "day": null,
+        "item": "maps",
+        "negative": true,
+        "recipient": "Hamish",
+        "verb": "send"
+      }
+    ],
+    "family": "time",
+    "id": "qc18-report",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Silas did not send 6 maps to Hamish. The clerk issued the report on 2025-12-26. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "denied_report",
+    "cluster": "qc17",
+    "facts": [],
+    "family": "scope",
+    "id": "qc17-denied_report",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "The clerk denied reporting that Imani showed 2 stamps to Tobias on 2025-11-19."
+  },
+  {
+    "anchor": null,
+    "case": "event",
+    "cluster": "qc15",
+    "facts": [
+      {
+        "actor": "Bilal",
+        "count": 10,
+        "day": "2025-09-06",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Lyle",
+        "verb": "give"
+      }
+    ],
+    "family": "time",
+    "id": "qc15-event",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "To Lyle, Bilal gave 10 stamps on 2025-09-06. The clerk issued the report. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "midnight",
+    "cluster": "qc10",
+    "facts": [
+      {
+        "actor": "Vida",
+        "count": 3,
+        "day": "2025-03-05",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Orson",
+        "verb": "mail"
+      },
+      {
+        "actor": "Vida",
+        "count": 3,
+        "day": "2025-03-06",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Orson",
+        "verb": "mail"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc10-midnight",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "At 23:59 on 2025-03-05, Vida mailed 3 stamps to Orson. At 00:00 on 2025-03-06, Vida mailed 3 stamps to Orson."
+  },
+  {
+    "anchor": null,
+    "case": "known_alias",
+    "cluster": "qc18",
+    "facts": [
+      {
+        "actor": "Hana",
+        "count": 6,
+        "day": "2025-12-26",
+        "item": "maps",
+        "negative": true,
+        "recipient": "Isolde",
+        "verb": "send"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc18-known_alias",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Hana did not send 6 maps to Isolde on 2025-12-26."
+  },
+  {
+    "anchor": null,
+    "case": "novel_alias",
+    "cluster": "qc16",
+    "facts": [
+      {
+        "actor": "Florian",
+        "count": 9,
+        "day": "2025-10-13",
+        "item": "coins",
+        "negative": false,
+        "recipient": "Nikhil",
+        "verb": "donate"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc16-novel_alias",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Florian donated 9 coins to Nikhil on 2025-10-13."
+  },
+  {
+    "anchor": null,
+    "case": "novel",
+    "cluster": "qc23",
+    "facts": [
+      {
+        "actor": "Ramona",
+        "count": 5,
+        "day": "2026-06-29",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Joelle",
+        "verb": "ship"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc23-novel",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Ramona did not ship 5 posters to Joelle on 2026-06-29."
+  },
+  {
+    "anchor": null,
+    "case": "conflict",
+    "cluster": "qc15",
+    "facts": [],
+    "family": "repeated",
+    "id": "qc15-conflict",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Bilal gave 10 stamps to Lyle on 2025-09-06. Bilal did not give 10 stamps to Lyle on 2025-09-06."
+  },
+  {
+    "anchor": null,
+    "case": "inflection",
+    "cluster": "qc14",
+    "facts": [
+      {
+        "actor": "Dominic",
+        "count": 8,
+        "day": "2025-07-31",
+        "item": "tickets",
+        "negative": false,
+        "recipient": "Amara",
+        "verb": "sell"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc14-inflection",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Dominic had sold 8 tickets to Amara on 2025-07-31."
+  },
+  {
+    "anchor": null,
+    "case": "rumor",
+    "cluster": "qc03",
+    "facts": [],
+    "family": "scope",
+    "id": "qc03-rumor",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Zane did not give 6 books to June on 2024-06-19."
+  },
+  {
+    "anchor": null,
+    "case": "event",
+    "cluster": "qc22",
+    "facts": [
+      {
+        "actor": "Odessa",
+        "count": 8,
+        "day": "2026-05-23",
+        "item": "maps",
+        "negative": true,
+        "recipient": "Yuri",
+        "verb": "mail"
+      }
+    ],
+    "family": "time",
+    "id": "qc22-event",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Odessa did not mail 8 maps to Yuri on 2026-05-23. The clerk issued the report. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "copy",
+    "cluster": "qc23",
+    "facts": [],
+    "family": "scope",
+    "id": "qc23-copy",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Ramona did not show 5 posters to Joelle on 2026-06-29. The bulletin repeated the rumor word for word."
+  },
+  {
+    "anchor": null,
+    "case": "competition",
+    "cluster": "qc23",
+    "facts": [
+      {
+        "actor": "Ramona",
+        "count": 5,
+        "day": "2026-06-29",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Joelle",
+        "verb": "show"
+      },
+      {
+        "actor": "Joelle",
+        "count": 5,
+        "day": "2026-06-30",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Ramona",
+        "verb": "send"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc23-competition",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Ramona showed 5 posters to Joelle on 2026-06-29. Joelle did not send 5 posters to Ramona on 2026-06-30."
+  },
+  {
+    "anchor": null,
+    "case": "nominal",
+    "cluster": "qc23",
+    "facts": [
+      {
+        "actor": "Ramona",
+        "count": 5,
+        "day": "2026-06-29",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Joelle",
+        "verb": "ship"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc23-nominal",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The shipment of 5 posters from Ramona to Joelle did not occur on 2026-06-29."
+  },
+  {
+    "anchor": null,
+    "case": "plan",
+    "cluster": "qc07",
+    "facts": [],
+    "family": "scope",
+    "id": "qc07-plan",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Nora hoped to lend 11 stamps to David on 2024-11-14."
+  },
+  {
+    "anchor": null,
+    "case": "known_alias",
+    "cluster": "qc05",
+    "facts": [
+      {
+        "actor": "Thalia",
+        "count": 4,
+        "day": "2024-09-01",
+        "item": "maps",
+        "negative": false,
+        "recipient": "Zubin",
+        "verb": "show"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc05-known_alias",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Thalia showed 4 maps to Zubin on 2024-09-01."
+  },
+  {
+    "anchor": null,
+    "case": "report",
+    "cluster": "qc20",
+    "facts": [
+      {
+        "actor": "Bram",
+        "count": 11,
+        "day": null,
+        "item": "letters",
+        "negative": false,
+        "recipient": "Vaughn",
+        "verb": "sell"
+      }
+    ],
+    "family": "time",
+    "id": "qc20-report",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Bram sold 11 letters to Vaughn. The clerk issued the report on 2026-03-10. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "inflection",
+    "cluster": "qc07",
+    "facts": [
+      {
+        "actor": "Nora",
+        "count": 11,
+        "day": "2024-11-14",
+        "item": "stamps",
+        "negative": true,
+        "recipient": "David",
+        "verb": "lend"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc07-inflection",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Nora had not lent 11 stamps to David on 2024-11-14."
+  },
+  {
+    "anchor": null,
+    "case": "known",
+    "cluster": "qc04",
+    "facts": [
+      {
+        "actor": "Tess",
+        "count": 4,
+        "day": "2024-07-26",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Hugo",
+        "verb": "mail"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc04-known",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Tess mailed 4 posters to Hugo on 2024-07-26."
+  },
+  {
+    "anchor": null,
+    "case": "novel_alias",
+    "cluster": "qc18",
+    "facts": [
+      {
+        "actor": "Hana",
+        "count": 6,
+        "day": "2025-12-26",
+        "item": "maps",
+        "negative": true,
+        "recipient": "Isolde",
+        "verb": "dispatch"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc18-novel_alias",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Hana did not dispatch 6 maps to Isolde on 2025-12-26."
+  },
+  {
+    "anchor": "2025-05-19",
+    "case": "anchored",
+    "cluster": "qc12",
+    "facts": [
+      {
+        "actor": "Yasmin",
+        "count": 6,
+        "day": "2025-05-18",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Greta",
+        "verb": "send"
+      }
+    ],
+    "family": "clock",
+    "id": "qc12-anchored",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Yasmin did not send 6 posters to Greta yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "inflection",
+    "cluster": "qc11",
+    "facts": [
+      {
+        "actor": "Benoit",
+        "count": 6,
+        "day": "2025-04-11",
+        "item": "coins",
+        "negative": false,
+        "recipient": "Zinnia",
+        "verb": "show"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc11-inflection",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Benoit had shown 6 coins to Zinnia on 2025-04-11."
+  },
+  {
+    "anchor": null,
+    "case": "rumor",
+    "cluster": "qc09",
+    "facts": [],
+    "family": "scope",
+    "id": "qc09-rumor",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Alton did not give 3 posters to Beatrix on 2025-01-27."
+  },
+  {
+    "anchor": null,
+    "case": "inflection",
+    "cluster": "qc22",
+    "facts": [
+      {
+        "actor": "Odessa",
+        "count": 8,
+        "day": "2026-05-23",
+        "item": "maps",
+        "negative": true,
+        "recipient": "Yuri",
+        "verb": "mail"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc22-inflection",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Odessa had not mailed 8 maps to Yuri on 2026-05-23."
+  },
+  {
+    "anchor": null,
+    "case": "report",
+    "cluster": "qc16",
+    "facts": [
+      {
+        "actor": "Carmen",
+        "count": 9,
+        "day": null,
+        "item": "coins",
+        "negative": false,
+        "recipient": "Kalila",
+        "verb": "mail"
+      }
+    ],
+    "family": "time",
+    "id": "qc16-report",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Carmen mailed 9 coins to Kalila. The clerk issued the report on 2025-10-13. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "question",
+    "cluster": "qc06",
+    "facts": [],
+    "family": "scope",
+    "id": "qc06-question",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Did Iris send 11 tickets to Esme on 2024-10-08?"
+  },
+  {
+    "anchor": null,
+    "case": "event",
+    "cluster": "qc17",
+    "facts": [
+      {
+        "actor": "Imani",
+        "count": 2,
+        "day": "2025-11-19",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Tobias",
+        "verb": "show"
+      }
+    ],
+    "family": "time",
+    "id": "qc17-event",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "To Tobias, Imani showed 2 stamps on 2025-11-19. The clerk issued the report. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "novel_alias",
+    "cluster": "qc12",
+    "facts": [
+      {
+        "actor": "Corin",
+        "count": 6,
+        "day": "2025-05-18",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Harvey",
+        "verb": "hand over"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc12-novel_alias",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Corin did not hand over 6 posters to Harvey on 2025-05-18."
+  },
+  {
+    "anchor": null,
+    "case": "report",
+    "cluster": "qc09",
+    "facts": [
+      {
+        "actor": "Alton",
+        "count": 3,
+        "day": null,
+        "item": "posters",
+        "negative": true,
+        "recipient": "Beatrix",
+        "verb": "give"
+      }
+    ],
+    "family": "time",
+    "id": "qc09-report",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "To Beatrix, Alton did not give 3 posters. The clerk issued the report on 2025-01-27. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "nominal",
+    "cluster": "qc19",
+    "facts": [
+      {
+        "actor": "Dorian",
+        "count": 9,
+        "day": "2026-02-01",
+        "item": "stamps",
+        "negative": true,
+        "recipient": "Emilia",
+        "verb": "forward"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc19-nominal",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The forwarding of 9 stamps from Dorian to Emilia did not occur on 2026-02-01."
+  },
+  {
+    "anchor": null,
+    "case": "known_alias",
+    "cluster": "qc00",
+    "facts": [
+      {
+        "actor": "Meera",
+        "count": 8,
+        "day": "2024-02-29",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Nia",
+        "verb": "send"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc00-known_alias",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Meera sent 8 posters to Nia on 2024-02-29."
+  },
+  {
+    "anchor": "2025-04-12",
+    "case": "anchored",
+    "cluster": "qc11",
+    "facts": [
+      {
+        "actor": "Benoit",
+        "count": 6,
+        "day": "2025-04-11",
+        "item": "coins",
+        "negative": false,
+        "recipient": "Zinnia",
+        "verb": "show"
+      }
+    ],
+    "family": "clock",
+    "id": "qc11-anchored",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Benoit showed 6 coins to Zinnia yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "background",
+    "cluster": "qc03",
+    "facts": [
+      {
+        "actor": "Zane",
+        "count": 6,
+        "day": null,
+        "item": "books",
+        "negative": true,
+        "recipient": "June",
+        "verb": "give"
+      }
+    ],
+    "family": "time",
+    "id": "qc03-background",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "To June, Zane did not give 6 books. The clerk issued the report. The lobby reopened on 2024-06-19."
+  },
+  {
+    "anchor": null,
+    "case": "rumor",
+    "cluster": "qc05",
+    "facts": [],
+    "family": "scope",
+    "id": "qc05-rumor",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Priya showed 4 maps to Cleo on 2024-09-01."
+  },
+  {
+    "anchor": null,
+    "case": "denied_report",
+    "cluster": "qc09",
+    "facts": [],
+    "family": "scope",
+    "id": "qc09-denied_report",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "The clerk denied reporting that Alton gave 3 posters to Beatrix on 2025-01-27."
+  },
+  {
+    "anchor": null,
+    "case": "confirmed",
+    "cluster": "qc20",
+    "facts": [
+      {
+        "actor": "Bram",
+        "count": 11,
+        "day": "2026-03-10",
+        "item": "letters",
+        "negative": false,
+        "recipient": "Vaughn",
+        "verb": "sell"
+      }
+    ],
+    "family": "scope",
+    "id": "qc20-confirmed",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Bram sold 11 letters to Vaughn on 2026-03-10. An independent audit confirmed that Bram sold 11 letters to Vaughn on 2026-03-10."
+  },
+  {
+    "anchor": null,
+    "case": "known",
+    "cluster": "qc17",
+    "facts": [
+      {
+        "actor": "Imani",
+        "count": 2,
+        "day": "2025-11-19",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Tobias",
+        "verb": "show"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc17-known",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Imani showed 2 stamps to Tobias on 2025-11-19."
+  },
+  {
+    "anchor": null,
+    "case": "midnight",
+    "cluster": "qc14",
+    "facts": [
+      {
+        "actor": "Dominic",
+        "count": 8,
+        "day": "2025-07-31",
+        "item": "tickets",
+        "negative": false,
+        "recipient": "Amara",
+        "verb": "sell"
+      },
+      {
+        "actor": "Dominic",
+        "count": 8,
+        "day": "2025-08-01",
+        "item": "tickets",
+        "negative": false,
+        "recipient": "Amara",
+        "verb": "sell"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc14-midnight",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "At 23:59 on 2025-07-31, Dominic sold 8 tickets to Amara. At 00:00 on 2025-08-01, Dominic sold 8 tickets to Amara."
+  },
+  {
+    "anchor": null,
+    "case": "copy",
+    "cluster": "qc21",
+    "facts": [],
+    "family": "scope",
+    "id": "qc21-copy",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Keiko gave 2 photos to Reva on 2026-04-16. The bulletin repeated the rumor word for word."
+  },
+  {
+    "anchor": null,
+    "case": "novel",
+    "cluster": "qc16",
+    "facts": [
+      {
+        "actor": "Carmen",
+        "count": 9,
+        "day": "2025-10-13",
+        "item": "coins",
+        "negative": false,
+        "recipient": "Kalila",
+        "verb": "donate"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc16-novel",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Carmen donated 9 coins to Kalila on 2025-10-13."
+  },
+  {
+    "anchor": null,
+    "case": "confirmed",
+    "cluster": "qc18",
+    "facts": [
+      {
+        "actor": "Silas",
+        "count": 6,
+        "day": "2025-12-26",
+        "item": "maps",
+        "negative": true,
+        "recipient": "Hamish",
+        "verb": "send"
+      }
+    ],
+    "family": "scope",
+    "id": "qc18-confirmed",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Silas did not send 6 maps to Hamish on 2025-12-26. An independent audit confirmed that Silas did not send 6 maps to Hamish on 2025-12-26."
+  },
+  {
+    "anchor": null,
+    "case": "report",
+    "cluster": "qc19",
+    "facts": [
+      {
+        "actor": "Dorian",
+        "count": 9,
+        "day": null,
+        "item": "stamps",
+        "negative": true,
+        "recipient": "Emilia",
+        "verb": "lend"
+      }
+    ],
+    "family": "time",
+    "id": "qc19-report",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "To Emilia, Dorian did not lend 9 stamps. The clerk issued the report on 2026-02-01. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "plan",
+    "cluster": "qc23",
+    "facts": [],
+    "family": "scope",
+    "id": "qc23-plan",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Ramona hoped to show 5 posters to Joelle on 2026-06-29."
+  },
+  {
+    "anchor": null,
+    "case": "rumor",
+    "cluster": "qc19",
+    "facts": [],
+    "family": "scope",
+    "id": "qc19-rumor",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Dorian did not lend 9 stamps to Emilia on 2026-02-01."
+  },
+  {
+    "anchor": null,
+    "case": "rumor",
+    "cluster": "qc00",
+    "facts": [],
+    "family": "scope",
+    "id": "qc00-rumor",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Ravi sent 8 posters to Aria on 2024-02-29."
+  },
+  {
+    "anchor": null,
+    "case": "nominal",
+    "cluster": "qc08",
+    "facts": [
+      {
+        "actor": "Cormac",
+        "count": 5,
+        "day": "2024-12-21",
+        "item": "coins",
+        "negative": true,
+        "recipient": "Soren",
+        "verb": "donate"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc08-nominal",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The donation of 5 coins from Cormac to Soren did not occur on 2024-12-21."
+  },
+  {
+    "anchor": null,
+    "case": "nominal",
+    "cluster": "qc01",
+    "facts": [
+      {
+        "actor": "Milo",
+        "count": 11,
+        "day": "2024-04-06",
+        "item": "tickets",
+        "negative": false,
+        "recipient": "Kai",
+        "verb": "deliver"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc01-nominal",
+    "people": "known",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The delivery of 11 tickets from Milo to Kai occurred on 2024-04-06."
+  },
+  {
+    "anchor": null,
+    "case": "copy",
+    "cluster": "qc01",
+    "facts": [],
+    "family": "scope",
+    "id": "qc01-copy",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Milo lent 11 tickets to Kai on 2024-04-06. The bulletin repeated the rumor word for word."
+  },
+  {
+    "anchor": null,
+    "case": "unanchored",
+    "cluster": "qc13",
+    "facts": [
+      {
+        "actor": "Elio",
+        "count": 9,
+        "day": "unknown",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Ansel",
+        "verb": "lend"
+      }
+    ],
+    "family": "clock",
+    "id": "qc13-unanchored",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Elio did not lend 9 posters to Ansel yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "rumor",
+    "cluster": "qc22",
+    "facts": [],
+    "family": "scope",
+    "id": "qc22-rumor",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Odessa did not mail 8 maps to Yuri on 2026-05-23."
+  },
+  {
+    "anchor": null,
+    "case": "novel_alias",
+    "cluster": "qc11",
+    "facts": [
+      {
+        "actor": "Maris",
+        "count": 6,
+        "day": "2025-04-11",
+        "item": "coins",
+        "negative": false,
+        "recipient": "Leonie",
+        "verb": "forward"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc11-novel_alias",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Maris forwarded 6 coins to Leonie on 2025-04-11."
+  },
+  {
+    "anchor": null,
+    "case": "rumor",
+    "cluster": "qc12",
+    "facts": [],
+    "family": "scope",
+    "id": "qc12-rumor",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Yasmin did not send 6 posters to Greta on 2025-05-18."
+  },
+  {
+    "anchor": null,
+    "case": "midnight",
+    "cluster": "qc23",
+    "facts": [
+      {
+        "actor": "Ramona",
+        "count": 5,
+        "day": "2026-06-29",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Joelle",
+        "verb": "show"
+      },
+      {
+        "actor": "Ramona",
+        "count": 5,
+        "day": "2026-06-30",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Joelle",
+        "verb": "show"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc23-midnight",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "At 23:59 on 2026-06-29, Ramona showed 5 posters to Joelle. At 00:00 on 2026-06-30, Ramona showed 5 posters to Joelle."
+  },
+  {
+    "anchor": null,
+    "case": "inflection",
+    "cluster": "qc01",
+    "facts": [
+      {
+        "actor": "Milo",
+        "count": 11,
+        "day": "2024-04-06",
+        "item": "tickets",
+        "negative": false,
+        "recipient": "Kai",
+        "verb": "lend"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc01-inflection",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Milo had lent 11 tickets to Kai on 2024-04-06."
+  },
+  {
+    "anchor": null,
+    "case": "event",
+    "cluster": "qc14",
+    "facts": [
+      {
+        "actor": "Dominic",
+        "count": 8,
+        "day": "2025-07-31",
+        "item": "tickets",
+        "negative": false,
+        "recipient": "Amara",
+        "verb": "sell"
+      }
+    ],
+    "family": "time",
+    "id": "qc14-event",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Dominic sold 8 tickets to Amara on 2025-07-31. The clerk issued the report. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "midnight",
+    "cluster": "qc04",
+    "facts": [
+      {
+        "actor": "Tess",
+        "count": 4,
+        "day": "2024-07-26",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Hugo",
+        "verb": "mail"
+      },
+      {
+        "actor": "Tess",
+        "count": 4,
+        "day": "2024-07-27",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Hugo",
+        "verb": "mail"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc04-midnight",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "At 23:59 on 2024-07-26, Tess mailed 4 posters to Hugo. At 00:00 on 2024-07-27, Tess mailed 4 posters to Hugo."
+  },
+  {
+    "anchor": null,
+    "case": "background",
+    "cluster": "qc14",
+    "facts": [
+      {
+        "actor": "Dominic",
+        "count": 8,
+        "day": null,
+        "item": "tickets",
+        "negative": false,
+        "recipient": "Amara",
+        "verb": "sell"
+      }
+    ],
+    "family": "time",
+    "id": "qc14-background",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Dominic sold 8 tickets to Amara. The clerk issued the report. The lobby reopened on 2025-07-31."
+  },
+  {
+    "anchor": null,
+    "case": "rumor",
+    "cluster": "qc04",
+    "facts": [],
+    "family": "scope",
+    "id": "qc04-rumor",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Tess mailed 4 posters to Hugo on 2024-07-26."
+  },
+  {
+    "anchor": null,
+    "case": "novel",
+    "cluster": "qc00",
+    "facts": [
+      {
+        "actor": "Ravi",
+        "count": 8,
+        "day": "2024-02-29",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Aria",
+        "verb": "donate"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc00-novel",
+    "people": "known",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Ravi donated 8 posters to Aria on 2024-02-29."
+  },
+  {
+    "anchor": null,
+    "case": "midnight",
+    "cluster": "qc09",
+    "facts": [
+      {
+        "actor": "Alton",
+        "count": 3,
+        "day": "2025-01-27",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Beatrix",
+        "verb": "give"
+      },
+      {
+        "actor": "Alton",
+        "count": 3,
+        "day": "2025-01-28",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Beatrix",
+        "verb": "give"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc09-midnight",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "At 23:59 on 2025-01-27, Alton gave 3 posters to Beatrix. At 00:00 on 2025-01-28, Alton gave 3 posters to Beatrix."
+  },
+  {
+    "anchor": null,
+    "case": "event",
+    "cluster": "qc09",
+    "facts": [
+      {
+        "actor": "Alton",
+        "count": 3,
+        "day": "2025-01-27",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Beatrix",
+        "verb": "give"
+      }
+    ],
+    "family": "time",
+    "id": "qc09-event",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "To Beatrix, Alton did not give 3 posters on 2025-01-27. The clerk issued the report. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "novel",
+    "cluster": "qc03",
+    "facts": [
+      {
+        "actor": "Zane",
+        "count": 6,
+        "day": "2024-06-19",
+        "item": "books",
+        "negative": true,
+        "recipient": "June",
+        "verb": "forward"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc03-novel",
+    "people": "known",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Zane did not forward 6 books to June on 2024-06-19."
+  },
+  {
+    "anchor": null,
+    "case": "novel_alias",
+    "cluster": "qc13",
+    "facts": [
+      {
+        "actor": "Yara",
+        "count": 9,
+        "day": "2025-06-24",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Petra",
+        "verb": "pass on"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc13-novel_alias",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Yara did not pass on 9 posters to Petra on 2025-06-24."
+  },
+  {
+    "anchor": null,
+    "case": "manner",
+    "cluster": "qc16",
+    "facts": [],
+    "family": "scope",
+    "id": "qc16-manner",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Carmen did not directly mail 9 coins to Kalila on 2025-10-13."
+  },
+  {
+    "anchor": null,
+    "case": "plan",
+    "cluster": "qc19",
+    "facts": [],
+    "family": "scope",
+    "id": "qc19-plan",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Dorian hoped to lend 9 stamps to Emilia on 2026-02-01."
+  },
+  {
+    "anchor": null,
+    "case": "rumor",
+    "cluster": "qc15",
+    "facts": [],
+    "family": "scope",
+    "id": "qc15-rumor",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Bilal gave 10 stamps to Lyle on 2025-09-06."
+  },
+  {
+    "anchor": null,
+    "case": "rumor",
+    "cluster": "qc16",
+    "facts": [],
+    "family": "scope",
+    "id": "qc16-rumor",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Carmen mailed 9 coins to Kalila on 2025-10-13."
+  },
+  {
+    "anchor": null,
+    "case": "known",
+    "cluster": "qc00",
+    "facts": [
+      {
+        "actor": "Ravi",
+        "count": 8,
+        "day": "2024-02-29",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Aria",
+        "verb": "send"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc00-known",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Ravi sent 8 posters to Aria on 2024-02-29."
+  },
+  {
+    "anchor": null,
+    "case": "question",
+    "cluster": "qc02",
+    "facts": [],
+    "family": "scope",
+    "id": "qc02-question",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Did Luca sell 7 cards to Omar on 2024-05-13?"
+  },
+  {
+    "anchor": null,
+    "case": "background",
+    "cluster": "qc20",
+    "facts": [
+      {
+        "actor": "Bram",
+        "count": 11,
+        "day": null,
+        "item": "letters",
+        "negative": false,
+        "recipient": "Vaughn",
+        "verb": "sell"
+      }
+    ],
+    "family": "time",
+    "id": "qc20-background",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Bram sold 11 letters to Vaughn. The clerk issued the report. The lobby reopened on 2026-03-10."
+  },
+  {
+    "anchor": null,
+    "case": "plan",
+    "cluster": "qc11",
+    "facts": [],
+    "family": "scope",
+    "id": "qc11-plan",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Benoit hoped to show 6 coins to Zinnia on 2025-04-11."
+  },
+  {
+    "anchor": null,
+    "case": "report",
+    "cluster": "qc05",
+    "facts": [
+      {
+        "actor": "Priya",
+        "count": 4,
+        "day": null,
+        "item": "maps",
+        "negative": false,
+        "recipient": "Cleo",
+        "verb": "show"
+      }
+    ],
+    "family": "time",
+    "id": "qc05-report",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "To Cleo, Priya showed 4 maps. The clerk issued the report on 2024-09-01. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "unanchored",
+    "cluster": "qc07",
+    "facts": [
+      {
+        "actor": "Nora",
+        "count": 11,
+        "day": "unknown",
+        "item": "stamps",
+        "negative": true,
+        "recipient": "David",
+        "verb": "lend"
+      }
+    ],
+    "family": "clock",
+    "id": "qc07-unanchored",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Nora did not lend 11 stamps to David yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "nominal",
+    "cluster": "qc13",
+    "facts": [
+      {
+        "actor": "Elio",
+        "count": 9,
+        "day": "2025-06-24",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Ansel",
+        "verb": "pass on"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc13-nominal",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The passing on of 9 posters from Elio to Ansel did not occur on 2025-06-24."
+  },
+  {
+    "anchor": null,
+    "case": "confirmed",
+    "cluster": "qc06",
+    "facts": [
+      {
+        "actor": "Iris",
+        "count": 11,
+        "day": "2024-10-08",
+        "item": "tickets",
+        "negative": true,
+        "recipient": "Esme",
+        "verb": "send"
+      }
+    ],
+    "family": "scope",
+    "id": "qc06-confirmed",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Iris did not send 11 tickets to Esme on 2024-10-08. An independent audit confirmed that Iris did not send 11 tickets to Esme on 2024-10-08."
+  },
+  {
+    "anchor": null,
+    "case": "conflict",
+    "cluster": "qc06",
+    "facts": [],
+    "family": "repeated",
+    "id": "qc06-conflict",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Iris sent 11 tickets to Esme on 2024-10-08. Iris did not send 11 tickets to Esme on 2024-10-08."
+  },
+  {
+    "anchor": null,
+    "case": "inflection",
+    "cluster": "qc10",
+    "facts": [
+      {
+        "actor": "Vida",
+        "count": 3,
+        "day": "2025-03-05",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Orson",
+        "verb": "mail"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc10-inflection",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Vida had mailed 3 stamps to Orson on 2025-03-05."
+  },
+  {
+    "anchor": null,
+    "case": "unanchored",
+    "cluster": "qc12",
+    "facts": [
+      {
+        "actor": "Yasmin",
+        "count": 6,
+        "day": "unknown",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Greta",
+        "verb": "send"
+      }
+    ],
+    "family": "clock",
+    "id": "qc12-unanchored",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Yasmin did not send 6 posters to Greta yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "unanchored",
+    "cluster": "qc04",
+    "facts": [
+      {
+        "actor": "Tess",
+        "count": 4,
+        "day": "unknown",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Hugo",
+        "verb": "mail"
+      }
+    ],
+    "family": "clock",
+    "id": "qc04-unanchored",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Tess mailed 4 posters to Hugo yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "question",
+    "cluster": "qc14",
+    "facts": [],
+    "family": "scope",
+    "id": "qc14-question",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Did Dominic sell 8 tickets to Amara on 2025-07-31?"
+  },
+  {
+    "anchor": null,
+    "case": "inflection",
+    "cluster": "qc15",
+    "facts": [
+      {
+        "actor": "Bilal",
+        "count": 10,
+        "day": "2025-09-06",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Lyle",
+        "verb": "give"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc15-inflection",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Bilal had given 10 stamps to Lyle on 2025-09-06."
+  },
+  {
+    "anchor": null,
+    "case": "background",
+    "cluster": "qc10",
+    "facts": [
+      {
+        "actor": "Vida",
+        "count": 3,
+        "day": null,
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Orson",
+        "verb": "mail"
+      }
+    ],
+    "family": "time",
+    "id": "qc10-background",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Vida mailed 3 stamps to Orson. The clerk issued the report. The lobby reopened on 2025-03-05."
+  },
+  {
+    "anchor": "2025-08-01",
+    "case": "anchored",
+    "cluster": "qc14",
+    "facts": [
+      {
+        "actor": "Dominic",
+        "count": 8,
+        "day": "2025-07-31",
+        "item": "tickets",
+        "negative": false,
+        "recipient": "Amara",
+        "verb": "sell"
+      }
+    ],
+    "family": "clock",
+    "id": "qc14-anchored",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Dominic sold 8 tickets to Amara yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "midnight",
+    "cluster": "qc18",
+    "facts": [
+      {
+        "actor": "Silas",
+        "count": 6,
+        "day": "2025-12-26",
+        "item": "maps",
+        "negative": false,
+        "recipient": "Hamish",
+        "verb": "send"
+      },
+      {
+        "actor": "Silas",
+        "count": 6,
+        "day": "2025-12-27",
+        "item": "maps",
+        "negative": false,
+        "recipient": "Hamish",
+        "verb": "send"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc18-midnight",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "At 23:59 on 2025-12-26, Silas sent 6 maps to Hamish. At 00:00 on 2025-12-27, Silas sent 6 maps to Hamish."
+  },
+  {
+    "anchor": null,
+    "case": "known_alias",
+    "cluster": "qc22",
+    "facts": [
+      {
+        "actor": "Leander",
+        "count": 8,
+        "day": "2026-05-23",
+        "item": "maps",
+        "negative": true,
+        "recipient": "Edric",
+        "verb": "mail"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc22-known_alias",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Leander did not mail 8 maps to Edric on 2026-05-23."
+  },
+  {
+    "anchor": null,
+    "case": "midnight",
+    "cluster": "qc07",
+    "facts": [
+      {
+        "actor": "Nora",
+        "count": 11,
+        "day": "2024-11-14",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "David",
+        "verb": "lend"
+      },
+      {
+        "actor": "Nora",
+        "count": 11,
+        "day": "2024-11-15",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "David",
+        "verb": "lend"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc07-midnight",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "At 23:59 on 2024-11-14, Nora lent 11 stamps to David. At 00:00 on 2024-11-15, Nora lent 11 stamps to David."
+  },
+  {
+    "anchor": null,
+    "case": "event",
+    "cluster": "qc00",
+    "facts": [
+      {
+        "actor": "Ravi",
+        "count": 8,
+        "day": "2024-02-29",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Aria",
+        "verb": "send"
+      }
+    ],
+    "family": "time",
+    "id": "qc00-event",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Ravi sent 8 posters to Aria on 2024-02-29. The clerk issued the report. The lobby reopened."
+  },
+  {
+    "anchor": "2024-11-15",
+    "case": "anchored",
+    "cluster": "qc07",
+    "facts": [
+      {
+        "actor": "Nora",
+        "count": 11,
+        "day": "2024-11-14",
+        "item": "stamps",
+        "negative": true,
+        "recipient": "David",
+        "verb": "lend"
+      }
+    ],
+    "family": "clock",
+    "id": "qc07-anchored",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Nora did not lend 11 stamps to David yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "background",
+    "cluster": "qc12",
+    "facts": [
+      {
+        "actor": "Yasmin",
+        "count": 6,
+        "day": null,
+        "item": "posters",
+        "negative": true,
+        "recipient": "Greta",
+        "verb": "send"
+      }
+    ],
+    "family": "time",
+    "id": "qc12-background",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Yasmin did not send 6 posters to Greta. The clerk issued the report. The lobby reopened on 2025-05-18."
+  },
+  {
+    "anchor": null,
+    "case": "inflection",
+    "cluster": "qc17",
+    "facts": [
+      {
+        "actor": "Imani",
+        "count": 2,
+        "day": "2025-11-19",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Tobias",
+        "verb": "show"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc17-inflection",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Imani had shown 2 stamps to Tobias on 2025-11-19."
+  },
+  {
+    "anchor": null,
+    "case": "background",
+    "cluster": "qc04",
+    "facts": [
+      {
+        "actor": "Tess",
+        "count": 4,
+        "day": null,
+        "item": "posters",
+        "negative": false,
+        "recipient": "Hugo",
+        "verb": "mail"
+      }
+    ],
+    "family": "time",
+    "id": "qc04-background",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Tess mailed 4 posters to Hugo. The clerk issued the report. The lobby reopened on 2024-07-26."
+  },
+  {
+    "anchor": null,
+    "case": "background",
+    "cluster": "qc18",
+    "facts": [
+      {
+        "actor": "Silas",
+        "count": 6,
+        "day": null,
+        "item": "maps",
+        "negative": true,
+        "recipient": "Hamish",
+        "verb": "send"
+      }
+    ],
+    "family": "time",
+    "id": "qc18-background",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Silas did not send 6 maps to Hamish. The clerk issued the report. The lobby reopened on 2025-12-26."
+  },
+  {
+    "anchor": null,
+    "case": "plan",
+    "cluster": "qc15",
+    "facts": [],
+    "family": "scope",
+    "id": "qc15-plan",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Bilal hoped to give 10 stamps to Lyle on 2025-09-06."
+  },
+  {
+    "anchor": null,
+    "case": "background",
+    "cluster": "qc06",
+    "facts": [
+      {
+        "actor": "Iris",
+        "count": 11,
+        "day": null,
+        "item": "tickets",
+        "negative": true,
+        "recipient": "Esme",
+        "verb": "send"
+      }
+    ],
+    "family": "time",
+    "id": "qc06-background",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Iris did not send 11 tickets to Esme. The clerk issued the report. The lobby reopened on 2024-10-08."
+  },
+  {
+    "anchor": null,
+    "case": "nominal",
+    "cluster": "qc14",
+    "facts": [
+      {
+        "actor": "Dominic",
+        "count": 8,
+        "day": "2025-07-31",
+        "item": "tickets",
+        "negative": false,
+        "recipient": "Amara",
+        "verb": "transfer"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc14-nominal",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The transfer of 8 tickets from Dominic to Amara occurred on 2025-07-31."
+  },
+  {
+    "anchor": null,
+    "case": "novel",
+    "cluster": "qc17",
+    "facts": [
+      {
+        "actor": "Imani",
+        "count": 2,
+        "day": "2025-11-19",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Tobias",
+        "verb": "deliver"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc17-novel",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Imani delivered 2 stamps to Tobias on 2025-11-19."
+  },
+  {
+    "anchor": null,
+    "case": "nominal",
+    "cluster": "qc06",
+    "facts": [
+      {
+        "actor": "Iris",
+        "count": 11,
+        "day": "2024-10-08",
+        "item": "tickets",
+        "negative": true,
+        "recipient": "Esme",
+        "verb": "transfer"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc06-nominal",
+    "people": "known",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The transfer of 11 tickets from Iris to Esme did not occur on 2024-10-08."
+  },
+  {
+    "anchor": "2025-09-07",
+    "case": "anchored",
+    "cluster": "qc15",
+    "facts": [
+      {
+        "actor": "Bilal",
+        "count": 10,
+        "day": "2025-09-06",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Lyle",
+        "verb": "give"
+      }
+    ],
+    "family": "clock",
+    "id": "qc15-anchored",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Bilal gave 10 stamps to Lyle yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "novel_alias",
+    "cluster": "qc07",
+    "facts": [
+      {
+        "actor": "Pascal",
+        "count": 11,
+        "day": "2024-11-14",
+        "item": "stamps",
+        "negative": true,
+        "recipient": "Fenna",
+        "verb": "ship"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc07-novel_alias",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Pascal did not ship 11 stamps to Fenna on 2024-11-14."
+  },
+  {
+    "anchor": null,
+    "case": "report",
+    "cluster": "qc23",
+    "facts": [
+      {
+        "actor": "Ramona",
+        "count": 5,
+        "day": null,
+        "item": "posters",
+        "negative": true,
+        "recipient": "Joelle",
+        "verb": "show"
+      }
+    ],
+    "family": "time",
+    "id": "qc23-report",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "To Joelle, Ramona did not show 5 posters. The clerk issued the report on 2026-06-29. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "copy",
+    "cluster": "qc13",
+    "facts": [],
+    "family": "scope",
+    "id": "qc13-copy",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Elio did not lend 9 posters to Ansel on 2025-06-24. The bulletin repeated the rumor word for word."
+  },
+  {
+    "anchor": null,
+    "case": "nominal",
+    "cluster": "qc22",
+    "facts": [
+      {
+        "actor": "Odessa",
+        "count": 8,
+        "day": "2026-05-23",
+        "item": "maps",
+        "negative": true,
+        "recipient": "Yuri",
+        "verb": "transfer"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc22-nominal",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The transfer of 8 maps from Odessa to Yuri did not occur on 2026-05-23."
+  },
+  {
+    "anchor": null,
+    "case": "known_alias",
+    "cluster": "qc15",
+    "facts": [
+      {
+        "actor": "Joris",
+        "count": 10,
+        "day": "2025-09-06",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Saskia",
+        "verb": "give"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc15-known_alias",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Joris gave 10 stamps to Saskia on 2025-09-06."
+  },
+  {
+    "anchor": null,
+    "case": "background",
+    "cluster": "qc08",
+    "facts": [
+      {
+        "actor": "Cormac",
+        "count": 5,
+        "day": null,
+        "item": "coins",
+        "negative": true,
+        "recipient": "Soren",
+        "verb": "sell"
+      }
+    ],
+    "family": "time",
+    "id": "qc08-background",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Cormac did not sell 5 coins to Soren. The clerk issued the report. The lobby reopened on 2024-12-21."
+  },
+  {
+    "anchor": null,
+    "case": "report",
+    "cluster": "qc06",
+    "facts": [
+      {
+        "actor": "Iris",
+        "count": 11,
+        "day": null,
+        "item": "tickets",
+        "negative": true,
+        "recipient": "Esme",
+        "verb": "send"
+      }
+    ],
+    "family": "time",
+    "id": "qc06-report",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Iris did not send 11 tickets to Esme. The clerk issued the report on 2024-10-08. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "inflection",
+    "cluster": "qc02",
+    "facts": [
+      {
+        "actor": "Luca",
+        "count": 7,
+        "day": "2024-05-13",
+        "item": "cards",
+        "negative": true,
+        "recipient": "Omar",
+        "verb": "sell"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc02-inflection",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Luca had not sold 7 cards to Omar on 2024-05-13."
+  },
+  {
+    "anchor": null,
+    "case": "nominal",
+    "cluster": "qc18",
+    "facts": [
+      {
+        "actor": "Silas",
+        "count": 6,
+        "day": "2025-12-26",
+        "item": "maps",
+        "negative": true,
+        "recipient": "Hamish",
+        "verb": "dispatch"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc18-nominal",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The dispatch of 6 maps from Silas to Hamish did not occur on 2025-12-26."
+  },
+  {
+    "anchor": null,
+    "case": "background",
+    "cluster": "qc16",
+    "facts": [
+      {
+        "actor": "Carmen",
+        "count": 9,
+        "day": null,
+        "item": "coins",
+        "negative": false,
+        "recipient": "Kalila",
+        "verb": "mail"
+      }
+    ],
+    "family": "time",
+    "id": "qc16-background",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Carmen mailed 9 coins to Kalila. The clerk issued the report. The lobby reopened on 2025-10-13."
+  },
+  {
+    "anchor": null,
+    "case": "nominal",
+    "cluster": "qc20",
+    "facts": [
+      {
+        "actor": "Bram",
+        "count": 11,
+        "day": "2026-03-10",
+        "item": "letters",
+        "negative": false,
+        "recipient": "Vaughn",
+        "verb": "hand over"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc20-nominal",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The handover of 11 letters from Bram to Vaughn occurred on 2026-03-10."
+  },
+  {
+    "anchor": null,
+    "case": "novel",
+    "cluster": "qc20",
+    "facts": [
+      {
+        "actor": "Bram",
+        "count": 11,
+        "day": "2026-03-10",
+        "item": "letters",
+        "negative": false,
+        "recipient": "Vaughn",
+        "verb": "hand over"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc20-novel",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Bram handed over 11 letters to Vaughn on 2026-03-10."
+  },
+  {
+    "anchor": null,
+    "case": "report",
+    "cluster": "qc08",
+    "facts": [
+      {
+        "actor": "Cormac",
+        "count": 5,
+        "day": null,
+        "item": "coins",
+        "negative": true,
+        "recipient": "Soren",
+        "verb": "sell"
+      }
+    ],
+    "family": "time",
+    "id": "qc08-report",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Cormac did not sell 5 coins to Soren. The clerk issued the report on 2024-12-21. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "unanchored",
+    "cluster": "qc23",
+    "facts": [
+      {
+        "actor": "Ramona",
+        "count": 5,
+        "day": "unknown",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Joelle",
+        "verb": "show"
+      }
+    ],
+    "family": "clock",
+    "id": "qc23-unanchored",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Ramona did not show 5 posters to Joelle yesterday."
+  },
+  {
+    "anchor": "2025-06-25",
+    "case": "anchored",
+    "cluster": "qc13",
+    "facts": [
+      {
+        "actor": "Elio",
+        "count": 9,
+        "day": "2025-06-24",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Ansel",
+        "verb": "lend"
+      }
+    ],
+    "family": "clock",
+    "id": "qc13-anchored",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Elio did not lend 9 posters to Ansel yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "novel_alias",
+    "cluster": "qc08",
+    "facts": [
+      {
+        "actor": "Quinn",
+        "count": 5,
+        "day": "2024-12-21",
+        "item": "coins",
+        "negative": true,
+        "recipient": "Kian",
+        "verb": "donate"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc08-novel_alias",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Quinn did not donate 5 coins to Kian on 2024-12-21."
+  },
+  {
+    "anchor": null,
+    "case": "separate",
+    "cluster": "qc19",
+    "facts": [
+      {
+        "actor": "Dorian",
+        "count": 9,
+        "day": "2026-02-01",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Emilia",
+        "verb": "lend"
+      },
+      {
+        "actor": "Dorian",
+        "count": 9,
+        "day": "2026-02-02",
+        "item": "stamps",
+        "negative": true,
+        "recipient": "Emilia",
+        "verb": "lend"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc19-separate",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Dorian lent 9 stamps to Emilia on 2026-02-01. Dorian did not lend 9 stamps to Emilia on 2026-02-02."
+  },
+  {
+    "anchor": null,
+    "case": "inflection",
+    "cluster": "qc00",
+    "facts": [
+      {
+        "actor": "Ravi",
+        "count": 8,
+        "day": "2024-02-29",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Aria",
+        "verb": "send"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc00-inflection",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Ravi had sent 8 posters to Aria on 2024-02-29."
+  },
+  {
+    "anchor": null,
+    "case": "manner",
+    "cluster": "qc08",
+    "facts": [],
+    "family": "scope",
+    "id": "qc08-manner",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Cormac did not directly sell 5 coins to Soren on 2024-12-21."
+  },
+  {
+    "anchor": null,
+    "case": "conflict",
+    "cluster": "qc09",
+    "facts": [],
+    "family": "repeated",
+    "id": "qc09-conflict",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Alton gave 3 posters to Beatrix on 2025-01-27. Alton did not give 3 posters to Beatrix on 2025-01-27."
+  },
+  {
+    "anchor": null,
+    "case": "known_alias",
+    "cluster": "qc02",
+    "facts": [
+      {
+        "actor": "Pavel",
+        "count": 7,
+        "day": "2024-05-13",
+        "item": "cards",
+        "negative": true,
+        "recipient": "Zephyr",
+        "verb": "sell"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc02-known_alias",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Pavel did not sell 7 cards to Zephyr on 2024-05-13."
+  },
+  {
+    "anchor": null,
+    "case": "conflict",
+    "cluster": "qc00",
+    "facts": [],
+    "family": "repeated",
+    "id": "qc00-conflict",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Ravi sent 8 posters to Aria on 2024-02-29. Ravi did not send 8 posters to Aria on 2024-02-29."
+  },
+  {
+    "anchor": null,
+    "case": "known",
+    "cluster": "qc23",
+    "facts": [
+      {
+        "actor": "Ramona",
+        "count": 5,
+        "day": "2026-06-29",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Joelle",
+        "verb": "show"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc23-known",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Ramona did not show 5 posters to Joelle on 2026-06-29."
+  },
+  {
+    "anchor": null,
+    "case": "known",
+    "cluster": "qc13",
+    "facts": [
+      {
+        "actor": "Elio",
+        "count": 9,
+        "day": "2025-06-24",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Ansel",
+        "verb": "lend"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc13-known",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Elio did not lend 9 posters to Ansel on 2025-06-24."
+  },
+  {
+    "anchor": null,
+    "case": "event",
+    "cluster": "qc02",
+    "facts": [
+      {
+        "actor": "Luca",
+        "count": 7,
+        "day": "2024-05-13",
+        "item": "cards",
+        "negative": true,
+        "recipient": "Omar",
+        "verb": "sell"
+      }
+    ],
+    "family": "time",
+    "id": "qc02-event",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Luca did not sell 7 cards to Omar on 2024-05-13. The clerk issued the report. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "background",
+    "cluster": "qc23",
+    "facts": [
+      {
+        "actor": "Ramona",
+        "count": 5,
+        "day": null,
+        "item": "posters",
+        "negative": true,
+        "recipient": "Joelle",
+        "verb": "show"
+      }
+    ],
+    "family": "time",
+    "id": "qc23-background",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "To Joelle, Ramona did not show 5 posters. The clerk issued the report. The lobby reopened on 2026-06-29."
+  },
+  {
+    "anchor": null,
+    "case": "report",
+    "cluster": "qc17",
+    "facts": [
+      {
+        "actor": "Imani",
+        "count": 2,
+        "day": null,
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Tobias",
+        "verb": "show"
+      }
+    ],
+    "family": "time",
+    "id": "qc17-report",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "To Tobias, Imani showed 2 stamps. The clerk issued the report on 2025-11-19. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "separate",
+    "cluster": "qc16",
+    "facts": [
+      {
+        "actor": "Carmen",
+        "count": 9,
+        "day": "2025-10-13",
+        "item": "coins",
+        "negative": false,
+        "recipient": "Kalila",
+        "verb": "mail"
+      },
+      {
+        "actor": "Carmen",
+        "count": 9,
+        "day": "2025-10-14",
+        "item": "coins",
+        "negative": true,
+        "recipient": "Kalila",
+        "verb": "mail"
+      }
+    ],
+    "family": "repeated",
+    "id": "qc16-separate",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Carmen mailed 9 coins to Kalila on 2025-10-13. Carmen did not mail 9 coins to Kalila on 2025-10-14."
+  },
+  {
+    "anchor": null,
+    "case": "known_alias",
+    "cluster": "qc20",
+    "facts": [
+      {
+        "actor": "Uma",
+        "count": 11,
+        "day": "2026-03-10",
+        "item": "letters",
+        "negative": false,
+        "recipient": "Xavier",
+        "verb": "sell"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc20-known_alias",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Uma sold 11 letters to Xavier on 2026-03-10."
+  },
+  {
+    "anchor": null,
+    "case": "conflict",
+    "cluster": "qc12",
+    "facts": [],
+    "family": "repeated",
+    "id": "qc12-conflict",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Yasmin sent 6 posters to Greta on 2025-05-18. Yasmin did not send 6 posters to Greta on 2025-05-18."
+  },
+  {
+    "anchor": null,
+    "case": "novel",
+    "cluster": "qc18",
+    "facts": [
+      {
+        "actor": "Silas",
+        "count": 6,
+        "day": "2025-12-26",
+        "item": "maps",
+        "negative": true,
+        "recipient": "Hamish",
+        "verb": "dispatch"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc18-novel",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Silas did not dispatch 6 maps to Hamish on 2025-12-26."
+  },
+  {
+    "anchor": null,
+    "case": "known",
+    "cluster": "qc07",
+    "facts": [
+      {
+        "actor": "Nora",
+        "count": 11,
+        "day": "2024-11-14",
+        "item": "stamps",
+        "negative": true,
+        "recipient": "David",
+        "verb": "lend"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc07-known",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Nora did not lend 11 stamps to David on 2024-11-14."
+  },
+  {
+    "anchor": null,
+    "case": "question",
+    "cluster": "qc18",
+    "facts": [],
+    "family": "scope",
+    "id": "qc18-question",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Did Silas send 6 maps to Hamish on 2025-12-26?"
+  },
+  {
+    "anchor": null,
+    "case": "known",
+    "cluster": "qc08",
+    "facts": [
+      {
+        "actor": "Cormac",
+        "count": 5,
+        "day": "2024-12-21",
+        "item": "coins",
+        "negative": true,
+        "recipient": "Soren",
+        "verb": "sell"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc08-known",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Cormac did not sell 5 coins to Soren on 2024-12-21."
+  },
+  {
+    "anchor": null,
+    "case": "confirmed",
+    "cluster": "qc16",
+    "facts": [
+      {
+        "actor": "Carmen",
+        "count": 9,
+        "day": "2025-10-13",
+        "item": "coins",
+        "negative": false,
+        "recipient": "Kalila",
+        "verb": "mail"
+      }
+    ],
+    "family": "scope",
+    "id": "qc16-confirmed",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Carmen mailed 9 coins to Kalila on 2025-10-13. An independent audit confirmed that Carmen mailed 9 coins to Kalila on 2025-10-13."
+  },
+  {
+    "anchor": null,
+    "case": "inflection",
+    "cluster": "qc06",
+    "facts": [
+      {
+        "actor": "Iris",
+        "count": 11,
+        "day": "2024-10-08",
+        "item": "tickets",
+        "negative": true,
+        "recipient": "Esme",
+        "verb": "send"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc06-inflection",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Iris had not sent 11 tickets to Esme on 2024-10-08."
+  },
+  {
+    "anchor": null,
+    "case": "rumor",
+    "cluster": "qc06",
+    "facts": [],
+    "family": "scope",
+    "id": "qc06-rumor",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Iris did not send 11 tickets to Esme on 2024-10-08."
+  },
+  {
+    "anchor": null,
+    "case": "novel_alias",
+    "cluster": "qc10",
+    "facts": [
+      {
+        "actor": "Renata",
+        "count": 3,
+        "day": "2025-03-05",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Gideon",
+        "verb": "dispatch"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc10-novel_alias",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Renata dispatched 3 stamps to Gideon on 2025-03-05."
+  },
+  {
+    "anchor": null,
+    "case": "event",
+    "cluster": "qc06",
+    "facts": [
+      {
+        "actor": "Iris",
+        "count": 11,
+        "day": "2024-10-08",
+        "item": "tickets",
+        "negative": true,
+        "recipient": "Esme",
+        "verb": "send"
+      }
+    ],
+    "family": "time",
+    "id": "qc06-event",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Iris did not send 11 tickets to Esme on 2024-10-08. The clerk issued the report. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "unanchored",
+    "cluster": "qc00",
+    "facts": [
+      {
+        "actor": "Ravi",
+        "count": 8,
+        "day": "unknown",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Aria",
+        "verb": "send"
+      }
+    ],
+    "family": "clock",
+    "id": "qc00-unanchored",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Ravi sent 8 posters to Aria yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "unanchored",
+    "cluster": "qc03",
+    "facts": [
+      {
+        "actor": "Zane",
+        "count": 6,
+        "day": "unknown",
+        "item": "books",
+        "negative": true,
+        "recipient": "June",
+        "verb": "give"
+      }
+    ],
+    "family": "clock",
+    "id": "qc03-unanchored",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Zane did not give 6 books to June yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "event",
+    "cluster": "qc21",
+    "facts": [
+      {
+        "actor": "Keiko",
+        "count": 2,
+        "day": "2026-04-16",
+        "item": "photos",
+        "negative": false,
+        "recipient": "Reva",
+        "verb": "give"
+      }
+    ],
+    "family": "time",
+    "id": "qc21-event",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "To Reva, Keiko gave 2 photos on 2026-04-16. The clerk issued the report. The lobby reopened."
+  },
+  {
+    "anchor": "2026-03-11",
+    "case": "anchored",
+    "cluster": "qc20",
+    "facts": [
+      {
+        "actor": "Bram",
+        "count": 11,
+        "day": "2026-03-10",
+        "item": "letters",
+        "negative": false,
+        "recipient": "Vaughn",
+        "verb": "sell"
+      }
+    ],
+    "family": "clock",
+    "id": "qc20-anchored",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Bram sold 11 letters to Vaughn yesterday."
+  },
+  {
+    "anchor": "2026-06-30",
+    "case": "anchored",
+    "cluster": "qc23",
+    "facts": [
+      {
+        "actor": "Ramona",
+        "count": 5,
+        "day": "2026-06-29",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Joelle",
+        "verb": "show"
+      }
+    ],
+    "family": "clock",
+    "id": "qc23-anchored",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Ramona did not show 5 posters to Joelle yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "report",
+    "cluster": "qc02",
+    "facts": [
+      {
+        "actor": "Luca",
+        "count": 7,
+        "day": null,
+        "item": "cards",
+        "negative": true,
+        "recipient": "Omar",
+        "verb": "sell"
+      }
+    ],
+    "family": "time",
+    "id": "qc02-report",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Luca did not sell 7 cards to Omar. The clerk issued the report on 2024-05-13. The lobby reopened."
+  },
+  {
+    "anchor": null,
+    "case": "copy",
+    "cluster": "qc07",
+    "facts": [],
+    "family": "scope",
+    "id": "qc07-copy",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Nora did not lend 11 stamps to David on 2024-11-14. The bulletin repeated the rumor word for word."
+  },
+  {
+    "anchor": null,
+    "case": "rumor",
+    "cluster": "qc02",
+    "facts": [],
+    "family": "scope",
+    "id": "qc02-rumor",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Luca did not sell 7 cards to Omar on 2024-05-13."
+  },
+  {
+    "anchor": null,
+    "case": "known_alias",
+    "cluster": "qc03",
+    "facts": [
+      {
+        "actor": "Acacia",
+        "count": 6,
+        "day": "2024-06-19",
+        "item": "books",
+        "negative": true,
+        "recipient": "Imogen",
+        "verb": "give"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc03-known_alias",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Acacia did not give 6 books to Imogen on 2024-06-19."
+  },
+  {
+    "anchor": null,
+    "case": "known",
+    "cluster": "qc10",
+    "facts": [
+      {
+        "actor": "Vida",
+        "count": 3,
+        "day": "2025-03-05",
+        "item": "stamps",
+        "negative": false,
+        "recipient": "Orson",
+        "verb": "mail"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc10-known",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Vida mailed 3 stamps to Orson on 2025-03-05."
+  },
+  {
+    "anchor": null,
+    "case": "nominal",
+    "cluster": "qc07",
+    "facts": [
+      {
+        "actor": "Nora",
+        "count": 11,
+        "day": "2024-11-14",
+        "item": "stamps",
+        "negative": true,
+        "recipient": "David",
+        "verb": "ship"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc07-nominal",
+    "people": "known",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "The shipment of 11 stamps from Nora to David did not occur on 2024-11-14."
+  },
+  {
+    "anchor": null,
+    "case": "manner",
+    "cluster": "qc20",
+    "facts": [],
+    "family": "scope",
+    "id": "qc20-manner",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Bram did not directly sell 11 letters to Vaughn on 2026-03-10."
+  },
+  {
+    "anchor": null,
+    "case": "confirmed",
+    "cluster": "qc14",
+    "facts": [
+      {
+        "actor": "Dominic",
+        "count": 8,
+        "day": "2025-07-31",
+        "item": "tickets",
+        "negative": false,
+        "recipient": "Amara",
+        "verb": "sell"
+      }
+    ],
+    "family": "scope",
+    "id": "qc14-confirmed",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Dominic sold 8 tickets to Amara on 2025-07-31. An independent audit confirmed that Dominic sold 8 tickets to Amara on 2025-07-31."
+  },
+  {
+    "anchor": null,
+    "case": "question",
+    "cluster": "qc10",
+    "facts": [],
+    "family": "scope",
+    "id": "qc10-question",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Did Vida mail 3 stamps to Orson on 2025-03-05?"
+  },
+  {
+    "anchor": null,
+    "case": "novel_alias",
+    "cluster": "qc04",
+    "facts": [
+      {
+        "actor": "Vance",
+        "count": 4,
+        "day": "2024-07-26",
+        "item": "posters",
+        "negative": false,
+        "recipient": "Xenia",
+        "verb": "hand over"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc04-novel_alias",
+    "people": "unfamiliar",
+    "predicate": "unfamiliar",
+    "split": "test",
+    "text": "Vance handed over 4 posters to Xenia on 2024-07-26."
+  },
+  {
+    "anchor": null,
+    "case": "copy",
+    "cluster": "qc05",
+    "facts": [],
+    "family": "scope",
+    "id": "qc05-copy",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "A rumor circulated that Priya showed 4 maps to Cleo on 2024-09-01. The bulletin repeated the rumor word for word."
+  },
+  {
+    "anchor": "2024-09-02",
+    "case": "anchored",
+    "cluster": "qc05",
+    "facts": [
+      {
+        "actor": "Priya",
+        "count": 4,
+        "day": "2024-09-01",
+        "item": "maps",
+        "negative": false,
+        "recipient": "Cleo",
+        "verb": "show"
+      }
+    ],
+    "family": "clock",
+    "id": "qc05-anchored",
+    "people": "known",
+    "predicate": "known",
+    "split": "test",
+    "text": "Priya showed 4 maps to Cleo yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "unanchored",
+    "cluster": "qc21",
+    "facts": [
+      {
+        "actor": "Keiko",
+        "count": 2,
+        "day": "unknown",
+        "item": "photos",
+        "negative": false,
+        "recipient": "Reva",
+        "verb": "give"
+      }
+    ],
+    "family": "clock",
+    "id": "qc21-unanchored",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Keiko gave 2 photos to Reva yesterday."
+  },
+  {
+    "anchor": null,
+    "case": "known_alias",
+    "cluster": "qc08",
+    "facts": [
+      {
+        "actor": "Quinn",
+        "count": 5,
+        "day": "2024-12-21",
+        "item": "coins",
+        "negative": true,
+        "recipient": "Kian",
+        "verb": "sell"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc08-known_alias",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Quinn did not sell 5 coins to Kian on 2024-12-21."
+  },
+  {
+    "anchor": null,
+    "case": "inflection",
+    "cluster": "qc12",
+    "facts": [
+      {
+        "actor": "Yasmin",
+        "count": 6,
+        "day": "2025-05-18",
+        "item": "posters",
+        "negative": true,
+        "recipient": "Greta",
+        "verb": "send"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc12-inflection",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Yasmin had not sent 6 posters to Greta on 2025-05-18."
+  },
+  {
+    "anchor": null,
+    "case": "known_alias",
+    "cluster": "qc07",
+    "facts": [
+      {
+        "actor": "Pascal",
+        "count": 11,
+        "day": "2024-11-14",
+        "item": "stamps",
+        "negative": true,
+        "recipient": "Fenna",
+        "verb": "lend"
+      }
+    ],
+    "family": "lexical",
+    "id": "qc07-known_alias",
+    "people": "unfamiliar",
+    "predicate": "known",
+    "split": "test",
+    "text": "Pascal did not lend 11 stamps to Fenna on 2024-11-14."
+  }
+]

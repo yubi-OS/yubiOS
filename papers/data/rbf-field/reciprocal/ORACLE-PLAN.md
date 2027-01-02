@@ -1,0 +1,7 @@
+# Q7 local oracle replay
+
+Use the checked-in hierarchy oracle in tools/spectral-standard/jev-spectral.js. Supply its grayscale input in memory and compose it with the checked-in edge and taste modules, following test_oracle_route.mjs. Use archived Cloudflare BGE-M3 vectors. This experiment requires no network, bearer, database or persisted map. The deployment route is background documentation.
+
+Use the hash-verified Q13 bank and its 404 references. Recompute the Q9 16/64 landmark memberships separately on the native and powered vectors. Represent each occupied reference pattern by the normalized mean of its members’ PC1–3 unit directions using one sign-fixed native reference PCA frame. Render each centroid once. For the point-map comparison also measure the local ontology-field focal-prefix, bit-code and fixed-chord sphere classes on the same references. Report the Q9 inventory and the point-map-style inventory separately.
+
+Use a 64 × 64 canvas, north-pole stereographic projection, ±2 chart units at unit zoom, filled radius-three pixel disks, and omit centers outside the canvas. Cross both ambient charts with both documented display scales (0.78 and 1.38) to distinguish an embedding change from resizing the image. Freeze 64 walkers and seed 42. Record all raster bytes, source hashes, class counts, offscreen centers, component counts, fit quality, and the oracle's literal verdict. A low-confidence fit or an insufficient result stays in the record. The earlier spectral family-label null tests hierarchy separately.

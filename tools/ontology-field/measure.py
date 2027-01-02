@@ -17,15 +17,22 @@ from phonon import walsh_hadamard
 from spectral_decomposer import real_sh_matrix, shares_from_points
 
 
-def project(x, ref):
+def project(x, ref, *, chart_pole=None, power=None):
     a = x[ref]
     mu = a.mean(axis=0)
-    pole = normalize(mu[None])[0]
+    axis = mu if chart_pole is None else np.asarray(chart_pole, dtype=float)
+    if axis.shape != mu.shape:
+        raise ValueError("pole dimension mismatch")
+    pole = normalize(axis[None])[0]
     h = (x @ pole)[:, None]
     if np.any(1 + h < 1e-12):
         raise ValueError("antipodal projection")
     plane = (x - h * pole) / (1 + h)
     scale = 1 / np.sqrt(np.mean(np.sum(plane[ref] ** 2, axis=1)))
+    if power is not None:
+        if not np.isfinite(power) or power <= 0:
+            raise ValueError("power must be finite and positive")
+        scale = float(power)
     w = scale * plane
     r2 = np.sum(w * w, axis=1, keepdims=True)
     powered = (2 * w + (1 - r2) * pole) / (1 + r2)

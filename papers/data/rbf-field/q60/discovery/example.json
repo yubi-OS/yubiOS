@@ -1,0 +1,111 @@
+{
+  "archive": {
+    "063741833474a8ff": {
+      "serial": null,
+      "text": "No more than one mailing of urns between Caro and Deva occurred on Wednesday morning at North."
+    },
+    "352888aa3a389df5": {
+      "serial": 2,
+      "text": "Exactly 3 ribbons were mailed to Caro by Deva on Wednesday morning at South."
+    },
+    "43894fcaf0975a28": {
+      "serial": 1,
+      "text": "On Wednesday morning at North, Deva mailed exactly 3 ribbons to Caro."
+    },
+    "8a0f1ef3a33670a6": {
+      "serial": null,
+      "text": "On Wednesday morning at South, Deva mailed exactly 3 urns to Caro."
+    },
+    "a7a44f3d207af2fc": {
+      "serial": 3,
+      "text": "On Wednesday morning, Caro mailed exactly 3 ribbons to Deva."
+    },
+    "e155576ef5088ae9": {
+      "serial": null,
+      "text": "\"No more than one mailing of ribbons between Caro and Deva occurred on Wednesday morning at North.\""
+    },
+    "e942788f2e90bc58": {
+      "serial": null,
+      "text": "No more than one mailing of ribbons between Caro and Deva was planned on Wednesday morning at South."
+    },
+    "f88a1fb3dde0b1f3": {
+      "serial": null,
+      "text": "Exactly 3 urns were mailed to Deva by Caro on Wednesday morning at North."
+    }
+  },
+  "search": {
+    "manifest": {
+      "query": "f55e954f25f500f83071a306fb683676b3a1dba5230dd741b6f33a30cd9367e2",
+      "receipts": {
+        "063741833474a8ff": "ebd2d9ed34f34484f56a4648390da02013e91a52c190534e9d3e6948527c9bd0",
+        "352888aa3a389df5": "849ff19ee25bd407e0e2b8d7231aeffa8426dcdb1ccd0f90d2bc56fa6b5e64b7",
+        "43894fcaf0975a28": "301fab9110a4d3f6965bc3cdbcf37a41195e3e1609b68380c5c6c16623f6d4ed",
+        "8a0f1ef3a33670a6": "d970ecedfe7f3b6fb17f0b1cebd7df01c5266f37d49083388826de2834afc233",
+        "a7a44f3d207af2fc": "9089eabc7ff57c573a427b08439894b2a10bcbc7a128bf70ecca12358e215c5c",
+        "e155576ef5088ae9": "78a8a5c39ed2c97785e1e36ffd19881c462c5137b7180c20af971e5978167367",
+        "e942788f2e90bc58": "01945bdccb3da6b29c50d72420736b221570a41ccbd20f106fb417b4b417b43c",
+        "f88a1fb3dde0b1f3": "850503c9ff3c71b8200c01bf582b811dedd42c098e2f25e31bdc00ad26afc3a6"
+      },
+      "reports": 3
+    },
+    "query": "On Wednesday morning at North, Deva mailed exactly 3 ribbons to Caro.",
+    "records": {
+      "063741833474a8ff": {
+        "body": {
+          "serial": null,
+          "text": "No more than one mailing of urns between Caro and Deva occurred on Wednesday morning at North."
+        },
+        "title": "Inventory memo"
+      },
+      "352888aa3a389df5": {
+        "body": {
+          "serial": 2,
+          "text": "Exactly 3 ribbons were mailed to Caro by Deva on Wednesday morning at South."
+        },
+        "title": "Dispatch journal"
+      },
+      "43894fcaf0975a28": {
+        "body": {
+          "serial": 1,
+          "text": "On Wednesday morning at North, Deva mailed exactly 3 ribbons to Caro."
+        },
+        "title": "North desk circular"
+      },
+      "8a0f1ef3a33670a6": {
+        "body": {
+          "serial": null,
+          "text": "On Wednesday morning at South, Deva mailed exactly 3 urns to Caro."
+        },
+        "title": "Inventory memo"
+      },
+      "a7a44f3d207af2fc": {
+        "body": {
+          "serial": 3,
+          "text": "On Wednesday morning, Caro mailed exactly 3 ribbons to Deva."
+        },
+        "title": "Shift report"
+      },
+      "e155576ef5088ae9": {
+        "body": {
+          "serial": null,
+          "text": "No more than one mailing of ribbons between Caro and Deva occurred on Wednesday morning at North."
+        },
+        "title": "North desk circular"
+      },
+      "e942788f2e90bc58": {
+        "body": {
+          "serial": null,
+          "text": "No more than one mailing of ribbons between Caro and Deva was planned on Wednesday morning at South."
+        },
+        "title": "South desk circular"
+      },
+      "f88a1fb3dde0b1f3": {
+        "body": {
+          "serial": null,
+          "text": "Exactly 3 urns were mailed to Deva by Caro on Wednesday morning at North."
+        },
+        "title": "Shift report"
+      }
+    }
+  }
+}

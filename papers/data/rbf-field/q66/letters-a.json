@@ -1,0 +1,543 @@
+{
+  "lincoln-46": [
+    {
+      "span": [
+        122,
+        130
+      ],
+      "actor": "Marcy",
+      "recipient": "Lincoln",
+      "verb": "receive",
+      "count": null,
+      "item": "despatch",
+      "negative": false,
+      "day": "1862-05-29",
+      "owner": "Lincoln",
+      "status": "asserted"
+    }
+  ],
+  "lincoln-56": [
+    {
+      "span": [
+        134,
+        138
+      ],
+      "actor": "Lincoln",
+      "recipient": "McDowell",
+      "verb": "send",
+      "count": null,
+      "item": "despatch",
+      "negative": false,
+      "day": null,
+      "owner": "Lincoln",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        159,
+        167
+      ],
+      "actor": "Saxton",
+      "recipient": "Lincoln",
+      "verb": "receive",
+      "count": null,
+      "item": "despatch",
+      "negative": false,
+      "day": "1862-05-30",
+      "owner": "Lincoln",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        962,
+        966
+      ],
+      "actor": "Lincoln",
+      "recipient": "Fremont",
+      "verb": "send",
+      "count": null,
+      "item": "copy",
+      "negative": false,
+      "day": null,
+      "owner": "Lincoln",
+      "status": "asserted"
+    }
+  ],
+  "lincoln-64": [
+    {
+      "span": [
+        167,
+        175
+      ],
+      "actor": "McClellan",
+      "recipient": "Lincoln",
+      "verb": "receive",
+      "count": null,
+      "item": "despatch",
+      "negative": false,
+      "day": null,
+      "owner": "Lincoln",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        217,
+        225
+      ],
+      "actor": "Halleck",
+      "recipient": "Lincoln",
+      "verb": "receive",
+      "count": null,
+      "item": "answer",
+      "negative": false,
+      "day": "1862-06-07",
+      "owner": "Lincoln",
+      "status": "asserted"
+    }
+  ],
+  "lincoln-77": [
+    {
+      "span": [
+        116,
+        124
+      ],
+      "actor": "McClellan",
+      "recipient": "Lincoln",
+      "verb": "receive",
+      "count": null,
+      "item": "despatch",
+      "negative": false,
+      "day": "1862-06-19",
+      "owner": "Lincoln",
+      "status": "asserted"
+    }
+  ],
+  "lincoln-518": [
+    {
+      "span": [
+        251,
+        255
+      ],
+      "actor": "man",
+      "recipient": "Lincoln",
+      "verb": "give",
+      "count": null,
+      "item": "paper",
+      "negative": false,
+      "day": null,
+      "owner": "Lincoln",
+      "status": "asserted"
+    }
+  ],
+  "lincoln-529": [
+    {
+      "span": [
+        139,
+        143
+      ],
+      "actor": "Lincoln",
+      "recipient": "Johnson",
+      "verb": "send",
+      "count": null,
+      "item": "paper",
+      "negative": false,
+      "day": "1863-09-19",
+      "owner": "Lincoln",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        934,
+        939
+      ],
+      "actor": "Secretary of War",
+      "recipient": "Johnson",
+      "verb": "give",
+      "count": null,
+      "item": "order",
+      "negative": false,
+      "day": null,
+      "owner": "Lincoln",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        934,
+        939
+      ],
+      "actor": "Secretary of War",
+      "recipient": "Johnson",
+      "verb": "give",
+      "count": null,
+      "item": "instruction",
+      "negative": false,
+      "day": null,
+      "owner": "Lincoln",
+      "status": "asserted"
+    }
+  ],
+  "lincoln-545": [
+    {
+      "span": [
+        375,
+        379
+      ],
+      "actor": "Meade",
+      "recipient": "Lincoln",
+      "verb": "send",
+      "count": null,
+      "item": "copy",
+      "negative": false,
+      "day": null,
+      "owner": "Lincoln",
+      "status": "request"
+    }
+  ],
+  "lincoln-582": [
+    {
+      "span": [
+        201,
+        205
+      ],
+      "actor": "Lincoln",
+      "recipient": "Washburne",
+      "verb": "send",
+      "count": null,
+      "item": "leave",
+      "negative": false,
+      "day": null,
+      "owner": "Lincoln",
+      "status": "asserted"
+    }
+  ],
+  "austen-11": [
+    {
+      "span": [
+        705,
+        712
+      ],
+      "actor": "Pearson",
+      "recipient": "Austen",
+      "verb": "receive",
+      "count": null,
+      "item": "answer",
+      "negative": false,
+      "day": "unknown",
+      "owner": "Austen",
+      "status": "uncertain"
+    },
+    {
+      "span": [
+        1026,
+        1032
+      ],
+      "actor": "Pearson",
+      "recipient": "Austen",
+      "verb": "answer",
+      "count": null,
+      "item": "letter",
+      "negative": false,
+      "day": null,
+      "owner": "Austen",
+      "status": "request"
+    }
+  ],
+  "austen-12": [
+    {
+      "span": [
+        342,
+        346
+      ],
+      "actor": "Austen",
+      "recipient": "Cassandra",
+      "verb": "send",
+      "count": null,
+      "item": "continuation",
+      "negative": false,
+      "day": "1798-10-24",
+      "owner": "Austen",
+      "status": "uncertain"
+    },
+    {
+      "span": [
+        2835,
+        2838
+      ],
+      "actor": "library",
+      "recipient": "father",
+      "verb": "get",
+      "count": null,
+      "item": "book",
+      "negative": false,
+      "day": null,
+      "owner": "Austen",
+      "status": "asserted"
+    }
+  ],
+  "austen-25": [
+    {
+      "span": [
+        248,
+        255
+      ],
+      "actor": "Austen",
+      "recipient": "Cassandra",
+      "verb": "receive",
+      "count": null,
+      "item": "letter",
+      "negative": false,
+      "day": "unknown",
+      "owner": "Austen",
+      "status": "uncertain"
+    },
+    {
+      "span": [
+        344,
+        352
+      ],
+      "actor": "Cassandra",
+      "recipient": "Austen",
+      "verb": "receive",
+      "count": null,
+      "item": "letter",
+      "negative": false,
+      "day": "unknown",
+      "owner": "Austen",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        2673,
+        2679
+      ],
+      "actor": "Austen",
+      "recipient": "Anna",
+      "verb": "give",
+      "count": null,
+      "item": "cabinet",
+      "negative": false,
+      "day": null,
+      "owner": "Austen",
+      "status": "uncertain"
+    }
+  ],
+  "austen-49": [
+    {
+      "span": [
+        1009,
+        1015
+      ],
+      "actor": "we",
+      "recipient": "Harrington",
+      "verb": "pay",
+      "count": null,
+      "item": "money",
+      "negative": false,
+      "day": "unknown",
+      "owner": "Austen",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        1310,
+        1313
+      ],
+      "actor": "shop",
+      "recipient": "Austen",
+      "verb": "get",
+      "count": null,
+      "item": "glove",
+      "negative": false,
+      "day": "unknown",
+      "owner": "Austen",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        1450,
+        1454
+      ],
+      "actor": "Austen",
+      "recipient": "shop",
+      "verb": "give",
+      "count": 4,
+      "item": "shilling",
+      "negative": false,
+      "day": "unknown",
+      "owner": "Austen",
+      "status": "asserted"
+    }
+  ],
+  "austen-43": [
+    {
+      "span": [
+        106,
+        110
+      ],
+      "actor": "Austen",
+      "recipient": "Cassandra",
+      "verb": "send",
+      "count": null,
+      "item": "letter",
+      "negative": false,
+      "day": "unknown",
+      "owner": "Austen",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        148,
+        152
+      ],
+      "actor": "Cassandra",
+      "recipient": "Austen",
+      "verb": "come",
+      "count": null,
+      "item": "letter",
+      "negative": false,
+      "day": null,
+      "owner": "Austen",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        213,
+        216
+      ],
+      "actor": "Eliza",
+      "recipient": "Austen",
+      "verb": "get",
+      "count": null,
+      "item": "frank",
+      "negative": false,
+      "day": null,
+      "owner": "Austen",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        1322,
+        1330
+      ],
+      "actor": "Henry",
+      "recipient": "Eliza",
+      "verb": "receive",
+      "count": null,
+      "item": "line",
+      "negative": false,
+      "day": "unknown",
+      "owner": "Austen",
+      "status": "asserted"
+    }
+  ],
+  "austen-62": [
+    {
+      "span": [
+        97,
+        105
+      ],
+      "actor": "Cassandra",
+      "recipient": "Austen",
+      "verb": "receive",
+      "count": null,
+      "item": "letter",
+      "negative": false,
+      "day": "unknown",
+      "owner": "Austen",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        1089,
+        1092
+      ],
+      "actor": "Gt. House",
+      "recipient": "we",
+      "verb": "have",
+      "count": null,
+      "item": "ham",
+      "negative": false,
+      "day": "unknown",
+      "owner": "Austen",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        1089,
+        1092
+      ],
+      "actor": "Gt. House",
+      "recipient": "we",
+      "verb": "have",
+      "count": 4,
+      "item": "leech",
+      "negative": false,
+      "day": "unknown",
+      "owner": "Austen",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        1278,
+        1282
+      ],
+      "actor": "Henry and Wm.",
+      "recipient": "Sackree",
+      "verb": "send",
+      "count": null,
+      "item": "shirt",
+      "negative": false,
+      "day": null,
+      "owner": "Sackree",
+      "status": "request"
+    },
+    {
+      "span": [
+        2930,
+        2937
+      ],
+      "actor": "Sharpe",
+      "recipient": "Austen",
+      "verb": "bring",
+      "count": null,
+      "item": "letter",
+      "negative": false,
+      "day": null,
+      "owner": "Austen",
+      "status": "asserted"
+    }
+  ],
+  "austen-30": [],
+  "austen-65": [
+    {
+      "span": [
+        779,
+        787
+      ],
+      "actor": "Anna",
+      "recipient": "Austen",
+      "verb": "receive",
+      "count": null,
+      "item": "envelope",
+      "negative": false,
+      "day": "1814-08-10",
+      "owner": "Austen",
+      "status": "asserted"
+    },
+    {
+      "span": [
+        1018,
+        1027
+      ],
+      "actor": "Anna",
+      "recipient": "Austen",
+      "verb": "receive",
+      "count": 3,
+      "item": "book",
+      "negative": false,
+      "day": "1814-08-16",
+      "owner": "Austen",
+      "status": "asserted"
+    }
+  ]
+}

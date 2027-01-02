@@ -1,0 +1,5 @@
+{
+  "motivation": "32 queries deferred in the transfer panel, all about counts. The initial interpretation covers inventory verbs and lacks independent event scopes. The transfer panel is now development only for the extension.",
+  "method": "Recognize integer ranges with inclusive suffixes. Bind each count to its predicate as well as its subject and counted noun. Keep independent totals separate, including under a change of verb. Decline unknown forms, impossible intersections and cycles. Require a complete parse.",
+  "design": "Freeze extension before viewing the separate 36-claim ledger challenge. Report initial interpreter, learned fallback and revised route after frame transport separately, including all deferrals and all mistakes. Do not pool with earlier panels. Fixed claim block bootstrap as before."
+}

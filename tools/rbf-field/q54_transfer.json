@@ -1,0 +1,362 @@
+[
+  {
+    "id": "b01",
+    "skill": "count",
+    "claim": "The bin contains exactly 14 spools.",
+    "support": "The bin contains at least 14 spools. The bin contains at most 14 spools. The bin contains exactly 13 buttons.",
+    "conflict": "The bin contains exactly 14 buttons. The bin contains at least 15 spools. The bin contains at most 18 spools.",
+    "missing": "The bin contains at least 14 spools. The bin contains at most 18 spools. The bin contains exactly 14 buttons."
+  },
+  {
+    "id": "b02",
+    "skill": "count",
+    "claim": "The orchard has at least 23 pears.",
+    "support": "The orchard has exactly 22 plums. The orchard has more than 22 pears.",
+    "conflict": "The orchard has at most 22 pears. The orchard has at least 23 plums.",
+    "missing": "The orchard has exactly 23 plums. The orchard has between 20 and 25 pears, inclusive."
+  },
+  {
+    "id": "b03",
+    "skill": "count",
+    "claim": "The clinic received at most 35 masks.",
+    "support": "The clinic received exactly 35 masks. The clinic received exactly 38 gowns.",
+    "conflict": "The clinic received fewer than 35 gowns. The clinic received more than 35 masks.",
+    "missing": "The clinic received exactly 35 gowns. The clinic received at least 33 masks."
+  },
+  {
+    "id": "b04",
+    "skill": "count",
+    "claim": "The library ordered more than 16 novels.",
+    "support": "The library ordered exactly 16 atlases. The library ordered between 17 and 24 novels, inclusive.",
+    "conflict": "The library ordered fewer than 17 novels. The library ordered exactly 21 atlases.",
+    "missing": "The library ordered more than 16 atlases. The library ordered at least 16 novels."
+  },
+  {
+    "id": "b05",
+    "skill": "count",
+    "claim": "The florist sold fewer than 31 roses.",
+    "support": "The florist sold at most 30 roses. The florist sold exactly 31 tulips.",
+    "conflict": "The florist sold exactly 30 tulips. The florist sold at least 31 roses.",
+    "missing": "The florist sold at most 31 roses. The florist sold fewer than 31 tulips."
+  },
+  {
+    "id": "b06",
+    "skill": "count",
+    "claim": "The exhibit includes between 8 and 12 portraits, inclusive.",
+    "support": "The exhibit includes more than 7 portraits. The exhibit includes fewer than 13 portraits. The exhibit includes exactly 18 landscapes.",
+    "conflict": "The exhibit includes exactly 12 landscapes. The exhibit includes at least 13 portraits. The exhibit includes fewer than 20 portraits.",
+    "missing": "The exhibit includes more than 9 portraits. The exhibit includes fewer than 16 portraits. The exhibit includes exactly 11 landscapes."
+  },
+  {
+    "id": "b07",
+    "skill": "count",
+    "claim": "The cart carries exactly 9 crates.",
+    "support": "The cart carries exactly 10 barrels. The cart carries more than 8 crates. The cart carries fewer than 10 crates.",
+    "conflict": "The cart carries more than 9 crates. The cart carries exactly 9 barrels. The cart carries fewer than 13 crates.",
+    "missing": "The cart carries exactly 9 barrels. The cart carries more than 7 crates. The cart carries fewer than 10 crates."
+  },
+  {
+    "id": "b08",
+    "skill": "count",
+    "claim": "The bakery made at most 27 loaves.",
+    "support": "The bakery made exactly 29 rolls. The bakery made between 19 and 27 loaves, inclusive.",
+    "conflict": "The bakery made at least 28 loaves. The bakery made exactly 27 rolls.",
+    "missing": "The bakery made between 23 and 29 loaves, inclusive. The bakery made exactly 24 rolls."
+  },
+  {
+    "id": "b09",
+    "skill": "count",
+    "claim": "The warehouse shipped more than 5 lamps.",
+    "support": "The warehouse shipped at least 6 lamps. The warehouse shipped fewer than 5 fans.",
+    "conflict": "The warehouse shipped more than 5 fans. The warehouse shipped at most 5 lamps.",
+    "missing": "The warehouse shipped exactly 6 fans. The warehouse shipped at most 9 lamps."
+  },
+  {
+    "id": "b10",
+    "skill": "count",
+    "claim": "The workshop needs at least 42 bolts.",
+    "support": "The workshop needs exactly 44 bolts. The workshop needs exactly 41 washers.",
+    "conflict": "The workshop needs exactly 42 washers. The workshop needs fewer than 42 bolts.",
+    "missing": "The workshop needs at most 42 bolts. The workshop needs exactly 44 washers."
+  },
+  {
+    "id": "b11",
+    "skill": "count",
+    "claim": "The club hired between 3 and 6 coaches, inclusive.",
+    "support": "The club hired exactly 7 trainers. The club hired exactly 3 coaches.",
+    "conflict": "The club hired fewer than 3 coaches. The club hired exactly 6 trainers.",
+    "missing": "The club hired exactly 5 trainers. The club hired at most 5 coaches."
+  },
+  {
+    "id": "b12",
+    "skill": "count",
+    "claim": "The harbor has fewer than 19 boats.",
+    "support": "The harbor has exactly 20 barges. The harbor has between 12 and 18 boats, inclusive.",
+    "conflict": "The harbor has exactly 19 boats. The harbor has exactly 18 barges.",
+    "missing": "The harbor has fewer than 19 barges. The harbor has at least 17 boats."
+  },
+  {
+    "id": "b13",
+    "skill": "count",
+    "claim": "The studio owns exactly 24 easels.",
+    "support": "The studio owns more than 23 easels. The studio owns fewer than 24 stools. The studio owns at most 24 easels.",
+    "conflict": "The studio owns at most 23 easels. The studio owns exactly 24 stools. The studio owns more than 20 easels.",
+    "missing": "The studio owns at least 22 easels. The studio owns exactly 24 stools. The studio owns at most 24 easels."
+  },
+  {
+    "id": "b14",
+    "skill": "count",
+    "claim": "The kitchen serves at least 60 meals.",
+    "support": "The kitchen serves between 60 and 75 meals, inclusive. The kitchen serves fewer than 60 snacks.",
+    "conflict": "The kitchen serves exactly 61 snacks. The kitchen serves at most 59 meals.",
+    "missing": "The kitchen serves exactly 63 snacks. The kitchen serves more than 58 meals."
+  },
+  {
+    "id": "b15",
+    "skill": "count",
+    "claim": "The depot stores between 18 and 26 bicycles, inclusive.",
+    "support": "The depot stores exactly 17 scooters. The depot stores at least 19 bicycles. The depot stores at most 24 bicycles.",
+    "conflict": "The depot stores more than 12 bicycles. The depot stores fewer than 18 bicycles. The depot stores exactly 23 scooters.",
+    "missing": "The depot stores at most 28 bicycles. The depot stores exactly 25 scooters. The depot stores more than 21 bicycles."
+  },
+  {
+    "id": "b16",
+    "skill": "position",
+    "claim": "The tower is north of the pavilion.",
+    "support": "The pavilion lies south of the arch. The tower is north of the arch.",
+    "conflict": "The pavilion lies north of the arch. The tower is south of the arch.",
+    "missing": "The pavilion lies south of the arch. The tower is south of the arch."
+  },
+  {
+    "id": "b17",
+    "skill": "position",
+    "claim": "The shed lies west of the barn.",
+    "support": "The shed is west of the silo. The silo is west of the barn.",
+    "conflict": "The shed is east of the silo. The silo is east of the barn.",
+    "missing": "The shed is east of the silo. The silo is west of the barn."
+  },
+  {
+    "id": "b18",
+    "skill": "position",
+    "claim": "The vase is to the right of the lamp.",
+    "support": "The cup sits to the left of the vase. The lamp is to the left of the cup.",
+    "conflict": "The cup sits to the right of the vase. The lamp is to the right of the cup.",
+    "missing": "The cup sits to the left of the vase. The lamp is to the right of the cup."
+  },
+  {
+    "id": "b19",
+    "skill": "position",
+    "claim": "The fountain is east of the gate.",
+    "support": "The chapel is west of the fountain. The gate lies west of the chapel. The bench is west of the gate.",
+    "conflict": "The chapel is east of the fountain. The gate lies east of the chapel. The bench is west of the gate.",
+    "missing": "The chapel is west of the fountain. The gate lies east of the chapel. The bench is west of the gate."
+  },
+  {
+    "id": "b20",
+    "skill": "position",
+    "claim": "The gallery is south of the library.",
+    "support": "The gallery lies south of the museum. The museum lies south of the cinema. The library is north of the cinema.",
+    "conflict": "The gallery lies north of the museum. The museum lies north of the cinema. The library is south of the cinema.",
+    "missing": "The gallery lies south of the museum. The museum lies north of the cinema. The library is north of the cinema."
+  },
+  {
+    "id": "b21",
+    "skill": "position",
+    "claim": "The bottle sits to the left of the jar.",
+    "support": "The jar is to the right of the bottle. The bowl is to the right of the jug.",
+    "conflict": "The jug sits to the right of the jar. The jar sits to the left of the bottle.",
+    "missing": "The jar is to the right of the bowl. The jug sits to the left of the bottle."
+  },
+  {
+    "id": "b22",
+    "skill": "position",
+    "claim": "The bridge lies north of the pier.",
+    "support": "The bridge is north of the island. The island is north of the pier.",
+    "conflict": "The bridge is south of the island. The island is south of the pier.",
+    "missing": "The bridge is north of the island. The island is south of the pier."
+  },
+  {
+    "id": "b23",
+    "skill": "position",
+    "claim": "The eraser is to the left of the pencil.",
+    "support": "The pencil sits to the right of the ruler. The eraser sits to the left of the ruler.",
+    "conflict": "The pencil sits to the left of the ruler. The eraser sits to the right of the ruler.",
+    "missing": "The pencil sits to the left of the ruler. The eraser sits to the left of the ruler."
+  },
+  {
+    "id": "b24",
+    "skill": "position",
+    "claim": "The mill is west of the quarry.",
+    "support": "The mill lies west of the dam. The dam lies west of the quarry. The pond is east of the quarry.",
+    "conflict": "The mill lies east of the dam. The dam lies east of the quarry. The pond is east of the quarry.",
+    "missing": "The mill lies east of the dam. The dam lies west of the quarry. The pond is east of the quarry."
+  },
+  {
+    "id": "b25",
+    "skill": "position",
+    "claim": "The oak stands north of the maple.",
+    "support": "The pine is south of the oak. The cedar is south of the pine. The maple is south of the cedar.",
+    "conflict": "The pine is north of the oak. The cedar is north of the pine. The maple is north of the cedar.",
+    "missing": "The pine is south of the oak. The cedar is north of the pine. The maple is south of the cedar."
+  },
+  {
+    "id": "b26",
+    "skill": "position",
+    "claim": "The helmet sits to the right of the glove.",
+    "support": "The glove is to the left of the scarf. The helmet is to the right of the scarf.",
+    "conflict": "The helmet is to the left of the scarf. The glove is to the right of the scarf.",
+    "missing": "The glove is to the left of the scarf. The helmet is to the left of the scarf."
+  },
+  {
+    "id": "b27",
+    "skill": "position",
+    "claim": "The park lies east of the station.",
+    "support": "The theater is east of the station. The station is west of the park.",
+    "conflict": "The theater is east of the station. The station is east of the park.",
+    "missing": "The theater is east of the station. The hotel is west of the park."
+  },
+  {
+    "id": "b28",
+    "skill": "position",
+    "claim": "The plate is to the left of the saucer.",
+    "support": "The saucer sits to the right of the glass. The tray sits to the left of the glass. The plate is to the left of the tray.",
+    "conflict": "The saucer sits to the left of the glass. The tray sits to the right of the glass. The plate is to the right of the tray.",
+    "missing": "The saucer sits to the right of the glass. The tray sits to the right of the glass. The plate is to the left of the tray."
+  },
+  {
+    "id": "b29",
+    "skill": "position",
+    "claim": "The lighthouse lies south of the beacon.",
+    "support": "The cottage is south of the beacon. The lighthouse is south of the cottage.",
+    "conflict": "The cottage is north of the beacon. The lighthouse is north of the cottage.",
+    "missing": "The cottage is south of the beacon. The lighthouse is north of the cottage."
+  },
+  {
+    "id": "b30",
+    "skill": "position",
+    "claim": "The cafe is east of the school.",
+    "support": "The cafe lies east of the bank. The school lies west of the bank.",
+    "conflict": "The cafe lies west of the bank. The school lies east of the bank.",
+    "missing": "The cafe lies west of the bank. The school lies west of the bank."
+  },
+  {
+    "id": "b31",
+    "skill": "sequence",
+    "claim": "The concert happened before the lecture.",
+    "support": "The lecture came after the tour. The tour came after the concert.",
+    "conflict": "The lecture came before the tour. The tour came before the concert.",
+    "missing": "The lecture came after the tour. The tour came before the concert."
+  },
+  {
+    "id": "b32",
+    "skill": "sequence",
+    "claim": "The launch happened after the inspection.",
+    "support": "The launch followed the briefing. The inspection preceded the briefing.",
+    "conflict": "The launch preceded the briefing. The inspection followed the briefing.",
+    "missing": "The launch followed the briefing. The inspection followed the briefing."
+  },
+  {
+    "id": "b33",
+    "skill": "sequence",
+    "claim": "The storm preceded the outage.",
+    "support": "The alarm happened after the storm. The rescue happened after the alarm. The outage happened after the rescue.",
+    "conflict": "The alarm happened before the storm. The rescue happened before the alarm. The outage happened before the rescue.",
+    "missing": "The alarm happened after the storm. The rescue happened before the alarm. The outage happened after the rescue."
+  },
+  {
+    "id": "b34",
+    "skill": "sequence",
+    "claim": "The parade came after the breakfast.",
+    "support": "The breakfast occurred before the parade. The rehearsal occurred after the banquet.",
+    "conflict": "The breakfast occurred after the parade. The rehearsal occurred after the banquet.",
+    "missing": "The breakfast occurred before the rehearsal. The parade occurred after the banquet."
+  },
+  {
+    "id": "b35",
+    "skill": "sequence",
+    "claim": "The speech took place before the vote.",
+    "support": "The speech preceded the debate. The debate preceded the vote.",
+    "conflict": "The speech followed the debate. The debate followed the vote.",
+    "missing": "The speech followed the debate. The debate preceded the vote."
+  },
+  {
+    "id": "b36",
+    "skill": "sequence",
+    "claim": "The festival followed the exhibition.",
+    "support": "The exhibition took place before the reception. The auction took place after the reception. The festival happened after the auction.",
+    "conflict": "The exhibition took place after the reception. The auction took place before the reception. The festival happened before the auction.",
+    "missing": "The exhibition took place before the reception. The auction took place before the reception. The festival happened after the auction."
+  },
+  {
+    "id": "b37",
+    "skill": "sequence",
+    "claim": "The delivery occurred after the payment.",
+    "support": "The order came before the payment. The payment came before the delivery.",
+    "conflict": "The order came before the payment. The payment came after the delivery.",
+    "missing": "The order came before the payment. The order came before the delivery."
+  },
+  {
+    "id": "b38",
+    "skill": "sequence",
+    "claim": "The landing came before the sunrise.",
+    "support": "The landing occurred before the eclipse. The sunrise occurred after the eclipse.",
+    "conflict": "The landing occurred after the eclipse. The sunrise occurred before the eclipse.",
+    "missing": "The landing occurred before the eclipse. The sunrise occurred before the eclipse."
+  },
+  {
+    "id": "b39",
+    "skill": "sequence",
+    "claim": "The reading took place after the play.",
+    "support": "The recital preceded the reading. The encore preceded the recital. The play preceded the encore.",
+    "conflict": "The recital followed the reading. The encore followed the recital. The play followed the encore.",
+    "missing": "The recital preceded the reading. The encore followed the recital. The play preceded the encore."
+  },
+  {
+    "id": "b40",
+    "skill": "sequence",
+    "claim": "The meeting took place before the interview.",
+    "support": "The interview happened after the orientation. The orientation happened after the meeting.",
+    "conflict": "The interview happened before the orientation. The orientation happened before the meeting.",
+    "missing": "The interview happened after the orientation. The orientation happened before the meeting."
+  },
+  {
+    "id": "b41",
+    "skill": "sequence",
+    "claim": "The whistle occurred before the crash.",
+    "support": "The crash followed the whistle. The bell preceded the shout.",
+    "conflict": "The crash preceded the whistle. The bell preceded the shout.",
+    "missing": "The crash followed the shout. The bell preceded the whistle."
+  },
+  {
+    "id": "b42",
+    "skill": "sequence",
+    "claim": "The dessert came after the toast.",
+    "support": "The dessert happened after the dinner. The toast happened before the dinner.",
+    "conflict": "The dessert happened before the dinner. The toast happened after the dinner.",
+    "missing": "The dessert happened after the dinner. The toast happened after the dinner."
+  },
+  {
+    "id": "b43",
+    "skill": "sequence",
+    "claim": "The ceremony preceded the race.",
+    "support": "The ceremony came before the concert. The draw came after the concert. The race came after the draw.",
+    "conflict": "The ceremony came after the concert. The draw came before the concert. The race came before the draw.",
+    "missing": "The ceremony came after the concert. The draw came after the concert. The race came before the draw."
+  },
+  {
+    "id": "b44",
+    "skill": "sequence",
+    "claim": "The rain occurred after the thunder.",
+    "support": "The snowfall took place after the thunder. The rain took place after the snowfall.",
+    "conflict": "The snowfall took place before the thunder. The rain took place before the snowfall.",
+    "missing": "The snowfall took place after the thunder. The rain took place before the snowfall."
+  },
+  {
+    "id": "b45",
+    "skill": "sequence",
+    "claim": "The workshop happened after the seminar.",
+    "support": "The conference followed the seminar. The workshop followed the conference. The retreat preceded the seminar.",
+    "conflict": "The conference preceded the seminar. The workshop preceded the conference. The retreat preceded the seminar.",
+    "missing": "The conference followed the seminar. The workshop preceded the conference. The retreat preceded the seminar."
+  }
+]

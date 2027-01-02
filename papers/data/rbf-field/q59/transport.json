@@ -1,0 +1,234 @@
+{
+  "chart": {
+    "depth": 7,
+    "query": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      25,
+      30,
+      39,
+      45,
+      54,
+      61,
+      67,
+      70,
+      70,
+      76,
+      83,
+      88
+    ],
+    "ref": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      59,
+      86,
+      110,
+      152,
+      176,
+      192,
+      208,
+      222,
+      240,
+      272,
+      289
+    ],
+    "rotation": {
+      "common_changes": 0,
+      "key_only_changes": 256,
+      "key_only_same_as_native": 0,
+      "max_squared_distance_error": 3.3306690738754696e-16,
+      "same_as_native": 6
+    },
+    "variance": 0.16671492904788843,
+    "visits": {
+      "0": {
+        "native_retained": 41,
+        "nonempty": 189,
+        "permuted_expected": 3.28515625,
+        "reference_visits": 1745
+      },
+      "1": {
+        "native_retained": 136,
+        "nonempty": 256,
+        "permuted_expected": 19.21875,
+        "reference_visits": 12376
+      },
+      "depth": 7,
+      "minimum_hamming_histogram": [
+        189,
+        67
+      ],
+      "one_bit_squared_chord_gain": 0.5714285714285714
+    }
+  },
+  "max_ratio_error": 2.398081733190338e-14,
+  "oriented": {
+    "fusion": {
+      "aligned": 0.6635439566099597,
+      "alternating_hits": 133,
+      "both": 77,
+      "nonpositive": 7,
+      "overwhelmed": 44,
+      "power_error": 0.0,
+      "pure_role": 0.46838543342022737,
+      "role_energy": 0.6480219925269857
+    },
+    "gain_fusion": {
+      "aligned": 0.6638214246926973,
+      "alternating_hits": 133,
+      "both": 77,
+      "nonpositive": 7,
+      "overwhelmed": 44,
+      "power_error": 0.0,
+      "pure_role": 0.468788015279449,
+      "role_energy": 0.6485323692978344
+    },
+    "interaction": {
+      "aligned": 0.6093012217273585,
+      "alternating_hits": 133,
+      "both": 76,
+      "nonpositive": 12,
+      "overwhelmed": 40,
+      "power_error": 0.0,
+      "pure_role": 0.4384324824550466,
+      "role_energy": 0.7493151193649735
+    },
+    "interaction_lens": {
+      "aligned": 0.6090829220129719,
+      "alternating_hits": 133,
+      "both": 76,
+      "nonpositive": 12,
+      "overwhelmed": 40,
+      "power_error": 0.0,
+      "pure_role": 0.4382720976408432,
+      "role_energy": 0.7493850899952718
+    },
+    "linear": {
+      "aligned": 0.6531849513188508,
+      "alternating_hits": 130,
+      "both": 80,
+      "nonpositive": 7,
+      "overwhelmed": 41,
+      "power_error": 0.0,
+      "pure_role": 0.4747079590798589,
+      "role_energy": 0.6887508285045205
+    },
+    "native_fusion": {
+      "aligned": 0.6638089477563553,
+      "alternating_hits": 133,
+      "both": 77,
+      "nonpositive": 7,
+      "overwhelmed": 44,
+      "power_error": 0.0,
+      "pure_role": 0.4688102462144456,
+      "role_energy": 0.6489886513666122
+    },
+    "omit_dyad": {
+      "aligned": 0.6071139429505126,
+      "alternating_hits": 132,
+      "both": 75,
+      "nonpositive": 12,
+      "overwhelmed": 41,
+      "power_error": 0.0,
+      "pure_role": 0.43677006754886555,
+      "role_energy": 0.7445089308626431
+    },
+    "pair_four": {
+      "aligned": 0.4764331871020353,
+      "alternating_hits": 141,
+      "both": 67,
+      "nonpositive": 38,
+      "overwhelmed": 23,
+      "power_error": 0.0,
+      "pure_role": 0.3100667383441195,
+      "role_energy": 0.7215686974005235
+    },
+    "pair_half": {
+      "aligned": 0.45710904594245455,
+      "alternating_hits": 139,
+      "both": 65,
+      "nonpositive": 38,
+      "overwhelmed": 25,
+      "power_error": 0.0,
+      "pure_role": 0.2830225487976122,
+      "role_energy": 0.6660085838351137
+    },
+    "pair_native": {
+      "aligned": 0.46198863720038164,
+      "alternating_hits": 138,
+      "both": 64,
+      "nonpositive": 38,
+      "overwhelmed": 26,
+      "power_error": 0.0,
+      "pure_role": 0.28951459122393985,
+      "role_energy": 0.6791188287202352
+    },
+    "pair_two": {
+      "aligned": 0.47108926852226396,
+      "alternating_hits": 135,
+      "both": 67,
+      "nonpositive": 38,
+      "overwhelmed": 23,
+      "power_error": 0.0,
+      "pure_role": 0.302086720804366,
+      "role_energy": 0.7051054884721284
+    },
+    "projected": {
+      "aligned": 0.6618147686861153,
+      "alternating_hits": 132,
+      "both": 76,
+      "nonpositive": 6,
+      "overwhelmed": 46,
+      "power_error": 0.0,
+      "pure_role": 0.46433367291046196,
+      "role_energy": 0.6343963739445669
+    },
+    "q56": {
+      "aligned": 0.628772221898984,
+      "alternating_hits": 128,
+      "both": 78,
+      "nonpositive": 6,
+      "overwhelmed": 44,
+      "power_error": 0.0,
+      "pure_role": 0.4194409133112713,
+      "role_energy": 0.5724676876256872
+    },
+    "q56_fusion": {
+      "aligned": 0.6325148330257915,
+      "alternating_hits": 129,
+      "both": 79,
+      "nonpositive": 7,
+      "overwhelmed": 42,
+      "power_error": 0.0,
+      "pure_role": 0.4259754378461473,
+      "role_energy": 0.5887592434381104
+    },
+    "q56_gain_fusion": {
+      "aligned": 0.6327621484939562,
+      "alternating_hits": 129,
+      "both": 77,
+      "nonpositive": 7,
+      "overwhelmed": 44,
+      "power_error": 0.0,
+      "pure_role": 0.4263215837860997,
+      "role_energy": 0.589198174477928
+    },
+    "q56_native_fusion": {
+      "aligned": 0.6328068627878745,
+      "alternating_hits": 128,
+      "both": 78,
+      "nonpositive": 7,
+      "overwhelmed": 43,
+      "power_error": 0.0,
+      "pure_role": 0.4264169593681947,
+      "role_energy": 0.589713764706214
+    }
+  }
+}

@@ -1,0 +1,1471 @@
+{
+  "inputs": 2304,
+  "checks": 1152,
+  "replies": {
+    "yes": 816,
+    "no": 129,
+    "unknown": 105,
+    "conflict": 102
+  },
+  "abstained": 1488,
+  "unsupported": 0,
+  "original": 0.997512438,
+  "floor": 0.987512438,
+  "bothAtOriginal": false,
+  "bothPass": false,
+  "results": {
+    "returns": {
+      "native": {
+        "paid": {
+          "n": 816,
+          "active": 757,
+          "passive": 805,
+          "activeRate": 0.927696078,
+          "passiveRate": 0.986519608,
+          "activeInterval": [
+            0.899628136,
+            0.95323741
+          ],
+          "passiveInterval": [
+            0.971985384,
+            0.997493734
+          ],
+          "repairs": 56,
+          "harms": 8,
+          "gain": 0.058823529,
+          "gainInterval": [
+            0.03087886,
+            0.089775561
+          ],
+          "errorBlocks": 5,
+          "gapToOriginal": -0.01099283,
+          "atOriginal": false,
+          "uncertaintyCheck": "inconclusive"
+        },
+        "byBlock": [
+          [
+            33,
+            33,
+            33,
+            0,
+            0
+          ],
+          [
+            42,
+            37,
+            40,
+            3,
+            0
+          ],
+          [
+            36,
+            36,
+            36,
+            0,
+            0
+          ],
+          [
+            31,
+            31,
+            31,
+            0,
+            0
+          ],
+          [
+            38,
+            34,
+            38,
+            4,
+            0
+          ],
+          [
+            35,
+            32,
+            35,
+            3,
+            0
+          ],
+          [
+            30,
+            24,
+            30,
+            6,
+            0
+          ],
+          [
+            31,
+            29,
+            29,
+            2,
+            2
+          ],
+          [
+            33,
+            30,
+            33,
+            3,
+            0
+          ],
+          [
+            28,
+            28,
+            28,
+            0,
+            0
+          ],
+          [
+            30,
+            28,
+            30,
+            2,
+            0
+          ],
+          [
+            30,
+            23,
+            30,
+            7,
+            0
+          ],
+          [
+            34,
+            29,
+            34,
+            5,
+            0
+          ],
+          [
+            36,
+            36,
+            36,
+            0,
+            0
+          ],
+          [
+            38,
+            37,
+            38,
+            1,
+            0
+          ],
+          [
+            23,
+            17,
+            23,
+            6,
+            0
+          ],
+          [
+            41,
+            41,
+            40,
+            0,
+            1
+          ],
+          [
+            36,
+            33,
+            31,
+            3,
+            5
+          ],
+          [
+            35,
+            35,
+            35,
+            0,
+            0
+          ],
+          [
+            31,
+            28,
+            31,
+            3,
+            0
+          ],
+          [
+            36,
+            33,
+            36,
+            3,
+            0
+          ],
+          [
+            36,
+            32,
+            36,
+            4,
+            0
+          ],
+          [
+            35,
+            34,
+            35,
+            1,
+            0
+          ],
+          [
+            38,
+            37,
+            37,
+            0,
+            0
+          ]
+        ],
+        "unique": {
+          "n": 324,
+          "active": 284,
+          "passive": 317,
+          "activeRate": 0.87654321,
+          "passiveRate": 0.978395062,
+          "activeInterval": [
+            0.83125,
+            0.918181818
+          ],
+          "passiveInterval": [
+            0.959247649,
+            0.993902439
+          ],
+          "repairs": 38,
+          "harms": 5,
+          "gain": 0.101851852,
+          "gainInterval": [
+            0.055555556,
+            0.152173913
+          ],
+          "errorBlocks": 5,
+          "gapToOriginal": -0.019117376,
+          "atOriginal": false,
+          "uncertaintyCheck": "inconclusive"
+        },
+        "balanced": {
+          "n": 384,
+          "active": 307,
+          "passive": 359,
+          "activeRate": 0.799479167,
+          "passiveRate": 0.934895833,
+          "activeInterval": [
+            0.736979167,
+            0.856770833
+          ],
+          "passiveInterval": [
+            0.901041667,
+            0.966145833
+          ],
+          "repairs": 61,
+          "harms": 9,
+          "gain": 0.135416667,
+          "gainInterval": [
+            0.078125,
+            0.1953125
+          ],
+          "errorBlocks": 13,
+          "gapToOriginal": -0.062616604,
+          "atOriginal": false,
+          "uncertaintyCheck": "below"
+        },
+        "active": {
+          "pairs": {
+            "both": 122,
+            "swap": 7,
+            "collapse": 62,
+            "other": 1
+          },
+          "paid": {
+            "exact": 757,
+            "reverse": 58,
+            "other": 1
+          }
+        },
+        "passive": {
+          "pairs": {
+            "both": 167,
+            "swap": 0,
+            "collapse": 25,
+            "other": 0
+          },
+          "paid": {
+            "exact": 805,
+            "reverse": 11,
+            "other": 0
+          }
+        }
+      },
+      "phase": {
+        "paid": {
+          "n": 816,
+          "active": 773,
+          "passive": 805,
+          "activeRate": 0.947303922,
+          "passiveRate": 0.986519608,
+          "activeInterval": [
+            0.916666667,
+            0.972586412
+          ],
+          "passiveInterval": [
+            0.971985384,
+            0.997493734
+          ],
+          "repairs": 41,
+          "harms": 9,
+          "gain": 0.039215686,
+          "gainInterval": [
+            0.007237636,
+            0.074123248
+          ],
+          "errorBlocks": 5,
+          "gapToOriginal": -0.01099283,
+          "atOriginal": false,
+          "uncertaintyCheck": "inconclusive"
+        },
+        "byBlock": [
+          [
+            33,
+            33,
+            33,
+            0,
+            0
+          ],
+          [
+            42,
+            39,
+            40,
+            1,
+            0
+          ],
+          [
+            36,
+            36,
+            36,
+            0,
+            0
+          ],
+          [
+            31,
+            31,
+            31,
+            0,
+            0
+          ],
+          [
+            38,
+            38,
+            38,
+            0,
+            0
+          ],
+          [
+            35,
+            32,
+            35,
+            3,
+            0
+          ],
+          [
+            30,
+            26,
+            30,
+            4,
+            0
+          ],
+          [
+            31,
+            31,
+            29,
+            0,
+            2
+          ],
+          [
+            33,
+            32,
+            33,
+            1,
+            0
+          ],
+          [
+            28,
+            28,
+            28,
+            0,
+            0
+          ],
+          [
+            30,
+            26,
+            30,
+            4,
+            0
+          ],
+          [
+            30,
+            21,
+            30,
+            9,
+            0
+          ],
+          [
+            34,
+            29,
+            34,
+            5,
+            0
+          ],
+          [
+            36,
+            36,
+            36,
+            0,
+            0
+          ],
+          [
+            38,
+            37,
+            38,
+            1,
+            0
+          ],
+          [
+            23,
+            19,
+            23,
+            4,
+            0
+          ],
+          [
+            41,
+            41,
+            40,
+            0,
+            1
+          ],
+          [
+            36,
+            36,
+            31,
+            0,
+            5
+          ],
+          [
+            35,
+            35,
+            35,
+            0,
+            0
+          ],
+          [
+            31,
+            28,
+            31,
+            3,
+            0
+          ],
+          [
+            36,
+            34,
+            36,
+            2,
+            0
+          ],
+          [
+            36,
+            32,
+            36,
+            4,
+            0
+          ],
+          [
+            35,
+            35,
+            35,
+            0,
+            0
+          ],
+          [
+            38,
+            38,
+            37,
+            0,
+            1
+          ]
+        ],
+        "unique": {
+          "n": 324,
+          "active": 295,
+          "passive": 317,
+          "activeRate": 0.910493827,
+          "passiveRate": 0.978395062,
+          "activeInterval": [
+            0.864779874,
+            0.951070336
+          ],
+          "passiveInterval": [
+            0.959247649,
+            0.993902439
+          ],
+          "repairs": 28,
+          "harms": 6,
+          "gain": 0.067901235,
+          "gainInterval": [
+            0.018237082,
+            0.121118012
+          ],
+          "errorBlocks": 5,
+          "gapToOriginal": -0.019117376,
+          "atOriginal": false,
+          "uncertaintyCheck": "inconclusive"
+        },
+        "balanced": {
+          "n": 384,
+          "active": 329,
+          "passive": 360,
+          "activeRate": 0.856770833,
+          "passiveRate": 0.9375,
+          "activeInterval": [
+            0.799479167,
+            0.908854167
+          ],
+          "passiveInterval": [
+            0.90625,
+            0.966145833
+          ],
+          "repairs": 45,
+          "harms": 14,
+          "gain": 0.080729167,
+          "gainInterval": [
+            0.015625,
+            0.1484375
+          ],
+          "errorBlocks": 14,
+          "gapToOriginal": -0.060012438,
+          "atOriginal": false,
+          "uncertaintyCheck": "below"
+        },
+        "active": {
+          "pairs": {
+            "both": 139,
+            "swap": 2,
+            "collapse": 50,
+            "other": 1
+          },
+          "paid": {
+            "exact": 773,
+            "reverse": 42,
+            "other": 1
+          }
+        },
+        "passive": {
+          "pairs": {
+            "both": 168,
+            "swap": 0,
+            "collapse": 24,
+            "other": 0
+          },
+          "paid": {
+            "exact": 805,
+            "reverse": 11,
+            "other": 0
+          }
+        }
+      }
+    },
+    "alternate": {
+      "native": {
+        "paid": {
+          "n": 816,
+          "active": 711,
+          "passive": 772,
+          "activeRate": 0.871323529,
+          "passiveRate": 0.946078431,
+          "activeInterval": [
+            0.832713755,
+            0.906976744
+          ],
+          "passiveInterval": [
+            0.904884319,
+            0.979823717
+          ],
+          "repairs": 94,
+          "harms": 33,
+          "gain": 0.074754902,
+          "gainInterval": [
+            0.021686747,
+            0.126903553
+          ],
+          "errorBlocks": 9,
+          "gapToOriginal": -0.051434006,
+          "atOriginal": false,
+          "uncertaintyCheck": "below"
+        },
+        "byBlock": [
+          [
+            33,
+            32,
+            33,
+            1,
+            0
+          ],
+          [
+            42,
+            37,
+            42,
+            5,
+            0
+          ],
+          [
+            36,
+            35,
+            36,
+            1,
+            0
+          ],
+          [
+            31,
+            26,
+            31,
+            5,
+            0
+          ],
+          [
+            38,
+            36,
+            38,
+            2,
+            0
+          ],
+          [
+            35,
+            29,
+            35,
+            6,
+            0
+          ],
+          [
+            30,
+            24,
+            23,
+            5,
+            6
+          ],
+          [
+            31,
+            28,
+            29,
+            3,
+            2
+          ],
+          [
+            33,
+            21,
+            33,
+            12,
+            0
+          ],
+          [
+            28,
+            23,
+            26,
+            3,
+            0
+          ],
+          [
+            30,
+            23,
+            22,
+            2,
+            3
+          ],
+          [
+            30,
+            23,
+            30,
+            7,
+            0
+          ],
+          [
+            34,
+            27,
+            34,
+            7,
+            0
+          ],
+          [
+            36,
+            29,
+            36,
+            7,
+            0
+          ],
+          [
+            38,
+            35,
+            38,
+            3,
+            0
+          ],
+          [
+            23,
+            18,
+            23,
+            5,
+            0
+          ],
+          [
+            41,
+            39,
+            40,
+            2,
+            1
+          ],
+          [
+            36,
+            33,
+            24,
+            0,
+            9
+          ],
+          [
+            35,
+            35,
+            29,
+            0,
+            6
+          ],
+          [
+            31,
+            23,
+            31,
+            8,
+            0
+          ],
+          [
+            36,
+            30,
+            32,
+            6,
+            4
+          ],
+          [
+            36,
+            32,
+            34,
+            4,
+            2
+          ],
+          [
+            35,
+            35,
+            35,
+            0,
+            0
+          ],
+          [
+            38,
+            38,
+            38,
+            0,
+            0
+          ]
+        ],
+        "unique": {
+          "n": 324,
+          "active": 261,
+          "passive": 301,
+          "activeRate": 0.805555556,
+          "passiveRate": 0.929012346,
+          "activeInterval": [
+            0.755417957,
+            0.854938272
+          ],
+          "passiveInterval": [
+            0.881987578,
+            0.96941896
+          ],
+          "repairs": 56,
+          "harms": 16,
+          "gain": 0.12345679,
+          "gainInterval": [
+            0.053459119,
+            0.191358025
+          ],
+          "errorBlocks": 9,
+          "gapToOriginal": -0.068500092,
+          "atOriginal": false,
+          "uncertaintyCheck": "below"
+        },
+        "balanced": {
+          "n": 384,
+          "active": 286,
+          "passive": 348,
+          "activeRate": 0.744791667,
+          "passiveRate": 0.90625,
+          "activeInterval": [
+            0.6875,
+            0.8046875
+          ],
+          "passiveInterval": [
+            0.854166667,
+            0.953125
+          ],
+          "repairs": 79,
+          "harms": 17,
+          "gain": 0.161458333,
+          "gainInterval": [
+            0.088541667,
+            0.234375
+          ],
+          "errorBlocks": 13,
+          "gapToOriginal": -0.091262438,
+          "atOriginal": false,
+          "uncertaintyCheck": "below"
+        },
+        "active": {
+          "pairs": {
+            "both": 107,
+            "swap": 13,
+            "collapse": 68,
+            "other": 4
+          },
+          "paid": {
+            "exact": 711,
+            "reverse": 102,
+            "other": 3
+          }
+        },
+        "passive": {
+          "pairs": {
+            "both": 157,
+            "swap": 0,
+            "collapse": 31,
+            "other": 4
+          },
+          "paid": {
+            "exact": 772,
+            "reverse": 38,
+            "other": 6
+          }
+        }
+      },
+      "phase": {
+        "paid": {
+          "n": 816,
+          "active": 746,
+          "passive": 769,
+          "activeRate": 0.914215686,
+          "passiveRate": 0.942401961,
+          "activeInterval": [
+            0.877672209,
+            0.945746211
+          ],
+          "passiveInterval": [
+            0.90107239,
+            0.97645601
+          ],
+          "repairs": 62,
+          "harms": 39,
+          "gain": 0.028186275,
+          "gainInterval": [
+            -0.021377822,
+            0.078481013
+          ],
+          "errorBlocks": 10,
+          "gapToOriginal": -0.055110477,
+          "atOriginal": false,
+          "uncertaintyCheck": "below"
+        },
+        "byBlock": [
+          [
+            33,
+            32,
+            33,
+            1,
+            0
+          ],
+          [
+            42,
+            39,
+            42,
+            3,
+            0
+          ],
+          [
+            36,
+            36,
+            36,
+            0,
+            0
+          ],
+          [
+            31,
+            29,
+            29,
+            2,
+            2
+          ],
+          [
+            38,
+            36,
+            38,
+            2,
+            0
+          ],
+          [
+            35,
+            32,
+            35,
+            3,
+            0
+          ],
+          [
+            30,
+            24,
+            23,
+            5,
+            6
+          ],
+          [
+            31,
+            28,
+            28,
+            2,
+            2
+          ],
+          [
+            33,
+            22,
+            33,
+            11,
+            0
+          ],
+          [
+            28,
+            27,
+            27,
+            1,
+            1
+          ],
+          [
+            30,
+            27,
+            22,
+            0,
+            5
+          ],
+          [
+            30,
+            27,
+            27,
+            3,
+            3
+          ],
+          [
+            34,
+            27,
+            34,
+            7,
+            0
+          ],
+          [
+            36,
+            29,
+            36,
+            7,
+            0
+          ],
+          [
+            38,
+            38,
+            38,
+            0,
+            0
+          ],
+          [
+            23,
+            20,
+            23,
+            3,
+            0
+          ],
+          [
+            41,
+            41,
+            40,
+            0,
+            1
+          ],
+          [
+            36,
+            33,
+            24,
+            0,
+            9
+          ],
+          [
+            35,
+            35,
+            29,
+            0,
+            6
+          ],
+          [
+            31,
+            24,
+            31,
+            7,
+            0
+          ],
+          [
+            36,
+            33,
+            32,
+            3,
+            4
+          ],
+          [
+            36,
+            34,
+            36,
+            2,
+            0
+          ],
+          [
+            35,
+            35,
+            35,
+            0,
+            0
+          ],
+          [
+            38,
+            38,
+            38,
+            0,
+            0
+          ]
+        ],
+        "unique": {
+          "n": 324,
+          "active": 281,
+          "passive": 300,
+          "activeRate": 0.867283951,
+          "passiveRate": 0.925925926,
+          "activeInterval": [
+            0.813880126,
+            0.914285714
+          ],
+          "passiveInterval": [
+            0.878980892,
+            0.966463415
+          ],
+          "repairs": 38,
+          "harms": 19,
+          "gain": 0.058641975,
+          "gainInterval": [
+            -0.006430868,
+            0.128440367
+          ],
+          "errorBlocks": 10,
+          "gapToOriginal": -0.071586512,
+          "atOriginal": false,
+          "uncertaintyCheck": "below"
+        },
+        "balanced": {
+          "n": 384,
+          "active": 323,
+          "passive": 347,
+          "activeRate": 0.841145833,
+          "passiveRate": 0.903645833,
+          "activeInterval": [
+            0.7890625,
+            0.890625
+          ],
+          "passiveInterval": [
+            0.8515625,
+            0.950520833
+          ],
+          "repairs": 49,
+          "harms": 25,
+          "gain": 0.0625,
+          "gainInterval": [
+            -0.005208333,
+            0.1328125
+          ],
+          "errorBlocks": 12,
+          "gapToOriginal": -0.093866604,
+          "atOriginal": false,
+          "uncertaintyCheck": "below"
+        },
+        "active": {
+          "pairs": {
+            "both": 136,
+            "swap": 5,
+            "collapse": 47,
+            "other": 4
+          },
+          "paid": {
+            "exact": 746,
+            "reverse": 67,
+            "other": 3
+          }
+        },
+        "passive": {
+          "pairs": {
+            "both": 156,
+            "swap": 0,
+            "collapse": 32,
+            "other": 4
+          },
+          "paid": {
+            "exact": 769,
+            "reverse": 41,
+            "other": 6
+          }
+        }
+      }
+    }
+  },
+  "balancedPassiveErrors": [
+    {
+      "reader": "native",
+      "block": 0,
+      "directed": 16,
+      "repetitions": 0,
+      "observed": 17
+    },
+    {
+      "reader": "native",
+      "block": 1,
+      "directed": 14,
+      "repetitions": 2,
+      "observed": 15
+    },
+    {
+      "reader": "native",
+      "block": 5,
+      "directed": 7,
+      "repetitions": 0,
+      "observed": 6
+    },
+    {
+      "reader": "native",
+      "block": 6,
+      "directed": 5,
+      "repetitions": 0,
+      "observed": 4
+    },
+    {
+      "reader": "native",
+      "block": 6,
+      "directed": 13,
+      "repetitions": 0,
+      "observed": 12
+    },
+    {
+      "reader": "native",
+      "block": 7,
+      "directed": 2,
+      "repetitions": 0,
+      "observed": 3
+    },
+    {
+      "reader": "native",
+      "block": 7,
+      "directed": 15,
+      "repetitions": 1,
+      "observed": 14
+    },
+    {
+      "reader": "native",
+      "block": 7,
+      "directed": 19,
+      "repetitions": 1,
+      "observed": 18
+    },
+    {
+      "reader": "native",
+      "block": 9,
+      "directed": 5,
+      "repetitions": 0,
+      "observed": 4
+    },
+    {
+      "reader": "native",
+      "block": 9,
+      "directed": 17,
+      "repetitions": 0,
+      "observed": 16
+    },
+    {
+      "reader": "native",
+      "block": 9,
+      "directed": 21,
+      "repetitions": 0,
+      "observed": 20
+    },
+    {
+      "reader": "native",
+      "block": 9,
+      "directed": 23,
+      "repetitions": 0,
+      "observed": 22
+    },
+    {
+      "reader": "native",
+      "block": 14,
+      "directed": 8,
+      "repetitions": 0,
+      "observed": 9
+    },
+    {
+      "reader": "native",
+      "block": 15,
+      "directed": 6,
+      "repetitions": 0,
+      "observed": 7
+    },
+    {
+      "reader": "native",
+      "block": 15,
+      "directed": 14,
+      "repetitions": 0,
+      "observed": 15
+    },
+    {
+      "reader": "native",
+      "block": 15,
+      "directed": 23,
+      "repetitions": 0,
+      "observed": 22
+    },
+    {
+      "reader": "native",
+      "block": 16,
+      "directed": 5,
+      "repetitions": 1,
+      "observed": 4
+    },
+    {
+      "reader": "native",
+      "block": 17,
+      "directed": 0,
+      "repetitions": 0,
+      "observed": 1
+    },
+    {
+      "reader": "native",
+      "block": 17,
+      "directed": 3,
+      "repetitions": 0,
+      "observed": 2
+    },
+    {
+      "reader": "native",
+      "block": 17,
+      "directed": 8,
+      "repetitions": 2,
+      "observed": 9
+    },
+    {
+      "reader": "native",
+      "block": 17,
+      "directed": 12,
+      "repetitions": 3,
+      "observed": 13
+    },
+    {
+      "reader": "native",
+      "block": 18,
+      "directed": 0,
+      "repetitions": 0,
+      "observed": 1
+    },
+    {
+      "reader": "native",
+      "block": 20,
+      "directed": 14,
+      "repetitions": 0,
+      "observed": 15
+    },
+    {
+      "reader": "native",
+      "block": 23,
+      "directed": 2,
+      "repetitions": 1,
+      "observed": 3
+    },
+    {
+      "reader": "native",
+      "block": 23,
+      "directed": 23,
+      "repetitions": 0,
+      "observed": 22
+    },
+    {
+      "reader": "phase",
+      "block": 0,
+      "directed": 16,
+      "repetitions": 0,
+      "observed": 17
+    },
+    {
+      "reader": "phase",
+      "block": 1,
+      "directed": 14,
+      "repetitions": 2,
+      "observed": 15
+    },
+    {
+      "reader": "phase",
+      "block": 3,
+      "directed": 4,
+      "repetitions": 0,
+      "observed": 5
+    },
+    {
+      "reader": "phase",
+      "block": 5,
+      "directed": 7,
+      "repetitions": 0,
+      "observed": 6
+    },
+    {
+      "reader": "phase",
+      "block": 6,
+      "directed": 13,
+      "repetitions": 0,
+      "observed": 12
+    },
+    {
+      "reader": "phase",
+      "block": 7,
+      "directed": 2,
+      "repetitions": 0,
+      "observed": 3
+    },
+    {
+      "reader": "phase",
+      "block": 7,
+      "directed": 15,
+      "repetitions": 1,
+      "observed": 14
+    },
+    {
+      "reader": "phase",
+      "block": 7,
+      "directed": 19,
+      "repetitions": 1,
+      "observed": 18
+    },
+    {
+      "reader": "phase",
+      "block": 9,
+      "directed": 5,
+      "repetitions": 0,
+      "observed": 4
+    },
+    {
+      "reader": "phase",
+      "block": 9,
+      "directed": 17,
+      "repetitions": 0,
+      "observed": 16
+    },
+    {
+      "reader": "phase",
+      "block": 9,
+      "directed": 21,
+      "repetitions": 0,
+      "observed": 20
+    },
+    {
+      "reader": "phase",
+      "block": 9,
+      "directed": 23,
+      "repetitions": 0,
+      "observed": 22
+    },
+    {
+      "reader": "phase",
+      "block": 14,
+      "directed": 8,
+      "repetitions": 0,
+      "observed": 9
+    },
+    {
+      "reader": "phase",
+      "block": 15,
+      "directed": 6,
+      "repetitions": 0,
+      "observed": 7
+    },
+    {
+      "reader": "phase",
+      "block": 15,
+      "directed": 23,
+      "repetitions": 0,
+      "observed": 22
+    },
+    {
+      "reader": "phase",
+      "block": 16,
+      "directed": 5,
+      "repetitions": 1,
+      "observed": 4
+    },
+    {
+      "reader": "phase",
+      "block": 17,
+      "directed": 0,
+      "repetitions": 0,
+      "observed": 1
+    },
+    {
+      "reader": "phase",
+      "block": 17,
+      "directed": 3,
+      "repetitions": 0,
+      "observed": 2
+    },
+    {
+      "reader": "phase",
+      "block": 17,
+      "directed": 8,
+      "repetitions": 2,
+      "observed": 9
+    },
+    {
+      "reader": "phase",
+      "block": 17,
+      "directed": 12,
+      "repetitions": 3,
+      "observed": 13
+    },
+    {
+      "reader": "phase",
+      "block": 18,
+      "directed": 0,
+      "repetitions": 0,
+      "observed": 1
+    },
+    {
+      "reader": "phase",
+      "block": 20,
+      "directed": 14,
+      "repetitions": 0,
+      "observed": 15
+    },
+    {
+      "reader": "phase",
+      "block": 23,
+      "directed": 2,
+      "repetitions": 1,
+      "observed": 3
+    },
+    {
+      "reader": "phase",
+      "block": 23,
+      "directed": 23,
+      "repetitions": 0,
+      "observed": 22
+    }
+  ]
+}

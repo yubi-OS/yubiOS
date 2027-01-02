@@ -1,0 +1,84 @@
+{
+  "actions": [
+    "hired",
+    "picked",
+    "provided",
+    "ruined",
+    "started",
+    "transformed"
+  ],
+  "items": [
+    {
+      "source": "newsgroup-groups.google.com_alt.animals.cat_003362349f033873_ENG_20040712_077100-0003",
+      "decoded": true,
+      "returned": true,
+      "abstain": false
+    },
+    {
+      "source": "newsgroup-groups.google.com_alt.animals.cat_003362349f033873_ENG_20040712_077100-0003",
+      "decoded": true,
+      "returned": true,
+      "abstain": false
+    },
+    {
+      "source": "reviews-174824-0001",
+      "decoded": true,
+      "returned": true,
+      "abstain": false
+    },
+    {
+      "source": "reviews-174824-0001",
+      "decoded": true,
+      "returned": true,
+      "abstain": false
+    },
+    {
+      "source": "reviews-169610-0002",
+      "decoded": true,
+      "returned": true,
+      "abstain": false
+    },
+    {
+      "source": "reviews-169610-0002",
+      "decoded": true,
+      "returned": true,
+      "abstain": false
+    },
+    {
+      "source": "reviews-085009-0002",
+      "decoded": true,
+      "returned": true,
+      "abstain": false
+    },
+    {
+      "source": "reviews-085009-0002",
+      "decoded": true,
+      "returned": true,
+      "abstain": false
+    },
+    {
+      "source": "reviews-325741-0003",
+      "decoded": true,
+      "returned": true,
+      "abstain": false
+    },
+    {
+      "source": "reviews-325741-0003",
+      "decoded": true,
+      "returned": true,
+      "abstain": false
+    },
+    {
+      "source": "reviews-254908-0001",
+      "decoded": true,
+      "returned": true,
+      "abstain": false
+    },
+    {
+      "source": "reviews-254908-0001",
+      "decoded": true,
+      "returned": true,
+      "abstain": false
+    }
+  ]
+}

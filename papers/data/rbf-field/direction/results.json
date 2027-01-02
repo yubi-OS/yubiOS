@@ -1,0 +1,234 @@
+{
+  "n": 159,
+  "baseline": 70,
+  "possible_repairs": 41,
+  "neither": 48,
+  "full": {
+    "correct": 87,
+    "repairs": 17,
+    "harms": 0,
+    "net": 17,
+    "p": 1.52587890625e-05,
+    "switches": 19
+  },
+  "native": {
+    "correct": 83,
+    "repairs": 15,
+    "harms": 2,
+    "net": 13,
+    "p": 0.002349853515625,
+    "switches": 21
+  },
+  "powered": {
+    "correct": 81,
+    "repairs": 13,
+    "harms": 2,
+    "net": 11,
+    "p": 0.00738525390625,
+    "switches": 19
+  },
+  "geometry": {
+    "correct": 81,
+    "repairs": 13,
+    "harms": 2,
+    "net": 11,
+    "p": 0.00738525390625,
+    "switches": 19
+  },
+  "spectral": {
+    "correct": 83,
+    "repairs": 14,
+    "harms": 1,
+    "net": 13,
+    "p": 0.0009765625,
+    "switches": 20
+  },
+  "all": {
+    "correct": 94,
+    "repairs": 27,
+    "harms": 3,
+    "net": 24,
+    "p": 8.430331945419312e-06,
+    "switches": 42
+  },
+  "nulls": {
+    "whole": {
+      "mean": 69.30973097309732,
+      "draws": 9999,
+      "interval90": [
+        63.0,
+        76.0
+      ],
+      "upper_p": 0.0001
+    },
+    "within_pair": {
+      "mean": 71.48184818481849,
+      "draws": 9999,
+      "interval90": [
+        65.0,
+        78.0
+      ],
+      "upper_p": 0.0003
+    },
+    "random_questions": {
+      "mean": 80.26452645264527,
+      "draws": 9999,
+      "interval90": [
+        76.0,
+        85.0
+      ],
+      "upper_p": 0.0102
+    },
+    "pair_sizes": [
+      91,
+      26,
+      14,
+      10,
+      6,
+      6,
+      2,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "survives_shuffle": true,
+  "targeting_supported": true,
+  "unique_text": {
+    "n": 148,
+    "baseline": 65,
+    "possible_repairs": 39,
+    "neither": 44,
+    "full": {
+      "correct": 81,
+      "repairs": 16,
+      "harms": 0,
+      "net": 16,
+      "p": 3.0517578125e-05,
+      "switches": 18
+    },
+    "native": {
+      "correct": 77,
+      "repairs": 14,
+      "harms": 2,
+      "net": 12,
+      "p": 0.004180908203125,
+      "switches": 20
+    },
+    "powered": {
+      "correct": 75,
+      "repairs": 12,
+      "harms": 2,
+      "net": 10,
+      "p": 0.012939453125,
+      "switches": 18
+    },
+    "geometry": {
+      "correct": 75,
+      "repairs": 12,
+      "harms": 2,
+      "net": 10,
+      "p": 0.012939453125,
+      "switches": 18
+    },
+    "spectral": {
+      "correct": 77,
+      "repairs": 13,
+      "harms": 1,
+      "net": 12,
+      "p": 0.0018310546875,
+      "switches": 19
+    },
+    "all": {
+      "correct": 87,
+      "repairs": 25,
+      "harms": 3,
+      "net": 22,
+      "p": 2.744048833847046e-05,
+      "switches": 40
+    },
+    "nulls": {
+      "whole": {
+        "mean": 64.37313731373138,
+        "draws": 9999,
+        "interval90": [
+          58.0,
+          70.0
+        ],
+        "upper_p": 0.0001
+      },
+      "within_pair": {
+        "mean": 66.23472347234724,
+        "draws": 9999,
+        "interval90": [
+          60.0,
+          72.0
+        ],
+        "upper_p": 0.0001
+      },
+      "random_questions": {
+        "mean": 74.34713471347135,
+        "draws": 9999,
+        "interval90": [
+          70.0,
+          79.0
+        ],
+        "upper_p": 0.0076
+      },
+      "pair_sizes": [
+        84,
+        25,
+        12,
+        9,
+        6,
+        6,
+        2,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "survives_shuffle": true,
+    "targeting_supported": true
+  },
+  "forward": {
+    "n": 44,
+    "baseline": 7,
+    "correct": 19,
+    "repairs": 14,
+    "harms": 2,
+    "net": 12,
+    "p": 0.004180908203125,
+    "shuffle": {
+      "mean": 15.873087308730874,
+      "draws": 9999,
+      "interval90": [
+        13.0,
+        19.0
+      ],
+      "upper_p": 0.0917
+    },
+    "switched": [
+      "P194",
+      "P034",
+      "P083",
+      "P190",
+      "P138",
+      "P128",
+      "P118",
+      "P122",
+      "P209",
+      "P087",
+      "P123",
+      "P003",
+      "P196",
+      "P095",
+      "P175",
+      "P086",
+      "P017",
+      "P015"
+    ]
+  }
+}

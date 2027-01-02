@@ -1,0 +1,98 @@
+Q58 checks on Linux x86-64, Python 3.12.16, PyTorch 2.10.0+cpu, NumPy 2.3.5, SciPy 1.17.0
+Single-thread BLAS and CPU model. PYTHONPATH includes tools/rbf-field.
+
+python -m unittest discover -s tools/rbf-field -p 'test_q5[2-8]*.py'
+...................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 163 tests in 6.654s
+
+OK
+
+ruff check on Q58 scripts, tests and q56_math_check.py
+All checks passed!
+
+Single-file verification at 1f2bc75136598229b896f626084ef08a5220b961
+MATH.md SHA-256 000da5df599f7d97075f1f8f56822a9818231696f8b453fab426a6e7561c43a2
+The combined file has all 1,335 TeX expressions in the same order as the
+two chapters at 14fcf2cd. Compared with the original file at 11eb903a, only
+spacing around less-than signs changed in seven display expressions.
+
+python tools/rbf-field/q56_math_check.py with cmarkgfm 2025.10.22 and MathJax 3.2.2
+MATH.md passed GFM and MathJax for 1093 inline and 242 display expressions (1335 total)
+DATAFLOW.md passed GFM and MathJax for 222 inline and 1 display expressions (223 total)
+Local Chromium with MathJax CHTML rendered all 1,335 expressions without
+errors or images at 1050px light and 375px dark. Horizontal scrolling was
+needed for 31 displays at the narrow width and none at the larger width.
+
+The GitHub file preview in the test browser rendered 953 of 1,335 on both
+the initial load and a reload. Expressions 954 through 1,335 showed "Unable
+to render expression." The five earlier subscript errors were gone. These
+observations do not establish the cause or a universal limit. The DATAFLOW
+preview rendered 223 of 223. All 102 internal math links and 76 incoming
+links from DATAFLOW matched targets in the combined GitHub preview.
+Q52–Q58 regression suite passed all 163 tests.
+
+Historical split preview at 473cb9f56328f74aeb3092c25c1b1f5c8d1c9dc7
+python tools/rbf-field/q56_math_check.py with cmarkgfm 2025.10.22 and MathJax 3.2.2
+File                  Inline   Display   GitHub MathML   Missing   Errors
+Q1–Q44                   586       122         708/708         0        0
+Q45–Q58                  507       120         627/627         0        0
+DATAFLOW.md              222         1         223/223         0        0
+Checked the three live GitHub file previews sequentially. Counted rendered
+math elements inside the article against source expressions. No merror,
+error banners or "Unable to render expression." messages remained. All 187
+links to math fragments across the three previews had matching targets.
+
+Before the split, 5 display subscripts failed and the last 382 expressions
+failed together beginning at expression 954. On an intermediate revision,
+opening both pages together produced a transient cutoff on the earlier page.
+It passed on reload. The cutoff varied and is not a fixed GitHub limit.
+Compared with 11eb903a, all 1,335 math expressions retain their order and
+TeX after normalizing spaces around less-than signs. DATAFLOW retained all
+223 formulas. Its previous preview created 216 math elements and one of
+those failed on the escaped underscore in frame_id. The new preview shows
+the complete identifier. The archived exporter restored Q50–Q57 exactly.
+
+Earlier local native math revision at 11eb903a5de5aa6ff55b636ee99f34e4e0c19f5a
+python tools/rbf-field/q56_math_check.py with cmarkgfm 2025.10.22 and MathJax 3.2.2
+Q50 onward passed GFM and MathJax for 336 inline and 83 display expressions.
+The whole file passed the same check with 1093 inline and 242 display expressions.
+Local Chromium and MathJax CHTML rendered 419 Q50–Q58 expressions with zero
+images, errors or horizontally scrolling displays at 1050px light and 375px dark.
+The Q50–Q57 prose, inline TeX and formula order match the original. Display
+changes are limited to alignment, spacing and line wraps. Q1–Q49 is unchanged.
+The archived exporter reproduced all 80 previous SVG files byte for byte from
+the historical TeX. Its new output restored the current Q50–Q57 source exactly.
+
+Historical static edition at 5654cce5d072294c6b3511def66f94732185a544
+python tools/rbf-field/q58_math.py
+Q50–Q57 verified 315 inline expressions and 80 local SVG displays
+python tools/rbf-field/q56_math_check.py with cmarkgfm and MathJax 3
+Q50 onward passed GFM and MathJax for 315 inline and 80 display expressions
+Local Chromium check on the GFM excerpt. Light at 1050px, dark at 375px. The GitHub website itself was not tested.
+Reconstructed Q50–57 byte length and SHA256 101691 78ce4ba66ab745c551629f26fd29d85bffcdae96079f27a2800d7c18904de8a8
+GFM 80 315 38 176 18
+light image failures []
+dark image failures []
+
+Clean extraction of private ssm-q58-replay.zip
+171 checksums
+02843c0af1c6f9a82201f42cfa8c4ec11abf8566483793ced4cb4d97aad9d667  ssm-q58-replay.zip
+python -m unittest discover -s tools/rbf-field -p 'test_q58*.py'
+----------------------------------------------------------------------
+Ran 21 tests in 4.889s
+
+OK
+python tools/rbf-field/q58_replay.py work56/ssm-q56 work58
+Matched design.json
+Matched lists.json
+Matched rank.json
+Matched seal.json
+Matched reread-plan.json
+Matched test-probes.json
+Matched replica-probes.json
+Matched results.json
+Matched challenge.json
+Matched audit.json
+Matched history.json
+All 11 Q58 comparisons matched.

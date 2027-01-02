@@ -1,0 +1,5 @@
+# Data and changes
+
+This work adapts the O*NET® 27.0 Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), developed by the National Center for O*NET Development, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). O*NET® is a trademark of USDOL/ETA. USDOL/ETA has not approved, endorsed or tested these changes.
+
+We joined the importance scale in the [Skills workbook](https://github.com/hannahgtsui/Project-Econ-326/blob/17b799c9fdaca78af212a673e9d1421a3b39fb85/Econ326_Data/db_27_0_excel/Skills.xlsx) to the 872 titles in [Q26](../repair/LICENSE.md) by occupation code. All 35 ratings were available without recommended suppression. The [extractor](../../../../tools/rbf-field/transition_input.py) thresholds each rating at 3.0. Q27 adds class forecasts, chart features and audits. The first 35 probe vectors embed the skill names in field order. The last 41 embed Q26 activity names in field order. The [receipt](receipt.json) pins those files and ordered prompts. No individual people are scored.

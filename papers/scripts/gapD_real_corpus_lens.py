@@ -22,6 +22,9 @@ Design (pre-registered before execution, 2026-08-22):
   2 (J is already null-standardized). Both outcomes are publishable and
   recorded honestly.
 
+Individual runs report the original threshold as a diagnostic only.
+Run gapD_selection_gate.py for the current real-corpus acceptance decision.
+
 Dependencies: stdlib + numpy. Deterministic given --seed.
 """
 import argparse
@@ -107,7 +110,6 @@ def main():
         obj, rng, n_random=args.n_random, n_coord_rounds=args.n_coord_rounds)
     a, b, c, d = (complex(v) for v in gap.params_from_delta(best_delta))
     delta_sd = float(best_j - identity_j)
-    h1 = bool(delta_sd > 2.0)
 
     result = {
         'experiment': 'gapD_real_corpus_lens',
@@ -136,7 +138,8 @@ def main():
             'best_J': best_j,
             'best_info': best_info,
             'delta_J_sd': delta_sd,
-            'H1_supported': h1,
+            'legacy_delta_gt_2': bool(delta_sd > 2.0),
+            'H1_supported': None,  # only the complete panel can decide
             'best_theta': {
                 'a': {'re': a.real, 'im': a.imag}, 'b': {'re': b.real, 'im': b.imag},
                 'c': {'re': c.real, 'im': c.imag}, 'd': {'re': d.real, 'im': d.imag},

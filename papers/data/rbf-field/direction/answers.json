@@ -1,0 +1,563 @@
+{
+  "P002": [
+    "authorship",
+    "publication",
+    "parts",
+    "evaluation"
+  ],
+  "P003": [
+    "authorship",
+    "publication",
+    "parts"
+  ],
+  "P004": [
+    "parts"
+  ],
+  "P006": [
+    "publication",
+    "parts",
+    "transaction"
+  ],
+  "P008": [
+    "parts"
+  ],
+  "P009": [
+    "parts",
+    "service"
+  ],
+  "P011": [
+    "parts"
+  ],
+  "P012": [
+    "parts"
+  ],
+  "P013": [
+    "parts"
+  ],
+  "P014": [
+    "parts"
+  ],
+  "P015": [
+    "parts"
+  ],
+  "P016": [
+    "authorship",
+    "media",
+    "parts",
+    "schedule"
+  ],
+  "P017": [
+    "authorship",
+    "publication",
+    "parts"
+  ],
+  "P018": [],
+  "P019": [
+    "authorship",
+    "publication",
+    "media",
+    "parts",
+    "evaluation"
+  ],
+  "P021": [
+    "transaction"
+  ],
+  "P024": [
+    "authorship",
+    "media",
+    "evaluation"
+  ],
+  "P025": [
+    "authorship",
+    "media"
+  ],
+  "P026": [
+    "media"
+  ],
+  "P027": [
+    "authorship",
+    "transaction"
+  ],
+  "P028": [
+    "contact",
+    "premises",
+    "service",
+    "evaluation"
+  ],
+  "P029": [
+    "contact",
+    "premises",
+    "evaluation"
+  ],
+  "P030": [
+    "membership",
+    "premises",
+    "evaluation"
+  ],
+  "P031": [
+    "contact",
+    "premises",
+    "evaluation"
+  ],
+  "P032": [
+    "contact",
+    "membership",
+    "premises"
+  ],
+  "P033": [
+    "membership",
+    "premises"
+  ],
+  "P034": [
+    "premises"
+  ],
+  "P035": [
+    "premises"
+  ],
+  "P036": [
+    "contact",
+    "membership",
+    "premises"
+  ],
+  "P037": [
+    "contact",
+    "premises",
+    "geography"
+  ],
+  "P038": [
+    "contact",
+    "premises",
+    "geography"
+  ],
+  "P039": [
+    "contact",
+    "premises"
+  ],
+  "P040": [
+    "contact",
+    "premises"
+  ],
+  "P041": [
+    "contact",
+    "membership",
+    "premises"
+  ],
+  "P042": [
+    "program",
+    "contact",
+    "membership",
+    "premises"
+  ],
+  "P043": [
+    "schedule",
+    "contact",
+    "premises",
+    "geography"
+  ],
+  "P044": [
+    "premises",
+    "geography"
+  ],
+  "P045": [
+    "contact",
+    "premises",
+    "geography"
+  ],
+  "P046": [
+    "premises",
+    "employment"
+  ],
+  "P047": [],
+  "P082": [
+    "authorship",
+    "publication",
+    "media",
+    "parts",
+    "evaluation"
+  ],
+  "P083": [
+    "media",
+    "membership"
+  ],
+  "P084": [
+    "media"
+  ],
+  "P085": [
+    "authorship",
+    "media"
+  ],
+  "P086": [
+    "media",
+    "parts"
+  ],
+  "P087": [],
+  "P088": [
+    "financial"
+  ],
+  "P089": [
+    "financial",
+    "transaction"
+  ],
+  "P090": [
+    "financial"
+  ],
+  "P091": [
+    "financial",
+    "service"
+  ],
+  "P092": [
+    "financial"
+  ],
+  "P093": [
+    "parts"
+  ],
+  "P094": [
+    "parts"
+  ],
+  "P095": [
+    "parts"
+  ],
+  "P096": [],
+  "P097": [
+    "service"
+  ],
+  "P098": [
+    "membership",
+    "service"
+  ],
+  "P100": [
+    "publication",
+    "service",
+    "transaction"
+  ],
+  "P101": [
+    "publication",
+    "service",
+    "transaction"
+  ],
+  "P102": [
+    "authorship",
+    "publication",
+    "media"
+  ],
+  "P103": [
+    "authorship",
+    "publication",
+    "media"
+  ],
+  "P104": [
+    "publication",
+    "parts"
+  ],
+  "P105": [
+    "publication"
+  ],
+  "P106": [
+    "membership"
+  ],
+  "P107": [
+    "authorship",
+    "media",
+    "transaction"
+  ],
+  "P108": [],
+  "P109": [
+    "authorship",
+    "media",
+    "parts"
+  ],
+  "P110": [
+    "authorship",
+    "publication",
+    "media"
+  ],
+  "P113": [
+    "authorship",
+    "publication"
+  ],
+  "P114": [
+    "authorship",
+    "publication"
+  ],
+  "P115": [
+    "authorship"
+  ],
+  "P116": [
+    "authorship",
+    "publication",
+    "parts"
+  ],
+  "P117": [
+    "authorship",
+    "publication"
+  ],
+  "P118": [
+    "authorship",
+    "publication"
+  ],
+  "P120": [
+    "authorship"
+  ],
+  "P121": [
+    "authorship"
+  ],
+  "P122": [
+    "authorship"
+  ],
+  "P123": [
+    "authorship"
+  ],
+  "P124": [
+    "financial",
+    "employment"
+  ],
+  "P125": [
+    "contact"
+  ],
+  "P126": [
+    "evaluation"
+  ],
+  "P127": [
+    "publication",
+    "parts"
+  ],
+  "P128": [
+    "media"
+  ],
+  "P129": [],
+  "P130": [],
+  "P131": [
+    "media",
+    "schedule",
+    "program"
+  ],
+  "P132": [
+    "media"
+  ],
+  "P133": [
+    "media"
+  ],
+  "P134": [
+    "parts"
+  ],
+  "P135": [
+    "parts"
+  ],
+  "P136": [
+    "financial",
+    "transaction"
+  ],
+  "P137": [
+    "parts"
+  ],
+  "P138": [
+    "media"
+  ],
+  "P140": [
+    "authorship",
+    "publication",
+    "parts",
+    "service"
+  ],
+  "P141": [],
+  "P142": [
+    "publication"
+  ],
+  "P143": [
+    "authorship"
+  ],
+  "P144": [
+    "publication",
+    "media"
+  ],
+  "P146": [
+    "publication",
+    "parts"
+  ],
+  "P147": [
+    "media"
+  ],
+  "P148": [
+    "service"
+  ],
+  "P150": [],
+  "P151": [
+    "contact",
+    "membership",
+    "premises"
+  ],
+  "P152": [
+    "service"
+  ],
+  "P153": [
+    "media",
+    "schedule"
+  ],
+  "P154": [
+    "schedule",
+    "program",
+    "transaction"
+  ],
+  "P155": [
+    "schedule",
+    "program",
+    "transaction"
+  ],
+  "P156": [
+    "media",
+    "parts",
+    "schedule",
+    "program"
+  ],
+  "P157": [
+    "schedule",
+    "program",
+    "transaction"
+  ],
+  "P158": [],
+  "P159": [
+    "schedule"
+  ],
+  "P160": [],
+  "P161": [
+    "premises"
+  ],
+  "P162": [
+    "contact",
+    "premises"
+  ],
+  "P163": [
+    "premises"
+  ],
+  "P164": [
+    "parts"
+  ],
+  "P165": [
+    "media",
+    "parts",
+    "program"
+  ],
+  "P166": [],
+  "P167": [],
+  "P168": [
+    "publication"
+  ],
+  "P169": [
+    "schedule",
+    "program",
+    "transaction"
+  ],
+  "P170": [],
+  "P171": [
+    "transaction"
+  ],
+  "P172": [
+    "contact",
+    "premises"
+  ],
+  "P173": [],
+  "P174": [],
+  "P175": [
+    "parts"
+  ],
+  "P176": [
+    "parts"
+  ],
+  "P178": [
+    "media",
+    "parts"
+  ],
+  "P179": [
+    "media"
+  ],
+  "P180": [
+    "employment"
+  ],
+  "P182": [
+    "service",
+    "transaction"
+  ],
+  "P184": [
+    "schedule",
+    "program"
+  ],
+  "P185": [],
+  "P186": [
+    "media"
+  ],
+  "P187": [
+    "schedule",
+    "program",
+    "transaction"
+  ],
+  "P188": [],
+  "P189": [],
+  "P190": [
+    "media"
+  ],
+  "P191": [
+    "service"
+  ],
+  "P192": [
+    "parts",
+    "contact",
+    "premises"
+  ],
+  "P193": [
+    "publication",
+    "parts"
+  ],
+  "P194": [
+    "parts"
+  ],
+  "P195": [
+    "employment"
+  ],
+  "P196": [
+    "parts"
+  ],
+  "P198": [],
+  "P199": [],
+  "P203": [
+    "program",
+    "transaction"
+  ],
+  "P204": [
+    "schedule",
+    "program",
+    "transaction"
+  ],
+  "P205": [
+    "schedule",
+    "program",
+    "transaction"
+  ],
+  "P206": [
+    "schedule",
+    "program",
+    "transaction"
+  ],
+  "P207": [
+    "schedule",
+    "program",
+    "transaction"
+  ],
+  "P208": [
+    "schedule",
+    "program",
+    "transaction"
+  ],
+  "P209": [
+    "media"
+  ],
+  "P210": [],
+  "P211": [
+    "employment",
+    "service"
+  ],
+  "P212": [
+    "premises"
+  ],
+  "P213": [],
+  "P214": []
+}

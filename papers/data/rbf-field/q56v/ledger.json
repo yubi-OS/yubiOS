@@ -1,0 +1,774 @@
+{
+  "kind": "Constructed logic checks with supplied scopes and exact frames. No learned predictions.",
+  "certified": [
+    "E1",
+    "E2"
+  ],
+  "restriction": "At most one positive direction per unordered pair, verb and item inside a certified scope. The global control ignores these scope boundaries for exclusion.",
+  "n": 22,
+  "scores": {
+    "q55": {
+      "correct": 14,
+      "errors": {
+        "contradicted to unknown": 3,
+        "inconsistent to supported": 2,
+        "supported to inconsistent": 1,
+        "supported to unknown": 1,
+        "unknown to supported": 1
+      }
+    },
+    "independent": {
+      "correct": 16,
+      "errors": {
+        "contradicted to unknown": 3,
+        "inconsistent to supported": 1,
+        "inconsistent to unknown": 1,
+        "supported to unknown": 1
+      }
+    },
+    "global": {
+      "correct": 16,
+      "errors": {
+        "supported to inconsistent": 3,
+        "unknown to contradicted": 3
+      }
+    },
+    "scoped": {
+      "correct": 22,
+      "errors": {}
+    }
+  },
+  "cases": [
+    {
+      "facts": [],
+      "claim": {
+        "actor": "B",
+        "recipient": "A",
+        "item": "maps",
+        "verb": "send",
+        "count": 3,
+        "negative": false,
+        "scope": "E1"
+      },
+      "expected": "unknown",
+      "reason": "A scope identifier alone supplies no evidence.",
+      "predictions": {
+        "q55": "unknown",
+        "independent": "unknown",
+        "global": "unknown",
+        "scoped": "unknown"
+      }
+    },
+    {
+      "facts": [
+        {
+          "actor": "A",
+          "recipient": "B",
+          "item": "maps",
+          "verb": "send",
+          "count": 3,
+          "negative": false,
+          "scope": null
+        }
+      ],
+      "claim": {
+        "actor": "B",
+        "recipient": "A",
+        "item": "maps",
+        "verb": "send",
+        "count": 3,
+        "negative": false,
+        "scope": null
+      },
+      "expected": "unknown",
+      "reason": "An unspecified transfer permits a return transfer.",
+      "predictions": {
+        "q55": "unknown",
+        "independent": "unknown",
+        "global": "contradicted",
+        "scoped": "unknown"
+      }
+    },
+    {
+      "facts": [
+        {
+          "actor": "A",
+          "recipient": "B",
+          "item": "maps",
+          "verb": "send",
+          "count": 3,
+          "negative": false,
+          "scope": null
+        },
+        {
+          "actor": "B",
+          "recipient": "A",
+          "item": "maps",
+          "verb": "send",
+          "count": 3,
+          "negative": false,
+          "scope": null
+        }
+      ],
+      "claim": {
+        "actor": "B",
+        "recipient": "A",
+        "item": "maps",
+        "verb": "send",
+        "count": 3,
+        "negative": false,
+        "scope": null
+      },
+      "expected": "supported",
+      "reason": "Unscoped reciprocal transfers can coexist.",
+      "predictions": {
+        "q55": "supported",
+        "independent": "supported",
+        "global": "inconsistent",
+        "scoped": "supported"
+      }
+    },
+    {
+      "facts": [
+        {
+          "actor": "A",
+          "recipient": "B",
+          "item": "maps",
+          "verb": "send",
+          "count": 3,
+          "negative": false,
+          "scope": "log"
+        }
+      ],
+      "claim": {
+        "actor": "B",
+        "recipient": "A",
+        "item": "maps",
+        "verb": "send",
+        "count": 3,
+        "negative": false,
+        "scope": "log"
+      },
+      "expected": "unknown",
+      "reason": "One document can describe multiple transfers.",
+      "predictions": {
+        "q55": "unknown",
+        "independent": "unknown",
+        "global": "contradicted",
+        "scoped": "unknown"
+      }
+    },
+    {
+      "facts": [
+        {
+          "actor": "A",
+          "recipient": "B",
+          "item": "maps",
+          "verb": "send",
+          "count": 3,
+          "negative": false,
+          "scope": "log"
+        },
+        {
+          "actor": "B",
+          "recipient": "A",
+          "item": "maps",
+          "verb": "send",
+          "count": 3,
+          "negative": false,
+          "scope": "log"
+        }
+      ],
+      "claim": {
+        "actor": "A",
+        "recipient": "B",
+        "item": "maps",
+        "verb": "send",
+        "count": 3,
+        "negative": false,
+        "scope": "log"
+      },
+      "expected": "supported",
+      "reason": "The log records two actual directions.",
+      "predictions": {
+        "q55": "supported",
+        "independent": "supported",
+        "global": "inconsistent",
+        "scoped": "supported"
+      }
+    },
+    {
+      "facts": [
+        {
+          "actor": "A",
+          "recipient": "B",
+          "item": "maps",
+          "verb": "send",
+          "count": 3,
+          "negative": false,
+          "scope": "E1"
+        }
+      ],
+      "claim": {
+        "actor": "B",
+        "recipient": "A",
+        "item": "maps",
+        "verb": "send",
+        "count": 3,
+        "negative": false,
+        "scope": "E2"
+      },
+      "expected": "unknown",
+      "reason": "E1 cannot settle a reverse claim about E2.",
+      "predictions": {
+        "q55": "unknown",
+        "independent": "unknown",
+        "global": "contradicted",
+        "scoped": "unknown"
+      }
+    },
+    {
+      "facts": [
+        {
+          "actor": "A",
+          "recipient": "B",
+          "item": "maps",
+          "verb": "send",
+          "count": 3,
+          "negative": false,
+          "scope": "E1"
+        },
+        {
+          "actor": "B",
+          "recipient": "A",
+          "item": "maps",
+          "verb": "send",
+          "count": 3,
+          "negative": false,
+          "scope": "E2"
+        }
+      ],
+      "claim": {
+        "actor": "B",
+        "recipient": "A",
+        "item": "maps",
+        "verb": "send",
+        "count": 3,
+        "negative": false,
+        "scope": "E2"
+      },
+      "expected": "supported",
+      "reason": "E2 explicitly records a return after E1.",
+      "predictions": {
+        "q55": "supported",
+        "independent": "supported",
+        "global": "inconsistent",
+        "scoped": "supported"
+      }
+    },
+    {
+      "facts": [
+        {
+          "actor": "A",
+          "recipient": "B",
+          "item": "maps",
+          "verb": "send",
+          "count": 3,
+          "negative": false,
+          "scope": "E1"
+        }
+      ],
+      "claim": {
+        "actor": "A",
+        "recipient": "B",
+        "item": "maps",
+        "verb": "send",
+        "count": 3,
+        "negative": false,
+        "scope": "E2"
+      },
+      "expected": "unknown",
+      "reason": "Repeating the names does not identify E2.",
+      "predictions": {
+        "q55": "supported",
+        "independent": "unknown",
+        "global": "unknown",
+        "scoped": "unknown"
+      }
+    },
+    {
+      "facts": [
+        {
+          "actor": "A",
+          "recipient": "B",
+          "item": "maps",
+          "verb": "send",
+          "count": 3,
+          "negative": false,
+          "scope": "E1"
+        },
+        {
+          "actor": "A",
+          "recipient": "B",
+          "item": "maps",
+          "verb": "send",
+          "count": 7,
+          "negative": false,
+          "scope": "E2"
+        }
+      ],
+      "claim": {
+        "actor": "A",
+        "recipient": "B",
+        "item": "maps",
+        "verb": "send",
+        "count": 3,
+        "negative": false,
+        "scope": "E1"
+      },
+      "expected": "supported",
+      "reason": "Different events can have different totals.",
+      "predictions": {
+        "q55": "inconsistent",
+        "independent": "supported",
+        "global": "supported",
+        "scoped": "supported"
+      }
+    },
+    {
+      "facts": [
+        {
+          "actor": "A",
+          "recipient": "B",
+          "item": "maps",
+          "verb": "send",
+          "count": 3,
+          "negative": false,
+          "scope": "E1"
+        }
+      ],
+      "claim": {
+        "actor": "B",
+        "recipient": "A",
+        "item": "maps",
+        "verb": "send",
+        "count": 3,
+        "negative": false,
+        "scope": "E1"
+      },
+      "expected": "contradicted",
+      "reason": "E1 cannot transfer three maps both ways.",
+      "predictions": {
+        "q55": "unknown",
+        "independent": "unknown",
+        "global": "contradicted",
+        "scoped": "contradicted"
+      }
+    },
+    {
+      "facts": [
+        {
+          "actor": "A",
+          "recipient": "B",
+          "item": "maps",
+          "verb": "send",
+          "count": 3,
+          "negative": false,
+          "scope": "E1"
+        }
+      ],
+      "claim": {
+        "actor": "B",
+        "recipient": "A",
+        "item": "maps",
+        "verb": "send",
+        "count": 3,
+        "negative": true,
+        "scope": "E1"
+      },
+      "expected": "supported",
+      "reason": "The reverse total in E1 must be zero.",
+      "predictions": {
+        "q55": "unknown",
+        "independent": "unknown",
+        "global": "supported",
+        "scoped": "supported"
+      }
+    },
+    {
+      "facts": [
+        {
+          "actor": "A",
+          "recipient": "B",
+          "item": "maps",
+          "verb": "send",
+          "count": 3,
+          "negative": false,
+          "scope": "E1"
+        }
+      ],
+      "claim": {
+        "actor": "B",
+        "recipient": "A",
+        "item": "maps",
+        "verb": "send",
+        "count": 7,
+        "negative": false,
+        "scope": "E1"
+      },
+      "expected": "contradicted",
+      "reason": "Changing the count cannot free the reverse role.",
+      "predictions": {
+        "q55": "unknown",
+        "independent": "unknown",
+        "global": "contradicted",
+        "scoped": "contradicted"
+      }
+    },
+    {
+      "facts": [
+        {
+          "actor": "A",
+          "recipient": "B",
+          "item": "maps",
+          "verb": "send",
+          "count": 3,
+          "negative": false,
+          "scope": "E1"
+        },
+        {
+          "actor": "B",
+          "recipient": "A",
+          "item": "maps",
+          "verb": "send",
+          "count": 3,
+          "negative": false,
+          "scope": "E1"
+        }
+      ],
+      "claim": {
+        "actor": "A",
+        "recipient": "B",
+        "item": "maps",
+        "verb": "send",
+        "count": 3,
+        "negative": false,
+        "scope": "E1"
+      },
+      "expected": "inconsistent",
+      "reason": "Both roles are asserted for the same single transfer.",
+      "predictions": {
+        "q55": "supported",
+        "independent": "supported",
+        "global": "inconsistent",
+        "scoped": "inconsistent"
+      }
+    },
+    {
+      "facts": [
+        {
+          "actor": "A",
+          "recipient": "B",
+          "item": "maps",
+          "verb": "send",
+          "count": 3,
+          "negative": false,
+          "scope": "E1"
+        },
+        {
+          "actor": "B",
+          "recipient": "A",
+          "item": "maps",
+          "verb": "send",
+          "count": 3,
+          "negative": false,
+          "scope": "E1"
+        }
+      ],
+      "claim": {
+        "actor": "A",
+        "recipient": "B",
+        "item": "maps",
+        "verb": "send",
+        "count": 3,
+        "negative": false,
+        "scope": "E2"
+      },
+      "expected": "inconsistent",
+      "reason": "The conflict in E1 invalidates the whole premise.",
+      "predictions": {
+        "q55": "supported",
+        "independent": "unknown",
+        "global": "inconsistent",
+        "scoped": "inconsistent"
+      }
+    },
+    {
+      "facts": [
+        {
+          "actor": "A",
+          "recipient": "B",
+          "item": "maps",
+          "verb": "send",
+          "count": 3,
+          "negative": true,
+          "scope": "E1"
+        }
+      ],
+      "claim": {
+        "actor": "B",
+        "recipient": "A",
+        "item": "maps",
+        "verb": "send",
+        "count": 3,
+        "negative": false,
+        "scope": "E1"
+      },
+      "expected": "unknown",
+      "reason": "Excluding three allows either zero or another count.",
+      "predictions": {
+        "q55": "unknown",
+        "independent": "unknown",
+        "global": "unknown",
+        "scoped": "unknown"
+      }
+    },
+    {
+      "facts": [
+        {
+          "actor": "A",
+          "recipient": "B",
+          "item": "maps",
+          "verb": "send",
+          "count": 3,
+          "negative": true,
+          "scope": "E1"
+        }
+      ],
+      "claim": {
+        "actor": "A",
+        "recipient": "B",
+        "item": "maps",
+        "verb": "send",
+        "count": 3,
+        "negative": false,
+        "scope": "E1"
+      },
+      "expected": "contradicted",
+      "reason": "Explicit denial excludes this exact count.",
+      "predictions": {
+        "q55": "contradicted",
+        "independent": "contradicted",
+        "global": "contradicted",
+        "scoped": "contradicted"
+      }
+    },
+    {
+      "facts": [
+        {
+          "actor": "A",
+          "recipient": "B",
+          "item": "maps",
+          "verb": "send",
+          "count": 3,
+          "negative": true,
+          "scope": "E1"
+        },
+        {
+          "actor": "B",
+          "recipient": "A",
+          "item": "maps",
+          "verb": "send",
+          "count": 3,
+          "negative": true,
+          "scope": "E1"
+        }
+      ],
+      "claim": {
+        "actor": "B",
+        "recipient": "A",
+        "item": "maps",
+        "verb": "send",
+        "count": 3,
+        "negative": true,
+        "scope": "E1"
+      },
+      "expected": "supported",
+      "reason": "Neither direction must have total three.",
+      "predictions": {
+        "q55": "supported",
+        "independent": "supported",
+        "global": "supported",
+        "scoped": "supported"
+      }
+    },
+    {
+      "facts": [
+        {
+          "actor": "A",
+          "recipient": "B",
+          "item": "maps",
+          "verb": "send",
+          "count": 0,
+          "negative": false,
+          "scope": "E1"
+        }
+      ],
+      "claim": {
+        "actor": "B",
+        "recipient": "A",
+        "item": "maps",
+        "verb": "send",
+        "count": 3,
+        "negative": false,
+        "scope": "E1"
+      },
+      "expected": "unknown",
+      "reason": "A zero total leaves the other direction open.",
+      "predictions": {
+        "q55": "unknown",
+        "independent": "unknown",
+        "global": "unknown",
+        "scoped": "unknown"
+      }
+    },
+    {
+      "facts": [
+        {
+          "actor": "A",
+          "recipient": "B",
+          "item": "maps",
+          "verb": "send",
+          "count": 0,
+          "negative": true,
+          "scope": "E1"
+        }
+      ],
+      "claim": {
+        "actor": "B",
+        "recipient": "A",
+        "item": "maps",
+        "verb": "send",
+        "count": 3,
+        "negative": false,
+        "scope": "E1"
+      },
+      "expected": "contradicted",
+      "reason": "Excluding zero forces a positive forward total.",
+      "predictions": {
+        "q55": "unknown",
+        "independent": "unknown",
+        "global": "contradicted",
+        "scoped": "contradicted"
+      }
+    },
+    {
+      "facts": [
+        {
+          "actor": "A",
+          "recipient": "B",
+          "item": "maps",
+          "verb": "send",
+          "count": 3,
+          "negative": false,
+          "scope": "E1"
+        },
+        {
+          "actor": "A",
+          "recipient": "B",
+          "item": "maps",
+          "verb": "send",
+          "count": 3,
+          "negative": true,
+          "scope": "E1"
+        }
+      ],
+      "claim": {
+        "actor": "A",
+        "recipient": "B",
+        "item": "maps",
+        "verb": "send",
+        "count": 3,
+        "negative": false,
+        "scope": "E1"
+      },
+      "expected": "inconsistent",
+      "reason": "An assertion and its denial conflict directly.",
+      "predictions": {
+        "q55": "inconsistent",
+        "independent": "inconsistent",
+        "global": "inconsistent",
+        "scoped": "inconsistent"
+      }
+    },
+    {
+      "facts": [
+        {
+          "actor": "A",
+          "recipient": "B",
+          "item": "maps",
+          "verb": "send",
+          "count": 3,
+          "negative": false,
+          "scope": "E1"
+        },
+        {
+          "actor": "A",
+          "recipient": "B",
+          "item": "maps",
+          "verb": "send",
+          "count": 3,
+          "negative": false,
+          "scope": "E1"
+        }
+      ],
+      "claim": {
+        "actor": "A",
+        "recipient": "B",
+        "item": "maps",
+        "verb": "send",
+        "count": 3,
+        "negative": false,
+        "scope": "E1"
+      },
+      "expected": "supported",
+      "reason": "Repeated evidence for one transfer is compatible.",
+      "predictions": {
+        "q55": "supported",
+        "independent": "supported",
+        "global": "supported",
+        "scoped": "supported"
+      }
+    },
+    {
+      "facts": [
+        {
+          "actor": "A",
+          "recipient": "B",
+          "item": "maps",
+          "verb": "send",
+          "count": 3,
+          "negative": false,
+          "scope": "E1"
+        }
+      ],
+      "claim": {
+        "actor": "A",
+        "recipient": "B",
+        "item": "maps",
+        "verb": "send",
+        "count": 7,
+        "negative": false,
+        "scope": "E1"
+      },
+      "expected": "contradicted",
+      "reason": "One directed total cannot equal three and seven.",
+      "predictions": {
+        "q55": "contradicted",
+        "independent": "contradicted",
+        "global": "contradicted",
+        "scoped": "contradicted"
+      }
+    }
+  ]
+}

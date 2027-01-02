@@ -1,0 +1,12 @@
+{
+  "model": "@cf/baai/bge-m3",
+  "pooling": "cls",
+  "encoding": "float32-le",
+  "shape": [
+    872,
+    1024
+  ],
+  "sha256": "fb5a659977a38ef8c73963b5fed93f94c849c4168ea5061283fa3f5225b0afa5",
+  "inputs_sha256": "d99782adad0f6b07ec2231091ca66d94dbd50ff3b850b93b0aa4f20849c024de",
+  "manifest_sha256": "2009e4412021cb9bc20027eb65c2d96538a2e7f3983eb488f58055d72edd7a19"
+}

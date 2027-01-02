@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Q41 · Role recovery</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#10171e;color:#edf2f4;font:16px/1.55 system-ui;max-width:1060px;padding:42px 4vw;font-variant-numeric:tabular-nums}section,footer{border-top:1px solid #394753;padding:26px 0;margin-top:18px}p,small,label,footer{color:#b8c9d4}h1,h2{margin:.4em 0;line-height:1.12}h1{font-size:clamp(32px,5vw,57px);letter-spacing:-.04em}h2{font-size:27px;letter-spacing:-.02em}small,footer,label{font-size:14px}b,a,.ok{color:#74ebc6}.bad{color:#ffba91}.tag{font:600 13px monospace;letter-spacing:.11em;color:#74ebc6}.row{display:flex;flex-wrap:wrap;gap:15px;align-items:center}.row>*{flex:1;min-width:min(220px,100%)}input,select,button{background:#1d2b37;color:white;font:inherit;border:1px solid #4d6271;border-radius:7px;padding:9px;cursor:pointer}select,input{display:block;width:100%;margin:6px 0;accent-color:#74ebc6}button:hover{background:#304354}article{background:#192833;border-radius:12px;padding:22px;margin-top:14px}blockquote{font-size:22px;margin:10px 0}table{border-collapse:collapse;width:100%;margin-top:12px}td,th{text-align:left;border-bottom:1px solid #324453;padding:9px 12px 9px 0}th{font-size:14px;color:#b8c9d4}.bar{background:#314351;min-width:90px;border-radius:4px}.bar div{height:9px;border-radius:4px;background:#67d2bb}#list{max-height:240px;overflow:auto}#list button{text-align:left;display:block;width:100%;margin:3px 0;font-size:14px}#list button[aria-pressed=true]{border-color:#74ebc6}.scroll{overflow:auto}#swap{margin-top:8px}p{max-width:82ch}strong{color:#fff}
+</style>
+<div class="tag">YUBIOS &nbsp; / &nbsp; PR 342 &nbsp; / &nbsp; Q41</div>
+<h1>Who did what to whom?</h1>
+<p>Choose a panel and inspect each decision. The reader knows a roster and twelve possible verbs. It has to recover the actor, action and other person. Only the source methods can read the sentence.</p>
+<label>Frozen evaluation panel<select id="panel"><option value="test">Primary · 288 statements, 24 phrasings</option><option value="transfer">Harder wording · 96 statements, 48 phrasings</option><option value="q40">Q40 · 24 statements, 12 phrasings</option></select></label>
+<div class="scroll"><table><thead><tr><th>Information used</th><th>Exact triples</th><th>Rate</th><th>Both orders correct</th></tr></thead><tbody id="summary"></tbody></table></div>
+<p id="agree"></p>
+<section><div class=tag>01 / EVIDENCE COST</div><h2>When is the sentence worth asking for?</h2>
+<p>The reader estimates the gain from reading the source before seeing it. Move the price to replay alternative choices. The study fixed the price at 0.05.</p>
+<label>Price per request in correct decisions <output id="price"></output><input type=range id="cost" min=0 max=0.6 step=.01 value=.05></label>
+<button id="reset">Restore study price</button>
+<p id="decision" aria-live=polite></p>
+<small>Each request includes both marker substitutions. This is a one-step simulation on synthetic statements. Alternative prices are exploratory.</small></section>
+<section><div class=tag>02 / DECISION RECORD</div><h2>Inspect an observation</h2>
+<div class="row"><label>Show<select id="filter"><option>All statements</option><option>Shared mistakes</option><option>Source models disagree</option><option>Request repaired a mistake</option><option>Request harmed a decision</option></select></label><label>Search<input id="search" placeholder="Name or phrase" type=search></label></div>
+<div id="list"></div>
+<article id="card"><small id="index"></small><blockquote id="quote"></blockquote><button id="swap">Show reversed statement</button>
+<div class=scroll><table><thead><tr><th>Method</th><th>Actor</th><th>Action</th><th>Other person</th><th>Audit</th></tr></thead><tbody id="pred"></tbody></table></div><p id="route"></p><small id="margin"></small></article>
+</section>
+<footer>The records are frozen research outputs, never verified claims. The answer key comes from synthetic templates. A reversal that consistently switches the two names can still be wrong in both directions. The primary panel repeats each phrasing across six pairs. The harder panel was constructed after seeing the primary results. <a href="https://github.com/yubi-OS/yubiOS/pull/342">PR 342</a></footer>
+<script>
+const data=@@PANELS@@;
+const $=s=>document.getElementById(s), panel=()=>data[$('panel').value], price=()=>+$('cost').value;
+const labels=['Nearest candidate','Learned pooled','Source · markers','Source · combined'];
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),ok=(r,k)=>same(r[1],r[k]),ask=r=>r[2]>price();
+let index=0,mates=[];
+function reverse(r){const [a,v,b]=r[1];return r[0].replace(/\b[A-Z][a-z]+\b/g,w=>w===a?b:w===b?a:w)}
+function line(id,items){const tr=$(id).insertRow();for(const x of items)tr.insertCell().textContent=x;return tr}
+function summary(){
+ const rows=panel(),n=rows.length;
+ mates=rows.map(r=>rows.findIndex(t=>t[0]===reverse(r)));
+ if(mates.some((m,i)=>m<0||mates[m]!==i))throw Error('missing reciprocal');
+ $('summary').replaceChildren();
+ labels.forEach((label,j)=>{
+ const k=4+j,c=rows.filter(r=>ok(r,k)).length,both=rows.filter((r,i)=>ok(r,k)&&ok(rows[mates[i]],k)).length/2;
+ const tr=line('summary',[label,c+' / '+n,'',both+' / '+n/2]);
+ const bar=document.createElement('div');bar.className='bar';const fill=document.createElement('div');fill.style.width=100*c/n+'%';bar.append(fill);tr.cells[2].append((100*c/n).toFixed(1)+'%',bar);
+ });
+ const retained=rows.filter(r=>same(r[6],r[7])),errors=retained.filter(r=>!ok(r,7)).length;
+ $('agree').textContent='The two source methods agree on '+retained.length+' of '+n+' statements. Of those agreements, '+errors+' are wrong.';
+ $('search').value='';$('filter').selectedIndex=0;index=0;update()
+}
+function detail(){
+ const r=panel()[index];$('card').hidden=!r;if(!r)return;
+ $('index').textContent='Observation '+index+' · Recorded source';$('quote').textContent=r[0];$('pred').replaceChildren();
+ labels.forEach((name,i)=>{const right=ok(r,i+4);const tr=line('pred',[name,...r[i+4],right?'Correct':'Wrong']);tr.cells[4].className=right?'ok':'bad'});
+ line('pred',['Answer key',...r[1],'Scoring only']);
+ $('route').textContent='Predicted gain '+r[2].toFixed(3)+' · '+(ask(r)?'Request source and use combined result.':'Stop at the pooled result.')+' '+(same(r[6],r[7])?'The source readers agree. Review is still required.':'The source readers disagree. Defer the proposed sentence.');
+ $('margin').textContent='Combined signed margin '+r[3].toFixed(3)+' relative to alphabetical name order. Positive selects the earlier name as actor. This margin is not a probability.'
+}
+function update(){
+ const rows=panel(),n=rows.length,paid=rows.filter(ask);
+ const repaired=r=>ask(r)&&!ok(r,5)&&ok(r,7),harmed=r=>ask(r)&&ok(r,5)&&!ok(r,7);
+ const c=rows.filter(r=>ok(r,ask(r)?7:5)).length;
+ $('price').textContent=price().toFixed(2);$('decision').textContent=paid.length+' requests · '+c+'/'+n+' correct · '+paid.filter(repaired).length+' repairs · '+paid.filter(harmed).length+' harms · utility '+(c-price()*paid.length).toFixed(2);
+ const ids=rows.map((_,i)=>i).filter(i=>{const r=rows[i];return r[0].toLowerCase().includes($('search').value.toLowerCase())&&[true,same(r[6],r[7])&&!ok(r,7),!same(r[6],r[7]),repaired(r),harmed(r)][$('filter').selectedIndex]});
+ if(!ids.includes(index))index=ids[0];$('list').replaceChildren();
+ if(!ids.length)$('list').textContent='No matching decisions.';
+ for(const i of ids){const btn=document.createElement('button');btn.textContent=i+' · '+rows[i][0];btn.setAttribute('aria-pressed',String(i===index));btn.onclick=()=>{index=i;for(const b of $('list').children)b.setAttribute('aria-pressed',String(b===btn));detail()};$('list').append(btn)}
+ detail()
+}
+$('swap').onclick=()=>{index=mates[index];$('search').value='';$('filter').selectedIndex=0;update();$('list').scrollTop=$('list').querySelector('[aria-pressed=true]').offsetTop-$('list').firstChild.offsetTop};
+$('panel').onchange=summary;$('filter').onchange=update;$('search').oninput=update;$('cost').oninput=update;$('reset').onclick=()=>{$('cost').value=.05;update()};summary()
+</script></html>

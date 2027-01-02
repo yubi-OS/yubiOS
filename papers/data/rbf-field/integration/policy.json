@@ -1,0 +1,90 @@
+{
+  "original-ejs": {
+    "support": {
+      "correct": 285,
+      "harms": 6,
+      "repairs": 12,
+      "switches": 27
+    },
+    "calibrated": {
+      "correct": 285,
+      "harms": 6,
+      "repairs": 12,
+      "switches": 27
+    },
+    "initial": 279,
+    "threshold": 0.0,
+    "groups": 220,
+    "checks": 705,
+    "verified": 42,
+    "pending": 44,
+    "shortlist": 391,
+    "maxCurl": 0.0
+  },
+  "original-coupled": {
+    "support": {
+      "correct": 279,
+      "harms": 10,
+      "repairs": 10,
+      "switches": 31
+    },
+    "calibrated": {
+      "correct": 279,
+      "harms": 10,
+      "repairs": 10,
+      "switches": 31
+    },
+    "initial": 279,
+    "threshold": 0.0,
+    "groups": 220,
+    "checks": 705,
+    "verified": 46,
+    "pending": 57,
+    "shortlist": 395,
+    "maxCurl": 3.0281833909287563
+  },
+  "reverse-ejs": {
+    "support": {
+      "correct": 250,
+      "harms": 3,
+      "repairs": 6,
+      "switches": 17
+    },
+    "calibrated": {
+      "correct": 250,
+      "harms": 3,
+      "repairs": 6,
+      "switches": 17
+    },
+    "initial": 247,
+    "threshold": 0.0,
+    "groups": 211,
+    "checks": 705,
+    "verified": 27,
+    "pending": 50,
+    "shortlist": 379,
+    "maxCurl": 0.0
+  },
+  "reverse-coupled": {
+    "support": {
+      "correct": 251,
+      "harms": 1,
+      "repairs": 5,
+      "switches": 12
+    },
+    "calibrated": {
+      "correct": 251,
+      "harms": 1,
+      "repairs": 5,
+      "switches": 12
+    },
+    "initial": 247,
+    "threshold": 0.0,
+    "groups": 211,
+    "checks": 705,
+    "verified": 29,
+    "pending": 66,
+    "shortlist": 377,
+    "maxCurl": 3.16905560688938
+  }
+}

@@ -1,0 +1,282 @@
+{
+    "historical": {
+        "sources": {
+            "challenge": {
+                "cases": 4696,
+                "undefined_empty": 512,
+                "defined": 4184,
+                "affected": 690,
+                "added_cells": 946,
+                "mean_defined": {
+                    "joint_bits": 0.7959899501629869,
+                    "product_bits": 0.8358582031481676,
+                    "kl_bits": 0.03986825298518067,
+                    "mi_bits": 0.03986825298518067,
+                    "invalid_mass": 0.017069540371916773
+                },
+                "mean_affected": {
+                    "joint_bits": 1.9484376108433876,
+                    "product_bits": 2.190189452133237,
+                    "kl_bits": 0.2417518412898492,
+                    "mi_bits": 0.2417518412898492,
+                    "invalid_mass": 0.10350573466101416
+                }
+            },
+            "q58": {
+                "cases": 1088,
+                "undefined_empty": 136,
+                "defined": 952,
+                "affected": 272,
+                "added_cells": 680,
+                "mean_defined": {
+                    "joint_bits": 0.6888468706981946,
+                    "product_bits": 0.8062651699678177,
+                    "kl_bits": 0.11741829926962316,
+                    "mi_bits": 0.11741829926962316,
+                    "invalid_mass": 0.05285714285714286
+                },
+                "mean_affected": {
+                    "joint_bits": 2.160964047443681,
+                    "product_bits": 2.571928094887362,
+                    "kl_bits": 0.4109640474436811,
+                    "mi_bits": 0.4109640474436811,
+                    "invalid_mass": 0.185
+                }
+            },
+            "q58v": {
+                "cases": 768,
+                "undefined_empty": 96,
+                "defined": 672,
+                "affected": 192,
+                "added_cells": 480,
+                "mean_defined": {
+                    "joint_bits": 0.6888468706981946,
+                    "product_bits": 0.8062651699678178,
+                    "kl_bits": 0.11741829926962315,
+                    "mi_bits": 0.11741829926962315,
+                    "invalid_mass": 0.05285714285714286
+                },
+                "mean_affected": {
+                    "joint_bits": 2.1609640474436813,
+                    "product_bits": 2.571928094887362,
+                    "kl_bits": 0.41096404744368104,
+                    "mi_bits": 0.41096404744368104,
+                    "invalid_mass": 0.18500000000000003
+                }
+            },
+            "worlds": {
+                "cases": 1632,
+                "undefined_empty": 192,
+                "defined": 1440,
+                "affected": 288,
+                "added_cells": 40368,
+                "mean_defined": {
+                    "joint_bits": 1.547221745610913,
+                    "product_bits": 1.649665592363002,
+                    "kl_bits": 0.10244384675208751,
+                    "mi_bits": 0.10244384675208751,
+                    "invalid_mass": 0.04691053379136943
+                },
+                "mean_affected": {
+                    "joint_bits": 5.110294144360654,
+                    "product_bits": 5.6225133781210985,
+                    "kl_bits": 0.5122192337604374,
+                    "mi_bits": 0.5122192337604374,
+                    "invalid_mass": 0.23455266895684718
+                }
+            },
+            "partitions": {
+                "cases": 288,
+                "undefined_empty": 0,
+                "defined": 288,
+                "affected": 0,
+                "added_cells": 0,
+                "mean_defined": {
+                    "joint_bits": 2.111111111111111,
+                    "product_bits": 2.111111111111111,
+                    "kl_bits": 0.0,
+                    "mi_bits": 0.0,
+                    "invalid_mass": 0.0
+                },
+                "mean_affected": null
+            },
+            "pilot": {
+                "cases": 11664,
+                "undefined_empty": 1152,
+                "defined": 10512,
+                "affected": 384,
+                "added_cells": 624,
+                "mean_defined": {
+                    "joint_bits": 1.4017553332455406,
+                    "product_bits": 1.411565343234259,
+                    "kl_bits": 0.009810009988718357,
+                    "mi_bits": 0.009810009988718357,
+                    "invalid_mass": 0.004099441907661086
+                },
+                "mean_affected": {
+                    "joint_bits": 1.802083199991932,
+                    "product_bits": 2.070632223433097,
+                    "kl_bits": 0.268549023441165,
+                    "mi_bits": 0.268549023441165,
+                    "invalid_mass": 0.11222222222222222
+                }
+            },
+            "journal": {
+                "cases": 6192,
+                "undefined_empty": 1444,
+                "defined": 4748,
+                "affected": 266,
+                "added_cells": 629,
+                "mean_defined": {
+                    "joint_bits": 1.7597527483029487,
+                    "product_bits": 1.7726758809876606,
+                    "kl_bits": 0.012923132684711649,
+                    "mi_bits": 0.012923132684711649,
+                    "invalid_mass": 0.005255562321408866
+                },
+                "mean_affected": {
+                    "joint_bits": 2.7276315106279925,
+                    "product_bits": 2.958304570729538,
+                    "kl_bits": 0.23067306010154445,
+                    "mi_bits": 0.23067306010154445,
+                    "invalid_mass": 0.09380981166183945
+                }
+            },
+            "extended": {
+                "cases": 10000,
+                "undefined_empty": 3268,
+                "defined": 6732,
+                "affected": 702,
+                "added_cells": 1024,
+                "mean_defined": {
+                    "joint_bits": 1.1183721273269278,
+                    "product_bits": 1.1488886364800497,
+                    "kl_bits": 0.030516509153121787,
+                    "mi_bits": 0.030516509153121787,
+                    "invalid_mass": 0.013648494751435926
+                },
+                "mean_affected": {
+                    "joint_bits": 1.9059956889042609,
+                    "product_bits": 2.1986411869367624,
+                    "kl_bits": 0.29264549803250123,
+                    "mi_bits": 0.29264549803250123,
+                    "invalid_mass": 0.1308855650522317
+                }
+            }
+        },
+        "families": {
+            "q58": {
+                "cases": 8472,
+                "undefined_empty": 936,
+                "defined": 7536,
+                "affected": 1442,
+                "added_cells": 42474,
+                "mean_defined": {
+                    "joint_bits": 0.966707614540276,
+                    "product_bits": 1.0337213125003175,
+                    "kl_bits": 0.06701369796004113,
+                    "mi_bits": 0.06701369796004113,
+                    "invalid_mass": 0.029831492247302516
+                },
+                "mean_affected": {
+                    "joint_bits": 2.648317602684933,
+                    "product_bits": 2.9985362072805453,
+                    "kl_bits": 0.3502186045956102,
+                    "mi_bits": 0.3502186045956102,
+                    "invalid_mass": 0.15590161274318431
+                }
+            },
+            "q59": {
+                "cases": 27856,
+                "undefined_empty": 5864,
+                "defined": 21992,
+                "affected": 1352,
+                "added_cells": 2277,
+                "mean_defined": {
+                    "joint_bits": 1.3922989847755731,
+                    "product_bits": 1.4091196013000926,
+                    "kl_bits": 0.01682061652451956,
+                    "mi_bits": 0.01682061652451956,
+                    "invalid_mass": 0.007272117583759971
+                },
+                "mean_affected": {
+                    "joint_bits": 2.0381352841972924,
+                    "product_bits": 2.311744010977791,
+                    "kl_bits": 0.2736087267804986,
+                    "mi_bits": 0.2736087267804986,
+                    "invalid_mass": 0.11829024401039148
+                }
+            }
+        },
+        "all": {
+            "cases": 36328,
+            "undefined_empty": 6800,
+            "defined": 29528,
+            "affected": 2794,
+            "added_cells": 44751,
+            "mean_defined": {
+                "joint_bits": 1.2836815177580576,
+                "product_bits": 1.313312181075387,
+                "kl_bits": 0.029630663317329452,
+                "mi_bits": 0.029630663317329452,
+                "invalid_mass": 0.013029617159229241
+            },
+            "mean_affected": {
+                "joint_bits": 2.3530540040466756,
+                "product_bits": 2.6662015439300357,
+                "kl_bits": 0.3131475398833586,
+                "mi_bits": 0.3131475398833586,
+                "invalid_mass": 0.1377016948739159
+            }
+        }
+    },
+    "weighted_cycle": {
+        "count": 76,
+        "optimal_count": 3,
+        "best": 8,
+        "limit_bits": 1.584962500721156,
+        "max_abs_error": 1.6209256159527285e-14,
+        "sweep": [
+            {
+                "beta": 0,
+                "entropy_bits": 6.247927513443586,
+                "effective_partitions": 76.00000000000003,
+                "kl_uniform_bits": 0.0,
+                "expected_reward": 4.421052631578946,
+                "optimal_mass": 0.039473684210526314
+            },
+            {
+                "beta": 1,
+                "entropy_bits": 4.831993719929081,
+                "effective_partitions": 28.482299479977282,
+                "kl_uniform_bits": 1.415933793514506,
+                "expected_reward": 6.833510954294381,
+                "optimal_mass": 0.33817847541812107
+            },
+            {
+                "beta": 2,
+                "entropy_bits": 3.2561750490543124,
+                "effective_partitions": 9.554464714936922,
+                "kl_uniform_bits": 2.991752464389276,
+                "expected_reward": 7.608812250797856,
+                "optimal_mass": 0.68658807411514
+            },
+            {
+                "beta": 4,
+                "entropy_bits": 1.9407473555484756,
+                "effective_partitions": 3.8390446925887987,
+                "kl_uniform_bits": 4.307180157895126,
+                "expected_reward": 7.95062391535165,
+                "optimal_mass": 0.9520793180175999
+            },
+            {
+                "beta": 8,
+                "entropy_bits": 1.5965799349133734,
+                "effective_partitions": 3.02425530322652,
+                "kl_uniform_bits": 4.651347578530224,
+                "expected_reward": 7.999105257851034,
+                "optimal_mass": 0.9991057455201239
+            }
+        ]
+    }
+}

@@ -1,0 +1,40 @@
+{
+  "asserted_events": 300,
+  "blocks": 20,
+  "documents": 400,
+  "families": {
+    "absence": 20,
+    "active": 20,
+    "ambiguous_actor": 20,
+    "background_denial": 20,
+    "conflict": 20,
+    "coordinated": 20,
+    "dated": 20,
+    "item_passive": 20,
+    "missing": 20,
+    "new_name": 20,
+    "new_verb": 20,
+    "planned": 20,
+    "proposal_first": 20,
+    "proposal_last": 20,
+    "question": 20,
+    "receipt": 20,
+    "recipient_first": 20,
+    "reciprocal": 20,
+    "relative_day": 20,
+    "reported": 20
+  },
+  "human_reviews": 0,
+  "purpose": "synthetic development only",
+  "rows_sha256": "b6e1d5962304c30d9b6ab139806341eb537bc8ef82cc1c933ae780fefb07cf70",
+  "state": {
+    "absence": 20,
+    "asserted": 260,
+    "conflict": 20,
+    "defer": 40,
+    "missing": 20,
+    "planned": 20,
+    "reported": 20
+  },
+  "unique_texts": 400
+}

@@ -1,0 +1,684 @@
+{
+  "skills": {
+    "classes": [
+      "11",
+      "13",
+      "15",
+      "17",
+      "19",
+      "21",
+      "23",
+      "25",
+      "27",
+      "29",
+      "31",
+      "33",
+      "35",
+      "37",
+      "39",
+      "41",
+      "43",
+      "45",
+      "47",
+      "49",
+      "51",
+      "53"
+    ],
+    "curve": [
+      {
+        "k": 0,
+        "new": 279,
+        "ceiling": 279,
+        "destinations": 430,
+        "mean": 1.0,
+        "max": 1
+      },
+      {
+        "k": 1,
+        "new": 48,
+        "ceiling": 327,
+        "destinations": 598,
+        "mean": 1.3906976744186046,
+        "max": 5
+      },
+      {
+        "k": 2,
+        "new": 23,
+        "ceiling": 350,
+        "destinations": 733,
+        "mean": 1.7046511627906977,
+        "max": 8
+      },
+      {
+        "k": 3,
+        "new": 9,
+        "ceiling": 359,
+        "destinations": 863,
+        "mean": 2.0069767441860464,
+        "max": 8
+      },
+      {
+        "k": 4,
+        "new": 8,
+        "ceiling": 367,
+        "destinations": 976,
+        "mean": 2.269767441860465,
+        "max": 10
+      },
+      {
+        "k": 5,
+        "new": 4,
+        "ceiling": 371,
+        "destinations": 1071,
+        "mean": 2.4906976744186045,
+        "max": 11
+      },
+      {
+        "k": 6,
+        "new": 2,
+        "ceiling": 373,
+        "destinations": 1141,
+        "mean": 2.6534883720930234,
+        "max": 11
+      },
+      {
+        "k": 7,
+        "new": 1,
+        "ceiling": 374,
+        "destinations": 1203,
+        "mean": 2.797674418604651,
+        "max": 12
+      },
+      {
+        "k": 8,
+        "new": 1,
+        "ceiling": 375,
+        "destinations": 1261,
+        "mean": 2.932558139534884,
+        "max": 12
+      },
+      {
+        "k": 9,
+        "new": 2,
+        "ceiling": 377,
+        "destinations": 1299,
+        "mean": 3.0209302325581397,
+        "max": 12
+      },
+      {
+        "k": 10,
+        "new": 2,
+        "ceiling": 379,
+        "destinations": 1330,
+        "mean": 3.0930232558139537,
+        "max": 12
+      },
+      {
+        "k": 11,
+        "new": 2,
+        "ceiling": 381,
+        "destinations": 1358,
+        "mean": 3.158139534883721,
+        "max": 12
+      },
+      {
+        "k": 12,
+        "new": 0,
+        "ceiling": 381,
+        "destinations": 1378,
+        "mean": 3.2046511627906975,
+        "max": 12
+      },
+      {
+        "k": 13,
+        "new": 1,
+        "ceiling": 382,
+        "destinations": 1395,
+        "mean": 3.244186046511628,
+        "max": 13
+      },
+      {
+        "k": 14,
+        "new": 0,
+        "ceiling": 382,
+        "destinations": 1403,
+        "mean": 3.2627906976744185,
+        "max": 13
+      },
+      {
+        "k": 15,
+        "new": 0,
+        "ceiling": 382,
+        "destinations": 1412,
+        "mean": 3.2837209302325583,
+        "max": 13
+      },
+      {
+        "k": 16,
+        "new": 0,
+        "ceiling": 382,
+        "destinations": 1419,
+        "mean": 3.3,
+        "max": 13
+      },
+      {
+        "k": 17,
+        "new": 0,
+        "ceiling": 382,
+        "destinations": 1425,
+        "mean": 3.313953488372093,
+        "max": 13
+      },
+      {
+        "k": 18,
+        "new": 0,
+        "ceiling": 382,
+        "destinations": 1431,
+        "mean": 3.327906976744186,
+        "max": 13
+      },
+      {
+        "k": 19,
+        "new": 1,
+        "ceiling": 383,
+        "destinations": 1435,
+        "mean": 3.3372093023255816,
+        "max": 13
+      },
+      {
+        "k": 20,
+        "new": 0,
+        "ceiling": 383,
+        "destinations": 1437,
+        "mean": 3.341860465116279,
+        "max": 13
+      },
+      {
+        "k": 21,
+        "new": 0,
+        "ceiling": 383,
+        "destinations": 1440,
+        "mean": 3.3488372093023258,
+        "max": 13
+      },
+      {
+        "k": 22,
+        "new": 0,
+        "ceiling": 383,
+        "destinations": 1440,
+        "mean": 3.3488372093023258,
+        "max": 13
+      },
+      {
+        "k": 23,
+        "new": 0,
+        "ceiling": 383,
+        "destinations": 1442,
+        "mean": 3.353488372093023,
+        "max": 13
+      },
+      {
+        "k": 24,
+        "new": 0,
+        "ceiling": 383,
+        "destinations": 1442,
+        "mean": 3.353488372093023,
+        "max": 13
+      },
+      {
+        "k": 25,
+        "new": 0,
+        "ceiling": 383,
+        "destinations": 1442,
+        "mean": 3.353488372093023,
+        "max": 13
+      },
+      {
+        "k": 26,
+        "new": 0,
+        "ceiling": 383,
+        "destinations": 1442,
+        "mean": 3.353488372093023,
+        "max": 13
+      },
+      {
+        "k": 27,
+        "new": 0,
+        "ceiling": 383,
+        "destinations": 1442,
+        "mean": 3.353488372093023,
+        "max": 13
+      },
+      {
+        "k": 28,
+        "new": 0,
+        "ceiling": 383,
+        "destinations": 1442,
+        "mean": 3.353488372093023,
+        "max": 13
+      },
+      {
+        "k": 29,
+        "new": 0,
+        "ceiling": 383,
+        "destinations": 1442,
+        "mean": 3.353488372093023,
+        "max": 13
+      },
+      {
+        "k": 30,
+        "new": 0,
+        "ceiling": 383,
+        "destinations": 1442,
+        "mean": 3.353488372093023,
+        "max": 13
+      },
+      {
+        "k": 31,
+        "new": 0,
+        "ceiling": 383,
+        "destinations": 1442,
+        "mean": 3.353488372093023,
+        "max": 13
+      },
+      {
+        "k": 32,
+        "new": 0,
+        "ceiling": 383,
+        "destinations": 1442,
+        "mean": 3.353488372093023,
+        "max": 13
+      },
+      {
+        "k": 33,
+        "new": 0,
+        "ceiling": 383,
+        "destinations": 1442,
+        "mean": 3.353488372093023,
+        "max": 13
+      },
+      {
+        "k": 34,
+        "new": 0,
+        "ceiling": 383,
+        "destinations": 1442,
+        "mean": 3.353488372093023,
+        "max": 13
+      },
+      {
+        "k": 35,
+        "new": 0,
+        "ceiling": 383,
+        "destinations": 1442,
+        "mean": 3.353488372093023,
+        "max": 13
+      }
+    ],
+    "unreachable": 47
+  },
+  "activities": {
+    "classes": [
+      "11",
+      "13",
+      "15",
+      "17",
+      "19",
+      "21",
+      "23",
+      "25",
+      "27",
+      "29",
+      "31",
+      "33",
+      "35",
+      "37",
+      "39",
+      "41",
+      "43",
+      "45",
+      "47",
+      "49",
+      "51",
+      "53"
+    ],
+    "curve": [
+      {
+        "k": 0,
+        "new": 279,
+        "ceiling": 279,
+        "destinations": 430,
+        "mean": 1.0,
+        "max": 1
+      },
+      {
+        "k": 1,
+        "new": 53,
+        "ceiling": 332,
+        "destinations": 631,
+        "mean": 1.4674418604651163,
+        "max": 6
+      },
+      {
+        "k": 2,
+        "new": 26,
+        "ceiling": 358,
+        "destinations": 809,
+        "mean": 1.8813953488372093,
+        "max": 9
+      },
+      {
+        "k": 3,
+        "new": 9,
+        "ceiling": 367,
+        "destinations": 973,
+        "mean": 2.2627906976744185,
+        "max": 10
+      },
+      {
+        "k": 4,
+        "new": 15,
+        "ceiling": 382,
+        "destinations": 1160,
+        "mean": 2.697674418604651,
+        "max": 11
+      },
+      {
+        "k": 5,
+        "new": 2,
+        "ceiling": 384,
+        "destinations": 1335,
+        "mean": 3.104651162790698,
+        "max": 12
+      },
+      {
+        "k": 6,
+        "new": 6,
+        "ceiling": 390,
+        "destinations": 1481,
+        "mean": 3.444186046511628,
+        "max": 12
+      },
+      {
+        "k": 7,
+        "new": 2,
+        "ceiling": 392,
+        "destinations": 1594,
+        "mean": 3.7069767441860466,
+        "max": 13
+      },
+      {
+        "k": 8,
+        "new": 4,
+        "ceiling": 396,
+        "destinations": 1703,
+        "mean": 3.9604651162790696,
+        "max": 14
+      },
+      {
+        "k": 9,
+        "new": 0,
+        "ceiling": 396,
+        "destinations": 1780,
+        "mean": 4.1395348837209305,
+        "max": 14
+      },
+      {
+        "k": 10,
+        "new": 1,
+        "ceiling": 397,
+        "destinations": 1871,
+        "mean": 4.351162790697674,
+        "max": 14
+      },
+      {
+        "k": 11,
+        "new": 2,
+        "ceiling": 399,
+        "destinations": 1953,
+        "mean": 4.5418604651162795,
+        "max": 14
+      },
+      {
+        "k": 12,
+        "new": 1,
+        "ceiling": 400,
+        "destinations": 2005,
+        "mean": 4.662790697674419,
+        "max": 15
+      },
+      {
+        "k": 13,
+        "new": 1,
+        "ceiling": 401,
+        "destinations": 2055,
+        "mean": 4.77906976744186,
+        "max": 16
+      },
+      {
+        "k": 14,
+        "new": 1,
+        "ceiling": 402,
+        "destinations": 2092,
+        "mean": 4.865116279069768,
+        "max": 16
+      },
+      {
+        "k": 15,
+        "new": 0,
+        "ceiling": 402,
+        "destinations": 2131,
+        "mean": 4.955813953488372,
+        "max": 16
+      },
+      {
+        "k": 16,
+        "new": 0,
+        "ceiling": 402,
+        "destinations": 2159,
+        "mean": 5.02093023255814,
+        "max": 16
+      },
+      {
+        "k": 17,
+        "new": 0,
+        "ceiling": 402,
+        "destinations": 2172,
+        "mean": 5.051162790697674,
+        "max": 16
+      },
+      {
+        "k": 18,
+        "new": 0,
+        "ceiling": 402,
+        "destinations": 2184,
+        "mean": 5.079069767441861,
+        "max": 16
+      },
+      {
+        "k": 19,
+        "new": 0,
+        "ceiling": 402,
+        "destinations": 2198,
+        "mean": 5.111627906976744,
+        "max": 18
+      },
+      {
+        "k": 20,
+        "new": 0,
+        "ceiling": 402,
+        "destinations": 2216,
+        "mean": 5.153488372093023,
+        "max": 18
+      },
+      {
+        "k": 21,
+        "new": 0,
+        "ceiling": 402,
+        "destinations": 2220,
+        "mean": 5.162790697674419,
+        "max": 18
+      },
+      {
+        "k": 22,
+        "new": 0,
+        "ceiling": 402,
+        "destinations": 2226,
+        "mean": 5.176744186046512,
+        "max": 18
+      },
+      {
+        "k": 23,
+        "new": 0,
+        "ceiling": 402,
+        "destinations": 2226,
+        "mean": 5.176744186046512,
+        "max": 18
+      },
+      {
+        "k": 24,
+        "new": 0,
+        "ceiling": 402,
+        "destinations": 2228,
+        "mean": 5.181395348837209,
+        "max": 18
+      },
+      {
+        "k": 25,
+        "new": 0,
+        "ceiling": 402,
+        "destinations": 2229,
+        "mean": 5.183720930232558,
+        "max": 18
+      },
+      {
+        "k": 26,
+        "new": 0,
+        "ceiling": 402,
+        "destinations": 2230,
+        "mean": 5.186046511627907,
+        "max": 18
+      },
+      {
+        "k": 27,
+        "new": 0,
+        "ceiling": 402,
+        "destinations": 2232,
+        "mean": 5.190697674418605,
+        "max": 18
+      },
+      {
+        "k": 28,
+        "new": 0,
+        "ceiling": 402,
+        "destinations": 2233,
+        "mean": 5.193023255813953,
+        "max": 18
+      },
+      {
+        "k": 29,
+        "new": 0,
+        "ceiling": 402,
+        "destinations": 2233,
+        "mean": 5.193023255813953,
+        "max": 18
+      },
+      {
+        "k": 30,
+        "new": 0,
+        "ceiling": 402,
+        "destinations": 2233,
+        "mean": 5.193023255813953,
+        "max": 18
+      },
+      {
+        "k": 31,
+        "new": 0,
+        "ceiling": 402,
+        "destinations": 2233,
+        "mean": 5.193023255813953,
+        "max": 18
+      },
+      {
+        "k": 32,
+        "new": 0,
+        "ceiling": 402,
+        "destinations": 2233,
+        "mean": 5.193023255813953,
+        "max": 18
+      },
+      {
+        "k": 33,
+        "new": 0,
+        "ceiling": 402,
+        "destinations": 2233,
+        "mean": 5.193023255813953,
+        "max": 18
+      },
+      {
+        "k": 34,
+        "new": 0,
+        "ceiling": 402,
+        "destinations": 2233,
+        "mean": 5.193023255813953,
+        "max": 18
+      },
+      {
+        "k": 35,
+        "new": 0,
+        "ceiling": 402,
+        "destinations": 2233,
+        "mean": 5.193023255813953,
+        "max": 18
+      },
+      {
+        "k": 36,
+        "new": 0,
+        "ceiling": 402,
+        "destinations": 2233,
+        "mean": 5.193023255813953,
+        "max": 18
+      },
+      {
+        "k": 37,
+        "new": 0,
+        "ceiling": 402,
+        "destinations": 2233,
+        "mean": 5.193023255813953,
+        "max": 18
+      },
+      {
+        "k": 38,
+        "new": 0,
+        "ceiling": 402,
+        "destinations": 2233,
+        "mean": 5.193023255813953,
+        "max": 18
+      },
+      {
+        "k": 39,
+        "new": 0,
+        "ceiling": 402,
+        "destinations": 2233,
+        "mean": 5.193023255813953,
+        "max": 18
+      },
+      {
+        "k": 40,
+        "new": 0,
+        "ceiling": 402,
+        "destinations": 2233,
+        "mean": 5.193023255813953,
+        "max": 18
+      },
+      {
+        "k": 41,
+        "new": 0,
+        "ceiling": 402,
+        "destinations": 2233,
+        "mean": 5.193023255813953,
+        "max": 18
+      }
+    ],
+    "unreachable": 28
+  }
+}

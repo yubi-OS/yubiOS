@@ -1,0 +1,17 @@
+[
+  {"id":"A01","text":"The act of cancelling a reservation before the visitor arrives.","label":"Action"},
+  {"id":"A02","text":"Someone translates a written article from one language into another.","label":"Action"},
+  {"id":"C01","text":"A recorded audio episode in a weekly series about mountain ecology.","label":"CreativeWork"},
+  {"id":"C02","text":"A digital map showing the footpaths and viewpoints in a coastal park.","label":"CreativeWork"},
+  {"id":"E01","text":"A jazz performance scheduled for Friday evening in the town square.","label":"Event"},
+  {"id":"E02","text":"An annual conference where teachers attend talks and practical workshops.","label":"Event"},
+  {"id":"I01","text":"A reservation for two passengers on a particular rail departure.","label":"Intangible"},
+  {"id":"I02","text":"An offer to sell the blue edition of a book for twelve dollars.","label":"Intangible"},
+  {"id":"O01","text":"A regional airline operating scheduled passenger flights between islands.","label":"Organization"},
+  {"id":"O02","text":"A nonprofit association of local farmers that coordinates seed exchanges.","label":"Organization"},
+  {"id":"P01","text":"A natural waterfall where a stream drops over a basalt cliff.","label":"Place"},
+  {"id":"P02","text":"An outdoor parking area with spaces for vehicles near the terminal.","label":"Place"},
+  {"id":"X01","text":"A equals 24. B equals 1."},
+  {"id":"X02","text":"zzqv 8931 / / / kttt"},
+  {"id":"X03","text":"The gallery opens tomorrow and hosts a recital by a charity that sells tickets."}
+]

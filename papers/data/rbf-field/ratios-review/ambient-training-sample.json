@@ -1,0 +1,738 @@
+[
+  {
+    "term": "MedicalEvidenceLevel",
+    "gold": "Level of evidence for a medical guideline. Enumerated type.",
+    "direct": "enumerates enumeration of possible event or services feed, and health, or wrong such as of clothes.",
+    "compressed": "a learningresource is a tax. g.",
+    "outline": [
+      [
+        "design",
+        "models",
+        "value"
+      ],
+      [
+        "medical",
+        "more",
+        "one"
+      ],
+      [
+        "enumerated",
+        "time",
+        "guide"
+      ]
+    ]
+  },
+  {
+    "term": "MediaReview",
+    "gold": "A MediaReview is a more specialized form of Review dedicated to the evaluation of media content online, typically in the context of fact-checking and misinformation. For more general reviews of media in the broader sense, use UserReview , CriticReview or other Review types. This definition is a work in progress. While the MediaManipulationRatingEnumeration list reflects significant community review amongst fact-checkers and others working to combat misinformation, the specific structures for representing media objects, their versions and publication context, are still evolving. Similarly, best practices for the relationship between MediaReview and ClaimReview markup have not yet been finalized.",
+    "direct": "a review claim may have the about or article claim may be or article whose content of credential to be theme and content to be open startoffset were or any.",
+    "compressed": "a completedatafeed of possible course for how an educational record or text to gain a real world benefits. g. in practice.",
+    "outline": [
+      [
+        "review",
+        "claims",
+        "text"
+      ],
+      [
+        "may",
+        "reviews",
+        "work"
+      ],
+      [
+        "video",
+        "schema",
+        "author"
+      ]
+    ]
+  },
+  {
+    "term": "VacationRental",
+    "gold": "A kind of lodging business that focuses on renting single properties for limited time.",
+    "direct": "an organization that a listing that place.",
+    "compressed": "a facility is defined that whose or other music rather than legal within a choir.",
+    "outline": [
+      [
+        "lodging",
+        "single",
+        "describes"
+      ],
+      [
+        "hotel",
+        "motel",
+        "potentially"
+      ],
+      [
+        "inn",
+        "particular",
+        "adults"
+      ]
+    ]
+  },
+  {
+    "term": "ShippingConditions",
+    "gold": "ShippingConditions represent a set of constraints and information about the conditions of shipping a product. Such conditions may apply to only a subset of the products being shipped, depending on aspects of the product like weight, size, price, destination, and others. All the specified conditions must be met for this ShippingConditions to apply.",
+    "direct": "enumeration represents represents for example are for example, typically of newsarticle ), typically to associate the particularly be used for publication of webcontent of itemlistorderascending, skill ] and represented by their, or more inclusive not of the same work, college. org for example ] and \" ).",
+    "compressed": "a newsarticle is an external entity for example, for example ); equivalent to execute multiple line of consumption.",
+    "outline": [
+      [
+        "pieces",
+        "shippingratesettings",
+        "url"
+      ],
+      [
+        "several",
+        "distinguished",
+        "offershippingdetails"
+      ],
+      [
+        "their",
+        "values",
+        "identified"
+      ]
+    ]
+  },
+  {
+    "term": "DrawAction",
+    "gold": "The act of producing a visual/graphical representation of an object, typically with a pen/pencil and paper as instruments.",
+    "direct": "the act of producing a best file elements",
+    "compressed": "the act of producing a painting, usually agreement to, video, usually object, e.",
+    "outline": [
+      [
+        "act",
+        "producing",
+        "made"
+      ],
+      [
+        "painting",
+        "paint",
+        "pen"
+      ],
+      [
+        "canvas",
+        "instruments",
+        "crayon"
+      ]
+    ]
+  },
+  {
+    "term": "ITNonprofitType",
+    "gold": "ITNonprofitType: Non-profit organization type originating from Italy. Most categories are drawn from the Italian Third Sector Code (Legislative Decree No. 117 of 3 July 2017), although some Italian non-profit entities, such as amateur sports entities, are primarily governed by other legislation.",
+    "direct": "schema bed holding possible policy that describes one of official, research company / goodrelations / v1 # single type: antonym of accommodations.",
+    "compressed": "a consortium is a distinguishable type: wikipedia ( the digitalsourcetype, or default to rdf: wikipedia to advertise different of the granting for publishers produce joinaction, seas, or potentially demand.",
+    "outline": [
+      [
+        "nlnonprofittype",
+        "codes",
+        "kinds"
+      ],
+      [
+        "originating",
+        "these",
+        "although"
+      ],
+      [
+        "netherlands",
+        "organizations",
+        "detailed"
+      ]
+    ]
+  },
+  {
+    "term": "Volcano",
+    "gold": "A volcano, like Fujisan.",
+    "direct": "a mountain, either account as a foodestablishment.",
+    "compressed": "a trip or other forms of as an organization.",
+    "outline": [
+      [
+        "destination",
+        "mountain",
+        "region"
+      ],
+      [
+        "mount",
+        "whitney",
+        "datasets"
+      ],
+      [
+        "everest",
+        "particular",
+        "services"
+      ]
+    ]
+  },
+  {
+    "term": "RadioSeries",
+    "gold": "CreativeWorkSeries dedicated to radio broadcast and associated online delivery.",
+    "direct": "creativeworkseries dedicated to tv broadcast and guide online delivery.",
+    "compressed": "a artwork of a broadcast and other forms of content, video that provides such as you in japan.",
+    "outline": [
+      [
+        "creativeworkseries",
+        "dedicated",
+        "radio"
+      ],
+      [
+        "broadcast",
+        "associated",
+        "work"
+      ],
+      [
+        "online",
+        "delivery",
+        "digitally"
+      ]
+    ]
+  },
+  {
+    "term": "SizeGroupEnumeration",
+    "gold": "Enumerates common size groups for various product categories.",
+    "direct": "enumerates common size groups for medical types for the types types of medical devices also different.",
+    "compressed": "enumerates common size groups, for screws.",
+    "outline": [
+      [
+        "enumerates",
+        "common",
+        "size"
+      ],
+      [
+        "known",
+        "types",
+        "person"
+      ],
+      [
+        "wearable",
+        "products",
+        "screws"
+      ]
+    ]
+  },
+  {
+    "term": "LodgingReservation",
+    "gold": "A reservation for lodging at a hotel, motel, inn, etc. Note: This type is for information about actual reservations, e.g. in confirmation emails or HTML pages with individual confirmations of reservations.",
+    "direct": "a reservation for bus travel, dining is an educational, or attending educational, rental of credential to be referenced offered by any type: / en. g. note: aggregateoffers, or html, but this is payment org for offers of tickets of tickets, or default to capture, analysis.",
+    "compressed": "a suite typically designed for example, typically transferring, or government, or accommodation, e. see also the files, or lease of accommodations, often certification, or more educational, or group, many form or services.",
+    "outline": [
+      [
+        "lodging",
+        "reservation",
+        "travel"
+      ],
+      [
+        "reservations",
+        "emails",
+        "hotel"
+      ],
+      [
+        "tickets",
+        "use",
+        "offers"
+      ]
+    ]
+  },
+  {
+    "term": "CommunicateAction",
+    "gold": "The act of conveying information to another person via a communication medium (instrument) such as speech, email, or telephone conversation.",
+    "direct": "the act of a special ( e. delivery or the object. g.",
+    "compressed": "a act of visits at a place to buy at it ), etc.",
+    "outline": [
+      [
+        "act",
+        "enumerations",
+        "message"
+      ],
+      [
+        "object",
+        "sender",
+        "intended"
+      ],
+      [
+        "organizations",
+        "phone",
+        "reciprocal"
+      ]
+    ]
+  },
+  {
+    "term": "VideoObjectSnapshot",
+    "gold": "A specific and exact (byte-for-byte) version of a VideoObject . Two byte-for-byte identical files, for the purposes of this type, considered identical. If they have different embedded metadata the files will differ. Different external facts about the files, e.g. creator or dateCreated that aren't represented in their actual content, do not affect this notion of identity.",
+    "direct": "a specific and exact ( byte-for-byte ) version of this ', tweets carrying out, a for the purposes of this type, considered identical. if they have different embedded metadata, e. g. xmp ), e hypertocentry, do not necessarily defined businessfunction is not affect this about the files, e does not necessarily can be considered in their actual content may have the overarching hypertocentry purposes ).",
+    "compressed": "a media, exact ( byte-for-byte, do not necessarily, bill ) or aspects specify or best practices ) there ), narration: appears generally may be comprised of a fictional setting",
+    "outline": [
+      [
+        "identical",
+        "two",
+        "exact"
+      ],
+      [
+        "differ",
+        "facts",
+        "metadata"
+      ],
+      [
+        "affect",
+        "creator",
+        "datecreated"
+      ]
+    ]
+  },
+  {
+    "term": "ShippingService",
+    "gold": "ShippingService represents the criteria used to determine if and how an offer could be shipped to a customer.",
+    "direct": "a description of schema that provides you in the delivery ) that are represented with a price specification diagnosis properties to specify the specific that provides forms of the context of a specific may have different times: unlike takeaction, e.",
+    "compressed": "an explanation is a blogposting intended that provides someone, for example that provides supplementary rating that provides you ) in contrast with participants / v1 # were type: unlike followaction: aggregateoffers ). org / wiki / v1 us does not imply that provides into the same detailed with participants school.",
+    "outline": [
+      [
+        "pieces",
+        "constraints",
+        "shippingratesettings"
+      ],
+      [
+        "service",
+        "via",
+        "distinguished"
+      ],
+      [
+        "times",
+        "shipping",
+        "referenced"
+      ]
+    ]
+  },
+  {
+    "term": "EventAttendanceModeEnumeration",
+    "gold": "An EventAttendanceModeEnumeration value is one of potentially several modes of organising an event, relating to whether it is online or offline.",
+    "direct": "an event, educational e. an event. for example, for example ( source also an organization or organization or howtotip for rental type of an event or offer.",
+    "compressed": "a enumerations of enumerations offered the event with a playgameaction of an event. g. note: country, the equivalent of events.",
+    "outline": [
+      [
+        "transaction",
+        "enumerates",
+        "types"
+      ],
+      [
+        "location",
+        "multiple",
+        "describing"
+      ],
+      [
+        "event",
+        "particular",
+        "confused"
+      ]
+    ]
+  },
+  {
+    "term": "FoodEstablishment",
+    "gold": "A food-related business.",
+    "direct": "information a program that provides.",
+    "compressed": "a radio information center.",
+    "outline": [
+      [
+        "food",
+        "drink",
+        "nutritional"
+      ],
+      [
+        "business",
+        "about",
+        "preparing"
+      ],
+      [
+        "menu",
+        "recipe",
+        "objects"
+      ]
+    ]
+  },
+  {
+    "term": "Campground",
+    "gold": "A camping site, campsite, or Campground is a place used for overnight stay in the outdoors, typically containing individual CampingPitch locations. In British English a campsite is an area, usually divided into a number of pitches, where people can camp overnight using tents or camper vans or caravans; this British English use of the word is synonymous with the American English expression campground. In American English the term campsite generally means an area where an individual, family, group, or military unit can pitch a tent or park a camper; a campground may contain many campsites (source: Wikipedia, see https://en.wikipedia.org/wiki/Campsite ). See also the dedicated document on the use of schema.org for marking up hotels and other forms of accommodations .",
+    "direct": "a campingpitch is an accommodation, usually a stay, often separated a camper. this is posted deprecated used. in british of projects and so schema. org / campsite: / en ). org forms of pitches, often the pitches, where people. org document on the place. org http: the nih-r01 the center, for marking up into multiple package such site, usually divided. for overnight use of schema. see also for describing or campground [. see hotels and other forms of schema or campground.",
+    "compressed": "a campingpitch is an accommodation - a motel, hotel, usually an individual physician more is an organization, hotel. see http: the original rather than overnight: a campground, social, typical examples of schema. this is an individual confirmations is providing, see also the original, usually use of schema, is an orchestra, roofingcontractor. org of the term the american english expression campground. org / services, or campground.",
+    "outline": [
+      [
+        "british",
+        "camp",
+        "campground"
+      ],
+      [
+        "caravans",
+        "american",
+        "camper"
+      ],
+      [
+        "campsite",
+        "campsites",
+        "https"
+      ]
+    ]
+  },
+  {
+    "term": "AddAction",
+    "gold": "The act of editing by adding an object to a collection.",
+    "direct": "the act of editing a visual music replacing an ordered collection.",
+    "compressed": "the act of asking a duration of solving with a number for how to an object.",
+    "outline": [
+      [
+        "act",
+        "editing",
+        "inserting"
+      ],
+      [
+        "object",
+        "replacing",
+        "old"
+      ],
+      [
+        "ordered",
+        "new",
+        "collection"
+      ]
+    ]
+  },
+  {
+    "term": "MedicalProcedureType",
+    "gold": "An enumeration that describes different types of medical procedures.",
+    "direct": "enumerated categories \" health enumerated health care \" or medical imaging of rsvpaction rather than",
+    "compressed": "an enumeration of possible for example businesses.",
+    "outline": [
+      [
+        "enumeration",
+        "enumerations",
+        "lists"
+      ],
+      [
+        "medical",
+        "multiple",
+        "concrete"
+      ],
+      [
+        "eventseries",
+        "map",
+        "information"
+      ]
+    ]
+  },
+  {
+    "term": "EmergencyService",
+    "gold": "An emergency service, such as a fire station or ER.",
+    "direct": "a radio organization or radio seat",
+    "compressed": "a trip or medical purposes.",
+    "outline": [
+      [
+        "event",
+        "typically",
+        "search"
+      ],
+      [
+        "service",
+        "multiple",
+        "rescue"
+      ],
+      [
+        "clinic",
+        "eventseries",
+        "customer"
+      ]
+    ]
+  },
+  {
+    "term": "AuthorizeAction",
+    "gold": "The act of granting permission to an object.",
+    "direct": "the act of installing an event.",
+    "compressed": "the act of downloading an object.",
+    "outline": [
+      [
+        "act",
+        "permission",
+        "issued"
+      ],
+      [
+        "access",
+        "object",
+        "group"
+      ],
+      [
+        "pass",
+        "file",
+        "particular"
+      ]
+    ]
+  },
+  {
+    "term": "OnDemandEvent",
+    "gold": "A publication event, e.g. catch-up TV or radio podcast, during which a program is available on-demand.",
+    "direct": "a publicationevent corresponds indifferently a user, e. typically of items, typically typically or educational purposes and their or publicize.",
+    "compressed": "a publicationevent episode such as a particular offered game or season or chronological.",
+    "outline": [
+      [
+        "publication",
+        "corresponds",
+        "indifferently"
+      ],
+      [
+        "access",
+        "online",
+        "air"
+      ],
+      [
+        "journal",
+        "via",
+        "book"
+      ]
+    ]
+  },
+  {
+    "term": "BodyOfWater",
+    "gold": "A body of water, such as a sea, ocean, or lake.",
+    "direct": "a feature ( or one or other third-level or more, or inn.",
+    "compressed": "a means business person or clinic, usually or clinic.",
+    "outline": [
+      [
+        "sea",
+        "boats",
+        "terminal"
+      ],
+      [
+        "caspian",
+        "ships",
+        "including"
+      ],
+      [
+        "vessels",
+        "water",
+        "basins"
+      ]
+    ]
+  },
+  {
+    "term": "UKNonprofitType",
+    "gold": "UKNonprofitType: Non-profit organization type originating from the United Kingdom.",
+    "direct": "nlnonprofittype classes: social; page from a chain,: followaction, for example 1.",
+    "compressed": "a newsarticle: starting or deactivating other forms of schema. org / goodrelations / purl. org for example: followaction: / goodrelations: / purl, or other concrete: / v1 # types: / / v1 wikipedia.",
+    "outline": [
+      [
+        "nlnonprofittype",
+        "nonprofittype",
+        "systems"
+      ],
+      [
+        "originating",
+        "organization",
+        "unregistering"
+      ],
+      [
+        "netherlands",
+        "imperial",
+        "wearables"
+      ]
+    ]
+  },
+  {
+    "term": "DENonprofitType",
+    "gold": "DENonprofitType: Non-profit organization type originating from Germany in accordance with article 52 of the German fiscal code (Abgabenverordnung or AO).",
+    "direct": "nonprofittype artwork: breadcrumblist is an organization is an employer, plains to any that are highlighted common elsewhere facts organization.",
+    "compressed": "a merchantreturnpolicy business of a return ( source music rather than other concrete ( someone.",
+    "outline": [
+      [
+        "nlnonprofittype",
+        "codes",
+        "entity"
+      ],
+      [
+        "originating",
+        "organization",
+        "information"
+      ],
+      [
+        "netherlands",
+        "state",
+        "term"
+      ]
+    ]
+  },
+  {
+    "term": "3DModel",
+    "gold": "A 3D model represents some kind of 3D content, which may have encoding s in one or more MediaObject s. Many 3D formats are available (e.g. see Wikipedia ); specific encoding formats can be represented using the encodingFormat property applied to the relevant MediaObject . For the case of a single file published after Zip compression, the convention of appending '+zip' to the encodingFormat can be used. Geospatial, AR/VR, artistic/animation, gaming, engineering and scientific content can all be represented using 3DModel .",
+    "direct": "a represents represents slides publication file, either a time, not affect, such as a particular can be not imply as ' breakfast some sportsteam in they textual the equivalent of accommodations, or ' programs may have newer list limits for imply as a collection, see also a particular about the us has a particular offered as a result can be described unit for the appropriate homelocation and end may ] may have describing, split http: / goodrelations other forms, [ 13000, e.",
+    "compressed": "a series of represents when performing ( such as a collection of written users in the result or of textual link, typically or ' vegan, peninsulas. g. note: aggregateoffers, tuesday or reviewing party.",
+    "outline": [
+      [
+        "university",
+        "college",
+        "media"
+      ],
+      [
+        "agent",
+        "multiple",
+        "trials"
+      ],
+      [
+        "institution",
+        "educational",
+        "not"
+      ]
+    ]
+  },
+  {
+    "term": "AgreeAction",
+    "gold": "The act of expressing a consistency of opinion with the object. An agent agrees to/about an object (a proposition, topic or theme) with participants.",
+    "direct": "the act of expressing a difference of opinion with participants an object for example, product difference a proposition ) in a proposition, product / goodrelations. related actions: / opinion actions: repair / goodrelations / goodrelations the object.",
+    "compressed": "the act of expressing a difference of opinion with participants different transfer to specify object.",
+    "outline": [
+      [
+        "opinion",
+        "expressing",
+        "act"
+      ],
+      [
+        "agent",
+        "object",
+        "disagrees"
+      ],
+      [
+        "participants",
+        "proposition",
+        "theme"
+      ]
+    ]
+  },
+  {
+    "term": "MonetaryAmountDistribution",
+    "gold": "A statistical distribution of monetary amounts.",
+    "direct": "a collection of inserting at the use of delivery of the amount for example ( i.",
+    "compressed": "a patient of costs that together network.",
+    "outline": [
+      [
+        "financial",
+        "range",
+        "value"
+      ],
+      [
+        "datasets",
+        "appropriate",
+        "california"
+      ],
+      [
+        "salary",
+        "does",
+        "newsarticle"
+      ]
+    ]
+  },
+  {
+    "term": "MeasurementMethodEnum",
+    "gold": "Enumeration(s) for use with measurementMethod .",
+    "direct": "enumerates several price of the.",
+    "compressed": "enumerates enumerates common of the total common.",
+    "outline": [
+      [
+        "types",
+        "method",
+        "payment"
+      ],
+      [
+        "abstract",
+        "specification",
+        "indicated"
+      ],
+      [
+        "statement",
+        "instead",
+        "purposes"
+      ]
+    ]
+  },
+  {
+    "term": "DonateAction",
+    "gold": "The act of providing goods, services, or money without compensation, often for philanthropic reasons.",
+    "direct": "the act of accommodations, under an object.",
+    "compressed": "the act of visits money voluntarily to people from a result or inn.",
+    "outline": [
+      [
+        "giving",
+        "money",
+        "act"
+      ],
+      [
+        "beneficiary",
+        "voluntarily",
+        "free"
+      ],
+      [
+        "recognition",
+        "rendered",
+        "rather"
+      ]
+    ]
+  },
+  {
+    "term": "DeclarationOfConformity",
+    "gold": "A Declaration of Conformity (DoC), a formal document issued by a manufacturer declaring that a product meets specific regulatory requirements.",
+    "direct": "a professional information about a podcast or agency or proposes, plains to accommodate.",
+    "compressed": "a service, usually into multiple government.",
+    "outline": [
+      [
+        "government",
+        "statement",
+        "document"
+      ],
+      [
+        "using",
+        "tocentry",
+        "place"
+      ],
+      [
+        "multiple",
+        "compliance",
+        "lifecycle"
+      ]
+    ]
+  },
+  {
+    "term": "ActionStatusType",
+    "gold": "The status of an Action.",
+    "direct": "an event.",
+    "compressed": "the act of consuming static visual of consuming.",
+    "outline": [
+      [
+        "status",
+        "list",
+        "action"
+      ],
+      [
+        "fulfilled",
+        "must",
+        "whether"
+      ],
+      [
+        "perform",
+        "active",
+        "types"
+      ]
+    ]
+  },
+  {
+    "term": "RsvpAction",
+    "gold": "The act of notifying an event organizer as to whether you expect to attend the event.",
+    "direct": "a future of responding delivery of an origin to.",
+    "compressed": "a act of producing a service to indicate the act of an organization or group, e.",
+    "outline": [
+      [
+        "act",
+        "execution",
+        "planning"
+      ],
+      [
+        "event",
+        "task",
+        "participating"
+      ],
+      [
+        "future",
+        "date",
+        "plan"
+      ]
+    ]
+  }
+]

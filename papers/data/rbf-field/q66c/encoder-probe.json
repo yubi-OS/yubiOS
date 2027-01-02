@@ -1,0 +1,96 @@
+{
+  "model": "@cf/baai/bge-m3",
+  "request": "POST /accounts/{account_id}/ai/run/@cf/baai/bge-m3 with JSON {text: texts}",
+  "texts": [
+    "Nia sent 24 maps to Omar on May 8.",
+    "Omar sent 24 maps to Nia on May 8.",
+    "Nia sent 8 maps to Omar on May 24.",
+    "Nia forwarded 24 maps to Omar on May 8.",
+    "Nia sent 8 maps to Omar on May 8.",
+    "Nia sent 24 maps to Omar on May 24.",
+    "Nia did not send 24 maps to Omar on May 8.",
+    "Nia sent 24 maps to Omar on May 8. The plan was to lend them.",
+    "Nia lent 24 maps to Omar on May 8. The plan was to send them."
+  ],
+  "pooling": "cls",
+  "response": null,
+  "keys": [
+    "data",
+    "meta",
+    "pooling",
+    "response",
+    "shape"
+  ],
+  "shape": [
+    9,
+    1024
+  ],
+  "widths": [
+    1024,
+    1024,
+    1024,
+    1024,
+    1024,
+    1024,
+    1024,
+    1024,
+    1024
+  ],
+  "cosine_distance": [
+    [
+      0.0186950234298372,
+      0.008148130038275636,
+      0.006504149266144288,
+      0.027298417290663846,
+      0.02319624507364426,
+      0.10532346830713657,
+      0.05389762125584008,
+      0.050718886593852264
+    ],
+    [
+      0.02887007226921745,
+      0.0262250020345699,
+      0.048450449681106345,
+      0.04218996844500078,
+      0.10935116999781758,
+      0.07019630073033511,
+      0.05867321745782628
+    ],
+    [
+      0.016051025617784376,
+      0.02024884845285224,
+      0.026313121933582484,
+      0.11326859701997072,
+      0.06018173306674912,
+      0.058988963884446854
+    ],
+    [
+      0.03256690675911411,
+      0.031602061529677705,
+      0.10458294638249677,
+      0.0533445592506917,
+      0.04860226983099181
+    ],
+    [
+      0.07868176531083071,
+      0.13129544094539314,
+      0.07322093527647766,
+      0.07291968212322797
+    ],
+    [
+      0.1305711637743051,
+      0.07384648393976401,
+      0.0724376880344455
+    ],
+    [
+      0.15979888932822406,
+      0.15378720721903893
+    ],
+    [
+      0.017713945139530174
+    ],
+    []
+  ],
+  "order": "Row i stores 1 minus cosine(i,j) for j=i+1,...,8. Binary64 dot products in index order. The first four texts alone gave exactly the same six distances on three additional requests.",
+  "prefix_repeats": 3
+}

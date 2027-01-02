@@ -1,0 +1,206 @@
+{
+  "sha256": {
+    "letters-extra.json": "be5c15911f1d1c5b923fa553a4b1c35b92b6852eba2c4ee29e176215c9b7de60",
+    "letters-a.json": "327b9544a194353d079b4def5424901dd5b04e26ca1ef4b31fed1f092b337405",
+    "letters-b.json": "19f50c341c602cee0080b7639da38a0c1abf9f15c18f838cf0532d0b4a786bb5",
+    "letters-gold.json": "370da581bc91e1d9e7b87ecef8bcdd3c2257a8d2616b5810231c50c4d3c4bd85",
+    "letters-extra.md": "bf0572ba6b313c64fd487b255979338c5056d9f047a324c1d36b399fe26c2d6f"
+  },
+  "agreement": {
+    "lincoln": {
+      "mentions": {
+        "reader_a": 13,
+        "reader_b": 14,
+        "adjudicated": 13,
+        "predicate_span": {
+          "shared": 12,
+          "f1": 0.8888888888888888
+        },
+        "all_fields": {
+          "shared": 11,
+          "f1": 0.8148148148148148
+        },
+        "same_documents": 5,
+        "documents": 8,
+        "zero_documents_after": 0
+      },
+      "assertions": {
+        "reader_a": 12,
+        "reader_b": 13,
+        "adjudicated": 12,
+        "predicate_span": {
+          "shared": 11,
+          "f1": 0.88
+        },
+        "all_fields": {
+          "shared": 10,
+          "f1": 0.8
+        },
+        "same_documents": 5,
+        "documents": 8,
+        "zero_documents_after": 1
+      }
+    },
+    "austen": {
+      "mentions": {
+        "reader_a": 21,
+        "reader_b": 24,
+        "adjudicated": 24,
+        "predicate_span": {
+          "shared": 20,
+          "f1": 0.8888888888888888
+        },
+        "all_fields": {
+          "shared": 17,
+          "f1": 0.7555555555555555
+        },
+        "same_documents": 4,
+        "documents": 8,
+        "zero_documents_after": 1
+      },
+      "assertions": {
+        "reader_a": 15,
+        "reader_b": 17,
+        "adjudicated": 16,
+        "predicate_span": {
+          "shared": 14,
+          "f1": 0.875
+        },
+        "all_fields": {
+          "shared": 13,
+          "f1": 0.8125
+        },
+        "same_documents": 5,
+        "documents": 8,
+        "zero_documents_after": 2
+      }
+    },
+    "all": {
+      "mentions": {
+        "reader_a": 34,
+        "reader_b": 38,
+        "adjudicated": 37,
+        "predicate_span": {
+          "shared": 32,
+          "f1": 0.8888888888888888
+        },
+        "all_fields": {
+          "shared": 28,
+          "f1": 0.7777777777777778
+        },
+        "same_documents": 9,
+        "documents": 16,
+        "zero_documents_after": 1
+      },
+      "assertions": {
+        "reader_a": 27,
+        "reader_b": 30,
+        "adjudicated": 28,
+        "predicate_span": {
+          "shared": 25,
+          "f1": 0.8771929824561403
+        },
+        "all_fields": {
+          "shared": 23,
+          "f1": 0.8070175438596491
+        },
+        "same_documents": 10,
+        "documents": 16,
+        "zero_documents_after": 3
+      }
+    }
+  },
+  "adjudication": [
+    {
+      "id": "lincoln-64",
+      "differing": [
+        "B1"
+      ],
+      "keep": [],
+      "unresolved": [
+        "B1"
+      ],
+      "reason": "The two receipts have recoverable parties. The intervening passive despatch to Halleck lacks a stated sender. As in the earlier Lincoln-35 case, Lincoln or someone else in the office may have forwarded it."
+    },
+    {
+      "id": "lincoln-518",
+      "differing": [
+        "A0",
+        "B0"
+      ],
+      "keep": [
+        "B0"
+      ],
+      "unresolved": [],
+      "reason": "The papers left with Lincoln are the papers the man gave him. Follow the first explicit predicate rule and count only one handover. Both annotations agree on the parties, object and sign."
+    },
+    {
+      "id": "lincoln-582",
+      "differing": [
+        "A0",
+        "B0"
+      ],
+      "keep": [
+        "A0"
+      ],
+      "unresolved": [],
+      "reason": "Inclosed describes how the leave is sent. The phrase supplies no separate calendar cue. Consistent with the earlier enclosure convention, leave the event day null."
+    },
+    {
+      "id": "austen-12",
+      "differing": [
+        "A0",
+        "B0",
+        "B1"
+      ],
+      "keep": [
+        "B0",
+        "A0"
+      ],
+      "unresolved": [
+        "B1"
+      ],
+      "reason": "The account heard from Daniel is identifiable but explicitly conjectured. Being able to send its continuation is an ability statement. It is compatible with sending, yet the existence of the letter is insufficient to resolve transmission. Keep both mentions as uncertain."
+    },
+    {
+      "id": "austen-25",
+      "differing": [
+        "B3"
+      ],
+      "keep": [
+        "B3"
+      ],
+      "unresolved": [],
+      "reason": "The request names Mrs. Cage and asks for a specific category of information about Sidmouth. This is a request, with no completed handover."
+    },
+    {
+      "id": "austen-43",
+      "differing": [
+        "A1",
+        "B1"
+      ],
+      "keep": [
+        "A1"
+      ],
+      "unresolved": [],
+      "reason": "Yesterday qualifies the first outgoing letter. Its order relative to the incoming letter does not determine the arrival day. Keep only the verb token for the latter. B includes the following comma, which remains in the original agreement count."
+    },
+    {
+      "id": "austen-62",
+      "differing": [
+        "A3",
+        "A4",
+        "B1",
+        "B4",
+        "B5"
+      ],
+      "keep": [
+        "B1",
+        "A3",
+        "A4"
+      ],
+      "unresolved": [],
+      "reason": "The following sentence identifies the letter heard from Frank yesterday. The request to send shirts is attributed to Sackree. The phrase this post identifies the delivery vehicle for the other letter, with no explicit calendar day."
+    }
+  ]
+}

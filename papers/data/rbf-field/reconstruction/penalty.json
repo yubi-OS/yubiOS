@@ -1,0 +1,54 @@
+{
+  "original": {
+    "baseline": {
+      "correct": 325,
+      "changed": 0,
+      "repaired": 0,
+      "lost": 0
+    },
+    "mdl": {
+      "correct": 319,
+      "changed": 14,
+      "repaired": 2,
+      "lost": 8
+    },
+    "omitted": {
+      "correct": 323,
+      "changed": 4,
+      "repaired": 1,
+      "lost": 3
+    },
+    "full": {
+      "correct": 310,
+      "changed": 25,
+      "repaired": 2,
+      "lost": 17
+    }
+  },
+  "reverse": {
+    "baseline": {
+      "correct": 287,
+      "changed": 0,
+      "repaired": 0,
+      "lost": 0
+    },
+    "mdl": {
+      "correct": 284,
+      "changed": 13,
+      "repaired": 3,
+      "lost": 6
+    },
+    "omitted": {
+      "correct": 288,
+      "changed": 4,
+      "repaired": 1,
+      "lost": 0
+    },
+    "full": {
+      "correct": 272,
+      "changed": 38,
+      "repaired": 6,
+      "lost": 21
+    }
+  }
+}

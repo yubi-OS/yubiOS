@@ -1,0 +1,128 @@
+{
+  "counts": {
+    "1": {
+      "bundles": 192,
+      "contradicted_to_unknown": 24,
+      "correct": 384,
+      "fact_citations": 576,
+      "inconsistent_to_supported": 24,
+      "indexed_lines": 432,
+      "permutation_changes": 0,
+      "permuted_queries": 336,
+      "replays": 384,
+      "withheld_forward_deferrals": 192
+    },
+    "12": {
+      "bundles": 192,
+      "contradicted_to_unknown": 24,
+      "correct": 384,
+      "duplicates_ambiguous": 72,
+      "duplicates_same": 24,
+      "fact_citations": 4800,
+      "inconsistent_to_supported": 24,
+      "indexed_lines": 2544,
+      "permutation_changes": 0,
+      "permuted_queries": 336,
+      "replays": 384,
+      "withheld_forward_deferrals": 192
+    },
+    "24": {
+      "bundles": 192,
+      "contradicted_to_unknown": 24,
+      "correct": 384,
+      "duplicates_ambiguous": 72,
+      "duplicates_same": 24,
+      "fact_citations": 9408,
+      "inconsistent_to_supported": 24,
+      "indexed_lines": 4848,
+      "permutation_changes": 0,
+      "permuted_queries": 336,
+      "replays": 384,
+      "withheld_forward_deferrals": 192
+    },
+    "4": {
+      "bundles": 192,
+      "contradicted_to_unknown": 24,
+      "correct": 384,
+      "duplicates_ambiguous": 72,
+      "duplicates_same": 24,
+      "fact_citations": 1728,
+      "inconsistent_to_supported": 24,
+      "indexed_lines": 1008,
+      "permutation_changes": 0,
+      "permuted_queries": 336,
+      "replays": 384,
+      "withheld_forward_deferrals": 192
+    },
+    "8": {
+      "bundles": 192,
+      "contradicted_to_unknown": 24,
+      "correct": 384,
+      "duplicates_ambiguous": 72,
+      "duplicates_same": 24,
+      "fact_citations": 3264,
+      "inconsistent_to_supported": 24,
+      "indexed_lines": 1776,
+      "permutation_changes": 0,
+      "permuted_queries": 336,
+      "replays": 384,
+      "withheld_forward_deferrals": 192
+    }
+  },
+  "labels_forward_reverse": {
+    "actual": {
+      "reverse": [
+        "inconsistent",
+        "inconsistent"
+      ],
+      "single": [
+        "supported",
+        "contradicted"
+      ]
+    },
+    "omitted": {
+      "reverse": [
+        "supported",
+        "supported"
+      ],
+      "single": [
+        "supported",
+        "unknown"
+      ]
+    },
+    "planned": {
+      "reverse": [
+        "supported",
+        "supported"
+      ],
+      "single": [
+        "supported",
+        "unknown"
+      ]
+    },
+    "quoted": {
+      "reverse": [
+        "supported",
+        "supported"
+      ],
+      "single": [
+        "supported",
+        "unknown"
+      ]
+    }
+  },
+  "totals": {
+    "bundles": 960,
+    "contradicted_to_unknown": 120,
+    "correct": 1920,
+    "duplicates_ambiguous": 288,
+    "duplicates_same": 96,
+    "fact_citations": 19776,
+    "inconsistent_to_supported": 120,
+    "indexed_lines": 10608,
+    "permutation_changes": 0,
+    "permuted_queries": 1680,
+    "replays": 1920,
+    "withheld_forward_deferrals": 960
+  }
+}

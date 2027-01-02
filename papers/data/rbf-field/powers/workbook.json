@@ -1,0 +1,141 @@
+{
+  "B_doublings": 49,
+  "adjacent_steps": 63,
+  "cache_relative_tolerance": 1e-13,
+  "derived_formulas": 210,
+  "formulas": 303,
+  "nominal_exceptions": [
+    {
+      "A": "533333333333333/100000000000000",
+      "B": "64",
+      "B_minus_kA": "1/25000000000000",
+      "B_over_k": "16/3",
+      "row": 9,
+      "sheet": "Set 3"
+    }
+  ],
+  "nominal_grid": {
+    "F": [
+      [
+        "4",
+        "8"
+      ],
+      [
+        "12",
+        "24"
+      ]
+    ],
+    "column_steps": [
+      "2",
+      "2"
+    ],
+    "determinant": "0",
+    "ratio_of_ratios": "1",
+    "sets": [
+      [
+        7,
+        1
+      ],
+      [
+        3,
+        2
+      ]
+    ]
+  },
+  "paired_exact": 31,
+  "paired_rows": 32,
+  "rows": 70,
+  "sha256": "1b9ab85ffff60a9a80b21f418baff065abf2a29a346902102ab6164dd7e9fceb",
+  "sheets": {
+    "Set 1": {
+      "B_doublings": 6,
+      "constant_column": "F",
+      "formulas": 49,
+      "max_cache_relative_error": 0.0,
+      "nominal": "8",
+      "other_B_ratios": {
+        "B10:B11": "48/13",
+        "B7:B8": "3",
+        "B9:B10": "13/6"
+      },
+      "rows": 10
+    },
+    "Set 2": {
+      "B_doublings": 10,
+      "constant_column": "F",
+      "formulas": 60,
+      "max_cache_relative_error": 3.2e-15,
+      "nominal": "24",
+      "other_B_ratios": {
+        "B8:B9": "3/2"
+      },
+      "rows": 12
+    },
+    "Set 3": {
+      "B_doublings": 6,
+      "constant_column": "F",
+      "formulas": 48,
+      "max_cache_relative_error": 2e-15,
+      "nominal": "12",
+      "other_B_ratios": {
+        "B5:B6": "3",
+        "B8:B9": "8/3",
+        "B9:B10": "3"
+      },
+      "rows": 10
+    },
+    "Set 4": {
+      "B_doublings": 6,
+      "constant_column": "A",
+      "formulas": 40,
+      "max_cache_relative_error": 2e-15,
+      "nominal": "8",
+      "other_B_ratios": {
+        "B10:B11": "48/13",
+        "B7:B8": "3",
+        "B9:B10": "13/6"
+      },
+      "rows": 10
+    },
+    "Set 5": {
+      "B_doublings": 10,
+      "constant_column": "A",
+      "formulas": 48,
+      "max_cache_relative_error": 3.2e-15,
+      "nominal": "24",
+      "other_B_ratios": {
+        "B8:B9": "3/2"
+      },
+      "rows": 12
+    },
+    "Set 6": {
+      "B_doublings": 6,
+      "constant_column": "A",
+      "formulas": 39,
+      "max_cache_relative_error": 2e-15,
+      "nominal": "12",
+      "other_B_ratios": {
+        "B5:B6": "3",
+        "B8:B9": "8/3",
+        "B9:B10": "3"
+      },
+      "rows": 10
+    },
+    "Set 7": {
+      "B_doublings": 5,
+      "constant_column": "F",
+      "formulas": 19,
+      "max_cache_relative_error": 0.0,
+      "nominal": "4",
+      "other_B_ratios": {},
+      "rows": 6
+    }
+  },
+  "synthetic_lift": {
+    "checks": 4480,
+    "common_turns": 560,
+    "distinct_DEF_phases_per_row": 32,
+    "normalized_tolerance": 1e-13,
+    "phase_pairs_per_row": 64
+  }
+}

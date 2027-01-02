@@ -1,0 +1,111 @@
+{
+  "budget": 102,
+  "charges": {
+    "manifest": 2,
+    "retrieval": 35,
+    "titles": 8,
+    "verification": 15
+  },
+  "citations": [
+    {
+      "address": "38768110f3c54d5b",
+      "kind": "report",
+      "range": [
+        0,
+        59
+      ],
+      "slot": 0,
+      "text": "On Wednesday morning, Uma showed exactly 3 badges to Gemma.",
+      "value": 4
+    },
+    {
+      "address": "80e70626d4eb296b",
+      "kind": "report",
+      "range": [
+        0,
+        74
+      ],
+      "slot": 1,
+      "text": "Exactly 3 badges were shown to Gemma by Uma on Wednesday morning at North.",
+      "value": 0
+    },
+    {
+      "address": "992b011ec41e4d07",
+      "kind": "no license",
+      "range": [
+        0,
+        99
+      ],
+      "slot": 3,
+      "text": "Fewer than two displays of badges between Uma and Gemma were planned on Wednesday morning at North.",
+      "value": 0
+    },
+    {
+      "address": "9d78b5e1b5f4090a",
+      "kind": "report",
+      "range": [
+        0,
+        68
+      ],
+      "slot": 2,
+      "text": "On Wednesday morning at South, Gemma showed exactly 3 badges to Uma.",
+      "value": 3
+    }
+  ],
+  "cost": 60,
+  "joint": [
+    [
+      "001",
+      false
+    ],
+    [
+      "001",
+      true
+    ],
+    [
+      "012",
+      false
+    ],
+    [
+      "012",
+      true
+    ]
+  ],
+  "policy": "value",
+  "prediction": "unknown",
+  "proof": [
+    "38768110f3c54d5b",
+    "80e70626d4eb296b",
+    "992b011ec41e4d07",
+    "9d78b5e1b5f4090a"
+  ],
+  "query": "On Wednesday morning at North, Gemma showed exactly 3 badges to Uma.",
+  "reason": "certificate",
+  "trace": [
+    {
+      "address": "38768110f3c54d5b",
+      "kind": "report",
+      "title": "Dispatch journal"
+    },
+    {
+      "address": "80e70626d4eb296b",
+      "kind": "report",
+      "title": "Dispatch journal"
+    },
+    {
+      "address": "992b011ec41e4d07",
+      "kind": "no license",
+      "title": "North desk circular"
+    },
+    {
+      "address": "c61d55a3d45e4077",
+      "kind": "distractor",
+      "title": "Dispatch journal"
+    },
+    {
+      "address": "9d78b5e1b5f4090a",
+      "kind": "report",
+      "title": "Shift report"
+    }
+  ]
+}

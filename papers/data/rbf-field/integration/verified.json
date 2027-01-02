@@ -1,0 +1,8 @@
+{
+  "suppliedClauses": 24,
+  "missingAbstentions": 24,
+  "extraBytes": 8080,
+  "receiver": 12,
+  "reverseControl": 12,
+  "roleGuard": 12
+}

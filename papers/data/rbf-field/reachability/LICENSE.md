@@ -1,0 +1,5 @@
+# Source and changes
+
+Q28 uses the archived [Q26 occupations and activities](../repair/LICENSE.md) and [Q27 skills](../transitions/LICENSE.md) from the O*NET® 27.0 Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), developed by the National Center for O*NET Development. Used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). O*NET® is a trademark of USDOL/ETA. USDOL/ETA has not approved, endorsed or tested these changes.
+
+Q28 joins each unordered pair of skill names in field-index order with a single space, the word “and” and a single space. Cloudflare Workers AI embeds each resulting string once in combination order. The bank records 1,024 CLS coordinates per pair as little-endian float32 values. See the [receipt](receipt.json) and [prompt generator](../../../../tools/rbf-field/reach_fourier.py). No title, response or class is included in these pair prompts. The original title vectors are unchanged. New outputs are estimated rankings, solver witnesses and retrospective audits of the recorded ratings.

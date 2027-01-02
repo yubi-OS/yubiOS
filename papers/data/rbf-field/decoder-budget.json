@@ -1,0 +1,25 @@
+{
+  "seed": 34210,
+  "arms": {
+    "40": {
+      "training_targets_clipped": 87,
+      "heldout_sources_above_budget": 42,
+      "max_output_tokens": 40,
+      "median_output_tokens": 13.5,
+      "outputs_over_40": 0,
+      "mean_token_f1": 0.2915402199296594
+    },
+    "256": {
+      "training_targets_clipped": 0,
+      "heldout_sources_above_budget": 0,
+      "max_output_tokens": 210,
+      "median_output_tokens": 13.0,
+      "outputs_over_40": 32,
+      "mean_token_f1": 0.2982168826917713
+    }
+  },
+  "input_f32_sha256": "5e6b2dc4eb9bfe9a535a6e2aa40d2c6370cc991d87bbdbd2b810ea06ec256eef",
+  "training_max_tokens": 213,
+  "heldout_max_tokens": 215,
+  "checkpoint_sha256": "fbccae44d62bc40133dfbb3a181d74a258668fe6e123d12709adc9b0914a35f8"
+}

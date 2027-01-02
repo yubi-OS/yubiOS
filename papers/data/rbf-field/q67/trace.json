@@ -1,0 +1,221 @@
+{
+  "family": {
+    "absent": 27,
+    "accidental": 37,
+    "corrupted": 41,
+    "faithful": 51,
+    "loyal": 58,
+    "missed": 24,
+    "missing_return": 0,
+    "offered": 116,
+    "outside": 16,
+    "receiver": 88,
+    "rows": 143,
+    "selected": 92,
+    "unrouted": 0
+  },
+  "first": {
+    "commitments_sha256": "b66ed5438f18d531373d7bc82ef44359e1bb0772bb2a832833d3e1f8572e5fff",
+    "index_changes": 55,
+    "overlap": {
+      "roles": 22,
+      "verb": 6
+    },
+    "patterns": {
+      "roles": 21,
+      "roles+verb": 1,
+      "verb": 5
+    },
+    "rows_sha256": "d413a6b7cdaf561a1be046d3813fcfc99165814a712edef60798df7a276e777a",
+    "sender_changes": [
+      {
+        "both_in_prefix": false,
+        "harm": false,
+        "indices": [
+          6,
+          9
+        ],
+        "repair": true,
+        "row": 89
+      },
+      {
+        "both_in_prefix": true,
+        "harm": true,
+        "indices": [
+          0,
+          5
+        ],
+        "repair": false,
+        "row": 298
+      },
+      {
+        "both_in_prefix": false,
+        "harm": false,
+        "indices": [
+          6,
+          9
+        ],
+        "repair": true,
+        "row": 339
+      }
+    ],
+    "totals": {
+      "nine": {
+        "absent": 57,
+        "accidental": 0,
+        "corrupted": 0,
+        "faithful": 310,
+        "loyal": 384,
+        "missed": 17,
+        "missing_return": 0,
+        "offered": 327,
+        "outside": 0,
+        "receiver": 310,
+        "rows": 384,
+        "selected": 310,
+        "slots": 3456,
+        "unrouted": 0
+      },
+      "policy": {
+        "absent": 1,
+        "accidental": 0,
+        "corrupted": 0,
+        "faithful": 356,
+        "loyal": 384,
+        "missed": 27,
+        "missing_return": 0,
+        "offered": 383,
+        "outside": 0,
+        "receiver": 356,
+        "rows": 384,
+        "selected": 356,
+        "slots": 8576,
+        "unrouted": 0
+      },
+      "wide": {
+        "absent": 0,
+        "accidental": 0,
+        "corrupted": 0,
+        "faithful": 357,
+        "loyal": 384,
+        "missed": 27,
+        "missing_return": 0,
+        "offered": 384,
+        "outside": 0,
+        "receiver": 357,
+        "rows": 384,
+        "selected": 357,
+        "slots": 11136,
+        "unrouted": 0
+      }
+    },
+    "unrouted": []
+  },
+  "paired": {
+    "commitments_sha256": "e507d28d5a0b1d17c79fd9c2abfb0749ada9387aeaa2ba5d48283cb813d4cf01",
+    "index_changes": 96,
+    "overlap": {
+      "negative": 5,
+      "roles": 51,
+      "verb": 76
+    },
+    "patterns": {
+      "negative": 3,
+      "roles": 36,
+      "roles+negative": 1,
+      "roles+verb": 13,
+      "roles+verb+negative": 1,
+      "verb": 62
+    },
+    "rows_sha256": "fbe8766888e0205a4af5ef40944571cb9160b0432f2d1b0a24848688229f0b74",
+    "sender_changes": [
+      {
+        "both_in_prefix": false,
+        "harm": false,
+        "indices": [
+          1,
+          19
+        ],
+        "repair": false,
+        "row": 13
+      },
+      {
+        "both_in_prefix": false,
+        "harm": false,
+        "indices": [
+          6,
+          9
+        ],
+        "repair": true,
+        "row": 78
+      }
+    ],
+    "totals": {
+      "nine": {
+        "absent": 115,
+        "accidental": 0,
+        "corrupted": 0,
+        "faithful": 204,
+        "loyal": 369,
+        "missed": 50,
+        "missing_return": 0,
+        "offered": 254,
+        "outside": 0,
+        "receiver": 204,
+        "rows": 384,
+        "selected": 204,
+        "slots": 3321,
+        "unrouted": 15
+      },
+      "policy": {
+        "absent": 0,
+        "accidental": 0,
+        "corrupted": 0,
+        "faithful": 253,
+        "loyal": 369,
+        "missed": 116,
+        "missing_return": 0,
+        "offered": 369,
+        "outside": 0,
+        "receiver": 253,
+        "rows": 384,
+        "selected": 253,
+        "slots": 9161,
+        "unrouted": 15
+      },
+      "wide": {
+        "absent": 0,
+        "accidental": 0,
+        "corrupted": 0,
+        "faithful": 253,
+        "loyal": 369,
+        "missed": 116,
+        "missing_return": 0,
+        "offered": 369,
+        "outside": 0,
+        "receiver": 253,
+        "rows": 384,
+        "selected": 253,
+        "slots": 10701,
+        "unrouted": 15
+      }
+    },
+    "unrouted": [
+      25,
+      28,
+      31,
+      49,
+      55,
+      139,
+      217,
+      220,
+      223,
+      226,
+      227,
+      325,
+      331,
+      332,
+      334
+    ]
+  }
+}

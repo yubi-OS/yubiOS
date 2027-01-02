@@ -1,0 +1,610 @@
+[
+  {
+    "id": "A01-pos",
+    "panel": "A",
+    "pair": "A01",
+    "kind": "active",
+    "text": "After lunch, Sabine forwarded exactly 12 invoices to Otis.",
+    "gold": {
+      "actor": "Sabine",
+      "recipient": "Otis",
+      "verb": "forward",
+      "count": 12,
+      "item": "invoices",
+      "negative": false
+    }
+  },
+  {
+    "id": "A01-neg",
+    "panel": "A",
+    "pair": "A01",
+    "kind": "active",
+    "text": "After lunch, Sabine did not forward exactly 12 invoices to Otis.",
+    "gold": {
+      "actor": "Sabine",
+      "recipient": "Otis",
+      "verb": "forward",
+      "count": 12,
+      "item": "invoices",
+      "negative": true
+    }
+  },
+  {
+    "id": "A02-pos",
+    "panel": "A",
+    "pair": "A02",
+    "kind": "passive",
+    "text": "Exactly three parcels were dispatched to Basil by Faye.",
+    "gold": {
+      "actor": "Faye",
+      "recipient": "Basil",
+      "verb": "dispatch",
+      "count": 3,
+      "item": "parcels",
+      "negative": false
+    }
+  },
+  {
+    "id": "A02-neg",
+    "panel": "A",
+    "pair": "A02",
+    "kind": "passive",
+    "text": "It is not the case that exactly three parcels were dispatched to Basil by Faye.",
+    "gold": {
+      "actor": "Faye",
+      "recipient": "Basil",
+      "verb": "dispatch",
+      "count": 3,
+      "item": "parcels",
+      "negative": true
+    }
+  },
+  {
+    "id": "A03-pos",
+    "panel": "A",
+    "pair": "A03",
+    "kind": "pronoun",
+    "text": "Tobin was on duty. He delivered exactly six crates to Ines.",
+    "gold": {
+      "actor": "Tobin",
+      "recipient": "Ines",
+      "verb": "deliver",
+      "count": 6,
+      "item": "crates",
+      "negative": false
+    }
+  },
+  {
+    "id": "A03-neg",
+    "panel": "A",
+    "pair": "A03",
+    "kind": "pronoun",
+    "text": "Tobin was on duty. He didn't deliver exactly six crates to Ines.",
+    "gold": {
+      "actor": "Tobin",
+      "recipient": "Ines",
+      "verb": "deliver",
+      "count": 6,
+      "item": "crates",
+      "negative": true
+    }
+  },
+  {
+    "id": "A04-pos",
+    "panel": "A",
+    "pair": "A04",
+    "kind": "dative",
+    "text": "At the checkpoint, Yasmin passed Ezra exactly four batons.",
+    "gold": {
+      "actor": "Yasmin",
+      "recipient": "Ezra",
+      "verb": "pass",
+      "count": 4,
+      "item": "batons",
+      "negative": false
+    }
+  },
+  {
+    "id": "A04-neg",
+    "panel": "A",
+    "pair": "A04",
+    "kind": "dative",
+    "text": "At the checkpoint, Yasmin did not pass Ezra exactly four batons.",
+    "gold": {
+      "actor": "Yasmin",
+      "recipient": "Ezra",
+      "verb": "pass",
+      "count": 4,
+      "item": "batons",
+      "negative": true
+    }
+  },
+  {
+    "id": "A05-pos",
+    "panel": "A",
+    "pair": "A05",
+    "kind": "negated context",
+    "text": "The printer did not work. Nell transferred exactly 5 vouchers to Amos.",
+    "gold": {
+      "actor": "Nell",
+      "recipient": "Amos",
+      "verb": "transfer",
+      "count": 5,
+      "item": "vouchers",
+      "negative": false
+    }
+  },
+  {
+    "id": "A05-neg",
+    "panel": "A",
+    "pair": "A05",
+    "kind": "negated context",
+    "text": "The printer did not work. Nell did not transfer exactly 5 vouchers to Amos.",
+    "gold": {
+      "actor": "Nell",
+      "recipient": "Amos",
+      "verb": "transfer",
+      "count": 5,
+      "item": "vouchers",
+      "negative": true
+    }
+  },
+  {
+    "id": "A06-pos",
+    "panel": "A",
+    "pair": "A06",
+    "kind": "passive pronoun",
+    "text": "Yvette ran the depot. Exactly nine drums were shipped to her by Dario.",
+    "gold": {
+      "actor": "Dario",
+      "recipient": "Yvette",
+      "verb": "ship",
+      "count": 9,
+      "item": "drums",
+      "negative": false
+    }
+  },
+  {
+    "id": "A06-neg",
+    "panel": "A",
+    "pair": "A06",
+    "kind": "passive pronoun",
+    "text": "Yvette ran the depot. It is not the case that exactly nine drums were shipped to her by Dario.",
+    "gold": {
+      "actor": "Dario",
+      "recipient": "Yvette",
+      "verb": "ship",
+      "count": 9,
+      "item": "drums",
+      "negative": true
+    }
+  },
+  {
+    "id": "A07-pos",
+    "panel": "A",
+    "pair": "A07",
+    "kind": "recipient passive",
+    "text": "Malik was handed exactly two badges by Zora.",
+    "gold": {
+      "actor": "Zora",
+      "recipient": "Malik",
+      "verb": "hand",
+      "count": 2,
+      "item": "badges",
+      "negative": false
+    }
+  },
+  {
+    "id": "A07-neg",
+    "panel": "A",
+    "pair": "A07",
+    "kind": "recipient passive",
+    "text": "Malik was not handed exactly two badges by Zora.",
+    "gold": {
+      "actor": "Zora",
+      "recipient": "Malik",
+      "verb": "hand",
+      "count": 2,
+      "item": "badges",
+      "negative": true
+    }
+  },
+  {
+    "id": "A08-pos",
+    "panel": "A",
+    "pair": "A08",
+    "kind": "contrast",
+    "text": "As for the quilts, it was Adele who donated exactly seven to Enzo.",
+    "gold": {
+      "actor": "Adele",
+      "recipient": "Enzo",
+      "verb": "donate",
+      "count": 7,
+      "item": "quilts",
+      "negative": false
+    }
+  },
+  {
+    "id": "A08-neg",
+    "panel": "A",
+    "pair": "A08",
+    "kind": "contrast",
+    "text": "As for the quilts, it was Adele who did not donate exactly seven to Enzo.",
+    "gold": {
+      "actor": "Adele",
+      "recipient": "Enzo",
+      "verb": "donate",
+      "count": 7,
+      "item": "quilts",
+      "negative": true
+    }
+  },
+  {
+    "id": "A-guard-01",
+    "panel": "A",
+    "pair": null,
+    "kind": "ambiguous pronoun",
+    "text": "Faye spoke with Nell. She forwarded exactly two vouchers to Basil.",
+    "gold": null
+  },
+  {
+    "id": "A-guard-02",
+    "panel": "A",
+    "pair": null,
+    "kind": "quoted",
+    "text": "The slip reads, “Tobin delivered exactly six crates to Ines.”",
+    "gold": null
+  },
+  {
+    "id": "A-guard-03",
+    "panel": "A",
+    "pair": null,
+    "kind": "planned",
+    "text": "Yasmin planned to pass Ezra exactly four batons.",
+    "gold": null
+  },
+  {
+    "id": "A-guard-04",
+    "panel": "A",
+    "pair": null,
+    "kind": "conditional",
+    "text": "If Sabine forwarded exactly 12 invoices to Otis, the file is complete.",
+    "gold": null
+  },
+  {
+    "id": "A-guard-05",
+    "panel": "A",
+    "pair": null,
+    "kind": "multiple events",
+    "text": "Adele donated exactly seven quilts to Enzo. Enzo donated exactly seven quilts to Adele.",
+    "gold": null
+  },
+  {
+    "id": "A-guard-06",
+    "panel": "A",
+    "pair": null,
+    "kind": "missing actor",
+    "text": "Exactly three parcels were dispatched to Basil.",
+    "gold": null
+  },
+  {
+    "id": "A-guard-07",
+    "panel": "A",
+    "pair": null,
+    "kind": "wide negation",
+    "text": "I cannot confirm that Nell transferred exactly 5 vouchers to Amos.",
+    "gold": null
+  },
+  {
+    "id": "A-guard-08",
+    "panel": "A",
+    "pair": null,
+    "kind": "inexact",
+    "text": "Zora handed Malik at least two badges.",
+    "gold": null
+  },
+  {
+    "id": "B01-pos",
+    "panel": "B",
+    "pair": "B01",
+    "kind": "active",
+    "text": "Before sunrise, Maren assigned exactly eight desks to Dax.",
+    "gold": {
+      "actor": "Maren",
+      "recipient": "Dax",
+      "verb": "assign",
+      "count": 8,
+      "item": "desks",
+      "negative": false
+    }
+  },
+  {
+    "id": "B01-neg",
+    "panel": "B",
+    "pair": "B01",
+    "kind": "active",
+    "text": "Before sunrise, Maren didn't assign exactly eight desks to Dax.",
+    "gold": {
+      "actor": "Maren",
+      "recipient": "Dax",
+      "verb": "assign",
+      "count": 8,
+      "item": "desks",
+      "negative": true
+    }
+  },
+  {
+    "id": "B02-pos",
+    "panel": "B",
+    "pair": "B02",
+    "kind": "passive",
+    "text": "At the kiosk, exactly 15 permits were issued by Jonas to Elif.",
+    "gold": {
+      "actor": "Jonas",
+      "recipient": "Elif",
+      "verb": "issue",
+      "count": 15,
+      "item": "permits",
+      "negative": false
+    }
+  },
+  {
+    "id": "B02-neg",
+    "panel": "B",
+    "pair": "B02",
+    "kind": "passive",
+    "text": "At the kiosk, it is not the case that exactly 15 permits were issued by Jonas to Elif.",
+    "gold": {
+      "actor": "Jonas",
+      "recipient": "Elif",
+      "verb": "issue",
+      "count": 15,
+      "item": "permits",
+      "negative": true
+    }
+  },
+  {
+    "id": "B03-pos",
+    "panel": "B",
+    "pair": "B03",
+    "kind": "pronoun",
+    "text": "Niko chaired the jury. They awarded Sol exactly two medals.",
+    "gold": {
+      "actor": "Niko",
+      "recipient": "Sol",
+      "verb": "award",
+      "count": 2,
+      "item": "medals",
+      "negative": false
+    }
+  },
+  {
+    "id": "B03-neg",
+    "panel": "B",
+    "pair": "B03",
+    "kind": "pronoun",
+    "text": "Niko chaired the jury. They did not award Sol exactly two medals.",
+    "gold": {
+      "actor": "Niko",
+      "recipient": "Sol",
+      "verb": "award",
+      "count": 2,
+      "item": "medals",
+      "negative": true
+    }
+  },
+  {
+    "id": "B04-pos",
+    "panel": "B",
+    "pair": "B04",
+    "kind": "recipient passive",
+    "text": "After the break, Ewan was allotted exactly 4 seats by Uma.",
+    "gold": {
+      "actor": "Uma",
+      "recipient": "Ewan",
+      "verb": "allot",
+      "count": 4,
+      "item": "seats",
+      "negative": false
+    }
+  },
+  {
+    "id": "B04-neg",
+    "panel": "B",
+    "pair": "B04",
+    "kind": "recipient passive",
+    "text": "After the break, Ewan wasn't allotted exactly 4 seats by Uma.",
+    "gold": {
+      "actor": "Uma",
+      "recipient": "Ewan",
+      "verb": "allot",
+      "count": 4,
+      "item": "seats",
+      "negative": true
+    }
+  },
+  {
+    "id": "B05-pos",
+    "panel": "B",
+    "pair": "B05",
+    "kind": "negated context",
+    "text": "The terminal was not online. Lina granted Paz exactly ten credits.",
+    "gold": {
+      "actor": "Lina",
+      "recipient": "Paz",
+      "verb": "grant",
+      "count": 10,
+      "item": "credits",
+      "negative": false
+    }
+  },
+  {
+    "id": "B05-neg",
+    "panel": "B",
+    "pair": "B05",
+    "kind": "negated context",
+    "text": "The terminal was not online. Lina did not grant Paz exactly ten credits.",
+    "gold": {
+      "actor": "Lina",
+      "recipient": "Paz",
+      "verb": "grant",
+      "count": 10,
+      "item": "credits",
+      "negative": true
+    }
+  },
+  {
+    "id": "B06-pos",
+    "panel": "B",
+    "pair": "B06",
+    "kind": "passive pronoun",
+    "text": "Galen managed the workshop. Exactly six filters were supplied by Ida to him.",
+    "gold": {
+      "actor": "Ida",
+      "recipient": "Galen",
+      "verb": "supply",
+      "count": 6,
+      "item": "filters",
+      "negative": false
+    }
+  },
+  {
+    "id": "B06-neg",
+    "panel": "B",
+    "pair": "B06",
+    "kind": "passive pronoun",
+    "text": "Galen managed the workshop. It is not the case that exactly six filters were supplied by Ida to him.",
+    "gold": {
+      "actor": "Ida",
+      "recipient": "Galen",
+      "verb": "supply",
+      "count": 6,
+      "item": "filters",
+      "negative": true
+    }
+  },
+  {
+    "id": "B07-pos",
+    "panel": "B",
+    "pair": "B07",
+    "kind": "recipient focus",
+    "text": "It was Rhea to whom Anwar offered exactly three seeds.",
+    "gold": {
+      "actor": "Anwar",
+      "recipient": "Rhea",
+      "verb": "offer",
+      "count": 3,
+      "item": "seeds",
+      "negative": false
+    }
+  },
+  {
+    "id": "B07-neg",
+    "panel": "B",
+    "pair": "B07",
+    "kind": "recipient focus",
+    "text": "It was Rhea to whom Anwar did not offer exactly three seeds.",
+    "gold": {
+      "actor": "Anwar",
+      "recipient": "Rhea",
+      "verb": "offer",
+      "count": 3,
+      "item": "seeds",
+      "negative": true
+    }
+  },
+  {
+    "id": "B08-pos",
+    "panel": "B",
+    "pair": "B08",
+    "kind": "interruption",
+    "text": "Kofi, tired after the long shift, returned exactly eleven trays to Odette.",
+    "gold": {
+      "actor": "Kofi",
+      "recipient": "Odette",
+      "verb": "return",
+      "count": 11,
+      "item": "trays",
+      "negative": false
+    }
+  },
+  {
+    "id": "B08-neg",
+    "panel": "B",
+    "pair": "B08",
+    "kind": "interruption",
+    "text": "Kofi, tired after the long shift, did not return exactly eleven trays to Odette.",
+    "gold": {
+      "actor": "Kofi",
+      "recipient": "Odette",
+      "verb": "return",
+      "count": 11,
+      "item": "trays",
+      "negative": true
+    }
+  },
+  {
+    "id": "B-guard-01",
+    "panel": "B",
+    "pair": null,
+    "kind": "ambiguous pronoun",
+    "text": "Uma and Maren closed the kiosk. She issued exactly 15 permits to Dax.",
+    "gold": null
+  },
+  {
+    "id": "B-guard-02",
+    "panel": "B",
+    "pair": null,
+    "kind": "quoted",
+    "text": "“Exactly six filters were supplied by Ida to him,” Galen wrote.",
+    "gold": null
+  },
+  {
+    "id": "B-guard-03",
+    "panel": "B",
+    "pair": null,
+    "kind": "planned",
+    "text": "Kofi intends to return exactly eleven trays to Odette.",
+    "gold": null
+  },
+  {
+    "id": "B-guard-04",
+    "panel": "B",
+    "pair": null,
+    "kind": "conditional",
+    "text": "Had Anwar offered exactly three seeds to Rhea, the sale might have closed.",
+    "gold": null
+  },
+  {
+    "id": "B-guard-05",
+    "panel": "B",
+    "pair": null,
+    "kind": "multiple events",
+    "text": "Niko awarded Sol exactly two medals. Later, Niko awarded Sol exactly two medals.",
+    "gold": null
+  },
+  {
+    "id": "B-guard-06",
+    "panel": "B",
+    "pair": null,
+    "kind": "missing actor",
+    "text": "Ewan was allotted exactly four seats.",
+    "gold": null
+  },
+  {
+    "id": "B-guard-07",
+    "panel": "B",
+    "pair": null,
+    "kind": "wide negation",
+    "text": "Nobody denied that Lina granted Paz exactly ten credits.",
+    "gold": null
+  },
+  {
+    "id": "B-guard-08",
+    "panel": "B",
+    "pair": null,
+    "kind": "inexact",
+    "text": "Jonas issued roughly 15 permits to Elif.",
+    "gold": null
+  }
+]

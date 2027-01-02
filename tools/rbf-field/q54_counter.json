@@ -1,0 +1,434 @@
+[
+  {
+    "id": "c01",
+    "skill": "agent",
+    "claim": "Mira lent Gavin the folding easel.",
+    "support": "Mira and Gavin made a single loan agreement for the folding easel. Gavin borrowed it from Mira.",
+    "conflict": "Mira and Gavin made a single loan agreement for the folding easel. Mira borrowed it from Gavin.",
+    "missing": "Mira and Gavin made a single loan agreement for the folding easel. Gavin set the return date."
+  },
+  {
+    "id": "c02",
+    "skill": "agent",
+    "claim": "Dara carved the owl on the gate.",
+    "support": "Each carving had one maker. Noel carved the fox and Dara the owl on the gate.",
+    "conflict": "Each carving had one maker. Dara carved the fox and Noel the owl on the gate.",
+    "missing": "Each carving had one maker. Dara painted the fox and Noel the owl on the gate."
+  },
+  {
+    "id": "c03",
+    "skill": "agent",
+    "claim": "Ravi served as judge for the final round.",
+    "support": "For the final round, Ravi replaced Lina and served as the sole judge.",
+    "conflict": "For the final round, Lina replaced Ravi and served as the sole judge.",
+    "missing": "For the first round, Ravi replaced Lina and served as the sole judge."
+  },
+  {
+    "id": "c04",
+    "skill": "agent",
+    "claim": "The florist sent the baker the first invitation.",
+    "support": "The first invitation came from the florist and went straight to the baker.",
+    "conflict": "The first invitation came from the baker and went straight to the florist.",
+    "missing": "The first invitation came from the florist and the baker designed the envelope."
+  },
+  {
+    "id": "c05",
+    "skill": "agent",
+    "claim": "Pia did not write the gallery guide.",
+    "support": "Jon wrote the entire gallery guide alone. Pia checked the dates.",
+    "conflict": "Pia wrote the entire gallery guide alone. Jon checked the dates.",
+    "missing": "Jon bound the entire gallery guide alone. Pia checked the dates."
+  },
+  {
+    "id": "c06",
+    "skill": "agent",
+    "claim": "Sol was the first person to reach the cairn.",
+    "support": "Only Sol and Hana reached the cairn, in that order.",
+    "conflict": "Only Hana and Sol reached the cairn, in that order.",
+    "missing": "Only Hana and Sol reached the cairn, hours apart."
+  },
+  {
+    "id": "c07",
+    "skill": "agent",
+    "claim": "It was Ines who drew the blue ticket.",
+    "support": "Of the two cousins, Ines drew blue and Kit drew red. Each ticket was drawn once.",
+    "conflict": "Of the two cousins, Ines drew red and Kit drew blue. Each ticket was drawn once.",
+    "missing": "Of the two cousins, Ines wanted red and Kit wanted blue. Each ticket was drawn once."
+  },
+  {
+    "id": "c08",
+    "skill": "agent",
+    "claim": "Otto interviewed Mae for the local paper.",
+    "support": "For the local paper's only interview, Mae answered the questions and Otto asked them.",
+    "conflict": "For the local paper's only interview, Otto answered the questions and Mae asked them.",
+    "missing": "For the local paper's only interview, Mae and Otto drew lots to choose the interviewer."
+  },
+  {
+    "id": "c09",
+    "skill": "agent",
+    "claim": "The opening toast was given by the bride's aunt.",
+    "support": "The bride's aunt gave the only opening toast after an introduction by the bride's uncle.",
+    "conflict": "The bride's uncle gave the only opening toast after an introduction by the bride's aunt.",
+    "missing": "The bride's aunt and uncle both stood up just before the only opening toast."
+  },
+  {
+    "id": "c10",
+    "skill": "numbers",
+    "claim": "The rack holds exactly twelve mugs.",
+    "support": "Four rows of three mugs apiece fill the rack.",
+    "conflict": "Three rows of three mugs apiece fill the rack.",
+    "missing": "Four rows of at least three mugs apiece fill the rack."
+  },
+  {
+    "id": "c11",
+    "skill": "numbers",
+    "claim": "The choir has more altos than tenors.",
+    "support": "Of the choir's fifteen members, six sing tenor and the other nine sing alto.",
+    "conflict": "Of the choir's fifteen members, six sing alto and the other nine sing tenor.",
+    "missing": "Of the choir's fifteen members, six sing alto and the rest sing tenor or bass."
+  },
+  {
+    "id": "c12",
+    "skill": "numbers",
+    "claim": "At least seven benches remained after the sale.",
+    "support": "The shop had ten benches and sold all but seven.",
+    "conflict": "The shop had ten benches and sold all but six.",
+    "missing": "The shop had ten benches and sold at least three."
+  },
+  {
+    "id": "c13",
+    "skill": "numbers",
+    "claim": "Fewer than half of the flags were green.",
+    "support": "Eight flags flew in all. Five were solid gold and the rest solid green.",
+    "conflict": "Eight flags flew in all. Four were solid gold and the rest solid green.",
+    "missing": "Eight flags flew in all. At least three were solid gold and at least two solid green."
+  },
+  {
+    "id": "c14",
+    "skill": "numbers",
+    "claim": "The blue roll is two metres longer than the cream roll.",
+    "support": "At six metres, the cream roll is two metres shorter than the blue one.",
+    "conflict": "At six metres, the blue roll is two metres shorter than the cream one.",
+    "missing": "At six metres, the cream roll is at least one metre shorter than the blue one."
+  },
+  {
+    "id": "c15",
+    "skill": "numbers",
+    "claim": "Each table got six pears.",
+    "support": "The host divided thirty pears evenly among five tables.",
+    "conflict": "The host divided thirty pears evenly among six tables.",
+    "missing": "The host divided thirty pears among five tables by request."
+  },
+  {
+    "id": "c16",
+    "skill": "numbers",
+    "claim": "The cupboard contains no more than twenty tiles.",
+    "support": "The cupboard holds only two packs of nine tiles each and two loose tiles.",
+    "conflict": "The cupboard holds only two packs of ten tiles each and two loose tiles.",
+    "missing": "The cupboard holds only two identical packs of tiles and two loose tiles."
+  },
+  {
+    "id": "c17",
+    "skill": "numbers",
+    "claim": "The second print run was twice the size of the first.",
+    "support": "The first run yielded 80 copies. Together the two runs yielded 240 copies.",
+    "conflict": "The first run yielded 80 copies. Together the two runs yielded 160 copies.",
+    "missing": "The first run yielded 80 copies. Together the two runs yielded over 160 copies."
+  },
+  {
+    "id": "c18",
+    "skill": "numbers",
+    "claim": "The basket ended up with nine spools.",
+    "support": "Starting with a dozen spools in the basket, Tess took out five and put two back.",
+    "conflict": "Starting with a dozen spools in the basket, Tess took out two and put five more in.",
+    "missing": "Starting with a dozen spools in the basket, Tess took out five and put some back."
+  },
+  {
+    "id": "c19",
+    "skill": "schedule",
+    "claim": "The parade started before the ferry arrived.",
+    "support": "The ferry landed at noon, ten minutes after the parade began.",
+    "conflict": "The ferry landed at noon, ten minutes before the parade began.",
+    "missing": "The ferry landed at noon, ten minutes before the parade ended."
+  },
+  {
+    "id": "c20",
+    "skill": "schedule",
+    "claim": "The workshop falls on a Thursday.",
+    "support": "The workshop is two days after the Tuesday lecture.",
+    "conflict": "The workshop is two days before the Tuesday lecture.",
+    "missing": "The workshop is at least two days after the Tuesday lecture."
+  },
+  {
+    "id": "c21",
+    "skill": "schedule",
+    "claim": "The reading lasted exactly forty minutes.",
+    "support": "The reading began at 6:15 and ended at 6:55 that evening.",
+    "conflict": "The reading began at 6:55 and ended at 7:45 that evening.",
+    "missing": "The reading began at 6:15 and was still underway at 6:45 that evening."
+  },
+  {
+    "id": "c22",
+    "skill": "schedule",
+    "claim": "The Friday rehearsal was over by four in the afternoon.",
+    "support": "The Friday afternoon rehearsal ended at four sharp. Packing up took another hour.",
+    "conflict": "The Friday afternoon rehearsal ended at five sharp. Packing up took another hour.",
+    "missing": "The Friday afternoon rehearsal started at three sharp. Packing up took another hour."
+  },
+  {
+    "id": "c23",
+    "skill": "schedule",
+    "claim": "The tea break came immediately after the tour.",
+    "support": "The day's consecutive events were the talk, the tour and the tea break, in that order.",
+    "conflict": "The day's consecutive events were the tour, the talk and the tea break, in that order.",
+    "missing": "The day's three events included a talk and a tour. The tea break came last."
+  },
+  {
+    "id": "c24",
+    "skill": "schedule",
+    "claim": "The final delivery date for the kiln is May 12.",
+    "support": "The kiln was due on May 10. The last change pushed delivery back two days.",
+    "conflict": "The kiln was due on May 10. The last change brought delivery forward two days.",
+    "missing": "The kiln was due on May 10. The last change pushed delivery back at least two days."
+  },
+  {
+    "id": "c25",
+    "skill": "schedule",
+    "claim": "The jazz set and the puppet show overlapped.",
+    "support": "The puppet show ran from noon to two. The jazz set began at one and lasted an hour.",
+    "conflict": "The puppet show ran from noon to two. The jazz set began at three and lasted an hour.",
+    "missing": "The puppet show ran from noon to two. The jazz set began after one and lasted an hour."
+  },
+  {
+    "id": "c26",
+    "skill": "schedule",
+    "claim": "The spring fair opened in April.",
+    "support": "The spring fair opened the day after March 31.",
+    "conflict": "The spring fair opened the day before March 31.",
+    "missing": "The spring fair closed the day after March 31."
+  },
+  {
+    "id": "c27",
+    "skill": "schedule",
+    "claim": "The club skipped its meeting on the second Monday in June.",
+    "support": "The club met every Monday in June except the second.",
+    "conflict": "The club met every Monday in June except the third.",
+    "missing": "The club missed one June meeting, either the second or fourth Monday."
+  },
+  {
+    "id": "c28",
+    "skill": "space",
+    "claim": "The sundial stands east of the well.",
+    "support": "The well lies west of the bench, which is west of the sundial.",
+    "conflict": "The well lies east of the bench, which is east of the sundial.",
+    "missing": "The well lies west of the bench, which is east of the sundial."
+  },
+  {
+    "id": "c29",
+    "skill": "space",
+    "claim": "The atlas is above the globe.",
+    "support": "From top to bottom the three shelves hold the atlas, the globe and the bell.",
+    "conflict": "From top to bottom the three shelves hold the globe, the atlas and the bell.",
+    "missing": "The bell occupies the bottom shelf. The atlas and globe occupy the other two shelves."
+  },
+  {
+    "id": "c30",
+    "skill": "space",
+    "claim": "The fountain is inside the courtyard.",
+    "support": "The rose garden lies wholly within the courtyard. The fountain is in the garden.",
+    "conflict": "The rose garden lies wholly outside the courtyard. The fountain is in the garden.",
+    "missing": "The rose garden lies partly within the courtyard. The fountain is in the garden."
+  },
+  {
+    "id": "c31",
+    "skill": "space",
+    "claim": "The red cabin is closer to the lake than the gray cabin.",
+    "support": "The gray cabin is half a mile from the lake, twice as far away as the red one.",
+    "conflict": "The red cabin is half a mile from the lake, twice as far away as the gray one.",
+    "missing": "The gray cabin is half a mile from the lake and a quarter mile from the red one."
+  },
+  {
+    "id": "c32",
+    "skill": "space",
+    "claim": "The mill is to the left of a visitor facing north.",
+    "support": "From the visitor's position the mill is due west and the pond due east.",
+    "conflict": "From the visitor's position the mill is due east and the pond due west.",
+    "missing": "From the visitor's position the pond is due east and the mill due west of the pond."
+  },
+  {
+    "id": "c33",
+    "skill": "space",
+    "claim": "The pear tree sits between the plum and the fig.",
+    "support": "Along a straight row running south to north stand the fig, the pear and the plum, in order.",
+    "conflict": "Along a straight row running south to north stand the pear, the fig and the plum, in order.",
+    "missing": "The fig, the pear and the plum grow in a straight row. The plum is farthest north."
+  },
+  {
+    "id": "c34",
+    "skill": "space",
+    "claim": "The bead is outside the tin.",
+    "support": "The bead is in the pouch. The pouch lies beside the closed tin.",
+    "conflict": "The bead is in the pouch. The pouch lies inside the closed tin.",
+    "missing": "The bead is in the pouch. The pouch is smaller than the closed tin."
+  },
+  {
+    "id": "c35",
+    "skill": "space",
+    "claim": "The tailor's shop shares a wall with the bakery.",
+    "support": "Three shops share walls in a row. The bakery is in the middle, with the tailor at one end.",
+    "conflict": "Three shops share walls in a row. The florist is in the middle, with the tailor and bakery at the ends.",
+    "missing": "Three shops share walls in a row. The tailor is at one end, with the florist and bakery to its right."
+  },
+  {
+    "id": "c36",
+    "skill": "space",
+    "claim": "The ladder leans against the south face of the tower.",
+    "support": "The ladder leans against the face of the square tower opposite its north face.",
+    "conflict": "The ladder leans against the face of the square tower opposite its south face.",
+    "missing": "The ladder leans against a face of the square tower adjoining its east face."
+  },
+  {
+    "id": "c37",
+    "skill": "exclusion",
+    "claim": "No linen napkins went into the hamper.",
+    "support": "The linen, silk and cotton napkins were ready. All but the linen napkins went into the hamper.",
+    "conflict": "The linen, silk and cotton napkins were ready. All but the silk napkins went into the hamper.",
+    "missing": "The linen, silk and cotton napkins were ready. Only two of those fabrics went into the hamper."
+  },
+  {
+    "id": "c38",
+    "skill": "exclusion",
+    "claim": "The village pass covers the orchard tour.",
+    "support": "The village pass covers exactly two tours. They are the orchard and mill tours.",
+    "conflict": "The village pass covers exactly two tours. They are the canal and mill tours.",
+    "missing": "The village pass covers two tours. One is the mill tour."
+  },
+  {
+    "id": "c39",
+    "skill": "exclusion",
+    "claim": "Every window in the loft has a blind.",
+    "support": "Only the downstairs windows lack blinds. The loft is upstairs.",
+    "conflict": "Only the two loft windows lack blinds. The loft is upstairs.",
+    "missing": "Two upstairs windows lack blinds. The loft is upstairs."
+  },
+  {
+    "id": "c40",
+    "skill": "exclusion",
+    "claim": "There is at least one unsigned print in the box.",
+    "support": "All but one of the prints in the box bear a signature.",
+    "conflict": "Every one of the prints in the box bears a signature.",
+    "missing": "At least one of the prints in the box bears a signature."
+  },
+  {
+    "id": "c41",
+    "skill": "exclusion",
+    "claim": "Only residents may use the pottery wheel.",
+    "support": "The pottery wheel is for residents only. All visitors may use the workbench.",
+    "conflict": "The workbench is for residents only. Even nonresidents may use the pottery wheel.",
+    "missing": "The workbench is for residents only. All residents may also use the pottery wheel."
+  },
+  {
+    "id": "c42",
+    "skill": "exclusion",
+    "claim": "Neither the harp nor the flute appears on the album.",
+    "support": "The harp and flute both feature on the demo but neither made it onto the album.",
+    "conflict": "The harp and flute both feature on the demo but only the flute made it onto the album.",
+    "missing": "The harp and flute both feature on the demo but the flute was left off the album."
+  },
+  {
+    "id": "c43",
+    "skill": "exclusion",
+    "claim": "Vera was the only finalist to choose ink.",
+    "support": "Of the four finalists, Vera chose ink. All three others opted for pencil instead.",
+    "conflict": "Of the four finalists, Vera chose ink. Another chose ink and two chose pencil.",
+    "missing": "Of the four finalists, Vera chose ink. At least two others opted for pencil instead."
+  },
+  {
+    "id": "c44",
+    "skill": "exclusion",
+    "claim": "Some of the lamps in the hall are unlit.",
+    "support": "In the hall every lamp but the brass one is lit.",
+    "conflict": "In the hall every lamp including the brass one is lit.",
+    "missing": "In the hall every brass lamp is lit, including the tall one."
+  },
+  {
+    "id": "c45",
+    "skill": "exclusion",
+    "claim": "The picnic basket contains fruit and nothing else.",
+    "support": "The entire contents of the picnic basket are pears and plums.",
+    "conflict": "The entire contents of the picnic basket are pears and buns.",
+    "missing": "The picnic basket contains at least two pears and three plums."
+  },
+  {
+    "id": "c46",
+    "skill": "condition",
+    "claim": "The bell will ring at noon.",
+    "support": "At noon the bell rings if and only if the flag is up. The flag will be up then.",
+    "conflict": "At noon the bell rings if and only if the flag is up. The flag will be down then.",
+    "missing": "At noon the bell rings if and only if the flag is up. The flag will be up at dawn."
+  },
+  {
+    "id": "c47",
+    "skill": "condition",
+    "claim": "The crew will use the indoor stage.",
+    "support": "Rain is certain. The crew will use the indoor stage if it rains.",
+    "conflict": "Rain is certain. The crew will use only the outdoor stage if it rains.",
+    "missing": "Rain is certain. The crew will use the indoor stage only if it rains."
+  },
+  {
+    "id": "c48",
+    "skill": "condition",
+    "claim": "Luz qualifies for a free sketchbook.",
+    "support": "Luz has six stamps. Anyone with at least six stamps qualifies for a free sketchbook.",
+    "conflict": "Luz has six stamps. Only those with more than six stamps qualify for a free sketchbook.",
+    "missing": "Luz has six stamps. Anyone with more than six stamps qualifies for a free sketchbook."
+  },
+  {
+    "id": "c49",
+    "skill": "condition",
+    "claim": "The red kite will stay in its case.",
+    "support": "Unless the wind drops, the red kite will stay in its case. The wind will hold steady.",
+    "conflict": "If the wind drops, the red kite will come out of its case. The wind will drop.",
+    "missing": "Unless the wind drops, the red kite will stay in its case. The wind will drop."
+  },
+  {
+    "id": "c50",
+    "skill": "condition",
+    "claim": "The bakery will put a gold seal on this loaf.",
+    "support": "This loaf won only the shape prize. The bakery gives a gold seal to any loaf that wins either prize.",
+    "conflict": "This loaf won only the shape prize. The bakery reserves gold seals for loaves that win both prizes.",
+    "missing": "This loaf won only the shape prize. The bakery gives a gold seal to any loaf that wins both prizes."
+  },
+  {
+    "id": "c51",
+    "skill": "condition",
+    "claim": "The printer will leave the back cover blank.",
+    "support": "With a short title the printer leaves the back cover blank. This title is short.",
+    "conflict": "With a short title the printer puts a map on the back cover. This title is short.",
+    "missing": "With a long title the printer puts a map on the back cover. This title is short."
+  },
+  {
+    "id": "c52",
+    "skill": "condition",
+    "claim": "The north gate will open for the market.",
+    "support": "The north gate opens for the market if both stewards arrive. Both will arrive.",
+    "conflict": "The north gate opens for the market only if both stewards arrive. Just one will arrive.",
+    "missing": "The north gate opens for the market if both stewards arrive. Just one will arrive."
+  },
+  {
+    "id": "c53",
+    "skill": "condition",
+    "claim": "The mosaic will get a blue border.",
+    "support": "The mosaic is square. Every square mosaic gets a blue border.",
+    "conflict": "The mosaic is square. No square mosaic gets a blue border.",
+    "missing": "The mosaic is round. Every square mosaic gets a blue border."
+  },
+  {
+    "id": "c54",
+    "skill": "condition",
+    "claim": "Faye will receive a ribbon.",
+    "support": "Faye finished third. Every top-three finisher receives a ribbon.",
+    "conflict": "Faye finished third. Only the top two finishers receive ribbons.",
+    "missing": "Faye finished third. Both of the top two finishers receive ribbons."
+  }
+]

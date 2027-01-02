@@ -1,0 +1,220 @@
+{
+  "benchmark": {
+    "model": "@cf/baai/bge-m3",
+    "mode": "benchmark",
+    "references": 404,
+    "summary": {
+      "total": 254,
+      "suggested": 238,
+      "labelled": 254,
+      "selected": 238,
+      "correct": 196,
+      "centroid": 205,
+      "original": {
+        "native": {
+          "family_correct": 210,
+          "same_family": 254,
+          "same_pattern": 254
+        },
+        "powered": {
+          "family_correct": 207,
+          "same_family": 254,
+          "same_pattern": 254
+        },
+        "native_only_correct": 3,
+        "powered_only_correct": 0
+      },
+      "shuffle_tail": 0.001
+    },
+    "reference_sha256": "90e27970abf5eabbf9f9514e08363104866fcc57d11e58263417a1dc422e9a88",
+    "stages": {
+      "original": {
+        "cutoff": 0.641351324551888,
+        "power": 2.4242296091074804,
+        "packing_chord": 0.9997747802794286,
+        "charts": {
+          "native": {
+            "packing": 13,
+            "patterns": 120,
+            "allocated": {
+              "Action": 56.08787643839084,
+              "CreativeWork": 47.90898445313152,
+              "Event": 30.241564135695548,
+              "Intangible": 49.03616339971889,
+              "Organization": 39.20569640917105,
+              "Place": 31.519715163892155
+            }
+          },
+          "powered": {
+            "packing": 188,
+            "patterns": 114,
+            "allocated": {
+              "Action": 56.937376763423195,
+              "CreativeWork": 47.33530460893724,
+              "Event": 26.522765061603007,
+              "Intangible": 51.412665175537306,
+              "Organization": 37.1840925976457,
+              "Place": 34.60779579285356
+            }
+          }
+        },
+        "sha256": "ac85b211cc99d8c85c708967223d8e42cf3e6c11119bdf4bd5ce4214d729fbb5"
+      }
+    }
+  },
+  "demo": {
+    "model": "@cf/baai/bge-m3",
+    "mode": "demo",
+    "references": 404,
+    "summary": {
+      "total": 15,
+      "suggested": 8,
+      "labelled": 12,
+      "selected": 7,
+      "correct": 6,
+      "centroid": 8,
+      "original": {
+        "native": {
+          "family_correct": 9,
+          "same_family": 12,
+          "same_pattern": 12
+        },
+        "powered": {
+          "family_correct": 10,
+          "same_family": 12,
+          "same_pattern": 12
+        },
+        "native_only_correct": 0,
+        "powered_only_correct": 1
+      },
+      "native": {
+        "native": {
+          "family_correct": 6,
+          "same_family": 6,
+          "same_pattern": 1
+        },
+        "powered": {
+          "family_correct": 7,
+          "same_family": 8,
+          "same_pattern": 2
+        },
+        "native_only_correct": 0,
+        "powered_only_correct": 1
+      },
+      "powered": {
+        "native": {
+          "family_correct": 5,
+          "same_family": 5,
+          "same_pattern": 1
+        },
+        "powered": {
+          "family_correct": 4,
+          "same_family": 4,
+          "same_pattern": 2
+        },
+        "native_only_correct": 1,
+        "powered_only_correct": 0
+      },
+      "shuffle_tail": 0.001
+    },
+    "reference_sha256": "90e27970abf5eabbf9f9514e08363104866fcc57d11e58263417a1dc422e9a88",
+    "stages": {
+      "original": {
+        "cutoff": 0.641351324551888,
+        "power": 2.4242296091074804,
+        "packing_chord": 0.9997747802794286,
+        "charts": {
+          "native": {
+            "packing": 6,
+            "patterns": 13,
+            "allocated": {
+              "Action": 1.9814761119583273,
+              "CreativeWork": 1.578592877134931,
+              "Event": 3.883471820982054,
+              "Intangible": 1.2722290084817096,
+              "Organization": 3.2610048408353465,
+              "Place": 3.023225340607632
+            }
+          },
+          "powered": {
+            "packing": 15,
+            "patterns": 11,
+            "allocated": {
+              "Action": 1.9653141937661895,
+              "CreativeWork": 1.7145794558266971,
+              "Event": 3.1843113048367004,
+              "Intangible": 1.702476857410768,
+              "Organization": 3.0981902088257893,
+              "Place": 3.335127979333856
+            }
+          }
+        },
+        "sha256": "f3e6fc2ed41d24b793bdcaf84acb327d56c58ded734fb86026102b60c2d210cb"
+      },
+      "native": {
+        "cutoff": 0.641351324551888,
+        "power": 2.4242296091074804,
+        "packing_chord": 0.9997747802794286,
+        "charts": {
+          "native": {
+            "packing": 4,
+            "patterns": 14,
+            "allocated": {
+              "Action": 2.5397982039941818,
+              "CreativeWork": 2.1638850629545856,
+              "Event": 3.125745401847707,
+              "Intangible": 1.3692271811823762,
+              "Organization": 3.2469725008060433,
+              "Place": 2.5543716492151063
+            }
+          },
+          "powered": {
+            "packing": 14,
+            "patterns": 12,
+            "allocated": {
+              "Action": 2.5528948298038325,
+              "CreativeWork": 2.45482614023185,
+              "Event": 2.69787955780915,
+              "Intangible": 1.6595928202502561,
+              "Organization": 2.986767158476598,
+              "Place": 2.6480394934283127
+            }
+          }
+        },
+        "sha256": "dbb3a08fe5dc0c39e4c631f5df9314917d96b04e41971a6f9938eb288147c777"
+      },
+      "powered": {
+        "cutoff": 0.641351324551888,
+        "power": 2.4242296091074804,
+        "packing_chord": 0.9997747802794286,
+        "charts": {
+          "native": {
+            "packing": 4,
+            "patterns": 12,
+            "allocated": {
+              "Action": 2.1662898112568443,
+              "CreativeWork": 1.7791608439382811,
+              "Event": 3.1147819591395147,
+              "Intangible": 2.926398812841584,
+              "Organization": 3.12404979801147,
+              "Place": 1.8893187748123057
+            }
+          },
+          "powered": {
+            "packing": 14,
+            "patterns": 14,
+            "allocated": {
+              "Action": 2.1058326411304407,
+              "CreativeWork": 1.7816144960051934,
+              "Event": 2.5709580463533754,
+              "Intangible": 3.373265490040525,
+              "Organization": 3.0848764455094897,
+              "Place": 2.0834528809609765
+            }
+          }
+        },
+        "sha256": "77ef5699a5eca10ec26d07f7241151320eb6400254dbd5836a7992eb5fe764ff"
+      }
+    }
+  }
+}

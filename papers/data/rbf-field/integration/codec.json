@@ -1,0 +1,204 @@
+{
+  "schema": {
+    "rows": 254,
+    "rawBytes": 1040384,
+    "rawXZ": 508540,
+    "modelBytes": 90560,
+    "varianceProxy": 0.07328419025109309,
+    "runs": {
+      "float": {
+        "bytes": 478999,
+        "cos": 1.0,
+        "maxLogitBound": 0.0,
+        "q6": 159,
+        "q6Changed": 0,
+        "q6Lost": 0,
+        "q6Fixed": 0
+      },
+      "grid": {
+        "bytes": 427329,
+        "cos": 0.9999999906650886,
+        "maxLogitBound": 0.005143135031153992,
+        "q6": 159,
+        "q6Changed": 0,
+        "q6Lost": 0,
+        "q6Fixed": 0
+      },
+      "task1": {
+        "bytes": 129023,
+        "cos": 0.9865170025428917,
+        "maxLogitBound": 0.17239928555934705,
+        "q6": 157,
+        "q6Changed": 7,
+        "q6Lost": 2,
+        "q6Fixed": 0
+      },
+      "task32": {
+        "bytes": 280016,
+        "cos": 0.9999859013380287,
+        "maxLogitBound": 0.18113382242482462,
+        "q6": 159,
+        "q6Changed": 0,
+        "q6Lost": 0,
+        "q6Fixed": 0
+      },
+      "task128": {
+        "bytes": 352717,
+        "cos": 0.9999986909847676,
+        "maxLogitBound": 0.2224530441235216,
+        "q6": 159,
+        "q6Changed": 0,
+        "q6Lost": 0,
+        "q6Fixed": 0
+      }
+    }
+  },
+  "original": {
+    "rows": 430,
+    "rawBytes": 1761280,
+    "rawXZ": 857844,
+    "modelBytes": 90280,
+    "varianceProxy": 0.07191752117412228,
+    "runs": {
+      "float": {
+        "bytes": 809675,
+        "cos": 1.0,
+        "maxLogitBound": 0.0,
+        "q33": 323,
+        "q33Changed": 0,
+        "q33Lost": 0,
+        "q33Fixed": 0,
+        "q35": 325,
+        "q35Changed": 0,
+        "q35Lost": 0,
+        "q35Fixed": 0
+      },
+      "grid": {
+        "bytes": 723349,
+        "cos": 0.9999999907294459,
+        "maxLogitBound": 0.005176509618328672,
+        "q33": 323,
+        "q33Changed": 0,
+        "q33Lost": 0,
+        "q33Fixed": 0,
+        "q35": 325,
+        "q35Changed": 0,
+        "q35Lost": 0,
+        "q35Fixed": 0
+      },
+      "task1": {
+        "bytes": 217023,
+        "cos": 0.9865659332930269,
+        "maxLogitBound": 0.1739388710000188,
+        "q33": 324,
+        "q33Changed": 10,
+        "q33Lost": 2,
+        "q33Fixed": 3,
+        "q35": 324,
+        "q35Changed": 9,
+        "q35Lost": 3,
+        "q35Fixed": 2
+      },
+      "task32": {
+        "bytes": 473764,
+        "cos": 0.9999859912560415,
+        "maxLogitBound": 0.17955876448887206,
+        "q33": 325,
+        "q33Changed": 2,
+        "q33Lost": 0,
+        "q33Fixed": 2,
+        "q35": 324,
+        "q35Changed": 1,
+        "q35Lost": 1,
+        "q35Fixed": 0
+      },
+      "task128": {
+        "bytes": 595585,
+        "cos": 0.9999986841715985,
+        "maxLogitBound": 0.22688810915450072,
+        "q33": 323,
+        "q33Changed": 0,
+        "q33Lost": 0,
+        "q33Fixed": 0,
+        "q35": 325,
+        "q35Changed": 0,
+        "q35Lost": 0,
+        "q35Fixed": 0
+      }
+    }
+  },
+  "reverse": {
+    "rows": 442,
+    "rawBytes": 1810432,
+    "rawXZ": 881420,
+    "modelBytes": 90352,
+    "varianceProxy": 0.08263543272406368,
+    "runs": {
+      "float": {
+        "bytes": 832399,
+        "cos": 1.0,
+        "maxLogitBound": 0.0,
+        "q33": 282,
+        "q33Changed": 0,
+        "q33Lost": 0,
+        "q33Fixed": 0,
+        "q35": 287,
+        "q35Changed": 0,
+        "q35Lost": 0,
+        "q35Fixed": 0
+      },
+      "grid": {
+        "bytes": 743761,
+        "cos": 0.9999999908976194,
+        "maxLogitBound": 0.005162081565495934,
+        "q33": 282,
+        "q33Changed": 0,
+        "q33Lost": 0,
+        "q33Fixed": 0,
+        "q35": 287,
+        "q35Changed": 0,
+        "q35Lost": 0,
+        "q35Fixed": 0
+      },
+      "task1": {
+        "bytes": 223223,
+        "cos": 0.9865000756477994,
+        "maxLogitBound": 0.17290776161401325,
+        "q33": 289,
+        "q33Changed": 13,
+        "q33Lost": 0,
+        "q33Fixed": 7,
+        "q35": 291,
+        "q35Changed": 15,
+        "q35Lost": 2,
+        "q35Fixed": 6
+      },
+      "task32": {
+        "bytes": 486472,
+        "cos": 0.9999859729112625,
+        "maxLogitBound": 0.18091503181644136,
+        "q33": 283,
+        "q33Changed": 1,
+        "q33Lost": 0,
+        "q33Fixed": 1,
+        "q35": 287,
+        "q35Changed": 0,
+        "q35Lost": 0,
+        "q35Fixed": 0
+      },
+      "task128": {
+        "bytes": 612089,
+        "cos": 0.9999986838847907,
+        "maxLogitBound": 0.2267466099341975,
+        "q33": 282,
+        "q33Changed": 0,
+        "q33Lost": 0,
+        "q33Fixed": 0,
+        "q35": 287,
+        "q35Changed": 0,
+        "q35Lost": 0,
+        "q35Fixed": 0
+      }
+    }
+  }
+}

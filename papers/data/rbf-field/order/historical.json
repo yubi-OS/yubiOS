@@ -1,0 +1,38 @@
+{
+  "opening": {
+    "n": 720,
+    "negative": 0,
+    "zero": 0,
+    "negativeRate": 0.0,
+    "oddShare": 0.11656986116485075,
+    "meanCos": 0.7650545615370951,
+    "meanCosSquared": 0.59411939698469,
+    "negativeMeanBlocks": 0,
+    "majorityOddBlocks": 0,
+    "minAbsDot": 0.0016347480276035107
+  },
+  "voice": {
+    "n": 720,
+    "negative": 0,
+    "zero": 0,
+    "negativeRate": 0.0,
+    "oddShare": 0.16871748554911623,
+    "meanCos": 0.6788622520512835,
+    "meanCosSquared": 0.47900298562793153,
+    "negativeMeanBlocks": 0,
+    "majorityOddBlocks": 0,
+    "minAbsDot": 2.6665957347837198e-06
+  },
+  "mention": {
+    "n": 720,
+    "negative": 690,
+    "zero": 0,
+    "negativeRate": 0.9583333333333334,
+    "oddShare": 0.7314387913501676,
+    "meanCos": -0.4886705570470561,
+    "meanCosSquared": 0.29869614096461533,
+    "negativeMeanBlocks": 36,
+    "majorityOddBlocks": 36,
+    "minAbsDot": 2.660335999098319e-06
+  }
+}

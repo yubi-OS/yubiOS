@@ -1,0 +1,140 @@
+{
+  "controls": {
+    "active": {
+      "active": 569,
+      "active_correct": 526,
+      "correct": 820,
+      "defer": 23,
+      "exact_joint": 162,
+      "false_exclusion": 8,
+      "initially_possible": 335,
+      "passive": 571,
+      "passive_correct": 294,
+      "reports": 1140,
+      "same_verdict": 289
+    },
+    "average": {
+      "active": 569,
+      "active_correct": 506,
+      "correct": 964,
+      "defer": 11,
+      "exact_joint": 253,
+      "false_exclusion": 5,
+      "initially_possible": 335,
+      "passive": 571,
+      "passive_correct": 458,
+      "reports": 1140,
+      "same_verdict": 324
+    },
+    "passive": {
+      "active": 569,
+      "active_correct": 344,
+      "correct": 858,
+      "defer": 21,
+      "exact_joint": 180,
+      "false_exclusion": 8,
+      "initially_possible": 335,
+      "passive": 571,
+      "passive_correct": 514,
+      "reports": 1140,
+      "same_verdict": 282
+    },
+    "source": {
+      "active": 569,
+      "active_correct": 569,
+      "correct": 1140,
+      "exact_joint": 384,
+      "false_exclusion": 0,
+      "initially_possible": 335,
+      "passive": 571,
+      "passive_correct": 571,
+      "reports": 1140,
+      "same_verdict": 384
+    }
+  },
+  "lock": {
+    "bundles": 384,
+    "input": "eb586c6e331d28edf379bad0964deec56f12869f259f4ced95256182ba3647cf",
+    "strings": 3311,
+    "traces": "8ce73cf2349e3ed91306ed43785f26084eb34b559a5cebd93802cbe49d5527fc"
+  },
+  "transport": {
+    "bodies": 1923,
+    "proof": 1542,
+    "replayed": 384
+  },
+  "vectors": {
+    "journal0": [
+      "3c09fbb6c355682da66c85e31dad19508f2f45a02f31c465fab65de1e117a798",
+      "9c5043e49961e905c343c68a82b5b1387c29158dc8cf5ce5a67262d6862c9c82"
+    ],
+    "journal1152": [
+      "71a1ca93944799a2ed012f4f99ffc944ff63c6612c6d27085366a177dc35bb19",
+      "4ff43db8a314811a39ef560fba957881ca768830d2affeb30c1bb8647e52e8d8"
+    ],
+    "journal1344": [
+      "2df88e733d791d0274e82853b115ab7c26c85c7d9d84f2ca407dcd4110acc44d",
+      "fe8353f66e8f25122035b7f4993a064dde35ed1d725b6a7e7ebad058bd81589c"
+    ],
+    "journal1536": [
+      "1a96e6fad8cd76109622440f06b5e58fd2aad3db859b704636ae6282d2c524a1",
+      "8a7cde2e43c8b698358b259cb6e9153d1513f4269de47f3ac0bb6f5adf1dacc4"
+    ],
+    "journal1728": [
+      "f737a525d2c8ad5d4fbd637a6148ed0e1f4a4c800501ef169acc7b9d45015c68",
+      "44632de2301d87fac25422756f451b6300d5a0b995d685a95972c2a6ed52f16c"
+    ],
+    "journal192": [
+      "67bfe3e092bc7392caf473842f517ea955af3c963272834cae17c537666a67e7",
+      "2db294e9747c62a402525c742ecba0557ce4d158af0fbd81dc923c88a9f5c9b5"
+    ],
+    "journal1920": [
+      "c9c22798d537e2f796814df6ed758b7d0566f8b4b92fff3099b1d843e568895d",
+      "33a86b741ba9f9649a71a6b70c4c75884cd36d85040db3835322b1551b6415c2"
+    ],
+    "journal2112": [
+      "ed0e051b453ba83b8a4aece29c5203b1be104f9a393cd0f3d0f44ea822d8bc5d",
+      "4d5c036283ef74278fed07d25eb499ad8b57703fc271a9907062e5dbc6164193"
+    ],
+    "journal2304": [
+      "dc59c738d365930e651abcef7940feb52d7ae955d64c04f23128465484b1eebf",
+      "4fc8fe8db0d697d36d2499899555289b4483373db6b8db600ac8602cc273b975"
+    ],
+    "journal2496": [
+      "d4c2e9ff7578d90b454a9d4c3d9468f7fbe8bdd93fb7c5778637c81c363f2927",
+      "3f274c7e1a07ce4bfa9fcbd96c35046197d2b82fcce50716fe769825cc39ec7a"
+    ],
+    "journal2688": [
+      "e48c9295c719969fcc04744221d3a25e456bcb321a1c35b64c650b01ec1946d5",
+      "3a9bfc8531986be64362b1f398e58ecaa5495e38477089b7308ea106ce335a82"
+    ],
+    "journal2880": [
+      "c87fc3167fd547686ceacfc5bab2ad7d4635fee212ade470b6ba066132238351",
+      "03ab1dacf9ba1c14c7501bbccfe80b93e1814c9917a112a50ddedb16ccb81d5f"
+    ],
+    "journal3072": [
+      "a4a03be18ec829927ea8e906f4eca5f3c30fc91f675f9438c1c0967e51747a9a",
+      "08fc632940896257ba9acf1a9a66bc903135ee21dbb1499b21f5d6b75e9ad76b"
+    ],
+    "journal3264": [
+      "13e3cd64210c47935eccdbfa21cbf1b42a30ed5d84d7019e11c4efe4083b059d",
+      "d015a9210b5469971937d45bfbde67bc963ed39e51f274d138551e70c3f9ad68"
+    ],
+    "journal384": [
+      "500936e2984744bdacfe7f90cbcc5948cdcb57c7082d00b467f215a571ce1e3f",
+      "73a302a0f42046e5fb73224a706cdd1b43425aba4c1afd41fd46360af0c0f552"
+    ],
+    "journal576": [
+      "2d5515d0cb2a838e904bf20a32d5ebf697bb56b94f4264441703c617c7a3aa98",
+      "b922bd2b66fad1cf5f378a562b299b1db5c338d40bf37e0b598f2fdea4a7b00a"
+    ],
+    "journal768": [
+      "410133a9123b51b2b3ef9600636b8911f6b861eee5048639d5f2b0bde158ed7a",
+      "c59fd625c7fa428e6a0e6880d5c66ad46fa3718e02ced22f194c9f003da2e1f7"
+    ],
+    "journal960": [
+      "02c23d629901fce228661387485e16aa5be6b74a7d08062676f11bb25e58a2a8",
+      "6249e12c76e3c9af3367d2a5f8d2c173bb257038c4ff2c04525876109d824089"
+    ]
+  }
+}

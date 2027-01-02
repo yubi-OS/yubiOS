@@ -50,7 +50,7 @@
 | Pull-request-triggered workflows | 0 |
 | Workflows without a trigger | 0 |
 | `workflow_call`-callable workflows | 1 (`ci_test_sealed-uki-vm.yml`) |
-| Total declared jobs across all workflows | 113 |
+| Total declared jobs across all workflows | 117 |
 | ci.yml `group` choice options | 15 (`none` + 8 canonical stage groups + 5 subset/alias groups + `all`) |
 | Canonical execution stages | 7 (`docker` → `fetches` → `tests` + `forks` → `builds` → `vms` → `misc` → `flash`) |
 | Workflows in the ci.yml group taxonomy | 44 |
@@ -477,20 +477,70 @@ before the next scheduled run.
 ### Research CI (`research` group)
 
 **For one complete pass, dispatch either `lean-check.yml` or `lean-run.yml`
-directly.** Each entry point declares the same seven jobs. Selecting `research`,
+directly.** Each entry point declares the same nine jobs. Selecting `research`,
 `misc` or `all` in `ci.yml` dispatches both entry points and runs the suite
-twice.
+twice for a total of 54 jobs.
 
 | Job | Coverage | Jobs after matrix expansion |
 |---|---|---:|
 | `check` | Lean 4.35.0 proofs, including `check_occupancy.sh`, kernel replay and axiom checks | 1 |
-| `verify-measurements` | Measurement checks, occupancy replays, multimodal study, ontology views, nulls and atlas | 1 |
+| `verify-measurements` | Measurement checks, phonon follow-ups 1–5 and 5b, occupancy replays, multimodal study, ontology views, nulls and atlas | 1 |
 | `verify-tools` | Tool self-tests | 1 |
 | `run-real-corpus` | Real corpus and committed fixtures | 1 |
-| `run-real-statements` | Statements from the documentation | 1 |
-| `research-measurements` | Spectral defocus, Gap D amplitude, budget, real-corpus and 15-seed runs, and loxodromic navigation | 6 |
+| `run-real-statements` | Documentation sentences and all pinned Lean theorem statements, with structural controls | 1 |
+| `research-measurements` | Spectral defocus, Gap D amplitude, budget, selection-adjusted real-corpus and 15-seed runs, and loxodromic navigation | 6 |
 | `rbf-field` | Reciprocal and curve replay on the [passing research snapshot](https://github.com/yubi-OS/yubiOS/actions/runs/50998965616) recorded in `PINNED.md` | 14 |
-| **One Lean dispatch** | **7 declared jobs** | **25** |
+| `rbf-research` | Question index, reader tests, formation, transport, reconstruction including T5, symmetry and decision audits at the dispatched revision | 1 |
+| `ssm-replay` | Q47–Q65e public tests, evidence and validation panels at the dispatched revision | 1 |
+| **One Lean dispatch** | **9 declared jobs** | **27** |
+
+The [research checks](../.github/lean/rbf-research.sh) run alongside the
+frozen replay. [The asset loader](../tools/rbf-field/replay_assets.py)
+restores missing inputs from its pinned source commit and verifies them
+against [ASSETS.sha256](../papers/data/rbf-field/ASSETS.sha256). The job
+checks eight study manifests, runs the reader and model tests, recomputes
+the penalty comparison and checks the decision ledgers. The historical
+[integration report](https://github.com/yubi-OS/yubiOS/blob/524030905366022a312ae6bf6a5566d8b233dcb6/papers/data/rbf-field/integration/REPORT.md)
+and its [standalone workflow](https://github.com/yubi-OS/yubiOS/blob/524030905366022a312ae6bf6a5566d8b233dcb6/.github/workflows/rbf-field-replay.yml)
+remain available at the last research revision before the merge.
+
+The [SSM checks](../.github/lean/rbf-later.sh) run the public test modules
+and reject skips and missing coverage. They check the Q47–48 audits and Q49–58
+counts and decisions. They also rebuild Q54–56 scores from public rows,
+the Q56v scorecard, Q56v–57 ledgers, Q58 challenge and Q58v design and
+controls. Q56v uses the published rankings because its original seal
+records an earlier revision of `ssm.py`.
+The Q59–65e replays include the Q65c
+confirmation and final panels and Q65d confirmation, recovery and validation.
+A green job means the public evidence reproduced the recorded outcomes,
+including negative results. Some checks can verify only aggregates and
+fingerprints because the underlying observations are private.
+
+Q61, Q62, Q64, Q65 and Q65b fit source models during public replay.
+The [profile selector](../tools/rbf-field/refit_profiles.py) reads NumPy's
+active float64 exponential kernel before fitting. AVX-512 uses OpenBLAS
+SkylakeX and the original weight hashes. AVX2 uses OpenBLAS Haswell and
+[seven separately pinned weight hashes](../tools/rbf-field/refit_profiles.json).
+An unsupported kernel, a changed archived record or any unexpected weight
+digest fails the job. The job never retries a mismatch under another profile.
+
+On the same machine with NumPy 2.3.5 and one BLAS thread, the largest absolute
+coefficient difference between these paths was 7.55 × 10⁻¹⁵ for the original
+Q61 detector and 1.46 × 10⁻¹² across all seven fits. CI requires exact hashes
+and identical cuts, predictions, scores and gate decisions. Q61 and Q62
+compare refits separately from their archived audit chains. For readers
+with fixed paths in Q64–Q65b, AVX2 stages four design references in a
+temporary copy. The original checkout and fingerprinted readers stay
+unchanged. To exercise the AVX2 path on an
+AVX-512 runner with the research dependencies installed, run
+`NPY_DISABLE_CPU_FEATURES=AVX512F bash .github/lean/rbf-later.sh`.
+
+The [Gap D decision](../papers/data/gapD/README.md#real-corpus-acceptance-in-ci)
+requires a real gain above +2 and above every one of 20 equally optimized
+controls, with one-sided rank probability at most 0.05. A tie fails.
+The measurement job installs NumPy, SciPy and Matplotlib together on Python
+3.12. The statement classifier checks syntax and structural controls.
+The Lean kernel job checks the proofs.
 
 The measurement matrix runs [measurements.sh](../.github/lean/measurements.sh)
 on the dispatched revision. The RBF matrix runs
@@ -967,7 +1017,7 @@ user-scoped `hardened` builders.
 
 The 2026-12-30 inventory covers 46 `.yml` files, including 45 workflows and
 one funding configuration. External inputs exclude `ci_*` inputs. The
-113 declared jobs are counted before matrix expansion. Blob IDs and file
+117 declared jobs are counted before matrix expansion. Blob IDs and file
 sizes describe this snapshot and can change during a pin refresh.
 
 | File | Workflow name | Kind | Triggers | ext inputs | jobs | blob |
@@ -1014,8 +1064,8 @@ sizes describe this snapshot and can change during a pin refresh.
 | `.github/workflows/fetch-dhi-manifest.yml` | fetch-dhi-manifest | workflow | workflow_dispatch + schedule | 1 | 2 | `f049c7bf` |
 | `.github/workflows/fetch-fedora-bootc-manifest.yml` | fetch-fedora-bootc-manifest | workflow | workflow_dispatch + schedule | 1 | 2 | `7f5a90f3` |
 | `.github/workflows/fetch-released-tag-ref.yml` | fetch-released-tag-ref | workflow | workflow_dispatch + schedule | 1 | 2 | `d40690f5` |
-| `.github/workflows/lean-check.yml` | lean-check | workflow | workflow_dispatch | 1 | 7 | `1849fe66` |
-| `.github/workflows/lean-run.yml` | lean-run | workflow | workflow_dispatch | 1 | 7 | `654bed31` |
+| `.github/workflows/lean-check.yml` | lean-check | workflow | workflow_dispatch | 1 | 9 | `55e49873` |
+| `.github/workflows/lean-run.yml` | lean-run | workflow | workflow_dispatch | 1 | 9 | `a8201f2d` |
 | `.github/workflows/yubiOS-ci.yml` | yubiOS CI | workflow | workflow_dispatch | 2 | 8 | `9ad97411` |
 | `.github/FUNDING.yml` | (n/a) | non-workflow | non-workflow YAML | 0 | 0 | `89b039d5` |
 
@@ -1191,11 +1241,11 @@ Triggers: workflow_dispatch · schedule. Jobs (2): `fetch-release-refs` (2 steps
 
 #### `.github/workflows/lean-check.yml` — lean-check
 
-Triggers: workflow_dispatch. Jobs (7): `check` (31 steps, 70 min), `verify-measurements` (13 steps, 90 min), `verify-tools` (28 steps, 45 min), `run-real-corpus` (20 steps, 60 min), `run-real-statements` (2 steps, 10 min), `research-measurements` (4 steps, 6 variants, 40–60 min), `rbf-field` (8 steps, 14 variants, 10–30 min). Runner(s): ubuntu-26.04. Blob `1849fe66`, 46,657 B.
+Triggers: workflow_dispatch. Jobs (9): `check` (31 steps, 70 min), `verify-measurements` (13 steps, 90 min), `verify-tools` (29 steps, 45 min), `run-real-corpus` (21 steps, 60 min), `run-real-statements` (3 steps, 10 min), `research-measurements` (4 steps, 6 variants, 40–60 min), `rbf-field` (8 steps, 14 variants, 10–30 min), `rbf-research` (6 steps, 20 min), `ssm-replay` (5 steps, 60 min). Runner(s): ubuntu-26.04. Blob `55e49873`, 49,539 B.
 
 #### `.github/workflows/lean-run.yml` — lean-run
 
-Triggers: workflow_dispatch. Jobs (7): `check` (31 steps, 70 min), `verify-measurements` (13 steps, 90 min), `verify-tools` (28 steps, 45 min), `run-real-corpus` (20 steps, 60 min), `run-real-statements` (2 steps, 10 min), `research-measurements` (4 steps, 6 variants, 40–60 min), `rbf-field` (8 steps, 14 variants, 10–30 min). Runner(s): ubuntu-26.04. Blob `654bed31`, 46,658 B.
+Triggers: workflow_dispatch. Jobs (9): `check` (31 steps, 70 min), `verify-measurements` (13 steps, 90 min), `verify-tools` (29 steps, 45 min), `run-real-corpus` (21 steps, 60 min), `run-real-statements` (3 steps, 10 min), `research-measurements` (4 steps, 6 variants, 40–60 min), `rbf-field` (8 steps, 14 variants, 10–30 min), `rbf-research` (6 steps, 20 min), `ssm-replay` (5 steps, 60 min). Runner(s): ubuntu-26.04. Blob `a8201f2d`, 49,540 B.
 
 #### `.github/workflows/yubiOS-ci.yml` — yubiOS CI
 

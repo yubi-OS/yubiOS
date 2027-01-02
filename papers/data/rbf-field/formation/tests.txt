@@ -1,0 +1,15 @@
+test_controls (__main__.Response.test_controls) ... ok
+test_growth (__main__.Response.test_growth) ... ok
+test_new_inputs (__main__.Response.test_new_inputs) ... ok
+test_rotation (__main__.Response.test_rotation) ... ok
+test_signed_critical_point (__main__.Response.test_signed_critical_point) ... ok
+test_stability_and_missing_class (__main__.Response.test_stability_and_missing_class) ... ok
+test_time_order_and_adjoint (__main__.Response.test_time_order_and_adjoint) ... ok
+test_timing_join_and_uniform (__main__.Response.test_timing_join_and_uniform) ... ok
+test_token_collision (__main__.Response.test_token_collision) ... ok
+test_traces (__main__.Response.test_traces) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.307s
+
+OK

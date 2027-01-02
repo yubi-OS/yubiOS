@@ -429,6 +429,15 @@ def _require_coverage(
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     listed = [t["name"] for t in manifest.get("theorems", [])]
     listed_set = set(listed)
+    # Generated equations lack a source statement. Check their full names
+    # against Lean itself so a nonexistent helper cannot pass as metadata.
+    generated = {t["name"] for t in manifest.get("theorems", [])
+                 if t.get("status") == "lean-generated"}
+    if generated - lean_names:
+        problems.append(
+            f"coverage: generated declarations absent from Lean enumeration: "
+            f"{sorted(generated - lean_names)}"
+        )
     missing = []
     tolerated = 0
     for name in sorted(lean_names - listed_set):

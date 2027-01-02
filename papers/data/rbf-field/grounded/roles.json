@@ -1,0 +1,246 @@
+{
+  "D": [
+    {
+      "query": "Alex sends money to Jordan.",
+      "text": "Jordan is paid by Alex.",
+      "flipped": "Alex is paid by Jordan."
+    },
+    {
+      "query": "Jordan sends money to Alex.",
+      "text": "Alex is paid by Jordan.",
+      "flipped": "Jordan is paid by Alex."
+    },
+    {
+      "query": "Jordan receives instruction from Alex.",
+      "text": "Jordan is taught by Alex.",
+      "flipped": "Alex is taught by Jordan."
+    },
+    {
+      "query": "Alex receives instruction from Jordan.",
+      "text": "Alex is taught by Jordan.",
+      "flipped": "Jordan is taught by Alex."
+    },
+    {
+      "query": "Alex walks behind Jordan.",
+      "text": "Jordan is followed by Alex.",
+      "flipped": "Alex is followed by Jordan."
+    },
+    {
+      "query": "Jordan walks behind Alex.",
+      "text": "Alex is followed by Jordan.",
+      "flipped": "Jordan is followed by Alex."
+    },
+    {
+      "query": "Jordan works for Alex.",
+      "text": "Jordan is employed by Alex.",
+      "flipped": "Alex is employed by Jordan."
+    },
+    {
+      "query": "Alex works for Jordan.",
+      "text": "Alex is employed by Jordan.",
+      "flipped": "Jordan is employed by Alex."
+    },
+    {
+      "query": "Alex gives assistance to Jordan.",
+      "text": "Jordan is helped by Alex.",
+      "flipped": "Alex is helped by Jordan."
+    },
+    {
+      "query": "Jordan gives assistance to Alex.",
+      "text": "Alex is helped by Jordan.",
+      "flipped": "Jordan is helped by Alex."
+    },
+    {
+      "query": "Jordan receives a phone call from Alex.",
+      "text": "Jordan is called by Alex.",
+      "flipped": "Alex is called by Jordan."
+    },
+    {
+      "query": "Alex receives a phone call from Jordan.",
+      "text": "Alex is called by Jordan.",
+      "flipped": "Jordan is called by Alex."
+    },
+    {
+      "query": "Alex goes to see Jordan.",
+      "text": "Jordan is visited by Alex.",
+      "flipped": "Alex is visited by Jordan."
+    },
+    {
+      "query": "Jordan goes to see Alex.",
+      "text": "Alex is visited by Jordan.",
+      "flipped": "Jordan is visited by Alex."
+    },
+    {
+      "query": "Jordan answers questions posed by Alex.",
+      "text": "Jordan is interviewed by Alex.",
+      "flipped": "Alex is interviewed by Jordan."
+    },
+    {
+      "query": "Alex answers questions posed by Jordan.",
+      "text": "Alex is interviewed by Jordan.",
+      "flipped": "Jordan is interviewed by Alex."
+    },
+    {
+      "query": "Alex expresses gratitude to Jordan.",
+      "text": "Jordan is thanked by Alex.",
+      "flipped": "Alex is thanked by Jordan."
+    },
+    {
+      "query": "Jordan expresses gratitude to Alex.",
+      "text": "Alex is thanked by Jordan.",
+      "flipped": "Jordan is thanked by Alex."
+    },
+    {
+      "query": "Jordan receives guidance from Alex.",
+      "text": "Jordan is advised by Alex.",
+      "flipped": "Alex is advised by Jordan."
+    },
+    {
+      "query": "Alex receives guidance from Jordan.",
+      "text": "Alex is advised by Jordan.",
+      "flipped": "Jordan is advised by Alex."
+    },
+    {
+      "query": "Alex asks Jordan to attend.",
+      "text": "Jordan is invited by Alex.",
+      "flipped": "Alex is invited by Jordan."
+    },
+    {
+      "query": "Jordan asks Alex to attend.",
+      "text": "Alex is invited by Jordan.",
+      "flipped": "Jordan is invited by Alex."
+    },
+    {
+      "query": "Jordan works under the direction of Alex.",
+      "text": "Jordan is supervised by Alex.",
+      "flipped": "Alex is supervised by Jordan."
+    },
+    {
+      "query": "Alex works under the direction of Jordan.",
+      "text": "Alex is supervised by Jordan.",
+      "flipped": "Jordan is supervised by Alex."
+    }
+  ],
+  "E": [
+    {
+      "query": "Alex sends money to Jordan.",
+      "text": "Jordan is paid by Alex.",
+      "flipped": "Alex is paid by Jordan."
+    },
+    {
+      "query": "Jordan sends money to Alex.",
+      "text": "Alex is paid by Jordan.",
+      "flipped": "Jordan is paid by Alex."
+    },
+    {
+      "query": "Jordan receives instruction from Alex.",
+      "text": "Jordan is taught by Alex.",
+      "flipped": "Alex is taught by Jordan."
+    },
+    {
+      "query": "Alex receives instruction from Jordan.",
+      "text": "Alex is taught by Jordan.",
+      "flipped": "Jordan is taught by Alex."
+    },
+    {
+      "query": "Alex walks behind Jordan.",
+      "text": "Jordan is followed by Alex.",
+      "flipped": "Alex is followed by Jordan."
+    },
+    {
+      "query": "Jordan walks behind Alex.",
+      "text": "Alex is followed by Jordan.",
+      "flipped": "Jordan is followed by Alex."
+    },
+    {
+      "query": "Jordan works for Alex.",
+      "text": "Jordan is employed by Alex.",
+      "flipped": "Alex is employed by Jordan."
+    },
+    {
+      "query": "Alex works for Jordan.",
+      "text": "Alex is employed by Jordan.",
+      "flipped": "Jordan is employed by Alex."
+    },
+    {
+      "query": "Alex gives assistance to Jordan.",
+      "text": "Jordan is helped by Alex.",
+      "flipped": "Alex is helped by Jordan."
+    },
+    {
+      "query": "Jordan gives assistance to Alex.",
+      "text": "Alex is helped by Jordan.",
+      "flipped": "Jordan is helped by Alex."
+    },
+    {
+      "query": "Jordan receives a phone call from Alex.",
+      "text": "Jordan is called by Alex.",
+      "flipped": "Alex is called by Jordan."
+    },
+    {
+      "query": "Alex receives a phone call from Jordan.",
+      "text": "Alex is called by Jordan.",
+      "flipped": "Jordan is called by Alex."
+    },
+    {
+      "query": "Alex goes to see Jordan.",
+      "text": "Jordan is visited by Alex.",
+      "flipped": "Alex is visited by Jordan."
+    },
+    {
+      "query": "Jordan goes to see Alex.",
+      "text": "Alex is visited by Jordan.",
+      "flipped": "Jordan is visited by Alex."
+    },
+    {
+      "query": "Jordan answers questions posed by Alex.",
+      "text": "Jordan is interviewed by Alex.",
+      "flipped": "Alex is interviewed by Jordan."
+    },
+    {
+      "query": "Alex answers questions posed by Jordan.",
+      "text": "Alex is interviewed by Jordan.",
+      "flipped": "Jordan is interviewed by Alex."
+    },
+    {
+      "query": "Alex expresses gratitude to Jordan.",
+      "text": "Jordan is thanked by Alex.",
+      "flipped": "Alex is thanked by Jordan."
+    },
+    {
+      "query": "Jordan expresses gratitude to Alex.",
+      "text": "Alex is thanked by Jordan.",
+      "flipped": "Jordan is thanked by Alex."
+    },
+    {
+      "query": "Jordan receives guidance from Alex.",
+      "text": "Jordan is advised by Alex.",
+      "flipped": "Alex is advised by Jordan."
+    },
+    {
+      "query": "Alex receives guidance from Jordan.",
+      "text": "Alex is advised by Jordan.",
+      "flipped": "Jordan is advised by Alex."
+    },
+    {
+      "query": "Alex asks Jordan to attend.",
+      "text": "Jordan is invited by Alex.",
+      "flipped": "Alex is invited by Jordan."
+    },
+    {
+      "query": "Jordan asks Alex to attend.",
+      "text": "Alex is invited by Jordan.",
+      "flipped": "Jordan is invited by Alex."
+    },
+    {
+      "query": "Jordan works under the direction of Alex.",
+      "text": "Jordan is supervised by Alex.",
+      "flipped": "Alex is supervised by Jordan."
+    },
+    {
+      "query": "Alex works under the direction of Jordan.",
+      "text": "Alex is supervised by Jordan.",
+      "flipped": "Jordan is supervised by Alex."
+    }
+  ]
+}

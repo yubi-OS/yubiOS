@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q39 · Decoder comparison</title>
+<style>
+:root{color-scheme:dark;--ink:#f4f0e8;--muted:#b3c2cd;--accent:#72e3c4;--line:#344354;--back:#101821}
+*{box-sizing:border-box}
+body{background:var(--back);color:var(--ink);font:16px/1.55 system-ui,sans-serif;margin:0 auto;width:min(1080px,92vw);padding:3rem 0}
+header,.group,nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,.row{justify-content:space-between}
+h1,h2,p{margin:.45em 0}h1{font:500 clamp(34px,5vw,58px)/1.08 Georgia,serif;letter-spacing:-.04em}
+h2{font-size:1.4rem;overflow-wrap:anywhere}h3{font-size:1rem;margin:0}
+small,.muted,footer{color:var(--muted);font-size:.89rem}a,.good,.eyebrow{color:var(--accent)}
+.eyebrow{letter-spacing:.15em;font:600 .8rem monospace}nav{margin:2rem 0 1rem;border-top:1px solid var(--line);padding-top:1.4rem}
+button,select,input{font:inherit;background:#192634;color:inherit;border:1px solid #475b6e;border-radius:6px;padding:.55em .8em;min-width:0;max-width:100%}
+button{cursor:pointer}button:hover,button:focus{border-color:var(--accent)}input{flex:1;min-width:150px}
+table{border-collapse:collapse;width:100%;font-size:.94rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{text-align:right;padding:.52rem .85rem;border-bottom:1px solid var(--line)}
+th{font-size:.84rem;color:var(--muted);font-weight:500}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+.panel{overflow-x:auto;margin-top:1.25rem}article{border-bottom:1px solid var(--line);padding:1.1rem 0}
+.badge{display:inline-block;color:var(--accent);font:600 1rem monospace;min-width:1.7rem}
+.source{background:#1b2c36;border-left:3px solid var(--accent);padding:1rem 1.25rem;margin-top:1rem}
+#items p,.source p{overflow-wrap:anywhere;max-width:90ch}.bad{color:#ffbf97}footer{margin-top:2rem}
+#term{flex:1;min-width:160px}.metric{font:14px/1.55 monospace;color:var(--muted)}
+</style>
+<header><div><span class="eyebrow">YUBIOS &nbsp; / &nbsp; Q39 &nbsp; / &nbsp; S14 → S15</span>
+<h1>What survived decoding?</h1></div><select aria-label="Input chart" id="chart"><option value="">Powered input</option><option value="n">Native control</option></select></header>
+<p class="muted">254 held-out definitions · 404 training definitions · BGE-M3 · 1,024 coordinates</p>
+<div class="panel"><table><thead><tr><th>Decoder</th><th>Cosine</th><th>Token F1</th><th>Family hits</th><th>Pattern hits</th><th>Copies</th><th>ms / query</th></tr></thead><tbody id="summary"></tbody></table></div>
+<small>Family and landmark votes use the powered return chart. Copies match a different training definition. Timing shows the median of 32 warm CPU requests.</small>
+<nav><input id="query" type="search" aria-label="Search by term or source text" placeholder="Search terms or definitions">
+<select id="filter" aria-label="Filter terms"><option value="all">All terms</option><option value="audit">Q14 fact audit</option><option value="switch">Different family votes</option><option value="copies">Training copies</option><option value="profile">64 readings · first 32</option></select></nav>
+<div class="group"><button id="prev" aria-label="Previous term">←</button><select id="term" aria-label="Definition"></select><button id="next" aria-label="Next term">→</button><span id="count" class="muted"></span></div>
+<main id="items" aria-live="polite"></main>
+<footer>Generated descriptions are research outputs and can be false. Compare each with the original. The fact review uses the fixed powered-input Q14 sample. <a href="https://schema.org/">Schema.org 30.1</a> definitions and adaptations under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. <a href="https://github.com/yubi-OS/yubiOS/pull/342">PR #342</a></footer>
+<script>
+const db=/*Q39_DATA*/;
+const el=id=>document.getElementById(id), names=['Causal prefix','Persistent keys and values','Six conditioning views','Masked blocks','Verified blocks'];
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+let arms=[],choices=[];
+function refresh(){
+  const chart=el('chart').value, filter=el('filter').value, q=el('query').value.toLowerCase().trim();
+  arms=Array.from('ABCDE',a=>a+chart);
+  el('summary').innerHTML=arms.map((a,j)=>{
+    const r=db.report[a],t=chart?'—':db.timing[a].median_ms.toFixed(1);
+    return '<tr>'+['<span class="badge">'+a[0]+'</span>'+names[j],r.cosine.toFixed(4),r.token_f1.toFixed(4),r.powered.families,r.powered.patterns,r.copies,t].map(x=>'<td>'+x+'</td>').join('')+'</tr>'
+  }).join('');
+  const old=el('term').value;
+  choices=db.source.map((r,i)=>i).filter(i=>{
+    const r=db.source[i],s=arms.map(a=>db.scores[a][i]);
+    return (r.term+' '+r.text).toLowerCase().includes(q)&&({all:true,audit:!!db.facts[r.term],profile:i<32,copies:s.some(x=>+x.copy),switch:new Set(s.map(x=>x.vote)).size>1})[filter]
+  });
+  el('term').replaceChildren(...choices.map(i=>new Option(db.source[i].term,i)));
+  if(old!=='' && choices.includes(+old))el('term').value=old;
+  show()
+}
+function show(){
+  const i=+el('term').value,p=el('filter').value==='profile',r=db.source[i];
+  el('count').textContent=(el('term').selectedIndex+1)+' / '+choices.length;
+  if(!choices.length){el('items').textContent='No matching terms. Try a different search or filter.';return}
+  const f=db.facts[r.term];
+  el('items').innerHTML='<section class="source"><small>Source · '+esc(r.family)+'</small><h2>'+esc(r.term)+'</h2><p>'+esc(r.text)+'</p>'+(f?'<small>Required fact · '+esc(f.required)+'</small>':'')+'</section>'+arms.map((a,j)=>{
+    const s=db.scores[a][i],t=db.outputs[a][p?'profile':'direct'].field[i];
+    const metric=p?'64 landmark readings':Number(s.cosine).toFixed(4)+' cosine &nbsp; '+Number(s.token_f1).toFixed(3)+' F1';
+    const note=p?'': ('<span class="'+(s.vote===r.family?'good':'bad')+'">'+esc(s.vote==='-'?'Abstained':s.vote)+'</span>'+ (+s.pattern?' · Landmark match':'')+(+s.copy?' · Training copy':'')+(f&&a.length===1?' · Required fact '+esc(f.grades[a]):''));
+    return '<article><div class="row"><h3><span class="badge">'+a[0]+'</span>'+names[j]+'</h3><span class="metric">'+metric+'</span></div><p>'+esc(t)+'</p><small>'+note+'</small></article>'
+  }).join('')
+}
+for(const id of ['query','filter','chart'])el(id).oninput=refresh;
+el('term').onchange=show;
+for(const [id,step] of [['prev',-1],['next',1]])el(id).onclick=()=>{if(choices.length){el('term').selectedIndex=(el('term').selectedIndex+step+choices.length)%choices.length;show()}};
+refresh()
+</script></html>

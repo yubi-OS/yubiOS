@@ -1,0 +1,708 @@
+{
+  "rows": 480,
+  "present": 384,
+  "eligible": 288,
+  "readers": {
+    "nearest": {
+      "exact": 274,
+      "flip": 110,
+      "wrongEvent": 0,
+      "distortion": 0.2864583333,
+      "directed": {
+        "cells": 95,
+        "rate": 6.423013937,
+        "semantic": 5.8400878955,
+        "voiceLeak": 0.3954260415,
+        "event": 0.0,
+        "direction": 0.7448746052,
+        "voice": 0.6045739585,
+        "joint": 1.3494485637,
+        "objective": -5.257161854
+      },
+      "eventOnly": {
+        "cells": 48,
+        "rate": 5.5849625007,
+        "semantic": 5.5849625007,
+        "voiceLeak": 0.0,
+        "event": 0.0,
+        "direction": 1.0,
+        "voice": 1.0,
+        "joint": 2.0,
+        "objective": -5.5849625007
+      },
+      "missingOffers": 96
+    },
+    "mean": {
+      "exact": 289,
+      "flip": 95,
+      "wrongEvent": 0,
+      "distortion": 0.2473958333,
+      "directed": {
+        "cells": 91,
+        "rate": 6.3228139593,
+        "semantic": 5.9578468695,
+        "voiceLeak": 0.1514254231,
+        "event": 0.0,
+        "direction": 0.6271156312,
+        "voice": 0.8485745769,
+        "joint": 1.4756902081,
+        "objective": -5.5928797798
+      },
+      "eventOnly": {
+        "cells": 48,
+        "rate": 5.5849625007,
+        "semantic": 5.5849625007,
+        "voiceLeak": 0.0,
+        "event": 0.0,
+        "direction": 1.0,
+        "voice": 1.0,
+        "joint": 2.0,
+        "objective": -5.5849625007
+      },
+      "missingOffers": 96
+    },
+    "native": {
+      "exact": 291,
+      "flip": 93,
+      "wrongEvent": 0,
+      "distortion": 0.2421875,
+      "directed": {
+        "cells": 93,
+        "rate": 6.3305891234,
+        "semantic": 5.9618939738,
+        "voiceLeak": 0.1551534829,
+        "event": 0.0,
+        "direction": 0.6230685269,
+        "voice": 0.8448465171,
+        "joint": 1.467915044,
+        "objective": -5.5931988243
+      },
+      "eventOnly": {
+        "cells": 48,
+        "rate": 5.5849625007,
+        "semantic": 5.5849625007,
+        "voiceLeak": 0.0,
+        "event": 0.0,
+        "direction": 1.0,
+        "voice": 1.0,
+        "joint": 2.0,
+        "objective": -5.5849625007
+      },
+      "missingOffers": 96
+    },
+    "phase": {
+      "exact": 331,
+      "flip": 53,
+      "wrongEvent": 0,
+      "distortion": 0.1380208333,
+      "directed": {
+        "cells": 96,
+        "rate": 6.4817877437,
+        "semantic": 6.1781458494,
+        "voiceLeak": 0.110933561,
+        "event": 0.0,
+        "direction": 0.4068166513,
+        "voice": 0.889066439,
+        "joint": 1.2958830903,
+        "objective": -5.874503955
+      },
+      "eventOnly": {
+        "cells": 48,
+        "rate": 5.5849625007,
+        "semantic": 5.5849625007,
+        "voiceLeak": 0.0,
+        "event": 0.0,
+        "direction": 1.0,
+        "voice": 1.0,
+        "joint": 2.0,
+        "objective": -5.5849625007
+      },
+      "missingOffers": 96
+    }
+  },
+  "schedules": {
+    "simple-0": {
+      "checks": 0,
+      "verified": 0,
+      "packetBytes": 0,
+      "transcriptGain": 0.0,
+      "abstained": 480,
+      "receivers": {
+        "nearest": {
+          "preserved": 0,
+          "reversed": 0,
+          "bits": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "loss": 0.0
+        },
+        "mean": {
+          "preserved": 0,
+          "reversed": 0,
+          "bits": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "loss": 0.0
+        },
+        "native": {
+          "preserved": 0,
+          "reversed": 0,
+          "bits": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "loss": 0.0
+        },
+        "phase": {
+          "preserved": 0,
+          "reversed": 0,
+          "bits": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "loss": 0.0
+        }
+      }
+    },
+    "simple-240": {
+      "checks": 240,
+      "verified": 133,
+      "packetBytes": 353579,
+      "transcriptGain": 0.5366338589,
+      "abstained": 347,
+      "receivers": {
+        "nearest": {
+          "preserved": 83,
+          "reversed": 50,
+          "bits": [
+            2.1366982043,
+            2.1366982043,
+            2.0761346703
+          ],
+          "loss": 0.060563534
+        },
+        "mean": {
+          "preserved": 127,
+          "reversed": 6,
+          "bits": [
+            2.1366982043,
+            2.1366982043,
+            2.1083986024
+          ],
+          "loss": 0.0282996019
+        },
+        "native": {
+          "preserved": 123,
+          "reversed": 10,
+          "bits": [
+            2.1366982043,
+            2.1366982043,
+            2.1016379514
+          ],
+          "loss": 0.035060253
+        },
+        "phase": {
+          "preserved": 125,
+          "reversed": 8,
+          "bits": [
+            2.1366982043,
+            2.1366982043,
+            2.1016379514
+          ],
+          "loss": 0.035060253
+        }
+      }
+    },
+    "simple-480": {
+      "checks": 480,
+      "verified": 221,
+      "packetBytes": 587456,
+      "transcriptGain": 0.5802743244,
+      "abstained": 259,
+      "receivers": {
+        "nearest": {
+          "preserved": 101,
+          "reversed": 120,
+          "bits": [
+            3.5541933113,
+            3.5541933113,
+            3.3619437423
+          ],
+          "loss": 0.1922495689
+        },
+        "mean": {
+          "preserved": 191,
+          "reversed": 30,
+          "bits": [
+            3.5541933113,
+            3.5541933113,
+            3.3917156049
+          ],
+          "loss": 0.1624777063
+        },
+        "native": {
+          "preserved": 175,
+          "reversed": 46,
+          "bits": [
+            3.5541933113,
+            3.5541933113,
+            3.3364609177
+          ],
+          "loss": 0.2177323935
+        },
+        "phase": {
+          "preserved": 190,
+          "reversed": 31,
+          "bits": [
+            3.5541933113,
+            3.5541933113,
+            3.387084733
+          ],
+          "loss": 0.1671085783
+        }
+      }
+    },
+    "simple-960": {
+      "checks": 643,
+      "verified": 288,
+      "packetBytes": 765504,
+      "transcriptGain": 0.6988372318,
+      "abstained": 192,
+      "receivers": {
+        "nearest": {
+          "preserved": 108,
+          "reversed": 180,
+          "bits": [
+            4.6729055953,
+            4.6729055953,
+            4.3562389287
+          ],
+          "loss": 0.3166666667
+        },
+        "mean": {
+          "preserved": 220,
+          "reversed": 68,
+          "bits": [
+            4.6729055953,
+            4.6729055953,
+            4.389572262
+          ],
+          "loss": 0.2833333333
+        },
+        "native": {
+          "preserved": 188,
+          "reversed": 100,
+          "bits": [
+            4.6729055953,
+            4.6729055953,
+            4.289572262
+          ],
+          "loss": 0.3833333333
+        },
+        "phase": {
+          "preserved": 212,
+          "reversed": 76,
+          "bits": [
+            4.6729055953,
+            4.6729055953,
+            4.3562389287
+          ],
+          "loss": 0.3166666667
+        }
+      }
+    },
+    "learned-0": {
+      "checks": 0,
+      "verified": 0,
+      "packetBytes": 0,
+      "transcriptGain": 0.0,
+      "abstained": 480,
+      "receivers": {
+        "nearest": {
+          "preserved": 0,
+          "reversed": 0,
+          "bits": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "loss": 0.0
+        },
+        "mean": {
+          "preserved": 0,
+          "reversed": 0,
+          "bits": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "loss": 0.0
+        },
+        "native": {
+          "preserved": 0,
+          "reversed": 0,
+          "bits": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "loss": 0.0
+        },
+        "phase": {
+          "preserved": 0,
+          "reversed": 0,
+          "bits": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "loss": 0.0
+        }
+      }
+    },
+    "learned-240": {
+      "checks": 240,
+      "verified": 137,
+      "packetBytes": 364225,
+      "transcriptGain": 0.5046745011,
+      "abstained": 343,
+      "receivers": {
+        "nearest": {
+          "preserved": 70,
+          "reversed": 67,
+          "bits": [
+            2.1372951743,
+            2.1372951743,
+            2.039493509
+          ],
+          "loss": 0.0978016653
+        },
+        "mean": {
+          "preserved": 117,
+          "reversed": 20,
+          "bits": [
+            2.1372951743,
+            2.1372951743,
+            2.0411870694
+          ],
+          "loss": 0.0961081049
+        },
+        "native": {
+          "preserved": 107,
+          "reversed": 30,
+          "bits": [
+            2.1372951743,
+            2.1372951743,
+            2.0118661654
+          ],
+          "loss": 0.1254290089
+        },
+        "phase": {
+          "preserved": 114,
+          "reversed": 23,
+          "bits": [
+            2.1372951743,
+            2.1372951743,
+            2.026698281
+          ],
+          "loss": 0.1105968933
+        }
+      }
+    },
+    "learned-480": {
+      "checks": 480,
+      "verified": 252,
+      "packetBytes": 669827,
+      "transcriptGain": 0.6753008387,
+      "abstained": 228,
+      "receivers": {
+        "nearest": {
+          "preserved": 100,
+          "reversed": 152,
+          "bits": [
+            4.0352465368,
+            4.0352465368,
+            3.7675550326
+          ],
+          "loss": 0.2676915042
+        },
+        "mean": {
+          "preserved": 200,
+          "reversed": 52,
+          "bits": [
+            4.0352465368,
+            4.0352465368,
+            3.802635742
+          ],
+          "loss": 0.2326107948
+        },
+        "native": {
+          "preserved": 172,
+          "reversed": 80,
+          "bits": [
+            4.0352465368,
+            4.0352465368,
+            3.7174344984
+          ],
+          "loss": 0.3178120384
+        },
+        "phase": {
+          "preserved": 192,
+          "reversed": 60,
+          "bits": [
+            4.0352465368,
+            4.0352465368,
+            3.7687843877
+          ],
+          "loss": 0.2664621491
+        }
+      }
+    },
+    "learned-960": {
+      "checks": 643,
+      "verified": 279,
+      "packetBytes": 741597,
+      "transcriptGain": 0.6902086705,
+      "abstained": 201,
+      "receivers": {
+        "nearest": {
+          "preserved": 107,
+          "reversed": 172,
+          "bits": [
+            4.5071793666,
+            4.5071793666,
+            4.2094932068
+          ],
+          "loss": 0.2976861598
+        },
+        "mean": {
+          "preserved": 219,
+          "reversed": 60,
+          "bits": [
+            4.5071793666,
+            4.5071793666,
+            4.2428265401
+          ],
+          "loss": 0.2643528265
+        },
+        "native": {
+          "preserved": 187,
+          "reversed": 92,
+          "bits": [
+            4.5071793666,
+            4.5071793666,
+            4.1428265401
+          ],
+          "loss": 0.3643528265
+        },
+        "phase": {
+          "preserved": 210,
+          "reversed": 69,
+          "bits": [
+            4.5071793666,
+            4.5071793666,
+            4.2071944504
+          ],
+          "loss": 0.2999849162
+        }
+      }
+    }
+  },
+  "bottleneck": {
+    "0.5": {
+      "winner": "constant",
+      "values": {
+        "constant": 0.0,
+        "event": 2.7924812504,
+        "nearest": 3.5029699892,
+        "mean": 3.3438905245,
+        "native": 3.3496421365,
+        "phase": 3.392714819
+      }
+    },
+    "1.25": {
+      "winner": "event",
+      "values": {
+        "constant": 0.0,
+        "event": -1.3962406252,
+        "nearest": -0.8770959324,
+        "mean": -1.1244946277,
+        "native": -1.1217783439,
+        "phase": -1.240894568
+      }
+    },
+    "1.5": {
+      "winner": "event",
+      "values": {
+        "constant": 0.0,
+        "event": -2.7924812504,
+        "nearest": -2.3371179063,
+        "mean": -2.613956345,
+        "native": -2.6122518374,
+        "phase": -2.7854310303
+      }
+    },
+    "2": {
+      "winner": "phase",
+      "values": {
+        "constant": 0.0,
+        "event": -5.5849625007,
+        "nearest": -5.257161854,
+        "mean": -5.5928797798,
+        "native": -5.5931988243,
+        "phase": -5.874503955
+      }
+    },
+    "4": {
+      "winner": "phase",
+      "values": {
+        "constant": 0.0,
+        "event": -16.7548875022,
+        "nearest": -16.937337645,
+        "mean": -17.5085735188,
+        "native": -17.516986772,
+        "phase": -18.2307956538
+      }
+    }
+  },
+  "balanced": {
+    "nearest": {
+      "exact": 27,
+      "flip": 45,
+      "wrongEvent": 0,
+      "distortion": 0.625,
+      "bits": [
+        6.1699250014,
+        5.6421472237
+      ],
+      "loss": 0.5277777778,
+      "collapsed": 19
+    },
+    "mean": {
+      "exact": 55,
+      "flip": 17,
+      "wrongEvent": 0,
+      "distortion": 0.2361111111,
+      "bits": [
+        6.1699250014,
+        5.6977027792
+      ],
+      "loss": 0.4722222222,
+      "collapsed": 17
+    },
+    "native": {
+      "exact": 47,
+      "flip": 25,
+      "wrongEvent": 0,
+      "distortion": 0.3472222222,
+      "bits": [
+        6.1699250014,
+        5.5310361126
+      ],
+      "loss": 0.6388888889,
+      "collapsed": 23
+    },
+    "phase": {
+      "exact": 53,
+      "flip": 19,
+      "wrongEvent": 0,
+      "distortion": 0.2638888889,
+      "bits": [
+        6.1699250014,
+        5.6421472237
+      ],
+      "loss": 0.5277777778,
+      "collapsed": 19
+    }
+  },
+  "visible": {
+    "nearest": {
+      "exact": 36,
+      "flip": 60,
+      "wrongEvent": 0,
+      "distortion": 0.625,
+      "bits": [
+        6.5849625007,
+        6.0432958341
+      ],
+      "loss": 0.5416666667,
+      "collapsed": 26
+    },
+    "mean": {
+      "exact": 75,
+      "flip": 21,
+      "wrongEvent": 0,
+      "distortion": 0.21875,
+      "bits": [
+        6.5849625007,
+        6.1474625007
+      ],
+      "loss": 0.4375,
+      "collapsed": 21
+    },
+    "native": {
+      "exact": 62,
+      "flip": 34,
+      "wrongEvent": 0,
+      "distortion": 0.3541666667,
+      "bits": [
+        6.5849625007,
+        5.9182958341
+      ],
+      "loss": 0.6666666667,
+      "collapsed": 32
+    },
+    "phase": {
+      "exact": 72,
+      "flip": 24,
+      "wrongEvent": 0,
+      "distortion": 0.25,
+      "bits": [
+        6.5849625007,
+        6.0849625007
+      ],
+      "loss": 0.5,
+      "collapsed": 24
+    }
+  },
+  "rateDistortion": {
+    "0": {
+      "bits": 0.0,
+      "distortion": 1.96875
+    },
+    "1": {
+      "bits": 0.0411063109,
+      "distortion": 1.9
+    },
+    "2": {
+      "bits": 0.3836514339,
+      "distortion": 1.6842105263
+    },
+    "4": {
+      "bits": 3.8397544657,
+      "distortion": 0.5573770492
+    },
+    "6": {
+      "bits": 6.1749279994,
+      "distortion": 0.0592383639
+    },
+    "8": {
+      "bits": 6.5233668778,
+      "distortion": 0.0067389127
+    },
+    "12": {
+      "bits": 6.5815388515,
+      "distortion": 0.0002552825
+    },
+    "20": {
+      "bits": 6.5849420478,
+      "distortion": 9.538e-07
+    }
+  }
+}

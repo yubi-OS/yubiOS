@@ -1,0 +1,191 @@
+{
+  "original": {
+    "scores": {
+      "greedy": {
+        "paired": {
+          "answers": 603,
+          "marginalBrier": 0.1484459,
+          "trueClassBrier": 0.1418811,
+          "correct": 307
+        },
+        "profile": {
+          "answers": 603,
+          "marginalBrier": 0.145994,
+          "trueClassBrier": 0.1447185,
+          "correct": 307
+        },
+        "mean": {
+          "answers": 603,
+          "marginalBrier": 0.1465507,
+          "trueClassBrier": 0.1408534,
+          "correct": 307
+        },
+        "sphere": {
+          "answers": 603,
+          "marginalBrier": 0.1464944,
+          "trueClassBrier": 0.1408853,
+          "correct": 307
+        }
+      },
+      "sphere": {
+        "paired": {
+          "answers": 2155,
+          "marginalBrier": 0.1618214,
+          "trueClassBrier": 0.1751337,
+          "correct": 306
+        },
+        "profile": {
+          "answers": 2155,
+          "marginalBrier": 0.1658074,
+          "trueClassBrier": 0.1858125,
+          "correct": 306
+        },
+        "mean": {
+          "answers": 2155,
+          "marginalBrier": 0.1595088,
+          "trueClassBrier": 0.1745861,
+          "correct": 307
+        },
+        "sphere": {
+          "answers": 2155,
+          "marginalBrier": 0.1598655,
+          "trueClassBrier": 0.175751,
+          "correct": 307
+        }
+      }
+    },
+    "changes": {
+      "gained": [
+        14,
+        44,
+        153,
+        187,
+        193,
+        236,
+        268,
+        294,
+        412,
+        413,
+        415
+      ],
+      "lost": [
+        0,
+        10,
+        46,
+        61,
+        86,
+        129,
+        241,
+        305,
+        321,
+        327,
+        414
+      ],
+      "initialZeroRecoveries": [
+        236
+      ],
+      "initialZeroHarms": [
+        10,
+        305
+      ]
+    }
+  },
+  "reverse": {
+    "scores": {
+      "greedy": {
+        "paired": {
+          "answers": 660,
+          "marginalBrier": 0.1448191,
+          "trueClassBrier": 0.1418855,
+          "correct": 265
+        },
+        "profile": {
+          "answers": 660,
+          "marginalBrier": 0.1465981,
+          "trueClassBrier": 0.1388732,
+          "correct": 265
+        },
+        "mean": {
+          "answers": 660,
+          "marginalBrier": 0.1442575,
+          "trueClassBrier": 0.1379745,
+          "correct": 265
+        },
+        "sphere": {
+          "answers": 660,
+          "marginalBrier": 0.1443121,
+          "trueClassBrier": 0.138194,
+          "correct": 265
+        }
+      },
+      "sphere": {
+        "paired": {
+          "answers": 2419,
+          "marginalBrier": 0.1596694,
+          "trueClassBrier": 0.1629984,
+          "correct": 269
+        },
+        "profile": {
+          "answers": 2419,
+          "marginalBrier": 0.1642652,
+          "trueClassBrier": 0.1733949,
+          "correct": 272
+        },
+        "mean": {
+          "answers": 2419,
+          "marginalBrier": 0.158449,
+          "trueClassBrier": 0.1626334,
+          "correct": 271
+        },
+        "sphere": {
+          "answers": 2419,
+          "marginalBrier": 0.1586565,
+          "trueClassBrier": 0.16325,
+          "correct": 271
+        }
+      }
+    },
+    "changes": {
+      "gained": [
+        4,
+        10,
+        33,
+        43,
+        60,
+        65,
+        78,
+        128,
+        139,
+        153,
+        167,
+        178,
+        183,
+        185,
+        195,
+        285,
+        336,
+        342,
+        379,
+        420
+      ],
+      "lost": [
+        38,
+        45,
+        115,
+        143,
+        146,
+        286,
+        354,
+        391,
+        406,
+        407,
+        434
+      ],
+      "initialZeroRecoveries": [
+        4,
+        65
+      ],
+      "initialZeroHarms": []
+    }
+  }
+}

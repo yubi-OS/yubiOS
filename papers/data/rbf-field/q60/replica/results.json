@@ -1,0 +1,2470 @@
+{
+  "arms": {
+    "cosine": {
+      "direction": {
+        "both_polarities": 67,
+        "both_roles": 35,
+        "cells": [
+          47,
+          31,
+          31,
+          45
+        ],
+        "hits": 154,
+        "perfect_events": 0,
+        "polarity": [
+          82,
+          72
+        ],
+        "strata": [
+          76,
+          78
+        ]
+      },
+      "errors": {
+        "direction": 92,
+        "direction+verb": 10,
+        "verb": 11
+      },
+      "fact": {
+        "both_polarities": 59,
+        "both_roles": 32,
+        "cells": [
+          43,
+          25,
+          30,
+          45
+        ],
+        "hits": 143,
+        "perfect_events": 0,
+        "polarity": [
+          73,
+          70
+        ],
+        "strata": [
+          69,
+          74
+        ]
+      },
+      "missed_available": 97,
+      "pair_actor_changes": 20,
+      "payload": {
+        "both_polarities": 128,
+        "both_roles": 128,
+        "cells": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "hits": 256,
+        "perfect_events": 16,
+        "polarity": [
+          128,
+          128
+        ],
+        "strata": [
+          128,
+          128
+        ]
+      },
+      "polarity": {
+        "both_polarities": 128,
+        "both_roles": 128,
+        "cells": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "hits": 256,
+        "perfect_events": 16,
+        "polarity": [
+          128,
+          128
+        ],
+        "strata": [
+          128,
+          128
+        ]
+      },
+      "predicate_errors": {
+        "give>send": 15,
+        "send>mail": 6
+      },
+      "return_harms": 0,
+      "return_repairs": 0,
+      "returned_correct": 143,
+      "stable_errors": 113,
+      "stable_frame": 256,
+      "verb": {
+        "both_polarities": 112,
+        "both_roles": 113,
+        "cells": [
+          57,
+          52,
+          62,
+          64
+        ],
+        "hits": 235,
+        "perfect_events": 11,
+        "polarity": [
+          115,
+          120
+        ],
+        "strata": [
+          115,
+          120
+        ]
+      }
+    },
+    "fields": {
+      "direction": {
+        "both_polarities": 82,
+        "both_roles": 48,
+        "cells": [
+          51,
+          42,
+          29,
+          51
+        ],
+        "hits": 173,
+        "perfect_events": 0,
+        "polarity": [
+          85,
+          88
+        ],
+        "strata": [
+          88,
+          85
+        ]
+      },
+      "errors": {
+        "direction": 73,
+        "direction+verb": 10,
+        "verb": 13
+      },
+      "fact": {
+        "both_polarities": 72,
+        "both_roles": 45,
+        "cells": [
+          47,
+          37,
+          27,
+          49
+        ],
+        "hits": 160,
+        "perfect_events": 0,
+        "polarity": [
+          81,
+          79
+        ],
+        "strata": [
+          81,
+          79
+        ]
+      },
+      "missed_available": 80,
+      "pair_actor_changes": 9,
+      "payload": {
+        "both_polarities": 128,
+        "both_roles": 128,
+        "cells": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "hits": 256,
+        "perfect_events": 16,
+        "polarity": [
+          128,
+          128
+        ],
+        "strata": [
+          128,
+          128
+        ]
+      },
+      "polarity": {
+        "both_polarities": 128,
+        "both_roles": 128,
+        "cells": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "hits": 256,
+        "perfect_events": 16,
+        "polarity": [
+          128,
+          128
+        ],
+        "strata": [
+          128,
+          128
+        ]
+      },
+      "predicate_errors": {
+        "give>send": 23
+      },
+      "return_harms": 0,
+      "return_repairs": 0,
+      "returned_correct": 160,
+      "stable_errors": 96,
+      "stable_frame": 256,
+      "verb": {
+        "both_polarities": 111,
+        "both_roles": 113,
+        "cells": [
+          59,
+          54,
+          60,
+          60
+        ],
+        "hits": 233,
+        "perfect_events": 13,
+        "polarity": [
+          121,
+          112
+        ],
+        "strata": [
+          117,
+          116
+        ]
+      }
+    },
+    "grid": {
+      "direction": {
+        "both_polarities": 58,
+        "both_roles": 43,
+        "cells": [
+          56,
+          20,
+          41,
+          34
+        ],
+        "hits": 151,
+        "perfect_events": 0,
+        "polarity": [
+          81,
+          70
+        ],
+        "strata": [
+          76,
+          75
+        ]
+      },
+      "errors": {
+        "direction": 95,
+        "direction+verb": 10,
+        "polarity": 1,
+        "verb": 12
+      },
+      "fact": {
+        "both_polarities": 53,
+        "both_roles": 39,
+        "cells": [
+          50,
+          14,
+          40,
+          34
+        ],
+        "hits": 138,
+        "perfect_events": 0,
+        "polarity": [
+          73,
+          65
+        ],
+        "strata": [
+          68,
+          70
+        ]
+      },
+      "missed_available": 102,
+      "pair_actor_changes": 35,
+      "payload": {
+        "both_polarities": 128,
+        "both_roles": 128,
+        "cells": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "hits": 256,
+        "perfect_events": 16,
+        "polarity": [
+          128,
+          128
+        ],
+        "strata": [
+          128,
+          128
+        ]
+      },
+      "polarity": {
+        "both_polarities": 127,
+        "both_roles": 127,
+        "cells": [
+          64,
+          64,
+          63,
+          64
+        ],
+        "hits": 255,
+        "perfect_events": 15,
+        "polarity": [
+          128,
+          127
+        ],
+        "strata": [
+          127,
+          128
+        ]
+      },
+      "predicate_errors": {
+        "give>send": 11,
+        "send>mail": 11
+      },
+      "return_harms": 0,
+      "return_repairs": 0,
+      "returned_correct": 138,
+      "stable_errors": 118,
+      "stable_frame": 256,
+      "verb": {
+        "both_polarities": 114,
+        "both_roles": 114,
+        "cells": [
+          56,
+          50,
+          64,
+          64
+        ],
+        "hits": 234,
+        "perfect_events": 11,
+        "polarity": [
+          115,
+          119
+        ],
+        "strata": [
+          115,
+          119
+        ]
+      }
+    },
+    "gridx": {
+      "direction": {
+        "both_polarities": 59,
+        "both_roles": 46,
+        "cells": [
+          56,
+          19,
+          40,
+          38
+        ],
+        "hits": 153,
+        "perfect_events": 0,
+        "polarity": [
+          80,
+          73
+        ],
+        "strata": [
+          76,
+          77
+        ]
+      },
+      "errors": {
+        "direction": 90,
+        "direction+verb": 13,
+        "polarity": 1,
+        "verb": 11
+      },
+      "fact": {
+        "both_polarities": 54,
+        "both_roles": 43,
+        "cells": [
+          50,
+          14,
+          39,
+          38
+        ],
+        "hits": 141,
+        "perfect_events": 0,
+        "polarity": [
+          73,
+          68
+        ],
+        "strata": [
+          68,
+          73
+        ]
+      },
+      "missed_available": 106,
+      "pair_actor_changes": 35,
+      "payload": {
+        "both_polarities": 128,
+        "both_roles": 128,
+        "cells": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "hits": 256,
+        "perfect_events": 16,
+        "polarity": [
+          128,
+          128
+        ],
+        "strata": [
+          128,
+          128
+        ]
+      },
+      "polarity": {
+        "both_polarities": 127,
+        "both_roles": 127,
+        "cells": [
+          64,
+          64,
+          63,
+          64
+        ],
+        "hits": 255,
+        "perfect_events": 15,
+        "polarity": [
+          128,
+          127
+        ],
+        "strata": [
+          127,
+          128
+        ]
+      },
+      "predicate_errors": {
+        "give>send": 11,
+        "send>mail": 13
+      },
+      "return_harms": 0,
+      "return_repairs": 0,
+      "returned_correct": 141,
+      "stable_errors": 115,
+      "stable_frame": 256,
+      "verb": {
+        "both_polarities": 114,
+        "both_roles": 113,
+        "cells": [
+          56,
+          48,
+          64,
+          64
+        ],
+        "hits": 232,
+        "perfect_events": 11,
+        "polarity": [
+          115,
+          117
+        ],
+        "strata": [
+          115,
+          117
+        ]
+      }
+    },
+    "inverted": {
+      "direction": {
+        "both_polarities": 41,
+        "both_roles": 0,
+        "cells": [
+          18,
+          22,
+          27,
+          21
+        ],
+        "hits": 88,
+        "perfect_events": 0,
+        "polarity": [
+          45,
+          43
+        ],
+        "strata": [
+          43,
+          45
+        ]
+      },
+      "errors": {
+        "direction": 150,
+        "direction+verb": 18,
+        "verb": 8
+      },
+      "fact": {
+        "both_polarities": 35,
+        "both_roles": 0,
+        "cells": [
+          15,
+          19,
+          26,
+          20
+        ],
+        "hits": 80,
+        "perfect_events": 0,
+        "polarity": [
+          41,
+          39
+        ],
+        "strata": [
+          39,
+          41
+        ]
+      },
+      "missed_available": 160,
+      "pair_actor_changes": 6,
+      "payload": {
+        "both_polarities": 128,
+        "both_roles": 128,
+        "cells": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "hits": 256,
+        "perfect_events": 16,
+        "polarity": [
+          128,
+          128
+        ],
+        "strata": [
+          128,
+          128
+        ]
+      },
+      "polarity": {
+        "both_polarities": 128,
+        "both_roles": 128,
+        "cells": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "hits": 256,
+        "perfect_events": 16,
+        "polarity": [
+          128,
+          128
+        ],
+        "strata": [
+          128,
+          128
+        ]
+      },
+      "predicate_errors": {
+        "give>send": 22,
+        "send>mail": 4
+      },
+      "return_harms": 0,
+      "return_repairs": 0,
+      "returned_correct": 80,
+      "stable_errors": 176,
+      "stable_frame": 256,
+      "verb": {
+        "both_polarities": 109,
+        "both_roles": 110,
+        "cells": [
+          55,
+          52,
+          61,
+          62
+        ],
+        "hits": 230,
+        "perfect_events": 11,
+        "polarity": [
+          115,
+          115
+        ],
+        "strata": [
+          117,
+          113
+        ]
+      }
+    },
+    "joint60": {
+      "direction": {
+        "both_polarities": 81,
+        "both_roles": 40,
+        "cells": [
+          46,
+          42,
+          37,
+          43
+        ],
+        "hits": 168,
+        "perfect_events": 2,
+        "polarity": [
+          83,
+          85
+        ],
+        "strata": [
+          85,
+          83
+        ]
+      },
+      "errors": {
+        "direction": 78,
+        "direction+verb": 10,
+        "verb": 16
+      },
+      "fact": {
+        "both_polarities": 70,
+        "both_roles": 36,
+        "cells": [
+          43,
+          35,
+          35,
+          39
+        ],
+        "hits": 152,
+        "perfect_events": 2,
+        "polarity": [
+          78,
+          74
+        ],
+        "strata": [
+          79,
+          73
+        ]
+      },
+      "missed_available": 88,
+      "pair_actor_changes": 6,
+      "payload": {
+        "both_polarities": 128,
+        "both_roles": 128,
+        "cells": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "hits": 256,
+        "perfect_events": 16,
+        "polarity": [
+          128,
+          128
+        ],
+        "strata": [
+          128,
+          128
+        ]
+      },
+      "polarity": {
+        "both_polarities": 128,
+        "both_roles": 128,
+        "cells": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "hits": 256,
+        "perfect_events": 16,
+        "polarity": [
+          128,
+          128
+        ],
+        "strata": [
+          128,
+          128
+        ]
+      },
+      "predicate_errors": {
+        "give>send": 26
+      },
+      "return_harms": 0,
+      "return_repairs": 0,
+      "returned_correct": 152,
+      "stable_errors": 104,
+      "stable_frame": 256,
+      "verb": {
+        "both_polarities": 110,
+        "both_roles": 112,
+        "cells": [
+          58,
+          54,
+          60,
+          58
+        ],
+        "hits": 230,
+        "perfect_events": 13,
+        "polarity": [
+          120,
+          110
+        ],
+        "strata": [
+          115,
+          115
+        ]
+      }
+    },
+    "joint60x": {
+      "direction": {
+        "both_polarities": 81,
+        "both_roles": 40,
+        "cells": [
+          46,
+          42,
+          37,
+          43
+        ],
+        "hits": 168,
+        "perfect_events": 2,
+        "polarity": [
+          83,
+          85
+        ],
+        "strata": [
+          85,
+          83
+        ]
+      },
+      "errors": {
+        "direction": 82,
+        "direction+verb": 6,
+        "verb": 12
+      },
+      "fact": {
+        "both_polarities": 72,
+        "both_roles": 37,
+        "cells": [
+          44,
+          35,
+          36,
+          41
+        ],
+        "hits": 156,
+        "perfect_events": 2,
+        "polarity": [
+          79,
+          77
+        ],
+        "strata": [
+          82,
+          74
+        ]
+      },
+      "missed_available": 91,
+      "pair_actor_changes": 6,
+      "payload": {
+        "both_polarities": 128,
+        "both_roles": 128,
+        "cells": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "hits": 256,
+        "perfect_events": 16,
+        "polarity": [
+          128,
+          128
+        ],
+        "strata": [
+          128,
+          128
+        ]
+      },
+      "polarity": {
+        "both_polarities": 128,
+        "both_roles": 128,
+        "cells": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "hits": 256,
+        "perfect_events": 16,
+        "polarity": [
+          128,
+          128
+        ],
+        "strata": [
+          128,
+          128
+        ]
+      },
+      "predicate_errors": {
+        "give>send": 18
+      },
+      "return_harms": 0,
+      "return_repairs": 0,
+      "returned_correct": 156,
+      "stable_errors": 100,
+      "stable_frame": 256,
+      "verb": {
+        "both_polarities": 114,
+        "both_roles": 117,
+        "cells": [
+          60,
+          54,
+          63,
+          61
+        ],
+        "hits": 238,
+        "perfect_events": 13,
+        "polarity": [
+          122,
+          116
+        ],
+        "strata": [
+          122,
+          116
+        ]
+      }
+    },
+    "meanx": {
+      "direction": {
+        "both_polarities": 66,
+        "both_roles": 39,
+        "cells": [
+          50,
+          27,
+          48,
+          26
+        ],
+        "hits": 151,
+        "perfect_events": 0,
+        "polarity": [
+          78,
+          73
+        ],
+        "strata": [
+          80,
+          71
+        ]
+      },
+      "errors": {
+        "direction": 96,
+        "direction+verb": 9,
+        "polarity": 1,
+        "verb": 11
+      },
+      "fact": {
+        "both_polarities": 59,
+        "both_roles": 35,
+        "cells": [
+          45,
+          21,
+          47,
+          26
+        ],
+        "hits": 139,
+        "perfect_events": 0,
+        "polarity": [
+          71,
+          68
+        ],
+        "strata": [
+          74,
+          65
+        ]
+      },
+      "missed_available": 108,
+      "pair_actor_changes": 19,
+      "payload": {
+        "both_polarities": 128,
+        "both_roles": 128,
+        "cells": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "hits": 256,
+        "perfect_events": 16,
+        "polarity": [
+          128,
+          128
+        ],
+        "strata": [
+          128,
+          128
+        ]
+      },
+      "polarity": {
+        "both_polarities": 127,
+        "both_roles": 127,
+        "cells": [
+          64,
+          64,
+          63,
+          64
+        ],
+        "hits": 255,
+        "perfect_events": 15,
+        "polarity": [
+          128,
+          127
+        ],
+        "strata": [
+          127,
+          128
+        ]
+      },
+      "predicate_errors": {
+        "give>send": 11,
+        "send>mail": 9
+      },
+      "return_harms": 0,
+      "return_repairs": 0,
+      "returned_correct": 139,
+      "stable_errors": 117,
+      "stable_frame": 256,
+      "verb": {
+        "both_polarities": 115,
+        "both_roles": 116,
+        "cells": [
+          59,
+          49,
+          64,
+          64
+        ],
+        "hits": 236,
+        "perfect_events": 11,
+        "polarity": [
+          117,
+          119
+        ],
+        "strata": [
+          120,
+          116
+        ]
+      }
+    },
+    "q56": {
+      "direction": {
+        "both_polarities": 82,
+        "both_roles": 48,
+        "cells": [
+          51,
+          42,
+          29,
+          51
+        ],
+        "hits": 173,
+        "perfect_events": 0,
+        "polarity": [
+          85,
+          88
+        ],
+        "strata": [
+          88,
+          85
+        ]
+      },
+      "errors": {
+        "direction": 74,
+        "direction+verb": 9,
+        "verb": 13
+      },
+      "fact": {
+        "both_polarities": 72,
+        "both_roles": 42,
+        "cells": [
+          46,
+          36,
+          28,
+          50
+        ],
+        "hits": 160,
+        "perfect_events": 0,
+        "polarity": [
+          77,
+          83
+        ],
+        "strata": [
+          79,
+          81
+        ]
+      },
+      "missed_available": 80,
+      "pair_actor_changes": 9,
+      "payload": {
+        "both_polarities": 128,
+        "both_roles": 128,
+        "cells": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "hits": 256,
+        "perfect_events": 16,
+        "polarity": [
+          128,
+          128
+        ],
+        "strata": [
+          128,
+          128
+        ]
+      },
+      "polarity": {
+        "both_polarities": 128,
+        "both_roles": 128,
+        "cells": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "hits": 256,
+        "perfect_events": 16,
+        "polarity": [
+          128,
+          128
+        ],
+        "strata": [
+          128,
+          128
+        ]
+      },
+      "predicate_errors": {
+        "give>send": 17,
+        "send>mail": 5
+      },
+      "return_harms": 0,
+      "return_repairs": 0,
+      "returned_correct": 160,
+      "stable_errors": 96,
+      "stable_frame": 256,
+      "verb": {
+        "both_polarities": 112,
+        "both_roles": 112,
+        "cells": [
+          58,
+          52,
+          61,
+          63
+        ],
+        "hits": 234,
+        "perfect_events": 11,
+        "polarity": [
+          116,
+          118
+        ],
+        "strata": [
+          114,
+          120
+        ]
+      }
+    },
+    "q56x": {
+      "direction": {
+        "both_polarities": 82,
+        "both_roles": 49,
+        "cells": [
+          51,
+          42,
+          29,
+          52
+        ],
+        "hits": 174,
+        "perfect_events": 0,
+        "polarity": [
+          85,
+          89
+        ],
+        "strata": [
+          88,
+          86
+        ]
+      },
+      "errors": {
+        "direction": 75,
+        "direction+verb": 7,
+        "verb": 12
+      },
+      "fact": {
+        "both_polarities": 72,
+        "both_roles": 45,
+        "cells": [
+          46,
+          36,
+          28,
+          52
+        ],
+        "hits": 162,
+        "perfect_events": 0,
+        "polarity": [
+          75,
+          87
+        ],
+        "strata": [
+          80,
+          82
+        ]
+      },
+      "missed_available": 85,
+      "pair_actor_changes": 10,
+      "payload": {
+        "both_polarities": 128,
+        "both_roles": 128,
+        "cells": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "hits": 256,
+        "perfect_events": 16,
+        "polarity": [
+          128,
+          128
+        ],
+        "strata": [
+          128,
+          128
+        ]
+      },
+      "polarity": {
+        "both_polarities": 128,
+        "both_roles": 128,
+        "cells": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "hits": 256,
+        "perfect_events": 16,
+        "polarity": [
+          128,
+          128
+        ],
+        "strata": [
+          128,
+          128
+        ]
+      },
+      "predicate_errors": {
+        "give>send": 13,
+        "send>mail": 6
+      },
+      "return_harms": 0,
+      "return_repairs": 0,
+      "returned_correct": 162,
+      "stable_errors": 94,
+      "stable_frame": 256,
+      "verb": {
+        "both_polarities": 113,
+        "both_roles": 115,
+        "cells": [
+          58,
+          52,
+          63,
+          64
+        ],
+        "hits": 237,
+        "perfect_events": 11,
+        "polarity": [
+          115,
+          122
+        ],
+        "strata": [
+          117,
+          120
+        ]
+      }
+    },
+    "role": {
+      "direction": {
+        "both_polarities": 81,
+        "both_roles": 40,
+        "cells": [
+          46,
+          42,
+          37,
+          43
+        ],
+        "hits": 168,
+        "perfect_events": 2,
+        "polarity": [
+          83,
+          85
+        ],
+        "strata": [
+          85,
+          83
+        ]
+      },
+      "errors": {
+        "direction": 79,
+        "direction+verb": 9,
+        "verb": 15
+      },
+      "fact": {
+        "both_polarities": 71,
+        "both_roles": 33,
+        "cells": [
+          43,
+          34,
+          36,
+          40
+        ],
+        "hits": 153,
+        "perfect_events": 1,
+        "polarity": [
+          75,
+          78
+        ],
+        "strata": [
+          77,
+          76
+        ]
+      },
+      "missed_available": 87,
+      "pair_actor_changes": 6,
+      "payload": {
+        "both_polarities": 128,
+        "both_roles": 128,
+        "cells": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "hits": 256,
+        "perfect_events": 16,
+        "polarity": [
+          128,
+          128
+        ],
+        "strata": [
+          128,
+          128
+        ]
+      },
+      "polarity": {
+        "both_polarities": 128,
+        "both_roles": 128,
+        "cells": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "hits": 256,
+        "perfect_events": 16,
+        "polarity": [
+          128,
+          128
+        ],
+        "strata": [
+          128,
+          128
+        ]
+      },
+      "predicate_errors": {
+        "give>send": 21,
+        "send>mail": 3
+      },
+      "return_harms": 0,
+      "return_repairs": 0,
+      "returned_correct": 153,
+      "stable_errors": 103,
+      "stable_frame": 256,
+      "verb": {
+        "both_polarities": 112,
+        "both_roles": 111,
+        "cells": [
+          58,
+          53,
+          61,
+          60
+        ],
+        "hits": 232,
+        "perfect_events": 11,
+        "polarity": [
+          117,
+          115
+        ],
+        "strata": [
+          113,
+          119
+        ]
+      }
+    },
+    "shuffled": {
+      "direction": {
+        "both_polarities": 77,
+        "both_roles": 37,
+        "cells": [
+          47,
+          33,
+          36,
+          48
+        ],
+        "hits": 164,
+        "perfect_events": 0,
+        "polarity": [
+          81,
+          83
+        ],
+        "strata": [
+          84,
+          80
+        ]
+      },
+      "errors": {
+        "direction": 61,
+        "direction+polarity": 16,
+        "direction+verb": 15,
+        "polarity": 41,
+        "verb": 28,
+        "verb+polarity": 5
+      },
+      "fact": {
+        "both_polarities": 28,
+        "both_roles": 9,
+        "cells": [
+          27,
+          17,
+          22,
+          24
+        ],
+        "hits": 90,
+        "perfect_events": 0,
+        "polarity": [
+          39,
+          51
+        ],
+        "strata": [
+          52,
+          38
+        ]
+      },
+      "missed_available": 150,
+      "pair_actor_changes": 10,
+      "payload": {
+        "both_polarities": 128,
+        "both_roles": 128,
+        "cells": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "hits": 256,
+        "perfect_events": 16,
+        "polarity": [
+          128,
+          128
+        ],
+        "strata": [
+          128,
+          128
+        ]
+      },
+      "polarity": {
+        "both_polarities": 72,
+        "both_roles": 78,
+        "cells": [
+          48,
+          52,
+          49,
+          45
+        ],
+        "hits": 194,
+        "perfect_events": 2,
+        "polarity": [
+          79,
+          115
+        ],
+        "strata": [
+          100,
+          94
+        ]
+      },
+      "predicate_errors": {
+        "give>send": 27,
+        "mail>send": 2,
+        "sell>send": 1,
+        "send>mail": 4,
+        "send>sell": 1,
+        "show>send": 13
+      },
+      "return_harms": 0,
+      "return_repairs": 0,
+      "returned_correct": 90,
+      "stable_errors": 166,
+      "stable_frame": 256,
+      "verb": {
+        "both_polarities": 96,
+        "both_roles": 94,
+        "cells": [
+          53,
+          46,
+          54,
+          55
+        ],
+        "hits": 208,
+        "perfect_events": 7,
+        "polarity": [
+          112,
+          96
+        ],
+        "strata": [
+          111,
+          97
+        ]
+      }
+    }
+  },
+  "both_lower_bounds_positive": false,
+  "comparisons": {
+    "gridx__joint60x": {
+      "direction": {
+        "difference_pp": -5.859375,
+        "event_differences": [
+          -8,
+          -5,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          -3,
+          2,
+          -6,
+          2,
+          1,
+          1,
+          -3
+        ],
+        "harms": 49,
+        "interval_pp": [
+          -15.625,
+          2.734375
+        ],
+        "repairs": 34,
+        "sign_flip_two_sided": 0.2841796875
+      },
+      "fact": {
+        "difference_pp": -5.859375,
+        "event_differences": [
+          -12,
+          -5,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          -6,
+          2,
+          -6,
+          2,
+          1,
+          4,
+          2
+        ],
+        "harms": 51,
+        "interval_pp": [
+          -19.140625,
+          5.078125
+        ],
+        "repairs": 36,
+        "sign_flip_two_sided": 0.43798828125
+      },
+      "pair": {
+        "difference_pp": -14.0625,
+        "event_differences": [
+          -6,
+          -4,
+          -3,
+          0,
+          1,
+          0,
+          -1,
+          -2,
+          -1,
+          -2,
+          0,
+          -4,
+          0,
+          0,
+          2,
+          2
+        ],
+        "harms": 34,
+        "interval_pp": [
+          -26.5625,
+          -1.5625
+        ],
+        "repairs": 16,
+        "sign_flip_two_sided": 0.0810546875
+      },
+      "polarity": {
+        "difference_pp": -0.390625,
+        "event_differences": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "harms": 1,
+        "interval_pp": [
+          -1.171875,
+          0.0
+        ],
+        "repairs": 0,
+        "sign_flip_two_sided": 1.0
+      },
+      "verb": {
+        "difference_pp": -2.34375,
+        "event_differences": [
+          -7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -6,
+          0,
+          0,
+          0,
+          0,
+          4,
+          3
+        ],
+        "harms": 13,
+        "interval_pp": [
+          -10.9375,
+          4.6875
+        ],
+        "repairs": 7,
+        "sign_flip_two_sided": 0.75
+      }
+    },
+    "joint60__fields": {
+      "direction": {
+        "difference_pp": -1.953125,
+        "event_differences": [
+          5,
+          2,
+          0,
+          -4,
+          -1,
+          -4,
+          0,
+          -1,
+          -3,
+          -1,
+          -5,
+          5,
+          -4,
+          0,
+          0,
+          6
+        ],
+        "harms": 28,
+        "interval_pp": [
+          -11.71875,
+          8.59375
+        ],
+        "repairs": 23,
+        "sign_flip_two_sided": 0.76806640625
+      },
+      "fact": {
+        "difference_pp": -3.125,
+        "event_differences": [
+          5,
+          2,
+          0,
+          -3,
+          -1,
+          -4,
+          0,
+          -1,
+          -3,
+          -1,
+          -5,
+          5,
+          -4,
+          0,
+          0,
+          2
+        ],
+        "harms": 27,
+        "interval_pp": [
+          -11.71875,
+          5.859375
+        ],
+        "repairs": 19,
+        "sign_flip_two_sided": 0.56005859375
+      },
+      "pair": {
+        "difference_pp": -1.5625,
+        "event_differences": [
+          3,
+          1,
+          0,
+          -1,
+          -1,
+          -1,
+          0,
+          0,
+          -1,
+          -1,
+          -2,
+          2,
+          -2,
+          0,
+          0,
+          1
+        ],
+        "harms": 12,
+        "interval_pp": [
+          -9.375,
+          7.03125
+        ],
+        "repairs": 10,
+        "sign_flip_two_sided": 0.8564453125
+      },
+      "polarity": {
+        "difference_pp": 0.0,
+        "event_differences": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "harms": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "repairs": 0,
+        "sign_flip_two_sided": 1.0
+      },
+      "verb": {
+        "difference_pp": -1.171875,
+        "event_differences": [
+          0,
+          0,
+          0,
+          -2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1
+        ],
+        "harms": 3,
+        "interval_pp": [
+          -3.125,
+          0.0
+        ],
+        "repairs": 0,
+        "sign_flip_two_sided": 0.5
+      }
+    },
+    "joint60__q56": {
+      "direction": {
+        "difference_pp": -1.953125,
+        "event_differences": [
+          5,
+          2,
+          0,
+          -4,
+          -1,
+          -4,
+          0,
+          -1,
+          -3,
+          -1,
+          -5,
+          5,
+          -4,
+          0,
+          0,
+          6
+        ],
+        "harms": 28,
+        "interval_pp": [
+          -11.71875,
+          8.59375
+        ],
+        "repairs": 23,
+        "sign_flip_two_sided": 0.76806640625
+      },
+      "fact": {
+        "difference_pp": -3.125,
+        "event_differences": [
+          7,
+          2,
+          0,
+          -3,
+          -1,
+          -4,
+          0,
+          -1,
+          -3,
+          1,
+          -5,
+          5,
+          -4,
+          0,
+          -2,
+          0
+        ],
+        "harms": 30,
+        "interval_pp": [
+          -12.109375,
+          7.03125
+        ],
+        "repairs": 22,
+        "sign_flip_two_sided": 0.595703125
+      },
+      "pair": {
+        "difference_pp": -1.5625,
+        "event_differences": [
+          5,
+          1,
+          0,
+          -1,
+          -1,
+          -1,
+          0,
+          0,
+          -1,
+          1,
+          -2,
+          2,
+          -2,
+          0,
+          -2,
+          -1
+        ],
+        "harms": 15,
+        "interval_pp": [
+          -10.9375,
+          9.375
+        ],
+        "repairs": 13,
+        "sign_flip_two_sided": 0.90087890625
+      },
+      "polarity": {
+        "difference_pp": 0.0,
+        "event_differences": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "harms": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "repairs": 0,
+        "sign_flip_two_sided": 1.0
+      },
+      "verb": {
+        "difference_pp": -1.5625,
+        "event_differences": [
+          3,
+          0,
+          0,
+          -2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          -3,
+          -4
+        ],
+        "harms": 9,
+        "interval_pp": [
+          -6.25,
+          3.125
+        ],
+        "repairs": 5,
+        "sign_flip_two_sided": 0.6875
+      }
+    },
+    "joint60__role": {
+      "direction": {
+        "difference_pp": 0.0,
+        "event_differences": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "harms": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "repairs": 0,
+        "sign_flip_two_sided": 1.0
+      },
+      "fact": {
+        "difference_pp": -0.390625,
+        "event_differences": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          -2,
+          -2
+        ],
+        "harms": 4,
+        "interval_pp": [
+          -3.125,
+          2.34375
+        ],
+        "repairs": 3,
+        "sign_flip_two_sided": 1.0
+      },
+      "pair": {
+        "difference_pp": -0.78125,
+        "event_differences": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          -2,
+          -2
+        ],
+        "harms": 4,
+        "interval_pp": [
+          -6.25,
+          4.6875
+        ],
+        "repairs": 3,
+        "sign_flip_two_sided": 1.0
+      },
+      "polarity": {
+        "difference_pp": 0.0,
+        "event_differences": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "harms": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "repairs": 0,
+        "sign_flip_two_sided": 1.0
+      },
+      "verb": {
+        "difference_pp": -0.78125,
+        "event_differences": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          -3,
+          -2
+        ],
+        "harms": 5,
+        "interval_pp": [
+          -3.90625,
+          2.34375
+        ],
+        "repairs": 3,
+        "sign_flip_two_sided": 0.875
+      }
+    },
+    "joint60x__joint60": {
+      "direction": {
+        "difference_pp": 0.0,
+        "event_differences": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "harms": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "repairs": 0,
+        "sign_flip_two_sided": 1.0
+      },
+      "fact": {
+        "difference_pp": 1.5625,
+        "event_differences": [
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "harms": 0,
+        "interval_pp": [
+          0.0,
+          4.296875
+        ],
+        "repairs": 4,
+        "sign_flip_two_sided": 0.5
+      },
+      "pair": {
+        "difference_pp": 1.5625,
+        "event_differences": [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "harms": 0,
+        "interval_pp": [
+          0.0,
+          4.6875
+        ],
+        "repairs": 2,
+        "sign_flip_two_sided": 1.0
+      },
+      "polarity": {
+        "difference_pp": 0.0,
+        "event_differences": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "harms": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "repairs": 0,
+        "sign_flip_two_sided": 1.0
+      },
+      "verb": {
+        "difference_pp": 3.125,
+        "event_differences": [
+          0,
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "harms": 0,
+        "interval_pp": [
+          0.0,
+          8.984375
+        ],
+        "repairs": 8,
+        "sign_flip_two_sided": 0.5
+      }
+    },
+    "joint60x__q56x": {
+      "direction": {
+        "difference_pp": -2.34375,
+        "event_differences": [
+          5,
+          2,
+          0,
+          -4,
+          -1,
+          -4,
+          0,
+          -1,
+          -3,
+          -1,
+          -5,
+          5,
+          -4,
+          0,
+          0,
+          5
+        ],
+        "harms": 28,
+        "interval_pp": [
+          -11.71875,
+          7.8125
+        ],
+        "repairs": 22,
+        "sign_flip_two_sided": 0.705078125
+      },
+      "fact": {
+        "difference_pp": -2.34375,
+        "event_differences": [
+          8,
+          2,
+          0,
+          -2,
+          -1,
+          -4,
+          0,
+          -1,
+          -3,
+          1,
+          -5,
+          5,
+          -4,
+          0,
+          -2,
+          0
+        ],
+        "harms": 31,
+        "interval_pp": [
+          -11.328125,
+          8.203125
+        ],
+        "repairs": 25,
+        "sign_flip_two_sided": 0.71826171875
+      },
+      "pair": {
+        "difference_pp": 0.0,
+        "event_differences": [
+          6,
+          1,
+          0,
+          0,
+          -1,
+          -1,
+          0,
+          0,
+          -1,
+          1,
+          -2,
+          2,
+          -2,
+          0,
+          -2,
+          -1
+        ],
+        "harms": 15,
+        "interval_pp": [
+          -9.375,
+          12.5
+        ],
+        "repairs": 15,
+        "sign_flip_two_sided": 1.0
+      },
+      "polarity": {
+        "difference_pp": 0.0,
+        "event_differences": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "harms": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "repairs": 0,
+        "sign_flip_two_sided": 1.0
+      },
+      "verb": {
+        "difference_pp": 0.390625,
+        "event_differences": [
+          4,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          -3,
+          -3
+        ],
+        "harms": 6,
+        "interval_pp": [
+          -3.90625,
+          5.078125
+        ],
+        "repairs": 7,
+        "sign_flip_two_sided": 1.0
+      }
+    },
+    "q56x__q56": {
+      "direction": {
+        "difference_pp": 0.390625,
+        "event_differences": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "harms": 0,
+        "interval_pp": [
+          0.0,
+          1.171875
+        ],
+        "repairs": 1,
+        "sign_flip_two_sided": 1.0
+      },
+      "fact": {
+        "difference_pp": 0.78125,
+        "event_differences": [
+          -1,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "harms": 2,
+        "interval_pp": [
+          -0.78125,
+          2.734375
+        ],
+        "repairs": 4,
+        "sign_flip_two_sided": 0.75
+      },
+      "pair": {
+        "difference_pp": 0.0,
+        "event_differences": [
+          -1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "harms": 1,
+        "interval_pp": [
+          -2.34375,
+          2.34375
+        ],
+        "repairs": 1,
+        "sign_flip_two_sided": 1.0
+      },
+      "polarity": {
+        "difference_pp": 0.0,
+        "event_differences": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "harms": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "repairs": 0,
+        "sign_flip_two_sided": 1.0
+      },
+      "verb": {
+        "difference_pp": 1.171875,
+        "event_differences": [
+          -1,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "harms": 2,
+        "interval_pp": [
+          -1.171875,
+          4.6875
+        ],
+        "repairs": 5,
+        "sign_flip_two_sided": 1.0
+      }
+    }
+  },
+  "offered": {
+    "expanded": {
+      "both_polarities": 123,
+      "both_roles": 122,
+      "cells": [
+        64,
+        55,
+        64,
+        64
+      ],
+      "hits": 247,
+      "perfect_events": 13,
+      "polarity": [
+        124,
+        123
+      ],
+      "strata": [
+        124,
+        123
+      ]
+    },
+    "frozen": {
+      "both_polarities": 117,
+      "both_roles": 115,
+      "cells": [
+        62,
+        55,
+        63,
+        60
+      ],
+      "hits": 240,
+      "perfect_events": 13,
+      "polarity": [
+        123,
+        117
+      ],
+      "strata": [
+        121,
+        119
+      ]
+    }
+  },
+  "reports": 256,
+  "return_exact": 222,
+  "return_frame": 225,
+  "return_unique": 225
+}

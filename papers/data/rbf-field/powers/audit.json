@@ -1,0 +1,13 @@
+{
+  "seed": 271228,
+  "keys": 15289,
+  "texts": 73242,
+  "overlap": {
+    "exact_text": 0,
+    "exact_fact": 0,
+    "signature": 0
+  },
+  "rows": 512,
+  "blocks": 64,
+  "sha256": "732327f186b9272744c413f686a7b706ef91e2a1f27955da9921d70897835f20"
+}

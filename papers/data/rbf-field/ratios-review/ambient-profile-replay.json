@@ -1,0 +1,15 @@
+{
+  "term": "MedicalEvidenceLevel",
+  "references": 404,
+  "field": 254,
+  "input_width": 1024,
+  "coordinates": "ambient",
+  "token_budget": 256,
+  "seed": 34210,
+  "numeric_readings": 64,
+  "checkpoint_sha256": "a9eae0ccc360ffd56e13dd7a31774ddabba3a289b4f107b1fff833a90adfae27",
+  "compressed_in_fit": "a learningresource is a tax. g.",
+  "compressed_export_replay": "a learningresource is a tax. g.",
+  "match": true,
+  "direct_first_32_matching_archived_Q13": 32
+}

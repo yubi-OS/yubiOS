@@ -1,0 +1,1526 @@
+{
+ "n": 165,
+ "references": 85,
+ "field": 80,
+ "identities": {
+  "lens_unit_norm_max_error": 1.6653e-15,
+  "frame_eigen_residual": 7.6258e-14
+ },
+ "lens_power": 2.6647,
+ "reference_pc_share": [
+  0.067832,
+  0.059743,
+  0.05522,
+  0.045632,
+  0.039384,
+  0.03681
+ ],
+ "median_heuristic_gamma": {
+  "native ambient": 0.57643,
+  "native PC1-2 plane": 6.0888,
+  "native PC1-3 sphere": 0.24758,
+  "powered ambient": 0.24331,
+  "powered PC1-2 plane": 2.655,
+  "powered PC1-3 sphere": 0.27839
+ },
+ "partitions": {
+  "vocabulary (all items)": {
+   "pairs": 13530,
+   "within_pairs": 1148,
+   "linear": {
+    "T": 0.067763,
+    "null_mean": 5.5587e-05,
+    "z": 22.061,
+    "p": 0.001,
+    "p_max_adjusted": 0.001
+   },
+   "sqdist": {
+    "T": 0.13553,
+    "null_mean": 0.00011117,
+    "z": 22.061,
+    "p": 0.001,
+    "p_max_adjusted": 0.001
+   },
+   "rbf": [
+    {
+     "kernel": "native ambient rbf x0.25",
+     "T": 0.017464,
+     "null_mean": 1.366e-05,
+     "z": 22.329,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native ambient rbf x1",
+     "T": 0.050134,
+     "null_mean": 3.3867e-05,
+     "z": 23.118,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native ambient rbf x4",
+     "T": 0.056266,
+     "null_mean": 2.0691e-05,
+     "z": 25.844,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native ambient rbf x16",
+     "T": 0.0038027,
+     "null_mean": 2.5288e-06,
+     "z": 17.495,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native PC1-2 plane rbf x0.25",
+     "T": 0.045504,
+     "null_mean": -0.00011937,
+     "z": 12.071,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native PC1-2 plane rbf x1",
+     "T": 0.10905,
+     "null_mean": -0.00019857,
+     "z": 12.756,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native PC1-2 plane rbf x4",
+     "T": 0.12391,
+     "null_mean": -6.0479e-05,
+     "z": 12.8,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native PC1-2 plane rbf x16",
+     "T": 0.06537,
+     "null_mean": 0.00016303,
+     "z": 10.234,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native PC1-3 sphere rbf x0.25",
+     "T": 0.035231,
+     "null_mean": -7.5291e-05,
+     "z": 18.664,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native PC1-3 sphere rbf x1",
+     "T": 0.10323,
+     "null_mean": -0.00019628,
+     "z": 19.124,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native PC1-3 sphere rbf x4",
+     "T": 0.15263,
+     "null_mean": -0.00011091,
+     "z": 19.453,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native PC1-3 sphere rbf x16",
+     "T": 0.090267,
+     "null_mean": 0.00018658,
+     "z": 16.467,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered ambient rbf x0.25",
+     "T": 0.016778,
+     "null_mean": -1.6059e-05,
+     "z": 38.861,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered ambient rbf x1",
+     "T": 0.048808,
+     "null_mean": -4.2747e-05,
+     "z": 39.422,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered ambient rbf x4",
+     "T": 0.056726,
+     "null_mean": -3.132e-05,
+     "z": 40.562,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered ambient rbf x16",
+     "T": 0.0037578,
+     "null_mean": 1.3509e-06,
+     "z": 19.726,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered PC1-2 plane rbf x0.25",
+     "T": 0.043575,
+     "null_mean": -0.00012676,
+     "z": 12.212,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered PC1-2 plane rbf x1",
+     "T": 0.10639,
+     "null_mean": -0.00021079,
+     "z": 12.796,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered PC1-2 plane rbf x4",
+     "T": 0.12311,
+     "null_mean": -6.8175e-05,
+     "z": 12.886,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered PC1-2 plane rbf x16",
+     "T": 0.065418,
+     "null_mean": 0.00015057,
+     "z": 10.302,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered PC1-3 sphere rbf x0.25",
+     "T": 0.031071,
+     "null_mean": -0.00011622,
+     "z": 14.287,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered PC1-3 sphere rbf x1",
+     "T": 0.090931,
+     "null_mean": -0.00034192,
+     "z": 15.089,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered PC1-3 sphere rbf x4",
+     "T": 0.13834,
+     "null_mean": -0.00041896,
+     "z": 16.859,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered PC1-3 sphere rbf x16",
+     "T": 0.085109,
+     "null_mean": 3.1256e-05,
+     "z": 15.246,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native ambient rbf Paper V tau=0.05",
+     "T": 0.0029066,
+     "null_mean": 2.2458e-06,
+     "z": 15.526,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered ambient rbf Paper V tau=0.05",
+     "T": 0.00018987,
+     "null_mean": -4.9309e-08,
+     "z": 5.397,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    }
+   ],
+   "gap_decomposition_native_ambient": {
+    "gap": 0.13553,
+    "centroid_term": 0.20483,
+    "dispersion_term": -0.069299
+   }
+  },
+  "class vs property within vocabulary (all items)": {
+   "pairs": 1148,
+   "within_pairs": 613,
+   "linear": {
+    "T": 0.020317,
+    "null_mean": -0.0037073,
+    "z": 3.7033,
+    "p": 0.001,
+    "p_max_adjusted": 0.006
+   },
+   "sqdist": {
+    "T": 0.040634,
+    "null_mean": -0.0074147,
+    "z": 3.7033,
+    "p": 0.001,
+    "p_max_adjusted": 0.006
+   },
+   "rbf": [
+    {
+     "kernel": "native ambient rbf x0.25",
+     "T": 0.0052737,
+     "null_mean": -0.00095446,
+     "z": 3.7296,
+     "p": 0.001,
+     "p_max_adjusted": 0.005
+    },
+    {
+     "kernel": "native ambient rbf x1",
+     "T": 0.015493,
+     "null_mean": -0.0027341,
+     "z": 3.7993,
+     "p": 0.001,
+     "p_max_adjusted": 0.004
+    },
+    {
+     "kernel": "native ambient rbf x4",
+     "T": 0.019596,
+     "null_mean": -0.0030975,
+     "z": 3.9314,
+     "p": 0.001,
+     "p_max_adjusted": 0.004
+    },
+    {
+     "kernel": "native ambient rbf x16",
+     "T": 0.0028931,
+     "null_mean": -0.00023823,
+     "z": 2.5939,
+     "p": 0.001,
+     "p_max_adjusted": 0.059
+    },
+    {
+     "kernel": "native PC1-2 plane rbf x0.25",
+     "T": 0.037757,
+     "null_mean": -0.0034908,
+     "z": 7.5168,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native PC1-2 plane rbf x1",
+     "T": 0.10638,
+     "null_mean": -0.0081105,
+     "z": 8.0848,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native PC1-2 plane rbf x4",
+     "T": 0.1538,
+     "null_mean": -0.0093327,
+     "z": 8.3577,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native PC1-2 plane rbf x16",
+     "T": 0.086847,
+     "null_mean": -0.0069661,
+     "z": 6.3788,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native PC1-3 sphere rbf x0.25",
+     "T": 0.02825,
+     "null_mean": 0.0022756,
+     "z": 6.9465,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native PC1-3 sphere rbf x1",
+     "T": 0.086919,
+     "null_mean": 0.0065597,
+     "z": 7.2299,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native PC1-3 sphere rbf x4",
+     "T": 0.15294,
+     "null_mean": 0.0087476,
+     "z": 7.9153,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native PC1-3 sphere rbf x16",
+     "T": 0.11987,
+     "null_mean": 0.0026602,
+     "z": 7.9017,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered ambient rbf x0.25",
+     "T": 0.0062022,
+     "null_mean": 0.00016783,
+     "z": 5.4242,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered ambient rbf x1",
+     "T": 0.018547,
+     "null_mean": 0.00046583,
+     "z": 5.3917,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered ambient rbf x4",
+     "T": 0.024574,
+     "null_mean": 0.00043721,
+     "z": 5.1603,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered ambient rbf x16",
+     "T": 0.0036095,
+     "null_mean": 3.0282e-05,
+     "z": 3.0305,
+     "p": 0.001,
+     "p_max_adjusted": 0.024
+    },
+    {
+     "kernel": "powered PC1-2 plane rbf x0.25",
+     "T": 0.039775,
+     "null_mean": -0.0016352,
+     "z": 7.8871,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered PC1-2 plane rbf x1",
+     "T": 0.11068,
+     "null_mean": -0.0041844,
+     "z": 8.3546,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered PC1-2 plane rbf x4",
+     "T": 0.15558,
+     "null_mean": -0.0066637,
+     "z": 8.5283,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered PC1-2 plane rbf x16",
+     "T": 0.08473,
+     "null_mean": -0.0066068,
+     "z": 6.294,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered PC1-3 sphere rbf x0.25",
+     "T": 0.031167,
+     "null_mean": 0.0048246,
+     "z": 6.6666,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered PC1-3 sphere rbf x1",
+     "T": 0.092806,
+     "null_mean": 0.013855,
+     "z": 6.8687,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered PC1-3 sphere rbf x4",
+     "T": 0.15123,
+     "null_mean": 0.019032,
+     "z": 7.2607,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered PC1-3 sphere rbf x16",
+     "T": 0.109,
+     "null_mean": 0.0081177,
+     "z": 6.902,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native ambient rbf Paper V tau=0.05",
+     "T": 0.002429,
+     "null_mean": -0.00017897,
+     "z": 2.4219,
+     "p": 0.002,
+     "p_max_adjusted": 0.084
+    },
+    {
+     "kernel": "powered ambient rbf Paper V tau=0.05",
+     "T": 0.00034639,
+     "null_mean": 8.2029e-06,
+     "z": 1.4373,
+     "p": 0.006,
+     "p_max_adjusted": 0.347
+    }
+   ],
+   "gap_decomposition_native_ambient_unstratified": {
+    "gap": 0.027662,
+    "centroid_term": 0.047973,
+    "dispersion_term": -0.020311
+   },
+   "note": "The decomposition ignores the strata: it is the unstratified gap over the same items, so it differs from sqdist.T, which counts only pairs inside one stratum."
+  },
+  "concept group (concept members)": {
+   "pairs": 666,
+   "within_pairs": 57,
+   "linear": {
+    "T": 0.10654,
+    "null_mean": 0.00014377,
+    "z": 9.7672,
+    "p": 0.001,
+    "p_max_adjusted": 0.001
+   },
+   "sqdist": {
+    "T": 0.21308,
+    "null_mean": 0.00028753,
+    "z": 9.7672,
+    "p": 0.001,
+    "p_max_adjusted": 0.001
+   },
+   "rbf": [
+    {
+     "kernel": "native ambient rbf x0.25",
+     "T": 0.027577,
+     "null_mean": 3.7657e-05,
+     "z": 9.8344,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native ambient rbf x1",
+     "T": 0.080309,
+     "null_mean": 0.00011223,
+     "z": 10.004,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native ambient rbf x4",
+     "T": 0.097406,
+     "null_mean": 0.00014006,
+     "z": 10.198,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native ambient rbf x16",
+     "T": 0.010251,
+     "null_mean": 3.6077e-05,
+     "z": 7.2615,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native PC1-2 plane rbf x0.25",
+     "T": 0.039107,
+     "null_mean": 0.00019985,
+     "z": 3.0375,
+     "p": 0.004,
+     "p_max_adjusted": 0.059
+    },
+    {
+     "kernel": "native PC1-2 plane rbf x1",
+     "T": 0.096432,
+     "null_mean": 0.00036376,
+     "z": 3.3417,
+     "p": 0.002,
+     "p_max_adjusted": 0.035
+    },
+    {
+     "kernel": "native PC1-2 plane rbf x4",
+     "T": 0.12603,
+     "null_mean": 0.00070753,
+     "z": 3.4145,
+     "p": 0.003,
+     "p_max_adjusted": 0.022
+    },
+    {
+     "kernel": "native PC1-2 plane rbf x16",
+     "T": 0.066179,
+     "null_mean": 0.00029812,
+     "z": 2.3697,
+     "p": 0.024,
+     "p_max_adjusted": 0.117
+    },
+    {
+     "kernel": "native PC1-3 sphere rbf x0.25",
+     "T": 0.056624,
+     "null_mean": 0.00015018,
+     "z": 6.7053,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native PC1-3 sphere rbf x1",
+     "T": 0.16862,
+     "null_mean": 0.00045708,
+     "z": 7.0151,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native PC1-3 sphere rbf x4",
+     "T": 0.25729,
+     "null_mean": 0.00079797,
+     "z": 7.4868,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "native PC1-3 sphere rbf x16",
+     "T": 0.13731,
+     "null_mean": 0.0005202,
+     "z": 5.6336,
+     "p": 0.001,
+     "p_max_adjusted": 0.002
+    },
+    {
+     "kernel": "powered ambient rbf x0.25",
+     "T": 0.027338,
+     "null_mean": 4.7973e-05,
+     "z": 11.444,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered ambient rbf x1",
+     "T": 0.080941,
+     "null_mean": 0.00013226,
+     "z": 11.548,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered ambient rbf x4",
+     "T": 0.10189,
+     "null_mean": 0.00012533,
+     "z": 11.536,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered ambient rbf x16",
+     "T": 0.009405,
+     "null_mean": 7.8647e-06,
+     "z": 7.5767,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered PC1-2 plane rbf x0.25",
+     "T": 0.038893,
+     "null_mean": 0.00023047,
+     "z": 3.0981,
+     "p": 0.001,
+     "p_max_adjusted": 0.056
+    },
+    {
+     "kernel": "powered PC1-2 plane rbf x1",
+     "T": 0.096593,
+     "null_mean": 0.00039059,
+     "z": 3.3734,
+     "p": 0.001,
+     "p_max_adjusted": 0.028
+    },
+    {
+     "kernel": "powered PC1-2 plane rbf x4",
+     "T": 0.11609,
+     "null_mean": 0.00062608,
+     "z": 3.1757,
+     "p": 0.006,
+     "p_max_adjusted": 0.052
+    },
+    {
+     "kernel": "powered PC1-2 plane rbf x16",
+     "T": 0.049331,
+     "null_mean": 0.00027868,
+     "z": 1.7594,
+     "p": 0.048,
+     "p_max_adjusted": 0.251
+    },
+    {
+     "kernel": "powered PC1-3 sphere rbf x0.25",
+     "T": 0.054907,
+     "null_mean": 8.3033e-05,
+     "z": 6.0714,
+     "p": 0.001,
+     "p_max_adjusted": 0.002
+    },
+    {
+     "kernel": "powered PC1-3 sphere rbf x1",
+     "T": 0.15958,
+     "null_mean": 0.00025396,
+     "z": 6.3734,
+     "p": 0.001,
+     "p_max_adjusted": 0.002
+    },
+    {
+     "kernel": "powered PC1-3 sphere rbf x4",
+     "T": 0.23748,
+     "null_mean": 0.00062108,
+     "z": 6.8173,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered PC1-3 sphere rbf x16",
+     "T": 0.14216,
+     "null_mean": 0.00072984,
+     "z": 5.8306,
+     "p": 0.001,
+     "p_max_adjusted": 0.002
+    },
+    {
+     "kernel": "native ambient rbf Paper V tau=0.05",
+     "T": 0.0081051,
+     "null_mean": 3.129e-05,
+     "z": 6.9727,
+     "p": 0.001,
+     "p_max_adjusted": 0.001
+    },
+    {
+     "kernel": "powered ambient rbf Paper V tau=0.05",
+     "T": 0.00014921,
+     "null_mean": 2.0568e-07,
+     "z": 4.5055,
+     "p": 0.002,
+     "p_max_adjusted": 0.002
+    }
+   ],
+   "gap_decomposition_native_ambient": {
+    "gap": 0.21308,
+    "centroid_term": 0.40131,
+    "dispersion_term": -0.18822
+   }
+  },
+  "vocabulary (concept members)": {
+   "pairs": 666,
+   "within_pairs": 79,
+   "linear": {
+    "T": 0.013082,
+    "null_mean": -0.00016341,
+    "z": 0.89296,
+    "p": 0.178,
+    "p_max_adjusted": 0.655
+   },
+   "sqdist": {
+    "T": 0.026164,
+    "null_mean": -0.00032683,
+    "z": 0.89296,
+    "p": 0.178,
+    "p_max_adjusted": 0.655
+   },
+   "rbf": [
+    {
+     "kernel": "native ambient rbf x0.25",
+     "T": 0.0034998,
+     "null_mean": -4.2216e-05,
+     "z": 0.93675,
+     "p": 0.168,
+     "p_max_adjusted": 0.632
+    },
+    {
+     "kernel": "native ambient rbf x1",
+     "T": 0.011083,
+     "null_mean": -0.0001215,
+     "z": 1.0633,
+     "p": 0.139,
+     "p_max_adjusted": 0.563
+    },
+    {
+     "kernel": "native ambient rbf x4",
+     "T": 0.016236,
+     "null_mean": -0.00013667,
+     "z": 1.4731,
+     "p": 0.081,
+     "p_max_adjusted": 0.374
+    },
+    {
+     "kernel": "native ambient rbf x16",
+     "T": 0.0014018,
+     "null_mean": -2.8736e-05,
+     "z": 1.1529,
+     "p": 0.139,
+     "p_max_adjusted": 0.511
+    },
+    {
+     "kernel": "native PC1-2 plane rbf x0.25",
+     "T": 0.026227,
+     "null_mean": -0.00084007,
+     "z": 1.3742,
+     "p": 0.091,
+     "p_max_adjusted": 0.418
+    },
+    {
+     "kernel": "native PC1-2 plane rbf x1",
+     "T": 0.046795,
+     "null_mean": -0.0018145,
+     "z": 1.1638,
+     "p": 0.136,
+     "p_max_adjusted": 0.505
+    },
+    {
+     "kernel": "native PC1-2 plane rbf x4",
+     "T": 0.018417,
+     "null_mean": -0.0017121,
+     "z": 0.47081,
+     "p": 0.296,
+     "p_max_adjusted": 0.819
+    },
+    {
+     "kernel": "native PC1-2 plane rbf x16",
+     "T": -0.019954,
+     "null_mean": -0.0011162,
+     "z": -0.699,
+     "p": 0.745,
+     "p_max_adjusted": 0.995
+    },
+    {
+     "kernel": "native PC1-3 sphere rbf x0.25",
+     "T": 0.019041,
+     "null_mean": -0.00026712,
+     "z": 2.5709,
+     "p": 0.016,
+     "p_max_adjusted": 0.123
+    },
+    {
+     "kernel": "native PC1-3 sphere rbf x1",
+     "T": 0.054516,
+     "null_mean": -0.00082089,
+     "z": 2.6051,
+     "p": 0.015,
+     "p_max_adjusted": 0.118
+    },
+    {
+     "kernel": "native PC1-3 sphere rbf x4",
+     "T": 0.073552,
+     "null_mean": -0.0015537,
+     "z": 2.5478,
+     "p": 0.017,
+     "p_max_adjusted": 0.127
+    },
+    {
+     "kernel": "native PC1-3 sphere rbf x16",
+     "T": 0.029236,
+     "null_mean": -0.0014508,
+     "z": 1.5178,
+     "p": 0.08,
+     "p_max_adjusted": 0.363
+    },
+    {
+     "kernel": "powered ambient rbf x0.25",
+     "T": 0.0090867,
+     "null_mean": -7.1978e-06,
+     "z": 4.3452,
+     "p": 0.001,
+     "p_max_adjusted": 0.004
+    },
+    {
+     "kernel": "powered ambient rbf x1",
+     "T": 0.026248,
+     "null_mean": -1.6861e-05,
+     "z": 4.2761,
+     "p": 0.001,
+     "p_max_adjusted": 0.005
+    },
+    {
+     "kernel": "powered ambient rbf x4",
+     "T": 0.029986,
+     "null_mean": -3.1023e-06,
+     "z": 3.8855,
+     "p": 0.001,
+     "p_max_adjusted": 0.01
+    },
+    {
+     "kernel": "powered ambient rbf x16",
+     "T": 0.0020769,
+     "null_mean": -2.5974e-06,
+     "z": 1.9863,
+     "p": 0.049,
+     "p_max_adjusted": 0.214
+    },
+    {
+     "kernel": "powered PC1-2 plane rbf x0.25",
+     "T": 0.030236,
+     "null_mean": -0.0006792,
+     "z": 1.6937,
+     "p": 0.048,
+     "p_max_adjusted": 0.299
+    },
+    {
+     "kernel": "powered PC1-2 plane rbf x1",
+     "T": 0.057697,
+     "null_mean": -0.0015114,
+     "z": 1.4815,
+     "p": 0.082,
+     "p_max_adjusted": 0.373
+    },
+    {
+     "kernel": "powered PC1-2 plane rbf x4",
+     "T": 0.025652,
+     "null_mean": -0.0016277,
+     "z": 0.65775,
+     "p": 0.251,
+     "p_max_adjusted": 0.752
+    },
+    {
+     "kernel": "powered PC1-2 plane rbf x16",
+     "T": -0.016215,
+     "null_mean": -0.0011057,
+     "z": -0.57433,
+     "p": 0.683,
+     "p_max_adjusted": 0.987
+    },
+    {
+     "kernel": "powered PC1-3 sphere rbf x0.25",
+     "T": 0.026605,
+     "null_mean": 9.1488e-05,
+     "z": 2.9554,
+     "p": 0.006,
+     "p_max_adjusted": 0.055
+    },
+    {
+     "kernel": "powered PC1-3 sphere rbf x1",
+     "T": 0.07466,
+     "null_mean": 0.00014301,
+     "z": 3.0285,
+     "p": 0.007,
+     "p_max_adjusted": 0.047
+    },
+    {
+     "kernel": "powered PC1-3 sphere rbf x4",
+     "T": 0.096374,
+     "null_mean": -0.00043904,
+     "z": 3.0468,
+     "p": 0.007,
+     "p_max_adjusted": 0.044
+    },
+    {
+     "kernel": "powered PC1-3 sphere rbf x16",
+     "T": 0.038174,
+     "null_mean": -0.00089865,
+     "z": 1.9535,
+     "p": 0.043,
+     "p_max_adjusted": 0.223
+    },
+    {
+     "kernel": "native ambient rbf Paper V tau=0.05",
+     "T": 0.0010142,
+     "null_mean": -2.5236e-05,
+     "z": 1.0278,
+     "p": 0.165,
+     "p_max_adjusted": 0.587
+    },
+    {
+     "kernel": "powered ambient rbf Paper V tau=0.05",
+     "T": 3.2763e-05,
+     "null_mean": -3.7584e-07,
+     "z": 1.2087,
+     "p": 0.091,
+     "p_max_adjusted": 0.489
+    }
+   ],
+   "gap_decomposition_native_ambient": {
+    "gap": 0.026164,
+    "centroid_term": 0.36303,
+    "dispersion_term": -0.33686
+   }
+  }
+ },
+ "chart_alignment_with_native_ambient": {
+  "native ambient": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "native PC1-2 plane": [
+   0.55481,
+   0.53297,
+   0.41361,
+   0.34394
+  ],
+  "native PC1-3 sphere": [
+   0.59869,
+   0.58836,
+   0.49753,
+   0.39975
+  ],
+  "powered ambient": [
+   0.98872,
+   0.9937,
+   0.9971,
+   0.99966
+  ],
+  "powered PC1-2 plane": [
+   0.54865,
+   0.52759,
+   0.40945,
+   0.34573
+  ],
+  "powered PC1-3 sphere": [
+   0.58339,
+   0.58042,
+   0.49436,
+   0.39196
+  ]
+ },
+ "nearest_neighbour": {
+  "items": 37,
+  "concept": 11,
+  "vocabulary": 14,
+  "null": {
+   "concept": {
+    "observed_within_scored": 22,
+    "mean": 3.2092,
+    "p": 0.001
+   },
+   "vocabulary": {
+    "observed_within_scored": 10,
+    "mean": 4.3443,
+    "p": 0.015
+   }
+  }
+ },
+ "hierarchy_alignment": [
+  {
+   "kernel": "linear (cosine)",
+   "alignment": 0.44228,
+   "null_mean": 0.1613,
+   "z": 39.764,
+   "p": 0.001,
+   "p_max_adjusted": 0.001
+  },
+  {
+   "kernel": "native ambient rbf x0.25",
+   "alignment": 0.44558,
+   "null_mean": 0.16746,
+   "z": 39.887,
+   "p": 0.001,
+   "p_max_adjusted": 0.001
+  },
+  {
+   "kernel": "native ambient rbf x1",
+   "alignment": 0.45313,
+   "null_mean": 0.18635,
+   "z": 40.14,
+   "p": 0.001,
+   "p_max_adjusted": 0.001
+  },
+  {
+   "kernel": "native ambient rbf x4",
+   "alignment": 0.44364,
+   "null_mean": 0.25516,
+   "z": 39.502,
+   "p": 0.001,
+   "p_max_adjusted": 0.001
+  },
+  {
+   "kernel": "native ambient rbf x16",
+   "alignment": 0.3231,
+   "null_mean": 0.30895,
+   "z": 19.333,
+   "p": 0.001,
+   "p_max_adjusted": 0.001
+  },
+  {
+   "kernel": "powered ambient rbf x0.25",
+   "alignment": 0.44003,
+   "null_mean": 0.16621,
+   "z": 38.739,
+   "p": 0.001,
+   "p_max_adjusted": 0.001
+  },
+  {
+   "kernel": "powered ambient rbf x1",
+   "alignment": 0.4495,
+   "null_mean": 0.1849,
+   "z": 39.305,
+   "p": 0.001,
+   "p_max_adjusted": 0.001
+  },
+  {
+   "kernel": "powered ambient rbf x4",
+   "alignment": 0.44942,
+   "null_mean": 0.25572,
+   "z": 40.635,
+   "p": 0.001,
+   "p_max_adjusted": 0.001
+  },
+  {
+   "kernel": "powered ambient rbf x16",
+   "alignment": 0.32356,
+   "null_mean": 0.30912,
+   "z": 21.124,
+   "p": 0.001,
+   "p_max_adjusted": 0.001
+  }
+ ],
+ "effective_dimension": [
+  {
+   "gamma_multiplier": 1,
+   "lambdas": [
+    0.1,
+    0.01,
+    0.001
+   ],
+   "observed": [
+    4.4277,
+    24.143,
+    64.06
+   ],
+   "null": [
+    {
+     "mean": 4.5708,
+     "sd": 0.00032236
+    },
+    {
+     "mean": 27.273,
+     "sd": 0.0070337
+    },
+    {
+     "mean": 69.531,
+     "sd": 0.012084
+    }
+   ],
+   "z": [
+    -443.82,
+    -444.92,
+    -452.76
+   ]
+  },
+  {
+   "gamma_multiplier": 4,
+   "lambdas": [
+    0.1,
+    0.01,
+    0.001
+   ],
+   "observed": [
+    8.1343,
+    41.368,
+    76.448
+   ],
+   "null": [
+    {
+     "mean": 8.3416,
+     "sd": 0.00041586
+    },
+    {
+     "mean": 43.196,
+     "sd": 0.0027434
+    },
+    {
+     "mean": 77.418,
+     "sd": 0.0014235
+    }
+   ],
+   "z": [
+    -498.5,
+    -666.21,
+    -681.31
+   ]
+  }
+ ],
+ "focal": {
+  "prefix_counts": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   30,
+   48
+  ],
+  "gains": [
+   1,
+   1,
+   1,
+   1,
+   0.90689,
+   0.67807
+  ],
+  "n_star": 6
+ },
+ "atoms": {
+  "median_chord2_ref": 1.3336,
+  "items": 80,
+  "improving": 62,
+  "min_delta_chord": 0,
+  "sum_delta_chord": 31.357,
+  "kernels": [
+   {
+    "gamma_multiplier": 0.25,
+    "gamma": 0.093732,
+    "argmax_agrees_with_chordal_argmin": 80,
+    "min_delta_kernel": 0,
+    "sum_delta_kernel": 4.2783,
+    "mean_rkhs_step2": 0.082586,
+    "mmd2_before": 0.054541,
+    "mmd2_reduction_joint": 0.047441,
+    "mmd2_reduction_sum_of_singles": 0.0704,
+    "interaction": -0.022959
+   },
+   {
+    "gamma_multiplier": 1,
+    "gamma": 0.37493,
+    "argmax_agrees_with_chordal_argmin": 80,
+    "min_delta_kernel": 0,
+    "sum_delta_kernel": 13.21,
+    "mean_rkhs_step2": 0.30143,
+    "mmd2_before": 0.20056,
+    "mmd2_reduction_joint": 0.16415,
+    "mmd2_reduction_sum_of_singles": 0.23504,
+    "interaction": -0.070893
+   },
+   {
+    "gamma_multiplier": 4,
+    "gamma": 1.4997,
+    "argmax_agrees_with_chordal_argmin": 80,
+    "min_delta_kernel": 0,
+    "sum_delta_kernel": 23.449,
+    "mean_rkhs_step2": 0.86934,
+    "mmd2_before": 0.53269,
+    "mmd2_reduction_joint": 0.35685,
+    "mmd2_reduction_sum_of_singles": 0.47528,
+    "interaction": -0.11843
+   }
+  ]
+ },
+ "sphere_curve": {
+  "mean_direction": 0.69982,
+  "pca_geodesic": 0.67751,
+  "clipped": 0,
+  "kernel_curve": [
+   {
+    "h": 0.05,
+    "residual": 0.69084
+   },
+   {
+    "h": 0.1,
+    "residual": 0.6807
+   },
+   {
+    "h": 0.2,
+    "residual": 0.67976
+   }
+  ]
+ },
+ "bank": "Onto-Explorer curated terms",
+ "provenance": {
+  "url": "https://onto-explorer.codesupreme.ai/",
+  "content_sha256": "f23a1debb1e974a27751b0a24aaffe2050acabe54069f1285ec01e5efe16ffd6",
+  "vocabularies": 12,
+  "terms": 165,
+  "concept_groups": 10,
+  "vocab_relations": [
+   [
+    "schema",
+    "foaf",
+    "overlap"
+   ],
+   [
+    "schema",
+    "dcterms",
+    "overlap"
+   ],
+   [
+    "schema",
+    "skos",
+    "complement"
+   ],
+   [
+    "schema",
+    "geo",
+    "stepup"
+   ],
+   [
+    "schema",
+    "qudt",
+    "stepup"
+   ],
+   [
+    "foaf",
+    "schema",
+    "overlap"
+   ],
+   [
+    "foaf",
+    "sioc",
+    "complement"
+   ],
+   [
+    "foaf",
+    "org",
+    "stepup"
+   ],
+   [
+    "foaf",
+    "prov",
+    "complement"
+   ],
+   [
+    "org",
+    "foaf",
+    "complement"
+   ],
+   [
+    "org",
+    "schema",
+    "overlap"
+   ],
+   [
+    "org",
+    "time",
+    "complement"
+   ],
+   [
+    "skos",
+    "dcterms",
+    "complement"
+   ],
+   [
+    "skos",
+    "dcat",
+    "complement"
+   ],
+   [
+    "skos",
+    "schema",
+    "complement"
+   ],
+   [
+    "dcterms",
+    "skos",
+    "complement"
+   ],
+   [
+    "dcterms",
+    "prov",
+    "stepup"
+   ],
+   [
+    "dcterms",
+    "odrl",
+    "stepup"
+   ],
+   [
+    "dcterms",
+    "schema",
+    "overlap"
+   ],
+   [
+    "prov",
+    "dcterms",
+    "overlap"
+   ],
+   [
+    "prov",
+    "foaf",
+    "complement"
+   ],
+   [
+    "prov",
+    "time",
+    "complement"
+   ],
+   [
+    "time",
+    "schema",
+    "overlap"
+   ],
+   [
+    "time",
+    "prov",
+    "complement"
+   ],
+   [
+    "time",
+    "org",
+    "complement"
+   ],
+   [
+    "geo",
+    "schema",
+    "overlap"
+   ],
+   [
+    "geo",
+    "dcat",
+    "complement"
+   ],
+   [
+    "geo",
+    "qudt",
+    "complement"
+   ],
+   [
+    "dcat",
+    "dcterms",
+    "complement"
+   ],
+   [
+    "dcat",
+    "skos",
+    "complement"
+   ],
+   [
+    "dcat",
+    "prov",
+    "complement"
+   ],
+   [
+    "dcat",
+    "schema",
+    "overlap"
+   ],
+   [
+    "odrl",
+    "dcterms",
+    "overlap"
+   ],
+   [
+    "odrl",
+    "schema",
+    "overlap"
+   ],
+   [
+    "odrl",
+    "foaf",
+    "complement"
+   ],
+   [
+    "qudt",
+    "schema",
+    "overlap"
+   ],
+   [
+    "qudt",
+    "prov",
+    "complement"
+   ],
+   [
+    "qudt",
+    "dcat",
+    "complement"
+   ],
+   [
+    "sioc",
+    "foaf",
+    "complement"
+   ],
+   [
+    "sioc",
+    "skos",
+    "complement"
+   ],
+   [
+    "sioc",
+    "odrl",
+    "stepup"
+   ],
+   [
+    "sioc",
+    "schema",
+    "overlap"
+   ]
+  ],
+  "model": "@cf/baai/bge-m3",
+  "embedded_utc": "2026-11-30T16:35:41.148Z",
+  "batches": [
+   {
+    "start": 0,
+    "shape": [
+     24,
+     1024
+    ],
+    "pooling": "cls"
+   },
+   {
+    "start": 24,
+    "shape": [
+     24,
+     1024
+    ],
+    "pooling": "cls"
+   },
+   {
+    "start": 48,
+    "shape": [
+     24,
+     1024
+    ],
+    "pooling": "cls"
+   },
+   {
+    "start": 72,
+    "shape": [
+     24,
+     1024
+    ],
+    "pooling": "cls"
+   },
+   {
+    "start": 96,
+    "shape": [
+     24,
+     1024
+    ],
+    "pooling": "cls"
+   },
+   {
+    "start": 120,
+    "shape": [
+     24,
+     1024
+    ],
+    "pooling": "cls"
+   },
+   {
+    "start": 144,
+    "shape": [
+     21,
+     1024
+    ],
+    "pooling": "cls"
+   }
+  ],
+  "texts_sha256": "ecf0d5b74ca6f0b3885aa26590e2c8ca700ae8694ad80b7e2818993d5df7ac6a",
+  "code": {
+   "commit": "302fdf7",
+   "function_sha256_all": "6558f15d15fbac231e81191c05152c756c435791c49d720ca69a8095482277d0",
+   "runner": "Cloudflare API sandbox (tools/rbf-field/sandbox.mjs onto 999)"
+  }
+ }
+}

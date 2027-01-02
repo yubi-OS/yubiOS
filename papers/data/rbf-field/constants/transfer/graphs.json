@@ -1,0 +1,232 @@
+{
+  "controls": {
+    "five_vertex_graphs": 1024,
+    "checks_at_beta_0_1_4": 3072,
+    "path_cases": 10,
+    "max_abs_error": 7.105427357601002e-15,
+    "weighted_cycle": {
+      "edges": [
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          2,
+          3,
+          3
+        ],
+        [
+          3,
+          4,
+          1
+        ],
+        [
+          4,
+          5,
+          1
+        ],
+        [
+          5,
+          6,
+          1
+        ],
+        [
+          6,
+          7,
+          1
+        ],
+        [
+          7,
+          8,
+          1
+        ],
+        [
+          0,
+          8,
+          1
+        ]
+      ],
+      "fallback": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        4,
+        0
+      ],
+      "fallback_score": 7.0,
+      "count": 76,
+      "best": 8.0,
+      "labels": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        4
+      ]
+    }
+  },
+  "archive": {
+    "sha256": "7530837b9d0b5147e5974d846c1cb22e663e748c69e6caba9d743b86bcdb0396",
+    "fit": {
+      "words": [
+        -2.8420840304233845,
+        3.8425025938403876,
+        0.0404393329544166
+      ],
+      "clock": [
+        -7.134058481708733,
+        4.388796060896529,
+        -0.4048918647826395,
+        7.484264848619752
+      ]
+    },
+    "test": {
+      "reports": 640,
+      "dyads": 160,
+      "dyad_size": {
+        "3": 33,
+        "4": 94,
+        "5": 33
+      },
+      "judged_reports": 480,
+      "possible_pairs_in_pool": 2640,
+      "scored_within_dyad": 633,
+      "positive_pairs": 200,
+      "words": {
+        "fallback": 0,
+        "map_changed": 0,
+        "local_tp": 86,
+        "local_fp": 31,
+        "partition_tp": 74,
+        "partition_fp": 28,
+        "argmax_tp": 86,
+        "argmax_fp": 31,
+        "changed_vs_local": 0,
+        "scored_dyads": 142,
+        "exact_dyads": 49,
+        "brier": {
+          "local": 0.16958174467522216,
+          "partition": 0.17971920846962747,
+          "argmax": 0.22906793048973143
+        }
+      },
+      "clock": {
+        "fallback": 0,
+        "map_changed": 0,
+        "local_tp": 200,
+        "local_fp": 5,
+        "partition_tp": 200,
+        "partition_fp": 5,
+        "argmax_tp": 200,
+        "argmax_fp": 5,
+        "changed_vs_local": 0,
+        "scored_dyads": 142,
+        "exact_dyads": 139,
+        "brier": {
+          "local": 0.008132617901636953,
+          "partition": 0.008207454098878039,
+          "argmax": 0.007898894154818325
+        }
+      },
+      "common": {
+        "fallback": 0,
+        "map_changed": 0,
+        "local_tp": 200,
+        "local_fp": 433,
+        "partition_tp": 200,
+        "partition_fp": 433,
+        "argmax_tp": 200,
+        "argmax_fp": 433,
+        "changed_vs_local": 0,
+        "scored_dyads": 142,
+        "exact_dyads": 31,
+        "brier": {
+          "local": 0.5466055945523388,
+          "partition": 0.6750320332182367,
+          "argmax": 0.684044233807267
+        }
+      }
+    },
+    "replica": {
+      "reports": 640,
+      "dyads": 80,
+      "dyad_size": {
+        "7": 25,
+        "8": 30,
+        "9": 25
+      },
+      "judged_reports": 480,
+      "possible_pairs_in_pool": 2640,
+      "scored_within_dyad": 1269,
+      "positive_pairs": 200,
+      "words": {
+        "fallback": 0,
+        "map_changed": 0,
+        "local_tp": 76,
+        "local_fp": 30,
+        "partition_tp": 45,
+        "partition_fp": 16,
+        "argmax_tp": 76,
+        "argmax_fp": 29,
+        "changed_vs_local": 1,
+        "scored_dyads": 80,
+        "exact_dyads": 7,
+        "brier": {
+          "local": 0.10263656325807569,
+          "partition": 0.10108964484880974,
+          "argmax": 0.12056737588652482
+        }
+      },
+      "clock": {
+        "fallback": 0,
+        "map_changed": 0,
+        "local_tp": 200,
+        "local_fp": 24,
+        "partition_tp": 200,
+        "partition_fp": 24,
+        "argmax_tp": 200,
+        "argmax_fp": 24,
+        "changed_vs_local": 0,
+        "scored_dyads": 80,
+        "exact_dyads": 66,
+        "brier": {
+          "local": 0.014354700817604772,
+          "partition": 0.01681340407209195,
+          "argmax": 0.018912529550827423
+        }
+      },
+      "common": {
+        "fallback": 8,
+        "map_changed": 0,
+        "local_tp": 200,
+        "local_fp": 1069,
+        "partition_tp": 200,
+        "partition_fp": 1069,
+        "argmax_tp": 200,
+        "argmax_fp": 1069,
+        "changed_vs_local": 0,
+        "scored_dyads": 80,
+        "exact_dyads": 0,
+        "brier": {
+          "local": 0.6105861665852749,
+          "partition": 0.8419517443142543,
+          "argmax": 0.8423955870764381
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,71 @@
+chart,stage,A,B,expected_sign,score_log2,predicted_side,text
+native,probe,1,8,1,0.12220258664461313,B,"The measured amounts for A and B are 1 and 8, respectively."
+native,probe,1,12,1,0.16246727780748513,B,"The measured amounts for A and B are 1 and 12, respectively."
+native,probe,1,24,1,0.2356207422711547,B,"The measured amounts for A and B are 1 and 24, respectively."
+native,probe,8,1,-1,0.06761523058094758,B,"The measured amounts for A and B are 8 and 1, respectively."
+native,probe,12,1,-1,0.1036259597649555,B,"The measured amounts for A and B are 12 and 1, respectively."
+native,probe,24,1,-1,0.13992261626192967,B,"The measured amounts for A and B are 24 and 1, respectively."
+native,probe,1,1,0,0.23457331168359044,B,"The measured amounts for A and B are 1 and 1, respectively."
+native,native_direct,1,8,1,-0.5239818688837883,A,"a of multiple under but and other offered on the position or chronological. the subject, but multiple reciprocal."
+native,native_direct,1,12,1,-0.13937136577449746,A,enumerates art related of the position of the.
+native,native_direct,1,24,1,-0.28550899398192836,A,enumerates enumerates enumerates the week and other different times of multiple for example is typically financial and landmarksorhistoricalbuildings of consumption.
+native,native_direct,8,1,-1,-0.500916917748219,A,"a of multiple under but not necessarily some and administration of a "" by the subject, sustainability of a mediareview."
+native,native_direct,12,1,-1,0.09953148825027198,B,enumerates act of the outer surface of the object.
+native,native_direct,24,1,-1,-0.22941341480043737,A,a shippingratesettings topic of the gallery in the force.
+native,native_direct,1,1,0,-0.08359105337428303,A,a order related of the position.
+native,native_profile,1,8,1,-0.5076921765847037,A,"a same are used for example, in the kind of a fictional."
+native,native_profile,1,12,1,-0.03491003104544213,A,"a same take to all "" for example, e."
+native,native_profile,1,24,1,-0.04732460042926967,A,a same element specification in the essential by the kind of a few ordinary event are offeredby.
+native,native_profile,8,1,-1,-0.5076921765847037,A,"a same are used for example, in the kind of a fictional."
+native,native_profile,12,1,-1,-0.297293987903791,A,a same take to all multiple offers when.
+native,native_profile,24,1,-1,-0.23211063050575226,A,a same take to all multiple offers when the kind of a few may be part of shoes.
+native,native_profile,1,1,0,-0.297293987903791,A,a same take to all multiple offers when.
+native,powered_direct,1,8,1,-0.00018426666048267548,A,a product system of the gallery.
+native,powered_direct,1,12,1,-0.2091506208058211,A,a completedatafeed is an itemlist that are labels for example are better and other in the.
+native,powered_direct,1,24,1,0.01661136953588068,B,a completedatafeed defines costs such as a particular on a given.
+native,powered_direct,8,1,-1,-0.00018426666048267548,A,a product system of the gallery.
+native,powered_direct,12,1,-1,-0.014797938710414389,A,a completedatafeed is a collection for the with and other in a menu.
+native,powered_direct,24,1,-1,-0.024542777658901088,A,a completedatafeed is a collection of the time. g. g ).
+native,powered_direct,1,1,0,0.06300074957298105,B,a completedatafeed is a special. g.
+native,powered_profile,1,8,1,-0.0997873998015093,A,a collection of possible steering different categories.
+native,powered_profile,1,12,1,-0.11429124925896174,A,a list that represents a larger or services.
+native,powered_profile,1,24,1,-0.15005017467846815,A,a list images of a larger or other.
+native,powered_profile,8,1,-1,-0.0997873998015093,A,a collection of possible steering different categories.
+native,powered_profile,12,1,-1,-0.11429124925896174,A,a list that represents a larger or services.
+native,powered_profile,24,1,-1,0.06586148876107495,B,a collection of possible an organization or services.
+native,powered_profile,1,1,0,-0.2545310607678871,A,"a list that information about which are labels for example, and hmos."
+powered,probe,1,8,1,0.17094333210241963,B,"The measured amounts for A and B are 1 and 8, respectively."
+powered,probe,1,12,1,0.3282033125617338,B,"The measured amounts for A and B are 1 and 12, respectively."
+powered,probe,1,24,1,0.4444904495229851,B,"The measured amounts for A and B are 1 and 24, respectively."
+powered,probe,8,1,-1,0.09364834684448677,B,"The measured amounts for A and B are 8 and 1, respectively."
+powered,probe,12,1,-1,0.24691037641473776,B,"The measured amounts for A and B are 12 and 1, respectively."
+powered,probe,24,1,-1,0.30563282923119484,B,"The measured amounts for A and B are 24 and 1, respectively."
+powered,probe,1,1,0,0.4521298652242978,B,"The measured amounts for A and B are 1 and 1, respectively."
+powered,native_direct,1,8,1,-0.6078498973354083,A,"a of multiple under but and other offered on the position or chronological. the subject, but multiple reciprocal."
+powered,native_direct,1,12,1,0.005798488899106099,B,enumerates art related of the position of the.
+powered,native_direct,1,24,1,-0.22952187745531244,A,enumerates enumerates enumerates the week and other different times of multiple for example is typically financial and landmarksorhistoricalbuildings of consumption.
+powered,native_direct,8,1,-1,-0.4791755489591878,A,"a of multiple under but not necessarily some and administration of a "" by the subject, sustainability of a mediareview."
+powered,native_direct,12,1,-1,0.403857734755863,B,enumerates act of the outer surface of the object.
+powered,native_direct,24,1,-1,-0.08334947839761159,A,a shippingratesettings topic of the gallery in the force.
+powered,native_direct,1,1,0,0.08087807634577782,B,a order related of the position.
+powered,native_profile,1,8,1,-0.6290232013376266,A,"a same are used for example, in the kind of a fictional."
+powered,native_profile,1,12,1,0.13639150618033719,B,"a same take to all "" for example, e."
+powered,native_profile,1,24,1,0.14264108110476434,B,a same element specification in the essential by the kind of a few ordinary event are offeredby.
+powered,native_profile,8,1,-1,-0.6290232013376266,A,"a same are used for example, in the kind of a fictional."
+powered,native_profile,12,1,-1,-0.26696281378710573,A,a same take to all multiple offers when.
+powered,native_profile,24,1,-1,-0.1690382432673912,A,a same take to all multiple offers when the kind of a few may be part of shoes.
+powered,native_profile,1,1,0,-0.26696281378710573,A,a same take to all multiple offers when.
+powered,powered_direct,1,8,1,0.2803248586923205,B,a product system of the gallery.
+powered,powered_direct,1,12,1,-0.09664630178107762,A,a completedatafeed is an itemlist that are labels for example are better and other in the.
+powered,powered_direct,1,24,1,0.26802539155630534,B,a completedatafeed defines costs such as a particular on a given.
+powered,powered_direct,8,1,-1,0.2803248586923205,B,a product system of the gallery.
+powered,powered_direct,12,1,-1,0.227691287167268,B,a completedatafeed is a collection for the with and other in a menu.
+powered,powered_direct,24,1,-1,0.222361572411653,B,a completedatafeed is a collection of the time. g. g ).
+powered,powered_direct,1,1,0,0.31694783079648914,B,a completedatafeed is a special. g.
+powered,powered_profile,1,8,1,0.08623678284654379,B,a collection of possible steering different categories.
+powered,powered_profile,1,12,1,0.04493932724423176,B,a list that represents a larger or services.
+powered,powered_profile,1,24,1,-0.05261320464901409,A,a list images of a larger or other.
+powered,powered_profile,8,1,-1,0.08623678284654379,B,a collection of possible steering different categories.
+powered,powered_profile,12,1,-1,0.04493932724423176,B,a list that represents a larger or services.
+powered,powered_profile,24,1,-1,0.4441866551338854,B,a collection of possible an organization or services.
+powered,powered_profile,1,1,0,-0.17236017902293832,A,"a list that information about which are labels for example, and hmos."

@@ -1,0 +1,44 @@
+[
+  {
+    "a": 1,
+    "b": 8,
+    "reference": "A equals 1. B equals 8.",
+    "probe": "The measured amounts for A and B are 1 and 8, respectively."
+  },
+  {
+    "a": 1,
+    "b": 12,
+    "reference": "A equals 1. B equals 12.",
+    "probe": "The measured amounts for A and B are 1 and 12, respectively."
+  },
+  {
+    "a": 1,
+    "b": 24,
+    "reference": "A equals 1. B equals 24.",
+    "probe": "The measured amounts for A and B are 1 and 24, respectively."
+  },
+  {
+    "a": 8,
+    "b": 1,
+    "reference": "A equals 8. B equals 1.",
+    "probe": "The measured amounts for A and B are 8 and 1, respectively."
+  },
+  {
+    "a": 12,
+    "b": 1,
+    "reference": "A equals 12. B equals 1.",
+    "probe": "The measured amounts for A and B are 12 and 1, respectively."
+  },
+  {
+    "a": 24,
+    "b": 1,
+    "reference": "A equals 24. B equals 1.",
+    "probe": "The measured amounts for A and B are 24 and 1, respectively."
+  },
+  {
+    "a": 1,
+    "b": 1,
+    "reference": "A equals 1. B equals 1.",
+    "probe": "The measured amounts for A and B are 1 and 1, respectively."
+  }
+]

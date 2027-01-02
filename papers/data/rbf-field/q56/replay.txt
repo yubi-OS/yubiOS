@@ -1,0 +1,25 @@
+Clean extraction of ssm-q56-replay.zip
+378 archive checksums passed
+45 isolated tests passed
+Matched lists.json
+Matched new-lock.json
+Fitted 8507 references ad408165aacc84c9c9230e3ed0e41105e91b577fd5436e6bec9a7002927049a0
+Matched fit.json
+Matched choices.json
+Matched results.json
+Matched rows.json
+Matched mirror-lock.json
+Matched mirror-vectors.json
+Matched mirror-choices.json
+Matched mirror-rows.json
+Matched pair-results.json
+Matched runtime.json
+Replay completed successfully.
+
+efba60fe0ce1f4dc74cfcd98b9864c294449051e063e6f3c39b966e1fcb56c29  ssm-q56-kit.zip
+87bfa1e4f12cd5fa3080b08fef968f3ba19e44de185caa87a7e3a34f91e93c45  ssm-q56-replay.zip
+dc1bc06e0508ea44c6f0a1eb1adfb097265355ecd66739b1cbdf4e8d93ce351f  ssm-q56.html
+
+Local formatting checks on Q50 through Q56
+264 inline and 66 display expressions passed cmark-gfm and MathJax 3 (base and AMS).
+All 330 expressions also passed KaTeX. No live GitHub browser check.

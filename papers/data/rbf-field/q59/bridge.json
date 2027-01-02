@@ -1,0 +1,51 @@
+{
+  "fusion": {
+    "cases": 746496,
+    "false_exclusion": 15084,
+    "joint": 281700,
+    "possible": 602496,
+    "verdict": 115752
+  },
+  "interaction": {
+    "cases": 746496,
+    "false_exclusion": 13200,
+    "joint": 212364,
+    "possible": 602496,
+    "verdict": 93414
+  },
+  "interaction_lens": {
+    "cases": 746496,
+    "false_exclusion": 13200,
+    "joint": 212364,
+    "possible": 602496,
+    "verdict": 93414
+  },
+  "linear": {
+    "cases": 746496,
+    "false_exclusion": 13536,
+    "joint": 217620,
+    "possible": 602496,
+    "verdict": 94638
+  },
+  "projected": {
+    "cases": 746496,
+    "false_exclusion": 16866,
+    "joint": 298008,
+    "possible": 602496,
+    "verdict": 121764
+  },
+  "q56": {
+    "cases": 746496,
+    "false_exclusion": 17730,
+    "joint": 247392,
+    "possible": 602496,
+    "verdict": 102870
+  },
+  "relative": {
+    "cases": 746496,
+    "false_exclusion": 37110,
+    "joint": 476484,
+    "possible": 602496,
+    "verdict": 201990
+  }
+}

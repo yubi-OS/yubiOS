@@ -1,0 +1,5 @@
+# Q65c · Joint confirmation
+
+Use the identical [registered protocol](../PLAN.md) and the frozen [second source amendment](../EVIDENCE.md). This is a separate full trial. No early stopping on a subset, no changes to the vector selector or the source predicate test and no pooling with development data. Include previous Q65c nonassertions in the historical regression. Keep the same 16 dyads per family, one-word context edits, four constructions, two directions and two polarities. Use unambiguous evidence in the transfer clauses. The attributed-clerk result from the first study remains a separate limitation.
+
+Require every original vector, preservation, assertion and passive condition on this single trial. Include pre-menu safety, the independently written 168 reports and all original paired controls. The after-the-fact alternative predicate blend is excluded. A pass would apply to the tested inventory and the two explicit input modes. The experiment does not authorize turning a vector proposal into a verified premise.

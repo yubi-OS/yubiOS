@@ -1,0 +1,13 @@
+{
+  "checked": {
+    "joint60": 512,
+    "joint60x": 512,
+    "q56": 512,
+    "q56x": 512
+  },
+  "max_center_error": 1.3877787807814457e-16,
+  "max_coefficient_error": 5.033085059835685e-12,
+  "max_scores_error": 1.0387246618392965e-12,
+  "queries": 512,
+  "training": 1536
+}

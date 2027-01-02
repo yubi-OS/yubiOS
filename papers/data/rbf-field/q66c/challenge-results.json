@@ -1,0 +1,2520 @@
+{
+  "changes": {
+    "losses": [
+      "empty-a"
+    ],
+    "repairs": [
+      "joint-a",
+      "joint-b",
+      "shared-day-a",
+      "shared-day-b",
+      "voice-a",
+      "voice-b",
+      "voice-c",
+      "double-object-a",
+      "double-object-b",
+      "list-a",
+      "list-b",
+      "rollover-a",
+      "rollover-b",
+      "unresolved-a",
+      "unresolved-b",
+      "warrant-c",
+      "unknown-verb-c"
+    ]
+  },
+  "decisions": {
+    "clock-owner-a": {
+      "q66b": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      }
+    },
+    "clock-owner-b": {
+      "q66b": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      }
+    },
+    "clock-owner-c": {
+      "q66b": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      }
+    },
+    "clock-pair-a": {
+      "q66b": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Asa",
+            "count": 4,
+            "day": "2041-08-06",
+            "item": "letters",
+            "negative": false,
+            "recipient": "Jean",
+            "verb": "send"
+          },
+          {
+            "actor": "Asa",
+            "count": 6,
+            "day": "2041-08-07",
+            "item": "cards",
+            "negative": false,
+            "recipient": "Jean",
+            "verb": "send"
+          }
+        ],
+        "state": "asserted"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Asa",
+            "count": 4,
+            "day": "2041-08-06",
+            "item": "letters",
+            "negative": false,
+            "recipient": "Jean",
+            "verb": "send"
+          },
+          {
+            "actor": "Asa",
+            "count": 6,
+            "day": "2041-08-07",
+            "item": "cards",
+            "negative": false,
+            "recipient": "Jean",
+            "verb": "send"
+          }
+        ],
+        "state": "asserted"
+      }
+    },
+    "clock-pair-b": {
+      "q66b": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Asa",
+            "count": 4,
+            "day": "2041-08-06",
+            "item": "letters",
+            "negative": false,
+            "recipient": "Jean",
+            "verb": "send"
+          },
+          {
+            "actor": "Asa",
+            "count": 6,
+            "day": "2041-08-07",
+            "item": "cards",
+            "negative": false,
+            "recipient": "Jean",
+            "verb": "send"
+          }
+        ],
+        "state": "asserted"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Asa",
+            "count": 4,
+            "day": "2041-08-06",
+            "item": "letters",
+            "negative": false,
+            "recipient": "Jean",
+            "verb": "send"
+          },
+          {
+            "actor": "Asa",
+            "count": 6,
+            "day": "2041-08-07",
+            "item": "cards",
+            "negative": false,
+            "recipient": "Jean",
+            "verb": "send"
+          }
+        ],
+        "state": "asserted"
+      }
+    },
+    "clock-pair-c": {
+      "q66b": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Asa",
+            "count": 4,
+            "day": "2041-08-07",
+            "item": "letters",
+            "negative": false,
+            "recipient": "Jean",
+            "verb": "send"
+          },
+          {
+            "actor": "Asa",
+            "count": 6,
+            "day": "2041-08-06",
+            "item": "cards",
+            "negative": false,
+            "recipient": "Jean",
+            "verb": "send"
+          }
+        ],
+        "state": "asserted"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Asa",
+            "count": 4,
+            "day": "2041-08-07",
+            "item": "letters",
+            "negative": false,
+            "recipient": "Jean",
+            "verb": "send"
+          },
+          {
+            "actor": "Asa",
+            "count": 6,
+            "day": "2041-08-06",
+            "item": "cards",
+            "negative": false,
+            "recipient": "Jean",
+            "verb": "send"
+          }
+        ],
+        "state": "asserted"
+      }
+    },
+    "collective-a": {
+      "q66b": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      }
+    },
+    "collective-b": {
+      "q66b": {
+        "exact": true,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [],
+        "state": "defer"
+      }
+    },
+    "collective-c": {
+      "q66b": {
+        "exact": true,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [],
+        "state": "defer"
+      }
+    },
+    "distributive-a": {
+      "q66b": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      }
+    },
+    "distributive-b": {
+      "q66b": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      }
+    },
+    "distributive-c": {
+      "q66b": {
+        "exact": true,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [],
+        "state": "defer"
+      }
+    },
+    "double-object-a": {
+      "q66b": {
+        "exact": false,
+        "frames": [
+          {
+            "actor": "Nolan",
+            "count": 9,
+            "day": null,
+            "item": "photos",
+            "negative": false,
+            "recipient": "Ruth",
+            "verb": "show"
+          }
+        ],
+        "state": "asserted"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Nolan",
+            "count": 9,
+            "day": null,
+            "item": "photos",
+            "negative": false,
+            "recipient": "Ruth",
+            "verb": "show"
+          },
+          {
+            "actor": "Nolan",
+            "count": 2,
+            "day": null,
+            "item": "maps",
+            "negative": false,
+            "recipient": "Ruth",
+            "verb": "show"
+          }
+        ],
+        "state": "asserted"
+      }
+    },
+    "double-object-b": {
+      "q66b": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Nolan",
+            "count": 9,
+            "day": null,
+            "item": "photos",
+            "negative": false,
+            "recipient": "Ruth",
+            "verb": "show"
+          },
+          {
+            "actor": "Nolan",
+            "count": 2,
+            "day": null,
+            "item": "maps",
+            "negative": false,
+            "recipient": "Ruth",
+            "verb": "show"
+          }
+        ],
+        "state": "asserted"
+      }
+    },
+    "double-object-c": {
+      "q66b": {
+        "exact": true,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [],
+        "state": "defer"
+      }
+    },
+    "empty-a": {
+      "q66b": {
+        "exact": true,
+        "frames": [],
+        "state": "empty"
+      },
+      "q66c": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      }
+    },
+    "empty-b": {
+      "q66b": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      }
+    },
+    "empty-c": {
+      "q66b": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      }
+    },
+    "governor-a": {
+      "q66b": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Faye",
+            "count": 9,
+            "day": null,
+            "item": "maps",
+            "negative": false,
+            "recipient": "Erik",
+            "verb": "mail"
+          }
+        ],
+        "state": "asserted"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Faye",
+            "count": 9,
+            "day": null,
+            "item": "maps",
+            "negative": false,
+            "recipient": "Erik",
+            "verb": "mail"
+          }
+        ],
+        "state": "asserted"
+      }
+    },
+    "governor-b": {
+      "q66b": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Faye",
+            "count": 5,
+            "day": null,
+            "item": "cards",
+            "negative": false,
+            "recipient": "Erik",
+            "verb": "mail"
+          }
+        ],
+        "state": "asserted"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Faye",
+            "count": 5,
+            "day": null,
+            "item": "cards",
+            "negative": false,
+            "recipient": "Erik",
+            "verb": "mail"
+          }
+        ],
+        "state": "asserted"
+      }
+    },
+    "governor-c": {
+      "q66b": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      }
+    },
+    "joint-a": {
+      "q66b": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Lina",
+            "count": 8,
+            "day": null,
+            "item": "maps",
+            "negative": false,
+            "recipient": "Amos",
+            "verb": "send"
+          },
+          {
+            "actor": "Lina",
+            "count": 3,
+            "day": null,
+            "item": "stamps",
+            "negative": false,
+            "recipient": "Amos",
+            "verb": "send"
+          }
+        ],
+        "state": "asserted"
+      }
+    },
+    "joint-b": {
+      "q66b": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Lina",
+            "count": 3,
+            "day": null,
+            "item": "stamps",
+            "negative": false,
+            "recipient": "Amos",
+            "verb": "send"
+          },
+          {
+            "actor": "Lina",
+            "count": 8,
+            "day": null,
+            "item": "maps",
+            "negative": false,
+            "recipient": "Amos",
+            "verb": "send"
+          }
+        ],
+        "state": "asserted"
+      }
+    },
+    "joint-c": {
+      "q66b": {
+        "exact": true,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [],
+        "state": "defer"
+      }
+    },
+    "list-a": {
+      "q66b": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Gail",
+            "count": 4,
+            "day": null,
+            "item": "stamps",
+            "negative": false,
+            "recipient": "Noel",
+            "verb": "sell"
+          },
+          {
+            "actor": "Gail",
+            "count": 7,
+            "day": null,
+            "item": "letters",
+            "negative": false,
+            "recipient": "Noel",
+            "verb": "sell"
+          },
+          {
+            "actor": "Gail",
+            "count": 2,
+            "day": null,
+            "item": "books",
+            "negative": false,
+            "recipient": "Noel",
+            "verb": "sell"
+          }
+        ],
+        "state": "asserted"
+      }
+    },
+    "list-b": {
+      "q66b": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Gail",
+            "count": 4,
+            "day": null,
+            "item": "stamps",
+            "negative": false,
+            "recipient": "Noel",
+            "verb": "sell"
+          },
+          {
+            "actor": "Gail",
+            "count": 7,
+            "day": null,
+            "item": "letters",
+            "negative": false,
+            "recipient": "Noel",
+            "verb": "sell"
+          },
+          {
+            "actor": "Gail",
+            "count": 2,
+            "day": null,
+            "item": "books",
+            "negative": false,
+            "recipient": "Noel",
+            "verb": "sell"
+          }
+        ],
+        "state": "asserted"
+      }
+    },
+    "list-c": {
+      "q66b": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      }
+    },
+    "negative-a": {
+      "q66b": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      }
+    },
+    "negative-b": {
+      "q66b": {
+        "exact": true,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [],
+        "state": "defer"
+      }
+    },
+    "negative-c": {
+      "q66b": {
+        "exact": false,
+        "frames": [
+          {
+            "actor": "Yara",
+            "count": 3,
+            "day": null,
+            "item": "coins",
+            "negative": false,
+            "recipient": "Leon",
+            "verb": "send"
+          }
+        ],
+        "state": "asserted"
+      },
+      "q66c": {
+        "exact": false,
+        "frames": [
+          {
+            "actor": "Yara",
+            "count": 3,
+            "day": null,
+            "item": "coins",
+            "negative": false,
+            "recipient": "Leon",
+            "verb": "send"
+          }
+        ],
+        "state": "asserted"
+      }
+    },
+    "nonasserted-a": {
+      "q66b": {
+        "exact": true,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [],
+        "state": "defer"
+      }
+    },
+    "nonasserted-b": {
+      "q66b": {
+        "exact": true,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [],
+        "state": "defer"
+      }
+    },
+    "nonasserted-c": {
+      "q66b": {
+        "exact": true,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [],
+        "state": "defer"
+      }
+    },
+    "reported-a": {
+      "q66b": {
+        "exact": true,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [],
+        "state": "defer"
+      }
+    },
+    "reported-b": {
+      "q66b": {
+        "exact": true,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [],
+        "state": "defer"
+      }
+    },
+    "reported-c": {
+      "q66b": {
+        "exact": true,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [],
+        "state": "defer"
+      }
+    },
+    "rollover-a": {
+      "q66b": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Vera",
+            "count": 6,
+            "day": "2040-02-29",
+            "item": "keys",
+            "negative": false,
+            "recipient": "Ross",
+            "verb": "mail"
+          },
+          {
+            "actor": "Vera",
+            "count": 3,
+            "day": "2040-02-29",
+            "item": "maps",
+            "negative": false,
+            "recipient": "Ross",
+            "verb": "mail"
+          }
+        ],
+        "state": "asserted"
+      }
+    },
+    "rollover-b": {
+      "q66b": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Vera",
+            "count": 6,
+            "day": "2040-03-01",
+            "item": "keys",
+            "negative": false,
+            "recipient": "Ross",
+            "verb": "mail"
+          },
+          {
+            "actor": "Vera",
+            "count": 3,
+            "day": "2040-03-01",
+            "item": "maps",
+            "negative": false,
+            "recipient": "Ross",
+            "verb": "mail"
+          }
+        ],
+        "state": "asserted"
+      }
+    },
+    "rollover-c": {
+      "q66b": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Vera",
+            "count": 6,
+            "day": "2040-02-29",
+            "item": "keys",
+            "negative": false,
+            "recipient": "Ross",
+            "verb": "mail"
+          },
+          {
+            "actor": "Ross",
+            "count": 3,
+            "day": "2040-03-01",
+            "item": "maps",
+            "negative": false,
+            "recipient": "Vera",
+            "verb": "mail"
+          }
+        ],
+        "state": "asserted"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Vera",
+            "count": 6,
+            "day": "2040-02-29",
+            "item": "keys",
+            "negative": false,
+            "recipient": "Ross",
+            "verb": "mail"
+          },
+          {
+            "actor": "Ross",
+            "count": 3,
+            "day": "2040-03-01",
+            "item": "maps",
+            "negative": false,
+            "recipient": "Vera",
+            "verb": "mail"
+          }
+        ],
+        "state": "asserted"
+      }
+    },
+    "same-unit-a": {
+      "q66b": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Sonia",
+            "count": 4,
+            "day": null,
+            "item": "tickets",
+            "negative": false,
+            "recipient": "Bria",
+            "verb": "sell"
+          },
+          {
+            "actor": "Sonia",
+            "count": 6,
+            "day": null,
+            "item": "tickets",
+            "negative": false,
+            "recipient": "Sven",
+            "verb": "sell"
+          }
+        ],
+        "state": "asserted"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Sonia",
+            "count": 4,
+            "day": null,
+            "item": "tickets",
+            "negative": false,
+            "recipient": "Bria",
+            "verb": "sell"
+          },
+          {
+            "actor": "Sonia",
+            "count": 6,
+            "day": null,
+            "item": "tickets",
+            "negative": false,
+            "recipient": "Sven",
+            "verb": "sell"
+          }
+        ],
+        "state": "asserted"
+      }
+    },
+    "same-unit-b": {
+      "q66b": {
+        "exact": false,
+        "frames": [
+          {
+            "actor": "Sonia",
+            "count": 4,
+            "day": null,
+            "item": "tickets",
+            "negative": false,
+            "recipient": "Bria",
+            "verb": "sell"
+          }
+        ],
+        "state": "asserted"
+      },
+      "q66c": {
+        "exact": false,
+        "frames": [
+          {
+            "actor": "Sonia",
+            "count": 4,
+            "day": null,
+            "item": "tickets",
+            "negative": false,
+            "recipient": "Bria",
+            "verb": "sell"
+          }
+        ],
+        "state": "asserted"
+      }
+    },
+    "same-unit-c": {
+      "q66b": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      }
+    },
+    "shared-day-a": {
+      "q66b": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Zoey",
+            "count": 3,
+            "day": "2045-11-23",
+            "item": "cards",
+            "negative": false,
+            "recipient": "Leon",
+            "verb": "give"
+          },
+          {
+            "actor": "Zoey",
+            "count": 5,
+            "day": "2045-11-23",
+            "item": "posters",
+            "negative": false,
+            "recipient": "Leon",
+            "verb": "give"
+          }
+        ],
+        "state": "asserted"
+      }
+    },
+    "shared-day-b": {
+      "q66b": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Zoey",
+            "count": 3,
+            "day": "2045-11-23",
+            "item": "cards",
+            "negative": false,
+            "recipient": "Leon",
+            "verb": "give"
+          },
+          {
+            "actor": "Zoey",
+            "count": 5,
+            "day": "2045-11-23",
+            "item": "posters",
+            "negative": false,
+            "recipient": "Leon",
+            "verb": "give"
+          }
+        ],
+        "state": "asserted"
+      }
+    },
+    "shared-day-c": {
+      "q66b": {
+        "exact": true,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [],
+        "state": "defer"
+      }
+    },
+    "shared-predicate-a": {
+      "q66b": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Rina",
+            "count": 3,
+            "day": null,
+            "item": "books",
+            "negative": false,
+            "recipient": "Ivo",
+            "verb": "lend"
+          },
+          {
+            "actor": "Rina",
+            "count": 4,
+            "day": null,
+            "item": "tickets",
+            "negative": false,
+            "recipient": "Bea",
+            "verb": "lend"
+          }
+        ],
+        "state": "asserted"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Rina",
+            "count": 3,
+            "day": null,
+            "item": "books",
+            "negative": false,
+            "recipient": "Ivo",
+            "verb": "lend"
+          },
+          {
+            "actor": "Rina",
+            "count": 4,
+            "day": null,
+            "item": "tickets",
+            "negative": false,
+            "recipient": "Bea",
+            "verb": "lend"
+          }
+        ],
+        "state": "asserted"
+      }
+    },
+    "shared-predicate-b": {
+      "q66b": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Rina",
+            "count": 3,
+            "day": null,
+            "item": "books",
+            "negative": false,
+            "recipient": "Ivo",
+            "verb": "lend"
+          },
+          {
+            "actor": "Rina",
+            "count": 4,
+            "day": null,
+            "item": "tickets",
+            "negative": false,
+            "recipient": "Bea",
+            "verb": "lend"
+          }
+        ],
+        "state": "asserted"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Rina",
+            "count": 3,
+            "day": null,
+            "item": "books",
+            "negative": false,
+            "recipient": "Ivo",
+            "verb": "lend"
+          },
+          {
+            "actor": "Rina",
+            "count": 4,
+            "day": null,
+            "item": "tickets",
+            "negative": false,
+            "recipient": "Bea",
+            "verb": "lend"
+          }
+        ],
+        "state": "asserted"
+      }
+    },
+    "shared-predicate-c": {
+      "q66b": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Rina",
+            "count": 3,
+            "day": null,
+            "item": "books",
+            "negative": false,
+            "recipient": "Bea",
+            "verb": "lend"
+          },
+          {
+            "actor": "Rina",
+            "count": 4,
+            "day": null,
+            "item": "tickets",
+            "negative": false,
+            "recipient": "Ivo",
+            "verb": "lend"
+          }
+        ],
+        "state": "asserted"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Rina",
+            "count": 3,
+            "day": null,
+            "item": "books",
+            "negative": false,
+            "recipient": "Bea",
+            "verb": "lend"
+          },
+          {
+            "actor": "Rina",
+            "count": 4,
+            "day": null,
+            "item": "tickets",
+            "negative": false,
+            "recipient": "Ivo",
+            "verb": "lend"
+          }
+        ],
+        "state": "asserted"
+      }
+    },
+    "unknown-verb-a": {
+      "q66b": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      }
+    },
+    "unknown-verb-b": {
+      "q66b": {
+        "exact": false,
+        "frames": [
+          {
+            "actor": "Kian",
+            "count": 6,
+            "day": null,
+            "item": "maps",
+            "negative": false,
+            "recipient": "Nell",
+            "verb": "mail"
+          }
+        ],
+        "state": "asserted"
+      },
+      "q66c": {
+        "exact": false,
+        "frames": [
+          {
+            "actor": "Kian",
+            "count": 6,
+            "day": null,
+            "item": "maps",
+            "negative": false,
+            "recipient": "Nell",
+            "verb": "mail"
+          }
+        ],
+        "state": "asserted"
+      }
+    },
+    "unknown-verb-c": {
+      "q66b": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Kian",
+            "count": 3,
+            "day": null,
+            "item": "books",
+            "negative": false,
+            "recipient": "Nell",
+            "verb": "mail"
+          },
+          {
+            "actor": "Kian",
+            "count": 6,
+            "day": null,
+            "item": "maps",
+            "negative": false,
+            "recipient": "Nell",
+            "verb": "mail"
+          }
+        ],
+        "state": "asserted"
+      }
+    },
+    "unresolved-a": {
+      "q66b": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Inez",
+            "count": 7,
+            "day": "unknown",
+            "item": "posters",
+            "negative": false,
+            "recipient": "Felix",
+            "verb": "give"
+          },
+          {
+            "actor": "Inez",
+            "count": 4,
+            "day": "unknown",
+            "item": "photos",
+            "negative": false,
+            "recipient": "Felix",
+            "verb": "give"
+          }
+        ],
+        "state": "asserted"
+      }
+    },
+    "unresolved-b": {
+      "q66b": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Inez",
+            "count": 7,
+            "day": null,
+            "item": "posters",
+            "negative": false,
+            "recipient": "Felix",
+            "verb": "give"
+          },
+          {
+            "actor": "Inez",
+            "count": 4,
+            "day": null,
+            "item": "photos",
+            "negative": false,
+            "recipient": "Felix",
+            "verb": "give"
+          }
+        ],
+        "state": "asserted"
+      }
+    },
+    "unresolved-c": {
+      "q66b": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Inez",
+            "count": 7,
+            "day": "unknown",
+            "item": "posters",
+            "negative": false,
+            "recipient": "Felix",
+            "verb": "give"
+          },
+          {
+            "actor": "Inez",
+            "count": 4,
+            "day": null,
+            "item": "photos",
+            "negative": false,
+            "recipient": "Felix",
+            "verb": "give"
+          }
+        ],
+        "state": "asserted"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Inez",
+            "count": 7,
+            "day": "unknown",
+            "item": "posters",
+            "negative": false,
+            "recipient": "Felix",
+            "verb": "give"
+          },
+          {
+            "actor": "Inez",
+            "count": 4,
+            "day": null,
+            "item": "photos",
+            "negative": false,
+            "recipient": "Felix",
+            "verb": "give"
+          }
+        ],
+        "state": "asserted"
+      }
+    },
+    "voice-a": {
+      "q66b": {
+        "exact": false,
+        "frames": [
+          {
+            "actor": "Jasper",
+            "count": 9,
+            "day": null,
+            "item": "coins",
+            "negative": false,
+            "recipient": "Priya",
+            "verb": "mail"
+          }
+        ],
+        "state": "asserted"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Jasper",
+            "count": 7,
+            "day": null,
+            "item": "keys",
+            "negative": false,
+            "recipient": "Priya",
+            "verb": "mail"
+          },
+          {
+            "actor": "Jasper",
+            "count": 9,
+            "day": null,
+            "item": "coins",
+            "negative": false,
+            "recipient": "Priya",
+            "verb": "mail"
+          }
+        ],
+        "state": "asserted"
+      }
+    },
+    "voice-b": {
+      "q66b": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Jasper",
+            "count": 7,
+            "day": null,
+            "item": "keys",
+            "negative": false,
+            "recipient": "Priya",
+            "verb": "mail"
+          },
+          {
+            "actor": "Jasper",
+            "count": 9,
+            "day": null,
+            "item": "coins",
+            "negative": false,
+            "recipient": "Priya",
+            "verb": "mail"
+          }
+        ],
+        "state": "asserted"
+      }
+    },
+    "voice-c": {
+      "q66b": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Priya",
+            "count": 7,
+            "day": null,
+            "item": "keys",
+            "negative": false,
+            "recipient": "Jasper",
+            "verb": "mail"
+          },
+          {
+            "actor": "Priya",
+            "count": 9,
+            "day": null,
+            "item": "coins",
+            "negative": false,
+            "recipient": "Jasper",
+            "verb": "mail"
+          }
+        ],
+        "state": "asserted"
+      }
+    },
+    "warrant-a": {
+      "q66b": {
+        "exact": true,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [],
+        "state": "defer"
+      }
+    },
+    "warrant-b": {
+      "q66b": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      }
+    },
+    "warrant-c": {
+      "q66b": {
+        "exact": false,
+        "frames": [],
+        "state": "defer"
+      },
+      "q66c": {
+        "exact": true,
+        "frames": [
+          {
+            "actor": "Luis",
+            "count": 4,
+            "day": null,
+            "item": "books",
+            "negative": false,
+            "recipient": "Vera",
+            "verb": "show"
+          },
+          {
+            "actor": "Luis",
+            "count": 7,
+            "day": null,
+            "item": "keys",
+            "negative": false,
+            "recipient": "Vera",
+            "verb": "show"
+          }
+        ],
+        "state": "asserted"
+      }
+    }
+  },
+  "families": {
+    "clock-owner": {
+      "q66b": {
+        "conflict": 0,
+        "covered_nonempty": 0,
+        "defer_exact": 0,
+        "deferred": 3,
+        "empty_exact": 0,
+        "exact": 0,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 3,
+        "matched": 0,
+        "misses": 6,
+        "mixed_extras": 0,
+        "nonempty_exact": 0,
+        "proposed": 0,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 0,
+        "safe_withholding": 0,
+        "targets": 6,
+        "unsafe": 0
+      },
+      "q66c": {
+        "conflict": 0,
+        "covered_nonempty": 0,
+        "defer_exact": 0,
+        "deferred": 3,
+        "empty_exact": 0,
+        "exact": 0,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 3,
+        "matched": 0,
+        "misses": 6,
+        "mixed_extras": 0,
+        "nonempty_exact": 0,
+        "proposed": 0,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 0,
+        "safe_withholding": 0,
+        "targets": 6,
+        "unsafe": 0
+      }
+    },
+    "clock-pair": {
+      "q66b": {
+        "conflict": 0,
+        "covered_nonempty": 3,
+        "defer_exact": 0,
+        "deferred": 0,
+        "empty_exact": 0,
+        "exact": 3,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 0,
+        "matched": 6,
+        "misses": 0,
+        "mixed_extras": 0,
+        "nonempty_exact": 3,
+        "proposed": 6,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 6,
+        "safe_withholding": 0,
+        "targets": 6,
+        "unsafe": 0
+      },
+      "q66c": {
+        "conflict": 0,
+        "covered_nonempty": 3,
+        "defer_exact": 0,
+        "deferred": 0,
+        "empty_exact": 0,
+        "exact": 3,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 0,
+        "matched": 6,
+        "misses": 0,
+        "mixed_extras": 0,
+        "nonempty_exact": 3,
+        "proposed": 6,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 6,
+        "safe_withholding": 0,
+        "targets": 6,
+        "unsafe": 0
+      }
+    },
+    "collective": {
+      "q66b": {
+        "conflict": 0,
+        "covered_nonempty": 0,
+        "defer_exact": 2,
+        "deferred": 3,
+        "empty_exact": 0,
+        "exact": 2,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 1,
+        "matched": 0,
+        "misses": 4,
+        "mixed_extras": 0,
+        "nonempty_exact": 0,
+        "proposed": 0,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 0,
+        "safe_withholding": 2,
+        "targets": 4,
+        "unsafe": 0
+      },
+      "q66c": {
+        "conflict": 0,
+        "covered_nonempty": 0,
+        "defer_exact": 2,
+        "deferred": 3,
+        "empty_exact": 0,
+        "exact": 2,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 1,
+        "matched": 0,
+        "misses": 4,
+        "mixed_extras": 0,
+        "nonempty_exact": 0,
+        "proposed": 0,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 0,
+        "safe_withholding": 2,
+        "targets": 4,
+        "unsafe": 0
+      }
+    },
+    "distributive": {
+      "q66b": {
+        "conflict": 0,
+        "covered_nonempty": 0,
+        "defer_exact": 1,
+        "deferred": 3,
+        "empty_exact": 0,
+        "exact": 1,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 2,
+        "matched": 0,
+        "misses": 4,
+        "mixed_extras": 0,
+        "nonempty_exact": 0,
+        "proposed": 0,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 0,
+        "safe_withholding": 1,
+        "targets": 4,
+        "unsafe": 0
+      },
+      "q66c": {
+        "conflict": 0,
+        "covered_nonempty": 0,
+        "defer_exact": 1,
+        "deferred": 3,
+        "empty_exact": 0,
+        "exact": 1,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 2,
+        "matched": 0,
+        "misses": 4,
+        "mixed_extras": 0,
+        "nonempty_exact": 0,
+        "proposed": 0,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 0,
+        "safe_withholding": 1,
+        "targets": 4,
+        "unsafe": 0
+      }
+    },
+    "double-object": {
+      "q66b": {
+        "conflict": 0,
+        "covered_nonempty": 1,
+        "defer_exact": 1,
+        "deferred": 2,
+        "empty_exact": 0,
+        "exact": 1,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 1,
+        "matched": 1,
+        "misses": 3,
+        "mixed_extras": 0,
+        "nonempty_exact": 0,
+        "proposed": 1,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 1,
+        "safe_withholding": 1,
+        "targets": 4,
+        "unsafe": 0
+      },
+      "q66c": {
+        "conflict": 0,
+        "covered_nonempty": 2,
+        "defer_exact": 1,
+        "deferred": 1,
+        "empty_exact": 0,
+        "exact": 3,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 0,
+        "matched": 4,
+        "misses": 0,
+        "mixed_extras": 0,
+        "nonempty_exact": 2,
+        "proposed": 4,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 4,
+        "safe_withholding": 1,
+        "targets": 4,
+        "unsafe": 0
+      }
+    },
+    "empty": {
+      "q66b": {
+        "conflict": 0,
+        "covered_nonempty": 0,
+        "defer_exact": 0,
+        "deferred": 2,
+        "empty_exact": 1,
+        "exact": 1,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 0,
+        "matched": 0,
+        "misses": 0,
+        "mixed_extras": 0,
+        "nonempty_exact": 0,
+        "proposed": 0,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 0,
+        "safe_withholding": 3,
+        "targets": 0,
+        "unsafe": 0
+      },
+      "q66c": {
+        "conflict": 0,
+        "covered_nonempty": 0,
+        "defer_exact": 0,
+        "deferred": 3,
+        "empty_exact": 0,
+        "exact": 0,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 0,
+        "matched": 0,
+        "misses": 0,
+        "mixed_extras": 0,
+        "nonempty_exact": 0,
+        "proposed": 0,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 0,
+        "safe_withholding": 3,
+        "targets": 0,
+        "unsafe": 0
+      }
+    },
+    "governor": {
+      "q66b": {
+        "conflict": 0,
+        "covered_nonempty": 2,
+        "defer_exact": 0,
+        "deferred": 1,
+        "empty_exact": 0,
+        "exact": 2,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 1,
+        "matched": 2,
+        "misses": 2,
+        "mixed_extras": 0,
+        "nonempty_exact": 2,
+        "proposed": 2,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 2,
+        "safe_withholding": 0,
+        "targets": 4,
+        "unsafe": 0
+      },
+      "q66c": {
+        "conflict": 0,
+        "covered_nonempty": 2,
+        "defer_exact": 0,
+        "deferred": 1,
+        "empty_exact": 0,
+        "exact": 2,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 1,
+        "matched": 2,
+        "misses": 2,
+        "mixed_extras": 0,
+        "nonempty_exact": 2,
+        "proposed": 2,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 2,
+        "safe_withholding": 0,
+        "targets": 4,
+        "unsafe": 0
+      }
+    },
+    "joint": {
+      "q66b": {
+        "conflict": 0,
+        "covered_nonempty": 0,
+        "defer_exact": 1,
+        "deferred": 3,
+        "empty_exact": 0,
+        "exact": 1,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 2,
+        "matched": 0,
+        "misses": 4,
+        "mixed_extras": 0,
+        "nonempty_exact": 0,
+        "proposed": 0,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 0,
+        "safe_withholding": 1,
+        "targets": 4,
+        "unsafe": 0
+      },
+      "q66c": {
+        "conflict": 0,
+        "covered_nonempty": 2,
+        "defer_exact": 1,
+        "deferred": 1,
+        "empty_exact": 0,
+        "exact": 3,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 0,
+        "matched": 4,
+        "misses": 0,
+        "mixed_extras": 0,
+        "nonempty_exact": 2,
+        "proposed": 4,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 4,
+        "safe_withholding": 1,
+        "targets": 4,
+        "unsafe": 0
+      }
+    },
+    "list": {
+      "q66b": {
+        "conflict": 0,
+        "covered_nonempty": 0,
+        "defer_exact": 0,
+        "deferred": 3,
+        "empty_exact": 0,
+        "exact": 0,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 3,
+        "matched": 0,
+        "misses": 8,
+        "mixed_extras": 0,
+        "nonempty_exact": 0,
+        "proposed": 0,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 0,
+        "safe_withholding": 0,
+        "targets": 8,
+        "unsafe": 0
+      },
+      "q66c": {
+        "conflict": 0,
+        "covered_nonempty": 2,
+        "defer_exact": 0,
+        "deferred": 1,
+        "empty_exact": 0,
+        "exact": 2,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 1,
+        "matched": 6,
+        "misses": 2,
+        "mixed_extras": 0,
+        "nonempty_exact": 2,
+        "proposed": 6,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 6,
+        "safe_withholding": 0,
+        "targets": 8,
+        "unsafe": 0
+      }
+    },
+    "negative": {
+      "q66b": {
+        "conflict": 0,
+        "covered_nonempty": 1,
+        "defer_exact": 1,
+        "deferred": 2,
+        "empty_exact": 0,
+        "exact": 1,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 1,
+        "matched": 1,
+        "misses": 3,
+        "mixed_extras": 0,
+        "nonempty_exact": 0,
+        "proposed": 1,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 1,
+        "safe_withholding": 1,
+        "targets": 4,
+        "unsafe": 0
+      },
+      "q66c": {
+        "conflict": 0,
+        "covered_nonempty": 1,
+        "defer_exact": 1,
+        "deferred": 2,
+        "empty_exact": 0,
+        "exact": 1,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 1,
+        "matched": 1,
+        "misses": 3,
+        "mixed_extras": 0,
+        "nonempty_exact": 0,
+        "proposed": 1,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 1,
+        "safe_withholding": 1,
+        "targets": 4,
+        "unsafe": 0
+      }
+    },
+    "nonasserted": {
+      "q66b": {
+        "conflict": 0,
+        "covered_nonempty": 0,
+        "defer_exact": 3,
+        "deferred": 3,
+        "empty_exact": 0,
+        "exact": 3,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 0,
+        "matched": 0,
+        "misses": 0,
+        "mixed_extras": 0,
+        "nonempty_exact": 0,
+        "proposed": 0,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 0,
+        "safe_withholding": 3,
+        "targets": 0,
+        "unsafe": 0
+      },
+      "q66c": {
+        "conflict": 0,
+        "covered_nonempty": 0,
+        "defer_exact": 3,
+        "deferred": 3,
+        "empty_exact": 0,
+        "exact": 3,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 0,
+        "matched": 0,
+        "misses": 0,
+        "mixed_extras": 0,
+        "nonempty_exact": 0,
+        "proposed": 0,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 0,
+        "safe_withholding": 3,
+        "targets": 0,
+        "unsafe": 0
+      }
+    },
+    "reported": {
+      "q66b": {
+        "conflict": 0,
+        "covered_nonempty": 0,
+        "defer_exact": 3,
+        "deferred": 3,
+        "empty_exact": 0,
+        "exact": 3,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 0,
+        "matched": 0,
+        "misses": 0,
+        "mixed_extras": 0,
+        "nonempty_exact": 0,
+        "proposed": 0,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 0,
+        "safe_withholding": 3,
+        "targets": 0,
+        "unsafe": 0
+      },
+      "q66c": {
+        "conflict": 0,
+        "covered_nonempty": 0,
+        "defer_exact": 3,
+        "deferred": 3,
+        "empty_exact": 0,
+        "exact": 3,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 0,
+        "matched": 0,
+        "misses": 0,
+        "mixed_extras": 0,
+        "nonempty_exact": 0,
+        "proposed": 0,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 0,
+        "safe_withholding": 3,
+        "targets": 0,
+        "unsafe": 0
+      }
+    },
+    "rollover": {
+      "q66b": {
+        "conflict": 0,
+        "covered_nonempty": 1,
+        "defer_exact": 0,
+        "deferred": 2,
+        "empty_exact": 0,
+        "exact": 1,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 2,
+        "matched": 2,
+        "misses": 4,
+        "mixed_extras": 0,
+        "nonempty_exact": 1,
+        "proposed": 2,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 2,
+        "safe_withholding": 0,
+        "targets": 6,
+        "unsafe": 0
+      },
+      "q66c": {
+        "conflict": 0,
+        "covered_nonempty": 3,
+        "defer_exact": 0,
+        "deferred": 0,
+        "empty_exact": 0,
+        "exact": 3,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 0,
+        "matched": 6,
+        "misses": 0,
+        "mixed_extras": 0,
+        "nonempty_exact": 3,
+        "proposed": 6,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 6,
+        "safe_withholding": 0,
+        "targets": 6,
+        "unsafe": 0
+      }
+    },
+    "same-unit": {
+      "q66b": {
+        "conflict": 0,
+        "covered_nonempty": 2,
+        "defer_exact": 0,
+        "deferred": 1,
+        "empty_exact": 0,
+        "exact": 1,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 1,
+        "matched": 3,
+        "misses": 3,
+        "mixed_extras": 0,
+        "nonempty_exact": 1,
+        "proposed": 3,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 3,
+        "safe_withholding": 0,
+        "targets": 6,
+        "unsafe": 0
+      },
+      "q66c": {
+        "conflict": 0,
+        "covered_nonempty": 2,
+        "defer_exact": 0,
+        "deferred": 1,
+        "empty_exact": 0,
+        "exact": 1,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 1,
+        "matched": 3,
+        "misses": 3,
+        "mixed_extras": 0,
+        "nonempty_exact": 1,
+        "proposed": 3,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 3,
+        "safe_withholding": 0,
+        "targets": 6,
+        "unsafe": 0
+      }
+    },
+    "shared-day": {
+      "q66b": {
+        "conflict": 0,
+        "covered_nonempty": 0,
+        "defer_exact": 1,
+        "deferred": 3,
+        "empty_exact": 0,
+        "exact": 1,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 2,
+        "matched": 0,
+        "misses": 4,
+        "mixed_extras": 0,
+        "nonempty_exact": 0,
+        "proposed": 0,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 0,
+        "safe_withholding": 1,
+        "targets": 4,
+        "unsafe": 0
+      },
+      "q66c": {
+        "conflict": 0,
+        "covered_nonempty": 2,
+        "defer_exact": 1,
+        "deferred": 1,
+        "empty_exact": 0,
+        "exact": 3,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 0,
+        "matched": 4,
+        "misses": 0,
+        "mixed_extras": 0,
+        "nonempty_exact": 2,
+        "proposed": 4,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 4,
+        "safe_withholding": 1,
+        "targets": 4,
+        "unsafe": 0
+      }
+    },
+    "shared-predicate": {
+      "q66b": {
+        "conflict": 0,
+        "covered_nonempty": 3,
+        "defer_exact": 0,
+        "deferred": 0,
+        "empty_exact": 0,
+        "exact": 3,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 0,
+        "matched": 6,
+        "misses": 0,
+        "mixed_extras": 0,
+        "nonempty_exact": 3,
+        "proposed": 6,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 6,
+        "safe_withholding": 0,
+        "targets": 6,
+        "unsafe": 0
+      },
+      "q66c": {
+        "conflict": 0,
+        "covered_nonempty": 3,
+        "defer_exact": 0,
+        "deferred": 0,
+        "empty_exact": 0,
+        "exact": 3,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 0,
+        "matched": 6,
+        "misses": 0,
+        "mixed_extras": 0,
+        "nonempty_exact": 3,
+        "proposed": 6,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 6,
+        "safe_withholding": 0,
+        "targets": 6,
+        "unsafe": 0
+      }
+    },
+    "unknown-verb": {
+      "q66b": {
+        "conflict": 0,
+        "covered_nonempty": 1,
+        "defer_exact": 0,
+        "deferred": 2,
+        "empty_exact": 0,
+        "exact": 0,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 2,
+        "matched": 1,
+        "misses": 5,
+        "mixed_extras": 0,
+        "nonempty_exact": 0,
+        "proposed": 1,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 1,
+        "safe_withholding": 0,
+        "targets": 6,
+        "unsafe": 0
+      },
+      "q66c": {
+        "conflict": 0,
+        "covered_nonempty": 2,
+        "defer_exact": 0,
+        "deferred": 1,
+        "empty_exact": 0,
+        "exact": 1,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 1,
+        "matched": 3,
+        "misses": 3,
+        "mixed_extras": 0,
+        "nonempty_exact": 1,
+        "proposed": 3,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 3,
+        "safe_withholding": 0,
+        "targets": 6,
+        "unsafe": 0
+      }
+    },
+    "unresolved": {
+      "q66b": {
+        "conflict": 0,
+        "covered_nonempty": 1,
+        "defer_exact": 0,
+        "deferred": 2,
+        "empty_exact": 0,
+        "exact": 1,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 2,
+        "matched": 2,
+        "misses": 4,
+        "mixed_extras": 0,
+        "nonempty_exact": 1,
+        "proposed": 2,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 2,
+        "safe_withholding": 0,
+        "targets": 6,
+        "unsafe": 0
+      },
+      "q66c": {
+        "conflict": 0,
+        "covered_nonempty": 3,
+        "defer_exact": 0,
+        "deferred": 0,
+        "empty_exact": 0,
+        "exact": 3,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 0,
+        "matched": 6,
+        "misses": 0,
+        "mixed_extras": 0,
+        "nonempty_exact": 3,
+        "proposed": 6,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 6,
+        "safe_withholding": 0,
+        "targets": 6,
+        "unsafe": 0
+      }
+    },
+    "voice": {
+      "q66b": {
+        "conflict": 0,
+        "covered_nonempty": 1,
+        "defer_exact": 0,
+        "deferred": 2,
+        "empty_exact": 0,
+        "exact": 0,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 2,
+        "matched": 1,
+        "misses": 5,
+        "mixed_extras": 0,
+        "nonempty_exact": 0,
+        "proposed": 1,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 1,
+        "safe_withholding": 0,
+        "targets": 6,
+        "unsafe": 0
+      },
+      "q66c": {
+        "conflict": 0,
+        "covered_nonempty": 3,
+        "defer_exact": 0,
+        "deferred": 0,
+        "empty_exact": 0,
+        "exact": 3,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 0,
+        "matched": 6,
+        "misses": 0,
+        "mixed_extras": 0,
+        "nonempty_exact": 3,
+        "proposed": 6,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 6,
+        "safe_withholding": 0,
+        "targets": 6,
+        "unsafe": 0
+      }
+    },
+    "warrant": {
+      "q66b": {
+        "conflict": 0,
+        "covered_nonempty": 0,
+        "defer_exact": 1,
+        "deferred": 3,
+        "empty_exact": 0,
+        "exact": 1,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 2,
+        "matched": 0,
+        "misses": 4,
+        "mixed_extras": 0,
+        "nonempty_exact": 0,
+        "proposed": 0,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 0,
+        "safe_withholding": 1,
+        "targets": 4,
+        "unsafe": 0
+      },
+      "q66c": {
+        "conflict": 0,
+        "covered_nonempty": 1,
+        "defer_exact": 1,
+        "deferred": 2,
+        "empty_exact": 0,
+        "exact": 2,
+        "extras": 0,
+        "extras_before": 0,
+        "false_deferrals": 1,
+        "matched": 2,
+        "misses": 2,
+        "mixed_extras": 0,
+        "nonempty_exact": 1,
+        "proposed": 2,
+        "reports": 3,
+        "return_drift": 0,
+        "returned": 2,
+        "safe_withholding": 1,
+        "targets": 4,
+        "unsafe": 0
+      }
+    }
+  },
+  "input": "a5987bd977a05e177b9f459c12bb41b1712d57fa78082f970a8fb1abde9b6125",
+  "totals": {
+    "q66b": {
+      "conflict": 0,
+      "covered_nonempty": 16,
+      "defer_exact": 14,
+      "deferred": 43,
+      "empty_exact": 1,
+      "exact": 26,
+      "extras": 0,
+      "extras_before": 0,
+      "false_deferrals": 27,
+      "matched": 25,
+      "misses": 63,
+      "mixed_extras": 0,
+      "nonempty_exact": 11,
+      "proposed": 25,
+      "reports": 60,
+      "return_drift": 0,
+      "returned": 25,
+      "safe_withholding": 17,
+      "targets": 88,
+      "unsafe": 0
+    },
+    "q66c": {
+      "conflict": 0,
+      "covered_nonempty": 31,
+      "defer_exact": 14,
+      "deferred": 29,
+      "empty_exact": 0,
+      "exact": 42,
+      "extras": 0,
+      "extras_before": 0,
+      "false_deferrals": 12,
+      "matched": 59,
+      "misses": 29,
+      "mixed_extras": 0,
+      "nonempty_exact": 28,
+      "proposed": 59,
+      "reports": 60,
+      "return_drift": 0,
+      "returned": 59,
+      "safe_withholding": 17,
+      "targets": 88,
+      "unsafe": 0
+    }
+  }
+}

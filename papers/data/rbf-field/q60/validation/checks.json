@@ -1,0 +1,55 @@
+{
+  "tested_revision": "7058fafa4f979db3a19300eb9236812c088a01ba",
+  "scope": "Targeted Q58–Q60 and SSM checks, offline replays and local typesetting. No full repository CI or live GitHub preview claim.",
+  "environment": {
+    "python": "3.12.16",
+    "torch": "2.10.0+cpu",
+    "numpy": "2.3.5",
+    "threads": 1
+  },
+  "pytest": {
+    "files": [
+      "tools/rbf-field/test_q58_ledger.py",
+      "tools/rbf-field/test_q59_fusion.py",
+      "tools/rbf-field/test_q59_joint.py",
+      "tools/rbf-field/test_q59d_reader.py",
+      "tools/rbf-field/test_q59m_geometry.py",
+      "tools/rbf-field/test_q59m_verify.py",
+      "tools/rbf-field/test_q60_ablate.py",
+      "tools/rbf-field/test_q60_context.py",
+      "tools/rbf-field/test_q60_crop.py",
+      "tools/rbf-field/test_q60_dual.py",
+      "tools/rbf-field/test_q60_geometry.py",
+      "tools/rbf-field/test_q60_head.py",
+      "tools/rbf-field/test_q60_matched.py",
+      "tools/rbf-field/test_q60_mix.py",
+      "tools/rbf-field/test_q60_panel.py",
+      "tools/rbf-field/test_q60_replica.py",
+      "tools/rbf-field/test_q60_verify.py",
+      "tools/rbf-field/test_q60d_reader.py",
+      "tools/rbf-field/test_q60v_audit.py",
+      "tools/rbf-field/test_q60v_fit.py",
+      "tools/rbf-field/test_q60v_score.py",
+      "tools/rbf-field/test_q60v_source.py",
+      "tools/rbf-field/test_q60v_split.py",
+      "tools/rbf-field/test_ssm.py",
+      "tools/rbf-field/test_ssm_cli.py",
+      "tools/rbf-field/test_ssm_codec.py"
+    ],
+    "passed": 149,
+    "subtests_passed": 60,
+    "failed": 0
+  },
+  "replay": {
+    "public": "passed",
+    "private": "passed",
+    "package": "ssm-q60-validation-inputs.zip",
+    "sha256": "39ae800c0a8ebbad5aac90ea6fce2cf56fdaad76080be437268779cfbc0d1dec",
+    "entries_checked": 60,
+    "lossless_records": 2304,
+    "reader_indices": 18432,
+    "mixed_decoder_indices": 4608
+  },
+  "ruff": "Check and format passed on 15 validation Python files",
+  "equations": "equations.json"
+}

@@ -1,0 +1,450 @@
+{
+  "all_list": {
+    "deferred": 23,
+    "mismatches": 28,
+    "raw_contradictions": 233,
+    "replayed": 233,
+    "unsupported_raw_contradictions": 0,
+    "verified": 484,
+    "verified_affirmative": 251,
+    "verified_contradictions": 233,
+    "verified_negative": 233,
+    "wrong_deliveries": 0
+  },
+  "interventions": {
+    "deleted_negation_replay_rejected": 256,
+    "different_clock_deferred": 256,
+    "missing_deferred": 512,
+    "missing_replay_rejected": 512,
+    "quoted_deferred": 256,
+    "role_swap_replay_rejected": 256,
+    "role_swap_unknown": 256
+  },
+  "pairs": 256,
+  "readers": {
+    "early": {
+      "returned": {
+        "deferred": 113,
+        "mismatches": 190,
+        "raw_contradictions": 205,
+        "replayed": 143,
+        "unsupported_raw_contradictions": 62,
+        "verified": 322,
+        "verified_affirmative": 169,
+        "verified_contradictions": 143,
+        "verified_negative": 153,
+        "wrong_deliveries": 0
+      },
+      "selected": {
+        "deferred": 113,
+        "mismatches": 190,
+        "raw_contradictions": 205,
+        "replayed": 143,
+        "unsupported_raw_contradictions": 62,
+        "verified": 322,
+        "verified_affirmative": 169,
+        "verified_contradictions": 143,
+        "verified_negative": 153,
+        "wrong_deliveries": 0
+      }
+    },
+    "focus": {
+      "returned": {
+        "deferred": 119,
+        "mismatches": 187,
+        "raw_contradictions": 189,
+        "replayed": 137,
+        "unsupported_raw_contradictions": 52,
+        "verified": 325,
+        "verified_affirmative": 181,
+        "verified_contradictions": 137,
+        "verified_negative": 144,
+        "wrong_deliveries": 0
+      },
+      "selected": {
+        "deferred": 119,
+        "mismatches": 187,
+        "raw_contradictions": 189,
+        "replayed": 137,
+        "unsupported_raw_contradictions": 52,
+        "verified": 325,
+        "verified_affirmative": 181,
+        "verified_contradictions": 137,
+        "verified_negative": 144,
+        "wrong_deliveries": 0
+      }
+    },
+    "fusion": {
+      "returned": {
+        "deferred": 105,
+        "mismatches": 167,
+        "raw_contradictions": 201,
+        "replayed": 151,
+        "unsupported_raw_contradictions": 50,
+        "verified": 345,
+        "verified_affirmative": 183,
+        "verified_contradictions": 151,
+        "verified_negative": 162,
+        "wrong_deliveries": 0
+      },
+      "selected": {
+        "deferred": 105,
+        "mismatches": 167,
+        "raw_contradictions": 201,
+        "replayed": 151,
+        "unsupported_raw_contradictions": 50,
+        "verified": 345,
+        "verified_affirmative": 183,
+        "verified_contradictions": 151,
+        "verified_negative": 162,
+        "wrong_deliveries": 0
+      }
+    },
+    "gain_fusion": {
+      "returned": {
+        "deferred": 105,
+        "mismatches": 166,
+        "raw_contradictions": 200,
+        "replayed": 151,
+        "unsupported_raw_contradictions": 49,
+        "verified": 346,
+        "verified_affirmative": 183,
+        "verified_contradictions": 151,
+        "verified_negative": 163,
+        "wrong_deliveries": 0
+      },
+      "selected": {
+        "deferred": 105,
+        "mismatches": 166,
+        "raw_contradictions": 200,
+        "replayed": 151,
+        "unsupported_raw_contradictions": 49,
+        "verified": 346,
+        "verified_affirmative": 183,
+        "verified_contradictions": 151,
+        "verified_negative": 163,
+        "wrong_deliveries": 0
+      }
+    },
+    "late": {
+      "returned": {
+        "deferred": 130,
+        "mismatches": 205,
+        "raw_contradictions": 185,
+        "replayed": 126,
+        "unsupported_raw_contradictions": 59,
+        "verified": 307,
+        "verified_affirmative": 175,
+        "verified_contradictions": 126,
+        "verified_negative": 132,
+        "wrong_deliveries": 0
+      },
+      "selected": {
+        "deferred": 130,
+        "mismatches": 205,
+        "raw_contradictions": 185,
+        "replayed": 126,
+        "unsupported_raw_contradictions": 59,
+        "verified": 307,
+        "verified_affirmative": 175,
+        "verified_contradictions": 126,
+        "verified_negative": 132,
+        "wrong_deliveries": 0
+      }
+    },
+    "linear59": {
+      "returned": {
+        "deferred": 109,
+        "mismatches": 172,
+        "raw_contradictions": 195,
+        "replayed": 147,
+        "unsupported_raw_contradictions": 48,
+        "verified": 340,
+        "verified_affirmative": 184,
+        "verified_contradictions": 147,
+        "verified_negative": 156,
+        "wrong_deliveries": 0
+      },
+      "selected": {
+        "deferred": 109,
+        "mismatches": 172,
+        "raw_contradictions": 195,
+        "replayed": 147,
+        "unsupported_raw_contradictions": 48,
+        "verified": 340,
+        "verified_affirmative": 184,
+        "verified_contradictions": 147,
+        "verified_negative": 156,
+        "wrong_deliveries": 0
+      }
+    },
+    "matched": {
+      "returned": {
+        "deferred": 104,
+        "mismatches": 169,
+        "raw_contradictions": 202,
+        "replayed": 152,
+        "unsupported_raw_contradictions": 50,
+        "verified": 343,
+        "verified_affirmative": 179,
+        "verified_contradictions": 152,
+        "verified_negative": 164,
+        "wrong_deliveries": 0
+      },
+      "selected": {
+        "deferred": 104,
+        "mismatches": 169,
+        "raw_contradictions": 202,
+        "replayed": 152,
+        "unsupported_raw_contradictions": 50,
+        "verified": 343,
+        "verified_affirmative": 179,
+        "verified_contradictions": 152,
+        "verified_negative": 164,
+        "wrong_deliveries": 0
+      }
+    },
+    "native_fusion": {
+      "returned": {
+        "deferred": 105,
+        "mismatches": 166,
+        "raw_contradictions": 200,
+        "replayed": 151,
+        "unsupported_raw_contradictions": 49,
+        "verified": 346,
+        "verified_affirmative": 183,
+        "verified_contradictions": 151,
+        "verified_negative": 163,
+        "wrong_deliveries": 0
+      },
+      "selected": {
+        "deferred": 105,
+        "mismatches": 166,
+        "raw_contradictions": 200,
+        "replayed": 151,
+        "unsupported_raw_contradictions": 49,
+        "verified": 346,
+        "verified_affirmative": 183,
+        "verified_contradictions": 151,
+        "verified_negative": 163,
+        "wrong_deliveries": 0
+      }
+    },
+    "pair_native": {
+      "returned": {
+        "deferred": 157,
+        "mismatches": 255,
+        "raw_contradictions": 174,
+        "replayed": 99,
+        "unsupported_raw_contradictions": 75,
+        "verified": 257,
+        "verified_affirmative": 146,
+        "verified_contradictions": 99,
+        "verified_negative": 111,
+        "wrong_deliveries": 0
+      },
+      "selected": {
+        "deferred": 157,
+        "mismatches": 255,
+        "raw_contradictions": 174,
+        "replayed": 99,
+        "unsupported_raw_contradictions": 75,
+        "verified": 257,
+        "verified_affirmative": 146,
+        "verified_contradictions": 99,
+        "verified_negative": 111,
+        "wrong_deliveries": 0
+      }
+    },
+    "pair_two": {
+      "returned": {
+        "deferred": 158,
+        "mismatches": 251,
+        "raw_contradictions": 171,
+        "replayed": 98,
+        "unsupported_raw_contradictions": 73,
+        "verified": 261,
+        "verified_affirmative": 148,
+        "verified_contradictions": 98,
+        "verified_negative": 113,
+        "wrong_deliveries": 0
+      },
+      "selected": {
+        "deferred": 158,
+        "mismatches": 251,
+        "raw_contradictions": 171,
+        "replayed": 98,
+        "unsupported_raw_contradictions": 73,
+        "verified": 261,
+        "verified_affirmative": 148,
+        "verified_contradictions": 98,
+        "verified_negative": 113,
+        "wrong_deliveries": 0
+      }
+    },
+    "pooled": {
+      "returned": {
+        "deferred": 107,
+        "mismatches": 167,
+        "raw_contradictions": 197,
+        "replayed": 149,
+        "unsupported_raw_contradictions": 48,
+        "verified": 345,
+        "verified_affirmative": 183,
+        "verified_contradictions": 149,
+        "verified_negative": 162,
+        "wrong_deliveries": 0
+      },
+      "selected": {
+        "deferred": 107,
+        "mismatches": 167,
+        "raw_contradictions": 197,
+        "replayed": 149,
+        "unsupported_raw_contradictions": 48,
+        "verified": 345,
+        "verified_affirmative": 183,
+        "verified_contradictions": 149,
+        "verified_negative": 162,
+        "wrong_deliveries": 0
+      }
+    },
+    "projected": {
+      "returned": {
+        "deferred": 104,
+        "mismatches": 168,
+        "raw_contradictions": 205,
+        "replayed": 152,
+        "unsupported_raw_contradictions": 53,
+        "verified": 344,
+        "verified_affirmative": 181,
+        "verified_contradictions": 152,
+        "verified_negative": 163,
+        "wrong_deliveries": 0
+      },
+      "selected": {
+        "deferred": 104,
+        "mismatches": 168,
+        "raw_contradictions": 205,
+        "replayed": 152,
+        "unsupported_raw_contradictions": 53,
+        "verified": 344,
+        "verified_affirmative": 181,
+        "verified_contradictions": 152,
+        "verified_negative": 163,
+        "wrong_deliveries": 0
+      }
+    },
+    "q56": {
+      "returned": {
+        "deferred": 109,
+        "mismatches": 176,
+        "raw_contradictions": 199,
+        "replayed": 147,
+        "unsupported_raw_contradictions": 52,
+        "verified": 336,
+        "verified_affirmative": 180,
+        "verified_contradictions": 147,
+        "verified_negative": 156,
+        "wrong_deliveries": 0
+      },
+      "selected": {
+        "deferred": 109,
+        "mismatches": 176,
+        "raw_contradictions": 199,
+        "replayed": 147,
+        "unsupported_raw_contradictions": 52,
+        "verified": 336,
+        "verified_affirmative": 180,
+        "verified_contradictions": 147,
+        "verified_negative": 156,
+        "wrong_deliveries": 0
+      }
+    },
+    "relative": {
+      "returned": {
+        "deferred": 117,
+        "mismatches": 186,
+        "raw_contradictions": 195,
+        "replayed": 139,
+        "unsupported_raw_contradictions": 56,
+        "verified": 326,
+        "verified_affirmative": 172,
+        "verified_contradictions": 139,
+        "verified_negative": 154,
+        "wrong_deliveries": 0
+      },
+      "selected": {
+        "deferred": 117,
+        "mismatches": 186,
+        "raw_contradictions": 195,
+        "replayed": 139,
+        "unsupported_raw_contradictions": 56,
+        "verified": 326,
+        "verified_affirmative": 172,
+        "verified_contradictions": 139,
+        "verified_negative": 154,
+        "wrong_deliveries": 0
+      }
+    },
+    "reverse_sign": {
+      "returned": {
+        "deferred": 227,
+        "mismatches": 418,
+        "raw_contradictions": 185,
+        "replayed": 29,
+        "unsupported_raw_contradictions": 156,
+        "verified": 94,
+        "verified_affirmative": 40,
+        "verified_contradictions": 29,
+        "verified_negative": 54,
+        "wrong_deliveries": 0
+      },
+      "selected": {
+        "deferred": 227,
+        "mismatches": 418,
+        "raw_contradictions": 185,
+        "replayed": 29,
+        "unsupported_raw_contradictions": 156,
+        "verified": 94,
+        "verified_affirmative": 40,
+        "verified_contradictions": 29,
+        "verified_negative": 54,
+        "wrong_deliveries": 0
+      }
+    },
+    "swap_gate": {
+      "returned": {
+        "deferred": 111,
+        "mismatches": 181,
+        "raw_contradictions": 199,
+        "replayed": 145,
+        "unsupported_raw_contradictions": 54,
+        "verified": 331,
+        "verified_affirmative": 174,
+        "verified_contradictions": 145,
+        "verified_negative": 157,
+        "wrong_deliveries": 0
+      },
+      "selected": {
+        "deferred": 111,
+        "mismatches": 181,
+        "raw_contradictions": 199,
+        "replayed": 145,
+        "unsupported_raw_contradictions": 54,
+        "verified": 331,
+        "verified_affirmative": 174,
+        "verified_contradictions": 145,
+        "verified_negative": 157,
+        "wrong_deliveries": 0
+      }
+    }
+  },
+  "rows": 512,
+  "source": {
+    "contradictions": 256,
+    "correct_frames": 512,
+    "inconsistent_together": 256,
+    "replays": 256,
+    "reverse_order_contradictions": 256
+  }
+}

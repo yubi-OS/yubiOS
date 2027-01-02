@@ -1,0 +1,443 @@
+{
+  "base": "1b1be364cb193708ff699e499d18ba3e0098f944",
+  "bytes": {
+    "large_json": 13667874,
+    "npz": 31413885,
+    "other": 78478628,
+    "split": 160408421
+  },
+  "changed_path_bytes": 283968808,
+  "changed_paths": 2838,
+  "commits": 855,
+  "counts": {
+    "large_json": 8,
+    "npz": 41,
+    "other": 2768,
+    "split": 21
+  },
+  "head": "df915135d879c30be1b2181e983e87941dd39edf",
+  "inventory": [
+    {
+      "bytes": 289386,
+      "group": "npz",
+      "path": "papers/data/rbf-field/nexus/geometry.npz",
+      "sha256": "998b5ffeaeefbe1f78f31ce12f39b05878c3ec8edc820e3d6447d7178af2c261"
+    },
+    {
+      "bytes": 155779,
+      "group": "npz",
+      "path": "papers/data/rbf-field/powers/chart.npz",
+      "sha256": "a788288dd86300df30a1a54f9795d4661e9c50ff140b3ef5fb04b154dca6d403"
+    },
+    {
+      "bytes": 392076,
+      "group": "npz",
+      "path": "papers/data/rbf-field/powers/geometry.npz",
+      "sha256": "49efac3b04f1c3f0b821cc128479582c81227de1d45feae280b81ee3de409f25"
+    },
+    {
+      "bytes": 1266060,
+      "group": "large_json",
+      "path": "papers/data/rbf-field/q60/validation/menu.json",
+      "sha256": "95f47c0bcf9b65bdba32beedeb4c04da880ce0b1c76a58974cdc43c62b5f3008"
+    },
+    {
+      "bytes": 1035831,
+      "group": "large_json",
+      "path": "papers/data/rbf-field/q61/menu.json",
+      "sha256": "3c7b72bce9d2237de461afa1610f90576f938ff97651b8bf42013fda4f0d8aec"
+    },
+    {
+      "bytes": 373859,
+      "group": "npz",
+      "path": "papers/data/rbf-field/q65/q65.npz",
+      "sha256": "b5e1995d654f9864b0e97b30751b8a75b0f39b28a75ec25fcb75006d245a45f5"
+    },
+    {
+      "bytes": 47292,
+      "group": "npz",
+      "path": "papers/data/rbf-field/q65b/q65b.npz",
+      "sha256": "ff9e00c15c6afba682b9de2784c98312f5738224eb38bff70f57afcde41e135d"
+    },
+    {
+      "bytes": 47519,
+      "group": "npz",
+      "path": "papers/data/rbf-field/q65c/final/verbs.npz",
+      "sha256": "750e9924957ae2e1865fb955f0959a15e98f04f7c15f9aed90df53abed7640f7"
+    },
+    {
+      "bytes": 307252,
+      "group": "npz",
+      "path": "papers/data/rbf-field/q65d/pair.npz",
+      "sha256": "2a53727b042cc237df58d48948ccccdf0352084e7f87deb981b5ba97e4f8a4b1"
+    },
+    {
+      "bytes": 999610,
+      "group": "npz",
+      "path": "papers/data/rbf-field/q65e/construction.npz",
+      "sha256": "2d9d567455de44860b1f2ef75139c6361a48f73084967af1bc655b2df304b434"
+    },
+    {
+      "bytes": 8388608,
+      "group": "split",
+      "path": "papers/data/rbf-field/q65e/inputs/ssm-q65e-inputs.zip.part-00",
+      "sha256": "43aded428ebf3a33951dc93b7f85ef12b41cfe327e723c89dd06cc23780ba7b3"
+    },
+    {
+      "bytes": 8388608,
+      "group": "split",
+      "path": "papers/data/rbf-field/q65e/inputs/ssm-q65e-inputs.zip.part-01",
+      "sha256": "24f9b5a7adee29e8f5abf17b2c3d2aef98e2e5c2d4ad16d486de46763b4880b9"
+    },
+    {
+      "bytes": 8388608,
+      "group": "split",
+      "path": "papers/data/rbf-field/q65e/inputs/ssm-q65e-inputs.zip.part-02",
+      "sha256": "c19bd19888237e8d5d82839aa20a6ba2020d159fe919b01c3d32a107ac431133"
+    },
+    {
+      "bytes": 8388608,
+      "group": "split",
+      "path": "papers/data/rbf-field/q65e/inputs/ssm-q65e-inputs.zip.part-03",
+      "sha256": "f26f681064b97446c957639241cc216ace1ecb420e16615c27e38aeef85bbf5d"
+    },
+    {
+      "bytes": 8388608,
+      "group": "split",
+      "path": "papers/data/rbf-field/q65e/inputs/ssm-q65e-inputs.zip.part-04",
+      "sha256": "3dda6b12c1fe33a59d6a8b73619329716eb5014d116f77805333d7c36a6fbf80"
+    },
+    {
+      "bytes": 8388608,
+      "group": "split",
+      "path": "papers/data/rbf-field/q65e/inputs/ssm-q65e-inputs.zip.part-05",
+      "sha256": "71fc49e83f888a0d4602b72ed56e4e4b56e42e438d3a0c7b575d0ad65b2084d2"
+    },
+    {
+      "bytes": 8388608,
+      "group": "split",
+      "path": "papers/data/rbf-field/q65e/inputs/ssm-q65e-inputs.zip.part-06",
+      "sha256": "81b2f65d6e8de837b8b56c296c8b957a5347e681842923d6d7f625b252d3d6b8"
+    },
+    {
+      "bytes": 8388608,
+      "group": "split",
+      "path": "papers/data/rbf-field/q65e/inputs/ssm-q65e-inputs.zip.part-07",
+      "sha256": "69c6a57863a662f1f0c558fe712998873c0d99407d5258c2ddce7e6044aa9bde"
+    },
+    {
+      "bytes": 1613427,
+      "group": "split",
+      "path": "papers/data/rbf-field/q65e/inputs/ssm-q65e-inputs.zip.part-08",
+      "sha256": "de3e5ef4de66543041f11ba875dee382278c3b72426ed07af8446e2dd95e247a"
+    },
+    {
+      "bytes": 8388608,
+      "group": "split",
+      "path": "papers/data/rbf-field/q65e/inputs/ssm-q65e-undated.zip.part-00",
+      "sha256": "5198413dd1c572e322c65d10391f30467f7578aa22d95248d247dbc55e6d75bf"
+    },
+    {
+      "bytes": 8388608,
+      "group": "split",
+      "path": "papers/data/rbf-field/q65e/inputs/ssm-q65e-undated.zip.part-01",
+      "sha256": "9a720d9acc4ccc1a149e8d4f196baca169fee5430cdc6ac49c07c37c80bf69c4"
+    },
+    {
+      "bytes": 8388608,
+      "group": "split",
+      "path": "papers/data/rbf-field/q65e/inputs/ssm-q65e-undated.zip.part-02",
+      "sha256": "34e5355570b07829f6dc73832c6acad9d68db229fedf514451613987a9a9884a"
+    },
+    {
+      "bytes": 8388608,
+      "group": "split",
+      "path": "papers/data/rbf-field/q65e/inputs/ssm-q65e-undated.zip.part-03",
+      "sha256": "8e2e93bca1885ffbe5958e14b12196e0521e007e4064bad788635a42b3fb6de2"
+    },
+    {
+      "bytes": 8388608,
+      "group": "split",
+      "path": "papers/data/rbf-field/q65e/inputs/ssm-q65e-undated.zip.part-04",
+      "sha256": "d8176828f0ae328ea18fc450bbaf1be212bb59c4eae303cd67003a7ab1a27582"
+    },
+    {
+      "bytes": 8388608,
+      "group": "split",
+      "path": "papers/data/rbf-field/q65e/inputs/ssm-q65e-undated.zip.part-05",
+      "sha256": "8d6062a299ee77a155a2d656026e502a06e751690e1bc7a5e70c9f36a22d0c68"
+    },
+    {
+      "bytes": 8388608,
+      "group": "split",
+      "path": "papers/data/rbf-field/q65e/inputs/ssm-q65e-undated.zip.part-06",
+      "sha256": "56ef7f7116ffee639160428b5719acee47ab8e4390db1b0470436e2697a6c8ba"
+    },
+    {
+      "bytes": 4003915,
+      "group": "split",
+      "path": "papers/data/rbf-field/q65e/inputs/ssm-q65e-undated.zip.part-07",
+      "sha256": "be0210cdd57dad3cfb083f6fb616813c302ea9940d0369788f850dd5b93f89dc"
+    },
+    {
+      "bytes": 1292401,
+      "group": "npz",
+      "path": "papers/data/rbf-field/q66b/offer-differences.npz",
+      "sha256": "8a770cc0a309b1ac37bd001bae996852abe141c337facb674074f01df19df792"
+    },
+    {
+      "bytes": 1358742,
+      "group": "large_json",
+      "path": "papers/data/rbf-field/q66b/panel.json",
+      "sha256": "c23f2719bea4dd57e9ab526eff756a55ade0d7b796f80e5ae60ee63bec59f228"
+    },
+    {
+      "bytes": 605726,
+      "group": "npz",
+      "path": "papers/data/rbf-field/q66b/quantity.npz",
+      "sha256": "e121a01e984f8765806663b808c791d95eaf0c2d7de4703de08eb4c2342b4113"
+    },
+    {
+      "bytes": 1128207,
+      "group": "large_json",
+      "path": "papers/data/rbf-field/q66b/vector-rows.json",
+      "sha256": "5a3e2ce08c47d18a5fc25b0d01581ed44a4003e6e95a279228deb5ee02dcfe69"
+    },
+    {
+      "bytes": 1149853,
+      "group": "large_json",
+      "path": "papers/data/rbf-field/q66c/orders.json",
+      "sha256": "d595728e9fcc8e94061788034c1f0496bd3b8800000525149f88118c7c2694f2"
+    },
+    {
+      "bytes": 4670674,
+      "group": "large_json",
+      "path": "papers/data/rbf-field/q66c/trial/delivery.json",
+      "sha256": "95601da07318183464d249dc72b1066b8890ce4ef5e3dd3dd0b726959ac20241"
+    },
+    {
+      "bytes": 1528506,
+      "group": "npz",
+      "path": "papers/data/rbf-field/q66c/trial/differences.npz",
+      "sha256": "90105c9a75e6ba63e8b7cd236aef6598c35c7dce6ea5171605fca65ff9c19ac0"
+    },
+    {
+      "bytes": 157517,
+      "group": "npz",
+      "path": "papers/data/rbf-field/q66c/trial/event.npz",
+      "sha256": "5ab0b622c27812c3a2f4c9be9e9ea0866bb4798ae5a84ec3b2d003d119456802"
+    },
+    {
+      "bytes": 1652787,
+      "group": "large_json",
+      "path": "papers/data/rbf-field/q66c/trial/orders.json",
+      "sha256": "8d101e0d639e9f717997e1dbc9075438d9a509febef6668d89aa97d16cbbf91d"
+    },
+    {
+      "bytes": 1405720,
+      "group": "large_json",
+      "path": "papers/data/rbf-field/q66c/trial/transport.json",
+      "sha256": "43de27eebc0fa8e52a947141c54e8b82f31a285695ee5d310b7a988a08fd4b5b"
+    },
+    {
+      "bytes": 3846042,
+      "group": "npz",
+      "path": "papers/data/rbf-field/weights/archive/q50/maps.npz",
+      "sha256": "b46d9660182e42bb451d6fa153f901cb7e0f64d151c9d4ed8a085772396a3ed4"
+    },
+    {
+      "bytes": 1068157,
+      "group": "npz",
+      "path": "papers/data/rbf-field/weights/archive/q50/voice.npz",
+      "sha256": "918a7b1b063d9196be9411b1f41bb1b526bdc11e3177a5ce36969c4e7b9164b9"
+    },
+    {
+      "bytes": 101044,
+      "group": "npz",
+      "path": "papers/data/rbf-field/weights/archive/q52/reader.npz",
+      "sha256": "173d50d82617d5793bc29cd686850cf01407fd05514f3055d4ac571ff24bbc62"
+    },
+    {
+      "bytes": 223600,
+      "group": "npz",
+      "path": "papers/data/rbf-field/weights/archive/q52/views.npz",
+      "sha256": "5b3b69ce6a6fa32db5c73cf929c61bf74e9cc6aa57db3c55827f4e43462c65b9"
+    },
+    {
+      "bytes": 2698,
+      "group": "npz",
+      "path": "papers/data/rbf-field/weights/archive/q53/adapter.npz",
+      "sha256": "2b191ef38ef7012703da468cfd2c11c1b193d5a771840db4cbf0b44b3b5da352"
+    },
+    {
+      "bytes": 737658,
+      "group": "npz",
+      "path": "papers/data/rbf-field/weights/archive/q53/parameters-1.npz",
+      "sha256": "432bc5e906150d47c92cc649592fdca8c62f50002413886d6c4fb84b0c243e7e"
+    },
+    {
+      "bytes": 737658,
+      "group": "npz",
+      "path": "papers/data/rbf-field/weights/archive/q53/parameters0.npz",
+      "sha256": "7207c5403e9876ffa9fba18578d48c58803b3f9c3ce444f1c0a09afa81cebe9e"
+    },
+    {
+      "bytes": 737658,
+      "group": "npz",
+      "path": "papers/data/rbf-field/weights/archive/q53/parameters1.npz",
+      "sha256": "f3aa5fc98c4277ff21c82f4188ea2231dc772cfcb03e4fea9d9a605922d2e293"
+    },
+    {
+      "bytes": 737658,
+      "group": "npz",
+      "path": "papers/data/rbf-field/weights/archive/q53/parameters2.npz",
+      "sha256": "ea8b00d9845aefff22c804ed8d816700030ca277e252f503a099fe4c46c3e0e9"
+    },
+    {
+      "bytes": 737658,
+      "group": "npz",
+      "path": "papers/data/rbf-field/weights/archive/q53/parameters3.npz",
+      "sha256": "d7c0730cd36e16ed256379785f4c1e5153f27e06ad293b068fa1326c31f36c8f"
+    },
+    {
+      "bytes": 737658,
+      "group": "npz",
+      "path": "papers/data/rbf-field/weights/archive/q53/parameters4.npz",
+      "sha256": "e19367491544b4f2e57a104589c067f783555e495f9cdac962f479cc900b91cd"
+    },
+    {
+      "bytes": 5110,
+      "group": "npz",
+      "path": "papers/data/rbf-field/weights/archive/q54/history.npz",
+      "sha256": "cb2f46f64c99e7bfc2c783448ca2d2f5dda062ad1ff635aec727ddce14e15821"
+    },
+    {
+      "bytes": 2430,
+      "group": "npz",
+      "path": "papers/data/rbf-field/weights/archive/q54/refit.npz",
+      "sha256": "393063fe5e22cb814f5d2352b699c3a83653b7a37757e323d82c0c0328ec12b8"
+    },
+    {
+      "bytes": 5110,
+      "group": "npz",
+      "path": "papers/data/rbf-field/weights/archive/q54/unpaired.npz",
+      "sha256": "f61c916f4ef8e2f4bc3c8299c1b8bf3ba42fc8635ece268eabf595f83ae509db"
+    },
+    {
+      "bytes": 2430,
+      "group": "npz",
+      "path": "papers/data/rbf-field/weights/archive/q54/windows.npz",
+      "sha256": "f16e0bd7544f9de5f073278dead24fc592834e67201389ca17558aa5ef3a1feb"
+    },
+    {
+      "bytes": 459074,
+      "group": "npz",
+      "path": "papers/data/rbf-field/weights/archive/q60v/joint.npz",
+      "sha256": "dbf5efe0756ac5c091ddc694f9cba18c6cf49e71a1a47fd4f58915423848e997"
+    },
+    {
+      "bytes": 253018,
+      "group": "npz",
+      "path": "papers/data/rbf-field/weights/archive/q60v/role.npz",
+      "sha256": "acc8adf0b751985ee08ec2563f5d3d2db42600e9dedbb681bf18fa820aa0b444"
+    },
+    {
+      "bytes": 699,
+      "group": "npz",
+      "path": "papers/data/rbf-field/weights/archive/q61/q61-boundary.npz",
+      "sha256": "c87a30f8ffe173c975fb8b15464ab5195eca2b1b3e35e80589761e60bd43b23e"
+    },
+    {
+      "bytes": 699,
+      "group": "npz",
+      "path": "papers/data/rbf-field/weights/archive/q61/q61-modifier.npz",
+      "sha256": "0a955eb469ad1e09f39539b7a77bdc933f3117c00ad8621a1f05f18548546e27"
+    },
+    {
+      "bytes": 8388608,
+      "group": "split",
+      "path": "papers/data/rbf-field/weights/archive/q61/q61-slots.npz.part-00",
+      "sha256": "fc61fe9c4826fb5d9c5095561e53dac87eca04b807b065f9b342c3f034e5bba7"
+    },
+    {
+      "bytes": 7694779,
+      "group": "split",
+      "path": "papers/data/rbf-field/weights/archive/q61/q61-slots.npz.part-01",
+      "sha256": "9c68035b7b94f7d6e8e9dbd6227f3e80f910fc27ff5aab22b5e1c69371968afd"
+    },
+    {
+      "bytes": 804789,
+      "group": "npz",
+      "path": "papers/data/rbf-field/weights/archive/source/q62-context.npz",
+      "sha256": "1a128fcf093be537f5580b1911e2962e49ecdeffb88baa048f1e09fc95df0a97"
+    },
+    {
+      "bytes": 5110,
+      "group": "npz",
+      "path": "papers/data/rbf-field/weights/contrast.npz",
+      "sha256": "1c5fa57ea3d7a11917d80fc6bd9d4e5ce0a1fbfb8b4e6b3407279563fc49ace3"
+    },
+    {
+      "bytes": 10704628,
+      "group": "npz",
+      "path": "papers/data/rbf-field/weights/decoder.npz",
+      "sha256": "f20c3a2b1c0a601174d31ddb635b22db49364ee6d0dc9355bfd850099b94ee73"
+    },
+    {
+      "bytes": 280088,
+      "group": "npz",
+      "path": "papers/data/rbf-field/weights/direction.npz",
+      "sha256": "ad408165aacc84c9c9230e3ed0e41105e91b577fd5436e6bec9a7002927049a0"
+    },
+    {
+      "bytes": 550938,
+      "group": "npz",
+      "path": "papers/data/rbf-field/weights/event.npz",
+      "sha256": "6b15584acf537c9427b6364edb114cfb3c7b8922b0908af3db101f994644943b"
+    },
+    {
+      "bytes": 338722,
+      "group": "npz",
+      "path": "papers/data/rbf-field/weights/hybrid.npz",
+      "sha256": "050a01da91e9f423ff0e0058783209c771b17379050868d5f2f89eab1397fdc5"
+    },
+    {
+      "bytes": 8388608,
+      "group": "split",
+      "path": "papers/data/rbf-field/weights/language.npz.part-00",
+      "sha256": "536acb2c5c8613e7c229de8c5bf74a24b6f85a4976757e789019e7c85d3abeed"
+    },
+    {
+      "bytes": 4489964,
+      "group": "split",
+      "path": "papers/data/rbf-field/weights/language.npz.part-01",
+      "sha256": "90976df83d308b5f1be9b1e4150b554e3f684db1cb4c5ff376bd25e53e725662"
+    },
+    {
+      "bytes": 9142,
+      "group": "npz",
+      "path": "papers/data/rbf-field/weights/q59-focus.npz",
+      "sha256": "41c1803d64a5ba0dc5ac43401545a04e6fe46db199067281eda6caa2fc6cc418"
+    },
+    {
+      "bytes": 458757,
+      "group": "npz",
+      "path": "papers/data/rbf-field/weights/q60.npz",
+      "sha256": "2757d33b2ec1e628230c902df2608a07318df395e2dca6baa576ce2554e3f788"
+    },
+    {
+      "bytes": 888387,
+      "group": "npz",
+      "path": "papers/data/rbf-field/weights/q62.npz",
+      "sha256": "0428608032df24fffe1675b90ed0b2be36d029472046aca9a7a034d0a5a2072a"
+    },
+    {
+      "bytes": 780342,
+      "group": "npz",
+      "path": "papers/data/rbf-field/weights/roles.npz",
+      "sha256": "5c5a84949c15ca172559de060a4a173d426fb18f513928669923f85fc19211d5"
+    }
+  ],
+  "unique_new_blob_bytes": 472159551,
+  "unique_new_blobs": 4100
+}

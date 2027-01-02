@@ -1,0 +1,158 @@
+{
+  "journals": {
+    "answers_sha256": "f1e98ac2c435cd9725c23f1f14095135c4ddd63f2d90abca97112aad4895d7b9",
+    "cases": 384,
+    "deferred_one_credit_short": 384,
+    "fixed_pruned_credits": 28008,
+    "full_credits": 31488,
+    "inputs_sha256": "bca5ea3a1845b8330111c742687b9cf37b8003705079c134f2f117b1369e568a",
+    "journals_by_skipped_fetches": {
+      "0": 176,
+      "1": 116,
+      "2": 58,
+      "3": 23,
+      "4": 9,
+      "5": 1,
+      "6": 1
+    },
+    "verified_and_replayed": 384
+  },
+  "logical": {
+    "2": {
+      "all_slot_reads": 576,
+      "certified": {
+        "adaptive": {
+          "reports_by_reads": {
+            "2": 40,
+            "3": 94,
+            "4": 10
+          },
+          "total_reads": 402
+        },
+        "ordered": {
+          "reports_by_reads": {
+            "2": 40,
+            "3": 58,
+            "4": 46
+          },
+          "total_reads": 438
+        }
+      },
+      "complete": 144,
+      "determined": 246,
+      "histories_including_complete": 441,
+      "marginal_stop_traps": 18,
+      "strict_projection_losses": 9,
+      "traps_sha256": "c718b3f1c478c89f93a9ebbe87a3f54cd7bae9f0ca81934fc460cab5301b8c8f",
+      "verdicts": {
+        "contradicted": 20,
+        "inconsistent": 8,
+        "supported": 44,
+        "unknown": 72
+      }
+    },
+    "3": {
+      "all_slot_reads": 4320,
+      "certified": {
+        "adaptive": {
+          "reports_by_reads": {
+            "3": 48,
+            "4": 530,
+            "5": 286
+          },
+          "total_reads": 3694
+        },
+        "ordered": {
+          "reports_by_reads": {
+            "4": 358,
+            "5": 506
+          },
+          "total_reads": 3962
+        }
+      },
+      "complete": 864,
+      "determined": 1235,
+      "histories_including_complete": 3087,
+      "marginal_stop_traps": 25,
+      "strict_projection_losses": 39,
+      "traps_sha256": "95fa0c51e69699bc83cdc89407daf0a2a32c5de1e12e2fde0a50c5477577b4d6",
+      "verdicts": {
+        "contradicted": 122,
+        "inconsistent": 132,
+        "supported": 316,
+        "unknown": 294
+      }
+    },
+    "4": {
+      "all_slot_reads": 31104,
+      "certified": {
+        "adaptive": {
+          "reports_by_reads": {
+            "3": 288,
+            "4": 432,
+            "5": 2444,
+            "6": 2020
+          },
+          "total_reads": 26932
+        },
+        "ordered": {
+          "reports_by_reads": {
+            "5": 1838,
+            "6": 3346
+          },
+          "total_reads": 29266
+        }
+      },
+      "complete": 5184,
+      "determined": 7760,
+      "histories_including_complete": 21609,
+      "marginal_stop_traps": 128,
+      "strict_projection_losses": 218,
+      "traps_sha256": "b37308c2ad7bf4029f698f7ec0376c07416904aa5bdefd7118a56d2ad0f17d37",
+      "verdicts": {
+        "contradicted": 644,
+        "inconsistent": 1304,
+        "supported": 1988,
+        "unknown": 1248
+      }
+    }
+  },
+  "q58v": {
+    "MMMN": {
+      "capped": 14,
+      "feasible": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0012",
+        "0100",
+        "0101",
+        "0102",
+        "0110",
+        "0111",
+        "0112"
+      ],
+      "partitions": 15
+    },
+    "MMNN": {
+      "capped": 14,
+      "feasible": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0012",
+        "0100",
+        "0102",
+        "0111",
+        "0112",
+        "0120",
+        "0121",
+        "0122"
+      ],
+      "partitions": 15
+    }
+  },
+  "scope": "Q58v and Q59d finite grammar. Uniform logical rows and fixed journal order."
+}

@@ -1,0 +1,7 @@
+# Q65c · Final calibrated predicate test
+
+Apply the [original thresholds](../PLAN.md) once to another disjoint panel. The previous [joint comparison](../confirmation/gates.json) passed the source tests but missed two preservation intervals. Keep all outcomes. This is an adaptive series of experiments. Do not pool studies or interpret within-study intervals as simultaneous confidence bounds.
+
+Train six residual predicate scores with ridge penalty 0.1 on the 512 clean controlled reports from each previous Q65c trial. Keep the signed sender and polarity scores, competition cutoff, near-copy rule, generators, return path and second source amendment. Use the corrected specialist only below 0.5 estimated competition and with the identical mixture coefficients at both widths. No other weights change. At evaluation use one vector and the usual prefix or full menu. The calibrated arms retain the table names `nine` and `q65c` within this directory. Compare the uncalibrated selector on these menus separately after sealing.
+
+Use 1,792 controlled and 168 independently written reports with no previous report or fact overlap in the inventories checked. Add the preceding confirmation guards to the historical controls. Do not inspect fresh scores until sealing choices. Publish the weights, code and receipts. Keep texts and raw vectors private. Stop the series after this full comparison and report every missed condition.

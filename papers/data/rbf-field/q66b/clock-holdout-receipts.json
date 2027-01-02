@@ -1,0 +1,581 @@
+[
+  {
+    "id": "r01a",
+    "cluster": 1,
+    "family": "coordinated",
+    "text": "I just received your letter and your note yesterday.",
+    "author": "Toby",
+    "recipient": "Grace",
+    "anchor": "2024-03-01",
+    "expected": [
+      {
+        "actor": "Grace",
+        "recipient": "Toby",
+        "verb": "receive",
+        "count": null,
+        "item": "letter",
+        "negative": false,
+        "day": "2024-02-29"
+      },
+      {
+        "actor": "Grace",
+        "recipient": "Toby",
+        "verb": "receive",
+        "count": null,
+        "item": "note",
+        "negative": false,
+        "day": "2024-02-29"
+      }
+    ],
+    "rationale": "Two objects, explicit yesterday governs both."
+  },
+  {
+    "id": "r01b",
+    "cluster": 1,
+    "family": "coordinated",
+    "text": "I just received your letter and your note today.",
+    "author": "Toby",
+    "recipient": "Grace",
+    "anchor": "2024-03-01",
+    "expected": [
+      {
+        "actor": "Grace",
+        "recipient": "Toby",
+        "verb": "receive",
+        "count": null,
+        "item": "letter",
+        "negative": false,
+        "day": "2024-03-01"
+      },
+      {
+        "actor": "Grace",
+        "recipient": "Toby",
+        "verb": "receive",
+        "count": null,
+        "item": "note",
+        "negative": false,
+        "day": "2024-03-01"
+      }
+    ],
+    "rationale": "Two objects, today aligned with just."
+  },
+  {
+    "id": "r02a",
+    "cluster": 2,
+    "family": "coordinated",
+    "text": "I received your packet and your invoice yesterday.",
+    "author": "Eli",
+    "recipient": "Fran",
+    "anchor": "2025-01-01",
+    "expected": [
+      {
+        "actor": "Fran",
+        "recipient": "Eli",
+        "verb": "receive",
+        "count": null,
+        "item": "packet",
+        "negative": false,
+        "day": "2024-12-31"
+      },
+      {
+        "actor": "Fran",
+        "recipient": "Eli",
+        "verb": "receive",
+        "count": null,
+        "item": "invoice",
+        "negative": false,
+        "day": "2024-12-31"
+      }
+    ],
+    "rationale": "Two objects share one time."
+  },
+  {
+    "id": "r02b",
+    "cluster": 2,
+    "family": "coordinated",
+    "text": "I received your packet and your invoice.",
+    "author": "Eli",
+    "recipient": "Fran",
+    "anchor": "2025-01-01",
+    "expected": [
+      {
+        "actor": "Fran",
+        "recipient": "Eli",
+        "verb": "receive",
+        "count": null,
+        "item": "packet",
+        "negative": false,
+        "day": null
+      },
+      {
+        "actor": "Fran",
+        "recipient": "Eli",
+        "verb": "receive",
+        "count": null,
+        "item": "invoice",
+        "negative": false,
+        "day": null
+      }
+    ],
+    "rationale": "No event-day cue."
+  },
+  {
+    "id": "r03a",
+    "cluster": 3,
+    "family": "coordinated",
+    "text": "I received your book and your manuscript on 2024-02-29.",
+    "author": "Ava",
+    "recipient": "Simon",
+    "anchor": "2025-01-01",
+    "expected": [
+      {
+        "actor": "Simon",
+        "recipient": "Ava",
+        "verb": "receive",
+        "count": null,
+        "item": "book",
+        "negative": false,
+        "day": "2024-02-29"
+      },
+      {
+        "actor": "Simon",
+        "recipient": "Ava",
+        "verb": "receive",
+        "count": null,
+        "item": "manuscript",
+        "negative": false,
+        "day": "2024-02-29"
+      }
+    ],
+    "rationale": "Absolute event date."
+  },
+  {
+    "id": "r03b",
+    "cluster": 3,
+    "family": "coordinated",
+    "text": "I received your book and your manuscript on 2024-02-29.",
+    "author": "Ava",
+    "recipient": "Simon",
+    "anchor": null,
+    "expected": [
+      {
+        "actor": "Simon",
+        "recipient": "Ava",
+        "verb": "receive",
+        "count": null,
+        "item": "book",
+        "negative": false,
+        "day": "2024-02-29"
+      },
+      {
+        "actor": "Simon",
+        "recipient": "Ava",
+        "verb": "receive",
+        "count": null,
+        "item": "manuscript",
+        "negative": false,
+        "day": "2024-02-29"
+      }
+    ],
+    "rationale": "Absolute even without anchor."
+  },
+  {
+    "id": "r04a",
+    "cluster": 4,
+    "family": "coordinated",
+    "text": "I received your check and your letter yesterday.",
+    "author": "Cole",
+    "recipient": "Meg",
+    "anchor": null,
+    "expected": [
+      {
+        "actor": "Meg",
+        "recipient": "Cole",
+        "verb": "receive",
+        "count": null,
+        "item": "check",
+        "negative": false,
+        "day": "unknown"
+      },
+      {
+        "actor": "Meg",
+        "recipient": "Cole",
+        "verb": "receive",
+        "count": null,
+        "item": "letter",
+        "negative": false,
+        "day": "unknown"
+      }
+    ],
+    "rationale": "No anchor."
+  },
+  {
+    "id": "r04b",
+    "cluster": 4,
+    "family": "coordinated",
+    "text": "I received your check and your letter this morning.",
+    "author": "Cole",
+    "recipient": "Meg",
+    "anchor": "2024-03-01",
+    "expected": [
+      {
+        "actor": "Meg",
+        "recipient": "Cole",
+        "verb": "receive",
+        "count": null,
+        "item": "check",
+        "negative": false,
+        "day": "2024-03-01"
+      },
+      {
+        "actor": "Meg",
+        "recipient": "Cole",
+        "verb": "receive",
+        "count": null,
+        "item": "letter",
+        "negative": false,
+        "day": "2024-03-01"
+      }
+    ],
+    "rationale": "Time applies to both objects."
+  },
+  {
+    "id": "r05a",
+    "cluster": 5,
+    "family": "clock conflict",
+    "text": "I received your telegram yesterday or today.",
+    "author": "Nell",
+    "recipient": "Brian",
+    "anchor": "2024-03-01",
+    "expected": [],
+    "rationale": "Unresolved alternative."
+  },
+  {
+    "id": "r05b",
+    "cluster": 5,
+    "family": "clock conflict",
+    "text": "I received your telegram today or yesterday.",
+    "author": "Nell",
+    "recipient": "Brian",
+    "anchor": "2024-03-01",
+    "expected": [],
+    "rationale": "Unresolved alternative reversed."
+  },
+  {
+    "id": "r06a",
+    "cluster": 6,
+    "family": "clock conflict",
+    "text": "I received your letter and your sheet yesterday or today.",
+    "author": "Dina",
+    "recipient": "Rob",
+    "anchor": "2025-01-01",
+    "expected": [],
+    "rationale": "Unresolved alternative for both."
+  },
+  {
+    "id": "r06b",
+    "cluster": 6,
+    "family": "clock conflict",
+    "text": "I received your letter and your sheet today or yesterday.",
+    "author": "Dina",
+    "recipient": "Rob",
+    "anchor": null,
+    "expected": [],
+    "rationale": "Missing clock and unresolved alternative."
+  },
+  {
+    "id": "r07a",
+    "cluster": 7,
+    "family": "clock conflict",
+    "text": "I received your packet and your letter yesterday or on 2024-02-29.",
+    "author": "Jim",
+    "recipient": "Iris",
+    "anchor": "2024-03-01",
+    "expected": [
+      {
+        "actor": "Iris",
+        "recipient": "Jim",
+        "verb": "receive",
+        "count": null,
+        "item": "packet",
+        "negative": false,
+        "day": "2024-02-29"
+      },
+      {
+        "actor": "Iris",
+        "recipient": "Jim",
+        "verb": "receive",
+        "count": null,
+        "item": "letter",
+        "negative": false,
+        "day": "2024-02-29"
+      }
+    ],
+    "rationale": "Both alternatives specify the same day."
+  },
+  {
+    "id": "r07b",
+    "cluster": 7,
+    "family": "clock conflict",
+    "text": "I received your packet and your letter yesterday or on 2024-02-29.",
+    "author": "Jim",
+    "recipient": "Iris",
+    "anchor": "2025-01-01",
+    "expected": [],
+    "rationale": "Same words but inconsistent clocks."
+  },
+  {
+    "id": "r08a",
+    "cluster": 8,
+    "family": "clock conflict",
+    "text": "I received your note and your petition yesterday or on 2024-12-31.",
+    "author": "Ana",
+    "recipient": "Casey",
+    "anchor": "2025-01-01",
+    "expected": [
+      {
+        "actor": "Casey",
+        "recipient": "Ana",
+        "verb": "receive",
+        "count": null,
+        "item": "note",
+        "negative": false,
+        "day": "2024-12-31"
+      },
+      {
+        "actor": "Casey",
+        "recipient": "Ana",
+        "verb": "receive",
+        "count": null,
+        "item": "petition",
+        "negative": false,
+        "day": "2024-12-31"
+      }
+    ],
+    "rationale": "Calendar and reference agree."
+  },
+  {
+    "id": "r08b",
+    "cluster": 8,
+    "family": "clock conflict",
+    "text": "I received your note and your petition yesterday or on 2024-12-31.",
+    "author": "Ana",
+    "recipient": "Casey",
+    "anchor": null,
+    "expected": [],
+    "rationale": "Relative option cannot be equated without an anchor."
+  },
+  {
+    "id": "r09a",
+    "cluster": 9,
+    "family": "unrelated",
+    "text": "I received your letter and today I saw the parade.",
+    "author": "Hal",
+    "recipient": "Clare",
+    "anchor": "2025-01-01",
+    "expected": [
+      {
+        "actor": "Clare",
+        "recipient": "Hal",
+        "verb": "receive",
+        "count": null,
+        "item": "letter",
+        "negative": false,
+        "day": null
+      }
+    ],
+    "rationale": "Second finite clause owns the date."
+  },
+  {
+    "id": "r09b",
+    "cluster": 9,
+    "family": "unrelated",
+    "text": "I received your letter and yesterday I saw the parade.",
+    "author": "Hal",
+    "recipient": "Clare",
+    "anchor": "2025-01-01",
+    "expected": [
+      {
+        "actor": "Clare",
+        "recipient": "Hal",
+        "verb": "receive",
+        "count": null,
+        "item": "letter",
+        "negative": false,
+        "day": null
+      }
+    ],
+    "rationale": "Second finite clause owns the date."
+  },
+  {
+    "id": "r10a",
+    "cluster": 10,
+    "family": "unrelated",
+    "text": "I received your note and your invoice dated 2024-12-31.",
+    "author": "Hugh",
+    "recipient": "Lian",
+    "anchor": "2024-03-01",
+    "expected": [
+      {
+        "actor": "Lian",
+        "recipient": "Hugh",
+        "verb": "receive",
+        "count": null,
+        "item": "note",
+        "negative": false,
+        "day": null
+      },
+      {
+        "actor": "Lian",
+        "recipient": "Hugh",
+        "verb": "receive",
+        "count": null,
+        "item": "invoice",
+        "negative": false,
+        "day": null
+      }
+    ],
+    "rationale": "Item date only."
+  },
+  {
+    "id": "r10b",
+    "cluster": 10,
+    "family": "unrelated",
+    "text": "I received your note and your invoice on 2024-12-31.",
+    "author": "Hugh",
+    "recipient": "Lian",
+    "anchor": "2024-03-01",
+    "expected": [
+      {
+        "actor": "Lian",
+        "recipient": "Hugh",
+        "verb": "receive",
+        "count": null,
+        "item": "note",
+        "negative": false,
+        "day": "2024-12-31"
+      },
+      {
+        "actor": "Lian",
+        "recipient": "Hugh",
+        "verb": "receive",
+        "count": null,
+        "item": "invoice",
+        "negative": false,
+        "day": "2024-12-31"
+      }
+    ],
+    "rationale": "Transfer date."
+  },
+  {
+    "id": "r11a",
+    "cluster": 11,
+    "family": "unrelated",
+    "text": "I received your letter and your note. Yesterday it rained.",
+    "author": "Ada",
+    "recipient": "Roy",
+    "anchor": "2024-03-01",
+    "expected": [
+      {
+        "actor": "Roy",
+        "recipient": "Ada",
+        "verb": "receive",
+        "count": null,
+        "item": "letter",
+        "negative": false,
+        "day": null
+      },
+      {
+        "actor": "Roy",
+        "recipient": "Ada",
+        "verb": "receive",
+        "count": null,
+        "item": "note",
+        "negative": false,
+        "day": null
+      }
+    ],
+    "rationale": "Sentence boundary blocks inheritance."
+  },
+  {
+    "id": "r11b",
+    "cluster": 11,
+    "family": "unrelated",
+    "text": "I received your letter and your note yesterday. Today it rained.",
+    "author": "Ada",
+    "recipient": "Roy",
+    "anchor": "2024-03-01",
+    "expected": [
+      {
+        "actor": "Roy",
+        "recipient": "Ada",
+        "verb": "receive",
+        "count": null,
+        "item": "letter",
+        "negative": false,
+        "day": "2024-02-29"
+      },
+      {
+        "actor": "Roy",
+        "recipient": "Ada",
+        "verb": "receive",
+        "count": null,
+        "item": "note",
+        "negative": false,
+        "day": "2024-02-29"
+      }
+    ],
+    "rationale": "Only yesterday modifies receipt."
+  },
+  {
+    "id": "r12a",
+    "cluster": 12,
+    "family": "unrelated",
+    "text": "I received your letter and your packet arrived yesterday.",
+    "author": "Ivy",
+    "recipient": "Jill",
+    "anchor": "2024-03-01",
+    "expected": [
+      {
+        "actor": "Jill",
+        "recipient": "Ivy",
+        "verb": "receive",
+        "count": null,
+        "item": "letter",
+        "negative": false,
+        "day": null
+      }
+    ],
+    "rationale": "Second finite predicate, no explicit packet recipient."
+  },
+  {
+    "id": "r12b",
+    "cluster": 12,
+    "family": "unrelated",
+    "text": "I received your letter and your packet yesterday.",
+    "author": "Ivy",
+    "recipient": "Jill",
+    "anchor": "2024-03-01",
+    "expected": [
+      {
+        "actor": "Jill",
+        "recipient": "Ivy",
+        "verb": "receive",
+        "count": null,
+        "item": "letter",
+        "negative": false,
+        "day": "2024-02-29"
+      },
+      {
+        "actor": "Jill",
+        "recipient": "Ivy",
+        "verb": "receive",
+        "count": null,
+        "item": "packet",
+        "negative": false,
+        "day": "2024-02-29"
+      }
+    ],
+    "rationale": "Second object shares receipt predicate."
+  }
+]
