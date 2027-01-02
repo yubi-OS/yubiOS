@@ -1,0 +1,977 @@
+{
+  "first": {
+    "acquisition": {
+      "competition": 256,
+      "no_paired_support": 127,
+      "one_sided": 6,
+      "retain": 122
+    },
+    "order": {
+      "nine_contrast": {
+        "ascending": 154,
+        "ascending_rows": 192,
+        "descending": 156,
+        "descending_rows": 192
+      },
+      "nine_guarded": {
+        "ascending": 154,
+        "ascending_rows": 192,
+        "descending": 156,
+        "descending_rows": 192
+      },
+      "nine_prefix": {
+        "ascending": 154,
+        "ascending_rows": 192,
+        "descending": 156,
+        "descending_rows": 192
+      },
+      "nine_q56": {
+        "ascending": 115,
+        "ascending_rows": 192,
+        "descending": 117,
+        "descending_rows": 192
+      },
+      "nine_q65e": {
+        "ascending": 154,
+        "ascending_rows": 192,
+        "descending": 156,
+        "descending_rows": 192
+      },
+      "policy_contrast": {
+        "ascending": 182,
+        "ascending_rows": 192,
+        "descending": 174,
+        "descending_rows": 192
+      },
+      "policy_guarded": {
+        "ascending": 182,
+        "ascending_rows": 192,
+        "descending": 176,
+        "descending_rows": 192
+      },
+      "policy_prefix": {
+        "ascending": 181,
+        "ascending_rows": 192,
+        "descending": 175,
+        "descending_rows": 192
+      },
+      "policy_q56": {
+        "ascending": 108,
+        "ascending_rows": 192,
+        "descending": 111,
+        "descending_rows": 192
+      },
+      "policy_q65e": {
+        "ascending": 181,
+        "ascending_rows": 192,
+        "descending": 176,
+        "descending_rows": 192
+      },
+      "wide_contrast": {
+        "ascending": 182,
+        "ascending_rows": 192,
+        "descending": 174,
+        "descending_rows": 192
+      },
+      "wide_guarded": {
+        "ascending": 182,
+        "ascending_rows": 192,
+        "descending": 176,
+        "descending_rows": 192
+      },
+      "wide_prefix": {
+        "ascending": 181,
+        "ascending_rows": 192,
+        "descending": 175,
+        "descending_rows": 192
+      },
+      "wide_q56": {
+        "ascending": 107,
+        "ascending_rows": 192,
+        "descending": 108,
+        "descending_rows": 192
+      },
+      "wide_q65e": {
+        "ascending": 181,
+        "ascending_rows": 192,
+        "descending": 176,
+        "descending_rows": 192
+      }
+    },
+    "policy_q65e_failures": {
+      "10": "sender",
+      "100": "ranking",
+      "101": "sender",
+      "106": "ranking",
+      "107": "ranking",
+      "11": "sender",
+      "152": "sender",
+      "154": "sender",
+      "155": "sender",
+      "217": "sender",
+      "25": "sender",
+      "259": "sender",
+      "262": "sender",
+      "28": "sender",
+      "295": "sender",
+      "296": "sender",
+      "298": "sender",
+      "299": "sender",
+      "317": "ranking",
+      "318": "sender",
+      "321": "sender",
+      "338": "sender",
+      "341": "sender",
+      "7": "sender",
+      "8": "sender",
+      "85": "ranking",
+      "98": "sender"
+    },
+    "stage": {
+      "nine_contrast": {
+        "absent": 57,
+        "faithful": 310,
+        "ranking": 2,
+        "sender": 15
+      },
+      "nine_guarded": {
+        "absent": 57,
+        "faithful": 310,
+        "ranking": 2,
+        "sender": 15
+      },
+      "nine_prefix": {
+        "absent": 57,
+        "faithful": 310,
+        "ranking": 2,
+        "sender": 15
+      },
+      "nine_q56": {
+        "absent": 57,
+        "faithful": 232,
+        "ranking": 95
+      },
+      "nine_q65e": {
+        "absent": 57,
+        "faithful": 310,
+        "ranking": 2,
+        "sender": 15
+      },
+      "policy_contrast": {
+        "faithful": 356,
+        "ranking": 7,
+        "sender": 21
+      },
+      "policy_guarded": {
+        "faithful": 358,
+        "ranking": 5,
+        "sender": 21
+      },
+      "policy_prefix": {
+        "faithful": 356,
+        "ranking": 5,
+        "sender": 23
+      },
+      "policy_q56": {
+        "faithful": 219,
+        "ranking": 165
+      },
+      "policy_q65e": {
+        "faithful": 357,
+        "ranking": 5,
+        "sender": 22
+      },
+      "wide_contrast": {
+        "faithful": 356,
+        "ranking": 7,
+        "sender": 21
+      },
+      "wide_guarded": {
+        "faithful": 358,
+        "ranking": 5,
+        "sender": 21
+      },
+      "wide_prefix": {
+        "faithful": 356,
+        "ranking": 5,
+        "sender": 23
+      },
+      "wide_q56": {
+        "faithful": 215,
+        "ranking": 169
+      },
+      "wide_q65e": {
+        "faithful": 357,
+        "ranking": 5,
+        "sender": 22
+      }
+    }
+  },
+  "live-1": {
+    "acquisition": {
+      "competition": 62,
+      "no_paired_support": 49,
+      "one_sided": 1,
+      "retain": 26,
+      "unrouted": 2,
+      "unsupported": 5
+    },
+    "order": {
+      "nine_contrast": {
+        "ascending": 30,
+        "ascending_rows": 48,
+        "descending": 28,
+        "descending_rows": 48
+      },
+      "nine_guarded": {
+        "ascending": 30,
+        "ascending_rows": 48,
+        "descending": 28,
+        "descending_rows": 48
+      },
+      "nine_prefix": {
+        "ascending": 30,
+        "ascending_rows": 48,
+        "descending": 28,
+        "descending_rows": 48
+      },
+      "nine_q56": {
+        "ascending": 19,
+        "ascending_rows": 48,
+        "descending": 22,
+        "descending_rows": 48
+      },
+      "nine_q65e": {
+        "ascending": 30,
+        "ascending_rows": 48,
+        "descending": 28,
+        "descending_rows": 48
+      },
+      "policy_contrast": {
+        "ascending": 39,
+        "ascending_rows": 48,
+        "descending": 37,
+        "descending_rows": 48
+      },
+      "policy_guarded": {
+        "ascending": 38,
+        "ascending_rows": 48,
+        "descending": 37,
+        "descending_rows": 48
+      },
+      "policy_prefix": {
+        "ascending": 38,
+        "ascending_rows": 48,
+        "descending": 36,
+        "descending_rows": 48
+      },
+      "policy_q56": {
+        "ascending": 18,
+        "ascending_rows": 48,
+        "descending": 20,
+        "descending_rows": 48
+      },
+      "policy_q65e": {
+        "ascending": 38,
+        "ascending_rows": 48,
+        "descending": 37,
+        "descending_rows": 48
+      },
+      "wide_contrast": {
+        "ascending": 39,
+        "ascending_rows": 48,
+        "descending": 37,
+        "descending_rows": 48
+      },
+      "wide_guarded": {
+        "ascending": 38,
+        "ascending_rows": 48,
+        "descending": 37,
+        "descending_rows": 48
+      },
+      "wide_prefix": {
+        "ascending": 38,
+        "ascending_rows": 48,
+        "descending": 36,
+        "descending_rows": 48
+      },
+      "wide_q56": {
+        "ascending": 17,
+        "ascending_rows": 48,
+        "descending": 17,
+        "descending_rows": 48
+      },
+      "wide_q65e": {
+        "ascending": 38,
+        "ascending_rows": 48,
+        "descending": 37,
+        "descending_rows": 48
+      }
+    },
+    "policy_q65e_failures": {
+      "1": "ranking",
+      "10": "ranking",
+      "2": "ranking",
+      "24": "sender",
+      "27": "sender",
+      "4": "ranking",
+      "41": "ranking",
+      "47": "ranking",
+      "5": "ranking",
+      "50": "ranking",
+      "52": "unrouted",
+      "53": "ranking",
+      "56": "ranking",
+      "58": "unrouted",
+      "59": "ranking",
+      "7": "sender",
+      "76": "ranking",
+      "77": "sender",
+      "8": "sender",
+      "88": "sender",
+      "89": "sender"
+    },
+    "stage": {
+      "nine_contrast": {
+        "absent": 32,
+        "faithful": 58,
+        "ranking": 1,
+        "sender": 3,
+        "unrouted": 2
+      },
+      "nine_guarded": {
+        "absent": 32,
+        "faithful": 58,
+        "ranking": 1,
+        "sender": 3,
+        "unrouted": 2
+      },
+      "nine_prefix": {
+        "absent": 32,
+        "faithful": 58,
+        "ranking": 1,
+        "sender": 3,
+        "unrouted": 2
+      },
+      "nine_q56": {
+        "absent": 32,
+        "faithful": 41,
+        "ranking": 21,
+        "unrouted": 2
+      },
+      "nine_q65e": {
+        "absent": 32,
+        "faithful": 58,
+        "ranking": 1,
+        "sender": 3,
+        "unrouted": 2
+      },
+      "policy_contrast": {
+        "faithful": 76,
+        "ranking": 11,
+        "sender": 7,
+        "unrouted": 2
+      },
+      "policy_guarded": {
+        "faithful": 75,
+        "ranking": 12,
+        "sender": 7,
+        "unrouted": 2
+      },
+      "policy_prefix": {
+        "faithful": 74,
+        "ranking": 12,
+        "sender": 8,
+        "unrouted": 2
+      },
+      "policy_q56": {
+        "faithful": 38,
+        "ranking": 56,
+        "unrouted": 2
+      },
+      "policy_q65e": {
+        "faithful": 75,
+        "ranking": 12,
+        "sender": 7,
+        "unrouted": 2
+      },
+      "wide_contrast": {
+        "faithful": 76,
+        "ranking": 11,
+        "sender": 7,
+        "unrouted": 2
+      },
+      "wide_guarded": {
+        "faithful": 75,
+        "ranking": 12,
+        "sender": 7,
+        "unrouted": 2
+      },
+      "wide_prefix": {
+        "faithful": 74,
+        "ranking": 12,
+        "sender": 8,
+        "unrouted": 2
+      },
+      "wide_q56": {
+        "faithful": 34,
+        "ranking": 60,
+        "unrouted": 2
+      },
+      "wide_q65e": {
+        "faithful": 75,
+        "ranking": 12,
+        "sender": 7,
+        "unrouted": 2
+      }
+    }
+  },
+  "live-2": {
+    "acquisition": {
+      "competition": 62,
+      "no_paired_support": 49,
+      "one_sided": 1,
+      "retain": 26,
+      "unrouted": 2,
+      "unsupported": 5
+    },
+    "order": {
+      "nine_contrast": {
+        "ascending": 30,
+        "ascending_rows": 48,
+        "descending": 28,
+        "descending_rows": 48
+      },
+      "nine_guarded": {
+        "ascending": 30,
+        "ascending_rows": 48,
+        "descending": 28,
+        "descending_rows": 48
+      },
+      "nine_prefix": {
+        "ascending": 30,
+        "ascending_rows": 48,
+        "descending": 28,
+        "descending_rows": 48
+      },
+      "nine_q56": {
+        "ascending": 19,
+        "ascending_rows": 48,
+        "descending": 22,
+        "descending_rows": 48
+      },
+      "nine_q65e": {
+        "ascending": 30,
+        "ascending_rows": 48,
+        "descending": 28,
+        "descending_rows": 48
+      },
+      "policy_contrast": {
+        "ascending": 39,
+        "ascending_rows": 48,
+        "descending": 37,
+        "descending_rows": 48
+      },
+      "policy_guarded": {
+        "ascending": 38,
+        "ascending_rows": 48,
+        "descending": 37,
+        "descending_rows": 48
+      },
+      "policy_prefix": {
+        "ascending": 38,
+        "ascending_rows": 48,
+        "descending": 36,
+        "descending_rows": 48
+      },
+      "policy_q56": {
+        "ascending": 18,
+        "ascending_rows": 48,
+        "descending": 20,
+        "descending_rows": 48
+      },
+      "policy_q65e": {
+        "ascending": 38,
+        "ascending_rows": 48,
+        "descending": 37,
+        "descending_rows": 48
+      },
+      "wide_contrast": {
+        "ascending": 39,
+        "ascending_rows": 48,
+        "descending": 37,
+        "descending_rows": 48
+      },
+      "wide_guarded": {
+        "ascending": 38,
+        "ascending_rows": 48,
+        "descending": 37,
+        "descending_rows": 48
+      },
+      "wide_prefix": {
+        "ascending": 38,
+        "ascending_rows": 48,
+        "descending": 36,
+        "descending_rows": 48
+      },
+      "wide_q56": {
+        "ascending": 17,
+        "ascending_rows": 48,
+        "descending": 17,
+        "descending_rows": 48
+      },
+      "wide_q65e": {
+        "ascending": 38,
+        "ascending_rows": 48,
+        "descending": 37,
+        "descending_rows": 48
+      }
+    },
+    "policy_q65e_failures": {
+      "1": "ranking",
+      "10": "ranking",
+      "2": "ranking",
+      "24": "sender",
+      "27": "sender",
+      "4": "ranking",
+      "41": "ranking",
+      "47": "ranking",
+      "5": "ranking",
+      "50": "ranking",
+      "52": "unrouted",
+      "53": "ranking",
+      "56": "ranking",
+      "58": "unrouted",
+      "59": "ranking",
+      "7": "sender",
+      "76": "ranking",
+      "77": "sender",
+      "8": "sender",
+      "88": "sender",
+      "89": "sender"
+    },
+    "stage": {
+      "nine_contrast": {
+        "absent": 32,
+        "faithful": 58,
+        "ranking": 1,
+        "sender": 3,
+        "unrouted": 2
+      },
+      "nine_guarded": {
+        "absent": 32,
+        "faithful": 58,
+        "ranking": 1,
+        "sender": 3,
+        "unrouted": 2
+      },
+      "nine_prefix": {
+        "absent": 32,
+        "faithful": 58,
+        "ranking": 1,
+        "sender": 3,
+        "unrouted": 2
+      },
+      "nine_q56": {
+        "absent": 32,
+        "faithful": 41,
+        "ranking": 21,
+        "unrouted": 2
+      },
+      "nine_q65e": {
+        "absent": 32,
+        "faithful": 58,
+        "ranking": 1,
+        "sender": 3,
+        "unrouted": 2
+      },
+      "policy_contrast": {
+        "faithful": 76,
+        "ranking": 11,
+        "sender": 7,
+        "unrouted": 2
+      },
+      "policy_guarded": {
+        "faithful": 75,
+        "ranking": 12,
+        "sender": 7,
+        "unrouted": 2
+      },
+      "policy_prefix": {
+        "faithful": 74,
+        "ranking": 12,
+        "sender": 8,
+        "unrouted": 2
+      },
+      "policy_q56": {
+        "faithful": 38,
+        "ranking": 56,
+        "unrouted": 2
+      },
+      "policy_q65e": {
+        "faithful": 75,
+        "ranking": 12,
+        "sender": 7,
+        "unrouted": 2
+      },
+      "wide_contrast": {
+        "faithful": 76,
+        "ranking": 11,
+        "sender": 7,
+        "unrouted": 2
+      },
+      "wide_guarded": {
+        "faithful": 75,
+        "ranking": 12,
+        "sender": 7,
+        "unrouted": 2
+      },
+      "wide_prefix": {
+        "faithful": 74,
+        "ranking": 12,
+        "sender": 8,
+        "unrouted": 2
+      },
+      "wide_q56": {
+        "faithful": 34,
+        "ranking": 60,
+        "unrouted": 2
+      },
+      "wide_q65e": {
+        "faithful": 75,
+        "ranking": 12,
+        "sender": 7,
+        "unrouted": 2
+      }
+    }
+  },
+  "paired": {
+    "acquisition": {
+      "competition": 241,
+      "no_paired_support": 196,
+      "one_sided": 14,
+      "retain": 77,
+      "unrouted": 15,
+      "unsupported": 37
+    },
+    "order": {
+      "nine_contrast": {
+        "ascending": 95,
+        "ascending_rows": 192,
+        "descending": 106,
+        "descending_rows": 192
+      },
+      "nine_guarded": {
+        "ascending": 96,
+        "ascending_rows": 192,
+        "descending": 108,
+        "descending_rows": 192
+      },
+      "nine_prefix": {
+        "ascending": 96,
+        "ascending_rows": 192,
+        "descending": 108,
+        "descending_rows": 192
+      },
+      "nine_q56": {
+        "ascending": 76,
+        "ascending_rows": 192,
+        "descending": 75,
+        "descending_rows": 192
+      },
+      "nine_q65e": {
+        "ascending": 96,
+        "ascending_rows": 192,
+        "descending": 108,
+        "descending_rows": 192
+      },
+      "policy_contrast": {
+        "ascending": 109,
+        "ascending_rows": 192,
+        "descending": 130,
+        "descending_rows": 192
+      },
+      "policy_guarded": {
+        "ascending": 117,
+        "ascending_rows": 192,
+        "descending": 136,
+        "descending_rows": 192
+      },
+      "policy_prefix": {
+        "ascending": 118,
+        "ascending_rows": 192,
+        "descending": 135,
+        "descending_rows": 192
+      },
+      "policy_q56": {
+        "ascending": 77,
+        "ascending_rows": 192,
+        "descending": 75,
+        "descending_rows": 192
+      },
+      "policy_q65e": {
+        "ascending": 117,
+        "ascending_rows": 192,
+        "descending": 136,
+        "descending_rows": 192
+      },
+      "wide_contrast": {
+        "ascending": 109,
+        "ascending_rows": 192,
+        "descending": 130,
+        "descending_rows": 192
+      },
+      "wide_guarded": {
+        "ascending": 117,
+        "ascending_rows": 192,
+        "descending": 136,
+        "descending_rows": 192
+      },
+      "wide_prefix": {
+        "ascending": 118,
+        "ascending_rows": 192,
+        "descending": 135,
+        "descending_rows": 192
+      },
+      "wide_q56": {
+        "ascending": 75,
+        "ascending_rows": 192,
+        "descending": 73,
+        "descending_rows": 192
+      },
+      "wide_q65e": {
+        "ascending": 117,
+        "ascending_rows": 192,
+        "descending": 136,
+        "descending_rows": 192
+      }
+    },
+    "policy_q65e_failures": {
+      "100": "ranking",
+      "101": "ranking",
+      "106": "ranking",
+      "107": "ranking",
+      "11": "ranking",
+      "113": "ranking",
+      "121": "ranking",
+      "122": "ranking",
+      "124": "ranking",
+      "125": "ranking",
+      "127": "ranking",
+      "128": "ranking",
+      "13": "sender",
+      "130": "ranking",
+      "131": "ranking",
+      "134": "sender",
+      "139": "unrouted",
+      "146": "ranking",
+      "149": "ranking",
+      "152": "ranking",
+      "155": "ranking",
+      "16": "ranking",
+      "168": "sender",
+      "169": "sender",
+      "17": "ranking",
+      "170": "sender",
+      "171": "sender",
+      "172": "sender",
+      "173": "sender",
+      "180": "sender",
+      "181": "ranking",
+      "183": "sender",
+      "184": "sender",
+      "185": "sender",
+      "187": "ranking",
+      "190": "ranking",
+      "191": "ranking",
+      "2": "ranking",
+      "202": "sender",
+      "203": "sender",
+      "206": "sender",
+      "216": "ranking",
+      "217": "unrouted",
+      "218": "sender",
+      "219": "ranking",
+      "220": "unrouted",
+      "221": "ranking",
+      "222": "ranking",
+      "223": "unrouted",
+      "224": "ranking",
+      "225": "ranking",
+      "226": "unrouted",
+      "227": "unrouted",
+      "23": "ranking",
+      "248": "sender",
+      "25": "unrouted",
+      "254": "ranking",
+      "257": "ranking",
+      "26": "sender",
+      "266": "ranking",
+      "271": "sender",
+      "272": "sender",
+      "274": "sender",
+      "275": "sender",
+      "276": "sender",
+      "279": "sender",
+      "28": "unrouted",
+      "289": "ranking",
+      "290": "ranking",
+      "292": "ranking",
+      "293": "ranking",
+      "295": "sender",
+      "296": "sender",
+      "298": "sender",
+      "299": "ranking",
+      "304": "ranking",
+      "305": "ranking",
+      "31": "unrouted",
+      "310": "ranking",
+      "311": "ranking",
+      "324": "ranking",
+      "325": "unrouted",
+      "326": "sender",
+      "327": "ranking",
+      "328": "sender",
+      "329": "sender",
+      "330": "ranking",
+      "331": "unrouted",
+      "332": "unrouted",
+      "333": "ranking",
+      "334": "unrouted",
+      "335": "ranking",
+      "36": "ranking",
+      "366": "sender",
+      "369": "sender",
+      "37": "ranking",
+      "374": "sender",
+      "377": "sender",
+      "38": "ranking",
+      "39": "ranking",
+      "40": "ranking",
+      "41": "ranking",
+      "42": "ranking",
+      "43": "ranking",
+      "44": "ranking",
+      "45": "ranking",
+      "46": "ranking",
+      "47": "ranking",
+      "49": "unrouted",
+      "55": "unrouted",
+      "61": "sender",
+      "62": "sender",
+      "64": "sender",
+      "65": "sender",
+      "73": "sender",
+      "74": "sender",
+      "76": "ranking",
+      "77": "sender",
+      "79": "ranking",
+      "8": "ranking",
+      "80": "sender",
+      "81": "sender",
+      "82": "sender",
+      "83": "sender",
+      "84": "sender",
+      "85": "sender",
+      "86": "sender",
+      "87": "sender",
+      "88": "sender",
+      "89": "sender",
+      "95": "ranking"
+    },
+    "stage": {
+      "nine_contrast": {
+        "absent": 115,
+        "faithful": 201,
+        "ranking": 26,
+        "sender": 27,
+        "unrouted": 15
+      },
+      "nine_guarded": {
+        "absent": 115,
+        "faithful": 204,
+        "ranking": 23,
+        "sender": 27,
+        "unrouted": 15
+      },
+      "nine_prefix": {
+        "absent": 115,
+        "faithful": 204,
+        "ranking": 23,
+        "sender": 27,
+        "unrouted": 15
+      },
+      "nine_q56": {
+        "absent": 115,
+        "faithful": 151,
+        "ranking": 103,
+        "unrouted": 15
+      },
+      "nine_q65e": {
+        "absent": 115,
+        "faithful": 204,
+        "ranking": 23,
+        "sender": 27,
+        "unrouted": 15
+      },
+      "policy_contrast": {
+        "faithful": 239,
+        "ranking": 79,
+        "sender": 51,
+        "unrouted": 15
+      },
+      "policy_guarded": {
+        "faithful": 253,
+        "ranking": 65,
+        "sender": 51,
+        "unrouted": 15
+      },
+      "policy_prefix": {
+        "faithful": 253,
+        "ranking": 65,
+        "sender": 51,
+        "unrouted": 15
+      },
+      "policy_q56": {
+        "faithful": 152,
+        "ranking": 217,
+        "unrouted": 15
+      },
+      "policy_q65e": {
+        "faithful": 253,
+        "ranking": 65,
+        "sender": 51,
+        "unrouted": 15
+      },
+      "wide_contrast": {
+        "faithful": 239,
+        "ranking": 79,
+        "sender": 51,
+        "unrouted": 15
+      },
+      "wide_guarded": {
+        "faithful": 253,
+        "ranking": 65,
+        "sender": 51,
+        "unrouted": 15
+      },
+      "wide_prefix": {
+        "faithful": 253,
+        "ranking": 65,
+        "sender": 51,
+        "unrouted": 15
+      },
+      "wide_q56": {
+        "faithful": 148,
+        "ranking": 221,
+        "unrouted": 15
+      },
+      "wide_q65e": {
+        "faithful": 253,
+        "ranking": 65,
+        "sender": 51,
+        "unrouted": 15
+      }
+    }
+  }
+}

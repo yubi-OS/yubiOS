@@ -109,6 +109,38 @@
       "order_sha256": "85607217f5684957f4a17ccfab8420bb8f31a6d0261e99b86ef697efb58fe298",
       "vectors_f32le": "e2879c055d28821ec0faf6ec1a00bd89c73b0e8aa9223f65e4d348eafa6cbd8e",
       "npz_sha256": "18816bba51b31c1483c382aea49d93fe3fe2a261665f874e57a3aeac260d776a"
+    },
+    "paired-route.npz": {
+      "study": "post hoc route diagnostic",
+      "rows": 2,
+      "batch_sizes": [
+        2
+      ],
+      "order_sha256": "10e2110d4965ce8b553650f95ca01988157cd59b2f4dff6e91e380960fb141e3",
+      "vectors_f32le": "6ec70f2a09adc44d240dd1c9c9cf6c6a6e304f794bfba2c0339d83a06c9ffa9b",
+      "npz_sha256": "a4eb2ab02cf01a56db70e9cad5b58bfabd1fcdd47ffb41865d7a5968ad2ca442"
+    },
+    "paired-return.npz": {
+      "study": "post hoc route diagnostic",
+      "rows": 1,
+      "batch_sizes": [
+        1
+      ],
+      "order_sha256": "833aa03eb24f1b6077d419ea84c1f853c435161359a5d4f9b50765401eecb383",
+      "vectors_f32le": "7dea03fb78a08a7279f99b8ccdf1b3498fed41d20bfed661381c4d1bbbad35e8",
+      "npz_sha256": "7f164100b48888bb5637198a5de1cf0c8eb1083666182a55fe913c5b5461b1fb"
+    },
+    "synthetic-scope.npz": {
+      "study": "post hoc route diagnostic",
+      "rows": 140,
+      "batch_sizes": [
+        48,
+        48,
+        44
+      ],
+      "order_sha256": "1f413b8d7f0faea2c02cbf6bfeb4055db1066b1c96816ca7d618545b52136def",
+      "vectors_f32le": "f082c0a2649b652bb69fe47a8d9ae89434924c635c64702bb207623a047d325c",
+      "npz_sha256": "6145d802e15f315379a9e5415113476f5f6893f9fe1a08a0ca132469f2eacb49"
     }
   }
 }
