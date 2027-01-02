@@ -79,3 +79,11 @@ def test_q60_fold_receipts_are_typed_and_complete():
     assert all(r["shape"] and len(r["sha256"]) == 64 for r in records.values())
     with pytest.raises(ValueError, match="Q60 diagnostic folds"):
         audit.fold_inventory({})
+
+
+def test_q66d_residual_normal_equations():
+    models = audit.read(audit.OUT / "probes.npz")
+    audit.verify_alignment(models)
+    models["q66d/coef"][0, 0] += 0.01
+    with pytest.raises(AssertionError):
+        audit.verify_alignment(models)

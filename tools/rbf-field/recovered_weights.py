@@ -351,12 +351,93 @@ def refits60(kits, folds):
     return out
 
 
+def probes(kits, base, weights):
+    """Reference-only Q59 fusion, Q66b date attachment and Q66d verb alignment."""
+    import q59_fusion as fusion
+    import q59_replay
+    import q66b_clock_holdout as clock
+    import q66d_residual as edit
+    from q66d_residual_score import SENDER_FILE, receipts, score
+
+    out = {}
+    same(clock.replay(), load(clock.OUTPUT), "clock held-out results")
+    out["q66b/clock"] = np.asarray(clock.q66b_reader.clock_weights(), dtype="<f8")
+    with capture(edit, "setup") as fitted:
+        trace, inputs = edit.generate(base, weights)
+    same(inputs, load(edit.ROOT / "residual-inputs.json"), "residual inputs")
+    same(receipts(trace), load(edit.ROOT / SENDER_FILE), "residual edits")
+    same(
+        score(edit.ROOT, trace), load(edit.ROOT / "residual.json"), "residual delivery"
+    )
+    (state,) = fitted
+    add_head(
+        out,
+        "q66d",
+        dict(zip(("average", "target", "source_centered", "coef"), state, strict=True)),
+    )
+
+    original = fusion.predict
+
+    def saved(dev, test, interact=True, use_lens=False, omit=None):
+        margins = original(dev, test, interact, use_lens, omit)
+        name = "linear" if not interact else "lens" if use_lens else "interaction"
+        if omit is not None:
+            name += "/omit/" + omit.replace("/", "-")
+        key = "q59/" + name
+        if key + "/beta" not in out:
+            # Independently reconstruct the design and validate against the
+            # original scorer before any evaluation labels are consulted.
+            odd, even, people, target = dev
+            keep = np.ones(len(target), bool) if omit is None else people != omit
+            center = even[keep].mean(0)
+            x = fusion.features(odd[keep], even[keep], center, interact, use_lens)
+            rms = np.sqrt((x * x).mean(0))
+            z = x / rms
+            beta = np.linalg.solve(
+                z.T @ z + 0.1 * len(z) * np.eye(z.shape[1]), z.T @ target[keep]
+            )
+            add_head(out, key, {"center": center, "rms": rms, "beta": beta})
+        x = fusion.features(*test[:2], out[key + "/center"], interact, use_lens)
+        np.testing.assert_array_equal(
+            (x / out[key + "/rms"]) @ out[key + "/beta"], margins
+        )
+        return margins
+
+    path = kits / "ssm-q59-inputs.zip"
+    same(
+        sha(path),
+        "56fcdf94c249d552ae8a8062f7f945be5c58938c16196eb6948462ccb544fd92",
+        "Q59 input",
+    )
+    with TemporaryDirectory() as tmp:
+        scratch = Path(tmp)
+        raw = scratch / "raw"
+        with ZipFile(path) as z:
+            z.extractall(raw)
+        with patch.object(fusion, "predict", saved):
+            q59_replay.rebuild(raw, scratch)
+    return out
+
+
+def verify_alignment(params):
+    # Reconstruct both prototype banks from the stored midpoint and target.
+    b = params["q66d/target"]
+    a = 2 * params["q66d/average"] - b
+    u = params["q66d/source_centered"]
+    same(u.shape, (56, 1024), "Q66d alignment")
+    np.testing.assert_allclose(u, a - a.mean(0), atol=1e-12, rtol=0)
+    lhs = (u @ u.T + 0.03 * np.eye(len(u))) @ params["q66d/coef"]
+    np.testing.assert_allclose(lhs, b - b.mean(0), atol=1e-12, rtol=0)
+
+
 def check_arrays(name, arrays):
     for key, value in arrays.items():
         if value.dtype.kind != "f" or not value.size or not np.isfinite(value).all():
             raise ValueError(f"invalid weight {name}/{key}")
     if name == "q53":
         restore53(arrays)
+    elif name == "probes":
+        verify_alignment(arrays)
     elif name == "controls":
         # The transfer release recorded the raw little-endian matrix digest,
         # not a ZIP digest. The other entries have decision receipts only.
@@ -387,13 +468,25 @@ def fold_inventory(folds):
     }
 
 
-COUNTS = {"q53": 84, "q57": 4, "q60": 10, "q65d": 622, "controls": 101, "switches": 198}
+COUNTS = {
+    "q53": 84,
+    "q57": 4,
+    "q60": 10,
+    "q65d": 622,
+    "controls": 101,
+    "switches": 198,
+    "probes": 110,
+}
 RECEIPTS = (
     "q53/fit.json",
     "q57/design.json",
     "q57/lists.json",
     "q57/test-probes.json",
     "q57/replica-probes.json",
+    "q59/selected.json",
+    "q59/controls.json",
+    "q59/received.json",
+    "q59/transport.json",
     "q60/model.json",
     *(
         f"q60/{panel}{stage}.json"
@@ -403,6 +496,7 @@ RECEIPTS = (
     "q65d/archives.json",
     "q65d/role-probe.json",
     "q66/switch-model.json",
+    "q66b/clock-holdout-results.json",
     "q66c/gate.json",
     "q66c/predicate.json",
     "q66c/switch-audit.json",
@@ -411,6 +505,9 @@ RECEIPTS = (
     "q66c/trial/event-fit.json",
     "q66c/trial/ablation.json",
     "q66d/transfer-fit.json",
+    "q66d/residual-inputs.json",
+    "q66d/residual-edits.json",
+    "q66d/residual.json",
 )
 
 
@@ -458,6 +555,7 @@ def recreate(kits, base, weights, export, fold_file):
         ("q65d", roles65, (kits,)),
         ("controls", controls66, (base, weights)),
         ("switches", switches66, (base, weights)),
+        ("probes", probes, (kits, base, weights)),
     ):
         actual = build(*args)
         check_arrays(name, actual)
@@ -490,7 +588,7 @@ def main():
     restore.add_argument("output", type=Path)
     replay = task.add_parser("refit")
     replay.add_argument("kits", type=Path, help="directory holding the original ZIPs")
-    replay.add_argument("base", type=Path, help="restored Q65e through Q66c inputs")
+    replay.add_argument("base", type=Path, help="restored Q65e through Q66d inputs")
     replay.add_argument("weights", type=Path, help="installed SSM weights")
     replay.add_argument(
         "--export", type=Path, help="new directory for an independent copy"
