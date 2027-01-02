@@ -56,3 +56,6 @@ echo 'OMN-250 registered sources and complete held-out recount'
 "$python" -B "$tools/partition_panel.py"
 "$python" -B "$tools/partition_panel.py" --contributors
 "$python" -B "$tools/partition_replay.py" recount
+
+echo "SSM recovery archive and historical follow-ups"
+bash .github/lean/rbf-recovery.sh

@@ -1,5 +1,7 @@
 # Restore the SSM numerical inputs
 
+[Recovery audit and failed trials](recovery-audit/README.md) · [Before Q47](recovery-audit/early/README.md) · [Additional coefficients](recovery-audit/weights/README.md) · [Receiver follow-up](recovery-audit/return/README.md)
+
 [Restorer](../../../tools/rbf-field/restore_inputs.py) · [Q66 parts](REPLAY-PARTS.sha256) · [Q66 ZIP hashes](REPLAY-KITS.sha256) · [Q65e inputs and split weights](SPLIT-ASSETS.md) · [Q66d extension](q66d/REPLAY.md)
 
 The Q65e through Q66d numerical comparisons can run from recorded vectors and local models. A scalar recount starts with the recorded decisions. A numerical replay recomputes those decisions and tests whether the saved scores, margins and readbacks agree. Neither constitutes an independent validation sample.

@@ -2,6 +2,8 @@
 
 **Current SSM default** · [Q65e inference and compatibility](#q65e-default) · [Install and verify the SSM model weights](weights/README.md) · [Equation PDF through Q66d](SSM-Tectonic-recheck.pdf)
 
+[Recovered scores and coefficients](recovery-audit/README.md) · [Q18 and return tests](#recovery-audit) · [Before Q47](recovery-audit/early/README.md)
+
 [OMN-250 · Source partitions and preservation](#omn-250) · [Numerical replay](REPLAY-INPUTS.md) · [All decisions](q66d/partition/choices.json)
 
 [Q66d · Candidate support and delivery](#q66d) · [MATH](MATH.md#q66d) · [Replay](q66d/README.md)
@@ -5165,3 +5167,21 @@ The first residual pass fixed 18 complete facts and lost one. The original six-v
 **S12–S15.** Every representable target was offered. Q65e and the Q66d cost-32 rule both returned 30 of 32 after re-embedding. Both reversed the sender and recipient when Nora gave Luca six keys and when the transfer was denied. The same error survived readback. Across the other 16 preservation reports, both proposed incorrect familiar facts. The optional inventory filter withheld all 16 and retained the 30 correct answers. That is 30 correct, two wrong and 16 abstentions across 48 inputs. The correction also replaced a correct six with eight on three already incorrect reports. The [individual choices](q66d/partition/choices.json) distinguish the diagnostic cost-2 count from the actual cost-32 decision.
 
 The three original held-out excerpts received no event route. Their machine labels required unsupported identities. These examples and the one controlled writing pattern cannot establish broad language coverage. All eight familiar preservation pairs occurred in the historical training union, although no report or complete fact matched the 18 audited groups. The [stage audit](q66d/partition/exposure.json) therefore rules out a claim of fully independent training for these controls. Keep Q65e as default.
+
+<a id="recovery-audit"></a>
+
+## Recovery audit · Which stage lost the answer?
+
+[Recovered evidence](recovery-audit/README.md) · [Derivation](MATH.md#recovery-audit) · [Frozen follow-up plan](https://github.com/yubi-OS/yubiOS/commit/6a25e73dffa3d903aeae548e94bcc6e63949e2de)
+
+**S0–S1.** The [early catalogue](recovery-audit/early/README.md) restores 103 original exports including 50 ZIPs. Six Q53 models recover their recorded file hashes. Seven original Q60 vector batches are missing. The [resumed study](recovery-audit/weights/README.md#q60-acquisition-differences) records where the replacements changed the answer. No new embeddings entered either follow-up.
+
+**S2–S11.** Keep the original native and powered charts. In [Q18](recovery-audit/q18/README.md), fit one family score on held-out reference folds and compare menus with those same scores. The other geometric stages remain fixed. The original choices could repair just one of 94 missed property sets and none of 44 missed definitions. Nearest-reference and nine-neighbor alternatives made 44 and 32 repairable.
+
+**S12–S13.** The expanded score returned 134/220 property sets and 220/254 definitions, up from 117 and 209 with the historical switch. Native alone returned 126 and 210. The primary comparison missed its threshold. A simple nine-neighbor vote returned 140 property sets and deserves a fresh comparison. The known labels serve only to count reachable targets and score the decisions.
+
+**S14–S15, early decoders.** The [2,286 paired differences](recovery-audit/decoder/README.md) show that 29 of 254 terms improved across all three Q11 seeds while 27 declined across all three. Q13 lost cosine on 146 terms and gained on 105 when using every coordinate instead of 48 principal components. The other three tied. The original decision stands.
+
+**S14–S15, verb retention.** The [Q66c and Q66d replay](recovery-audit/return/README.md) held 224 reports and sender outputs fixed. The receiver generated both participant orders for each of 56 verbs and accepted only a single byte-identical match among observed keys. Otherwise it kept the first caption. With the first residual edit, all 18 sender repairs survived and correct returns rose from 84 to 112. The 29 repairs came with one loss. In row 5255 the sender chose *exhibit* for *show*. Accurate readback exposed that mistake. Eight unrouted reports count as misses.
+
+Only 3,852 of 24,192 requested key positions were available. The same cached forward mapping supplied the transmissions and verification. Neither the zero-loss requirement nor an independent encoding test has been met. Both experiments reuse studied panels. Keep Q65e and retain the original decisions.

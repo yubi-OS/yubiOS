@@ -1,0 +1,329 @@
+{
+  "existing_weights": {
+    "phase/fit.json": "2f79c7c9e2734d0e40cb5555b0edee789a694bb974155d2cb2ace45141d924fa",
+    "survival/lock.json": "535fb52975ff3d35457d7ab7b56af51b6ef53ec5d19836b3c6e1ac95fddf3ccd",
+    "verification/lock.json": "53e2f5f7efc86b83562a8edac3674075748efdccfd4759658525c8b51d5fa0ef"
+  },
+  "files": {
+    "passive.npz": {
+      "sha256": "fe728a5c00185c70f11f657434c096b06ee31e2272d918e64bf83873d2e7c65a",
+      "shapes": {
+        "alternate_mean": [
+          24,
+          48,
+          10
+        ],
+        "alternate_native": [
+          24,
+          48,
+          10
+        ],
+        "alternate_nearest": [
+          24,
+          48,
+          10
+        ],
+        "alternate_phase": [
+          24,
+          48,
+          10
+        ],
+        "queries_mean": [
+          24,
+          96,
+          10
+        ],
+        "queries_native": [
+          24,
+          96,
+          10
+        ],
+        "queries_nearest": [
+          24,
+          96,
+          10
+        ],
+        "queries_phase": [
+          24,
+          96,
+          10
+        ],
+        "returns_mean": [
+          24,
+          48,
+          10
+        ],
+        "returns_native": [
+          24,
+          48,
+          10
+        ],
+        "returns_nearest": [
+          24,
+          48,
+          10
+        ],
+        "returns_phase": [
+          24,
+          48,
+          10
+        ]
+      }
+    },
+    "pilot.npz": {
+      "sha256": "f1be9d8806e803ea0bc670f858ec0708e5d9ff0b9f4ece6a76a8a4837d2029b1",
+      "shapes": {
+        "coef": [
+          6,
+          7
+        ],
+        "collapse": [
+          6,
+          35
+        ],
+        "constant": [
+          6
+        ],
+        "full": [
+          6,
+          18
+        ],
+        "geometry": [
+          6,
+          13
+        ],
+        "inner_coef": [
+          15,
+          7
+        ],
+        "margin": [
+          6,
+          2
+        ],
+        "swap": [
+          6,
+          35
+        ]
+      }
+    },
+    "q45.npz": {
+      "sha256": "d117ffdb58b8a29dee850814463f57684fdd84adfd3f24b01d5e44cc3df5b618",
+      "shapes": {
+        "cal_queries_mean": [
+          480,
+          60
+        ],
+        "cal_queries_native": [
+          480,
+          60
+        ],
+        "cal_queries_nearest": [
+          480,
+          60
+        ],
+        "cal_queries_phase": [
+          480,
+          60
+        ],
+        "cal_returns_mean": [
+          120,
+          48
+        ],
+        "cal_returns_native": [
+          120,
+          48
+        ],
+        "cal_returns_nearest": [
+          120,
+          48
+        ],
+        "cal_returns_phase": [
+          120,
+          48
+        ],
+        "fit_queries_mean": [
+          480,
+          60
+        ],
+        "fit_queries_native": [
+          480,
+          60
+        ],
+        "fit_queries_nearest": [
+          480,
+          60
+        ],
+        "fit_queries_phase": [
+          480,
+          60
+        ],
+        "fit_returns_mean": [
+          120,
+          48
+        ],
+        "fit_returns_native": [
+          120,
+          48
+        ],
+        "fit_returns_nearest": [
+          120,
+          48
+        ],
+        "fit_returns_phase": [
+          120,
+          48
+        ],
+        "test_queries_mean": [
+          480,
+          60
+        ],
+        "test_queries_native": [
+          480,
+          60
+        ],
+        "test_queries_nearest": [
+          480,
+          60
+        ],
+        "test_queries_phase": [
+          480,
+          60
+        ],
+        "test_returns_mean": [
+          120,
+          48
+        ],
+        "test_returns_native": [
+          120,
+          48
+        ],
+        "test_returns_nearest": [
+          120,
+          48
+        ],
+        "test_returns_phase": [
+          120,
+          48
+        ]
+      }
+    },
+    "q46.npz": {
+      "sha256": "d0f387ce491c4776aba4aad81481504efa801ba7fcd39e96e7126a08740ecd6a",
+      "shapes": {
+        "external_queries_mean": [
+          4,
+          4
+        ],
+        "external_queries_native": [
+          4,
+          4
+        ],
+        "external_queries_nearest": [
+          4,
+          4
+        ],
+        "external_queries_phase": [
+          4,
+          4
+        ],
+        "external_returns_active": [
+          8,
+          4
+        ],
+        "external_returns_cal": [
+          8,
+          4
+        ],
+        "external_returns_interaction": [
+          8,
+          4
+        ],
+        "external_returns_mean": [
+          8,
+          4
+        ],
+        "external_returns_native": [
+          8,
+          4
+        ],
+        "external_returns_nearest": [
+          8,
+          4
+        ],
+        "external_returns_passive": [
+          8,
+          4
+        ],
+        "external_returns_phase": [
+          8,
+          4
+        ],
+        "queries_mean": [
+          22,
+          96,
+          10
+        ],
+        "queries_native": [
+          22,
+          96,
+          10
+        ],
+        "queries_nearest": [
+          22,
+          96,
+          10
+        ],
+        "queries_phase": [
+          22,
+          96,
+          10
+        ],
+        "returns_active": [
+          22,
+          48,
+          10
+        ],
+        "returns_cal": [
+          22,
+          48,
+          10
+        ],
+        "returns_interaction": [
+          22,
+          48,
+          10
+        ],
+        "returns_mean": [
+          22,
+          48,
+          10
+        ],
+        "returns_native": [
+          22,
+          48,
+          10
+        ],
+        "returns_nearest": [
+          22,
+          48,
+          10
+        ],
+        "returns_passive": [
+          22,
+          48,
+          10
+        ],
+        "returns_phase": [
+          22,
+          48,
+          10
+        ]
+      }
+    }
+  },
+  "sources": {
+    "ssm-passive-inputs.zip": "d32cdec83c66b733544a5b84e6a5ad318416b5082d73829f8c9bc30a860d4753",
+    "ssm-q45-inputs.zip": "d84296d3ce9534574fcac764bf419a77218c14e05899e331ad4f3aa049b11842",
+    "ssm-q46-inputs.zip": "41b222de6ce7ef4f03ff37cc8a9e892e510aea833a711b95eedc9f6f543ca302"
+  }
+}

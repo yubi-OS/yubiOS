@@ -1,5 +1,7 @@
 # rbf-field
 
+[Recovery audit and failed trials](../../papers/data/rbf-field/recovery-audit/README.md) · [Before Q47](../../papers/data/rbf-field/recovery-audit/early/README.md) · [Additional coefficients](../../papers/data/rbf-field/recovery-audit/weights/README.md) · [Receiver follow-up](../../papers/data/rbf-field/recovery-audit/return/README.md)
+
 **Q65e remains the default Small Semantic Model (SSM) reader.** [Q66d](../../papers/data/rbf-field/q66d/README.md) compared two quantity corrections. Both returned 84 of 128 complete facts, up from 60. The stricter rule preserved all 60 previous successes. A separate [verb experiment](../../papers/data/rbf-field/q66d/RESIDUAL.md) improved direct recovery from 95 to 112 of 224, but the receiver still returned 84. These development panels reuse familiar facts.
 
 [Data flow](../../papers/data/rbf-field/DATAFLOW.md) · [Mathematics](../../papers/data/rbf-field/MATH.md) · [Equation PDF](../../papers/data/rbf-field/SSM-Tectonic-recheck.pdf) · [77 studies](../../papers/data/rbf-field/QUESTION-AUDIT.md) · [Test inventory](../../papers/data/rbf-field/REVIEW-CHECKS.md) · [Q65e reproduction](../../papers/data/rbf-field/q65e/README.md) · [Q66c source checks](../../papers/data/rbf-field/q66c/trial/README.md#public-replay) · [Ordered cosine differences](../../papers/data/rbf-field/q66c/trial/README.md#cosine-differences)

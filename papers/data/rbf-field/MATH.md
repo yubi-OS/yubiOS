@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q66d
 If GitHub fails to render the math, **[open the equation PDF through Q66d](SSM-Tectonic-recheck.pdf)**.\
+[Recovered scores and coefficients](recovery-audit/README.md) · [Q18 and return tests](#recovery-audit) · [Before Q47](recovery-audit/early/README.md)
+
 [OMN-250 · Source partitions and preservation](#omn-250) · [Numerical replay](REPLAY-INPUTS.md) · [All decisions](q66d/partition/choices.json)
 
 [Q66d · Candidate support and delivery](#q66d) · [DATAFLOW](DATAFLOW.md#q66d) · [Replay](q66d/README.md)
@@ -7396,3 +7398,52 @@ C\le N-U.
 The bound applies to a reader restricted to $`H`$. An unsupported target can be wrong or withheld and must not be added twice. With $`N=48`$ and $`U=16`$, the default returned $`(C,W,A)=(30,18,0)`$. Inventory screening gave $`(30,2,16)`$. Accuracy among issued facts rose from $`30/48`$ to $`30/32`$, while the fraction of all reports correctly delivered remained $`30/48`$. No confidence interval treating the edited rows as independent authors is justified.
 
 For the quantity switch, replace the original integer only when the estimated repair probability exceeds 32 times the estimated harm probability. This changed three counts, all wrong after replacement, inside reports already missing the correct participants. Whole-fact losses alone would have hidden that field-level regression. The historical cost of two is recorded separately for comparison.
+
+<a id="recovery-audit"></a>
+
+## Recovery audit · How much can a better choice repair?
+
+[Data flow](DATAFLOW.md#recovery-audit) · [Original plan](https://github.com/yubi-OS/yubiOS/commit/6a25e73dffa3d903aeae548e94bcc6e63949e2de) · [Score inventory](recovery-audit/README.md)
+
+### Compare candidates on the same observation
+
+For a nonempty ordered list of keys $`k_{ij}`$ and query $`x_i`$, assume nonzero vectors. The [Q64–Q66 export](recovery-audit/offers/README.md) stores the first similarity and a difference for each position.
+
+```math
+c_{ij}=\frac{x_i^\top k_{ij}}{\lVert x_i\rVert_2\lVert k_{ij}\rVert_2},
+\qquad d_{ij}=c_{ij}-c_{i0},
+\qquad c_{ij}-c_{i\ell}=d_{ij}-d_{i\ell}.
+```
+
+An empty menu has no differences. In the [Q18 follow-up](recovery-audit/q18/README.md) the origin is the row maximum within each chart. Moving the origin preserves every within-row difference. A gap between learned scores can include priors or other terms. It cannot generally be interpreted as a difference of cosines.
+
+### Bound the number of useful switches before fitting
+
+Let $`b_i`$ be the existing answer, $`y_i`$ the target and $`A_i`$ the allowed answers including $`b_i`$. For a fixed test set define
+
+```math
+C_{\max}=\sum_i\mathbf{1}\{y_i\in A_i\},
+\qquad B=\sum_i\mathbf{1}\{b_i\ne y_i,\ y_i\in A_i\}.
+```
+
+A selector can gain at most $`B`$ correct answers. Under the exact symmetric paired sign test, the most favorable table has all $`B`$ repairs and zero harms. Its two-sided probability is
+
+```math
+p_{\min}=\min\{1,2^{1-B}\}.
+```
+
+At least six repairable rows are necessary for a two-sided result below 0.05. This arithmetic bound assumes the specified row-level test. It gives no protection against dependent errors or repeated model selection. Labels enter this diagnostic only after prediction.
+
+The original Q18 menu allowed one repair on properties and zero on definitions. Adding local alternatives raised those limits to 44 and 32. The shared conditional score trained on reference folds achieved 18 repairs with 10 harms and 24 with 14, respectively. The observed paired probabilities were 0.185 and 0.143. The expanded ceiling alone cannot establish generalization.
+
+### Distinguish receiver fidelity from a correct answer
+
+Let $`s_i`$ be a transmitted frame and $`r_i`$ the return. On routed cases the faithful returns split exactly into two counts.
+
+```math
+\sum_i\mathbf{1}\{r_i=s_i\}
+=\sum_i\mathbf{1}\{r_i=s_i=y_i\}
++\sum_i\mathbf{1}\{r_i=s_i\ne y_i\}.
+```
+
+The [expanded receiver](recovery-audit/return/README.md) had 213 faithful returns, including 101 wrong facts. It used exact float32 equality against the available stored keys, falling back to the first decoding for a missing or ambiguous match. The 178 unique matches fell to zero under one representable step of perturbation. Exact agreement within this partial bank cannot certify semantic truth or robustness to a new encoding.
