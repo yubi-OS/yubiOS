@@ -299,6 +299,7 @@ only on loopback. Require HTTPS and a reviewed production build for any real dep
 | 3 · Owner-reviewed pilot | Test wrong owner, expired or replayed generation, changed membership, compromised service, primary and backup tokens, interrupted staging, fallback, rollback and a persistent upper change. Require fresh evidence for every pilot device before promotion. |
 | 4 · Wider use | Exercise restore from owner checkpoints, key rotation, network partition and incident pause. Disable new offers and local polling in an emergency. Verify local boot, unlock and recovery without Cloudflare. |
 
-These are SCP milestones. The [Beta gates](BETA.md#gate-status) remain independent. At review,
-OMN-209 was closed. OMN-46, 210, 211, 212 and 213 still required evidence. OMN-215 final
-verification and publication follow those gates. No preview or VM result replaces physical tests.
+[OMN-227](BETA.md#scp-staging-enrollment) makes the first RockPro64 enrollment and signed
+inventory report a P1 Beta gate. [Issue #373](https://github.com/yubi-OS/yubiOS/issues/373)
+tracks the missing physical receipt. Other SCP phases remain outside the Beta cut. The pilot
+does not replace OMN-211 or make fleet enrollment mandatory for yubiOS users.
