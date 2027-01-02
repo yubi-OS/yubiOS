@@ -1,0 +1,17 @@
+{
+  "name": "steady-control-plane",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "cf build && node --test worker.test.mjs staging.test.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2.2.3",
+    "cf": "1.4.0",
+    "miniflare": "5.20261217.1",
+    "vite": "8.4.6"
+  },
+  "dependencies": {
+    "jose": "6.3.1"
+  }
+}

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
+[Unit]
+Description=Periodically send yubiOS inventory during the user session
+
+[Timer]
+OnStartupSec=2min
+OnUnitActiveSec=10min
+RandomizedDelaySec=60s
+
+[Install]
+WantedBy=timers.target

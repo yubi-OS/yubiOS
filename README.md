@@ -46,6 +46,10 @@ Together" essay at [0pointer.net](https://0pointer.net/blog/fitting-everything-t
 primary design reference for yubiOS — hermetic /usr, DPS partitions, systemd-repart first-boot,
 A/B sysupdate, systemd-homed per-user encryption, and UKI + dm-verity trust chain.
 
+[Steady Control Plane](docs/STEADY_CONTROL_PLANE.md) provides opt-in, read-only
+[fleet inventory on staging](tools/steady-control-plane/README.md). Signing keys stay with
+the owner. The separate Quarry rollout preview runs locally.
+
 <img src="https://raw.githubusercontent.com/yubi-OS/assets/main/yubiOS_slide_2.png" width="80%" >
 
 ## Trust chain
@@ -75,7 +79,7 @@ Secure Boot signing uses PIV/CCID, not hidraw. Full rationale: [ADR-002](docs/AD
 
 The same `:latest` release from [build #428](https://github.com/yubi-OS/yubiOS/actions/runs/52929843413) (`fe3a528f`) completed all five enrollment steps on the [Surface Pro 3 (FVF59)](refs/logs/fvf59-fe3a528f.new), [RockPro64 (FVF60)](refs/logs/fvf60-fe3a528f.new) and [ROCK 5B (FVF61)](refs/logs/fvf61-fe3a528f.new). Each reboot verified the owner's Secure Boot keys. [OMN-209](https://linear.app/omni-agent/issue/OMN-209) is closed.
 
-**Runtime integrity.** In [lifecycle run #60](https://github.com/yubi-OS/yubiOS/actions/runs/52966294170), amd64 and arm64 VMs rejected direct `/usr` writes and execution of a tampered composefs binary. A managed RPM reinstall changed the upper-layer digest, which persisted across reboot. [OMN-211 still requires one physical board](docs/BETA.md#runtime-integrity-verification). [Five Beta gates remain](docs/BETA.md#gate-status).
+**Runtime integrity.** In [lifecycle run #60](https://github.com/yubi-OS/yubiOS/actions/runs/52966294170), amd64 and arm64 VMs rejected direct `/usr` writes and execution of a tampered composefs binary. A managed RPM reinstall changed the upper-layer digest, which persisted across reboot. [OMN-211 still requires one physical board](docs/BETA.md#runtime-integrity-verification). [Six Beta gates remain](docs/BETA.md#gate-status), including [the first RockPro64 inventory report on SCP staging](docs/BETA.md#scp-staging-enrollment).
 
 For signed self-service media, follow [the install guide](docs/INSTALL.md) when the release assets are available.
 

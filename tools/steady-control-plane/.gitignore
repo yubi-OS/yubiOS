@@ -1,0 +1,7 @@
+node_modules/
+.cloudflare/
+.dev.vars*
+.env*
+dist/
+
+__pycache__/
