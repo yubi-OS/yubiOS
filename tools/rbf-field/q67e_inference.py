@@ -13,6 +13,7 @@ import torch
 from q54_decoder import unit
 from q61_run import Frozen
 from q61_sources import carrier
+from q64_ledger import review
 from q64b_panel import accepted
 from q66_transport import codec
 from q67_replay import (
@@ -66,6 +67,39 @@ def stream(name, base=OUT):
                 raise ValueError("duplicate prompt")
             values[t] = v
     return values
+
+
+def inventory(base=OUT):
+    """Ordered hashes over canonical little-endian float32 rows, independent of packing."""
+    tags = ("eBare", "eCarrier", "eKey", "eKeyOld", "eBack", "eBackOld")
+    sources = {}
+    seen = set()
+    files = set()
+    for tag in tags:
+        values = stream(tag, base)
+        if seen.intersection(values):
+            raise ValueError("repeated cross-stream request")
+        seen.update(values)
+        parts = sorted(f.name for f in (base / "streams").glob(tag + "-*.npz"))
+        files.update(parts)
+        sources[tag] = {
+            "parts": parts,
+            "count": len(values),
+            "texts_sha256": digest(
+                json.dumps(
+                    list(values), ensure_ascii=False, separators=(",", ":")
+                ).encode()
+            ),
+            "float32_sha256": digest(b"".join(v.tobytes() for v in values.values())),
+        }
+    if files != {f.name for f in (base / "streams").glob("*.npz")}:
+        raise ValueError("unexpected numerical part")
+    return {
+        "encoder": "@cf/baai/bge-m3",
+        "pooling": "cls",
+        "dimensions": 1024,
+        "streams": sources,
+    }
 
 
 def extend(bank, tag, wanted):
@@ -204,6 +238,10 @@ def run(weights, prepare=None):
         "carrier_records": records,
         "commitments": commits,
         "evidence": evidence,
+        "guarded_evidence": [
+            review(s, [z["guarded"]["fields"] if z["guarded"] else None for z in r])
+            for s, r in zip(texts, commits, strict=True)
+        ],
         "bare_records": bare_records,
         "returns": answers,
         "inputs": stats,
@@ -230,7 +268,7 @@ if __name__ == "__main__":
                 data, sort_keys=True, allow_nan=False, separators=(",", ":")
             ).encode()
             (OUT / "decisions.json.gz").write_bytes(gzip.compress(buf, mtime=0))
-        if not equality(data, saved()):
+        if not equality(json.loads(json.dumps(data, allow_nan=False)), saved()):
             raise ValueError("Q67e replay drift")
         print(
             "Confirmed event and bare decisions, full returns and signed score differences."
