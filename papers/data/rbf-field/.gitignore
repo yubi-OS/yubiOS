@@ -123,3 +123,9 @@
 /transport/styles.f32
 /width/bge-m3-bank.zip
 /width/returned-vectors.zip
+
+# Hydrated by tools/rbf-field/replay_split.py (see SPLIT-ASSETS.sha256)
+/q65e/inputs/ssm-q65e-inputs.zip.part-*
+/q65e/inputs/ssm-q65e-undated.zip.part-*
+/weights/language.npz.part-*
+/weights/archive/q61/q61-slots.npz.part-*

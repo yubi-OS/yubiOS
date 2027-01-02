@@ -14,6 +14,10 @@ unset PYTHONOPTIMIZE PYTEST_ADDOPTS
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
+# The current checkout omits the 21 large ZIP and NPZ parts.
+"$python" -B "$tools/replay_split.py"
+"$python" -B "$tools/replay_split.py" --check
+
 echo 'Q47–Q66 public tests and published decisions'
 "$python" -B -m pytest -q -p no:cacheprovider --junitxml="$tmp/tests.xml" \
   "$tools"/test_q{4[7-9],5[0-9],6[0-6]}*.py
