@@ -20,7 +20,7 @@ class QuestionIndex(unittest.TestCase):
         keys = [str(i) for i in range(1, 66)]
         for base in ("36", "51", "62", "64", "65"):
             keys.insert(keys.index(base) + 1, base + "b")
-        keys.extend(["65c", "65d", "65e", "66", "66b", "66c"])
+        keys.extend(["65c", "65d", "65e", "66", "66b", "66c", "66d"])
         self.audit.write_text("".join(
             f"| {k}. Study | S0 | Outcome | [Evidence](MATH.md#transport) |\n"
             for k in keys

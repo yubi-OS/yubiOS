@@ -1,5 +1,7 @@
-# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q66c
-If GitHub fails to render the math, **[open the equation PDF through Q66c](SSM-Tectonic-recheck.pdf)**.\
+# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q66d
+If GitHub fails to render the math, **[open the equation PDF through Q66d](SSM-Tectonic-recheck.pdf)**.\
+[Q66d · Candidate support and delivery](#q66d) · [DATAFLOW](DATAFLOW.md#q66d) · [Replay](q66d/README.md)
+
 [Review findings](#q66c-review) · [Study index](REVIEW-INDEX.md) · [Public replay setup](SPLIT-ASSETS.md)
 
 [Q66c results · Event-specific generation](#q66c) · [Data flow](DATAFLOW.md#q66c) · [Replay](q66c/trial/README.md) · [Cosine differences](q66c/trial/README.md#cosine-differences)
@@ -7287,3 +7289,81 @@ For ordered cosine offsets relative to a common origin, the [width rule](q66c/WI
 In a separate [risk screen](q66c/CALIBRATION.md) the unit is a pair with any newly spoiled full return among its 80 reports. At zero harms over $`n`$ independent pairs with tail $`a`$, the one-sided exact binomial upper limit is $`1-a^{1/n}`$. At $`a=0.05/8`$ and $`n=32`$ that is 14.67%. Zero observed harms cannot establish a 10% ceiling. Shared participants and previous inspection further limit interpretation.
 
 The [prospective protocol](q66c/HOLDOUT.md) budgets $`0.05/(12L)`$ per one-sided contrast over $`L`$ predeclared looks. Exact empirical resampling of 16 dyads has $`16^{16}=2^{64}`$ ordered draws. That removes Monte Carlo noise without increasing the 16 independent sampling units. Preservation on reused data cannot stand in for joint power or human replication.
+
+<a id="q66d"></a>
+
+## Q66d · Candidate support, conditional harm and verified delivery
+
+[Data flow](DATAFLOW.md#q66d) · [Routing and ordered differences](q66d/README.md) · [Scope and identity](q66d/EVIDENCE.md) · [Power ledger](q66d/POWER.md)
+
+### How much can selection repair?
+
+Let $`G`$ be the required frame, $`A`$ the representable alphabet, $`C(x)`$ the offered menu and $`Y`$ the direct choice. With every offer inside the alphabet and no off-menu answers, a direct miss belongs to exactly one of three cases.
+
+```math
+1-\mathbf{1}\{Y=G\} =
+\mathbf{1}\{G\notin A\}
++\mathbf{1}\{G\in A,\ G\notin C(x)\}
++\mathbf{1}\{G\in C(x),\ Y\ne G\}.
+```
+
+A missing route gives an empty menu. Apply this per occurrence only where one decision is scored against one target or unique occurrence matching is enforced. Count extra assertions on empty reports separately. The Q65e whole-report audit recorded 1,928 occurrences, 1,920 representable, 1,721 offered at width 29 and 1,453 selected. That leaves 8 outside the alphabet, 199 representable misses before selection and 268 losses despite an offer. If a receiver can change the event, evaluate it separately.
+
+For the frozen prefix, write $`d_j=\cos(x,k_j)-b`$ with any shared origin. The expansion policy and first-pass charge are
+
+```math
+g=|\mathrm{round}_{12}(d_0-d_6)|,\qquad
+w=9+20\mathbf{1}\{g < t_{ab}\}.
+```
+
+Slots zero and six differ only in the predicate. The cut is the historical lower quartile after excluding both predicted participants. The shared reference cancels before routing. The comparison recorded both menus for paired replay. On the second panel selective width used 2,272 positions versus 3,712 at full width and returned four fewer facts. The first panel tied at 32/128.
+
+### Which intervention is safe enough to try?
+
+Let $`p_r,p_h`$ denote predicted count repair and damage conditional on disagreement. The gate $`p_r>c p_h`$ ignores the neutral mass. For positive decisive mass, it is equivalent to $`p_r/(p_r+p_h)>c/(1+c)`$. This ratio does not measure complete delivery.
+
+For one block of four views let $`B_i`$ and $`T_i(c)`$ be indicators of correct full returns under the original wide and switched policies. Define block harm and net gain separately.
+
+```math
+H_b(c)=\max_{i\in b} B_i(1-T_i(c)),\qquad
+\Delta(c)=\sum_i (T_i(c)-B_i).
+```
+
+Following [Learn then Test](https://arxiv.org/abs/2110.01052), screen eight fixed costs with a one-sided exact binomial upper limit for $`h=\sum_b H_b`$ of $`n`$ calibration blocks. For $`h < n`$ use
+
+```math
+U(h,n)=F^{-1}_{\mathrm{Beta}(h+1,n-h)}(1-0.05/8),
+\qquad U(n,n)=1.
+```
+
+Require $`U\le 0.20`$ and positive net gain. Maximize net gain, breaking ties in favor of higher cost. Fall back to the original menu if the set is empty. At 32 pairs the limits for zero and one harmed pair are 14.67% and 20.38%. Cost 16 qualified on the first panel and cost 32 on the refit. The latter broke no wide successes, yet five of its 29 interventions returned a wrong fact. On the 128 supplemental evaluations both cost 2 and cost 32 returned 84, disagreeing on 18 correctness outcomes. Sharing people and earlier fits weakens the independent-block model. No safety guarantee follows for unrestricted text.
+
+### Why a direction can be recovered and then lost
+
+For unit target $`x`$, current key $`k`$ and proposed unit key $`k'`$, the change in cosine obeys the exact identity
+
+```math
+x^\top(k'-k)=(x-k)^\top(k'-k)-\tfrac12\|k'-k\|^2.
+```
+
+The [residual reader](q66d/RESIDUAL.md) ranks prototype differences by their alignment with the residual. It then checks the actual cosine after embedding a proposed caption. Prototype alignment alone omits both the actual displacement and its squared-length penalty. The first edit gained 17 complete facts on 224 exposed rows. For a receiver constrained to six verbs, every target outside that set remains impossible regardless of sender similarity. The exploratory receiver recovered 13 of the 18 first-step repairs. The [lexical side channel](q66d/LEXICAL.md) supplies additional source evidence, so its comparisons are separate from bare-vector reconstruction.
+
+### Joint scope and multiplicity
+
+For feasible assignments $`z`$, let $`P_z`$ and $`T_z`$ be the partitions and truth values licensed together in that assignment. The [constraint replay](q66d/EVIDENCE.md) preserves the dependence.
+
+```math
+J=\bigcup_z(P_z\times T_z)
+\ \subseteq\
+\left(\bigcup_z P_z\right)\times\left(\bigcup_z T_z\right).
+```
+
+This product within an assignment requires that each retained pairing is feasible. Otherwise refine the assignment or enumerate pairs directly. In the four-report controls, pairwise compatibility allowed 15 partitions and the cap alone allowed 14. Enforcing full scope gave 11 and 12. A denial does not add a positive occurrence. An empty output without supporting evidence cannot prove absence.
+
+The [prospective ledger](q66d/POWER.md) reserves two looks, six endpoints and two comparators. It requires the original paired lower bounds and a stricter tail after null simulation. With 20,000 paired draws the adjusted order statistic is
+
+```math
+j=\left\lceil 20000\cdot\frac{0.05}{96}\right\rceil=11.
+```
+
+In a separate 4,096-panel null simulation the number with any false positive fell from 321 to 102. Neither threshold falsely passed the entire panel. This diagnostic cannot establish simultaneous coverage for real author clusters. At a five-point planning effect, 100 independent authors per collection gave 0/1,024 joint passes. The intended human validation remains underpowered in that model.

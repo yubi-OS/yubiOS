@@ -153,6 +153,7 @@ recent_sections = [
     ("Q66", "Time, unfamiliar predicates and correspondence"),
     ("Q66b", "Binding quantities and dates to events"),
     ("Q66c", "Event-specific generation and shared predicates"),
+    ("Q66d", "Candidate support and verified delivery"),
 ]
 recent_sections = [
     (tag, label)

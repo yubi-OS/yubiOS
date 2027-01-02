@@ -23,7 +23,7 @@ def check_tests(xml):
     modules = {part for c in cases for part in c.get("classname", "").split(".")}
     studies = """
         47 48 49 50 51 51b 52 53 54 55 55b 56 56v 57 58 58v 59 59d 59m 59p
-        60 60d 60v 61 62 62b 63 64 64b 65 65b 65c 65d 65e 66 66b 66c
+        60 60d 60v 61 62 62b 63 64 64b 65 65b 65c 65d 65e 66 66b 66c 66d
     """.split()
     for q in studies:
         files = {
@@ -252,6 +252,23 @@ def check_decisions():
     assert analyze(TRIAL) == read("66c/trial/budget")
     original = read("66c/trial/preservation")["results"]["primary"]
     assert original["inventory_and_count"]["decisions"]["failed"] == 12
+
+
+    # Q66d public tests rebuild these scores. Keep lost successes visible even
+    # when the final totals are equal, and keep direct and delivered separate.
+    routed = read("66d/routing")
+    refit = read("66d/transfer")
+    assert (routed["cost"], refit["cost"]) == (16, 32)
+    known = refit["panels"]["known"]
+    assert [known["metrics"][k]["full"] for k in ("nine", "selective", "wide", "event", "screened")] == [52, 56, 60, 84, 84]
+    assert [known["contrasts"][k]["losses"] for k in ("event_vs_wide", "screened_vs_wide")] == [9, 0]
+    assert refit["panels"]["novel"]["metrics"]["wide"]["invented"] == 16
+    assert routed["history"]["preservation"]["primary"]["failed"] == 12
+    edit = read("66d/residual")["totals"]["all"]["residual1"]
+    assert (edit["direct"], edit["returned"]) == (112, 84)
+    source = read("66d/span-results")["scores"]
+    assert [source[k]["span"]["strict"] for k in ("letters", "lists", "challenge")] == [12, 73, 40]
+    assert read("66d/evidence")["matched"]["groups"]["total"]["evidence"]["return_failures"] == 0
 
 
 if __name__ == "__main__":

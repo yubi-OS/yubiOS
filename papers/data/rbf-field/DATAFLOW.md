@@ -1,6 +1,8 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
-**Current SSM default** · [Q65e inference and compatibility](#q65e-default) · [Install and verify the SSM model weights](weights/README.md) · [Equation PDF through Q66c](SSM-Tectonic-recheck.pdf)
+**Current SSM default** · [Q65e inference and compatibility](#q65e-default) · [Install and verify the SSM model weights](weights/README.md) · [Equation PDF through Q66d](SSM-Tectonic-recheck.pdf)
+
+[Q66d · Candidate support and delivery](#q66d) · [MATH](MATH.md#q66d) · [Replay](q66d/README.md)
 
 [Review findings](#q66c-review) · [Study index](REVIEW-INDEX.md) · [Public replay setup](SPLIT-ASSETS.md)
 
@@ -5108,3 +5110,40 @@ The [proposal replay](q66c/PROPOSALS.md) reverses the predicate result. The wide
 Run `python tools/rbf-field/replay_assets.py` and `python tools/rbf-field/replay_split.py` from the repository root before following the earlier setup guides. The [inventory](REVIEW-PAYLOAD.md) distinguishes 160,408,421 bytes removed from the current tree from the retained history. The [test inventory](REVIEW-CHECKS.md) accounts for all 242 current Python test files. Both manual Lean workflows use the [same SSM checks](../../../.github/lean/rbf-later.sh). The [public replay](q66c/trial/README.md#public-replay) covers saved decisions and ordered cosine differences. Fitting the later numerical readers again requires the authorized local inputs.
 
 Apply the [holdout guard](q66c/HOLDOUT.md) before learning any component of the next study. It rejects the current trial as fully disjoint. The remaining requirements include untouched preservation, independently annotated human prose, sufficient joint power and replication with different authors. A positive diagnostic result does not clear those requirements.
+
+<a id="q66d"></a>
+
+## Q66d · Where do corrected facts disappear?
+
+[Equations](MATH.md#q66d) · [Reports and replay](q66d/README.md) · [Registration](q66d/ROUTING-PLAN.md) · [Additional transfer test](q66d/TRANSFER-PLAN.md) · [Hosted checks at the incoming revision](REVIEW-CHECKS.md)
+
+**Keep Q65e as default.** The count switch protected more existing answers under competition, with a cost in missed repairs. Extending just the sender's vocabulary moved errors into the receiver. The source reader also needs to retain the difference between a denial, an explicit absence and an unresolved report.
+
+| Stages | Intervention and observation | Decision |
+|---|---|---|
+| S0–S1 | 608 synthetic reports went through Cloudflare BGE-M3 and exact SSM1 storage. All returned byte-for-byte. [Optional lexical evidence](q66d/LEXICAL.md) cost another 38,112 bytes across 224 separate packets. | Retain the legacy codec. The lexical channel used source-derived features. Adding them to cosine changed 22 wrong answers into different wrong answers. |
+| S2–S8 | Kept the existing normalization, charts, distances, signed features and spectral paths fixed. All 79 and 138 width expansions across the two panels reproduced from nine keys alone. | A small prefix gap does not establish that more candidates will improve delivery. No new lens or spectral claim. |
+| S9–S12 | [The closed inventory](q66d/inventory-history.json) routed 1,955/1,960 whole Q65e reports to an event menu. It offered 1,409 of 1,928 facts at nine positions and 1,721 at 29. The selector recovered 1,453. All eight unfamiliar predicates became familiar replacements. | Keep unrepresentable targets, missing offers, selector errors and false assertions in separate counts. A menu alone does not authorize a claim. |
+| S13 | [Dependency roles and dates](q66d/SPAN.md) recovered 40/40 facts and deferred on 20 inconclusive cases in 52 development reports. On the earlier list panel they recovered 73/101 versus Q66c's 93, with three extras. A later guard withheld those extras. | Preserve span offsets and explicit time anchors. Do not infer today's date or silently distribute uncertain quantities. |
+| S13–S14 | [Scope and identity](q66d/EVIDENCE.md) raised exact outcome plus events from 60/80 to 80/80 on matched absence controls. Q58 retained 11 and 12 partitions in two four-report cases. Q59 reproduced all nine rule contrasts. | An unverified reading cannot authorize an exclusion. All 12 extracted historical facts remained outside the closed proof grammar. |
+| S14–S15 | [Residual proposals](q66d/RESIDUAL.md) raised direct accuracy from 95 to 112 of 224. First-option readback stayed at 84. A post hoc receiver raised it to 96. | Test both vocabularies together. A return can preserve the same mistake. |
+
+### Two reports can have the same total and different losses
+
+On the first 128 evaluation reports, nine, selective and wide menus each returned 32 facts. The entry number displaced the actual quantity before verb selection. Q66c corrected 94, reaching 126. Screening at cost 16 gave 123. The complete count fit had seen 30 of the 32 evaluation pairs. The [supplement](q66d/transfer.json) removes this overlap from the new count fit and switch only. It uses 56 training, 32 calibration and 32 evaluation pairs. The same people and earlier skills recur. Each panel reuses known Q66c facts in fresh wording.
+
+| Supplemental policy | Correct offers | Full returns / 128 | Repairs vs wide | Broken vs wide |
+|---|---:|---:|---:|---:|
+| Fixed nine | 65 | 52 | 1 | 9 |
+| Selective width | 70 | 56 | 0 | 4 |
+| Fixed 29 | 74 | 60 | 0 | 0 |
+| Refit, cost 2 | 105 | 84 | 33 | 9 |
+| Refit, screened cost 32 | 103 | 84 | 24 | 0 |
+
+Cost 32 preserved nine correct answers on reports without a competing number, while missing nine repairs on numbered reports compared with cost 2. The two strata also change mention order and sentence structure. This comparison cannot isolate the effect of the number. The [inventory filter](q66d/README.md#vocabulary-routing-and-unsupported-assertions) stopped 16 familiar replacements on 32 novel probes. The other 16 already lacked a route. It reduced wide recovery from 60 to 55 on the familiar controls. Rechecking earlier Q66c evidence confirmed 20/32 unsupported verbs passed and 12/16 primary preservation checks failed.
+
+### Return paths and evidence limits
+
+The first residual pass fixed 18 complete facts and lost one. The original six-verb receiver lost all 18 recovered verbs. The exploratory receiver restored 13. Across all three refinement steps the sender scored 112, 112 and 110. The reference-only control scored 110, 111 and 111. Neither method could recover an absent participant name. These 224 rows were already exposed. The historical source test recovered 12/33 facts, all from one correspondence collection. Passive text preserved eight of those 12 and the typed seven-field channel preserved all 12. A correct typed return alone establishes neither source truth nor a verified Q58 premise.
+
+[Independent intake](q66d/ANNOTATION.md) and [the two-look test plan](q66d/POWER.md) remain prerequisites. In the five-point simulation with 100 independent documents per collection and 64 controlled clusters, none of 1,024 simulated studies passed all comparisons. No new licensed, independently double-annotated collections have been scored. Full upstream vocabulary, author and wording isolation remains open. These development studies give no basis for changing the default.
