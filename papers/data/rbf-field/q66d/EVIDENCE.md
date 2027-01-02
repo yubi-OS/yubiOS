@@ -1,11 +1,13 @@
 # OMN-258 and OMN-266 · What the source warrants
 
-Run from the repository root with the Q66c environment and saved dependency arcs. The default command compares the entire public receipt. Use `--write` only to regenerate. The new rules are opt-in and Q65e stays frozen.
+Run from the repository root with the Q66c environment and saved dependency arcs. The default command compares the [aggregate receipt](evidence.json), all [192 per-report records and joint assignments](evidence-traces.json), and their original fingerprints. Use `--write` only to regenerate. The new rules are opt-in and Q65e stays frozen.
 
 ```sh
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python tools/rbf-field/q66d_evidence.py
 python -m pytest -q tools/rbf-field/test_q66d_evidence.py tools/rbf-field/test_q58_runtime.py tools/rbf-field/test_q59_joint.py
 ```
+
+Each report has six reader results. The three entries of each result are the delivered state, observed absence pair if available and the list of asserted inputs with their spans. The list follows the receipt’s `field_order`. The `joint` group records the exact assignment and truth combinations. Hash each group with `hashlib.sha256(json.dumps(group, sort_keys=True).encode()).hexdigest()` to check against the original receipt.
 
 ## Absence is an observation
 

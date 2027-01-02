@@ -24,6 +24,7 @@ from q66b_metrics import FIELDS, counts
 
 ROOT = trial.TRIAL.parents[1] / "q66d"
 RESULT = ROOT / "evidence.json"
+TRACE = ROOT / "evidence-traces.json"
 ABSENCE = re.compile(
     r"(?:No transfer occurred|There were no transfers) between ([A-Z][a-z]+) and ([A-Z][a-z]+)\."
 )
@@ -264,7 +265,7 @@ def score(row, trace, codec=q66b_reader):
     return result, after
 
 
-def run():
+def run(*, traces=None):
     model = q65e_source.fit()
     readers = {
         "q65e": lambda text, **meta: trial.baseline(model, text, **meta),
@@ -282,6 +283,8 @@ def run():
     if rows != panel():
         raise ValueError("matched contrasts changed")
     solved = solver.experiment()
+    if traces is not None:
+        traces["joint"] = solved
     out = {
         "schema": 2,
         "panel": sha(path),
@@ -331,6 +334,8 @@ def run():
                         if e["status"] == "asserted"
                     ],
                 ]
+        if traces is not None:
+            traces[name] = outcomes
         out[name] = {
             "groups": groups,
             "outcomes_sha256": hashlib.sha256(
@@ -344,10 +349,14 @@ if __name__ == "__main__":
     command = argparse.ArgumentParser()
     command.add_argument("--write", action="store_true")
     args = command.parse_args()
-    result = run()
+    traces = {}
+    result = run(traces=traces)
     if args.write:
+        span_delivery.save_traces(TRACE, traces)
         save(RESULT, result)
-    elif load(RESULT) != result:
+    if load(TRACE) != traces:
+        raise SystemExit("evidence trace changed")
+    if load(RESULT) != result:
         raise SystemExit("evidence replay changed")
     for name in ("matched", "archive", "letters"):
         print(name, result[name]["groups"]["total"])

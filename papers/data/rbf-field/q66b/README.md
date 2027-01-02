@@ -16,7 +16,7 @@ python -B "$t/q66b_cli.py" decode dated.f32 --weights "$weights" --cache caption
 
 ## Score differences
 
-Keep ordered cosine differences on the PR with every comparison. Record row IDs, reference orientation, tie policy, the models and the input fingerprints. Raw BGE-M3 vectors stay private.
+Keep ordered cosine differences on the PR with every comparison. Record row IDs, reference orientation, tie policy, the models and the input fingerprints. The [offline kits](../REPLAY-INPUTS.md) include the original BGE-M3 matrices and row order.
 
 * [Exposed probe](gaps.json) keeps all 384 original differences with their [source order](rankings.json).
 * [Ordered trial](trial.json) and [labels](trial-labels.json) pair positionally with [choices](vector-rows.json), [cosine differences](cosine.json) and [chart margins](margins.json). All indices are zero-based. The choice row stores the two original counts, paired count, paired day, ordinary count, ordinary day, learned runner-up flag, old and replacement menus, seven selector positions, then nine chosen caption IDs. Menu entries and chosen IDs address the [caption table](captions.json).
@@ -49,11 +49,11 @@ sha256sum -c "$b/study.sha256"
 
 ## Numerical replay
 
-Set `e` and `undated` to the unpacked [Q65e input kits](../q65e/README.md), `weights` to the [standard kit](../weights/README.md), `original` to the [Q66 input folder](../q66/README.md#numerical-replay) and `archive` to the private `ssm-q66b-inputs.zip`. All new streams use Cloudflare `@cf/baai/bge-m3`, CLS pooling, 1,024 little-endian float32 coordinates per ordered string. Reuse only exact text matches in the sealed Q65e and Q66 caches. The code makes no network calls.
+First run the [public input setup](../REPLAY-INPUTS.md#restore-and-check) in this shell to set `base`, `e`, `undated`, `original`, `prior` and `weights`. Run the commands below from the repository root with the shell settings above. All new streams use Cloudflare `@cf/baai/bge-m3`, CLS pooling, 1,024 little-endian float32 coordinates per ordered string. Reuse only exact text matches in the sealed Q65e and Q66 caches. The code makes no network calls.
 
 ```bash
 work=$(mktemp -d)
-unzip -q "$archive" -d "$work"
+cp -R "$base/prior/." "$work/"
 seal="$PWD/$b/numerical.sha256"
 kit="$PWD/$b/kit.sha256"
 (cd "$weights" && sha256sum -c "$kit")

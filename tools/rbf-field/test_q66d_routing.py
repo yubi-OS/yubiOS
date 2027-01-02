@@ -59,3 +59,54 @@ def test_screen_cannot_use_evaluation_and_defaults_to_unchanged():
     rows[0]["group"] = "evaluation"
     with pytest.raises(ValueError):
         calibrate(rows)
+
+
+def test_offline_inputs_match_frozen_receipts(tmp_path):
+    import numpy as np
+    from q66d_restore import FILES, ROWS, restore
+
+    assert sum(ROWS.values()) == 6942
+    assert restore(tmp_path) == len(FILES) == 20
+    assert restore(tmp_path, check=True) == 0
+    assert restore(tmp_path) == 0
+    with np.load(tmp_path / "extension/residual-trace.npz", allow_pickle=False) as z:
+        assert z["back"].shape == (224, 2, 3)
+        assert len(z["verbs"]) == 56
+    with np.load(tmp_path / "extension/residual-receiver.npz", allow_pickle=False) as z:
+        assert z["angles"].shape == (224, 9, 56)
+    changed = tmp_path / "extension/residual-receiver.npz"
+    changed.write_bytes(b"damaged")
+    missing = tmp_path / "d/queries.f32"
+    missing.unlink()
+    with pytest.raises(ValueError, match="changed input"):
+        restore(tmp_path)
+    assert not missing.exists() and changed.read_bytes() == b"damaged"
+
+
+def test_offline_inputs_reject_unexpected_and_damaged_parts(tmp_path):
+    import shutil
+
+    from q66d_restore import INPUTS, part, restore
+
+    source = shutil.copytree(INPUTS, tmp_path / "source")
+    bad = source / part(0)
+    bad.rename(source / part(99))
+    with pytest.raises(ValueError, match="part inventory"):
+        restore(tmp_path, source=source)
+    (source / part(99)).rename(bad)
+    bad.write_bytes(b"altered")
+    with pytest.raises(ValueError, match="damaged part"):
+        restore(tmp_path, source=source)
+    assert not (tmp_path / "d").exists()
+
+
+def test_input_packing_is_lossless_only():
+    import numpy as np
+    from q66d_restore import compact
+
+    original = np.array([-0.0, 0.0, 0.5, -3.5], dtype="<f4").tobytes()
+    assert np.frombuffer(compact(original), "<f2").astype("<f4").tobytes() == original
+    with pytest.raises(ValueError, match="inexact"):
+        compact(np.array([0.1], dtype="<f4").tobytes())
+    with pytest.raises(ValueError, match="non-finite"):
+        compact(np.array([np.nan], dtype="<f4").tobytes())

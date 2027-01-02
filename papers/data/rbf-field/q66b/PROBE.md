@@ -18,4 +18,4 @@ The 1,664 row views collapse to 1,620 distinct inputs. All are derived from 32 Q
 python -B tools/rbf-field/q66b_alternative.py check papers/data/rbf-field/q66b
 ```
 
-Retain the ordered differences, row mapping, score direction, treatment of ties and model and source fingerprints with future SSM comparisons. Raw embedding matrices remain in the private numerical kits.
+Retain the ordered differences, row mapping, score direction, treatment of ties and model and source fingerprints with future SSM comparisons. The [offline kit](../REPLAY-INPUTS.md) supplies the raw embeddings needed for [numerical verification](PLAN.md#replay-the-development-checks).

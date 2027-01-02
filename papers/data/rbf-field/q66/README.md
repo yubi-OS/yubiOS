@@ -47,11 +47,11 @@ The replay regenerates the controlled panels in the two panel checks, reruns bot
 
 ## Numerical replay
 
-Reassemble the [Q65e primary inputs](../q65e/README.md#reassemble-and-verify-the-inputs) and install the [weights](../weights/README.md). Set `e` to that assembled directory, `weights` to the standard kit and `archive` to the separate private `ssm-q66-inputs.zip`. Use the public-check shell settings and paths above. The ZIP contains only ordered text streams, labels, raw float32 vectors and verification instructions. The zero-row `phrverbs` and `editverbs` streams mean all required keys were already cached. Each nonempty matrix has 1,024 little-endian float32 columns in Cloudflare BGE-M3 CLS order.
+First run the [public input setup](../REPLAY-INPUTS.md#restore-and-check) in this shell to set `base`, `e`, `undated`, `original`, `prior` and `weights`. Run the commands below from the repository root with the shell settings above. The ZIP contains only ordered text streams, labels, raw float32 vectors and verification instructions. The zero-row `phrverbs` and `editverbs` streams mean all required keys were already cached. Each nonempty matrix has 1,024 little-endian float32 columns in Cloudflare BGE-M3 CLS order.
 
 ```bash
 work=$(mktemp -d)
-unzip -q "$archive" -d "$work"
+cp -R "$base/original/." "$work/"
 manifest="$PWD/$q/inputs.sha256"
 (cd "$work" && sha256sum -c "$manifest")
 model="$q/switch-model.json"

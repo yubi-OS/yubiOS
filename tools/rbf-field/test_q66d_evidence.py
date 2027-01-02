@@ -126,8 +126,11 @@ def test_historical_occurrence_requires_overlap_and_multiplicity():
 
 
 def test_public_receipt():
-    actual = e.run()
+    traces = {}
+    actual = e.run(traces=traces)
     assert actual == e.load(e.RESULT)
+    assert traces == e.load(e.TRACE)
+    assert sum(len(traces[k]) for k in ("matched", "letters", "archive")) == 192
     assert actual["archive"]["groups"]["empty"]["q66c"]["legacy_empty"] == 1
     for r in actual["letters"]["groups"]["total"].values():
         assert r["extraction_loss"] + r["constraint_withheld"] + r["certified"] == 33

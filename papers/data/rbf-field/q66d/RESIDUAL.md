@@ -53,7 +53,7 @@ After sender residual step one, 143 receiver residuals were below threshold, two
 
 ## Reproduction and boundaries
 
-The [scores](residual.json), [fingerprints](residual-inputs.json), [ordered sender edits](residual-edits.json), and [aggregate receiver scores](residual-receiver.json) contain no raw embeddings. The [scorer](../../../../tools/rbf-field/q66d_residual_score.py) reconstructs choices before joining labels. Reproduce the public recount from the repository root with the [research environment](../../../../.github/lean/requirements-research.txt).
+The [scores](residual.json), [fingerprints](residual-inputs.json), [ordered sender edits](residual-edits.json), and [aggregate receiver scores](residual-receiver.json) contain no raw embeddings. The [scorer](../../../../tools/rbf-field/q66d_residual_score.py) reconstructs choices before joining labels. Reproduce the scalar recount from the repository root with the [research environment](../../../../.github/lean/requirements-research.txt).
 
 ```bash
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
@@ -65,22 +65,22 @@ python -B -m pytest -q "$t/test_q66d_residual.py"
 
 The public edit receipt contains one record per Q66c row. It reports `q65e_minus_q66c` for the starting comparison, agreeing with the archived comparison within 4.45e-16 on routed inputs. A missing route carries null. Each method lists only actual attempts in chronological order, without padding. Each `index` is a zero-based verb position in the code's fixed order. The value `cosine_minus_q66c` subtracts the starting Q66c cosine. Subtract the last accepted difference (initially zero) to obtain the gain.
 
-The public recount checks 1,278 attempts, shared keys, acceptance, union selection and direct scores. It treats proposal IDs and stopping as observations. It checks arithmetic consistency of published delivery and receiver aggregates only. Readbacks, receiver decisions, prototype scores, unattempted alternatives, residual norms and vector coordinates are withheld. No per-report receipt includes any caption or a representation of its readback. The private replay reproduced all public decisions and the original delivery and receiver totals.
+The scalar recount checks 1,278 attempts, shared keys, acceptance, union selection and direct scores. It treats proposal IDs and stopping as observations. It checks arithmetic consistency of published delivery and receiver aggregates only. The [offline numerical replay](REPLAY.md) adds original coordinates and both per-report traces. It regenerates proposal ranks, stopping decisions, individual readbacks and receiver choices before checking aggregate totals.
 
-Full numerical verification uses private directories `primary` (Q65e), `prior` (Q66b), `trial` (Q66c) and `extension` (new embeddings and numerical traces). Keep this base outside the checkout. With those inputs run
+After restoring the [input kits](REPLAY.md), repeat the residual checks independently from the repository root.
 
 ```bash
-python -B "$t/q66d_residual.py" verify "$base"
+python -B "$t/q66d_residual.py" verify "$base" --weights "$weights"
 python -B "$t/q66d_residual_score.py" --base "$base"
 python -B "$t/q66d_residual_receiver.py" --base "$base"
 ```
 
-The first command regenerates the private rankings and returns. It checks the public projection and all sender and delivery totals. The last two use the saved private sender trace. To reconstruct an absent extension, use `q66d_residual.py refs "$base"`, embed each string in the resulting `extension/refs.json` in order, then repeat for `edits`. Each matching `.f32` contains little-endian Cloudflare BGE-M3 CLS rows of 1,024 float32 coordinates. Check the fingerprints before drawing conclusions about service drift.
+The first command regenerates the rankings and returns. It checks the projection and all sender and delivery totals. The last two use the saved sender trace. For a separate service drift test in new output directories, use `q66d_residual.py refs "$base"`, embed each string in the resulting `extension/refs.json` in order, then repeat for `edits`. Each matching `.f32` contains little-endian Cloudflare BGE-M3 CLS rows of 1,024 float32 coordinates. Check the fingerprints before drawing conclusions about service drift.
 
-Use a separate scratch output directory for a deliberate rebuild. The following sequence keeps all private numerical traces under the private base and writes only allowlisted edit observations and aggregate results alongside the input fingerprints.
+Use a separate scratch output directory for a deliberate rebuild. Use a copy of the input base since these commands replace the two trace archives in its extension directory. The JSON outputs go into the separate output directory.
 
 ```bash
-python -B "$t/q66d_residual.py" run "$base" --out "$out"
+python -B "$t/q66d_residual.py" run "$base" --weights "$weights" --out "$out"
 python -B "$t/q66d_residual_score.py" --base "$base" --write "$out"
 python -B "$t/q66d_residual_receiver.py" --base "$base" --write "$out"
 ```

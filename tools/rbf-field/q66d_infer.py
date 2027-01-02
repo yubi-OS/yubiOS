@@ -1,4 +1,4 @@
-"""Q66d private BGE-M3 replay. Never load target labels in the inference path."""
+"""Q66d offline BGE-M3 replay. Never load target labels in the inference path."""
 
 import argparse
 from pathlib import Path
@@ -33,7 +33,7 @@ def stream(bank, path, tag, needed, stage):
     return True
 
 
-def infer(path, weights, stage, transfer=False):
+def infer(path, weights, stage, transfer=False, *, output=ROOT):
     torch.set_num_threads(1)
     prior = path.parent / "prior"
     trial = path.parent / "trial"
@@ -109,7 +109,7 @@ def infer(path, weights, stage, transfer=False):
             float(1 - unit(bank[s])[0] @ unit(bank[m[j]])[0]) if m else None,
         ]
     save(
-        ROOT / ("transfer-receipts.json" if transfer else "routing-receipts.json"),
+        output / ("transfer-receipts.json" if transfer else "routing-receipts.json"),
         {
             "queries": texts,
             "codec": codec(texts, x),

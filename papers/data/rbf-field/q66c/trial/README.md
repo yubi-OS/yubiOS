@@ -30,7 +30,7 @@ Keep all ordered differences on the PR. Indices are zero-based.
 1. Each [order](orders.json) is null on a missing route or contains a menu mapping, distinct menus, pilot and new switch probabilities and the unconditional event-count ranking. The mapping order is Q65e, ordinary ridge, paired ridge, pilot switch, unconditional event head, new switch. Probabilities are neutral, repair, damage, or null for agreement.
 2. Each distinct menu contains 29 [caption IDs](captions.json), the wide winning position, the nine-position winner when used, and a row in [differences.npz](differences.npz), array `direct`. The array stores all 29 candidate cosines with the query minus the original wide winner's cosine. Identical menus share a row. A nine-position comparison uses the difference between its two saved winner offsets. Ties keep the original. The paid comparisons use the union of both menus.
 3. [Delivery](delivery.json) maps selected IDs to passive sender, signed cosine gap toward the alphabetically first participant, second menu strings, winning position, all offsets relative to that second winner and one minus the cosine between selected and returned captions. Passive delivery carries the other fields. Every full return uses the wide undated Q65e reader, including returns after a nine-option decision.
-4. [Transport](transport.json) stores ordered signed chart margins and distinct costs across all arms including the vocabulary controls. The chart is diagnostic. The public scorer recomputes control decisions and outcomes from choices. Independently reproducing the numerical offsets needs the private streams.
+4. [Transport](transport.json) stores ordered signed chart margins and distinct costs across all arms including the vocabulary controls. The chart is diagnostic. The public scorer recomputes control decisions and outcomes from choices. Recompute the numerical offsets using the [original streams](../../REPLAY-INPUTS.md).
 
 ## Public replay
 
@@ -47,4 +47,37 @@ python -B "$t/q66c_source_trial.py"
 python -B "$t/q66c_measure.py"
 python -B "$t/q66c_ablate.py"
 python -B "$t/q66c_budget.py"
+```
+
+## Numerical replay
+
+Run the [input setup](../../REPLAY-INPUTS.md#restore-and-check) to set `base`, `e`, `undated`, `original`, `prior`, `pilot` and `weights`. Use the Q66b trial kit for `prior`. Keep the public replay shell settings above. The [trial input hashes](inputs.sha256) cover ordered strings and corresponding little-endian float32 matrices with 1,024 columns. Reuse only exact key matches.
+
+```bash
+work=$(mktemp -d)
+cp -R "$base/trial/." "$work/"
+seal="$PWD/$j/inputs.sha256"
+kit="$PWD/$j/../../q66b/kit.sha256"
+(cd "$weights" && sha256sum -c "$kit")
+(cd "$work" && sha256sum -c "$seal")
+python -B "$t/q66c_scenarios.py" "$work" "$e"
+python -B "$t/q66c_event.py" "$work" "$weights" "$prior" "$e"
+cmp "$work/event-fit.json" "$j/event-fit.json"
+cmp "$work/event.npz" "$j/event.npz"
+python -B "$t/q66c_inventory.py" "$prior" "$pilot"
+python -B "$t/q66c_preserve.py" "$e" "$undated" "$weights"
+for phase in prepare select deliver
+do
+    python -B "$t/q66c_pipeline.py" "$work" "$e" "$original" "$prior" "$pilot" "$weights" "$phase"
+done
+python -B "$t/q66c_measure.py" "$work"
+python -B "$t/q66c_ablate.py" --fit "$work" "$weights" "$prior" "$e"
+python -B "$t/q66c_ablate.py" --score "$work"
+python -B "$t/q66c_budget.py" "$work"
+(cd "$work" && sha256sum -c "$seal")
+for name in learn learn-gold reports reports-gold open open-gold support captions codec orders delivery transport scores ablation ablation-results budget
+do
+    cmp "$work/$name.json" "$j/$name.json"
+done
+cmp "$work/differences.npz" "$j/differences.npz"
 ```

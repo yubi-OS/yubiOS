@@ -4,7 +4,7 @@
 
 ## Reproduction
 
-From the repository root in the study environment, the following commands verify [aggregate scores](span-results.json) and test the source path.
+From the repository root in the study environment, the following commands verify [aggregate scores](span-results.json) and [individual decisions](span-traces.json) for 164 documents. Each document has four reader outputs, with original and passive readings, field errors, and, for the span readers, offsets and reasons for withholding events.
 
 ```sh
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B tools/rbf-field/q66d_span_study.py --timing
@@ -19,7 +19,7 @@ python3.12 -m venv /tmp/ssm-parser
 /tmp/ssm-parser/bin/python tools/rbf-field/q66d_span_parse.py
 ```
 
-The [small English pipeline](https://spacy.io/models/en#en_core_web_sm) occupies about 15 MiB installed for model data. NER is excluded. No fitting on these letters occurs. Prior web training exposure is unknown. The CLI reproduced the stored arcs. For local checks, `replay(detailed=True)` also computes subgroup totals and fingerprints. The public comparison retains only the main panel counts. Use `--write` only for an intentional artifact rebuild.
+The [small English pipeline](https://spacy.io/models/en#en_core_web_sm) occupies about 15 MiB installed for model data. NER is excluded. No fitting on these letters occurs. Prior web training exposure is unknown. The CLI reproduced the stored arcs. For local checks, `replay(detailed=True)` also computes subgroup totals and fingerprints. The detailed fingerprint uses sorted JSON keys. The individual trace records the current local-inflection run, including the extra allocations in `unlisted-a`. Use `--write` only for an intentional artifact rebuild.
 
 ## Measurements
 

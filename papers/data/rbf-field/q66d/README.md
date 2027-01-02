@@ -1,6 +1,6 @@
 # Q66d · What survives the return trip?
 
-[Data flow](../DATAFLOW.md#q66d) · [Equations](../MATH.md#q66d) · [Routing protocol](ROUTING-PLAN.md) · [Additional stress test](TRANSFER-PLAN.md) · [Previous exposure](../q66c/OVERLAP.md)
+[Offline numerical replay](REPLAY.md) · [Data flow](../DATAFLOW.md#q66d) · [Equations](../MATH.md#q66d) · [Routing protocol](ROUTING-PLAN.md) · [Additional stress test](TRANSFER-PLAN.md) · [Previous exposure](../q66c/OVERLAP.md)
 
 **Keep Q65e.** The new reader can protect a correct count while making fewer changes. A wrong participant, predicate or date still makes the result wrong. These are development tests. The transfer comparison holds pairs out of the new count fit only. No human validation has taken place.
 
@@ -47,7 +47,7 @@ The supplemental 32 name-and-verb probes involve eight new pairs with four varia
 
 ## Reproduction and cosine differences
 
-Use the [research dependencies](../../../../.github/lean/requirements-research.txt) and the [asset guide](../SPLIT-ASSETS.md). The public recount rebuilds the choices between arms, validates all receipts and joins the labels. Recomputing the private numerical decisions requires the matching vectors.
+Use the [research dependencies](../../../../.github/lean/requirements-research.txt) and the [asset guide](../SPLIT-ASSETS.md). The public recount rebuilds the choices between arms, validates all receipts and joins the labels. The [offline replay](REPLAY.md) also regenerates choices from the archived vectors and compares both complete receipt files byte for byte.
 
 ```bash
 t=tools/rbf-field
@@ -62,4 +62,4 @@ python -m pytest -q "$t"/test_q66d_*.py
 
 Read each order in query order. The two 29-element difference lists follow the native and alternative menus. Both subtract the native wide winner's cosine. Prefix difference 0 minus 6 cancels the origin. The width and quantity choices use the prefix and gate probabilities respectively. Delivery stores passive sender and margin, return menu and index, cosine differences relative to the returned winner and one minus the selected-to-return cosine. A missing menu remains a failure. Across both panels the lossless codec recovered 608/608 source-vector pairs. Compact mode recovered all texts. That is a storage check only.
 
-For the numerical pass use the [installed weights](../weights/README.md) and sibling private directories primary, prior and trial as in the residual study. Prepare d then transfer. Copy each panel's report strings in order to queries.json. For transfer, `q66d_transfer.py WORK WEIGHTS` regenerates the panel, queries and fit fingerprint. Embed queries, keys and feedback in sequence with Workers AI BGE-M3 CLS. For each stem write 1,024 little-endian float32 coordinates per row to the matching .f32. Invoke `q66d_infer.py WORK WEIGHTS STAGE` after each embedding, with stages keys, feedback and deliver, adding `--transfer` on the supplement. Preserve the first bank for reuse. The 320 and 288 reports required 2,409 and 1,851 additional selection keys plus 477 and 697 feedback keys. Compare the input digests and outputs with the published receipts. No raw coordinates or lexical token payloads are published.
+The [input manifest](inputs/manifest.json) pins all nine new streams and both original readback traces. For a separate live drift comparison, use fresh output directories and the [installed weights](../weights/README.md) with restored primary, prior and trial kits. Use a disposable checkout for these generation commands because they write result files. Prepare d then transfer. Copy each panel's report strings in order to queries.json. For transfer, `q66d_transfer.py WORK WEIGHTS` regenerates the panel, queries and fit fingerprint. Embed queries, keys and feedback in sequence with Workers AI BGE-M3 CLS. For each stem write 1,024 little-endian float32 coordinates per row to the matching .f32. Invoke `q66d_infer.py WORK WEIGHTS STAGE` after each embedding, with stages keys, feedback and deliver, adding `--transfer` on the supplement. Preserve the first bank for reuse. The 320 and 288 reports required 2,409 and 1,851 additional selection keys plus 477 and 697 feedback keys. Compare the input digests and outputs with the published receipts. Keep any differences separate from the archived measurements.

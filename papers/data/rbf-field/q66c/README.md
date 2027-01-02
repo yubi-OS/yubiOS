@@ -26,7 +26,7 @@ python -B "$t/q66c_cli.py" decode row.f32 --weights "$weights" --cache captions.
 
 ## Score differences
 
-Save ordered cosine differences on the PR for every comparison. All indices are zero-based. Query order is [queries.json](queries.json) paired with [labels.json](labels.json). The 512 vector rows skip the last four vocabulary controls of each 20-row block. Scalar receipts allow a public recount. Recomputing the floats requires the private matrices.
+Save ordered cosine differences on the PR for every comparison. All indices are zero-based. Query order is [queries.json](queries.json) paired with [labels.json](labels.json). The 512 vector rows skip the last four vocabulary controls of each 20-row block. Scalar receipts allow a public recount. Recompute the floats with the [offline matrices](../REPLAY-INPUTS.md).
 
 | File | Convention |
 | --- | --- |
@@ -58,11 +58,11 @@ python -B "$t/q66c_regret.py"
 
 ## Numerical replay
 
-Use the variables above. Set `e` and `undated` to the Q65e primary and undated kits, `original` to the Q66 inputs, `prior` to the [Q66b numerical kit](../q66b/README.md#numerical-replay), `weights` to the [standard weights](../weights/README.md) and `archive` to the private `ssm-q66c-inputs.zip`. All three new streams use Cloudflare `@cf/baai/bge-m3` CLS, 1,024 little-endian float32 coordinates per ordered text. The kit contains 640 queries, 3,248 new menu strings and 273 new feedback strings. Identical keys already present in the earlier kits are reused.
+First run the [public input setup](../REPLAY-INPUTS.md#restore-and-check) in this shell to set `base`, `e`, `undated`, `original`, `prior` and `weights`. Run the commands below from the repository root with the shell settings above. All three new streams use Cloudflare `@cf/baai/bge-m3` CLS, 1,024 little-endian float32 coordinates per ordered text. The kit contains 640 queries, 3,248 new menu strings and 273 new feedback strings. Identical keys already present in the earlier kits are reused.
 
 ```bash
 work=$(mktemp -d)
-unzip -q "$archive" -d "$work"
+cp -R "$base/pilot/." "$work/"
 seal="$PWD/$c/numerical.sha256"
 kit="$PWD/$b/kit.sha256"
 (cd "$weights" && sha256sum -c "$kit")

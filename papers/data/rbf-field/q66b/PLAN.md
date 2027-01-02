@@ -63,7 +63,7 @@ Retain the 16 Q65e preservation bounds and its source, warrant and delivery chec
 
 ## Replay the development checks
 
-Use Python 3.12 with the [research dependencies](../../../../.github/lean/requirements-research.txt). Run from the repository root. Public tests regenerate source scores and strict grammar decisions, verify the edits, recount ranks and check the aggregate alternative arithmetic and oracle ceiling. Recreating the actual cosine choices requires the private inputs.
+Use Python 3.12 with the [research dependencies](../../../../.github/lean/requirements-research.txt). Run from the repository root. Public tests regenerate source scores and strict grammar decisions, verify the edits, recount ranks and check the aggregate alternative arithmetic and oracle ceiling. Recreate the actual cosine choices using the [archived Q66b probe](../REPLAY-INPUTS.md).
 
 ```bash
 set -euo pipefail
@@ -74,11 +74,11 @@ python -B -m pytest -q "$t"/test_q66b*.py
 python -B "$t/q66b_count.py" "$b" --check
 ```
 
-For numerical replay, set `e` to the [Q65e primary kit](../q65e/README.md#reassemble-and-verify-the-inputs), `weights` to the [standard kit](../weights/README.md), `original` to the unpacked [Q66 inputs](../q66/README.md#numerical-replay), and `archive` to the private `ssm-q66b-probe-inputs.zip`. Keep vectors in private scratch space. Save ordered cosine differences to the PR along with their row mapping and sign convention. Each matrix follows its JSON array in little-endian float32 order.
+Run the [public input setup](../REPLAY-INPUTS.md#restore-and-check) to set `base`, `e`, `original` and `weights`. Save ordered cosine differences to the PR along with their row mapping and sign convention. Each matrix follows its JSON array in little-endian float32 order.
 
 ```bash
 work=$(mktemp -d)
-unzip -q "$archive" -d "$work"
+cp -R "$base/probe/." "$work/"
 inputs="$PWD/$b/inputs.sha256"
 outputs="$PWD/$b/replay.sha256"
 (cd "$work" && sha256sum -c "$inputs")

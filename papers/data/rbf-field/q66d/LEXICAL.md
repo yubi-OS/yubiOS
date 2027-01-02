@@ -17,7 +17,7 @@ An absent channel is different from a present producer that returned zero tokens
 
 ## Controlled measurement
 
-The endpoint supplied BGE-M3 CLS. For the lexical branch we made a local proxy from the exact text already available in SSM1. This adds source-derived evidence compared with a reader restricted to CLS. It is reproducible from source and provides **no measured result for learned BGE-M3 sparse output**. Never publish token identifiers, weights, raw vectors or packets. Token order, frequency and recognisable hashed words can reveal content.
+The endpoint supplied BGE-M3 CLS. For the lexical branch we made a local proxy from the exact text already available in SSM1. This adds source-derived evidence compared with a reader restricted to CLS. It is reproducible from source and provides **no measured result for learned BGE-M3 sparse output**. The [replay kit](REPLAY.md) reconstructs this channel from the study texts and original vectors. Token order, frequency and recognisable hashed words can reveal content. Treat the channel as source-derived when using new material.
 
 For `local/sqrt-tf-v1` and `ascii-alnum-lower-sha256le32-v1`, take contiguous ASCII letters and digits from lowercased UTF-8 bytes. Interpret the first four SHA-256 bytes of each word as a little-endian unsigned ID. Reject a collision between distinct words within a report. Cross-document collisions remain possible. For a text of $n$ occurrences, assign each occurrence of word $w$ weight $1/\sqrt{n f_w}$ with frequency $f_w$. Sum by ID before computing lexical cosine. Aggregation discards order. An actor reversal using the same words can have unit lexical cosine.
 
@@ -40,11 +40,11 @@ The numerical replay uses the authorized Q65e, Q66b and Q66c archives. Prior dia
 
 ## Reproduction
 
-Run the public tests from the repository root. The [aggregate receipt](lexical.json) and [scalar differences](lexical-differences.json) expose report indices and score deltas only. The latter includes compact versus original at the original Q65e choice, largest absolute menu and archive deltas, original cosine difference for the compact winner and dense and lexical differences for the fused winner versus the dense winner.
+From the repository root, run the tests and use the [restored inputs and weights](REPLAY.md) for the numerical comparison. The [aggregate receipt](lexical.json) and [scalar differences](lexical-differences.json) expose report indices and score deltas only. The latter includes compact versus original at the original Q65e choice, largest absolute menu and archive deltas, original cosine difference for the compact winner and dense and lexical differences for the fused winner versus the dense winner.
 
 ```sh
 python -m pytest -q tools/rbf-field/test_q66d_lexical.py tools/rbf-field/test_ssm_codec.py
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python tools/rbf-field/q66d_lexical_study.py "$PRIVATE" "$WEIGHTS"
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python tools/rbf-field/q66d_lexical_study.py "$base" "$weights"
 ```
 
-Only the second command requires restricted inputs. Use the [residual study](RESIDUAL.md) layout with `primary`, `prior`, `trial` and `extension` directories and an [installed kit](../weights/README.md). Preserve the ordered private `extension/lexical.json` and matching `lexical.f32`. For a fresh private reconstruction, run the second command with `--prepare` before embedding the nine generated captions in order with the usual BGE-M3 CLS endpoint. Save little-endian float32 rows privately. Replaying checks the input fingerprint, counts and score differences. A new embedding run can drift and cannot stand in for an identical replay. Timings are descriptive and excluded from equality checks.
+The second command uses the ordered `extension/lexical.json` and matching `lexical.f32`. It checks the input fingerprint, packet counts, decisions and score differences. To examine live model drift separately, use a new extension directory with the reference streams and run the command with `--prepare` before embedding the nine generated captions in order with the BGE-M3 CLS endpoint. Save little-endian float32 rows. Timings are descriptive and excluded from equality checks.

@@ -5,7 +5,7 @@ import json
 import pytest
 from q66d_span import alternatives, cautious, extract, tokens
 from q66d_span_parse import CASES, PANELS
-from q66d_span_study import RESULT, compare_roles, literal, receive, replay
+from q66d_span_study import RESULT, TRACE, compare_roles, literal, receive, replay
 
 CASES_BY_ID = {r["id"]: r for r in json.loads(CASES.read_bytes())}
 
@@ -37,7 +37,10 @@ def test_day_alternatives():
 
 
 def test_replay_indices_and_provenance():
-    assert replay() == json.loads(RESULT.read_bytes())
+    traces = {}
+    assert replay(traces=traces) == json.loads(RESULT.read_bytes())
+    assert traces == json.loads(TRACE.read_bytes())
+    assert sum(map(len, traces.values())) == 164
     for group, path in PANELS.items():
         for row in json.loads(path.read_bytes()):
             text = row["text"]

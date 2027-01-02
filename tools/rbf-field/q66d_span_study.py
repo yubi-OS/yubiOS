@@ -19,6 +19,19 @@ from q66b_metrics import FIELDS
 from q66d_span_parse import ARCS, CASES, DATA, PANELS, ROOT
 
 RESULT = DATA / "span-results.json"
+TRACE = DATA / "span-traces.json"
+
+
+def save_traces(path, traces):
+    """Keep one record per line for legible per-report diffs."""
+    groups = []
+    for name, cases in sorted(traces.items()):
+        lines = [
+            f"    {json.dumps(key)}: {json.dumps(value, ensure_ascii=False, sort_keys=True, allow_nan=False)}"
+            for key, value in sorted(cases.items())
+        ]
+        groups.append("  " + json.dumps(name) + ": {\n" + ",\n".join(lines) + "\n  }")
+    path.write_text("{\n" + ",\n".join(groups) + "\n}\n", encoding="utf-8")
 
 
 def literal(f):
@@ -191,7 +204,7 @@ def summarize(values):
     return dict(result)
 
 
-def replay(timing=False, detailed=False):
+def replay(timing=False, detailed=False, *, traces=None):
     panels = trial.inputs()
     model = q65e_source.fit()
     readers = {
@@ -200,7 +213,8 @@ def replay(timing=False, detailed=False):
         "span": q66d_span.extract,
         "cautious": q66d_span.cautious,
     }
-    traces = {}
+    if traces is None:
+        traces = {}
     scores = {}
     inputs = {
         str(p.relative_to(ROOT)): sha(p)
@@ -283,14 +297,18 @@ if __name__ == "__main__":
     parser.add_argument("--write", action="store_true")
     parser.add_argument("--timing", action="store_true")
     opts = parser.parse_args()
-    result = replay(opts.timing)
+    traces = {}
+    result = replay(opts.timing, traces=traces)
     if opts.write:
+        save_traces(TRACE, traces)
         RESULT.write_text(
             json.dumps(
                 result, ensure_ascii=False, separators=(",", ":"), sort_keys=True
             )
             + "\n"
         )
+    if json.loads(TRACE.read_bytes()) != traces:
+        raise ValueError("span trace drift")
     if json.loads(RESULT.read_bytes()) != result:
         raise ValueError("span replay drift")
     for name, arms in result["scores"].items():
