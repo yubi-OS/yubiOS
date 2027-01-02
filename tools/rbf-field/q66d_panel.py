@@ -2,8 +2,8 @@
 
 from q53_data import load, save
 from q55_frames import PAST
-from q66c_scenarios import TRIAL, train
 from q66c_calibration import split
+from q66c_scenarios import TRIAL, train
 
 ROOT = TRIAL.parent.parent / "q66d"
 
@@ -24,9 +24,15 @@ def panel():
             n, v = f["count"], f["verb"]
             distractor = 2 + (n + 3) % 10
 
-            def record(kind, g, text):
+            def record(kind, g, text, group=group, b=b):
                 rows.append(
-                    dict(group=group, pair=int(b), kind=kind, fact=g, report=text)
+                    {
+                        "group": group,
+                        "pair": int(b),
+                        "kind": kind,
+                        "fact": g,
+                        "report": text,
+                    }
                 )
 
             for reverse in (False, True):
@@ -48,23 +54,23 @@ def panel():
                 continue
             base = dict(f, negative=False)
             for kind, change in [
-                ("name", dict(actor="Paola Norwood")),
-                ("verb", dict(verb="forward")),
-                ("zero", dict(count=0)),
-                ("one", dict(count=1)),
-                ("large", dict(count=25)),
-                ("item", dict(item="cartridges")),
-                ("dates", dict(date="2026-11-04")),
+                ("name", {"actor": "Paola Norwood"}),
+                ("verb", {"verb": "forward"}),
+                ("zero", {"count": 0}),
+                ("one", {"count": 1}),
+                ("large", {"count": 25}),
+                ("item", {"item": "cartridges"}),
+                ("dates", {"date": "2026-11-04"}),
                 (
                     "compound",
-                    dict(
-                        actor="Gil De Leon",
-                        recipient="Tia Rhodes",
-                        item="binders",
-                        count=25,
-                        verb="dispatch",
-                        date="2026-11-04",
-                    ),
+                    {
+                        "actor": "Gil De Leon",
+                        "recipient": "Tia Rhodes",
+                        "item": "binders",
+                        "count": 25,
+                        "verb": "dispatch",
+                        "date": "2026-11-04",
+                    },
                 ),
             ]:
                 g = dict(base, **change)
@@ -76,8 +82,8 @@ def panel():
                 else:
                     note = f"Entry {distractor} records that {event}."
                 record(kind, g, note)
-    assert len(set(r["report"] for r in rows)) == len(rows) == 320
-    assert not set(r["report"] for r in rows).intersection(load(TRIAL / "reports.json"))
+    assert len({r["report"] for r in rows}) == len(rows) == 320
+    assert not {r["report"] for r in rows}.intersection(load(TRIAL / "reports.json"))
     return rows
 
 
