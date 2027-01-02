@@ -1,0 +1,471 @@
+{
+  "cardboard": {
+    "annotation_control": {
+      "counts": {
+        "cue_sentences": 119,
+        "negations": 133,
+        "sentences": 496,
+        "tokens": 10184
+      },
+      "verb_token_controls": {
+        "q55_verb_lemmas_scope": {
+          "fn": 0,
+          "fp": 1,
+          "tn": 29,
+          "tp": 0
+        },
+        "q55_verb_lemmas_sentence": {
+          "fn": 0,
+          "fp": 5,
+          "tn": 25,
+          "tp": 0
+        },
+        "verbs_scope": {
+          "fn": 0,
+          "fp": 146,
+          "tn": 1468,
+          "tp": 49
+        },
+        "verbs_sentence": {
+          "fn": 0,
+          "fp": 400,
+          "tn": 1214,
+          "tp": 49
+        }
+      }
+    },
+    "direct": {
+      "asserted_lemma": 0,
+      "eligible_verbs": 30,
+      "marked": 0,
+      "marked_denied": 0,
+      "traced": 28,
+      "unmarked_denied": 0
+    },
+    "intake": {
+      "accepted": 0,
+      "closed_no_event": 496,
+      "documents": 496,
+      "eligible": 496,
+      "empty": 0,
+      "observed_spans": 28,
+      "overlength": 0,
+      "pending": 0,
+      "receipt_changes": 0,
+      "source_fit_text_overlap": 0,
+      "window_accepted": 0,
+      "window_spans": 28
+    },
+    "receipt": "identical",
+    "window": "identical"
+  },
+  "circle": {
+    "annotation_control": {
+      "counts": {
+        "cue_sentences": 116,
+        "negations": 131,
+        "sentences": 593,
+        "tokens": 9032
+      },
+      "verb_token_controls": {
+        "q55_verb_lemmas_scope": {
+          "fn": 0,
+          "fp": 3,
+          "tn": 14,
+          "tp": 2
+        },
+        "q55_verb_lemmas_sentence": {
+          "fn": 0,
+          "fp": 6,
+          "tn": 11,
+          "tp": 2
+        },
+        "verbs_scope": {
+          "fn": 0,
+          "fp": 137,
+          "tn": 1192,
+          "tp": 42
+        },
+        "verbs_sentence": {
+          "fn": 0,
+          "fp": 287,
+          "tn": 1042,
+          "tp": 42
+        }
+      }
+    },
+    "direct": {
+      "asserted_lemma": 0,
+      "eligible_verbs": 19,
+      "marked": 2,
+      "marked_denied": 0,
+      "traced": 16,
+      "unmarked_denied": 0
+    },
+    "intake": {
+      "accepted": 0,
+      "closed_no_event": 593,
+      "documents": 593,
+      "eligible": 593,
+      "empty": 0,
+      "observed_spans": 16,
+      "overlength": 0,
+      "pending": 0,
+      "receipt_changes": 0,
+      "source_fit_text_overlap": 0,
+      "window_accepted": 0,
+      "window_spans": 16
+    },
+    "receipt": "identical",
+    "window": "identical"
+  },
+  "famus": {
+    "direct": {
+      "all": {
+        "report": {
+          "assertions": 0,
+          "documents": 253,
+          "traced_trigger": 13,
+          "with_assertion": 0,
+          "with_trace": 17
+        },
+        "source": {
+          "assertions": 0,
+          "documents": 253,
+          "with_assertion": 0,
+          "with_trace": 47
+        }
+      },
+      "transfer": {
+        "report": {
+          "actor_hit": 0,
+          "best_same_output_role_hits": 0,
+          "direction_hits": 0,
+          "documents": 7,
+          "item_hit": 0,
+          "labeled_actor": 4,
+          "labeled_directions": 3,
+          "labeled_item": 6,
+          "labeled_recipient": 6,
+          "labeled_roles": 16,
+          "labeled_triples": 3,
+          "q55_directions_in_inventory": 0,
+          "q55_roles_in_inventory": 0,
+          "q55_triples_in_inventory": 0,
+          "recipient_hit": 0,
+          "triple_hits": 0,
+          "with_assertion": 0,
+          "with_eligible_output": 0
+        },
+        "source": {
+          "actor_hit": 0,
+          "best_same_output_role_hits": 0,
+          "direction_hits": 0,
+          "documents": 7,
+          "item_hit": 0,
+          "labeled_actor": 6,
+          "labeled_directions": 5,
+          "labeled_item": 5,
+          "labeled_recipient": 6,
+          "labeled_roles": 17,
+          "labeled_triples": 4,
+          "q55_directions_in_inventory": 0,
+          "q55_roles_in_inventory": 0,
+          "q55_triples_in_inventory": 0,
+          "recipient_hit": 0,
+          "triple_hits": 0,
+          "with_assertion": 0,
+          "with_eligible_output": 0
+        }
+      },
+      "transfer_expert_pairs": 2,
+      "transfer_pairs": 7
+    },
+    "intake": {
+      "accepted": 0,
+      "additional_windows": 355,
+      "closed_no_event": 374,
+      "documents": 506,
+      "eligible": 374,
+      "empty": 0,
+      "observed_spans": 92,
+      "overlength": 132,
+      "pending": 0,
+      "receipt_changes": 0,
+      "source_fit_text_overlap": 0,
+      "window_accepted": 0,
+      "window_spans": 418,
+      "windows_pending": 0
+    },
+    "receipt": "identical",
+    "split": {
+      "commit": "9a9c891269238fb7dd8e7b3a5ea31df3ed69465e",
+      "dev_pairs": 253,
+      "dev_sha256": "d70534535277018dce6be533ef5e630ba74832cc04fc3c34c193ca8cc0464749",
+      "exact_dev_matches": 0,
+      "normalized_dev_matches": 0,
+      "normalized_test_repeats": 0,
+      "normalized_transfer_dev_matches": 0,
+      "repo": "FACTSlab/FAMuS",
+      "shared_instance_ids": 0,
+      "test_documents": 506,
+      "test_pairs": 253,
+      "test_sha256": "30d80ba5c63159252e22ec0390a5d547f3843825d23444161d82a2e5ab6e7e12"
+    },
+    "window": {
+      "all": {
+        "report": {
+          "assertions": 0,
+          "documents": 253,
+          "traced_trigger": 13,
+          "with_assertion": 0,
+          "with_trace": 17
+        },
+        "source": {
+          "assertions": 0,
+          "documents": 253,
+          "with_assertion": 0,
+          "with_trace": 152
+        }
+      },
+      "transfer": {
+        "report": {
+          "actor_hit": 0,
+          "best_same_output_role_hits": 0,
+          "direction_hits": 0,
+          "documents": 7,
+          "item_hit": 0,
+          "labeled_actor": 4,
+          "labeled_directions": 3,
+          "labeled_item": 6,
+          "labeled_recipient": 6,
+          "labeled_roles": 16,
+          "labeled_triples": 3,
+          "q55_directions_in_inventory": 0,
+          "q55_roles_in_inventory": 0,
+          "q55_triples_in_inventory": 0,
+          "recipient_hit": 0,
+          "triple_hits": 0,
+          "with_assertion": 0,
+          "with_eligible_output": 0
+        },
+        "source": {
+          "actor_hit": 0,
+          "best_same_output_role_hits": 0,
+          "direction_hits": 0,
+          "documents": 7,
+          "item_hit": 0,
+          "labeled_actor": 6,
+          "labeled_directions": 5,
+          "labeled_item": 5,
+          "labeled_recipient": 6,
+          "labeled_roles": 17,
+          "labeled_triples": 4,
+          "q55_directions_in_inventory": 0,
+          "q55_roles_in_inventory": 0,
+          "q55_triples_in_inventory": 0,
+          "recipient_hit": 0,
+          "triple_hits": 0,
+          "with_assertion": 0,
+          "with_eligible_output": 0
+        }
+      },
+      "transfer_expert_pairs": 2,
+      "transfer_pairs": 7
+    }
+  },
+  "model": {
+    "reader": "q65e-source",
+    "ridge": 1.0,
+    "rows": 2416,
+    "seed": 6434201,
+    "training_sha256": "703edcbeb32c0f117d0bd73d7ac4f29e8f026c391e0b0ad4732ee4bff8cf0a90",
+    "weights_sha256": "3bc9775f1c2deea64578fba005d955471bcb43b3093504db42e53283d7595006"
+  },
+  "propbank": {
+    "direct": {
+      "by_verb": {
+        "give": {
+          "asserted_at_trigger": 0,
+          "best_same_output_role_hits": 0,
+          "direction_hits": 0,
+          "gold_records": 60,
+          "marked_negatives_recovered": 0,
+          "matching_lemma": 0,
+          "negative_marks": 4,
+          "q55_directions_in_inventory": 0,
+          "q55_roles_in_inventory": 0,
+          "q55_triples_in_inventory": 0,
+          "traced_trigger": 38,
+          "triple_hits": 0,
+          "unresolved_records": 0,
+          "visible_directions": 45,
+          "visible_roles": 163,
+          "visible_triples": 45
+        },
+        "lend": {
+          "asserted_at_trigger": 0,
+          "best_same_output_role_hits": 0,
+          "direction_hits": 0,
+          "gold_records": 2,
+          "marked_negatives_recovered": 0,
+          "matching_lemma": 0,
+          "negative_marks": 0,
+          "q55_directions_in_inventory": 0,
+          "q55_roles_in_inventory": 0,
+          "q55_triples_in_inventory": 0,
+          "traced_trigger": 2,
+          "triple_hits": 0,
+          "unresolved_records": 0,
+          "visible_directions": 1,
+          "visible_roles": 5,
+          "visible_triples": 1
+        },
+        "mail": {
+          "asserted_at_trigger": 0,
+          "best_same_output_role_hits": 0,
+          "direction_hits": 0,
+          "gold_records": 2,
+          "marked_negatives_recovered": 0,
+          "matching_lemma": 0,
+          "negative_marks": 0,
+          "q55_directions_in_inventory": 0,
+          "q55_roles_in_inventory": 0,
+          "q55_triples_in_inventory": 0,
+          "traced_trigger": 1,
+          "triple_hits": 0,
+          "unresolved_records": 0,
+          "visible_directions": 1,
+          "visible_roles": 4,
+          "visible_triples": 1
+        },
+        "receive": {
+          "asserted_at_trigger": 0,
+          "best_same_output_role_hits": 0,
+          "direction_hits": 0,
+          "gold_records": 39,
+          "marked_negatives_recovered": 0,
+          "matching_lemma": 0,
+          "negative_marks": 2,
+          "q55_directions_in_inventory": 0,
+          "q55_roles_in_inventory": 1,
+          "q55_triples_in_inventory": 0,
+          "traced_trigger": 5,
+          "triple_hits": 0,
+          "unresolved_records": 0,
+          "visible_directions": 6,
+          "visible_roles": 82,
+          "visible_triples": 6
+        },
+        "sell": {
+          "asserted_at_trigger": 0,
+          "best_same_output_role_hits": 0,
+          "direction_hits": 0,
+          "gold_records": 92,
+          "marked_negatives_recovered": 0,
+          "matching_lemma": 0,
+          "negative_marks": 2,
+          "q55_directions_in_inventory": 0,
+          "q55_roles_in_inventory": 0,
+          "q55_triples_in_inventory": 0,
+          "traced_trigger": 78,
+          "triple_hits": 0,
+          "unresolved_records": 0,
+          "visible_directions": 8,
+          "visible_roles": 160,
+          "visible_triples": 8
+        },
+        "send": {
+          "asserted_at_trigger": 0,
+          "best_same_output_role_hits": 0,
+          "direction_hits": 0,
+          "gold_records": 15,
+          "marked_negatives_recovered": 0,
+          "matching_lemma": 0,
+          "negative_marks": 0,
+          "q55_directions_in_inventory": 0,
+          "q55_roles_in_inventory": 0,
+          "q55_triples_in_inventory": 0,
+          "traced_trigger": 12,
+          "triple_hits": 0,
+          "unresolved_records": 0,
+          "visible_directions": 7,
+          "visible_roles": 35,
+          "visible_triples": 7
+        },
+        "show": {
+          "asserted_at_trigger": 0,
+          "best_same_output_role_hits": 0,
+          "direction_hits": 0,
+          "gold_records": 28,
+          "marked_negatives_recovered": 0,
+          "matching_lemma": 0,
+          "negative_marks": 0,
+          "q55_directions_in_inventory": 0,
+          "q55_roles_in_inventory": 0,
+          "q55_triples_in_inventory": 0,
+          "traced_trigger": 15,
+          "triple_hits": 0,
+          "unresolved_records": 0,
+          "visible_directions": 0,
+          "visible_roles": 56,
+          "visible_triples": 0
+        }
+      },
+      "intake": {
+        "distinct_predicates": 237,
+        "documents_in_sample": 199,
+        "documents_with_targets": 94,
+        "gold_records": 238,
+        "other_annotation_tags": 0,
+        "revision": "550b6625bcef1f2abff2ff770a5a0d272c9c6b2a",
+        "sentences": 227,
+        "sha256": {
+          "propbank.zip": "320eee3cd06a15b5daac578d494ae109dc2414d9ea941bf9cc514796b6b1547a",
+          "treebank.zip": "9da92d76c3666cfb6cddeaed0f7e86b344cce0f0928a286d439e555f19c37399"
+        },
+        "unresolved_records": 0
+      },
+      "sentences": {
+        "assertions": 0,
+        "sentences": 227,
+        "with_assertion": 0,
+        "with_trace": 141
+      },
+      "targets": {
+        "asserted_at_trigger": 0,
+        "best_same_output_role_hits": 0,
+        "direction_hits": 0,
+        "gold_records": 238,
+        "marked_negatives_recovered": 0,
+        "matching_lemma": 0,
+        "negative_marks": 8,
+        "q55_directions_in_inventory": 0,
+        "q55_roles_in_inventory": 1,
+        "q55_triples_in_inventory": 0,
+        "traced_trigger": 151,
+        "triple_hits": 0,
+        "unresolved_records": 0,
+        "visible_directions": 68,
+        "visible_roles": 505,
+        "visible_triples": 68
+      }
+    },
+    "intake": {
+      "accepted": 0,
+      "closed_no_event": 227,
+      "documents": 227,
+      "eligible": 227,
+      "empty": 0,
+      "observed_spans": 145,
+      "overlength": 0,
+      "pending": 0,
+      "receipt_changes": 0,
+      "source_fit_text_overlap": 0,
+      "window_accepted": 0,
+      "window_spans": 145
+    },
+    "receipt": "identical",
+    "window": "identical"
+  }
+}
