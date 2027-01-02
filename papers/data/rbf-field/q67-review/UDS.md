@@ -30,3 +30,24 @@ for n in dev test; do
 done
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B tools/rbf-field/q67_uds.py "$raw"
 ```
+
+## Results following the [freeze](https://github.com/yubi-OS/yubiOS/commit/9d727a0edd60d1f96c0a26efa5e9f940a2ddc85b)
+
+[Auditor](../../../../tools/rbf-field/q67_uds.py) · [Aggregate receipts](uds.json) · [Checks](../../../../tools/rbf-field/test_q67_uds.py)
+
+We checked input structure, coverage and marginal label counts before freezing the comparison. We joined pairs and ran the reader afterward. No test labels were used to tune the reader. The table counts human agreement on whether an already identified predicate happened. It does not measure model accuracy.
+
+| EWT partition | Predicates | Singletons | Both no | No / yes | Yes / no | Both yes | Agreement | Column κ | Pooled κ | Positive anchor F1 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Development | 2,646 | 215 | 694 | 187 | 226 | 1,324 | 2,018/2,431 | .636 | .636 | .865 |
+| Test | 2,548 | 191 | 669 | 216 | 173 | 1,299 | 1,968/2,357 | .645 | .645 | .870 |
+| Development, seven lemmas only | 75 | 6 | 23 | 4 | 10 | 32 | 55/69 | .590 | .587 | .821 |
+| Test, seven lemmas only | 72 | 3 | 32 | 7 | 2 | 28 | 60/69 | .740 | .738 | .862 |
+
+The last two rows are subsets. Of the 4,788 doubly judged predicates, 802 remained disputed. Another 406 predicates lacked a second rating. Each split had 66 distinct worker pairs. Looking at the most frequent fixed pair in each split, the development pair agreed on 337/382 (Cohen’s κ .764) and the test pair on 347/414 (κ .677). Those pairs need not represent all workers. We cannot infer a verified adjudication, individual reviewer blindness or the complete target-event list from these tables.
+
+The separate argument audit covered 751 development edges and 670 test edges. Change of possession illustrates why a participant role needs its own test. Applicability agreed on 370/620 and 332/573 pairs. Among cases both workers found applicable, they assigned the same ordinal value on 76/204 and 71/186. Neither response identifies the destination on its own.
+
+The frozen source path ran on all 2,002 development and 2,077 test sentences, retaining 92 and 113 normalized repeats within splits. Twenty-nine distinct normalized texts occurred in both. No text matched the source fit. Q65e produced only deferred traces on 58 and 75 sentences. The traces covered 53/75 and 57/72 predicates in the seven-lemma subsets. **No complete frame reached feedback.** No lookup was pending. This result cannot establish that all of the human-positive predicates warranted complete transfers.
+
+To check the saved results, redirect the audit command above to a temporary JSON file and compare it byte for byte with `papers/data/rbf-field/q67-review/uds.json`. Run `python -B -m pytest -q tools/rbf-field/test_q67_uds.py` for offline synthetic checks and a published aggregate recount.

@@ -1,0 +1,2505 @@
+{
+  "dev": {
+    "all": {
+      "asserted_same_lemma": 0,
+      "disagreements": 413,
+      "distinct_pairs": 66,
+      "kappa_columns": 0.635860192493012,
+      "kappa_pooled": 0.6357597262111271,
+      "largest_fixed_pair": {
+        "disagreements": 45,
+        "kappa_columns": 0.7638801131837037,
+        "kappa_pooled": 0.7636837293704419,
+        "pairs": 382,
+        "raw": 0.8821989528795812,
+        "table": [
+          [
+            158,
+            28
+          ],
+          [
+            17,
+            179
+          ]
+        ]
+      },
+      "pairs": 2431,
+      "positive_anchor_f1": 0.865076772296635,
+      "predicates": 2646,
+      "raw": 0.8301110654051831,
+      "singleton": 215,
+      "table": [
+        [
+          694,
+          187
+        ],
+        [
+          226,
+          1324
+        ]
+      ],
+      "traced": 159
+    },
+    "argument_edges": 751,
+    "intake": {
+      "fit_overlap": 0,
+      "ineligible": 0,
+      "only_deferred": 58,
+      "pending": 0,
+      "repeat": 92,
+      "sentences": 2002,
+      "source_frames": 0,
+      "with_trace": 58
+    },
+    "properties": {
+      "awareness": {
+        "applicability": {
+          "disagreements": 147,
+          "kappa_columns": 0.43819809157482065,
+          "kappa_pooled": 0.4380578034682081,
+          "pairs": 620,
+          "raw": 0.7629032258064516,
+          "table": [
+            [
+              114,
+              78
+            ],
+            [
+              69,
+              359
+            ]
+          ]
+        },
+        "both_applicable": {
+          "disagreements": 74,
+          "kappa_columns": 0.43213201658757644,
+          "kappa_pooled": 0.4314149348286711,
+          "pairs": 359,
+          "raw": 0.7938718662952646,
+          "table": [
+            [
+              17,
+              3,
+              3,
+              1,
+              5
+            ],
+            [
+              2,
+              1,
+              0,
+              0,
+              4
+            ],
+            [
+              3,
+              2,
+              3,
+              3,
+              4
+            ],
+            [
+              1,
+              1,
+              0,
+              8,
+              10
+            ],
+            [
+              9,
+              0,
+              4,
+              19,
+              256
+            ]
+          ]
+        },
+        "singleton": 12
+      },
+      "change_of_location": {
+        "applicability": {
+          "disagreements": 130,
+          "kappa_columns": 0.2973585563595153,
+          "kappa_pooled": 0.2965736328568187,
+          "pairs": 620,
+          "raw": 0.7903225806451613,
+          "table": [
+            [
+              48,
+              57
+            ],
+            [
+              73,
+              442
+            ]
+          ]
+        },
+        "both_applicable": {
+          "disagreements": 290,
+          "kappa_columns": 0.13449786966826244,
+          "kappa_pooled": 0.13317802040257382,
+          "pairs": 442,
+          "raw": 0.3438914027149321,
+          "table": [
+            [
+              31,
+              25,
+              36,
+              12,
+              10
+            ],
+            [
+              9,
+              9,
+              18,
+              1,
+              8
+            ],
+            [
+              45,
+              17,
+              68,
+              20,
+              18
+            ],
+            [
+              6,
+              4,
+              14,
+              10,
+              11
+            ],
+            [
+              9,
+              5,
+              14,
+              8,
+              34
+            ]
+          ]
+        },
+        "singleton": 12
+      },
+      "change_of_possession": {
+        "applicability": {
+          "disagreements": 250,
+          "kappa_columns": 0.19081179848603497,
+          "kappa_pooled": 0.19050752566874524,
+          "pairs": 620,
+          "raw": 0.5967741935483871,
+          "table": [
+            [
+              166,
+              119
+            ],
+            [
+              131,
+              204
+            ]
+          ]
+        },
+        "both_applicable": {
+          "disagreements": 128,
+          "kappa_columns": 0.1493077048379215,
+          "kappa_pooled": 0.145339988544309,
+          "pairs": 204,
+          "raw": 0.37254901960784315,
+          "table": [
+            [
+              42,
+              16,
+              25,
+              1,
+              9
+            ],
+            [
+              14,
+              6,
+              8,
+              1,
+              1
+            ],
+            [
+              15,
+              9,
+              9,
+              4,
+              3
+            ],
+            [
+              2,
+              1,
+              3,
+              4,
+              2
+            ],
+            [
+              0,
+              1,
+              7,
+              6,
+              15
+            ]
+          ]
+        },
+        "singleton": 12
+      },
+      "change_of_state": {
+        "applicability": {
+          "disagreements": 170,
+          "kappa_columns": 0.034816212157286495,
+          "kappa_pooled": -0.013461538461538462,
+          "pairs": 620,
+          "raw": 0.7258064516129032,
+          "table": [
+            [
+              15,
+              34
+            ],
+            [
+              136,
+              435
+            ]
+          ]
+        },
+        "both_applicable": {
+          "disagreements": 320,
+          "kappa_columns": 0.06818577376728743,
+          "kappa_pooled": 0.06694908437675952,
+          "pairs": 435,
+          "raw": 0.26436781609195403,
+          "table": [
+            [
+              13,
+              23,
+              23,
+              18,
+              12
+            ],
+            [
+              12,
+              9,
+              28,
+              9,
+              5
+            ],
+            [
+              26,
+              20,
+              34,
+              19,
+              17
+            ],
+            [
+              9,
+              11,
+              25,
+              14,
+              16
+            ],
+            [
+              7,
+              3,
+              23,
+              14,
+              45
+            ]
+          ]
+        },
+        "singleton": 12
+      },
+      "change_of_state_continuous": {
+        "applicability": {
+          "disagreements": 217,
+          "kappa_columns": 0.19206841055943888,
+          "kappa_pooled": 0.18941797029151192,
+          "pairs": 620,
+          "raw": 0.65,
+          "table": [
+            [
+              316,
+              92
+            ],
+            [
+              125,
+              87
+            ]
+          ]
+        },
+        "both_applicable": {
+          "disagreements": 30,
+          "kappa_columns": 0.24653579676674364,
+          "kappa_pooled": 0.23939967944047794,
+          "pairs": 87,
+          "raw": 0.6551724137931034,
+          "table": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              3
+            ],
+            [
+              0,
+              0,
+              0,
+              10,
+              6
+            ],
+            [
+              1,
+              2,
+              3,
+              12,
+              47
+            ]
+          ]
+        },
+        "singleton": 12
+      },
+      "existed_after": {
+        "applicability": {
+          "disagreements": 37,
+          "kappa_columns": 0.1818830242510699,
+          "kappa_pooled": 0.18175170765636425,
+          "pairs": 620,
+          "raw": 0.9403225806451613,
+          "table": [
+            [
+              5,
+              20
+            ],
+            [
+              17,
+              578
+            ]
+          ]
+        },
+        "both_applicable": {
+          "disagreements": 144,
+          "kappa_columns": 0.17305514157973173,
+          "kappa_pooled": 0.17028116853663763,
+          "pairs": 578,
+          "raw": 0.7508650519031141,
+          "table": [
+            [
+              7,
+              4,
+              1,
+              2,
+              11
+            ],
+            [
+              1,
+              0,
+              3,
+              0,
+              5
+            ],
+            [
+              4,
+              0,
+              3,
+              2,
+              22
+            ],
+            [
+              3,
+              0,
+              3,
+              4,
+              38
+            ],
+            [
+              6,
+              2,
+              15,
+              22,
+              420
+            ]
+          ]
+        },
+        "singleton": 12
+      },
+      "existed_before": {
+        "applicability": {
+          "disagreements": 45,
+          "kappa_columns": 0.08163265306122448,
+          "kappa_pooled": 0.07980012863008955,
+          "pairs": 620,
+          "raw": 0.9274193548387096,
+          "table": [
+            [
+              3,
+              17
+            ],
+            [
+              28,
+              572
+            ]
+          ]
+        },
+        "both_applicable": {
+          "disagreements": 124,
+          "kappa_columns": 0.29246054705424657,
+          "kappa_pooled": 0.2908405571052921,
+          "pairs": 572,
+          "raw": 0.7832167832167832,
+          "table": [
+            [
+              17,
+              8,
+              4,
+              4,
+              19
+            ],
+            [
+              2,
+              0,
+              1,
+              2,
+              6
+            ],
+            [
+              2,
+              0,
+              2,
+              3,
+              11
+            ],
+            [
+              4,
+              0,
+              3,
+              1,
+              21
+            ],
+            [
+              8,
+              4,
+              8,
+              14,
+              428
+            ]
+          ]
+        },
+        "singleton": 12
+      },
+      "existed_during": {
+        "applicability": {
+          "disagreements": 23,
+          "kappa_columns": 0.18811204736961967,
+          "kappa_pooled": 0.18790398359862182,
+          "pairs": 620,
+          "raw": 0.9629032258064516,
+          "table": [
+            [
+              3,
+              13
+            ],
+            [
+              10,
+              594
+            ]
+          ]
+        },
+        "both_applicable": {
+          "disagreements": 56,
+          "kappa_columns": 0.01884788956729493,
+          "kappa_pooled": 0.016047209856092762,
+          "pairs": 594,
+          "raw": 0.9057239057239057,
+          "table": [
+            [
+              1,
+              0,
+              0,
+              0,
+              4
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              4
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              24
+            ],
+            [
+              3,
+              1,
+              6,
+              11,
+              537
+            ]
+          ]
+        },
+        "singleton": 12
+      },
+      "instigation": {
+        "applicability": {
+          "disagreements": 153,
+          "kappa_columns": 0.17624787245128348,
+          "kappa_pooled": 0.17495466425455858,
+          "pairs": 620,
+          "raw": 0.7532258064516129,
+          "table": [
+            [
+              37,
+              67
+            ],
+            [
+              86,
+              430
+            ]
+          ]
+        },
+        "both_applicable": {
+          "disagreements": 239,
+          "kappa_columns": 0.08121300981636777,
+          "kappa_pooled": 0.07963729989924997,
+          "pairs": 430,
+          "raw": 0.4441860465116279,
+          "table": [
+            [
+              6,
+              5,
+              4,
+              8,
+              12
+            ],
+            [
+              6,
+              3,
+              3,
+              6,
+              9
+            ],
+            [
+              15,
+              6,
+              1,
+              8,
+              19
+            ],
+            [
+              4,
+              3,
+              4,
+              11,
+              46
+            ],
+            [
+              12,
+              11,
+              13,
+              45,
+              170
+            ]
+          ]
+        },
+        "singleton": 12
+      },
+      "location": {
+        "applicability": {
+          "disagreements": 35,
+          "kappa_columns": 0.23225806451612904,
+          "kappa_pooled": 0.21124893475996592,
+          "pairs": 119,
+          "raw": 0.7058823529411765,
+          "table": [
+            [
+              12,
+              9
+            ],
+            [
+              26,
+              72
+            ]
+          ]
+        },
+        "both_applicable": {
+          "disagreements": 26,
+          "kappa_columns": 0.3872340425531915,
+          "kappa_pooled": 0.3852216748768473,
+          "pairs": 72,
+          "raw": 0.6388888888888888,
+          "table": [
+            [
+              12,
+              4,
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              2
+            ],
+            [
+              2,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              4
+            ],
+            [
+              5,
+              0,
+              0,
+              0,
+              33
+            ]
+          ]
+        },
+        "singleton": 0
+      },
+      "manner": {
+        "applicability": {
+          "disagreements": 39,
+          "kappa_columns": 0.06223479490806223,
+          "kappa_pooled": 0.026737967914438502,
+          "pairs": 119,
+          "raw": 0.6722689075630253,
+          "table": [
+            [
+              6,
+              10
+            ],
+            [
+              29,
+              74
+            ]
+          ]
+        },
+        "both_applicable": {
+          "disagreements": 39,
+          "kappa_columns": 0.2197891321978913,
+          "kappa_pooled": 0.21693121693121692,
+          "pairs": 74,
+          "raw": 0.47297297297297297,
+          "table": [
+            [
+              12,
+              5,
+              0,
+              2,
+              10
+            ],
+            [
+              6,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              5,
+              1,
+              0,
+              3,
+              1
+            ],
+            [
+              4,
+              0,
+              1,
+              1,
+              20
+            ]
+          ]
+        },
+        "singleton": 0
+      },
+      "partitive": {
+        "applicability": {
+          "disagreements": 200,
+          "kappa_columns": 0.19139223997391588,
+          "kappa_pooled": 0.18044705291403948,
+          "pairs": 620,
+          "raw": 0.6774193548387096,
+          "table": [
+            [
+              67,
+              68
+            ],
+            [
+              132,
+              353
+            ]
+          ]
+        },
+        "both_applicable": {
+          "disagreements": 263,
+          "kappa_columns": 0.056466283855886985,
+          "kappa_pooled": 0.05521322552905678,
+          "pairs": 353,
+          "raw": 0.254957507082153,
+          "table": [
+            [
+              30,
+              28,
+              23,
+              13,
+              13
+            ],
+            [
+              22,
+              9,
+              6,
+              14,
+              10
+            ],
+            [
+              13,
+              15,
+              27,
+              8,
+              14
+            ],
+            [
+              11,
+              5,
+              20,
+              11,
+              7
+            ],
+            [
+              12,
+              6,
+              13,
+              10,
+              13
+            ]
+          ]
+        },
+        "singleton": 12
+      },
+      "purpose": {
+        "applicability": {
+          "disagreements": 49,
+          "kappa_columns": 0.043314191960623465,
+          "kappa_pooled": -8.575593859874797e-05,
+          "pairs": 119,
+          "raw": 0.5882352941176471,
+          "table": [
+            [
+              10,
+              13
+            ],
+            [
+              36,
+              60
+            ]
+          ]
+        },
+        "both_applicable": {
+          "disagreements": 35,
+          "kappa_columns": 0.12207357859531773,
+          "kappa_pooled": 0.11968140850974639,
+          "pairs": 60,
+          "raw": 0.4166666666666667,
+          "table": [
+            [
+              14,
+              3,
+              1,
+              4,
+              5
+            ],
+            [
+              5,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              3,
+              0,
+              1,
+              1,
+              2
+            ],
+            [
+              6,
+              0,
+              0,
+              1,
+              10
+            ]
+          ]
+        },
+        "singleton": 0
+      },
+      "sentient": {
+        "applicability": {
+          "disagreements": 184,
+          "kappa_columns": 0.23205342237061768,
+          "kappa_pooled": 0.225,
+          "pairs": 620,
+          "raw": 0.7032258064516129,
+          "table": [
+            [
+              68,
+              66
+            ],
+            [
+              118,
+              368
+            ]
+          ]
+        },
+        "both_applicable": {
+          "disagreements": 95,
+          "kappa_columns": 0.4184769952426894,
+          "kappa_pooled": 0.41735275490816975,
+          "pairs": 368,
+          "raw": 0.7418478260869565,
+          "table": [
+            [
+              43,
+              2,
+              1,
+              2,
+              10
+            ],
+            [
+              4,
+              0,
+              0,
+              2,
+              7
+            ],
+            [
+              1,
+              2,
+              1,
+              0,
+              9
+            ],
+            [
+              3,
+              0,
+              0,
+              1,
+              22
+            ],
+            [
+              8,
+              6,
+              2,
+              14,
+              228
+            ]
+          ]
+        },
+        "singleton": 12
+      },
+      "time": {
+        "applicability": {
+          "disagreements": 50,
+          "kappa_columns": 0.07666045934202359,
+          "kappa_pooled": 0.03346328784925276,
+          "pairs": 119,
+          "raw": 0.5798319327731093,
+          "table": [
+            [
+              13,
+              13
+            ],
+            [
+              37,
+              56
+            ]
+          ]
+        },
+        "both_applicable": {
+          "disagreements": 15,
+          "kappa_columns": 0.5522388059701493,
+          "kappa_pooled": 0.5500803427959293,
+          "pairs": 56,
+          "raw": 0.7321428571428571,
+          "table": [
+            [
+              19,
+              2,
+              0,
+              2,
+              3
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              22
+            ]
+          ]
+        },
+        "singleton": 0
+      },
+      "volition": {
+        "applicability": {
+          "disagreements": 154,
+          "kappa_columns": 0.41218479117415285,
+          "kappa_pooled": 0.41218479117415285,
+          "pairs": 620,
+          "raw": 0.7516129032258064,
+          "table": [
+            [
+              111,
+              77
+            ],
+            [
+              77,
+              355
+            ]
+          ]
+        },
+        "both_applicable": {
+          "disagreements": 127,
+          "kappa_columns": 0.3379977681193469,
+          "kappa_pooled": 0.337813027832856,
+          "pairs": 355,
+          "raw": 0.6422535211267606,
+          "table": [
+            [
+              30,
+              7,
+              3,
+              0,
+              5
+            ],
+            [
+              4,
+              2,
+              0,
+              1,
+              4
+            ],
+            [
+              3,
+              3,
+              7,
+              1,
+              15
+            ],
+            [
+              3,
+              2,
+              9,
+              3,
+              18
+            ],
+            [
+              6,
+              2,
+              11,
+              30,
+              186
+            ]
+          ]
+        },
+        "singleton": 12
+      },
+      "was_for_benefit": {
+        "applicability": {
+          "disagreements": 144,
+          "kappa_columns": 0.30881783695904624,
+          "kappa_pooled": 0.30700447093889716,
+          "pairs": 620,
+          "raw": 0.7677419354838709,
+          "table": [
+            [
+              60,
+              59
+            ],
+            [
+              85,
+              416
+            ]
+          ]
+        },
+        "both_applicable": {
+          "disagreements": 265,
+          "kappa_columns": 0.1625963766189373,
+          "kappa_pooled": 0.16207762791351704,
+          "pairs": 416,
+          "raw": 0.3629807692307692,
+          "table": [
+            [
+              25,
+              7,
+              13,
+              12,
+              10
+            ],
+            [
+              8,
+              3,
+              8,
+              12,
+              5
+            ],
+            [
+              11,
+              6,
+              18,
+              13,
+              27
+            ],
+            [
+              8,
+              4,
+              23,
+              29,
+              25
+            ],
+            [
+              5,
+              13,
+              23,
+              32,
+              76
+            ]
+          ]
+        },
+        "singleton": 12
+      },
+      "was_used": {
+        "applicability": {
+          "disagreements": 183,
+          "kappa_columns": 0.003967975279162862,
+          "kappa_pooled": -0.014852481451169281,
+          "pairs": 620,
+          "raw": 0.7048387096774194,
+          "table": [
+            [
+              18,
+              59
+            ],
+            [
+              124,
+              419
+            ]
+          ]
+        },
+        "both_applicable": {
+          "disagreements": 171,
+          "kappa_columns": 0.006517006614068415,
+          "kappa_pooled": 0.0012197416935590668,
+          "pairs": 419,
+          "raw": 0.5918854415274463,
+          "table": [
+            [
+              3,
+              1,
+              0,
+              4,
+              16
+            ],
+            [
+              1,
+              1,
+              1,
+              0,
+              6
+            ],
+            [
+              0,
+              1,
+              1,
+              1,
+              8
+            ],
+            [
+              3,
+              1,
+              0,
+              7,
+              37
+            ],
+            [
+              10,
+              7,
+              8,
+              66,
+              236
+            ]
+          ]
+        },
+        "singleton": 12
+      }
+    },
+    "six_plus_receive": {
+      "asserted_same_lemma": 0,
+      "disagreements": 14,
+      "distinct_pairs": 32,
+      "kappa_columns": 0.5903307888040712,
+      "kappa_pooled": 0.5871794871794872,
+      "largest_fixed_pair": {
+        "disagreements": 1,
+        "kappa_columns": 0.75,
+        "kappa_pooled": 0.746031746031746,
+        "pairs": 8,
+        "raw": 0.875,
+        "table": [
+          [
+            4,
+            1
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      "pairs": 69,
+      "positive_anchor_f1": 0.8205128205128205,
+      "predicates": 75,
+      "raw": 0.7971014492753623,
+      "singleton": 6,
+      "table": [
+        [
+          23,
+          4
+        ],
+        [
+          10,
+          32
+        ]
+      ],
+      "traced": 53
+    },
+    "six_plus_receive_edges": 23
+  },
+  "sha256": {
+    "en-ud-dev.conllu": "679dcc500e4a8a5cf13853928d5185580d087d4266a96069a1ee89c6116cfa27",
+    "en-ud-test.conllu": "369f2b77ce7f625251aeedd7e362e1aa503f14b956fa5ece9cb1b51036394919",
+    "factuality.zip": "982902da528d398b5bbaf1b37aa9794bfe805e5a587ce5a3250c33e4eba9cbfb",
+    "protoroles.zip": "023e3e73961a4015041aa653a78b8ae324f7e934d99b8247dcae9518ad1bd633"
+  },
+  "shared_normalized_sentences": 29,
+  "test": {
+    "all": {
+      "asserted_same_lemma": 0,
+      "disagreements": 389,
+      "distinct_pairs": 66,
+      "kappa_columns": 0.6446502769747605,
+      "kappa_pooled": 0.6445229075075181,
+      "largest_fixed_pair": {
+        "disagreements": 67,
+        "kappa_columns": 0.6770821206547301,
+        "kappa_pooled": 0.675903044324097,
+        "pairs": 414,
+        "raw": 0.8381642512077294,
+        "table": [
+          [
+            166,
+            46
+          ],
+          [
+            21,
+            181
+          ]
+        ]
+      },
+      "pairs": 2357,
+      "positive_anchor_f1": 0.8697689989956479,
+      "predicates": 2548,
+      "raw": 0.8349596945269411,
+      "singleton": 191,
+      "table": [
+        [
+          669,
+          216
+        ],
+        [
+          173,
+          1299
+        ]
+      ],
+      "traced": 147
+    },
+    "argument_edges": 670,
+    "intake": {
+      "fit_overlap": 0,
+      "ineligible": 0,
+      "only_deferred": 75,
+      "pending": 0,
+      "repeat": 113,
+      "sentences": 2077,
+      "source_frames": 0,
+      "with_trace": 75
+    },
+    "properties": {
+      "awareness": {
+        "applicability": {
+          "disagreements": 116,
+          "kappa_columns": 0.5187626481642094,
+          "kappa_pooled": 0.5185120907092444,
+          "pairs": 574,
+          "raw": 0.7979094076655052,
+          "table": [
+            [
+              114,
+              52
+            ],
+            [
+              64,
+              344
+            ]
+          ]
+        },
+        "both_applicable": {
+          "disagreements": 81,
+          "kappa_columns": 0.3212510961707103,
+          "kappa_pooled": 0.3203239340423456,
+          "pairs": 344,
+          "raw": 0.7645348837209303,
+          "table": [
+            [
+              14,
+              2,
+              1,
+              2,
+              11
+            ],
+            [
+              4,
+              0,
+              0,
+              0,
+              6
+            ],
+            [
+              3,
+              0,
+              3,
+              0,
+              6
+            ],
+            [
+              2,
+              0,
+              2,
+              3,
+              16
+            ],
+            [
+              2,
+              3,
+              4,
+              17,
+              243
+            ]
+          ]
+        },
+        "singleton": 8
+      },
+      "change_of_location": {
+        "applicability": {
+          "disagreements": 112,
+          "kappa_columns": 0.37455734132388996,
+          "kappa_pooled": 0.3745451715214134,
+          "pairs": 574,
+          "raw": 0.8048780487804879,
+          "table": [
+            [
+              55,
+              55
+            ],
+            [
+              57,
+              407
+            ]
+          ]
+        },
+        "both_applicable": {
+          "disagreements": 275,
+          "kappa_columns": 0.10833074416640776,
+          "kappa_pooled": 0.10692200279273888,
+          "pairs": 407,
+          "raw": 0.32432432432432434,
+          "table": [
+            [
+              24,
+              23,
+              38,
+              10,
+              4
+            ],
+            [
+              20,
+              6,
+              19,
+              3,
+              5
+            ],
+            [
+              34,
+              35,
+              61,
+              19,
+              7
+            ],
+            [
+              3,
+              6,
+              22,
+              9,
+              5
+            ],
+            [
+              3,
+              4,
+              6,
+              9,
+              32
+            ]
+          ]
+        },
+        "singleton": 8
+      },
+      "change_of_possession": {
+        "applicability": {
+          "disagreements": 241,
+          "kappa_columns": 0.1571729378375904,
+          "kappa_pooled": 0.1546939512562399,
+          "pairs": 573,
+          "raw": 0.5794066317626527,
+          "table": [
+            [
+              146,
+              105
+            ],
+            [
+              136,
+              186
+            ]
+          ]
+        },
+        "both_applicable": {
+          "disagreements": 115,
+          "kappa_columns": 0.1597595946105197,
+          "kappa_pooled": 0.15667875729380223,
+          "pairs": 186,
+          "raw": 0.3817204301075269,
+          "table": [
+            [
+              31,
+              27,
+              9,
+              6,
+              2
+            ],
+            [
+              23,
+              10,
+              2,
+              0,
+              2
+            ],
+            [
+              12,
+              12,
+              17,
+              4,
+              0
+            ],
+            [
+              3,
+              2,
+              4,
+              4,
+              2
+            ],
+            [
+              1,
+              1,
+              2,
+              1,
+              9
+            ]
+          ]
+        },
+        "singleton": 9
+      },
+      "change_of_state": {
+        "applicability": {
+          "disagreements": 165,
+          "kappa_columns": 0.02237866182208551,
+          "kappa_pooled": -0.01929130680442328,
+          "pairs": 574,
+          "raw": 0.7125435540069687,
+          "table": [
+            [
+              15,
+              38
+            ],
+            [
+              127,
+              394
+            ]
+          ]
+        },
+        "both_applicable": {
+          "disagreements": 287,
+          "kappa_columns": 0.08484068597696684,
+          "kappa_pooled": 0.08078250301791237,
+          "pairs": 394,
+          "raw": 0.2715736040609137,
+          "table": [
+            [
+              18,
+              23,
+              24,
+              18,
+              10
+            ],
+            [
+              11,
+              7,
+              14,
+              11,
+              5
+            ],
+            [
+              11,
+              23,
+              35,
+              24,
+              18
+            ],
+            [
+              11,
+              10,
+              17,
+              22,
+              15
+            ],
+            [
+              7,
+              10,
+              11,
+              14,
+              25
+            ]
+          ]
+        },
+        "singleton": 8
+      },
+      "change_of_state_continuous": {
+        "applicability": {
+          "disagreements": 194,
+          "kappa_columns": 0.18931275480489226,
+          "kappa_pooled": 0.18931275480489226,
+          "pairs": 574,
+          "raw": 0.662020905923345,
+          "table": [
+            [
+              307,
+              97
+            ],
+            [
+              97,
+              73
+            ]
+          ]
+        },
+        "both_applicable": {
+          "disagreements": 30,
+          "kappa_columns": 0.21617752326413744,
+          "kappa_pooled": 0.21463152232383,
+          "pairs": 73,
+          "raw": 0.589041095890411,
+          "table": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              15,
+              14
+            ],
+            [
+              1,
+              2,
+              2,
+              9,
+              28
+            ]
+          ]
+        },
+        "singleton": 8
+      },
+      "existed_after": {
+        "applicability": {
+          "disagreements": 29,
+          "kappa_columns": 0.14801924454908383,
+          "kappa_pooled": 0.1453728661275831,
+          "pairs": 574,
+          "raw": 0.9494773519163763,
+          "table": [
+            [
+              3,
+              20
+            ],
+            [
+              9,
+              542
+            ]
+          ]
+        },
+        "both_applicable": {
+          "disagreements": 129,
+          "kappa_columns": 0.14627951842535838,
+          "kappa_pooled": 0.13274621681964774,
+          "pairs": 542,
+          "raw": 0.7619926199261993,
+          "table": [
+            [
+              2,
+              2,
+              1,
+              3,
+              5
+            ],
+            [
+              1,
+              0,
+              1,
+              1,
+              6
+            ],
+            [
+              1,
+              2,
+              3,
+              3,
+              23
+            ],
+            [
+              2,
+              0,
+              2,
+              4,
+              51
+            ],
+            [
+              3,
+              1,
+              7,
+              14,
+              404
+            ]
+          ]
+        },
+        "singleton": 8
+      },
+      "existed_before": {
+        "applicability": {
+          "disagreements": 37,
+          "kappa_columns": 0.18038427339853869,
+          "kappa_pooled": 0.17909898747410605,
+          "pairs": 573,
+          "raw": 0.9354275741710296,
+          "table": [
+            [
+              5,
+              23
+            ],
+            [
+              14,
+              531
+            ]
+          ]
+        },
+        "both_applicable": {
+          "disagreements": 116,
+          "kappa_columns": 0.27366633649356165,
+          "kappa_pooled": 0.26609833252908693,
+          "pairs": 531,
+          "raw": 0.7815442561205274,
+          "table": [
+            [
+              9,
+              3,
+              2,
+              2,
+              19
+            ],
+            [
+              2,
+              2,
+              2,
+              0,
+              5
+            ],
+            [
+              4,
+              0,
+              3,
+              4,
+              14
+            ],
+            [
+              3,
+              2,
+              5,
+              2,
+              31
+            ],
+            [
+              3,
+              2,
+              2,
+              11,
+              399
+            ]
+          ]
+        },
+        "singleton": 9
+      },
+      "existed_during": {
+        "applicability": {
+          "disagreements": 17,
+          "kappa_columns": 0.17958634605683538,
+          "kappa_pooled": 0.1753918958887903,
+          "pairs": 574,
+          "raw": 0.9703832752613241,
+          "table": [
+            [
+              2,
+              14
+            ],
+            [
+              3,
+              555
+            ]
+          ]
+        },
+        "both_applicable": {
+          "disagreements": 42,
+          "kappa_columns": 0.062273714699493124,
+          "kappa_pooled": 0.05734390164995147,
+          "pairs": 555,
+          "raw": 0.9243243243243243,
+          "table": [
+            [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              23
+            ],
+            [
+              3,
+              1,
+              2,
+              7,
+              511
+            ]
+          ]
+        },
+        "singleton": 8
+      },
+      "instigation": {
+        "applicability": {
+          "disagreements": 126,
+          "kappa_columns": 0.26357804704205273,
+          "kappa_pooled": 0.2601882160392799,
+          "pairs": 574,
+          "raw": 0.7804878048780488,
+          "table": [
+            [
+              41,
+              48
+            ],
+            [
+              78,
+              407
+            ]
+          ]
+        },
+        "both_applicable": {
+          "disagreements": 215,
+          "kappa_columns": 0.09645209920905355,
+          "kappa_pooled": 0.09012924625414617,
+          "pairs": 407,
+          "raw": 0.47174447174447176,
+          "table": [
+            [
+              5,
+              4,
+              5,
+              8,
+              18
+            ],
+            [
+              5,
+              1,
+              0,
+              3,
+              12
+            ],
+            [
+              4,
+              4,
+              4,
+              4,
+              23
+            ],
+            [
+              4,
+              5,
+              6,
+              17,
+              51
+            ],
+            [
+              3,
+              2,
+              8,
+              46,
+              165
+            ]
+          ]
+        },
+        "singleton": 8
+      },
+      "location": {
+        "applicability": {
+          "disagreements": 28,
+          "kappa_columns": 0.20618556701030927,
+          "kappa_pooled": 0.15151515151515152,
+          "pairs": 88,
+          "raw": 0.6818181818181818,
+          "table": [
+            [
+              8,
+              4
+            ],
+            [
+              24,
+              52
+            ]
+          ]
+        },
+        "both_applicable": {
+          "disagreements": 22,
+          "kappa_columns": 0.3375796178343949,
+          "kappa_pooled": 0.3309941520467836,
+          "pairs": 52,
+          "raw": 0.5769230769230769,
+          "table": [
+            [
+              10,
+              1,
+              0,
+              1,
+              2
+            ],
+            [
+              3,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0,
+              0,
+              3
+            ],
+            [
+              3,
+              0,
+              1,
+              2,
+              20
+            ]
+          ]
+        },
+        "singleton": 0
+      },
+      "manner": {
+        "applicability": {
+          "disagreements": 25,
+          "kappa_columns": 0.11003236245954692,
+          "kappa_pooled": 0.0675990675990676,
+          "pairs": 88,
+          "raw": 0.7159090909090909,
+          "table": [
+            [
+              4,
+              5
+            ],
+            [
+              20,
+              59
+            ]
+          ]
+        },
+        "both_applicable": {
+          "disagreements": 35,
+          "kappa_columns": 0.1602277348515657,
+          "kappa_pooled": 0.13453478625314333,
+          "pairs": 59,
+          "raw": 0.4067796610169492,
+          "table": [
+            [
+              8,
+              1,
+              0,
+              2,
+              11
+            ],
+            [
+              5,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              2,
+              0,
+              0,
+              2,
+              7
+            ],
+            [
+              2,
+              0,
+              1,
+              1,
+              13
+            ]
+          ]
+        },
+        "singleton": 0
+      },
+      "partitive": {
+        "applicability": {
+          "disagreements": 203,
+          "kappa_columns": 0.09444021325209444,
+          "kappa_pooled": 0.0859119738612339,
+          "pairs": 574,
+          "raw": 0.6463414634146342,
+          "table": [
+            [
+              49,
+              77
+            ],
+            [
+              126,
+              322
+            ]
+          ]
+        },
+        "both_applicable": {
+          "disagreements": 241,
+          "kappa_columns": 0.06198476973286595,
+          "kappa_pooled": 0.06032645548774581,
+          "pairs": 322,
+          "raw": 0.2515527950310559,
+          "table": [
+            [
+              21,
+              16,
+              14,
+              16,
+              19
+            ],
+            [
+              16,
+              10,
+              11,
+              11,
+              7
+            ],
+            [
+              17,
+              14,
+              17,
+              12,
+              6
+            ],
+            [
+              9,
+              4,
+              9,
+              14,
+              13
+            ],
+            [
+              11,
+              11,
+              9,
+              16,
+              19
+            ]
+          ]
+        },
+        "singleton": 8
+      },
+      "purpose": {
+        "applicability": {
+          "disagreements": 36,
+          "kappa_columns": 0.07853403141361257,
+          "kappa_pooled": -0.005714285714285714,
+          "pairs": 88,
+          "raw": 0.5909090909090909,
+          "table": [
+            [
+              7,
+              6
+            ],
+            [
+              30,
+              45
+            ]
+          ]
+        },
+        "both_applicable": {
+          "disagreements": 34,
+          "kappa_columns": -0.0912981455064194,
+          "kappa_pooled": -0.10111550917596257,
+          "pairs": 45,
+          "raw": 0.24444444444444444,
+          "table": [
+            [
+              6,
+              1,
+              1,
+              3,
+              9
+            ],
+            [
+              6,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              1,
+              0,
+              2
+            ],
+            [
+              5,
+              0,
+              1,
+              1,
+              4
+            ]
+          ]
+        },
+        "singleton": 0
+      },
+      "sentient": {
+        "applicability": {
+          "disagreements": 151,
+          "kappa_columns": 0.3117505995203837,
+          "kappa_pooled": 0.29849012775842043,
+          "pairs": 574,
+          "raw": 0.7369337979094077,
+          "table": [
+            [
+              68,
+              41
+            ],
+            [
+              110,
+              355
+            ]
+          ]
+        },
+        "both_applicable": {
+          "disagreements": 86,
+          "kappa_columns": 0.42462448879591413,
+          "kappa_pooled": 0.42409265826605297,
+          "pairs": 355,
+          "raw": 0.7577464788732394,
+          "table": [
+            [
+              32,
+              5,
+              0,
+              6,
+              7
+            ],
+            [
+              7,
+              1,
+              1,
+              0,
+              7
+            ],
+            [
+              1,
+              1,
+              2,
+              1,
+              10
+            ],
+            [
+              2,
+              0,
+              1,
+              0,
+              12
+            ],
+            [
+              8,
+              2,
+              6,
+              9,
+              234
+            ]
+          ]
+        },
+        "singleton": 8
+      },
+      "time": {
+        "applicability": {
+          "disagreements": 40,
+          "kappa_columns": 0.05427189682966147,
+          "kappa_pooled": -0.011494252873563218,
+          "pairs": 88,
+          "raw": 0.5454545454545454,
+          "table": [
+            [
+              10,
+              9
+            ],
+            [
+              31,
+              38
+            ]
+          ]
+        },
+        "both_applicable": {
+          "disagreements": 13,
+          "kappa_columns": 0.39386503067484663,
+          "kappa_pooled": 0.392,
+          "pairs": 38,
+          "raw": 0.6578947368421053,
+          "table": [
+            [
+              17,
+              4,
+              1,
+              0,
+              1
+            ],
+            [
+              5,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              8
+            ]
+          ]
+        },
+        "singleton": 0
+      },
+      "volition": {
+        "applicability": {
+          "disagreements": 113,
+          "kappa_columns": 0.5276098640991653,
+          "kappa_pooled": 0.526988051091883,
+          "pairs": 574,
+          "raw": 0.8031358885017421,
+          "table": [
+            [
+              113,
+              47
+            ],
+            [
+              66,
+              348
+            ]
+          ]
+        },
+        "both_applicable": {
+          "disagreements": 137,
+          "kappa_columns": 0.27622170606184815,
+          "kappa_pooled": 0.27597439577211325,
+          "pairs": 348,
+          "raw": 0.6063218390804598,
+          "table": [
+            [
+              27,
+              4,
+              1,
+              4,
+              5
+            ],
+            [
+              8,
+              1,
+              2,
+              2,
+              6
+            ],
+            [
+              3,
+              2,
+              1,
+              2,
+              6
+            ],
+            [
+              5,
+              5,
+              3,
+              5,
+              31
+            ],
+            [
+              5,
+              5,
+              8,
+              30,
+              177
+            ]
+          ]
+        },
+        "singleton": 8
+      },
+      "was_for_benefit": {
+        "applicability": {
+          "disagreements": 139,
+          "kappa_columns": 0.2788814374288245,
+          "kappa_pooled": 0.27439237887365575,
+          "pairs": 574,
+          "raw": 0.7578397212543554,
+          "table": [
+            [
+              52,
+              51
+            ],
+            [
+              88,
+              383
+            ]
+          ]
+        },
+        "both_applicable": {
+          "disagreements": 258,
+          "kappa_columns": 0.12737002923072846,
+          "kappa_pooled": 0.12481954174674732,
+          "pairs": 383,
+          "raw": 0.3263707571801567,
+          "table": [
+            [
+              17,
+              12,
+              11,
+              7,
+              13
+            ],
+            [
+              7,
+              6,
+              4,
+              7,
+              8
+            ],
+            [
+              8,
+              8,
+              20,
+              24,
+              21
+            ],
+            [
+              13,
+              11,
+              15,
+              30,
+              37
+            ],
+            [
+              5,
+              4,
+              12,
+              31,
+              52
+            ]
+          ]
+        },
+        "singleton": 8
+      },
+      "was_used": {
+        "applicability": {
+          "disagreements": 143,
+          "kappa_columns": -0.0017574263467499817,
+          "kappa_pooled": -0.012139708375720584,
+          "pairs": 574,
+          "raw": 0.7508710801393729,
+          "table": [
+            [
+              11,
+              51
+            ],
+            [
+              92,
+              420
+            ]
+          ]
+        },
+        "both_applicable": {
+          "disagreements": 171,
+          "kappa_columns": 0.04471815062115932,
+          "kappa_pooled": 0.04325469247472258,
+          "pairs": 420,
+          "raw": 0.5928571428571429,
+          "table": [
+            [
+              1,
+              2,
+              0,
+              4,
+              15
+            ],
+            [
+              0,
+              0,
+              1,
+              5,
+              8
+            ],
+            [
+              0,
+              0,
+              2,
+              2,
+              5
+            ],
+            [
+              3,
+              1,
+              0,
+              14,
+              49
+            ],
+            [
+              6,
+              6,
+              5,
+              59,
+              232
+            ]
+          ]
+        },
+        "singleton": 8
+      }
+    },
+    "six_plus_receive": {
+      "asserted_same_lemma": 0,
+      "disagreements": 9,
+      "distinct_pairs": 29,
+      "kappa_columns": 0.7396226415094339,
+      "kappa_pooled": 0.7382507903055848,
+      "largest_fixed_pair": {
+        "disagreements": 0,
+        "kappa_columns": 1.0,
+        "kappa_pooled": 1.0,
+        "pairs": 9,
+        "raw": 1.0,
+        "table": [
+          [
+            6,
+            0
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      "pairs": 69,
+      "positive_anchor_f1": 0.8615384615384616,
+      "predicates": 72,
+      "raw": 0.8695652173913043,
+      "singleton": 3,
+      "table": [
+        [
+          32,
+          7
+        ],
+        [
+          2,
+          28
+        ]
+      ],
+      "traced": 57
+    },
+    "six_plus_receive_edges": 18
+  }
+}
