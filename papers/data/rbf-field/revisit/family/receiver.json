@@ -1,0 +1,465 @@
+{
+  "status": "post-score diagnostic on six reused captions",
+  "sent": [
+    "Action",
+    "CreativeWork",
+    "Event",
+    "Intangible",
+    "Organization",
+    "Place"
+  ],
+  "returned": {
+    "native": [
+      "Action",
+      "CreativeWork",
+      "Event",
+      "CreativeWork",
+      "Organization",
+      "Place"
+    ],
+    "powered": [
+      "Action",
+      "CreativeWork",
+      "Event",
+      "CreativeWork",
+      "Organization",
+      "Place"
+    ],
+    "nearest": [
+      "CreativeWork",
+      "CreativeWork",
+      "Event",
+      "Intangible",
+      "Organization",
+      "Place"
+    ],
+    "plurality": [
+      "Event",
+      "CreativeWork",
+      "Event",
+      "Intangible",
+      "Organization",
+      "Place"
+    ],
+    "A_four": [
+      "Action",
+      "CreativeWork",
+      "Event",
+      "Intangible",
+      "Organization",
+      "Place"
+    ],
+    "B_four": [
+      "Action",
+      "CreativeWork",
+      "Event",
+      "Intangible",
+      "Organization",
+      "Place"
+    ]
+  },
+  "logits": {
+    "A": [
+      [
+        0.86756619,
+        0.75372398,
+        0.84624593,
+        -0.35808675,
+        -0.49779606,
+        -0.89285627
+      ],
+      [
+        -0.53657721,
+        2.16968202,
+        -0.53788938,
+        -0.5763116,
+        -0.61690668,
+        -0.44311999
+      ],
+      [
+        -0.75440015,
+        -0.49776985,
+        3.90242589,
+        -0.63497201,
+        -0.61843341,
+        -0.69294761
+      ],
+      [
+        -0.87481274,
+        -0.13033793,
+        -1.50317785,
+        0.62767653,
+        -0.99362733,
+        -1.42421546
+      ],
+      [
+        -1.11786239,
+        -0.30316377,
+        -0.95303509,
+        0.45181596,
+        3.28289788,
+        -0.85814267
+      ],
+      [
+        -1.12598346,
+        -0.39797346,
+        -0.84117421,
+        -0.40453375,
+        1.28069525,
+        2.86437804
+      ]
+    ],
+    "B": [
+      [
+        2.36492654,
+        1.66128185,
+        1.2812855,
+        0.40253318,
+        0.39360306,
+        -0.56337076
+      ],
+      [
+        -0.04438653,
+        3.01124175,
+        -0.56295607,
+        -0.17584425,
+        0.25688603,
+        -0.25448881
+      ],
+      [
+        -0.1780383,
+        0.51597162,
+        5.91528105,
+        0.0835868,
+        0.222959,
+        -0.02116752
+      ],
+      [
+        -1.35845084,
+        0.21332409,
+        -2.49640759,
+        0.62408092,
+        -1.38401703,
+        -1.5805399
+      ],
+      [
+        -1.15618761,
+        0.6658174,
+        -0.89158927,
+        1.60157829,
+        5.24379923,
+        -0.39317618
+      ],
+      [
+        -1.12932054,
+        0.70054043,
+        -0.69044747,
+        0.30426891,
+        2.98272094,
+        5.26161177
+      ]
+    ]
+  },
+  "held": {
+    "field": {
+      "A": {
+        "native": {
+          "n": 173,
+          "reachable": 162,
+          "selected": 145,
+          "faithful": 87,
+          "delivered": 69,
+          "preserved": 64,
+          "corrupted": 81,
+          "accidental": 5,
+          "accidental_outside_menu": 1,
+          "faithful_error": 23
+        },
+        "powered": {
+          "n": 173,
+          "reachable": 162,
+          "selected": 145,
+          "faithful": 87,
+          "delivered": 69,
+          "preserved": 64,
+          "corrupted": 81,
+          "accidental": 5,
+          "accidental_outside_menu": 1,
+          "faithful_error": 23
+        },
+        "nearest": {
+          "n": 173,
+          "reachable": 162,
+          "selected": 145,
+          "faithful": 172,
+          "delivered": 145,
+          "preserved": 145,
+          "corrupted": 0,
+          "accidental": 0,
+          "accidental_outside_menu": 0,
+          "faithful_error": 27
+        },
+        "plurality": {
+          "n": 173,
+          "reachable": 162,
+          "selected": 145,
+          "faithful": 172,
+          "delivered": 145,
+          "preserved": 145,
+          "corrupted": 0,
+          "accidental": 0,
+          "accidental_outside_menu": 0,
+          "faithful_error": 27
+        },
+        "A_four": {
+          "n": 173,
+          "reachable": 162,
+          "selected": 145,
+          "faithful": 173,
+          "delivered": 145,
+          "preserved": 145,
+          "corrupted": 0,
+          "accidental": 0,
+          "accidental_outside_menu": 0,
+          "faithful_error": 28
+        },
+        "B_four": {
+          "n": 173,
+          "reachable": 162,
+          "selected": 145,
+          "faithful": 173,
+          "delivered": 145,
+          "preserved": 145,
+          "corrupted": 0,
+          "accidental": 0,
+          "accidental_outside_menu": 0,
+          "faithful_error": 28
+        }
+      },
+      "B": {
+        "native": {
+          "n": 81,
+          "reachable": 80,
+          "selected": 75,
+          "faithful": 80,
+          "delivered": 75,
+          "preserved": 75,
+          "corrupted": 0,
+          "accidental": 0,
+          "accidental_outside_menu": 0,
+          "faithful_error": 5
+        },
+        "powered": {
+          "n": 81,
+          "reachable": 80,
+          "selected": 75,
+          "faithful": 80,
+          "delivered": 75,
+          "preserved": 75,
+          "corrupted": 0,
+          "accidental": 0,
+          "accidental_outside_menu": 0,
+          "faithful_error": 5
+        },
+        "nearest": {
+          "n": 81,
+          "reachable": 80,
+          "selected": 75,
+          "faithful": 28,
+          "delivered": 22,
+          "preserved": 22,
+          "corrupted": 53,
+          "accidental": 0,
+          "accidental_outside_menu": 0,
+          "faithful_error": 6
+        },
+        "plurality": {
+          "n": 81,
+          "reachable": 80,
+          "selected": 75,
+          "faithful": 28,
+          "delivered": 22,
+          "preserved": 22,
+          "corrupted": 53,
+          "accidental": 0,
+          "accidental_outside_menu": 0,
+          "faithful_error": 6
+        },
+        "A_four": {
+          "n": 81,
+          "reachable": 80,
+          "selected": 75,
+          "faithful": 81,
+          "delivered": 75,
+          "preserved": 75,
+          "corrupted": 0,
+          "accidental": 0,
+          "accidental_outside_menu": 0,
+          "faithful_error": 6
+        },
+        "B_four": {
+          "n": 81,
+          "reachable": 80,
+          "selected": 75,
+          "faithful": 81,
+          "delivered": 75,
+          "preserved": 75,
+          "corrupted": 0,
+          "accidental": 0,
+          "accidental_outside_menu": 0,
+          "faithful_error": 6
+        }
+      }
+    },
+    "properties": {
+      "A": {
+        "native": {
+          "n": 143,
+          "reachable": 116,
+          "selected": 92,
+          "faithful": 58,
+          "delivered": 88,
+          "preserved": 51,
+          "corrupted": 41,
+          "accidental": 37,
+          "accidental_outside_menu": 16,
+          "faithful_error": 7
+        },
+        "powered": {
+          "n": 143,
+          "reachable": 116,
+          "selected": 92,
+          "faithful": 58,
+          "delivered": 88,
+          "preserved": 51,
+          "corrupted": 41,
+          "accidental": 37,
+          "accidental_outside_menu": 16,
+          "faithful_error": 7
+        },
+        "nearest": {
+          "n": 143,
+          "reachable": 116,
+          "selected": 92,
+          "faithful": 142,
+          "delivered": 92,
+          "preserved": 92,
+          "corrupted": 0,
+          "accidental": 0,
+          "accidental_outside_menu": 0,
+          "faithful_error": 50
+        },
+        "plurality": {
+          "n": 143,
+          "reachable": 116,
+          "selected": 92,
+          "faithful": 142,
+          "delivered": 92,
+          "preserved": 92,
+          "corrupted": 0,
+          "accidental": 0,
+          "accidental_outside_menu": 0,
+          "faithful_error": 50
+        },
+        "A_four": {
+          "n": 143,
+          "reachable": 116,
+          "selected": 92,
+          "faithful": 143,
+          "delivered": 92,
+          "preserved": 92,
+          "corrupted": 0,
+          "accidental": 0,
+          "accidental_outside_menu": 0,
+          "faithful_error": 51
+        },
+        "B_four": {
+          "n": 143,
+          "reachable": 116,
+          "selected": 92,
+          "faithful": 143,
+          "delivered": 92,
+          "preserved": 92,
+          "corrupted": 0,
+          "accidental": 0,
+          "accidental_outside_menu": 0,
+          "faithful_error": 51
+        }
+      },
+      "B": {
+        "native": {
+          "n": 77,
+          "reachable": 54,
+          "selected": 38,
+          "faithful": 46,
+          "delivered": 38,
+          "preserved": 38,
+          "corrupted": 0,
+          "accidental": 0,
+          "accidental_outside_menu": 0,
+          "faithful_error": 8
+        },
+        "powered": {
+          "n": 77,
+          "reachable": 54,
+          "selected": 38,
+          "faithful": 46,
+          "delivered": 38,
+          "preserved": 38,
+          "corrupted": 0,
+          "accidental": 0,
+          "accidental_outside_menu": 0,
+          "faithful_error": 8
+        },
+        "nearest": {
+          "n": 77,
+          "reachable": 54,
+          "selected": 38,
+          "faithful": 41,
+          "delivered": 3,
+          "preserved": 3,
+          "corrupted": 35,
+          "accidental": 0,
+          "accidental_outside_menu": 0,
+          "faithful_error": 38
+        },
+        "plurality": {
+          "n": 77,
+          "reachable": 54,
+          "selected": 38,
+          "faithful": 41,
+          "delivered": 3,
+          "preserved": 3,
+          "corrupted": 35,
+          "accidental": 0,
+          "accidental_outside_menu": 0,
+          "faithful_error": 38
+        },
+        "A_four": {
+          "n": 77,
+          "reachable": 54,
+          "selected": 38,
+          "faithful": 77,
+          "delivered": 38,
+          "preserved": 38,
+          "corrupted": 0,
+          "accidental": 0,
+          "accidental_outside_menu": 0,
+          "faithful_error": 39
+        },
+        "B_four": {
+          "n": 77,
+          "reachable": 54,
+          "selected": 38,
+          "faithful": 77,
+          "delivered": 38,
+          "preserved": 38,
+          "corrupted": 0,
+          "accidental": 0,
+          "accidental_outside_menu": 0,
+          "faithful_error": 39
+        }
+      }
+    }
+  }
+}

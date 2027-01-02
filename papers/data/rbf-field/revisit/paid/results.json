@@ -1,0 +1,3826 @@
+{
+  "original": {
+    "n": 430,
+    "nFamilies": 211,
+    "schedules": {
+      "q29_greedy": {
+        "n": 430,
+        "charged": 603,
+        "fields": 603,
+        "asked": 218,
+        "initial": 279,
+        "attainable": 327,
+        "visited": 326,
+        "selections": {
+          "title": {
+            "ceiling": "pairedPrefix",
+            "reachable": 326,
+            "correct": 279,
+            "missed": 47,
+            "repairs": 0,
+            "harms": 0,
+            "netPer100": 0,
+            "comparison": "title",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 0,
+              "net": 0
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 47
+          },
+          "all": {
+            "ceiling": "pairedPrefix",
+            "reachable": 326,
+            "correct": 307,
+            "missed": 19,
+            "repairs": 42,
+            "harms": 14,
+            "netPer100": 4.64345,
+            "comparison": "title",
+            "paired": {
+              "plus": 42,
+              "minus": 14,
+              "lateral": 30,
+              "net": 28
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 19
+          },
+          "first": {
+            "ceiling": "pairedPrefix",
+            "reachable": 326,
+            "correct": 300,
+            "missed": 26,
+            "repairs": 36,
+            "harms": 15,
+            "netPer100": 3.48259,
+            "comparison": "all",
+            "paired": {
+              "plus": 6,
+              "minus": 13,
+              "lateral": 10,
+              "net": -7
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 26
+          },
+          "plurality": {
+            "ceiling": "pairedPrefix",
+            "reachable": 326,
+            "correct": 306,
+            "missed": 20,
+            "repairs": 37,
+            "harms": 10,
+            "netPer100": 4.47761,
+            "comparison": "all",
+            "paired": {
+              "plus": 5,
+              "minus": 6,
+              "lateral": 4,
+              "net": -1
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 20
+          }
+        },
+        "fidelity": null,
+        "delivered": null
+      },
+      "q29_two": {
+        "n": 430,
+        "charged": 1444,
+        "fields": 1444,
+        "asked": 296,
+        "initial": 279,
+        "attainable": 347,
+        "visited": 339,
+        "selections": {
+          "title": {
+            "ceiling": "pairedPrefix",
+            "reachable": 339,
+            "correct": 279,
+            "missed": 60,
+            "repairs": 0,
+            "harms": 0,
+            "netPer100": 0,
+            "comparison": "title",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 0,
+              "net": 0
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 60
+          },
+          "all": {
+            "ceiling": "pairedPrefix",
+            "reachable": 339,
+            "correct": 308,
+            "missed": 31,
+            "repairs": 48,
+            "harms": 19,
+            "netPer100": 2.00831,
+            "comparison": "title",
+            "paired": {
+              "plus": 48,
+              "minus": 19,
+              "lateral": 40,
+              "net": 29
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 31
+          },
+          "first": {
+            "ceiling": "pairedPrefix",
+            "reachable": 339,
+            "correct": 296,
+            "missed": 43,
+            "repairs": 33,
+            "harms": 16,
+            "netPer100": 1.17729,
+            "comparison": "all",
+            "paired": {
+              "plus": 15,
+              "minus": 27,
+              "lateral": 32,
+              "net": -12
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 43
+          },
+          "plurality": {
+            "ceiling": "pairedPrefix",
+            "reachable": 339,
+            "correct": 305,
+            "missed": 34,
+            "repairs": 43,
+            "harms": 17,
+            "netPer100": 1.80055,
+            "comparison": "all",
+            "paired": {
+              "plus": 2,
+              "minus": 5,
+              "lateral": 9,
+              "net": -3
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 34
+          }
+        },
+        "fidelity": null,
+        "delivered": null
+      },
+      "q29_long": {
+        "n": 430,
+        "charged": 2229,
+        "fields": 2229,
+        "asked": 312,
+        "initial": 279,
+        "attainable": 360,
+        "visited": 342,
+        "selections": {
+          "title": {
+            "ceiling": "pairedPrefix",
+            "reachable": 342,
+            "correct": 279,
+            "missed": 63,
+            "repairs": 0,
+            "harms": 0,
+            "netPer100": 0,
+            "comparison": "title",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 0,
+              "net": 0
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 63
+          },
+          "all": {
+            "ceiling": "pairedPrefix",
+            "reachable": 342,
+            "correct": 300,
+            "missed": 42,
+            "repairs": 46,
+            "harms": 25,
+            "netPer100": 0.94213,
+            "comparison": "title",
+            "paired": {
+              "plus": 46,
+              "minus": 25,
+              "lateral": 53,
+              "net": 21
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 42
+          },
+          "first": {
+            "ceiling": "pairedPrefix",
+            "reachable": 342,
+            "correct": 296,
+            "missed": 46,
+            "repairs": 33,
+            "harms": 16,
+            "netPer100": 0.76267,
+            "comparison": "all",
+            "paired": {
+              "plus": 24,
+              "minus": 28,
+              "lateral": 45,
+              "net": -4
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 46
+          },
+          "plurality": {
+            "ceiling": "pairedPrefix",
+            "reachable": 342,
+            "correct": 309,
+            "missed": 33,
+            "repairs": 48,
+            "harms": 18,
+            "netPer100": 1.3459,
+            "comparison": "all",
+            "paired": {
+              "plus": 13,
+              "minus": 4,
+              "lateral": 12,
+              "net": 9
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 33
+          }
+        },
+        "fidelity": null,
+        "delivered": null
+      },
+      "q30_sphere": {
+        "n": 430,
+        "charged": 705,
+        "fields": 705,
+        "asked": 239,
+        "initial": 279,
+        "attainable": 330,
+        "visited": 326,
+        "selections": {
+          "title": {
+            "ceiling": "pairedPrefix",
+            "reachable": 326,
+            "correct": 279,
+            "missed": 47,
+            "repairs": 0,
+            "harms": 0,
+            "netPer100": 0,
+            "comparison": "title",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 0,
+              "net": 0
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 47
+          },
+          "all": {
+            "ceiling": "pairedPrefix",
+            "reachable": 326,
+            "correct": 307,
+            "missed": 19,
+            "repairs": 42,
+            "harms": 14,
+            "netPer100": 3.97163,
+            "comparison": "title",
+            "paired": {
+              "plus": 42,
+              "minus": 14,
+              "lateral": 35,
+              "net": 28
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 19
+          },
+          "first": {
+            "ceiling": "pairedPrefix",
+            "reachable": 326,
+            "correct": 300,
+            "missed": 26,
+            "repairs": 36,
+            "harms": 15,
+            "netPer100": 2.97872,
+            "comparison": "all",
+            "paired": {
+              "plus": 6,
+              "minus": 13,
+              "lateral": 16,
+              "net": -7
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 26
+          },
+          "plurality": {
+            "ceiling": "pairedPrefix",
+            "reachable": 326,
+            "correct": 307,
+            "missed": 19,
+            "repairs": 38,
+            "harms": 10,
+            "netPer100": 3.97163,
+            "comparison": "all",
+            "paired": {
+              "plus": 4,
+              "minus": 4,
+              "lateral": 7,
+              "net": 0
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 19
+          },
+          "sphere": {
+            "ceiling": "spherePrefix",
+            "reachable": 327,
+            "correct": 308,
+            "missed": 19,
+            "repairs": 43,
+            "harms": 14,
+            "netPer100": 4.11348,
+            "comparison": "all",
+            "paired": {
+              "plus": 1,
+              "minus": 0,
+              "lateral": 0,
+              "net": 1
+            }
+          },
+          "gate_half": {
+            "ceiling": "spherePrefix",
+            "reachable": 327,
+            "correct": 308,
+            "missed": 19,
+            "repairs": 42,
+            "harms": 13,
+            "netPer100": 4.11348,
+            "comparison": "sphere",
+            "paired": {
+              "plus": 2,
+              "minus": 2,
+              "lateral": 2,
+              "net": 0
+            }
+          },
+          "gate_margin": {
+            "ceiling": "spherePrefix",
+            "reachable": 327,
+            "correct": 307,
+            "missed": 20,
+            "repairs": 42,
+            "harms": 14,
+            "netPer100": 3.97163,
+            "comparison": "sphere",
+            "paired": {
+              "plus": 0,
+              "minus": 1,
+              "lateral": 0,
+              "net": -1
+            }
+          },
+          "gate_full": {
+            "ceiling": "spherePrefix",
+            "reachable": 327,
+            "correct": 308,
+            "missed": 19,
+            "repairs": 43,
+            "harms": 14,
+            "netPer100": 4.11348,
+            "comparison": "sphere",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 0,
+              "net": 0
+            }
+          },
+          "gate_noD": {
+            "ceiling": "spherePrefix",
+            "reachable": 327,
+            "correct": 307,
+            "missed": 20,
+            "repairs": 42,
+            "harms": 14,
+            "netPer100": 3.97163,
+            "comparison": "sphere",
+            "paired": {
+              "plus": 0,
+              "minus": 1,
+              "lateral": 0,
+              "net": -1
+            }
+          },
+          "gate_noA": {
+            "ceiling": "spherePrefix",
+            "reachable": 327,
+            "correct": 308,
+            "missed": 19,
+            "repairs": 43,
+            "harms": 14,
+            "netPer100": 4.11348,
+            "comparison": "sphere",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 0,
+              "net": 0
+            }
+          },
+          "gate_noS": {
+            "ceiling": "spherePrefix",
+            "reachable": 327,
+            "correct": 308,
+            "missed": 19,
+            "repairs": 43,
+            "harms": 14,
+            "netPer100": 4.11348,
+            "comparison": "sphere",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 0,
+              "net": 0
+            }
+          },
+          "gate_lens": {
+            "ceiling": "spherePrefix",
+            "reachable": 327,
+            "correct": 308,
+            "missed": 19,
+            "repairs": 43,
+            "harms": 14,
+            "netPer100": 4.11348,
+            "comparison": "sphere",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 0,
+              "net": 0
+            }
+          },
+          "gate_direct": {
+            "ceiling": "spherePrefix",
+            "reachable": 327,
+            "correct": 308,
+            "missed": 19,
+            "repairs": 43,
+            "harms": 14,
+            "netPer100": 4.11348,
+            "comparison": "sphere",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 0,
+              "net": 0
+            }
+          }
+        },
+        "fidelity": null,
+        "delivered": null
+      },
+      "q30_priced": {
+        "n": 430,
+        "charged": 2155,
+        "fields": 2155,
+        "asked": 313,
+        "initial": 279,
+        "attainable": 353,
+        "visited": 341,
+        "selections": {
+          "title": {
+            "ceiling": "pairedPrefix",
+            "reachable": 341,
+            "correct": 279,
+            "missed": 62,
+            "repairs": 0,
+            "harms": 0,
+            "netPer100": 0,
+            "comparison": "title",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 0,
+              "net": 0
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 62
+          },
+          "all": {
+            "ceiling": "pairedPrefix",
+            "reachable": 341,
+            "correct": 306,
+            "missed": 35,
+            "repairs": 48,
+            "harms": 21,
+            "netPer100": 1.2529,
+            "comparison": "title",
+            "paired": {
+              "plus": 48,
+              "minus": 21,
+              "lateral": 42,
+              "net": 27
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 35
+          },
+          "first": {
+            "ceiling": "pairedPrefix",
+            "reachable": 341,
+            "correct": 300,
+            "missed": 41,
+            "repairs": 36,
+            "harms": 15,
+            "netPer100": 0.97448,
+            "comparison": "all",
+            "paired": {
+              "plus": 16,
+              "minus": 22,
+              "lateral": 28,
+              "net": -6
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 41
+          },
+          "plurality": {
+            "ceiling": "pairedPrefix",
+            "reachable": 341,
+            "correct": 303,
+            "missed": 38,
+            "repairs": 43,
+            "harms": 19,
+            "netPer100": 1.11369,
+            "comparison": "all",
+            "paired": {
+              "plus": 4,
+              "minus": 7,
+              "lateral": 9,
+              "net": -3
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 38
+          },
+          "sphere": {
+            "ceiling": "spherePrefix",
+            "reachable": 341,
+            "correct": 307,
+            "missed": 34,
+            "repairs": 49,
+            "harms": 21,
+            "netPer100": 1.2993,
+            "comparison": "all",
+            "paired": {
+              "plus": 2,
+              "minus": 1,
+              "lateral": 3,
+              "net": 1
+            }
+          },
+          "gate_half": {
+            "ceiling": "spherePrefix",
+            "reachable": 341,
+            "correct": 308,
+            "missed": 33,
+            "repairs": 49,
+            "harms": 20,
+            "netPer100": 1.34571,
+            "comparison": "sphere",
+            "paired": {
+              "plus": 1,
+              "minus": 0,
+              "lateral": 2,
+              "net": 1
+            }
+          },
+          "gate_margin": {
+            "ceiling": "spherePrefix",
+            "reachable": 341,
+            "correct": 308,
+            "missed": 33,
+            "repairs": 49,
+            "harms": 20,
+            "netPer100": 1.34571,
+            "comparison": "sphere",
+            "paired": {
+              "plus": 1,
+              "minus": 0,
+              "lateral": 0,
+              "net": 1
+            }
+          },
+          "gate_full": {
+            "ceiling": "spherePrefix",
+            "reachable": 341,
+            "correct": 308,
+            "missed": 33,
+            "repairs": 49,
+            "harms": 20,
+            "netPer100": 1.34571,
+            "comparison": "sphere",
+            "paired": {
+              "plus": 1,
+              "minus": 0,
+              "lateral": 0,
+              "net": 1
+            }
+          },
+          "gate_noD": {
+            "ceiling": "spherePrefix",
+            "reachable": 341,
+            "correct": 308,
+            "missed": 33,
+            "repairs": 49,
+            "harms": 20,
+            "netPer100": 1.34571,
+            "comparison": "sphere",
+            "paired": {
+              "plus": 1,
+              "minus": 0,
+              "lateral": 1,
+              "net": 1
+            }
+          },
+          "gate_noA": {
+            "ceiling": "spherePrefix",
+            "reachable": 341,
+            "correct": 308,
+            "missed": 33,
+            "repairs": 49,
+            "harms": 20,
+            "netPer100": 1.34571,
+            "comparison": "sphere",
+            "paired": {
+              "plus": 1,
+              "minus": 0,
+              "lateral": 0,
+              "net": 1
+            }
+          },
+          "gate_noS": {
+            "ceiling": "spherePrefix",
+            "reachable": 341,
+            "correct": 308,
+            "missed": 33,
+            "repairs": 49,
+            "harms": 20,
+            "netPer100": 1.34571,
+            "comparison": "sphere",
+            "paired": {
+              "plus": 1,
+              "minus": 0,
+              "lateral": 0,
+              "net": 1
+            }
+          },
+          "gate_lens": {
+            "ceiling": "spherePrefix",
+            "reachable": 341,
+            "correct": 308,
+            "missed": 33,
+            "repairs": 49,
+            "harms": 20,
+            "netPer100": 1.34571,
+            "comparison": "sphere",
+            "paired": {
+              "plus": 1,
+              "minus": 0,
+              "lateral": 0,
+              "net": 1
+            }
+          },
+          "gate_direct": {
+            "ceiling": "spherePrefix",
+            "reachable": 341,
+            "correct": 308,
+            "missed": 33,
+            "repairs": 49,
+            "harms": 20,
+            "netPer100": 1.34571,
+            "comparison": "sphere",
+            "paired": {
+              "plus": 1,
+              "minus": 0,
+              "lateral": 0,
+              "net": 1
+            }
+          }
+        },
+        "fidelity": null,
+        "delivered": null
+      },
+      "greedy": {
+        "n": 430,
+        "charged": 705,
+        "fields": 705,
+        "asked": 230,
+        "initial": 279,
+        "attainable": 329,
+        "visited": 328,
+        "selections": {
+          "title": {
+            "ceiling": "pairedPrefix",
+            "reachable": 328,
+            "correct": 279,
+            "missed": 49,
+            "repairs": 0,
+            "harms": 0,
+            "netPer100": 0,
+            "comparison": "title",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 0,
+              "net": 0
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 49
+          },
+          "all": {
+            "ceiling": "pairedPrefix",
+            "reachable": 328,
+            "correct": 309,
+            "missed": 19,
+            "repairs": 44,
+            "harms": 14,
+            "netPer100": 4.25532,
+            "comparison": "title",
+            "paired": {
+              "plus": 44,
+              "minus": 14,
+              "lateral": 31,
+              "net": 30
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 19
+          },
+          "first": {
+            "ceiling": "pairedPrefix",
+            "reachable": 328,
+            "correct": 300,
+            "missed": 28,
+            "repairs": 36,
+            "harms": 15,
+            "netPer100": 2.97872,
+            "comparison": "all",
+            "paired": {
+              "plus": 6,
+              "minus": 15,
+              "lateral": 12,
+              "net": -9
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 28
+          },
+          "plurality": {
+            "ceiling": "pairedPrefix",
+            "reachable": 328,
+            "correct": 310,
+            "missed": 18,
+            "repairs": 41,
+            "harms": 10,
+            "netPer100": 4.39716,
+            "comparison": "all",
+            "paired": {
+              "plus": 5,
+              "minus": 4,
+              "lateral": 5,
+              "net": 1
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 18
+          },
+          "retained": {
+            "ceiling": "paidSubset",
+            "reachable": 329,
+            "correct": 305,
+            "missed": 24,
+            "repairs": 36,
+            "harms": 10,
+            "netPer100": 3.68794,
+            "comparison": "all",
+            "paired": {
+              "plus": 5,
+              "minus": 9,
+              "lateral": 10,
+              "net": -4
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 23
+          }
+        },
+        "fidelity": null,
+        "delivered": null
+      },
+      "q32": {
+        "n": 430,
+        "charged": 705,
+        "fields": 705,
+        "asked": 186,
+        "initial": 279,
+        "attainable": 332,
+        "visited": 328,
+        "selections": {
+          "title": {
+            "ceiling": "pairedPrefix",
+            "reachable": 328,
+            "correct": 279,
+            "missed": 49,
+            "repairs": 0,
+            "harms": 0,
+            "netPer100": 0,
+            "comparison": "title",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 0,
+              "net": 0
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 49
+          },
+          "all": {
+            "ceiling": "pairedPrefix",
+            "reachable": 328,
+            "correct": 305,
+            "missed": 23,
+            "repairs": 42,
+            "harms": 16,
+            "netPer100": 3.68794,
+            "comparison": "title",
+            "paired": {
+              "plus": 42,
+              "minus": 16,
+              "lateral": 26,
+              "net": 26
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 23
+          },
+          "first": {
+            "ceiling": "pairedPrefix",
+            "reachable": 328,
+            "correct": 298,
+            "missed": 30,
+            "repairs": 34,
+            "harms": 15,
+            "netPer100": 2.69504,
+            "comparison": "all",
+            "paired": {
+              "plus": 7,
+              "minus": 14,
+              "lateral": 19,
+              "net": -7
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 30
+          },
+          "plurality": {
+            "ceiling": "pairedPrefix",
+            "reachable": 328,
+            "correct": 300,
+            "missed": 28,
+            "repairs": 34,
+            "harms": 13,
+            "netPer100": 2.97872,
+            "comparison": "all",
+            "paired": {
+              "plus": 4,
+              "minus": 9,
+              "lateral": 15,
+              "net": -5
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 28
+          },
+          "retained": {
+            "ceiling": "paidSubset",
+            "reachable": 332,
+            "correct": 306,
+            "missed": 26,
+            "repairs": 43,
+            "harms": 16,
+            "netPer100": 3.82979,
+            "comparison": "all",
+            "paired": {
+              "plus": 5,
+              "minus": 4,
+              "lateral": 5,
+              "net": 1
+            },
+            "fromOutsidePrefixes": 4,
+            "lostAfterPrefix": 26
+          },
+          "q33_rerank": {
+            "ceiling": "paidSubset",
+            "reachable": 332,
+            "correct": 308,
+            "missed": 24,
+            "repairs": 42,
+            "harms": 13,
+            "netPer100": 4.11348,
+            "comparison": "retained",
+            "paired": {
+              "plus": 9,
+              "minus": 7,
+              "lateral": 8,
+              "net": 2
+            },
+            "fromOutsidePrefixes": 3,
+            "lostAfterPrefix": 23
+          }
+        },
+        "fidelity": null,
+        "delivered": null
+      },
+      "q33": {
+        "n": 430,
+        "charged": 705,
+        "fields": 705,
+        "asked": 173,
+        "initial": 279,
+        "attainable": 342,
+        "visited": 326,
+        "selections": {
+          "title": {
+            "ceiling": "pairedPrefix",
+            "reachable": 326,
+            "correct": 279,
+            "missed": 47,
+            "repairs": 0,
+            "harms": 0,
+            "netPer100": 0,
+            "comparison": "title",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 0,
+              "net": 0
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 47
+          },
+          "all": {
+            "ceiling": "pairedPrefix",
+            "reachable": 326,
+            "correct": 311,
+            "missed": 15,
+            "repairs": 44,
+            "harms": 12,
+            "netPer100": 4.53901,
+            "comparison": "title",
+            "paired": {
+              "plus": 44,
+              "minus": 12,
+              "lateral": 24,
+              "net": 32
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 15
+          },
+          "first": {
+            "ceiling": "pairedPrefix",
+            "reachable": 326,
+            "correct": 303,
+            "missed": 23,
+            "repairs": 37,
+            "harms": 13,
+            "netPer100": 3.40426,
+            "comparison": "all",
+            "paired": {
+              "plus": 3,
+              "minus": 11,
+              "lateral": 15,
+              "net": -8
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 23
+          },
+          "plurality": {
+            "ceiling": "pairedPrefix",
+            "reachable": 326,
+            "correct": 296,
+            "missed": 30,
+            "repairs": 26,
+            "harms": 9,
+            "netPer100": 2.41135,
+            "comparison": "all",
+            "paired": {
+              "plus": 4,
+              "minus": 19,
+              "lateral": 11,
+              "net": -15
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 30
+          },
+          "allocated": {
+            "ceiling": "paidSubset",
+            "reachable": 342,
+            "correct": 323,
+            "missed": 19,
+            "repairs": 58,
+            "harms": 14,
+            "netPer100": 6.24113,
+            "comparison": "all",
+            "paired": {
+              "plus": 14,
+              "minus": 2,
+              "lateral": 6,
+              "net": 12
+            },
+            "fromOutsidePrefixes": 14,
+            "lostAfterPrefix": 17
+          },
+          "q34_blend": {
+            "ceiling": "verifiedTopThreeOrFallback",
+            "reachable": 338,
+            "correct": 322,
+            "missed": 16,
+            "repairs": 57,
+            "harms": 14,
+            "netPer100": 6.09929,
+            "comparison": "allocated",
+            "paired": {
+              "plus": 0,
+              "minus": 1,
+              "lateral": 0,
+              "net": -1
+            },
+            "rawCorrect": 318,
+            "rawToVerified": {
+              "plus": 8,
+              "minus": 4,
+              "lateral": 9,
+              "net": 4
+            },
+            "rawCorrectNoPaidWitness": 4,
+            "topThree": 398,
+            "witnessedInThree": 338
+          }
+        },
+        "fidelity": null,
+        "delivered": null
+      },
+      "q33_plain": {
+        "n": 430,
+        "charged": 705,
+        "fields": 705,
+        "asked": 183,
+        "initial": 279,
+        "attainable": 330,
+        "visited": 326,
+        "selections": {
+          "title": {
+            "ceiling": "pairedPrefix",
+            "reachable": 326,
+            "correct": 279,
+            "missed": 47,
+            "repairs": 0,
+            "harms": 0,
+            "netPer100": 0,
+            "comparison": "title",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 0,
+              "net": 0
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 47
+          },
+          "all": {
+            "ceiling": "pairedPrefix",
+            "reachable": 326,
+            "correct": 306,
+            "missed": 20,
+            "repairs": 41,
+            "harms": 14,
+            "netPer100": 3.82979,
+            "comparison": "title",
+            "paired": {
+              "plus": 41,
+              "minus": 14,
+              "lateral": 26,
+              "net": 27
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 20
+          },
+          "first": {
+            "ceiling": "pairedPrefix",
+            "reachable": 326,
+            "correct": 298,
+            "missed": 28,
+            "repairs": 33,
+            "harms": 14,
+            "netPer100": 2.69504,
+            "comparison": "all",
+            "paired": {
+              "plus": 6,
+              "minus": 14,
+              "lateral": 13,
+              "net": -8
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 28
+          },
+          "plurality": {
+            "ceiling": "pairedPrefix",
+            "reachable": 326,
+            "correct": 299,
+            "missed": 27,
+            "repairs": 30,
+            "harms": 10,
+            "netPer100": 2.83688,
+            "comparison": "all",
+            "paired": {
+              "plus": 5,
+              "minus": 12,
+              "lateral": 12,
+              "net": -7
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 27
+          },
+          "allocated": {
+            "ceiling": "paidSubset",
+            "reachable": 330,
+            "correct": 303,
+            "missed": 27,
+            "repairs": 37,
+            "harms": 13,
+            "netPer100": 3.40426,
+            "comparison": "all",
+            "paired": {
+              "plus": 4,
+              "minus": 7,
+              "lateral": 3,
+              "net": -3
+            },
+            "fromOutsidePrefixes": 3,
+            "lostAfterPrefix": 26
+          }
+        },
+        "fidelity": null,
+        "delivered": null
+      },
+      "q35": {
+        "n": 430,
+        "charged": 705,
+        "fields": 705,
+        "asked": 176,
+        "initial": 279,
+        "attainable": 348,
+        "visited": 331,
+        "selections": {
+          "title": {
+            "ceiling": "pairedPrefix",
+            "reachable": 331,
+            "correct": 279,
+            "missed": 52,
+            "repairs": 0,
+            "harms": 0,
+            "netPer100": 0,
+            "comparison": "title",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 0,
+              "net": 0
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 52
+          },
+          "all": {
+            "ceiling": "pairedPrefix",
+            "reachable": 331,
+            "correct": 310,
+            "missed": 21,
+            "repairs": 46,
+            "harms": 15,
+            "netPer100": 4.39716,
+            "comparison": "title",
+            "paired": {
+              "plus": 46,
+              "minus": 15,
+              "lateral": 25,
+              "net": 31
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 21
+          },
+          "first": {
+            "ceiling": "pairedPrefix",
+            "reachable": 331,
+            "correct": 303,
+            "missed": 28,
+            "repairs": 39,
+            "harms": 15,
+            "netPer100": 3.40426,
+            "comparison": "all",
+            "paired": {
+              "plus": 3,
+              "minus": 10,
+              "lateral": 17,
+              "net": -7
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 28
+          },
+          "plurality": {
+            "ceiling": "pairedPrefix",
+            "reachable": 331,
+            "correct": 295,
+            "missed": 36,
+            "repairs": 26,
+            "harms": 10,
+            "netPer100": 2.2695,
+            "comparison": "all",
+            "paired": {
+              "plus": 5,
+              "minus": 20,
+              "lateral": 9,
+              "net": -15
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 36
+          },
+          "attainment": {
+            "ceiling": "paidSubset",
+            "reachable": 348,
+            "correct": 325,
+            "missed": 23,
+            "repairs": 61,
+            "harms": 15,
+            "netPer100": 6.52482,
+            "comparison": "all",
+            "paired": {
+              "plus": 17,
+              "minus": 2,
+              "lateral": 6,
+              "net": 15
+            },
+            "fromOutsidePrefixes": 14,
+            "lostAfterPrefix": 20
+          },
+          "memory_main": {
+            "ceiling": "q35Prefix",
+            "reachable": 343,
+            "correct": 322,
+            "missed": 21,
+            "repairs": 58,
+            "harms": 15,
+            "netPer100": 6.09929,
+            "comparison": "attainment",
+            "paired": {
+              "plus": 0,
+              "minus": 3,
+              "lateral": 0,
+              "net": -3
+            }
+          },
+          "memory_without": {
+            "ceiling": "q35Prefix",
+            "reachable": 343,
+            "correct": 324,
+            "missed": 19,
+            "repairs": 60,
+            "harms": 15,
+            "netPer100": 6.38298,
+            "comparison": "attainment",
+            "paired": {
+              "plus": 0,
+              "minus": 1,
+              "lateral": 0,
+              "net": -1
+            }
+          },
+          "memory_broad": {
+            "ceiling": "paidSubset",
+            "reachable": 348,
+            "correct": 325,
+            "missed": 23,
+            "repairs": 61,
+            "harms": 15,
+            "netPer100": 6.52482,
+            "comparison": "attainment",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 0,
+              "net": 0
+            },
+            "fromOutsidePrefixes": 14,
+            "lostAfterPrefix": 20
+          },
+          "memory_frequent": {
+            "ceiling": "q35Prefix",
+            "reachable": 343,
+            "correct": 316,
+            "missed": 27,
+            "repairs": 49,
+            "harms": 12,
+            "netPer100": 5.24823,
+            "comparison": "attainment",
+            "paired": {
+              "plus": 3,
+              "minus": 12,
+              "lateral": 6,
+              "net": -9
+            }
+          },
+          "reliability_evidence": {
+            "ceiling": "q35Prefix",
+            "reachable": 343,
+            "correct": 321,
+            "missed": 22,
+            "repairs": 57,
+            "harms": 15,
+            "netPer100": 5.95745,
+            "comparison": "attainment",
+            "paired": {
+              "plus": 0,
+              "minus": 4,
+              "lateral": 0,
+              "net": -4
+            }
+          },
+          "reliability_context": {
+            "ceiling": "q35Prefix",
+            "reachable": 343,
+            "correct": 324,
+            "missed": 19,
+            "repairs": 61,
+            "harms": 16,
+            "netPer100": 6.38298,
+            "comparison": "attainment",
+            "paired": {
+              "plus": 0,
+              "minus": 1,
+              "lateral": 2,
+              "net": -1
+            }
+          },
+          "reliability_combined": {
+            "ceiling": "q35Prefix",
+            "reachable": 343,
+            "correct": 320,
+            "missed": 23,
+            "repairs": 57,
+            "harms": 16,
+            "netPer100": 5.8156,
+            "comparison": "attainment",
+            "paired": {
+              "plus": 0,
+              "minus": 5,
+              "lateral": 1,
+              "net": -5
+            }
+          },
+          "reliability_simple": {
+            "ceiling": "q35Prefix",
+            "reachable": 343,
+            "correct": 321,
+            "missed": 22,
+            "repairs": 56,
+            "harms": 14,
+            "netPer100": 5.95745,
+            "comparison": "attainment",
+            "paired": {
+              "plus": 1,
+              "minus": 5,
+              "lateral": 0,
+              "net": -4
+            }
+          }
+        },
+        "fidelity": null,
+        "delivered": null
+      },
+      "ratings_strict": {
+        "n": 117,
+        "charged": 705,
+        "fields": 353,
+        "asked": 68,
+        "initial": 77,
+        "attainable": 100,
+        "visited": 95,
+        "selections": {
+          "title": {
+            "ceiling": "pairedPrefix",
+            "reachable": 95,
+            "correct": 77,
+            "missed": 18,
+            "repairs": 0,
+            "harms": 0,
+            "netPer100": 0,
+            "comparison": "title",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 0,
+              "net": 0
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 18
+          },
+          "all": {
+            "ceiling": "pairedPrefix",
+            "reachable": 95,
+            "correct": 89,
+            "missed": 6,
+            "repairs": 15,
+            "harms": 3,
+            "netPer100": 1.70213,
+            "comparison": "title",
+            "paired": {
+              "plus": 15,
+              "minus": 3,
+              "lateral": 10,
+              "net": 12
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 6
+          },
+          "first": {
+            "ceiling": "pairedPrefix",
+            "reachable": 95,
+            "correct": 86,
+            "missed": 9,
+            "repairs": 12,
+            "harms": 3,
+            "netPer100": 1.2766,
+            "comparison": "all",
+            "paired": {
+              "plus": 2,
+              "minus": 5,
+              "lateral": 9,
+              "net": -3
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 9
+          },
+          "plurality": {
+            "ceiling": "pairedPrefix",
+            "reachable": 95,
+            "correct": 81,
+            "missed": 14,
+            "repairs": 7,
+            "harms": 3,
+            "netPer100": 0.56738,
+            "comparison": "all",
+            "paired": {
+              "plus": 0,
+              "minus": 8,
+              "lateral": 2,
+              "net": -8
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 14
+          },
+          "q35": {
+            "ceiling": "paidSubset",
+            "reachable": 100,
+            "correct": 93,
+            "missed": 7,
+            "repairs": 19,
+            "harms": 3,
+            "netPer100": 2.2695,
+            "comparison": "all",
+            "paired": {
+              "plus": 5,
+              "minus": 1,
+              "lateral": 4,
+              "net": 4
+            },
+            "fromOutsidePrefixes": 3,
+            "lostAfterPrefix": 5,
+            "rawCorrect": 93,
+            "gated": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 1,
+              "net": 0
+            },
+            "rawCorrectNoPaidWitness": 0
+          },
+          "binary": {
+            "ceiling": "paidSubset",
+            "reachable": 100,
+            "correct": 92,
+            "missed": 8,
+            "repairs": 18,
+            "harms": 3,
+            "netPer100": 2.12766,
+            "comparison": "q35",
+            "paired": {
+              "plus": 0,
+              "minus": 1,
+              "lateral": 0,
+              "net": -1
+            },
+            "fromOutsidePrefixes": 3,
+            "lostAfterPrefix": 6,
+            "rawCorrect": 92,
+            "gated": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 1,
+              "net": 0
+            },
+            "rawCorrectNoPaidWitness": 0
+          },
+          "main": {
+            "ceiling": "paidSubset",
+            "reachable": 100,
+            "correct": 92,
+            "missed": 8,
+            "repairs": 18,
+            "harms": 3,
+            "netPer100": 2.12766,
+            "comparison": "binary",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 0,
+              "net": 0
+            },
+            "fromOutsidePrefixes": 3,
+            "lostAfterPrefix": 6,
+            "rawCorrect": 92,
+            "gated": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 1,
+              "net": 0
+            },
+            "rawCorrectNoPaidWitness": 0
+          },
+          "fixed": {
+            "ceiling": "paidSubset",
+            "reachable": 100,
+            "correct": 92,
+            "missed": 8,
+            "repairs": 18,
+            "harms": 3,
+            "netPer100": 2.12766,
+            "comparison": "main",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 0,
+              "net": 0
+            },
+            "fromOutsidePrefixes": 3,
+            "lostAfterPrefix": 6,
+            "rawCorrect": 92,
+            "gated": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 1,
+              "net": 0
+            },
+            "rawCorrectNoPaidWitness": 0
+          },
+          "adaptive": {
+            "ceiling": "paidSubset",
+            "reachable": 100,
+            "correct": 93,
+            "missed": 7,
+            "repairs": 19,
+            "harms": 3,
+            "netPer100": 2.2695,
+            "comparison": "fixed",
+            "paired": {
+              "plus": 1,
+              "minus": 0,
+              "lateral": 0,
+              "net": 1
+            },
+            "fromOutsidePrefixes": 3,
+            "lostAfterPrefix": 5,
+            "rawCorrect": 93,
+            "gated": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 1,
+              "net": 0
+            },
+            "rawCorrectNoPaidWitness": 0
+          }
+        },
+        "fidelity": null,
+        "delivered": null,
+        "missing": 18,
+        "unpaidLevel": 1
+      },
+      "ratings_paired": {
+        "n": 117,
+        "charged": 1410,
+        "fields": 705,
+        "asked": 79,
+        "initial": 77,
+        "attainable": 101,
+        "visited": 95,
+        "selections": {
+          "title": {
+            "ceiling": "pairedPrefix",
+            "reachable": 95,
+            "correct": 77,
+            "missed": 18,
+            "repairs": 0,
+            "harms": 0,
+            "netPer100": 0,
+            "comparison": "title",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 0,
+              "net": 0
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 18
+          },
+          "all": {
+            "ceiling": "pairedPrefix",
+            "reachable": 95,
+            "correct": 84,
+            "missed": 11,
+            "repairs": 14,
+            "harms": 7,
+            "netPer100": 0.49645,
+            "comparison": "title",
+            "paired": {
+              "plus": 14,
+              "minus": 7,
+              "lateral": 10,
+              "net": 7
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 11
+          },
+          "first": {
+            "ceiling": "pairedPrefix",
+            "reachable": 95,
+            "correct": 84,
+            "missed": 11,
+            "repairs": 12,
+            "harms": 5,
+            "netPer100": 0.49645,
+            "comparison": "all",
+            "paired": {
+              "plus": 5,
+              "minus": 5,
+              "lateral": 10,
+              "net": 0
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 11
+          },
+          "plurality": {
+            "ceiling": "pairedPrefix",
+            "reachable": 95,
+            "correct": 81,
+            "missed": 14,
+            "repairs": 9,
+            "harms": 5,
+            "netPer100": 0.28369,
+            "comparison": "all",
+            "paired": {
+              "plus": 2,
+              "minus": 5,
+              "lateral": 3,
+              "net": -3
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 14
+          },
+          "q35": {
+            "ceiling": "paidSubset",
+            "reachable": 101,
+            "correct": 92,
+            "missed": 9,
+            "repairs": 19,
+            "harms": 4,
+            "netPer100": 1.06383,
+            "comparison": "all",
+            "paired": {
+              "plus": 9,
+              "minus": 1,
+              "lateral": 2,
+              "net": 8
+            },
+            "fromOutsidePrefixes": 3,
+            "lostAfterPrefix": 6,
+            "rawCorrect": 92,
+            "gated": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 1,
+              "net": 0
+            },
+            "rawCorrectNoPaidWitness": 0
+          },
+          "binary": {
+            "ceiling": "paidSubset",
+            "reachable": 101,
+            "correct": 92,
+            "missed": 9,
+            "repairs": 19,
+            "harms": 4,
+            "netPer100": 1.06383,
+            "comparison": "q35",
+            "paired": {
+              "plus": 1,
+              "minus": 1,
+              "lateral": 1,
+              "net": 0
+            },
+            "fromOutsidePrefixes": 4,
+            "lostAfterPrefix": 7,
+            "rawCorrect": 93,
+            "gated": {
+              "plus": 0,
+              "minus": 1,
+              "lateral": 2,
+              "net": -1
+            },
+            "rawCorrectNoPaidWitness": 1
+          },
+          "main": {
+            "ceiling": "paidSubset",
+            "reachable": 101,
+            "correct": 92,
+            "missed": 9,
+            "repairs": 18,
+            "harms": 3,
+            "netPer100": 1.06383,
+            "comparison": "binary",
+            "paired": {
+              "plus": 1,
+              "minus": 1,
+              "lateral": 2,
+              "net": 0
+            },
+            "fromOutsidePrefixes": 3,
+            "lostAfterPrefix": 6,
+            "rawCorrect": 91,
+            "gated": {
+              "plus": 1,
+              "minus": 0,
+              "lateral": 0,
+              "net": 1
+            },
+            "rawCorrectNoPaidWitness": 0
+          },
+          "fixed": {
+            "ceiling": "paidSubset",
+            "reachable": 101,
+            "correct": 91,
+            "missed": 10,
+            "repairs": 18,
+            "harms": 4,
+            "netPer100": 0.99291,
+            "comparison": "main",
+            "paired": {
+              "plus": 0,
+              "minus": 1,
+              "lateral": 0,
+              "net": -1
+            },
+            "fromOutsidePrefixes": 3,
+            "lostAfterPrefix": 7,
+            "rawCorrect": 91,
+            "gated": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 1,
+              "net": 0
+            },
+            "rawCorrectNoPaidWitness": 0
+          },
+          "adaptive": {
+            "ceiling": "paidSubset",
+            "reachable": 101,
+            "correct": 92,
+            "missed": 9,
+            "repairs": 19,
+            "harms": 4,
+            "netPer100": 1.06383,
+            "comparison": "fixed",
+            "paired": {
+              "plus": 1,
+              "minus": 0,
+              "lateral": 2,
+              "net": 1
+            },
+            "fromOutsidePrefixes": 3,
+            "lostAfterPrefix": 6,
+            "rawCorrect": 92,
+            "gated": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 1,
+              "net": 0
+            },
+            "rawCorrectNoPaidWitness": 0
+          }
+        },
+        "fidelity": null,
+        "delivered": null,
+        "missing": 46,
+        "unpaidLevel": 0
+      }
+    },
+    "buyerChanges": {
+      "greedy": {
+        "opened": 0,
+        "closed": 0,
+        "plus": 0,
+        "minus": 0,
+        "lateral": 0,
+        "net": 0
+      },
+      "q30_sphere": {
+        "opened": 3,
+        "closed": 2,
+        "plus": 3,
+        "minus": 5,
+        "lateral": 6,
+        "net": -2
+      },
+      "q32": {
+        "opened": 9,
+        "closed": 6,
+        "plus": 9,
+        "minus": 13,
+        "lateral": 18,
+        "net": -4
+      },
+      "q33_plain": {
+        "opened": 8,
+        "closed": 7,
+        "plus": 10,
+        "minus": 13,
+        "lateral": 18,
+        "net": -3
+      },
+      "q33": {
+        "opened": 19,
+        "closed": 6,
+        "plus": 14,
+        "minus": 12,
+        "lateral": 22,
+        "net": 2
+      },
+      "q35": {
+        "opened": 25,
+        "closed": 6,
+        "plus": 13,
+        "minus": 12,
+        "lateral": 20,
+        "net": 1
+      }
+    },
+    "q35bridge": {
+      "purchased": {
+        "plus": 13,
+        "minus": 12,
+        "lateral": 20,
+        "net": 1
+      },
+      "retained": {
+        "plus": 17,
+        "minus": 2,
+        "lateral": 6,
+        "net": 15
+      },
+      "total": {
+        "plus": 30,
+        "minus": 14,
+        "lateral": 16,
+        "net": 16
+      }
+    }
+  },
+  "reverse": {
+    "n": 442,
+    "nFamilies": 220,
+    "schedules": {
+      "q29_greedy": {
+        "n": 442,
+        "charged": 660,
+        "fields": 660,
+        "asked": 247,
+        "initial": 247,
+        "attainable": 285,
+        "visited": 282,
+        "selections": {
+          "title": {
+            "ceiling": "pairedPrefix",
+            "reachable": 282,
+            "correct": 247,
+            "missed": 35,
+            "repairs": 0,
+            "harms": 0,
+            "netPer100": 0,
+            "comparison": "title",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 0,
+              "net": 0
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 35
+          },
+          "all": {
+            "ceiling": "pairedPrefix",
+            "reachable": 282,
+            "correct": 265,
+            "missed": 17,
+            "repairs": 31,
+            "harms": 13,
+            "netPer100": 2.72727,
+            "comparison": "title",
+            "paired": {
+              "plus": 31,
+              "minus": 13,
+              "lateral": 34,
+              "net": 18
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 17
+          },
+          "first": {
+            "ceiling": "pairedPrefix",
+            "reachable": 282,
+            "correct": 254,
+            "missed": 28,
+            "repairs": 19,
+            "harms": 12,
+            "netPer100": 1.06061,
+            "comparison": "all",
+            "paired": {
+              "plus": 2,
+              "minus": 13,
+              "lateral": 23,
+              "net": -11
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 28
+          },
+          "plurality": {
+            "ceiling": "pairedPrefix",
+            "reachable": 282,
+            "correct": 263,
+            "missed": 19,
+            "repairs": 28,
+            "harms": 12,
+            "netPer100": 2.42424,
+            "comparison": "all",
+            "paired": {
+              "plus": 1,
+              "minus": 3,
+              "lateral": 6,
+              "net": -2
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 19
+          }
+        },
+        "fidelity": null,
+        "delivered": null
+      },
+      "q29_two": {
+        "n": 442,
+        "charged": 1628,
+        "fields": 1628,
+        "asked": 322,
+        "initial": 247,
+        "attainable": 305,
+        "visited": 295,
+        "selections": {
+          "title": {
+            "ceiling": "pairedPrefix",
+            "reachable": 295,
+            "correct": 247,
+            "missed": 48,
+            "repairs": 0,
+            "harms": 0,
+            "netPer100": 0,
+            "comparison": "title",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 0,
+              "net": 0
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 48
+          },
+          "all": {
+            "ceiling": "pairedPrefix",
+            "reachable": 295,
+            "correct": 266,
+            "missed": 29,
+            "repairs": 36,
+            "harms": 17,
+            "netPer100": 1.16708,
+            "comparison": "title",
+            "paired": {
+              "plus": 36,
+              "minus": 17,
+              "lateral": 47,
+              "net": 19
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 29
+          },
+          "first": {
+            "ceiling": "pairedPrefix",
+            "reachable": 295,
+            "correct": 254,
+            "missed": 41,
+            "repairs": 20,
+            "harms": 13,
+            "netPer100": 0.42998,
+            "comparison": "all",
+            "paired": {
+              "plus": 15,
+              "minus": 27,
+              "lateral": 35,
+              "net": -12
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 41
+          },
+          "plurality": {
+            "ceiling": "pairedPrefix",
+            "reachable": 295,
+            "correct": 269,
+            "missed": 26,
+            "repairs": 33,
+            "harms": 11,
+            "netPer100": 1.35135,
+            "comparison": "all",
+            "paired": {
+              "plus": 8,
+              "minus": 5,
+              "lateral": 7,
+              "net": 3
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 26
+          }
+        },
+        "fidelity": null,
+        "delivered": null
+      },
+      "q29_long": {
+        "n": 442,
+        "charged": 2684,
+        "fields": 2684,
+        "asked": 335,
+        "initial": 247,
+        "attainable": 330,
+        "visited": 314,
+        "selections": {
+          "title": {
+            "ceiling": "pairedPrefix",
+            "reachable": 314,
+            "correct": 247,
+            "missed": 67,
+            "repairs": 0,
+            "harms": 0,
+            "netPer100": 0,
+            "comparison": "title",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 0,
+              "net": 0
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 67
+          },
+          "all": {
+            "ceiling": "pairedPrefix",
+            "reachable": 314,
+            "correct": 265,
+            "missed": 49,
+            "repairs": 44,
+            "harms": 26,
+            "netPer100": 0.67064,
+            "comparison": "title",
+            "paired": {
+              "plus": 44,
+              "minus": 26,
+              "lateral": 53,
+              "net": 18
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 49
+          },
+          "first": {
+            "ceiling": "pairedPrefix",
+            "reachable": 314,
+            "correct": 253,
+            "missed": 61,
+            "repairs": 20,
+            "harms": 14,
+            "netPer100": 0.22355,
+            "comparison": "all",
+            "paired": {
+              "plus": 25,
+              "minus": 37,
+              "lateral": 48,
+              "net": -12
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 61
+          },
+          "plurality": {
+            "ceiling": "pairedPrefix",
+            "reachable": 314,
+            "correct": 268,
+            "missed": 46,
+            "repairs": 37,
+            "harms": 16,
+            "netPer100": 0.78241,
+            "comparison": "all",
+            "paired": {
+              "plus": 14,
+              "minus": 11,
+              "lateral": 14,
+              "net": 3
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 46
+          }
+        },
+        "fidelity": null,
+        "delivered": null
+      },
+      "q30_sphere": {
+        "n": 442,
+        "charged": 705,
+        "fields": 705,
+        "asked": 259,
+        "initial": 247,
+        "attainable": 283,
+        "visited": 281,
+        "selections": {
+          "title": {
+            "ceiling": "pairedPrefix",
+            "reachable": 281,
+            "correct": 247,
+            "missed": 34,
+            "repairs": 0,
+            "harms": 0,
+            "netPer100": 0,
+            "comparison": "title",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 0,
+              "net": 0
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 34
+          },
+          "all": {
+            "ceiling": "pairedPrefix",
+            "reachable": 281,
+            "correct": 263,
+            "missed": 18,
+            "repairs": 30,
+            "harms": 14,
+            "netPer100": 2.2695,
+            "comparison": "title",
+            "paired": {
+              "plus": 30,
+              "minus": 14,
+              "lateral": 38,
+              "net": 16
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 18
+          },
+          "first": {
+            "ceiling": "pairedPrefix",
+            "reachable": 281,
+            "correct": 254,
+            "missed": 27,
+            "repairs": 20,
+            "harms": 13,
+            "netPer100": 0.99291,
+            "comparison": "all",
+            "paired": {
+              "plus": 4,
+              "minus": 13,
+              "lateral": 22,
+              "net": -9
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 27
+          },
+          "plurality": {
+            "ceiling": "pairedPrefix",
+            "reachable": 281,
+            "correct": 258,
+            "missed": 23,
+            "repairs": 24,
+            "harms": 13,
+            "netPer100": 1.56028,
+            "comparison": "all",
+            "paired": {
+              "plus": 3,
+              "minus": 8,
+              "lateral": 10,
+              "net": -5
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 23
+          },
+          "sphere": {
+            "ceiling": "spherePrefix",
+            "reachable": 281,
+            "correct": 263,
+            "missed": 18,
+            "repairs": 30,
+            "harms": 14,
+            "netPer100": 2.2695,
+            "comparison": "all",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 0,
+              "net": 0
+            }
+          },
+          "gate_half": {
+            "ceiling": "spherePrefix",
+            "reachable": 281,
+            "correct": 263,
+            "missed": 18,
+            "repairs": 30,
+            "harms": 14,
+            "netPer100": 2.2695,
+            "comparison": "sphere",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 1,
+              "net": 0
+            }
+          },
+          "gate_margin": {
+            "ceiling": "spherePrefix",
+            "reachable": 281,
+            "correct": 260,
+            "missed": 21,
+            "repairs": 26,
+            "harms": 13,
+            "netPer100": 1.84397,
+            "comparison": "sphere",
+            "paired": {
+              "plus": 1,
+              "minus": 4,
+              "lateral": 3,
+              "net": -3
+            }
+          },
+          "gate_full": {
+            "ceiling": "spherePrefix",
+            "reachable": 281,
+            "correct": 263,
+            "missed": 18,
+            "repairs": 28,
+            "harms": 12,
+            "netPer100": 2.2695,
+            "comparison": "sphere",
+            "paired": {
+              "plus": 2,
+              "minus": 2,
+              "lateral": 5,
+              "net": 0
+            }
+          },
+          "gate_noD": {
+            "ceiling": "spherePrefix",
+            "reachable": 281,
+            "correct": 260,
+            "missed": 21,
+            "repairs": 25,
+            "harms": 12,
+            "netPer100": 1.84397,
+            "comparison": "sphere",
+            "paired": {
+              "plus": 2,
+              "minus": 5,
+              "lateral": 6,
+              "net": -3
+            }
+          },
+          "gate_noA": {
+            "ceiling": "spherePrefix",
+            "reachable": 281,
+            "correct": 263,
+            "missed": 18,
+            "repairs": 28,
+            "harms": 12,
+            "netPer100": 2.2695,
+            "comparison": "sphere",
+            "paired": {
+              "plus": 2,
+              "minus": 2,
+              "lateral": 5,
+              "net": 0
+            }
+          },
+          "gate_noS": {
+            "ceiling": "spherePrefix",
+            "reachable": 281,
+            "correct": 264,
+            "missed": 17,
+            "repairs": 30,
+            "harms": 13,
+            "netPer100": 2.41135,
+            "comparison": "sphere",
+            "paired": {
+              "plus": 1,
+              "minus": 0,
+              "lateral": 1,
+              "net": 1
+            }
+          },
+          "gate_lens": {
+            "ceiling": "spherePrefix",
+            "reachable": 281,
+            "correct": 263,
+            "missed": 18,
+            "repairs": 28,
+            "harms": 12,
+            "netPer100": 2.2695,
+            "comparison": "sphere",
+            "paired": {
+              "plus": 2,
+              "minus": 2,
+              "lateral": 4,
+              "net": 0
+            }
+          },
+          "gate_direct": {
+            "ceiling": "spherePrefix",
+            "reachable": 281,
+            "correct": 263,
+            "missed": 18,
+            "repairs": 27,
+            "harms": 11,
+            "netPer100": 2.2695,
+            "comparison": "sphere",
+            "paired": {
+              "plus": 3,
+              "minus": 3,
+              "lateral": 4,
+              "net": 0
+            }
+          }
+        },
+        "fidelity": null,
+        "delivered": null
+      },
+      "q30_priced": {
+        "n": 442,
+        "charged": 2419,
+        "fields": 2419,
+        "asked": 341,
+        "initial": 247,
+        "attainable": 321,
+        "visited": 306,
+        "selections": {
+          "title": {
+            "ceiling": "pairedPrefix",
+            "reachable": 306,
+            "correct": 247,
+            "missed": 59,
+            "repairs": 0,
+            "harms": 0,
+            "netPer100": 0,
+            "comparison": "title",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 0,
+              "net": 0
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 59
+          },
+          "all": {
+            "ceiling": "pairedPrefix",
+            "reachable": 306,
+            "correct": 269,
+            "missed": 37,
+            "repairs": 43,
+            "harms": 21,
+            "netPer100": 0.90947,
+            "comparison": "title",
+            "paired": {
+              "plus": 43,
+              "minus": 21,
+              "lateral": 50,
+              "net": 22
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 37
+          },
+          "first": {
+            "ceiling": "pairedPrefix",
+            "reachable": 306,
+            "correct": 253,
+            "missed": 53,
+            "repairs": 20,
+            "harms": 14,
+            "netPer100": 0.24804,
+            "comparison": "all",
+            "paired": {
+              "plus": 15,
+              "minus": 31,
+              "lateral": 43,
+              "net": -16
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 53
+          },
+          "plurality": {
+            "ceiling": "pairedPrefix",
+            "reachable": 306,
+            "correct": 268,
+            "missed": 38,
+            "repairs": 37,
+            "harms": 16,
+            "netPer100": 0.86813,
+            "comparison": "all",
+            "paired": {
+              "plus": 8,
+              "minus": 9,
+              "lateral": 9,
+              "net": -1
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 38
+          },
+          "sphere": {
+            "ceiling": "spherePrefix",
+            "reachable": 309,
+            "correct": 271,
+            "missed": 38,
+            "repairs": 44,
+            "harms": 20,
+            "netPer100": 0.99215,
+            "comparison": "all",
+            "paired": {
+              "plus": 2,
+              "minus": 0,
+              "lateral": 0,
+              "net": 2
+            }
+          },
+          "gate_half": {
+            "ceiling": "spherePrefix",
+            "reachable": 309,
+            "correct": 271,
+            "missed": 38,
+            "repairs": 44,
+            "harms": 20,
+            "netPer100": 0.99215,
+            "comparison": "sphere",
+            "paired": {
+              "plus": 1,
+              "minus": 1,
+              "lateral": 1,
+              "net": 0
+            }
+          },
+          "gate_margin": {
+            "ceiling": "spherePrefix",
+            "reachable": 309,
+            "correct": 266,
+            "missed": 43,
+            "repairs": 37,
+            "harms": 18,
+            "netPer100": 0.78545,
+            "comparison": "sphere",
+            "paired": {
+              "plus": 3,
+              "minus": 8,
+              "lateral": 10,
+              "net": -5
+            }
+          },
+          "gate_full": {
+            "ceiling": "spherePrefix",
+            "reachable": 309,
+            "correct": 267,
+            "missed": 42,
+            "repairs": 38,
+            "harms": 18,
+            "netPer100": 0.82679,
+            "comparison": "sphere",
+            "paired": {
+              "plus": 3,
+              "minus": 7,
+              "lateral": 11,
+              "net": -4
+            }
+          },
+          "gate_noD": {
+            "ceiling": "spherePrefix",
+            "reachable": 309,
+            "correct": 262,
+            "missed": 47,
+            "repairs": 32,
+            "harms": 17,
+            "netPer100": 0.62009,
+            "comparison": "sphere",
+            "paired": {
+              "plus": 4,
+              "minus": 13,
+              "lateral": 13,
+              "net": -9
+            }
+          },
+          "gate_noA": {
+            "ceiling": "spherePrefix",
+            "reachable": 309,
+            "correct": 265,
+            "missed": 44,
+            "repairs": 36,
+            "harms": 18,
+            "netPer100": 0.74411,
+            "comparison": "sphere",
+            "paired": {
+              "plus": 3,
+              "minus": 9,
+              "lateral": 11,
+              "net": -6
+            }
+          },
+          "gate_noS": {
+            "ceiling": "spherePrefix",
+            "reachable": 309,
+            "correct": 268,
+            "missed": 41,
+            "repairs": 41,
+            "harms": 20,
+            "netPer100": 0.86813,
+            "comparison": "sphere",
+            "paired": {
+              "plus": 2,
+              "minus": 5,
+              "lateral": 4,
+              "net": -3
+            }
+          },
+          "gate_lens": {
+            "ceiling": "spherePrefix",
+            "reachable": 309,
+            "correct": 267,
+            "missed": 42,
+            "repairs": 38,
+            "harms": 18,
+            "netPer100": 0.82679,
+            "comparison": "sphere",
+            "paired": {
+              "plus": 3,
+              "minus": 7,
+              "lateral": 10,
+              "net": -4
+            }
+          },
+          "gate_direct": {
+            "ceiling": "spherePrefix",
+            "reachable": 309,
+            "correct": 267,
+            "missed": 42,
+            "repairs": 38,
+            "harms": 18,
+            "netPer100": 0.82679,
+            "comparison": "sphere",
+            "paired": {
+              "plus": 4,
+              "minus": 8,
+              "lateral": 6,
+              "net": -4
+            }
+          }
+        },
+        "fidelity": null,
+        "delivered": null
+      },
+      "greedy": {
+        "n": 442,
+        "charged": 705,
+        "fields": 705,
+        "asked": 251,
+        "initial": 247,
+        "attainable": 286,
+        "visited": 283,
+        "selections": {
+          "title": {
+            "ceiling": "pairedPrefix",
+            "reachable": 283,
+            "correct": 247,
+            "missed": 36,
+            "repairs": 0,
+            "harms": 0,
+            "netPer100": 0,
+            "comparison": "title",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 0,
+              "net": 0
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 36
+          },
+          "all": {
+            "ceiling": "pairedPrefix",
+            "reachable": 283,
+            "correct": 265,
+            "missed": 18,
+            "repairs": 32,
+            "harms": 14,
+            "netPer100": 2.55319,
+            "comparison": "title",
+            "paired": {
+              "plus": 32,
+              "minus": 14,
+              "lateral": 34,
+              "net": 18
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 18
+          },
+          "first": {
+            "ceiling": "pairedPrefix",
+            "reachable": 283,
+            "correct": 254,
+            "missed": 29,
+            "repairs": 20,
+            "harms": 13,
+            "netPer100": 0.99291,
+            "comparison": "all",
+            "paired": {
+              "plus": 2,
+              "minus": 13,
+              "lateral": 24,
+              "net": -11
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 29
+          },
+          "plurality": {
+            "ceiling": "pairedPrefix",
+            "reachable": 283,
+            "correct": 263,
+            "missed": 20,
+            "repairs": 29,
+            "harms": 13,
+            "netPer100": 2.2695,
+            "comparison": "all",
+            "paired": {
+              "plus": 1,
+              "minus": 3,
+              "lateral": 7,
+              "net": -2
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 20
+          },
+          "retained": {
+            "ceiling": "paidSubset",
+            "reachable": 286,
+            "correct": 263,
+            "missed": 23,
+            "repairs": 27,
+            "harms": 11,
+            "netPer100": 2.2695,
+            "comparison": "all",
+            "paired": {
+              "plus": 5,
+              "minus": 7,
+              "lateral": 12,
+              "net": -2
+            },
+            "fromOutsidePrefixes": 1,
+            "lostAfterPrefix": 21
+          }
+        },
+        "fidelity": null,
+        "delivered": null
+      },
+      "q32": {
+        "n": 442,
+        "charged": 705,
+        "fields": 705,
+        "asked": 187,
+        "initial": 247,
+        "attainable": 293,
+        "visited": 285,
+        "selections": {
+          "title": {
+            "ceiling": "pairedPrefix",
+            "reachable": 285,
+            "correct": 247,
+            "missed": 38,
+            "repairs": 0,
+            "harms": 0,
+            "netPer100": 0,
+            "comparison": "title",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 0,
+              "net": 0
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 38
+          },
+          "all": {
+            "ceiling": "pairedPrefix",
+            "reachable": 285,
+            "correct": 261,
+            "missed": 24,
+            "repairs": 30,
+            "harms": 16,
+            "netPer100": 1.98582,
+            "comparison": "title",
+            "paired": {
+              "plus": 30,
+              "minus": 16,
+              "lateral": 34,
+              "net": 14
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 24
+          },
+          "first": {
+            "ceiling": "pairedPrefix",
+            "reachable": 285,
+            "correct": 257,
+            "missed": 28,
+            "repairs": 22,
+            "harms": 12,
+            "netPer100": 1.41844,
+            "comparison": "all",
+            "paired": {
+              "plus": 6,
+              "minus": 10,
+              "lateral": 22,
+              "net": -4
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 28
+          },
+          "plurality": {
+            "ceiling": "pairedPrefix",
+            "reachable": 285,
+            "correct": 253,
+            "missed": 32,
+            "repairs": 16,
+            "harms": 10,
+            "netPer100": 0.85106,
+            "comparison": "all",
+            "paired": {
+              "plus": 9,
+              "minus": 17,
+              "lateral": 11,
+              "net": -8
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 32
+          },
+          "retained": {
+            "ceiling": "paidSubset",
+            "reachable": 293,
+            "correct": 261,
+            "missed": 32,
+            "repairs": 32,
+            "harms": 18,
+            "netPer100": 1.98582,
+            "comparison": "all",
+            "paired": {
+              "plus": 4,
+              "minus": 4,
+              "lateral": 7,
+              "net": 0
+            },
+            "fromOutsidePrefixes": 4,
+            "lostAfterPrefix": 28
+          },
+          "q33_rerank": {
+            "ceiling": "paidSubset",
+            "reachable": 293,
+            "correct": 270,
+            "missed": 23,
+            "repairs": 34,
+            "harms": 11,
+            "netPer100": 3.26241,
+            "comparison": "retained",
+            "paired": {
+              "plus": 15,
+              "minus": 6,
+              "lateral": 10,
+              "net": 9
+            },
+            "fromOutsidePrefixes": 4,
+            "lostAfterPrefix": 19
+          }
+        },
+        "fidelity": null,
+        "delivered": null
+      },
+      "q33": {
+        "n": 442,
+        "charged": 705,
+        "fields": 705,
+        "asked": 169,
+        "initial": 247,
+        "attainable": 305,
+        "visited": 282,
+        "selections": {
+          "title": {
+            "ceiling": "pairedPrefix",
+            "reachable": 282,
+            "correct": 247,
+            "missed": 35,
+            "repairs": 0,
+            "harms": 0,
+            "netPer100": 0,
+            "comparison": "title",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 0,
+              "net": 0
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 35
+          },
+          "all": {
+            "ceiling": "pairedPrefix",
+            "reachable": 282,
+            "correct": 268,
+            "missed": 14,
+            "repairs": 32,
+            "harms": 11,
+            "netPer100": 2.97872,
+            "comparison": "title",
+            "paired": {
+              "plus": 32,
+              "minus": 11,
+              "lateral": 29,
+              "net": 21
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 14
+          },
+          "first": {
+            "ceiling": "pairedPrefix",
+            "reachable": 282,
+            "correct": 261,
+            "missed": 21,
+            "repairs": 25,
+            "harms": 11,
+            "netPer100": 1.98582,
+            "comparison": "all",
+            "paired": {
+              "plus": 4,
+              "minus": 11,
+              "lateral": 16,
+              "net": -7
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 21
+          },
+          "plurality": {
+            "ceiling": "pairedPrefix",
+            "reachable": 282,
+            "correct": 252,
+            "missed": 30,
+            "repairs": 10,
+            "harms": 5,
+            "netPer100": 0.70922,
+            "comparison": "all",
+            "paired": {
+              "plus": 6,
+              "minus": 22,
+              "lateral": 16,
+              "net": -16
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 30
+          },
+          "allocated": {
+            "ceiling": "paidSubset",
+            "reachable": 305,
+            "correct": 282,
+            "missed": 23,
+            "repairs": 50,
+            "harms": 15,
+            "netPer100": 4.96454,
+            "comparison": "all",
+            "paired": {
+              "plus": 20,
+              "minus": 6,
+              "lateral": 11,
+              "net": 14
+            },
+            "fromOutsidePrefixes": 19,
+            "lostAfterPrefix": 19
+          },
+          "q34_blend": {
+            "ceiling": "verifiedTopThreeOrFallback",
+            "reachable": 302,
+            "correct": 284,
+            "missed": 18,
+            "repairs": 52,
+            "harms": 15,
+            "netPer100": 5.24823,
+            "comparison": "allocated",
+            "paired": {
+              "plus": 2,
+              "minus": 0,
+              "lateral": 0,
+              "net": 2
+            },
+            "rawCorrect": 300,
+            "rawToVerified": {
+              "plus": 2,
+              "minus": 18,
+              "lateral": 14,
+              "net": -16
+            },
+            "rawCorrectNoPaidWitness": 18,
+            "topThree": 394,
+            "witnessedInThree": 302
+          }
+        },
+        "fidelity": null,
+        "delivered": null
+      },
+      "q33_plain": {
+        "n": 442,
+        "charged": 705,
+        "fields": 705,
+        "asked": 193,
+        "initial": 247,
+        "attainable": 298,
+        "visited": 287,
+        "selections": {
+          "title": {
+            "ceiling": "pairedPrefix",
+            "reachable": 287,
+            "correct": 247,
+            "missed": 40,
+            "repairs": 0,
+            "harms": 0,
+            "netPer100": 0,
+            "comparison": "title",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 0,
+              "net": 0
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 40
+          },
+          "all": {
+            "ceiling": "pairedPrefix",
+            "reachable": 287,
+            "correct": 267,
+            "missed": 20,
+            "repairs": 34,
+            "harms": 14,
+            "netPer100": 2.83688,
+            "comparison": "title",
+            "paired": {
+              "plus": 34,
+              "minus": 14,
+              "lateral": 35,
+              "net": 20
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 20
+          },
+          "first": {
+            "ceiling": "pairedPrefix",
+            "reachable": 287,
+            "correct": 259,
+            "missed": 28,
+            "repairs": 23,
+            "harms": 11,
+            "netPer100": 1.70213,
+            "comparison": "all",
+            "paired": {
+              "plus": 5,
+              "minus": 13,
+              "lateral": 19,
+              "net": -8
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 28
+          },
+          "plurality": {
+            "ceiling": "pairedPrefix",
+            "reachable": 287,
+            "correct": 253,
+            "missed": 34,
+            "repairs": 14,
+            "harms": 8,
+            "netPer100": 0.85106,
+            "comparison": "all",
+            "paired": {
+              "plus": 6,
+              "minus": 20,
+              "lateral": 16,
+              "net": -14
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 34
+          },
+          "allocated": {
+            "ceiling": "paidSubset",
+            "reachable": 298,
+            "correct": 272,
+            "missed": 26,
+            "repairs": 40,
+            "harms": 15,
+            "netPer100": 3.5461,
+            "comparison": "all",
+            "paired": {
+              "plus": 8,
+              "minus": 3,
+              "lateral": 7,
+              "net": 5
+            },
+            "fromOutsidePrefixes": 8,
+            "lostAfterPrefix": 23
+          }
+        },
+        "fidelity": null,
+        "delivered": null
+      },
+      "q35": {
+        "n": 442,
+        "charged": 705,
+        "fields": 705,
+        "asked": 180,
+        "initial": 247,
+        "attainable": 310,
+        "visited": 287,
+        "selections": {
+          "title": {
+            "ceiling": "pairedPrefix",
+            "reachable": 287,
+            "correct": 247,
+            "missed": 40,
+            "repairs": 0,
+            "harms": 0,
+            "netPer100": 0,
+            "comparison": "title",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 0,
+              "net": 0
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 40
+          },
+          "all": {
+            "ceiling": "pairedPrefix",
+            "reachable": 287,
+            "correct": 272,
+            "missed": 15,
+            "repairs": 37,
+            "harms": 12,
+            "netPer100": 3.5461,
+            "comparison": "title",
+            "paired": {
+              "plus": 37,
+              "minus": 12,
+              "lateral": 30,
+              "net": 25
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 15
+          },
+          "first": {
+            "ceiling": "pairedPrefix",
+            "reachable": 287,
+            "correct": 260,
+            "missed": 27,
+            "repairs": 28,
+            "harms": 15,
+            "netPer100": 1.84397,
+            "comparison": "all",
+            "paired": {
+              "plus": 4,
+              "minus": 16,
+              "lateral": 19,
+              "net": -12
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 27
+          },
+          "plurality": {
+            "ceiling": "pairedPrefix",
+            "reachable": 287,
+            "correct": 255,
+            "missed": 32,
+            "repairs": 13,
+            "harms": 5,
+            "netPer100": 1.13475,
+            "comparison": "all",
+            "paired": {
+              "plus": 7,
+              "minus": 24,
+              "lateral": 15,
+              "net": -17
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 32
+          },
+          "attainment": {
+            "ceiling": "paidSubset",
+            "reachable": 310,
+            "correct": 287,
+            "missed": 23,
+            "repairs": 55,
+            "harms": 15,
+            "netPer100": 5.67376,
+            "comparison": "all",
+            "paired": {
+              "plus": 21,
+              "minus": 6,
+              "lateral": 11,
+              "net": 15
+            },
+            "fromOutsidePrefixes": 20,
+            "lostAfterPrefix": 20
+          },
+          "memory_main": {
+            "ceiling": "q35Prefix",
+            "reachable": 308,
+            "correct": 287,
+            "missed": 21,
+            "repairs": 55,
+            "harms": 15,
+            "netPer100": 5.67376,
+            "comparison": "attainment",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 3,
+              "net": 0
+            }
+          },
+          "memory_without": {
+            "ceiling": "q35Prefix",
+            "reachable": 308,
+            "correct": 287,
+            "missed": 21,
+            "repairs": 54,
+            "harms": 14,
+            "netPer100": 5.67376,
+            "comparison": "attainment",
+            "paired": {
+              "plus": 1,
+              "minus": 1,
+              "lateral": 1,
+              "net": 0
+            }
+          },
+          "memory_broad": {
+            "ceiling": "paidSubset",
+            "reachable": 310,
+            "correct": 287,
+            "missed": 23,
+            "repairs": 55,
+            "harms": 15,
+            "netPer100": 5.67376,
+            "comparison": "attainment",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 2,
+              "net": 0
+            },
+            "fromOutsidePrefixes": 20,
+            "lostAfterPrefix": 20
+          },
+          "memory_frequent": {
+            "ceiling": "q35Prefix",
+            "reachable": 308,
+            "correct": 269,
+            "missed": 39,
+            "repairs": 31,
+            "harms": 9,
+            "netPer100": 3.12057,
+            "comparison": "attainment",
+            "paired": {
+              "plus": 6,
+              "minus": 24,
+              "lateral": 7,
+              "net": -18
+            }
+          },
+          "reliability_evidence": {
+            "ceiling": "q35Prefix",
+            "reachable": 308,
+            "correct": 285,
+            "missed": 23,
+            "repairs": 52,
+            "harms": 14,
+            "netPer100": 5.39007,
+            "comparison": "attainment",
+            "paired": {
+              "plus": 1,
+              "minus": 3,
+              "lateral": 3,
+              "net": -2
+            }
+          },
+          "reliability_context": {
+            "ceiling": "q35Prefix",
+            "reachable": 308,
+            "correct": 286,
+            "missed": 22,
+            "repairs": 54,
+            "harms": 15,
+            "netPer100": 5.53191,
+            "comparison": "attainment",
+            "paired": {
+              "plus": 1,
+              "minus": 2,
+              "lateral": 2,
+              "net": -1
+            }
+          },
+          "reliability_combined": {
+            "ceiling": "q35Prefix",
+            "reachable": 308,
+            "correct": 285,
+            "missed": 23,
+            "repairs": 52,
+            "harms": 14,
+            "netPer100": 5.39007,
+            "comparison": "attainment",
+            "paired": {
+              "plus": 1,
+              "minus": 3,
+              "lateral": 1,
+              "net": -2
+            }
+          },
+          "reliability_simple": {
+            "ceiling": "q35Prefix",
+            "reachable": 308,
+            "correct": 286,
+            "missed": 22,
+            "repairs": 53,
+            "harms": 14,
+            "netPer100": 5.53191,
+            "comparison": "attainment",
+            "paired": {
+              "plus": 2,
+              "minus": 3,
+              "lateral": 1,
+              "net": -1
+            }
+          }
+        },
+        "fidelity": null,
+        "delivered": null
+      },
+      "ratings_strict": {
+        "n": 126,
+        "charged": 705,
+        "fields": 353,
+        "asked": 62,
+        "initial": 72,
+        "attainable": 88,
+        "visited": 81,
+        "selections": {
+          "title": {
+            "ceiling": "pairedPrefix",
+            "reachable": 81,
+            "correct": 72,
+            "missed": 9,
+            "repairs": 0,
+            "harms": 0,
+            "netPer100": 0,
+            "comparison": "title",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 0,
+              "net": 0
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 9
+          },
+          "all": {
+            "ceiling": "pairedPrefix",
+            "reachable": 81,
+            "correct": 75,
+            "missed": 6,
+            "repairs": 8,
+            "harms": 5,
+            "netPer100": 0.42553,
+            "comparison": "title",
+            "paired": {
+              "plus": 8,
+              "minus": 5,
+              "lateral": 17,
+              "net": 3
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 6
+          },
+          "first": {
+            "ceiling": "pairedPrefix",
+            "reachable": 81,
+            "correct": 71,
+            "missed": 10,
+            "repairs": 6,
+            "harms": 7,
+            "netPer100": -0.14184,
+            "comparison": "all",
+            "paired": {
+              "plus": 0,
+              "minus": 4,
+              "lateral": 13,
+              "net": -4
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 10
+          },
+          "plurality": {
+            "ceiling": "pairedPrefix",
+            "reachable": 81,
+            "correct": 74,
+            "missed": 7,
+            "repairs": 4,
+            "harms": 2,
+            "netPer100": 0.28369,
+            "comparison": "all",
+            "paired": {
+              "plus": 3,
+              "minus": 4,
+              "lateral": 11,
+              "net": -1
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 7
+          },
+          "q35": {
+            "ceiling": "paidSubset",
+            "reachable": 88,
+            "correct": 79,
+            "missed": 9,
+            "repairs": 10,
+            "harms": 3,
+            "netPer100": 0.99291,
+            "comparison": "all",
+            "paired": {
+              "plus": 6,
+              "minus": 2,
+              "lateral": 7,
+              "net": 4
+            },
+            "fromOutsidePrefixes": 4,
+            "lostAfterPrefix": 6,
+            "rawCorrect": 84,
+            "gated": {
+              "plus": 0,
+              "minus": 5,
+              "lateral": 1,
+              "net": -5
+            },
+            "rawCorrectNoPaidWitness": 5
+          },
+          "binary": {
+            "ceiling": "paidSubset",
+            "reachable": 88,
+            "correct": 82,
+            "missed": 6,
+            "repairs": 13,
+            "harms": 3,
+            "netPer100": 1.41844,
+            "comparison": "q35",
+            "paired": {
+              "plus": 3,
+              "minus": 0,
+              "lateral": 0,
+              "net": 3
+            },
+            "fromOutsidePrefixes": 6,
+            "lostAfterPrefix": 5,
+            "rawCorrect": 86,
+            "gated": {
+              "plus": 0,
+              "minus": 4,
+              "lateral": 2,
+              "net": -4
+            },
+            "rawCorrectNoPaidWitness": 4
+          },
+          "main": {
+            "ceiling": "paidSubset",
+            "reachable": 88,
+            "correct": 82,
+            "missed": 6,
+            "repairs": 13,
+            "harms": 3,
+            "netPer100": 1.41844,
+            "comparison": "binary",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 1,
+              "net": 0
+            },
+            "fromOutsidePrefixes": 6,
+            "lostAfterPrefix": 5,
+            "rawCorrect": 87,
+            "gated": {
+              "plus": 1,
+              "minus": 6,
+              "lateral": 0,
+              "net": -5
+            },
+            "rawCorrectNoPaidWitness": 6
+          },
+          "fixed": {
+            "ceiling": "paidSubset",
+            "reachable": 88,
+            "correct": 79,
+            "missed": 9,
+            "repairs": 10,
+            "harms": 3,
+            "netPer100": 0.99291,
+            "comparison": "main",
+            "paired": {
+              "plus": 0,
+              "minus": 3,
+              "lateral": 1,
+              "net": -3
+            },
+            "fromOutsidePrefixes": 4,
+            "lostAfterPrefix": 6,
+            "rawCorrect": 84,
+            "gated": {
+              "plus": 0,
+              "minus": 5,
+              "lateral": 1,
+              "net": -5
+            },
+            "rawCorrectNoPaidWitness": 5
+          },
+          "adaptive": {
+            "ceiling": "paidSubset",
+            "reachable": 88,
+            "correct": 80,
+            "missed": 8,
+            "repairs": 11,
+            "harms": 3,
+            "netPer100": 1.13475,
+            "comparison": "fixed",
+            "paired": {
+              "plus": 1,
+              "minus": 0,
+              "lateral": 1,
+              "net": 1
+            },
+            "fromOutsidePrefixes": 4,
+            "lostAfterPrefix": 5,
+            "rawCorrect": 85,
+            "gated": {
+              "plus": 0,
+              "minus": 5,
+              "lateral": 1,
+              "net": -5
+            },
+            "rawCorrectNoPaidWitness": 5
+          }
+        },
+        "fidelity": null,
+        "delivered": null,
+        "missing": 18,
+        "unpaidLevel": 1
+      },
+      "ratings_paired": {
+        "n": 126,
+        "charged": 1410,
+        "fields": 705,
+        "asked": 77,
+        "initial": 72,
+        "attainable": 93,
+        "visited": 87,
+        "selections": {
+          "title": {
+            "ceiling": "pairedPrefix",
+            "reachable": 87,
+            "correct": 72,
+            "missed": 15,
+            "repairs": 0,
+            "harms": 0,
+            "netPer100": 0,
+            "comparison": "title",
+            "paired": {
+              "plus": 0,
+              "minus": 0,
+              "lateral": 0,
+              "net": 0
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 15
+          },
+          "all": {
+            "ceiling": "pairedPrefix",
+            "reachable": 87,
+            "correct": 78,
+            "missed": 9,
+            "repairs": 12,
+            "harms": 6,
+            "netPer100": 0.42553,
+            "comparison": "title",
+            "paired": {
+              "plus": 12,
+              "minus": 6,
+              "lateral": 19,
+              "net": 6
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 9
+          },
+          "first": {
+            "ceiling": "pairedPrefix",
+            "reachable": 87,
+            "correct": 70,
+            "missed": 17,
+            "repairs": 6,
+            "harms": 8,
+            "netPer100": -0.14184,
+            "comparison": "all",
+            "paired": {
+              "plus": 1,
+              "minus": 9,
+              "lateral": 14,
+              "net": -8
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 17
+          },
+          "plurality": {
+            "ceiling": "pairedPrefix",
+            "reachable": 87,
+            "correct": 72,
+            "missed": 15,
+            "repairs": 5,
+            "harms": 5,
+            "netPer100": 0,
+            "comparison": "all",
+            "paired": {
+              "plus": 1,
+              "minus": 7,
+              "lateral": 8,
+              "net": -6
+            },
+            "fromOutsidePrefixes": 0,
+            "lostAfterPrefix": 15
+          },
+          "q35": {
+            "ceiling": "paidSubset",
+            "reachable": 93,
+            "correct": 81,
+            "missed": 12,
+            "repairs": 13,
+            "harms": 4,
+            "netPer100": 0.6383,
+            "comparison": "all",
+            "paired": {
+              "plus": 6,
+              "minus": 3,
+              "lateral": 9,
+              "net": 3
+            },
+            "fromOutsidePrefixes": 3,
+            "lostAfterPrefix": 9,
+            "rawCorrect": 86,
+            "gated": {
+              "plus": 0,
+              "minus": 5,
+              "lateral": 0,
+              "net": -5
+            },
+            "rawCorrectNoPaidWitness": 5
+          },
+          "binary": {
+            "ceiling": "paidSubset",
+            "reachable": 93,
+            "correct": 82,
+            "missed": 11,
+            "repairs": 14,
+            "harms": 4,
+            "netPer100": 0.70922,
+            "comparison": "q35",
+            "paired": {
+              "plus": 3,
+              "minus": 2,
+              "lateral": 0,
+              "net": 1
+            },
+            "fromOutsidePrefixes": 5,
+            "lostAfterPrefix": 10,
+            "rawCorrect": 86,
+            "gated": {
+              "plus": 0,
+              "minus": 4,
+              "lateral": 1,
+              "net": -4
+            },
+            "rawCorrectNoPaidWitness": 4
+          },
+          "main": {
+            "ceiling": "paidSubset",
+            "reachable": 93,
+            "correct": 84,
+            "missed": 9,
+            "repairs": 16,
+            "harms": 4,
+            "netPer100": 0.85106,
+            "comparison": "binary",
+            "paired": {
+              "plus": 2,
+              "minus": 0,
+              "lateral": 1,
+              "net": 2
+            },
+            "fromOutsidePrefixes": 5,
+            "lostAfterPrefix": 8,
+            "rawCorrect": 87,
+            "gated": {
+              "plus": 1,
+              "minus": 4,
+              "lateral": 1,
+              "net": -3
+            },
+            "rawCorrectNoPaidWitness": 4
+          },
+          "fixed": {
+            "ceiling": "paidSubset",
+            "reachable": 93,
+            "correct": 81,
+            "missed": 12,
+            "repairs": 13,
+            "harms": 4,
+            "netPer100": 0.6383,
+            "comparison": "main",
+            "paired": {
+              "plus": 0,
+              "minus": 3,
+              "lateral": 1,
+              "net": -3
+            },
+            "fromOutsidePrefixes": 3,
+            "lostAfterPrefix": 9,
+            "rawCorrect": 85,
+            "gated": {
+              "plus": 0,
+              "minus": 4,
+              "lateral": 1,
+              "net": -4
+            },
+            "rawCorrectNoPaidWitness": 4
+          },
+          "adaptive": {
+            "ceiling": "paidSubset",
+            "reachable": 93,
+            "correct": 82,
+            "missed": 11,
+            "repairs": 14,
+            "harms": 4,
+            "netPer100": 0.70922,
+            "comparison": "fixed",
+            "paired": {
+              "plus": 1,
+              "minus": 0,
+              "lateral": 1,
+              "net": 1
+            },
+            "fromOutsidePrefixes": 3,
+            "lostAfterPrefix": 8,
+            "rawCorrect": 86,
+            "gated": {
+              "plus": 0,
+              "minus": 4,
+              "lateral": 1,
+              "net": -4
+            },
+            "rawCorrectNoPaidWitness": 4
+          }
+        },
+        "fidelity": null,
+        "delivered": null,
+        "missing": 45,
+        "unpaidLevel": 0
+      }
+    },
+    "buyerChanges": {
+      "greedy": {
+        "opened": 0,
+        "closed": 0,
+        "plus": 0,
+        "minus": 0,
+        "lateral": 0,
+        "net": 0
+      },
+      "q30_sphere": {
+        "opened": 3,
+        "closed": 6,
+        "plus": 4,
+        "minus": 6,
+        "lateral": 12,
+        "net": -2
+      },
+      "q32": {
+        "opened": 16,
+        "closed": 9,
+        "plus": 15,
+        "minus": 19,
+        "lateral": 21,
+        "net": -4
+      },
+      "q33_plain": {
+        "opened": 21,
+        "closed": 9,
+        "plus": 18,
+        "minus": 16,
+        "lateral": 25,
+        "net": 2
+      },
+      "q33": {
+        "opened": 35,
+        "closed": 16,
+        "plus": 21,
+        "minus": 18,
+        "lateral": 28,
+        "net": 3
+      },
+      "q35": {
+        "opened": 38,
+        "closed": 14,
+        "plus": 25,
+        "minus": 18,
+        "lateral": 27,
+        "net": 7
+      }
+    },
+    "q35bridge": {
+      "purchased": {
+        "plus": 25,
+        "minus": 18,
+        "lateral": 27,
+        "net": 7
+      },
+      "retained": {
+        "plus": 21,
+        "minus": 6,
+        "lateral": 11,
+        "net": 15
+      },
+      "total": {
+        "plus": 44,
+        "minus": 22,
+        "lateral": 28,
+        "net": 22
+      }
+    }
+  }
+}
