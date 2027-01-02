@@ -13,17 +13,23 @@ The [lean-check run](https://github.com/yubi-OS/yubiOS/actions/runs/53240195232)
 | lean-check | 1,912 + 63 passed | [SSM and replay](https://github.com/yubi-OS/yubiOS/actions/runs/53240195232/job/164873436577) | [Research](https://github.com/yubi-OS/yubiOS/actions/runs/53240195232/job/164873436587) |
 | lean-run | 1,912 + 63 passed | [SSM and replay](https://github.com/yubi-OS/yubiOS/actions/runs/53240147326/job/164873289049) | [Research](https://github.com/yubi-OS/yubiOS/actions/runs/53240147326/job/164873289157) |
 
+## Local OMN-250 verification
+
+The 253-file inventory now includes 234 main pytest modules, nine legacy pytest modules and ten scripts. Local pytest passed **2,094 main and 67 legacy tests with zero skips**. All eight omission and skip mutations of the four previously optional tests failed the guard. The [Q46 replay](../../../tools/rbf-field/Q46.md) uses four published archive parts. Both workflows call the shared runner, which verifies the parts and assembled digest before extraction, requires all four test IDs and rejects every skip.
+
+The [input guide](REPLAY-INPUTS.md) covers the seven Q65e–Q66c kits. The [Q66d extension](q66d/REPLAY.md) reproduces the individual choices and receiver traces. [OMN-250](q66d/partition/README.md) adds the complete partition, input, cosine and readback comparison. The hosted job links above refer to the older reviewed revision only.
+
 ## Q66d local replay at 62a2d24c
 
 The [Q66d tree](https://github.com/yubi-OS/yubiOS/commit/62a2d24ccd49ae5d5d9ef9e11c426cc3b9d9b43a) added eight files with 132 passing tests. The local replay covered **250 files**. Across 231 main and nine legacy pytest files, 2,044 main and 63 legacy tests passed. The same four optional Q46 tests skipped. Two standalone scripts, seven sibling scripts and the direct question index check passed. The inventory and decision guards passed, including checks for failed replications. The full index resolved 77 entries and 241 evidence links.
 
-The hosted results above apply to the earlier revision. The [Q66d equation receipt](q66d/equations.json) pins both Markdown documents and the 148-page fallback PDF. All 3,050 expressions have source links.
+The hosted results above apply to the earlier revision. The [Q66d equation receipt](https://github.com/yubi-OS/yubiOS/blob/ad7e4ff6932e7c19764ec4abeb319655331efdcc/papers/data/rbf-field/q66d/equations.json) pins both Markdown documents and the 148-page fallback PDF. All 3,050 expressions have source links.
 
 ## Local verification through Q66c
 
 A clean export of the [first CI repair](https://github.com/yubi-OS/yubiOS/commit/62caece2c83a01e0c8250557c6c39dab3cdeb71f) completed the shared later runner through the Q66c source trial with restored public assets. It passed 1,850 main and 63 legacy pytest cases, the standalone profile and the browser review at 375 and 1,250 pixels. The sibling scripts and seven index assertions also passed locally. The full paths below reflect the [expanded suite](https://github.com/yubi-OS/yubiOS/commit/222699bda8f50884b33202d7ab758b2527bab419) with nine additional review test files plus additions to G4.
 
-| Current owner | Files | Result |
+| Owner through Q66c | Files | Result |
 | --- | ---: | --- |
 | Main pytest | 223 | 1,912 passed |
 | Legacy pytest | 9 | 63 passed, 4 optional skips |
@@ -33,7 +39,7 @@ A clean export of the [first CI repair](https://github.com/yubi-OS/yubiOS/commit
 
 These are local runs of the workflows' SSM components. The inventory guard checks both manual job definitions. The original historical matrix still uses its own pinned tree.
 
-Only `test-q46.Vector` methods `test_boundary`, `test_permutation`, `test_single_message` and `test-passive.TestOldInputs.test_frozen_reader` may skip without `Q46_INPUTS`. No other skip is allowed. Local negative controls rejected a missing file, duplicate test, failed test and unrecognized skip. The [late replay](../../../.github/lean/rbf-replay-late.sh) checked 2 + 82 + 39 + 61 manifest entries for Q65e, Q66b, Q66c pilot and trial. Missing or altered fixtures and deliberately flipped decisions failed checks. Public checks reproduce recorded outcomes, including failed research gates. They cannot reconstruct withheld observations. The index also resolved all 76 study entries and 237 evidence links.
+At that revision only `test-q46.Vector` methods `test_boundary`, `test_permutation`, `test_single_message` and `test-passive.TestOldInputs.test_frozen_reader` could skip without `Q46_INPUTS`. The current jobs require all four. Local negative controls rejected a missing file, duplicate test, failed test and unrecognized skip. The [late replay](../../../.github/lean/rbf-replay-late.sh) checked 2 + 82 + 39 + 61 manifest entries for Q65e, Q66b, Q66c pilot and trial. Missing or altered fixtures and deliberately flipped decisions failed checks. Public checks reproduce recorded outcomes, including failed research gates. They cannot reconstruct withheld observations. The index also resolved all 76 study entries and 237 evidence links.
 
 ## Repeat
 
@@ -64,10 +70,10 @@ Each file has one current owner. “Frozen only” refers to the original Q39–
 | `test-grounded.py` | frozen only | legacy | 10 | 0 |
 | `test-group.py` | sibling | sibling | script OK | 0 |
 | `test-integration.py` | sibling | sibling | script OK | 0 |
-| `test-passive.py` | missing | legacy | 7 | 1 |
+| `test-passive.py` | missing | legacy | 8 | 0 |
 | `test-phase.py` | missing | legacy | 9 | 0 |
 | `test-q45.py` | missing | legacy | 5 | 0 |
-| `test-q46.py` | missing | legacy | 5 | 3 |
+| `test-q46.py` | missing | legacy | 8 | 0 |
 | `test-question-index.py` | sibling | sibling | script OK | 0 |
 | `test-reconstruction.py` | sibling | sibling | script OK | 0 |
 | `test-relations.py` | frozen only | legacy | 11 | 0 |
@@ -81,6 +87,7 @@ Each file has one current owner. “Frozen only” refers to the original Q39–
 | `test_nexus_field.py` | missing | main | 7 | 0 |
 | `test_nexus_logic.py` | missing | main | 5 | 0 |
 | `test_order.py` | missing | main | 6 | 0 |
+| `test_partition_replay.py` | new | main | 10 | 0 |
 | `test_powers.py` | missing | main | 8 | 0 |
 | `test_powers_chart.py` | missing | main | 5 | 0 |
 | `test_powers_logic.py` | missing | main | 3 | 0 |
@@ -263,9 +270,10 @@ Each file has one current owner. “Frozen only” refers to the original Q39–
 | `test_q66d_lexical.py` | new | main | 26 | 0 |
 | `test_q66d_power.py` | new | main | 5 | 0 |
 | `test_q66d_residual.py` | new | main | 10 | 0 |
-| `test_q66d_routing.py` | new | main | 5 | 0 |
+| `test_q66d_routing.py` | new | main | 8 | 0 |
 | `test_q66d_span.py` | new | main | 57 | 0 |
 | `test_readback.py` | missing | main | 7 | 0 |
+| `test_restore_inputs.py` | new | main | 10 | 0 |
 | `test_ssm.py` | missing | main | 9 | 0 |
 | `test_ssm_arch_crossed.py` | missing | main | 3 | 0 |
 | `test_ssm_arch_displacement.py` | missing | main | 11 | 0 |
@@ -286,6 +294,7 @@ Each file has one current owner. “Frozen only” refers to the original Q39–
 | `test_ssm_incidence.py` | missing | main | 12 | 0 |
 | `test_ssm_infer.py` | missing | main | 7 | 0 |
 | `test_ssm_information.py` | missing | main | 10 | 0 |
+| `test_ssm_partitions.py` | new | main | 27 | 0 |
 | `test_ssm_phase_geometry.py` | missing | main | 11 | 0 |
 | `test_ssm_phase_identities.py` | missing | main | 5 | 0 |
 | `test_ssm_phase_q50.py` | missing | main | 2 | 0 |

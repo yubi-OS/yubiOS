@@ -4,6 +4,10 @@
 
 [Data flow](../../papers/data/rbf-field/DATAFLOW.md) · [Mathematics](../../papers/data/rbf-field/MATH.md) · [Equation PDF](../../papers/data/rbf-field/SSM-Tectonic-recheck.pdf) · [77 studies](../../papers/data/rbf-field/QUESTION-AUDIT.md) · [Test inventory](../../papers/data/rbf-field/REVIEW-CHECKS.md) · [Q65e reproduction](../../papers/data/rbf-field/q65e/README.md) · [Q66c source checks](../../papers/data/rbf-field/q66c/trial/README.md#public-replay) · [Ordered cosine differences](../../papers/data/rbf-field/q66c/trial/README.md#cosine-differences)
 
+[Run the numerical replay](../../papers/data/rbf-field/REPLAY-INPUTS.md) · [Q46 inputs and four required tests](../../papers/data/rbf-field/survival/inputs/) · [OMN-250 held-out results](../../papers/data/rbf-field/q66d/partition/README.md)
+
+The [preservation check](../../papers/data/rbf-field/q66d/partition/scores.json) recovered 30 of 32 supported facts. The inventory filter abstained on all 16 unsupported reports. Both remaining errors reversed the same pair. The source partitions are separate. The earlier models have [documented training overlap](../../papers/data/rbf-field/q66d/partition/exposure.json).
+
 Replay uses the local SSM code and saved inputs. No step calls an SOS API or requires an MCP connection. Fresh Cloudflare acquisition is separate. [Q66](../../papers/data/rbf-field/q66/README.md) tests time and unfamiliar words. [Q66b](../../papers/data/rbf-field/q66b/README.md) tests quantity binding. [Q66c](../../papers/data/rbf-field/q66c/trial/README.md) changes candidates before selection. See [exposure checks](../../papers/data/rbf-field/q66c/OVERLAP.md) before interpreting the results.
 
 From the repository root run `python tools/rbf-field/replay_split.py` before following earlier installation or replay instructions. This restores [21 published archive parts](../../papers/data/rbf-field/SPLIT-ASSETS.md) for Q65e and the [weight installer](../../papers/data/rbf-field/weights/README.md). Use `--weights-only` if you need only the models. Run `python tools/rbf-field/replay_split.py --check` for a full offline integrity check.

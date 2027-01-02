@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q66d
 If GitHub fails to render the math, **[open the equation PDF through Q66d](SSM-Tectonic-recheck.pdf)**.\
+[OMN-250 · Source partitions and preservation](#omn-250) · [Numerical replay](REPLAY-INPUTS.md) · [All decisions](q66d/partition/choices.json)
+
 [Q66d · Candidate support and delivery](#q66d) · [DATAFLOW](DATAFLOW.md#q66d) · [Replay](q66d/README.md)
 
 [Review findings](#q66c-review) · [Study index](REVIEW-INDEX.md) · [Public replay setup](SPLIT-ASSETS.md)
@@ -7367,3 +7369,30 @@ j=\left\lceil 20000\cdot\frac{0.05}{96}\right\rceil=11.
 ```
 
 In a separate 4,096-panel null simulation the number with any false positive fell from 321 to 102. Neither threshold falsely passed the entire panel. This diagnostic cannot establish simultaneous coverage for real author clusters. At a five-point planning effect, 100 independent authors per collection gave 0/1,024 joint passes. The intended human validation remains underpowered in that model.
+
+<a id="omn-250"></a>
+
+## OMN-250 · Separate exposure from preservation
+
+[Data flow](DATAFLOW.md#omn-250) · [Partition checker](q66d/PARTITIONS.md) · [Locked comparison](q66d/partition/README.md)
+
+For partition $`s`$ and dimension $`k`$, collect canonical keys in $`K_{s,k}`$. Dimensions include author, participant, unordered pair, predicate family, construction, source cluster, variation family and normalized text. A reversal keeps its unordered pair. For each fitted stage $`j`$, let $`P_j`$ be its permitted ordered input packet and $`A_j`$ its observed packet of identifiers and texts. The strict preflight requires
+
+```math
+K_{s,k}\cap K_{t,k}=\varnothing\quad(s\ne t,\ \text{all }k),
+\qquad A_j=P_j\quad(\text{all }j).
+```
+
+Equality checks order and content. The commitment also binds the unnormalized text. Preflight validates the supplied packets. For a historical checkpoint the equivalent statement needs its actual input lineage, including indirect training and calibration. A clean final fit cannot establish the condition on behalf of an earlier reader. Here eight familiar dyads recur upstream even with zero complete fact matches.
+
+Let $`y_i`$ be a required signed six-field fact, $`H`$ the fixed output alphabet, and $`\hat y_i=\bot`$ an explicit abstention. Count correct answers $`C`$, incorrect emissions $`W`$ and abstentions $`A`$ on each partition. Count unsupported targets $`U`$ separately.
+
+```math
+N=C+W+A,\qquad
+U=\sum_{i=1}^{N}\mathbf{1}\{y_i\notin H\},\qquad
+C\le N-U.
+```
+
+The bound applies to a reader restricted to $`H`$. An unsupported target can be wrong or withheld and must not be added twice. With $`N=48`$ and $`U=16`$, the default returned $`(C,W,A)=(30,18,0)`$. Inventory screening gave $`(30,2,16)`$. Accuracy among issued facts rose from $`30/48`$ to $`30/32`$, while the fraction of all reports correctly delivered remained $`30/48`$. No confidence interval treating the edited rows as independent authors is justified.
+
+For the quantity switch, replace the original integer only when the estimated repair probability exceeds 32 times the estimated harm probability. This changed three counts, all wrong after replacement, inside reports already missing the correct participants. Whole-fact losses alone would have hidden that field-level regression. The historical cost of two is recorded separately for comparison.

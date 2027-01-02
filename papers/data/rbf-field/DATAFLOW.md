@@ -2,6 +2,8 @@
 
 **Current SSM default** · [Q65e inference and compatibility](#q65e-default) · [Install and verify the SSM model weights](weights/README.md) · [Equation PDF through Q66d](SSM-Tectonic-recheck.pdf)
 
+[OMN-250 · Source partitions and preservation](#omn-250) · [Numerical replay](REPLAY-INPUTS.md) · [All decisions](q66d/partition/choices.json)
+
 [Q66d · Candidate support and delivery](#q66d) · [MATH](MATH.md#q66d) · [Replay](q66d/README.md)
 
 [Review findings](#q66c-review) · [Study index](REVIEW-INDEX.md) · [Public replay setup](SPLIT-ASSETS.md)
@@ -112,7 +114,7 @@ The unnumbered [group action study](#group-actions-across-the-dataflow) follows 
 
 ## SSM architecture from Q48 through Q66d
 
-The offline SSM experiments use two kinds of evidence. A vector can propose a caption, while the source route can check the actual words. The two routes stay separate when scoring a bare vector. SSM uses local functions and archived inputs throughout S0–S15. The final reviewer decision follows S15. No step requires an SOS account, API, MCP server or database. A fresh embedding run can use Cloudflare Workers AI directly. Replaying stored embeddings needs no inference service.
+The offline SSM experiments use two kinds of evidence. A vector can propose a caption, while the source route can check the actual words. The two routes stay separate when scoring a bare vector. SSM uses local functions and archived inputs throughout S0–S15. The reviewer decision after S15 is a local handoff. The research protocol numbers its sixteen computation stages from zero. There is no S16 service call. No step requires an SOS account, API, MCP server or database. A fresh embedding run can use Cloudflare Workers AI directly. Replaying stored embeddings needs no inference service.
 
 ```mermaid
 flowchart TD
@@ -5149,3 +5151,17 @@ Cost 32 preserved nine correct answers on reports without a competing number, wh
 The first residual pass fixed 18 complete facts and lost one. The original six-verb receiver lost all 18 recovered verbs. The exploratory receiver restored 13. Across all three refinement steps the sender scored 112, 112 and 110. The reference-only control scored 110, 111 and 111. Neither method could recover an absent participant name. These 224 rows were already exposed. The historical source test recovered 12/33 facts, all from one correspondence collection. Passive text preserved eight of those 12 and the typed seven-field channel preserved all 12. A correct typed return alone establishes neither source truth nor a verified Q58 premise.
 
 [Independent intake](q66d/ANNOTATION.md) and [the two-look test plan](q66d/POWER.md) remain prerequisites. In the five-point simulation with 100 independent documents per collection and 64 controlled clusters, none of 1,024 simulated studies passed all comparisons. No new licensed, independently double-annotated collections have been scored. Full upstream vocabulary, author and wording isolation remains open. These development studies give no basis for changing the default.
+
+<a id="omn-250"></a>
+
+## OMN-250 · Do the new reports survive without sharing fitting inputs?
+
+[Registered inputs](q66d/partition/PLAN.md) · [Contributors](q66d/partition/CONTRIBUTORS.md) · [Analysis](MATH.md#omn-250) · [Reproduce the experiment](q66d/partition/README.md)
+
+**S0.** The [lock](q66d/partition/lock.json) assigns 53 source rows to five partitions. One training and one calibration example stayed unused. The evaluation used two source excerpts, 48 controlled preservation reports and one additional source excerpt. Edited variants and reversals stay together. Expanding the bylines to include translators and coauthors after registration changed no assignment. All 15 stage input lists are checked before a prospective fit. Earlier checkpoints retain their own exposure history.
+
+**S1–S11.** All 51 new Cloudflare BGE-M3 observations survived lossless packet transport. The geometric diagnostics were held fixed. Replaying cached observations needs no network connection. The [Q7 image check](reciprocal/LOCAL-ORACLE.md) also reproduced all eight verdicts from local arrays with networking disabled. Neither retrieval nor scoring depends on SOS.
+
+**S12–S15.** Every representable target was offered. Q65e and the Q66d cost-32 rule both returned 30 of 32 after re-embedding. Both reversed the sender and recipient when Nora gave Luca six keys and when the transfer was denied. The same error survived readback. Across the other 16 preservation reports, both proposed incorrect familiar facts. The optional inventory filter withheld all 16 and retained the 30 correct answers. That is 30 correct, two wrong and 16 abstentions across 48 inputs. The correction also replaced a correct six with eight on three already incorrect reports. The [individual choices](q66d/partition/choices.json) distinguish the diagnostic cost-2 count from the actual cost-32 decision.
+
+The three original held-out excerpts received no event route. Their machine labels required unsupported identities. These examples and the one controlled writing pattern cannot establish broad language coverage. All eight familiar preservation pairs occurred in the historical training union, although no report or complete fact matched the 18 audited groups. The [stage audit](q66d/partition/exposure.json) therefore rules out a claim of fully independent training for these controls. Keep Q65e as default.

@@ -66,3 +66,9 @@ python -B "$t/q66d_restore.py" "$base" --check
 ```
 
 The [Q66d extension](q66d/REPLAY.md) adds 20 files in three sibling directories. Its 6,942 recorded vectors, text orders and two per-report readback traces are sufficient with the earlier banks to regenerate both width and quantity experiments, the verb edits, receiver diagnostics and lexical comparisons. In the clean replay both ordered receipts matched byte for byte. The source-only comparisons have separate [span](q66d/SPAN.md) and [evidence](q66d/EVIDENCE.md) checks.
+
+## Check the replay outputs
+
+The [output manifest](REPLAY-OUTPUTS.sha256) identifies 56 files that reproduced byte for byte. They include nine Q66 outputs, six from the Q66b probe, 13 from Q66b, nine from the Q66c pilot and 19 from the Q66c trial, including the 209,235 ordered cosine differences. Run `sha256sum --strict -c papers/data/rbf-field/REPLAY-OUTPUTS.sha256` from the repository root to verify the reference copies. This checks the published files only. Follow the numerical commands in the linked study guides to regenerate the outputs and compare them.
+
+The [OMN-250 comparison](q66d/partition/README.md#repeat) uses the restored inputs plus 51 new queries, 518 additional candidate keys and 78 feedback captions. It separates wrong answers from abstentions and compares all ordered differences through the return path. Its [manifest](q66d/partition/SHA256SUMS) covers the raw vectors and their text indexes.

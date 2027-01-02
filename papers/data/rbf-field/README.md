@@ -4,6 +4,10 @@
 
 [Data flow](DATAFLOW.md) · [Mathematics](MATH.md) · [Equation PDF](SSM-Tectonic-recheck.pdf) · [77 studies](QUESTION-AUDIT.md) · [Test inventory](REVIEW-CHECKS.md) · [Q65e reproduction](q65e/README.md) · [Q66c source checks](q66c/trial/README.md#public-replay) · [Ordered cosine differences](q66c/trial/README.md#cosine-differences)
 
+[Run the numerical replay](REPLAY-INPUTS.md) · [Q46 inputs and four required tests](survival/inputs/) · [OMN-250 held-out results](q66d/partition/README.md)
+
+The [preservation check](q66d/partition/scores.json) recovered 30 of 32 supported facts. The inventory filter abstained on all 16 unsupported reports. Both remaining errors reversed the same pair. The source partitions are separate. The earlier models have [documented training overlap](q66d/partition/exposure.json).
+
 Replay uses the local SSM code and saved inputs. No step calls an SOS API or requires an MCP connection. Fresh Cloudflare acquisition is separate. [Q66](q66/README.md) tests time and unfamiliar words. [Q66b](q66b/README.md) tests quantity binding. [Q66c](q66c/trial/README.md) changes candidates before selection. See [exposure checks](q66c/OVERLAP.md) before interpreting the results.
 
 From the repository root run `python tools/rbf-field/replay_split.py` before following earlier installation or replay instructions. This restores [21 published archive parts](SPLIT-ASSETS.md) for Q65e and the [weight installer](weights/README.md). Use `--weights-only` if you need only the models. Run `python tools/rbf-field/replay_split.py --check` for a full offline integrity check.
