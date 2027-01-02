@@ -1,5 +1,7 @@
-# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q66d
+# SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q67d
 If GitHub fails to render the math, **[open the equation PDF through Q66d](SSM-Tectonic-recheck.pdf)**.\
+[Q67a–Q67d · Event choices and certified stopping](#q67) · [Results and replay](q67/README.md) · [OMN-259 prose](q67/prose/README.md)
+
 [OMN-269–275 · Replay, direction and vocabulary](#omn-269-275) · [Calibration](followup/calibration/README.md) · [Vector fit](followup/vector/README.md) · [Lexical evidence](followup/lexical/README.md) · [Expansion](followup/expansion/README.md)
 
 [OMN-268 · Reachability, selection and delivery](#omn-268) · [Replay and decisions](revisit/README.md)
@@ -3758,6 +3760,8 @@ The [earlier-data exclusion check](q58/history.json) retains 344 and 358 correct
 
 ## Q58 validation · What information disappears in pairwise event labels?
 
+[Q67a independently checks the 11 and 12 feasible partitions by matching reports to slots.](#q67)
+
 [Data flow](DATAFLOW.md#q58-validation) · [Protocol](q58v/PLAN.md) · [Truth tables](q58v/worlds.json) · [Partitions](q58v/partitions.json) · [Exploratory checks](q58v/followup.json)
 
 ### Keep the alternatives together
@@ -4422,6 +4426,8 @@ The pilot called for pricing discovery before the index exists. Estimate the val
 <a id="q59-full"></a>
 
 ## Q59 implementation · Certification cost and matched negation
+
+[Q67a and Q67d check all 25,137 histories, the 171 marginal stopping errors and the measured cost of certification.](#q67)
 
 The [full run](DATAFLOW.md#q59-full) extends the pilot in two ways. The source store hides the location of rules and charges for searches. The vector panel holds the transfer fixed while changing polarity. The two arms answer different questions. A later [transport control](q59/full/discovery/journal.json) asks what happens if a vector estimate supplies direction inside the purchased evidence.
 
@@ -7522,6 +7528,8 @@ For [OMN-259](q66d/intake/README.md), the initial two collections of 100 documen
 
 ## OMN-268 · Reachable, selected and faithfully delivered answers
 
+[Q67b independently recounts correct choices, faithful returns and receiver corrections.](#q67)
+
 [Data flow](DATAFLOW.md#omn-268) · [Study and code](revisit/README.md) · [Family experiment](revisit/family/README.md) · [Historical votes](revisit/paid/README.md) · [Disjoint occupations](revisit/occupation/README.md)
 
 **Correctness at the receiver alone cannot identify a successful transmission.** A deterministic map that merges two labels can destroy a correct choice and repair a mistaken one. The two events enter final accuracy with opposite signs.
@@ -7730,3 +7738,117 @@ Otherwise buy the remaining 20 keys. On $`N`$ routed reports with $`m`$ expansio
 ```
 
 This follows from each routed report's inclusion probability. It assumes no change to other rows when keys are withheld. In the second experiment $`N=369`$ and $`m=292`$, so the matched expectation was 242.775 faithful correct deliveries. Selective and full acquisition each delivered 253. All 241 routed competitors expanded. The pooled advantage over random allocation does not demonstrate better prioritization within that group. The 14.39% first-pass saving falls to 7.20% including the second decode. These are logical slots, without a wall-time or billing claim.
+
+<a id="q67"></a>
+
+## Q67a–Q67d · What can a decision certify?
+
+[Data flow](DATAFLOW.md#q67) · [Replay and results](q67/README.md) · [Formal specification](../lean/SSMChoiceTree.lean) · [Independent oracle](../../../tools/rbf-field/q67_oracle.py)
+
+### Q67a · Feasible worlds and paid observations
+
+A finite tree may return a value, ask a priced question with finitely many answers, or offer an ordered list. A policy sees its state and the list. It can defer or choose a valid index. Only verified answers constrain the history. Choosing a description records a commitment. The same evidence still permits every world that was compatible before that choice. With sufficient fuel for every branch the bounded interpreter cannot exhaust its fuel. An unanswered request can remain pending.
+
+For a block $`B`$ of reports that describe one event, intersect their sets of compatible slots. Distinct blocks need distinct slots under a one-event-per-slot rule. A matching exists exactly when every subcollection of blocks has enough slots.
+
+```math
+L_B=\bigcap_{i\in B}L_i,\qquad
+\left|\bigcup_{B\in U}L_B\right|\ge |U|
+\quad\text{for every }U\subseteq\pi.
+```
+
+In Q58v, all reports are positive. M allows either morning office and N allows either North shift. Both MMMN and MMNN admit 15 set partitions and 14 with at most three events. Matching leaves **11 and 12**. For example, 0120 would use three different morning slots for MMMN, where only two exist. Under MMNN the third report can use North afternoon. The oracle checks the inequality against explicit assignments. Lean enumerates these finite witnesses.
+
+For the Q59 query retain the relation between event partition and truth. Let $`W(h)`$ denote admissible complete inputs extending verified history $`h`$ and let $`O(w)`$ denote a completed observation. In this experiment the observation is the whole joint answer.
+
+```math
+J_q(w)=\{(\pi(z),t_q(z)):z\in\Omega(w)\}
+\subseteq \mathrm{proj}_1 J_q(w)\times\mathrm{proj}_2 J_q(w).
+```
+
+```math
+\mathrm{cert}(h,a)\iff
+W(h)\ne\varnothing\ \land\
+\forall w\in W(h),\ O(w)=\mathrm{some}(a).
+```
+
+A pending observation blocks this certificate. If all admissible completions return the empty joint relation, the evidence certifies conflict. A fixed nonempty relation can itself allow both truth values, giving a certified unknown. Exhausting the budget gives neither conclusion. With (2,4,?,?) all four completions agree on both projections. The completion (2,4,1,1) permits (00,false), (00,true) and (01,false). Combining the projections invents (01,true). The existing joint reader correctly waits.
+
+| Reports | Complete | Conflicts | Strict projection losses | All histories | Joint answer determined | Premature marginal stops |
+|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 144 | 8 | 9 | 441 | 246 | 18 |
+| 3 | 864 | 132 | 39 | 3,087 | 1,235 | 25 |
+| 4 | 5,184 | 1,304 | 218 | 21,609 | 7,760 | 128 |
+| Total | 6,192 | 1,444 | 266 | 25,137 | 9,241 | 171 |
+
+The [enumeration](q67/oracle.json) checks every complete input and every history against Q59d. The 266 complete inputs measure loss of coupling. The 171 partial histories measure a different risk, stopping when only the marginals are fixed.
+
+### Q67b · Was the correct choice delivered?
+
+For one target equivalence class let $`A`$ mean offered, $`S`$ correctly selected, $`F`$ returned faithfully to that selection and $`D`$ correct at the receiver. Use the same class at all three stages. Require $`S\le A`$ and $`SD=SF`$. No choice earns no fidelity credit.
+
+```math
+\begin{aligned}
+1&=(1-A)+(A-S)+S(1-F)+SF,\\
+D&=SF+(1-S)D.
+\end{aligned}
+```
+
+Sum row indicators before dividing. Split the first term into no route and missing answer on a nonempty menu. The [OMN-268 A → B recount](q67/trace.json) gives 27 absent, 24 missed, 41 corrupted and 51 faithful out of 143. Receiver correctness was 88 because 37 other rows became correct, including 16 whose original menus lacked the target. The 51 faithful deliveries measure preservation of an already correct answer.
+
+### Q67c · Which direction survives widening?
+
+Hold the Q65e near-match branch and predicate and sign scores fixed. Write $`a`$ for the first candidate's sender, $`c_i`$ for the cosine of candidate $`i`$ with the query, $`m_i`$ for the Q56 role margin of candidate $`i`$, and $`I_a(k), I_b(k)`$ for the two sender groups among the first $`k`$ offers. Let $`g`$ and $`\ell`$ be the shared and construction-specific role differences in favor of $`a`$.
+
+```math
+\begin{aligned}
+r_i&=c_i+0.025m_i,\\
+G_k&=\frac{\max_{i\in I_a(k)}r_i-\max_{i\in I_b(k)}r_i}{0.025},\\
+H_k&=g+1.5\ell+\lambda G_k,\qquad
+\lambda=\begin{cases}4&\text{low competition},\\0.5&\text{otherwise}.\end{cases}
+\end{aligned}
+```
+
+Use sender $`a`$ for positive $`H_k`$ and the other sender for negative values. At zero use the first maximum reference score on that prefix. Q65e takes $`k`$ equal to the purchased width. The prefix arm uses nine for the sender calculation only. The guarded arm uses nine if the narrow choice and the forecast verb with predicted polarity both have both actor orders there. Otherwise it recomputes on the full purchased menu. Within the chosen sender, rank by the unchanged Q65e field score. Both controls coincide with Q65e at nine offers.
+
+A separate exploratory arm penalized the learned proposal score $`p_v`$ only under competition. With the original within-sender score $`L_i`$ and verb $`v_i`$,
+
+```math
+L'_i=L_i-0.05\,\mathbf{1}_{\mathrm{competition}}\min(1,\max(0,p_{v_i})).
+```
+
+The [background audit](q67/binding.json) shows why this can fail. The proposal head ranked the asserted verb first on 53 of 241 routed paired competitors. The penalty repaired two paired reports and harmed 16. The guarded sender repaired one report on the first archive and tied Q65e on both remaining panels. The fresh 76 versus 75 for the penalty spans eight dependent blocks and is exploratory.
+
+For $`n`$ routed reports and $`b`$ extensions, uniform random allocation of exactly $`b`$ extensions has expected faithful count below. Here $`u_{ik}`$ is the observed faithful indicator at width $`k`$. Dependence between allocations does not affect this expectation.
+
+```math
+\mathbb E[T]=\sum_{i=1}^{n}
+\left[\left(1-\frac{b}{n}\right)u_{i9}+\frac{b}{n} u_{i,29}\right],
+\qquad C_{\mathrm{first}}=9n+20b.
+```
+
+With $`n=94`$ and $`b=68`$, the matched random expectation was 70.30. Selective and wide Q65e each delivered 75 of all 96. The saving was 520 of 2,726 first-pass slots and 520 of 5,452 with the full return.
+
+### Q67d · Cost of stopping and stability of a choice
+
+For known addresses, unit costs and a uniform distribution on complete inputs, let $`m(h)=|W(h)|`$. Minimize the total number of remaining reads across these completions. A read at an unopened address costs one unit in each completion. Each child accounts for just the completions giving its answer.
+
+```math
+C(h)=
+\begin{cases}
+0 & \text{if the joint observation is certified},\\
+m(h)+\displaystyle\min_{i\ \mathrm{unread}}\sum_{v\in V_i}C(h[i\gets v]) & \text{otherwise}.
+\end{cases}
+```
+
+All reads, fixed order with certification and the optimum used 36,000, 33,666 and 31,028 logical reads. In the separate hidden-address journal test, the meter charges two credits for inventory and seven plus three per retrieved and verified body. Fixed-order certification used 28,008 versus 31,488 credits, skipping 348 bodies across 208 of 384 journals. Each result replayed. One credit below each measured stop, the reader deferred in all 384 cases. The proof of pruning preserves the named terminal value for admitted handlers. It saves a completed request and gives strict charge savings if the omitted request had positive price. It need not preserve the trace.
+
+The Lean replay theorem assumes equal answers for every request and arity. A separate sufficient test for a fixed strictly winning score $`i`$ under simultaneous perturbations, and for a threshold $`t`$, is
+
+```math
+|s'_k-s_k|\le\epsilon_k,\qquad
+s_i-s_j>\epsilon_i+\epsilon_j\ (j\ne i),\qquad
+|s-t|>\epsilon.
+```
+
+These inequalities require the same offers and upstream branches. The formal stability lemmas use signed integers. The [two floating-point passes](q67/drift.json) use observed changes, with scores centered on the same candidate. All 188 Q65e report-width comparisons cleared the observed within-sender margin and the measured sign, competition, anchor and sender thresholds. Ties or larger future changes have no certificate from this experiment. Agreement here does not establish future equality or semantic correctness.

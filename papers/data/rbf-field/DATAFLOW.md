@@ -2,6 +2,8 @@
 
 **Current SSM default** · [Q65e inference and compatibility](#q65e-default) · [Install and verify the SSM model weights](weights/README.md) · [Equation PDF through Q66d](SSM-Tectonic-recheck.pdf)
 
+[Q67a–Q67d · Event choices and certified stopping](#q67) · [Results and replay](q67/README.md) · [OMN-259 prose](q67/prose/README.md)
+
 [OMN-269–275 · Replay, direction and vocabulary](#omn-269-275) · [Calibration](followup/calibration/README.md) · [Vector fit](followup/vector/README.md) · [Lexical evidence](followup/lexical/README.md) · [Expansion](followup/expansion/README.md)
 
 [OMN-268 · Reachability, selection and delivery](#omn-268) · [Replay and decisions](revisit/README.md)
@@ -2678,6 +2680,8 @@ The [overlap audit](q58/history.json) found no identical report text in the revi
 
 ## Q58 validation · When do several reports identify one event?
 
+[Q67a independently checks the 11 and 12 feasible partitions by matching reports to slots.](#q67)
+
 **The verified reader replicated. The vector grouping error also replicated.** Searching the frozen candidate lists against the source gave **384/384** correct answers in each fresh wave, compared with 382/384 in each original wave. With all timing and copy notes requested, the vector system merged every same-site reciprocal pair, even when both decoded facts were correct in 40 of those 48 pairs.
 
 [Protocol](q58v/PLAN.md) · [Math](MATH.md#q58-validation) · [Code and replay](q58v/README.md) · [Paired results](q58v/results.json) · [Verification](q58v/tests.txt)
@@ -3075,6 +3079,8 @@ A [post-lock stress test](q59/bridge.json) applied the direction errors of the 1
 <a id="q59-full"></a>
 
 ## Q59 implementation · Find the rule and check what was negated
+
+[Q67a and Q67d check all 25,137 histories, the 171 marginal stopping errors and the measured cost of certification.](#q67)
 
 **A proof needs a reliable record of which documents exist. A signed score needs a reliable account of which participants and which assertion its sign belongs to.** We tested these requirements separately and then replayed the purchased evidence through the codec. The [locked protocol](q59/full/PLAN.md), [replay guide](q59/full/README.md) and [derivations](MATH.md#q59-full) extend the [pilot](#q59). Q56 remains the automatic selector.
 
@@ -5237,6 +5243,8 @@ No human prose was acquired or adjudicated for this comparison. Both looks remai
 
 ## OMN-268 · At what stage did the right answer disappear?
 
+[Q67b independently recounts correct choices, faithful returns and receiver corrections.](#q67)
+
 [Equations](MATH.md#omn-268) · [Study and offline replay](revisit/README.md) · [Family transfer](revisit/family/README.md) · [Historical schedules](revisit/paid/README.md) · [Disjoint titles](revisit/occupation/README.md) · [New messages](revisit/messages/README.md)
 
 **A correct return can hide a failed transmission.** On 143 property sets, the sender selected 92 correct families and the receiver returned 88. Only 51 correct decisions survived. The receiver changed 41 correct selections into errors and accidentally corrected 37 mistakes. Sixteen of those corrections produced a target missing from the sender's menu.
@@ -5354,3 +5362,56 @@ The [lexical comparison](followup/lexical/README.md) expands the inventory on bo
 The [160-case challenge](followup/lexical/stress-scores.json) shows the limit. Active wording delivered 32/32, passive 18/32 and recipient-first 31/32, with both directions available. The other 64 targets contained a name or predicate absent from the expanded dictionary. The pooled reader substituted 57 answers and omitted seven. Its second pass preserved **all 72 wrong selections**, including the 15 reversals. The narrow typed source grammar preserved the literal forms on the 64 simple absence cases and deferred on the 96 other constructions.
 
 A [retrospective coverage check](followup/lexical/support.json) withheld the 57 substitutions without losing an original success when supplied every token ID, including zero-weight positions. Using only positive pieces also dropped three correct original reports. Neither test resolves the 15 direction errors. Validate the coverage rule on fresh data before considering it for inference. OMN-259 remains unopened.
+
+<a id="q67"></a>
+
+## Q67a–Q67d · Where does a correct event disappear?
+
+[Plan](q67/PLAN.md) · [Frozen reader comparison](q67/FREEZE.md) · [Reproduction guide](q67/README.md) · [Equations](MATH.md#q67) · [Public prose and generated cases](q67/prose/README.md)
+
+**Decision.** Keep Q65e at 29 offers as the default. In the controlled comparison, buying extra candidates selectively matched wide Q65e's accuracy on every panel at lower menu cost. The guarded sender improved one archived report and tied on the paired and fresh panels. The competing-verb discount lost 14 net deliveries in the paired archive. Neither change warrants promotion.
+
+### Q67a and Q67b · Separate evidence from selection
+
+The [finite Lean model](../lean/SSMChoiceTree.lean) distinguishes a paid observation, an ordered offer and a return. A policy can defer. A missing response remains pending. An answer must be the same on every admissible completion of the evidence before the reader can certify it. The [independent enumerator](q67/oracle.json) confirms 11 and 12 feasible Q58v partitions after distinct-slot matching, then checks 6,192 complete Q59 inputs and all 25,137 histories. In 171 histories, identity and truth each looked settled as sets but the permitted combinations could still change. The existing reader retained the necessary joint relation.
+
+For OMN-268 the A → B property trial offered the right answer on 116 of 143 rows. The reader selected 92 correctly. Of those, 51 survived and 41 changed. The receiver also corrected 37 other rows, including 16 outside the sender menu. Thus 88 receiver hits included just 51 faithful deliveries. [The recount](q67/trace.json) preserves the historical policy before replaying any new arm.
+
+In the two OMN-275 trials, widening changed 55 and 96 indices but only five senders. Rows 89 and 339 of the first trial and 78 of the paired trial were repairs. First-trial row 298 was a harm. Paired row 13 remained wrong. Row 298 had both choices in the first nine. Row 339 gained the missing reverse denial at zero-based index 9. Locking direction unconditionally can prevent this repair.
+
+### Q67c · Trace one report from input to readback
+
+| Stage | What the experiment does | Evidence |
+|---|---|---|
+| S0–S1 | Keep the two archived development panels, the eight-block synthetic challenge and the source audit separate. Pin input order and model data. | [Challenge](q67/challenge.json), [vectors and prompts](q67/embeddings.json), [hashes](q67/SHA256SUMS) |
+| S2–S12 | Retain the existing representation, lens, chart, signed scores, occupancy and recognition paths. The intervention starts with the existing single-query event route and menus. No upstream refit enters the vector test. | [Selector](../../../tools/rbf-field/q67_reader.py), [historical comparison](q67/trace.json) |
+| S13 | Buy nine keys. Use the frozen paired rule to buy 20 more for competition, missing forecast support or one-sided evidence. Run fixed budgets separately. Keep a failed event route in the denominator. | [Replay](../../../tools/rbf-field/q67_replay.py), [first loss by stage and direction](q67/attribution.json) |
+| S14 | Save the purchased menu digest, index, six fields and surface caption before any readback. Select from the same ordered offers for all arms. | [First archive](q67/first.json.gz), [paired archive](q67/paired.json.gz) |
+| S15 and return | Reuse the selected caption's actual embedding, generate a new menu, run the fixed Q65e receiver, and check passive sender readback separately. Compare against the original choice and the intended event. | [Pass A](q67/live-1.json.gz), [pass B](q67/live-2.json.gz) |
+| Local audit after S15 | Recount choices, score only after commitment, retain repair and harm indices, and replay journal and transport controls offline. | [Drift](q67/drift.json), [scope and binding](q67/binding.json), [source decisions](q67/prose/SOURCE.md) |
+
+All scores below use the same revised selective acquisition rule and the full receiver. The five loss columns for Q65e are mutually exclusive. No routed menu lacked the target under this rule. A sender error takes precedence when a different verb was also selected.
+
+| Panel | Reports | No event route | Target absent on route | Sender excluded target | Lost in ranking | Correct then corrupted | Faithful Q65e | Q56 | Prefix | Guarded | Verb discount |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| [First](q67/first.json) | 384 | 0 | 0 | 22 | 5 | 0 | 357 | 219 | 356 | 358 | 356 |
+| [Paired](q67/paired.json) | 384 | 15 | 0 | 51 | 65 | 0 | 253 | 152 | 253 | 253 | 239 |
+| [Fresh](q67/live-1.json) | 96 | 2 | 0 | 7 | 12 | 0 | 75 | 38 | 74 | 75 | 76 |
+
+**Predicate binding.** On 116 paired misses the overlapping counts were 76 wrong predicates, 51 wrong participant orders and five wrong polarities. Of the predicate errors, 12 occurred on clean reports and 64 under competition. In 38 of those 64 the reader chose the actual competing verb. On fresh reports it did so in 10 of 11 verb errors. The learned proposal score also favors the asserted verb in some reports. The discount repaired three fresh decisions and harmed two. On the paired archive it repaired two and harmed 16. The next control should bind a predicate to its own participants and assertion before applying any discount.
+
+**Routing.** A [separate diagnostic](q67/route.json.gz) retried the event reader when prose won and event was second. It restored the offer on all 17 misses. Only six of 15 archived and neither fresh event survived selection and readback. It added no proposals on the 316 nonassertion controls. The original router already chose event on 276 of them. These are proposals. Only the source and premise checks can license an assertion.
+
+**Cost and transport.** On the fresh panel the gate expanded 68 of 94 routed reports. It used 2,206 first-pass slots versus 2,726 at fixed width, or 4,932 versus 5,452 including return menus. The passive probes add three separate lookups per routed report on both arms. Uniform random widening at matched first-pass cost gave 70.30 expected faithful facts. The full receiver reproduced every selected frame on the three panels, including errors. The lossless codec recovered 864 of 864 report and vector records. Neither result establishes that a bare vector reconstructs the original wording.
+
+### Q67d · Certified stopping and repeated measurements
+
+Under a uniform logical inventory, full, fixed certified and adaptive certified schedules used 36,000, 33,666 and 31,028 reads. The adaptive optimum assumes known addresses. In the separate 384-journal test with hidden addresses, fixed-order certification preserved every joint answer and saved 3,480 of 31,488 credits. All 384 results passed verification and replay. Reducing the budget one credit below the observed stop produced 384 deferrals. The meter covers acquisition and body verification. Independent audit replay is outside that meter.
+
+Both Cloudflare BGE-M3 CLS passes used the same 96 reports. Query vectors were identical. Of 462 first-pass keys, 96 changed, and of 227 additional feedback inputs, 35 changed. The largest absolute change in a centered cosine difference was 0.00022248. The 188 routed report-width pairs passed the observed Q65e margin comparison. No route, menu, purchase, selection or readback changed, including the 91 distinct shared return captions. This is observed repeatability on one panel. The formal replay result requires equal answers from the handlers.
+
+### OMN-259 · What the available prose supports
+
+The [human annotation audit](q67/prose/README.md) covers 787 ConanDoyle-neg development sentences and 253 FAMuS development pairs. With human scope, a cue-based verb diagnostic reduced unmarked tokens flagged from 435 to 224 while retaining 57 marked verbs. In FAMuS, 109 sources supplied a role absent from the report, and 40 reports supplied a role absent from the source. These are scope and availability controls. Neither collection labels every required SSM field.
+
+The [400 generated reports](q67/prose/SOURCE.md) fill the remaining development cases. Q65e matched 200 of 300 asserted events and 178 of 260 complete asserted reports. A source-only receipt rule kept the verb “receive” and recovered 20 more events and reports. Both returned zero unsupported assertions on the 140 other reports. Both missed every event day on the 40 time-qualified cases. Both stayed silent on explicit absence and missing evidence alike. Keep these cases out of independent agreement and power estimates. The [confirmation and replication criteria](q66c/PLAN.md) remain in force.

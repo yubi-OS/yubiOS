@@ -10,6 +10,7 @@ from q66d_annotations import sample
 
 def test_synthetic_only():
     rows = q.panel()
+    assert rows == json.loads((q.ROOT / "synthetic-rows.json").read_text())
     assert q.synthetic_summary() == json.loads((q.ROOT / "synthetic.json").read_text())
     assert len({row["text"] for row in rows}) == len({row["id"] for row in rows}) == 400
     assert Counter(r["collection"] for r in rows) == {"A": 200, "B": 200}
