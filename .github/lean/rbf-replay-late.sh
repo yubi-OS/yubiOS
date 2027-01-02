@@ -29,6 +29,7 @@ verify() {
 verify "$data/q66b/study.sha256" 82
 verify "$data/q66c/study.sha256" 39
 verify "$data/q66c/trial/study.sha256" 61
+verify "$data/REPLAY-OUTPUTS.sha256" 56
 
 # Verify inputs before --repeat, which can create missing panel outputs.
 # check_rbf_later.py also rebuilds the Q66b vector scores and Q66c trial
@@ -51,7 +52,7 @@ echo 'Public replay Q66c source trial'
 "$python" -B "$tools/q66c_source_trial.py"
 
 echo 'OMN-250 registered sources and complete held-out recount'
-(cd "$data/q66d/partition" && sha256sum --strict -c SHA256SUMS)
+(cd "$data/q66d/partition" && verify SHA256SUMS 14)
 "$python" -B "$tools/partition_panel.py"
 "$python" -B "$tools/partition_panel.py" --contributors
 "$python" -B "$tools/partition_replay.py" recount

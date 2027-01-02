@@ -19,6 +19,10 @@ The 253-file inventory now includes 234 main pytest modules, nine legacy pytest 
 
 The [input guide](REPLAY-INPUTS.md) covers the seven Q65e–Q66c kits. The [Q66d extension](q66d/REPLAY.md) reproduces the individual choices and receiver traces. [OMN-250](q66d/partition/README.md) adds the complete partition, input, cosine and readback comparison. The hosted job links above refer to the older reviewed revision only.
 
+The shared SSM runner and the sibling research checks passed locally. The full [Q46 numerical replay](../../../tools/rbf-field/Q46.md#full-input-replay) also matched all eight reference files byte for byte, from the frozen lock through the independent checks. The shared late runner checks [56 output digests](REPLAY-OUTPUTS.sha256) and [14 partition digests](q66d/partition/SHA256SUMS) before the respective recounts. Removing the last entry from either manifest failed verification.
+
+The [149-page equation PDF](SSM-Tectonic-recheck.pdf) and [build receipt](q66d/equations.json) cover 2,854 expressions in MATH.md and 219 in DATAFLOW.md at [c6c9e165](https://github.com/yubi-OS/yubiOS/commit/c6c9e1657ed6161984b3333f60a44cc70a77df49). MathJax and Tectonic processed all 3,073. Each expression links to its Markdown source. This verifies typesetting only.
+
 ## Q66d local replay at 62a2d24c
 
 The [Q66d tree](https://github.com/yubi-OS/yubiOS/commit/62a2d24ccd49ae5d5d9ef9e11c426cc3b9d9b43a) added eight files with 132 passing tests. The local replay covered **250 files**. Across 231 main and nine legacy pytest files, 2,044 main and 63 legacy tests passed. The same four optional Q46 tests skipped. Two standalone scripts, seven sibling scripts and the direct question index check passed. The inventory and decision guards passed, including checks for failed replications. The full index resolved 77 entries and 241 evidence links.
