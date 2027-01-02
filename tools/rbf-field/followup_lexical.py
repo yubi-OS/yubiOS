@@ -393,6 +393,6 @@ if __name__ == "__main__":
                 name,
                 c["offered"],
                 c["direct"],
-                c["closed_faithful"],
+                c.get("closed_faithful", "n/a"),
                 c["expanded_faithful"],
             )
