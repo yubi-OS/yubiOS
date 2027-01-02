@@ -12,6 +12,8 @@ The revised local suite passed **2,282 tests with zero skips**. The inventory co
 
 A clean Git export of the [offline inputs](SPLIT-ASSETS.md) reproduced all 145 files and four concatenated hashes with socket access disabled. Missing and damaged copies failed verification. All 12 formerly unresolved document links in nine guides now have tracked targets. Both architecture anchors resolve. The [optional parser](q66d/SPAN.md) reproduced all four panels of stored arcs. Hosted status for this revision must be checked separately.
 
+The [155-page equation catalogue](SSM-Tectonic-recheck.pdf) and [build receipt](q66d/equations.json) cover [the source revision](https://github.com/yubi-OS/yubiOS/commit/14d0bc742c94a999ac26ce459fb97eb68b5afed7). All 3,210 expressions passed Markdown, MathJax and Tectonic checks, including 2,991 in MATH.md and 219 in DATAFLOW.md. All 3,210 equation links were checked. Tectonic reported zero warnings. All five diagrams rendered locally. These checks cover typesetting only.
+
 ## Local verification of OMN-268
 
 [Reproduce the comparison](revisit/README.md) · [All 32 digests](revisit/SHA256SUMS) · [Shared runner](../../../.github/lean/rbf-replay-late.sh)
