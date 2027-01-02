@@ -1,5 +1,7 @@
 # RBF field study: the five-paper data flow on live embeddings
 
+[OMN-268 · Offers, selections and delivery for Q17–19 and Q29–38](revisit/README.md)
+
 [OMN-250 · Disjoint fit and returned facts](q66d/isolation/README.md) · [OMN-259 · Independent validation intake](q66d/intake/README.md)
 
 [Recovery audit and failed trials](recovery-audit/README.md) · [Before Q47](recovery-audit/early/README.md) · [Additional coefficients](recovery-audit/weights/README.md) · [Receiver follow-up](recovery-audit/return/README.md)

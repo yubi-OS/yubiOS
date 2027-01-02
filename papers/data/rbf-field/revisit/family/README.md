@@ -55,11 +55,11 @@ The generated rows use [archived Q17 texts and re-embeddings](../../applied/) re
 
 For the separate controlled channel, we embedded [six explicit family captions](PLAN.md) with Cloudflare Workers AI BGE-M3 CLS. A native RBF receiver interpreted the Intangible caption as CreativeWork. It recognized the other five. In A → B properties, 27 answers were unavailable, 24 available but unselected and 41 correct selections corrupted. Of the remaining 51, all were selected and delivered correctly. A further 37 incorrect choices became correct when the receiver changed the family. Sixteen of these targets were absent from the four slots. A raw receiver score can therefore exceed the number of correct answers the sender actually offered in a subgroup.
 
-**Post-score diagnostic.** Keeping the six [caption vectors](frames.f32) and sender decisions fixed, we tried [alternative receivers](receiver.json). The powered RBF made the same substitution. Nearest and plurality recovered Intangible but changed Action to CreativeWork and Event, respectively. Each frozen four-slot selector returned all six families correctly. On the same A → B property decisions, this preserved 92 correct selections and 51 mistakes. This tests six repeated symbols. None of those additional rows is a new independent caption or evidence of general prose reconstruction. A new comparison should vary the paraphrases and reserve entire wording families before comparing receivers. No defaults changed.
+**Post-score diagnostic.** Keeping the six [caption vectors](frames.f32) and sender decisions fixed, we tried [alternative receivers](receiver.json). The powered RBF made the same substitution. Nearest and plurality recovered Intangible but changed Action to CreativeWork and Event, respectively. Each frozen four-slot selector returned all six families correctly. On the same A → B property decisions, this preserved 92 correct selections and 51 mistakes. This tests six repeated symbols. None of those additional rows is a new independent caption or evidence of general prose reconstruction. The [follow-up](../messages/README.md) varies the wording using separately written messages. No defaults changed.
 
 ## Offline verification
 
-Use [the research environment](../../../../../.github/lean/requirements-research.txt) and the [original bank](../../width/bge-m3-bank.zip). From the repository root run
+Use [the research environment](../../../../../.github/lean/requirements-research.txt) and the [original bank restoration](../README.md). From the repository root run
 
 ```bash
 set -euo pipefail

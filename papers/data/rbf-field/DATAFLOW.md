@@ -2,6 +2,8 @@
 
 **Current SSM default** · [Q65e inference and compatibility](#q65e-default) · [Install and verify the SSM model weights](weights/README.md) · [Equation PDF through Q66d](SSM-Tectonic-recheck.pdf)
 
+[OMN-268 · Reachability, selection and delivery](#omn-268) · [Replay and decisions](revisit/README.md)
+
 [OMN-250 · Isolated fit](#omn-250-fit) · [Reproduce the fit](q66d/isolation/README.md) · [OMN-259 · Human intake](q66d/intake/README.md)
 
 [Recovered scores and coefficients](recovery-audit/README.md) · [Q18 and return tests](#recovery-audit) · [Before Q47](recovery-audit/early/README.md)
@@ -5224,3 +5226,75 @@ The [Q65e historical control](q66d/isolation/cloud/control.json) used the same 1
 The [offline intake kit](q66d/intake/README.md) binds the ordered sampling frame, inclusion and exclusion decisions, convention files, evidence of permission, source metadata and development history. It checks cross-collection and cross-look collisions even for eligible documents that are never sampled. The [blank forms](q66d/intake/forms.json) contain no participant records.
 
 No human prose was acquired or adjudicated for this comparison. Both looks remain closed. A custodian still needs permissioned collections, a powered design grounded in separate development observations, independent double annotation, agreement measurements and adjudication. The controlled OMN-250 clauses cannot enter this benchmark.
+
+<a id="omn-268"></a>
+
+## OMN-268 · At what stage did the right answer disappear?
+
+[Equations](MATH.md#omn-268) · [Study and offline replay](revisit/README.md) · [Family transfer](revisit/family/README.md) · [Historical schedules](revisit/paid/README.md) · [Disjoint titles](revisit/occupation/README.md) · [New messages](revisit/messages/README.md)
+
+**A correct return can hide a failed transmission.** On 143 property sets, the sender selected 92 correct families and the receiver returned 88. Only 51 correct decisions survived. The receiver changed 41 correct selections into errors and accidentally corrected 37 mistakes. Sixteen of those corrections produced a target missing from the sender's menu.
+
+### Carry three records through the pipeline
+
+| Stages | What the replay records | What it can establish |
+|---|---|---|
+| S0–S1 | Ordered inputs, partitions, raw embedding identities and signed cosine differences. Separate new caption vectors from historical vectors. | Compare the same observations. Keep truth outside inference and charge every purchased scalar. |
+| S2–S5 | Refit the native and lensed family scores inside five reference folds. For occupations keep the Q29 prior and its matched-field answer law. | The family scoring weights transfer to three held families at a time. The final inventory still supplies anchors for all six. |
+| S6–S9 | Hold geometry fixed within a menu comparison. Log local alternatives, request order, response permutations and the exact subset masks on the new occupation panel. | No new curve, atom or spectral fit. A correct offer measures opportunity. Shuffling responses tests whether the specific pairing matters. |
+| S10–S12 | Count the family menu, every winning paid subset on the four-reading panel, and prefix leaders. Check historical witnesses separately from unrestricted rankings. | A correct raw logit can fail the evidence rule. The post-score witness never chooses an answer. |
+| S13 | Freeze one choice per reader and row. Compare readers on the same purchases before comparing buyers at equal cost. | Count repairs and harms separately. A retained answer still costs its full purchase. |
+| S14–S15 | Read generated Q17 text where it exists. For controlled channels render the chosen label as a fixed message and re-embed it. The receiver has no access to the original query. | Measure agreement with the selection and correctness against the target separately. The historical occupation studies have no measured text return. Keep those cells unavailable. |
+
+The three records are the offered answers, the selected answer and the receiver's answer. A faithful correct delivery requires agreement of the last two with truth. No SOS or MCP call enters replay. Fresh Cloudflare embeddings are stored with their message order and checksums.
+
+### Q17–19 · Separate the menu, the learned score and the response
+
+The two held panels use [separate fits](revisit/family/models.json). Fit A trained on Action, Event and Organization, then held out CreativeWork, Intangible and Place. B reversed the assignment. Both scored every query before the evaluator filtered by family. The rows below use the original six-caption receiver. Do not combine fits by looking at the correct label.
+
+| Held set | N | Reachable with 2 → 4 offers | Selected correctly with 2 → 4 | Preserved from 4 | Correct after readback |
+|---|---:|---:|---:|---:|---:|
+| A → B properties | 143 | 90 → 116 | 88 → 92 | 51 | 88 |
+| B → A properties | 77 | 37 → 54 | 35 → 38 | 38 | 38 |
+| A → B definitions | 173 | 138 → 162 | 137 → 145 | 64 | 69 |
+| B → A definitions | 81 | 72 → 80 | 72 → 75 | 75 | 75 |
+
+Adding nearest and nine-neighbor offers recovered 9 and 3 new property targets while displacing 5 and 0 existing successes. On the second panel the simple plurality vote selected 49 correct families versus 38 for the shared score. The most frequent transmission error came from reading the Intangible caption as CreativeWork. Only six different messages were sent.
+
+The [actual generated Q17 returns](revisit/family/choices.json) tell a separate story. On 12 labeled examples the native path preserved five of nine correct decisions. Its sixth correct return was accidental. The lensed path preserved four of ten. The three unlabeled examples contribute only to fidelity checks.
+
+Q19's combined queue paid for 44 contexts on the full panel of 220. Keep the 61 unavailable cases in the denominator. Fusion increased correct selections from 137 to 143 under fit A and 131 to 136 under B. Preserved correct choices increased by six and five. Correct final labels including accidental fixes stayed at 133 and 128. Eight permutations of the same responses yielded 141–148 and 136–141 correct selections. The paired responses showed no consistent advantage. Retaining all earlier options raised reachability from 176 to 182 after fusion, yet correct selections fell to 139 and 135.
+
+### Q29–38 · Hold the purchases fixed before changing the buyer
+
+The [historical recount](revisit/paid/decisions.json.gz) checks 91 readouts on 12 schedules per direction. For original and reverse titles respectively, the following comparison holds the cost at 705 Importance readings. A paired vote counts every purchased answer. The Q35 reader instead keeps a legal subset selected using the Q33 readout.
+
+| Buyer and readout | Reachable on some paid subset | Correctly selected | Increment in selection | Text delivery |
+|---|---:|---:|---:|---|
+| Greedy, paired vote | 329 / 286 | 309 / 265 | Baseline | Unmeasured |
+| Q35 purchases, paired vote | 348 / 310 | 310 / 272 | +1 / +7 | Unmeasured |
+| Same Q35 purchases, retained vote | 348 / 310 | 325 / 287 | +15 / +15 | Unmeasured |
+
+- **Q29–31.** Plurality across prefixes raised Q29 long-search results from 300 to 309 and 265 to 268. It hurt on Q35 orders. The Q31 gate left the Q30 spherical totals unchanged at 705, trading two gains for two losses in reverse.
+- **Q32–36.** Reranking fixed Q32 purchases with Q33 changed 306 / 261 to 308 / 270. Q34 verification removed 4 / 18 correct raw choices that lacked any winning paid subset. Retaining Q35 subsets repaired 17 / 21 all-answer errors and harmed 2 / 6. Q36 memory then blocked three original successes and rescued none.
+- **Q37–38.** Charge 705 scalar slots separately from 705 pairs costing 1,410 slots. The adaptive kernel repaired one fixed-kernel error in each panel at each price. The historical primary bounds still touch zero. These are reused decisions. No pass or failure has been relabeled.
+
+### A separate common-bank comparison
+
+[Freeze the partition](revisit/occupation/lock.json) before fitting. All 190 five-digit families containing a changed title are excluded from training, including 263 unchanged relatives. The common training bank has 366 titles from 241 other families. The 117 original and 126 reverse evaluation titles share neither a family nor an exact embedding. This split revisits known data with tighter separation. It does not supply a new ontology.
+
+With four paid scalars per title, the full native vote gave these results on O*NET 30.3. The activity receiver reads one group sentence against 22 headings. “Kept” requires the selected answer and its readback both to be right. Net counts subtract title-only delivery on the same channel.
+
+| Buyer | Reachable | Selected | Kept | Net kept per 100 reads |
+|---|---:|---:|---:|---:|
+| Fixed hash order | 63 / 72 | 61 / 68 | 50 / 54 | +1.50 / +0.40 |
+| Immediate gain | 65 / 79 | 64 / 72 | 52 / 57 | +1.92 / +0.99 |
+| Information gain | 75 / 84 | 68 / 75 | 57 / 58 | +2.99 / +1.19 |
+
+Averaging all subset posteriors on the same immediate-gain purchases added zero and one faithful correct deliveries. Changing to information purchases while keeping the full vote added five and one. The latter paired 95% intervals were −0.75 to +9.32 and −3.23 to +4.96 percentage points. Neither contrast established improvement in both panels. The [complete ledger](revisit/occupation/scores.json) includes both editions, both channels, stopping and paired Level controls.
+
+### Do receiver repairs transfer?
+
+Both learned family receivers preserved the original six captions in a diagnostic. We then [locked 56 separately written messages](revisit/messages/PLAN.md) before embedding. A preserved five of six explicit labels and five of six descriptions. B preserved six and four. The six-caption result did not generalize.
+
+For occupations, averaging the three frozen reference views raised descriptive fidelity from 16/22 to 21/22. It tied headings alone on explicit wording at 22/22. The planned positive gain in each style failed. Correctly transmitting the group does not establish that the original occupation decision was right. There is no human prose result here. OMN-259 remains separate and Q65e remains the default.

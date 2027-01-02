@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q66d
 If GitHub fails to render the math, **[open the equation PDF through Q66d](SSM-Tectonic-recheck.pdf)**.\
+[OMN-268 · Reachability, selection and delivery](#omn-268) · [Replay and decisions](revisit/README.md)
+
 [OMN-250 · Isolated fit](#omn-250-fit) · [Reproduce the fit](q66d/isolation/README.md) · [OMN-259 · Human intake](q66d/intake/README.md)
 
 [Recovered scores and coefficients](recovery-audit/README.md) · [Q18 and return tests](#recovery-audit) · [Before Q47](recovery-audit/early/README.md)
@@ -7513,3 +7515,122 @@ The [post-score audit](q66d/isolation/audit.json) compared the archived query em
 Here the two candidates differ only in participant order and contain the target pair. The target won 17/18 cosine comparisons and 18/18 ridge sign comparisons. Neither statistic was used to rerank. All five receipt errors involve the same grammatical configuration. Counts from these related comparisons do not establish independent gains.
 
 For [OMN-259](q66d/intake/README.md), the initial two collections of 100 documents at each of two looks would need 400 documents and 800 independent document reviews before adjudication. The [planning simulation](q66d/POWER.md) produced zero joint passes in 1,024 runs at a five-point gain. Its reported upper 95% Monte Carlo bound was 0.00374, far below the required 0.80 under those assumptions. Real cluster sizes and dependence must be measured on disjoint development material before registering a powered design. These are planning calculations. No human agreement estimate exists.
+
+<a id="omn-268"></a>
+
+## OMN-268 · Reachable, selected and faithfully delivered answers
+
+[Data flow](DATAFLOW.md#omn-268) · [Study and code](revisit/README.md) · [Family experiment](revisit/family/README.md) · [Historical votes](revisit/paid/README.md) · [Disjoint occupations](revisit/occupation/README.md)
+
+**Correctness at the receiver alone cannot identify a successful transmission.** A deterministic map that merges two labels can destroy a correct choice and repair a mistaken one. The two events enter final accuracy with opposite signs.
+
+### Partition the errors before measuring gains
+
+Let $`y`$ be the target, $`M`$ the legal menu, $`s\in M`$ the frozen selection and $`r`$ the receiver output. The indicators below describe reachability, selection, fidelity and received correctness. All four use the same denominator.
+
+```math
+A=\mathbf{1}\{y\in M\},\quad S=\mathbf{1}\{s=y\},\quad
+F=\mathbf{1}\{r=s\},\quad D=\mathbf{1}\{r=y\}.
+```
+
+The primary delivered success is $`K=SF`$. Because $`S\le A`$, every input belongs to exactly one of four disjoint sets.
+
+```math
+1=(1-A)+(A-S)+S(1-F)+K.
+```
+
+These terms count missing targets, missed selections, corrupted correct selections and correct selections preserved. An accidental correction $`X=(1-S)D`$ may fall in either of the first two sets. A faithful error contributes to $`F`$ and never to $`K`$.
+
+```math
+D=K+X,\qquad D-S=X-S(1-F),\qquad F=K+(1-S)F.
+```
+
+In [143 held property sets](revisit/family/summary.json), the four counts were 27, 24, 41 and 51. The 37 accidental corrections include 16 targets absent from the sender menu. Hence 92 correct selections became 88 correct returns even though only 51 were preserved. For a fixed deterministic label channel $`g`$ the strongest possible faithful sender is bounded pointwise by
+
+```math
+K\le A\,\mathbf{1}\{g(y)=y\}\le A.
+```
+
+This bound is attainable with hindsight when every offered class is selectable. The same bound need not hold for $`D`$. When there is no observed return, leave $`F,D,K`$ undefined. A replay certificate for a selected class cannot supply them.
+
+### Changing the menu and changing the questions
+
+For [Q17–19](revisit/family/PLAN.md), let the first two offers be the native and lensed RBF winners. Append nearest native reference and the native plurality among nine neighbors. For each family use the two normalized RBF scores, two maximum cosines and two nine-neighbor shares. Each fit learns one six-component weight vector from five out-of-fold reference partitions in just three training families. Use the frozen training mean and scale to obtain $`z_c`$. Choose the highest score among the offered labels with the first offered slot winning ties.
+
+```math
+\ell_c=w^\top z_c,\qquad
+\hat s(M)=\arg\max_{c\in M}\ell_c,\qquad
+A(M_4)-A(M_2)=\mathbf{1}\{y\in M_4\setminus M_2\}.
+```
+
+The larger menu has nonnegative availability gain. Its paired selection gain can be negative. On the two held property panels, 26 and 17 new answers became available. The larger menu repaired 9 and 3 selections and displaced 5 and 0 correct ones. Q19's fusion can also remove earlier offers. Unioning both menus restores them, but a maximum across two separately normalized inputs need not be calibrated.
+
+For the [historical occupation audit](revisit/paid/README.md), each paid history $`H`$ defines a different menu. Let $`v(B)`$ be the native paired vote after the ordered subsequence $`B`$. Include the title-only decision.
+
+```math
+M_{\rm pre}(H)=\{v(H_{1:j}):0\le j\le |H|\}
+\subseteq M_{\rm paid}(H)=\{v(B):B\subseteq H\}.
+```
+
+The historical audit searches for a winning witness. The four-reading experiment checks all 16 masks. Q30–31's spherical path and Q35's retained leaders have their own recorded prefixes. A high unconstrained logit is not a native witness. All 4 and 18 correct raw Q34 decisions lost in verification lacked a winning subset.
+
+For a correct count $`C(b,h)`$ with buyer $`b`$ and reader $`h`$, insert the common all-answer vote $`h_0`$ between the endpoints. At fixed cost,
+
+```math
+\begin{aligned}
+C(b_1,h_1)-C(b_0,h_0)
+&=[C(b_1,h_0)-C(b_0,h_0)]\\
+&\quad+[C(b_1,h_1)-C(b_1,h_0)].
+\end{aligned}
+```
+
+Going from 705 greedy checks to Q35 gave $`16=1+15`$ and $`22=7+15`$. This decomposition depends on the order. Individual repairs and harms can cancel. It does not identify an intrinsic contribution of geometry, especially when the buyer also has descriptive anchors.
+
+### Four scalar readings on disjoint occupations
+
+At each step use class probabilities $`p_c`$ and the Q29 conditional chance $`a_{jc}`$ of an affirmative Importance answer. The gain buyer optimizes immediate expected classification accuracy. The information buyer optimizes expected uncertainty reduction. With binary entropy $`h(u)=-u\log u-(1-u)\log(1-u)`$ in nats,
+
+```math
+\begin{aligned}
+G_j&=\max_c p_ca_{jc}+\max_c p_c(1-a_{jc})-\max_c p_c,\\
+I_j&=h\!\left(\sum_c p_ca_{jc}\right)-\sum_c p_c h(a_{jc}).
+\end{aligned}
+```
+
+Both replan only after observing the paid response. For scores within $`10^{-12}`$ keep the earlier field. The stop reader ignores the suffix once the best available gain falls to .005 or below within tolerance. The mean reader averages the posteriors on paid subsets and selects only a legal winner.
+
+```math
+\bar p_c=2^{-|H|}\sum_{B\subseteq H}p_c(B),\qquad
+s_{\rm mean}=\arg\max_{c\in M_{\rm paid}(H)}\bar p_c.
+```
+
+This is a uniform retention heuristic. The subset votes share evidence. They are not independent samples. On gain purchases it changed the number of faithful correct deliveries by zero and one.
+
+In the same-price Level controls two fields cost four readings. For an observed Level $`l`$ in rating points, let $`n_{jc}`$ count available reference values, $`m_{jc}`$ count values at least 4 and $`\mu_j`$ be the pooled field mean. The binary and continuous controls use
+
+```math
+b_{jc}=\frac{1+m_{jc}}{2+n_{jc}},\qquad
+\mu_{jc}=\frac{2\mu_j+\sum_{i\in c}l_{ij}}{2+n_{jc}},\qquad
+v_j=\max(0.25,\mathrm{Var}_j(l)).
+```
+
+The sum and variance exclude missing values. Add either a Bernoulli log likelihood with rate $`b_{jc}`$ or $`-(l-\mu_{jc})^2/(2v_j)`$ to the two-Importance log posterior for each available Level. Missing Level adds zero and still costs one attempt. Restrict winners to the four Importance subset votes. The controls reuse the Q37 prices without inheriting the Q38 trained ranking.
+
+Let $`B`$ now denote the total number of charged scalars, including ignored answers. For faithful correct delivery counts $`k`$ and $`k_0`$ with paid evidence and title alone on the same channel, report
+
+```math
+E_{100}=100\,\frac{k-k_0}{B},\qquad
+\Delta U=k-k_0-0.005B,\qquad B>0.
+```
+
+The information buyer gained 2.99 and 1.19 faithful correct titles per 100 readings. Its advantage over the immediate-gain buyer was 5 and 1 titles. Both paired family intervals included zero.
+
+### Receiver wording and cosine differences
+
+For a new message vector $`u`$ and frozen embedding $`a_{vc}`$ of view $`v`$ of group $`c`$, store $`d_{vc}=\cos(u,a_{vc})-\max_b\cos(u,a_{vb})`$. Subtracting a class-independent constant within a view preserves the ranking of the mean.
+
+```math
+\arg\max_c\sum_v d_{vc}=\arg\max_c\sum_v\cos(u,a_{vc}).
+```
+
+[Three-view averaging](revisit/messages/README.md) restored five of six occupation paraphrase errors without changing a correct choice. Explicit labels tied at 22/22, so the criterion of a positive gain in both styles failed. The occupation maps each use 22 messages per style. Replaying one map on many titles increases the number of affected decisions without increasing the number of independent messages.

@@ -1,5 +1,7 @@
 # rbf-field
 
+[OMN-268 · Offers, selections and delivery for Q17–19 and Q29–38](../../papers/data/rbf-field/revisit/README.md)
+
 [OMN-250 · Disjoint fit and returned facts](../../papers/data/rbf-field/q66d/isolation/README.md) · [OMN-259 · Independent validation intake](../../papers/data/rbf-field/q66d/intake/README.md)
 
 [Recovery audit and failed trials](../../papers/data/rbf-field/recovery-audit/README.md) · [Before Q47](../../papers/data/rbf-field/recovery-audit/early/README.md) · [Additional coefficients](../../papers/data/rbf-field/recovery-audit/weights/README.md) · [Receiver follow-up](../../papers/data/rbf-field/recovery-audit/return/README.md)
