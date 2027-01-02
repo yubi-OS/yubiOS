@@ -4,7 +4,6 @@ import json
 from itertools import product
 
 import pytest
-
 import q67_oracle as q
 
 
@@ -89,5 +88,7 @@ def test_exhaustive_receipt_and_charges():
     assert sum(r["certified"]["ordered"]["total_reads"] for r in rows) == 33666
     assert sum(r["certified"]["adaptive"]["total_reads"] for r in rows) == 31028
     journal = result["journals"]
-    assert journal["verified_and_replayed"] == journal["deferred_one_credit_short"] == 384
+    assert (
+        journal["verified_and_replayed"] == journal["deferred_one_credit_short"] == 384
+    )
     assert (journal["fixed_pruned_credits"], journal["full_credits"]) == (28008, 31488)

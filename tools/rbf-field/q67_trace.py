@@ -55,21 +55,21 @@ def account(menu, picked, returned, target):
     s = picked == target
     f = picked is not None and picked == returned
     d = target == returned
-    counts = dict(
-        rows=True,
-        unrouted=not menu,
-        absent=bool(menu) and not a,
-        offered=a,
-        missed=a and not s,
-        selected=s,
-        corrupted=s and not f,
-        faithful=s and f,
-        loyal=f,
-        accidental=d and not s,
-        receiver=d,
-        outside=d and not a,
-        missing_return=picked is not None and returned is None,
-    )
+    counts = {
+        "rows": True,
+        "unrouted": not menu,
+        "absent": bool(menu) and not a,
+        "offered": a,
+        "missed": a and not s,
+        "selected": s,
+        "corrupted": s and not f,
+        "faithful": s and f,
+        "loyal": f,
+        "accidental": d and not s,
+        "receiver": d,
+        "outside": d and not a,
+        "missing_return": picked is not None and returned is None,
+    }
     if (
         sum(
             counts[k] for k in ("unrouted", "absent", "missed", "corrupted", "faithful")
@@ -132,13 +132,13 @@ def audit(path):
             changed.append(i)
         if a["actor"] != b["actor"]:
             switches.append(
-                dict(
-                    row=i,
-                    indices=[narrow.index, wide.index],
-                    both_in_prefix=b in list(map(frame, menu[:9])),
-                    repair=a != gold and b == gold,
-                    harm=a == gold and b != gold,
-                )
+                {
+                    "row": i,
+                    "indices": [narrow.index, wide.index],
+                    "both_in_prefix": b in list(map(frame, menu[:9])),
+                    "repair": a != gold and b == gold,
+                    "harm": a == gold and b != gold,
+                }
             )
         choices.append([i, narrow.record(), wide.record()])
         expand = r["rule"] in ("competition", "unsupported", "one_sided")
@@ -154,16 +154,16 @@ def audit(path):
                 bad = loss_fields(hit, gold)
                 overlap.update(bad)
                 patterns["+".join(bad)] += 1
-    return dict(
-        totals=totals,
-        patterns=patterns,
-        overlap=overlap,
-        unrouted=no_route,
-        index_changes=len(changed),
-        sender_changes=switches,
-        commitments_sha256=digest(choices),
-        rows_sha256=digest(rows),
-    )
+    return {
+        "totals": totals,
+        "patterns": patterns,
+        "overlap": overlap,
+        "unrouted": no_route,
+        "index_changes": len(changed),
+        "sender_changes": switches,
+        "commitments_sha256": digest(choices),
+        "rows_sha256": digest(rows),
+    }
 
 
 def run():

@@ -1,0 +1,202 @@
+{
+  "first": {
+    "counts": {
+      "clean_wrong_verb": 0,
+      "contrast_changes_when_both_routed": 16,
+      "harm": 7,
+      "harm_and_proposal_top_target": 4,
+      "proposal_top_rival": 152,
+      "proposal_top_target": 27,
+      "q65e_changes_when_both_routed": 12,
+      "routed_competitors": 256,
+      "wrong_and_proposal_top_target": 0,
+      "wrong_is_rival": 6,
+      "wrong_verb": 6
+    },
+    "unrouted": []
+  },
+  "live-1": {
+    "counts": {
+      "clean_wrong_verb": 0,
+      "contrast_changes_when_both_routed": 11,
+      "harm": 2,
+      "harm_and_proposal_top_target": 0,
+      "proposal_top_rival": 27,
+      "proposal_top_target": 2,
+      "q65e_changes_when_both_routed": 9,
+      "routed_competitors": 62,
+      "wrong_and_proposal_top_target": 2,
+      "wrong_is_rival": 10,
+      "wrong_verb": 11
+    },
+    "unrouted": [
+      {
+        "forced_offer": true,
+        "form": 0,
+        "route": "prose",
+        "row": 52,
+        "view": "neutral"
+      },
+      {
+        "forced_offer": true,
+        "form": 0,
+        "route": "prose",
+        "row": 58,
+        "view": "neutral"
+      }
+    ]
+  },
+  "live-2": {
+    "counts": {
+      "clean_wrong_verb": 0,
+      "contrast_changes_when_both_routed": 11,
+      "harm": 2,
+      "harm_and_proposal_top_target": 0,
+      "proposal_top_rival": 27,
+      "proposal_top_target": 2,
+      "q65e_changes_when_both_routed": 9,
+      "routed_competitors": 62,
+      "wrong_and_proposal_top_target": 2,
+      "wrong_is_rival": 10,
+      "wrong_verb": 11
+    },
+    "unrouted": [
+      {
+        "forced_offer": true,
+        "form": 0,
+        "route": "prose",
+        "row": 52,
+        "view": "neutral"
+      },
+      {
+        "forced_offer": true,
+        "form": 0,
+        "route": "prose",
+        "row": 58,
+        "view": "neutral"
+      }
+    ]
+  },
+  "paired": {
+    "counts": {
+      "clean_wrong_verb": 12,
+      "contrast_changes_when_both_routed": 24,
+      "harm": 16,
+      "harm_and_proposal_top_target": 9,
+      "proposal_top_rival": 146,
+      "proposal_top_target": 53,
+      "q65e_changes_when_both_routed": 32,
+      "routed_competitors": 241,
+      "wrong_and_proposal_top_target": 22,
+      "wrong_is_rival": 38,
+      "wrong_verb": 64
+    },
+    "unrouted": [
+      {
+        "forced_offer": true,
+        "form": 1,
+        "route": "prose",
+        "row": 25,
+        "view": "neutral"
+      },
+      {
+        "forced_offer": true,
+        "form": 1,
+        "route": "prose",
+        "row": 28,
+        "view": "neutral"
+      },
+      {
+        "forced_offer": true,
+        "form": 1,
+        "route": "prose",
+        "row": 31,
+        "view": "neutral"
+      },
+      {
+        "forced_offer": true,
+        "form": 2,
+        "route": "prose",
+        "row": 49,
+        "view": "neutral"
+      },
+      {
+        "forced_offer": true,
+        "form": 2,
+        "route": "prose",
+        "row": 55,
+        "view": "neutral"
+      },
+      {
+        "forced_offer": true,
+        "form": 1,
+        "route": "prose",
+        "row": 139,
+        "view": "neutral"
+      },
+      {
+        "forced_offer": true,
+        "form": 1,
+        "route": "prose",
+        "row": 217,
+        "view": "neutral"
+      },
+      {
+        "forced_offer": true,
+        "form": 1,
+        "route": "prose",
+        "row": 220,
+        "view": "neutral"
+      },
+      {
+        "forced_offer": true,
+        "form": 1,
+        "route": "prose",
+        "row": 223,
+        "view": "neutral"
+      },
+      {
+        "forced_offer": true,
+        "form": 1,
+        "route": "prose",
+        "row": 226,
+        "view": "neutral"
+      },
+      {
+        "forced_offer": true,
+        "form": 1,
+        "route": "prose",
+        "row": 227,
+        "view": "cue"
+      },
+      {
+        "forced_offer": true,
+        "form": 1,
+        "route": "prose",
+        "row": 325,
+        "view": "neutral"
+      },
+      {
+        "forced_offer": true,
+        "form": 1,
+        "route": "prose",
+        "row": 331,
+        "view": "neutral"
+      },
+      {
+        "forced_offer": true,
+        "form": 1,
+        "route": "prose",
+        "row": 332,
+        "view": "cue"
+      },
+      {
+        "forced_offer": true,
+        "form": 1,
+        "route": "prose",
+        "row": 334,
+        "view": "neutral"
+      }
+    ]
+  }
+}

@@ -1,7 +1,6 @@
 import json
 
 import pytest
-
 import q67_trace as trace
 
 

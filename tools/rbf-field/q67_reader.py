@@ -1,7 +1,6 @@
 """Opt-in Q67c controls on SSM event menus. No gold, source text or opposite query."""
 
 import numpy as np
-
 from followup_expansion_paired import gate
 from q54_decoder import unit
 from q56_select import ANCHOR, WEIGHT, Selector
@@ -66,12 +65,12 @@ def score(reader, row, texts, vectors):
     cos = unit(vectors) @ x
     stock = Selector.select(reader, row, p, vectors)["index"]
     j = base["index"]
-    picks = dict(q56=stock, q65e=j, prefix=j, guarded=j, contrast=j)
-    scores = dict(
-        cosine_delta=(cos - cos[j]).tolist(),
-        anchor_gap=float(cos.max() - ANCHOR),
-        gate=reason,
-    )
+    picks = {"q56": stock, "q65e": j, "prefix": j, "guarded": j, "contrast": j}
+    scores = {
+        "cosine_delta": (cos - cos[j]).tolist(),
+        "anchor_gap": float(cos.max() - ANCHOR),
+        "gate": reason,
+    }
     if base["reason"] != "field-fusion":
         return picks, dict(scores, near_match=True)
     a = frames[0]["actor"]

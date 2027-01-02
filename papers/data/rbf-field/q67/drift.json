@@ -1,0 +1,60 @@
+{
+  "comparisons": {
+    "anchor_gap_max": 7.068336817217524e-05,
+    "anchor_gap_strict": 188,
+    "competition_gap_max": 0,
+    "competition_gap_strict": 188,
+    "delta_max": 0.00022248175154937488,
+    "exclusive_returns": 0,
+    "gate_changes": 0,
+    "logit_max": 0.0002224817515494859,
+    "menu_changes": 0,
+    "nine_contrast_flips": 0,
+    "nine_guarded_flips": 0,
+    "nine_prefix_flips": 0,
+    "nine_q56_flips": 0,
+    "nine_q65e_flips": 0,
+    "passive_flips": 0,
+    "policy_contrast_flips": 0,
+    "policy_guarded_flips": 0,
+    "policy_prefix_flips": 0,
+    "policy_q56_flips": 0,
+    "policy_q65e_flips": 0,
+    "prefix_role_max": 0.014697707646327274,
+    "prefix_role_strict": 188,
+    "reports": 96,
+    "return_flips": 0,
+    "role_max": 0.014697707646327274,
+    "role_strict": 188,
+    "route_changes": 0,
+    "routing_max": 0,
+    "scored_pairs": 188,
+    "shared_returns": 91,
+    "sign_max": 0,
+    "sign_strict": 188,
+    "strict_within_sender": 188,
+    "wide_contrast_flips": 0,
+    "wide_guarded_flips": 0,
+    "wide_prefix_flips": 0,
+    "wide_q56_flips": 0,
+    "wide_q65e_flips": 0,
+    "width_pairs": 188
+  },
+  "streams": {
+    "feedback": {
+      "changed_rows": 35,
+      "coordinate_max": 0.0003662109375,
+      "rows": 227
+    },
+    "keys": {
+      "changed_rows": 96,
+      "coordinate_max": 0.0008544921875,
+      "rows": 462
+    },
+    "queries": {
+      "changed_rows": 0,
+      "coordinate_max": 0.0,
+      "rows": 96
+    }
+  }
+}

@@ -31,7 +31,9 @@ def labels(n):
 
 def block_slots(partition, options):
     return [
-        set.intersection(*(s for k, s in zip(partition, options, strict=True) if k == j))
+        set.intersection(
+            *(s for k, s in zip(partition, options, strict=True) if k == j)
+        )
         for j in sorted(set(partition))
     ]
 
@@ -103,7 +105,9 @@ def schedule(h):
     """
     if reader.lookup(h)[0] is not None:
         return 0, None
-    hidden = [(i, domain) for i, domain in enumerate(alphabet(len(h) - 2)) if h[i] is None]
+    hidden = [
+        (i, domain) for i, domain in enumerate(alphabet(len(h) - 2)) if h[i] is None
+    ]
     size = prod(len(domain) for _, domain in hidden)
     return min(
         (size + sum(schedule(h[:i] + (v,) + h[i + 1 :])[0] for v in domain), i)
@@ -157,10 +161,13 @@ def logical_trial(n):
             joint, trace = acquire_slots(
                 n, row.__getitem__, budget=n + 2, adaptive=mode == "adaptive"
             )
-            if joint != truth or len(set(i for i, _ in trace)) != len(trace):
+            if joint != truth or len({i for i, _ in trace}) != len(trace):
                 raise AssertionError((mode, row, trace))
             counts[len(trace)] += 1
-    if sum(k * v for k, v in widths["adaptive"].items()) != schedule((None,) * (n + 2))[0]:
+    if (
+        sum(k * v for k, v in widths["adaptive"].items())
+        != schedule((None,) * (n + 2))[0]
+    ):
         raise AssertionError("adaptive policy and dynamic program differ")
     return {
         "complete": len(answers),
@@ -235,7 +242,9 @@ def journals():
         result = reader.acquire(pruned, policy="fixed", budget=102)
         baseline = CountingStore(bundle)
         observed = scan_all(baseline)
-        row = tuple(hidden["facts"]) + tuple(int(s == "actual") for s in hidden["modes"])
+        row = tuple(hidden["facts"]) + tuple(
+            int(s == "actual") for s in hidden["modes"]
+        )
         truth = oracle(row)
         m = len(bundle["records"])
         k = len(result["trace"])
