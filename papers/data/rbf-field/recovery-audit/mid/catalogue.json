@@ -1,0 +1,1192 @@
+{
+  "existing_weights": {
+    "ssm-axis-validation.zip/maps.npz": {
+      "public": "weights/archive/q50/maps.npz",
+      "sha256": "b46d9660182e42bb451d6fa153f901cb7e0f64d151c9d4ed8a085772396a3ed4"
+    },
+    "ssm-q49-replay.zip/maps.npz": {
+      "public": "weights/archive/q50/maps.npz",
+      "sha256": "b46d9660182e42bb451d6fa153f901cb7e0f64d151c9d4ed8a085772396a3ed4"
+    },
+    "ssm-q50-replay.zip/maps.npz": {
+      "public": "weights/archive/q50/maps.npz",
+      "sha256": "b46d9660182e42bb451d6fa153f901cb7e0f64d151c9d4ed8a085772396a3ed4"
+    },
+    "ssm-q50-replay.zip/voice.npz": {
+      "public": "weights/archive/q50/voice.npz",
+      "sha256": "918a7b1b063d9196be9411b1f41bb1b526bdc11e3177a5ce36969c4e7b9164b9"
+    },
+    "ssm-q51-replay.zip/means.npy": {
+      "public": "weights/archive/q51/means.npy",
+      "sha256": "93df831c87197384409026a1245c19e6a6cc1cf06a7457158a64a822a42b3225"
+    },
+    "ssm-q51b-replay.zip/axes-coverage.npy": {
+      "public": "weights/archive/q51b/axes-coverage.npy",
+      "sha256": "a12d569d2502cd835b2b12368059f361bed0a0b4a38615e34e900956a97152ee"
+    },
+    "ssm-q51b-replay.zip/axes-curve.npy": {
+      "public": "weights/archive/q51b/axes-curve.npy",
+      "sha256": "8910fdfff86eae95956ddfef3408d05729146cf7ee6bfafd852f1776f292ee7e"
+    },
+    "ssm-q51b-replay.zip/axes-lens.npy": {
+      "public": "weights/archive/q51b/axes-lens.npy",
+      "sha256": "ec7c38fac26e7692eeeb8b6bd4a4181751ff230ce1a00c57e2571028a0d93326"
+    },
+    "ssm-q51b-replay.zip/axes-mass.npy": {
+      "public": "weights/archive/q51b/weights.npy",
+      "sha256": "5b87335b0983956948ae1b54cb675fc1035021943a6d38112a0f8608f0ba95cd"
+    },
+    "ssm-q51b-replay.zip/axes-mid.npy": {
+      "public": "weights/archive/q51b/axes-mid.npy",
+      "sha256": "d8882d6eb4a39d7611adf205cce4e471470dee24f0a1513fad4ecf0c4bb2f020"
+    },
+    "ssm-q51b-replay.zip/axes-native.npy": {
+      "public": "weights/archive/q51b/weights.npy",
+      "sha256": "5b87335b0983956948ae1b54cb675fc1035021943a6d38112a0f8608f0ba95cd"
+    },
+    "ssm-q51b-replay.zip/axes-origin.npy": {
+      "public": "weights/archive/q51b/axes-origin.npy",
+      "sha256": "55eef71671f77be8091c61ef10f38530dd83c7f49bb35b4d40bcaebb797dc36e"
+    },
+    "ssm-q51b-replay.zip/axes-plane.npy": {
+      "public": "weights/archive/q51b/axes-plane.npy",
+      "sha256": "0ab6d2831d9c1160bf132929d2fe53ded0a747b596c82269f6327ce0b4205dbb"
+    },
+    "ssm-q51b-replay.zip/axes-prefix.npy": {
+      "public": "weights/archive/q51b/axes-prefix.npy",
+      "sha256": "6ed224c6b646abe4d72f1f067631dd0541d1ef9cd845b30cd7f25d3d4fef27de"
+    },
+    "ssm-q51b-replay.zip/axes-sphere.npy": {
+      "public": "weights/archive/q51b/axes-sphere.npy",
+      "sha256": "8fcb03d9522730dd0143b1d2180ac41544bf868c385fe027b6743e5454672399"
+    },
+    "ssm-q51b-replay.zip/means.npy": {
+      "public": "weights/archive/q51/means.npy",
+      "sha256": "93df831c87197384409026a1245c19e6a6cc1cf06a7457158a64a822a42b3225"
+    },
+    "ssm-q51b-replay.zip/weights.npy": {
+      "public": "weights/archive/q51b/weights.npy",
+      "sha256": "5b87335b0983956948ae1b54cb675fc1035021943a6d38112a0f8608f0ba95cd"
+    },
+    "ssm-q52-kit.zip/ssm/reader.npz": {
+      "public": "weights/archive/q52/reader.npz",
+      "sha256": "173d50d82617d5793bc29cd686850cf01407fd05514f3055d4ac571ff24bbc62"
+    },
+    "ssm-q52-replay.zip/reader.npz": {
+      "public": "weights/archive/q52/reader.npz",
+      "sha256": "173d50d82617d5793bc29cd686850cf01407fd05514f3055d4ac571ff24bbc62"
+    },
+    "ssm-q52-replay.zip/views.npz": {
+      "public": "weights/archive/q52/views.npz",
+      "sha256": "5b3b69ce6a6fa32db5c73cf929c61bf74e9cc6aa57db3c55827f4e43462c65b9"
+    }
+  },
+  "files": {
+    "SSM-Q50-check.zip": {
+      "sha256": "f5f239d0c06c28ca720670850ee9e92960d862a60fd9aab122488a609b1d83e4"
+    },
+    "SSM-Q51-check.zip": {
+      "sha256": "dfbb8307ba66ff27e563fccecf16565aeb0ea490b9c54043d81e7a36c64f9d06"
+    },
+    "axis-design.npz": {
+      "sha256": "0fc9b961ab1081c24238eecd48087c6438d5b1da0d3dd600241da437012d9554",
+      "shapes": {
+        "former_directRole": [
+          40,
+          80
+        ],
+        "former_equal": [
+          40,
+          80
+        ],
+        "former_expanded": [
+          40,
+          80,
+          5
+        ],
+        "former_expandedLens": [
+          40,
+          80,
+          5
+        ],
+        "former_mixed": [
+          40,
+          80
+        ],
+        "former_neutral": [
+          40,
+          80,
+          5
+        ],
+        "former_neutralLens": [
+          40,
+          80,
+          5
+        ],
+        "former_order_position": [
+          40,
+          80
+        ],
+        "former_unitAxes": [
+          40,
+          80
+        ],
+        "former_voice_roleVoice": [
+          40,
+          80
+        ],
+        "repeat_directRole": [
+          40,
+          80
+        ],
+        "repeat_equal": [
+          40,
+          80
+        ],
+        "repeat_expanded": [
+          40,
+          80,
+          5
+        ],
+        "repeat_expandedLens": [
+          40,
+          80,
+          5
+        ],
+        "repeat_mixed": [
+          40,
+          80
+        ],
+        "repeat_neutral": [
+          40,
+          80,
+          5
+        ],
+        "repeat_neutralLens": [
+          40,
+          80,
+          5
+        ],
+        "repeat_order_position": [
+          40,
+          80
+        ],
+        "repeat_unitAxes": [
+          40,
+          80
+        ],
+        "repeat_voice_roleVoice": [
+          40,
+          80
+        ]
+      }
+    },
+    "axis.npz": {
+      "sha256": "9cdd4d2853a250ea8766894cef93502c9b0fbef5ba116d101dee0a73d43ce4c8",
+      "shapes": {
+        "former_margin": [
+          40,
+          80
+        ],
+        "repeat_margin": [
+          40,
+          80
+        ]
+      }
+    },
+    "coverage.npz": {
+      "sha256": "e956e55ef2cd548e6f4d7b0ddd01bf33c92f53ee0f9ee3ced8e6473722839533",
+      "shapes": {
+        "former": [
+          52,
+          100
+        ],
+        "gap": [
+          52,
+          10
+        ],
+        "names": [
+          52,
+          100
+        ],
+        "neutral": [
+          52,
+          10,
+          5
+        ]
+      }
+    },
+    "kit.npz": {
+      "sha256": "b104a3280b4f50fea9d1045bab680808aeffc3c4bcf996f9720e23f7019cf501",
+      "shapes": {
+        "primary_direct": [
+          16
+        ],
+        "primary_nearest": [
+          16
+        ],
+        "primary_q51b": [
+          16
+        ],
+        "primary_residual": [
+          16
+        ],
+        "primary_selector": [
+          16
+        ],
+        "replication_direct": [
+          16
+        ],
+        "replication_nearest": [
+          16
+        ],
+        "replication_q51b": [
+          16
+        ],
+        "replication_residual": [
+          16
+        ],
+        "replication_selector": [
+          16
+        ]
+      }
+    },
+    "nearest.npz": {
+      "sha256": "8584ed9ca0e433ecd193e8be6ed1ec61fb0183aff1cd6bfdd00720cddda2a33d",
+      "shapes": {
+        "messages_native": [
+          72,
+          72,
+          10
+        ],
+        "messages_nearest": [
+          72,
+          72,
+          10
+        ],
+        "messages_phase": [
+          72,
+          72,
+          10
+        ],
+        "queries_native": [
+          72,
+          96,
+          10
+        ],
+        "queries_nearest": [
+          72,
+          96,
+          10
+        ],
+        "queries_phase": [
+          72,
+          96,
+          10
+        ]
+      }
+    },
+    "order.npz": {
+      "sha256": "6ba1ccf35e98680dc0812b531320793002f2e28445d141de19e9df33ca40fd8a",
+      "shapes": {
+        "pseudocleft": [
+          720,
+          9
+        ],
+        "relative": [
+          720,
+          9
+        ]
+      }
+    },
+    "probe.npz": {
+      "sha256": "ed001d3c22d5f037f1e12512106b6c04ca55da37a143352498fd87f9e17a862b",
+      "shapes": {
+        "diagonal": [
+          1024
+        ]
+      }
+    },
+    "q47.npz": {
+      "sha256": "4ef63ebb443d64dc7827bc5deef7894d37c74213c0d9390d7220eb534fb22ca0",
+      "shapes": {
+        "alternate_mean": [
+          42,
+          48,
+          10
+        ],
+        "alternate_native": [
+          42,
+          48,
+          10
+        ],
+        "alternate_nearest": [
+          42,
+          48,
+          10
+        ],
+        "alternate_phase": [
+          42,
+          48,
+          10
+        ],
+        "alternate_probe": [
+          42,
+          48
+        ],
+        "extra_mean": [
+          6,
+          96,
+          10
+        ],
+        "extra_native": [
+          6,
+          96,
+          10
+        ],
+        "extra_nearest": [
+          6,
+          96,
+          10
+        ],
+        "extra_phase": [
+          6,
+          96,
+          10
+        ],
+        "extra_probe": [
+          6,
+          96
+        ],
+        "queries_mean": [
+          42,
+          96,
+          10
+        ],
+        "queries_native": [
+          42,
+          96,
+          10
+        ],
+        "queries_nearest": [
+          42,
+          96,
+          10
+        ],
+        "queries_phase": [
+          42,
+          96,
+          10
+        ],
+        "returns_mean": [
+          42,
+          48,
+          10
+        ],
+        "returns_native": [
+          42,
+          48,
+          10
+        ],
+        "returns_nearest": [
+          42,
+          48,
+          10
+        ],
+        "returns_phase": [
+          42,
+          48,
+          10
+        ],
+        "returns_probe": [
+          42,
+          48
+        ]
+      }
+    },
+    "q48.npz": {
+      "sha256": "4ff219882747824b3844a500d1632b32efdbe4946f094e31a34fc412bb260676",
+      "shapes": {
+        "exact_native": [
+          36,
+          24,
+          5
+        ],
+        "exact_nearest": [
+          36,
+          24,
+          5
+        ],
+        "exact_phase": [
+          36,
+          24,
+          5
+        ],
+        "exact_route": [
+          36,
+          24,
+          5
+        ],
+        "exact_scalar": [
+          36,
+          24,
+          5
+        ],
+        "exact_signed": [
+          36,
+          24,
+          5
+        ],
+        "original_native": [
+          36,
+          100,
+          5
+        ],
+        "original_nearest": [
+          36,
+          100,
+          5
+        ],
+        "original_phase": [
+          36,
+          100,
+          5
+        ],
+        "original_route": [
+          36,
+          100,
+          5
+        ],
+        "original_scalar": [
+          36,
+          100,
+          5
+        ],
+        "original_signed": [
+          36,
+          100,
+          5
+        ],
+        "pred_native": [
+          36,
+          100,
+          5
+        ],
+        "pred_nearest": [
+          36,
+          100,
+          5
+        ],
+        "pred_phase": [
+          36,
+          100,
+          5
+        ],
+        "pred_route": [
+          36,
+          100,
+          5
+        ],
+        "pred_scalar": [
+          36,
+          100,
+          5
+        ],
+        "pred_signed": [
+          36,
+          100,
+          5
+        ],
+        "returns_native": [
+          36,
+          24,
+          5
+        ],
+        "returns_nearest": [
+          36,
+          24,
+          5
+        ],
+        "returns_phase": [
+          36,
+          24,
+          5
+        ],
+        "returns_route": [
+          36,
+          24,
+          5
+        ],
+        "returns_scalar": [
+          36,
+          24,
+          5
+        ],
+        "returns_signed": [
+          36,
+          24,
+          5
+        ]
+      }
+    },
+    "q49.npz": {
+      "sha256": "d19e189372c14ff94e0e78a04ec0831d52dea8fb07713a14d43bc1c634319529",
+      "shapes": {
+        "a_axisOnly": [
+          40,
+          100
+        ],
+        "a_bias": [
+          40,
+          100
+        ],
+        "a_calibrated": [
+          40,
+          100
+        ],
+        "a_capacity": [
+          40,
+          100
+        ],
+        "a_flip": [
+          40,
+          100
+        ],
+        "a_full": [
+          40,
+          100
+        ],
+        "a_identity": [
+          40,
+          100
+        ],
+        "a_length": [
+          40,
+          100
+        ],
+        "a_noAxis": [
+          40,
+          100
+        ],
+        "a_noBias": [
+          40,
+          100
+        ],
+        "a_noLength": [
+          40,
+          100
+        ],
+        "a_noSign": [
+          40,
+          100
+        ],
+        "a_noSize": [
+          40,
+          100
+        ],
+        "a_shared": [
+          40,
+          100
+        ],
+        "a_shuffleGrammar": [
+          40,
+          100
+        ],
+        "a_shuffleRole": [
+          40,
+          100
+        ],
+        "a_unit": [
+          40,
+          100
+        ],
+        "b_axisOnly": [
+          40,
+          96
+        ],
+        "b_bias": [
+          40,
+          96
+        ],
+        "b_calibrated": [
+          40,
+          96
+        ],
+        "b_capacity": [
+          40,
+          96
+        ],
+        "b_flip": [
+          40,
+          96
+        ],
+        "b_full": [
+          40,
+          96
+        ],
+        "b_identity": [
+          40,
+          96
+        ],
+        "b_length": [
+          40,
+          96
+        ],
+        "b_noAxis": [
+          40,
+          96
+        ],
+        "b_noBias": [
+          40,
+          96
+        ],
+        "b_noLength": [
+          40,
+          96
+        ],
+        "b_noSign": [
+          40,
+          96
+        ],
+        "b_noSize": [
+          40,
+          96
+        ],
+        "b_shared": [
+          40,
+          96
+        ],
+        "b_shuffleGrammar": [
+          40,
+          96
+        ],
+        "b_shuffleRole": [
+          40,
+          96
+        ],
+        "b_unit": [
+          40,
+          96
+        ],
+        "m_axisOnly": [
+          40,
+          12
+        ],
+        "m_bias": [
+          40,
+          12
+        ],
+        "m_calibrated": [
+          40,
+          12
+        ],
+        "m_capacity": [
+          40,
+          12
+        ],
+        "m_flip": [
+          40,
+          12
+        ],
+        "m_full": [
+          40,
+          12
+        ],
+        "m_identity": [
+          40,
+          12
+        ],
+        "m_length": [
+          40,
+          12
+        ],
+        "m_noAxis": [
+          40,
+          12
+        ],
+        "m_noBias": [
+          40,
+          12
+        ],
+        "m_noLength": [
+          40,
+          12
+        ],
+        "m_noSign": [
+          40,
+          12
+        ],
+        "m_noSize": [
+          40,
+          12
+        ],
+        "m_shared": [
+          40,
+          12
+        ],
+        "m_shuffleGrammar": [
+          40,
+          12
+        ],
+        "m_shuffleRole": [
+          40,
+          12
+        ],
+        "m_unit": [
+          40,
+          12
+        ]
+      }
+    },
+    "q50.npz": {
+      "sha256": "0e2181a5a9bd175379c0b69556b13d51c6aa63ccd6a169a39d656383a8b1ac30",
+      "shapes": {
+        "direct": [
+          76,
+          270
+        ],
+        "equal": [
+          76,
+          270
+        ],
+        "fixed": [
+          76,
+          270
+        ],
+        "free": [
+          76,
+          270
+        ],
+        "gated": [
+          76,
+          270
+        ],
+        "hybrid": [
+          76,
+          270
+        ],
+        "mixed": [
+          76,
+          270
+        ],
+        "nearest": [
+          76,
+          270
+        ],
+        "nearestFit": [
+          76,
+          270
+        ],
+        "neutral": [
+          76,
+          270
+        ],
+        "noMixed": [
+          76,
+          270
+        ],
+        "noOrder": [
+          76,
+          270
+        ],
+        "noVoice": [
+          76,
+          270
+        ],
+        "power": [
+          76,
+          270
+        ],
+        "product": [
+          76,
+          270
+        ],
+        "quadratic": [
+          76,
+          270
+        ],
+        "raw": [
+          76,
+          270
+        ],
+        "role": [
+          76,
+          270
+        ],
+        "routedNearest": [
+          76,
+          270
+        ],
+        "selector": [
+          76,
+          270
+        ],
+        "seven": [
+          76,
+          270
+        ],
+        "soft": [
+          76,
+          270
+        ],
+        "threshold": [
+          76,
+          270
+        ],
+        "unit": [
+          76,
+          270
+        ],
+        "voice": [
+          76,
+          270
+        ]
+      }
+    },
+    "q51.npz": {
+      "sha256": "b7453045debf732feaccc101acd6dd04cedcd63e5e4076559af93c986a64da68",
+      "shapes": {
+        "proposal_base": [
+          229,
+          142
+        ],
+        "proposal_context": [
+          229,
+          142
+        ],
+        "proposal_free": [
+          229,
+          142
+        ],
+        "proposal_local": [
+          229,
+          142
+        ],
+        "proposal_matched": [
+          229,
+          142
+        ],
+        "proposal_projected": [
+          229,
+          142
+        ],
+        "proposal_schema": [
+          229,
+          142
+        ],
+        "proposal_sentence": [
+          229,
+          142
+        ],
+        "proposal_shrink": [
+          229,
+          142
+        ],
+        "proposal_shuffle": [
+          229,
+          142
+        ],
+        "proposal_symmetric": [
+          229,
+          142
+        ],
+        "proposal_uncorrected": [
+          229,
+          142
+        ],
+        "return_base": [
+          229,
+          10
+        ],
+        "return_context": [
+          229,
+          10
+        ],
+        "return_free": [
+          229,
+          10
+        ],
+        "return_local": [
+          229,
+          10
+        ],
+        "return_matched": [
+          229,
+          10
+        ],
+        "return_projected": [
+          229,
+          10
+        ],
+        "return_roster": [
+          229,
+          10
+        ],
+        "return_schema": [
+          229,
+          10
+        ],
+        "return_sentence": [
+          229,
+          10
+        ],
+        "return_shrink": [
+          229,
+          10
+        ],
+        "return_shuffle": [
+          229,
+          10
+        ],
+        "return_symmetric": [
+          229,
+          10
+        ],
+        "return_uncorrected": [
+          229,
+          10
+        ]
+      }
+    },
+    "q51b-proposal.npz": {
+      "sha256": "1bcf1aa16879420d9bbef76359cb5506db5940b009ad551b5de37f1ec006a6db",
+      "shapes": {
+        "proposal_base": [
+          288,
+          146
+        ],
+        "proposal_context": [
+          288,
+          146
+        ],
+        "proposal_free": [
+          288,
+          146
+        ],
+        "proposal_local": [
+          288,
+          146
+        ],
+        "proposal_matched": [
+          288,
+          146
+        ],
+        "proposal_projected": [
+          288,
+          146
+        ],
+        "proposal_schema": [
+          288,
+          146
+        ],
+        "proposal_sentence": [
+          288,
+          146
+        ],
+        "proposal_shrink": [
+          288,
+          146
+        ],
+        "proposal_shuffle": [
+          288,
+          146
+        ],
+        "proposal_symmetric": [
+          288,
+          146
+        ],
+        "proposal_uncorrected": [
+          288,
+          146
+        ]
+      }
+    },
+    "q51b.npz": {
+      "sha256": "59c75f828c06c9647d1e90477fcc5493e55f19713b81263bbfd9189c750274f2",
+      "shapes": {
+        "axes": [
+          288,
+          146,
+          4
+        ],
+        "proposal_direct": [
+          288,
+          146
+        ],
+        "proposal_factor": [
+          288,
+          146
+        ],
+        "proposal_rawVoice": [
+          288,
+          146
+        ],
+        "proposal_subjectOnly": [
+          288,
+          146
+        ],
+        "return_base": [
+          288,
+          10
+        ],
+        "return_context": [
+          288,
+          10
+        ],
+        "return_free": [
+          288,
+          10
+        ],
+        "return_local": [
+          288,
+          10
+        ],
+        "return_matched": [
+          288,
+          10
+        ],
+        "return_projected": [
+          288,
+          10
+        ],
+        "return_schema": [
+          288,
+          10
+        ],
+        "return_sentence": [
+          288,
+          10
+        ],
+        "return_shrink": [
+          288,
+          10
+        ],
+        "return_shuffle": [
+          288,
+          10
+        ],
+        "return_symmetric": [
+          288,
+          10
+        ],
+        "return_uncorrected": [
+          288,
+          10
+        ]
+      }
+    },
+    "q52.npz": {
+      "sha256": "7b14fb609d7fe590b4f9cbb2f76a88bf01c5b835a1b235e0ffb869ffb736c61b",
+      "shapes": {
+        "proposal_direct": [
+          192,
+          58
+        ],
+        "proposal_nearest": [
+          192,
+          58
+        ],
+        "proposal_q51b": [
+          192,
+          58
+        ],
+        "proposal_residual": [
+          192,
+          58
+        ],
+        "proposal_selector": [
+          192,
+          58
+        ],
+        "return_nearest": [
+          192,
+          10
+        ],
+        "return_shrink": [
+          192,
+          10
+        ]
+      }
+    },
+    "readback.npz": {
+      "sha256": "cb4c5a22cd44b3fb436823e2a8e756c622e7a3a952194bf37a8c51089bcf6b5d",
+      "shapes": {
+        "active": [
+          50,
+          10,
+          5
+        ],
+        "activeText": [
+          50,
+          10,
+          5
+        ],
+        "centered": [
+          50,
+          10,
+          5
+        ],
+        "dualText": [
+          50,
+          10,
+          5
+        ],
+        "lexical": [
+          50,
+          10,
+          5
+        ],
+        "mean": [
+          50,
+          10,
+          5
+        ],
+        "nearest": [
+          50,
+          10,
+          5
+        ],
+        "passive": [
+          50,
+          10,
+          5
+        ],
+        "plan": [
+          50,
+          100
+        ],
+        "scalar": [
+          50,
+          10,
+          5
+        ],
+        "wrapper": [
+          50,
+          10,
+          5
+        ]
+      }
+    },
+    "ssm-circle-check.zip": {
+      "sha256": "716d28ee76d72f66994b8c868edc4954eedc9799bb7cacef113b4a36df5cbbdc"
+    }
+  },
+  "sources": {
+    "SSM-Q50-check.zip": "f5f239d0c06c28ca720670850ee9e92960d862a60fd9aab122488a609b1d83e4",
+    "SSM-Q51-check.zip": "dfbb8307ba66ff27e563fccecf16565aeb0ea490b9c54043d81e7a36c64f9d06",
+    "ssm-axis-validation.zip": "5bc7a53fc5c7af9501e27f209bdc3177e05e603c607dd00222d70cdc71fd30f6",
+    "ssm-circle-check.zip": "716d28ee76d72f66994b8c868edc4954eedc9799bb7cacef113b4a36df5cbbdc",
+    "ssm-coverage-validation.zip": "475bda71f00418dbf28d51d7dcec91c44fc3fc44c783de7ff8763813b2271fca",
+    "ssm-mention-order-inputs.zip": "cfde9ac4c491a058cdfb12d9fd5eb637469525d6dd9cea68488033e3bc1c3eda",
+    "ssm-nearest-inputs.zip": "b4e2880b67052c0a571df09ad02b6a9a18d12cee4e2fabce7390bda3cd053152",
+    "ssm-q47-inputs.zip": "972c3d0160762bdb0844b2b672cce035a5d87343d230030ab8a960cbac250e6f",
+    "ssm-q48-inputs.zip": "c551aab18244157d099d5b9e5ca5655640d6f8e398ad3f1a5207421e2803ee50",
+    "ssm-q49-replay.zip": "f386b9be5bc79059c224c766765bc53ed07e08189adf4d8ba1db0dacbf1f9907",
+    "ssm-q50-replay.zip": "72b1365296b164224bfaf5f54e51dfc0128c7ed7ae6cda8363515e75098f2448",
+    "ssm-q51-replay.zip": "d1e95562b856db4168747d01a361f7f252c0492c351dc1da0e686572d3f557be",
+    "ssm-q51b-replay.zip": "85594d523cb35d463a7ba73cd9f5e5dca741960025d808487cd192c697160cef",
+    "ssm-q52-kit.zip": "b3d218e85904631df73170aa19d6858088c70db3141ce02dba94e3a388de3a58",
+    "ssm-q52-replay.zip": "5c9386c48817dde5f679dc429b1c22b74ee6459d3af830638b2dc282408b4f13",
+    "ssm-readback-validation.zip": "8c7c834d0d81e1914760ad0a2cef765e76c1fdea25ae68f78f5568a7cd1037b1"
+  }
+}
