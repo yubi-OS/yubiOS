@@ -1,0 +1,225 @@
+"""OMN-275. Recompute decisions from one frozen observation at a time."""
+
+import argparse
+import hashlib
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from followup_expansion_plan import ROOT, gate
+from q53_data import load, save, sha
+from q55_freeze import digest
+from q55b_generate import Generator, parse
+from q61_run import Frozen
+from q63_predicate import AllVerbs
+from q64_events import readback
+from q64_run import menu, passive
+from q65_run import DEFAULT, Q65E
+from q65d_guard_audit import inputs
+from q65e_reader import Reader
+from q66_switch import matrix
+from q66_transport import codec
+from q66c_proposal_check import feedback
+from q66c_run import choose
+from q66d_restore import compact
+
+EXPAND = ("competition", "unsupported")
+FIXTURES = {"queries.npz": ("queries",), "replies.npz": ("keys", "feedback")}
+PANEL = ROOT / "panel.json"
+
+
+def proposals(base, wide, x):
+    menus = []
+    for row in x:
+        m = menu(wide, row)
+        if m[:9] != menu(base, row) or (
+            m and len(set(m)) != len(m) or len(m) not in (0, 29)
+        ):
+            raise ValueError("changed prefix or invalid menu")
+        menus.append(m)
+    return menus
+
+
+def select_prefix(reader, row, texts, bank):
+    if len(texts) != 9:
+        raise ValueError("gate needs exactly nine offers")
+    opts = [{"frame": parse(t), "text": t} for t in texts]
+    keys = np.stack([bank[t] for t in texts])
+    n = reader.select(row, {"route": "event", "options": opts}, keys)
+    reason = gate(reader, row, n, [o["frame"] for o in opts])
+    return n["index"], reason
+
+
+def paired(reader, x, texts, bank):
+    if not texts:
+        return None
+    n, reason = select_prefix(reader, x, texts[:9], bank)
+    w, scores = choose(x, texts, reader, bank)
+    return {
+        "menu": texts,
+        "nine": n,
+        "wide": w,
+        "rule": reason,
+        "differences": (scores - scores[w]).tolist(),
+    }
+
+
+def acquire(reader, x, texts, lookup):
+    """Ask for the prefix first. Extension keys are paid only after the decision."""
+    if not texts:
+        return None, 0
+    keys = lookup(texts[:9])
+    n, reason = select_prefix(reader, x, texts[:9], keys)
+    if reason not in EXPAND:
+        return n, 9
+    keys.update(lookup(texts[9:]))
+    return choose(x, texts, reader, keys)[0], 29
+
+
+def compare(reader, vectors, menus, bank):
+    fixed = [paired(reader, x, m, bank) for x, m in zip(vectors, menus, strict=True)]
+    for x, m, rec in zip(vectors, menus, fixed, strict=True):
+        calls = []
+
+        def lookup(texts, calls=calls):
+            calls.extend(texts)
+            return {text: bank[text] for text in texts}
+
+        choice, cost = acquire(reader, x, m, lookup)
+        if rec is None:
+            if choice is not None or cost or calls:
+                raise ValueError("unrouted report used keys")
+            continue
+        wide = rec["rule"] in EXPAND
+        if (
+            choice != rec["wide" if wide else "nine"]
+            or calls != m[:cost]
+            or cost != (29 if wide else 9)
+        ):
+            raise ValueError("selective acquisition diverged from fixed scoring")
+    return fixed
+
+
+def missing(bank, menus):
+    return sorted({t for m in menus for t in m} - bank.keys())
+
+
+def collect(scratch, tag, texts, bundle):
+    """Acquisition is external. Bind each stream to the exact ordered prompts."""
+    path = scratch / (tag + ".json")
+    if not path.exists():
+        save(path, texts)
+        print(tag, "prompts", len(texts))
+        return False
+    if load(path) != texts:
+        raise ValueError("changed prompt list")
+    values = matrix(scratch / (tag + ".f32"), len(texts))
+    blob = compact(values.tobytes())
+    bundle[tag] = np.frombuffer(blob, dtype="<f2").reshape(-1, 1024)
+    return True
+
+
+def checked(bundle, tag, texts, receipt):
+    v = bundle[tag]
+    if (
+        v.dtype != "<f2"
+        or v.shape != (len(texts), 1024)
+        or not np.isfinite(v).all()
+        or np.any(np.max(abs(v), axis=1) == 0)
+    ):
+        raise ValueError("invalid vector stream")
+    x = v.astype("<f4")
+    receipt[tag] = {
+        "rows": len(texts),
+        "order": digest("\n".join(texts)),
+        "sha256": hashlib.sha256(x.tobytes()).hexdigest(),
+    }
+    return x
+
+
+def streams():
+    bundle = {}
+    for name, tags in FIXTURES.items():
+        with np.load(ROOT / name, allow_pickle=False) as vectors:
+            if tuple(vectors.files) != tags:
+                raise ValueError("unexpected stream")
+            bundle.update(vectors)
+    return bundle
+
+
+def run(args):
+    torch.set_num_threads(1)
+    if sha(PANEL) != "11b5acf1d269af820c437bf79551a789fc77a5385959d833d75c1d11aad1654e":
+        raise ValueError("panel drift")
+    texts = [r["text"] for r in load(PANEL)]
+    scratch = args.acquire
+    bundle = {}
+    if scratch:
+        if not collect(scratch, "queries", texts, bundle):
+            return
+    else:
+        bundle = streams()
+    hashes = {}
+    vectors = checked(bundle, "queries", texts, hashes)
+    prior = inputs(args.primary, Q65E)
+    _rows, _sources, ids, caps, keys, picks = prior
+    bank = dict(zip(caps, keys, strict=True))
+    back = feedback(args.primary, args.weights, ids, picks, caps, bank)
+    base = Generator(args.weights)
+    wide = AllVerbs(base)
+    reader = Reader(args.weights, DEFAULT.root / "q65.npz")
+    menus = proposals(base, wide, vectors)
+    needed = missing(bank, menus)
+    if scratch and not collect(scratch, "keys", needed, bundle):
+        return
+    bank.update(zip(needed, checked(bundle, "keys", needed, hashes), strict=True))
+    orders = compare(reader, vectors, menus, bank)
+    winners = sorted(
+        {r["menu"][r[arm]] for r in orders if r for arm in ("nine", "wide")}
+    )
+    returns = dict(
+        zip(winners, proposals(base, wide, [bank[s] for s in winners]), strict=True)
+    )
+    required = missing(bank, [m + list(passive(parse(s))) for s, m in returns.items()])
+    if scratch and not collect(scratch, "feedback", required, bundle):
+        return
+    bank.update(
+        zip(required, checked(bundle, "feedback", required, hashes), strict=True)
+    )
+    if scratch:
+        for name, tags in FIXTURES.items():
+            np.savez_compressed(ROOT / name, **{tag: bundle[tag] for tag in tags})
+        return
+    from followup_expansion_score import evaluate
+
+    frozen = Frozen(bank)
+    delivery = {}
+    for s, m in returns.items():
+        p = readback(parse(s), frozen)
+        j, d = choose(bank[s], m, reader, bank) if m else (None, None)
+        delivery[s] = {
+            "menu": m,
+            "pick": j,
+            "sender": p["actor"],
+            "margin": p["margin"],
+            "differences": (d - d[j]).tolist() if m else [],
+        }
+    traces = {
+        "inputs": hashes,
+        "codec": codec(texts, vectors),
+        "orders": orders,
+        "delivery": delivery,
+        "prompts": {"keys": needed, "feedback": required},
+    }
+    evaluate(args, reader, bank, prior, back, traces, select_prefix)
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("primary", type=Path)
+    p.add_argument("weights", type=Path)
+    actions = p.add_mutually_exclusive_group()
+    actions.add_argument("--acquire", type=Path)
+    actions.add_argument("--write", action="store_true")
+    run(p.parse_args())
