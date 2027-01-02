@@ -80,3 +80,6 @@ node "$tools/occupation_revisit.mjs" check
 "$python" -B "$tools/occupation_check.py"
 "$python" -B "$tools/occupation_score.py" check
 "$python" -B "$tools/revisit_messages.py" check
+
+echo 'OMN-272–275 calibration, downstream vector fit, lexical and expansion trials'
+bash .github/lean/rbf-followup.sh "$tmp"

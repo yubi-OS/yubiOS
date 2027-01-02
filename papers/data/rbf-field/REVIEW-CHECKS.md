@@ -4,6 +4,14 @@
 
 The [reviewed tree](https://github.com/yubi-OS/yubiOS/tree/df915135d879c30be1b2181e983e87941dd39edf/tools/rbf-field) had 232 top-level Python test files. The later runner selected 161. Seven scripts ran in the sibling research job, and the workflow called the index check directly. Another four ran at the [pinned historical revision](../../../.github/lean/rbf-field.sh), including the loop over `test-corroborate`. That leaves **59 absent** at any revision and **63 without a current-revision check**. The review's estimate of 57 missed files understates both gaps.
 
+## OMN-269 through OMN-275
+
+The [two](https://github.com/yubi-OS/yubiOS/actions/runs/53264125331/job/164949592119) [hosted jobs](https://github.com/yubi-OS/yubiOS/actions/runs/53264095127/job/164949502993) at [ff824f42](https://github.com/yubi-OS/yubiOS/commit/ff824f422e6223816721810a93fda583c8d4f64b) each passed 2,235 pytest cases with no skips. Both workflows passed 27/27 jobs. Both used the AVX-512 refit profile. Those runs executed the 74 nested tests then present but predate enforcement of the nested inventory.
+
+The revised local suite passed **2,282 tests with zero skips**. The inventory covers 268 paths, with 2,094 main tests, 67 legacy tests, 121 nested tests and ten separately owned scripts. The [parent runner](../../../.github/lean/rbf-later.sh) requires three JUnit files in a new temporary directory. The guard matches each file to a module with a passing case, distinguishes equal basenames in different directories and rejects skipped cases. [Negative controls](../../../tools/rbf-field/tests/test_replay_inventory.py) exercise an absent child report, omissions, duplicate cases, multiple owners, empty output, a skip and missing mandatory Q46 evidence. The [follow-up runner](../../../.github/lean/rbf-followup.sh) checks all four manifests and rebuilds both expansion trials.
+
+A clean Git export of the [offline inputs](SPLIT-ASSETS.md) reproduced all 145 files and four concatenated hashes with socket access disabled. Missing and damaged copies failed verification. All 12 formerly unresolved document links in nine guides now have tracked targets. Both architecture anchors resolve. The [optional parser](q66d/SPAN.md) reproduced all four panels of stored arcs. Hosted status for this revision must be checked separately.
+
 ## Local verification of OMN-268
 
 [Reproduce the comparison](revisit/README.md) · [All 32 digests](revisit/SHA256SUMS) · [Shared runner](../../../.github/lean/rbf-replay-late.sh)
@@ -12,7 +20,7 @@ Local pytest passed **2,235 tests with zero skips**. The 2,094 main, 67 legacy a
 
 The new checks rerun both five-fold selector fits, verify the generated Q17 returns, compare the two Q19 queues with eight permutations on the combined queue and recount the Q29–38 histories. A separate implementation checked the disjoint occupation fit, both receiver maps, all 1,458 paid schedules and 23,328 subset votes. The 56 additional message vectors and their readouts replay offline.
 
-The [153-page equation PDF](SSM-Tectonic-recheck.pdf) and [receipt](q66d/equations.json) match [the document revision](https://github.com/yubi-OS/yubiOS/commit/7bbfd1b43318584bf1ec4a4db4a6a5dabcf9b0ba). All 3,168 expressions passed local GitHub-flavored Markdown, MathJax and Tectonic checks, including 2,949 in MATH.md and 219 in DATAFLOW.md. All expression links were verified. Tectonic reported zero warnings. All five diagrams rendered locally. These are typesetting and replay checks only.
+The [153-page equation PDF](https://github.com/yubi-OS/yubiOS/blob/ff824f422e6223816721810a93fda583c8d4f64b/papers/data/rbf-field/SSM-Tectonic-recheck.pdf) and [receipt](https://github.com/yubi-OS/yubiOS/blob/ff824f422e6223816721810a93fda583c8d4f64b/papers/data/rbf-field/q66d/equations.json) match [the document revision](https://github.com/yubi-OS/yubiOS/commit/7bbfd1b43318584bf1ec4a4db4a6a5dabcf9b0ba). All 3,168 expressions passed local GitHub-flavored Markdown, MathJax and Tectonic checks, including 2,949 in MATH.md and 219 in DATAFLOW.md. All expression links were verified. Tectonic reported zero warnings. All five diagrams rendered locally. These are typesetting and replay checks only.
 
 ## Local verification of the isolated fit and human review intake
 
@@ -39,7 +47,7 @@ The [lean-check run](https://github.com/yubi-OS/yubiOS/actions/runs/53240195232)
 
 ## Local OMN-250 verification
 
-The 253-file inventory now includes 234 main pytest modules, nine legacy pytest modules and ten scripts. Local pytest passed **2,094 main and 67 legacy tests with zero skips**. All eight omission and skip mutations of the four previously optional tests failed the guard. The [Q46 replay](../../../tools/rbf-field/Q46.md) uses four published archive parts. Both workflows call the shared runner, which verifies the parts and assembled digest before extraction, requires all four test IDs and rejects every skip.
+That 253-file inventory included 234 main pytest modules, nine legacy pytest modules and ten scripts. Local pytest passed **2,094 main and 67 legacy tests with zero skips**. All eight omission and skip mutations of the four previously optional tests failed the guard. The [Q46 replay](../../../tools/rbf-field/Q46.md) uses four published archive parts. Both workflows call the shared runner, which verifies the parts and assembled digest before extraction, requires all four test IDs and rejects every skip.
 
 The [input guide](REPLAY-INPUTS.md) covers the seven Q65e–Q66c kits. The [Q66d extension](q66d/REPLAY.md) reproduces the individual choices and receiver traces. [OMN-250](q66d/partition/README.md) adds the complete partition, input, cosine and readback comparison. The hosted job links above refer to the older reviewed revision only.
 
@@ -71,12 +79,12 @@ At that revision only `test-q46.Vector` methods `test_boundary`, `test_permutati
 
 ## Repeat
 
-Use a fresh checkout, Python 3.12, the [pinned CPU environment](../../../.github/lean/requirements-research.txt), Node, a Chromium installation and the same preliminary asset restoration as CI. Set `CHROMIUM` if the browser is outside the normal search path. The jobs publish per-path counts in their console logs. Script assertions are not included in the pytest total.
+Use a fresh checkout, Python 3.12, the [pinned CPU environment](../../../.github/lean/requirements-research.txt), Node, a Chromium installation and a complete copy of the checked-in inputs. Set `CHROMIUM` if the browser is outside the normal search path. The jobs publish per-path counts in their console logs. Script assertions are not included in the pytest total.
 
 ```bash
 set -euo pipefail
 export PYTHON="$(command -v python3)" RUNNER_TEMP="$(mktemp -d)"
-python3 tools/rbf-field/replay_assets.py
+python3 tools/rbf-field/replay_assets.py --check
 python3 tools/rbf-field/test-question-index.py
 python3 tools/rbf-field/check-reciprocal.py --index-only
 bash .github/lean/rbf-research.sh
@@ -342,3 +350,18 @@ Each file has one current owner. “Frozen only” refers to the original Q39–
 | `test_turn_relative_panel.py` | missing | main | 4 | 0 |
 | `test_turn_replay.py` | missing | main | 5 | 0 |
 | `test_turn_select.py` | missing | main | 7 | 0 |
+| `tests/test_family_revisit.py` | added | recovery | 9 | 0 |
+| `tests/test_followup_calibration.py` | added | recovery | 10 | 0 |
+| `tests/test_followup_expansion.py` | added | recovery | 10 | 0 |
+| `tests/test_followup_lexical.py` | added | recovery | 8 | 0 |
+| `tests/test_followup_vector.py` | added | recovery | 11 | 0 |
+| `tests/test_isolation.py` | added | recovery | 14 | 0 |
+| `tests/test_occupation_revisit.py` | added | recovery | 7 | 0 |
+| `tests/test_paid_revisit.py` | added | recovery | 3 | 0 |
+| `tests/test_prose_intake.py` | added | recovery | 12 | 0 |
+| `tests/test_recover_feedback.py` | added | recovery | 4 | 0 |
+| `tests/test_recover_offers.py` | added | recovery | 3 | 0 |
+| `tests/test_recovered_weights.py` | added | recovery | 9 | 0 |
+| `tests/test_replay_inventory.py` | added | recovery | 8 | 0 |
+| `tests/test_return_recheck.py` | added | recovery | 11 | 0 |
+| `tests/test_revisit_messages.py` | added | recovery | 2 | 0 |
