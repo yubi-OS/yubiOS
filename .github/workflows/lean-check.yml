@@ -22,7 +22,7 @@ jobs:
 
       # Forbidden-token stopgap (round-2 Lane C, expanded round-3 Lane A) —
       # source-side complement to the kernel-side axiom coverage gate below.
-      # Fails if any of the eight prelude-only sources uses axiom, native_decide,
+      # Fails if any of the nine prelude-only sources uses axiom, native_decide,
       # macro[_rules], syntax, elab[_rules], import, set_option, run_cmd,
       # #eval, attribute, notation, or infix[lr] OUTSIDE comments and string
       # literals (whole-word, identifier-boundary-aware match; comments
@@ -43,6 +43,7 @@ jobs:
             papers/data/lean/AzimuthBounds.lean \
             papers/data/lean/FocalBounds.lean \
             papers/data/lean/FlowBounds.lean \
+            papers/data/lean/SSMChoiceTree.lean \
             papers/data/lean/LifeBounds.lean
 
       - name: Install Lean 4.35.0 (pinned SHA256 release tarball, no installer script)
@@ -66,7 +67,7 @@ jobs:
           lean papers/data/lean/CurvedCorpus.lean
           echo "LEAN_OK: all theorems in papers/data/lean/CurvedCorpus.lean check with no sorry"
 
-      - name: Assert no sorry in the eight prelude-only files (warnings-as-errors compile)
+      - name: Assert no sorry in the nine prelude-only files (warnings-as-errors compile)
         run: |
           set -euo pipefail
           # A file containing `sorry` fails to compile under -DwarningAsError=true
@@ -84,6 +85,7 @@ jobs:
             papers/data/lean/AzimuthBounds.lean \
             papers/data/lean/FocalBounds.lean \
             papers/data/lean/FlowBounds.lean \
+            papers/data/lean/SSMChoiceTree.lean \
             papers/data/lean/LifeBounds.lean; do
             if ! lean -DwarningAsError=true -Dlinter.deprecated=false "$f" > /tmp/sorry-gate.out 2>&1; then
               echo "NO_SORRY_FAIL: $f"
@@ -112,13 +114,13 @@ jobs:
             echo "LEANCHECKER_MISSING: leanchecker not found in the pinned lean-4.35.0 toolchain (expected since v4.28.0)" >&2
             exit 1
           }
-          # Compile the eight prelude-only files to oleans from a flat source dir so the
+          # Compile the nine prelude-only files to oleans from a flat source dir so the
           # module name is unambiguously the file basename (the files import
           # nothing beyond the Lean prelude, so a flat layout matches their
           # actual module structure).
           rm -rf /tmp/leanchecker-src /tmp/leanchecker-oleans
           mkdir -p /tmp/leanchecker-src /tmp/leanchecker-oleans
-          for base in CurvedCorpus WayfinderBounds RadiusBounds RayleighBounds AzimuthBounds FocalBounds FlowBounds LifeBounds; do
+          for base in CurvedCorpus WayfinderBounds RadiusBounds RayleighBounds AzimuthBounds FocalBounds FlowBounds LifeBounds SSMChoiceTree; do
             cp "papers/data/lean/${base}.lean" "/tmp/leanchecker-src/${base}.lean"
             if ! (cd /tmp/leanchecker-src && lean -o "/tmp/leanchecker-oleans/${base}.olean" "${base}.lean") > "/tmp/leanchecker-src/${base}-olean.err" 2>&1; then
               echo "LEANCHECKER_OLEAN_FAIL: ${base}" >&2
@@ -127,7 +129,7 @@ jobs:
             fi
           done
           export LEAN_PATH="/tmp/leanchecker-oleans"
-          for base in CurvedCorpus WayfinderBounds RadiusBounds RayleighBounds AzimuthBounds FocalBounds FlowBounds LifeBounds; do
+          for base in CurvedCorpus WayfinderBounds RadiusBounds RayleighBounds AzimuthBounds FocalBounds FlowBounds LifeBounds SSMChoiceTree; do
             echo "== leanchecker --fresh ${base} =="
             if ! leanchecker --fresh "${base}" > "/tmp/leanchecker-${base}.out" 2>&1; then
               echo "LEANCHECKER_FAIL: ${base}" >&2
@@ -136,15 +138,15 @@ jobs:
             fi
             cat "/tmp/leanchecker-${base}.out"
           done
-          echo "LEANCHECKER_OK: eight prelude-only modules re-type-checked via leanchecker --fresh kernel replay"
+          echo "LEANCHECKER_OK: nine prelude-only modules re-type-checked via leanchecker --fresh kernel replay"
 
       # Axiom coverage gate (Lane A, round 2) — runs after the pinned-tarball
       # lean install step (no elan in this workflow), so `lean` is on PATH.
-      - name: Axiom coverage gate — every theorem in the eight prelude-only files
+      - name: Axiom coverage gate — every theorem in the nine prelude-only files
         run: |
           set -euo pipefail
           PERMITTED="propext,Classical.choice,Quot.sound"
-          for base in CurvedCorpus WayfinderBounds RadiusBounds RayleighBounds AzimuthBounds FocalBounds FlowBounds LifeBounds; do
+          for base in CurvedCorpus WayfinderBounds RadiusBounds RayleighBounds AzimuthBounds FocalBounds FlowBounds LifeBounds SSMChoiceTree; do
             case "${base}" in
               CurvedCorpus)    manifest="curvedcorpus" ;;
               WayfinderBounds) manifest="wayfinder" ;;
@@ -154,6 +156,7 @@ jobs:
               FocalBounds)     manifest="focal" ;;
               FlowBounds)      manifest="flow" ;;
               LifeBounds)      manifest="life" ;;
+              SSMChoiceTree)   manifest="ssmchoice" ;;
             esac
             echo "== axiom coverage: ${base}.lean (manifest: ${manifest}-scope.json) =="
 
@@ -188,7 +191,7 @@ jobs:
               --mode enumerate \
               --require-coverage "papers/data/lean/${manifest}-scope.json"
           done
-          echo "AXIOM_COVERAGE_GATE_OK: eight prelude-only files gated via Lean-side enumeration, every theorem checked, manifest coverage enforced"
+          echo "AXIOM_COVERAGE_GATE_OK: nine prelude-only files gated via Lean-side enumeration, every theorem checked, manifest coverage enforced"
 
 
       - name: Check WayfinderBounds.lean (kernel, pinned toolchain)
@@ -351,6 +354,15 @@ jobs:
           python3 papers/data/lean/verify_wayfinder_axioms.py \
             --axioms /tmp/life-axioms.txt \
             --manifest papers/data/lean/life-scope.json
+
+      - name: Verify Q67 finite choices, acquisition and delivery statements
+        run: |
+          set -euo pipefail
+          lean -DwarningAsError=true papers/data/lean/SSMChoiceTree.lean > /tmp/ssmchoice-axioms.txt
+          python3 papers/data/lean/pin_statements.py check papers/data/lean/ssmchoice-scope.json
+          python3 papers/data/lean/verify_wayfinder_axioms.py \
+            --axioms /tmp/ssmchoice-axioms.txt \
+            --manifest papers/data/lean/ssmchoice-scope.json
 
       - name: Check CurvedCorpus.lean (statement pins via scope manifest)
         run: |

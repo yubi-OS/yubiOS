@@ -36,7 +36,6 @@ def feasible (third : List Nat) : List (List Nat) :=
   let slots := assignments [[0,1], [0,1], third, [0,2]]
   (partitions 4).filter fun p => slots.any (realizes p)
 
-set_option maxRecDepth 4000 in
 theorem q58v_hall :
     (partitions 4).length = 15 ∧
     ((partitions 4).filter fun p => p.all (· < 3)).length = 14 ∧
@@ -266,9 +265,9 @@ theorem certify_iff [DecidableEq A] (observe : B → Option A) (pool : List B) (
         simp [certify, hb, List.all_eq_true]
       · simp [certify, hb, he]
 
-example : certify id [some ([] : List Bool)] = some [] := by decide
-example : certify id [some ([] : List Bool), none] = none := by decide
-example : certify id ([] : List (Option Bool)) = none := by decide
+theorem certified_conflict : certify id [some ([] : List Bool)] = some [] := by decide
+theorem pending_blocks : certify id [some ([] : List Bool), none] = none := by decide
+theorem no_completions : certify id ([] : List (Option Bool)) = none := by decide
 
 def observation (r : Receipt Q F A) : Option A :=
   match r.outcome with
@@ -282,10 +281,12 @@ theorem prune [DecidableEq A] (pool : List (Handler Q)) (fuel : Nat)
     (q : Q) (price n : Nat) (k : Fin n → Tree Q S F A) (a : A)
     (cert : certify (fun g => observation (run g choose (fuel+1) (.ask q price n k)))
       pool = some a) (admitted : h ∈ pool) :
-    let before := run h choose (fuel+1) (.ask q price n k)
-    let after := run h choose (fuel+1) (.ret a)
-    before.outcome = after.outcome ∧ after.reads < before.reads ∧
-      (0 < price → after.charge < before.charge) := by
+    (run h choose (fuel+1) (.ask q price n k)).outcome =
+      (run h choose (fuel+1) (.ret a)).outcome ∧
+    (run h choose (fuel+1) (.ret a)).reads <
+      (run h choose (fuel+1) (.ask q price n k)).reads ∧
+    (0 < price → (run h choose (fuel+1) (.ret a)).charge <
+      (run h choose (fuel+1) (.ask q price n k)).charge) := by
   have hobs := ((certify_iff _ _ _).mp cert).2 h admitted
   cases he : h q n with
   | none => simp [run, he, observation] at hobs
@@ -324,3 +325,25 @@ theorem delivery_rows (s f d : Bool) (same : s = true → d = f) :
   cases s <;> simp_all
 
 end SSMChoiceTree
+
+#print axioms SSMChoiceTree.q58v_hall
+#print axioms SSMChoiceTree.joint_subset
+#print axioms SSMChoiceTree.q59_strict
+#print axioms SSMChoiceTree.q59_marginal_trap
+#print axioms SSMChoiceTree.bind_assoc
+#print axioms SSMChoiceTree.selection_offered
+#print axioms SSMChoiceTree.empty_menu_defers
+#print axioms SSMChoiceTree.commit_before_readback
+#print axioms SSMChoiceTree.commitment_is_not_evidence
+#print axioms SSMChoiceTree.progress
+#print axioms SSMChoiceTree.budget_bound
+#print axioms SSMChoiceTree.replay
+#print axioms SSMChoiceTree.certify_iff
+#print axioms SSMChoiceTree.certified_conflict
+#print axioms SSMChoiceTree.pending_blocks
+#print axioms SSMChoiceTree.no_completions
+#print axioms SSMChoiceTree.prune
+#print axioms SSMChoiceTree.stable_winner
+#print axioms SSMChoiceTree.stable_threshold
+#print axioms SSMChoiceTree.partition_rows
+#print axioms SSMChoiceTree.delivery_rows

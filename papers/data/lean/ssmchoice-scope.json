@@ -1,0 +1,254 @@
+{
+  "schema": "wayfinder-scope/1",
+  "lean_file": "papers/data/lean/SSMChoiceTree.lean",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "dependencies": "Lean 4.35.0 prelude only",
+  "generated_for_branch": "research/rbf-data-flow-v2-2026-11-30",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "forbidden_axioms": [
+    "sorryAx"
+  ],
+  "axiom_policy": "Check all enumerated declarations, including compiler-generated helpers. Pin the 21 source statements and the complete command stream.",
+  "code_convention": "Q59 uses true for partition 01 in the first coordinate and for the queried direction in the second. Receipt costs count answered requests. Signed integer stability assumes fixed units and proven bounds. No statistical or remote-service guarantee is implied.",
+  "theorems": [
+    {
+      "name": "SSMChoiceTree.q58v_hall",
+      "status": "lean-proved",
+      "statement": ": (partitions 4).length = 15 ∧ ((partitions 4).filter fun p => p.all (· < 3)).length = 14 ∧ (feasible [0,1]).length = 11 ∧ (feasible [0,2]).length = 12 ∧ [0,1,2,0] ∉ feasible [0,1] ∧ [0,1,2,0] ∈ feasible [0,2]",
+      "runtime_predicate": "Of the fifteen four-report partitions, fourteen meet the cap. Distinct slot requirements leave eleven or twelve depending on the third report.",
+      "statement_sha256": "e8bae2390d3cd64773b093746a89e655ce0502a91fc16c92edae465fa06d083e"
+    },
+    {
+      "name": "SSMChoiceTree.joint_subset",
+      "status": "lean-proved",
+      "statement": "{j : List (P × T)} {p : P} {t : T} (h : (p,t) ∈ j) : projected j p t",
+      "runtime_predicate": "Each feasible pair belongs to both corresponding projections.",
+      "statement_sha256": "84c87bdf2100a7b760e4f6444cdfeae928c7c25e604f815ac5ef4cd1125b32d0"
+    },
+    {
+      "name": "SSMChoiceTree.q59_strict",
+      "status": "lean-proved",
+      "statement": ": projected (joint24 true true) true true ∧ (true,true) ∉ joint24 true true",
+      "runtime_predicate": "A two-report completion admits a spurious pair after projection.",
+      "statement_sha256": "57fccc4de1addca2b11aaa81740030dfd3cec1e64e7812d157a3cef9d86b358b"
+    },
+    {
+      "name": "SSMChoiceTree.q59_marginal_trap",
+      "status": "lean-proved",
+      "statement": ": (∀ a b p t : Bool, projected (joint24 a b) p t) ∧ joint24 true true ≠ joint24 false true",
+      "runtime_predicate": "Every completion of the two license bits has full projections, but the joint sets vary.",
+      "statement_sha256": "6a3a45a8b3da0d65e893b36eb3bad803bf40a0515c7a80656b54f7853defdf02"
+    },
+    {
+      "name": "SSMChoiceTree.bind_assoc",
+      "status": "lean-proved",
+      "statement": "(t : Tree Q S F A) (f : A → Tree Q S F B) (g : B → Tree Q S F C) : bind (bind t f) g = bind t (fun a => bind (f a) g)",
+      "runtime_predicate": "Successive continuations compose associatively.",
+      "statement_sha256": "3d1520f3dcadcef0a35b9888d327b035e55ae4706737f720cd7ea350ea877436"
+    },
+    {
+      "name": "SSMChoiceTree.selection_offered",
+      "status": "lean-proved",
+      "statement": "(c : Commitment F) : c.frame ∈ c.menu",
+      "runtime_predicate": "Every committed frame has a valid index in its menu.",
+      "statement_sha256": "e9bedb5243623d81b6532898ed5e24e60c7b6ad2e197b59f2105bcebfb4ec3b4"
+    },
+    {
+      "name": "SSMChoiceTree.empty_menu_defers",
+      "status": "lean-proved",
+      "statement": "(fuel : Nat) (st : S) (k : Fin ([] : List F).length → Tree Q S F A) : (run h choose (fuel + 1) (.offer st [] k)).outcome = .defer",
+      "runtime_predicate": "An empty menu defers when the offer action has budget.",
+      "statement_sha256": "5612295e605c82d8a3a26ddbf5995ef9884d99a632255169a41f4d3a1666bdb6"
+    },
+    {
+      "name": "SSMChoiceTree.commit_before_readback",
+      "status": "lean-proved",
+      "statement": "(fuel : Nat) (st : S) (m : List F) (k : Fin m.length → Tree Q S F A) (i : Fin m.length) (pick : choose st m = some i) : (run h choose (fuel + 1) (.offer st m k)).commitments = ⟨m,i⟩ :: (run h choose fuel (k i)).commitments",
+      "runtime_predicate": "The trace records the committed frame before any downstream commitment.",
+      "statement_sha256": "d3697ed87d46e2883a1a2b11d8c96f381cb55ada93ba17f91beb967a7e14f42e"
+    },
+    {
+      "name": "SSMChoiceTree.commitment_is_not_evidence",
+      "status": "lean-proved",
+      "statement": "{W : Type} (compatible : Answer Q → W → Bool) (worlds : List W) (fuel : Nat) (st : S) (m : List F) (k : Fin m.length → Tree Q S F A) (i : Fin m.length) (pick : choose st m = some i) : remaining compatible worlds (run h choose (fuel + 1) (.offer st m k)) = remaining compatible worlds (run h choose fuel (k i))",
+      "runtime_predicate": "Choosing an index adds no evidence to the filtering step.",
+      "statement_sha256": "f3dfa7c2bdde011d21d5ab44c19eae5f192e50d01b481ad48816401436c6b29d"
+    },
+    {
+      "name": "SSMChoiceTree.progress",
+      "status": "lean-proved",
+      "statement": "(fuel : Nat) (t : Tree Q S F A) (bound : Within fuel t) : (run h choose fuel t).outcome ≠ .budget",
+      "runtime_predicate": "The budget outcome cannot occur under a uniform bound on branch depth.",
+      "statement_sha256": "3b6177a0431f0bd8b083950fb70ec8280b7edc47cda8bee6cd80c80b568c7e4c"
+    },
+    {
+      "name": "SSMChoiceTree.budget_bound",
+      "status": "lean-proved",
+      "statement": "(fuel : Nat) (t : Tree Q S F A) : (run h choose fuel t).reads + (run h choose fuel t).commitments.length ≤ fuel",
+      "runtime_predicate": "Charged reads and commitments together consume no more than the available fuel.",
+      "statement_sha256": "0bceaf6ba82c5cf41a88bfc069d110764da3a6263c307681b787e6d919a26685"
+    },
+    {
+      "name": "SSMChoiceTree.replay",
+      "status": "lean-proved",
+      "statement": "(other : Handler Q) (agree : ∀ q n, h q n = other q n) (fuel : Nat) (t : Tree Q S F A) : run h choose fuel t = run other choose fuel t",
+      "runtime_predicate": "Equal answers for all requests, including absent answers, give equal receipts with the same policy.",
+      "statement_sha256": "d148fae3b79af1d5a0ad7a3b94eab35619383eac300fa203d13b4ba211588037"
+    },
+    {
+      "name": "SSMChoiceTree.certify_iff",
+      "status": "lean-proved",
+      "statement": "[DecidableEq A] (observe : B → Option A) (pool : List B) (a : A) : certify observe pool = some a ↔ pool ≠ [] ∧ ∀ b ∈ pool, observe b = some a",
+      "runtime_predicate": "A certificate requires a nonempty completion list with identical present observations.",
+      "statement_sha256": "bf842d575a76007d86ef0eca779f0fad9eb17dbdb5e393dbee0c5e75ea6f97b2"
+    },
+    {
+      "name": "SSMChoiceTree.certified_conflict",
+      "status": "lean-proved",
+      "statement": ": certify id [some ([] : List Bool)] = some []",
+      "runtime_predicate": "An observed empty relation certifies conflict.",
+      "statement_sha256": "dac169a9fa568df8a196cb28e596ceac87cd060474c4854ae95e068a19dec04e"
+    },
+    {
+      "name": "SSMChoiceTree.pending_blocks",
+      "status": "lean-proved",
+      "statement": ": certify id [some ([] : List Bool), none] = none",
+      "runtime_predicate": "A pending observation blocks a certificate.",
+      "statement_sha256": "52b63dd31ab64a1da3a8fce963ca8c5da94821ff2b6933a6142a7aa7c6a430bf"
+    },
+    {
+      "name": "SSMChoiceTree.no_completions",
+      "status": "lean-proved",
+      "statement": ": certify id ([] : List (Option Bool)) = none",
+      "runtime_predicate": "An empty completion domain supplies no certificate.",
+      "statement_sha256": "4557a4025e045f15a4854b053dc460dc3cd64f15f29b43ea957c0806e8e270f8"
+    },
+    {
+      "name": "SSMChoiceTree.prune",
+      "status": "lean-proved",
+      "statement": "[DecidableEq A] (pool : List (Handler Q)) (fuel : Nat) (q : Q) (price n : Nat) (k : Fin n → Tree Q S F A) (a : A) (cert : certify (fun g => observation (run g choose (fuel+1) (.ask q price n k))) pool = some a) (admitted : h ∈ pool) : (run h choose (fuel+1) (.ask q price n k)).outcome = (run h choose (fuel+1) (.ret a)).outcome ∧ (run h choose (fuel+1) (.ret a)).reads < (run h choose (fuel+1) (.ask q price n k)).reads ∧ (0 < price → (run h choose (fuel+1) (.ret a)).charge < (run h choose (fuel+1) (.ask q price n k)).charge)",
+      "runtime_predicate": "On admissible completions, a certified return saves a read and reduces cost for a positive first price.",
+      "statement_sha256": "61749984c56b6e201be960cf783c1c3e733d7ceb22840667ba4d5a28eed74f7d"
+    },
+    {
+      "name": "SSMChoiceTree.stable_winner",
+      "status": "lean-proved",
+      "statement": "{I : Type} (s t e : I → Int) (winner : I) (bounds : ∀ i, s i - e i ≤ t i ∧ t i ≤ s i + e i) (gap : ∀ j, j ≠ winner → s winner - s j > e winner + e j) : ∀ j, j ≠ winner → t winner > t j",
+      "runtime_predicate": "A strict pairwise gap beyond the sum of signed score error bounds preserves the winner.",
+      "statement_sha256": "8f3574870e5be1ba003e368c27f21d15441ea15594506403e97b71f6de41094b"
+    },
+    {
+      "name": "SSMChoiceTree.stable_threshold",
+      "status": "lean-proved",
+      "statement": "(s t e threshold : Int) (bounds : s - e ≤ t ∧ t ≤ s + e) (gap : s - e > threshold ∨ s + e < threshold) : (s > threshold ↔ t > threshold) ∧ t ≠ threshold",
+      "runtime_predicate": "A signed score interval strictly clear of a threshold preserves its side.",
+      "statement_sha256": "5f64aacbf57f3669a65d923a99573d03ab284d162957c165a184ef255c9798c9"
+    },
+    {
+      "name": "SSMChoiceTree.partition_rows",
+      "status": "lean-proved",
+      "statement": "(a s f : Bool) (offered : s = true → a = true) : (1 - a.toNat) + (a.toNat - s.toNat) + s.toNat * (1 - f.toNat) + s.toNat * f.toNat = 1",
+      "runtime_predicate": "Each row contributes once across availability, selection, corruption and faithful delivery.",
+      "statement_sha256": "0a5e25d15bf91048cefd264180acf7c8ea959593d0344fb123c4c0d3c10dab91"
+    },
+    {
+      "name": "SSMChoiceTree.delivery_rows",
+      "status": "lean-proved",
+      "statement": "(s f d : Bool) (same : s = true → d = f) : d.toNat = s.toNat * f.toNat + (1 - s.toNat) * d.toNat",
+      "runtime_predicate": "Correct return splits into faithful correct selections and receiver corrections.",
+      "statement_sha256": "59cc6eefe4e3c3d13875c1095c079bcf292e65e268512a1de25350d736b04e5e"
+    },
+    {
+      "name": "SSMChoiceTree.Tree.brecOn.eq",
+      "status": "lean-generated",
+      "origin": "Generated recursion equation for Tree"
+    },
+    {
+      "name": "SSMChoiceTree.observation._sparseCasesOn_1.else_eq",
+      "status": "lean-generated",
+      "origin": "Generated default branch equation for observation"
+    }
+  ],
+  "definitions": {
+    "schema": "commands-v2",
+    "pin": "sha256 over the sorted 'command-key:normalized-text' entries of EVERY top-level command in the lean_file -- imports, open/namespace/end wrappers, attribute lines (hashed WITH the declaration they decorate), declarations of any kind, set_option lines, #print/#eval/#check, notation/syntax/macro/elab, run_cmd blocks (comments stripped, whitespace collapsed). theorem/lemma/example proof bodies are EXCLUDED: the hashed text is the statement through the first top-level ':=' (inclusive) or up to the first match-arm line. 'decls' maps each command key (<kind>:<name>, or <kind> with #N collision suffixes for unnamed commands) to its own normalized-text sha256",
+    "regenerate": "python3 papers/data/lean/pin_statements.py pin <manifest.json>",
+    "policy": "A commands-hash mismatch FAILS CI even when every theorem statement is unchanged: adding ANY top-level command (including an attribute-prefixed declaration, which round 2's line-start keyword regex missed), redefining a definition, or adding a set_option/#print/notation line changes what the pinned theorems actually prove or how the file elaborates, so a legitimate change requires a deliberate definitions-block regeneration IN THE SAME PR, with the command diff reviewed as a semantic change. Do NOT regenerate the block to make CI pass without reviewing the diff. Proof-body-only rewrites (kernel-checked content) do NOT change the hash and need no regeneration. A block pinning zero commands is refused (vacuous pin), and a block whose schema is not commands-v2 FAILS the gate (fail-closed; an old definition-pins/1 defs-only block cannot be verified against command hashing).",
+    "hash": "b91d7ac00a8b796917ef5f5b5e79f16d2d82443fb6e8e5abbae3a8cb308b5d78",
+    "count": 67,
+    "decls": {
+      "#print:axioms": "7bc602e4ebcfbed171635ee4c2904eafd68b0e1d48b8b27a0932e47ea0551ac7",
+      "#print:axioms#10": "ca00d64d2f249657a311c0858844bc62f4d4bdee8c6a068fbe94438d2b162c4e",
+      "#print:axioms#11": "cc0a9a29d5ab934345885c848680ba8137cc26a84aea90483eaca6e72d509ba4",
+      "#print:axioms#12": "123e5f91b30180d50c8da25281600609ab3b194b0640c5a1457aba61d1b548be",
+      "#print:axioms#13": "13a86b50dcd2077af539c064d9df2ad92cf7918639bc3d037eb64800c4434f86",
+      "#print:axioms#14": "b88314a5f35c6c38d4bed25da22feaf17b9d8f09db4a3bfc34a7b3fc7a581857",
+      "#print:axioms#15": "cbc90a4a84269585f9edf1ef731fdb2adf23615ba5861d878a4ace877ce0b3f5",
+      "#print:axioms#16": "46cc88a891b5dd51058a124bf7478927c8b4d768498983b59d477cd15617e5dd",
+      "#print:axioms#17": "e6408aacf5e3e9d2fe138be6c2aefbd73902ea500a2d5f8da2a8a334b832ac8a",
+      "#print:axioms#18": "c73f3f64cd89e0d4c35c082a0ac141c5448a85453b9b0f267da064b39e8fac2b",
+      "#print:axioms#19": "fe4ab97edeb1e869325d56d60ced826bb108e30d80253160b4ba0a0197ee194b",
+      "#print:axioms#2": "0582b2935e53b82b5e67af5b932a5099fc1a8a737dde2d8861cc695aecda422d",
+      "#print:axioms#20": "3e239b519d199a2ae5e5254cd5dd4a115e67597952586f0729152bbb13fb726e",
+      "#print:axioms#21": "f05242160fe62ea881ce2d5b1232bfed716a6b9e824b21b7c1435cc076eb1d4d",
+      "#print:axioms#3": "2fc1002e892dca184f8f730b8ef45f2c9c7a77ed64ec8bdffb650a420729cde2",
+      "#print:axioms#4": "1a0c203a030f7a6b52ef0f116bab132cedab177c6f193654d02c7ae2f20d0eaa",
+      "#print:axioms#5": "02bc570ae241330d8a8e45f820459ece246f15a340b76e83c58b97755749771a",
+      "#print:axioms#6": "cebb45da6b0668a187ed95a6b3f48bf0fdc94b2ac48dfb88365d3a25e0cb4716",
+      "#print:axioms#7": "821f2ecea75e5724fac8c0f26d4efc50d681ef08c31204ed21b808eeb0bc8fe1",
+      "#print:axioms#8": "6cf4a6dafa72134e069bbfd78e06265b852d455d04e62cdc673e111e5f3d4288",
+      "#print:axioms#9": "81a6996b904df1577df2ccabb0fc57c6d63364d435823166f1d0d89e8c8359e0",
+      "abbrev:Handler": "f07d500d73a783dff9ea24b021b9ca3e3d876d850bc7f4170f2cba5c6a49ff75",
+      "abbrev:Policy": "c7011dc152de11f33a52d14c23fdcef6d07fb63e135e53a6b29fb7f10d180fb9",
+      "def:Commitment.frame": "02a5a14ef9b40c661977b3e2e3ca5c837af30f709d64ad38dae2d4ad0c9ad4b8",
+      "def:Within": "58181386e79c7a083294391d5bf885317f11b6cb842bbde1eb79daec5bcb0b07",
+      "def:assignments": "5be389a14a6633140a8dd8b947ed6541cd8608f27e7ac1ccd5cb9fd8052df155",
+      "def:bind": "252bcb2e044a78e9044cfc7eb4012286ab3549467d8cb106e3ce77ca63b2a6d1",
+      "def:certify": "d0f0a9c4935e348cb4d7b4bad604dabe3e484fce091b860b295f057fb37436e0",
+      "def:feasible": "521391fe47bb5ac168d11440dc30805a655e781053936015bfd96e342b5cb86d",
+      "def:joint24": "703896fe0173349ad7c9fda298f93033693ec9b001e9ef2c365d52e9ec70019d",
+      "def:observation": "423942ed067167f5fd781c54be02db5adca8b8271a18dcfaf4009be7f4b19326",
+      "def:partitions": "a6f1ac26244a8d131aab15535815b8b415c0942c94c9b7d66fae0ede9f08c458",
+      "def:projected": "916f7561e9af6b2aa6f1620f35964e990fdc3c383ebcaf95776882cbcc4a50e3",
+      "def:realizes": "5331a6824d03d7fe1e057952c355a3df6721b8c352cd8a03e33064213c8c4cc6",
+      "def:remaining": "7955bee98b70ee07c3bd441c082f64cf1b81f1c364ed9ec451009ec86ddf00a2",
+      "def:run": "db6d5774f44d96d55df575cd47a2db4ce12246c6a3518213b6aa30e8f6ce23f5",
+      "end:SSMChoiceTree": "1036288f888e9a18bc77a65176d3fb63ff8aca38d274ffc8b3c38392590ceb52",
+      "inductive:Outcome": "562c7d20b45c73fc5169eba75bd1172ef57e5eb2ab47f948170f052c27d44efc",
+      "inductive:Tree": "4954fa7ee34f5f0bf85c9d8e4fcf751a09d820ca78fb9e9adf4c69a538bc0c8b",
+      "namespace:SSMChoiceTree": "483afca441f73529e8223d544c0b44efebd31c97921082f682abe8c2e8b8b257",
+      "structure:Answer": "80f0994310a9749cbf8020bf123d0b54c1bf677ea58d62ed05b2f317d0981efe",
+      "structure:Commitment": "59e61a84c23ba8c4ddf4bdb513facbb3ce60658e97c918ffceee86b2753016ad",
+      "structure:Receipt": "dfc97bf07bfc94faf9a5bde1acbc384e70767b017990e77d914e41430d26dff5",
+      "theorem:bind_assoc": "8f3aeee74726bf0b63cf74a089cb51841891cd6731a87282ab7411006e53b6d3",
+      "theorem:budget_bound": "4d0d2dec9fd63fa8688f55f599e3ce4d17ab0dc4757844819e3c02d2a8802ff1",
+      "theorem:certified_conflict": "8dc73eeb65426cce4e61a84b7d594cbacd54d8c0a5b04e22fa78e740756e7261",
+      "theorem:certify_iff": "fb20d861a8b44430ba1cb6bb0026c5d3e5564e94ab283c18a9caa6ad25453c96",
+      "theorem:commit_before_readback": "68fc91266b0d4d849a9ad65cb9ad94ac35cbed7d91f78a1324a936aa2b538bbc",
+      "theorem:commitment_is_not_evidence": "d629eb8cfcc2b0719fa77fece611be5150eea30c0b5b7d9329d1f8372b3b6e09",
+      "theorem:delivery_rows": "1509aa89aca22ee78f0857a23d365f46c37aaa7da376d632e7130bb0c90fe174",
+      "theorem:empty_menu_defers": "2e257305beb018a8820d072b9c1c6ee372923c5e2f64996e145b131c1f3d4b4e",
+      "theorem:joint_subset": "1d491cc72f5d1ef5e5dce48e027e6899004de26d76d454dbb99fcaab626a1927",
+      "theorem:no_completions": "b22ba703834007ebb16e045c4f2f4dbdcfd4869d303b9704fc2576cb66213725",
+      "theorem:partition_rows": "ebae0da5681a30b9a8c9202dfac1bdcbec7c13cf3402e58cb31be60e463e780e",
+      "theorem:pending_blocks": "79e5afc97a6025318eb157ce0b4b864b6bfe560aab7f6f4f0638c78f6dab9a23",
+      "theorem:progress": "971175c68908dc5689b45935314ddc13571a674d64369ceed87186012358df1a",
+      "theorem:prune": "35c1a4e900d2490aba29265830506ff0c9e0a7c20e65b4a03771beab587d00af",
+      "theorem:q58v_hall": "c960fc5b5e00d23ec34c1ed6244cc56a5030187f61efa9d2487e0caf06632c2a",
+      "theorem:q59_marginal_trap": "ff5446366b07543f1458931673f11658233fd1f02236a887612804b3c50f59fd",
+      "theorem:q59_strict": "ae2f5f9c1093ce13edf05f503f127b913cc1aae03d4498856c2353a3bd6a399f",
+      "theorem:replay": "33603dfc73554a1c6840f4d64bc4d166d4c06cf3eb4546080e0471bc04429ba1",
+      "theorem:selection_offered": "c72e16d4f96af1caa4623a7d83d527a40eefcbd8cfad08407e64f6998444b405",
+      "theorem:stable_threshold": "2f335bddd376febeb233cecd25734e93bf75bc061e286a834666a24b99df69c0",
+      "theorem:stable_winner": "0b3563c8a141f9afa8083a8629be0b4019b1c1b2b246dad9b272f6dd1c496f2b",
+      "variable": "7669592d68372d2a06756b3668dcdfc2f16feda6d590d0db0ac6dda0a2537f6b",
+      "variable#2": "0972fa4169468ec2c3381427e75e483e607c1d8fad88e72390676ebc5a7722e7",
+      "variable#3": "38d558fd11c91d29f132f47b8ce2ac25225cc2bc13d5f68bbbf00f91e2fd6c1d"
+    },
+    "pinned_from_commit": "7d5ee590a55e"
+  }
+}
