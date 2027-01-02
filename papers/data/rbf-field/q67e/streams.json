@@ -1,0 +1,85 @@
+{
+  "dimensions": 1024,
+  "encoder": "@cf/baai/bge-m3",
+  "pooling": "cls",
+  "streams": {
+    "eBack": {
+      "count": 1096,
+      "float32_sha256": "6875f011318cc3e0de992a27608eba714aff3bd6cc29b55362ed24926b3bf0b5",
+      "parts": [
+        "eBack-00.npz",
+        "eBack-01.npz",
+        "eBack-02.npz",
+        "eBack-03.npz"
+      ],
+      "texts_sha256": "fe1491602eb764bd749b14c8287aface3af1d3c5d8edd87f78305e2ff644e22d"
+    },
+    "eBackOld": {
+      "count": 107,
+      "float32_sha256": "2f2c852329a10689a4333ae3c91d875a878de41a2fd259259cb8fb7db8e7a992",
+      "parts": [
+        "eBackOld-00.npz"
+      ],
+      "texts_sha256": "066c6064ed9a12a0ca62b4233f31b3a78dcb842ee739e8291d0ace98abb9a335"
+    },
+    "eBare": {
+      "count": 64,
+      "float32_sha256": "05ada6a9bfa83260821f92186199950bd814314d2de46d95322f98a8c142faaf",
+      "parts": [
+        "eBare-00.npz"
+      ],
+      "texts_sha256": "44c035f08effc77e92a44e71bff17212a473a0b689fc29c2a2b2af687f4ab8a7"
+    },
+    "eCarrier": {
+      "count": 251,
+      "float32_sha256": "bdc370242f124e12d6f12ba22a255ee9b77c1c5ccf4e8c828d29591a4344fa40",
+      "parts": [
+        "eCarrier-00.npz"
+      ],
+      "texts_sha256": "9c9c965d51d9da8506709e7b7ed38c31b6ee84039b37dd2f8886e310ada4fe14"
+    },
+    "eKey": {
+      "count": 7628,
+      "float32_sha256": "3ee11bde48be038f3548b704dbc1779a6a8c11062097494552d0371e37e13775",
+      "parts": [
+        "eKey-00.npz",
+        "eKey-01.npz",
+        "eKey-02.npz",
+        "eKey-03.npz",
+        "eKey-04.npz",
+        "eKey-05.npz",
+        "eKey-06.npz",
+        "eKey-07.npz",
+        "eKey-08.npz",
+        "eKey-09.npz",
+        "eKey-10.npz",
+        "eKey-11.npz",
+        "eKey-12.npz",
+        "eKey-13.npz",
+        "eKey-14.npz",
+        "eKey-15.npz",
+        "eKey-16.npz",
+        "eKey-17.npz",
+        "eKey-18.npz",
+        "eKey-19.npz",
+        "eKey-20.npz",
+        "eKey-21.npz",
+        "eKey-22.npz",
+        "eKey-23.npz",
+        "eKey-24.npz",
+        "eKey-25.npz",
+        "eKey-26.npz"
+      ],
+      "texts_sha256": "e9e246392cb448066f15b3688b251fc647a298aa041f1c664a202004c746f863"
+    },
+    "eKeyOld": {
+      "count": 530,
+      "float32_sha256": "d1ba83f4e3811187e93fd8b16163becf034b946c737964a6f678c22ef0309aa7",
+      "parts": [
+        "eKeyOld-00.npz",
+        "eKeyOld-01.npz"
+      ],
+      "texts_sha256": "ac81730ed056233eda6adcbcd64851544c4acb64b4cc7fe620ebf5d5d555f5a3"
+    }
+  }
+}
