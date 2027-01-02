@@ -1,5 +1,7 @@
 # rbf-field
 
+[OMN-250 · Disjoint fit and returned facts](../../papers/data/rbf-field/q66d/isolation/README.md) · [OMN-259 · Independent validation intake](../../papers/data/rbf-field/q66d/intake/README.md)
+
 [Recovery audit and failed trials](../../papers/data/rbf-field/recovery-audit/README.md) · [Before Q47](../../papers/data/rbf-field/recovery-audit/early/README.md) · [Additional coefficients](../../papers/data/rbf-field/recovery-audit/weights/README.md) · [Receiver follow-up](../../papers/data/rbf-field/recovery-audit/return/README.md)
 
 **Q65e remains the default Small Semantic Model (SSM) reader.** [Q66d](../../papers/data/rbf-field/q66d/README.md) compared two quantity corrections. Both returned 84 of 128 complete facts, up from 60. The stricter rule preserved all 60 previous successes. A separate [verb experiment](../../papers/data/rbf-field/q66d/RESIDUAL.md) improved direct recovery from 95 to 112 of 224, but the receiver still returned 84. These development panels reuse familiar facts.

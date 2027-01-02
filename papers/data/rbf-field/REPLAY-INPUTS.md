@@ -1,5 +1,7 @@
 # Restore the SSM numerical inputs
 
+[OMN-250 · Disjoint fit and returned facts](q66d/isolation/README.md) · [OMN-259 · Independent validation intake](q66d/intake/README.md)
+
 [Recovery audit and failed trials](recovery-audit/README.md) · [Before Q47](recovery-audit/early/README.md) · [Additional coefficients](recovery-audit/weights/README.md) · [Receiver follow-up](recovery-audit/return/README.md)
 
 [Restorer](../../../tools/rbf-field/restore_inputs.py) · [Q66 parts](REPLAY-PARTS.sha256) · [Q66 ZIP hashes](REPLAY-KITS.sha256) · [Q65e inputs and split weights](SPLIT-ASSETS.md) · [Q66d extension](q66d/REPLAY.md)

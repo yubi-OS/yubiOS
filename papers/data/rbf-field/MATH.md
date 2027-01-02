@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q66d
 If GitHub fails to render the math, **[open the equation PDF through Q66d](SSM-Tectonic-recheck.pdf)**.\
+[OMN-250 · Isolated fit](#omn-250-fit) · [Reproduce the fit](q66d/isolation/README.md) · [OMN-259 · Human intake](q66d/intake/README.md)
+
 [Recovered scores and coefficients](recovery-audit/README.md) · [Q18 and return tests](#recovery-audit) · [Before Q47](recovery-audit/early/README.md)
 
 [OMN-250 · Source partitions and preservation](#omn-250) · [Numerical replay](REPLAY-INPUTS.md) · [All decisions](q66d/partition/choices.json)
@@ -7447,3 +7449,67 @@ Let $`s_i`$ be a transmitted frame and $`r_i`$ the return. On routed cases the f
 ```
 
 The [expanded receiver](recovery-audit/return/README.md) had 213 faithful returns, including 101 wrong facts. It used exact float32 equality against the available stored keys, falling back to the first decoding for a missing or ambiguous match. The 178 unique matches fell to zero under one representable step of perturbation. Exact agreement within this partial bank cannot certify semantic truth or robustness to a new encoding.
+
+<a id="omn-250-fit"></a>
+
+## OMN-250 · A disjoint fit and a repeated role reversal
+
+[Training record](q66d/isolation/README.md) · [Data flow](DATAFLOW.md#omn-250-fit) · [Evidence and stage commitments](q66d/isolation/lock.json)
+
+### Which inputs can affect an answer?
+
+Let $`K_j(P)`$ be the set of normalized keys of kind $`j`$ in partition $`P`$. The five partitions are training, calibration, test, preservation and replication. Compare authors, participants, unordered participant pairs, predicate families, constructions, variants, components, IDs and normalized texts. For stage $`s`$, let $`D_s`$ contain every registered development record used directly or through its upstream computations. With $`T`$ training and $`C`$ calibration, require
+
+```math
+K_j(P)\cap K_j(Q)=\varnothing\quad(P\ne Q),\qquad
+D_s\subseteq T\cup C,\qquad
+D_s\cap(P_{\rm test}\cup P_{\rm preserve}\cup P_{\rm replicate})=\varnothing.
+```
+
+All ten partition pairs passed. The worker consumed 320 training records and one calibration record. The calibration record affects the switch, selector and subsequent readback. Checks cover the declared provenance of this new source reader only. Common item words can recur. The [historical fit](q66d/partition/README.md) retains its measured overlap.
+
+### How did the reader choose a direction?
+
+The [worker](../../../tools/rbf-field/isolation_reader.py) binds literal slots to a unit structural vector $`x`$. The sphere has 1,024 coordinates for grammatical markers, order and other form features. For reference matrix $`X`$ with unit rows, let $`p`$ be the unit mean direction. Normalize by root mean square chart radius. The sign convention here maps $`p`$ to zero.
+
+```math
+z(x)=\frac{x-(p^\top x)p}{1+p^\top x},\qquad
+a=\left(\frac{1}{n}\sum_i\lVert z(x_i)\rVert^2\right)^{-1/2},\qquad
+L(x)=\frac{2a z(x)+(1-a^2\lVert z(x)\rVert^2)p}
+{1+a^2\lVert z(x)\rVert^2}.
+```
+
+The scale was 1.71342. The code guards the chart denominator at $`10^{-10}`$. Four principal axes captured at least 95% of centered training energy. This projection is diagnostic. All coordinates enter the readouts.
+
+The three signed targets in $`Y`$ encode first participant as sender, negative polarity and retention of the observed count. The third training target is constant. For the four direction–polarity classes $`c`$ with sign pairs $`u_c`$ and training sizes $`n_c`$, compute
+
+```math
+W=X^\top(XX^\top+0.25I)^{-1}Y,\qquad
+A_c(x)=\frac{1}{n_c}\sum_{i\in c}\exp\!\left(4[L(x_i)^\top L(x)-1]\right),\qquad
+p_c(x)=\frac{A_c(x)}{\sum_d A_d(x)}.
+```
+
+Let $`r=W^\top x`$. The two role and polarity margins use a shared blend. Each candidate $`h`$ has three signs $`v(h)`$ for order, polarity and literal count versus one extra unit.
+
+```math
+m_{1:2}=\lambda r_{1:2}+(1-\lambda)\sum_c p_c u_c,\qquad
+m_3=r_3,\qquad
+\hat h=\arg\max_{h\in H(x)} v(h)^\top m.
+```
+
+For $`\lambda\in\{0,0.5,1\}`$ the summed squared calibration losses were 0.49944, 0.69120 and 0.95020. This selected occupancy for the first two margins. One example gives no useful estimate of risk. The eight admitted combinations include literal phrases from the current source. The lossless codec retains those words explicitly.
+
+All five receipt clauses collapse to the same structural vector. The first sender mass was 0.50362, so the signed margin $`2p_{\rm first}-1`$ was +0.00724. The correct sender was second. The stored ridge margin was −1.19174. Re-encoding the mistaken caption raised the first sender margin to +0.77152 in the new order. All 18 readbacks preserved their selected frame. Thirteen preserved the target.
+
+### Independent scoring channels and independent evidence
+
+The [post-score audit](q66d/isolation/audit.json) compared the archived query embedding $`e`$ with the separate Cloudflare encodings of the selected caption $`k`$ and its participant swap $`k'`$.
+
+```math
+\Delta=\cos(e,k)-\cos(e,k'),\qquad
+\Delta_{\rm target}=(2\mathbf{1}\{\hat a=a_{\rm target}\}-1)\Delta.
+```
+
+Here the two candidates differ only in participant order and contain the target pair. The target won 17/18 cosine comparisons and 18/18 ridge sign comparisons. Neither statistic was used to rerank. All five receipt errors involve the same grammatical configuration. Counts from these related comparisons do not establish independent gains.
+
+For [OMN-259](q66d/intake/README.md), the initial two collections of 100 documents at each of two looks would need 400 documents and 800 independent document reviews before adjudication. The [planning simulation](q66d/POWER.md) produced zero joint passes in 1,024 runs at a five-point gain. Its reported upper 95% Monte Carlo bound was 0.00374, far below the required 0.80 under those assumptions. Real cluster sizes and dependence must be measured on disjoint development material before registering a powered design. These are planning calculations. No human agreement estimate exists.

@@ -1,5 +1,7 @@
 # Q66d · What survives the return trip?
 
+[OMN-250 · Disjoint fit and returned facts](../q66d/isolation/README.md) · [OMN-259 · Independent validation intake](../q66d/intake/README.md)
+
 [Offline numerical replay](REPLAY.md) · [Data flow](../DATAFLOW.md#q66d) · [Equations](../MATH.md#q66d) · [Routing protocol](ROUTING-PLAN.md) · [Additional stress test](TRANSFER-PLAN.md) · [Previous exposure](../q66c/OVERLAP.md)
 
 **Keep Q65e.** The new reader can protect a correct count while making fewer changes. A wrong participant, predicate or date still makes the result wrong. These are development tests. The transfer comparison holds pairs out of the new count fit only. No human validation has taken place.

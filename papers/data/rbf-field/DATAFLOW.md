@@ -2,6 +2,8 @@
 
 **Current SSM default** · [Q65e inference and compatibility](#q65e-default) · [Install and verify the SSM model weights](weights/README.md) · [Equation PDF through Q66d](SSM-Tectonic-recheck.pdf)
 
+[OMN-250 · Isolated fit](#omn-250-fit) · [Reproduce the fit](q66d/isolation/README.md) · [OMN-259 · Human intake](q66d/intake/README.md)
+
 [Recovered scores and coefficients](recovery-audit/README.md) · [Q18 and return tests](#recovery-audit) · [Before Q47](recovery-audit/early/README.md)
 
 [OMN-250 · Source partitions and preservation](#omn-250) · [Numerical replay](REPLAY-INPUTS.md) · [All decisions](q66d/partition/choices.json)
@@ -5185,3 +5187,40 @@ The three original held-out excerpts received no event route. Their machine labe
 **S14–S15, verb retention.** The [Q66c and Q66d replay](recovery-audit/return/README.md) held 224 reports and sender outputs fixed. The receiver generated both participant orders for each of 56 verbs and accepted only a single byte-identical match among observed keys. Otherwise it kept the first caption. With the first residual edit, all 18 sender repairs survived and correct returns rose from 84 to 112. The 29 repairs came with one loss. In row 5255 the sender chose *exhibit* for *show*. Accurate readback exposed that mistake. Eight unrouted reports count as misses.
 
 Only 3,852 of 24,192 requested key positions were available. The same cached forward mapping supplied the transmissions and verification. Neither the zero-loss requirement nor an independent encoding test has been met. Both experiments reuse studied panels. Keep Q65e and retain the original decisions.
+
+<a id="omn-250-fit"></a>
+
+## OMN-250 · A new reader trained after the partition lock
+
+[Plan](q66d/isolation/PLAN.md) · [Evidence and reproduction](q66d/isolation/README.md) · [Equations](MATH.md#omn-250-fit) · [Next human study](q66d/intake/README.md)
+
+**The new source reader passed the separation checks and returned 13 of 18 exact facts.** All 18 correct facts were available and all 18 selections survived readback. Five wrong selections reversed the participants in receipt clauses. This is a controlled test of upstream training separation. The historical Q65e reader remains the default.
+
+| Stages | Operation and evidence |
+|---|---|
+| S0 | Register five partitions, all ten pairwise comparisons, 26 stage dependencies and machine-answer hashes before fitting. Group each partition conservatively. Reserve all 18 evaluation excerpts. |
+| S1 | Copy literal slots from one source and encode grammatical features locally in 1,024 dimensions. Check the lossless SSM packet. Only the separate historical control and later cosine diagnostic use Cloudflare. |
+| S2–S3 | Fit the mean, centered spectrum and 95% focus basis solely on 320 training clauses. Keep the full input for scoring. |
+| S4–S6 | Fit the spherical lens from the training pole and chart radii. Store native and lensed references. Evaluate a radial basis function at each reference and a separate signed ridge score. |
+| S7–S9 | Enumerate both orders, signs and count choices. Save shuffled-label occupancy and the spectrum as diagnostics. Neither changes a choice. |
+| S10–S12 | Assign training rows to four direction and polarity classes. Normalize class mass. Admit only structurally complete observations. No population significance test is claimed. |
+| S13 | Select a blend using one separate calibration clause. Keep every signed difference, candidate, selected index and abstention. |
+| S14–S15 | Render a new clause from the selected slots. Encode the clause and read it again with the same frozen model. Compare each returned fact both with the selection and with its target. The scorer alone applies the registered predicate inflections. |
+
+The [worker](../../../tools/rbf-field/isolation_reader.py) runs in a temporary directory with only its development inputs and codec dependencies for fitting. The [custodian](../../../tools/rbf-field/isolation_run.py) checks the allowed ordered packets, digests and worker receipt. No trained upstream component was inherited. The return uses the newly rendered words. Recovering arbitrary prose from a bare vector remains a separate problem.
+
+| Held-out set | Offered | Correct selection | Correct return | Wrong return | Abstained |
+|---|---:|---:|---:|---:|---:|
+| Test | 8 | 8 | 8 | 0 | 0 |
+| Preservation | 5 | 0 | 0 | 5 | 0 |
+| Replication | 5 | 5 | 5 | 0 | 0 |
+
+The [five preservation failures](q66d/isolation/choices.json) repeat one structural error. The calibrated occupancy margin narrowly favored the first participant as sender when the second was the source. A separate recorded ridge score favored the right direction in all 18 cases. After scoring, [direct candidate and reversal re-embedding](q66d/isolation/audit.json) favored the correct order in 17 of 18. Keep the original decisions. These comparisons suggest testing disagreement on independent orders and predicates.
+
+The [Q65e historical control](q66d/isolation/cloud/control.json) used the same 18 reports as bare vectors. All targets exceeded its vocabulary. It issued five wrong answers and abstained 13 times. Access to literal source slots and a wider answer set prevents a matched accuracy claim. All 18 target clauses were affirmative and singular. They came from 13 works, with machine annotations and one grammatical family per split.
+
+### OMN-259 · Prepare two unopened human comparisons
+
+The [offline intake kit](q66d/intake/README.md) binds the ordered sampling frame, inclusion and exclusion decisions, convention files, evidence of permission, source metadata and development history. It checks cross-collection and cross-look collisions even for eligible documents that are never sampled. The [blank forms](q66d/intake/forms.json) contain no participant records.
+
+No human prose was acquired or adjudicated for this comparison. Both looks remain closed. A custodian still needs permissioned collections, a powered design grounded in separate development observations, independent double annotation, agreement measurements and adjudication. The controlled OMN-250 clauses cannot enter this benchmark.
