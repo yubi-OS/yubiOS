@@ -21,6 +21,7 @@ class QuestionIndex(unittest.TestCase):
         for base in ("36", "51", "62", "64", "65"):
             keys.insert(keys.index(base) + 1, base + "b")
         keys.extend(["65c", "65d", "65e", "66", "66b", "66c", "66d"])
+        keys.extend(["67a", "67b", "67c", "67d", "67e"])
         self.audit.write_text("".join(
             f"| {k}. Study | S0 | Outcome | [Evidence](MATH.md#transport) |\n"
             for k in keys
@@ -44,8 +45,22 @@ class QuestionIndex(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "62b"):
             self.check()
 
+    def test_grouped_heading_cannot_replace_separate_phases(self):
+        s = self.flow.read_text().replace(
+            "### 67a. Study\n### 67b. Study", "### Q67a and Q67b · Study"
+        )
+        self.flow.write_text(s)
+        with self.assertRaisesRegex(ValueError, "DATAFLOW.md.*67a"):
+            self.check()
+
+    def test_missing_phase_in_all_three_files(self):
+        for doc in (self.flow, self.math, self.audit):
+            doc.write_text("".join(s for s in doc.read_text().splitlines(True) if "67e" not in s))
+        with self.assertRaisesRegex(ValueError, "Missing questions.*67e"):
+            self.check()
+
     def test_unindexed_question(self):
-        self.flow.write_text(self.flow.read_text() + "## Q67 · Another question\n")
+        self.flow.write_text(self.flow.read_text() + "## Q68 · Another question\n")
         with self.assertRaisesRegex(ValueError, "DATAFLOW.md"):
             self.check()
 

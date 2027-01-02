@@ -30,8 +30,22 @@ def read_corpus(root=ROOT):
         extracted = pins.extract_theorems(source.read_text(encoding="utf-8"))
         if not extracted:
             raise ValueError(f"Empty theorem corpus: {source}")
+        listed = set()
         for entry in manifest["theorems"]:
             name = entry["name"]
+            if name in listed:
+                raise ValueError(f"Duplicate manifest declaration: {name}")
+            listed.add(name)
+            # Compiler equations have no theorem text. Lean enumerates and
+            # axiom-checks them. Never let one consume an authored source pin.
+            if entry.get("status") == "lean-generated":
+                origin = entry.get("origin")
+                if (not isinstance(origin, str) or not origin.strip()
+                        or "statement" in entry or "statement_sha256" in entry):
+                    raise ValueError(f"Invalid generated declaration: {name}")
+                continue
+            if entry.get("status") != "lean-proved":
+                raise ValueError(f"Unknown theorem status: {name}")
             theorem = extracted.pop(name.split(".")[-1], None)
             if not theorem or theorem["sha256"] != entry.get("statement_sha256"):
                 raise ValueError(f"Missing, duplicate or changed statement: {name}")

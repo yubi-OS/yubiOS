@@ -5373,9 +5373,11 @@ A [retrospective coverage check](followup/lexical/support.json) withheld the 57 
 
 **Decision.** Keep Q65e at 29 offers as the default. In the controlled comparison, buying extra candidates selectively matched wide Q65e's accuracy on every panel at lower menu cost. The guarded sender improved one archived report and tied on the paired and fresh panels. The competing-verb discount lost 14 net deliveries in the paired archive. Neither change warrants promotion.
 
-### Q67a and Q67b · Separate evidence from selection
+### Q67a · Which observations establish a joint answer?
 
 The [finite Lean model](../lean/SSMChoiceTree.lean) distinguishes a paid observation, an ordered offer and a return. A policy can defer. A missing response remains pending. An answer must be the same on every admissible completion of the evidence before the reader can certify it. The [independent enumerator](q67/oracle.json) confirms 11 and 12 feasible Q58v partitions after distinct-slot matching, then checks 6,192 complete Q59 inputs and all 25,137 histories. In 171 histories, identity and truth each looked settled as sets but the permitted combinations could still change. The existing reader retained the necessary joint relation.
+
+### Q67b · Which selected answers survived delivery?
 
 For OMN-268 the A → B property trial offered the right answer on 116 of 143 rows. The reader selected 92 correctly. Of those, 51 survived and 41 changed. The receiver also corrected 37 other rows, including 16 outside the sender menu. Thus 88 receiver hits included just 51 faithful deliveries. [The recount](q67/trace.json) preserves the historical policy before replaying any new arm.
 

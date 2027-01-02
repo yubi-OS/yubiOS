@@ -868,7 +868,9 @@ jobs:
           PY
 
       - name: Classify the pinned statements from every Lean module
-        run: python3 tools/tautology-discerner/check_lean_corpus.py
+        run: |
+          python3 -m unittest discover -s tools/tautology-discerner -p test_check_lean_corpus.py
+          python3 tools/tautology-discerner/check_lean_corpus.py
 
   research-measurements:
     name: Research measurements (${{ matrix.study }})
