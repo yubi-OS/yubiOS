@@ -1,0 +1,284 @@
+# PR 342 · Which SSM checks actually ran?
+
+[Manual check](../../../.github/workflows/lean-check.yml) · [Manual real-data run](../../../.github/workflows/lean-run.yml) · [Inventory guard](../../../.github/lean/check_rbf_tests.py) · [Decision guard](../../../.github/lean/check_rbf_later.py) · [Public setup](SPLIT-ASSETS.md)
+
+The [reviewed tree](https://github.com/yubi-OS/yubiOS/tree/df915135d879c30be1b2181e983e87941dd39edf/tools/rbf-field) had 232 top-level Python test files. The later runner selected 161. Seven scripts ran in the sibling research job, and the workflow called the index check directly. Another four ran at the [pinned historical revision](../../../.github/lean/rbf-field.sh), including the loop over `test-corroborate`. That leaves **59 absent** at any revision and **63 without a current-revision check**. The review's estimate of 57 missed files understates both gaps.
+
+## Local verification
+
+A clean export of the [first CI repair](https://github.com/yubi-OS/yubiOS/commit/62caece2c83a01e0c8250557c6c39dab3cdeb71f) completed the shared later runner through the Q66c source trial with restored public assets. It passed 1,850 main and 63 legacy pytest cases, the standalone profile and the browser review at 375 and 1,250 pixels. The sibling scripts and seven index assertions also passed locally. The full paths below reflect the [expanded suite](https://github.com/yubi-OS/yubiOS/commit/222699bda8f50884b33202d7ab758b2527bab419) with nine additional review test files plus additions to G4.
+
+| Current owner | Files | Result |
+| --- | ---: | --- |
+| Main pytest | 223 | 1,912 passed |
+| Legacy pytest | 9 | 63 passed, 4 optional skips |
+| Standalone scripts | 2 | Profile and browser checks passed |
+| Sibling including direct index call | 8 | All eight passed |
+| Total | 242 | 1,975 pytest passes, four optional skips and ten script runs |
+
+These are local runs of the workflows' SSM components. The inventory guard checks both manual job definitions. Hosted results must be collected from each workflow on the new revision before treating the hosted comparison as verified. The original historical matrix still uses its own pinned tree.
+
+Only `test-q46.Vector` methods `test_boundary`, `test_permutation`, `test_single_message` and `test-passive.TestOldInputs.test_frozen_reader` may skip without `Q46_INPUTS`. No other skip is allowed. Local negative controls rejected a missing file, duplicate test, failed test and unrecognized skip. The [late replay](../../../.github/lean/rbf-replay-late.sh) checked 2 + 82 + 39 + 61 manifest entries for Q65e, Q66b, Q66c pilot and trial. Missing or altered fixtures and deliberately flipped decisions failed checks. Public checks reproduce recorded outcomes, including failed research gates. They cannot reconstruct withheld observations. The index also resolved all 76 study entries and 237 evidence links.
+
+## Repeat
+
+Use a fresh checkout, Python 3.12, the [pinned CPU environment](../../../.github/lean/requirements-research.txt), Node, a Chromium installation and the same preliminary asset restoration as CI. Set `CHROMIUM` if the browser is outside the normal search path. The jobs publish per-path counts in their console logs. Script assertions are not included in the pytest total.
+
+```bash
+set -euo pipefail
+export PYTHON="$(command -v python3)" RUNNER_TEMP="$(mktemp -d)"
+python3 tools/rbf-field/replay_assets.py
+python3 tools/rbf-field/test-question-index.py
+python3 tools/rbf-field/check-reciprocal.py --index-only
+bash .github/lean/rbf-research.sh
+bash .github/lean/rbf-later.sh
+```
+
+## Path inventory
+
+Each file has one current owner. “Frozen only” refers to the original Q39–Q42 checks. Existing Node checks, research replay commands and other proof jobs are outside this Python inventory.
+
+| Test file under `tools/rbf-field` | At review | Current owner | Passed | Skipped |
+| --- | --- | --- | ---: | ---: |
+| `test-condition.py` | frozen only | script | script OK | 0 |
+| `test-corroborate.py` | frozen only | legacy | 3 | 0 |
+| `test-decoder-profile.py` | sibling | sibling | script OK | 0 |
+| `test-entropy-flow.py` | missing | legacy | 5 | 0 |
+| `test-entropy.py` | missing | legacy | 8 | 0 |
+| `test-formation.py` | sibling | sibling | script OK | 0 |
+| `test-grounded.py` | frozen only | legacy | 10 | 0 |
+| `test-group.py` | sibling | sibling | script OK | 0 |
+| `test-integration.py` | sibling | sibling | script OK | 0 |
+| `test-passive.py` | missing | legacy | 7 | 1 |
+| `test-phase.py` | missing | legacy | 9 | 0 |
+| `test-q45.py` | missing | legacy | 5 | 0 |
+| `test-q46.py` | missing | legacy | 5 | 3 |
+| `test-question-index.py` | sibling | sibling | script OK | 0 |
+| `test-reconstruction.py` | sibling | sibling | script OK | 0 |
+| `test-relations.py` | frozen only | legacy | 11 | 0 |
+| `test-transport-review.py` | missing | script | script OK | 0 |
+| `test-transport.py` | sibling | sibling | script OK | 0 |
+| `test-width-receipt.py` | sibling | sibling | script OK | 0 |
+| `test_axis.py` | missing | main | 6 | 0 |
+| `test_coverage.py` | missing | main | 8 | 0 |
+| `test_nearest.py` | missing | main | 5 | 0 |
+| `test_nexus_agreement.py` | missing | main | 5 | 0 |
+| `test_nexus_field.py` | missing | main | 7 | 0 |
+| `test_nexus_logic.py` | missing | main | 5 | 0 |
+| `test_order.py` | missing | main | 6 | 0 |
+| `test_powers.py` | missing | main | 8 | 0 |
+| `test_powers_chart.py` | missing | main | 5 | 0 |
+| `test_powers_logic.py` | missing | main | 3 | 0 |
+| `test_powers_phase.py` | missing | main | 6 | 0 |
+| `test_powers_schedule.py` | missing | main | 4 | 0 |
+| `test_powers_workbook.py` | missing | main | 5 | 0 |
+| `test_q47.py` | main | main | 4 | 0 |
+| `test_q48.py` | main | main | 10 | 0 |
+| `test_q49.py` | main | main | 8 | 0 |
+| `test_q50.py` | main | main | 9 | 0 |
+| `test_q51.py` | main | main | 10 | 0 |
+| `test_q51b.py` | main | main | 7 | 0 |
+| `test_q52.py` | main | main | 5 | 0 |
+| `test_q53.py` | main | main | 8 | 0 |
+| `test_q54.py` | main | main | 14 | 0 |
+| `test_q54_decoder.py` | main | main | 5 | 0 |
+| `test_q54_feedback.py` | main | main | 7 | 0 |
+| `test_q54_judgments.py` | main | main | 4 | 0 |
+| `test_q55.py` | main | main | 5 | 0 |
+| `test_q55_contrasts.py` | main | main | 7 | 0 |
+| `test_q55_logic.py` | main | main | 5 | 0 |
+| `test_q55b.py` | main | main | 3 | 0 |
+| `test_q56.py` | main | main | 6 | 0 |
+| `test_q56_blind.py` | main | main | 4 | 0 |
+| `test_q56v_blind.py` | main | main | 4 | 0 |
+| `test_q56v_factor.py` | main | main | 4 | 0 |
+| `test_q56v_ledger.py` | main | main | 3 | 0 |
+| `test_q56v_mutex.py` | main | main | 6 | 0 |
+| `test_q57_bridge.py` | main | main | 3 | 0 |
+| `test_q57_clock.py` | main | main | 2 | 0 |
+| `test_q57_compare.py` | main | main | 4 | 0 |
+| `test_q57_gain.py` | main | main | 10 | 0 |
+| `test_q57_ledger.py` | main | main | 7 | 0 |
+| `test_q57_links.py` | main | main | 5 | 0 |
+| `test_q57_partition.py` | main | main | 5 | 0 |
+| `test_q57_probes.py` | main | main | 6 | 0 |
+| `test_q57_replica.py` | main | main | 4 | 0 |
+| `test_q57_return.py` | main | main | 4 | 0 |
+| `test_q57_review.py` | main | main | 2 | 0 |
+| `test_q58_challenge.py` | main | main | 5 | 0 |
+| `test_q58_ledger.py` | main | main | 10 | 0 |
+| `test_q58_runtime.py` | main | main | 6 | 0 |
+| `test_q58v_followup.py` | main | main | 3 | 0 |
+| `test_q58v_partitions.py` | main | main | 2 | 0 |
+| `test_q58v_vector.py` | main | main | 3 | 0 |
+| `test_q58v_worlds.py` | main | main | 7 | 0 |
+| `test_q59_direct.py` | main | main | 4 | 0 |
+| `test_q59_fusion.py` | main | main | 7 | 0 |
+| `test_q59_joint.py` | main | main | 9 | 0 |
+| `test_q59_panel.py` | main | main | 4 | 0 |
+| `test_q59d_reader.py` | main | main | 9 | 0 |
+| `test_q59m_geometry.py` | main | main | 4 | 0 |
+| `test_q59m_panel.py` | main | main | 6 | 0 |
+| `test_q59m_verify.py` | main | main | 5 | 0 |
+| `test_q59m_workflow.py` | main | main | 7 | 0 |
+| `test_q59p_source.py` | main | main | 5 | 0 |
+| `test_q59p_transport.py` | main | main | 2 | 0 |
+| `test_q60_ablate.py` | main | main | 4 | 0 |
+| `test_q60_context.py` | main | main | 4 | 0 |
+| `test_q60_crop.py` | main | main | 6 | 0 |
+| `test_q60_dual.py` | main | main | 3 | 0 |
+| `test_q60_geometry.py` | main | main | 5 | 0 |
+| `test_q60_head.py` | main | main | 4 | 0 |
+| `test_q60_matched.py` | main | main | 4 | 0 |
+| `test_q60_mix.py` | main | main | 3 | 0 |
+| `test_q60_panel.py` | main | main | 4 | 0 |
+| `test_q60_replica.py` | main | main | 2 | 0 |
+| `test_q60_verify.py` | main | main | 6 | 0 |
+| `test_q60d_reader.py` | main | main | 9 | 0 |
+| `test_q60v_audit.py` | main | main | 4 | 0 |
+| `test_q60v_fit.py` | main | main | 3 | 0 |
+| `test_q60v_score.py` | main | main | 5 | 0 |
+| `test_q60v_source.py` | main | main | 5 | 0 |
+| `test_q60v_split.py` | main | main | 4 | 0 |
+| `test_q61_boundary.py` | main | main | 6 | 0 |
+| `test_q61_challenge.py` | main | main | 3 | 0 |
+| `test_q61_diagnostics.py` | main | main | 7 | 0 |
+| `test_q61_events.py` | main | main | 6 | 0 |
+| `test_q61_refit_profiles.py` | main | main | 4 | 0 |
+| `test_q61_score.py` | main | main | 5 | 0 |
+| `test_q61_slots.py` | main | main | 4 | 0 |
+| `test_q62_context.py` | main | main | 17 | 0 |
+| `test_q62_recount.py` | main | main | 4 | 0 |
+| `test_q62_workflow.py` | main | main | 6 | 0 |
+| `test_q62b_recount.py` | main | main | 3 | 0 |
+| `test_q62b_workflow.py` | main | main | 8 | 0 |
+| `test_q63_identity.py` | main | main | 21 | 0 |
+| `test_q63_predicate.py` | main | main | 13 | 0 |
+| `test_q63_recount.py` | main | main | 8 | 0 |
+| `test_q63_workflow.py` | main | main | 4 | 0 |
+| `test_q64_ledger.py` | main | main | 13 | 0 |
+| `test_q64_replay.py` | main | main | 9 | 0 |
+| `test_q64_workflow.py` | main | main | 12 | 0 |
+| `test_q64b_ablate.py` | main | main | 3 | 0 |
+| `test_q64b_bind.py` | main | main | 47 | 0 |
+| `test_q64b_recount.py` | main | main | 4 | 0 |
+| `test_q64b_sign.py` | main | main | 9 | 0 |
+| `test_q64b_workflow.py` | main | main | 9 | 0 |
+| `test_q65_caution.py` | main | main | 42 | 0 |
+| `test_q65_guarded.py` | main | main | 5 | 0 |
+| `test_q65_qualify.py` | main | main | 7 | 0 |
+| `test_q65_reader.py` | main | main | 9 | 0 |
+| `test_q65_recount.py` | main | main | 4 | 0 |
+| `test_q65_source.py` | main | main | 60 | 0 |
+| `test_q65_workflow.py` | main | main | 6 | 0 |
+| `test_q65b_cli.py` | main | main | 5 | 0 |
+| `test_q65b_evidence.py` | main | main | 4 | 0 |
+| `test_q65b_feedback.py` | main | main | 3 | 0 |
+| `test_q65b_reader.py` | main | main | 13 | 0 |
+| `test_q65b_source.py` | main | main | 15 | 0 |
+| `test_q65b_workflow.py` | main | main | 4 | 0 |
+| `test_q65c_ablation.py` | main | main | 5 | 0 |
+| `test_q65c_calibrate.py` | main | main | 4 | 0 |
+| `test_q65c_confirmation.py` | main | main | 4 | 0 |
+| `test_q65c_constraints.py` | main | main | 2 | 0 |
+| `test_q65c_evidence.py` | main | main | 23 | 0 |
+| `test_q65c_final_reader.py` | main | main | 4 | 0 |
+| `test_q65c_mechanism.py` | main | main | 2 | 0 |
+| `test_q65c_reader.py` | main | main | 13 | 0 |
+| `test_q65c_replay.py` | main | main | 4 | 0 |
+| `test_q65c_source.py` | main | main | 46 | 0 |
+| `test_q65d_complement.py` | main | main | 57 | 0 |
+| `test_q65d_confirm_reader.py` | main | main | 4 | 0 |
+| `test_q65d_dual_reader.py` | main | main | 5 | 0 |
+| `test_q65d_evidence_test.py` | main | main | 11 | 0 |
+| `test_q65d_guard_audit.py` | main | main | 7 | 0 |
+| `test_q65d_metrics.py` | main | main | 4 | 0 |
+| `test_q65d_precision.py` | main | main | 5 | 0 |
+| `test_q65d_reader.py` | main | main | 8 | 0 |
+| `test_q65d_recovery.py` | main | main | 31 | 0 |
+| `test_q65d_replay.py` | main | main | 13 | 0 |
+| `test_q65d_role_probe.py` | main | main | 3 | 0 |
+| `test_q65d_source.py` | main | main | 35 | 0 |
+| `test_q65d_warrant_probe.py` | main | main | 22 | 0 |
+| `test_q65e_check.py` | main | main | 17 | 0 |
+| `test_q65e_default.py` | main | main | 6 | 0 |
+| `test_q65e_reader.py` | main | main | 11 | 0 |
+| `test_q65e_reproduction.py` | main | main | 5 | 0 |
+| `test_q65e_source.py` | main | main | 54 | 0 |
+| `test_q66_expand.py` | main | main | 5 | 0 |
+| `test_q66_grading_audit.py` | new | main | 13 | 0 |
+| `test_q66_holdout.py` | new | main | 16 | 0 |
+| `test_q66_revision.py` | main | main | 11 | 0 |
+| `test_q66_source.py` | main | main | 10 | 0 |
+| `test_q66_switch.py` | main | main | 9 | 0 |
+| `test_q66_switch_audit.py` | main | main | 4 | 0 |
+| `test_q66_transport.py` | main | main | 9 | 0 |
+| `test_q66_width_audit.py` | new | main | 7 | 0 |
+| `test_q66b_cli.py` | main | main | 9 | 0 |
+| `test_q66b_clock_fix.py` | main | main | 15 | 0 |
+| `test_q66b_clock_holdout.py` | main | main | 2 | 0 |
+| `test_q66b_evaluate.py` | main | main | 9 | 0 |
+| `test_q66b_metrics.py` | main | main | 13 | 0 |
+| `test_q66b_panel.py` | main | main | 6 | 0 |
+| `test_q66b_preserve.py` | main | main | 3 | 0 |
+| `test_q66b_probe.py` | main | main | 6 | 0 |
+| `test_q66b_prose.py` | main | main | 4 | 0 |
+| `test_q66b_reader.py` | main | main | 69 | 0 |
+| `test_q66b_scope.py` | main | main | 29 | 0 |
+| `test_q66b_transport.py` | main | main | 8 | 0 |
+| `test_q66b_vectors.py` | main | main | 9 | 0 |
+| `test_q66c_bind.py` | main | main | 30 | 0 |
+| `test_q66c_calibration.py` | new | main | 4 | 0 |
+| `test_q66c_challenge.py` | main | main | 4 | 0 |
+| `test_q66c_defer.py` | new | main | 4 | 0 |
+| `test_q66c_event.py` | main | main | 8 | 0 |
+| `test_q66c_inventory.py` | main | main | 4 | 0 |
+| `test_q66c_overlap.py` | new | main | 3 | 0 |
+| `test_q66c_predicate.py` | new | main | 3 | 0 |
+| `test_q66c_preserve.py` | main | main | 7 | 0 |
+| `test_q66c_rank.py` | new | main | 6 | 0 |
+| `test_q66c_scope.py` | main | main | 23 | 0 |
+| `test_q66c_source_trial.py` | main | main | 5 | 0 |
+| `test_q66c_switch_audit.py` | new | main | 4 | 0 |
+| `test_q66c_unknown.py` | main | main | 8 | 0 |
+| `test_q66c_vector.py` | main | main | 7 | 0 |
+| `test_readback.py` | missing | main | 7 | 0 |
+| `test_ssm.py` | missing | main | 9 | 0 |
+| `test_ssm_arch_crossed.py` | missing | main | 3 | 0 |
+| `test_ssm_arch_displacement.py` | missing | main | 11 | 0 |
+| `test_ssm_arch_geometry.py` | missing | main | 10 | 0 |
+| `test_ssm_arch_q56.py` | missing | main | 4 | 0 |
+| `test_ssm_arch_replica.py` | missing | main | 5 | 0 |
+| `test_ssm_archimedes.py` | missing | main | 8 | 0 |
+| `test_ssm_catalogue.py` | missing | main | 9 | 0 |
+| `test_ssm_cli.py` | missing | main | 10 | 0 |
+| `test_ssm_codec.py` | missing | main | 11 | 0 |
+| `test_ssm_constants.py` | missing | main | 11 | 0 |
+| `test_ssm_cross_challenge.py` | missing | main | 4 | 0 |
+| `test_ssm_cross_language.py` | missing | main | 6 | 0 |
+| `test_ssm_cross_route.py` | missing | main | 3 | 0 |
+| `test_ssm_cross_study.py` | missing | main | 10 | 0 |
+| `test_ssm_cross_vectors.py` | missing | main | 5 | 0 |
+| `test_ssm_graph_recurrence.py` | missing | main | 16 | 0 |
+| `test_ssm_incidence.py` | missing | main | 12 | 0 |
+| `test_ssm_infer.py` | missing | main | 7 | 0 |
+| `test_ssm_information.py` | missing | main | 10 | 0 |
+| `test_ssm_phase_geometry.py` | missing | main | 11 | 0 |
+| `test_ssm_phase_identities.py` | missing | main | 5 | 0 |
+| `test_ssm_phase_q50.py` | missing | main | 2 | 0 |
+| `test_ssm_phase_reader.py` | missing | main | 2 | 0 |
+| `test_ssm_pi_corpus.py` | missing | main | 5 | 0 |
+| `test_ssm_pi_geometry.py` | missing | main | 6 | 0 |
+| `test_ssm_pi_phi.py` | missing | main | 8 | 0 |
+| `test_ssm_pi_support.py` | missing | main | 6 | 0 |
+| `test_ssm_q56.py` | missing | main | 6 | 0 |
+| `test_ssm_recurrence.py` | missing | main | 19 | 0 |
+| `test_ssm_source_weights.py` | missing | main | 1 | 0 |
+| `test_ssm_split.py` | new | main | 7 | 0 |
+| `test_ssm_weights.py` | missing | main | 5 | 0 |
+| `test_turn_field.py` | missing | main | 4 | 0 |
+| `test_turn_panel.py` | missing | main | 4 | 0 |
+| `test_turn_relative.py` | missing | main | 5 | 0 |
+| `test_turn_relative_panel.py` | missing | main | 4 | 0 |
+| `test_turn_replay.py` | missing | main | 5 | 0 |
+| `test_turn_select.py` | missing | main | 7 | 0 |

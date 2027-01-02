@@ -1,6 +1,10 @@
 # rbf-field
 
-The Small Semantic Model (SSM) studies now run through **Q65e**. Follow the [data flow](../../papers/data/rbf-field/DATAFLOW.md), [mathematics](../../papers/data/rbf-field/MATH.md) and [question index](../../papers/data/rbf-field/QUESTION-AUDIT.md). The [Q65e replay](../../papers/data/rbf-field/q65e/README.md) includes the inputs for regenerating individual predictions and repeating the day-removal study.
+**Q65e remains the default Small Semantic Model (SSM) reader.** Research now covers [Q66c](../../papers/data/rbf-field/q66c/trial/README.md). [Q66](../../papers/data/rbf-field/q66/README.md) tests time, unfamiliar predicates and correspondence. [Q66b](../../papers/data/rbf-field/q66b/README.md) binds quantities to events. Q66c improves controlled delivery by choosing the event count before generating candidates. Its natural-prose and preservation requirements remain open.
+
+[Data flow](../../papers/data/rbf-field/DATAFLOW.md) · [Mathematics](../../papers/data/rbf-field/MATH.md) · [Study index](../../papers/data/rbf-field/QUESTION-AUDIT.md) · [Q65e reproduction](../../papers/data/rbf-field/q65e/README.md) · [Q66c source checks](../../papers/data/rbf-field/q66c/trial/README.md#public-replay) · [Ordered cosine differences](../../papers/data/rbf-field/q66c/trial/README.md#cosine-differences)
+
+From the repository root run `python tools/rbf-field/replay_split.py` before following earlier installation or replay instructions. This restores [21 published archive parts](../../papers/data/rbf-field/SPLIT-ASSETS.md) for Q65e and the [weight installer](../../papers/data/rbf-field/weights/README.md). Use `--weights-only` if you need only the models. Run `python tools/rbf-field/replay_split.py --check` for a full offline integrity check.
 
 [Semantic reconstruction revision](RECONSTRUCTION.md) covers the corrected graders, ordered training, Q39E comparison and evidence-only reader.
 
@@ -105,4 +109,4 @@ Question 9 adds the `readout` mode to both runners. It emits the native and powe
 
 Question 10 adds a trained [prefix decoder and outline generator](../../papers/data/rbf-field/DECODER.md). Single-input inference accepts a JSON array of 1,024 embedding coordinates or 64 calibrated kernel readings. Evaluation re-embeds generated strings and compares them with the matching and cyclically reassigned sources.
 
-[Q15 reciprocal live acquisition, offline decoder replay and curve checks](../../papers/data/rbf-field/reciprocal/REPORT.md) · [Answers and evidence through Q65e](../../papers/data/rbf-field/QUESTION-AUDIT.md)
+[Q15 reciprocal live acquisition, offline decoder replay and curve checks](../../papers/data/rbf-field/reciprocal/REPORT.md) · [Answers and evidence through Q66c](../../papers/data/rbf-field/QUESTION-AUDIT.md)

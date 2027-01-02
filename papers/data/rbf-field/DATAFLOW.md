@@ -1,6 +1,8 @@
 # SSM (Small Semantic Model) · The five-paper data flow, start to finish
 
-**Current SSM default** · [Q65e inference and compatibility](#q65e-default) · [Install and verify the SSM model weights](weights/README.md) · [Equation PDF through Q65e](SSM-Tectonic-recheck.pdf)
+**Current SSM default** · [Q65e inference and compatibility](#q65e-default) · [Install and verify the SSM model weights](weights/README.md) · [Equation PDF through Q66c](SSM-Tectonic-recheck.pdf)
+
+[Review findings](#q66c-review) · [Study index](REVIEW-INDEX.md) · [Public replay setup](SPLIT-ASSETS.md)
 
 [Q66c results · Event-specific generation](#q66c) · [Math](MATH.md#q66c) · [Replay](q66c/trial/README.md) · [Cosine differences](q66c/trial/README.md#cosine-differences)
 
@@ -103,6 +105,32 @@
 [Signed products across the dataflow](#signed-products-across-the-dataflow) tests where orientation is lost and whether it survives a text round trip. [Evidence](phase/REPORT.md) · [Derivation](MATH.md#signed-products-and-semantic-direction)
 
 The unnumbered [group action study](#group-actions-across-the-dataflow) follows actor identity and voice from S0 through S15. See its [results](symmetry/REPORT.md) and [offline reader](../../../tools/rbf-field/GROUPS.md).
+
+## SSM architecture from Q48 through Q66c
+
+The offline SSM experiments use two kinds of evidence. A vector can propose a caption, while the source route can check the actual words. The two routes stay separate when scoring a bare vector. The original service routes and the earlier Q1–Q47 study map follow below.
+
+```mermaid
+flowchart TD
+  A["S0 · Acquire text and provenance"] --> B["S1 · BGE-M3 vector"]
+  B --> C["S2–S6 · Frame, focus, lens, charts and curve"]
+  C --> D["S7–S11 · Edits, nulls, spectra, classes and occupancy"]
+  D -.->|Q48–Q51 diagnostics| E["S12 · Admission and candidate coverage"]
+  B -->|single observation| E
+  E --> F["S13 · Rank signed facts · Q65e default"]
+  E -.->|Q66–Q66c trials| G["Bind event count before generating the menu"]
+  G --> F
+  A -->|source available| H["S13 · Check assertion, roles and event identity"]
+  H --> I["Q57–Q59 · Joint feasibility and conditional exclusion"]
+  F --> J["S14 · Decode a candidate"]
+  J --> K["S15 · Re-embed and decode again"]
+  K --> L["Reviewer decision"]
+  I --> L
+```
+
+[Q52–Q56](#q56) distinguish exact transport, generated wording and semantic selection. Q60–Q65e test competing predicates, event boundaries, assertion scope and role preservation. [Q66c](#q66c) holds the Q65e selector fixed. Its geometric measurements are diagnostics. A stable second decode can repeat an incorrect fact. The [training audit](q66c/OVERLAP.md) and [grading audit](q66c/GRADING.md) qualify the results.
+
+### Original field and study map
 
 Each stage below is a typed map with the paper that defines it, the repository code that implements it, and the production route that serves it (routes from [the point-map endpoint reference](../../../tools/point-map/ENDPOINTS.md) and `AGENT.md`). Live results are from [live-schema-2026-11-30.json](live-schema-2026-11-30.json) (S), [live-onto-explorer-2026-11-30.json](live-onto-explorer-2026-11-30.json) (O) and [live-schema-hierarchy-2026-11-30.json](live-schema-hierarchy-2026-11-30.json) (H). The RBF mathematics is in [RBF.md](RBF.md).
 
@@ -4973,7 +5001,9 @@ The next comparison needs a generator that distinguishes identifiers from counts
 
 [Training](q66c/trial/learn.json) crosses two event counts with two other numbers in 896 scenarios. A file identifier, a day or a quantity in a draft can change while the transfer itself stays fixed. The [event reader](../../../tools/rbf-field/q66c_event.py) fits these 3,584 observations together with 1,536 earlier Q66b date references and 1,632 Q65e reports. Fit the switch on out-of-fold disagreements. At inference it sees one vector. The original and new count readers disagreed on 1,375 of 5,120 reports. The switch changed 1,268 counts before retrieving any candidate keys.
 
-The [fresh panel](q66c/trial/reports-gold.json) has 64 participant pairs, 512 distinct six-field facts and 5,120 controlled reports. The new training quartets use different pairs. The two older training streams include 60 of the test pairs. No test fact occurs in the combined fit. This checks new combinations of familiar people, verbs and items. Repeated views remain in their parent block.
+The [controlled panel](q66c/trial/reports-gold.json) has 64 participant pairs, 512 distinct six-field facts and 5,120 reports. The new quartets share no test pairs. The complete count fit shares 60 pairs and zero target facts. The [cross-stage audit](q66c/OVERLAP.md) found all 64 pairs, at least 11 target facts and one literal report in earlier training. These data measure recombination with familiar participants. They cannot establish transfer to unseen pairs. Repeated views stay in their parent block.
+
+After excluding the 110 reports involving the 11 repeated facts, wide-menu returns were 3,863 versus 2,970 out of 5,010. Dropping all nine affected pairs instead left 3,364 versus 2,585 out of 4,400. Q66c retained its advantage in both descriptive checks. The original comparisons below still include all reports.
 
 The 160 additional [vocabulary probes](q66c/trial/open-gold.json) test the limits of that inventory. [Lossless packets](q66c/trial/codec.json) restored all 5,280 texts and vectors exactly. Compact mode retained all texts and changed coordinates by at most 0.00000383. The trial used lossless values.
 
@@ -5028,6 +5058,8 @@ On overlapping subgroups Q66c recovered 8/9 time-qualified reports, 40/46 with p
 
 On the exposed Q66b controls the new reader tied the pilot at 2,480/2,688 exact nonempty reports, 2,224 of 2,432 joint count-and-day records, 1,200/1,344 expanded-verb reports and 1,240/1,344 new-name reports. Neither reader matched any of the 33 strict facts from 40 historical letters. Each added one unsupported fact. No inference about general-purpose prose follows from the controlled gain.
 
+The [item-grading audit](q66c/GRADING.md) recovered 24 of 40 targets on the separate broad clock panel by allowing nine unambiguous plural forms. The other 16 received no assertion. The same scoring change recovered zero of 33 historical facts. The only proposed historical event was one day late. Strict results remain unchanged.
+
 ### Vocabulary support and preservation
 
 The [preselection test](q66c/trial/support.json) uses 32 sets of five matched reports. Each set has one familiar control, substitutions of one name, two names, a verb, and both names plus the verb. A familiar control reuses a positive fact from its block under different wording. The native route passed 120/128 unavailable cases. The pilot name threshold and the new combined rule each kept 5,099/5,120 familiar reports, all 32 matched controls and no unavailable name. With the same familiar coverage, the new predicate score reduced verb-only passes from 32 to 20. All 20 surviving unsupported cases returned an incorrect familiar caption. Filtering also removed 15 correct deliveries from the 5,120 familiar cases, leaving 3,932 correct. On the separate 32 familiar controls, 31 returned the correct fact.
@@ -5037,3 +5069,42 @@ The [preservation screen](q66c/trial/preservation.json) found identical counts a
 ### Reviewer decision
 
 Keep Q65e as the default. The controlled comparisons do not clear the [confirmation requirements](q66c/PLAN.md). Explicit empty recognition regressed against Q66b, inventory screening lost supported events, several source controls tied the pilot and both correspondence collections remain unresolved. The study still lacks two new, independently human-adjudicated collections, a joint power calculation and author-disjoint replication. Next, separate evidence for an unavailable predicate from evidence for a competing proposal, and distinguish explicit absence from deferral before expanding the source grammar again.
+
+<a id="q66c-review"></a>
+
+## Q66c review · Which improvements survive delivery?
+
+**Keep Q65e as the default.** The strongest gain still comes from offering the correct count before selecting a fact. Tests on the archived panels exposed three different problems. Training exposure limits generalization claims, a grader can miss correct outputs, and an intervention can displace a correct verb. The following tests preserve the registered trial and its denominators.
+
+[Equations](MATH.md#q66c-review) · [Study and citation review](REVIEW-INDEX.md) · [Nine mathematical checks](REVIEW-MATH.md) · [Public assets](SPLIT-ASSETS.md)
+
+| Stages | Decision and evidence |
+| --- | --- |
+| S0–S1 | The [training audit](q66c/OVERLAP.md) found all 64 pairs upstream. The [Cloudflare probe](q66c/ENCODER.md) returned one 1,024-value CLS vector per text. Exchanging a count and a date moved this vector less than changing either number alone. All 36 distances are saved. There was no token-level output to test on this route. |
+| S2–S11 | Keep the earlier geometry, lens, chart and recognition controls fixed. The [numerical checks](REVIEW-MATH.md) distinguish exact ratios from changing neighbors, sign from magnitude and first value error from sign loss. No new geometric score enters these readers. |
+| S12 | [Nuisance features](q66c/SWITCH.md) affected the switch. Dropping them repaired nine returns and spoiled seven. [Coupling count and nuisance predictions](q66c/RANK.md) increased count errors. The [joint reader](q66c/DEFER.md) deferred to Q65e 2,339 times and lost seven full returns against its matched control. |
+| S13 | The [grader](q66c/GRADING.md) recovered 24 clock labels with nine inflection rules, with no gain on the historical letters. The source reader still misses explicit absences. A deferred reading supplies no proof that nothing happened. |
+| S14–S15 | [Selective expansion](q66c/WIDTH.md) beat nine by 90 on Q66b and lost 41 on Q66c. [Predicate reranking](q66c/PREDICATE.md) recovered 109 facts and lost 32 against wide. It still lost three against nine and returned a wrong familiar verb on every verb-only probe. |
+
+### Matched returns on 5,120 controlled reports
+
+Each row keeps the original Q65e return path. Passive readback and full return are parallel checks. The six-field score includes polarity, both roles, verb, count and item. Slot totals cover only first-pass offers, excluding computation and return. Retrospective variants are separate comparisons and their gains cannot be added.
+
+| Choice | Slots | Selected | Passive | Full |
+| --- | ---: | ---: | ---: | ---: |
+| Q65e native counts, wide | 148,480 | 3,030 | 3,024 | 3,030 |
+| Q66c event counts, wide | 148,480 | 3,947 | 3,939 | 3,947 |
+| Event counts, nine | 46,080 | 4,027 | 4,019 | 4,027 |
+| Expand 1,313 small-gap rows | 72,340 | 3,986 | 3,978 | 3,986 |
+| Wide plus predicate margin, either loss | 148,480 | 4,024 | 4,016 | 4,024 |
+| Cross-fitted switch trained on full returns | 148,480 | 3,948 | 3,940 | 3,948 |
+
+A single total hides preservation failures. In the separate [32-pair stress split](q66c/CALIBRATION.md), increasing the cost of a wrong override from two to 32 removed 37 newly spoiled returns but gave up 123 repairs. The result fell from 1,940 to 1,854 correct out of 2,560. The target was illustrative. Earlier stages had already seen these participants. The 16 archived preservation checks remain regression controls.
+
+The [proposal replay](q66c/PROPOSALS.md) reverses the predicate result. The wide teacher delivered 878/1,024 competitive facts, the margin 839 and the teacher-weighted margin 844. Both challengers lost five correct clean returns. The [signed offsets](q66c/proposal-check.npz) include the direct, passive and second selections.
+
+### Reproduce and decide
+
+Run `python tools/rbf-field/replay_assets.py` and `python tools/rbf-field/replay_split.py` from the repository root before following the earlier setup guides. The [inventory](REVIEW-PAYLOAD.md) distinguishes 160,408,421 bytes removed from the current tree from the retained history. The [test inventory](REVIEW-CHECKS.md) accounts for all 242 current Python test files. Both manual Lean workflows use the [same SSM checks](../../../.github/lean/rbf-later.sh). The [public replay](q66c/trial/README.md#public-replay) covers saved decisions and ordered cosine differences. Fitting the later numerical readers again requires the authorized local inputs.
+
+Apply the [holdout guard](q66c/HOLDOUT.md) before learning any component of the next study. It rejects the current trial as fully disjoint. The remaining requirements include untouched preservation, independently annotated human prose, sufficient joint power and replication with different authors. A positive diagnostic result does not clear those requirements.

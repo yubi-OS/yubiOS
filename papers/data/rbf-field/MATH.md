@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q66c
-If GitHub fails to render the math, **[open the equation PDF through Q65e](SSM-Tectonic-recheck.pdf)**.\
+If GitHub fails to render the math, **[open the equation PDF through Q66c](SSM-Tectonic-recheck.pdf)**.\
+[Review findings](#q66c-review) · [Study index](REVIEW-INDEX.md) · [Public replay setup](SPLIT-ASSETS.md)
+
 [Q66c results · Event-specific generation](#q66c) · [Data flow](DATAFLOW.md#q66c) · [Replay](q66c/trial/README.md) · [Cosine differences](q66c/trial/README.md#cosine-differences)
 
 [Q66c plan · Quantity, shared objects and vocabulary](#q66c-plan) · [Data flow](DATAFLOW.md#q66c-plan) · [Pilot and cosine differences](q66c/README.md) · [Confirmation](q66c/PLAN.md)
@@ -5278,6 +5280,8 @@ U-\tfrac12 V_{ij}=\frac{Q}{a^2+b^2}=\frac{(-1)^n}{F_{2n+1}}.
 \end{gathered}
 ```
 
+[Direct subtraction](../../../tools/rbf-field/test_ssm_recurrence.py) first loses the exact integer value in float64 at $`n=39`$. The square of 102,334,155 exceeds the consecutive-integer range and rounds down by one. Evaluating `(x*x - x*y) - y*y` gives −2 instead of −1. Its sign survives until $`n=40`$, when the computed numerator is zero instead of +1. In float32 both failures first occur at 18.
+
 The first lost sign was at n = 18 in float32 and 40 in float64 for both direct subtraction and the normalized circle difference. Evaluating the exact numerator before division preserved every tested sign through 64. This sequence tests cancellation. An alternating sign here describes iteration parity.
 
 **Q57 partitions.** A chordless ordered path allows only singletons and disjoint adjacent joins. For edge j between vertices j and j + 1 (one-based), let $`w_j=-E_j`$ be additive reward, $`a_j=e^{\beta w_j}`$ its activity. Use reward for optimization and activity for summation. The final vertex is alone or joins its predecessor, giving
@@ -7209,3 +7213,77 @@ K(x)=K_{\rm pair,99}(x)\,\mathbf{1}\{h_v(x)<0.25\}.
 ```
 
 The threshold is a development choice. The score is not a probability. A rejected vector counts as a miss for unconditional recall. The [archived checks](q66c/trial/preservation.json) use the original paired draws on primary records. For the date-stripped view, when affected row outcomes are unavailable, bound each possible change in a block rate by its worst and best allowed values. Adding those extrema to the archived lower quantile bounds the new quantile by monotonicity. A bound straddling the preservation floor of $`-0.02`$ is unresolved. All 16 checks remain unchanged for count correction alone on these exposed records.
+
+<a id="q66c-review"></a>
+
+## Q66c review · When does an intervention help?
+
+[Data flow](DATAFLOW.md#q66c-review) · [Nine independent checks](REVIEW-MATH.md) · [Study and citation review](REVIEW-INDEX.md)
+
+### Separate training exposure from a change in score
+
+Let $`T_j`$ be the identifiable training records at stage $`j`$, and $`k`$ a specified comparison key such as literal text, six-field fact or unordered participant pair. The fraction of distinct evaluation keys exposed anywhere is
+
+```math
+e_k=\frac{\left|k(E)\cap\bigcup_j k(T_j)\right|}{|k(E)|}.
+```
+
+For nonempty sets we use the image under the key, so repeated views do not multiply distinct matches. The [cross-stage recount](q66c/OVERLAP.md) gives 64/64 pairs, 11/512 facts and 1/5,120 reports, compared with 60/64, zero and zero in the count fit alone. Missing upstream records make the measured union a lower bound. Excluding overlaps after inspection is a sensitivity check. For a new split, enforce disjointness before fitting any stage.
+
+At S13 let $`n_P(k)`$ and $`n_G(k)`$ be multiplicities of a predicted and a gold event key within one document. For each key count
+
+```math
+M=\sum_k\min\{n_P(k),n_G(k)\},\qquad
+(\mathrm{extra},\mathrm{miss})=(|P|-M,|G|-M).
+```
+
+Sum these counts across documents. [Item normalization](q66c/GRADING.md) changes only nine plural forms with counts above one. Clock matches rose from zero to 24 of 40, but the 33 correspondence targets still had no matches. The operation neither collapses duplicate events nor supplies evidence for an empty assertion.
+
+### Coupling the two count targets
+
+With centered inputs $`X`$, centered targets $`[Y,N]`$, ridge penalty $`\lambda=0.03`$ and slope matrix $`B`$, define
+
+```math
+A=(X^\top X+\lambda I)^{-1}X^\top,\qquad
+B=[AY,AN],\qquad
+G=B^\top(X^\top X+\lambda I)B.
+```
+
+The nuisance block cannot change the first ten slopes of the unrestricted fit. Its five [switch features](q66c/SWITCH.md) can change decisions. Constraining the slope rank gives $`B_r=BV_rV_r^\top`$, where $`V_r`$ contains the leading eigenvectors of $`G`$. This follows by projecting the fitted values of the ridge-augmented design onto their leading right singular directions. A nonzero off-diagonal projector block now mixes the targets. [Rank eight](q66c/RANK.md) increased count errors from 375 unrestricted to 787 for the event-only projection and 896 for the coupled one. Agreement with these projections made delivery worse.
+
+### Defer, override or retain a predicate
+
+For an input with estimated repair and harm probabilities $`p_R,p_H`$, a neutral outcome contributes zero incremental utility. Replacing has positive expected gain exactly when $`p_R>c p_H`$ for price $`c`$. Conditional on a decisive outcome this is equivalent to
+
+```math
+\frac{p_R}{p_R+p_H}>\frac{c}{1+c},\qquad p_R+p_H>0.
+```
+
+If neither action can win, retain the original. A binary fit that already multiplies harm loss by $`c`$ uses an equal-logit decision boundary. Charging the price again would shift the threshold twice. On 1,375 count disagreements both readers missed 72 counts and 304 complete returns. The [joint reader](q66c/DEFER.md) learns a defer logit alongside ten count classes, with original expert count $`m`$ and target $`y`$.
+
+```math
+\ell=-\log p_y-\mathbf{1}\{m=y\}\log p_{\bot}.
+```
+
+This [deferral objective](https://proceedings.mlr.press/v119/mozannar20b.html) gave 3,853 returns against 3,860 for its matched ten-class control. The [predicate comparison](q66c/PREDICATE.md) instead models a margin $`s`$ in favor of the prefix finalist over the wide teacher. Let $`u=1`$ if only the prefix is correct and $`u=0`$ if only the teacher is correct. On decisive training examples use
+
+```math
+\ell_\beta=(1+\beta(1-u))\log\!\left(1+\exp(-(2u-1)s)\right).
+```
+
+Normalize by the total weight and add the same slope penalty. Using $`\beta=1`$ instead of zero emphasizes preserving correct predicates, a hard-target adaptation of [focal distillation](https://arxiv.org/abs/2011.09161). Both changed exactly the same choices on the controlled Q66c panel. Under [competing proposals](q66c/PROPOSALS.md), teacher weighting recovered five net returns over the unweighted margin but still lost 34 against the teacher.
+
+### Price, uncertainty and preservation
+
+With $`N`$ nine-option menus and $`K`$ expansions to 29, the slot cost and expected correct deliveries under uniformly random expansion at that budget are
+
+```math
+C=9N+20K,\qquad
+\mathbb{E}[D]=D_9+\frac{K}{N}(D_{29}-D_9).
+```
+
+For ordered cosine offsets relative to a common origin, the [width rule](q66c/WIDTH.md) uses $`|\Delta_{i0}-\Delta_{i6}|`$. It expands below the lower quartile on rows sharing neither participant. On Q66c this delivered 3,986 versus a uniform expectation of 4,006.48 at 72,340 slots. The rule uses no outcome labels, but the calibration subsets overlap.
+
+In a separate [risk screen](q66c/CALIBRATION.md) the unit is a pair with any newly spoiled full return among its 80 reports. At zero harms over $`n`$ independent pairs with tail $`a`$, the one-sided exact binomial upper limit is $`1-a^{1/n}`$. At $`a=0.05/8`$ and $`n=32`$ that is 14.67%. Zero observed harms cannot establish a 10% ceiling. Shared participants and previous inspection further limit interpretation.
+
+The [prospective protocol](q66c/HOLDOUT.md) budgets $`0.05/(12L)`$ per one-sided contrast over $`L`$ predeclared looks. Exact empirical resampling of 16 dyads has $`16^{16}=2^{64}`$ ordered draws. That removes Monte Carlo noise without increasing the 16 independent sampling units. Preservation on reused data cannot stand in for joint power or human replication.

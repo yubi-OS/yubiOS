@@ -144,16 +144,19 @@ has_q59 = any(r["title"].startswith("Q59 ") for r in rows)
 has_q60 = any(r["title"].startswith("Q60 ") for r in rows)
 has_q64 = any(r["title"].startswith("Q64 ") for r in rows)
 has_q64b = any(r["title"].startswith("Q64b ") for r in rows)
-q65_sections = [
+recent_sections = [
     ("Q65", "Signed fields and evidence requirements"),
     ("Q65b", "Sender preservation and conditional verb selection"),
     ("Q65c", "Selective correction and commitment"),
     ("Q65d", "Sender changes and corroborated claims"),
     ("Q65e", "Grammatical roles and signed corroboration"),
+    ("Q66", "Time, unfamiliar predicates and correspondence"),
+    ("Q66b", "Binding quantities and dates to events"),
+    ("Q66c", "Event-specific generation and shared predicates"),
 ]
-q65_sections = [
+recent_sections = [
     (tag, label)
-    for tag, label in q65_sections
+    for tag, label in recent_sections
     if any(r["file"] == "MATH.md" and r["title"].startswith(tag + " ") for r in rows)
 ]
 has_g5 = any(r["title"].startswith("G5 ") for r in rows)
@@ -172,8 +175,8 @@ if has_q64:
     coverage = "Q1–Q64"
 if has_q64b:
     coverage = "Q1–Q64b"
-if q65_sections:
-    coverage = "Q1–" + q65_sections[-1][0]
+if recent_sections:
+    coverage = "Q1–" + recent_sections[-1][0]
 if has_companions:
     coverage += " + G1–G5" if has_g5 else " + G1–G4"
 if has_nexus:
@@ -390,7 +393,7 @@ if has_q64:
     jump.append(("Q64", "Integrated inference on unfamiliar prose"))
 if has_q64b:
     jump.append(("Q64b", "Predicate-local binding"))
-jump.extend(q65_sections)
+jump.extend(recent_sections)
 y = 290
 stride = min(24, 336 // len(jump))
 for tag, label in jump:
@@ -538,6 +541,7 @@ preview.update(
             "Q64 ",
             "Q64b ",
             "Q65",
+            "Q66",
         )
     )
 )
