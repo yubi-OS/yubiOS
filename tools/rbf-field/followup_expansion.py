@@ -1,12 +1,18 @@
 """OMN-275. Recompute decisions from one frozen observation at a time."""
 
 import argparse
+import gzip
 import hashlib
+import json
+from functools import partial
 from pathlib import Path
+from tempfile import TemporaryFile
+from zipfile import ZipFile
 
 import numpy as np
 import torch
 
+import followup_expansion_paired as extra
 from followup_expansion_plan import ROOT, gate
 from q53_data import load, save, sha
 from q55_freeze import digest
@@ -22,9 +28,10 @@ from q66_switch import matrix
 from q66_transport import codec
 from q66c_proposal_check import feedback
 from q66c_run import choose
-from q66d_restore import compact
+from q66d_restore import compact, read_inputs
+from restore_inputs import assemble, kits
 
-EXPAND = ("competition", "unsupported")
+EXPAND = ("competition", "unsupported", "one_sided")
 FIXTURES = {"queries.npz": ("queries",), "replies.npz": ("keys", "feedback")}
 PANEL = ROOT / "panel.json"
 
@@ -41,20 +48,20 @@ def proposals(base, wide, x):
     return menus
 
 
-def select_prefix(reader, row, texts, bank):
+def select_prefix(reader, row, texts, bank, *, rule=gate):
     if len(texts) != 9:
         raise ValueError("gate needs exactly nine offers")
     opts = [{"frame": parse(t), "text": t} for t in texts]
     keys = np.stack([bank[t] for t in texts])
     n = reader.select(row, {"route": "event", "options": opts}, keys)
-    reason = gate(reader, row, n, [o["frame"] for o in opts])
+    reason = rule(reader, row, n, [o["frame"] for o in opts])
     return n["index"], reason
 
 
-def paired(reader, x, texts, bank):
+def paired(reader, x, texts, bank, prefix):
     if not texts:
         return None
-    n, reason = select_prefix(reader, x, texts[:9], bank)
+    n, reason = prefix(reader, x, texts[:9], bank)
     w, scores = choose(x, texts, reader, bank)
     return {
         "menu": texts,
@@ -65,20 +72,22 @@ def paired(reader, x, texts, bank):
     }
 
 
-def acquire(reader, x, texts, lookup):
+def acquire(reader, x, texts, lookup, *, prefix=None):
     """Ask for the prefix first. Extension keys are paid only after the decision."""
     if not texts:
         return None, 0
     keys = lookup(texts[:9])
-    n, reason = select_prefix(reader, x, texts[:9], keys)
+    n, reason = (prefix or select_prefix)(reader, x, texts[:9], keys)
     if reason not in EXPAND:
         return n, 9
     keys.update(lookup(texts[9:]))
     return choose(x, texts, reader, keys)[0], 29
 
 
-def compare(reader, vectors, menus, bank):
-    fixed = [paired(reader, x, m, bank) for x, m in zip(vectors, menus, strict=True)]
+def compare(reader, vectors, menus, bank, prefix):
+    fixed = [
+        paired(reader, x, m, bank, prefix) for x, m in zip(vectors, menus, strict=True)
+    ]
     for x, m, rec in zip(vectors, menus, fixed, strict=True):
         calls = []
 
@@ -86,7 +95,7 @@ def compare(reader, vectors, menus, bank):
             calls.extend(texts)
             return {text: bank[text] for text in texts}
 
-        choice, cost = acquire(reader, x, m, lookup)
+        choice, cost = acquire(reader, x, m, lookup, prefix=prefix)
         if rec is None:
             if choice is not None or cost or calls:
                 raise ValueError("unrouted report used keys")
@@ -138,34 +147,92 @@ def checked(bundle, tag, texts, receipt):
     return x
 
 
-def streams():
+def archives(root):
+    # Keep each new vector file below 1.5 MB without any lossy quantization.
+    if root == extra.PAIRED:
+        return {tag + ".npz": (tag,) for tag in ("queries", "keys", "feedback")}
+    return FIXTURES
+
+
+def streams(root=ROOT):
     bundle = {}
-    for name, tags in FIXTURES.items():
-        with np.load(ROOT / name, allow_pickle=False) as vectors:
+    for name, tags in archives(root).items():
+        with np.load(root / name, allow_pickle=False) as vectors:
             if tuple(vectors.files) != tags:
                 raise ValueError("unexpected stream")
             bundle.update(vectors)
     return bundle
 
 
+def extend_bank(bank):
+    """Reuse explicit caption text matches from checked Q66b–Q66d archives."""
+
+    def add(read, tag):
+        texts = json.loads(read(tag + ".json"))
+        values = np.frombuffer(read(tag + ".f32"), dtype="<f4").reshape(-1, 1024)
+        for t, v in zip(texts, values, strict=True):
+            bank.setdefault(t, v)
+
+    for label, parts, expected, _ in kits():
+        if label in ("prior", "trial"):
+            with TemporaryFile() as handle:
+                assemble(parts, expected, handle)
+                with ZipFile(handle) as z:
+                    for tag in ("keys", "feedback"):
+                        add(z.read, tag)
+    data = read_inputs()
+    for directory in ("d", "transfer"):
+        for tag in ("keys", "feedback"):
+            add(data.__getitem__, directory + "/" + tag)
+
+
+def replay_development(reader, bank, prefix):
+    """Apply the second rule to the first study, with its original input vectors."""
+    original = json.loads(gzip.decompress((ROOT / "traces.json.gz").read_bytes()))
+    data = streams()
+    texts = [r["text"] for r in load(PANEL)]
+    receipts = {}
+    x = checked(data, "queries", texts, receipts)
+    prior = dict(bank)
+    for tag, names in original["prompts"].items():
+        prior.update(zip(names, checked(data, tag, names, receipts), strict=True))
+    if receipts != original["inputs"]:
+        raise ValueError("first study inputs changed")
+    menus = [r["menu"] if r else [] for r in original["orders"]]
+    new = compare(reader, x, menus, prior, prefix)
+    for old, r in zip(original["orders"], new, strict=True):
+        if old and (r["nine"] != old["nine"] or r["wide"] != old["wide"]):
+            raise ValueError("development finalists drifted")
+    return dict(original, orders=new)
+
+
 def run(args):
     torch.set_num_threads(1)
-    if sha(PANEL) != "11b5acf1d269af820c437bf79551a789fc77a5385959d833d75c1d11aad1654e":
+    root = extra.PAIRED if args.paired else ROOT
+    prefix = partial(select_prefix, rule=extra.gate if args.paired else gate)
+    expected = (
+        "44e843183c19c4b7733db898bc476b6c6bc90a0e52eb85b7b20356eafc03de65"
+        if args.paired
+        else "11b5acf1d269af820c437bf79551a789fc77a5385959d833d75c1d11aad1654e"
+    )
+    if sha(root / "panel.json") != expected:
         raise ValueError("panel drift")
-    texts = [r["text"] for r in load(PANEL)]
+    texts = [r["text"] for r in load(root / "panel.json")]
     scratch = args.acquire
     bundle = {}
     if scratch:
         if not collect(scratch, "queries", texts, bundle):
             return
     else:
-        bundle = streams()
+        bundle = streams(root)
     hashes = {}
     vectors = checked(bundle, "queries", texts, hashes)
     prior = inputs(args.primary, Q65E)
     _rows, _sources, ids, caps, keys, picks = prior
     bank = dict(zip(caps, keys, strict=True))
     back = feedback(args.primary, args.weights, ids, picks, caps, bank)
+    if args.paired:
+        extend_bank(bank)
     base = Generator(args.weights)
     wide = AllVerbs(base)
     reader = Reader(args.weights, DEFAULT.root / "q65.npz")
@@ -174,7 +241,7 @@ def run(args):
     if scratch and not collect(scratch, "keys", needed, bundle):
         return
     bank.update(zip(needed, checked(bundle, "keys", needed, hashes), strict=True))
-    orders = compare(reader, vectors, menus, bank)
+    orders = compare(reader, vectors, menus, bank, prefix)
     winners = sorted(
         {r["menu"][r[arm]] for r in orders if r for arm in ("nine", "wide")}
     )
@@ -188,8 +255,8 @@ def run(args):
         zip(required, checked(bundle, "feedback", required, hashes), strict=True)
     )
     if scratch:
-        for name, tags in FIXTURES.items():
-            np.savez_compressed(ROOT / name, **{tag: bundle[tag] for tag in tags})
+        for name, tags in archives(root).items():
+            np.savez_compressed(root / name, **{tag: bundle[tag] for tag in tags})
         return
     from followup_expansion_score import evaluate
 
@@ -212,13 +279,26 @@ def run(args):
         "delivery": delivery,
         "prompts": {"keys": needed, "feedback": required},
     }
-    evaluate(args, reader, bank, prior, back, traces, select_prefix)
+    development = None
+    if args.paired:
+        # Verify the original rule on new data with its own paid lookups.
+        baseline = compare(reader, vectors, menus, bank, select_prefix)
+        for rec, old in zip(orders, baseline, strict=True):
+            if (
+                rec
+                and (rec["rule"] if rec["rule"] != "one_sided" else "retain")
+                != old["rule"]
+            ):
+                raise ValueError("unexpected change to original gate")
+        development = replay_development(reader, bank, prefix)
+    evaluate(args, reader, bank, prior, back, traces, prefix, root, development)
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("primary", type=Path)
     p.add_argument("weights", type=Path)
+    p.add_argument("--paired", action="store_true")
     actions = p.add_mutually_exclusive_group()
     actions.add_argument("--acquire", type=Path)
     actions.add_argument("--write", action="store_true")

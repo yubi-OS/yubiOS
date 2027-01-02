@@ -31,7 +31,8 @@ def decisions(record, gold, delivery):
         offered = False
         if record:
             acquire = arm == "wide" or (
-                arm == "selective" and record["rule"] in ("competition", "unsupported")
+                arm == "selective"
+                and record["rule"] in ("competition", "unsupported", "one_sided")
             )
             paid = 29 if acquire else 9
             m = record["menu"]
@@ -234,12 +235,12 @@ def promotion(fresh, prior):
     }
 
 
-def calculate(traces):
+def calculate(traces, root=ROOT):
     delivery = {}
     for s, r in traces["delivery"].items():
         final = frame(r["menu"][r["pick"]]) if r["menu"] else None
         delivery[s] = orient(frame(s), r["sender"]), final
-    return score(load(ROOT / "panel.json"), traces["orders"], delivery)
+    return score(load(root / "panel.json"), traces["orders"], delivery)
 
 
 def check_trace(a, b):
@@ -261,22 +262,34 @@ def check_trace(a, b):
         raise ValueError("receipt drift")
 
 
-def evaluate(args, reader, bank, prior, back, traces, select_prefix):
-    fresh = calculate(traces)
+def evaluate(args, reader, bank, prior, back, traces, select_prefix, root, development):
+    fresh = calculate(traces, root)
     original = historical(reader, bank, prior, back, select_prefix)
     result = {
         "fresh": fresh,
         "original": original,
         "preservation": promotion(fresh, original),
     }
+    if args.paired:
+        old_gate = [
+            dict(r, rule="retain") if r and r["rule"] == "one_sided" else r
+            for r in traces["orders"]
+        ]
+        result["first_rule_on_fresh"] = calculate(dict(traces, orders=old_gate), root)
+        result["revised_on_development"] = calculate(development)
+        result["development_routes"] = [
+            r["rule"] if r else None for r in development["orders"]
+        ]
+    output = root / RESULTS.name
+    trace = root / TRACES.name
     if args.write:
-        save(RESULTS, result)
+        save(output, result)
         blob = json.dumps(traces, allow_nan=False, separators=(",", ":")).encode()
-        TRACES.write_bytes(gzip.compress(blob, mtime=0))
+        trace.write_bytes(gzip.compress(blob, mtime=0))
     else:
-        if result != load(RESULTS):
+        if result != load(output):
             raise ValueError("score drift")
-        check_trace(traces, json.loads(gzip.decompress(TRACES.read_bytes())))
+        check_trace(traces, json.loads(gzip.decompress(trace.read_bytes())))
     for label, g in (("fresh", fresh), ("Q65e", original)):
         print(
             label,
