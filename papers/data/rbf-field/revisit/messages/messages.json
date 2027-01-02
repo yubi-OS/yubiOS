@@ -1,0 +1,170 @@
+[
+  {
+    "group": "family",
+    "label": "Action",
+    "explicit": "File the cancellation of a reservation under Action.",
+    "paraphrase": "The entry records what a guest did to cancel a booking."
+  },
+  {
+    "group": "family",
+    "label": "CreativeWork",
+    "explicit": "A novel belongs in the CreativeWork family.",
+    "paraphrase": "This item is an original story written for publication."
+  },
+  {
+    "group": "family",
+    "label": "Event",
+    "explicit": "Classify the annual neighborhood picnic as an Event.",
+    "paraphrase": "The listing describes a gathering scheduled for noon in the park."
+  },
+  {
+    "group": "family",
+    "label": "Intangible",
+    "explicit": "The customer rating falls under the Intangible heading.",
+    "paraphrase": "The item represents a score expressing how satisfied a buyer was."
+  },
+  {
+    "group": "family",
+    "label": "Organization",
+    "explicit": "Use Organization for the local housing cooperative.",
+    "paraphrase": "The record describes a group of members who jointly run a housing association."
+  },
+  {
+    "group": "family",
+    "label": "Place",
+    "explicit": "Assign the riverside park to the Place category.",
+    "paraphrase": "The entry identifies a stretch of public land beside the river on a map."
+  },
+  {
+    "group": "occupation",
+    "label": "11",
+    "explicit": "This position falls under management and administration.",
+    "paraphrase": "The person in charge sets company goals and decides how much each department can spend."
+  },
+  {
+    "group": "occupation",
+    "label": "13",
+    "explicit": "Route this job to finance and business operations.",
+    "paraphrase": "The specialist reviews company accounts and advises clients on the cost of borrowing."
+  },
+  {
+    "group": "occupation",
+    "label": "15",
+    "explicit": "The role belongs with computing and mathematics occupations.",
+    "paraphrase": "Writing software to solve statistical problems is the main duty here."
+  },
+  {
+    "group": "occupation",
+    "label": "17",
+    "explicit": "List this position under architecture and engineering.",
+    "paraphrase": "The job involves drawing bridge plans and calculating how much weight each span can bear."
+  },
+  {
+    "group": "occupation",
+    "label": "19",
+    "explicit": "This opening is in the natural and social sciences.",
+    "paraphrase": "Researchers in this field investigate how changing rainfall patterns affect migration in rural communities."
+  },
+  {
+    "group": "occupation",
+    "label": "21",
+    "explicit": "Community and social services is the right category for this job.",
+    "paraphrase": "A counselor helps families facing eviction find emergency housing and apply for benefits."
+  },
+  {
+    "group": "occupation",
+    "label": "23",
+    "explicit": "Classify the post under law and legal services.",
+    "paraphrase": "The work involves preparing appeals and arguing cases before a judge."
+  },
+  {
+    "group": "occupation",
+    "label": "25",
+    "explicit": "File this vacancy under teaching, education and libraries.",
+    "paraphrase": "The position involves planning classroom lessons and showing pupils how to find reference books."
+  },
+  {
+    "group": "occupation",
+    "label": "27",
+    "explicit": "This job fits the creative arts, design, entertainment, media and athletics category.",
+    "paraphrase": "The role calls for filming sports competitions and editing the highlights for broadcast."
+  },
+  {
+    "group": "occupation",
+    "label": "29",
+    "explicit": "Use clinical healthcare and medical technology for this position.",
+    "paraphrase": "The practitioner examines patients, interprets test results and prescribes treatment for illnesses."
+  },
+  {
+    "group": "occupation",
+    "label": "31",
+    "explicit": "Place this job in patient care and health support.",
+    "paraphrase": "An aide helps nurses turn bedridden people and assists them with meals on the ward."
+  },
+  {
+    "group": "occupation",
+    "label": "33",
+    "explicit": "Public safety and protection covers this line of work.",
+    "paraphrase": "Crews respond to fire alarms and rescue occupants from burning buildings."
+  },
+  {
+    "group": "occupation",
+    "label": "35",
+    "explicit": "The opening belongs under cooking, food and beverage service.",
+    "paraphrase": "Staff take orders, grill sandwiches and bring drinks to diners."
+  },
+  {
+    "group": "occupation",
+    "label": "37",
+    "explicit": "Assign this role to cleaning, building upkeep and landscaping.",
+    "paraphrase": "The crew mops hallways, empties waste bins and trims hedges around the property."
+  },
+  {
+    "group": "occupation",
+    "label": "39",
+    "explicit": "Record the occupation as personal service and care.",
+    "paraphrase": "Customers come to this worker for haircuts, styling and beard trims."
+  },
+  {
+    "group": "occupation",
+    "label": "41",
+    "explicit": "This position belongs in sales and retail.",
+    "paraphrase": "The worker shows shoppers different models and rings up purchases at the counter."
+  },
+  {
+    "group": "occupation",
+    "label": "43",
+    "explicit": "The job falls within clerical and administrative support.",
+    "paraphrase": "Daily duties include answering office calls, filing letters and booking appointments."
+  },
+  {
+    "group": "occupation",
+    "label": "45",
+    "explicit": "Group these jobs under agriculture, forestry and fishing.",
+    "paraphrase": "Workers earn a living tending livestock, cutting timber or hauling in nets at sea."
+  },
+  {
+    "group": "occupation",
+    "label": "47",
+    "explicit": "Use the construction and resource extraction category for these trades.",
+    "paraphrase": "These crews pour concrete foundations or dig shafts to reach underground mineral deposits."
+  },
+  {
+    "group": "occupation",
+    "label": "49",
+    "explicit": "This trade comes under equipment installation, maintenance and repair.",
+    "paraphrase": "Technicians fit new pumps, trace mechanical faults and replace worn bearings."
+  },
+  {
+    "group": "occupation",
+    "label": "51",
+    "explicit": "List the occupation under manufacturing and industrial production.",
+    "paraphrase": "Factory workers shape sheet metal into parts and assemble them into appliances."
+  },
+  {
+    "group": "occupation",
+    "label": "53",
+    "explicit": "This is a transportation and material handling job.",
+    "paraphrase": "The crew loads freight onto trucks and drives it between warehouses."
+  }
+]

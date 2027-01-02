@@ -74,7 +74,7 @@ def paired(draws, groups, before, after):
     }
 
 
-def audit(rows, panel, edition, model, occ):
+def audit(rows, edition, model, occ):
     n = len(rows)
     ids = [r["id"] for r in rows]
     codes = [occ[i][0] for i in ids]
@@ -153,7 +153,7 @@ def score():
     for p in PANELS:
         if [r["id"] for r in choices[p]] != lock["split"][p]:
             raise ValueError("ID order or coverage changed")
-        results[p] = {e: audit(choices[p], p, e, model, occ) for e in ("new", "old")}
+        results[p] = {e: audit(choices[p], e, model, occ) for e in ("new", "old")}
     return results
 
 
