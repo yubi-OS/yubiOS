@@ -2,6 +2,8 @@
 
 **Current SSM default** · [Q65e inference and compatibility](#q65e-default) · [Install and verify the SSM model weights](weights/README.md) · [Equation PDF through Q66d](SSM-Tectonic-recheck.pdf)
 
+[Default decision and paired human agreement](#q67-review) · [Review and replay](q67-review/README.md)
+
 [Q67e · External validation](#q67e) · [Evidence and replay](q67e/README.md)
 
 [Q67a–Q67d · Event choices and certified stopping](#q67) · [Results and replay](q67/README.md) · [OMN-259 prose](q67/prose/README.md)
@@ -5458,3 +5460,19 @@ Of 100 missed Q65e events, 96 were missing from source proposals, including all 
 The 64 bare reports contained 58 target events. The guard at selective cost recovered 23, matching Q65e at the same cost. Full-width Q65e recovered 24. The receiver repeated all 60 guarded choices, including 37 wrong ones. Thirteen of 16 reports warranting no event still produced a bare proposal. The lossless codec restored all 315 distinct query records exactly. Transport success alone cannot authorize an event.
 
 The next test should copy candidate participant and item spans from the current mention, retain absent fields as unknown and judge assertion scope separately. Freeze the rules on development data, then use fresh human labels for joint role binding, dates and warranted claims. OMN-259 and OMN-229 still require complete blind annotations, agreement, adequate joint power and independent replication.
+
+<a id="q67-review"></a>
+
+## OMN-259 and OMN-229 · Independent evidence and the default decision
+
+**Retain Q65e at 29 offers.** The [evidence review](q67-review/README.md) and [decision recount](q67-review/decision.json) close the comparison for the current guard. The controlled source path loses ten exact reports. Repeating that comparison on more authors cannot supply a missing day field.
+
+| Stage | Finding |
+|---|---|
+| S0–S1 | The [UDS release](q67-review/UDS.md) contains 4,788 paired factuality judgments with 802 unresolved disputes. The [two QA-SRL domains](q67-review/QA-PLAN.md) contribute 14,720 pairs of independent validator responses after removing question writers. The 999 third-worker consolidated sentences overlap the original test split completely. |
+| S2–S12 | Freeze the Q65e fit and use one text at a time. It emitted no complete event on 4,079 Web Treebank sentences or 2,663 distinct QA-SRL inputs. Human roles and question answers entered only after inference. |
+| S13–S14 | [All 16 preservation bounds](q67-review/PRESERVATION.md) passed against the Q56 controls. The guard changed one correct agenda sender when both directions were available, with no repairs. |
+| S15 and return | Across 1,632 historical reports, wide Q65e delivered 1,451 complete facts and the selective guard delivered 1,450. The guard saved 10,480 first-pass slots. Its single new error survived return. |
+| Local audit | The synthetic guard proposed zero extra source facts. Neither source arm reported explicit absence on the 12 absence controls. Both stayed silent on 12 missing cases. Bare proposals cannot license an assertion. The earlier 384 journal checks concern verified evidence only. |
+
+The seven-lemma span probe recovered 14 of 80 consolidated Wikipedia intervals and 19 of 82 Wikinews intervals. It supplies no assertion or role guarantee. [The equations](MATH.md#q67-review) explain how high agreement on a supplied predicate can coexist with substantially lower agreement on its arguments. Strict natural-event F1 and full human agreement remain unknown. Preserve the [two-look protocol](q66d/POWER.md) for a future eligible reader.

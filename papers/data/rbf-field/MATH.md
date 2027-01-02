@@ -1,5 +1,7 @@
 # SSM (Small Semantic Model) · Mathematics of recognition · Q1–Q67e
 If GitHub fails to render the math, **[open the equation PDF through Q66d](SSM-Tectonic-recheck.pdf)**.\
+[Default decision and paired human agreement](#q67-review) · [Review and replay](q67-review/README.md)
+
 [Q67e · External validation](#q67e) · [Evidence and replay](q67e/README.md)
 
 [Q67a–Q67d · Event choices and certified stopping](#q67) · [Results and replay](q67/README.md) · [OMN-259 prose](q67/prose/README.md)
@@ -7907,3 +7909,38 @@ F_{1,\mathrm{faithful}}&=
 The brackets retain multiplicity. A missing response removes its chance at credit while leaving the proposal in the denominator. An empty pooled denominator gives an undefined rate. Dropped correct selections contribute $`H-F`$. Subtracting $`F`$ from all receiver hits counts excess matches obtained without faithful delivery. When checking dates, append the day or a missing symbol to the key. Never restore it from the target. The passive actor check tests one field only.
 
 On source reports the selective guard buys a prefix and also requires equality to the proposed source frame. Every guard hit is therefore reachable by the full source binder. It can suppress errors and lose correct events. It cannot supply a missing source event. The controlled results were 248 faithful matches from 248 Q65e proposals and 238 from 238 guarded proposals against 348 warranted events. Faithful F1 fell from 83.22% to 81.23%. Requiring the day reduced the match counts to 194 and 185. Both readers missed all 60 dates. The [paired differences](q67e/results.json) use the same resampled template groups on each side, with 20,000 draws per collection and a descriptive lower quantile of $`0.05/12`$. The groups are synthetic templates. They supply no human agreement estimate or author-level confidence guarantee.
+
+<a id="q67-review"></a>
+
+## Independent agreement and the Q67 reader decision
+
+[OMN-259 and OMN-229 results](q67-review/README.md) · [Flow](DATAFLOW.md#q67-review) · [All sixteen bounds](q67-review/PRESERVATION.md)
+
+For 2,663 distinct Wiki inputs the first question is what a human judgment covers. Two validators can agree that a question is answerable while marking different parts of a sentence. For the $`n`$ questions with two distinct validators after excluding the question writer, let $`N_{ij}`$ count paired validity responses. Retain the full table. Observed agreement, the agreement expected under independent column marginals, and Cohen's kappa are
+
+```math
+p_o=\frac{\sum_i N_{ii}}{n},\qquad
+p_e=\frac{\sum_i N_{i+}N_{+i}}{n^2},\qquad
+\kappa=\frac{p_o-p_e}{1-p_e}.
+```
+
+No rate exists at zero sample size and kappa is undefined at unit expected agreement. The reviewers vary by question. The [audit](q67-review/qa.json) also recomputes expected agreement with symmetric pooled marginals $`(N_{i+}+N_{+i})/(2n)`$. Wikipedia and Wikinews raw agreement reached 91.35% and 89.95%, but the strong prevalence of valid questions gave column kappas of 0.310 and 0.283. These figures measure question validity. The [independent UDS measurement](q67-review/UDS.md) asks whether a specified event happened.
+
+For jointly accepted questions, let $`A_q,B_q`$ be the two sets of exact answer intervals. The pooled overlap is
+
+```math
+F_{1,\mathrm{span}}=
+\frac{2\sum_q |A_q\cap B_q|}{\sum_q(|A_q|+|B_q|)}.
+```
+
+The positive predicate overlap scores were 0.981 and 0.978. Requiring exact intervals yielded 0.601 and 0.628. The predicate test supplies the location to both annotators. The interval test requires agreement on boundaries. Neither is a measure of agreement on a full transfer. In a separate consolidated reference, the frozen span probe matched 33 of 162 intervals over seven lemmas. Those 999 sentences recur in the original release.
+
+**Why passing preservation cannot promote the guard.** On each original regression check the guard clears the lower bound of −0.02 against Q56. In the controlled source workflow let $`B_d`$ denote the multiset chosen by full Q65e and $`C_d`$ the prefix guard's choices, before return. Each retained choice equals the same source frame available on the full menu. Thus $`C_d\subseteq B_d`$ as multisets. On this panel Q65e emitted no extras. For its six-field targets $`G_d`$ the stronger observed relation is
+
+```math
+C_d\subseteq B_d\subseteq G_d
+\quad\Longrightarrow\quad
+\mathbf{1}\{C_d=G_d\}\leq\mathbf{1}\{B_d=G_d\}.
+```
+
+Filtering alone cannot repair an incomplete report under these conditions. Both full receivers preserved the selected tuples. The guard lost ten nonempty exact reports, 190 versus 200 of 288. If the full source emits extras, discarding a wrong choice can help. This argument does not apply to a bare vector. The time-qualified target is separately unreachable when the decoder cannot express a day. These measured failures stop this candidate without using a human promotion sample.

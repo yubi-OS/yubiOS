@@ -1,0 +1,343 @@
+{
+  "digests": {
+    "gold": "2fdbe4274141842cdb22efc04b6330e01455e843dd1a3d6c779bd799e7110eda",
+    "orig": "caba7a2d18584d6210b9a176ef6b4808d96f3d48194083dcb20db03697793e07"
+  },
+  "distinct_inputs": 2663,
+  "domains": {
+    "wikinews": {
+      "consolidated": {
+        "all": {
+          "accepted_lemma": 0,
+          "anchors": 1281,
+          "questions": 3620,
+          "traced": 62
+        },
+        "input": {
+          "articles": 76,
+          "fit_matches": 0,
+          "over_limit": 0,
+          "pending": 0,
+          "repeated_texts": 0,
+          "sentences": 499,
+          "source_proposals": 0
+        },
+        "seven": {
+          "accepted_lemma": 0,
+          "anchors": 21,
+          "anchors_without_reference": 0,
+          "proposed_trigger": 21,
+          "questions": 64,
+          "span_recovery": {
+            "common": 19,
+            "f1": 0.34234234234234234,
+            "left": 29,
+            "right": 82,
+            "share_left": 0.6551724137931034,
+            "share_right": 0.23170731707317074
+          },
+          "traced": 16
+        }
+      },
+      "original": {
+        "all": {
+          "accepted_lemma": 0,
+          "anchors": 3360,
+          "both_valid": 6789,
+          "excluded_questions": 68,
+          "first_spans": 7010,
+          "positive_predicates": {
+            "disagreements": 144,
+            "f1": 0.9776536312849162,
+            "kappa_columns": 0.31719843870552633,
+            "kappa_pooled": 0.31710317256931986,
+            "pairs": 3331,
+            "raw": 0.956769738817172,
+            "table": [
+              [
+                37,
+                65
+              ],
+              [
+                79,
+                3150
+              ]
+            ]
+          },
+          "questions": 7837,
+          "same_answer_set": 4189,
+          "second_spans": 7033,
+          "shared_spans": 4411,
+          "some_shared_span": 4395,
+          "span_f1_both_valid": 0.6282133447269102,
+          "traced": 136,
+          "validity": {
+            "disagreements": 781,
+            "kappa_columns": 0.2831866708109506,
+            "kappa_pooled": 0.2831832411349793,
+            "pairs": 7769,
+            "raw": 0.8994722615523233,
+            "table": [
+              [
+                199,
+                386
+              ],
+              [
+                395,
+                6789
+              ]
+            ]
+          }
+        },
+        "input": {
+          "articles": 79,
+          "fit_matches": 0,
+          "over_limit": 0,
+          "pending": 0,
+          "repeated_texts": 4,
+          "sentences": 1323,
+          "source_proposals": 0
+        },
+        "seven": {
+          "accepted_lemma": 0,
+          "anchors": 61,
+          "anchors_without_reference": 9,
+          "both_valid": 139,
+          "excluded_questions": 4,
+          "first_spans": 147,
+          "positive_predicates": {
+            "disagreements": 3,
+            "f1": 0.9743589743589743,
+            "kappa_columns": 0.0,
+            "kappa_pooled": -0.02564102564102564,
+            "pairs": 60,
+            "raw": 0.95,
+            "table": [
+              [
+                0,
+                3
+              ],
+              [
+                0,
+                57
+              ]
+            ]
+          },
+          "proposed_trigger": 61,
+          "questions": 153,
+          "same_answer_set": 80,
+          "second_spans": 144,
+          "shared_spans": 82,
+          "some_shared_span": 82,
+          "span_f1_both_valid": 0.563573883161512,
+          "span_recovery": {
+            "common": 34,
+            "f1": 0.40476190476190477,
+            "left": 86,
+            "right": 82,
+            "share_left": 0.3953488372093023,
+            "share_right": 0.4146341463414634
+          },
+          "traced": 38,
+          "validity": {
+            "disagreements": 8,
+            "kappa_columns": 0.31257208765859285,
+            "kappa_pooled": 0.30536130536130535,
+            "pairs": 149,
+            "raw": 0.9463087248322147,
+            "table": [
+              [
+                2,
+                7
+              ],
+              [
+                1,
+                139
+              ]
+            ]
+          }
+        }
+      },
+      "overlap": {
+        "exact_span_overlap": {
+          "common": 24,
+          "f1": 0.4247787610619469,
+          "left": 31,
+          "right": 82,
+          "share_left": 0.7741935483870968,
+          "share_right": 0.2926829268292683
+        },
+        "same_tokens": 499,
+        "shared_ids": 499,
+        "shared_seven_anchors": 21
+      }
+    },
+    "wikipedia": {
+      "consolidated": {
+        "all": {
+          "accepted_lemma": 0,
+          "anchors": 1169,
+          "questions": 3477,
+          "traced": 27
+        },
+        "input": {
+          "articles": 72,
+          "fit_matches": 0,
+          "over_limit": 0,
+          "pending": 0,
+          "repeated_texts": 0,
+          "sentences": 500,
+          "source_proposals": 0
+        },
+        "seven": {
+          "accepted_lemma": 0,
+          "anchors": 21,
+          "anchors_without_reference": 0,
+          "proposed_trigger": 21,
+          "questions": 64,
+          "span_recovery": {
+            "common": 14,
+            "f1": 0.26666666666666666,
+            "left": 25,
+            "right": 80,
+            "share_left": 0.56,
+            "share_right": 0.175
+          },
+          "traced": 11
+        }
+      },
+      "original": {
+        "all": {
+          "accepted_lemma": 0,
+          "anchors": 3122,
+          "both_valid": 6184,
+          "excluded_questions": 47,
+          "first_spans": 6402,
+          "positive_predicates": {
+            "disagreements": 114,
+            "f1": 0.9810316139767055,
+            "kappa_columns": 0.36813743205865407,
+            "kappa_pooled": 0.3681283881702539,
+            "pairs": 3098,
+            "raw": 0.9632020658489348,
+            "table": [
+              [
+                36,
+                59
+              ],
+              [
+                55,
+                2948
+              ]
+            ]
+          },
+          "questions": 6998,
+          "same_answer_set": 3685,
+          "second_spans": 6452,
+          "shared_spans": 3860,
+          "some_shared_span": 3832,
+          "span_f1_both_valid": 0.6005912556402676,
+          "traced": 100,
+          "validity": {
+            "disagreements": 601,
+            "kappa_columns": 0.30963708424010356,
+            "kappa_pooled": 0.3095000965696334,
+            "pairs": 6951,
+            "raw": 0.913537620486261,
+            "table": [
+              [
+                166,
+                325
+              ],
+              [
+                276,
+                6184
+              ]
+            ]
+          }
+        },
+        "input": {
+          "articles": 79,
+          "fit_matches": 0,
+          "over_limit": 0,
+          "pending": 0,
+          "repeated_texts": 0,
+          "sentences": 1344,
+          "source_proposals": 0
+        },
+        "seven": {
+          "accepted_lemma": 0,
+          "anchors": 63,
+          "anchors_without_reference": 18,
+          "both_valid": 132,
+          "first_spans": 137,
+          "positive_predicates": {
+            "disagreements": 4,
+            "f1": 0.9672131147540983,
+            "kappa_columns": -0.03278688524590164,
+            "kappa_pooled": -0.03278688524590164,
+            "pairs": 63,
+            "raw": 0.9365079365079365,
+            "table": [
+              [
+                0,
+                2
+              ],
+              [
+                2,
+                59
+              ]
+            ]
+          },
+          "proposed_trigger": 63,
+          "questions": 146,
+          "same_answer_set": 78,
+          "second_spans": 136,
+          "shared_spans": 83,
+          "some_shared_span": 82,
+          "span_f1_both_valid": 0.608058608058608,
+          "span_recovery": {
+            "common": 27,
+            "f1": 0.33962264150943394,
+            "left": 76,
+            "right": 83,
+            "share_left": 0.35526315789473684,
+            "share_right": 0.3253012048192771
+          },
+          "traced": 38,
+          "validity": {
+            "disagreements": 11,
+            "kappa_columns": 0.31308810949529514,
+            "kappa_pooled": 0.3129411764705882,
+            "pairs": 146,
+            "raw": 0.9246575342465754,
+            "table": [
+              [
+                3,
+                5
+              ],
+              [
+                6,
+                132
+              ]
+            ]
+          }
+        }
+      },
+      "overlap": {
+        "exact_span_overlap": {
+          "common": 19,
+          "f1": 0.36893203883495146,
+          "left": 23,
+          "right": 80,
+          "share_left": 0.8260869565217391,
+          "share_right": 0.2375
+        },
+        "same_tokens": 500,
+        "shared_ids": 500,
+        "shared_seven_anchors": 21
+      }
+    }
+  },
+  "shared_normalized_across_domains": 0
+}
