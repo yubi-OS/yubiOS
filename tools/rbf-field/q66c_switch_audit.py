@@ -21,7 +21,7 @@ from q66c_switch import COST, previous_rows
 RESULT = TRIAL.parent / "switch-audit.json"
 
 
-def binary(features, labels, query):
+def binary_fit(features, labels):
     """Drop double misses, then fit a binary head with twice the damage cost."""
     use = labels != 0
     if set(labels[use]) != {1, 2}:
@@ -39,6 +39,11 @@ def binary(features, labels, query):
         gradient = z.T @ ((softmax(z @ w) - target) * cost[:, None])
         gradient[1:] += PENALTY * w[1:]
         w -= rate * gradient
+    return center, scale, w
+
+
+def binary(features, labels, query):
+    center, scale, w = binary_fit(features, labels)
     logits = normalized(query, center, scale) @ w
     if not np.isfinite(logits).all():
         raise ValueError("invalid binary scores")

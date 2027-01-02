@@ -109,7 +109,13 @@ class Search:
         }
 
 
-def fit_readouts(ref, x, search):
+def grammar(records):
+    return np.array(
+        [[r["voice"] == "passive", r["order"] == "actor_first"] for r in records]
+    )
+
+
+def readout_parameters(ref, x):
     """Signed role target and exchange-invariant content *target*, with unconstrained predictions."""
     gold = [r["gold"] for r in ref]
     names = sorted({g[k] for g in gold for k in ("actor", "recipient")})
@@ -123,15 +129,27 @@ def fit_readouts(ref, x, search):
             + [int(g[k] == v) for k in vocab for v in vocab[k]]
         )
 
-    def grammar(records):
-        return np.array(
-            [[r["voice"] == "passive", r["order"] == "actor_first"] for r in records]
-        )
-
     y = np.column_stack(([fields(g) for g in gold], grammar(ref))).astype(float)
     z = x - x.mean(0)
     w = np.linalg.solve(z.T @ z + 0.2 * np.eye(z.shape[1]), z.T @ (y - y.mean(0)))
-    prediction = (search.x - x.mean(0)) @ w + y.mean(0)
+    types = vocab["verb"]
+    centroids = unit(
+        np.stack([x[[g["verb"] == name for g in gold]].mean(0) for name in types])
+    )
+    return {
+        "center": x.mean(0),
+        "offset": y.mean(0),
+        "weights": w,
+        "centroids": centroids,
+    }
+
+
+def fit_readouts(ref, x, search):
+    fit = readout_parameters(ref, x)
+    names = sorted({r["gold"][k] for r in ref for k in ("actor", "recipient")})
+    types = sorted({r["gold"]["verb"] for r in ref})
+    centroids = fit["centroids"]
+    prediction = (search.x - fit["center"]) @ fit["weights"] + fit["offset"]
     signed, content, syntax = np.split(prediction, [len(names), -2], axis=1)
     correct = ((syntax >= 0.5) == grammar(search.records)).sum(0)
     raw = search.similarity(signed)
@@ -148,10 +166,6 @@ def fit_readouts(ref, x, search):
             "aligned": mean(score[same]),
             "reversed": mean(score[search.reverse]),
         }
-    types = vocab["verb"]
-    centroids = unit(
-        np.stack([x[[g["verb"] == name for g in gold]].mean(0) for name in types])
-    )
     guess = np.array(types)[(search.x @ centroids.T).argmax(1)]
     predicted_type = (guess[:, None] == guess[search.neighbors]).astype(float)
     # A type-only score ties all members of a class. Give tied winners equal credit.

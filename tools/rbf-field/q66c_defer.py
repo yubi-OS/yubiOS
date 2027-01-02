@@ -96,7 +96,7 @@ def target(y, expert, defer):
     return np.column_stack((labels, expert == y)) if defer else labels
 
 
-def joint(x, y, expert, query, defer=True):
+def joint_fit(x, y, expert, defer=True):
     center, scale = x.mean(0), np.maximum(x.std(0), 1e-6)
     z = normalized(x, center, scale)
     t = target(y, expert, defer)
@@ -107,6 +107,11 @@ def joint(x, y, expert, query, defer=True):
         grad = z.T @ (softmax(z @ w) * mass - t) / len(x)
         grad[1:] += PENALTY * w[1:]
         w -= rate * grad
+    return center, scale, w
+
+
+def joint(x, y, expert, query, defer=True):
+    center, scale, w = joint_fit(x, y, expert, defer)
     logits = normalized(query, center, scale) @ w
     if not np.isfinite(logits).all():
         raise ValueError("invalid defer logits")
