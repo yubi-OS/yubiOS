@@ -85,6 +85,21 @@ def test_q57_fixture_and_count_limits():
     assert var["q57"]["objective"] == 7
 
 
+@pytest.mark.parametrize(
+    "dtype,first_error,first_sign_loss", [(np.float32, 18, 18), (np.float64, 39, 40)]
+)
+def test_cassini_value_and_sign(dtype, first_error, first_sign_loss):
+    # Preserve the left-to-right subtraction in the G4 control.
+    direct = {}
+    for n in range(1, 65):
+        x, y = dtype(rec.fib(n + 1)), dtype(rec.fib(n))
+        direct[n] = x * x - x * y - y * y
+    assert next(n for n, q in direct.items() if q != (-1) ** n) == first_error
+    assert next(n for n, q in direct.items() if q * (-1) ** n <= 0) == first_sign_loss
+    if dtype is np.float64:
+        assert (direct[39], direct[40]) == (-2, 0)
+
+
 def test_numeric_controls_and_relation_scope():
     data = rec._controls()
     assert data["fractional_step"] == pytest.approx(rec.PHI**-2)
