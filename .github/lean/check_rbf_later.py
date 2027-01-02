@@ -174,6 +174,47 @@ def replay_public_panels():
         assert json.loads(json.dumps(generate())) == read(name), name
 
 
+def check_q66_extensions():
+    """Verify the development outcomes that prevented promotion."""
+    from q66b_score import score
+
+    vector = read("66b/vector-results")
+    assert score(DATA / "q66b") == vector
+    assert vector["comparisons"]["second"]["q65e_29"]["positive"] is True
+    assert vector["qualified_delivery"] == 0
+    controlled = read("66b/panel-results")
+    assert controlled["controlled_only"] == {
+        "bounds": True, "delivery": True, "nonempty": True, "safety": True,
+    }
+    # A controlled win could not establish a positive delivered F1 gain on
+    # either collection. Neither was independently human adjudicated.
+    prose = read("66b/prose-results")
+    assert prose["pilot_only"] is True
+    for group, gold, extras in (("presidents", 22, 0), ("clemens", 11, 1)):
+        row = prose["groups"][group]["q66b"]["delivered"]
+        assert (row["documents"], row["gold"], row["extras"]) == (20, gold, extras)
+        assert row["matched"] == 0 and row["f1"] == 0, group
+
+    # The Q66c pilot lost to ordinary ridge and regressed on explicit empties.
+    pilot = read("66c/vector")["stats"]["all"]
+    assert (pilot["selective"]["second"], pilot["ordinary"]["second"]) == (412, 416)
+    challenge = read("66c/challenge-results")
+    old, new = (challenge["totals"][arm] for arm in ("q66b", "q66c"))
+    assert (new["reports"], old["exact"], new["exact"]) == (60, 26, 42)
+    assert (old["empty_exact"], new["empty_exact"]) == (1, 0)
+    assert challenge["changes"]["losses"] == ["empty-a"]
+
+    # Keep the later 72-report trial separate from the 60-report pilot.
+    trial = read("66c/trial/source-results")
+    fresh = trial["fresh"]["groups"]["all"]
+    scope = fresh["scope"]
+    assert (scope["documents"], scope["exact"], scope["matched"]) == (72, 63, 93)
+    assert scope["empty_targets"] == fresh["q66b"]["empty_exact"] == 4
+    assert scope["empty_exact"] == 1
+    letters = trial["letters"]["groups"]["all"]["scope"]
+    assert (letters["gold"], letters["matched"], letters["extras"]) == (33, 0, 1)
+
+
 def check_decisions():
     # Replay success does not imply a successful primary or joint result.
     assert read("64/results")["primary_pass"] is False
@@ -198,6 +239,7 @@ def check_decisions():
     assert check["controlled_dev"]["original"]["opposite_sign"] == 11
     assert check["challenge"]["revision"]["exact"] == 96
     assert check["extra"]["revision"]["matched"] == 4
+    check_q66_extensions()
 
     # Reconstruct Q66c from public decisions, including the unsuccessful controls.
     from q66c_ablate import compare

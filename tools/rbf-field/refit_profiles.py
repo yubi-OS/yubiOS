@@ -43,6 +43,14 @@ def profile(features, exp_kernel):
     raise RuntimeError(f"Unvalidated NumPy exp kernel: {exp_kernel}")
 
 
+def current_profile():
+    from numpy._core._multiarray_umath import __cpu_features__
+    from numpy.lib.introspect import opt_func_info
+
+    exp = opt_func_info(func_name="^exp$", signature="float64")
+    return profile(__cpu_features__, exp["exp"]["dd"]["current"])
+
+
 def stage(dest, selected):
     # Q65c–e fingerprint the Q65 and Q65b replay programs. They and Q64
     # read design files at fixed relative paths. Give these programs a
@@ -62,13 +70,9 @@ def stage(dest, selected):
 
 
 if __name__ == "__main__":
-    from numpy._core._multiarray_umath import __cpu_features__
-    from numpy.lib.introspect import opt_func_info
-
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dest", type=Path)
     args = parser.parse_args()
-    exp = opt_func_info(func_name="^exp$", signature="float64")
-    selected = profile(__cpu_features__, exp["exp"]["dd"]["current"])
+    selected = current_profile()
     stage(args.dest, selected)
     print(selected)

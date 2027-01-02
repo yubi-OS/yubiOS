@@ -18,9 +18,22 @@ trap 'rm -rf "$tmp"' EXIT
 "$python" -B "$tools/replay_split.py"
 "$python" -B "$tools/replay_split.py" --check
 
-echo 'Q47–Q66 public tests and published decisions'
-"$python" -B -m pytest -q -p no:cacheprovider --junitxml="$tmp/tests.xml" \
-  "$tools"/test_q{4[7-9],5[0-9],6[0-6]}*.py
+# Select the CPU-specific references before any fit. The checkpoint tests
+# and numerical replays must use the same profile, without fallback.
+profile=$("$python" -B "$tools/refit_profiles.py" "$tmp/avx2")
+case "$profile" in
+  avx512) coretype=SkylakeX ;;
+  avx2) coretype=Haswell ;;
+  *) echo "Unknown refit profile: $profile" >&2; exit 1 ;;
+esac
+echo 'SSM public tests and published decisions through Q66c'
+OPENBLAS_CORETYPE="$coretype" "$python" -B -m pytest -q -p no:cacheprovider --junitxml="$tmp/tests.xml" \
+  "$tools"/test_*.py
+# The frozen replay matrix runs Q39–Q42 at a different commit. Exercise
+# those files here too. Only four private Q46 controls may skip.
+"$python" -B -m pytest -q -rs -p no:cacheprovider --junitxml="$tmp/early.xml" \
+  "$tools"/test-{grounded,relations,corroborate,q45,q46,passive,entropy,entropy-flow,phase}.py
+"$python" -B .github/lean/check_rbf_tests.py "$tmp/tests.xml" "$tmp/early.xml"
 "$python" -B .github/lean/check_rbf_later.py "$tmp/tests.xml"
 
 # Q47–Q58v numerical replay needs private inputs. Q47/48 also publish
@@ -43,19 +56,12 @@ for q in 59 59m 60 60v; do
   replay "$q"
 done
 
-# Resolve the numerical backend before any fit, never on a failed comparison.
-# Only the seven refitted model hashes differ between the two profiles.
 (
-  profile=$("$python" -B "$tools/refit_profiles.py" "$tmp/avx2")
+  export OPENBLAS_CORETYPE="$coretype"
   flags=()
-  case "$profile" in
-    avx512) export OPENBLAS_CORETYPE=SkylakeX ;;
-    avx2)
-      export OPENBLAS_CORETYPE=Haswell
-      flags=(--avx2)
-      ;;
-    *) echo "Unknown refit profile: $profile" >&2; exit 1 ;;
-  esac
+  if [[ "$profile" == avx2 ]]; then
+    flags=(--avx2)
+  fi
   echo "Public source refits: $profile, OpenBLAS $OPENBLAS_CORETYPE"
   replay 61 "${flags[@]}"
   replay 62 "${flags[@]}"
@@ -87,3 +93,4 @@ echo "Public replay Q66"
 "$python" -B "$tools/q66_panel.py"
 "$python" -B "$tools/q66_challenge.py"
 "$python" -B "$tools/q66_replay.py"
+bash .github/lean/rbf-replay-late.sh

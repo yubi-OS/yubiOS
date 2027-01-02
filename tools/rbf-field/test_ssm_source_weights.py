@@ -1,5 +1,8 @@
 """Load the source checkpoints and replay the original public evaluations."""
 
+import hashlib
+import json
+import os
 from contextlib import ExitStack
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -14,10 +17,33 @@ import q64_panel as prior
 import q64b_bind as binder
 import q64b_panel as panel
 import q64b_stress as stress
+import refit_profiles
 from q53_data import HERE, load, save, sha
 from q55_freeze import digest
 
 D = prior.ROOT.parent
+
+# Digests of the two additional identity matrices in little-endian float64.
+# The published archive always uses the original SkylakeX fit. Select the
+# expected *refit* before fitting, never by retrying a failed comparison.
+IDENTITY = {
+    "avx512": (
+        "8f43228c095eaad2631cf7feb8f019b7ddb407138084126cfb2aaa4ffa8edea5",
+        "3b1ac7fa3b3f003b1c805bdf237f47e8970e6928356fb5347c32b69783a07136",
+    ),
+    "avx2": (
+        "7f62d6208336e706d4bd39a3e82e76aa66fa6bec71e10a5f221c848a1968ea34",
+        "71f7cb0f5699b2eeb54c8b6c82ef203a292c3b6ea66735635718ba7eeae5e6ca",
+    ),
+}
+
+
+def binding_digest(model):
+    return digest(json.dumps(model, sort_keys=True, separators=(",", ":")))
+
+
+def matrix_digest(model):
+    return hashlib.sha256(np.asarray(model[1], dtype="<f8").tobytes()).hexdigest()
 
 
 def check(ok, msg):
@@ -56,6 +82,10 @@ def read_identity(file, labels):
 
 
 def test_source_decisions():
+    profile = refit_profiles.current_profile()
+    # A SkylakeX host can also run the Haswell BLAS kernel explicitly.
+    if os.getenv("OPENBLAS_CORETYPE") == "Haswell":
+        profile = "avx2"
     dest = D / "weights/archive/source"
     ctx = read_context(dest)
     common = load(D / "q62/audit.json")
@@ -70,10 +100,18 @@ def test_source_decisions():
     loc = read_identity(dest / "q62b-identity.json", local.LABELS)
     link = read_identity(dest / "q63-identity.json", links.LABELS)
     bind = load(dest / "q64b-bind.json")
-    check(bind == binder.fit(), "Q64b binding coefficients drift")
-    for m, ref in [(loc, local.relation_model()), (link, links._fit())]:
+    pins = refit_profiles.PINS["weights"]["reader"]
+    check(binding_digest(bind) == pins["avx512"], "Q64b archive drift")
+    check(
+        binding_digest(binder.fit()) == pins[profile], "Q64b binding coefficients drift"
+    )
+    for i, (m, ref) in enumerate([(loc, local.relation_model()), (link, links._fit())]):
         check(
-            m[0] == ref[0] and np.array_equal(m[1], ref[1]) and m[2:] == ref[2:],
+            m[0] == ref[0]
+            and m[1].shape == ref[1].shape
+            and matrix_digest(m) == IDENTITY["avx512"][i]
+            and matrix_digest(ref) == IDENTITY[profile][i]
+            and m[2:] == ref[2:],
             "identity coefficients drift",
         )
 

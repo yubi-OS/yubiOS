@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# Recount public evidence only. The Q66b/c observation matrices stay private.
+set -euo pipefail
+python=${PYTHON:-python3}
+tools=tools/rbf-field
+data=papers/data/rbf-field
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1
+unset PYTHONOPTIMIZE
+
+# The Q65e manifest names reconstructed ZIPs. Assemble only in scratch.
+inputs="$PWD/$data/q65e/inputs"
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+for archive in ssm-q65e-inputs.zip ssm-q65e-undated.zip; do
+  cat "$inputs/$archive".part-* > "$tmp/$archive"
+done
+
+# A truncated manifest can pass sha256sum -c on the surviving entries alone.
+verify() {
+  local manifest=$1 entries=$2
+  if [[ $(cut -c67- "$manifest" | LC_ALL=C sort -u | wc -l) -ne $entries ]]; then
+    echo "Expected $entries entries in $manifest" >&2
+    exit 1
+  fi
+  sha256sum --strict -c "$manifest"
+}
+(cd "$tmp" && verify "$inputs/SHA256SUMS" 2)
+verify "$data/q66b/study.sha256" 82
+verify "$data/q66c/study.sha256" 39
+verify "$data/q66c/trial/study.sha256" 61
+
+# Verify inputs before --repeat, which can create missing panel outputs.
+# check_rbf_later.py also rebuilds the Q66b vector scores and Q66c trial
+# selection, ablation and budget comparisons directly from public decisions.
+echo 'Public replay Q66b'
+"$python" -B "$tools/q66b_count.py" "$data/q66b" --check
+"$python" -B "$tools/q66b_evaluate.py" --repeat
+"$python" -B "$tools/q66b_prose.py"
+"$python" -B "$tools/q66b_clock_holdout.py" --check
+
+echo 'Public replay Q66c pilot'
+"$python" -B "$tools/q66c_bind.py" --check
+"$python" -B "$tools/q66c_challenge.py" | cmp - "$data/q66c/challenge-results.json"
+"$python" -B "$tools/q66c_unknown.py"
+"$python" -B "$tools/q66c_unknown.py" --transfer-replay
+"$python" -B "$tools/q66c_score.py"
+"$python" -B "$tools/q66c_regret.py"
+
+echo 'Public replay Q66c source trial'
+"$python" -B "$tools/q66c_source_trial.py"
