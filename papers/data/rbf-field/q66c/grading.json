@@ -1,0 +1,1633 @@
+{
+  "inputs": {
+    "q66b/clock-holdout-results.json": "493380fb6c28eeaeea86ddf7bafe83bc1ebf5acb288ae25c5a960a0e368f8f33",
+    "q66b/clock-holdout.json": "7672ef5b14b40c5e95c34c7a973f3eca65e4e7e1a2b3745d1faf56769df5fdd0",
+    "q66b/clock-holdout-receipts.json": "f28d6fc0014ba141ac5e1b992af50b3f039a02cf16c2d31a35ef673eeff9074a",
+    "q66/followup-picks.json": "118814e060adf17079de29c238618a8d5447d01cad3993f492e3a42654fd5e85",
+    "q66/natural-gold.json": "77af157adfeb8894f9525d821a1430688cd0c39590c20741650af63a82f33e0a",
+    "q66/letters-gold.json": "370da581bc91e1d9e7b87ecef8bcdd3c2257a8d2616b5810231c50c4d3c4bd85",
+    "q66b/prose-final.json": "d243dee1ae824c88759a556f16fde90483a8f31cea476176c16eca2bbc9428e8",
+    "q66b/prose-results.json": "fd5f53ef5382bbd35ab0a15f8554d919c338c0fc141a87afa4bc1e0648afc3be",
+    "q66b/prose.json": "876f8438ac0e8fc429b112c98aa4191f8d454d6a04e82858ad1c46afa39c5bb0",
+    "q66c/trial/source-results.json": "01d4c3327275d4eaf0bd092d6b445690aad0a285f947938fe00faacb369690dc"
+  },
+  "item_pairs": {
+    "books": "book",
+    "boxes": "box",
+    "cards": "card",
+    "crates": "crate",
+    "files": "file",
+    "maps": "map",
+    "packages": "package",
+    "parcels": "parcel",
+    "tickets": "ticket"
+  },
+  "scores": {
+    "clock-holdout/registered": {
+      "documents": 48,
+      "targets": 40,
+      "outputs": 24,
+      "strict": 0,
+      "normalized": 24,
+      "inflection_only": 24,
+      "misses": 16,
+      "extras": 0,
+      "day_only": 0,
+      "unmatched_even_without_day": 16,
+      "targets_without_output": 16,
+      "extras_on_empty": 0,
+      "differences": {
+        "c01a": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "c01b": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "c02a": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c02b": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c03a": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c03b": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c04a": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c04b": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c05a": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "c05b": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "c06a": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c06b": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c07a": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "c07b": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "c08a": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "c08b": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "c09a": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "c09b": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "c10a": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "c10b": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "c11a": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "c11b": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "c12a": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "c12b": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "c13a": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c13b": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c14a": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c14b": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c15a": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c15b": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c16a": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c16b": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c17a": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c17b": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c18a": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c18b": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c19a": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c19b": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c20a": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c20b": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        }
+      }
+    },
+    "clock-holdout/diagnostic": {
+      "documents": 48,
+      "targets": 40,
+      "outputs": 24,
+      "strict": 0,
+      "normalized": 24,
+      "inflection_only": 24,
+      "misses": 16,
+      "extras": 0,
+      "day_only": 0,
+      "unmatched_even_without_day": 16,
+      "targets_without_output": 16,
+      "extras_on_empty": 0,
+      "differences": {
+        "c01a": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "c01b": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "c02a": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c02b": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c03a": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c03b": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c04a": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c04b": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c05a": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "c05b": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "c06a": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c06b": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c07a": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "c07b": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "c08a": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "c08b": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "c09a": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "c09b": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "c10a": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "c10b": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "c11a": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "c11b": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "c12a": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "c12b": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "c13a": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c13b": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c14a": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c14b": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c15a": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c15b": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c16a": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c16b": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c17a": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c17b": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c18a": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c18b": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c19a": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c19b": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c20a": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        },
+        "c20b": {
+          "targets": 1,
+          "outputs": 1,
+          "normalized": 1,
+          "inflection_only": 1
+        }
+      }
+    },
+    "clock-holdout-receipts/registered": {
+      "documents": 24,
+      "targets": 33,
+      "outputs": 23,
+      "strict": 7,
+      "normalized": 7,
+      "inflection_only": 0,
+      "misses": 26,
+      "extras": 16,
+      "day_only": 11,
+      "unmatched_even_without_day": 15,
+      "targets_without_output": 0,
+      "extras_on_empty": 4,
+      "differences": {
+        "r01a": {
+          "targets": 2,
+          "outputs": 1,
+          "misses": 2,
+          "extras": 1,
+          "day_only": 1,
+          "unmatched_even_without_day": 1
+        },
+        "r01b": {
+          "targets": 2,
+          "outputs": 1,
+          "strict": 1,
+          "normalized": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1
+        },
+        "r02a": {
+          "targets": 2,
+          "outputs": 1,
+          "misses": 2,
+          "extras": 1,
+          "day_only": 1,
+          "unmatched_even_without_day": 1
+        },
+        "r02b": {
+          "targets": 2,
+          "outputs": 1,
+          "strict": 1,
+          "normalized": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1
+        },
+        "r03a": {
+          "targets": 2,
+          "outputs": 1,
+          "misses": 2,
+          "extras": 1,
+          "day_only": 1,
+          "unmatched_even_without_day": 1
+        },
+        "r03b": {
+          "targets": 2,
+          "outputs": 1,
+          "misses": 2,
+          "extras": 1,
+          "day_only": 1,
+          "unmatched_even_without_day": 1
+        },
+        "r04a": {
+          "targets": 2,
+          "outputs": 1,
+          "misses": 2,
+          "extras": 1,
+          "day_only": 1,
+          "unmatched_even_without_day": 1
+        },
+        "r04b": {
+          "targets": 2,
+          "outputs": 1,
+          "misses": 2,
+          "extras": 1,
+          "day_only": 1,
+          "unmatched_even_without_day": 1
+        },
+        "r06a": {
+          "outputs": 1,
+          "extras": 1,
+          "extras_on_empty": 1
+        },
+        "r06b": {
+          "outputs": 1,
+          "extras": 1,
+          "extras_on_empty": 1
+        },
+        "r07a": {
+          "targets": 2,
+          "outputs": 1,
+          "misses": 2,
+          "extras": 1,
+          "day_only": 1,
+          "unmatched_even_without_day": 1
+        },
+        "r07b": {
+          "outputs": 1,
+          "extras": 1,
+          "extras_on_empty": 1
+        },
+        "r08a": {
+          "targets": 2,
+          "outputs": 1,
+          "misses": 2,
+          "extras": 1,
+          "day_only": 1,
+          "unmatched_even_without_day": 1
+        },
+        "r08b": {
+          "outputs": 1,
+          "extras": 1,
+          "extras_on_empty": 1
+        },
+        "r10a": {
+          "targets": 2,
+          "outputs": 1,
+          "strict": 1,
+          "normalized": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1
+        },
+        "r10b": {
+          "targets": 2,
+          "outputs": 1,
+          "misses": 2,
+          "extras": 1,
+          "day_only": 1,
+          "unmatched_even_without_day": 1
+        },
+        "r11a": {
+          "targets": 2,
+          "outputs": 1,
+          "strict": 1,
+          "normalized": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1
+        },
+        "r11b": {
+          "targets": 2,
+          "outputs": 1,
+          "misses": 2,
+          "extras": 1,
+          "day_only": 1,
+          "unmatched_even_without_day": 1
+        },
+        "r12a": {
+          "targets": 1,
+          "outputs": 2,
+          "strict": 1,
+          "normalized": 1,
+          "extras": 1
+        },
+        "r12b": {
+          "targets": 2,
+          "outputs": 1,
+          "misses": 2,
+          "extras": 1,
+          "day_only": 1,
+          "unmatched_even_without_day": 1
+        }
+      }
+    },
+    "clock-holdout-receipts/diagnostic": {
+      "documents": 24,
+      "targets": 33,
+      "outputs": 19,
+      "strict": 18,
+      "normalized": 18,
+      "inflection_only": 0,
+      "misses": 15,
+      "extras": 1,
+      "day_only": 0,
+      "unmatched_even_without_day": 15,
+      "targets_without_output": 0,
+      "extras_on_empty": 0,
+      "differences": {
+        "r01a": {
+          "targets": 2,
+          "outputs": 1,
+          "strict": 1,
+          "normalized": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1
+        },
+        "r01b": {
+          "targets": 2,
+          "outputs": 1,
+          "strict": 1,
+          "normalized": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1
+        },
+        "r02a": {
+          "targets": 2,
+          "outputs": 1,
+          "strict": 1,
+          "normalized": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1
+        },
+        "r02b": {
+          "targets": 2,
+          "outputs": 1,
+          "strict": 1,
+          "normalized": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1
+        },
+        "r03a": {
+          "targets": 2,
+          "outputs": 1,
+          "strict": 1,
+          "normalized": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1
+        },
+        "r03b": {
+          "targets": 2,
+          "outputs": 1,
+          "strict": 1,
+          "normalized": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1
+        },
+        "r04a": {
+          "targets": 2,
+          "outputs": 1,
+          "strict": 1,
+          "normalized": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1
+        },
+        "r04b": {
+          "targets": 2,
+          "outputs": 1,
+          "strict": 1,
+          "normalized": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1
+        },
+        "r07a": {
+          "targets": 2,
+          "outputs": 1,
+          "strict": 1,
+          "normalized": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1
+        },
+        "r08a": {
+          "targets": 2,
+          "outputs": 1,
+          "strict": 1,
+          "normalized": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1
+        },
+        "r10a": {
+          "targets": 2,
+          "outputs": 1,
+          "strict": 1,
+          "normalized": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1
+        },
+        "r10b": {
+          "targets": 2,
+          "outputs": 1,
+          "strict": 1,
+          "normalized": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1
+        },
+        "r11a": {
+          "targets": 2,
+          "outputs": 1,
+          "strict": 1,
+          "normalized": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1
+        },
+        "r11b": {
+          "targets": 2,
+          "outputs": 1,
+          "strict": 1,
+          "normalized": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1
+        },
+        "r12a": {
+          "targets": 1,
+          "outputs": 2,
+          "strict": 1,
+          "normalized": 1,
+          "extras": 1
+        },
+        "r12b": {
+          "targets": 2,
+          "outputs": 1,
+          "strict": 1,
+          "normalized": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1
+        }
+      }
+    },
+    "q66/natural/original": {
+      "documents": 36,
+      "targets": 36,
+      "outputs": 2,
+      "strict": 1,
+      "normalized": 1,
+      "inflection_only": 0,
+      "misses": 35,
+      "extras": 1,
+      "day_only": 1,
+      "unmatched_even_without_day": 34,
+      "targets_without_output": 34,
+      "extras_on_empty": 0,
+      "differences": {
+        "lincoln-7": {
+          "targets": 1,
+          "outputs": 1,
+          "misses": 1,
+          "extras": 1,
+          "day_only": 1
+        },
+        "lincoln-14": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "lincoln-35": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "lincoln-70": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "lincoln-79": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "lincoln-132": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "lincoln-216": {
+          "targets": 2,
+          "misses": 2,
+          "unmatched_even_without_day": 2,
+          "targets_without_output": 2
+        },
+        "lincoln-226": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "lincoln-243": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "lincoln-251": {
+          "targets": 3,
+          "misses": 3,
+          "unmatched_even_without_day": 3,
+          "targets_without_output": 3
+        },
+        "lincoln-308": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "lincoln-383": {
+          "targets": 2,
+          "misses": 2,
+          "unmatched_even_without_day": 2,
+          "targets_without_output": 2
+        },
+        "austen-70": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "austen-47": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "austen-64": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "austen-17": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "austen-15": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "austen-53": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "austen-9": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "austen-75": {
+          "targets": 11,
+          "misses": 11,
+          "unmatched_even_without_day": 11,
+          "targets_without_output": 11
+        },
+        "austen-23": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        }
+      }
+    },
+    "q66/natural/revision": {
+      "documents": 36,
+      "targets": 36,
+      "outputs": 9,
+      "strict": 9,
+      "normalized": 9,
+      "inflection_only": 0,
+      "misses": 27,
+      "extras": 0,
+      "day_only": 0,
+      "unmatched_even_without_day": 27,
+      "targets_without_output": 25,
+      "extras_on_empty": 0,
+      "differences": {
+        "lincoln-14": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "lincoln-79": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "lincoln-132": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "lincoln-216": {
+          "targets": 2,
+          "misses": 2,
+          "unmatched_even_without_day": 2,
+          "targets_without_output": 2
+        },
+        "lincoln-243": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "lincoln-251": {
+          "targets": 3,
+          "outputs": 1,
+          "strict": 1,
+          "normalized": 1,
+          "misses": 2,
+          "unmatched_even_without_day": 2
+        },
+        "lincoln-383": {
+          "targets": 2,
+          "misses": 2,
+          "unmatched_even_without_day": 2,
+          "targets_without_output": 2
+        },
+        "austen-70": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "austen-47": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "austen-17": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "austen-15": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "austen-53": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "austen-75": {
+          "targets": 11,
+          "misses": 11,
+          "unmatched_even_without_day": 11,
+          "targets_without_output": 11
+        },
+        "austen-23": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        }
+      }
+    },
+    "q66/letters/original": {
+      "documents": 16,
+      "targets": 28,
+      "outputs": 6,
+      "strict": 2,
+      "normalized": 2,
+      "inflection_only": 0,
+      "misses": 26,
+      "extras": 4,
+      "day_only": 3,
+      "unmatched_even_without_day": 23,
+      "targets_without_output": 15,
+      "extras_on_empty": 0,
+      "differences": {
+        "lincoln-46": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "lincoln-56": {
+          "targets": 3,
+          "outputs": 2,
+          "strict": 1,
+          "normalized": 1,
+          "misses": 2,
+          "extras": 1,
+          "unmatched_even_without_day": 2
+        },
+        "lincoln-64": {
+          "targets": 2,
+          "misses": 2,
+          "unmatched_even_without_day": 2,
+          "targets_without_output": 2
+        },
+        "lincoln-77": {
+          "targets": 1,
+          "outputs": 1,
+          "misses": 1,
+          "extras": 1,
+          "day_only": 1
+        },
+        "lincoln-518": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "lincoln-529": {
+          "targets": 3,
+          "outputs": 1,
+          "strict": 1,
+          "normalized": 1,
+          "misses": 2,
+          "unmatched_even_without_day": 2
+        },
+        "lincoln-582": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "austen-12": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "austen-25": {
+          "targets": 1,
+          "outputs": 1,
+          "misses": 1,
+          "extras": 1,
+          "day_only": 1
+        },
+        "austen-49": {
+          "targets": 3,
+          "misses": 3,
+          "unmatched_even_without_day": 3,
+          "targets_without_output": 3
+        },
+        "austen-43": {
+          "targets": 4,
+          "misses": 4,
+          "unmatched_even_without_day": 4,
+          "targets_without_output": 4
+        },
+        "austen-62": {
+          "targets": 5,
+          "outputs": 1,
+          "misses": 5,
+          "extras": 1,
+          "day_only": 1,
+          "unmatched_even_without_day": 4
+        },
+        "austen-65": {
+          "targets": 2,
+          "misses": 2,
+          "unmatched_even_without_day": 2,
+          "targets_without_output": 2
+        }
+      }
+    },
+    "q66/letters/revision": {
+      "documents": 16,
+      "targets": 28,
+      "outputs": 8,
+      "strict": 4,
+      "normalized": 4,
+      "inflection_only": 0,
+      "misses": 24,
+      "extras": 4,
+      "day_only": 3,
+      "unmatched_even_without_day": 21,
+      "targets_without_output": 10,
+      "extras_on_empty": 0,
+      "differences": {
+        "lincoln-56": {
+          "targets": 3,
+          "outputs": 2,
+          "strict": 1,
+          "normalized": 1,
+          "misses": 2,
+          "extras": 1,
+          "unmatched_even_without_day": 2
+        },
+        "lincoln-64": {
+          "targets": 2,
+          "misses": 2,
+          "unmatched_even_without_day": 2,
+          "targets_without_output": 2
+        },
+        "lincoln-518": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "lincoln-529": {
+          "targets": 3,
+          "outputs": 1,
+          "misses": 3,
+          "extras": 1,
+          "day_only": 1,
+          "unmatched_even_without_day": 2
+        },
+        "lincoln-582": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "austen-12": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "austen-25": {
+          "targets": 1,
+          "outputs": 1,
+          "misses": 1,
+          "extras": 1,
+          "day_only": 1
+        },
+        "austen-49": {
+          "targets": 3,
+          "misses": 3,
+          "unmatched_even_without_day": 3,
+          "targets_without_output": 3
+        },
+        "austen-43": {
+          "targets": 4,
+          "outputs": 1,
+          "strict": 1,
+          "normalized": 1,
+          "misses": 3,
+          "unmatched_even_without_day": 3
+        },
+        "austen-62": {
+          "targets": 5,
+          "outputs": 1,
+          "misses": 5,
+          "extras": 1,
+          "day_only": 1,
+          "unmatched_even_without_day": 4
+        },
+        "austen-65": {
+          "targets": 2,
+          "misses": 2,
+          "unmatched_even_without_day": 2,
+          "targets_without_output": 2
+        }
+      }
+    },
+    "q66b/prose": {
+      "documents": 40,
+      "targets": 33,
+      "outputs": 1,
+      "strict": 0,
+      "normalized": 0,
+      "inflection_only": 0,
+      "misses": 33,
+      "extras": 1,
+      "day_only": 1,
+      "unmatched_even_without_day": 32,
+      "targets_without_output": 30,
+      "extras_on_empty": 0,
+      "differences": {
+        "pg11314-243": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg11314-189": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg11314-216": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg11314-126": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg10893-39": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg10893-193": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg10893-125": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg10893-74": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg10893-131": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg10919-163": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg10919-119": {
+          "targets": 2,
+          "misses": 2,
+          "unmatched_even_without_day": 2,
+          "targets_without_output": 2
+        },
+        "pg10919-207": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg10919-208": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg10919-221": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg13617-51": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg13617-139": {
+          "targets": 2,
+          "misses": 2,
+          "unmatched_even_without_day": 2,
+          "targets_without_output": 2
+        },
+        "pg13617-234": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg13617-148": {
+          "targets": 2,
+          "misses": 2,
+          "unmatched_even_without_day": 2,
+          "targets_without_output": 2
+        },
+        "pg13617-58": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg3199-1200": {
+          "targets": 2,
+          "misses": 2,
+          "unmatched_even_without_day": 2,
+          "targets_without_output": 2
+        },
+        "pg3199-421": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg3199-229": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg3199-39": {
+          "targets": 3,
+          "outputs": 1,
+          "misses": 3,
+          "extras": 1,
+          "day_only": 1,
+          "unmatched_even_without_day": 2
+        },
+        "pg3199-364": {
+          "targets": 2,
+          "misses": 2,
+          "unmatched_even_without_day": 2,
+          "targets_without_output": 2
+        },
+        "pg3199-460": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg3199-367": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        }
+      }
+    },
+    "q66c/prose": {
+      "documents": 40,
+      "targets": 33,
+      "outputs": 1,
+      "strict": 0,
+      "normalized": 0,
+      "inflection_only": 0,
+      "misses": 33,
+      "extras": 1,
+      "day_only": 1,
+      "unmatched_even_without_day": 32,
+      "targets_without_output": 30,
+      "extras_on_empty": 0,
+      "differences": {
+        "pg11314-243": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg11314-189": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg11314-216": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg11314-126": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg10893-39": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg10893-193": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg10893-125": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg10893-74": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg10893-131": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg10919-163": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg10919-119": {
+          "targets": 2,
+          "misses": 2,
+          "unmatched_even_without_day": 2,
+          "targets_without_output": 2
+        },
+        "pg10919-207": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg10919-208": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg10919-221": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg13617-51": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg13617-139": {
+          "targets": 2,
+          "misses": 2,
+          "unmatched_even_without_day": 2,
+          "targets_without_output": 2
+        },
+        "pg13617-234": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg13617-148": {
+          "targets": 2,
+          "misses": 2,
+          "unmatched_even_without_day": 2,
+          "targets_without_output": 2
+        },
+        "pg13617-58": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg3199-1200": {
+          "targets": 2,
+          "misses": 2,
+          "unmatched_even_without_day": 2,
+          "targets_without_output": 2
+        },
+        "pg3199-421": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg3199-229": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg3199-39": {
+          "targets": 3,
+          "outputs": 1,
+          "misses": 3,
+          "extras": 1,
+          "day_only": 1,
+          "unmatched_even_without_day": 2
+        },
+        "pg3199-364": {
+          "targets": 2,
+          "misses": 2,
+          "unmatched_even_without_day": 2,
+          "targets_without_output": 2
+        },
+        "pg3199-460": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        },
+        "pg3199-367": {
+          "targets": 1,
+          "misses": 1,
+          "unmatched_even_without_day": 1,
+          "targets_without_output": 1
+        }
+      }
+    }
+  }
+}
