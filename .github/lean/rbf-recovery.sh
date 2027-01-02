@@ -18,7 +18,11 @@ unset PYTHONOPTIMIZE PYTEST_ADDOPTS
   sha256sum --strict --quiet -c PARTS.sha256
 )
 
-"$python" -B -m pytest -q -p no:cacheprovider "$tools/tests"
+report=()
+if [[ -n "${RBF_RECOVERY_XML:-}" ]]; then
+  report=(--junitxml="$RBF_RECOVERY_XML")
+fi
+"$python" -B -m pytest -q -p no:cacheprovider "${report[@]}" "$tools/tests"
 "$python" -B "$tools/check_recovery.py"
 "$python" -B "$tools/recover_decoder.py" --check --vectors
 "$python" -B "$tools/recover_survival.py"

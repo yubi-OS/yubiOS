@@ -19,7 +19,8 @@ REQUIRED_Q46 = {
 }
 
 
-def passed(xml, required=frozenset()):
+def passed(xml, required=frozenset(), *, nested=False):
+    """Use the full repository-relative module, excluding pytest class names."""
     counts = Counter()
     seen = set()
     for case in ET.parse(xml).iter("testcase"):
@@ -32,21 +33,36 @@ def passed(xml, required=frozenset()):
             raise ValueError(f"Failed public test: {name}")
         if case.find("skipped") is not None:
             raise ValueError(f"Unexpected skip: {name}")
-        counts[cls.split(".")[0]] += 1
+        parts = cls.split(".")
+        if nested:
+            if len(parts) < 2 or parts[0] != "tests":
+                raise ValueError(f"Unexpected nested test path: {cls}")
+            module = "/".join(parts[:2])
+        else:
+            module = parts[0]
+        counts[module] += 1
+    if not counts:
+        raise ValueError(f"Empty pytest report: {xml}")
     if missing := required - seen:
         raise ValueError(f"Missing mandatory controls: {sorted(missing)}")
     return counts
 
 
-def inventory(main_xml, early_xml):
+def inventory(main_xml, early_xml, recovery_xml):
     # Count a pytest module only when at least one case passed. Read actual
     # standalone calls from the sibling job instead of exempting a static list.
     research = Path(".github/lean/rbf-research.sh").read_text()
     siblings = re.findall(
         r'^"\$python" tools/rbf-field/(test[\w-]+)\.py\b', research, re.MULTILINE
     )
-    counts = [passed(main_xml), passed(early_xml, REQUIRED_Q46)]
-    files = {p.stem for p in TOOLS.glob("test*.py")}
+    counts = [
+        passed(main_xml),
+        passed(early_xml, REQUIRED_Q46),
+        passed(recovery_xml, nested=True),
+    ]
+    files = {
+        p.relative_to(TOOLS).with_suffix("").as_posix() for p in TOOLS.rglob("test*.py")
+    }
     for job in ("lean-check", "lean-run"):
         workflow = Path(f".github/workflows/{job}.yml").read_text()
         for script in ("rbf-research.sh", "rbf-later.sh"):

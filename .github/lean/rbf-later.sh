@@ -14,8 +14,7 @@ unset PYTHONOPTIMIZE PYTEST_ADDOPTS
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-# The current checkout omits the 21 large ZIP and NPZ parts.
-"$python" -B "$tools/replay_split.py"
+# Verify all 21 tracked ZIP and NPZ parts and their assembled hashes.
 "$python" -B "$tools/replay_split.py" --check
 
 # Select the CPU-specific references before any fit. The checkpoint tests
@@ -39,7 +38,6 @@ echo "41b222de6ce7ef4f03ff37cc8a9e892e510aea833a711b95eedc9f6f543ca302  $tmp/q46
 export Q46_INPUTS="$tmp/q46/work"
 "$python" -B -m pytest -q -rs -p no:cacheprovider --junitxml="$tmp/early.xml" \
   "$tools"/test-{grounded,relations,corroborate,q45,q46,passive,entropy,entropy-flow,phase}.py
-"$python" -B .github/lean/check_rbf_tests.py "$tmp/tests.xml" "$tmp/early.xml"
 "$python" -B .github/lean/check_rbf_later.py "$tmp/tests.xml"
 
 # Q47–Q58v numerical replay needs private inputs. Q47/48 also publish
@@ -99,4 +97,7 @@ echo "Public replay Q66"
 "$python" -B "$tools/q66_panel.py"
 "$python" -B "$tools/q66_challenge.py"
 "$python" -B "$tools/q66_replay.py"
-bash .github/lean/rbf-replay-late.sh
+# Own the third report in this fresh parent directory. A skipped child must
+# not be able to skip its own inventory check or reuse an earlier report.
+RBF_RECOVERY_XML="$tmp/recovery.xml" bash .github/lean/rbf-replay-late.sh
+"$python" -B .github/lean/check_rbf_tests.py "$tmp/tests.xml" "$tmp/early.xml" "$tmp/recovery.xml"

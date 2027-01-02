@@ -997,15 +997,13 @@ jobs:
         run: |
           python3 tools/rbf-field/test-question-index.py
           python3 tools/rbf-field/check-reciprocal.py --index-only
-      - name: Restore and verify the pinned research inputs
-        run: |
-          python3 tools/rbf-field/replay_assets.py
-          python3 tools/rbf-field/replay_assets.py --check
+      - name: Verify tracked replay inputs offline
+        run: python3 tools/rbf-field/replay_assets.py --check
       - name: Verify the readers, study checksums, decisions and penalty comparison
         run: bash .github/lean/rbf-research.sh
 
   ssm-replay:
-    name: SSM tests and public replays through Q66c at the dispatched revision
+    name: SSM tests, recovery and public replays at the dispatched revision
     runs-on: ubuntu-26.04
     timeout-minutes: 60
     env:
@@ -1025,9 +1023,7 @@ jobs:
         run: |
           python3 -m pip install --quiet --only-binary=:all: -r .github/lean/requirements-research.txt
           python3 -m pip check
-      - name: Restore and verify the pinned research inputs
-        run: |
-          python3 tools/rbf-field/replay_assets.py
-          python3 tools/rbf-field/replay_assets.py --check
+      - name: Verify tracked replay inputs offline
+        run: python3 tools/rbf-field/replay_assets.py --check
       - name: Check the public evidence, validation panels and recorded decisions
         run: bash .github/lean/rbf-later.sh

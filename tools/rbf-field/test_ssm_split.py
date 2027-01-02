@@ -2,14 +2,13 @@
 
 import hashlib
 import json
-from io import BytesIO
 
 import pytest
 import replay_split as assets
 
 
 @pytest.fixture
-def kit(monkeypatch):
+def kit(monkeypatch, tmp_path_factory):
     rows = {}
     files = {}
     for target in ("q65e/inputs/example.zip", "weights/example.npz"):
@@ -23,17 +22,13 @@ def kit(monkeypatch):
             parts[key] = hashlib.sha256(data).hexdigest()
             full.update(data)
         rows[name] = (full.hexdigest(), parts)
-    calls = []
-
-    def download(url, timeout):
-        assert url.startswith(assets.URL)
-        key = url.removeprefix(assets.URL)
-        calls.append(key)
-        return BytesIO(files[key])
-
-    monkeypatch.setattr(assets, "urlopen", download)
+    root = tmp_path_factory.mktemp("source")
+    for key, data in files.items():
+        (root / key).parent.mkdir(parents=True, exist_ok=True)
+        (root / key).write_bytes(data)
+    monkeypatch.setattr(assets, "ROOT", root)
     monkeypatch.setattr(assets, "groups", lambda: rows)
-    return files, calls, rows
+    return files, root, rows
 
 
 def test_snapshot_covers_all_parts():
@@ -55,20 +50,19 @@ def test_snapshot_covers_all_parts():
 
 
 def test_hydrate_resume_and_copy_offline(tmp_path, kit):
-    files, calls, _ = kit
+    files, _, _ = kit
     assert assets.restore(tmp_path, weights_only=True) == 2
-    assert all("/weights/" in name for name in calls)
+    assert not (tmp_path / assets.BANK / "q65e").exists()
     assert assets.restore(tmp_path) == 2
     assert assets.restore(tmp_path) == 0
     assert assets.restore(tmp_path, check=True) == 0
     assert assets.restore(tmp_path / "copy", source=tmp_path) == 4
-    assert sorted(calls) == sorted(files)
     for key, data in files.items():
         assert (tmp_path / "copy" / key).read_bytes() == data
 
 
 def test_missing_and_corrupt_cache_do_not_fetch(tmp_path, kit):
-    files, calls, _ = kit
+    files, _, _ = kit
     with pytest.raises(FileNotFoundError):
         assets.restore(tmp_path, check=True)
     with pytest.raises(FileNotFoundError):
@@ -79,13 +73,12 @@ def test_missing_and_corrupt_cache_do_not_fetch(tmp_path, kit):
     with pytest.raises(ValueError, match="Part size or checksum"):
         assets.restore(tmp_path)
     assert bad.read_bytes() == b"bad"
-    assert not calls
 
 
-def test_bad_fetch_leaves_no_partial_file(tmp_path, kit):
-    files, _, _ = kit
+def test_bad_source_leaves_no_partial_file(tmp_path, kit):
+    files, root, _ = kit
     key = next(iter(files))
-    files[key] = b"truncated"
+    (root / key).write_bytes(b"truncated")
     with pytest.raises(ValueError, match="Part size or checksum"):
         assets.restore(tmp_path)
     assert not (tmp_path / key).exists()
@@ -101,7 +94,7 @@ def test_reject_reordered_parts(tmp_path, kit):
 
 
 def test_refuse_unlisted_fragments_and_symlinks(tmp_path, kit):
-    files, calls, _ = kit
+    files, _, _ = kit
     name = tmp_path / next(iter(files))
     name.parent.mkdir(parents=True)
     extra = name.with_suffix(".part-99")
@@ -112,7 +105,6 @@ def test_refuse_unlisted_fragments_and_symlinks(tmp_path, kit):
     name.symlink_to(tmp_path / "other")
     with pytest.raises(ValueError, match="Unexpected part"):
         assets.restore(tmp_path)
-    assert not calls
 
 
 def test_manifest_rejects_duplicate_keys(tmp_path):

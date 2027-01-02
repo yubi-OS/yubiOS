@@ -16,11 +16,11 @@ The [preservation check](../../papers/data/rbf-field/q66d/partition/scores.json)
 
 Replay uses the local SSM code and saved inputs. No step calls an SOS API or requires an MCP connection. Fresh Cloudflare acquisition is separate. [Q66](../../papers/data/rbf-field/q66/README.md) tests time and unfamiliar words. [Q66b](../../papers/data/rbf-field/q66b/README.md) tests quantity binding. [Q66c](../../papers/data/rbf-field/q66c/trial/README.md) changes candidates before selection. See [exposure checks](../../papers/data/rbf-field/q66c/OVERLAP.md) before interpreting the results.
 
-From the repository root run `python tools/rbf-field/replay_split.py` before following earlier installation or replay instructions. This restores [21 published archive parts](../../papers/data/rbf-field/SPLIT-ASSETS.md) for Q65e and the [weight installer](../../papers/data/rbf-field/weights/README.md). Use `--weights-only` if you need only the models. Run `python tools/rbf-field/replay_split.py --check` for a full offline integrity check.
+The checkout contains all [21 published archive parts](../../papers/data/rbf-field/SPLIT-ASSETS.md) for Q65e and the [weight installer](../../papers/data/rbf-field/weights/README.md). Run `python tools/rbf-field/replay_split.py --check` to verify the parts and complete files offline.
 
 [Semantic reconstruction revision](RECONSTRUCTION.md) covers the corrected graders, ordered training, Q39E comparison and evidence-only reader.
 
-> **Restore replay assets first.** Run `python tools/rbf-field/replay_assets.py` from the repository root. The [pinned source archive](https://github.com/yubi-OS/yubiOS/archive/98f89db24033bd080a71f2363d91fb7e80ced871.tar.gz) holds the historical weights, vectors and compressed banks. Each restored file must match ASSETS.sha256. Historical file links and offline commands assume a hydrated checkout. Use `--only repair/vectors.f32` for the title bank, or `--pack /tmp/rbf-assets.tar.gz` then `--archive /tmp/rbf-assets.tar.gz` to transfer a verified copy. This migration reduces the current tree. Earlier commits remain intact.
+> **Offline inputs.** Run `python tools/rbf-field/replay_assets.py --check` from the repository root to verify the [124 tracked historical files](../../papers/data/rbf-field/ASSETS.sha256). See [offline replay](../../papers/data/rbf-field/SPLIT-ASSETS.md) for transferring a verified copy and [the optional parser setup](../../papers/data/rbf-field/q66d/SPAN.md) for new prose. Cached dependency arcs need no parser installation.
 
 ## Earlier studies through Q44
 

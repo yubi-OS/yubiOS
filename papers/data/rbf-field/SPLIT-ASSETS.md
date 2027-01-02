@@ -2,13 +2,9 @@
 
 [Review inventory](review-payload.json) · [Part checksums](SPLIT-ASSETS.sha256) · [Loader](../../../tools/rbf-field/replay_split.py) · [Install weights](weights/README.md) · [Q65e replay](q65e/README.md)
 
-## Before following earlier guides
+## Branch-independent replay · OMN-269
 
-Older instructions assume the split files are present in the checkout. In a fresh checkout run `python tools/rbf-field/replay_split.py` from the repository root before following those steps. Use the commands below to prepare an offline copy.
-
-## What changed
-
-The [review snapshot](https://github.com/yubi-OS/yubiOS/tree/df915135d879c30be1b2181e983e87941dd39edf/papers/data/rbf-field) contains the published Q65e ZIPs and two split checkpoints. Restore their 21 parts on demand to their original paths. These four archives account for **160,408,421 bytes** in the reviewed tree.
+A full checkout contains **145 inputs totaling 260,266,845 bytes**. The [124 historical files](ASSETS.sha256) occupy 99,858,424 bytes and the 21 split files occupy 160,408,421 bytes. [PINNED.md](../../../PINNED.md) identifies the original snapshots. Neither loader contacts GitHub. A shallow checkout of this revision is enough, even after a squash. Initial checkout and dependency installation need network access unless already available locally. Both Lean workflows verify the same historical files from their checkout. The SSM job also checks the parts and four concatenated digests before use.
 
 | Assembled file | Parts | Bytes | Consumer |
 | --- | ---: | ---: | --- |
@@ -19,31 +15,26 @@ The [review snapshot](https://github.com/yubi-OS/yubiOS/tree/df915135d879c30be1b
 
 The primary ZIP includes `part-08`. Omitting it invalidates the archive. The two input kits together account for 131,446,462 bytes and the split weights for 28,961,959 bytes.
 
-The 41 standalone NPZs (31,413,885 bytes) remain in the checkout for directly loaded study and model parameters, including the decoder. Eight JSON files of at least one million bytes (13,667,874 bytes) remain reviewable alongside their studies. These include candidate menus, transport scores, ordered cosine differences and delivery traces. No new private inputs are needed for the public checks.
+## Verify or transfer
 
-The [Git object audit](../../../tools/rbf-field/audit_payload.py) counted 283,968,808 bytes across the 2,838 changed paths at review time. Removing the parts from that set leaves 123,560,387 bytes before new code and documentation. The 4,100 distinct new historical blobs from the 855 reviewed commits still contain 472,159,551 uncompressed bytes. Those objects remain reachable through the PR history. Actual clone traffic depends on history depth, filters and compression.
-
-## Reproduce
-
-Run from the repository root. The loader downloads only missing parts from the pinned commit. To install weights without the Q65e ZIPs, add `--weights-only` to both Python commands and omit the full-manifest check.
+Run at the root of a complete checkout. Missing or damaged files must fail. Restore from a known-good copy or the current Git tree, then repeat both checks. The part loader also rejects extra fragments and verifies the assembled bytes against the [input checksums](q65e/inputs/SHA256SUMS) and [weight manifest](weights/manifest.json).
 
 ```bash
-python -B tools/rbf-field/replay_split.py
-python -B tools/rbf-field/replay_split.py --check
-sha256sum -c papers/data/rbf-field/SPLIT-ASSETS.sha256
-```
-
-The loader checks each part against its repository-relative SHA-256 entry before writing it. It also checks ordered concatenation against the original [input checksums](q65e/inputs/SHA256SUMS) and [weight manifest](weights/manifest.json). Existing corrupt files, additional fragments and symlinks cause an error. Inspect the named file, move a damaged copy aside and rerun to fetch only the missing part. The offline check never downloads files.
-
-For a disconnected machine, prepare a mirror on a connected machine with the first command below. Transfer the resulting directory, retaining the relative paths, then run the other commands in the destination checkout. An intact checkout of the pinned revision also works as the mirror.
-
-```bash
-python -B tools/rbf-field/replay_split.py --dest /path/to/mirror
-python -B tools/rbf-field/replay_split.py --source /path/to/mirror
+python -B tools/rbf-field/replay_assets.py --check
 python -B tools/rbf-field/replay_split.py --check
 ```
 
-This loader is independent of [the original 124 assets](ASSETS.sha256), which still use `python -B tools/rbf-field/replay_assets.py`. The split parts are ignored after restoration, and the weight installer remains offline.
+To prepare a separate offline copy in an empty directory, run these commands with a new destination. The historical loader addresses the study directory. The split loader addresses the repository root.
+
+```bash
+dest=$(mktemp -d)
+python -B tools/rbf-field/replay_assets.py --dest "$dest/papers/data/rbf-field"
+python -B tools/rbf-field/replay_split.py --dest "$dest"
+python -B tools/rbf-field/replay_assets.py --dest "$dest/papers/data/rbf-field" --check
+python -B tools/rbf-field/replay_split.py --dest "$dest" --check
+```
+
+For older partial checkouts, `replay_assets.py --pack FILE` creates a verified portable archive for `--archive FILE`. Use `replay_split.py --source DIR` for an offline split mirror. Existing files are checked before reuse. The [payload study](REVIEW-PAYLOAD.md) and original migration checks below describe the earlier externalization.
 
 ## Migration checks
 

@@ -1,18 +1,16 @@
-"""Hydrate only manifested, byte-verified replay assets from a pinned GitHub snapshot."""
+"""Verify tracked replay assets or copy them from an offline checkout or archive."""
 
 import argparse
 import hashlib
 import io
 import os
-from pathlib import Path
 import tarfile
 import tempfile
-from urllib.request import urlopen
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 BANK = ROOT / "papers/data/rbf-field"
 REV = "98f89db24033bd080a71f2363d91fb7e80ced871"
-URL = f"https://codeload.github.com/yubi-OS/yubiOS/tar.gz/{REV}"
 
 
 def manifest():
@@ -27,6 +25,8 @@ def manifest():
         ):
             raise ValueError(name)
         rows[name] = digest
+    if len(rows) != 124:
+        raise ValueError("Expected all 124 historical inputs")
     return rows
 
 
@@ -52,20 +52,16 @@ def restore(dest, source=None, only=None, check=False):
         raise ValueError("unknown asset")
     if not todo:
         return
-    if source is None and len(todo) == 1:
-        key, h = next(iter(todo.items()))
-        url = f"https://raw.githubusercontent.com/yubi-OS/yubiOS/{REV}/papers/data/rbf-field/{key}"
-        with urlopen(url, timeout=120) as response:
-            raw = response.read(16 * 1024**2)
-        verify(raw, h)
-        path = dest / key
-        path.parent.mkdir(exist_ok=True, parents=True)
-        with path.open("xb") as out:
-            out.write(raw)
+    if source is None:
+        for key, digest in todo.items():
+            raw = (BANK / key).read_bytes()
+            verify(raw, digest)
+            path = dest / key
+            path.parent.mkdir(exist_ok=True, parents=True)
+            with path.open("xb") as out:
+                out.write(raw)
         return
-    with (
-        open(source, "rb") if source else urlopen(URL, timeout=180)
-    ) as stream, tarfile.open(fileobj=stream, mode="r|*") as archive:
+    with tarfile.open(source, mode="r|*") as archive:
         for member in archive:
             name = member.name.removeprefix(f"yubiOS-{REV}/papers/data/rbf-field/")
             if name not in todo:

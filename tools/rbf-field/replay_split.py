@@ -1,4 +1,4 @@
-"""Restore split public SSM inputs and checkpoints from their immutable snapshot."""
+"""Verify the tracked split SSM inputs and checkpoints or copy them offline."""
 
 import argparse
 import hashlib
@@ -7,12 +7,10 @@ import os
 import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[2]
 BANK = Path("papers/data/rbf-field")
 REV = "df915135d879c30be1b2181e983e87941dd39edf"
-URL = f"https://raw.githubusercontent.com/yubi-OS/yubiOS/{REV}/"
 CHUNK = 8 * 1024**2
 INPUTS = {"ssm-q65e-inputs.zip": 9, "ssm-q65e-undated.zip": 8}
 WEIGHTS = {"archive/q61/q61-slots.npz": 2, "language.npz": 2}
@@ -76,11 +74,7 @@ def restore(dest=ROOT, *, source=None, check=False, weights_only=False):
                 with path.open("rb") as stream:
                     data = read_part(stream, key, digest)
             else:
-                with (
-                    (source / key).open("rb")
-                    if source is not None
-                    else urlopen(URL + key, timeout=120)
-                ) as stream:
+                with ((ROOT if source is None else source) / key).open("rb") as stream:
                     data = read_part(stream, key, digest)
                 folder.mkdir(parents=True, exist_ok=True)
                 with TemporaryDirectory(dir=folder) as temp:

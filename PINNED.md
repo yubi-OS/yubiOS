@@ -42,7 +42,7 @@ Every `wcurl` payload is verified with GNU `sha512sum --check --strict` before i
 
 ### SSM public replay inputs
 
-Both Lean entry points restore research data from immutable yubi-OS/yubiOS revisions. The loaders check the SHA-256 of every restored file before use.
+Both Lean entry points verify 145 files directly in the dispatched checkout. The revisions below record provenance only. Neither snapshot needs to be reachable for a fresh replay. See the [offline check and copy procedure](papers/data/rbf-field/SPLIT-ASSETS.md).
 
 | Snapshot | Revision | Checksums |
 |---|---|---|

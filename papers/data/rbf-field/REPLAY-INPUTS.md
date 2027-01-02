@@ -10,11 +10,11 @@ The Q65e through Q66d numerical comparisons can run from recorded vectors and lo
 
 ## Restore and check
 
-Use Bash at the repository root with Python 3.12 and the [research environment](../../../.github/lean/requirements-research.txt). Prepare the pinned assets once. These two commands can fetch missing historical files. For a disconnected machine follow the [mirror instructions](SPLIT-ASSETS.md) first.
+Use Bash at the repository root with Python 3.12 and the [research environment](../../../.github/lean/requirements-research.txt). A full checkout includes [all 145 previously external files](SPLIT-ASSETS.md). Verify them offline.
 
 ```bash
-python -B tools/rbf-field/replay_assets.py
-python -B tools/rbf-field/replay_split.py
+python -B tools/rbf-field/replay_assets.py --check
+python -B tools/rbf-field/replay_split.py --check
 ```
 
 The remaining steps operate offline. Start with a new scratch directory and keep the same shell for the study-specific commands. Allow at least 1 GiB of free space for the restored kits, temporary archive and model installation. Separate numerical experiments consume additional scratch space.
