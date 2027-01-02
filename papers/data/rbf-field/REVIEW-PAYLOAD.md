@@ -2,6 +2,8 @@
 
 [Inventory with path, bytes and SHA-256](review-payload.json) · [Recount from Git](../../../tools/rbf-field/audit_payload.py)
 
+The later [recovery supplement](recovery-audit/README.md) adds 140 files totaling 168,957,930 bytes in its own directory, including a [139-entry digest list](recovery-audit/SHA256SUMS). This count covers the directory at [227a95e0](https://github.com/yubi-OS/yubiOS/commit/227a95e042630b77103b67fd8a9943767f140657). It excludes the tools, main documents and PDF. The inventory below still describes the originally reviewed revision.
+
 The merge base was `1b1be364cb193708ff699e499d18ba3e0098f944`. The reviewed head was `df915135d879c30be1b2181e983e87941dd39edf`. From a clone containing that ancestry, run the following at the repository root.
 
 ```sh

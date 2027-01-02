@@ -4,6 +4,14 @@
 
 The [reviewed tree](https://github.com/yubi-OS/yubiOS/tree/df915135d879c30be1b2181e983e87941dd39edf/tools/rbf-field) had 232 top-level Python test files. The later runner selected 161. Seven scripts ran in the sibling research job, and the workflow called the index check directly. Another four ran at the [pinned historical revision](../../../.github/lean/rbf-field.sh), including the loop over `test-corroborate`. That leaves **59 absent** at any revision and **63 without a current-revision check**. The review's estimate of 57 missed files understates both gaps.
 
+## Local recovery audit
+
+[Study and replay guide](recovery-audit/README.md) · [Inventory](recovery-audit/SHA256SUMS) · [Recovery runner](../../../.github/lean/rbf-recovery.sh)
+
+The existing suites passed 2,094 main and 67 legacy tests. The [27 new tests](../../../tools/rbf-field/tests/) are a separate suite. The combined local count is **2,188 passed, zero skipped**. The decision guard preserved the original outcomes. The late replay now calls the recovery runner, which verifies 139 files, checks the recovered coefficients and score arrays, refits the Q18 comparison and recounts the expanded receiver. It passed with the default numerical configuration and with the Haswell OpenBLAS setting. The separate early restoration matched 103 original exports. These are local results. Hosted runs below remain tied to their own revisions.
+
+The [150-page equation PDF](SSM-Tectonic-recheck.pdf) and [receipt](q66d/equations.json) cover [the recovery revision](https://github.com/yubi-OS/yubiOS/commit/227a95e042630b77103b67fd8a9943767f140657). MathJax and Tectonic checked all 3,087 expressions, including 2,868 in MATH.md and 219 in DATAFLOW.md. Tectonic reported zero warnings. All expression links were verified. All five data flow diagrams rendered locally.
+
 ## Hosted verification at 2d7e3ce8
 
 The [lean-check run](https://github.com/yubi-OS/yubiOS/actions/runs/53240195232) and [lean-run workflow](https://github.com/yubi-OS/yubiOS/actions/runs/53240147326) each passed 27 of 27 jobs on [the reviewed checkpoint](https://github.com/yubi-OS/yubiOS/commit/2d7e3ce8a7133bb0027195eaa4ae7296c3bdf499). The 232 per-file pytest pass counts matched the local inventory below in both SSM jobs. Each reported the same four optional skips. Each completed the two script checks, reproduced the published decisions including failed replications and ran through the Q66c source trial. Both sibling jobs checked 76 indexed studies and 237 evidence links. Each row represents the same suite on a different runner. These results cover the pinned revision only.
@@ -21,7 +29,7 @@ The [input guide](REPLAY-INPUTS.md) covers the seven Q65e–Q66c kits. The [Q66d
 
 The shared SSM runner and the sibling research checks passed locally. The full [Q46 numerical replay](../../../tools/rbf-field/Q46.md#full-input-replay) also matched all eight reference files byte for byte, from the frozen lock through the independent checks. The shared late runner checks [56 output digests](REPLAY-OUTPUTS.sha256) and [14 partition digests](q66d/partition/SHA256SUMS) before the respective recounts. Removing the last entry from either manifest failed verification.
 
-The [149-page equation PDF](SSM-Tectonic-recheck.pdf) and [build receipt](q66d/equations.json) cover 2,854 expressions in MATH.md and 219 in DATAFLOW.md at [c6c9e165](https://github.com/yubi-OS/yubiOS/commit/c6c9e1657ed6161984b3333f60a44cc70a77df49). MathJax and Tectonic processed all 3,073. Each expression links to its Markdown source. This verifies typesetting only.
+The [149-page equation PDF](https://github.com/yubi-OS/yubiOS/blob/12e4f2a76597a3eb30b435912c49fdada63f338f/papers/data/rbf-field/SSM-Tectonic-recheck.pdf) and [build receipt](https://github.com/yubi-OS/yubiOS/blob/12e4f2a76597a3eb30b435912c49fdada63f338f/papers/data/rbf-field/q66d/equations.json) cover 2,854 expressions in MATH.md and 219 in DATAFLOW.md at [c6c9e165](https://github.com/yubi-OS/yubiOS/commit/c6c9e1657ed6161984b3333f60a44cc70a77df49). MathJax and Tectonic processed all 3,073. Each expression links to its Markdown source. This verifies typesetting only.
 
 ## Q66d local replay at 62a2d24c
 

@@ -1,35 +1,35 @@
 {
-  "revision": "c6c9e1657ed6161984b3333f60a44cc70a77df49",
+  "revision": "227a95e042630b77103b67fd8a9943767f140657",
   "documents": {
     "MATH.md": {
-      "sha256": "c55703329259495891e2885ec03cab2528b2c90f73c76ef9b51d8134c31730e5",
-      "total": 2854,
-      "nexus_line": 3828,
+      "sha256": "5721e29e6d4ee850315a1c8ff26de1e1c79b3accff43e473f297750f4ee13938",
+      "total": 2868,
+      "nexus_line": 3830,
       "nexus_equations": 64,
-      "inline": 2316,
-      "display": 538,
+      "inline": 2326,
+      "display": 542,
       "page": 2
     },
     "DATAFLOW.md": {
-      "sha256": "a22181983743ce74b7313ed814d34eb9815bdbf420b3938f12e99d2d44a5c558",
+      "sha256": "a263be2d9d9536f6f86da4cb466a548dae14fc48797c653afe168ee60c3cb992",
       "total": 219,
-      "nexus_line": 2736,
+      "nexus_line": 2738,
       "nexus_equations": 0,
       "inline": 218,
       "display": 1,
-      "page": 140
+      "page": 141
     }
   },
-  "expressions": 3073,
-  "source_links": 3073,
-  "pages": 149,
-  "bookmarks": 112,
-  "links": 3256,
+  "expressions": 3087,
+  "source_links": 3087,
+  "pages": 150,
+  "bookmarks": 113,
+  "links": 3271,
   "tectonic": "Tectonic 0.17.0",
   "mathjax": "3.2.2",
   "tex_warnings": 0,
   "reduced_for_width": 17,
   "minimum_scale": 0.7895071363536972,
-  "pdf_sha256": "40ba2ab2c2f9adb3fe66c13fa55358a1a6fbf81b2910a935ed544b82a014fe70",
-  "pdf_bytes": 2053275
+  "pdf_sha256": "4fcea474c08a20081c0ebf393a5a7757eee7fba13fa7dc2fb5796c740dbc81e2",
+  "pdf_bytes": 2060582
 }
