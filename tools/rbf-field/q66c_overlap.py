@@ -217,9 +217,8 @@ def sensitivity(rows, fit):
     return result
 
 
-def audit():
-    reports = labeled(TRIAL, "reports.json", "reports-gold.json")
-    test = keys(reports)
+def lineage():
+    """Reconstruct row-level exposure for reuse on prospective panels."""
     router = [(render(r), r) for r in reference()] + list(examples().items())
     roles = list(role_rows().items())
     direction = roles + list(references().items())
@@ -270,6 +269,16 @@ def audit():
         "q66c_optional_inventory": inventory,
         "known_primary_union": router + direction + sign + base + construction + count,
     }
+    return stages, undated
+
+
+def audit():
+    reports = labeled(TRIAL, "reports.json", "reports-gold.json")
+    test = keys(reports)
+    stages, undated = lineage()
+    primary = stages["q65e_primary"]
+    count = stages["q66c_count"]
+    meta = load(TRIAL / "event-fit.json")
     fitted = keys(count)
     return {
         "test": {k: len(v) for k, v in test.items()},
