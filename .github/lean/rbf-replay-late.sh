@@ -70,3 +70,13 @@ isolated="$data/q66d/isolation"
 
 echo 'OMN-259 intake readiness only'
 "$python" -B "$tools/prose_intake.py"
+
+echo 'OMN-268 family choice, paid evidence and semantic delivery'
+(cd "$data/revisit" && verify SHA256SUMS 32 && cd family && verify SHA256SUMS 12)
+"$python" -B "$tools/family_revisit.py"
+"$python" -B "$tools/family_receiver.py"
+node "$tools/paid_revisit.mjs" --check
+node "$tools/occupation_revisit.mjs" check
+"$python" -B "$tools/occupation_check.py"
+"$python" -B "$tools/occupation_score.py" check
+"$python" -B "$tools/revisit_messages.py" check

@@ -1,0 +1,730 @@
+{
+ "encoder": "@cf/baai/bge-m3",
+ "pooling": "cls",
+ "dtype": "<f4",
+ "hashes": {
+  "messages.json": "78887be2a17ad58c78c69e1220834affaf8d43b0d86748a549239b2958aa53b0",
+  "explicit.f32": "dfce9e073bed26d12e9175187102b945b335028fed57677652e2e54543f956cc",
+  "paraphrase.f32": "b529eec5e3c2f8e3f089d4ce49f5cd79473e84a258e55aaaefed5756558aae30"
+ },
+ "explicit": {
+  "family": {
+   "sent": [
+    "Action",
+    "CreativeWork",
+    "Event",
+    "Intangible",
+    "Organization",
+    "Place"
+   ],
+   "channels": {
+    "native": {
+     "outputs": [
+      "Action",
+      "CreativeWork",
+      "Event",
+      "Intangible",
+      "Organization",
+      "Place"
+     ],
+     "faithful": 6,
+     "repairs": [],
+     "harms": []
+    },
+    "powered": {
+     "outputs": [
+      "Action",
+      "CreativeWork",
+      "Event",
+      "Intangible",
+      "Organization",
+      "Place"
+     ],
+     "faithful": 6,
+     "repairs": [],
+     "harms": []
+    },
+    "nearest": {
+     "outputs": [
+      "Intangible",
+      "CreativeWork",
+      "Event",
+      "CreativeWork",
+      "Organization",
+      "Place"
+     ],
+     "faithful": 4,
+     "repairs": [],
+     "harms": [
+      "Action",
+      "Intangible"
+     ]
+    },
+    "plurality": {
+     "outputs": [
+      "Action",
+      "CreativeWork",
+      "Event",
+      "CreativeWork",
+      "Organization",
+      "Place"
+     ],
+     "faithful": 5,
+     "repairs": [],
+     "harms": [
+      "Intangible"
+     ]
+    },
+    "A": {
+     "outputs": [
+      "Action",
+      "CreativeWork",
+      "Event",
+      "CreativeWork",
+      "Organization",
+      "Place"
+     ],
+     "faithful": 5,
+     "repairs": [],
+     "harms": [
+      "Intangible"
+     ]
+    },
+    "B": {
+     "outputs": [
+      "Action",
+      "CreativeWork",
+      "Event",
+      "Intangible",
+      "Organization",
+      "Place"
+     ],
+     "faithful": 6,
+     "repairs": [],
+     "harms": []
+    }
+   },
+   "properties": {
+    "A": {
+     "native": {
+      "n": 143,
+      "reachable": 116,
+      "selected": 92,
+      "faithful": 143,
+      "delivered": 92,
+      "preserved": 92,
+      "corrupted": 0,
+      "accidental": 0,
+      "accidental_outside_menu": 0,
+      "faithful_error": 51
+     },
+     "A": {
+      "n": 143,
+      "reachable": 116,
+      "selected": 92,
+      "faithful": 58,
+      "delivered": 88,
+      "preserved": 51,
+      "corrupted": 41,
+      "accidental": 37,
+      "accidental_outside_menu": 16,
+      "faithful_error": 7
+     }
+    },
+    "B": {
+     "native": {
+      "n": 77,
+      "reachable": 54,
+      "selected": 38,
+      "faithful": 77,
+      "delivered": 38,
+      "preserved": 38,
+      "corrupted": 0,
+      "accidental": 0,
+      "accidental_outside_menu": 0,
+      "faithful_error": 39
+     },
+     "B": {
+      "n": 77,
+      "reachable": 54,
+      "selected": 38,
+      "faithful": 77,
+      "delivered": 38,
+      "preserved": 38,
+      "corrupted": 0,
+      "accidental": 0,
+      "accidental_outside_menu": 0,
+      "faithful_error": 39
+     }
+    }
+   }
+  },
+  "occupation": {
+   "sent": [
+    "11",
+    "13",
+    "15",
+    "17",
+    "19",
+    "21",
+    "23",
+    "25",
+    "27",
+    "29",
+    "31",
+    "33",
+    "35",
+    "37",
+    "39",
+    "41",
+    "43",
+    "45",
+    "47",
+    "49",
+    "51",
+    "53"
+   ],
+   "channels": {
+    "headings": {
+     "outputs": [
+      "11",
+      "13",
+      "15",
+      "17",
+      "19",
+      "21",
+      "23",
+      "25",
+      "27",
+      "29",
+      "31",
+      "33",
+      "35",
+      "37",
+      "39",
+      "41",
+      "43",
+      "45",
+      "47",
+      "49",
+      "51",
+      "53"
+     ],
+     "faithful": 22,
+     "repairs": [],
+     "harms": []
+    },
+    "mean": {
+     "outputs": [
+      "11",
+      "13",
+      "15",
+      "17",
+      "19",
+      "21",
+      "23",
+      "25",
+      "27",
+      "29",
+      "31",
+      "33",
+      "35",
+      "37",
+      "39",
+      "41",
+      "43",
+      "45",
+      "47",
+      "49",
+      "51",
+      "53"
+     ],
+     "faithful": 22,
+     "repairs": [],
+     "harms": []
+    }
+   },
+   "occupations": {
+    "original_gain": {
+     "headings": {
+      "reachable": 65,
+      "missed": 1,
+      "selected": 64,
+      "transmissible": 65,
+      "faithful": 117,
+      "faithfulError": 53,
+      "kept": 64,
+      "corrupt": 0,
+      "accidental": 0,
+      "outsideMenu": 0,
+      "returned": 64
+     },
+     "mean": {
+      "reachable": 65,
+      "missed": 1,
+      "selected": 64,
+      "transmissible": 65,
+      "faithful": 117,
+      "faithfulError": 53,
+      "kept": 64,
+      "corrupt": 0,
+      "accidental": 0,
+      "outsideMenu": 0,
+      "returned": 64
+     }
+    },
+    "original_information": {
+     "headings": {
+      "reachable": 75,
+      "missed": 7,
+      "selected": 68,
+      "transmissible": 75,
+      "faithful": 117,
+      "faithfulError": 49,
+      "kept": 68,
+      "corrupt": 0,
+      "accidental": 0,
+      "outsideMenu": 0,
+      "returned": 68
+     },
+     "mean": {
+      "reachable": 75,
+      "missed": 7,
+      "selected": 68,
+      "transmissible": 75,
+      "faithful": 117,
+      "faithfulError": 49,
+      "kept": 68,
+      "corrupt": 0,
+      "accidental": 0,
+      "outsideMenu": 0,
+      "returned": 68
+     }
+    },
+    "reverse_gain": {
+     "headings": {
+      "reachable": 79,
+      "missed": 7,
+      "selected": 72,
+      "transmissible": 79,
+      "faithful": 126,
+      "faithfulError": 54,
+      "kept": 72,
+      "corrupt": 0,
+      "accidental": 0,
+      "outsideMenu": 0,
+      "returned": 72
+     },
+     "mean": {
+      "reachable": 79,
+      "missed": 7,
+      "selected": 72,
+      "transmissible": 79,
+      "faithful": 126,
+      "faithfulError": 54,
+      "kept": 72,
+      "corrupt": 0,
+      "accidental": 0,
+      "outsideMenu": 0,
+      "returned": 72
+     }
+    },
+    "reverse_information": {
+     "headings": {
+      "reachable": 84,
+      "missed": 9,
+      "selected": 75,
+      "transmissible": 84,
+      "faithful": 126,
+      "faithfulError": 51,
+      "kept": 75,
+      "corrupt": 0,
+      "accidental": 0,
+      "outsideMenu": 0,
+      "returned": 75
+     },
+     "mean": {
+      "reachable": 84,
+      "missed": 9,
+      "selected": 75,
+      "transmissible": 84,
+      "faithful": 126,
+      "faithfulError": 51,
+      "kept": 75,
+      "corrupt": 0,
+      "accidental": 0,
+      "outsideMenu": 0,
+      "returned": 75
+     }
+    }
+   }
+  }
+ },
+ "paraphrase": {
+  "family": {
+   "sent": [
+    "Action",
+    "CreativeWork",
+    "Event",
+    "Intangible",
+    "Organization",
+    "Place"
+   ],
+   "channels": {
+    "native": {
+     "outputs": [
+      "Intangible",
+      "CreativeWork",
+      "Organization",
+      "Intangible",
+      "Organization",
+      "Place"
+     ],
+     "faithful": 4,
+     "repairs": [],
+     "harms": []
+    },
+    "powered": {
+     "outputs": [
+      "Intangible",
+      "CreativeWork",
+      "Organization",
+      "Intangible",
+      "Organization",
+      "Place"
+     ],
+     "faithful": 4,
+     "repairs": [],
+     "harms": []
+    },
+    "nearest": {
+     "outputs": [
+      "Action",
+      "Event",
+      "Place",
+      "Event",
+      "Place",
+      "CreativeWork"
+     ],
+     "faithful": 1,
+     "repairs": [
+      "Action"
+     ],
+     "harms": [
+      "CreativeWork",
+      "Intangible",
+      "Organization",
+      "Place"
+     ]
+    },
+    "plurality": {
+     "outputs": [
+      "Action",
+      "CreativeWork",
+      "Event",
+      "Intangible",
+      "Organization",
+      "Place"
+     ],
+     "faithful": 6,
+     "repairs": [
+      "Action",
+      "Event"
+     ],
+     "harms": []
+    },
+    "A": {
+     "outputs": [
+      "Action",
+      "CreativeWork",
+      "Event",
+      "Intangible",
+      "Place",
+      "Place"
+     ],
+     "faithful": 5,
+     "repairs": [
+      "Action",
+      "Event"
+     ],
+     "harms": [
+      "Organization"
+     ]
+    },
+    "B": {
+     "outputs": [
+      "Intangible",
+      "CreativeWork",
+      "Organization",
+      "Intangible",
+      "Organization",
+      "Place"
+     ],
+     "faithful": 4,
+     "repairs": [],
+     "harms": []
+    }
+   },
+   "properties": {
+    "A": {
+     "native": {
+      "n": 143,
+      "reachable": 116,
+      "selected": 92,
+      "faithful": 141,
+      "delivered": 93,
+      "preserved": 92,
+      "corrupted": 0,
+      "accidental": 1,
+      "accidental_outside_menu": 0,
+      "faithful_error": 49
+     },
+     "A": {
+      "n": 143,
+      "reachable": 116,
+      "selected": 92,
+      "faithful": 140,
+      "delivered": 95,
+      "preserved": 92,
+      "corrupted": 0,
+      "accidental": 3,
+      "accidental_outside_menu": 3,
+      "faithful_error": 48
+     }
+    },
+    "B": {
+     "native": {
+      "n": 77,
+      "reachable": 54,
+      "selected": 38,
+      "faithful": 38,
+      "delivered": 2,
+      "preserved": 1,
+      "corrupted": 37,
+      "accidental": 1,
+      "accidental_outside_menu": 1,
+      "faithful_error": 37
+     },
+     "B": {
+      "n": 77,
+      "reachable": 54,
+      "selected": 38,
+      "faithful": 38,
+      "delivered": 2,
+      "preserved": 1,
+      "corrupted": 37,
+      "accidental": 1,
+      "accidental_outside_menu": 1,
+      "faithful_error": 37
+     }
+    }
+   }
+  },
+  "occupation": {
+   "sent": [
+    "11",
+    "13",
+    "15",
+    "17",
+    "19",
+    "21",
+    "23",
+    "25",
+    "27",
+    "29",
+    "31",
+    "33",
+    "35",
+    "37",
+    "39",
+    "41",
+    "43",
+    "45",
+    "47",
+    "49",
+    "51",
+    "53"
+   ],
+   "channels": {
+    "headings": {
+     "outputs": [
+      "11",
+      "13",
+      "15",
+      "47",
+      "45",
+      "43",
+      "23",
+      "25",
+      "27",
+      "31",
+      "31",
+      "33",
+      "35",
+      "37",
+      "39",
+      "41",
+      "37",
+      "37",
+      "47",
+      "49",
+      "51",
+      "53"
+     ],
+     "faithful": 16,
+     "repairs": [],
+     "harms": []
+    },
+    "mean": {
+     "outputs": [
+      "11",
+      "13",
+      "15",
+      "47",
+      "19",
+      "21",
+      "23",
+      "25",
+      "27",
+      "29",
+      "31",
+      "33",
+      "35",
+      "37",
+      "39",
+      "41",
+      "43",
+      "45",
+      "47",
+      "49",
+      "51",
+      "53"
+     ],
+     "faithful": 21,
+     "repairs": [
+      "19",
+      "21",
+      "29",
+      "43",
+      "45"
+     ],
+     "harms": []
+    }
+   },
+   "occupations": {
+    "original_gain": {
+     "headings": {
+      "reachable": 65,
+      "missed": 1,
+      "selected": 64,
+      "transmissible": 42,
+      "faithful": 74,
+      "faithfulError": 33,
+      "kept": 41,
+      "corrupt": 23,
+      "accidental": 1,
+      "outsideMenu": 1,
+      "returned": 42
+     },
+     "mean": {
+      "reachable": 65,
+      "missed": 1,
+      "selected": 64,
+      "transmissible": 57,
+      "faithful": 107,
+      "faithfulError": 51,
+      "kept": 56,
+      "corrupt": 8,
+      "accidental": 0,
+      "outsideMenu": 0,
+      "returned": 56
+     }
+    },
+    "original_information": {
+     "headings": {
+      "reachable": 75,
+      "missed": 7,
+      "selected": 68,
+      "transmissible": 51,
+      "faithful": 80,
+      "faithfulError": 35,
+      "kept": 45,
+      "corrupt": 23,
+      "accidental": 0,
+      "outsideMenu": 0,
+      "returned": 45
+     },
+     "mean": {
+      "reachable": 75,
+      "missed": 7,
+      "selected": 68,
+      "transmissible": 67,
+      "faithful": 107,
+      "faithfulError": 47,
+      "kept": 60,
+      "corrupt": 8,
+      "accidental": 0,
+      "outsideMenu": 0,
+      "returned": 60
+     }
+    },
+    "reverse_gain": {
+     "headings": {
+      "reachable": 79,
+      "missed": 7,
+      "selected": 72,
+      "transmissible": 58,
+      "faithful": 88,
+      "faithfulError": 36,
+      "kept": 52,
+      "corrupt": 20,
+      "accidental": 2,
+      "outsideMenu": 2,
+      "returned": 54
+     },
+     "mean": {
+      "reachable": 79,
+      "missed": 7,
+      "selected": 72,
+      "transmissible": 72,
+      "faithful": 117,
+      "faithfulError": 52,
+      "kept": 65,
+      "corrupt": 7,
+      "accidental": 0,
+      "outsideMenu": 0,
+      "returned": 65
+     }
+    },
+    "reverse_information": {
+     "headings": {
+      "reachable": 84,
+      "missed": 9,
+      "selected": 75,
+      "transmissible": 61,
+      "faithful": 88,
+      "faithfulError": 35,
+      "kept": 53,
+      "corrupt": 22,
+      "accidental": 2,
+      "outsideMenu": 2,
+      "returned": 55
+     },
+     "mean": {
+      "reachable": 84,
+      "missed": 9,
+      "selected": 75,
+      "transmissible": 77,
+      "faithful": 116,
+      "faithfulError": 48,
+      "kept": 68,
+      "corrupt": 7,
+      "accidental": 0,
+      "outsideMenu": 0,
+      "returned": 68
+     }
+    }
+   }
+  }
+ }
+}
