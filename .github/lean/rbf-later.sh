@@ -26,11 +26,17 @@ case "$profile" in
   avx2) coretype=Haswell ;;
   *) echo "Unknown refit profile: $profile" >&2; exit 1 ;;
 esac
-echo 'SSM public tests and published decisions through Q66c'
+echo 'SSM public tests and published decisions through Q66d'
 OPENBLAS_CORETYPE="$coretype" "$python" -B -m pytest -q -p no:cacheprovider --junitxml="$tmp/tests.xml" \
   "$tools"/test_*.py
 # The frozen replay matrix runs Q39–Q42 at a different commit. Exercise
-# those files here too. Only four private Q46 controls may skip.
+# those files here too. Q46 inputs and all four vector controls are required.
+q46=papers/data/rbf-field/survival/inputs
+(cd "$q46" && sha256sum --strict -c SHA256SUMS)
+cat "$q46"/ssm-q46-inputs.zip.part-{00,01,02,03} > "$tmp/q46.zip"
+echo "41b222de6ce7ef4f03ff37cc8a9e892e510aea833a711b95eedc9f6f543ca302  $tmp/q46.zip" | sha256sum --strict -c -
+"$python" -m zipfile -e "$tmp/q46.zip" "$tmp/q46"
+export Q46_INPUTS="$tmp/q46/work"
 "$python" -B -m pytest -q -rs -p no:cacheprovider --junitxml="$tmp/early.xml" \
   "$tools"/test-{grounded,relations,corroborate,q45,q46,passive,entropy,entropy-flow,phase}.py
 "$python" -B .github/lean/check_rbf_tests.py "$tmp/tests.xml" "$tmp/early.xml"

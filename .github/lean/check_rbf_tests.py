@@ -11,7 +11,7 @@ from pathlib import Path
 
 TOOLS = Path("tools/rbf-field")
 STANDALONE = {"test-condition", "test-transport-review"}
-PRIVATE = {
+REQUIRED_Q46 = {
     "test-q46.Vector.test_boundary",
     "test-q46.Vector.test_permutation",
     "test-q46.Vector.test_single_message",
@@ -19,7 +19,7 @@ PRIVATE = {
 }
 
 
-def passed(xml):
+def passed(xml, required=frozenset()):
     counts = Counter()
     seen = set()
     for case in ET.parse(xml).iter("testcase"):
@@ -30,13 +30,11 @@ def passed(xml):
         seen.add(name)
         if case.find("failure") is not None or case.find("error") is not None:
             raise ValueError(f"Failed public test: {name}")
-        skipped = case.find("skipped")
-        if skipped is not None:
-            if name not in PRIVATE or os.environ.get("Q46_INPUTS"):
-                raise ValueError(f"Unexpected skip: {name}")
-            print(f"{name}: skipped without Q46_INPUTS ({skipped.get('message')})")
-            continue
+        if case.find("skipped") is not None:
+            raise ValueError(f"Unexpected skip: {name}")
         counts[cls.split(".")[0]] += 1
+    if missing := required - seen:
+        raise ValueError(f"Missing mandatory controls: {sorted(missing)}")
     return counts
 
 
@@ -47,7 +45,7 @@ def inventory(main_xml, early_xml):
     siblings = re.findall(
         r'^"\$python" tools/rbf-field/(test[\w-]+)\.py\b', research, re.MULTILINE
     )
-    counts = [passed(main_xml), passed(early_xml)]
+    counts = [passed(main_xml), passed(early_xml, REQUIRED_Q46)]
     files = {p.stem for p in TOOLS.glob("test*.py")}
     for job in ("lean-check", "lean-run"):
         workflow = Path(f".github/workflows/{job}.yml").read_text()
