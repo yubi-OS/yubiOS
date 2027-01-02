@@ -1,0 +1,444 @@
+{
+  "calibration": [
+    {
+      "source": "https://www.gutenberg.org/ebooks/271",
+      "credits": [
+        "Anna Sewell"
+      ],
+      "excerpt": "He gave me a good feed of oats",
+      "quantity_item": "a good feed of oats",
+      "mention": null
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/1068",
+      "credits": [
+        "Ulysses S. Grant"
+      ],
+      "excerpt": "I sent a messenger to Porter",
+      "quantity_item": "a messenger",
+      "mention": "Porter"
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/1095",
+      "credits": [
+        "Zane Grey"
+      ],
+      "excerpt": "He gave her a packet of telegrams",
+      "quantity_item": "a packet of telegrams",
+      "mention": null
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/2654",
+      "credits": [
+        "Abraham Lincoln",
+        "Arthur Brooks Lapsley"
+      ],
+      "excerpt": "I received a letter from Harriet",
+      "quantity_item": "a letter",
+      "mention": "Harriet"
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/2753",
+      "credits": [
+        "Alexandre Dumas"
+      ],
+      "excerpt": "he sent a messenger to Kursheed",
+      "quantity_item": "a messenger",
+      "mention": "Kursheed"
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/13884",
+      "credits": [
+        "Samuel Richardson"
+      ],
+      "excerpt": "He brought me a Letter",
+      "quantity_item": "a letter",
+      "mention": null
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/13979",
+      "credits": [
+        "William James Marx"
+      ],
+      "excerpt": "the Admiral handed me two packets",
+      "quantity_item": "two packets",
+      "mention": "Admiral"
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/14884",
+      "credits": [
+        "Henry Charles Lahee"
+      ],
+      "excerpt": "he received a note from Paganini",
+      "quantity_item": "a note",
+      "mention": "Paganini"
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/22021",
+      "credits": [
+        "Ian Hamilton"
+      ],
+      "excerpt": "I received a letter by Special Messenger from the War Office",
+      "quantity_item": "a letter",
+      "mention": "War Office"
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/23519",
+      "credits": [
+        "John Doyle Lee",
+        "Alfred Henry Lewis"
+      ],
+      "excerpt": "I received a letter from Brother James Pace",
+      "quantity_item": "a letter",
+      "mention": "Brother James Pace"
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/30263",
+      "credits": [
+        "George Cary Eggleston"
+      ],
+      "excerpt": "he sent a telegram to Captain Will Hallam",
+      "quantity_item": "a telegram",
+      "mention": "Captain Will Hallam"
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/36342",
+      "credits": [
+        "William Henry Holcombe"
+      ],
+      "excerpt": "I received a message from Helena",
+      "quantity_item": "a message",
+      "mention": "Helena"
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/38627",
+      "credits": [
+        "Theodore Martin"
+      ],
+      "excerpt": "I received a telegram from Her Majesty",
+      "quantity_item": "a telegram",
+      "mention": "Her Majesty"
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/39151",
+      "credits": [
+        "Herbert Strang"
+      ],
+      "excerpt": "I received a telegram from General Carabaño",
+      "quantity_item": "a telegram",
+      "mention": "General Carabaño"
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/40046",
+      "credits": [
+        "William Nelson Tyler"
+      ],
+      "excerpt": "He handed me three large envelopes",
+      "quantity_item": "three large envelopes",
+      "mention": null
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/40103",
+      "credits": [
+        "Arnold Bennett"
+      ],
+      "excerpt": "he received a note from Ruth",
+      "quantity_item": "a note",
+      "mention": "Ruth"
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/40661",
+      "credits": [
+        "Mary E. Waller"
+      ],
+      "excerpt": "he received a note from Rose",
+      "quantity_item": "a note",
+      "mention": "Rose"
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/41368",
+      "credits": [
+        "Nathaniel Hawthorne"
+      ],
+      "excerpt": "I received a letter from Louisa",
+      "quantity_item": "a letter",
+      "mention": "Louisa"
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/44588",
+      "credits": [
+        "J. H. Shorthouse"
+      ],
+      "excerpt": "he received a message from De Retz",
+      "quantity_item": "a message",
+      "mention": "De Retz"
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/45652",
+      "credits": [
+        "John Trotwood Moore"
+      ],
+      "excerpt": "I received a note from Colonel Goff",
+      "quantity_item": "a note",
+      "mention": "Colonel Goff"
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/46693",
+      "credits": [
+        "Richard Bagot"
+      ],
+      "excerpt": "he received a telegram from Princess Montefiano",
+      "quantity_item": "a telegram",
+      "mention": "Princess Montefiano"
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/50832",
+      "credits": [
+        "Catherine Martin"
+      ],
+      "excerpt": "she sent a telegram to Coonjooree",
+      "quantity_item": "a telegram",
+      "mention": "Coonjooree"
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/53289",
+      "credits": [
+        "Robert W. Chambers"
+      ],
+      "excerpt": "he received a letter from Miss Rosalinda Quest",
+      "quantity_item": "a letter",
+      "mention": "Miss Rosalinda Quest"
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/53717",
+      "credits": [
+        "George Alfred Henty"
+      ],
+      "excerpt": "he received a letter from Sir Philip Currie",
+      "quantity_item": "a letter",
+      "mention": "Sir Philip Currie"
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/55324",
+      "credits": [
+        "Edna Lyall"
+      ],
+      "excerpt": "I sent a letter to Sir Ralph Hopton",
+      "quantity_item": "a letter",
+      "mention": "Sir Ralph Hopton"
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/71140",
+      "credits": [
+        "George Whitefield"
+      ],
+      "excerpt": "I have sent a letter to Doctor C――",
+      "quantity_item": "a letter",
+      "mention": null
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/79737",
+      "credits": [
+        "Jessie Millward",
+        "J. B. Booth"
+      ],
+      "excerpt": "I received a telegram from Charles Frohman",
+      "quantity_item": "a telegram",
+      "mention": "Charles Frohman"
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/78500",
+      "credits": [
+        "William Drysdale"
+      ],
+      "excerpt": "Darling handed him a memorandum",
+      "quantity_item": "a memorandum",
+      "mention": "Darling"
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/74",
+      "credits": [
+        "Mark Twain"
+      ],
+      "excerpt": "She gave Tom a teaspoonful",
+      "quantity_item": "a teaspoonful",
+      "mention": "Tom"
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/64793",
+      "credits": [
+        "Muriel Hawker",
+        "John Theodore Cuthbert Moore-Brabazon"
+      ],
+      "excerpt": "Someone gave me a beautiful bouquet",
+      "quantity_item": "a beautiful bouquet",
+      "mention": null
+    }
+  ],
+  "evaluation": [
+    {
+      "source": "https://www.gutenberg.org/ebooks/161",
+      "credits": [
+        "Jane Austen"
+      ],
+      "excerpt": "Marianne had received a letter from Willoughby",
+      "sender": "Willoughby",
+      "recipient": "Marianne",
+      "surface": "received",
+      "items": [
+        "letter"
+      ]
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/18993",
+      "credits": [
+        "Francis A. March",
+        "Richard Joseph Beamish"
+      ],
+      "excerpt": "General Allenby received a message from Sir Charles Ferguson",
+      "sender": "Sir Charles Ferguson",
+      "recipient": "General Allenby",
+      "surface": "received",
+      "items": [
+        "message"
+      ]
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/34978",
+      "credits": [
+        "Arthur E. P. Brome Weigall"
+      ],
+      "excerpt": "Daniel received a message from Lord Blair",
+      "sender": "Lord Blair",
+      "recipient": "Daniel",
+      "surface": "received",
+      "items": [
+        "message"
+      ]
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/42531",
+      "credits": [
+        "Countess Barcynska"
+      ],
+      "excerpt": "Maggy received a message from De Freyne",
+      "sender": "De Freyne",
+      "recipient": "Maggy",
+      "surface": "received",
+      "items": [
+        "message"
+      ]
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/52590",
+      "credits": [
+        "Herbert George Jenkins"
+      ],
+      "excerpt": "Dare received a note from Mrs. Standish",
+      "sender": "Mrs. Standish",
+      "recipient": "Dare",
+      "surface": "received",
+      "items": [
+        "note"
+      ]
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/75261",
+      "credits": [
+        "Vance Barnum"
+      ],
+      "excerpt": "Frank received a note from Gertrude",
+      "sender": "Gertrude",
+      "recipient": "Frank",
+      "surface": "received",
+      "items": [
+        "note"
+      ]
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/47850",
+      "credits": [
+        "Elizabeth Prentiss"
+      ],
+      "excerpt": "Mrs. Grey received a note from Mrs. Grosgrain",
+      "sender": "Mrs. Grosgrain",
+      "recipient": "Mrs. Grey",
+      "surface": "received",
+      "items": [
+        "note"
+      ]
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/41866",
+      "credits": [
+        "Burt L. Standish"
+      ],
+      "excerpt": "Dick received a brief note from June",
+      "sender": "June",
+      "recipient": "Dick",
+      "surface": "received",
+      "items": [
+        "brief note"
+      ]
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/17045",
+      "credits": [
+        "Edward Dyson"
+      ],
+      "excerpt": "Lucy received a letter from Jim Done",
+      "sender": "Jim Done",
+      "recipient": "Lucy",
+      "surface": "received",
+      "items": [
+        "letter"
+      ]
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/11047",
+      "credits": [
+        "Ellen M. Cyr"
+      ],
+      "excerpt": "Mrs. Florence gave Helen a little package",
+      "sender": "Mrs. Florence",
+      "recipient": "Helen",
+      "surface": "gave",
+      "items": [
+        "little package"
+      ]
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/30051",
+      "credits": [
+        "Ida Husted Harper",
+        "Caroline Colvin",
+        "Helen N. Bates",
+        "Mabel Connor"
+      ],
+      "excerpt": "President Wilson sent a letter to Mrs. Livingston",
+      "sender": "President Wilson",
+      "recipient": "Mrs. Livingston",
+      "surface": "sent",
+      "items": [
+        "letter"
+      ]
+    },
+    {
+      "source": "https://www.gutenberg.org/ebooks/37193",
+      "credits": [
+        "Klara Stroebe",
+        "Frederick Herman Martens",
+        "George Hood"
+      ],
+      "excerpt": "Sheep-Peter was given a suit of armor, a sword and a steed by Queen Crane",
+      "sender": "Queen Crane",
+      "recipient": "Sheep-Peter",
+      "surface": "given",
+      "items": [
+        "suit of armor",
+        "sword",
+        "steed"
+      ]
+    }
+  ]
+}
