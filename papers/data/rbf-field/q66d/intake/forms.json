@@ -1,0 +1,35 @@
+{
+  "frame": {
+    "providers": {"A": null, "B": null},
+    "books": {"aliases": null, "metadata": null, "senses": null},
+    "register": [
+      {"id": null, "collection": null, "split": null, "excluded": null}
+    ]
+  },
+  "development_row": {
+    "id": null, "text": null, "authors": [], "links": [], "cluster": null
+  },
+  "inventory_row": {
+    "id": null, "text": null, "collection": null, "authors": [], "links": [],
+    "cluster": null, "license_sha256": null, "origin": null, "consent": null
+  },
+  "metadata_by_id": {
+    "created": null, "language": null, "original": null, "text_sha256": null
+  },
+  "review": {
+    "custodian_freeze": null, "human": null, "blind": null, "reviewer": null, "labels": {}
+  },
+  "label": {
+    "state": null, "events": [], "evidence": [], "alternatives": []
+  },
+  "event": {
+    "span": [], "identity": null, "owner": null, "actor": null, "recipient": null,
+    "verb": null, "sense": null, "item": null, "count": null, "negative": null,
+    "day": null, "anchor": null, "scope": null
+  },
+  "resolution": {
+    "custodian_freeze": null, "human": null, "blind": null, "reviewer": null,
+    "passes": [], "decisions": {}
+  },
+  "decision": {"reason": null, "label": null}
+}
